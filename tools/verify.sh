@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Runs every automated check. Exits non-zero if any step fails.
+#   1. import     headless import of the whole project
+#   2. scripts    load every .gd script and .tscn scene (parse errors, broken references)
+#   3. content    validate the gameplay data in content/
+#   4. tests      the GdUnit4 test suite
+#
+# Godot often exits 0 even when a script has errors, so each step's output is
+# also scanned for "SCRIPT ERROR", "Parse Error" and "ERROR:".
+# Usage: tools/verify.sh        (set GODOT_BIN first, see tools/godot.sh)
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+LOG_DIR="$(mktemp -d)"
+trap 'rm -rf "$LOG_DIR"' EXIT
+
+# Godot can hang instead of exiting (seen when a script reloads itself), so
+# every step gets a time limit. Override with VERIFY_STEP_TIMEOUT=<seconds>.
+STEP_TIMEOUT="${VERIFY_STEP_TIMEOUT:-600}"
+ERROR_PATTERN='SCRIPT ERROR|Parse Error|ERROR:'
+declare -a SUMMARY=()
+FAILED=0
+
+run_step() {
+  local name="$1"; shift
+  local log="$LOG_DIR/$name.log"
+  echo "== $name: $*"
+  if command -v timeout >/dev/null 2>&1; then
+    timeout "$STEP_TIMEOUT" "$@" >"$log" 2>&1
+  else
+    "$@" >"$log" 2>&1
+  fi
+  local code=$?
+  [[ $code -eq 124 ]] && echo "$name: timed out after ${STEP_TIMEOUT}s" >>"$log"
+  local errors
+  errors="$(grep -aE "$ERROR_PATTERN" "$log" || true)"
+  if [[ $code -ne 0 || -n "$errors" ]]; then
+    FAILED=1
+    SUMMARY+=("FAIL  $name (exit code $code)")
+    echo "---- output of $name ----"
+    cat "$log"
+    echo "---- end of $name ----"
+    if [[ -n "$errors" ]]; then
+      echo "Error lines found in output:"
+      echo "$errors"
+    fi
+  else
+    SUMMARY+=("PASS  $name")
+  fi
+}
+
+run_step import  "$ROOT/tools/godot.sh" import
+run_step scripts "$ROOT/tools/godot.sh" headless --script res://tools/check_scripts.gd
+run_step content "$ROOT/tools/godot.sh" headless --script res://tools/validate_content.gd
+run_step tests   "$ROOT/tools/test.sh"
+
+echo
+echo "==== verify summary ===="
+printf '%s\n' "${SUMMARY[@]}"
+if [[ $FAILED -ne 0 ]]; then
+  echo "RESULT: FAILED"
+  exit 1
+fi
+echo "RESULT: PASSED"

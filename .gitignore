@@ -1,0 +1,34 @@
+# Godot 4 cache and generated files (rebuilt by the editor or tools/godot.sh import)
+.godot/
+.import/
+
+# Exports
+export/
+exports/
+build/
+builds/
+*.pck
+*.zip
+export_presets.cfg.bak
+
+# GdUnit4 test reports (tools/test.sh)
+reports/
+addons/gdUnit4/.gdunit*
+
+# Temporary and backup files
+*.tmp
+*.blend1
+*.blend2
+*~
+*.swp
+
+# Secrets
+.env
+.env.*
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Note: *.import and *.uid files ARE committed (Godot needs them for import settings and stable IDs).

@@ -1,0 +1,70 @@
+---
+name: godot-cli
+description: How to run Godot for this project from the command line - the tools/godot.sh wrapper, tools/verify.sh, tests, screenshots, reading Godot errors, and gotchas actually hit. Use before running Godot, writing tests, or debugging a failing check.
+---
+
+# Godot from the command line (Godot 4.8-stable)
+
+Everything here was tried on 11 Dec 2026 with the Linux Godot 4.8-stable binary. The WSL plus
+Windows `Godot.exe` path is written in but not yet tested on the PC.
+
+## Finding Godot
+`tools/godot.sh` uses `$GODOT_BIN`, else `godot` or `godot4` on PATH, else stops with exit 127
+and a message. On WSL with a `.exe` it converts the project path with `wslpath -w`.
+
+| Command | Runs |
+|---|---|
+| `tools/godot.sh editor` | `godot --path <project> --editor` |
+| `tools/godot.sh run [args]` | `godot --path <project> [args]` (the game, in a window) |
+| `tools/godot.sh headless <args>` | `godot --headless --path <project> <args>` |
+| `tools/godot.sh import` | `godot --headless --path <project> --import` (imports, then quits) |
+
+Run a headless script: `tools/godot.sh headless --script res://tools/check_scripts.gd`.
+The script must `extends SceneTree`, do its work in `_initialize()`, and call `quit(code)`.
+
+## The checks
+- `tools/verify.sh`: import, load every script and scene, content validation, tests. Prints a
+  PASS/FAIL line per step and `RESULT: PASSED` or `RESULT: FAILED` (exit 1). On failure it prints
+  that step's full output. Each step has a 600 s time limit (`VERIFY_STEP_TIMEOUT` to change).
+- `tools/test.sh [res://tests/... ]`: GdUnit4 only. Exit codes: 0 pass, 100 test failures,
+  101 warnings (orphan nodes or flaky tests), 105 a test script has errors. Reports go to
+  `reports/` (git-ignored).
+
+## Screenshots
+`tools/screenshot.sh <out.png> [res://scene.tscn] [frames]` starts the game with user args after
+`--` (`--screenshot=`, `--scene=`, `--frames=`). The `ScreenshotTool` autoload
+(`game/boot/screenshot_tool.gd`) opens the scene, waits the frames, saves the viewport, quits.
+- Needs a real display. Headless cannot render, so it is not part of verify.sh.
+- The PNG is window-sized: 1280x720 (the window size override in `project.godot`), while the
+  design resolution is 1920x1080 with `canvas_items` stretch.
+- Open the PNG with the Read tool to look at it.
+
+## Reading Godot errors
+- `SCRIPT ERROR: Parse Error: <message>` followed by `at: GDScript::reload (res://path.gd:LINE)`:
+  a syntax or type error. The file and line are in the `at:` line.
+- `ERROR: Failed to load script "res://..." with error "Parse error".`: the same error, seen by
+  whatever tried to load the script.
+- `handle_crash: Program crashed with signal 11` plus a `GDScript backtrace`: the engine crashed;
+  the backtrace's last line shows the GDScript line that triggered it.
+- **Godot often exits 0 even when scripts have errors.** That is why verify.sh also scans output
+  for `SCRIPT ERROR`, `Parse Error` and `ERROR:`. Never trust the exit code alone.
+- Import (`--import`) does NOT parse scripts: a broken `.gd` still passes the import step. The
+  scripts step is what catches it.
+
+## Gotchas actually hit
+- **A script that reloads itself hangs or crashes Godot.** `tools/check_scripts.gd` first loaded
+  every `.gd` including itself with `CACHE_MODE_IGNORE`; Godot 4.8 hung (and once crashed with
+  signal 11). It now skips its own path. Any future checker script must do the same.
+- **Don't pass `-d` (debug) to GdUnit4.** GdUnit4's own `runtest.sh` uses
+  `-d --remote-debug tcp://127.0.0.1:0` to avoid an interactive `debug>` prompt on parse errors,
+  but that prints `ERROR: Remote Debugger: Unable to connect`, which the verify error scan
+  would flag. Without `-d` there is no prompt and a parse error gives exit code 105. So
+  `tools/test.sh` calls `GdUnitCmdTool.gd` directly without `-d`.
+- GdUnit4 needs `--ignoreHeadlessMode` to run under `--headless`. Input events are not
+  delivered headless, so UI-click tests may not work there.
+- Godot 4.8 creates a `.uid` file next to every script. Commit them (and `*.import` files);
+  `.godot/` is the cache and is git-ignored.
+- After adding a new `class_name`, run `tools/godot.sh import` (verify.sh does) so the global
+  class list updates before tests use it.
+- When killing a stuck Godot, don't `pkill -f <script name>`: it can match your own shell command.
+  Kill by the binary name or process id.

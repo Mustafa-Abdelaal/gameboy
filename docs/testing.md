@@ -1,0 +1,35 @@
+# Testing
+
+One command runs every automated check: `tools/verify.sh`. It must end with `RESULT: PASSED`.
+
+## Four levels
+
+1. **Static checks** (automatic, in verify.sh): headless import of the project, then
+   `tools/check_scripts.gd` loads every `.gd` and `.tscn` under `game/`, `tests/`, `tools/` and
+   `content/`. Catches parse errors and broken scene references. `tools/validate_content.gd`
+   checks the data in `content/` (a stub for now: it only checks that each `.tres` loads).
+2. **Logic tests** (automatic): GdUnit4 tests of plain classes, such as the combat rules.
+   Fast, no rendering. This is where most tests should be.
+3. **Scene and integration tests** (automatic): GdUnit4 tests that load a scene and check its
+   nodes, or use GdUnit4's scene runner. Note: in headless mode Godot does not deliver input
+   events, so tests that click UI may not work headless.
+4. **Visual checks** (manual or by the `visual-qa` agent): `tools/screenshot.sh` saves a PNG of a
+   scene, then a person or agent looks at it. Needs a real display.
+
+**Passing tests don't prove it looks right.** A scene can load cleanly and still have a
+character off screen or text overlapping. Visual changes need level 4.
+
+## Writing tests
+- Files go in `tests/`, named `test_*.gd`, and `extends GdUnitTestSuite`.
+- Test methods are named `test_*`. Use `auto_free()` on nodes you create.
+- Example: `tests/unit/test_smoke.gd`.
+- Run one file: `tools/test.sh res://tests/unit/test_smoke.gd`.
+
+## Why GdUnit4 (and its version)
+GdUnit4 6.2.3, the newest release, officially lists Godot up to 4.7.1. It was tried on
+Godot 4.8-stable on 11 Dec 2026: tests ran headless, a failing test gave exit code 100 and
+a test file with a parse error gave exit code 105. So it works; if a 4.8 problem shows up,
+upgrade to the next GdUnit4 release that lists 4.8.
+
+GdUnit4 exit codes: 0 pass, 100 test failures, 101 warnings (orphan nodes or flaky tests,
+treated as failure), 105 script errors in tests.

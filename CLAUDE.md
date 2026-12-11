@@ -1,0 +1,105 @@
+# Untitled Roguelike RPG
+
+## The rule that matters most: every gameplay number lives in content/
+
+Every gameplay number (stats, costs, multipliers, durations, speeds, the skill-point cap,
+energy amounts, damage-formula constants) lives in data files under `content/`, never in a
+`.gd` script. Changing the balance must never need a code edit.
+
+- Data is Godot Custom Resources: a `.gd` class under `game/` that `extends Resource` with
+  `@export` fields, and the actual values saved as text `.tres` files under `content/`.
+- `.tres` files are typed, editable in the Godot Inspector, diff cleanly in git, and can point
+  at scenes and textures. Why not JSON: `docs/decisions/002-data-in-resources.md`.
+- A number in code is only fine when it is not gameplay: UI spacing, frame counts for tools,
+  array indexes. If you are unsure, it goes in content/.
+- `tools/validate_content.gd` checks the data. When you add a resource type, add its checks there.
+
+## What the game is
+
+The owner's own original turn-based roguelike RPG, built to learn game development.
+Combat is inspired by the style of Honkai: Star Rail: turn order from each character's speed,
+a basic attack / skill / ultimate per character, a skill-point pool shared by the team, and
+energy that fills up to unlock the ultimate. Around the fights sits a roguelike run: a series
+of encounters with a currency and a shop between fights (planned, the owner designs the details).
+
+It is NOT a clone. Never put Star Rail character names, art, models, music, ripped assets
+or mode names in this repo. Working title "Untitled Roguelike RPG" (set in `project.godot`).
+
+Look: 3D characters on a fixed camera, standing at set battle positions. Placeholders first
+(capsules, Kenney or Mixamo assets), the owner's original characters later. Later a skins
+system: one gameplay definition per character, many looks.
+
+Vision: `docs/product/vision.md`. Milestones and status: `docs/roadmap.md`.
+
+## Stack
+
+- Godot 4.8-stable, standard build (not .NET), GDScript only, Forward+ renderer.
+- Tests: GdUnit4 6.2.3, vendored in `addons/gdUnit4` (see `docs/testing.md`).
+- Developed on Windows 10: Claude Code in WSL2 Ubuntu, repo at `/mnt/f/Projects/roguelike-rpg`,
+  Godot is the Windows `Godot.exe` called from WSL through `tools/godot.sh`.
+  The owner's global `windows-wsl` skill covers WSL paths and calling `.exe` files.
+
+## Folder layout
+
+| Folder | What goes in it |
+|---|---|
+| `game/` | All code and scenes. `main/` menu, `battle/` battle scene, `boot/` startup helpers |
+| `content/` | Gameplay data as `.tres` files (characters, skills, enemies, tuning) |
+| `assets/` | Models, textures, sounds, fonts (create it when the first asset arrives) |
+| `tests/` | GdUnit4 tests, files named `test_*.gd` |
+| `tools/` | Shell scripts and headless check scripts |
+| `addons/` | Third-party Godot add-ons (GdUnit4). Don't edit them |
+| `docs/` | Vision, roadmap, architecture, testing, decisions, asset list, handoffs |
+
+## Simulation and presentation stay apart (planned; the combat work builds it)
+
+Combat logic runs as plain GDScript classes (no nodes, no scenes) that take the battle state
+and emit events such as "unit A used skill X on B for 120 damage". Scenes only play those
+events back as animations and numbers. So the rules can be tested headless in milliseconds,
+and visuals can change without touching the rules. Details: `docs/architecture.md`.
+
+## Commands
+
+Set `GODOT_BIN` first (see `docs/handoffs/START-HERE.md`). The `godot-cli` skill in
+`.claude/skills/` has the details and the gotchas.
+
+| Command | What it does |
+|---|---|
+| `tools/verify.sh` | Every automated check: import, load all scripts and scenes, content check, tests. Run before saying anything is done |
+| `tools/test.sh [res://tests/...]` | Only the GdUnit4 tests, or one folder or file |
+| `tools/godot.sh editor` | Open the Godot editor on this project |
+| `tools/godot.sh run` | Run the game |
+| `tools/godot.sh headless <args>` | Run Godot headless with any args |
+| `tools/screenshot.sh <out.png> [res://scene.tscn] [frames]` | Save a PNG of a scene (needs a display) |
+
+## How to build a feature
+
+1. Investigate: read the relevant docs and code first.
+2. Plan, with acceptance criteria the owner can check.
+3. List the tests you will write before writing code.
+4. Implement. Numbers go in `content/`, logic in plain classes, visuals in scenes.
+5. Run `tools/verify.sh`. It must say `RESULT: PASSED`.
+6. For visual changes, take screenshots (the `visual-qa` agent does this), because passing
+   tests don't prove it looks right.
+7. For bigger changes, get an independent review (the owner's global `code-reviewer` agent).
+8. Fix the findings.
+9. Update the docs: roadmap status, architecture if it changed, a decision record for real
+   choices, and the handoff note in `docs/handoffs/`.
+
+## Agents and skills
+
+- The owner's global agents (`finder`, `researcher`, `implementer`, `implementer-hard`,
+  `code-reviewer`, `test-runner`) come from their global setup. Don't copy them into this repo.
+- This repo adds only the `visual-qa` agent (screenshots and a visual checklist) and the
+  `godot-cli` skill.
+
+## Assets
+
+- Every third-party asset gets a row in `docs/assets.md`: file, source URL, author, license.
+- Never commit assets ripped from other games, including Star Rail.
+- Binary files are marked in `.gitattributes`. No Git LFS for now (a later decision, see roadmap).
+
+## Git
+
+- Commit only when the owner asks. Never push unless asked.
+- Commit the `*.import` and `*.uid` files Godot creates; `.godot/` is ignored.
