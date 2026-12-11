@@ -82,6 +82,16 @@ static func _check_character(c: CharacterData, problems: PackedStringArray, chec
 			problems.append("%s: missing %s skill" % [_label(c), slot_name])
 		else:
 			_check_skill(s, problems, checked)
+	var kinds := {"basic": SkillData.Kind.BASIC, "skill": SkillData.Kind.SKILL, "ultimate": SkillData.Kind.ULTIMATE}
+	for slot_name in kinds:
+		var s: SkillData = slots[slot_name]
+		if s != null and s.kind != kinds[slot_name]:
+			problems.append("%s: %s slot holds '%s', whose kind is %s, not %s" % [_label(c), slot_name, s.id,
+					SkillData.Kind.keys()[s.kind], SkillData.Kind.keys()[kinds[slot_name]]])
+	if c.basic != null and c.basic.skill_point_change < 0:
+		problems.append("%s: basic must not spend skill points (skill_point_change < 0), a basic must always be usable" % _label(c))
+	if c.ultimate != null and c.ultimate.energy_cost <= 0:
+		problems.append("%s: ultimate energy_cost must be above 0" % _label(c))
 	if c.ultimate != null and c.ultimate.energy_cost > c.max_energy:
 		problems.append("%s: ultimate costs more energy than max_energy, it can never be used" % _label(c))
 	if c.default_skin == null:
@@ -155,6 +165,8 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 			problems.append("%s: %s must be above 0" % [_label(p), field])
 	if p.enemy_turn_delay < 0 or p.after_action_pause < 0 or p.defeat_sink_depth < 0:
 		problems.append("%s: enemy_turn_delay, after_action_pause and defeat_sink_depth must not be negative" % _label(p))
+	if p.visor_size_shares.x <= 0 or p.visor_size_shares.y <= 0 or p.visor_size_shares.z <= 0:
+		problems.append("%s: visor_size_shares must be above 0 in every axis" % _label(p))
 	if p.lunge_fraction < 0 or p.lunge_fraction > 1:
 		problems.append("%s: lunge_fraction must be between 0 and 1" % _label(p))
 	if p.autoplay_time_scale < 1:

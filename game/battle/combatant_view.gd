@@ -7,11 +7,6 @@ extends Node3D
 
 signal clicked(view: CombatantView)
 
-## Placeholder details (not tuning): where the visor sits on the capsule, as a
-## share of the capsule's height, and its size as a share of the radius.
-const VISOR_HEIGHT_SHARE := 0.78  # tune-ok
-const VISOR_SIZE_SHARE := 0.6  # tune-ok
-
 var key: String
 var home_position: Vector3
 
@@ -42,7 +37,7 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	name = unit.key
 	_config = config
 	var skin := unit.skin
-	_base_color = skin.placeholder_color if skin != null else Color.WHITE
+	_base_color = skin.placeholder_color if skin != null else config.missing_skin_color
 	if skin != null and skin.model_scene != null:
 		_body.add_child(skin.model_scene.instantiate())
 	else:
@@ -70,14 +65,13 @@ func _build_capsule() -> void:
 	var visor := MeshInstance3D.new()
 	visor.name = "Visor"
 	var box := BoxMesh.new()
-	var size := _config.capsule_radius * VISOR_SIZE_SHARE
-	box.size = Vector3(size * 2.0, size, size)  # tune-ok
+	box.size = _config.visor_size_shares * _config.capsule_radius
 	visor.mesh = box
 	_visor_material = StandardMaterial3D.new()
-	_visor_material.albedo_color = Color.BLACK
+	_visor_material.albedo_color = _config.visor_color
 	visor.material_override = _visor_material
 	# Godot's "forward" is -Z, the side look_at() turns toward the target.
-	visor.position = Vector3(0, _config.capsule_height * VISOR_HEIGHT_SHARE, -_config.capsule_radius)
+	visor.position = Vector3(0, _config.capsule_height * _config.visor_height_share, -_config.capsule_radius)
 	_body.add_child(visor)
 
 

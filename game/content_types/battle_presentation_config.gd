@@ -30,6 +30,11 @@ extends Resource
 @export var status_height: float
 ## Height above a unit's feet where damage numbers appear.
 @export var number_height: float
+## Where the visor (the box that shows which way a capsule faces) sits, as a
+## share of the capsule's height (0 = feet, 1 = top).
+@export var visor_height_share: float
+## The visor's width, height and depth, as shares of the capsule's radius.
+@export var visor_size_shares: Vector3
 
 @export_group("Timing (seconds)")
 ## Share of the way to the target the actor travels when it lunges (0 to 1).
@@ -60,6 +65,13 @@ extends Resource
 @export var turn_preview_count: int
 
 @export_group("Colors")
+@export var visor_color: Color
+## Capsule color for a unit whose skin is missing.
+@export var missing_skin_color: Color
+## Turn-order box color for a unit whose skin is missing.
+@export var turn_strip_fallback_color: Color
+## Outline around damage and heal numbers.
+@export var number_outline_color: Color
 @export var damage_color: Color
 @export var crit_color: Color
 @export var heal_color: Color

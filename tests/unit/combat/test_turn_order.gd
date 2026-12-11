@@ -52,3 +52,40 @@ func test_turn_started_events_name_the_actor() -> void:
 	var last: BattleEvent = events[-1]
 	assert_int(last.type).is_equal(BattleEvent.Type.TURN_STARTED)
 	assert_object(last.source).is_same(sim.current_actor())
+
+
+## Party first, then slot order, whenever action values tie.
+func test_equal_speed_party_acts_first_every_time() -> void:
+	var sim := _sim(100, 100)
+	var actors := PackedStringArray()
+	for i in 200:
+		actors.append("P" if sim.is_player_turn() else "E")
+		F.play_turn(sim)
+	for i in actors.size():
+		assert_str(actors[i]).override_failure_message("turn %d" % (i + 1)).is_equal("P" if i % 2 == 0 else "E")
+
+
+## Speeds 100 and 50: every second hero turn ties with the enemy's turn
+## (both reach 0 at the same moment), and the hero must win each tie.
+func test_ties_from_speed_ratios_go_to_the_party() -> void:
+	var sim := _sim(100, 50)
+	var actors := PackedStringArray()
+	for i in 300:
+		actors.append("P" if sim.is_player_turn() else "E")
+		F.play_turn(sim)
+	# Pattern per 200 time units: hero at 100 (tie with nobody), hero and enemy
+	# at 200 (tie: hero first) -> P, P, E repeating.
+	for i in actors.size():
+		assert_str(actors[i]).override_failure_message("turn %d" % (i + 1)).is_equal("E" if i % 3 == 2 else "P")
+
+
+## Values that are not whole numbers (10000 / 105 and 10000 / 21) still tie
+## exactly every 5 hero turns; float drift must not hand a tie to the enemy.
+func test_ties_with_uneven_action_values_go_to_the_party() -> void:
+	var sim := _sim(105, 21)
+	var actors := PackedStringArray()
+	for i in 600:
+		actors.append("P" if sim.is_player_turn() else "E")
+		F.play_turn(sim)
+	for i in actors.size():
+		assert_str(actors[i]).override_failure_message("turn %d" % (i + 1)).is_equal("E" if i % 6 == 5 else "P")

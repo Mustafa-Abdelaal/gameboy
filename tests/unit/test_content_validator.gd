@@ -98,3 +98,27 @@ func test_catches_bad_presentation_values() -> void:
 	_problems_contain([config], "lunge_duration must be above 0")
 	_problems_contain([config], "lunge_fraction must be between 0 and 1")
 	_problems_contain([config], "autoplay_time_scale must be at least 1")
+
+
+func test_catches_basic_that_spends_skill_points() -> void:
+	var hero := F.hero(&"h")
+	hero.basic.skill_point_change = -1
+	_problems_contain([hero], "basic must not spend skill points")
+
+
+func test_catches_skill_in_the_wrong_slot() -> void:
+	var hero := F.hero(&"h")
+	hero.basic.kind = SkillData.Kind.SKILL
+	_problems_contain([hero], "basic slot holds 'h_basic', whose kind is SKILL, not BASIC")
+	hero = F.hero(&"h")
+	hero.skill.kind = SkillData.Kind.ULTIMATE
+	_problems_contain([hero], "skill slot holds 'h_skill', whose kind is ULTIMATE, not SKILL")
+	hero = F.hero(&"h")
+	hero.ultimate.kind = SkillData.Kind.BASIC
+	_problems_contain([hero], "ultimate slot holds 'h_ult', whose kind is BASIC, not ULTIMATE")
+
+
+func test_catches_free_ultimate() -> void:
+	var hero := F.hero(&"h")
+	hero.ultimate.energy_cost = 0
+	_problems_contain([hero], "ultimate energy_cost must be above 0")

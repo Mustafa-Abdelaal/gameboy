@@ -2,6 +2,35 @@ extends GdUnitTestSuite
 ## The registry finds the shipped content, and the shipped sandbox battle runs.
 
 const F := preload("res://tests/helpers/combat_fixtures.gd")
+const EDITED_FILE := "res://content/skills/ashbrand_basic.tres"
+const EDITED_MULTIPLIER := 3.25  # tune-ok
+
+## The edited file's original text while a test has it changed, else "".
+var _original_text := ""
+
+
+func after_test() -> void:
+	_restore()
+
+
+func _restore() -> void:
+	if _original_text.is_empty():
+		return
+	_write(EDITED_FILE, _original_text)
+	_original_text = ""
+
+
+func _write(path: String, text: String) -> void:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	assert_object(file).override_failure_message("cannot write %s" % path).is_not_null()
+	file.store_string(text)
+	file.close()
+
+
+## How Godot writes a float in a .tres file (1.0 stays "1.0").
+static func _tres_float(value: float) -> String:
+	var text := str(value)
+	return text if text.contains(".") else text + ".0"
 
 
 func _registry() -> ContentRegistry:
@@ -29,14 +58,30 @@ func test_shipped_content_is_valid() -> void:
 	assert_array(Array(problems)).is_empty()
 
 
-func test_reload_gives_fresh_copies() -> void:
+## Changes one number deep inside the content (a skill's damage multiplier,
+## which the character only points to), reloads, and reads the new number
+## through character -> skill -> effect. The file is put back afterwards, also
+## in after_test() if an assert stops the test early.
+func test_reload_reads_edited_nested_data() -> void:
 	var registry := _registry()
 	var before := registry.character(&"ashbrand")
+	var old_multiplier: float = before.basic.effects[0].multiplier
+	assert_str(_original_text).is_empty()
+	var text := FileAccess.get_file_as_string(EDITED_FILE)
+	var needle := "multiplier = %s" % _tres_float(old_multiplier)
+	assert_bool(text.contains(needle)).override_failure_message(
+		"expected '%s' in %s" % [needle, EDITED_FILE]).is_true()
+	_original_text = text
+	_write(EDITED_FILE, text.replace(needle, "multiplier = %s" % _tres_float(EDITED_MULTIPLIER)))
+
 	registry.reload()
 	var after := registry.character(&"ashbrand")
-	assert_object(after).is_not_null()
+	_restore()
+
 	assert_object(after).is_not_same(before)
-	assert_int(after.attack).is_equal(before.attack)
+	assert_float(after.basic.effects[0].multiplier).is_equal(EDITED_MULTIPLIER)
+	assert_float(before.basic.effects[0].multiplier).is_equal(old_multiplier)
+	assert_str(FileAccess.get_file_as_string(EDITED_FILE)).is_equal(text)
 
 
 func test_shipped_sandbox_battle_reaches_an_end() -> void:

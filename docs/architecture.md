@@ -77,7 +77,8 @@ override `apply()` and `validate()`. Skills just list them; no existing code cha
   record events. Every effect goes through these so the rules stay in one place.
 - `BattleEvent`: one thing that happened. Types: `TURN_STARTED`, `ACTION_USED`, `DAMAGE_DEALT`
   (amount, crit flag, HP after), `HEALED`, `UNIT_DEFEATED`, `SKILL_POINTS_CHANGED`,
-  `ENERGY_CHANGED`, `BATTLE_ENDED` (outcome). `describe()` gives a one-line text form.
+  `ENERGY_CHANGED`, `BATTLE_ENDED` (outcome), `TURN_SKIPPED` (the actor had no usable action
+  and lost its turn, so bad data can never freeze a battle). `describe()` gives a one-line text form.
 
 ### The API the battle scene uses
 ```gdscript
@@ -91,12 +92,14 @@ sim.usable_actions() / sim.can_use(skill)        # which buttons are enabled
 sim.valid_targets(skill)                         # for target selection
 play(sim.perform(skill, target))                 # target ignored for ALL_* and SELF skills
 play(sim.run_enemy_turn())                       # on enemy turns
+play(sim.skip_turn())                            # hero turn with no usable action
 sim.preview_turns(8)                             # the turn-order strip
 sim.party, sim.enemies, sim.skill_points         # for HP bars and the skill-point display
 sim.outcome                                      # ONGOING, VICTORY, DEFEAT
 ```
 `perform()` returns an empty list and changes nothing when the action isn't allowed.
 Every list of events ends with the next `TURN_STARTED` or with `BATTLE_ENDED`.
+Equal action values (within a tiny float tolerance) go to the party first, then slot order.
 
 ### Battle scene: the presentation layer (`game/battle/`)
 - `battle.tscn` / `battle.gd`: floor, light, a fixed camera looking across the arena (party

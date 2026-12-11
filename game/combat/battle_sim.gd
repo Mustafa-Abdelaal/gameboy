@@ -5,7 +5,9 @@ extends RefCounted
 ##   var sim := BattleSim.from_sandbox(sandbox, balance)
 ##   play(sim.start())                        # first TURN_STARTED
 ##   while not sim.is_over():
-##       if sim.is_player_turn():
+##       if sim.is_player_turn() and sim.usable_actions().is_empty():
+##           play(sim.skip_turn())                # nothing usable: the turn passes
+##       elif sim.is_player_turn():
 ##           # let the player pick from sim.usable_actions() and sim.valid_targets(skill)
 ##           play(sim.perform(skill, target))
 ##       else:
@@ -186,22 +188,40 @@ func perform(skill: SkillData, target: Combatant = null) -> Array[BattleEvent]:
 
 
 ## On an enemy's turn: picks a random usable skill and a random valid target
-## (through the seeded rng) and performs it. Returns [] on a player turn.
+## (through the seeded rng) and performs it. With no usable skill the turn is
+## skipped (TURN_SKIPPED). Returns [] on a player turn.
 func run_enemy_turn() -> Array[BattleEvent]:
 	var actor := current_actor()
 	if actor == null or actor.is_party():
 		return [] as Array[BattleEvent]
 	var options := usable_actions()
 	if options.is_empty():
-		var events: Array[BattleEvent] = []
-		_finish_turn(events)
-		return events
+		return _skip(actor)
 	var skill: SkillData = options[rng.randi_range(0, options.size() - 1)]
 	var targets := valid_targets(skill)
 	return perform(skill, targets[rng.randi_range(0, targets.size() - 1)])
 
 
+## On a hero's turn when none of its actions can be used: skips the turn so
+## the battle never gets stuck. Returns TURN_SKIPPED and the next turn's
+## events. Returns [] and changes nothing if the hero has a usable action.
+func skip_turn() -> Array[BattleEvent]:
+	var actor := current_actor()
+	if actor == null or not actor.is_party() or not usable_actions().is_empty():
+		return [] as Array[BattleEvent]
+	return _skip(actor)
+
+
 # --- Internals ---------------------------------------------------------------
+
+func _skip(actor: Combatant) -> Array[BattleEvent]:
+	var events: Array[BattleEvent] = []
+	var skipped := BattleEvent.new(BattleEvent.Type.TURN_SKIPPED)
+	skipped.source = actor
+	events.append(skipped)
+	_finish_turn(events)
+	return events
+
 
 func _change_skill_points(delta: int, events: Array[BattleEvent]) -> void:
 	var before := skill_points
@@ -240,6 +260,13 @@ func _base_action_value(unit: Combatant) -> float:
 	return balance.action_value_base / float(unit.speed)
 
 
+## Action values closer than this count as equal. They are floats (for
+## example 10000 / 105) and pick up rounding errors as time is subtracted, so
+## an exact comparison would let rounding, not the tie rule, pick who acts.
+## Not a gameplay number: it only absorbs float error.
+const TIE_EPSILON := 1e-6  # tune-ok
+
+
 ## Moves time forward until the living unit with the lowest action value
 ## reaches 0, and returns it.
 func _advance_time() -> Combatant:
@@ -253,12 +280,13 @@ func _advance_time() -> Combatant:
 
 
 ## Shared by the real turn order and the preview so they always agree: finds
-## the lowest action value (ties go to the earlier unit in all_units order,
-## which is the insertion order of `values`) and subtracts it from everyone.
+## the lowest action value (ties, within TIE_EPSILON, go to the earlier unit in
+## all_units order: party first, then slot order, which is the insertion order
+## of `values`) and subtracts it from everyone.
 func _lowest(values: Dictionary) -> Combatant:
 	var best: Combatant = null
 	for unit: Combatant in values:
-		if best == null or values[unit] < values[best]:
+		if best == null or values[unit] < values[best] - TIE_EPSILON:
 			best = unit
 	if best == null:
 		return null

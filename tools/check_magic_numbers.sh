@@ -10,6 +10,10 @@
 # A line ending with the comment "# tune-ok" is skipped: use it only for numbers
 # that are not gameplay (an array index, a UI count).
 #
+# In game/battle/ it also flags named colors such as Color.BLACK: look colors
+# belong in battle_presentation.tres. Color.TRANSPARENT is allowed (it means
+# "no color", e.g. a hidden ring), and so is any line ending with "# tune-ok".
+#
 # Usage: tools/check_magic_numbers.sh [folder ...]   (default: the three above)
 # Layout numbers (sizes, margins, font sizes) belong in the .tscn files; tweakable
 # presentation numbers in content/presentation/battle_presentation.tres.
@@ -51,12 +55,21 @@ found="$(awk '
       if (token ~ /^[01](\.0*)?$/) continue        # 0, 1, 0.0, 1.0
       bad = bad (bad == "" ? "" : ", ") token
     }
+    if (FILENAME ~ /(^|\/)game\/battle\//) {
+      rest = line
+      while (match(rest, /Color\.[A-Z][A-Z0-9_]*/)) {
+        token = substr(rest, RSTART, RLENGTH)
+        rest = substr(rest, RSTART + RLENGTH)
+        if (token == "Color.TRANSPARENT") continue
+        bad = bad (bad == "" ? "" : ", ") token
+      }
+    }
     if (bad != "") printf "%s:%d: %s\n", FILENAME, FNR, bad
   }
 ' "${files[@]}")"
 
 if [[ -n "$found" ]]; then
-  echo "check_magic_numbers: numbers found in gameplay code."
+  echo "check_magic_numbers: numbers (or named colors in game/battle/) found in gameplay code."
   echo "Move them to a .tres file under content/, or end the line with '# tune-ok'"
   echo "if the number is not gameplay:"
   echo "$found"

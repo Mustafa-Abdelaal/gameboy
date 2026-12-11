@@ -85,12 +85,42 @@ func test_tweak_hero_attack_in_data_raises_damage() -> void:
 	assert_int(after).is_equal(_expected(tweaked.attack, 1.0, foe.defense, b))
 
 
+## Plays a whole battle, then checks every saved field of every resource the
+## sim read (characters, enemies, skills, effects, balance) is unchanged, and
+## that the runtime state (current HP, energy) never landed on the Resources.
 func test_sim_never_changes_the_data() -> void:
 	var hero := F.hero(&"h", 1000, 200, 50, 200)
+	var helper := F.support(&"s", 1000, 100, 50, 150)
 	var foe := F.enemy(&"e", 5000, 100, 100, 100)
-	_first_hit(hero, foe, F.balance())
-	assert_int(foe.max_hp).is_equal(5000)
-	assert_int(hero.max_hp).is_equal(1000)
+	var b := F.balance()
+	var data: Array[Resource] = [hero, helper, foe, b]
+	for c: CharacterData in [hero, helper]:
+		for s: SkillData in c.all_skills():
+			data.append(s)
+			data.append_array(s.effects)
+	for s: SkillData in foe.skills:
+		data.append(s)
+		data.append_array(s.effects)
+	var before := data.map(_snapshot)
+
+	var sim := BattleSim.new([hero, helper], [foe], b, 1)
+	F.auto_play(sim)
+	assert_bool(sim.is_over()).is_true()
+
+	assert_array(data.map(_snapshot)).is_equal(before)
+	for res in data:
+		for runtime_field in ["hp", "energy", "action_value"]:
+			assert_object(res.get(runtime_field)).override_failure_message(
+				"%s got a '%s' field" % [res, runtime_field]).is_null()
+
+
+## Every saved (exported) field of `res`, as text; objects by identity.
+func _snapshot(res: Resource) -> Dictionary:
+	var out := {}
+	for prop in res.get_property_list():
+		if prop.usage & PROPERTY_USAGE_STORAGE:
+			out[prop.name] = var_to_str(res.get(prop.name))
+	return out
 
 
 func test_taking_a_hit_gives_energy() -> void:

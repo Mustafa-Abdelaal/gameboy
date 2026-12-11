@@ -176,7 +176,8 @@ func _play(events: Array[BattleEvent]) -> void:
 	var gen := _generation
 	_choosing = false
 	_show_buttons_for(null)
-	_refresh_rings()
+	# The sim has already moved on to the next actor; rings come back on its TURN_STARTED.
+	_clear_rings()
 	for ev in events:
 		await _present(ev)
 		if gen != _generation:
@@ -204,24 +205,46 @@ func _next_turn() -> void:
 		if _autoplay_left <= 0:
 			_set_fast(false)  # the last autoplayed action plays at normal speed
 	if sim.is_player_turn():
-		var skill: SkillData = sim.usable_actions()[0]
+		var usable := sim.usable_actions()
+		if usable.is_empty():
+			_play(sim.skip_turn())
+			return
+		var skill: SkillData = usable[0]
 		_play(sim.perform(skill, sim.valid_targets(skill)[0]))
 	else:
 		_play(sim.run_enemy_turn())
 
 
+## Every await below can outlive the battle it belongs to (F9 or Restart
+## starts a new one meanwhile), so after each await it returns if the
+## generation changed, instead of touching the new battle's screen.
 func _present(ev: BattleEvent) -> void:
+	var gen := _generation
 	match ev.type:
 		BattleEvent.Type.TURN_STARTED:
 			await _return_lunger()
+			if gen != _generation:
+				return
 			_actor_label.text = "%s's turn" % ev.source.display_name
 			_refresh_turn_strip()
 			_refresh_rings()
 		BattleEvent.Type.ACTION_USED:
 			await _return_lunger()
+			if gen != _generation:
+				return
 			_banner.text = "%s: %s" % [ev.source.display_name, ev.skill.display_name]
 			_banner.visible = true
 			await _lunge(ev)
+		BattleEvent.Type.TURN_SKIPPED:
+			await _return_lunger()
+			if gen != _generation:
+				return
+			_banner.text = "%s: no usable action, turn skipped" % ev.source.display_name
+			_banner.visible = true
+			await _wait(config.after_action_pause)
+			if gen != _generation:
+				return
+			_banner.visible = false
 		BattleEvent.Type.DAMAGE_DEALT:
 			var font_size := config.crit_font_size if ev.is_crit else config.number_font_size
 			var text := ("%d!" if ev.is_crit else "%d") % ev.amount
@@ -241,6 +264,8 @@ func _present(ev: BattleEvent) -> void:
 			statuses[ev.target.key].set_energy(ev.value, ev.target.max_energy)
 		BattleEvent.Type.BATTLE_ENDED:
 			await _return_lunger()
+			if gen != _generation:
+				return
 			_show_end(ev.outcome)
 
 
@@ -259,10 +284,15 @@ func _lunge(ev: BattleEvent) -> void:
 func _return_lunger() -> void:
 	if _lunging == null:
 		return
+	var gen := _generation
 	var view := _lunging
 	_lunging = null
 	await view.move_to(view.home_position, config.lunge_return_duration).finished
+	if gen != _generation:
+		return
 	await _wait(config.after_action_pause)
+	if gen != _generation:
+		return
 	_banner.visible = false
 
 
@@ -272,7 +302,7 @@ func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int) 
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
-	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_color_override("font_outline_color", config.number_outline_color)
 	label.add_theme_constant_override("outline_size", config.number_outline_size)
 	_number_layer.add_child(label)
 	var point := _camera.unproject_position(views[unit.key].number_anchor())
@@ -297,6 +327,11 @@ func _refresh_turn_strip() -> void:
 
 ## Rings: the actor's in one color; while choosing, valid targets in another
 ## and the target Enter will hit (all of them for "hit everyone" skills) in a third.
+func _clear_rings() -> void:
+	for key: String in views:
+		views[key].set_ring(Color.TRANSPARENT)
+
+
 func _refresh_rings() -> void:
 	var actor := sim.current_actor()
 	var valid: Array[Combatant] = []
@@ -322,7 +357,12 @@ func _begin_player_choice() -> void:
 	var actor := sim.current_actor()
 	_show_buttons_for(actor)
 	var usable := sim.usable_actions()
-	_select_skill(usable[0] if not usable.is_empty() else null)
+	if usable.is_empty():
+		# Only bad data gets here (the validator flags a basic that costs skill points).
+		_choosing = false
+		_play(sim.skip_turn())
+		return
+	_select_skill(usable[0])
 
 
 func _show_buttons_for(actor: Combatant) -> void:

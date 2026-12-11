@@ -12,6 +12,15 @@ Windows `Godot.exe` path is written in but not yet tested on the PC.
 `tools/godot.sh` uses `$GODOT_BIN`, else `godot` or `godot4` on PATH, else stops with exit 127
 and a message. On WSL with a `.exe` it converts the project path with `wslpath -w`.
 
+On Windows (WSL calling Godot.exe):
+- Point `GODOT_BIN` at the console build, `Godot_v4.8-stable_win64_console.exe`, not the plain
+  `Godot_v4.8-stable_win64.exe`. The plain exe may not send its output back to WSL, and
+  `tools/verify.sh` scans that output for `SCRIPT ERROR` / `ERROR:` lines, so errors could slip
+  through. `tools/godot.sh` warns when `GODOT_BIN` is a `.exe` without "console" in its name.
+- `timeout` in WSL (used by `tools/verify.sh` for each step) may leave `Godot.exe` running on
+  Windows when it fires. Check with `tasklist.exe | grep -i godot`, stop it with
+  `taskkill.exe /IM <name from tasklist> /F`.
+
 | Command | Runs |
 |---|---|
 | `tools/godot.sh editor` | `godot --path <project> --editor` |

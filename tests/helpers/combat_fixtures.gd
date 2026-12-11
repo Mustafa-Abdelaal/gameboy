@@ -104,7 +104,7 @@ static func enemy(id: StringName, hp := 1000, atk := 100, def := 100, spd := 90)
 
 ## Plays one turn for whichever side is acting. The party uses a simple
 ## policy: ultimate if ready, else skill if affordable, else basic, on the
-## first valid target.
+## first valid target. With nothing usable the turn is skipped.
 static func play_turn(sim: BattleSim) -> Array[BattleEvent]:
 	if not sim.is_player_turn():
 		return sim.run_enemy_turn()
@@ -113,7 +113,7 @@ static func play_turn(sim: BattleSim) -> Array[BattleEvent]:
 		var s := actor.skill_of_kind(kind)
 		if s != null and sim.can_use(s):
 			return sim.perform(s, sim.valid_targets(s)[0])
-	return [] as Array[BattleEvent]
+	return sim.skip_turn()
 
 
 ## Plays until the battle ends or max_turns pass. Returns every event's describe() line.

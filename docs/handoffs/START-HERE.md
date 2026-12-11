@@ -20,10 +20,23 @@ title inside Godot stays "Untitled Roguelike RPG".
 ## 3. Tell the tools where Godot is
 Add this line to `~/.bashrc` (adjust the file name to what you unzipped), then open a new terminal:
 ```bash
-export GODOT_BIN="/mnt/f/DevTools/Godot/Godot_v4.8-stable_win64.exe"
+export GODOT_BIN="/mnt/f/DevTools/Godot/Godot_v4.8-stable_win64_console.exe"
 ```
+Point it at the **console** build, `Godot_v4.8-stable_win64_console.exe` (it ships in the same
+zip, next to the plain `Godot_v4.8-stable_win64.exe`). The plain exe may not send its output
+back to WSL, and `tools/verify.sh` reads that output to spot errors, so with the plain exe a
+broken script could pass unnoticed. `tools/godot.sh` prints a warning if `GODOT_BIN` is a
+`.exe` without "console" in its name.
+
 `tools/godot.sh` sees it is a `.exe` running under WSL and converts the project path to a
 Windows path for you.
+
+If a check times out, the `timeout` command in WSL stops only the WSL side and may leave
+Godot running on Windows. To check and stop it from WSL:
+```bash
+tasklist.exe | grep -i godot                              # lists any Godot still running
+taskkill.exe /IM Godot_v4.8-stable_win64_console.exe /F   # use the name tasklist showed
+```
 
 ## 4. Run every check
 ```bash

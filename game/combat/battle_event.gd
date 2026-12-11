@@ -11,6 +11,7 @@ extends RefCounted
 ## SKILL_POINTS_CHANGED  amount = change, value = new total
 ## ENERGY_CHANGED        target = unit, amount = change, value = new energy
 ## BATTLE_ENDED          outcome
+## TURN_SKIPPED          source = unit that had no usable action and lost its turn
 
 enum Type {
 	TURN_STARTED,
@@ -21,6 +22,7 @@ enum Type {
 	SKILL_POINTS_CHANGED,
 	ENERGY_CHANGED,
 	BATTLE_ENDED,
+	TURN_SKIPPED,
 }
 
 var type: Type

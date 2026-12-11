@@ -32,13 +32,19 @@ find_godot() {
 godot.sh: could not find Godot.
 Set GODOT_BIN to the Godot binary, for example in ~/.bashrc:
   Linux: export GODOT_BIN="$HOME/bin/Godot_v4.8-stable_linux.x86_64"
-  WSL:   export GODOT_BIN="/mnt/f/DevTools/Godot/Godot_v4.8-stable_win64.exe"
+  WSL:   export GODOT_BIN="/mnt/f/DevTools/Godot/Godot_v4.8-stable_win64_console.exe"
 or put a `godot` or `godot4` command on your PATH.
 MSG
   return 1
 }
 
 GODOT="$(find_godot)" || exit 127
+
+# The plain Windows exe may not send its output back to WSL, and verify.sh needs
+# that output to spot errors.
+if [[ "$GODOT" == *.exe ]] && [[ "$(basename "$GODOT")" != *[Cc]onsole* ]]; then
+  echo "godot.sh: warning: GODOT_BIN is not the console build; use Godot_v4.8-stable_win64_console.exe so output reaches WSL." >&2
+fi
 
 PROJECT_PATH="$PROJECT_DIR"
 if [[ "$GODOT" == *.exe ]] && grep -qi microsoft /proc/version 2>/dev/null; then

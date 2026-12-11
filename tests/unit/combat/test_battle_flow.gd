@@ -66,3 +66,46 @@ func test_same_seed_gives_the_same_battle() -> void:
 	assert_int(first.size()).is_greater(10)
 	assert_array(Array(second)).is_equal(Array(first))
 	assert_array(Array(other)).is_not_equal(Array(first))
+
+
+func test_all_enemies_skill_killing_the_last_enemies_wins() -> void:
+	var hero := F.hero(&"h", 1000, 500, 50, 200)
+	var a := F.enemy(&"a", 1, 10, 0, 100)
+	var b := F.enemy(&"b", 1, 10, 0, 100)
+	var sim := BattleSim.new([hero], [a, b], F.balance(), 1)
+	var skill := sim.current_actor().skill_of_kind(SkillData.Kind.SKILL)
+	assert_bool(skill.targets_opponents() and not skill.needs_target_choice()).is_true()
+	var events := sim.perform(skill)
+	assert_int(F.events_of(events, BattleEvent.Type.UNIT_DEFEATED).size()).is_equal(2)
+	var last: BattleEvent = events[-1]
+	assert_int(last.type).is_equal(BattleEvent.Type.BATTLE_ENDED)
+	assert_int(last.outcome).is_equal(BattleSim.Outcome.VICTORY)
+	assert_int(sim.outcome).is_equal(BattleSim.Outcome.VICTORY)
+
+
+## A hero whose every action costs skill points it doesn't have (bad data the
+## validator would flag) loses its turn instead of freezing the battle.
+func test_hero_with_no_usable_action_skips_the_turn() -> void:
+	var b := F.balance()
+	b.skill_point_start = 0
+	var hero := F.hero(&"h", 1000, 10, 50, 100)  # same speed: hero first, then the enemy
+	hero.basic.skill_point_change = -1
+	var foe := F.enemy(&"e", 100000, 10, 50, 100)
+	var sim := BattleSim.new([hero], [foe], b, 1)
+	assert_bool(sim.is_player_turn()).is_true()
+	assert_array(sim.usable_actions()).is_empty()
+	var events := sim.skip_turn()
+	assert_int(events[0].type).is_equal(BattleEvent.Type.TURN_SKIPPED)
+	assert_object(events[0].source).is_same(sim.party[0])
+	assert_int(events[-1].type).is_equal(BattleEvent.Type.TURN_STARTED)
+	assert_object(sim.current_actor()).is_same(sim.enemies[0])
+	assert_int(sim.turn_number).is_equal(2)
+	# The battle keeps going: play a few rounds with the skipping hero.
+	var lines := F.auto_play(sim, 10)
+	assert_bool(" ".join(lines).contains("TURN_SKIPPED src=" + sim.party[0].key)).is_true()
+
+
+func test_skip_turn_is_refused_when_an_action_is_usable() -> void:
+	var sim := BattleSim.new([F.hero(&"h", 1000, 10, 50, 200)], [F.enemy(&"e")], F.balance(), 1)
+	assert_array(sim.skip_turn()).is_empty()
+	assert_int(sim.turn_number).is_equal(1)
