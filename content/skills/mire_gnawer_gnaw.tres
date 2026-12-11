@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1_gdf13"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="2_jldvq"]
+[ext_resource type="Script" path="res://game/content_types/skill_data.gd" id="3_jl1eq"]
+
+[sub_resource type="Resource" id="Resource_fhlvc"]
+script = ExtResource("2_jldvq")
+multiplier = 1.0
+
+[resource]
+script = ExtResource("3_jl1eq")
+id = &"mire_gnawer_gnaw"
+display_name = "Gnaw"
+description = "Bites one hero."
+effects = Array[ExtResource("1_gdf13")]([SubResource("Resource_fhlvc")])

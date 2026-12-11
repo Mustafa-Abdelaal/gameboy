@@ -1,0 +1,138 @@
+class_name ContentRegistry
+extends RefCounted
+## Loads every resource file under res://content (all subfolders) and indexes
+## it by type (the script's class_name, e.g. "CharacterData") and by id.
+##
+## Uses ResourceLoader.list_directory, which also works in exported builds
+## (DirAccess does not see the remapped files there).
+##
+##   var registry := ContentRegistry.new()
+##   registry.load_all()
+##   var hero := registry.character(&"ashbrand")
+##
+## The game shares one registry through the `Content` autoload.
+
+const DEFAULT_ROOT := "res://content"
+const RESOURCE_EXTENSIONS := ["tres", "res"]
+const DEFAULT_BALANCE_ID := &"balance"
+const DEFAULT_SANDBOX_ID := &"sandbox"
+
+var root: String
+## Paths that failed to load during the last load_all().
+var failed_paths: PackedStringArray = []
+
+var _by_type: Dictionary = {}  # type name -> { id -> Resource }
+var _all: Array[Resource] = []
+
+
+func _init(content_root: String = DEFAULT_ROOT) -> void:
+	root = content_root
+
+
+## Loads everything, using Godot's resource cache.
+func load_all(cache_mode: ResourceLoader.CacheMode = ResourceLoader.CACHE_MODE_REUSE) -> void:
+	_by_type.clear()
+	_all.clear()
+	failed_paths.clear()
+	for path in list_files(root):
+		var res := ResourceLoader.load(path, "", cache_mode)
+		if res == null:
+			failed_paths.append(path)
+			continue
+		_all.append(res)
+		var id := id_of(res)
+		if id.is_empty():
+			continue
+		var type := type_name_of(res)
+		if not _by_type.has(type):
+			_by_type[type] = {}
+		_by_type[type][id] = res
+
+
+## Loads everything again from disk, skipping the cache for each file and the
+## files it points to, so edits made while the game runs show up. The returned
+## resources are new objects: fetch them from the registry again afterwards.
+func reload() -> void:
+	load_all(ResourceLoader.CACHE_MODE_IGNORE_DEEP)
+
+
+## The resource of `type` with `id`, or null.
+func find(type: StringName, id: StringName) -> Resource:
+	return _by_type.get(type, {}).get(id)
+
+
+## Every indexed resource of `type`.
+func all_of(type: StringName) -> Array[Resource]:
+	var result: Array[Resource] = []
+	result.assign(_by_type.get(type, {}).values())
+	return result
+
+
+func ids_of(type: StringName) -> Array[StringName]:
+	var result: Array[StringName] = []
+	result.assign(_by_type.get(type, {}).keys())
+	return result
+
+
+## Every resource that loaded, including ones without an id (for the validator).
+func all_resources() -> Array[Resource]:
+	return _all.duplicate()
+
+
+func character(id: StringName) -> CharacterData:
+	return find(&"CharacterData", id) as CharacterData
+
+
+func skill(id: StringName) -> SkillData:
+	return find(&"SkillData", id) as SkillData
+
+
+func skin(id: StringName) -> SkinData:
+	return find(&"SkinData", id) as SkinData
+
+
+func enemy(id: StringName) -> EnemyData:
+	return find(&"EnemyData", id) as EnemyData
+
+
+func encounter(id: StringName) -> EncounterData:
+	return find(&"EncounterData", id) as EncounterData
+
+
+func balance(id: StringName = DEFAULT_BALANCE_ID) -> BalanceConfig:
+	return find(&"BalanceConfig", id) as BalanceConfig
+
+
+func sandbox(id: StringName = DEFAULT_SANDBOX_ID) -> SandboxConfig:
+	return find(&"SandboxConfig", id) as SandboxConfig
+
+
+## The class_name of the resource's script, or the built-in class name.
+static func type_name_of(res: Resource) -> StringName:
+	var script := res.get_script() as Script
+	if script != null and not script.get_global_name().is_empty():
+		return script.get_global_name()
+	return StringName(res.get_class())
+
+
+## The resource's `id` field, or "" when it has none.
+static func id_of(res: Resource) -> StringName:
+	var value = res.get("id")
+	return StringName(value) if value is StringName or value is String else &""
+
+
+## Every resource file under `dir_path`, sorted, through ResourceLoader so it
+## also works in exported builds.
+static func list_files(dir_path: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	_collect(dir_path, out)
+	out.sort()
+	return out
+
+
+static func _collect(dir_path: String, out: PackedStringArray) -> void:
+	for entry in ResourceLoader.list_directory(dir_path):
+		if entry.ends_with("/"):
+			_collect(dir_path.path_join(entry.trim_suffix("/")), out)
+		elif entry.get_extension() in RESOURCE_EXTENSIONS:
+			out.append(dir_path.path_join(entry))

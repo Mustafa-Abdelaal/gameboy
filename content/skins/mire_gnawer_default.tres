@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="1_83egq"]
+
+[resource]
+script = ExtResource("1_83egq")
+id = &"mire_gnawer_default"
+display_name = "Mire Gnawer"
+placeholder_color = Color(0.45, 0.35, 0.2, 1)

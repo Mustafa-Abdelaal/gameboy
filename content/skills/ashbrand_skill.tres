@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1_xte8o"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="2_oagem"]
+[ext_resource type="Script" path="res://game/content_types/skill_data.gd" id="3_u1prt"]
+
+[sub_resource type="Resource" id="Resource_0eoph"]
+script = ExtResource("2_oagem")
+multiplier = 0.8
+
+[resource]
+script = ExtResource("3_u1prt")
+id = &"ashbrand_skill"
+display_name = "Wildfire Sweep"
+description = "A wide arc of flame that hits every enemy."
+kind = 1
+skill_point_change = -1
+energy_gain = 30
+target_rule = 1
+effects = Array[ExtResource("1_xte8o")]([SubResource("Resource_0eoph")])

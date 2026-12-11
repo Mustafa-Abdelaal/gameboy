@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="1_2f2yh"]
+
+[resource]
+script = ExtResource("1_2f2yh")
+id = &"ashbrand_soot"
+display_name = "Ashbrand (Soot)"
+placeholder_color = Color(0.25, 0.22, 0.22, 1)

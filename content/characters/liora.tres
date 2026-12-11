@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Resource" path="res://content/skills/liora_basic.tres" id="1_dmmvu"]
+[ext_resource type="Resource" path="res://content/skins/liora_default.tres" id="2_wweu1"]
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="3_o70on"]
+[ext_resource type="Resource" path="res://content/skills/liora_skill.tres" id="4_c0t1v"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="5_t4aal"]
+[ext_resource type="Resource" path="res://content/skins/liora_dawn.tres" id="6_ytge4"]
+[ext_resource type="Resource" path="res://content/skills/liora_ultimate.tres" id="7_ds5mt"]
+
+[resource]
+script = ExtResource("3_o70on")
+id = &"liora"
+display_name = "Liora Fen"
+description = "A marsh healer. Support: her skill heals one ally."
+max_hp = 1050
+attack = 100
+defense = 70
+speed = 100
+max_energy = 100
+basic = ExtResource("1_dmmvu")
+skill = ExtResource("4_c0t1v")
+ultimate = ExtResource("7_ds5mt")
+default_skin = ExtResource("2_wweu1")
+skins = Array[ExtResource("5_t4aal")]([ExtResource("2_wweu1"), ExtResource("6_ytge4")])

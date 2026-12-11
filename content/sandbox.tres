@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SandboxConfig" format=3]
+
+[ext_resource type="Resource" path="res://content/encounters/bog_ambush.tres" id="1_omvnw"]
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="2_wvsth"]
+[ext_resource type="Resource" path="res://content/characters/ashbrand.tres" id="3_qv6d2"]
+[ext_resource type="Resource" path="res://content/characters/liora.tres" id="4_sxhh7"]
+[ext_resource type="Script" path="res://game/content_types/sandbox_config.gd" id="5_gmvgl"]
+
+[resource]
+script = ExtResource("5_gmvgl")
+id = &"sandbox"
+party = Array[ExtResource("2_wvsth")]([ExtResource("3_qv6d2"), ExtResource("4_sxhh7")])
+encounter = ExtResource("1_omvnw")
+rng_seed = 12345

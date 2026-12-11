@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1_fru1j"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="2_hkg8j"]
+[ext_resource type="Script" path="res://game/content_types/skill_data.gd" id="3_y84s0"]
+
+[sub_resource type="Resource" id="Resource_hwv8t"]
+script = ExtResource("2_hkg8j")
+multiplier = 0.6
+
+[resource]
+script = ExtResource("3_y84s0")
+id = &"hollow_sentinel_stomp"
+display_name = "Quake Stomp"
+description = "Shakes the ground under every hero."
+kind = 1
+target_rule = 1
+effects = Array[ExtResource("1_fru1j")]([SubResource("Resource_hwv8t")])

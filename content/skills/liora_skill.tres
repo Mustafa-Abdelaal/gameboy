@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1_m40ih"]
+[ext_resource type="Script" path="res://game/content_types/heal_effect.gd" id="2_unbwc"]
+[ext_resource type="Script" path="res://game/content_types/skill_data.gd" id="3_8mbhq"]
+
+[sub_resource type="Resource" id="Resource_yytph"]
+script = ExtResource("2_unbwc")
+scale_with = 1
+multiplier = 0.25
+
+[resource]
+script = ExtResource("3_8mbhq")
+id = &"liora_skill"
+display_name = "Mending Bloom"
+description = "Heals one ally by part of their max HP."
+kind = 1
+skill_point_change = -1
+energy_gain = 30
+target_rule = 3
+effects = Array[ExtResource("1_m40ih")]([SubResource("Resource_yytph")])

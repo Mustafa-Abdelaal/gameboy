@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1_git1x"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="2_4cv5h"]
+[ext_resource type="Script" path="res://game/content_types/skill_data.gd" id="3_rss6x"]
+
+[sub_resource type="Resource" id="Resource_lfsy2"]
+script = ExtResource("2_4cv5h")
+multiplier = 2.0
+
+[resource]
+script = ExtResource("3_rss6x")
+id = &"ashbrand_ultimate"
+display_name = "Ashfall"
+description = "Rains burning ash on every enemy."
+kind = 2
+energy_gain = 5
+energy_cost = 120
+target_rule = 1
+effects = Array[ExtResource("1_git1x")]([SubResource("Resource_lfsy2")])

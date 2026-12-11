@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Resource" path="res://content/skills/ashbrand_basic.tres" id="1_ryqk8"]
+[ext_resource type="Resource" path="res://content/skins/ashbrand_default.tres" id="2_7r7mm"]
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="3_jwuhk"]
+[ext_resource type="Resource" path="res://content/skills/ashbrand_skill.tres" id="4_x6ac0"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="5_dh6n8"]
+[ext_resource type="Resource" path="res://content/skins/ashbrand_soot.tres" id="6_u70up"]
+[ext_resource type="Resource" path="res://content/skills/ashbrand_ultimate.tres" id="7_p0vil"]
+
+[resource]
+script = ExtResource("3_jwuhk")
+id = &"ashbrand"
+display_name = "Kael Ashbrand"
+description = "A swordsman who fights with fire. Damage dealer: his skill hits every enemy."
+max_hp = 950
+attack = 150
+defense = 60
+speed = 105
+max_energy = 120
+basic = ExtResource("1_ryqk8")
+skill = ExtResource("4_x6ac0")
+ultimate = ExtResource("7_p0vil")
+default_skin = ExtResource("2_7r7mm")
+skins = Array[ExtResource("5_dh6n8")]([ExtResource("2_7r7mm"), ExtResource("6_u70up")])

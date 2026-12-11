@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1_n5et7"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="2_1ijsd"]
+[ext_resource type="Script" path="res://game/content_types/skill_data.gd" id="3_4bvkl"]
+
+[sub_resource type="Resource" id="Resource_cd3uk"]
+script = ExtResource("2_1ijsd")
+multiplier = 1.2
+
+[resource]
+script = ExtResource("3_4bvkl")
+id = &"hollow_sentinel_slam"
+display_name = "Crushing Slam"
+description = "A heavy blow on one hero."
+effects = Array[ExtResource("1_n5et7")]([SubResource("Resource_cd3uk")])

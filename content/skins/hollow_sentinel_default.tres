@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="1_yl8qs"]
+
+[resource]
+script = ExtResource("1_yl8qs")
+id = &"hollow_sentinel_default"
+display_name = "Hollow Sentinel"
+placeholder_color = Color(0.55, 0.58, 0.65, 1)

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="1_73haa"]
+
+[resource]
+script = ExtResource("1_73haa")
+id = &"liora_default"
+display_name = "Liora (Moss)"
+placeholder_color = Color(0.3, 0.75, 0.4, 1)

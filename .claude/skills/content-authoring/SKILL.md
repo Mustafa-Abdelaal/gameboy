@@ -1,0 +1,97 @@
+---
+name: content-authoring
+description: How to add or change characters, skills, skins, enemies, encounters, the test battle and balance numbers using only .tres data files under content/, how to run the content validator, and the no-numbers-in-code rule with its `# tune-ok` escape. Use before touching anything in content/ or game/content_types/.
+---
+
+# Adding game content with data files only
+
+Every gameplay number lives in a `.tres` file under `content/`. You never edit a `.gd` file to
+add a character or change balance. Open a file in the Godot Inspector (double-click it in the
+FileSystem dock) or edit the text directly; both are fine.
+
+## Where things live
+
+| Folder | Holds | Type |
+|---|---|---|
+| `content/balance/balance.tres` | Global tuning (skill points, turn order, defense, crits, energy per hit) | `BalanceConfig` |
+| `content/characters/` | Heroes | `CharacterData` |
+| `content/skills/` | Basic attacks, skills, ultimates (hero and enemy) | `SkillData` |
+| `content/skins/` | Looks | `SkinData` |
+| `content/enemies/` | Enemy types | `EnemyData` |
+| `content/encounters/` | Fights (a list of enemies) | `EncounterData` |
+| `content/sandbox.tres` | The test battle the battle scene opens | `SandboxConfig` |
+
+Each file has an `id`. Ids must be unique within a type (a skin and a character may share one).
+Files point at each other by path, so one skill file can be used by several characters.
+
+## Add a skill
+1. In Godot: FileSystem, right-click `content/skills/`, New Resource, pick `SkillData`, save as
+   `<owner>_<name>.tres`. Or copy an existing skill file and change it.
+2. Fill in `id`, `display_name`, `description`, `kind` (BASIC, SKILL or ULTIMATE), `target_rule`.
+3. Costs: `skill_point_change` (+1 for a basic that gives a point, -1 for a skill that spends
+   one), `energy_gain` (energy the user gets after using it), `energy_cost` (ultimates only).
+4. Add at least one effect to `effects`: `DamageEffect` (multiplier of the caster's attack)
+   or `HealEffect` (multiplier of the caster's attack or of the target's max HP, pick with
+   `scale_with`). Effects can be stored inside the skill file.
+
+## Add a skin
+New `SkinData` in `content/skins/`: `id`, `display_name`, `placeholder_color` (the capsule
+color for now). `model_scene` and `portrait` are optional. Skins are looks only; they cannot
+change stats.
+
+## Add a character
+1. Make its three skills and at least one skin first.
+2. New `CharacterData` in `content/characters/`: `id`, `display_name`, `description`,
+   stats (`max_hp`, `attack`, `defense`, `speed`, `max_energy`), drag the skills into
+   `basic`, `skill`, `ultimate`.
+3. Add every skin to `skins`, and set `default_skin` to one of them.
+4. To try them in a battle, add the character to `party` in `content/sandbox.tres`.
+
+## Add an enemy
+New `EnemyData` in `content/enemies/`: stats, one or more skills (target rules are from the
+enemy's view: SINGLE_ENEMY hits a hero), and a `skin`. Enemies have no energy and ignore skill
+points, so their skills should cost neither. The AI picks a random usable skill and target.
+
+## Add an encounter, and pick the test battle
+New `EncounterData` in `content/encounters/` with the enemies in battle-position order (the
+same enemy can appear twice). Then point `encounter` in `content/sandbox.tres` at it. Change
+`rng_seed` there to get a different (but repeatable) battle.
+
+## Change the balance
+Edit `content/balance/balance.tres`. The fields:
+- `skill_point_max`, `skill_point_start`: the party's shared skill points.
+- `action_value_base`: turn order. A unit's wait is `action_value_base / speed`; only the ratio
+  between speeds really matters.
+- `defense_constant`: damage after defense is `raw x (1 - def / (def + defense_constant))`.
+  Bigger means defense matters less.
+- `base_crit_chance` (0 to 1), `base_crit_multiplier`, `minimum_damage`.
+- `energy_on_hit_taken`: energy a unit gets each time it is hit.
+
+## Check your data
+```bash
+tools/godot.sh headless --script res://tools/validate_content.gd
+```
+It prints one line per problem (duplicate or empty ids, missing skills, skills with no effects,
+HP, attack or speed at 0, a default skin that isn't in the skins list, an encounter with no
+enemies, an empty party, impossible balance values) and exits 1 if there are any.
+`tools/verify.sh` runs it too, along with everything else.
+
+While the game runs, `Content.reload()` re-reads every file, so edited numbers can be tried
+without restarting (the battle scene will bind it to a debug key).
+
+## The no-numbers-in-code rule
+`tools/check_magic_numbers.sh` (part of `tools/verify.sh`) fails if any `.gd` file in
+`game/combat/` or `game/content_types/` contains a number other than 0, 1, 0.0 or 1.0. Numbers
+inside strings and comments are ignored. If a number is truly not gameplay (an array index, a
+count for a debug tool), end the line with the comment `# tune-ok` and it is skipped. If you
+are unsure whether it is gameplay, it is: add a field to the right data type and put the
+value in a `.tres` file.
+
+## When you add a new field or type
+- New field on an existing type: give it no real default (0, empty), set it in every `.tres`
+  that needs it, and add a check to `game/content/content_validator.gd` if a wrong value
+  would break a battle.
+- New resource type: a class in `game/content_types/` with `class_name`, an `id` field, and
+  its checks in `ContentValidator`. The registry picks it up by its `class_name` automatically.
+- New kind of effect: a subclass of `EffectData` that overrides `apply()` (use the helpers on
+  `EffectContext` so damage and healing follow the shared rules) and `validate()`.

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1_rmxra"]
+[ext_resource type="Script" path="res://game/content_types/skill_data.gd" id="2_i6art"]
+[ext_resource type="Resource" path="res://content/skills/hollow_sentinel_slam.tres" id="3_i0uuf"]
+[ext_resource type="Resource" path="res://content/skills/hollow_sentinel_stomp.tres" id="4_vnflv"]
+[ext_resource type="Resource" path="res://content/skins/hollow_sentinel_default.tres" id="5_j2nvl"]
+
+[resource]
+script = ExtResource("1_rmxra")
+id = &"hollow_sentinel"
+display_name = "Hollow Sentinel"
+max_hp = 900
+attack = 110
+defense = 80
+speed = 80
+skills = Array[ExtResource("2_i6art")]([ExtResource("3_i0uuf"), ExtResource("4_vnflv")])
+skin = ExtResource("5_j2nvl")

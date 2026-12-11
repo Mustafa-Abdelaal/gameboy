@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1_scfev"]
+[ext_resource type="Script" path="res://game/content_types/skill_data.gd" id="2_n8dwl"]
+[ext_resource type="Resource" path="res://content/skills/mire_gnawer_gnaw.tres" id="3_k5e6l"]
+[ext_resource type="Resource" path="res://content/skins/mire_gnawer_default.tres" id="4_vh45l"]
+
+[resource]
+script = ExtResource("1_scfev")
+id = &"mire_gnawer"
+display_name = "Mire Gnawer"
+max_hp = 500
+attack = 90
+defense = 30
+speed = 95
+skills = Array[ExtResource("2_n8dwl")]([ExtResource("3_k5e6l")])
+skin = ExtResource("4_vh45l")

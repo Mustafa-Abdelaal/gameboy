@@ -7,7 +7,9 @@ One command runs every automated check: `tools/verify.sh`. It must end with `RES
 1. **Static checks** (automatic, in verify.sh): headless import of the project, then
    `tools/check_scripts.gd` loads every `.gd` and `.tscn` under `game/`, `tests/`, `tools/` and
    `content/`. Catches parse errors and broken scene references. `tools/validate_content.gd`
-   checks the data in `content/` (a stub for now: it only checks that each `.tres` loads).
+   checks the data in `content/` (ids, required skills, stats, skins, encounters; the checks are in
+   `game/content/content_validator.gd`). `tools/check_magic_numbers.sh` fails if combat code or
+   data classes contain gameplay numbers (see the `content-authoring` skill).
 2. **Logic tests** (automatic): GdUnit4 tests of plain classes, such as the combat rules.
    Fast, no rendering. This is where most tests should be.
 3. **Scene and integration tests** (automatic): GdUnit4 tests that load a scene and check its
@@ -22,7 +24,8 @@ character off screen or text overlapping. Visual changes need level 4.
 ## Writing tests
 - Files go in `tests/`, named `test_*.gd`, and `extends GdUnitTestSuite`.
 - Test methods are named `test_*`. Use `auto_free()` on nodes you create.
-- Example: `tests/unit/test_smoke.gd`.
+- Example: `tests/unit/test_smoke.gd`. Combat tests are in `tests/unit/combat/`; they build
+  their own data with `tests/helpers/combat_fixtures.gd` so shipped balance changes don't break them.
 - Run one file: `tools/test.sh res://tests/unit/test_smoke.gd`.
 
 ## Why GdUnit4 (and its version)

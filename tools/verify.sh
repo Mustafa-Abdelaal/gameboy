@@ -3,7 +3,8 @@
 #   1. import     headless import of the whole project
 #   2. scripts    load every .gd script and .tscn scene (parse errors, broken references)
 #   3. content    validate the gameplay data in content/
-#   4. tests      the GdUnit4 test suite
+#   4. numbers    no gameplay numbers in combat code (tools/check_magic_numbers.sh)
+#   5. tests      the GdUnit4 test suite
 #
 # Godot often exits 0 even when a script has errors, so each step's output is
 # also scanned for "SCRIPT ERROR", "Parse Error" and "ERROR:".
@@ -51,6 +52,7 @@ run_step() {
 run_step import  "$ROOT/tools/godot.sh" import
 run_step scripts "$ROOT/tools/godot.sh" headless --script res://tools/check_scripts.gd
 run_step content "$ROOT/tools/godot.sh" headless --script res://tools/validate_content.gd
+run_step numbers "$ROOT/tools/check_magic_numbers.sh"
 run_step tests   "$ROOT/tools/test.sh"
 
 echo

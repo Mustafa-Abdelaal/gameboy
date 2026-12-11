@@ -1,0 +1,85 @@
+extends GdUnitTestSuite
+## The content validator catches bad data. Bad resources are built here in
+## code; nothing bad is ever added to content/.
+
+const F := preload("res://tests/helpers/combat_fixtures.gd")
+
+
+func _valid_set() -> Array:
+	var hero := F.hero(&"h")
+	var foe := F.enemy(&"e")
+	var enc := EncounterData.new()
+	enc.id = &"enc"
+	enc.enemies = [foe] as Array[EnemyData]
+	var sb := SandboxConfig.new()
+	sb.id = &"sb"
+	sb.party = [hero] as Array[CharacterData]
+	sb.encounter = enc
+	return [F.balance(), hero, foe, enc, sb, hero.basic, hero.skill, hero.ultimate, hero.default_skin]
+
+
+func _problems_contain(resources: Array, text: String) -> void:
+	var problems := ContentValidator.validate(resources)
+	assert_bool(" | ".join(problems).contains(text)).override_failure_message(
+		"expected a problem containing '%s', got: %s" % [text, problems]).is_true()
+
+
+func test_valid_data_has_no_problems() -> void:
+	assert_array(Array(ContentValidator.validate(_valid_set()))).is_empty()
+
+
+func test_catches_duplicate_id() -> void:
+	var resources := _valid_set()
+	var copy := F.skin(&"h_skin")  # same id as the hero's default skin
+	resources.append(copy)
+	_problems_contain(resources, "duplicate id")
+
+
+func test_same_id_in_different_types_is_fine() -> void:
+	var resources := _valid_set()
+	resources.append(F.skin(&"h"))  # a SkinData called "h" next to CharacterData "h"
+	assert_array(Array(ContentValidator.validate(resources))).is_empty()
+
+
+func test_catches_missing_skill() -> void:
+	var hero := F.hero(&"h")
+	hero.ultimate = null
+	_problems_contain([hero], "missing ultimate skill")
+
+
+func test_catches_skill_without_effects() -> void:
+	var hero := F.hero(&"h")
+	hero.basic.effects.clear()
+	_problems_contain([hero], "has no effects")
+
+
+func test_catches_empty_id() -> void:
+	var hero := F.hero(&"h")
+	hero.id = &""
+	_problems_contain([hero], "id is empty")
+
+
+func test_catches_bad_stats() -> void:
+	var hero := F.hero(&"h", 0)
+	var foe := F.enemy(&"e", 100, 100, 100, 0)
+	var problems := " | ".join(ContentValidator.validate([hero, foe]))
+	assert_str(problems).contains("max_hp must be above 0")
+	assert_str(problems).contains("speed must be above 0")
+
+
+func test_catches_default_skin_problems() -> void:
+	var hero := F.hero(&"h")
+	hero.skins = [F.skin(&"other")] as Array[SkinData]
+	_problems_contain([hero], "default_skin is not in its skins list")
+	hero.default_skin = null
+	_problems_contain([hero], "default_skin is empty")
+
+
+func test_catches_empty_encounter_and_party() -> void:
+	var enc := EncounterData.new()
+	enc.id = &"enc"
+	var sb := SandboxConfig.new()
+	sb.id = &"sb"
+	sb.encounter = enc
+	_problems_contain([enc], "has no enemies")
+	_problems_contain([sb], "party is empty")

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BalanceConfig" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/balance_config.gd" id="1_5hr0q"]
+
+[resource]
+script = ExtResource("1_5hr0q")
+id = &"balance"
+skill_point_max = 5
+skill_point_start = 3
+action_value_base = 10000.0
+defense_constant = 200.0
+base_crit_chance = 0.1
+base_crit_multiplier = 1.5
+minimum_damage = 1
+energy_on_hit_taken = 10

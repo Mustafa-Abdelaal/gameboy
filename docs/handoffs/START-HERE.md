@@ -44,10 +44,17 @@ and Quit. The GdUnit4 panel in the editor runs tests too.
 - Docs: vision, roadmap, architecture plan, testing, two decision records, asset list.
 - Claude setup: `CLAUDE.md`, the `godot-cli` skill, the `visual-qa` agent.
 
+## Combat core (first half of M1): done
+- The battle rules run as plain classes in `game/combat/` and are tested headless.
+- All numbers are in `content/` (two placeholder heroes, two enemies, one encounter, the
+  balance file). Pick the test battle by editing `content/sandbox.tres`.
+- How to add content with data only: `.claude/skills/content-authoring/SKILL.md`.
+- How the pieces fit: `docs/architecture.md`.
+
 ## What's next (milestone M1, the first battle sandbox)
-The combat rules as plain classes (speed-based turn order, basic attack and skill, shared skill
-points, energy), all numbers in `content/` data files, and capsule placeholders standing at fixed
-battle positions. See `docs/roadmap.md`.
+The 3D battle scene on top of the combat core: capsule placeholders at fixed battle positions,
+action buttons, target picking, a turn-order strip, damage numbers, win and lose screens.
+See `docs/roadmap.md`.
 
 ## Not yet checked on Windows
 Everything was verified on Linux with the Linux Godot binary. Running the Windows `Godot.exe`
