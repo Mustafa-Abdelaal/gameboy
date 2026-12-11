@@ -1,7 +1,7 @@
 # Start here (for the owner, on the Windows PC)
 
-Summary: the project skeleton is built and its checks pass on Linux. Clone it, point the tools
-at your Godot.exe, run one check, open the editor.
+Summary: the first playable battle (milestone M1) is built and its checks pass on Linux. Clone
+it, point the tools at your Godot.exe, run one check, then press F5 and fight.
 
 ## 1. Get Godot
 Download **Godot 4.8-stable, standard build (not .NET)**, Windows 64-bit, from
@@ -11,10 +11,11 @@ Use exactly 4.8-stable so everyone's files match.
 ## 2. Clone the repo (inside WSL2 Ubuntu)
 ```bash
 cd /mnt/f/Projects
-git clone <repo url> roguelike-rpg
-cd roguelike-rpg
+git clone <repo url> gameboy
+cd gameboy
 ```
-(There is no remote yet; until then copy the folder over.)
+The GitHub repo is named `gameboy`, so the folder is `/mnt/f/Projects/gameboy`. The game's
+title inside Godot stays "Untitled Roguelike RPG".
 
 ## 3. Tell the tools where Godot is
 Add this line to `~/.bashrc` (adjust the file name to what you unzipped), then open a new terminal:
@@ -34,8 +35,8 @@ It should end with `RESULT: PASSED`. The first run takes longer because Godot im
 ```bash
 tools/godot.sh editor
 ```
-Press F5 (or `tools/godot.sh run`) to play: the menu has Start (opens an empty battle stage)
-and Quit. The GdUnit4 panel in the editor runs tests too.
+Press F5 (or `tools/godot.sh run`) to play: the menu has Start (opens the battle) and Quit.
+The GdUnit4 panel in the editor runs tests too.
 
 ## What's done (milestone M0, the foundation)
 - Godot project with a main menu and an empty 3D battle stage.
@@ -51,10 +52,35 @@ and Quit. The GdUnit4 panel in the editor runs tests too.
 - How to add content with data only: `.claude/skills/content-authoring/SKILL.md`.
 - How the pieces fit: `docs/architecture.md`.
 
-## What's next (milestone M1, the first battle sandbox)
-The 3D battle scene on top of the combat core: capsule placeholders at fixed battle positions,
-action buttons, target picking, a turn-order strip, damage numbers, win and lose screens.
-See `docs/roadmap.md`.
+## Playable now: the first battle (M1 done)
+Two heroes (capsules on the left) fight two enemies (capsules on the right). The small black
+box on each capsule is its face, so you can see they face each other.
+
+How to play:
+- When it is a hero's turn, the bottom bar shows Basic, Skill and Ultimate with their names and
+  costs (SP = the party's shared skill points; the ultimate needs a full energy bar). Greyed
+  out means you can't use it right now.
+- Click a button to choose the action. Rings show who it can hit: white is the current target,
+  red the other choices (yellow is whoever's turn it is).
+- Click a ringed unit to use the action on it, or press Enter (or Confirm) to use it on the
+  white-ringed one. Healing skills aim at your heroes and pick the most hurt one by default.
+- Enemies act by themselves after a short pause. The strip at the top shows the next 8 turns.
+- Win or lose, the end screen offers Restart (same battle) and Main Menu.
+
+Tweaking while it runs:
+- Change numbers in `content/` (balance, skills, characters, `sandbox.tres`) or the look and
+  timings in `content/presentation/battle_presentation.tres`, save, then press **F9** in the
+  battle: everything reloads and the battle restarts ("Content reloaded" appears).
+- `tools/godot.sh run -- --autoplay=6` starts the game; open the battle and it plays its first
+  6 actions by itself. Screenshots of a battle in progress:
+  `tools/screenshot.sh /tmp/mid.png res://game/battle/battle.tscn 2 --autoplay=6`.
+
+## What's next (milestone M2, presentation)
+Real character models and animations instead of capsules, using free Mixamo characters and
+animations (idle, attack, hit, defeat). A skin's `model_scene` already replaces the capsule
+when it is set (`game/battle/combatant_view.gd`), so the first step is importing one Mixamo
+character, making a scene for it, pointing a skin at it, and playing its animations from the
+same events the capsules use now. Log every asset in `docs/assets.md`. See `docs/roadmap.md`.
 
 ## Not yet checked on Windows
 Everything was verified on Linux with the Linux Godot binary. Running the Windows `Godot.exe`

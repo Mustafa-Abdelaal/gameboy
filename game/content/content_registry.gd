@@ -16,6 +16,7 @@ const DEFAULT_ROOT := "res://content"
 const RESOURCE_EXTENSIONS := ["tres", "res"]
 const DEFAULT_BALANCE_ID := &"balance"
 const DEFAULT_SANDBOX_ID := &"sandbox"
+const DEFAULT_PRESENTATION_ID := &"battle"
 
 var root: String
 ## Paths that failed to load during the last load_all().
@@ -105,6 +106,10 @@ func balance(id: StringName = DEFAULT_BALANCE_ID) -> BalanceConfig:
 
 func sandbox(id: StringName = DEFAULT_SANDBOX_ID) -> SandboxConfig:
 	return find(&"SandboxConfig", id) as SandboxConfig
+
+
+func presentation(id: StringName = DEFAULT_PRESENTATION_ID) -> BattlePresentationConfig:
+	return find(&"BattlePresentationConfig", id) as BattlePresentationConfig
 
 
 ## The class_name of the resource's script, or the built-in class name.

@@ -38,6 +38,11 @@ The script must `extends SceneTree`, do its work in `_initialize()`, and call `q
 - The PNG is window-sized: 1280x720 (the window size override in `project.godot`), while the
   design resolution is 1920x1080 with `canvas_items` stretch.
 - Open the PNG with the Read tool to look at it.
+- A battle mid-fight: add `--autoplay=<n>` after the frames, e.g.
+  `tools/screenshot.sh /tmp/mid.png res://game/battle/battle.tscn 2 --autoplay=5`. The battle
+  plays n actions by itself (fast; the last one at normal speed), the tool waits for its
+  `autoplay_finished` signal, then waits the frames. Few frames (2) keep the last damage
+  numbers on screen. A large n (1000) plays to the end screen.
 
 ## Reading Godot errors
 - `SCRIPT ERROR: Parse Error: <message>` followed by `at: GDScript::reload (res://path.gd:LINE)`:

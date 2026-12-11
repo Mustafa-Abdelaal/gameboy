@@ -24,7 +24,9 @@ character off screen or text overlapping. Visual changes need level 4.
 ## Writing tests
 - Files go in `tests/`, named `test_*.gd`, and `extends GdUnitTestSuite`.
 - Test methods are named `test_*`. Use `auto_free()` on nodes you create.
-- Example: `tests/unit/test_smoke.gd`. Combat tests are in `tests/unit/combat/`; they build
+- Example: `tests/unit/test_smoke.gd`. Scene example: `tests/integration/test_battle_scene.gd`
+  loads the battle, sets `autoplay_actions` and a large `autoplay_time_scale`, and waits for
+  the `battle_finished` signal; it plays a whole battle in about a second, headless. Combat tests are in `tests/unit/combat/`; they build
   their own data with `tests/helpers/combat_fixtures.gd` so shipped balance changes don't break them.
 - Run one file: `tools/test.sh res://tests/unit/test_smoke.gd`.
 

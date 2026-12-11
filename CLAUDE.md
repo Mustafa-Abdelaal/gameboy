@@ -35,7 +35,8 @@ Vision: `docs/product/vision.md`. Milestones and status: `docs/roadmap.md`.
 
 - Godot 4.8-stable, standard build (not .NET), GDScript only, Forward+ renderer.
 - Tests: GdUnit4 6.2.3, vendored in `addons/gdUnit4` (see `docs/testing.md`).
-- Developed on Windows 10: Claude Code in WSL2 Ubuntu, repo at `/mnt/f/Projects/roguelike-rpg`,
+- Developed on Windows 10: Claude Code in WSL2 Ubuntu, repo at `/mnt/f/Projects/gameboy`
+  (the GitHub repo is named `gameboy`),
   Godot is the Windows `Godot.exe` called from WSL through `tools/godot.sh`.
   The owner's global `windows-wsl` skill covers WSL paths and calling `.exe` files.
 
@@ -51,12 +52,16 @@ Vision: `docs/product/vision.md`. Milestones and status: `docs/roadmap.md`.
 | `addons/` | Third-party Godot add-ons (GdUnit4). Don't edit them |
 | `docs/` | Vision, roadmap, architecture, testing, decisions, asset list, handoffs |
 
-## Simulation and presentation stay apart (planned; the combat work builds it)
+## Simulation and presentation stay apart
 
-Combat logic runs as plain GDScript classes (no nodes, no scenes) that take the battle state
-and emit events such as "unit A used skill X on B for 120 damage". Scenes only play those
-events back as animations and numbers. So the rules can be tested headless in milliseconds,
-and visuals can change without touching the rules. Details: `docs/architecture.md`.
+The rules run in `BattleSim` (`game/combat/`), plain GDScript classes with no nodes, which
+return events such as "unit A used skill X on B for 120 damage". The battle scene
+(`game/battle/battle.tscn`) never works out gameplay: it asks the sim what is allowed, sends
+the player's choice, and plays the returned events back one at a time (lunges, flashes,
+damage numbers, HP bars). Its look and timing numbers (positions, camera, tween times, colors)
+are data too, in `content/presentation/battle_presentation.tres`. So the rules are tested
+headless in milliseconds, and visuals change without touching the rules. Details:
+`docs/architecture.md`.
 
 ## Commands
 
@@ -70,7 +75,9 @@ Set `GODOT_BIN` first (see `docs/handoffs/START-HERE.md`). The `godot-cli` skill
 | `tools/godot.sh editor` | Open the Godot editor on this project |
 | `tools/godot.sh run` | Run the game |
 | `tools/godot.sh headless <args>` | Run Godot headless with any args |
-| `tools/screenshot.sh <out.png> [res://scene.tscn] [frames]` | Save a PNG of a scene (needs a display) |
+| `tools/screenshot.sh <out.png> [res://scene.tscn] [frames] [--autoplay=<n>]` | Save a PNG of a scene (needs a display). `--autoplay=<n>` makes the battle play n actions by itself first, fast |
+| `tools/godot.sh run -- --autoplay=<n>` | Run the game; the battle plays its first n actions by itself (heroes use their first usable action on the first valid target) |
+| F9 in a battle | Debug hot reload: re-reads every file in `content/` and restarts the battle with the new data ("Content reloaded" appears) |
 
 ## How to build a feature
 

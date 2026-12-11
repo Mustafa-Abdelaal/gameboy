@@ -83,3 +83,18 @@ func test_catches_empty_encounter_and_party() -> void:
 	sb.encounter = enc
 	_problems_contain([enc], "has no enemies")
 	_problems_contain([sb], "party is empty")
+
+
+func test_shipped_presentation_config_is_valid() -> void:
+	var config: BattlePresentationConfig = load("res://content/presentation/battle_presentation.tres")
+	assert_array(Array(ContentValidator.validate([config]))).is_empty()
+
+
+func test_catches_bad_presentation_values() -> void:
+	var config: BattlePresentationConfig = load("res://content/presentation/battle_presentation.tres").duplicate()
+	config.lunge_duration = 0.0
+	config.lunge_fraction = 2.0
+	config.autoplay_time_scale = 0.5
+	_problems_contain([config], "lunge_duration must be above 0")
+	_problems_contain([config], "lunge_fraction must be between 0 and 1")
+	_problems_contain([config], "autoplay_time_scale must be at least 1")

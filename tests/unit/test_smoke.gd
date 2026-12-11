@@ -2,7 +2,7 @@ extends GdUnitTestSuite
 ## Smoke test: the project boots and the main menu has the buttons we expect.
 
 const MENU_SCENE := "res://game/main/main_menu.tscn"
-const BATTLE_SCENE := "res://game/battle/battle_placeholder.tscn"
+const BATTLE_SCENE := "res://game/battle/battle.tscn"
 
 
 func test_project_has_working_title() -> void:

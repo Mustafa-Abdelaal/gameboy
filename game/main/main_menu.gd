@@ -1,7 +1,7 @@
 extends Control
-## Main menu: Start opens the battle placeholder, Quit closes the game.
+## Main menu: Start opens the battle, Quit closes the game.
 
-const BATTLE_SCENE := "res://game/battle/battle_placeholder.tscn"
+const BATTLE_SCENE := "res://game/battle/battle.tscn"
 
 @onready var _start_button: Button = %StartButton
 @onready var _quit_button: Button = %QuitButton

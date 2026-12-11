@@ -5,8 +5,8 @@ Status values: **done**, **in progress**, **next**, **planned**.
 | Milestone | What it delivers | Status |
 |---|---|---|
 | M0 Foundation | Godot project, main menu, empty battle scene, `tools/` scripts, verify, tests, screenshots, docs | done |
-| M1 First battle sandbox | Combat rules as plain classes (speed turn order, basic attack / skill, skill points, energy), data in `content/`, capsule placeholders at fixed positions, win and lose | in progress (see below) |
-| M2 Presentation | Placeholder models, animations, hit reactions, damage numbers, camera moves | planned |
+| M1 First battle sandbox | Combat rules as plain classes (speed turn order, basic attack / skill, skill points, energy), data in `content/`, capsule placeholders at fixed positions, win and lose | done |
+| M2 Presentation | Real character models and animations (Mixamo first), hit reactions, camera moves | next |
 | M3 Skills and effects | Skill targeting, effects, buffs and debuffs, energy and ultimates in full | planned |
 | M4 Menus and roster | Menus, character roster, team select, skins | planned |
 | M5 The roguelike run | Encounters, currency, shop, saving a run | planned |
@@ -20,9 +20,12 @@ Status values: **done**, **in progress**, **next**, **planned**.
   order by speed, shared skill points, energy and ultimates, damage with defense and crits,
   healing, enemy AI, victory and defeat, same seed gives the same battle) and its events;
   the no-numbers-in-code check; tests for all of it.
-- **next**: the 3D battle scene that plays the events back: capsules at fixed positions,
-  action buttons, target picking, turn-order strip, damage numbers, win and lose screens,
-  a hot-reload debug key.
+- **done**: the 3D battle scene that plays the events back: capsules at fixed positions
+  facing each other, HP and energy bars, skill points, action buttons with costs, target
+  picking with rings and a default target (Enter), the turn-order strip, lunges, hit flashes,
+  damage, crit and heal numbers, defeated units sinking, enemy turns on their own, victory and
+  defeat screens with Restart and Main Menu, F9 hot reload, `--autoplay=<n>` for screenshots
+  and tests. Its look and timings are data (`content/presentation/battle_presentation.tres`).
 
 ## Open decisions for later
 - Git LFS for large binary assets (models, audio). Not used yet; revisit when assets grow.

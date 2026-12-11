@@ -20,6 +20,7 @@ FileSystem dock) or edit the text directly; both are fine.
 | `content/enemies/` | Enemy types | `EnemyData` |
 | `content/encounters/` | Fights (a list of enemies) | `EncounterData` |
 | `content/sandbox.tres` | The test battle the battle scene opens | `SandboxConfig` |
+| `content/presentation/battle_presentation.tres` | How the battle looks: positions, camera, animation times, colors, number sizes | `BattlePresentationConfig` |
 
 Each file has an `id`. Ids must be unique within a type (a skin and a character may share one).
 Files point at each other by path, so one skill file can be used by several characters.
@@ -76,12 +77,14 @@ HP, attack or speed at 0, a default skin that isn't in the skins list, an encoun
 enemies, an empty party, impossible balance values) and exits 1 if there are any.
 `tools/verify.sh` runs it too, along with everything else.
 
-While the game runs, `Content.reload()` re-reads every file, so edited numbers can be tried
-without restarting (the battle scene will bind it to a debug key).
+While the game runs, press **F9** in the battle: `Content.reload()` re-reads every file
+(including the presentation file) and the battle restarts with the new numbers.
 
 ## The no-numbers-in-code rule
 `tools/check_magic_numbers.sh` (part of `tools/verify.sh`) fails if any `.gd` file in
-`game/combat/` or `game/content_types/` contains a number other than 0, 1, 0.0 or 1.0. Numbers
+`game/combat/`, `game/content_types/` or `game/battle/` contains a number other than 0, 1,
+0.0 or 1.0. In the battle scene, layout numbers go in the `.tscn` files and tweakable ones
+(timings, positions, colors) in `content/presentation/battle_presentation.tres`. Numbers
 inside strings and comments are ignored. If a number is truly not gameplay (an array index, a
 count for a debug tool), end the line with the comment `# tune-ok` and it is skipped. If you
 are unsure whether it is gameplay, it is: add a field to the right data type and put the

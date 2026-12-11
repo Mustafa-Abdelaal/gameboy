@@ -3,13 +3,16 @@
 # .tres file under content/ (see CLAUDE.md), so the owner can rebalance by
 # editing data only.
 #
-# Scans the .gd files in game/combat/ and game/content_types/ for number
+# Scans the .gd files in game/combat/, game/content_types/ and game/battle/
+# (the battle scene's presentation code) for number
 # literals other than 0, 1, 0.0 and 1.0 (-1 counts as 1, the minus is an
 # operator). Text inside "..." or '...' strings and after # comments is ignored.
 # A line ending with the comment "# tune-ok" is skipped: use it only for numbers
 # that are not gameplay (an array index, a UI count).
 #
-# Usage: tools/check_magic_numbers.sh [folder ...]   (default: the two above)
+# Usage: tools/check_magic_numbers.sh [folder ...]   (default: the three above)
+# Layout numbers (sizes, margins, font sizes) belong in the .tscn files; tweakable
+# presentation numbers in content/presentation/battle_presentation.tres.
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || exit 1
@@ -17,7 +20,7 @@ cd "$ROOT" || exit 1
 if [[ $# -gt 0 ]]; then
   DIRS=("$@")
 else
-  DIRS=(game/combat game/content_types)
+  DIRS=(game/combat game/content_types game/battle)
 fi
 
 files=()

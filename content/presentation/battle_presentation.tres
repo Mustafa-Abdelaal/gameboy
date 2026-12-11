@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattlePresentationConfig" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/battle_presentation_config.gd" id="1_bpres"]
+
+[resource]
+script = ExtResource("1_bpres")
+id = &"battle"
+party_center = Vector3(-3.4, 0, 0.6)
+enemy_center = Vector3(3.4, 0, 0.6)
+party_slot_spacing = Vector3(-0.7, 0, 2.4)
+enemy_slot_spacing = Vector3(0.7, 0, 2.4)
+camera_position = Vector3(0, 3.6, 8.6)
+camera_look_at = Vector3(0, 0.9, 0.2)
+camera_fov = 45.0
+capsule_height = 1.8
+capsule_radius = 0.4
+status_height = 2.3
+number_height = 1.6
+lunge_fraction = 0.6
+lunge_duration = 0.22
+lunge_return_duration = 0.2
+hit_flash_duration = 0.18
+hp_bar_duration = 0.35
+number_float_time = 1.1
+defeat_duration = 0.6
+defeat_sink_depth = 1.2
+enemy_turn_delay = 0.6
+after_action_pause = 0.25
+toast_duration = 1.8
+autoplay_time_scale = 8.0
+number_rise = 90.0
+number_font_size = 44
+crit_font_size = 68
+number_outline_size = 10
+turn_preview_count = 8
+damage_color = Color(1, 0.92, 0.85, 1)
+crit_color = Color(1, 0.55, 0.15, 1)
+heal_color = Color(0.4, 1, 0.45, 1)
+hit_flash_color = Color(1, 1, 1, 1)
+party_hp_color = Color(0.35, 0.8, 0.45, 1)
+enemy_hp_color = Color(0.9, 0.3, 0.3, 1)
+energy_color = Color(0.35, 0.65, 1, 1)
+turn_strip_darken = 0.45
+bar_background_color = Color(0.08, 0.08, 0.1, 0.85)
+actor_ring_color = Color(1, 0.85, 0.2, 1)
+target_ring_color = Color(0.9, 0.35, 0.35, 1)
+selected_ring_color = Color(1, 1, 1, 1)
+victory_color = Color(1, 0.85, 0.3, 1)
+defeat_color = Color(0.85, 0.3, 0.3, 1)

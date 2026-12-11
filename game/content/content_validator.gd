@@ -24,6 +24,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_sandbox(res, problems)
 		elif res is BalanceConfig:
 			_check_balance(res, problems)
+		elif res is BattlePresentationConfig:
+			_check_presentation(res, problems)
 		if res is Resource and res.get("id") != null and ContentRegistry.id_of(res).is_empty():
 			problems.append("%s: id is empty" % _label(res))
 	return problems
@@ -136,3 +138,26 @@ static func _check_balance(b: BalanceConfig, problems: PackedStringArray) -> voi
 		problems.append("%s: base_crit_multiplier must be at least 1" % _label(b))
 	if b.minimum_damage < 0 or b.energy_on_hit_taken < 0:
 		problems.append("%s: minimum_damage and energy_on_hit_taken must not be negative" % _label(b))
+
+
+static func _check_presentation(p: BattlePresentationConfig, problems: PackedStringArray) -> void:
+	var must_be_positive := {
+		"camera_fov": p.camera_fov, "capsule_height": p.capsule_height,
+		"capsule_radius": p.capsule_radius, "lunge_duration": p.lunge_duration,
+		"lunge_return_duration": p.lunge_return_duration, "hit_flash_duration": p.hit_flash_duration,
+		"hp_bar_duration": p.hp_bar_duration, "number_float_time": p.number_float_time,
+		"defeat_duration": p.defeat_duration, "toast_duration": p.toast_duration,
+		"number_font_size": p.number_font_size, "crit_font_size": p.crit_font_size,
+		"turn_preview_count": p.turn_preview_count,
+	}
+	for field in must_be_positive:
+		if must_be_positive[field] <= 0:
+			problems.append("%s: %s must be above 0" % [_label(p), field])
+	if p.enemy_turn_delay < 0 or p.after_action_pause < 0 or p.defeat_sink_depth < 0:
+		problems.append("%s: enemy_turn_delay, after_action_pause and defeat_sink_depth must not be negative" % _label(p))
+	if p.lunge_fraction < 0 or p.lunge_fraction > 1:
+		problems.append("%s: lunge_fraction must be between 0 and 1" % _label(p))
+	if p.autoplay_time_scale < 1:
+		problems.append("%s: autoplay_time_scale must be at least 1" % _label(p))
+	if p.camera_position.is_equal_approx(p.camera_look_at):
+		problems.append("%s: camera_position and camera_look_at must differ" % _label(p))

@@ -1,0 +1,59 @@
+class_name UnitStatus
+extends VBoxContainer
+## The name, HP bar and (for heroes) energy bar drawn over one unit. The
+## battle scene moves it to follow the unit and feeds it values from events.
+
+var _config: BattlePresentationConfig
+var _hp_tween: Tween
+
+@onready var _name_label: Label = %NameLabel
+@onready var _hp_bar: ProgressBar = %HpBar
+@onready var _hp_label: Label = %HpLabel
+@onready var _energy_bar: ProgressBar = %EnergyBar
+@onready var _energy_label: Label = %EnergyLabel
+
+
+func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
+	_config = config
+	name = unit.key
+	_name_label.text = unit.display_name
+	_style_bar(_hp_bar, config.party_hp_color if unit.is_party() else config.enemy_hp_color)
+	_style_bar(_energy_bar, config.energy_color)
+	_hp_bar.max_value = unit.max_hp
+	_hp_bar.value = unit.hp
+	_hp_label.text = "%d / %d" % [unit.hp, unit.max_hp]
+	_energy_bar.visible = unit.max_energy > 0
+	set_energy(unit.energy, unit.max_energy)
+
+
+## Animates the HP bar to `value` (the HP after the hit or heal).
+func set_hp(value: int, max_hp: int) -> void:
+	_hp_label.text = "%d / %d" % [value, max_hp]
+	if _hp_tween != null:
+		_hp_tween.kill()
+	_hp_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_hp_tween.tween_property(_hp_bar, "value", float(value), _config.hp_bar_duration)
+
+
+func set_energy(value: int, max_energy: int) -> void:
+	_energy_bar.max_value = max_energy
+	_energy_bar.value = value
+	_energy_label.text = "Energy %d / %d" % [value, max_energy]
+
+
+func play_defeat() -> void:
+	create_tween().tween_property(self, "modulate:a", 0.0, _config.defeat_duration)
+
+
+## Places the widget so its bottom middle sits on `screen_point`.
+func follow(screen_point: Vector2) -> void:
+	position = screen_point - Vector2(size.x / 2.0, size.y)  # tune-ok
+
+
+func _style_bar(bar: ProgressBar, fill_color: Color) -> void:
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = fill_color
+	var background := StyleBoxFlat.new()
+	background.bg_color = _config.bar_background_color
+	bar.add_theme_stylebox_override("fill", fill)
+	bar.add_theme_stylebox_override("background", background)
