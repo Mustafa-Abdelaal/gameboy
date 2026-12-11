@@ -1,0 +1,150 @@
+# Untitled Roguelike RPG
+
+A turn-based roguelike RPG. Characters act in an order set by their speed, and the roguelike mode is a series of fights on a node map with a shop between them. This file is the glossary only: what each game word means.
+
+## Language
+
+### Characters and where they stand
+
+**Roster**:
+Every character a player owns. It can grow very large.
+_Avoid_: collection, party (as a word for the whole pool)
+
+**Squad**:
+The characters a player brings into a fight, spread over the front row, back row and support zone.
+_Avoid_: party, team, deck
+
+**Front row**:
+The characters who fight right now and take turns. Normal limit: 5 slots.
+_Avoid_: frontline, active
+
+**Back row**:
+Characters waiting behind the front row, who can be swapped in. From the back row a character can use their assist and their ultimate. Normal limit: 8 slots.
+_Avoid_: bench, reserve
+
+**Support zone**:
+The place for characters who are in neither row. From there a character uses their support skill: a permanent buff for the squad, or a skill that charges and then fires. A supporter takes no turns, has no ultimate, is never hit and does not keep the squad alive. The support zone is set when the squad is chosen and does not change during a fight. Normal limit: 3 slots.
+_Avoid_: support row, buffer slot
+
+**Slot limits**:
+The numbers of front row, back row and support slots. They are the normal limits and can grow through effects or account progression. A new account starts with only the front row, holding 3 characters. The demo has no accounts, so its front row holds 4 slots.
+
+**Role**:
+Which of the three places a character is standing in (front row, back row, support zone). Every character has a move set for each role, so one character can be used in three ways.
+_Avoid_: class, type
+
+### Fighting
+
+**Move**:
+Anything a character can do: a basic attack, light attack, heavy attack, ultimate, assist or support skill.
+_Avoid_: skill (as a general word), ability, action
+
+**Basic attack**:
+The front-row move that earns skill points. It does not have to deal damage.
+
+**Light attack / heavy attack**:
+Two front-row moves that normally cost the same skill points, give the same energy, and have about the same total damage. A light attack splits that damage over many small hits, a heavy attack over a few big ones. These are guidelines, not rules: a character can have a very weak light attack or a heavy attack that costs more, if that fits who they are. The player chooses between basic, light and heavy each turn. Either can also heal, shield or mix damage with healing.
+
+**Assist**:
+A character's back-row move. A back-row character with an assist takes turns in the speed order like anyone else and uses it on their own turn, without the player clicking: it plays itself and picks its own target. It gives the character energy and never costs or earns skill points. A back-row character with no assist takes no turns.
+
+**Swap**:
+A front-row character uses their turn to trade places with one back-row character of the player's choice. It costs no skill points and has no limit. The newcomer starts a fresh full countdown from their own speed. A swap never leaves a front-row slot empty.
+_Avoid_: tag, rotate
+
+**Step in**:
+When a front-row character is defeated, the player may bring in a living back-row character for free, at once. It is not a swap and uses no turn. The defeated character takes the back-row slot.
+
+**Support skill**:
+A character's support-zone move. It is either a **support buff** or a charging skill, never both. A character with no support skill cannot be placed in the support zone.
+
+**Support buff**:
+A permanent boost a supporter gives the whole squad (front and back row) for as long as they stand in the support zone: attack, defense or max HP, as a percentage of the base stat. It is not a status: it has no timer, is never cleared and cannot be removed. It adds up with statuses on the same base stat.
+_Avoid_: aura, passive
+
+**Charge**:
+The bar of a charging support. It fills from things that happen in the fight (hits landed, Light or Heavy moves used, damage dealt, enemies defeated), only from the squad's own moves and never from a support skill. When it is full the skill fires by itself, and leftover charge carries over with no limit, so one big move can fire it several times. It starts at 0 each fight and survives from wave to wave.
+_Avoid_: cooldown, meter
+
+**Enemy wave**:
+A group of enemies. The first five stand on the field; the rest queue behind them and step in when one is defeated. A wave is **cleared** when all of its enemies are defeated, and the next wave starts after a short pause. Waves grow in size as the run goes on.
+_Avoid_: round, stage
+
+**Speed**:
+A character's number that decides how soon they act again. Fast characters act more often than slow ones.
+
+**Hit count**:
+How many separate hits one move deals. Total damage is split across the hits, and each hit rolls its own critical hit.
+
+**Hit weights**:
+The share of a move's damage that each of its hits carries. Equal by default; a move can give its last hit a bigger share to be a finisher.
+
+**Move total**:
+The sum of the damage dealt by every hit of one move, shown on screen as it grows. A hit can deal 0 damage, because the minimum damage per hit is 0.
+
+**Damage dealt**:
+The damage number shown on screen for one hit, after defense, shields, damage reductions and critical hits. It is not reduced for overkill (hitting an enemy with more damage than it has HP left). Effects that depend on damage dealt, such as healing a share of it, use this number.
+
+**Flat damage cut**:
+A number an enemy subtracts from every hit it takes, after percentage defense. Many small hits pay it many times, a few big hits pay it few times, so it favors heavy attacks.
+
+**Status**:
+A timed effect on one character in a battle. A good one is a buff, a bad one a debuff. It lasts a number of the affected character's own turns, can stack up to a limit, and is removed when the character is defeated or the wave ends. The first statuses are attack and defense up or down, damage over time, shield and taunt. A hit that deals 0 damage applies no status.
+_Avoid_: effect (an effect is one part of a move, see ADR 0002), aura
+
+**Shield**:
+A status that holds a pool of absorb points. Damage that gets past defense and the flat damage cut eats the shield before it touches HP.
+
+**Taunt**:
+A status that forces the other side's single-target moves onto the taunting character. Moves that hit everyone ignore it.
+
+**Damage over time**:
+A status that hurts the character at the start of each of their own turns. It ignores defense and the flat damage cut, can kill, and a shield absorbs it.
+
+**Skill point**:
+A shared pool the whole squad draws on. Some moves earn points and others spend them.
+
+**Energy**:
+A bar each character fills by acting and being hit. A full bar unlocks their ultimate.
+
+**Ultimate**:
+A character's strongest move. It can be used at any time, from the front row or the back row, by clicking the character's icon, and it does not use up their turn. If something is still happening on screen, it waits in the action queue and fires when everything ahead of it has finished.
+
+**Action queue**:
+The one line that every action in a fight waits in: a move on someone's turn, an ultimate the player clicked, and later follow-up attacks and counters. Actions resolve one at a time, in order. An action that triggers another puts it at the back of the queue.
+_Avoid_: stack, interrupt
+
+**Give up**:
+The way to leave a fight early, from the pause menu. It ends the run at once, and the result so far counts.
+
+**Best result**:
+The one saved record of the best endless run on this computer. More waves cleared wins; on a tie, more enemies defeated wins.
+
+**Wave reward**:
+The choice offered after each cleared wave in endless mode: three cards, and the player picks exactly one. One card is always a heal for the whole squad. The others are random squad upgrades, or, when a character is defeated, a card that revives one character. An upgrade is a permanent boost for the rest of the run, and picking it again stacks it. Skill points go back to their starting value between waves, energy is kept, and HP only recovers through the heal card.
+_Avoid_: loot, drop, buff (a buff is a good status, a timed effect in battle, a later feature)
+
+### Modes
+
+**Endless mode**:
+The simple first mode: choose your characters and fight enemy waves that keep coming. It is the first playable demo's game mode. It has no winning end: it stops when the whole squad is defeated, and the result is the number of waves cleared and the number of enemies defeated. The best result is saved on the computer.
+
+**Run**:
+The roguelike mode, added later: a path over a node map, with fights and a shop where the player buys and upgrades characters. The run starts with random starter characters.
+
+**Node map**:
+The branching map of a run, where each node is a fight, shop or other stop and the player picks the route.
+
+**Shop**:
+Where a run's characters are bought and upgraded between fights.
+
+### Project stages
+
+**Phase**:
+One step of the game's plan that ends in a playable game with a substantial addition over the last phase.
+
+**Feature**:
+One piece of a phase that adds something to the game.
+
+**Demo**:
+The first phase's playable game: menu, settings, quit, team select, front-row fights with enemy waves in endless mode.

@@ -18,9 +18,12 @@ energy amounts, damage-formula constants) lives in data files under `content/`, 
 
 The owner's own original turn-based roguelike RPG, built to learn game development.
 Combat is inspired by the style of Honkai: Star Rail: turn order from each character's speed,
-a basic attack / skill / ultimate per character, a skill-point pool shared by the team, and
-energy that fills up to unlock the ultimate. Around the fights sits a roguelike run: a series
-of encounters with a currency and a shop between fights (planned, the owner designs the details).
+a basic / light / heavy attack and an ultimate per front-row character (moves have hit counts),
+a skill-point pool shared by the squad, and energy that fills up to unlock the ultimate. Every
+character can also have a back-row assist and a support-zone skill. Around the fights sits a
+roguelike run: a node map with a shop where characters are bought and upgraded (planned, the
+owner designs the details). The glossary is `CONTEXT.md`; the plan is `docs/roadmap.md` and
+`docs/wayfinder/map.md`.
 
 It is NOT a clone. Never put Star Rail character names, art, models, music, ripped assets
 or mode names in this repo. Working title "Untitled Roguelike RPG" (set in `project.godot`).
@@ -93,12 +96,22 @@ Set `GODOT_BIN` first (see `docs/handoffs/START-HERE.md`). The `godot-cli` skill
 9. Update the docs: roadmap status, architecture if it changed, a decision record for real
    choices, and the handoff note in `docs/handoffs/`.
 
+## Planning: wayfinder
+
+Big design questions are decided on a map before any code is written. The map lives in
+`docs/wayfinder/` (how it works: `docs/wayfinder/README.md`). Chart it with `/wayfinder`,
+work its tickets one per session, then turn a cleared phase into a spec with `to-spec`.
+Never invent design the owner hasn't decided (run structure, original characters, the
+meaning of a skill or effect); raise it as a ticket instead. The planning skills in
+`.claude/skills/` (`wayfinder`, `grilling`, `domain-modeling`, `research`, `prototype`,
+`to-spec`, `to-tickets`, `handoff`) are unedited outside copies; don't edit them.
+
 ## Agents and skills
 
 - The owner's global agents (`finder`, `researcher`, `implementer`, `implementer-hard`,
   `code-reviewer`, `test-runner`) come from their global setup. Don't copy them into this repo.
-- This repo adds only the `visual-qa` agent (screenshots and a visual checklist) and the
-  `godot-cli` skill.
+- This repo adds the `visual-qa` agent (screenshots and a visual checklist), the `godot-cli`
+  and `content-authoring` skills, and the planning skills listed above.
 
 ## Assets
 

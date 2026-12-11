@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PROTOTYPE (throwaway): battle screen layout, ticket 06</title>
+<!--
+  PROTOTYPE, THROWAWAY. Question (wayfinder ticket 06): where does each piece of the battle screen sit,
+  and does the layout still work when the back row (8) and support zone (3) arrive?
+  Three structurally different layouts on the same fake battle, switch with the arrows at the bottom
+  (or the left/right keys, or #variant=B in the address). Every number here is a placeholder, not a game decision.
+  Nothing here is saved or connected to the game.
+-->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0d12;color:#e8ecf4;font-family:system-ui,Segoe UI,sans-serif;overflow:hidden;height:100vh}
+#toolbar{position:fixed;top:0;left:0;right:0;height:40px;background:#161a24;border-bottom:1px solid #2a3142;display:flex;gap:10px;align-items:center;padding:0 12px;font-size:13px;z-index:50}
+#toolbar button{background:#242b3d;color:#e8ecf4;border:1px solid #3a4560;border-radius:4px;padding:4px 10px;cursor:pointer;font-size:13px}
+#toolbar button.on{background:#3b5bdb;border-color:#5c7cfa}
+#toolbar .sep{width:1px;height:22px;background:#3a4560}
+#toolbar .lbl{color:#8b95ad}
+#viewport{position:absolute;top:40px;left:0;right:0;bottom:48px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{position:relative;width:1280px;height:720px;flex:none;transform-origin:center center;overflow:hidden;
+  background:linear-gradient(#27324d 0,#3b4a6b 42%,#566681 42.1%,#2c3447 100%);border:1px solid #000}
+#floor{position:absolute;left:0;right:0;top:300px;bottom:0;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.10),rgba(0,0,0,.35))}
+#world{position:absolute;inset:0;transform-origin:0 0}
+#hud{position:absolute;inset:0;pointer-events:none}
+#hud .hit,#hud button,#hud .click{pointer-events:auto}
+#switcher{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);background:#fff;color:#111;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.6);display:flex;align-items:center;gap:14px;padding:6px 14px;font-size:14px;font-weight:600;z-index:60}
+#switcher button{background:#222;color:#fff;border:0;border-radius:50%;width:30px;height:30px;font-size:16px;cursor:pointer}
+/* figures */
+.unit{position:absolute;width:56px;height:170px;transform-origin:50% 100%}
+.unit .body{position:absolute;left:6px;right:6px;bottom:0;top:34px;border-radius:26px 26px 14px 14px;background:var(--c);box-shadow:inset -8px -6px 0 rgba(0,0,0,.28),0 6px 10px rgba(0,0,0,.5)}
+.unit .head{position:absolute;left:12px;right:12px;top:6px;height:34px;border-radius:50%;background:var(--c);filter:brightness(1.15);box-shadow:inset -5px -4px 0 rgba(0,0,0,.25)}
+.unit .shadow{position:absolute;left:-6px;right:-6px;bottom:-8px;height:18px;border-radius:50%;background:rgba(0,0,0,.45)}
+.unit.dead{opacity:.25;filter:grayscale(1)}
+.unit.active .shadow{background:rgba(255,220,80,.85);box-shadow:0 0 18px 6px rgba(255,220,80,.7)}
+.unit.target-ok{cursor:pointer}
+.unit.target-ok .shadow{background:rgba(255,80,80,.85);box-shadow:0 0 18px 6px rgba(255,80,80,.7)}
+.unit .over{position:absolute;left:50%;bottom:172px;transform:translateX(-50%);width:84px;pointer-events:none}
+.unit .over.click{pointer-events:auto}
+.bar{height:7px;background:#000a;border-radius:4px;overflow:hidden;margin-top:2px;border:1px solid #0008}
+.bar>i{display:block;height:100%}
+.hp>i{background:#3fc86a}.hp.foe>i{background:#e8504a}.en>i{background:#f0b429}
+.ring{width:30px;height:30px;border-radius:50%;margin:0 auto 3px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;background:conic-gradient(#f0b429 var(--p),#2a3142 0);position:relative}
+.ring::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#12161f}
+.ring span{position:relative;z-index:1}
+.ring.full{box-shadow:0 0 12px 3px #f0b429;animation:pulse 1s infinite alternate;cursor:pointer}
+@keyframes pulse{to{box-shadow:0 0 20px 7px #ffd45a}}
+/* floating numbers */
+.num{position:absolute;font-weight:800;font-size:30px;text-shadow:0 0 4px #000,0 2px 0 #000;pointer-events:none;animation:rise 1.1s ease-out forwards;white-space:nowrap}
+.num.dmg{color:#fff}.num.crit{color:#ffd45a;font-size:44px}.num.heal{color:#6bf08e}
+.num small{font-size:14px;font-weight:600;color:#cfe}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-70px)}}
+/* shared HUD pieces */
+.panel{background:rgba(14,18,28,.88);border:1px solid #38425c;border-radius:8px}
+.chip{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:var(--c);border:3px solid #4d7cff;color:#fff;text-shadow:0 1px 2px #000;flex:none;position:relative}
+.chip.foe{border-color:#e8504a}
+.chip.now{width:54px;height:54px;border-color:#ffd45a;box-shadow:0 0 10px #ffd45a}
+.chip.dead{opacity:.3}
+.chip.mini{width:30px;height:30px;font-size:11px;border-width:2px}
+.chip.tiny{width:26px;height:26px;font-size:10px;border-width:2px}
+.sp{display:flex;gap:4px;align-items:center}
+.sp i{display:block;width:16px;height:16px;transform:rotate(45deg);border:2px solid #7a8cff;background:transparent}
+.sp i.f{background:#7a8cff;box-shadow:0 0 6px #7a8cff}
+.btn{background:#242b3d;border:2px solid #5c7cfa;color:#fff;border-radius:8px;cursor:pointer;font-weight:700;text-align:left;padding:8px 12px;line-height:1.15}
+.btn small{display:block;font-weight:500;font-size:12px;color:#aab6d8;margin-top:2px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sel{background:#3b5bdb}
+.btn.basic{border-color:#4cc38a}.btn.light{border-color:#5c7cfa}.btn.heavy{border-color:#ff9f43}
+.hint{color:#ffd45a;font-weight:700;text-shadow:0 1px 2px #000}
+.card{display:flex;gap:8px;align-items:center;padding:6px 8px;border:2px solid #38425c;border-radius:8px;background:#141a29;cursor:pointer;position:relative}
+.card.act{border-color:#ffd45a;box-shadow:0 0 10px #ffd45a66}
+.card .nm{font-size:13px;font-weight:700}
+.card .bars{flex:1;min-width:0}
+.card.ult{border-color:#f0b429;box-shadow:0 0 12px #f0b429aa}
+.card .ultTag{position:absolute;right:6px;top:4px;font-size:10px;font-weight:800;color:#111;background:#f0b429;border-radius:3px;padding:1px 4px}
+.tag{font-size:11px;color:#8b95ad;text-transform:uppercase;letter-spacing:.06em}
+.slotlbl{font-size:11px;color:#8b95ad}
+/* variant A */
+.A .tl{position:absolute;left:16px;top:12px;padding:8px 12px}
+.A .turns{position:absolute;left:50%;transform:translateX(-50%);top:10px;padding:8px 14px;display:flex;gap:8px;align-items:center}
+.A .tr{position:absolute;right:16px;top:12px;padding:8px 12px;text-align:right;font-size:13px}
+.A .bottom{position:absolute;left:0;right:0;bottom:0;padding:10px 16px;display:flex;gap:16px;align-items:flex-end;background:linear-gradient(transparent,rgba(8,10,16,.92) 35%)}
+.A .cards{display:flex;gap:8px;flex:1}
+.A .cards .card{flex:1;min-width:0;flex-direction:column;align-items:stretch;gap:3px}
+.A .cards .card .top{display:flex;gap:6px;align-items:center}
+.A .moves{display:flex;gap:8px}
+.A .moves .btn{width:132px;height:84px;font-size:18px}
+.A .hintline{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--hb,150px)}
+.A .later{display:flex;gap:18px;margin-bottom:8px;align-items:center}
+.A .later .grp{display:flex;gap:4px;align-items:center}
+/* variant D: the owner's pick, revised: cards bottom-left, SP between cards and moves, round move buttons bottom right, turn order left, support right */
+.D .turnsL{position:absolute;left:10px;top:60px;padding:8px 6px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.D .wave{position:absolute;right:16px;top:12px;padding:6px 10px;text-align:right;font-size:13px}
+.D .supcol{position:absolute;right:12px;top:200px;padding:8px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.D .bottom{position:absolute;left:0;right:0;bottom:0;padding:10px 16px;display:flex;gap:14px;align-items:flex-end;background:linear-gradient(transparent,rgba(8,10,16,.92) 35%)}
+.D .cards{display:flex;gap:8px;flex:1}
+.D .cards .card{flex:1;min-width:0;padding:8px 10px;gap:8px}
+.D .eico{width:58px;height:58px;border-radius:50%;background:conic-gradient(#f0b429 var(--p),#2a3142 0);display:flex;align-items:center;justify-content:center;flex:none}
+.D .eico .chip{width:48px;height:48px;border:0;font-size:18px}
+.D .eico.full{box-shadow:0 0 14px 4px #f0b429;animation:pulse 1s infinite alternate}
+.D .eico.sm{width:34px;height:34px}.D .eico.sm .chip{width:28px;height:28px;font-size:11px}
+.D .spbox{width:128px;padding:8px 10px;text-align:center;flex:none;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.D .spbox .big{font-size:26px;font-weight:800;line-height:1}
+.D .spbox .sp{flex-wrap:wrap;justify-content:center;gap:6px;width:100px;margin:0 auto}
+.D .spbox .sp i{width:14px;height:14px}
+.D .mvspace{width:320px;flex:none}
+.D .mv{position:absolute;right:14px;bottom:12px;width:320px;height:210px}
+.D .cir{position:absolute;border-radius:50%;border:4px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;color:#fff;cursor:pointer;background:radial-gradient(circle at 35% 30%,#47557a,#161c2e);box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.D .cir small{font-size:11px;font-weight:600;color:#c6d0ee;line-height:1.2}
+.D .cir.basic{border-color:#4cc38a}.D .cir.light{border-color:#5c7cfa}.D .cir.heavy{border-color:#ff9f43}
+.D .cir.sel{outline:4px solid #ffd45a}
+.D .cir:disabled{opacity:.4;cursor:not-allowed}
+.D .backrow{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:6px}
+.D .bcard{display:flex;gap:4px;align-items:center;padding:3px 4px;border:1px solid #38425c;border-radius:6px;background:#141a29}
+.D .bb{flex:1;min-width:0}.D .bn{font-size:10px;font-weight:700}.D .bf{display:flex;gap:2px;font-size:9px;color:#6bf08e;height:11px}.D .bf b.d{color:#ff7b72}
+/* variant B */
+.B .rail{position:absolute;left:10px;top:10px;bottom:10px;width:250px;display:flex;flex-direction:column;gap:6px}
+.B .rail .card{flex:1}
+.B .brcol{position:absolute;left:268px;top:10px;width:128px;display:flex;flex-direction:column;gap:10px}
+.B .brgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px}
+.B .rrail{position:absolute;right:10px;top:10px;bottom:10px;width:92px;padding:8px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.B .rrail .chips{display:flex;flex-direction:column;gap:6px;align-items:center}
+.B .fly{position:absolute;display:flex;flex-direction:column;gap:6px;width:170px}
+.B .fly .btn{padding:6px 10px;font-size:16px}
+.B .wave{position:absolute;right:112px;top:12px;padding:6px 10px;font-size:12px;text-align:right}
+/* variant C */
+.C .turns{position:absolute;left:50%;transform:translateX(-50%);top:8px;padding:5px 12px;display:flex;gap:6px;align-items:center;border-radius:999px}
+.C .wave{position:absolute;right:14px;top:12px;font-size:12px;text-align:right;text-shadow:0 1px 2px #000}
+.C .spbar{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;text-align:center}
+.C .spbar .sp i{width:22px;height:22px}
+.C .spnum{font-size:13px;font-weight:700;margin-bottom:6px;text-shadow:0 1px 2px #000}
+.C .fly{position:absolute;display:flex;flex-direction:column;gap:6px}
+.C .fly .btn{border-radius:999px;padding:8px 16px;width:150px}
+.C .dock{position:absolute;bottom:12px;padding:6px 10px;display:flex;gap:5px;align-items:center}
+.C .dock .tag{margin-right:4px}
+</style>
+</head>
+<body>
+<div id="toolbar">
+  <span class="lbl">Prototype controls (not part of the design):</span>
+  <button id="bLater">Later phases: off</button>
+  <span class="sep"></span>
+  <span class="lbl">Heal numbers:</span>
+  <button id="bPerHit">One per hit</button><button id="bGrouped">Grouped per ally</button>
+  <button id="bHeal">Fire a 6-hit team heal</button>
+  <span class="sep"></span>
+  <button id="bReset">Reset</button>
+  <span class="lbl" id="status"></span>
+</div>
+<div id="viewport"><div id="stage">
+  <div id="floor"></div>
+  <div id="world"><div id="units"></div><div id="fx"></div></div>
+  <div id="hud"></div>
+  <div id="fx2" style="position:absolute;inset:0;pointer-events:none"></div>
+</div></div>
+<div id="switcher"><button id="prev">←</button><span id="vlabel"></span><button id="next">→</button></div>
+
+<script>
+// ---------- fake data (all placeholders) ----------
+const MOVES = {
+  basic:{label:'Basic',sp:+1,hits:1,dmg:120,en:20,cls:'basic'},
+  light:{label:'Light',sp:-2,hits:6,dmg:360,en:30,cls:'light'},
+  heavy:{label:'Heavy',sp:-2,hits:2,dmg:380,en:30,cls:'heavy'}
+};
+const PARTY0=[['Ash','#c0504d',100,100,70],['Brook','#4f81bd',100,100,100],['Cade','#9bbb59',100,100,40],['Dune','#8064a2',100,100,15],['Ember','#f79646',100,100,85]];
+const FOES0=['Grunt','Grunt','Brute','Spitter','Grunt'];
+const BACK=['F','G','H','J','K','L','M','N'], SUP=['S','T','U'];
+let S;
+function reset(){
+  S={sp:7,spMax:10,mode:'idle',pending:null,later:S?S.later:false,grouped:S?S.grouped:false,
+     party:PARTY0.map(([n,c,hp,max,en],i)=>({id:'p'+i,n,c,hp:i==2?55:hp,max,en,enmax:100,foe:false})),
+     foes:FOES0.map((n,i)=>({id:'e'+i,n,c:['#7a8a6a','#7a8a6a','#8a5a5a','#6a7a9a','#7a8a6a'][i],hp:300,max:300,en:0,enmax:100,foe:true})),
+     order:['p1','e0','p0','e1','p2','p4','e2','p3','e3','e4'],wave:12,queued:14};
+}
+const U=id=>[...S.party,...S.foes].find(u=>u.id==id);
+const all=()=>[...S.party,...S.foes];
+// world positions: slot i, feet y, scale
+function pos(u){
+  if(variant=='D'&&!u.foe&&!actor().foe) return {x:290,y:565,s:1.35};const i=+u.id.slice(1);const s=.82+.055*i;const y=395+i*48;
+  return {x:u.foe?1000+i*38:280-i*38,y,s};}
+let variant=(location.hash.match(/variant=(\w)/)||[0,'D'])[1];
+const VARS={D:'D  Your pick, round moves, active hero only',A:'A  Bottom bar',B:'B  Side rails',C:'C  Over the shoulder'};
+const WORLD={A:{tx:0,ty:-10,s:1},B:null,C:{tx:0,ty:0,s:1}};
+function worldT(){ if(variant=='B') return S.later?{tx:300,ty:30,s:.68}:{tx:200,ty:20,s:.76};
+  if(variant=='D') return {tx:0,ty:S.later?-62:0,s:1}; if(variant=='A') return S.later?{tx:70,ty:-45,s:.93}:{tx:50,ty:-10,s:.97}; return {tx:0,ty:0,s:1}; }
+
+// ---------- pieces ----------
+const bar=(v,m,cls)=>`<div class="bar ${cls}"><i style="width:${100*v/m}%"></i></div>`;
+const chip=(u,cls='')=>`<div class="chip ${u.foe?'foe':''} ${u.hp<=0?'dead':''} ${cls}" style="--c:${u.c}" title="${u.n}">${u.n[0]}</div>`;
+const spD=()=>`<div class="sp">${Array.from({length:S.spMax},(_,i)=>`<i class="${i<S.sp?'f':''}"></i>`).join('')}</div>`;
+const turns=(n=8,first='now')=>S.order.slice(0,n).map((id,i)=>chip(U(id),i==0?first:'')).join('');
+const actor=()=>U(S.order[0]);
+let lastP='p1';
+function shownId(){const a=actor();if(!a.foe)lastP=a.id;return lastP;}
+const myTurn=()=>!actor().foe && S.mode!='busy';
+const moveBtn=(k,extra='')=>{const m=MOVES[k];const dis=!myTurn()||(m.sp<0&&S.sp<-m.sp);
+  const sub=`${m.sp>0?'+':''}${m.sp} SP · ${m.hits} hit${m.hits>1?'s':''}`;
+  return `<button class="btn ${m.cls} ${S.pending==k?'sel':''}" data-move="${k}" ${dis?'disabled':''} ${extra}>${m.label}<small>${sub}</small></button>`;};
+const hint=()=>S.mode=='target'?`<div class="hint">Pick an enemy to hit with ${MOVES[S.pending].label}</div>`:'';
+function laterA(){return `<div class="later panel" style="padding:6px 12px">
+  <div class="grp"><span class="tag">Back row 8</span>${BACK.map(l=>`<div class="chip tiny" style="--c:#556">${l}</div>`).join('')}</div>
+  <div class="grp"><span class="tag">Support 3</span>${SUP.map(l=>`<div class="chip tiny" style="--c:#565">${l}</div>`).join('')}</div></div>`;}
+
+// ---------- variants ----------
+function hudA(){
+  const cards=S.party.map((u,i)=>{const full=u.en>=u.enmax;return `<div class="card click ${u.id==S.order[0]?'act':''} ${full?'ult':''}" data-ult="${i}">
+    ${full?'<span class="ultTag">ULT</span>':''}<div class="top">${chip(u,'mini')}<span class="nm">${u.n}</span></div>${bar(u.hp,u.max,'hp')}${bar(u.en,u.enmax,'en')}</div>`}).join('');
+  return `<div class="A">
+   <div class="tl panel"><div class="tag">Skill points ${S.sp}/${S.spMax}</div>${spD()}</div>
+   <div class="turns panel"><span class="tag">Turn order</span>${turns()}</div>
+   <div class="tr panel"><div>Wave ${S.wave}</div><div class="tag">${S.queued} more queued</div></div>
+   <div class="bottom" id="bot">
+     <div style="flex:1;min-width:0">${S.later?laterA():''}<div class="cards">${cards}</div></div>
+     <div class="moves">${moveBtn('basic')}${moveBtn('light')}${moveBtn('heavy')}</div>
+   </div></div>`;
+}
+function cir(k,style,size){const m=MOVES[k];const dis=!myTurn()||(m.sp<0&&S.sp<-m.sp);
+  return `<button class="cir ${m.cls} ${S.pending==k?'sel':''}" data-move="${k}" ${dis?'disabled':''} style="${style};width:${size}px;height:${size}px;font-size:${size>100?22:17}px">${m.label}<small>${m.sp>0?'+':''}${m.sp} SP<br>${m.hits} hit${m.hits>1?'s':''}</small></button>`;}
+function eico(u,sm){const full=u.en>=u.enmax;return `<div class="eico ${sm?'sm':''} ${full?'full':''}" style="--p:${100*u.en/u.enmax}%">${chip(u,'')}</div>`;}
+function hudD(){
+  const cards=S.party.map((u,i)=>`<div class="card click ${u.id==S.order[0]?'act':''} ${u.en>=u.enmax?'ult':''}" data-ult="${i}">
+    ${u.en>=u.enmax?'<span class="ultTag">ULT</span>':''}${eico(u)}<div class="bars"><div class="nm">${u.n}</div>${bar(u.hp,u.max,'hp')}</div></div>`).join('');
+  const back=S.later?`<div class="backrow">${BACK.map((l,i)=>{const u={n:l,c:'#556',en:(i*37)%100,enmax:100};return `<div class="bcard">${eico(u,true)}<div class="bb"><div class="bn">Back ${i+1}</div>${bar(70,100,'hp')}<div class="bf">${i%3==0?'<b>▲</b><b class=d>▼</b>':i%3==1?'<b>◆</b>':''}</div></div></div>`}).join('')}</div>`:'';
+  const sup=S.later?`<div class="supcol panel"><span class="tag">Support</span>${SUP.map(l=>`<div class="chip mini" style="--c:#565">${l}</div>`).join('')}</div>`:'';
+  return `<div class="D">
+   <div class="turnsL panel"><span class="tag">Turn</span>${turns(8)}</div>
+   <div class="wave panel">Wave ${S.wave}<div class="tag">${S.queued} queued</div></div>
+   ${sup}
+   ${S.mode=='target'?`<div class="hint" style="position:absolute;left:50%;top:14px;transform:translateX(-50%)">Pick an enemy to hit with ${MOVES[S.pending].label}</div>`:''}
+   <div class="bottom"><div style="flex:1;min-width:0"><div class="cards">${cards}</div>${back}</div>
+     <div class="spbox panel"><span class="tag">Skill points</span><div class="big">${S.sp}<span style="font-size:15px;color:#8b95ad">/${S.spMax}</span></div>${spD()}</div>
+     <div class="mvspace"></div></div>
+   <div class="mv">${cir('basic','left:0;bottom:0',116)}${cir('light','right:0;bottom:34px',92)}${cir('heavy','left:104px;top:0',92)}</div></div>`;
+}
+function hudB(){
+  const cards=S.party.map((u,i)=>{const full=u.en>=u.enmax;return `<div class="card click ${u.id==S.order[0]?'act':''} ${full?'ult':''}" data-ult="${i}" data-card="${i}">
+    ${full?'<span class="ultTag">ULT</span>':''}${chip(u,'mini')}<div class="bars"><div class="nm">${u.n}</div>${bar(u.hp,u.max,'hp')}${bar(u.en,u.enmax,'en')}</div></div>`}).join('');
+  const ai=S.party.findIndex(u=>u.id==S.order[0]);
+  const railH=700, cardH=(railH-24)/5; const flyTop=ai>=0?10+ai*(cardH+6):0;
+  const fly=ai>=0&&myTurn()?`<div class="fly" style="left:${S.later?408:268}px;top:${flyTop}px">${moveBtn('basic')}${moveBtn('light')}${moveBtn('heavy')}</div>`:'';
+  const later=S.later?`<div class="brcol"><div class="panel brgrid"><div class="slotlbl" style="grid-column:1/-1">Back row 8</div>${BACK.map(l=>`<div class="chip tiny" style="--c:#556">${l}</div>`).join('')}</div>
+     <div class="panel brgrid"><div class="slotlbl" style="grid-column:1/-1">Support 3</div>${SUP.map(l=>`<div class="chip tiny" style="--c:#565">${l}</div>`).join('')}</div></div>`:'';
+  return `<div class="B"><div class="rail">${cards}</div>${later}${fly}
+   <div class="rrail panel"><div class="tag" style="text-align:center">SP ${S.sp}/${S.spMax}</div><div class="sp" style="flex-wrap:wrap;width:64px;gap:6px">${Array.from({length:S.spMax},(_,i)=>`<i class="${i<S.sp?'f':''}" style="width:12px;height:12px"></i>`).join('')}</div>
+     <div class="tag" style="margin-top:8px">Next</div><div class="chips">${turns(8)}</div></div>
+   <div class="wave panel">Wave ${S.wave}<div class="tag">${S.queued} queued</div></div>
+   ${S.mode=='target'?`<div class="hint" style="position:absolute;left:50%;top:14px;transform:translateX(-30%)">${'Pick an enemy to hit with '+MOVES[S.pending].label}</div>`:''}</div>`;
+}
+function hudC(){
+  const a=S.party.findIndex(u=>u.id==S.order[0]);
+  let fly='';
+  if(a>=0&&myTurn()){const p=pos(S.party[a]);const t=worldT();
+    fly=`<div class="fly" style="left:${(p.x+t.tx+70)*t.s}px;top:${(p.y-120)*t.s+t.ty}px">${moveBtn('basic')}${moveBtn('light')}${moveBtn('heavy')}</div>`;}
+  const later=S.later?`<div class="dock panel" style="left:12px"><span class="tag">Back row</span>${BACK.map(l=>`<div class="chip tiny" style="--c:#556">${l}</div>`).join('')}</div>
+     <div class="dock panel" style="right:12px"><span class="tag">Support</span>${SUP.map(l=>`<div class="chip tiny" style="--c:#565">${l}</div>`).join('')}</div>`:'';
+  return `<div class="C"><div class="turns panel">${turns(9)}</div>
+    <div class="wave">Wave ${S.wave}<br><span class="tag">${S.queued} queued</span></div>
+    ${fly}${later}
+    <div class="spbar"><div class="spnum">Skill points ${S.sp}/${S.spMax}</div>${spD()}</div>
+    ${S.mode=='target'?`<div class="hint" style="position:absolute;left:50%;top:70px;transform:translateX(-50%)">Pick an enemy to hit with ${MOVES[S.pending].label}</div>`:''}</div>`;
+}
+
+// ---------- render ----------
+function render(){
+  const t=worldT();
+  const w=document.getElementById('world');w.style.transform=`translate(${t.tx}px,${t.ty}px) scale(${t.s})`;
+  // units (kept separate from the fx layer so numbers keep animating)
+  document.getElementById('units').innerHTML=all().filter(u=>variant!='D'||u.foe||actor().foe||u.id==shownId()).map(u=>{
+    const p=pos(u);const dead=u.hp<=0;const canT=S.mode=='target'&&u.foe&&!dead;
+    const full=u.en>=u.enmax;
+    let over='';
+    if(variant=='C'||u.foe){
+      over=`<div class="over ${(variant=='C'&&!u.foe)?'click':''}" ${(variant=='C'&&!u.foe)?`data-ult="${u.id.slice(1)}"`:''}>
+        ${variant=='C'&&!u.foe?`<div class="ring ${full?'full':''}" style="--p:${100*u.en/u.enmax}%"><span>${full?'ULT':''}</span></div>`:''}
+        ${bar(u.hp,u.max,'hp '+(u.foe?'foe':''))}</div>`;
+    }
+    return `<div class="unit ${dead?'dead':''} ${u.id==S.order[0]?'active':''} ${canT?'target-ok':''}" data-unit="${u.id}" ${canT?`data-foe="${u.id.slice(1)}"`:''}
+       style="--c:${u.c};left:${p.x-28}px;top:${p.y-170}px;transform:scale(${p.s})"><div class="shadow"></div><div class="body"></div><div class="head"></div>${over}</div>`;
+  }).join('');
+  document.getElementById('hud').innerHTML=({A:hudA,B:hudB,C:hudC,D:hudD})[variant]();
+  document.getElementById('vlabel').textContent=VARS[variant];
+  document.getElementById('bLater').textContent='Later phases (back row + support): '+(S.later?'ON':'off');
+  document.getElementById('bLater').classList.toggle('on',S.later);
+  document.getElementById('bPerHit').classList.toggle('on',!S.grouped);
+  document.getElementById('bGrouped').classList.toggle('on',S.grouped);
+  document.getElementById('status').textContent=S.mode=='target'?'Waiting for a target':S.mode=='busy'?'…playing…':'';
+  if(variant=='A'){const b=document.getElementById('bot');}
+}
+function fit(){const vp=document.getElementById('viewport');const k=Math.min(vp.clientWidth/1280,vp.clientHeight/720);document.getElementById('stage').style.transform=`scale(${k})`;}
+
+// ---------- numbers ----------
+function spawn(u,text,cls,jit=0,sub=''){
+  if(variant=='D'&&!u.foe&&!actor().foe&&u.id!=shownId()){
+    const card=document.querySelector(`[data-ult="${u.id.slice(1)}"]`);if(card){const st=document.getElementById('stage').getBoundingClientRect(),r=card.getBoundingClientRect(),k=st.width/1280;
+      const el=document.createElement('div');el.className='num '+cls;el.style.fontSize='24px';el.innerHTML=text+(sub?` <small>${sub}</small>`:'');
+      el.style.left=((r.left+r.width/2-st.left)/k+(Math.random()-.5)*jit)+'px';el.style.top=((r.top-st.top)/k-8-Math.random()*jit*.5)+'px';
+      document.getElementById('fx2').appendChild(el);setTimeout(()=>el.remove(),1200);return;}}
+  const p=pos(u);const el=document.createElement('div');el.className='num '+cls;
+  el.innerHTML=text+(sub?` <small>${sub}</small>`:'');
+  el.style.left=(p.x+(Math.random()-.5)*jit)+'px';el.style.top=(p.y-170*p.s-10-(Math.random()*jit*.6))+'px';
+  document.getElementById('fx').appendChild(el);setTimeout(()=>el.remove(),1200);
+}
+// ---------- actions ----------
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function doMove(k,target){
+  const m=MOVES[k];S.mode='busy';S.sp=Math.max(0,Math.min(S.spMax,S.sp+m.sp));S.pending=null;
+  const a=actor();render();
+  for(let h=0;h<m.hits;h++){
+    const crit=Math.random()<.2;const d=Math.round(m.dmg/m.hits*(crit?1.6:1)*(0.9+Math.random()*.2));
+    target.hp=Math.max(0,target.hp-d);spawn(target,d,crit?'crit':'dmg',m.hits>3?40:0);render();await wait(130);
+  }
+  a.en=Math.min(a.enmax,a.en+m.en);await wait(450);await endTurn();
+}
+async function ult(i){
+  if(S.mode=='busy')return;const u=S.party[i];if(u.en<u.enmax)return;
+  S.mode='busy';S.pending=null;u.en=0;render();
+  for(const f of S.foes.filter(f=>f.hp>0)){const d=180+Math.round(Math.random()*40);f.hp=Math.max(0,f.hp-d);spawn(f,d,'dmg');await wait(90);render();}
+  await wait(500);S.mode=(actor().foe?'busy':'idle');render();if(actor().foe)await endTurn(true);
+}
+async function endTurn(keep){
+  S.order.push(S.order.shift());
+  while(actor().foe){
+    render();await wait(500);
+    const a=actor();const live=S.party.filter(p=>p.hp>0);const t=live[Math.floor(Math.random()*live.length)];
+    const d=40+Math.round(Math.random()*25);t.hp=Math.max(0,t.hp-d);t.en=Math.min(t.enmax,t.en+10);spawn(t,d,'dmg');render();await wait(600);
+    S.order.push(S.order.shift());
+  }
+  S.mode='idle';render();
+}
+async function healDemo(){
+  if(S.mode=='busy')return;const prev=S.mode;S.mode='busy';render();
+  const HITS=6,PER=8;
+  if(S.grouped){
+    for(const u of S.party){u.hp=Math.min(u.max,u.hp+HITS*PER);spawn(u,'+'+HITS*PER,'heal',0,'6 hits');}
+    render();await wait(900);
+  }else{
+    for(let h=0;h<HITS;h++){for(const u of S.party){u.hp=Math.min(u.max,u.hp+PER);spawn(u,'+'+PER,'heal',50);}render();await wait(150);}
+    await wait(900);
+  }
+  S.mode=prev=='busy'?'idle':prev;render();
+}
+// ---------- wiring ----------
+document.addEventListener('click',e=>{
+  const mv=e.target.closest('[data-move]');if(mv&&!mv.disabled){if(S.mode=='busy')return;S.pending=mv.dataset.move;S.mode='target';render();return;}
+  const f=e.target.closest('[data-foe]');if(f&&S.mode=='target'){const t=S.foes[+f.dataset.foe];doMove(S.pending,t);return;}
+  const ul=e.target.closest('[data-ult]');if(ul){ult(+ul.dataset.ult);return;}
+  if(S.mode=='target'&&!e.target.closest('#toolbar,#switcher')){S.mode='idle';S.pending=null;render();}
+});
+function setV(v){variant=v;location.hash='variant='+v;render();}
+const keys=Object.keys(VARS);
+document.getElementById('prev').onclick=()=>setV(keys[(keys.indexOf(variant)+keys.length-1)%keys.length]);
+document.getElementById('next').onclick=()=>setV(keys[(keys.indexOf(variant)+1)%keys.length]);
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft')document.getElementById('prev').click();if(e.key=='ArrowRight')document.getElementById('next').click();});
+document.getElementById('bLater').onclick=()=>{S.later=!S.later;render();};
+document.getElementById('bPerHit').onclick=()=>{S.grouped=false;render();};
+document.getElementById('bGrouped').onclick=()=>{S.grouped=true;render();};
+document.getElementById('bHeal').onclick=healDemo;
+document.getElementById('bReset').onclick=()=>{reset();render();};
+addEventListener('resize',fit);
+reset();fit();render();
+</script>
+</body>
+</html>

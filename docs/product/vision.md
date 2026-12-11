@@ -1,27 +1,30 @@
 # Vision
 
+> **Read this first.** An original turn-based roguelike RPG, built by the owner to learn game development. Turns follow a speed order. The plan by phases is in `docs/roadmap.md`; the decisions behind it are mapped in `docs/wayfinder/map.md`. Words are defined in `CONTEXT.md`.
+
 ## What it is
-An original turn-based roguelike RPG made by the owner to learn game development.
-Working title: "Untitled Roguelike RPG" (change `application/config/name` in `project.godot`).
+An original turn-based roguelike RPG with a very large roster of characters. Working title: "Untitled Roguelike RPG" (change `application/config/name` in `project.godot`). Turn-based so it stays chill, roguelike so it never gets repetitive. Inspired by the style of Honkai: Star Rail and Fate/Grand Order for combat, and by Hades and Arknights' Castle mode for the run.
 
-## The combat (inspired by Honkai: Star Rail's style, not a copy)
-- **Turn order by speed.** Each character has a speed number. Faster characters act more often.
-- **Three actions per character.** A basic attack, a skill, and an ultimate.
-- **Shared skill points.** The team shares one pool. Basic attacks add a point, skills spend one.
-  The pool has a cap.
-- **Energy.** Acting and getting hit fill a character's energy. A full bar unlocks the ultimate.
-- All the numbers (speeds, costs, caps, energy amounts, damage formula) live in `content/` data
-  files so the owner can tune them without touching code.
+## The combat
+- **Turn order by speed.** A slow heavy hitter and a fast light hitter play differently.
+- **Basic, Light and Heavy.** Basic earns a skill point. Light and Heavy have about the same total damage, split over many or few hits. A character with a few big hits needs more crit rate to be consistent than one with ten small hits.
+- **Hit counts.** Each hit rolls its own critical hit.
+- **Ultimate.** Fills with energy, is clicked on the character's icon, can be used at any time, and does not use up the turn.
+- **Shared skill points.** The squad shares one pool.
+- **Three roles per character:** front row (fights), back row (assist moves, ultimate), support zone (permanent buffs or a charging skill). A character can lack back-row or support moves.
+- **Squad limits:** up to 5 front row, 8 back row and 3 support. A new account starts with 3 front-row characters; slots unlock through progression. Swapping rows works like FGO's order change.
+- **Enemies:** 5 on the field at once, more queued behind them in waves.
+- All numbers live in `content/` data files.
 
-## The run (planned, the owner designs the details later)
-A roguelike run: a series of encounters, a currency earned from fights, and a shop between
-fights. Encounter types, rewards, shop contents and saving are not decided yet.
+## The modes
+1. **Endless mode** (the demo): choose your characters and fight endless enemy waves.
+2. **The run** (later): a node map like Arknights' Castle mode, with a shop like Teamfight Tactics or Currency Wars where you buy and upgrade characters. The run starts with random starter characters.
+3. **Friend trial** (last): a friend joins with a code to try the game.
 
 ## How it looks
-- 3D characters on a fixed camera, at set battle positions (allies on one side, enemies facing them).
-- Placeholders first: capsules, then free assets (Kenney, Mixamo). The owner's original
-  characters come later.
-- Later a skins system: one gameplay definition per character, many looks.
+- 3D characters on a fixed third-person camera, at set battle positions.
+- Placeholders first: free humanoid models with animations. The owner's original characters come later, with skins (one gameplay definition, many looks).
+- Damage numbers appear on every hit.
 
 ## What it is not
-Not a clone. No Star Rail character names, art, models, music, ripped assets or mode names.
+Not a clone. No Star Rail character names, art, models, music, ripped assets or mode names. Not commercial: desktop only, no real-money purchases, no story cutscenes, no public online play.
