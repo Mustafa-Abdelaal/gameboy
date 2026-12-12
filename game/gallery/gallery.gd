@@ -1,3 +1,4 @@
+class_name Gallery
 extends Control
 ## Gallery: a grid of every character's icon. Clicking one shows a slowly turning 3D
 ## preview of its model and the same stats-and-moves panel the team select uses.
@@ -31,6 +32,14 @@ func _ready() -> void:
 
 
 func _add_tile(hero: CharacterData) -> void:
+	var tile := make_tile(hero)
+	tile.pressed.connect(_select.bind(hero))
+	_grid.add_child(tile)
+	_buttons[hero.id] = tile
+
+
+## One grid tile (icon and name). Also used by the animation screen's character grid.
+static func make_tile(hero: CharacterData) -> Button:
 	var tile := Button.new()
 	tile.toggle_mode = true
 	tile.custom_minimum_size = Vector2(TILE_WIDTH, ICON_SIDE + 52.0)  # tune-ok
@@ -47,9 +56,7 @@ func _add_tile(hero: CharacterData) -> void:
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(label)
 	tile.add_child(box)
-	tile.pressed.connect(_select.bind(hero))
-	_grid.add_child(tile)
-	_buttons[hero.id] = tile
+	return tile
 
 
 func _select(hero: CharacterData) -> void:

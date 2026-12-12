@@ -4,12 +4,13 @@ extends Control
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const TEAM_SELECT_SCENE := "res://game/main/team_select.tscn"
 const GALLERY_SCENE := "res://game/gallery/gallery.tscn"
+const ANIMATION_GRID_SCENE := "res://game/animation_ui/animation_grid.tscn"
 const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
 @onready var _start_button: Button = %StartButton
 @onready var _run_button: Button = %RunButton
-@onready var _hub_button: Button = %HubButton
 @onready var _gallery_button: Button = %GalleryButton
+@onready var _animations_button: Button = %AnimationsButton
 @onready var _options_button: Button = %OptionsButton
 @onready var _quit_button: Button = %QuitButton
 
@@ -36,7 +37,6 @@ func _ready() -> void:
 	RunSession.clear()  # no node-map run goes on once you are in the menu
 	_start_button.pressed.connect(_on_start_pressed)
 	_run_button.pressed.connect(_on_run_pressed)
-	_hub_button.pressed.connect(func() -> void: get_tree().change_scene_to_file(RunSession.HUB_SCENE))
 	if SaveStore.has_run():
 		var cont := Button.new()
 		cont.text = "Continue"
@@ -47,6 +47,7 @@ func _ready() -> void:
 		_run_button.get_parent().move_child(cont, _run_button.get_index())
 		cont.grab_focus.call_deferred()
 	_gallery_button.pressed.connect(func() -> void: get_tree().change_scene_to_file(GALLERY_SCENE))
+	_animations_button.pressed.connect(func() -> void: get_tree().change_scene_to_file(ANIMATION_GRID_SCENE))
 	_options_button.pressed.connect(_on_options_pressed)
 	_quit_button.pressed.connect(_on_quit_pressed)
 	_start_button.grab_focus()

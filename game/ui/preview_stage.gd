@@ -22,6 +22,11 @@ const CAMERA_DISTANCE_SHARE := 4.0
 var has_model := false
 var _pivot: Node3D
 var _spin := false
+var _player: AnimationPlayer
+var _cam: Camera3D
+var _base_cam_size := 1.0
+var _zoom := 1.0
+var _current_clip: StringName = &""
 
 
 ## Builds the set. `head_shot` frames head and shoulders, else the whole body.
@@ -47,6 +52,7 @@ func setup(skin: SkinData, head_shot: bool, spin: bool) -> bool:
 		return false
 	_pivot.add_child(model)
 	has_model = true
+	_player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	var frame := _frame(model, head_shot)  # before the idle clip moves the bones
 	if not head_shot:  # icons use the rest pose: the idle poses of some skins hunch or raise the arms
 		_play_idle(model, skin)
@@ -61,6 +67,8 @@ func setup(skin: SkinData, head_shot: bool, spin: bool) -> bool:
 	add_child(cam)
 	cam.position = Vector3(0, center_y, height * CAMERA_DISTANCE_SHARE)
 	cam.current = true
+	_cam = cam
+	_base_cam_size = cam.size
 	return true
 
 
@@ -139,3 +147,76 @@ func _play_idle(model: Node3D, skin: SkinData) -> void:
 			player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 			player.play(clip)
 			return
+
+
+# --- Controls for the animation assign screen (spec 06). The gallery and icon tool never call these.
+
+## Every clip the model's AnimationPlayer can play, as `library/clip` (or just `clip` for the default library).
+func clip_names() -> Array[StringName]:
+	var out: Array[StringName] = []
+	if _player != null:
+		for clip in _player.get_animation_list():
+			out.append(clip)
+	return out
+
+
+func has_clip(clip_name: String) -> bool:
+	return _player != null and _player.has_animation(clip_name)
+
+
+## Plays one clip. Returns false when the model does not have it.
+func play_clip(clip_name: String, loop: bool = true, speed: float = 1.0) -> bool:
+	if not has_clip(clip_name):
+		return false
+	_current_clip = StringName(clip_name)
+	_player.speed_scale = speed
+	_player.get_animation(clip_name).loop_mode = Animation.LOOP_LINEAR if loop else Animation.LOOP_NONE
+	_player.play(clip_name)
+	return true
+
+
+func pause() -> void:
+	if _player != null:
+		_player.pause()
+
+
+## Continues a paused clip, or restarts the last one when it ran out.
+func resume() -> void:
+	if _player == null or _current_clip == &"":
+		return
+	if _player.current_animation == "":
+		_player.play(_current_clip)
+	else:
+		_player.play()
+
+
+func is_playing() -> bool:
+	return _player != null and _player.is_playing()
+
+
+func current_clip() -> StringName:
+	return _current_clip
+
+
+func set_speed(speed: float) -> void:
+	if _player != null:
+		_player.speed_scale = speed
+
+
+func set_loop(loop: bool) -> void:
+	if _player != null and _current_clip != &"":
+		_player.get_animation(_current_clip).loop_mode = Animation.LOOP_LINEAR if loop else Animation.LOOP_NONE
+
+
+## Turns the model by hand (mouse drag).
+func turn_by(degrees: float) -> void:
+	if _pivot != null:
+		_pivot.rotation_degrees.y += degrees
+
+
+## Zooms the orthographic camera; factor above 1 = closer. Clamped to `min_zoom`..`max_zoom`.
+func zoom_by(factor: float, min_zoom: float = 0.4, max_zoom: float = 3.0) -> void:  # tune-ok
+	if _cam == null:
+		return
+	_zoom = clampf(_zoom * factor, min_zoom, max_zoom)
+	_cam.size = _base_cam_size / _zoom
