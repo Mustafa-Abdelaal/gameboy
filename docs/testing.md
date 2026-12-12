@@ -39,3 +39,23 @@ upgrade to the next GdUnit4 release that lists 4.8.
 
 GdUnit4 exit codes: 0 pass, 100 test failures, 101 warnings (orphan nodes or flaky tests,
 treated as failure), 105 script errors in tests.
+
+## Balance log (Run mode, 2026-12-12)
+
+The smart bot (buys cheapest, merges, equips weapons) won 100% of Short runs once the hub economy
+and weapons arrived. Retuned in `content/run/run.tres` only, 30 runs each, seed 1
+(`tools/balance_sim.sh --mode=run --runs=30 --seed=1 --difficulty=...`):
+
+| Setting | Before | After |
+|---|---|---|
+| stat_bonus_per_rank | 0.2 | 0.3 |
+| hp_growth / attack_growth | 1.05 / 1.04 | 1.035 / 1.025 |
+| enemy_step_layers (extra enemy every N layers) | 6 | 15 |
+| hard_hp_mult / hard_attack_mult | 1.3 / 1.2 | 1.9 / 1.5 |
+| boss_hp_mult / boss_attack_mult | 1.0 / 1.0 | 5.2 / 2.6 |
+
+Results: Short 14/30 (47%), Normal 12/30 (40%), Long 4/30 (13%). Gold unspent at the end: 38 / 40 / 24.
+Kiana is in nearly every run (29 of 30), so winners and losers both have her; win rate with her matches the
+overall rate. Fights before the boss are almost always won (HP lost: easy 4-7%, hard 12-15%); the boss is the wall.
+The sim now prints the average unspent gold. Note: extra enemies in a boss fight come from enemy_step_layers,
+so a small step made long runs hit a cliff; keep it high.

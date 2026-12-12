@@ -3,6 +3,7 @@ extends SceneTree
 ## bot. --bot=smart (default): ultimates when ready, strongest affordable attack (basic attack when
 ## skill points are low), kills the weakest killable enemy else the most dangerous, heals low allies,
 ## a simple hub (buys the cheapest offers, always merges, arranges the board by strength). --bot=simple: first usable action on the first valid target.
+## Run mode: --weapons=off makes the bot ignore weapons (default on: it buys and equips them).
 ## Run: tools/balance_sim.sh --mode=endless --runs=20 --seed=1 [--max-waves=30]
 ##      tools/balance_sim.sh --mode=run --runs=20 --seed=1 --difficulty=short|normal|long
 ## Not part of tools/verify.sh. Tunables come from content/ or from these arguments.
@@ -11,6 +12,7 @@ const MAX_STEPS_DEFAULT := 20000  # safety stop per battle, not a gameplay numbe
 var _args := {}
 var _turns := 0  # bot turns in the current run
 var _smart := true
+var _weapons := true  # --weapons=off: the bot ignores weapons (they still drop)
 var _balance: BalanceConfig
 var _buff_wait := {}  # hero Combatant -> own turns left before it may buff again
 const HEAL_BELOW := 0.5  # bot logic: heal an ally under this HP share
@@ -32,6 +34,7 @@ func _init() -> void:
 	registry.load_all()
 	_balance = registry.balance()
 	_smart = String(_args.get("bot", "smart")) != "simple"
+	_weapons = String(_args.get("weapons", "on")) != "off"
 	print("balance_sim args: ", _args)
 	match mode:
 		"endless":
@@ -241,7 +244,67 @@ func _hub(run: RunState) -> int:
 		else:
 			break
 	_arrange(run)
+	if _weapons:
+		spent += _weapon_hub(run)
+		_equip_weapons(run)
 	return spent
+
+
+## Bot item shop: when it is open, buys the weapons it can afford (cheapest first), refreshing while gold is spare.
+func _weapon_hub(run: RunState) -> int:
+	var spent := 0
+	if not run.item_shop_open:
+		return 0
+	for round_index in HUB_ROUNDS:
+		var bought := true
+		while bought:
+			bought = false
+			var pick := -1
+			var pick_price := 999999
+			for slot in run.weapon_offers().size():
+				if run.can_buy_weapon_offer(slot) and run.weapon_offer_price(slot) < pick_price:
+					pick = slot
+					pick_price = run.weapon_offer_price(slot)
+			if pick >= 0 and run.buy_weapon_offer(pick):
+				spent += pick_price
+				bought = true
+		if run.gold > run.config.item_shop_refresh_cost + REFRESH_RESERVE:
+			run.refresh_weapon_shop()
+			spent += run.config.item_shop_refresh_cost
+		else:
+			break
+	return spent
+
+
+## Gives bag weapons to the board heroes: each hero's own signature weapon first, then the strongest
+## weapon left (most stat points, a matching class counts extra) for heroes that have none.
+func _equip_weapons(run: RunState) -> void:
+	var place := RunTeam.Place.BOARD
+	for slot in run.team.board.slots.size():
+		var hero := run.team.board.slots[slot]
+		if hero == null:
+			continue
+		for i in run.bag.items.size():
+			if run.bag.items[i].data.signature_owner == hero.data.id:
+				if hero.weapon == null or hero.weapon.data.signature_owner != hero.data.id or hero.weapon.rank < run.bag.items[i].rank:
+					run.equip_weapon(i, place, slot)
+				break
+	for slot in run.team.board.slots.size():
+		var hero := run.team.board.slots[slot]
+		if hero == null or hero.weapon != null:
+			continue
+		var best := -1
+		var best_score := -1.0
+		for i in run.bag.items.size():
+			var w := run.bag.items[i]
+			var score := (w.data.max_hp / 10.0 + w.data.attack + w.data.defense + w.data.speed) * run.weapon_rank_factor(w.rank)
+			if w.data.weapon_class == hero.data.weapon_class:
+				score *= 1.5  # bot logic: the normal effect is worth about half again
+			if score > best_score:
+				best_score = score
+				best = i
+		if best >= 0:
+			run.equip_weapon(best, place, slot)
 
 
 func _power(run: RunState, hero: OwnedHero) -> float:
@@ -321,6 +384,7 @@ func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty
 	var boss_reached := 0
 	var kiana_runs := 0
 	var kiana_wins := 0
+	var gold_left := 0
 	for r in runs:
 		_turns = 0
 		var run := RunState.new(config, registry.balance(), [], [], difficulty, seed_value + r)
@@ -367,6 +431,7 @@ func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty
 			var node := run.current()
 			var key := "layer %d, %s" % [node.layer + 1, node.kind_label()]
 			deaths[key] = int(deaths.get(key, 0)) + 1
+		gold_left += run.gold
 		turns.append(_turns)
 		nodes.append(run.nodes_cleared)
 	print("")
@@ -382,6 +447,7 @@ func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty
 	print("    Hub stops   visits=%3d  average gold spent %.1f" % [hub_visits, float(gold_spent) / maxi(hub_visits, 1)])
 	print("    Reward      visits=%3d" % rewards)
 	print("  runs with Kiana on the board at some point: %d, of those won: %d (%.0f%%); without Kiana: %d runs, %d won" % [kiana_runs, kiana_wins, 100.0 * kiana_wins / maxi(kiana_runs, 1), runs - kiana_runs, wins - kiana_wins])
+	print("  average gold unspent at the end of a run: %.1f" % (float(gold_left) / maxi(runs, 1)))
 	if not deaths.is_empty():
 		print("  lost runs died on:")
 		var keys := deaths.keys()
