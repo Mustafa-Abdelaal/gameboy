@@ -158,6 +158,29 @@ func apply_card(card: RewardCard) -> void:
 				_apply_upgrade(unit, card.upgrade)
 
 
+## Applies one squad upgrade card to one unit (also used by the node-map run).
+static func apply_upgrade(unit: Combatant, up: SquadUpgradeData) -> void:
+	_apply_upgrade(unit, up)
+
+
+## Weighted pick from pool rows allowed at `level` (wave or layer, 1 = first); null if none.
+static func pick_from_pool(pool: Array[EndlessPoolRow], level: int, rng: RandomNumberGenerator) -> EnemyData:
+	var rows: Array[EndlessPoolRow] = []
+	var total := 0.0
+	for row in pool:
+		if row != null and row.enemy != null and row.first_wave <= level and row.weight > 0.0:
+			rows.append(row)
+			total += row.weight
+	if rows.is_empty():
+		return null
+	var roll := rng.randf() * total
+	for row in rows:
+		if roll < row.weight:
+			return row.enemy
+		roll -= row.weight
+	return rows[rows.size() - 1].enemy
+
+
 static func _apply_upgrade(unit: Combatant, up: SquadUpgradeData) -> void:
 	match up.stat:
 		SquadUpgradeData.Stat.ATTACK:
@@ -185,17 +208,4 @@ func _everyone() -> Array[Combatant]:
 
 
 func _pick_enemy() -> EnemyData:
-	var rows: Array[EndlessPoolRow] = []
-	var total := 0.0
-	for row in config.pool:
-		if row != null and row.enemy != null and row.first_wave <= wave and row.weight > 0.0:
-			rows.append(row)
-			total += row.weight
-	if rows.is_empty():
-		return null
-	var roll := rng.randf() * total
-	for row in rows:
-		if roll < row.weight:
-			return row.enemy
-		roll -= row.weight
-	return rows[rows.size() - 1].enemy
+	return EndlessRun.pick_from_pool(config.pool, wave, rng)

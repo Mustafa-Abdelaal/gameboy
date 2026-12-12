@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="RunConfig" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/run_config.gd" id="cfg"]
+[ext_resource type="Script" path="res://game/content_types/run_difficulty.gd" id="diffS"]
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="charS"]
+[ext_resource type="Script" path="res://game/content_types/endless_pool_row.gd" id="rowS"]
+[ext_resource type="Resource" path="res://content/characters/ashbrand.tres" id="h_ashbrand"]
+[ext_resource type="Resource" path="res://content/characters/liora.tres" id="h_liora"]
+[ext_resource type="Resource" path="res://content/characters/tamsin.tres" id="h_tamsin"]
+[ext_resource type="Resource" path="res://content/characters/brann.tres" id="h_brann"]
+[ext_resource type="Resource" path="res://content/characters/dax.tres" id="h_dax"]
+[ext_resource type="Resource" path="res://content/characters/mora.tres" id="h_mora"]
+[ext_resource type="Resource" path="res://content/enemies/mire_gnawer.tres" id="e_mire_gnawer"]
+[ext_resource type="Resource" path="res://content/enemies/hollow_sentinel.tres" id="e_hollow_sentinel"]
+[ext_resource type="Resource" path="res://content/enemies/bog_spitter.tres" id="e_bog_spitter"]
+[ext_resource type="Resource" path="res://content/enemies/marsh_brute.tres" id="e_marsh_brute"]
+[ext_resource type="Resource" path="res://content/enemies/hollow_tyrant.tres" id="e_tyrant"]
+[ext_resource type="Script" path="res://game/content_types/stage_data.gd" id="stS"]
+[ext_resource type="Resource" path="res://content/stages/marsh.tres" id="st_marsh"]
+[ext_resource type="Resource" path="res://content/stages/ruins.tres" id="st_ruins"]
+[ext_resource type="Resource" path="res://content/stages/cave.tres" id="st_cave"]
+[ext_resource type="Resource" path="res://content/stages/forest.tres" id="st_forest"]
+[ext_resource type="Resource" path="res://content/stages/ember_wastes.tres" id="st_ember_wastes"]
+[ext_resource type="Resource" path="res://content/stages/boss_arena.tres" id="st_boss_arena"]
+
+[sub_resource type="Resource" id="d_short"]
+script = ExtResource("diffS")
+id = &"short"
+display_name = "Short"
+node_count = 12
+
+[sub_resource type="Resource" id="d_normal"]
+script = ExtResource("diffS")
+id = &"normal"
+display_name = "Normal"
+node_count = 20
+unlock_requires = &"short"
+
+[sub_resource type="Resource" id="d_long"]
+script = ExtResource("diffS")
+id = &"long"
+display_name = "Long"
+node_count = 30
+unlock_requires = &"normal"
+
+[sub_resource type="Resource" id="row_mire_gnawer"]
+script = ExtResource("rowS")
+enemy = ExtResource("e_mire_gnawer")
+first_wave = 1
+weight = 1.0
+
+[sub_resource type="Resource" id="row_hollow_sentinel"]
+script = ExtResource("rowS")
+enemy = ExtResource("e_hollow_sentinel")
+first_wave = 1
+weight = 1.0
+
+[sub_resource type="Resource" id="row_bog_spitter"]
+script = ExtResource("rowS")
+enemy = ExtResource("e_bog_spitter")
+first_wave = 3
+weight = 1.0
+
+[sub_resource type="Resource" id="row_marsh_brute"]
+script = ExtResource("rowS")
+enemy = ExtResource("e_marsh_brute")
+first_wave = 5
+weight = 1.0
+
+[resource]
+script = ExtResource("cfg")
+id = &"run"
+roster = Array[ExtResource("charS")]([ExtResource("h_ashbrand"), ExtResource("h_liora"), ExtResource("h_tamsin"), ExtResource("h_brann"), ExtResource("h_dax"), ExtResource("h_mora")])
+difficulties = Array[ExtResource("diffS")]([SubResource("d_short"), SubResource("d_normal"), SubResource("d_long")])
+layer_min = 2
+layer_max = 3
+weight_easy = 4.0
+weight_hard = 3.0
+weight_shop = 1.0
+weight_rest = 2.0
+shop_every_layers = 5
+extra_link_chance = 0.4
+starting_squad_size = 3
+front_size = 4
+back_size = 2
+restore_hp_after_fight = true
+fallen_hp_share = 0.5
+gold_start = 20
+gold_easy = 10
+gold_hard = 20
+gold_boss = 50
+shop_character_slots = 3
+character_price = 30
+heal_price = 15
+heal_share = 0.5
+rest_cards = 3
+max_star = 5
+stat_bonus_per_star = 0.2
+hp_growth = 1.05
+attack_growth = 1.04
+easy_enemies = 2
+hard_enemies = 3
+enemy_step_layers = 6
+enemy_cap = 6
+hard_hp_mult = 1.3
+hard_attack_mult = 1.2
+boss = ExtResource("e_tyrant")
+boss_hp_mult = 1.0
+boss_attack_mult = 1.0
+boss_escorts = 0
+pool = Array[ExtResource("rowS")]([SubResource("row_mire_gnawer"), SubResource("row_hollow_sentinel"), SubResource("row_bog_spitter"), SubResource("row_marsh_brute")])
+stages = Array[ExtResource("stS")]([ExtResource("st_marsh"), ExtResource("st_ruins"), ExtResource("st_cave"), ExtResource("st_forest"), ExtResource("st_ember_wastes")])
+boss_stage = ExtResource("st_boss_arena")

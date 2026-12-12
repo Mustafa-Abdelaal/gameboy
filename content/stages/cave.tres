@@ -1,0 +1,268 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/stage_data.gd" id="1_s"]
+[ext_resource type="Script" path="res://game/content_types/stage_prop.gd" id="2_p"]
+
+[sub_resource type="Resource" id="p0"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-15.9115, 2.47593, -13.2601)
+size = Vector3(3.40588, 4.95186, 3.43858)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p1"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-12.9737, 2.13106, -12.3251)
+size = Vector3(2.88903, 4.26212, 2.8515)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p2"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-8.05947, 3.99129, -12.3271)
+size = Vector3(3.21453, 7.98258, 3.4586)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p3"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-3.73028, 2.30123, -12.2639)
+size = Vector3(3.28477, 4.60247, 3.61188)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p4"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-0.871937, 3.34282, -12.4835)
+size = Vector3(3.38665, 6.68565, 2.9519)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p5"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(4.73105, 2.06202, -13.0545)
+size = Vector3(3.57824, 4.12405, 3.81822)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p6"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(8.8422, 3.42826, -13.2101)
+size = Vector3(3.70136, 6.85652, 3.16693)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p7"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(12.7577, 3.87117, -13.8051)
+size = Vector3(2.70395, 7.74235, 2.82548)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p8"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(15.8723, 3.93096, -12.7467)
+size = Vector3(2.95154, 7.86192, 3.26086)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p9"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-10, 2.5, -6.45653)
+size = Vector3(3, 5, 3)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p10"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-12.5, 2.5, -6.59636)
+size = Vector3(3, 5, 3)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p11"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-15, 2.5, -5.6597)
+size = Vector3(3, 5, 3)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p12"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(10, 2.5, -5.66299)
+size = Vector3(3, 5, 3)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p13"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(12.5, 2.5, -4.38319)
+size = Vector3(3, 5, 3)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p14"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(15, 2.5, -5.27207)
+size = Vector3(3, 5, 3)
+color = Color(0.26, 0.22, 0.32, 1)
+
+[sub_resource type="Resource" id="p15"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-14.0666, 1.03702, -3.05406)
+size = Vector3(0.679446, 2.07404, 0.530556)
+rotation_degrees = Vector3(1.25298, 0, 2.15867)
+color = Color(0.4, 0.6, 1, 1)
+emission_energy = 2.2
+
+[sub_resource type="Resource" id="p16"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-13.1398, 1.16529, -7.73325)
+size = Vector3(0.506834, 2.33057, 0.449774)
+rotation_degrees = Vector3(-0.539957, 0, 4.16275)
+color = Color(0.3, 0.9, 0.9, 1)
+emission_energy = 2.2
+
+[sub_resource type="Resource" id="p17"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(9.07537, 0.828369, -4.19643)
+size = Vector3(0.40805, 1.65674, 0.570857)
+rotation_degrees = Vector3(-2.54408, 0, -11.4325)
+color = Color(0.4, 0.6, 1, 1)
+emission_energy = 2.2
+
+[sub_resource type="Resource" id="p18"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-10.9557, 0.940681, -5.48175)
+size = Vector3(0.602168, 1.88136, 0.799404)
+rotation_degrees = Vector3(-5.7099, 0, -12.6909)
+color = Color(0.7, 0.4, 1, 1)
+emission_energy = 2.2
+
+[sub_resource type="Resource" id="p19"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-14.6678, 0.73329, -3.17143)
+size = Vector3(0.46248, 1.46658, 0.416974)
+rotation_degrees = Vector3(11.0334, 0, -5.58508)
+color = Color(0.7, 0.4, 1, 1)
+emission_energy = 2.2
+
+[sub_resource type="Resource" id="p20"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-14.3283, 0.868328, -6.73326)
+size = Vector3(0.554477, 1.73666, 0.746733)
+rotation_degrees = Vector3(5.42913, 0, -11.9228)
+color = Color(0.3, 0.9, 0.9, 1)
+emission_energy = 2.2
+
+[sub_resource type="Resource" id="p21"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(11.3027, 0.690108, -4.67813)
+size = Vector3(0.574978, 1.38022, 0.503293)
+rotation_degrees = Vector3(-5.91021, 0, -4.83276)
+color = Color(0.7, 0.4, 1, 1)
+emission_energy = 2.2
+
+[sub_resource type="Resource" id="p22"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(14.9185, 0.801213, -7.11074)
+size = Vector3(0.652872, 1.60243, 0.424032)
+rotation_degrees = Vector3(3.82023, 0, -1.01249)
+color = Color(0.3, 0.9, 0.9, 1)
+emission_energy = 2.2
+
+[sub_resource type="Resource" id="p23"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(12.4576, 0.891602, -7.32645)
+size = Vector3(0.424231, 1.7832, 0.670408)
+rotation_degrees = Vector3(13.8992, 0, -7.46633)
+color = Color(0.3, 0.9, 0.9, 1)
+emission_energy = 2.2
+
+[sub_resource type="Resource" id="p24"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(10.4411, 0.641937, -5.39127)
+size = Vector3(0.525068, 1.28387, 0.547662)
+rotation_degrees = Vector3(2.86865, 0, -5.98788)
+color = Color(0.4, 0.6, 1, 1)
+emission_energy = 2.2
+
+[sub_resource type="Resource" id="p25"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-1.96543, 0.521537, -8.68318)
+size = Vector3(0.673493, 1.04307, 0.452568)
+rotation_degrees = Vector3(0.000321468, 0, 4.6117)
+color = Color(0.3, 0.9, 0.9, 1)
+emission_energy = 2.2
+
+[sub_resource type="Resource" id="p26"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-3.68995, 1.04245, -10.0166)
+size = Vector3(0.679227, 2.0849, 0.440737)
+rotation_degrees = Vector3(-5.34102, 0, -4.98739)
+color = Color(0.3, 0.9, 0.9, 1)
+emission_energy = 2.2
+
+[sub_resource type="Resource" id="p27"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(5.33662, 1.18443, -9.68471)
+size = Vector3(0.431979, 2.36886, 0.696828)
+rotation_degrees = Vector3(-8.45941, 0, 2.05205)
+color = Color(0.4, 0.6, 1, 1)
+emission_energy = 2.2
+
+[sub_resource type="Resource" id="p28"]
+script = ExtResource("2_p")
+shape = 3
+position = Vector3(-3.6704, 0.527127, -8.63898)
+size = Vector3(0.526056, 1.05425, 0.734482)
+rotation_degrees = Vector3(2.24506, 0, 10.9118)
+color = Color(0.4, 0.6, 1, 1)
+emission_energy = 2.2
+
+[sub_resource type="Resource" id="p29"]
+script = ExtResource("2_p")
+shape = 2
+position = Vector3(-9.5, 0.3, -3)
+size = Vector3(1, 0.6, 1)
+color = Color(0.3, 0.6, 1, 1)
+emission_energy = 3
+
+[resource]
+script = ExtResource("1_s")
+id = &"cave"
+display_name = "Crystal Cave"
+sky_top_color = Color(0.05, 0.05, 0.12, 1)
+sky_horizon_color = Color(0.14, 0.1, 0.25, 1)
+ambient_color = Color(0.5, 0.5, 0.85, 1)
+ambient_energy = 0.9
+sun_color = Color(0.6, 0.65, 1, 1)
+sun_energy = 0.45
+sun_angle_degrees = Vector2(-55, 20)
+glow = 0.8
+fog_enabled = true
+fog_color = Color(0.14, 0.1, 0.25, 1)
+fog_density = 0.015
+floor_color = Color(0.2, 0.18, 0.26, 1)
+particle_amount = 36
+particle_color = Color(0.6, 0.7, 1, 1)
+particle_speed = 0.1
+particle_size = 0.03
+particle_area = Vector3(20, 4, 12)
+particle_center = Vector3(0, 2, -2)
+particle_lifetime = 8.0
+props = Array[ExtResource("2_p")]([SubResource("p0"), SubResource("p1"), SubResource("p2"), SubResource("p3"), SubResource("p4"), SubResource("p5"), SubResource("p6"), SubResource("p7"), SubResource("p8"), SubResource("p9"), SubResource("p10"), SubResource("p11"), SubResource("p12"), SubResource("p13"), SubResource("p14"), SubResource("p15"), SubResource("p16"), SubResource("p17"), SubResource("p18"), SubResource("p19"), SubResource("p20"), SubResource("p21"), SubResource("p22"), SubResource("p23"), SubResource("p24"), SubResource("p25"), SubResource("p26"), SubResource("p27"), SubResource("p28"), SubResource("p29")])

@@ -128,3 +128,71 @@ static func record(waves: int, enemies: int) -> bool:
 	if better:
 		save_best(waves, enemies)
 	return better
+
+
+# --- the saved node-map run (a second file next to save.cfg, JSON) ------------------------
+
+const RUN_SAVE_PATH := "user://run_save.json"
+
+
+static func _run_path() -> String:
+	return RUN_SAVE_PATH if path_override.is_empty() else path_override.get_basename() + "_run.json"
+
+
+static func has_run() -> bool:
+	return FileAccess.file_exists(_run_path())
+
+
+static func save_run(data: Dictionary) -> void:
+	var f := FileAccess.open(_run_path(), FileAccess.WRITE)
+	if f == null:
+		push_warning("Could not write the run save")
+		return
+	f.store_string(JSON.stringify(data))
+
+
+## The saved run data, or an empty dictionary when missing or damaged.
+static func load_run() -> Dictionary:
+	if not has_run():
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(_run_path()))
+	return parsed if parsed is Dictionary else {}
+
+
+static func delete_run() -> void:
+	if has_run():
+		DirAccess.remove_absolute(_run_path())
+
+
+# --- the permanent profile (account progression; a third file, JSON) ----------------------
+
+const PROFILE_PATH := "user://profile.json"
+
+
+static func _profile_path() -> String:
+	return PROFILE_PATH if path_override.is_empty() else path_override.get_basename() + "_profile.json"
+
+
+static func has_profile() -> bool:
+	return FileAccess.file_exists(_profile_path())
+
+
+static func save_profile(data: Dictionary) -> void:
+	var f := FileAccess.open(_profile_path(), FileAccess.WRITE)
+	if f == null:
+		push_warning("Could not write the profile save")
+		return
+	f.store_string(JSON.stringify(data))
+
+
+## The saved profile data, or an empty dictionary when missing or damaged.
+static func load_profile() -> Dictionary:
+	if not has_profile():
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(_profile_path()))
+	return parsed if parsed is Dictionary else {}
+
+
+static func delete_profile() -> void:
+	if has_profile():
+		DirAccess.remove_absolute(_profile_path())

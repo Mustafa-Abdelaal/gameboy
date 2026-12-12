@@ -1,0 +1,50 @@
+class_name RunDifficultyScreen
+extends RunScreen
+## Pick Short / Normal / Long (labels and node counts from content/run/run.tres), then the map.
+
+
+func _needs_run() -> bool:
+	return false
+
+
+func _build() -> void:
+	var box := VBoxContainer.new()
+	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 24)  # tune-ok
+	_root.add_child(box)
+	box.add_child(_label("Choose the run length", 56, HORIZONTAL_ALIGNMENT_CENTER))  # tune-ok
+	var first: Button
+	var config := Content.registry.run_config()
+	var profile := RunSession.get_profile()
+	for d in config.difficulties:
+		var open := profile.difficulty_unlocked(d)
+		var text := "%s  (%d nodes)" % [d.display_name, d.node_count]
+		if not open:
+			text += "\nLocked: win %s first" % config.difficulty(d.unlock_requires).display_name
+		var b := _button(text, 32 if open else 26, Vector2(480, 72 if open else 96))  # tune-ok
+		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		b.disabled = not open
+		b.name = "Pick_" + str(d.id)
+		b.pressed.connect(_pick.bind(d.id))
+		box.add_child(b)
+		if first == null:
+			first = b
+	var back := _button("Back", 28, Vector2(480, 64))  # tune-ok
+	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	back.pressed.connect(func() -> void: _go(RunSession.MENU_SCENE))
+	box.add_child(back)
+	first.grab_focus()
+
+
+func _pick(id: StringName) -> void:
+	if RunSession.auto:  # smoke test: no squad pick, random heroes
+		RunSession.start(id)
+		_go(RunSession.MAP_SCENE)
+		return
+	RunSession.pending_difficulty = id
+	_go(RunSession.SQUAD_SCENE)
+
+
+func _auto_step() -> void:
+	_pick(&"short")
