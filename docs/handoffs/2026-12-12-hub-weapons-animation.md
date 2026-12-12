@@ -26,7 +26,16 @@
 | Gallery, icons, info panel | Main menu "Characters", icons in `assets/icons/`, panel on team select. |
 | Animation map, part A | Types, resolver, hit weight (impact/poise/tiers), battle asks the resolver, store with dev/player save targets. Spec `docs/specs/06-animation-assign.md`. |
 
-## The owner's three new requests (not started)
+## Update, later on 2026-12-12: the three requests and animation part B are DONE
+
+- Collection button hidden from the main menu (meta code kept: difficulty unlock, squad pick, run payout and run bonus still use it; deleting it needs the owner's OK and a replacement for the Normal unlock).
+- Character shop redraws free after every node; paid refresh stays.
+- Item shop is a special shop on some reward nodes, own screen (`game/run_ui/item_shop_screen.*`), run save version 4.
+- Animation assign screen part B1 and B2 built in `game/animation_ui/` (Test button, review tags). Unseen on screen.
+- `stat_bonus_per_rank` stays 0.3 (owner confirmed).
+- Still to do: the one screenshot batch (add `--hubshop=items` for the new item shop screen, and the Animations screen), part C, `game/battle/model_test.tscn` is untracked (model session).
+
+## The owner's three new requests (original text; now done)
 
 1. **Remove the global "Collection" mode.** There is no account progression, so the between-run Collection hub (old `game/run_ui/run_hub.gd`, kept as the between-run screen, plus the meta roster of 6 characters and meta buffs if they only serve it) makes no sense. Find what it is, confirm what depends on it (meta progression in `game/meta/`, `content/meta/`, `tools/check_meta.gd`, main menu entries) and remove or hide it, keeping the Run and Endless buttons working. Ask the owner before deleting the meta progression code itself; hiding the entry from the menu is the safe first step.
 2. **The character shop refreshes by itself between every node** (free, new 5 offers after each node), and the paid refresh (1 gold) stays as an optional extra within a visit. Today it refreshes only when all five are bought or when paid.
@@ -48,7 +57,7 @@
 
 ## Known gaps and traps
 
-- `content/moves/kiana_signature.tres` is git-ignored (the ignore rule `kiana_*`), so a fresh clone lacks it and the validator will fail on Kiana's weapon. Fix the ignore rule or move the file.
+- FIXED 2026-12-12: the `kiana_*` ignore rules are gone and Kiana's files are tracked. Rule from the owner: nothing that belongs to the game is ever git-ignored (see CLAUDE.md, Git).
 - Commit `1160069` (weapons) may not build on its own because `battle_sim.gd` and `combatant.gd` went into the later animation commit `8a84491`. Fine for a hobby repo; do not bisect across them.
 - Run saves are version 3; old saves are discarded with a warning.
 - Mannequin heroes share one body, so most icons differ only by tint; Garrow, Vexa, Zephyra, Orrin have no models yet (letter squares).
