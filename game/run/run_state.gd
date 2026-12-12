@@ -46,10 +46,6 @@ extends RefCounted
 ##
 ## Fights use the board: lineup_front() / lineup_back() / lineup_support(), run base stats from the
 ## character's RunCharacterRow times the rank bonus. HP is restored after each fight (placeholder).
-##
-## Account progression (spec 03): an optional MetaBonus and chosen starting heroes can be passed last
-## to the constructor (extra squad and back slots, starting gold, HP and attack share, price discount,
-## permanent-star stat bonus). `meta_paid` is set once the run's Shards were paid out.
 
 var config: RunConfig
 var balance: BalanceConfig
@@ -63,8 +59,6 @@ var current_node := -1
 var nodes_cleared := 0
 var over := false
 var won := false
-var bonus: MetaBonus
-var meta_paid := false
 var pool: CharacterPool
 var shop: CharacterShop
 var team: RunTeam
@@ -90,9 +84,8 @@ var owned: Array[OwnedHero]:
 		return team.all_heroes()
 
 
-func _init(run_config: RunConfig, balance_config: BalanceConfig, _roster: Array, _upgrade_list: Array, difficulty_id: StringName, seed_value: int, meta_bonus: MetaBonus = null, start_heroes: Array = []) -> void:
+func _init(run_config: RunConfig, balance_config: BalanceConfig, _roster: Array, _upgrade_list: Array, difficulty_id: StringName, seed_value: int, start_heroes: Array = []) -> void:
 	config = run_config
-	bonus = meta_bonus if meta_bonus != null else MetaBonus.new()
 	balance = balance_config
 	difficulty = config.difficulty(difficulty_id)
 	rng_seed = seed_value
@@ -103,10 +96,10 @@ func _init(run_config: RunConfig, balance_config: BalanceConfig, _roster: Array,
 		var boss_rng := RandomNumberGenerator.new()
 		boss_rng.seed = hash([seed_value, "boss"])
 		boss = config.bosses[boss_rng.randi_range(0, config.bosses.size() - 1)]
-	gold = config.gold_start + bonus.gold
+	gold = config.gold_start
 	pool = CharacterPool.new(config)
 	shop = CharacterShop.new(config)
-	team = RunTeam.new(config, bonus.back_slots)
+	team = RunTeam.new(config)
 	_pick_starting_squad(start_heroes)
 	shop.refresh(pool, _rng, rarity_boost)
 	bag = WeaponBag.new(config.weapon_bag_size)
@@ -114,7 +107,7 @@ func _init(run_config: RunConfig, balance_config: BalanceConfig, _roster: Array,
 
 
 ## Random squad of distinct characters, taken out of the pool and placed on the board. Chosen starting
-## heroes (account progression) are used instead when given.
+## heroes (chosen on the squad pick screen) are used instead when given.
 func _pick_starting_squad(start_heroes: Array) -> void:
 	if not start_heroes.is_empty():
 		for character in start_heroes:
@@ -124,7 +117,7 @@ func _pick_starting_squad(start_heroes: Array) -> void:
 	var candidates: Array[CharacterData] = []
 	for row in config.characters:
 		candidates.append(row.character)
-	for i in mini(config.starting_squad_size + bonus.squad_slots, candidates.size()):
+	for i in mini(config.starting_squad_size, candidates.size()):
 		var character: CharacterData = candidates.pop_at(_rng.randi_range(0, candidates.size() - 1))
 		if pool.remove(character.id):
 			team.add_anywhere(OwnedHero.make(character))
@@ -132,7 +125,7 @@ func _pick_starting_squad(start_heroes: Array) -> void:
 
 # --- saving ------------------------------------------------------------------------------
 
-const SAVE_VERSION := 4
+const SAVE_VERSION := 5
 
 ## Plain JSON-safe data for saving (see SaveStore.save_run). A reward node that is open is saved as
 ## open and applies its reward when its screen opens again.
@@ -147,7 +140,7 @@ func to_dict() -> Dictionary:
 		"node_open": _node_open and current() != null and current().kind == RunNode.Kind.REWARD,
 		"pool": pool.to_dict(), "shop": shop.to_array(),
 		"bench": team.bench.slots.map(hero_dict), "board": team.board.slots.map(hero_dict),
-		"rarity_boost": rarity_boost, "shop_here": _shop_here, "meta": bonus.to_dict(),
+		"rarity_boost": rarity_boost, "shop_here": _shop_here,
 		"weapon_bag": bag.items.map(func(w: OwnedWeapon) -> Dictionary: return w.to_dict()),
 		"weapon_shop": weapon_shop.to_array(), "weapon_rng_state": str(_weapon_rng.state),
 	}
@@ -163,8 +156,8 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	if not str(data.get("seed", "")).is_valid_int() or not str(data.get("rng_state", "")).is_valid_int() \
 			or not str(data.get("weapon_rng_state", "")).is_valid_int():
 		return null
-	var run := RunState.new(config, registry.balance(), [], [], diff_id, int(str(data["seed"])), MetaBonus.from_dict(data.get("meta", {})))
-	run.team = RunTeam.new(config, run.bonus.back_slots)
+	var run := RunState.new(config, registry.balance(), [], [], diff_id, int(str(data["seed"])))
+	run.team = RunTeam.new(config)
 	if not run._load_heroes(run.team.bench.slots, data.get("bench", []), registry):
 		return null
 	if not run._load_heroes(run.team.board.slots, data.get("board", []), registry):
@@ -330,7 +323,7 @@ func shop_offers() -> Array[CharacterData]:
 func offer_price(slot: int) -> int:
 	if slot < 0 or slot >= shop.offers.size() or shop.offers[slot] == null:
 		return 0
-	return _discounted(config.row_for(shop.offers[slot].id).price)
+	return maxi(config.row_for(shop.offers[slot].id).price, 1)
 
 
 ## True when buy_offer(slot) would work: an offer is there, you can pay, the bench has a free slot,
@@ -373,7 +366,7 @@ func refresh_shop() -> bool:
 ## What selling a hero pays: the price of one copy times the base copies inside it (merge_copies
 ## to the power rank - 1: rank 2 = 3 copies, rank 3 = 9, rank 4 = 27).
 func sell_value(hero: OwnedHero) -> int:
-	return _discounted(config.row_for(hero.data.id).price) * roundi(pow(config.merge_copies, hero.rank - 1))
+	return maxi(config.row_for(hero.data.id).price, 1) * roundi(pow(config.merge_copies, hero.rank - 1))
 
 
 ## Sells the hero in a bench or board slot for sell_value. The copy does not go back to the pool.
@@ -390,11 +383,6 @@ func sell_hero(place: RunTeam.Place, index: int) -> bool:
 		hero.weapon = null
 		WeaponMerge.merge(bag, team, config)
 	return true
-
-
-## A shop price after the permanent discount (never below 1).
-func _discounted(price: int) -> int:
-	return maxi(roundi(price * (1.0 - bonus.discount)), 1)
 
 
 # --- weapons and the item shop ---------------------------------------------------------------
@@ -462,7 +450,7 @@ func weapon_offers() -> Array[WeaponData]:
 func weapon_offer_price(slot: int) -> int:
 	if slot < 0 or slot >= weapon_shop.offers.size() or weapon_shop.offers[slot] == null:
 		return 0
-	return _discounted(config.weapon_price(weapon_shop.offers[slot].rarity))
+	return maxi(config.weapon_price(weapon_shop.offers[slot].rarity), 1)
 
 
 ## True when buy_weapon_offer(slot) would work: you are in the item shop, an offer is there, you can pay and the bag has room.
@@ -500,7 +488,7 @@ func refresh_weapon_shop() -> bool:
 
 ## What selling a weapon pays: the price of one copy times the base copies in it (same rule as heroes).
 func weapon_sell_value(weapon: OwnedWeapon) -> int:
-	return _discounted(config.weapon_price(weapon.data.rarity)) * roundi(pow(config.weapon_merge_copies, weapon.rank - 1))
+	return maxi(config.weapon_price(weapon.data.rarity), 1) * roundi(pow(config.weapon_merge_copies, weapon.rank - 1))
 
 
 ## Sells the bag weapon at bag_index. False when there is none.
@@ -538,7 +526,7 @@ func lineup_support() -> Array[OwnedHero]:
 	return team.board.heroes_in(Board.Zone.SUPPORT)
 
 
-## A battle unit for an owned hero: its run base stats times the rank factor (and the permanent bonus).
+## A battle unit for an owned hero: its run base stats times the rank factor.
 ## zone: front, back row or support zone.
 func make_combatant(hero: OwnedHero, slot: int, zone: Board.Zone) -> Combatant:
 	var unit: Combatant
@@ -548,9 +536,9 @@ func make_combatant(hero: OwnedHero, slot: int, zone: Board.Zone) -> Combatant:
 		_:
 			unit = Combatant.from_character(hero.data, slot, zone == Board.Zone.BACK)
 	var row := config.row_for(hero.data.id)
-	var factor := rank_stat_factor(hero.rank) + config.stat_bonus_per_rank * (bonus.star_of(hero.data.id) - 1)
-	unit.max_hp = maxi(roundi(row.max_hp * factor * (1.0 + bonus.hp_share)), 1)
-	unit.attack = maxi(roundi(row.attack * factor * (1.0 + bonus.attack_share)), 1)
+	var factor := rank_stat_factor(hero.rank)
+	unit.max_hp = maxi(roundi(row.max_hp * factor), 1)
+	unit.attack = maxi(roundi(row.attack * factor), 1)
 	unit.defense = maxi(roundi(row.defense * factor), 1)
 	unit.speed = row.speed
 	unit.max_energy = row.max_energy

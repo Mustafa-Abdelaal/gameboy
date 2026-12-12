@@ -10,10 +10,18 @@ const TILE_WIDTH := 170.0
 const PREVIEW_SIDE := Vector2i(420, 640)
 
 var _buttons: Dictionary = {}  # hero id -> Button
+var _weapon_buttons: Dictionary = {}  # weapon id -> Button
+var _heroes: Array[CharacterData] = []
+var _first_weapon: WeaponData
 
 @onready var _grid: GridContainer = %Grid
 @onready var _preview_holder: PanelContainer = %PreviewHolder
 @onready var _panel: CharacterPanel = %CharacterPanel
+@onready var _scroll: ScrollContainer = $Margin/VBox/Middle/Scroll
+@onready var _weapon_scroll: ScrollContainer = %WeaponScroll
+@onready var _weapon_grid: GridContainer = %WeaponGrid
+@onready var _characters_tab: Button = %CharactersTab
+@onready var _weapons_tab: Button = %WeaponsTab
 @onready var _back: Button = %BackButton
 
 
@@ -25,10 +33,63 @@ func _ready() -> void:
 	heroes.sort_custom(func(a: CharacterData, b: CharacterData) -> bool: return a.id < b.id)
 	for hero in heroes:
 		_add_tile(hero)
+	_heroes = heroes
+	for weapon in GalleryLogic.all_weapons():
+		_add_weapon_tile(weapon)
+		if _first_weapon == null:
+			_first_weapon = weapon
+	_characters_tab.pressed.connect(_show_tab.bind(false))
+	_weapons_tab.pressed.connect(_show_tab.bind(true))
 	_back.pressed.connect(func() -> void: get_tree().change_scene_to_file(MENU_SCENE))
 	if not heroes.is_empty():
 		_select(heroes[0])
 		_buttons[heroes[0].id].grab_focus.call_deferred()
+
+
+func _show_tab(weapons: bool) -> void:
+	_characters_tab.button_pressed = not weapons
+	_weapons_tab.button_pressed = weapons
+	_scroll.visible = not weapons
+	_weapon_scroll.visible = weapons
+	if weapons:
+		if _first_weapon != null:
+			_select_weapon(_first_weapon)
+	elif not _heroes.is_empty():
+		_select(_heroes[0])
+
+
+func _add_weapon_tile(weapon: WeaponData) -> void:
+	var tile := Button.new()
+	tile.toggle_mode = true
+	tile.custom_minimum_size = Vector2(TILE_WIDTH, ICON_SIDE + 52.0)  # tune-ok
+	var box := VBoxContainer.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)  # tune-ok
+	for text in [WeaponText.stars(weapon), WeaponText.short_name(weapon, 16), WeaponText.class_label(weapon.weapon_class)]:  # tune-ok
+		var label := Label.new()
+		label.text = text
+		label.add_theme_font_size_override("font_size", NAME_FONT_SIZE)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(label)
+	tile.add_child(box)
+	tile.pressed.connect(_select_weapon.bind(weapon))
+	_weapon_grid.add_child(tile)
+	_weapon_buttons[weapon.id] = tile
+
+
+func _select_weapon(weapon: WeaponData) -> void:
+	for id in _weapon_buttons:
+		_weapon_buttons[id].button_pressed = (id == weapon.id)
+	_panel.show_weapon(weapon)
+	for child in _preview_holder.get_children():
+		child.queue_free()
+	var note := Label.new()
+	var owner := GalleryLogic.owner_of(weapon, _heroes)
+	note.text = "Signature weapon of\n%s\n\n(No 3D model yet.)" % (owner.display_name if owner != null else "nobody")
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_preview_holder.add_child(note)
 
 
 func _add_tile(hero: CharacterData) -> void:

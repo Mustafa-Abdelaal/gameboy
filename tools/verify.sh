@@ -55,7 +55,6 @@ run_step import  "$ROOT/tools/godot.sh" import
 run_step scripts "$ROOT/tools/godot.sh" headless --script res://tools/check_scripts.gd
 run_step content "$ROOT/tools/godot.sh" headless --script res://tools/validate_content.gd
 run_step run     "$ROOT/tools/godot.sh" headless --script res://tools/check_run.gd
-run_step meta    "$ROOT/tools/godot.sh" headless --script res://tools/check_meta.gd
 run_step boss    "$ROOT/tools/godot.sh" headless --script res://tools/check_boss.gd
 run_step roster  "$ROOT/tools/godot.sh" headless --script res://tools/check_roster.gd
 run_step numbers "$ROOT/tools/check_magic_numbers.sh"

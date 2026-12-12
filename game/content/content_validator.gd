@@ -51,8 +51,6 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_run(res, problems)
 		elif res is MetaConfig:
 			_check_meta(res, problems)
-		elif res is MetaBuff:
-			_check_meta_buff(res, problems)
 		elif res is SquadUpgradeData:
 			_check_upgrade(res, problems)
 		elif res is BattlePresentationConfig:
@@ -160,40 +158,11 @@ static func _check_run_characters(c: RunConfig, label: String, problems: PackedS
 
 static func _check_meta(c: MetaConfig, problems: PackedStringArray) -> void:
 	var label := _label(c)
-	if c.currency_name.is_empty():
-		problems.append("%s: currency_name is empty" % label)
-	if c.min_owned < 1 or c.starting_roster.size() < c.min_owned:
-		problems.append("%s: min_owned must be at least 1 and the starting roster must have at least that many characters" % label)
+	if c.starting_roster.is_empty():
+		problems.append("%s: the starting roster must have at least one character" % label)
 	for ch in c.starting_roster:
 		if ch == null:
 			problems.append("%s: an empty slot in the starting roster" % label)
-	if c.start_shards < 0 or c.shards_per_node < 0 or c.shards_boss_bonus < 0:
-		problems.append("%s: shard amounts must not be negative" % label)
-	if c.stock_size < 1 or c.default_price < 1 or c.max_perm_star < 1:
-		problems.append("%s: stock_size, default_price and max_perm_star must be at least 1" % label)
-	for k in c.price_overrides:
-		if int(c.price_overrides[k]) < 1:
-			problems.append("%s: price override of %s must be at least 1" % [label, k])
-	for price in c.squad_slot_prices:
-		if price < 1:
-			problems.append("%s: squad slot prices must be at least 1" % label)
-	for price in c.back_slot_prices:
-		if price < 1:
-			problems.append("%s: back slot prices must be at least 1" % label)
-	var seen := {}
-	for b in c.buffs:
-		if b == null or seen.has(b.id):
-			problems.append("%s: an empty or duplicate buff entry" % label)
-		else:
-			seen[b.id] = true
-
-
-static func _check_meta_buff(b: MetaBuff, problems: PackedStringArray) -> void:
-	var label := _label(b)
-	if b.display_name.is_empty() or b.description.is_empty():
-		problems.append("%s: needs a display_name and a description" % label)
-	if b.price < 1 or b.cap < 1 or b.amount <= 0.0:
-		problems.append("%s: price and cap must be at least 1 and amount above 0" % label)
 
 
 static func _check_stage(c: StageData, problems: PackedStringArray) -> void:

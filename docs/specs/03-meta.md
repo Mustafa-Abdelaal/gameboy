@@ -1,5 +1,7 @@
 # Spec 03: account progression (the hub), lean version
 
+> **Mostly removed on 2026-12-12**: no account progression yet, so the Shards, Collection hub, slot and buff shops, owned characters and permanent stars were deleted. Kept: the saved profile with wins per difficulty (the unlock) and the last squad, and the squad pick from the fixed roster in `content/meta/meta.tres`. The text below is the old design, for reference.
+
 > Owner's decisions (2026-12-12). Hobby project: all numbers are placeholders in `content/meta/` the owner tunes. Rules live in plain classes (`game/meta/`), screens in `game/run_ui/`.
 
 ## What it is

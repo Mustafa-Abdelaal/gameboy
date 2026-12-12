@@ -54,6 +54,33 @@ func show_hero(hero: CharacterData) -> void:
 	_add_move("Support", hero.support_skill)
 	if hero.support_skill != null:
 		_add_line("    " + SupportText.describe(hero.support_skill), Color(0.7, 0.75, 0.85))
+	var weapon := GalleryLogic.signature_weapon(hero.id)
+	if weapon != null:
+		_add_line("Signature weapon: %s" % weapon.display_name, Color(0.55, 0.9, 1.0))
+		_add_move("Signature", weapon.signature_move)
+
+
+## Shows a weapon: name, rarity, class, base stats, normal effect, signature owner and move.
+func show_weapon(weapon: WeaponData) -> void:
+	_header.visible = weapon != null
+	_stats.visible = weapon != null
+	_moves.visible = weapon != null
+	_empty.visible = weapon == null
+	for child in _icon_holder.get_children():
+		child.queue_free()
+	for child in _moves.get_children():
+		child.queue_free()
+	if weapon == null:
+		return
+	_icon_holder.custom_minimum_size = Vector2.ZERO
+	_name.text = "%s  %s" % [weapon.display_name, WeaponText.stars(weapon)]
+	_description.text = weapon.description
+	_stats.text = "%s     Class: %s" % [GalleryLogic.stats_text(weapon), WeaponText.class_label(weapon.weapon_class)]
+	_add_line("Normal effect (same class only): %s" % WeaponText.effects(weapon), Color.WHITE)
+	var sig := WeaponText.signature(weapon)
+	if not sig.is_empty():
+		_add_line(sig, Color(0.55, 0.9, 1.0))
+		_add_move("Signature", weapon.signature_move)
 
 
 func _add_move(slot: String, move: MoveData) -> void:

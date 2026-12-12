@@ -92,9 +92,7 @@ may open the item shop (flag only, spec 05) and boosts rarity-3 odds, both for t
 version 2 (older saves are discarded). API notes are in the header of `run_state.gd`;
 `tools/check_run.gd` is the headless check (part of `verify.sh`).
 
-Account progression (spec `docs/specs/03-meta.md`): `MetaProfile` (`game/meta/`, plain class) holds the permanent collection, Shards, slots, buffs and wins; numbers in `content/meta/meta.tres` (`MetaConfig`, `MetaBuff`). `RunSession.get_profile()` loads it from `user://profile.json` (`SaveStore.save_profile`). `RunState` takes an optional `MetaBonus` (slots, gold, HP/attack share, shop discount, permanent star stat bonus) and the chosen starting heroes; the bonus is saved with the run. Screens: `run_hub.gd` (from the main menu), `run_squad_pick.gd`; `run_over.gd` pays the Shards once. Checked in `tools/check_meta.gd`.
-
-The Collection screen (`run_hub`) is hidden from the main menu, pending the owner's decision to delete the meta code. Still depending on meta: difficulty unlock (`run_difficulty.gd`), squad pick (`run_squad_pick.gd`), the Shard payout in `run_over.gd`, and the `MetaBonus` in `RunState`.
+Player profile (what is left of spec `docs/specs/03-meta.md`; the Shards, Collection shop, slots and buffs were removed on 2026-12-12 because there is no account progression yet): `MetaProfile` (`game/meta/`, plain class) holds only which difficulties were won (`wins`, so Short -> Normal -> Long unlock via `unlock_requires`) and the last picked squad. `RunSession.get_profile()` loads it from `user://profile.json` (`SaveStore.save_profile`); extra keys from old profiles are ignored. The characters offered on the squad pick screen (`run_squad_pick.gd`) are the fixed list `starting_roster` in `content/meta/meta.tres` (`MetaConfig`). `run_over.gd` records a win. Run save version is 5.
 
 Screens (`game/run_ui/, built in code on a shared `RunScreen` base): difficulty pick, map, reward,
 run over (the hub screen with shop and bench comes from spec 04). `RunSession` (static, memory only) holds the current `RunState`. Fight nodes load the normal

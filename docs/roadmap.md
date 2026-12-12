@@ -43,7 +43,7 @@ Phase 4 (the node-map run: rules in `game/run/`, screens in `game/run_ui/`) is b
 - Shop: buying a new hero or a duplicate (star goes up), the heal item, greyed-out cards when you are short on gold or at max star. Rest: the 3 cards.
 - Escape in a run fight, then Give up: should go straight to the main menu.
 - Not seen on screen: the battle screen in run mode, the victory panel, the run-over screen (only the headless smoke test `tools/smoke_run.sh` walked them). Shop and rest cards have a very faint outline.
-- Account progression (spec `docs/specs/03-meta.md`) is built, unplayed: main menu "Collection" (hub with Characters / Team slots / Buffs, Gear greyed), locked difficulties, squad pick before a run, Shards paid on the run-over screen. Check by hand: buy, sell and star a character; buy a slot and see the bigger squad pick; finish a Short run and see Normal unlock; the stock must not change when you leave and re-enter the hub. All numbers are placeholders in `content/meta/`. Delete `user://profile.json` to reset.
+- Account progression was cut back on 2026-12-12 (no Shards, Collection shop, slots or buffs; see `docs/specs/03-meta.md`). Left: locked difficulties (a win unlocks the next one), the squad pick before a run from a fixed roster in `content/meta/meta.tres`. Check by hand: finish a Short run and see Normal unlock. Delete `user://profile.json` to reset.
 - Balance (gold, prices, enemy growth, boss) is all placeholder in `content/run/run.tres`.
 
 ## Anime VFX pass (built, not yet judged by the owner)

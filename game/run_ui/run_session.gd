@@ -12,7 +12,6 @@ const REWARD_SCENE := "res://game/run_ui/run_reward.tscn"
 const ITEM_SHOP_SCENE := "res://game/run_ui/item_shop_screen.tscn"
 const OVER_SCENE := "res://game/run_ui/run_over.tscn"
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
-const HUB_SCENE := "res://game/run_ui/run_hub.tscn"
 const SQUAD_SCENE := "res://game/run_ui/run_squad_pick.tscn"
 const AUTO_ARG := "--runplay"
 
@@ -27,8 +26,7 @@ static var pending_difficulty: StringName = &"short"
 ## profile that is never saved.
 static func get_profile() -> MetaProfile:
 	if profile == null:
-		var meta := Content.registry.meta()
-		profile = MetaProfile.create(meta) if auto else MetaProfile.from_dict(SaveStore.load_profile(), meta, Content.registry)
+		profile = MetaProfile.new() if auto else MetaProfile.from_dict(SaveStore.load_profile())
 	return profile
 
 
@@ -51,8 +49,7 @@ static func start(difficulty_id: StringName, squad_ids: Array = []) -> void:
 		var character := registry.character(StringName(str(id)))
 		if character != null:
 			heroes.append(character)
-	var bonus := get_profile().bonus(registry.meta())
-	state = RunState.new(config, registry.balance(), roster, registry.upgrades(), difficulty_id, randi(), bonus, heroes)
+	state = RunState.new(config, registry.balance(), roster, registry.upgrades(), difficulty_id, randi(), heroes)
 	if auto:  # smoke test: a stronger start so it gets past a few fights
 		state.gold = 500  # tune-ok
 		for hero in state.owned:

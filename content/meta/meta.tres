@@ -2,34 +2,12 @@
 
 [ext_resource type="Script" path="res://game/content_types/meta_config.gd" id="cfg"]
 [ext_resource type="Script" path="res://game/content_types/character_data.gd" id="charS"]
-[ext_resource type="Script" path="res://game/content_types/meta_buff.gd" id="buffS"]
 [ext_resource type="Resource" path="res://content/characters/ashbrand.tres" id="h_ashbrand"]
 [ext_resource type="Resource" path="res://content/characters/liora.tres" id="h_liora"]
 [ext_resource type="Resource" path="res://content/characters/tamsin.tres" id="h_tamsin"]
 [ext_resource type="Resource" path="res://content/characters/brann.tres" id="h_brann"]
-[ext_resource type="Resource" path="res://content/meta/buffs/start_gold.tres" id="b_gold"]
-[ext_resource type="Resource" path="res://content/meta/buffs/tough_squad.tres" id="b_hp"]
-[ext_resource type="Resource" path="res://content/meta/buffs/sharp_squad.tres" id="b_atk"]
-[ext_resource type="Resource" path="res://content/meta/buffs/haggler.tres" id="b_disc"]
 
 [resource]
 script = ExtResource("cfg")
 id = &"meta"
-currency_name = "Shards"
 starting_roster = Array[ExtResource("charS")]([ExtResource("h_ashbrand"), ExtResource("h_liora"), ExtResource("h_tamsin"), ExtResource("h_brann")])
-min_owned = 3
-start_shards = 100
-shards_per_node = 5
-shards_boss_bonus = 40
-defeat_share = 0.5
-stock_size = 4
-default_price = 80
-price_overrides = {
-"dax": 120,
-"mora": 120
-}
-max_perm_star = 5
-sell_refund_share = 0.5
-squad_slot_prices = PackedInt32Array(100, 200, 350)
-back_slot_prices = PackedInt32Array(120, 250)
-buffs = Array[ExtResource("buffS")]([ExtResource("b_gold"), ExtResource("b_hp"), ExtResource("b_atk"), ExtResource("b_disc")])

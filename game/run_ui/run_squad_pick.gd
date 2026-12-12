@@ -1,7 +1,6 @@
 class_name RunSquadPickScreen
 extends RunScreen
-## Before a run: pick the starting squad from your collection (exactly the starting squad size, slot
-## bonuses included). Random fills it by chance; the last pick is remembered. Then the run starts.
+## Before a run: pick the starting squad from the fixed starting roster (exactly the starting squad size). Random fills it by chance; the last pick is remembered. Then the run starts.
 
 var _profile: MetaProfile
 var _size := 0
@@ -17,7 +16,8 @@ func _needs_run() -> bool:
 func _build() -> void:
 	_profile = RunSession.get_profile()
 	var config := Content.registry.run_config()
-	_size = _profile.squad_size(config)
+	var roster := Content.registry.meta().starting_roster
+	_size = mini(config.starting_squad_size, roster.size())
 	var diff := config.difficulty(RunSession.pending_difficulty)
 	_root.add_child(_label("Choose your starting squad (%s run)" % diff.display_name, 48, HORIZONTAL_ALIGNMENT_CENTER))  # tune-ok
 	_count = _label("", 32, HORIZONTAL_ALIGNMENT_CENTER)  # tune-ok
@@ -28,11 +28,9 @@ func _build() -> void:
 	grid.add_theme_constant_override("h_separation", 20)  # tune-ok
 	grid.add_theme_constant_override("v_separation", 20)  # tune-ok
 	_root.add_child(grid)
-	for id in _profile.owned:
-		var character := Content.registry.character(StringName(id))
-		if character == null:
-			continue
-		var b := _button("%s\n%s" % [character.display_name, "★".repeat(_profile.star_of(character))], 28, Vector2(260, 130))  # tune-ok
+	for character in roster:
+		var id := str(character.id)
+		var b := _button(character.display_name, 28, Vector2(260, 130))  # tune-ok
 		b.toggle_mode = true
 		b.name = "Pick_" + id
 		b.toggled.connect(_on_toggled.bind(b))

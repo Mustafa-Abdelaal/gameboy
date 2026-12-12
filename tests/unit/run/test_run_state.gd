@@ -12,8 +12,8 @@ func before_test() -> void:
 	config = registry.run_config()
 
 
-func _run(difficulty := &"short", seed_value := 7, bonus: MetaBonus = null) -> RunState:
-	return RunState.new(config, registry.balance(), [], [], difficulty, seed_value, bonus)
+func _run(difficulty := &"short", seed_value := 7) -> RunState:
+	return RunState.new(config, registry.balance(), [], [], difficulty, seed_value)
 
 
 ## Plays the open fight node to a forced outcome.
