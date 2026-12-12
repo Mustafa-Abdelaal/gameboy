@@ -1,0 +1,146 @@
+extends SceneTree
+## Contact sheet of one clip from any animation library on any model. Needs a display.
+## Use tools/anim/sheet.sh (it converts paths). Args after "--":
+##   --model=res://x.tscn --lib=res://lib.res --clip=Slash|custom/Slash --out=<png>
+##   [--frames=8] [--views=front,side] [--from=0] [--to=<len>] [--zoom=1]
+## Views: front, side (camera on the character's right), sideL (its left), back, three (3/4).
+## One row per view, one column per frame, all frames evenly spaced over the clip.
+
+const PoseLib := preload("res://tools/anim/pose_lib.gd")
+const CELL := Vector2i(360, 520)
+const FOV := 28.0
+## Camera distance per unit of character height so the whole body plus a lunge fits.
+const DIST_PER_HEIGHT := 2.9
+var zoom := 1.0
+var center := Vector3(0, 1.0, 0)
+var dist0 := 4.8
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _args() -> Dictionary:
+	var r := {}
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--") and "=" in a:
+			var p := a.substr(2).split("=", true, 1)
+			r[p[0]] = p[1]
+	return r
+
+
+func _run() -> void:
+	var args := _args()
+	var clip := String(args.get("clip", "Idle"))
+	var out := String(args.get("out", "user://sheet.png"))
+	var frames := int(args.get("frames", 8))
+	var t_from := float(args.get("from", 0.0))
+	var t_to := float(args.get("to", -1.0))
+	zoom = float(args.get("zoom", 1.0))
+	var views: PackedStringArray = String(args.get("views", "front,side")).split(",")
+
+	var vp := SubViewport.new()
+	vp.size = CELL
+	vp.own_world_3d = true
+	vp.msaa_3d = Viewport.MSAA_4X
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(vp)
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.5, 0.55, 0.62)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(1, 1, 1)
+	env.ambient_light_energy = 0.7
+	var we := WorldEnvironment.new()
+	we.environment = env
+	vp.add_child(we)
+	var light := DirectionalLight3D.new()
+	light.rotation_degrees = Vector3(-40, 25, 0)
+	vp.add_child(light)
+	var floor_mesh := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(6, 6)
+	var fm := StandardMaterial3D.new()
+	fm.albedo_color = Color(0.28, 0.3, 0.34)
+	plane.material = fm
+	floor_mesh.mesh = plane
+	vp.add_child(floor_mesh)
+
+	var model: Node3D = (load(String(args["model"])) as PackedScene).instantiate()
+	vp.add_child(model)
+	var skel := PoseLib.find_skeleton(model)
+	var lib := load(String(args["lib"])) as AnimationLibrary
+	if skel == null or lib == null:
+		printerr("sheet: need a model with a skeleton and a library: ", args)
+		quit(1)
+		return
+	var lib_name := ""
+	var clip_name := clip
+	if "/" in clip:
+		lib_name = clip.get_slice("/", 0)
+		clip_name = clip.get_slice("/", 1)
+	if not lib.has_animation(clip_name):
+		printerr("sheet: no clip '", clip_name, "' in library: ", lib.get_animation_list())
+		quit(1)
+		return
+	var anim := lib.get_animation(clip_name)
+	# the new player goes where the track paths resolve; old players are removed
+	for n in model.find_children("*", "AnimationPlayer", true, false):
+		n.get_parent().remove_child(n)
+		n.free()
+	var proot := PoseLib.player_root_for(model, skel, anim)
+	if proot == null:
+		printerr("sheet: the track paths of '", clip_name, "' do not resolve on this model")
+		quit(1)
+		return
+	var ap := AnimationPlayer.new()
+	proot.add_child(ap)
+	ap.add_animation_library(lib_name, lib)
+	var play_name := (lib_name + "/" if lib_name != "" else "") + clip_name
+
+	# frame the character: height from the head bone
+	var head_idx := skel.find_bone("Head")
+	if head_idx < 0:
+		head_idx = skel.get_bone_count() - 1
+	var head_y := (skel.global_transform * skel.get_bone_global_rest(head_idx)).origin.y
+	var height := maxf(head_y * 1.1, 0.5)
+	center = Vector3(0, height * 0.5, 0)
+	dist0 = height * DIST_PER_HEIGHT
+
+	var cam := Camera3D.new()
+	cam.fov = FOV
+	vp.add_child(cam)
+	cam.current = true
+	var sheet := Image.create(CELL.x * frames, CELL.y * views.size(), false, Image.FORMAT_RGB8)
+	for f in frames:
+		var span := (anim.length if t_to < 0.0 else t_to) - t_from
+		var t := t_from + span * float(f) / float(max(frames - 1, 1))
+		if anim.loop_mode == Animation.LOOP_LINEAR and t_to < 0.0:
+			t = t_from + span * float(f) / float(frames)
+		ap.play(play_name)
+		ap.seek(t, true)
+		ap.pause()
+		for v in views.size():
+			_place_cam(cam, views[v])
+			await process_frame
+			await RenderingServer.frame_post_draw
+			await RenderingServer.frame_post_draw
+			var img := vp.get_texture().get_image()
+			img.convert(Image.FORMAT_RGB8)
+			sheet.blit_rect(img, Rect2i(Vector2i.ZERO, CELL), Vector2i(f * CELL.x, v * CELL.y))
+	var err := sheet.save_png(out)
+	print("sheet ", out, " err=", err, " len=", anim.length)
+	quit(0 if err == OK else 1)
+
+
+func _place_cam(cam: Camera3D, view: String) -> void:
+	var dist := dist0 / zoom
+	var dir := Vector3(0, 0, 1)
+	match view:
+		"front": dir = Vector3(0, 0, 1)
+		"side": dir = Vector3(-1, 0, 0)
+		"sideL": dir = Vector3(1, 0, 0)
+		"back": dir = Vector3(0, 0, -1)
+		"three": dir = Vector3(0.6, 0.1, 0.8).normalized()
+	cam.position = center + dir * dist
+	cam.look_at(center, Vector3.UP)

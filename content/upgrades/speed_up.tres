@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SquadUpgradeData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/squad_upgrade_data.gd" id="1_up"]
+
+[resource]
+script = ExtResource("1_up")
+id = &"speed_up"
+display_name = "Quick Feet"
+description = "+5 speed for every squad member"
+stat = 2
+percent = 0.0
+flat = 5

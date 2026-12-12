@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EffectStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"slam_stone"
+kind = 3
+color = Color(0.7, 0.9, 1, 1)
+core_color = Color(1, 1, 1, 1)
+lunge_fraction = 0.5
+flash_size = 0.9
+ring_radius = 1.8
+spark_count = 12
+shake = 0.06
+hitstop_time = 0.05

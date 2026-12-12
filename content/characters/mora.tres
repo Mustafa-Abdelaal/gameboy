@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="2"]
+[ext_resource type="Resource" path="res://content/skins/mora_default.tres" id="3"]
+[ext_resource type="Resource" path="res://content/moves/mora_basic.tres" id="m1"]
+[ext_resource type="Resource" path="res://content/moves/mora_light.tres" id="m2"]
+[ext_resource type="Resource" path="res://content/moves/mora_heavy.tres" id="m3"]
+[ext_resource type="Resource" path="res://content/moves/mora_ultimate.tres" id="m4"]
+[ext_resource type="Resource" path="res://content/moves/mora_assist.tres" id="m5"]
+
+[resource]
+script = ExtResource("1")
+id = &"mora"
+display_name = "Mora Thistle"
+description = "A leech fighter in dark green. Heals herself by fighting."
+max_hp = 1000
+attack = 130
+defense = 65
+speed = 98
+max_energy = 110
+basic = ExtResource("m1")
+light = ExtResource("m2")
+heavy = ExtResource("m3")
+ultimate = ExtResource("m4")
+assist = ExtResource("m5")
+default_skin = ExtResource("3")
+skins = Array[ExtResource("2")]([ExtResource("3")])

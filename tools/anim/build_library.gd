@@ -1,0 +1,95 @@
+extends SceneTree
+## Builds the standard animation recipes for any humanoid model and saves one AnimationLibrary.
+## Usage (headless):
+##   tools/godot.sh headless --script res://tools/anim/build_library.gd -- \
+##     --model res://assets/characters/<scene>.tscn --out res://path/lib.res \
+##     [--recipes all|Idle,Hit,...] [--library-name custom] [--mirror-variants] \
+##     [--skeleton-path <path>] [--bonemap res://tools/anim/bonemaps/x.json]
+## --mirror-variants also saves "<Name>_Mirror" (left/right swapped) for every recipe.
+## Track paths: "%Name" if the skeleton has a unique name, else its path from the model root;
+## --skeleton-path overrides. Attach the library to an AnimationPlayer (child of the model root,
+## or next to the glb for "%" paths) under the name given by --library-name (default "custom").
+
+const PoseLib := preload("res://tools/anim/pose_lib.gd")
+
+
+func _args() -> Dictionary:
+	var r := {}
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--"):
+			var p := a.substr(2).split("=", true, 1)
+			r[p[0]] = p[1] if p.size() > 1 else "true"
+	# also support "--key value" pairs
+	var raw := OS.get_cmdline_user_args()
+	for i in raw.size() - 1:
+		if raw[i].begins_with("--") and not "=" in raw[i] and not raw[i + 1].begins_with("--"):
+			r[raw[i].substr(2)] = raw[i + 1]
+	return r
+
+
+func _initialize() -> void:
+	var args := _args()
+	if not args.has("model") or not args.has("out"):
+		printerr("usage: --model res://x.tscn --out res://lib.res [--recipes all|A,B] [--library-name custom] [--mirror-variants]")
+		quit(2)
+		return
+	var packed := load(String(args["model"])) as PackedScene
+	if packed == null:
+		printerr("build_library: cannot load model ", args["model"])
+		quit(1)
+		return
+	var model: Node = packed.instantiate()
+	var skel := PoseLib.find_skeleton(model)
+	if skel == null:
+		printerr("build_library: no Skeleton3D in ", args["model"])
+		model.free()
+		quit(1)
+		return
+	var rig := PoseLib.new()
+	var err := rig.setup(skel, String(args.get("bonemap", "")))
+	if err != "":
+		printerr("build_library: ", err)
+		model.free()
+		quit(1)
+		return
+	var skel_path := String(args.get("skeleton-path", PoseLib.default_skel_path(model, skel)))
+	var lib_name := String(args.get("library-name", "custom"))
+	print("rig: %s, %d bones, map: %s, hips height %.3f (position scale %.2f), arm tilt applied: L %.1f R %.1f deg" % [
+		skel.name, rig.n_bones, rig.map_name, rig.rest_g[rig.hips_idx].origin.y, rig.pos_scale,
+		rig.arm_correction_deg["Left"], rig.arm_correction_deg["Right"]])
+	if not rig.missing_optional.is_empty():
+		print("note: optional bones missing (ignored): ", ", ".join(rig.missing_optional))
+
+	var recipes := PoseLib.load_all_recipes()
+	var wanted: Array = recipes.keys()
+	wanted.sort()
+	var sel := String(args.get("recipes", "all"))
+	if sel != "all":
+		wanted = Array(sel.split(",", false))
+	var lib := AnimationLibrary.new()
+	var failed := false
+	for nm in wanted:
+		if not recipes.has(nm):
+			printerr("build_library: no recipe '%s' (have: %s)" % [nm, ", ".join(recipes.keys())])
+			failed = true
+			continue
+		var variants: Array = [[nm, false]]
+		if args.has("mirror-variants"):
+			variants.append([nm + "_Mirror", true])
+		for v in variants:
+			var res: Dictionary = rig.build(recipes[nm], skel_path, v[1])
+			if res.has("error"):
+				printerr("build_library: ", res["error"])
+				failed = true
+				continue
+			var anim: Animation = res["anim"]
+			lib.add_animation(v[0], anim)
+			print("built %-22s length %.2fs  tracks %d  %s" % [v[0], anim.length, anim.get_track_count(), "loop" if anim.loop_mode == Animation.LOOP_LINEAR else ""])
+	if failed:
+		model.free()
+		quit(1)
+		return
+	var save_err := ResourceSaver.save(lib, String(args["out"]))
+	print("saved ", args["out"], " (", lib.get_animation_list().size(), " clips; attach as library '", lib_name, "', track paths '", skel_path, ":Bone') err=", save_err)
+	model.free()
+	quit(0 if save_err == OK else 1)

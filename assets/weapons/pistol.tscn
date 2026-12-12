@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_la51x"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+metallic = 0.3
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_ll46n"]
+size = Vector3(0.05, 0.13, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d6ky1"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+metallic = 0.8
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_ap4mq"]
+size = Vector3(0.055, 0.06, 0.26)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bk67e"]
+albedo_color = Color(0.25, 0.25, 0.28, 1)
+metallic = 0.9
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_anvay"]
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.09
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accun"]
+albedo_color = Color(0.8, 0.7, 0.2, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.8, 0.7, 0.2, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_dik7j"]
+size = Vector3(0.012, 0.02, 0.02)
+
+[node name="Pistol" type="Node3D" unique_id=466945931]
+
+[node name="Grip" type="MeshInstance3D" parent="." unique_id=1924900568]
+transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0, -0.05, 0.02)
+material_override = SubResource("StandardMaterial3D_la51x")
+mesh = SubResource("BoxMesh_ll46n")
+
+[node name="Slide" type="MeshInstance3D" parent="." unique_id=1387443249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.08)
+material_override = SubResource("StandardMaterial3D_d6ky1")
+mesh = SubResource("BoxMesh_ap4mq")
+
+[node name="Barrel" type="MeshInstance3D" parent="." unique_id=472089367]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.02, -0.25)
+material_override = SubResource("StandardMaterial3D_bk67e")
+mesh = SubResource("CylinderMesh_anvay")
+
+[node name="Sight" type="MeshInstance3D" parent="." unique_id=2063970859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.17)
+material_override = SubResource("StandardMaterial3D_accun")
+mesh = SubResource("BoxMesh_dik7j")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=2110751521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.31)

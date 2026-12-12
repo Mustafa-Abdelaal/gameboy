@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://content/skins/marsh_brute_default.tres" id="sk"]
+[ext_resource type="Script" path="res://game/content_types/enemy_move_entry.gd" id="er"]
+[ext_resource type="Resource" path="res://content/moves/marsh_brute_crush.tres" id="mv_0"]
+[ext_resource type="Resource" path="res://content/moves/marsh_brute_swing.tres" id="mv_1"]
+
+[sub_resource type="Resource" id="row_0"]
+script = ExtResource("er")
+move = ExtResource("mv_0")
+weight = 2.0
+target_rule = 1
+
+[sub_resource type="Resource" id="row_1"]
+script = ExtResource("er")
+move = ExtResource("mv_1")
+weight = 1.0
+target_rule = 0
+
+[resource]
+script = ExtResource("1")
+id = &"marsh_brute"
+display_name = "Marsh Brute"
+max_hp = 1400
+attack = 140
+defense = 60
+speed = 70
+moves = Array[ExtResource("er")]([SubResource("row_0"), SubResource("row_1")])
+skin = ExtResource("sk")

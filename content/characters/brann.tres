@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="2"]
+[ext_resource type="Resource" path="res://content/skins/brann_default.tres" id="3"]
+[ext_resource type="Resource" path="res://content/moves/brann_basic.tres" id="m1"]
+[ext_resource type="Resource" path="res://content/moves/brann_light.tres" id="m2"]
+[ext_resource type="Resource" path="res://content/moves/brann_heavy.tres" id="m3"]
+[ext_resource type="Resource" path="res://content/moves/brann_ultimate.tres" id="m4"]
+[ext_resource type="Resource" path="res://content/moves/brann_assist.tres" id="m5"]
+
+[resource]
+script = ExtResource("1")
+id = &"brann"
+display_name = "Brann Oakhollow"
+description = "A slow bruiser with a big hammer. The answer to enemies with armor."
+max_hp = 1500
+attack = 120
+defense = 120
+speed = 80
+max_energy = 140
+basic = ExtResource("m1")
+light = ExtResource("m2")
+heavy = ExtResource("m3")
+ultimate = ExtResource("m4")
+assist = ExtResource("m5")
+default_skin = ExtResource("3")
+skins = Array[ExtResource("2")]([ExtResource("3")])

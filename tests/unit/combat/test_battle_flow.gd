@@ -11,13 +11,13 @@ func test_defeated_unit_leaves_the_turn_order() -> void:
 	var sim := BattleSim.new([hero], [weak, strong], F.balance(), 1)
 	var target := sim.enemies[0]
 	assert_array(sim.preview_turns(6)).contains([target])
-	var events := sim.perform(sim.current_actor().skills[0], target)
+	var events := sim.perform(sim.current_actor().moves[0], target)
 	var defeated := F.events_of(events, BattleEvent.Type.UNIT_DEFEATED)
 	assert_int(defeated.size()).is_equal(1)
 	assert_object(defeated[0].target).is_same(target)
 	assert_bool(target.is_alive()).is_false()
 	assert_array(sim.preview_turns(10)).not_contains([target])
-	assert_array(sim.valid_targets(sim.current_actor().skills[0])).not_contains([target])
+	assert_array(sim.valid_targets(sim.current_actor().moves[0])).not_contains([target])
 	for i in 10:
 		assert_object(sim.current_actor()).is_not_same(target)
 		F.play_turn(sim)
@@ -27,7 +27,7 @@ func test_victory_ends_the_battle() -> void:
 	var hero := F.hero(&"h", 1000, 500, 50, 200)
 	var foe := F.enemy(&"e", 1, 10, 0, 100)
 	var sim := BattleSim.new([hero], [foe], F.balance(), 1)
-	var basic := sim.current_actor().skills[0]
+	var basic := sim.current_actor().moves[0]
 	var events := sim.perform(basic, sim.enemies[0])
 	var last: BattleEvent = events[-1]
 	assert_int(last.type).is_equal(BattleEvent.Type.BATTLE_ENDED)
@@ -73,8 +73,8 @@ func test_all_enemies_skill_killing_the_last_enemies_wins() -> void:
 	var a := F.enemy(&"a", 1, 10, 0, 100)
 	var b := F.enemy(&"b", 1, 10, 0, 100)
 	var sim := BattleSim.new([hero], [a, b], F.balance(), 1)
-	var skill := sim.current_actor().skill_of_kind(SkillData.Kind.SKILL)
-	assert_bool(skill.targets_opponents() and not skill.needs_target_choice()).is_true()
+	var skill := sim.current_actor().move_of_kind(MoveData.Kind.LIGHT)
+	assert_bool(not skill.needs_target_choice()).is_true()
 	var events := sim.perform(skill)
 	assert_int(F.events_of(events, BattleEvent.Type.UNIT_DEFEATED).size()).is_equal(2)
 	var last: BattleEvent = events[-1]

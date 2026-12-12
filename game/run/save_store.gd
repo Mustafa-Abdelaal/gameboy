@@ -1,0 +1,130 @@
+class_name SaveStore
+extends RefCounted
+## The one save file (ConfigFile text at user://save.cfg): settings, last squad,
+## endless best result. A missing or damaged file means defaults, never an error.
+## Writes keep the other parts of the file.
+
+const SAVE_PATH := "user://save.cfg"
+
+## Tests set this to a temp path so they never touch the owner's save.
+static var path_override := ""
+
+
+static func _path() -> String:
+	return path_override if not path_override.is_empty() else SAVE_PATH
+
+
+static func _open() -> ConfigFile:
+	var cfg := ConfigFile.new()
+	if cfg.load(_path()) != OK:
+		return ConfigFile.new()
+	return cfg
+
+
+## Keys: fullscreen (bool), window_width, window_height (int, 0 = not saved).
+static func load_settings() -> Dictionary:
+	var cfg := _open()
+	return {
+		"fullscreen": bool(cfg.get_value("settings", "fullscreen", false)),
+		"window_width": int(cfg.get_value("settings", "window_width", 0)),
+		"window_height": int(cfg.get_value("settings", "window_height", 0)),
+	}
+
+
+static func save_settings(fullscreen: bool, size: Vector2i) -> void:
+	var cfg := _open()
+	cfg.set_value("settings", "fullscreen", fullscreen)
+	cfg.set_value("settings", "window_width", size.x)
+	cfg.set_value("settings", "window_height", size.y)
+	cfg.save(_path())
+
+
+## Volumes (0..1) the player saved: keys master, music, sfx. A key is missing when never saved.
+static func load_audio() -> Dictionary:
+	var cfg := _open()
+	var out := {}
+	for k in ["master", "music", "sfx"]:
+		if cfg.has_section_key("audio", k):
+			out[k] = clampf(float(cfg.get_value("audio", k, 1.0)), 0.0, 1.0)
+	return out
+
+
+static func save_audio(master: float, music: float, sfx: float) -> void:
+	var cfg := _open()
+	cfg.set_value("audio", "master", master)
+	cfg.set_value("audio", "music", music)
+	cfg.set_value("audio", "sfx", sfx)
+	cfg.save(_path())
+
+
+static func load_squad() -> PackedStringArray:
+	var value: Variant = _open().get_value("squad", "ids", PackedStringArray())
+	var ids := PackedStringArray()
+	if value is Array or value is PackedStringArray:
+		for id in value:
+			ids.append(str(id))
+	return ids
+
+
+## The back row of the last squad. Old save files have none: that is an empty list.
+static func load_back_row() -> PackedStringArray:
+	var value: Variant = _open().get_value("squad", "back_ids", PackedStringArray())
+	var ids := PackedStringArray()
+	if value is Array or value is PackedStringArray:
+		for id in value:
+			ids.append(str(id))
+	return ids
+
+
+## The support zone of the last squad. Old save files have none: that is an empty list.
+static func load_support() -> PackedStringArray:
+	var value: Variant = _open().get_value("squad", "support_ids", PackedStringArray())
+	var ids := PackedStringArray()
+	if value is Array or value is PackedStringArray:
+		for id in value:
+			ids.append(str(id))
+	return ids
+
+
+static func save_squad(ids: PackedStringArray, back_ids := PackedStringArray(), support_ids := PackedStringArray()) -> void:
+	var cfg := _open()
+	cfg.set_value("squad", "ids", ids)
+	cfg.set_value("squad", "back_ids", back_ids)
+	cfg.set_value("squad", "support_ids", support_ids)
+	cfg.save(_path())
+
+
+## Best result so far: {"has_best": bool, "waves_cleared": int, "enemies_defeated": int}.
+static func load_best() -> Dictionary:
+	var cfg := _open()
+	return {
+		"has_best": cfg.has_section_key("endless_best", "waves_cleared"),
+		"waves_cleared": int(cfg.get_value("endless_best", "waves_cleared", 0)),
+		"enemies_defeated": int(cfg.get_value("endless_best", "enemies_defeated", 0)),
+	}
+
+
+static func save_best(waves: int, enemies: int) -> void:
+	var cfg := _open()
+	cfg.set_value("endless_best", "waves_cleared", waves)
+	cfg.set_value("endless_best", "enemies_defeated", enemies)
+	cfg.save(_path())
+
+
+## More waves cleared wins; on a tie, more enemies defeated wins.
+## No saved best (best_waves < 0) is beaten by any result.
+static func is_better(waves: int, enemies: int, best_waves: int, best_enemies: int) -> bool:
+	if best_waves < 0:
+		return true
+	if waves != best_waves:
+		return waves > best_waves
+	return enemies > best_enemies
+
+
+## Saves the result if it beats the best. Returns true for "new best".
+static func record(waves: int, enemies: int) -> bool:
+	var best := load_best()
+	var better := is_better(waves, enemies, -1 if not best["has_best"] else best["waves_cleared"], best["enemies_defeated"])
+	if better:
+		save_best(waves, enemies)
+	return better

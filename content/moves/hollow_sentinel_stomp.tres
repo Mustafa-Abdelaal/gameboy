@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="3"]
+
+[ext_resource type="Resource" path="res://content/statuses/placeholder_taunt.tres" id="st"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("3")
+multiplier = 0.6
+target = 1
+
+[resource]
+script = ExtResource("2")
+id = &"hollow_sentinel_stomp"
+display_name = "Quake Stomp"
+description = "Shakes the ground under every hero. PLACEHOLDER status: the Sentinel also taunts (single-target moves must hit it)."
+kind = 1
+effects = Array[ExtResource("1")]([SubResource("eff_0"), ExtResource("st")])

@@ -95,12 +95,13 @@ func test_sim_never_changes_the_data() -> void:
 	var b := F.balance()
 	var data: Array[Resource] = [hero, helper, foe, b]
 	for c: CharacterData in [hero, helper]:
-		for s: SkillData in c.all_skills():
+		for s: MoveData in c.all_moves():
 			data.append(s)
 			data.append_array(s.effects)
-	for s: SkillData in foe.skills:
-		data.append(s)
-		data.append_array(s.effects)
+	for entry in foe.moves:
+		data.append(entry)
+		data.append(entry.move)
+		data.append_array(entry.move.effects)
 	var before := data.map(_snapshot)
 
 	var sim := BattleSim.new([hero, helper], [foe], b, 1)
@@ -134,3 +135,46 @@ func test_taking_a_hit_gives_energy() -> void:
 	var energy := F.events_of(events, BattleEvent.Type.ENERGY_CHANGED)
 	assert_int(energy.size()).is_equal(1)
 	assert_object(energy[0].target).is_same(sim.party[0])
+
+
+func test_per_hit_minimum_zero_flat_cut_and_one_event_per_hit() -> void:
+	var b := F.balance()
+	b.minimum_damage = 0
+	var hero := F.hero(&"h", 1000, 100, 50, 200)
+	(hero.basic.effects[0] as DamageEffect).hits = 3
+	var foe := F.enemy(&"e", 5000, 100, 0, 100)
+	foe.flat_damage_cut = 20
+	var events := BattleSim.new([hero], [foe], b, 1)
+	var hits := F.events_of(events.perform(hero.basic, events.enemies[0]), BattleEvent.Type.DAMAGE_DEALT)
+	assert_int(hits.size()).is_equal(3)
+	assert_int(hits[0].amount).is_equal(roundi(100.0 / 3.0) - 20)  # 33 - 20
+	foe.flat_damage_cut = 50  # more than a hit: 0 damage, still an event
+	var sim := BattleSim.new([hero], [foe], b, 1)
+	hits = F.events_of(sim.perform(hero.basic, sim.enemies[0]), BattleEvent.Type.DAMAGE_DEALT)
+	assert_int(hits.size()).is_equal(3)
+	assert_int(hits[2].amount).is_equal(0)
+
+
+func test_hits_move_to_another_enemy_when_the_target_dies() -> void:
+	var b := F.balance()
+	var hero := F.hero(&"h", 1000, 1000, 50, 200)
+	(hero.basic.effects[0] as DamageEffect).hits = 2
+	var sim := BattleSim.new([hero], [F.enemy(&"a", 1, 10, 0, 100), F.enemy(&"b", 5000, 10, 0, 100)], b, 1)
+	var events := sim.perform(hero.basic, sim.enemies[0])
+	assert_int(F.events_of(events, BattleEvent.Type.HIT_RETARGETED).size()).is_equal(1)
+	var hits := F.events_of(events, BattleEvent.Type.DAMAGE_DEALT)
+	assert_object(hits[0].target).is_same(sim.enemies[0])
+	assert_object(hits[1].target).is_same(sim.enemies[1])
+
+
+func test_queued_ultimate_fires_before_the_turn_move_and_is_dropped_when_invalid() -> void:
+	var hero := F.hero(&"h", 1000, 100, 50, 200)
+	var sim := BattleSim.new([hero], [F.enemy(&"e", 100000, 10, 50, 100)], F.balance(), 1)
+	var actor := sim.current_actor()
+	actor.energy = actor.max_energy
+	assert_bool(sim.queue_ultimate(actor)).is_true()
+	assert_bool(sim.queue_move(actor.move_of_kind(MoveData.Kind.BASIC), sim.enemies[0])).is_true()
+	actor.energy = 0  # no longer valid when it reaches the front
+	var first := sim.resolve_next()
+	assert_array(first).is_empty()
+	assert_bool(F.events_of(sim.resolve_next(), BattleEvent.Type.DAMAGE_DEALT).is_empty()).is_false()

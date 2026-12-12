@@ -1,0 +1,251 @@
+[gd_resource type="Resource" script_class="AudioMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/audio_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/audio_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("2_ent")
+key = &"bleed_tick"
+path = "res://assets/audio/sfx/bleed_tick.wav"
+volume_db = -6.0
+pitch_random = 0.08
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("2_ent")
+key = &"buff_up"
+path = "res://assets/audio/sfx/buff_up.wav"
+volume_db = -6.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("2_ent")
+key = &"debuff_down"
+path = "res://assets/audio/sfx/debuff_down.wav"
+volume_db = -6.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("2_ent")
+key = &"defeat"
+path = "res://assets/audio/sfx/defeat.wav"
+volume_db = 0.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("2_ent")
+key = &"enemy_bite"
+path = "res://assets/audio/sfx/enemy_bite.wav"
+volume_db = 0.0
+pitch_random = 0.06
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("2_ent")
+key = &"enemy_defeat"
+path = "res://assets/audio/sfx/enemy_defeat.wav"
+volume_db = 0.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("2_ent")
+key = &"enemy_growl"
+path = "res://assets/audio/sfx/enemy_growl.wav"
+volume_db = -6.0
+pitch_random = 0.08
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("2_ent")
+key = &"enemy_spit"
+path = "res://assets/audio/sfx/enemy_spit.wav"
+volume_db = 0.0
+pitch_random = 0.06
+
+[sub_resource type="Resource" id="e8"]
+script = ExtResource("2_ent")
+key = &"enemy_stomp"
+path = "res://assets/audio/sfx/enemy_stomp.wav"
+volume_db = 0.0
+pitch_random = 0.05
+
+[sub_resource type="Resource" id="e9"]
+script = ExtResource("2_ent")
+key = &"heal"
+path = "res://assets/audio/sfx/heal.wav"
+volume_db = 0.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e10"]
+script = ExtResource("2_ent")
+key = &"hero_defeat"
+path = "res://assets/audio/sfx/hero_defeat.wav"
+volume_db = 0.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e11"]
+script = ExtResource("2_ent")
+key = &"hit_crit"
+path = "res://assets/audio/sfx/hit_crit.wav"
+volume_db = -2.0
+pitch_random = 0.04
+
+[sub_resource type="Resource" id="e12"]
+script = ExtResource("2_ent")
+key = &"hit_heavy"
+path = "res://assets/audio/sfx/hit_heavy.wav"
+volume_db = -2.0
+pitch_random = 0.06
+
+[sub_resource type="Resource" id="e13"]
+script = ExtResource("2_ent")
+key = &"hit_light"
+path = "res://assets/audio/sfx/hit_light.wav"
+volume_db = -4.0
+pitch_random = 0.08
+
+[sub_resource type="Resource" id="e14"]
+script = ExtResource("2_ent")
+key = &"hit_shield"
+path = "res://assets/audio/sfx/hit_shield.wav"
+volume_db = 0.0
+pitch_random = 0.06
+
+[sub_resource type="Resource" id="e15"]
+script = ExtResource("2_ent")
+key = &"pistol_reload"
+path = "res://assets/audio/sfx/pistol_reload.wav"
+volume_db = -6.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e16"]
+script = ExtResource("2_ent")
+key = &"pistol_shot"
+path = "res://assets/audio/sfx/pistol_shot.wav"
+volume_db = -4.0
+pitch_random = 0.06
+
+[sub_resource type="Resource" id="e17"]
+script = ExtResource("2_ent")
+key = &"skill_point"
+path = "res://assets/audio/sfx/skill_point.wav"
+volume_db = -8.0
+pitch_random = 0.04
+
+[sub_resource type="Resource" id="e18"]
+script = ExtResource("2_ent")
+key = &"slash"
+path = "res://assets/audio/sfx/slash.wav"
+volume_db = 0.0
+pitch_random = 0.06
+
+[sub_resource type="Resource" id="e19"]
+script = ExtResource("2_ent")
+key = &"status_apply"
+path = "res://assets/audio/sfx/status_apply.wav"
+volume_db = -6.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e20"]
+script = ExtResource("2_ent")
+key = &"swap"
+path = "res://assets/audio/sfx/swap.wav"
+volume_db = -6.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e21"]
+script = ExtResource("2_ent")
+key = &"swing"
+path = "res://assets/audio/sfx/swing.wav"
+volume_db = 0.0
+pitch_random = 0.06
+
+[sub_resource type="Resource" id="e22"]
+script = ExtResource("2_ent")
+key = &"turn_start"
+path = "res://assets/audio/sfx/turn_start.wav"
+volume_db = -14.0
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="e23"]
+script = ExtResource("2_ent")
+key = &"ui_back"
+path = "res://assets/audio/sfx/ui_back.wav"
+volume_db = 0.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e24"]
+script = ExtResource("2_ent")
+key = &"ui_click"
+path = "res://assets/audio/sfx/ui_click.wav"
+volume_db = -4.0
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="e25"]
+script = ExtResource("2_ent")
+key = &"ui_hover"
+path = "res://assets/audio/sfx/ui_hover.wav"
+volume_db = -10.0
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="e26"]
+script = ExtResource("2_ent")
+key = &"ultimate_blast"
+path = "res://assets/audio/sfx/ultimate_blast.wav"
+volume_db = -2.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e27"]
+script = ExtResource("2_ent")
+key = &"ultimate_charge"
+path = "res://assets/audio/sfx/ultimate_charge.wav"
+volume_db = -4.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e28"]
+script = ExtResource("2_ent")
+key = &"victory"
+path = "res://assets/audio/sfx/victory.wav"
+volume_db = 0.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e29"]
+script = ExtResource("2_ent")
+key = &"wave_start"
+path = "res://assets/audio/sfx/wave_start.wav"
+volume_db = -6.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e30"]
+script = ExtResource("2_ent")
+key = &"battle_loop"
+path = "res://assets/audio/music/battle_loop.wav"
+volume_db = -12.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="e31"]
+script = ExtResource("2_ent")
+key = &"menu_loop"
+path = "res://assets/audio/music/menu_loop.wav"
+volume_db = -12.0
+pitch_random = 0.0
+
+[resource]
+script = ExtResource("1_map")
+id = &"audio"
+sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31")])
+kind_sounds = {
+"GUN": &"pistol_shot",
+"SLASH": &"slash",
+"BITE": &"enemy_bite",
+"SLAM": &"enemy_stomp",
+"STOMP": &"enemy_stomp",
+"SPIT": &"enemy_spit"
+}
+scene_music = {
+"res://game/main/main_menu.tscn": &"menu_loop",
+"res://game/main/team_select.tscn": &"menu_loop",
+"res://game/battle/battle.tscn": &"battle_loop"
+}
+back_button_names = Array[String](["BackButton", "CloseButton", "ResumeButton"])
+music_fade_time = 1.0
+duck_db = -12.0
+pool_size = 12
+hover_cooldown = 0.05

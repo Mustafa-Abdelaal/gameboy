@@ -17,6 +17,10 @@ extends Resource
 ## then resets to that value.
 @export var action_value_base: float = 0.0
 
+## After a back-row character's assist turn, its next wait is the normal wait
+## times this. 1.0 = the back row acts exactly as often as the front row.
+@export var assist_turn_delay_multiplier: float = 1.0
+
 @export_group("Damage")
 ## Damage after defense = raw * (1 - defense / (defense + defense_constant)).
 ## A bigger constant makes defense weaker.
@@ -28,6 +32,17 @@ extends Resource
 ## No hit does less than this.
 @export var minimum_damage: int = 0
 
+@export_group("Support zone")
+## The content check warns when the support buffs on one stat add up to more than this
+## (0.5 = +50% of the base stat). A guideline, not a limit.
+@export var support_buff_warn_total: float = 0.0
+
 @export_group("Energy")
 ## Energy a unit gains each time it takes a hit.
 @export var energy_on_hit_taken: int = 0
+
+@export_group("Battle limits")
+## Most enemies on the field at once; the rest wait in a queue.
+@export var enemy_field_size: int = 0
+## Most actions waiting in the action queue; a guard against endless loops.
+@export var action_queue_max: int = 0

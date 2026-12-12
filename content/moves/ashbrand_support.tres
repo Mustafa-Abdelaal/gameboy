@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/support_buff_effect.gd" id="3"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("3")
+stat = 0
+share = 0.1
+
+[resource]
+script = ExtResource("2")
+id = &"ashbrand_support"
+display_name = "Support: attack up (placeholder)"
+description = "PLACEHOLDER, not designed by the owner yet: a permanent +10% attack (of base) for the whole front row and back row while Ashbrand stands in the support zone."
+kind = 5
+
+effects = Array[ExtResource("1")]([SubResource("eff_0")])

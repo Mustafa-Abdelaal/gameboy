@@ -17,6 +17,23 @@ extends Resource
 ## Step from one enemy slot to the next.
 @export var enemy_slot_spacing: Vector3
 
+@export_group("Back row")
+## Added to the party position of a back-row slot (the back row is spaced like the front row).
+@export var back_row_offset: Vector3
+## Size of a back-row model compared to a front-row one.
+@export var back_row_scale: float
+## Seconds two heroes take to trade places.
+@export var swap_duration: float
+## Card size of a back-row hero in the strip under the front-row cards.
+@export var back_card_size: Vector2
+@export var back_card_font_size: int
+@export var back_card_bar_height: float
+## The support column at the right edge (support cards, charge bar, fire flash).
+@export var support_card_size: Vector2
+@export var support_card_font_size: int
+@export var support_charge_color: Color
+@export var support_flash_time: float
+
 @export_group("Camera")
 @export var camera_position: Vector3
 ## The point the fixed camera looks at.
@@ -28,6 +45,8 @@ extends Resource
 @export var capsule_radius: float
 ## Height above a unit's feet where its name and HP bar are drawn.
 @export var status_height: float
+## Pixels each party front-row slot's name tag is raised per slot index, so neighbouring tags do not overlap.
+@export var party_tag_stagger: float = 0.0
 ## Height above a unit's feet where damage numbers appear.
 @export var number_height: float
 ## Where the visor (the box that shows which way a capsule faces) sits, as a
@@ -35,6 +54,21 @@ extends Resource
 @export var visor_height_share: float
 ## The visor's width, height and depth, as shares of the capsule's radius.
 @export var visor_size_shares: Vector3
+
+@export_group("Models and animation clips")
+## Scale applied to a skin's model_scene so it matches capsule_height.
+@export var model_scale: float
+## Turn of the model around the up axis, in degrees (glTF models face +Z, the battle treats -Z as forward).
+@export var model_yaw_degrees: float
+## Clip names inside the model's AnimationPlayer.
+@export var anim_idle: StringName
+@export var anim_attack: StringName
+@export var anim_hit: StringName
+@export var anim_defeat: StringName
+## Seconds to blend from one clip into the next.
+@export var anim_blend: float
+## Strength of the skin-color tint on a model (0 = untinted, 1 = fully the skin color).
+@export var model_tint_strength: float
 
 @export_group("Timing (seconds)")
 ## Share of the way to the target the actor travels when it lunges (0 to 1).
@@ -49,6 +83,8 @@ extends Resource
 @export var defeat_sink_depth: float
 ## Pause before an enemy acts on its own.
 @export var enemy_turn_delay: float
+## Pause before a back-row hero's assist plays on its own.
+@export var assist_turn_delay: float
 ## Short pause after each action so the player can read it.
 @export var after_action_pause: float
 @export var toast_duration: float
@@ -63,8 +99,34 @@ extends Resource
 @export var number_outline_size: int
 ## Units shown in the turn-order strip.
 @export var turn_preview_count: int
+## Seconds the move total stays on screen after the last hit lands.
+@export var move_total_hold: float
+
+@export_group("Statuses")
+## Font size of the text on a status chip over a unit, and on a hero card.
+@export var chip_font_size: int
+## Same, on the small back-row cards.
+@export var chip_font_size_small: int
+## Gap between chips, and the room kept for the chip row so bars do not jump.
+@export var chip_spacing: int
+@export var chip_row_height: float
+## Size of the short text pop ("Bleed", "Shield") when a status lands.
+@export var status_pop_font_size: int
+## Size of the damage-over-time and shield numbers (a bit smaller than hits).
+@export var dot_font_size: int
 
 @export_group("Colors")
+## Chip background for a buff and for a debuff, and its text.
+@export var status_good_color: Color
+@export var status_bad_color: Color
+@export var status_text_color: Color
+## Text pop colors when a buff / debuff lands.
+@export var status_good_pop_color: Color
+@export var status_bad_pop_color: Color
+## Number for a damage-over-time tick.
+@export var dot_color: Color
+## Number for damage a shield soaked.
+@export var shield_number_color: Color
 @export var visor_color: Color
 ## Capsule color for a unit whose skin is missing.
 @export var missing_skin_color: Color
@@ -79,6 +141,8 @@ extends Resource
 @export var party_hp_color: Color
 @export var enemy_hp_color: Color
 @export var energy_color: Color
+## Hero card color when the ultimate is ready.
+@export var ult_ready_color: Color
 ## How much darker than the skin color a turn-order box is (0 to 1), so its text stays readable.
 @export var turn_strip_darken: float
 @export var bar_background_color: Color
@@ -90,3 +154,16 @@ extends Resource
 @export var selected_ring_color: Color
 @export var victory_color: Color
 @export var defeat_color: Color
+
+@export_group("Effects")
+## Used when a skin names no effect style (Kiana, capsules).
+@export var default_hero_style: EffectStyle
+@export var default_enemy_style: EffectStyle
+## Where the muzzle is, relative to the feet, for a hero without a weapon scene.
+@export var fallback_muzzle: Vector3
+## Height above the feet that shots and hits aim at.
+@export var chest_height: float
+## Screen flash layer color on an ultimate comes from the style; this is the freeze scale (0 = full stop).
+@export var hitstop_time_scale: float
+## Time between shots is the hit flash; this pause before the first shot lets the aim pose show.
+@export var shot_windup: float

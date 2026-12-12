@@ -24,17 +24,40 @@ var speed: int
 var max_energy: int
 var energy: int
 
-## Heroes: basic, skill, ultimate. Enemies: their skill list.
-var skills: Array[SkillData] = []
+## Heroes: basic, light, heavy, ultimate. Enemies: their moves.
+var moves: Array[MoveData] = []
+## Enemies only: the move rows (weight and target rule) the AI picks from.
+var enemy_entries: Array[EnemyMoveEntry] = []
+## Taken off every hit after percentage defense.
+var flat_damage_cut: int = 0
+## Own crit numbers; negative means use the BalanceConfig ones.
+var crit_chance: float = -1.0
+var crit_damage: float = -1.0
 ## Lower acts sooner. Managed by BattleSim.
 var action_value: float
+## True while the unit stands in the back row. Managed by BattleSim.
+var in_back_row := false
+## True for a character standing in the support zone (never takes turns, never targeted).
+var in_support := false
+## Heroes: the support skill (not in `moves`), or null.
+var support_skill: MoveData
+## Supporters with a charging skill: the bar. Starts at 0 each fight, kept between waves.
+var charge: int = 0
+## Support buffs on this unit, as shares of the base stat (set by BattleSim, see SupportBuff).
+var support_attack_share := 0.0
+var support_defense_share := 0.0
+## Max HP currently added by support buffs (so the buff is never counted twice).
+var support_max_hp_bonus: int = 0
+## Statuses on this unit, oldest first. Removed on defeat and at the end of a wave.
+var statuses: Array[ActiveStatus] = []
 
 
-static func from_character(c: CharacterData, slot_index: int) -> Combatant:
+static func from_character(c: CharacterData, slot_index: int, back_row := false) -> Combatant:
 	var unit := Combatant.new()
 	unit.team = Combatant.Team.PARTY
 	unit.slot = slot_index
-	unit.key = "party_%d_%s" % [slot_index, c.id]
+	unit.in_back_row = back_row
+	unit.key = "%s_%d_%s" % ["back" if back_row else "party", slot_index, c.id]
 	unit.data = c
 	unit.display_name = c.display_name
 	unit.skin = c.default_skin
@@ -45,15 +68,27 @@ static func from_character(c: CharacterData, slot_index: int) -> Combatant:
 	unit.speed = c.speed
 	unit.max_energy = c.max_energy
 	unit.energy = 0
-	unit.skills = c.all_skills()
+	unit.moves = c.all_moves()
+	unit.crit_chance = c.crit_chance
+	unit.crit_damage = c.crit_damage
+	unit.support_skill = c.support_skill
 	return unit
 
 
-static func from_enemy(e: EnemyData, slot_index: int) -> Combatant:
+## A hero in the support zone: no turns, never targeted.
+static func from_supporter(c: CharacterData, slot_index: int) -> Combatant:
+	var unit := Combatant.from_character(c, slot_index)
+	unit.key = "support_%d_%s" % [slot_index, c.id]
+	unit.in_support = true
+	return unit
+
+
+## key_index makes the key unique when a slot is reused by a queued enemy.
+static func from_enemy(e: EnemyData, slot_index: int, key_index: int) -> Combatant:
 	var unit := Combatant.new()
 	unit.team = Combatant.Team.ENEMY
 	unit.slot = slot_index
-	unit.key = "enemy_%d_%s" % [slot_index, e.id]
+	unit.key = "enemy_%d_%s" % [key_index, e.id]
 	unit.data = e
 	unit.display_name = e.display_name
 	unit.skin = e.skin
@@ -64,7 +99,10 @@ static func from_enemy(e: EnemyData, slot_index: int) -> Combatant:
 	unit.speed = e.speed
 	unit.max_energy = 0
 	unit.energy = 0
-	unit.skills = e.skills.duplicate()
+	unit.flat_damage_cut = e.flat_damage_cut
+	unit.enemy_entries = e.moves.duplicate()
+	for entry in e.moves:
+		unit.moves.append(entry.move)
 	return unit
 
 
@@ -76,9 +114,106 @@ func is_party() -> bool:
 	return team == Team.PARTY
 
 
-## The first skill of the given kind, or null.
-func skill_of_kind(kind: SkillData.Kind) -> SkillData:
-	for s in skills:
-		if s.kind == kind:
+## The first move of the given kind, or null.
+func move_of_kind(kind: MoveData.Kind) -> MoveData:
+	for m in moves:
+		if m.kind == kind:
+			return m
+	return null
+
+
+## The moves a front-row hero or an enemy uses on a turn (not the ultimate or the assist).
+func turn_moves() -> Array[MoveData]:
+	return moves.filter(func(m: MoveData) -> bool: return m.kind != MoveData.Kind.ULTIMATE and m.kind != MoveData.Kind.ASSIST)
+
+
+## The assist move, or null.
+func assist_move() -> MoveData:
+	return move_of_kind(MoveData.Kind.ASSIST)
+
+
+func entry_for(move: MoveData) -> EnemyMoveEntry:
+	for entry in enemy_entries:
+		if entry.move == move:
+			return entry
+	return null
+
+
+# --- Statuses ----------------------------------------------------------------
+
+## Attack after statuses: the base `attack` plus the summed stat-change shares of it.
+func effective_attack() -> float:
+	return _stat_with_statuses(attack, StatChangeEffect.Stat.ATTACK, support_attack_share)
+
+
+## Defense after statuses (never below 0).
+func effective_defense() -> float:
+	return _stat_with_statuses(defense, StatChangeEffect.Stat.DEFENSE, support_defense_share)
+
+
+func _stat_with_statuses(base: int, stat: StatChangeEffect.Stat, support_share := 0.0) -> float:
+	var total := support_share
+	for s in statuses:
+		var change := s.effect as StatChangeEffect
+		if change != null and change.stat == stat:
+			total += change.share * s.stacks
+	return maxf(base * (1.0 + total), 0.0)
+
+
+## The status that `effect` refreshes (same status), or null.
+func find_status(effect: StatusEffect) -> ActiveStatus:
+	for s in statuses:
+		if effect.matches(s):
 			return s
 	return null
+
+
+func has_taunt() -> bool:
+	for s in statuses:
+		if s.effect is TauntEffect:
+			return true
+	return false
+
+
+## For the UI: one dictionary per status (see ActiveStatus.to_info).
+func status_list() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for s in statuses:
+		result.append(s.to_info())
+	return result
+
+
+func shield_pool() -> int:
+	var total := 0
+	for s in statuses:
+		total += s.shield_pool()
+	return total
+
+
+## Lets the shield soak up to `amount` damage. Records SHIELD_ABSORBED (and
+## STATUS_EXPIRED when the pool is used up). Returns the damage left for HP.
+func soak(amount: int, events: Array[BattleEvent]) -> int:
+	var left := amount
+	for s in statuses.duplicate():
+		if left <= 0:
+			break
+		if not s.effect is ShieldEffect:
+			continue
+		var taken := mini(left, roundi(s.amount))
+		if taken <= 0:
+			continue
+		s.amount -= taken
+		left -= taken
+		var ev := BattleEvent.new(BattleEvent.Type.SHIELD_ABSORBED)
+		ev.target = self
+		ev.status = s
+		ev.amount = taken
+		ev.value = s.shield_pool()
+		events.append(ev)
+		if s.shield_pool() <= 0:
+			statuses.erase(s)
+			var gone := BattleEvent.new(BattleEvent.Type.STATUS_EXPIRED)
+			gone.target = self
+			gone.status = s
+			events.append(gone)
+	return left

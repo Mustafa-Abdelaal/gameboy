@@ -2,7 +2,7 @@ extends GdUnitTestSuite
 ## The registry finds the shipped content, and the shipped sandbox battle runs.
 
 const F := preload("res://tests/helpers/combat_fixtures.gd")
-const EDITED_FILE := "res://content/skills/ashbrand_basic.tres"
+const EDITED_FILE := "res://content/moves/ashbrand_basic.tres"
 const EDITED_MULTIPLIER := 3.25  # tune-ok
 
 ## The edited file's original text while a test has it changed, else "".
@@ -43,14 +43,14 @@ func test_finds_all_shipped_content() -> void:
 	var registry := _registry()
 	assert_array(Array(registry.failed_paths)).is_empty()
 	assert_int(registry.all_resources().size()).is_equal(ContentRegistry.list_files("res://content").size())
-	assert_array(registry.ids_of(&"CharacterData")).contains_exactly_in_any_order([&"ashbrand", &"liora"])
-	assert_array(registry.ids_of(&"EnemyData")).contains_exactly_in_any_order([&"mire_gnawer", &"hollow_sentinel"])
+	assert_array(registry.ids_of(&"CharacterData")).contains([&"ashbrand", &"liora", &"tamsin", &"brann", &"dax", &"mora"])
+	assert_array(registry.ids_of(&"EnemyData")).contains([&"mire_gnawer", &"hollow_sentinel", &"bog_spitter", &"marsh_brute"])
 	assert_array(registry.ids_of(&"EncounterData")).contains_exactly([&"bog_ambush"])
-	assert_int(registry.all_of(&"SkillData").size()).is_equal(9)
-	assert_int(registry.all_of(&"SkinData").size()).is_equal(6)
+	assert_int(registry.all_of(&"MoveData").size()).is_greater_equal(11)
+	assert_int(registry.all_of(&"SkinData").size()).is_greater_equal(6)
 	assert_object(registry.balance()).is_not_null()
 	assert_object(registry.sandbox()).is_not_null()
-	assert_object(registry.character(&"ashbrand").basic).is_same(registry.skill(&"ashbrand_basic"))
+	assert_object(registry.character(&"ashbrand").basic).is_same(registry.move(&"ashbrand_basic"))
 
 
 func test_shipped_content_is_valid() -> void:

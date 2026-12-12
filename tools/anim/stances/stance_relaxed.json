@@ -1,0 +1,19 @@
+{
+  "name": "stance_relaxed",
+  "about": "Standing, arms down and slightly forward, hands loose, feet together. Turns a T-pose rig into a natural idle stance.",
+  "pose": {
+    "Hips_pos": [0.0, -0.012, 0.0],
+    "Spine": [2.0, 0.0, 0.0],
+    "Chest": [1.0, 0.0, 0.0],
+    "Neck": [-2.0, 0.0, 0.0],
+    "Head": [-1.0, 0.0, 0.0],
+    "L_Shoulder": [0.0, 0.0, -5.0],
+    "L_UpperArm": [-4.0, 0.0, -54.0],
+    "L_LowerArm": [-16.0, 0.0, 0.0],
+    "L_curl": 0.25,
+    "R_Shoulder": [0.0, 0.0, 5.0],
+    "R_UpperArm": [-4.0, 0.0, 54.0],
+    "R_LowerArm": [-16.0, 0.0, 0.0],
+    "R_curl": 0.25
+  }
+}

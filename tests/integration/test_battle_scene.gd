@@ -48,12 +48,15 @@ func test_creates_one_view_per_combatant() -> void:
 	assert_bool(battle.is_end_screen_visible()).is_false()
 
 
-func test_autoplay_to_the_end_shows_the_end_screen() -> void:
-	var battle := _battle(1000)
-	await assert_signal(battle).wait_until(TIMEOUT_MS).is_emitted("battle_finished", [any()])
-	assert_bool(battle.sim.is_over()).is_true()
+## Engine.time_scale also speeds up the test timeout, so this test asks for a long one.
+func test_autoplay_a_whole_endless_run_to_defeat(timeout := 36000000) -> void:  # tune-ok
+	var battle := _battle(1000000)  # tune-ok
+	await assert_signal(battle).wait_until(120000).is_emitted("battle_finished", [any()])
+	assert_bool(battle.run.is_over()).is_true()
 	assert_bool(battle.is_end_screen_visible()).is_true()
-	assert_bool(battle.is_autoplaying()).is_false()
+	assert_int(battle.run.waves_cleared).is_greater(0)
+	assert_int(battle.run.enemies_defeated).is_greater(0)
+	assert_str((battle.get_node("%StatsLabel") as Label).text).contains("Waves cleared: %d" % battle.run.waves_cleared)
 
 
 func test_restart_builds_a_fresh_battle() -> void:
@@ -89,6 +92,7 @@ func test_reload_during_the_final_pause_leaves_the_new_battle_alone() -> void:
 	var target: Combatant = battle._selected_target
 	for unit: Combatant in battle.sim.enemies:
 		unit.hp = 1 if unit == target else 0
+	battle.sim.enemy_queue.clear()
 	battle._confirm_selected()
 	assert_bool(battle.sim.is_over()).is_true()
 
@@ -97,12 +101,13 @@ func test_reload_during_the_final_pause_leaves_the_new_battle_alone() -> void:
 	assert_bool(returning).is_true()
 	var config: BattlePresentationConfig = battle.config
 	await await_millis(int(config.lunge_return_duration * 1000 + config.after_action_pause * 500))  # tune-ok
-	assert_bool(battle.is_end_screen_visible()).override_failure_message("reload came too late").is_false()
+	assert_bool(battle.is_reward_visible()).override_failure_message("reload came too late").is_false()
 	battle.reload_content()
 
 	# Let the old pause run out (and then some).
 	await await_millis(int((config.after_action_pause + config.lunge_return_duration) * 1000 + 300))  # tune-ok
 	assert_bool(battle.sim.is_over()).is_false()
+	assert_bool(battle.is_reward_visible()).is_false()
 	assert_bool(battle.is_end_screen_visible()).is_false()
 	assert_int(finished[0]).is_equal(0)
 
@@ -118,9 +123,9 @@ func test_reload_during_the_final_pause_leaves_the_new_battle_alone() -> void:
 func _strand_current_hero(battle: Node3D) -> void:
 	var sim: BattleSim = battle.sim
 	var actor := sim.current_actor()
-	var costly: SkillData = actor.skill_of_kind(SkillData.Kind.BASIC).duplicate()
+	var costly: MoveData = actor.move_of_kind(MoveData.Kind.BASIC).duplicate()
 	costly.skill_point_change = -sim.balance.skill_point_max - 1
-	actor.skills = [costly] as Array[SkillData]
+	actor.moves = [costly] as Array[MoveData]
 	assert_array(sim.usable_actions()).is_empty()
 
 
@@ -146,3 +151,81 @@ func test_autoplay_skips_a_hero_with_no_usable_action() -> void:
 	var turn: int = battle.sim.turn_number
 	battle._next_turn()
 	assert_int(battle.sim.turn_number).is_equal(turn + 1)
+
+
+func test_back_row_has_views_and_cards() -> void:
+	var battle := _battle(0)
+	assert_int(battle.sim.back_row.size()).is_greater(0)
+	assert_int((battle.get_node("%BackCards") as Control).get_child_count()).is_equal(battle.sim.back_row.size())
+	for unit: Combatant in battle.sim.back_row:
+		assert_bool(battle.views.has(unit.key)).is_true()
+	assert_bool((battle.get_node("%SwapButton") as Button).visible).is_true()
+
+
+func test_swap_through_the_scene_trades_places() -> void:
+	var battle := _battle(0)
+	await _wait_for_player(battle)
+	var actor: Combatant = battle.sim.current_actor()
+	var back_hero: Combatant = battle.sim.back_row[0]
+	battle._on_swap_button()
+	assert_bool(battle._swap_mode).is_true()
+	battle._do_swap(back_hero)
+	var ok: bool = await _wait_until(func() -> bool: return actor.in_back_row and not battle._choosing or battle.sim.is_over())
+	assert_bool(ok).is_true()
+	assert_bool(actor.in_back_row).is_true()
+	assert_bool(back_hero.in_back_row).is_false()
+	await _wait_until(func() -> bool: return battle._choosing or battle.sim.is_over())
+	assert_vector(battle.views[back_hero.key].home_position).is_equal(battle._home_for(back_hero))
+	assert_int((battle.get_node("%BackCards") as Control).get_child_count()).is_equal(battle.sim.back_row.size())
+
+
+func test_replacement_prompt_appears_when_a_front_hero_falls() -> void:
+	var battle := _battle(0)
+	await _wait_for_player(battle)
+	var actor: Combatant = battle.sim.current_actor()
+	var fallen: Combatant = battle.sim.party.filter(func(u: Combatant) -> bool: return u != actor)[0]
+	fallen.hp = 0
+	battle._play(battle.sim.skip_turn())
+	var ok: bool = await _wait_until(func() -> bool: return battle.is_replacement_prompt_visible())
+	assert_bool(ok).override_failure_message("no replacement prompt").is_true()
+	var back_hero: Combatant = battle.sim.back_row[0]
+	battle._answer_replacement(back_hero)
+	ok = await _wait_until(func() -> bool: return not back_hero.in_back_row and not battle.is_replacement_prompt_visible())
+	assert_bool(ok).is_true()
+
+
+func _taunt_event(type: BattleEvent.Type, active: ActiveStatus, target: Combatant) -> BattleEvent:
+	var ev := BattleEvent.new(type)
+	ev.target = target
+	ev.status = active
+	ev.amount = 1
+	ev.value = active.turns_left
+	return ev
+
+
+func test_status_chips_follow_played_events_only() -> void:
+	var battle := _battle(0)
+	var unit: Combatant = battle.sim.enemies[0]
+	var effect: StatusEffect = load("res://content/statuses/placeholder_taunt.tres")
+	var active := ActiveStatus.new(effect, unit, 0)
+	# The sim has not "played" anything yet: no chip, even if the live unit had the status.
+	unit.statuses.append(active)
+	var chips: StatusChips = battle.statuses[unit.key].chips
+	assert_int(chips.chip_count()).is_equal(0)
+	chips.on_event(_taunt_event(BattleEvent.Type.STATUS_APPLIED, active, unit))
+	assert_int(chips.chip_count()).is_equal(1)
+	chips.on_event(_taunt_event(BattleEvent.Type.STATUS_EXPIRED, active, unit))
+	assert_int(chips.chip_count()).is_equal(0)
+
+
+func test_defeat_event_clears_chips() -> void:
+	var battle := _battle(0)
+	var unit: Combatant = battle.sim.enemies[0]
+	var effect: StatusEffect = load("res://content/statuses/placeholder_taunt.tres")
+	var active := ActiveStatus.new(effect, unit, 0)
+	var chips: StatusChips = battle.statuses[unit.key].chips
+	chips.on_event(_taunt_event(BattleEvent.Type.STATUS_APPLIED, active, unit))
+	var defeated := BattleEvent.new(BattleEvent.Type.UNIT_DEFEATED)
+	defeated.target = unit
+	battle._present(defeated)
+	assert_int(chips.chip_count()).is_equal(0)

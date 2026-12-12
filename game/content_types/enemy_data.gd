@@ -1,6 +1,6 @@
 class_name EnemyData
 extends Resource
-## An enemy type: stats, the skills its AI picks from, and its look.
+## An enemy type: stats, the moves its AI picks from, and its look.
 
 @export var id: StringName
 @export var display_name: String
@@ -10,7 +10,9 @@ extends Resource
 @export var attack: int = 0
 @export var defense: int = 0
 @export var speed: int = 0
+## Taken off every hit after percentage defense. 0 or more.
+@export var flat_damage_cut: int = 0
 
-@export_group("Skills and looks")
-@export var skills: Array[SkillData] = []
+@export_group("Moves and looks")
+@export var moves: Array[EnemyMoveEntry] = []
 @export var skin: SkinData

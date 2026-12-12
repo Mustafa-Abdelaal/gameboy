@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StatChangeEffect" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/stat_change_effect.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"placeholder_defense_down"
+display_name = "Defense Down (placeholder)"
+short_label = "DEF-"
+pop_text = "DEF down"
+target = 1
+timing = 1
+good = false
+duration = 2
+max_stacks = 2
+needs_damage = true
+stat = 1
+share = -0.15

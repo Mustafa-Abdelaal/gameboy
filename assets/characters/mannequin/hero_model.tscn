@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://c3bbp0t51wek3" path="res://assets/animations/ual1/UAL1_Standard.glb" id="1_glb"]
+
+[node name="HeroModel" type="Node3D"]
+
+[node name="UAL1_Standard" parent="." instance=ExtResource("1_glb")]

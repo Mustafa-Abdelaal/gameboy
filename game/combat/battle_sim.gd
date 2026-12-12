@@ -8,10 +8,31 @@ extends RefCounted
 ##       if sim.is_player_turn() and sim.usable_actions().is_empty():
 ##           play(sim.skip_turn())                # nothing usable: the turn passes
 ##       elif sim.is_player_turn():
-##           # let the player pick from sim.usable_actions() and sim.valid_targets(skill)
-##           play(sim.perform(skill, target))
+##           # let the player pick from sim.usable_actions() and sim.valid_targets(move)
+##           play(sim.perform(move, target))
 ##       else:
 ##           play(sim.run_enemy_turn())
+##
+## Everything that happens goes through one action queue (docs/adr/0005):
+## queue_move / queue_enemy_turn / queue_ultimate add to it, resolve_next()
+## resolves the front action and returns its events. perform(), run_enemy_turn()
+## and skip_turn() are wrappers: queue, then resolve everything queued.
+## An ultimate can be queued at any time (queue_ultimate) and does not use up a turn.
+##
+## Back row (docs/adr/0003, tickets 09 and 10): `party` is the FRONT row, `back_row`
+## the back row. Enemies only ever see the front row. A back-row hero with an
+## assist move takes turns on the same timeline; its turn plays itself (the
+## scene calls run_enemy_turn(), which also runs assist turns, or run_auto_turn()).
+## On a front-row hero's turn the player may queue_swap(back_hero). When a front
+## hero falls and a back hero lives, needs_replacement() is true and the battle
+## waits until the player calls queue_replacement(back_hero); the REPLACEMENT_NEEDED
+## event also announces it.
+##
+## Support zone (docs/adr/0004, ticket 12): `support` holds the supporters. They take no
+## turns, are never targeted and never count for defeat. A permanent support skill (SupportBuff
+## effects) buffs every front-row and back-row hero from the start; a charging skill fills
+## `Combatant.charge` from what the front row and back row do and fires by itself right after
+## the move that filled the bar (SUPPORT_CHARGED, SUPPORT_FIRED, then a normal ACTION_USED).
 ##
 ## Every call returns the BattleEvents it caused, in order. All randomness goes
 ## through `rng`, seeded at the start, so the same seed and the same choices
@@ -22,7 +43,17 @@ enum Outcome { ONGOING, VICTORY, DEFEAT }
 var balance: BalanceConfig
 var rng := RandomNumberGenerator.new()
 var party: Array[Combatant] = []
+## The back row, in slot order. Never targeted or hit. Defeated heroes stay in the list.
+var back_row: Array[Combatant] = []
+## The support zone, in slot order. Fixed for the whole fight. Never in all_units().
+var support: Array[Combatant] = []
+## Enemies on the field, in slot order. Defeated ones stay in the list; a
+## queued enemy that steps in is added at the end with the defeated one's slot.
 var enemies: Array[Combatant] = []
+## Enemies waiting to step onto the field when one is defeated.
+var enemy_queue: Array[Combatant] = []
+## Actions waiting to be resolved, front first.
+var action_queue: Array[QueuedAction] = []
 ## The party's shared skill points.
 var skill_points: int
 var outcome: Outcome = Outcome.ONGOING
@@ -30,39 +61,84 @@ var outcome: Outcome = Outcome.ONGOING
 var turn_number: int = 1
 
 var _current: Combatant
+## The enemy the squad attacked most recently (assists aim at it).
+var _last_attacked: Combatant
+## A turn that ended while the battle waits for a replacement choice.
+var _end_deferred := false
+var _deferred_multiplier := 1.0
+## Defeated enemies whose place has already been refilled.
+var _refilled := {}
 
 
 ## party_data: CharacterData list. enemy_data: EnemyData list.
-func _init(party_data: Array, enemy_data: Array, balance_config: BalanceConfig, rng_seed: int) -> void:
+func _init(party_data: Array, enemy_data: Array, balance_config: BalanceConfig, rng_seed: int, back_data: Array = [], support_data: Array = []) -> void:
 	balance = balance_config
 	rng.seed = rng_seed
 	for i in party_data.size():
 		party.append(Combatant.from_character(party_data[i] as CharacterData, i))
+	for i in back_data.size():
+		back_row.append(Combatant.from_character(back_data[i] as CharacterData, i, true))
+	for i in support_data.size():
+		support.append(Combatant.from_supporter(support_data[i] as CharacterData, i))
 	for i in enemy_data.size():
-		enemies.append(Combatant.from_enemy(enemy_data[i] as EnemyData, i))
+		if i < balance.enemy_field_size:
+			enemies.append(Combatant.from_enemy(enemy_data[i] as EnemyData, i, i))
+		else:
+			enemy_queue.append(Combatant.from_enemy(enemy_data[i] as EnemyData, -1, i))
 	skill_points = clampi(balance.skill_point_start, 0, balance.skill_point_max)
+	_apply_support_buffs()
 	for unit in all_units():
 		unit.action_value = _base_action_value(unit)
 	_current = _advance_time()
 
 
 static func from_sandbox(sandbox: SandboxConfig, balance_config: BalanceConfig) -> BattleSim:
-	return BattleSim.new(sandbox.party, sandbox.encounter.enemies, balance_config, sandbox.rng_seed)
+	return BattleSim.new(sandbox.party, sandbox.encounter.enemies, balance_config, sandbox.rng_seed, sandbox.back_row, sandbox.support)
+
+
+## Endless runs: puts existing heroes (with their HP, energy and upgrades) into a
+## freshly built wave. Skill points are already at the start value; turn order restarts.
+func adopt_party(units: Array[Combatant], back_units: Array[Combatant] = [], support_units: Array[Combatant] = []) -> void:
+	party = units
+	back_row = back_units
+	support = support_units
+	for u in party:
+		u.in_back_row = false
+	for u in back_row:
+		u.in_back_row = true
+	clear_all_statuses()
+	_apply_support_buffs()
+	for unit in all_units():
+		unit.action_value = _base_action_value(unit)
+	_current = _advance_time()
 
 
 # --- Reading the state -------------------------------------------------------
 
-## Party first, then enemies, each in slot order. Includes defeated units.
+## Front row, back row, then enemies, each in slot order. Includes defeated units.
 func all_units() -> Array[Combatant]:
 	var result: Array[Combatant] = party.duplicate()
+	result.append_array(back_row)
 	result.append_array(enemies)
 	return result
+
+
+## The units that take turns: front row, back-row heroes that have an assist, enemies.
+func timeline_units() -> Array[Combatant]:
+	return all_units().filter(func(u: Combatant) -> bool: return not u.in_back_row or u.assist_move() != null)
 
 
 func living(units: Array[Combatant]) -> Array[Combatant]:
 	return units.filter(func(u: Combatant) -> bool: return u.is_alive())
 
 
+## True when `character` may stand in the support zone (it has a support skill).
+## Squad setup calls this to grey out characters.
+static func can_be_support(character: CharacterData) -> bool:
+	return character != null and character.can_be_support()
+
+
+## Whom a unit's allies-moves reach: for the party, the front row only.
 func allies_of(unit: Combatant) -> Array[Combatant]:
 	return party if unit.is_party() else enemies
 
@@ -77,7 +153,28 @@ func current_actor() -> Combatant:
 
 
 func is_player_turn() -> bool:
-	return current_actor() != null and _current.is_party()
+	return current_actor() != null and _current.is_party() and not _current.in_back_row
+
+
+## True when the current turn plays itself: an enemy turn or a back-row assist turn.
+func is_auto_turn() -> bool:
+	return current_actor() != null and not is_player_turn()
+
+
+## True while a front-row hero is defeated and a living back-row hero could step
+## in: the battle waits for queue_replacement().
+func needs_replacement() -> bool:
+	return outcome == Outcome.ONGOING and _defeated_front() != null and not living(back_row).is_empty()
+
+
+## The back-row heroes the player may pick to step in or swap with.
+func replacement_choices() -> Array[Combatant]:
+	return living(back_row)
+
+
+## True when the current hero may swap with a back-row hero right now.
+func can_swap() -> bool:
+	return is_player_turn() and not needs_replacement() and not living(back_row).is_empty()
 
 
 func is_over() -> bool:
@@ -91,7 +188,7 @@ func preview_turns(count: int) -> Array[Combatant]:
 	if is_over():
 		return result
 	var values := {}
-	for unit in living(all_units()):
+	for unit in living(timeline_units()):
 		values[unit] = unit.action_value
 	var actor := _current
 	for i in count:
@@ -103,45 +200,77 @@ func preview_turns(count: int) -> Array[Combatant]:
 
 # --- Choosing an action ------------------------------------------------------
 
-## All of the current actor's skills, usable or not (for drawing buttons).
-func available_actions() -> Array[SkillData]:
+## The current actor's turn moves (not the ultimate), usable or not (for drawing buttons).
+func available_actions() -> Array[MoveData]:
 	var actor := current_actor()
 	if actor == null:
-		return [] as Array[SkillData]
-	return actor.skills.duplicate()
+		return [] as Array[MoveData]
+	return actor.turn_moves()
 
 
-## The current actor's skills that can be used right now.
-func usable_actions() -> Array[SkillData]:
+## The current actor's turn moves that can be used right now.
+func usable_actions() -> Array[MoveData]:
 	return available_actions().filter(can_use)
 
 
-## True when the current actor has this skill, can pay for it (skill points,
-## energy) and it has at least one valid target.
-func can_use(skill: SkillData) -> bool:
+## True when the current actor has this turn move, can pay for it (skill
+## points) and it has at least one valid target.
+func can_use(move: MoveData) -> bool:
 	var actor := current_actor()
-	if actor == null or skill == null or not actor.skills.has(skill):
+	if actor == null or move == null or move.kind == MoveData.Kind.ULTIMATE or move.kind == MoveData.Kind.ASSIST or move.kind == MoveData.Kind.SUPPORT \
+			or actor.in_back_row or needs_replacement() or not actor.moves.has(move):
 		return false
-	if actor.is_party() and skill_points + skill.skill_point_change < 0:
+	if actor.is_party() and skill_points + move.skill_point_change < 0:
 		return false
-	if actor.energy < skill.energy_cost:
-		return false
-	return not valid_targets(skill).is_empty()
+	return not valid_targets(move).is_empty()
 
 
-## Who the current actor may aim this skill at. For ALL_* and SELF skills it is
-## everyone the skill will hit; any of them (or null) can be passed to perform().
-func valid_targets(skill: SkillData) -> Array[Combatant]:
-	var actor := current_actor()
-	if actor == null or skill == null:
+## Who the current actor may aim this move at (see valid_targets_for).
+func valid_targets(move: MoveData) -> Array[Combatant]:
+	return valid_targets_for(current_actor(), move)
+
+
+## Who `actor` may pick for `move`. For moves that need no pick it is everyone
+## the move will affect.
+func valid_targets_for(actor: Combatant, move: MoveData) -> Array[Combatant]:
+	if actor == null or move == null:
 		return [] as Array[Combatant]
-	match skill.target_rule:
-		SkillData.TargetRule.SELF:
-			return [actor] as Array[Combatant]
-		SkillData.TargetRule.SINGLE_ALLY, SkillData.TargetRule.ALL_ALLIES:
+	match move.pick:
+		MoveData.Pick.OPPONENT:
+			return _taunt_filter(living(opponents_of(actor)))
+		MoveData.Pick.ALLY:
 			return living(allies_of(actor))
-		_:
-			return living(opponents_of(actor))
+	return _affected(actor, move, null)
+
+
+## Taunt: if any of these units taunts, only the taunters may be picked.
+func _taunt_filter(units: Array[Combatant]) -> Array[Combatant]:
+	var taunters := units.filter(func(u: Combatant) -> bool: return u.has_taunt())
+	if taunters.is_empty():
+		return units
+	var result: Array[Combatant] = []
+	result.assign(taunters)
+	return result
+
+
+## Removes every status from everyone (the end of an endless-mode wave).
+func clear_all_statuses() -> void:
+	for unit in all_units() + enemy_queue:
+		unit.statuses.clear()
+
+
+## The hero's ultimate, or null.
+func ultimate_of(unit: Combatant) -> MoveData:
+	return unit.move_of_kind(MoveData.Kind.ULTIMATE)
+
+
+## True when `unit` is a living hero whose energy is enough for its ultimate and
+## the battle is still on. This is also the check when a queued ultimate reaches the front.
+func can_ultimate(unit: Combatant) -> bool:
+	if is_over() or needs_replacement() or unit == null or not unit.is_alive() or not unit.is_party():
+		return false
+	var ult := ultimate_of(unit)
+	return ult != null and unit.energy >= ult.energy_cost and not valid_targets_for(unit, ult).is_empty()
 
 
 # --- Acting ------------------------------------------------------------------
@@ -151,76 +280,464 @@ func start() -> Array[BattleEvent]:
 	var events: Array[BattleEvent] = []
 	if not is_over():
 		events.append(_turn_started_event())
+		if needs_replacement():
+			_announce_replacement(events)
 	return events
 
 
-## The current actor uses `skill` on `target`. Returns the events, ending with
-## the next TURN_STARTED or BATTLE_ENDED. Returns an empty list and changes
-## nothing if the action is not allowed (check can_use() and valid_targets()).
-func perform(skill: SkillData, target: Combatant = null) -> Array[BattleEvent]:
-	var events: Array[BattleEvent] = []
-	if not can_use(skill):
-		return events
-	var targets := valid_targets(skill)
-	if skill.needs_target_choice():
-		if not targets.has(target):
-			return events
-		targets = [target] as Array[Combatant]
+## Queues the current actor's turn move. False (nothing queued) if not allowed.
+func queue_move(move: MoveData, target: Combatant = null) -> bool:
+	if not can_use(move) or not _target_ok(current_actor(), move, target):
+		return false
+	return _enqueue(QueuedAction.new(QueuedAction.Kind.TURN_MOVE, _current, move, target))
 
-	var actor := _current
-	var used := BattleEvent.new(BattleEvent.Type.ACTION_USED)
-	used.source = actor
-	used.skill = skill
-	used.targets = targets
-	events.append(used)
 
-	var ctx := EffectContext.new(actor, skill, balance, rng, events)
+## Queues a hero's ultimate, at any time. It does not use up the hero's turn.
+## `target` is only needed when the ultimate asks for a pick. False if the
+## hero can't fire it right now or the queue is full. It is checked again
+## when it reaches the front and dropped silently if no longer valid.
+func queue_ultimate(unit: Combatant, target: Combatant = null) -> bool:
+	if not can_ultimate(unit) or not _target_ok(unit, ultimate_of(unit), target):
+		return false
+	return _enqueue(QueuedAction.new(QueuedAction.Kind.ULTIMATE, unit, ultimate_of(unit), target))
+
+
+## Queues the current enemy's turn (it picks move and target when it is resolved).
+## On a back-row hero's turn it queues the assist turn instead.
+func queue_enemy_turn() -> bool:
+	var actor := current_actor()
+	if actor == null or needs_replacement():
+		return false
 	if actor.is_party():
-		_change_skill_points(skill.skill_point_change, events)
-	ctx.change_energy(actor, skill.energy_gain - skill.energy_cost)
-	for effect in skill.effects:
-		for t in targets:
-			if t.is_alive() and effect != null:
-				effect.apply(ctx, t)
+		if not actor.in_back_row:
+			return false
+		return _enqueue(QueuedAction.new(QueuedAction.Kind.ASSIST_TURN, actor))
+	return _enqueue(QueuedAction.new(QueuedAction.Kind.ENEMY_TURN, actor))
 
-	_finish_turn(events)
+
+## The current front-row hero swaps places with back-row hero `back_unit`. Uses up the turn.
+func queue_swap(back_unit: Combatant) -> bool:
+	if not can_swap() or back_unit == null or not back_unit.is_alive() or not back_row.has(back_unit):
+		return false
+	return _enqueue(QueuedAction.new(QueuedAction.Kind.SWAP, _current, null, back_unit))
+
+
+## Answers needs_replacement(): back-row hero `back_unit` steps in for the defeated
+## front-row hero. Free: no turn, no cost. Goes to the front of the queue.
+func queue_replacement(back_unit: Combatant) -> bool:
+	if not needs_replacement() or back_unit == null or not back_unit.is_alive() or not back_row.has(back_unit):
+		return false
+	if action_queue.size() >= balance.action_queue_max:
+		return false
+	action_queue.push_front(QueuedAction.new(QueuedAction.Kind.REPLACE, back_unit, null, back_unit))
+	return true
+
+
+func has_queued_actions() -> bool:
+	return not action_queue.is_empty()
+
+
+## Resolves the front queued action and returns its events (empty if the queue
+## is empty or the action was no longer valid and was dropped).
+func resolve_next() -> Array[BattleEvent]:
+	var events: Array[BattleEvent] = []
+	if action_queue.is_empty() or _waiting_for_replacement():
+		return events
+	var action: QueuedAction = action_queue.pop_front()
+	if is_over():
+		action_queue.clear()
+		return events
+	match action.kind:
+		QueuedAction.Kind.ULTIMATE:
+			if can_ultimate(action.actor):
+				_execute_move(action.actor, action.move, action.target, events)
+				if not _after_action(events) and not _current.is_alive():
+					_end_or_defer(events, 1.0)
+		QueuedAction.Kind.TURN_MOVE:
+			if action.actor == _current and can_use(action.move):
+				_execute_move(action.actor, action.move, action.target, events)
+				_finish_turn(events)
+		QueuedAction.Kind.ENEMY_TURN:
+			if action.actor == _current and _current.is_alive() and not _current.is_party():
+				_resolve_enemy_turn(events)
+		QueuedAction.Kind.SKIP:
+			if action.actor == _current:
+				_skip(action.actor, events)
+		QueuedAction.Kind.ASSIST_TURN:
+			if action.actor == _current and _current.is_alive() and _current.in_back_row:
+				_resolve_assist_turn(events)
+		QueuedAction.Kind.SWAP:
+			if action.actor == _current and can_swap() and back_row.has(action.target) and action.target.is_alive():
+				_swap_rows(_current, action.target, 0, events)
+				_finish_turn(events)
+		QueuedAction.Kind.REPLACE:
+			var fallen := _defeated_front()
+			if fallen != null and back_row.has(action.target) and action.target.is_alive():
+				_swap_rows(fallen, action.target, 1, events)
+				if needs_replacement():
+					_announce_replacement(events)
+				elif _end_deferred:
+					_end_deferred = false
+					_end_turn(events, _deferred_multiplier)
 	return events
 
 
-## On an enemy's turn: picks a random usable skill and a random valid target
-## (through the seeded rng) and performs it. With no usable skill the turn is
+## Resolves everything queued, in order.
+func resolve_all() -> Array[BattleEvent]:
+	var events: Array[BattleEvent] = []
+	var guard := balance.action_queue_max
+	while not action_queue.is_empty() and guard > 0 and not _waiting_for_replacement():
+		events.append_array(resolve_next())
+		guard -= 1
+	return events
+
+
+## On a back-row hero's or an enemy's turn: queues and resolves it. Same as run_enemy_turn().
+func run_auto_turn() -> Array[BattleEvent]:
+	return run_enemy_turn()
+
+
+## The current actor uses `move` on `target`. Queues it and resolves the queue.
+## Returns the events, ending with the next TURN_STARTED or BATTLE_ENDED.
+## Returns an empty list and changes nothing if the action is not allowed.
+func perform(move: MoveData, target: Combatant = null) -> Array[BattleEvent]:
+	if not queue_move(move, target):
+		return [] as Array[BattleEvent]
+	return resolve_all()
+
+
+## On an enemy's turn: queues and resolves it (weighted random move and its
+## target rule, through the seeded rng). With no usable move the turn is
 ## skipped (TURN_SKIPPED). Returns [] on a player turn.
 func run_enemy_turn() -> Array[BattleEvent]:
-	var actor := current_actor()
-	if actor == null or actor.is_party():
+	if not queue_enemy_turn():
 		return [] as Array[BattleEvent]
-	var options := usable_actions()
-	if options.is_empty():
-		return _skip(actor)
-	var skill: SkillData = options[rng.randi_range(0, options.size() - 1)]
-	var targets := valid_targets(skill)
-	return perform(skill, targets[rng.randi_range(0, targets.size() - 1)])
+	return resolve_all()
 
 
-## On a hero's turn when none of its actions can be used: skips the turn so
-## the battle never gets stuck. Returns TURN_SKIPPED and the next turn's
-## events. Returns [] and changes nothing if the hero has a usable action.
+## On a hero's turn when none of its moves can be used: skips the turn so
+## the battle never gets stuck. Returns [] and changes nothing if the hero has a usable move.
 func skip_turn() -> Array[BattleEvent]:
 	var actor := current_actor()
 	if actor == null or not actor.is_party() or not usable_actions().is_empty():
 		return [] as Array[BattleEvent]
-	return _skip(actor)
+	if not _enqueue(QueuedAction.new(QueuedAction.Kind.SKIP, actor)):
+		return [] as Array[BattleEvent]
+	return resolve_all()
 
 
 # --- Internals ---------------------------------------------------------------
 
-func _skip(actor: Combatant) -> Array[BattleEvent]:
-	var events: Array[BattleEvent] = []
+## True while the battle waits for the player's replacement choice and the
+## next queued action is not that answer.
+func _waiting_for_replacement() -> bool:
+	if not needs_replacement():
+		return false
+	return action_queue.is_empty() or action_queue[0].kind != QueuedAction.Kind.REPLACE
+
+
+func _defeated_front() -> Combatant:
+	for unit in party:
+		if not unit.is_alive():
+			return unit
+	return null
+
+
+func _announce_replacement(events: Array[BattleEvent]) -> void:
+	var ev := BattleEvent.new(BattleEvent.Type.REPLACEMENT_NEEDED)
+	ev.source = _defeated_front()
+	events.append(ev)
+
+
+## Two heroes trade rows and slots; both get a fresh full countdown.
+## reason: 0 = swap on a turn, 1 = free replacement after a defeat.
+func _swap_rows(front_unit: Combatant, back_unit: Combatant, reason: int, events: Array[BattleEvent]) -> void:
+	var i := party.find(front_unit)
+	var j := back_row.find(back_unit)
+	party[i] = back_unit
+	back_row[j] = front_unit
+	var slot := front_unit.slot
+	front_unit.slot = back_unit.slot
+	back_unit.slot = slot
+	front_unit.in_back_row = true
+	back_unit.in_back_row = false
+	front_unit.action_value = _base_action_value(front_unit)
+	back_unit.action_value = _base_action_value(back_unit)
+	var ev := BattleEvent.new(BattleEvent.Type.SWAPPED)
+	ev.source = front_unit
+	ev.target = back_unit
+	ev.amount = reason
+	events.append(ev)
+
+
+## The back-row hero's assist: aims by the fixed rules (docs/adr/0003), costs
+## and earns no skill points. With no valid target the turn is skipped.
+func _resolve_assist_turn(events: Array[BattleEvent]) -> void:
+	var actor := _current
+	var move := actor.assist_move()
+	if move == null or valid_targets_for(actor, move).is_empty():
+		_skip(actor, events)
+		return
+	_execute_move(actor, move, _auto_target(actor, move), events)
+	_finish_turn(events, balance.assist_turn_delay_multiplier)
+
+
+## The target an assist or a support skill picks by itself: the enemy the squad
+## attacked last, else a seeded random living enemy; for allies, the lowest HP percentage.
+## Only call when valid_targets_for(actor, move) is not empty.
+func _auto_target(actor: Combatant, move: MoveData) -> Combatant:
+	var target: Combatant = null
+	match move.pick:
+		MoveData.Pick.OPPONENT:
+			var pool := valid_targets_for(actor, move)
+			if _last_attacked != null and pool.has(_last_attacked):
+				target = _last_attacked
+			else:
+				target = pool[rng.randi_range(0, pool.size() - 1)]
+		MoveData.Pick.ALLY:
+			for unit in living(allies_of(actor)):
+				if target == null or float(unit.hp) / unit.max_hp < float(target.hp) / target.max_hp:
+					target = unit
+	return target
+
+
+func _enqueue(action: QueuedAction) -> bool:
+	if action_queue.size() >= balance.action_queue_max:
+		return false
+	action_queue.append(action)
+	return true
+
+
+func _target_ok(actor: Combatant, move: MoveData, target: Combatant) -> bool:
+	if move.pick == MoveData.Pick.NONE:
+		return true
+	return valid_targets_for(actor, move).has(target)
+
+
+## Everyone the move affects, once each: the picked unit, all enemies/allies, the caster.
+func _affected(actor: Combatant, move: MoveData, picked: Combatant) -> Array[Combatant]:
+	var result: Array[Combatant] = []
+	for effect in move.effects:
+		if effect == null:
+			continue
+		var group: Array[Combatant] = []
+		match effect.target:
+			EffectData.Target.PICKED:
+				if picked != null and picked.is_alive():
+					group.append(picked)
+			EffectData.Target.ALL_ENEMIES:
+				group = living(opponents_of(actor))
+			EffectData.Target.ALL_ALLIES:
+				group = living(allies_of(actor))
+			EffectData.Target.CASTER:
+				group.append(actor)
+		for u in group:
+			if not result.has(u):
+				result.append(u)
+	return result
+
+
+## Pays for and plays one move: ACTION_USED, skill points, energy, then every
+## hit (per-hit effects), then the once-per-move effects.
+func _execute_move(actor: Combatant, move: MoveData, picked: Combatant, events: Array[BattleEvent]) -> void:
+	var first_event := events.size()
+	var used := BattleEvent.new(BattleEvent.Type.ACTION_USED)
+	used.source = actor
+	used.move = move
+	used.targets = _affected(actor, move, picked)
+	events.append(used)
+
+	var ctx := EffectContext.new(actor, move, balance, rng, events, allies_of(actor), opponents_of(actor), picked)
+	ctx.skill_points_giver = func(amount: int) -> void: _change_skill_points(amount, events)
+	if actor.is_party() and move.kind != MoveData.Kind.ASSIST and move.kind != MoveData.Kind.SUPPORT:
+		_change_skill_points(move.skill_point_change, events)
+	if actor.is_party() and not actor.in_support and picked != null and move.pick == MoveData.Pick.OPPONENT:
+		_last_attacked = picked
+	ctx.turn_number = turn_number
+	ctx.change_energy(actor, move.energy_gain - move.energy_cost)
+	for hit in move.hit_count():
+		ctx.begin_hit()
+		for effect in move.effects:
+			if effect != null and effect.timing == EffectData.Timing.PER_HIT:
+				effect.apply(ctx, hit)
+	for effect in move.effects:
+		if effect != null and effect.timing == EffectData.Timing.ONCE:
+			effect.apply(ctx, 0)
+	if actor.is_party() and not actor.in_support and move.kind != MoveData.Kind.SUPPORT:
+		_charge_supporters(actor, move, events, first_event)
+
+
+# --- Support zone --------------------------------------------------------------
+
+## Adds up the permanent support buffs and puts them on every front-row and
+## back-row hero. Max HP buffs also raise current HP by the same amount.
+## Safe to call again (a new wave): the buff is never counted twice.
+func _apply_support_buffs() -> void:
+	var attack_share := 0.0
+	var defense_share := 0.0
+	var hp_share := 0.0
+	for supporter in support:
+		var skill := supporter.support_skill
+		if skill == null or skill.is_charging_support():
+			continue
+		for effect in skill.effects:
+			var buff := effect as SupportBuff
+			if buff == null:
+				continue
+			match buff.stat:
+				SupportBuff.Stat.ATTACK:
+					attack_share += buff.share
+				SupportBuff.Stat.DEFENSE:
+					defense_share += buff.share
+				SupportBuff.Stat.MAX_HP:
+					hp_share += buff.share
+	for unit in party + back_row:
+		unit.support_attack_share = attack_share
+		unit.support_defense_share = defense_share
+		var base_hp := unit.max_hp - unit.support_max_hp_bonus
+		var bonus := roundi(base_hp * hp_share)
+		var delta := bonus - unit.support_max_hp_bonus
+		unit.support_max_hp_bonus = bonus
+		unit.max_hp += delta
+		if unit.is_alive():
+			unit.hp = clampi(unit.hp + delta, 1, unit.max_hp)
+
+
+## After a front-row or back-row move: every charging supporter gains charge from what
+## the move did (events from `first_event` on), then fires once per full bar.
+func _charge_supporters(actor: Combatant, move: MoveData, events: Array[BattleEvent], first_event: int) -> void:
+	var hits := 0
+	var damage := 0
+	var defeated := 0
+	for i in range(first_event, events.size()):
+		var ev := events[i]
+		if ev.source != actor:
+			continue
+		if ev.type == BattleEvent.Type.DAMAGE_DEALT:
+			hits += 1
+			damage += ev.amount
+		elif ev.type == BattleEvent.Type.UNIT_DEFEATED and ev.target != null and not ev.target.is_party():
+			defeated += 1
+	for supporter in support:
+		var skill := supporter.support_skill
+		if skill == null or not skill.is_charging_support() or skill.charge_needed <= 0:
+			continue
+		var count := 0
+		match skill.charge_source:
+			MoveData.ChargeSource.HITS_LANDED:
+				count = hits
+			MoveData.ChargeSource.BASIC_USED:
+				count = 1 if move.kind == MoveData.Kind.BASIC else 0
+			MoveData.ChargeSource.LIGHT_USED:
+				count = 1 if move.kind == MoveData.Kind.LIGHT else 0
+			MoveData.ChargeSource.HEAVY_USED:
+				count = 1 if move.kind == MoveData.Kind.HEAVY else 0
+			MoveData.ChargeSource.DAMAGE_DEALT:
+				count = damage
+			MoveData.ChargeSource.ENEMIES_DEFEATED:
+				count = defeated
+		var gain := count * skill.charge_per_event
+		if gain <= 0:
+			continue
+		supporter.charge += gain
+		var charged := BattleEvent.new(BattleEvent.Type.SUPPORT_CHARGED)
+		charged.source = supporter
+		charged.move = skill
+		charged.amount = gain
+		charged.value = supporter.charge
+		events.append(charged)
+		while supporter.charge >= skill.charge_needed:
+			_fire_support(supporter, events)
+
+
+## One fire of a charging skill: spends one bar, then plays the skill if it has a
+## valid target (otherwise the fire is skipped and the charge is still spent).
+## Nothing here charges any supporter (no chains).
+func _fire_support(supporter: Combatant, events: Array[BattleEvent]) -> void:
+	var skill := supporter.support_skill
+	var fired := BattleEvent.new(BattleEvent.Type.SUPPORT_FIRED)
+	fired.source = supporter
+	fired.move = skill
+	fired.amount = supporter.charge
+	supporter.charge -= skill.charge_needed
+	fired.value = supporter.charge
+	if not valid_targets_for(supporter, skill).is_empty():
+		var target := _auto_target(supporter, skill)
+		fired.targets = _affected(supporter, skill, target)
+		events.append(fired)
+		_execute_move(supporter, skill, target, events)
+	else:
+		events.append(fired)
+
+
+func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
+	var actor := _current
+	var options: Array[EnemyMoveEntry] = []
+	for entry in actor.enemy_entries:
+		if not valid_targets_for(actor, entry.move).is_empty():
+			options.append(entry)
+	if options.is_empty():
+		_skip(actor, events)
+		return
+	var total := 0.0
+	for entry in options:
+		total += entry.weight
+	var roll := rng.randf() * total
+	var chosen := options[options.size() - 1]
+	for entry in options:
+		if roll < entry.weight:
+			chosen = entry
+			break
+		roll -= entry.weight
+	var target: Combatant = null
+	var pool := valid_targets_for(actor, chosen.move)
+	if chosen.move.pick == MoveData.Pick.ALLY or chosen.target_rule == EnemyMoveEntry.TargetRule.RANDOM_HERO:
+		if chosen.move.pick != MoveData.Pick.NONE:
+			target = pool[rng.randi_range(0, pool.size() - 1)]
+	elif chosen.move.pick != MoveData.Pick.NONE:
+		target = pool[0]
+		for unit in pool:
+			if unit.hp < target.hp:
+				target = unit
+	_execute_move(actor, chosen.move, target, events)
+	_finish_turn(events)
+
+
+## Checks for victory or defeat (BATTLE_ENDED) and otherwise lets queued
+## enemies step into the places of defeated ones. True if the battle ended.
+func _after_action(events: Array[BattleEvent]) -> bool:
+	if living(enemies).is_empty() and enemy_queue.is_empty():
+		outcome = Outcome.VICTORY
+	elif living(party).is_empty() and living(back_row).is_empty():
+		outcome = Outcome.DEFEAT
+	if is_over():
+		var ended := BattleEvent.new(BattleEvent.Type.BATTLE_ENDED)
+		ended.outcome = outcome
+		events.append(ended)
+		return true
+	for unit in enemies.duplicate():
+		if enemy_queue.is_empty():
+			break
+		if not unit.is_alive() and not _refilled.has(unit):
+			_refilled[unit] = true
+			var entrant: Combatant = enemy_queue.pop_front()
+			entrant.slot = unit.slot
+			entrant.action_value = _base_action_value(entrant)
+			enemies.append(entrant)
+			var ev := BattleEvent.new(BattleEvent.Type.ENEMY_ENTERED)
+			ev.target = entrant
+			events.append(ev)
+	if needs_replacement():
+		_announce_replacement(events)
+	return false
+
+
+
+func _skip(actor: Combatant, events: Array[BattleEvent]) -> void:
 	var skipped := BattleEvent.new(BattleEvent.Type.TURN_SKIPPED)
 	skipped.source = actor
 	events.append(skipped)
 	_finish_turn(events)
-	return events
 
 
 func _change_skill_points(delta: int, events: Array[BattleEvent]) -> void:
@@ -234,20 +751,81 @@ func _change_skill_points(delta: int, events: Array[BattleEvent]) -> void:
 	events.append(ev)
 
 
-func _finish_turn(events: Array[BattleEvent]) -> void:
-	if living(enemies).is_empty():
-		outcome = Outcome.VICTORY
-	elif living(party).is_empty():
-		outcome = Outcome.DEFEAT
-	if is_over():
-		var ended := BattleEvent.new(BattleEvent.Type.BATTLE_ENDED)
-		ended.outcome = outcome
-		events.append(ended)
+func _finish_turn(events: Array[BattleEvent], wait_multiplier := 1.0) -> void:
+	if _after_action(events):
 		return
-	_current.action_value = _base_action_value(_current)
+	_end_or_defer(events, wait_multiplier)
+
+
+## Ends the turn, or, while the battle waits for a replacement choice, remembers to end it afterwards.
+func _end_or_defer(events: Array[BattleEvent], wait_multiplier: float) -> void:
+	if needs_replacement():
+		_end_deferred = true
+		_deferred_multiplier = wait_multiplier
+		return
+	_end_turn(events, wait_multiplier)
+
+
+func _end_turn(events: Array[BattleEvent], wait_multiplier := 1.0) -> void:
+	_count_down_statuses(_current, events)
+	_current.action_value = _base_action_value(_current) * wait_multiplier
 	_current = _advance_time()
 	turn_number += 1
 	events.append(_turn_started_event())
+	_start_of_turn_ticks(events)
+
+
+## End of `unit`'s turn: every status ticks down one turn, except the ones
+## applied during this very turn. Expired ones are removed.
+func _count_down_statuses(unit: Combatant, events: Array[BattleEvent]) -> void:
+	for s in unit.statuses.duplicate():
+		if s.applied_turn == turn_number:
+			continue
+		s.turns_left -= 1
+		if s.turns_left <= 0:
+			unit.statuses.erase(s)
+			var ev := BattleEvent.new(BattleEvent.Type.STATUS_EXPIRED)
+			ev.target = unit
+			ev.status = s
+			events.append(ev)
+		else:
+			var tick := BattleEvent.new(BattleEvent.Type.STATUS_TICKED)
+			tick.target = unit
+			tick.status = s
+			tick.value = s.turns_left
+			events.append(tick)
+
+
+## Start of the current unit's turn: damage over time ticks (ignoring defense and
+## the flat cut, soaked by a shield, never a crit). If it kills the unit, the
+## turn is skipped.
+func _start_of_turn_ticks(events: Array[BattleEvent]) -> void:
+	var unit := _current
+	if unit == null:
+		return
+	for s in unit.statuses.duplicate():
+		if not s.effect is DamageOverTimeEffect or not unit.is_alive():
+			continue
+		var through := unit.soak(s.tick_damage(), events)
+		unit.hp = maxi(unit.hp - through, 0)
+		var ev := BattleEvent.new(BattleEvent.Type.DOT_TICK)
+		ev.source = s.caster
+		ev.target = unit
+		ev.status = s
+		ev.amount = through
+		ev.value = unit.hp
+		events.append(ev)
+		if not unit.is_alive():
+			var defeated := BattleEvent.new(BattleEvent.Type.UNIT_DEFEATED)
+			defeated.source = s.caster
+			defeated.target = unit
+			events.append(defeated)
+			unit.statuses.clear()
+	if unit.is_alive():
+		return
+	if _after_action(events):
+		return
+	_end_or_defer(events, 1.0)
 
 
 func _turn_started_event() -> BattleEvent:
@@ -271,7 +849,7 @@ const TIE_EPSILON := 1e-6  # tune-ok
 ## reaches 0, and returns it.
 func _advance_time() -> Combatant:
 	var values := {}
-	for unit in living(all_units()):
+	for unit in living(timeline_units()):
 		values[unit] = unit.action_value
 	var next := _lowest(values)
 	for unit: Combatant in values:

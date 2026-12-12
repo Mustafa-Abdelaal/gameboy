@@ -1,0 +1,238 @@
+extends Control
+## Team select: pick the squad (size from content/endless/endless.tres) in
+## standing order, then start the battle. Picks are kept in RunSetup (memory only).
+
+const MENU_SCENE := "res://game/main/main_menu.tscn"
+const BATTLE_SCENE := "res://game/battle/battle.tscn"
+
+var _heroes: Array[CharacterData] = []
+var _picked: Array[CharacterData] = []
+var _squad_size := 1
+var _back_picked: Array[CharacterData] = []
+var _back_size := 0
+var _back_mode := false
+var _support_picked: Array[CharacterData] = []
+var _support_size := 0
+var _support_mode := false
+var _support_slot_buttons: Array[Button] = []
+var _back_slot_buttons: Array[Button] = []
+var _card_buttons: Dictionary = {}  # hero id -> Button
+var _slot_buttons: Array[Button] = []
+
+@onready var _cards: HFlowContainer = %Cards
+@onready var _slots: HBoxContainer = %Slots
+@onready var _back_slots: HBoxContainer = %BackSlots
+@onready var _back_group: Control = %BackGroup
+@onready var _mode_toggle: CheckButton = %BackModeToggle
+@onready var _support_slots: HBoxContainer = %SupportSlots
+@onready var _support_group: Control = %SupportGroup
+@onready var _support_toggle: CheckButton = %SupportModeToggle
+@onready var _detail: Label = %DetailLabel
+@onready var _start: Button = %StartButton
+@onready var _back: Button = %BackButton
+
+
+func _ready() -> void:
+	AudioHub.get_hub(get_tree()).play_music(&"menu_loop")  # same key again does nothing
+	var registry := Content.registry
+	_squad_size = maxi(registry.endless().squad_size, 1)
+	for res in registry.all_of(&"CharacterData"):
+		_heroes.append(res as CharacterData)
+	_heroes.sort_custom(func(a: CharacterData, b: CharacterData) -> bool: return a.id < b.id)
+	for hero in _heroes:
+		_add_card(hero)
+	for i in _squad_size:
+		var slot := Button.new()
+		slot.custom_minimum_size = Vector2(200, 56)
+		slot.pressed.connect(_remove_slot.bind(i))
+		_slots.add_child(slot)
+		_slot_buttons.append(slot)
+	_back_size = maxi(registry.endless().back_row_size, 0)
+	_back_group.visible = _back_size > 0
+	for i in _back_size:
+		var slot := Button.new()
+		slot.custom_minimum_size = Vector2(200, 56)
+		slot.pressed.connect(_remove_back_slot.bind(i))
+		_back_slots.add_child(slot)
+		_back_slot_buttons.append(slot)
+	_mode_toggle.toggled.connect(func(on: bool) -> void:
+		_back_mode = on
+		if on:
+			_support_toggle.button_pressed = false
+		_refresh())
+	_support_size = maxi(registry.endless().support_size, 0)
+	_support_group.visible = _support_size > 0
+	for i in _support_size:
+		var slot := Button.new()
+		slot.custom_minimum_size = Vector2(200, 56)
+		slot.pressed.connect(_remove_support_slot.bind(i))
+		_support_slots.add_child(slot)
+		_support_slot_buttons.append(slot)
+	_support_toggle.toggled.connect(func(on: bool) -> void:
+		_support_mode = on
+		if on:
+			_mode_toggle.button_pressed = false
+		_refresh())
+	for hero in RunSetup.squad:
+		var again := registry.character(hero.id)
+		if again != null and _picked.size() < _squad_size and not _picked.has(again):
+			_picked.append(again)
+	if _picked.is_empty():
+		var saved: Array[CharacterData] = []
+		for id in SaveStore.load_squad():
+			var found := registry.character(StringName(id))
+			if found == null or saved.has(found):
+				saved.clear()
+				break
+			saved.append(found)
+		if saved.size() == _squad_size:
+			_picked = saved
+	_load_back_row(registry)
+	_load_support(registry)
+	_start.pressed.connect(_on_start)
+	_back.pressed.connect(func() -> void: get_tree().change_scene_to_file(MENU_SCENE))
+	_refresh()
+
+
+## The back row comes from the last run in memory, else from the save file.
+## Anything that no longer fits (unknown hero, duplicate, already in front) is dropped.
+func _load_back_row(registry: ContentRegistry) -> void:
+	var ids := PackedStringArray()
+	if not RunSetup.squad.is_empty():
+		for hero in RunSetup.back_row:
+			ids.append(str(hero.id))
+	else:
+		ids = SaveStore.load_back_row()
+	for id in ids:
+		var found := registry.character(StringName(id))
+		if found != null and _back_picked.size() < _back_size and not _picked.has(found) and not _back_picked.has(found):
+			_back_picked.append(found)
+
+
+## The support zone comes from the last run in memory, else from the save file. Heroes
+## that cannot be support any more, or are already placed, are dropped.
+func _load_support(registry: ContentRegistry) -> void:
+	var ids := PackedStringArray()
+	if not RunSetup.squad.is_empty():
+		for hero in RunSetup.support:
+			ids.append(str(hero.id))
+	else:
+		ids = SaveStore.load_support()
+	for id in ids:
+		var found := registry.character(StringName(id))
+		if found != null and found.can_be_support() and _support_picked.size() < _support_size \
+				and not _picked.has(found) and not _back_picked.has(found) and not _support_picked.has(found):
+			_support_picked.append(found)
+
+
+func _add_card(hero: CharacterData) -> void:
+	var card := Button.new()
+	card.custom_minimum_size = Vector2(260, 260)
+	card.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	card.add_theme_font_size_override("font_size", 22)
+	card.text = "%s\n%s\nSpeed %d   HP %d\nAttack %d   Defense %d\nSupport: %s" % [
+		hero.display_name, hero.description, hero.speed, hero.max_hp, hero.attack, hero.defense,
+		SupportText.describe(hero.support_skill)]
+	if not hero.can_be_support():
+		card.tooltip_text = "no support skill"  # tune-ok
+	card.pressed.connect(_on_card_pressed.bind(hero))
+	card.mouse_entered.connect(_show_detail.bind(hero))
+	card.focus_entered.connect(_show_detail.bind(hero))
+	_cards.add_child(card)
+	_card_buttons[hero.id] = card
+
+
+func _on_card_pressed(hero: CharacterData) -> void:
+	_show_detail(hero)
+	if _picked.has(hero):
+		_picked.erase(hero)
+	elif _back_picked.has(hero):
+		_back_picked.erase(hero)
+	elif _support_picked.has(hero):
+		_support_picked.erase(hero)
+	elif _support_mode and _support_size > 0:
+		if hero.can_be_support() and _support_picked.size() < _support_size:
+			_support_picked.append(hero)
+	elif _back_mode and _back_size > 0:
+		if _back_picked.size() < _back_size:
+			_back_picked.append(hero)
+	elif _picked.size() < _squad_size:
+		_picked.append(hero)
+	_refresh()
+
+
+func _remove_slot(index: int) -> void:
+	if index < _picked.size():
+		_picked.remove_at(index)
+		_refresh()
+
+
+func _remove_support_slot(index: int) -> void:
+	if index < _support_picked.size():
+		_support_picked.remove_at(index)
+		_refresh()
+
+
+func _remove_back_slot(index: int) -> void:
+	if index < _back_picked.size():
+		_back_picked.remove_at(index)
+		_refresh()
+
+
+func _refresh() -> void:
+	for i in _slot_buttons.size():
+		_slot_buttons[i].text = "%d: %s" % [i + 1, _picked[i].display_name] if i < _picked.size() else "%d: (empty)" % (i + 1)
+	for hero in _heroes:
+		var picked := _picked.has(hero)
+		var color := Color(0.6, 1.0, 0.6) if picked else Color.WHITE
+		if _back_picked.has(hero):
+			color = Color(0.6, 0.8, 1.0)
+		if _support_picked.has(hero):
+			color = Color(1.0, 0.85, 0.5)
+		elif _support_mode and not hero.can_be_support():
+			color = Color(0.45, 0.45, 0.45)  # no support skill: greyed out for the support slot
+		_card_buttons[hero.id].modulate = color
+	for i in _back_slot_buttons.size():
+		_back_slot_buttons[i].text = "%d: %s" % [i + 1, _back_picked[i].display_name] if i < _back_picked.size() else "%d: (empty)" % (i + 1)
+	for i in _support_slot_buttons.size():
+		_support_slot_buttons[i].text = "%d: %s" % [i + 1, _support_picked[i].display_name] if i < _support_picked.size() else "%d: (empty)" % (i + 1)
+	_start.disabled = _picked.size() != _squad_size
+
+
+func _show_detail(hero: CharacterData) -> void:
+	var lines := PackedStringArray([hero.display_name])
+	for move in hero.all_moves():
+		var line := "%s: %s" % [MoveData.Kind.keys()[move.kind].capitalize(), move.display_name]
+		var hits := move.hit_count()
+		if hits > 0:
+			line += "  %d hit%s" % [hits, "" if hits == 1 else "s"]
+		if move.kind == MoveData.Kind.ULTIMATE:
+			line += "  costs %d energy" % move.energy_cost
+		elif move.skill_point_change != 0:
+			line += "  %+d skill points" % move.skill_point_change
+		lines.append(line)
+		if not move.description.is_empty():
+			lines.append("    " + move.description)
+	lines.append("Support: " + SupportText.describe(hero.support_skill))
+	_detail.text = "\n".join(lines)
+
+
+func _on_start() -> void:
+	if _picked.size() != _squad_size:
+		return
+	RunSetup.squad = _picked.duplicate()
+	RunSetup.back_row = _back_picked.duplicate()
+	RunSetup.support = _support_picked.duplicate()
+	var ids := PackedStringArray()
+	for hero in _picked:
+		ids.append(str(hero.id))
+	var back_ids := PackedStringArray()
+	for hero in _back_picked:
+		back_ids.append(str(hero.id))
+	var support_ids := PackedStringArray()
+	for hero in _support_picked:
+		support_ids.append(str(hero.id))
+	SaveStore.save_squad(ids, back_ids, support_ids)
+	RunSetup.rng_seed = randi()
+	get_tree().change_scene_to_file(BATTLE_SCENE)

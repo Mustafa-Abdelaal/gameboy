@@ -10,10 +10,46 @@ func _initialize() -> void:
 	var registry := ContentRegistry.new()
 	registry.load_all(ResourceLoader.CACHE_MODE_IGNORE)
 	var problems := ContentValidator.validate(registry.all_resources())
+	problems.append_array(_look_problems(registry))
 	for path in registry.failed_paths:
 		problems.append("could not load %s" % path)
 	for p in problems:
 		printerr("validate_content: PROBLEM: %s" % p)
+	for w in ContentValidator.warnings:
+		print("validate_content: guideline note: %s" % w)
 	print("validate_content: %d files checked, %d problems" % [
 		registry.all_resources().size() + registry.failed_paths.size(), problems.size()])
 	quit(1 if problems.size() > 0 else 0)
+
+
+## Checks for the look fields (weapons, effect styles, motion styles). Kept here,
+## apart from ContentValidator, which holds the gameplay rules.
+func _look_problems(registry: ContentRegistry) -> Array[String]:
+	var out: Array[String] = []
+	for res in registry.all_of(&"SkinData"):
+		var skin := res as SkinData
+		var muzzles := 0
+		var weapons := 0
+		for scene in [skin.weapon_scene, skin.offhand_weapon_scene]:
+			if scene != null:
+				weapons += 1
+				var weapon: Node = scene.instantiate()
+				if weapon.find_child("Muzzle", true, false) != null:
+					muzzles += 1
+				weapon.free()
+		if weapons > 0 and muzzles == 0:
+			out.append("skin %s: no held weapon has a Marker3D named Muzzle" % skin.id)
+		if skin.model_scale < 0.0:
+			out.append("skin %s: model_scale is negative" % skin.id)
+		for key in skin.move_effect_styles:
+			if not skin.move_effect_styles[key] is EffectStyle:
+				out.append("skin %s: move_effect_styles[%s] is not an EffectStyle" % [skin.id, key])
+	for res in registry.all_of(&"EffectStyle"):
+		var style := res as EffectStyle
+		if style.flash_time <= 0.0 or style.tracer_time <= 0.0 or style.slash_time <= 0.0 or style.glob_time <= 0.0 or style.ring_time <= 0.0:
+			out.append("effect style %s: a time is 0 or less" % style.id)
+	for res in registry.all_of(&"BattlePresentationConfig"):
+		var cfg := res as BattlePresentationConfig
+		if cfg.default_hero_style == null or cfg.default_enemy_style == null:
+			out.append("presentation %s: default_hero_style / default_enemy_style missing" % cfg.id)
+	return out

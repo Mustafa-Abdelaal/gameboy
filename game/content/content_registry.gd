@@ -16,6 +16,7 @@ const DEFAULT_ROOT := "res://content"
 const RESOURCE_EXTENSIONS := ["tres", "res"]
 const DEFAULT_BALANCE_ID := &"balance"
 const DEFAULT_SANDBOX_ID := &"sandbox"
+const DEFAULT_ENDLESS_ID := &"endless"
 const DEFAULT_PRESENTATION_ID := &"battle"
 
 var root: String
@@ -84,8 +85,8 @@ func character(id: StringName) -> CharacterData:
 	return find(&"CharacterData", id) as CharacterData
 
 
-func skill(id: StringName) -> SkillData:
-	return find(&"SkillData", id) as SkillData
+func move(id: StringName) -> MoveData:
+	return find(&"MoveData", id) as MoveData
 
 
 func skin(id: StringName) -> SkinData:
@@ -106,6 +107,25 @@ func balance(id: StringName = DEFAULT_BALANCE_ID) -> BalanceConfig:
 
 func sandbox(id: StringName = DEFAULT_SANDBOX_ID) -> SandboxConfig:
 	return find(&"SandboxConfig", id) as SandboxConfig
+
+
+func endless(id: StringName = DEFAULT_ENDLESS_ID) -> EndlessConfig:
+	return find(&"EndlessConfig", id) as EndlessConfig
+
+
+func options(id: StringName = &"options") -> OptionsConfig:
+	return find(&"OptionsConfig", id) as OptionsConfig
+
+
+func audio(id: StringName = &"audio") -> AudioMap:
+	return find(&"AudioMap", id) as AudioMap
+
+
+func upgrades() -> Array[SquadUpgradeData]:
+	var result: Array[SquadUpgradeData] = []
+	for res in all_of(&"SquadUpgradeData"):
+		result.append(res as SquadUpgradeData)
+	return result
 
 
 func presentation(id: StringName = DEFAULT_PRESENTATION_ID) -> BattlePresentationConfig:

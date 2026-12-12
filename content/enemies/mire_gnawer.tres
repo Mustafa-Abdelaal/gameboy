@@ -1,17 +1,23 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1_scfev"]
-[ext_resource type="Script" path="res://game/content_types/skill_data.gd" id="2_n8dwl"]
-[ext_resource type="Resource" path="res://content/skills/mire_gnawer_gnaw.tres" id="3_k5e6l"]
-[ext_resource type="Resource" path="res://content/skins/mire_gnawer_default.tres" id="4_vh45l"]
+[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://content/skins/mire_gnawer_default.tres" id="sk"]
+[ext_resource type="Script" path="res://game/content_types/enemy_move_entry.gd" id="er"]
+[ext_resource type="Resource" path="res://content/moves/mire_gnawer_gnaw.tres" id="mv_0"]
+
+[sub_resource type="Resource" id="row_0"]
+script = ExtResource("er")
+move = ExtResource("mv_0")
+weight = 1.0
+target_rule = 0
 
 [resource]
-script = ExtResource("1_scfev")
+script = ExtResource("1")
 id = &"mire_gnawer"
 display_name = "Mire Gnawer"
 max_hp = 500
 attack = 90
 defense = 30
 speed = 95
-skills = Array[ExtResource("2_n8dwl")]([ExtResource("3_k5e6l")])
-skin = ExtResource("4_vh45l")
+moves = Array[ExtResource("er")]([SubResource("row_0")])
+skin = ExtResource("sk")

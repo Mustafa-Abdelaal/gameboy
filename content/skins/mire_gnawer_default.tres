@@ -1,9 +1,17 @@
 [gd_resource type="Resource" script_class="SkinData" format=3]
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="1_83egq"]
+[ext_resource type="PackedScene" path="res://assets/enemies/mire_gnawer.tscn" id="mdl"]
+[ext_resource type="Resource" path="res://content/presentation/styles/bite_white.tres" id="st1"]
+[ext_resource type="Resource" path="res://content/presentation/motion/crawler.tres" id="mo1"]
 
 [resource]
 script = ExtResource("1_83egq")
 id = &"mire_gnawer_default"
 display_name = "Mire Gnawer"
 placeholder_color = Color(0.45, 0.35, 0.2, 1)
+model_scene = ExtResource("mdl")
+model_scale = 0.85
+tint_model = false
+effect_style = ExtResource("st1")
+motion_style = ExtResource("mo1")

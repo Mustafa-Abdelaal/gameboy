@@ -5,8 +5,9 @@
 | Action | Done by hand? | Unlocked for Claude to automate? |
 |---|---|---|
 | Run the project and the checks (`tools/verify.sh`) | not yet recorded | no |
-| Import a 3D model into Godot | no | no |
-| Set up an animation player and retarget animations | no | no |
-| Build a UI scene (menu, buttons) | no | no |
-| Save and load settings | no | no |
+| Import a 3D model into Godot | yes, 2026-12-12 (dropped in a test model and the Quaternius mannequin) | yes, 2026-12-12 |
+| Play an animation with an AnimationPlayer (Autoplay on load, a test scene with a camera and light) | yes, 2026-12-12 (`game/battle/anim_test.tscn`) | yes, 2026-12-12 |
+| Retarget animations onto a different body (BoneMap on the humanoid profile) | no | no |
+| Build a UI scene (menu, buttons) | yes, 2026-12-11 (added an Options button to the main menu and wired its signal) | yes, 2026-12-11 |
+| Save and load settings | no, skipped on purpose (owner waived it, 2026-12-11) | yes, 2026-12-11 |
 | Export a build to share with a friend | no | no |

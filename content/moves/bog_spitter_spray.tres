@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="3"]
+
+[ext_resource type="Resource" path="res://content/statuses/placeholder_bleed.tres" id="st"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("3")
+multiplier = 0.5
+target = 1
+
+[resource]
+script = ExtResource("2")
+id = &"bog_spitter_spray"
+display_name = "Acid Spray"
+description = "Spits acid over every hero. PLACEHOLDER status: also leaves a bleed (damage over time)."
+kind = 1
+effects = Array[ExtResource("1")]([SubResource("eff_0"), ExtResource("st")])

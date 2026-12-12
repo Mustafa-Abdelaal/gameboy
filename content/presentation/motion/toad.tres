@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MotionStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/motion_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"toad"
+bob_height = 0.06
+bob_speed = 2.6
+breathe = 0.08
+windup_back = 0.2
+windup_squash = 0.3
+strike_stretch = 0.15
+strike_hop = 0.1
+recoil_distance = 0.3
+recoil_tilt_degrees = 10
+defeat = 1
+dust_color = Color(0.45, 0.6, 0.25, 0.8)

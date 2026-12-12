@@ -1,6 +1,6 @@
 class_name CharacterData
 extends Resource
-## A playable hero: stats, the three skills, and the skins it can wear.
+## A playable hero: stats, the four moves, and the skins it can wear.
 
 @export var id: StringName
 @export var display_name: String
@@ -11,22 +11,38 @@ extends Resource
 @export var attack: int = 0
 @export var defense: int = 0
 @export var speed: int = 0
+## Size of this hero's energy bar (the ultimate's energy_cost must fit in it).
 @export var max_energy: int = 0
+## Own crit numbers. Negative (the default, -1) means: use the global BalanceConfig.
+@export var crit_chance: float = -1.0
+@export var crit_damage: float = -1.0
 
-@export_group("Skills")
-@export var basic: SkillData
-@export var skill: SkillData
-@export var ultimate: SkillData
+@export_group("Moves")
+@export var basic: MoveData
+@export var light: MoveData
+@export var heavy: MoveData
+@export var ultimate: MoveData
+## Optional. Used automatically on this character's turns while it stands in the back row.
+## No assist means no turns in the back row.
+@export var assist: MoveData
+## Optional. Either a permanent buff or a charging skill (kind SUPPORT), used while this
+## character stands in the support zone. No support skill means it cannot stand there.
+@export var support_skill: MoveData
 
 @export_group("Looks")
 @export var default_skin: SkinData
 @export var skins: Array[SkinData] = []
 
 
-## basic, skill, ultimate in that order, leaving out any that are missing.
-func all_skills() -> Array[SkillData]:
-	var result: Array[SkillData] = []
-	for s in [basic, skill, ultimate]:
-		if s != null:
-			result.append(s)
+## True when this character may be placed in the support zone (it has a support skill).
+func can_be_support() -> bool:
+	return support_skill != null
+
+
+## basic, light, heavy, ultimate, assist in that order, leaving out any that are missing.
+func all_moves() -> Array[MoveData]:
+	var result: Array[MoveData] = []
+	for m in [basic, light, heavy, ultimate, assist]:
+		if m != null:
+			result.append(m)
 	return result

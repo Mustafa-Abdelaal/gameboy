@@ -5,6 +5,7 @@ extends VBoxContainer
 
 var _config: BattlePresentationConfig
 var _hp_tween: Tween
+var chips: StatusChips
 
 @onready var _name_label: Label = %NameLabel
 @onready var _hp_bar: ProgressBar = %HpBar
@@ -16,6 +17,9 @@ var _hp_tween: Tween
 func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_config = config
 	name = unit.key
+	chips = StatusChips.new()
+	add_child(chips)
+	chips.setup(config)
 	_name_label.text = unit.display_name
 	_style_bar(_hp_bar, config.party_hp_color if unit.is_party() else config.enemy_hp_color)
 	_style_bar(_energy_bar, config.energy_color)
@@ -24,6 +28,16 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_hp_label.text = "%d / %d" % [unit.hp, unit.max_hp]
 	_energy_bar.visible = unit.max_energy > 0
 	set_energy(unit.energy, unit.max_energy)
+
+
+## Back-row heroes show only their name over the model (their card has the bars),
+## which keeps the crowded left side readable.
+func set_compact(on: bool) -> void:
+	chips.visible = not on
+	_hp_bar.visible = not on
+	_hp_label.visible = not on
+	_energy_bar.visible = not on and _energy_bar.max_value > 0
+	_energy_label.visible = not on and _energy_bar.max_value > 0
 
 
 ## Animates the HP bar to `value` (the HP after the hit or heal).

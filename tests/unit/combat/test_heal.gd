@@ -15,7 +15,7 @@ func test_heal_is_capped_at_max_hp() -> void:
 	var sim := _sim()
 	var tank := sim.party[1]
 	tank.hp = tank.max_hp - 10
-	var heal := sim.current_actor().skill_of_kind(SkillData.Kind.SKILL)
+	var heal := sim.current_actor().move_of_kind(MoveData.Kind.HEAVY)
 	var events := sim.perform(heal, tank)
 	assert_int(tank.hp).is_equal(tank.max_hp)
 	var healed := F.events_of(events, BattleEvent.Type.HEALED)
@@ -27,7 +27,7 @@ func test_heal_by_target_max_hp() -> void:
 	var sim := _sim()
 	var tank := sim.party[1]
 	tank.hp = 100
-	sim.perform(sim.current_actor().skill_of_kind(SkillData.Kind.SKILL), tank)
+	sim.perform(sim.current_actor().move_of_kind(MoveData.Kind.HEAVY), tank)
 	assert_int(tank.hp).is_equal(100 + roundi(tank.max_hp * 0.25))
 
 
@@ -37,13 +37,14 @@ func test_heal_by_caster_attack_hits_all_allies() -> void:
 	for unit in sim.party:
 		unit.hp = 100
 	healer.energy = healer.max_energy
-	sim.perform(healer.skill_of_kind(SkillData.Kind.ULTIMATE))
+	sim.queue_ultimate(healer)
+	sim.resolve_all()
 	for unit in sim.party:
 		assert_int(unit.hp).is_equal(100 + healer.attack * 2)
 
 
 func test_single_ally_skill_cannot_target_an_enemy() -> void:
 	var sim := _sim()
-	var heal := sim.current_actor().skill_of_kind(SkillData.Kind.SKILL)
+	var heal := sim.current_actor().move_of_kind(MoveData.Kind.HEAVY)
 	assert_array(sim.valid_targets(heal)).contains_exactly(sim.party)
 	assert_array(sim.perform(heal, sim.enemies[0])).is_empty()

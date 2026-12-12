@@ -33,22 +33,30 @@ None of them hold a real default number: a missing value shows up as 0 and the v
 | Type | What it is |
 |---|---|
 | `BalanceConfig` | Global tuning: skill-point start and cap, the turn-order constant, the defense constant, crit chance and multiplier, energy per hit taken, minimum damage |
-| `SkillData` | One action: kind (basic, skill, ultimate), skill-point change, energy gain and cost, target rule, a list of effects |
-| `EffectData` | Base class for "one thing a skill does to one target". `DamageEffect` (multiplier of the caster's attack) and `HealEffect` (multiplier of the caster's attack or the target's max HP) exist |
-| `CharacterData` | A hero: stats, basic, skill, ultimate, default skin, skins list |
+| `MoveData` | One move: kind (BASIC, LIGHT, HEAVY, ULTIMATE), `pick` (NONE, OPPONENT, ALLY: at most one player pick), skill-point change, energy gain and cost, a list of effects (`hit_count()` is the most hits of any damage effect) |
+| `EffectData` | Base class. Each effect has a `target` (PICKED, ALL_ENEMIES, ALL_ALLIES, CASTER) and a `timing` (PER_HIT, ONCE). Subclasses: `DamageEffect` (total multiplier, `hits`, optional `hit_weights`), `HealEffect`, `HealFromDamageEffect` (share of the hit's damage dealt), `EnergyEffect` |
+| `CharacterData` | A hero: stats, `basic`, `light`, `heavy`, `ultimate`, optional `crit_chance` / `crit_damage` (negative = use BalanceConfig), skins |
 | `SkinData` | Looks only: placeholder color, optional model scene, optional portrait. Never stats |
-| `EnemyData` | An enemy: stats, the skills its AI picks from, one skin |
+| `EnemyData` | An enemy: stats, `flat_damage_cut`, `moves` (list of `EnemyMoveEntry`: move, weight, target rule RANDOM_HERO or LOWEST_HP_HERO), one skin |
 | `EncounterData` | The enemies of one fight |
 | `SandboxConfig` | The test battle the scene loads: party, encounter, random seed |
 | `BattlePresentationConfig` | Looks only: battle positions and spacing, camera, capsule size, tween and pause times, damage-number size and float time, colors. One file, `content/presentation/battle_presentation.tres` (id `battle`, `Content.registry.presentation()`) |
 
-New kinds of effects (buffs, shields, damage over time) are new `EffectData` subclasses that
-override `apply()` and `validate()`. Skills just list them; no existing code changes.
+New kinds of effects are new `EffectData` subclasses that override `apply()` and `validate()`.
+Moves just list them; no existing code changes.
+
+**Statuses** (ticket 11, ADR 0002): `StatusEffect` (extends `EffectData`; id, name, good, duration,
+max_stacks, needs_damage) has four subclasses: `StatChangeEffect`, `DamageOverTimeEffect`,
+`ShieldEffect`, `TauntEffect`. Status files live in `content/statuses/`; a move lists one like any
+effect. On a unit they are `ActiveStatus` objects in `Combatant.statuses`. `EffectContext.apply_status`
+puts them on; `BattleSim` ticks damage over time at the start of a unit's turn and counts durations
+down at the end of it. Stats read through `Combatant.effective_attack()` / `effective_defense()`.
+Taunt is applied in `BattleSim.valid_targets_for`. A shield soaks inside `Combatant.soak()`.
 
 ### Content registry (`game/content/`)
 - `ContentRegistry` (plain class): walks `res://content` with `ResourceLoader.list_directory`
   (works in exported builds, unlike `DirAccess`), loads every `.tres`/`.res`, and indexes it by
-  type (the script's `class_name`) and `id`. Helpers: `character(id)`, `skill(id)`, `skin(id)`,
+  type (the script's `class_name`) and `id`. Helpers: `character(id)`, `move(id)`, `skin(id)`,
   `enemy(id)`, `encounter(id)`, `balance()`, `sandbox()`, `find(type, id)`, `all_of(type)`.
 - `reload()` reloads with `CACHE_MODE_IGNORE_DEEP`, so a file and everything it points at are
   read fresh from disk. The resources are new objects afterwards: fetch them again.
@@ -135,7 +143,7 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
   attack, hit and defeat animations from the same events.
 - **Out-of-turn ultimates (M3)**: in the style the game is inspired by, an ultimate can be
   fired between turns. For now an ultimate is used on the hero's own turn and takes that turn.
-- **More effects (M3)**: buffs and debuffs, shields, damage over time, action-value pushes, as
+- **More effects (M3)**: stun, speed and crit changes, heal over time, cleanse, action-value pushes, as
   new `EffectData` subclasses. Per-unit crit stats if wanted (crit is global in `BalanceConfig` now).
 - **Run layer (M5)**: encounters in a row, currency, shop, saving. Undecided.
 
@@ -143,3 +151,118 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
 - Rules can be tested headless in milliseconds, without rendering.
 - Visuals can be swapped (capsules now, real characters later, skins) without touching rules.
 - A skin changes only the presentation side; gameplay comes from one definition per character.
+
+
+## Combat rules and queue (demo slice A)
+
+- One hit: its weight share of the multiplier, crit roll (own roll per hit, crit numbers from
+  the hero or BalanceConfig), percentage defense, the target's `flat_damage_cut`, round, minimum
+  `minimum_damage` (0). Every hit is one `DAMAGE_DEALT` event with `hit_index`, also a 0 hit.
+- If the picked target dies mid-move, the remaining hits go to a random living opponent
+  (seeded rng) and a `HIT_RETARGETED` event is added; none left means the rest are lost.
+- Enemy field: the first `BalanceConfig.enemy_field_size` enemies are in `sim.enemies`, the rest
+  wait in `sim.enemy_queue`. After an action, a queued enemy replaces each defeated one
+  (same `slot`, fresh action value, `ENEMY_ENTERED` event). Defeated enemies stay in `sim.enemies`.
+- Action queue (`docs/adr/0005`): `sim.queue_move(move, target)` (current actor's turn move),
+  `sim.queue_enemy_turn()`, `sim.queue_ultimate(hero, target = null)` (any time, does not end the
+  turn, re-checked with `can_ultimate(hero)` at the front and dropped silently if invalid),
+  `sim.resolve_next()` (one action's events), `sim.resolve_all()`. Convenience wrappers:
+  `perform(move, target)`, `run_enemy_turn()`, `skip_turn()`. The queue holds at most
+  `BalanceConfig.action_queue_max` actions. Turn moves are `usable_actions()` (not the ultimate);
+  `valid_targets_for(actor, move)`, `ultimate_of(unit)`.
+
+## Endless run (demo)
+
+- `EndlessRun` (`game/run/endless_run.gd`, plain class): owns the squad `Combatant`s for the whole
+  run, so HP, energy and upgrades carry over. `start_wave()` builds the next wave from the pool
+  (weighted pick with the run's seeded generator, enemy HP and attack multiplied by the compounding
+  growth), builds a `BattleSim` with it and gives it the squad through `BattleSim.adopt_party()`
+  (skill points restart at the start value). `record_wave_result()` counts waves cleared and
+  enemies defeated. `make_rewards()` returns `RewardCard`s (a heal, upgrades, one replaced by a
+  revive if a hero is down); `apply_card()` applies one. The run ends when the squad is defeated.
+- Data: `content/endless/endless.tres` (`EndlessConfig`: squad, wave size start/step/cap, growth,
+  pool rows `EndlessPoolRow` {enemy, first_wave, weight}, reward settings) and one
+  `SquadUpgradeData` per file in `content/upgrades/` (stat, percent or flat; picks stack).
+  Registry: `endless()`, `upgrades()`. The validator checks both.
+- The battle scene creates a run, shows the wave number and queued enemies (top right), shows a
+  three-card overlay after each cleared wave, and an end screen (waves cleared, enemies defeated,
+  Play again with a new seed). `--autoplay=<n>` counts actions over the whole run and auto-picks
+  the first card.
+
+## Screens and the squad handover (demo)
+
+- Flow: main menu -> team select -> battle -> end screen (Play again / Change squad / Main menu).
+- `RunSetup` (`game/run/run_setup.gd`, static variables only): the team select screen puts the chosen
+  squad (standing order) and a new seed in it; `EndlessRun` and the battle read it. When it is empty
+  (autoplay test, battle scene opened directly) they fall back to the squad and seed in
+  `content/endless/endless.tres`. In memory; team select also saves the ids through `SaveStore`.
+- Team select (`game/main/team_select.*`): one card per `CharacterData`, hover shows the move list,
+  click picks or unpicks, the squad size is `EndlessConfig.squad_size`.
+- Options (`game/main/options.*`): an overlay with fullscreen, window size (list in
+  `content/options/options.tres`, `OptionsConfig`) and a controls list. Used by the main menu and the pause menu.
+- Pause (`PauseMenu` in `battle.tscn`, script `game/main/pause_menu.gd`): Escape sets
+  `get_tree().paused`; the menu has `process_mode` Always so it still works. Resume, Options, Give up
+  (`EndlessRun.abandon()`, then the end screen with the result so far).
+- Battle screen layout (HUD in `battle.tscn`): turn order is a vertical strip on the left edge; wave,
+  waiting count and the "move total" (sum of all hits of the current move, held for
+  `move_total_hold` seconds after the last hit) top right; the bottom bar has one `HeroCard`
+  (`game/battle/hero_card.gd`: name, HP bar, energy bar, "ULT" and a color when full) per hero on the left,
+  skill points as a big "7/10" in the middle, Basic / Light / Heavy in an arc on the right
+  (each shows name, skill point change, hit count).
+- Clicking a ready hero card calls `sim.queue_ultimate(hero)` at any moment. When the scene is idle it plays
+  it at once; otherwise `_fire_queued()` plays it with `sim.resolve_next()` as soon as the events in progress
+  (or the enemy-turn pause) finish. A card that is not full does nothing. Autoplay never clicks cards.
+- Not done: only the acting hero in the scene, back-row cards, support zone, energy ring art.
+
+## Models and animation clips
+
+A skin's `model_scene` replaces the capsule. Heroes use `assets/characters/mannequin/hero_model.tscn` (the Quaternius mannequin from `UAL1_Standard.glb`, which carries the AnimationPlayer). `CombatantView._setup_model()` scales and turns the model (`model_scale`, `model_yaw_degrees`), tints a private copy of each mesh material with the skin color, and plays the idle clip. `battle.gd` calls `play_attack()`, `flash()` (which plays the hit clip on models) and `play_defeat()` at the same moments as the lunge, flash and defeat; each is a no-op or the old capsule behaviour when there is no AnimationPlayer. Clip names and blend time live in `content/presentation/battle_presentation.tres`. Godot drops the `_Loop` suffix from imported clip names (`Idle`, not `Idle_Loop`).
+
+**Per-move clips.** `SkinData.move_anims` maps a move id to a list of clip names; the list index is the hit of the move (0 = action start, the last entry repeats). `battle.gd` passes the move id and hit index to `CombatantView.play_attack()`, which asks `SkinData.move_clip()` and plays that clip when the model has it; otherwise it plays the old attack or ultimate clip. Clip names with a library prefix (`custom/Kiana_Slash`) work. Skins can also hold a second weapon in the left hand (`offhand_weapon_scene`); weapons attach to `hand_r`/`RightHand` and `hand_l`/`LeftHand`, and the shot muzzle is the first held weapon's `Muzzle`.
+
+## Back row (phase 2 chunk A, simulation only)
+- `BattleSim.party` is the front row, `BattleSim.back_row` the back row (`Combatant.in_back_row`). Enemies only
+  ever see the front row; `allies_of()` for a hero is the front row too. Defeat needs both rows empty of living heroes.
+- Move kind `ASSIST` (`CharacterData.assist`). A back-row hero with an assist is on the timeline (`timeline_units()`)
+  and its turn plays itself (`QueuedAction.Kind.ASSIST_TURN`, started by `run_enemy_turn()`/`run_auto_turn()`): no skill
+  points, energy from the move, target = last attacked enemy else a random one (seeded), lowest HP% ally for heals.
+  Afterwards its wait is multiplied by `BalanceConfig.assist_turn_delay_multiplier`. No assist = no turns.
+- Swap: `queue_swap(back_hero)` on a front hero's turn (uses the turn, no skill points, fresh countdown for both).
+- Replacement: when a front hero falls and a back hero lives, `needs_replacement()` is true, the queue stops resolving
+  and `REPLACEMENT_NEEDED` is emitted; `queue_replacement(back_hero)` (goes to the front of the queue) answers it.
+
+## Support zone (phase 3 chunk A, simulation only)
+- `BattleSim.support` holds supporters (`Combatant.in_support`). They take no turns, are never targeted and never count
+  for defeat. Move kind `SUPPORT` (`CharacterData.support_skill`), either a permanent buff (`SupportBuff` effects, read by
+  `_apply_support_buffs()` into `Combatant.support_*_share` and a max HP bonus) or a charging skill (`MoveData.charge_source`,
+  `charge_per_event`, `charge_needed`). `_execute_move` ends with `_charge_supporters()`, which adds charge from the move's
+  events and calls `_fire_support()` once per full bar (events `SUPPORT_CHARGED`, `SUPPORT_FIRED`). Support skills never charge.
+- Details and the UI API: `docs/handoffs/2026-12-12-demo-build.md`. Rules: `docs/adr/0004-supporters-take-no-turns-and-charge-from-events.md`.
+
+## Support zone on screen (phase 3 chunk B)
+- `SupportCard` (`game/battle/support_card.gd`) is one card per supporter in the `SupportColumn` at the right edge of `battle.tscn`
+  (no 3D model, never targeted, never in the turn strip). `battle.gd` feeds it from played-back events only: `SUPPORT_CHARGED` sets the bar
+  and pops "+n", `SUPPORT_FIRED` flashes and drops the bar. The fire's own `ACTION_USED` and damage/heal events play like an assist
+  (`_lunge` skips units without a view). The permanent buffs show as `SupportBuffLabel` ("Support: +10% attack").
+- `SupportText` (`game/battle/support_text.gd`) builds every support text from the data (cards, team select, buff line). Look numbers are in
+  the presentation config (`support_card_*`, `support_charge_color`, `support_flash_time`). Team select has a Support group saved as `squad/support_ids`.
+
+## Back row on screen (phase 2 chunk C1)
+`battle.gd` builds one view per front and back hero (`_home_for(unit)` gives the stand position from the unit's row and slot).
+Keys stay fixed on a swap; on a SWAPPED event the two views `relocate()` to their new slots and `_layout_cards()` moves the cards
+between the big row and the small back-row strip. Assist turns run through the same auto-turn path as enemy turns. `_play()` checks
+`sim.needs_replacement()` after every batch of events: the replacement prompt (or, in autoplay, the first choice) answers it.
+Swap is a mode (`_swap_mode`): the Swap button highlights living back heroes, a click, a card or Enter queues `queue_swap`.
+
+## Statuses on screen (phase 2 chunk C2)
+`StatusChips` (`game/battle/status_chips.gd`) is one row of chips; every `UnitStatus` tag and every `HeroCard` owns one. It keeps its own copy of
+each status (stacks, turns, shield) and changes it only from events as `battle.gd` plays them (`_status_chips`), never from the live
+`unit.status_list()`, because the sim runs ahead of the playback. New sim bits for that: event `STATUS_TICKED` (a status counted down but did
+not expire) and `BattleEvent.pool` (shield pool when applied). Colors and sizes are in the presentation config; chip text and pop text are
+`short_label` / `pop_text` on the status files. `UNIT_DEFEATED` clears the chips. Taunt needed no new code: rings, click picking, Enter and
+autoplay already go through `sim.valid_targets()`.
+
+Placeholder visuals: `game/battle/effects_player.gd` draws attack effects from `EffectStyle` resources (`content/presentation/styles/`); `placeholder_motion.gd` animates skeleton-less enemy models from `MotionStyle` resources; skins carry weapon scene, clip overrides and styles. Presentation only, driven by battle events.
+
+## Audio
+`AudioHub` (`game/audio/audio_hub.gd`) is a node the first scene creates under the tree root (no autoload). It plays sound effects from a pool of players, loops music with a crossfade (chosen by the current scene), wires click/hover sounds onto every button, and owns the `Music` and `SFX` buses. What plays and how loud is data: `content/audio/audio.tres` (`AudioMap`). Battle sounds are triggered from `battle.gd` while it plays back events (the sim knows nothing about sound).

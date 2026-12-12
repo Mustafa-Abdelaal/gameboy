@@ -10,3 +10,51 @@ extends Resource
 @export var model_scene: PackedScene
 ## Optional portrait for menus and the turn-order strip.
 @export var portrait: Texture2D
+## False keeps the model's own textures (no color tint toward placeholder_color).
+@export var tint_model: bool = true
+
+@export_group("Look overrides (presentation)")
+## Own scale for the model (0 = the config's model_scale). Handy for enemy placeholder models.
+@export var model_scale: float = 0.0
+## Optional weapon held in the right hand (a scene with a Marker3D named Muzzle).
+@export var weapon_scene: PackedScene
+## Fine tuning of how the weapon sits in the hand bone.
+@export var weapon_offset: Vector3 = Vector3.ZERO
+@export var weapon_rotation_degrees: Vector3 = Vector3.ZERO
+## Optional weapon held in the left hand, same rules as weapon_scene.
+@export var offhand_weapon_scene: PackedScene
+@export var offhand_weapon_offset: Vector3 = Vector3.ZERO
+@export var offhand_weapon_rotation_degrees: Vector3 = Vector3.ZERO
+## Clip names for this skin. Empty = the global presentation config.
+@export var anim_idle: StringName
+@export var anim_attack: StringName
+@export var anim_hit: StringName
+@export var anim_defeat: StringName
+@export var anim_ultimate: StringName
+## Own clips per move: move id -> Array of clip names. The index is the hit
+## (0 = the action start, 1 = the second hit...); the last entry repeats.
+@export var move_anims: Dictionary = {}
+## How this unit's attacks look (empty = the config's default for heroes or enemies).
+@export var effect_style: EffectStyle
+## Different styles for single moves: move id -> EffectStyle.
+@export var move_effect_styles: Dictionary = {}
+## Procedural motion for models without a skeleton.
+@export var motion_style: MotionStyle
+
+
+## The style for `move_id`: its own entry, else the skin's style, else null.
+func style_for(move_id: StringName) -> EffectStyle:
+	var own = move_effect_styles.get(move_id)
+	if own == null:
+		own = move_effect_styles.get(String(move_id))
+	return (own as EffectStyle) if own != null else effect_style
+
+
+## The clip for hit `hit_index` of `move_id`, or an empty name when the skin has none for it.
+func move_clip(move_id: StringName, hit_index: int) -> StringName:
+	var clips = move_anims.get(move_id)
+	if clips == null:
+		clips = move_anims.get(String(move_id))
+	if not clips is Array or clips.is_empty():
+		return &""
+	return StringName(clips[mini(hit_index, clips.size() - 1)])

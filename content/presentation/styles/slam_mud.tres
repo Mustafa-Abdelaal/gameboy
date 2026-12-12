@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EffectStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"slam_mud"
+kind = 3
+color = Color(0.85, 0.6, 0.35, 1)
+core_color = Color(1, 0.95, 0.8, 1)
+lunge_fraction = 0.5
+flash_size = 0.9
+ring_radius = 1.8
+spark_count = 12
+shake = 0.07
+hitstop_time = 0.05

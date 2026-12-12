@@ -4,11 +4,13 @@
 [ext_resource type="Script" path="res://game/content_types/character_data.gd" id="2_wvsth"]
 [ext_resource type="Resource" path="res://content/characters/ashbrand.tres" id="3_qv6d2"]
 [ext_resource type="Resource" path="res://content/characters/liora.tres" id="4_sxhh7"]
+[ext_resource type="Resource" path="res://content/characters/tamsin.tres" id="t1"]
+[ext_resource type="Resource" path="res://content/characters/brann.tres" id="b1"]
 [ext_resource type="Script" path="res://game/content_types/sandbox_config.gd" id="5_gmvgl"]
 
 [resource]
 script = ExtResource("5_gmvgl")
 id = &"sandbox"
-party = Array[ExtResource("2_wvsth")]([ExtResource("3_qv6d2"), ExtResource("4_sxhh7")])
+party = Array[ExtResource("2_wvsth")]([ExtResource("3_qv6d2"), ExtResource("4_sxhh7"), ExtResource("t1"), ExtResource("b1")])
 encounter = ExtResource("1_omvnw")
 rng_seed = 12345

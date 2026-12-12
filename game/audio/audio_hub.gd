@@ -1,0 +1,226 @@
+class_name AudioHub
+extends Node
+## Plays every sound and the music. No autoload: the first scene that calls
+## AudioHub.get_hub(tree) creates one node under the tree root, which then lives on across scenes.
+## Sounds come from content/audio/audio.tres (AudioMap). Missing files or a missing map are skipped quietly.
+##
+##   AudioHub.play(tree, &"ui_click")
+##
+## Buses (made in code): Music and SFX, both sent to Master. Volumes are linear 0..1.
+
+const MUSIC_BUS := &"Music"
+const SFX_BUS := &"SFX"
+
+static var _hub: AudioHub
+## Counts plays; for debug checks only.
+static var play_count := 0
+static var log_plays := false
+
+var map: AudioMap
+var master_volume := 1.0
+var music_volume := 1.0
+var sfx_volume := 1.0
+
+var _pool: Array[AudioStreamPlayer] = []
+var _music: Array[AudioStreamPlayer] = []  # two players for crossfading
+var _active_music := 0
+var _music_key := &""
+var _streams := {}  # key -> AudioStream
+var _ducked := false
+var _last_hover := 0.0
+
+
+## The hub for this tree, created on first use. Safe to call from any _ready.
+static func get_hub(tree: SceneTree) -> AudioHub:
+	if is_instance_valid(_hub):
+		return _hub
+	_hub = AudioHub.new()
+	_hub.name = "AudioHub"
+	_hub.process_mode = Node.PROCESS_MODE_ALWAYS
+	tree.root.add_child.call_deferred(_hub)
+	return _hub
+
+
+static func play(tree: SceneTree, key: StringName) -> void:
+	get_hub(tree).play_sfx(key)
+
+
+func _ready() -> void:
+	var registry := _registry()
+	map = registry.audio() if registry != null else null
+	_make_bus(MUSIC_BUS)
+	_make_bus(SFX_BUS)
+	var pool_size := map.pool_size if map != null else 8  # tune-ok
+	for i in maxi(pool_size, 1):
+		var p := AudioStreamPlayer.new()
+		p.bus = SFX_BUS
+		add_child(p)
+		_pool.append(p)
+	for i in 2:
+		var m := AudioStreamPlayer.new()
+		m.bus = MUSIC_BUS
+		m.volume_db = -80.0  # tune-ok
+		m.finished.connect(_loop_again.bind(m))
+		add_child(m)
+		_music.append(m)
+	var options := registry.options() if registry != null else null
+	var saved := SaveStore.load_audio()
+	master_volume = saved.get("master", options.default_master_volume if options != null else 1.0)
+	music_volume = saved.get("music", options.default_music_volume if options != null else 1.0)
+	sfx_volume = saved.get("sfx", options.default_sfx_volume if options != null else 1.0)
+	apply_volumes()
+	get_tree().node_added.connect(_on_node_added)
+	_wire_tree(get_tree().root)
+
+
+func _registry() -> ContentRegistry:
+	var content := get_tree().root.get_node_or_null("Content")
+	return content.registry if content != null else null
+
+
+static func _make_bus(bus_name: StringName) -> void:
+	if AudioServer.get_bus_index(bus_name) >= 0:
+		return
+	AudioServer.add_bus()
+	var index := AudioServer.bus_count - 1
+	AudioServer.set_bus_name(index, bus_name)
+	AudioServer.set_bus_send(index, &"Master")
+
+
+## Sets the three volume levels (linear 0..1) on the buses.
+func apply_volumes() -> void:
+	if not is_inside_tree():
+		return  # _ready applies them
+	AudioServer.set_bus_volume_db(0, linear_to_db(master_volume))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(SFX_BUS), linear_to_db(sfx_volume))
+	var duck := map.duck_db if (map != null and _ducked) else 0.0
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(MUSIC_BUS), linear_to_db(music_volume) + duck)
+
+
+func set_ducked(on: bool) -> void:
+	_ducked = on
+	apply_volumes()
+
+
+func play_sfx(key: StringName) -> void:
+	if map == null or not is_inside_tree():
+		return
+	var entry := map.entry(key)
+	var stream := _stream_for(entry)
+	if stream == null:
+		return
+	if key == &"ui_hover":
+		var now := Time.get_ticks_msec() / 1000.0
+		if now - _last_hover < map.hover_cooldown:
+			return
+		_last_hover = now
+	var player := _free_player()
+	player.stream = stream
+	player.volume_db = entry.volume_db
+	player.pitch_scale = 1.0 + randf_range(-entry.pitch_random, entry.pitch_random)
+	player.play()
+	play_count += 1
+	if log_plays:
+		print("audio: play ", key)
+
+
+func _free_player() -> AudioStreamPlayer:
+	for p in _pool:
+		if not p.playing:
+			return p
+	return _pool[0]  # all busy: cut the oldest slot
+
+
+## Plays `key` as looping music, crossfading from the current track. Same key again does nothing.
+func play_music(key: StringName) -> void:
+	if map == null or not is_inside_tree() or key == _music_key:
+		return
+	_music_key = key
+	var old := _music[_active_music]
+	_active_music = 1 - _active_music
+	var next := _music[_active_music]
+	var entry := map.entry(key)
+	var stream := _stream_for(entry, true)
+	var fade := map.music_fade_time
+	var tween := create_tween().set_parallel(true)
+	if old.playing:
+		tween.tween_property(old, "volume_db", -80.0, fade)  # tune-ok
+		tween.chain().tween_callback(old.stop)
+	if stream == null:
+		_music_key = &""
+		return
+	next.stream = stream
+	next.volume_db = -80.0  # tune-ok
+	next.play()
+	tween.tween_property(next, "volume_db", entry.volume_db, fade)
+	if log_plays:
+		print("audio: music ", key)
+
+
+func stop_music() -> void:
+	_music_key = &""
+	for m in _music:
+		if m.playing:
+			create_tween().tween_property(m, "volume_db", -80.0, map.music_fade_time if map != null else 1.0).finished.connect(m.stop)  # tune-ok
+
+
+func _loop_again(player: AudioStreamPlayer) -> void:
+	if player.stream != null and player.stream == _music[_active_music].stream:
+		player.play()  # backup in case the stream's own loop flag was lost
+
+
+func _stream_for(entry: AudioEntry, loop := false) -> AudioStream:
+	if entry == null or entry.path.is_empty():
+		return null
+	var cache_key := "%s|%s" % [entry.path, loop]
+	if _streams.has(cache_key):
+		return _streams[cache_key]
+	var stream: AudioStream = null
+	if ResourceLoader.exists(entry.path):
+		stream = load(entry.path) as AudioStream
+	if stream is AudioStreamWAV and loop:
+		var wav := (stream as AudioStreamWAV).duplicate() as AudioStreamWAV
+		var bytes_per_sample := 2 if wav.format == AudioStreamWAV.FORMAT_16_BITS else 1
+		if wav.stereo:
+			bytes_per_sample *= 2
+		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		wav.loop_begin = 0
+		wav.loop_end = wav.data.size() / bytes_per_sample
+		stream = wav
+	_streams[cache_key] = stream
+	return stream
+
+
+# --- Buttons and scene music ---------------------------------------------------
+
+func _process(_delta: float) -> void:
+	var scene := get_tree().current_scene
+	if scene != null and map != null:
+		var key = map.scene_music.get(scene.scene_file_path)
+		if key != null:
+			play_music(StringName(key))
+
+
+func _on_node_added(node: Node) -> void:
+	if node is BaseButton:
+		_wire_button(node)
+
+
+func _wire_tree(node: Node) -> void:
+	if node is BaseButton:
+		_wire_button(node)
+	for child in node.get_children():
+		_wire_tree(child)
+
+
+func _wire_button(button: BaseButton) -> void:
+	var on_press := _on_button_pressed.bind(button)
+	if button.pressed.is_connected(on_press):
+		return
+	button.pressed.connect(on_press)
+	button.mouse_entered.connect(play_sfx.bind(&"ui_hover"))
+
+
+func _on_button_pressed(button: BaseButton) -> void:
+	var back := map != null and String(button.name) in map.back_button_names
+	play_sfx(&"ui_back" if back else &"ui_click")

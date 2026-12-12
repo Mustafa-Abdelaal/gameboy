@@ -5,11 +5,15 @@
 [resource]
 script = ExtResource("1_5hr0q")
 id = &"balance"
-skill_point_max = 5
-skill_point_start = 3
+skill_point_max = 10
+skill_point_start = 7
 action_value_base = 10000.0
+assist_turn_delay_multiplier = 1.0
 defense_constant = 200.0
 base_crit_chance = 0.1
 base_crit_multiplier = 1.5
-minimum_damage = 1
+minimum_damage = 0
 energy_on_hit_taken = 10
+enemy_field_size = 5
+action_queue_max = 20
+support_buff_warn_total = 0.5

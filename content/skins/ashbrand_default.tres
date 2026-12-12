@@ -1,9 +1,18 @@
 [gd_resource type="Resource" script_class="SkinData" format=3]
 
+[ext_resource type="PackedScene" path="res://assets/characters/mannequin/hero_model.tscn" id="2_model"]
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="1_xvx31"]
+[ext_resource type="PackedScene" path="res://assets/weapons/blade.tscn" id="w1"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slash_ember.tres" id="st1"]
 
 [resource]
 script = ExtResource("1_xvx31")
 id = &"ashbrand_default"
 display_name = "Ashbrand (Ember)"
 placeholder_color = Color(0.9, 0.35, 0.15, 1)
+model_scene = ExtResource("2_model")
+weapon_scene = ExtResource("w1")
+effect_style = ExtResource("st1")
+anim_idle = &"Sword_Idle"
+anim_attack = &"Sword_Attack"
+weapon_rotation_degrees = Vector3(-90, 0, 0)

@@ -32,3 +32,22 @@ Thumbs.db
 desktop.ini
 
 # Note: *.import and *.uid files ARE committed (Godot needs them for import settings and stable IDs).
+
+# Test model the owner imported to learn model import (taken from another game, never commit it)
+assets/characters/kiana_honkai_impact*
+model_test.tscn
+
+# Kiana: the owner's private model from another game, LOCAL ONLY, never commit (she, her content and her model scene)
+assets/characters/kiana_rigged*
+assets/characters/kiana_model.tscn
+content/characters/kiana.tres
+content/skins/kiana_default.tres
+content/moves/kiana_*.tres
+
+# Owner's Mixamo prep files for the private Kiana model (never commit)
+assets/_extras/kiana_*
+
+# Character pipeline (tools/pipeline/pipeline.py): heavy intermediates, and Python caches
+/pipeline/*/work/
+__pycache__/
+*.pyc

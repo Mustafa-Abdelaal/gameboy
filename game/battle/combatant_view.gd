@@ -15,6 +15,25 @@ var _material: StandardMaterial3D
 var _visor_material: StandardMaterial3D
 var _ring_material: StandardMaterial3D
 var _base_color: Color
+var _tint_model := true
+var _anim: AnimationPlayer
+var _model: Node3D
+var _skin: SkinData
+var _clips := {}  # kind (idle, attack, ...) -> clip name that exists in the model
+var _motion: PlaceholderMotion
+var _muzzle: Marker3D
+var _overlay: StandardMaterial3D
+## Set by the battle before setup(), for dust and similar bursts.
+var fx: EffectsPlayer
+
+## Clip names tried after the skin's own and the config's, per kind.
+const CLIP_ALIASES := {
+	&"idle": [&"Idle", &"Idle_Loop", &"Pistol_Idle"],
+	&"attack": [&"Sword_Attack", &"Attack", &"Pistol_Shoot"],
+	&"hit": [&"Hit_Chest", &"Hit"],
+	&"defeat": [&"Death01", &"Death"],
+	&"ultimate": [],
+}
 
 @onready var _body: Node3D = %Body
 @onready var _ring: MeshInstance3D = %Ring
@@ -37,9 +56,11 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	name = unit.key
 	_config = config
 	var skin := unit.skin
+	_skin = skin
 	_base_color = skin.placeholder_color if skin != null else config.missing_skin_color
+	_tint_model = skin == null or skin.tint_model
 	if skin != null and skin.model_scene != null:
-		_body.add_child(skin.model_scene.instantiate())
+		_setup_model(skin.model_scene.instantiate())
 	else:
 		_build_capsule()
 	var shape := CapsuleShape3D.new()
@@ -47,6 +68,144 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	shape.radius = config.capsule_radius
 	_pick_shape.shape = shape
 	_pick_shape.position.y = config.capsule_height / 2.0  # tune-ok
+
+
+func _setup_model(model: Node3D) -> void:
+	var own_scale := _skin.model_scale if _skin != null and _skin.model_scale > 0.0 else _config.model_scale
+	model.scale = Vector3.ONE * own_scale
+	model.rotation_degrees.y = _config.model_yaw_degrees
+	_body.add_child(model)
+	_model = model
+	# Tint a private copy of each mesh's material so the shared import stays untouched.
+	var meshes: Array[Node] = model.find_children("*", "MeshInstance3D", true, false)
+	if _tint_model:
+		for mesh in meshes:
+			var m := mesh as MeshInstance3D
+			var mat := m.get_active_material(0)
+			var tinted: StandardMaterial3D = mat.duplicate() if mat is StandardMaterial3D else StandardMaterial3D.new()
+			tinted.albedo_color = tinted.albedo_color.lerp(_base_color, _config.model_tint_strength)
+			m.material_override = tinted
+	_anim = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	_attach_weapon(model)
+	_overlay = StandardMaterial3D.new()
+	_overlay.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_overlay.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_overlay.albedo_color = Color(1, 1, 1, 0)
+	for mesh in model.find_children("*", "MeshInstance3D", true, false):
+		(mesh as MeshInstance3D).material_overlay = _overlay
+	if _anim != null:
+		_anim.playback_default_blend_time = _config.anim_blend
+		for kind in [&"idle", &"attack", &"hit", &"defeat", &"ultimate"]:
+			_clips[kind] = _resolve_clip(kind)
+		if _clips[&"idle"] != &"":
+			_anim.get_animation(_clips[&"idle"]).loop_mode = Animation.LOOP_LINEAR
+		_play_idle()
+	elif _skin != null and _skin.motion_style != null:
+		_motion = PlaceholderMotion.new()
+		add_child(_motion)
+		_motion.setup(_body, _skin.motion_style)
+
+
+## The first clip of `kind` the model really has: the skin's name, the
+## config's name, then the known aliases. Empty when none fits.
+func _resolve_clip(kind: StringName) -> StringName:
+	var candidates: Array = []
+	if _skin != null:
+		candidates.append(_skin.get("anim_" + kind))
+	candidates.append(_config.get("anim_" + kind))
+	candidates.append_array(CLIP_ALIASES.get(kind, []))
+	if kind == &"ultimate":
+		candidates.append(_resolve_clip(&"attack"))
+	for c in candidates:
+		if c != null and StringName(c) != &"" and _anim.has_animation(StringName(c)):
+			return StringName(c)
+	return &""
+
+
+## Puts the skin's weapons into the hands (bone attachments), if the model has the bones.
+## The muzzle comes from the first held weapon that has a Marker3D named Muzzle.
+func _attach_weapon(model: Node3D) -> void:
+	if _skin == null:
+		return
+	var skeletons := model.find_children("*", "Skeleton3D", true, false)  # any node name
+	if skeletons.is_empty():
+		return
+	var skeleton := skeletons[0] as Skeleton3D
+	_hold(skeleton, _skin.weapon_scene, [&"hand_r", &"RightHand"], _skin.weapon_offset, _skin.weapon_rotation_degrees)
+	_hold(skeleton, _skin.offhand_weapon_scene, [&"hand_l", &"LeftHand"], _skin.offhand_weapon_offset, _skin.offhand_weapon_rotation_degrees)
+
+
+func _hold(skeleton: Skeleton3D, scene: PackedScene, bones: Array, offset: Vector3, rotation_deg: Vector3) -> void:
+	if scene == null:
+		return
+	for bone in bones:
+		if skeleton.find_bone(bone) < 0:
+			continue
+		var holder := BoneAttachment3D.new()
+		holder.name = "Weapon_" + bone
+		holder.bone_name = bone
+		skeleton.add_child(holder)
+		var weapon := scene.instantiate() as Node3D
+		weapon.position = offset
+		weapon.rotation_degrees = rotation_deg
+		holder.add_child(weapon)
+		if _muzzle == null:
+			_muzzle = weapon.find_child("Muzzle", true, false) as Marker3D
+		return
+
+
+func _has_clip(kind: StringName) -> bool:
+	return _anim != null and _clips.get(kind, &"") != &""
+
+
+func _play_idle() -> void:
+	if _has_clip(&"idle"):
+		_anim.play(_clips[&"idle"])
+
+
+## One-shot clip, then back to idle. No-op for capsules.
+func _play_once(kind: StringName) -> void:
+	if not _has_clip(kind):
+		return
+	_play_clip(_clips[kind])
+
+
+func _play_clip(clip: StringName) -> void:
+	_anim.stop()  # so a repeated shot starts the clip again
+	_anim.play(clip)
+	if _has_clip(&"idle"):
+		_anim.queue(_clips[&"idle"])
+
+
+## Plays the attack clip: the skin's own clip for this move and hit when it has
+## one, else the plain attack (or ultimate) clip.
+func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0) -> void:
+	if _motion != null:
+		_motion.attack()
+	if _anim != null and _skin != null and move_id != &"":
+		var own := _skin.move_clip(move_id, hit_index)
+		if own != &"" and _anim.has_animation(own):
+			_play_clip(own)
+			return
+	_play_once(&"ultimate" if ultimate else &"attack")
+
+
+func play_hit() -> void:
+	if _motion != null:
+		_motion.hit()
+	_play_once(&"hit")
+
+
+## Where shots leave from: the weapon's Muzzle, else a spot in front of the chest.
+func muzzle_position() -> Vector3:
+	if _muzzle != null and is_instance_valid(_muzzle):
+		return _muzzle.global_position
+	return to_global(_config.fallback_muzzle * scale.y)
+
+
+## The middle of the body, where hits land and shots aim.
+func chest_position() -> Vector3:
+	return global_position + Vector3.UP * _config.chest_height * scale.y
 
 
 func _build_capsule() -> void:
@@ -82,6 +241,21 @@ func place(at: Vector3, look_target: Vector3) -> void:
 	look_at(Vector3(look_target.x, at.y, look_target.z), Vector3.UP)
 
 
+## Sets the size of the whole view (back-row heroes are a little smaller).
+func set_size_factor(factor: float) -> void:
+	scale = Vector3.ONE * factor
+
+
+## Moves to a new battle position (a swap or a replacement): the new place
+## becomes home. Position and size tween together.
+func relocate(at: Vector3, factor: float, duration: float) -> Tween:
+	home_position = at
+	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(self, "position", at, duration)
+	tween.tween_property(self, "scale", Vector3.ONE * factor, duration)
+	return tween
+
+
 ## Colors the ring under the unit. Color.TRANSPARENT hides it.
 func set_ring(color: Color) -> void:
 	_ring.visible = color.a > 0
@@ -90,12 +264,12 @@ func set_ring(color: Color) -> void:
 
 ## World position where the name and HP bar are drawn.
 func status_anchor() -> Vector3:
-	return global_position + Vector3.UP * _config.status_height
+	return global_position + Vector3.UP * _config.status_height * scale.y
 
 
 ## World position where damage numbers appear.
 func number_anchor() -> Vector3:
-	return global_position + Vector3.UP * _config.number_height
+	return global_position + Vector3.UP * _config.number_height * scale.y
 
 
 func move_to(target: Vector3, duration: float) -> Tween:
@@ -107,7 +281,12 @@ func move_to(target: Vector3, duration: float) -> Tween:
 func flash() -> Tween:
 	var tween := create_tween()
 	if _material == null:
-		tween.tween_interval(_config.hit_flash_duration)
+		play_hit()
+		if _overlay != null:
+			_overlay.albedo_color = Color(_config.hit_flash_color, 0.6)  # tune-ok
+			tween.tween_property(_overlay, "albedo_color:a", 0.0, _config.hit_flash_duration)
+		else:
+			tween.tween_interval(_config.hit_flash_duration)
 		return tween
 	_material.albedo_color = _config.hit_flash_color
 	tween.tween_property(_material, "albedo_color", _base_color, _config.hit_flash_duration)
@@ -118,6 +297,22 @@ func play_defeat() -> Tween:
 	set_ring(Color.TRANSPARENT)
 	_pick_area.input_ray_pickable = false
 	var tween := create_tween().set_parallel()
+	if _motion != null:
+		_motion.defeat()
+		var style := _skin.motion_style
+		if fx != null:
+			fx.dust(global_position, style.dust_color, 14)  # tune-ok
+		tween.tween_interval(maxf(_config.defeat_duration, style.defeat_time))
+		tween.chain().tween_callback(_body.hide)
+		return tween
+	if _has_clip(&"defeat"):
+		var clip: StringName = _clips[&"defeat"]
+		_anim.play(clip)
+		_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
+		# Models play the clip instead of sinking; wait for it, then hide.
+		tween.tween_interval(maxf(_config.defeat_duration, _anim.get_animation(clip).length))
+		tween.chain().tween_callback(_body.hide)
+		return tween
 	tween.tween_property(self, "position:y", home_position.y - _config.defeat_sink_depth, _config.defeat_duration)
 	for mat in [_material, _visor_material]:
 		if mat != null:

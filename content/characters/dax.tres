@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="2"]
+[ext_resource type="Resource" path="res://content/skins/dax_default.tres" id="3"]
+[ext_resource type="Resource" path="res://content/moves/dax_basic.tres" id="m1"]
+[ext_resource type="Resource" path="res://content/moves/dax_light.tres" id="m2"]
+[ext_resource type="Resource" path="res://content/moves/dax_heavy.tres" id="m3"]
+[ext_resource type="Resource" path="res://content/moves/dax_ultimate.tres" id="m4"]
+[ext_resource type="Resource" path="res://content/moves/dax_assist.tres" id="m5"]
+
+[resource]
+script = ExtResource("1")
+id = &"dax"
+display_name = "Dax Ravel"
+description = "A crit gambler with a lucky coin. Lives and dies by crits."
+max_hp = 700
+attack = 160
+defense = 40
+speed = 110
+max_energy = 100
+crit_chance = 0.35
+crit_damage = 2.2
+basic = ExtResource("m1")
+light = ExtResource("m2")
+heavy = ExtResource("m3")
+ultimate = ExtResource("m4")
+assist = ExtResource("m5")
+default_skin = ExtResource("3")
+skins = Array[ExtResource("2")]([ExtResource("3")])

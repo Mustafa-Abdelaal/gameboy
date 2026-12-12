@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/skill_points_effect.gd" id="3"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("3")
+amount = 1
+
+[resource]
+script = ExtResource("2")
+id = &"tamsin_support"
+display_name = "Support: skill point (placeholder)"
+description = "PLACEHOLDER, not designed by the owner yet: charges 1 per Light move the squad uses; every 3 charge it gives the squad 1 skill point."
+kind = 5
+charge_source = 3
+charge_per_event = 1
+charge_needed = 3
+effects = Array[ExtResource("1")]([SubResource("eff_0")])

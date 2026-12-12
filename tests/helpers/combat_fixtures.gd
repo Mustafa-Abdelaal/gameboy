@@ -14,36 +14,44 @@ static func balance() -> BalanceConfig:
 	b.base_crit_chance = 0.0
 	b.base_crit_multiplier = 2.0
 	b.minimum_damage = 1
+	b.enemy_field_size = 5
+	b.action_queue_max = 20
 	b.energy_on_hit_taken = 10
 	return b
 
 
-static func damage_skill(id: StringName, kind: SkillData.Kind, sp: int, gain: int, cost: int,
-		rule: SkillData.TargetRule, multiplier: float) -> SkillData:
+static func damage_move(id: StringName, kind: MoveData.Kind, sp: int, gain: int, cost: int,
+		all_enemies: bool, multiplier: float, hits := 1) -> MoveData:
 	var effect := DamageEffect.new()
 	effect.multiplier = multiplier
-	return _skill(id, kind, sp, gain, cost, rule, effect)
+	effect.hits = hits
+	if all_enemies:
+		effect.target = EffectData.Target.ALL_ENEMIES
+	return _move(id, kind, sp, gain, cost, MoveData.Pick.NONE if all_enemies else MoveData.Pick.OPPONENT, [effect])
 
 
-static func heal_skill(id: StringName, kind: SkillData.Kind, sp: int, gain: int, cost: int,
-		rule: SkillData.TargetRule, scale_with: HealEffect.ScaleWith, multiplier: float) -> SkillData:
+static func heal_move(id: StringName, kind: MoveData.Kind, sp: int, gain: int, cost: int,
+		all_allies: bool, scale_with: HealEffect.ScaleWith, multiplier: float) -> MoveData:
 	var effect := HealEffect.new()
 	effect.scale_with = scale_with
 	effect.multiplier = multiplier
-	return _skill(id, kind, sp, gain, cost, rule, effect)
+	effect.timing = EffectData.Timing.ONCE
+	if all_allies:
+		effect.target = EffectData.Target.ALL_ALLIES
+	return _move(id, kind, sp, gain, cost, MoveData.Pick.NONE if all_allies else MoveData.Pick.ALLY, [effect])
 
 
-static func _skill(id: StringName, kind: SkillData.Kind, sp: int, gain: int, cost: int,
-		rule: SkillData.TargetRule, effect: EffectData) -> SkillData:
-	var s := SkillData.new()
+static func _move(id: StringName, kind: MoveData.Kind, sp: int, gain: int, cost: int,
+		pick: MoveData.Pick, effects: Array) -> MoveData:
+	var s := MoveData.new()
 	s.id = id
 	s.display_name = String(id)
 	s.kind = kind
 	s.skill_point_change = sp
 	s.energy_gain = gain
 	s.energy_cost = cost
-	s.target_rule = rule
-	s.effects = [effect] as Array[EffectData]
+	s.pick = pick
+	s.effects.assign(effects)
 	return s
 
 
@@ -65,14 +73,18 @@ static func hero(id: StringName, hp := 1000, atk := 200, def := 50, spd := 100, 
 	c.defense = def
 	c.speed = spd
 	c.max_energy = max_energy
-	c.basic = damage_skill(StringName(id + "_basic"), SkillData.Kind.BASIC, 1, 20, 0,
-			SkillData.TargetRule.SINGLE_ENEMY, 1.0)
-	c.skill = damage_skill(StringName(id + "_skill"), SkillData.Kind.SKILL, -1, 30, 0,
-			SkillData.TargetRule.ALL_ENEMIES, 1.0)
-	c.ultimate = damage_skill(StringName(id + "_ult"), SkillData.Kind.ULTIMATE, 0, 5, 100,
-			SkillData.TargetRule.ALL_ENEMIES, 2.0)
+	c.basic = damage_move(StringName(id + "_basic"), MoveData.Kind.BASIC, 1, 20, 0, false, 1.0)
+	c.light = damage_move(StringName(id + "_light"), MoveData.Kind.LIGHT, -1, 30, 0, true, 1.0)
+	c.heavy = damage_move(StringName(id + "_heavy"), MoveData.Kind.HEAVY, -1, 30, 0, false, 1.0)
+	c.ultimate = damage_move(StringName(id + "_ult"), MoveData.Kind.ULTIMATE, 0, 5, 100, true, 2.0)
 	c.default_skin = skin(StringName(id + "_skin"))
 	c.skins = [c.default_skin] as Array[SkinData]
+	return c
+
+
+## Gives a hero an assist: 0.5x single hit on one enemy, 15 energy, no skill points.
+static func with_assist(c: CharacterData) -> CharacterData:
+	c.assist = damage_move(StringName(c.id + "_assist"), MoveData.Kind.ASSIST, 0, 15, 0, false, 0.5)
 	return c
 
 
@@ -80,10 +92,10 @@ static func hero(id: StringName, hp := 1000, atk := 200, def := 50, spd := 100, 
 ## whose ultimate heals all allies for 2x the caster's attack.
 static func support(id: StringName, hp := 1000, atk := 100, def := 50, spd := 100) -> CharacterData:
 	var c := hero(id, hp, atk, def, spd)
-	c.skill = heal_skill(StringName(id + "_heal"), SkillData.Kind.SKILL, -1, 30, 0,
-			SkillData.TargetRule.SINGLE_ALLY, HealEffect.ScaleWith.TARGET_MAX_HP, 0.25)
-	c.ultimate = heal_skill(StringName(id + "_tide"), SkillData.Kind.ULTIMATE, 0, 5, 100,
-			SkillData.TargetRule.ALL_ALLIES, HealEffect.ScaleWith.CASTER_ATTACK, 2.0)
+	c.heavy = heal_move(StringName(id + "_heal"), MoveData.Kind.HEAVY, -1, 30, 0,
+			false, HealEffect.ScaleWith.TARGET_MAX_HP, 0.25)
+	c.ultimate = heal_move(StringName(id + "_tide"), MoveData.Kind.ULTIMATE, 0, 5, 100,
+			true, HealEffect.ScaleWith.CASTER_ATTACK, 2.0)
 	return c
 
 
@@ -96,21 +108,29 @@ static func enemy(id: StringName, hp := 1000, atk := 100, def := 100, spd := 90)
 	e.attack = atk
 	e.defense = def
 	e.speed = spd
-	e.skills = [damage_skill(StringName(id + "_hit"), SkillData.Kind.BASIC, 0, 0, 0,
-			SkillData.TargetRule.SINGLE_ENEMY, 1.0)] as Array[SkillData]
+	var entry := EnemyMoveEntry.new()
+	entry.move = damage_move(StringName(id + "_hit"), MoveData.Kind.BASIC, 0, 0, 0, false, 1.0)
+	entry.weight = 1.0
+	e.moves = [entry] as Array[EnemyMoveEntry]
 	e.skin = skin(StringName(id + "_skin"))
 	return e
 
 
 ## Plays one turn for whichever side is acting. The party uses a simple
-## policy: ultimate if ready, else skill if affordable, else basic, on the
+## policy: ultimate if ready, else heavy/light if affordable, else basic, on the
 ## first valid target. With nothing usable the turn is skipped.
 static func play_turn(sim: BattleSim) -> Array[BattleEvent]:
 	if not sim.is_player_turn():
 		return sim.run_enemy_turn()
 	var actor := sim.current_actor()
-	for kind in [SkillData.Kind.ULTIMATE, SkillData.Kind.SKILL, SkillData.Kind.BASIC]:
-		var s := actor.skill_of_kind(kind)
+	var ult := sim.ultimate_of(actor)
+	if ult != null and sim.queue_ultimate(actor, sim.valid_targets_for(actor, ult)[0] if ult.needs_target_choice() else null):
+		var fired := sim.resolve_all()
+		if not sim.is_over():
+			fired.append_array(play_turn(sim))
+		return fired
+	for kind in [MoveData.Kind.LIGHT, MoveData.Kind.BASIC]:
+		var s := actor.move_of_kind(kind)
 		if s != null and sim.can_use(s):
 			return sim.perform(s, sim.valid_targets(s)[0])
 	return sim.skip_turn()

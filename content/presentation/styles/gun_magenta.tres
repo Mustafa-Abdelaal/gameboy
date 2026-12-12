@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EffectStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"gun_magenta"
+kind = 0
+color = Color(1, 0.35, 0.8, 1)
+core_color = Color(1, 0.9, 1, 1)

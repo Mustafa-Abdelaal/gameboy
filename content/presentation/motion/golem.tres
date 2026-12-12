@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MotionStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/motion_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"golem"
+bob_height = 0.02
+bob_speed = 1.4
+breathe = 0.015
+windup_back = 0.25
+windup_squash = 0.1
+strike_stretch = 0.12
+strike_hop = 0.0
+recoil_distance = 0.15
+recoil_tilt_degrees = 5
+defeat = 0
+dust_color = Color(0.6, 0.6, 0.65, 0.8)

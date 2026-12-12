@@ -15,7 +15,7 @@ func _valid_set() -> Array:
 	sb.id = &"sb"
 	sb.party = [hero] as Array[CharacterData]
 	sb.encounter = enc
-	return [F.balance(), hero, foe, enc, sb, hero.basic, hero.skill, hero.ultimate, hero.default_skin]
+	return [F.balance(), hero, foe, enc, sb, hero.basic, hero.light, hero.heavy, hero.ultimate, hero.default_skin]
 
 
 func _problems_contain(resources: Array, text: String) -> void:
@@ -44,7 +44,7 @@ func test_same_id_in_different_types_is_fine() -> void:
 func test_catches_missing_skill() -> void:
 	var hero := F.hero(&"h")
 	hero.ultimate = null
-	_problems_contain([hero], "missing ultimate skill")
+	_problems_contain([hero], "missing ultimate move")
 
 
 func test_catches_skill_without_effects() -> void:
@@ -108,13 +108,13 @@ func test_catches_basic_that_spends_skill_points() -> void:
 
 func test_catches_skill_in_the_wrong_slot() -> void:
 	var hero := F.hero(&"h")
-	hero.basic.kind = SkillData.Kind.SKILL
-	_problems_contain([hero], "basic slot holds 'h_basic', whose kind is SKILL, not BASIC")
+	hero.basic.kind = MoveData.Kind.LIGHT
+	_problems_contain([hero], "basic slot holds 'h_basic', whose kind is LIGHT, not BASIC")
 	hero = F.hero(&"h")
-	hero.skill.kind = SkillData.Kind.ULTIMATE
-	_problems_contain([hero], "skill slot holds 'h_skill', whose kind is ULTIMATE, not SKILL")
+	hero.light.kind = MoveData.Kind.ULTIMATE
+	_problems_contain([hero], "light slot holds 'h_light', whose kind is ULTIMATE, not LIGHT")
 	hero = F.hero(&"h")
-	hero.ultimate.kind = SkillData.Kind.BASIC
+	hero.ultimate.kind = MoveData.Kind.BASIC
 	_problems_contain([hero], "ultimate slot holds 'h_ult', whose kind is BASIC, not ULTIMATE")
 
 

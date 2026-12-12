@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="2"]
+[ext_resource type="Resource" path="res://content/skins/tamsin_default.tres" id="3"]
+[ext_resource type="Resource" path="res://content/moves/tamsin_basic.tres" id="m1"]
+[ext_resource type="Resource" path="res://content/moves/tamsin_light.tres" id="m2"]
+[ext_resource type="Resource" path="res://content/moves/tamsin_heavy.tres" id="m3"]
+[ext_resource type="Resource" path="res://content/moves/tamsin_ultimate.tres" id="m4"]
+[ext_resource type="Resource" path="res://content/moves/tamsin_assist.tres" id="m5"]
+
+[ext_resource type="Resource" path="res://content/moves/tamsin_support.tres" id="m6"]
+
+[resource]
+script = ExtResource("1")
+id = &"tamsin"
+display_name = "Tamsin Vale"
+description = "A fast skirmisher with two short knives. Wins against crowds."
+max_hp = 800
+attack = 110
+defense = 45
+speed = 130
+max_energy = 100
+basic = ExtResource("m1")
+light = ExtResource("m2")
+heavy = ExtResource("m3")
+ultimate = ExtResource("m4")
+assist = ExtResource("m5")
+support_skill = ExtResource("m6")
+default_skin = ExtResource("3")
+skins = Array[ExtResource("2")]([ExtResource("3")])

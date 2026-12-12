@@ -1,0 +1,33 @@
+class_name RunSetup
+extends RefCounted
+## What the team select screen hands to the battle: the chosen squad (in
+## standing order) and the seed. Kept in memory only. EndlessRun uses the squad
+## when it is set, otherwise the squad in content/endless/endless.tres.
+## The last squad is also saved by team select (SaveStore).
+
+static var squad: Array[CharacterData] = []
+## The chosen back row (can be empty). Used together with `squad`.
+static var back_row: Array[CharacterData] = []
+## The chosen support zone (can be empty). Every entry needs a support skill (BattleSim.can_be_support).
+static var support: Array[CharacterData] = []
+## Negative: use the seed in content/endless/endless.tres.
+static var rng_seed := -1
+
+
+## After a content reload the heroes are new objects: look them up again by id.
+static func refresh(registry: ContentRegistry) -> void:
+	var fresh: Array[CharacterData] = []
+	for hero in squad:
+		var found := registry.character(hero.id)
+		fresh.append(found if found != null else hero)
+	squad = fresh
+	var fresh_back: Array[CharacterData] = []
+	for hero in back_row:
+		var found := registry.character(hero.id)
+		fresh_back.append(found if found != null else hero)
+	back_row = fresh_back
+	var fresh_support: Array[CharacterData] = []
+	for hero in support:
+		var found := registry.character(hero.id)
+		fresh_support.append(found if found != null else hero)
+	support = fresh_support

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="m_dark"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+metallic = 0.8
+
+[sub_resource type="StandardMaterial3D" id="m_grip"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_barrel"]
+albedo_color = Color(0.25, 0.25, 0.28, 1)
+metallic = 0.9
+
+[sub_resource type="BoxMesh" id="b_grip"]
+size = Vector3(0.05, 0.12, 0.06)
+
+[sub_resource type="BoxMesh" id="b_body"]
+size = Vector3(0.055, 0.06, 0.22)
+
+[sub_resource type="CylinderMesh" id="c_barrel"]
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.09
+
+[node name="PlaceholderPistol" type="Node3D"]
+
+[node name="Grip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.978, 0.208, 0, -0.208, 0.978, 0, -0.05, 0.02)
+mesh = SubResource("b_grip")
+surface_material_override/0 = SubResource("m_grip")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.06)
+mesh = SubResource("b_body")
+surface_material_override/0 = SubResource("m_dark")
+
+[node name="Barrel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.02, -0.215)
+mesh = SubResource("c_barrel")
+surface_material_override/0 = SubResource("m_barrel")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.27)

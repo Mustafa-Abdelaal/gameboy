@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://content/skins/bog_spitter_default.tres" id="sk"]
+[ext_resource type="Script" path="res://game/content_types/enemy_move_entry.gd" id="er"]
+[ext_resource type="Resource" path="res://content/moves/bog_spitter_spray.tres" id="mv_0"]
+
+[sub_resource type="Resource" id="row_0"]
+script = ExtResource("er")
+move = ExtResource("mv_0")
+weight = 1.0
+target_rule = 0
+
+[resource]
+script = ExtResource("1")
+id = &"bog_spitter"
+display_name = "Bog Spitter"
+max_hp = 350
+attack = 80
+defense = 20
+speed = 110
+moves = Array[ExtResource("er")]([SubResource("row_0")])
+skin = ExtResource("sk")

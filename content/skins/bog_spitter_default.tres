@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/enemies/bog_spitter.tscn" id="mdl"]
+[ext_resource type="Resource" path="res://content/presentation/styles/spit_green.tres" id="st1"]
+[ext_resource type="Resource" path="res://content/presentation/motion/toad.tres" id="mo1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bog_spitter_default"
+display_name = "Bog Spitter"
+placeholder_color = Color(0.5, 0.75, 0.2, 1)
+model_scene = ExtResource("mdl")
+model_scale = 0.85
+tint_model = false
+effect_style = ExtResource("st1")
+motion_style = ExtResource("mo1")

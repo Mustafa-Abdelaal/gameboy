@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://game/battle/battle.gd" id="1_battle"]
 
+[ext_resource type="Script" path="res://game/main/pause_menu.gd" id="2_pause"]
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
 size = Vector2(80, 80)
 
@@ -98,30 +100,27 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TopBar" type="HBoxContainer" parent="HUD/Root"]
+[node name="TurnColumn" type="VBoxContainer" parent="HUD/Root"]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 32.0
+offset_left = 24.0
 offset_top = 24.0
-offset_right = -32.0
-offset_bottom = 76.0
-grow_horizontal = 2
+offset_right = 200.0
+offset_bottom = 600.0
 mouse_filter = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 6
 
-[node name="TurnOrderTitle" type="Label" parent="HUD/Root/TopBar"]
+[node name="TurnOrderTitle" type="Label" parent="HUD/Root/TurnColumn"]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 24
 text = "Turn order"
 
-[node name="TurnStrip" type="HBoxContainer" parent="HUD/Root/TopBar"]
+[node name="TurnStrip" type="VBoxContainer" parent="HUD/Root/TurnColumn"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="BannerCenter" type="CenterContainer" parent="HUD/Root"]
 layout_mode = 1
@@ -164,7 +163,7 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -170.0
+offset_top = -240.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("Style_bottom")
@@ -172,6 +171,21 @@ theme_override_styles/panel = SubResource("Style_bottom")
 [node name="HBox" type="HBoxContainer" parent="HUD/Root/BottomPanel"]
 layout_mode = 2
 theme_override_constants/separation = 20
+
+[node name="CardsColumn" type="VBoxContainer" parent="HUD/Root/BottomPanel/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeroCards" type="HBoxContainer" parent="HUD/Root/BottomPanel/HBox/CardsColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BackCards" type="HBoxContainer" parent="HUD/Root/BottomPanel/HBox/CardsColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="Info" type="VBoxContainer" parent="HUD/Root/BottomPanel/HBox"]
 layout_mode = 2
@@ -181,59 +195,91 @@ alignment = 1
 [node name="ActorLabel" type="Label" parent="HUD/Root/BottomPanel/HBox/Info"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 text = "Turn"
+horizontal_alignment = 1
 
 [node name="SkillPointsLabel" type="Label" parent="HUD/Root/BottomPanel/HBox/Info"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.85, 1, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 64
+text = "0/0"
+horizontal_alignment = 1
+
+[node name="SkillPointsCaption" type="Label" parent="HUD/Root/BottomPanel/HBox/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Skill points"
+horizontal_alignment = 1
 
 [node name="HintLabel" type="Label" parent="HUD/Root/BottomPanel/HBox/Info"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8, 0.8, 0.85, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
 text = "Hint"
+horizontal_alignment = 1
 
-[node name="BasicButton" type="Button" parent="HUD/Root/BottomPanel/HBox"]
+[node name="ConfirmButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Info"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(290, 0)
 layout_mode = 2
 focus_mode = 0
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 18
+text = "Confirm (Enter)"
+
+[node name="Arc" type="Control" parent="HUD/Root/BottomPanel/HBox"]
+custom_minimum_size = Vector2(620, 130)
+layout_mode = 2
+
+[node name="BasicButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 20.0
+offset_right = 170.0
+offset_bottom = 130.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
 toggle_mode = true
 text = "Basic"
 
-[node name="SkillButton" type="Button" parent="HUD/Root/BottomPanel/HBox"]
+[node name="LightButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(290, 0)
-layout_mode = 2
+layout_mode = 0
+offset_left = 300.0
+offset_top = 50.0
+offset_right = 450.0
+offset_bottom = 130.0
 focus_mode = 0
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 18
 toggle_mode = true
-text = "Skill"
+text = "Light"
 
-[node name="UltimateButton" type="Button" parent="HUD/Root/BottomPanel/HBox"]
+[node name="HeavyButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(290, 0)
-layout_mode = 2
+layout_mode = 0
+offset_left = 180.0
+offset_top = 0.0
+offset_right = 330.0
+offset_bottom = 80.0
 focus_mode = 0
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 18
 toggle_mode = true
-text = "Ultimate"
+text = "Heavy"
 
-[node name="ConfirmButton" type="Button" parent="HUD/Root/BottomPanel/HBox"]
+[node name="SwapButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
+layout_mode = 0
+offset_left = 460.0
+offset_top = 70.0
+offset_right = 610.0
+offset_bottom = 130.0
 focus_mode = 0
-theme_override_font_sizes/font_size = 24
-text = "Confirm
-(Enter)"
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+text = "Swap"
 
 [node name="EndScreen" type="Control" parent="HUD/Root"]
 unique_name_in_owner = true
@@ -280,16 +326,205 @@ theme_override_font_sizes/font_size = 80
 text = "Victory"
 horizontal_alignment = 1
 
+[node name="StatsLabel" type="Label" parent="HUD/Root/EndScreen/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
 [node name="RestartButton" type="Button" parent="HUD/Root/EndScreen/Center/Panel/VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Restart"
+text = "Play again"
+
+[node name="ChangeSquadButton" type="Button" parent="HUD/Root/EndScreen/Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Change squad"
 
 [node name="MenuButton" type="Button" parent="HUD/Root/EndScreen/Center/Panel/VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Main Menu"
+text = "Main menu"
+
+[node name="WaveLabel" type="Label" parent="HUD/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_top = 24.0
+offset_right = -16.0
+offset_bottom = 98.0
+grow_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 2
+
+[node name="SupportColumn" type="VBoxContainer" parent="HUD/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -240.0
+offset_top = 190.0
+offset_right = -16.0
+offset_bottom = 600.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="SupportBuffLabel" type="Label" parent="HUD/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -276.0
+offset_right = 900.0
+offset_bottom = -244.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.75, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+
+[node name="RewardScreen" type="Control" parent="HUD/Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="HUD/Root/RewardScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="HUD/Root/RewardScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Root/RewardScreen/Center"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="RewardTitle" type="Label" parent="HUD/Root/RewardScreen/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Wave cleared: pick a reward"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="HUD/Root/RewardScreen/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="PauseMenu" type="Control" parent="HUD/Root"]
+unique_name_in_owner = true
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_pause")
+
+[node name="Dim" type="ColorRect" parent="HUD/Root/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Center" type="CenterContainer" parent="HUD/Root/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/Root/PauseMenu/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_end")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Root/PauseMenu/Center/Panel"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="HUD/Root/PauseMenu/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="HUD/Root/PauseMenu/Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Resume"
+
+[node name="PauseOptionsButton" type="Button" parent="HUD/Root/PauseMenu/Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Options"
+
+[node name="GiveUpButton" type="Button" parent="HUD/Root/PauseMenu/Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Give up"
+
+[node name="MoveTotalLabel" type="Label" parent="HUD/Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_top = 104.0
+offset_right = -16.0
+offset_bottom = 170.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 44
+text = "0"
+horizontal_alignment = 2

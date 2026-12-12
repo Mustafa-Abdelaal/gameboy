@@ -1,20 +1,23 @@
 [gd_resource type="Resource" script_class="BattlePresentationConfig" format=3]
 
 [ext_resource type="Script" path="res://game/content_types/battle_presentation_config.gd" id="1_bpres"]
+[ext_resource type="Resource" path="res://content/presentation/styles/gun_amber.tres" id="sty_h"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_stone.tres" id="sty_e"]
 
 [resource]
 script = ExtResource("1_bpres")
 id = &"battle"
-party_center = Vector3(-3.4, 0, 0.6)
-enemy_center = Vector3(3.4, 0, 0.6)
-party_slot_spacing = Vector3(-0.7, 0, 2.4)
-enemy_slot_spacing = Vector3(0.7, 0, 2.4)
-camera_position = Vector3(0, 3.6, 8.6)
+party_center = Vector3(-2.8, 0, -0.3)
+enemy_center = Vector3(3.4, 0, -0.3)
+party_slot_spacing = Vector3(-0.7, 0, 2.0)
+enemy_slot_spacing = Vector3(1.0, 0, 2.6)
+camera_position = Vector3(0, 4.6, 11.5)
 camera_look_at = Vector3(0, 0.9, 0.2)
 camera_fov = 45.0
 capsule_height = 1.8
 capsule_radius = 0.4
 status_height = 2.3
+party_tag_stagger = 28.0
 number_height = 1.6
 visor_height_share = 0.78
 visor_size_shares = Vector3(1.2, 0.6, 0.6)
@@ -35,6 +38,7 @@ number_font_size = 44
 crit_font_size = 68
 number_outline_size = 10
 turn_preview_count = 8
+move_total_hold = 1.5
 visor_color = Color(0, 0, 0, 1)
 missing_skin_color = Color(1, 1, 1, 1)
 turn_strip_fallback_color = Color(0.4117647, 0.4117647, 0.4117647, 1)
@@ -46,6 +50,7 @@ hit_flash_color = Color(1, 1, 1, 1)
 party_hp_color = Color(0.35, 0.8, 0.45, 1)
 enemy_hp_color = Color(0.9, 0.3, 0.3, 1)
 energy_color = Color(0.35, 0.65, 1, 1)
+ult_ready_color = Color(1, 0.8, 0.2, 1)
 turn_strip_darken = 0.45
 bar_background_color = Color(0.08, 0.08, 0.1, 0.85)
 actor_ring_color = Color(1, 0.85, 0.2, 1)
@@ -53,3 +58,41 @@ target_ring_color = Color(0.9, 0.35, 0.35, 1)
 selected_ring_color = Color(1, 1, 1, 1)
 victory_color = Color(1, 0.85, 0.3, 1)
 defeat_color = Color(0.85, 0.3, 0.3, 1)
+model_scale = 1.0
+model_yaw_degrees = 180.0
+anim_idle = &"Idle"
+anim_attack = &"Sword_Attack"
+anim_hit = &"Hit_Chest"
+anim_defeat = &"Death01"
+anim_blend = 0.1
+model_tint_strength = 0.6
+back_row_offset = Vector3(-3.0, 0, -1.0)
+back_row_scale = 0.85
+swap_duration = 0.4
+back_card_size = Vector2(170, 64)
+back_card_font_size = 16
+back_card_bar_height = 8.0
+support_card_size = Vector2(210, 96)
+support_card_font_size = 20
+support_charge_color = Color(0.95, 0.75, 0.25, 1)
+support_flash_time = 0.5
+assist_turn_delay = 0.3
+chip_font_size = 16
+chip_font_size_small = 13
+chip_spacing = 3
+chip_row_height = 22.0
+status_pop_font_size = 26
+dot_font_size = 26
+status_good_color = Color(0.15, 0.55, 0.25, 0.95)
+status_bad_color = Color(0.7, 0.15, 0.15, 0.95)
+status_text_color = Color(1, 1, 1, 1)
+dot_color = Color(0.75, 0.35, 0.95, 1)
+shield_number_color = Color(0.5, 0.8, 1, 1)
+status_good_pop_color = Color(0.55, 1, 0.6, 1)
+status_bad_pop_color = Color(1, 0.5, 0.5, 1)
+default_hero_style = ExtResource("sty_h")
+default_enemy_style = ExtResource("sty_e")
+fallback_muzzle = Vector3(0.25, 1.25, -0.5)
+chest_height = 1.1
+hitstop_time_scale = 0.02
+shot_windup = 0.12
