@@ -32,6 +32,9 @@ extends Resource
 @export_group("Looks")
 @export var default_skin: SkinData
 @export var skins: Array[SkinData] = []
+## Optional small square portrait for cards and menus (made by tools/make_icons.sh).
+## Empty = a coloured square with the first letter (see CharacterIcon).
+@export var icon: Texture2D
 
 
 ## True when this character may be placed in the support zone (it has a support skill).

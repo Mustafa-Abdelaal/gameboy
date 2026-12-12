@@ -13,7 +13,7 @@ func before_test() -> void:
 
 
 func _run(difficulty := &"short", seed_value := 7, bonus: MetaBonus = null) -> RunState:
-	return RunState.new(config, registry.balance(), config.roster.duplicate(), registry.upgrades(), difficulty, seed_value, bonus)
+	return RunState.new(config, registry.balance(), [], [], difficulty, seed_value, bonus)
 
 
 ## Plays the open fight node to a forced outcome.
@@ -43,30 +43,15 @@ func test_start_gold_and_squad_size() -> void:
 	var run := _run()
 	assert_int(run.gold).is_equal(config.gold_start)
 	assert_int(run.owned.size()).is_equal(config.starting_squad_size)
-
-
-func test_buying_a_duplicate_raises_star_and_costs_gold() -> void:
-	var run := _run()
-	run.gold = config.character_price * 3
-	var item := ShopItem.new()
-	item.kind = ShopItem.Kind.CHARACTER
-	item.character = run.owned[0].data
-	item.price = config.character_price
-	assert_bool(run.buy(item)).is_true()
-	assert_int(run.owned[0].star).is_equal(2)
-	assert_int(run.gold).is_equal(config.character_price * 2)
-	assert_bool(run.buy(item)).is_false()  # already sold
+	assert_int(run.team.board.heroes().size()).is_equal(config.starting_squad_size)  # on the board, not the bench
 
 
 func test_cannot_buy_without_gold() -> void:
 	var run := _run()
 	run.gold = 0
-	var item := ShopItem.new()
-	item.kind = ShopItem.Kind.CHARACTER
-	item.character = run.owned[0].data
-	item.price = config.character_price
-	assert_bool(run.buy(item)).is_false()
-	assert_int(run.owned[0].star).is_equal(1)
+	var slot := run.shop_offers().find_custom(func(o: CharacterData) -> bool: return o != null)
+	assert_bool(run.buy_offer(slot)).is_false()
+	assert_int(run.team.bench.heroes().size()).is_equal(0)
 
 
 func test_defeat_ends_the_run_without_gold() -> void:
@@ -99,7 +84,7 @@ func test_beating_the_boss_wins_the_run() -> void:
 		if run.current().is_fight():
 			_fight(run, BattleSim.Outcome.VICTORY)
 		else:
-			run.finish_node()
+			run.open_reward()
 	assert_bool(run.won).is_true()
 	assert_bool(run.over).is_false()
 	assert_int(run.current().kind).is_equal(RunNode.Kind.BOSS)
@@ -108,14 +93,24 @@ func test_beating_the_boss_wins_the_run() -> void:
 func test_run_save_round_trip() -> void:
 	var a := _run(&"normal", 11)
 	a.gold = 1000
+	a.buy_offer(0)
 	a.choose_node(a.available_nodes()[0].id)
 	if a.current().is_fight():
 		_fight(a, BattleSim.Outcome.VICTORY)
 	else:
-		a.finish_node()
+		a.open_reward()
 	var b := RunState.from_dict(JSON.parse_string(JSON.stringify(a.to_dict())), registry)
 	assert_object(b).is_not_null()
 	assert_int(b.gold).is_equal(a.gold)
 	assert_int(b.nodes_cleared).is_equal(a.nodes_cleared)
 	var ids := func(r: RunState) -> Array: return r.available_nodes().map(func(n: RunNode) -> int: return n.id)
 	assert_array(ids.call(b)).is_equal(ids.call(a))
+	assert_array(b.shop.to_array()).is_equal(a.shop.to_array())
+	assert_dict(b.pool.to_dict()).is_equal(a.pool.to_dict())
+	assert_int(b.owned.size()).is_equal(a.owned.size())
+
+
+func test_an_old_save_format_is_discarded() -> void:
+	var data := _run().to_dict()
+	data["version"] = 1
+	assert_object(RunState.from_dict(data, registry)).is_null()

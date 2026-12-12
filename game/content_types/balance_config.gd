@@ -52,3 +52,12 @@ extends Resource
 @export var follow_up_turns_per_break: int = 0
 ## Most follow-up turns in a row (a follow-up that breaks again only chains while below this).
 @export var follow_up_chain_limit: int = 0
+
+@export_group("Shield layers")
+## An enemy with shield layers (EnemyData.shield_layers) loses one layer per hit it takes.
+## While it has layers, every hit is multiplied by this (1.0 = no reduction).
+@export var layer_damage_multiplier: float = 1.0
+## When the last layer goes the enemy is broken: it loses its turns and takes this
+## multiplier on every hit for `break_turns` of its own turns. Then its layers refill.
+@export var break_damage_multiplier: float = 1.0
+@export var break_turns: int = 1

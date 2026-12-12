@@ -18,6 +18,7 @@ const DEFAULT_BALANCE_ID := &"balance"
 const DEFAULT_SANDBOX_ID := &"sandbox"
 const DEFAULT_ENDLESS_ID := &"endless"
 const DEFAULT_PRESENTATION_ID := &"battle"
+const DEFAULT_HUB_PRESENTATION_ID := &"hub"
 
 var root: String
 ## Paths that failed to load during the last load_all().
@@ -146,6 +147,10 @@ func upgrades() -> Array[SquadUpgradeData]:
 
 func presentation(id: StringName = DEFAULT_PRESENTATION_ID) -> BattlePresentationConfig:
 	return find(&"BattlePresentationConfig", id) as BattlePresentationConfig
+
+
+func hub_presentation(id: StringName = DEFAULT_HUB_PRESENTATION_ID) -> HubPresentationConfig:
+	return find(&"HubPresentationConfig", id) as HubPresentationConfig
 
 
 ## The class_name of the resource's script, or the built-in class name.

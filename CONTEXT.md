@@ -89,7 +89,9 @@ The damage number shown on screen for one hit, after defense, shields, damage re
 A number an enemy subtracts from every hit it takes, after percentage defense. Many small hits pay it many times, a few big hits pay it few times, so it favors heavy attacks.
 
 **Status**:
-A timed effect on one character in a battle. A good one is a buff, a bad one a debuff. It lasts a number of the affected character's own turns, can stack up to a limit, and is removed when the character is defeated or the wave ends. The first statuses are attack and defense up or down, damage over time, shield and taunt. A hit that deals 0 damage applies no status.
+A timed effect on one character in a battle. A good one is a buff, a bad one a debuff. It lasts a number of the affected character's own turns, can stack up to a limit, and is removed when the character is defeated or the wave ends. The statuses are attack, defense and speed up or down, damage over time, heal over time, shield, taunt and stun. A **cleanse** is not a status but an effect that removes bad statuses. A **stun** makes the holder lose its turns. A hit that deals 0 damage applies no status.
+
+**Shield layers**: some enemies carry a number of layers; every hit removes one. When the last goes the enemy is **broken**: it loses its next turn and takes extra damage, then the layers refill. (Different from the boss's telegraph break.)
 _Avoid_: effect (an effect is one part of a move, see ADR 0002), aura
 
 **Shield**:

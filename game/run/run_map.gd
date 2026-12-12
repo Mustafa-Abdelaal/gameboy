@@ -11,7 +11,7 @@ extends RefCounted
 ##
 ## Shape (placeholder design, tune in content/run/run.tres): layers of layer_min..layer_max
 ## nodes, every node links to 1-2 nodes of the next layer, the last layer is one boss node,
-## a shop is forced in every shop_every_layers-th layer, layer 1 only has fights.
+## a reward node is forced in every reward_every_layers-th layer, layer 1 only has fights.
 
 var nodes: Array[RunNode] = []
 var layers: Array = []
@@ -64,15 +64,15 @@ func is_reachable_all() -> bool:
 func _add_layer(config: RunConfig, size: int, rng: RandomNumberGenerator) -> void:
 	var layer_index := layers.size()
 	var ids: Array[int] = []
-	var shop_slot := -1
-	if (layer_index + 1) % config.shop_every_layers == 0:
-		shop_slot = rng.randi_range(0, size - 1)
+	var reward_slot := -1
+	if (layer_index + 1) % config.reward_every_layers == 0:
+		reward_slot = rng.randi_range(0, size - 1)
 	for i in size:
 		var n := RunNode.new()
 		n.id = nodes.size()
 		n.layer = layer_index
-		if i == shop_slot:
-			n.kind = RunNode.Kind.SHOP
+		if i == reward_slot:
+			n.kind = RunNode.Kind.REWARD
 		else:
 			n.kind = _random_kind(config, rng, layer_index == 0)
 		nodes.append(n)
@@ -90,10 +90,9 @@ func _add_boss() -> void:
 
 
 static func _random_kind(config: RunConfig, rng: RandomNumberGenerator, fights_only: bool) -> RunNode.Kind:
-	var weights := [config.weight_easy, config.weight_hard, config.weight_shop, config.weight_rest]
+	var weights := [config.weight_easy, config.weight_hard, config.weight_reward]
 	if fights_only:
-		weights[RunNode.Kind.SHOP] = 0.0
-		weights[RunNode.Kind.REST] = 0.0
+		weights[RunNode.Kind.REWARD] = 0.0
 	var total := 0.0
 	for w in weights:
 		total += w

@@ -2,7 +2,7 @@ class_name RunNode
 extends RefCounted
 ## One node on the run map. Plain data, made by RunMap.
 
-enum Kind { EASY_FIGHT, HARD_FIGHT, SHOP, REST, BOSS }
+enum Kind { EASY_FIGHT, HARD_FIGHT, REWARD, BOSS }
 
 var id: int
 ## 0 for the first layer a player picks from.
@@ -18,4 +18,4 @@ func is_fight() -> bool:
 
 ## Short text for a map button, e.g. "Easy fight".
 func kind_label() -> String:
-	return ["Easy fight", "Hard fight", "Shop", "Rest", "Boss"][kind]
+	return ["Easy fight", "Hard fight", "Reward", "Boss"][kind]

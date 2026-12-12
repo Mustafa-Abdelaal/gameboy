@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless balance simulator: plays many full battles with BattleSim only (no scenes) and a
 ## bot. --bot=smart (default): ultimates when ready, strongest affordable attack (basic attack when
 ## skill points are low), kills the weakest killable enemy else the most dangerous, heals low allies,
-## sensible shop and rest choices. --bot=simple: first usable action on the first valid target.
+## a simple hub (buys the cheapest offers, always merges, arranges the board by strength). --bot=simple: first usable action on the first valid target.
 ## Run: tools/balance_sim.sh --mode=endless --runs=20 --seed=1 [--max-waves=30]
 ##      tools/balance_sim.sh --mode=run --runs=20 --seed=1 --difficulty=short|normal|long
 ## Not part of tools/verify.sh. Tunables come from content/ or from these arguments.
@@ -15,6 +15,8 @@ var _balance: BalanceConfig
 var _buff_wait := {}  # hero Combatant -> own turns left before it may buff again
 const HEAL_BELOW := 0.5  # bot logic: heal an ally under this HP share
 const BUFF_COOLDOWN := 3  # bot logic: own turns between support/buff casts
+const HUB_ROUNDS := 4  # bot logic: shop visits (buy, refresh) per hub stop
+const REFRESH_RESERVE := 2  # bot logic: gold kept back after a refresh
 const SP_LOW := 1  # bot logic: at or under this many skill points, prefer a point-gaining move
 
 
@@ -183,9 +185,10 @@ func _pick_target(sim: BattleSim, actor: Combatant, m: MoveData) -> Combatant:
 
 func _squad_share(run: RunState) -> float:
 	var total := 0.0
-	for h in run.owned:
+	var heroes := run.team.board.heroes()
+	for h in heroes:
 		total += h.hp_share
-	return total / maxi(run.owned.size(), 1)
+	return total / maxi(heroes.size(), 1)
 
 
 func _smart_node(run: RunState, avail: Array[RunNode]) -> RunNode:
@@ -195,10 +198,8 @@ func _smart_node(run: RunState, avail: Array[RunNode]) -> RunNode:
 	for n in avail:
 		var score := 0.0
 		match n.kind:
-			RunNode.Kind.REST:
-				score = 5.0 if share < 0.8 or not run.config.restore_hp_after_fight else 1.0
-			RunNode.Kind.SHOP:
-				score = 4.0 if run.gold >= run.config.heal_price or run.gold >= run.config.character_price else 0.5
+			RunNode.Kind.REWARD:
+				score = 4.0
 			RunNode.Kind.EASY_FIGHT:
 				score = 3.0
 			RunNode.Kind.HARD_FIGHT:
@@ -211,43 +212,69 @@ func _smart_node(run: RunState, avail: Array[RunNode]) -> RunNode:
 	return best
 
 
-func _smart_shop(run: RunState) -> int:
+## Bot hub visit: buy the cheapest offers it can afford (copies it already owns first on a tie),
+## refresh while it has gold to spare, then arrange the board. Merging is automatic. Returns gold spent.
+func _hub(run: RunState) -> int:
 	var spent := 0
-	var bought := true
-	while bought:
-		bought = false
-		var pick: ShopItem = null
-		var pick_score := 0.0
-		for item in run.shop_stock():
-			if item.sold or not run.can_afford(item.price):
-				continue
-			var score := 0.0
-			if item.kind == ShopItem.Kind.CHARACTER:
-				var have := run.owns(item.character)
-				if have == null:
-					score = 3.0
-				elif have.star < run.config.max_star:
-					score = 2.0
-			elif _squad_share(run) < 0.7 and not run.config.restore_hp_after_fight:
-				score = 2.5
-			if score > pick_score:
-				pick_score = score
-				pick = item
-		if pick != null:
-			var price := pick.price
-			if run.buy(pick):
-				spent += price
-				bought = true
+	for round_index in HUB_ROUNDS:
+		var bought := true
+		while bought:
+			bought = false
+			var pick := -1
+			var pick_key := 999999.0
+			for slot in run.shop_offers().size():
+				if not run.can_buy_offer(slot):
+					continue
+				var owned_bonus := 0.0 if run.team.count_of(run.shop_offers()[slot].id, 1) > 0 else 0.5
+				var key := run.offer_price(slot) + owned_bonus
+				if key < pick_key:
+					pick_key = key
+					pick = slot
+			if pick >= 0:
+				var price := run.offer_price(pick)
+				if run.buy_offer(pick):
+					spent += price
+					bought = true
+		if run.gold > run.config.refresh_cost + REFRESH_RESERVE and not run.team.bench.is_full():
+			run.refresh_shop()
+			spent += run.config.refresh_cost
+		else:
+			break
+	_arrange(run)
 	return spent
 
 
-func _smart_rest(run: RunState) -> bool:
-	var cards := run.rest_cards()
-	var heal := _squad_share(run) < 0.6 and not run.config.restore_hp_after_fight
-	if heal or cards.size() < 2:
-		run.apply_rest_card(cards[0])
-		return true
-	run.apply_rest_card(cards[1])
+func _power(run: RunState, hero: OwnedHero) -> float:
+	var row := run.config.row_for(hero.data.id)
+	return float(row.max_hp) * row.attack * run.rank_stat_factor(hero.rank) * run.rank_stat_factor(hero.rank)
+
+
+## Strongest heroes in front, the best assist heroes behind, the best support-skill hero in support.
+func _arrange(run: RunState) -> void:
+	var board := run.team.board
+	var heroes := run.team.all_heroes()
+	heroes.sort_custom(func(a: OwnedHero, b: OwnedHero) -> bool: return _power(run, a) > _power(run, b))
+	for i in board.slots.size():
+		board.slots[i] = null
+	for i in run.team.bench.slots.size():
+		run.team.bench.slots[i] = null
+	for zone in [Board.Zone.FRONT, Board.Zone.SUPPORT, Board.Zone.BACK]:
+		for i in board.slots.size():
+			if board.zone_of(i) != zone or board.slots[i] != null:
+				continue
+			for h in heroes:
+				if board.can_place(h.data, i):
+					board.slots[i] = h
+					heroes.erase(h)
+					break
+	for h in heroes:
+		run.team.add_to_bench(h)
+
+
+func _has_kiana(run: RunState) -> bool:
+	for h in run.team.board.heroes():
+		if h.data.id == &"kiana":
+			return true
 	return false
 
 
@@ -287,45 +314,32 @@ func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty
 	var turns: Array[int] = []
 	var nodes: Array[int] = []
 	var fights := {}  # kind label -> {n, won, lost_share (sum of party HP share lost)}
-	var shops := 0
+	var hub_visits := 0
 	var gold_spent := 0
-	var rests := 0
-	var rest_heals := 0
+	var rewards := 0
 	var bosses_killed := 0
 	var boss_reached := 0
+	var kiana_runs := 0
+	var kiana_wins := 0
 	for r in runs:
 		_turns = 0
-		var run := RunState.new(config, registry.balance(), config.roster, registry.upgrades(), difficulty, seed_value + r)
+		var run := RunState.new(config, registry.balance(), [], [], difficulty, seed_value + r)
+		var kiana := false
 		while not run.is_finished():
 			var avail := run.available_nodes()
 			if avail.is_empty():
 				break
+			if _smart:
+				hub_visits += 1
+				gold_spent += _hub(run)
+			kiana = kiana or _has_kiana(run)
 			var pick: RunNode = _smart_node(run, avail) if _smart else avail[0]
 			run.choose_node(pick.id)
 			var node := run.current()
 			match node.kind:
-				RunNode.Kind.SHOP:
-					shops += 1
-					if _smart:
-						gold_spent += _smart_shop(run)
-					else:
-						var bought := true
-						while bought:
-							bought = false
-							for item in run.shop_stock():
-								if run.buy(item):
-									gold_spent += item.price
-									bought = true
-									break
-					run.finish_node()
-				RunNode.Kind.REST:
-					rests += 1
-					if _smart:
-						if _smart_rest(run):
-							rest_heals += 1
-					else:
-						run.apply_rest_card(run.rest_cards()[0])
-						rest_heals += 1
+				RunNode.Kind.REWARD:
+					rewards += 1
+					run.open_reward()
 				_:
 					var sim := run.start_battle()
 					var hp_before := _party_hp(sim)
@@ -343,8 +357,12 @@ func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty
 						boss_reached += 1
 						if won_fight:
 							bosses_killed += 1
+		if kiana:
+			kiana_runs += 1
 		if run.won:
 			wins += 1
+			if kiana:
+				kiana_wins += 1
 		else:
 			var node := run.current()
 			var key := "layer %d, %s" % [node.layer + 1, node.kind_label()]
@@ -361,8 +379,9 @@ func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty
 		if fights.has(label):
 			var f: Dictionary = fights[label]
 			print("    %-11s fights=%3d  win %3.0f%%  HP lost %3.0f%%" % [label, f["n"], 100.0 * f["won"] / f["n"], 100.0 * f["lost"] / f["n"]])
-	print("    Shop        visits=%3d  average gold spent %.1f" % [shops, float(gold_spent) / maxi(shops, 1)])
-	print("    Rest        visits=%3d  took the heal %d times, an upgrade %d times" % [rests, rest_heals, rests - rest_heals])
+	print("    Hub stops   visits=%3d  average gold spent %.1f" % [hub_visits, float(gold_spent) / maxi(hub_visits, 1)])
+	print("    Reward      visits=%3d" % rewards)
+	print("  runs with Kiana on the board at some point: %d, of those won: %d (%.0f%%); without Kiana: %d runs, %d won" % [kiana_runs, kiana_wins, 100.0 * kiana_wins / maxi(kiana_runs, 1), runs - kiana_runs, wins - kiana_wins])
 	if not deaths.is_empty():
 		print("  lost runs died on:")
 		var keys := deaths.keys()

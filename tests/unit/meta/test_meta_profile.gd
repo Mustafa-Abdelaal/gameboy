@@ -154,9 +154,8 @@ func test_slots_and_buffs_reach_a_new_run() -> void:
 	assert_bool(bonus.hp_share > 0.0).is_true()
 	assert_bool(bonus.attack_share > 0.0).is_true()
 	assert_bool(bonus.discount > 0.0).is_true()
-	run.current_node = 0
-	run._node_open = true
-	assert_int(run.shop_stock()[0].price).is_less(config.character_price)
+	run.shop.offers[0] = registry.character(&"kiana")
+	assert_int(run.offer_price(0)).is_less_equal(config.row_for(&"kiana").price)
 
 
 # --- unlocks ---

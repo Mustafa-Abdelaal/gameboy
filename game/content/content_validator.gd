@@ -55,6 +55,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_upgrade(res, problems)
 		elif res is BattlePresentationConfig:
 			_check_presentation(res, problems)
+		elif res is HubPresentationConfig:
+			_check_hub_presentation(res, problems)
 		elif res is AudioMap:
 			_check_audio(res, problems)
 		elif res is VfxConfig:
@@ -81,26 +83,29 @@ static func _check_run(c: RunConfig, problems: PackedStringArray) -> void:
 			problems.append("%s: difficulty %s unlocks after an unknown difficulty or itself" % [label, d.id])
 	if c.layer_min < 1 or c.layer_max < c.layer_min:
 		problems.append("%s: layer sizes need 1 <= layer_min <= layer_max" % label)
-	if c.weight_easy < 0.0 or c.weight_hard < 0.0 or c.weight_shop < 0.0 or c.weight_rest < 0.0:
+	if c.weight_easy < 0.0 or c.weight_hard < 0.0 or c.weight_reward < 0.0:
 		problems.append("%s: node weights must not be negative" % label)
-	if c.weight_easy + c.weight_hard + c.weight_shop + c.weight_rest <= 0.0:
+	if c.weight_easy + c.weight_hard + c.weight_reward <= 0.0:
 		problems.append("%s: node weights add up to 0" % label)
-	if c.shop_every_layers < 1:
-		problems.append("%s: shop_every_layers must be at least 1" % label)
-	if c.starting_squad_size < 1 or c.front_size < 1 or c.back_size < 0:
-		problems.append("%s: squad sizes are wrong" % label)
-	if c.max_star < 1 or c.stat_bonus_per_star < 0.0:
-		problems.append("%s: max_star must be at least 1 and the star bonus not negative" % label)
-	if c.shop_character_slots < 1 or c.character_price < 1 or c.heal_price < 1:
-		problems.append("%s: shop slots and prices must be at least 1" % label)
-	if c.rest_cards < 1:
-		problems.append("%s: rest_cards must be at least 1" % label)
+	if c.reward_every_layers < 1:
+		problems.append("%s: reward_every_layers must be at least 1" % label)
+	if c.starting_squad_size < 1 or c.front_size < 1 or c.back_size < 0 or c.support_size < 0 or c.bench_size < 1:
+		problems.append("%s: squad, board and bench sizes are wrong" % label)
+	if c.max_rank < 1 or c.merge_copies < 2 or c.stat_bonus_per_rank < 0.0:
+		problems.append("%s: max_rank must be at least 1, merge_copies at least 2 and the rank bonus not negative" % label)
+	if c.pool_copies < 1 or c.shop_size < 1 or c.refresh_cost < 0:
+		problems.append("%s: pool_copies and shop_size must be at least 1 and refresh_cost not negative" % label)
+	if c.weight_rarity_1 < 0.0 or c.weight_rarity_3 < 0.0 or c.rarity_3_boost < 0.0 or c.rarity_3_boost_cap < 0.0 or c.weight_rarity_1 + c.weight_rarity_3 <= 0.0:
+		problems.append("%s: rarity weights must not be negative and must not both be 0" % label)
+	if c.reward_gold < 0 or c.reward_item_shop_chance < 0.0 or c.reward_item_shop_chance > 1.0:
+		problems.append("%s: reward gold must not be negative and the item shop chance must be 0 to 1" % label)
+	_check_run_characters(c, label, problems)
 	if c.easy_enemies < 1 or c.hard_enemies < 1 or c.enemy_step_layers < 1 or c.enemy_cap < 1:
 		problems.append("%s: enemy counts and step must be at least 1" % label)
 	if c.hp_growth < 1.0 or c.attack_growth < 1.0:
 		problems.append("%s: growth must be 1 or more" % label)
-	if c.boss == null:
-		problems.append("%s: boss is empty" % label)
+	if c.bosses.is_empty() or c.bosses.has(null):
+		problems.append("%s: bosses needs at least one boss and no empty entry" % label)
 	if c.pool.is_empty():
 		problems.append("%s: enemy pool is empty" % label)
 	var layer_one := false
@@ -111,6 +116,34 @@ static func _check_run(c: RunConfig, problems: PackedStringArray) -> void:
 			layer_one = true
 	if not layer_one:
 		problems.append("%s: no enemy in the pool is allowed in layer 1" % label)
+
+
+## Every character of content/characters/ needs exactly one run row with rarity 1 or 3, a price above 0
+## and positive run stats.
+static func _check_run_characters(c: RunConfig, label: String, problems: PackedStringArray) -> void:
+	var seen := {}
+	for row in c.characters:
+		if row == null or row.character == null:
+			problems.append("%s: a character row has no character" % label)
+			continue
+		var id := str(row.character.id)
+		if seen.has(id):
+			problems.append("%s: character %s has two run rows" % [label, id])
+		seen[id] = true
+		if row.rarity != 1 and row.rarity != 3:  # tune-ok: the two allowed rarity tiers
+			problems.append("%s: %s rarity must be 1 or 3" % [label, id])
+		if row.price < 1:
+			problems.append("%s: %s price must be above 0" % [label, id])
+		if row.max_hp < 1 or row.attack < 1 or row.defense < 0 or row.speed < 1 or row.max_energy < 1:
+			problems.append("%s: %s run stats must be positive" % [label, id])
+	for c_data in c.roster:
+		if c_data != null and not seen.has(str(c_data.id)):
+			problems.append("%s: roster character %s has no run row" % [label, c_data.id])
+	var dir := DirAccess.open("res://content/characters")
+	if dir != null:
+		for f in dir.get_files():
+			if f.ends_with(".tres") and not seen.has(f.get_basename()):
+				problems.append("%s: content/characters/%s has no run row" % [label, f])
 
 
 static func _check_meta(c: MetaConfig, problems: PackedStringArray) -> void:
@@ -284,12 +317,14 @@ static func _check_move(s: MoveData, problems: PackedStringArray, checked: Dicti
 
 ## Guidelines and unrunnable setups for a status effect used in a move (ticket 11).
 static func _check_status_in_move(s: MoveData, effect: EffectData, problems: PackedStringArray) -> void:
+	if effect is CleanseEffect and effect.timing == EffectData.Timing.PER_HIT:
+		warnings.append("%s: a cleanse should fire once per move, not per hit (guideline)" % _label(s))
 	var status := effect as StatusEffect
 	if status == null:
 		return
 	var per_hit := status.timing == EffectData.Timing.PER_HIT
-	if per_hit and (status is ShieldEffect or status is TauntEffect):
-		warnings.append("%s: shield and taunt should fire once per move, not per hit (guideline)" % _label(s))
+	if per_hit and (status is ShieldEffect or status is TauntEffect or status is StunEffect):
+		warnings.append("%s: shield, taunt and stun should fire once per move, not per hit (guideline)" % _label(s))
 	if per_hit and s.hit_count() <= 0:
 		problems.append("%s: a per-hit status needs a damage effect with hits in the same move" % _label(s))
 	if per_hit and status.needs_damage:
@@ -361,6 +396,8 @@ static func _check_character(c: CharacterData, problems: PackedStringArray, chec
 		problems.append("%s: crit_chance must be at most 1" % _label(c))
 	if c.crit_damage >= 0 and c.crit_damage < 1:
 		problems.append("%s: crit_damage must be at least 1 (or negative to use the global one)" % _label(c))
+	if c.icon != null and (c.icon.resource_path.is_empty() or c.icon.get_width() != c.icon.get_height()):
+		problems.append("%s: icon must be a saved square picture (e.g. assets/icons/%s.png)" % [_label(c), c.id])
 	if c.default_skin == null:
 		problems.append("%s: default_skin is empty" % _label(c))
 	elif not c.skins.has(c.default_skin):
@@ -448,6 +485,8 @@ static func _check_enemy(e: EnemyData, problems: PackedStringArray, checked: Dic
 	_check_stats(e, problems)
 	if e.flat_damage_cut < 0:
 		problems.append("%s: flat_damage_cut must not be negative" % _label(e))
+	if e.shield_layers < 0:
+		problems.append("%s: shield_layers must not be negative" % _label(e))
 	if e.moves.is_empty():
 		problems.append("%s: has no moves" % _label(e))
 	for entry in e.moves:
@@ -549,10 +588,38 @@ static func _check_balance(b: BalanceConfig, problems: PackedStringArray) -> voi
 		problems.append("%s: assist_turn_delay_multiplier must be above 0" % _label(b))
 	if b.follow_up_turns_per_break < 0 or b.follow_up_chain_limit < 0:
 		problems.append("%s: follow_up_turns_per_break and follow_up_chain_limit must not be negative" % _label(b))
+	if b.layer_damage_multiplier <= 0 or b.break_damage_multiplier <= 0 or b.break_turns < 1:
+		problems.append("%s: layer_damage_multiplier and break_damage_multiplier must be above 0, break_turns at least 1" % _label(b))
 	if b.support_buff_warn_total < 0:
 		problems.append("%s: support_buff_warn_total must not be negative" % _label(b))
 	if b.minimum_damage < 0 or b.energy_on_hit_taken < 0:
 		problems.append("%s: minimum_damage and energy_on_hit_taken must not be negative" % _label(b))
+
+
+static func _check_hub_presentation(p: HubPresentationConfig, problems: PackedStringArray) -> void:
+	var must_be_positive := {
+		"map_strip_height": p.map_strip_height, "map_column_width": p.map_column_width,
+		"map_row_height": p.map_row_height, "map_button_size.x": p.map_button_size.x,
+		"map_button_size.y": p.map_button_size.y, "map_font_size": p.map_font_size,
+		"camera_distance": p.camera_distance, "camera_fov": p.camera_fov, "tile_size": p.tile_size,
+		"tile_thickness": p.tile_thickness, "row_gap": p.row_gap, "hero_scale": p.hero_scale,
+		"tag_font_size": p.tag_font_size, "caption_font_size": p.caption_font_size,
+		"bench_card_size.x": p.bench_card_size.x, "bench_card_size.y": p.bench_card_size.y,
+		"shop_card_size.x": p.shop_card_size.x, "shop_card_size.y": p.shop_card_size.y,
+		"icon_size": p.icon_size, "card_font_size": p.card_font_size,
+		"card_small_font_size": p.card_small_font_size, "title_font_size": p.title_font_size,
+		"body_font_size": p.body_font_size, "hint_font_size": p.hint_font_size,
+		"message_font_size": p.message_font_size, "message_seconds": p.message_seconds,
+	}
+	for field in must_be_positive:
+		if must_be_positive[field] <= 0:
+			problems.append("%s: %s must be above 0" % [_label(p), field])
+	if p.camera_pitch_degrees < 20 or p.camera_pitch_degrees > 89:
+		problems.append("%s: camera_pitch_degrees must be between 20 and 89" % _label(p))
+	if p.tile_gap < 0 or p.support_gap < 0:
+		problems.append("%s: tile_gap and support_gap must not be negative" % _label(p))
+	if p.tile_empty_dim < 0 or p.tile_empty_dim > 1:
+		problems.append("%s: tile_empty_dim must be between 0 and 1" % _label(p))
 
 
 static func _check_presentation(p: BattlePresentationConfig, problems: PackedStringArray) -> void:

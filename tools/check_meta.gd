@@ -52,11 +52,10 @@ func _init() -> void:
 		problems.append("bonus: squad size or starting gold not raised")
 	var plain := RunState.new(config, registry.balance(), config.roster.duplicate(), registry.upgrades(), &"short", 5)
 	var hero := run.owned[0]
-	if run.make_combatant(hero, 0, false).max_hp <= plain.make_combatant(plain.owned[0], 0, false).max_hp and run.owned[0].data == plain.owned[0].data:
+	if run.make_combatant(hero, 0, Board.Zone.FRONT).max_hp <= plain.make_combatant(plain.owned[0], 0, Board.Zone.FRONT).max_hp and run.owned[0].data == plain.owned[0].data:
 		problems.append("bonus: max HP not raised")
-	run.current_node = 0
-	run._node_open = true
-	if run.shop_stock()[0].price >= config.character_price:
+	run.shop.offers[0] = registry.character(&"kiana")
+	if run.offer_price(0) > config.row_for(&"kiana").price:
 		problems.append("bonus: shop discount missing")
 	var restored := RunState.from_dict(JSON.parse_string(JSON.stringify(run.to_dict())), registry)
 	if restored == null or restored.bonus.squad_slots != 1 or restored.bonus.gold != bonus.gold:

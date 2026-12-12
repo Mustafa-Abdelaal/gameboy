@@ -19,3 +19,6 @@ action_queue_max = 20
 support_buff_warn_total = 0.5
 follow_up_turns_per_break = 1
 follow_up_chain_limit = 1
+layer_damage_multiplier = 0.7
+break_damage_multiplier = 1.4
+break_turns = 1
