@@ -10,7 +10,7 @@ Status values: **done**, **in progress**, **next**, **planned**.
 | 1 Demo | Main menu (Start, Options/Settings, Exit), team select (6 offered, pick 4), endless mode with 4 front-row characters, Basic, Light, Heavy and ultimate, hit counts, damage numbers on every hit, free humanoid models with animations | next (being planned) |
 | 2 Back row | Assist moves, ultimates from the back row, swapping rows, buffs and debuffs | built but unplayed (everything is in, the owner has not played it yet; not 'done') |
 | 3 Support zone | Permanent-buff and charging supports, supports that reward Light or Heavy moves, slot limits reach 5 front, 8 back, 3 support | built but unplayed (rules and screens are in with placeholder skills; the owner has not played it yet; not 'done') |
-| 4 The run | Node map, shop to buy and upgrade characters, random starters, account progression that unlocks slots, saving a run | planned |
+| 4 The run | Node map, shop to buy and upgrade characters, random starters, account progression that unlocks slots, saving a run | built, unplayed (see below) |
 | 5 Roster and content pipeline | The tools to design a character and add it to the game, stock moves with random multipliers, tuning tools | planned |
 | 6 Original characters and polish | The owner's own models, art and sound | planned |
 | 7 Friend trial by code | A limited multiplayer: a friend joins with a code to try the game | planned |
@@ -35,6 +35,20 @@ The feature lists inside each phase come from the tickets in `docs/wayfinder/tic
 - Git LFS for large binary assets (models, audio). Not used yet; revisit when assets grow.
 - The run's design (phase 4) and the new unique turn mechanic: see "Not yet specified" in the map.
 
+## Phase 4: what the owner still must check
+Phase 4 (the node-map run: rules in `game/run/`, screens in `game/run_ui/`) is built but nobody has played it. Account progression is not built (skipped on purpose). Saving a run is built: autosave at every node, Continue on the main menu. Check:
+- Main menu: "Start (endless)" still works as before; "Run" opens the length pick (Short / Normal / Long), then the map.
+- Map: layers read left to right, lines link the right nodes, the pickable nodes are clearly highlighted, cleared ones dimmed, long maps scroll sideways (seen at 1280x720 only, mid-run view of a Long map).
+- A fight node opens the normal battle (the top-right label shows the node kind), then a Victory panel with the gold won and Continue; a defeat goes to the run-over screen.
+- Shop: buying a new hero or a duplicate (star goes up), the heal item, greyed-out cards when you are short on gold or at max star. Rest: the 3 cards.
+- Escape in a run fight, then Give up: should go straight to the main menu.
+- Not seen on screen: the battle screen in run mode, the victory panel, the run-over screen (only the headless smoke test `tools/smoke_run.sh` walked them). Shop and rest cards have a very faint outline.
+- Account progression (spec `docs/specs/03-meta.md`) is built, unplayed: main menu "Collection" (hub with Characters / Team slots / Buffs, Gear greyed), locked difficulties, squad pick before a run, Shards paid on the run-over screen. Check by hand: buy, sell and star a character; buy a slot and see the bigger squad pick; finish a Short run and see Normal unlock; the stock must not change when you leave and re-enter the hub. All numbers are placeholders in `content/meta/`. Delete `user://profile.json` to reset.
+- Balance (gold, prices, enemy growth, boss) is all placeholder in `content/run/run.tres`.
+
+## Anime VFX pass (built, not yet judged by the owner)
+Star bursts, rings, speed lines, crit flash, hit shake by damage share, a hero ultimate cinematic, and status effects with looping auras, all tuned in `content/presentation/vfx.tres`. Details in `docs/architecture.md`. Check it in play: the ultimate cinematic length and dimming, whether hits feel punchy but not noisy, and bleed/arrow effects (small and hard to see against the green stage). Boss moments are now on screen (see the Hollow Tyrant line below).
+
 ## Phase 3: what the owner still must check
 Phase 3 is built (support zone rules, team select group, support cards on the battle screen) but nobody has played it. Check:
 - Team select: the Support group with its own toggle (clicking picks for support); heroes without a support skill grey out in support mode; each card's "Support:" line reads right.
@@ -53,3 +67,8 @@ Phase 2 is built (back row, swapping, assists, five statuses, all on screen) but
 - Every number and move listed under "Placeholders to design" in `docs/handoffs/2026-12-12-demo-build.md` is a stand-in, not design.
 
 Character pipeline (a new 3D model to a playable skin, one command per step): `docs/pipeline/README.md`.
+Making a character from stock move templates (numbers rolled once, then baked into files): `tools/make_character.sh`, `docs/pipeline/make-a-character.md`; four proof characters (vexa, garrow, zephyra, orrin) exist but are not in the run roster.
+
+Battle stages: six placeholder environments (marsh, ruins, cave, forest, ember wastes, boss arena) in `content/stages/`, picked per wave or per run node. See `docs/architecture.md`, "Stages".
+
+Hollow Tyrant on screen (built, not yet played by hand): wide boss bar, telegraph aura and marker, break meter, BROKEN!, phase cinematic, bigger boss with a tint per phase, pop-in summons. Check by hand: play to the boss node (or use `--boss`) and see whether the red warning and marked hero read at a glance, the break meter is clear, the phase cinematic is not too long, the boss size (`body_scale` in its skin) and tints suit you, and the notices do not cover important things.

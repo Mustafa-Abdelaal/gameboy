@@ -1,0 +1,387 @@
+extends SceneTree
+## Headless balance simulator: plays many full battles with BattleSim only (no scenes) and a
+## bot. --bot=smart (default): ultimates when ready, strongest affordable attack (basic attack when
+## skill points are low), kills the weakest killable enemy else the most dangerous, heals low allies,
+## sensible shop and rest choices. --bot=simple: first usable action on the first valid target.
+## Run: tools/balance_sim.sh --mode=endless --runs=20 --seed=1 [--max-waves=30]
+##      tools/balance_sim.sh --mode=run --runs=20 --seed=1 --difficulty=short|normal|long
+## Not part of tools/verify.sh. Tunables come from content/ or from these arguments.
+
+const MAX_STEPS_DEFAULT := 20000  # safety stop per battle, not a gameplay number
+var _args := {}
+var _turns := 0  # bot turns in the current run
+var _smart := true
+var _balance: BalanceConfig
+var _buff_wait := {}  # hero Combatant -> own turns left before it may buff again
+const HEAL_BELOW := 0.5  # bot logic: heal an ally under this HP share
+const BUFF_COOLDOWN := 3  # bot logic: own turns between support/buff casts
+const SP_LOW := 1  # bot logic: at or under this many skill points, prefer a point-gaining move
+
+
+func _init() -> void:
+	for a in OS.get_cmdline_user_args():
+		var s: String = a.trim_prefix("--")
+		var parts := s.split("=", true, 1)
+		_args[parts[0]] = parts[1] if parts.size() > 1 else "true"
+	var mode: String = _args.get("mode", "endless")
+	var runs := int(_args.get("runs", "20"))
+	var seed_value := int(_args.get("seed", "1"))
+	var registry := ContentRegistry.new()
+	registry.load_all()
+	_balance = registry.balance()
+	_smart = String(_args.get("bot", "smart")) != "simple"
+	print("balance_sim args: ", _args)
+	match mode:
+		"endless":
+			_endless(registry, runs, seed_value, int(_args.get("max-waves", "30")))
+		"run":
+			_run_mode(registry, runs, seed_value, StringName(_args.get("difficulty", "short")))
+		_:
+			printerr("unknown --mode=%s (endless or run)" % mode)
+			quit(1)
+			return
+	quit(0)
+
+
+## Plays the battle to its end with the bot. Returns the number of bot (hero) turns.
+func _play(sim: BattleSim) -> void:
+	var steps := 0
+	var max_steps := int(_args.get("max-steps", str(MAX_STEPS_DEFAULT)))
+	while not sim.is_over() and steps < max_steps:
+		steps += 1
+		if sim.needs_replacement():
+			sim.queue_replacement(sim.replacement_choices()[0])
+			sim.resolve_all()
+		elif sim.has_queued_actions():
+			sim.resolve_next()
+		elif sim.is_player_turn():
+			_turns += 1
+			var usable := sim.usable_actions()
+			if usable.is_empty():
+				sim.skip_turn()
+			else:
+				var skill: MoveData = usable[0]
+				sim.perform(skill, sim.valid_targets(skill)[0])
+		else:
+			sim.run_enemy_turn()
+	if not sim.is_over():
+		printerr("battle did not finish in %d steps" % max_steps)
+
+
+# --- The smart bot ---------------------------------------------------------------------------
+
+func _smart_turn(sim: BattleSim) -> void:
+	# 1. Fire every ready ultimate (it does not use up the turn).
+	for unit in sim.party.duplicate():
+		if sim.can_ultimate(unit):
+			var ult := sim.ultimate_of(unit)
+			var target: Combatant = null
+			if ult.pick != MoveData.Pick.NONE:
+				target = _pick_target(sim, unit, ult)
+			if sim.queue_ultimate(unit, target):
+				sim.resolve_all()
+				if sim.is_over():
+					return
+	if not sim.is_player_turn():
+		return
+	var actor := sim.current_actor()
+	var usable := sim.usable_actions()
+	if usable.is_empty():
+		sim.skip_turn()
+		return
+	var move := _choose_move(sim, actor, usable)
+	sim.perform(move, _pick_target(sim, actor, move) if move.pick != MoveData.Pick.NONE else null)
+
+
+func _choose_move(sim: BattleSim, actor: Combatant, usable: Array[MoveData]) -> MoveData:
+	var wait: int = int(_buff_wait.get(actor, 0))
+	_buff_wait[actor] = maxi(wait - 1, 0)
+	var hurt := _lowest_hp_ally(sim, actor)
+	var hurt_share := float(hurt.hp) / hurt.max_hp if hurt != null else 1.0
+	var best_damage: MoveData = null
+	var best_value := -1.0
+	var gainer: MoveData = null  # strongest damaging move that gives skill points
+	var gainer_value := -1.0
+	var buff: MoveData = null
+	for m in usable:
+		if _has_effect(m, HealEffect):
+			if hurt_share < HEAL_BELOW:
+				return m
+			continue
+		var value := _move_damage(sim, actor, m)
+		if value <= 0.0:
+			if wait == 0 and buff == null:
+				buff = m
+			continue
+		if m.skill_point_change > 0 and value > gainer_value:
+			gainer = m
+			gainer_value = value
+		if value > best_value:
+			best_value = value
+			best_damage = m
+	if buff != null:
+		_buff_wait[actor] = BUFF_COOLDOWN
+		return buff
+	if best_damage == null:
+		return usable[0]
+	if sim.skill_points <= SP_LOW and gainer != null:
+		return gainer
+	return best_damage
+
+
+func _has_effect(m: MoveData, type: Variant) -> bool:
+	for e in m.effects:
+		if e != null and is_instance_of(e, type):
+			return true
+	return false
+
+
+## Rough damage a move does against the current enemies (total multiplier, times targets for area moves).
+func _move_damage(sim: BattleSim, actor: Combatant, m: MoveData) -> float:
+	var total := 0.0
+	var enemies := sim.living(sim.opponents_of(actor))
+	for e in m.effects:
+		if e is DamageEffect:
+			var d: DamageEffect = e
+			var n := 1
+			if d.target == EffectData.Target.ALL_ENEMIES:
+				n = enemies.size()
+			total += d.multiplier * n
+	return total * actor.effective_attack()
+
+
+func _lowest_hp_ally(sim: BattleSim, actor: Combatant) -> Combatant:
+	var best: Combatant = null
+	for u in sim.living(sim.allies_of(actor)):
+		if best == null or float(u.hp) / u.max_hp < float(best.hp) / best.max_hp:
+			best = u
+	return best
+
+
+## Opponent: the lowest-HP enemy this move can kill, else the most dangerous (highest attack).
+## Ally: the lowest HP share.
+func _pick_target(sim: BattleSim, actor: Combatant, m: MoveData) -> Combatant:
+	var targets := sim.valid_targets_for(actor, m)
+	if m.pick == MoveData.Pick.ALLY:
+		return _lowest_hp_ally(sim, actor)
+	var dmg := 0.0
+	for e in m.effects:
+		if e is DamageEffect and e.target == EffectData.Target.PICKED:
+			dmg += e.multiplier
+	dmg *= actor.effective_attack()
+	var kill: Combatant = null
+	var threat: Combatant = null
+	for t in targets:
+		var after := EffectContext.mitigate(dmg, t.effective_defense(), _balance) - t.flat_damage_cut
+		if after >= t.hp + t.shield_pool() and (kill == null or t.hp < kill.hp):
+			kill = t
+		if threat == null or t.effective_attack() > threat.effective_attack() \
+				or (t.effective_attack() == threat.effective_attack() and t.hp < threat.hp):
+			threat = t
+	return kill if kill != null else threat
+
+
+func _squad_share(run: RunState) -> float:
+	var total := 0.0
+	for h in run.owned:
+		total += h.hp_share
+	return total / maxi(run.owned.size(), 1)
+
+
+func _smart_node(run: RunState, avail: Array[RunNode]) -> RunNode:
+	var share := _squad_share(run)
+	var best: RunNode = avail[0]
+	var best_score := -999.0
+	for n in avail:
+		var score := 0.0
+		match n.kind:
+			RunNode.Kind.REST:
+				score = 5.0 if share < 0.8 or not run.config.restore_hp_after_fight else 1.0
+			RunNode.Kind.SHOP:
+				score = 4.0 if run.gold >= run.config.heal_price or run.gold >= run.config.character_price else 0.5
+			RunNode.Kind.EASY_FIGHT:
+				score = 3.0
+			RunNode.Kind.HARD_FIGHT:
+				score = 2.0 if share > 0.6 else 0.0
+			RunNode.Kind.BOSS:
+				score = 10.0
+		if score > best_score:
+			best_score = score
+			best = n
+	return best
+
+
+func _smart_shop(run: RunState) -> int:
+	var spent := 0
+	var bought := true
+	while bought:
+		bought = false
+		var pick: ShopItem = null
+		var pick_score := 0.0
+		for item in run.shop_stock():
+			if item.sold or not run.can_afford(item.price):
+				continue
+			var score := 0.0
+			if item.kind == ShopItem.Kind.CHARACTER:
+				var have := run.owns(item.character)
+				if have == null:
+					score = 3.0
+				elif have.star < run.config.max_star:
+					score = 2.0
+			elif _squad_share(run) < 0.7 and not run.config.restore_hp_after_fight:
+				score = 2.5
+			if score > pick_score:
+				pick_score = score
+				pick = item
+		if pick != null:
+			var price := pick.price
+			if run.buy(pick):
+				spent += price
+				bought = true
+	return spent
+
+
+func _smart_rest(run: RunState) -> bool:
+	var cards := run.rest_cards()
+	var heal := _squad_share(run) < 0.6 and not run.config.restore_hp_after_fight
+	if heal or cards.size() < 2:
+		run.apply_rest_card(cards[0])
+		return true
+	run.apply_rest_card(cards[1])
+	return false
+
+
+func _endless(registry: ContentRegistry, runs: int, seed_value: int, max_waves: int) -> void:
+	var cleared: Array[int] = []
+	var turns: Array[int] = []
+	for r in runs:
+		_turns = 0
+		var run := EndlessRun.new(registry.endless(), registry.balance(), registry.upgrades(), seed_value + r)
+		while run.waves_cleared < max_waves:
+			var sim := run.start_wave()
+			_play(sim)
+			run.record_wave_result()
+			if sim.outcome != BattleSim.Outcome.VICTORY:
+				break
+			if run.reward_due():
+				run.apply_card(run.make_rewards()[0])
+		cleared.append(run.waves_cleared)
+		turns.append(_turns)
+	print("")
+	print("run | waves cleared | bot turns")
+	for r in runs:
+		print("%3d | %13d | %9d" % [r + 1, cleared[r], turns[r]])
+	var sorted := cleared.duplicate()
+	sorted.sort()
+	var median: float = float(sorted[runs / 2]) if runs % 2 == 1 else (sorted[runs / 2 - 1] + sorted[runs / 2]) / 2.0
+	print("")
+	print("ENDLESS  runs=%d  seed=%d  max-waves=%d" % [runs, seed_value, max_waves])
+	print("  average waves cleared: %.2f   median: %.1f   min: %d   max: %d" % [_avg(cleared), median, sorted[0], sorted[runs - 1]])
+	print("  average bot turns per run: %.1f" % _avg(turns))
+
+
+func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty: StringName) -> void:
+	var config := registry.run_config()
+	var wins := 0
+	var deaths := {}  # "layer N kind" -> count
+	var turns: Array[int] = []
+	var nodes: Array[int] = []
+	var fights := {}  # kind label -> {n, won, lost_share (sum of party HP share lost)}
+	var shops := 0
+	var gold_spent := 0
+	var rests := 0
+	var rest_heals := 0
+	var bosses_killed := 0
+	var boss_reached := 0
+	for r in runs:
+		_turns = 0
+		var run := RunState.new(config, registry.balance(), config.roster, registry.upgrades(), difficulty, seed_value + r)
+		while not run.is_finished():
+			var avail := run.available_nodes()
+			if avail.is_empty():
+				break
+			var pick: RunNode = _smart_node(run, avail) if _smart else avail[0]
+			run.choose_node(pick.id)
+			var node := run.current()
+			match node.kind:
+				RunNode.Kind.SHOP:
+					shops += 1
+					if _smart:
+						gold_spent += _smart_shop(run)
+					else:
+						var bought := true
+						while bought:
+							bought = false
+							for item in run.shop_stock():
+								if run.buy(item):
+									gold_spent += item.price
+									bought = true
+									break
+					run.finish_node()
+				RunNode.Kind.REST:
+					rests += 1
+					if _smart:
+						if _smart_rest(run):
+							rest_heals += 1
+					else:
+						run.apply_rest_card(run.rest_cards()[0])
+						rest_heals += 1
+				_:
+					var sim := run.start_battle()
+					var hp_before := _party_hp(sim)
+					_play(sim)
+					var won_fight := sim.outcome == BattleSim.Outcome.VICTORY
+					var lost := 1.0 if not won_fight else clampf(1.0 - _party_hp(sim) / maxf(hp_before, 1.0), 0.0, 1.0)
+					run.finish_battle(sim)
+					var label := node.kind_label()
+					var f: Dictionary = fights.get(label, {"n": 0, "won": 0, "lost": 0.0})
+					f["n"] += 1
+					f["won"] += 1 if won_fight else 0
+					f["lost"] += lost
+					fights[label] = f
+					if node.kind == RunNode.Kind.BOSS:
+						boss_reached += 1
+						if won_fight:
+							bosses_killed += 1
+		if run.won:
+			wins += 1
+		else:
+			var node := run.current()
+			var key := "layer %d, %s" % [node.layer + 1, node.kind_label()]
+			deaths[key] = int(deaths.get(key, 0)) + 1
+		turns.append(_turns)
+		nodes.append(run.nodes_cleared)
+	print("")
+	print("RUN  bot=%s  difficulty=%s  runs=%d  seed=%d" % ["smart" if _smart else "simple", difficulty, runs, seed_value])
+	print("  wins: %d / %d (%.0f%%)" % [wins, runs, 100.0 * wins / maxi(runs, 1)])
+	print("  boss reached: %d, boss killed: %d (%.0f%% of those who reached it)" % [boss_reached, bosses_killed, 100.0 * bosses_killed / maxi(boss_reached, 1)])
+	print("  average nodes cleared: %.2f   average bot turns: %.1f" % [_avg(nodes), _avg(turns)])
+	print("  per node kind (fights: win rate, average party HP lost per fight, share of max):")
+	for label in ["Easy fight", "Hard fight", "Boss"]:
+		if fights.has(label):
+			var f: Dictionary = fights[label]
+			print("    %-11s fights=%3d  win %3.0f%%  HP lost %3.0f%%" % [label, f["n"], 100.0 * f["won"] / f["n"], 100.0 * f["lost"] / f["n"]])
+	print("    Shop        visits=%3d  average gold spent %.1f" % [shops, float(gold_spent) / maxi(shops, 1)])
+	print("    Rest        visits=%3d  took the heal %d times, an upgrade %d times" % [rests, rest_heals, rests - rest_heals])
+	if not deaths.is_empty():
+		print("  lost runs died on:")
+		var keys := deaths.keys()
+		keys.sort()
+		for k in keys:
+			print("    %-24s %d" % [k, deaths[k]])
+
+
+func _party_hp(sim: BattleSim) -> float:
+	var total := 0.0
+	for u in sim.party:
+		total += u.hp
+	for u in sim.back_row:
+		total += u.hp
+	return total
+
+
+func _avg(values: Array[int]) -> float:
+	var total := 0
+	for v in values:
+		total += v
+	return float(total) / maxi(values.size(), 1)

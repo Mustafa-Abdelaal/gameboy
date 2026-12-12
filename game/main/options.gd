@@ -65,7 +65,8 @@ func _add_slider(title: String, value: float, setter: Callable) -> void:
 
 func close() -> void:
 	SaveStore.save_audio(_hub.master_volume, _hub.music_volume, _hub.sfx_volume)
-	SaveStore.save_settings(DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.window_get_size())
+	var w := WindowFit.current_fitted_width()
+	SaveStore.save_settings(DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN, Vector2i(w, int(round(w * 9.0 / 16.0))))
 	closed.emit()
 	queue_free()
 
@@ -76,4 +77,5 @@ func _on_fullscreen_toggled(on: bool) -> void:
 
 
 func _on_size_selected(index: int) -> void:
-	DisplayServer.window_set_size(_sizes.get_item_metadata(index))
+	var size: Vector2i = _sizes.get_item_metadata(index)
+	WindowFit.apply(size.x)

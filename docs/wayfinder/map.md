@@ -26,7 +26,7 @@ A **phase plan**: an ordered list of phases, each one a playable game that adds 
 
 These came out of the opening conversation. There is no ticket for them because they are decided. The reason for the turn order is in `docs/adr/0001-speed-order-turns.md`.
 
-- **Turn order: by speed**, not "pick 3 actions per side". A slow heavy hitter and a fast light hitter feel different. The "more actions per turn" idea is dropped; a new unique turn mechanic is in the fog below.
+- **Turn order: by speed**, not "pick 3 actions per side". A slow heavy hitter and a fast light hitter feel different. The "more actions per turn" idea is dropped; the unique turn mechanic is the follow-up turn on a break (see Decisions so far).
 - **Front-row moves: Basic, Light, Heavy.** Basic earns a skill point. Light and Heavy have about the same total damage, split over more or fewer hits. The ultimate is clicked on the character's icon and can be used any time. Each hit rolls its own critical hit.
 - **Three roles for every character:** front row (Basic, Light, Heavy, ultimate), back row (an assist move, and the ultimate still works), support zone (a support skill). Back-row and support moves are optional: a character may do nothing there, and then can't be usefully placed there.
 - **Slot limits:** 5 front row, 8 back row, 3 support zone. They are normal limits that can grow. A new account starts with only the front row (3 characters); the rest unlocks through progression.
@@ -47,6 +47,8 @@ These came out of the opening conversation. There is no ticket for them because 
 7. **Friend trial by code.** A limited multiplayer: send a friend a code so they can join and try the game. For one friend, not a public service.
 
 ## Decisions so far
+
+- [Unique turn mechanic: follow-up turn on a break](../adr/0006-follow-up-turn-on-break.md): the hero whose own turn move lands the hit that breaks a boss's charge immediately takes one extra turn (ADR 0006), without losing their normal place on the timeline; set in data, 0 = off.
 
 <!-- one line per closed ticket: [title](tickets/NN-slug.md): one-line gist -->
 
@@ -71,9 +73,9 @@ Nothing is open. All charted tickets are closed.
 - More charge sources for charging supports (being hit, healing done, skill points spent) and supports that weaken enemies. Add them when a character needs one.
 - Balance of uncapped charge carry-over: how much one big move may fire a skill. Tuning work, with the content check warning.
 - More statuses beyond the first five: stun (and enemies that cannot be stunned), speed up/down, crit up/down, heal over time, cleanse and dispel. Each is one new class; add them when a character or enemy needs one.
-- The unique turn mechanic that replaces "more actions per turn" (extra turns? something else?). Hangs on the Basic, Light and Heavy rules and the speed timeline.
 - The run: shop economy and currency, how characters are upgraded or merged, node types, random starters, how slots grow during a run, saving.
-- Account progression: what unlocks, in what order, how slot limits grow.
+- Account progression: what unlocks, in what order, how slot limits grow. (A first lean version is built, see `docs/specs/03-meta.md`; numbers are placeholders.)
+- Gear and weapons for characters: item slots per character? what effects? where are they bought (the hub, a run shop, drops)? The hub has a greyed "Coming soon" tab for it.
 - The character creation pipeline and stock moves: how a character is described, how random multipliers are chosen, tooling.
 - Skins, audio, original art, the look of 16 squad members on screen.
 - Enemy design beyond the demo: roles, bosses, enemy back rows (not planned now).

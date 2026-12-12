@@ -33,7 +33,9 @@ run_step() {
   local code=$?
   [[ $code -eq 124 ]] && echo "$name: timed out after ${STEP_TIMEOUT}s" >>"$log"
   local errors
-  errors="$(grep -aE "$ERROR_PATTERN" "$log" || true)"
+  # "resources still in use at exit" is a harmless engine note about scripts that refer to each
+  # other (EnemyData <-> BossPhase); it appears only while the editor is closing.
+  errors="$(grep -aE "$ERROR_PATTERN" "$log" | grep -av "still in use at exit" || true)"
   if [[ $code -ne 0 || -n "$errors" ]]; then
     FAILED=1
     SUMMARY+=("FAIL  $name (exit code $code)")
@@ -52,6 +54,10 @@ run_step() {
 run_step import  "$ROOT/tools/godot.sh" import
 run_step scripts "$ROOT/tools/godot.sh" headless --script res://tools/check_scripts.gd
 run_step content "$ROOT/tools/godot.sh" headless --script res://tools/validate_content.gd
+run_step run     "$ROOT/tools/godot.sh" headless --script res://tools/check_run.gd
+run_step meta    "$ROOT/tools/godot.sh" headless --script res://tools/check_meta.gd
+run_step boss    "$ROOT/tools/godot.sh" headless --script res://tools/check_boss.gd
+run_step roster  "$ROOT/tools/godot.sh" headless --script res://tools/check_roster.gd
 run_step numbers "$ROOT/tools/check_magic_numbers.sh"
 run_step tests   "$ROOT/tools/test.sh"
 

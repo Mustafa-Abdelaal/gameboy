@@ -29,6 +29,7 @@ character off screen or text overlapping. Visual changes need level 4.
   the `battle_finished` signal; it plays a whole battle in about a second, headless. Combat tests are in `tests/unit/combat/`; they build
   their own data with `tests/helpers/combat_fixtures.gd` so shipped balance changes don't break them.
 - Run one file: `tools/test.sh res://tests/unit/test_smoke.gd`.
+- Balance simulator (headless, not in verify.sh): `tools/balance_sim.sh --mode=endless|run --runs=N --seed=S [--difficulty=short] [--max-waves=30]` plays many bot battles and prints win/wave stats.
 
 ## Why GdUnit4 (and its version)
 GdUnit4 6.2.3, the newest release, officially lists Godot up to 4.7.1. It was tried on

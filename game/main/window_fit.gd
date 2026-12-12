@@ -1,0 +1,46 @@
+class_name WindowFit
+extends RefCounted
+## Fits the game window to an exact 16:9 size that sits on the current screen.
+## window_set_size only sets the inner area, so the title bar and borders are
+## added on top; this keeps the whole window (with borders) inside the usable
+## screen area and centres it.
+
+const MIN_WIDTH := 640  # UI limit, not gameplay
+
+
+## Pure math. Returns the largest 16:9 inner size not wider than requested_width
+## that fits in usable_size once border_size (decorations) is added.
+static func fit_size(requested_width: int, usable_size: Vector2i, border_size: Vector2i) -> Vector2i:
+	var max_w_by_width := usable_size.x - border_size.x
+	var max_w_by_height := int(floor(float(usable_size.y - border_size.y) * 16.0 / 9.0))
+	var w := mini(requested_width, mini(max_w_by_width, max_w_by_height))
+	w = maxi(w, MIN_WIDTH)
+	return Vector2i(w, int(round(float(w) * 9.0 / 16.0)))
+
+
+## Sizes and centres the window. Returns the inner size used (the 16:9 one).
+## Does nothing in headless runs or when not windowed; returns Vector2i.ZERO then.
+static func apply(requested_width: int) -> Vector2i:
+	if DisplayServer.get_name() == "headless":
+		return Vector2i.ZERO
+	if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
+		return Vector2i.ZERO
+	var screen := DisplayServer.window_get_current_screen()
+	var usable := DisplayServer.screen_get_usable_rect(screen)
+	var border := DisplayServer.window_get_size_with_decorations() - DisplayServer.window_get_size()
+	var size := fit_size(requested_width, usable.size, border)
+	DisplayServer.window_set_size(size)
+	var outer := DisplayServer.window_get_size_with_decorations()
+	DisplayServer.window_set_position(usable.position + (usable.size - outer) / 2)
+	return size
+
+
+## Width to save: the fitted 16:9 width of the current window (or the raw width if it cannot be fitted).
+static func current_fitted_width() -> int:
+	var size := DisplayServer.window_get_size()
+	if DisplayServer.get_name() == "headless":
+		return size.x
+	var screen := DisplayServer.window_get_current_screen()
+	var usable := DisplayServer.screen_get_usable_rect(screen)
+	var border := DisplayServer.window_get_size_with_decorations() - size
+	return fit_size(size.x, usable.size, border).x

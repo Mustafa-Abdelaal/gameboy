@@ -13,6 +13,13 @@
 [ext_resource type="Resource" path="res://content/enemies/hollow_sentinel.tres" id="e_hollow_sentinel"]
 [ext_resource type="Resource" path="res://content/enemies/bog_spitter.tres" id="e_bog_spitter"]
 [ext_resource type="Resource" path="res://content/enemies/marsh_brute.tres" id="e_marsh_brute"]
+[ext_resource type="Script" path="res://game/content_types/stage_data.gd" id="stS"]
+[ext_resource type="Resource" path="res://content/stages/marsh.tres" id="st_marsh"]
+[ext_resource type="Resource" path="res://content/stages/ruins.tres" id="st_ruins"]
+[ext_resource type="Resource" path="res://content/stages/cave.tres" id="st_cave"]
+[ext_resource type="Resource" path="res://content/stages/forest.tres" id="st_forest"]
+[ext_resource type="Resource" path="res://content/stages/ember_wastes.tres" id="st_ember_wastes"]
+[ext_resource type="Resource" path="res://content/stages/boss_arena.tres" id="st_boss_arena"]
 
 [sub_resource type="Resource" id="row_mire_gnawer"]
 script = ExtResource("rowS")
@@ -58,3 +65,4 @@ reward_every_waves = 1
 cards_offered = 3
 heal_share = 0.3
 revive_share = 0.5
+stages = Array[ExtResource("stS")]([ExtResource("st_marsh"), ExtResource("st_ruins"), ExtResource("st_cave"), ExtResource("st_forest"), ExtResource("st_ember_wastes")])

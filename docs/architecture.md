@@ -66,6 +66,24 @@ Taunt is applied in `BattleSim.valid_targets_for`. A shield soaks inside `Combat
   skills with no effects, stats at or below 0, skin mistakes, empty encounters or party,
   impossible balance values). `tools/validate_content.gd` runs it in `tools/verify.sh`.
 
+### The node-map run (`game/run/`, ticket: spec `docs/specs/02-run.md`)
+Plain classes, no nodes; numbers in `content/run/run.tres` (`RunConfig`, `RunDifficulty`).
+`RunMap.generate()` makes a seeded map of `RunNode`s; `RunState` owns the squad (`OwnedHero`: star
+level, HP share), gold, the position and the rules: `choose_node`, `start_battle` (a `BattleSim`
+built from the endless enemy pool and growth idea, via `EndlessRun.pick_from_pool` and
+`growth_factor`), `finish_battle`, `shop_stock` / `buy` (`ShopItem`; a duplicate adds a star),
+`rest_cards` / `apply_rest_card` (reuses `RewardCard` and the endless upgrades). Star bonus is
+applied in `RunState.make_combatant`, so the combat code is untouched. API notes are in the header
+of `run_state.gd`. `tools/check_run.gd` is the headless check (part of `verify.sh`).
+
+Account progression (spec `docs/specs/03-meta.md`): `MetaProfile` (`game/meta/`, plain class) holds the permanent collection, Shards, slots, buffs and wins; numbers in `content/meta/meta.tres` (`MetaConfig`, `MetaBuff`). `RunSession.get_profile()` loads it from `user://profile.json` (`SaveStore.save_profile`). `RunState` takes an optional `MetaBonus` (slots, gold, HP/attack share, shop discount, permanent star stat bonus) and the chosen starting heroes; the bonus is saved with the run. Screens: `run_hub.gd` (from the main menu), `run_squad_pick.gd`; `run_over.gd` pays the Shards once. Checked in `tools/check_meta.gd`.
+
+Screens (`game/run_ui/, built in code on a shared `RunScreen` base): difficulty pick, map, shop, rest,
+run over. `RunSession` (static, memory only) holds the current `RunState`. Fight nodes load the normal
+battle scene; when `RunSession.state` is set, `battle.gd` builds its sim with `run_state.start_battle()`,
+calls `finish_battle(sim)` on the end, and its one end-screen button leads to the map or run-over screen.
+`tools/smoke_run.sh` plays a whole run headless (`--runplay`, plus the battle's `--autoplay`).
+
 ### Battle simulation (`game/combat/`)
 - `Combatant`: one unit in a battle with its own copy of the stats (the data is never changed).
   `key` is unique per battle (e.g. `party_0_ashbrand`) so the scene can map units to models.
@@ -146,6 +164,7 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
 - **More effects (M3)**: stun, speed and crit changes, heal over time, cleanse, action-value pushes, as
   new `EffectData` subclasses. Per-unit crit stats if wanted (crit is global in `BalanceConfig` now).
 - **Run layer (M5)**: encounters in a row, currency, shop, saving. Undecided.
+- **Run save**: `RunState.to_dict()` / `from_dict(data, registry)` (plain JSON types, content by id), written by `RunSession.save()` through `SaveStore.save_run()` to `user://run_save.json`, a second file next to `save.cfg`. Saved on every map screen and shop purchase; deleted on run over or Abandon. Checked in `tools/check_run.gd`.
 
 ## Why split simulation and presentation
 - Rules can be tested headless in milliseconds, without rendering.
@@ -231,6 +250,21 @@ A skin's `model_scene` replaces the capsule. Heroes use `assets/characters/manne
 - Replacement: when a front hero falls and a back hero lives, `needs_replacement()` is true, the queue stops resolving
   and `REPLACEMENT_NEEDED` is emitted; `queue_replacement(back_hero)` (goes to the front of the queue) answers it.
 
+## Bosses (rules, and how the screen plays them)
+
+The run's boss node uses `content/enemies/hollow_tyrant.tres` (`RunConfig.boss`). Data: `EnemyData.phases` (`BossPhase`: hp_threshold in percent, new move set, summons plus count, attack/speed/defense multipliers, heal share, shield status) and, on an `EnemyMoveEntry`, `telegraphed`, `break_threshold` (share of the boss's max HP) and `delay_turns`.
+- Phases start inside `BattleSim._after_action`, right after the action that dropped the HP, in order (a big hit can start two). Summons use the free enemy slots and the normal `ENEMY_ENTERED`; `RunState` sets `sim.summon_scaler` so they get the layer scaling.
+- A telegraphed move: the boss spends its turn marking a random living front-row hero, then fires on its next turn through the normal damage path (shield and taunt work; taunt wins over the mark). Damage that reaches the break threshold first cancels it. A marked hero who is no longer in the front row means the attack is skipped. A defeated marked hero is replaced by another random front-row hero.
+- New `BattleEvent` types (fields in `battle_event.gd`):
+  - `BOSS_PHASE_STARTED`: source = boss, amount = index in `EnemyData.phases`, value = threshold percent, `phase` = the BossPhase. Fires after the action that caused it; its summon (`ENEMY_ENTERED`), heal (`HEALED`) and shield (`STATUS_APPLIED`) events follow (their `move` is null).
+  - `BOSS_TELEGRAPH`: source = boss, target = marked hero, move, amount = HP of damage that breaks it, value = boss turns until it fires. Sent again with a new target if the marked hero falls.
+  - `BOSS_BREAK`: source = boss, move, amount = damage dealt since the telegraph, value = threshold in HP. The boss's next turn is a `TURN_SKIPPED`.
+  - `FOLLOW_UP_TURN`: source = the hero whose own turn move landed the breaking hit. Sent right before that hero's extra `TURN_STARTED` (ADR 0006). Data: `follow_up_turns_per_break` and `follow_up_chain_limit` in `balance.tres` (0 = off); the notice text and time are in `vfx.tres` ("Follow-up turn" group). Breaks by an assist, a support skill or an ultimate give nothing.
+  - A fired attack is a normal `ACTION_USED` plus damage events; a skipped one is `TURN_SKIPPED`.
+- Check: `tools/check_boss.gd` (called by `tools/verify.sh`).
+- On screen (`battle.gd`, `boss_hud.gd`, `effects_player.gd`; every number and text in the "Boss" groups of `vfx.tres`): `BossHud` is the wide HP bar at the top with tick marks at the phase thresholds (the boss's small tag keeps only its status chips), the telegraph banner ("DROWNING SLAM next turn!") with a break meter, and short notices. `BOSS_TELEGRAPH` adds a red pulsing aura and light on the boss and a red ring under the marked hero (a repeat moves the ring, the meter stays); `DAMAGE_DEALT`/`DOT_TICK` on the boss fill the meter; a fired `ACTION_USED` or a `TURN_SKIPPED` clears it ("Missed: ..." or "Stunned!"). `BOSS_BREAK`: shards, flash, ring (`named_effects[boss_break]`), "BROKEN!", stagger wobble. `BOSS_PHASE_STARTED`: the ultimate cinematic with the phase name in the phase's tint, then the skin's look for that phase. The skin has `body_scale` (size of the whole unit and its anchors), `phase_tints` and `phase_glow` (index 0 = opening). Summoned enemies pop in with dust (`_pop_in`).
+- Preview: `tools/screenshot.sh out.png res://game/battle/battle.tscn <frames> --boss [--bossphase=<1|2>] [--bossfx=<telegraph|retarget|meter|break|miss|phase1|phase2>@<seconds, -1 = no freeze>]`. `--boss` starts a normal-length node-map run standing on the boss node (boss arena stage); `--bossphase=n` sets the boss's HP just above its n-th phase so the next hit starts it; `--bossfx` plays hand-made boss events through the real presentation.
+
 ## Support zone (phase 3 chunk A, simulation only)
 - `BattleSim.support` holds supporters (`Combatant.in_support`). They take no turns, are never targeted and never count
   for defeat. Move kind `SUPPORT` (`CharacterData.support_skill`), either a permanent buff (`SupportBuff` effects, read by
@@ -264,5 +298,10 @@ autoplay already go through `sim.valid_targets()`.
 
 Placeholder visuals: `game/battle/effects_player.gd` draws attack effects from `EffectStyle` resources (`content/presentation/styles/`); `placeholder_motion.gd` animates skeleton-less enemy models from `MotionStyle` resources; skins carry weapon scene, clip overrides and styles. Presentation only, driven by battle events.
 
+**Anime VFX pass** (`content/presentation/vfx.tres`, type `VfxConfig`, referenced as `BattlePresentationConfig.vfx`; all numbers and colors are data, re-read on F9): every landed hit gets a star burst, an impact ring and, on heavy hits, crits and ultimates, a crossing slash and radial speed lines; camera shake scales with the share of max HP lost; crits add a yellow-white screen flash and a bigger damage-number pop. A hero's ultimate plays a short cinematic (`EffectsPlayer.ultimate_cinematic`, about 1 s): spotlight dim and speed lines from `game/battle/vfx_overlay.gdshader`, camera dolly toward the hero, a big burst and the hero name as a tilted banner. It is skipped under `--autoplay` and awaited inside `_present`, so event order is unchanged. Statuses: heal sparkles, a shield bubble (`vfx_bubble.gdshader`) that flashes on absorb, bleed drips and a red tick flash, attack/defense arrows, a taunt ring; each has a burst when applied and a light looping aura while it lasts (`status_applied` / `status_removed` / `clear_auras`). Hook for later boss moments: `EffectsPlayer.play_named_effect(id, position)` plays an `EffectStyle` registered in `VfxConfig.named_effects`. Preview one effect: `tools/screenshot.sh out.png res://game/battle/battle.tscn 55 --vfx=<hit|heavy|crit|ult|heal|shield|shieldhit|bleed|bleedtick|atkup|defdown|taunt>@-1` (the frame count picks the moment; `@<seconds>` freezes the game, but frozen particles do not draw).
+
 ## Audio
 `AudioHub` (`game/audio/audio_hub.gd`) is a node the first scene creates under the tree root (no autoload). It plays sound effects from a pool of players, loops music with a crossfade (chosen by the current scene), wires click/hover sounds onto every button, and owns the `Music` and `SFX` buses. What plays and how loud is data: `content/audio/audio.tres` (`AudioMap`). Battle sounds are triggered from `battle.gd` while it plays back events (the sim knows nothing about sound).
+
+## Stages (battle environments)
+A `StageData` file in `content/stages/` describes one environment: sky colours, ambient and sun light, fog, floor colour (plain or checker), a list of `StageProp` placeholder shapes (box, cylinder, sphere, cone, optionally glowing) and optional drifting particles. `StageBuilder` (`game/battle/stage_builder.gd`) builds it into nodes under a `Stage` node of the battle scene and sets the scene's environment and sun; the old flat look is kept as the fallback when no stage applies. `battle.gd` picks the stage per fight: endless mode cycles `EndlessConfig.stages` by wave, run mode picks `RunConfig.stages` by node id and uses `RunConfig.boss_stage` for the boss node. `--stage=<id>` on the command line forces one (for screenshots). Props stay behind and beside the battle positions so they never hide the units or the UI.

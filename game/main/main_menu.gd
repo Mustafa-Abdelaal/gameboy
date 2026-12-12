@@ -6,6 +6,8 @@ const TEAM_SELECT_SCENE := "res://game/main/team_select.tscn"
 const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
 @onready var _start_button: Button = %StartButton
+@onready var _run_button: Button = %RunButton
+@onready var _hub_button: Button = %HubButton
 @onready var _options_button: Button = %OptionsButton
 @onready var _quit_button: Button = %QuitButton
 
@@ -21,13 +23,25 @@ func _apply_saved_settings() -> void:
 	if s["fullscreen"]:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	elif s["window_width"] > 0 and s["window_height"] > 0:
-		DisplayServer.window_set_size(Vector2i(s["window_width"], s["window_height"]))
+		WindowFit.apply(s["window_width"])
 
 
 func _ready() -> void:
 	_apply_saved_settings()
 	AudioHub.get_hub(get_tree())
+	RunSession.clear()  # no node-map run goes on once you are in the menu
 	_start_button.pressed.connect(_on_start_pressed)
+	_run_button.pressed.connect(_on_run_pressed)
+	_hub_button.pressed.connect(func() -> void: get_tree().change_scene_to_file(RunSession.HUB_SCENE))
+	if SaveStore.has_run():
+		var cont := Button.new()
+		cont.text = "Continue"
+		cont.custom_minimum_size = _run_button.custom_minimum_size
+		cont.add_theme_font_size_override("font_size", 32)  # tune-ok
+		cont.pressed.connect(_on_continue_pressed)
+		_run_button.get_parent().add_child(cont)
+		_run_button.get_parent().move_child(cont, _run_button.get_index())
+		cont.grab_focus.call_deferred()
 	_options_button.pressed.connect(_on_options_pressed)
 	_quit_button.pressed.connect(_on_quit_pressed)
 	_start_button.grab_focus()
@@ -35,6 +49,27 @@ func _ready() -> void:
 
 func _on_start_pressed() -> void:
 	get_tree().change_scene_to_file(TEAM_SELECT_SCENE)
+
+func _on_run_pressed() -> void:
+	if not SaveStore.has_run():
+		get_tree().change_scene_to_file(RunSession.DIFFICULTY_SCENE)
+		return
+	var dialog := ConfirmationDialog.new()
+	dialog.dialog_text = "Abandon the saved run?"
+	dialog.ok_button_text = "Abandon"
+	dialog.confirmed.connect(func() -> void:
+		SaveStore.delete_run()
+		get_tree().change_scene_to_file(RunSession.DIFFICULTY_SCENE))
+	add_child(dialog)
+	dialog.popup_centered()
+
+
+func _on_continue_pressed() -> void:
+	if RunSession.resume():
+		get_tree().change_scene_to_file(RunSession.resume_scene())
+	else:
+		get_tree().change_scene_to_file(RunSession.MENU_SCENE)
+
 
 func _on_options_pressed() -> void:
 	var options := OPTIONS_SCENE.instantiate()

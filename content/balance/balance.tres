@@ -17,3 +17,5 @@ energy_on_hit_taken = 10
 enemy_field_size = 5
 action_queue_max = 20
 support_buff_warn_total = 0.5
+follow_up_turns_per_break = 1
+follow_up_chain_limit = 1

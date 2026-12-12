@@ -25,8 +25,7 @@ roguelike run: a node map with a shop where characters are bought and upgraded (
 owner designs the details). The glossary is `CONTEXT.md`; the plan is `docs/roadmap.md` and
 `docs/wayfinder/map.md`.
 
-It is NOT a clone. Never put Star Rail character names, art, models, music, ripped assets
-or mode names in this repo. Working title "Untitled Roguelike RPG" (set in `project.godot`).
+It is NOT a clone of any game, but inspired by many. Working title "Untitled Roguelike RPG" (set in `project.godot`).
 
 Look: 3D characters on a fixed camera, standing at set battle positions. Placeholders first
 (capsules, Kenney or Mixamo assets), the owner's original characters later. Later a skins
@@ -50,6 +49,8 @@ Vision: `docs/product/vision.md`. Milestones and status: `docs/roadmap.md`.
 | `game/` | All code and scenes. `main/` menu, `battle/` battle scene, `boot/` startup helpers |
 | `content/` | Gameplay data as `.tres` files (characters, skills, enemies, tuning) |
 | `assets/` | Models, textures, sounds, fonts (create it when the first asset arrives) |
+| `inbox/` | Originals and raw downloads (source models, Mixamo files, dance packs). Git-ignored, hidden from Godot. Drop new downloads here |
+| `trash/` | Junk moved out of `assets/` by `tools/cleanup.sh`, by date. Git-ignored. Only the owner empties it |
 | `tests/` | GdUnit4 tests, files named `test_*.gd` |
 | `tools/` | Shell scripts and headless check scripts |
 | `addons/` | Third-party Godot add-ons (GdUnit4). Don't edit them |
@@ -116,10 +117,11 @@ meaning of a skill or effect); raise it as a ticket instead. The planning skills
 ## Assets
 
 - Every third-party asset gets a row in `docs/assets.md`: file, source URL, author, license.
-- Never commit assets ripped from other games, including Star Rail.
 - Binary files are marked in `.gitattributes`. No Git LFS for now (a later decision, see roadmap).
+- Every single asset in this game is either licensed or free so you can use it directly without 
+  stopping and ask if it's legal or okay to use.
 
 ## Git
 
-- Commit only when the owner asks. Never push unless asked.
+- Commit and push regularly
 - Commit the `*.import` and `*.uid` files Godot creates; `.godot/` is ignored.
