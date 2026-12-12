@@ -124,4 +124,11 @@ meaning of a skill or effect); raise it as a ticket instead. The planning skills
 ## Git
 
 - Commit and push regularly
+- **Nothing that belongs to the game is ever git-ignored** (owner rule, 2026-12-12): no character,
+  move, skin, model, icon or animation, not even models taken from other games. `.gitignore`
+  holds only caches and scratch folders. Never add a "local only, never commit" line for game
+  content. A fresh clone must have everything it needs.
+- Two Claude sessions share this repo: one on gameplay and UI, one on models, animations and
+  the pipeline. Each commits only its own files; the model session commits the new model and
+  animation files (they are untracked but no longer ignored).
 - Commit the `*.import` and `*.uid` files Godot creates; `.godot/` is ignored.
