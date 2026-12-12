@@ -198,3 +198,6 @@ extends Resource
 
 ## The anime-style effect look (star bursts, ultimate cinematic, status effects): content/presentation/vfx.tres.
 @export var vfx: VfxConfig
+
+## The 2D HUD look (turn rail, cards, action bar, pips, target marks, banners): content/presentation/battle_hud.tres.
+@export var hud: HudConfig

@@ -1,0 +1,136 @@
+class_name HudConfig
+extends Resource
+## Look and timing of the in-battle 2D HUD (turn rail, party cards, action bar, skill-point
+## pips, target marks, banners). Values live in content/presentation/battle_hud.tres.
+## Sizes are in design pixels (the game is laid out for 1920x1080 and stretched).
+
+@export_group("Panels")
+@export var panel_color: Color
+@export var panel_border_color: Color
+@export var panel_border_width: int
+@export var panel_radius: int
+@export var text_color: Color
+@export var dim_text_color: Color
+@export var outline_color: Color
+@export var outline_size: int
+@export var screen_margin: int
+
+@export_group("Turn rail")
+@export var rail_top: float
+@export var rail_icon_size: float
+@export var rail_current_size: float
+@export var rail_gap: float
+@export var rail_name_width: float
+@export var rail_slide_time: float
+@export var rail_font_size: int
+@export var rail_name_font_size: int
+@export var rail_speed_font_size: int
+@export var rail_party_color: Color
+@export var rail_enemy_color: Color
+@export var rail_back_alpha: float
+@export var rail_title: String
+
+@export_group("Party cards")
+@export var card_size: Vector2
+@export var card_gap: float
+@export var card_portrait_size: float
+@export var card_ring_width: float
+@export var card_name_font_size: int
+@export var card_hp_height: float
+@export var card_hp_font_size: int
+@export var card_active_color: Color
+@export var card_idle_border_color: Color
+@export var card_dead_alpha: float
+@export var ring_empty_color: Color
+@export var ult_pill_size: Vector2
+@export var ult_font_size: int
+@export var ult_pulse_time: float
+@export var ult_glow_width: float
+@export var hotkey_font_size: int
+@export var ult_hotkeys: PackedStringArray
+
+@export_group("Bars")
+@export var hp_trail_color: Color
+@export var hp_heal_color: Color
+@export var hp_fill_time: float
+@export var hp_trail_delay: float
+@export var hp_trail_time: float
+@export var hp_low_share: float
+@export var hp_low_color: Color
+
+@export_group("Action bar")
+@export var action_size: Vector2
+@export var action_gap: float
+@export var action_font_size: int
+@export var action_small_font_size: int
+@export var action_icon_size: float
+@export var action_normal_color: Color
+@export var action_hover_color: Color
+@export var action_selected_color: Color
+@export var action_disabled_color: Color
+@export var action_border_color: Color
+@export var action_selected_border_color: Color
+@export var action_pop_time: float
+@export var action_pop_stagger: float
+@export var action_pop_scale: float
+@export var action_fade_time: float
+@export var action_hotkeys: PackedStringArray
+@export var swap_hotkey: String
+@export var cost_dot_size: float
+@export var cost_spend_color: Color
+@export var cost_gain_color: Color
+@export var tooltip_width: float
+@export var tooltip_font_size: int
+
+@export_group("Skill points")
+@export var pip_size: float
+@export var pip_gap: float
+@export var pip_filled_color: Color
+@export var pip_empty_color: Color
+@export var pip_flash_color: Color
+@export var pip_pulse_time: float
+@export var pip_pulse_scale: float
+@export var pip_caption: String
+@export var pip_caption_font_size: int
+
+@export_group("Hint line")
+@export var hint_width: float
+@export var hint_font_size: int
+@export var actor_font_size: int
+@export var confirm_font_size: int
+@export var choose_hint: String
+
+@export_group("Target marks")
+@export var bracket_length: float
+@export var bracket_width: float
+@export var bracket_pad: float
+@export var bracket_pulse_time: float
+@export var bracket_pulse_amount: float
+@export var bracket_valid_color: Color
+@export var bracket_picked_color: Color
+@export var bracket_hover_color: Color
+@export var plate_width: float
+@export var plate_top: float
+@export var plate_name_font_size: int
+@export var plate_font_size: int
+@export var plate_slide: float
+@export var plate_time: float
+
+@export_group("Enemy tags")
+@export var tag_width: float
+@export var tag_bar_height: float
+@export var tag_name_font_size: int
+@export var tag_outline_size: int
+@export var tag_back_name_alpha: float
+
+@export_group("Banners")
+@export var banner_top: float
+@export var banner_top_boss: float
+@export var banner_slide: float
+@export var banner_in_time: float
+@export var banner_out_time: float
+@export var banner_font_size: int
+@export var banner_color: Color
+@export var banner_accent_color: Color
+@export var toast_accent_color: Color
+@export var toast_color: Color

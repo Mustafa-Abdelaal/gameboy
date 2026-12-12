@@ -262,6 +262,13 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
 - Pause (`PauseMenu` in `battle.tscn`, script `game/main/pause_menu.gd`): Escape sets
   `get_tree().paused`; the menu has `process_mode` Always so it still works. Resume, Options, Give up
   (`EndlessRun.abandon()`, then the end screen with the result so far).
+- Battle HUD (2026-12-12 rework, HSR style): `battle.gd` builds it in code (`_build_hud`) from `HudConfig`
+  (`content/presentation/battle_hud.tres`, every size, color and time). Top-left `TurnRail` (sliding portraits, speed,
+  big current actor); bottom-left `HeroCard`s (portrait with energy ring, `TrailBar` HP with a lagging damage trail,
+  ULT pill with hotkey; back row above); bottom-right the hint, `SkillPips` and the `ActionButton` bar (icon, cost
+  diamonds, hotkeys 1-4, Tab swaps, Q/W/E/R fire ultimates); `TargetMarks` brackets and a `TargetPlate` for the
+  hovered or picked target. Arrow keys cycle targets, Enter confirms, Escape backs out of target mode (then pauses).
+  The older text below describes the layout before this rework.
 - Battle screen layout (HUD in `battle.tscn`): turn order is a vertical strip on the left edge; wave,
   waiting count and the "move total" (sum of all hits of the current move, held for
   `move_total_hold` seconds after the last hit) top right; the bottom bar has one `HeroCard`

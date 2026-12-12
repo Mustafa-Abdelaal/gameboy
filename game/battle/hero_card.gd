@@ -1,94 +1,228 @@
 class_name HeroCard
 extends Button
-## One front-row hero in the bottom-left: name, HP bar, energy bar. When the
-## energy is full it turns the ready color and shows "ULT"; clicking it asks
-## the battle to fire the ultimate (the battle checks with the sim).
+## One hero's card along the bottom-left: portrait with an energy ring around it (the ring glows
+## and pulses when the ultimate is ready, with a "Q ULT" button on it), name, HP bar with a
+## lagging damage trail, status chips. The hero whose turn it is has a gold edge; a fallen hero is
+## greyed. Pressing the card fires a ready ultimate (the battle checks with the sim) or, while
+## swapping, picks this hero. Back-row heroes use a small card (name and thin bar only).
 
 var unit: Combatant
 var ult_ready := false
 var _shown_hp := 0
 var _shown_energy := 0
 var _config: BattlePresentationConfig
-var _hp: ProgressBar
-var _energy: ProgressBar
+var _hud: HudConfig
+var _hp: TrailBar
 var _name: Label
-var _ult: Label
+var _ring: EnergyRing
+var _pill: Button
 var _compact := false
+var _active := false
+var _hotkey := ""
 var chips: StatusChips
 
 
-func setup(combatant: Combatant, presentation: BattlePresentationConfig) -> void:
+func setup(combatant: Combatant, presentation: BattlePresentationConfig, hotkey := "") -> void:
 	unit = combatant
 	_config = presentation
-	custom_minimum_size = Vector2(170, 110)  # tune-ok
+	_hud = presentation.hud
+	_hotkey = hotkey
+	custom_minimum_size = _hud.card_size
 	focus_mode = Control.FOCUS_NONE
-	var box := VBoxContainer.new()
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(box)
-	_name = Label.new()
-	_name.text = unit.display_name
-	_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_child(_name)
-	_hp = _bar(box, presentation.party_hp_color)
-	_energy = _bar(box, presentation.energy_color)
-	_ult = Label.new()
-	_ult.text = ""
-	_ult.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_child(_ult)
+	set_meta("no_fx", true)
+	var margin := MarginContainer.new()
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "top", "right", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 8)  # tune-ok
+	add_child(margin)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 10)  # tune-ok
+	margin.add_child(row)
+	_ring = EnergyRing.new()
+	_ring.setup(unit, _hud, presentation)
+	row.add_child(_ring)
+	_pill = Button.new()
+	_pill.set_meta("no_fx", true)
+	_pill.focus_mode = Control.FOCUS_NONE
+	_pill.custom_minimum_size = _hud.ult_pill_size
+	_pill.size = _hud.ult_pill_size
+	_pill.add_theme_font_size_override("font_size", _hud.ult_font_size)
+	_pill.add_theme_color_override("font_color", _hud.outline_color)
+	_pill.add_theme_color_override("font_hover_color", _hud.outline_color)
+	_pill.add_theme_color_override("font_pressed_color", _hud.outline_color)
+	_pill.add_theme_color_override("font_disabled_color", _hud.dim_text_color)
+	var pill_style := HudKit.panel_style(_hud, presentation.ult_ready_color, _hud.pip_flash_color, 2)  # tune-ok
+	_pill.add_theme_stylebox_override("normal", pill_style)
+	_pill.add_theme_stylebox_override("hover", pill_style)
+	_pill.add_theme_stylebox_override("pressed", pill_style)
+	_pill.add_theme_stylebox_override("disabled", HudKit.panel_style(_hud, _hud.ring_empty_color, _hud.card_idle_border_color, 2))  # tune-ok
+	_pill.pressed.connect(func() -> void: pressed.emit())
+	_pill.visible = false
+	_ring.add_child(_pill)
+	_ring.pill = _pill
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_theme_constant_override("separation", 3)  # tune-ok
+	row.add_child(column)
+	_name = HudKit.label(_hud, unit.display_name, _hud.card_name_font_size)
+	_name.clip_text = true
+	column.add_child(_name)
+	_hp = TrailBar.new()
+	_hp.setup(_hud, presentation.party_hp_color, presentation.bar_background_color, _hud.card_hp_height, _hud.card_hp_font_size, true)
+	column.add_child(_hp)
 	chips = StatusChips.new()
-	box.add_child(chips)
-	chips.setup(presentation)
+	column.add_child(chips)
+	chips.setup(presentation, true)
 	set_hp(unit.hp, unit.max_hp)
-	set_energy(unit.energy, unit.max_energy)
+	set_energy(unit.energy, unit.max_energy, false)
+	_apply_style()
 
 
-## Back-row look: a smaller card (size and font from the presentation config)
-## with the ULT tag on the name line.
+## Back-row look: a smaller card (size and font from the presentation config), no portrait.
 func set_compact(on: bool) -> void:
 	_compact = on
-	custom_minimum_size = _config.back_card_size if on else Vector2(170, 110)  # tune-ok
-	var bar_height := _config.back_card_bar_height if on else 14.0  # tune-ok
-	_hp.custom_minimum_size.y = bar_height
-	_energy.custom_minimum_size.y = bar_height
+	custom_minimum_size = _config.back_card_size if on else _hud.card_size
+	_ring.visible = not on
+	_hp.custom_minimum_size.y = _config.back_card_bar_height if on else _hud.card_hp_height
+	_hp.font_size = 0 if on else _hud.card_hp_font_size
+	_hp.queue_redraw()
 	if on:
 		_name.add_theme_font_size_override("font_size", _config.back_card_font_size)
 	else:
-		_name.remove_theme_font_size_override("font_size")
-	_ult.visible = not on
-	chips.setup(_config, on)
+		_name.add_theme_font_size_override("font_size", _hud.card_name_font_size)
+	chips.setup(_config, true)
 	_refresh()
 
 
-func _bar(parent: Control, color: Color) -> ProgressBar:
-	var bar := ProgressBar.new()
-	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(0, 14)  # tune-ok
-	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = color
-	bar.add_theme_stylebox_override("fill", fill)
-	parent.add_child(bar)
-	return bar
+func set_hotkey(hotkey: String) -> void:
+	_hotkey = hotkey
+	_refresh()
+
+
+func set_active(on: bool) -> void:
+	_active = on
+	_apply_style()
 
 
 func set_hp(value: int, max_value: int) -> void:
 	_shown_hp = value
-	_hp.max_value = max_value
-	_hp.value = value
+	_hp.set_value(float(value), float(max_value))
 	_refresh()
 
 
-func set_energy(value: int, max_value: int) -> void:
+func set_energy(value: int, max_value: int, animate := true) -> void:
 	_shown_energy = value
-	_energy.max_value = max_value
-	_energy.value = value
+	_ring.set_energy(value, max_value, animate)
 	_refresh()
+
+
+func _apply_style() -> void:
+	var border := _hud.card_idle_border_color
+	if ult_ready:
+		border = _config.ult_ready_color
+	if _active:
+		border = _hud.card_active_color
+	var style := HudKit.panel_style(_hud, _hud.panel_color, border, 0)
+	if _active:
+		style.set_border_width_all(_hud.panel_border_width * 2)  # tune-ok
+		style.bg_color = _hud.panel_color.lightened(0.12)  # tune-ok
+	for state in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+		add_theme_stylebox_override(state, style)
 
 
 func _refresh() -> void:
 	var ult := unit.move_of_kind(MoveData.Kind.ULTIMATE)
 	ult_ready = _shown_hp > 0 and ult != null and _shown_energy >= ult.energy_cost
-	_ult.text = "ULT" if ult_ready else ""
+	_ring.set_ready(ult_ready)
+	_pill.visible = ult_ready and not _compact
+	_pill.text = "%s  ULT" % _hotkey if _hotkey != "" else "ULT"
 	_name.text = unit.display_name + ("  ULT" if _compact and ult_ready else "")
-	modulate = _config.ult_ready_color if ult_ready else (Color.WHITE if _shown_hp > 0 else Color(1, 1, 1, 0.4))  # tune-ok
+	modulate = Color(1, 1, 1, 1) if _shown_hp > 0 else Color(0.6, 0.6, 0.6, _hud.card_dead_alpha)  # tune-ok
+	_apply_style()
+
+
+## The portrait circle with the energy ring around it. Draws the ring filled to the energy share,
+## and a pulsing glow ring while the ultimate is ready. Holds the ULT pill at its bottom.
+class EnergyRing extends Control:
+	var pill: Button
+	var _hud: HudConfig
+	var _color_ring: Color
+	var _portrait: Color
+	var _initial := ""
+	var _texture: Texture2D
+	var _ready_color: Color
+	var share := 0.0:
+		set(v):
+			share = v
+			queue_redraw()
+	var glow := 0.0:
+		set(v):
+			glow = v
+			queue_redraw()
+	var _ready := false
+	var _tween: Tween
+	var _glow_tween: Tween
+
+	func setup(unit: Combatant, hud: HudConfig, config: BattlePresentationConfig) -> void:
+		_hud = hud
+		_color_ring = config.energy_color
+		_ready_color = config.ult_ready_color
+		_portrait = HudKit.portrait_color(unit, hud, config.turn_strip_fallback_color)
+		_initial = HudKit.initial(unit)
+		if unit.skin != null:
+			_texture = unit.skin.portrait
+		var total := hud.card_portrait_size + hud.ult_glow_width * 2.0 + hud.card_ring_width * 2.0  # tune-ok
+		custom_minimum_size = Vector2(total, total)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		resized.connect(_place_pill)
+
+	func set_energy(value: int, max_value: int, animate: bool) -> void:
+		var target := float(value) / float(maxi(max_value, 1))  # tune-ok
+		if _tween != null:
+			_tween.kill()
+		if not animate or not is_inside_tree():
+			share = target
+			return
+		_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_tween.tween_property(self, "share", target, _hud.hp_trail_time)
+
+	func set_ready(on: bool) -> void:
+		if on == _ready:
+			return
+		_ready = on
+		if _glow_tween != null:
+			_glow_tween.kill()
+		if on and is_inside_tree():
+			_glow_tween = create_tween().set_loops()
+			_glow_tween.tween_property(self, "glow", 1.0, _hud.ult_pulse_time * 0.5).set_trans(Tween.TRANS_SINE)  # tune-ok
+			_glow_tween.tween_property(self, "glow", 0.0, _hud.ult_pulse_time * 0.5).set_trans(Tween.TRANS_SINE)  # tune-ok
+		else:
+			glow = 0.0
+
+	func _place_pill() -> void:
+		if pill != null:
+			pill.position = Vector2((size.x - pill.size.x) / 2.0, size.y - pill.size.y * 0.75)  # tune-ok
+
+	func _draw() -> void:
+		var center := size / 2.0  # tune-ok
+		var radius := _hud.card_portrait_size / 2.0  # tune-ok
+		var ring_radius := radius + _hud.card_ring_width / 2.0 + 2.0  # tune-ok
+		if _ready:
+			draw_arc(center, ring_radius + _hud.ult_glow_width * 0.5, 0.0, TAU, 48, Color(_ready_color, 0.25 + 0.5 * glow), _hud.ult_glow_width * (1.0 + glow * 0.5), true)  # tune-ok
+		draw_arc(center, ring_radius, 0.0, TAU, 48, _hud.ring_empty_color, _hud.card_ring_width, true)  # tune-ok
+		if share > 0.0:
+			draw_arc(center, ring_radius, -PI / 2.0, -PI / 2.0 + TAU * share, 48, _ready_color if _ready else _color_ring, _hud.card_ring_width, true)  # tune-ok
+		draw_circle(center, radius, _portrait.darkened(0.25))  # tune-ok
+		if _texture != null:
+			draw_texture_rect(_texture, Rect2(center - Vector2.ONE * radius, Vector2.ONE * radius * 2.0), false)  # tune-ok
+		else:
+			var font := get_theme_default_font()
+			var font_size := int(radius * 1.2)  # tune-ok
+			var text_size := font.get_string_size(_initial, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+			var at := center + Vector2(-text_size.x / 2.0, text_size.y / 3.0)  # tune-ok
+			draw_string_outline(font, at, _initial, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, _hud.outline_size, _hud.outline_color)
+			draw_string(font, at, _initial, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, _hud.text_color)

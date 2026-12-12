@@ -1,0 +1,232 @@
+class_name ActionButton
+extends Button
+## One large action button in the bottom-right bar: a drawn icon, the move name, its skill-point
+## cost as diamonds (blue = spends, green = gives), the hit count and a hotkey badge. It is
+## greyed when the squad cannot pay, gold when selected, and shows the move text in a tooltip.
+## The battle gives it a move with show_move(); the bar pops it in when a turn starts.
+
+enum Glyph { BASIC, LIGHT, HEAVY, SIGNATURE, SWAP }
+
+var skill: MoveData
+var _hud: HudConfig
+var _glyph: Glyph
+var _title: String
+var _icon: Icon
+var _name: Label
+var _detail: Label
+var _cost: CostDots
+var _badge: Label
+var _unaffordable := false
+
+
+func setup(hud: HudConfig, glyph: Glyph, title: String, hotkey: String) -> void:
+	_hud = hud
+	_glyph = glyph
+	_title = title
+	custom_minimum_size = hud.action_size
+	focus_mode = Control.FOCUS_NONE
+	toggle_mode = true
+	clip_text = false
+	set_meta("no_fx", true)  # this button animates itself
+	var margin := MarginContainer.new()
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "top", "right", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 10)  # tune-ok
+	add_child(margin)
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_theme_constant_override("separation", 4)  # tune-ok
+	margin.add_child(column)
+	var top := HBoxContainer.new()
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.add_theme_constant_override("separation", 8)  # tune-ok
+	column.add_child(top)
+	_icon = Icon.new()
+	_icon.setup(hud, glyph)
+	top.add_child(_icon)
+	_name = HudKit.label(hud, title, hud.action_font_size)
+	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_name.max_lines_visible = 2  # tune-ok
+	top.add_child(_name)
+	_detail = HudKit.label(hud, "", hud.action_small_font_size, hud.dim_text_color)
+	_detail.clip_text = true
+	column.add_child(_detail)
+	_cost = CostDots.new()
+	_cost.setup(hud)
+	_cost.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(_cost)
+	_badge = HudKit.label(hud, hotkey, hud.hotkey_font_size, hud.dim_text_color)
+	_badge.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_badge.offset_left = -(_badge.get_combined_minimum_size().x + 12.0)  # tune-ok
+	_badge.offset_top = 4.0  # tune-ok
+	_badge.offset_right = -8.0  # tune-ok
+	_badge.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	add_child(_badge)
+	_apply_styles()
+	resized.connect(func() -> void: pivot_offset = size / 2.0)  # tune-ok
+
+
+## Fills the button with `move` (null = this slot is not used by the hero).
+func show_move(move: MoveData, kind_name: String, usable: bool, selected: bool, skill_points: int) -> void:
+	skill = move
+	_unaffordable = move != null and not usable
+	disabled = move == null or not usable
+	set_pressed_no_signal(selected)
+	if move == null:
+		_name.text = kind_name
+		_detail.text = ""
+		_cost.set_cost(0, false, 0)
+		tooltip_text = ""
+		return
+	var tag := " (placeholder)"
+	var move_name := move.display_name.replace(tag, "")
+	_name.text = move_name
+	var parts := PackedStringArray()
+	parts.append(kind_name)
+	if move.hit_count() > 0:
+		parts.append("%d hit%s" % [move.hit_count(), "" if move.hit_count() == 1 else "s"])
+	if move.display_name.ends_with(tag):
+		parts.append("placeholder")
+	_detail.text = " | ".join(parts)
+	_cost.set_cost(move.skill_point_change, _unaffordable, skill_points)
+	tooltip_text = move.description if move.description != "" else move_name
+
+
+## The Swap button: no move, only an on/off look.
+func show_swap(enabled: bool, selected: bool) -> void:
+	skill = null
+	_unaffordable = false
+	disabled = not enabled
+	set_pressed_no_signal(selected)
+	_name.text = _title
+	_detail.text = "with a back-row hero"
+	_cost.set_cost(0, false, 0)
+	tooltip_text = "Swap places with a back-row hero."
+
+
+## Pop-in when the turn starts: grows from a smaller size with a small bounce and fades in.
+func pop_in(delay: float) -> void:
+	scale = Vector2.ONE * _hud.action_pop_scale
+	modulate.a = 0.0
+	var tween := create_tween().set_parallel()
+	tween.tween_property(self, "scale", Vector2.ONE, _hud.action_pop_time).set_delay(delay).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "modulate:a", 1.0, _hud.action_pop_time * 0.6).set_delay(delay)  # tune-ok
+
+
+func _apply_styles() -> void:
+	var normal := _style(_hud.action_normal_color, _hud.action_border_color)
+	add_theme_stylebox_override("normal", normal)
+	add_theme_stylebox_override("hover", _style(_hud.action_hover_color, _hud.pip_flash_color))
+	add_theme_stylebox_override("pressed", _style(_hud.action_selected_color, _hud.action_selected_border_color))
+	add_theme_stylebox_override("hover_pressed", _style(_hud.action_selected_color, _hud.action_selected_border_color))
+	add_theme_stylebox_override("disabled", _style(_hud.action_disabled_color, _hud.card_idle_border_color))
+	add_theme_stylebox_override("focus", _style(_hud.action_hover_color, _hud.pip_flash_color))
+
+
+func _style(bg: Color, border: Color) -> StyleBoxFlat:
+	var style := HudKit.panel_style(_hud, bg, border, 0)
+	style.set_border_width_all(_hud.panel_border_width + 1)  # tune-ok
+	return style
+
+
+func _make_custom_tooltip(for_text: String) -> Object:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", HudKit.panel_style(_hud, _hud.panel_color, _hud.action_selected_border_color, 12))  # tune-ok
+	var box := VBoxContainer.new()
+	panel.add_child(box)
+	box.add_child(HudKit.label(_hud, _name.text, _hud.tooltip_font_size + 4))  # tune-ok
+	var body := Label.new()
+	body.text = for_text
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.custom_minimum_size.x = _hud.tooltip_width
+	body.add_theme_font_size_override("font_size", _hud.tooltip_font_size)
+	body.add_theme_color_override("font_color", _hud.text_color)
+	box.add_child(body)
+	if skill != null and skill.skill_point_change != 0:
+		var cost := "Spends %d skill point%s" % [-skill.skill_point_change, "" if skill.skill_point_change == -1 else "s"] if skill.skill_point_change < 0 else "Gives %d skill point%s" % [skill.skill_point_change, "" if skill.skill_point_change == 1 else "s"]
+		box.add_child(HudKit.label(_hud, cost, _hud.tooltip_font_size, _hud.cost_spend_color if skill.skill_point_change < 0 else _hud.cost_gain_color))
+	return panel
+
+
+## The move's drawn symbol: slashes for basic and light, a big smash for heavy, a star for the
+## signature, two arrows for swap. Placeholder art in the style of a mobile-RPG skill icon.
+class Icon extends Control:
+	var _hud: HudConfig
+	var _glyph: ActionButton.Glyph
+
+	func setup(hud: HudConfig, glyph: ActionButton.Glyph) -> void:
+		_hud = hud
+		_glyph = glyph
+		custom_minimum_size = Vector2.ONE * hud.action_icon_size
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var s := _hud.action_icon_size
+		var c := size / 2.0  # tune-ok
+		draw_circle(c, s * 0.5, _hud.panel_color.darkened(0.4))  # tune-ok
+		draw_arc(c, s * 0.5 - 1.0, 0.0, TAU, 32, _hud.action_border_color, 2.0, true)  # tune-ok
+		var col := _hud.text_color
+		match _glyph:
+			ActionButton.Glyph.BASIC:
+				draw_line(c + Vector2(-0.22, 0.22) * s, c + Vector2(0.22, -0.22) * s, col, 4.0, true)  # tune-ok
+			ActionButton.Glyph.LIGHT:
+				draw_line(c + Vector2(-0.26, 0.12) * s, c + Vector2(0.12, -0.26) * s, col, 3.5, true)  # tune-ok
+				draw_line(c + Vector2(-0.12, 0.26) * s, c + Vector2(0.26, -0.12) * s, col, 3.5, true)  # tune-ok
+			ActionButton.Glyph.HEAVY:
+				draw_line(c + Vector2(-0.26, 0.26) * s, c + Vector2(0.26, -0.26) * s, col, 8.0, true)  # tune-ok
+				draw_line(c + Vector2(-0.26, -0.1) * s, c + Vector2(0.1, 0.26) * s, _hud.card_active_color, 3.0, true)  # tune-ok
+			ActionButton.Glyph.SIGNATURE:
+				var star := PackedVector2Array()
+				for i in 8:  # tune-ok
+					var radius := s * (0.34 if i % 2 == 0 else 0.13)  # tune-ok
+					var angle := -PI / 2.0 + i * TAU / 8.0  # tune-ok
+					star.append(c + Vector2(cos(angle), sin(angle)) * radius)
+				draw_colored_polygon(star, _hud.card_active_color)
+			ActionButton.Glyph.SWAP:
+				draw_line(c + Vector2(-0.26, -0.1) * s, c + Vector2(0.24, -0.1) * s, col, 3.0, true)  # tune-ok
+				draw_line(c + Vector2(0.24, -0.1) * s, c + Vector2(0.12, -0.2) * s, col, 3.0, true)  # tune-ok
+				draw_line(c + Vector2(0.26, 0.1) * s, c + Vector2(-0.24, 0.1) * s, col, 3.0, true)  # tune-ok
+				draw_line(c + Vector2(-0.24, 0.1) * s, c + Vector2(-0.12, 0.2) * s, col, 3.0, true)  # tune-ok
+
+
+## The cost row: one diamond per skill point spent (blue) or gained (green, with a plus sign).
+class CostDots extends Control:
+	var _hud: HudConfig
+	var _change := 0
+	var _unaffordable := false
+	var _have := 0
+
+	func setup(hud: HudConfig) -> void:
+		_hud = hud
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		custom_minimum_size.y = hud.cost_dot_size * 2.0  # tune-ok
+
+	func set_cost(change: int, unaffordable: bool, have: int) -> void:
+		_change = change
+		_unaffordable = unaffordable
+		_have = have
+		queue_redraw()
+
+	func _draw() -> void:
+		var half := _hud.cost_dot_size / 2.0  # tune-ok
+		var y := size.y / 2.0  # tune-ok
+		var count := absi(_change)
+		if count == 0:
+			draw_string(get_theme_default_font(), Vector2(0, y + half + 2.0), "no SP", HORIZONTAL_ALIGNMENT_LEFT, -1, _hud.action_small_font_size, _hud.dim_text_color)  # tune-ok
+			return
+		var spend := _change < 0
+		var color := _hud.cost_spend_color if spend else _hud.cost_gain_color
+		if _unaffordable:
+			color = _hud.hp_low_color
+		for i in count:
+			var center := Vector2(half + i * (_hud.cost_dot_size + 5.0), y)  # tune-ok
+			if spend and i >= _have:
+				draw_polyline(HudKit.diamond(center, half) + PackedVector2Array([center + Vector2(0, -half)]), color, 2.0, true)  # tune-ok
+			else:
+				draw_colored_polygon(HudKit.diamond(center, half), color)
+		if not spend:
+			draw_string(get_theme_default_font(), Vector2(count * (_hud.cost_dot_size + 5.0) + 4.0, y + half), "+%d SP" % count, HORIZONTAL_ALIGNMENT_LEFT, -1, _hud.action_small_font_size, color)  # tune-ok
+		elif _unaffordable:
+			draw_string(get_theme_default_font(), Vector2(count * (_hud.cost_dot_size + 5.0) + 4.0, y + half), "needs %d SP" % count, HORIZONTAL_ALIGNMENT_LEFT, -1, _hud.action_small_font_size, color)  # tune-ok

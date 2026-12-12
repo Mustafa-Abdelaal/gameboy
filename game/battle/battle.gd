@@ -18,7 +18,6 @@ const MENU_SCENE := "res://game/main/main_menu.tscn"
 const TEAM_SELECT_SCENE := "res://game/main/team_select.tscn"
 const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
 const STATUS_SCENE := preload("res://game/battle/unit_status.tscn")
-const TURN_ENTRY_SCENE := preload("res://game/battle/turn_entry.tscn")
 const AUTOPLAY_ARG := "--autoplay="
 const STAGE_ARG := "--stage="
 
@@ -81,18 +80,10 @@ var _cam_tween: Tween
 @onready var _units_root: Node3D = %Units
 @onready var _status_layer: Control = %StatusLayer
 @onready var _number_layer: Control = %NumberLayer
-@onready var _turn_strip: BoxContainer = %TurnStrip
 @onready var _banner: Label = %Banner
 @onready var _toast: Label = %Toast
-@onready var _actor_label: Label = %ActorLabel
-@onready var _skill_points_label: Label = %SkillPointsLabel
-@onready var _hint_label: Label = %HintLabel
-@onready var _action_buttons: Array[Button] = [%BasicButton, %LightButton, %HeavyButton, %SignatureButton]
-@onready var _swap_button: Button = %SwapButton
-@onready var _back_cards_box: HBoxContainer = %BackCards
 @onready var _support_column: VBoxContainer = %SupportColumn
 @onready var _support_buff_label: Label = %SupportBuffLabel
-@onready var _confirm_button: Button = %ConfirmButton
 @onready var _end_screen: Control = %EndScreen
 @onready var _result_label: Label = %ResultLabel
 @onready var _restart_button: Button = %RestartButton
@@ -102,10 +93,31 @@ var _cam_tween: Tween
 @onready var _stats_label: Label = %StatsLabel
 @onready var _wave_label: Label = %WaveLabel
 @onready var _reward_screen: Control = %RewardScreen
-@onready var _hero_cards_box: HBoxContainer = %HeroCards
 @onready var _move_total_label: Label = %MoveTotalLabel
 @onready var _cards_box: HBoxContainer = %Cards
 var _hub: AudioHub
+
+# The 2D HUD is built in code by _build_hud() (every wave, so a content reload restyles it).
+var _hud: HudConfig
+var _hud_layer: Control
+var _turn_rail: TurnRail
+var _hero_cards_box: HBoxContainer
+var _back_cards_box: HBoxContainer
+var _actor_label: Label
+var _hint_label: Label
+var _confirm_button: Button
+var _action_row: HBoxContainer
+var _action_buttons: Array[ActionButton] = []
+var _swap_button: ActionButton
+var _pips: SkillPips
+var _plate: TargetPlate
+var _marks: TargetMarks
+var _bar_actor: Combatant  # whose actions the bar shows (it pops in when this changes)
+var _bar_tween: Tween
+var _banner_tween: Tween
+var _valid_now: Array[Combatant] = []  # the units a bracket is drawn around
+var _target_mode := false  # the player picked an action on purpose, so Escape backs out of it
+const ACTION_KINDS := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY, MoveData.Kind.SIGNATURE]
 
 
 func _ready() -> void:
@@ -115,11 +127,7 @@ func _ready() -> void:
 	add_child(fx)
 	_hub = AudioHub.get_hub(get_tree())
 	UiTheme.apply($HUD/Root)
-	var kinds := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY, MoveData.Kind.SIGNATURE]
-	for i in _action_buttons.size():
-		_action_buttons[i].pressed.connect(_on_action_button.bind(kinds[i]))
-	_swap_button.pressed.connect(_on_swap_button)
-	_confirm_button.pressed.connect(_confirm_selected)
+	_register_inputs()
 	_restart_button.pressed.connect(play_again)
 	_menu_button.pressed.connect(_on_menu_pressed)
 	_change_squad_button.pressed.connect(_on_change_squad_pressed)
@@ -287,6 +295,7 @@ func _process(_delta: float) -> void:
 		elif not unit.is_party():
 			raise = (unit.slot % 2) * config.party_tag_stagger  # tune-ok
 		statuses[key].follow(_camera.unproject_position(views[key].status_anchor()) - Vector2(0, raise))
+	_update_target_marks()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -295,11 +304,94 @@ func _unhandled_input(event: InputEvent) -> void:
 		reload_content()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_cancel") and not _end_screen.visible:
-		_open_pause()
+		if _choosing and _swap_mode:
+			_select_skill(_selected_skill)  # leave swap mode
+		elif _choosing and _target_mode:
+			_target_mode = false
+			_select_skill(null)  # back out of target mode
+			_stage_camera(sim.current_actor(), true)
+		else:
+			_open_pause()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_accept") and _choosing:
 		_confirm_selected()
 		get_viewport().set_input_as_handled()
+	elif _choosing and (event.is_action_pressed("ui_left") or event.is_action_pressed("ui_up")):
+		_cycle_target(-1)
+		get_viewport().set_input_as_handled()
+	elif _choosing and (event.is_action_pressed("ui_right") or event.is_action_pressed("ui_down")):
+		_cycle_target(1)
+		get_viewport().set_input_as_handled()
+	elif _hotkey_pressed(event):
+		get_viewport().set_input_as_handled()
+
+
+## Hotkeys: 1-4 pick an action, Q/W/E/R fire the ultimate of the hero in that front slot, Tab swaps.
+func _hotkey_pressed(event: InputEvent) -> bool:
+	if sim == null or _end_screen.visible or _reward_screen.visible or _pause_menu.visible:
+		return false
+	for i in _action_buttons.size():
+		if event.is_action_pressed("battle_action_%d" % i):
+			if _choosing and _action_buttons[i].visible:
+				_on_action_button(ACTION_KINDS[i], true)
+			return true
+	for unit in sim.party:
+		if not unit.in_back_row and event.is_action_pressed("battle_ult_%d" % unit.slot):
+			_on_card_pressed(unit)
+			return true
+	if event.is_action_pressed("battle_swap"):
+		if _swap_button.visible and not _swap_button.disabled:
+			_on_swap_button()
+		return true
+	return false
+
+
+## Adds the battle's own input actions at runtime (project.godot is not touched): the keys come
+## from the hotkey labels in the HUD config, the gamepad buttons are fixed.
+func _register_inputs() -> void:
+	var hud := Content.registry.presentation().hud
+	var pad := [JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_LEFT_SHOULDER]
+	for i in hud.action_hotkeys.size():
+		_add_action("battle_action_%d" % i, hud.action_hotkeys[i], pad[i] if i < pad.size() else -1)
+	for i in hud.ult_hotkeys.size():
+		_add_action("battle_ult_%d" % i, hud.ult_hotkeys[i], -1)
+	_add_action("battle_swap", hud.swap_hotkey, JOY_BUTTON_BACK)
+
+
+func _add_action(action: String, key_name: String, pad_button: int) -> void:
+	if InputMap.has_action(action):
+		return
+	InputMap.add_action(action)
+	var key := InputEventKey.new()
+	key.physical_keycode = OS.find_keycode_from_string(key_name)
+	InputMap.action_add_event(action, key)
+	if pad_button >= 0:
+		var button := InputEventJoypadButton.new()
+		button.button_index = pad_button
+		InputMap.action_add_event(action, button)
+
+
+## Arrow keys (or the d-pad): move the target pick to the previous or next valid unit.
+func _cycle_target(step: int) -> void:
+	var list: Array[Combatant] = []
+	var current: Combatant
+	if _swap_mode:
+		list = sim.replacement_choices()
+		current = _swap_target
+	elif _selected_skill != null and _selected_skill.needs_target_choice():
+		list = sim.valid_targets(_selected_skill)
+		current = _selected_target
+	if list.size() < 2:  # tune-ok
+		return
+	var picked: Combatant = list[posmod(list.find(current) + step, list.size())]
+	if _swap_mode:
+		_swap_target = picked
+	else:
+		_selected_target = picked
+	_update_hint()
+	_refresh_rings()
+	if not _swap_mode:
+		_stage_pick_camera()
 
 
 ## Starts a new run from the current content (same seed unless play_again()).
@@ -362,8 +454,6 @@ func _start_wave() -> void:
 	views.clear()
 	statuses.clear()
 	_units_by_key.clear()
-	_clear_children(_hero_cards_box)
-	_clear_children(_back_cards_box)
 	_clear_children(_support_column)
 	_support_cards.clear()
 	_hero_cards.clear()
@@ -371,7 +461,7 @@ func _start_wave() -> void:
 	_move_total_label.visible = false
 	_end_screen.visible = false
 	_reward_screen.visible = false
-	_banner.visible = false
+	_hide_banner(true)
 	if _boss_hud != null:
 		_boss_hud.queue_free()
 	_boss_hud = null
@@ -385,6 +475,7 @@ func _start_wave() -> void:
 		_cam_tween.kill()
 
 	config = Content.registry.presentation()
+	_build_hud()
 	_camera.fov = config.cam_fov if config.only_actor_visible else config.camera_fov
 	fx.setup(_camera, config)
 	_camera.look_at_from_position(config.camera_position, config.camera_look_at, Vector3.UP)
@@ -401,10 +492,10 @@ func _start_wave() -> void:
 	_spawn_side(sim.enemies, config.enemy_center, config.enemy_slot_spacing, config.party_center)
 	_setup_boss()
 	_refresh_pair_idles()
-	_skill_points_label.text = "%d/%d" % [sim.skill_points, sim.balance.skill_point_max]
+	_pips.set_points(sim.skill_points, sim.balance.skill_point_max, false)
 	for unit in sim.party + sim.back_row:
 		var card := HeroCard.new()
-		card.setup(unit, config)
+		card.setup(unit, config, _ult_hotkey(unit))
 		card.pressed.connect(_on_card_pressed.bind(unit))
 		_hero_cards[unit.key] = card
 	_build_support_zone()
@@ -585,9 +676,17 @@ func _layout_cards() -> void:
 	for unit in sim.party:
 		_hero_cards_box.add_child(_hero_cards[unit.key])
 		_hero_cards[unit.key].set_compact(false)
+		_hero_cards[unit.key].set_hotkey(_ult_hotkey(unit))
 	for unit in sim.back_row:
 		_back_cards_box.add_child(_hero_cards[unit.key])
 		_hero_cards[unit.key].set_compact(true)
+		_hero_cards[unit.key].set_hotkey("")
+
+
+func _ult_hotkey(unit: Combatant) -> String:
+	if unit.in_back_row or unit.slot >= _hud.ult_hotkeys.size():
+		return ""
+	return _hud.ult_hotkeys[unit.slot]
 
 
 func _spawn_side(units: Array[Combatant], center: Vector3, spacing: Vector3, facing: Vector3) -> void:
@@ -726,6 +825,8 @@ func _present(ev: BattleEvent) -> void:
 			if ev.source.is_party() and _style_for(ev.source, null).kind == EffectStyle.Kind.GUN:
 				_sfx(&"pistol_reload")  # a pistol hero reloads as the next turn starts
 			_actor_label.text = "%s's turn" % ev.source.display_name
+			for card_key: String in _hero_cards:
+				_hero_cards[card_key].set_active(card_key == ev.source.key)
 			_stage_set_actor(ev.source)
 			_stage_camera(ev.source, true)
 			_refresh_turn_strip()
@@ -738,8 +839,7 @@ func _present(ev: BattleEvent) -> void:
 			_move_total_label.visible = false
 			if _is_boss(ev.source) and _tele_active:
 				_clear_telegraph()  # the charged attack fires
-			_banner.text = "%s: %s" % [ev.source.display_name, ev.move.display_name]
-			_banner.visible = true
+			_show_banner("%s: %s" % [ev.source.display_name, ev.move.display_name])
 			_cur_move = ev.move
 			_cur_source = ev.source
 			_stage_action(ev)
@@ -771,14 +871,13 @@ func _present(ev: BattleEvent) -> void:
 				await _wait(config.vfx.notice_time)
 				return
 			if ev.amount > 0:
-				_banner.text = "%s is %s: turn lost" % [ev.source.display_name, "stunned" if ev.amount == 1 else "broken"]
+				_show_banner("%s is %s: turn lost" % [ev.source.display_name, "stunned" if ev.amount == 1 else "broken"])
 			else:
-				_banner.text = ("%s: no target" if ev.source.in_back_row else "%s: no usable action, turn skipped") % ev.source.display_name
-			_banner.visible = true
+				_show_banner(("%s: no target" if ev.source.in_back_row else "%s: no usable action, turn skipped") % ev.source.display_name)
 			await _wait(config.after_action_pause)
 			if gen != _generation:
 				return
-			_banner.visible = false
+			_hide_banner()
 		BattleEvent.Type.DAMAGE_DEALT:
 			_stage_reveal(ev.target)
 			var font_size := config.crit_font_size if ev.is_crit else config.number_font_size
@@ -897,7 +996,7 @@ func _present(ev: BattleEvent) -> void:
 			await _play_kill_callback(ev)
 		BattleEvent.Type.SKILL_POINTS_CHANGED:
 			_sfx(&"skill_point")
-			_skill_points_label.text = "%d/%d" % [ev.value, sim.balance.skill_point_max]
+			_pips.set_points(ev.value, sim.balance.skill_point_max)
 		BattleEvent.Type.ENERGY_CHANGED:
 			if ev.amount > 0 and ev.target.max_energy > 0 and ev.value >= ev.target.max_energy and ev.value - ev.amount < ev.target.max_energy:
 				_sfx(&"ultimate_charge")
@@ -910,10 +1009,9 @@ func _present(ev: BattleEvent) -> void:
 			if gen != _generation:
 				return
 			if ev.amount == 1:
-				_banner.text = "%s steps in for %s" % [ev.target.display_name, ev.source.display_name]
+				_show_banner("%s steps in for %s" % [ev.target.display_name, ev.source.display_name])
 			else:
-				_banner.text = "%s swaps with %s" % [ev.source.display_name, ev.target.display_name]
-			_banner.visible = true
+				_show_banner("%s swaps with %s" % [ev.source.display_name, ev.target.display_name])
 			_stage_reveal(ev.source)
 			_stage_reveal(ev.target)
 			views[ev.source.key].relocate(_home_for(ev.source), config.back_row_scale, config.swap_duration)
@@ -927,7 +1025,7 @@ func _present(ev: BattleEvent) -> void:
 			await _wait(config.after_action_pause)
 			if gen != _generation:
 				return
-			_banner.visible = false
+			_hide_banner()
 		BattleEvent.Type.SUPPORT_CHARGED:
 			if _support_cards.has(ev.source.key):
 				_support_cards[ev.source.key].set_charge(ev.value)
@@ -1152,7 +1250,7 @@ func _return_lunger() -> void:
 	await _wait(config.after_action_pause)
 	if gen != _generation:
 		return
-	_banner.visible = false
+	_hide_banner()
 
 
 func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, pop := 1.0) -> void:
@@ -1171,17 +1269,13 @@ func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, 
 
 
 func _refresh_turn_strip() -> void:
-	_clear_children(_turn_strip)
-	var order := sim.preview_turns(config.turn_preview_count)
-	for i in order.size():
-		var entry: TurnEntry = TURN_ENTRY_SCENE.instantiate()
-		_turn_strip.add_child(entry)
-		entry.setup(order[i], i == 0, config)
+	_turn_rail.refresh(sim.preview_turns(config.turn_preview_count))
 
 
 ## Rings: the actor's in one color; while choosing, valid targets in another
 ## and the target Enter will hit (all of them for "hit everyone" skills) in a third.
 func _clear_rings() -> void:
+	_valid_now.clear()
 	for key: String in views:
 		views[key].set_ring(Color.TRANSPARENT)
 
@@ -1193,6 +1287,7 @@ func _refresh_rings() -> void:
 		valid = sim.replacement_choices()
 	elif _choosing and _selected_skill != null:
 		valid = sim.valid_targets(_selected_skill)
+	_valid_now = valid
 	for key: String in views:
 		var unit: Combatant = _units_by_key[key]
 		var color := Color.TRANSPARENT
@@ -1206,10 +1301,162 @@ func _refresh_rings() -> void:
 		views[key].set_ring(color)
 
 
+# --- The 2D HUD ----------------------------------------------------------------
+
+## Builds the whole HUD from the HudConfig: the turn rail (top-left), the hero cards (bottom-left),
+## the actions, hint and skill points (bottom-right), and the target plate and brackets.
+func _build_hud() -> void:
+	if _hud_layer != null:
+		_hud_layer.get_parent().remove_child(_hud_layer)  # leaves the tree now, so the unique names are free
+		_hud_layer.queue_free()
+	_hud = config.hud
+	var margin := float(_hud.screen_margin)
+	var root: Control = $HUD/Root
+	_hud_layer = Control.new()
+	_hud_layer.name = "HudLayer"
+	_hud_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_hud_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(_hud_layer)
+	root.move_child(_hud_layer, 0)  # under the banner, toast and menus
+
+	_turn_rail = TurnRail.new()
+	_turn_rail.setup(_hud, config)
+	_turn_rail.position = Vector2(margin, _hud.rail_top)
+	_hud_layer.add_child(_turn_rail)
+
+	var cards := VBoxContainer.new()  # back row above the front row
+	cards.add_theme_constant_override("separation", int(_hud.card_gap))
+	cards.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cards.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	cards.offset_left = margin
+	cards.offset_bottom = -margin
+	cards.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_hud_layer.add_child(cards)
+	_back_cards_box = _boxed(cards, "BackCards")
+	_hero_cards_box = _boxed(cards, "HeroCards")
+
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", int(_hud.action_gap))
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	column.offset_right = -margin
+	column.offset_bottom = -margin
+	column.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	column.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_hud_layer.add_child(column)
+	_actor_label = HudKit.label(_hud, "", _hud.actor_font_size)
+	_actor_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	column.add_child(_actor_label)
+	var hint_row := HBoxContainer.new()
+	hint_row.alignment = BoxContainer.ALIGNMENT_END
+	hint_row.add_theme_constant_override("separation", int(_hud.action_gap))
+	hint_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(hint_row)
+	_hint_label = HudKit.label(_hud, "", _hud.hint_font_size, _hud.dim_text_color)
+	_hint_label.custom_minimum_size.x = _hud.hint_width
+	_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	hint_row.add_child(_hint_label)
+	_confirm_button = Button.new()
+	_confirm_button.name = "ConfirmButton"
+	_confirm_button.text = "Confirm (Enter)"
+	_confirm_button.focus_mode = Control.FOCUS_NONE
+	_confirm_button.add_theme_font_size_override("font_size", _hud.confirm_font_size)
+	_confirm_button.pressed.connect(_confirm_selected)
+	hint_row.add_child(_confirm_button)
+	var pip_row := HBoxContainer.new()
+	pip_row.alignment = BoxContainer.ALIGNMENT_END
+	pip_row.add_theme_constant_override("separation", int(_hud.action_gap))
+	pip_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(pip_row)
+	pip_row.add_child(HudKit.label(_hud, _hud.pip_caption, _hud.pip_caption_font_size, _hud.dim_text_color))
+	_pips = SkillPips.new()
+	_pips.setup(_hud)
+	pip_row.add_child(_pips)
+	_action_row = HBoxContainer.new()
+	_action_row.add_theme_constant_override("separation", int(_hud.action_gap))
+	_action_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(_action_row)
+	_action_buttons.clear()
+	var glyphs := [ActionButton.Glyph.BASIC, ActionButton.Glyph.LIGHT, ActionButton.Glyph.HEAVY, ActionButton.Glyph.SIGNATURE]
+	for i in glyphs.size():
+		var button := ActionButton.new()
+		button.setup(_hud, glyphs[i], MoveData.Kind.keys()[ACTION_KINDS[i]].capitalize(), _hud.action_hotkeys[i])
+		button.pressed.connect(_on_action_button.bind(ACTION_KINDS[i]))
+		_action_row.add_child(button)
+		_action_buttons.append(button)
+	_swap_button = ActionButton.new()
+	_swap_button.setup(_hud, ActionButton.Glyph.SWAP, "Swap", _hud.swap_hotkey)
+	_swap_button.name = "SwapButton"
+	_swap_button.unique_name_in_owner = true
+	_swap_button.pressed.connect(_on_swap_button)
+	_action_row.add_child(_swap_button)
+	_swap_button.owner = self
+	_bar_actor = null
+
+	_plate = TargetPlate.new()
+	_plate.setup(_hud, config)
+	_hud_layer.add_child(_plate)
+	_marks = TargetMarks.new()
+	_marks.setup(_hud)
+	_hud_layer.add_child(_marks)
+	_notice_style(_banner, _hud.banner_accent_color, _hud.banner_color)
+	_notice_style(_toast, _hud.toast_accent_color, _hud.toast_color)
+	UiTheme.apply(_hud_layer, false)
+
+
+func _boxed(parent: Control, box_name: String) -> HBoxContainer:
+	var box := HBoxContainer.new()
+	box.name = box_name
+	box.unique_name_in_owner = true
+	box.add_theme_constant_override("separation", int(_hud.card_gap))
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(box)
+	box.owner = self
+	return box
+
+
+## Every frame: brackets around the units the action can hit, and the name plate of the hovered
+## (else the picked) target.
+func _update_target_marks() -> void:
+	if _marks == null or sim == null:
+		return
+	if not _choosing or _valid_now.is_empty():
+		_marks.update_marks({}, {})
+		_plate.hide_plate()
+		return
+	var mouse := get_viewport().get_mouse_position()
+	var rects := {}
+	var colors := {}
+	var hovered: Combatant
+	for unit in _valid_now:
+		if not views.has(unit.key):
+			continue
+		var feet := _camera.unproject_position(views[unit.key].global_position)
+		var head := _camera.unproject_position(views[unit.key].status_anchor())
+		var height := absf(feet.y - head.y)
+		var width := height * 0.6  # tune-ok
+		var rect := Rect2(feet.x - width / 2.0, minf(feet.y, head.y), width, height).grow(_hud.bracket_pad)  # tune-ok
+		rects[unit.key] = rect
+		var picked: bool = unit == _swap_target if _swap_mode else (unit == _selected_target or not _selected_skill.needs_target_choice())
+		if rect.has_point(mouse):
+			hovered = unit
+		colors[unit.key] = _hud.bracket_picked_color if picked else _hud.bracket_valid_color
+	if hovered != null:
+		colors[hovered.key] = _hud.bracket_hover_color
+	_marks.update_marks(rects, colors)
+	var shown := hovered if hovered != null else (_swap_target if _swap_mode else _selected_target)
+	if shown != null:
+		_plate.show_unit(shown, config.party_hp_color if shown.is_party() else config.enemy_hp_color)
+	else:
+		_plate.hide_plate()
+
+
 # --- The player's choice -----------------------------------------------------
 
 func _begin_player_choice() -> void:
 	_choosing = true
+	_target_mode = false
 	var actor := sim.current_actor()
 	_show_buttons_for(actor)
 	var usable := sim.usable_actions()
@@ -1222,43 +1469,33 @@ func _begin_player_choice() -> void:
 
 
 func _show_buttons_for(actor: Combatant) -> void:
-	var kinds := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY, MoveData.Kind.SIGNATURE]
+	var points := sim.skill_points if sim != null else 0
 	for i in _action_buttons.size():
 		var button := _action_buttons[i]
-		var skill: MoveData = actor.move_of_kind(kinds[i]) if actor != null else null
-		button.visible = skill != null or (actor == null and kinds[i] != MoveData.Kind.SIGNATURE)  # the signature button only shows for a hero who has the move
-		button.disabled = skill == null or not sim.can_use(skill)
-		button.set_pressed_no_signal(skill != null and skill == _selected_skill and not _swap_mode)
-		var kind_name: String = MoveData.Kind.keys()[kinds[i]].capitalize()
-		button.text = _button_text(kind_name, skill) if skill != null else kind_name
-		button.tooltip_text = skill.description if skill != null else ""
-	_swap_button.visible = not sim.back_row.is_empty()
-	_swap_button.disabled = actor == null or not sim.can_swap()
-	_swap_button.set_pressed_no_signal(_swap_mode)
+		var skill: MoveData = actor.move_of_kind(ACTION_KINDS[i]) if actor != null else null
+		button.visible = skill != null or (actor == null and ACTION_KINDS[i] != MoveData.Kind.SIGNATURE)  # the signature button only shows for a hero who has the move
+		var kind_name: String = MoveData.Kind.keys()[ACTION_KINDS[i]].capitalize()
+		button.show_move(skill, kind_name, skill != null and sim.can_use(skill), skill != null and skill == _selected_skill and not _swap_mode, points)
+	_swap_button.visible = sim != null and not sim.back_row.is_empty()
+	_swap_button.show_swap(actor != null and sim.can_swap(), _swap_mode)
 	_confirm_button.disabled = actor == null
 	if actor == null:
 		_hint_label.text = ""
-
-
-## The move name once (a name that is just the kind is not repeated), and a "(placeholder)" tag once at the end.
-func _button_text(kind_name: String, skill: MoveData) -> String:
-	var tag := " (placeholder)"
-	var move_name := skill.display_name.replace(tag, "")
-	var cost := _cost_text(skill)
-	if skill.display_name.ends_with(tag):
-		cost += tag
-	if move_name.to_lower() == kind_name.to_lower():
-		return "%s\n%s" % [move_name, cost]
-	return "%s\n%s\n%s" % [kind_name, move_name, cost]
-
-
-func _cost_text(skill: MoveData) -> String:
-	var parts := PackedStringArray()
-	if skill.skill_point_change != 0:
-		parts.append("%+d SP" % skill.skill_point_change)
-	if skill.hit_count() > 0:
-		parts.append("%d hit%s" % [skill.hit_count(), "" if skill.hit_count() == 1 else "s"])
-	return ", ".join(parts) if not parts.is_empty() else "free"
+	if actor != _bar_actor:
+		_bar_actor = actor
+		if _bar_tween != null:
+			_bar_tween.kill()
+		if actor != null:
+			_action_row.modulate.a = 1.0
+			var delay := 0.0
+			for node in _action_row.get_children():
+				var button := node as ActionButton
+				if button.visible:
+					button.pop_in(delay)
+					delay += _hud.action_pop_stagger
+		else:
+			_bar_tween = create_tween()
+			_bar_tween.tween_property(_action_row, "modulate:a", 0.0, _hud.action_fade_time)
 
 
 ## The Swap button: pick which back-row hero trades places (press again to cancel).
@@ -1286,12 +1523,13 @@ func _do_swap(back_unit: Combatant) -> void:
 		_play(sim.resolve_all())
 
 
-func _on_action_button(kind: MoveData.Kind) -> void:
+func _on_action_button(kind: MoveData.Kind, _from_key := false) -> void:
 	if not _choosing:
 		return
 	var actor := sim.current_actor()
 	var skill := actor.move_of_kind(kind)
 	if skill != null and sim.can_use(skill):
+		_target_mode = true
 		_select_skill(skill)
 
 
@@ -1305,6 +1543,10 @@ func _on_card_pressed(unit: Combatant) -> void:
 		if sim.replacement_choices().has(unit):
 			_do_swap(unit)
 		return
+	_try_ultimate(unit)
+
+
+func _try_ultimate(unit: Combatant) -> void:
 	var card: HeroCard = _hero_cards.get(unit.key)
 	if card == null or not card.ult_ready or not sim.can_ultimate(unit):
 		return
@@ -1346,7 +1588,7 @@ func _update_hint() -> void:
 	if _swap_mode:
 		_hint_label.text = "Swap with: %s. Click a highlighted back-row hero, or press Enter." % _swap_target.display_name
 	elif _selected_skill == null:
-		_hint_label.text = "No usable action."
+		_hint_label.text = _hud.choose_hint
 	elif _selected_skill.needs_target_choice():
 		_hint_label.text = "Target: %s. Click a highlighted unit, or press Enter." % _selected_target.display_name
 	else:
@@ -1374,6 +1616,7 @@ func _confirm_selected() -> void:
 		return
 	if not _choosing or _selected_skill == null or not sim.can_use(_selected_skill):
 		return
+	_target_mode = false
 	_play(sim.perform(_selected_skill, _selected_target))
 
 
@@ -1447,7 +1690,7 @@ func is_replacement_prompt_visible() -> bool:
 func _show_end(outcome: BattleSim.Outcome) -> void:
 	_choosing = false
 	_show_buttons_for(null)
-	_clear_children(_turn_strip)
+	_turn_rail.clear()
 	_actor_label.text = ""
 	if run_state != null:
 		_show_run_end(outcome)
@@ -1481,9 +1724,9 @@ func _give_up() -> void:
 	_autoplaying = false
 	_choosing = false
 	_reward_screen.visible = false
-	_banner.visible = false
+	_hide_banner(true)
 	_show_buttons_for(null)
-	_clear_children(_turn_strip)
+	_turn_rail.clear()
 	_actor_label.text = ""
 	if run_state != null:
 		_on_menu_pressed()  # giving up a node-map run: back to the main menu
@@ -1546,7 +1789,7 @@ func _update_wave_label() -> void:
 func _show_rewards() -> void:
 	_choosing = false
 	_show_buttons_for(null)
-	_clear_children(_turn_strip)
+	_turn_rail.clear()
 	_actor_label.text = ""
 	_clear_children(_cards_box)
 	var cards := run.make_rewards()
@@ -1579,9 +1822,50 @@ func _pick_card(card: RewardCard) -> void:
 func _show_toast(text: String) -> void:
 	_toast.text = text
 	_toast.visible = true
+	_toast.modulate.a = 0.0
 	var tween := _toast.create_tween()
+	tween.tween_property(_toast, "modulate:a", 1.0, _hud.banner_in_time)
 	tween.tween_interval(config.toast_duration)
+	tween.tween_property(_toast, "modulate:a", 0.0, _hud.banner_out_time)
 	tween.tween_callback(_toast.hide)
+
+
+## The one notice style: a dark plate with a gold edge that slides down from above and fades in.
+func _show_banner(text: String) -> void:
+	_banner.text = text
+	var center := _banner.get_parent() as Control
+	var top: float = _hud.banner_top_boss if _boss_hud != null else _hud.banner_top
+	if _banner_tween != null:
+		_banner_tween.kill()
+	_banner.visible = true
+	_banner.modulate.a = 0.0
+	center.position.y = top - _hud.banner_slide
+	_banner_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_banner_tween.tween_property(_banner, "modulate:a", 1.0, _hud.banner_in_time)
+	_banner_tween.tween_property(center, "position:y", top, _hud.banner_in_time)
+
+
+func _hide_banner(immediate := false) -> void:
+	if _banner_tween != null:
+		_banner_tween.kill()
+	if immediate or not _banner.visible:
+		_banner.visible = false
+		return
+	_banner_tween = create_tween()
+	_banner_tween.tween_property(_banner, "modulate:a", 0.0, _hud.banner_out_time)
+	_banner_tween.tween_callback(_banner.hide)
+
+
+func _notice_style(label: Label, accent: Color, bg: Color) -> void:
+	var style := HudKit.panel_style(_hud, bg, accent, _hud.banner_font_size / 2)  # tune-ok
+	style.border_width_left = _hud.banner_font_size / 4  # tune-ok
+	style.content_margin_left = _hud.banner_font_size
+	style.content_margin_right = _hud.banner_font_size
+	label.add_theme_stylebox_override("normal", style)
+	label.add_theme_font_size_override("font_size", _hud.banner_font_size)
+	label.add_theme_color_override("font_color", _hud.text_color)
+	label.add_theme_color_override("font_outline_color", _hud.outline_color)
+	label.add_theme_constant_override("outline_size", _hud.outline_size)
 
 
 ## A pause that belongs to this node: if the battle is freed meanwhile, the

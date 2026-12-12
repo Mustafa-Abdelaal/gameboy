@@ -229,3 +229,21 @@ func test_defeat_event_clears_chips() -> void:
 	defeated.target = unit
 	battle._present(defeated)
 	assert_int(chips.chip_count()).is_equal(0)
+
+
+func test_hud_is_built_and_target_mode_backs_out() -> void:
+	var battle := _battle(-1)
+	await _wait_for_player(battle)
+	assert_int(battle._hero_cards.size()).is_equal(battle.sim.party.size() + battle.sim.back_row.size())
+	assert_int(battle._turn_rail.entry_count()).is_greater(0)
+	assert_bool(battle._action_buttons[0].visible).is_true()
+	assert_bool(battle._action_buttons[0].disabled).is_false()
+	battle._on_action_button(MoveData.Kind.BASIC)
+	assert_bool(battle._target_mode).is_true()
+	var cancel := InputEventAction.new()
+	cancel.action = "ui_cancel"
+	cancel.pressed = true
+	battle._unhandled_input(cancel)
+	assert_bool(battle._target_mode).is_false()
+	assert_object(battle._selected_skill).is_null()
+	assert_bool(battle._pause_menu.visible).is_false()

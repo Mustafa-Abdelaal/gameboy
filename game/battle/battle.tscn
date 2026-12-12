@@ -17,80 +17,6 @@ ambient_light_source = 2
 ambient_light_color = Color(0.6, 0.6, 0.7, 1)
 ambient_light_energy = 0.5
 
-[sub_resource type="StyleBoxFlat" id="Btn_normal"]
-bg_color = Color(0.22, 0.27, 0.38, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.55, 0.65, 0.85, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-content_margin_left = 6.0
-content_margin_right = 6.0
-
-[sub_resource type="StyleBoxFlat" id="Btn_hover"]
-bg_color = Color(0.3, 0.37, 0.52, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.8, 0.88, 1, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-content_margin_left = 6.0
-content_margin_right = 6.0
-
-[sub_resource type="StyleBoxFlat" id="Btn_pressed"]
-bg_color = Color(0.75, 0.55, 0.15, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.9, 0.5, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-content_margin_left = 6.0
-content_margin_right = 6.0
-
-[sub_resource type="StyleBoxFlat" id="Btn_disabled"]
-bg_color = Color(0.12, 0.13, 0.17, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.28, 0.3, 0.38, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-content_margin_left = 6.0
-content_margin_right = 6.0
-
-[sub_resource type="StyleBoxFlat" id="Style_bottom"]
-content_margin_left = 32.0
-content_margin_top = 20.0
-content_margin_right = 32.0
-content_margin_bottom = 20.0
-bg_color = Color(0.06, 0.07, 0.1, 0.88)
-
-[sub_resource type="StyleBoxFlat" id="Style_banner"]
-content_margin_left = 28.0
-content_margin_top = 8.0
-content_margin_right = 28.0
-content_margin_bottom = 8.0
-bg_color = Color(0, 0, 0, 0.6)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
 [sub_resource type="StyleBoxFlat" id="Style_end"]
 content_margin_left = 64.0
 content_margin_top = 40.0
@@ -156,28 +82,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TurnColumn" type="VBoxContainer" parent="HUD/Root"]
-layout_mode = 1
-offset_left = 24.0
-offset_top = 24.0
-offset_right = 200.0
-offset_bottom = 600.0
-mouse_filter = 2
-theme_override_constants/separation = 6
-
-[node name="TurnOrderTitle" type="Label" parent="HUD/Root/TurnColumn"]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 24
-text = "Turn order"
-
-[node name="TurnStrip" type="VBoxContainer" parent="HUD/Root/TurnColumn"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 6
-
 [node name="BannerCenter" type="CenterContainer" parent="HUD/Root"]
 layout_mode = 1
 anchors_preset = 10
@@ -191,8 +95,6 @@ mouse_filter = 2
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_font_sizes/font_size = 34
-theme_override_styles/normal = SubResource("Style_banner")
 text = "Action"
 
 [node name="ToastCenter" type="CenterContainer" parent="HUD/Root"]
@@ -208,187 +110,7 @@ mouse_filter = 2
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 1, 0.7, 1)
-theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("Style_banner")
 text = "Content reloaded"
-
-[node name="BottomPanel" type="PanelContainer" parent="HUD/Root"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -240.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_styles/panel = SubResource("Style_bottom")
-
-[node name="HBox" type="HBoxContainer" parent="HUD/Root/BottomPanel"]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="CardsColumn" type="VBoxContainer" parent="HUD/Root/BottomPanel/HBox"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="HeroCards" type="HBoxContainer" parent="HUD/Root/BottomPanel/HBox/CardsColumn"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(560, 0)
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="BackCards" type="HBoxContainer" parent="HUD/Root/BottomPanel/HBox/CardsColumn"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="Info" type="VBoxContainer" parent="HUD/Root/BottomPanel/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-alignment = 1
-
-[node name="ActorLabel" type="Label" parent="HUD/Root/BottomPanel/HBox/Info"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Turn"
-horizontal_alignment = 1
-
-[node name="SkillPointsLabel" type="Label" parent="HUD/Root/BottomPanel/HBox/Info"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.55, 0.85, 1, 1)
-theme_override_font_sizes/font_size = 64
-text = "0/0"
-horizontal_alignment = 1
-
-[node name="SkillPointsCaption" type="Label" parent="HUD/Root/BottomPanel/HBox/Info"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "Skill points"
-horizontal_alignment = 1
-
-[node name="HintLabel" type="Label" parent="HUD/Root/BottomPanel/HBox/Info"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.8, 0.85, 1)
-theme_override_font_sizes/font_size = 16
-autowrap_mode = 3
-text = "Hint"
-horizontal_alignment = 1
-
-[node name="ConfirmButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Info"]
-unique_name_in_owner = true
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 18
-text = "Confirm (Enter)"
-
-[node name="Arc" type="Control" parent="HUD/Root/BottomPanel/HBox"]
-custom_minimum_size = Vector2(780, 130)
-layout_mode = 2
-
-[node name="BasicButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 0
-offset_top = 30
-offset_right = 150
-offset_bottom = 130
-focus_mode = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0.55, 0.57, 0.65, 1)
-theme_override_styles/normal = SubResource("Btn_normal")
-theme_override_styles/hover = SubResource("Btn_hover")
-theme_override_styles/pressed = SubResource("Btn_pressed")
-theme_override_styles/disabled = SubResource("Btn_disabled")
-autowrap_mode = 3
-theme_override_font_sizes/font_size = 20
-toggle_mode = true
-text = "Basic"
-
-[node name="LightButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 160
-offset_top = 30
-offset_right = 310
-offset_bottom = 130
-focus_mode = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0.55, 0.57, 0.65, 1)
-theme_override_styles/normal = SubResource("Btn_normal")
-theme_override_styles/hover = SubResource("Btn_hover")
-theme_override_styles/pressed = SubResource("Btn_pressed")
-theme_override_styles/disabled = SubResource("Btn_disabled")
-autowrap_mode = 3
-theme_override_font_sizes/font_size = 18
-toggle_mode = true
-text = "Light"
-
-[node name="HeavyButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 320
-offset_top = 30
-offset_right = 470
-offset_bottom = 130
-focus_mode = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0.55, 0.57, 0.65, 1)
-theme_override_styles/normal = SubResource("Btn_normal")
-theme_override_styles/hover = SubResource("Btn_hover")
-theme_override_styles/pressed = SubResource("Btn_pressed")
-theme_override_styles/disabled = SubResource("Btn_disabled")
-autowrap_mode = 3
-theme_override_font_sizes/font_size = 18
-toggle_mode = true
-text = "Heavy"
-
-[node name="SignatureButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_left = 480
-offset_top = 30
-offset_right = 630
-offset_bottom = 130
-focus_mode = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0.55, 0.57, 0.65, 1)
-theme_override_styles/normal = SubResource("Btn_normal")
-theme_override_styles/hover = SubResource("Btn_hover")
-theme_override_styles/pressed = SubResource("Btn_pressed")
-theme_override_styles/disabled = SubResource("Btn_disabled")
-autowrap_mode = 3
-theme_override_font_sizes/font_size = 18
-toggle_mode = true
-text = "Signature"
-
-[node name="SwapButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 640
-offset_top = 60
-offset_right = 770
-offset_bottom = 130
-focus_mode = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0.55, 0.57, 0.65, 1)
-theme_override_styles/normal = SubResource("Btn_normal")
-theme_override_styles/hover = SubResource("Btn_hover")
-theme_override_styles/pressed = SubResource("Btn_pressed")
-theme_override_styles/disabled = SubResource("Btn_disabled")
-autowrap_mode = 3
-theme_override_font_sizes/font_size = 18
-toggle_mode = true
-text = "Swap"
 
 [node name="EndScreen" type="Control" parent="HUD/Root"]
 unique_name_in_owner = true
@@ -484,10 +206,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -240.0
-offset_top = 190.0
-offset_right = -16.0
-offset_bottom = 600.0
+offset_left = -250.0
+offset_top = 270.0
+offset_right = -24.0
+offset_bottom = 640.0
 grow_horizontal = 0
 mouse_filter = 2
 theme_override_constants/separation = 8
@@ -498,10 +220,10 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 32.0
-offset_top = -276.0
+offset_left = 24.0
+offset_top = -262.0
 offset_right = 900.0
-offset_bottom = -244.0
+offset_bottom = -230.0
 grow_vertical = 0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.95, 0.75, 0.25, 1)
