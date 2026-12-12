@@ -25,6 +25,21 @@ static func resolve(map: AnimationMap, slot: StringName, context: Dictionary = {
 	return &""
 
 
+## Pair idles: the holder's clip of the first pair that names the holder when the other member
+## is in `present_ids` (the characters on the field and alive), else an empty name.
+static func pair_idle_clip(interactions: AnimationInteractions, holder_id: StringName, present_ids: Array) -> StringName:
+	if interactions == null:
+		return &""
+	for pair in interactions.pair_idles:
+		if pair == null:
+			continue
+		if pair.character_a == holder_id and present_ids.has(pair.character_b):
+			return pair.clip_a
+		if pair.character_b == holder_id and present_ids.has(pair.character_a):
+			return pair.clip_b
+	return &""
+
+
 ## Hit tier index for a move's impact against a target's poise.
 static func tier_for(impact: int, poise: int, bands: HitTierBands) -> int:
 	if bands == null:

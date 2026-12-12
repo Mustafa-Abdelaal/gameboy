@@ -392,6 +392,7 @@ func _start_wave() -> void:
 			statuses[unit.key].play_defeat()
 	_spawn_side(sim.enemies, config.enemy_center, config.enemy_slot_spacing, config.party_center)
 	_setup_boss()
+	_refresh_pair_idles()
 	_skill_points_label.text = "%d/%d" % [sim.skill_points, sim.balance.skill_point_max]
 	for unit in sim.party + sim.back_row:
 		var card := HeroCard.new()
@@ -867,6 +868,7 @@ func _present(ev: BattleEvent) -> void:
 				_hero_cards[ev.target.key].chips.clear_all()
 			statuses[ev.target.key].play_defeat()
 			_card_hp(ev.target, 0)
+			_refresh_pair_idles()
 			await views[ev.target.key].play_defeat(AnimationResolver.event_context(ev)).finished
 		BattleEvent.Type.SKILL_POINTS_CHANGED:
 			_sfx(&"skill_point")
@@ -914,10 +916,26 @@ func _present(ev: BattleEvent) -> void:
 			_show_end(ev.outcome)
 
 
+## Pair idles (spec 06): every unit with a view that is alive counts as present, front row,
+## back row and enemies alike. Each view is told its pair clip (or none) in the same frame,
+## so both partners restart their idle together. Presentation only; the sim is not asked anything.
+func _refresh_pair_idles() -> void:
+	var interactions := Content.registry.animation_interactions()
+	var present: Array = []
+	for unit in sim.party + sim.back_row + sim.enemies:
+		if unit.is_alive() and views.has(unit.key):
+			present.append(unit.data.get("id"))
+	for unit in sim.party + sim.back_row + sim.enemies:
+		if views.has(unit.key):
+			var clip := AnimationResolver.pair_idle_clip(interactions, unit.data.get("id"), present) if unit.is_alive() else &""
+			views[unit.key].set_pair_idle(clip)
+
+
 ## A unit that steps onto the field mid-fight (a wave, a boss summon) pops in with a puff of dust.
 func _pop_in(unit: Combatant) -> void:
 	if not views.has(unit.key):
 		return
+	_refresh_pair_idles()
 	var view: CombatantView = views[unit.key]
 	view.scale = Vector3.ONE * 0.05  # tune-ok
 	view.create_tween().tween_property(view, "scale", Vector3.ONE, config.swap_duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

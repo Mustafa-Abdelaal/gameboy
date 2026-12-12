@@ -167,6 +167,11 @@ func animation_map(character_id: StringName) -> AnimationMap:
 	return _maps[character_id]
 
 
+## The hand-written pair list (content/animation_map/interactions.tres), or null.
+func animation_interactions(id: StringName = &"interactions") -> AnimationInteractions:
+	return find(&"AnimationInteractions", id) as AnimationInteractions
+
+
 func hit_tier_bands(id: StringName = &"hit_tiers") -> HitTierBands:
 	return find(&"HitTierBands", id) as HitTierBands
 

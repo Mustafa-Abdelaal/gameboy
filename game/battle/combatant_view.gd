@@ -23,6 +23,7 @@ var _map: AnimationMap  # the character's animation map (spec 06), or null
 var _holder_id: StringName
 var _weapon_class: StringName  # class of the held run weapon, empty = none
 var _weapon_id: StringName
+var _pair_clip: StringName  # idle clip shared with a living partner (pair idles), empty = none
 var _clips := {}  # kind (idle, attack, ...) -> clip name that exists in the model
 var _motion: PlaceholderMotion
 var _muzzle: Marker3D
@@ -117,8 +118,7 @@ func _setup_model(model: Node3D) -> void:
 		_anim.playback_default_blend_time = _config.anim_blend
 		for kind in [&"idle", &"attack", &"hit", &"defeat", &"ultimate"]:
 			_clips[kind] = _resolve_clip(kind)
-		if _clips[&"idle"] != &"":
-			_anim.get_animation(_clips[&"idle"]).loop_mode = Animation.LOOP_LINEAR
+		_loop_idle()
 		_play_idle()
 	elif _skin != null and _skin.motion_style != null:
 		_motion = PlaceholderMotion.new()
@@ -131,6 +131,7 @@ func _setup_model(model: Node3D) -> void:
 func _resolve_clip(kind: StringName) -> StringName:
 	var candidates: Array = []
 	if kind == &"idle":
+		candidates.append(_pair_clip)
 		candidates.append(AnimationResolver.resolve(_map, &"idle", _with_weapon({&"holder_id": _holder_id})))
 	if _skin != null:
 		candidates.append(_skin.get("anim_" + kind))
@@ -257,6 +258,26 @@ func _build_weapon_parts(parent: Node3D, look: WeaponClassLook) -> void:
 		mat.albedo_color = look.colors[i]
 		part.material_override = mat
 		parent.add_child(part)
+
+
+func _loop_idle() -> void:
+	if _clips.get(&"idle", &"") != &"":
+		_anim.get_animation(_clips[&"idle"]).loop_mode = Animation.LOOP_LINEAR
+
+
+## Pair idles: the clip (`library/clip`) this unit plays while its partner is on the field, or
+## empty for the normal idle. A clip the model lacks falls back to the normal idle. When the
+## idle changes it restarts at once, unless an attack or hit clip is playing (that one finishes,
+## then the new idle is queued behind it).
+func set_pair_idle(clip: StringName) -> void:
+	if clip == _pair_clip or _anim == null:
+		return
+	_pair_clip = clip
+	var old: StringName = _clips.get(&"idle", &"")
+	_clips[&"idle"] = _resolve_clip(&"idle")
+	_loop_idle()
+	if _clips[&"idle"] != old and _anim.current_animation == String(old):
+		_play_idle()
 
 
 func _has_clip(kind: StringName) -> bool:

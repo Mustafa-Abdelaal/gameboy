@@ -63,6 +63,9 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_animation_map(res, resources, problems)
 		elif res is AnimationInteractions:
 			_check_animation_rules(res.rules, _label(res), problems)
+			for p in res.validate():
+				problems.append("%s: %s" % [_label(res), p])
+			_check_pair_characters(res, resources, problems)
 		elif res is HitTierBands:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
@@ -245,6 +248,20 @@ static func _check_animation_map(map: AnimationMap, resources: Array, problems: 
 	if not found:
 		problems.append("%s: character '%s' does not exist" % [_label(map), map.character_id])
 	_check_animation_rules(map.rules, _label(map), problems)
+
+
+## Every character named in a pair idle exists (a character or an enemy).
+static func _check_pair_characters(inter: AnimationInteractions, resources: Array, problems: PackedStringArray) -> void:
+	var ids := {}
+	for res in resources:
+		if res is CharacterData or res is EnemyData:
+			ids[res.id] = true
+	for pair in inter.pair_idles:
+		if pair == null:
+			continue
+		for cid in [pair.character_a, pair.character_b]:
+			if not cid.is_empty() and not ids.has(cid):
+				problems.append("%s: pair idle names unknown character '%s'" % [_label(inter), cid])
 
 
 static func _check_animation_rules(rules: Array, label: String, problems: PackedStringArray) -> void:
