@@ -9,6 +9,7 @@ const DIFFICULTY_SCENE := "res://game/run_ui/run_difficulty.tscn"
 ## The run hub (battle.gd and the other screens call it MAP_SCENE): the screen you stand on between nodes.
 const MAP_SCENE := "res://game/run_ui/team_hub.tscn"
 const REWARD_SCENE := "res://game/run_ui/run_reward.tscn"
+const ITEM_SHOP_SCENE := "res://game/run_ui/item_shop_screen.tscn"
 const OVER_SCENE := "res://game/run_ui/run_over.tscn"
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const HUB_SCENE := "res://game/run_ui/run_hub.tscn"
@@ -75,9 +76,9 @@ static func resume() -> bool:
 	return true
 
 
-## The scene to show after resuming: an open reward node, else the map.
+## The scene to show after resuming: an open reward node (or one whose item shop you are in), else the map.
 static func resume_scene() -> String:
-	return REWARD_SCENE if state.current() != null and state.is_open() else MAP_SCENE
+	return REWARD_SCENE if state.current() != null and (state.is_open() or state.item_shop_here()) else MAP_SCENE
 
 
 static func read_args() -> void:
@@ -100,11 +101,11 @@ static func read_args() -> void:
 
 
 ## Screenshots: a seeded run for the hub (gold, a full board, `bench_count` heroes on the bench, one merged hero,
-## the item shop open). `--hubdemo[=bench_count]` on the hub scene; with `--hubmerge` buying offer 0 completes a merge.
+## standing in an item shop, which `--hubshop=items` opens). `--hubdemo[=bench_count]` on the hub scene; with `--hubmerge` buying offer 0 completes a merge.
 static func start_demo(bench_count: int, merge_demo := false) -> void:
 	start(&"normal")
 	state.gold = 14  # tune-ok: demo only
-	state.item_shop_open = true
+	state.enter_item_shop()
 	var rows: Array = state.config.characters.duplicate()
 	rows.shuffle()
 	for row in rows:  # fill the board first

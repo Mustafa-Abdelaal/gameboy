@@ -1,6 +1,6 @@
 # Spec 05: weapons (rules, data and UI built; real models still to do)
 
-> **Read this first.** The rules and data are built (2026-12-12): weapon data and content, the bag, drops, merging, equipping, the item shop, battle effects and the run save. UI built (2026-12-12): the equip screen (Weapons button in the hub), the item shop tab, the fourth battle button for the signature move, and a placeholder weapon shape in the hero's right hand (hub board and battle). Real weapon models are not made yet. Placeholder numbers are in `content/run/run.tres` (weapon group) and `content/weapons/`. Open question defaults used: question 1 (weapons drawn at random by rarity weight, no limited stock), question 2 (a merged character keeps the weapon of its board copy, else of its first copy; the other copies' weapons go back to the bag). Details for builders: `docs/architecture.md`, "Weapons".
+> **Read this first.** The rules and data are built (2026-12-12): weapon data and content, the bag, drops, merging, equipping, the item shop, battle effects and the run save. UI built (2026-12-12): the equip screen (Weapons button in the hub), the item shop screen, the fourth battle button for the signature move, and a placeholder weapon shape in the hero's right hand (hub board and battle). Real weapon models are not made yet. Placeholder numbers are in `content/run/run.tres` (weapon group) and `content/weapons/`. Open question defaults used: question 1 (weapons drawn at random by rarity weight, no limited stock), question 2 (a merged character keeps the weapon of its board copy, else of its first copy; the other copies' weapons go back to the bag). Details for builders: `docs/architecture.md`, "Weapons".
 
 ## The idea in one paragraph
 
@@ -26,7 +26,7 @@ Every character has a **weapon class** (sword, gun, catalyst and so on). A chara
 
 1. Each node you win drops one random weapon into your weapon bag.
 2. Duplicates merge: three copies of the same weapon at the same rank become one of the next rank.
-3. The item shop sells extra copies. It is only open after some reward nodes (spec 04).
+3. The item shop sells extra copies. It is a special shop inside some reward nodes (spec 04): a separate screen you visit at that node, gone when you leave it.
 4. Reward nodes raise the chance of higher-rarity weapons.
 
 ## Decided (owner, 2026-12-12)
@@ -56,7 +56,7 @@ Each weapon needs a 3D mesh and a bone on the model to attach to (the hand). The
 ## Built so far, and guesses made
 
 - Any hero can hold any weapon; the class decides only the normal effect. Signature move and normal effects need the owner or the class.
-- Drops come from won fight and boss nodes (not reward nodes), 1 each. Selling a weapon works any time; buying and refreshing need the item shop open.
+- Drops come from won fight and boss nodes (not reward nodes), 1 each. Selling a weapon works any time; buying and refreshing work only while you are inside an item shop (a reward node that has one).
 - Weapon stats and normal effect strength both use the rank multiplier list (`weapon_rank_multipliers`). The normal effect is a status that lasts the whole fight.
 - A full bag: a drop that does not fit is lost; weapons returned by a merged or sold hero are always kept (the bag may then be over its cap).
 - Normal-effect statuses are small placeholder files `content/statuses/weapon_*.tres`.
@@ -67,4 +67,4 @@ Each weapon needs a 3D mesh and a bone on the model to attach to (the hand). The
 2. Weapon bag, equip, merge and drops in the run state and save.
 3. Stat bonuses, normal effects and signature skills in the battle simulation.
 4. Item shop and reward-node access.
-5. Equip screen in the hub; the model holding the weapon. DONE (placeholder shapes; item shop tab and the signature battle button too).
+5. Equip screen in the hub; the model holding the weapon. DONE (placeholder shapes; item shop screen and the signature battle button too).

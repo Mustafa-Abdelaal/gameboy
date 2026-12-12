@@ -32,6 +32,12 @@ static func generate(config: RunConfig, node_count: int, rng_seed: int) -> RunMa
 		remaining -= size
 	map._add_boss()
 	map._link(config, rng)
+	# Item shops are drawn last, from their own stream, so they never shift the layout rolls above.
+	var shop_rng := RandomNumberGenerator.new()
+	shop_rng.seed = hash([rng_seed, "item_shop"])
+	for n in map.nodes:
+		if n.kind == RunNode.Kind.REWARD:
+			n.has_item_shop = shop_rng.randf() < config.reward_item_shop_chance
 	return map
 
 

@@ -1,7 +1,7 @@
 class_name ShopModal
 extends Control
 ## The shop window on top of the hub: the character offers as cards (icon, name, rarity stars,
-## price, your own copies), a Refresh button, and an "Item shop" tab once a reward node opened it.
+## price, your own copies) and a Refresh button. (The item shop is a separate screen, ItemShopScreen.)
 ## It only calls RunState methods (buy_offer, refresh_shop); the hub reacts to `changed`.
 
 signal changed
@@ -13,14 +13,11 @@ var _body: VBoxContainer
 var _gold: Label
 var _message: Label
 var _refresh: Button
-var _tab_items := false
-var _tab_buttons: Array[Button] = []
 
 
-func setup(run: RunState, config: HubPresentationConfig, items_tab := false) -> void:
+func setup(run: RunState, config: HubPresentationConfig) -> void:
 	_state = run
 	_cfg = config
-	_tab_items = items_tab and run.item_shop_open
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var dim := ColorRect.new()
 	dim.color = _cfg.modal_dim_color
@@ -72,29 +69,10 @@ func _build() -> void:
 	for c in _body.get_children():
 		_body.remove_child(c)
 		c.queue_free()
-	_tab_buttons.clear()
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 16)  # tune-ok: look only
 	_body.add_child(header)
 	header.add_child(_label("Shop", _cfg.title_font_size))
-	var button_size := Vector2(0, 52)  # tune-ok: look only
-	var chars := _button("Characters", _cfg.body_font_size, button_size)
-	chars.name = "TabCharacters"
-	chars.toggle_mode = true
-	chars.button_pressed = not _tab_items
-	chars.pressed.connect(func() -> void:
-		_tab_items = false
-		_build())
-	header.add_child(chars)
-	if _state.item_shop_open:
-		var items := _button("Item shop", _cfg.body_font_size, button_size)
-		items.name = "TabItems"
-		items.toggle_mode = true
-		items.button_pressed = _tab_items
-		items.pressed.connect(func() -> void:
-			_tab_items = true
-			_build())
-		header.add_child(items)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)
@@ -105,9 +83,6 @@ func _build() -> void:
 	close.name = "Close"
 	close.pressed.connect(func() -> void: closed.emit())
 	header.add_child(close)
-	if _tab_items:
-		_build_items()
-		return
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)  # tune-ok: look only
 	_body.add_child(row)
@@ -129,60 +104,6 @@ func _build() -> void:
 	footer.add_child(_message)
 	if not _state.can_refresh():
 		_message.text = "Refresh needs %d gold" % _state.config.refresh_cost
-
-
-## The item shop tab: the weapon offers as cards, and a refresh button.
-func _build_items() -> void:
-	var row := HBoxContainer.new()
-	row.name = "WeaponOffers"
-	row.add_theme_constant_override("separation", 14)  # tune-ok: look only
-	_body.add_child(row)
-	var offers := _state.weapon_offers()
-	for slot in offers.size():
-		row.add_child(_weapon_offer_card(slot, offers[slot]))
-	var footer := HBoxContainer.new()
-	footer.add_theme_constant_override("separation", 20)  # tune-ok: look only
-	_body.add_child(footer)
-	_refresh = _button("Refresh (%d gold)" % _state.config.item_shop_refresh_cost, _cfg.body_font_size, Vector2(300, 56))  # tune-ok: look only
-	_refresh.name = "RefreshWeapons"
-	_refresh.disabled = not _state.can_refresh_weapon_shop()
-	_refresh.pressed.connect(_on_refresh_weapons)
-	footer.add_child(_refresh)
-	var bag_text := "Weapon bag: %d / %d" % [_state.weapon_bag().size(), _state.config.weapon_bag_size]
-	footer.add_child(_label(bag_text, _cfg.body_font_size, Color(1, 1, 1, 0.8)))  # tune-ok: look only
-	_message = _label("", _cfg.hint_font_size, Color(1, 0.6, 0.5))  # tune-ok: look only
-	footer.add_child(_message)
-	if not _state.can_refresh_weapon_shop():
-		_message.text = "Refresh needs %d gold" % _state.config.item_shop_refresh_cost
-
-
-func _weapon_offer_card(slot: int, offer: WeaponData) -> Control:
-	if offer == null:
-		var empty := HubCard.make_text(_cfg, _cfg.shop_card_size, "Sold", [])
-		empty.disabled = true
-		return empty
-	var extra: Array = [["Price: %d gold" % _state.weapon_offer_price(slot), _cfg.gold_color]]
-	var reason := ""
-	if not _state.can_buy_weapon_offer(slot):
-		reason = "Not enough gold" if not _state.can_afford(_state.weapon_offer_price(slot)) else "Bag full"
-		extra.append([reason, Color(1, 0.6, 0.5)])  # tune-ok: look only
-	var card := WeaponModal.weapon_card(_state, _cfg, OwnedWeapon.make(offer), _cfg.shop_card_size, extra)
-	card.name = "WeaponOffer_%d" % slot
-	card.disabled = not reason.is_empty()
-	card.pressed.connect(_on_buy_weapon.bind(slot))
-	return card
-
-
-func _on_buy_weapon(slot: int) -> void:
-	if _state.buy_weapon_offer(slot):
-		changed.emit()
-		_build()
-
-
-func _on_refresh_weapons() -> void:
-	if _state.refresh_weapon_shop():
-		changed.emit()
-		_build()
 
 
 func _refresh_text() -> String:

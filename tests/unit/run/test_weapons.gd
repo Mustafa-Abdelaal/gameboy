@@ -241,9 +241,8 @@ func test_only_the_signature_owner_gets_the_signature_move_and_can_use_it() -> v
 func test_buying_needs_an_open_shop_gold_and_bag_room() -> void:
 	var run := _run()
 	run.gold = 1000
-	run.item_shop_open = false
 	assert_bool(run.buy_weapon_offer(0)).is_false()
-	run.item_shop_open = true
+	run.enter_item_shop()
 	assert_int(run.weapon_offers().size()).is_equal(config.item_shop_size)
 	var offer := run.weapon_offers()[0]
 	var price := run.weapon_offer_price(0)
@@ -258,7 +257,7 @@ func test_buying_needs_an_open_shop_gold_and_bag_room() -> void:
 
 func test_refresh_costs_gold_and_buying_every_offer_refreshes_free() -> void:
 	var run := _run()
-	run.item_shop_open = true
+	run.enter_item_shop()
 	run.gold = config.item_shop_refresh_cost
 	assert_bool(run.refresh_weapon_shop()).is_true()
 	assert_int(run.gold).is_equal(0)
@@ -284,11 +283,95 @@ func test_selling_a_weapon_pays_price_times_copies() -> void:
 	assert_bool(run.sell_weapon(0)).is_false()
 
 
+# --- item shop is a special reward-node shop ---
+
+func _first_reward(run: RunState) -> RunNode:
+	for n in run.map.nodes:
+		if n.kind == RunNode.Kind.REWARD:
+			return n
+	return null
+
+
+## Opens the first reward node of the map as the current node, with the shop forced on or off.
+func _open_reward_node(run: RunState, has_shop: bool) -> void:
+	var node := _first_reward(run)
+	node.has_item_shop = has_shop
+	run.current_node = node.id
+	run._node_open = true
+	run.open_reward()
+
+
+func test_only_reward_nodes_can_have_an_item_shop() -> void:
+	var always := config.reward_item_shop_chance
+	config.reward_item_shop_chance = 1.0
+	var map := RunMap.generate(config, 12, 5)
+	for n in map.nodes:
+		assert_bool(n.has_item_shop).is_equal(n.kind == RunNode.Kind.REWARD)
+	config.reward_item_shop_chance = 0.0
+	for n in RunMap.generate(config, 12, 5).nodes:
+		assert_bool(n.has_item_shop).is_false()
+	config.reward_item_shop_chance = always
+
+
+func test_item_shop_draw_is_deterministic_and_does_not_change_the_layout() -> void:
+	var always := config.reward_item_shop_chance
+	config.reward_item_shop_chance = 0.5
+	var a := RunMap.generate(config, 14, 9)
+	var b := RunMap.generate(config, 14, 9)
+	config.reward_item_shop_chance = 0.0
+	var c := RunMap.generate(config, 14, 9)
+	config.reward_item_shop_chance = always
+	for i in a.nodes.size():
+		assert_bool(a.nodes[i].has_item_shop).is_equal(b.nodes[i].has_item_shop)
+		assert_int(a.nodes[i].kind).is_equal(c.nodes[i].kind)
+		assert_array(a.nodes[i].next).is_equal(c.nodes[i].next)
+
+
+func test_opening_a_reward_node_with_a_shop_enters_it_and_leaving_discards_the_offers() -> void:
+	var run := _run()
+	_open_reward_node(run, true)
+	assert_bool(run.item_shop_here()).is_true()
+	assert_int(run.weapon_offers().size()).is_equal(config.item_shop_size)
+	assert_object(run.weapon_offers()[0]).is_not_null()
+	run.leave_item_shop()
+	assert_bool(run.item_shop_here()).is_false()
+	for o in run.weapon_offers():
+		assert_object(o).is_null()
+	run.gold = 1000
+	assert_bool(run.buy_weapon_offer(0)).is_false()
+	assert_bool(run.refresh_weapon_shop()).is_false()
+
+
+func test_a_reward_node_without_a_shop_has_none_and_choosing_a_node_leaves_the_shop() -> void:
+	var run := _run()
+	_open_reward_node(run, false)
+	assert_bool(run.item_shop_here()).is_false()
+	var other := _run()
+	_open_reward_node(other, true)
+	other.choose_node(other.available_nodes()[0].id)
+	assert_bool(other.item_shop_here()).is_false()
+
+
+func test_save_mid_node_keeps_the_open_shop_and_its_offers() -> void:
+	var a := _run(11)
+	_open_reward_node(a, true)
+	a.gold = 1000
+	a.buy_weapon_offer(0)
+	var b := RunState.from_dict(JSON.parse_string(JSON.stringify(a.to_dict())), registry)
+	assert_object(b).is_not_null()
+	assert_bool(b.item_shop_here()).is_true()
+	assert_array(b.weapon_shop.to_array()).is_equal(a.weapon_shop.to_array())
+	a.leave_item_shop()
+	var c := RunState.from_dict(JSON.parse_string(JSON.stringify(a.to_dict())), registry)
+	assert_bool(c.item_shop_here()).is_false()
+	assert_bool(c.buy_weapon_offer(1)).is_false()
+
+
 # --- saving ---
 
 func test_save_round_trip_keeps_weapons_shop_and_equipment() -> void:
 	var a := _run(11)
-	a.item_shop_open = true
+	a.enter_item_shop()
 	a.bag.add(_weapon(&"liora_weapon", 2))
 	a.team.board.heroes()[0].weapon = _weapon(&"dax_weapon", 3)
 	var b := RunState.from_dict(JSON.parse_string(JSON.stringify(a.to_dict())), registry)

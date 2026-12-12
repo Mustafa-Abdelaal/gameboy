@@ -48,7 +48,7 @@ func _check_weapons(registry: ContentRegistry, problems: PackedStringArray) -> v
 	if config.weapons.size() != config.characters.size():
 		problems.append("weapons: %d weapons for %d characters" % [config.weapons.size(), config.characters.size()])
 	var run := RunState.new(config, registry.balance(), [], [], &"short", 3)
-	run.item_shop_open = true
+	run.enter_item_shop()
 	run.gold = 1000
 	if not run.buy_weapon_offer(0) or run.bag.items.size() != 1:
 		problems.append("weapons: buying an offer did not put a weapon in the bag")

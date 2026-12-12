@@ -48,7 +48,7 @@ Run mode has its own base stats per character, because the Endless mode stats ar
 | Node | What it does |
 |---|---|
 | Easy fight / hard fight | A fight. Pays gold. Hard pays more. Later it also drops a weapon (spec 05). |
-| Reward node (replaces the old rest node) | No fight. Gives extra gold. Sometimes opens the item shop (weapons, spec 05). Raises the chance of higher-rarity offers in both shops, for the rest of the run. |
+| Reward node (replaces the old rest node) | No fight. Gives extra gold. Some reward nodes (decided when the map is made, chance `reward_item_shop_chance`, marked "+ Item shop" on the map) also hold a special item shop (weapons, spec 05) on its own screen, reached with a "Visit item shop" button. It is gone when you leave the node. Raises the chance of higher-rarity offers in both shops, for the rest of the run. |
 | Boss | The last node. One boss picked from a pool (Hollow Tyrant, Time Eater). |
 
 The old shop node goes away, because the character shop is always open.
@@ -63,7 +63,7 @@ The old shop node goes away, because the character shop is always open.
 ## Decided (owner, 2026-12-12)
 
 1. **Selling is allowed.** A character on the bench or board sells for what it cost to buy; a merged one sells for price x the base copies in it (rank 2 = 3 copies, rank 3 = 9, rank 4 = 27). Sold copies do not return to the pool. You cannot sell your last character.
-2. **Reward-node effects are permanent** for the rest of the run: the rarity boost (each reward node adds an amount, up to a cap, both in `content/run/`) and the item shop being open. They are not cleared when a fight starts.
+2. **The rarity boost is permanent** for the rest of the run (each reward node adds an amount, up to a cap, both in `content/run/`); it is not cleared when a fight starts. **The item shop is not permanent**: it exists only at the reward nodes marked with it, only while you stand in that node, with fresh offers each visit. The character shop modal has no item tab any more.
 3. Merged-away copies do **not** return to the pool.
 4. A bench character can swap with a character in a full board slot.
 

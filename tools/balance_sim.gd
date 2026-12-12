@@ -245,15 +245,14 @@ func _hub(run: RunState) -> int:
 			break
 	_arrange(run)
 	if _weapons:
-		spent += _weapon_hub(run)
 		_equip_weapons(run)
 	return spent
 
 
-## Bot item shop: when it is open, buys the weapons it can afford (cheapest first), refreshing while gold is spare.
+## Bot item shop: while standing in one (reward node with a shop), buys the weapons it can afford (cheapest first), refreshing while gold is spare.
 func _weapon_hub(run: RunState) -> int:
 	var spent := 0
-	if not run.item_shop_open:
+	if not run.item_shop_here():
 		return 0
 	for round_index in HUB_ROUNDS:
 		var bought := true
@@ -404,6 +403,9 @@ func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty
 				RunNode.Kind.REWARD:
 					rewards += 1
 					run.open_reward()
+					if _weapons and run.item_shop_here():  # the special item shop of this reward node
+						gold_spent += _weapon_hub(run)
+					run.leave_item_shop()
 				_:
 					var sim := run.start_battle()
 					var hp_before := _party_hp(sim)

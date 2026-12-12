@@ -10,7 +10,7 @@ extends RefCounted
 ##
 ## Fields: difficulty, rng_seed, map (RunMap), boss, gold, current_node (-1 before the first pick),
 ##   nodes_cleared, over (true after a defeat), won (boss beaten), pool (CharacterPool),
-##   shop (CharacterShop), team (RunTeam: team.bench and team.board), rarity_boost, item_shop_open.
+##   shop (CharacterShop), team (RunTeam: team.bench and team.board), rarity_boost, item_shop_here().
 ##
 ## Flow, one node at a time:
 ##   available_nodes() -> Array[RunNode]   what the player may pick now (empty while a node is open)
@@ -32,7 +32,7 @@ extends RefCounted
 ##   all_heroes() -> Array[OwnedHero]        board first, then bench
 ##   rank_stat_factor(rank) -> float         e.g. 1.2 at rank 2
 ##
-## Weapons (spec 05; the item shop is open when item_shop_open):
+## Weapons (spec 05; the item shop is a special shop of some reward nodes, open while item_shop_here()):
 ##   weapon_bag() -> Array[OwnedWeapon]      weapons nobody holds (a fresh array)
 ##   equip_weapon(bag_index, place, index)   a bag weapon to the hero in that slot; the old one goes to the bag
 ##   unequip_weapon(place, index)            hero's weapon back to the bag (needs a free bag slot)
@@ -70,8 +70,6 @@ var shop: CharacterShop
 var team: RunTeam
 ## Added to the rarity-3 weight of shop draws. Each reward node adds config.rarity_3_boost, up to the cap, for the rest of the run.
 var rarity_boost := 0.0
-## Set (by chance) by a reward node and kept for the rest of the run. The item shop itself comes later (spec 05).
-var item_shop_open := false
 ## Weapons you own that nobody holds, the item shop offers, and what the last won fight dropped.
 var bag: WeaponBag
 var weapon_shop: WeaponShop
@@ -81,6 +79,8 @@ var _rng := RandomNumberGenerator.new()
 ## Separate stream for weapon drops and item shop offers, so weapons never change the map or fights.
 var _weapon_rng := RandomNumberGenerator.new()
 var _node_open := false
+## True while you stand in the item shop of a reward node (set by open_reward, cleared when you leave the node).
+var _shop_here := false
 ## Combatant key -> OwnedHero of the fight being played (to write HP back).
 var _fighters: Dictionary = {}
 
@@ -110,8 +110,7 @@ func _init(run_config: RunConfig, balance_config: BalanceConfig, _roster: Array,
 	_pick_starting_squad(start_heroes)
 	shop.refresh(pool, _rng, rarity_boost)
 	bag = WeaponBag.new(config.weapon_bag_size)
-	weapon_shop = WeaponShop.new(config)
-	weapon_shop.refresh(config, _weapon_rng, rarity_boost)
+	weapon_shop = WeaponShop.new(config)  # offers are drawn only when you arrive at an item shop
 
 
 ## Random squad of distinct characters, taken out of the pool and placed on the board. Chosen starting
@@ -133,7 +132,7 @@ func _pick_starting_squad(start_heroes: Array) -> void:
 
 # --- saving ------------------------------------------------------------------------------
 
-const SAVE_VERSION := 3
+const SAVE_VERSION := 4
 
 ## Plain JSON-safe data for saving (see SaveStore.save_run). A reward node that is open is saved as
 ## open and applies its reward when its screen opens again.
@@ -148,7 +147,7 @@ func to_dict() -> Dictionary:
 		"node_open": _node_open and current() != null and current().kind == RunNode.Kind.REWARD,
 		"pool": pool.to_dict(), "shop": shop.to_array(),
 		"bench": team.bench.slots.map(hero_dict), "board": team.board.slots.map(hero_dict),
-		"rarity_boost": rarity_boost, "item_shop_open": item_shop_open, "meta": bonus.to_dict(),
+		"rarity_boost": rarity_boost, "shop_here": _shop_here, "meta": bonus.to_dict(),
 		"weapon_bag": bag.items.map(func(w: OwnedWeapon) -> Dictionary: return w.to_dict()),
 		"weapon_shop": weapon_shop.to_array(), "weapon_rng_state": str(_weapon_rng.state),
 	}
@@ -192,7 +191,7 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	run.nodes_cleared = int(data.get("nodes_cleared", 0))
 	run._node_open = bool(data.get("node_open", false))
 	run.rarity_boost = float(data.get("rarity_boost", 0.0))
-	run.item_shop_open = bool(data.get("item_shop_open", false))
+	run._shop_here = bool(data.get("shop_here", false))
 	run._rng.state = int(str(data["rng_state"]))
 	run._weapon_rng.state = int(str(data["weapon_rng_state"]))
 	return run
@@ -256,6 +255,7 @@ func choose_node(id: int) -> bool:
 		if n.id == id:
 			current_node = id
 			_node_open = true
+			leave_item_shop()
 			return true
 	return false
 
@@ -269,19 +269,36 @@ func finish_node() -> void:
 	shop.refresh(pool, _rng, rarity_boost)  # free new offers after every node
 
 
-## The open reward node: pays reward_gold, with reward_item_shop_chance sets item_shop_open, adds
-## rarity_3_boost to rarity_boost (capped); both last for the rest of the run. Closes the node. Returns the gold paid
+## The open reward node: pays reward_gold, adds rarity_3_boost to rarity_boost (capped; lasts the rest of
+## the run), and when the node has an item shop you arrive in it (fresh offers). Closes the node. Returns the gold paid
 ## (0 when no reward node is open).
 func open_reward() -> int:
 	var node := current()
 	if not _node_open or node == null or node.kind != RunNode.Kind.REWARD:
 		return 0
 	gold += config.reward_gold
-	if _rng.randf() < config.reward_item_shop_chance:
-		item_shop_open = true
 	rarity_boost = minf(rarity_boost + config.rarity_3_boost, config.rarity_3_boost_cap)
 	finish_node()
+	if node.has_item_shop:
+		enter_item_shop()
 	return config.reward_gold
+
+
+## True while you stand in the item shop of the reward node you just opened (buying and refreshing work only then).
+func item_shop_here() -> bool:
+	return _shop_here
+
+
+## Arrive in an item shop: draws a fresh set of offers. open_reward() calls it for nodes with has_item_shop.
+func enter_item_shop() -> void:
+	_shop_here = true
+	weapon_shop.refresh(config, _weapon_rng, rarity_boost)
+
+
+## Leave the item shop: it closes and its offers are discarded (the next one starts fresh).
+func leave_item_shop() -> void:
+	_shop_here = false
+	weapon_shop.offers.fill(null)
 
 
 # --- team and character shop ---------------------------------------------------------------
@@ -436,7 +453,7 @@ func unequip_weapon(place: RunTeam.Place, index: int) -> bool:
 	return true
 
 
-## The item shop offers (null = empty slot). Only buy while item_shop_open.
+## The item shop offers (null = empty slot). Only buy while item_shop_here().
 func weapon_offers() -> Array[WeaponData]:
 	return weapon_shop.offers
 
@@ -448,9 +465,9 @@ func weapon_offer_price(slot: int) -> int:
 	return _discounted(config.weapon_price(weapon_shop.offers[slot].rarity))
 
 
-## True when buy_weapon_offer(slot) would work: the item shop is open, an offer is there, you can pay and the bag has room.
+## True when buy_weapon_offer(slot) would work: you are in the item shop, an offer is there, you can pay and the bag has room.
 func can_buy_weapon_offer(slot: int) -> bool:
-	if not item_shop_open or slot < 0 or slot >= weapon_shop.offers.size() or weapon_shop.offers[slot] == null:
+	if not _shop_here or slot < 0 or slot >= weapon_shop.offers.size() or weapon_shop.offers[slot] == null:
 		return false
 	return can_afford(weapon_offer_price(slot)) and not bag.is_full()
 
@@ -469,7 +486,7 @@ func buy_weapon_offer(slot: int) -> bool:
 
 
 func can_refresh_weapon_shop() -> bool:
-	return item_shop_open and can_afford(config.item_shop_refresh_cost)
+	return _shop_here and can_afford(config.item_shop_refresh_cost)
 
 
 ## Pays item_shop_refresh_cost and draws new offers. False when the shop is closed or you cannot pay.

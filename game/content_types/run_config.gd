@@ -59,7 +59,7 @@ extends Resource
 @export_group("Reward node")
 ## Extra gold a reward node pays (PLACEHOLDER).
 @export var reward_gold: int = 0
-## Chance a reward node opens the item shop (PLACEHOLDER; the item shop does not exist yet, spec 05).
+## Chance a reward node holds the special item shop, drawn per reward node when the map is made (PLACEHOLDER, spec 05).
 @export_range(0.0, 1.0) var reward_item_shop_chance: float = 0.0
 
 @export_group("Ranks")

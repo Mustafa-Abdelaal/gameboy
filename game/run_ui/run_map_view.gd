@@ -34,7 +34,7 @@ func setup(run: RunState, config: HubPresentationConfig) -> void:
 		for i in layer.size():
 			var node := run.map.node(layer[i])
 			var b := Button.new()
-			b.text = node.kind_label()
+			b.text = node.map_label()
 			b.add_theme_font_size_override("font_size", _cfg.map_font_size)
 			b.size = _cfg.map_button_size
 			b.custom_minimum_size = _cfg.map_button_size

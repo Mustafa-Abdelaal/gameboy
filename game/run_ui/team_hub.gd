@@ -72,7 +72,10 @@ func _build() -> void:
 			if state.buy_offer(int(arg.trim_prefix("--hubbuy="))):
 				_after_change()
 		elif arg.begins_with("--hubshop"):
-			_open_shop(arg == "--hubshop=items")
+			if arg == "--hubshop=items":
+				_go(RunSession.ITEM_SHOP_SCENE)
+			else:
+				_open_shop()
 		elif arg.begins_with("--hubweaponmodal"):  # --hubweaponmodal[=<bag index to select>]
 			_open_weapons()
 			if "=" in arg:
@@ -256,11 +259,11 @@ func _on_sell() -> void:
 		_flash("Sold for %d gold" % value)
 
 
-func _open_shop(items := false) -> void:
+func _open_shop() -> void:
 	if _modal != null or _weapon_modal != null:
 		return
 	_modal = ShopModal.new()
-	_modal.setup(state, _cfg, items == true)
+	_modal.setup(state, _cfg)
 	_modal.changed.connect(_after_change)
 	_modal.closed.connect(_close_shop)
 	add_child(_modal)

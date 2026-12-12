@@ -253,29 +253,25 @@ func test_reward_node_pays_gold_and_sets_the_boost_and_closes() -> void:
 	assert_int(run.nodes_cleared).is_equal(1)
 
 
-func test_reward_node_item_shop_follows_the_chance() -> void:
+func test_reward_node_with_item_shop_enters_it_without_a_permanent_flag() -> void:
 	var run := _run()
-	var always := config.reward_item_shop_chance
-	config.reward_item_shop_chance = 1.0
-	_open_reward(run)
-	assert_bool(run.item_shop_open).is_true()
-	var never := _run()
-	config.reward_item_shop_chance = 0.0
-	_open_reward(never)
-	assert_bool(never.item_shop_open).is_false()
-	config.reward_item_shop_chance = always
+	run.current_node = run.map.layers[0][0]
+	run.map.nodes[run.current_node].kind = RunNode.Kind.REWARD
+	run.map.nodes[run.current_node].has_item_shop = true
+	run._node_open = true
+	run.open_reward()
+	assert_bool(run.item_shop_here()).is_true()
+	assert_float(run.rarity_boost).is_equal(config.rarity_3_boost)
 
 
-func test_boost_and_item_shop_stay_after_a_fight_starts_and_stack_to_the_cap() -> void:
+func test_boost_stays_after_a_fight_starts_and_stack_to_the_cap() -> void:
 	var run := _run()
 	_open_reward(run)
-	run.item_shop_open = true
 	run.current_node = run.map.node(run.current_node).next[0]
 	run.map.nodes[run.current_node].kind = RunNode.Kind.EASY_FIGHT
 	run._node_open = true
 	run.start_battle()
 	assert_float(run.rarity_boost).is_equal(config.rarity_3_boost)
-	assert_bool(run.item_shop_open).is_true()
 	for i in 20:
 		run._node_open = true
 		run.map.nodes[run.current_node].kind = RunNode.Kind.REWARD
