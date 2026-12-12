@@ -121,6 +121,9 @@ extends Resource
 @export var tag_bar_height: float
 @export var tag_name_font_size: int
 @export var tag_outline_size: int
+## Smallest gap between two name tags on screen, and the highest a tag may sit (pixels from the top).
+@export var tag_gap: float
+@export var tag_min_top: float
 @export var tag_back_name_alpha: float
 
 @export_group("Banners")

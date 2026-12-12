@@ -289,13 +289,41 @@ func _process(_delta: float) -> void:
 		var raise := 0.0
 		var unit: Combatant = _units_by_key[key]
 		if unit.is_party() and not unit.in_back_row:
-			raise = (sim.party.size() - 1 - unit.slot) * config.party_tag_stagger  # farther slots go higher
+			# With only the actor on screen there is nothing to stagger against: the tag sits on the head.
+			raise = 0.0 if config.only_actor_visible else (sim.party.size() - 1 - unit.slot) * config.party_tag_stagger
 		elif unit.is_party() and unit.in_back_row:
 			raise = config.back_tag_lift + (unit.slot % 2) * config.back_tag_stagger  # tune-ok
 		elif not unit.is_party():
 			raise = (unit.slot % 2) * config.party_tag_stagger  # tune-ok
 		statuses[key].follow(_camera.unproject_position(views[key].status_anchor()) - Vector2(0, raise))
+	_separate_tags()
 	_update_target_marks()
+
+
+## Pushes visible name tags up until no two overlap (a minimum gap from the HUD data), and keeps
+## each one inside the screen's top margin. The tag lowest on screen stays put.
+func _separate_tags() -> void:
+	var tags: Array[UnitStatus] = []
+	for key: String in statuses:
+		var tag: UnitStatus = statuses[key]
+		if tag.visible and tag.modulate.a > 0.01:  # tune-ok
+			tags.append(tag)
+	tags.sort_custom(func(a: UnitStatus, b: UnitStatus) -> bool: return a.position.y + a.size.y > b.position.y + b.size.y)
+	var placed: Array[UnitStatus] = []
+	for tag in tags:
+		var moved := true
+		var guard := 0
+		while moved and guard < tags.size():
+			moved = false
+			guard += 1
+			for other in placed:
+				var across := tag.position.x < other.position.x + other.size.x and other.position.x < tag.position.x + tag.size.x
+				var down := tag.position.y + tag.size.y + _hud.tag_gap > other.position.y and other.position.y + other.size.y + _hud.tag_gap > tag.position.y
+				if across and down:
+					tag.position.y = other.position.y - _hud.tag_gap - tag.size.y
+					moved = true
+		tag.position.y = maxf(tag.position.y, _hud.tag_min_top)
+		placed.append(tag)
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -17,6 +17,7 @@ var _detail: Label
 var _cost: CostDots
 var _badge: Label
 var _unaffordable := false
+var _pop_tween: Tween
 
 
 func setup(hud: HudConfig, glyph: Glyph, title: String, hotkey: String) -> void:
@@ -108,9 +109,12 @@ func show_swap(enabled: bool, selected: bool) -> void:
 
 ## Pop-in when the turn starts: grows from a smaller size with a small bounce and fades in.
 func pop_in(delay: float) -> void:
+	if _pop_tween != null:
+		_pop_tween.kill()  # a second pop-in must not fight the first one
 	scale = Vector2.ONE * _hud.action_pop_scale
 	modulate.a = 0.0
 	var tween := create_tween().set_parallel()
+	_pop_tween = tween
 	tween.tween_property(self, "scale", Vector2.ONE, _hud.action_pop_time).set_delay(delay).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(self, "modulate:a", 1.0, _hud.action_pop_time * 0.6).set_delay(delay)  # tune-ok
 

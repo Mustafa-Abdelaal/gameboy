@@ -54,7 +54,10 @@ func refresh(order: Array[Combatant]) -> void:
 			_entries[token] = entry
 		entry.set_current(current)
 		var alpha := _hud.rail_back_alpha if order[i].in_back_row else 1.0
+		if entry.has_meta(&"move_tween"):
+			(entry.get_meta(&"move_tween") as Tween).kill()  # one slide at a time, or two tweens fight and tiles overlap
 		var tween := entry.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		entry.set_meta(&"move_tween", tween)
 		tween.tween_property(entry, "position", target, _hud.rail_slide_time)
 		tween.tween_property(entry, "square", target_size, _hud.rail_slide_time)
 		tween.tween_property(entry, "modulate:a", alpha, _hud.rail_slide_time)
