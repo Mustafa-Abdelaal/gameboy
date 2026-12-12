@@ -111,6 +111,7 @@ func _ready() -> void:
 	fx.name = "Effects"
 	add_child(fx)
 	_hub = AudioHub.get_hub(get_tree())
+	UiTheme.apply($HUD/Root)
 	var kinds := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY, MoveData.Kind.SIGNATURE]
 	for i in _action_buttons.size():
 		_action_buttons[i].pressed.connect(_on_action_button.bind(kinds[i]))
@@ -280,6 +281,8 @@ func _process(_delta: float) -> void:
 			raise = (sim.party.size() - 1 - unit.slot) * config.party_tag_stagger  # farther slots go higher
 		elif unit.is_party() and unit.in_back_row:
 			raise = config.back_tag_lift + (unit.slot % 2) * config.back_tag_stagger  # tune-ok
+		elif not unit.is_party():
+			raise = (unit.slot % 2) * config.party_tag_stagger  # tune-ok
 		statuses[key].follow(_camera.unproject_position(views[key].status_anchor()) - Vector2(0, raise))
 
 
@@ -1177,7 +1180,7 @@ func _show_buttons_for(actor: Combatant) -> void:
 		button.disabled = skill == null or not sim.can_use(skill)
 		button.set_pressed_no_signal(skill != null and skill == _selected_skill and not _swap_mode)
 		var kind_name: String = MoveData.Kind.keys()[kinds[i]].capitalize()
-		button.text = "%s\n%s\n%s" % [kind_name, skill.display_name, _cost_text(skill)] if skill != null else kind_name
+		button.text = _button_text(kind_name, skill) if skill != null else kind_name
 		button.tooltip_text = skill.description if skill != null else ""
 	_swap_button.visible = not sim.back_row.is_empty()
 	_swap_button.disabled = actor == null or not sim.can_swap()
@@ -1185,6 +1188,18 @@ func _show_buttons_for(actor: Combatant) -> void:
 	_confirm_button.disabled = actor == null
 	if actor == null:
 		_hint_label.text = ""
+
+
+## The move name once (a name that is just the kind is not repeated), and a "(placeholder)" tag once at the end.
+func _button_text(kind_name: String, skill: MoveData) -> String:
+	var tag := " (placeholder)"
+	var move_name := skill.display_name.replace(tag, "")
+	var cost := _cost_text(skill)
+	if skill.display_name.ends_with(tag):
+		cost += tag
+	if move_name.to_lower() == kind_name.to_lower():
+		return "%s\n%s" % [move_name, cost]
+	return "%s\n%s\n%s" % [kind_name, move_name, cost]
 
 
 func _cost_text(skill: MoveData) -> String:

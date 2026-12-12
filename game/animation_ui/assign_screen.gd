@@ -15,7 +15,7 @@ const GRID_SCENE := "res://game/animation_ui/animation_grid.tscn"
 static var pending_character: StringName = &""
 
 var model := AssignModel.new()
-var extension_bar := HBoxContainer.new()
+var extension_bar := HFlowContainer.new()
 var _hero: CharacterData
 var _preview := AssignPreviewPanel.new()
 var _rules := AssignRulesPanel.new()
@@ -111,6 +111,7 @@ func _build_test_panel() -> void:
 			_t_tier.add_item(String(t))
 	_t_size.add_item("normal")
 	_t_size.add_item("huge")
+	_t_move.custom_minimum_size = Vector2(180, 0)  # tune-ok: look only
 	_t_move.placeholder_text = "move id (optional)"
 	for c in [_t_slot, _t_delivery, _t_tier, _t_size, _t_move]:
 		extension_bar.add_child(c)

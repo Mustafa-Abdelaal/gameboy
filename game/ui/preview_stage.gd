@@ -11,7 +11,8 @@ const IDLE_ALIASES: Array[StringName] = [&"Idle", &"Idle_Loop", &"Pistol_Idle"]
 const HEAD_CENTER_SHARE := 1.05
 const HEAD_VIEW_SHARE := 0.38
 const BODY_TOP_SHARE := 1.12
-const BODY_VIEW_SHARE := 1.2
+const BODY_VIEW_SHARE := 1.35  # tune-ok: look only (room below the feet for wings and tails)
+const BODY_CENTER_SHARE := 0.42  # tune-ok: look only
 ## Head shot when the model has no skeleton: share of the box height below the top.
 const BOX_HEAD_CENTER_FROM_TOP := 0.17
 const BOX_HEAD_VIEW_SHARE := 0.36
@@ -115,7 +116,7 @@ func _frame(model: Node3D, head_shot: bool) -> Vector3:
 				if head_shot:
 					return Vector3(head_y * HEAD_CENTER_SHARE, head_y * HEAD_VIEW_SHARE, head_y)
 				var top := head_y * BODY_TOP_SHARE
-				return Vector3(top * 0.5, top * BODY_VIEW_SHARE, top)  # tune-ok
+				return Vector3(top * BODY_CENTER_SHARE, top * BODY_VIEW_SHARE, top)  # tune-ok
 	var box := _bounds(model)
 	var height := maxf(box.size.y, 0.01)
 	if head_shot:

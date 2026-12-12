@@ -15,8 +15,7 @@ func _build() -> void:
 	if state.rarity_boost > 0.0:
 		text += "\nRarer characters are more likely in the shop for the rest of the run."
 	var info := _label(text, 32, HORIZONTAL_ALIGNMENT_CENTER)  # tune-ok
-	info.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_root.add_child(info)
+	_root.add_child(info)  # buttons follow right under the text (no stretching gap)
 	if state.item_shop_here():
 		var visit := _button("Visit item shop", 32, Vector2(300, 72))  # tune-ok
 		visit.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

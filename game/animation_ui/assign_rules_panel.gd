@@ -21,7 +21,9 @@ func _init() -> void:
 	var caption := Label.new()
 	caption.text = "Slots"
 	add_child(caption)
-	_slot_list.custom_minimum_size = Vector2(0, 240)  # tune-ok
+	_slot_list.custom_minimum_size = Vector2(0, 360)  # tune-ok: look only
+	_slot_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_slot_list.size_flags_stretch_ratio = 1.5  # tune-ok: look only
 	for slot in AnimationRule.SLOTS:
 		_slot_list.add_item(String(slot))
 		_slot_list.set_item_tooltip(_slot_list.item_count - 1, AnimationRule.SLOTS[slot])
@@ -36,6 +38,7 @@ func _init() -> void:
 	add_child(rules_caption)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.custom_minimum_size = Vector2(0, 160)  # tune-ok: look only
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_rule_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_rule_box)

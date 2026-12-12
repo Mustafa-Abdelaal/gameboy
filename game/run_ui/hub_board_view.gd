@@ -184,13 +184,14 @@ func refresh() -> void:
 		var l := Label.new()
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # long weapon names wrap instead of touching the next tag
 		l.add_theme_font_size_override("font_size", _cfg.tag_font_size)
 		l.add_theme_color_override("font_outline_color", Color.BLACK)
-		l.add_theme_constant_override("outline_size", 8)  # tune-ok: look only
+		l.add_theme_constant_override("outline_size", 6)  # tune-ok: look only
 		if hero != null:
 			l.text = "%s\n%s" % [hero.data.display_name, HubCard.pips(hero.rank, _state.config.max_rank)]
-			if hero.weapon != null:
-				l.text += "\n%s %s" % [WeaponText.short_name(hero.weapon.data), HubCard.pips(hero.weapon.rank)]
+			if hero.weapon != null:  # weapon name on its own line (it wraps), its pips below
+				l.text += "\n%s\n%s" % [WeaponText.short_name(hero.weapon.data), HubCard.pips(hero.weapon.rank)]
 			l.add_theme_color_override("font_color", Color.WHITE)
 		_overlay.add_child(l)
 		_tags.append(l)
@@ -236,8 +237,13 @@ func _layout_overlay() -> void:
 		l.reset_size()
 		var p := _camera.unproject_position(c[1])
 		l.position = p - Vector2(l.size.x if l.get_meta("right") else l.size.x / 2.0, l.size.y / 2.0)
+	var tag_width := 0.0  # a tag is at most one tile pitch wide on screen, so neighbours never touch
+	if not _tile_pos.is_empty():
+		var z := _tile_pos[0].z
+		tag_width = _camera.unproject_position(Vector3(_cfg.tile_size + _cfg.tile_gap, 0.0, z)).distance_to(_camera.unproject_position(Vector3(0.0, 0.0, z)))
 	for i in _tags.size():
 		var l := _tags[i]
+		l.custom_minimum_size.x = maxf(tag_width * 0.94, 0.0)  # tune-ok: look only
 		l.reset_size()
 		var p := _camera.unproject_position(_tile_pos[i] + Vector3(0.0, 0.0, _cfg.tile_size / 2.0 + _cfg.tag_front_offset))
 		l.position = p - Vector2(l.size.x / 2.0, 0.0)

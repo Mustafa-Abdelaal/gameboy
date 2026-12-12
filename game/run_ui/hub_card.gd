@@ -39,7 +39,7 @@ static func make(config: HubPresentationConfig, size: Vector2, character: Charac
 
 ## A card with only text: a title line and small lines under it (weapons, hero rows). Lines may be
 ## plain strings or [text, color] pairs.
-static func make_text(config: HubPresentationConfig, size: Vector2, title: String, lines: Array = [], title_color := Color.WHITE) -> HubCard:
+static func make_text(config: HubPresentationConfig, size: Vector2, title: String, lines: Array = [], title_color := Color.WHITE, top_align := false) -> HubCard:
 	var card := HubCard.new()
 	card._cfg = config
 	card.custom_minimum_size = size
@@ -50,11 +50,13 @@ static func make_text(config: HubPresentationConfig, size: Vector2, title: Strin
 	var box := VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_FULL_RECT)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.alignment = BoxContainer.ALIGNMENT_BEGIN if top_align else BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 2)  # tune-ok: look only
 	card.add_child(box)
 	box.offset_left = 8  # tune-ok: look only, text wraps inside the card edge
 	box.offset_right = -8  # tune-ok: look only
+	if top_align:
+		box.offset_top = 8  # tune-ok: look only
 	box.add_child(_text(title, config.card_font_size, title_color))
 	for line in lines:
 		var text: String = line if line is String else line[0]

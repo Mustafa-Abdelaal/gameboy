@@ -92,6 +92,9 @@ func _select_weapon(weapon: WeaponData) -> void:
 	note.text = "Signature weapon of\n%s\n\n(No 3D model yet.)" % (owner.display_name if owner != null else "nobody")
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.add_theme_font_size_override("font_size", 28)  # tune-ok: look only
+	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_preview_holder.add_child(note)
 
 
@@ -154,4 +157,7 @@ func _show_preview(hero: CharacterData) -> void:
 	note.text = "No 3D model for %s yet." % hero.display_name
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.add_theme_font_size_override("font_size", 28)  # tune-ok: look only
+	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_preview_holder.add_child(note)

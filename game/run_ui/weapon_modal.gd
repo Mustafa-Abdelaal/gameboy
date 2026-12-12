@@ -216,7 +216,7 @@ func _hero_column() -> Control:
 
 
 ## One bag weapon as a card: name and stars, class and rank pips, stats, normal effect, signature.
-static func weapon_card(run: RunState, config: HubPresentationConfig, weapon: OwnedWeapon, size: Vector2, extra: Array = []) -> HubCard:
+static func weapon_card(run: RunState, config: HubPresentationConfig, weapon: OwnedWeapon, size: Vector2, extra: Array = [], top_align := false) -> HubCard:
 	var data := weapon.data
 	var lines: Array = []
 	lines.append("%s  %s" % [WeaponText.class_label(data.weapon_class), HubCard.pips(weapon.rank, run.config.weapon_max_rank)])
@@ -226,7 +226,7 @@ static func weapon_card(run: RunState, config: HubPresentationConfig, weapon: Ow
 	if not sig.is_empty():
 		lines.append([sig, Color(1, 0.84, 0.3)])  # tune-ok: look only
 	lines.append_array(extra)
-	return HubCard.make_text(config, size, "%s %s" % [data.display_name, WeaponText.stars(data)], lines)
+	return HubCard.make_text(config, size, "%s %s" % [data.display_name, WeaponText.stars(data)], lines, Color.WHITE, top_align)
 
 
 func _on_pick_weapon(index: int) -> void:
