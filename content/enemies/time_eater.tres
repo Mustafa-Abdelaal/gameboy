@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/enemy_move_entry.gd" id="er"]
+[ext_resource type="Script" path="res://game/content_types/boss_phase.gd" id="ph"]
+[ext_resource type="Resource" path="res://content/skins/time_eater_default.tres" id="sk"]
+[ext_resource type="Resource" path="res://content/moves/time_eater_swipe.tres" id="swipe"]
+[ext_resource type="Resource" path="res://content/moves/time_eater_lash.tres" id="lash"]
+[ext_resource type="Resource" path="res://content/moves/time_eater_stop.tres" id="stop"]
+[ext_resource type="Resource" path="res://content/statuses/time_eater_shield.tres" id="shield"]
+
+[sub_resource type="Resource" id="o_swipe"]
+script = ExtResource("er")
+move = ExtResource("swipe")
+weight = 3.0
+target_rule = 0
+
+[sub_resource type="Resource" id="o_lash"]
+script = ExtResource("er")
+move = ExtResource("lash")
+weight = 1.0
+target_rule = 0
+
+[sub_resource type="Resource" id="p2_swipe"]
+script = ExtResource("er")
+move = ExtResource("swipe")
+weight = 2.0
+target_rule = 0
+
+[sub_resource type="Resource" id="p2_lash"]
+script = ExtResource("er")
+move = ExtResource("lash")
+weight = 2.0
+target_rule = 0
+
+[sub_resource type="Resource" id="p2_stop"]
+script = ExtResource("er")
+move = ExtResource("stop")
+weight = 1.5
+target_rule = 0
+telegraphed = true
+break_threshold = 0.12
+delay_turns = 1
+
+[sub_resource type="Resource" id="p3_swipe"]
+script = ExtResource("er")
+move = ExtResource("swipe")
+weight = 2.0
+target_rule = 0
+
+[sub_resource type="Resource" id="p3_lash"]
+script = ExtResource("er")
+move = ExtResource("lash")
+weight = 2.0
+target_rule = 0
+
+[sub_resource type="Resource" id="p3_stop"]
+script = ExtResource("er")
+move = ExtResource("stop")
+weight = 2.5
+target_rule = 0
+telegraphed = true
+break_threshold = 0.1
+delay_turns = 1
+
+[sub_resource type="Resource" id="phase_2"]
+script = ExtResource("ph")
+display_name = "Time Runs Short"
+hp_threshold = 66.0
+moves = Array[ExtResource("er")]([SubResource("p2_swipe"), SubResource("p2_lash"), SubResource("p2_stop")])
+speed_mult = 1.1
+
+[sub_resource type="Resource" id="phase_3"]
+script = ExtResource("ph")
+display_name = "Final Hour"
+hp_threshold = 33.0
+moves = Array[ExtResource("er")]([SubResource("p3_swipe"), SubResource("p3_lash"), SubResource("p3_stop")])
+attack_mult = 1.25
+speed_mult = 1.2
+shield = ExtResource("shield")
+
+[resource]
+script = ExtResource("1")
+id = &"time_eater"
+display_name = "Time Eater"
+max_hp = 4000
+attack = 100
+defense = 40
+speed = 90
+moves = Array[ExtResource("er")]([SubResource("o_swipe"), SubResource("o_lash")])
+skin = ExtResource("sk")
+phases = Array[ExtResource("ph")]([SubResource("phase_2"), SubResource("phase_3")])

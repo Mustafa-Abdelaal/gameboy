@@ -1,12 +1,14 @@
 class_name RunConfig
 extends Resource
-## Every number of the run mode (map, gold, shop, stars, enemy scaling).
+## Every number of the run mode (map, gold, character shop, ranks, enemy scaling).
 ## One file: content/run/run.tres. Values there are placeholders the owner tunes.
 
 @export var id: StringName
 @export var difficulties: Array[RunDifficulty] = []
-## Characters the run can start with or sell in a shop. Keep private characters out of this list.
+## Characters of the account collection screen (spec 03). The run itself uses `characters`.
 @export var roster: Array[CharacterData] = []
+## One row per character the run can use: rarity, price, run base stats. The shop pool is built from this.
+@export var characters: Array[RunCharacterRow] = []
 
 @export_group("Map")
 ## Nodes per layer, smallest and largest (the boss layer is always 1).
@@ -15,40 +17,58 @@ extends Resource
 ## Weights for the kind of a random node.
 @export var weight_easy: float = 0.0
 @export var weight_hard: float = 0.0
-@export var weight_shop: float = 0.0
-@export var weight_rest: float = 0.0
-## A shop is guaranteed in every this-many-th layer (1-based).
-@export var shop_every_layers: int = 0
+@export var weight_reward: float = 0.0
+## A reward node is guaranteed in every this-many-th layer (1-based).
+@export var reward_every_layers: int = 0
 ## Chance that a node with one link to the next layer gets a second one.
 @export_range(0.0, 1.0) var extra_link_chance: float = 0.0
 
-@export_group("Squad")
+@export_group("Board and bench")
 @export var starting_squad_size: int = 0
-## Heroes that fight in the front row, and in the back row (only heroes with an assist).
+## Board slots: front row, back row (only heroes with an assist) and support zone (only heroes with a support skill).
 @export var front_size: int = 0
 @export var back_size: int = 0
+@export var support_size: int = 0
+## Slots where bought characters wait; they do not fight.
+@export var bench_size: int = 0
 ## After a fight: true = everyone is back at full HP (placeholder rule), false = HP carries over.
 @export var restore_hp_after_fight: bool = true
 ## When HP carries over, a fallen hero returns with this share of max HP.
 @export_range(0.0, 1.0) var fallen_hp_share: float = 0.0
 
-@export_group("Gold and shop")
+@export_group("Gold and character shop")
 @export var gold_start: int = 0
+## Gold for winning an easy fight, a hard fight and the boss.
 @export var gold_easy: int = 0
 @export var gold_hard: int = 0
 @export var gold_boss: int = 0
-@export var shop_character_slots: int = 0
-@export var character_price: int = 0
-@export var heal_price: int = 0
-## Share of max HP the shop heal and the rest heal card give.
-@export_range(0.0, 1.0) var heal_share: float = 0.0
-## Cards offered at a rest node (a heal, then upgrades).
-@export var rest_cards: int = 0
+## Copies of every character in the shared pool at the start of a run.
+@export var pool_copies: int = 0
+## Offers shown in the shop.
+@export var shop_size: int = 0
+## Gold for a manual refresh (refreshing after buying every offer is free).
+@export var refresh_cost: int = 0
+## Shop draw weights of a rarity-1 and a rarity-3 offer (a rarity is picked first, then a character).
+@export var weight_rarity_1: float = 0.0
+@export var weight_rarity_3: float = 0.0
+## Added to the rarity-3 weight by each reward node, for the rest of the run (stacks up to the cap).
+@export var rarity_3_boost: float = 0.0
+## The most the reward-node boosts can add to the rarity-3 weight in total.
+@export var rarity_3_boost_cap: float = 0.0
 
-@export_group("Stars")
-@export var max_star: int = 0
-## Added to max HP, attack and defense per star above 1 (0.2 = +20% each).
-@export var stat_bonus_per_star: float = 0.0
+@export_group("Reward node")
+## Extra gold a reward node pays (PLACEHOLDER).
+@export var reward_gold: int = 0
+## Chance a reward node opens the item shop (PLACEHOLDER; the item shop does not exist yet, spec 05).
+@export_range(0.0, 1.0) var reward_item_shop_chance: float = 0.0
+
+@export_group("Ranks")
+## Highest rank (1 = base). Merging copies raises the rank.
+@export var max_rank: int = 0
+## Copies of the same character and rank that merge into one copy of the next rank.
+@export var merge_copies: int = 0
+## Added to max HP, attack and defense per rank above 1 (0.2 = +20% each).
+@export var stat_bonus_per_rank: float = 0.0
 
 @export_group("Enemies")
 ## Enemy max HP and attack are multiplied by these once per layer (compounding).
@@ -62,7 +82,8 @@ extends Resource
 ## Extra stat multipliers for hard fights.
 @export var hard_hp_mult: float = 1.0
 @export var hard_attack_mult: float = 1.0
-@export var boss: EnemyData
+## Bosses the run can end with. One is picked per run from the run seed (so a saved map still matches).
+@export var bosses: Array[EnemyData] = []
 @export var boss_hp_mult: float = 1.0
 @export var boss_attack_mult: float = 1.0
 ## Normal enemies fighting next to the boss.
@@ -80,3 +101,18 @@ func difficulty(difficulty_id: StringName) -> RunDifficulty:
 		if d != null and d.id == difficulty_id:
 			return d
 	return null
+
+
+## The run row of a character (rarity, price, run stats), or null.
+func row_for(character_id: StringName) -> RunCharacterRow:
+	for row in characters:
+		if row != null and row.character != null and row.character.id == character_id:
+			return row
+	return null
+
+
+## Shop draw weight of a rarity; `boost` is the run's collected reward-node boost, added to rarity 3.
+func rarity_weight(rarity: int, boost: float) -> float:
+	if rarity == 3:  # tune-ok
+		return weight_rarity_3 + boost
+	return weight_rarity_1
