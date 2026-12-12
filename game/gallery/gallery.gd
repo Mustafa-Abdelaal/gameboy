@@ -44,6 +44,8 @@ func _ready() -> void:
 	if not heroes.is_empty():
 		_select(heroes[0])
 		_buttons[heroes[0].id].grab_focus.call_deferred()
+	if "--gallerytab=weapons" in OS.get_cmdline_user_args():  # screenshots: open on the Weapons tab
+		_show_tab(true)
 
 
 func _show_tab(weapons: bool) -> void:

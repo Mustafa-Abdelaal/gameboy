@@ -31,8 +31,17 @@ static func get_profile() -> MetaProfile:
 
 
 static func save_profile() -> void:
-	if profile != null and not auto:
+	if profile != null and not auto and not is_demo():
 		SaveStore.save_profile(profile.to_dict())
+
+
+## True when a screenshot/demo flag is on the command line: nothing is saved then (not the run, not the profile).
+## `--runsave` is the one deliberate exception (it exists to write a save for screenshots of the menu's Continue button).
+static func is_demo() -> bool:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--hub") or arg.begins_with("--runstart=") or arg == "--rewardshop" or arg == "--fullsquad":
+			return true
+	return false
 
 
 static func clear() -> void:
@@ -58,7 +67,7 @@ static func start(difficulty_id: StringName, squad_ids: Array = []) -> void:
 
 ## Writes the current run to the run save (not under the smoke test).
 static func save() -> void:
-	if state != null and not auto and not state.is_finished():
+	if state != null and not auto and not is_demo() and not state.is_finished():
 		SaveStore.save_run(state.to_dict())
 
 
@@ -87,6 +96,15 @@ static func read_args() -> void:
 		elif arg == "--hubweapons" and state == null:  # screenshots: the demo hub with weapons in the bag and some held
 			start_demo(5)
 			give_demo_weapons()
+		elif arg == "--rewardshop" and state == null:  # screenshots: the reward screen on a reward node that has an item shop
+			start(&"normal")
+			state.gold = 14  # tune-ok: demo only
+			for n in state.map.nodes:
+				if n.kind == RunNode.Kind.REWARD:
+					n.has_item_shop = true
+					state.current_node = n.id
+					state._node_open = true
+					break
 		elif arg == "--runsave" and state != null:  # screenshots: write the save of the --runstart run
 			SaveStore.save_run(state.to_dict())
 		elif arg.begins_with("--runstart=") and state == null:  # screenshots: --runstart=normal[:steps]

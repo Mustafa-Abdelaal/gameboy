@@ -53,6 +53,8 @@ static func make_text(config: HubPresentationConfig, size: Vector2, title: Strin
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 2)  # tune-ok: look only
 	card.add_child(box)
+	box.offset_left = 8  # tune-ok: look only, text wraps inside the card edge
+	box.offset_right = -8  # tune-ok: look only
 	box.add_child(_text(title, config.card_font_size, title_color))
 	for line in lines:
 		var text: String = line if line is String else line[0]

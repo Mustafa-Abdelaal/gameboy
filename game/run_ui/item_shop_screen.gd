@@ -39,10 +39,14 @@ func _rebuild() -> void:
 	var row := HBoxContainer.new()
 	row.name = "WeaponOffers"
 	row.add_theme_constant_override("separation", 14)  # tune-ok: look only
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.add_child(row)
 	var offers := state.weapon_offers()
 	for slot in offers.size():
-		row.add_child(_offer_card(slot, offers[slot]))
+		var card := _offer_card(slot, offers[slot])
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # the cards share the full width
+		card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		row.add_child(card)
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 20)  # tune-ok: look only
 	_body.add_child(footer)
@@ -59,9 +63,6 @@ func _rebuild() -> void:
 	var hint := _label("This shop is only here at this reward node. When you leave, it is gone.", _cfg.hint_font_size)
 	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.65))  # tune-ok: look only
 	_body.add_child(hint)
-	var fill := Control.new()
-	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.add_child(fill)
 	var leave := _button("Leave", _cfg.body_font_size, Vector2(300, 64))  # tune-ok: look only
 	leave.name = "Leave"
 	leave.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

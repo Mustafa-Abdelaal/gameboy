@@ -69,7 +69,21 @@ func _button(text: String, size: int = 28, min_size := Vector2(0, 64)) -> Button
 	b.text = text
 	b.add_theme_font_size_override("font_size", size)
 	b.custom_minimum_size = min_size
+	apply_button_look(b)
 	return b
+
+
+## A visible button look (lighter fill, thin light border) so buttons stand out from the dark background.
+static func apply_button_look(b: Button) -> void:
+	var fills := {"normal": Color(0.22, 0.25, 0.36), "hover": Color(0.30, 0.34, 0.48), "pressed": Color(0.16, 0.18, 0.27), "disabled": Color(0.14, 0.15, 0.2)}  # tune-ok: look only
+	for state_name in fills:
+		var box := StyleBoxFlat.new()
+		box.bg_color = fills[state_name]
+		box.set_border_width_all(2)  # tune-ok: look only
+		box.border_color = Color(1, 1, 1, 0.12) if state_name == "disabled" else Color(0.65, 0.72, 0.95, 0.8)  # tune-ok: look only
+		box.set_corner_radius_all(6)  # tune-ok: look only
+		box.set_content_margin_all(10)  # tune-ok: look only
+		b.add_theme_stylebox_override(state_name, box)
 
 
 ## Gold on the left, the squad on the right; shared by map and reward.
