@@ -2,10 +2,12 @@ class_name AnimationInteractions
 extends Resource
 ## Rules that involve two characters, in the hand-edited file content/animation_map/interactions.tres.
 ## `pair_idles`: pairs that share an idle (spec 06 part C, piece 3).
-## `rules`: kill callbacks (piece 4, not read yet).
+## `kill_callbacks`: a clip the killer plays after a kill (piece 4).
+## `rules`: unused for now.
 
 @export var id: StringName = &"interactions"
 @export var pair_idles: Array[PairIdle] = []
+@export var kill_callbacks: Array[KillCallback] = []
 @export var rules: Array[AnimationRule] = []
 
 
@@ -24,4 +26,9 @@ func validate() -> PackedStringArray:
 		if seen.has(key):
 			problems.append("pair idle %s + %s is listed twice" % [pair.character_a, pair.character_b])
 		seen[key] = true
+	for cb in kill_callbacks:
+		if cb == null:
+			problems.append("has an empty kill callback slot")
+			continue
+		problems.append_array(cb.validate())
 	return problems

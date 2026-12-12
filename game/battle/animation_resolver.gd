@@ -40,6 +40,22 @@ static func pair_idle_clip(interactions: AnimationInteractions, holder_id: Strin
 	return &""
 
 
+## Kill callbacks: the clip of the first callback matching the killer, the victim (empty in the
+## callback = any) and the move (empty = any), else an empty name.
+static func kill_callback_clip(interactions: AnimationInteractions, killer_id: StringName, victim_id: StringName, move_id: StringName) -> StringName:
+	if interactions == null:
+		return &""
+	for cb in interactions.kill_callbacks:
+		if cb == null or cb.killer != killer_id:
+			continue
+		if not cb.victim.is_empty() and cb.victim != victim_id:
+			continue
+		if not cb.move_id.is_empty() and cb.move_id != move_id:
+			continue
+		return cb.clip
+	return &""
+
+
 ## Hit tier index for a move's impact against a target's poise.
 static func tier_for(impact: int, poise: int, bands: HitTierBands) -> int:
 	if bands == null:

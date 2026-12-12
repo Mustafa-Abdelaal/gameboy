@@ -303,6 +303,18 @@ func _play_clip(clip: StringName) -> void:
 		_anim.queue(_clips[&"idle"])
 
 
+## Kill callback: plays `clip` (`library/clip`) once, then back to idle. Returns a Tween that
+## finishes when the clip does, or null when the model lacks the clip (nothing happens).
+func play_callback(clip: StringName) -> Tween:
+	if _existing_clip(clip) == &"":
+		return null
+	_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
+	_play_clip(clip)
+	var tween := create_tween()
+	tween.tween_interval(_anim.get_animation(clip).length)
+	return tween
+
+
 ## Plays the attack clip: the skin's own clip for this move and hit when it has
 ## one, else the plain attack (or ultimate) clip.
 func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0, move: MoveData = null) -> void:

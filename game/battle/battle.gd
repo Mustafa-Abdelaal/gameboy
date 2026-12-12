@@ -870,6 +870,9 @@ func _present(ev: BattleEvent) -> void:
 			_card_hp(ev.target, 0)
 			_refresh_pair_idles()
 			await views[ev.target.key].play_defeat(AnimationResolver.event_context(ev)).finished
+			if gen != _generation:
+				return
+			await _play_kill_callback(ev)
 		BattleEvent.Type.SKILL_POINTS_CHANGED:
 			_sfx(&"skill_point")
 			_skill_points_label.text = "%d/%d" % [ev.value, sim.balance.skill_point_max]
@@ -929,6 +932,20 @@ func _refresh_pair_idles() -> void:
 		if views.has(unit.key):
 			var clip := AnimationResolver.pair_idle_clip(interactions, unit.data.get("id"), present) if unit.is_alive() else &""
 			views[unit.key].set_pair_idle(clip)
+
+
+## Kill callbacks (spec 06): after a victim's defeat, a living killer plays its callback clip, if
+## one is declared. A kill by a damage-over-time effect has no move and no callback.
+func _play_kill_callback(ev: BattleEvent) -> void:
+	if ev.source == null or ev.move == null or not ev.source.is_alive() or not views.has(ev.source.key):
+		return
+	var clip := AnimationResolver.kill_callback_clip(Content.registry.animation_interactions(), ev.source.data.get("id"), ev.target.data.get("id"), ev.move.id)
+	if clip == &"":
+		return
+	var view: CombatantView = views[ev.source.key]
+	var tween := view.play_callback(clip)
+	if tween != null and tween.is_valid():
+		await tween.finished
 
 
 ## A unit that steps onto the field mid-fight (a wave, a boss summon) pops in with a puff of dust.

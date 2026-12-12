@@ -262,6 +262,12 @@ static func _check_pair_characters(inter: AnimationInteractions, resources: Arra
 		for cid in [pair.character_a, pair.character_b]:
 			if not cid.is_empty() and not ids.has(cid):
 				problems.append("%s: pair idle names unknown character '%s'" % [_label(inter), cid])
+	for cb in inter.kill_callbacks:
+		if cb == null:
+			continue
+		for cid in [cb.killer, cb.victim]:
+			if not cid.is_empty() and not ids.has(cid):
+				problems.append("%s: kill callback names unknown character '%s'" % [_label(inter), cid])
 
 
 static func _check_animation_rules(rules: Array, label: String, problems: PackedStringArray) -> void:
