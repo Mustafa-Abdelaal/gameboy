@@ -169,6 +169,42 @@ func _signature() -> String:
 	return "\n".join(parts)
 
 
+# --- Testing a situation
+
+## Which rule would win in `slot` for `context` (same keys as AnimationResolver), using the
+## unsaved working copy. Returns {clip, rule} where rule is the 1-based place among that slot's
+## rules (0 = no rule matched, so the skin's own animation or the generic default plays).
+func test_situation(slot: StringName, context: Dictionary) -> Dictionary:
+	var clip := AnimationResolver.resolve(to_map(), slot, context)
+	var place := 0
+	if clip != &"":
+		var n := 0
+		for rule in rules_in(slot):
+			n += 1
+			if rule.matches(context):
+				place = n
+				break
+	return {"clip": clip, "rule": place}
+
+
+## The context for the Test panel: empty delivery = any (key left out), empty move = none.
+static func test_context(delivery: String, tier: int, size: String, move_id: String) -> Dictionary:
+	var ctx := {&"hit_tier": tier, &"attacker_size": StringName(size)}
+	if not delivery.is_empty():
+		ctx[&"delivery"] = StringName(delivery)
+	if not move_id.strip_edges().is_empty():
+		ctx[&"move_id"] = StringName(move_id.strip_edges())
+	return ctx
+
+
+## The words shown after a test. `available` = the character's model has this clip.
+static func test_result_text(result: Dictionary, available: bool) -> String:
+	if result["clip"] == &"":
+		return "No rule matches: the skin's own animation plays, or the generic default if the skin has none."
+	var text := "Plays: %s (rule %d)" % [result["clip"], result["rule"]]
+	return text if available else text + ". This character does not have that clip, so there is nothing to preview."
+
+
 # --- The clip list
 
 ## The catalog's clip entries (Dictionaries straight from the JSON); empty when unreadable.

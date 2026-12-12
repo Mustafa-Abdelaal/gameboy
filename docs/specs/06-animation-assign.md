@@ -81,7 +81,9 @@ Version 2 adds: killed by character X (kill callbacks), partner present (pair id
 
 **Part B: the screen**
 5. Characters grid and the assign screen (preview, slots and rules, clip browser, save and revert).
-6. The Test button and the "needs review" warnings.
+6. (done 2026-12-12, unit-tested headless, not yet seen on screen) The Test panel under the columns (slot, delivery, hit tier, attacker size, optional move id, Test button) asks the resolver using the unsaved rules, shows "Plays: clip (rule N)" or that no rule matched (skin or generic default plays), and previews the clip. Clips the catalog marks `needs_owner_review` show a "⚠ review" tag in the clip list and a warning when assigned. Not built: catalog clips a character lacks cannot be previewed (the result says so).
+
+**How to use:** open a character, pick the situation in the Test row under the columns, press Test; it uses your edits even before you save.
 
 **Part C (later, version 2)**
 7. Kill callbacks, pair idles, weapon-dependent clips, wielding two weapon types.

@@ -82,7 +82,8 @@ func _refresh() -> void:
 
 ## The small tags after a clip's name, e.g. "  [missing]".
 func _tags_for(entry: Dictionary) -> String:
-	return "" if entry["available"] else "  [missing]"
+	var tags := "" if entry["available"] else "  [missing]"
+	return tags + ("  ⚠ review" if entry.get("review", false) else "")
 
 
 func _on_item_selected(index: int) -> void:

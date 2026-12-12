@@ -22,6 +22,13 @@ var _rules := AssignRulesPanel.new()
 var _clips := AssignClipPanel.new()
 var _title := Label.new()
 var _status := Label.new()
+var _bands: HitTierBands
+var _t_slot := OptionButton.new()
+var _t_delivery := OptionButton.new()
+var _t_tier := OptionButton.new()
+var _t_size := OptionButton.new()
+var _t_move := LineEdit.new()
+var _clip_info: Array[Dictionary] = []
 var _save := Button.new()
 var _revert := Button.new()
 
@@ -34,8 +41,12 @@ func _ready() -> void:
 		return
 	_title.text = "Animations: %s" % _hero.display_name
 	_preview.show_skin(_hero.default_skin)
-	_clips.set_entries(AssignModel.build_clip_list(_preview.clip_names(), AssignModel.load_catalog()))
-	_rules.setup(model, load(BattleSim.HIT_BANDS_PATH) as HitTierBands)
+	_clip_info = AssignModel.build_clip_list(_preview.clip_names(), AssignModel.load_catalog())
+	_clips.set_entries(_clip_info)
+	_bands = load(BattleSim.HIT_BANDS_PATH) as HitTierBands
+	_rules.setup(model, _bands)
+	_build_test_panel()
+	_rules.rule_selected.connect(_on_rule_for_test)
 	_load_map("Loaded %s." % _where_loaded())
 	_rules.changed.connect(_on_changed)
 	_rules.rule_selected.connect(func(rule: AnimationRule) -> void: _clips.set_rule_selected(rule != null))
@@ -82,6 +93,53 @@ func _build() -> void:
 	root.add_child(_status)
 
 
+func _build_test_panel() -> void:
+	var label := Label.new()
+	label.text = "Test:"
+	extension_bar.add_child(label)
+	for slot in AnimationRule.SLOTS.keys():
+		_t_slot.add_item(String(slot))
+	_t_delivery.add_item("any delivery")
+	for d in ["melee", "projectile", "area", "magic"]:
+		_t_delivery.add_item(d)
+	if _bands != null:
+		for t in _bands.tier_names:
+			_t_tier.add_item(String(t))
+	_t_size.add_item("normal")
+	_t_size.add_item("huge")
+	_t_move.placeholder_text = "move id (optional)"
+	for c in [_t_slot, _t_delivery, _t_tier, _t_size, _t_move]:
+		extension_bar.add_child(c)
+	var button := Button.new()
+	button.text = "Test"
+	button.pressed.connect(_on_test)
+	extension_bar.add_child(button)
+
+
+func _on_rule_for_test(rule: AnimationRule) -> void:
+	if rule == null:
+		return
+	var at := AnimationRule.SLOTS.keys().find(rule.slot)
+	if at >= 0:
+		_t_slot.select(at)
+
+
+func _on_test() -> void:
+	var slot := StringName(_t_slot.get_item_text(_t_slot.selected))
+	var delivery := "" if _t_delivery.selected <= 0 else _t_delivery.get_item_text(_t_delivery.selected)
+	var ctx := AssignModel.test_context(delivery, maxi(_t_tier.selected, 0), _t_size.get_item_text(_t_size.selected), _t_move.text)
+	var result := model.test_situation(slot, ctx)
+	var clip := String(result["clip"])
+	var available := false
+	for entry in _clip_info:
+		if entry["name"] == clip:
+			available = entry["available"]
+	var text := AssignModel.test_result_text(result, available)
+	if available and not _preview.play(clip):
+		text += " (the preview could not play it)"
+	_set_status(text)
+
+
 func _where_loaded() -> String:
 	var overlay := AnimationMapStore.overlay_path(_hero.id)
 	if ResourceLoader.exists(overlay):
@@ -119,7 +177,11 @@ func _on_assign(clip_name: String) -> void:
 		return
 	model.set_clip(rule, StringName(clip_name))
 	_rules.refresh()
-	_set_status("Set the clip of a %s rule to %s." % [rule.slot, clip_name])
+	var warn := ""
+	for entry in _clip_info:
+		if entry["name"] == clip_name and entry.get("review", false):
+			warn = "  ⚠ The owner has not reviewed this clip yet."
+	_set_status("Set the clip of a %s rule to %s.%s" % [rule.slot, clip_name, warn])
 
 
 func _on_save() -> void:
