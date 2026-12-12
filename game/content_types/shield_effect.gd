@@ -13,6 +13,17 @@ func amount_for(ctx: EffectContext, target: Combatant) -> float:
 	return base * multiplier
 
 
+func scaled(factor: float) -> StatusEffect:
+	var copy := duplicate() as ShieldEffect
+	copy.multiplier = multiplier * factor
+	return copy
+
+
+func innate_amount(unit: Combatant) -> float:
+	var base: float = unit.effective_attack() if scale_with == HealEffect.ScaleWith.CASTER_ATTACK else unit.max_hp
+	return base * multiplier
+
+
 func matches(active: ActiveStatus) -> bool:
 	return active.effect is ShieldEffect
 

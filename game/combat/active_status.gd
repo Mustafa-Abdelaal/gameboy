@@ -12,6 +12,8 @@ var amount: float = 0.0
 var caster: Combatant
 ## BattleSim.turn_number when it was last applied; that turn does not count down.
 var applied_turn: int = 0
+## True for a weapon effect: lasts the whole fight, never counts down.
+var permanent := false
 
 
 func _init(status_effect: StatusEffect, applied_by: Combatant, turn: int) -> void:
@@ -44,6 +46,6 @@ func tick_damage() -> int:
 func to_info() -> Dictionary:
 	return {
 		"id": effect.id, "name": display_name(), "good": is_good(), "stacks": stacks,
-		"turns_left": turns_left, "shield": shield_pool(), "tick": tick_damage(),
+		"turns_left": turns_left, "permanent": permanent, "shield": shield_pool(), "tick": tick_damage(),
 		"kind": ContentRegistry.type_name_of(effect),
 	}

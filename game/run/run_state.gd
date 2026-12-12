@@ -32,6 +32,18 @@ extends RefCounted
 ##   all_heroes() -> Array[OwnedHero]        board first, then bench
 ##   rank_stat_factor(rank) -> float         e.g. 1.2 at rank 2
 ##
+## Weapons (spec 05; the item shop is open when item_shop_open):
+##   weapon_bag() -> Array[OwnedWeapon]      weapons nobody holds (a fresh array)
+##   equip_weapon(bag_index, place, index)   a bag weapon to the hero in that slot; the old one goes to the bag
+##   unequip_weapon(place, index)            hero's weapon back to the bag (needs a free bag slot)
+##   weapon_offers() -> Array[WeaponData]    item shop offers, null = empty slot
+##   weapon_offer_price(slot) / can_buy_weapon_offer(slot) / buy_weapon_offer(slot)   buy into the bag
+##   can_refresh_weapon_shop() / refresh_weapon_shop()   costs item_shop_refresh_cost; free when all bought
+##   weapon_sell_value(weapon) / sell_weapon(bag_index)  sell a bag weapon (works any time)
+##   weapon_rank_factor(rank) -> float       multiplier of weapon stats and effect at that rank
+##   last_weapon_drops                       what the last won fight dropped (for the reward screen)
+## Three same-weapon same-rank copies (bag and held) merge by themselves into the next rank.
+##
 ## Fights use the board: lineup_front() / lineup_back() / lineup_support(), run base stats from the
 ## character's RunCharacterRow times the rank bonus. HP is restored after each fight (placeholder).
 ##
@@ -60,8 +72,14 @@ var team: RunTeam
 var rarity_boost := 0.0
 ## Set (by chance) by a reward node and kept for the rest of the run. The item shop itself comes later (spec 05).
 var item_shop_open := false
+## Weapons you own that nobody holds, the item shop offers, and what the last won fight dropped.
+var bag: WeaponBag
+var weapon_shop: WeaponShop
+var last_weapon_drops: Array[OwnedWeapon] = []
 
 var _rng := RandomNumberGenerator.new()
+## Separate stream for weapon drops and item shop offers, so weapons never change the map or fights.
+var _weapon_rng := RandomNumberGenerator.new()
 var _node_open := false
 ## Combatant key -> OwnedHero of the fight being played (to write HP back).
 var _fighters: Dictionary = {}
@@ -79,6 +97,7 @@ func _init(run_config: RunConfig, balance_config: BalanceConfig, _roster: Array,
 	difficulty = config.difficulty(difficulty_id)
 	rng_seed = seed_value
 	_rng.seed = hash([seed_value, "run"])
+	_weapon_rng.seed = hash([seed_value, "weapons"])
 	map = RunMap.generate(config, difficulty.node_count, seed_value)
 	if not config.bosses.is_empty():
 		var boss_rng := RandomNumberGenerator.new()
@@ -90,6 +109,9 @@ func _init(run_config: RunConfig, balance_config: BalanceConfig, _roster: Array,
 	team = RunTeam.new(config, bonus.back_slots)
 	_pick_starting_squad(start_heroes)
 	shop.refresh(pool, _rng, rarity_boost)
+	bag = WeaponBag.new(config.weapon_bag_size)
+	weapon_shop = WeaponShop.new(config)
+	weapon_shop.refresh(config, _weapon_rng, rarity_boost)
 
 
 ## Random squad of distinct characters, taken out of the pool and placed on the board. Chosen starting
@@ -111,13 +133,15 @@ func _pick_starting_squad(start_heroes: Array) -> void:
 
 # --- saving ------------------------------------------------------------------------------
 
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 
 ## Plain JSON-safe data for saving (see SaveStore.save_run). A reward node that is open is saved as
 ## open and applies its reward when its screen opens again.
 func to_dict() -> Dictionary:
 	var hero_dict := func(h: OwnedHero) -> Variant:
-		return {"id": str(h.data.id), "rank": h.rank, "hp_share": h.hp_share} if h != null else null
+		if h == null:
+			return null
+		return {"id": str(h.data.id), "rank": h.rank, "hp_share": h.hp_share, "weapon": h.weapon.to_dict() if h.weapon != null else null}
 	return {
 		"version": SAVE_VERSION, "difficulty": str(difficulty.id), "seed": str(rng_seed), "rng_state": str(_rng.state),
 		"gold": gold, "current_node": current_node, "nodes_cleared": nodes_cleared,
@@ -125,6 +149,8 @@ func to_dict() -> Dictionary:
 		"pool": pool.to_dict(), "shop": shop.to_array(),
 		"bench": team.bench.slots.map(hero_dict), "board": team.board.slots.map(hero_dict),
 		"rarity_boost": rarity_boost, "item_shop_open": item_shop_open, "meta": bonus.to_dict(),
+		"weapon_bag": bag.items.map(func(w: OwnedWeapon) -> Dictionary: return w.to_dict()),
+		"weapon_shop": weapon_shop.to_array(), "weapon_rng_state": str(_weapon_rng.state),
 	}
 
 
@@ -135,7 +161,8 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	var diff_id := StringName(str(data.get("difficulty", "")))
 	if int(data.get("version", 0)) != SAVE_VERSION or config.difficulty(diff_id) == null:
 		return null
-	if not str(data.get("seed", "")).is_valid_int() or not str(data.get("rng_state", "")).is_valid_int():
+	if not str(data.get("seed", "")).is_valid_int() or not str(data.get("rng_state", "")).is_valid_int() \
+			or not str(data.get("weapon_rng_state", "")).is_valid_int():
 		return null
 	var run := RunState.new(config, registry.balance(), [], [], diff_id, int(str(data["seed"])), MetaBonus.from_dict(data.get("meta", {})))
 	run.team = RunTeam.new(config, run.bonus.back_slots)
@@ -150,6 +177,14 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 		return null
 	if not run.shop.load_array(data.get("shop", []), registry):
 		return null
+	if not run.weapon_shop.load_array(data.get("weapon_shop", []), registry):
+		return null
+	run.bag.items.clear()
+	for entry in data.get("weapon_bag", []):
+		var w := run._load_weapon(entry, registry)
+		if w == null:
+			return null
+		run.bag.add(w)
 	run.gold = int(data.get("gold", 0))
 	run.current_node = int(data.get("current_node", -1))
 	if run.current_node >= run.map.nodes.size():
@@ -159,7 +194,18 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	run.rarity_boost = float(data.get("rarity_boost", 0.0))
 	run.item_shop_open = bool(data.get("item_shop_open", false))
 	run._rng.state = int(str(data["rng_state"]))
+	run._weapon_rng.state = int(str(data["weapon_rng_state"]))
 	return run
+
+
+## A weapon copy from its saved dictionary, or null when it is damaged or the weapon no longer exists.
+func _load_weapon(entry: Variant, registry: ContentRegistry) -> OwnedWeapon:
+	if not (entry is Dictionary):
+		return null
+	var weapon_data := registry.weapon(StringName(str(entry.get("id", ""))))
+	if weapon_data == null or config.weapon_for(weapon_data.id) == null:
+		return null
+	return OwnedWeapon.make(weapon_data, clampi(int(entry.get("rank", 1)), 1, config.weapon_max_rank))
 
 
 func _load_heroes(slots: Array[OwnedHero], entries: Array, registry: ContentRegistry) -> bool:
@@ -173,6 +219,10 @@ func _load_heroes(slots: Array[OwnedHero], entries: Array, registry: ContentRegi
 			return false
 		var hero := OwnedHero.make(character, clampi(int(h.get("rank", 1)), 1, config.max_rank))
 		hero.hp_share = clampf(float(h.get("hp_share", 1.0)), 0.0, 1.0)
+		if h.get("weapon") != null:
+			hero.weapon = _load_weapon(h["weapon"], registry)
+			if hero.weapon == null:
+				return false
 		slots[i] = hero
 	return true
 
@@ -283,7 +333,7 @@ func buy_offer(slot: int) -> bool:
 	pool.remove(character.id)
 	gold -= price
 	team.add_to_bench(OwnedHero.make(character))
-	team.merge()
+	_merge_all()
 	if shop.all_taken():
 		shop.refresh(pool, _rng, rarity_boost)
 	return true
@@ -309,6 +359,7 @@ func sell_value(hero: OwnedHero) -> int:
 
 
 ## Sells the hero in a bench or board slot for sell_value. The copy does not go back to the pool.
+## Its weapon goes back to the bag.
 ## False when the slot is empty or it is your last hero (a fight needs someone).
 func sell_hero(place: RunTeam.Place, index: int) -> bool:
 	var hero := team.hero_at(place, index)
@@ -316,12 +367,143 @@ func sell_hero(place: RunTeam.Place, index: int) -> bool:
 		return false
 	gold += sell_value(hero)
 	team.remove_at(place, index)
+	if hero.weapon != null:
+		bag.add(hero.weapon)
+		hero.weapon = null
+		WeaponMerge.merge(bag, team, config)
 	return true
 
 
 ## A shop price after the permanent discount (never below 1).
 func _discounted(price: int) -> int:
 	return maxi(roundi(price * (1.0 - bonus.discount)), 1)
+
+
+# --- weapons and the item shop ---------------------------------------------------------------
+
+## Character merges first (their weapons that lose their hero go to the bag), then weapon merges.
+func _merge_all() -> void:
+	var returned: Array[OwnedWeapon] = []
+	team.merge(returned)
+	for w in returned:
+		bag.add(w)
+	WeaponMerge.merge(bag, team, config)
+
+
+## Puts a new weapon copy in the bag and merges. False (copy lost) when the bag is full and it did not merge.
+func _add_weapon(weapon: OwnedWeapon) -> bool:
+	bag.add(weapon)
+	WeaponMerge.merge(bag, team, config)
+	if bag.items.size() > bag.cap and bag.items.has(weapon):
+		bag.items.erase(weapon)
+		return false
+	return true
+
+
+## Weapons nobody holds (a fresh array; use the indexes with equip_weapon and sell_weapon).
+func weapon_bag() -> Array[OwnedWeapon]:
+	return bag.items.duplicate()
+
+
+## Multiplier of weapon stat bonuses and normal effect at a rank.
+func weapon_rank_factor(rank: int) -> float:
+	return config.weapon_rank_multiplier(rank)
+
+
+## Gives the bag weapon at bag_index to the hero in that slot (any weapon, any hero). The weapon the
+## hero held goes into the freed bag slot. False when either index is empty.
+func equip_weapon(bag_index: int, place: RunTeam.Place, index: int) -> bool:
+	var hero := team.hero_at(place, index)
+	if hero == null or bag_index < 0 or bag_index >= bag.items.size():
+		return false
+	var weapon := bag.items[bag_index]
+	if hero.weapon != null:
+		bag.items[bag_index] = hero.weapon
+	else:
+		bag.items.remove_at(bag_index)
+	hero.weapon = weapon
+	return true
+
+
+## Takes the weapon off the hero in that slot and puts it in the bag. False when the hero holds none or the bag is full.
+func unequip_weapon(place: RunTeam.Place, index: int) -> bool:
+	var hero := team.hero_at(place, index)
+	if hero == null or hero.weapon == null or bag.is_full():
+		return false
+	bag.add(hero.weapon)
+	hero.weapon = null
+	return true
+
+
+## The item shop offers (null = empty slot). Only buy while item_shop_open.
+func weapon_offers() -> Array[WeaponData]:
+	return weapon_shop.offers
+
+
+## Price of the offer in a slot after the permanent discount (never below 1); 0 for an empty slot.
+func weapon_offer_price(slot: int) -> int:
+	if slot < 0 or slot >= weapon_shop.offers.size() or weapon_shop.offers[slot] == null:
+		return 0
+	return _discounted(config.weapon_price(weapon_shop.offers[slot].rarity))
+
+
+## True when buy_weapon_offer(slot) would work: the item shop is open, an offer is there, you can pay and the bag has room.
+func can_buy_weapon_offer(slot: int) -> bool:
+	if not item_shop_open or slot < 0 or slot >= weapon_shop.offers.size() or weapon_shop.offers[slot] == null:
+		return false
+	return can_afford(weapon_offer_price(slot)) and not bag.is_full()
+
+
+## Buys the offer into the bag (merging if it completes a group). When that was the last offer the shop refreshes for free.
+func buy_weapon_offer(slot: int) -> bool:
+	if not can_buy_weapon_offer(slot):
+		return false
+	var price := weapon_offer_price(slot)
+	var weapon := weapon_shop.take(slot)
+	gold -= price
+	_add_weapon(OwnedWeapon.make(weapon))
+	if weapon_shop.all_taken():
+		weapon_shop.refresh(config, _weapon_rng, rarity_boost)
+	return true
+
+
+func can_refresh_weapon_shop() -> bool:
+	return item_shop_open and can_afford(config.item_shop_refresh_cost)
+
+
+## Pays item_shop_refresh_cost and draws new offers. False when the shop is closed or you cannot pay.
+func refresh_weapon_shop() -> bool:
+	if not can_refresh_weapon_shop():
+		return false
+	gold -= config.item_shop_refresh_cost
+	weapon_shop.refresh(config, _weapon_rng, rarity_boost)
+	return true
+
+
+## What selling a weapon pays: the price of one copy times the base copies in it (same rule as heroes).
+func weapon_sell_value(weapon: OwnedWeapon) -> int:
+	return _discounted(config.weapon_price(weapon.data.rarity)) * roundi(pow(config.weapon_merge_copies, weapon.rank - 1))
+
+
+## Sells the bag weapon at bag_index. False when there is none.
+func sell_weapon(bag_index: int) -> bool:
+	if bag_index < 0 or bag_index >= bag.items.size():
+		return false
+	gold += weapon_sell_value(bag.items[bag_index])
+	bag.items.remove_at(bag_index)
+	return true
+
+
+## Rolls the drops of a won fight into the bag (the rarity-3 chance includes the reward-node boost).
+func _drop_weapons() -> void:
+	last_weapon_drops.clear()
+	for i in config.weapon_drops_per_node:
+		var dropped := WeaponShop.draw(config, _weapon_rng, rarity_boost)
+		if dropped == null:
+			continue
+		var weapon := OwnedWeapon.make(dropped)
+		if _add_weapon(weapon):
+			last_weapon_drops.append(weapon)
 
 
 # --- the lineup of a fight ---------------------------------------------------------------
@@ -354,8 +536,28 @@ func make_combatant(hero: OwnedHero, slot: int, zone: Board.Zone) -> Combatant:
 	unit.defense = maxi(roundi(row.defense * factor), 1)
 	unit.speed = row.speed
 	unit.max_energy = row.max_energy
+	_apply_weapon(hero, unit)
 	unit.hp = maxi(roundi(unit.max_hp * hero.hp_share), 1)
 	return unit
+
+
+## The held weapon: flat stat bonuses times the rank factor; for a hero of the weapon's class also its
+## normal effects (strength times the rank factor, permanent in the fight); for the signature owner
+## also the signature move as an extra move.
+func _apply_weapon(hero: OwnedHero, unit: Combatant) -> void:
+	if hero.weapon == null:
+		return
+	var weapon := hero.weapon.data
+	var factor := weapon_rank_factor(hero.weapon.rank)
+	unit.max_hp += roundi(weapon.max_hp * factor)
+	unit.attack += roundi(weapon.attack * factor)
+	unit.defense += roundi(weapon.defense * factor)
+	unit.speed += roundi(weapon.speed * factor)
+	if hero.data.weapon_class == weapon.weapon_class:
+		for effect in weapon.normal_effects:
+			unit.innate_statuses.append(effect.scaled(factor))
+	if hero.data.id == weapon.signature_owner and weapon.signature_move != null:
+		unit.moves.append(weapon.signature_move)
 
 
 # --- fights ------------------------------------------------------------------------------
@@ -431,6 +633,7 @@ func finish_battle(sim: BattleSim) -> int:
 		_node_open = false
 		return 0
 	_save_hp(sim)
+	_drop_weapons()
 	var node := current()
 	var reward := config.gold_easy
 	if node.kind == RunNode.Kind.HARD_FIGHT:

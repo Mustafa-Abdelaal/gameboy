@@ -32,6 +32,12 @@ extends Resource
 @export var offhand_weapon_scene: PackedScene
 @export var offhand_weapon_offset: Vector3 = Vector3.ZERO
 @export var offhand_weapon_rotation_degrees: Vector3 = Vector3.ZERO
+## Name of the right-hand bone the run weapon (the placeholder from the weapon bag) is attached to.
+## Empty = the first of the weapon looks' fallback bone names the skeleton has. Missing bone = no weapon shown.
+@export var hand_bone: StringName
+## Fine tuning of how the run weapon sits in that hand (differs between skeleton families).
+@export var hand_weapon_offset: Vector3 = Vector3.ZERO
+@export var hand_weapon_rotation_degrees: Vector3 = Vector3.ZERO
 ## Clip names for this skin. Empty = the global presentation config.
 @export var anim_idle: StringName
 @export var anim_attack: StringName

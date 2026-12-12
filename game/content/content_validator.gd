@@ -30,6 +30,8 @@ static func validate(resources: Array) -> PackedStringArray:
 				problems.append("%s: %s" % [_label(res), p])
 		elif res is CharacterData:
 			_check_character(res, problems, checked_skills)
+		elif res is WeaponData:
+			_check_weapon(res, problems, checked_skills)
 		elif res is EnemyData:
 			_check_enemy(res, problems, checked_skills)
 		elif res is StatusEffect:
@@ -59,10 +61,20 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_hub_presentation(res, problems)
 		elif res is AudioMap:
 			_check_audio(res, problems)
+		elif res is AnimationMap:
+			_check_animation_map(res, resources, problems)
+		elif res is AnimationInteractions:
+			_check_animation_rules(res.rules, _label(res), problems)
+		elif res is HitTierBands:
+			for p in res.validate():
+				problems.append("%s: %s" % [_label(res), p])
 		elif res is VfxConfig:
+			problems.append_array(res.validate())
+		elif res is WeaponLookConfig:
 			problems.append_array(res.validate())
 		if res is Resource and res.get("id") != null and ContentRegistry.id_of(res).is_empty():
 			problems.append("%s: id is empty" % _label(res))
+	_check_weapon_set(resources, problems)
 	return problems
 
 
@@ -255,6 +267,35 @@ static func _label(res: Resource) -> String:
 	return "%s '%s' (%s)" % [ContentRegistry.type_name_of(res), ContentRegistry.id_of(res), where]
 
 
+## An animation map (spec 06): its character exists, and every rule has a known slot, a `library/clip` name and valid conditions.
+static func _check_animation_map(map: AnimationMap, resources: Array, problems: PackedStringArray) -> void:
+	var found := false
+	for res in resources:
+		if res is CharacterData and res.id == map.character_id:
+			found = true
+	if not found:
+		problems.append("%s: character '%s' does not exist" % [_label(map), map.character_id])
+	_check_animation_rules(map.rules, _label(map), problems)
+
+
+static func _check_animation_rules(rules: Array, label: String, problems: PackedStringArray) -> void:
+	for rule in rules:
+		if rule == null:
+			problems.append("%s: has an empty rule slot" % label)
+			continue
+		if not AnimationRule.SLOTS.has(rule.slot):
+			problems.append("%s: rule has unknown slot '%s'" % [label, rule.slot])
+		var parts := String(rule.clip).split("/")
+		if parts.size() != 2 or parts[0].is_empty() or parts[1].is_empty():
+			problems.append("%s: clip '%s' must look like library/clip" % [label, rule.clip])
+		for c in rule.conditions:
+			if c == null:
+				problems.append("%s: rule for slot '%s' has an empty condition slot" % [label, rule.slot])
+				continue
+			for p in c.validate():
+				problems.append("%s: slot '%s': %s" % [label, rule.slot, p])
+
+
 static func _check_audio(map: AudioMap, problems: PackedStringArray) -> void:
 	var keys := {}
 	for e in map.sounds:
@@ -294,10 +335,79 @@ static func _check_duplicate_ids(resources: Array, problems: PackedStringArray) 
 			seen[key] = res
 
 
+## A weapon: valid class and rarity, a signature owner and a SIGNATURE move, status effects that work.
+static func _check_weapon(w: WeaponData, problems: PackedStringArray, checked: Dictionary) -> void:
+	var label := _label(w)
+	if not WeaponData.CLASSES.has(w.weapon_class):
+		problems.append("%s: weapon_class '%s' is not one of %s" % [label, w.weapon_class, WeaponData.CLASSES])
+	if w.rarity < 1 or w.rarity > WeaponData.MAX_RARITY:
+		problems.append("%s: rarity must be 1 to %d" % [label, WeaponData.MAX_RARITY])
+	if w.max_hp < 0 or w.attack < 0 or w.defense < 0 or w.speed < 0:
+		problems.append("%s: stat bonuses must not be negative" % label)
+	if w.signature_owner.is_empty():
+		problems.append("%s: signature_owner is empty" % label)
+	if w.signature_move == null:
+		problems.append("%s: has no signature_move" % label)
+	else:
+		_check_move(w.signature_move, problems, checked)
+		if w.signature_move.kind != MoveData.Kind.SIGNATURE:
+			problems.append("%s: signature_move '%s' must have kind SIGNATURE" % [label, w.signature_move.id])
+		if w.signature_move.energy_cost > 0:
+			problems.append("%s: a signature move is a turn move and must not cost energy" % label)
+	for effect in w.normal_effects:
+		if effect == null:
+			problems.append("%s: normal_effects has an empty slot" % label)
+		else:
+			for p in effect.validate():
+				problems.append("%s: normal effect: %s" % [label, p])
+
+
+## Across all weapons (only when some are loaded): every character has a weapon class and exactly one
+## signature weapon, the weapon's class equals its owner's, and run.tres lists every weapon.
+static func _check_weapon_set(resources: Array, problems: PackedStringArray) -> void:
+	var weapons: Array[WeaponData] = []
+	var characters := {}
+	var runs: Array[RunConfig] = []
+	for res in resources:
+		if res is WeaponData:
+			weapons.append(res)
+		elif res is CharacterData:
+			characters[str(res.id)] = res
+		elif res is RunConfig:
+			runs.append(res)
+	if weapons.is_empty():
+		return
+	var owned := {}
+	for w in weapons:
+		var owner_id := str(w.signature_owner)
+		if not characters.has(owner_id):
+			problems.append("%s: signature_owner '%s' is not a character" % [_label(w), owner_id])
+			continue
+		if (characters[owner_id] as CharacterData).weapon_class != w.weapon_class:
+			problems.append("%s: class '%s' differs from its owner %s ('%s')" % [_label(w), w.weapon_class, owner_id, (characters[owner_id] as CharacterData).weapon_class])
+		owned[owner_id] = int(owned.get(owner_id, 0)) + 1
+	for id in characters:
+		if int(owned.get(id, 0)) != 1:
+			problems.append("character %s must own exactly one signature weapon, has %d" % [id, int(owned.get(id, 0))])
+	for run in runs:
+		for w in weapons:
+			if run.weapon_for(w.id) == null:
+				problems.append("%s: weapon %s is not listed in its weapons" % [_label(run), w.id])
+		var n := WeaponData.MAX_RARITY
+		if run.weapon_rarity_weights.size() != n or run.weapon_prices.size() != n:
+			problems.append("%s: weapon_rarity_weights and weapon_prices need one entry per rarity (%d)" % [_label(run), n])
+		if run.weapon_merge_copies < 2 or run.weapon_max_rank < 1 or run.weapon_rank_multipliers.size() < run.weapon_max_rank:
+			problems.append("%s: weapon merge copies must be 2+ and weapon_rank_multipliers needs an entry per rank" % _label(run))
+		if run.weapon_bag_size < 1 or run.item_shop_size < 1 or run.item_shop_refresh_cost < 0 or run.weapon_drops_per_node < 0:
+			problems.append("%s: weapon bag and item shop sizes must be at least 1, costs and drops not negative" % _label(run))
+
+
 static func _check_move(s: MoveData, problems: PackedStringArray, checked: Dictionary) -> void:
 	if checked.has(s):
 		return
 	checked[s] = true
+	if s.impact < 0:
+		problems.append("%s: impact must not be negative" % _label(s))
 	if s.effects.is_empty():
 		problems.append("%s: has no effects" % _label(s))
 	for effect in s.effects:
@@ -360,6 +470,8 @@ static func _total_healing(m: MoveData) -> float:
 
 static func _check_character(c: CharacterData, problems: PackedStringArray, checked: Dictionary) -> void:
 	_check_stats(c, problems)
+	if c.poise < 0:
+		problems.append("%s: poise must not be negative" % _label(c))
 	var slots := {"basic": c.basic, "light": c.light, "heavy": c.heavy, "ultimate": c.ultimate}
 	var kinds := {"basic": MoveData.Kind.BASIC, "light": MoveData.Kind.LIGHT, "heavy": MoveData.Kind.HEAVY, "ultimate": MoveData.Kind.ULTIMATE}
 	for slot_name in slots:
@@ -392,6 +504,8 @@ static func _check_character(c: CharacterData, problems: PackedStringArray, chec
 		problems.append("%s: ultimate energy_cost must be above 0" % _label(c))
 	if c.ultimate != null and c.ultimate.energy_cost > c.max_energy:
 		problems.append("%s: ultimate costs more energy than max_energy, it can never be used" % _label(c))
+	if not c.weapon_class.is_empty() and not WeaponData.CLASSES.has(c.weapon_class):
+		problems.append("%s: weapon_class '%s' is not one of %s" % [_label(c), c.weapon_class, WeaponData.CLASSES])
 	if c.crit_chance > 1:
 		problems.append("%s: crit_chance must be at most 1" % _label(c))
 	if c.crit_damage >= 0 and c.crit_damage < 1:
@@ -487,6 +601,10 @@ static func _check_enemy(e: EnemyData, problems: PackedStringArray, checked: Dic
 		problems.append("%s: flat_damage_cut must not be negative" % _label(e))
 	if e.shield_layers < 0:
 		problems.append("%s: shield_layers must not be negative" % _label(e))
+	if e.poise < 0:
+		problems.append("%s: poise must not be negative" % _label(e))
+	if not EnemyData.SIZE_CLASSES.has(e.size_class):
+		problems.append("%s: size_class '%s' must be normal or huge" % [_label(e), e.size_class])
 	if e.moves.is_empty():
 		problems.append("%s: has no moves" % _label(e))
 	for entry in e.moves:
@@ -606,6 +724,8 @@ static func _check_hub_presentation(p: HubPresentationConfig, problems: PackedSt
 		"tag_font_size": p.tag_font_size, "caption_font_size": p.caption_font_size,
 		"bench_card_size.x": p.bench_card_size.x, "bench_card_size.y": p.bench_card_size.y,
 		"shop_card_size.x": p.shop_card_size.x, "shop_card_size.y": p.shop_card_size.y,
+		"weapon_card_size.x": p.weapon_card_size.x, "weapon_card_size.y": p.weapon_card_size.y,
+		"hero_row_size.x": p.hero_row_size.x, "hero_row_size.y": p.hero_row_size.y, "weapon_list_height": p.weapon_list_height,
 		"icon_size": p.icon_size, "card_font_size": p.card_font_size,
 		"card_small_font_size": p.card_small_font_size, "title_font_size": p.title_font_size,
 		"body_font_size": p.body_font_size, "hint_font_size": p.hint_font_size,

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/status_effect.gd" id="2"]
+[ext_resource type="Resource" path="res://content/moves/liora_signature.tres" id="m"]
+[ext_resource type="Resource" path="res://content/statuses/weapon_shield.tres" id="e0"]
+
+[resource]
+script = ExtResource("1")
+id = &"liora_weapon"
+display_name = "Fenlight Orb (placeholder)"
+description = "PLACEHOLDER weapon, the signature weapon of liora. Class: catalyst."
+weapon_class = &"catalyst"
+rarity = 2
+max_hp = 100
+attack = 17
+defense = 8
+speed = 3
+normal_effects = Array[ExtResource("2")]([ExtResource("e0")])
+signature_owner = &"liora"
+signature_move = ExtResource("m")

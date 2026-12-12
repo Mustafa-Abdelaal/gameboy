@@ -12,6 +12,7 @@
 [resource]
 script = ExtResource("script")
 id = &"orrin"
+weapon_class = &"catalyst"
 display_name = "Orrin Vale"
 description = "A steady medic who heals from the support zone."
 max_hp = 850

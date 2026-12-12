@@ -286,7 +286,7 @@ theme_override_font_sizes/font_size = 18
 text = "Confirm (Enter)"
 
 [node name="Arc" type="Control" parent="HUD/Root/BottomPanel/HBox"]
-custom_minimum_size = Vector2(620, 130)
+custom_minimum_size = Vector2(780, 130)
 layout_mode = 2
 
 [node name="BasicButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
@@ -349,12 +349,33 @@ theme_override_font_sizes/font_size = 18
 toggle_mode = true
 text = "Heavy"
 
+[node name="SignatureButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 480
+offset_top = 0
+offset_right = 630
+offset_bottom = 100
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.57, 0.65, 1)
+theme_override_styles/normal = SubResource("Btn_normal")
+theme_override_styles/hover = SubResource("Btn_hover")
+theme_override_styles/pressed = SubResource("Btn_pressed")
+theme_override_styles/disabled = SubResource("Btn_disabled")
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+text = "Signature"
+
 [node name="SwapButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 480
+offset_left = 640
 offset_top = 60
-offset_right = 610
+offset_right = 770
 offset_bottom = 130
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)

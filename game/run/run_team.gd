@@ -9,6 +9,7 @@ extends RefCounted
 ##   team.merge() -> int                    merges every group of merge_copies same-rank copies into one
 ##                                          copy of the next rank (any mix of bench and board); returns
 ##                                          how many merges happened. Run it after every new copy.
+##                                          Weapons of merged-away copies are appended to `returned_weapons`.
 ##   team.auto_arrange()                    fills free board slots from the bench with sensible heroes
 ##   team.all_heroes() / team.count_of(id, rank)
 
@@ -93,20 +94,20 @@ func move(from_place: Place, from_index: int, to_place: Place, to_index: int) ->
 
 ## Merges until nothing more can merge. Keeps the merged copy on the board, in the slot of the first
 ## board copy, when one of the copies stood on the board; otherwise on the bench where the first copy was.
-func merge() -> int:
+func merge(returned_weapons: Array[OwnedWeapon] = []) -> int:
 	var merges := 0
 	var again := true
 	while again:
 		again = false
 		for row in _config.characters:
 			for rank in range(1, _config.max_rank):
-				if _merge_one(row.character.id, rank):
+				if _merge_one(row.character.id, rank, returned_weapons):
 					merges += 1
 					again = true
 	return merges
 
 
-func _merge_one(character_id: StringName, rank: int) -> bool:
+func _merge_one(character_id: StringName, rank: int, returned_weapons: Array[OwnedWeapon]) -> bool:
 	var found: Array = []  # [place, index]
 	for i in board.slots.size():
 		var h := board.slots[i]
@@ -119,9 +120,19 @@ func _merge_one(character_id: StringName, rank: int) -> bool:
 	if found.size() < _config.merge_copies:
 		return false
 	var keep: Array = found[0]
-	for k in range(1, _config.merge_copies):
-		_slots(found[k][0])[found[k][1]] = null
 	var survivor := _slots(keep[0])[keep[1]]
+	# The survivor keeps its own weapon, else the first weapon of the other copies; the rest go to returned_weapons.
+	var weapons: Array[OwnedWeapon] = []
+	if survivor.weapon != null:
+		weapons.append(survivor.weapon)
+	for k in range(1, _config.merge_copies):
+		var gone := _slots(found[k][0])[found[k][1]]
+		if gone.weapon != null:
+			weapons.append(gone.weapon)
+		_slots(found[k][0])[found[k][1]] = null
+	survivor.weapon = weapons[0] if not weapons.is_empty() else null
+	for i in range(1, weapons.size()):
+		returned_weapons.append(weapons[i])
 	survivor.rank = rank + 1
 	survivor.hp_share = 1.0
 	return true

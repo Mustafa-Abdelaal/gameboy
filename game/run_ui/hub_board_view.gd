@@ -170,7 +170,12 @@ func refresh() -> void:
 			_views[i] = null
 			entry = null
 		if hero != null and entry == null:
-			_views[i] = {"id": hero.data.id, "view": _make_view(hero, i)}
+			_views[i] = {"id": hero.data.id, "view": _make_view(hero, i), "weapon": hero.weapon, "rank": hero.weapon.rank if hero.weapon != null else 0}
+			_show_weapon(_views[i]["view"], hero)
+		elif hero != null and (entry["weapon"] != hero.weapon or entry["rank"] != (hero.weapon.rank if hero.weapon != null else 0)):
+			entry["weapon"] = hero.weapon
+			entry["rank"] = hero.weapon.rank if hero.weapon != null else 0
+			_show_weapon(entry["view"], hero)
 	for t in _tags:
 		t.queue_free()
 	_tags.clear()
@@ -184,11 +189,17 @@ func refresh() -> void:
 		l.add_theme_constant_override("outline_size", 8)  # tune-ok: look only
 		if hero != null:
 			l.text = "%s\n%s" % [hero.data.display_name, HubCard.pips(hero.rank, _state.config.max_rank)]
+			if hero.weapon != null:
+				l.text += "\n%s %s" % [WeaponText.short_name(hero.weapon.data), HubCard.pips(hero.weapon.rank)]
 			l.add_theme_color_override("font_color", Color.WHITE)
 		_overlay.add_child(l)
 		_tags.append(l)
 	_recolor()
 	_layout_overlay.call_deferred()
+
+
+func _show_weapon(view: CombatantView, hero: OwnedHero) -> void:
+	view.set_run_weapon(hero.weapon, Content.registry.weapon_looks())
 
 
 func _make_view(hero: OwnedHero, slot: int) -> CombatantView:

@@ -60,6 +60,11 @@ extends Resource
 @export_group("Cards")
 @export var bench_card_size: Vector2
 @export var shop_card_size: Vector2
+## A weapon card in the equip window's bag list, and a hero row beside it.
+@export var weapon_card_size: Vector2 = Vector2(400, 200)  # tune-ok
+@export var hero_row_size: Vector2 = Vector2(300, 120)  # tune-ok
+## Height of the two scroll lists in the equip window.
+@export var weapon_list_height: float = 600.0  # tune-ok
 @export var icon_size: float
 @export var card_font_size: int
 @export var card_small_font_size: int

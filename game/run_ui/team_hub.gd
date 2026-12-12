@@ -19,6 +19,7 @@ var _message: Label
 var _message_tween: Tween
 var _modal: ShopModal
 var _shop_button: Button
+var _weapon_modal: WeaponModal
 var _sel_place := -1  # RunTeam.Place of the selected hero, -1 = nothing selected
 var _sel_index := -1
 var _ranks: Dictionary = {}  # character id -> best rank owned, to notice merges
@@ -72,6 +73,10 @@ func _build() -> void:
 				_after_change()
 		elif arg.begins_with("--hubshop"):
 			_open_shop(arg == "--hubshop=items")
+		elif arg.begins_with("--hubweaponmodal"):  # --hubweaponmodal[=<bag index to select>]
+			_open_weapons()
+			if "=" in arg:
+				_weapon_modal._on_pick_weapon(int(arg.trim_prefix("--hubweaponmodal=")))
 
 
 func _top_bar_row() -> Control:
@@ -91,6 +96,10 @@ func _top_bar_row() -> Control:
 	_shop_button.name = "ShopButton"
 	_shop_button.pressed.connect(_open_shop)
 	bar.add_child(_shop_button)
+	var weapons := _button("Weapons", _cfg.body_font_size, Vector2(220, 56))  # tune-ok: look only
+	weapons.name = "WeaponsButton"
+	weapons.pressed.connect(_open_weapons)
+	bar.add_child(weapons)
 	var menu := _button("Save and quit", _cfg.body_font_size, Vector2(240, 56))  # tune-ok: look only
 	menu.name = "Quit"
 	menu.pressed.connect(func() -> void:
@@ -157,13 +166,21 @@ func _rebuild_bench() -> void:
 	var bench := state.team.bench
 	for i in bench.slots.size():
 		var hero := bench.slots[i]
-		var card := HubCard.make(_cfg, _cfg.bench_card_size, hero.data if hero != null else null, hero.rank if hero != null else 0, ["Empty"] if hero == null else [], state.config.max_rank)
+		var card := HubCard.make(_cfg, _cfg.bench_card_size, hero.data if hero != null else null, hero.rank if hero != null else 0, _bench_lines(hero), state.config.max_rank)
 		card.name = "Bench_%d" % i
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.set_selected(_sel_place == RunTeam.Place.BENCH and _sel_index == i)
 		card.pressed.connect(_on_slot.bind(RunTeam.Place.BENCH, i))
 		_bench_row.add_child(card)
 		_bench_cards.append(card)
+
+
+func _bench_lines(hero: OwnedHero) -> Array:
+	if hero == null:
+		return ["Empty"]
+	if hero.weapon != null:
+		return ["%s %s" % [hero.weapon.data.display_name, HubCard.pips(hero.weapon.rank)]]
+	return []
 
 
 func _selected_hero() -> OwnedHero:
@@ -240,13 +257,30 @@ func _on_sell() -> void:
 
 
 func _open_shop(items := false) -> void:
-	if _modal != null:
+	if _modal != null or _weapon_modal != null:
 		return
 	_modal = ShopModal.new()
 	_modal.setup(state, _cfg, items == true)
 	_modal.changed.connect(_after_change)
 	_modal.closed.connect(_close_shop)
 	add_child(_modal)
+
+
+func _open_weapons() -> void:
+	if _modal != null or _weapon_modal != null:
+		return
+	_weapon_modal = WeaponModal.new()
+	_weapon_modal.setup(state, _cfg)
+	_weapon_modal.changed.connect(_after_change)
+	_weapon_modal.closed.connect(_close_weapons)
+	add_child(_weapon_modal)
+
+
+func _close_weapons() -> void:
+	if _weapon_modal != null:
+		_weapon_modal.queue_free()
+		_weapon_modal = null
+		_after_change()
 
 
 func _close_shop() -> void:

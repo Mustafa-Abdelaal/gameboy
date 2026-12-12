@@ -84,7 +84,7 @@ var _boss_stunned := false
 @onready var _actor_label: Label = %ActorLabel
 @onready var _skill_points_label: Label = %SkillPointsLabel
 @onready var _hint_label: Label = %HintLabel
-@onready var _action_buttons: Array[Button] = [%BasicButton, %LightButton, %HeavyButton]
+@onready var _action_buttons: Array[Button] = [%BasicButton, %LightButton, %HeavyButton, %SignatureButton]
 @onready var _swap_button: Button = %SwapButton
 @onready var _back_cards_box: HBoxContainer = %BackCards
 @onready var _support_column: VBoxContainer = %SupportColumn
@@ -111,7 +111,7 @@ func _ready() -> void:
 	fx.name = "Effects"
 	add_child(fx)
 	_hub = AudioHub.get_hub(get_tree())
-	var kinds := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY]
+	var kinds := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY, MoveData.Kind.SIGNATURE]
 	for i in _action_buttons.size():
 		_action_buttons[i].pressed.connect(_on_action_button.bind(kinds[i]))
 	_swap_button.pressed.connect(_on_swap_button)
@@ -303,6 +303,10 @@ func restart() -> void:
 		_debug_jump_to_boss()
 	if "--fullsquad" in OS.get_cmdline_user_args():
 		_debug_full_squad()
+	if RunSession.state == null and "--hubweapons" in OS.get_cmdline_user_args():  # screenshots: a run fight with weapons held
+		RunSession.start_demo(5)  # tune-ok
+		RunSession.give_demo_weapons()
+		RunSession.state.choose_node(RunSession.state.available_nodes()[0].id)
 	run_state = RunSession.state
 	if _run_seed < 0:
 		_run_seed = RunSetup.rng_seed if RunSetup.rng_seed >= 0 else content.endless().rng_seed
@@ -590,6 +594,7 @@ func _add_view(unit: Combatant, at: Vector3, look_target: Vector3) -> void:
 	view.fx = fx
 	view.setup(unit, config)
 	view.place(at, look_target)
+	_show_run_weapon(view, unit)
 	if unit.in_back_row:
 		view.set_size_factor(config.back_row_scale)
 	view.clicked.connect(_on_view_clicked)
@@ -603,6 +608,16 @@ func _add_view(unit: Combatant, at: Vector3, look_target: Vector3) -> void:
 	if not unit.is_party():
 		status.z_index = -unit.slot  # the tag above a neighbour's bar keeps its chips readable
 	status.set_compact(unit.in_back_row)
+
+
+## A party hero holding a weapon from the run shows it in the hand (a placeholder shape by class).
+func _show_run_weapon(view: CombatantView, unit: Combatant) -> void:
+	if run_state == null or not unit.is_party():
+		return
+	for hero in run_state.all_heroes():
+		if hero.data == unit.data:
+			view.set_run_weapon(hero.weapon, Content.registry.weapon_looks())
+			return
 
 
 func _clear_children(node: Node) -> void:
@@ -714,7 +729,7 @@ func _present(ev: BattleEvent) -> void:
 			if is_ult:
 				_sfx(&"ultimate_blast")
 			if views.has(ev.source.key):
-				views[ev.source.key].play_attack(is_ult, ev.move.id if ev.move != null else &"", 0)
+				views[ev.source.key].play_attack(is_ult, ev.move.id if ev.move != null else &"", 0, ev.move)
 				if is_ult:
 					var uv: CombatantView = views[ev.source.key]
 					if ev.source.is_party():
@@ -757,7 +772,7 @@ func _present(ev: BattleEvent) -> void:
 			await _hit_effects(ev)
 			if gen != _generation:
 				return
-			await views[ev.target.key].flash().finished
+			await views[ev.target.key].flash(AnimationResolver.event_context(ev)).finished
 		BattleEvent.Type.HEALED:
 			_sfx(&"heal")
 			if views.has(ev.target.key):
@@ -849,7 +864,7 @@ func _present(ev: BattleEvent) -> void:
 				_hero_cards[ev.target.key].chips.clear_all()
 			statuses[ev.target.key].play_defeat()
 			_card_hp(ev.target, 0)
-			await views[ev.target.key].play_defeat().finished
+			await views[ev.target.key].play_defeat(AnimationResolver.event_context(ev)).finished
 		BattleEvent.Type.SKILL_POINTS_CHANGED:
 			_sfx(&"skill_point")
 			_skill_points_label.text = "%d/%d" % [ev.value, sim.balance.skill_point_max]
@@ -997,7 +1012,7 @@ func _hit_effects(ev: BattleEvent) -> void:
 	elif move != null and move.kind == MoveData.Kind.HEAVY:
 		weight = EffectsPlayer.Weight.HEAVY
 	if ev.hit_index > 0:
-		actor.play_attack(weight == EffectsPlayer.Weight.ULTIMATE, move.id if move != null else &"", ev.hit_index)  # the next shot of a multi-hit move
+		actor.play_attack(weight == EffectsPlayer.Weight.ULTIMATE, move.id if move != null else &"", ev.hit_index, move)  # the next shot of a multi-hit move
 	elif style.kind == EffectStyle.Kind.GUN:
 		await _wait(config.shot_windup)  # let the aim pose show
 		if gen != _generation:
@@ -1154,11 +1169,11 @@ func _begin_player_choice() -> void:
 
 
 func _show_buttons_for(actor: Combatant) -> void:
-	var kinds := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY]
+	var kinds := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY, MoveData.Kind.SIGNATURE]
 	for i in _action_buttons.size():
 		var button := _action_buttons[i]
 		var skill: MoveData = actor.move_of_kind(kinds[i]) if actor != null else null
-		button.visible = skill != null or actor == null
+		button.visible = skill != null or (actor == null and kinds[i] != MoveData.Kind.SIGNATURE)  # the signature button only shows for a hero who has the move
 		button.disabled = skill == null or not sim.can_use(skill)
 		button.set_pressed_no_signal(skill != null and skill == _selected_skill and not _swap_mode)
 		var kind_name: String = MoveData.Kind.keys()[kinds[i]].capitalize()

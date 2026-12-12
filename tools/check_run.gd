@@ -34,10 +34,46 @@ func _init() -> void:
 	if sim.enemies.is_empty() or sim.party.is_empty():
 		problems.append("battle has no enemies or no party")
 	_check_save(registry, problems)
+	_check_weapons(registry, problems)
 	for p in problems:
 		printerr(p)
 	print("check_run: %s" % ("OK" if problems.is_empty() else "FAILED"))
 	quit(1 if not problems.is_empty() else 0)
+
+
+## Weapons: every character has one signature weapon, buying and equipping work, a fight gives the
+## owner the signature move, and weapons survive the save round trip.
+func _check_weapons(registry: ContentRegistry, problems: PackedStringArray) -> void:
+	var config := registry.run_config()
+	if config.weapons.size() != config.characters.size():
+		problems.append("weapons: %d weapons for %d characters" % [config.weapons.size(), config.characters.size()])
+	var run := RunState.new(config, registry.balance(), [], [], &"short", 3)
+	run.item_shop_open = true
+	run.gold = 1000
+	if not run.buy_weapon_offer(0) or run.bag.items.size() != 1:
+		problems.append("weapons: buying an offer did not put a weapon in the bag")
+	var hero := run.team.board.heroes()[0]
+	var own := config.weapon_for(StringName("%s_weapon" % hero.data.id))
+	if own == null:
+		problems.append("weapons: no signature weapon named %s_weapon" % hero.data.id)
+		return
+	run.bag.add(OwnedWeapon.make(own))
+	if not run.equip_weapon(run.bag.items.size() - 1, RunTeam.Place.BOARD, run.team.board.slots.find(hero)):
+		problems.append("weapons: equip failed")
+	run.choose_node(run.available_nodes()[0].id)
+	if run.current().kind == RunNode.Kind.REWARD:
+		run.open_reward()
+		run.choose_node(run.available_nodes()[0].id)
+	var sim := run.start_battle()
+	var has_signature := false
+	for unit in sim.party + sim.back_row:
+		if unit.data == hero.data:
+			has_signature = unit.moves.has(own.signature_move)
+	if not has_signature and run.team.board.heroes_in(Board.Zone.FRONT).has(hero):
+		problems.append("weapons: the owner's battle moves lack the signature move")
+	var b := RunState.from_dict(JSON.parse_string(JSON.stringify(run.to_dict())), registry)
+	if b == null or b.bag.items.size() != run.bag.items.size() or b.weapon_shop.to_array() != run.weapon_shop.to_array():
+		problems.append("weapons: bag or item shop differ after the save round trip")
 
 
 ## Save and resume: advance a run, buy, round trip through JSON, compare.

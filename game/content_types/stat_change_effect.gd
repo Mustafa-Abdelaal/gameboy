@@ -10,6 +10,12 @@ enum Stat { ATTACK, DEFENSE, SPEED }
 @export var share: float = 0.0
 
 
+func scaled(factor: float) -> StatusEffect:
+	var copy := duplicate() as StatChangeEffect
+	copy.share = share * factor
+	return copy
+
+
 func validate() -> PackedStringArray:
 	var problems := super.validate()
 	if share == 0.0:

@@ -5,6 +5,8 @@ extends Resource
 @export var id: StringName
 @export var display_name: String
 @export_multiline var description: String
+## Weapon class (spec 05): one of WeaponData.CLASSES. Decides whose weapons give this hero their normal effect.
+@export var weapon_class: StringName
 
 @export_group("Stats")
 @export var max_hp: int = 0
@@ -16,6 +18,8 @@ extends Resource
 ## Own crit numbers. Negative (the default, -1) means: use the global BalanceConfig.
 @export var crit_chance: float = -1.0
 @export var crit_damage: float = -1.0
+## Hit weight this hero shrugs off (spec 06, animation only): a heavy unit barely flinches.
+@export var poise: int = 0
 
 @export_group("Moves")
 @export var basic: MoveData

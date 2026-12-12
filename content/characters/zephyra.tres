@@ -12,6 +12,7 @@
 [resource]
 script = ExtResource("script")
 id = &"zephyra"
+weapon_class = &"gun"
 display_name = "Zephyra Quill"
 description = "A fast glass cannon."
 max_hp = 620

@@ -19,9 +19,13 @@ var _tint_model := true
 var _anim: AnimationPlayer
 var _model: Node3D
 var _skin: SkinData
+var _map: AnimationMap  # the character's animation map (spec 06), or null
+var _holder_id: StringName
 var _clips := {}  # kind (idle, attack, ...) -> clip name that exists in the model
 var _motion: PlaceholderMotion
 var _muzzle: Marker3D
+var _own_right_holder: Node3D  # the skin's own right-hand weapon, hidden while a run weapon is shown
+var _run_weapon_holder: Node3D
 var _overlay: StandardMaterial3D
 var _anchor_mult := 1.0  # the skin's body_scale: moves every height with the bigger body
 var _overlay_base := Color(1, 1, 1, 0)  # the phase tint the hit flash fades back to
@@ -61,6 +65,8 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_config = config
 	var skin := unit.skin
 	_skin = skin
+	_holder_id = StringName(unit.data.get("id")) if unit.data != null else &""
+	_map = Content.registry.animation_map(_holder_id) if _holder_id != &"" else null
 	_base_color = skin.placeholder_color if skin != null else config.missing_skin_color
 	_tint_model = skin == null or skin.tint_model
 	if skin != null and skin.model_scene != null:
@@ -122,6 +128,8 @@ func _setup_model(model: Node3D) -> void:
 ## config's name, then the known aliases. Empty when none fits.
 func _resolve_clip(kind: StringName) -> StringName:
 	var candidates: Array = []
+	if kind == &"idle":
+		candidates.append(AnimationResolver.resolve(_map, &"idle", {&"holder_id": _holder_id}))
 	if _skin != null:
 		candidates.append(_skin.get("anim_" + kind))
 	candidates.append(_config.get("anim_" + kind))
@@ -143,13 +151,13 @@ func _attach_weapon(model: Node3D) -> void:
 	if skeletons.is_empty():
 		return
 	var skeleton := skeletons[0] as Skeleton3D
-	_hold(skeleton, _skin.weapon_scene, [&"hand_r", &"RightHand"], _skin.weapon_offset, _skin.weapon_rotation_degrees)
+	_own_right_holder = _hold(skeleton, _skin.weapon_scene, [&"hand_r", &"RightHand"], _skin.weapon_offset, _skin.weapon_rotation_degrees)
 	_hold(skeleton, _skin.offhand_weapon_scene, [&"hand_l", &"LeftHand"], _skin.offhand_weapon_offset, _skin.offhand_weapon_rotation_degrees)
 
 
-func _hold(skeleton: Skeleton3D, scene: PackedScene, bones: Array, offset: Vector3, rotation_deg: Vector3) -> void:
+func _hold(skeleton: Skeleton3D, scene: PackedScene, bones: Array, offset: Vector3, rotation_deg: Vector3) -> Node3D:
 	if scene == null:
-		return
+		return null
 	for bone in bones:
 		if skeleton.find_bone(bone) < 0:
 			continue
@@ -163,7 +171,84 @@ func _hold(skeleton: Skeleton3D, scene: PackedScene, bones: Array, offset: Vecto
 		holder.add_child(weapon)
 		if _muzzle == null:
 			_muzzle = weapon.find_child("Muzzle", true, false) as Marker3D
+		return holder
+	return null
+
+
+## Shows the weapon the player equipped (from the run) in the right hand as a simple placeholder shape
+## of its class, replacing the skin's own right-hand weapon. null shows the skin's own again.
+## Fails soft: no model, no skeleton, no hand bone or no look for the class means nothing is shown.
+## Call after setup() and after the view is in the tree.
+func set_run_weapon(weapon: OwnedWeapon, looks: WeaponLookConfig) -> void:
+	if _run_weapon_holder != null and is_instance_valid(_run_weapon_holder):
+		_run_weapon_holder.queue_free()
+	_run_weapon_holder = null
+	if _own_right_holder != null and is_instance_valid(_own_right_holder):
+		_own_right_holder.visible = true
+	if weapon == null or weapon.data == null or looks == null or _model == null or not is_inside_tree():
 		return
+	var look := looks.look_for(weapon.data.weapon_class)
+	var skeletons := _model.find_children("*", "Skeleton3D", true, false)
+	if look == null or skeletons.is_empty():
+		return
+	var skeleton := skeletons[0] as Skeleton3D
+	var bones: Array = []
+	if _skin != null and _skin.hand_bone != &"":
+		bones.append(_skin.hand_bone)
+	bones.append_array(looks.fallback_hand_bones)
+	for bone in bones:
+		var idx := skeleton.find_bone(bone)
+		if idx < 0:
+			continue
+		var holder := BoneAttachment3D.new()
+		holder.name = "RunWeapon"
+		holder.bone_name = bone
+		skeleton.add_child(holder)
+		var root := Node3D.new()
+		holder.add_child(root)
+		# Undo the scale of the skeleton and model so the weapon is as big as the look says (view space).
+		var in_view := global_transform.affine_inverse() * skeleton.global_transform * skeleton.get_bone_global_pose(idx)
+		var bone_scale := in_view.basis.get_scale()
+		var grow := 1.0 + looks.rank_size_growth * maxf(weapon.rank - 1, 0)
+		root.scale = Vector3(grow / maxf(bone_scale.x, 0.0001), grow / maxf(bone_scale.y, 0.0001), grow / maxf(bone_scale.z, 0.0001))  # tune-ok
+		if _skin != null:
+			root.position = _skin.hand_weapon_offset
+			root.rotation_degrees = _skin.hand_weapon_rotation_degrees
+			_build_weapon_parts(root, look)
+		_run_weapon_holder = holder
+		if _own_right_holder != null and is_instance_valid(_own_right_holder):
+			_own_right_holder.visible = false
+		return
+
+
+func _build_weapon_parts(parent: Node3D, look: WeaponClassLook) -> void:
+	for i in look.part_count():
+		var mesh: Mesh
+		var size := look.sizes[i]
+		match look.shapes[i]:
+			WeaponClassLook.Shape.CYLINDER:
+				var c := CylinderMesh.new()
+				c.top_radius = size.x
+				c.bottom_radius = size.x
+				c.height = size.y
+				mesh = c
+			WeaponClassLook.Shape.SPHERE:
+				var sp := SphereMesh.new()
+				sp.radius = size.x
+				sp.height = size.x * 2.0  # tune-ok
+				mesh = sp
+			_:
+				var b := BoxMesh.new()
+				b.size = size
+				mesh = b
+		var part := MeshInstance3D.new()
+		part.mesh = mesh
+		part.position = look.offsets[i]
+		part.rotation_degrees = look.rotations_degrees[i]
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = look.colors[i]
+		part.material_override = mat
+		parent.add_child(part)
 
 
 func _has_clip(kind: StringName) -> bool:
@@ -191,9 +276,13 @@ func _play_clip(clip: StringName) -> void:
 
 ## Plays the attack clip: the skin's own clip for this move and hit when it has
 ## one, else the plain attack (or ultimate) clip.
-func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0) -> void:
+func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0, move: MoveData = null) -> void:
 	if _motion != null:
 		_motion.attack()
+	var mapped := _mapped_attack_clip(ultimate, move_id, move)
+	if mapped != &"":
+		_play_clip(mapped)
+		return
 	if _anim != null and _skin != null and move_id != &"":
 		var own := _skin.move_clip(move_id, hit_index)
 		if own != &"" and _anim.has_animation(own):
@@ -202,9 +291,32 @@ func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0) -
 	_play_once(&"ultimate" if ultimate else &"attack")
 
 
-func play_hit() -> void:
+## The animation map's clip for an attack, when the map has a rule that matches and the model has the clip.
+func _mapped_attack_clip(ultimate: bool, move_id: StringName, move: MoveData) -> StringName:
+	var slot: StringName = AnimationResolver.slot_for_kind(move.kind) if move != null else (&"ultimate" if ultimate else &"")
+	if _map == null or _anim == null or slot == &"":
+		return &""
+	var ctx := {&"move_id": move_id, &"move_kind": slot, &"holder_id": _holder_id, &"attacker_id": _holder_id}
+	if move != null:
+		ctx[&"delivery"] = move.delivery_name()
+	return _existing_clip(AnimationResolver.resolve(_map, slot, ctx))
+
+
+## `clip` when this model has it, else an empty name.
+func _existing_clip(clip: StringName) -> StringName:
+	return clip if clip != &"" and _anim != null and _anim.has_animation(clip) else &""
+
+
+## `hit_info` is AnimationResolver.event_context() of the damage event (empty = no map lookup context).
+func play_hit(hit_info: Dictionary = {}) -> void:
 	if _motion != null:
 		_motion.hit()
+	var ctx := hit_info.duplicate()
+	ctx[&"holder_id"] = _holder_id
+	var mapped := _existing_clip(AnimationResolver.resolve(_map, &"hit", ctx))
+	if mapped != &"":
+		_play_clip(mapped)
+		return
 	_play_once(&"hit")
 
 
@@ -290,10 +402,10 @@ func move_to(target: Vector3, duration: float) -> Tween:
 	return tween
 
 
-func flash() -> Tween:
+func flash(hit_info: Dictionary = {}) -> Tween:
 	var tween := create_tween()
 	if _material == null:
-		play_hit()
+		play_hit(hit_info)
 		if _overlay != null:
 			_overlay.albedo_color = Color(_config.hit_flash_color, 0.6)  # tune-ok
 			tween.tween_property(_overlay, "albedo_color", _overlay_base, _config.hit_flash_duration)
@@ -342,7 +454,8 @@ func wobble(degrees: float, swing_time: float, swings: int) -> void:
 	_wobble.tween_property(node, "rotation_degrees:x", 0.0, swing_time)
 
 
-func play_defeat() -> Tween:
+## `hit_info` is AnimationResolver.event_context() of the killing hit (empty when unknown).
+func play_defeat(hit_info: Dictionary = {}) -> Tween:
 	set_ring(Color.TRANSPARENT)
 	_pick_area.input_ray_pickable = false
 	var tween := create_tween().set_parallel()
@@ -354,8 +467,11 @@ func play_defeat() -> Tween:
 		tween.tween_interval(maxf(_config.defeat_duration, style.defeat_time))
 		tween.chain().tween_callback(_body.hide)
 		return tween
-	if _has_clip(&"defeat"):
-		var clip: StringName = _clips[&"defeat"]
+	var death_ctx := hit_info.duplicate()
+	death_ctx[&"holder_id"] = _holder_id
+	var mapped_death := _existing_clip(AnimationResolver.resolve(_map, &"death", death_ctx))
+	if mapped_death != &"" or _has_clip(&"defeat"):
+		var clip: StringName = mapped_death if mapped_death != &"" else _clips[&"defeat"]
 		_anim.play(clip)
 		_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
 		# Models play the clip instead of sinking; wait for it, then hide.

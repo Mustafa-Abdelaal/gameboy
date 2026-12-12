@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/status_effect.gd" id="2"]
+[ext_resource type="Resource" path="res://content/moves/mora_signature.tres" id="m"]
+[ext_resource type="Resource" path="res://content/statuses/weapon_shield.tres" id="e0"]
+
+[resource]
+script = ExtResource("1")
+id = &"mora_weapon"
+display_name = "Thistle Grimoire (placeholder)"
+description = "PLACEHOLDER weapon, the signature weapon of mora. Class: catalyst."
+weapon_class = &"catalyst"
+rarity = 1
+max_hp = 60
+attack = 10
+defense = 4
+speed = 0
+normal_effects = Array[ExtResource("2")]([ExtResource("e0")])
+signature_owner = &"mora"
+signature_move = ExtResource("m")

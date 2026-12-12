@@ -86,6 +86,9 @@ static func read_args() -> void:
 			auto = true
 		elif arg.begins_with("--hubdemo") and state == null:  # screenshots: --hubdemo[=bench_count]
 			start_demo(int(arg.trim_prefix("--hubdemo=")) if "=" in arg else 5, OS.get_cmdline_user_args().has("--hubmerge"))
+		elif arg == "--hubweapons" and state == null:  # screenshots: the demo hub with weapons in the bag and some held
+			start_demo(5)
+			give_demo_weapons()
 		elif arg == "--runsave" and state != null:  # screenshots: write the save of the --runstart run
 			SaveStore.save_run(state.to_dict())
 		elif arg.begins_with("--runstart=") and state == null:  # screenshots: --runstart=normal[:steps]
@@ -129,6 +132,32 @@ static func start_demo(bench_count: int, merge_demo := false) -> void:
 		if state.team.bench.heroes().filter(func(h: OwnedHero) -> bool: return h.data.id == other.data.id).is_empty():
 			state.team.add_to_bench(OwnedHero.make(other.data))
 		state.shop.offers[0] = other.data
+
+
+## Screenshots: fills the bag with a mix of weapons (one at rank 2) and gives board heroes a weapon each:
+## the first its own signature weapon (rank 2), the second a weapon of its class, the third one of another class.
+static func give_demo_weapons() -> void:
+	var rows := state.config.weapons
+	var heroes := state.team.board.heroes()
+	var given: Array[WeaponData] = []
+	for i in mini(3, heroes.size()):
+		var hero := heroes[i]
+		for w in rows:
+			if given.has(w):
+				continue
+			var ok := w.signature_owner == hero.data.id if i == 0 else (w.weapon_class == hero.data.weapon_class and w.signature_owner != hero.data.id if i == 1 else w.weapon_class != hero.data.weapon_class)
+			if ok:
+				hero.weapon = OwnedWeapon.make(w, 2 if i == 0 else 1)
+				given.append(w)
+				break
+	var n := 0
+	for w in rows:
+		if given.has(w):
+			continue
+		state.bag.add(OwnedWeapon.make(w, 2 if n == 0 else 1))
+		n += 1
+		if n >= 7:
+			break
 
 
 ## "Name ★★" for a squad list (one star per rank).

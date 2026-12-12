@@ -37,6 +37,30 @@ static func make(config: HubPresentationConfig, size: Vector2, character: Charac
 	return card
 
 
+## A card with only text: a title line and small lines under it (weapons, hero rows). Lines may be
+## plain strings or [text, color] pairs.
+static func make_text(config: HubPresentationConfig, size: Vector2, title: String, lines: Array = [], title_color := Color.WHITE) -> HubCard:
+	var card := HubCard.new()
+	card._cfg = config
+	card.custom_minimum_size = size
+	card.focus_mode = Control.FOCUS_NONE
+	card._fill = config.card_color
+	card._selected_fill = config.card_selected_color
+	card._paint()
+	var box := VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 2)  # tune-ok: look only
+	card.add_child(box)
+	box.add_child(_text(title, config.card_font_size, title_color))
+	for line in lines:
+		var text: String = line if line is String else line[0]
+		var color: Color = Color(1, 1, 1, 0.85) if line is String else line[1]
+		box.add_child(_text(text, config.card_small_font_size, color))
+	return card
+
+
 ## "●●○○" style rank pips: `rank` filled, up to `max_rank` in total (no empty ones when max_rank is 0).
 static func pips(rank: int, max_rank := 0) -> String:
 	return "●".repeat(rank) + "○".repeat(maxi(max_rank - rank, 0))

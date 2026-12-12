@@ -14,6 +14,7 @@
 [resource]
 script = ExtResource("1")
 id = &"dax"
+weapon_class = &"gun"
 display_name = "Dax Ravel"
 description = "A crit gambler with a lucky coin. Lives and dies by crits."
 max_hp = 700

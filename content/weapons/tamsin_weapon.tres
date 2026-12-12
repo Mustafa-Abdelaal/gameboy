@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/status_effect.gd" id="2"]
+[ext_resource type="Resource" path="res://content/moves/tamsin_signature.tres" id="m"]
+[ext_resource type="Resource" path="res://content/statuses/weapon_defense_up.tres" id="e0"]
+
+[resource]
+script = ExtResource("1")
+id = &"tamsin_weapon"
+display_name = "Valewing Spear (placeholder)"
+description = "PLACEHOLDER weapon, the signature weapon of tamsin. Class: shield_spear."
+weapon_class = &"shield_spear"
+rarity = 1
+max_hp = 80
+attack = 8
+defense = 10
+speed = 0
+normal_effects = Array[ExtResource("2")]([ExtResource("e0")])
+signature_owner = &"tamsin"
+signature_move = ExtResource("m")

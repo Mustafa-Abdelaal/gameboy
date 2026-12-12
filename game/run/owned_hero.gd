@@ -7,6 +7,8 @@ var data: CharacterData
 var rank := 1
 ## Current HP as a share of max HP (1.0 = full). Only below 1 when HP carries over.
 var hp_share := 1.0
+## The weapon this hero holds (spec 05), or null.
+var weapon: OwnedWeapon
 
 
 static func make(character: CharacterData, hero_rank := 1) -> OwnedHero:

@@ -26,6 +26,7 @@ var failed_paths: PackedStringArray = []
 
 var _by_type: Dictionary = {}  # type name -> { id -> Resource }
 var _all: Array[Resource] = []
+var _maps := {}  # character id -> AnimationMap or null
 
 
 func _init(content_root: String = DEFAULT_ROOT) -> void:
@@ -36,6 +37,7 @@ func _init(content_root: String = DEFAULT_ROOT) -> void:
 func load_all(cache_mode: ResourceLoader.CacheMode = ResourceLoader.CACHE_MODE_REUSE) -> void:
 	_by_type.clear()
 	_all.clear()
+	_maps.clear()
 	failed_paths.clear()
 	for path in list_files(root):
 		var res := ResourceLoader.load(path, "", cache_mode)
@@ -92,6 +94,10 @@ func move(id: StringName) -> MoveData:
 
 func move_template(id: StringName) -> MoveTemplate:
 	return find(&"MoveTemplate", id) as MoveTemplate
+
+
+func weapon(id: StringName) -> WeaponData:
+	return find(&"WeaponData", id) as WeaponData
 
 
 func skin(id: StringName) -> SkinData:
@@ -151,6 +157,22 @@ func presentation(id: StringName = DEFAULT_PRESENTATION_ID) -> BattlePresentatio
 
 func hub_presentation(id: StringName = DEFAULT_HUB_PRESENTATION_ID) -> HubPresentationConfig:
 	return find(&"HubPresentationConfig", id) as HubPresentationConfig
+
+
+## The character's animation map: the player's overlay first, then the shipped file, else null.
+## Held in a cache that load_all() clears, so F9 reload re-reads it.
+func animation_map(character_id: StringName) -> AnimationMap:
+	if not _maps.has(character_id):
+		_maps[character_id] = AnimationMapStore.load_map(character_id)
+	return _maps[character_id]
+
+
+func hit_tier_bands(id: StringName = &"hit_tiers") -> HitTierBands:
+	return find(&"HitTierBands", id) as HitTierBands
+
+
+func weapon_looks(id: StringName = &"weapon_looks") -> WeaponLookConfig:
+	return find(&"WeaponLookConfig", id) as WeaponLookConfig
 
 
 ## The class_name of the resource's script, or the built-in class name.

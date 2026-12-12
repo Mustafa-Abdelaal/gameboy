@@ -53,6 +53,17 @@ func refresh(active: ActiveStatus, amount: float, turn: int) -> void:
 	active.applied_turn = turn
 
 
+## A copy of this status with its strength multiplied (weapon ranks). Statuses that cannot scale
+## return themselves.
+func scaled(_factor: float) -> StatusEffect:
+	return self
+
+
+## The size a permanent weapon status starts with on `unit` (shield pool; 0 for others).
+func innate_amount(_unit: Combatant) -> float:
+	return 0.0
+
+
 func chip_text() -> String:
 	return short_label if not short_label.is_empty() else label()
 

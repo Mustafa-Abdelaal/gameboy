@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="3"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("3")
+multiplier = 2.5
+hits = 2
+hit_weights = Array[float]([1.0, 3.0])
+
+[resource]
+script = ExtResource("2")
+id = &"zephyra_signature"
+display_name = "Quillstorm Barrage"
+description = "Two shots, the second much heavier. PLACEHOLDER numbers."
+kind = 6
+skill_point_change = -2
+energy_gain = 35
+pick = 1
+effects = Array[ExtResource("1")]([SubResource("eff_0")])
+impact = 40
+delivery = 1

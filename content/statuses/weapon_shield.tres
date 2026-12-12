@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ShieldEffect" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/shield_effect.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"weapon_shield"
+display_name = "Shield (weapon, placeholder)"
+short_label = "SHD"
+pop_text = "Shield"
+target = 3
+timing = 1
+good = true
+duration = 1
+max_stacks = 1
+needs_damage = false
+scale_with = 1
+multiplier = 0.12

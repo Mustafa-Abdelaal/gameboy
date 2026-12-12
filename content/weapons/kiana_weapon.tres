@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/status_effect.gd" id="2"]
+[ext_resource type="Resource" path="res://content/moves/kiana_signature.tres" id="m"]
+[ext_resource type="Resource" path="res://content/statuses/weapon_speed_up.tres" id="e0"]
+[ext_resource type="Resource" path="res://content/statuses/weapon_attack_up.tres" id="e1"]
+
+[resource]
+script = ExtResource("1")
+id = &"kiana_weapon"
+display_name = "Starshot (placeholder)"
+description = "PLACEHOLDER weapon, the signature weapon of kiana. Class: gun."
+weapon_class = &"gun"
+rarity = 3
+max_hp = 120
+attack = 27
+defense = 12
+speed = 10
+normal_effects = Array[ExtResource("2")]([ExtResource("e0"), ExtResource("e1")])
+signature_owner = &"kiana"
+signature_move = ExtResource("m")

@@ -12,6 +12,7 @@
 [resource]
 script = ExtResource("script")
 id = &"garrow"
+weapon_class = &"shield_spear"
 display_name = "Garrow Thane"
 description = "A slow, heavily armoured bruiser."
 max_hp = 1400
@@ -26,3 +27,4 @@ ultimate = ExtResource("ultimate")
 assist = ExtResource("assist")
 default_skin = ExtResource("skin")
 skins = Array[ExtResource("skin_type")]([ExtResource("skin")])
+poise = 10

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="3"]
+[ext_resource type="Script" path="res://game/content_types/heal_from_damage_effect.gd" id="4"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("3")
+multiplier = 2.8
+hits = 2
+
+[sub_resource type="Resource" id="eff_1"]
+script = ExtResource("4")
+share = 0.4
+target = 3
+
+[resource]
+script = ExtResource("2")
+id = &"mora_signature"
+display_name = "Grimoire Feast"
+description = "Two cuts; Mora heals a lot from the damage. PLACEHOLDER numbers."
+kind = 6
+skill_point_change = -2
+energy_gain = 35
+pick = 1
+effects = Array[ExtResource("1")]([SubResource("eff_0"), SubResource("eff_1")])
+impact = 40

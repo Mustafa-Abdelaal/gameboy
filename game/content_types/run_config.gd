@@ -70,6 +70,26 @@ extends Resource
 ## Added to max HP, attack and defense per rank above 1 (0.2 = +20% each).
 @export var stat_bonus_per_rank: float = 0.0
 
+@export_group("Weapons")
+## Every weapon that can drop or be sold (one signature weapon per character, spec 05).
+@export var weapons: Array[WeaponData] = []
+## Weapons dropped by each won fight or boss node.
+@export var weapon_drops_per_node: int = 0
+## Draw weight of a rarity-1, rarity-2 and rarity-3 weapon (in that order). The reward-node boost is added to rarity 3.
+@export var weapon_rarity_weights: Array[float] = []
+## Item shop price of a rarity-1, rarity-2 and rarity-3 weapon (in that order).
+@export var weapon_prices: Array[int] = []
+## Copies of the same weapon and rank that merge into one copy of the next rank.
+@export var weapon_merge_copies: int = 0
+@export var weapon_max_rank: int = 0
+## Multiplier of a weapon's stat bonuses and normal effect at rank 1, 2, 3 ... (one entry per rank).
+@export var weapon_rank_multipliers: Array[float] = []
+## Weapon copies the bag holds.
+@export var weapon_bag_size: int = 0
+## Offers in the item shop, and gold for a manual refresh (refreshing after buying every offer is free).
+@export var item_shop_size: int = 0
+@export var item_shop_refresh_cost: int = 0
+
 @export_group("Enemies")
 ## Enemy max HP and attack are multiplied by these once per layer (compounding).
 @export var hp_growth: float = 1.0
@@ -116,3 +136,41 @@ func rarity_weight(rarity: int, boost: float) -> float:
 	if rarity == 3:  # tune-ok
 		return weight_rarity_3 + boost
 	return weight_rarity_1
+
+
+# --- weapons ---
+
+## The weapon with this id, or null.
+func weapon_for(weapon_id: StringName) -> WeaponData:
+	for w in weapons:
+		if w != null and w.id == weapon_id:
+			return w
+	return null
+
+
+func weapons_of_rarity(rarity: int) -> Array[WeaponData]:
+	var result: Array[WeaponData] = []
+	for w in weapons:
+		if w != null and w.rarity == rarity:
+			result.append(w)
+	return result
+
+
+## Draw weight of a weapon rarity; `boost` is the run's collected reward-node boost, added to rarity 3.
+func weapon_weight(rarity: int, boost: float) -> float:
+	if rarity < 1 or rarity > weapon_rarity_weights.size():
+		return 0.0
+	var w := weapon_rarity_weights[rarity - 1]
+	return w + boost if rarity == WeaponData.MAX_RARITY else w
+
+
+## Item shop price of a weapon of this rarity (before the permanent discount).
+func weapon_price(rarity: int) -> int:
+	return weapon_prices[rarity - 1] if rarity >= 1 and rarity <= weapon_prices.size() else 0
+
+
+## Multiplier of weapon stats and normal effect at a rank (1.0 when the list has no entry).
+func weapon_rank_multiplier(rank: int) -> float:
+	if weapon_rank_multipliers.is_empty():
+		return 1.0
+	return weapon_rank_multipliers[clampi(rank - 1, 0, weapon_rank_multipliers.size() - 1)]

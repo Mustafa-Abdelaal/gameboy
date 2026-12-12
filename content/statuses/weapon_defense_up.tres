@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StatChangeEffect" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/stat_change_effect.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"weapon_defense_up"
+display_name = "Defense up (weapon, placeholder)"
+short_label = "DEF+"
+pop_text = "Defense up"
+target = 3
+timing = 1
+good = true
+duration = 1
+max_stacks = 1
+needs_damage = false
+stat = 1
+share = 0.12
