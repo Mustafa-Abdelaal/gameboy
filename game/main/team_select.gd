@@ -227,7 +227,7 @@ func _refresh() -> void:
 		elif _support_mode and not hero.can_be_support():
 			color = Color(0.45, 0.45, 0.45)  # no support skill: greyed out for the support slot
 		_card_buttons[hero.id].modulate = color
-		var badge: Label = _card_buttons[hero.id].get_node("Badge")
+		var badge: Label = _card_buttons[hero.id].find_child("Badge", true, false)
 		badge.text = "FRONT %d" % (_picked.find(hero) + 1) if picked else "BACK" if _back_picked.has(hero) else "SUPPORT" if _support_picked.has(hero) else ""
 	for i in _back_slot_buttons.size():
 		_back_slot_buttons[i].text = "%d: %s" % [i + 1, _back_picked[i].display_name] if i < _back_picked.size() else "%d: (empty)" % (i + 1)

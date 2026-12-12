@@ -4,3 +4,26 @@
 
 [resource]
 script = ExtResource("1_style")
+accent = Color(0.96, 0.80, 0.45, 1)
+danger = Color(0.92, 0.36, 0.32, 1)
+success = Color(0.45, 0.86, 0.58, 1)
+text_main = Color(0.93, 0.94, 0.98, 1)
+text_dim = Color(0.62, 0.65, 0.76, 1)
+bg_top = Color(0.07, 0.08, 0.14, 1)
+bg_bottom = Color(0.13, 0.11, 0.20, 1)
+mote_color = Color(0.98, 0.86, 0.55, 0.6)
+emblem_color = Color(0.96, 0.80, 0.45, 0.13)
+emblem_x = 0.66
+emblem_radius = 0.36
+emblem_spin = 0.08
+mote_count = 36
+mote_speed = 14.0
+hover_scale = 1.04
+hover_brightness = 1.14
+hover_time = 0.12
+accent_bar_width = 5.0
+panel_in_time = 0.28
+panel_in_slide = 18.0
+stagger_step = 0.045
+fade_time = 0.18
+fade_hold = 0.05
