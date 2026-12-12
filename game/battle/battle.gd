@@ -391,6 +391,7 @@ func _start_wave() -> void:
 	sim = run_state.start_battle() if run_state != null else run.start_wave()
 	_debug_boss_phase()
 	_apply_stage()
+	fx.apply_glow(($WorldEnvironment as WorldEnvironment).environment)
 	_update_wave_label()
 	for unit in sim.party + sim.back_row:
 		_add_view(unit, _home_for(unit), _look_for(unit))
@@ -612,6 +613,7 @@ func _add_view(unit: Combatant, at: Vector3, look_target: Vector3) -> void:
 		view.set_size_factor(config.back_row_scale)
 	view.clicked.connect(_on_view_clicked)
 	views[unit.key] = view
+	fx.add_blob_shadow(view)
 	_units_by_key[unit.key] = unit
 
 	var status: UnitStatus = STATUS_SCENE.instantiate()
@@ -879,6 +881,7 @@ func _present(ev: BattleEvent) -> void:
 			_stage_reveal(ev.target)
 			_sfx(&"hero_defeat" if ev.target.is_party() else &"enemy_defeat")
 			fx.clear_auras(ev.target.key)
+			fx.defeat(views[ev.target.key].global_position, views[ev.target.key].chest_position(), _style_for(ev.target, null).color if _style_for(ev.target, null) != null else config.crit_color)
 			if _is_boss(ev.target):
 				_clear_telegraph()
 				_boss_hud.set_hp(0, ev.target.max_hp)
@@ -1164,17 +1167,7 @@ func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, 
 	var point := _camera.unproject_position(views[unit.key].number_anchor())
 	var start := point - label.get_combined_minimum_size() / 2.0  # tune-ok
 	label.position = start
-	var tween := label.create_tween().set_parallel()
-	if pop > 1.0:
-		# Pops in big and settles: the stylised hit-number bounce.
-		label.pivot_offset = label.get_combined_minimum_size() / 2.0  # tune-ok
-		label.scale = Vector2.ONE * pop
-		tween.tween_property(label, "scale", Vector2.ONE, config.vfx.number_pop_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(label, "position:y", start.y - config.number_rise, config.number_float_time) \
-		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tween.tween_property(label, "modulate:a", 0.0, config.number_float_time) \
-		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	tween.chain().tween_callback(label.queue_free)
+	fx.animate_number(label, start, pop, config.number_rise, config.number_float_time)
 
 
 func _refresh_turn_strip() -> void:

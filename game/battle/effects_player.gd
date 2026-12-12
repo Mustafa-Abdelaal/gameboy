@@ -27,8 +27,15 @@ var _cine_tween: Tween
 var _cine_id := 0
 var _banner_bar: ColorRect
 var _banner_label: Label
-var _cam_base := Vector3.ZERO
-var _cam_pushed := false
+var _cine_chest := Vector3.ZERO
+var _zoom := 0.0  # share of the field of view the ultimate cinematic has zoomed in
+var _punch_k := 0.0  # 1 right after a camera punch, back to 0
+var _punch_vec := Vector2.ZERO
+var _punch_fov := 0.0
+var _fov_ref := 50.0  # tune-ok
+var _fov_held := false
+var _punch_tween: Tween
+var _num_times: Array[float] = []  # when the last damage numbers started, for staggering
 var _marker: Node3D  # the red ring under the hero a boss attack is aimed at
 var _auras := {}  # "unit key/status id" -> the looping Node3D on that unit
 
@@ -37,6 +44,7 @@ static var _crescent_texture: Texture2D
 static var _textures := {}  # cache of star / ring / arrow textures by name
 const OVERLAY_SHADER := preload("res://game/battle/vfx_overlay.gdshader")
 const BUBBLE_SHADER := preload("res://game/battle/vfx_bubble.gdshader")
+const TRAIL_SHADER := preload("res://game/battle/vfx_trail.gdshader")
 
 
 func setup(camera: Camera3D, config: BattlePresentationConfig) -> void:
@@ -44,7 +52,10 @@ func setup(camera: Camera3D, config: BattlePresentationConfig) -> void:
 	_config = config
 	_vfx = config.vfx  # re-read on every F9 reload
 	_cine_id += 1  # drops a cinematic that was still running
-	_cam_pushed = false
+	_zoom = 0.0
+	_punch_k = 0.0
+	_fov_held = false
+	_num_times.clear()
 	_auras.clear()
 	_marker = null
 	if _cine_tween != null:
@@ -96,21 +107,57 @@ func _make_overlay(layer_index: int) -> ColorRect:
 
 func _exit_tree() -> void:
 	_end_hit_stop()
-	if _cam_pushed and is_instance_valid(_camera):
-		_camera.global_position = _cam_base
+	if _fov_held and is_instance_valid(_camera):
+		_camera.fov = _fov_ref
+		_camera.h_offset = 0.0
+		_camera.v_offset = 0.0
 
 
 func _process(delta: float) -> void:
 	if _camera == null:
 		return
+	var off := Vector2.ZERO
 	if _shake_left > 0.0:
 		_shake_left -= delta
 		var k := clampf(_shake_left / maxf(_shake_total, 0.001), 0.0, 1.0)  # tune-ok
-		_camera.h_offset = randf_range(-1.0, 1.0) * _shake_power * k
-		_camera.v_offset = randf_range(-1.0, 1.0) * _shake_power * k
-	elif _camera.h_offset != 0.0 or _camera.v_offset != 0.0:
-		_camera.h_offset = 0.0
-		_camera.v_offset = 0.0
+		off = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * _shake_power * k
+	off += _punch_vec * _punch_k
+	if off != Vector2.ZERO or _camera.h_offset != 0.0 or _camera.v_offset != 0.0:
+		_camera.h_offset = off.x
+		_camera.v_offset = off.y
+	_apply_fov()
+
+
+## The field of view is zoom (ultimate cinematic) plus a short kick (punch); both only touch `fov`,
+## never the camera's position, so the battle's own camera glides are left alone.
+func _apply_fov() -> void:
+	if _zoom <= 0.0 and _punch_k <= 0.0:
+		if _fov_held:
+			_camera.fov = _fov_ref
+			_fov_held = false
+		return
+	if not _fov_held:
+		_fov_ref = _camera.fov
+		_fov_held = true
+	_camera.fov = _fov_ref * (1.0 - _zoom) - _punch_fov * _punch_k
+
+
+## A quick jolt of the picture along `dir` (world direction of the blow), as camera offset and a
+## small zoom kick. Presentation only.
+func camera_punch(power: float, dir := Vector3.ZERO) -> void:
+	if _camera == null or _vfx == null or power <= 0.0 or fast:
+		return
+	var v := Vector2(dir.dot(_camera.global_basis.x), dir.dot(_camera.global_basis.y))
+	if v.length() < 0.2:  # tune-ok
+		v = Vector2(0.0, -1.0)
+	_punch_vec = v.normalized() * power
+	_punch_fov = _vfx.punch_fov * clampf(power / maxf(_vfx.crit_punch, 0.001), 0.0, 1.0)  # tune-ok
+	_punch_k = 1.0
+	if _punch_tween != null:
+		_punch_tween.kill()
+	_punch_tween = create_tween()
+	_punch_tween.tween_property(self, "_punch_k", 0.0, _vfx.punch_time).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	_punch_tween.tween_callback(func() -> void: _punch_k = 0.0)
 
 
 # --- Public ------------------------------------------------------------------
@@ -128,21 +175,26 @@ func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: 
 			s = style.ultimate_scale
 	if crit:
 		s *= style.crit_scale
+	var away := to - from  # the way the blow travels: sparks and shards fly this way
+	away = away.normalized() if away.length() > 0.01 else Vector3.UP  # tune-ok
 	match style.kind:
 		EffectStyle.Kind.GUN:
 			_flash(from, style.core_color, style.flash_size * s, style.flash_time, style.light_energy * s, style.color)
-			_sparks(from, style.color, int(style.spark_count * 0.5), style.spark_speed, style.spark_size, style.spark_time * 0.6, (to - from).normalized(), 25.0)  # tune-ok
+			_muzzle_flare(style, from, away, s)
+			_sparks(from, style.color, int(style.spark_count * 0.5), style.spark_speed, style.spark_size, style.spark_time * 0.6, away, 25.0)  # tune-ok
 			_tracer(style, from, to, s)
-			_impact(style, to, s, (from - to).normalized())
+			_impact(style, to, s, -away)
 		EffectStyle.Kind.SLASH:
 			_slash(style, to, s, style.color)
-			_impact(style, to, s, Vector3.UP)
+			_trail(style, to, s, style.color)
+			_impact(style, to, s, away)
 		EffectStyle.Kind.BITE:
 			_slash(style, to, s * 0.7, style.core_color)  # tune-ok
-			_impact(style, to, s * 0.6, Vector3.UP)  # tune-ok
+			_trail(style, to, s * 0.7, style.core_color)  # tune-ok
+			_impact(style, to, s * 0.6, away)  # tune-ok
 		EffectStyle.Kind.SLAM:
 			_flash(to, style.core_color, style.flash_size * s * 1.6, style.flash_time * 1.5, style.light_energy * s, style.color)  # tune-ok
-			_impact(style, to, s, Vector3.UP)
+			_impact(style, to, s, away)
 			_ring(feet, style.color, style.ring_radius * 0.5 * s, style.ring_time)  # tune-ok
 		EffectStyle.Kind.STOMP:
 			_ring(feet, style.color, style.ring_radius * s, style.ring_time)
@@ -150,11 +202,11 @@ func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: 
 			_impact(style, to, s * 0.6, Vector3.UP)  # tune-ok
 		EffectStyle.Kind.SPIT:
 			await _glob(style, from, to)
-			_impact(style, to, s, Vector3.UP)
+			_impact(style, to, s, away)
 			_flash(to, style.core_color, style.flash_size * s, style.flash_time, style.light_energy * 0.5, style.color)  # tune-ok
 	var gain := 1.0
 	if _vfx != null:
-		_anime_hit(style, to, s, weight, crit)
+		_anime_hit(style, to, s, weight, crit, away)
 		gain += _vfx.shake_damage_gain * minf(damage_share, _vfx.shake_share_cap)
 	shake(style.shake * s * gain, style.shake_time)
 	if crit or weight != Weight.NORMAL:
@@ -325,23 +377,90 @@ func _impact(style: EffectStyle, at: Vector3, s: float, dir: Vector3) -> void:
 
 
 func _tracer(style: EffectStyle, from: Vector3, to: Vector3, s: float) -> void:
-	var length := from.distance_to(to)
-	if length < 0.01:  # tune-ok
+	if from.distance_to(to) < 0.01:  # tune-ok
 		return
-	var box := MeshInstance3D.new()
-	var mesh := BoxMesh.new()
-	mesh.size = Vector3(style.tracer_width * s, style.tracer_width * s, length)
-	box.mesh = mesh
-	var mat := _mat(style.color)
-	box.material_override = mat
-	add_child(box)
-	box.global_position = (from + to) / 2.0  # tune-ok
-	box.look_at(to, Vector3.UP)
-	var t := create_tween().set_parallel()
-	t.tween_property(mat, "albedo_color:a", 0.0, style.tracer_time)
-	t.tween_property(box, "scale:x", 0.1, style.tracer_time)  # tune-ok
-	t.tween_property(box, "scale:y", 0.1, style.tracer_time)  # tune-ok
-	t.chain().tween_callback(box.queue_free)
+	var line := PackedVector3Array()
+	for i in 8:  # tune-ok
+		line.append(from.lerp(to, float(i) / 7.0))  # tune-ok
+	var width := style.tracer_width * s
+	var time := style.tracer_time * 2.0  # tune-ok
+	if _vfx != null:
+		_ribbon(line, width * _vfx.tracer_glow_mult, style.color, style.color, time, 0.5)  # tune-ok
+	_ribbon(line, width, style.core_color, style.core_color, time, 0.6)  # tune-ok
+
+
+## The star flare at the muzzle when a gun fires: a spiky pop pointing along the shot.
+func _muzzle_flare(style: EffectStyle, from: Vector3, away: Vector3, s: float) -> void:
+	if _vfx == null:
+		return
+	var size := style.flash_size * _vfx.muzzle_flare_size * s * 2.0  # tune-ok
+	_pop(from, _tex_star(4), style.color, size, _vfx.muzzle_flare_time, 0.3)  # tune-ok
+	_pop(from, _tex_star(4), style.core_color, size * 0.5, _vfx.muzzle_flare_time * 0.8, 0.3)  # tune-ok
+	_pop(from + away * size * 0.3, _glow(), style.core_color, size * 0.6, _vfx.muzzle_flare_time, 0.4)  # tune-ok
+
+
+## A camera-facing ribbon along `points` whose bright head sweeps from the first point to the last
+## while the tail fades. Used by weapon trails and tracers.
+func _ribbon(points: PackedVector3Array, width: float, color: Color, core: Color, time: float, tail: float) -> void:
+	var n := points.size()
+	if n < 2 or _camera == null or not is_inside_tree():  # tune-ok
+		return
+	var verts := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var idx := PackedInt32Array()
+	var cam := _camera.global_position
+	for i in n:
+		var tangent := (points[mini(i + 1, n - 1)] - points[maxi(i - 1, 0)]).normalized()
+		var side := tangent.cross((cam - points[i]).normalized()).normalized()
+		var k := float(i) / float(n - 1)
+		var w := width * 0.5 * (0.15 + 0.85 * pow(sin(k * PI), 0.6))  # tune-ok
+		verts.append(to_local(points[i] - side * w))
+		verts.append(to_local(points[i] + side * w))
+		uvs.append(Vector2(k, 0.0))
+		uvs.append(Vector2(k, 1.0))
+		if i < n - 1:
+			var o := i * 2  # tune-ok
+			idx.append_array(PackedInt32Array([o, o + 1, o + 2, o + 1, o + 3, o + 2]))  # tune-ok
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat := ShaderMaterial.new()
+	mat.shader = TRAIL_SHADER
+	mat.set_shader_parameter("color", color)
+	mat.set_shader_parameter("core_color", core)
+	mat.set_shader_parameter("tail", tail)
+	mat.set_shader_parameter("progress", 0.0)
+	node.material_override = mat
+	add_child(node)
+	var t := create_tween()
+	t.tween_property(mat, "shader_parameter/progress", 1.0 + tail, time)
+	t.tween_callback(node.queue_free)
+
+
+## A curved swipe across the target, in the screen plane, for melee hits.
+func _trail(style: EffectStyle, at: Vector3, s: float, color: Color) -> void:
+	if _vfx == null or _camera == null:
+		return
+	var half := _vfx.trail_radius * style.slash_size * s
+	var tilt := deg_to_rad(randf_range(0.5, 1.0) * _vfx.trail_tilt_degrees) * (1.0 if randf() < 0.5 else -1.0)  # tune-ok
+	var right := _camera.global_basis.x.rotated(_camera.global_basis.z, tilt)
+	var up := _camera.global_basis.y.rotated(_camera.global_basis.z, tilt)
+	var toward := (_camera.global_position - at).normalized() * 0.25  # tune-ok
+	var line := PackedVector3Array()
+	var n := maxi(_vfx.trail_points, 4)  # tune-ok
+	for i in n:
+		var k := float(i) / float(n - 1)
+		var x := (k - 0.5) * 2.0 * half  # tune-ok
+		var y := -sin(k * PI) * half * 0.45 + half * 0.2  # tune-ok
+		line.append(at + right * x + up * y + toward)
+	_ribbon(line, _vfx.trail_width * s, color, style.core_color, _vfx.trail_time, _vfx.trail_tail)
 
 
 func _slash(style: EffectStyle, at: Vector3, s: float, color: Color) -> void:
@@ -412,22 +531,77 @@ func _flash_screen(color: Color, time: float) -> void:
 
 # --- Anime look: impacts -----------------------------------------------------
 
-## Star burst, impact ring, a crossing slash, crit flash and speed lines on top of the kind's own effect.
-func _anime_hit(style: EffectStyle, to: Vector3, s: float, weight: Weight, crit: bool) -> void:
+## Layered impact on top of the kind's own effect: bright core, spiky star, shock ring facing the
+## camera, shards thrown along `away`, speed lines, and for a crit a color-shifted burst, flash and
+## camera punch. Light, heavy (or ultimate) and crit hits get more of each.
+func _anime_hit(style: EffectStyle, to: Vector3, s: float, weight: Weight, crit: bool, away: Vector3) -> void:
 	var color := _vfx.crit_star_color if crit else style.color
 	var core := _vfx.crit_core_color if crit else style.core_color
-	var size := style.flash_size * _vfx.star_size * s * (_vfx.crit_star_scale if crit else 1.0)
+	var k := _view_scale(to)
+	var size := style.flash_size * _vfx.star_size * s * k * (_vfx.crit_star_scale if crit else 1.0)
+	var big := crit or weight != Weight.NORMAL
+	var shards := _vfx.hit_shards_crit if crit else (_vfx.hit_shards_heavy if big else _vfx.hit_shards_light)
+	_pop(to, _glow(), core, style.flash_size * _vfx.core_flash_size * s * k * 2.0, _vfx.core_flash_time, 0.2)  # tune-ok
 	var star := _tex_star(_vfx.star_points)
 	_pop(to, star, color, size, _vfx.star_time, 0.3)  # tune-ok
 	_pop(to, star, core, size * 0.5, _vfx.star_time * 0.8, 0.3)  # tune-ok
-	_pop(to, _tex_ring(), style.color, style.flash_size * _vfx.hit_ring_size * s, _vfx.hit_ring_time, 0.15)  # tune-ok
-	var big := crit or weight != Weight.NORMAL
+	_pop(to, _tex_ring(), color if crit else style.color, style.flash_size * _vfx.hit_ring_size * s * k, _vfx.hit_ring_time, 0.1)  # tune-ok
+	if big:
+		_pop(to, _tex_ring(), core, style.flash_size * _vfx.hit_ring_size * s * k * 1.5, _vfx.hit_ring_time * 1.5, 0.1)  # tune-ok
+	_shards(to, away, core.lerp(color, 0.5), shards, s)  # tune-ok
 	if big and (style.kind == EffectStyle.Kind.SLASH or style.kind == EffectStyle.Kind.BITE):
 		_slash(style, to, s * _vfx.cross_slash_scale, style.core_color)
 	if crit:
 		_flash_screen(Color(_vfx.crit_core_color, _vfx.crit_flash_alpha), _vfx.crit_flash_time)
-	if big:
-		_lines_pulse(to, color, _vfx.hit_lines_alpha, _vfx.hit_lines_count, _vfx.hit_lines_time)
+		camera_punch(_vfx.crit_punch, away)
+	elif big:
+		camera_punch(_vfx.heavy_punch, away)
+	if big or shards > 0:
+		_lines_pulse(to, color, _vfx.hit_lines_alpha * (1.0 if big else 0.5), _vfx.hit_lines_count, _vfx.hit_lines_time)  # tune-ok
+
+
+## Billboards for far targets are scaled up so they read from the HSR camera's distance.
+func _view_scale(at: Vector3) -> float:
+	if _camera == null or _vfx == null or _vfx.view_ref_distance <= 0.0:
+		return 1.0
+	return clampf(_camera.global_position.distance_to(at) / _vfx.view_ref_distance, 1.0, _vfx.view_scale_max)
+
+
+## Thin glowing streaks that fly out along `dir` and shrink away.
+func _shards(at: Vector3, dir: Vector3, color: Color, count: int, s: float, spread := 38.0, speed_mult := 1.0, gravity := Vector3(0, -5, 0)) -> void:  # tune-ok
+	if count <= 0 or _vfx == null:
+		return
+	var p := CPUParticles3D.new()
+	p.emitting = false
+	p.one_shot = true
+	p.explosiveness = 1.0
+	p.amount = count
+	p.lifetime = _vfx.shard_time
+	p.direction = dir if dir != Vector3.ZERO else Vector3.UP
+	p.spread = spread
+	p.initial_velocity_min = _vfx.shard_speed * s * speed_mult * 0.45  # tune-ok
+	p.initial_velocity_max = _vfx.shard_speed * s * speed_mult
+	p.damping_min = _vfx.shard_speed * 0.5  # tune-ok
+	p.damping_max = _vfx.shard_speed
+	p.gravity = gravity
+	p.particle_flag_align_y = true
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(_vfx.shard_width, _vfx.shard_length * s, _vfx.shard_width)
+	p.mesh = mesh
+	var mat := _mat(Color.WHITE)  # tune-ok
+	mat.vertex_color_use_as_albedo = true
+	p.material_override = mat
+	p.color = color
+	var shrink := Curve.new()
+	shrink.add_point(Vector2(0.0, 1.0))
+	shrink.add_point(Vector2(1.0, 0.1))  # tune-ok
+	p.scale_amount_curve = shrink
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color.WHITE)  # tune-ok
+	ramp.set_color(1, Color(1, 1, 1, 0))
+	p.color_ramp = ramp
+	_add_temp(p, at, _vfx.shard_time + 0.2)  # tune-ok
+	p.emitting = true
 
 
 ## Hook for later boss moments: plays the style registered under `effect_id` in the vfx config at `at`.
@@ -486,9 +660,11 @@ func _lines_pulse(at: Vector3, color: Color, alpha: float, count: float, time: f
 
 # --- Anime look: ultimate cinematic ------------------------------------------
 
-## The ultimate's opening: dim everything but the hero, push the camera in, speed lines,
-## a big burst and the hero's name as a banner. Returns when the hold is over; the ease-out
-## then runs while the hits start. Skipped (just the old burst) while autoplaying fast.
+## The ultimate's opening: the hero charges (aura, rising motes, rings closing in), a freeze-frame
+## flash on release, then the screen dims around the hero with colored radial lines, the field of
+## view zooms in and the hero's name sweeps in as a banner. Returns when the hold is over; the
+## ease-out then runs while the hits start. Only the field of view moves, never the camera, so it
+## works with the behind-the-hero camera and its glides. Just the old burst while autoplaying fast.
 func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, chest: Vector3, tint := Color(0, 0, 0, 0)) -> void:
 	if style == null:
 		return
@@ -496,18 +672,28 @@ func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, ch
 		style = style.duplicate()
 		style.color = tint
 		style.core_color = tint.lightened(0.6)  # tune-ok
-	ultimate(style, feet, chest)
 	if _vfx == null or fast or _camera == null or not is_inside_tree():
+		ultimate(style, feet, chest)
 		return
+	_cine_id += 1
+	var id := _cine_id
+	if _cine_tween != null:
+		_cine_tween.kill()
+	if _vfx.ult_charge_time > 0.0:
+		_ult_charge(style, feet, chest)
+		await get_tree().create_timer(_vfx.ult_charge_time, true, false, false).timeout
+		if id != _cine_id:
+			return
+	_flash_screen(Color(1, 1, 1, _vfx.ult_freeze_flash_alpha), _vfx.ult_freeze_flash_time)
+	hit_stop(_vfx.ult_freeze_time)
+	ultimate(style, feet, chest)
 	var behind := chest + (chest - _camera.global_position).normalized() * 0.6  # tune-ok
 	var star := _tex_star(_vfx.ult_star_points)
 	_pop(behind, star, style.color, _vfx.ult_burst_size, _vfx.ult_burst_time, 0.1)  # tune-ok
 	_pop(behind, star, style.core_color, _vfx.ult_burst_size * 0.45, _vfx.ult_burst_time * 0.8, 0.1)  # tune-ok
 	_pop(behind, _tex_ring(), style.color, _vfx.ult_burst_size * 1.3, _vfx.ult_burst_time, 0.1)  # tune-ok
-	_cine_id += 1
-	var id := _cine_id
-	if _cine_tween != null:
-		_cine_tween.kill()
+	_pop(behind, _tex_ring(), style.core_color, _vfx.ult_burst_size * 2.0, _vfx.ult_burst_time * 1.3, 0.1)  # tune-ok
+	_cine_chest = chest
 	var size := get_viewport().get_visible_rect().size
 	var mat := _cine_rect.material as ShaderMaterial
 	mat.set_shader_parameter("center", _screen_uv(chest))
@@ -515,6 +701,8 @@ func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, ch
 	mat.set_shader_parameter("spot_radius", _vfx.ult_spot_radius)
 	mat.set_shader_parameter("spot_soft", _vfx.ult_spot_soft)
 	mat.set_shader_parameter("line_color", style.core_color)
+	mat.set_shader_parameter("tint_color", style.color)
+	mat.set_shader_parameter("tint_amount", 0.7)  # tune-ok
 	mat.set_shader_parameter("line_count", _vfx.ult_line_count)
 	mat.set_shader_parameter("line_alpha", _vfx.ult_line_alpha)
 	mat.set_shader_parameter("amount", 0.0)
@@ -532,12 +720,9 @@ func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, ch
 	_banner_label.add_theme_color_override("font_outline_color", style.color.darkened(0.6))  # tune-ok
 	_banner_label.add_theme_constant_override("outline_size", _vfx.ult_banner_outline)
 	_banner_bar.visible = true
-	if not _cam_pushed:
-		_cam_base = _camera.global_position
-	_cam_pushed = true
 	var t := create_tween().set_parallel()
-	t.tween_method(_set_amount.bind(mat), 0.0, 1.0, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	t.tween_property(_camera, "global_position", _cam_base.lerp(chest, _vfx.ult_push), _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	t.tween_method(_cine_step.bind(mat), 0.0, 1.0, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	t.tween_property(self, "_zoom", _vfx.ult_fov_zoom, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	t.tween_property(_banner_bar, "position", rest, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	_cine_tween = t
 	await get_tree().create_timer(_vfx.ult_in_time + _vfx.ult_hold_time, true, false, false).timeout
@@ -545,11 +730,63 @@ func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, ch
 		_cinematic_out(id, size)
 
 
+## One step of the dim and lines: the amount, and the spotlight follows the hero as the view zooms.
+func _cine_step(value: float, mat: ShaderMaterial) -> void:
+	_set_amount(value, mat)
+	if _camera != null and not _camera.is_position_behind(_cine_chest):
+		mat.set_shader_parameter("center", _screen_uv(_cine_chest))
+
+
+## The charge-up: a glow that swells on the hero, motes rising from the floor and rings closing in.
+func _ult_charge(style: EffectStyle, feet: Vector3, chest: Vector3) -> void:
+	var time := _vfx.ult_charge_time
+	var aura := MeshInstance3D.new()
+	var mesh := QuadMesh.new()
+	mesh.size = Vector2.ONE * style.flash_size * 6.0  # tune-ok
+	aura.mesh = mesh
+	var mat := _mat(Color(style.color, 0.0), _glow())
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.billboard_keep_scale = true
+	aura.material_override = mat
+	add_child(aura)
+	aura.global_position = chest
+	aura.scale = Vector3.ONE * 0.4  # tune-ok
+	var t := create_tween().set_parallel()
+	t.tween_property(aura, "scale", Vector3.ONE * 1.4, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)  # tune-ok
+	t.tween_property(mat, "albedo_color:a", _vfx.ult_aura_alpha, time * 0.8)  # tune-ok
+	t.chain().tween_callback(aura.queue_free)
+	var motes := _quad_particles(_glow(), style.core_color, _vfx.ult_charge_count, time * 1.4, _vfx.heal_mote_size, Vector3.UP, _vfx.ult_charge_rise, 6.0, Vector3.ZERO, true)  # tune-ok
+	_ring_emission(motes, _vfx.ult_charge_radius)
+	_add_temp(motes, feet + Vector3.UP * 0.1, time + 0.8)  # tune-ok
+	motes.emitting = true
+	var sparks := _quad_particles(_tex_star(4), style.color, _vfx.ult_charge_count / 2, time * 1.2, _vfx.heal_mote_size, Vector3.UP, _vfx.ult_charge_rise * 1.4, 10.0, Vector3.ZERO, true)  # tune-ok
+	_ring_emission(sparks, _vfx.ult_charge_radius * 1.3)  # tune-ok
+	_add_temp(sparks, feet + Vector3.UP * 0.1, time + 0.8)  # tune-ok
+	sparks.emitting = true
+	for i in _vfx.ult_charge_rings:
+		_ring_in(feet, style.color, _vfx.ult_charge_radius * 3.5, time * 0.7, time * 0.3 * float(i) / float(maxi(_vfx.ult_charge_rings, 1)))  # tune-ok
+	shake(style.ult_shake * 0.4, time)  # tune-ok
+
+
+## A flat floor ring that starts wide and closes in on the hero, fading in as it goes.
+func _ring_in(feet: Vector3, color: Color, radius: float, time: float, delay: float) -> void:
+	var quad := _flat_ring(color, 2.0)  # tune-ok
+	var mat := quad.material_override as StandardMaterial3D
+	mat.albedo_color.a = 0.0
+	add_child(quad)
+	quad.global_position = feet + Vector3.UP * 0.07  # tune-ok
+	quad.scale = Vector3.ONE * radius
+	var t := create_tween().set_parallel()
+	t.tween_property(quad, "scale", Vector3.ONE * 0.25, time).set_delay(delay).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)  # tune-ok
+	t.tween_property(mat, "albedo_color:a", color.a, time * 0.7).set_delay(delay)  # tune-ok
+	t.chain().tween_callback(quad.queue_free)
+
+
 func _cinematic_out(id: int, size: Vector2) -> void:
 	var mat := _cine_rect.material as ShaderMaterial
 	var t := create_tween().set_parallel()
-	t.tween_method(_set_amount.bind(mat), 1.0, 0.0, _vfx.ult_out_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	t.tween_property(_camera, "global_position", _cam_base, _vfx.ult_out_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	t.tween_method(_cine_step.bind(mat), 1.0, 0.0, _vfx.ult_out_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_property(self, "_zoom", 0.0, _vfx.ult_out_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	t.tween_property(_banner_bar, "position:x", _banner_bar.position.x + size.x * 1.6, _vfx.ult_out_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)  # tune-ok
 	t.chain().tween_callback(_cinematic_done.bind(id))
 	_cine_tween = t
@@ -560,7 +797,7 @@ func _cinematic_done(id: int) -> void:
 		return
 	_cine_rect.visible = false
 	_banner_bar.visible = false
-	_cam_pushed = false
+	_zoom = 0.0
 
 
 # --- Boss moments --------------------------------------------------------------
@@ -603,7 +840,7 @@ func telegraph_start(boss_view: Node3D, boss_key: String, hero_view: Node3D) -> 
 		boss_view.add_child(aura)
 		sparks.emitting = true
 		_auras[boss_key + "/telegraph"] = aura
-		_flash(boss_view.to_global(local_chest), _vfx.telegraph_color, _config.chest_height * 2.0, 0.3, 0.0, _vfx.telegraph_color)  # tune-ok
+		_flash(boss_view.to_global(local_chest), _vfx.telegraph_color, _config.chest_height * 2.0 * _view_scale(boss_view.global_position), 0.3, 0.0, _vfx.telegraph_color)  # tune-ok
 	_move_marker(hero_view)
 
 
@@ -646,21 +883,150 @@ func boss_break(boss_view: Node3D, boss_key: String) -> void:
 	shards.emitting = true
 	_flash_screen(Color(_vfx.break_color.r, _vfx.break_color.g, _vfx.break_color.b, _vfx.break_flash_alpha), _vfx.break_flash_time)
 	_ring(boss_view.global_position, _vfx.telegraph_color, _vfx.telegraph_aura_radius * 1.6, 0.5)  # tune-ok
+	var k := _view_scale(chest)  # a screen-facing burst, so it reads from the far camera
+	_pop(chest, _tex_star(_vfx.ult_star_points), _vfx.break_color, _vfx.telegraph_aura_radius * 3.0 * k, _vfx.ult_burst_time, 0.2)  # tune-ok
+	_pop(chest, _tex_ring(), _vfx.break_color, _vfx.telegraph_aura_radius * 4.5 * k, _vfx.ult_burst_time * 1.2, 0.1)  # tune-ok
+	camera_punch(_vfx.crit_punch, Vector3.UP)
 	play_named_effect(&"boss_break", boss_view.global_position)
 	shake(_vfx.break_shake, 0.4)  # tune-ok
 
 
 # --- Anime look: heal and status effects --------------------------------------
 
-## Green sparkles rising from the healed unit.
+## Soft motes and sparkles rising from the healed unit, a ring that climbs the body and a glow.
 func heal(feet: Vector3, chest: Vector3) -> void:
 	if _vfx == null:
 		return
-	var p := _quad_particles(_tex_star(4), _vfx.heal_color, _vfx.heal_count, _vfx.heal_time, _vfx.heal_size, Vector3.UP, _vfx.heal_rise, 25.0, Vector3.ZERO, false)  # tune-ok
-	_add_temp(p, feet + Vector3.UP * 0.2, _vfx.heal_time + 0.2)  # tune-ok
-	p.emitting = true
+	var sparkles := _quad_particles(_tex_star(4), _vfx.heal_color, _vfx.heal_count, _vfx.heal_time, _vfx.heal_size, Vector3.UP, _vfx.heal_rise, 25.0, Vector3.ZERO, false)  # tune-ok
+	_add_temp(sparkles, feet + Vector3.UP * 0.2, _vfx.heal_time + 0.2)  # tune-ok
+	sparkles.emitting = true
+	var motes := _quad_particles(_glow(), _vfx.heal_color, _vfx.heal_mote_count, _vfx.heal_time * 1.2, _vfx.heal_mote_size, Vector3.UP, _vfx.heal_rise * 0.6, 10.0, Vector3.ZERO, false)  # tune-ok
+	_ring_emission(motes, _vfx.taunt_ring_radius * 0.5)  # tune-ok
+	motes.explosiveness = 0.3  # tune-ok
+	_add_temp(motes, feet + Vector3.UP * 0.1, _vfx.heal_time * 1.2 + 0.2)  # tune-ok
+	motes.emitting = true
 	_ring(feet, _vfx.heal_color, _vfx.taunt_ring_radius, _vfx.heal_time * 0.5)  # tune-ok
+	_rising_ring(feet, _vfx.heal_color, _vfx.taunt_ring_radius * 0.8, _vfx.heal_ring_height, _vfx.heal_time)  # tune-ok
 	_flash(chest, _vfx.heal_color, _config.chest_height, _vfx.heal_time * 0.4, 0.0, _vfx.heal_color)  # tune-ok
+
+
+## A soft flat ring that climbs from the feet up the body, shrinking and fading.
+func _rising_ring(feet: Vector3, color: Color, radius: float, height: float, time: float) -> void:
+	var quad := _flat_ring(color, radius * 2.0)  # tune-ok
+	var mat := quad.material_override as StandardMaterial3D
+	mat.albedo_texture = _tex_soft_ring()
+	add_child(quad)
+	quad.global_position = feet + Vector3.UP * 0.1  # tune-ok
+	var t := create_tween().set_parallel()
+	t.tween_property(quad, "global_position:y", feet.y + height, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	t.tween_property(quad, "scale", Vector3.ONE * 0.6, time)  # tune-ok
+	t.tween_property(mat, "albedo_color:a", 0.0, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.chain().tween_callback(quad.queue_free)
+
+
+## Makes a particle emitter spawn on a ring around the unit instead of in a ball.
+func _ring_emission(p: CPUParticles3D, radius: float) -> void:
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
+	p.emission_ring_axis = Vector3.UP
+	p.emission_ring_radius = radius
+	p.emission_ring_inner_radius = radius * 0.6  # tune-ok
+	p.emission_ring_height = 0.1  # tune-ok
+
+
+## The unit falls apart: shards fly out, motes drift up, a star and a ring pop.
+func defeat(feet: Vector3, chest: Vector3, color: Color) -> void:
+	if _vfx == null:
+		return
+	var k := _view_scale(chest)
+	_shards(chest, Vector3.UP, color.lerp(Color.WHITE, 0.4), _vfx.defeat_shard_count, 0.8, 170.0, 0.7, Vector3(0, -7, 0))  # tune-ok
+	var motes := _quad_particles(_glow(), color, _vfx.defeat_mote_count, _vfx.defeat_time, _vfx.defeat_size, Vector3.UP, _vfx.defeat_rise, 35.0, Vector3(0, 0.6, 0), false)  # tune-ok
+	motes.explosiveness = 0.5  # tune-ok
+	motes.emission_sphere_radius = _config.chest_height * 0.5  # tune-ok
+	_add_temp(motes, chest, _vfx.defeat_time + 0.2)  # tune-ok
+	motes.emitting = true
+	_pop(chest, _tex_star(_vfx.star_points), color, _vfx.defeat_size * 14.0 * k, _vfx.star_time * 1.4, 0.3)  # tune-ok
+	_pop(chest, _tex_ring(), color, _vfx.defeat_size * 20.0 * k, _vfx.hit_ring_time * 1.6, 0.1)  # tune-ok
+	_ring(feet, color, _vfx.taunt_ring_radius * 1.4, _vfx.hit_ring_time * 1.6)  # tune-ok
+	_flash(chest, Color.WHITE, _config.chest_height * 1.6, 0.18, 0.0, color)  # tune-ok
+
+
+## A soft dark blob on the floor under a unit, so it stands on the ground. Safe to call twice.
+func add_blob_shadow(view: Node3D) -> void:
+	if _vfx == null or _vfx.shadow_alpha <= 0.0 or not is_instance_valid(view) or view.has_meta(&"blob_shadow"):
+		return
+	var quad := MeshInstance3D.new()
+	var mesh := QuadMesh.new()
+	mesh.size = Vector2.ONE * _vfx.shadow_radius * 2.0  # tune-ok
+	quad.mesh = mesh
+	quad.rotation_degrees.x = -90.0  # tune-ok
+	quad.position = Vector3.UP * 0.02  # tune-ok
+	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	quad.material_override = _mat(Color(0, 0, 0, _vfx.shadow_alpha), _glow(), false)
+	view.add_child(quad)
+	view.set_meta(&"blob_shadow", true)
+
+
+## A light bloom on the battle's environment so the additive effects glow. Data in vfx.tres.
+func apply_glow(env: Environment) -> void:
+	if _vfx == null or env == null:
+		return
+	env.glow_enabled = _vfx.glow_enabled
+	env.glow_intensity = _vfx.glow_intensity
+	env.glow_strength = _vfx.glow_strength
+	env.glow_bloom = _vfx.glow_bloom
+	env.glow_hdr_threshold = _vfx.glow_hdr_threshold
+
+
+## Animates one floating damage (or heal, or status) number that the battle already added to the
+## screen at `start`: pops with an overshoot, drifts along a slight arc, fades. Numbers landing
+## together stagger and fan out; a crit settles from a hot color. Outline and soft shadow included.
+func animate_number(label: Label, start: Vector2, pop: float, rise: float, time: float) -> void:
+	if _vfx == null:
+		label.position = start
+		label.create_tween().tween_property(label, "modulate:a", 0.0, time).finished.connect(label.queue_free)
+		return
+	var crit := pop >= _vfx.crit_number_pop - 0.001  # tune-ok
+	var now := Time.get_ticks_msec() / 1000.0  # tune-ok
+	_num_times = _num_times.filter(func(x: float) -> bool: return now - x < _vfx.number_stagger_window)
+	var n := _num_times.size()
+	_num_times.append(now)
+	var delay := float(n) * _vfx.number_stagger
+	var side := -1.0 if n % 2 == 0 else 1.0  # tune-ok
+	var drift := side * (_vfx.number_arc + _vfx.number_jitter * float(n) * 0.5) + randf_range(-_vfx.number_jitter, _vfx.number_jitter)  # tune-ok
+	var final_color := label.get_theme_color("font_color")
+	label.add_theme_color_override("font_shadow_color", _vfx.number_shadow_color)
+	label.add_theme_constant_override("shadow_offset_x", int(_vfx.number_shadow_offset.x))
+	label.add_theme_constant_override("shadow_offset_y", int(_vfx.number_shadow_offset.y))
+	label.add_theme_constant_override("shadow_outline_size", label.get_theme_constant("outline_size") + 2)  # tune-ok
+	var half := label.get_combined_minimum_size() / 2.0  # tune-ok
+	label.pivot_offset = half
+	label.position = start
+	label.scale = Vector2.ONE * 0.3  # tune-ok
+	if crit:
+		label.add_theme_color_override("font_color", _vfx.number_crit_start_color)
+	var go := func() -> void:
+		if not is_instance_valid(label):
+			return
+		label.show()
+		var peak := maxf(pop, 1.0) * 1.12  # tune-ok
+		var ts := label.create_tween()
+		ts.tween_property(label, "scale", Vector2.ONE * peak, _vfx.number_pop_time * 0.5).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)  # tune-ok
+		ts.tween_property(label, "scale", Vector2.ONE, _vfx.number_pop_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		var tw := label.create_tween().set_parallel()
+		tw.tween_property(label, "position:y", start.y - rise, time).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(label, "position:x", start.x + drift, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.tween_property(label, "modulate:a", 0.0, time * 0.5).set_delay(time * 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)  # tune-ok
+		if crit:
+			tw.tween_method(func(k: float) -> void:
+				if is_instance_valid(label):
+					label.add_theme_color_override("font_color", _vfx.number_crit_start_color.lerp(final_color, k)),
+				0.0, 1.0, _vfx.number_crit_settle_time)
+		tw.tween_callback(label.queue_free).set_delay(time)
+	if delay > 0.0 and is_inside_tree():
+		label.hide()
+		get_tree().create_timer(delay, true, false, false).timeout.connect(go)
+	else:
+		go.call()
 
 
 ## A status landed: a short burst now, and a light looping aura while it lasts.
@@ -696,9 +1062,19 @@ func status_applied(view: Node3D, unit_key: String, effect: StatusEffect) -> voi
 		var arrows := _quad_particles(_tex_arrow(not up), color, _vfx.arrow_count, _vfx.arrow_time, _vfx.arrow_size, Vector3.UP if up else Vector3.DOWN, _vfx.arrow_speed, 8.0, Vector3.ZERO, false)  # tune-ok
 		_add_temp(arrows, origin, _vfx.arrow_time + 0.2)  # tune-ok
 		arrows.emitting = true
+		var motes := _quad_particles(_glow(), color, _vfx.buff_mote_count, _vfx.arrow_time, _vfx.buff_mote_size, Vector3.UP if up else Vector3.DOWN, _vfx.arrow_speed * 0.8, 10.0, Vector3.ZERO, false)  # tune-ok
+		_ring_emission(motes, _config.chest_height * 0.5)  # tune-ok
+		motes.explosiveness = 0.2  # tune-ok
+		_add_temp(motes, origin, _vfx.arrow_time + 0.2)  # tune-ok
+		motes.emitting = true
+		if up:
+			_rising_ring(feet, color, _vfx.taunt_ring_radius * 0.8, _vfx.heal_ring_height, _vfx.arrow_time * 0.8)  # tune-ok
+		else:
+			_rising_ring(chest + Vector3.UP * _config.chest_height, color, _vfx.taunt_ring_radius * 0.8, -_vfx.heal_ring_height, _vfx.arrow_time * 0.8)  # tune-ok
 		if not had:
 			var loop := _quad_particles(_tex_arrow(not up), color, _vfx.aura_arrow_count, _vfx.aura_arrow_time, _vfx.arrow_size * 0.8, Vector3.UP if up else Vector3.DOWN, _vfx.arrow_speed * 0.6, 8.0, Vector3.ZERO, true)  # tune-ok
 			loop.position = Vector3.UP * 0.1 if up else local_chest + Vector3.UP * _config.chest_height * 0.6  # tune-ok
+			_ring_emission(loop, _config.chest_height * 0.5)  # tune-ok
 			aura = loop
 	elif effect is HealOverTimeEffect:
 		color = _vfx.heal_color
@@ -755,6 +1131,8 @@ func shield_hit(unit_key: String) -> void:
 			aura.scale = Vector3.ONE * 1.1  # tune-ok
 			var t := aura.create_tween().set_parallel()
 			t.tween_property(mat, "shader_parameter/flash", 0.0, _vfx.shield_flash_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+			mat.set_shader_parameter("hex_alpha", 1.0)  # tune-ok
+			t.tween_property(mat, "shader_parameter/hex_alpha", _vfx.shield_alpha * 2.0, _vfx.shield_flash_time * 2.0)  # tune-ok
 			t.tween_property(aura, "scale", Vector3.ONE, _vfx.shield_flash_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
@@ -818,6 +1196,9 @@ func _make_bubble(local_chest: Vector3) -> Node3D:
 	mat.shader = BUBBLE_SHADER
 	mat.set_shader_parameter("color", _vfx.shield_color)
 	mat.set_shader_parameter("base_alpha", _vfx.shield_alpha)
+	mat.set_shader_parameter("hex_scale", _vfx.shield_hex_scale)
+	mat.set_shader_parameter("hex_alpha", _vfx.shield_alpha * 2.0)  # tune-ok
+	mat.set_shader_parameter("wave_speed", _vfx.shield_wave_speed)
 	bubble.material_override = mat
 	bubble.position = local_chest
 	bubble.set_meta(&"bubble", true)
@@ -883,6 +1264,8 @@ func _quad_particles(tex: Texture2D, color: Color, count: int, life: float, size
 	var mesh := QuadMesh.new()
 	mesh.size = Vector2.ONE * size
 	p.mesh = mesh
+	if loop:
+		p.preprocess = life  # a looping aura starts already full, no ramp-up
 	var mat := _mat(Color.WHITE, tex)  # tune-ok
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	mat.particles_anim_h_frames = 1
@@ -891,9 +1274,9 @@ func _quad_particles(tex: Texture2D, color: Color, count: int, life: float, size
 	mat.vertex_color_use_as_albedo = true
 	p.material_override = mat
 	p.color = color
-	var ramp := Gradient.new()
-	ramp.set_color(0, Color.WHITE)  # tune-ok
-	ramp.set_color(1, Color(1, 1, 1, 0))
+	var ramp := Gradient.new()  # fades in and out, so loops are smooth
+	ramp.offsets = PackedFloat32Array([0.0, 0.15, 1.0])  # tune-ok
+	ramp.colors = PackedColorArray([Color(1, 1, 1, 0), Color.WHITE, Color(1, 1, 1, 0)])
 	p.color_ramp = ramp
 	return p
 
@@ -926,6 +1309,12 @@ func _tex_ring() -> Texture2D:
 	return _make_tex("ring", func(p: Vector2) -> float:
 		var r := p.length()
 		return minf((r - 0.8) * 40.0, (1.0 - r) * 40.0))  # tune-ok
+
+
+## Soft glowing ring (no hard edge).
+func _tex_soft_ring() -> Texture2D:
+	return _make_tex("softring", func(p: Vector2) -> float:
+		return pow(clampf(1.0 - absf(p.length() - 0.75) * 4.0, 0.0, 1.0), 2.0))  # tune-ok
 
 
 ## Up arrow (or down when flipped): a head and a stem.

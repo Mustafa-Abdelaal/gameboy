@@ -44,7 +44,7 @@ extends Resource
 @export var ult_dim_color: Color
 @export var ult_spot_radius: float
 @export var ult_spot_soft: float
-## Share of the way the camera moves toward the hero.
+## Unused since the camera polish pass (the cinematic zooms the field of view, see ult_fov_zoom).
 @export var ult_push: float
 @export var ult_line_count: float
 @export var ult_line_alpha: float
@@ -166,6 +166,93 @@ extends Resource
 @export var phase_color: Color
 @export var phase_shake: float
 @export var phase_shake_time: float
+
+@export_group("Hit layers (polish pass)")
+## Directional shards thrown away from the attacker, by hit tier: light, heavy (or ultimate), crit.
+@export var hit_shards_light: int
+@export var hit_shards_heavy: int
+@export var hit_shards_crit: int
+@export var shard_speed: float
+@export var shard_length: float
+@export var shard_width: float
+@export var shard_time: float
+## Bright core flash behind the star, as a multiple of the style's flash size.
+@export var core_flash_size: float
+@export var core_flash_time: float
+## Effects are sized for a camera this far away; farther targets get bigger billboards, up to the cap.
+@export var view_ref_distance: float
+@export var view_scale_max: float
+## Camera punch (own offset and fov, never the camera position): world units, fov degrees, seconds.
+@export var crit_punch: float
+@export var heavy_punch: float
+@export var punch_fov: float
+@export var punch_time: float
+
+@export_group("Weapon trails")
+## Melee ribbon: half-length per unit of the style's slash size, tilt of the swipe in degrees (random up to this), width, how long it lives, tail share of the arc, points.
+@export var trail_radius: float
+@export var trail_tilt_degrees: float
+@export var trail_width: float
+@export var trail_time: float
+@export var trail_tail: float
+@export var trail_points: int
+## Gun: the colored glow around the tracer is this many times wider than its white core.
+@export var tracer_glow_mult: float
+@export var muzzle_flare_size: float
+@export var muzzle_flare_time: float
+
+@export_group("Ultimate charge and release")
+## Before the dim: an aura and rising motes on the hero, rings closing in. Skipped when autoplaying fast.
+@export var ult_charge_time: float
+@export var ult_charge_count: int
+@export var ult_charge_rise: float
+@export var ult_charge_radius: float
+@export var ult_charge_rings: int
+@export var ult_aura_alpha: float
+## Freeze-frame on release: real seconds of hit-stop and a white screen flash.
+@export var ult_freeze_time: float
+@export var ult_freeze_flash_alpha: float
+@export var ult_freeze_flash_time: float
+## Share of the field of view the camera zooms in during the cinematic (the camera itself never moves).
+@export var ult_fov_zoom: float
+
+@export_group("Heal and buff polish")
+@export var heal_ring_height: float
+@export var heal_mote_count: int
+@export var heal_mote_size: float
+@export var buff_mote_count: int
+@export var buff_mote_size: float
+@export var shield_hex_scale: float
+@export var shield_wave_speed: float
+
+@export_group("Defeat")
+@export var defeat_shard_count: int
+@export var defeat_mote_count: int
+@export var defeat_time: float
+@export var defeat_size: float
+@export var defeat_speed: float
+@export var defeat_rise: float
+
+@export_group("Damage numbers")
+## Sideways arc (pixels), random side jitter (pixels), stagger between numbers landing together.
+@export var number_arc: float
+@export var number_jitter: float
+@export var number_stagger: float
+@export var number_stagger_window: float
+@export var number_shadow_color: Color
+@export var number_shadow_offset: Vector2
+@export var number_crit_start_color: Color
+## A crit starts in the start color and settles into its own over this many seconds.
+@export var number_crit_settle_time: float
+
+@export_group("Ground shadow and glow")
+@export var shadow_radius: float
+@export var shadow_alpha: float
+@export var glow_enabled: bool
+@export var glow_intensity: float
+@export var glow_strength: float
+@export var glow_bloom: float
+@export var glow_hdr_threshold: float
 
 @export_group("Named effects (boss hooks)")
 ## play_named_effect(id, position) looks the id up here. Used: boss_break (ring and dust when a charge shatters).
