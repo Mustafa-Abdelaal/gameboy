@@ -140,6 +140,24 @@ The branching map of a run, where each node is a fight, shop or other stop and t
 **Shop**:
 Where a run's characters are bought and upgraded between fights.
 
+**Weapon class**:
+The group a character and a weapon belong to: sword, gun, catalyst or shield and spear. A hero gets a weapon's normal effect only from a weapon of their own class.
+
+**Weapon**:
+An item a hero holds in a run. It gives flat stat bonuses to any holder, a normal effect to holders of its class, and (as the signature weapon of exactly one character) a signature move to that character.
+
+**Signature move**:
+The extra move a character gets from their own weapon, next to basic, light, heavy and ultimate. Costs skill points.
+
+**Normal effect**:
+A status a weapon puts on its holder for the whole fight (only for holders of the weapon's class). Its strength grows with the weapon's rank.
+
+**Weapon bag**:
+Where weapons you own but nobody holds wait (20 slots). Won fights drop weapons into it; three copies of the same weapon and rank merge into the next rank.
+
+**Item shop**:
+The shop that sells weapons (5 offers). It opens after some reward nodes.
+
 ### Project stages
 
 **Phase**:
@@ -150,3 +168,22 @@ One piece of a phase that adds something to the game.
 
 **Demo**:
 The first phase's playable game: menu, settings, quit, team select, front-row fights with enemy waves in endless mode.
+
+**Animation slot**:
+A moment that needs an animation: idle, basic, light, heavy, ultimate, signature, support, assist, hit, death, victory, block.
+
+**Animation rule**:
+One line of a character's animation map: in this slot, when all its conditions hold, play this clip. The first matching rule of a slot wins.
+
+**Animation condition**:
+A test on the situation inside a rule: how the attack travelled (delivery), how hard the hit was (hit tier), how big the attacker is, or which move it was.
+
+**Impact**:
+How hard one hit of a move lands, a number on the move. Used only for animation.
+
+**Poise**:
+How much impact a character or enemy shrugs off. Impact minus poise decides the hit tier.
+
+**Hit tier**:
+A band of hit weight (flinch, light, medium, heavy, launch), cut by the limits in `content/animation_map/hit_tiers.tres`.
+

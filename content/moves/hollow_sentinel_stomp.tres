@@ -18,3 +18,5 @@ display_name = "Quake Stomp"
 description = "Shakes the ground under every hero. PLACEHOLDER status: the Sentinel also taunts (single-target moves must hit it)."
 kind = 1
 effects = Array[ExtResource("1")]([SubResource("eff_0"), ExtResource("st")])
+impact = 25
+delivery = 2

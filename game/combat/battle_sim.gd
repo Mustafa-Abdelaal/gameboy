@@ -38,6 +38,9 @@ extends RefCounted
 ## through `rng`, seeded at the start, so the same seed and the same choices
 ## give the same battle.
 
+## The file with the hit-tier band limits (animation only).
+const HIT_BANDS_PATH := "res://content/animation_map/hit_tiers.tres"
+
 enum Outcome { ONGOING, VICTORY, DEFEAT }
 
 var balance: BalanceConfig
@@ -70,6 +73,8 @@ var _deferred_multiplier := 1.0
 var _refilled := {}
 ## Called with every enemy a boss phase summons (the run uses it to scale their stats). Optional.
 var summon_scaler := Callable()
+## Band limits for hit tiers on damage events (animation only). Tests may replace it.
+var hit_bands: HitTierBands = load(HIT_BANDS_PATH) as HitTierBands
 ## Nesting of _execute_move (a support skill fires inside another move).
 var _move_depth := 0
 ## The hero whose own turn move is resolving right now (only that hero's break earns a follow-up turn).
@@ -119,10 +124,21 @@ func adopt_party(units: Array[Combatant], back_units: Array[Combatant] = [], sup
 	for u in back_row:
 		u.in_back_row = true
 	clear_all_statuses()
+	for unit in all_units():
+		_apply_innate_statuses(unit)
 	_apply_support_buffs()
 	for unit in all_units():
 		unit.action_value = _base_action_value(unit)
 	_current = _advance_time()
+
+
+## Puts the unit's weapon effects on it as permanent statuses (they last the whole fight).
+func _apply_innate_statuses(unit: Combatant) -> void:
+	for effect in unit.innate_statuses:
+		var active := ActiveStatus.new(effect, unit, turn_number)
+		active.permanent = true
+		active.amount = effect.innate_amount(unit)
+		unit.statuses.append(active)
 
 
 # --- Reading the state -------------------------------------------------------
@@ -563,6 +579,7 @@ func _execute_move(actor: Combatant, move: MoveData, picked: Combatant, events: 
 	events.append(used)
 
 	var ctx := EffectContext.new(actor, move, balance, rng, events, allies_of(actor), opponents_of(actor), picked)
+	ctx.hit_bands = hit_bands
 	ctx.skill_points_giver = func(amount: int) -> void: _change_skill_points(amount, events)
 	if actor.is_party() and move.kind != MoveData.Kind.ASSIST and move.kind != MoveData.Kind.SUPPORT:
 		_change_skill_points(move.skill_point_change, events)
@@ -857,6 +874,7 @@ func _start_phase(boss: Combatant, phase: BossPhase, index: int, events: Array[B
 	if phase.summon_count > 0 and not phase.summons.is_empty():
 		_summon(phase, events)
 	var ctx := EffectContext.new(boss, null, balance, rng, events, enemies, party, null)
+	ctx.hit_bands = hit_bands
 	ctx.turn_number = turn_number
 	if phase.heal_share > 0.0:
 		ctx.heal(boss, boss.max_hp * phase.heal_share)
@@ -986,7 +1004,7 @@ func _end_turn(events: Array[BattleEvent], wait_multiplier := 1.0) -> void:
 func _count_down_statuses(unit: Combatant, events: Array[BattleEvent]) -> void:
 	var speed_before := unit.effective_speed()
 	for s in unit.statuses.duplicate():
-		if s.applied_turn == turn_number:
+		if s.applied_turn == turn_number or s.permanent:
 			continue
 		s.turns_left -= 1
 		if s.turns_left <= 0:

@@ -18,3 +18,5 @@ display_name = "Wild Swing"
 description = "A sweeping swing at every hero. PLACEHOLDER status: also lowers defense."
 kind = 1
 effects = Array[ExtResource("1")]([SubResource("eff_0"), ExtResource("st")])
+impact = 20
+delivery = 2

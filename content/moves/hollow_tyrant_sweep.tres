@@ -17,3 +17,5 @@ description = "A wide sweep over every hero."
 kind = 1
 pick = 0
 effects = Array[ExtResource("1")]([SubResource("eff_0")])
+impact = 20
+delivery = 2

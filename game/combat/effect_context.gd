@@ -23,6 +23,8 @@ var move_damage_to := {}
 var turn_number: int = 0
 ## Set by BattleSim: adds skill points to the squad pool (and records the event).
 var skill_points_giver := Callable()
+## Set by BattleSim: the band limits for the hit tier on DAMAGE_DEALT events (null = tier 0).
+var hit_bands: HitTierBands
 
 
 func _init(
@@ -124,6 +126,9 @@ func deal_damage(target: Combatant, raw: float, can_crit: bool = true, hit_index
 	ev.value = target.hp
 	ev.is_crit = crit
 	ev.hit_index = hit_index
+	ev.delivery = move.delivery if move != null else MoveData.Delivery.MELEE
+	ev.attacker_size = caster.size_class
+	ev.hit_tier = AnimationResolver.tier_for(move.impact if move != null else 0, target.poise, hit_bands)
 	events.append(ev)
 	if target.is_alive():
 		change_energy(target, balance.energy_on_hit_taken)
@@ -132,6 +137,10 @@ func deal_damage(target: Combatant, raw: float, can_crit: bool = true, hit_index
 		var defeated := BattleEvent.new(BattleEvent.Type.UNIT_DEFEATED)
 		defeated.source = caster
 		defeated.target = target
+		defeated.move = ev.move
+		defeated.delivery = ev.delivery
+		defeated.attacker_size = ev.attacker_size
+		defeated.hit_tier = ev.hit_tier
 		events.append(defeated)
 		target.statuses.clear()
 	return through

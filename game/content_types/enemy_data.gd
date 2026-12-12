@@ -2,6 +2,8 @@ class_name EnemyData
 extends Resource
 ## An enemy type: stats, the moves its AI picks from, and its look.
 
+const SIZE_CLASSES: Array[StringName] = [&"normal", &"huge"]
+
 @export var id: StringName
 @export var display_name: String
 
@@ -12,6 +14,10 @@ extends Resource
 @export var speed: int = 0
 ## Taken off every hit after percentage defense. 0 or more.
 @export var flat_damage_cut: int = 0
+## Hit weight this enemy shrugs off (spec 06, animation only).
+@export var poise: int = 0
+## `huge` for bosses: animation rules can react to a huge attacker.
+@export var size_class: StringName = &"normal"
 
 @export_group("Moves and looks")
 @export var moves: Array[EnemyMoveEntry] = []

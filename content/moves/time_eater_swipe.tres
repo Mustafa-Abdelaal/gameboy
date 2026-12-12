@@ -16,3 +16,4 @@ description = "A heavy swipe at one hero."
 kind = 0
 pick = 1
 effects = Array[ExtResource("1")]([SubResource("eff_0")])
+impact = 50

@@ -16,3 +16,4 @@ description = "Telegraphed. A huge slam on the marked hero. Break it with damage
 kind = 2
 pick = 1
 effects = Array[ExtResource("1")]([SubResource("eff_0")])
+impact = 70

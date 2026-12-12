@@ -16,3 +16,4 @@ display_name = "Gnaw"
 description = "Bites one hero. PLACEHOLDER status: also slows the hero."
 pick = 1
 effects = Array[ExtResource("1")]([SubResource("eff_0"), ExtResource("st9")])
+impact = 10

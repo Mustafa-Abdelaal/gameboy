@@ -23,3 +23,4 @@ energy_gain = 5
 energy_cost = 128
 pick = 1
 effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])
+impact = 45

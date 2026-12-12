@@ -25,3 +25,4 @@ charge_source = 1
 charge_per_event = 1
 charge_needed = 9
 effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])
+impact = 0

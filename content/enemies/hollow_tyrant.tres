@@ -92,3 +92,5 @@ speed = 90
 moves = Array[ExtResource("er")]([SubResource("o_claw"), SubResource("o_sweep")])
 skin = ExtResource("sk")
 phases = Array[ExtResource("ph")]([SubResource("phase_2"), SubResource("phase_3")])
+poise = 30
+size_class = &"huge"

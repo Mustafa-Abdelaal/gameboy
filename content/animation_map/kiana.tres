@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="AnimationMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/animation_map.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/animation_rule.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/animation_condition.gd" id="3"]
+
+[sub_resource type="Resource" id="cond_heavy_hit"]
+script = ExtResource("3")
+kind = &"hit_tier"
+min_tier = 3
+
+[sub_resource type="Resource" id="cond_projectile"]
+script = ExtResource("3")
+kind = &"delivery"
+value = "projectile"
+
+[sub_resource type="Resource" id="rule_hit"]
+script = ExtResource("2")
+slot = &"hit"
+clip = &"custom/Kiana_Hit"
+conditions = Array[ExtResource("3")]([SubResource("cond_heavy_hit")])
+note = "EXAMPLE: a heavy or launching hit plays the hit reaction (the same clip as the default, so nothing changes yet)."
+
+[sub_resource type="Resource" id="rule_death"]
+script = ExtResource("2")
+slot = &"death"
+clip = &"custom/Kiana_Defeat"
+conditions = Array[ExtResource("3")]([SubResource("cond_projectile")])
+note = "EXAMPLE: death by a projectile plays the defeat clip (later: a headshot death)."
+
+[resource]
+script = ExtResource("1")
+id = &"kiana"
+character_id = &"kiana"
+rules = Array[ExtResource("2")]([SubResource("rule_hit"), SubResource("rule_death")])

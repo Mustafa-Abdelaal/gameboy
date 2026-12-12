@@ -28,3 +28,4 @@ skill_point_change = -1
 energy_gain = 30
 pick = 1
 effects = Array[ExtResource("1")]([SubResource("eff_0"), SubResource("eff_1"), ExtResource("st9")])
+impact = 5

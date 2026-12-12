@@ -24,12 +24,15 @@ var speed: int
 var max_energy: int
 var energy: int
 
-## Heroes: basic, light, heavy, ultimate. Enemies: their moves.
+## Heroes: basic, light, heavy, ultimate, assist, plus a weapon's SIGNATURE move when its owner holds it. Enemies: their moves.
 var moves: Array[MoveData] = []
 ## Enemies only: the move rows (weight and target rule) the AI picks from.
 var enemy_entries: Array[EnemyMoveEntry] = []
 ## Taken off every hit after percentage defense.
 var flat_damage_cut: int = 0
+## Hit weight shrugged off and size class (spec 06, animation only).
+var poise: int = 0
+var size_class: StringName = &"normal"
 ## Own crit numbers; negative means use the BalanceConfig ones.
 var crit_chance: float = -1.0
 var crit_damage: float = -1.0
@@ -50,6 +53,8 @@ var support_defense_share := 0.0
 var support_max_hp_bonus: int = 0
 ## Statuses on this unit, oldest first. Removed on defeat and at the end of a wave.
 var statuses: Array[ActiveStatus] = []
+## Weapon normal effects (already scaled by rank): BattleSim.adopt_party puts them on the unit as permanent statuses.
+var innate_statuses: Array[StatusEffect] = []
 ## Bosses: how many of the data's phases have started.
 var phases_started: int = 0
 ## Telegraphed attack in progress (BattleSim manages these): the entry being charged, the marked
@@ -85,6 +90,7 @@ static func from_character(c: CharacterData, slot_index: int, back_row := false)
 	unit.moves = c.all_moves()
 	unit.crit_chance = c.crit_chance
 	unit.crit_damage = c.crit_damage
+	unit.poise = c.poise
 	unit.support_skill = c.support_skill
 	return unit
 
@@ -114,6 +120,8 @@ static func from_enemy(e: EnemyData, slot_index: int, key_index: int) -> Combata
 	unit.max_energy = 0
 	unit.energy = 0
 	unit.flat_damage_cut = e.flat_damage_cut
+	unit.poise = e.poise
+	unit.size_class = e.size_class
 	unit.layers_max = e.shield_layers
 	unit.layers = e.shield_layers
 	unit.enemy_entries = e.moves.duplicate()

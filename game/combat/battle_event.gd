@@ -6,11 +6,13 @@ extends RefCounted
 ## TURN_STARTED          source = unit whose turn it is
 ## ACTION_USED           source = user, move, targets = everyone it affects
 ## DAMAGE_DEALT          source = attacker, target, amount, is_crit, hit_index, value = target HP after
-##                       (one event per hit, also for a 0 hit)
+##                       (one event per hit, also for a 0 hit), hit_tier (index into HitTierBands, from the move's
+##                       impact minus the target's poise), delivery (MoveData.Delivery), attacker_size
 ## HIT_RETARGETED        source = attacker, target = the new target the remaining hits go to
 ## ENEMY_ENTERED         target = a queued enemy that stepped onto the field (its slot is target.slot)
 ## HEALED                source = healer, target, amount (HP actually restored), value = HP after
-## UNIT_DEFEATED         source = attacker, target = defeated unit
+## UNIT_DEFEATED         source = attacker, target = defeated unit; for a killing hit also move, delivery,
+##                       attacker_size and hit_tier of that hit (a damage-over-time kill leaves them at the defaults)
 ## SKILL_POINTS_CHANGED  amount = change, value = new total
 ## ENERGY_CHANGED        target = unit, amount = change, value = new energy
 ## BATTLE_ENDED          outcome
@@ -94,6 +96,10 @@ var move: MoveData
 var amount: int
 var value: int
 var is_crit: bool
+## DAMAGE_DEALT, UNIT_DEFEATED: tier of the hit (0 = lowest), how the move travels, and the attacker's size class.
+var hit_tier: int = 0
+var delivery: MoveData.Delivery = MoveData.Delivery.MELEE
+var attacker_size: StringName = &"normal"
 ## STATUS_APPLIED: the shield pool at that moment (0 for other statuses), so the screen need not read the live status.
 var pool: int
 ## Status events: the status concerned.

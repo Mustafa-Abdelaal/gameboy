@@ -19,3 +19,5 @@ kind = 3
 energy_gain = 5
 energy_cost = 140
 effects = Array[ExtResource("1")]([SubResource("eff_0")])
+impact = 45
+delivery = 2

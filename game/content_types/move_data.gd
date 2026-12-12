@@ -5,7 +5,8 @@ extends Resource
 ## effect names its own target and timing (see EffectData).
 
 ## ASSIST is used by a back-row character on its own timeline turn (docs/adr/0003).
-enum Kind { BASIC, LIGHT, HEAVY, ULTIMATE, ASSIST, SUPPORT }
+## SIGNATURE is the extra move a weapon gives its owner (spec 05); it is a normal turn move.
+enum Kind { BASIC, LIGHT, HEAVY, ULTIMATE, ASSIST, SUPPORT, SIGNATURE }
 ## What fills a charging support skill's bar (docs/adr/0004). NONE = not a charging skill.
 ## Only front-row and back-row moves count, never enemy moves or support skills.
 ## HITS_LANDED: every hit (one DAMAGE_DEALT event). BASIC_USED, LIGHT_USED, HEAVY_USED: once per use,
@@ -14,6 +15,9 @@ enum ChargeSource { NONE, HITS_LANDED, BASIC_USED, LIGHT_USED, HEAVY_USED, DAMAG
 ## Whom the player (or the enemy AI) must pick for this move, at most one:
 ## NONE (nothing to pick), OPPONENT (one unit on the other side) or ALLY.
 enum Pick { NONE, OPPONENT, ALLY }
+## How the attack travels, for animation choices (spec 06). Only names are used in saved maps.
+enum Delivery { MELEE, PROJECTILE, AREA, MAGIC }
+const DELIVERY_NAMES: Array[StringName] = [&"melee", &"projectile", &"area", &"magic"]
 
 @export var id: StringName
 @export var display_name: String
@@ -27,6 +31,11 @@ enum Pick { NONE, OPPONENT, ALLY }
 ## Energy needed to use it, spent on use (for ultimates).
 @export var energy_cost: int = 0
 @export var pick: Pick = Pick.NONE
+@export_group("Animation (visual only)")
+## How hard each hit lands (spec 06); 10 is only the default, real values are in content/moves. The target's poise is taken off it to find the hit tier.
+@export var impact: int = 10  # tune-ok
+@export var delivery: Delivery = Delivery.MELEE
+@export_group("")
 @export_group("Support skill (kind SUPPORT only)")
 ## NONE with kind SUPPORT = a permanent buff (effects are SupportBuff). Otherwise a charging skill.
 @export var charge_source: ChargeSource = ChargeSource.NONE
@@ -66,3 +75,7 @@ func needs_target_choice() -> bool:
 
 func targets_opponents() -> bool:
 	return pick == Pick.OPPONENT
+
+
+func delivery_name() -> StringName:
+	return DELIVERY_NAMES[delivery]
