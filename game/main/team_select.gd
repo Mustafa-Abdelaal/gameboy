@@ -5,7 +5,7 @@ extends Control
 const MENU_SCENE := "res://game/main/main_menu.tscn"
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const CARD_ICON_SIDE := 72.0
-const CARD_SIZE := Vector2(190, 170)
+const CARD_SIZE := Vector2(190, 160)
 
 var _heroes: Array[CharacterData] = []
 var _picked: Array[CharacterData] = []
@@ -36,6 +36,7 @@ var _slot_buttons: Array[Button] = []
 
 func _ready() -> void:
 	UiTheme.apply(self)
+	UiTheme.swap_background(self)
 	AudioHub.get_hub(get_tree()).play_music(&"menu_loop")  # same key again does nothing
 	var registry := Content.registry
 	_squad_size = maxi(registry.endless().squad_size, 1)
@@ -100,7 +101,7 @@ func _ready() -> void:
 			if hovered != null:
 				_show_detail(hovered)
 	_start.pressed.connect(_on_start)
-	_back.pressed.connect(func() -> void: get_tree().change_scene_to_file(MENU_SCENE))
+	_back.pressed.connect(func() -> void: UiNav.go(get_tree(), MENU_SCENE))
 	_refresh()
 
 
@@ -144,13 +145,30 @@ func _add_card(hero: CharacterData) -> void:
 	var icon := CharacterIcon.make(hero, CARD_ICON_SIDE)
 	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	box.add_child(icon)
+	var name_label := Label.new()
+	name_label.text = hero.display_name
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	name_label.add_theme_font_size_override("font_size", 22)  # tune-ok
+	box.add_child(name_label)
 	var label := Label.new()
-	label.text = "%s\nHP %d   Speed %d\nAttack %d   Defense %d" % [
-		hero.display_name, hero.max_hp, hero.speed, hero.attack, hero.defense]
+	label.text = "HP %d   Speed %d\nAttack %d   Defense %d" % [hero.max_hp, hero.speed, hero.attack, hero.defense]
+	label.theme_type_variation = &"CaptionLabel"
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(label)
 	card.add_child(box)
+	var badge := Label.new()
+	badge.name = "Badge"
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	badge.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	badge.offset_top = 6.0  # tune-ok: look only
+	badge.offset_right = -8.0  # tune-ok: look only
+	badge.add_theme_font_size_override("font_size", 16)  # tune-ok
+	badge.add_theme_color_override("font_color", UiStyle.get_style().accent)
+	card.add_child(badge)
 	if not hero.can_be_support():
 		card.tooltip_text = "no support skill"  # tune-ok
 	card.pressed.connect(_on_card_pressed.bind(hero))
@@ -210,6 +228,8 @@ func _refresh() -> void:
 		elif _support_mode and not hero.can_be_support():
 			color = Color(0.45, 0.45, 0.45)  # no support skill: greyed out for the support slot
 		_card_buttons[hero.id].modulate = color
+		var badge: Label = _card_buttons[hero.id].get_node("Badge")
+		badge.text = "FRONT %d" % (_picked.find(hero) + 1) if picked else "BACK" if _back_picked.has(hero) else "SUPPORT" if _support_picked.has(hero) else ""
 	for i in _back_slot_buttons.size():
 		_back_slot_buttons[i].text = "%d: %s" % [i + 1, _back_picked[i].display_name] if i < _back_picked.size() else "%d: (empty)" % (i + 1)
 	for i in _support_slot_buttons.size():
@@ -238,4 +258,10 @@ func _on_start() -> void:
 		support_ids.append(str(hero.id))
 	SaveStore.save_squad(ids, back_ids, support_ids)
 	RunSetup.rng_seed = randi()
-	get_tree().change_scene_to_file(BATTLE_SCENE)
+	UiNav.go(get_tree(), BATTLE_SCENE)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		UiNav.go(get_tree(), MENU_SCENE)

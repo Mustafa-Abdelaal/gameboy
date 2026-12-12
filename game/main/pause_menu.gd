@@ -13,11 +13,13 @@ const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
 
 func _ready() -> void:
+	UiTheme.apply(self, false)
 	_resume.pressed.connect(resume_requested.emit)
 	_give_up.pressed.connect(give_up_requested.emit)
 	_options.pressed.connect(_on_options)
 	visibility_changed.connect(func() -> void:
 		if visible:
+			UiFx.fade_in(self)
 			_resume.grab_focus())
 
 

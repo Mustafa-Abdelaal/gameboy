@@ -14,14 +14,21 @@ func _build() -> void:
 	box.add_theme_constant_override("separation", 24)  # tune-ok
 	_root.add_child(box)
 	var title := _label("Run complete" if state.won else "Run over", 72, HORIZONTAL_ALIGNMENT_CENTER)  # tune-ok
-	title.add_theme_color_override("font_color", Color(0.4, 0.9, 0.5) if state.won else Color(0.9, 0.35, 0.3))
+	title.add_theme_color_override("font_color", UiStyle.get_style().success if state.won else UiStyle.get_style().danger)
 	box.add_child(title)
-	box.add_child(_label("Nodes cleared: %d / %d\nGold: %d\nSquad: %s" % [state.nodes_cleared, state.map.nodes.size(), state.gold, ",  ".join(state.owned.map(RunSession.hero_text))], 32, HORIZONTAL_ALIGNMENT_CENTER))  # tune-ok
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	panel.custom_minimum_size = Vector2(560, 0)  # tune-ok: look only
+	var summary := _label("Nodes cleared: %d / %d\nGold: %d\nSquad: %s" % [state.nodes_cleared, state.map.nodes.size(), state.gold, ",  ".join(state.owned.map(RunSession.hero_text))], 30, HORIZONTAL_ALIGNMENT_CENTER)  # tune-ok
+	summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	panel.add_child(summary)
+	box.add_child(panel)
 	var b := _button("Main menu", 32, Vector2(360, 72))  # tune-ok
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	b.pressed.connect(_menu)
 	box.add_child(b)
 	b.grab_focus()
+	UiFx.stagger(box)
 
 
 func _menu() -> void:

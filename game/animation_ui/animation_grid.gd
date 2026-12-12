@@ -10,6 +10,7 @@ const MENU_SCENE := "res://game/main/main_menu.tscn"
 
 func _ready() -> void:
 	UiTheme.apply(self)
+	UiTheme.swap_background(self)
 	var heroes: Array[CharacterData] = []
 	for res in Content.registry.all_of(&"CharacterData"):
 		heroes.append(res as CharacterData)
@@ -21,5 +22,5 @@ func _ready() -> void:
 			AssignScreen.pending_character = hero.id
 			get_tree().change_scene_to_file(AssignScreen.SCENE))
 		_grid.add_child(tile)
-	_back.pressed.connect(func() -> void: get_tree().change_scene_to_file(MENU_SCENE))
+	_back.pressed.connect(func() -> void: UiNav.go(get_tree(), MENU_SCENE))
 	_back.grab_focus.call_deferred()

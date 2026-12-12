@@ -74,8 +74,12 @@ func _style(b: Button, node: RunNode, is_available: bool) -> void:
 	if cleared:
 		sb.bg_color = color.darkened(0.8)
 		b.modulate = Color(1, 1, 1, 0.5)
-	for state_name in ["normal", "hover", "pressed", "disabled", "focus"]:
+	for state_name in ["normal", "hover", "pressed", "disabled"]:
 		b.add_theme_stylebox_override(state_name, sb)
+	var focus: StyleBoxFlat = sb.duplicate()  # keyboard focus: a thick accent border
+	focus.set_border_width_all(6)  # tune-ok: look only
+	focus.border_color = UiStyle.get_style().accent
+	b.add_theme_stylebox_override("focus", focus)
 	b.disabled = not is_available
 	if _state.current_node == node.id:
 		b.text += " (done)"

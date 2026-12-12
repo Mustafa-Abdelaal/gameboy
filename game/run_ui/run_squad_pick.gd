@@ -13,6 +13,10 @@ func _needs_run() -> bool:
 	return false
 
 
+func _back_scene() -> String:
+	return RunSession.DIFFICULTY_SCENE
+
+
 func _build() -> void:
 	_profile = RunSession.get_profile()
 	var config := Content.registry.run_config()
@@ -21,6 +25,7 @@ func _build() -> void:
 	var diff := config.difficulty(RunSession.pending_difficulty)
 	_root.add_child(_label("Choose your starting squad (%s run)" % diff.display_name, 48, HORIZONTAL_ALIGNMENT_CENTER))  # tune-ok
 	_count = _label("", 32, HORIZONTAL_ALIGNMENT_CENTER)  # tune-ok
+	_count.theme_type_variation = &"HeadingLabel"
 	_root.add_child(_count)
 	var grid := HFlowContainer.new()
 	grid.alignment = FlowContainer.ALIGNMENT_CENTER
@@ -56,6 +61,7 @@ func _build() -> void:
 	row.add_child(_start)
 	_update()
 	_start.grab_focus()
+	UiFx.stagger(grid, 0.1)  # tune-ok: look only
 
 
 func _picked() -> Array[String]:

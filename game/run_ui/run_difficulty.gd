@@ -7,6 +7,10 @@ func _needs_run() -> bool:
 	return false
 
 
+func _back_scene() -> String:
+	return RunSession.MENU_SCENE
+
+
 func _build() -> void:
 	var box := VBoxContainer.new()
 	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -14,6 +18,9 @@ func _build() -> void:
 	box.add_theme_constant_override("separation", 24)  # tune-ok
 	_root.add_child(box)
 	box.add_child(_label("Choose the run length", 56, HORIZONTAL_ALIGNMENT_CENTER))  # tune-ok
+	var hint := _label("A longer run has more nodes and a bigger boss.", 20, HORIZONTAL_ALIGNMENT_CENTER)  # tune-ok
+	hint.theme_type_variation = &"CaptionLabel"
+	box.add_child(hint)
 	var first: Button
 	var config := Content.registry.run_config()
 	var profile := RunSession.get_profile()
@@ -35,6 +42,7 @@ func _build() -> void:
 	back.pressed.connect(func() -> void: _go(RunSession.MENU_SCENE))
 	box.add_child(back)
 	first.grab_focus()
+	UiFx.stagger(box)
 
 
 func _pick(id: StringName) -> void:

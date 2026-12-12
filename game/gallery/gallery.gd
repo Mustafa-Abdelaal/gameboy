@@ -27,6 +27,7 @@ var _first_weapon: WeaponData
 
 func _ready() -> void:
 	UiTheme.apply(self)
+	UiTheme.swap_background(self)
 	AudioHub.get_hub(get_tree()).play_music(&"menu_loop")
 	var heroes: Array[CharacterData] = []
 	for res in Content.registry.all_of(&"CharacterData"):
@@ -41,7 +42,7 @@ func _ready() -> void:
 			_first_weapon = weapon
 	_characters_tab.pressed.connect(_show_tab.bind(false))
 	_weapons_tab.pressed.connect(_show_tab.bind(true))
-	_back.pressed.connect(func() -> void: get_tree().change_scene_to_file(MENU_SCENE))
+	_back.pressed.connect(func() -> void: UiNav.go(get_tree(), MENU_SCENE))
 	if not heroes.is_empty():
 		_select(heroes[0])
 		_buttons[heroes[0].id].grab_focus.call_deferred()
@@ -161,3 +162,9 @@ func _show_preview(hero: CharacterData) -> void:
 	note.add_theme_font_size_override("font_size", 28)  # tune-ok: look only
 	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_preview_holder.add_child(note)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		UiNav.go(get_tree(), MENU_SCENE)

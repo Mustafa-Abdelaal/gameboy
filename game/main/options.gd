@@ -13,6 +13,13 @@ var _hub: AudioHub
 
 func _ready() -> void:
 	UiTheme.apply(self)
+	var vbox: Control = $Center/VBox
+	var panel := PanelContainer.new()  # the options sit on a dark bordered panel
+	panel.name = "Panel"
+	$Center.add_child(panel)
+	vbox.reparent(panel, false)
+	$Center/Panel/VBox/Title.theme_type_variation = &"TitleLabel"
+	UiFx.pop_in(panel)
 	var is_full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	_fullscreen.set_pressed_no_signal(is_full)
 	var current := DisplayServer.window_get_size()
@@ -46,7 +53,7 @@ func _add_slider(title: String, value: float, setter: Callable) -> void:
 	var label := Label.new()
 	label.text = title
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.add_theme_font_size_override("font_size", 28)  # tune-ok
+	label.add_theme_font_size_override("font_size", 26)  # tune-ok
 	var slider := HSlider.new()
 	slider.min_value = 0.0
 	slider.max_value = 1.0

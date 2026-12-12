@@ -31,6 +31,7 @@ func _build() -> void:
 		_go(RunSession.MAP_SCENE))
 	_root.add_child(next)
 	next.grab_focus()
+	UiFx.stagger(_root)
 
 
 func _auto_step() -> void:

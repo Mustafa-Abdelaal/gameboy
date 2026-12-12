@@ -39,7 +39,8 @@ theme_override_constants/separation = 16
 
 [node name="Title" type="Label" parent="Margin/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 38
 text = "Choose your squad (the order is the standing order)"
 
 [node name="Middle" type="HBoxContainer" parent="Margin/VBox"]

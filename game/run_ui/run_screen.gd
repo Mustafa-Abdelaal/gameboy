@@ -13,10 +13,7 @@ func _ready() -> void:
 	AudioHub.get_hub(get_tree()).play_music(&"menu_loop")
 	state = RunSession.state
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var bg := ColorRect.new()
-	bg.color = Color(0.08, 0.09, 0.13)  # tune-ok
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
+	add_child(MenuBackdrop.new())
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "right", "top", "bottom"]:
@@ -26,7 +23,7 @@ func _ready() -> void:
 	_root.add_theme_constant_override("separation", 20)  # tune-ok
 	margin.add_child(_root)
 	if state == null and _needs_run():
-		get_tree().change_scene_to_file.call_deferred(RunSession.MENU_SCENE)
+		UiNav.go.call_deferred(get_tree(), RunSession.MENU_SCENE)
 		return
 	_build()
 	if RunSession.auto:
@@ -54,7 +51,18 @@ func _auto_step() -> void:
 
 
 func _go(path: String) -> void:
-	get_tree().change_scene_to_file.call_deferred(path)
+	UiNav.go.call_deferred(get_tree(), path)
+
+
+## Override: the scene Escape goes back to ("" = Escape does nothing).
+func _back_scene() -> String:
+	return ""
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and not _back_scene().is_empty():
+		get_viewport().set_input_as_handled()
+		_go(_back_scene())
 
 
 func _label(text: String, size: int = 28, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:  # tune-ok
@@ -62,6 +70,8 @@ func _label(text: String, size: int = 28, align := HORIZONTAL_ALIGNMENT_LEFT) ->
 	l.text = text
 	l.add_theme_font_size_override("font_size", size)
 	l.horizontal_alignment = align
+	if size >= 48:  # tune-ok: type scale: big = title, mid = heading, small = caption
+		l.theme_type_variation = &"TitleLabel"
 	return l
 
 
@@ -70,6 +80,7 @@ func _button(text: String, size: int = 28, min_size := Vector2(0, 64)) -> Button
 	b.text = text
 	b.add_theme_font_size_override("font_size", size)
 	b.custom_minimum_size = min_size
+	b.add_theme_font_size_override("font_size", maxi(size - 4, 20))  # tune-ok: buttons read a bit smaller than headings
 	return b
 
 

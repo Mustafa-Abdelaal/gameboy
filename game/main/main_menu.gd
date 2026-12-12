@@ -33,6 +33,7 @@ func _apply_saved_settings() -> void:
 
 func _ready() -> void:
 	UiTheme.apply(self)
+	UiTheme.swap_background(self)
 	_apply_saved_settings()
 	AudioHub.get_hub(get_tree())
 	RunSession.clear()  # no node-map run goes on once you are in the menu
@@ -42,40 +43,45 @@ func _ready() -> void:
 		var cont := Button.new()
 		cont.text = "Continue"
 		cont.custom_minimum_size = _run_button.custom_minimum_size
-		cont.add_theme_font_size_override("font_size", 32)  # tune-ok
+		cont.theme_type_variation = &"MenuEntry"
+		cont.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		cont.pressed.connect(_on_continue_pressed)
 		_run_button.get_parent().add_child(cont)
 		_run_button.get_parent().move_child(cont, _run_button.get_index())
 		cont.grab_focus.call_deferred()
-	_gallery_button.pressed.connect(func() -> void: get_tree().change_scene_to_file(GALLERY_SCENE))
-	_animations_button.pressed.connect(func() -> void: get_tree().change_scene_to_file(ANIMATION_GRID_SCENE))
+	_gallery_button.pressed.connect(func() -> void: UiNav.go(get_tree(), GALLERY_SCENE))
+	_animations_button.pressed.connect(func() -> void: UiNav.go(get_tree(), ANIMATION_GRID_SCENE))
 	_options_button.pressed.connect(_on_options_pressed)
 	_quit_button.pressed.connect(_on_quit_pressed)
 	_start_button.grab_focus()
+	var menu: Control = %Menu
+	UiFx.stagger(menu, 0.15)  # tune-ok: look only
+	for title: Control in [%Tag, %TitleTop, %TitleBottom]:
+		UiFx.pop_in(title)
 
 
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file(TEAM_SELECT_SCENE)
+	UiNav.go(get_tree(), TEAM_SELECT_SCENE)
 
 func _on_run_pressed() -> void:
 	if not SaveStore.has_run():
-		get_tree().change_scene_to_file(RunSession.DIFFICULTY_SCENE)
+		UiNav.go(get_tree(), RunSession.DIFFICULTY_SCENE)
 		return
 	var dialog := ConfirmationDialog.new()
 	dialog.dialog_text = "Abandon the saved run?"
 	dialog.ok_button_text = "Abandon"
 	dialog.confirmed.connect(func() -> void:
 		SaveStore.delete_run()
-		get_tree().change_scene_to_file(RunSession.DIFFICULTY_SCENE))
+		UiNav.go(get_tree(), RunSession.DIFFICULTY_SCENE))
 	add_child(dialog)
 	dialog.popup_centered()
 
 
 func _on_continue_pressed() -> void:
 	if RunSession.resume():
-		get_tree().change_scene_to_file(RunSession.resume_scene())
+		UiNav.go(get_tree(), RunSession.resume_scene())
 	else:
-		get_tree().change_scene_to_file(RunSession.MENU_SCENE)
+		UiNav.go(get_tree(), RunSession.MENU_SCENE)
 
 
 func _on_options_pressed() -> void:
