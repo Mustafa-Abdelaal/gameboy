@@ -28,6 +28,7 @@ var _t_delivery := OptionButton.new()
 var _t_tier := OptionButton.new()
 var _t_size := OptionButton.new()
 var _t_move := LineEdit.new()
+var _t_weapon := OptionButton.new()
 var _clip_info: Array[Dictionary] = []
 var _save := Button.new()
 var _revert := Button.new()
@@ -111,9 +112,12 @@ func _build_test_panel() -> void:
 			_t_tier.add_item(String(t))
 	_t_size.add_item("normal")
 	_t_size.add_item("huge")
+	_t_weapon.add_item("any/none weapon")
+	for wc in WeaponData.CLASSES:
+		_t_weapon.add_item(String(wc))
 	_t_move.custom_minimum_size = Vector2(180, 0)  # tune-ok: look only
 	_t_move.placeholder_text = "move id (optional)"
-	for c in [_t_slot, _t_delivery, _t_tier, _t_size, _t_move]:
+	for c in [_t_slot, _t_delivery, _t_tier, _t_size, _t_weapon, _t_move]:
 		extension_bar.add_child(c)
 	var button := Button.new()
 	button.text = "Test"
@@ -132,7 +136,7 @@ func _on_rule_for_test(rule: AnimationRule) -> void:
 func _on_test() -> void:
 	var slot := StringName(_t_slot.get_item_text(_t_slot.selected))
 	var delivery := "" if _t_delivery.selected <= 0 else _t_delivery.get_item_text(_t_delivery.selected)
-	var ctx := AssignModel.test_context(delivery, maxi(_t_tier.selected, 0), _t_size.get_item_text(_t_size.selected), _t_move.text)
+	var ctx := AssignModel.test_context(delivery, maxi(_t_tier.selected, 0), _t_size.get_item_text(_t_size.selected), _t_move.text, "" if _t_weapon.selected <= 0 else _t_weapon.get_item_text(_t_weapon.selected))
 	var result := model.test_situation(slot, ctx)
 	var clip := String(result["clip"])
 	var available := false

@@ -87,3 +87,4 @@ Version 2 adds: killed by character X (kill callbacks), partner present (pair id
 
 **Part C (later, version 2)**
 7. Kill callbacks, pair idles, weapon-dependent clips, wielding two weapon types.
+   Piece 1 done: weapon-dependent clips (conditions `weapon_class` and `weapon`).

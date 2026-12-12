@@ -21,6 +21,8 @@ var _model: Node3D
 var _skin: SkinData
 var _map: AnimationMap  # the character's animation map (spec 06), or null
 var _holder_id: StringName
+var _weapon_class: StringName  # class of the held run weapon, empty = none
+var _weapon_id: StringName
 var _clips := {}  # kind (idle, attack, ...) -> clip name that exists in the model
 var _motion: PlaceholderMotion
 var _muzzle: Marker3D
@@ -129,7 +131,7 @@ func _setup_model(model: Node3D) -> void:
 func _resolve_clip(kind: StringName) -> StringName:
 	var candidates: Array = []
 	if kind == &"idle":
-		candidates.append(AnimationResolver.resolve(_map, &"idle", {&"holder_id": _holder_id}))
+		candidates.append(AnimationResolver.resolve(_map, &"idle", _with_weapon({&"holder_id": _holder_id})))
 	if _skin != null:
 		candidates.append(_skin.get("anim_" + kind))
 	candidates.append(_config.get("anim_" + kind))
@@ -180,6 +182,12 @@ func _hold(skeleton: Skeleton3D, scene: PackedScene, bones: Array, offset: Vecto
 ## Fails soft: no model, no skeleton, no hand bone or no look for the class means nothing is shown.
 ## Call after setup() and after the view is in the tree.
 func set_run_weapon(weapon: OwnedWeapon, looks: WeaponLookConfig) -> void:
+	var had_weapon := _weapon_id
+	_weapon_class = weapon.data.weapon_class if weapon != null and weapon.data != null else &""
+	_weapon_id = weapon.data.id if weapon != null and weapon.data != null else &""
+	if _weapon_id != had_weapon and _anim != null and _clips.has(&"idle"):
+		_clips[&"idle"] = _resolve_clip(&"idle")  # an idle rule may depend on the weapon
+		_play_idle()
 	if _run_weapon_holder != null and is_instance_valid(_run_weapon_holder):
 		_run_weapon_holder.queue_free()
 	_run_weapon_holder = null
@@ -297,9 +305,19 @@ func _mapped_attack_clip(ultimate: bool, move_id: StringName, move: MoveData) ->
 	if _map == null or _anim == null or slot == &"":
 		return &""
 	var ctx := {&"move_id": move_id, &"move_kind": slot, &"holder_id": _holder_id, &"attacker_id": _holder_id}
+	_with_weapon(ctx)
 	if move != null:
 		ctx[&"delivery"] = move.delivery_name()
 	return _existing_clip(AnimationResolver.resolve(_map, slot, ctx))
+
+
+## Adds the held weapon's keys to `ctx` unless the caller already set them. Returns `ctx`.
+func _with_weapon(ctx: Dictionary) -> Dictionary:
+	if not ctx.has(&"weapon_class"):
+		ctx[&"weapon_class"] = _weapon_class
+	if not ctx.has(&"weapon_id"):
+		ctx[&"weapon_id"] = _weapon_id
+	return ctx
 
 
 ## `clip` when this model has it, else an empty name.
@@ -313,6 +331,7 @@ func play_hit(hit_info: Dictionary = {}) -> void:
 		_motion.hit()
 	var ctx := hit_info.duplicate()
 	ctx[&"holder_id"] = _holder_id
+	_with_weapon(ctx)
 	var mapped := _existing_clip(AnimationResolver.resolve(_map, &"hit", ctx))
 	if mapped != &"":
 		_play_clip(mapped)
@@ -469,6 +488,7 @@ func play_defeat(hit_info: Dictionary = {}) -> Tween:
 		return tween
 	var death_ctx := hit_info.duplicate()
 	death_ctx[&"holder_id"] = _holder_id
+	_with_weapon(death_ctx)
 	var mapped_death := _existing_clip(AnimationResolver.resolve(_map, &"death", death_ctx))
 	if mapped_death != &"" or _has_clip(&"defeat"):
 		var clip: StringName = mapped_death if mapped_death != &"" else _clips[&"defeat"]

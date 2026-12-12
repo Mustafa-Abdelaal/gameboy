@@ -10,6 +10,9 @@ extends RefCounted
 ##   &"attacker_size"  StringName: normal, huge
 ##   &"attacker_id"    StringName of the attacking character or enemy
 ##   &"holder_id"      StringName of the unit the animation plays on
+##   &"weapon_class"   StringName of the weapon class the holder carries (missing = none)
+##   &"weapon_id"      StringName of the weapon the holder carries (missing = none)
+##   The view adds the weapon keys itself (only the battle scene knows the weapon).
 
 ## The first matching rule's clip in `slot`, or an empty name when there is no map,
 ## no rule or no match. The caller then falls back to the skin fields and aliases.

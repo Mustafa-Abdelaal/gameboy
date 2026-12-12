@@ -87,7 +87,7 @@ func set_conditions(rule: AnimationRule, conditions: Array[AnimationCondition]) 
 # --- Conditions
 
 ## The conditions the popup writes: empty strings and -1 mean "no condition of that kind".
-static func build_conditions(delivery: String, min_tier: int, max_tier: int, size: String, move_id: String) -> Array[AnimationCondition]:
+static func build_conditions(delivery: String, min_tier: int, max_tier: int, size: String, move_id: String, weapon_class := "", weapon_id := "") -> Array[AnimationCondition]:
 	var out: Array[AnimationCondition] = []
 	if not delivery.is_empty():
 		out.append(_cond(AnimationCondition.KIND_DELIVERY, delivery))
@@ -100,6 +100,10 @@ static func build_conditions(delivery: String, min_tier: int, max_tier: int, siz
 		out.append(_cond(AnimationCondition.KIND_ATTACKER_SIZE, size))
 	if not move_id.strip_edges().is_empty():
 		out.append(_cond(AnimationCondition.KIND_MOVE, move_id.strip_edges()))
+	if not weapon_class.is_empty():
+		out.append(_cond(AnimationCondition.KIND_WEAPON_CLASS, weapon_class))
+	if not weapon_id.strip_edges().is_empty():
+		out.append(_cond(AnimationCondition.KIND_WEAPON, weapon_id.strip_edges()))
 	return out
 
 
@@ -120,6 +124,10 @@ static func describe_condition(c: AnimationCondition, tier_names: Array[StringNa
 			return "attacker: %s" % c.value
 		AnimationCondition.KIND_MOVE:
 			return "move: %s" % c.value
+		AnimationCondition.KIND_WEAPON_CLASS:
+			return "weapon: %s" % c.value
+		AnimationCondition.KIND_WEAPON:
+			return "weapon id: %s" % c.value
 		AnimationCondition.KIND_HIT_TIER:
 			var lo := _tier_text(c.min_tier, tier_names)
 			var hi := _tier_text(c.max_tier, tier_names)
@@ -188,12 +196,14 @@ func test_situation(slot: StringName, context: Dictionary) -> Dictionary:
 
 
 ## The context for the Test panel: empty delivery = any (key left out), empty move = none.
-static func test_context(delivery: String, tier: int, size: String, move_id: String) -> Dictionary:
+static func test_context(delivery: String, tier: int, size: String, move_id: String, weapon_class := "") -> Dictionary:
 	var ctx := {&"hit_tier": tier, &"attacker_size": StringName(size)}
 	if not delivery.is_empty():
 		ctx[&"delivery"] = StringName(delivery)
 	if not move_id.strip_edges().is_empty():
 		ctx[&"move_id"] = StringName(move_id.strip_edges())
+	if not weapon_class.is_empty():
+		ctx[&"weapon_class"] = StringName(weapon_class)
 	return ctx
 
 

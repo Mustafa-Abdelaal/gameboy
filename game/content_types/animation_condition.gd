@@ -7,12 +7,16 @@ extends Resource
 ##   hit_tier       min_tier / max_tier = tier indexes (see HitTierBands), -1 = no limit on that side
 ##   attacker_size  value = normal or huge
 ##   move           value = a move id
+##   weapon_class   value = sword, gun, catalyst or shield_spear (the weapon the holder carries)
+##   weapon         value = an exact weapon id
 
 const KIND_DELIVERY := &"delivery"
 const KIND_HIT_TIER := &"hit_tier"
 const KIND_ATTACKER_SIZE := &"attacker_size"
 const KIND_MOVE := &"move"
-const KINDS: Array[StringName] = [KIND_DELIVERY, KIND_HIT_TIER, KIND_ATTACKER_SIZE, KIND_MOVE]
+const KIND_WEAPON_CLASS := &"weapon_class"
+const KIND_WEAPON := &"weapon"
+const KINDS: Array[StringName] = [KIND_DELIVERY, KIND_HIT_TIER, KIND_ATTACKER_SIZE, KIND_MOVE, KIND_WEAPON_CLASS, KIND_WEAPON]
 
 @export var kind: StringName = KIND_DELIVERY
 @export var value: String = ""
@@ -30,6 +34,10 @@ func matches(context: Dictionary) -> bool:
 			return String(context.get(&"attacker_size", "")) == value
 		KIND_MOVE:
 			return String(context.get(&"move_id", "")) == value
+		KIND_WEAPON_CLASS:
+			return String(context.get(&"weapon_class", "")) == value and value != ""
+		KIND_WEAPON:
+			return String(context.get(&"weapon_id", "")) == value and value != ""
 		KIND_HIT_TIER:
 			if not context.has(&"hit_tier"):
 				return false
@@ -51,6 +59,12 @@ func validate() -> PackedStringArray:
 		KIND_MOVE:
 			if value.is_empty():
 				out.append("move condition has no move id")
+		KIND_WEAPON_CLASS:
+			if not WeaponData.CLASSES.has(StringName(value)):
+				out.append("weapon_class condition has unknown value '%s'" % value)
+		KIND_WEAPON:
+			if value.is_empty():
+				out.append("weapon condition has no weapon id")
 		KIND_HIT_TIER:
 			if min_tier < 0 and max_tier < 0:
 				out.append("hit_tier condition has no min_tier or max_tier")

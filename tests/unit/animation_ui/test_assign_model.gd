@@ -71,6 +71,15 @@ func test_conditions_build_and_describe() -> void:
 	assert_int(AssignModel.build_conditions("", -1, -1, "", "").size()).is_equal(0)
 
 
+func test_weapon_conditions_build_describe_and_test() -> void:
+	var conds := AssignModel.build_conditions("", -1, -1, "", "", "sword", " ashbrand ")
+	assert_int(conds.size()).is_equal(2)
+	assert_str(AssignModel.describe_condition(conds[0])).is_equal("weapon: sword")
+	assert_bool(conds[0].matches(AssignModel.test_context("", 0, "normal", "", "sword"))).is_true()
+	assert_bool(conds[0].matches(AssignModel.test_context("", 0, "normal", ""))).is_false()
+	assert_str(conds[1].value).is_equal("ashbrand")
+
+
 func test_clip_list_marks_missing_and_filters() -> void:
 	var catalog: Array[Dictionary] = [
 		{"id": "Stock_Block", "category": "block", "gender": "neutral", "weapon": "any", "use_when": "Raise guard"},
