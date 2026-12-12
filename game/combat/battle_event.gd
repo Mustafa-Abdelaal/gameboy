@@ -46,6 +46,12 @@ extends RefCounted
 ##                       The attack is cancelled; the boss's next turn is a TURN_SKIPPED.
 ## FOLLOW_UP_TURN        source = the hero that landed the breaking hit and now takes an extra turn. Comes right before
 ##                       that hero's TURN_STARTED (docs/adr/0006).
+## STATUS_CLEANSED      source = caster, target = holder, amount = how many bad statuses were removed (one STATUS_EXPIRED
+##                       per removed status comes just before it), effect = the CleanseEffect (its pop text)
+## LAYER_LOST            target = enemy, amount = layers left, value = its most layers. Right after the DAMAGE_DEALT of the hit
+## LAYERS_BROKEN         target = enemy, value = turns it stays broken. Right after the LAYER_LOST of the last layer
+## LAYERS_REFILLED       target = enemy, amount = layers it has again. When its broken turns run out
+## TURN_SKIPPED has amount 1 when the unit was stunned and 2 when it was broken (layers), else 0.
 ## A telegraphed attack that fires is a normal ACTION_USED (source = boss) with the usual damage events;
 ## one that finds no target (marked hero swapped out) is a TURN_SKIPPED.
 
@@ -74,6 +80,10 @@ enum Type {
 	BOSS_TELEGRAPH,
 	BOSS_BREAK,
 	FOLLOW_UP_TURN,
+	STATUS_CLEANSED,
+	LAYER_LOST,
+	LAYERS_BROKEN,
+	LAYERS_REFILLED,
 }
 
 var type: Type
@@ -92,6 +102,8 @@ var status: ActiveStatus
 var hit_index: int
 ## BOSS_PHASE_STARTED: the phase that began.
 var phase: BossPhase
+## STATUS_CLEANSED: the effect that did it.
+var effect: EffectData
 var outcome: BattleSim.Outcome = BattleSim.Outcome.ONGOING
 
 
@@ -116,7 +128,8 @@ func describe() -> String:
 	match type:
 		Type.DAMAGE_DEALT, Type.HEALED, Type.SKILL_POINTS_CHANGED, Type.ENERGY_CHANGED, \
 		Type.DOT_TICK, Type.SHIELD_ABSORBED, Type.STATUS_APPLIED, Type.SUPPORT_CHARGED, Type.SUPPORT_FIRED, \
-			Type.BOSS_PHASE_STARTED, Type.BOSS_TELEGRAPH, Type.BOSS_BREAK:
+			Type.BOSS_PHASE_STARTED, Type.BOSS_TELEGRAPH, Type.BOSS_BREAK, Type.STATUS_CLEANSED, Type.LAYER_LOST, \
+			Type.LAYERS_BROKEN, Type.LAYERS_REFILLED, Type.TURN_SKIPPED:
 			parts.append("amount=%d value=%d hit=%d" % [amount, value, hit_index])
 	if status != null:
 		parts.append("status=" + status.display_name())

@@ -20,3 +20,8 @@ extends Resource
 @export_group("Boss")
 ## Phases that start as the HP falls (see BossPhase). Empty for normal enemies.
 @export var phases: Array[BossPhase] = []
+
+@export_group("Shield layers")
+## Layers on the enemy at the start of its fight (0 = none). Each hit it takes removes one;
+## when the last is gone it is broken (numbers in balance.tres, "Shield layers").
+@export var shield_layers: int = 0

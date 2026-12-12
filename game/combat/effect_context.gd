@@ -106,6 +106,10 @@ func deal_damage(target: Combatant, raw: float, can_crit: bool = true, hit_index
 		crit = true
 		raw *= multiplier
 	var after_defense := mitigate(raw, target.effective_defense(), balance) - target.flat_damage_cut
+	if target.layers > 0:
+		after_defense *= balance.layer_damage_multiplier
+	elif target.is_broken():
+		after_defense *= balance.break_damage_multiplier
 	var amount := maxi(roundi(maxf(after_defense, 0.0)), balance.minimum_damage)
 	var through := target.soak(amount, events)
 	target.hp = maxi(target.hp - through, 0)
@@ -123,6 +127,7 @@ func deal_damage(target: Combatant, raw: float, can_crit: bool = true, hit_index
 	events.append(ev)
 	if target.is_alive():
 		change_energy(target, balance.energy_on_hit_taken)
+		_lose_layer(target)
 	else:
 		var defeated := BattleEvent.new(BattleEvent.Type.UNIT_DEFEATED)
 		defeated.source = caster
@@ -130,6 +135,28 @@ func deal_damage(target: Combatant, raw: float, can_crit: bool = true, hit_index
 		events.append(defeated)
 		target.statuses.clear()
 	return through
+
+
+## One hit takes one shield layer. The last one breaks the unit (it loses its turns for
+## balance.break_turns of its own turns and takes more damage; BattleSim refills the layers after).
+func _lose_layer(target: Combatant) -> void:
+	if target.layers <= 0:
+		return
+	target.layers -= 1
+	var lost := BattleEvent.new(BattleEvent.Type.LAYER_LOST)
+	lost.source = caster
+	lost.target = target
+	lost.amount = target.layers
+	lost.value = target.layers_max
+	events.append(lost)
+	if target.layers > 0:
+		return
+	target.broken_turns_left = maxi(balance.break_turns, 1)
+	var broke := BattleEvent.new(BattleEvent.Type.LAYERS_BROKEN)
+	broke.source = caster
+	broke.target = target
+	broke.value = target.broken_turns_left
+	events.append(broke)
 
 
 ## Restores HP, never above max HP. Records the HP actually restored.
@@ -188,6 +215,7 @@ func apply_status(target: Combatant, effect: StatusEffect) -> void:
 	if not target.is_alive():
 		return
 	var amount := effect.amount_for(self, target)
+	var speed_before := target.effective_speed()
 	var active := target.find_status(effect)
 	if active == null:
 		active = ActiveStatus.new(effect, caster, turn_number)
@@ -196,6 +224,7 @@ func apply_status(target: Combatant, effect: StatusEffect) -> void:
 	else:
 		effect.refresh(active, amount, turn_number)
 		active.caster = caster
+	target.rescale_wait(speed_before)
 	var ev := BattleEvent.new(BattleEvent.Type.STATUS_APPLIED)
 	ev.source = caster
 	ev.target = target
@@ -204,4 +233,34 @@ func apply_status(target: Combatant, effect: StatusEffect) -> void:
 	ev.amount = active.stacks
 	ev.value = active.turns_left
 	ev.pool = active.shield_pool()
+	events.append(ev)
+
+
+## Removes bad statuses from `target`, oldest first: all of them, or at most effect.count.
+## One STATUS_EXPIRED per removed status, then one STATUS_CLEANSED (only if something went).
+func cleanse(target: Combatant, effect: CleanseEffect) -> void:
+	if not target.is_alive():
+		return
+	var speed_before := target.effective_speed()
+	var removed := 0
+	for s in target.statuses.duplicate():
+		if effect.count > 0 and removed >= effect.count:
+			break
+		if s.is_good():
+			continue
+		target.statuses.erase(s)
+		removed += 1
+		var gone := BattleEvent.new(BattleEvent.Type.STATUS_EXPIRED)
+		gone.target = target
+		gone.status = s
+		events.append(gone)
+	if removed == 0:
+		return
+	target.rescale_wait(speed_before)
+	var ev := BattleEvent.new(BattleEvent.Type.STATUS_CLEANSED)
+	ev.source = caster
+	ev.target = target
+	ev.move = move
+	ev.amount = removed
+	ev.effect = effect
 	events.append(ev)

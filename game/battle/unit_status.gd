@@ -6,6 +6,8 @@ extends VBoxContainer
 var _config: BattlePresentationConfig
 var _hp_tween: Tween
 var chips: StatusChips
+## Shield layers of an enemy ("Layers 2/3", "BROKEN"). Hidden for units without layers.
+var _layers_label: Label
 
 @onready var _name_label: Label = %NameLabel
 @onready var _hp_bar: ProgressBar = %HpBar
@@ -28,6 +30,14 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_hp_label.text = "%d / %d" % [unit.hp, unit.max_hp]
 	_energy_bar.visible = unit.max_energy > 0
 	set_energy(unit.energy, unit.max_energy)
+	_layers_label = Label.new()
+	_layers_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_layers_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_layers_label.add_theme_font_size_override("font_size", config.chip_font_size)
+	_layers_label.add_theme_color_override("font_color", config.shield_number_color)
+	add_child(_layers_label)
+	move_child(_layers_label, _hp_label.get_index() + 1)
+	set_layers(unit.layers, unit.layers_max)
 
 
 ## Back-row heroes show only their name over the model (their card has the bars),
@@ -47,6 +57,17 @@ func set_hp(value: int, max_hp: int) -> void:
 		_hp_tween.kill()
 	_hp_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_hp_tween.tween_property(_hp_bar, "value", float(value), _config.hp_bar_duration)
+
+
+## Shows the shield layers left (nothing for a unit that has none) or BROKEN.
+func set_layers(left: int, most: int, broken := false) -> void:
+	_layers_label.visible = most > 0
+	if broken:
+		_layers_label.text = "BROKEN"
+		_layers_label.add_theme_color_override("font_color", _config.crit_color)
+	else:
+		_layers_label.text = "Layers %d/%d" % [left, most]
+		_layers_label.add_theme_color_override("font_color", _config.shield_number_color)
 
 
 func set_energy(value: int, max_energy: int) -> void:

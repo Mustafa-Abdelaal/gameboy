@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="2"]
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="3"]
 [ext_resource type="Script" path="res://game/content_types/heal_effect.gd" id="4"]
+[ext_resource type="Resource" path="res://content/statuses/placeholder_heal_over_time.tres" id="st9"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("3")
@@ -21,9 +22,9 @@ timing = 1
 script = ExtResource("2")
 id = &"liora_light"
 display_name = "Thorn Bloom"
-description = "Three lashes on one enemy, and a small heal for every ally."
+description = "Three lashes on one enemy, and a small heal for every ally. PLACEHOLDER status: heals allies over time."
 kind = 1
 skill_point_change = -1
 energy_gain = 30
 pick = 1
-effects = Array[ExtResource("1")]([SubResource("eff_0"), SubResource("eff_1")])
+effects = Array[ExtResource("1")]([SubResource("eff_0"), SubResource("eff_1"), ExtResource("st9")])

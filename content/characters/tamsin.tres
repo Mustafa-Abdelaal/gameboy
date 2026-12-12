@@ -11,6 +11,8 @@
 
 [ext_resource type="Resource" path="res://content/moves/tamsin_support.tres" id="m6"]
 
+[ext_resource type="Texture2D" path="res://assets/icons/tamsin.png" id="icon_png"]
+
 [resource]
 script = ExtResource("1")
 id = &"tamsin"
@@ -29,3 +31,4 @@ assist = ExtResource("m5")
 support_skill = ExtResource("m6")
 default_skin = ExtResource("3")
 skins = Array[ExtResource("2")]([ExtResource("3")])
+icon = ExtResource("icon_png")

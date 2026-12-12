@@ -13,6 +13,8 @@
 
 [ext_resource type="Resource" path="res://content/moves/liora_support.tres" id="m6"]
 
+[ext_resource type="Texture2D" path="res://assets/icons/liora.png" id="icon_png"]
+
 [resource]
 script = ExtResource("3_o70on")
 id = &"liora"
@@ -31,3 +33,4 @@ assist = ExtResource("m5")
 support_skill = ExtResource("m6")
 default_skin = ExtResource("2_wweu1")
 skins = Array[ExtResource("5_t4aal")]([ExtResource("2_wweu1"), ExtResource("6_ytge4")])
+icon = ExtResource("icon_png")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StatChangeEffect" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/stat_change_effect.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"placeholder_speed_up"
+display_name = "Speed Up (placeholder)"
+short_label = "SPD+"
+pop_text = "Speed up"
+target = 3
+timing = 1
+good = true
+duration = 2
+max_stacks = 1
+needs_damage = false
+stat = 2
+share = 0.3

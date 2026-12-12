@@ -230,7 +230,7 @@ func usable_actions() -> Array[MoveData]:
 func can_use(move: MoveData) -> bool:
 	var actor := current_actor()
 	if actor == null or move == null or move.kind == MoveData.Kind.ULTIMATE or move.kind == MoveData.Kind.ASSIST or move.kind == MoveData.Kind.SUPPORT \
-			or actor.in_back_row or needs_replacement() or not actor.moves.has(move):
+			or actor.in_back_row or actor.is_stunned() or needs_replacement() or not actor.moves.has(move):
 		return false
 	if actor.is_party() and skill_points + move.skill_point_change < 0:
 		return false
@@ -489,7 +489,7 @@ func _swap_rows(front_unit: Combatant, back_unit: Combatant, reason: int, events
 func _resolve_assist_turn(events: Array[BattleEvent]) -> void:
 	var actor := _current
 	var move := actor.assist_move()
-	if move == null or valid_targets_for(actor, move).is_empty():
+	if actor.is_stunned() or move == null or valid_targets_for(actor, move).is_empty():
 		_skip(actor, events)
 		return
 	_execute_move(actor, move, _auto_target(actor, move), events)
@@ -690,6 +690,9 @@ func _fire_support(supporter: Combatant, events: Array[BattleEvent]) -> void:
 
 func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
 	var actor := _current
+	if actor.is_stunned() or actor.is_broken():
+		_skip(actor, events)
+		return
 	if actor.is_charging() or actor.charge_broken:
 		_resolve_charge_turn(actor, events)
 		return
@@ -923,6 +926,7 @@ func _after_action(events: Array[BattleEvent]) -> bool:
 func _skip(actor: Combatant, events: Array[BattleEvent]) -> void:
 	var skipped := BattleEvent.new(BattleEvent.Type.TURN_SKIPPED)
 	skipped.source = actor
+	skipped.amount = 1 if actor.is_stunned() else (2 if actor.is_broken() else 0)  # tune-ok
 	events.append(skipped)
 	_finish_turn(events)
 
@@ -980,6 +984,7 @@ func _end_turn(events: Array[BattleEvent], wait_multiplier := 1.0) -> void:
 ## End of `unit`'s turn: every status ticks down one turn, except the ones
 ## applied during this very turn. Expired ones are removed.
 func _count_down_statuses(unit: Combatant, events: Array[BattleEvent]) -> void:
+	var speed_before := unit.effective_speed()
 	for s in unit.statuses.duplicate():
 		if s.applied_turn == turn_number:
 			continue
@@ -996,6 +1001,15 @@ func _count_down_statuses(unit: Combatant, events: Array[BattleEvent]) -> void:
 			tick.status = s
 			tick.value = s.turns_left
 			events.append(tick)
+	unit.rescale_wait(speed_before)
+	if unit.is_broken():
+		unit.broken_turns_left -= 1
+		if unit.broken_turns_left <= 0:
+			unit.layers = unit.layers_max
+			var refill := BattleEvent.new(BattleEvent.Type.LAYERS_REFILLED)
+			refill.target = unit
+			refill.amount = unit.layers
+			events.append(refill)
 
 
 ## Start of the current unit's turn: damage over time ticks (ignoring defense and
@@ -1006,6 +1020,16 @@ func _start_of_turn_ticks(events: Array[BattleEvent]) -> void:
 	if unit == null:
 		return
 	for s in unit.statuses.duplicate():
+		if s.effect is HealOverTimeEffect and unit.is_alive():
+			var healed := mini(roundi(unit.max_hp * (s.effect as HealOverTimeEffect).share * s.stacks), unit.max_hp - unit.hp)
+			unit.hp += healed
+			var heal_ev := BattleEvent.new(BattleEvent.Type.HEALED)
+			heal_ev.source = s.caster
+			heal_ev.target = unit
+			heal_ev.amount = healed
+			heal_ev.value = unit.hp
+			events.append(heal_ev)
+			continue
 		if not s.effect is DamageOverTimeEffect or not unit.is_alive():
 			continue
 		var through := unit.soak(s.tick_damage(), events)
@@ -1037,7 +1061,7 @@ func _turn_started_event() -> BattleEvent:
 
 
 func _base_action_value(unit: Combatant) -> float:
-	return balance.action_value_base / float(unit.speed)
+	return balance.action_value_base / unit.effective_speed()
 
 
 ## Action values closer than this count as equal. They are floats (for

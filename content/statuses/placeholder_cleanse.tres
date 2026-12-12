@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CleanseEffect" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/cleanse_effect.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+target = 0
+timing = 1
+pop_text = "Cleansed"
+count = 0

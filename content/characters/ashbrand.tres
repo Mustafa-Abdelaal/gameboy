@@ -13,6 +13,8 @@
 
 [ext_resource type="Resource" path="res://content/moves/ashbrand_support.tres" id="m6"]
 
+[ext_resource type="Texture2D" path="res://assets/icons/ashbrand.png" id="icon_png"]
+
 [resource]
 script = ExtResource("3_jwuhk")
 id = &"ashbrand"
@@ -31,3 +33,4 @@ assist = ExtResource("m5")
 support_skill = ExtResource("m6")
 default_skin = ExtResource("2_7r7mm")
 skins = Array[ExtResource("5_dh6n8")]([ExtResource("2_7r7mm"), ExtResource("6_u70up")])
+icon = ExtResource("icon_png")

@@ -9,6 +9,8 @@
 [ext_resource type="Resource" path="res://content/moves/dax_ultimate.tres" id="m4"]
 [ext_resource type="Resource" path="res://content/moves/dax_assist.tres" id="m5"]
 
+[ext_resource type="Texture2D" path="res://assets/icons/dax.png" id="icon_png"]
+
 [resource]
 script = ExtResource("1")
 id = &"dax"
@@ -28,3 +30,4 @@ ultimate = ExtResource("m4")
 assist = ExtResource("m5")
 default_skin = ExtResource("3")
 skins = Array[ExtResource("2")]([ExtResource("3")])
+icon = ExtResource("icon_png")

@@ -59,6 +59,11 @@ var charge_marked: Combatant
 var charge_left: int = 0
 var charge_damage: int = 0
 var charge_broken := false
+## Shield layers (enemies, from EnemyData.shield_layers): the most, how many are left, and
+## own turns left while broken (lost turns and bonus damage; 0 = not broken). BattleSim manages them.
+var layers_max: int = 0
+var layers: int = 0
+var broken_turns_left: int = 0
 
 
 static func from_character(c: CharacterData, slot_index: int, back_row := false) -> Combatant:
@@ -109,6 +114,8 @@ static func from_enemy(e: EnemyData, slot_index: int, key_index: int) -> Combata
 	unit.max_energy = 0
 	unit.energy = 0
 	unit.flat_damage_cut = e.flat_damage_cut
+	unit.layers_max = e.shield_layers
+	unit.layers = e.shield_layers
 	unit.enemy_entries = e.moves.duplicate()
 	for entry in e.moves:
 		unit.moves.append(entry.move)
@@ -170,6 +177,31 @@ func effective_attack() -> float:
 ## Defense after statuses (never below 0).
 func effective_defense() -> float:
 	return _stat_with_statuses(defense, StatChangeEffect.Stat.DEFENSE, support_defense_share)
+
+
+## Speed after statuses (never below 1). Turn order uses this.
+func effective_speed() -> float:
+	return maxf(_stat_with_statuses(speed, StatChangeEffect.Stat.SPEED), 1.0)  # tune-ok
+
+
+## After a speed change: the wait left on the timeline shrinks or grows in step,
+## so the turn order reacts at once. `old_speed` is effective_speed() from before.
+func rescale_wait(old_speed: float) -> void:
+	var now := effective_speed()
+	if old_speed > 0.0 and not is_equal_approx(old_speed, now):
+		action_value *= old_speed / now
+
+
+## True while a stun status or a layer break makes this unit lose its turns.
+func is_stunned() -> bool:
+	for s in statuses:
+		if s.effect is StunEffect:
+			return true
+	return false
+
+
+func is_broken() -> bool:
+	return broken_turns_left > 0
 
 
 func _stat_with_statuses(base: int, stat: StatChangeEffect.Stat, support_share := 0.0) -> float:

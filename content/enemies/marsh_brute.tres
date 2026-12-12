@@ -23,6 +23,7 @@ script = ExtResource("1")
 id = &"marsh_brute"
 display_name = "Marsh Brute"
 max_hp = 1400
+shield_layers = 2
 attack = 140
 defense = 60
 speed = 70

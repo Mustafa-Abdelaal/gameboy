@@ -700,6 +700,12 @@ func status_applied(view: Node3D, unit_key: String, effect: StatusEffect) -> voi
 			var loop := _quad_particles(_tex_arrow(not up), color, _vfx.aura_arrow_count, _vfx.aura_arrow_time, _vfx.arrow_size * 0.8, Vector3.UP if up else Vector3.DOWN, _vfx.arrow_speed * 0.6, 8.0, Vector3.ZERO, true)  # tune-ok
 			loop.position = Vector3.UP * 0.1 if up else local_chest + Vector3.UP * _config.chest_height * 0.6  # tune-ok
 			aura = loop
+	elif effect is HealOverTimeEffect:
+		color = _vfx.heal_color
+		_ring(feet, color, _vfx.taunt_ring_radius, _vfx.heal_time * 0.5)  # tune-ok
+	elif effect is StunEffect:
+		color = _vfx.down_color
+		_pop_flat(feet, color, _vfx.taunt_ring_radius * 2.5, _vfx.taunt_pulse_time * 0.6)  # tune-ok
 	elif effect is TauntEffect:
 		color = _vfx.taunt_color
 		_pop_flat(feet, color, _vfx.taunt_ring_radius * 2.5, _vfx.taunt_pulse_time * 0.6)  # tune-ok

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="HealOverTimeEffect" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/heal_over_time_effect.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"placeholder_heal_over_time"
+display_name = "Heal Over Time (placeholder)"
+short_label = "HoT"
+pop_text = "Regen"
+target = 2
+timing = 1
+good = true
+duration = 3
+max_stacks = 1
+needs_damage = false
+share = 0.05

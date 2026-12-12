@@ -23,6 +23,7 @@ script = ExtResource("1")
 id = &"hollow_sentinel"
 display_name = "Hollow Sentinel"
 max_hp = 900
+shield_layers = 3
 attack = 110
 defense = 80
 speed = 80

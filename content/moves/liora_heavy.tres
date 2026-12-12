@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1"]
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="2"]
 [ext_resource type="Script" path="res://game/content_types/heal_effect.gd" id="3"]
+[ext_resource type="Resource" path="res://content/statuses/placeholder_cleanse.tres" id="st9"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("3")
@@ -14,9 +15,9 @@ timing = 1
 script = ExtResource("2")
 id = &"liora_heavy"
 display_name = "Mending Bloom"
-description = "Heals one ally by part of their max HP."
+description = "Heals one ally by part of their max HP. PLACEHOLDER: also removes their bad statuses."
 kind = 2
 skill_point_change = -1
 energy_gain = 30
 pick = 2
-effects = Array[ExtResource("1")]([SubResource("eff_0")])
+effects = Array[ExtResource("1")]([SubResource("eff_0"), ExtResource("st9")])
