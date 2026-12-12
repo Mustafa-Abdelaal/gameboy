@@ -5,7 +5,7 @@ extends Control
 const MENU_SCENE := "res://game/main/main_menu.tscn"
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const CARD_ICON_SIDE := 72.0
-const CARD_SIZE := Vector2(190, 160)
+const CARD_SIZE := Vector2(190, 204)
 
 var _heroes: Array[CharacterData] = []
 var _picked: Array[CharacterData] = []
@@ -139,9 +139,18 @@ func _load_support(registry: ContentRegistry) -> void:
 func _add_card(hero: CharacterData) -> void:
 	var card := Button.new()
 	card.custom_minimum_size = CARD_SIZE
+	card.clip_contents = true
 	var box := VBoxContainer.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)  # tune-ok
+	var badge := Label.new()  # a strip along the top of the card, so it never covers the icon
+	badge.name = "Badge"
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	badge.custom_minimum_size.y = 20.0  # tune-ok: look only
+	badge.add_theme_font_size_override("font_size", 14)  # tune-ok
+	badge.add_theme_color_override("font_color", UiStyle.get_style().accent)
+	box.add_child(badge)
 	var icon := CharacterIcon.make(hero, CARD_ICON_SIDE)
 	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	box.add_child(icon)
@@ -153,22 +162,12 @@ func _add_card(hero: CharacterData) -> void:
 	name_label.add_theme_font_size_override("font_size", 22)  # tune-ok
 	box.add_child(name_label)
 	var label := Label.new()
-	label.text = "HP %d   Speed %d\nAttack %d   Defense %d" % [hero.max_hp, hero.speed, hero.attack, hero.defense]
+	label.text = "HP %d  SPD %d\nATK %d  DEF %d" % [hero.max_hp, hero.speed, hero.attack, hero.defense]
 	label.theme_type_variation = &"CaptionLabel"
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(label)
 	card.add_child(box)
-	var badge := Label.new()
-	badge.name = "Badge"
-	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	badge.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	badge.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	badge.offset_top = 6.0  # tune-ok: look only
-	badge.offset_right = -8.0  # tune-ok: look only
-	badge.add_theme_font_size_override("font_size", 16)  # tune-ok
-	badge.add_theme_color_override("font_color", UiStyle.get_style().accent)
-	card.add_child(badge)
 	if not hero.can_be_support():
 		card.tooltip_text = "no support skill"  # tune-ok
 	card.pressed.connect(_on_card_pressed.bind(hero))

@@ -9,7 +9,11 @@ extends Resource
 @export var text_dim := Color(0.62, 0.65, 0.76)
 @export var bg_top := Color(0.07, 0.08, 0.14)
 @export var bg_bottom := Color(0.13, 0.11, 0.20)
-@export var mote_color := Color(0.96, 0.85, 0.6, 0.35)
+@export var mote_color := Color(0.98, 0.86, 0.55, 0.6)
+@export var emblem_color := Color(0.96, 0.80, 0.45, 0.13)
+@export var emblem_x := 0.66
+@export var emblem_radius := 0.36
+@export var emblem_spin := 0.08
 @export var mote_count := 36
 @export var mote_speed := 14.0
 @export var hover_scale := 1.04

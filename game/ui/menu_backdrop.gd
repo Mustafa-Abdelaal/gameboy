@@ -8,7 +8,7 @@ var _motes: Array[Dictionary] = []
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var style := UiStyle.get_style()
 	for i in style.mote_count:
 		_motes.append({"p": Vector2(randf(), randf()), "r": randf_range(1.5, 4.0), "s": randf_range(0.4, 1.0), "ph": randf() * TAU})  # tune-ok: look only

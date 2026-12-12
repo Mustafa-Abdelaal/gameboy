@@ -34,6 +34,9 @@ func _apply_saved_settings() -> void:
 func _ready() -> void:
 	UiTheme.apply(self)
 	UiTheme.swap_background(self)
+	var emblem := MenuEmblem.new()
+	add_child(emblem)
+	move_child(emblem, 1)  # just above the backdrop, below the menu
 	_apply_saved_settings()
 	AudioHub.get_hub(get_tree())
 	RunSession.clear()  # no node-map run goes on once you are in the menu
