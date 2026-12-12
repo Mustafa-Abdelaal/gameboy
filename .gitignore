@@ -33,44 +33,14 @@ desktop.ini
 
 # Note: *.import and *.uid files ARE committed (Godot needs them for import settings and stable IDs).
 
-# Test model the owner imported to learn model import (taken from another game, never commit it)
-assets/characters/kiana_honkai_impact*
-model_test.tscn
-
-# Kiana: the owner's private model from another game, LOCAL ONLY, never commit (she, her content and her model scene)
-assets/characters/kiana_rigged*
-assets/characters/kiana_model.tscn
-content/characters/kiana.tres
-content/skins/kiana_default.tres
-content/moves/kiana_*.tres
-
-# Owner's Mixamo prep files for the private Kiana model (never commit)
-assets/_extras/kiana_*
-
 # Character pipeline (tools/pipeline/pipeline.py): heavy intermediates, and Python caches
 /pipeline/*/work/
 __pycache__/
 *.pyc
 
-# Gintoki: private local test model from another game, never commit
-/assets/characters/PlayStation 4 - J-Stars*/
-/assets/characters/gintoki/
-/content/skins/gintoki_default.tres
-/content/characters/gintoki.tres
-/pipeline/gintoki/
-
 # Originals we keep (inbox/) and junk we can delete (trash/): see tools/cleanup.sh
 /inbox/
 /trash/
 
-# Raiden Mei: private local test model from another game, never commit
-/assets/characters/raiden_mei/
-/assets/characters/raiden_mei_honkai_impact*
-/content/skins/raiden_mei_default.tres
-/content/characters/raiden_mei.tres
-/pipeline/raiden_mei/
-
-# Icons rendered from the private models above (tools/make_icons.sh): local only
-/assets/icons/kiana.png*
-/assets/icons/gintoki.png*
-/assets/icons/raiden_mei.png*
+# Rule: nothing that belongs to the game is git-ignored (characters, moves, skins, models, icons,
+# animations). Only caches, junk and scratch folders are listed here.

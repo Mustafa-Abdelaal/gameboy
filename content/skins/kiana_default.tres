@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/kiana_model.tscn" id="2_model"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/props/placeholder_sword.tscn" id="w_sword"]
+[ext_resource type="PackedScene" path="res://assets/props/placeholder_pistol.tscn" id="w_pistol"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slash_steel.tres" id="st_melee"]
+[ext_resource type="Resource" path="res://content/presentation/styles/gun_magenta.tres" id="st_gun"]
+
+[resource]
+script = ExtResource("1")
+id = &"kiana_default"
+display_name = "Kiana (Default)"
+placeholder_color = Color(1, 0.75, 0.85, 1)
+model_scene = ExtResource("2_model")
+tint_model = false
+hand_bone = &"mixamorig_RightHand"
+weapon_scene = ExtResource("w_sword")
+weapon_rotation_degrees = Vector3(90, 0, 0)
+offhand_weapon_scene = ExtResource("w_pistol")
+offhand_weapon_rotation_degrees = Vector3(120, 0, 0)
+effect_style = ExtResource("st_melee")
+move_effect_styles = {
+&"kiana_light": ExtResource("st_gun"),
+&"kiana_heavy": ExtResource("st_gun")
+}
+anim_idle = &"custom/Kiana_Idle"
+anim_attack = &"custom/Kiana_Slash"
+anim_hit = &"custom/Kiana_Hit"
+anim_defeat = &"custom/Kiana_Defeat"
+move_anims = {
+&"kiana_basic": [&"custom/Kiana_Slash"],
+&"kiana_light": [&"custom/Kiana_Shoot"],
+&"kiana_heavy": [&"custom/Kiana_Heavy_Slash", &"custom/Kiana_Heavy_Headshot"]
+}
