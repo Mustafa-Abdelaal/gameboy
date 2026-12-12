@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MotionSmoothing" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/motion_smoothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"motion_smoothing"
+blend_default = 0.12
+blend_to_attack = 0.1
+blend_to_hit = 0.06
+blend_to_idle = 0.25
+blend_to_defeat = 0.12
+track_interpolation = 2
+fix_stepped_tracks = true
+anticipation_distance = 0.12
+anticipation_time = 0.08
+arrive_overshoot = true
+return_ease_in_out = true
+hit_stop_min_tier = 3
+hit_stop_time = 0.06

@@ -1,7 +1,26 @@
 [gd_resource type="Resource" script_class="AnimationInteractions" format=3]
 
 [ext_resource type="Script" path="res://game/content_types/animation_interactions.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/pair_idle.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/kill_callback.gd" id="3"]
+
+[sub_resource type="Resource" id="pair_kiana_liora"]
+script = ExtResource("2")
+character_a = &"kiana"
+character_b = &"liora"
+clip_a = &"imported/Dance_SenteMais_1"
+clip_b = &"imported/Dance_SenteMais_1"
+note = "Kiana dances while Liora is on the field. Liora's model has no library clips yet, so she keeps her normal idle until it gets one."
+
+[sub_resource type="Resource" id="cb_kiana_taunt"]
+script = ExtResource("3")
+killer = &"kiana"
+move_id = &"kiana_heavy"
+clip = &"stock/Stock_Taunt"
+note = "Kiana taunts after a kill with her heavy attack."
 
 [resource]
 script = ExtResource("1")
 id = &"interactions"
+pair_idles = Array[ExtResource("2")]([SubResource("pair_kiana_liora")])
+kill_callbacks = Array[ExtResource("3")]([SubResource("cb_kiana_taunt")])

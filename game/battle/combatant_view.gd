@@ -34,10 +34,12 @@ var _anchor_mult := 1.0  # the skin's body_scale: moves every height with the bi
 var _overlay_base := Color(1, 1, 1, 0)  # the phase tint the hit flash fades back to
 var _glow_light: OmniLight3D
 var _wobble: Tween
+var _smooth: MotionSmoothing  # blend times, interpolation, easing, hit-stop (content/animation_map/motion_smoothing.tres)
 ## Set by the battle before setup(), for dust and similar bursts.
 var fx: EffectsPlayer
 
 ## Clip names tried after the skin's own and the config's, per kind.
+const SMOOTHING_PATH := "res://content/animation_map/motion_smoothing.tres"
 const CLIP_ALIASES := {
 	&"idle": [&"Idle", &"Idle_Loop", &"Pistol_Idle"],
 	&"attack": [&"Sword_Attack", &"Attack", &"Pistol_Shoot"],
@@ -115,7 +117,11 @@ func _setup_model(model: Node3D) -> void:
 	for mesh in model.find_children("*", "MeshInstance3D", true, false):
 		(mesh as MeshInstance3D).material_overlay = _overlay
 	if _anim != null:
-		_anim.playback_default_blend_time = _config.anim_blend
+		_smooth = load(SMOOTHING_PATH) as MotionSmoothing
+		_anim.playback_default_blend_time = _smooth.blend_default if _smooth != null else _config.anim_blend
+		if _smooth != null:
+			for clip_name in _anim.get_animation_list():
+				_smooth.smooth_animation(_anim.get_animation(clip_name))
 		for kind in [&"idle", &"attack", &"hit", &"defeat", &"ultimate"]:
 			_clips[kind] = _resolve_clip(kind)
 		_loop_idle()
@@ -293,14 +299,22 @@ func _play_idle() -> void:
 func _play_once(kind: StringName) -> void:
 	if not _has_clip(kind):
 		return
-	_play_clip(_clips[kind])
+	_play_clip(_clips[kind], kind)
 
 
-func _play_clip(clip: StringName) -> void:
+func _play_clip(clip: StringName, kind: StringName = &"attack") -> void:
 	_anim.stop()  # so a repeated shot starts the clip again
+	_set_blend(kind)
 	_anim.play(clip)
 	if _has_clip(&"idle"):
+		_set_blend(&"idle")  # the settle back to idle
 		_anim.queue(_clips[&"idle"])
+
+
+## Sets the blend time the next clip change uses, from the transition kind (data, not code).
+func _set_blend(kind: StringName) -> void:
+	if _anim != null and _smooth != null:
+		_anim.playback_default_blend_time = _smooth.blend_for(kind)
 
 
 ## Kill callback: plays `clip` (`library/clip`) once, then back to idle. Returns a Tween that
@@ -366,10 +380,23 @@ func play_hit(hit_info: Dictionary = {}) -> void:
 	ctx[&"holder_id"] = _holder_id
 	_with_weapon(ctx)
 	var mapped := _existing_clip(AnimationResolver.resolve(_map, &"hit", ctx))
+	_hit_stop(ctx)
 	if mapped != &"":
-		_play_clip(mapped)
+		_play_clip(mapped, &"hit")
 		return
 	_play_once(&"hit")
+
+
+## Freezes the clips for a moment on a heavy hit (hit-stop). Look only.
+func _hit_stop(ctx: Dictionary) -> void:
+	if _anim == null or _smooth == null or _smooth.hit_stop_min_tier < 0 or _smooth.hit_stop_time <= 0.0:
+		return
+	if int(ctx.get(&"hit_tier", 0)) < _smooth.hit_stop_min_tier:
+		return
+	_anim.speed_scale = 0.0
+	await get_tree().create_timer(_smooth.hit_stop_time, true, false, true).timeout
+	if is_instance_valid(_anim):
+		_anim.speed_scale = 1.0
 
 
 ## Where shots leave from: the weapon's Muzzle, else a spot in front of the chest.
@@ -448,8 +475,21 @@ func number_anchor() -> Vector3:
 	return global_position + Vector3.UP * _config.number_height * scale.y * _anchor_mult
 
 
+## Slides to `target`. Going out from home it first pulls back a little (anticipation) and
+## arrives with a slight overshoot; going home it eases in and out. Numbers: MotionSmoothing.
 func move_to(target: Vector3, duration: float) -> Tween:
 	var tween := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var going_home := target.is_equal_approx(home_position)
+	if _smooth != null:
+		if going_home:
+			if _smooth.return_ease_in_out:
+				tween.set_ease(Tween.EASE_IN_OUT)
+		else:
+			var out := target - position
+			if _smooth.anticipation_distance > 0.0 and _smooth.anticipation_time > 0.0 and out.length() > 0.0:
+				tween.tween_property(self, "position", position - out * _smooth.anticipation_distance, _smooth.anticipation_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			if _smooth.arrive_overshoot:
+				tween.set_trans(Tween.TRANS_BACK)
 	tween.tween_property(self, "position", target, duration)
 	return tween
 
@@ -525,6 +565,7 @@ func play_defeat(hit_info: Dictionary = {}) -> Tween:
 	var mapped_death := _existing_clip(AnimationResolver.resolve(_map, &"death", death_ctx))
 	if mapped_death != &"" or _has_clip(&"defeat"):
 		var clip: StringName = mapped_death if mapped_death != &"" else _clips[&"defeat"]
+		_set_blend(&"defeat")
 		_anim.play(clip)
 		_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
 		# Models play the clip instead of sinking; wait for it, then hide.
