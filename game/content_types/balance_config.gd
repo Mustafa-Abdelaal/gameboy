@@ -46,3 +46,9 @@ extends Resource
 @export var enemy_field_size: int = 0
 ## Most actions waiting in the action queue; a guard against endless loops.
 @export var action_queue_max: int = 0
+
+@export_group("Follow-up turn")
+## Extra turns a hero gets when its own hit breaks a boss charge (docs/adr/0006). 0 = off.
+@export var follow_up_turns_per_break: int = 0
+## Most follow-up turns in a row (a follow-up that breaks again only chains while below this).
+@export var follow_up_chain_limit: int = 0

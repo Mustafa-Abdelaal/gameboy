@@ -16,6 +16,13 @@ extends Resource
 @export_group("Look overrides (presentation)")
 ## Own scale for the model (0 = the config's model_scale). Handy for enemy placeholder models.
 @export var model_scale: float = 0.0
+## Size of the whole unit on the battlefield (model, pick area, name tag, number and effect heights). 1 = normal.
+@export var body_scale: float = 1.0
+## Boss look per phase: index 0 is the opening, 1 the first BossPhase, and so on (the last repeats).
+## The color's alpha is how strongly it tints the model. Empty = no tint.
+@export var phase_tints: Array[Color] = []
+## Strength of a colored light on the unit per phase, same indexing as phase_tints.
+@export var phase_glow: Array[float] = []
 ## Optional weapon held in the right hand (a scene with a Marker3D named Muzzle).
 @export var weapon_scene: PackedScene
 ## Fine tuning of how the weapon sits in the hand bone.

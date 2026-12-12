@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MoveTemplate" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/move_template.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/effect_template.gd" id="2"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("2")
+value_min = 2.8
+value_max = 3.6
+hits = 3
+hit_weights = Array[float]([1.0, 1.0, 3.0])
+
+[resource]
+script = ExtResource("1")
+id = &"ult_nuke"
+display_name = "Executioner"
+slot = 3
+summary = "3 hits on one enemy, the last the heaviest"
+tags = PackedStringArray("ultimate", "single")
+energy_gain_min = 5
+energy_gain_max = 5
+energy_cost_min = 110
+energy_cost_max = 130
+pick = 1
+effects = Array[ExtResource("2")]([SubResource("e0")])

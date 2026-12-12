@@ -3,13 +3,14 @@
 [ext_resource type="Script" path="res://game/content_types/battle_presentation_config.gd" id="1_bpres"]
 [ext_resource type="Resource" path="res://content/presentation/styles/gun_amber.tres" id="sty_h"]
 [ext_resource type="Resource" path="res://content/presentation/styles/slam_stone.tres" id="sty_e"]
+[ext_resource type="Resource" path="res://content/presentation/vfx.tres" id="vfx_1"]
 
 [resource]
 script = ExtResource("1_bpres")
 id = &"battle"
-party_center = Vector3(-2.8, 0, -0.3)
+party_center = Vector3(-2.0, 0, -0.3)
 enemy_center = Vector3(3.4, 0, -0.3)
-party_slot_spacing = Vector3(-0.7, 0, 2.0)
+party_slot_spacing = Vector3(-0.9, 0, 2.0)
 enemy_slot_spacing = Vector3(1.0, 0, 2.6)
 camera_position = Vector3(0, 4.6, 11.5)
 camera_look_at = Vector3(0, 0.9, 0.2)
@@ -17,7 +18,7 @@ camera_fov = 45.0
 capsule_height = 1.8
 capsule_radius = 0.4
 status_height = 2.3
-party_tag_stagger = 28.0
+party_tag_stagger = 52.0
 number_height = 1.6
 visor_height_share = 0.78
 visor_size_shares = Vector3(1.2, 0.6, 0.6)
@@ -66,7 +67,7 @@ anim_hit = &"Hit_Chest"
 anim_defeat = &"Death01"
 anim_blend = 0.1
 model_tint_strength = 0.6
-back_row_offset = Vector3(-3.0, 0, -1.0)
+back_row_offset = Vector3(0.4, 0, -1.8)
 back_row_scale = 0.85
 swap_duration = 0.4
 back_card_size = Vector2(170, 64)
@@ -92,6 +93,7 @@ status_good_pop_color = Color(0.55, 1, 0.6, 1)
 status_bad_pop_color = Color(1, 0.5, 0.5, 1)
 default_hero_style = ExtResource("sty_h")
 default_enemy_style = ExtResource("sty_e")
+vfx = ExtResource("vfx_1")
 fallback_muzzle = Vector3(0.25, 1.25, -0.5)
 chest_height = 1.1
 hitstop_time_scale = 0.02

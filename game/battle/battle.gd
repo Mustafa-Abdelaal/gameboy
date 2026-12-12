@@ -20,6 +20,7 @@ const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
 const STATUS_SCENE := preload("res://game/battle/unit_status.tscn")
 const TURN_ENTRY_SCENE := preload("res://game/battle/turn_entry.tscn")
 const AUTOPLAY_ARG := "--autoplay="
+const STAGE_ARG := "--stage="
 
 ## Actions to play by themselves at the start (hero and enemy turns both
 ## count). Negative: read `--autoplay=<n>` from the command line.
@@ -28,8 +29,14 @@ var autoplay_actions := -1
 var autoplay_time_scale := 0.0
 
 var sim: BattleSim
+var _stage_root: Node3D
+var _default_env: Environment
+var _default_sun_transform: Transform3D
 ## The endless run the battles belong to.
 var run: EndlessRun
+## Set when this battle is a fight of a node-map run (RunSession.state); then `run` is unused.
+var run_state: RunState
+var _run_gold := 0
 var _run_seed := -1
 var config: BattlePresentationConfig
 ## Combatant.key -> CombatantView
@@ -60,6 +67,12 @@ var _swap_mode := false  # the player pressed Swap and is picking a back-row her
 var _swap_target: Combatant
 var _replace_prompt: Control
 var _support_cards: Dictionary = {}  # supporter key -> SupportCard
+## The boss of this fight (null when none), its wide HP bar and the charge it is telegraphing.
+var _boss: Combatant
+var _boss_hud: BossHud
+var _tele_active := false
+var _tele_dealt := 0
+var _boss_stunned := false
 
 @onready var _camera: Camera3D = %Camera
 @onready var _units_root: Node3D = %Units
@@ -111,6 +124,139 @@ func _ready() -> void:
 	if autoplay_actions < 0:
 		autoplay_actions = _autoplay_from_args()
 	restart()
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--vfx="):
+			_debug_vfx(arg.trim_prefix("--vfx="))
+		elif arg.begins_with("--bossfx="):
+			_debug_boss_fx(arg.trim_prefix("--bossfx="))
+
+
+## Debug for screenshots: `--vfx=<name>@<seconds>` plays one effect (hit, heavy, crit, ult, heal, shield,
+## shieldhit, bleed, bleedtick, atkup, defdown, taunt), then freezes the game that many seconds later.
+func _debug_vfx(spec: String) -> void:
+	var parts := spec.split("@")
+	var wait := float(parts[1]) if parts.size() > 1 else 0.3  # tune-ok
+	await get_tree().create_timer(0.3).timeout  # tune-ok
+	var hero: CombatantView = views[sim.party[0].key]
+	var foe: CombatantView = views[sim.enemies[0].key]
+	var key: String = sim.party[0].key
+	var style := _style_for(sim.party[0], null)
+	match parts[0]:
+		"hit", "heavy", "crit":
+			var weight := EffectsPlayer.Weight.HEAVY if parts[0] == "heavy" else EffectsPlayer.Weight.NORMAL
+			fx.hit(style, hero.muzzle_position(), foe.chest_position(), foe.global_position, weight, parts[0] == "crit", 0.3)  # tune-ok
+		"ult":
+			fx.ultimate_cinematic(style, sim.party[0].display_name, hero.global_position, hero.chest_position())
+		"heal":
+			fx.heal(hero.global_position, hero.chest_position())
+		"shield", "shieldhit":
+			fx.status_applied(hero, key, load("res://content/statuses/placeholder_shield.tres"))
+			if parts[0] == "shieldhit":
+				await get_tree().create_timer(0.5).timeout  # tune-ok
+				fx.shield_hit(key)
+		"bleed":
+			fx.status_applied(foe, sim.enemies[0].key, load("res://content/statuses/placeholder_bleed.tres"))
+		"bleedtick":
+			fx.bleed_tick(foe.chest_position())
+		"atkup":
+			fx.status_applied(hero, key, load("res://content/statuses/placeholder_attack_up.tres"))
+		"defdown":
+			fx.status_applied(foe, sim.enemies[0].key, load("res://content/statuses/placeholder_defense_down.tres"))
+		"taunt":
+			fx.status_applied(hero, key, load("res://content/statuses/placeholder_taunt.tres"))
+	if wait < 0.0:
+		return  # no freeze: the screenshot's frame count picks the moment
+	await get_tree().create_timer(wait).timeout
+	get_tree().paused = true
+
+
+## Debug for screenshots: `--boss` starts a node-map run (normal) already standing on its boss node.
+func _debug_jump_to_boss() -> void:
+	RunSession.start(&"normal")
+	var state := RunSession.state
+	state.current_node = state.map.boss_node().id
+	state._node_open = true
+
+
+## Debug: `--bossphase=<n>` puts the boss's HP one point above the threshold of its n-th phase (1 = the
+## first phase after the opening), so the next hit starts that phase.
+func _debug_boss_phase() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if not arg.begins_with("--bossphase="):
+			continue
+		var n := arg.trim_prefix("--bossphase=").to_int()
+		for unit in sim.enemies:
+			var enemy := unit.data as EnemyData
+			if enemy != null and n >= 1 and n <= enemy.phases.size():
+				unit.hp = int(unit.max_hp * enemy.phases[n - 1].hp_threshold / 100.0) + 1  # tune-ok
+				unit.phases_started = n - 1
+
+
+## Debug: `--bossfx=<telegraph|retarget|meter|break|miss|phase1|phase2>@<seconds>` plays the boss
+## events by hand through the normal presentation, then freezes the game that many seconds after the last one starts.
+func _debug_boss_fx(spec: String) -> void:
+	var parts := spec.split("@")
+	var wait := float(parts[1]) if parts.size() > 1 else 0.6  # tune-ok
+	await get_tree().create_timer(0.3).timeout  # tune-ok
+	if _boss == null:
+		return
+	var enemy := _boss.data as EnemyData
+	var drown: MoveData
+	for phase in enemy.phases:
+		for entry in phase.moves:
+			if entry.telegraphed:
+				drown = entry.move
+	var threshold := int(_boss.max_hp * 0.12)  # tune-ok
+	var events: Array[BattleEvent] = []
+	var tele := BattleEvent.new(BattleEvent.Type.BOSS_TELEGRAPH)
+	tele.source = _boss
+	tele.target = sim.party[0]
+	tele.move = drown
+	tele.amount = threshold
+	tele.value = 1
+	match parts[0]:
+		"telegraph":
+			events = [tele]
+		"retarget":
+			var again := BattleEvent.new(BattleEvent.Type.BOSS_TELEGRAPH)
+			again.source = _boss
+			again.target = sim.party[mini(1, sim.party.size() - 1)]
+			again.move = drown
+			again.amount = threshold
+			events = [tele, again]
+		"meter":
+			var hit := BattleEvent.new(BattleEvent.Type.DAMAGE_DEALT)
+			hit.source = sim.party[0]
+			hit.target = _boss
+			hit.amount = int(threshold * 0.6)  # tune-ok
+			hit.value = _boss.hp - hit.amount
+			events = [tele, hit]
+		"break":
+			var broke := BattleEvent.new(BattleEvent.Type.BOSS_BREAK)
+			broke.source = _boss
+			broke.move = drown
+			broke.amount = threshold
+			broke.value = threshold
+			events = [tele, broke]
+		"miss":
+			var skipped := BattleEvent.new(BattleEvent.Type.TURN_SKIPPED)
+			skipped.source = _boss
+			events = [tele, skipped]
+		"phase1", "phase2":
+			var started := BattleEvent.new(BattleEvent.Type.BOSS_PHASE_STARTED)
+			started.source = _boss
+			started.amount = 0 if parts[0] == "phase1" else 1
+			started.phase = enemy.phases[started.amount]
+			events = [started]
+	for i in events.size():
+		if i == events.size() - 1:
+			_present(events[i])
+		else:
+			await _present(events[i])
+	if wait < 0.0:
+		return
+	await get_tree().create_timer(wait).timeout
+	get_tree().paused = true
 
 
 ## A sound effect through the shared AudioHub (sound keys live in content/audio/audio.tres).
@@ -151,6 +297,9 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Starts a new run from the current content (same seed unless play_again()).
 func restart() -> void:
 	var content := Content.registry
+	if RunSession.state == null and "--boss" in OS.get_cmdline_user_args():
+		_debug_jump_to_boss()
+	run_state = RunSession.state
 	if _run_seed < 0:
 		_run_seed = RunSetup.rng_seed if RunSetup.rng_seed >= 0 else content.endless().rng_seed
 	run = EndlessRun.new(content.endless(), content.balance(), content.upgrades(), _run_seed)
@@ -159,6 +308,9 @@ func restart() -> void:
 
 ## The Play again button: a new run with a new seed.
 func play_again() -> void:
+	if run_state != null:
+		_continue_run()
+		return
 	_run_seed = randi()
 	restart()
 
@@ -191,12 +343,21 @@ func _start_wave() -> void:
 	_end_screen.visible = false
 	_reward_screen.visible = false
 	_banner.visible = false
+	if _boss_hud != null:
+		_boss_hud.queue_free()
+	_boss_hud = null
+	_boss = null
+	_tele_active = false
+	_tele_dealt = 0
+	_boss_stunned = false
 
 	config = Content.registry.presentation()
 	_camera.fov = config.camera_fov
 	fx.setup(_camera, config)
 	_camera.look_at_from_position(config.camera_position, config.camera_look_at, Vector3.UP)
-	sim = run.start_wave()
+	sim = run_state.start_battle() if run_state != null else run.start_wave()
+	_debug_boss_phase()
+	_apply_stage()
 	_update_wave_label()
 	for unit in sim.party + sim.back_row:
 		_add_view(unit, _home_for(unit), _look_for(unit))
@@ -204,6 +365,7 @@ func _start_wave() -> void:
 			views[unit.key].play_defeat()
 			statuses[unit.key].play_defeat()
 	_spawn_side(sim.enemies, config.enemy_center, config.enemy_slot_spacing, config.party_center)
+	_setup_boss()
 	_skill_points_label.text = "%d/%d" % [sim.skill_points, sim.balance.skill_point_max]
 	for unit in sim.party + sim.back_row:
 		var card := HeroCard.new()
@@ -244,6 +406,52 @@ func is_end_screen_visible() -> bool:
 
 
 # --- Building the stage ------------------------------------------------------
+
+## Builds the environment for this fight (sky, floor, props, particles) from a StageData,
+## or brings back the plain scene look when no stage applies.
+func _apply_stage() -> void:
+	var world_env: WorldEnvironment = $WorldEnvironment
+	var sun: DirectionalLight3D = $Sun
+	var floor_node: MeshInstance3D = $Floor
+	if _stage_root == null:
+		_stage_root = Node3D.new()
+		_stage_root.name = "Stage"
+		add_child(_stage_root)
+		_default_env = world_env.environment
+		_default_sun_transform = sun.transform
+	var data := _pick_stage()
+	floor_node.visible = data == null
+	if data == null:
+		StageBuilder.clear(_stage_root)
+		world_env.environment = _default_env
+		sun.transform = _default_sun_transform
+		sun.light_color = Color.WHITE  # tune-ok
+		sun.light_energy = 1.0
+		return
+	StageBuilder.build(data, _stage_root, world_env, sun)
+
+
+## The stage of this fight: the `--stage=<id>` argument, else the run's or endless list. Null = plain look.
+func _pick_stage() -> StageData:
+	var content := Content.registry
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with(STAGE_ARG):
+			var forced := content.stage(StringName(arg.trim_prefix(STAGE_ARG)))
+			if forced != null:
+				return forced
+	if run_state != null:
+		var node := run_state.current()
+		if node.kind == RunNode.Kind.BOSS and run_state.config.boss_stage != null:
+			return run_state.config.boss_stage
+		return _stage_from(run_state.config.stages, node.id)
+	return _stage_from(content.endless().stages, run.wave - 1)
+
+
+static func _stage_from(list: Array[StageData], index: int) -> StageData:
+	if list.is_empty():
+		return null
+	return list[posmod(index, list.size())]
+
 
 ## Where a hero stands: front row on the party line, back row offset behind it.
 func _home_for(unit: Combatant) -> Vector3:
@@ -292,6 +500,45 @@ func _support_pop(unit: Combatant, text: String) -> void:
 	tween.tween_property(label, "position:y", start.y - config.number_rise, config.number_float_time)
 	tween.tween_property(label, "modulate:a", 0.0, config.number_float_time).set_ease(Tween.EASE_IN)
 	tween.chain().tween_callback(label.queue_free)
+
+
+## Boss fights: the wide bar replaces the boss's small HP bar, and the boss gets its opening look.
+func _setup_boss() -> void:
+	for unit in sim.enemies:
+		var enemy := unit.data as EnemyData
+		if enemy == null or enemy.phases.is_empty() or not views.has(unit.key):
+			continue
+		_boss = unit
+		_boss_hud = BossHud.new()
+		$HUD/Root.add_child(_boss_hud)
+		_boss_hud.setup(unit, config)
+		statuses[unit.key].set_boss_mode()
+		views[unit.key].set_phase_look(unit.phases_started)
+		return
+
+
+func _is_boss(unit: Combatant) -> bool:
+	return unit != null and unit == _boss
+
+
+## The boss's charge is over (fired, broken or skipped): aura, marker, banner and meter go.
+func _clear_telegraph() -> void:
+	if _boss == null:
+		return
+	fx.telegraph_clear(_boss.key)
+	_boss_hud.hide_telegraph()
+	_tele_active = false
+	_tele_dealt = 0
+
+
+## Damage that reached the boss while it charges moves the break meter.
+func _boss_hit(ev: BattleEvent, add_to_meter := true) -> void:
+	if not _is_boss(ev.target):
+		return
+	_boss_hud.set_hp(ev.value, ev.target.max_hp)
+	if add_to_meter and _tele_active:
+		_tele_dealt += ev.amount
+		_boss_hud.set_meter(_tele_dealt)
 
 
 func _layout_cards() -> void:
@@ -368,7 +615,7 @@ func _play(events: Array[BattleEvent]) -> void:
 		else:
 			_show_replacement_prompt()
 		return
-	if _autoplaying and (_autoplay_left <= 0 or run.is_over()):
+	if _autoplaying and (_autoplay_left <= 0 or (run_state == null and run.is_over())):
 		_autoplaying = false
 		_set_fast(false)
 		autoplay_finished.emit()
@@ -438,6 +685,8 @@ func _present(ev: BattleEvent) -> void:
 				return
 			_move_total = 0
 			_move_total_label.visible = false
+			if _is_boss(ev.source) and _tele_active:
+				_clear_telegraph()  # the charged attack fires
 			_banner.text = "%s: %s" % [ev.source.display_name, ev.move.display_name]
 			_banner.visible = true
 			_cur_move = ev.move
@@ -449,13 +698,25 @@ func _present(ev: BattleEvent) -> void:
 				views[ev.source.key].play_attack(is_ult, ev.move.id if ev.move != null else &"", 0)
 				if is_ult:
 					var uv: CombatantView = views[ev.source.key]
-					fx.ultimate(_style_for(ev.source, ev.move), uv.global_position, uv.chest_position())
+					if ev.source.is_party():
+						await fx.ultimate_cinematic(_style_for(ev.source, ev.move), ev.source.display_name, uv.global_position, uv.chest_position())
+						if gen != _generation:
+							return
+					else:
+						fx.ultimate(_style_for(ev.source, ev.move), uv.global_position, uv.chest_position())
 			if _style_for(ev.source, ev.move).kind == EffectStyle.Kind.SLASH:
 				_sfx(&"swing")
 			await _lunge(ev)
 		BattleEvent.Type.TURN_SKIPPED:
 			await _return_lunger()
 			if gen != _generation:
+				return
+			if _is_boss(ev.source) and (_tele_active or _boss_stunned):
+				var text := config.vfx.miss_text if _tele_active else config.vfx.stun_text
+				_clear_telegraph()
+				_boss_stunned = false
+				_boss_hud.notice(text, config.vfx.notice_time)
+				await _wait(config.vfx.notice_time)
 				return
 			_banner.text = ("%s: no target" if ev.source.in_back_row else "%s: no usable action, turn skipped") % ev.source.display_name
 			_banner.visible = true
@@ -466,9 +727,10 @@ func _present(ev: BattleEvent) -> void:
 		BattleEvent.Type.DAMAGE_DEALT:
 			var font_size := config.crit_font_size if ev.is_crit else config.number_font_size
 			var text := ("%d!" if ev.is_crit else "%d") % ev.amount
-			_spawn_number(ev.target, text, config.crit_color if ev.is_crit else config.damage_color, font_size)
+			_spawn_number(ev.target, text, config.crit_color if ev.is_crit else config.damage_color, font_size, config.vfx.crit_number_pop if ev.is_crit else config.vfx.number_pop)
 			statuses[ev.target.key].set_hp(ev.value, ev.target.max_hp)
 			_card_hp(ev.target, ev.value)
+			_boss_hit(ev)
 			_add_move_total(ev.amount)
 			await _hit_effects(ev)
 			if gen != _generation:
@@ -476,28 +738,39 @@ func _present(ev: BattleEvent) -> void:
 			await views[ev.target.key].flash().finished
 		BattleEvent.Type.HEALED:
 			_sfx(&"heal")
+			if views.has(ev.target.key):
+				fx.heal(views[ev.target.key].global_position, views[ev.target.key].chest_position())
 			_spawn_number(ev.target, "+%d" % ev.amount, config.heal_color, config.number_font_size)
 			statuses[ev.target.key].set_hp(ev.value, ev.target.max_hp)
 			_card_hp(ev.target, ev.value)
+			_boss_hit(ev, false)
 			await _wait(config.hit_flash_duration)
 		BattleEvent.Type.STATUS_APPLIED:
 			_status_chips(ev)
 			var effect := ev.status.effect
+			if views.has(ev.target.key):
+				fx.status_applied(views[ev.target.key], ev.target.key, effect)
 			_sfx(&"status_apply")
 			_sfx(&"buff_up" if effect.good else &"debuff_down")
 			_spawn_number(ev.target, effect.pop_label(), config.status_good_pop_color if effect.good else config.status_bad_pop_color, config.status_pop_font_size)
 			await _wait(config.hit_flash_duration)
 		BattleEvent.Type.STATUS_EXPIRED, BattleEvent.Type.STATUS_TICKED:
 			_status_chips(ev)
+			if ev.type == BattleEvent.Type.STATUS_EXPIRED and ev.status != null:
+				fx.status_removed(ev.target.key, ev.status.effect)
 		BattleEvent.Type.SHIELD_ABSORBED:
 			_status_chips(ev)
 			_sfx(&"hit_shield")
+			fx.shield_hit(ev.target.key)
 			_spawn_number(ev.target, "Shield -%d" % ev.amount, config.shield_number_color, config.dot_font_size)
 		BattleEvent.Type.DOT_TICK:
 			_sfx(&"bleed_tick")
+			if views.has(ev.target.key):
+				fx.bleed_tick(views[ev.target.key].chest_position())
 			_spawn_number(ev.target, "%d" % ev.amount, config.dot_color, config.dot_font_size)
 			statuses[ev.target.key].set_hp(ev.value, ev.target.max_hp)
 			_card_hp(ev.target, ev.value)
+			_boss_hit(ev)
 			await views[ev.target.key].flash().finished
 		BattleEvent.Type.HIT_RETARGETED:
 			pass  # the next damage number simply appears on the new target
@@ -505,8 +778,32 @@ func _present(ev: BattleEvent) -> void:
 			_sfx(&"enemy_growl")
 			_spawn_unit(ev.target, _enemy_middle, config.enemy_center, config.enemy_slot_spacing, config.party_center)
 			_update_wave_label()
+			_pop_in(ev.target)
+		BattleEvent.Type.BOSS_PHASE_STARTED:
+			await _present_phase(ev)
+			if gen != _generation:
+				return
+		BattleEvent.Type.BOSS_TELEGRAPH:
+			await _present_telegraph(ev)
+			if gen != _generation:
+				return
+		BattleEvent.Type.FOLLOW_UP_TURN:
+			if _boss_hud != null:
+				var v := config.vfx
+				_boss_hud.notice(v.follow_up_text, v.follow_up_time, v.follow_up_font_size, v.follow_up_color)
+				await _wait(v.follow_up_time)
+				if gen != _generation:
+					return
+		BattleEvent.Type.BOSS_BREAK:
+			await _present_break(ev)
+			if gen != _generation:
+				return
 		BattleEvent.Type.UNIT_DEFEATED:
 			_sfx(&"hero_defeat" if ev.target.is_party() else &"enemy_defeat")
+			fx.clear_auras(ev.target.key)
+			if _is_boss(ev.target):
+				_clear_telegraph()
+				_boss_hud.set_hp(0, ev.target.max_hp)
 			statuses[ev.target.key].chips.clear_all()
 			if _hero_cards.has(ev.target.key):
 				_hero_cards[ev.target.key].chips.clear_all()
@@ -559,6 +856,79 @@ func _present(ev: BattleEvent) -> void:
 			_show_end(ev.outcome)
 
 
+## A unit that steps onto the field mid-fight (a wave, a boss summon) pops in with a puff of dust.
+func _pop_in(unit: Combatant) -> void:
+	if not views.has(unit.key):
+		return
+	var view: CombatantView = views[unit.key]
+	view.scale = Vector3.ONE * 0.05  # tune-ok
+	view.create_tween().tween_property(view, "scale", Vector3.ONE, config.swap_duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var tag: UnitStatus = statuses[unit.key]
+	tag.modulate.a = 0.0
+	tag.create_tween().tween_property(tag, "modulate:a", 1.0, config.swap_duration)
+	fx.dust(view.home_position, _style_for(unit, null).color, 14)  # tune-ok
+
+
+## Phase cinematic: the ultimate's style (dim, burst, camera push, banner) with the phase name,
+## then the boss takes on the new phase's look. Its summon, heal and shield events follow as usual.
+func _present_phase(ev: BattleEvent) -> void:
+	var gen := _generation
+	await _return_lunger()
+	if gen != _generation or not views.has(ev.source.key):
+		return
+	var view: CombatantView = views[ev.source.key]
+	var look := ev.amount + 1
+	var tint := config.vfx.phase_color
+	var skin := ev.source.skin
+	if skin != null and not skin.phase_tints.is_empty():
+		var t := skin.phase_tints[mini(look, skin.phase_tints.size() - 1)]
+		if t.a > 0.0:
+			tint = Color(t, 1.0)
+	_sfx(&"ultimate_blast")
+	view.play_attack(true)
+	fx.shake(config.vfx.phase_shake, config.vfx.phase_shake_time)
+	await fx.ultimate_cinematic(_style_for(ev.source, null), ev.phase.display_name if ev.phase != null else "", view.global_position, view.chest_position(), tint)
+	if gen != _generation:
+		return
+	view.set_phase_look(look)
+
+
+## The boss spends its turn marking a hero: red aura on the boss, ring under the hero, banner and break meter.
+func _present_telegraph(ev: BattleEvent) -> void:
+	var gen := _generation
+	await _return_lunger()
+	if gen != _generation or _boss_hud == null or not views.has(ev.source.key):
+		return
+	var again := _tele_active  # a repeat means the marked hero fell: the marker moves, the meter stays
+	_tele_active = true
+	if not again:
+		_tele_dealt = 0
+		_sfx(&"enemy_growl")
+	var hero_view: CombatantView = views.get(ev.target.key) if ev.target != null else null
+	fx.telegraph_start(views[ev.source.key], ev.source.key, hero_view)
+	_boss_hud.show_telegraph(ev.move.display_name if ev.move != null else "", ev.amount, _tele_dealt)
+	await _wait(config.after_action_pause)
+
+
+## The charge breaks: shards, a flash, BROKEN!, and the boss staggers.
+func _present_break(ev: BattleEvent) -> void:
+	var gen := _generation
+	await _return_lunger()
+	if gen != _generation or _boss_hud == null or not views.has(ev.source.key):
+		return
+	var vfx := config.vfx
+	_boss_hud.set_meter(ev.value)
+	_tele_active = false
+	_boss_stunned = true
+	_sfx(&"hit_crit")
+	var view: CombatantView = views[ev.source.key]
+	fx.boss_break(view, ev.source.key)
+	view.wobble(vfx.break_wobble_degrees, vfx.break_wobble_time, vfx.break_wobble_swings)
+	_boss_hud.hide_telegraph()
+	_boss_hud.notice(vfx.break_text, vfx.break_time, vfx.break_font_size, vfx.break_color)
+	await _wait(vfx.break_time)
+
+
 ## The look of `unit`'s attacks for `move`: the skin's style, else the config's default.
 func _style_for(unit: Combatant, move: MoveData) -> EffectStyle:
 	var style: EffectStyle = null
@@ -592,7 +962,7 @@ func _hit_effects(ev: BattleEvent) -> void:
 		await _wait(config.shot_windup)  # let the aim pose show
 		if gen != _generation:
 			return
-	await fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit)
+	await fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0))
 
 
 ## The attack sound of the style (gun shot, slash, bite...) plus how hard it lands (light, heavy, crit).
@@ -667,7 +1037,7 @@ func _return_lunger() -> void:
 	_banner.visible = false
 
 
-func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int) -> void:
+func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, pop := 1.0) -> void:
 	var label := Label.new()
 	label.text = text
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -680,6 +1050,11 @@ func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int) 
 	var start := point - label.get_combined_minimum_size() / 2.0  # tune-ok
 	label.position = start
 	var tween := label.create_tween().set_parallel()
+	if pop > 1.0:
+		# Pops in big and settles: the stylised hit-number bounce.
+		label.pivot_offset = label.get_combined_minimum_size() / 2.0  # tune-ok
+		label.scale = Vector2.ONE * pop
+		tween.tween_property(label, "scale", Vector2.ONE, config.vfx.number_pop_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(label, "position:y", start.y - config.number_rise, config.number_float_time) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tween.tween_property(label, "modulate:a", 0.0, config.number_float_time) \
@@ -953,6 +1328,9 @@ func _show_end(outcome: BattleSim.Outcome) -> void:
 	_show_buttons_for(null)
 	_clear_children(_turn_strip)
 	_actor_label.text = ""
+	if run_state != null:
+		_show_run_end(outcome)
+		return
 	run.record_wave_result()
 	if outcome == BattleSim.Outcome.VICTORY:
 		_sfx(&"victory")
@@ -986,6 +1364,9 @@ func _give_up() -> void:
 	_show_buttons_for(null)
 	_clear_children(_turn_strip)
 	_actor_label.text = ""
+	if run_state != null:
+		_on_menu_pressed()  # giving up a node-map run: back to the main menu
+		return
 	run.abandon()
 	_show_defeat("Run over")
 
@@ -1007,7 +1388,36 @@ func _show_defeat(title: String) -> void:
 	battle_finished.emit(BattleSim.Outcome.DEFEAT)
 
 
+## End of a fight in a node-map run: pay the gold, then the one button goes to the map
+## (or the run-over screen after a defeat or the boss).
+func _show_run_end(outcome: BattleSim.Outcome) -> void:
+	_run_gold = run_state.finish_battle(sim)
+	var won := outcome == BattleSim.Outcome.VICTORY
+	_result_label.text = "Victory" if won else "Defeat"
+	_result_label.add_theme_color_override("font_color", config.victory_color if won else config.defeat_color)
+	_stats_label.text = "Gold won: %d\nGold: %d" % [_run_gold, run_state.gold] if won else "Your squad fell."
+	_sfx(&"victory" if won else &"defeat")
+	_restart_button.text = "Continue"
+	_change_squad_button.visible = false
+	_end_screen.visible = true
+	_restart_button.grab_focus()
+	battle_finished.emit(outcome)
+	if _run_autoplayed:
+		await _wait(0.2)  # tune-ok
+		_continue_run()
+
+
+func _continue_run() -> void:
+	if RunSession.state != null and RunSession.state.is_finished():
+		get_tree().change_scene_to_file(RunSession.OVER_SCENE)
+	else:
+		get_tree().change_scene_to_file(RunSession.MAP_SCENE)
+
+
 func _update_wave_label() -> void:
+	if run_state != null:
+		_wave_label.text = "%s\nNode %d / %d" % [run_state.current().kind_label(), run_state.nodes_cleared + 1, run_state.map.nodes.size()]
+		return
 	_wave_label.text = "Wave %d\nEnemies waiting: %d" % [run.wave, run.enemies_queued()]
 
 

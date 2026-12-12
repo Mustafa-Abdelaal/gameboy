@@ -23,6 +23,10 @@ var _clips := {}  # kind (idle, attack, ...) -> clip name that exists in the mod
 var _motion: PlaceholderMotion
 var _muzzle: Marker3D
 var _overlay: StandardMaterial3D
+var _anchor_mult := 1.0  # the skin's body_scale: moves every height with the bigger body
+var _overlay_base := Color(1, 1, 1, 0)  # the phase tint the hit flash fades back to
+var _glow_light: OmniLight3D
+var _wobble: Tween
 ## Set by the battle before setup(), for dust and similar bursts.
 var fx: EffectsPlayer
 
@@ -68,6 +72,14 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	shape.radius = config.capsule_radius
 	_pick_shape.shape = shape
 	_pick_shape.position.y = config.capsule_height / 2.0  # tune-ok
+	if skin != null and skin.body_scale > 0.0 and not is_equal_approx(skin.body_scale, 1.0):  # tune-ok
+		_anchor_mult = skin.body_scale
+		if _model != null:
+			_model.scale *= _anchor_mult  # not the body: the placeholder motion rewrites its scale
+		else:
+			_body.scale = Vector3.ONE * _anchor_mult
+		_pick_area.scale = Vector3.ONE * _anchor_mult
+		_ring.scale = Vector3.ONE * _anchor_mult
 
 
 func _setup_model(model: Node3D) -> void:
@@ -200,12 +212,12 @@ func play_hit() -> void:
 func muzzle_position() -> Vector3:
 	if _muzzle != null and is_instance_valid(_muzzle):
 		return _muzzle.global_position
-	return to_global(_config.fallback_muzzle * scale.y)
+	return to_global(_config.fallback_muzzle * scale.y * _anchor_mult)
 
 
 ## The middle of the body, where hits land and shots aim.
 func chest_position() -> Vector3:
-	return global_position + Vector3.UP * _config.chest_height * scale.y
+	return global_position + Vector3.UP * _config.chest_height * scale.y * _anchor_mult
 
 
 func _build_capsule() -> void:
@@ -264,12 +276,12 @@ func set_ring(color: Color) -> void:
 
 ## World position where the name and HP bar are drawn.
 func status_anchor() -> Vector3:
-	return global_position + Vector3.UP * _config.status_height * scale.y
+	return global_position + Vector3.UP * _config.status_height * scale.y * _anchor_mult
 
 
 ## World position where damage numbers appear.
 func number_anchor() -> Vector3:
-	return global_position + Vector3.UP * _config.number_height * scale.y
+	return global_position + Vector3.UP * _config.number_height * scale.y * _anchor_mult
 
 
 func move_to(target: Vector3, duration: float) -> Tween:
@@ -284,13 +296,50 @@ func flash() -> Tween:
 		play_hit()
 		if _overlay != null:
 			_overlay.albedo_color = Color(_config.hit_flash_color, 0.6)  # tune-ok
-			tween.tween_property(_overlay, "albedo_color:a", 0.0, _config.hit_flash_duration)
+			tween.tween_property(_overlay, "albedo_color", _overlay_base, _config.hit_flash_duration)
 		else:
 			tween.tween_interval(_config.hit_flash_duration)
 		return tween
 	_material.albedo_color = _config.hit_flash_color
 	tween.tween_property(_material, "albedo_color", _base_color, _config.hit_flash_duration)
 	return tween
+
+
+## The boss look for phase `index` (0 = opening): a tint over the model and a colored light, from the skin's data.
+func set_phase_look(index: int) -> void:
+	if _skin == null:
+		return
+	var tint := Color(1, 1, 1, 0)
+	if not _skin.phase_tints.is_empty():
+		tint = _skin.phase_tints[mini(index, _skin.phase_tints.size() - 1)]
+	_overlay_base = tint
+	if _overlay != null:
+		_overlay.albedo_color = tint
+	elif _material != null:
+		_material.albedo_color = _base_color.lerp(Color(tint, 1.0), tint.a)
+	var glow := 0.0
+	if not _skin.phase_glow.is_empty():
+		glow = _skin.phase_glow[mini(index, _skin.phase_glow.size() - 1)]
+	if _glow_light == null and glow > 0.0:
+		_glow_light = OmniLight3D.new()
+		_glow_light.omni_range = _config.chest_height * 3.0 * _anchor_mult  # tune-ok
+		_glow_light.position = Vector3.UP * _config.chest_height * _anchor_mult
+		add_child(_glow_light)
+	if _glow_light != null:
+		_glow_light.light_color = Color(tint, 1.0) if tint.a > 0.0 else Color.WHITE  # tune-ok
+		_glow_light.light_energy = glow
+
+
+## A stagger: the body rocks side to side and settles (a broken boss charge).
+func wobble(degrees: float, swing_time: float, swings: int) -> void:
+	if _wobble != null:
+		_wobble.kill()
+	var node: Node3D = _model if _model != null else _body
+	_wobble = create_tween()
+	for i in swings:
+		var k := 1.0 - float(i) / float(swings)
+		_wobble.tween_property(node, "rotation_degrees:x", degrees * k * (1.0 if i % 2 == 0 else -1.0), swing_time)  # tune-ok
+	_wobble.tween_property(node, "rotation_degrees:x", 0.0, swing_time)
 
 
 func play_defeat() -> Tween:

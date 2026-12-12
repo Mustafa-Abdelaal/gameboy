@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MoveTemplate" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/move_template.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/effect_template.gd" id="2"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("2")
+target = 1
+value_min = 1.8
+value_max = 2.4
+hits = 2
+
+[resource]
+script = ExtResource("1")
+id = &"ult_sweep"
+display_name = "Sweeping Finisher"
+slot = 3
+summary = "2 hits on every enemy"
+tags = PackedStringArray("ultimate", "aoe")
+energy_gain_min = 5
+energy_gain_max = 5
+energy_cost_min = 100
+energy_cost_max = 120
+effects = Array[ExtResource("2")]([SubResource("e0")])

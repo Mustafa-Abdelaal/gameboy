@@ -25,6 +25,9 @@ static func validate(resources: Array) -> PackedStringArray:
 	for res in resources:
 		if res is MoveData:
 			_check_move(res, problems, checked_skills)
+		elif res is MoveTemplate:
+			for p in res.validate():
+				problems.append("%s: %s" % [_label(res), p])
 		elif res is CharacterData:
 			_check_character(res, problems, checked_skills)
 		elif res is EnemyData:
@@ -40,15 +43,126 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_balance(res, problems)
 		elif res is EndlessConfig:
 			_check_endless(res, problems)
+		elif res is StageData:
+			_check_stage(res, problems)
+		elif res is RunConfig:
+			_check_run(res, problems)
+		elif res is MetaConfig:
+			_check_meta(res, problems)
+		elif res is MetaBuff:
+			_check_meta_buff(res, problems)
 		elif res is SquadUpgradeData:
 			_check_upgrade(res, problems)
 		elif res is BattlePresentationConfig:
 			_check_presentation(res, problems)
 		elif res is AudioMap:
 			_check_audio(res, problems)
+		elif res is VfxConfig:
+			problems.append_array(res.validate())
 		if res is Resource and res.get("id") != null and ContentRegistry.id_of(res).is_empty():
 			problems.append("%s: id is empty" % _label(res))
 	return problems
+
+
+static func _check_run(c: RunConfig, problems: PackedStringArray) -> void:
+	var label := _label(c)
+	if c.difficulties.is_empty():
+		problems.append("%s: no difficulties" % label)
+	if c.roster.size() < c.starting_squad_size:
+		problems.append("%s: roster has fewer characters than the starting squad" % label)
+	var ids: Array[StringName] = []
+	for d in c.difficulties:
+		if d == null or d.id == &"" or d.node_count < 2:
+			problems.append("%s: a difficulty needs an id and node_count of at least 2" % label)
+		else:
+			ids.append(d.id)
+	for d in c.difficulties:
+		if d != null and d.unlock_requires != &"" and (not ids.has(d.unlock_requires) or d.unlock_requires == d.id):
+			problems.append("%s: difficulty %s unlocks after an unknown difficulty or itself" % [label, d.id])
+	if c.layer_min < 1 or c.layer_max < c.layer_min:
+		problems.append("%s: layer sizes need 1 <= layer_min <= layer_max" % label)
+	if c.weight_easy < 0.0 or c.weight_hard < 0.0 or c.weight_shop < 0.0 or c.weight_rest < 0.0:
+		problems.append("%s: node weights must not be negative" % label)
+	if c.weight_easy + c.weight_hard + c.weight_shop + c.weight_rest <= 0.0:
+		problems.append("%s: node weights add up to 0" % label)
+	if c.shop_every_layers < 1:
+		problems.append("%s: shop_every_layers must be at least 1" % label)
+	if c.starting_squad_size < 1 or c.front_size < 1 or c.back_size < 0:
+		problems.append("%s: squad sizes are wrong" % label)
+	if c.max_star < 1 or c.stat_bonus_per_star < 0.0:
+		problems.append("%s: max_star must be at least 1 and the star bonus not negative" % label)
+	if c.shop_character_slots < 1 or c.character_price < 1 or c.heal_price < 1:
+		problems.append("%s: shop slots and prices must be at least 1" % label)
+	if c.rest_cards < 1:
+		problems.append("%s: rest_cards must be at least 1" % label)
+	if c.easy_enemies < 1 or c.hard_enemies < 1 or c.enemy_step_layers < 1 or c.enemy_cap < 1:
+		problems.append("%s: enemy counts and step must be at least 1" % label)
+	if c.hp_growth < 1.0 or c.attack_growth < 1.0:
+		problems.append("%s: growth must be 1 or more" % label)
+	if c.boss == null:
+		problems.append("%s: boss is empty" % label)
+	if c.pool.is_empty():
+		problems.append("%s: enemy pool is empty" % label)
+	var layer_one := false
+	for row in c.pool:
+		if row == null or row.enemy == null or row.weight <= 0.0 or row.first_wave < 1:
+			problems.append("%s: a pool row needs an enemy, weight above 0 and first_wave of at least 1" % label)
+		elif row.first_wave == 1:
+			layer_one = true
+	if not layer_one:
+		problems.append("%s: no enemy in the pool is allowed in layer 1" % label)
+
+
+static func _check_meta(c: MetaConfig, problems: PackedStringArray) -> void:
+	var label := _label(c)
+	if c.currency_name.is_empty():
+		problems.append("%s: currency_name is empty" % label)
+	if c.min_owned < 1 or c.starting_roster.size() < c.min_owned:
+		problems.append("%s: min_owned must be at least 1 and the starting roster must have at least that many characters" % label)
+	for ch in c.starting_roster:
+		if ch == null:
+			problems.append("%s: an empty slot in the starting roster" % label)
+	if c.start_shards < 0 or c.shards_per_node < 0 or c.shards_boss_bonus < 0:
+		problems.append("%s: shard amounts must not be negative" % label)
+	if c.stock_size < 1 or c.default_price < 1 or c.max_perm_star < 1:
+		problems.append("%s: stock_size, default_price and max_perm_star must be at least 1" % label)
+	for k in c.price_overrides:
+		if int(c.price_overrides[k]) < 1:
+			problems.append("%s: price override of %s must be at least 1" % [label, k])
+	for price in c.squad_slot_prices:
+		if price < 1:
+			problems.append("%s: squad slot prices must be at least 1" % label)
+	for price in c.back_slot_prices:
+		if price < 1:
+			problems.append("%s: back slot prices must be at least 1" % label)
+	var seen := {}
+	for b in c.buffs:
+		if b == null or seen.has(b.id):
+			problems.append("%s: an empty or duplicate buff entry" % label)
+		else:
+			seen[b.id] = true
+
+
+static func _check_meta_buff(b: MetaBuff, problems: PackedStringArray) -> void:
+	var label := _label(b)
+	if b.display_name.is_empty() or b.description.is_empty():
+		problems.append("%s: needs a display_name and a description" % label)
+	if b.price < 1 or b.cap < 1 or b.amount <= 0.0:
+		problems.append("%s: price and cap must be at least 1 and amount above 0" % label)
+
+
+static func _check_stage(c: StageData, problems: PackedStringArray) -> void:
+	var label := _label(c)
+	if c.id.is_empty() or c.display_name.is_empty():
+		problems.append("%s: needs an id and a display_name" % label)
+	if c.ambient_energy < 0.0 or c.sun_energy < 0.0 or c.fog_density < 0.0 or c.particle_amount < 0:
+		problems.append("%s: light, fog and particle values must not be negative" % label)
+	if c.particle_amount > 0 and (c.particle_lifetime <= 0.0 or c.particle_size <= 0.0):
+		problems.append("%s: particles need a lifetime and size above 0" % label)
+	for prop in c.props:
+		if prop == null or prop.size.x <= 0.0 or prop.size.y <= 0.0:
+			problems.append("%s: a prop is missing or has a size of 0" % label)
+			break
 
 
 static func _check_endless(c: EndlessConfig, problems: PackedStringArray) -> void:
@@ -345,8 +459,56 @@ static func _check_enemy(e: EnemyData, problems: PackedStringArray, checked: Dic
 		_check_move(entry.move, problems, checked)
 		if entry.move.energy_cost > 0:
 			problems.append("%s: enemy move '%s' costs energy, enemies have none" % [_label(e), entry.move.id])
+		_check_telegraph(e, entry, problems)
 	if e.skin == null:
 		problems.append("%s: skin is empty" % _label(e))
+	_check_phases(e, problems, checked)
+
+
+static func _check_telegraph(e: EnemyData, entry: EnemyMoveEntry, problems: PackedStringArray) -> void:
+	if not entry.telegraphed:
+		return
+	var label := _label(e)
+	if entry.break_threshold <= 0.0 or entry.break_threshold > 1.0:
+		problems.append("%s: telegraphed move '%s' needs a break_threshold above 0 and at most 1" % [label, entry.move.id])
+	if entry.delay_turns < 1:
+		problems.append("%s: telegraphed move '%s' needs delay_turns of at least 1" % [label, entry.move.id])
+	if entry.move.pick != MoveData.Pick.OPPONENT:
+		problems.append("%s: telegraphed move '%s' must pick one opponent" % [label, entry.move.id])
+
+
+static func _check_phases(e: EnemyData, problems: PackedStringArray, checked: Dictionary) -> void:
+	var label := _label(e)
+	var previous := 100.0
+	for phase in e.phases:
+		if phase == null:
+			problems.append("%s: phases list has an empty slot" % label)
+			continue
+		if phase.hp_threshold <= 0.0 or phase.hp_threshold >= previous:
+			problems.append("%s: phase thresholds must go down, each between 0 and 100 (got %s)" % [label, phase.hp_threshold])
+		previous = phase.hp_threshold
+		if phase.attack_mult <= 0.0 or phase.speed_mult <= 0.0 or phase.defense_mult < 0.0:
+			problems.append("%s: phase stat multipliers must be above 0" % label)
+		if phase.summon_count < 0 or (phase.summon_count > 0 and phase.summons.is_empty()):
+			problems.append("%s: a phase that summons needs enemies in its summons list" % label)
+		for summon in phase.summons:
+			if summon == null:
+				problems.append("%s: summons list has an empty slot" % label)
+			elif not summon.phases.is_empty():
+				problems.append("%s: summoned enemy '%s' must not have phases itself" % [label, summon.id])
+		if phase.shield != null:
+			for p in phase.shield.validate():
+				problems.append("%s: phase shield: %s" % [label, p])
+		var does_something := not phase.moves.is_empty() or phase.summon_count > 0 or phase.changes_stats() \
+				or phase.heal_share > 0.0 or phase.shield != null
+		if not does_something:
+			problems.append("%s: a phase at %s%% does nothing" % [label, phase.hp_threshold])
+		for entry in phase.moves:
+			if entry == null or entry.move == null or entry.weight <= 0.0:
+				problems.append("%s: a phase move row needs a move and a weight above 0" % label)
+				continue
+			_check_move(entry.move, problems, checked)
+			_check_telegraph(e, entry, problems)
 
 
 static func _check_encounter(enc: EncounterData, problems: PackedStringArray) -> void:
@@ -385,6 +547,8 @@ static func _check_balance(b: BalanceConfig, problems: PackedStringArray) -> voi
 		problems.append("%s: enemy_field_size and action_queue_max must be above 0" % _label(b))
 	if b.assist_turn_delay_multiplier <= 0:
 		problems.append("%s: assist_turn_delay_multiplier must be above 0" % _label(b))
+	if b.follow_up_turns_per_break < 0 or b.follow_up_chain_limit < 0:
+		problems.append("%s: follow_up_turns_per_break and follow_up_chain_limit must not be negative" % _label(b))
 	if b.support_buff_warn_total < 0:
 		problems.append("%s: support_buff_warn_total must not be negative" % _label(b))
 	if b.minimum_damage < 0 or b.energy_on_hit_taken < 0:

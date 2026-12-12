@@ -31,6 +31,8 @@ extends Resource
 ## Enemy attack is multiplied by this once per wave after the first (compounding).
 @export var attack_growth: float = 1.0
 @export var pool: Array[EndlessPoolRow] = []
+## Battle environments, used in turn by wave (wave 1 = the first). Empty = the plain look.
+@export var stages: Array[StageData] = []
 
 @export_group("Rewards")
 ## A reward is offered after every this many cleared waves.

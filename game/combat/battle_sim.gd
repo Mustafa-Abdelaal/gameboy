@@ -68,6 +68,18 @@ var _end_deferred := false
 var _deferred_multiplier := 1.0
 ## Defeated enemies whose place has already been refilled.
 var _refilled := {}
+## Called with every enemy a boss phase summons (the run uses it to scale their stats). Optional.
+var summon_scaler := Callable()
+## Nesting of _execute_move (a support skill fires inside another move).
+var _move_depth := 0
+## The hero whose own turn move is resolving right now (only that hero's break earns a follow-up turn).
+var _turn_mover: Combatant
+## Follow-up turns still owed to the hero that just broke a charge (docs/adr/0006).
+var _follow_ups_left := 0
+## How many follow-up turns in a row have started (reset when a normal turn starts).
+var _follow_chain := 0
+## True while the current turn is a follow-up turn.
+var _in_follow_up := false
 
 
 ## party_data: CharacterData list. enemy_data: EnemyData list.
@@ -355,7 +367,9 @@ func resolve_next() -> Array[BattleEvent]:
 					_end_or_defer(events, 1.0)
 		QueuedAction.Kind.TURN_MOVE:
 			if action.actor == _current and can_use(action.move):
+				_turn_mover = action.actor
 				_execute_move(action.actor, action.move, action.target, events)
+				_turn_mover = null
 				_finish_turn(events)
 		QueuedAction.Kind.ENEMY_TURN:
 			if action.actor == _current and _current.is_alive() and not _current.is_party():
@@ -540,6 +554,7 @@ func _affected(actor: Combatant, move: MoveData, picked: Combatant) -> Array[Com
 ## Pays for and plays one move: ACTION_USED, skill points, energy, then every
 ## hit (per-hit effects), then the once-per-move effects.
 func _execute_move(actor: Combatant, move: MoveData, picked: Combatant, events: Array[BattleEvent]) -> void:
+	_move_depth += 1
 	var first_event := events.size()
 	var used := BattleEvent.new(BattleEvent.Type.ACTION_USED)
 	used.source = actor
@@ -565,6 +580,9 @@ func _execute_move(actor: Combatant, move: MoveData, picked: Combatant, events: 
 			effect.apply(ctx, 0)
 	if actor.is_party() and not actor.in_support and move.kind != MoveData.Kind.SUPPORT:
 		_charge_supporters(actor, move, events, first_event)
+	_move_depth -= 1
+	if _move_depth == 0:
+		_track_charge_damage(events, first_event)
 
 
 # --- Support zone --------------------------------------------------------------
@@ -672,6 +690,9 @@ func _fire_support(supporter: Combatant, events: Array[BattleEvent]) -> void:
 
 func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
 	var actor := _current
+	if actor.is_charging() or actor.charge_broken:
+		_resolve_charge_turn(actor, events)
+		return
 	var options: Array[EnemyMoveEntry] = []
 	for entry in actor.enemy_entries:
 		if not valid_targets_for(actor, entry.move).is_empty():
@@ -699,8 +720,172 @@ func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
 		for unit in pool:
 			if unit.hp < target.hp:
 				target = unit
+	if chosen.telegraphed and target != null:
+		_start_charge(actor, chosen, events)
+		_finish_turn(events)
+		return
 	_execute_move(actor, chosen.move, target, events)
 	_finish_turn(events)
+
+
+# --- Bosses: telegraphed attacks and phases ---------------------------------------
+
+## The boss spends its turn marking a random living front-row hero (seeded rng).
+func _start_charge(boss: Combatant, entry: EnemyMoveEntry, events: Array[BattleEvent]) -> void:
+	var heroes := living(party)
+	boss.charge_entry = entry
+	boss.charge_marked = heroes[rng.randi_range(0, heroes.size() - 1)]
+	boss.charge_left = maxi(entry.delay_turns, 1)
+	boss.charge_damage = 0
+	boss.charge_broken = false
+	_telegraph_event(boss, events)
+
+
+func _telegraph_event(boss: Combatant, events: Array[BattleEvent]) -> void:
+	var ev := BattleEvent.new(BattleEvent.Type.BOSS_TELEGRAPH)
+	ev.source = boss
+	ev.target = boss.charge_marked
+	ev.move = boss.charge_entry.move
+	ev.amount = _break_threshold_hp(boss)
+	ev.value = boss.charge_left
+	events.append(ev)
+
+
+func _break_threshold_hp(boss: Combatant) -> int:
+	return maxi(roundi(boss.charge_entry.break_threshold * boss.max_hp), 1)
+
+
+## The boss's turn while it is charging (or was broken): wait, lose the turn, or fire.
+func _resolve_charge_turn(boss: Combatant, events: Array[BattleEvent]) -> void:
+	if boss.charge_broken:
+		boss.clear_charge()
+		_skip(boss, events)
+		return
+	if boss.charge_left > 1:
+		boss.charge_left -= 1
+		_skip(boss, events)
+		return
+	var entry := boss.charge_entry
+	var marked := boss.charge_marked
+	boss.clear_charge()
+	# Swapped out or gone: no target, the attack is lost. Taunt still wins over the mark.
+	if marked == null or not marked.is_alive() or not party.has(marked):
+		_skip(boss, events)
+		return
+	var pool := valid_targets_for(boss, entry.move)
+	if pool.is_empty():
+		_skip(boss, events)
+		return
+	var target := marked
+	if not pool.has(marked):
+		target = pool[rng.randi_range(0, pool.size() - 1)]
+	_execute_move(boss, entry.move, target, events)
+	_finish_turn(events)
+
+
+## After a whole move: damage that reached a charging boss counts toward breaking the charge.
+func _track_charge_damage(events: Array[BattleEvent], first_event: int) -> void:
+	for i in range(first_event, events.size()):
+		var ev := events[i]
+		if ev.type != BattleEvent.Type.DAMAGE_DEALT or ev.target == null:
+			continue
+		var boss := ev.target
+		if not boss.is_charging() or boss.charge_broken or not boss.is_alive():
+			continue
+		boss.charge_damage += ev.amount
+		var needed := _break_threshold_hp(boss)
+		if boss.charge_damage >= needed:
+			boss.charge_broken = true
+			var broke := BattleEvent.new(BattleEvent.Type.BOSS_BREAK)
+			broke.source = boss
+			broke.move = boss.charge_entry.move
+			broke.amount = boss.charge_damage
+			broke.value = needed
+			events.append(broke)
+			# Follow-up turn: only the hero whose own turn move landed the breaking hit.
+			if _turn_mover != null and ev.source == _turn_mover and not _turn_mover.in_support and not _turn_mover.in_back_row:
+				var room := balance.follow_up_chain_limit - _follow_chain
+				_follow_ups_left += clampi(balance.follow_up_turns_per_break, 0, maxi(room, 0))
+
+
+## A marked hero that was defeated is replaced by another random living front-row hero.
+func _retarget_charges(events: Array[BattleEvent]) -> void:
+	for boss in enemies:
+		if not boss.is_alive() or not boss.is_charging() or boss.charge_broken:
+			continue
+		if boss.charge_marked != null and boss.charge_marked.is_alive():
+			continue
+		var heroes := living(party)
+		if heroes.is_empty():
+			continue
+		boss.charge_marked = heroes[rng.randi_range(0, heroes.size() - 1)]
+		_telegraph_event(boss, events)
+
+
+## Starts every phase whose HP threshold the bosses have reached, in order.
+func _check_phases(events: Array[BattleEvent]) -> void:
+	for boss in enemies.duplicate():
+		var data := boss.data as EnemyData
+		if data == null:
+			continue
+		while boss.is_alive() and boss.phases_started < data.phases.size():
+			var phase := data.phases[boss.phases_started]
+			if boss.hp * 100.0 > phase.hp_threshold * boss.max_hp:  # tune-ok
+				break
+			boss.phases_started += 1
+			_start_phase(boss, phase, boss.phases_started - 1, events)
+
+
+func _start_phase(boss: Combatant, phase: BossPhase, index: int, events: Array[BattleEvent]) -> void:
+	var started := BattleEvent.new(BattleEvent.Type.BOSS_PHASE_STARTED)
+	started.source = boss
+	started.amount = index
+	started.value = roundi(phase.hp_threshold)
+	started.phase = phase
+	events.append(started)
+	boss.attack = maxi(roundi(boss.attack * phase.attack_mult), 1)
+	boss.speed = maxi(roundi(boss.speed * phase.speed_mult), 1)
+	boss.defense = maxi(roundi(boss.defense * phase.defense_mult), 0)
+	if not phase.moves.is_empty():
+		boss.enemy_entries = phase.moves.duplicate()
+		boss.moves.clear()
+		for entry in phase.moves:
+			boss.moves.append(entry.move)
+	if phase.summon_count > 0 and not phase.summons.is_empty():
+		_summon(phase, events)
+	var ctx := EffectContext.new(boss, null, balance, rng, events, enemies, party, null)
+	ctx.turn_number = turn_number
+	if phase.heal_share > 0.0:
+		ctx.heal(boss, boss.max_hp * phase.heal_share)
+	if phase.shield != null:
+		ctx.apply_status(boss, phase.shield)
+
+
+## Calls the phase's summons into free enemy slots (a slot is free when no living enemy stands in it).
+func _summon(phase: BossPhase, events: Array[BattleEvent]) -> void:
+	var made := 0
+	for slot in balance.enemy_field_size:
+		if made >= phase.summon_count:
+			break
+		var taken := false
+		for unit in enemies:
+			if unit.is_alive() and unit.slot == slot:
+				taken = true
+		if taken:
+			continue
+		var enemy_data := phase.summons[made % phase.summons.size()]
+		var entrant := Combatant.from_enemy(enemy_data, slot, enemies.size() + enemy_queue.size())
+		if summon_scaler.is_valid():
+			summon_scaler.call(entrant)
+		entrant.action_value = _base_action_value(entrant)
+		for unit in enemies:
+			if not unit.is_alive() and unit.slot == slot:
+				_refilled[unit] = true
+		enemies.append(entrant)
+		made += 1
+		var ev := BattleEvent.new(BattleEvent.Type.ENEMY_ENTERED)
+		ev.target = entrant
+		events.append(ev)
 
 
 ## Checks for victory or defeat (BATTLE_ENDED) and otherwise lets queued
@@ -715,6 +900,8 @@ func _after_action(events: Array[BattleEvent]) -> bool:
 		ended.outcome = outcome
 		events.append(ended)
 		return true
+	_check_phases(events)
+	_retarget_charges(events)
 	for unit in enemies.duplicate():
 		if enemy_queue.is_empty():
 			break
@@ -767,8 +954,23 @@ func _end_or_defer(events: Array[BattleEvent], wait_multiplier: float) -> void:
 
 
 func _end_turn(events: Array[BattleEvent], wait_multiplier := 1.0) -> void:
-	_count_down_statuses(_current, events)
-	_current.action_value = _base_action_value(_current) * wait_multiplier
+	# A follow-up turn is extra: no status countdown, and the hero keeps the wait set by the normal turn.
+	if not _in_follow_up:
+		_count_down_statuses(_current, events)
+		_current.action_value = _base_action_value(_current) * wait_multiplier
+	if _follow_ups_left > 0 and _current.is_alive() and _current.is_party() and not _current.in_back_row:
+		_follow_ups_left -= 1
+		_follow_chain += 1
+		_in_follow_up = true
+		turn_number += 1
+		var extra := BattleEvent.new(BattleEvent.Type.FOLLOW_UP_TURN)
+		extra.source = _current
+		events.append(extra)
+		events.append(_turn_started_event())
+		return
+	_in_follow_up = false
+	_follow_ups_left = 0
+	_follow_chain = 0
 	_current = _advance_time()
 	turn_number += 1
 	events.append(_turn_started_event())

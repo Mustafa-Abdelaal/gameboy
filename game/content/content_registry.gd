@@ -89,6 +89,10 @@ func move(id: StringName) -> MoveData:
 	return find(&"MoveData", id) as MoveData
 
 
+func move_template(id: StringName) -> MoveTemplate:
+	return find(&"MoveTemplate", id) as MoveTemplate
+
+
 func skin(id: StringName) -> SkinData:
 	return find(&"SkinData", id) as SkinData
 
@@ -111,6 +115,18 @@ func sandbox(id: StringName = DEFAULT_SANDBOX_ID) -> SandboxConfig:
 
 func endless(id: StringName = DEFAULT_ENDLESS_ID) -> EndlessConfig:
 	return find(&"EndlessConfig", id) as EndlessConfig
+
+
+func run_config(id: StringName = &"run") -> RunConfig:
+	return find(&"RunConfig", id) as RunConfig
+
+
+func meta(id: StringName = &"meta") -> MetaConfig:
+	return find(&"MetaConfig", id) as MetaConfig
+
+
+func stage(id: StringName) -> StageData:
+	return find(&"StageData", id) as StageData
 
 
 func options(id: StringName = &"options") -> OptionsConfig:

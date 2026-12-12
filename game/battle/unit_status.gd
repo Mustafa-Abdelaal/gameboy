@@ -71,3 +71,12 @@ func _style_bar(bar: ProgressBar, fill_color: Color) -> void:
 	background.bg_color = _config.bar_background_color
 	bar.add_theme_stylebox_override("fill", fill)
 	bar.add_theme_stylebox_override("background", background)
+
+
+## The boss's bar is the wide one at the top of the screen: its tag keeps only the status chips.
+func set_boss_mode() -> void:
+	_name_label.visible = false
+	_hp_bar.visible = false
+	_hp_label.visible = false
+	_energy_bar.visible = false
+	_energy_label.visible = false

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="3"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("3")
+multiplier = 3.5
+
+[resource]
+script = ExtResource("2")
+id = &"hollow_tyrant_drown"
+display_name = "Drowning Slam"
+description = "Telegraphed. A huge slam on the marked hero. Break it with damage, shield or taunt, or swap the hero out."
+kind = 2
+pick = 1
+effects = Array[ExtResource("1")]([SubResource("eff_0")])

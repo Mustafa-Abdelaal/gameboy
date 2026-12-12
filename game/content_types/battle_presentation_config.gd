@@ -167,3 +167,6 @@ extends Resource
 @export var hitstop_time_scale: float
 ## Time between shots is the hit flash; this pause before the first shot lets the aim pose show.
 @export var shot_windup: float
+
+## The anime-style effect look (star bursts, ultimate cinematic, status effects): content/presentation/vfx.tres.
+@export var vfx: VfxConfig

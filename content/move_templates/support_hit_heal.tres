@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MoveTemplate" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/move_template.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/effect_template.gd" id="2"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("2")
+kind = 1
+timing = 1
+value_min = 0.04
+value_max = 0.06
+heal_scale_with = 1
+
+[resource]
+script = ExtResource("1")
+id = &"support_hit_heal"
+display_name = "Hit Mender"
+slot = 5
+summary = "charges on every hit the squad lands, then heals the weakest ally"
+tags = PackedStringArray("support", "charging", "heal")
+pick = 2
+charge_source = 1
+charge_per_event = 1
+charge_needed_min = 8
+charge_needed_max = 12
+effects = Array[ExtResource("2")]([SubResource("e0")])

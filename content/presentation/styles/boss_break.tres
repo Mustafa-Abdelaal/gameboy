@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EffectStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"boss_break"
+kind = 4
+color = Color(1, 0.8, 0.25, 1)
+core_color = Color(1, 1, 0.85, 1)
+heavy_scale = 2.2
+ring_radius = 3.2
+ring_time = 0.5
+dust_count = 18
+shake = 0.12
+hitstop_time = 0.08

@@ -1,0 +1,94 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/enemy_move_entry.gd" id="er"]
+[ext_resource type="Script" path="res://game/content_types/boss_phase.gd" id="ph"]
+[ext_resource type="Resource" path="res://content/skins/hollow_tyrant_default.tres" id="sk"]
+[ext_resource type="Resource" path="res://content/moves/hollow_tyrant_claw.tres" id="claw"]
+[ext_resource type="Resource" path="res://content/moves/hollow_tyrant_sweep.tres" id="sweep"]
+[ext_resource type="Resource" path="res://content/moves/hollow_tyrant_drown.tres" id="drown"]
+[ext_resource type="Resource" path="res://content/enemies/mire_gnawer.tres" id="gnawer"]
+[ext_resource type="Resource" path="res://content/statuses/hollow_tyrant_shield.tres" id="shield"]
+
+[sub_resource type="Resource" id="o_claw"]
+script = ExtResource("er")
+move = ExtResource("claw")
+weight = 3.0
+target_rule = 0
+
+[sub_resource type="Resource" id="o_sweep"]
+script = ExtResource("er")
+move = ExtResource("sweep")
+weight = 1.0
+target_rule = 0
+
+[sub_resource type="Resource" id="p2_claw"]
+script = ExtResource("er")
+move = ExtResource("claw")
+weight = 2.0
+target_rule = 0
+
+[sub_resource type="Resource" id="p2_sweep"]
+script = ExtResource("er")
+move = ExtResource("sweep")
+weight = 2.0
+target_rule = 0
+
+[sub_resource type="Resource" id="p2_drown"]
+script = ExtResource("er")
+move = ExtResource("drown")
+weight = 1.5
+target_rule = 0
+telegraphed = true
+break_threshold = 0.12
+delay_turns = 1
+
+[sub_resource type="Resource" id="p3_claw"]
+script = ExtResource("er")
+move = ExtResource("claw")
+weight = 2.0
+target_rule = 0
+
+[sub_resource type="Resource" id="p3_sweep"]
+script = ExtResource("er")
+move = ExtResource("sweep")
+weight = 2.0
+target_rule = 0
+
+[sub_resource type="Resource" id="p3_drown"]
+script = ExtResource("er")
+move = ExtResource("drown")
+weight = 2.5
+target_rule = 0
+telegraphed = true
+break_threshold = 0.1
+delay_turns = 1
+
+[sub_resource type="Resource" id="phase_2"]
+script = ExtResource("ph")
+display_name = "Rising Mire"
+hp_threshold = 66.0
+moves = Array[ExtResource("er")]([SubResource("p2_claw"), SubResource("p2_sweep"), SubResource("p2_drown")])
+summons = Array[ExtResource("1")]([ExtResource("gnawer")])
+summon_count = 2
+
+[sub_resource type="Resource" id="phase_3"]
+script = ExtResource("ph")
+display_name = "Tyrant's Fury"
+hp_threshold = 33.0
+moves = Array[ExtResource("er")]([SubResource("p3_claw"), SubResource("p3_sweep"), SubResource("p3_drown")])
+attack_mult = 1.25
+speed_mult = 1.2
+shield = ExtResource("shield")
+
+[resource]
+script = ExtResource("1")
+id = &"hollow_tyrant"
+display_name = "Hollow Tyrant"
+max_hp = 4000
+attack = 100
+defense = 40
+speed = 90
+moves = Array[ExtResource("er")]([SubResource("o_claw"), SubResource("o_sweep")])
+skin = ExtResource("sk")
+phases = Array[ExtResource("ph")]([SubResource("phase_2"), SubResource("phase_3")])

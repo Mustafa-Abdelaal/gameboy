@@ -35,6 +35,19 @@ extends RefCounted
 ##                       target, the fire was skipped but the charge was spent). When targets is not empty,
 ##                       a normal ACTION_USED (source = supporter) and the usual damage/heal events follow.
 ##                       Several in a row when the charge covers several bars.
+## BOSS_PHASE_STARTED    source = boss, amount = index in EnemyData.phases (0 = first phase after the opening),
+##                       value = hp_threshold percent, phase = the BossPhase (read its stat multipliers, summons,
+##                       heal_share, shield). Then, in this order, the effects: ENEMY_ENTERED per summon (one each, like a wave),
+##                       HEALED, STATUS_APPLIED (the shield; both have move = null). Stats and the move set have already changed.
+## BOSS_TELEGRAPH        source = boss, target = the marked front-row hero, move = the big attack, amount = damage
+##                       that breaks it (HP), value = boss turns until it fires. The boss does nothing else that turn.
+##                       Sent again with the new target when the marked hero is defeated.
+## BOSS_BREAK            source = boss, move, amount = damage dealt since the telegraph, value = the break threshold (HP).
+##                       The attack is cancelled; the boss's next turn is a TURN_SKIPPED.
+## FOLLOW_UP_TURN        source = the hero that landed the breaking hit and now takes an extra turn. Comes right before
+##                       that hero's TURN_STARTED (docs/adr/0006).
+## A telegraphed attack that fires is a normal ACTION_USED (source = boss) with the usual damage events;
+## one that finds no target (marked hero swapped out) is a TURN_SKIPPED.
 
 enum Type {
 	TURN_STARTED,
@@ -57,6 +70,10 @@ enum Type {
 	STATUS_TICKED,
 	SUPPORT_CHARGED,
 	SUPPORT_FIRED,
+	BOSS_PHASE_STARTED,
+	BOSS_TELEGRAPH,
+	BOSS_BREAK,
+	FOLLOW_UP_TURN,
 }
 
 var type: Type
@@ -73,6 +90,8 @@ var pool: int
 var status: ActiveStatus
 ## Which hit of the move this is (0 = first).
 var hit_index: int
+## BOSS_PHASE_STARTED: the phase that began.
+var phase: BossPhase
 var outcome: BattleSim.Outcome = BattleSim.Outcome.ONGOING
 
 
@@ -96,7 +115,8 @@ func describe() -> String:
 		parts.append("move=" + String(move.id))
 	match type:
 		Type.DAMAGE_DEALT, Type.HEALED, Type.SKILL_POINTS_CHANGED, Type.ENERGY_CHANGED, \
-		Type.DOT_TICK, Type.SHIELD_ABSORBED, Type.STATUS_APPLIED, Type.SUPPORT_CHARGED, Type.SUPPORT_FIRED:
+		Type.DOT_TICK, Type.SHIELD_ABSORBED, Type.STATUS_APPLIED, Type.SUPPORT_CHARGED, Type.SUPPORT_FIRED, \
+			Type.BOSS_PHASE_STARTED, Type.BOSS_TELEGRAPH, Type.BOSS_BREAK:
 			parts.append("amount=%d value=%d hit=%d" % [amount, value, hit_index])
 	if status != null:
 		parts.append("status=" + status.display_name())

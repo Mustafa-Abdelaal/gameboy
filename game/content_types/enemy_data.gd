@@ -16,3 +16,7 @@ extends Resource
 @export_group("Moves and looks")
 @export var moves: Array[EnemyMoveEntry] = []
 @export var skin: SkinData
+
+@export_group("Boss")
+## Phases that start as the HP falls (see BossPhase). Empty for normal enemies.
+@export var phases: Array[BossPhase] = []

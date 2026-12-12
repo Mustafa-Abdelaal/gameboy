@@ -50,6 +50,15 @@ var support_defense_share := 0.0
 var support_max_hp_bonus: int = 0
 ## Statuses on this unit, oldest first. Removed on defeat and at the end of a wave.
 var statuses: Array[ActiveStatus] = []
+## Bosses: how many of the data's phases have started.
+var phases_started: int = 0
+## Telegraphed attack in progress (BattleSim manages these): the entry being charged, the marked
+## hero, own turns left until it fires, damage taken since the telegraph, and whether it was broken.
+var charge_entry: EnemyMoveEntry
+var charge_marked: Combatant
+var charge_left: int = 0
+var charge_damage: int = 0
+var charge_broken := false
 
 
 static func from_character(c: CharacterData, slot_index: int, back_row := false) -> Combatant:
@@ -104,6 +113,18 @@ static func from_enemy(e: EnemyData, slot_index: int, key_index: int) -> Combata
 	for entry in e.moves:
 		unit.moves.append(entry.move)
 	return unit
+
+
+func is_charging() -> bool:
+	return charge_entry != null
+
+
+func clear_charge() -> void:
+	charge_entry = null
+	charge_marked = null
+	charge_left = 0
+	charge_damage = 0
+	charge_broken = false
 
 
 func is_alive() -> bool:
