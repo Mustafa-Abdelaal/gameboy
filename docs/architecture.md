@@ -94,6 +94,8 @@ version 2 (older saves are discarded). API notes are in the header of `run_state
 
 Account progression (spec `docs/specs/03-meta.md`): `MetaProfile` (`game/meta/`, plain class) holds the permanent collection, Shards, slots, buffs and wins; numbers in `content/meta/meta.tres` (`MetaConfig`, `MetaBuff`). `RunSession.get_profile()` loads it from `user://profile.json` (`SaveStore.save_profile`). `RunState` takes an optional `MetaBonus` (slots, gold, HP/attack share, shop discount, permanent star stat bonus) and the chosen starting heroes; the bonus is saved with the run. Screens: `run_hub.gd` (from the main menu), `run_squad_pick.gd`; `run_over.gd` pays the Shards once. Checked in `tools/check_meta.gd`.
 
+The Collection screen (`run_hub`) is hidden from the main menu, pending the owner's decision to delete the meta code. Still depending on meta: difficulty unlock (`run_difficulty.gd`), squad pick (`run_squad_pick.gd`), the Shard payout in `run_over.gd`, and the `MetaBonus` in `RunState`.
+
 Screens (`game/run_ui/, built in code on a shared `RunScreen` base): difficulty pick, map, reward,
 run over (the hub screen with shop and bench comes from spec 04). `RunSession` (static, memory only) holds the current `RunState`. Fight nodes load the normal
 battle scene; when `RunSession.state` is set, `battle.gd` builds its sim with `run_state.start_battle()`,

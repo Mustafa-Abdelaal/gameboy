@@ -29,7 +29,7 @@ Between fights you stand in a **hub**. At the top is the node map, where you pic
 1. It always exists. You can open it in the hub at any time between nodes.
 2. It shows **5 random offers** drawn from the pool. Each offer is one copy of one character. Higher-rarity characters show up less often (weights in `content/run/`).
 3. Buying an offer moves one copy from the pool to your bench and empties that offer slot.
-4. **Refresh** costs 1 gold and gives 5 new offers. If you buy all 5, the shop refreshes by itself for free.
+4. **Refresh**: the shop gets 5 new offers for free after every node, and also when you buy all 5. An extra refresh in between is optional and costs 1 gold.
 5. A bought copy needs a free bench slot. With a full bench you cannot buy.
 
 ## Merging

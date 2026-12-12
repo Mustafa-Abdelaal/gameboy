@@ -26,7 +26,7 @@ extends RefCounted
 ##   can_buy_offer(slot) -> bool             slot has an offer, enough gold, bench has room, copy in pool
 ##   buy_offer(slot) -> bool                 pays, moves the copy pool -> bench, merges, auto-refreshes
 ##                                           (free) when every offer is bought
-##   can_refresh() / refresh_shop() -> bool  costs refresh_cost gold
+##   can_refresh() / refresh_shop() -> bool  optional extra refresh, costs refresh_cost gold (offers also refresh free after every node)
 ##   sell_hero(place, index) -> bool         pays sell_value (price x base copies in it); never refills the pool
 ##   move_hero(from_place, from_i, to_place, to_i) -> bool    RunTeam.Place.BENCH / BOARD; swaps if taken
 ##   all_heroes() -> Array[OwnedHero]        board first, then bench
@@ -266,6 +266,7 @@ func finish_node() -> void:
 		return
 	_node_open = false
 	nodes_cleared += 1
+	shop.refresh(pool, _rng, rarity_boost)  # free new offers after every node
 
 
 ## The open reward node: pays reward_gold, with reward_item_shop_chance sets item_shop_open, adds

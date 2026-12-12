@@ -46,7 +46,7 @@ extends Resource
 @export var pool_copies: int = 0
 ## Offers shown in the shop.
 @export var shop_size: int = 0
-## Gold for a manual refresh (refreshing after buying every offer is free).
+## Gold for the optional extra refresh. New offers also come free after every node and after buying every offer.
 @export var refresh_cost: int = 0
 ## Shop draw weights of a rarity-1 and a rarity-3 offer (a rarity is picked first, then a character).
 @export var weight_rarity_1: float = 0.0

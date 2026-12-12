@@ -73,6 +73,18 @@ func test_refresh_costs_gold_and_fails_without_it() -> void:
 	assert_int(run.gold).is_equal(0)
 
 
+func test_finishing_a_node_redraws_the_shop_for_free() -> void:
+	var run := _run()
+	run.gold = 5
+	var first := run.shop.to_array()
+	var node := run.available_nodes()[0]
+	assert_bool(run.choose_node(node.id)).is_true()
+	run.finish_node()
+	assert_int(run.gold).is_equal(5)
+	assert_int(run.shop_offers().size()).is_equal(config.shop_size)
+	assert_array(run.shop.to_array()).is_not_equal(first)
+
+
 func test_buying_every_offer_refreshes_for_free() -> void:
 	var run := _run()
 	run.gold = 1000
