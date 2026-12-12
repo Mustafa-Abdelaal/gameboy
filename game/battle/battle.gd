@@ -743,7 +743,7 @@ func _present(ev: BattleEvent) -> void:
 					else:
 						fx.ultimate(_style_for(ev.source, ev.move), uv.global_position, uv.chest_position())
 			if _style_for(ev.source, ev.move).kind == EffectStyle.Kind.SLASH:
-				_sfx(&"swing")
+				_sfx(&"swing_heavy" if ev.move != null and ev.move.kind == MoveData.Kind.HEAVY else &"swing")
 			await _lunge(ev)
 		BattleEvent.Type.TURN_SKIPPED:
 			await _return_lunger()
@@ -1031,6 +1031,7 @@ func _style_for(unit: Combatant, move: MoveData) -> EffectStyle:
 		style = config.default_hero_style if unit.is_party() else config.default_enemy_style
 	return style
 
+	_sfx(&"boss_break")
 
 ## Muzzle flash, tracer, sparks, shake and so on for one landed hit.
 func _hit_effects(ev: BattleEvent) -> void:

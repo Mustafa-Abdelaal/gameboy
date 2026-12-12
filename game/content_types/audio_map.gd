@@ -14,12 +14,18 @@ extends Resource
 @export var back_button_names: Array[String] = []
 ## Seconds to crossfade between two music tracks.
 @export var music_fade_time: float = 1.0  # tune-ok
-## Music bus is this many dB quieter on the end screen.
+## Music bus is this many dB quieter on the end screen and under sounds with duck_seconds.
 @export var duck_db: float = -12.0  # tune-ok
 ## How many sound effects can play at the same moment.
 @export var pool_size: int = 12  # tune-ok
 ## Seconds before the same hover sound may repeat (stops buzzing when sweeping the mouse).
 @export var hover_cooldown: float = 0.05  # tune-ok
+## Fixed level of each bus in dB, added under the player's volume sliders (Music and SFX sliders; UI follows SFX).
+@export var music_bus_db: float = -6.0  # tune-ok
+@export var sfx_bus_db: float = 0.0  # tune-ok
+@export var ui_bus_db: float = -4.0  # tune-ok
+## How fast (seconds) the music comes back after a duck.
+@export var duck_release: float = 0.6  # tune-ok
 
 
 func entry(key: StringName) -> AudioEntry:

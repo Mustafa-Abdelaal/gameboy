@@ -296,6 +296,7 @@ func _close_shop() -> void:
 func _on_node_chosen(id: int) -> void:
 	if not state.choose_node(id):
 		return
+	AudioHub.play(get_tree(), &"node_select")
 	match state.current().kind:
 		RunNode.Kind.REWARD:
 			_go(RunSession.REWARD_SCENE)

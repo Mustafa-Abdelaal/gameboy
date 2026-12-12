@@ -102,6 +102,7 @@ func _offer_card(slot: int, offer: WeaponData) -> Control:
 func _on_buy(slot: int) -> void:
 	_message = ""
 	if state.buy_weapon_offer(slot):
+		AudioHub.play(get_tree(), &"shop_buy")
 		RunSession.save()
 	_rebuild()
 

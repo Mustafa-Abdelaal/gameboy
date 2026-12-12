@@ -299,6 +299,15 @@ static func _check_audio(map: AudioMap, problems: PackedStringArray) -> void:
 		keys[e.key] = true
 		if not ResourceLoader.exists(e.path):
 			problems.append("audio map: %s: file %s does not exist" % [e.key, e.path])
+		for v in e.variants:
+			if not ResourceLoader.exists(v):
+				problems.append("audio map: %s: variant file %s does not exist" % [e.key, v])
+		if e.bus != &"SFX" and e.bus != &"UI":
+			problems.append("audio map: %s: bus must be SFX or UI" % e.key)
+	for e in map.sounds:
+		for layer in e.layers:
+			if not keys.has(layer):
+				problems.append("audio map: %s: layer %s is not a sound" % [e.key, layer])
 	for kind in map.kind_sounds:
 		if not EffectStyle.Kind.has(String(kind)):
 			problems.append("audio map: kind_sounds has unknown attack kind %s" % kind)
@@ -309,7 +318,7 @@ static func _check_audio(map: AudioMap, problems: PackedStringArray) -> void:
 			problems.append("audio map: scene_music scene %s does not exist" % scene)
 		if not keys.has(StringName(map.scene_music[scene])):
 			problems.append("audio map: scene_music[%s] names a missing sound" % scene)
-	for key in [&"ui_click", &"ui_hover", &"ui_back"]:
+	for key in [&"ui_click", &"ui_hover", &"ui_back", &"ui_confirm", &"shop_buy", &"node_select", &"boss_break"]:
 		if not keys.has(key):
 			problems.append("audio map: sound %s is required" % key)
 
@@ -758,3 +767,7 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		problems.append("%s: autoplay_time_scale must be at least 1" % _label(p))
 	if p.camera_position.is_equal_approx(p.camera_look_at):
 		problems.append("%s: camera_position and camera_look_at must differ" % _label(p))
+	if p.cam_fov <= 0 or p.cam_back <= 0 or p.cam_blend_time < 0 or p.actor_fade_time < 0 or p.actor_pop_scale <= 0:
+		problems.append("%s: cam_fov, cam_back and actor_pop_scale must be above 0; cam_blend_time and actor_fade_time must not be negative" % _label(p))
+	if p.cam_look_share < 0 or p.cam_look_share > 1 or p.cam_pick_look_share < 0 or p.cam_pick_look_share > 1 or p.cam_attack_look_share < 0 or p.cam_attack_look_share > 1:
+		problems.append("%s: the cam_*_share values must be between 0 and 1" % _label(p))

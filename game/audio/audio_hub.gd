@@ -6,10 +6,13 @@ extends Node
 ##
 ##   AudioHub.play(tree, &"ui_click")
 ##
-## Buses (made in code): Music and SFX, both sent to Master. Volumes are linear 0..1.
+## Buses (made in code): Music, SFX and UI, all sent to Master. Volumes are linear 0..1. The sliders set
+## Master, Music and SFX; UI follows SFX. Fixed bus levels, variants, layers, cooldowns and ducking come
+## from the map (AudioMap / AudioEntry).
 
 const MUSIC_BUS := &"Music"
 const SFX_BUS := &"SFX"
+const UI_BUS := &"UI"
 
 static var _hub: AudioHub
 ## Counts plays; for debug checks only.
@@ -28,6 +31,9 @@ var _music_key := &""
 var _streams := {}  # key -> AudioStream
 var _ducked := false
 var _last_hover := 0.0
+var _last_played := {}  # key -> msec of the last play (cooldowns)
+var _last_variant := {}  # key -> index of the last variant picked
+var _duck_until := 0
 
 
 ## The hub for this tree, created on first use. Safe to call from any _ready.
@@ -50,6 +56,7 @@ func _ready() -> void:
 	map = registry.audio() if registry != null else null
 	_make_bus(MUSIC_BUS)
 	_make_bus(SFX_BUS)
+	_make_bus(UI_BUS)
 	var pool_size := map.pool_size if map != null else 8  # tune-ok
 	for i in maxi(pool_size, 1):
 		var p := AudioStreamPlayer.new()
@@ -92,9 +99,13 @@ func apply_volumes() -> void:
 	if not is_inside_tree():
 		return  # _ready applies them
 	AudioServer.set_bus_volume_db(0, linear_to_db(master_volume))
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(SFX_BUS), linear_to_db(sfx_volume))
-	var duck := map.duck_db if (map != null and _ducked) else 0.0
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(MUSIC_BUS), linear_to_db(music_volume) + duck)
+	var sfx_db := map.sfx_bus_db if map != null else 0.0
+	var ui_db := map.ui_bus_db if map != null else 0.0
+	var music_db := map.music_bus_db if map != null else 0.0
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(SFX_BUS), linear_to_db(sfx_volume) + sfx_db)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(UI_BUS), linear_to_db(sfx_volume) + ui_db)
+	var duck := map.duck_db if (map != null and (_ducked or _duck_until > Time.get_ticks_msec())) else 0.0
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(MUSIC_BUS), linear_to_db(music_volume) + music_db + duck)
 
 
 func set_ducked(on: bool) -> void:
@@ -106,22 +117,56 @@ func play_sfx(key: StringName) -> void:
 	if map == null or not is_inside_tree():
 		return
 	var entry := map.entry(key)
-	var stream := _stream_for(entry)
-	if stream == null:
+	if entry == null:
 		return
+	var now := Time.get_ticks_msec()
+	var cooldown := entry.cooldown
 	if key == &"ui_hover":
-		var now := Time.get_ticks_msec() / 1000.0
-		if now - _last_hover < map.hover_cooldown:
-			return
-		_last_hover = now
-	var player := _free_player()
-	player.stream = stream
-	player.volume_db = entry.volume_db
-	player.pitch_scale = 1.0 + randf_range(-entry.pitch_random, entry.pitch_random)
-	player.play()
+		cooldown = maxf(cooldown, map.hover_cooldown)
+	if cooldown > 0.0 and now - int(_last_played.get(key, -1000000)) < int(cooldown * 1000.0):  # tune-ok
+		return
+	if not _play_entry(entry, true):
+		return
+	_last_played[key] = now
+	if entry.duck_seconds > 0.0:
+		_duck_until = maxi(_duck_until, now + int(entry.duck_seconds * 1000.0))  # tune-ok
+		apply_volumes()
+		get_tree().create_timer(entry.duck_seconds + map.duck_release).timeout.connect(apply_volumes)
 	play_count += 1
 	if log_plays:
 		print("audio: play ", key)
+
+
+## Plays one entry (and, when `with_layers`, its layers). False when the entry has no loadable sound.
+func _play_entry(entry: AudioEntry, with_layers: bool) -> bool:
+	var stream := _pick_stream(entry)
+	if stream == null:
+		return false
+	var player := _free_player()
+	player.stream = stream
+	player.bus = entry.bus
+	player.volume_db = entry.volume_db - randf() * entry.volume_random_db
+	player.pitch_scale = 1.0 + randf_range(-entry.pitch_random, entry.pitch_random)
+	player.play()
+	if with_layers:
+		for layer_key in entry.layers:
+			var layer := map.entry(layer_key)
+			if layer != null:
+				_play_entry(layer, false)
+	return true
+
+
+## One of the entry's files (path + variants), never the same one twice in a row.
+func _pick_stream(entry: AudioEntry) -> AudioStream:
+	var paths: Array[String] = [entry.path]
+	paths.append_array(entry.variants)
+	var index := 0
+	if paths.size() > 1:
+		index = randi() % paths.size()
+		if index == int(_last_variant.get(entry.key, -1)):
+			index = (index + 1) % paths.size()
+		_last_variant[entry.key] = index
+	return _stream_for_path(paths[index])
 
 
 func _free_player() -> AudioStreamPlayer:
@@ -170,14 +215,24 @@ func _loop_again(player: AudioStreamPlayer) -> void:
 
 
 func _stream_for(entry: AudioEntry, loop := false) -> AudioStream:
-	if entry == null or entry.path.is_empty():
+	if entry == null:
 		return null
-	var cache_key := "%s|%s" % [entry.path, loop]
+	return _stream_for_path(entry.path, loop)
+
+
+func _stream_for_path(path: String, loop := false) -> AudioStream:
+	if path.is_empty():
+		return null
+	var cache_key := "%s|%s" % [path, loop]
 	if _streams.has(cache_key):
 		return _streams[cache_key]
 	var stream: AudioStream = null
-	if ResourceLoader.exists(entry.path):
-		stream = load(entry.path) as AudioStream
+	if ResourceLoader.exists(path):
+		stream = load(path) as AudioStream
+	if stream is AudioStreamOggVorbis and loop:
+		var ogg := (stream as AudioStreamOggVorbis).duplicate() as AudioStreamOggVorbis
+		ogg.loop = true
+		stream = ogg
 	if stream is AudioStreamWAV and loop:
 		var wav := (stream as AudioStreamWAV).duplicate() as AudioStreamWAV
 		var bytes_per_sample := 2 if wav.format == AudioStreamWAV.FORMAT_16_BITS else 1

@@ -9,228 +9,440 @@ key = &"bleed_tick"
 path = "res://assets/audio/sfx/bleed_tick.wav"
 volume_db = -6.0
 pitch_random = 0.08
+cooldown = 0.15
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("2_ent")
-key = &"buff_up"
-path = "res://assets/audio/sfx/buff_up.wav"
-volume_db = -6.0
-pitch_random = 0.0
+key = &"boss_break"
+path = "res://assets/audio/sfx/kenney/impactGlass_heavy_000.ogg"
+volume_db = -2.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/kenney/impactGlass_heavy_001.ogg", "res://assets/audio/sfx/kenney/impactGlass_heavy_002.ogg"])
+layers = Array[StringName]([&"hit_crit", &"layer_ultimate_blast"])
+cooldown = 0.5
+duck_seconds = 1.2
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("2_ent")
-key = &"debuff_down"
-path = "res://assets/audio/sfx/debuff_down.wav"
-volume_db = -6.0
-pitch_random = 0.0
+key = &"buff_up"
+path = "res://assets/audio/sfx/kenney/phaserUp2.ogg"
+volume_db = -8.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/kenney/powerUp3.ogg"])
+layers = Array[StringName]([&"glass_001"])
+cooldown = 0.1
 
 [sub_resource type="Resource" id="e3"]
+script = ExtResource("2_ent")
+key = &"debuff_down"
+path = "res://assets/audio/sfx/kenney/phaserDown2.ogg"
+volume_db = -8.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/kenney/lowDown.ogg"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="e4"]
 script = ExtResource("2_ent")
 key = &"defeat"
 path = "res://assets/audio/sfx/defeat.wav"
 volume_db = 0.0
 pitch_random = 0.0
-
-[sub_resource type="Resource" id="e4"]
-script = ExtResource("2_ent")
-key = &"enemy_bite"
-path = "res://assets/audio/sfx/enemy_bite.wav"
-volume_db = 0.0
-pitch_random = 0.06
+duck_seconds = 3.0
 
 [sub_resource type="Resource" id="e5"]
 script = ExtResource("2_ent")
-key = &"enemy_defeat"
-path = "res://assets/audio/sfx/enemy_defeat.wav"
-volume_db = 0.0
-pitch_random = 0.0
+key = &"enemy_bite"
+path = "res://assets/audio/sfx/kenney/impactSoft_heavy_000.ogg"
+volume_db = -3.0
+pitch_random = 0.06
+variants = Array[String](["res://assets/audio/sfx/kenney/impactSoft_heavy_001.ogg", "res://assets/audio/sfx/kenney/impactSoft_heavy_002.ogg"])
+layers = Array[StringName]([&"layer_enemy_bite"])
+cooldown = 0.08
 
 [sub_resource type="Resource" id="e6"]
+script = ExtResource("2_ent")
+key = &"enemy_defeat"
+path = "res://assets/audio/sfx/kenney/impactSoft_heavy_001.ogg"
+volume_db = -3.0
+pitch_random = 0.04
+variants = Array[String](["res://assets/audio/sfx/kenney/impactMining_000.ogg"])
+layers = Array[StringName]([&"layer_enemy_defeat"])
+cooldown = 0.15
+
+[sub_resource type="Resource" id="e7"]
 script = ExtResource("2_ent")
 key = &"enemy_growl"
 path = "res://assets/audio/sfx/enemy_growl.wav"
 volume_db = -6.0
 pitch_random = 0.08
+cooldown = 0.3
 
-[sub_resource type="Resource" id="e7"]
+[sub_resource type="Resource" id="e8"]
 script = ExtResource("2_ent")
 key = &"enemy_spit"
 path = "res://assets/audio/sfx/enemy_spit.wav"
 volume_db = 0.0
 pitch_random = 0.06
 
-[sub_resource type="Resource" id="e8"]
-script = ExtResource("2_ent")
-key = &"enemy_stomp"
-path = "res://assets/audio/sfx/enemy_stomp.wav"
-volume_db = 0.0
-pitch_random = 0.05
-
 [sub_resource type="Resource" id="e9"]
 script = ExtResource("2_ent")
-key = &"heal"
-path = "res://assets/audio/sfx/heal.wav"
-volume_db = 0.0
-pitch_random = 0.0
+key = &"enemy_stomp"
+path = "res://assets/audio/sfx/kenney/impactWood_heavy_000.ogg"
+volume_db = -2.0
+pitch_random = 0.05
+variants = Array[String](["res://assets/audio/sfx/kenney/impactWood_heavy_001.ogg", "res://assets/audio/sfx/kenney/impactWood_heavy_002.ogg"])
+layers = Array[StringName]([&"layer_enemy_stomp"])
+cooldown = 0.12
 
 [sub_resource type="Resource" id="e10"]
 script = ExtResource("2_ent")
-key = &"hero_defeat"
-path = "res://assets/audio/sfx/hero_defeat.wav"
-volume_db = 0.0
-pitch_random = 0.0
+key = &"glass_001"
+path = "res://assets/audio/sfx/kenney/glass_001.ogg"
+volume_db = -12.0
+pitch_random = 0.03
 
 [sub_resource type="Resource" id="e11"]
 script = ExtResource("2_ent")
-key = &"hit_crit"
-path = "res://assets/audio/sfx/hit_crit.wav"
-volume_db = -2.0
-pitch_random = 0.04
+key = &"heal"
+path = "res://assets/audio/sfx/kenney/glass_003.ogg"
+volume_db = -6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/kenney/glass_005.ogg"])
+layers = Array[StringName]([&"layer_heal"])
+cooldown = 0.1
 
 [sub_resource type="Resource" id="e12"]
 script = ExtResource("2_ent")
-key = &"hit_heavy"
-path = "res://assets/audio/sfx/hit_heavy.wav"
-volume_db = -2.0
-pitch_random = 0.06
+key = &"hero_defeat"
+path = "res://assets/audio/sfx/kenney/impactPunch_heavy_000.ogg"
+volume_db = -3.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/kenney/impactMining_001.ogg"])
+layers = Array[StringName]([&"layer_hero_defeat"])
+cooldown = 0.15
 
 [sub_resource type="Resource" id="e13"]
 script = ExtResource("2_ent")
-key = &"hit_light"
-path = "res://assets/audio/sfx/hit_light.wav"
-volume_db = -4.0
-pitch_random = 0.08
+key = &"hit_crit"
+path = "res://assets/audio/sfx/kenney/impactMetal_heavy_000.ogg"
+volume_db = -3.0
+pitch_random = 0.04
+variants = Array[String](["res://assets/audio/sfx/kenney/impactMetal_heavy_001.ogg", "res://assets/audio/sfx/kenney/impactMetal_heavy_002.ogg"])
+layers = Array[StringName]([&"layer_hit_crit", &"hit_heavy_body"])
+cooldown = 0.1
 
 [sub_resource type="Resource" id="e14"]
 script = ExtResource("2_ent")
-key = &"hit_shield"
-path = "res://assets/audio/sfx/hit_shield.wav"
-volume_db = 0.0
-pitch_random = 0.06
+key = &"hit_heavy"
+path = "res://assets/audio/sfx/kenney/impactPunch_heavy_000.ogg"
+volume_db = -3.0
+pitch_random = 0.05
+variants = Array[String](["res://assets/audio/sfx/kenney/impactPunch_heavy_001.ogg", "res://assets/audio/sfx/kenney/impactPunch_heavy_002.ogg", "res://assets/audio/sfx/kenney/impactPunch_heavy_003.ogg"])
+layers = Array[StringName]([&"layer_hit_heavy"])
+volume_random_db = 1.0
+cooldown = 0.08
 
 [sub_resource type="Resource" id="e15"]
+script = ExtResource("2_ent")
+key = &"hit_heavy_body"
+path = "res://assets/audio/sfx/kenney/impactPunch_heavy_001.ogg"
+volume_db = -4.0
+pitch_random = 0.05
+
+[sub_resource type="Resource" id="e16"]
+script = ExtResource("2_ent")
+key = &"hit_light"
+path = "res://assets/audio/sfx/kenney/impactSoft_medium_000.ogg"
+volume_db = -5.0
+pitch_random = 0.06
+variants = Array[String](["res://assets/audio/sfx/kenney/impactSoft_medium_001.ogg", "res://assets/audio/sfx/kenney/impactSoft_medium_002.ogg", "res://assets/audio/sfx/kenney/impactPunch_medium_000.ogg", "res://assets/audio/sfx/kenney/impactPunch_medium_001.ogg", "res://assets/audio/sfx/kenney/impactPunch_medium_002.ogg"])
+volume_random_db = 2.0
+cooldown = 0.04
+
+[sub_resource type="Resource" id="e17"]
+script = ExtResource("2_ent")
+key = &"hit_shield"
+path = "res://assets/audio/sfx/kenney/impactPlate_heavy_000.ogg"
+volume_db = -4.0
+pitch_random = 0.05
+variants = Array[String](["res://assets/audio/sfx/kenney/impactPlate_heavy_001.ogg", "res://assets/audio/sfx/kenney/impactPlate_heavy_002.ogg"])
+volume_random_db = 1.0
+cooldown = 0.08
+
+[sub_resource type="Resource" id="e18"]
+script = ExtResource("2_ent")
+key = &"layer_enemy_bite"
+path = "res://assets/audio/sfx/enemy_bite.wav"
+volume_db = -8.0
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="e19"]
+script = ExtResource("2_ent")
+key = &"layer_enemy_defeat"
+path = "res://assets/audio/sfx/enemy_defeat.wav"
+volume_db = -8.0
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="e20"]
+script = ExtResource("2_ent")
+key = &"layer_enemy_stomp"
+path = "res://assets/audio/sfx/enemy_stomp.wav"
+volume_db = -8.0
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="e21"]
+script = ExtResource("2_ent")
+key = &"layer_heal"
+path = "res://assets/audio/sfx/heal.wav"
+volume_db = -5.0
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="e22"]
+script = ExtResource("2_ent")
+key = &"layer_hero_defeat"
+path = "res://assets/audio/sfx/hero_defeat.wav"
+volume_db = -8.0
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="e23"]
+script = ExtResource("2_ent")
+key = &"layer_hit_crit"
+path = "res://assets/audio/sfx/hit_crit.wav"
+volume_db = -6.0
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="e24"]
+script = ExtResource("2_ent")
+key = &"layer_hit_heavy"
+path = "res://assets/audio/sfx/hit_heavy.wav"
+volume_db = -8.0
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="e25"]
+script = ExtResource("2_ent")
+key = &"layer_ultimate_blast"
+path = "res://assets/audio/sfx/ultimate_blast.wav"
+volume_db = -3.0
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="e26"]
+script = ExtResource("2_ent")
+key = &"layer_ultimate_charge"
+path = "res://assets/audio/sfx/ultimate_charge.wav"
+volume_db = -4.0
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="e27"]
+script = ExtResource("2_ent")
+key = &"node_select"
+path = "res://assets/audio/sfx/kenney/maximize_003.ogg"
+volume_db = -6.0
+pitch_random = 0.04
+variants = Array[String](["res://assets/audio/sfx/kenney/maximize_006.ogg"])
+layers = Array[StringName]([&"ui_hover"])
+cooldown = 0.1
+bus = &"UI"
+
+[sub_resource type="Resource" id="e28"]
 script = ExtResource("2_ent")
 key = &"pistol_reload"
 path = "res://assets/audio/sfx/pistol_reload.wav"
 volume_db = -6.0
 pitch_random = 0.0
 
-[sub_resource type="Resource" id="e16"]
+[sub_resource type="Resource" id="e29"]
 script = ExtResource("2_ent")
 key = &"pistol_shot"
 path = "res://assets/audio/sfx/pistol_shot.wav"
 volume_db = -4.0
 pitch_random = 0.06
+volume_random_db = 2.0
+cooldown = 0.05
 
-[sub_resource type="Resource" id="e17"]
+[sub_resource type="Resource" id="e30"]
+script = ExtResource("2_ent")
+key = &"shop_buy"
+path = "res://assets/audio/sfx/kenney/select_006.ogg"
+volume_db = -4.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/kenney/select_007.ogg"])
+layers = Array[StringName]([&"skill_point"])
+cooldown = 0.1
+bus = &"UI"
+
+[sub_resource type="Resource" id="e31"]
 script = ExtResource("2_ent")
 key = &"skill_point"
 path = "res://assets/audio/sfx/skill_point.wav"
-volume_db = -8.0
-pitch_random = 0.04
+volume_db = -6.0
+pitch_random = 0.03
+cooldown = 0.08
 
-[sub_resource type="Resource" id="e18"]
+[sub_resource type="Resource" id="e32"]
 script = ExtResource("2_ent")
 key = &"slash"
-path = "res://assets/audio/sfx/slash.wav"
-volume_db = 0.0
+path = "res://assets/audio/sfx/swoosh/slash_a.wav"
+volume_db = -5.0
 pitch_random = 0.06
+variants = Array[String](["res://assets/audio/sfx/swoosh/slash_b.wav", "res://assets/audio/sfx/swoosh/slash_c.wav"])
+volume_random_db = 2.0
+cooldown = 0.05
 
-[sub_resource type="Resource" id="e19"]
+[sub_resource type="Resource" id="e33"]
 script = ExtResource("2_ent")
 key = &"status_apply"
-path = "res://assets/audio/sfx/status_apply.wav"
-volume_db = -6.0
-pitch_random = 0.0
+path = "res://assets/audio/sfx/kenney/glitch_001.ogg"
+volume_db = -9.0
+pitch_random = 0.05
+variants = Array[String](["res://assets/audio/sfx/kenney/glitch_003.ogg"])
+cooldown = 0.08
 
-[sub_resource type="Resource" id="e20"]
+[sub_resource type="Resource" id="e34"]
 script = ExtResource("2_ent")
 key = &"swap"
-path = "res://assets/audio/sfx/swap.wav"
-volume_db = -6.0
-pitch_random = 0.0
+path = "res://assets/audio/sfx/kenney/switch_004.ogg"
+volume_db = -8.0
+pitch_random = 0.05
+variants = Array[String](["res://assets/audio/sfx/kenney/toggle_002.ogg"])
+layers = Array[StringName]([&"ui_hover"])
+cooldown = 0.1
 
-[sub_resource type="Resource" id="e21"]
+[sub_resource type="Resource" id="e35"]
 script = ExtResource("2_ent")
 key = &"swing"
-path = "res://assets/audio/sfx/swing.wav"
-volume_db = 0.0
+path = "res://assets/audio/sfx/swoosh/swing_light_a.wav"
+volume_db = -6.0
 pitch_random = 0.06
+variants = Array[String](["res://assets/audio/sfx/swoosh/swing_light_b.wav", "res://assets/audio/sfx/swoosh/swing_light_c.wav"])
+volume_random_db = 2.0
+cooldown = 0.06
 
-[sub_resource type="Resource" id="e22"]
+[sub_resource type="Resource" id="e36"]
+script = ExtResource("2_ent")
+key = &"swing_heavy"
+path = "res://assets/audio/sfx/swoosh/swing_heavy_a.wav"
+volume_db = -3.0
+pitch_random = 0.05
+variants = Array[String](["res://assets/audio/sfx/swoosh/swing_heavy_b.wav", "res://assets/audio/sfx/swoosh/swing_heavy_c.wav"])
+volume_random_db = 1.0
+cooldown = 0.12
+
+[sub_resource type="Resource" id="e37"]
 script = ExtResource("2_ent")
 key = &"turn_start"
-path = "res://assets/audio/sfx/turn_start.wav"
-volume_db = -14.0
-pitch_random = 0.03
+path = "res://assets/audio/sfx/kenney/switch_002.ogg"
+volume_db = -12.0
+pitch_random = 0.04
+variants = Array[String](["res://assets/audio/sfx/kenney/switch_004.ogg", "res://assets/audio/sfx/kenney/toggle_001.ogg"])
+volume_random_db = 2.0
+cooldown = 0.2
 
-[sub_resource type="Resource" id="e23"]
+[sub_resource type="Resource" id="e38"]
 script = ExtResource("2_ent")
 key = &"ui_back"
-path = "res://assets/audio/sfx/ui_back.wav"
-volume_db = 0.0
-pitch_random = 0.0
+path = "res://assets/audio/sfx/kenney/back_001.ogg"
+volume_db = -6.0
+pitch_random = 0.04
+variants = Array[String](["res://assets/audio/sfx/kenney/back_002.ogg", "res://assets/audio/sfx/kenney/back_003.ogg", "res://assets/audio/sfx/kenney/back_004.ogg"])
+volume_random_db = 2.0
+cooldown = 0.05
+bus = &"UI"
 
-[sub_resource type="Resource" id="e24"]
+[sub_resource type="Resource" id="e39"]
 script = ExtResource("2_ent")
 key = &"ui_click"
-path = "res://assets/audio/sfx/ui_click.wav"
-volume_db = -4.0
-pitch_random = 0.03
+path = "res://assets/audio/sfx/kenney/click_001.ogg"
+volume_db = -6.0
+pitch_random = 0.04
+variants = Array[String](["res://assets/audio/sfx/kenney/click_002.ogg", "res://assets/audio/sfx/kenney/click_003.ogg", "res://assets/audio/sfx/kenney/click_004.ogg", "res://assets/audio/sfx/kenney/click_005.ogg"])
+volume_random_db = 2.0
+cooldown = 0.03
+bus = &"UI"
 
-[sub_resource type="Resource" id="e25"]
+[sub_resource type="Resource" id="e40"]
+script = ExtResource("2_ent")
+key = &"ui_confirm"
+path = "res://assets/audio/sfx/kenney/confirmation_001.ogg"
+volume_db = -6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/kenney/confirmation_002.ogg", "res://assets/audio/sfx/kenney/confirmation_003.ogg", "res://assets/audio/sfx/kenney/confirmation_004.ogg"])
+cooldown = 0.08
+bus = &"UI"
+
+[sub_resource type="Resource" id="e41"]
+script = ExtResource("2_ent")
+key = &"ui_error"
+path = "res://assets/audio/sfx/kenney/error_001.ogg"
+volume_db = -8.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/kenney/error_002.ogg"])
+cooldown = 0.15
+bus = &"UI"
+
+[sub_resource type="Resource" id="e42"]
 script = ExtResource("2_ent")
 key = &"ui_hover"
-path = "res://assets/audio/sfx/ui_hover.wav"
-volume_db = -10.0
-pitch_random = 0.03
+path = "res://assets/audio/sfx/kenney/tick_001.ogg"
+volume_db = -14.0
+pitch_random = 0.05
+variants = Array[String](["res://assets/audio/sfx/kenney/tick_002.ogg", "res://assets/audio/sfx/kenney/tick_004.ogg"])
+volume_random_db = 3.0
+bus = &"UI"
 
-[sub_resource type="Resource" id="e26"]
+[sub_resource type="Resource" id="e43"]
 script = ExtResource("2_ent")
 key = &"ultimate_blast"
-path = "res://assets/audio/sfx/ultimate_blast.wav"
-volume_db = -2.0
-pitch_random = 0.0
+path = "res://assets/audio/sfx/kenney/phaseJump3.ogg"
+volume_db = -3.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/kenney/zapThreeToneUp.ogg"])
+layers = Array[StringName]([&"layer_ultimate_blast", &"hit_heavy_body"])
+cooldown = 0.5
+duck_seconds = 1.6
 
-[sub_resource type="Resource" id="e27"]
+[sub_resource type="Resource" id="e44"]
 script = ExtResource("2_ent")
 key = &"ultimate_charge"
-path = "res://assets/audio/sfx/ultimate_charge.wav"
-volume_db = -4.0
-pitch_random = 0.0
+path = "res://assets/audio/sfx/kenney/powerUp7.ogg"
+volume_db = -5.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/kenney/powerUp11.ogg", "res://assets/audio/sfx/kenney/phaserUp5.ogg"])
+layers = Array[StringName]([&"layer_ultimate_charge"])
+cooldown = 0.3
 
-[sub_resource type="Resource" id="e28"]
+[sub_resource type="Resource" id="e45"]
 script = ExtResource("2_ent")
 key = &"victory"
 path = "res://assets/audio/sfx/victory.wav"
 volume_db = 0.0
 pitch_random = 0.0
+duck_seconds = 3.5
 
-[sub_resource type="Resource" id="e29"]
+[sub_resource type="Resource" id="e46"]
 script = ExtResource("2_ent")
 key = &"wave_start"
 path = "res://assets/audio/sfx/wave_start.wav"
 volume_db = -6.0
 pitch_random = 0.0
 
-[sub_resource type="Resource" id="e30"]
+[sub_resource type="Resource" id="e47"]
 script = ExtResource("2_ent")
 key = &"battle_loop"
-path = "res://assets/audio/music/battle_loop.wav"
-volume_db = -12.0
+path = "res://assets/audio/music/battle_fight_looped.ogg"
+volume_db = -4.0
 pitch_random = 0.0
 
-[sub_resource type="Resource" id="e31"]
+[sub_resource type="Resource" id="e48"]
 script = ExtResource("2_ent")
 key = &"menu_loop"
-path = "res://assets/audio/music/menu_loop.wav"
-volume_db = -12.0
+path = "res://assets/audio/music/menu_grasslands.ogg"
+volume_db = -6.0
 pitch_random = 0.0
 
 [resource]
 script = ExtResource("1_map")
 id = &"audio"
-sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31")])
+sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48")])
 kind_sounds = {
 "GUN": &"pistol_shot",
 "SLASH": &"slash",
@@ -245,7 +457,11 @@ scene_music = {
 "res://game/battle/battle.tscn": &"battle_loop"
 }
 back_button_names = Array[String](["BackButton", "CloseButton", "ResumeButton"])
-music_fade_time = 1.0
-duck_db = -12.0
+music_fade_time = 1.5
+duck_db = -10.0
 pool_size = 12
 hover_cooldown = 0.05
+music_bus_db = -6.0
+sfx_bus_db = 0.0
+ui_bus_db = -4.0
+duck_release = 0.6

@@ -149,6 +149,7 @@ func _buy_block(slot: int) -> String:
 
 func _on_buy(slot: int) -> void:
 	if _state.buy_offer(slot):
+		AudioHub.play(get_tree(), &"shop_buy")
 		changed.emit()
 		_build()
 
