@@ -1,0 +1,80 @@
+class_name HubPresentationConfig
+extends Resource
+## How the run hub looks: the compact node map strip, the 3D board seen from above, the bench
+## cards and the shop window. Presentation only: nothing here changes the rules. The values live in
+## content/presentation/hub_presentation.tres. Sizes are in design pixels (1920x1080 at 16:9).
+
+@export var id: StringName
+
+@export_group("Layout")
+## Height of the node map strip at the top.
+@export var map_strip_height: float
+@export var section_gap: int
+
+@export_group("Map strip")
+@export var map_column_width: float
+@export var map_row_height: float
+@export var map_button_size: Vector2
+@export var map_font_size: int
+@export var map_link_width: float
+
+@export_group("Board camera and light")
+## 0 looks straight along the ground, 90 straight down. The hub looks down at 55 to 70.
+@export var camera_pitch_degrees: float
+@export var camera_distance: float
+@export var camera_fov: float
+## Added to the middle of the board to get the point the camera looks at.
+@export var camera_target: Vector3
+@export var sun_energy: float
+@export var sun_angle_degrees: Vector3
+@export var ambient_color: Color
+@export var ambient_energy: float
+@export var board_background_color: Color
+@export var floor_color: Color
+
+@export_group("Board tiles and heroes")
+@export var tile_size: float
+@export var tile_gap: float
+@export var tile_thickness: float
+## Distance between the middles of the front row and the back row.
+@export var row_gap: float
+## Free space between the end of the rows and the support tile.
+@export var support_gap: float
+@export var hero_scale: float
+## Turn of a hero around the up axis (0 faces away from the camera, 180 faces it).
+@export var hero_yaw_degrees: float
+## How far in front of a tile (towards the camera) its name tag is anchored.
+@export var tag_front_offset: float
+@export var tile_front_color: Color
+@export var tile_back_color: Color
+@export var tile_support_color: Color
+@export var tile_hover_color: Color
+@export var tile_selected_color: Color
+@export var tile_valid_color: Color
+## How much brighter an occupied tile is than an empty one (0 to 1).
+@export var tile_empty_dim: float
+@export var tag_font_size: int
+@export var caption_font_size: int
+@export var caption_color: Color
+
+@export_group("Cards")
+@export var bench_card_size: Vector2
+@export var shop_card_size: Vector2
+@export var icon_size: float
+@export var card_font_size: int
+@export var card_small_font_size: int
+@export var card_color: Color
+@export var card_empty_color: Color
+@export var card_selected_color: Color
+@export var card_corner_radius: int
+
+@export_group("Text and effects")
+@export var title_font_size: int
+@export var body_font_size: int
+@export var hint_font_size: int
+@export var gold_color: Color
+@export var message_font_size: int
+## Seconds the "merged!" or error message stays before it fades.
+@export var message_seconds: float
+@export var modal_dim_color: Color
+@export var modal_panel_color: Color

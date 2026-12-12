@@ -1,0 +1,86 @@
+extends Control
+## Gallery: a grid of every character's icon. Clicking one shows a slowly turning 3D
+## preview of its model and the same stats-and-moves panel the team select uses.
+
+const MENU_SCENE := "res://game/main/main_menu.tscn"
+const ICON_SIDE := 128.0
+const NAME_FONT_SIZE := 18
+const TILE_WIDTH := 170.0
+const PREVIEW_SIDE := Vector2i(420, 640)
+
+var _buttons: Dictionary = {}  # hero id -> Button
+
+@onready var _grid: GridContainer = %Grid
+@onready var _preview_holder: PanelContainer = %PreviewHolder
+@onready var _panel: CharacterPanel = %CharacterPanel
+@onready var _back: Button = %BackButton
+
+
+func _ready() -> void:
+	AudioHub.get_hub(get_tree()).play_music(&"menu_loop")
+	var heroes: Array[CharacterData] = []
+	for res in Content.registry.all_of(&"CharacterData"):
+		heroes.append(res as CharacterData)
+	heroes.sort_custom(func(a: CharacterData, b: CharacterData) -> bool: return a.id < b.id)
+	for hero in heroes:
+		_add_tile(hero)
+	_back.pressed.connect(func() -> void: get_tree().change_scene_to_file(MENU_SCENE))
+	if not heroes.is_empty():
+		_select(heroes[0])
+		_buttons[heroes[0].id].grab_focus.call_deferred()
+
+
+func _add_tile(hero: CharacterData) -> void:
+	var tile := Button.new()
+	tile.toggle_mode = true
+	tile.custom_minimum_size = Vector2(TILE_WIDTH, ICON_SIDE + 52.0)  # tune-ok
+	var box := VBoxContainer.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)  # tune-ok
+	var icon := CharacterIcon.make(hero, ICON_SIDE)
+	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(icon)
+	var label := Label.new()
+	label.text = hero.display_name
+	label.add_theme_font_size_override("font_size", NAME_FONT_SIZE)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(label)
+	tile.add_child(box)
+	tile.pressed.connect(_select.bind(hero))
+	_grid.add_child(tile)
+	_buttons[hero.id] = tile
+
+
+func _select(hero: CharacterData) -> void:
+	for id in _buttons:
+		_buttons[id].button_pressed = (id == hero.id)
+	_panel.show_hero(hero)
+	_show_preview(hero)
+
+
+## Replaces the 3D preview: a SubViewport with a PreviewStage (whole body, slow turntable).
+## A skin without a model shows a note instead.
+func _show_preview(hero: CharacterData) -> void:
+	for child in _preview_holder.get_children():
+		child.queue_free()
+	var container := SubViewportContainer.new()
+	container.stretch = true
+	container.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var viewport := SubViewport.new()
+	viewport.size = PREVIEW_SIDE
+	viewport.transparent_bg = true
+	viewport.own_world_3d = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	container.add_child(viewport)
+	_preview_holder.add_child(container)  # in the tree first: the stage measures the model
+	var stage := PreviewStage.new()
+	viewport.add_child(stage)
+	if stage.setup(hero.default_skin, false, true):
+		return
+	container.queue_free()
+	var note := Label.new()
+	note.text = "No 3D model for %s yet." % hero.display_name
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_preview_holder.add_child(note)

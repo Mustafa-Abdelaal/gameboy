@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="HubPresentationConfig" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/hub_presentation_config.gd" id="1_hub"]
+
+[resource]
+script = ExtResource("1_hub")
+id = &"hub"
+map_strip_height = 186.0
+section_gap = 10
+map_column_width = 170.0
+map_row_height = 58.0
+map_button_size = Vector2(140, 48)
+map_font_size = 21
+map_link_width = 3.0
+camera_pitch_degrees = 60.0
+camera_distance = 10.5
+camera_fov = 38.0
+camera_target = Vector3(0.0, 0.0, 0.9)
+sun_energy = 1.1
+sun_angle_degrees = Vector3(-55, -25, 0)
+ambient_color = Color(0.75, 0.78, 0.9, 1)
+ambient_energy = 0.7
+board_background_color = Color(0.1, 0.11, 0.16, 1)
+floor_color = Color(0.13, 0.14, 0.19, 1)
+tile_size = 2.0
+tile_gap = 0.55
+tile_thickness = 0.12
+row_gap = 3.5
+support_gap = 0.9
+hero_scale = 1.0
+hero_yaw_degrees = 160.0
+tag_front_offset = 0.1
+tile_front_color = Color(0.55, 0.28, 0.25, 1)
+tile_back_color = Color(0.26, 0.38, 0.6, 1)
+tile_support_color = Color(0.28, 0.5, 0.35, 1)
+tile_hover_color = Color(0.9, 0.9, 0.6, 1)
+tile_selected_color = Color(1, 0.85, 0.2, 1)
+tile_valid_color = Color(0.45, 0.9, 0.55, 1)
+tile_empty_dim = 0.55
+tag_font_size = 22
+caption_font_size = 22
+caption_color = Color(1, 1, 1, 0.55)
+bench_card_size = Vector2(172, 176)
+shop_card_size = Vector2(250, 330)
+icon_size = 72.0
+card_font_size = 20
+card_small_font_size = 17
+card_color = Color(0.17, 0.19, 0.27, 1)
+card_empty_color = Color(0.11, 0.12, 0.17, 1)
+card_selected_color = Color(0.45, 0.38, 0.1, 1)
+card_corner_radius = 8
+title_font_size = 30
+body_font_size = 26
+hint_font_size = 20
+gold_color = Color(1, 0.84, 0.3, 1)
+message_font_size = 40
+message_seconds = 1.8
+modal_dim_color = Color(0, 0, 0, 0.6)
+modal_panel_color = Color(0.12, 0.13, 0.19, 1)

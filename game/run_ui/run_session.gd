@@ -1,14 +1,14 @@
 class_name RunSession
 extends RefCounted
-## Memory-only link between the node-map run and its screens (saved by save() at every map screen and shop purchase).
+## Memory-only link between the node-map run and its screens (saved by save() at the hub, after shop actions and at reward nodes).
 ## `state` is the current RunState, or null when no run is going (then the battle scene plays endless).
 ## `auto` is the headless smoke test (tools/smoke_run.sh): every screen then picks by itself.
 
 const MENU_SCENE := "res://game/main/main_menu.tscn"
 const DIFFICULTY_SCENE := "res://game/run_ui/run_difficulty.tscn"
-const MAP_SCENE := "res://game/run_ui/run_map_screen.tscn"
-const SHOP_SCENE := "res://game/run_ui/run_shop.tscn"
-const REST_SCENE := "res://game/run_ui/run_rest.tscn"
+## The run hub (battle.gd and the other screens call it MAP_SCENE): the screen you stand on between nodes.
+const MAP_SCENE := "res://game/run_ui/team_hub.tscn"
+const REWARD_SCENE := "res://game/run_ui/run_reward.tscn"
 const OVER_SCENE := "res://game/run_ui/run_over.tscn"
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const HUB_SCENE := "res://game/run_ui/run_hub.tscn"
@@ -52,10 +52,10 @@ static func start(difficulty_id: StringName, squad_ids: Array = []) -> void:
 			heroes.append(character)
 	var bonus := get_profile().bonus(registry.meta())
 	state = RunState.new(config, registry.balance(), roster, registry.upgrades(), difficulty_id, randi(), bonus, heroes)
-	if auto:  # smoke test: a stronger start so it gets past a few fights and sees shops
+	if auto:  # smoke test: a stronger start so it gets past a few fights
 		state.gold = 500  # tune-ok
 		for hero in state.owned:
-			hero.star = state.config.max_star
+			hero.rank = state.config.max_rank
 
 
 ## Writes the current run to the run save (not under the smoke test).
@@ -75,15 +75,17 @@ static func resume() -> bool:
 	return true
 
 
-## The scene to show after resuming: the open shop, else the map.
+## The scene to show after resuming: an open reward node, else the map.
 static func resume_scene() -> String:
-	return SHOP_SCENE if state.current() != null and state.is_open() else MAP_SCENE
+	return REWARD_SCENE if state.current() != null and state.is_open() else MAP_SCENE
 
 
 static func read_args() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg == AUTO_ARG:
 			auto = true
+		elif arg.begins_with("--hubdemo") and state == null:  # screenshots: --hubdemo[=bench_count]
+			start_demo(int(arg.trim_prefix("--hubdemo=")) if "=" in arg else 5, OS.get_cmdline_user_args().has("--hubmerge"))
 		elif arg == "--runsave" and state != null:  # screenshots: write the save of the --runstart run
 			SaveStore.save_run(state.to_dict())
 		elif arg.begins_with("--runstart=") and state == null:  # screenshots: --runstart=normal[:steps]
@@ -94,6 +96,41 @@ static func read_args() -> void:
 				state.finish_node()
 
 
-## "Name ★★" for a squad list.
+## Screenshots: a seeded run for the hub (gold, a full board, `bench_count` heroes on the bench, one merged hero,
+## the item shop open). `--hubdemo[=bench_count]` on the hub scene; with `--hubmerge` buying offer 0 completes a merge.
+static func start_demo(bench_count: int, merge_demo := false) -> void:
+	start(&"normal")
+	state.gold = 14  # tune-ok: demo only
+	state.item_shop_open = true
+	var rows: Array = state.config.characters.duplicate()
+	rows.shuffle()
+	for row in rows:  # fill the board first
+		var slot := state.team.board.free_slot_for(row.character)
+		if slot >= 0 and not state.all_heroes().any(func(h: OwnedHero) -> bool: return h.data.id == row.character.id) and state.pool.remove(row.character.id):
+			state.team.board.slots[slot] = OwnedHero.make(row.character)
+	var first: OwnedHero = state.team.board.heroes()[0]
+	first.rank = 2
+	if bench_count > 0 and state.pool.remove(first.data.id):  # a spare copy of the first board hero
+		state.team.add_to_bench(OwnedHero.make(first.data))
+	for row in rows:  # then the rest of the bench: new characters first, then second copies
+		for copies in [1, 2]:
+			if state.team.bench.heroes().size() >= bench_count:
+				break
+			if state.team.all_heroes().filter(func(h: OwnedHero) -> bool: return h.data.id == row.character.id).size() >= copies:
+				continue
+			if state.pool.remove(row.character.id):
+				state.team.add_to_bench(OwnedHero.make(row.character))
+	if merge_demo:
+		var other: OwnedHero = state.team.board.heroes()[1]
+		other.rank = 1
+		for h in state.team.bench.heroes():  # keep exactly one spare copy of it, at rank 1
+			if h.data.id == other.data.id:
+				h.rank = 1
+		if state.team.bench.heroes().filter(func(h: OwnedHero) -> bool: return h.data.id == other.data.id).is_empty():
+			state.team.add_to_bench(OwnedHero.make(other.data))
+		state.shop.offers[0] = other.data
+
+
+## "Name ★★" for a squad list (one star per rank).
 static func hero_text(hero: OwnedHero) -> String:
-	return "%s %s" % [hero.data.display_name, "★".repeat(hero.star)]
+	return "%s %s" % [hero.data.display_name, "★".repeat(hero.rank)]

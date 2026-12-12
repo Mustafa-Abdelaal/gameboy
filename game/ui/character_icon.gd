@@ -1,0 +1,58 @@
+class_name CharacterIcon
+extends Control
+## A character's small portrait as a Control: the picture when the character has one,
+## otherwise a coloured square with the first letter of the name (the colour is the
+## default skin's placeholder colour). Never fails: a missing icon or skin is fine.
+
+const FALLBACK_FOLDER := "res://assets/icons/"
+const LETTER_SHARE := 0.55  # letter height as a share of the square
+
+var _hero: CharacterData
+
+
+## The icon texture of `hero`: its icon field, else assets/icons/<id>.png if that file
+## exists, else null.
+static func texture_for(hero: CharacterData) -> Texture2D:
+	if hero == null:
+		return null
+	if hero.icon != null:
+		return hero.icon
+	var path := "%s%s.png" % [FALLBACK_FOLDER, hero.id]
+	if ResourceLoader.exists(path):
+		return load(path) as Texture2D
+	return null
+
+
+## Builds an icon of `side` pixels for `hero` (null hero gives a grey square).
+static func make(hero: CharacterData, side: float) -> CharacterIcon:
+	var icon := CharacterIcon.new()
+	icon.custom_minimum_size = Vector2(side, side)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.set_hero(hero)
+	return icon
+
+
+func set_hero(hero: CharacterData) -> void:
+	_hero = hero
+	queue_redraw()
+
+
+func _draw() -> void:
+	var rect := Rect2(Vector2.ZERO, size)
+	var tex := texture_for(_hero)
+	if tex != null:
+		draw_rect(rect, Color(0.12, 0.13, 0.18))
+		draw_texture_rect(tex, rect, false)
+		return
+	var color := Color(0.4, 0.4, 0.45)
+	var letter := "?"
+	if _hero != null:
+		letter = _hero.display_name.substr(0, 1).to_upper() if not _hero.display_name.is_empty() else "?"
+		if _hero.default_skin != null:
+			color = _hero.default_skin.placeholder_color
+	draw_rect(rect, color)
+	var font := ThemeDB.fallback_font
+	var font_size := int(size.y * LETTER_SHARE)
+	var text_size := font.get_string_size(letter, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+	var baseline := Vector2((size.x - text_size.x) * 0.5, (size.y + font.get_ascent(font_size) - font.get_descent(font_size)) * 0.5)
+	draw_string(font, baseline, letter, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(1, 1, 1, 0.9))

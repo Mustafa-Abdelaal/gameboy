@@ -72,7 +72,7 @@ func _button(text: String, size: int = 28, min_size := Vector2(0, 64)) -> Button
 	return b
 
 
-## Gold on the left, the squad on the right; shared by map, shop and rest.
+## Gold on the left, the squad on the right; shared by map and reward.
 func _top_bar() -> Control:
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 40)  # tune-ok

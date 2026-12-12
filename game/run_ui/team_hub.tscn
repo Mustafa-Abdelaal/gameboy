@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://game/run_ui/run_rest.gd" id="1"]
+[ext_resource type="Script" path="res://game/run_ui/team_hub.gd" id="1"]
 
-[node name="RunRest" type="Control"]
+[node name="RunTeamHub" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

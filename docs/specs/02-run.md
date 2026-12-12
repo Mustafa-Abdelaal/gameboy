@@ -1,5 +1,7 @@
 # Spec 02: the run (phase 4, lean version)
 
+> **Update 2026-12-12:** the economy is now spec 04 (`04-hub-and-shops.md`). Decided there: the heal item and the shop node are gone (full heal after every fight), the rest node became a **reward node** (extra gold, may open the item shop, raises rarity odds), buying is a character shop with a shared pool and merging three copies per rank (the rank replaces the "star" in this spec). The sections below that mention shops, rest cards or stars are out of date.
+
 > **Read this first.** Owner's answers (2026-12-12) turned into a build plan. Hobby project: build it fast, few tests, don't over-engineer, but keep logic in plain classes and every number in `content/` so it is easy to change later. Everything marked "placeholder" is a stand-in the owner will tune.
 
 ## Owner's decisions

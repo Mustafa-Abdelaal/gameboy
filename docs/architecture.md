@@ -51,6 +51,18 @@ max_stacks, needs_damage) has four subclasses: `StatChangeEffect`, `DamageOverTi
 effect. On a unit they are `ActiveStatus` objects in `Combatant.statuses`. `EffectContext.apply_status`
 puts them on; `BattleSim` ticks damage over time at the start of a unit's turn and counts durations
 down at the end of it. Stats read through `Combatant.effective_attack()` / `effective_defense()`.
+More statuses: `StunEffect` (the holder loses its turns, `TURN_SKIPPED` amount 1), speed up or down
+(`StatChangeEffect` with `Stat.SPEED`; `Combatant.rescale_wait` reorders the turn queue at once),
+`HealOverTimeEffect` (heals `share` of max HP at turn start) and `CleanseEffect` (an `EffectData`, not a
+status: removes bad statuses, `count` 0 = all). Their `.tres` files in `content/statuses/` are named
+`placeholder_*` and used by placeholder moves (Liora light/heavy, Mire Gnawer gnaw, Hollow Sentinel
+slam, Kiana heavy).
+
+**Shield layers**: `EnemyData.shield_layers` (0 = none). Each hit removes one layer (`LAYER_LOST`) and
+deals `BalanceConfig.layer_damage_multiplier` of its damage. Losing the last layer breaks the enemy
+(`LAYERS_BROKEN`): for `break_turns` of its own turns it loses its turns (`TURN_SKIPPED` amount 2) and takes
+`break_damage_multiplier` damage, then the layers refill (`LAYERS_REFILLED`). This is separate from the
+boss telegraph break (ADR 0006). Shown as "Layers n/m" on the enemy bar.
 Taunt is applied in `BattleSim.valid_targets_for`. A shield soaks inside `Combatant.soak()`.
 
 ### Content registry (`game/content/`)
@@ -68,21 +80,29 @@ Taunt is applied in `BattleSim.valid_targets_for`. A shield soaks inside `Combat
 
 ### The node-map run (`game/run/`, ticket: spec `docs/specs/02-run.md`)
 Plain classes, no nodes; numbers in `content/run/run.tres` (`RunConfig`, `RunDifficulty`).
-`RunMap.generate()` makes a seeded map of `RunNode`s; `RunState` owns the squad (`OwnedHero`: star
-level, HP share), gold, the position and the rules: `choose_node`, `start_battle` (a `BattleSim`
-built from the endless enemy pool and growth idea, via `EndlessRun.pick_from_pool` and
-`growth_factor`), `finish_battle`, `shop_stock` / `buy` (`ShopItem`; a duplicate adds a star),
-`rest_cards` / `apply_rest_card` (reuses `RewardCard` and the endless upgrades). Star bonus is
-applied in `RunState.make_combatant`, so the combat code is untouched. API notes are in the header
-of `run_state.gd`. `tools/check_run.gd` is the headless check (part of `verify.sh`).
+`RunMap.generate()` makes a seeded map of `RunNode`s (easy fight, hard fight, reward, boss). `RunState` owns
+the run: gold, the position and the rules (`choose_node`, `start_battle`, `finish_battle`, `open_reward`),
+plus the hub economy of spec `docs/specs/04-hub-and-shops.md`: `CharacterPool` (27 copies per character),
+`CharacterShop` (5 offers drawn by rarity weight), `RunTeam` = `Bench` (10 slots) + `Board` (4 front, 4 back,
+1 support) with move/swap and auto-merge (3 copies of a rank become one of the next rank, max rank 4).
+`RunState.buy_offer` / `refresh_shop` / `move_hero` are what a hub screen calls. Run mode has its own base
+stats per character (`RunCharacterRow` rows in `content/run/run.tres`: rarity 1 or 3, price, stats); the rank
+bonus is applied in `RunState.make_combatant`, so the combat code is untouched. A reward node pays gold,
+may open the item shop (flag only, spec 05) and boosts rarity-3 odds, both for the rest of the run. Heroes can be sold (`sell_hero`). The run save is
+version 2 (older saves are discarded). API notes are in the header of `run_state.gd`;
+`tools/check_run.gd` is the headless check (part of `verify.sh`).
 
 Account progression (spec `docs/specs/03-meta.md`): `MetaProfile` (`game/meta/`, plain class) holds the permanent collection, Shards, slots, buffs and wins; numbers in `content/meta/meta.tres` (`MetaConfig`, `MetaBuff`). `RunSession.get_profile()` loads it from `user://profile.json` (`SaveStore.save_profile`). `RunState` takes an optional `MetaBonus` (slots, gold, HP/attack share, shop discount, permanent star stat bonus) and the chosen starting heroes; the bonus is saved with the run. Screens: `run_hub.gd` (from the main menu), `run_squad_pick.gd`; `run_over.gd` pays the Shards once. Checked in `tools/check_meta.gd`.
 
-Screens (`game/run_ui/, built in code on a shared `RunScreen` base): difficulty pick, map, shop, rest,
-run over. `RunSession` (static, memory only) holds the current `RunState`. Fight nodes load the normal
+Screens (`game/run_ui/, built in code on a shared `RunScreen` base): difficulty pick, map, reward,
+run over (the hub screen with shop and bench comes from spec 04). `RunSession` (static, memory only) holds the current `RunState`. Fight nodes load the normal
 battle scene; when `RunSession.state` is set, `battle.gd` builds its sim with `run_state.start_battle()`,
 calls `finish_battle(sim)` on the end, and its one end-screen button leads to the map or run-over screen.
 `tools/smoke_run.sh` plays a whole run headless (`--runplay`, plus the battle's `--autoplay`).
+
+### The hub screen (`game/run_ui/`, spec 04)
+
+`RunTeamHub` (`team_hub.tscn`, `RunSession.MAP_SCENE` points at it) is where you stand between nodes: gold, nodes cleared and difficulty on top, a `RunMapView` strip (the old map screen's logic as a reusable component, click a reachable node to start it), a 3D board from a high camera (`HubBoardView`: 9 tiles, `CombatantView` models, name tags with rank pips), a bench of 10 `HubCard`s, a Sell button, and a `ShopModal` (5 offers, Refresh, disabled reasons, "Item shop" tab when `item_shop_open`). Click a character, then a slot, to move or swap (`RunState.move_hero`); merges flash "Merged!". All looks and sizes are in `content/presentation/hub_presentation.tres` (`HubPresentationConfig`, `Content.registry.hub_presentation()`). Saves through `RunSession.save()` at the hub and after shop actions. The old map screen was removed. Debug flags: `--hubdemo[=bench_count]` (seeded run), `--hubmerge`, `--hubselect=bench:N|board:N`, `--hubbuy=<offer>`, `--hubshop[=items]`; e.g. `tools/screenshot.sh out.png res://game/run_ui/team_hub.tscn 20 --hubdemo=5`. Drag and drop is not built (click-click only).
 
 ### Battle simulation (`game/combat/`)
 - `Combatant`: one unit in a battle with its own copy of the stats (the data is never changed).
@@ -161,16 +181,31 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
   attack, hit and defeat animations from the same events.
 - **Out-of-turn ultimates (M3)**: in the style the game is inspired by, an ultimate can be
   fired between turns. For now an ultimate is used on the hero's own turn and takes that turn.
-- **More effects (M3)**: stun, speed and crit changes, heal over time, cleanse, action-value pushes, as
-  new `EffectData` subclasses. Per-unit crit stats if wanted (crit is global in `BalanceConfig` now).
+- **More effects (M3)**: crit changes and action-value pushes, as new `EffectData` subclasses.
+  Per-unit crit stats if wanted (crit is global in `BalanceConfig` now). Stun, speed, heal over time
+  and cleanse are done (see Statuses).
 - **Run layer (M5)**: encounters in a row, currency, shop, saving. Undecided.
-- **Run save**: `RunState.to_dict()` / `from_dict(data, registry)` (plain JSON types, content by id), written by `RunSession.save()` through `SaveStore.save_run()` to `user://run_save.json`, a second file next to `save.cfg`. Saved on every map screen and shop purchase; deleted on run over or Abandon. Checked in `tools/check_run.gd`.
+- **Run save**: `RunState.to_dict()` / `from_dict(data, registry)` (plain JSON types, content by id), written by `RunSession.save()` through `SaveStore.save_run()` to `user://run_save.json`, a second file next to `save.cfg`. Saved on every map screen and reward node; deleted on run over or Abandon. Checked in `tools/check_run.gd`.
 
 ## Why split simulation and presentation
 - Rules can be tested headless in milliseconds, without rendering.
 - Visuals can be swapped (capsules now, real characters later, skins) without touching rules.
 - A skin changes only the presentation side; gameplay comes from one definition per character.
 
+
+## Character icons, info panel and gallery (`game/ui/`, `game/gallery/`)
+- **Icons**: `tools/make_icons.sh [id ...]` (needs a display) renders each character's default
+  skin, head and shoulders, into `assets/icons/<id>.png` (256x256, transparent) and imports
+  them. `CharacterData.icon` points at the file; `CharacterIcon` (a Control) draws it, or a
+  coloured square with the first letter when there is no icon or no model (so a fresh clone
+  without the private models still works). Icons of private characters are git-ignored.
+- **`PreviewStage`** (`game/ui/preview_stage.gd`): a small 3D set (model, fixed orthographic
+  camera, light) for a SubViewport. Used by the icon tool (head shot) and the gallery (whole
+  body, slow turntable, idle clip when the skin has one). Framing comes from the Head bone.
+- **`CharacterPanel`** (`game/ui/character_panel.tscn`): icon, name, stats and every move with
+  its text and hit count, all read from the CharacterData. Used by team select and the gallery.
+- **Gallery** (`game/gallery/gallery.tscn`): main menu button "Characters". Grid of icons; the
+  chosen one gets the turning 3D preview and the panel.
 
 ## Combat rules and queue (demo slice A)
 
@@ -252,7 +287,7 @@ A skin's `model_scene` replaces the capsule. Heroes use `assets/characters/manne
 
 ## Bosses (rules, and how the screen plays them)
 
-The run's boss node uses `content/enemies/hollow_tyrant.tres` (`RunConfig.boss`). Data: `EnemyData.phases` (`BossPhase`: hp_threshold in percent, new move set, summons plus count, attack/speed/defense multipliers, heal share, shield status) and, on an `EnemyMoveEntry`, `telegraphed`, `break_threshold` (share of the boss's max HP) and `delay_turns`.
+The run's boss node uses one boss of `RunConfig.bosses` (the Hollow Tyrant, `content/enemies/hollow_tyrant.tres`, and the Time Eater, `content/enemies/time_eater.tres`). `RunState` picks it once in its constructor with its own rng seeded from `hash([seed, "boss"])`, so it never moves the run's main rng and a loaded save (which rebuilds from the seed) gets the same boss. The Time Eater's moves (`time_eater_*`), phase names and numbers are placeholders for the owner to tune. Data: `EnemyData.phases` (`BossPhase`: hp_threshold in percent, new move set, summons plus count, attack/speed/defense multipliers, heal share, shield status) and, on an `EnemyMoveEntry`, `telegraphed`, `break_threshold` (share of the boss's max HP) and `delay_turns`.
 - Phases start inside `BattleSim._after_action`, right after the action that dropped the HP, in order (a big hit can start two). Summons use the free enemy slots and the normal `ENEMY_ENTERED`; `RunState` sets `sim.summon_scaler` so they get the layer scaling.
 - A telegraphed move: the boss spends its turn marking a random living front-row hero, then fires on its next turn through the normal damage path (shield and taunt work; taunt wins over the mark). Damage that reaches the break threshold first cancels it. A marked hero who is no longer in the front row means the attack is skipped. A defeated marked hero is replaced by another random front-row hero.
 - New `BattleEvent` types (fields in `battle_event.gd`):
