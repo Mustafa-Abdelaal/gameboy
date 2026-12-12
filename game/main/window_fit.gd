@@ -6,6 +6,22 @@ extends RefCounted
 ## screen area and centres it.
 
 const MIN_WIDTH := 640  # UI limit, not gameplay
+const FILL_REQUEST := 1920  # UI limit: ask for this wide, fit_size shrinks it to the biggest 16:9 that fits the screen
+
+
+## True only when the owner picked a window size in Options (saved as window_custom in save.cfg).
+static func is_custom() -> bool:
+	var cfg := ConfigFile.new()
+	if cfg.load(SaveStore._path()) != OK:
+		return false
+	return bool(cfg.get_value("settings", "window_custom", false))
+
+
+static func set_custom(on: bool) -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SaveStore._path())  # a missing file just gives an empty config
+	cfg.set_value("settings", "window_custom", on)
+	cfg.save(SaveStore._path())
 
 
 ## Pure math. Returns the largest 16:9 inner size not wider than requested_width

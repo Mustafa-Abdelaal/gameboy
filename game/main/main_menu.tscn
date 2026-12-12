@@ -60,6 +60,13 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Collection"
 
+[node name="GalleryButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Characters"
+
 [node name="OptionsButton" type="Button" parent="Center/VBox" unique_id=2102682929]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 72)

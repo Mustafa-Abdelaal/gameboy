@@ -278,6 +278,8 @@ func _process(_delta: float) -> void:
 		var unit: Combatant = _units_by_key[key]
 		if unit.is_party() and not unit.in_back_row:
 			raise = (sim.party.size() - 1 - unit.slot) * config.party_tag_stagger  # farther slots go higher
+		elif unit.is_party() and unit.in_back_row:
+			raise = config.back_tag_lift + (unit.slot % 2) * config.back_tag_stagger  # tune-ok
 		statuses[key].follow(_camera.unproject_position(views[key].status_anchor()) - Vector2(0, raise))
 
 
@@ -299,11 +301,28 @@ func restart() -> void:
 	var content := Content.registry
 	if RunSession.state == null and "--boss" in OS.get_cmdline_user_args():
 		_debug_jump_to_boss()
+	if "--fullsquad" in OS.get_cmdline_user_args():
+		_debug_full_squad()
 	run_state = RunSession.state
 	if _run_seed < 0:
 		_run_seed = RunSetup.rng_seed if RunSetup.rng_seed >= 0 else content.endless().rng_seed
 	run = EndlessRun.new(content.endless(), content.balance(), content.upgrades(), _run_seed)
 	_start_wave()
+
+
+## Debug for screenshots: `--fullsquad` starts with 4 front, 4 back and 1 support hero.
+func _debug_full_squad() -> void:
+	var content := Content.registry
+	RunSetup.squad = _heroes_by_id(content, ["brann", "dax", "garrow", "kiana"])
+	RunSetup.back_row = _heroes_by_id(content, ["mora", "zephyra", "ashbrand", "liora"])
+	RunSetup.support = _heroes_by_id(content, ["orrin"])
+
+
+func _heroes_by_id(content: ContentRegistry, ids: Array) -> Array[CharacterData]:
+	var out: Array[CharacterData] = []
+	for id: String in ids:
+		out.append(content.character(StringName(id)))
+	return out
 
 
 ## The Play again button: a new run with a new seed.
@@ -718,7 +737,10 @@ func _present(ev: BattleEvent) -> void:
 				_boss_hud.notice(text, config.vfx.notice_time)
 				await _wait(config.vfx.notice_time)
 				return
-			_banner.text = ("%s: no target" if ev.source.in_back_row else "%s: no usable action, turn skipped") % ev.source.display_name
+			if ev.amount > 0:
+				_banner.text = "%s is %s: turn lost" % [ev.source.display_name, "stunned" if ev.amount == 1 else "broken"]
+			else:
+				_banner.text = ("%s: no target" if ev.source.in_back_row else "%s: no usable action, turn skipped") % ev.source.display_name
 			_banner.visible = true
 			await _wait(config.after_action_pause)
 			if gen != _generation:
@@ -794,6 +816,24 @@ func _present(ev: BattleEvent) -> void:
 				await _wait(v.follow_up_time)
 				if gen != _generation:
 					return
+		BattleEvent.Type.STATUS_CLEANSED:
+			_sfx(&"heal")
+			if views.has(ev.target.key):
+				fx.heal(views[ev.target.key].global_position, views[ev.target.key].chest_position())
+			_spawn_number(ev.target, (ev.effect as CleanseEffect).label(), config.status_good_pop_color, config.status_pop_font_size)
+			await _wait(config.hit_flash_duration)
+		BattleEvent.Type.LAYER_LOST:
+			_sfx(&"hit_shield")
+			statuses[ev.target.key].set_layers(ev.amount, ev.value)
+		BattleEvent.Type.LAYERS_BROKEN:
+			_sfx(&"hit_heavy")
+			statuses[ev.target.key].set_layers(0, ev.target.layers_max, true)
+			_spawn_number(ev.target, "BROKEN!", config.crit_color, config.crit_font_size)
+			if views.has(ev.target.key):
+				fx.play_named_effect(&"boss_break", views[ev.target.key].global_position)
+			await _wait(config.hit_flash_duration)
+		BattleEvent.Type.LAYERS_REFILLED:
+			statuses[ev.target.key].set_layers(ev.amount, ev.target.layers_max)
 		BattleEvent.Type.BOSS_BREAK:
 			await _present_break(ev)
 			if gen != _generation:

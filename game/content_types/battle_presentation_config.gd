@@ -47,6 +47,9 @@ extends Resource
 @export var status_height: float
 ## Pixels each party front-row slot's name tag is raised per slot index, so neighbouring tags do not overlap.
 @export var party_tag_stagger: float = 0.0
+## Back-row name tags: moved this many pixels up (negative = down), and every odd slot this much higher again, so neighbours do not touch.
+@export var back_tag_lift: float = 0.0
+@export var back_tag_stagger: float = 0.0
 ## Height above a unit's feet where damage numbers appear.
 @export var number_height: float
 ## Where the visor (the box that shows which way a capsule faces) sits, as a

@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/main/team_select.gd" id="1_team"]
+[ext_resource type="PackedScene" path="res://game/ui/character_panel.tscn" id="2_panel"]
 
 [node name="TeamSelect" type="Control"]
 layout_mode = 3
@@ -53,16 +54,10 @@ size_flags_horizontal = 3
 theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 12
 
-[node name="DetailPanel" type="PanelContainer" parent="Margin/VBox/Middle"]
-custom_minimum_size = Vector2(480, 0)
-layout_mode = 2
-
-[node name="DetailLabel" type="Label" parent="Margin/VBox/Middle/DetailPanel"]
+[node name="CharacterPanel" parent="Margin/VBox/Middle" instance=ExtResource("2_panel")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Hover or click a hero to see their moves."
-autowrap_mode = 3
 
 [node name="Slots" type="HBoxContainer" parent="Margin/VBox"]
 unique_name_in_owner = true

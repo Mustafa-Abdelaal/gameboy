@@ -3,11 +3,13 @@ extends Control
 
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const TEAM_SELECT_SCENE := "res://game/main/team_select.tscn"
+const GALLERY_SCENE := "res://game/gallery/gallery.tscn"
 const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
 @onready var _start_button: Button = %StartButton
 @onready var _run_button: Button = %RunButton
 @onready var _hub_button: Button = %HubButton
+@onready var _gallery_button: Button = %GalleryButton
 @onready var _options_button: Button = %OptionsButton
 @onready var _quit_button: Button = %QuitButton
 
@@ -22,8 +24,10 @@ func _apply_saved_settings() -> void:
 	var s := SaveStore.load_settings()
 	if s["fullscreen"]:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	elif s["window_width"] > 0 and s["window_height"] > 0:
+	elif WindowFit.is_custom() and s["window_width"] > 0 and s["window_height"] > 0:
 		WindowFit.apply(s["window_width"])
+	else:
+		WindowFit.apply(WindowFit.FILL_REQUEST)  # default: biggest 16:9 that fits the screen
 
 
 func _ready() -> void:
@@ -42,6 +46,7 @@ func _ready() -> void:
 		_run_button.get_parent().add_child(cont)
 		_run_button.get_parent().move_child(cont, _run_button.get_index())
 		cont.grab_focus.call_deferred()
+	_gallery_button.pressed.connect(func() -> void: get_tree().change_scene_to_file(GALLERY_SCENE))
 	_options_button.pressed.connect(_on_options_pressed)
 	_quit_button.pressed.connect(_on_quit_pressed)
 	_start_button.grab_focus()

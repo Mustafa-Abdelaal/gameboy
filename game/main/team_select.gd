@@ -4,6 +4,8 @@ extends Control
 
 const MENU_SCENE := "res://game/main/main_menu.tscn"
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
+const CARD_ICON_SIDE := 72.0
+const CARD_SIZE := Vector2(190, 170)
 
 var _heroes: Array[CharacterData] = []
 var _picked: Array[CharacterData] = []
@@ -27,7 +29,7 @@ var _slot_buttons: Array[Button] = []
 @onready var _support_slots: HBoxContainer = %SupportSlots
 @onready var _support_group: Control = %SupportGroup
 @onready var _support_toggle: CheckButton = %SupportModeToggle
-@onready var _detail: Label = %DetailLabel
+@onready var _detail: CharacterPanel = %CharacterPanel
 @onready var _start: Button = %StartButton
 @onready var _back: Button = %BackButton
 
@@ -89,6 +91,13 @@ func _ready() -> void:
 			_picked = saved
 	_load_back_row(registry)
 	_load_support(registry)
+	if not _picked.is_empty():
+		_show_detail(_picked[0])
+	for arg in OS.get_cmdline_user_args():  # for screenshots: --hover=<hero id> shows that hero's panel
+		if arg.begins_with("--hover="):
+			var hovered := registry.character(StringName(arg.substr(8)))
+			if hovered != null:
+				_show_detail(hovered)
 	_start.pressed.connect(_on_start)
 	_back.pressed.connect(func() -> void: get_tree().change_scene_to_file(MENU_SCENE))
 	_refresh()
@@ -127,13 +136,20 @@ func _load_support(registry: ContentRegistry) -> void:
 
 func _add_card(hero: CharacterData) -> void:
 	var card := Button.new()
-	card.custom_minimum_size = Vector2(260, 260)
-	card.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	card.add_theme_font_size_override("font_size", 22)
-	card.text = "%s\n%s\nSpeed %d   HP %d\nAttack %d   Defense %d\nSupport: %s" % [
-		hero.display_name, hero.description, hero.speed, hero.max_hp, hero.attack, hero.defense,
-		SupportText.describe(hero.support_skill)]
+	card.custom_minimum_size = CARD_SIZE
+	var box := VBoxContainer.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)  # tune-ok
+	var icon := CharacterIcon.make(hero, CARD_ICON_SIDE)
+	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(icon)
+	var label := Label.new()
+	label.text = "%s\nHP %d   Speed %d\nAttack %d   Defense %d" % [
+		hero.display_name, hero.max_hp, hero.speed, hero.attack, hero.defense]
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(label)
+	card.add_child(box)
 	if not hero.can_be_support():
 		card.tooltip_text = "no support skill"  # tune-ok
 	card.pressed.connect(_on_card_pressed.bind(hero))
@@ -201,21 +217,7 @@ func _refresh() -> void:
 
 
 func _show_detail(hero: CharacterData) -> void:
-	var lines := PackedStringArray([hero.display_name])
-	for move in hero.all_moves():
-		var line := "%s: %s" % [MoveData.Kind.keys()[move.kind].capitalize(), move.display_name]
-		var hits := move.hit_count()
-		if hits > 0:
-			line += "  %d hit%s" % [hits, "" if hits == 1 else "s"]
-		if move.kind == MoveData.Kind.ULTIMATE:
-			line += "  costs %d energy" % move.energy_cost
-		elif move.skill_point_change != 0:
-			line += "  %+d skill points" % move.skill_point_change
-		lines.append(line)
-		if not move.description.is_empty():
-			lines.append("    " + move.description)
-	lines.append("Support: " + SupportText.describe(hero.support_skill))
-	_detail.text = "\n".join(lines)
+	_detail.show_hero(hero)
 
 
 func _on_start() -> void:

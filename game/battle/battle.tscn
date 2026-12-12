@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://game/battle/battle.gd" id="1_battle"]
 
@@ -16,6 +16,62 @@ background_color = Color(0.12, 0.14, 0.2, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.6, 0.6, 0.7, 1)
 ambient_light_energy = 0.5
+
+[sub_resource type="StyleBoxFlat" id="Btn_normal"]
+bg_color = Color(0.22, 0.27, 0.38, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.65, 0.85, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 6.0
+content_margin_right = 6.0
+
+[sub_resource type="StyleBoxFlat" id="Btn_hover"]
+bg_color = Color(0.3, 0.37, 0.52, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.88, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 6.0
+content_margin_right = 6.0
+
+[sub_resource type="StyleBoxFlat" id="Btn_pressed"]
+bg_color = Color(0.75, 0.55, 0.15, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.9, 0.5, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 6.0
+content_margin_right = 6.0
+
+[sub_resource type="StyleBoxFlat" id="Btn_disabled"]
+bg_color = Color(0.12, 0.13, 0.17, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.3, 0.38, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 6.0
+content_margin_right = 6.0
 
 [sub_resource type="StyleBoxFlat" id="Style_bottom"]
 content_margin_left = 32.0
@@ -236,11 +292,19 @@ layout_mode = 2
 [node name="BasicButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 0.0
-offset_top = 20.0
-offset_right = 170.0
-offset_bottom = 130.0
+offset_left = 0
+offset_top = 30
+offset_right = 150
+offset_bottom = 130
 focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.57, 0.65, 1)
+theme_override_styles/normal = SubResource("Btn_normal")
+theme_override_styles/hover = SubResource("Btn_hover")
+theme_override_styles/pressed = SubResource("Btn_pressed")
+theme_override_styles/disabled = SubResource("Btn_disabled")
+autowrap_mode = 3
 theme_override_font_sizes/font_size = 20
 toggle_mode = true
 text = "Basic"
@@ -248,11 +312,19 @@ text = "Basic"
 [node name="LightButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 300.0
-offset_top = 50.0
-offset_right = 450.0
-offset_bottom = 130.0
+offset_left = 320
+offset_top = 30
+offset_right = 470
+offset_bottom = 130
 focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.57, 0.65, 1)
+theme_override_styles/normal = SubResource("Btn_normal")
+theme_override_styles/hover = SubResource("Btn_hover")
+theme_override_styles/pressed = SubResource("Btn_pressed")
+theme_override_styles/disabled = SubResource("Btn_disabled")
+autowrap_mode = 3
 theme_override_font_sizes/font_size = 18
 toggle_mode = true
 text = "Light"
@@ -260,11 +332,19 @@ text = "Light"
 [node name="HeavyButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 180.0
-offset_top = 0.0
-offset_right = 330.0
-offset_bottom = 80.0
+offset_left = 160
+offset_top = 0
+offset_right = 310
+offset_bottom = 100
 focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.57, 0.65, 1)
+theme_override_styles/normal = SubResource("Btn_normal")
+theme_override_styles/hover = SubResource("Btn_hover")
+theme_override_styles/pressed = SubResource("Btn_pressed")
+theme_override_styles/disabled = SubResource("Btn_disabled")
+autowrap_mode = 3
 theme_override_font_sizes/font_size = 18
 toggle_mode = true
 text = "Heavy"
@@ -272,11 +352,19 @@ text = "Heavy"
 [node name="SwapButton" type="Button" parent="HUD/Root/BottomPanel/HBox/Arc"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 460.0
-offset_top = 70.0
-offset_right = 610.0
-offset_bottom = 130.0
+offset_left = 480
+offset_top = 60
+offset_right = 610
+offset_bottom = 130
 focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.57, 0.65, 1)
+theme_override_styles/normal = SubResource("Btn_normal")
+theme_override_styles/hover = SubResource("Btn_hover")
+theme_override_styles/pressed = SubResource("Btn_pressed")
+theme_override_styles/disabled = SubResource("Btn_disabled")
+autowrap_mode = 3
 theme_override_font_sizes/font_size = 18
 toggle_mode = true
 text = "Swap"

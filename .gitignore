@@ -51,3 +51,26 @@ assets/_extras/kiana_*
 /pipeline/*/work/
 __pycache__/
 *.pyc
+
+# Gintoki: private local test model from another game, never commit
+/assets/characters/PlayStation 4 - J-Stars*/
+/assets/characters/gintoki/
+/content/skins/gintoki_default.tres
+/content/characters/gintoki.tres
+/pipeline/gintoki/
+
+# Originals we keep (inbox/) and junk we can delete (trash/): see tools/cleanup.sh
+/inbox/
+/trash/
+
+# Raiden Mei: private local test model from another game, never commit
+/assets/characters/raiden_mei/
+/assets/characters/raiden_mei_honkai_impact*
+/content/skins/raiden_mei_default.tres
+/content/characters/raiden_mei.tres
+/pipeline/raiden_mei/
+
+# Icons rendered from the private models above (tools/make_icons.sh): local only
+/assets/icons/kiana.png*
+/assets/icons/gintoki.png*
+/assets/icons/raiden_mei.png*

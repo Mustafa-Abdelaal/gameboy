@@ -79,3 +79,4 @@ func _on_fullscreen_toggled(on: bool) -> void:
 func _on_size_selected(index: int) -> void:
 	var size: Vector2i = _sizes.get_item_metadata(index)
 	WindowFit.apply(size.x)
+	WindowFit.set_custom(true)
