@@ -26,6 +26,7 @@ var _first_weapon: WeaponData
 
 
 func _ready() -> void:
+	UiTheme.apply(self)
 	AudioHub.get_hub(get_tree()).play_music(&"menu_loop")
 	var heroes: Array[CharacterData] = []
 	for res in Content.registry.all_of(&"CharacterData"):

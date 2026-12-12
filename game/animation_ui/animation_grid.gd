@@ -9,6 +9,7 @@ const MENU_SCENE := "res://game/main/main_menu.tscn"
 
 
 func _ready() -> void:
+	UiTheme.apply(self)
 	var heroes: Array[CharacterData] = []
 	for res in Content.registry.all_of(&"CharacterData"):
 		heroes.append(res as CharacterData)

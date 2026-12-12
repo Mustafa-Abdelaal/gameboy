@@ -35,6 +35,7 @@ var _slot_buttons: Array[Button] = []
 
 
 func _ready() -> void:
+	UiTheme.apply(self)
 	AudioHub.get_hub(get_tree()).play_music(&"menu_loop")  # same key again does nothing
 	var registry := Content.registry
 	_squad_size = maxi(registry.endless().squad_size, 1)

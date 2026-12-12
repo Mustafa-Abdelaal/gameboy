@@ -14,6 +14,7 @@ var _move := LineEdit.new()
 
 
 func _init() -> void:
+	UiTheme.apply(self)
 	title = "Conditions"
 	ok_button_text = "Apply"
 	var grid := GridContainer.new()

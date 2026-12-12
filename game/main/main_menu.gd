@@ -32,6 +32,7 @@ func _apply_saved_settings() -> void:
 
 
 func _ready() -> void:
+	UiTheme.apply(self)
 	_apply_saved_settings()
 	AudioHub.get_hub(get_tree())
 	RunSession.clear()  # no node-map run goes on once you are in the menu

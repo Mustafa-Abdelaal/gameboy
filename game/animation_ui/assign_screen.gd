@@ -34,6 +34,7 @@ var _revert := Button.new()
 
 
 func _ready() -> void:
+	UiTheme.apply(self)
 	for arg in OS.get_cmdline_user_args():  # screenshots: --assign=<character id> when the scene is opened directly
 		if arg.begins_with("--assign="):
 			pending_character = StringName(arg.trim_prefix("--assign="))

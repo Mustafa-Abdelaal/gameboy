@@ -12,6 +12,7 @@ var _hub: AudioHub
 
 
 func _ready() -> void:
+	UiTheme.apply(self)
 	var is_full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	_fullscreen.set_pressed_no_signal(is_full)
 	var current := DisplayServer.window_get_size()
