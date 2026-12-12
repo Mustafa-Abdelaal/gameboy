@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
+[ext_resource type="Resource" path="res://content/skins/orrin_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/moves/orrin_basic.tres" id="basic"]
+[ext_resource type="Resource" path="res://content/moves/orrin_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/moves/orrin_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/orrin_ultimate.tres" id="ultimate"]
+[ext_resource type="Resource" path="res://content/moves/orrin_support.tres" id="support"]
+
+[resource]
+script = ExtResource("script")
+id = &"orrin"
+display_name = "Orrin Vale"
+description = "A steady medic who heals from the support zone."
+max_hp = 850
+attack = 100
+defense = 60
+speed = 100
+max_energy = 119
+basic = ExtResource("basic")
+light = ExtResource("light")
+heavy = ExtResource("heavy")
+ultimate = ExtResource("ultimate")
+support_skill = ExtResource("support")
+default_skin = ExtResource("skin")
+skins = Array[ExtResource("skin_type")]([ExtResource("skin")])
