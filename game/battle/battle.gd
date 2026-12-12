@@ -73,6 +73,9 @@ var _boss_hud: BossHud
 var _tele_active := false
 var _tele_dealt := 0
 var _boss_stunned := false
+var _stage_actor: Combatant  # whose turn / action it is on screen (HSR camera)
+var _revealed: Dictionary = {}  # hero key -> true while an action touches a hero who is not the actor
+var _cam_tween: Tween
 
 @onready var _camera: Camera3D = %Camera
 @onready var _units_root: Node3D = %Units
@@ -376,9 +379,13 @@ func _start_wave() -> void:
 	_tele_active = false
 	_tele_dealt = 0
 	_boss_stunned = false
+	_stage_actor = null
+	_revealed.clear()
+	if _cam_tween != null:
+		_cam_tween.kill()
 
 	config = Content.registry.presentation()
-	_camera.fov = config.camera_fov
+	_camera.fov = config.cam_fov if config.only_actor_visible else config.camera_fov
 	fx.setup(_camera, config)
 	_camera.look_at_from_position(config.camera_position, config.camera_look_at, Vector3.UP)
 	sim = run_state.start_battle() if run_state != null else run.start_wave()
@@ -402,6 +409,8 @@ func _start_wave() -> void:
 	_build_support_zone()
 	_layout_cards()
 	_show_buttons_for(null)
+	_stage_refresh()
+	_stage_camera(null, false)
 
 	if autoplay_actions >= 0:
 		_autoplay_left = autoplay_actions
@@ -715,6 +724,8 @@ func _present(ev: BattleEvent) -> void:
 			if ev.source.is_party() and _style_for(ev.source, null).kind == EffectStyle.Kind.GUN:
 				_sfx(&"pistol_reload")  # a pistol hero reloads as the next turn starts
 			_actor_label.text = "%s's turn" % ev.source.display_name
+			_stage_set_actor(ev.source)
+			_stage_camera(ev.source, true)
 			_refresh_turn_strip()
 			_refresh_rings()
 		BattleEvent.Type.ACTION_USED:
@@ -729,6 +740,7 @@ func _present(ev: BattleEvent) -> void:
 			_banner.visible = true
 			_cur_move = ev.move
 			_cur_source = ev.source
+			_stage_action(ev)
 			var is_ult := ev.move != null and ev.move.kind == MoveData.Kind.ULTIMATE
 			if is_ult:
 				_sfx(&"ultimate_blast")
@@ -766,6 +778,7 @@ func _present(ev: BattleEvent) -> void:
 				return
 			_banner.visible = false
 		BattleEvent.Type.DAMAGE_DEALT:
+			_stage_reveal(ev.target)
 			var font_size := config.crit_font_size if ev.is_crit else config.number_font_size
 			var text := ("%d!" if ev.is_crit else "%d") % ev.amount
 			_spawn_number(ev.target, text, config.crit_color if ev.is_crit else config.damage_color, font_size, config.vfx.crit_number_pop if ev.is_crit else config.vfx.number_pop)
@@ -778,6 +791,7 @@ func _present(ev: BattleEvent) -> void:
 				return
 			await views[ev.target.key].flash(AnimationResolver.event_context(ev)).finished
 		BattleEvent.Type.HEALED:
+			_stage_reveal(ev.target)
 			_sfx(&"heal")
 			if views.has(ev.target.key):
 				fx.heal(views[ev.target.key].global_position, views[ev.target.key].chest_position())
@@ -787,6 +801,7 @@ func _present(ev: BattleEvent) -> void:
 			_boss_hit(ev, false)
 			await _wait(config.hit_flash_duration)
 		BattleEvent.Type.STATUS_APPLIED:
+			_stage_reveal(ev.target)
 			_status_chips(ev)
 			var effect := ev.status.effect
 			if views.has(ev.target.key):
@@ -800,11 +815,13 @@ func _present(ev: BattleEvent) -> void:
 			if ev.type == BattleEvent.Type.STATUS_EXPIRED and ev.status != null:
 				fx.status_removed(ev.target.key, ev.status.effect)
 		BattleEvent.Type.SHIELD_ABSORBED:
+			_stage_reveal(ev.target)
 			_status_chips(ev)
 			_sfx(&"hit_shield")
 			fx.shield_hit(ev.target.key)
 			_spawn_number(ev.target, "Shield -%d" % ev.amount, config.shield_number_color, config.dot_font_size)
 		BattleEvent.Type.DOT_TICK:
+			_stage_reveal(ev.target)
 			_sfx(&"bleed_tick")
 			if views.has(ev.target.key):
 				fx.bleed_tick(views[ev.target.key].chest_position())
@@ -836,6 +853,7 @@ func _present(ev: BattleEvent) -> void:
 				if gen != _generation:
 					return
 		BattleEvent.Type.STATUS_CLEANSED:
+			_stage_reveal(ev.target)
 			_sfx(&"heal")
 			if views.has(ev.target.key):
 				fx.heal(views[ev.target.key].global_position, views[ev.target.key].chest_position())
@@ -858,6 +876,7 @@ func _present(ev: BattleEvent) -> void:
 			if gen != _generation:
 				return
 		BattleEvent.Type.UNIT_DEFEATED:
+			_stage_reveal(ev.target)
 			_sfx(&"hero_defeat" if ev.target.is_party() else &"enemy_defeat")
 			fx.clear_auras(ev.target.key)
 			if _is_boss(ev.target):
@@ -892,6 +911,8 @@ func _present(ev: BattleEvent) -> void:
 			else:
 				_banner.text = "%s swaps with %s" % [ev.source.display_name, ev.target.display_name]
 			_banner.visible = true
+			_stage_reveal(ev.source)
+			_stage_reveal(ev.target)
 			views[ev.source.key].relocate(_home_for(ev.source), config.back_row_scale, config.swap_duration)
 			var came_forward: Tween = views[ev.target.key].relocate(_home_for(ev.target), 1.0, config.swap_duration)
 			statuses[ev.source.key].set_compact(true)
@@ -1010,6 +1031,7 @@ func _present_break(ev: BattleEvent) -> void:
 	if gen != _generation or _boss_hud == null or not views.has(ev.source.key):
 		return
 	var vfx := config.vfx
+	_sfx(&"boss_break")
 	_boss_hud.set_meter(ev.value)
 	_tele_active = false
 	_boss_stunned = true
@@ -1031,7 +1053,6 @@ func _style_for(unit: Combatant, move: MoveData) -> EffectStyle:
 		style = config.default_hero_style if unit.is_party() else config.default_enemy_style
 	return style
 
-	_sfx(&"boss_break")
 
 ## Muzzle flash, tracer, sparks, shake and so on for one landed hit.
 func _hit_effects(ev: BattleEvent) -> void:
@@ -1312,6 +1333,7 @@ func _select_skill(skill: MoveData) -> void:
 	_show_buttons_for(sim.current_actor())
 	_update_hint()
 	_refresh_rings()
+	_stage_pick_camera()
 
 
 ## Keeps the last enemy aimed at; for ally skills picks the most hurt ally.
@@ -1598,3 +1620,135 @@ static func _autoplay_from_args() -> int:
 		if arg.begins_with(AUTOPLAY_ARG):
 			return arg.trim_prefix(AUTOPLAY_ARG).to_int()
 	return 0
+
+
+# --- HSR-style staging: camera behind the actor, only the actor on screen ------------
+# The maths is in BattleCamera (pure, tested); this part moves the nodes. Nothing here
+# touches the sim, and views are hidden, never freed, so swaps and defeats keep working.
+
+func _stage_set_actor(unit: Combatant) -> void:
+	_stage_actor = unit
+	_revealed.clear()
+	_stage_refresh()
+
+
+## A hero an action touches (hit, healed, buffed) shows for the length of that action.
+func _stage_reveal(unit: Combatant) -> void:
+	if unit == null or not unit.is_party() or _revealed.has(unit.key):
+		return
+	_revealed[unit.key] = true
+	_stage_refresh()
+
+
+## The start of an action: shows its targets and glides/pushes the camera for it. Ultimates
+## keep their own cinematic, so the camera is only re-aimed for them, not pushed.
+func _stage_action(ev: BattleEvent) -> void:
+	var changed := _stage_actor != ev.source
+	if changed:
+		_stage_set_actor(ev.source)
+	for target in ev.targets:
+		_stage_reveal(target)
+	if not config.only_actor_visible or ev.move == null:
+		return
+	if ev.move.kind == MoveData.Kind.ULTIMATE:
+		if _cam_tween != null:
+			_cam_tween.kill()  # the cinematic owns the camera now
+		if changed:
+			_stage_camera(ev.source, false)  # another hero's ultimate: cut to behind that hero
+		return
+	var focus_unit: Combatant = null
+	for target in ev.targets:
+		if target != ev.source and views.has(target.key):
+			focus_unit = target
+			break
+	_stage_camera(ev.source, true, ev, focus_unit)
+
+
+## Shows or hides every hero's model (and its name tag) from the current actor and reveals.
+func _stage_refresh() -> void:
+	if config == null:
+		return
+	for key: String in views:
+		var unit: Combatant = _units_by_key[key]
+		if not unit.is_party():
+			continue
+		var view: CombatantView = views[key]
+		var on := BattleCamera.party_visible(config.only_actor_visible, unit.in_back_row, unit == _stage_actor, _revealed.has(key))
+		if on and not view.visible:
+			_stage_pop(view, unit, statuses[key])
+		view.visible = on
+		statuses[key].visible = on
+
+
+## A hero appearing: a quick grow-in and tag fade (front row only, back row keeps its own size).
+func _stage_pop(view: CombatantView, unit: Combatant, tag: UnitStatus) -> void:
+	if config.actor_fade_time <= 0.0 or _fast or unit.in_back_row:
+		return
+	view.scale = Vector3.ONE * config.actor_pop_scale
+	view.create_tween().tween_property(view, "scale", Vector3.ONE, config.actor_fade_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tag.modulate.a = 0.0
+	tag.create_tween().tween_property(tag, "modulate:a", 1.0, config.actor_fade_time)
+
+
+func _living_homes(units: Array[Combatant]) -> Array[Vector3]:
+	var points: Array[Vector3] = []
+	for unit in units:
+		if unit.is_alive() and views.has(unit.key):
+			points.append(views[unit.key].home_position)
+	return points
+
+
+## Aims the camera for `actor` (null = the whole party). Glides there over cam_blend_time.
+## A hero actor: behind it, looking at the enemy group. An enemy actor: behind the party
+## (or behind the hero it hits, once the action is known), looking at that enemy.
+func _stage_camera(actor: Combatant, animate: bool, action: BattleEvent = null, focus_unit: Combatant = null) -> void:
+	if not config.only_actor_visible or sim == null:
+		return
+	var party_mid := BattleCamera.centroid(_living_homes(sim.party))
+	var enemy_mid := BattleCamera.centroid(_living_homes(sim.enemies))
+	var anchor := party_mid
+	var toward := enemy_mid
+	if actor != null and actor.is_party() and not actor.in_back_row and views.has(actor.key):
+		anchor = views[actor.key].home_position
+	elif actor != null and not actor.is_party() and views.has(actor.key):
+		toward = views[actor.key].home_position
+		if action != null:
+			var hit: Array[Vector3] = []
+			for target in action.targets:
+				if target.is_party() and not target.in_back_row and views.has(target.key):
+					hit.append(views[target.key].home_position)
+			if not hit.is_empty():
+				anchor = BattleCamera.centroid(hit)
+	var has_focus := focus_unit != null and focus_unit != actor
+	var focus: Vector3 = views[focus_unit.key].home_position if has_focus else Vector3.ZERO
+	var framing := BattleCamera.frame(anchor, toward, focus, has_focus, config.cam_attack_push, config.cam_attack_look_share, config)
+	_stage_move_camera(framing, animate)
+
+
+## Target picking: the view stays behind the actor but leans toward the aimed enemy.
+func _stage_pick_camera() -> void:
+	if not config.only_actor_visible or sim == null or _selected_target == null or not views.has(_selected_target.key):
+		return
+	var actor := sim.current_actor()
+	if actor == null or not actor.is_party() or actor.in_back_row or not views.has(actor.key):
+		return
+	var enemy_mid := BattleCamera.centroid(_living_homes(sim.enemies))
+	var focus: Vector3 = views[_selected_target.key].home_position
+	var framing := BattleCamera.frame(views[actor.key].home_position, enemy_mid, focus, _selected_target != actor, config.cam_pick_push, config.cam_pick_look_share, config)
+	_stage_move_camera(framing, true)
+
+
+func _stage_move_camera(framing: Array[Vector3], animate: bool) -> void:
+	if _cam_tween != null:
+		_cam_tween.kill()
+	if not animate or _fast or config.cam_blend_time <= 0.0 or not is_inside_tree():
+		_camera.look_at_from_position(framing[0], framing[1], Vector3.UP)
+		return
+	var from_pos := _camera.global_position
+	var from_look := from_pos + (-_camera.global_basis.z) * from_pos.distance_to(framing[1])
+	_cam_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	_cam_tween.tween_method(_stage_cam_step.bind(from_pos, from_look, framing[0], framing[1]), 0.0, 1.0, config.cam_blend_time)
+
+
+func _stage_cam_step(t: float, from_pos: Vector3, from_look: Vector3, to_pos: Vector3, to_look: Vector3) -> void:
+	_camera.look_at_from_position(from_pos.lerp(to_pos, t), from_look.lerp(to_look, t), Vector3.UP)

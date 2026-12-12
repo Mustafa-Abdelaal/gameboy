@@ -40,6 +40,31 @@ extends Resource
 @export var camera_look_at: Vector3
 @export var camera_fov: float
 
+@export_group("HSR camera")
+## On: the camera stands behind the acting hero and only that hero (plus the heroes an action
+## touches) is shown; back-row heroes are never shown. Off: the old fixed camera, everyone shown.
+@export var only_actor_visible := true
+@export var cam_fov: float
+## Metres the camera stands behind the unit it follows, how high it is, and how far to its right.
+@export var cam_back: float
+@export var cam_height: float
+@export var cam_side: float
+## How far along the line from the followed unit to the enemies the camera looks (0 = at the unit, 1 = at the enemies).
+@export var cam_look_share: float
+## Height of the point the camera looks at.
+@export var cam_look_height: float
+## Seconds the camera takes to glide to a new actor.
+@export var cam_blend_time: float
+## While picking a target: metres the camera pushes forward, and how far the look point slides to the target (0..1).
+@export var cam_pick_push: float
+@export var cam_pick_look_share: float
+## While an attack plays: the same two numbers.
+@export var cam_attack_push: float
+@export var cam_attack_look_share: float
+## Seconds a hero takes to pop in when it appears, and the size it starts at (share of full size).
+@export var actor_fade_time: float
+@export var actor_pop_scale: float
+
 @export_group("Placeholder capsules")
 @export var capsule_height: float
 @export var capsule_radius: float
