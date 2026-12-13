@@ -236,7 +236,7 @@ func save() -> void:
 ## Loads the edited files from disk again into the same objects (the battle keeps using them).
 func reset() -> void:
 	for root in _dirty.keys():
-		ResourceLoader.load(root.resource_path, "", ResourceLoader.CACHE_MODE_REPLACE)
+		TuningFields.reload_into(root)
 	_dirty.clear()
 	_say("Reset from disk.", false)
 	refresh()

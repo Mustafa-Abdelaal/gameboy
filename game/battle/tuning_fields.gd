@@ -40,6 +40,19 @@ static func save_to(res: Resource, path: String) -> String:
 	return ""
 
 
+## Reads `res`'s file again from disk and copies every field into `res` itself, so whoever holds
+## this object sees the saved values. (Loading with CACHE_MODE_REPLACE would update the cached
+## object, which is a different one after a content hot reload.) Returns false if it won't load.
+static func reload_into(res: Resource) -> bool:
+	var fresh := ResourceLoader.load(res.resource_path, "", ResourceLoader.CACHE_MODE_IGNORE)
+	if fresh == null:
+		return false
+	for prop in res.get_property_list():
+		if prop["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			res.set(prop["name"], fresh.get(prop["name"]))
+	return true
+
+
 ## Writes each resource to its own file under content/, only in developer mode. Then loads every
 ## written file fresh from disk and runs the content validator on it. Returns the error lines
 ## (empty = all fine). `written` collects the paths that were written.

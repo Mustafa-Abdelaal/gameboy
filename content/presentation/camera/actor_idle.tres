@@ -12,6 +12,6 @@ look_height = -0.5
 push = 0.0
 focus_share = 0.1
 roll_degrees = 5.0
-fov = 40.0
+fov = 44.0
 blend_time = 0.45
 ease = 1
