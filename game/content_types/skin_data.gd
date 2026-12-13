@@ -51,6 +51,9 @@ extends Resource
 @export var effect_style: EffectStyle
 ## Different styles for single moves: move id -> EffectStyle.
 @export var move_effect_styles: Dictionary = {}
+## Own move timelines (spec 07 job 3): move id -> MoveTimeline. A move not listed here gets the
+## default for its kind and delivery (content/presentation/timelines/defaults.tres).
+@export var timelines: Dictionary = {}
 ## Optional spring-bone physics for a skirt or cape (built by the battle view when set).
 @export var skirt_physics: SkirtPhysicsData
 ## Procedural motion for models without a skeleton.
@@ -63,6 +66,14 @@ func style_for(move_id: StringName) -> EffectStyle:
 	if own == null:
 		own = move_effect_styles.get(String(move_id))
 	return (own as EffectStyle) if own != null else effect_style
+
+
+## The timeline for `move_id` of this skin, or null.
+func timeline_for(move_id: StringName) -> MoveTimeline:
+	var own = timelines.get(move_id)
+	if own == null:
+		own = timelines.get(String(move_id))
+	return own as MoveTimeline
 
 
 ## The clip for hit `hit_index` of `move_id`, or an empty name when the skin has none for it.

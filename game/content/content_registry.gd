@@ -195,6 +195,24 @@ func clip_marks_gap(character_id: StringName, clip: StringName) -> float:
 	return 0.0
 
 
+## The default timelines per archetype (content/presentation/timelines/defaults.tres), or null.
+func timeline_set(id: StringName = &"defaults") -> TimelineSet:
+	return find(&"TimelineSet", id) as TimelineSet
+
+
+## The move timeline for `move` played by a unit with `skin`: the skin's own for that move id,
+## else the default for the move's archetype, else null (the old attack path then runs).
+func timeline_for(skin: SkinData, move: MoveData) -> MoveTimeline:
+	if move == null:
+		return null
+	if skin != null:
+		var own := skin.timeline_for(move.id)
+		if own != null:
+			return own
+	var defaults := timeline_set()
+	return defaults.for_archetype(TimelineSet.archetype_of(move)) if defaults != null else null
+
+
 func weapon_looks(id: StringName = &"weapon_looks") -> WeaponLookConfig:
 	return find(&"WeaponLookConfig", id) as WeaponLookConfig
 

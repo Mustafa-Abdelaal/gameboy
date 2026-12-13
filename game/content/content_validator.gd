@@ -71,6 +71,14 @@ static func validate(resources: Array) -> PackedStringArray:
 				problems.append("%s: %s" % [_label(res), p])
 		elif res is FeedbackLibrary:
 			problems.append_array(res.validate())
+		elif res is MoveTimeline:
+			for p in res.validate():
+				problems.append("%s: %s" % [_label(res), p])
+			for w in res.warnings():
+				warnings.append("%s: %s" % [_label(res), w])
+		elif res is TimelineSet:
+			for p in res.validate():
+				problems.append("%s: %s" % [_label(res), p])
 		elif res is VfxConfig:
 			problems.append_array(res.validate())
 		elif res is WeaponLookConfig:

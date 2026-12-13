@@ -569,8 +569,16 @@ func number_anchor() -> Vector3:
 
 ## Slides to `target`. Going out from home it first pulls back a little (anticipation) and
 ## arrives with a slight overshoot; going home it eases in and out. Numbers: MotionSmoothing.
-func move_to(target: Vector3, duration: float) -> Tween:
+## `ease_name` (a travel cue's name: in, in_out, linear; empty or out = the default) changes the curve.
+func move_to(target: Vector3, duration: float, ease_name: StringName = &"") -> Tween:
 	var tween := _track_move(create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT))
+	match ease_name:
+		&"in":
+			tween.set_ease(Tween.EASE_IN)
+		&"in_out":
+			tween.set_ease(Tween.EASE_IN_OUT)
+		&"linear":
+			tween.set_trans(Tween.TRANS_LINEAR)
 	var going_home := target.is_equal_approx(home_position)
 	if _smooth != null:
 		if going_home:

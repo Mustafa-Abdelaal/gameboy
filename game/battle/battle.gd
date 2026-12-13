@@ -58,7 +58,9 @@ var _cur_source: Combatant
 ## lands on, empty when the clip has none (then the old timing runs). `_mark_clip` is the clip.
 var _mark_times := PackedFloat32Array()
 var _mark_clip: StringName
-var _pending_hits := 0  # marked hits whose feedback is still playing
+var _pending_hits := 0  # marked hits and timeline cues whose feedback is still playing
+var _cues: CuePlayer  # plays moves that have a MoveTimeline (spec 07 job 3)
+var _strip: TimelineStrip  # rehearsal mode: the timeline bar at the bottom
 var _autoplay_left := 0
 var _autoplaying := false
 var _run_autoplayed := false  # automatic runs never touch the saved best result
@@ -143,6 +145,10 @@ func _ready() -> void:
 	_clock.name = "Clock"
 	add_child(_clock)
 	_clock.changed.connect(_on_clock_changed)
+	_cues = CuePlayer.new()
+	_cues.name = "Cues"
+	add_child(_cues)
+	_cues.setup(self)
 	_hub = AudioHub.get_hub(get_tree())
 	UiTheme.apply($HUD/Root)
 	_register_inputs()
@@ -474,6 +480,15 @@ func _rehearsal_hint() -> void:
 	label.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	label.offset_bottom = -float(_hud.screen_margin)
 	_hud_layer.add_child(label)
+	_strip = TimelineStrip.new()
+	_strip.name = "TimelineStrip"
+	_strip.cues = _cues
+	_strip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_strip.offset_left = float(_hud.screen_margin) + TimelineStrip.LEFT_INSET
+	_strip.offset_right = -float(_hud.screen_margin)
+	_strip.offset_bottom = -float(_hud.screen_margin + _hud.hint_font_size * 2)
+	_strip.offset_top = _strip.offset_bottom - TimelineStrip.BAR_HEIGHT
+	_hud_layer.add_child(_strip)
 
 
 ## Developer-mode debug keys for the battle clock: F6 cycles slow motion, F7 pauses, F8 steps one frame.
@@ -627,6 +642,8 @@ func _start_wave() -> void:
 	_swap_mode = false
 	_hide_replacement_prompt()
 	_lunging = null
+	_pending_hits = 0  # feedback of the old battle never finishes counting
+	_cues.clear()
 	_selected_skill = null
 	_selected_target = null
 	_set_fast(false)
@@ -1062,8 +1079,12 @@ func _present(ev: BattleEvent) -> void:
 			if is_ult:
 				_sfx(&"ultimate_blast")
 			_mark_times = PackedFloat32Array()
+			var timeline := _cues.timeline_for(ev)  # a move with a timeline is played by the cue player
+			if timeline == null:
+				_cues.clear()
+			var played: StringName = &""
 			if views.has(ev.source.key):
-				var played: StringName = views[ev.source.key].play_attack(is_ult, ev.move.id if ev.move != null else &"", 0, ev.move)
+				played = views[ev.source.key].play_attack(is_ult, ev.move.id if ev.move != null else &"", 0, ev.move)
 				if not (is_ult and ev.source.is_party()):  # a cinematic ultimate runs on its own clock
 					_load_marks(ev, played)
 				if is_ult:
@@ -1076,7 +1097,10 @@ func _present(ev: BattleEvent) -> void:
 						fx.ultimate(_style_for(ev.source, ev.move), uv.global_position, uv.chest_position())
 			if _style_for(ev.source, ev.move).kind == EffectStyle.Kind.SLASH:
 				_sfx(&"swing_heavy" if ev.move != null and ev.move.kind == MoveData.Kind.HEAVY else &"swing")
-			await _lunge(ev)
+			if timeline != null:
+				_cues.begin(ev, timeline, played)
+			else:
+				await _lunge(ev)
 		BattleEvent.Type.TURN_SKIPPED:
 			await _return_lunger()
 			if gen != _generation:
@@ -1097,7 +1121,11 @@ func _present(ev: BattleEvent) -> void:
 				return
 			_hide_banner()
 		BattleEvent.Type.DAMAGE_DEALT:
-			if _marks_apply(ev):
+			if _cues.handles(ev):
+				await _cues.hit(ev)  # returns at the blow's contact; its cues play on by themselves
+				if gen != _generation:
+					return
+			elif _marks_apply(ev):
 				await _wait_for_mark(ev)  # hold until the blow lands in the clip
 				if gen != _generation:
 					return
@@ -1376,6 +1404,16 @@ func _style_for(unit: Combatant, move: MoveData) -> EffectStyle:
 ## Everything one landed hit shows: damage number, HP bars, effects, sound, the target's flash and reaction.
 func _damage_feedback(ev: BattleEvent, marked: bool) -> void:
 	var gen := _generation
+	_show_damage(ev)
+	await _hit_effects(ev, marked)
+	if gen != _generation:
+		return
+	await views[ev.target.key].flash(AnimationResolver.event_context(ev)).finished
+
+
+## The number part of a landed hit: damage number, HP bars (tag and card), boss bar, move total.
+## A move timeline's `number` cue calls it on its own.
+func _show_damage(ev: BattleEvent) -> void:
 	_stage_reveal(ev.target)
 	var font_size := config.crit_font_size if ev.is_crit else config.number_font_size
 	var text := ("%d!" if ev.is_crit else "%d") % ev.amount
@@ -1384,10 +1422,6 @@ func _damage_feedback(ev: BattleEvent, marked: bool) -> void:
 	_card_hp(ev.target, ev.value)
 	_boss_hit(ev)
 	_add_move_total(ev.amount)
-	await _hit_effects(ev, marked)
-	if gen != _generation:
-		return
-	await views[ev.target.key].flash(AnimationResolver.event_context(ev)).finished
 
 
 ## Looks up the hit marks of the clip the attacker just started and turns them into one time per hit.
@@ -1466,15 +1500,21 @@ func _hit_effects(ev: BattleEvent, marked := false) -> void:
 
 ## Hit-stop: holds the attacker's and the target's bodies for the length of this hit's tier
 ## (FeedbackLibrary has the tiers and frames). Skipped while autoplaying fast.
-func _hit_stop(ev: BattleEvent, move: MoveData) -> void:
+## `forced_tier` (a FeedbackLibrary.Tier, -1 = none) is a timeline cue's own tier instead of the hit's.
+func _hit_stop(ev: BattleEvent, move: MoveData, forced_tier := -1) -> void:
 	if fx.fast or config.feedback == null:
 		return
 	var lib := config.feedback
-	var kind_is := func(kind: MoveData.Kind) -> bool: return move != null and move.kind == kind
-	var tier := lib.tier_for(ev.value <= 0, kind_is.call(MoveData.Kind.ULTIMATE), ev.is_crit, kind_is.call(MoveData.Kind.HEAVY), ev.hit_tier)
+	var tier: FeedbackLibrary.Tier = _hit_tier(ev, move) if forced_tier < 0 else forced_tier
 	var seconds := lib.hitstop_seconds(tier)
 	views[ev.source.key].freeze_body(seconds)
 	views[ev.target.key].freeze_body(seconds)
+
+
+## The feedback tier of one landed hit (kill, ultimate, crit, heavy or light).
+func _hit_tier(ev: BattleEvent, move: MoveData) -> FeedbackLibrary.Tier:
+	var kind_is := func(kind: MoveData.Kind) -> bool: return move != null and move.kind == kind
+	return config.feedback.tier_for(ev.value <= 0, kind_is.call(MoveData.Kind.ULTIMATE), ev.is_crit, kind_is.call(MoveData.Kind.HEAVY), ev.hit_tier)
 
 
 ## The attack sound of the style (gun shot, slash, bite...) plus how hard it lands (light, heavy, crit).

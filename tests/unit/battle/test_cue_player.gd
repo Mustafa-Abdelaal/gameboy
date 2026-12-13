@@ -1,0 +1,160 @@
+extends GdUnitTestSuite
+## CuePlayer timing maths and the timeline lookup (spec 07 job 3). Plain classes, no scene.
+
+
+func _cue(kind: StringName, frame: int, scope: TimelineCue.Scope) -> TimelineCue:
+	var cue := TimelineCue.new()
+	cue.kind = kind
+	cue.frame = frame
+	cue.scope = scope
+	return cue
+
+
+func _timeline() -> MoveTimeline:
+	var tl := MoveTimeline.new()
+	tl.id = &"t"
+	tl.fps = 30  # tune-ok
+	tl.contact_frame = 12  # tune-ok
+	tl.fallback_hit_gap_frames = 6  # tune-ok
+	tl.cues.append(_cue(&"travel", -6, TimelineCue.Scope.MOVE))  # tune-ok
+	tl.cues.append(_cue(&"vfx", 0, TimelineCue.Scope.EACH_HIT))
+	tl.cues.append(_cue(&"number", 0, TimelineCue.Scope.EACH_HIT))
+	tl.cues.append(_cue(&"return", 15, TimelineCue.Scope.LAST_HIT))  # tune-ok
+	return tl
+
+
+func _count(plan: Array[Dictionary], kind: StringName) -> int:
+	var n := 0
+	for item in plan:
+		if (item["cue"] as TimelineCue).kind == kind:
+			n += 1
+	return n
+
+
+func test_frames_become_seconds() -> void:
+	assert_float(CuePlayer.seconds(15, 30)).is_equal_approx(0.5, 0.0001)  # tune-ok
+	assert_float(CuePlayer.seconds(-6, 30)).is_equal_approx(-0.2, 0.0001)  # tune-ok
+	assert_float(CuePlayer.seconds(3, 60)).is_equal_approx(0.05, 0.0001)  # tune-ok
+
+
+func test_contact_times_come_from_the_clip_marks() -> void:
+	var t := CuePlayer.contact_times(_timeline(), 3, PackedFloat32Array([0.3, 0.6, 0.9]), 1.5, 0.1)  # tune-ok
+	assert_int(t.size()).is_equal(3)
+	assert_float(t[0]).is_equal_approx(0.3, 0.0001)  # tune-ok
+	assert_float(t[2]).is_equal_approx(0.9, 0.0001)  # tune-ok
+
+
+func test_without_marks_the_contact_frame_and_the_fallback_gap_decide() -> void:
+	var t := CuePlayer.contact_times(_timeline(), 3, PackedFloat32Array(), 0.0, 0.0)
+	assert_float(t[0]).is_equal_approx(12.0 / 30.0, 0.0001)  # tune-ok
+	assert_float(t[1]).is_equal_approx(18.0 / 30.0, 0.0001)  # tune-ok
+	assert_float(t[2]).is_equal_approx(24.0 / 30.0, 0.0001)  # tune-ok
+
+
+func test_scopes_on_a_three_hit_move() -> void:
+	var contacts := CuePlayer.contact_times(_timeline(), 3, PackedFloat32Array([0.3, 0.6, 0.9]), 1.5, 0.1)  # tune-ok
+	var plan := CuePlayer.schedule(_timeline(), contacts)
+	assert_int(_count(plan, &"travel")).is_equal(1)  # MOVE: once
+	assert_int(_count(plan, &"vfx")).is_equal(3)  # EACH_HIT: every hit
+	assert_int(_count(plan, &"return")).is_equal(1)  # LAST_HIT: only the final one
+	var last_return: Dictionary = plan.filter(func(i: Dictionary) -> bool: return i["cue"].kind == &"return")[0]
+	assert_int(last_return["hit"]).is_equal(2)  # tune-ok
+	assert_float(last_return["at"]).is_equal_approx(0.9 + 0.5, 0.0001)  # tune-ok
+
+
+func test_move_cues_are_timed_from_the_first_contact() -> void:
+	var plan := CuePlayer.schedule(_timeline(), PackedFloat32Array([0.3, 0.6, 0.9]))  # tune-ok
+	var travel: Dictionary = plan.filter(func(i: Dictionary) -> bool: return i["cue"].kind == &"travel")[0]
+	assert_float(travel["at"]).is_equal_approx(0.3 - 0.2, 0.0001)  # tune-ok
+
+
+func test_negative_frames_fire_before_the_contact_and_the_plan_is_sorted() -> void:
+	var plan := CuePlayer.schedule(_timeline(), PackedFloat32Array([0.5]))  # tune-ok
+	assert_str(String(plan[0]["cue"].kind)).is_equal("travel")
+	assert_float(plan[0]["at"]).is_less(0.5)  # tune-ok
+	for i in range(1, plan.size()):
+		assert_float(plan[i]["at"]).is_greater_equal(plan[i - 1]["at"])
+
+
+func test_a_single_hit_move_runs_each_hit_and_last_hit_cues_once() -> void:
+	var cues := CuePlayer.cues_for_hit(_timeline(), 0, 1, false)
+	assert_int(cues.size()).is_equal(4)  # tune-ok
+
+
+func test_the_move_cue_does_not_start_again_on_a_later_hit() -> void:
+	var cues := CuePlayer.cues_for_hit(_timeline(), 1, 3, true)  # tune-ok
+	assert_bool(cues.any(func(c: TimelineCue) -> bool: return c.kind == &"travel")).is_false()
+	assert_bool(cues.any(func(c: TimelineCue) -> bool: return c.kind == &"return")).is_false()
+
+
+func test_the_shipped_basic_melee_timeline_is_valid() -> void:
+	var tl := load("res://content/presentation/timelines/basic_melee.tres") as MoveTimeline
+	assert_array(Array(tl.validate())).is_empty()
+	assert_array(Array(tl.warnings())).is_empty()
+	assert_int(tl.contact_frame).is_equal(12)  # tune-ok
+
+
+func test_validator_catches_overlapping_beats_and_a_contact_outside_the_beats() -> void:
+	var tl := _timeline()
+	for span in [[0, 8], [6, 12]]:  # tune-ok
+		var b := TimelineBeat.new()
+		b.name = &"x"
+		b.start_frame = span[0]
+		b.end_frame = span[1]
+		tl.beats.append(b)
+	assert_bool(" | ".join(tl.validate()).contains("overlaps")).is_true()
+	tl.beats.clear()
+	var far := TimelineBeat.new()
+	far.start_frame = 20  # tune-ok
+	far.end_frame = 30  # tune-ok
+	tl.beats.append(far)
+	assert_bool(" | ".join(tl.validate()).contains("not inside any beat")).is_true()
+
+
+func test_unknown_cue_kinds_are_warnings_not_errors() -> void:
+	var tl := _timeline()
+	var b := TimelineBeat.new()
+	b.end_frame = 30  # tune-ok
+	tl.beats.append(b)
+	tl.cues.append(_cue(&"confetti", 0, TimelineCue.Scope.MOVE))
+	assert_array(Array(tl.validate())).is_empty()
+	assert_int(tl.warnings().size()).is_equal(1)
+
+
+func test_lookup_uses_the_default_for_the_archetype_and_a_skin_override_wins() -> void:
+	var move := MoveData.new()
+	move.kind = MoveData.Kind.BASIC
+	move.delivery = MoveData.Delivery.MELEE
+	move.id = &"m"
+	assert_str(String(TimelineSet.archetype_of(move))).is_equal("basic_melee")
+	var default_tl := Content.registry.timeline_for(null, move)
+	assert_object(default_tl).is_not_null()
+	var skin := SkinData.new()
+	var own := _timeline()
+	skin.timelines = {&"m": own}
+	assert_object(Content.registry.timeline_for(skin, move)).is_same(own)
+
+
+func test_no_timeline_for_an_archetype_without_one() -> void:
+	var move := MoveData.new()
+	move.kind = MoveData.Kind.HEAVY
+	move.delivery = MoveData.Delivery.AREA
+	move.id = &"m"
+	assert_object(Content.registry.timeline_for(null, move)).is_null()
+	assert_object(Content.registry.timeline_for(null, null)).is_null()
+
+
+func test_editing_a_cue_frame_in_the_shipped_timeline_moves_its_time() -> void:
+	var tl: MoveTimeline = (load("res://content/presentation/timelines/basic_melee.tres") as MoveTimeline).duplicate(true)
+	var contacts := PackedFloat32Array([0.4])  # tune-ok
+	var stop_at := func(t: MoveTimeline) -> float:
+		for item in CuePlayer.schedule(t, contacts):
+			if (item["cue"] as TimelineCue).kind == &"hitstop":
+				return item["at"]
+		return -1.0
+	var before: float = stop_at.call(tl)
+	for cue in tl.cues:
+		if cue.kind == &"hitstop":
+			cue.frame = 2  # tune-ok
+	var after: float = stop_at.call(tl)
+	assert_float(after - before).is_equal_approx(CuePlayer.seconds(2, tl.fps), 0.0001)  # tune-ok

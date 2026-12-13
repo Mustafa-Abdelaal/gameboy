@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TimelineSet" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/timeline_set.gd" id="1"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/basic_melee.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"defaults"
+timelines = {
+&"basic_melee": ExtResource("2")
+}

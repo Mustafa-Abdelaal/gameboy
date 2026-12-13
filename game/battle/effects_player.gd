@@ -161,7 +161,8 @@ func camera_punch(power: float, dir := Vector3.ZERO) -> void:
 
 ## One hit landing: `from` is the muzzle (or the attacker's chest), `to` the
 ## target's chest, `feet` the target's feet. Waits for travelling effects (a glob).
-func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: Weight, crit: bool, damage_share := 0.0) -> void:
+## `with_shake` false leaves the camera shake to a `shake` cue of a move timeline.
+func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: Weight, crit: bool, damage_share := 0.0, with_shake := true) -> void:
 	if style == null:
 		return
 	var s := 1.0
@@ -205,7 +206,8 @@ func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: 
 	if _vfx != null:
 		_anime_hit(style, to, s, weight, crit, away)
 		gain += _vfx.shake_damage_gain * minf(damage_share, _vfx.shake_share_cap)
-	shake(style.shake * s * gain, style.shake_time)
+	if with_shake:
+		shake(style.shake * s * gain, style.shake_time)
 
 
 ## The big effect when an ultimate starts: screen flash, ring, glow on the caster.
