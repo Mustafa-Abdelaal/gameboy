@@ -4,6 +4,7 @@
 [ext_resource type="Resource" path="res://content/presentation/styles/gun_amber.tres" id="sty_h"]
 [ext_resource type="Resource" path="res://content/presentation/styles/slam_stone.tres" id="sty_e"]
 [ext_resource type="Resource" path="res://content/presentation/vfx.tres" id="vfx_1"]
+[ext_resource type="Resource" path="res://content/presentation/feedback.tres" id="fb_1"]
 [ext_resource type="Resource" path="res://content/presentation/battle_hud.tres" id="hud_1"]
 
 [resource]
@@ -54,6 +55,7 @@ wave_banner_text = "WAVE %d"
 boss_wave_banner_text = "BOSS WAVE"
 wave_banner_time = 1.6
 autoplay_time_scale = 8.0
+slow_motion_steps = PackedFloat32Array(1, 0.25, 0.1)
 number_rise = 90.0
 number_font_size = 44
 crit_font_size = 68
@@ -115,8 +117,8 @@ status_pop_outline_size = 16
 default_hero_style = ExtResource("sty_h")
 default_enemy_style = ExtResource("sty_e")
 vfx = ExtResource("vfx_1")
+feedback = ExtResource("fb_1")
 hud = ExtResource("hud_1")
 fallback_muzzle = Vector3(0.25, 1.25, -0.5)
 chest_height = 1.1
-hitstop_time_scale = 0.02
 shot_windup = 0.12

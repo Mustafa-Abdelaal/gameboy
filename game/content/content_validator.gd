@@ -69,6 +69,8 @@ static func validate(resources: Array) -> PackedStringArray:
 		elif res is HitTierBands:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
+		elif res is FeedbackLibrary:
+			problems.append_array(res.validate())
 		elif res is VfxConfig:
 			problems.append_array(res.validate())
 		elif res is WeaponLookConfig:
@@ -780,6 +782,14 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		problems.append("%s: visor_size_shares must be above 0 in every axis" % _label(p))
 	if p.lunge_fraction < 0 or p.lunge_fraction > 1:
 		problems.append("%s: lunge_fraction must be between 0 and 1" % _label(p))
+	if p.slow_motion_steps.is_empty() or not is_equal_approx(p.slow_motion_steps[0], 1.0):
+		problems.append("%s: slow_motion_steps must start with 1" % _label(p))
+	for step in p.slow_motion_steps:
+		if step <= 0.0 or step > 1.0:
+			problems.append("%s: every slow_motion_steps value must be above 0 and at most 1" % _label(p))
+			break
+	if p.feedback == null:
+		problems.append("%s: feedback (the hit-stop library) is missing" % _label(p))
 	if p.autoplay_time_scale < 1:
 		problems.append("%s: autoplay_time_scale must be at least 1" % _label(p))
 	if p.camera_position.is_equal_approx(p.camera_look_at):

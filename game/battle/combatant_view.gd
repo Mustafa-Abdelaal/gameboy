@@ -11,6 +11,9 @@ var key: String
 var home_position: Vector3
 
 var _config: BattlePresentationConfig
+var _frozen := false
+var _freeze_token := 0
+var _move_tweens: Array[Tween] = []
 var _material: StandardMaterial3D
 var _visor_material: StandardMaterial3D
 var _ring_material: StandardMaterial3D
@@ -409,12 +412,6 @@ func clip_length(clip: StringName) -> float:
 	return _anim.get_animation(clip).length if _existing_clip(clip) != &"" else 0.0
 
 
-## Freezes this unit's clip for the hit-stop of a landed hit (the attacker, so the next
-## hit marks stay in step). Same rule as the target's: only heavy enough tiers freeze.
-func freeze_for_hit(hit_info: Dictionary) -> void:
-	_hit_stop(hit_info)
-
-
 ## The animation map's clip for an attack, when the map has a rule that matches and the model has the clip.
 func _mapped_attack_clip(ultimate: bool, move_id: StringName, move: MoveData) -> StringName:
 	var slot: StringName = AnimationResolver.slot_for_kind(move.kind) if move != null else (&"ultimate" if ultimate else &"")
@@ -449,23 +446,49 @@ func play_hit(hit_info: Dictionary = {}) -> void:
 	ctx[&"holder_id"] = _holder_id
 	_with_weapon(ctx)
 	var mapped := _existing_clip(AnimationResolver.resolve(_map, &"hit", ctx))
-	_hit_stop(ctx)
 	if mapped != &"":
 		_play_clip(mapped, &"hit")
 		return
 	_play_once(&"hit")
 
 
-## Freezes the clips for a moment on a heavy hit (hit-stop). Look only.
-func _hit_stop(ctx: Dictionary) -> void:
-	if _anim == null or _smooth == null or _smooth.hit_stop_min_tier < 0 or _smooth.hit_stop_time <= 0.0:
+## Hit-stop: holds the body (the clip and the movement tweens) for `seconds` of game time, so
+## slow motion stretches it. Effects, numbers and the camera are not touched. A new freeze
+## while one runs restarts the count. Clip marks wait with the frozen clip.
+func freeze_body(seconds: float) -> void:
+	if seconds <= 0.0 or not is_inside_tree():
 		return
-	if int(ctx.get(&"hit_tier", 0)) < _smooth.hit_stop_min_tier:
+	_freeze_token += 1
+	var token := _freeze_token
+	_frozen = true
+	if _anim != null:
+		_anim.speed_scale = 0.0
+	_set_tweens_paused(true)
+	await get_tree().create_timer(seconds, true, false, false).timeout
+	if token != _freeze_token or not is_instance_valid(self):
 		return
-	_anim.speed_scale = 0.0
-	await get_tree().create_timer(_smooth.hit_stop_time, true, false, true).timeout
-	if is_instance_valid(_anim):
+	_frozen = false
+	if _anim != null and is_instance_valid(_anim):
 		_anim.speed_scale = 1.0
+	_set_tweens_paused(false)
+
+
+## Remembers a movement tween so a hit-stop can hold it; a tween made during a freeze starts held.
+func _track_move(tween: Tween) -> Tween:
+	_move_tweens = _move_tweens.filter(func(t: Tween) -> bool: return t.is_valid())
+	_move_tweens.append(tween)
+	if _frozen:
+		tween.pause()
+	return tween
+
+
+func _set_tweens_paused(on: bool) -> void:
+	for t in _move_tweens:
+		if t.is_valid():
+			if on:
+				t.pause()
+			else:
+				t.play()
 
 
 ## Where shots leave from: the weapon's Muzzle, else a spot in front of the chest.
@@ -522,7 +545,7 @@ func set_size_factor(factor: float) -> void:
 ## becomes home. Position and size tween together.
 func relocate(at: Vector3, factor: float, duration: float) -> Tween:
 	home_position = at
-	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	var tween := _track_move(create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT))
 	tween.tween_property(self, "position", at, duration)
 	tween.tween_property(self, "scale", Vector3.ONE * factor, duration)
 	return tween
@@ -547,7 +570,7 @@ func number_anchor() -> Vector3:
 ## Slides to `target`. Going out from home it first pulls back a little (anticipation) and
 ## arrives with a slight overshoot; going home it eases in and out. Numbers: MotionSmoothing.
 func move_to(target: Vector3, duration: float) -> Tween:
-	var tween := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var tween := _track_move(create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT))
 	var going_home := target.is_equal_approx(home_position)
 	if _smooth != null:
 		if going_home:

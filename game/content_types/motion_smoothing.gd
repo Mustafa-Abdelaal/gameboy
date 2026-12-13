@@ -36,16 +36,10 @@ extends Resource
 ## Return to the home spot: true = ease in and out, false = ease out.
 @export var return_ease_in_out: bool
 
-@export_group("Hit-stop")
-## A hit of this tier or heavier freezes the target's clip briefly (-1 = never).
-@export var hit_stop_min_tier: int
-## Seconds of the freeze.
-@export var hit_stop_time: float
-
 
 func validate() -> PackedStringArray:
 	var out := PackedStringArray()
-	for v in [blend_default, blend_to_attack, blend_to_hit, blend_to_idle, blend_to_defeat, anticipation_distance, anticipation_time, hit_stop_time]:
+	for v in [blend_default, blend_to_attack, blend_to_hit, blend_to_idle, blend_to_defeat, anticipation_distance, anticipation_time]:
 		if v < 0.0:
 			out.append("motion smoothing %s: a time or distance is negative" % id)
 			break

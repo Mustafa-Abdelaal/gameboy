@@ -13,4 +13,3 @@ ring_radius = 2.2
 ring_time = 0.45
 dust_count = 16
 shake = 0.08
-hitstop_time = 0.05

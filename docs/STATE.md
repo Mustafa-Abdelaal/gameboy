@@ -9,6 +9,7 @@ Setup on a new PC (Godot path, `GODOT_BIN`): `docs/handoffs/START-HERE.md`.
 - Built but never played by the owner (frozen): back row and assists, statuses, support zone, the node-map run, hub and shops, weapons, boss (Hollow Tyrant), anime VFX pass, six placeholder stages.
 - Character pipeline: a model goes to a playable skin with one command per step (`docs/workflows.md`, `docs/pipeline/README.md`).
 - Battle layout: three-quarter camera from behind-left, heroes lower-left, enemies upper-right, several visual-qa rounds (latest commit: battle polish).
+- Phase B job 1: battle clock (F6 slow motion, F7 pause, F8 step, developer mode) and one hit-stop that freezes only the attacker and target bodies for per-tier frames (`content/presentation/feedback.tres`); engine-wide `Engine.time_scale` hit-stop removed.
 - Welt character (in progress on the model session): see `docs/pipeline/welt-journey.md`.
 
 - Phase A (2026-12-13): the owner filled in `docs/art/target.md` (look, camera, UI, effect loudness, pace budget, reaction references, sword-slash beat sheet) with stills in `docs/art/reference/`.

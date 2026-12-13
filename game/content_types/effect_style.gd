@@ -50,12 +50,10 @@ enum Kind {
 @export var glob_arc_height: float = 1.0
 @export var glob_time: float = 0.35  # tune-ok
 
-@export_group("Shake and hit-stop")
+@export_group("Shake")
 ## Camera shake distance (world units) of a normal hit; times the size multiplier.
 @export var shake: float = 0.03  # tune-ok
 @export var shake_time: float = 0.14  # tune-ok
-## Freeze in seconds on a crit or a heavy hit. 0 turns it off.
-@export var hitstop_time: float = 0.04  # tune-ok
 
 @export_group("Ultimate")
 @export var ult_flash_alpha: float = 0.35  # tune-ok

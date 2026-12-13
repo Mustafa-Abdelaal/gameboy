@@ -209,8 +209,7 @@ extends Resource
 @export var ult_charge_radius: float
 @export var ult_charge_rings: int
 @export var ult_aura_alpha: float
-## Freeze-frame on release: real seconds of hit-stop and a white screen flash.
-@export var ult_freeze_time: float
+## Freeze-frame on release: a white screen flash (the body freeze length is the ultimate tier of feedback.tres).
 @export var ult_freeze_flash_alpha: float
 @export var ult_freeze_flash_time: float
 ## Share of the field of view the camera zooms in during the cinematic (the camera itself never moves).

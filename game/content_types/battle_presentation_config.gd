@@ -123,6 +123,8 @@ extends Resource
 @export var wave_banner_time: float
 ## How much faster everything runs during --autoplay (and in the scene test).
 @export var autoplay_time_scale: float
+## The debug slow-motion key cycles through these speed factors; the first is normal speed (1).
+@export var slow_motion_steps: PackedFloat32Array
 
 @export_group("Numbers and text")
 ## How far damage numbers float up, in pixels of the 1920x1080 design size.
@@ -198,13 +200,14 @@ extends Resource
 @export var fallback_muzzle: Vector3
 ## Height above the feet that shots and hits aim at.
 @export var chest_height: float
-## Screen flash layer color on an ultimate comes from the style; this is the freeze scale (0 = full stop).
-@export var hitstop_time_scale: float
 ## Time between shots is the hit flash; this pause before the first shot lets the aim pose show.
 @export var shot_windup: float
 
 ## The anime-style effect look (star bursts, ultimate cinematic, status effects): content/presentation/vfx.tres.
 @export var vfx: VfxConfig
+
+## How hard hits feel per tier (hit-stop frames, later shake): content/presentation/feedback.tres.
+@export var feedback: FeedbackLibrary
 
 ## The 2D HUD look (turn rail, cards, action bar, pips, target marks, banners): content/presentation/battle_hud.tres.
 @export var hud: HudConfig

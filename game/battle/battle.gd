@@ -63,6 +63,8 @@ var _autoplay_left := 0
 var _autoplaying := false
 var _run_autoplayed := false  # automatic runs never touch the saved best result
 var _fast := false
+var _clock: BattleClock
+var _clock_label: Label
 ## Combatant.key -> HeroCard
 var _hero_cards: Dictionary = {}
 var _move_total := 0
@@ -130,6 +132,10 @@ func _ready() -> void:
 	fx = EffectsPlayer.new()
 	fx.name = "Effects"
 	add_child(fx)
+	_clock = BattleClock.new()
+	_clock.name = "Clock"
+	add_child(_clock)
+	_clock.changed.connect(_on_clock_changed)
 	_hub = AudioHub.get_hub(get_tree())
 	UiTheme.apply($HUD/Root)
 	_register_inputs()
@@ -287,6 +293,8 @@ func _exit_tree() -> void:
 		_hub.set_ducked(false)
 	get_tree().paused = false
 	_set_fast(false)
+	if is_instance_valid(_clock):
+		_clock.reset()  # time scale and audio speed back to 1 for the next scene
 
 
 func _process(_delta: float) -> void:
@@ -342,6 +350,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key != null and key.pressed and not key.echo and key.keycode == KEY_F9:
 		reload_content()
 		get_viewport().set_input_as_handled()
+	elif key != null and key.pressed and not key.echo and _clock_key(key.keycode):
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_cancel") and not _end_screen.visible:
 		if _choosing and _swap_mode:
 			_select_skill(_selected_skill)  # leave swap mode
@@ -363,6 +373,38 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif _hotkey_pressed(event):
 		get_viewport().set_input_as_handled()
+
+
+## Developer-mode debug keys for the battle clock: F6 cycles slow motion, F7 pauses, F8 steps one frame.
+func _clock_key(keycode: Key) -> bool:
+	if _clock == null or not AnimationMapStore.developer_mode():
+		return false
+	match keycode:
+		KEY_F6:
+			_clock.cycle_slow()
+		KEY_F7:
+			_clock.toggle_pause()
+		KEY_F8:
+			_clock.step()
+		_:
+			return false
+	return true
+
+
+## Shows the clock's speed in the top-left corner ("0.25x", "PAUSED"); hidden at normal speed.
+func _on_clock_changed() -> void:
+	if _clock_label == null:
+		_clock_label = Label.new()
+		_clock_label.name = "ClockLabel"
+		_clock_label.position = Vector2(12, 8)  # tune-ok
+		_clock_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2))  # tune-ok
+		_clock_label.add_theme_color_override("font_outline_color", Color.BLACK)  # tune-ok
+		_clock_label.add_theme_constant_override("outline_size", 6)  # tune-ok
+		_clock_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		$HUD.add_child(_clock_label)
+	var text := _clock.label()
+	_clock_label.text = text
+	_clock_label.visible = not text.is_empty()
 
 
 ## Hotkeys: 1-4 pick an action, Q/W/E/R fire the ultimate of the hero in that front slot, Tab swaps.
@@ -915,7 +957,7 @@ func _present(ev: BattleEvent) -> void:
 				if is_ult:
 					var uv: CombatantView = views[ev.source.key]
 					if ev.source.is_party():
-						await fx.ultimate_cinematic(_style_for(ev.source, ev.move), ev.source.display_name, uv.global_position, uv.chest_position())
+						await fx.ultimate_cinematic(_style_for(ev.source, ev.move), ev.source.display_name, uv.global_position, uv.chest_position(), Color(0, 0, 0, 0), uv)  # tune-ok
 						if gen != _generation:
 							return
 					else:
@@ -1166,7 +1208,7 @@ func _present_phase(ev: BattleEvent) -> void:
 	_sfx(&"ultimate_blast")
 	view.play_attack(true)
 	fx.shake(config.vfx.phase_shake, config.vfx.phase_shake_time)
-	await fx.ultimate_cinematic(_style_for(ev.source, null), ev.phase.display_name if ev.phase != null else "", view.global_position, view.chest_position(), tint)
+	await fx.ultimate_cinematic(_style_for(ev.source, null), ev.phase.display_name if ev.phase != null else "", view.global_position, view.chest_position(), tint, view)
 	if gen != _generation:
 		return
 	view.set_phase_look(look)
@@ -1264,11 +1306,10 @@ func _wait_for_mark(ev: BattleEvent) -> void:
 			return
 
 
-## One blow at its mark: freezes the attacker's clip for the hit-stop, then shows the feedback.
+## One blow at its mark: shows the feedback (which holds the bodies for the hit-stop).
 func _marked_hit(ev: BattleEvent) -> void:
 	var gen := _generation
 	_pending_hits += 1
-	views[ev.source.key].freeze_for_hit(AnimationResolver.event_context(ev))
 	await _damage_feedback(ev, true)
 	if gen == _generation:
 		_pending_hits -= 1
@@ -1291,6 +1332,7 @@ func _hit_effects(ev: BattleEvent, marked := false) -> void:
 	if style == null:
 		return
 	var gen := _generation
+	_hit_stop(ev, move)
 	_sfx_hit(ev, style, move)
 	var actor: CombatantView = views[ev.source.key]
 	var target: CombatantView = views[ev.target.key]
@@ -1308,6 +1350,19 @@ func _hit_effects(ev: BattleEvent, marked := false) -> void:
 		if gen != _generation:
 			return
 	await fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0))
+
+
+## Hit-stop: holds the attacker's and the target's bodies for the length of this hit's tier
+## (FeedbackLibrary has the tiers and frames). Skipped while autoplaying fast.
+func _hit_stop(ev: BattleEvent, move: MoveData) -> void:
+	if fx.fast or config.feedback == null:
+		return
+	var lib := config.feedback
+	var kind_is := func(kind: MoveData.Kind) -> bool: return move != null and move.kind == kind
+	var tier := lib.tier_for(ev.value <= 0, kind_is.call(MoveData.Kind.ULTIMATE), ev.is_crit, kind_is.call(MoveData.Kind.HEAVY), ev.hit_tier)
+	var seconds := lib.hitstop_seconds(tier)
+	views[ev.source.key].freeze_body(seconds)
+	views[ev.target.key].freeze_body(seconds)
 
 
 ## The attack sound of the style (gun shot, slash, bite...) plus how hard it lands (light, heavy, crit).
@@ -2014,10 +2069,11 @@ func _wait(seconds: float) -> Signal:
 func _set_fast(on: bool) -> void:
 	if fx != null:
 		fx.fast = on
-	if on:
-		Engine.time_scale = autoplay_time_scale if autoplay_time_scale > 0 else config.autoplay_time_scale
-	elif _fast:
-		Engine.time_scale = 1.0
+	if _clock != null:
+		if on:
+			_clock.set_speed(autoplay_time_scale if autoplay_time_scale > 0 else config.autoplay_time_scale)
+		elif _fast:
+			_clock.set_speed(1.0)
 	_fast = on
 
 

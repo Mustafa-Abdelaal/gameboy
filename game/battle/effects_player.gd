@@ -8,7 +8,7 @@ extends Node3D
 
 enum Weight { NORMAL, HEAVY, ULTIMATE }
 
-## True while autoplaying fast: hit-stop is skipped so it stays quick.
+## True while autoplaying fast: hit-stop is skipped (by the battle) so it stays quick.
 var fast := false
 
 var _camera: Camera3D
@@ -17,8 +17,6 @@ var _flash_rect: ColorRect
 var _shake_power := 0.0
 var _shake_left := 0.0
 var _shake_total := 0.0
-var _stop_value := -1.0
-var _restore_scale := 1.0
 var _vfx: VfxConfig
 var _cine_rect: ColorRect
 var _lines_rect: ColorRect
@@ -106,7 +104,6 @@ func _make_overlay(layer_index: int) -> ColorRect:
 
 
 func _exit_tree() -> void:
-	_end_hit_stop()
 	if _fov_held and is_instance_valid(_camera):
 		_camera.fov = _fov_ref
 		_camera.h_offset = 0.0
@@ -209,8 +206,6 @@ func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: 
 		_anime_hit(style, to, s, weight, crit, away)
 		gain += _vfx.shake_damage_gain * minf(damage_share, _vfx.shake_share_cap)
 	shake(style.shake * s * gain, style.shake_time)
-	if crit or weight != Weight.NORMAL:
-		hit_stop(style.hitstop_time)
 
 
 ## The big effect when an ultimate starts: screen flash, ring, glow on the caster.
@@ -237,25 +232,7 @@ func shake(power: float, time: float) -> void:
 		_shake_total = time
 
 
-## Freezes the game for a moment (real time). Skipped while autoplaying.
-func hit_stop(seconds: float) -> void:
-	if fast or seconds <= 0.0 or _stop_value >= 0.0 or _config == null or not is_inside_tree():
-		return
-	_restore_scale = Engine.time_scale
-	_stop_value = maxf(_restore_scale * _config.hitstop_time_scale, 0.001)  # tune-ok
-	Engine.time_scale = _stop_value
-	await get_tree().create_timer(seconds, true, false, true).timeout
-	_end_hit_stop()
-
-
 # --- Building blocks ---------------------------------------------------------
-
-func _end_hit_stop() -> void:
-	if _stop_value >= 0.0:
-		if is_equal_approx(Engine.time_scale, _stop_value):
-			Engine.time_scale = _restore_scale
-		_stop_value = -1.0
-
 
 func _mat(color: Color, tex: Texture2D = null, additive := true) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -665,7 +642,7 @@ func _lines_pulse(at: Vector3, color: Color, alpha: float, count: float, time: f
 ## view zooms in and the hero's name sweeps in as a banner. Returns when the hold is over; the
 ## ease-out then runs while the hits start. Only the field of view moves, never the camera, so it
 ## works with the behind-the-hero camera and its glides. Just the old burst while autoplaying fast.
-func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, chest: Vector3, tint := Color(0, 0, 0, 0)) -> void:
+func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, chest: Vector3, tint := Color(0, 0, 0, 0), view: CombatantView = null) -> void:
 	if style == null:
 		return
 	if tint.a > 0.0:  # a boss phase: same cinematic, its own color
@@ -685,7 +662,8 @@ func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, ch
 		if id != _cine_id:
 			return
 	_flash_screen(Color(1, 1, 1, _vfx.ult_freeze_flash_alpha), _vfx.ult_freeze_flash_time)
-	hit_stop(_vfx.ult_freeze_time)
+	if view != null and _config != null and _config.feedback != null:
+		view.freeze_body(_config.feedback.hitstop_seconds(FeedbackLibrary.Tier.ULTIMATE))
 	ultimate(style, feet, chest)
 	var behind := chest + (chest - _camera.global_position).normalized() * 0.6  # tune-ok
 	var star := _tex_star(_vfx.ult_star_points)

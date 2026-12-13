@@ -13,4 +13,3 @@ flash_size = 0.9
 ring_radius = 1.8
 spark_count = 12
 shake = 0.07
-hitstop_time = 0.05

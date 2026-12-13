@@ -157,7 +157,6 @@ ult_charge_rise = 2.4
 ult_charge_radius = 0.8
 ult_charge_rings = 3
 ult_aura_alpha = 0.35
-ult_freeze_time = 0.07
 ult_freeze_flash_alpha = 0.85
 ult_freeze_flash_time = 0.14
 ult_fov_zoom = 0.18

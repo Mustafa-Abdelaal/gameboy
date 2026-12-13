@@ -16,5 +16,3 @@ anticipation_distance = 0.12
 anticipation_time = 0.08
 arrive_overshoot = true
 return_ease_in_out = true
-hit_stop_min_tier = 3
-hit_stop_time = 0.06
