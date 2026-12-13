@@ -46,18 +46,16 @@ func setup(hud: HudConfig, glyph: Glyph, title: String, hotkey: String) -> void:
 	_icon = Icon.new()
 	_icon.setup(hud, glyph)
 	top.add_child(_icon)
+	_cost = CostDots.new()
+	_cost.setup(hud)
+	_cost.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_cost.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	top.add_child(_cost)
 	_name = HudKit.label(hud, title, hud.action_font_size)
-	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_name.max_lines_visible = 2  # tune-ok
-	top.add_child(_name)
+	column.add_child(_name)
 	_detail = HudKit.label(hud, "", hud.action_small_font_size, hud.dim_text_color)
 	_detail.clip_text = true
 	column.add_child(_detail)
-	_cost = CostDots.new()
-	_cost.setup(hud)
-	_cost.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(_cost)
 	_badge = HudKit.label(hud, hotkey, hud.hotkey_font_size, hud.dim_text_color)
 	_badge.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	_badge.offset_left = -(_badge.get_combined_minimum_size().x + 12.0)  # tune-ok
@@ -76,14 +74,14 @@ func show_move(move: MoveData, kind_name: String, usable: bool, selected: bool, 
 	disabled = move == null or not usable
 	set_pressed_no_signal(selected)
 	if move == null:
-		_name.text = kind_name
+		_fit_name(kind_name)
 		_detail.text = ""
 		_cost.set_cost(0, false, 0)
 		tooltip_text = ""
 		return
 	var tag := " (placeholder)"
 	var move_name := move.display_name.replace(tag, "")
-	_name.text = move_name
+	_fit_name(move_name)
 	var parts := PackedStringArray()
 	parts.append(kind_name)
 	if move.hit_count() > 0:
@@ -95,13 +93,18 @@ func show_move(move: MoveData, kind_name: String, usable: bool, selected: bool, 
 	tooltip_text = move.description if move.description != "" else move_name
 
 
+## One-line move name, shrunk to the button's inner width (never wrapped or cut mid-word).
+func _fit_name(text: String) -> void:
+	HudKit.fit(_hud, _name, text, _hud.action_font_size, _hud.action_size.x - 20.0 - 8.0)  # tune-ok
+
+
 ## The Swap button: no move, only an on/off look.
 func show_swap(enabled: bool, selected: bool) -> void:
 	skill = null
 	_unaffordable = false
 	disabled = not enabled
 	set_pressed_no_signal(selected)
-	_name.text = _title
+	_fit_name(_title)
 	_detail.text = "with a back-row hero"
 	_cost.set_cost(0, false, 0)
 	tooltip_text = "Swap places with a back-row hero."

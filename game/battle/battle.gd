@@ -87,7 +87,7 @@ var _cam_tween: Tween
 @onready var _number_layer: Control = %NumberLayer
 @onready var _banner: Label = %Banner
 @onready var _toast: Label = %Toast
-@onready var _support_column: VBoxContainer = %SupportColumn
+@onready var _support_column: HBoxContainer = %SupportColumn
 @onready var _support_buff_label: Label = %SupportBuffLabel
 @onready var _end_screen: Control = %EndScreen
 @onready var _result_label: Label = %ResultLabel
@@ -311,7 +311,7 @@ func _separate_tags() -> void:
 	var tags: Array[UnitStatus] = []
 	for key: String in statuses:
 		var tag: UnitStatus = statuses[key]
-		if tag.visible and tag.modulate.a > 0.01:  # tune-ok
+		if tag.visible and tag.modulate.a > 0.01 and tag.get_combined_minimum_size().y > 1.0:  # tune-ok
 			tags.append(tag)
 	tags.sort_custom(func(a: UnitStatus, b: UnitStatus) -> bool: return a.position.y + a.size.y > b.position.y + b.size.y)
 	var placed: Array[UnitStatus] = []
@@ -1717,7 +1717,7 @@ func _update_hint() -> void:
 	elif _selected_skill == null:
 		_hint_label.text = _hud.choose_hint
 	elif _selected_skill.needs_target_choice():
-		_hint_label.text = "Target: %s. Click a highlighted unit, or press Enter." % _selected_target.display_name
+		_hint_label.text = "Target: %s (white). Click another, or press Enter." % _selected_target.display_name
 	else:
 		_hint_label.text = "Hits every highlighted unit. Press Enter or click one."
 

@@ -17,12 +17,12 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_hud = hud
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
-	set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	offset_left = -(hud.plate_width + hud.screen_margin)
-	offset_right = -hud.screen_margin
+	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	offset_left = hud.screen_margin
+	offset_right = hud.screen_margin + hud.plate_width
 	offset_top = hud.plate_top
-	grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	add_theme_stylebox_override("panel", HudKit.panel_style(hud, hud.panel_color, hud.bracket_hover_color, 10))  # tune-ok
+	grow_horizontal = Control.GROW_DIRECTION_END
+	add_theme_stylebox_override("panel", HudKit.panel_style(hud, hud.panel_color, hud.panel_border_color, 10))  # tune-ok
 	var box := VBoxContainer.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_theme_constant_override("separation", 4)  # tune-ok
@@ -41,7 +41,7 @@ func show_unit(unit: Combatant, hp_color: Color) -> void:
 	if unit == null:
 		hide_plate()
 		return
-	_name.text = unit.display_name
+	HudKit.fit(_hud, _name, unit.display_name, _hud.plate_name_font_size, _hud.plate_width - 20.0)  # tune-ok
 	_bar.set_value_now(unit.hp, unit.max_hp)
 	_bar.set_fill_color(hp_color)
 	var lines := PackedStringArray()
@@ -56,12 +56,12 @@ func show_unit(unit: Combatant, hp_color: Color) -> void:
 		if _tween != null:
 			_tween.kill()
 		modulate.a = 0.0
-		offset_left = _base_x + _hud.plate_slide
-		offset_right = -_hud.screen_margin + _hud.plate_slide
+		offset_left = _base_x - _hud.plate_slide
+		offset_right = _base_x + _hud.plate_width - _hud.plate_slide
 		_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		_tween.tween_property(self, "modulate:a", 1.0, _hud.plate_time)
 		_tween.tween_property(self, "offset_left", _base_x, _hud.plate_time)
-		_tween.tween_property(self, "offset_right", -_hud.screen_margin, _hud.plate_time)
+		_tween.tween_property(self, "offset_right", _base_x + _hud.plate_width, _hud.plate_time)
 
 
 func hide_plate() -> void:

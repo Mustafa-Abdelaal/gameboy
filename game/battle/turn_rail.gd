@@ -41,7 +41,7 @@ func refresh(order: Array[Combatant]) -> void:
 		var token := wanted[i]
 		var current := i == 0
 		var target_size := _hud.rail_current_size if current else _hud.rail_icon_size
-		var target := Vector2((_hud.rail_current_size - target_size) / 2.0, y)  # tune-ok
+		var target := Vector2(0.0, y)  # tune-ok
 		var entry: TurnEntry = _entries.get(token)
 		var fresh := entry == null
 		if fresh:
@@ -62,7 +62,7 @@ func refresh(order: Array[Combatant]) -> void:
 		tween.tween_property(entry, "square", target_size, _hud.rail_slide_time)
 		tween.tween_property(entry, "modulate:a", alpha, _hud.rail_slide_time)
 		y += target_size + _hud.rail_gap
-	custom_minimum_size = Vector2(_hud.rail_current_size + _hud.rail_name_width, y)
+	custom_minimum_size = Vector2(_hud.rail_chip_width, y)
 
 
 func clear() -> void:

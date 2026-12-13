@@ -14,6 +14,19 @@ static func panel_style(hud: HudConfig, bg: Color, border: Color, margin := 8) -
 	return style
 
 
+## Sets `text` on `node` at the largest font size (down to hud.min_fit_font_size) that fits `width`
+## on one line; if even the smallest does not fit, the text ends in an ellipsis.
+static func fit(hud: HudConfig, node: Label, text: String, max_size: int, width: float) -> void:
+	node.text = text
+	node.clip_text = true
+	node.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var font := node.get_theme_default_font()
+	var size := max_size
+	while size > hud.min_fit_font_size and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width:
+		size -= 1
+	node.add_theme_font_size_override("font_size", size)
+
+
 static func label(hud: HudConfig, text: String, size: int, color: Color = Color(0, 0, 0, 0)) -> Label:
 	var node := Label.new()
 	node.text = text

@@ -1165,12 +1165,18 @@ func _drip_particles(count: int, loop: bool) -> CPUParticles3D:
 	p.gravity = Vector3(0, -5, 0)  # tune-ok
 	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
 	p.emission_sphere_radius = 0.4  # tune-ok
-	var mesh := SphereMesh.new()
-	mesh.radius = _vfx.bleed_size
-	mesh.height = _vfx.bleed_size * 2.0  # tune-ok
-	mesh.radial_segments = 6  # tune-ok
+	# A thin falling drop (capsule pointing along its fall), not a blob: reads as blood, not a polygon.
+	var mesh := CapsuleMesh.new()
+	mesh.radius = _vfx.bleed_size * 0.22  # tune-ok
+	mesh.height = _vfx.bleed_size * 2.2  # tune-ok
+	mesh.radial_segments = 10  # tune-ok
 	mesh.rings = 3  # tune-ok
 	p.mesh = mesh
+	p.particle_flag_align_y = true
+	var fade := Gradient.new()
+	fade.set_color(0, Color.WHITE)  # tune-ok
+	fade.set_color(1, Color(1, 1, 1, 0))
+	p.color_ramp = fade
 	var mat := _mat(Color.WHITE, null, false)  # tune-ok
 	mat.vertex_color_use_as_albedo = true
 	p.material_override = mat
@@ -1300,7 +1306,7 @@ func _make_tex(key: String, shade: Callable) -> Texture2D:
 ## Hard-edged spiky star with `points` spikes.
 func _tex_star(points: int) -> Texture2D:
 	return _make_tex("star%d" % points, func(p: Vector2) -> float:
-		var edge := 0.16 + 0.84 * pow(absf(cos(atan2(p.y, p.x) * points * 0.5)), 5.0)  # tune-ok
+		var edge := 0.12 + 0.88 * pow(absf(cos(atan2(p.y, p.x) * points * 0.5)), 9.0)  # tune-ok
 		return (edge - p.length()) * 40.0)  # tune-ok
 
 

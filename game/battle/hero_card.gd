@@ -140,7 +140,9 @@ func _refresh() -> void:
 	_ring.set_ready(ult_ready)
 	_pill.visible = ult_ready and not _compact
 	_pill.text = "%s  ULT" % _hotkey if _hotkey != "" else "ULT"
-	_name.text = unit.display_name + ("  ULT" if _compact and ult_ready else "")
+	var ring_total := _hud.card_portrait_size + _hud.ult_glow_width * 2.0 + _hud.card_ring_width * 2.0  # tune-ok
+	var room := (_config.back_card_size.x - 16.0) if _compact else (_hud.card_size.x - 16.0 - 10.0 - ring_total)  # tune-ok
+	HudKit.fit(_hud, _name, unit.display_name + ("  ULT" if _compact and ult_ready else ""), _config.back_card_font_size if _compact else _hud.card_name_font_size, room)
 	modulate = Color(1, 1, 1, 1) if _shown_hp > 0 else Color(0.6, 0.6, 0.6, _hud.card_dead_alpha)  # tune-ok
 	_apply_style()
 

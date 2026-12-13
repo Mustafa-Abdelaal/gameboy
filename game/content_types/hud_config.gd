@@ -21,6 +21,12 @@ extends Resource
 @export var rail_current_size: float
 @export var rail_gap: float
 @export var rail_name_width: float
+## Width of one turn-order chip (portrait, name, speed).
+@export var rail_chip_width: float
+## Heroes show their name and bars on their bottom card only; no floating tag over the 3D model.
+@export var party_tags_visible: bool
+## Smallest font a long name may shrink to before it gets an ellipsis.
+@export var min_fit_font_size: int
 @export var rail_slide_time: float
 @export var rail_font_size: int
 @export var rail_name_font_size: int

@@ -12,6 +12,7 @@ var chips: StatusChips
 var _layers_label: Label
 var _hp_bar: TrailBar
 var _hp := 0
+var _bare := false  # a hero's bottom card carries name, bars and statuses, so the 3D model stays uncovered
 var _max_hp := 1
 
 @onready var _name_label: Label = %NameLabel
@@ -43,14 +44,27 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	add_child(chips)
 	chips.setup(config)
 	set_layers(unit.layers, unit.layers_max)
+	_bare = unit.is_party() and not _hud.party_tags_visible
+	if _bare:
+		_apply_bare()
 
 
 ## Back-row heroes show only their name over the model (their card has the bars),
 ## which keeps the crowded left side readable.
 func set_compact(on: bool) -> void:
+	if _bare:
+		_apply_bare()
+		return
 	chips.visible = not on
 	_hp_bar.visible = not on
 	_name_label.modulate.a = _hud.tag_back_name_alpha if on else 1.0
+
+
+func _apply_bare() -> void:
+	_name_label.visible = false
+	_hp_bar.visible = false
+	_layers_label.visible = false
+	chips.visible = false
 
 
 ## Animates the HP bar to `value` (the HP after the hit or heal); the damage trail follows.
