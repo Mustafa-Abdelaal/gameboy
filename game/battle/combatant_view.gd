@@ -110,6 +110,7 @@ func _setup_model(model: Node3D) -> void:
 			m.material_override = tinted
 	_anim = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	_attach_weapon(model)
+	_add_skirt_physics(model)
 	_overlay = StandardMaterial3D.new()
 	_overlay.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_overlay.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -149,6 +150,48 @@ func _resolve_clip(kind: StringName) -> StringName:
 		if c != null and StringName(c) != &"" and _anim.has_animation(StringName(c)):
 			return StringName(c)
 	return &""
+
+
+## Adds spring-bone physics for the skin's skirt: chains swing, leg capsules push them away.
+## Only runs when the skin has skirt_physics and the model has all the named bones.
+func _add_skirt_physics(model: Node3D) -> void:
+	if _skin == null or _skin.skirt_physics == null:
+		return
+	var skeletons := model.find_children("*", "Skeleton3D", true, false)
+	if skeletons.is_empty():
+		return
+	var skeleton := skeletons[0] as Skeleton3D
+	var data := _skin.skirt_physics
+	var sim := SpringBoneSimulator3D.new()
+	sim.name = "SkirtPhysics"
+	skeleton.add_child(sim)
+	var chains := data.chains
+	sim.setting_count = chains.size()
+	for i in chains.size():
+		var c: Dictionary = chains[i]
+		if skeleton.find_bone(c["root"]) < 0 or skeleton.find_bone(c["end"]) < 0:
+			push_warning("skirt physics: bone missing for chain %s" % c["root"])
+			continue
+		sim.set_root_bone_name(i, c["root"])
+		sim.set_end_bone_name(i, c["end"])
+		sim.set_extend_end_bone(i, data.end_bone_length > 0.0)
+		if data.end_bone_length > 0.0:
+			sim.set_end_bone_length(i, data.end_bone_length)
+		sim.set_radius(i, c["radius"])
+		sim.set_stiffness(i, c["stiffness"])
+		sim.set_drag(i, c["drag"])
+		sim.set_gravity(i, c["gravity"])
+		sim.set_gravity_direction(i, data.gravity_direction)
+	for c in data.colliders:
+		if skeleton.find_bone(c["bone"]) < 0:
+			continue
+		var cap := SpringBoneCollisionCapsule3D.new()
+		cap.name = "Collider_" + String(c["bone"])
+		sim.add_child(cap)
+		cap.bone_name = c["bone"]
+		cap.radius = c["radius"]
+		cap.height = c["height"]
+		cap.position_offset = c["offset"]
 
 
 ## Puts the skin's weapons into the hands (bone attachments), if the model has the bones.
@@ -330,20 +373,46 @@ func play_callback(clip: StringName) -> Tween:
 
 
 ## Plays the attack clip: the skin's own clip for this move and hit when it has
-## one, else the plain attack (or ultimate) clip.
-func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0, move: MoveData = null) -> void:
+## one, else the plain attack (or ultimate) clip. Returns the clip name that plays
+## (empty for capsules and models without one), so the battle can look up its hit marks.
+func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0, move: MoveData = null) -> StringName:
 	if _motion != null:
 		_motion.attack()
 	var mapped := _mapped_attack_clip(ultimate, move_id, move)
 	if mapped != &"":
 		_play_clip(mapped)
-		return
+		return mapped
 	if _anim != null and _skin != null and move_id != &"":
 		var own := _skin.move_clip(move_id, hit_index)
 		if own != &"" and _anim.has_animation(own):
 			_play_clip(own)
-			return
-	_play_once(&"ultimate" if ultimate else &"attack")
+			return own
+	var kind := &"ultimate" if ultimate else &"attack"
+	_play_once(kind)
+	return _clips.get(kind, &"") if _has_clip(kind) else &""
+
+
+## The character id the animation map and hit marks are looked up by.
+func holder_id() -> StringName:
+	return _holder_id
+
+
+## Seconds into `clip` while it is the playing clip, else INF (it ended or was replaced).
+func clip_position(clip: StringName) -> float:
+	if _anim == null or _anim.current_animation != String(clip):
+		return INF
+	return _anim.current_animation_position
+
+
+## Length of `clip` in seconds, 0 when the model lacks it.
+func clip_length(clip: StringName) -> float:
+	return _anim.get_animation(clip).length if _existing_clip(clip) != &"" else 0.0
+
+
+## Freezes this unit's clip for the hit-stop of a landed hit (the attacker, so the next
+## hit marks stay in step). Same rule as the target's: only heavy enough tiers freeze.
+func freeze_for_hit(hit_info: Dictionary) -> void:
+	_hit_stop(hit_info)
 
 
 ## The animation map's clip for an attack, when the map has a rule that matches and the model has the clip.

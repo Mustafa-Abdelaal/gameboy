@@ -41,6 +41,9 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 			out.append("skin %s: no held weapon has a Marker3D named Muzzle" % skin.id)
 		if skin.model_scale < 0.0:
 			out.append("skin %s: model_scale is negative" % skin.id)
+		if skin.skirt_physics != null:
+			for p in skin.skirt_physics.validate():
+				out.append("skin %s: %s" % [skin.id, p])
 		for key in skin.move_effect_styles:
 			if not skin.move_effect_styles[key] is EffectStyle:
 				out.append("skin %s: move_effect_styles[%s] is not an EffectStyle" % [skin.id, key])
@@ -54,4 +57,7 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 			out.append("presentation %s: default_hero_style / default_enemy_style missing" % cfg.id)
 	for res in registry.all_of(&"MotionSmoothing"):
 		out.append_array((res as MotionSmoothing).validate())
+	for res in registry.all_of(&"ClipMarks"):
+		for p in (res as ClipMarks).validate():
+			out.append(p)
 	return out

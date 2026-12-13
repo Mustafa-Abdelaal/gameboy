@@ -87,6 +87,16 @@ cy = sum(c.y for c in corners) / len(corners)
 obj.location -= Vector((cx, cy, min_z))
 bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
 
+# Mixamo's rigger fails ("error while generating motion") on files with big textures:
+# shrink every image to at most MAX_TEXTURE_PX on its longer side before embedding.
+MAX_TEXTURE_PX = 1024
+for img in bpy.data.images:
+    w, h = img.size
+    if max(w, h) > MAX_TEXTURE_PX:
+        k = MAX_TEXTURE_PX / max(w, h)
+        img.scale(max(1, int(w * k)), max(1, int(h * k)))
+        img.pack()
+
 dst_abs = os.path.abspath(dst)
 os.makedirs(os.path.dirname(dst_abs), exist_ok=True)
 bpy.ops.export_scene.fbx(filepath=dst_abs, use_selection=True, path_mode="COPY",

@@ -6,7 +6,7 @@
 cd "$(dirname "${BASH_SOURCE[0]}")/../.." || exit 1
 RUN=tools/blender/run_blender.sh
 ORIG=assets/characters/kiana_honkai_impact.glb
-MIXAMO="assets/_extras/kiana_body (2).fbx"
+MIXAMO="inbox/kiana/kiana_body (2).fbx"
 S=tools/pipeline/_scratch
 for f in "$ORIG" "$MIXAMO"; do [ -f "$f" ] || { echo "SKIP: missing private file $f"; exit 2; }; done
 rm -rf "$S"; mkdir -p "$S"

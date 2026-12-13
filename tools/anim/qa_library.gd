@@ -8,6 +8,7 @@ extends SceneTree
 ## range, feet and joints not sunk into the floor. All limits are the constants below.
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
+const BodyClearance := preload("res://tools/anim/body_clearance.gd")
 const SAMPLE_DT := 1.0 / 30.0
 const LOOP_ROT_TOL_DEG := 1.0
 const LOOP_POS_TOL := 0.01
@@ -28,6 +29,7 @@ const FOOT_SINK_FAIL := 0.08
 const JOINT_SINK_WARN := 0.05
 
 var rig: RefCounted
+var clearance: RefCounted             # body_clearance.gd: the arms-inside-the-body check
 var skel: Skeleton3D
 var fails := 0
 var warns := 0
@@ -69,6 +71,8 @@ func _initialize() -> void:
 		quit(2)
 		return
 	_calibrate_elbows()
+	clearance = BodyClearance.new()
+	clearance.setup(model, rig)
 	var clips: Array = Array(lib.get_animation_list())
 	clips.sort()
 	if args.has("clips"):
@@ -297,4 +301,9 @@ func _check_clip(model: Node, cname: String, anim: Animation) -> void:
 		_line("WARN", cname, "a joint goes %.3f m below the floor" % -min_joint)
 	else:
 		ok.append("feet")
+	var inside: String = clearance.qa_message(anim)
+	if inside != "":
+		_line("WARN", cname, inside)
+	else:
+		ok.append("arms clear of body")
 	print("PASS  %-20s %s | length %.2fs, %d tracks, fastest move %.0f deg/s (%s)" % [cname, ", ".join(ok), anim.length, anim.get_track_count(), max_speed, pop_at])

@@ -4,13 +4,16 @@ extends SceneTree
 ##   tools/godot.sh headless --script res://tools/anim/build_library.gd -- \
 ##     --model res://assets/characters/<scene>.tscn --out res://path/lib.res \
 ##     [--recipes all|Idle,Hit,...] [--library-name custom] [--mirror-variants] \
-##     [--skeleton-path <path>] [--bonemap res://tools/anim/bonemaps/x.json]
+##     [--skeleton-path <path>] [--bonemap res://tools/anim/bonemaps/x.json] [--no-clearance]
+## Body clearance (body_clearance.gd) pushes arms out of the body and dress in every clip;
+## --no-clearance turns it off.
 ## --mirror-variants also saves "<Name>_Mirror" (left/right swapped) for every recipe.
 ## Track paths: "%Name" if the skeleton has a unique name, else its path from the model root;
 ## --skeleton-path overrides. Attach the library to an AnimationPlayer (child of the model root,
 ## or next to the glb for "%" paths) under the name given by --library-name (default "custom").
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
+const BodyClearance := preload("res://tools/anim/body_clearance.gd")
 
 
 func _args() -> Dictionary:
@@ -60,6 +63,12 @@ func _initialize() -> void:
 	if not rig.missing_optional.is_empty():
 		print("note: optional bones missing (ignored): ", ", ".join(rig.missing_optional))
 
+	var clearance: BodyClearance = null
+	if not args.has("no-clearance"):
+		clearance = BodyClearance.new()
+		clearance.setup(model, rig)
+		print(clearance.describe())
+
 	var recipes := PoseLib.load_all_recipes()
 	var wanted: Array = recipes.keys()
 	wanted.sort()
@@ -83,6 +92,8 @@ func _initialize() -> void:
 				failed = true
 				continue
 			var anim: Animation = res["anim"]
+			if clearance != null:
+				print(clearance.fix_note(v[0], anim))
 			lib.add_animation(v[0], anim)
 			print("built %-22s length %.2fs  tracks %d  %s" % [v[0], anim.length, anim.get_track_count(), "loop" if anim.loop_mode == Animation.LOOP_LINEAR else ""])
 	if failed:

@@ -98,6 +98,11 @@ func _run() -> void:
 	ap.add_animation_library(lib_name, lib)
 	var play_name := (lib_name + "/" if lib_name != "" else "") + clip_name
 
+	# optional: hold the skin's weapon the way the battle view does (--skin=res://content/skins/x.tres).
+	# --wbone= (default RightHand), --wofs=x,y,z and --wrot=x,y,z override the skin's own values for quick tuning.
+	if args.has("skin"):
+		_attach_skin_weapon(skel, args)
+
 	# frame the character: height from the head bone
 	var head_idx := skel.find_bone("Head")
 	if head_idx < 0:
@@ -120,6 +125,11 @@ func _run() -> void:
 		ap.play(play_name)
 		ap.seek(t, true)
 		ap.pause()
+		if f == 0 and _skin_weapon != null and args.has("debug"):
+			await process_frame
+			var wt := _skin_weapon.global_transform
+			var bt := _skin_holder.global_transform
+			print("DBG weapon origin ", wt.origin, " tip(-Y) dir ", -wt.basis.y.normalized(), " bone basis x ", bt.basis.x.normalized(), " y ", bt.basis.y.normalized(), " z ", bt.basis.z.normalized())
 		for v in views.size():
 			_place_cam(cam, views[v])
 			await process_frame
@@ -131,6 +141,39 @@ func _run() -> void:
 	var err := sheet.save_png(out)
 	print("sheet ", out, " err=", err, " len=", anim.length)
 	quit(0 if err == OK else 1)
+
+
+var _skin_weapon: Node3D
+var _skin_holder: BoneAttachment3D
+
+
+func _attach_skin_weapon(skel: Skeleton3D, args: Dictionary) -> void:
+	var skin := load(String(args["skin"])) as SkinData
+	if skin == null or skin.weapon_scene == null:
+		printerr("sheet: that skin has no weapon_scene")
+		return
+	var bone := StringName(args.get("wbone", "RightHand"))
+	if skel.find_bone(bone) < 0:
+		printerr("sheet: no bone named ", bone)
+		return
+	var ofs := skin.weapon_offset if not args.has("wofs") else _parse_vec(String(args["wofs"]))
+	var rot := skin.weapon_rotation_degrees if not args.has("wrot") else _parse_vec(String(args["wrot"]))
+	var holder := BoneAttachment3D.new()
+	holder.name = "SkinWeapon"
+	holder.bone_name = bone
+	skel.add_child(holder)
+	var weapon := skin.weapon_scene.instantiate() as Node3D
+	weapon.position = ofs
+	weapon.rotation_degrees = rot
+	holder.add_child(weapon)
+	_skin_weapon = weapon
+	_skin_holder = holder
+	print("sheet: weapon on ", bone, " offset ", ofs, " rotation ", rot)
+
+
+func _parse_vec(text: String) -> Vector3:
+	var p := text.split(",")
+	return Vector3(float(p[0]), float(p[1]), float(p[2]))
 
 
 func _place_cam(cam: Camera3D, view: String) -> void:

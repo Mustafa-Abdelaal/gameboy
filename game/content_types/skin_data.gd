@@ -51,6 +51,8 @@ extends Resource
 @export var effect_style: EffectStyle
 ## Different styles for single moves: move id -> EffectStyle.
 @export var move_effect_styles: Dictionary = {}
+## Optional spring-bone physics for a skirt or cape (built by the battle view when set).
+@export var skirt_physics: SkirtPhysicsData
 ## Procedural motion for models without a skeleton.
 @export var motion_style: MotionStyle
 

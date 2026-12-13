@@ -25,6 +25,26 @@ def script_args(usage):
     return sys.argv[sys.argv.index("--") + 1:]
 
 
+def allow_fbx_without_inbetween_shapes():
+    """Blender's FBX importer raises 'FBX in-between Shapes are not currently supported' on models with
+    facial morph targets (Honkai: Star Rail exports). Make it skip the morphs instead of failing."""
+    try:
+        from io_scene_fbx import import_fbx
+    except ImportError:
+        return
+    original = import_fbx.blen_read_shapes
+    if getattr(original, "_tolerant", False):
+        return
+
+    def tolerant(*a, **k):
+        try:
+            return original(*a, **k)
+        except RuntimeError:
+            return {}
+    tolerant._tolerant = True
+    import_fbx.blen_read_shapes = tolerant
+
+
 def import_model(path):
     """Import .glb/.gltf/.fbx/.vrm into an empty scene, or open a .blend. Exits with a clear message on bad input."""
     if not os.path.isfile(path):
@@ -38,6 +58,7 @@ def import_model(path):
         if ext in (".glb", ".gltf"):
             bpy.ops.import_scene.gltf(filepath=path)
         elif ext == ".fbx":
+            allow_fbx_without_inbetween_shapes()
             bpy.ops.import_scene.fbx(filepath=path)
         elif ext == ".vrm":
             if hasattr(bpy.ops.import_scene, "vrm"):
@@ -52,7 +73,15 @@ def import_model(path):
 
 
 def mesh_pieces(scene=None):
-    return [o for o in (scene or bpy.context.scene).objects if o.type == "MESH"]
+    """The model's mesh objects. Blender's glTF importer adds an unskinned helper sphere called 'Icosphere'
+    as the bone display shape of a rigged model; it is not part of the character, so it is skipped."""
+    objs = [o for o in (scene or bpy.context.scene).objects if o.type == "MESH"]
+    has_rig = any(o.type == "ARMATURE" for o in (scene or bpy.context.scene).objects)
+
+    def is_bone_shape(o):
+        return (has_rig and o.name.startswith("Icosphere") and not o.vertex_groups
+                and not any(m.type == "ARMATURE" for m in o.modifiers))
+    return [o for o in objs if not is_bone_shape(o)]
 
 
 def bbox(o):

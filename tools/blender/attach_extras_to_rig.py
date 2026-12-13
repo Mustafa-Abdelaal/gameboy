@@ -11,16 +11,23 @@ out.glb       the result: skeleton, body and all the dropped pieces
 --prep        the sidecar prep_for_mixamo.py wrote. Gives the scale, shift and which pieces were
               dropped. Default: looked for next to rigged.fbx (name without a trailing " (2)"),
               else everything is recomputed from the original with the inspect_model.py rule.
---overrides   JSON like {"5": "Head", "wing": "mixamorig:Spine2", "3": "drop"}: piece number or a
-              part of its name -> bone (short names get "mixamorig:" in front) or "drop".
+--overrides   JSON like {"5": "Head", "wing": "mixamorig:Spine2", "3": "drop", "jacket": "skin"}: piece
+              number or a part of its name -> bone (short names get "mixamorig:" in front), "drop",
+              "skin" (force skinned mode) or "rigid" (force the one-trunk-bone mode).
 --floating    what to do with a piece floating far from the body: bind to the hips (default) or drop.
 --report      JSON listing each piece, its bone, its distance, and the totals (default: out.report.json).
 
 How a dropped piece is attached: it is moved and scaled the same way the prep script moved the
-body, then the body vertex nearest to it is found, and the whole piece is bound to the bone that
-mostly moves that body vertex (hair near the head follows the head, wings near the back follow
-the spine). Only the trunk is searched (hips, spine, neck, head), so a cloak never gets bound to
-a leg and swings with every step. Each piece follows ONE bone rigidly (no bending, no physics).
+body. Then one of two modes is chosen per piece (the report says which):
+  rigid    the body vertex nearest to the piece is found and the whole piece is bound to the bone
+           that mostly moves it (hair near the head follows the head, wings near the back follow
+           the spine). Only the trunk is searched (hips, spine, neck, head), so a cloak never gets
+           bound to a leg. The piece follows ONE bone rigidly (no bending, no physics).
+  skinned  for big outfit parts (jacket with sleeves, shoulder pads, back plates): every vertex
+           copies all bone weights of its nearest body vertex (any bone), so sleeves follow the
+           arms. Chosen automatically when the piece is not floating, has no override, and at least
+           5% of its vertices have a nearest body vertex dominated by a non-trunk bone (shoulder,
+           arm, hand, leg...). Otherwise rigid.
 After binding, it checks the result and exits with an error if something is wrong.
 """
 import json
@@ -41,6 +48,7 @@ FLOATING_DIST = 0.08   # metres; a piece whose closest point is further than thi
 FLOATING_BONE = "mixamorig:Hips"
 TRUNK = {"Hips", "Spine", "Spine1", "Spine2", "Neck", "Head"}
 EXPECTED_BONES = 65
+SKIN_MIN_SHARE = 0.05  # share of a piece's vertices nearest to a non-trunk bone (arm, hand, leg) that makes it "skinned"
 
 
 def take_option(args, name, default=None):
@@ -87,6 +95,28 @@ bodies = [o for o in scene.objects if o.type == "MESH"]
 if not arms or not bodies:
     sys.exit("ERROR: %s has no armature and mesh; use the Mixamo FBX 'With Skin'" % rig_fbx)
 arm, body = arms[0], bodies[0]
+# Some rigging services (Meshy) return the Mixamo skeleton at another size (1.9 m instead of 1.8 m):
+# scale the whole rigged body to the standard height so the dropped pieces line up with it.
+bpy.context.view_layer.update()
+_lo, _hi = pc.bbox(body)
+if _hi.z - _lo.z > 0 and abs((_hi.z - _lo.z) - pc.TARGET_HEIGHT) > 0.02:
+    _k = pc.TARGET_HEIGHT / (_hi.z - _lo.z)
+    print("rigged body is %.3f m tall: scaling the rig by %.4f to %.1f m" % (_hi.z - _lo.z, _k, pc.TARGET_HEIGHT))
+    body.data.transform(Matrix.Scale(_k, 4))           # the body's vertices
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")               # and every bone, about the origin
+    # Read every bone first, then write: moving a parent's tail also moves the head of a child joined to
+    # it, so scaling bone by bone in place scales some joints twice (wrong pivots: long fingers, torn arms).
+    _ends = [(_eb, _eb.head * _k, _eb.tail * _k, _eb.roll) for _eb in arm.data.edit_bones]
+    for _eb, _head, _tail, _roll in _ends:
+        _eb.head, _eb.tail, _eb.roll = _head, _tail, _roll
+    _off = max(max((_eb.head - _head).length, (_eb.tail - _tail).length) for _eb, _head, _tail, _roll in _ends)
+    if _off > 1e-4:
+        sys.exit("ERROR: rescaling the rig moved a bone %.4f m away from where it belongs" % _off)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    bpy.context.view_layer.update()
+arm.name = "Armature"      # the Godot import expects the skeleton under a node called Armature
+arm.data.name = "Armature"
 rig_objects = set(scene.objects)
 
 # 2. the original model
@@ -115,8 +145,28 @@ else:
 print("scale", scale, "shift", tuple(shift))
 move = Matrix.Translation(-shift) @ Matrix.Scale(scale, 4)
 extras = [pieces[i] for i in extra_ids]
-for i, o in enumerate(pieces):
-    if i not in extra_ids:
+kept_objs = [o for i, o in enumerate(pieces) if i not in extra_ids]
+# Game rips ship lower-detail copies of the whole body ("[l1]", "[l2]", "[l3]" prefixes). Left in, they
+# show through the real body (wrong size, washed-out colors). Keep only the full-detail pieces.
+_lods = [o for o in pieces if re.match(r"^\[l[1-9]\]", o.name)]
+if _lods:
+    print("dropping %d low-detail (LOD) copies: %s" % (len(_lods), ", ".join(o.name for o in _lods)))
+    extras = [o for o in extras if o not in _lods]
+    kept_objs = [o for o in kept_objs if o not in _lods]
+    for o in _lods:
+        bpy.data.objects.remove(o, do_unlink=True)
+# Some rigging services (Meshy) bake the whole body into ONE new texture, which garbles the colors.
+# When the rigged body has one material but the original body pieces have several, keep the rig only
+# for its bone weights: the visible body is rebuilt from the original pieces (their own materials and
+# UVs) with the weights copied from the nearest rigged-body vertex.
+_orig_mats = {sl.material.name for o in kept_objs for sl in o.material_slots if sl.material}
+_rig_mats = {sl.material.name for sl in body.material_slots if sl.material}
+retexture = len(_orig_mats) >= 3 and len(_rig_mats) <= 1
+if retexture:
+    print("retexture: rigged body has %d material(s), original body pieces have %d: rebuilding the body from the original pieces"
+          % (len(_rig_mats), len(_orig_mats)))
+else:
+    for o in kept_objs:
         bpy.data.objects.remove(o, do_unlink=True)
 
 # 3. nearest-body-vertex lookup, trunk vertices only
@@ -138,6 +188,24 @@ for i in trunk_ids:
 tree.balance()
 
 
+all_ids = [i for i, v in enumerate(body.data.vertices) if v.groups]
+all_tree = KDTree(len(all_ids))
+for i in all_ids:
+    all_tree.insert(body_pts[i], i)
+all_tree.balance()
+
+
+def skin_candidate(o):
+    """Per piece vertex: nearest body vertex (any bone). True if enough of them belong to non-trunk bones."""
+    ids = [all_tree.find(v.co)[1] for v in o.data.vertices]
+    counts = {}
+    for i in ids:
+        b = dominant_bone(body.data.vertices[i]).replace("mixamorig:", "")
+        counts[b] = counts.get(b, 0) + 1
+    off_trunk = sum(c for b, c in counts.items() if b not in TRUNK)
+    return ids, len(counts) >= 2 and off_trunk >= SKIN_MIN_SHARE * len(ids)
+
+
 def override_for(index, name):
     if str(index) in overrides:
         return overrides[str(index)]
@@ -147,6 +215,7 @@ def override_for(index, name):
     return None
 
 
+body_bbox = pc.bbox(body)
 report_pieces, problems, bound = [], [], []
 for idx, o in zip(extra_ids, extras):
     entry = {"index": idx, "name": o.name, "verts": len(o.data.vertices)}
@@ -158,11 +227,21 @@ for idx, o in zip(extra_ids, extras):
     bone = dominant_bone(body.data.vertices[nearest[1]])
     entry["distance"] = round(nearest[2], 4)
     forced = override_for(idx, o.name)
-    if forced:
+    skin_ids, can_skin = skin_candidate(o)
+    mode = "rigid"
+    if forced in ("skin", "rigid"):
+        entry["override"] = forced
+        mode = forced
+    elif forced:
         bone, entry["override"] = forced, forced
     elif nearest[2] > FLOATING_DIST:
         entry["floating"] = True
         bone = FLOATING_BONE if floating_policy == "hips" else "drop"
+    elif can_skin:
+        mode = "skinned"
+    if mode == "skinned" and entry.get("floating"):
+        mode = "rigid"
+    entry["mode"] = mode
     if bone == "drop":
         entry["bone"] = None
         entry["dropped"] = True
@@ -174,16 +253,51 @@ for idx, o in zip(extra_ids, extras):
         bone = "mixamorig:" + bone
     if bone not in arm.data.bones:
         problems.append("piece #%d: bone %s does not exist in the skeleton" % (idx, bone))
-    entry["bone"] = bone
-    print("piece #%d %d verts -> %s%s" % (idx, entry["verts"], bone, " (floating)" if entry.get("floating") else ""))
-    group = o.vertex_groups.new(name=bone)
-    group.add(list(range(len(o.data.vertices))), 1.0, "REPLACE")
+    if mode == "skinned":
+        entry["bone"] = None
+        used = set()
+        for v in o.data.vertices:
+            for ge in body.data.vertices[skin_ids[v.index]].groups:
+                if ge.weight > 0.001:
+                    name = body.vertex_groups[ge.group].name
+                    used.add(name)
+                    g = o.vertex_groups.get(name) or o.vertex_groups.new(name=name)
+                    g.add([v.index], ge.weight, "REPLACE")
+        entry["bones"] = sorted(used)
+        print("piece #%d %d verts mode=skinned (%d bones)" % (idx, entry["verts"], len(used)))
+    else:
+        entry["bone"] = bone
+        print("piece #%d %d verts mode=rigid -> %s%s" % (idx, entry["verts"], bone, " (floating)" if entry.get("floating") else ""))
+        group = o.vertex_groups.new(name=bone)
+        group.add(list(range(len(o.data.vertices))), 1.0, "REPLACE")
     o.parent = arm
     o.matrix_parent_inverse = arm.matrix_world.inverted()
     mod = o.modifiers.new("Armature", "ARMATURE")
     mod.object = arm
     bound.append(o)
     report_pieces.append(entry)
+
+retex_count = 0
+if retexture:
+    for o in kept_objs:
+        world = o.matrix_world.copy()
+        o.parent = None
+        o.matrix_world = Matrix.Identity(4)
+        o.data.transform(move @ world)
+        for v in o.data.vertices:
+            for ge in body.data.vertices[all_tree.find(v.co)[1]].groups:
+                if ge.weight > 0.001:
+                    name = body.vertex_groups[ge.group].name
+                    g = o.vertex_groups.get(name) or o.vertex_groups.new(name=name)
+                    g.add([v.index], ge.weight, "REPLACE")
+        o.parent = arm
+        o.matrix_parent_inverse = arm.matrix_world.inverted()
+        mod = o.modifiers.new("Armature", "ARMATURE")
+        mod.object = arm
+        bound.append(o)
+        retex_count += 1
+    print("retexture: %d body pieces rebuilt with the original materials; the rigged body mesh is removed" % retex_count)
+    bpy.data.objects.remove(body, do_unlink=True)
 
 # the glb's wrapper empties are not needed any more
 for o in list(scene.objects):
@@ -193,8 +307,14 @@ for o in list(scene.objects):
 # 4. sanity checks
 bpy.context.view_layer.update()
 bones = list(arm.data.bones)
-if len(bones) != EXPECTED_BONES:
-    problems.append("skeleton has %d bones, expected %d" % (len(bones), EXPECTED_BONES))
+# the full Mixamo skeleton has 65 bones; a rig without the end bones and Spine1 (Meshy: 51) is fine
+# as long as every essential bone is there
+ESSENTIAL = ["Hips", "Spine", "Spine2", "Neck", "Head", "LeftShoulder", "LeftArm", "LeftForeArm", "LeftHand",
+             "RightShoulder", "RightArm", "RightForeArm", "RightHand", "LeftUpLeg", "LeftLeg", "LeftFoot",
+             "RightUpLeg", "RightLeg", "RightFoot"]
+missing = [n for n in ESSENTIAL if "mixamorig:" + n not in arm.data.bones]
+if len(bones) != EXPECTED_BONES and missing:
+    problems.append("skeleton has %d bones, expected %d (missing essential: %s)" % (len(bones), EXPECTED_BONES, ", ".join(missing)))
 if any(not b.name.startswith("mixamorig:") for b in bones):
     problems.append("some bones are not named mixamorig:*")
 for o in bound:
@@ -202,7 +322,7 @@ for o in bound:
         problems.append("extra piece %s has no vertex group" % ascii(o.name))
     if not any(m.type == "ARMATURE" and m.object == arm for m in o.modifiers):
         problems.append("extra piece %s has no armature modifier" % ascii(o.name))
-lo, hi = pc.bbox(body)
+lo, hi = body_bbox
 body_height = hi.z - lo.z
 if abs(body_height - pc.TARGET_HEIGHT) > 0.1:
     problems.append("body height is %.2f m, expected about %.1f" % (body_height, pc.TARGET_HEIGHT))
@@ -210,7 +330,8 @@ meshes_total = len(pc.mesh_pieces())
 
 report = {"original": glb, "rigged": rig_fbx, "output": dst, "prep_sidecar": prep_path,
           "scale": scale, "shift": list(shift), "floating_policy": floating_policy,
-          "pieces": report_pieces, "extras_bound": len(bound), "extras_dropped": len(extras) - len(bound),
+          "pieces": report_pieces, "retextured": retexture, "retextured_pieces": retex_count, "extras_bound": len(bound) - retex_count,
+          "extras_skinned": sum(1 for e in report_pieces if e.get("mode") == "skinned"), "extras_dropped": len(extras) - (len(bound) - retex_count),
           "total_bones": len(bones), "total_meshes": meshes_total, "body_height": round(body_height, 4),
           "problems": problems, "ok": not problems}
 os.makedirs(os.path.dirname(os.path.abspath(report_path)), exist_ok=True)
@@ -229,4 +350,4 @@ bpy.ops.export_scene.gltf(filepath=dst_abs, export_format="GLB", export_animatio
 if not os.path.isfile(dst_abs):
     sys.exit("ERROR: export did not create " + dst)
 print("ATTACH: %d bones, %d meshes, %d extras bound, %d dropped, body %.2f m | wrote %s, %s" % (
-    len(bones), meshes_total, len(bound), len(extras) - len(bound), body_height, dst, report_path))
+    len(bones), meshes_total, len(bound) - retex_count, len(extras) - (len(bound) - retex_count), body_height, dst, report_path))

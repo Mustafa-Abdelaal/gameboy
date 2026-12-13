@@ -89,8 +89,11 @@ if not images:
     warn.append("no textures found")
 if not bones and pose == "arms-down-or-other":
     warn.append("arms look down at the sides: Mixamo wants arms out (T or A pose)")
-if bones:
-    status, nxt = "already_rigged", "already has a skeleton: skip rigging, import into Godot (humanoid BoneMap)"
+if bones and names_kind in ("mixamo", "godot-humanoid"):
+    status, nxt = "already_rigged", "already has a skeleton with standard bone names: skip rigging, import into Godot (humanoid BoneMap)"
+elif bones:
+    status, nxt = "already_rigged", ("already has a skeleton, but with its OWN bone names: skip Mixamo, but a bone map is needed "
+                                     "(pipeline/<id>/bonemap.json, proposed by the 'bonemap' step) so Godot can rename the bones to the humanoid names")
 elif head_ratio > CHIBI_HEAD_WIDTH:
     status, nxt = "risky", "chibi-like proportions: try Mixamo anyway with body-only, expect bad limbs"
 elif far:

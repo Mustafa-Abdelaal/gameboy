@@ -7,7 +7,10 @@ Run `status <id>` any time: it shows what is done and the exact next command.
 Walkthrough for humans: docs/pipeline/README.md. Python standard library only.
 """
 import glob
+import hashlib
 import json
+import math
+import struct
 import os
 import re
 import shutil
@@ -18,10 +21,12 @@ import time
 START = time.time()
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 os.chdir(ROOT)  # every path below is relative to the repo root (Windows tools mangle long absolute paths)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import cleanup  # moves files into inbox/ and trash/ (tools/cleanup.py)
 
 BLENDER = "tools/blender/run_blender.sh"
 GODOT = "tools/godot.sh"
-RECIPES_FOR_SHEETS = ["Idle", "Slash", "Shoot", "Defeat"]
+RECIPES_FOR_SHEETS = ["Idle", "Slash", "Shoot", "Defeat", "Block", "Shrug"]
 
 # (step name, who does it, what it is). The order is the order they run in.
 STEPS = [
@@ -30,26 +35,45 @@ STEPS = [
     ("prep", "auto", "make the file Mixamo wants (one mesh, 1.8 m, T-pose file)"),
     ("mixamo", "manual", "you rig it at mixamo.com, then run mixamo-done"),
     ("attach", "auto", "put hair, wings and other dropped pieces back on the skeleton"),
+    ("convert", "auto", "(already-rigged models) pack the model into one self-contained .glb"),
+    ("bonemap", "auto", "(already-rigged models with their own bone names) check the bone map"),
     ("import", "auto", "copy into assets and let Godot import it with the humanoid bone map"),
     ("model", "auto", "build the model scene (the model plus an animation player)"),
     ("anims", "auto", "build the standard animations for this skeleton"),
     ("qa", "auto", "number checks on every animation"),
     ("sheets", "auto", "contact sheets so you can look at the animations"),
     ("wire", "auto", "write the character skin so the game can use it"),
+    ("shared", "auto", "add the shared clips (dances in assets/animations/shared/) to the 'imported' library"),
+    ("stock", "auto", "add every stock animation (content/animation_catalog/stock_clips.json) to the character's own 'stock' library"),
 ]
 STEP_NAMES = [s[0] for s in STEPS]
 
+# steps that do not apply to a model that already has a skeleton / to one that does not
+SKIP_IF_RIGGED = ("prep", "mixamo", "attach")
+SKIP_IF_NOT_RIGGED = ("convert", "bonemap")
+
 HINTS = {
+    "convert": "Is the file a .gltf/.glb/.fbx/.blend? A .gltf needs its .bin and texture files next to it.",
+    "bonemap": "Open pipeline/<id>/bonemap.json, check every line against the model's bones, then set \"checked\" to true.",
     "inspect": "Is the file a .glb/.fbx/.blend that opens in Blender? Is Blender installed (see tools/blender/run_blender.sh)?",
     "prep": "Read the log above. Try body_only 'yes' in the manifest if the model has wings or a cloak.",
     "attach": "Is the Mixamo file the one for THIS model? Run mixamo-done again with the right path.",
     "import": "Check the log. Is GODOT_BIN set (docs/handoffs/START-HERE.md)? Run the same command once more: the first Godot run after new files sometimes fails.",
     "model": "Run import first.",
     "anims": "Run the command again once (first Godot run after new files can fail). Else read the log: bones missing?",
-    "qa": "A FAIL means an animation is broken on this rig. Ask Claude with the author-animation skill, quoting the FAIL lines.",
+    "qa": "A FAIL means an animation is broken on this rig. A 'bends backwards' FAIL most often means the model was rigged facing away from the camera: look at pipeline/<id>/work/inspect_renders/front.png first (back of the character = set turn_y_degrees 180, see docs/pipeline/README.md). Else ask Claude with the author-animation skill, quoting the FAIL lines.",
     "sheets": "Sheets need a display (they open a Godot window). Run from a normal terminal, not an SSH session.",
     "wire": "Run import and model first.",
+    "shared": "Run the command again once (first Godot run after new files can fail). Else read the log in pipeline/<id>/work/logs/.",
+    "stock": "Run the command again once (first Godot run after new files can fail). Else read the log in pipeline/<id>/work/logs/stock_*.log.",
+    "finish": "Read the message above. Nothing is ever deleted: look in inbox/ and trash/ (tools/cleanup.sh restore <path> puts a file back).",
 }
+SHARED_DIR = os.path.join("assets", "animations", "shared")
+STOCK_CATALOG = os.path.join("content", "animation_catalog", "stock_clips.json")
+STOCK_DIR = os.path.join("assets", "animations", "stock")
+# a shared or stock clip is fitted again when its file or one of these tools changes
+# (body_clearance.gd too: a better arm-out-of-the-body fix must reach every baked clip)
+SHARED_TOOLS = ("tools/anim/import_clip.gd", "tools/anim/pose_lib.gd", "tools/anim/body_clearance.gd")
 
 
 # ---------- small helpers ----------
@@ -159,17 +183,31 @@ def cmd_init(cid, args):
     if not re.fullmatch(r"[a-z][a-z0-9_]*", cid):
         die("The id must be lowercase letters, digits and underscores, e.g. 'mira'.")
     src = args[0]
-    need(src, "The source model", "Give the path to the .glb/.fbx/.blend.")
+    need(src, "The source model", "Give the path to the .glb/.fbx/.blend/.obj.")
     if os.path.exists(os.path.join(pdir(cid), "manifest.json")):
         die("pipeline/%s/manifest.json already exists. Edit it by hand, or delete the folder to start over." % cid)
     absrc = os.path.abspath(src)
-    if not absrc.startswith(ROOT + os.sep):  # outside the repo: copy it in so the manifest stays valid
-        dest = os.path.join(pdir(cid), "source", os.path.basename(src))
+    if not absrc.startswith(ROOT + os.sep):  # outside the repo: copy it into inbox/<id>/ so the manifest stays valid
+        dest = os.path.join("inbox", cid, os.path.basename(src))
+        cleanup.ensure_folders()
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         shutil.copy(src, dest)
+        if os.path.splitext(src)[1].lower() == ".gltf":  # a .gltf needs its .bin and picture files next to it
+            for extra in glob.glob(os.path.join(os.path.dirname(absrc), "*")):
+                if os.path.isfile(extra) and os.path.splitext(extra)[1].lower() in (".bin", ".png", ".jpg", ".jpeg", ".tga"):
+                    shutil.copy(extra, os.path.join(os.path.dirname(dest), os.path.basename(extra)))
         src = dest
     else:
         src = os.path.relpath(absrc, ROOT)
+    obj_note = ""
+    if os.path.splitext(src)[1].lower() == ".obj":  # the pipeline can not read .obj: convert it, keeping the colors
+        glb = os.path.join("inbox", cid, os.path.splitext(os.path.basename(src))[0] + ".glb")
+        cleanup.ensure_folders()
+        os.makedirs(os.path.dirname(glb), exist_ok=True)
+        os.makedirs(work(cid, "logs"), exist_ok=True)
+        run_or_fail("init", cid, [BLENDER, "tools/blender/obj_to_glb.py", src, glb], "init_obj")
+        src = glb
+        obj_note = " (converted from the .obj, textures included)"
     manifest = {
         "id": cid,
         "display_name": cid.replace("_", " ").title(),
@@ -187,8 +225,9 @@ def cmd_init(cid, args):
     }
     write_json(os.path.join(pdir(cid), "manifest.json"), manifest)
     mark_done(cid, "init", [os.path.join(pdir(cid), "manifest.json")], 0)
-    say("Created pipeline/%s/manifest.json (source: %s)." % (cid, src))
+    say("Created pipeline/%s/manifest.json (source: %s%s)." % (cid, src, obj_note))
     say("Edit it if you want: display_name, weapons, model_scale, body_only (auto|yes|no).")
+    say("(Tip: drop downloads into inbox/<id>/, not into assets/. When every step is done, 'finish' moves the original there for you.)")
     say("Next:  tools/pipeline.sh inspect %s" % cid)
 
 
@@ -202,7 +241,7 @@ def cmd_inspect(cid, args):
     r = read_json(report)
     v = r["verdict"]
     meaning = {
-        "already_rigged": "This model already has a skeleton. You can skip Mixamo and go straight to 'import'.",
+        "already_rigged": "This model already has a skeleton. You can skip Mixamo.",
         "ok_for_mixamo": "Looks fine for Mixamo.",
         "needs_body_only": "Has parts that stick out (wings, cloak, long hair). Mixamo gets confused by these, so the prep step will leave them out and put them back later.",
         "risky": "Risky: Mixamo may fail on this model. Read the warnings.",
@@ -212,11 +251,31 @@ def cmd_inspect(cid, args):
         say("  warning: " + w)
     say("What to do: " + v.get("next_step", ""))
     say("Pictures to look at: %s (front.png, side.png)" % renders)
+    say("LOOK at %s now: a visible face = fine. Hair or back plates and no face = the model faces away: set \"turn_y_degrees\": 180 in the manifest, run 'tools/pipeline.sh prep %s --redo', and redo Mixamo." % (os.path.join(renders, "front.png"), cid))
     mark_done(cid, "inspect", [report, renders], 0)
     if v["status"] == "already_rigged":
-        say("Next:  tools/pipeline.sh import %s   (the model is already rigged; the source is used as it is)" % cid)
+        if r.get("bone_naming") in ("mixamo", "godot-humanoid"):
+            say("Next:  tools/pipeline.sh convert %s   (already rigged, standard bone names: no Mixamo and no bone map needed)" % cid)
+        else:
+            say("This model has its OWN bone names (%s ...). A bone map is needed: the 'bonemap' step proposes one for you to check." % ", ".join(r.get("bone_names_sample", [])[:3]))
+            say("Next:  tools/pipeline.sh convert %s   (then bonemap, then import)" % cid)
     else:
         say("Next:  tools/pipeline.sh prep %s" % cid)
+
+
+def rig_source(cid, m):
+    """The model file Mixamo rigs and attach reads: the manifest source, or (turn_y_degrees set) a turned copy in work/."""
+    src = m["source"]
+    turn = float(m.get("turn_y_degrees", 0))
+    if not turn:
+        return src
+    out = work(cid, cid + "_turned.glb")
+    if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src) \
+            or os.path.exists(out + ".deg") and open(out + ".deg").read().strip() != str(turn):
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        run_or_fail("prep", cid, [BLENDER, "tools/blender/turn_model.py", src, out, str(turn)], "turn")
+        open(out + ".deg", "w").write(str(turn))
+    return out
 
 
 def cmd_prep(cid, args):
@@ -226,7 +285,7 @@ def cmd_prep(cid, args):
     flag = {"auto": ["--body-only", "auto"], "yes": ["--body-only"], "no": []}.get(m.get("body_only", "auto"))
     if flag is None:
         die("body_only in the manifest must be auto, yes or no.")
-    run_or_fail("prep", cid, [BLENDER, "tools/blender/prep_for_mixamo.py", m["source"], out] + flag, "prep")
+    run_or_fail("prep", cid, [BLENDER, "tools/blender/prep_for_mixamo.py", rig_source(cid, m), out] + flag, "prep")
     prep = out[:-4] + ".prep.json"
     p = read_json(prep, {})
     say("Made %s (height %.2f m)." % (out, p.get("final_height", 0)))
@@ -259,6 +318,14 @@ def cmd_mixamo(cid, args):
     say("When the file is in your Downloads folder, run:")
     say("   tools/pipeline.sh mixamo-done %s" % cid)
     say("(or give the path:  tools/pipeline.sh mixamo-done %s <short relative path to the .fbx>)" % cid)
+
+
+def mixamo_path(cid):
+    """The rigged Mixamo file: kept in inbox/<id>/ after 'finish' (it took 5 minutes of clicking, so it is an original), else in work/."""
+    for p in (os.path.join("inbox", cid, cid + "_mixamo.fbx"), work(cid, cid + "_mixamo.fbx")):
+        if os.path.exists(p):
+            return p
+    return work(cid, cid + "_mixamo.fbx")
 
 
 def cmd_mixamo_done(cid, args):
@@ -295,12 +362,215 @@ def rigged_source(cid, m):
     return None
 
 
+def is_rigged(cid):
+    insp = read_json(work(cid, "inspect.json"), {})
+    return insp.get("verdict", {}).get("status") == "already_rigged"
+
+
+def naming(cid):
+    return read_json(work(cid, "inspect.json"), {}).get("bone_naming", "")
+
+
+def convert_file(cid, m, src, out, log_name="convert"):
+    """Pack a rigged model (.gltf/.glb/.fbx/.blend) into one self-contained .glb at `out`, using the manifest's
+    drop_nodes and turn_y_degrees."""
+    drop = m.get("drop_nodes", [])
+    turn = float(m.get("turn_y_degrees", 0))
+    ext = os.path.splitext(src)[1].lower()
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    if ext == ".gltf":
+        cmd = ["python3", "tools/pipeline/to_glb.py", src, out]
+        for d in drop:
+            cmd += ["--drop", d]
+        if turn:
+            cmd += ["--turn-y", str(turn)]
+        run_or_fail("convert", cid, cmd, log_name)
+    elif ext == ".glb" and not drop and not turn:
+        shutil.copy(src, out)
+    elif turn:
+        die("turn_y_degrees only works for a .gltf source. Convert the model to .gltf or .glb first.")
+    else:
+        cmd = [BLENDER, "tools/blender/convert_to_glb.py", src, out]
+        for d in drop:
+            cmd += ["--drop", d]
+        run_or_fail("convert", cid, cmd, log_name)
+
+
+def _m_mul(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+
+
+def _m_local(n):
+    """4x4 local matrix of a glTF node (translation, rotation quaternion x y z w, scale)."""
+    x, y, z, w = n.get("rotation", [0, 0, 0, 1])
+    sx, sy, sz = n.get("scale", [1, 1, 1])
+    tx, ty, tz = n.get("translation", [0, 0, 0])
+    r = [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+         [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+         [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]
+    return [[r[0][0] * sx, r[0][1] * sy, r[0][2] * sz, tx], [r[1][0] * sx, r[1][1] * sy, r[1][2] * sz, ty],
+            [r[2][0] * sx, r[2][1] * sy, r[2][2] * sz, tz], [0, 0, 0, 1]]
+
+
+def _m_inverse(m):
+    """Inverse of a rigid-plus-scale 4x4 (rotation*scale in the upper 3x3)."""
+    a = [row[:3] for row in m[:3]]
+    det = (a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1]) - a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0])
+           + a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0]))
+    inv = [[(a[(j + 1) % 3][(i + 1) % 3] * a[(j + 2) % 3][(i + 2) % 3] - a[(j + 1) % 3][(i + 2) % 3] * a[(j + 2) % 3][(i + 1) % 3]) / det
+            for j in range(3)] for i in range(3)]
+    t = [m[i][3] for i in range(3)]
+    out = [inv[i] + [-sum(inv[i][k] * t[k] for k in range(3))] for i in range(3)]
+    return out + [[0, 0, 0, 1]]
+
+
+def _m_to_trs(m):
+    sx, sy, sz = [math.sqrt(sum(m[i][j] ** 2 for i in range(3))) for j in range(3)]
+    r = [[m[i][j] / s for j, s in enumerate((sx, sy, sz))] for i in range(3)]
+    tr = r[0][0] + r[1][1] + r[2][2]
+    if tr > 0:
+        s = math.sqrt(tr + 1) * 2
+        q = [(r[2][1] - r[1][2]) / s, (r[0][2] - r[2][0]) / s, (r[1][0] - r[0][1]) / s, s / 4]
+    elif r[0][0] > r[1][1] and r[0][0] > r[2][2]:
+        s = math.sqrt(1 + r[0][0] - r[1][1] - r[2][2]) * 2
+        q = [s / 4, (r[0][1] + r[1][0]) / s, (r[0][2] + r[2][0]) / s, (r[2][1] - r[1][2]) / s]
+    elif r[1][1] > r[2][2]:
+        s = math.sqrt(1 + r[1][1] - r[0][0] - r[2][2]) * 2
+        q = [(r[0][1] + r[1][0]) / s, s / 4, (r[1][2] + r[2][1]) / s, (r[0][2] - r[2][0]) / s]
+    else:
+        s = math.sqrt(1 + r[2][2] - r[0][0] - r[1][1]) * 2
+        q = [(r[0][2] + r[2][0]) / s, (r[1][2] + r[2][1]) / s, s / 4, (r[1][0] - r[0][1]) / s]
+    return [m[0][3], m[1][3], m[2][3]], q, [sx, sy, sz]
+
+
+# Rigs from this family hang the skirt helper chain off "+PelvisTwist CF A01", which sits under the root bone
+# instead of under the hips, so stock animations (which only move the mapped body bones) leave the skirt frozen.
+SKIRT_ANCHOR = "+PelvisTwist CF A01"
+HIPS_BONE = "Bip001 Pelvis"
+
+
+def reparent_skirt_anchor(glb, log=say):
+    """Move SKIRT_ANCHOR under HIPS_BONE, keeping its world transform. Does nothing unless both bones exist and
+    the anchor is a direct child of the hips' own parent (the root). Edits the .glb JSON chunk only."""
+    with open(glb, "rb") as f:
+        data = f.read()
+    jlen = struct.unpack("<I", data[12:16])[0]
+    g = json.loads(data[20:20 + jlen])
+    nodes = g["nodes"]
+    parent = {c: i for i, n in enumerate(nodes) for c in n.get("children", [])}
+    by_name = {n.get("name"): i for i, n in enumerate(nodes)}
+    a, h = by_name.get(SKIRT_ANCHOR), by_name.get(HIPS_BONE)
+    if a is None or h is None or a not in parent or h not in parent or parent[a] != parent[h] or parent[a] == h:
+        return False
+
+    def world(i):
+        m = _m_local(nodes[i])
+        while i in parent:
+            i = parent[i]
+            m = _m_mul(_m_local(nodes[i]), m)
+        return m
+    new_local = _m_mul(_m_inverse(world(h)), world(a))
+    t, q, s = _m_to_trs(new_local)
+    nodes[parent[a]]["children"].remove(a)
+    nodes[h].setdefault("children", []).append(a)
+    nodes[a]["translation"], nodes[a]["rotation"], nodes[a]["scale"] = t, q, s
+    js = json.dumps(g, separators=(",", ":")).encode()
+    js += b" " * (-len(js) % 4)
+    rest = data[20 + jlen:]
+    total = 12 + 8 + len(js) + len(rest)
+    with open(glb, "wb") as f:
+        f.write(data[:8] + struct.pack("<I", total) + struct.pack("<I", len(js)) + data[16:20] + js + rest)
+    return True
+
+
+def cmd_convert(cid, args):
+    """Already-rigged model: make work/<id>_rigged.glb, one self-contained file (bones, weights, textures kept)."""
+    m = load_manifest(cid)
+    src = m["source"]
+    need(src, "The source model", "Fix 'source' in the manifest.")
+    out = work(cid, cid + "_rigged.glb")
+    convert_file(cid, m, src, out)
+    if reparent_skirt_anchor(out):
+        say("Moved the skirt anchor bone '%s' under '%s' (same place, so the skirt follows the hips)." % (SKIRT_ANCHOR, HIPS_BONE))
+    say(tail(work(cid, "logs", "convert.log"), 2) or "Copied %s." % out)
+    say("Made %s (one self-contained file)." % out)
+    mark_done(cid, "convert", [out], 0)
+    say("Next:  tools/pipeline.sh bonemap %s" % cid)
+
+
+def bonemap_path(cid):
+    return os.path.join(pdir(cid), "bonemap.json")
+
+
+def cmd_bonemap(cid, args):
+    """Make sure a checked bone map exists when the model has its own bone names."""
+    m = load_manifest(cid)
+    kind = naming(cid)
+    bm = bonemap_path(cid)
+    if kind == "mixamo":
+        say("Bone names are Mixamo's: the built-in humanoid map is used. Nothing to do.")
+        mark_done(cid, "bonemap", [], 0)
+        say("Next:  tools/pipeline.sh import %s" % cid)
+        return
+    src = work(cid, cid + "_rigged.glb")
+    need(src, "The converted model", "Run: tools/pipeline.sh convert %s" % cid)
+    if not os.path.exists(bm):
+        run_or_fail("bonemap", cid, ["python3", "tools/pipeline/propose_bonemap.py", src, bm], "bonemap")
+        say(tail(work(cid, "logs", "bonemap.log"), 1))
+        say("STOP: I only guessed from the bone names. Open %s, check every line against the model" % bm)
+        say("(left/right, which bone is the upper arm, the knee, the foot...), fix it, set \"checked\" to true, then run:")
+        say("   tools/pipeline.sh all %s" % cid)
+        sys.exit(0)
+    data = read_json(bm)
+    if not data.get("checked"):
+        say("STOP: %s is still marked \"checked\": false. Check every line, set it to true, then run again." % bm)
+        sys.exit(0)
+    names = set(skin_bone_names(src))
+    bad = [(h, b) for h, b in data["map"].items() if b not in names]
+    if bad:
+        die("These bone map entries name bones the model does not have: %s" % ", ".join("%s=%s" % x for x in bad))
+    say("Bone map %s: %d humanoid bones mapped, checked by a person." % (bm, len(data["map"])))
+    mark_done(cid, "bonemap", [bm], 0)
+    say("Next:  tools/pipeline.sh import %s" % cid)
+
+
+def read_glb_json(path):
+    import struct
+    with open(path, "rb") as f:
+        f.read(12)
+        n, _ = struct.unpack("<II", f.read(8))
+        return json.loads(f.read(n))
+
+
+def skin_bone_names(glb):
+    g = read_glb_json(glb)
+    return [g["nodes"][j]["name"] for j in g["skins"][0]["joints"]]
+
+
+def skeleton_node_path(glb):
+    """Where Godot puts the Skeleton3D in the imported scene, relative to the scene root (for the import options)."""
+    g = read_glb_json(glb)
+    nodes = g["nodes"]
+    parent = {c: i for i, n in enumerate(nodes) for c in n.get("children", [])}
+    joints = set(g["skins"][0]["joints"])
+    root = [j for j in g["skins"][0]["joints"] if parent.get(j) not in joints][0]
+    chain = []
+    cur = parent.get(root)
+    while cur is not None:
+        chain.append(nodes[cur]["name"])
+        cur = parent.get(cur)
+    chain.reverse()
+    # Godot turns "." (and ":") in node names into "_" on import ("Alice.001" becomes "Alice_001"), so the path must too
+    chain = [re.sub(r"[.:]", "_", c) for c in chain]
+    return "/".join(chain + ["Skeleton3D"])
+
+
 def cmd_attach(cid, args):
     m = load_manifest(cid)
-    mix = work(cid, cid + "_mixamo.fbx")
+    mix = mixamo_path(cid)
     need(mix, "The Mixamo file", "Do the manual step, then run: tools/pipeline.sh mixamo-done %s" % cid)
     out = work(cid, cid + "_rigged.glb")
-    cmd = [BLENDER, "tools/blender/attach_extras_to_rig.py", m["source"], mix, out,
+    cmd = [BLENDER, "tools/blender/attach_extras_to_rig.py", rig_source(cid, m), mix, out,
            "--prep", work(cid, cid + "_prep.prep.json"), "--report", work(cid, "attach_report.json"),
            "--floating", "hips"]
     if m.get("overrides"):
@@ -312,8 +582,10 @@ def cmd_attach(cid, args):
     say("Next:  tools/pipeline.sh import %s" % cid)
 
 
-def import_template(glb_path):
-    """The Godot .import text for a rigged glb: the Kiana template, with the uid, path and dest file removed."""
+def import_template(glb_path, bonemap=None):
+    """The Godot .import text for a rigged glb: the Kiana template, with the uid, path and dest file removed.
+    With a bone map (dict humanoid name -> bone name) the embedded BoneMap is filled from it instead of the Mixamo names,
+    and the skeleton's node path is taken from the glb."""
     tpl = "assets/characters/kiana_rigged.glb.import"
     need(tpl, "The import template", "It is the working Kiana setup; do not delete it.")
     with open(tpl) as f:
@@ -322,11 +594,44 @@ def import_template(glb_path):
     text = re.sub(r'^path=.*\n', "", text, flags=re.M)
     text = re.sub(r'^dest_files=.*\n', "", text, flags=re.M)
     text = re.sub(r'^source_file=.*$', 'source_file="%s"' % res(glb_path), text, flags=re.M)
+    if bonemap is not None:
+        text = re.sub(r'^"bone_map/(\w+)": &"[^"]*",$',
+                      lambda mo: '"bone_map/%s": &"%s",' % (mo.group(1), bonemap.get(mo.group(1), "")), text, flags=re.M)
+        text = text.replace('"PATH:Armature/Skeleton3D"', '"PATH:%s"' % skeleton_node_path(glb_path))
+    else:
+        # a Mixamo-named rig that lacks some of the 65 bones (Meshy returns 51: no Spine1, no end bones):
+        # leave those humanoid slots empty instead of pointing the bone map at bones that do not exist
+        have = glb_bone_names(glb_path)
+        if have and "mixamorig_Spine1" not in have and "mixamorig_Spine2" in have:
+            # two spine bones only: Spine2 plays the Chest, UpperChest stays empty
+            text = text.replace('"bone_map/Chest": &"mixamorig_Spine1",', '"bone_map/Chest": &"mixamorig_Spine2",')
+            text = text.replace('"bone_map/UpperChest": &"mixamorig_Spine2",', '"bone_map/UpperChest": &"",')
+        if have:
+            text = re.sub(r'^"bone_map/(\w+)": &"([^"]*)",$',
+                          lambda mo: mo.group(0) if (not mo.group(2) or mo.group(2) in have)
+                          else '"bone_map/%s": &"",' % mo.group(1), text, flags=re.M)
     return text
+
+
+def glb_bone_names(glb_path):
+    """Bone names of the first skin in a .glb, as Godot writes them (':' becomes '_'). Empty set if unreadable."""
+    try:
+        with open(glb_path, "rb") as f:
+            f.read(12)
+            n = struct.unpack("<II", f.read(8))[0]
+            g = json.loads(f.read(n))
+        return set(g["nodes"][j]["name"].replace(":", "_") for j in g["skins"][0]["joints"])
+    except Exception:
+        return set()
 
 
 def cmd_import(cid, args):
     m = load_manifest(cid)
+    if not os.path.exists(work(cid, cid + "_rigged.glb")):  # 'finish' moved it to trash/: make it again from the original
+        if is_rigged(cid):
+            cmd_convert(cid, [])
+        elif os.path.exists(mixamo_path(cid)):
+            cmd_attach(cid, [])
     src = rigged_source(cid, m)
     if src is None:
         die("There is no rigged file yet. Run attach first (after the Mixamo step).")
@@ -334,8 +639,16 @@ def cmd_import(cid, args):
     os.makedirs(adir(cid), exist_ok=True)
     glb = adir(cid, cid + ".glb")
     shutil.copy(src, glb)
+    for stale in glob.glob(".godot/imported/%s.glb-*" % cid):
+        os.remove(stale)
+    bonemap = None
+    if is_rigged(cid) and naming(cid) != "mixamo":
+        data = read_json(bonemap_path(cid))
+        if data is None or not data.get("checked"):
+            die("This model has its own bone names, so it needs a checked bone map. Run: tools/pipeline.sh bonemap %s" % cid)
+        bonemap = data["map"]
     with open(glb + ".import", "w") as f:
-        f.write(import_template(glb))
+        f.write(import_template(glb, bonemap))
     # Godot imports the whole project; it only does new work for the new files.
     run_or_fail("import", cid, [GODOT, "import"], "import", retry=True)
     run_or_fail("import", cid, [GODOT, "headless", "--script", "res://tools/pipeline/check_import.gd", "--",
@@ -350,10 +663,15 @@ def write_model_scene(cid, m):
     lib = adir(cid, cid + "_anims.res")
     s = scale = m.get("model_scale", 1.0)
     has_lib = os.path.exists(lib)
+    # clips imported from other files (tools/anim/import_clip.sh) live in their own library, kept across 'anims'
+    imp = adir(cid, cid + "_imported.res")
+    has_imp = os.path.exists(imp)
     lines = ['[gd_scene format=3]', '',
              '[ext_resource type="PackedScene" path="%s" id="1_glb"]' % res(glb)]
     if has_lib:
         lines.append('[ext_resource type="AnimationLibrary" path="%s" id="2_lib"]' % res(lib))
+    if has_imp:
+        lines.append('[ext_resource type="AnimationLibrary" path="%s" id="3_imported"]' % res(imp))
     lines += ['', '[node name="%sModel" type="Node3D"]' % m["display_name"].replace(" ", ""), '',
               '[node name="Wrap" type="Node3D" parent="."]',
               'transform = Transform3D(%g, 0, 0, 0, %g, 0, 0, 0, %g, 0, 0, 0)' % (s, s, s), '',
@@ -361,6 +679,8 @@ def write_model_scene(cid, m):
               '[node name="AnimationPlayer" type="AnimationPlayer" parent="Wrap/Rig"]']
     if has_lib:
         lines.append('libraries/custom = ExtResource("2_lib")')
+    if has_imp:
+        lines.append('libraries/imported = ExtResource("3_imported")')
     path = adir(cid, cid + "_model.tscn")
     with open(path, "w") as f:
         f.write("\n".join(lines) + "\n")
@@ -484,7 +804,7 @@ def cmd_wire(cid, args):
     move_lines = []
     for kind, mid in (moves or {}).items():
         if kind in clips:
-            names = ", ".join('&"custom/%s"' % c for c in clips[kind])
+            names = ", ".join('&"%s"' % (c if "/" in c else "custom/" + c) for c in clips[kind])
             move_lines.append('&"%s": [%s]' % (mid, names))
     out = ['[gd_resource type="Resource" script_class="SkinData" format=3]', '']
     out.append('[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]')
@@ -513,6 +833,380 @@ def cmd_wire(cid, args):
     say("Done. Run tools/verify.sh before you commit.")
 
 
+# ---------- extra looks (skins) of one character ----------
+
+def skin_folder(cid, name):
+    return adir(cid, "skins", name)
+
+
+def skin_id(cid, name):
+    return "%s_%s" % (cid, name)
+
+
+def skin_display_name(base_display, name, given=""):
+    return given or "%s (%s)" % (base_display, name.replace("_", " ").title())
+
+
+def compare_bones(base_bones, skin_bones):
+    """(missing, extra): base bones the skin lacks, skin bones the base lacks. Empty `missing` = the base's animations fit."""
+    base, skin = set(base_bones), set(skin_bones)
+    return sorted(base - skin), sorted(skin - base)
+
+
+def skin_text(base_text, cid, name, display, base_model, skin_model):
+    """The SkinData text of an extra skin: the base skin's text with its own id, display name and model scene."""
+    t = base_text.replace(base_model, skin_model)
+    t = re.sub(r'^id = &"[^"]*"', 'id = &"%s"' % skin_id(cid, name), t, flags=re.M)
+    t = re.sub(r'^display_name = "[^"]*"', lambda _: 'display_name = "%s"' % display, t, flags=re.M)
+    return t
+
+
+def cmd_add_skin(cid, args):
+    """add-skin <id> <skin_name> <model file> [--display "Name"]: one more look for an existing character."""
+    display = ""
+    if "--display" in args:
+        i = args.index("--display")
+        display = args[i + 1] if i + 1 < len(args) else ""
+        args = args[:i] + args[i + 2:]
+    if len(args) < 2:
+        die('usage: add-skin <id> <skin_name> <model file> [--display "Name"]')
+    name, src = args[0], args[1]
+    if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
+        die("The skin name must be lowercase letters, digits and underscores, e.g. 'super'.")
+    if name == "default":
+        die("'default' is the base look made by init and wire. Pick another skin name.")
+    m = load_manifest(cid)
+    need(src, "The skin's model file", "Give the path to the .glb/.fbx/.blend of this look.")
+    base_glb = adir(cid, cid + ".glb")
+    base_scene = adir(cid, cid + "_model.tscn")
+    base_skin = os.path.join("content", "skins", cid + "_default.tres")
+    need(base_glb, "The base model", "Finish the base character first (tools/pipeline.sh status %s)." % cid)
+    need(base_scene, "The base model scene", "Run: tools/pipeline.sh model %s" % cid)
+    need(base_skin, "The base skin", "Run: tools/pipeline.sh wire %s first (add-skin copies its settings)." % cid)
+    absrc = os.path.abspath(src)
+    if not absrc.startswith(ROOT + os.sep):  # outside the repo: keep an original in inbox/<id>/
+        dest = os.path.join("inbox", cid, os.path.basename(src))
+        cleanup.ensure_folders()
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        shutil.copy(src, dest)
+        src = dest
+    else:
+        src = os.path.relpath(absrc, ROOT)
+    folder = skin_folder(cid, name)
+    glb = os.path.join(folder, skin_id(cid, name) + ".glb")
+    os.makedirs(work(cid, "logs"), exist_ok=True)
+    convert_file(cid, m, src, glb, "add_skin_" + name)
+    # the skin's bones must match the base skeleton, or the base animations will not play on it
+    missing, extra = compare_bones(glb_bone_names(base_glb), glb_bone_names(glb))
+    for stale in glob.glob(".godot/imported/%s.glb-*" % skin_id(cid, name)):
+        os.remove(stale)
+    bonemap = None
+    if is_rigged(cid) and naming(cid) != "mixamo":
+        data = read_json(bonemap_path(cid))
+        if data and data.get("checked"):
+            bonemap = data["map"]
+    with open(glb + ".import", "w") as f:
+        f.write(import_template(glb, bonemap))
+    run_or_fail("import", cid, [GODOT, "import"], "add_skin_import", retry=True)
+    # the skin's model scene is the base scene with this skin's model swapped in (same animation libraries)
+    scene = os.path.join(folder, skin_id(cid, name) + "_model.tscn")
+    with open(scene, "w") as f:
+        f.write(open(base_scene).read().replace(res(base_glb), res(glb)))
+    # the skin resource: never overwritten if it exists (you may have edited it)
+    path = os.path.join("content", "skins", skin_id(cid, name) + ".tres")
+    disp = skin_display_name(m["display_name"], name, display)
+    if os.path.exists(path):
+        say("%s already exists: kept as it is." % path)
+    else:
+        with open(path, "w") as f:
+            f.write(skin_text(open(base_skin).read(), cid, name, disp, res(base_scene), res(scene)))
+        say("Wrote %s (display name: %s)." % (path, disp))
+    skins = m.setdefault("skins", {})
+    skins[name] = {"source": src, "model": glb}
+    write_json(os.path.join(pdir(cid), "manifest.json"), m)
+    say("Model: %s, scene: %s" % (glb, scene))
+    if missing:
+        say("WARNING: this look's skeleton does not match %s's. It lacks %d bone(s) the base animations use (e.g. %s)."
+            % (cid, len(missing), ", ".join(missing[:4])))
+        say("The base animations will not play correctly on it: this skin needs its own animation build (a separate character")
+        say("run of the pipeline). It is registered anyway, so you can look at it in the viewer: tools/viewer.sh %s --skin=%s" % (cid, name))
+    else:
+        say("Bones match the base skeleton%s: the base animations are reused." % (" (the skin has %d extra bones, harmless)" % len(extra) if extra else ""))
+    say("If you add stock or shared animations to %s later, run this command again to refresh the skin's scene." % cid)
+    say("Look:  tools/viewer.sh %s --skin=%s" % (cid, name))
+
+
+def shared_targets():
+    """Every character with a model scene: assets/characters/<id>/<id>_model.tscn or assets/characters/<id>_model.tscn."""
+    ids = set()
+    for p in glob.glob(os.path.join("assets", "characters", "*", "*_model.tscn")):
+        cid = os.path.basename(p)[:-len("_model.tscn")]
+        if os.path.basename(os.path.dirname(p)) == cid:
+            ids.add(cid)
+    for p in glob.glob(os.path.join("assets", "characters", "*_model.tscn")):
+        ids.add(os.path.basename(p)[:-len("_model.tscn")])
+    return sorted(ids)
+
+
+def model_scene(cid):
+    for p in (adir(cid, cid + "_model.tscn"), os.path.join("assets", "characters", cid + "_model.tscn")):
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def shared_one(cid):
+    """Fit every shared clip onto one character. Skips clips already fitted from an unchanged file (cheap to rerun)."""
+    model = model_scene(cid)
+    if model is None:
+        say("  %s: no model scene yet, skipped" % cid)
+        return True
+    files = sorted(glob.glob(os.path.join(SHARED_DIR, "*.json")))
+    lib = os.path.join(os.path.dirname(model), cid + "_imported.res")
+    lib_bytes = open(lib, "rb").read() if os.path.exists(lib) else b""
+    stamps_path = work(cid, "shared_stamps.json")
+    stamps = read_json(stamps_path, {})
+    tools_hash = hashlib.sha1(b"".join(open(t, "rb").read() for t in SHARED_TOOLS)).hexdigest()
+    ok = True
+    for f in files:
+        name = (read_json(f, {}) or {}).get("name") or os.path.splitext(os.path.basename(f))[0]
+        rel = f.replace(os.sep, "/")
+        stamp = hashlib.sha1(open(f, "rb").read()).hexdigest() + tools_hash
+        if stamps.get(rel) == stamp and name.encode() in lib_bytes:
+            say("  %s: %s already up to date" % (cid, name))
+            continue
+        log = work(cid, "logs", "shared_%s.log" % os.path.splitext(os.path.basename(f))[0])
+        code = run(["tools/anim/import_vmd.sh", cid, rel, "--name", name], log)
+        notes = [l.strip() for l in tail(log, 40).splitlines() if l.startswith("note:")]
+        if code != 0:
+            ok = False
+            say("  %s: %s FAILED (exit code %d). Last lines of %s:" % (cid, name, code, log))
+            say(tail(log))
+        else:
+            stamps[rel] = stamp
+            write_json(stamps_path, stamps)
+            say("  %s: %s added%s" % (cid, name, (" (" + "; ".join(n[6:] for n in notes) + ")") if notes else ""))
+    return ok
+
+
+def cmd_shared(cid, args):
+    files = glob.glob(os.path.join(SHARED_DIR, "*.json"))
+    if not files:
+        say("No shared clips in %s (make one with tools/anim/import_vmd.sh <id> <dance.vmd>)." % SHARED_DIR)
+        if cid != "all" and os.path.exists(os.path.join(pdir(cid), "manifest.json")):
+            mark_done(cid, "shared", [], 0)
+        return
+    ids = shared_targets() if cid == "all" else [cid]
+    say("Fitting %d shared clip(s) onto: %s" % (len(files), ", ".join(ids)))
+    failed = [c for c in ids if not shared_one(c)]
+    for c in ids:
+        if c not in failed and os.path.exists(os.path.join(pdir(c), "manifest.json")):
+            lib = os.path.join(os.path.dirname(model_scene(c) or adir(c, "x")), c + "_imported.res")
+            mark_done(c, "shared", [lib.replace(os.sep, "/")], 0)
+    if failed:
+        say("Step 'shared' FAILED for: %s" % ", ".join(failed))
+        say("What to try: " + HINTS["shared"])
+        sys.exit(1)
+    say("Done. Play them in the viewer: tools/viewer.sh <id>, library 'imported'.")
+
+
+def stock_targets():
+    """Characters that went through the pipeline (have a manifest) and have a model scene. Older hand-made ones (kiana) are left out."""
+    return [c for c in shared_targets() if os.path.exists(os.path.join(pdir(c), "manifest.json"))]
+
+
+def stock_one(cid):
+    """Import every catalog clip into the character's own 'stock' library (<id>_stock.res), in place (no root motion).
+    Skips clips already imported from an unchanged file, catalog entry and import tool (cheap to rerun)."""
+    model = model_scene(cid)
+    if model is None:
+        say("  %s: no model scene yet, skipped" % cid)
+        return True
+    clips = (read_json(STOCK_CATALOG, {}) or {}).get("clips", [])
+    lib = os.path.join(os.path.dirname(model), cid + "_stock.res")
+    lib_bytes = open(lib, "rb").read() if os.path.exists(lib) else b""
+    stamps_path = work(cid, "stock_stamps.json")
+    stamps = read_json(stamps_path, {})
+    tools_hash = hashlib.sha1(b"".join(open(t, "rb").read() for t in SHARED_TOOLS)).hexdigest()
+    ok = True
+    done = 0
+    for c in clips:
+        name, rel = c["id"], os.path.join(STOCK_DIR, c["file"]).replace(os.sep, "/")
+        if not os.path.exists(rel):
+            say("  %s: %s: file %s is missing, skipped" % (cid, name, rel))
+            ok = False
+            continue
+        opts = c.get("import", {}) or {}
+        stamp = hashlib.sha1(open(rel, "rb").read() + json.dumps([c.get("loop"), opts], sort_keys=True).encode()).hexdigest() + tools_hash
+        if stamps.get(name) == stamp and name.encode() in lib_bytes:
+            done += 1
+            continue
+        cmd = ["tools/anim/import_clip.sh", cid, rel, "--name", name, "--library", "stock", "--no-root-motion"]
+        if c.get("loop"):
+            cmd.append("--loop")
+        if opts.get("in_place"):
+            cmd.append("--in-place")
+        if opts.get("trim"):
+            cmd += ["--trim", str(opts["trim"])]
+        if opts.get("source_turn_y"):
+            cmd += ["--source-turn-y", str(opts["source_turn_y"])]
+        log = work(cid, "logs", "stock_%s.log" % name)
+        code = run(cmd, log)
+        if code != 0:  # Godot sometimes trips on start-up (not on the clip): try once more
+            code = run(cmd, log)
+        if code != 0:
+            ok = False
+            say("  %s: %s FAILED (exit code %d). Last lines of %s:" % (cid, name, code, log))
+            say(tail(log))
+        else:
+            stamps[name] = stamp
+            write_json(stamps_path, stamps)
+            done += 1
+            say("  %s: %s added" % (cid, name))
+        lib_bytes = open(lib, "rb").read() if os.path.exists(lib) else b""
+    say("  %s: %d of %d stock clips in %s" % (cid, done, len(clips), lib))
+    return ok
+
+
+def cmd_stock(cid, args):
+    clips = (read_json(STOCK_CATALOG, {}) or {}).get("clips", [])
+    if not clips:
+        say("No stock clips in %s." % STOCK_CATALOG)
+        return
+    ids = stock_targets() if cid == "all" else [cid]
+    say("Importing %d stock clip(s) into the 'stock' library of: %s" % (len(clips), ", ".join(ids)))
+    failed = [c for c in ids if not stock_one(c)]
+    for c in ids:
+        if c not in failed and os.path.exists(os.path.join(pdir(c), "manifest.json")):
+            lib = os.path.join(os.path.dirname(model_scene(c) or adir(c, "x")), c + "_stock.res")
+            mark_done(c, "stock", [lib.replace(os.sep, "/")], 0)
+    if failed:
+        say("Step 'stock' FAILED for: %s" % ", ".join(failed))
+        say("What to try: " + HINTS["stock"])
+        sys.exit(1)
+    say("Done. Play them in the viewer: tools/viewer.sh <id>, clips shown as stock/<Name>.")
+
+
+def source_family(cid, src):
+    """What belongs to the source model when it sits in assets/. Returns (to_inbox, to_trash): lists of
+    (repo path, path inside inbox/<id>/). Textures Godot extracted from a .glb are copies of what the .glb holds: trash."""
+    d = os.path.dirname(src)
+    stem = os.path.splitext(os.path.basename(src))[0]
+    side = (".import", ".uid")
+    to_inbox, to_trash = [], []
+    own_files = [f for f in os.listdir(d) if os.path.isfile(os.path.join(d, f))]
+    # a folder made for this one download (not assets/characters itself, not the character's own folder, no scenes in it)
+    dedicated = (len(d.split("/")) >= 3 and d != "assets/characters/" + cid
+                 and not any(f.endswith((".tscn", ".tres", ".res", ".gd")) for f in own_files))
+    if dedicated:
+        for f in cleanup.walk_files(d):
+            if not f.endswith(side):
+                to_inbox.append((f, f[len(d) + 1:]))
+        return to_inbox, to_trash
+    wanted = {os.path.basename(src)}
+    if src.lower().endswith(".gltf"):
+        g = read_json(src, {})
+        from urllib.parse import unquote
+        for item in g.get("buffers", []) + g.get("images", []):
+            if item.get("uri") and not item["uri"].startswith("data:"):
+                wanted.add(unquote(item["uri"]))
+    for f in own_files:
+        if f.endswith(side):
+            continue
+        base = os.path.splitext(f)[0]
+        if f in wanted or base == stem:
+            to_inbox.append((d + "/" + f, f))
+        elif f.startswith(stem + "_") and os.path.splitext(f)[1].lower() in cleanup.IMAGE_EXT:
+            to_trash.append((d + "/" + f, ""))
+    return to_inbox, to_trash
+
+
+def rewrite_paths(cid, pairs):
+    """Replace old paths with new ones in the small json files of pipeline/<id>/ (not the logs)."""
+    for dp, dn, fn in os.walk(pdir(cid)):
+        dn[:] = [x for x in dn if x != "logs"]
+        for f in fn:
+            if not f.endswith(".json"):
+                continue
+            path = os.path.join(dp, f)
+            text = open(path).read()
+            new = text
+            for old, to in pairs:
+                new = new.replace(old, to)
+            if new != text:
+                open(path, "w").write(new)
+
+
+def all_steps_done(cid):
+    st = load_status(cid)
+    already = is_rigged(cid)
+    for name, who, what in STEPS:
+        skipped = (already and name in SKIP_IF_RIGGED) or (not already and name in SKIP_IF_NOT_RIGGED)
+        if not skipped and not step_done(st, name):
+            return False
+    return True
+
+
+def cmd_finish(cid, args):
+    """Last step: keep only the game's own files in assets/. The original goes to inbox/<id>/, big in-between files go to trash/."""
+    if cid == "all":
+        for mp in sorted(glob.glob(os.path.join("pipeline", "*", "manifest.json"))):
+            one = os.path.basename(os.path.dirname(mp))
+            say("== %s" % one)
+            cmd_finish(one, args)
+        return
+    m = load_manifest(cid)
+    if not all_steps_done(cid):
+        say("finish: '%s' still has steps to do (see status). Not tidying yet." % cid)
+        return
+    cleanup.ensure_folders()
+    nfiles = nbytes = 0
+    # (i) the original out of assets/
+    src = m["source"].replace(os.sep, "/")
+    if src.startswith("assets/") and os.path.exists(src):
+        to_inbox, to_trash = source_family(cid, src)
+        pairs = []
+        for f, inner in to_inbox:
+            for orig, dest, n, files in cleanup.move_to_inbox(f, cid, inner, "source of " + cid):
+                nfiles += files
+                nbytes += n
+                pairs.append((orig, dest))
+        for f, _ in to_trash:
+            for _, _, n, files in cleanup.move_to_trash(f, "texture Godot extracted from the source of " + cid):
+                nfiles += files
+                nbytes += n
+        new_src = next((d for o, d in pairs if o == src), None)
+        if new_src:
+            dirpairs = []
+            d = os.path.dirname(src)
+            if all(dest.startswith("inbox/%s/" % cid) for _, dest in pairs) and len(pairs) > 1 and pairs[0][0].startswith(d + "/"):
+                dirpairs = [(d + "/", "inbox/%s/" % cid)]
+            m["source"] = new_src
+            write_json(os.path.join(pdir(cid), "manifest.json"), m)
+            rewrite_paths(cid, dirpairs + pairs)
+    # (ii) work/: keep logs, sheets, pictures and small json; the rest can be made again with --redo
+    w = work(cid)
+    if os.path.isdir(w):
+        mix = work(cid, cid + "_mixamo.fbx")
+        if os.path.exists(mix):  # the Mixamo result cost 5 minutes of clicking: an original
+            for _, _, n, files in cleanup.move_to_inbox(mix, cid, cid + "_mixamo.fbx", "Mixamo result of " + cid):
+                nfiles += files
+                nbytes += n
+        for name in sorted(os.listdir(w)):
+            p = os.path.join(w, name)
+            if os.path.isdir(p):
+                if name != "imports":
+                    continue
+            elif os.path.splitext(name)[1].lower() in (".json", ".log", ".txt", ".md"):
+                continue
+            for _, _, n, files in cleanup.move_to_trash(p, "big in-between file of pipeline/%s (make it again with --redo)" % cid):
+                nfiles += files
+                nbytes += n
+    trash_now = sum(cleanup.size_of(os.path.join("trash", x)) for x in os.listdir("trash") if x not in ("README.md", ".gdignore")) if os.path.isdir("trash") else 0
+    say("Tidy: moved %d files (%.1f MB) to inbox/ and trash/. trash/ now holds %.1f MB: empty it with tools/cleanup.sh empty when you like."
+        % (nfiles, nbytes / 1024 / 1024, trash_now / 1024 / 1024))
+
+
 def step_done(st, name):
     return name in st["steps"]
 
@@ -525,7 +1219,7 @@ def cmd_status(cid, args):
     say("Character '%s' (%s), source: %s" % (cid, m["display_name"], m["source"]))
     nxt = None
     for name, who, what in STEPS:
-        skipped = already and name in ("prep", "mixamo", "attach")
+        skipped = (already and name in SKIP_IF_RIGGED) or (not already and name in SKIP_IF_NOT_RIGGED)
         if step_done(st, name):
             mark = "[done]  "
         elif skipped:
@@ -555,7 +1249,8 @@ def cmd_all(cid, args):
             continue
         st = load_status(cid)
         insp = read_json(work(cid, "inspect.json"), {})
-        if insp.get("verdict", {}).get("status") == "already_rigged" and name in ("prep", "mixamo", "attach"):
+        rigged = insp.get("verdict", {}).get("status") == "already_rigged"
+        if (rigged and name in SKIP_IF_RIGGED) or (not rigged and name in SKIP_IF_NOT_RIGGED):
             continue
         if name == "mixamo":
             if not step_done(st, "mixamo"):
@@ -563,23 +1258,27 @@ def cmd_all(cid, args):
                 cmd_mixamo(cid, [])
                 return
             continue
-        if step_done(st, name) and not redo:
+        if step_done(st, name) and not redo and name not in ("shared", "stock"):
             say("== %s: already done (use --redo to run again)" % name)
             continue
         say("\n== %s ==" % name)
         t0 = time.time()
         COMMANDS[name](cid, [])
         st = load_status(cid)
+        if name == "bonemap" and "bonemap" not in st["steps"]:
+            return
         if name in st["steps"]:
             st["steps"][name]["seconds"] = round(time.time() - t0, 1)
             write_json(os.path.join(pdir(cid), "status.json"), st)
     say("\nAll steps done.")
+    cmd_finish(cid, [])
 
 
 COMMANDS = {
     "init": cmd_init, "status": cmd_status, "inspect": cmd_inspect, "prep": cmd_prep,
-    "mixamo": cmd_mixamo, "mixamo-done": cmd_mixamo_done, "attach": cmd_attach, "import": cmd_import,
+    "mixamo": cmd_mixamo, "mixamo-done": cmd_mixamo_done, "attach": cmd_attach, "convert": cmd_convert, "bonemap": cmd_bonemap, "import": cmd_import,
     "model": cmd_model, "anims": cmd_anims, "qa": cmd_qa, "sheets": cmd_sheets, "wire": cmd_wire,
+    "shared": cmd_shared, "stock": cmd_stock, "add-skin": cmd_add_skin, "finish": cmd_finish,
     "all": cmd_all,
 }
 

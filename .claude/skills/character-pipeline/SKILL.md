@@ -1,25 +1,86 @@
 ---
 name: character-pipeline
-description: Run the owner's new 3D character model through the whole pipeline (inspect, Mixamo rig, Godot import, animations, QA, skin). Use when the owner hands over a new model or says "run the pipeline".
+description: Get a 3D model game-ready with the stock moves (inspect, rig, Godot import, 9 standard animations, QA, skin). Use when the owner hands over a new model file or says "run the pipeline" / "get this model ready". Written so a small model (Haiku) can follow it.
 ---
 
-# Character pipeline
+# Get a model game-ready (stock moves)
 
-One command per step: `python3 tools/pipeline/pipeline.py <command> <id> [...]` (wrapper: `tools/pipeline.sh`). Owner's guide: `docs/pipeline/README.md`. Animation authoring: `docs/pipeline/authoring-animations.md`.
+Goal: model file in, character with the 9 standard animations out (Idle, Hit, Defeat, Slash, Shoot,
+HeavySlash, HeavyHeadshot, Victory, Block), checked, with a skin file. One command per step:
+`tools/pipeline.sh <command> <id> [...]`. Background for you: `docs/pipeline/README.md`.
 
-## How to run it
-1. New model: `tools/pipeline.sh init <id> <model file>` (short relative path; id is lowercase, like `mira`). Edit `pipeline/<id>/manifest.json` only if the owner gave a name, weapons or a scale.
-2. **Always run `tools/pipeline.sh status <id>` first** and do exactly the "Next" it prints.
-3. `tools/pipeline.sh all <id>` runs every scripted step and stops at the manual Mixamo step.
-4. Mixamo is the owner's job (about 5 minutes). Run `tools/pipeline.sh mixamo <id>`, show the owner its output (what to upload, what to click), and wait. When they have downloaded the file: `tools/pipeline.sh mixamo-done <id> [path]`, then `all` again.
-5. At the end, show the owner the contact sheets in `pipeline/<id>/work/sheets/` (read the PNGs, say honestly what looks wrong) and run `tools/verify.sh`.
+## Hard rules
+1. Always use SHORT paths relative to the repo folder (`assets/characters/mira.glb`). Never absolute Windows paths.
+2. Never edit `.gd` files, recipes, or anything under `content/` (except by running `wire`). Never invent stats or moves.
+3. Never commit or push. Never touch `assets/characters/kiana_*`. Never empty `trash/` (only the owner does).
+   Downloads and originals go in `inbox/<id>/`, not in `assets/`. `all` ends with `finish`, which moves the original
+   to `inbox/` and the big leftovers to `trash/` by itself.
+4. If a step FAILS: read the last 40 lines of `pipeline/<id>/work/logs/<step>.log`, do what the printed "hint" says,
+   run the step ONCE more. A first Godot run after new files can fail with exit code 5: that is normal, just run again.
+   Still failing: STOP and report (step name, last 20 log lines, what you tried). Do not guess further.
+5. Only the owner may: do the Mixamo clicks, confirm a bone map, choose junk pieces to drop. Stop and ask for those.
 
-## Who should do what
-- The scripted steps need no thinking: the cheapest agent (a Haiku `test-runner` style agent) can run `status` and `all` and report the output.
-- Only two things need real reasoning: a step that FAILED (read `pipeline/<id>/work/logs/`, use the hint the command prints), and a new custom animation (use the `author-animation` skill).
-- A first Godot run after new files can fail with exit code 5. The pipeline retries once itself; if you run Godot by hand, run it again.
+## Steps
+1. `<id>` = short lowercase name (the owner's, or the file name). Run `tools/pipeline.sh status <id>`.
+   If it says the character does not exist: `tools/pipeline.sh init <id> <model file>`, then `status` again.
+   `.obj` files are fine: `init` converts them to a `.glb` in `inbox/<id>/` and keeps the colors (textures).
+2. Run `tools/pipeline.sh all <id>`. Read the output. It runs every scripted step and prints "Next:" or "STOP".
+3. Look at what `inspect` found: read the PNGs in `pipeline/<id>/work/inspect_renders/` (Read tool) and
+   `pipeline/<id>/work/inspect.json` field `verdict`. Warnings like "pieces stick out behind the body" are normal for hair/cloaks.
+   **Facing check (do it every time):** Read `inspect_renders/front.png`. A face is visible = fine. The back of the character
+   (hair, back plates, no face) = he faces away: set `"turn_y_degrees": 180` in `pipeline/<id>/manifest.json` yourself,
+   run `tools/pipeline.sh prep <id> --redo`, then do the Mixamo stop below as usual (the upload must be the turned model).
+   This is NOT an owner decision. If you cannot tell, ask the owner and give the picture path.
+   **Colors check:** if `inspect` says "no textures found" for a model that should have colors, tell the owner before the Mixamo stop.
+4. **If the verdict is `ok_for_mixamo`, `needs_body_only` or `risky` (model without bones): the Mixamo stop.**
+   Run `tools/pipeline.sh mixamo <id>`, show the owner its output word for word, and STOP. When they say it is
+   downloaded: `tools/pipeline.sh mixamo-done <id>` (add the file path if they give one), then `tools/pipeline.sh all <id>`.
+   If Mixamo shows "Unknown error while generating motion" (the owner tried the upload, even the no-textures one), tell the owner
+   to rig it on meshy.ai instead (upload the same `pipeline/<id>/work/<id>_prep.fbx`, rig with the Mixamo skeleton) and download the
+   character FBX (the file ending `_character_mixamo.fbx`, not the animated one). Copy it to `inbox/<id>/` and run `mixamo-done`
+   with that path. A rig with 51 bones (no Spine1, no end bones) and another height is fine: `attach` rescales it to 1.8 m.
+   If `attach_report.json` says `"retextured": true`, the service had baked the colors into one garbled texture, so `attach`
+   rebuilt the body from the original pieces; nothing to do, just look at the sheets.
+5. **If the verdict is `already_rigged` and the bone names are the model's own (not `mixamorig` and not Godot names):
+   the bone-map stop.** `all` stops after writing `pipeline/<id>/bonemap.json` with `"checked": false`.
+   You must verify it yourself using the real hierarchy, then ask the owner to confirm:
+   a. List the real bones and their parents: `python3 -c "import json,struct,sys; f=open('pipeline/<id>/work/<id>_rigged.glb','rb'); f.read(12); n,_=struct.unpack('<II',f.read(8)); g=json.loads(f.read(n)); N=g['nodes']; J=g['skins'][0]['joints']; P={c:i for i in J for c in N[i].get('children',[])}; [print(N[i]['name'],'<-',N[P[i]]['name'] if i in P else '-', [round(x,2) for x in N[i].get('translation',[])]) for i in J]"`
+   b. Left/right: the two sides must be on opposite sides of the body (opposite x signs for `LeftUpperArm` and `RightUpperArm`; if both are on the same side, that is an error). Which sign is "left" depends on which way the raw file faces, so do NOT swap on the sign alone: a model's own `_L` bones at negative x is normal when the raw file faces away from the camera (inspect.json `facing`, and the front/side pictures). Only swap when the pictures show a `_L` bone on the character's RIGHT hand side while he faces the camera. If you cannot tell, do not swap: put the question to the owner ("is the arm named _L on his left?"). This was tested: Haiku correctly stopped here on the Gintoki model.
+   c. Knee vs ankle: walk down from `LeftUpperLeg`: the hierarchy must go hips -> UpperLeg (thigh) -> LowerLeg (knee, the middle one) -> Foot (ankle) -> Toes. Thigh and shin lengths are about equal; the foot bone is near the floor (lowest y). A bone with a very short length to its parent is NOT a knee.
+   d. Arm: UpperArm (shoulder joint) -> LowerArm (elbow) -> Hand (wrist). Head is the top of the spine chain, Neck below it.
+   e. Fix wrong lines in the JSON with the Edit tool. Do NOT set `"checked": true` yourself: show the owner the 8 key lines
+      (both UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot with the bone names) and ask "is this right?". After a yes, set `"checked": true` and run `all` again.
+6. Junk pieces (a scooter, cups, a food pile, a stand): `tools/viewer.sh <id>` is for the owner. For you: the pieces are in
+   `inspect.json` (`below_feet_pieces`, `far_pieces`, with names like `|model|arm:S_SKIN.023`). Verdict warnings
+   "pieces float below the feet" or "stick out" point at candidates. Tell the owner the piece names and what you think they are
+   (size and place from the json) and ask which to drop. Only after a yes: add them to `drop_nodes` in `pipeline/<id>/manifest.json`
+   and run `tools/pipeline.sh all <id> --redo`. Never drop body, hair, face, glasses, clothes or the character's own weapon.
+   If the model faces away from the camera, see step 3 (facing check): you set `"turn_y_degrees": 180` yourself.
+   For an already-rigged model (no Mixamo) the same setting works, then `all <id> --redo`.
+7. After the Mixamo stop, `attach` writes `pipeline/<id>/work/attach_report.json`. Read it: every outfit piece has a `mode`
+   (`rigid` = stuck to one bone, `skinned` = bends with the body). A piece with more than 1000 vertices and mode `rigid`, or a piece
+   that is clothing that should bend with the arms, needs `"overrides": {"<part of the piece name>": "skin"}` in the manifest.
+   Then run `tools/pipeline.sh attach <id> --redo` and the later steps with `--redo` (`tools/pipeline.sh all <id> --redo`).
+8. After `all` says "All steps done": look at the pictures with the Read tool: `pipeline/<id>/work/sheets/*.png` (Idle, Slash, Shoot, Defeat, Block, Shrug).
+   Good = character faces the camera, textures on, feet on the floor, arms and legs bend like a person, no limb stretched into a spike.
+   Bad in Block.png or Shrug.png: textured parts stay in a T-pose while a white ghost moves = outfit not skinned (step 7, use `skin`).
+   Character faces away = step 3 (facing check). Anything else bad = tell the owner exactly what, with the file name.
+   Also read the `qa` lines: FAIL is a problem (report it), WARN on Defeat is normal.
+   A `qa` FAIL "bends backwards" most often means the model was rigged facing away: check the facing first (step 3). Do NOT edit recipes.
+9. Run `tools/verify.sh`. It must print `RESULT: PASSED`. If it fails once with a Godot flake, run it once more.
+10. Report in plain words: what is done, what looks wrong, warnings. End with:
+   `Open it:  tools/viewer.sh <id>` and `Next for the owner: design stats and moves in content/characters/<id>.tres, then run tools/pipeline.sh wire <id>`.
 
-## Rules
-- Never invent the character's stats or moves. `wire` writes only the skin; the owner designs stats and moves, then `wire` runs again to bind clips to move ids.
-- Do not commit anything unless asked. Private models (Kiana) are git-ignored; do not overwrite `assets/characters/kiana_*`.
-- Errors and what-to-try are in the README table "When something fails".
+11. Several looks of one character in one inbox folder (e.g. `Sonic.FBX`, `SuperSonic.FBX`, `SonicShadow.FBX`): run the whole
+   pipeline once for the base look, then `tools/pipeline.sh add-skin <id> <skin_name> <file>` for each other look (see
+   docs/pipeline/README.md "Adding another look"). Pass on its bone-mismatch warning to the owner. Ball forms and face-part
+   files are NOT skins: do not add them.
+
+## Done means
+`status` shows every step `[done]` or `[skip]`, sheets looked at, `verify.sh` says PASSED, report written.
+
+## Escalate (return a short report asking for Sonnet) when
+the bone map looks wrong and you cannot tell why, the same step fails twice, `qa` has FAIL lines that remain after the facing check (step 3) and the skinning check (step 7), or the sheets still show a broken body after those fixes.
+
+## Not this skill
+Making a NEW animation, or using one the owner found online: use the `animate-character` skill.

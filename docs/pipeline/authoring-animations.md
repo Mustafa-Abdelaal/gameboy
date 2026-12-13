@@ -74,6 +74,42 @@ Left/right swap flips the sign of y and z on rotations and x on positions. Write
 4. See it: `tools/anim/sheet.sh <model_scene> <library.res> <Clip> <out.png> [frames=8] [views=front,side]` (needs a display; views: front, side, sideL, back, three).
 5. Look at the PNG, adjust the numbers, repeat. Stop after 3 rounds and report what is still off.
 
+## Body clearance
+
+A character with a wide skirt or dress, or narrow shoulders, easily ends up with arms and hands
+inside the body: a recipe written for a slim figure puts the hand where the skirt is. Body
+clearance (`tools/anim/body_clearance.gd`) fixes this while the clip is baked, so it costs nothing
+in the game.
+
+- **The outer layer.** From the model's own mesh in its rest pose it takes every vertex that belongs
+  to the body, the skirt or the legs (not arms, hands, hair, head, wings, weapons or things hanging far
+  behind) and stores the body's outline in 5 cm high slices around the hips-to-head line. Each slice
+  follows the bone it is skinned to (hips, spine, chest, legs), so the layer bends with the body.
+- **Big heads.** When the head is much bigger than a human one (Sonic: the head, from the neck up, is
+  0.83 of the hips height; human characters are 0.24 to 0.37), the head and neck join the layer and
+  move with the head. Only the forearm, wrist and knuckles are kept out of it (a big head sits right
+  over the shoulders, so the upper arm always touches it). Hands in front of the face, outside the
+  head, are fine. This switches on by itself above 0.5 (`HEAD_BIG_RATIO`); normal heads stay out, as
+  before. The build log's `body layer:` line says which it chose.
+- **The test.** At 30 frames a second it checks five points per arm: the middle of the upper arm,
+  the elbow, the middle of the forearm, the wrist and the knuckles. A point counts only when it is
+  *inside* the layer (each point allows for the arm's thickness), so a hand held in front of the
+  belly or resting on the hip is left alone.
+- **The fix.** A point that is inside is pushed out by turning the upper arm at the shoulder (and,
+  for big turns, the forearm at the elbow). The turns fade in and out over 0.15 s so nothing pops,
+  and only the upper-arm and forearm keys change.
+- **When it runs.** On every path that bakes clips for a character: `build_library.gd` (recipes,
+  `pipeline.sh anims`), `import_clip.sh` (imported clips, and the stock clips of `pipeline.sh stock`)
+  and `import_vmd.sh` (dances, `pipeline.sh shared`). Turn it off with `--no-clearance`. Every clip
+  prints a `clearance` line with how many frames had an arm inside before and after. `qa_library.gd`
+  warns `arm inside body: N of M frames` for any clip that still has it ("in head" marks the head).
+- **After changing it.** `pipeline.sh stock <id>` and `pipeline.sh shared <id>` notice a changed
+  `body_clearance.gd` and bake those clips again. Recipe clips need `pipeline.sh anims <id>` (or
+  `build_library.gd` straight, which leaves the model scene alone).
+- **Limits.** The push is capped, so a very deep pose can keep a frame or two inside (the QA line
+  says which). Arms against each other, and the arm against a normal-size head or the chest in
+  front, are not checked. The tuning numbers are at the top of `body_clearance.gd`.
+
 ## Craft tips
 
 - Anticipation: a small move the opposite way before the main move. Then the hit, then a settle.
