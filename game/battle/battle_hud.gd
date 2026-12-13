@@ -1,0 +1,287 @@
+class_name BattleHud
+extends Control
+## The battle's 2D HUD as a scene (`battle_hud.tscn`): the turn rail (top-left), the hero cards
+## (bottom-left), the actor name, hint, skill points and action buttons (bottom-right), and the
+## target plate and brackets. The layout containers live in the scene; the pieces that depend on
+## the content (action buttons, hero cards, the rail, the plate) are generated here from `HudConfig`.
+##
+## The HUD never works out gameplay: `battle.gd` hands it what to show and listens to its signals.
+## `hide_all()` / `show_all()` hide and show the whole HUD in one call (for the ultimate takeover).
+## Developer overlays (the rehearsal timeline strip, the F10 tuning panel) are not part of it.
+
+signal action_pressed(kind: MoveData.Kind)
+signal swap_pressed
+signal confirm_pressed
+signal card_pressed(unit: Combatant)
+
+const ACTION_KINDS := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY, MoveData.Kind.SIGNATURE]
+
+var _hud: HudConfig
+var _config: BattlePresentationConfig
+var _turn_rail: TurnRail
+var _action_buttons: Array[ActionButton] = []
+var _swap_button: ActionButton
+var _pips: SkillPips
+var _plate: TargetPlate
+var _marks: TargetMarks
+var _cards: Dictionary = {}  # unit key -> HeroCard
+var _bar_actor: Combatant  # whose actions the bar shows (it pops in when this changes)
+var _bar_tween: Tween
+
+@onready var _cards_column: VBoxContainer = %Cards
+@onready var _back_cards_box: HBoxContainer = %BackCards
+@onready var _hero_cards_box: HBoxContainer = %HeroCards
+@onready var _column: VBoxContainer = %ActionColumn
+@onready var _actor_label: Label = %ActorLabel
+@onready var _hint_label: Label = %HintLabel
+@onready var _confirm_button: Button = %ConfirmButton
+@onready var _pip_caption: Label = %PipCaption
+@onready var _action_row: HBoxContainer = %ActionRow
+
+
+## Styles the scene's containers from the config and builds the generated pieces.
+## Call once the HUD is in the tree (the theme is applied at the end).
+func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
+	_hud = hud
+	_config = config
+	var margin := float(hud.screen_margin)
+	_turn_rail = TurnRail.new()
+	_turn_rail.setup(hud, config)
+	_turn_rail.position = Vector2(margin, hud.rail_top)
+	add_child(_turn_rail)
+
+	_cards_column.add_theme_constant_override("separation", int(hud.card_gap))
+	_cards_column.offset_left = margin
+	_cards_column.offset_bottom = -margin
+	_back_cards_box.add_theme_constant_override("separation", int(hud.card_gap))
+	_hero_cards_box.add_theme_constant_override("separation", int(hud.card_gap))
+
+	_column.add_theme_constant_override("separation", int(hud.action_gap))
+	_column.offset_right = -margin
+	_column.offset_bottom = -margin
+	_style_label(_actor_label, hud.actor_font_size)
+	_style_label(_hint_label, hud.hint_font_size, hud.dim_text_color)
+	_hint_label.custom_minimum_size.x = hud.hint_width
+	_hint_label.get_parent().add_theme_constant_override("separation", int(hud.action_gap))
+	_confirm_button.add_theme_font_size_override("font_size", hud.confirm_font_size)
+	_confirm_button.pressed.connect(confirm_pressed.emit)
+	var pip_row := _pip_caption.get_parent()
+	pip_row.add_theme_constant_override("separation", int(hud.action_gap))
+	_pip_caption.text = hud.pip_caption
+	_style_label(_pip_caption, hud.pip_caption_font_size, hud.dim_text_color)
+	_pips = SkillPips.new()
+	_pips.setup(hud)
+	pip_row.add_child(_pips)
+	_action_row.add_theme_constant_override("separation", int(hud.action_gap))
+	var glyphs := [ActionButton.Glyph.BASIC, ActionButton.Glyph.LIGHT, ActionButton.Glyph.HEAVY, ActionButton.Glyph.SIGNATURE]
+	for i in glyphs.size():
+		var button := ActionButton.new()
+		button.setup(hud, glyphs[i], MoveData.Kind.keys()[ACTION_KINDS[i]].capitalize(), hud.action_hotkeys[i])
+		button.pressed.connect(action_pressed.emit.bind(ACTION_KINDS[i]))
+		_action_row.add_child(button)
+		_action_buttons.append(button)
+	_swap_button = ActionButton.new()
+	_swap_button.setup(hud, ActionButton.Glyph.SWAP, "Swap", hud.swap_hotkey)
+	_swap_button.name = "SwapButton"
+	_swap_button.unique_name_in_owner = true
+	_swap_button.pressed.connect(swap_pressed.emit)
+	_action_row.add_child(_swap_button)
+	_swap_button.owner = self
+
+	_plate = TargetPlate.new()
+	_plate.setup(hud, config)
+	add_child(_plate)
+	_marks = TargetMarks.new()
+	_marks.setup(hud)
+	add_child(_marks)
+	UiTheme.apply(self, false)
+
+
+func _style_label(label: Label, size: int, color: Color = Color(0, 0, 0, 0)) -> void:
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_size_override("font_size", size)
+	label.add_theme_color_override("font_color", color if color.a > 0.0 else _hud.text_color)
+	label.add_theme_color_override("font_outline_color", _hud.outline_color)
+	label.add_theme_constant_override("outline_size", _hud.outline_size)
+
+
+# --- Hiding and showing ---------------------------------------------------------
+
+## Hides every HUD element at once. Elements hidden on their own (the action bar in rehearsal)
+## keep their own state, so `show_all()` brings back exactly what was there.
+func hide_all() -> void:
+	visible = false
+
+
+func show_all() -> void:
+	visible = true
+
+
+## Rehearsal mode: one hero and a dummy that never acts, so no action bar, target picking or rail.
+func set_rehearsal() -> void:
+	_column.visible = false
+	_turn_rail.visible = false
+
+
+# --- Hero cards -----------------------------------------------------------------
+
+## Makes one card per unit, then lays them out (front row, back row).
+func build_cards(party: Array[Combatant], back_row: Array[Combatant]) -> void:
+	_cards.clear()
+	for unit in party + back_row:
+		var card := HeroCard.new()
+		card.setup(unit, _config, ult_hotkey(unit))
+		card.pressed.connect(card_pressed.emit.bind(unit))
+		_cards[unit.key] = card
+	layout_cards(party, back_row)
+
+
+## Puts the front row's cards in the lower row and the back row's in the compact row above.
+func layout_cards(party: Array[Combatant], back_row: Array[Combatant]) -> void:
+	for card: HeroCard in _cards.values():
+		if card.get_parent() != null:
+			card.get_parent().remove_child(card)
+	for unit in party:
+		_hero_cards_box.add_child(_cards[unit.key])
+		_cards[unit.key].set_compact(false)
+		_cards[unit.key].set_hotkey(ult_hotkey(unit))
+	for unit in back_row:
+		_back_cards_box.add_child(_cards[unit.key])
+		_cards[unit.key].set_compact(true)
+		_cards[unit.key].set_hotkey("")
+
+
+func ult_hotkey(unit: Combatant) -> String:
+	if unit.in_back_row or unit.slot >= _hud.ult_hotkeys.size():
+		return ""
+	return _hud.ult_hotkeys[unit.slot]
+
+
+func card_count() -> int:
+	return _cards.size()
+
+
+func ult_ready(unit: Combatant) -> bool:
+	var card: HeroCard = _cards.get(unit.key)
+	return card != null and card.ult_ready
+
+
+func set_active_card(key: String) -> void:
+	for card_key: String in _cards:
+		_cards[card_key].set_active(card_key == key)
+
+
+func set_card_hp(unit: Combatant, hp: int) -> void:
+	if _cards.has(unit.key):
+		_cards[unit.key].set_hp(hp, unit.max_hp)
+
+
+func set_card_energy(unit: Combatant, value: int) -> void:
+	if _cards.has(unit.key):
+		_cards[unit.key].set_energy(value, unit.max_energy)
+
+
+func card_status_event(unit: Combatant, ev: BattleEvent) -> void:
+	if _cards.has(unit.key):
+		_cards[unit.key].chips.on_event(ev)
+
+
+func clear_card_status(unit: Combatant) -> void:
+	if _cards.has(unit.key):
+		_cards[unit.key].chips.clear_all()
+
+
+# --- Turn order, actor, skill points, hint --------------------------------------
+
+func show_turns(order: Array[Combatant]) -> void:
+	_turn_rail.refresh(order)
+
+
+func turn_entry_count() -> int:
+	return _turn_rail.entry_count()
+
+
+func set_actor_text(text: String) -> void:
+	_actor_label.text = text
+
+
+func set_hint(text: String) -> void:
+	_hint_label.text = text
+
+
+func set_points(value: int, max_points: int, animate := true) -> void:
+	_pips.set_points(value, max_points, animate)
+
+
+## Nobody's turn (between actions, end screens): empties the rail and the actor name.
+func clear_turn() -> void:
+	_turn_rail.clear()
+	_actor_label.text = ""
+
+
+# --- Action buttons -------------------------------------------------------------
+
+## Shows the action bar for `actor` (null: nobody can act, the bar fades out). `skills[i]` is the
+## actor's move of kind `ACTION_KINDS[i]` (or null), `usable[i]` whether it can be used now.
+func show_buttons(actor: Combatant, points: int, skills: Array, usable: Array, selected: MoveData, swap_mode: bool, back_row_exists: bool, can_swap: bool) -> void:
+	for i in _action_buttons.size():
+		var button := _action_buttons[i]
+		var skill: MoveData = skills[i]
+		button.visible = skill != null or (actor == null and ACTION_KINDS[i] != MoveData.Kind.SIGNATURE)  # the signature button only shows for a hero who has the move
+		var kind_name: String = MoveData.Kind.keys()[ACTION_KINDS[i]].capitalize()
+		button.show_move(skill, kind_name, skill != null and usable[i], skill != null and skill == selected and not swap_mode, points)
+	_swap_button.visible = back_row_exists
+	_swap_button.show_swap(actor != null and can_swap, swap_mode)
+	_confirm_button.disabled = actor == null
+	if actor == null:
+		_hint_label.text = ""
+	if actor != _bar_actor:
+		_bar_actor = actor
+		if _bar_tween != null:
+			_bar_tween.kill()
+		if actor != null:
+			_action_row.modulate.a = 1.0
+			var delay := 0.0
+			for node in _action_row.get_children():
+				var button := node as ActionButton
+				if button.visible:
+					button.pop_in(delay)
+					delay += _hud.action_pop_stagger
+		else:
+			_bar_tween = create_tween()
+			_bar_tween.tween_property(_action_row, "modulate:a", 0.0, _hud.action_fade_time)
+
+
+func action_button_visible(index: int) -> bool:
+	return _action_buttons[index].visible
+
+
+func action_button_enabled(index: int) -> bool:
+	return not _action_buttons[index].disabled
+
+
+func action_button_count() -> int:
+	return _action_buttons.size()
+
+
+func swap_available() -> bool:
+	return _swap_button.visible and not _swap_button.disabled
+
+
+func clear_swap_pressed() -> void:
+	_swap_button.set_pressed_no_signal(false)
+
+
+# --- Targets --------------------------------------------------------------------
+
+## Brackets around the units the action can hit (`rects`, `colors` by unit key).
+func update_marks(rects: Dictionary, colors: Dictionary) -> void:
+	_marks.update_marks(rects, colors)
+
+
+## The name plate of the aimed-at unit; null hides it.
+func show_plate(unit: Combatant, hp_color: Color) -> void:
+	if unit == null:
+		_plate.hide_plate()
+	else:
+		_plate.show_unit(unit, hp_color)

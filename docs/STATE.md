@@ -17,10 +17,11 @@ Setup on a new PC (Godot path, `GODOT_BIN`): `docs/handoffs/START-HERE.md`.
 
 - Phase A (2026-12-13): the owner filled in `docs/art/target.md` (look, camera, UI, effect loudness, pace budget, reaction references, sword-slash beat sheet) with stills in `docs/art/reference/`.
 - Phase B job 5: tuning panel (rehearsal + developer mode): **F10** opens sliders for the move's timeline cues, its camera shots, the camera rig and hit-stop/shake (`feedback.tres`); edits apply on the next replay (R); Save writes the edited resources back to their `.tres` under `content/presentation/` (developer mode only, validated after), Reset reloads from disk, F9 drops edits. Details in `game/battle/README.md`.
+- Phase B job 6: the HUD as a scene: `game/battle/battle_hud.tscn` + `battle_hud.gd` (`BattleHud`) holds the turn rail, hero cards, action bar, skill points, target plate and brackets; `battle.gd` only calls its methods; `hide_all()` / `show_all()` hide and show the whole HUD in one call (the rehearsal strip and F10 panel stay outside). Details in `game/battle/README.md`.
 - Phase B plan (2026-12-13): `docs/specs/07-golden-stage.md`, six jobs in order.
 
 ## Next
-1. Phase B, job 6 of `docs/specs/07-golden-stage.md`: the HUD as a scene (`battle_hud.tscn`). Phase C can start now.
+1. Phase B is done. Phase C: the owner tunes Welt's basic attack in rehearsal (F10 panel).
 
 ## Freeze
 No new waves, bosses, systems, run or shop work until phase E of the roadmap is proven.

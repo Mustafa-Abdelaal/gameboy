@@ -156,10 +156,10 @@ func test_autoplay_skips_a_hero_with_no_usable_action() -> void:
 func test_back_row_has_views_and_cards() -> void:
 	var battle := _battle(0)
 	assert_int(battle.sim.back_row.size()).is_greater(0)
-	assert_int((battle.get_node("%BackCards") as Control).get_child_count()).is_equal(battle.sim.back_row.size())
+	assert_int((battle.hud.get_node("%BackCards") as Control).get_child_count()).is_equal(battle.sim.back_row.size())
 	for unit: Combatant in battle.sim.back_row:
 		assert_bool(battle.views.has(unit.key)).is_true()
-	assert_bool((battle.get_node("%SwapButton") as Button).visible).is_true()
+	assert_bool((battle.hud.get_node("%SwapButton") as Button).visible).is_true()
 
 
 func test_swap_through_the_scene_trades_places() -> void:
@@ -176,7 +176,7 @@ func test_swap_through_the_scene_trades_places() -> void:
 	assert_bool(back_hero.in_back_row).is_false()
 	await _wait_until(func() -> bool: return battle._choosing or battle.sim.is_over())
 	assert_vector(battle.views[back_hero.key].home_position).is_equal(battle._home_for(back_hero))
-	assert_int((battle.get_node("%BackCards") as Control).get_child_count()).is_equal(battle.sim.back_row.size())
+	assert_int((battle.hud.get_node("%BackCards") as Control).get_child_count()).is_equal(battle.sim.back_row.size())
 
 
 func test_replacement_prompt_appears_when_a_front_hero_falls() -> void:
@@ -234,10 +234,10 @@ func test_defeat_event_clears_chips() -> void:
 func test_hud_is_built_and_target_mode_backs_out() -> void:
 	var battle := _battle(-1)
 	await _wait_for_player(battle)
-	assert_int(battle._hero_cards.size()).is_equal(battle.sim.party.size() + battle.sim.back_row.size())
-	assert_int(battle._turn_rail.entry_count()).is_greater(0)
-	assert_bool(battle._action_buttons[0].visible).is_true()
-	assert_bool(battle._action_buttons[0].disabled).is_false()
+	assert_int(battle.hud.card_count()).is_equal(battle.sim.party.size() + battle.sim.back_row.size())
+	assert_int(battle.hud.turn_entry_count()).is_greater(0)
+	assert_bool(battle.hud.action_button_visible(0)).is_true()
+	assert_bool(battle.hud.action_button_enabled(0)).is_true()
 	battle._on_action_button(MoveData.Kind.BASIC)
 	assert_bool(battle._target_mode).is_true()
 	var cancel := InputEventAction.new()
