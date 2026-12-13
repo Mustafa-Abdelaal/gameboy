@@ -18,6 +18,7 @@ Setup on a new PC (Godot path, `GODOT_BIN`): `docs/handoffs/START-HERE.md`.
 - Phase A (2026-12-13): the owner filled in `docs/art/target.md` (look, camera, UI, effect loudness, pace budget, reaction references, sword-slash beat sheet) with stills in `docs/art/reference/`.
 - Phase B job 5: tuning panel (rehearsal + developer mode): **F10** opens sliders for the move's timeline cues, its camera shots, the camera rig and hit-stop/shake (`feedback.tres`); edits apply on the next replay (R); Save writes the edited resources back to their `.tres` under `content/presentation/` (developer mode only, validated after), Reset reloads from disk, F9 drops edits. Details in `game/battle/README.md`.
 - Phase B job 6: the HUD as a scene: `game/battle/battle_hud.tscn` + `battle_hud.gd` (`BattleHud`) holds the turn rail, hero cards, action bar, skill points, target plate and brackets; `battle.gd` only calls its methods; `hide_all()` / `show_all()` hide and show the whole HUD in one call (the rehearsal strip and F10 panel stay outside). Details in `game/battle/README.md`.
+- Phase B follow-ups (2026-12-14): camera closer with whole hero in frame and wider fov (camera shots in `content/presentation/camera/`), damage number above the name label, tuning panel Reset works after F9, Save checks before writing, one `hide_all()` covers every HUD element.
 - Phase B plan (2026-12-13): `docs/specs/07-golden-stage.md`, six jobs in order.
 
 ## Next

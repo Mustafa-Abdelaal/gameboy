@@ -78,6 +78,7 @@ var _support_cards: Dictionary = {}  # supporter key -> SupportCard
 ## The boss of this fight (null when none), its wide HP bar and the charge it is telegraphing.
 var _boss: Combatant
 var _boss_hud: BossHud
+var _hud_was_visible: Dictionary = {}  # node -> was it visible before hide_hud()
 var _tele_active := false
 var _tele_dealt := 0
 var _boss_stunned := false
@@ -494,6 +495,28 @@ func _rehearsal_hint() -> void:
 func _add_overlay(node: Control) -> void:
 	$HUD/Root.add_child(node)
 	$HUD/Root.move_child(node, 1)
+
+
+## Hides every gameplay HUD element in one call (for the ultimate takeover): the HUD scene plus the
+## pieces that still live in this scene (wave label, support zone and its buff line, move total,
+## the overhead name and HP tags, the boss bar, the clock label). Developer overlays stay.
+## `show_hud()` brings back exactly what was visible before; things hidden on purpose stay hidden.
+func hide_hud() -> void:
+	if not _hud_was_visible.is_empty():
+		return
+	for node: CanvasItem in [_wave_label, _support_column, _support_buff_label, _move_total_label, _status_layer, _boss_hud, _clock_label]:
+		if node != null and is_instance_valid(node):
+			_hud_was_visible[node] = node.visible
+			node.visible = false
+	hud.hide_all()
+
+
+func show_hud() -> void:
+	hud.show_all()
+	for node: CanvasItem in _hud_was_visible:
+		if is_instance_valid(node):
+			node.visible = _hud_was_visible[node]
+	_hud_was_visible.clear()
 
 
 ## Developer-mode debug keys for the battle clock: F6 cycles slow motion, F7 pauses, F8 steps one frame.

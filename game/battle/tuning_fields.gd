@@ -53,7 +53,9 @@ static func reload_into(res: Resource) -> bool:
 	return true
 
 
-## Writes each resource to its own file under content/, only in developer mode. Then loads every
+## Writes each resource to its own file under content/, only in developer mode, and only if a
+## copy of it passes the content validator first (a failing one is skipped, with its problems in
+## the result). Then loads every
 ## written file fresh from disk and runs the content validator on it. Returns the error lines
 ## (empty = all fine). `written` collects the paths that were written.
 static func save_all(resources: Array, dev_mode: bool, written: PackedStringArray = PackedStringArray()) -> PackedStringArray:
@@ -61,12 +63,22 @@ static func save_all(resources: Array, dev_mode: bool, written: PackedStringArra
 	if not dev_mode:
 		errors.append("saving needs developer mode")
 		return errors
+	# Check first: a copy of each resource goes through the validator, and a file that fails is not written.
 	var fresh: Array = []
+	var valid: Array = []
 	for res in resources:
 		var path: String = res.resource_path
 		if path.is_empty() or "::" in path:
 			errors.append("a resource has no file of its own")
 			continue
+		var problems := ContentValidator.validate([res.duplicate(true)])
+		if not problems.is_empty():
+			for problem in problems:
+				errors.append("%s not written: %s" % [path, problem])
+			continue
+		valid.append(res)
+	for res in valid:
+		var path: String = res.resource_path
 		var problem := save_to(res, path)
 		if not problem.is_empty():
 			errors.append(problem)

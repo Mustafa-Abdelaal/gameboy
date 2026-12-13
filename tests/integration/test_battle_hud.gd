@@ -34,3 +34,38 @@ func test_hide_all_hides_every_hud_control_and_show_all_restores_them() -> void:
 	hud.show_all()
 	for control in all:
 		assert_bool(control.is_visible_in_tree()).is_equal(showing.has(control))
+
+
+func test_battle_hide_hud_hides_the_rest_and_show_hud_restores_the_prior_state() -> void:
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	battle.autoplay_actions = -1
+	add_child(battle)
+	auto_free(battle)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	# A boss bar, a clock label, a name tag; one element hidden on purpose stays hidden.
+	var boss := BossHud.new()
+	battle.get_node("HUD/Root").add_child(boss)
+	battle._boss_hud = boss
+	battle._on_clock_changed()
+	battle._clock_label.visible = true
+	var tag := Label.new()
+	battle._status_layer.add_child(tag)
+	battle._wave_label.visible = true
+	battle._support_column.visible = true
+	battle._support_buff_label.visible = false  # hidden on purpose (no support skills)
+	battle._move_total_label.visible = true
+	var elements: Array[CanvasItem] = [battle._wave_label, battle._support_column, battle._move_total_label,
+		battle._status_layer, tag, boss, battle._clock_label]
+	for e in elements:
+		assert_bool(e.is_visible_in_tree()).is_true()
+	battle.hide_hud()
+	for e in elements:
+		assert_bool(e.is_visible_in_tree()).is_false()
+	assert_bool(battle._support_buff_label.is_visible_in_tree()).is_false()
+	assert_bool(battle.hud.is_visible_in_tree()).is_false()
+	battle.show_hud()
+	for e in elements:
+		assert_bool(e.is_visible_in_tree()).is_true()
+	assert_bool(battle._support_buff_label.visible).is_false()
+	assert_bool(battle.hud.is_visible_in_tree()).is_true()
