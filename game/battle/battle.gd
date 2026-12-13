@@ -61,6 +61,7 @@ var _mark_clip: StringName
 var _pending_hits := 0  # marked hits and timeline cues whose feedback is still playing
 var _cues: CuePlayer  # plays moves that have a MoveTimeline (spec 07 job 3)
 var _strip: TimelineStrip  # rehearsal mode: the timeline bar at the bottom
+var _tuning: TuningPanel  # rehearsal + developer mode: sliders for the numbers being tuned (F10)
 var _autoplay_left := 0
 var _autoplaying := false
 var _run_autoplayed := false  # automatic runs never touch the saved best result
@@ -172,6 +173,11 @@ func _ready() -> void:
 	if _rehearse_id != &"" and Content.registry.character(_rehearse_id) == null:
 		push_warning("rehearsal: no hero '%s', using a normal battle" % _rehearse_id)
 		_rehearse_id = &""
+	if _rehearse_id != &"" and AnimationMapStore.developer_mode():
+		_tuning = (load("res://game/battle/tuning_panel.tscn") as PackedScene).instantiate()
+		_tuning.setup(self, _cues)
+		$HUD/Root.add_child(_tuning)
+		_tuning.visible = "--tuning-open" in OS.get_cmdline_user_args()  # captures only
 	restart()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--vfx="):
@@ -433,6 +439,9 @@ func _rehearsal_key(keycode: Key) -> bool:
 	if _rehearse_id == &"" or _pause_menu.visible:
 		return false
 	var which := ""
+	if keycode == KEY_F10 and _tuning != null:
+		_tuning.toggle()
+		return true
 	if REHEARSE_KEYS.has(keycode):
 		which = REHEARSE_KEYS[keycode]
 	elif keycode == KEY_R:
@@ -477,7 +486,7 @@ func _rehearsal_fire(which: String) -> void:
 
 ## The key hint at the bottom of the screen in rehearsal mode.
 func _rehearsal_hint() -> void:
-	var label := HudKit.label(_hud, "1 Basic  2 Light  3 Heavy  4 Ultimate  R Replay  F6 Slow  F7 Pause  F8 Step", _hud.hint_font_size)
+	var label := HudKit.label(_hud, "1 Basic  2 Light  3 Heavy  4 Ultimate  R Replay  F6 Slow  F7 Pause  F8 Step" + ("  F10 Tuning" if _tuning != null else ""), _hud.hint_font_size)
 	label.name = "RehearsalHint"
 	label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	label.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -741,6 +750,8 @@ func reload_content() -> void:
 	Content.reload()
 	RunSetup.refresh(Content.registry)
 	restart()
+	if _tuning != null:
+		_tuning.refresh(true)  # the old objects are gone, so unsaved edits too
 	_show_toast("Content reloaded")
 
 

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="TuningRanges" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/tuning_ranges.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"tuning_ranges"
+default_int = Vector3(0, 60, 1)
+default_float = Vector3(0, 2, 0.01)
+by_field = {
+"*_frames": Vector3(0, 30, 1),
+"*_shake": Vector3(0, 1, 0.01),
+"*_shake_frequency": Vector3(0, 40, 0.5),
+"*_shake_time": Vector3(0, 1, 0.01),
+"*_shake_vertical": Vector3(0, 1, 0.05),
+"amount": Vector3(0, 5, 0.05),
+"back": Vector3(0, 15, 0.05),
+"blend_time": Vector3(0, 3, 0.01),
+"contact_frame": Vector3(0, 120, 1),
+"distance": Vector3(0, 1.5, 0.01),
+"end_frame": Vector3(0, 120, 1),
+"fallback_hit_gap_frames": Vector3(0, 60, 1),
+"focus_share": Vector3(0, 1, 0.01),
+"fov": Vector3(10, 120, 0.5),
+"fov_settle_time": Vector3(0, 3, 0.01),
+"frame": Vector3(-30, 60, 1),
+"heavy_min_hit_tier": Vector3(0, 10, 1),
+"height": Vector3(-2, 10, 0.05),
+"legacy_shake_scale": Vector3(0, 3, 0.01),
+"look_height": Vector3(-2, 5, 0.05),
+"look_share": Vector3(0, 1, 0.01),
+"push": Vector3(-5, 10, 0.05),
+"roll_degrees": Vector3(-30, 30, 0.1),
+"shake_decay_power": Vector3(0, 8, 0.1),
+"shake_default_frequency": Vector3(0, 40, 0.5),
+"side": Vector3(-5, 5, 0.05),
+"start_frame": Vector3(0, 120, 1),
+"sway_distance": Vector3(0, 1, 0.005),
+"sway_roll": Vector3(0, 5, 0.05),
+"sway_speed": Vector3(0, 3, 0.01)
+}
+hidden = PackedStringArray("fps")

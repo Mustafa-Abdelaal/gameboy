@@ -16,10 +16,11 @@ Setup on a new PC (Godot path, `GODOT_BIN`): `docs/handoffs/START-HERE.md`.
 - Phase B job 4: camera director (`game/battle/camera_director.gd`): named shots in `content/presentation/camera/` (`camera_rig.tres` lists them: overview, actor_idle, target_pick, attack_track, contact_punch, enemy_turn), breathing sway, smooth directional shake per tier (`feedback.tres`), field-of-view kick; `only_actor_visible` is now on (over-the-shoulder view). Details in `game/battle/README.md`.
 
 - Phase A (2026-12-13): the owner filled in `docs/art/target.md` (look, camera, UI, effect loudness, pace budget, reaction references, sword-slash beat sheet) with stills in `docs/art/reference/`.
+- Phase B job 5: tuning panel (rehearsal + developer mode): **F10** opens sliders for the move's timeline cues, its camera shots, the camera rig and hit-stop/shake (`feedback.tres`); edits apply on the next replay (R); Save writes the edited resources back to their `.tres` under `content/presentation/` (developer mode only, validated after), Reset reloads from disk, F9 drops edits. Details in `game/battle/README.md`.
 - Phase B plan (2026-12-13): `docs/specs/07-golden-stage.md`, six jobs in order.
 
 ## Next
-1. Phase B, job 5 of `docs/specs/07-golden-stage.md`: the tuning panel. Phase C can start now.
+1. Phase B, job 6 of `docs/specs/07-golden-stage.md`: the HUD as a scene (`battle_hud.tscn`). Phase C can start now.
 
 ## Freeze
 No new waves, bosses, systems, run or shop work until phase E of the roadmap is proven.

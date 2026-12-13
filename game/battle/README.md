@@ -119,3 +119,11 @@ A move can play from a timeline: a short list of named phases (beats) and cues t
 - Tune: edit the shot or rig `.tres`, F9, then R in rehearsal. Check a shake in slow motion with F6.
 - `only_actor_visible` in `battle_presentation.tres` is on: set it false for the old fixed camera (the director then just holds `camera_position`).
 - Tests: `tests/unit/battle/test_camera_director.gd`, `test_battle_camera.gd`.
+
+## Tuning panel (spec 07 job 5)
+
+Rehearsal mode and developer mode only. **F10** shows or hides `tuning_panel.tscn` (`tuning_panel.gd`, a child of `$HUD/Root` so it survives each replay), on the right side, scrollable, folded groups. It shows the timeline of the move last played (contact frame, beats, every cue with its numbers and a tier dropdown), the camera shots that timeline names, the camera rig, and the hit-stop and shake numbers of `feedback.tres`. Sliders are generated from each resource's exported int/float fields (`TuningFields.numeric_fields`); ranges come from `content/presentation/tuning_ranges.tres` (`TuningRanges`, exact field name or `*_suffix`, widened to fit the current value; `hidden` lists fields never shown).
+- Edits change the live resources the battle uses; R rebuilds the battle without reloading them, so the change applies on the next replay. "unsaved changes" shows until Save, Reset or F9. F9 reloads everything from disk and drops edits.
+- **Save** (developer mode only) writes each edited resource to its own `.tres` with `ResourceSaver` (sub-resources stay inline, ids kept; fields equal to their default are no longer written), reloads it from disk and runs the content validator on it; problems show in red in the panel. **Reset** reloads the edited files from disk into the same objects.
+- Captures: add `--tuning-open` next to `--rehearse=welt --rehearse-move=basic`.
+- Code: `tuning_fields.gd` (walker, save), tests `tests/unit/battle/test_tuning_fields.gd`, `tests/integration/test_tuning_panel.gd`.
