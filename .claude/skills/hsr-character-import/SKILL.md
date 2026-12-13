@@ -1,96 +1,124 @@
 ---
 name: hsr-character-import
-description: Bring a Honkai Star Rail character exported with the hsr-export skill (model FBX, textures folder, Unity .anim clips) into the game with ALL its animations. Use when the owner points at a folder like Downloads\hsr\<name>\avatar_00 containing model/, textures/ and anim/. Also fits other Unity-exported characters with the same layout (FBX with its own skeleton, loose PNG textures, text .anim clips).
+description: Bring a Honkai Star Rail character exported with the hsr-export skill (model FBX, textures folder, Unity .anim clips) into the game with all its animations, cloth physics, weapon and data. Use when the owner points at a folder like Downloads\hsr\<name>\avatar_00 containing model/, textures/ and anim/. Also fits other Unity-exported characters with the same layout.
 ---
 
-# Import an HSR character with all its animations
+# Import an HSR character
 
-Worked out on Welt, 2026-12-12. Background: `docs/pipeline/README.md`, `character-pipeline` skill (the model half),
-`animate-character` skill (one clip at a time). Local learning use only.
-
-## What the export looks like, and why the stock pipeline alone is not enough
-
-| Piece | Format | Problem | Fix in this skill |
-|---|---|---|---|
-| `model/<Name>_Model_Chara.fbx` | FBX with its own skeleton (`Main`, `Root_M`, `Hip_L`, `Shoulder_L`...) | Blender stops with "FBX in-between Shapes are not currently supported" (face morphs) | already fixed for everyone: `allow_fbx_without_inbetween_shapes()` in `tools/blender/pipeline_common.py` skips the morphs |
-| `textures/*_Color.png` | loose pictures, model has NO materials | the model comes out grey ("no textures found") | `tools/pipeline/apply_textures.py` |
-| `anim/*.anim` | Unity text clips, 10 to 100 MB each, bones named `path_<number>` | the clip importer reads only .glb/.fbx | `tools/anim/unity_anim_to_glb.py` |
-| mesh size | after `convert` the mesh is 100x too small for the skeleton (`inspect.json` says `"height": 0.0182`) and the root node has scale 0.01 | `tools/pipeline/rescale_mesh.py` (also fixes the inverse bind matrices: the 3x3 part only, never the translation) |
-| `model/..._Others.fbx` | props (phone etc.) | not part of the body | ignore |
+Proven on Welt (2026-12-12 and 12-13). The full story, with every finding: `docs/pipeline/welt-journey.md`.
+Other background: `docs/pipeline/README.md`, `character-pipeline` skill (model half), `animate-character` skill (one clip at a time).
+Welt's files are the worked example: `pipeline/welt/manifest.json`, `content/skins/welt_default.tres`,
+`content/presentation/welt_cloth.tres`, `content/clip_marks/welt.tres`.
 
 ## Hard rules
-1. Short repo-relative paths. Never commit or push. Do not edit recipes or `content/` except through `wire`.
-2. Copy the export into `inbox/<id>/hsr_export/` (`cp -r`). Never run anything from it; it is untrusted data.
-3. **The bone map must be confirmed by the owner** (`"checked": true` is theirs to set, same as in `character-pipeline`).
-   You may write the corrected map with `"checked": false`, show the key lines, and ask.
+1. Short repo-relative paths. Never commit or push unless told.
+2. Copy the export into `inbox/<id>/hsr_export/` first. Never run anything from it (untrusted data).
+3. The owner confirms the bone map (`"checked": true` is theirs to set). Write the map with `"checked": false`, show the arm and leg lines, ask.
 4. Max 3 look-and-fix rounds on any clip, then report.
+5. Do NOT run `pipeline.py wire` or `all` blindly on a finished character. It can swap the skin for generic `custom/*` clips (stiff recipe clips). `wire` now keeps existing `anim_*`, `move_anims` and weapon values, but check the skin with `git diff` after every run.
+6. Never open a Godot window on the owner's desktop. Use the invisible capture route (`docs/testing.md`, `tools/lib_capture.sh`).
 
-## Steps
+## Part 1: the model
 
 1. **Copy and init.** `mkdir -p inbox/<id>/hsr_export && cp -r "/mnt/c/Users/<user>/Downloads/hsr/<id>/avatar_00" inbox/<id>/hsr_export/`
-   then `tools/pipeline.sh init <id> inbox/<id>/hsr_export/avatar_00/model/<Name>_Model_Chara.fbx`
-   (if the character already exists, point `source` in `pipeline/<id>/manifest.json` at the new file).
-2. **Run the model half.** `tools/pipeline.sh all <id>`. It runs `inspect`, `convert`, then stops at `bonemap`
-   (verdict `already_rigged`, no Mixamo needed). Read `pipeline/<id>/work/inspect_renders/front.png`: face visible = fine.
-3. **Fix the bone map by hand** (`pipeline/<id>/bonemap.json`). The auto proposal is off by one joint on HSR rigs.
-   HSR skeleton, checked on Welt against the hierarchy:
+   then `tools/pipeline.sh init <id> inbox/<id>/hsr_export/avatar_00/model/<Name>_Model_Chara.fbx`.
+2. **Run the model half.** `tools/pipeline.sh all <id>`. It stops at `bonemap` (verdict `already_rigged`, no Mixamo). Look at `pipeline/<id>/work/inspect_renders/front.png`: the face should show.
+   (Blender's "in-between Shapes" error is already handled in `tools/blender/pipeline_common.py`.)
+3. **Fix the bone map by hand** (`pipeline/<id>/bonemap.json`; the auto proposal is off by one joint):
 
    | Godot humanoid bone | HSR bone |
    |---|---|
    | Hips / Spine / Chest / UpperChest | `Root_M` / `Spine1_M` / `Spine2_M` / `Chest_M` |
    | Neck / Head | `Neck_M` / `Head_M` |
-   | Left/Right Shoulder (collar bone) | `Scapula_L` / `Scapula_R` |
+   | Left/Right Shoulder (collar) | `Scapula_L` / `Scapula_R` |
    | UpperArm / LowerArm / Hand | `Shoulder_*` / `Elbow_*` / `Wrist_*` |
    | UpperLeg / LowerLeg / Foot / Toes | `Hip_*` / `Knee_*` / `Ankle_*` / `Toes_*` |
    | Thumb Metacarpal / Proximal / Distal | `ThumbFinger1` / `2` / `3` |
-   | Index, Middle, Ring, Little Proximal / Intermediate / Distal | `IndexFinger`, `MiddleFinger`, `RingFinger`, `PinkyFinger` + `1` / `2` / `3` |
+   | Index, Middle, Ring, Little (Proximal / Intermediate / Distal) | `IndexFinger`, `MiddleFinger`, `RingFinger`, `PinkyFinger` + `1` / `2` / `3` |
 
-   Cloth, belt, hair, glasses and face bones (`ClothA1_JNT`, `HairB2_JNT`, `joint_face`...) are helpers: leave unmapped.
-   Show the owner the arm/leg lines and ask "is this right?". After a yes set `"checked": true` and run `tools/pipeline.sh all <id>`.
-   Left/right: the `_L` bones are the character's left in HSR; confirm on the sheets, not on the sign of x.
-4. **Textures.** After `convert` (it rewrites the glb, so do this AFTER every `convert`, BEFORE `import`):
-   `python3 -I tools/pipeline/apply_textures.py pipeline/<id>/work/<id>_rigged.glb inbox/<id>/hsr_export/avatar_00/textures`
-   It also removes the mesh vertex colours (HSR stores shading masks there; left in, the character turns brown with a red and yellow face). Default mapping: mesh `Body` gets `Body1_Color`, `Face`/`Face_Mask` get `Face_Color`, `Hair` gets `Hair_Color`.
-   If the body looks half-textured, try `--map Body=Avatar_<Name>_00_Body2_Color.png`. The game's toon shader (ramps, light maps)
-   does not carry over: expect flat colours.
-   **Then fix the size, right after the textures, still before `import`:**
-   `python3 -I tools/pipeline/rescale_mesh.py pipeline/<id>/work/<id>_rigged.glb 100`
-   (needed whenever `inspect.json` height is about 0.018; skip it if the height is already about 1.7).
-   Then `tools/pipeline.sh import <id> --redo`, and `model`, `anims`, `qa`, `sheets`, `wire` with `--redo`.
-   Order every time `convert` is redone: convert, apply_textures, rescale_mesh, import and later steps.
-5. **Convert every clip into one glb** (about 1.5 minutes for 84 clips):
-   `python3 -I tools/anim/unity_anim_to_glb.py pipeline/<id>/work/<id>_rigged.glb inbox/<id>_clips/<id>_all_clips.glb inbox/<id>/hsr_export/avatar_00/anim/*.anim`
-   It prints one line per clip with its length and track count and writes one glTF animation per clip, named without the
-   `Avatar_<Name>_<NN>_` prefix (`Ani_Hit_L`, `Adv_Ani_Run`). Camera clips are skipped on purpose.
-   Axis mapping (found by comparing frame 0 with the rest pose): position `(x,y,z) -> (-x,y,z)`, quaternion `(x,y,z,w) -> (x,-y,-z,w)`.
-   Clips name bones by `path_<number>`: that is the CRC32 of the bone path counted from the skeleton root (`Main/Root_M/Hip_L`).
-   Run this AFTER the size fix, on the fixed `<id>_rigged.glb` (the importer checks the rest pose, and a tiny model fails with
-   "hips are not above the feet").
-   Do NOT also pass `inbox/<id>/<id>_anim/` (an older partial export of the same clips): every name would appear twice.
-6. **Import the clips into the character's library.** Needs step 3 done (bone map checked) and `tools/pipeline.sh all <id>` finished:
-   `tools/anim/import_clip.sh <id> inbox/<id>_clips/<id>_all_clips.glb --anim Ani_Hit_L --name Hit_L --bonemap pipeline/<id>/bonemap.json [--loop] [--no-root-motion]`
-   One call per clip (see the loop below). Loops (`*_Loop`, `StandBy`, `Idle`, `Run`, `Walk`) get `--loop`;
-   movement clips (`Run`, `Walk`, turns) get `--no-root-motion`.
-7. **Look.** `tools/anim/sheet.sh assets/characters/<id>/<id>_model.tscn assets/characters/<id>/<id>_imported.res <Clip> pipeline/<id>/work/sheets/<Clip>.png 8 front,side`
-   then read the PNG. Check a standby, a hit, a skill and a run. If an arm bends the wrong way, the left/right in the bone map is swapped;
-   if the whole body is mirrored, the axis mapping in step 5 needs flipping for this export.
-8. `tools/verify.sh` must print `RESULT: PASSED`. Report in plain words and give: `tools/viewer.sh <id>`.
+   Cloth, belt, hair, glasses, face bones are helpers: leave unmapped. `_L` is the character's left. After the owner says yes: set `"checked": true`, run `tools/pipeline.sh all <id>`.
+4. **Textures, then size, then import.** Order after every `convert`: apply_textures, rescale_mesh, import.
+   - `python3 -I tools/pipeline/apply_textures.py pipeline/<id>/work/<id>_rigged.glb inbox/<id>/hsr_export/avatar_00/textures`
+     (also strips vertex colours; if the body is half-textured add `--map Body=Avatar_<Name>_00_Body2_Color.png`).
+   - If `inspect.json` height is about 0.018: `python3 -I tools/pipeline/rescale_mesh.py pipeline/<id>/work/<id>_rigged.glb 100`.
+   - `tools/pipeline.sh import <id> --redo`, then `model`, `anims`, `qa`, `sheets` with `--redo`.
+   - Skip `wire` here if the character is already wired (rule 5).
 
-## Loop for step 6 (all clips at once)
-```
-for n in $(python3 -I -c "import sys;sys.path.insert(0,'tools/anim');import unity_anim_to_glb as u;j,_=u.read_glb('inbox/<id>_clips/<id>_all_clips.glb');print(' '.join(a['name'] for a in j['animations']))"); do
-  loop=""; case $n in *Loop|*StandBy|*Idle*|*Run|*Walk) loop="--loop";; esac
-  nr=""; case $n in *Run*|*Walk*|*Turn*) nr="--no-root-motion";; esac
-  tools/anim/import_clip.sh <id> inbox/<id>_clips/<id>_all_clips.glb --anim "$n" --name "$n" --bonemap pipeline/<id>/bonemap.json $loop $nr || echo "FAILED $n"
-done
-```
+## Part 2: the battle clips
 
-## Known limit: the `Adv_Ani_*` clips are empty
-Every overworld clip (`Adv_Ani_Run`, `Walk`, `Talk`, `Think`, `Turn`...) came out of the export with curves for cloth and hair only,
-none for the body (they are Unity humanoid clips: the body lives in data the export did not write). They import without errors but
-do not move the body. Only the `Ani_*` battle clips (StandBy, Hit, Die, Skill, Stun, Revive) move him. To check any clip:
-count how many body bones (`Root_M`, `Hip_L`, `Knee_L`...) have a rotation track in the converted glb.
+Use only the `Ani_*` clips (the battle set: StandBy, Hit, Die, Skill01..03, MazeAttack01, MazeSkill01, ...).
+Drop the `Adv_Ani_*` story clips: they key only cloth and hair, not the body, and nothing uses them.
+The source `.anim` folder is `inbox/<id>/hsr_export/avatar_00/anim`.
+
+5. **Write the options in `pipeline/<id>/manifest.json`** (copy Welt's file as the template):
+   - `"deterministic": true` (the model's AnimationPlayer resets to rest before each clip).
+   - `"root_motion": {"<Clip>": true|false}`. This table beats the name pattern. Off for assist, hit and ultimate clips that drift or snap; on for Die. Check each clip's drift: a clip that moves the hips more than about 0.3 m should be off.
+   - `"trim": {"<Clip>": "start,end"}` in seconds. Use it for start snaps (cut 2-3 frames, like `0.05`) and for camera cuts (step 8).
+   - `"exclude_bones": ["ClothBack"]`: prefixes of chains that must not be keyed (step 7).
+   - `"weapons"`: scene, offset, rotation (step 9).
+6. **Convert and import all clips in one go** (same-skeleton mode is automatic when every model bone has a partner in the clip file: humanoid bones go through the bone map, all other bones, such as coat, hair, belts, twist bones and face, are copied by name):
+   ```
+   tools/anim/port_pack.sh <id> inbox/<id>/hsr_export/avatar_00/anim --only <names> \
+     --bonemap pipeline/<id>/bonemap.json --loop-auto --fingers --fps 60 --no-clearance \
+     [--exclude-bones ClothBack] --no-overview --out-dir reports/port_pack/<id>
+   ```
+   - `--fingers`: without it the hand stays open (fingers are skipped by default).
+   - `--fps 60`: the default 30 smears fast swings.
+   - `--no-clearance`: the body-clearance pass re-keys arms and hurts clips from the character's own skeleton.
+   - `--loop-auto`: loops `*_Loop`, `StandBy`, `Idle`; a looping clip ends exactly on its first key.
+   - Expect about 195 tracks per clip for a 194-bone model. If you see 23, fingers or extra bones were skipped.
+   - The manifest tables (root_motion, trim) are read by port_pack. Single clip by hand: `tools/anim/import_clip.sh <id> <glb> --anim <Clip> --name <Clip> --bonemap ... [--fingers] [--fps 60] [--trim=a,b] [--exclude-bones=ClothBack] [--no-root-motion]`.
+   - Clips are recorded in `pipeline/<id>/clips.json`, which must be a dict (`{}`), not `{"clips": []}`.
+7. **Physics-baked chains (cloth tails like `ClothBack1..4_JNT`).** The source keys these 80-96 degrees from rest because the game baked physics into them. Copying the keys gives horizontal sticks. So: list the prefix in `exclude_bones`, then spring-simulate it at runtime. Copy `content/presentation/welt_cloth.tres` (a `SkirtPhysicsData` with one chain: `root`, `end`, `gravity`, `drag`, `stiffness`, `radius`), change the bone names, and link it in the skin as `skirt_physics`.
+   Sheet renders do not simulate physics, so judge it in the invisible battle capture (step 13).
+8. **Camera cuts in long skill clips.** Ultimates may have a baked camera cut: the hips turn about 120 degrees in one frame. Find it by listing hip yaw per frame (or a sheet strip), then trim the clip to one side of the cut (Welt: `Ani_Skill03` trimmed `3.3,4.8`, cut at 4.83). Hit marks (step 11) are in trimmed time: subtract the trim start.
+   Then run `godot --headless --script res://tools/anim/make_reset.gd -- --character=<id>`. It writes `assets/characters/<id>/<id>_reset.res` (rest pose of every bone) and sets `deterministic` on the model scene.
+
+## Part 3: weapon and data
+
+9. **Weapon with no prop bone (cane, sword).** HSR skeletons often have none, so the weapon sits on the hand bone (`RightHand`). Method:
+   1. Read the weapon scene: where its origin is and which way the shaft runs (the cane origin is the hook base, shaft down -Y).
+   2. Measure the fist: take the finger bone positions in hand space; the fist wraps an axis along the hand bone's X. Welt's centre was about (0.01, 0.04, 0.09).
+   3. Put the weapon's grip point on that axis (`weapon_offset`), then aim it with `weapon_rotation_degrees` (Welt: offset `(0.102, 0.04, 0.013)`, rotation `(0, 40, -90)`).
+   4. Tune quickly with `tools/anim/sheet.sh ... --skin --wofs x,y,z --wrot x,y,z`. Check idle plus every strike: the shaft must stay in the fist and never swing across the body.
+   5. Write the final values in the skin (`weapon_scene`, `weapon_offset`, `weapon_rotation_degrees`) and the manifest `weapons`.
+10. **Skin.** In `content/skins/<id>_default.tres` set `anim_idle/attack/ultimate/hit/defeat` and a `move_anims` entry for every move the character has, including signature and support (Welt: signature uses `Ani_Skill02`, support uses `Ani_Skill01_Ready`). Use `imported/Ani_<Name>` names.
+11. **Hit marks.** One mark per hit of each move, in the clip's own (trimmed) time, in `content/clip_marks/<id>.tres`. Get candidates with `tools/anim/detect_hits.sh res://assets/characters/<id>/<id>_model.tscn imported/Ani_Skill03 --lib=res://assets/characters/<id>/<id>_imported.res --hits=2`, then check by eye with `tools/anim/sheet.sh` (`--from/--to`) before trusting them. A move with 2 hits needs 2 marks.
+12. **Data checklist** (`content/characters/<id>.tres` and the moves):
+    - `max_hp` on the same scale as the other heroes. Look at Vexa (900) and Ashbrand (950) first. A tiny value like 40 means the template was never filled in.
+    - Marks per hit match each move's hit count.
+    - Signature and support moves have clips (step 10).
+    - Every number stays in `content/` (project rule); run `tools/check_magic_numbers.sh` if unsure.
+
+## Part 4: verification
+
+13. **Check in this order:**
+    1. `tools/anim/ready_check.sh <id>`: needs READY and 0 FAIL. Warnings about fast belt bones or an arm inside the body (up to about 0.10 m) are known; report them, do not chase them.
+    2. `tools/anim/sheet.sh assets/characters/<id>/<id>_model.tscn assets/characters/<id>/<id>_imported.res <Clip> pipeline/<id>/work/sheets/<Clip>.png 8 front,side` for StandBy, a hit, each skill and Die. Read the PNGs. If an arm bends backwards the left/right in the bone map is swapped; if the body is mirrored, the axis mapping in `unity_anim_to_glb.py` needs flipping.
+    3. `tools/viewer.sh <id>`: open the Animations tab, then the `imported/Ani_*` clips.
+    4. **Invisible real-battle capture.** Temporarily edit `content/sandbox.tres` so the character is the front-row hero (or swap a `move_anims` entry), capture basic, heavy and ultimate with `tools/lib_capture.sh` (`capture_run`) or `tools/screenshot.sh <out.png> res://game/battle/battle.tscn 60 --autoplay=3`. Look: he runs to the target, the number lands while the weapon is out, he walks back, the cloth swings without exploding, size next to an enemy is right. **Then revert `content/sandbox.tres` (and anything else you edited) with `git checkout`.**
+    5. `tools/verify.sh`. Failures can come from other people's uncommitted content edits (a squad or multiplier change). Run `git diff` on the failing test's content file before blaming the character.
+    6. Visual changes need a `visual-qa` review (project rule); fix P0 and P1 findings.
+14. **Write down what you learned** in `docs/pipeline/<id>-journey.md` (same format as Welt's: findings, log, recipe additions) and report in plain words with `tools/viewer.sh <id>`.
+
+## Gotchas
+- The viewer plays nothing until you click a clip in the Animations tab. That is not a bug.
+- `custom/*` clips in a skin are the generic stiff recipe clips. If a skin shows them, a blind `wire` overwrote it; restore the `imported/Ani_*` names.
+- Use only the `Ani_*` battle set; delete unused `Adv_Ani_*` clips from `<id>_imported.res`.
+- Our model renames humanoid bones (`Hips`, `LeftUpperArm`); the clip file uses HSR names. Matching must go through the bone map (a name-only check sees only about 142 shared bones).
+- Leave Godot's "Fix Silhouette" off; `import_clip.gd` already corrects the A-pose.
+- Run converters with `python3 -I`. The converter prints `no bone for N paths` when a curve has no bone; expect none for a same-skeleton character.
+- Clips name bones as `path_<number>` (CRC32 of the bone path); do not also pass an older partial export of the same clips (names would double).
+- Source clips on a long skill may drift (more than 1 m). Check the root-motion table.
+- The mesh's left arm may dip into the body by up to 0.10 m. Not fixed; needs a per-clip offset or IK.
+- A looping clip that fails the loop check by a degree or so is fixed by `--loop-auto`/`--loop` (ends on its first key).
+
+## Not covered yet
+These are what make HSR look like HSR, but this skill does not have a proven recipe for them. Do not invent one; ask the owner.
+- Visual effects (VFX) on skills and hits.
+- Audio (voice, hits, music).
+- The game's toon shader (outline, rim light, ramps). Textures come out as flat colour.
+- Face shadow (the shaded-nose look).
 
 ## Escalate
-A clip bends backwards or the character is mirrored after the sheets, or `import_clip.sh` rejects the bone map:
-stop and report the clip name and the sheet path.
+A clip bends backwards, the character is mirrored after the sheets, `import_clip.sh` rejects the bone map, or three look-and-fix rounds did not fix a clip: stop and report the clip name and the sheet path.
