@@ -28,4 +28,4 @@ An original turn-based roguelike RPG with a very large roster of characters. Wor
 - Damage numbers appear on every hit.
 
 ## What it is not
-Not a clone. No Star Rail character names, art, models, music, ripped assets or mode names. Not commercial: desktop only, no real-money purchases, no story cutscenes, no public online play.
+Not a clone: the game's rules, modes and its own characters are original. For this private hobby build, borrowed models and animations from other games are fine (they are kept in the repo and listed in `docs/assets.md`); anything ever shown publicly gets replaced with original or licensed art. Not commercial: desktop only, no real-money purchases, no story cutscenes, no public online play.
