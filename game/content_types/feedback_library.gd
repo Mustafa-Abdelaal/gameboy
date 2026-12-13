@@ -38,6 +38,18 @@ const FPS := 30  # tune-ok
 @export var kill_shake_time: float
 @export var ultimate_shake: float
 @export var ultimate_shake_time: float
+## Wobbles per second, and the share (0..1) of the wobble that goes up and down instead of along
+## the blow: a light hit is a small sideways micro-jolt, a heavy one or a kill a vertical rumble.
+@export var light_shake_frequency: float
+@export var light_shake_vertical: float
+@export var heavy_shake_frequency: float
+@export var heavy_shake_vertical: float
+@export var crit_shake_frequency: float
+@export var crit_shake_vertical: float
+@export var kill_shake_frequency: float
+@export var kill_shake_vertical: float
+@export var ultimate_shake_frequency: float
+@export var ultimate_shake_vertical: float
 
 
 ## The tier of one landed hit (see the order in the class comment).
@@ -99,6 +111,34 @@ func shake_time(tier: Tier) -> float:
 	return light_shake_time
 
 
+## Camera shake wobbles per second of a tier.
+func shake_frequency(tier: Tier) -> float:
+	match tier:
+		Tier.HEAVY:
+			return heavy_shake_frequency
+		Tier.CRIT:
+			return crit_shake_frequency
+		Tier.KILL:
+			return kill_shake_frequency
+		Tier.ULTIMATE:
+			return ultimate_shake_frequency
+	return light_shake_frequency
+
+
+## Share (0..1) of a tier's shake that goes up and down.
+func shake_vertical(tier: Tier) -> float:
+	match tier:
+		Tier.HEAVY:
+			return heavy_shake_vertical
+		Tier.CRIT:
+			return crit_shake_vertical
+		Tier.KILL:
+			return kill_shake_vertical
+		Tier.ULTIMATE:
+			return ultimate_shake_vertical
+	return light_shake_vertical
+
+
 ## The tier called `tier_name` (light, heavy, crit, kill, ultimate), or -1.
 static func tier_from_name(tier_name: StringName) -> int:
 	return Tier.keys().find(String(tier_name).to_upper())
@@ -113,4 +153,6 @@ func validate() -> PackedStringArray:
 			out.append("feedback: hit-stop frames of tier %s must not be negative" % Tier.keys()[tier])
 		if shake_strength(tier) < 0.0 or shake_time(tier) < 0.0:
 			out.append("feedback: shake of tier %s must not be negative" % Tier.keys()[tier])
+		if shake_frequency(tier) <= 0.0 or shake_vertical(tier) < 0.0 or shake_vertical(tier) > 1.0:
+			out.append("feedback: shake frequency of tier %s must be above 0 and its vertical share between 0 and 1" % Tier.keys()[tier])
 	return out

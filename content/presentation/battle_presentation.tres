@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://content/presentation/vfx.tres" id="vfx_1"]
 [ext_resource type="Resource" path="res://content/presentation/feedback.tres" id="fb_1"]
 [ext_resource type="Resource" path="res://content/presentation/battle_hud.tres" id="hud_1"]
+[ext_resource type="Resource" path="res://content/presentation/camera/camera_rig.tres" id="rig_1"]
 
 [resource]
 script = ExtResource("1_bpres")
@@ -17,18 +18,8 @@ enemy_slot_spacing = Vector3(3.3, 0, 0.8)
 camera_position = Vector3(-8.0, 4.8, 9.0)
 camera_look_at = Vector3(0.5, 0.8, -2.5)
 camera_fov = 34.0
-only_actor_visible = false
-cam_fov = 40.0
-cam_back = 5.5
-cam_height = 5.0
-cam_side = 5.3
-cam_look_share = 0.7
-cam_look_height = 0.5
-cam_blend_time = 0.45
-cam_pick_push = 0.6
-cam_pick_look_share = 0.35
-cam_attack_push = 1.2
-cam_attack_look_share = 0.3
+only_actor_visible = true
+camera_rig = ExtResource("rig_1")
 actor_fade_time = 0.25
 actor_pop_scale = 0.6
 capsule_height = 1.8

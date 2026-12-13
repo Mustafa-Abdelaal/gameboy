@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CameraRig" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/camera_rig.gd" id="1"]
+[ext_resource type="Resource" path="res://content/presentation/camera/overview.tres" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/camera/actor_idle.tres" id="3"]
+[ext_resource type="Resource" path="res://content/presentation/camera/target_pick.tres" id="4"]
+[ext_resource type="Resource" path="res://content/presentation/camera/attack_track.tres" id="5"]
+[ext_resource type="Resource" path="res://content/presentation/camera/contact_punch.tres" id="6"]
+[ext_resource type="Resource" path="res://content/presentation/camera/enemy_turn.tres" id="7"]
+
+[resource]
+script = ExtResource("1")
+overview = ExtResource("2")
+actor_idle = ExtResource("3")
+target_pick = ExtResource("4")
+attack_track = ExtResource("5")
+contact_punch = ExtResource("6")
+enemy_turn = ExtResource("7")
+sway_distance = 0.04
+sway_roll = 0.25
+sway_speed = 0.22
+shake_default_frequency = 18.0
+legacy_shake_scale = 4.0
+shake_decay_power = 2.0
+fov_settle_time = 0.22

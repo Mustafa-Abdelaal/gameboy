@@ -10,13 +10,13 @@ enum Weight { NORMAL, HEAVY, ULTIMATE }
 
 ## True while autoplaying fast: hit-stop is skipped (by the battle) so it stays quick.
 var fast := false
+## The camera director: every camera move (shake, punch, the ultimate's zoom) goes through it.
+## The battle sets it; without one (a test) setup() makes its own.
+var director: CameraDirector
 
 var _camera: Camera3D
 var _config: BattlePresentationConfig
 var _flash_rect: ColorRect
-var _shake_power := 0.0
-var _shake_left := 0.0
-var _shake_total := 0.0
 var _vfx: VfxConfig
 var _cine_rect: ColorRect
 var _lines_rect: ColorRect
@@ -26,13 +26,6 @@ var _cine_id := 0
 var _banner_bar: ColorRect
 var _banner_label: Label
 var _cine_chest := Vector3.ZERO
-var _zoom := 0.0  # share of the field of view the ultimate cinematic has zoomed in
-var _punch_k := 0.0  # 1 right after a camera punch, back to 0
-var _punch_vec := Vector2.ZERO
-var _punch_fov := 0.0
-var _fov_ref := 50.0  # tune-ok
-var _fov_held := false
-var _punch_tween: Tween
 var _num_times: Array[float] = []  # when the last damage numbers started, for staggering
 var _marker: Node3D  # the red ring under the hero a boss attack is aimed at
 var _auras := {}  # "unit key/status id" -> the looping Node3D on that unit
@@ -50,9 +43,11 @@ func setup(camera: Camera3D, config: BattlePresentationConfig) -> void:
 	_config = config
 	_vfx = config.vfx  # re-read on every F9 reload
 	_cine_id += 1  # drops a cinematic that was still running
-	_zoom = 0.0
-	_punch_k = 0.0
-	_fov_held = false
+	if director == null:
+		director = CameraDirector.new()
+		add_child(director)
+		director.setup(camera, config.camera_rig)
+	director.zoom = 0.0
 	_num_times.clear()
 	_auras.clear()
 	_marker = null
@@ -103,58 +98,16 @@ func _make_overlay(layer_index: int) -> ColorRect:
 	return rect
 
 
-func _exit_tree() -> void:
-	if _fov_held and is_instance_valid(_camera):
-		_camera.fov = _fov_ref
-		_camera.h_offset = 0.0
-		_camera.v_offset = 0.0
-
-
-func _process(delta: float) -> void:
-	if _camera == null:
-		return
-	var off := Vector2.ZERO
-	if _shake_left > 0.0:
-		_shake_left -= delta
-		var k := clampf(_shake_left / maxf(_shake_total, 0.001), 0.0, 1.0)  # tune-ok
-		off = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * _shake_power * k
-	off += _punch_vec * _punch_k
-	if off != Vector2.ZERO or _camera.h_offset != 0.0 or _camera.v_offset != 0.0:
-		_camera.h_offset = off.x
-		_camera.v_offset = off.y
-	_apply_fov()
-
-
-## The field of view is zoom (ultimate cinematic) plus a short kick (punch); both only touch `fov`,
-## never the camera's position, so the battle's own camera glides are left alone.
-func _apply_fov() -> void:
-	if _zoom <= 0.0 and _punch_k <= 0.0:
-		if _fov_held:
-			_camera.fov = _fov_ref
-			_fov_held = false
-		return
-	if not _fov_held:
-		_fov_ref = _camera.fov
-		_fov_held = true
-	_camera.fov = _fov_ref * (1.0 - _zoom) - _punch_fov * _punch_k
-
-
-## A quick jolt of the picture along `dir` (world direction of the blow), as camera offset and a
-## small zoom kick. Presentation only.
+## A quick jolt of the picture along `dir` (world direction of the blow) and a small
+## field-of-view tightening, both by the camera director. Presentation only.
 func camera_punch(power: float, dir := Vector3.ZERO) -> void:
-	if _camera == null or _vfx == null or power <= 0.0 or fast:
+	if _camera == null or director == null or _vfx == null or power <= 0.0 or fast:
 		return
-	var v := Vector2(dir.dot(_camera.global_basis.x), dir.dot(_camera.global_basis.y))
-	if v.length() < 0.2:  # tune-ok
+	var v := director.to_camera_dir(dir)
+	if v == Vector2.ZERO:
 		v = Vector2(0.0, -1.0)
-	_punch_vec = v.normalized() * power
-	_punch_fov = _vfx.punch_fov * clampf(power / maxf(_vfx.crit_punch, 0.001), 0.0, 1.0)  # tune-ok
-	_punch_k = 1.0
-	if _punch_tween != null:
-		_punch_tween.kill()
-	_punch_tween = create_tween()
-	_punch_tween.tween_property(self, "_punch_k", 0.0, _vfx.punch_time).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	_punch_tween.tween_callback(func() -> void: _punch_k = 0.0)
+	director.shake(power * director.rig.legacy_shake_scale, _vfx.punch_time, v)
+	director.fov_kick(-_vfx.punch_fov * clampf(power / maxf(_vfx.crit_punch, 0.001), 0.0, 1.0), _vfx.punch_time)  # tune-ok
 
 
 # --- Public ------------------------------------------------------------------
@@ -227,11 +180,10 @@ func dust(at: Vector3, color: Color, count: int) -> void:
 	_sparks(at + Vector3.UP * 0.1, color, count, 1.6, 0.18, 0.7, Vector3.UP, 70.0, Vector3(0, 0.3, 0), true)  # tune-ok
 
 
+## A hit effect's own shake (the old path); the tier shakes of a timeline go to the director directly.
 func shake(power: float, time: float) -> void:
-	if power >= _shake_power * clampf(_shake_left / maxf(_shake_total, 0.001), 0.0, 1.0):  # tune-ok
-		_shake_power = power
-		_shake_left = time
-		_shake_total = time
+	if director != null and director.rig != null:
+		director.shake(power * director.rig.legacy_shake_scale, time)
 
 
 # --- Building blocks ---------------------------------------------------------
@@ -702,7 +654,7 @@ func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, ch
 	_banner_bar.visible = true
 	var t := create_tween().set_parallel()
 	t.tween_method(_cine_step.bind(mat), 0.0, 1.0, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	t.tween_property(self, "_zoom", _vfx.ult_fov_zoom, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	t.tween_property(director, "zoom", _vfx.ult_fov_zoom, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	t.tween_property(_banner_bar, "position", rest, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	_cine_tween = t
 	await get_tree().create_timer(_vfx.ult_in_time + _vfx.ult_hold_time, true, false, false).timeout
@@ -766,7 +718,7 @@ func _cinematic_out(id: int, size: Vector2) -> void:
 	var mat := _cine_rect.material as ShaderMaterial
 	var t := create_tween().set_parallel()
 	t.tween_method(_cine_step.bind(mat), 1.0, 0.0, _vfx.ult_out_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	t.tween_property(self, "_zoom", 0.0, _vfx.ult_out_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(director, "zoom", 0.0, _vfx.ult_out_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	t.tween_property(_banner_bar, "position:x", _banner_bar.position.x + size.x * 1.6, _vfx.ult_out_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)  # tune-ok
 	t.chain().tween_callback(_cinematic_done.bind(id))
 	_cine_tween = t
@@ -777,7 +729,7 @@ func _cinematic_done(id: int) -> void:
 		return
 	_cine_rect.visible = false
 	_banner_bar.visible = false
-	_zoom = 0.0
+	director.zoom = 0.0
 
 
 # --- Boss moments --------------------------------------------------------------

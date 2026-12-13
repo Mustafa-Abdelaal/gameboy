@@ -11,12 +11,20 @@ func test_only_actor_and_touched_front_row_heroes_show() -> void:
 
 
 func test_camera_stands_behind_the_actor_looking_at_the_enemies() -> void:
-	var cfg := BattlePresentationConfig.new()
-	cfg.cam_back = 4.0
-	cfg.cam_height = 2.0
-	cfg.cam_side = 1.0
-	cfg.cam_look_share = 0.5
-	cfg.cam_look_height = 1.0
-	var framing := BattleCamera.frame(Vector3.ZERO, Vector3(10, 0, 0), Vector3.ZERO, false, 0.0, 0.0, cfg)
+	var cfg := CameraShot.new()
+	cfg.back = 4.0
+	cfg.height = 2.0
+	cfg.side = 1.0
+	cfg.look_share = 0.5
+	cfg.look_height = 1.0
+	var framing := BattleCamera.frame(Vector3.ZERO, Vector3(10, 0, 0), Vector3.ZERO, false, cfg)
 	assert_vector(framing[0]).is_equal_approx(Vector3(-4, 2, 1), Vector3(0.001, 0.001, 0.001))
 	assert_vector(framing[1]).is_equal_approx(Vector3(5, 1, 0), Vector3(0.001, 0.001, 0.001))
+
+
+func test_roll_tilts_the_camera_around_its_view_axis() -> void:
+	var flat := BattleCamera.transform_for(Vector3(-4, 2, 0), Vector3(5, 1, 0), 0.0)
+	assert_float(flat.basis.x.y).is_equal_approx(0.0, 0.0001)
+	var tilted := BattleCamera.transform_for(Vector3(-4, 2, 0), Vector3(5, 1, 0), 5.0)
+	assert_float(absf(tilted.basis.x.y)).is_equal_approx(sin(deg_to_rad(5.0)), 0.001)
+	assert_vector(-tilted.basis.z).is_equal_approx(-flat.basis.z, Vector3(0.0001, 0.0001, 0.0001))  # same view direction

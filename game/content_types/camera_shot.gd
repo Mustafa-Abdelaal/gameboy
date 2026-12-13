@@ -1,0 +1,56 @@
+class_name CameraShot
+extends Resource
+## One named camera framing (spec 07 job 4): files in content/presentation/camera/. The camera
+## director blends from the current shot to this one over `blend_time` with `ease`.
+## Framing is worked out by BattleCamera.frame: the camera stands `back` metres behind the unit
+## it follows (looking down the line to what it faces), `height` up and `side` to its right, and
+## looks `look_share` of the way along that line, `look_height` up.
+
+## How a blend into this shot is eased.
+enum Ease { LINEAR, QUAD_IN_OUT, CUBIC_OUT, EXPO_OUT, BACK_OUT }
+
+@export var back: float
+@export var height: float
+@export var side: float
+## 0 = look at the unit followed, 1 = look at what it faces.
+@export var look_share: float
+@export var look_height: float
+## With a target in view: the look point slides `focus_share` (0..1) toward it, and the camera
+## pushes `push` metres along the view.
+@export var push: float
+@export var focus_share: float
+## Camera tilt around the view axis in degrees (a Dutch angle). Positive = clockwise on screen.
+@export var roll_degrees: float
+@export var fov: float
+## Seconds to blend into this shot (0 = cut).
+@export var blend_time: float
+@export var ease: Ease = Ease.QUAD_IN_OUT
+
+
+## The eased share (0..1) of a blend that is `t` (0..1) done.
+func eased(t: float) -> float:
+	t = clampf(t, 0.0, 1.0)
+	match ease:
+		Ease.QUAD_IN_OUT:
+			return t * t * 2.0 if t < 0.5 else 1.0 - pow(-2.0 * t + 2.0, 2.0) / 2.0  # tune-ok
+		Ease.CUBIC_OUT:
+			return 1.0 - pow(1.0 - t, 3.0)  # tune-ok
+		Ease.EXPO_OUT:
+			return 1.0 if t >= 1.0 else 1.0 - pow(2.0, -10.0 * t)  # tune-ok
+		Ease.BACK_OUT:
+			var c := 1.70158  # tune-ok
+			return 1.0 + (c + 1.0) * pow(t - 1.0, 3.0) + c * pow(t - 1.0, 2.0)  # tune-ok
+	return t
+
+
+func validate() -> PackedStringArray:
+	var out := PackedStringArray()
+	if back <= 0.0 or fov <= 0.0 or fov >= 170.0:  # tune-ok
+		out.append("camera shot: back must be above 0 and fov between 0 and 170")
+	if blend_time < 0.0:
+		out.append("camera shot: blend_time must not be negative")
+	if look_share < 0.0 or look_share > 1.0 or focus_share < 0.0 or focus_share > 1.0:
+		out.append("camera shot: look_share and focus_share must be between 0 and 1")
+	if absf(roll_degrees) > 45.0:  # tune-ok
+		out.append("camera shot: roll_degrees beyond 45 is not a camera tilt")
+	return out

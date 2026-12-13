@@ -83,7 +83,7 @@ var _tele_dealt := 0
 var _boss_stunned := false
 var _stage_actor: Combatant  # whose turn / action it is on screen (HSR camera)
 var _revealed: Dictionary = {}  # hero key -> true while an action touches a hero who is not the actor
-var _cam_tween: Tween
+var _director: CameraDirector
 
 @onready var _camera: Camera3D = %Camera
 @onready var _units_root: Node3D = %Units
@@ -141,6 +141,10 @@ func _ready() -> void:
 	fx = EffectsPlayer.new()
 	fx.name = "Effects"
 	add_child(fx)
+	_director = CameraDirector.new()
+	_director.name = "CameraDirector"
+	add_child(_director)
+	fx.director = _director
 	_clock = BattleClock.new()
 	_clock.name = "Clock"
 	add_child(_clock)
@@ -382,7 +386,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif _choosing and _target_mode:
 			_target_mode = false
 			_select_skill(null)  # back out of target mode
-			_stage_camera(sim.current_actor(), true)
+			_director.show_turn(sim.current_actor(), true)
 		else:
 			_open_pause()
 		get_viewport().set_input_as_handled()
@@ -588,7 +592,7 @@ func _cycle_target(step: int) -> void:
 	_update_hint()
 	_refresh_rings()
 	if not _swap_mode:
-		_stage_pick_camera()
+		_director.show_pick(_selected_target)
 
 
 ## Starts a new run from the current content (same seed unless play_again()).
@@ -670,18 +674,21 @@ func _start_wave() -> void:
 	_boss_stunned = false
 	_stage_actor = null
 	_revealed.clear()
-	if _cam_tween != null:
-		_cam_tween.kill()
 
 	config = Content.registry.presentation()
 	_build_hud()
-	_camera.fov = config.cam_fov if config.only_actor_visible else config.camera_fov
+	_director.setup(_camera, config.camera_rig)
+	_director.staged = config.only_actor_visible
+	_director.views = views
+	_director.fast = _fast
+	_director.set_sway(true)
+	_director.place_fixed(config.camera_position, config.camera_look_at, config.camera_fov)
 	fx.setup(_camera, config)
-	_camera.look_at_from_position(config.camera_position, config.camera_look_at, Vector3.UP)
 	if _rehearse_id != &"":
 		sim = _rehearsal_sim()
 	else:
 		sim = run_state.start_battle() if run_state != null else run.start_wave()
+	_director.sim = sim
 	_debug_boss_phase()
 	_apply_stage()
 	fx.apply_glow(($WorldEnvironment as WorldEnvironment).environment)
@@ -704,7 +711,7 @@ func _start_wave() -> void:
 	_layout_cards()
 	_show_buttons_for(null)
 	_stage_refresh()
-	_stage_camera(null, false)
+	_director.show_turn(null, false)
 
 	if autoplay_actions >= 0:
 		_autoplay_left = autoplay_actions
@@ -1060,7 +1067,7 @@ func _present(ev: BattleEvent) -> void:
 			for card_key: String in _hero_cards:
 				_hero_cards[card_key].set_active(card_key == ev.source.key)
 			_stage_set_actor(ev.source)
-			_stage_camera(ev.source, true)
+			_director.show_turn(ev.source, true)
 			_refresh_turn_strip()
 			_refresh_rings()
 		BattleEvent.Type.ACTION_USED:
@@ -1912,7 +1919,7 @@ func _select_skill(skill: MoveData) -> void:
 	_show_buttons_for(sim.current_actor())
 	_update_hint()
 	_refresh_rings()
-	_stage_pick_camera()
+	_director.show_pick(_selected_target)
 
 
 ## Keeps the last enemy aimed at; for ally skills picks the most hurt ally.
@@ -2234,6 +2241,8 @@ func _set_fast(on: bool) -> void:
 		elif _fast:
 			_clock.set_speed(1.0)
 	_fast = on
+	if _director != null:
+		_director.fast = on
 
 
 func _on_change_squad_pressed() -> void:
@@ -2280,17 +2289,15 @@ func _stage_action(ev: BattleEvent) -> void:
 	if not config.only_actor_visible or ev.move == null:
 		return
 	if ev.move.kind == MoveData.Kind.ULTIMATE:
-		if _cam_tween != null:
-			_cam_tween.kill()  # the cinematic owns the camera now
 		if changed:
-			_stage_camera(ev.source, false)  # another hero's ultimate: cut to behind that hero
+			_director.show_actor(ev.source, &"actor_idle", false)  # another hero's ultimate: cut to behind that hero
 		return
 	var focus_unit: Combatant = null
 	for target in ev.targets:
 		if target != ev.source and views.has(target.key):
 			focus_unit = target
 			break
-	_stage_camera(ev.source, true, ev, focus_unit)
+	_director.show_actor(ev.source, &"attack_track", true, ev, focus_unit)
 
 
 ## Shows or hides every hero's model (and its name tag) from the current actor and reveals.
@@ -2317,67 +2324,3 @@ func _stage_pop(view: CombatantView, unit: Combatant, tag: UnitStatus) -> void:
 	view.create_tween().tween_property(view, "scale", Vector3.ONE, config.actor_fade_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tag.modulate.a = 0.0
 	tag.create_tween().tween_property(tag, "modulate:a", 1.0, config.actor_fade_time)
-
-
-func _living_homes(units: Array[Combatant]) -> Array[Vector3]:
-	var points: Array[Vector3] = []
-	for unit in units:
-		if unit.is_alive() and views.has(unit.key):
-			points.append(views[unit.key].home_position)
-	return points
-
-
-## Aims the camera for `actor` (null = the whole party). Glides there over cam_blend_time.
-## A hero actor: behind it, looking at the enemy group. An enemy actor: behind the party
-## (or behind the hero it hits, once the action is known), looking at that enemy.
-func _stage_camera(actor: Combatant, animate: bool, action: BattleEvent = null, focus_unit: Combatant = null) -> void:
-	if not config.only_actor_visible or sim == null:
-		return
-	var party_mid := BattleCamera.centroid(_living_homes(sim.party))
-	var enemy_mid := BattleCamera.centroid(_living_homes(sim.enemies))
-	var anchor := party_mid
-	var toward := enemy_mid
-	if actor != null and actor.is_party() and not actor.in_back_row and views.has(actor.key):
-		anchor = views[actor.key].home_position
-	elif actor != null and not actor.is_party() and views.has(actor.key):
-		toward = views[actor.key].home_position
-		if action != null:
-			var hit: Array[Vector3] = []
-			for target in action.targets:
-				if target.is_party() and not target.in_back_row and views.has(target.key):
-					hit.append(views[target.key].home_position)
-			if not hit.is_empty():
-				anchor = BattleCamera.centroid(hit)
-	var has_focus := focus_unit != null and focus_unit != actor
-	var focus: Vector3 = views[focus_unit.key].home_position if has_focus else Vector3.ZERO
-	var framing := BattleCamera.frame(anchor, toward, focus, has_focus, config.cam_attack_push, config.cam_attack_look_share, config)
-	_stage_move_camera(framing, animate)
-
-
-## Target picking: the view stays behind the actor but leans toward the aimed enemy.
-func _stage_pick_camera() -> void:
-	if not config.only_actor_visible or sim == null or _selected_target == null or not views.has(_selected_target.key):
-		return
-	var actor := sim.current_actor()
-	if actor == null or not actor.is_party() or actor.in_back_row or not views.has(actor.key):
-		return
-	var enemy_mid := BattleCamera.centroid(_living_homes(sim.enemies))
-	var focus: Vector3 = views[_selected_target.key].home_position
-	var framing := BattleCamera.frame(views[actor.key].home_position, enemy_mid, focus, _selected_target != actor, config.cam_pick_push, config.cam_pick_look_share, config)
-	_stage_move_camera(framing, true)
-
-
-func _stage_move_camera(framing: Array[Vector3], animate: bool) -> void:
-	if _cam_tween != null:
-		_cam_tween.kill()
-	if not animate or _fast or config.cam_blend_time <= 0.0 or not is_inside_tree():
-		_camera.look_at_from_position(framing[0], framing[1], Vector3.UP)
-		return
-	var from_pos := _camera.global_position
-	var from_look := from_pos + (-_camera.global_basis.z) * from_pos.distance_to(framing[1])
-	_cam_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	_cam_tween.tween_method(_stage_cam_step.bind(from_pos, from_look, framing[0], framing[1]), 0.0, 1.0, config.cam_blend_time)
-
-
-func _stage_cam_step(t: float, from_pos: Vector3, from_look: Vector3, to_pos: Vector3, to_look: Vector3) -> void:
-	_camera.look_at_from_position(from_pos.lerp(to_pos, t), from_look.lerp(to_look, t), Vector3.UP)

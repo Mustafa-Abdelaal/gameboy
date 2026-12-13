@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CameraShot" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/camera_shot.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+back = 5.5
+height = 5.0
+side = 5.3
+look_share = 0.7
+look_height = 0.5
+push = 1.2
+focus_share = 0.3
+roll_degrees = 3.0
+fov = 41.5
+blend_time = 0.2
+ease = 2

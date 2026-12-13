@@ -233,7 +233,7 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 		&"hitstop":
 			_b._hit_stop(ev, ev.move, _tier(cue, ev))
 		&"shake":
-			_shake(cue, ev)
+			_shake(cue, ev, target.global_position - actor.global_position)
 		&"vfx":
 			await _vfx(cue, ev, actor, target)
 		&"sfx":
@@ -246,7 +246,7 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 		&"number":
 			_b._show_damage(ev)
 		&"camera_shot":
-			_b._stage_camera(ev.source, true, _action, ev.target if ev.target != ev.source else null)  # job 4 turns this into named shots
+			_b._director.show_actor(ev.source, cue.name if not cue.name.is_empty() else &"attack_track", true, _action, ev.target if ev.target != ev.source else null)
 		_:
 			if not _warned.has(cue.kind):
 				_warned[cue.kind] = true
@@ -259,12 +259,12 @@ func _tier(cue: TimelineCue, ev: BattleEvent) -> int:
 	return named if named >= 0 else _b._hit_tier(ev, ev.move)
 
 
-func _shake(cue: TimelineCue, ev: BattleEvent) -> void:
+func _shake(cue: TimelineCue, ev: BattleEvent, world_dir: Vector3) -> void:
 	var lib: FeedbackLibrary = _b.config.feedback
 	if lib == null:
 		return
 	var tier := _tier(cue, ev) as FeedbackLibrary.Tier
-	_b.fx.shake(lib.shake_strength(tier) * (cue.amount if cue.amount > 0.0 else 1.0), lib.shake_time(tier))
+	_b._director.shake_tier(lib, tier, world_dir.normalized(), cue.amount if cue.amount > 0.0 else 1.0)
 
 
 ## Dash toward the target so that the blow lands as the dash ends.

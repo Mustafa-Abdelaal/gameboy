@@ -1,25 +1,34 @@
 class_name BattleCamera
 extends RefCounted
 ## Pure maths for the HSR-style battle camera and for who is on screen. No nodes, so it
-## runs in a headless test. All numbers come from BattlePresentationConfig (the "HSR camera"
-## group in content/presentation/battle_presentation.tres).
+## runs in a headless test. All numbers come from a CameraShot
+## (content/presentation/camera/); CameraDirector moves the camera.
 
 
 ## Where the camera stands and what it looks at. `anchor` is the unit the camera stands
 ## behind (feet position), `toward` is what it looks down the line at (the enemy group, or
 ## the attacking enemy). `focus` pushes the view toward a point (a target being picked or hit);
-## pass has_focus = false for none. Returns [camera_position, look_at_point].
-static func frame(anchor: Vector3, toward: Vector3, focus: Vector3, has_focus: bool, push: float, focus_share: float, cfg: BattlePresentationConfig) -> Array[Vector3]:
+## pass has_focus = false for none. The numbers are the shot's. Returns [camera_position, look_at_point].
+static func frame(anchor: Vector3, toward: Vector3, focus: Vector3, has_focus: bool, shot: CameraShot) -> Array[Vector3]:
 	var dir := toward - anchor
 	dir.y = 0.0
 	dir = dir.normalized() if dir.length() > 0.001 else Vector3.RIGHT  # tune-ok
 	var right := dir.cross(Vector3.UP).normalized()
-	var pos := anchor - dir * cfg.cam_back + Vector3.UP * cfg.cam_height + right * cfg.cam_side
-	var look := anchor.lerp(toward, cfg.cam_look_share) + Vector3.UP * cfg.cam_look_height
+	var pos := anchor - dir * shot.back + Vector3.UP * shot.height + right * shot.side
+	var look := anchor.lerp(toward, shot.look_share) + Vector3.UP * shot.look_height
 	if has_focus:
-		look = look.lerp(focus + Vector3.UP * cfg.cam_look_height, focus_share)
-		pos += (look - pos).normalized() * push
+		look = look.lerp(focus + Vector3.UP * shot.look_height, shot.focus_share)
+		pos += (look - pos).normalized() * shot.push
 	return [pos, look]
+
+
+## The camera's transform for a position, a look-at point and a roll (degrees, positive = the
+## picture turns clockwise on screen).
+static func transform_for(pos: Vector3, look: Vector3, roll_degrees: float) -> Transform3D:
+	var b := Basis.looking_at(look - pos, Vector3.UP)
+	if roll_degrees != 0.0:
+		b = b.rotated(b.z, deg_to_rad(-roll_degrees))
+	return Transform3D(b, pos)
 
 
 ## Average of some positions (the enemy group, the living front row). Zero when empty.

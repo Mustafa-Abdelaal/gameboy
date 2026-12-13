@@ -13,12 +13,13 @@ Setup on a new PC (Godot path, `GODOT_BIN`): `docs/handoffs/START-HERE.md`.
 - Phase B job 2: rehearsal mode (developer): `tools/godot.sh run -- --rehearse=welt` or the main menu "Rehearsal" button; keys 1 basic, 2 light, 3 heavy, 4 ultimate, R replay, F6/F7/F8 clock; each press rebuilds the same battle (training dummy, `content/encounters/rehearsal.tres`); `--rehearse-move=basic` plays one move after load for captures.
 - Welt character (in progress on the model session): see `docs/pipeline/welt-journey.md`.
 - Phase B job 3: move timeline and cue player: `content/presentation/timelines/` (`defaults.tres`, `basic_melee.tres`), code in `game/battle/cue_player.gd`; the rehearsal strip (beats, cue ticks, playhead) shows under the battle with `--rehearse=welt` key 1. Details in `game/battle/README.md`.
+- Phase B job 4: camera director (`game/battle/camera_director.gd`): named shots in `content/presentation/camera/` (`camera_rig.tres` lists them: overview, actor_idle, target_pick, attack_track, contact_punch, enemy_turn), breathing sway, smooth directional shake per tier (`feedback.tres`), field-of-view kick; `only_actor_visible` is now on (over-the-shoulder view). Details in `game/battle/README.md`.
 
 - Phase A (2026-12-13): the owner filled in `docs/art/target.md` (look, camera, UI, effect loudness, pace budget, reaction references, sword-slash beat sheet) with stills in `docs/art/reference/`.
 - Phase B plan (2026-12-13): `docs/specs/07-golden-stage.md`, six jobs in order.
 
 ## Next
-1. Phase B, job 4 of `docs/specs/07-golden-stage.md`: the camera director. Phase C can start now.
+1. Phase B, job 5 of `docs/specs/07-golden-stage.md`: the tuning panel. Phase C can start now.
 
 ## Freeze
 No new waves, bosses, systems, run or shop work until phase E of the roadmap is proven.

@@ -69,11 +69,19 @@ static func validate(resources: Array) -> PackedStringArray:
 		elif res is HitTierBands:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
+		elif res is CameraRig:
+			problems.append_array(res.validate())
+		elif res is CameraShot:
+			for p in res.validate():
+				problems.append("%s: %s" % [_label(res), p])
 		elif res is FeedbackLibrary:
 			problems.append_array(res.validate())
 		elif res is MoveTimeline:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
+			for cue in res.cues:
+				if cue.kind == &"camera_shot" and not CameraRig.SHOT_NAMES.has(cue.name):
+					problems.append("%s: camera_shot cue names an unknown shot '%s' (known: %s)" % [_label(res), cue.name, CameraRig.SHOT_NAMES])
 			for w in res.warnings():
 				warnings.append("%s: %s" % [_label(res), w])
 		elif res is TimelineSet:
@@ -802,7 +810,7 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		problems.append("%s: autoplay_time_scale must be at least 1" % _label(p))
 	if p.camera_position.is_equal_approx(p.camera_look_at):
 		problems.append("%s: camera_position and camera_look_at must differ" % _label(p))
-	if p.cam_fov <= 0 or p.cam_back <= 0 or p.cam_blend_time < 0 or p.actor_fade_time < 0 or p.actor_pop_scale <= 0:
-		problems.append("%s: cam_fov, cam_back and actor_pop_scale must be above 0; cam_blend_time and actor_fade_time must not be negative" % _label(p))
-	if p.cam_look_share < 0 or p.cam_look_share > 1 or p.cam_pick_look_share < 0 or p.cam_pick_look_share > 1 or p.cam_attack_look_share < 0 or p.cam_attack_look_share > 1:
-		problems.append("%s: the cam_*_share values must be between 0 and 1" % _label(p))
+	if p.actor_fade_time < 0 or p.actor_pop_scale <= 0:
+		problems.append("%s: actor_pop_scale must be above 0; actor_fade_time must not be negative" % _label(p))
+	if p.camera_rig == null:
+		problems.append("%s: camera_rig (the named camera shots) is missing" % _label(p))

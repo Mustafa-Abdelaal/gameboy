@@ -109,3 +109,13 @@ A move can play from a timeline: a short list of named phases (beats) and cues t
 - Timing: frame 0 is the contact, measured by the attacker's clip position (the hit marks in `content/clip_marks/`, else `contact_frame` plus the fallback gap). A cue at frame 0 or earlier waits until the clip reaches contact plus its offset; a positive frame waits that many frames of game time after the contact was seen, so slow motion and hit-stop stretch it the same way. `cue_player.gd` (`CuePlayer`) runs one coroutine per cue and `battle.gd` waits for them before the next turn.
 - Rehearsal strip (`timeline_strip.gd`): coloured beat blocks with names, cue ticks above them and a white playhead, shown only in rehearsal mode while a move with a timeline plays. See it with `tools/godot.sh run -- --rehearse=welt` (key 1), or capture it: `tools/screenshot.sh out.png res://game/battle/battle.tscn 8 --rehearse=welt --rehearse-move=basic`. Edit a cue frame in the `.tres`, press F9 and press R to replay.
 - Test: `tests/unit/battle/test_cue_player.gd`.
+
+## Camera (spec 07 job 4)
+
+`CameraDirector` (`camera_director.gd`, a node the battle owns as `_director`) is the only code that sets the `Camera3D` transform and field of view. A base shot, blended eased from the previous one, plus layers combined every frame: breathing sway, shake (smooth noise along a direction, fades fast) and field-of-view kick/zoom. It runs on game time, so F6 slow motion and F7 pause apply.
+
+- Shots are `CameraShot` files in `content/presentation/camera/` (framing back/height/side/look share/look height/push/focus share, `roll_degrees`, `fov`, `blend_time`, `ease`): `overview`, `actor_idle`, `target_pick`, `attack_track`, `contact_punch`, `enemy_turn`. `camera_rig.tres` (`CameraRig`) holds them by name plus sway, shake and kick numbers; `BattlePresentationConfig.camera_rig` points at it. `BattleCamera` (pure maths) turns a shot and a context into a pose and adds roll.
+- Wiring: turn start `show_turn` (actor_idle, enemy_turn, overview), target picking `show_pick` (target_pick), old non-timeline actions attack_track. A timeline `camera_shot` cue uses its `name` as the shot; the `shake` cue calls `shake_tier` (per-tier strength, time, frequency and vertical share in `feedback.tres`). `EffectsPlayer.shake()`, `camera_punch()` and the ultimate cinematic's zoom go through the director (`fx.director`).
+- Tune: edit the shot or rig `.tres`, F9, then R in rehearsal. Check a shake in slow motion with F6.
+- `only_actor_visible` in `battle_presentation.tres` is on: set it false for the old fixed camera (the director then just holds `camera_position`).
+- Tests: `tests/unit/battle/test_camera_director.gd`, `test_battle_camera.gd`.
