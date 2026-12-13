@@ -48,9 +48,9 @@ func _draw() -> void:
 		var x0: float = x_of.call(float(b.start_frame))
 		var x1: float = maxf(x_of.call(float(b.end_frame)), x0 + MIN_BLOCK)
 		var rect := Rect2(x0, TICK_ROW, x1 - x0, size.y - TICK_ROW)
-		draw_rect(rect, Color(b.color, 0.75))
-		draw_rect(rect, Color(1, 1, 1, 0.35), false, 1.0)
-		draw_string(font, Vector2(x0 + 2.0, size.y - 6.0), String(b.name), HORIZONTAL_ALIGNMENT_LEFT, maxf(x1 - x0 - 2.0, 0.0), FONT_SIZE, Color.WHITE)
+		draw_rect(rect, Color(b.color, 0.75))  # tune-ok
+		draw_rect(rect, Color(1, 1, 1, 0.35), false, 1.0)  # tune-ok
+		draw_string(font, Vector2(x0 + 2.0, size.y - 6.0), String(b.name), HORIZONTAL_ALIGNMENT_LEFT, maxf(x1 - x0 - 2.0, 0.0), FONT_SIZE, Color.WHITE)  # tune-ok
 	var kinds := {}  # frame -> the kinds that fire there
 	for cue in tl.cues:
 		if cue != null:
@@ -59,8 +59,8 @@ func _draw() -> void:
 	for frame in kinds:
 		var x: float = x_of.call(float(frame))
 		draw_line(Vector2(x, 0), Vector2(x, size.y), TICK, 1.0)
-		draw_string(font, Vector2(x + 3.0, TICK_ROW - 5.0), kinds[frame], HORIZONTAL_ALIGNMENT_LEFT, -1.0, FONT_SIZE - 2, TICK)
+		draw_string(font, Vector2(x + 3.0, TICK_ROW - 5.0), kinds[frame], HORIZONTAL_ALIGNMENT_LEFT, -1.0, FONT_SIZE - 2, TICK)  # tune-ok
 	var head := cues.playhead_frame()
 	if head >= 0.0:
 		var hx: float = x_of.call(head)
-		draw_line(Vector2(hx, 0), Vector2(hx, size.y), HEAD, 2.0)
+		draw_line(Vector2(hx, 0), Vector2(hx, size.y), HEAD, 2.0)  # tune-ok

@@ -490,7 +490,7 @@ func _rehearsal_hint() -> void:
 	_strip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_strip.offset_left = float(_hud.screen_margin) + TimelineStrip.LEFT_INSET
 	_strip.offset_right = -float(_hud.screen_margin)
-	_strip.offset_bottom = -float(_hud.screen_margin + _hud.hint_font_size * 2)
+	_strip.offset_bottom = -float(_hud.screen_margin + _hud.hint_font_size * 2)  # tune-ok
 	_strip.offset_top = _strip.offset_bottom - TimelineStrip.BAR_HEIGHT
 	_hud_layer.add_child(_strip)
 
