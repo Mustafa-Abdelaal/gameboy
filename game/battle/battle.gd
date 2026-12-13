@@ -54,6 +54,11 @@ var _lunging: CombatantView
 var fx: EffectsPlayer
 var _cur_move: MoveData  # the move whose events are playing (for effect styles)
 var _cur_source: Combatant
+## Hit marks of the attack that is playing (see ClipMarks): the second of the clip each hit
+## lands on, empty when the clip has none (then the old timing runs). `_mark_clip` is the clip.
+var _mark_times := PackedFloat32Array()
+var _mark_clip: StringName
+var _pending_hits := 0  # marked hits whose feedback is still playing
 var _autoplay_left := 0
 var _autoplaying := false
 var _run_autoplayed := false  # automatic runs never touch the saved best result
@@ -789,6 +794,9 @@ func _play(events: Array[BattleEvent]) -> void:
 		await _present(ev)
 		if gen != _generation:
 			return
+	await _drain_hits()
+	if gen != _generation:
+		return
 	if sim.needs_replacement():
 		# Nothing else can run until a back-row hero steps in.
 		if _autoplaying:
@@ -880,8 +888,11 @@ func _present(ev: BattleEvent) -> void:
 			var is_ult := ev.move != null and ev.move.kind == MoveData.Kind.ULTIMATE
 			if is_ult:
 				_sfx(&"ultimate_blast")
+			_mark_times = PackedFloat32Array()
 			if views.has(ev.source.key):
-				views[ev.source.key].play_attack(is_ult, ev.move.id if ev.move != null else &"", 0, ev.move)
+				var played: StringName = views[ev.source.key].play_attack(is_ult, ev.move.id if ev.move != null else &"", 0, ev.move)
+				if not (is_ult and ev.source.is_party()):  # a cinematic ultimate runs on its own clock
+					_load_marks(ev, played)
 				if is_ult:
 					var uv: CombatantView = views[ev.source.key]
 					if ev.source.is_party():
@@ -913,18 +924,15 @@ func _present(ev: BattleEvent) -> void:
 				return
 			_hide_banner()
 		BattleEvent.Type.DAMAGE_DEALT:
-			_stage_reveal(ev.target)
-			var font_size := config.crit_font_size if ev.is_crit else config.number_font_size
-			var text := ("%d!" if ev.is_crit else "%d") % ev.amount
-			_spawn_number(ev.target, text, config.crit_color if ev.is_crit else config.damage_color, font_size, config.vfx.crit_number_pop if ev.is_crit else config.vfx.number_pop)
-			statuses[ev.target.key].set_hp(ev.value, ev.target.max_hp)
-			_card_hp(ev.target, ev.value)
-			_boss_hit(ev)
-			_add_move_total(ev.amount)
-			await _hit_effects(ev)
-			if gen != _generation:
-				return
-			await views[ev.target.key].flash(AnimationResolver.event_context(ev)).finished
+			if _marks_apply(ev):
+				await _wait_for_mark(ev)  # hold until the blow lands in the clip
+				if gen != _generation:
+					return
+				_marked_hit(ev)  # not awaited: the next hit's mark must not wait for this one's effects
+			else:
+				await _damage_feedback(ev, false)
+				if gen != _generation:
+					return
 		BattleEvent.Type.HEALED:
 			_stage_reveal(ev.target)
 			_sfx(&"heal")
@@ -1011,6 +1019,9 @@ func _present(ev: BattleEvent) -> void:
 			if gen != _generation:
 				return
 		BattleEvent.Type.UNIT_DEFEATED:
+			await _drain_hits()
+			if gen != _generation:
+				return
 			_stage_reveal(ev.target)
 			_sfx(&"hero_defeat" if ev.target.is_party() else &"enemy_defeat")
 			fx.clear_auras(ev.target.key)
@@ -1189,8 +1200,71 @@ func _style_for(unit: Combatant, move: MoveData) -> EffectStyle:
 	return style
 
 
-## Muzzle flash, tracer, sparks, shake and so on for one landed hit.
-func _hit_effects(ev: BattleEvent) -> void:
+## Everything one landed hit shows: damage number, HP bars, effects, sound, the target's flash and reaction.
+func _damage_feedback(ev: BattleEvent, marked: bool) -> void:
+	var gen := _generation
+	_stage_reveal(ev.target)
+	var font_size := config.crit_font_size if ev.is_crit else config.number_font_size
+	var text := ("%d!" if ev.is_crit else "%d") % ev.amount
+	_spawn_number(ev.target, text, config.crit_color if ev.is_crit else config.damage_color, font_size, config.vfx.crit_number_pop if ev.is_crit else config.vfx.number_pop)
+	statuses[ev.target.key].set_hp(ev.value, ev.target.max_hp)
+	_card_hp(ev.target, ev.value)
+	_boss_hit(ev)
+	_add_move_total(ev.amount)
+	await _hit_effects(ev, marked)
+	if gen != _generation:
+		return
+	await views[ev.target.key].flash(AnimationResolver.event_context(ev)).finished
+
+
+## Looks up the hit marks of the clip the attacker just started and turns them into one time per hit.
+func _load_marks(ev: BattleEvent, clip: StringName) -> void:
+	_mark_clip = clip
+	if clip == &"" or ev.move == null:
+		return
+	var view: CombatantView = views[ev.source.key]
+	var holder := view.holder_id()
+	var marks := Content.registry.clip_marks(holder, clip)
+	_mark_times = ClipMarks.hit_times(marks, ev.move.hit_count(), view.clip_length(clip), Content.registry.clip_marks_gap(holder, clip))
+
+
+## True when this damage event is one blow of the attack whose clip has hit marks.
+func _marks_apply(ev: BattleEvent) -> bool:
+	return not _mark_times.is_empty() and ev.source == _cur_source and ev.move == _cur_move and views.has(ev.source.key)
+
+
+## Waits until the attacker's clip has reached the mark of this hit. Returns at once when the mark
+## has passed or the clip ended. A hit-stop freezes the clip, so later marks wait with it.
+func _wait_for_mark(ev: BattleEvent) -> void:
+	var gen := _generation
+	var view: CombatantView = views[ev.source.key]
+	var at := _mark_times[mini(ev.hit_index, _mark_times.size() - 1)]
+	while view.clip_position(_mark_clip) < at:
+		await get_tree().process_frame
+		if gen != _generation or not is_instance_valid(view):
+			return
+
+
+## One blow at its mark: freezes the attacker's clip for the hit-stop, then shows the feedback.
+func _marked_hit(ev: BattleEvent) -> void:
+	var gen := _generation
+	_pending_hits += 1
+	views[ev.source.key].freeze_for_hit(AnimationResolver.event_context(ev))
+	await _damage_feedback(ev, true)
+	if gen == _generation:
+		_pending_hits -= 1
+
+
+## Waits for the feedback of marked hits that is still playing.
+func _drain_hits() -> void:
+	var gen := _generation
+	while _pending_hits > 0 and gen == _generation:
+		await get_tree().process_frame
+
+
+## Muzzle flash, tracer, sparks, shake and so on for one landed hit. `marked` = the hit is timed
+## by a clip mark, so the clip is not restarted and no aim pause is added.
+func _hit_effects(ev: BattleEvent, marked := false) -> void:
 	if ev.source == null or not views.has(ev.source.key) or not views.has(ev.target.key):
 		return
 	var move: MoveData = _cur_move if _cur_source == ev.source else null
@@ -1206,7 +1280,9 @@ func _hit_effects(ev: BattleEvent) -> void:
 		weight = EffectsPlayer.Weight.ULTIMATE
 	elif move != null and move.kind == MoveData.Kind.HEAVY:
 		weight = EffectsPlayer.Weight.HEAVY
-	if ev.hit_index > 0:
+	if marked:
+		pass
+	elif ev.hit_index > 0:
 		actor.play_attack(weight == EffectsPlayer.Weight.ULTIMATE, move.id if move != null else &"", ev.hit_index, move)  # the next shot of a multi-hit move
 	elif style.kind == EffectStyle.Kind.GUN:
 		await _wait(config.shot_windup)  # let the aim pose show
@@ -1267,12 +1343,16 @@ func _lunge(ev: BattleEvent) -> void:
 		if target != ev.source:
 			var dest := actor_view.home_position.lerp(views[target.key].home_position, fraction)
 			_lunging = actor_view
-			await actor_view.move_to(dest, config.lunge_duration).finished
+			var duration := config.lunge_duration
+			if not _mark_times.is_empty():
+				duration = minf(duration, _mark_times[0])  # arrive by the first blow
+			await actor_view.move_to(dest, duration).finished
 			return
 
 
 ## Walks the lunging actor back, then pauses briefly so the action can be read.
 func _return_lunger() -> void:
+	await _drain_hits()
 	if _lunging == null:
 		return
 	var gen := _generation

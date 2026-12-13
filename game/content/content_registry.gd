@@ -176,6 +176,25 @@ func hit_tier_bands(id: StringName = &"hit_tiers") -> HitTierBands:
 	return find(&"HitTierBands", id) as HitTierBands
 
 
+## The hit marks (seconds) of `clip` for a character: its own file first, then `_stock`.
+## Empty when the clip has none (the battle then keeps its own timing).
+func clip_marks(character_id: StringName, clip: StringName) -> PackedFloat32Array:
+	for key in [character_id, &"_stock"]:
+		var file := find(&"ClipMarks", key) as ClipMarks
+		if file != null and not file.marks_of(clip).is_empty():
+			return file.marks_of(clip)
+	return PackedFloat32Array()
+
+
+## Seconds between hits without a mark of their own, from the same files as `clip_marks`.
+func clip_marks_gap(character_id: StringName, clip: StringName) -> float:
+	for key in [character_id, &"_stock"]:
+		var file := find(&"ClipMarks", key) as ClipMarks
+		if file != null and not file.marks_of(clip).is_empty():
+			return file.extra_hit_gap
+	return 0.0
+
+
 func weapon_looks(id: StringName = &"weapon_looks") -> WeaponLookConfig:
 	return find(&"WeaponLookConfig", id) as WeaponLookConfig
 

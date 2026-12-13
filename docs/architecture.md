@@ -172,6 +172,25 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
   plays n actions by itself, sped up by `autoplay_time_scale`, then emits `autoplay_finished`.
   Restarts bump a generation counter so animations of the old battle stop.
 
+### Hit marks (attack feedback timed by the clip)
+- `ClipMarks` (`content/clip_marks/<character_id>.tres`, plus `_stock.tres` for `stock/...` clips):
+  per clip name (as the skin uses it), the seconds from clip start where each blow lands, ascending,
+  and `extra_hit_gap` for hits without a mark. Example:
+  `marks = { "Sword_Attack": PackedFloat32Array(0.417) }`. Lookup: the character's file, then `_stock`
+  (`Content.registry.clip_marks()`); F9 reload picks edits up. `validate_content.gd` checks ascending and >= 0
+  (not the clip length: it would need the model).
+- `ClipMarks.hit_times(marks, hits, clip_length, gap)` maps hits to marks: equal counts one to one, fewer
+  hits use the first marks, extra hits are spread evenly between the last mark and the clip end.
+- In `battle.gd`, `ACTION_USED` loads the marks of the clip that started (`_load_marks`). Each
+  `DAMAGE_DEALT` of that move then waits until the attacker's `AnimationPlayer` reaches its mark
+  (`_wait_for_mark`), and fires the whole feedback (`_damage_feedback`: number, bars, effect, sound, target
+  flash and reaction) without awaiting it, so close marks do not slip. The attacker's clip freezes for the
+  hit-stop too (`CombatantView.freeze_for_hit`), so later marks stay in step. The lunge lasts at most until
+  mark 1. Clips without marks, enemies with procedural motion and party ultimates with a cinematic run
+  the old timing.
+- `tools/anim/detect_hits.sh <model> <clip> [--hits=N] [--write --character=<id>]` finds the marks
+  (speed peak followed by a sharp stop of hands, feet and Muzzle, relative to the hips); check by eye.
+
 ### Also exists
 - `game/main/main_menu.tscn`: Start opens the battle scene, Quit exits.
 - `game/boot/screenshot_tool.gd`: an autoload that saves a screenshot when the game is started

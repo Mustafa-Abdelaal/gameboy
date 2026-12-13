@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1_4qq7l"]
+
+[resource]
+script = ExtResource("1_4qq7l")
+id = &"tamsin"
+character_id = &"tamsin"
+marks = {
+"Pistol_Shoot": PackedFloat32Array(0.067)
+}
+extra_hit_gap = 0.12

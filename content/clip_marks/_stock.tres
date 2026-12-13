@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"_stock"
+character_id = &"_stock"
+marks = {}
+extra_hit_gap = 0.12
