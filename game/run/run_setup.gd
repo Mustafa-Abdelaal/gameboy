@@ -31,3 +31,7 @@ static func refresh(registry: ContentRegistry) -> void:
 		var found := registry.character(hero.id)
 		fresh_support.append(found if found != null else hero)
 	support = fresh_support
+
+## Rehearsal mode (developer): the hero id to practise with. Empty = a normal battle.
+## Set by the main menu button or the `--rehearse=<id>` user arg; cleared when the menu opens.
+static var rehearse_hero: StringName = &""

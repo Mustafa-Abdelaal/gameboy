@@ -123,6 +123,13 @@ var _bar_actor: Combatant  # whose actions the bar shows (it pops in when this c
 var _bar_tween: Tween
 var _banner_tween: Tween
 var _valid_now: Array[Combatant] = []  # the units a bracket is drawn around
+var _rehearse_id: StringName = &""  # rehearsal mode (developer): the hero practising alone, else empty
+var _rehearse_last := ""  # the last move key pressed in rehearsal: basic, light, heavy or ultimate
+var _rehearse_pending := ""  # a move to play as soon as the fresh battle has started
+const REHEARSE_ARG := "--rehearse="
+const REHEARSE_MOVE_ARG := "--rehearse-move="
+const REHEARSE_KEYS := {KEY_1: "basic", KEY_2: "light", KEY_3: "heavy", KEY_4: "ultimate"}
+const REHEARSE_KINDS := {"basic": MoveData.Kind.BASIC, "light": MoveData.Kind.LIGHT, "heavy": MoveData.Kind.HEAVY}
 var _target_mode := false  # the player picked an action on purpose, so Escape backs out of it
 const ACTION_KINDS := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY, MoveData.Kind.SIGNATURE]
 
@@ -146,6 +153,15 @@ func _ready() -> void:
 	_pause_menu.give_up_requested.connect(_give_up)
 	if autoplay_actions < 0:
 		autoplay_actions = _autoplay_from_args()
+	_rehearse_id = RunSetup.rehearse_hero
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with(REHEARSE_ARG):
+			_rehearse_id = StringName(arg.trim_prefix(REHEARSE_ARG))
+		elif arg.begins_with(REHEARSE_MOVE_ARG):
+			_rehearse_pending = arg.trim_prefix(REHEARSE_MOVE_ARG)
+	if _rehearse_id != &"" and Content.registry.character(_rehearse_id) == null:
+		push_warning("rehearsal: no hero '%s', using a normal battle" % _rehearse_id)
+		_rehearse_id = &""
 	restart()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--vfx="):
@@ -350,6 +366,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key != null and key.pressed and not key.echo and key.keycode == KEY_F9:
 		reload_content()
 		get_viewport().set_input_as_handled()
+	elif key != null and key.pressed and not key.echo and _rehearsal_key(key.keycode):
+		get_viewport().set_input_as_handled()
 	elif key != null and key.pressed and not key.echo and _clock_key(key.keycode):
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_cancel") and not _end_screen.visible:
@@ -373,6 +391,89 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif _hotkey_pressed(event):
 		get_viewport().set_input_as_handled()
+
+
+# --- Rehearsal mode (spec 07 job 2) ---------------------------------------------
+
+## The practice room: one hero alone against the training dummy of content/encounters/rehearsal.tres,
+## same seed every time, so every replay of a move is identical.
+func _rehearsal_sim() -> BattleSim:
+	var content := Content.registry
+	var enemies: Array = []
+	var encounter := content.encounter(&"rehearsal")
+	if encounter != null:
+		enemies.assign(encounter.enemies)
+	var seed_value := content.sandbox().rng_seed
+	return BattleSim.new([content.character(_rehearse_id)], enemies, content.balance(), seed_value)
+
+
+## Plays the start of the fresh battle, then the move that was asked for (if any).
+func _rehearsal_begin() -> void:
+	var gen := _generation
+	await _play(sim.start())
+	if gen != _generation or _rehearse_pending.is_empty():
+		return
+	var which := _rehearse_pending
+	_rehearse_pending = ""
+	_rehearsal_fire(which)
+
+
+## 1 basic, 2 light, 3 heavy, 4 ultimate, R replays the last one. Each press rebuilds the whole battle.
+func _rehearsal_key(keycode: Key) -> bool:
+	if _rehearse_id == &"" or _pause_menu.visible:
+		return false
+	var which := ""
+	if REHEARSE_KEYS.has(keycode):
+		which = REHEARSE_KEYS[keycode]
+	elif keycode == KEY_R:
+		which = _rehearse_last
+	else:
+		return false
+	if not which.is_empty():
+		_rehearsal_run(which)
+	return true
+
+
+## Starts the battle over from the same start and plays `which` on it.
+func _rehearsal_run(which: String) -> void:
+	_rehearse_last = which
+	_rehearse_pending = which
+	restart()
+
+
+## Fires one move on the fresh battle: the hero's own move of that kind, or the ultimate with
+## full energy (queued and resolved the same way the game does for a click on the hero card).
+func _rehearsal_fire(which: String) -> void:
+	var actor := sim.current_actor()
+	if actor == null or not actor.is_party():
+		return
+	if which == "ultimate":
+		actor.energy = actor.max_energy
+		var ult := sim.ultimate_of(actor)
+		if ult == null:
+			_show_toast("No ultimate")
+			return
+		var targets := sim.valid_targets_for(actor, ult)
+		var target := _default_target(ult, targets) if ult.needs_target_choice() else null
+		if sim.queue_ultimate(actor, target):
+			_play(sim.resolve_all())
+		return
+	var move := actor.move_of_kind(REHEARSE_KINDS.get(which, MoveData.Kind.BASIC))
+	if move == null or not sim.can_use(move):
+		_show_toast("Cannot use %s" % which)
+		return
+	_play(sim.perform(move, _default_target(move, sim.valid_targets(move))))
+
+
+## The key hint at the bottom of the screen in rehearsal mode.
+func _rehearsal_hint() -> void:
+	var label := HudKit.label(_hud, "1 Basic  2 Light  3 Heavy  4 Ultimate  R Replay  F6 Slow  F7 Pause  F8 Step", _hud.hint_font_size)
+	label.name = "RehearsalHint"
+	label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	label.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	label.offset_bottom = -float(_hud.screen_margin)
+	_hud_layer.add_child(label)
 
 
 ## Developer-mode debug keys for the battle clock: F6 cycles slow motion, F7 pauses, F8 steps one frame.
@@ -560,7 +661,10 @@ func _start_wave() -> void:
 	_camera.fov = config.cam_fov if config.only_actor_visible else config.camera_fov
 	fx.setup(_camera, config)
 	_camera.look_at_from_position(config.camera_position, config.camera_look_at, Vector3.UP)
-	sim = run_state.start_battle() if run_state != null else run.start_wave()
+	if _rehearse_id != &"":
+		sim = _rehearsal_sim()
+	else:
+		sim = run_state.start_battle() if run_state != null else run.start_wave()
 	_debug_boss_phase()
 	_apply_stage()
 	fx.apply_glow(($WorldEnvironment as WorldEnvironment).environment)
@@ -591,6 +695,9 @@ func _start_wave() -> void:
 	_autoplaying = _autoplay_left > 0
 	_run_autoplayed = _run_autoplayed or _autoplaying
 	_set_fast(_autoplaying)
+	if _rehearse_id != &"":
+		_rehearsal_begin()
+		return
 	if run != null:
 		_announce_wave()
 	_play(sim.start())
@@ -665,6 +772,9 @@ func _pick_stage() -> StageData:
 			var forced := content.stage(StringName(arg.trim_prefix(STAGE_ARG)))
 			if forced != null:
 				return forced
+	if _rehearse_id != &"":
+		var rehearsal := content.encounter(&"rehearsal")
+		return rehearsal.stage if rehearsal != null else null
 	if run_state != null:
 		var node := run_state.current()
 		if node.kind == RunNode.Kind.BOSS and run_state.config.boss_stage != null:
@@ -872,6 +982,8 @@ func _play(events: Array[BattleEvent]) -> void:
 		autoplay_finished.emit()
 	if sim.is_over() or events.is_empty():
 		return
+	if _rehearse_id != &"":
+		return  # rehearsal: after the move nothing else happens, the hero waits for the next key
 	if _fire_queued():
 		return
 	_next_turn()
@@ -1588,6 +1700,10 @@ func _build_hud() -> void:
 	_marks = TargetMarks.new()
 	_marks.setup(_hud)
 	_hud_layer.add_child(_marks)
+	if _rehearse_id != &"":
+		column.visible = false  # no action bar or target picking in rehearsal
+		_turn_rail.visible = false  # one hero and a dummy that never acts: nothing to show
+		_rehearsal_hint()
 	_notice_style(_banner, _hud.banner_accent_color, _hud.banner_color)
 	_notice_style(_toast, _hud.toast_accent_color, _hud.toast_color)
 	UiTheme.apply(_hud_layer, false)
@@ -1967,6 +2083,9 @@ func _continue_run() -> void:
 
 
 func _update_wave_label() -> void:
+	if _rehearse_id != &"":
+		_wave_label.text = "Rehearsal"
+		return
 	if run_state != null:
 		_wave_label.text = "%s\nNode %d / %d" % [run_state.current().kind_label(), run_state.nodes_cleared + 1, run_state.map.nodes.size()]
 		return

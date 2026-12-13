@@ -10,14 +10,14 @@ Setup on a new PC (Godot path, `GODOT_BIN`): `docs/handoffs/START-HERE.md`.
 - Character pipeline: a model goes to a playable skin with one command per step (`docs/workflows.md`, `docs/pipeline/README.md`).
 - Battle layout: three-quarter camera from behind-left, heroes lower-left, enemies upper-right, several visual-qa rounds (latest commit: battle polish).
 - Phase B job 1: battle clock (F6 slow motion, F7 pause, F8 step, developer mode) and one hit-stop that freezes only the attacker and target bodies for per-tier frames (`content/presentation/feedback.tres`); engine-wide `Engine.time_scale` hit-stop removed.
+- Phase B job 2: rehearsal mode (developer): `tools/godot.sh run -- --rehearse=welt` or the main menu "Rehearsal" button; keys 1 basic, 2 light, 3 heavy, 4 ultimate, R replay, F6/F7/F8 clock; each press rebuilds the same battle (training dummy, `content/encounters/rehearsal.tres`); `--rehearse-move=basic` plays one move after load for captures.
 - Welt character (in progress on the model session): see `docs/pipeline/welt-journey.md`.
 
 - Phase A (2026-12-13): the owner filled in `docs/art/target.md` (look, camera, UI, effect loudness, pace budget, reaction references, sword-slash beat sheet) with stills in `docs/art/reference/`.
 - Phase B plan (2026-12-13): `docs/specs/07-golden-stage.md`, six jobs in order.
 
 ## Next
-1. Phase B, job 1 of `docs/specs/07-golden-stage.md`: the battle clock (slow motion, pause, single-step) and one hit-stop system.
-2. Then jobs 2 (rehearsal mode) and 3 (move timeline and cue player). After job 3, phase C can start.
+1. Phase B, job 3 of `docs/specs/07-golden-stage.md`: the move timeline and cue player (rehearsal strip). After job 3, phase C can start.
 
 ## Freeze
 No new waves, bosses, systems, run or shop work until phase E of the roadmap is proven.

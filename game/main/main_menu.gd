@@ -40,6 +40,7 @@ func _ready() -> void:
 	_apply_saved_settings()
 	AudioHub.get_hub(get_tree())
 	RunSession.clear()  # no node-map run goes on once you are in the menu
+	RunSetup.rehearse_hero = &""  # leaving a rehearsal: the next battle is a normal one
 	_start_button.pressed.connect(_on_start_pressed)
 	_run_button.pressed.connect(_on_run_pressed)
 	if SaveStore.has_run():
@@ -54,6 +55,16 @@ func _ready() -> void:
 		cont.grab_focus.call_deferred()
 	_gallery_button.pressed.connect(func() -> void: UiNav.go(get_tree(), GALLERY_SCENE))
 	_animations_button.pressed.connect(func() -> void: UiNav.go(get_tree(), ANIMATION_GRID_SCENE))
+	if AnimationMapStore.developer_mode():
+		var rehearse := Button.new()
+		rehearse.name = "RehearsalButton"
+		rehearse.text = "Rehearsal"
+		rehearse.custom_minimum_size = _run_button.custom_minimum_size
+		rehearse.theme_type_variation = &"MenuEntry"
+		rehearse.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		rehearse.pressed.connect(_on_rehearsal_pressed)
+		_options_button.get_parent().add_child(rehearse)
+		_options_button.get_parent().move_child(rehearse, _options_button.get_index())
 	_options_button.pressed.connect(_on_options_pressed)
 	_quit_button.pressed.connect(_on_quit_pressed)
 	_start_button.grab_focus()
@@ -78,6 +89,20 @@ func _on_run_pressed() -> void:
 		UiNav.go(get_tree(), RunSession.DIFFICULTY_SCENE))
 	add_child(dialog)
 	dialog.popup_centered()
+
+
+## Developer mode: the practice room, with Welt if the game has him, else the first hero.
+func _on_rehearsal_pressed() -> void:
+	var registry := Content.registry
+	var hero := registry.character(&"welt")
+	if hero == null:
+		var ids := registry.ids_of(&"CharacterData")
+		ids.sort()
+		if ids.is_empty():
+			return
+		hero = registry.character(ids[0])
+	RunSetup.rehearse_hero = hero.id
+	UiNav.go(get_tree(), BATTLE_SCENE)
 
 
 func _on_continue_pressed() -> void:

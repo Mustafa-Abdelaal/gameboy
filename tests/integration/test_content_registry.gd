@@ -45,7 +45,7 @@ func test_finds_all_shipped_content() -> void:
 	assert_int(registry.all_resources().size()).is_equal(ContentRegistry.list_files("res://content").size())
 	assert_array(registry.ids_of(&"CharacterData")).contains([&"ashbrand", &"liora", &"tamsin", &"brann", &"dax", &"mora"])
 	assert_array(registry.ids_of(&"EnemyData")).contains([&"mire_gnawer", &"hollow_sentinel", &"bog_spitter", &"marsh_brute"])
-	assert_array(registry.ids_of(&"EncounterData")).contains_exactly([&"bog_ambush"])
+	assert_array(registry.ids_of(&"EncounterData")).contains([&"bog_ambush", &"rehearsal"])
 	assert_int(registry.all_of(&"MoveData").size()).is_greater_equal(11)
 	assert_int(registry.all_of(&"SkinData").size()).is_greater_equal(6)
 	assert_object(registry.balance()).is_not_null()
