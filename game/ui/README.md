@@ -1,0 +1,17 @@
+# Shared UI and gallery (game/ui, game/gallery)
+
+Moved from `docs/architecture.md` on 2026-12-13 (split by folder). Index: `docs/architecture.md`.
+
+## Character icons, info panel and gallery (`game/ui/`, `game/gallery/`)
+- **Icons**: `tools/make_icons.sh [id ...]` (needs a display) renders each character's default
+  skin, head and shoulders, into `assets/icons/<id>.png` (256x256, transparent) and imports
+  them. `CharacterData.icon` points at the file; `CharacterIcon` (a Control) draws it, or a
+  coloured square with the first letter when there is no icon or no model (so a fresh clone
+  without the private models still works). Icons of private characters are git-ignored.
+- **`PreviewStage`** (`game/ui/preview_stage.gd`): a small 3D set (model, fixed orthographic
+  camera, light) for a SubViewport. Used by the icon tool (head shot) and the gallery (whole
+  body, slow turntable, idle clip when the skin has one). Framing comes from the Head bone.
+- **`CharacterPanel`** (`game/ui/character_panel.tscn`): icon, name, stats and every move with
+  its text and hit count, all read from the CharacterData. Used by team select and the gallery.
+- **Gallery** (`game/gallery/gallery.tscn`): main menu button "Characters". Grid of icons; the
+  chosen one gets the turning 3D preview and the panel.

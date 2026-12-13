@@ -20,6 +20,9 @@
       "Bash(git branch:*)",
       "Bash(git blame:*)",
       "Bash(git ls-files:*)"
+    ],
+    "deny": [
+      "Read(docs/archive/**)"
     ]
   }
 }

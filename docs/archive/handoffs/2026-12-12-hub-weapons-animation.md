@@ -19,9 +19,9 @@
 | Statuses | Stun, speed up/down, heal over time, cleanse, on placeholder moves. |
 | Enemy shields | Layers: each hit removes one, break at zero (Sentinel 3, Brute 2). |
 | Bosses | Hollow Tyrant and Time Eater (static converted model, tween motion). Run picks one by seed. |
-| Hub rules | `CharacterPool`, `CharacterShop`, `Bench`, `Board`, `RunTeam`, rank merging, selling, reward node. Spec `docs/specs/04-hub-and-shops.md`. |
+| Hub rules | `CharacterPool`, `CharacterShop`, `Bench`, `Board`, `RunTeam`, rank merging, selling, reward node. Spec `docs/archive/specs/04-hub-and-shops.md`. |
 | Hub screen | `game/run_ui/team_hub.*`: map strip, 3D board, bench, shop modal, sell. Click-click only, no drag. |
-| Weapons | Rules and data (`docs/specs/05-weapons.md`), 11 signature weapons, bag, drops, merge, item shop rules, equip window, signature-move button, placeholder weapon in hand. |
+| Weapons | Rules and data (`docs/archive/specs/05-weapons.md`), 11 signature weapons, bag, drops, merge, item shop rules, equip window, signature-move button, placeholder weapon in hand. |
 | Balance | Bot wins about 47% Short, 40% Normal, 13% Long (30 runs each). Log in `docs/testing.md`. |
 | Gallery, icons, info panel | Main menu "Characters", icons in `assets/icons/`, panel on team select. |
 | Animation map, part A | Types, resolver, hit weight (impact/poise/tiers), battle asks the resolver, store with dev/player save targets. Spec `docs/specs/06-animation-assign.md`. |

@@ -1,7 +1,7 @@
 # How the wayfinder files work
 
 > **Read this first.** This folder is the local issue tracker for planning the game.
-> `map.md` (created when you chart) is the index. Each file in `tickets/` is one decision ticket.
+> `map.md` (created when you chart) is the index. Each file in `docs/archive/wayfinder/tickets/` (archived 2026-12-13, frozen) is one decision ticket.
 > To chart a new map, type `/wayfinder <your loose idea>`. To work the next ticket, type `/wayfinder docs/wayfinder/map.md`.
 
 Wayfinder is the planning skill from `mattpocock/skills`. The skills copied in from it

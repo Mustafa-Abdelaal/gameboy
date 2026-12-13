@@ -4,16 +4,25 @@
 
 ## Current priority: the golden battle (set 2026-12-13)
 
-The game's systems are far ahead of its look: mannequins and shape-built enemies on a green field. So new gameplay systems are frozen (run, shop, back row, support stay as they are) until one battle looks and feels like a finished game. How the work is run: `.claude/skills/production-director/SKILL.md`.
+The game's systems are far ahead of its look: mannequins and shape-built enemies on a green field. So new gameplay systems are frozen (run, shop, back row, support stay as they are) until one battle looks and feels like a finished game. **The freeze holds: no new waves, bosses or systems.** How the work is run: `.claude/skills/production-director/SKILL.md`. Current state and next item: `docs/STATE.md`. Polish list: `docs/polish-checklist.md`.
 
-| Step | What it delivers | Status |
+| Phase | What it delivers | Status |
 |---|---|---|
-| 0 Pipeline | No learning guardrails; the visual director agent (`visual-qa`); invisible capture (stills and frame strips with no window on the owner's desktop) | in progress |
-| 1 Art direction | `docs/art/art-bible.md` (characters, environment, lighting and palette, camera, UI, VFX, animation, sound) and 5 to 10 images in `docs/art/reference/` | next, needs the owner's picks |
-| 2 One perfect attack | One hero, one enemy, one basic attack, done fully: real model, attack and hit animations, camera move, VFX, sound, hit reaction, damage feedback | planned |
-| 3 The golden battle | One finished arena, 4 heroes, 2 or 3 enemy types, idle, attack, hit and ultimate animations for each, camera, full HUD, victory screen and the move to the next wave | planned |
-| 4 Polish rounds | Capture, review, fix, repeat, until the owner would show it to a friend | planned |
-| 5 Back to content | More characters, enemies, stages and the run, built with the proven pipeline | planned |
+| A Direction (owner, no AI) | `docs/art/target.md` filled in, 5 to 10 reference stills in `docs/art/reference/`, the beat sheet for one attack | **next, needs the owner** |
+| B Make the battle tunable | One Opus planning session writes `docs/specs/07-golden-stage.md`: split `battle.gd` into a cue player, a camera director, a HUD scene and a boss presentation; one AnimationPlayer sequence per move archetype with call-method cue tracks (contact, hitstop(tier), shake(tier), vfx, sfx, cam(shot)). Tuning tools come FIRST: slow motion keys (0.25x and 0.1x), replay last action, pause and single-step, debug sliders for hit-stop, shake and blend. One hit-stop system, not two. Overlapping beats | planned |
+| C One perfect attack | One hero, one enemy, one basic attack. The owner tunes it by playing; the AI fills gaps, one item per session | planned |
+| D The golden battle | Copy the sequence to the other archetypes, then ultimate, enemy turn, defeat, victory, next wave | planned |
+| E Prove the swap | A second backdrop and a second ready character with zero code change. Only then unfreeze the run and shop | planned |
+
+The golden-stage kit (what phase B builds):
+| Piece | What it is |
+|---|---|
+| Stage scene | A scene with a lighting preset (`.tres`) and a swappable backdrop |
+| Camera rig | Named shots (overview, actor, target, ultimate) with eased blends. Phantom Camera is an option (MIT, Godot 4.4+) |
+| Move sequences | One AnimationPlayer sequence per move archetype with cue tracks |
+| Character contract | What a ready character must provide (`tools/anim/ready_check.sh`, skin file, hit marks) |
+| Feedback library | Hit-stop, shake and VFX by tier (light, heavy, crit, ultimate) |
+| HUD | Built as `.tscn` scenes, not in code |
 
 Status values: **done**, **in progress**, **next**, **planned**.
 
@@ -28,7 +37,7 @@ Status values: **done**, **in progress**, **next**, **planned**.
 | 6 Original characters and polish | The owner's own models, art and sound | planned |
 | 7 Friend trial by code | A limited multiplayer: a friend joins with a code to try the game | planned |
 
-The feature lists inside each phase come from the tickets in `docs/wayfinder/tickets/`. Turn order stays speed-based; the reason is `docs/adr/0001-speed-order-turns.md`.
+The feature lists inside each phase come from the tickets in `docs/archive/wayfinder/tickets/`. Turn order stays speed-based; the reason is `docs/adr/0001-speed-order-turns.md`.
 
 ## Phase 0 progress (the old M1)
 - **done**: data types for balance, skills, effects (damage, heal), characters, skins, enemies,
@@ -56,7 +65,7 @@ Phase 4 (the node-map run: rules in `game/run/`, screens in `game/run_ui/`) is b
 - Shop: buying a new hero or a duplicate (star goes up), the heal item, greyed-out cards when you are short on gold or at max star. Rest: the 3 cards.
 - Escape in a run fight, then Give up: should go straight to the main menu.
 - Not seen on screen: the battle screen in run mode, the victory panel, the run-over screen (only the headless smoke test `tools/smoke_run.sh` walked them). Shop and rest cards have a very faint outline.
-- Account progression was cut back on 2026-12-12 (no Shards, Collection shop, slots or buffs; see `docs/specs/03-meta.md`). Left: locked difficulties (a win unlocks the next one), the squad pick before a run from a fixed roster in `content/meta/meta.tres`. Check by hand: finish a Short run and see Normal unlock. Delete `user://profile.json` to reset.
+- Account progression was cut back on 2026-12-12 (no Shards, Collection shop, slots or buffs; see `docs/archive/specs/03-meta.md`). Left: locked difficulties (a win unlocks the next one), the squad pick before a run from a fixed roster in `content/meta/meta.tres`. Check by hand: finish a Short run and see Normal unlock. Delete `user://profile.json` to reset.
 - Balance (gold, prices, enemy growth, boss) is all placeholder in `content/run/run.tres`.
 
 ## Anime VFX pass (built, not yet judged by the owner)
@@ -77,7 +86,7 @@ Phase 2 is built (back row, swapping, assists, five statuses, all on screen) but
 - Statuses: bleed, defense down, shield, attack up and taunt show as chips with stack count and turns; numbers float for bleed ticks and shield hits; taunt limits the target rings.
 - Not seen in screenshots by the builder: the shield chip and number, a defense-down chip, the Marsh Brute, the replacement prompt.
 - The front-row name tags still overlap each other a little, and chips add to that.
-- Every number and move listed under "Placeholders to design" in `docs/handoffs/2026-12-12-demo-build.md` is a stand-in, not design.
+- Every number and move listed under "Placeholders to design" in `docs/archive/handoffs/2026-12-12-demo-build.md` is a stand-in, not design.
 
 Character pipeline (a new 3D model to a playable skin, one command per step): `docs/pipeline/README.md`.
 Making a character from stock move templates (numbers rolled once, then baked into files): `tools/make_character.sh`, `docs/pipeline/make-a-character.md`; four proof characters (vexa, garrow, zephyra, orrin) exist but are not in the run roster.

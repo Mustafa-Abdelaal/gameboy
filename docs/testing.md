@@ -15,11 +15,13 @@ One command runs every automated check: `tools/verify.sh`. It must end with `RES
 3. **Scene and integration tests** (automatic): GdUnit4 tests that load a scene and check its
    nodes, or use GdUnit4's scene runner. Note: in headless mode Godot does not deliver input
    events, so tests that click UI may not work headless.
-4. **Visual checks** (manual or by the `visual-qa` agent): `tools/screenshot.sh` saves a PNG of a
-   scene, then a person or agent looks at it. Needs a real display.
+4. **Visual checks**: `tools/screenshot.sh` saves a PNG of a scene. The `visual-qa` agent looks at
+   stills (one pass, reduced size) for BROKEN things only: T-pose, missing material, overlap,
+   cut-off text, nothing on screen. It cannot judge timing, hit-stop, easing or sound sync. The
+   owner judges feel by playing.
 
 **Passing tests don't prove it looks right.** A scene can load cleanly and still have a
-character off screen or text overlapping. Visual changes need level 4.
+character off screen or text overlapping. Visual changes need one visual-qa still check.
 
 ## Writing tests
 - Files go in `tests/`, named `test_*.gd`, and `extends GdUnitTestSuite`.

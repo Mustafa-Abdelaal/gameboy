@@ -11,8 +11,9 @@
 # Usage: tools/verify.sh        (set GODOT_BIN first, see tools/godot.sh)
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Logs of every step are kept here (path printed at the end). A passing run prints only the
+# summary and the result line; a failing step prints its full output.
 LOG_DIR="$(mktemp -d)"
-trap 'rm -rf "$LOG_DIR"' EXIT
 
 # Godot can hang instead of exiting (seen when a script reloads itself), so
 # every step gets a time limit. Override with VERIFY_STEP_TIMEOUT=<seconds>.
@@ -24,7 +25,6 @@ FAILED=0
 run_step() {
   local name="$1"; shift
   local log="$LOG_DIR/$name.log"
-  echo "== $name: $*"
   if command -v timeout >/dev/null 2>&1; then
     timeout "$STEP_TIMEOUT" "$@" >"$log" 2>&1
   else
@@ -39,6 +39,7 @@ run_step() {
   if [[ $code -ne 0 || -n "$errors" ]]; then
     FAILED=1
     SUMMARY+=("FAIL  $name (exit code $code)")
+    echo "== $name: $*"
     echo "---- output of $name ----"
     cat "$log"
     echo "---- end of $name ----"
@@ -60,7 +61,7 @@ run_step roster  "$ROOT/tools/godot.sh" headless --script res://tools/check_rost
 run_step numbers "$ROOT/tools/check_magic_numbers.sh"
 run_step tests   "$ROOT/tools/test.sh"
 
-echo
+echo "Full logs: $LOG_DIR"
 echo "==== verify summary ===="
 printf '%s\n' "${SUMMARY[@]}"
 if [[ $FAILED -ne 0 ]]; then
