@@ -13,6 +13,7 @@ display_name = "Hollow Sentinel"
 placeholder_color = Color(0.55, 0.58, 0.65, 1)
 model_scene = ExtResource("mdl")
 model_scale = 0.6
+body_scale = 0.85
 tint_model = false
 effect_style = ExtResource("st1")
 motion_style = ExtResource("mo1")

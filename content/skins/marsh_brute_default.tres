@@ -13,6 +13,7 @@ display_name = "Marsh Brute"
 placeholder_color = Color(0.3, 0.25, 0.2, 1)
 model_scene = ExtResource("mdl")
 model_scale = 0.7
+body_scale = 0.85
 tint_model = false
 effect_style = ExtResource("st1")
 motion_style = ExtResource("mo1")
