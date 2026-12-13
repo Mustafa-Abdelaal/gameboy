@@ -1,6 +1,6 @@
 # Vision
 
-> **Read this first.** An original turn-based roguelike RPG, built by the owner to learn game development. Turns follow a speed order. The plan by phases is in `docs/roadmap.md`; the decisions behind it are mapped in `docs/wayfinder/map.md`. Words are defined in `CONTEXT.md`.
+> **Read this first.** An original turn-based roguelike RPG, built by the owner as a hobby. Turns follow a speed order. The plan by phases is in `docs/roadmap.md`; the decisions behind it are mapped in `docs/wayfinder/map.md`. Words are defined in `CONTEXT.md`.
 
 ## What it is
 An original turn-based roguelike RPG with a very large roster of characters. Working title: "Untitled Roguelike RPG" (change `application/config/name` in `project.godot`). Turn-based so it stays chill, roguelike so it never gets repetitive. Inspired by the style of Honkai: Star Rail and Fate/Grand Order for combat, and by Hades and Arknights' Castle mode for the run.
@@ -23,7 +23,8 @@ An original turn-based roguelike RPG with a very large roster of characters. Wor
 
 ## How it looks
 - 3D characters on a fixed third-person camera, at set battle positions.
-- Placeholders first: free humanoid models with animations. The owner's original characters come later, with skins (one gameplay definition, many looks).
+- Anime-style characters with skins (one gameplay definition, many looks). The mannequins and shape-built enemies are being replaced, one battle at a time, starting with the golden battle (`docs/roadmap.md`).
+- The bar: a player should feel they are playing a finished game, not testing a prototype. Star Rail is the reference for presentation quality (camera, timing, effects, UI), with a much smaller original game.
 - Damage numbers appear on every hit.
 
 ## What it is not

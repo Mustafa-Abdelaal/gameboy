@@ -11,7 +11,7 @@ description: Turn a static humanoid 3D model (no skeleton) into one that can pla
 
 There is no reliable one-click script for this. A good result needs a person to place a few joints. The least-effort route that works:
 
-## The route (owner does steps 2 to 4 by hand the first time)
+## The route
 Scripts (run from the repo root, relative paths, Blender found by `tools/blender/run_blender.sh`; regression test: `tools/pipeline/blender_pipeline_test.sh`):
 - `tools/blender/run_blender.sh tools/blender/inspect_model.py in.{glb,fbx,blend} report.json [--render-dir DIR]` checks a model first (verdict, warnings, far pieces, front/side renders).
 - `... prep_for_mixamo.py in out.fbx [--body-only [auto]]` also writes `out.prep.json`; `... attach_extras_to_rig.py original rigged.fbx out.glb [--prep P] [--overrides O.json] [--floating hips|drop] [--report R.json]` reads it.
@@ -31,4 +31,4 @@ Scripts (run from the repo root, relative paths, Blender found by `tools/blender
 - Clothing meshes under the body mesh get weighted wrongly. Join only what should move together.
 
 ## When this skill is used
-Read it, then walk the owner through steps 2 to 4 the first time (learning rule: `docs/learning/unlocked.md`; the rows for importing a model and the animation player are the ones to check). After the owner unlocks them, an agent can do steps 1, 4 and 5.
+Read it and do the steps. Step 2 (Mixamo's website) needs the owner's browser login, so give the owner the prepared file and the exact clicks; an agent does steps 1, 3b, 4 and 5.

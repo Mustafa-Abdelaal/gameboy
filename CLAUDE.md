@@ -27,11 +27,41 @@ owner designs the details). The glossary is `CONTEXT.md`; the plan is `docs/road
 
 It is NOT a clone of any game, but inspired by many. Working title "Untitled Roguelike RPG" (set in `project.godot`).
 
-Look: 3D characters on a fixed camera, standing at set battle positions. Placeholders first
-(capsules, Kenney or Mixamo assets), the owner's original characters later. Later a skins
-system: one gameplay definition per character, many looks.
+Look: 3D anime-style characters on a fixed camera, standing at set battle positions, with a
+skins system (one gameplay definition per character, many looks). The mannequins and
+shape-built enemies are being replaced, starting with the golden battle below.
 
 Vision: `docs/product/vision.md`. Milestones and status: `docs/roadmap.md`.
+
+## Current priority: the golden battle (since 2026-12-13)
+
+The systems are far ahead of the look. Until one battle looks and feels like a finished game,
+**no new gameplay systems**: the run, shop, back row and support zone stay frozen as they are.
+Work goes into art, animation, camera, effects, sound and UI polish for that one battle.
+How to run that work: the `production-director` skill. Plan and status: top of `docs/roadmap.md`.
+
+## Working mode: decide, build, look
+
+There are no learning guardrails: Claude does every step itself, first-time tasks included.
+
+- **Decide routine things alone.** Don't stop to ask about reversible implementation
+  choices, minor visual or UI choices, naming, small balance tweaks, or anything the docs
+  already settle. Pick the option that best fits the vision and art direction, write it in
+  the handoff (or a decision record if it's a real choice), and keep going. If the owner says
+  "you decide" or "whatever", that settles it; don't ask again.
+- **Ask only when** a choice changes the game's identity or art direction, costs money,
+  deletes the owner's assets, changes the core combat rules, or would throw away a lot of
+  existing work. Batch those questions for the end of the work, not the middle.
+- **Visual changes need visual proof.** A change that alters what is on screen is not done
+  until it was captured and reviewed by the `visual-qa` agent, and its P0 and P1 problems
+  (broken or clearly unfinished) are fixed. Passing tests never overrule a failed visual
+  review. Never open a Godot window on the owner's desktop while they work; use the
+  invisible capture route in `docs/testing.md`, or batch screenshots at the end and warn
+  the owner first if that route isn't set up yet.
+- **Cheapest model that gets it right.** This is a hobby project. Haiku for finding things,
+  running checks and pipeline chores; Sonnet (`implementer`, `visual-qa`) for building and
+  judging looks; Opus (`implementer-hard`, `code-reviewer`) only where a wrong result would
+  cost a lot of rework. Reading and summarising go to free models via `offload`.
 
 ## Stack
 
@@ -86,13 +116,14 @@ Set `GODOT_BIN` first (see `docs/handoffs/START-HERE.md`). The `godot-cli` skill
 ## How to build a feature
 
 1. Investigate: read the relevant docs and code first.
-2. Plan, with acceptance criteria the owner can check.
-3. List the tests you will write before writing code.
+2. Plan, with acceptance criteria the owner can check. For anything the player sees, the
+   criteria describe the look and feel, not only the behaviour.
+3. Tests only for rules (the sim, content checks). Don't write tests for visuals.
 4. Implement. Numbers go in `content/`, logic in plain classes, visuals in scenes.
 5. Run `tools/verify.sh`. It must say `RESULT: PASSED`.
-6. For visual changes, take screenshots (the `visual-qa` agent does this), because passing
-   tests don't prove it looks right.
-7. For bigger changes, get an independent review (the owner's global `code-reviewer` agent).
+6. For visual changes, capture and review (the `visual-qa` agent), then fix its P0 and P1
+   findings and review again, up to 3 rounds.
+7. For risky changes only, get an independent review (the owner's global `code-reviewer`).
 8. Fix the findings.
 9. Update the docs: roadmap status, architecture if it changed, a decision record for real
    choices, and the handoff note in `docs/handoffs/`.
@@ -111,8 +142,11 @@ meaning of a skill or effect); raise it as a ticket instead. The planning skills
 
 - The owner's global agents (`finder`, `researcher`, `implementer`, `implementer-hard`,
   `code-reviewer`, `test-runner`) come from their global setup. Don't copy them into this repo.
-- This repo adds the `visual-qa` agent (screenshots and a visual checklist), the `godot-cli`
-  and `content-authoring` skills, and the planning skills listed above.
+- This repo adds the `visual-qa` agent (the visual director: captures scenes and animation
+  clips, compares them with the art direction, and can reject work that runs but looks bad),
+  the `production-director` skill (how to take a player-facing piece from idea to finished),
+  the `godot-cli` and `content-authoring` skills, the model and animation agents and skills,
+  and the planning skills listed above.
 
 ## Assets
 

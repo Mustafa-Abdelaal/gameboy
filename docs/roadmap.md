@@ -1,6 +1,19 @@
 # Roadmap
 
-> **Read this first.** The plan is a list of phases. Each phase is a playable game that adds something big to the last one, and each is split into features. Phase 0 is done. The plan is being charted in `docs/wayfinder/map.md`; phase 1 gets a full spec once its tickets are closed.
+> **Read this first.** Since 2026-12-13 the work is the golden battle (next section): one battle polished to finished quality before any new systems. Below it, the older plan is a list of phases. Each phase is a playable game that adds something big to the last one, and each is split into features. Phase 0 is done. The plan is being charted in `docs/wayfinder/map.md`; phase 1 gets a full spec once its tickets are closed.
+
+## Current priority: the golden battle (set 2026-12-13)
+
+The game's systems are far ahead of its look: mannequins and shape-built enemies on a green field. So new gameplay systems are frozen (run, shop, back row, support stay as they are) until one battle looks and feels like a finished game. How the work is run: `.claude/skills/production-director/SKILL.md`.
+
+| Step | What it delivers | Status |
+|---|---|---|
+| 0 Pipeline | No learning guardrails; the visual director agent (`visual-qa`); invisible capture (stills and frame strips with no window on the owner's desktop) | in progress |
+| 1 Art direction | `docs/art/art-bible.md` (characters, environment, lighting and palette, camera, UI, VFX, animation, sound) and 5 to 10 images in `docs/art/reference/` | next, needs the owner's picks |
+| 2 One perfect attack | One hero, one enemy, one basic attack, done fully: real model, attack and hit animations, camera move, VFX, sound, hit reaction, damage feedback | planned |
+| 3 The golden battle | One finished arena, 4 heroes, 2 or 3 enemy types, idle, attack, hit and ultimate animations for each, camera, full HUD, victory screen and the move to the next wave | planned |
+| 4 Polish rounds | Capture, review, fix, repeat, until the owner would show it to a friend | planned |
+| 5 Back to content | More characters, enemies, stages and the run, built with the proven pipeline | planned |
 
 Status values: **done**, **in progress**, **next**, **planned**.
 
