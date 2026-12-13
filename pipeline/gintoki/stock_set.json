@@ -1,0 +1,62 @@
+{
+  "set": "swordsman",
+  "gender": "male",
+  "seed": "",
+  "clips": {
+    "Idle": {
+      "clip": "imported/Set_Idle",
+      "from": "Sword_Idle",
+      "file": "assets/animations/ual1/UAL1_Standard.glb",
+      "ok": true
+    },
+    "Hit": {
+      "clip": "imported/Set_Hit",
+      "from": "Hit_Chest",
+      "file": "assets/animations/ual1/UAL1_Standard.glb",
+      "ok": true
+    },
+    "Defeat": {
+      "clip": "imported/Set_Defeat",
+      "from": "Death01",
+      "file": "assets/animations/ual1/UAL1_Standard.glb",
+      "ok": true
+    },
+    "Attack": {
+      "clip": "imported/Set_Attack",
+      "from": "Sword_Regular_A",
+      "file": "assets/animations/ual2/UAL2_Standard.glb",
+      "ok": true
+    },
+    "Light": {
+      "clip": "imported/Set_Light",
+      "from": "Sword_Regular_B",
+      "file": "assets/animations/ual2/UAL2_Standard.glb",
+      "ok": true
+    },
+    "Heavy": {
+      "clip": "imported/Set_Heavy",
+      "from": "Sword_Heavy_Combo",
+      "file": "assets/animations/ual2/UAL2_Standard.glb",
+      "ok": true
+    },
+    "Block": {
+      "clip": "imported/Set_Block",
+      "from": "Sword_Block",
+      "file": "assets/animations/ual2/UAL2_Standard.glb",
+      "ok": true
+    },
+    "Victory": {
+      "clip": "imported/Set_Victory",
+      "from": "Yes",
+      "file": "assets/animations/ual2/UAL2_Standard.glb",
+      "ok": true
+    },
+    "Cast": {
+      "clip": "imported/Set_Cast",
+      "from": "Spell_Simple_Shoot",
+      "file": "assets/animations/ual1/UAL1_Standard.glb",
+      "ok": true
+    }
+  },
+  "redo": "tools/anim/apply_set.sh gintoki --set swordsman"
+}

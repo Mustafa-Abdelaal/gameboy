@@ -1,0 +1,111 @@
+{
+  "_about": "Stock animation sets: a ready-made group of 9 fighting clips a character gets until the owner customises it. Used only by tools/anim/apply_set.sh (the game never reads this file, so it is pipeline data, not content/). Each clip is {file, anim, ...}. file is 'ual1', 'ual2' (Quaternius libraries in assets/animations/) or a path to an .fbx/.glb under assets/animations/stock/<gender>/. Optional per clip: loop, trim 'a,b', turn_y degrees, keep_root_motion (default: root motion removed so the character stays in place). Every set must fill all 9 slots.",
+  "slots": ["Idle", "Hit", "Defeat", "Attack", "Light", "Heavy", "Block", "Victory", "Cast"],
+  "sets": [
+    {
+      "id": "swordsman", "gender": "male",
+      "notes": "Quaternius sword moves: broad, planted, a bit stiff. Reads masculine.",
+      "clips": {
+        "Idle":    {"file": "ual1", "anim": "Sword_Idle", "loop": true},
+        "Hit":     {"file": "ual1", "anim": "Hit_Chest"},
+        "Defeat":  {"file": "ual1", "anim": "Death01"},
+        "Attack":  {"file": "ual2", "anim": "Sword_Regular_A"},
+        "Light":   {"file": "ual2", "anim": "Sword_Regular_B"},
+        "Heavy":   {"file": "ual2", "anim": "Sword_Heavy_Combo"},
+        "Block":   {"file": "ual2", "anim": "Sword_Block"},
+        "Victory": {"file": "ual2", "anim": "Yes"},
+        "Cast":    {"file": "ual1", "anim": "Spell_Simple_Shoot"}
+      }
+    },
+    {
+      "id": "brawler", "gender": "male",
+      "notes": "Punches and a hook, arms folded while waiting. Heavy, masculine feel.",
+      "clips": {
+        "Idle":    {"file": "ual2", "anim": "Idle_FoldArms_Loop", "loop": true},
+        "Hit":     {"file": "ual1", "anim": "Hit_Head"},
+        "Defeat":  {"file": "ual1", "anim": "Death01"},
+        "Attack":  {"file": "ual1", "anim": "Punch_Jab"},
+        "Light":   {"file": "ual1", "anim": "Punch_Cross"},
+        "Heavy":   {"file": "ual2", "anim": "Melee_Hook"},
+        "Block":   {"file": "ual2", "anim": "Shield_OneShot"},
+        "Victory": {"file": "ual1", "anim": "Dance_Loop"},
+        "Cast":    {"file": "ual2", "anim": "OverhandThrow"}
+      }
+    },
+    {
+      "id": "guardian", "gender": "male",
+      "notes": "Shield stance with a sword; solid and slow, masculine.",
+      "clips": {
+        "Idle":    {"file": "ual2", "anim": "Idle_Shield_Loop", "loop": true},
+        "Hit":     {"file": "ual2", "anim": "Hit_Knockback"},
+        "Defeat":  {"file": "ual1", "anim": "Death01"},
+        "Attack":  {"file": "ual1", "anim": "Sword_Attack"},
+        "Light":   {"file": "ual2", "anim": "Sword_Regular_C"},
+        "Heavy":   {"file": "ual2", "anim": "Shield_Dash"},
+        "Block":   {"file": "ual2", "anim": "Shield_OneShot"},
+        "Victory": {"file": "ual2", "anim": "Yes"},
+        "Cast":    {"file": "ual2", "anim": "OverhandThrow"}
+      }
+    },
+    {
+      "id": "duelist", "gender": "female",
+      "notes": "Relaxed idle, quick sword work, a dance for the win. Quaternius is mostly neutral; this is the lightest sword mix, so it reads closest to feminine.",
+      "clips": {
+        "Idle":    {"file": "ual1", "anim": "Idle_Loop", "loop": true},
+        "Hit":     {"file": "ual1", "anim": "Hit_Head"},
+        "Defeat":  {"file": "ual1", "anim": "Death01"},
+        "Attack":  {"file": "ual1", "anim": "Sword_Attack"},
+        "Light":   {"file": "ual2", "anim": "Sword_Regular_A"},
+        "Heavy":   {"file": "ual2", "anim": "Sword_Regular_Combo"},
+        "Block":   {"file": "ual2", "anim": "Sword_Block"},
+        "Victory": {"file": "ual1", "anim": "Dance_Loop"},
+        "Cast":    {"file": "ual1", "anim": "Spell_Simple_Shoot"}
+      }
+    },
+    {
+      "id": "mage", "gender": "female",
+      "notes": "Spell idle and casts, light movement. Spell poses are fairly gender-neutral, graceful rather than heavy.",
+      "clips": {
+        "Idle":    {"file": "ual1", "anim": "Spell_Simple_Idle_Loop", "loop": true},
+        "Hit":     {"file": "ual1", "anim": "Hit_Chest"},
+        "Defeat":  {"file": "ual1", "anim": "Death01"},
+        "Attack":  {"file": "ual1", "anim": "Spell_Simple_Shoot"},
+        "Light":   {"file": "ual1", "anim": "Punch_Jab"},
+        "Heavy":   {"file": "ual2", "anim": "OverhandThrow"},
+        "Block":   {"file": "ual2", "anim": "Shield_OneShot"},
+        "Victory": {"file": "ual1", "anim": "Dance_Loop"},
+        "Cast":    {"file": "ual1", "anim": "Spell_Simple_Shoot"}
+      }
+    },
+    {
+      "id": "gunner", "gender": "female",
+      "notes": "Pistol stance and shots; compact, light. Neutral to feminine.",
+      "clips": {
+        "Idle":    {"file": "ual1", "anim": "Pistol_Idle_Loop", "loop": true},
+        "Hit":     {"file": "ual1", "anim": "Hit_Chest"},
+        "Defeat":  {"file": "ual1", "anim": "Death01"},
+        "Attack":  {"file": "ual1", "anim": "Pistol_Shoot"},
+        "Light":   {"file": "ual1", "anim": "Punch_Cross"},
+        "Heavy":   {"file": "ual2", "anim": "OverhandThrow"},
+        "Block":   {"file": "ual2", "anim": "Sword_Block"},
+        "Victory": {"file": "ual2", "anim": "Yes"},
+        "Cast":    {"file": "ual1", "anim": "Pistol_Shoot"}
+      }
+    },
+    {
+      "id": "scrapper", "gender": "neutral",
+      "notes": "Plain mix of idle, punches and a dash; no strong gender look. Used for neutral characters, and for either gender when --gender is not set to male or female.",
+      "clips": {
+        "Idle":    {"file": "ual1", "anim": "Idle_Loop", "loop": true},
+        "Hit":     {"file": "ual2", "anim": "Hit_Knockback"},
+        "Defeat":  {"file": "ual1", "anim": "Death01"},
+        "Attack":  {"file": "ual1", "anim": "Punch_Jab"},
+        "Light":   {"file": "ual1", "anim": "Punch_Cross"},
+        "Heavy":   {"file": "ual2", "anim": "Sword_Dash"},
+        "Block":   {"file": "ual2", "anim": "Sword_Block"},
+        "Victory": {"file": "ual2", "anim": "Yes"},
+        "Cast":    {"file": "ual1", "anim": "Spell_Simple_Shoot"}
+      }
+    }
+  ]
+}

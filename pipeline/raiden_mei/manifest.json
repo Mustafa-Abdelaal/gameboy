@@ -1,0 +1,40 @@
+{
+  "id": "raiden_mei",
+  "display_name": "Raiden Mei",
+  "source": "inbox/raiden_mei/raiden_mei_honkai_impact.glb",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "gender": "female"
+}

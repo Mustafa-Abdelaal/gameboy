@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/raiden_shogun/raiden_shogun_model.tscn" id="m"]
+
+[resource]
+script = ExtResource("script")
+id = &"raiden_shogun_default"
+display_name = "Raiden Shogun (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"custom/Idle"
+anim_attack = &"custom/Slash"
+anim_hit = &"custom/Hit"
+anim_defeat = &"custom/Defeat"

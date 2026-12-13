@@ -1,0 +1,82 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-12 21:54:54",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/welt/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-12 22:09:25",
+      "seconds": 2.8,
+      "outputs": [
+        "pipeline/welt/work/inspect.json",
+        "pipeline/welt/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-12 22:25:48",
+      "seconds": 9.2,
+      "outputs": [
+        "pipeline/welt/work/welt_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-12 22:20:42",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/welt/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-13 05:32:17",
+      "seconds": 12.1,
+      "outputs": [
+        "assets/characters/welt/welt.glb",
+        "assets/characters/welt/welt.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-13 05:16:35",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/welt/welt_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-13 05:16:42",
+      "seconds": 3.8,
+      "outputs": [
+        "assets/characters/welt/welt_anims.res",
+        "assets/characters/welt/welt_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-12 22:26:13",
+      "seconds": 3.5,
+      "outputs": [
+        "pipeline/welt/work/logs/qa.log"
+      ]
+    },
+    "sheets": {
+      "done_at": "2026-12-12 22:26:49",
+      "seconds": 35.1,
+      "outputs": [
+        "pipeline/welt/work/sheets/Idle.png",
+        "pipeline/welt/work/sheets/Slash.png",
+        "pipeline/welt/work/sheets/Shoot.png",
+        "pipeline/welt/work/sheets/Defeat.png",
+        "pipeline/welt/work/sheets/Block.png",
+        "pipeline/welt/work/sheets/Shrug.png"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-12 22:26:49",
+      "seconds": 0.0,
+      "outputs": [
+        "content/skins/welt_default.tres"
+      ]
+    }
+  }
+}

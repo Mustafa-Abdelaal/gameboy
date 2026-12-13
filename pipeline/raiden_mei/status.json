@@ -1,0 +1,102 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-12 14:25:39",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/raiden_mei/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-12 15:44:04",
+      "seconds": 2.9,
+      "outputs": [
+        "pipeline/raiden_mei/work/inspect.json",
+        "pipeline/raiden_mei/work/inspect_renders"
+      ]
+    },
+    "prep": {
+      "done_at": "2026-12-12 15:44:06",
+      "seconds": 1.6,
+      "outputs": [
+        "pipeline/raiden_mei/work/raiden_mei_prep.fbx",
+        "pipeline/raiden_mei/work/raiden_mei_prep.prep.json"
+      ]
+    },
+    "mixamo": {
+      "done_at": "2026-12-12 14:30:22",
+      "seconds": 1.6,
+      "outputs": [
+        "pipeline/raiden_mei/work/raiden_mei_mixamo.fbx"
+      ]
+    },
+    "attach": {
+      "done_at": "2026-12-12 15:44:09",
+      "seconds": 2.9,
+      "outputs": [
+        "pipeline/raiden_mei/work/raiden_mei_rigged.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-12 15:44:25",
+      "seconds": 16.0,
+      "outputs": [
+        "assets/characters/raiden_mei/raiden_mei.glb",
+        "assets/characters/raiden_mei/raiden_mei.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-12 15:44:25",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/raiden_mei/raiden_mei_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-12 15:44:27",
+      "seconds": 1.4,
+      "outputs": [
+        "assets/characters/raiden_mei/raiden_mei_anims.res",
+        "assets/characters/raiden_mei/raiden_mei_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-12 15:44:28",
+      "seconds": 1.5,
+      "outputs": [
+        "pipeline/raiden_mei/work/logs/qa.log"
+      ]
+    },
+    "sheets": {
+      "done_at": "2026-12-12 15:44:41",
+      "seconds": 13.1,
+      "outputs": [
+        "pipeline/raiden_mei/work/sheets/Idle.png",
+        "pipeline/raiden_mei/work/sheets/Slash.png",
+        "pipeline/raiden_mei/work/sheets/Shoot.png",
+        "pipeline/raiden_mei/work/sheets/Defeat.png"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-12 15:44:41",
+      "seconds": 0.0,
+      "outputs": [
+        "content/skins/raiden_mei_default.tres"
+      ]
+    },
+    "shared": {
+      "done_at": "2026-12-12 15:44:41",
+      "seconds": 0.1,
+      "outputs": [
+        "assets/characters/raiden_mei/raiden_mei_imported.res"
+      ]
+    },
+    "stock": {
+      "done_at": "2026-12-12 17:40:34",
+      "seconds": 0.4,
+      "outputs": [
+        "assets/characters/raiden_mei/raiden_mei_stock.res"
+      ]
+    }
+  }
+}

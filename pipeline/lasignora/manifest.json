@@ -1,0 +1,39 @@
+{
+  "id": "lasignora",
+  "display_name": "Lasignora",
+  "source": "inbox/PC _ Computer - Genshin Impact - Non-Playable Characters - Rosalyne-Kruzchka Lohefalter _ _La Signora_/NPC_Avatar_Lady_LaSignora_01_Model.fbx",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {}
+}

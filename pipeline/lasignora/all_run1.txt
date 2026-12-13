@@ -1,0 +1,23 @@
+
+== inspect ==
+Verdict: already_rigged. This model already has a skeleton. You can skip Mixamo.
+  warning: 1 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms
+  warning: 1 piece(s) float below the feet
+  warning: head is very wide for the body (0.65 of height): looks chibi, Mixamo may fail
+What to do: already has a skeleton, but with its OWN bone names: skip Mixamo, but a bone map is needed (pipeline/<id>/bonemap.json, proposed by the 'bonemap' step) so Godot can rename the bones to the humanoid names
+Pictures to look at: pipeline/lasignora/work/inspect_renders (front.png, side.png)
+LOOK at pipeline/lasignora/work/inspect_renders/front.png now: a visible face = fine. Hair or back plates and no face = the model faces away: set "turn_y_degrees": 180 in the manifest, run 'tools/pipeline.sh prep lasignora --redo', and redo Mixamo.
+This model has its OWN bone names (Bip001, +FloatS R A01, +FloatS R B01 ...). A bone map is needed: the 'bonemap' step proposes one for you to check.
+Next:  tools/pipeline.sh convert lasignora   (then bonemap, then import)
+
+== convert ==
+21:42:08 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+wrote pipeline/lasignora/work/lasignora_rigged.glb
+Made pipeline/lasignora/work/lasignora_rigged.glb (one self-contained file).
+Next:  tools/pipeline.sh bonemap lasignora
+
+== bonemap ==
+proposed 14 bones -> pipeline/lasignora/bonemap.json (checked: false)
+STOP: I only guessed from the bone names. Open pipeline/lasignora/bonemap.json, check every line against the model
+(left/right, which bone is the upper arm, the knee, the foot...), fix it, set "checked" to true, then run:
+   tools/pipeline.sh all lasignora

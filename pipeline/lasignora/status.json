@@ -1,0 +1,96 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-12 21:41:28",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/lasignora/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-12 22:02:11",
+      "seconds": 11.0,
+      "outputs": [
+        "pipeline/lasignora/work/inspect.json",
+        "pipeline/lasignora/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-12 22:02:15",
+      "seconds": 3.6,
+      "outputs": [
+        "pipeline/lasignora/work/lasignora_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-12 22:02:15",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/lasignora/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-12 22:02:27",
+      "seconds": 11.7,
+      "outputs": [
+        "assets/characters/lasignora/lasignora.glb",
+        "assets/characters/lasignora/lasignora.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-12 22:02:27",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/lasignora/lasignora_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-12 22:02:30",
+      "seconds": 3.2,
+      "outputs": [
+        "assets/characters/lasignora/lasignora_anims.res",
+        "assets/characters/lasignora/lasignora_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-12 22:02:33",
+      "seconds": 2.5,
+      "outputs": [
+        "pipeline/lasignora/work/logs/qa.log"
+      ]
+    },
+    "sheets": {
+      "done_at": "2026-12-12 22:02:58",
+      "seconds": 25.0,
+      "outputs": [
+        "pipeline/lasignora/work/sheets/Idle.png",
+        "pipeline/lasignora/work/sheets/Slash.png",
+        "pipeline/lasignora/work/sheets/Shoot.png",
+        "pipeline/lasignora/work/sheets/Defeat.png",
+        "pipeline/lasignora/work/sheets/Block.png",
+        "pipeline/lasignora/work/sheets/Shrug.png"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-12 22:02:58",
+      "seconds": 0.0,
+      "outputs": [
+        "content/skins/lasignora_default.tres"
+      ]
+    },
+    "shared": {
+      "done_at": "2026-12-12 22:02:58",
+      "seconds": 0.1,
+      "outputs": [
+        "assets/characters/lasignora/lasignora_imported.res"
+      ]
+    },
+    "stock": {
+      "done_at": "2026-12-12 22:02:58",
+      "seconds": 0.7,
+      "outputs": [
+        "assets/characters/lasignora/lasignora_stock.res"
+      ]
+    }
+  }
+}

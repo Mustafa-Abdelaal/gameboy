@@ -1,0 +1,94 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-12 13:15:14",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/gintoki/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-12 15:44:51",
+      "seconds": 3.1,
+      "outputs": [
+        "pipeline/gintoki/work/inspect.json",
+        "pipeline/gintoki/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-12 15:44:51",
+      "seconds": 0.2,
+      "outputs": [
+        "pipeline/gintoki/work/gintoki_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-12 15:44:51",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/gintoki/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-12 15:45:03",
+      "seconds": 11.6,
+      "outputs": [
+        "assets/characters/gintoki/gintoki.glb",
+        "assets/characters/gintoki/gintoki.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-12 15:45:03",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/gintoki/gintoki_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-12 15:45:04",
+      "seconds": 1.4,
+      "outputs": [
+        "assets/characters/gintoki/gintoki_anims.res",
+        "assets/characters/gintoki/gintoki_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-12 15:45:06",
+      "seconds": 1.5,
+      "outputs": [
+        "pipeline/gintoki/work/logs/qa.log"
+      ]
+    },
+    "sheets": {
+      "done_at": "2026-12-12 15:45:19",
+      "seconds": 12.9,
+      "outputs": [
+        "pipeline/gintoki/work/sheets/Idle.png",
+        "pipeline/gintoki/work/sheets/Slash.png",
+        "pipeline/gintoki/work/sheets/Shoot.png",
+        "pipeline/gintoki/work/sheets/Defeat.png"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-12 15:45:19",
+      "seconds": 0.0,
+      "outputs": [
+        "content/skins/gintoki_default.tres"
+      ]
+    },
+    "shared": {
+      "done_at": "2026-12-12 15:45:19",
+      "seconds": 0.1,
+      "outputs": [
+        "assets/characters/gintoki/gintoki_imported.res"
+      ]
+    },
+    "stock": {
+      "done_at": "2026-12-12 17:40:30",
+      "seconds": 59.0,
+      "outputs": [
+        "assets/characters/gintoki/gintoki_stock.res"
+      ]
+    }
+  }
+}

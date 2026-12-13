@@ -1,0 +1,5 @@
+# Files in the scope of tools/cleanup.sh that nothing references yet, but that we keep on purpose.
+# One path (a file, or a folder with everything in it) per line. Say why after a #.
+assets/animations/humanoid/          # the two animation libraries with the humanoid bone map, the source for clips (rig-humanoid skill)
+assets/animations/ual1/UAL1_Standard.glb   # Quaternius library 1 (the mannequin hero model uses it)
+assets/animations/ual2/UAL2_Standard.glb   # Quaternius library 2: 43 more clips to take from when a character needs one

@@ -1,0 +1,122 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://vafsp5x124ip"
+path="res://.godot/imported/gintoki.glb-c452f0a0a8fd0240b7795d98db3f8e74.scn"
+
+[deps]
+
+source_file="res://assets/characters/gintoki/gintoki.glb"
+dest_files=["res://.godot/imported/gintoki.glb-c452f0a0a8fd0240b7795d98db3f8e74.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"nodes": {
+"PATH:NULL_2/Skeleton3D": {
+"retarget/bone_map": Object(BoneMap,
+"resource_local_to_scene": false,
+"resource_name": "",
+"profile": Object(SkeletonProfileHumanoid,
+"resource_local_to_scene": false,
+"resource_name": "",
+"root_bone": &"Root",
+"scale_base_bone": &"Hips",
+"group_size": 4,
+"bone_size": 56,
+"script": null
+),
+"bonemap": null,
+"bone_map/Root": &"",
+"bone_map/Hips": &"WAIST",
+"bone_map/Spine": &"SPINE1",
+"bone_map/Chest": &"SPINE2",
+"bone_map/UpperChest": &"SPINE3",
+"bone_map/Neck": &"NECK",
+"bone_map/Head": &"HEAD",
+"bone_map/LeftEye": &"",
+"bone_map/RightEye": &"",
+"bone_map/Jaw": &"",
+"bone_map/LeftShoulder": &"CLAVICLE_L",
+"bone_map/LeftUpperArm": &"SHOULDER_L",
+"bone_map/LeftLowerArm": &"ELBOW_L",
+"bone_map/LeftHand": &"WRIST_L",
+"bone_map/LeftThumbMetacarpal": &"F_THUMB0_L",
+"bone_map/LeftThumbProximal": &"F_THUMB1_L",
+"bone_map/LeftThumbDistal": &"F_THUMB2_L",
+"bone_map/LeftIndexProximal": &"F_FORE1_L",
+"bone_map/LeftIndexIntermediate": &"F_FORE2_L",
+"bone_map/LeftIndexDistal": &"F_FORE3_L",
+"bone_map/LeftMiddleProximal": &"F_MIDDLE1_L",
+"bone_map/LeftMiddleIntermediate": &"F_MIDDLE2_L",
+"bone_map/LeftMiddleDistal": &"F_MIDDLE3_L",
+"bone_map/LeftRingProximal": &"F_MEDICINAL1_L",
+"bone_map/LeftRingIntermediate": &"F_MEDICINAL2_L",
+"bone_map/LeftRingDistal": &"F_MEDICINAL3_L",
+"bone_map/LeftLittleProximal": &"F_LITTLE1_L",
+"bone_map/LeftLittleIntermediate": &"F_LITTLE2_L",
+"bone_map/LeftLittleDistal": &"F_LITTLE3_L",
+"bone_map/RightShoulder": &"CLAVICLE_R",
+"bone_map/RightUpperArm": &"SHOULDER_R",
+"bone_map/RightLowerArm": &"ELBOW_R",
+"bone_map/RightHand": &"WRIST_R",
+"bone_map/RightThumbMetacarpal": &"F_THUMB0_R",
+"bone_map/RightThumbProximal": &"F_THUMB1_R",
+"bone_map/RightThumbDistal": &"F_THUMB2_R",
+"bone_map/RightIndexProximal": &"F_FORE1_R",
+"bone_map/RightIndexIntermediate": &"F_FORE2_R",
+"bone_map/RightIndexDistal": &"F_FORE3_R",
+"bone_map/RightMiddleProximal": &"F_MIDDLE1_R",
+"bone_map/RightMiddleIntermediate": &"F_MIDDLE2_R",
+"bone_map/RightMiddleDistal": &"F_MIDDLE3_R",
+"bone_map/RightRingProximal": &"F_MEDICINAL1_R",
+"bone_map/RightRingIntermediate": &"F_MEDICINAL2_R",
+"bone_map/RightRingDistal": &"F_MEDICINAL3_R",
+"bone_map/RightLittleProximal": &"F_LITTLE1_R",
+"bone_map/RightLittleIntermediate": &"F_LITTLE2_R",
+"bone_map/RightLittleDistal": &"F_LITTLE3_R",
+"bone_map/LeftUpperLeg": &"THIGH_L",
+"bone_map/LeftLowerLeg": &"CLANK_L",
+"bone_map/LeftFoot": &"TOE1_L",
+"bone_map/LeftToes": &"TOE2_L",
+"bone_map/RightUpperLeg": &"THIGH_R",
+"bone_map/RightLowerLeg": &"CLANK_R",
+"bone_map/RightFoot": &"TOE1_R",
+"bone_map/RightToes": &"TOE2_R",
+"script": null
+)
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

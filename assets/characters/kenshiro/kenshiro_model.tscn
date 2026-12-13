@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/kenshiro/kenshiro.glb" id="1_glb"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/kenshiro/kenshiro_anims.res" id="2_lib"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/kenshiro/kenshiro_imported.res" id="3_imported"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/kenshiro/kenshiro_stock.res" id="9_stock"]
+
+[node name="KenshiroModel" type="Node3D"]
+
+[node name="Wrap" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Rig" parent="Wrap" instance=ExtResource("1_glb")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Wrap/Rig"]
+libraries/stock = ExtResource("9_stock")
+libraries/custom = ExtResource("2_lib")
+libraries/imported = ExtResource("3_imported")

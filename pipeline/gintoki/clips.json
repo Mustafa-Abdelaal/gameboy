@@ -1,0 +1,556 @@
+{
+  "clips": {
+    "Dance_SenteMais_1": {
+      "imported": "2026-12-12",
+      "library": "imported",
+      "options": {},
+      "redo": "tools/anim/import_vmd.sh gintoki \"assets/animations/shared/sente_mais_1.json\" --name Dance_SenteMais_1",
+      "source_animation": "shared clip",
+      "source_file": "assets/animations/shared/sente_mais_1.json"
+    },
+    "Dance_SenteMais_2": {
+      "imported": "2026-12-12",
+      "library": "imported",
+      "options": {},
+      "redo": "tools/anim/import_vmd.sh gintoki \"assets/animations/shared/sente_mais_2.json\" --name Dance_SenteMais_2",
+      "source_animation": "shared clip",
+      "source_file": "assets/animations/shared/sente_mais_2.json"
+    },
+    "Set_Attack": {
+      "imported": "2026-12-12",
+      "library": "imported",
+      "options": {
+        "anim": "Sword_Regular_A",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/ual2/UAL2_Standard.glb\" --name Set_Attack --no-root-motion --anim Sword_Regular_A",
+      "source_animation": "Sword_Regular_A",
+      "source_file": "assets/animations/ual2/UAL2_Standard.glb"
+    },
+    "Set_Block": {
+      "imported": "2026-12-12",
+      "library": "imported",
+      "options": {
+        "anim": "Sword_Block",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/ual2/UAL2_Standard.glb\" --name Set_Block --no-root-motion --anim Sword_Block",
+      "source_animation": "Sword_Block",
+      "source_file": "assets/animations/ual2/UAL2_Standard.glb"
+    },
+    "Set_Cast": {
+      "imported": "2026-12-12",
+      "library": "imported",
+      "options": {
+        "anim": "Spell_Simple_Shoot",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/ual1/UAL1_Standard.glb\" --name Set_Cast --no-root-motion --anim Spell_Simple_Shoot",
+      "source_animation": "Spell_Simple_Shoot",
+      "source_file": "assets/animations/ual1/UAL1_Standard.glb"
+    },
+    "Set_Defeat": {
+      "imported": "2026-12-12",
+      "library": "imported",
+      "options": {
+        "anim": "Death01",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/ual1/UAL1_Standard.glb\" --name Set_Defeat --no-root-motion --anim Death01",
+      "source_animation": "Death01",
+      "source_file": "assets/animations/ual1/UAL1_Standard.glb"
+    },
+    "Set_Heavy": {
+      "imported": "2026-12-12",
+      "library": "imported",
+      "options": {
+        "anim": "Sword_Heavy_Combo",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/ual2/UAL2_Standard.glb\" --name Set_Heavy --no-root-motion --anim Sword_Heavy_Combo",
+      "source_animation": "Sword_Heavy_Combo",
+      "source_file": "assets/animations/ual2/UAL2_Standard.glb"
+    },
+    "Set_Hit": {
+      "imported": "2026-12-12",
+      "library": "imported",
+      "options": {
+        "anim": "Hit_Chest",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/ual1/UAL1_Standard.glb\" --name Set_Hit --no-root-motion --anim Hit_Chest",
+      "source_animation": "Hit_Chest",
+      "source_file": "assets/animations/ual1/UAL1_Standard.glb"
+    },
+    "Set_Idle": {
+      "imported": "2026-12-12",
+      "library": "imported",
+      "options": {
+        "anim": "Sword_Idle",
+        "loop": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/ual1/UAL1_Standard.glb\" --name Set_Idle --loop --no-root-motion --anim Sword_Idle",
+      "source_animation": "Sword_Idle",
+      "source_file": "assets/animations/ual1/UAL1_Standard.glb"
+    },
+    "Set_Light": {
+      "imported": "2026-12-12",
+      "library": "imported",
+      "options": {
+        "anim": "Sword_Regular_B",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/ual2/UAL2_Standard.glb\" --name Set_Light --no-root-motion --anim Sword_Regular_B",
+      "source_animation": "Sword_Regular_B",
+      "source_file": "assets/animations/ual2/UAL2_Standard.glb"
+    },
+    "Set_Victory": {
+      "imported": "2026-12-12",
+      "library": "imported",
+      "options": {
+        "anim": "Yes",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/ual2/UAL2_Standard.glb\" --name Set_Victory --no-root-motion --anim Yes",
+      "source_animation": "Yes",
+      "source_file": "assets/animations/ual2/UAL2_Standard.glb"
+    },
+    "Stock_Block": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Block.fbx\" --name Stock_Block --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Block.fbx"
+    },
+    "Stock_Brutal_Assassination": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Brutal Assassination.fbx\" --name Stock_Brutal_Assassination --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Brutal Assassination.fbx"
+    },
+    "Stock_Butterfly_Twirl": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Butterfly Twirl.fbx\" --name Stock_Butterfly_Twirl --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Butterfly Twirl.fbx"
+    },
+    "Stock_Chapa_Giratoria": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Chapa-Giratoria.fbx\" --name Stock_Chapa_Giratoria --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Chapa-Giratoria.fbx"
+    },
+    "Stock_Defeated": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Defeated.fbx\" --name Stock_Defeated --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Defeated.fbx"
+    },
+    "Stock_Dying": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Dying.fbx\" --name Stock_Dying --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Dying.fbx"
+    },
+    "Stock_Entry": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Entry.fbx\" --name Stock_Entry --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Entry.fbx"
+    },
+    "Stock_Female_Idle": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "loop": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/female/Idle.fbx\" --name Stock_Female_Idle --library stock --loop --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/female/Idle.fbx"
+    },
+    "Stock_Flip_Kick": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Flip Kick.fbx\" --name Stock_Flip_Kick --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Flip Kick.fbx"
+    },
+    "Stock_Flying_Kick": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Flying Kick.fbx\" --name Stock_Flying_Kick --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Flying Kick.fbx"
+    },
+    "Stock_Getting_Smashed": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Getting Smashed.fbx\" --name Stock_Getting_Smashed --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Getting Smashed.fbx"
+    },
+    "Stock_Hip_Hop_Dancing": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Hip Hop Dancing.fbx\" --name Stock_Hip_Hop_Dancing --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Hip Hop Dancing.fbx"
+    },
+    "Stock_Hit_Reaction": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Hit Reaction.fbx\" --name Stock_Hit_Reaction --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Hit Reaction.fbx"
+    },
+    "Stock_Hook_Punch": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Hook Punch.fbx\" --name Stock_Hook_Punch --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Hook Punch.fbx"
+    },
+    "Stock_Idle": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "loop": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Idle.fbx\" --name Stock_Idle --library stock --loop --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Idle.fbx"
+    },
+    "Stock_Kicking": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Kicking.fbx\" --name Stock_Kicking --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Kicking.fbx"
+    },
+    "Stock_Magic_Spell_Casting": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Magic Spell Casting.fbx\" --name Stock_Magic_Spell_Casting --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Magic Spell Casting.fbx"
+    },
+    "Stock_Martelo_2": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Martelo 2.fbx\" --name Stock_Martelo_2 --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Martelo 2.fbx"
+    },
+    "Stock_Mma_Kick": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Mma Kick.fbx\" --name Stock_Mma_Kick --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Mma Kick.fbx"
+    },
+    "Stock_Sheathing_Sword": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Sheathing Sword.fbx\" --name Stock_Sheathing_Sword --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Sheathing Sword.fbx"
+    },
+    "Stock_Shooting_Arrow": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Shooting Arrow.fbx\" --name Stock_Shooting_Arrow --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Shooting Arrow.fbx"
+    },
+    "Stock_Shoulder_Hit_And_Fall": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Shoulder Hit And Fall.fbx\" --name Stock_Shoulder_Hit_And_Fall --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Shoulder Hit And Fall.fbx"
+    },
+    "Stock_Stable_Sword_Inward_Slash": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Stable Sword Inward Slash.fbx\" --name Stock_Stable_Sword_Inward_Slash --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Stable Sword Inward Slash.fbx"
+    },
+    "Stock_Stable_Sword_Outward_Slash": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Stable Sword Outward Slash.fbx\" --name Stock_Stable_Sword_Outward_Slash --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Stable Sword Outward Slash.fbx"
+    },
+    "Stock_Standing_Block_Start": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Standing Block Start.fbx\" --name Stock_Standing_Block_Start --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Standing Block Start.fbx"
+    },
+    "Stock_Standing_Death_Backward_01": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Standing Death Backward 01.fbx\" --name Stock_Standing_Death_Backward_01 --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Standing Death Backward 01.fbx"
+    },
+    "Stock_Standing_Death_Right_01": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Standing Death Right 01.fbx\" --name Stock_Standing_Death_Right_01 --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Standing Death Right 01.fbx"
+    },
+    "Stock_Standing_Death_Right_02": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "in-place": "1",
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Standing Death Right 02.fbx\" --name Stock_Standing_Death_Right_02 --library stock --no-root-motion --in-place",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Standing Death Right 02.fbx"
+    },
+    "Stock_Standing_Melee_Attack_Horizontal": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Standing Melee Attack Horizontal.fbx\" --name Stock_Standing_Melee_Attack_Horizontal --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Standing Melee Attack Horizontal.fbx"
+    },
+    "Stock_Standing_React_Small_From_Right": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Standing React Small From Right.fbx\" --name Stock_Standing_React_Small_From_Right --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Standing React Small From Right.fbx"
+    },
+    "Stock_Sword_And_Shield_Block_Idle": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "loop": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Sword And Shield Block Idle.fbx\" --name Stock_Sword_And_Shield_Block_Idle --library stock --loop --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Sword And Shield Block Idle.fbx"
+    },
+    "Stock_Sword_And_Shield_Casting": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Sword And Shield Casting.fbx\" --name Stock_Sword_And_Shield_Casting --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Sword And Shield Casting.fbx"
+    },
+    "Stock_Sword_Fight_One": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Sword Fight One.fbx\" --name Stock_Sword_Fight_One --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Sword Fight One.fbx"
+    },
+    "Stock_Taunt": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Taunt.fbx\" --name Stock_Taunt --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Taunt.fbx"
+    },
+    "Stock_Victory_Idle": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Victory Idle.fbx\" --name Stock_Victory_Idle --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Victory Idle.fbx"
+    },
+    "Stock_Victory_Idle_1": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Victory Idle (1).fbx\" --name Stock_Victory_Idle_1 --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Victory Idle (1).fbx"
+    },
+    "Stock_Victory_Idle_2": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Victory Idle (2).fbx\" --name Stock_Victory_Idle_2 --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Victory Idle (2).fbx"
+    },
+    "Stock_Withdrawing_Sword": {
+      "imported": "2026-12-12",
+      "library": "stock",
+      "options": {
+        "library": "stock",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Withdrawing Sword.fbx\" --name Stock_Withdrawing_Sword --library stock --no-root-motion",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Withdrawing Sword.fbx"
+    }
+  }
+}

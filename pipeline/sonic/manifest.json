@@ -1,0 +1,56 @@
+{
+  "id": "sonic",
+  "display_name": "Sonic",
+  "source": "inbox/Sonic/Sonic.FBX",
+  "drop_nodes": [
+    "Sonic_Eyelids"
+  ],
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "skins": {
+    "supersonic": {
+      "source": "inbox/Sonic/SuperSonic.FBX",
+      "model": "assets/characters/sonic/skins/supersonic/sonic_supersonic.glb"
+    },
+    "shadow": {
+      "source": "inbox/Sonic/SonicShadow.FBX",
+      "model": "assets/characters/sonic/skins/shadow/sonic_shadow.glb"
+    },
+    "supershadow": {
+      "source": "inbox/Sonic/SuperSonicShadow.FBX",
+      "model": "assets/characters/sonic/skins/supershadow/sonic_supershadow.glb"
+    }
+  }
+}

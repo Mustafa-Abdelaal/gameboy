@@ -1,0 +1,55 @@
+{
+  "id": "gintoki",
+  "display_name": "Gintoki",
+  "source": "inbox/gintoki/Gintoki Gintama.gltf",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "drop_nodes": [
+    "|model|arm:S_SKIN.017",
+    "|model|arm:S_SKIN.018",
+    "|model|arm:S_SKIN.019",
+    "|model|arm:S_SKIN.020",
+    "|model|arm:S_SKIN.021",
+    "|model|arm:S_SKIN.022",
+    "|model|arm:S_SKIN.023",
+    "|model|arm:S_SKIN.024",
+    "|model|arm:S_SKIN.025",
+    "|model|arm:S_SKIN.026",
+    "|model|arm:S_SKIN.027"
+  ],
+  "turn_y_degrees": 180,
+  "drop_note": "017-022 = the scooter (B_* materials), 023 = the orange dango pile that floated below the feet, 024-027 = the parfait cups",
+  "gender": "male"
+}

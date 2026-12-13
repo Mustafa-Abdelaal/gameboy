@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d1w8tm3dkr0ys"]
+
+[ext_resource type="PackedScene" uid="uid://c5yosg635rf3b" path="res://assets/characters/kiana_honkai_impact.glb" id="1_4ssbb"]
+
+[node name="ModelTest" type="Node3D" unique_id=1094991283]
+
+[node name="Sketchfab_Scene" parent="." unique_id=258278983 instance=ExtResource("1_4ssbb")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=623034676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 4)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1273184614]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0)

@@ -1,0 +1,96 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-12 20:54:15",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/sonic/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-12 20:55:26",
+      "seconds": 69.4,
+      "outputs": [
+        "pipeline/sonic/work/inspect.json",
+        "pipeline/sonic/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-12 20:55:39",
+      "seconds": 8.6,
+      "outputs": [
+        "pipeline/sonic/work/sonic_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-12 21:07:22",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/sonic/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-12 21:07:39",
+      "seconds": 17.2,
+      "outputs": [
+        "assets/characters/sonic/sonic.glb",
+        "assets/characters/sonic/sonic.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-12 21:07:39",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/sonic/sonic_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-12 21:07:42",
+      "seconds": 2.7,
+      "outputs": [
+        "assets/characters/sonic/sonic_anims.res",
+        "assets/characters/sonic/sonic_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-12 21:07:44",
+      "seconds": 2.1,
+      "outputs": [
+        "pipeline/sonic/work/logs/qa.log"
+      ]
+    },
+    "sheets": {
+      "done_at": "2026-12-12 21:08:08",
+      "seconds": 23.9,
+      "outputs": [
+        "pipeline/sonic/work/sheets/Idle.png",
+        "pipeline/sonic/work/sheets/Slash.png",
+        "pipeline/sonic/work/sheets/Shoot.png",
+        "pipeline/sonic/work/sheets/Defeat.png",
+        "pipeline/sonic/work/sheets/Block.png",
+        "pipeline/sonic/work/sheets/Shrug.png"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-12 21:08:08",
+      "seconds": 0.0,
+      "outputs": [
+        "content/skins/sonic_default.tres"
+      ]
+    },
+    "shared": {
+      "done_at": "2026-12-12 21:35:50",
+      "seconds": 6.0,
+      "outputs": [
+        "assets/characters/sonic/sonic_imported.res"
+      ]
+    },
+    "stock": {
+      "done_at": "2026-12-12 21:35:44",
+      "seconds": 86.9,
+      "outputs": [
+        "assets/characters/sonic/sonic_stock.res"
+      ]
+    }
+  }
+}

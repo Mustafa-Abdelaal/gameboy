@@ -1,0 +1,557 @@
+{
+ "_about": "Stock animation catalog: one entry per Mixamo clip in assets/animations/stock/. Plain JSON for now (not a Resource); the later in-game screen that assigns clips to characters reads it. Every humanoid character imports every clip into its own 'stock' library (tools/pipeline.sh stock). trigger says when a situational clip may play (none = anywhere). 'unknown' + needs_owner_review = not judged yet. travels: the original walks away from its start point (the import keeps it in place). travel_amount: hips travel as a multiple of hip height. import: optional per-clip import options (trim 'a,b', source_turn_y degrees).",
+ "triggers": [
+  "none",
+  "projectile_death",
+  "huge_boss_hit",
+  "death_backward",
+  "death_right",
+  "hit_from_right",
+  "unknown"
+ ],
+ "clips": [
+  {
+   "id": "Stock_Block",
+   "file": "Block.fbx",
+   "gender": "neutral",
+   "category": "block",
+   "weapon": "any",
+   "loop": false,
+   "use_when": "Raise guard when blocking or defending.",
+   "trigger": "none",
+   "length": 2.87,
+   "travels": false,
+   "travel_amount": 0.15
+  },
+  {
+   "id": "Stock_Brutal_Assassination",
+   "file": "Brutal Assassination.fbx",
+   "gender": "neutral",
+   "category": "attack",
+   "weapon": "any",
+   "loop": false,
+   "use_when": "Long finishing-move style attack.",
+   "trigger": "unknown",
+   "needs_owner_review": true,
+   "length": 4.93,
+   "travels": true,
+   "travel_amount": 0.78,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Butterfly_Twirl",
+   "file": "Butterfly Twirl.fbx",
+   "gender": "neutral",
+   "category": "misc",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Flashy twirl; showy, not a plain attack.",
+   "trigger": "unknown",
+   "needs_owner_review": true,
+   "length": 3.07,
+   "travels": true,
+   "travel_amount": 2.71,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Chapa_Giratoria",
+   "file": "Chapa-Giratoria.fbx",
+   "gender": "neutral",
+   "category": "kick",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Spinning capoeira kick.",
+   "trigger": "none",
+   "length": 3.0,
+   "travels": true,
+   "travel_amount": 2.76,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Defeated",
+   "file": "Defeated.fbx",
+   "gender": "neutral",
+   "category": "misc",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Looks like a slow slump or head droop while standing, not a fall; maybe a defeat pose. Judge in the viewer.",
+   "trigger": "unknown",
+   "needs_owner_review": true,
+   "length": 4.23,
+   "travels": false,
+   "travel_amount": 0.18
+  },
+  {
+   "id": "Stock_Dying",
+   "file": "Dying.fbx",
+   "gender": "neutral",
+   "category": "death",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Generic death.",
+   "trigger": "none",
+   "length": 4.67,
+   "travels": true,
+   "travel_amount": 2.26,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Entry",
+   "file": "Entry.fbx",
+   "gender": "neutral",
+   "category": "entry",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Entrance when a character appears.",
+   "trigger": "none",
+   "length": 10.37,
+   "travels": true,
+   "travel_amount": 3.07,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Flip_Kick",
+   "file": "Flip Kick.fbx",
+   "gender": "neutral",
+   "category": "kick",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Acrobatic flip kick, heavy attack.",
+   "trigger": "none",
+   "length": 2.03,
+   "travels": true,
+   "travel_amount": 2.07,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Flying_Kick",
+   "file": "Flying Kick.fbx",
+   "gender": "neutral",
+   "category": "kick",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Jumping flying kick, heavy attack.",
+   "trigger": "none",
+   "length": 1.5,
+   "travels": true,
+   "travel_amount": 2.62,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Getting_Smashed",
+   "file": "Getting Smashed.fbx",
+   "gender": "neutral",
+   "category": "death",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Flattened by a huge hit.",
+   "trigger": "huge_boss_hit",
+   "length": 2.27,
+   "travels": true,
+   "travel_amount": 1.02,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Hip_Hop_Dancing",
+   "file": "Hip Hop Dancing.fbx",
+   "gender": "neutral",
+   "category": "dance",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Victory or idle dance.",
+   "trigger": "none",
+   "length": 15.67,
+   "travels": true,
+   "travel_amount": 0.36
+  },
+  {
+   "id": "Stock_Hit_Reaction",
+   "file": "Hit Reaction.fbx",
+   "gender": "neutral",
+   "category": "hit_reaction",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Generic flinch when hit.",
+   "trigger": "none",
+   "length": 1.6,
+   "travels": false,
+   "travel_amount": 0.24
+  },
+  {
+   "id": "Stock_Hook_Punch",
+   "file": "Hook Punch.fbx",
+   "gender": "neutral",
+   "category": "punch",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Hook punch, light or normal attack.",
+   "trigger": "none",
+   "length": 2.17,
+   "travels": false,
+   "travel_amount": 0.2
+  },
+  {
+   "id": "Stock_Idle",
+   "file": "Idle.fbx",
+   "gender": "neutral",
+   "category": "idle",
+   "weapon": "none",
+   "loop": true,
+   "use_when": "Default standing idle.",
+   "trigger": "none",
+   "length": 8.33,
+   "travels": false,
+   "travel_amount": 0.01
+  },
+  {
+   "id": "Stock_Kicking",
+   "file": "Kicking.fbx",
+   "gender": "neutral",
+   "category": "kick",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Plain kick, light attack.",
+   "trigger": "none",
+   "length": 2.17,
+   "travels": false,
+   "travel_amount": 0.23
+  },
+  {
+   "id": "Stock_Magic_Spell_Casting",
+   "file": "Magic Spell Casting.fbx",
+   "gender": "neutral",
+   "category": "cast",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Casting a spell.",
+   "trigger": "none",
+   "length": 4.27,
+   "travels": true,
+   "travel_amount": 0.63,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Martelo_2",
+   "file": "Martelo 2.fbx",
+   "gender": "neutral",
+   "category": "kick",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Capoeira martelo (hammer) kick.",
+   "trigger": "none",
+   "length": 1.3,
+   "travels": true,
+   "travel_amount": 0.91,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Mma_Kick",
+   "file": "Mma Kick.fbx",
+   "gender": "neutral",
+   "category": "kick",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "MMA kick, light or normal attack.",
+   "trigger": "none",
+   "length": 1.67,
+   "travels": true,
+   "travel_amount": 0.54,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Sheathing_Sword",
+   "file": "Sheathing Sword.fbx",
+   "gender": "neutral",
+   "category": "sheathe_draw",
+   "weapon": "sword",
+   "loop": false,
+   "use_when": "Put a sword away.",
+   "trigger": "none",
+   "length": 1.67,
+   "travels": false,
+   "travel_amount": 0.06
+  },
+  {
+   "id": "Stock_Shooting_Arrow",
+   "file": "Shooting Arrow.fbx",
+   "gender": "neutral",
+   "category": "ranged",
+   "weapon": "bow",
+   "loop": false,
+   "use_when": "Bow shot, ranged attack.",
+   "trigger": "none",
+   "length": 5.0,
+   "travels": false,
+   "travel_amount": 0.08
+  },
+  {
+   "id": "Stock_Shoulder_Hit_And_Fall",
+   "file": "Shoulder Hit And Fall.fbx",
+   "gender": "neutral",
+   "category": "death",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Staggers from a hit to the shoulder, then falls on the back. Could be the projectile death (shot) but not sure.",
+   "trigger": "unknown",
+   "needs_owner_review": true,
+   "length": 3.1,
+   "travels": true,
+   "travel_amount": 1.63,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Stable_Sword_Inward_Slash",
+   "file": "Stable Sword Inward Slash.fbx",
+   "gender": "neutral",
+   "category": "sword",
+   "weapon": "sword",
+   "loop": false,
+   "use_when": "Sword slash, inward.",
+   "trigger": "none",
+   "length": 2.2,
+   "travels": true,
+   "travel_amount": 0.34
+  },
+  {
+   "id": "Stock_Stable_Sword_Outward_Slash",
+   "file": "Stable Sword Outward Slash.fbx",
+   "gender": "neutral",
+   "category": "sword",
+   "weapon": "sword",
+   "loop": false,
+   "use_when": "Sword slash, outward.",
+   "trigger": "none",
+   "length": 1.7,
+   "travels": false,
+   "travel_amount": 0.21
+  },
+  {
+   "id": "Stock_Standing_Block_Start",
+   "file": "Standing Block Start.fbx",
+   "gender": "neutral",
+   "category": "block",
+   "weapon": "any",
+   "loop": false,
+   "use_when": "Quick raise of the guard.",
+   "trigger": "none",
+   "length": 0.5,
+   "travels": false,
+   "travel_amount": 0.15
+  },
+  {
+   "id": "Stock_Standing_Death_Backward_01",
+   "file": "Standing Death Backward 01.fbx",
+   "gender": "neutral",
+   "category": "death",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Falls over backward.",
+   "trigger": "death_backward",
+   "length": 3.1,
+   "travels": true,
+   "travel_amount": 1.27,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Standing_Death_Right_01",
+   "file": "Standing Death Right 01.fbx",
+   "gender": "neutral",
+   "category": "death",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Falls to the right.",
+   "trigger": "death_right",
+   "length": 2.0,
+   "travels": true,
+   "travel_amount": 1.26,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Standing_Death_Right_02",
+   "file": "Standing Death Right 02.fbx",
+   "gender": "neutral",
+   "category": "death",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Falls to the right (second version).",
+   "trigger": "death_right",
+   "length": 2.33,
+   "travels": true,
+   "travel_amount": 1.63,
+   "import": {
+    "in_place": true
+   }
+  },
+  {
+   "id": "Stock_Standing_Melee_Attack_Horizontal",
+   "file": "Standing Melee Attack Horizontal.fbx",
+   "gender": "neutral",
+   "category": "attack",
+   "weapon": "sword",
+   "loop": false,
+   "use_when": "Horizontal melee swing.",
+   "trigger": "none",
+   "length": 2.4,
+   "travels": false,
+   "travel_amount": 0.19
+  },
+  {
+   "id": "Stock_Standing_React_Small_From_Right",
+   "file": "Standing React Small From Right.fbx",
+   "gender": "neutral",
+   "category": "hit_reaction",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Small flinch from a hit on the right side.",
+   "trigger": "hit_from_right",
+   "length": 1.0,
+   "travels": false,
+   "travel_amount": 0.02
+  },
+  {
+   "id": "Stock_Sword_And_Shield_Block_Idle",
+   "file": "Sword And Shield Block Idle.fbx",
+   "gender": "neutral",
+   "category": "block",
+   "weapon": "sword_shield",
+   "loop": true,
+   "use_when": "Holding guard with sword and shield.",
+   "trigger": "none",
+   "length": 1.4,
+   "travels": false,
+   "travel_amount": 0.01
+  },
+  {
+   "id": "Stock_Sword_And_Shield_Casting",
+   "file": "Sword And Shield Casting.fbx",
+   "gender": "neutral",
+   "category": "cast",
+   "weapon": "sword_shield",
+   "loop": false,
+   "use_when": "Casting with sword and shield.",
+   "trigger": "none",
+   "length": 2.97,
+   "travels": false,
+   "travel_amount": 0.24
+  },
+  {
+   "id": "Stock_Sword_Fight_One",
+   "file": "Sword Fight One.fbx",
+   "gender": "neutral",
+   "category": "sword",
+   "weapon": "sword",
+   "loop": false,
+   "use_when": "Long sword-fight combo.",
+   "trigger": "none",
+   "length": 8.17,
+   "travels": false,
+   "travel_amount": 0.15
+  },
+  {
+   "id": "Stock_Taunt",
+   "file": "Taunt.fbx",
+   "gender": "neutral",
+   "category": "taunt",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Taunt the enemy.",
+   "trigger": "none",
+   "length": 2.83,
+   "travels": false,
+   "travel_amount": 0.1
+  },
+  {
+   "id": "Stock_Victory_Idle_1",
+   "file": "Victory Idle (1).fbx",
+   "gender": "neutral",
+   "category": "victory",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Victory pose.",
+   "trigger": "none",
+   "length": 1.67,
+   "travels": false,
+   "travel_amount": 0.1
+  },
+  {
+   "id": "Stock_Victory_Idle_2",
+   "file": "Victory Idle (2).fbx",
+   "gender": "neutral",
+   "category": "victory",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Victory pose.",
+   "trigger": "none",
+   "length": 1.87,
+   "travels": false,
+   "travel_amount": 0.24
+  },
+  {
+   "id": "Stock_Victory_Idle",
+   "file": "Victory Idle.fbx",
+   "gender": "neutral",
+   "category": "victory",
+   "weapon": "none",
+   "loop": false,
+   "use_when": "Victory pose.",
+   "trigger": "none",
+   "length": 1.8,
+   "travels": false,
+   "travel_amount": 0.16
+  },
+  {
+   "id": "Stock_Withdrawing_Sword",
+   "file": "Withdrawing Sword.fbx",
+   "gender": "neutral",
+   "category": "sheathe_draw",
+   "weapon": "sword",
+   "loop": false,
+   "use_when": "Draw a sword.",
+   "trigger": "none",
+   "length": 1.5,
+   "travels": false,
+   "travel_amount": 0.07
+  },
+  {
+   "id": "Stock_Female_Idle",
+   "file": "female/Idle.fbx",
+   "gender": "female",
+   "category": "idle",
+   "weapon": "none",
+   "loop": true,
+   "use_when": "Default standing idle.",
+   "trigger": "none",
+   "length": 3.3,
+   "travels": false,
+   "travel_amount": 0.01
+  }
+ ]
+}

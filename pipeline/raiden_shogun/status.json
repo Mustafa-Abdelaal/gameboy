@@ -1,0 +1,96 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-12 20:17:35",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/raiden_shogun/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-12 20:17:40",
+      "seconds": 2.8,
+      "outputs": [
+        "pipeline/raiden_shogun/work/inspect.json",
+        "pipeline/raiden_shogun/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-12 20:17:43",
+      "seconds": 2.9,
+      "outputs": [
+        "pipeline/raiden_shogun/work/raiden_shogun_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-12 20:26:42",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/raiden_shogun/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-12 20:27:19",
+      "seconds": 9.2,
+      "outputs": [
+        "assets/characters/raiden_shogun/raiden_shogun.glb",
+        "assets/characters/raiden_shogun/raiden_shogun.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-12 20:27:19",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/raiden_shogun/raiden_shogun_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-12 20:27:22",
+      "seconds": 2.6,
+      "outputs": [
+        "assets/characters/raiden_shogun/raiden_shogun_anims.res",
+        "assets/characters/raiden_shogun/raiden_shogun_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-12 20:27:24",
+      "seconds": 2.1,
+      "outputs": [
+        "pipeline/raiden_shogun/work/logs/qa.log"
+      ]
+    },
+    "sheets": {
+      "done_at": "2026-12-12 20:27:48",
+      "seconds": 24.5,
+      "outputs": [
+        "pipeline/raiden_shogun/work/sheets/Idle.png",
+        "pipeline/raiden_shogun/work/sheets/Slash.png",
+        "pipeline/raiden_shogun/work/sheets/Shoot.png",
+        "pipeline/raiden_shogun/work/sheets/Defeat.png",
+        "pipeline/raiden_shogun/work/sheets/Block.png",
+        "pipeline/raiden_shogun/work/sheets/Shrug.png"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-12 20:27:48",
+      "seconds": 0.0,
+      "outputs": [
+        "content/skins/raiden_shogun_default.tres"
+      ]
+    },
+    "shared": {
+      "done_at": "2026-12-12 20:27:54",
+      "seconds": 5.1,
+      "outputs": [
+        "assets/characters/raiden_shogun/raiden_shogun_imported.res"
+      ]
+    },
+    "stock": {
+      "done_at": "2026-12-12 20:29:14",
+      "seconds": 80.4,
+      "outputs": [
+        "assets/characters/raiden_shogun/raiden_shogun_stock.res"
+      ]
+    }
+  }
+}

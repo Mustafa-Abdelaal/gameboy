@@ -1,0 +1,104 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-12 18:01:57",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/kenshiro/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-12 19:42:56",
+      "seconds": 3.1,
+      "outputs": [
+        "pipeline/kenshiro/work/inspect.json",
+        "pipeline/kenshiro/work/inspect_renders"
+      ]
+    },
+    "prep": {
+      "done_at": "2026-12-12 19:42:58",
+      "seconds": 2.2,
+      "outputs": [
+        "pipeline/kenshiro/work/kenshiro_prep.fbx",
+        "pipeline/kenshiro/work/kenshiro_prep.prep.json"
+      ]
+    },
+    "mixamo": {
+      "done_at": "2026-12-12 19:42:49",
+      "seconds": 2.3,
+      "outputs": [
+        "pipeline/kenshiro/work/kenshiro_mixamo.fbx"
+      ]
+    },
+    "attach": {
+      "done_at": "2026-12-12 20:11:13",
+      "seconds": 5.3,
+      "outputs": [
+        "pipeline/kenshiro/work/kenshiro_rigged.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-12 20:11:23",
+      "seconds": 10.0,
+      "outputs": [
+        "assets/characters/kenshiro/kenshiro.glb",
+        "assets/characters/kenshiro/kenshiro.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-12 20:11:23",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/kenshiro/kenshiro_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-12 20:11:26",
+      "seconds": 2.6,
+      "outputs": [
+        "assets/characters/kenshiro/kenshiro_anims.res",
+        "assets/characters/kenshiro/kenshiro_model.tscn"
+      ]
+    },
+    "sheets": {
+      "done_at": "2026-12-12 19:48:02",
+      "seconds": 21.1,
+      "outputs": [
+        "pipeline/kenshiro/work/sheets/Idle.png",
+        "pipeline/kenshiro/work/sheets/Slash.png",
+        "pipeline/kenshiro/work/sheets/Shoot.png",
+        "pipeline/kenshiro/work/sheets/Defeat.png",
+        "pipeline/kenshiro/work/sheets/Block.png",
+        "pipeline/kenshiro/work/sheets/Shrug.png"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-12 20:11:28",
+      "seconds": 2.2,
+      "outputs": [
+        "pipeline/kenshiro/work/logs/qa.log"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-12 19:48:11",
+      "seconds": 0.0,
+      "outputs": [
+        "content/skins/kenshiro_default.tres"
+      ]
+    },
+    "shared": {
+      "done_at": "2026-12-12 20:11:46",
+      "seconds": 4.7,
+      "outputs": [
+        "assets/characters/kenshiro/kenshiro_imported.res"
+      ]
+    },
+    "stock": {
+      "done_at": "2026-12-12 20:13:05",
+      "seconds": 79.5,
+      "outputs": [
+        "assets/characters/kenshiro/kenshiro_stock.res"
+      ]
+    }
+  }
+}

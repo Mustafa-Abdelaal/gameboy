@@ -1,0 +1,20 @@
+Example of a set that uses Mixamo files (copy one set object into stock_sets.json once the files exist).
+File names are examples; use whatever you saved. Paths are from the repo folder.
+
+    {
+      "id": "mixamo_female_1", "gender": "female",
+      "notes": "My Mixamo picks, see docs/pipeline/mixamo-shopping-list.md.",
+      "clips": {
+        "Idle":    {"file": "assets/animations/stock/female/Breathing Idle.fbx", "anim": "", "loop": true},
+        "Hit":     {"file": "assets/animations/stock/female/Hit Reaction.fbx"},
+        "Defeat":  {"file": "assets/animations/stock/female/Dying.fbx"},
+        "Attack":  {"file": "assets/animations/stock/female/Standing Melee Attack Horizontal.fbx"},
+        "Light":   {"file": "assets/animations/stock/female/Punch Combo.fbx"},
+        "Heavy":   {"file": "assets/animations/stock/female/Standing Melee Attack Downward.fbx"},
+        "Block":   {"file": "assets/animations/stock/female/Standing Block.fbx"},
+        "Victory": {"file": "assets/animations/stock/female/Victory Idle.fbx"},
+        "Cast":    {"file": "assets/animations/stock/female/Magic Spell Cast.fbx"}
+      }
+    }
+
+"anim" is optional (only when a file holds several animations). Mixamo files usually need no turn_y.

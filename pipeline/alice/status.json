@@ -1,0 +1,96 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-12 22:04:05",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/alice/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-12 22:04:10",
+      "seconds": 3.1,
+      "outputs": [
+        "pipeline/alice/work/inspect.json",
+        "pipeline/alice/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-12 22:04:13",
+      "seconds": 3.2,
+      "outputs": [
+        "pipeline/alice/work/alice_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-12 22:07:49",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/alice/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-12 22:13:11",
+      "seconds": 11.3,
+      "outputs": [
+        "assets/characters/alice/alice.glb",
+        "assets/characters/alice/alice.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-12 22:13:14",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/alice/alice_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-12 22:13:17",
+      "seconds": 3.5,
+      "outputs": [
+        "assets/characters/alice/alice_anims.res",
+        "assets/characters/alice/alice_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-12 22:13:20",
+      "seconds": 2.8,
+      "outputs": [
+        "pipeline/alice/work/logs/qa.log"
+      ]
+    },
+    "sheets": {
+      "done_at": "2026-12-12 22:13:47",
+      "seconds": 26.8,
+      "outputs": [
+        "pipeline/alice/work/sheets/Idle.png",
+        "pipeline/alice/work/sheets/Slash.png",
+        "pipeline/alice/work/sheets/Shoot.png",
+        "pipeline/alice/work/sheets/Defeat.png",
+        "pipeline/alice/work/sheets/Block.png",
+        "pipeline/alice/work/sheets/Shrug.png"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-12 22:13:47",
+      "seconds": 0.0,
+      "outputs": [
+        "content/skins/alice_default.tres"
+      ]
+    },
+    "shared": {
+      "done_at": "2026-12-12 22:13:58",
+      "seconds": 7.1,
+      "outputs": [
+        "assets/characters/alice/alice_imported.res"
+      ]
+    },
+    "stock": {
+      "done_at": "2026-12-12 22:15:48",
+      "seconds": 109.0,
+      "outputs": [
+        "assets/characters/alice/alice_stock.res"
+      ]
+    }
+  }
+}
