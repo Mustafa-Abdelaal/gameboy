@@ -156,6 +156,8 @@ extends Resource
 ## Text pop colors when a buff / debuff lands.
 @export var status_good_pop_color: Color
 @export var status_bad_pop_color: Color
+## Outline thickness of the status pop text, so it reads on any background.
+@export var status_pop_outline_size: int
 ## Number for a damage-over-time tick.
 @export var dot_color: Color
 ## Number for damage a shield soaked.

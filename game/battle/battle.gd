@@ -970,7 +970,7 @@ func _present(ev: BattleEvent) -> void:
 				fx.status_applied(views[ev.target.key], ev.target.key, effect)
 			_sfx(&"status_apply")
 			_sfx(&"buff_up" if effect.good else &"debuff_down")
-			_spawn_number(ev.target, effect.pop_label(), config.status_good_pop_color if effect.good else config.status_bad_pop_color, config.status_pop_font_size)
+			_spawn_number(ev.target, effect.pop_label(), config.status_good_pop_color if effect.good else config.status_bad_pop_color, config.status_pop_font_size, 1.0, config.status_pop_outline_size, false)
 			await _wait(config.hit_flash_duration)
 		BattleEvent.Type.STATUS_EXPIRED, BattleEvent.Type.STATUS_TICKED:
 			_status_chips(ev)
@@ -1386,19 +1386,19 @@ func _return_lunger() -> void:
 	_hide_banner()
 
 
-func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, pop := 1.0) -> void:
+func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, pop := 1.0, outline := -1, drift := true) -> void:
 	var label := Label.new()
 	label.text = text
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_color_override("font_outline_color", config.number_outline_color)
-	label.add_theme_constant_override("outline_size", config.number_outline_size)
+	label.add_theme_constant_override("outline_size", config.number_outline_size if outline < 0 else outline)
 	_number_layer.add_child(label)
 	var point := _camera.unproject_position(views[unit.key].number_anchor())
 	var start := point - label.get_combined_minimum_size() / 2.0  # tune-ok
 	label.position = start
-	fx.animate_number(label, start, pop, config.number_rise, config.number_float_time)
+	fx.animate_number(label, start, pop, config.number_rise, config.number_float_time, drift)
 
 
 func _refresh_turn_strip() -> void:

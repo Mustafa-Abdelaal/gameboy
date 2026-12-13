@@ -980,7 +980,7 @@ func apply_glow(env: Environment) -> void:
 ## Animates one floating damage (or heal, or status) number that the battle already added to the
 ## screen at `start`: pops with an overshoot, drifts along a slight arc, fades. Numbers landing
 ## together stagger and fan out; a crit settles from a hot color. Outline and soft shadow included.
-func animate_number(label: Label, start: Vector2, pop: float, rise: float, time: float) -> void:
+func animate_number(label: Label, start: Vector2, pop: float, rise: float, time: float, drift_sideways := true) -> void:
 	if _vfx == null:
 		label.position = start
 		label.create_tween().tween_property(label, "modulate:a", 0.0, time).finished.connect(label.queue_free)
@@ -993,6 +993,8 @@ func animate_number(label: Label, start: Vector2, pop: float, rise: float, time:
 	var delay := float(n) * _vfx.number_stagger
 	var side := -1.0 if n % 2 == 0 else 1.0  # tune-ok
 	var drift := side * (_vfx.number_arc + _vfx.number_jitter * float(n) * 0.5) + randf_range(-_vfx.number_jitter, _vfx.number_jitter)  # tune-ok
+	if not drift_sideways:
+		drift = 0.0
 	var final_color := label.get_theme_color("font_color")
 	label.add_theme_color_override("font_shadow_color", _vfx.number_shadow_color)
 	label.add_theme_constant_override("shadow_offset_x", int(_vfx.number_shadow_offset.x))

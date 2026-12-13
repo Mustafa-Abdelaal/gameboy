@@ -9,7 +9,7 @@
 [resource]
 script = ExtResource("1_bpres")
 id = &"battle"
-party_center = Vector3(-2.9, 0, -0.6)
+party_center = Vector3(-3.3, 0, -0.3)
 enemy_center = Vector3(6.6, 0, -6.2)
 party_slot_spacing = Vector3(1.5, 0, 1.5)
 enemy_slot_spacing = Vector3(3.3, 0, 0.8)
@@ -87,7 +87,7 @@ anim_hit = &"Hit_Chest"
 anim_defeat = &"Death01"
 anim_blend = 0.1
 model_tint_strength = 0.6
-back_row_offset = Vector3(-0.2, 0, -2.0)
+back_row_offset = Vector3(2.3, 0, -2.0)
 back_row_scale = 0.9
 swap_duration = 0.4
 back_card_size = Vector2(170, 64)
@@ -110,7 +110,8 @@ status_text_color = Color(1, 1, 1, 1)
 dot_color = Color(0.75, 0.35, 0.95, 1)
 shield_number_color = Color(0.5, 0.8, 1, 1)
 status_good_pop_color = Color(0.55, 1, 0.6, 1)
-status_bad_pop_color = Color(1, 0.5, 0.5, 1)
+status_bad_pop_color = Color(1, 0.302, 0.353, 1)
+status_pop_outline_size = 16
 default_hero_style = ExtResource("sty_h")
 default_enemy_style = ExtResource("sty_e")
 vfx = ExtResource("vfx_1")
