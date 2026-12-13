@@ -74,8 +74,9 @@ class Bracket extends Control:
 	func _draw() -> void:
 		var grow := breathe * _hud.bracket_pulse_amount
 		var rect := Rect2(Vector2.ONE * -grow, size + Vector2.ONE * grow * 2.0)  # tune-ok
-		var arm := _hud.bracket_length
-		var w := _hud.bracket_width
+		var selected := _color.is_equal_approx(_hud.bracket_picked_color)
+		var arm := _hud.bracket_selected_length if selected else _hud.bracket_length
+		var w := _hud.bracket_selected_width if selected else _hud.bracket_width
 		var corners := [
 			[rect.position, Vector2(1, 0), Vector2(0, 1)],
 			[rect.position + Vector2(rect.size.x, 0), Vector2(-1, 0), Vector2(0, 1)],

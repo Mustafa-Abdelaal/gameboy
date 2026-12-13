@@ -109,6 +109,9 @@ extends Resource
 @export_group("Target marks")
 @export var bracket_length: float
 @export var bracket_width: float
+## Stronger corners for the unit Enter will hit.
+@export var bracket_selected_width: float
+@export var bracket_selected_length: float
 @export var bracket_pad: float
 @export var bracket_pulse_time: float
 @export var bracket_pulse_amount: float
