@@ -39,6 +39,7 @@ The systems are far ahead of the look. Until one battle looks and feels like a f
 **no new gameplay systems**: the run, shop, back row and support zone stay frozen as they are.
 Work goes into art, animation, camera, effects, sound and UI polish for that one battle.
 How to run that work: the `production-director` skill. Plan and status: top of `docs/roadmap.md`.
+The owner's step-by-step for both workflows (a new character, and game work): `docs/workflows.md`.
 
 ## Working mode: decide, build, look
 
