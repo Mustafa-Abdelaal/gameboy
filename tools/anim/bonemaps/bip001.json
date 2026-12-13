@@ -1,0 +1,28 @@
+{
+ "name": "bip001",
+ "about": "3ds Max Biped skeleton (Bip001 Pelvis, Bip001 L UpperArm ...), used by Genshin Impact exports (Raiden Shogun, Alice, La Signora).",
+ "source_character": "raiden_shogun",
+ "map": {
+  "LeftShoulder": "Bip001 L Clavicle",
+  "LeftUpperArm": "Bip001 L UpperArm",
+  "LeftLowerArm": "Bip001 L Forearm",
+  "LeftHand": "Bip001 L Hand",
+  "LeftUpperLeg": "Bip001 L Thigh",
+  "LeftLowerLeg": "Bip001 L Calf",
+  "LeftFoot": "Bip001 L Foot",
+  "RightShoulder": "Bip001 R Clavicle",
+  "RightUpperArm": "Bip001 R UpperArm",
+  "RightLowerArm": "Bip001 R Forearm",
+  "RightHand": "Bip001 R Hand",
+  "RightUpperLeg": "Bip001 R Thigh",
+  "RightLowerLeg": "Bip001 R Calf",
+  "RightFoot": "Bip001 R Foot",
+  "RightIndexProximal": "Bip001 R Finger11",
+  "RightIndexIntermediate": "Bip001 R Finger12",
+  "Hips": "Bip001 Pelvis",
+  "Spine": "Bip001 Spine",
+  "Chest": "Bip001 Spine1",
+  "Neck": "Bip001 Neck",
+  "Head": "Bip001 Head"
+ }
+}
