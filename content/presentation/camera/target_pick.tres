@@ -4,13 +4,13 @@
 
 [resource]
 script = ExtResource("1")
-back = 5.5
-height = 5.0
-side = 5.3
-look_share = 0.7
-look_height = 0.5
-push = 0.6
-focus_share = 0.35
+back = 4.2
+height = 3.4
+side = 3.6
+look_share = 0.4
+look_height = -0.5
+push = 0.0
+focus_share = 0.1
 roll_degrees = 7.0
 fov = 40.0
 blend_time = 0.45
