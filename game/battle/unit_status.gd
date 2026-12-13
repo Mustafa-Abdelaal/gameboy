@@ -22,9 +22,9 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_config = config
 	_hud = config.hud
 	name = unit.key
-	custom_minimum_size.x = _hud.tag_width
+	custom_minimum_size.x = _hud.tag_width if unit.is_party() else _hud.enemy_tag_width
 	_name_label.text = unit.display_name
-	_name_label.add_theme_font_size_override("font_size", _hud.tag_name_font_size)
+	_name_label.add_theme_font_size_override("font_size", _hud.tag_name_font_size if unit.is_party() else _hud.enemy_tag_name_font_size)
 	_name_label.add_theme_constant_override("outline_size", _hud.tag_outline_size)
 	_hp_bar = TrailBar.new()
 	_hp_bar.setup(_hud, config.party_hp_color if unit.is_party() else config.enemy_hp_color, config.bar_background_color, _hud.tag_bar_height)

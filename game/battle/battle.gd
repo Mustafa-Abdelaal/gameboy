@@ -299,7 +299,7 @@ func _process(_delta: float) -> void:
 		elif unit.is_party() and unit.in_back_row:
 			raise = config.back_tag_lift + (unit.slot % 2) * config.back_tag_stagger  # tune-ok
 		elif not unit.is_party():
-			raise = (unit.slot % 2) * config.party_tag_stagger  # tune-ok
+			raise = _hud.enemy_tag_lift
 		statuses[key].follow(_camera.unproject_position(views[key].status_anchor()) - Vector2(0, raise))
 	_separate_tags()
 	_update_target_marks()
@@ -325,7 +325,13 @@ func _separate_tags() -> void:
 				var across := tag.position.x < other.position.x + other.size.x and other.position.x < tag.position.x + tag.size.x
 				var down := tag.position.y + tag.size.y + _hud.tag_gap > other.position.y and other.position.y + other.size.y + _hud.tag_gap > tag.position.y
 				if across and down:
-					tag.position.y = other.position.y - _hud.tag_gap - tag.size.y
+					# Resolve sideways first (away from the other tag), so tags stay on their own heads.
+					var tag_mid := tag.position.x + tag.size.x / 2.0  # tune-ok
+					var other_mid := other.position.x + other.size.x / 2.0  # tune-ok
+					if tag_mid >= other_mid:
+						tag.position.x = other.position.x + other.size.x + _hud.tag_gap
+					else:
+						tag.position.x = other.position.x - _hud.tag_gap - tag.size.x
 					moved = true
 		tag.position.y = maxf(tag.position.y, _hud.tag_min_top)
 		placed.append(tag)
@@ -550,7 +556,7 @@ func _start_wave() -> void:
 
 ## Endless: the notice at the start of each wave ("WAVE 3", or "BOSS WAVE"). It fades by itself.
 func _announce_wave() -> void:
-	_show_banner(config.boss_wave_banner_text if run.is_boss_wave() else config.wave_banner_text % run.wave)
+	_show_banner(config.boss_wave_banner_text if run.is_boss_wave() else config.wave_banner_text % run.wave, true)
 	var gen := _generation
 	await _wait(config.wave_banner_time)
 	if gen == _generation:
@@ -1961,8 +1967,9 @@ func _show_toast(text: String) -> void:
 
 
 ## The one notice style: a dark plate with a gold edge that slides down from above and fades in.
-func _show_banner(text: String) -> void:
+func _show_banner(text: String, wave := false) -> void:
 	_banner.text = text
+	_banner.add_theme_font_size_override("font_size", _hud.banner_font_size if wave else _hud.action_banner_font_size)
 	var center := _banner.get_parent() as Control
 	var top: float = _hud.banner_top_boss if _boss_hud != null else _hud.banner_top
 	if _banner_tween != null:

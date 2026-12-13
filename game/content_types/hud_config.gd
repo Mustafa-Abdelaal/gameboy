@@ -131,6 +131,12 @@ extends Resource
 @export var tag_gap: float
 @export var tag_min_top: float
 @export var tag_back_name_alpha: float
+## Enemy tags: narrower than the base width, smaller name, and how far above the model's head (pixels) they float.
+@export var enemy_tag_width: float
+@export var enemy_tag_name_font_size: int
+@export var enemy_tag_lift: float
+## Font size of the "Unit: Move" banner (the wave banner keeps banner_font_size).
+@export var action_banner_font_size: int
 
 @export_group("Banners")
 @export var banner_top: float
