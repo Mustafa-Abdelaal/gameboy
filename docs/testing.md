@@ -40,6 +40,28 @@ upgrade to the next GdUnit4 release that lists 4.8.
 GdUnit4 exit codes: 0 pass, 100 test failures, 101 warnings (orphan nodes or flaky tests,
 treated as failure), 105 script errors in tests.
 
+## Visual capture (no window on the desktop)
+
+Agents look at the game with screenshots and contact sheets. Both run the Linux Godot 4.8 in a
+virtual display (`xvfb-run`, 1920x1080), so nothing appears on the owner's Windows desktop and no
+window steals keyboard focus. Rendering is the normal Forward+ renderer on mesa's software Vulkan
+(lavapipe): same look as the real game, just slow.
+
+| Command | What it does | Time |
+|---|---|---|
+| `tools/screenshot.sh <out.png> [res://scene.tscn] [frames] [--autoplay=<n>]` | One 1920x1080 PNG | about 50 s |
+| `tools/capture_clip.sh <sheet.png> [action] [cells]` | Plays the battle by itself, records action number `action` from the moment it starts until it ends (cap 180 game frames, 30 per second), saves ONE grid PNG of `cells` numbered frames (default 16, 4 wide, 1920x1080). Prints which game frame and second each number is | about 80 s |
+| `tools/screenshot.sh --windowed ...` | Old route: Windows `Godot.exe` in a real window (steals focus, avoid) | fast |
+
+- One-time setup: the Linux binary `Godot_v4.8-stable_linux.x86_64` (same version as the Windows
+  one) in `~/.local/opt/godot/`, or point `GODOT_CAPTURE_BIN` at it. Needs `xvfb` and
+  `mesa-vulkan-drivers` installed.
+- Frames are deterministic (`--fixed-fps 30`); the ScreenshotTool autoload (`game/boot/screenshot_tool.gd`)
+  does the recording and the grid (digits drawn in the corner).
+- Differences from windowed: none seen in the picture. Timings are slow because everything is
+  computed on the CPU. Run captures in parallel only if you have cores to spare.
+- `verify.sh` stays headless with the Windows binary; captures are not part of it.
+
 ## Balance log (Run mode, 2026-12-12)
 
 The smart bot (buys cheapest, merges, equips weapons) won 100% of Short runs once the hub economy

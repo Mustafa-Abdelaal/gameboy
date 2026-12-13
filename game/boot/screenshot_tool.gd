@@ -5,16 +5,24 @@ extends Node
 ## viewport as a PNG, and quits. With --autoplay the battle scene plays n
 ## actions by itself first (it reads the arg); the screenshot waits until
 ## they are done, then waits the frames. Exit code 0 on success, 1 on failure.
-## Used by tools/screenshot.sh for visual checks; needs a real display.
+## Used by tools/screenshot.sh for visual checks; needs a display (tools/screenshot.sh
+## gives it an invisible one by default).
+##
+## Clip mode: `--clip=<sheet.png> --scene=... --autoplay=<n>` records frames of action n
+## (from the moment it starts until it ends, or --maxframes) and saves one numbered contact
+## sheet. Extra args: [--step=3] (keep every 3rd frame) [--cells=16] [--cols=4]
+## [--maxframes=180] [--cellw=480] [--fps=30]. Run with `--fixed-fps 30` so frames are deterministic.
+## Used by tools/capture_clip.sh.
 
 const DEFAULT_FRAMES := 10
 
 
 func _ready() -> void:
 	var args := _parse_user_args()
-	if not args.has("screenshot"):
-		return
-	_run.call_deferred(args)
+	if args.has("clip"):
+		_run_clip.call_deferred(args)
+	elif args.has("screenshot"):
+		_run.call_deferred(args)
 
 
 func _parse_user_args() -> Dictionary:
@@ -59,3 +67,104 @@ func _run(args: Dictionary) -> void:
 		return
 	print("screenshot: saved %s" % out_path)
 	get_tree().quit(0)
+
+
+# --- Clip mode ---------------------------------------------------------------
+
+## 3x5 digit shapes for the frame numbers (one string of 15 cells per digit).
+const _DIGITS := [
+	"111101101101111", "010110010010111", "111001111100111", "111001111001111",
+	"101101111001001", "111100111001111", "111100111101111", "111001001001001",
+	"111101111101111", "111101111001111",
+]
+
+
+func _run_clip(args: Dictionary) -> void:
+	var out_path: String = args["clip"]
+	var step := maxi(1, int(args.get("step", 3)))
+	var cells := maxi(1, int(args.get("cells", 16)))
+	var cols := maxi(1, int(args.get("cols", 4)))
+	var max_frames := int(args.get("maxframes", 180))
+	var cell_w := int(args.get("cellw", 480))
+	var fps := float(args.get("fps", 30))  # only for the time labels; match --fixed-fps
+	if args.has("scene"):
+		get_tree().change_scene_to_file(args["scene"])
+	var wanted: String = args.get("scene", "")
+	while get_tree().current_scene == null or \
+			(not wanted.is_empty() and get_tree().current_scene.scene_file_path != wanted):
+		await get_tree().process_frame
+	var scene := get_tree().current_scene
+	if scene == null or not scene.has_method("is_last_autoplay_action_running"):
+		printerr("clip: the scene is not a battle (needs --autoplay=<n>)")
+		get_tree().quit(1)
+		return
+	# Wait for the last autoplayed action to start (the earlier ones run fast, unrecorded).
+	while not scene.is_last_autoplay_action_running():
+		if not scene.is_autoplaying():
+			printerr("clip: autoplay ended before action %s started" % args.get("autoplay", "?"))
+			get_tree().quit(1)
+			return
+		await get_tree().process_frame
+	var shots: Array[Image] = []
+	var frame := 0
+	while scene.is_last_autoplay_action_running() and frame < max_frames:
+		if frame % step == 0:
+			await RenderingServer.frame_post_draw
+			var img := get_viewport().get_texture().get_image()
+			img.convert(Image.FORMAT_RGB8)
+			var cell_h := int(round(cell_w * float(img.get_height()) / img.get_width()))
+			img.resize(cell_w, cell_h, Image.INTERPOLATE_LANCZOS)
+			shots.append(img)
+		else:
+			await get_tree().process_frame
+		frame += 1
+	# Take `cells` evenly spaced shots if there are more.
+	var picked: Array[int] = []
+	if shots.size() <= cells:
+		for i in shots.size():
+			picked.append(i)
+	else:
+		for i in cells:
+			picked.append(int(round(i * (shots.size() - 1) / float(cells - 1))))
+	if picked.is_empty():
+		printerr("clip: no frames captured")
+		get_tree().quit(1)
+		return
+	var cw := shots[0].get_width()
+	var ch := shots[0].get_height()
+	var rows := int(ceil(picked.size() / float(cols)))
+	var sheet := Image.create(cw * cols, ch * rows, false, Image.FORMAT_RGB8)
+	sheet.fill(Color.BLACK)
+	var labels := PackedStringArray()
+	for k in picked.size():
+		var x := (k % cols) * cw
+		var y := (k / cols) * ch
+		sheet.blit_rect(shots[picked[k]], Rect2i(0, 0, cw, ch), Vector2i(x, y))
+		# Number k+1 in the corner; the game frame it shows is picked[k] * step.
+		_draw_number(sheet, k + 1, Vector2i(x + 6, y + 6))
+		sheet.fill_rect(Rect2i(x + cw - 1, y, 1, ch), Color(0, 0, 0))
+		labels.append("%d=frame %d (%.2fs)" % [k + 1, picked[k] * step,
+				picked[k] * step / fps])
+	var save_err := sheet.save_png(out_path)
+	if save_err != OK:
+		printerr("clip: could not save %s (error %d)" % [out_path, save_err])
+		get_tree().quit(1)
+		return
+	print("clip: saved %s (%d frames of %d recorded, action lasted %d game frames)" % [
+			out_path, picked.size(), shots.size(), frame])
+	print("clip: ", ", ".join(labels))
+	get_tree().quit(0)
+
+
+func _draw_number(img: Image, n: int, at: Vector2i) -> void:
+	const SCALE := 5
+	var text := str(n)
+	var w := text.length() * 4 * SCALE + SCALE
+	img.fill_rect(Rect2i(at.x - SCALE, at.y - SCALE, w + SCALE, 7 * SCALE + SCALE), Color(0, 0, 0, 1))
+	for ci in text.length():
+		var pattern: String = _DIGITS[int(text[ci])]
+		for i in 15:
+			if pattern[i] == "1":
+				var px := at.x + ci * 4 * SCALE + (i % 3) * SCALE
+				var py := at.y + (i / 3) * SCALE
+				img.fill_rect(Rect2i(px, py, SCALE, SCALE), Color(1, 0.9, 0.2))

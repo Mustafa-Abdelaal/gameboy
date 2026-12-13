@@ -557,6 +557,12 @@ func is_autoplaying() -> bool:
 	return _autoplaying
 
 
+## True while the LAST autoplayed action (number n of --autoplay=n) is being played, at
+## normal speed. tools/capture_clip.sh records exactly this stretch.
+func is_last_autoplay_action_running() -> bool:
+	return _autoplaying and _autoplay_left <= 0
+
+
 func is_end_screen_visible() -> bool:
 	return _end_screen.visible
 

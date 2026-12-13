@@ -43,15 +43,33 @@ The script must `extends SceneTree`, do its work in `_initialize()`, and call `q
 `tools/screenshot.sh <out.png> [res://scene.tscn] [frames]` starts the game with user args after
 `--` (`--screenshot=`, `--scene=`, `--frames=`). The `ScreenshotTool` autoload
 (`game/boot/screenshot_tool.gd`) opens the scene, waits the frames, saves the viewport, quits.
-- Needs a real display. Headless cannot render, so it is not part of verify.sh.
-- The PNG is window-sized: 1280x720 (the window size override in `project.godot`), while the
-  design resolution is 1920x1080 with `canvas_items` stretch.
+- Invisible by default: runs the Linux Godot (`~/.local/opt/godot/` or `$GODOT_CAPTURE_BIN`) under
+  `xvfb-run` with Forward+ on lavapipe (software Vulkan). No window on the owner's desktop, so no
+  focus stealing. About 50 s per shot. `--windowed` (first arg) is the old real-window route.
+- Headless cannot render, so this is not part of verify.sh.
+- The PNG is 1920x1080 (the script passes `--resolution 1920x1080`; the Windows window override
+  of 1280x720 only applies to the windowed route).
+- Motion: `tools/capture_clip.sh <sheet.png> [action] [cells]` makes one numbered contact sheet of
+  autoplay action number `action` (see docs/testing.md, "Visual capture").
 - Open the PNG with the Read tool to look at it.
 - A battle mid-fight: add `--autoplay=<n>` after the frames, e.g.
   `tools/screenshot.sh /tmp/mid.png res://game/battle/battle.tscn 2 --autoplay=5`. The battle
   plays n actions by itself (fast; the last one at normal speed), the tool waits for its
   `autoplay_finished` signal, then waits the frames. Few frames (2) keep the last damage
   numbers on screen. A large n (1000) plays to the end screen.
+
+## Visual capture gotchas
+- Never run the Windows `Godot.exe` windowed for captures; use the Linux binary under `xvfb-run -a`.
+- Harmless noise in the output: `TU: error ... freedreno ... VK_ERROR_INCOMPATIBLE_DRIVER` (Vulkan
+  probing a GPU that is not there; lavapipe is chosen anyway), `libasound`/`libpulse` missing and
+  "falling back to the dummy driver", and "ObjectDB instances were leaked" at exit.
+  `tools/lib_capture.sh` filters the audio ones. The line to check is
+  `Vulkan ... Forward+ - Using Device #0: ... llvmpipe`.
+- The Linux binary does not rewrite `*.import`, `*.uid` or `project.godot` (checked with
+  `git status` before and after).
+- Clip frames need `--fixed-fps 30` (the script sets it); the last autoplayed action runs at normal
+  speed, earlier ones are time-scaled and not recorded.
+- 4 CPU cores: a clip uses them all (about 80 s); don't start two at once.
 
 ## Reading Godot errors
 - `SCRIPT ERROR: Parse Error: <message>` followed by `at: GDScript::reload (res://path.gd:LINE)`:
