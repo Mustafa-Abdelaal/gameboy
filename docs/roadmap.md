@@ -8,8 +8,8 @@ The game's systems are far ahead of its look: mannequins and shape-built enemies
 
 | Phase | What it delivers | Status |
 |---|---|---|
-| A Direction (owner, no AI) | `docs/art/target.md` filled in, 5 to 10 reference stills in `docs/art/reference/`, the beat sheet for one attack | **next, needs the owner** |
-| B Make the battle tunable | One Opus planning session writes `docs/specs/07-golden-stage.md`: split `battle.gd` into a cue player, a camera director, a HUD scene and a boss presentation; one AnimationPlayer sequence per move archetype with call-method cue tracks (contact, hitstop(tier), shake(tier), vfx, sfx, cam(shot)). Tuning tools come FIRST: slow motion keys (0.25x and 0.1x), replay last action, pause and single-step, debug sliders for hit-stop, shake and blend. One hit-stop system, not two. Overlapping beats | planned |
+| A Direction (owner, no AI) | `docs/art/target.md` filled in, 5 to 10 reference stills in `docs/art/reference/`, the beat sheet for one attack | done (2026-12-13) |
+| B Make the battle tunable | One Opus planning session writes `docs/specs/07-golden-stage.md`: split `battle.gd` into a cue player, a camera director, a HUD scene and a boss presentation; one AnimationPlayer sequence per move archetype with call-method cue tracks (contact, hitstop(tier), shake(tier), vfx, sfx, cam(shot)). Tuning tools come FIRST: slow motion keys (0.25x and 0.1x), replay last action, pause and single-step, debug sliders for hit-stop, shake and blend. One hit-stop system, not two. Overlapping beats. Plan: `docs/specs/07-golden-stage.md` (six jobs) | **in progress** |
 | C One perfect attack | One hero, one enemy, one basic attack. The owner tunes it by playing; the AI fills gaps, one item per session | planned |
 | D The golden battle | Copy the sequence to the other archetypes, then ultimate, enemy turn, defeat, victory, next wave | planned |
 | E Prove the swap | A second backdrop and a second ready character with zero code change. Only then unfreeze the run and shop | planned |

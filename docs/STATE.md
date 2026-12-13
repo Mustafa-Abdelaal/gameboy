@@ -11,22 +11,24 @@ Setup on a new PC (Godot path, `GODOT_BIN`): `docs/handoffs/START-HERE.md`.
 - Battle layout: three-quarter camera from behind-left, heroes lower-left, enemies upper-right, several visual-qa rounds (latest commit: battle polish).
 - Welt character (in progress on the model session): see `docs/pipeline/welt-journey.md`.
 
+- Phase A (2026-12-13): the owner filled in `docs/art/target.md` (look, camera, UI, effect loudness, pace budget, reaction references, sword-slash beat sheet) with stills in `docs/art/reference/`.
+- Phase B plan (2026-12-13): `docs/specs/07-golden-stage.md`, six jobs in order.
+
 ## Next
-1. Phase A of the golden battle (`docs/roadmap.md`): the owner fills in `docs/art/target.md`, drops 5-10 reference stills in `docs/art/reference/`, and writes the beat sheet for one attack. Needs the owner, no AI.
-2. Phase B: one Opus planning session writes `docs/specs/07-golden-stage.md` (cue player, camera director, HUD scene, boss presentation, tuning tools first).
+1. Phase B, job 1 of `docs/specs/07-golden-stage.md`: the battle clock (slow motion, pause, single-step) and one hit-stop system.
+2. Then jobs 2 (rehearsal mode) and 3 (move timeline and cue player). After job 3, phase C can start.
 
 ## Freeze
 No new waves, bosses, systems, run or shop work until phase E of the roadmap is proven.
 
 ## Open questions for the owner
-- Art target: palette, lighting mood, camera style, UI style, how loud VFX are, pace budget (all in `docs/art/target.md`).
 - Run balance numbers (`content/run/run.tres`) are placeholders; the boss is the wall in short runs (47% win rate in the bot sim).
-- Three known verify failures exist from before this restructuring; not looked at yet.
+- Known verify failures (2026-12-13), most likely from the model session's unsaved work: archer import has duplicate clip names; three tests fail (hero attack tweak, endless autoplay run, three-copies merge). Listed in `docs/specs/07-golden-stage.md`.
 
 ## Shot list (current: none started)
 Phase C picks one item at a time, one fresh session per item. Each has a done-check.
 | # | Item | Done-check | Status |
 |---|---|---|---|
-| 1 | One attack beat sheet (frames for wind-up, travel, contact, hold, reaction, return, camera) | Owner approves the sheet | waiting for phase A |
+| 1 | One attack beat sheet (frames for wind-up, travel, contact, hold, reaction, return, camera) | Owner approves the sheet | done: the sword-slash sheet in `docs/art/target.md` |
 | 2 | Move sequence as one AnimationPlayer with cue tracks | Plays in slow motion, contact frame lands where the sheet says | blocked on phase B |
 | 3 | Tuning tools (slow motion, replay last action, single-step, sliders) | Owner can scrub the attack in the running game | blocked on phase B |
