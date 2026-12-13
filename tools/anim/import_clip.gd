@@ -4,7 +4,7 @@ extends SceneTree
 ## Use tools/anim/import_clip.sh (it checks the file type and converts paths). Args after "--":
 ##   --character=<id> --file=<res:// path or absolute path> [--name=ClipName] [--loop=1]
 ##   [--no-root-motion=1] [--bonemap=<json>] [--trim=start,end] [--anim=<animation name in the file>]
-##   [--fingers=1] [--source-turn-y=<degrees>] [--model=res://x.tscn] [--out-lib=res://x.res]
+##   [--fingers=1] [--fps=30] [--no-extra-bones=1] [--exclude-bones=ClothBack,Hair] [--source-turn-y=<degrees>] [--model=res://x.tscn] [--out-lib=res://x.res]
 ##   [--in-place=1] (hips never move sideways: for clips that walk out and back, e.g. Mixamo entrances)
 ##   [--no-attach=1] [--no-record=1] [--library=<name>]  (library name: imported by default; stock = assets/characters/<id>/<id>_stock.res)
 ##
@@ -459,6 +459,29 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 			dropped.append(h)
 	if not dropped.is_empty():
 		warnings.append("the file has bones our character lacks (not copied): " + ", ".join(dropped))
+	# same skeleton (the clip was made for this very rig, e.g. HSR exports): every other bone that exists
+	# under the same name in both (coat, hair, belts, twist bones, face) is copied with the same formula and no swing correction
+	var extra := {}    # our bone index -> source bone index
+	if not _flag("no-extra-bones"):
+		# our humanoid bones carry Godot's names (Hips, LeftUpperArm...); the file's are in the bone map. The others match by name.
+		var found := {}   # our bone index -> source bone index
+		for i in t_n:
+			var hh: String = rig.hname.get(i, "")
+			var si := int(smap[hh]) if hh != "" and smap.has(hh) else s_skel.find_bone(rig.names[i])
+			if si >= 0:
+				found[i] = si
+		if found.size() == t_n and s_skel.get_bone_count() == t_n:
+			for i in t_n:
+				var hh: String = rig.hname.get(i, "")
+				if hh != "" and copy.has(hh):
+					continue
+				extra[i] = found[i]
+			print("same skeleton: copying %d more bones by name (%d humanoid + %d = %d)" % [extra.size(), copy.size(), extra.size(), copy.size() + extra.size()])
+	var x_srw := {}
+	var x_trw := {}
+	for i in extra:
+		x_srw[i] = sq * _rot(s_rest[extra[i]].basis)
+		x_trw[i] = tq * _rot(rig.rest_g[i].basis)
 	# C: swing that turns our rest bone direction onto the source rest direction
 	var c_of := {}
 	for h in copy:
@@ -495,7 +518,8 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 
 	# sample times
 	var span := t1 - t0
-	var n := maxi(int(ceil(span * FPS)), 1)
+	var fps := float(args.get("fps", FPS))
+	var n := maxi(int(ceil(span * fps)), 1)
 	var times: Array[float] = []
 	for i in n + 1:
 		times.append(minf(span * float(i) / float(n), span))
@@ -532,6 +556,11 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 				var d_q: Quaternion = (aw[h] as Quaternion) * (s_rw[h] as Quaternion).inverse()
 				var want_w: Quaternion = d_q * (c_of[h] as Quaternion) * (t_rw[h] as Quaternion)
 				g_q[i] = tq.inverse() * want_w
+				lq[i] = gpq.inverse() * g_q[i]
+			elif extra.has(i):
+				var xq: Quaternion = sq * _rot(sg[extra[i]].basis)
+				var xd: Quaternion = xq * (x_srw[i] as Quaternion).inverse()
+				g_q[i] = tq.inverse() * (xd * (x_trw[i] as Quaternion))
 				lq[i] = gpq.inverse() * g_q[i]
 			else:
 				lq[i] = _rot(rig.rest_local[i].basis)
@@ -570,9 +599,17 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 	anim.track_set_interpolation_type(tp, Animation.INTERPOLATION_LINEAR)
 	for ti in times.size():
 		anim.position_track_insert_key(tp, times[ti], hips_local[ti])
+	# bones whose name starts with one of these are not keyed (runtime spring bones drive them, see SkirtPhysicsData)
+	var exclude: PackedStringArray = String(args.get("exclude-bones", "")).split(",", false)
 	for i in t_n:
 		var h: String = rig.hname.get(i, "")
-		if h == "" or not copy.has(h):
+		if not extra.has(i) and (h == "" or not copy.has(h)):
+			continue
+		var skip := false
+		for pre in exclude:
+			if extra.has(i) and String(rig.names[i]).begins_with(pre):
+				skip = true
+		if skip:
 			continue
 		var tr := anim.add_track(Animation.TYPE_ROTATION_3D)
 		anim.track_set_path(tr, "%s:%s" % [skel_path, rig.names[i]])
@@ -582,6 +619,9 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 			var q: Quaternion = frames_q[ti][i]
 			if ti > 0 and prev.dot(q) < 0.0:
 				q = -q
+			if ti == times.size() - 1 and ti > 0 and _flag("loop"):
+				var q0: Quaternion = frames_q[0][i]   # a loop closes exactly (cloth and hair drift a little)
+				q = q0 if prev.dot(q0) >= 0.0 else -q0
 			prev = q
 			anim.rotation_track_insert_key(tr, times[ti], q)
 	return {"anim": anim, "frames": times.size(), "warnings": warnings}
@@ -871,7 +911,7 @@ func _record(cid: String, clip_name: String, file: String, anim_name: StringName
 			data = parsed
 	var src := String(args.get("source-label", file))
 	var opts := {}
-	for k in ["library", "loop", "no-root-motion", "in-place", "bonemap", "trim", "anim", "fingers", "source-turn-y"]:
+	for k in ["library", "loop", "no-root-motion", "in-place", "bonemap", "trim", "anim", "fingers", "source-turn-y", "fps", "no-clearance", "exclude-bones"]:
 		if args.has(k):
 			opts[k] = args[k]
 	var tool := "import_vmd.sh" if file.get_extension().to_lower() == "json" else "import_clip.sh"

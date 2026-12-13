@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://assets/characters/welt/welt.glb" id="1_glb"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/welt/welt_anims.res" id="2_lib"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/welt/welt_imported.res" id="3_imported"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/welt/welt_reset.res" id="9_reset"]
 
 [node name="WeltModel" type="Node3D"]
 
@@ -12,5 +13,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 [node name="Rig" parent="Wrap" instance=ExtResource("1_glb")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Wrap/Rig"]
+libraries/ = ExtResource("9_reset")
+deterministic = true
 libraries/custom = ExtResource("2_lib")
 libraries/imported = ExtResource("3_imported")

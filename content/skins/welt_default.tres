@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/welt/welt_model.tscn" id="m"]
 [ext_resource type="PackedScene" path="res://assets/weapons/welt_cane/welt_cane.tscn" id="w_cane"]
+[ext_resource type="Resource" path="res://content/presentation/welt_cloth.tres" id="cloth"]
 
 [resource]
 script = ExtResource("script")
@@ -20,8 +21,11 @@ move_anims = {
 &"welt_light": [&"imported/Ani_MazeAttack01"],
 &"welt_heavy": [&"imported/Ani_Skill02"],
 &"welt_ultimate": [&"imported/Ani_Skill03"],
-&"welt_assist": [&"imported/Ani_MazeSkill01"]
+&"welt_assist": [&"imported/Ani_MazeSkill01"],
+&"welt_signature": [&"imported/Ani_Skill02"],
+&"welt_support": [&"imported/Ani_Skill01_Ready"]
 }
 weapon_scene = ExtResource("w_cane")
-weapon_offset = Vector3(-0.048, 0.109, 0.013)
-weapon_rotation_degrees = Vector3(-54, 48, -2)
+weapon_offset = Vector3(0.102, 0.04, 0.013)
+weapon_rotation_degrees = Vector3(0, 40, -90)
+skirt_physics = ExtResource("cloth")

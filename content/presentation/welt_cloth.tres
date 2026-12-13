@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkirtPhysicsData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skirt_physics_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+chains = Array[Dictionary]([{
+"drag": 0.3, "end": &"ClothBack4_JNT", "gravity": 0.6, "radius": 0.03, "root": &"ClothBack1_JNT", "stiffness": 0.5
+}])
+gravity_direction = Vector3(0, -1, 0)
+end_bone_length = 0.0
+colliders = Array[Dictionary]([])

@@ -2,7 +2,7 @@
 """Port a pack of animations (many clips) onto one of our characters with ONE command. Run it through tools/anim/port_pack.sh.
 
     tools/anim/port_pack.sh <id> <file or folder> [--only A,B,C] [--share] [--loop-auto] [--library NAME] [--bonemap FILE]
-                            [--rig RIGGED.GLB] [--out-dir DIR] [--no-overview] [--rows N]
+                            [--rig RIGGED.GLB] [--out-dir DIR] [--fingers] [--fps N] [--exclude-bones A,B] [--no-clearance] [--no-overview] [--rows N]
 
 What it does: reads the skeleton of the source, finds its bone map from the templates in tools/anim/bonemaps/
 (tools/anim/match_bonemap.py), imports the clips in ONE Godot run per source file (tools/anim/import_clips_batch.gd),
@@ -71,7 +71,7 @@ def find_model(cid):
     return None
 
 
-def collect_sources(src, cid, outdir, rig=None):
+def collect_sources(src, cid, outdir, rig=None, fps=None):
     """Returns [(file path, pack name)]. Unity .anim files are converted to one .glb first."""
     if os.path.isdir(src):
         files = sorted(f for ext in ("glb", "fbx", "gltf") for f in glob.glob(os.path.join(src, "**", "*." + ext), recursive=True))
@@ -87,7 +87,7 @@ def collect_sources(src, cid, outdir, rig=None):
             sys.exit(2)
         out = os.path.join(outdir, pack + "_converted.glb")
         say("Converting %d Unity .anim file(s) to one .glb ..." % len(anims))
-        r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools", "anim", "unity_anim_to_glb.py"), rigged, out] + anims,
+        r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools", "anim", "unity_anim_to_glb.py"), rigged, out] + (["--fps", str(fps)] if fps else []) + anims,
                            capture_output=True, text=True)
         if r.returncode != 0 or not os.path.exists(out):
             say("FAIL: unity_anim_to_glb.py failed:\n" + (r.stdout + r.stderr)[-1500:])
@@ -117,16 +117,20 @@ def parse_qa(text):
 
 def main(argv):
     pos, opt = [], {"only": None, "share": False, "loop_auto": False, "library": "imported", "bonemap": None,
-                    "out_dir": None, "overview": True, "rows": 10, "rig": None}
+                    "out_dir": None, "overview": True, "rows": 10, "rig": None, "fingers": False, "fps": None, "exclude_bones": None, "no_clearance": False}
     i = 0
     while i < len(argv):
         a = argv[i]
-        if a in ("--only", "--library", "--bonemap", "--out-dir", "--rows", "--rig") and i + 1 < len(argv):
+        if a in ("--only", "--library", "--bonemap", "--out-dir", "--rows", "--rig", "--fps", "--exclude-bones") and i + 1 < len(argv):
             opt[a[2:].replace("-", "_")] = argv[i + 1]
             i += 2
             continue
         if a == "--share":
             opt["share"] = True
+        elif a == "--fingers":
+            opt["fingers"] = True
+        elif a == "--no-clearance":
+            opt["no_clearance"] = True
         elif a == "--loop-auto":
             opt["loop_auto"] = True
         elif a == "--no-overview":
@@ -154,7 +158,7 @@ def main(argv):
         say("FAIL: --out-dir must be inside the project (Godot has to read the spec files there).")
         return 2
     os.makedirs(outdir, exist_ok=True)
-    sources, pack = collect_sources(src, cid, outdir, opt["rig"])
+    sources, pack = collect_sources(src, cid, outdir, opt["rig"], opt["fps"])
     if not sources:
         say("FAIL: no .glb, .fbx, .gltf or .anim files in " + src)
         return 2
@@ -164,6 +168,21 @@ def main(argv):
             dst = os.path.join(outdir, "src", os.path.basename(f))
             shutil.copy(f, dst)
             sources[n] = (dst, pk)
+    # per-clip root motion table in pipeline/<id>/manifest.json: {"root_motion": {"Ani_Hit_L": false, "Ani_Die": true}}.
+    # An entry there wins over the name pattern below (false = remove the travel, true = keep it).
+    try:
+        rm_table = json.load(open(os.path.join(ROOT, "pipeline", cid, "manifest.json"))).get("root_motion", {})
+    except (OSError, ValueError):
+        rm_table = {}
+    # per-clip trim in the manifest: {"trim": {"Ani_Skill03": "3.3,4.8"}} (seconds, start,end); marks must be written in the trimmed time
+    try:
+        trim_table = json.load(open(os.path.join(ROOT, "pipeline", cid, "manifest.json"))).get("trim", {})
+    except (OSError, ValueError):
+        trim_table = {}
+    try:
+        manifest_exclude = json.load(open(os.path.join(ROOT, "pipeline", cid, "manifest.json"))).get("exclude_bones", [])
+    except (OSError, ValueError):
+        manifest_exclude = []
     only = [o.strip().lower() for o in opt["only"].split(",")] if opt["only"] else None
     library = opt["library"]
     rows = []          # one dict per clip
@@ -203,7 +222,15 @@ def main(argv):
             used_names.add(name)
             loop = bool(opt["loop_auto"] and LOOP_RE.search(a if len(anims) > 1 else stem))
             nroot = bool(TRAVEL_RE.search(a if len(anims) > 1 else stem) or loop)
-            clips.append({"anim": a, "name": name, "loop": loop, "no_root_motion": nroot})
+            key = a if len(anims) > 1 else stem
+            if key in rm_table:
+                nroot = not bool(rm_table[key])
+            elif name in rm_table:
+                nroot = not bool(rm_table[name])
+            clip_entry = {"anim": a, "name": name, "loop": loop, "no_root_motion": nroot}
+            if key in trim_table or name in trim_table:
+                clip_entry["trim"] = trim_table.get(key, trim_table.get(name))
+            clips.append(clip_entry)
         if not clips and only:
             continue
         if not clips:
@@ -212,6 +239,16 @@ def main(argv):
         spec = {"character": cid, "file": res(path), "bonemap": res(bm_path), "library": library,
                 "source_label": os.path.relpath(os.path.abspath(path), ROOT) if not os.path.relpath(path, ROOT).startswith("..") else path,
                 "clips": clips}
+        if opt["fingers"]:
+            spec["fingers"] = True
+        if opt["fps"]:
+            spec["fps"] = float(opt["fps"])
+        if opt["exclude_bones"]:
+            spec["exclude_bones"] = opt["exclude_bones"].split(",")
+        elif manifest_exclude:
+            spec["exclude_bones"] = manifest_exclude
+        if opt["no_clearance"]:
+            spec["no_clearance"] = True
         spec_p, rep_p, log_p = (os.path.join(outdir, "%s_%s" % (clean_name(stem), x)) for x in ("spec.json", "report.json", "import.log"))
         json.dump(spec, open(spec_p, "w"), indent=1)
         say("Importing %d clip(s) of %s into library '%s' ..." % (len(clips), os.path.basename(path), library))

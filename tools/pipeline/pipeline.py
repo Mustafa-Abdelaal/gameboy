@@ -666,17 +666,24 @@ def write_model_scene(cid, m):
     # clips imported from other files (tools/anim/import_clip.sh) live in their own library, kept across 'anims'
     imp = adir(cid, cid + "_imported.res")
     has_imp = os.path.exists(imp)
+    # deterministic mode: every clip blends from the RESET pose (library made by tools/anim/make_reset.gd; manifest "deterministic": true)
+    rst = adir(cid, cid + "_reset.res")
+    has_rst = bool(m.get("deterministic")) and os.path.exists(rst)
     lines = ['[gd_scene format=3]', '',
              '[ext_resource type="PackedScene" path="%s" id="1_glb"]' % res(glb)]
     if has_lib:
         lines.append('[ext_resource type="AnimationLibrary" path="%s" id="2_lib"]' % res(lib))
     if has_imp:
         lines.append('[ext_resource type="AnimationLibrary" path="%s" id="3_imported"]' % res(imp))
+    if has_rst:
+        lines.append('[ext_resource type="AnimationLibrary" path="%s" id="9_reset"]' % res(rst))
     lines += ['', '[node name="%sModel" type="Node3D"]' % m["display_name"].replace(" ", ""), '',
               '[node name="Wrap" type="Node3D" parent="."]',
               'transform = Transform3D(%g, 0, 0, 0, %g, 0, 0, 0, %g, 0, 0, 0)' % (s, s, s), '',
               '[node name="Rig" parent="Wrap" instance=ExtResource("1_glb")]', '',
               '[node name="AnimationPlayer" type="AnimationPlayer" parent="Wrap/Rig"]']
+    if has_rst:
+        lines += ['libraries/ = ExtResource("9_reset")', 'deterministic = true']
     if has_lib:
         lines.append('libraries/custom = ExtResource("2_lib")')
     if has_imp:
@@ -806,6 +813,31 @@ def cmd_wire(cid, args):
         if kind in clips:
             names = ", ".join('&"%s"' % (c if "/" in c else "custom/" + c) for c in clips[kind])
             move_lines.append('&"%s": [%s]' % (mid, names))
+    anim_lines = ['anim_idle = &"custom/Idle"', 'anim_attack = &"custom/Slash"',
+                  'anim_hit = &"custom/Hit"', 'anim_defeat = &"custom/Defeat"']
+    move_block = ("move_anims = {\n" + ",\n".join(move_lines) + "\n}") if move_lines else ""
+    # Keep what is already in the skin: hand-set clips (anim_*), the per-move clips (move_anims) and the weapon
+    # (weapon_*). Without this, running wire again would replace a hand-tuned character (Welt) with generic custom/* clips.
+    path = os.path.join("content", "skins", cid + "_default.tres")
+    if os.path.exists(path):
+        old = open(path).read()
+        kept = dict(re.findall(r"^(anim_\w+) = (.+)$", old, re.M))
+        if kept:
+            anim_lines = ["%s = %s" % (k, v) for k, v in kept.items()]
+        mm = re.search(r"^move_anims = \{.*?^\}", old, re.M | re.S)
+        if mm:
+            move_block = mm.group(0)
+        if not m.get("weapons", {}).get("right", {}).get("scene"):
+            wm = re.search(r'^weapon_scene = ExtResource\("(\w+)"\)', old, re.M)
+            em = re.search(r'^\[ext_resource type="PackedScene" path="res://([^"]+)" id="%s"\]' % wm.group(1), old, re.M) if wm else None
+            if em:
+                ext.append(("PackedScene", em.group(1), "weapon"))
+                props.append('weapon_scene = ExtResource("weapon")')
+                for k in ("weapon_offset", "weapon_rotation_degrees"):
+                    km = re.search(r"^%s = .+$" % k, old, re.M)
+                    if km:
+                        props.append(km.group(0))
+        say("Kept the clips, move clips and weapon already in %s." % path)
     out = ['[gd_resource type="Resource" script_class="SkinData" format=3]', '']
     out.append('[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]')
     for typ, p, i in ext:
@@ -815,11 +847,9 @@ def cmd_wire(cid, args):
             'model_scene = ExtResource("m")',
             'tint_model = %s' % ("true" if m.get("tint_model") else "false")]
     out += props
-    out += ['anim_idle = &"custom/Idle"', 'anim_attack = &"custom/Slash"',
-            'anim_hit = &"custom/Hit"', 'anim_defeat = &"custom/Defeat"']
-    if move_lines:
-        out.append("move_anims = {\n" + ",\n".join(move_lines) + "\n}")
-    path = os.path.join("content", "skins", cid + "_default.tres")
+    out += anim_lines
+    if move_block:
+        out.append(move_block)
     with open(path, "w") as f:
         f.write("\n".join(out) + "\n")
     say("Wrote %s." % path)

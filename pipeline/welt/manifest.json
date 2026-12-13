@@ -7,16 +7,16 @@
   "tint_model": false,
   "weapons": {
     "right": {
-      "scene": "",
+      "scene": "res://assets/weapons/welt_cane/welt_cane.tscn",
       "offset": [
-        0,
-        0,
-        0
+        0.102,
+        0.04,
+        0.013
       ],
       "rotation": [
         0,
-        0,
-        0
+        40,
+        -90
       ]
     },
     "left": {
@@ -35,5 +35,20 @@
   },
   "effect_style": "",
   "clips": {},
-  "overrides": {}
+  "overrides": {},
+  "root_motion": {
+    "Ani_MazeSkill01": false,
+    "Ani_Hit_L": false,
+    "Ani_Skill03": false,
+    "Ani_Die": true
+  },
+  "deterministic": true,
+  "trim": {
+    "Ani_Skill03": "3.3,4.8",
+    "Ani_Hit_L": "0.05,1.08",
+    "Ani_MazeSkill01": "0.05,4.867"
+  },
+  "exclude_bones": [
+    "ClothBack"
+  ]
 }

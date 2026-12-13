@@ -65,6 +65,12 @@ func _batch() -> void:
 			_cur_args["trim"] = String(c["trim"])
 		if c.has("turn_y"):
 			_cur_args["source-turn-y"] = str(c["turn_y"])
+		if spec.get("fingers", false):
+			_cur_args["fingers"] = "1"
+		if spec.has("fps"):
+			_cur_args["fps"] = str(spec["fps"])
+		if spec.has("exclude_bones"):
+			_cur_args["exclude-bones"] = ",".join(PackedStringArray(spec["exclude_bones"]))
 		if spec.get("no_clearance", false):
 			_cur_args["no-clearance"] = "1"
 		print("--- clip ", c["name"], " (", c["anim"], ")")
