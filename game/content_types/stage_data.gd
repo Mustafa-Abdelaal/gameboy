@@ -17,6 +17,10 @@ extends Resource
 @export var sun_energy: float = 1.0
 ## Sun direction as a turn in degrees: x = how steeply it points down (negative), y = around.
 @export var sun_angle_degrees: Vector2 = Vector2(-50, -30)  # tune-ok
+## A second light from the far side that outlines characters against the floor (energy 0 = none).
+@export var rim_color: Color = Color(0.5, 0.8, 0.9)  # tune-ok
+@export var rim_energy: float = 0.0
+@export var rim_angle_degrees: Vector2 = Vector2(-25, 160)  # tune-ok
 ## Glow strength on bright and glowing things (0 = off).
 @export var glow: float = 0.0
 

@@ -12,6 +12,13 @@ static func build(data: StageData, root: Node3D, world_env: WorldEnvironment, su
 	sun.light_color = data.sun_color
 	sun.light_energy = data.sun_energy
 	sun.rotation_degrees = Vector3(data.sun_angle_degrees.x, data.sun_angle_degrees.y, 0.0)
+	if data.rim_energy > 0.0:
+		var rim := DirectionalLight3D.new()
+		rim.name = "RimLight"
+		rim.light_color = data.rim_color
+		rim.light_energy = data.rim_energy
+		rim.rotation_degrees = Vector3(data.rim_angle_degrees.x, data.rim_angle_degrees.y, 0.0)
+		root.add_child(rim)
 	root.add_child(_floor(data))
 	for prop in data.props:
 		if prop != null:
