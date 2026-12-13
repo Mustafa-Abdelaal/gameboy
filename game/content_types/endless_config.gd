@@ -31,6 +31,9 @@ extends Resource
 ## Enemy attack is multiplied by this once per wave after the first (compounding).
 @export var attack_growth: float = 1.0
 @export var pool: Array[EndlessPoolRow] = []
+## The repeating wave pattern (entry 1 = wave 1, then it loops). Empty = every wave is
+## `wave_size()` normal enemies, as before.
+@export var pattern: Array[EndlessWaveEntry] = []
 ## Battle environments, used in turn by wave (wave 1 = the first). Empty = the plain look.
 @export var stages: Array[StageData] = []
 

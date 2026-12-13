@@ -116,6 +116,11 @@ extends Resource
 ## Short pause after each action so the player can read it.
 @export var after_action_pause: float
 @export var toast_duration: float
+## Endless mode: the notice shown at the start of each wave. "%d" is the wave number.
+@export var wave_banner_text: String
+@export var boss_wave_banner_text: String
+## How long the wave notice stays before it fades.
+@export var wave_banner_time: float
 ## How much faster everything runs during --autoplay (and in the scene test).
 @export var autoplay_time_scale: float
 

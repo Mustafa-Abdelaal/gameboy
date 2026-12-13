@@ -219,6 +219,22 @@ static func _check_endless(c: EndlessConfig, problems: PackedStringArray) -> voi
 			first_wave_rows += 1
 	if not c.pool.is_empty() and first_wave_rows == 0:
 		problems.append("%s: no pool row is available in wave 1" % label)
+	for i in c.pattern.size():
+		var entry := c.pattern[i]
+		if entry == null:
+			problems.append("%s: pattern entry %d is empty" % [label, i + 1])
+			continue
+		if entry.normal_count < 0 or entry.boss_count < 0 or entry.normal_count + entry.boss_count < 1:
+			problems.append("%s: pattern entry %d needs at least one enemy and no negative counts" % [label, i + 1])
+		if entry.boss_count > 0 and entry.boss_pool.is_empty():
+			problems.append("%s: pattern entry %d has bosses but an empty boss_pool" % [label, i + 1])
+		if entry.boss_pool.has(null):
+			problems.append("%s: pattern entry %d: boss_pool has an empty slot" % [label, i + 1])
+		for boss in entry.boss_pool:
+			if boss != null and boss.phases.is_empty():
+				problems.append("%s: pattern entry %d: '%s' has no phases, so it is not a boss" % [label, i + 1, boss.id])
+		if entry.boss_hp_mult <= 0.0 or entry.boss_attack_mult <= 0.0:
+			problems.append("%s: pattern entry %d: boss multipliers must be above 0" % [label, i + 1])
 	if c.reward_every_waves < 1:
 		problems.append("%s: reward_every_waves must be at least 1" % label)
 	if c.cards_offered < 2:
@@ -750,6 +766,7 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		"lunge_return_duration": p.lunge_return_duration, "hit_flash_duration": p.hit_flash_duration,
 		"hp_bar_duration": p.hp_bar_duration, "number_float_time": p.number_float_time,
 		"defeat_duration": p.defeat_duration, "toast_duration": p.toast_duration,
+		"wave_banner_time": p.wave_banner_time,
 		"number_font_size": p.number_font_size, "crit_font_size": p.crit_font_size,
 		"turn_preview_count": p.turn_preview_count, "back_row_scale": p.back_row_scale,
 		"swap_duration": p.swap_duration,

@@ -51,6 +51,25 @@ func wave_size(wave_number: int) -> int:
 	return mini(config.wave_size_start + extra, config.wave_size_cap)
 
 
+## The pattern entry for a wave (the pattern loops); null when there is no pattern.
+func entry_for(wave_number: int) -> EndlessWaveEntry:
+	if config.pattern.is_empty():
+		return null
+	return config.pattern[posmod(wave_number - 1, config.pattern.size())]
+
+
+## True when the wave (default: the current one) has a boss.
+func is_boss_wave(wave_number: int = -1) -> bool:
+	var entry := entry_for(wave if wave_number < 0 else wave_number)
+	return entry != null and entry.boss_count > 0
+
+
+## The stage the pattern asks for in the current wave (null = use the normal stage list).
+func pattern_stage() -> StageData:
+	var entry := entry_for(wave)
+	return entry.stage if entry != null else null
+
+
 ## Growth factor for enemy stats in a wave (1 in wave 1).
 static func growth_factor(growth: float, wave_number: int) -> float:
 	return pow(growth, wave_number - 1)
@@ -70,19 +89,39 @@ func start_wave() -> BattleSim:
 	wave += 1
 	_recorded = false
 	var picks: Array[EnemyData] = []
-	for i in wave_size(wave):
+	var entry := entry_for(wave)
+	var boss_count := 0
+	var normal_count := wave_size(wave)
+	if entry != null:
+		normal_count = entry.normal_count
+		for i in entry.boss_count:
+			if not entry.boss_pool.is_empty():
+				picks.append(entry.boss_pool[rng.randi_range(0, entry.boss_pool.size() - 1)])
+		boss_count = picks.size()
+	for i in normal_count:
 		var enemy := _pick_enemy()
 		if enemy != null:
 			picks.append(enemy)
 	sim = BattleSim.new([], picks, balance, rng.randi())
 	var hp_factor := growth_factor(config.hp_growth, wave)
 	var attack_factor := growth_factor(config.attack_growth, wave)
-	var all: Array[Combatant] = sim.enemies.duplicate()
-	all.append_array(sim.enemy_queue)
-	for unit in all:
+	# Enemies a boss phase calls in get the same wave scaling as the other enemies.
+	sim.summon_scaler = func(unit: Combatant) -> void:
 		unit.max_hp = maxi(roundi(unit.max_hp * hp_factor), 1)
 		unit.hp = unit.max_hp
 		unit.attack = maxi(roundi(unit.attack * attack_factor), 1)
+	var all: Array[Combatant] = sim.enemies.duplicate()
+	all.append_array(sim.enemy_queue)
+	for i in all.size():
+		var unit := all[i]
+		var hp_mult := hp_factor
+		var attack_mult := attack_factor
+		if i < boss_count:
+			hp_mult *= entry.boss_hp_mult
+			attack_mult *= entry.boss_attack_mult
+		unit.max_hp = maxi(roundi(unit.max_hp * hp_mult), 1)
+		unit.hp = unit.max_hp
+		unit.attack = maxi(roundi(unit.attack * attack_mult), 1)
 	sim.adopt_party(squad, back_squad, support_squad)
 	return sim
 

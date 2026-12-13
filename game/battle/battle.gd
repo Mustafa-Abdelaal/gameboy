@@ -543,7 +543,18 @@ func _start_wave() -> void:
 	_autoplaying = _autoplay_left > 0
 	_run_autoplayed = _run_autoplayed or _autoplaying
 	_set_fast(_autoplaying)
+	if run != null:
+		_announce_wave()
 	_play(sim.start())
+
+
+## Endless: the notice at the start of each wave ("WAVE 3", or "BOSS WAVE"). It fades by itself.
+func _announce_wave() -> void:
+	_show_banner(config.boss_wave_banner_text if run.is_boss_wave() else config.wave_banner_text % run.wave)
+	var gen := _generation
+	await _wait(config.wave_banner_time)
+	if gen == _generation:
+		_hide_banner()
 
 
 ## Debug hot reload (F9): re-reads every file in content/ and restarts.
@@ -611,6 +622,8 @@ func _pick_stage() -> StageData:
 		if node.kind == RunNode.Kind.BOSS and run_state.config.boss_stage != null:
 			return run_state.config.boss_stage
 		return _stage_from(run_state.config.stages, node.id)
+	if run.pattern_stage() != null:
+		return run.pattern_stage()
 	return _stage_from(content.endless().stages, run.wave - 1)
 
 
@@ -1896,7 +1909,10 @@ func _update_wave_label() -> void:
 	if run_state != null:
 		_wave_label.text = "%s\nNode %d / %d" % [run_state.current().kind_label(), run_state.nodes_cleared + 1, run_state.map.nodes.size()]
 		return
-	_wave_label.text = "Wave %d\nEnemies waiting: %d" % [run.wave, run.enemies_queued()]
+	var title := "Wave %d" % run.wave
+	if run.is_boss_wave():
+		title += "  (boss)"
+	_wave_label.text = "%s\nEnemies waiting: %d" % [title, run.enemies_queued()]
 
 
 ## The card overlay after a cleared wave. Clicking a card applies it and starts the next wave.

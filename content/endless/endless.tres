@@ -14,6 +14,10 @@
 [ext_resource type="Resource" path="res://content/enemies/bog_spitter.tres" id="e_bog_spitter"]
 [ext_resource type="Resource" path="res://content/enemies/marsh_brute.tres" id="e_marsh_brute"]
 [ext_resource type="Script" path="res://game/content_types/stage_data.gd" id="stS"]
+[ext_resource type="Script" path="res://game/content_types/endless_wave_entry.gd" id="entS"]
+[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="enS"]
+[ext_resource type="Resource" path="res://content/enemies/hollow_tyrant.tres" id="e_tyrant"]
+[ext_resource type="Resource" path="res://content/enemies/time_eater.tres" id="e_time_eater"]
 [ext_resource type="Resource" path="res://content/stages/marsh.tres" id="st_marsh"]
 [ext_resource type="Resource" path="res://content/stages/ruins.tres" id="st_ruins"]
 [ext_resource type="Resource" path="res://content/stages/cave.tres" id="st_cave"]
@@ -45,6 +49,20 @@ enemy = ExtResource("e_marsh_brute")
 first_wave = 1
 weight = 1.0
 
+[sub_resource type="Resource" id="wave_normal"]
+script = ExtResource("entS")
+normal_count = 5
+boss_count = 0
+
+[sub_resource type="Resource" id="wave_boss"]
+script = ExtResource("entS")
+normal_count = 2
+boss_count = 1
+boss_pool = Array[ExtResource("enS")]([ExtResource("e_tyrant"), ExtResource("e_time_eater")])
+boss_hp_mult = 5.2
+boss_attack_mult = 2.6
+stage = ExtResource("st_boss_arena")
+
 [resource]
 script = ExtResource("cfg")
 id = &"endless"
@@ -66,3 +84,4 @@ cards_offered = 3
 heal_share = 0.3
 revive_share = 0.5
 stages = Array[ExtResource("stS")]([ExtResource("st_marsh"), ExtResource("st_ruins"), ExtResource("st_cave"), ExtResource("st_forest"), ExtResource("st_ember_wastes")])
+pattern = Array[ExtResource("entS")]([SubResource("wave_normal"), SubResource("wave_boss")])
