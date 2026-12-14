@@ -10,7 +10,9 @@ Written 2026-12-14 by the planning session. Sources: the four digests in `docs/r
 
 - **One item per fresh session.** Start the session with: "Build item `<code>` from `docs/research/BUILD-ORDER.md`. Read the digest it names first." Then `/clear` when it's committed.
 - **First step of every item:** the "does it hold" check from its digest. If the check fails, stop, write one line under "Results that were wrong" at the bottom of this file, and tell the owner.
-- **Model per item** is in the table: Sonnet (`implementer`) by default, Opus (`implementer-hard`) for two items only, Haiku (`test-runner`, `visual-qa`) for running checks and looking at captures.
+- **Model per item** is in the table: Sonnet (`implementer`) by default, Opus (`implementer-hard`) for two items only, Haiku (`test-runner`, `visual-qa`) for running checks and looking at captures. The session the owner opens runs on Opus at high effort for every item, because it does the "does it hold" check and reads every diff.
+- **"High effort" in the Model column** means the session starts `implementer` with `effort: high` (it runs at medium by default). These are the big items that touch several files: `B03`, `B15`, `B18`, `B22`, `B24`.
+- **"Opus review" in the Model column** means a `code-reviewer` pass (Opus, independent) on the diff before the commit. Items: `B09`, `B15`, `B18`, `B25`.
 - **Last step of every item:** `tools/verify.sh` green, one line in `docs/STATE.md`, commit by explicit path.
 - **The number rule still holds:** every look or feel number an item adds goes in a `.tres` under `content/`, never in code.
 
@@ -63,7 +65,7 @@ Sizes are agent hours. "Digest" is the page with the full item text and its "doe
 
 | Code | Item | Digest | Model | Size | Done when |
 |---|---|---|---|---|---|
-| B03 | Turn on clip blending (drop `_anim.stop()` in `_play_clip`), retune blend times in `motion_smoothing.tres`, add the "blend really happens" test, check no hit mark in `content/clip_marks/` sits under 0.12 s | feel: first three items | Sonnet | 4 | The test fails with `stop()` put back and passes without it; a capture of Welt's basic shows no snap |
+| B03 | Turn on clip blending (drop `_anim.stop()` in `_play_clip`), retune blend times in `motion_smoothing.tres`, add the "blend really happens" test, check no hit mark in `content/clip_marks/` sits under 0.12 s | feel: first three items | Sonnet, high effort | 4 | The test fails with `stop()` put back and passes without it; a capture of Welt's basic shows no snap |
 | B04 | Real frame rate for clips: first run the seven clip-fact searches on Welt's `.anim` files in `Downloads\hsr\welt\avatar_00\anim`; then pass the frame rate into the bake in `tools/anim/import_clip.gd` (line 222), fix the BVH speed in `tools/blender/anim_to_glb.py`, re-import Welt's clips | pipeline: first three items | Sonnet | 3 | `Ani_Skill02` re-imported with fewer than half its keys on a straight line; rehearsal still plays |
 | B05 | Data quick wins: Welt coat tail colliders (`welt_cloth.tres`), battle sun with 2 shadow splits at 20 m, colour textures compressed (only `*_Color.png`, never light maps or ramps) | feel: coat tail colliders; pipeline: sun shadow, texture compression | Sonnet | 1.5 | Captures of the dash back (no coat through the back) and of the floor shadows, checked by `visual-qa` |
 
@@ -79,7 +81,7 @@ Sizes are agent hours. "Digest" is the page with the full item text and its "doe
 
 | Code | Item | Digest | Model | Size | Done when |
 |---|---|---|---|---|---|
-| B09 | One clock for clip and cloth: each fighter gets a time factor (0 frozen, 0.2 slowed) that drives its `AnimationPlayer` and skeleton by hand. `freeze_body` uses it. Fix the bone helper order in one place. Queued clips, `animation_finished` and hit marks must still work | feel: one clock, section 4 "clock" and "skeleton modifiers" | **Opus** | 4 to 5 | Welt frozen for 12 frames: coat doesn't move, swing resumes with the same momentum; all battle tests green |
+| B09 | One clock for clip and cloth: each fighter gets a time factor (0 frozen, 0.2 slowed) that drives its `AnimationPlayer` and skeleton by hand. `freeze_body` uses it. Fix the bone helper order in one place. Queued clips, `animation_finished` and hit marks must still work | feel: one clock, section 4 "clock" and "skeleton modifiers" | **Opus**, Opus review | 4 to 5 | Welt frozen for 12 frames: coat doesn't move, swing resumes with the same momentum; all battle tests green |
 | B10 | Spring bone centre ("relative to the character"), wind as data, `reset()` after `place()` | feel: spring bone centre | Sonnet | 2 | Two dashes: coat swing smaller with the centre setting (numbers in the report) |
 | B11 | One shake budget: one capped trauma value, mostly rotation; stop the second `camera_punch` when a timeline already shakes; cap total roll | feel: one shake budget | Sonnet | 3 | Total camera offset on a crit is no bigger than today's (logged before and after) |
 | B12 | Victim shake during hit-stop, plus squash and knockback on imported models, both on the new clock | feel: victim shake, squash and knockback | Sonnet | 3 | Slow-motion capture of a heavy hit: target jitters and squashes, weapon and effects follow |
@@ -92,7 +94,7 @@ Sizes are agent hours. "Digest" is the page with the full item text and its "doe
 | Code | Item | Digest | Model | Size | Done when |
 |---|---|---|---|---|---|
 | B14 | Bring in the toon textures: copy light maps, ramps and material tables from `Downloads\hsr\welt\avatar_00\textures` into `assets/characters/welt/`, set their import (lossless, no mipmaps on ramps and tables, alpha untouched); search the asset map for the face shadow map; open `Avatar_Welt_00_Model_Chara.fbx` straight in Godot and count blend shapes, vertex colours, tangents and bones | look 3, 4, 5; pipeline: FBX test | Sonnet | 3 | Textures committed with the right import; a short report of what the FBX holds and whether its tangents are smoothed normals |
-| B15 | Body and hair toon shader and a `ToonPreset` resource picked by the skin; stage rim and ambient reach the shader as global values; the stage rim light kept off characters; hit flash moves into the shader | look 6, 9; section 3 "hit flash route" | Sonnet, Opus review | 5 | Battle-distance and close-up captures of Welt for the owner to judge |
+| B15 | Body and hair toon shader and a `ToonPreset` resource picked by the skin; stage rim and ambient reach the shader as global values; the stage rim light kept off characters; hit flash moves into the shader | look 6, 9; section 3 "hit flash route" | Sonnet high effort, Opus review | 5 | Battle-distance and close-up captures of Welt for the owner to judge |
 | B16 | Face shadow shader fed by the head bone | look 7 | Sonnet | 3 | Head turned left and right in a test scene: shadow stays on the right cheek |
 | B17 | Ink outline, only if the owner asks for it after `B15` | look 8 | Sonnet | 4 | Outline 1 to 2 pixels at battle distance, hair tips not fat |
 
@@ -100,7 +102,7 @@ Sizes are agent hours. "Digest" is the page with the full item text and its "doe
 
 | Code | Item | Digest | Model | Size | Done when |
 |---|---|---|---|---|---|
-| B18 | Camera move keys: `CameraKey` and `CameraMove` resources, a `camera_move` cue, orbit paths, the six fixed shot names moved into data. May take two sessions | feel: camera move keys | Sonnet, Opus review | 7 | Orbit around one party slot in rehearsal stays on its circle; shake and field-of-view kick still layer on top |
+| B18 | Camera move keys: `CameraKey` and `CameraMove` resources, a `camera_move` cue, orbit paths, the six fixed shot names moved into data. May take two sessions | feel: camera move keys | Sonnet high effort, Opus review | 7 | Orbit around one party slot in rehearsal stays on its circle; shake and field-of-view kick still layer on top |
 | B19 | Basic attack whip-pan as the first camera move | feel: whip-pan | Sonnet | 2 | Capture strip of the basic attack |
 | B20 | Framing test with HUD boxes as data; fix the bad five-enemy framings; capture today's idle shot and the flatter candidate side by side | feel: framing test, idle framing | Sonnet | 3 | Test passes; two captures in `docs/research/captures/` for the owner |
 
@@ -109,15 +111,15 @@ Sizes are agent hours. "Digest" is the page with the full item text and its "doe
 | Code | Item | Digest | Model | Size | Done when |
 |---|---|---|---|---|---|
 | B21 | Decode Welt's particle dumps into timing numbers (script from result 02's appendix, run on the dump folder on the PC) | pipeline: decode the particle dumps; stuck block | Sonnet | 1.5 | `summary.json` with mostly exact matches for the four `skill01_*` prefabs |
-| B22 | `SceneFx` shapes: a palette file, a ring shader and a slash arc shader, timings from `B21` | look 14, 16 (rebuilt on `SceneFx`) | Sonnet | 6 | Welt's basic hit uses the ring; capture checked by `visual-qa` |
+| B22 | `SceneFx` shapes: a palette file, a ring shader and a slash arc shader, timings from `B21` | look 14, 16 (rebuilt on `SceneFx`) | Sonnet, high effort | 6 | Welt's basic hit uses the ring; capture checked by `visual-qa` |
 | B23 | Weapon trail on Welt's cane (`Trail3D`) during the travel beat | look 17 | Sonnet | 2 | Capture of frames 6 to 12 of the basic attack |
-| B24 | Effects section in the F10 tuning panel, and the "effects cover the pose" test | look 18 | Sonnet | 8, may take two sessions | Test fails a washed-out effect and passes Welt's hit |
+| B24 | Effects section in the F10 tuning panel, and the "effects cover the pose" test | look 18 | Sonnet, high effort | 8, may take two sessions | Test fails a washed-out effect and passes Welt's hit |
 
 ### Stage 7: impact frame
 
 | Code | Item | Digest | Model | Size | Done when |
 |---|---|---|---|---|---|
-| B25 | Stencil impact frame on crits, kills and ultimate finishers; a settings switch to turn flashes and impact frames off; at most one per 0.33 s. If the paper comes out grey or the first show stalls over 100 ms, switch to the compositor route | feel: stencil impact frame, off switch; look section 3 | **Opus** | 8 | Capture of Welt's crit: black fighters on white paper for 2 frames |
+| B25 | Stencil impact frame on crits, kills and ultimate finishers; a settings switch to turn flashes and impact frames off; at most one per 0.33 s. If the paper comes out grey or the first show stalls over 100 ms, switch to the compositor route | feel: stencil impact frame, off switch; look section 3 | **Opus**, Opus review | 8 | Capture of Welt's crit: black fighters on white paper for 2 frames |
 
 **Owner checkpoint 2** (`O3`, about an hour): the real phase C tuning session.
 
