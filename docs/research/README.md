@@ -42,7 +42,7 @@ Every brief repeats a short project summary, so each file works alone. Rules for
 | [`18-combat-depth-break-weakness-turns.md`](18-combat-depth-break-weakness-turns.md) | Design | Low | Combat depth: weakness, break, turn manipulation and statuses | not started |
 | [`19-roguelike-run-and-economy.md`](19-roguelike-run-and-economy.md) | Design | Low | The run: node map, shop, rewards and pacing | not started |
 | [`20-balance-and-simulation.md`](20-balance-and-simulation.md) | Design / Tools | Low | Balance workflow: simulation, formulas and tuning by data | not started |
-| [`26-performance-and-export.md`](26-performance-and-export.md) | Engineering | Low | Performance and building a real game build (Windows, maybe more) | not started |
+| [`26-performance-and-export.md`](26-performance-and-export.md) | Engineering | Low | Performance and building a real game build (Windows, maybe more) | done 2026-12-14, see [`results/26-…`](results/26-performance-and-export.md) |
 | [`28-multiplayer-friend-trial.md`](28-multiplayer-friend-trial.md) | Engineering | Low | Friend trial by code: how to let a friend play | not started |
 
 ## Priority in plain words
