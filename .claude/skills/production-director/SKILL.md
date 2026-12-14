@@ -58,6 +58,15 @@ game?". Tests prove the rules; only captures prove the look.
 8. Fix the findings.
 9. Update `docs/STATE.md` (one line), and the roadmap or a decision record only if status or a real choice changed.
 
+## Research results become work in four steps
+
+Results in `docs/research/results/` are advice from background agents, and many are marked
+"not tried on the real game files". Never build straight from one. The route (full text in
+`docs/research/README.md`): four Sonnet digests by theme, one Opus session that writes
+`docs/research/BUILD-ORDER.md`, then one fresh session per build item. The item's first step is
+the "does it hold" check from the result's own "Next step". A bug with a known one-line fix or a
+data-only tweak is a quick win and skips the digest.
+
 ## Who does what (cheapest first)
 
 | Job | Agent or tool | Model |

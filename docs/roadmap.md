@@ -14,6 +14,8 @@ The game's systems are far ahead of its look: mannequins and shape-built enemies
 | D The golden battle | Copy the sequence to the other archetypes, then ultimate, enemy turn, defeat, victory, next wave | planned |
 | E Prove the swap | A second backdrop and a second ready character with zero code change. Only then unfreeze the run and shop | planned |
 
+**Research feeds the phases (2026-12-14).** Fifteen research results are in `docs/research/results/`. They are advice to check, not decisions. The route from result to build is in `docs/research/README.md` ("After a result lands"); the ordered build list will be `docs/research/BUILD-ORDER.md`. Roughly: bug fixes and data tweaks (briefs 04, 07, 08, 09, 13, 14) before phase C; the look and effects (02, 05, 06) and the feel pieces (10, 11) during phase C; ultimates (12), enemy readability (15) and sound (03) in phase D.
+
 The golden-stage kit (what phase B builds):
 | Piece | What it is |
 |---|---|

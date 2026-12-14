@@ -14,7 +14,7 @@ Every brief repeats a short project summary, so each file works alone. Rules for
 
 | File | Area | Priority | What it answers | Status |
 |---|---|---|---|---|
-| [`01-extract-models-and-animations.md`](01-extract-models-and-animations.md) | Pipeline | High | Get full models and animations out of the game files, faster and with nothing lost | done 2026-12-14, see [`results/01-…`](results/01-extract-models-and-animations.md) |
+| [`01-extract-models-and-animations.md`](01-extract-models-and-animations.md) | Pipeline | High | Get full models and animations out of the game files, faster and with nothing lost | done 2026-12-14, see [`results/01-…`](results/01-extract-models-and-animations.md); a second independent run is in [`results/01b-…`](results/01b-extract-models-and-animations-second-run.md) |
 | [`02-extract-vfx-and-particles.md`](02-extract-vfx-and-particles.md) | Pipeline / VFX | High | Get the full visual effects (VFX) out of the game, including particle numbers | done 2026-12-14, see [`results/02-…`](results/02-extract-vfx-and-particles.md) |
 | [`03-extract-audio-and-voice.md`](03-extract-audio-and-voice.md) | Pipeline / Audio | High | Get each character's sounds, voice lines and music ready to use | done 2026-12-14, see [`results/03-…`](results/03-extract-audio-and-voice.md) |
 | [`04-godot-import-quality-and-cost.md`](04-godot-import-quality-and-cost.md) | Pipeline | High | Import characters into Godot at higher quality and lower cost | done 2026-12-14, see [`results/04-…`](results/04-godot-import-quality-and-cost.md) |
@@ -55,3 +55,17 @@ Every brief repeats a short project summary, so each file works alone. Rules for
 2. `02-extract-vfx-and-particles`, `01-extract-models-and-animations`, `03-extract-audio-and-voice` (the extraction route decides what we can build).
 3. `06-toon-shader-and-hsr-look`, `09-render-post-processing-and-lighting`, `05-rebuild-effects-in-godot` (the look).
 4. `10-impact-frames-hit-stop-and-game-feel`, `12-ultimate-cinematics`, `13-animation-quality-and-retargeting` (the feel).
+
+## After a result lands (the flow, set 2026-12-14)
+
+A result is advice from a background agent, not a decision. Most of them say "medium confidence, nothing was tried on the real game files", so each one gets checked before it becomes work. The steps:
+
+1. **Land.** The agent's result is merged to `main` as `results/NN-<name>.md`. A second run of the same brief is kept next to it as `NNb-...`; it is a free cross-check, not a duplicate to delete.
+2. **Digest (Sonnet, one pass per theme).** Four agents read the results of one theme each and write one page per theme to `docs/research/digest/<theme>.md`: what to build, which files it touches, what each item depends on, what it contradicts in another result, what was verified and what is still a guess. Themes: pipeline (01, 01b, 02, 03, 04, 14), look (05, 06, 09), feel and camera (07, 10, 11, 12, 13), tooling and design (08, 15).
+3. **Plan (one Opus session).** It reads the four digests, not the 5,000 lines, settles contradictions, and writes `docs/research/BUILD-ORDER.md`: the ordered list of build items (each one a single fresh session with a done-check) plus the owner questions, batched.
+4. **Build (fresh session per item).** Sonnet `implementer` by default; Opus `implementer-hard` only for tricky engine work. The first step of every item is the "does it hold" check from the result's own "Next step", on the real game files or the real battle.
+5. **Judge.** The owner plays it. Results that were wrong get a line in the digest so the next item does not repeat the mistake.
+
+Quick wins (a bug with a known one-line fix, a data-only change) skip steps 2 and 3 and go straight to a Sonnet session.
+
+Briefs 18, 19, 20, 26 and 28 stay unstarted on purpose: the systems they cover are frozen until phase E.

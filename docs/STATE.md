@@ -1,6 +1,6 @@
 # State (one page, update one line per finished item)
 
-Last updated: 2026-12-13. This file replaces new handoff files. Old handoffs: `docs/archive/handoffs/` (hidden from Claude on purpose).
+Last updated: 2026-12-14. This file replaces new handoff files. Old handoffs: `docs/archive/handoffs/` (hidden from Claude on purpose).
 Setup on a new PC (Godot path, `GODOT_BIN`): `docs/handoffs/START-HERE.md`.
 
 ## Done
@@ -23,8 +23,11 @@ Setup on a new PC (Godot path, `GODOT_BIN`): `docs/handoffs/START-HERE.md`.
 - Phase B follow-ups (2026-12-14): camera closer with whole hero in frame and wider fov (camera shots in `content/presentation/camera/`), damage number above the name label, tuning panel Reset works after F9, Save checks before writing, one `hide_all()` covers every HUD element.
 - Phase B plan (2026-12-13): `docs/specs/07-golden-stage.md`, six jobs in order.
 
+- Research round 1 (2026-12-14): 15 of the 30 briefs in `docs/research/` are answered and on `main` (`docs/research/results/`; brief 01 has two runs). Briefs 16, 24 and 29 (high priority) and 17, 21, 22, 23, 25, 27, 30 (medium) are still open; 18, 19, 20, 26, 28 wait for phase E. How results become work: `docs/research/README.md`, section "After a result lands".
+
 ## Next
-1. Phase B is done. Phase C: the owner tunes Welt's basic attack in rehearsal (F10 panel).
+1. Research results into work (before phase C builds on guesses): four Sonnet digests, then one Opus session writes `docs/research/BUILD-ORDER.md`. Quick wins can go first: stop `_anim.stop()` wiping blend times (brief 13), pass the real fps to the clip bake (brief 04), print only failing lines in `tools/verify.sh` (brief 08).
+2. Phase B is done. Phase C: the owner tunes Welt's basic attack in rehearsal (F10 panel).
 
 ## Freeze
 No new waves, bosses, systems, run or shop work until phase E of the roadmap is proven.
