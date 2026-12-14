@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjh73qoj2ftfr"
-path="res://.godot/imported/raiden_mei_Image_2.png-d2cad57aa8bc4c3f69bc8431307c9d2f.ctex"
+path.s3tc="res://.godot/imported/raiden_mei_Image_2.png-d2cad57aa8bc4c3f69bc8431307c9d2f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3da7d5de4cf71924fd0fae9901515045"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/raiden_mei/raiden_mei_Image_2.png"
-dest_files=["res://.godot/imported/raiden_mei_Image_2.png-d2cad57aa8bc4c3f69bc8431307c9d2f.ctex"]
+dest_files=["res://.godot/imported/raiden_mei_Image_2.png-d2cad57aa8bc4c3f69bc8431307c9d2f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

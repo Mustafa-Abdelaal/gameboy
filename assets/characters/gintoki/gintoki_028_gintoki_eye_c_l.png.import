@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cq8v2e7pixyir"
-path="res://.godot/imported/gintoki_028_gintoki_eye_c_l.png-9f11576cebcb59f3f1b60001b5fefb6f.ctex"
+path.s3tc="res://.godot/imported/gintoki_028_gintoki_eye_c_l.png-9f11576cebcb59f3f1b60001b5fefb6f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "06d5e898d3d63a1452cc356fe2ac9814"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/gintoki/gintoki_028_gintoki_eye_c_l.png"
-dest_files=["res://.godot/imported/gintoki_028_gintoki_eye_c_l.png-9f11576cebcb59f3f1b60001b5fefb6f.ctex"]
+dest_files=["res://.godot/imported/gintoki_028_gintoki_eye_c_l.png-9f11576cebcb59f3f1b60001b5fefb6f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

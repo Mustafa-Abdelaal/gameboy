@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://de20xluvlt07l"
-path="res://.godot/imported/sonic_chr_sonic_eye_abd.png-44f6d235348c4759626b57e5a3f1ebd0.ctex"
+path.s3tc="res://.godot/imported/sonic_chr_sonic_eye_abd.png-44f6d235348c4759626b57e5a3f1ebd0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8d90cd7a7d935fcd950d198b2327e28d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/sonic/sonic_chr_sonic_eye_abd.png"
-dest_files=["res://.godot/imported/sonic_chr_sonic_eye_abd.png-44f6d235348c4759626b57e5a3f1ebd0.ctex"]
+dest_files=["res://.godot/imported/sonic_chr_sonic_eye_abd.png-44f6d235348c4759626b57e5a3f1ebd0.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

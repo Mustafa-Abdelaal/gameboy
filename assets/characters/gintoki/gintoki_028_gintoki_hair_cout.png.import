@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2afvhfjiunc"
-path="res://.godot/imported/gintoki_028_gintoki_hair_cout.png-02e110c6df47d9fee6e905d6bd9b1917.ctex"
+path.s3tc="res://.godot/imported/gintoki_028_gintoki_hair_cout.png-02e110c6df47d9fee6e905d6bd9b1917.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "dc712eed6e5c247f9ff4422b2c8c511f"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/gintoki/gintoki_028_gintoki_hair_cout.png"
-dest_files=["res://.godot/imported/gintoki_028_gintoki_hair_cout.png-02e110c6df47d9fee6e905d6bd9b1917.ctex"]
+dest_files=["res://.godot/imported/gintoki_028_gintoki_hair_cout.png-02e110c6df47d9fee6e905d6bd9b1917.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

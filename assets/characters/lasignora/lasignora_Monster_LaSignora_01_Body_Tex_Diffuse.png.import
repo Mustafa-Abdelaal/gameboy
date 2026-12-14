@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2mi13dh4r7hg"
-path="res://.godot/imported/lasignora_Monster_LaSignora_01_Body_Tex_Diffuse.png-715e90e4326c5dba66ceb563a66d2999.ctex"
+path.s3tc="res://.godot/imported/lasignora_Monster_LaSignora_01_Body_Tex_Diffuse.png-715e90e4326c5dba66ceb563a66d2999.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0c039085b7823f34aa79e7fe3c2e1e53"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/lasignora/lasignora_Monster_LaSignora_01_Body_Tex_Diffuse.png"
-dest_files=["res://.godot/imported/lasignora_Monster_LaSignora_01_Body_Tex_Diffuse.png-715e90e4326c5dba66ceb563a66d2999.ctex"]
+dest_files=["res://.godot/imported/lasignora_Monster_LaSignora_01_Body_Tex_Diffuse.png-715e90e4326c5dba66ceb563a66d2999.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

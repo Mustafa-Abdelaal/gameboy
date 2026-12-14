@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsm6srhyy30e8"
-path="res://.godot/imported/archer_Avatar_Archer_00_Hair_Color.png-0cf69cbcf7c7e91a75e847382dd5795d.ctex"
+path.s3tc="res://.godot/imported/archer_Avatar_Archer_00_Hair_Color.png-0cf69cbcf7c7e91a75e847382dd5795d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6fb5233475c7f3c1c85a1475c9d2a637"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/archer/archer_Avatar_Archer_00_Hair_Color.png"
-dest_files=["res://.godot/imported/archer_Avatar_Archer_00_Hair_Color.png-0cf69cbcf7c7e91a75e847382dd5795d.ctex"]
+dest_files=["res://.godot/imported/archer_Avatar_Archer_00_Hair_Color.png-0cf69cbcf7c7e91a75e847382dd5795d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

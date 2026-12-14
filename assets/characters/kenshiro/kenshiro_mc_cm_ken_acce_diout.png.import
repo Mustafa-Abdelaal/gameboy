@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ce2p6j3evq53a"
-path="res://.godot/imported/kenshiro_mc_cm_ken_acce_diout.png-303e6309cc2e02b48e932b04637c3a42.ctex"
+path.s3tc="res://.godot/imported/kenshiro_mc_cm_ken_acce_diout.png-303e6309cc2e02b48e932b04637c3a42.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0960b72ff8fdb9ca988ca81d8b9fd0ef"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/kenshiro/kenshiro_mc_cm_ken_acce_diout.png"
-dest_files=["res://.godot/imported/kenshiro_mc_cm_ken_acce_diout.png-303e6309cc2e02b48e932b04637c3a42.ctex"]
+dest_files=["res://.godot/imported/kenshiro_mc_cm_ken_acce_diout.png-303e6309cc2e02b48e932b04637c3a42.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

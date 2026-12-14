@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4skj4l6m38nl"
-path="res://.godot/imported/kenshiro_mc_cm_com_eyelashes_diout.png-e70827b051def5ec77f2ddc994001fa0.ctex"
+path.s3tc="res://.godot/imported/kenshiro_mc_cm_com_eyelashes_diout.png-e70827b051def5ec77f2ddc994001fa0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d8f88f47810c844fc13271d871ea5804"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/kenshiro/kenshiro_mc_cm_com_eyelashes_diout.png"
-dest_files=["res://.godot/imported/kenshiro_mc_cm_com_eyelashes_diout.png-e70827b051def5ec77f2ddc994001fa0.ctex"]
+dest_files=["res://.godot/imported/kenshiro_mc_cm_com_eyelashes_diout.png-e70827b051def5ec77f2ddc994001fa0.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

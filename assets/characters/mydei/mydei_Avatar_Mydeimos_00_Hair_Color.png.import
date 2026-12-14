@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdjbtkue6fm3o"
-path="res://.godot/imported/mydei_Avatar_Mydeimos_00_Hair_Color.png-f5f6476fc3ef40ebea9540c88ef364df.ctex"
+path.s3tc="res://.godot/imported/mydei_Avatar_Mydeimos_00_Hair_Color.png-f5f6476fc3ef40ebea9540c88ef364df.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d25f3c505f86dffaaec81958fb2b48b1"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/mydei/mydei_Avatar_Mydeimos_00_Hair_Color.png"
-dest_files=["res://.godot/imported/mydei_Avatar_Mydeimos_00_Hair_Color.png-f5f6476fc3ef40ebea9540c88ef364df.ctex"]
+dest_files=["res://.godot/imported/mydei_Avatar_Mydeimos_00_Hair_Color.png-f5f6476fc3ef40ebea9540c88ef364df.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://di3kuxcd5xtc7"
-path="res://.godot/imported/raiden_shogun_Avatar_Lady_Pole_Shougun_Tex_Hair_Diffuse.png-7ffa8bab5f7213f1f2b52d3736943a1e.ctex"
+path.s3tc="res://.godot/imported/raiden_shogun_Avatar_Lady_Pole_Shougun_Tex_Hair_Diffuse.png-7ffa8bab5f7213f1f2b52d3736943a1e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0c9c4ecd46bdf917d556dd19beefd731"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/raiden_shogun/raiden_shogun_Avatar_Lady_Pole_Shougun_Tex_Hair_Diffuse.png"
-dest_files=["res://.godot/imported/raiden_shogun_Avatar_Lady_Pole_Shougun_Tex_Hair_Diffuse.png-7ffa8bab5f7213f1f2b52d3736943a1e.ctex"]
+dest_files=["res://.godot/imported/raiden_shogun_Avatar_Lady_Pole_Shougun_Tex_Hair_Diffuse.png-7ffa8bab5f7213f1f2b52d3736943a1e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

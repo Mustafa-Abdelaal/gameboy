@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c810bhfwnj5yc"
-path="res://.godot/imported/alice_Avatar_Lady_Undefined_Alice_Tex_Body_Diffuse.png-1ebad942766bbec7b44b459568470b2a.ctex"
+path.s3tc="res://.godot/imported/alice_Avatar_Lady_Undefined_Alice_Tex_Body_Diffuse.png-1ebad942766bbec7b44b459568470b2a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "346a081daabae0a7a35ebde40b98d758"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/alice/alice_Avatar_Lady_Undefined_Alice_Tex_Body_Diffuse.png"
-dest_files=["res://.godot/imported/alice_Avatar_Lady_Undefined_Alice_Tex_Body_Diffuse.png-1ebad942766bbec7b44b459568470b2a.ctex"]
+dest_files=["res://.godot/imported/alice_Avatar_Lady_Undefined_Alice_Tex_Body_Diffuse.png-1ebad942766bbec7b44b459568470b2a.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

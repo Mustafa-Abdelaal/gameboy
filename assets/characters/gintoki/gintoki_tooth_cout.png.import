@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c58wvsjwp844h"
-path="res://.godot/imported/gintoki_tooth_cout.png-4fbbd7ce7a06e0fa410afb22c5cee5a2.ctex"
+path.s3tc="res://.godot/imported/gintoki_tooth_cout.png-4fbbd7ce7a06e0fa410afb22c5cee5a2.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9728c4ce9f531758b36d769c5dcd9411"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/gintoki/gintoki_tooth_cout.png"
-dest_files=["res://.godot/imported/gintoki_tooth_cout.png-4fbbd7ce7a06e0fa410afb22c5cee5a2.ctex"]
+dest_files=["res://.godot/imported/gintoki_tooth_cout.png-4fbbd7ce7a06e0fa410afb22c5cee5a2.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1vwy3qjebshe"
-path="res://.godot/imported/sonic_supershadow_chr_supersonic_eye_abd.png-eeea958f4b377d23b988a9bcbd73ee37.ctex"
+path.s3tc="res://.godot/imported/sonic_supershadow_chr_supersonic_eye_abd.png-eeea958f4b377d23b988a9bcbd73ee37.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6740784db5dba33f324e1deb8d52e788"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/sonic/skins/supershadow/sonic_supershadow_chr_supersonic_eye_abd.png"
-dest_files=["res://.godot/imported/sonic_supershadow_chr_supersonic_eye_abd.png-eeea958f4b377d23b988a9bcbd73ee37.ctex"]
+dest_files=["res://.godot/imported/sonic_supershadow_chr_supersonic_eye_abd.png-eeea958f4b377d23b988a9bcbd73ee37.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

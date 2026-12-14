@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cambbno7c8mji"
-path="res://.godot/imported/time_eater_1.png-1f083301ecbe70a521c789e1e94d4dd5.ctex"
+path.s3tc="res://.godot/imported/time_eater_1.png-1f083301ecbe70a521c789e1e94d4dd5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7975a1e93736b2556b51b4d6288fa2b6"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/time_eater/time_eater_1.png"
-dest_files=["res://.godot/imported/time_eater_1.png-1f083301ecbe70a521c789e1e94d4dd5.ctex"]
+dest_files=["res://.godot/imported/time_eater_1.png-1f083301ecbe70a521c789e1e94d4dd5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://drvpefhj7hcjq"
-path="res://.godot/imported/gintoki_028_gintoki_acc_cout.png-d37fbe7f733f555b6a9e00074334b359.ctex"
+path.s3tc="res://.godot/imported/gintoki_028_gintoki_acc_cout.png-d37fbe7f733f555b6a9e00074334b359.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9a024e96629419c3f41982ca6548e928"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/gintoki/gintoki_028_gintoki_acc_cout.png"
-dest_files=["res://.godot/imported/gintoki_028_gintoki_acc_cout.png-d37fbe7f733f555b6a9e00074334b359.ctex"]
+dest_files=["res://.godot/imported/gintoki_028_gintoki_acc_cout.png-d37fbe7f733f555b6a9e00074334b359.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dy1w0ku8ewngr"
-path="res://.godot/imported/mydei_Avatar_Mydeimos_00_Body_Color_L.png-8c1f11276a5bfda1c04267d8a5780601.ctex"
+path.s3tc="res://.godot/imported/mydei_Avatar_Mydeimos_00_Body_Color_L.png-8c1f11276a5bfda1c04267d8a5780601.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "892a595bb58ffec7fae66142dc7ae82c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/mydei/mydei_Avatar_Mydeimos_00_Body_Color_L.png"
-dest_files=["res://.godot/imported/mydei_Avatar_Mydeimos_00_Body_Color_L.png-8c1f11276a5bfda1c04267d8a5780601.ctex"]
+dest_files=["res://.godot/imported/mydei_Avatar_Mydeimos_00_Body_Color_L.png-8c1f11276a5bfda1c04267d8a5780601.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
