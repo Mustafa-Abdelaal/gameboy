@@ -100,6 +100,8 @@ func _sparks(layer: SceneFxLayer) -> Node3D:
 		mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	mat.albedo_texture = layer.texture
 	mat.vertex_color_use_as_albedo = true
+	# The boost goes in the material (a float), so it multiplies the particle tint and is not clamped.
+	mat.albedo_color = Color(layer.brightness, layer.brightness, layer.brightness, 1.0)
 	p.material_override = mat
 	p.color = layer.color
 	var ramp := Gradient.new()
@@ -141,6 +143,9 @@ func _process(delta: float) -> void:
 		var a := f / layer.peak if (layer.peak > 0.0 and f < layer.peak) else 1.0 - (f - layer.peak) / maxf(1.0 - layer.peak, 0.001)  # avoid dividing by zero  # tune-ok
 		var c := layer.color
 		c.a *= clampf(a, 0.0, 1.0)
+		c.r *= layer.brightness
+		c.g *= layer.brightness
+		c.b *= layer.brightness
 		(it.mat as StandardMaterial3D).albedo_color = c
 		if layer.spin_degrees_per_second != 0.0 and not layer.billboard:
 			node.rotate_object_local(Vector3.UP, deg_to_rad(layer.spin_degrees_per_second) * delta)

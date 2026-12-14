@@ -17,6 +17,7 @@ static func build(data: StageData, root: Node3D, world_env: WorldEnvironment, su
 		rim.name = "RimLight"
 		rim.light_color = data.rim_color
 		rim.light_energy = data.rim_energy
+		rim.light_specular = data.rim_specular
 		rim.rotation_degrees = Vector3(data.rim_angle_degrees.x, data.rim_angle_degrees.y, 0.0)
 		root.add_child(rim)
 	root.add_child(_floor(data))
@@ -48,6 +49,10 @@ static func _environment(data: StageData) -> Environment:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = data.ambient_color
 	env.ambient_light_energy = data.ambient_energy
+	env.tonemap_mode = data.tonemap_mode as Environment.ToneMapper
+	env.tonemap_exposure = data.tonemap_exposure
+	env.tonemap_agx_white = data.tonemap_agx_white
+	env.tonemap_agx_contrast = data.tonemap_agx_contrast
 	env.fog_enabled = data.fog_enabled
 	env.fog_light_color = data.fog_color
 	env.fog_density = data.fog_density

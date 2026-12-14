@@ -187,7 +187,7 @@ glow_enabled = true
 glow_intensity = 0.6
 glow_strength = 0.9
 glow_bloom = 0.06
-glow_hdr_threshold = 0.9
+glow_hdr_threshold = 1.0
 named_effects = {
 &"boss_break": ExtResource("2_break")
 }

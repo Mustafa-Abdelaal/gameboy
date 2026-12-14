@@ -23,6 +23,19 @@ extends Resource
 @export var rim_angle_degrees: Vector2 = Vector2(-25, 160)  # tune-ok
 ## Glow strength on bright and glowing things (0 = off).
 @export var glow: float = 0.0
+## Shine of the rim light. 0 = none, so the floor gets no white streak. Higher adds a highlight.
+@export var rim_specular: float = 0.0
+
+@export_group("Tonemap")
+## How bright colours are squeezed into the screen range. AgX keeps bright spots coloured
+## instead of flat white; Linear clips them. Order matches Environment.ToneMapper.
+@export_enum("Linear", "Reinhard", "Filmic", "ACES", "AgX") var tonemap_mode: int = 4  # tune-ok
+## Overall brightness before the tonemap (1 = unchanged).
+@export var tonemap_exposure: float = 1.0
+## AgX only: the brightness that maps to pure white (higher keeps more bright detail).
+@export var tonemap_agx_white: float = 16.29  # tune-ok
+## AgX only: punch of the mid tones (1 = flat, higher = more contrast).
+@export var tonemap_agx_contrast: float = 1.25  # tune-ok
 
 @export_group("Fog")
 @export var fog_enabled: bool = false

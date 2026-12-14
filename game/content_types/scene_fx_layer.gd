@@ -14,6 +14,9 @@ enum Shape { QUAD, SPHERE, MESH, SPARKS }
 @export var billboard: bool = true
 @export var additive: bool = true
 @export var color: Color = Color.WHITE
+## Multiplies the colour's red, green and blue (not its see-through part). 1 = as drawn. Above 1
+## the layer is brighter than white, which is what makes it bloom (glow only picks up what is over 1).
+@export var brightness: float = 1.0
 ## Size in metres (diameter) at the start and at the end of the layer's life.
 @export var size_start: float = 1.0
 @export var size_end: float = 1.0
@@ -50,6 +53,8 @@ func validate() -> Array[String]:
 		out.append("layer %s: delay is negative" % name)
 	if shape == Shape.MESH and mesh_scene == null:
 		out.append("layer %s: shape MESH needs a mesh_scene" % name)
+	if brightness < 0.0:
+		out.append("layer %s: brightness is negative" % name)
 	if grow_power <= 0.0:
 		out.append("layer %s: grow_power is 0 or less" % name)
 	if shape == Shape.SPARKS and spark_count <= 0:
