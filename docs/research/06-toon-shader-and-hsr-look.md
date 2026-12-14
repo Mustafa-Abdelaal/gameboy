@@ -3,7 +3,7 @@
 > **Read this first.** One research task for a background agent. Question: How do we get the HSR / Genshin anime character look in Godot 4.8: ramp shading, rim light, outline, face shadow map, emission and the material LUT? Priority: **High**. Write the answer to `docs/research/results/06-toon-shader-and-hsr-look.md`.
 
 - Area: Rendering
-- Status: not started
+- Status: done 2026-12-14 (result in `docs/research/results/06-toon-shader-and-hsr-look.md`)
 - Date written: 2026-12-14
 
 ## The question
