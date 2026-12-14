@@ -349,9 +349,13 @@ func _play_once(kind: StringName) -> void:
 
 
 func _play_clip(clip: StringName, kind: StringName = &"attack") -> void:
-	_anim.stop()  # so a repeated shot starts the clip again
+	# No stop() here: in Godot 4.8 it switches the old clip off, and play() then has nothing to
+	# blend from, so every clip snapped in. play() clears the old queue by itself.
+	var again := _anim.current_animation == String(clip)
 	_set_blend(kind)
 	_anim.play(clip)
+	if again:
+		_anim.seek(0.0, false)  # play() on the playing clip does nothing: restart it (still blends)
 	if _has_clip(&"idle"):
 		_set_blend(&"idle")  # the settle back to idle
 		_anim.queue(_clips[&"idle"])
