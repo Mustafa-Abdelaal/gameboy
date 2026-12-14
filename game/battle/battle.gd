@@ -1418,7 +1418,7 @@ func _damage_feedback(ev: BattleEvent, marked: bool) -> void:
 	await _hit_effects(ev, marked)
 	if gen != _generation:
 		return
-	await views[ev.target.key].flash(AnimationResolver.event_context(ev)).finished
+	await views[ev.target.key].flash(AnimationResolver.event_context(ev), _hit_tier(ev, ev.move)).finished
 
 
 ## The number part of a landed hit: damage number, HP bars (tag and card), boss bar, move total.

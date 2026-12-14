@@ -54,6 +54,8 @@ func _run(args: Dictionary) -> void:
 		await scene.autoplay_finished
 	for i in frames:
 		await get_tree().process_frame
+	if args.has("flash"):
+		await _force_flash(scene, args)
 	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
 	if image == null or image.is_empty():
@@ -67,6 +69,29 @@ func _run(args: Dictionary) -> void:
 		return
 	print("screenshot: saved %s" % out_path)
 	get_tree().quit(0)
+
+
+## `--flash=<light|heavy|crit|kill|ultimate>` (battle scenes): forces that tier's hit flash on the
+## every fighter (or only keys starting `--flashwho=`), then waits `--after=<n>` frames (default 0, inside the hold) before the capture.
+## `--brightness=<x>` tries another flash_brightness. Used for the hit-flash stills (B07).
+func _force_flash(scene: Node, args: Dictionary) -> void:
+	if scene == null or not "views" in scene:
+		printerr("screenshot: --flash needs a battle scene")
+		return
+	var tier := FeedbackLibrary.tier_from_name(StringName(args["flash"]))
+	if tier < 0:
+		printerr("screenshot: unknown flash tier %s" % args["flash"])
+		return
+	var prefix: String = args.get("flashwho", "")
+	if args.has("brightness") and scene.config.feedback != null:
+		scene.config.feedback.flash_brightness = float(args["brightness"])  # trial value, not saved
+	for key in scene.views:
+		if String(key).begins_with(prefix):
+			var view: CombatantView = scene.views[key]
+			print("flash: %s overlay=%s material=%s visible=%s" % [key, view._overlay != null, view._material != null, view.is_visible_in_tree()])
+			view.flash({}, tier)
+	for i in int(args.get("after", 0)):
+		await get_tree().process_frame
 
 
 # --- Clip mode ---------------------------------------------------------------

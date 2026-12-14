@@ -598,18 +598,35 @@ func move_to(target: Vector3, duration: float, ease_name: StringName = &"") -> T
 	return tween
 
 
-func flash(hit_info: Dictionary = {}) -> Tween:
+## The target's hit flash. `tier` (FeedbackLibrary.Tier) picks how white it goes and how many frames
+## it holds and fades (feedback.tres); no tier = light. The flash tween is not a movement tween, so a
+## hit-stop does not freeze it: its hold plays out during the freeze.
+func flash(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT) -> Tween:
 	var tween := create_tween()
+	var lib: FeedbackLibrary = _config.feedback
+	# Fallback values, used only when no feedback.tres is loaded.
+	var alpha := 0.6  # tune-ok
+	var hold := _config.hit_flash_duration * 0.25  # tune-ok
+	var fade := _config.hit_flash_duration  # tune-ok
+	var bright := 1.0  # tune-ok
+	if lib != null:
+		alpha = lib.flash_alpha(tier)
+		hold = lib.flash_hold_seconds(tier)
+		fade = lib.flash_fade_seconds(tier)
+		bright = lib.flash_brightness
+	var hot := Color(_config.hit_flash_color.r * bright, _config.hit_flash_color.g * bright, _config.hit_flash_color.b * bright)
 	if _material == null:
 		play_hit(hit_info)
 		if _overlay != null:
-			_overlay.albedo_color = Color(_config.hit_flash_color, 0.6)  # tune-ok
-			tween.tween_property(_overlay, "albedo_color", _overlay_base, _config.hit_flash_duration)
+			_overlay.albedo_color = Color(hot, alpha)
+			tween.tween_interval(hold)
+			tween.tween_property(_overlay, "albedo_color", _overlay_base, fade)
 		else:
-			tween.tween_interval(_config.hit_flash_duration)
+			tween.tween_interval(hold + fade)
 		return tween
-	_material.albedo_color = _config.hit_flash_color
-	tween.tween_property(_material, "albedo_color", _base_color, _config.hit_flash_duration)
+	_material.albedo_color = hot
+	tween.tween_interval(hold)
+	tween.tween_property(_material, "albedo_color", _base_color, fade)
 	return tween
 
 

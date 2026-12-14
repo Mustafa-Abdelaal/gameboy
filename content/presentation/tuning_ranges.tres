@@ -9,6 +9,8 @@ default_int = Vector3(0, 60, 1)
 default_float = Vector3(0, 2, 0.01)
 by_field = {
 "*_frames": Vector3(0, 30, 1),
+"*_flash_alpha": Vector3(0, 1, 0.05),
+"flash_brightness": Vector3(1, 8, 0.1),
 "*_shake": Vector3(0, 1, 0.01),
 "*_shake_frequency": Vector3(0, 40, 0.5),
 "*_shake_time": Vector3(0, 1, 0.01),

@@ -72,6 +72,9 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 			if not probe is SceneFx or (probe as SceneFx).look == null:
 				out.append("effect style %s: hit_scene must be a SceneFx with a look" % style.id)
 			probe.free()
+	for res in registry.all_of(&"FeedbackLibrary"):
+		for p in (res as FeedbackLibrary).validate():
+			out.append(p)
 	for res in registry.all_of(&"SceneFxLook"):
 		for p in (res as SceneFxLook).validate():
 			out.append(p)
