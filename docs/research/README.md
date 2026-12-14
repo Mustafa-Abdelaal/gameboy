@@ -34,7 +34,7 @@ Every brief repeats a short project summary, so each file works alone. Rules for
 | [`15-enemy-design.md`](15-enemy-design.md) | Design | Medium | Enemy design: types, readability, telegraphs and weaknesses | done 2026-12-14, see [`results/15-…`](results/15-enemy-design.md) |
 | [`17-power-and-skill-design.md`](17-power-and-skill-design.md) | Design | Medium | Power and skill design: kits, ultimates, archetypes and fantasy | done 2026-12-14, see [`results/17-…`](results/17-power-and-skill-design.md) |
 | [`21-sound-design-and-music.md`](21-sound-design-and-music.md) | Audio | Medium | Sound design and music for the golden battle | done 2026-12-14, see [`results/21-…`](results/21-sound-design-and-music.md) |
-| [`22-ui-and-hud-implementation.md`](22-ui-and-hud-implementation.md) | UI | Medium | HUD and UI: sleek tactical style built in Godot | not started |
+| [`22-ui-and-hud-implementation.md`](22-ui-and-hud-implementation.md) | UI | Medium | HUD and UI: sleek tactical style built in Godot | done 2026-12-14, see [`results/22-…`](results/22-ui-and-hud-implementation.md) |
 | [`23-stage-and-environment-art.md`](23-stage-and-environment-art.md) | Art | Medium | Stages and arenas: real environments instead of a green field | not started |
 | [`25-agent-workflow-for-game-dev.md`](25-agent-workflow-for-game-dev.md) | Process | Medium | How to run AI agents on a game project cheaply and well | done 2026-12-14, see [`results/25-…`](results/25-agent-workflow-for-game-dev.md) |
 | [`27-original-characters-and-art-style.md`](27-original-characters-and-art-style.md) | Art | Medium | Going original: making our own characters (art path, not licences) | done 2026-12-14, see [`results/27-…`](results/27-original-characters-and-art-style.md) |
