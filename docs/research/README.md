@@ -21,7 +21,7 @@ Every brief repeats a short project summary, so each file works alone. Rules for
 | [`05-rebuild-effects-in-godot.md`](05-rebuild-effects-in-godot.md) | VFX | High | Build the effects in Godot: particles, trails, slash arcs, shockwaves | done 2026-12-14, see [`results/05-…`](results/05-rebuild-effects-in-godot.md) |
 | [`06-toon-shader-and-hsr-look.md`](06-toon-shader-and-hsr-look.md) | Rendering | High | Make Godot characters look like HSR: toon shading, outlines, face shadow | done 2026-12-14, see [`results/06-…`](results/06-toon-shader-and-hsr-look.md) |
 | [`08-godot-mcp-and-tooling.md`](08-godot-mcp-and-tooling.md) | Tooling | High | Godot MCP servers and editor tooling: better than our setup? | not started |
-| [`09-render-post-processing-and-lighting.md`](09-render-post-processing-and-lighting.md) | Rendering | High | Post-processing and lighting for the obsidian arena look | not started |
+| [`09-render-post-processing-and-lighting.md`](09-render-post-processing-and-lighting.md) | Rendering | High | Post-processing and lighting for the obsidian arena look | done 2026-12-14, see [`results/09-render-post-processing-and-lighting.md`](results/09-render-post-processing-and-lighting.md) |
 | [`10-impact-frames-hit-stop-and-game-feel.md`](10-impact-frames-hit-stop-and-game-feel.md) | Feel | High | Game feel: impact frames, hit-stop, shake, squash and flash | not started |
 | [`12-ultimate-cinematics.md`](12-ultimate-cinematics.md) | Cinematics | High | Ultimate cut-ins and finisher cinematics, cheap to author | not started |
 | [`13-animation-quality-and-retargeting.md`](13-animation-quality-and-retargeting.md) | Animation | High | Animation quality: blending, additive layers, IK, retargeting, hit reactions | not started |
