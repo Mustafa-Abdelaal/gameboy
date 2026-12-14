@@ -18,7 +18,7 @@ Every brief repeats a short project summary, so each file works alone. Rules for
 | [`02-extract-vfx-and-particles.md`](02-extract-vfx-and-particles.md) | Pipeline / VFX | High | Get the full visual effects (VFX) out of the game, including particle numbers | done 2026-12-14, see [`results/02-…`](results/02-extract-vfx-and-particles.md) |
 | [`03-extract-audio-and-voice.md`](03-extract-audio-and-voice.md) | Pipeline / Audio | High | Get each character's sounds, voice lines and music ready to use | done 2026-12-14, see [`results/03-…`](results/03-extract-audio-and-voice.md) |
 | [`04-godot-import-quality-and-cost.md`](04-godot-import-quality-and-cost.md) | Pipeline | High | Import characters into Godot at higher quality and lower cost | done 2026-12-14, see [`results/04-…`](results/04-godot-import-quality-and-cost.md) |
-| [`05-rebuild-effects-in-godot.md`](05-rebuild-effects-in-godot.md) | VFX | High | Build the effects in Godot: particles, trails, slash arcs, shockwaves | not started |
+| [`05-rebuild-effects-in-godot.md`](05-rebuild-effects-in-godot.md) | VFX | High | Build the effects in Godot: particles, trails, slash arcs, shockwaves | done 2026-12-14, see [`results/05-…`](results/05-rebuild-effects-in-godot.md) |
 | [`06-toon-shader-and-hsr-look.md`](06-toon-shader-and-hsr-look.md) | Rendering | High | Make Godot characters look like HSR: toon shading, outlines, face shadow | not started |
 | [`08-godot-mcp-and-tooling.md`](08-godot-mcp-and-tooling.md) | Tooling | High | Godot MCP servers and editor tooling: better than our setup? | not started |
 | [`09-render-post-processing-and-lighting.md`](09-render-post-processing-and-lighting.md) | Rendering | High | Post-processing and lighting for the obsidian arena look | not started |
