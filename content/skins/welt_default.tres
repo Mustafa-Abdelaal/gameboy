@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://assets/characters/welt/welt_model.tscn" id="m"]
 [ext_resource type="PackedScene" path="res://assets/weapons/welt_cane/welt_cane.tscn" id="w_cane"]
 [ext_resource type="Resource" path="res://content/presentation/welt_cloth.tres" id="cloth"]
+[ext_resource type="Resource" path="res://content/presentation/styles/welt_basic.tres" id="st_basic"]
 
 [resource]
 script = ExtResource("script")
@@ -38,6 +39,9 @@ move_hit_sounds = {
 &"welt_ultimate": &"welt_ult_hit"
 }
 defeat_sound = &"welt_die"
+move_effect_styles = {
+&"welt_basic": ExtResource("st_basic")
+}
 weapon_scene = ExtResource("w_cane")
 weapon_offset = Vector3(0.102, 0.04, 0.013)
 weapon_rotation_degrees = Vector3(0, 40, -90)

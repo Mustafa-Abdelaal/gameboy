@@ -65,6 +65,16 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 		var style := res as EffectStyle
 		if style.flash_time <= 0.0 or style.tracer_time <= 0.0 or style.slash_time <= 0.0 or style.glob_time <= 0.0 or style.ring_time <= 0.0:
 			out.append("effect style %s: a time is 0 or less" % style.id)
+		if style.hit_scene_scale <= 0.0:
+			out.append("effect style %s: hit_scene_scale is 0 or less" % style.id)
+		if style.hit_scene != null:
+			var probe := style.hit_scene.instantiate()
+			if not probe is SceneFx or (probe as SceneFx).look == null:
+				out.append("effect style %s: hit_scene must be a SceneFx with a look" % style.id)
+			probe.free()
+	for res in registry.all_of(&"SceneFxLook"):
+		for p in (res as SceneFxLook).validate():
+			out.append(p)
 	for res in registry.all_of(&"BattlePresentationConfig"):
 		var cfg := res as BattlePresentationConfig
 		if cfg.default_hero_style == null or cfg.default_enemy_style == null:

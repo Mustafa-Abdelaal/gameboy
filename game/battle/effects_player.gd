@@ -155,6 +155,13 @@ func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: 
 			await _glob(style, from, to)
 			_impact(style, to, s, away)
 			_flash(to, style.core_color, style.flash_size * s, style.flash_time, style.light_energy * 0.5, style.color)  # tune-ok
+	if style.hit_scene != null:
+		var fx := style.hit_scene.instantiate() as Node3D
+		if fx != null:
+			if "size_scale" in fx:
+				fx.size_scale = style.hit_scene_scale * s
+			add_child(fx)
+			fx.global_position = to
 	var gain := 1.0
 	if _vfx != null:
 		_anime_hit(style, to, s, weight, crit, away)

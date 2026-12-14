@@ -50,6 +50,13 @@ enum Kind {
 @export var glob_arc_height: float = 1.0
 @export var glob_time: float = 0.35  # tune-ok
 
+@export_group("Own effect scene")
+## Optional scene played on the target's chest at every hit of this style, on top of the kind's
+## own effects (e.g. assets/effects/welt/welt_basic_hit.tscn). Empty = nothing extra.
+@export var hit_scene: PackedScene
+## Size multiplier of that scene.
+@export var hit_scene_scale: float = 1.0
+
 @export_group("Shake")
 ## Camera shake distance (world units) of a normal hit; times the size multiplier.
 @export var shake: float = 0.03  # tune-ok
