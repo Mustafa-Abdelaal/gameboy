@@ -2,7 +2,7 @@
 
 > **Read this first**
 > **Answer:** keep our own `CameraDirector` and skip Phantom Camera, as spec 07 already decided. Add one small thing it lacks: a `camera_move` cue that plays a few keyframes held in actor space, with an "orbit" path so a swoop turns around the hero instead of cutting through them. Add an automatic framing test too, because today 16 of 84 five-enemy framings put someone under the HUD or off screen.
-> **Confidence:** high on the Godot 4.8 and Phantom Camera facts, which were read in the source and run in 4.8. Medium on the framing numbers, which come from approximate HUD boxes and one real screenshot. Low to medium on how HSR authors its cameras, because no first-party source describes it.
+> **Confidence:** high on the Godot 4.8 and Phantom Camera facts, which were read in the source and run in 4.8. Medium on the framing numbers, which come from approximate HUD boxes and one real screenshot. Medium on how HSR authors its cameras: brief 12 read HSR's game data and found a hand-made camera asset per hero ultimate, but nobody has described how its routine shots are made.
 > **Next step (one evening, 5 to 7 h):** add `CameraKey` and `CameraMove` (Appendix B, which already compiles in 4.8) and a `camera_move` cue kind. Then key the basic attack's whip-pan into `basic_melee.tres` and judge it in rehearsal mode.
 
 Research for brief [`11-camera-direction-turn-based.md`](../11-camera-direction-turn-based.md). Written 2026-12-14 against repo `main` at `b11a3e6`. Engine: Godot **4.8-stable** (`6b1d9928d`).
@@ -54,6 +54,7 @@ No studio has published how its turn-based battle cameras are built. What exists
 | Game | What we know | Mark | Source |
 |---|---|---|---|
 | Honkai: Star Rail | A developer said the hardest parts included "the camera techniques when characters act in order" (角色按顺序行动时的运镜技巧) and the move from exploration into battle | reported | [S7] |
+| Honkai: Star Rail | Brief 12 read HSR's ability files and found that 115 of 153 ultimate camera abilities use a `CloseupShotConfig` pointing at a per-hero Unity Timeline camera asset (`Character_<Name>_Skill03_TimeLine`), while the step logic around it (hide HUD, wait for the timeline, restore) is the same list for every hero | reported here (verified by brief 12 in a game-data dump, which I did not re-read) | [R18] |
 | Honkai: Star Rail | The exported Welt ultimate re-stages the character at a cut (hips turn 123° in one frame). So the animation was made against a fixed sequence of shots, in which the camera and the body were authored together | guess, from verified clip data [R14] | [R14] |
 | Honkai: Star Rail | The ultimate cut-in references show a different background from the arena, an extreme close-up of the face filling half the screen, and a centred full-body low-angle pose. That is a per-character staged sequence, not a template | guess, from the reference images [R13] | [R13] |
 | Honkai: Star Rail | The idle and target view (ref-01) has the hero lower left at about 25–30% across with the feet cropped by the HUD, the enemies across the middle, and a 5° roll. It looks the same for every hero, so it is computed from slots | guess, from one image | [R13] |
@@ -177,14 +178,18 @@ It also contradicts decision 003's numbers, so it is the owner's call and needs 
 
 **How HSR's clips store camera cuts:**
 - Our exported character clips contain no camera. The cut shows up only as the body being re-staged, which `tools/anim/hip_scan.gd` finds as a hip jump **verified** [R14].
-- So HSR keeps its camera data somewhere other than the character clip. The usual Unity pattern is a Timeline with Cinemachine shot clips [S4], but that HSR does this is a **guess**.
-- I tried to check HSR's data tables, but the community repository I tried (Dimbreath/StarRailData) could not be reached from here (not found or no access), so this stays unverified.
+- So HSR keeps its camera data somewhere other than the character clip. Brief 12, written the same day from a game-data dump, found where: each hero's ultimate names a separate Unity Timeline camera asset, `Character_<Name>_Skill03_TimeLine`, through a `CloseupShotConfig` **reported** here [R18]. That matches Unity's usual Timeline pattern [S4]. Whether those timelines use Cinemachine shot clips inside is not known.
+- I could not read HSR's data myself: the community repository I tried (Dimbreath/StarRailData) could not be reached from here (not found or no access).
 - **What follows for us:** to use a HSR ultimate's staging, we have to key our own camera to the trimmed clip, or find and extract the camera asset with brief 01's tools. That belongs with brief 12 (ultimate cinematics).
 
 ### 2.6 Where this touches briefs 10 and 12
 
 - **Brief 10 (hit-stop, shake, impact frames):** the plan above leaves the layers alone. A `CameraMove` only replaces the base pose, and shake and FOV kick still add on top [R4]. Hit-stop freezes bodies, not the world (spec 07, decision 4) [R2], so a camera move keeps running through a hit-stop, as the art target wants.
-- **Brief 12 (ultimate cinematics):** shot 3 below is the camera part of an ultimate. The cut-in itself (a different background, a dimmed world, the banner) is brief 12's. The two meet at one cue on the ultimate's timeline.
+- **Brief 12 (ultimate cinematics, result pushed the same day [R18]):** it proposes a seven-beat ultimate template on the cue player, and for the camera adds named shots `ult_face`, `ult_low` and `ult_orbit` to `CameraRig`, plus either a negative `back` or a `yaw` option for the face shot and a `yaw_sweep` or `Path3D` for the orbit (its step 4). The two results agree on the gap and on using cues. They differ only in shape:
+  - Brief 12's route stretches `CameraShot`, which today rejects `back <= 0` in `validate()` [R7, line 48], and keeps the hard-coded shot list.
+  - This report's `CameraMove` is a separate resource, so `CameraShot` stays as it is. One move holds the whole face → orbit → low-angle sequence as keys. A `yaw_sweep` is one `ORBIT` key.
+  - Brief 12's face cut-in draws a second camera in a `SubViewport` panel. That works alongside either route, because the main camera keeps its own shot.
+  - **Suggestion (guess):** build `CameraMove` once and let brief 12's `ult_face`, `ult_orbit` and `ult_low` be three `CameraMove` files, not three new hard-coded names.
 
 ## 3. Options and recommendation
 
@@ -232,8 +237,8 @@ Then a blend back to actor_idle, or the next cue of the ultimate.
 
 ## 4. What I could not verify or test
 
-- **How HSR, Persona, Octopath and Genshin actually build their cameras.** No first-party technical source exists that I could find. The rows in 2.1 are interviews and inferences.
-  - The HSR data repository I tried could not be reached, and there are no HSR game files in this environment.
+- **How HSR, Persona, Octopath and Genshin actually build their cameras.** No first-party technical source exists that I could find. The rows in 2.1 are interviews and inferences, plus brief 12's reading of HSR's ultimate data.
+  - The HSR data repository I tried could not be reached, and there are no HSR game files in this environment, so I could not re-check brief 12's numbers or look at HSR's routine (non-ultimate) cameras.
   - I did not step through game footage frame by frame. Videos count only as pointers under the brief's rules.
   - The Octopath Unreal Fest 2019 talk, a 2017 Famitsu Persona interview and a Unity Japan talk by miHoYo were found but not read.
   - One Chinese news page I had noted earlier, describing HSR's battle animation storyboarding, could not be found again, so it is left out.
@@ -344,6 +349,7 @@ All read or run on 2026-12-14 unless a different date is given.
 - [R15] `docs/pipeline/README.md`: camera `.vmd` files are refused, "we use our own camera"
 - [R16] `docs/roadmap.md` (line 21) and `docs/STATE.md`
 - [R17] `git log` of the camera files: commits `df2d728`, `35b1688`, `002bcc1`, `ee01acb`, `ab317d6`, `af57526`, `405b596`, `5a31956`, `83e6b73`, `ac8bf4f`, `2b25782`
+- [R18] `docs/research/results/12-ultimate-cinematics.md` (brief 12's result, read after it was pushed on 2026-12-14): section 1.1 and section 6.2 step 4
 
 **Outside sources:**
 - [S1] Phantom Camera source, https://github.com/ramokz/phantom-camera at commit `83f3b1a` (2026-12-06): `plugin.cfg`, `phantom_camera_3d.gd`, `phantom_camera_host.gd`, `phantom_camera_tween.gd`, the noise resource. Cloned and read 2026-12-14
