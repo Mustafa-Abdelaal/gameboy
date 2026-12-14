@@ -1,0 +1,1013 @@
+From 99730fadc5dac9fe0f0f349dfda2fa35ddbf5a14 Mon Sep 17 00:00:00 2001
+From: lab <lab@x>
+Date: Mon, 14 Dec 2026 19:37:56 +0000
+Subject: [PATCH 1/6] lab script
+
+---
+ tools/_scratch/lab18.gd | 479 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 479 insertions(+)
+ create mode 100644 tools/_scratch/lab18.gd
+
+diff --git a/tools/_scratch/lab18.gd b/tools/_scratch/lab18.gd
+new file mode 100644
+index 0000000..0f0d077
+--- /dev/null
++++ b/tools/_scratch/lab18.gd
+@@ -0,0 +1,479 @@
++extends SceneTree
++## Scratch lab for research brief 18. NOT part of the game. Drives BattleSim with two bots
++## (blind = greedy damage, knows only today's rules; aware = also values the system under test)
++## over many seeds, and checks determinism.
++##
++## godot --headless --path . --script res://tools/_scratch/lab18.gd -- --mode=<baseline|det|depth> [--runs=300]
++
++var reg: ContentRegistry
++var args := {}
++var bal: BalanceConfig
++
++const SQUAD := [&"ashbrand", &"dax", &"tamsin", &"mora"]
++const MAX_STEPS := 4000
++
++
++func _init() -> void:
++	for a in OS.get_cmdline_user_args():
++		var s: String = a.trim_prefix("--")
++		var p := s.split("=", true, 1)
++		args[p[0]] = p[1] if p.size() > 1 else "true"
++	reg = ContentRegistry.new()
++	reg.load_all()
++	bal = reg.balance()
++	match String(args.get("mode", "baseline")):
++		"baseline":
++			_baseline()
++		"det":
++			_determinism()
++		"depth":
++			_depth()
++		"preview":
++			_preview_check()
++	quit(0)
++
++
++# --- Setup --------------------------------------------------------------------------------------
++
++func _has(obj: Object, prop: String) -> bool:
++	for p in obj.get_property_list():
++		if p.name == prop:
++			return true
++	return false
++
++
++func squad() -> Array:
++	var out := []
++	for id in SQUAD:
++		out.append(reg.character(id))
++	return out
++
++
++## A scaled copy of an enemy. extra: property -> value, only set when the property exists.
++func foe(id: StringName, hp_mult: float, atk_mult: float, extra := {}) -> EnemyData:
++	var e: EnemyData = reg.enemy(id).duplicate(true)
++	e.max_hp = roundi(e.max_hp * hp_mult)
++	e.attack = roundi(e.attack * atk_mult)
++	for k in extra:
++		if _has(e, k):
++			e.set(k, extra[k])
++	return e
++
++
++func balance_with(extra := {}) -> BalanceConfig:
++	var b: BalanceConfig = bal.duplicate(true)
++	for k in extra:
++		if _has(b, k):
++			b.set(k, extra[k])
++	return b
++
++
++## The standard lab wave: Gnawer, Brute, Sentinel, Spitter at hard-fight scale.
++func wave(extra_per := {}) -> Array:
++	var ids := [&"mire_gnawer", &"marsh_brute", &"hollow_sentinel", &"bog_spitter"]
++	var out := []
++	for id in ids:
++		out.append(foe(id, float(args.get("hp", "2.4")), float(args.get("atk", "1.6")), extra_per.get(id, {})))
++	return out
++
++
++# --- Bot ------------------------------------------------------------------------------------------
++
++## Expected damage of `move` from `actor` on `t` (crit averaged), modelling layers, break and cut.
++## weak_rule: true = only weakness hits take layers (when the enemy has weaknesses).
++func est_damage(sim: BattleSim, actor: Combatant, move: MoveData, t: Combatant, weak_rule: bool) -> Dictionary:
++	var b := sim.balance
++	var chance := actor.crit_chance if actor.crit_chance >= 0 else b.base_crit_chance
++	var cm := actor.crit_damage if actor.crit_damage >= 0 else b.base_crit_multiplier
++	var crit_f := 1.0 + chance * (cm - 1.0)
++	var layers := t.layers
++	var broken := t.is_broken()
++	var takes_layers := true
++	if weak_rule and _has(t, "weaknesses") and not (t.get("weaknesses") as Array).is_empty():
++		takes_layers = (t.get("weaknesses") as Array).has(_class_of(actor))
++	var total := 0.0
++	var breaks := false
++	for eff in move.effects:
++		var d := eff as DamageEffect
++		if d == null:
++			continue
++		var n := d.hit_count()
++		for i in n:
++			var share := 1.0 / n
++			if not d.hit_weights.is_empty():
++				var tw := 0.0
++				for w in d.hit_weights:
++					tw += w
++				share = d.hit_weights[i] / tw
++			var raw := actor.effective_attack() * d.multiplier * share * crit_f
++			var hit := EffectContext.mitigate(raw, t.effective_defense(), b) - t.flat_damage_cut
++			if layers > 0:
++				hit *= b.layer_damage_multiplier
++			elif broken:
++				hit *= b.break_damage_multiplier
++			total += maxf(hit, 0.0)
++			if layers > 0 and takes_layers and hit > 0.0:
++				layers -= 1
++				if layers == 0:
++					broken = true
++					breaks = true
++	return {"dmg": total, "breaks": breaks}
++
++
++func _class_of(u: Combatant) -> StringName:
++	var c := u.data as CharacterData
++	return c.weapon_class if c != null else &""
++
++
++## How much damage an enemy is expected to do on its next turn (rough threat).
++func threat(e: Combatant) -> float:
++	var best := 0.0
++	for entry in e.enemy_entries:
++		for eff in entry.move.effects:
++			var d := eff as DamageEffect
++			if d != null:
++				var mult := d.multiplier * (5.0 if d.target == EffectData.Target.ALL_ENEMIES else 1.0)
++				best = maxf(best, e.effective_attack() * mult)
++	return best
++
++
++func intent_threat(sim: BattleSim, e: Combatant) -> float:
++	if not _has(e, "intent_entry") or e.get("intent_entry") == null:
++		return threat(e)
++	var entry: EnemyMoveEntry = e.get("intent_entry")
++	var t: Combatant = e.get("intent_target")
++	var dmg := 0.0
++	for eff in entry.move.effects:
++		var d := eff as DamageEffect
++		if d == null:
++			continue
++		var targets := sim.living(sim.party) if d.target == EffectData.Target.ALL_ENEMIES else ([t] if t != null else [])
++		for h in targets:
++			var x := EffectContext.mitigate(e.effective_attack() * d.multiplier, h.effective_defense(), sim.balance)
++			dmg += x
++			if h.hp <= x:
++				dmg += h.max_hp * 0.6  # would kill: much worse
++	return dmg
++
++
++## Score of using move on target. aware: which systems the bot values.
++func score(sim: BattleSim, actor: Combatant, move: MoveData, t: Combatant, aware: Dictionary) -> float:
++	var targets: Array[Combatant] = []
++	if move.pick == MoveData.Pick.OPPONENT:
++		targets.append(t)
++	else:
++		for eff in move.effects:
++			if eff is DamageEffect and eff.target == EffectData.Target.ALL_ENEMIES:
++				targets = sim.living(sim.enemies)
++	var s := 0.0
++	var own_turn_value := 300.0
++	for tt in targets:
++		var r := est_damage(sim, actor, move, tt, aware.get("weak", false))
++		var dmg: float = r.dmg
++		s += minf(dmg, tt.hp)
++		var thr := intent_threat(sim, tt) if aware.get("intent", false) else threat(tt)
++		if dmg >= tt.hp:
++			s += 200.0 + (thr * 1.5 if aware.get("intent", false) else 0.0)
++		if r.breaks and aware.get("break_value", false):
++			s += thr * 0.8  # a break costs it its next turn
++			if aware.get("one_more", false) and sim.balance.get("layer_break_follow_ups") != null and int(sim.balance.get("layer_break_follow_ups")) > 0:
++				s += own_turn_value
++		if aware.get("intent", false):
++			s += intent_threat(sim, tt) * 0.15
++	# Turn shift effects.
++	for eff in move.effects:
++		if eff.get_script() != null and String(eff.get_script().resource_path).ends_with("turn_shift_effect.gd"):
++			var share: float = eff.get("share")
++			if aware.get("shift", false):
++				if share < 0.0 and t != null and not t.is_party():
++					s += (-share) * threat(t) * 1.2
++				elif share > 0.0:
++					s += share * own_turn_value * 1.5
++	return s
++
++
++## The bot's pick for the current hero: [move, target].
++func choose(sim: BattleSim, aware: Dictionary) -> Array:
++	var actor := sim.current_actor()
++	var best_s := -INF
++	var best := []
++	for move in sim.usable_actions():
++		var heal := false
++		for eff in move.effects:
++			if eff is HealEffect:
++				heal = true
++		var pool := sim.valid_targets(move) if move.pick != MoveData.Pick.NONE else [null]
++		for t in pool:
++			var s := score(sim, actor, move, t, aware)
++			if move.kind == MoveData.Kind.BASIC:
++				s *= 0.55 if sim.skill_points > 1 else 2.0
++			if heal and move.pick == MoveData.Pick.ALLY and t != null:
++				s += (1.0 - float(t.hp) / t.max_hp) * 400.0
++			if s > best_s:
++				best_s = s
++				best = [move, t]
++	return best
++
++
++func fire_ultimates(sim: BattleSim, aware: Dictionary) -> void:
++	for u in sim.party.duplicate():
++		if sim.is_over():
++			return
++		if sim.can_ultimate(u):
++			var ult := sim.ultimate_of(u)
++			var t: Combatant = null
++			if ult.pick != MoveData.Pick.NONE:
++				var bs := -INF
++				for c in sim.valid_targets_for(u, ult):
++					var s := score(sim, u, ult, c, aware)
++					if s > bs:
++						bs = s
++						t = c
++			if sim.queue_ultimate(u, t):
++				sim.resolve_all()
++
++
++var stats := {}
++
++
++func play(sim: BattleSim, aware: Dictionary, shadow := {}) -> Dictionary:
++	var steps := 0
++	var hero_turns := 0
++	var differ := 0
++	var hp0 := 0
++	for h in sim.party:
++		hp0 += h.max_hp
++	var log := PackedStringArray()
++	while not sim.is_over() and steps < MAX_STEPS:
++		steps += 1
++		var evs: Array[BattleEvent] = []
++		if sim.needs_replacement():
++			sim.queue_replacement(sim.replacement_choices()[0])
++			evs = sim.resolve_all()
++		elif sim.has_queued_actions():
++			evs = sim.resolve_next()
++		elif sim.is_player_turn():
++			fire_ultimates(sim, aware)
++			if sim.is_over() or not sim.is_player_turn():
++				continue
++			hero_turns += 1
++			if sim.usable_actions().is_empty():
++				evs = sim.skip_turn()
++			else:
++				var pick := choose(sim, aware)
++				if not shadow.is_empty():
++					var other := choose(sim, shadow)
++					if other[0] != pick[0] or other[1] != pick[1]:
++						differ += 1
++				evs = sim.perform(pick[0], pick[1])
++		else:
++			evs = sim.run_enemy_turn()
++		for ev in evs:
++			log.append(ev.describe())
++	var hp1 := 0
++	for h in sim.party:
++		hp1 += h.hp
++	var lost_turns := 0
++	var follow := 0
++	var shifted := 0
++	for l in log:
++		if l.begins_with("TURN_SKIPPED") and l.contains("src=enemy") and l.contains("amount=2"):
++			lost_turns += 1
++		if l.begins_with("FOLLOW_UP_TURN"):
++			follow += 1
++		if l.begins_with("TURN_SHIFTED"):
++			shifted += 1
++	return {"win": sim.outcome == BattleSim.Outcome.VICTORY, "lost": 1.0 - float(hp1) / hp0, "turns": hero_turns,
++		"differ": differ, "log": log, "enemy_break_skips": lost_turns, "follow": follow, "shifted": shifted}
++
++
++# --- Modes --------------------------------------------------------------------------------------
++
++## Writes one line per seed: seed and a hash of the event log, with no lab systems switched on.
++func _baseline() -> void:
++	var runs := int(args.get("runs", "100"))
++	var out := PackedStringArray()
++	for s in runs:
++		var sim := BattleSim.new(squad(), wave(), balance_with(), s + 1)
++		var r := play(sim, {})
++		out.append("%d %s %d" % [s + 1, "\n".join(r.log).sha256_text(), r.log.size()])
++	var f := FileAccess.open(String(args.get("out", "user://baseline.txt")), FileAccess.WRITE)
++	f.store_string("\n".join(out) + "\n")
++	print("baseline written: ", runs, " seeds")
++
++
++func _determinism() -> void:
++	var runs := int(args.get("runs", "100"))
++	var configs := _configs()
++	for name in configs:
++		var cfg: Dictionary = configs[name]
++		var same := 0
++		var diff_seed_differs := 0
++		for s in runs:
++			var a := play(_sim(cfg, s + 1), cfg.aware)
++			var b := play(_sim(cfg, s + 1), cfg.aware)
++			var c := play(_sim(cfg, s + 2), cfg.aware)
++			if a.log == b.log:
++				same += 1
++			if a.log != c.log:
++				diff_seed_differs += 1
++		print("DET %-22s same-seed identical %d/%d, next-seed differs %d/%d" % [name, same, runs, diff_seed_differs, runs])
++	# Back-compat: lab code present, every system off -> must match the unpatched baseline file.
++	var path := String(args.get("baseline", ""))
++	if path != "":
++		var lines := FileAccess.get_file_as_string(path).strip_edges().split("\n")
++		var match_n := 0
++		for line in lines:
++			var parts := line.split(" ")
++			var s := int(parts[0])
++			var r := play(BattleSim.new(squad(), wave(), balance_with(), s), {})
++			if "\n".join(r.log).sha256_text() == parts[1]:
++				match_n += 1
++		print("BACKCOMPAT systems off vs unpatched sim: %d/%d identical event logs" % [match_n, lines.size()])
++
++
++func _sim(cfg: Dictionary, s: int) -> BattleSim:
++	var sim := BattleSim.new(cfg.squad.call(), cfg.wave.call(), cfg.bal, s)
++	return sim
++
++
++## Lab configurations. Each: balance overrides, wave builder, squad builder, aware flags.
++func _configs() -> Dictionary:
++	var weak := {
++		&"mire_gnawer": {"shield_layers": 2, "weaknesses": [&"shield_spear"] as Array[StringName]},
++		&"marsh_brute": {"shield_layers": 4, "weaknesses": [&"gun", &"catalyst"] as Array[StringName]},
++		&"hollow_sentinel": {"shield_layers": 3, "weaknesses": [&"sword"] as Array[StringName]},
++		&"bog_spitter": {"shield_layers": 2, "weaknesses": [&"catalyst"] as Array[StringName]},
++	}
++	var plain_layers := {
++		&"mire_gnawer": {"shield_layers": 2}, &"marsh_brute": {"shield_layers": 4},
++		&"hollow_sentinel": {"shield_layers": 3}, &"bog_spitter": {"shield_layers": 2},
++	}
++	var sq := func() -> Array: return squad()
++	var sq_shift := func() -> Array: return _shift_squad()
++	return {
++		"today": {"bal": balance_with(), "wave": func() -> Array: return wave(plain_layers), "squad": sq, "aware": {"break_value": true}},
++		"A_turn_shift": {"bal": balance_with(), "wave": func() -> Array: return wave(plain_layers), "squad": sq_shift, "aware": {"break_value": true, "shift": true}},
++		"B_weakness": {"bal": balance_with({"weakness_layers_only": true}), "wave": func() -> Array: return wave(weak), "squad": sq, "aware": {"break_value": true, "weak": true}},
++		"C_one_more": {"bal": balance_with({"layer_break_follow_ups": 1}), "wave": func() -> Array: return wave(plain_layers), "squad": sq, "aware": {"break_value": true, "one_more": true}},
++		"BC_weak_one_more": {"bal": balance_with({"weakness_layers_only": true, "layer_break_follow_ups": 1}), "wave": func() -> Array: return wave(weak), "squad": sq, "aware": {"break_value": true, "weak": true, "one_more": true}},
++		"D_intent": {"bal": balance_with({"enemy_intent": true}), "wave": func() -> Array: return wave(plain_layers), "squad": sq, "aware": {"break_value": true, "intent": true}},
++	}
++
++
++## The squad with turn-shift effects added: Tamsin's Heavy delays its target 30%, Mora's Light
++## advances the hero with the highest attack 40% (as a picked ally would need a pick; lab simplification:
++## the advance goes to the caster's allies with the highest attack, see TurnShiftEffect lab note).
++func _shift_squad() -> Array:
++	var out := squad()
++	var tamsin: CharacterData = (out[2] as CharacterData).duplicate(true)
++	var mora: CharacterData = (out[3] as CharacterData).duplicate(true)
++	var script := load("res://game/content_types/turn_shift_effect.gd")
++	if script == null:
++		return out
++	var delay: EffectData = script.new()
++	delay.set("share", -0.3)
++	delay.timing = EffectData.Timing.ONCE
++	delay.target = EffectData.Target.PICKED
++	tamsin.heavy = tamsin.heavy.duplicate(true)
++	tamsin.heavy.effects.append(delay)
++	var adv: EffectData = script.new()
++	adv.set("share", 0.4)
++	adv.timing = EffectData.Timing.ONCE
++	adv.target = EffectData.Target.ALL_ALLIES
++	mora.light = mora.light.duplicate(true)
++	mora.light.effects.append(adv)
++	out[2] = tamsin
++	out[3] = mora
++	return out
++
++
++func _depth() -> void:
++	var runs := int(args.get("runs", "300"))
++	var configs := _configs()
++	var only := String(args.get("only", ""))
++	for name in configs:
++		if only != "" and not name.begins_with(only):
++			continue
++		var cfg: Dictionary = configs[name]
++		var blind := {}
++		var res := {}
++		for who in ["blind", "aware"]:
++			var flags: Dictionary = blind if who == "blind" else cfg.aware
++			var shadow: Dictionary = {} if who == "blind" else blind
++			var wins := 0
++			var lost := 0.0
++			var turns := 0
++			var differ := 0
++			var skips := 0
++			var follow := 0
++			var shifted := 0
++			for s in runs:
++				var r := play(_sim(cfg, s + 1), flags, shadow)
++				wins += 1 if r.win else 0
++				lost += r.lost
++				turns += r.turns
++				differ += r.differ
++				skips += r.enemy_break_skips
++				follow += r.follow
++				shifted += r.shifted
++			res[who] = [100.0 * wins / runs, 100.0 * lost / runs, float(turns) / runs, 100.0 * differ / maxf(turns, 1), float(skips) / runs, float(follow) / runs, float(shifted) / runs]
++		print("DEPTH %-18s blind: win %5.1f%% lost %5.1f%% turns %5.1f | aware: win %5.1f%% lost %5.1f%% turns %5.1f | aware picks differ %4.1f%% | enemy break-skips %4.1f/%4.1f follow-ups %4.1f/%4.1f shifts %4.1f/%4.1f" % [
++			name, res.blind[0], res.blind[1], res.blind[2], res.aware[0], res.aware[1], res.aware[2], res.aware[3],
++			res.blind[4], res.aware[4], res.blind[5], res.aware[5], res.blind[6], res.aware[6]])
++
++
++## Checks the turn-order strip: preview_turns(8) taken at a turn start should match the next 8
++## actual turn starts as long as no speed change, shift or follow-up happens in between.
++func _preview_check() -> void:
++	var configs := _configs()
++	for name in ["today", "A_turn_shift", "C_one_more"]:
++		var cfg: Dictionary = configs[name]
++		var checks := 0
++		var wrong := 0
++		for s in 60:
++			var sim := _sim(cfg, s + 1)
++			var steps := 0
++			while not sim.is_over() and steps < 600:
++				steps += 1
++				var predicted := sim.preview_turns(4)
++				var actual: Array = []
++				var disturbed := false
++				var guard := 0
++				while actual.size() < 4 and not sim.is_over() and guard < 50:
++					guard += 1
++					var before := sim.current_actor()
++					var evs := _one_step(sim, cfg.aware)
++					for ev in evs:
++						if ev.type == BattleEvent.Type.TURN_STARTED:
++							actual.append(ev.source)
++						if ev.type in [BattleEvent.Type.STATUS_APPLIED, BattleEvent.Type.STATUS_EXPIRED, BattleEvent.Type.ENEMY_ENTERED, BattleEvent.Type.UNIT_DEFEATED, BattleEvent.Type.SWAPPED, BattleEvent.Type.STATUS_CLEANSED]:
++							disturbed = true
++						if ev.describe().begins_with("TURN_SHIFTED"):
++							disturbed = true
++				# actual[0..] are the turns AFTER the current one; predicted[0] is the current one.
++				if actual.size() < 3:
++					break
++				if disturbed:
++					continue
++				checks += 1
++				var p := predicted.slice(1, 4)
++				var a := actual.slice(0, 3)
++				if p != a:
++					wrong += 1
++		print("PREVIEW %-14s windows %d, strip wrong %d" % [name, checks, wrong])
++
++
++func _one_step(sim: BattleSim, aware: Dictionary) -> Array[BattleEvent]:
++	if sim.needs_replacement():
++		sim.queue_replacement(sim.replacement_choices()[0])
++		return sim.resolve_all()
++	if sim.is_player_turn():
++		fire_ultimates(sim, aware)
++		if sim.is_over() or not sim.is_player_turn():
++			return [] as Array[BattleEvent]
++		if sim.usable_actions().is_empty():
++			return sim.skip_turn()
++		var pick := choose(sim, aware)
++		return sim.perform(pick[0], pick[1])
++	return sim.run_enemy_turn()
+-- 
+2.43.0
+
+
+From c2ca638b6459173120b81b88fcac99e364190a41 Mon Sep 17 00:00:00 2001
+From: lab <lab@x>
+Date: Mon, 14 Dec 2026 19:38:08 +0000
+Subject: [PATCH 2/6] A turn shift
+
+---
+ game/combat/battle_event.gd             |  3 ++-
+ game/combat/battle_sim.gd               |  4 ++++
+ game/combat/combatant.gd                |  2 ++
+ game/combat/effect_context.gd           | 20 ++++++++++++++++++++
+ game/content_types/turn_shift_effect.gd | 22 ++++++++++++++++++++++
+ 5 files changed, 50 insertions(+), 1 deletion(-)
+ create mode 100644 game/content_types/turn_shift_effect.gd
+
+diff --git a/game/combat/battle_event.gd b/game/combat/battle_event.gd
+index 90ced11..c42d7f9 100644
+--- a/game/combat/battle_event.gd
++++ b/game/combat/battle_event.gd
+@@ -86,6 +86,7 @@ enum Type {
+ 	LAYER_LOST,
+ 	LAYERS_BROKEN,
+ 	LAYERS_REFILLED,
++	TURN_SHIFTED,
+ }
+ 
+ var type: Type
+@@ -135,7 +136,7 @@ func describe() -> String:
+ 		Type.DAMAGE_DEALT, Type.HEALED, Type.SKILL_POINTS_CHANGED, Type.ENERGY_CHANGED, \
+ 		Type.DOT_TICK, Type.SHIELD_ABSORBED, Type.STATUS_APPLIED, Type.SUPPORT_CHARGED, Type.SUPPORT_FIRED, \
+ 			Type.BOSS_PHASE_STARTED, Type.BOSS_TELEGRAPH, Type.BOSS_BREAK, Type.STATUS_CLEANSED, Type.LAYER_LOST, \
+-			Type.LAYERS_BROKEN, Type.LAYERS_REFILLED, Type.TURN_SKIPPED:
++			Type.LAYERS_BROKEN, Type.LAYERS_REFILLED, Type.TURN_SKIPPED, Type.TURN_SHIFTED:
+ 			parts.append("amount=%d value=%d hit=%d" % [amount, value, hit_index])
+ 	if status != null:
+ 		parts.append("status=" + status.display_name())
+diff --git a/game/combat/battle_sim.gd b/game/combat/battle_sim.gd
+index 15ea6ae..2eade20 100644
+--- a/game/combat/battle_sim.gd
++++ b/game/combat/battle_sim.gd
+@@ -586,6 +586,7 @@ func _execute_move(actor: Combatant, move: MoveData, picked: Combatant, events:
+ 	if actor.is_party() and not actor.in_support and picked != null and move.pick == MoveData.Pick.OPPONENT:
+ 		_last_attacked = picked
+ 	ctx.turn_number = turn_number
++	ctx.turn_owner = _current
+ 	ctx.change_energy(actor, move.energy_gain - move.energy_cost)
+ 	for hit in move.hit_count():
+ 		ctx.begin_hit()
+@@ -980,6 +981,9 @@ func _end_turn(events: Array[BattleEvent], wait_multiplier := 1.0) -> void:
+ 	if not _in_follow_up:
+ 		_count_down_statuses(_current, events)
+ 		_current.action_value = _base_action_value(_current) * wait_multiplier
++	if not is_zero_approx(_current.pending_shift):
++		_current.action_value = maxf(_current.action_value - _base_action_value(_current) * _current.pending_shift, 0.0)
++		_current.pending_shift = 0.0
+ 	if _follow_ups_left > 0 and _current.is_alive() and _current.is_party() and not _current.in_back_row:
+ 		_follow_ups_left -= 1
+ 		_follow_chain += 1
+diff --git a/game/combat/combatant.gd b/game/combat/combatant.gd
+index d22dc2d..8c86f60 100644
+--- a/game/combat/combatant.gd
++++ b/game/combat/combatant.gd
+@@ -69,6 +69,8 @@ var charge_broken := false
+ var layers_max: int = 0
+ var layers: int = 0
+ var broken_turns_left: int = 0
++## Turn shift kept for after this unit's running turn (share of a full turn, + = sooner).
++var pending_shift := 0.0
+ 
+ 
+ static func from_character(c: CharacterData, slot_index: int, back_row := false) -> Combatant:
+diff --git a/game/combat/effect_context.gd b/game/combat/effect_context.gd
+index ce0a3c3..eb1c84d 100644
+--- a/game/combat/effect_context.gd
++++ b/game/combat/effect_context.gd
+@@ -23,6 +23,8 @@ var move_damage_to := {}
+ var turn_number: int = 0
+ ## Set by BattleSim: adds skill points to the squad pool (and records the event).
+ var skill_points_giver := Callable()
++## Set by BattleSim: the unit whose turn it is (a shift on it waits until its turn ends).
++var turn_owner: Combatant
+ ## Set by BattleSim: the band limits for the hit tier on DAMAGE_DEALT events (null = tier 0).
+ var hit_bands: HitTierBands
+ 
+@@ -273,3 +275,21 @@ func cleanse(target: Combatant, effect: CleanseEffect) -> void:
+ 	ev.amount = removed
+ 	ev.effect = effect
+ 	events.append(ev)
++
++
++## Moves `target`'s next turn by `share` of its full turn (+ sooner, - later). On the unit whose
++## turn is running the shift is kept and applied when its turn ends (its wait is reset then).
++func shift_turn(target: Combatant, share: float) -> void:
++	if not target.is_alive():
++		return
++	if target == turn_owner:
++		target.pending_shift += share
++	else:
++		var full := balance.action_value_base / target.effective_speed()
++		target.action_value = maxf(target.action_value - full * share, 0.0)
++	var ev := BattleEvent.new(BattleEvent.Type.TURN_SHIFTED)
++	ev.source = caster
++	ev.target = target
++	ev.move = move
++	ev.amount = roundi(share * 100.0)
++	events.append(ev)
+diff --git a/game/content_types/turn_shift_effect.gd b/game/content_types/turn_shift_effect.gd
+new file mode 100644
+index 0000000..29f636a
+--- /dev/null
++++ b/game/content_types/turn_shift_effect.gd
+@@ -0,0 +1,22 @@
++class_name TurnShiftEffect
++extends EffectData
++## LAB (brief 18): moves each target's next turn earlier (share > 0, "advance") or later
++## (share < 0, "delay") by a share of that target's full turn (action_value_base / speed),
++## the way Honkai: Star Rail's action advance and delay work. Fires once per move.
++
++## +0.25 = the next turn comes a quarter of a full turn sooner; -0.3 = 30% later.
++@export var share: float = 0.0
++
++
++func apply(ctx: EffectContext, _hit_index: int) -> void:
++	for t in ctx.targets_for(self):
++		ctx.shift_turn(t, share)
++
++
++func validate() -> PackedStringArray:
++	var problems := PackedStringArray()
++	if is_zero_approx(share) or absf(share) > 1.0:
++		problems.append("turn shift share must be between -1 and 1 and not 0")
++	if timing != Timing.ONCE:
++		problems.append("turn shift must fire once per move")
++	return problems
+-- 
+2.43.0
+
+
+From 01ed9beb0f336b7976c747586c994bcf39da401d Mon Sep 17 00:00:00 2001
+From: lab <lab@x>
+Date: Mon, 14 Dec 2026 19:38:20 +0000
+Subject: [PATCH 3/6] B weakness
+
+---
+ game/combat/combatant.gd             | 5 +++++
+ game/combat/effect_context.gd        | 2 ++
+ game/content_types/balance_config.gd | 2 ++
+ game/content_types/enemy_data.gd     | 2 ++
+ 4 files changed, 11 insertions(+)
+
+diff --git a/game/combat/combatant.gd b/game/combat/combatant.gd
+index 8c86f60..0d98e75 100644
+--- a/game/combat/combatant.gd
++++ b/game/combat/combatant.gd
+@@ -71,6 +71,9 @@ var layers: int = 0
+ var broken_turns_left: int = 0
+ ## Turn shift kept for after this unit's running turn (share of a full turn, + = sooner).
+ var pending_shift := 0.0
++## Heroes: weapon class (their hits' type). Enemies: classes whose hits take layers (empty = all).
++var weapon_class: StringName
++var weaknesses: Array[StringName] = []
+ 
+ 
+ static func from_character(c: CharacterData, slot_index: int, back_row := false) -> Combatant:
+@@ -94,6 +97,7 @@ static func from_character(c: CharacterData, slot_index: int, back_row := false)
+ 	unit.crit_damage = c.crit_damage
+ 	unit.poise = c.poise
+ 	unit.support_skill = c.support_skill
++	unit.weapon_class = c.weapon_class
+ 	return unit
+ 
+ 
+@@ -126,6 +130,7 @@ static func from_enemy(e: EnemyData, slot_index: int, key_index: int) -> Combata
+ 	unit.size_class = e.size_class
+ 	unit.layers_max = e.shield_layers
+ 	unit.layers = e.shield_layers
++	unit.weaknesses = e.weaknesses
+ 	unit.enemy_entries = e.moves.duplicate()
+ 	for entry in e.moves:
+ 		unit.moves.append(entry.move)
+diff --git a/game/combat/effect_context.gd b/game/combat/effect_context.gd
+index eb1c84d..1d19165 100644
+--- a/game/combat/effect_context.gd
++++ b/game/combat/effect_context.gd
+@@ -153,6 +153,8 @@ func deal_damage(target: Combatant, raw: float, can_crit: bool = true, hit_index
+ func _lose_layer(target: Combatant) -> void:
+ 	if target.layers <= 0:
+ 		return
++	if balance.weakness_layers_only and not target.weaknesses.is_empty() and not target.weaknesses.has(caster.weapon_class):
++		return
+ 	target.layers -= 1
+ 	var lost := BattleEvent.new(BattleEvent.Type.LAYER_LOST)
+ 	lost.source = caster
+diff --git a/game/content_types/balance_config.gd b/game/content_types/balance_config.gd
+index d6caa1d..d2d1f43 100644
+--- a/game/content_types/balance_config.gd
++++ b/game/content_types/balance_config.gd
+@@ -61,3 +61,5 @@ extends Resource
+ ## multiplier on every hit for `break_turns` of its own turns. Then its layers refill.
+ @export var break_damage_multiplier: float = 1.0
+ @export var break_turns: int = 1
++## LAB (brief 18): when on, an enemy that lists weaknesses loses layers only to hits from those weapon classes.
++@export var weakness_layers_only: bool = false
+diff --git a/game/content_types/enemy_data.gd b/game/content_types/enemy_data.gd
+index 45dba01..a854c40 100644
+--- a/game/content_types/enemy_data.gd
++++ b/game/content_types/enemy_data.gd
+@@ -31,3 +31,5 @@ const SIZE_CLASSES: Array[StringName] = [&"normal", &"huge"]
+ ## Layers on the enemy at the start of its fight (0 = none). Each hit it takes removes one;
+ ## when the last is gone it is broken (numbers in balance.tres, "Shield layers").
+ @export var shield_layers: int = 0
++## LAB (brief 18): weapon classes whose hits take a layer. Empty = every hit does (today's rule).
++@export var weaknesses: Array[StringName] = []
+-- 
+2.43.0
+
+
+From 87fda1cd7b285842c6ffe53c8f13fde59284c296 Mon Sep 17 00:00:00 2001
+From: lab <lab@x>
+Date: Mon, 14 Dec 2026 19:38:28 +0000
+Subject: [PATCH 4/6] C one more
+
+---
+ game/combat/battle_sim.gd            | 5 +++++
+ game/content_types/balance_config.gd | 3 +++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/game/combat/battle_sim.gd b/game/combat/battle_sim.gd
+index 2eade20..96867ee 100644
+--- a/game/combat/battle_sim.gd
++++ b/game/combat/battle_sim.gd
+@@ -808,6 +808,11 @@ func _resolve_charge_turn(boss: Combatant, events: Array[BattleEvent]) -> void:
+ func _track_charge_damage(events: Array[BattleEvent], first_event: int) -> void:
+ 	for i in range(first_event, events.size()):
+ 		var ev := events[i]
++		if ev.type == BattleEvent.Type.LAYERS_BROKEN and _turn_mover != null and ev.source == _turn_mover \
++				and not _turn_mover.in_back_row and balance.layer_break_follow_ups > 0:
++			var free := maxi(balance.follow_up_chain_limit - _follow_chain, 0)
++			_follow_ups_left = maxi(_follow_ups_left, clampi(balance.layer_break_follow_ups, 0, free))
++			continue
+ 		if ev.type != BattleEvent.Type.DAMAGE_DEALT or ev.target == null:
+ 			continue
+ 		var boss := ev.target
+diff --git a/game/content_types/balance_config.gd b/game/content_types/balance_config.gd
+index d2d1f43..68f4c74 100644
+--- a/game/content_types/balance_config.gd
++++ b/game/content_types/balance_config.gd
+@@ -63,3 +63,6 @@ extends Resource
+ @export var break_turns: int = 1
+ ## LAB (brief 18): when on, an enemy that lists weaknesses loses layers only to hits from those weapon classes.
+ @export var weakness_layers_only: bool = false
++## LAB (brief 18): extra turns a hero gets when its own turn move breaks an enemy's layers
++## ("one more", like Persona). Uses the same follow-up turn and chain limit as ADR 0006. 0 = off.
++@export var layer_break_follow_ups: int = 0
+-- 
+2.43.0
+
+
+From 8096b19e3fb6e84830e00263d6928104b399251e Mon Sep 17 00:00:00 2001
+From: lab <lab@x>
+Date: Mon, 14 Dec 2026 19:39:04 +0000
+Subject: [PATCH 5/6] D intent
+
+---
+ game/combat/battle_event.gd          |  1 +
+ game/combat/battle_sim.gd            | 66 +++++++++++++++++++++++++---
+ game/combat/combatant.gd             |  3 ++
+ game/content_types/balance_config.gd |  2 +
+ 4 files changed, 65 insertions(+), 7 deletions(-)
+
+diff --git a/game/combat/battle_event.gd b/game/combat/battle_event.gd
+index c42d7f9..6dcde71 100644
+--- a/game/combat/battle_event.gd
++++ b/game/combat/battle_event.gd
+@@ -87,6 +87,7 @@ enum Type {
+ 	LAYERS_BROKEN,
+ 	LAYERS_REFILLED,
+ 	TURN_SHIFTED,
++	INTENT_SET,
+ }
+ 
+ var type: Type
+diff --git a/game/combat/battle_sim.gd b/game/combat/battle_sim.gd
+index 96867ee..7472f14 100644
+--- a/game/combat/battle_sim.gd
++++ b/game/combat/battle_sim.gd
+@@ -107,6 +107,8 @@ func _init(party_data: Array, enemy_data: Array, balance_config: BalanceConfig,
+ 	for unit in all_units():
+ 		unit.action_value = _base_action_value(unit)
+ 	_current = _advance_time()
++	for unit in enemies:
++		_roll_intent(unit, [] as Array[BattleEvent])
+ 
+ 
+ static func from_sandbox(sandbox: SandboxConfig, balance_config: BalanceConfig) -> BattleSim:
+@@ -307,6 +309,9 @@ func can_ultimate(unit: Combatant) -> bool:
+ func start() -> Array[BattleEvent]:
+ 	var events: Array[BattleEvent] = []
+ 	if not is_over():
++		if balance.enemy_intent:
++			for unit in living(enemies):
++				events.append(_intent_event(unit))
+ 		events.append(_turn_started_event())
+ 		if needs_replacement():
+ 			_announce_replacement(events)
+@@ -714,13 +719,41 @@ func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
+ 	if actor.is_charging() or actor.charge_broken:
+ 		_resolve_charge_turn(actor, events)
+ 		return
++	var picked := _intent_or_roll(actor)
++	if picked.is_empty():
++		_skip(actor, events)
++		return
++	var chosen: EnemyMoveEntry = picked[0]
++	var target: Combatant = picked[1]
++	if chosen.telegraphed and target != null:
++		_start_charge(actor, chosen, events)
++		_roll_intent(actor, events)
++		_finish_turn(events)
++		return
++	_execute_move(actor, chosen.move, target, events)
++	_roll_intent(actor, events)
++	_finish_turn(events)
++
++
++## LAB (brief 18): with enemy_intent on, the move shown last turn (its target again if still valid).
++func _intent_or_roll(actor: Combatant) -> Array:
++	var entry := actor.intent_entry
++	if balance.enemy_intent and entry != null and not valid_targets_for(actor, entry.move).is_empty():
++		var target := actor.intent_target
++		if entry.move.pick != MoveData.Pick.NONE and not valid_targets_for(actor, entry.move).has(target):
++			target = _enemy_target(actor, entry)
++		return [entry, target]
++	return _roll_move(actor)
++
++
++## Weighted random move among those with a valid target (seeded), and its target. [] = none usable.
++func _roll_move(actor: Combatant) -> Array:
+ 	var options: Array[EnemyMoveEntry] = []
+ 	for entry in actor.enemy_entries:
+ 		if not valid_targets_for(actor, entry.move).is_empty():
+ 			options.append(entry)
+ 	if options.is_empty():
+-		_skip(actor, events)
+-		return
++		return []
+ 	var total := 0.0
+ 	for entry in options:
+ 		total += entry.weight
+@@ -731,6 +764,10 @@ func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
+ 			chosen = entry
+ 			break
+ 		roll -= entry.weight
++	return [chosen, _enemy_target(actor, chosen)]
++
++
++func _enemy_target(actor: Combatant, chosen: EnemyMoveEntry) -> Combatant:
+ 	var target: Combatant = null
+ 	var pool := valid_targets_for(actor, chosen.move)
+ 	if chosen.move.pick == MoveData.Pick.ALLY or chosen.target_rule == EnemyMoveEntry.TargetRule.RANDOM_HERO:
+@@ -741,12 +778,25 @@ func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
+ 		for unit in pool:
+ 			if unit.hp < target.hp:
+ 				target = unit
+-	if chosen.telegraphed and target != null:
+-		_start_charge(actor, chosen, events)
+-		_finish_turn(events)
++	return target
++
++
++## LAB (brief 18): picks and announces the enemy's next move (INTENT_SET). Does nothing when off.
++func _roll_intent(unit: Combatant, events: Array[BattleEvent]) -> void:
++	if not balance.enemy_intent or not unit.is_alive():
+ 		return
+-	_execute_move(actor, chosen.move, target, events)
+-	_finish_turn(events)
++	var picked := _roll_move(unit)
++	unit.intent_entry = picked[0] if not picked.is_empty() else null
++	unit.intent_target = picked[1] if not picked.is_empty() else null
++	events.append(_intent_event(unit))
++
++
++func _intent_event(unit: Combatant) -> BattleEvent:
++	var ev := BattleEvent.new(BattleEvent.Type.INTENT_SET)
++	ev.source = unit
++	ev.target = unit.intent_target
++	ev.move = unit.intent_entry.move if unit.intent_entry != null else null
++	return ev
+ 
+ 
+ # --- Bosses: telegraphed attacks and phases ---------------------------------------
+@@ -913,6 +963,7 @@ func _summon(phase: BossPhase, events: Array[BattleEvent]) -> void:
+ 		var ev := BattleEvent.new(BattleEvent.Type.ENEMY_ENTERED)
+ 		ev.target = entrant
+ 		events.append(ev)
++		_roll_intent(entrant, events)
+ 
+ 
+ ## Checks for victory or defeat (BATTLE_ENDED) and otherwise lets queued
+@@ -941,6 +992,7 @@ func _after_action(events: Array[BattleEvent]) -> bool:
+ 			var ev := BattleEvent.new(BattleEvent.Type.ENEMY_ENTERED)
+ 			ev.target = entrant
+ 			events.append(ev)
++			_roll_intent(entrant, events)
+ 	if needs_replacement():
+ 		_announce_replacement(events)
+ 	return false
+diff --git a/game/combat/combatant.gd b/game/combat/combatant.gd
+index 0d98e75..5658c74 100644
+--- a/game/combat/combatant.gd
++++ b/game/combat/combatant.gd
+@@ -74,6 +74,9 @@ var pending_shift := 0.0
+ ## Heroes: weapon class (their hits' type). Enemies: classes whose hits take layers (empty = all).
+ var weapon_class: StringName
+ var weaknesses: Array[StringName] = []
++## LAB (brief 18): enemies with intent on: the next move and its target, shown to the player.
++var intent_entry: EnemyMoveEntry
++var intent_target: Combatant
+ 
+ 
+ static func from_character(c: CharacterData, slot_index: int, back_row := false) -> Combatant:
+diff --git a/game/content_types/balance_config.gd b/game/content_types/balance_config.gd
+index 68f4c74..fd4fbbd 100644
+--- a/game/content_types/balance_config.gd
++++ b/game/content_types/balance_config.gd
+@@ -66,3 +66,5 @@ extends Resource
+ ## LAB (brief 18): extra turns a hero gets when its own turn move breaks an enemy's layers
+ ## ("one more", like Persona). Uses the same follow-up turn and chain limit as ADR 0006. 0 = off.
+ @export var layer_break_follow_ups: int = 0
++## LAB (brief 18): enemies pick their next move one turn early and show it (INTENT_SET events).
++@export var enemy_intent: bool = false
+-- 
+2.43.0
+
+
+From 2b519141766ea802a1f6a59187892ddebc376a0f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 14 Dec 2026 19:48:35 +0000
+Subject: [PATCH 6/6] lab: three bots, AD config, type fix
+
+---
+ tools/_scratch/lab18.gd     | 19 ++++++++++---------
+ tools/_scratch/lab18.gd.uid |  1 +
+ 2 files changed, 11 insertions(+), 9 deletions(-)
+ create mode 100644 tools/_scratch/lab18.gd.uid
+
+diff --git a/tools/_scratch/lab18.gd b/tools/_scratch/lab18.gd
+index 0f0d077..64f37dd 100644
+--- a/tools/_scratch/lab18.gd
++++ b/tools/_scratch/lab18.gd
+@@ -147,7 +147,7 @@ func intent_threat(sim: BattleSim, e: Combatant) -> float:
+ 		var d := eff as DamageEffect
+ 		if d == null:
+ 			continue
+-		var targets := sim.living(sim.party) if d.target == EffectData.Target.ALL_ENEMIES else ([t] if t != null else [])
++		var targets: Array = sim.living(sim.party) if d.target == EffectData.Target.ALL_ENEMIES else ([t] if t != null else [])
+ 		for h in targets:
+ 			var x := EffectContext.mitigate(e.effective_attack() * d.multiplier, h.effective_defense(), sim.balance)
+ 			dmg += x
+@@ -186,7 +186,7 @@ func score(sim: BattleSim, actor: Combatant, move: MoveData, t: Combatant, aware
+ 			var share: float = eff.get("share")
+ 			if aware.get("shift", false):
+ 				if share < 0.0 and t != null and not t.is_party():
+-					s += (-share) * threat(t) * 1.2
++					s += (-share) * (intent_threat(sim, t) if aware.get("intent", false) else threat(t)) * 1.2
+ 				elif share > 0.0:
+ 					s += share * own_turn_value * 1.5
+ 	return s
+@@ -358,6 +358,7 @@ func _configs() -> Dictionary:
+ 		"C_one_more": {"bal": balance_with({"layer_break_follow_ups": 1}), "wave": func() -> Array: return wave(plain_layers), "squad": sq, "aware": {"break_value": true, "one_more": true}},
+ 		"BC_weak_one_more": {"bal": balance_with({"weakness_layers_only": true, "layer_break_follow_ups": 1}), "wave": func() -> Array: return wave(weak), "squad": sq, "aware": {"break_value": true, "weak": true, "one_more": true}},
+ 		"D_intent": {"bal": balance_with({"enemy_intent": true}), "wave": func() -> Array: return wave(plain_layers), "squad": sq, "aware": {"break_value": true, "intent": true}},
++		"AD_shift_intent": {"bal": balance_with({"enemy_intent": true}), "wave": func() -> Array: return wave(plain_layers), "squad": sq_shift, "aware": {"break_value": true, "shift": true, "intent": true}},
+ 	}
+ 
+ 
+@@ -396,11 +397,11 @@ func _depth() -> void:
+ 		if only != "" and not name.begins_with(only):
+ 			continue
+ 		var cfg: Dictionary = configs[name]
+-		var blind := {}
++		var bots := {"naive": {}, "today": {"break_value": true}, "system": cfg.aware}
+ 		var res := {}
+-		for who in ["blind", "aware"]:
+-			var flags: Dictionary = blind if who == "blind" else cfg.aware
+-			var shadow: Dictionary = {} if who == "blind" else blind
++		for who in ["naive", "today", "system"]:
++			var flags: Dictionary = bots[who]
++			var shadow: Dictionary = bots.today if who == "system" else {}
+ 			var wins := 0
+ 			var lost := 0.0
+ 			var turns := 0
+@@ -418,9 +419,9 @@ func _depth() -> void:
+ 				follow += r.follow
+ 				shifted += r.shifted
+ 			res[who] = [100.0 * wins / runs, 100.0 * lost / runs, float(turns) / runs, 100.0 * differ / maxf(turns, 1), float(skips) / runs, float(follow) / runs, float(shifted) / runs]
+-		print("DEPTH %-18s blind: win %5.1f%% lost %5.1f%% turns %5.1f | aware: win %5.1f%% lost %5.1f%% turns %5.1f | aware picks differ %4.1f%% | enemy break-skips %4.1f/%4.1f follow-ups %4.1f/%4.1f shifts %4.1f/%4.1f" % [
+-			name, res.blind[0], res.blind[1], res.blind[2], res.aware[0], res.aware[1], res.aware[2], res.aware[3],
+-			res.blind[4], res.aware[4], res.blind[5], res.aware[5], res.blind[6], res.aware[6]])
++		print("DEPTH %-17s naive %5.1f%%/%5.1f | today %5.1f%%/%5.1f | system %5.1f%%/%5.1f | sys picks differ from today %4.1f%% | sys: break-skips %4.1f follow-ups %4.1f shifts %4.1f turns %4.1f" % [
++			name, res.naive[0], res.naive[1], res.today[0], res.today[1], res.system[0], res.system[1], res.system[3],
++			res.system[4], res.system[5], res.system[6], res.system[2]])
+ 
+ 
+ ## Checks the turn-order strip: preview_turns(8) taken at a turn start should match the next 8
+diff --git a/tools/_scratch/lab18.gd.uid b/tools/_scratch/lab18.gd.uid
+new file mode 100644
+index 0000000..632a18f
+--- /dev/null
++++ b/tools/_scratch/lab18.gd.uid
+@@ -0,0 +1 @@
++uid://djievlf6jqsng
+-- 
+2.43.0
+
