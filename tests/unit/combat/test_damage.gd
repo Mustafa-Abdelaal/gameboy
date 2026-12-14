@@ -82,7 +82,10 @@ func test_tweak_hero_attack_in_data_raises_damage() -> void:
 	tweaked.attack = shipped.attack + 100
 	var after := _first_hit(tweaked, foe, b).amount
 	assert_int(after).is_greater(before)
-	assert_int(after).is_equal(_expected(tweaked.attack, 1.0, foe.defense, b))
+	# Read the multiplier from the shipped move so retuning it never breaks this test.
+	var hit := shipped.basic.effects[0] as DamageEffect
+	assert_int(hit.hit_count()).is_equal(1)
+	assert_int(after).is_equal(_expected(tweaked.attack, hit.multiplier, foe.defense, b))
 
 
 ## Plays a whole battle, then checks every saved field of every resource the

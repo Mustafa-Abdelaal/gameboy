@@ -26,9 +26,10 @@ Setup on a new PC (Godot path, `GODOT_BIN`): `docs/handoffs/START-HERE.md`.
 - Research round 1 (2026-12-14): 15 of the 30 briefs in `docs/research/` are answered and on `main` (`docs/research/results/`; brief 01 has two runs). Briefs 16, 24 and 29 (high priority) and 17, 21, 22, 23, 25, 27, 30 (medium) are still open; 18, 19, 20, 26, 28 wait for phase E. How results become work: `docs/research/README.md`, section "After a result lands". Digests in `docs/research/digest/`, ordered build list in `docs/research/BUILD-ORDER.md`.
 - Welt basic-hit effect (2026-12-14): `SceneFx` layered effect scene (`game/battle/scene_fx.gd`, `content/presentation/welt_basic_hit_look.tres`) played through the effect style's `hit_scene`.
 - Short failure output (2026-12-14, build item B01): `tools/verify.sh` and `tools/test.sh` print only failing lines and the full log's path. A failing verify run now prints about 1.3 KB instead of about 140 KB.
+- Red damage test fixed (2026-12-14, build item B02): the test that raises Ashbrand's attack in data had his basic move's multiplier written in as 1.0, but the 2026-12-14 sync raised it to 3.25 in `content/moves/ashbrand_basic.tres`. The test now reads the multiplier from the move; no balance changed. `tools/verify.sh` is fully green.
 
 ## Next
-1. Work through `docs/research/BUILD-ORDER.md` (written 2026-12-14): one item per fresh session, in order, B01 (short failure output) is done; next is B02 (fix the one red test, the hero attack tweak in `tests/unit/combat/test_damage.gd:85`). It settles the research disagreements and lists the owner's play checkpoints.
+1. Work through `docs/research/BUILD-ORDER.md` (written 2026-12-14): one item per fresh session, in order, B01 (short failure output) and B02 (the red damage test) are done; next is B03 (turn on clip blending so moves flow into each other without a snap). It settles the research disagreements and lists the owner's play checkpoints.
 2. Phase B is done. Phase C: the owner tunes Welt's basic attack in rehearsal (F10 panel) at the build order's checkpoints.
 
 ## Freeze
