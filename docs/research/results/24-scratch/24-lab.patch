@@ -1,0 +1,323 @@
+diff -ruN a/game/battle/effects_player.gd b/game/battle/effects_player.gd
+--- a/game/battle/effects_player.gd	2026-12-14 20:12:08.623103947 +0000
++++ b/game/battle/effects_player.gd	2026-12-14 20:12:08.627514308 +0000
+@@ -568,7 +568,7 @@
+ 
+ func _set_amount(value: float, mat: ShaderMaterial) -> void:
+ 	mat.set_shader_parameter("amount", value)
+-	mat.set_shader_parameter("t", Time.get_ticks_msec() / 1000.0)  # tune-ok
++	mat.set_shader_parameter("t", Engine.get_process_frames() / 60.0)  # SCRATCH24 was Time.get_ticks_msec() / 1000.0
+ 
+ 
+ ## Radial speed lines around a world point, fading out.
+@@ -918,7 +918,7 @@
+ 		label.create_tween().tween_property(label, "modulate:a", 0.0, time).finished.connect(label.queue_free)
+ 		return
+ 	var crit := pop >= _vfx.crit_number_pop - 0.001  # tune-ok
+-	var now := Time.get_ticks_msec() / 1000.0  # tune-ok
++	var now := Engine.get_process_frames() / 30.0  # SCRATCH24 was Time.get_ticks_msec() / 1000.0
+ 	_num_times = _num_times.filter(func(x: float) -> bool: return now - x < _vfx.number_stagger_window)
+ 	var n := _num_times.size()
+ 	_num_times.append(now)
+diff -ruN a/game/boot/screenshot_tool.gd b/game/boot/screenshot_tool.gd
+--- a/game/boot/screenshot_tool.gd	2026-12-14 20:12:08.615103947 +0000
++++ b/game/boot/screenshot_tool.gd	2026-12-14 20:12:08.619919844 +0000
+@@ -19,6 +19,9 @@
+ 
+ func _ready() -> void:
+ 	var args := _parse_user_args()
++	if args.has("seed"):  # SCRATCH24: repeatable captures
++		seed(int(args["seed"]))
++		get_tree().node_added.connect(_fix_particles)
+ 	if args.has("clip"):
+ 		_run_clip.call_deferred(args)
+ 	elif args.has("screenshot"):
+@@ -35,6 +38,7 @@
+ 
+ 
+ func _run(args: Dictionary) -> void:
++	print("T24 run start %d ms frames %d" % [Time.get_ticks_msec(), Engine.get_process_frames()])
+ 	var out_path: String = args["screenshot"]
+ 	var frames := int(args.get("frames", DEFAULT_FRAMES))
+ 	if args.has("scene"):
+@@ -49,9 +53,20 @@
+ 			(not wanted.is_empty() and get_tree().current_scene.scene_file_path != wanted):
+ 		await get_tree().process_frame
+ 	var scene := get_tree().current_scene
++	print("T24 scene in %d ms frames %d" % [Time.get_ticks_msec(), Engine.get_process_frames()])
+ 	if args.has("autoplay") and scene != null and scene.has_method("is_autoplaying") \
+ 			and scene.is_autoplaying():
++		if args.has("skip-render"):  # SCRATCH24: do not draw the lead-in frames
++			RenderingServer.render_loop_enabled = false
++		if args.has("skip-vp"):  # SCRATCH24: stop drawing the main viewport during lead-in
++			RenderingServer.viewport_set_update_mode(get_viewport().get_viewport_rid(), RenderingServer.VIEWPORT_UPDATE_DISABLED)
++		if args.has("t24frames"):
++			_t24_frames()
+ 		await scene.autoplay_finished
++		print("T24 autoplay done %d ms frames %d" % [Time.get_ticks_msec(), Engine.get_process_frames()])
++		RenderingServer.render_loop_enabled = true
++		if args.has("skip-vp"):
++			RenderingServer.viewport_set_update_mode(get_viewport().get_viewport_rid(), RenderingServer.VIEWPORT_UPDATE_WHEN_VISIBLE)
+ 	for i in frames:
+ 		await get_tree().process_frame
+ 	await RenderingServer.frame_post_draw
+@@ -60,7 +75,9 @@
+ 		printerr("screenshot: viewport image is empty (headless mode cannot render)")
+ 		get_tree().quit(1)
+ 		return
++	print("T24 grabbed %d ms frames %d" % [Time.get_ticks_msec(), Engine.get_process_frames()])
+ 	var save_err := image.save_png(out_path)
++	print("T24 saved %d ms" % Time.get_ticks_msec())
+ 	if save_err != OK:
+ 		printerr("screenshot: could not save %s (error %d)" % [out_path, save_err])
+ 		get_tree().quit(1)
+@@ -98,6 +115,11 @@
+ 		printerr("clip: the scene is not a battle (needs --autoplay=<n>)")
+ 		get_tree().quit(1)
+ 		return
++	var vp_rid := get_viewport().get_viewport_rid()
++	var skip_vp := args.has("skip-vp")  # SCRATCH24: draw only the frames that are kept
++	if skip_vp:
++		RenderingServer.viewport_set_update_mode(vp_rid, RenderingServer.VIEWPORT_UPDATE_DISABLED)
++	var t0 := Time.get_ticks_msec()
+ 	# Wait for the last autoplayed action to start (the earlier ones run fast, unrecorded).
+ 	while not scene.is_last_autoplay_action_running():
+ 		if not scene.is_autoplaying():
+@@ -105,10 +127,16 @@
+ 			get_tree().quit(1)
+ 			return
+ 		await get_tree().process_frame
++	print("T24 clip lead-in %d ms" % (Time.get_ticks_msec() - t0))
++	if skip_vp and args["skip-vp"] == "lead":
++		skip_vp = false
++		RenderingServer.viewport_set_update_mode(vp_rid, RenderingServer.VIEWPORT_UPDATE_WHEN_VISIBLE)
+ 	var shots: Array[Image] = []
+ 	var frame := 0
+ 	while scene.is_last_autoplay_action_running() and frame < max_frames:
+ 		if frame % step == 0:
++			if skip_vp:
++				RenderingServer.viewport_set_update_mode(vp_rid, RenderingServer.VIEWPORT_UPDATE_ONCE)
+ 			await RenderingServer.frame_post_draw
+ 			var img := get_viewport().get_texture().get_image()
+ 			img.convert(Image.FORMAT_RGB8)
+@@ -168,3 +196,18 @@
+ 				var px := at.x + ci * 4 * SCALE + (i % 3) * SCALE
+ 				var py := at.y + (i / 3) * SCALE
+ 				img.fill_rect(Rect2i(px, py, SCALE, SCALE), Color(1, 0.9, 0.2))
++
++
++func _fix_particles(n: Node) -> void:  # SCRATCH24
++	if n is GPUParticles3D or n is CPUParticles3D or n is GPUParticles2D or n is CPUParticles2D:
++		n.use_fixed_seed = true
++		n.seed = hash(str(n.name))
++
++
++func _t24_frames() -> void:  # SCRATCH24 per-frame timing
++	var last := Time.get_ticks_usec()
++	for i in 40:
++		await get_tree().process_frame
++		var now := Time.get_ticks_usec()
++		print("T24F %d wall %d us proc %.1f ms phys %.1f ms drawn %d objs %d prims %d" % [Engine.get_process_frames(), now - last, Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, Engine.get_frames_drawn(), Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME), Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)])
++		last = now
+diff -ruN a/tests/scratch24/test_visual_sanity.gd b/tests/scratch24/test_visual_sanity.gd
+--- a/tests/scratch24/test_visual_sanity.gd	1970-01-01 00:00:00.000000000 +0000
++++ b/tests/scratch24/test_visual_sanity.gd	2026-12-14 20:12:08.630970976 +0000
+@@ -0,0 +1,167 @@
++extends GdUnitTestSuite
++## SCRATCH24: in-engine "is it broken" checks, headless, no rendering.
++## Battle runs inside a 1920x1080 SubViewport with rendering off (as result 11 did).
++
++const BATTLE_SCENE := "res://game/battle/battle.tscn"
++const SCREEN := Rect2(0, 0, 1920, 1080)
++const REST_POSE_DEGREES := 2.0  # below this on every bone = bind/T-pose
++
++var _vp: SubViewport
++
++
++func _battle(hero: StringName = &"") -> Node3D:
++	RunSetup.rehearse_hero = hero
++	_vp = SubViewport.new()
++	_vp.size = Vector2i(1920, 1080)
++	_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
++	add_child(_vp)
++	auto_free(_vp)
++	var battle: Node3D = load(BATTLE_SCENE).instantiate()
++	battle.autoplay_actions = -1
++	_vp.add_child(battle)
++	var deadline := Time.get_ticks_msec() + 30000
++	while not battle._choosing and Time.get_ticks_msec() < deadline:
++		await get_tree().process_frame
++	for i in 10:
++		await get_tree().process_frame
++	return battle
++
++
++static func problems(battle: Node3D, screen: Rect2) -> PackedStringArray:
++	var out := PackedStringArray()
++	var cam: Camera3D = battle._camera
++	# 1. Enemies and the acting hero inside the camera frame (feet and head).
++	for key in battle.views:
++		var view: Node3D = battle.views[key]
++		var unit: Combatant = battle._units_by_key.get(key)
++		var must_show := true
++		if unit != null and unit.is_party():
++			must_show = battle._stage_actor != null and battle._stage_actor.key == key
++		if not view.visible or not must_show:
++			continue
++		for p in [view.global_position, view.status_anchor()]:
++			var px := cam.unproject_position(p)
++			if cam.is_position_behind(p) or not cam.is_position_in_frustum(p) or not screen.has_point(px):
++				out.append("off screen: %s at %s" % [key, px])
++	# 2. HUD controls inside the screen, 3. text that does not fit.
++	for c in battle.hud.find_children("*", "Control", true, false):
++		var ctl := c as Control
++		if not ctl.is_visible_in_tree() or ctl.size.x < 1 or ctl.size.y < 1:
++			continue
++		var r := ctl.get_global_rect()
++		if not screen.grow(1).encloses(r):
++			out.append("HUD outside screen: %s %s" % [ctl.get_path(), r])
++		if ctl is Label:
++			var l := ctl as Label
++			if l.text.is_empty():
++				continue
++			var font := l.get_theme_font("font")
++			var fs := l.get_theme_font_size("font_size")
++			var parent := l.get_parent() as Control
++			if parent != null and not parent is Container and parent.size.x > 1 \
++					and not parent.get_global_rect().grow(1).encloses(r):
++				out.append("text outside its box: %s '%s'" % [l.name, l.text])
++			if l.autowrap_mode == TextServer.AUTOWRAP_OFF and (l.clip_text or l.text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING):
++				var w := font.get_multiline_string_size(l.text, l.horizontal_alignment, -1, fs).x
++				if w > l.size.x + 1.0:
++					out.append("text too wide: %s '%s' %.0f > %.0f" % [l.name, l.text, w, l.size.x])
++			elif l.max_lines_visible < 0 and l.get_line_count() > l.get_visible_line_count():
++				out.append("text cut: %s '%s'" % [l.name, l.text])
++	# 4. Skeletons still in their rest (bind) pose, 5. meshes with no material.
++	for key in battle.views:
++		var view: Node3D = battle.views[key]
++		if not view.visible:
++			continue
++		for s in view.find_children("*", "Skeleton3D", true, false):
++			var sk := s as Skeleton3D
++			var worst := 0.0
++			var near_rest := 0
++			for b in sk.get_bone_count():
++				var rest := sk.get_bone_rest(b).basis.get_rotation_quaternion()
++				var ang := rad_to_deg(rest.angle_to(sk.get_bone_pose_rotation(b)))
++				worst = maxf(worst, ang)
++				if ang < REST_POSE_DEGREES:
++					near_rest += 1
++			var share := near_rest / float(maxi(1, sk.get_bone_count()))
++			prints("SCRATCH24 pose", key, sk.name, sk.get_bone_count(), "bones, max turn %.2f, share near rest %.2f" % [worst, share])
++			if sk.get_bone_count() > 10 and share > 0.9:
++				out.append("rest/T-pose: %s (%.0f%% of bones at rest)" % [key, share * 100.0])
++		for m in view.find_children("*", "MeshInstance3D", true, false):
++			var mi := m as MeshInstance3D
++			if not mi.is_visible_in_tree() or mi.mesh == null:
++				continue
++			for i in mi.mesh.get_surface_count():
++				if mi.get_active_material(i) == null:
++					out.append("no material: %s/%s surface %d" % [key, mi.name, i])
++	return out
++
++
++func test_clean_battle_has_no_visual_problems() -> void:
++	var t0 := Time.get_ticks_msec()
++	var battle := await _battle()
++	var found := problems(battle, SCREEN)
++	prints("SCRATCH24 clean:", found.size(), "problems;", Time.get_ticks_msec() - t0, "ms")
++	for f in found:
++		prints("  ", f)
++	assert_array(Array(found)).is_empty()
++
++
++func test_injected_breaks_are_caught() -> void:
++	var battle := await _battle()
++	# a) push one enemy far to the side, b) a HUD label off the screen and too long,
++	# c) one skeleton back to its rest pose, d) one mesh loses its material.
++	var enemy_key := ""
++	for key in battle.views:
++		var u: Combatant = battle._units_by_key.get(key)
++		if u != null and not u.is_party():
++			enemy_key = key
++			break
++	battle.views[enemy_key].global_position += Vector3(40, 0, 0)
++	var lbl := Label.new()
++	lbl.text = "A very long status text that will never fit in its box"
++	lbl.position = Vector2(1880, 1070)
++	battle.hud.add_child(lbl)
++	var box := Panel.new()
++	box.position = Vector2(800, 500)
++	box.size = Vector2(120, 40)
++	battle.hud.add_child(box)
++	var inner := Label.new()
++	inner.text = "Another label far too long for its panel"
++	box.add_child(inner)
++	var broke_pose := false
++	var broke_mat := false
++	for key in battle.views:
++		if not battle.views[key].visible:
++			continue
++		for s in battle.views[key].find_children("*", "Skeleton3D", true, false):
++			if broke_pose or (s as Skeleton3D).get_bone_count() <= 10:
++				continue
++			for ap in battle.views[key].find_children("*", "AnimationPlayer", true, false):
++				ap.stop()
++				ap.active = false
++			(s as Skeleton3D).reset_bone_poses()
++			prints("SCRATCH24 reset", key, (s as Skeleton3D).get_path(), "players stopped:", battle.views[key].find_children("*", "AnimationPlayer", true, false).size(), "trees:", battle.views[key].find_children("*", "AnimationMixer", true, false).size())
++			broke_pose = true
++		for m in battle.views[key].find_children("*", "MeshInstance3D", true, false):
++			var mi := m as MeshInstance3D
++			if broke_mat or mi.mesh == null or not mi.is_visible_in_tree():
++				continue
++			mi.material_override = null
++			for i in mi.mesh.get_surface_count():
++				mi.set_surface_override_material(i, null)
++				mi.mesh.surface_set_material(i, null)
++			broke_mat = true
++	await get_tree().process_frame
++	await get_tree().process_frame
++	var found := problems(battle, SCREEN)
++	prints("SCRATCH24 broken:", found.size(), "problems")
++	for f in found:
++		prints("  ", f)
++	var text := "\n".join(found)
++	assert_str(text).contains("off screen: " + enemy_key)
++	assert_str(text).contains("HUD outside screen")
++	assert_str(text).contains("text outside its box")
++	assert_bool(broke_pose).is_true()
++	assert_str(text).contains("rest/T-pose")
++	assert_str(text).contains("no material")
++
+diff -ruN a/tests/scratch24/test_visual_sanity_welt.gd b/tests/scratch24/test_visual_sanity_welt.gd
+--- a/tests/scratch24/test_visual_sanity_welt.gd	1970-01-01 00:00:00.000000000 +0000
++++ b/tests/scratch24/test_visual_sanity_welt.gd	2026-12-14 20:12:08.631094272 +0000
+@@ -0,0 +1,27 @@
++extends GdUnitTestSuite
++## SCRATCH24: the same checks on the rehearsal battle (Welt alone, the golden battle).
++
++const Sanity := preload("res://tests/scratch24/test_visual_sanity.gd")
++
++
++func test_rehearsal_welt_has_no_visual_problems() -> void:
++	var vp := SubViewport.new()
++	vp.size = Vector2i(1920, 1080)
++	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
++	add_child(vp)
++	auto_free(vp)
++	RunSetup.rehearse_hero = &"welt"
++	var battle: Node3D = load("res://game/battle/battle.tscn").instantiate()
++	battle.autoplay_actions = -1
++	vp.add_child(battle)
++	var t0 := Time.get_ticks_msec()
++	while battle.sim == null or battle.views.is_empty():
++		await get_tree().process_frame
++	for i in 30:
++		await get_tree().process_frame
++	var found := Sanity.problems(battle, Rect2(0, 0, 1920, 1080))
++	prints("SCRATCH24 welt:", found.size(), "problems;", Time.get_ticks_msec() - t0, "ms")
++	for f in found:
++		prints("  ", f)
++	RunSetup.rehearse_hero = &""
++	assert_array(Array(found)).is_empty()
