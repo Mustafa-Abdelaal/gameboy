@@ -3,7 +3,7 @@
 > **Read this first.** One research task for a background agent. Question: Would a Godot MCP server (or similar) make Claude Code faster and cheaper on this project than our current command-line setup, and which one is the best? Priority: **High**. Write the answer to `docs/research/results/08-godot-mcp-and-tooling.md`.
 
 - Area: Tooling
-- Status: not started
+- Status: done 2026-12-14 (result in `docs/research/results/08-godot-mcp-and-tooling.md`)
 - Date written: 2026-12-14
 
 ## The question
