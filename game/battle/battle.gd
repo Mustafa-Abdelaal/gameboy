@@ -1082,7 +1082,8 @@ func _present(ev: BattleEvent) -> void:
 			_cur_source = ev.source
 			_stage_action(ev)
 			var is_ult := ev.move != null and ev.move.kind == MoveData.Kind.ULTIMATE
-			if is_ult:
+			var own_swing := _own_sound(ev.source, ev.move, true)
+			if is_ult and own_swing.is_empty():
 				_sfx(&"ultimate_blast")
 			_mark_times = PackedFloat32Array()
 			var timeline := _cues.timeline_for(ev)  # a move with a timeline is played by the cue player
@@ -1101,7 +1102,9 @@ func _present(ev: BattleEvent) -> void:
 							return
 					else:
 						fx.ultimate(_style_for(ev.source, ev.move), uv.global_position, uv.chest_position())
-			if _style_for(ev.source, ev.move).kind == EffectStyle.Kind.SLASH:
+			if not own_swing.is_empty():
+				_sfx(own_swing)
+			elif _style_for(ev.source, ev.move).kind == EffectStyle.Kind.SLASH:
 				_sfx(&"swing_heavy" if ev.move != null and ev.move.kind == MoveData.Kind.HEAVY else &"swing")
 			if timeline != null:
 				_cues.begin(ev, timeline, played)
@@ -1230,7 +1233,10 @@ func _present(ev: BattleEvent) -> void:
 			if gen != _generation:
 				return
 			_stage_reveal(ev.target)
-			_sfx(&"hero_defeat" if ev.target.is_party() else &"enemy_defeat")
+			if ev.target.skin != null and not ev.target.skin.defeat_sound.is_empty():
+				_sfx(ev.target.skin.defeat_sound)
+			else:
+				_sfx(&"hero_defeat" if ev.target.is_party() else &"enemy_defeat")
 			fx.clear_auras(ev.target.key)
 			fx.defeat(views[ev.target.key].global_position, views[ev.target.key].chest_position(), _style_for(ev.target, null).color if _style_for(ev.target, null) != null else config.crit_color)
 			if _is_boss(ev.target):
@@ -1521,15 +1527,29 @@ func _hit_tier(ev: BattleEvent, move: MoveData) -> FeedbackLibrary.Tier:
 	return config.feedback.tier_for(ev.value <= 0, kind_is.call(MoveData.Kind.ULTIMATE), ev.is_crit, kind_is.call(MoveData.Kind.HEAVY), ev.hit_tier)
 
 
+## The skin's own swing (`swing` true) or hit sound for `move`, or empty for the defaults.
+func _own_sound(unit: Combatant, move: MoveData, swing: bool) -> StringName:
+	if unit == null or unit.skin == null or move == null:
+		return &""
+	var table: Dictionary = unit.skin.move_swing_sounds if swing else unit.skin.move_hit_sounds
+	return StringName(table.get(move.id, table.get(String(move.id), &"")))
+
+
 ## The attack sound of the style (gun shot, slash, bite...) plus how hard it lands (light, heavy, crit).
 func _sfx_hit(ev: BattleEvent, style: EffectStyle, move: MoveData) -> void:
 	if _hub == null or _hub.map == null:
 		return
-	var attack = _hub.map.kind_sounds.get(EffectStyle.Kind.keys()[style.kind])
-	if attack != null:
-		_sfx(StringName(attack))
+	var own_hit := _own_sound(ev.source, move, false)
+	if own_hit.is_empty():
+		var attack = _hub.map.kind_sounds.get(EffectStyle.Kind.keys()[style.kind])
+		if attack != null:
+			_sfx(StringName(attack))
+	else:
+		_sfx(own_hit)
 	if ev.is_crit:
 		_sfx(&"hit_crit")
+	elif not own_hit.is_empty():
+		pass  # the skin's own hit sound already carries the impact
 	elif move != null and (move.kind == MoveData.Kind.HEAVY or move.kind == MoveData.Kind.ULTIMATE):
 		_sfx(&"hit_heavy")
 	else:

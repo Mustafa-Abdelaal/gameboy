@@ -3,23 +3,22 @@
 [ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
-[ext_resource type="Resource" path="res://content/statuses/placeholder_speed_down.tres" id="st_slow"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
-multiplier = 1.56
-hits = 3
-target = 0
+multiplier = 2.0
+hits = 1
+target = 1
 timing = 0
 
 [resource]
 script = ExtResource("move_data")
 id = &"welt_heavy"
-display_name = "Bouncing Gravity"
-description = "Three cane hits that bounce the enemy about. Each hit lands on the picked enemy; random-target bounce is not built yet."
+display_name = "Crushing Gravity"
+description = "A heavy gravity slam that hits every enemy at once."
 kind = 2
 skill_point_change = -1
-energy_gain = 28
+energy_gain = 30
 energy_cost = 0
-pick = 1
-effects = Array[ExtResource("effect_data")]([SubResource("eff_0"), ExtResource("st_slow")])
+pick = 0
+effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])

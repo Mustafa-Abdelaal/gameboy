@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Welt's real moves (content/moves/welt_*.tres): the heavy and the ultimate slow the enemies they hit.
+## Welt's real moves (content/moves/welt_*.tres): the light (bouncing) and the ultimate slow the enemies they hit.
 
 const F := preload("res://tests/helpers/combat_fixtures.gd")
 
@@ -13,13 +13,13 @@ func _sim(enemy_count: int) -> BattleSim:
 	return sim
 
 
-func test_heavy_slows_the_enemy_it_hits() -> void:
+func test_light_slows_the_enemy_it_hits() -> void:
 	var sim := _sim(2)
 	var hero := sim.current_actor()
 	assert_object(hero).is_same(sim.party[0])
 	var foe := sim.enemies[0]
 	var before := foe.effective_speed()
-	sim.perform(hero.move_of_kind(MoveData.Kind.HEAVY), foe)
+	sim.perform(hero.move_of_kind(MoveData.Kind.LIGHT), foe)
 	assert_float(foe.effective_speed()).is_less(before)
 	assert_float(sim.enemies[1].effective_speed()).is_equal_approx(before, 0.001)
 

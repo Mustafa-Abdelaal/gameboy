@@ -47,6 +47,20 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 		for key in skin.move_effect_styles:
 			if not skin.move_effect_styles[key] is EffectStyle:
 				out.append("skin %s: move_effect_styles[%s] is not an EffectStyle" % [skin.id, key])
+	var sound_keys := {}
+	for res in registry.all_of(&"AudioMap"):
+		for e in (res as AudioMap).sounds:
+			if e != null:
+				sound_keys[e.key] = true
+	for res in registry.all_of(&"SkinData"):
+		var skin := res as SkinData
+		var wanted: Array = [skin.defeat_sound] if not skin.defeat_sound.is_empty() else []
+		for table in [skin.move_swing_sounds, skin.move_hit_sounds]:
+			for move_id in table:
+				wanted.append(StringName(table[move_id]))
+		for key in wanted:
+			if not sound_keys.has(key):
+				out.append("skin %s: sound key %s is not in the audio map" % [skin.id, key])
 	for res in registry.all_of(&"EffectStyle"):
 		var style := res as EffectStyle
 		if style.flash_time <= 0.0 or style.tracer_time <= 0.0 or style.slash_time <= 0.0 or style.glob_time <= 0.0 or style.ring_time <= 0.0:

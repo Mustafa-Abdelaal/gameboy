@@ -47,6 +47,13 @@ extends Resource
 ## Own clips per move: move id -> Array of clip names. The index is the hit
 ## (0 = the action start, 1 = the second hit...); the last entry repeats.
 @export var move_anims: Dictionary = {}
+## Own sounds (keys of content/audio/audio.tres). move id -> sound key played when that move starts
+## (replaces the default swing / ultimate blast), move id -> sound key played on each hit (replaces
+## the attack-style sound and the light / heavy impact; a crit still adds its own). Empty = defaults.
+@export var move_swing_sounds: Dictionary = {}
+@export var move_hit_sounds: Dictionary = {}
+## Sound key played when this unit is defeated (empty = the default hero / enemy defeat sound).
+@export var defeat_sound: StringName
 ## How this unit's attacks look (empty = the config's default for heroes or enemies).
 @export var effect_style: EffectStyle
 ## Different styles for single moves: move id -> EffectStyle.

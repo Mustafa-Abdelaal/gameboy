@@ -18,13 +18,26 @@ anim_hit = &"imported/Ani_Hit_L"
 anim_defeat = &"imported/Ani_Die"
 move_anims = {
 &"welt_basic": [&"imported/Ani_Skill01"],
-&"welt_light": [&"imported/Ani_MazeAttack01"],
-&"welt_heavy": [&"imported/Ani_Skill02"],
+&"welt_light": [&"imported/Ani_Skill02"],
+&"welt_heavy": [&"imported/Ani_MazeSkill01"],
 &"welt_ultimate": [&"imported/Ani_Skill03"],
-&"welt_assist": [&"imported/Ani_MazeSkill01"],
+&"welt_assist": [&"imported/Ani_MazeAttack01"],
 &"welt_signature": [&"imported/Ani_Skill02"],
 &"welt_support": [&"imported/Ani_Skill01_Ready"]
 }
+move_swing_sounds = {
+&"welt_basic": &"welt_basic_swing",
+&"welt_light": &"welt_skill_swing",
+&"welt_heavy": &"welt_maze_swing",
+&"welt_ultimate": &"welt_ult_cast"
+}
+move_hit_sounds = {
+&"welt_basic": &"welt_basic_hit",
+&"welt_light": &"welt_skill_hit",
+&"welt_heavy": &"welt_maze_hit",
+&"welt_ultimate": &"welt_ult_hit"
+}
+defeat_sound = &"welt_die"
 weapon_scene = ExtResource("w_cane")
 weapon_offset = Vector3(0.102, 0.04, 0.013)
 weapon_rotation_degrees = Vector3(0, 40, -90)

@@ -439,10 +439,100 @@ path = "res://assets/audio/music/menu_grasslands.ogg"
 volume_db = -6.0
 pitch_random = 0.0
 
+[sub_resource type="Resource" id="e49"]
+script = ExtResource("2_ent")
+key = &"welt_basic_swing"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_cast_welt_01.wav"
+volume_db = -6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_cast_welt_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="e50"]
+script = ExtResource("2_ent")
+key = &"welt_basic_hit"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_cast_hit_welt_01.wav"
+volume_db = -4.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_cast_hit_welt_02.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_cast_hit_welt_03.wav"])
+cooldown = 0.04
+
+[sub_resource type="Resource" id="e51"]
+script = ExtResource("2_ent")
+key = &"welt_skill_swing"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_welt_01.wav"
+volume_db = -6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_welt_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="e52"]
+script = ExtResource("2_ent")
+key = &"welt_skill_hit"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_hit_welt_01.wav"
+volume_db = -4.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_hit_welt_02.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_hit_welt_03.wav"])
+cooldown = 0.04
+
+[sub_resource type="Resource" id="e53"]
+script = ExtResource("2_ent")
+key = &"welt_skill_maze"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_maze_welt_01.wav"
+volume_db = -6.0
+pitch_random = 0.03
+cooldown = 0.1
+
+[sub_resource type="Resource" id="e54"]
+script = ExtResource("2_ent")
+key = &"welt_maze_swing"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_maze_welt_01.wav"
+volume_db = -6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_maze_welt_02.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_maze_welt_03.wav"])
+layers = Array[StringName]([&"welt_skill_maze"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="e55"]
+script = ExtResource("2_ent")
+key = &"welt_maze_hit"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_maze_hit_welt_01.wav"
+volume_db = -4.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_maze_hit_welt_02.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_maze_hit_welt_03.wav"])
+cooldown = 0.04
+
+[sub_resource type="Resource" id="e56"]
+script = ExtResource("2_ent")
+key = &"welt_ult_cast"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_cast_welt_01.wav"
+volume_db = -4.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_cast_welt_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="e57"]
+script = ExtResource("2_ent")
+key = &"welt_ult_hit"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_01.wav"
+volume_db = -5.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_02.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_03.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_04.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_05.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_06.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_07.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_08.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_09.wav"])
+cooldown = 0.04
+
+[sub_resource type="Resource" id="e58"]
+script = ExtResource("2_ent")
+key = &"welt_die"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_die_welt_01.wav"
+volume_db = -4.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_die_welt_02.wav"])
+cooldown = 0.1
+
 [resource]
 script = ExtResource("1_map")
 id = &"audio"
-sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48")])
+sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("e49"), SubResource("e50"), SubResource("e51"), SubResource("e52"), SubResource("e53"), SubResource("e54"), SubResource("e55"), SubResource("e56"), SubResource("e57"), SubResource("e58")])
 kind_sounds = {
 "GUN": &"pistol_shot",
 "SLASH": &"slash",
