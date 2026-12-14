@@ -28,7 +28,7 @@ Every brief repeats a short project summary, so each file works alone. Rules for
 | [`16-enemy-and-creature-models.md`](16-enemy-and-creature-models.md) | Art sourcing | High | Enemy and creature models: where to get good ones, and AI 3D generation | not started |
 | [`24-visual-testing-and-capture.md`](24-visual-testing-and-capture.md) | Tooling | High | Automated visual checks and capture without stealing the owner's screen | not started |
 | [`29-godot-4-8-whats-new-for-us.md`](29-godot-4-8-whats-new-for-us.md) | Tooling | High | What is new in Godot 4.5 to 4.8 that helps this project | not started |
-| [`07-cloth-hair-and-physics-bones.md`](07-cloth-hair-and-physics-bones.md) | Animation | Medium | Cloth, hair, belts and coat tails that move naturally | not started |
+| [`07-cloth-hair-and-physics-bones.md`](07-cloth-hair-and-physics-bones.md) | Animation | Medium | Cloth, hair, belts and coat tails that move naturally | done 2026-12-14, see [`results/07-…`](results/07-cloth-hair-and-physics-bones.md) |
 | [`11-camera-direction-turn-based.md`](11-camera-direction-turn-based.md) | Camera | Medium | Camera direction for a turn-based fight (and whether to use Phantom Camera) | done 2026-12-14, see [`results/11-…`](results/11-camera-direction-turn-based.md) |
 | [`14-animation-sources-and-motion-generation.md`](14-animation-sources-and-motion-generation.md) | Animation | Medium | Where to get more animation: libraries, motion capture, and AI motion generation | done 2026-12-14, see [`results/14-…`](results/14-animation-sources-and-motion-generation.md) |
 | [`15-enemy-design.md`](15-enemy-design.md) | Design | Medium | Enemy design: types, readability, telegraphs and weaknesses | done 2026-12-14, see [`results/15-…`](results/15-enemy-design.md) |
