@@ -16,7 +16,7 @@ Every brief repeats a short project summary, so each file works alone. Rules for
 |---|---|---|---|---|
 | [`01-extract-models-and-animations.md`](01-extract-models-and-animations.md) | Pipeline | High | Get full models and animations out of the game files, faster and with nothing lost | done 2026-12-14, see [`results/01-…`](results/01-extract-models-and-animations.md) |
 | [`02-extract-vfx-and-particles.md`](02-extract-vfx-and-particles.md) | Pipeline / VFX | High | Get the full visual effects (VFX) out of the game, including particle numbers | done 2026-12-14, see [`results/02-…`](results/02-extract-vfx-and-particles.md) |
-| [`03-extract-audio-and-voice.md`](03-extract-audio-and-voice.md) | Pipeline / Audio | High | Get each character's sounds, voice lines and music ready to use | not started |
+| [`03-extract-audio-and-voice.md`](03-extract-audio-and-voice.md) | Pipeline / Audio | High | Get each character's sounds, voice lines and music ready to use | done 2026-12-14, see [`results/03-…`](results/03-extract-audio-and-voice.md) |
 | [`04-godot-import-quality-and-cost.md`](04-godot-import-quality-and-cost.md) | Pipeline | High | Import characters into Godot at higher quality and lower cost | not started |
 | [`05-rebuild-effects-in-godot.md`](05-rebuild-effects-in-godot.md) | VFX | High | Build the effects in Godot: particles, trails, slash arcs, shockwaves | not started |
 | [`06-toon-shader-and-hsr-look.md`](06-toon-shader-and-hsr-look.md) | Rendering | High | Make Godot characters look like HSR: toon shading, outlines, face shadow | not started |
