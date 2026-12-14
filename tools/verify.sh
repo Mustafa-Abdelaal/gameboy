@@ -12,7 +12,8 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Logs of every step are kept here (path printed at the end). A passing run prints only the
-# summary and the result line; a failing step prints its full output.
+# summary and the result line; a failing step prints only its error lines and the last few
+# lines of output, plus the path of its full log (so a failure stays under about 5 KB).
 LOG_DIR="$(mktemp -d)"
 
 # Godot can hang instead of exiting (seen when a script reloads itself), so
@@ -40,13 +41,13 @@ run_step() {
     FAILED=1
     SUMMARY+=("FAIL  $name (exit code $code)")
     echo "== $name: $*"
-    echo "---- output of $name ----"
-    cat "$log"
-    echo "---- end of $name ----"
     if [[ -n "$errors" ]]; then
-      echo "Error lines found in output:"
-      echo "$errors"
+      echo "Error lines found in output (first 20):"
+      echo "$errors" | cut -c1-300 | head -n 20
     fi
+    echo "---- last 20 lines of $name ----"
+    tail -n 20 "$log" | cut -c1-300
+    echo "---- full log: $log ----"
   else
     SUMMARY+=("PASS  $name")
   fi
