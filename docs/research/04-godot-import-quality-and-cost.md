@@ -3,7 +3,7 @@
 > **Read this first.** One research task for a background agent. Question: What is the best way to bring a skinned, animated anime character into Godot 4.8 so it keeps every bone, blend shape and clip, imports quickly, and stays cheap to render? Priority: **High**. Write the answer to `docs/research/results/04-godot-import-quality-and-cost.md`.
 
 - Area: Pipeline
-- Status: not started
+- Status: done 2026-12-14 (result in `docs/research/results/04-godot-import-quality-and-cost.md`)
 - Date written: 2026-12-14
 
 ## The question
