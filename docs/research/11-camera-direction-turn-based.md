@@ -3,7 +3,7 @@
 > **Read this first.** One research task for a background agent. Question: How do HSR and similar games direct the camera through a turn, and should we adopt the Phantom Camera addon or keep our own camera director? Priority: **Medium**. Write the answer to `docs/research/results/11-camera-direction-turn-based.md`.
 
 - Area: Camera
-- Status: not started
+- Status: done 2026-12-14, see [`results/11-camera-direction-turn-based.md`](results/11-camera-direction-turn-based.md)
 - Date written: 2026-12-14
 
 ## The question

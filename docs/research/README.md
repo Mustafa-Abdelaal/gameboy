@@ -29,7 +29,7 @@ Every brief repeats a short project summary, so each file works alone. Rules for
 | [`24-visual-testing-and-capture.md`](24-visual-testing-and-capture.md) | Tooling | High | Automated visual checks and capture without stealing the owner's screen | not started |
 | [`29-godot-4-8-whats-new-for-us.md`](29-godot-4-8-whats-new-for-us.md) | Tooling | High | What is new in Godot 4.5 to 4.8 that helps this project | not started |
 | [`07-cloth-hair-and-physics-bones.md`](07-cloth-hair-and-physics-bones.md) | Animation | Medium | Cloth, hair, belts and coat tails that move naturally | not started |
-| [`11-camera-direction-turn-based.md`](11-camera-direction-turn-based.md) | Camera | Medium | Camera direction for a turn-based fight (and whether to use Phantom Camera) | not started |
+| [`11-camera-direction-turn-based.md`](11-camera-direction-turn-based.md) | Camera | Medium | Camera direction for a turn-based fight (and whether to use Phantom Camera) | done 2026-12-14, see [`results/11-…`](results/11-camera-direction-turn-based.md) |
 | [`14-animation-sources-and-motion-generation.md`](14-animation-sources-and-motion-generation.md) | Animation | Medium | Where to get more animation: libraries, motion capture, and AI motion generation | not started |
 | [`15-enemy-design.md`](15-enemy-design.md) | Design | Medium | Enemy design: types, readability, telegraphs and weaknesses | not started |
 | [`17-power-and-skill-design.md`](17-power-and-skill-design.md) | Design | Medium | Power and skill design: kits, ultimates, archetypes and fantasy | not started |
