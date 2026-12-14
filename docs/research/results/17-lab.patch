@@ -1,0 +1,665 @@
+diff -ruN a/game/combat/battle_sim.gd b/game/combat/battle_sim.gd
+--- a/game/combat/battle_sim.gd	2026-12-14 19:54:01.654898547 +0000
++++ b/game/combat/battle_sim.gd	2026-12-14 19:54:01.659710524 +0000
+@@ -381,6 +381,17 @@
+ 				_execute_move(action.actor, action.move, action.target, events)
+ 				if not _after_action(events) and not _current.is_alive():
+ 					_end_or_defer(events, 1.0)
++		QueuedAction.Kind.FOLLOW_UP:
++			if action.actor.is_alive() and not action.actor.in_back_row and not action.actor.in_support:
++				var tgt := action.target
++				if tgt == null or not _target_ok(action.actor, action.move, tgt):
++					tgt = _auto_target(action.actor, action.move)
++				if action.move.pick == MoveData.Pick.NONE or tgt != null:
++					_in_trigger = true
++					_execute_move(action.actor, action.move, tgt, events)
++					_in_trigger = false
++					if not _after_action(events) and not _current.is_alive():
++						_end_or_defer(events, 1.0)
+ 		QueuedAction.Kind.TURN_MOVE:
+ 			if action.actor == _current and can_use(action.move):
+ 				_turn_mover = action.actor
+@@ -600,6 +611,47 @@
+ 	_move_depth -= 1
+ 	if _move_depth == 0:
+ 		_track_charge_damage(events, first_event)
++		if not _in_trigger:
++			_check_triggers(actor, events, first_event)
++
++
++## SCRATCH PROTOTYPE (brief 17): queues follow-up moves for passives that the move just set off.
++var _in_trigger := false
++var triggers_fired := 0
++
++func _check_triggers(actor: Combatant, events: Array[BattleEvent], first_event: int) -> void:
++	for unit in all_units():
++		if unit.triggers.is_empty() or not unit.is_alive() or unit.in_back_row or unit.in_support:
++			continue
++		for trig: TriggerData in unit.triggers:
++			if int(unit.trigger_uses.get(trig, 0)) >= trig.max_per_round:
++				continue
++			var tgt: Combatant = null
++			var fired := false
++			for i in range(first_event, events.size()):
++				var ev := events[i]
++				match trig.on:
++					TriggerData.On.ALLY_ATTACKS:
++						if ev.type == BattleEvent.Type.DAMAGE_DEALT and ev.source == actor and actor != unit and actor.team == unit.team:
++							fired = true
++							tgt = ev.target
++					TriggerData.On.SELF_HIT:
++						if ev.type == BattleEvent.Type.DAMAGE_DEALT and ev.target == unit and ev.source != null and ev.source.team != unit.team:
++							fired = true
++							tgt = ev.source
++					TriggerData.On.SELF_CRITS:
++						if ev.type == BattleEvent.Type.DAMAGE_DEALT and ev.source == unit and ev.is_crit:
++							fired = true
++							tgt = ev.target
++					TriggerData.On.ENEMY_DEFEATED:
++						if ev.type == BattleEvent.Type.UNIT_DEFEATED and ev.target.team != unit.team and ev.source != null and ev.source.team == unit.team:
++							fired = true
++			if fired:
++				if tgt != null and not tgt.is_alive():
++					tgt = null
++				if _enqueue(QueuedAction.new(QueuedAction.Kind.FOLLOW_UP, unit, trig.move, tgt)):
++					unit.trigger_uses[trig] = int(unit.trigger_uses.get(trig, 0)) + 1
++					triggers_fired += 1
+ 
+ 
+ # --- Support zone --------------------------------------------------------------
+@@ -994,6 +1046,8 @@
+ 	_follow_ups_left = 0
+ 	_follow_chain = 0
+ 	_current = _advance_time()
++	if _current != null:
++		_current.trigger_uses.clear()
+ 	turn_number += 1
+ 	events.append(_turn_started_event())
+ 	_start_of_turn_ticks(events)
+diff -ruN a/game/combat/combatant.gd b/game/combat/combatant.gd
+--- a/game/combat/combatant.gd	2026-12-14 19:54:01.670898548 +0000
++++ b/game/combat/combatant.gd	2026-12-14 19:54:01.677749528 +0000
+@@ -69,6 +69,9 @@
+ var layers_max: int = 0
+ var layers: int = 0
+ var broken_turns_left: int = 0
++## SCRATCH PROTOTYPE (brief 17)
++var triggers: Array[TriggerData] = []
++var trigger_uses := {}
+ 
+ 
+ static func from_character(c: CharacterData, slot_index: int, back_row := false) -> Combatant:
+@@ -92,6 +95,7 @@
+ 	unit.crit_damage = c.crit_damage
+ 	unit.poise = c.poise
+ 	unit.support_skill = c.support_skill
++	unit.triggers = c.triggers
+ 	return unit
+ 
+ 
+diff -ruN a/game/combat/queued_action.gd b/game/combat/queued_action.gd
+--- a/game/combat/queued_action.gd	2026-12-14 19:54:01.678898548 +0000
++++ b/game/combat/queued_action.gd	2026-12-14 19:54:01.686027648 +0000
+@@ -9,7 +9,7 @@
+ ## ASSIST_TURN: the current back-row hero plays its assist by itself (ends the turn).
+ ## SWAP: the current front-row hero swaps with back-row hero `target` (ends the turn).
+ ## REPLACE: back-row hero `target` steps in for a defeated front-row hero (free, no turn).
+-enum Kind { TURN_MOVE, ENEMY_TURN, SKIP, ULTIMATE, ASSIST_TURN, SWAP, REPLACE }
++enum Kind { TURN_MOVE, ENEMY_TURN, SKIP, ULTIMATE, ASSIST_TURN, SWAP, REPLACE, FOLLOW_UP }
+ 
+ var kind: Kind
+ var actor: Combatant
+diff -ruN a/game/content_types/character_data.gd b/game/content_types/character_data.gd
+--- a/game/content_types/character_data.gd	2026-12-14 19:54:01.662898548 +0000
++++ b/game/content_types/character_data.gd	2026-12-14 19:54:01.668604895 +0000
+@@ -32,6 +32,8 @@
+ ## Optional. Either a permanent buff or a charging skill (kind SUPPORT), used while this
+ ## character stands in the support zone. No support skill means it cannot stand there.
+ @export var support_skill: MoveData
++## SCRATCH PROTOTYPE (brief 17): passives that queue follow-up moves.
++@export var triggers: Array[TriggerData] = []
+ 
+ @export_group("Looks")
+ @export var default_skin: SkinData
+diff -ruN a/game/content_types/conditional_damage_effect.gd b/game/content_types/conditional_damage_effect.gd
+--- a/game/content_types/conditional_damage_effect.gd	1970-01-01 00:00:00.000000000 +0000
++++ b/game/content_types/conditional_damage_effect.gd	2026-12-14 19:54:01.695274278 +0000
+@@ -0,0 +1,32 @@
++class_name ConditionalDamageEffect
++extends DamageEffect
++## SCRATCH PROTOTYPE (brief 17). Damage that grows when the target carries `status`:
++## + bonus_per_stack to the multiplier for each stack. With `consume`, the status is removed after
++## the last hit (a "cash in" move). Lets one hero set up and another exploit (cross-synergy).
++@export var status: StatusEffect
++@export var bonus_per_stack: float = 0.0
++@export var consume: bool = false
++
++func apply(ctx: EffectContext, hit_index: int) -> void:
++	if hit_index >= hit_count():
++		return
++	var share := 1.0 / hit_count()
++	if not hit_weights.is_empty():
++		var total := 0.0
++		for w in hit_weights:
++			total += w
++		share = hit_weights[hit_index] / total
++	for t in ctx.targets_for(self):
++		var active := t.find_status(status) if status != null else null
++		var stacks := active.stacks if active != null else 0
++		ctx.deal_damage(t, ctx.caster.effective_attack() * (multiplier + bonus_per_stack * stacks) * share, can_crit, hit_index)
++		if consume and active != null and hit_index == hit_count() - 1:
++			t.statuses.erase(active)
++
++func validate() -> PackedStringArray:
++	var problems := super.validate()
++	if status == null:
++		problems.append("conditional damage needs a status")
++	if bonus_per_stack <= 0.0:
++		problems.append("conditional damage bonus_per_stack must be above 0")
++	return problems
+diff -ruN a/game/content_types/detonate_effect.gd b/game/content_types/detonate_effect.gd
+--- a/game/content_types/detonate_effect.gd	1970-01-01 00:00:00.000000000 +0000
++++ b/game/content_types/detonate_effect.gd	2026-12-14 19:54:01.700078978 +0000
+@@ -0,0 +1,39 @@
++class_name DetonateEffect
++extends EffectData
++## SCRATCH PROTOTYPE (brief 17). Makes each target's damage-over-time `status` deal `share` of its
++## next tick at once (ignores defense, like a normal tick). Does not remove it. Kafka-style payoff.
++@export var status: DamageOverTimeEffect
++@export var share: float = 1.0
++
++func _init() -> void:
++	timing = Timing.ONCE
++
++func apply(ctx: EffectContext, _hit_index: int) -> void:
++	for t in ctx.targets_for(self):
++		var active := t.find_status(status)
++		if active == null or not t.is_alive():
++			continue
++		var amount := maxi(roundi(active.tick_damage() * share), 0)
++		var through := t.soak(amount, ctx.events)
++		t.hp = maxi(t.hp - through, 0)
++		var ev := BattleEvent.new(BattleEvent.Type.DOT_TICK)
++		ev.source = ctx.caster
++		ev.target = t
++		ev.amount = through
++		ev.value = t.hp
++		ev.status = active
++		ctx.events.append(ev)
++		if not t.is_alive():
++			var dead := BattleEvent.new(BattleEvent.Type.UNIT_DEFEATED)
++			dead.source = ctx.caster
++			dead.target = t
++			ctx.events.append(dead)
++			t.statuses.clear()
++
++func validate() -> PackedStringArray:
++	var problems := PackedStringArray()
++	if status == null:
++		problems.append("detonate needs a damage over time status")
++	if share <= 0.0:
++		problems.append("detonate share must be above 0")
++	return problems
+diff -ruN a/game/content_types/trigger_data.gd b/game/content_types/trigger_data.gd
+--- a/game/content_types/trigger_data.gd	1970-01-01 00:00:00.000000000 +0000
++++ b/game/content_types/trigger_data.gd	2026-12-14 19:54:01.705170656 +0000
+@@ -0,0 +1,17 @@
++class_name TriggerData
++extends Resource
++## SCRATCH PROTOTYPE (brief 17). A hero's passive ("talent"): when `on` happens, the hero queues
++## `move` as a follow-up action (it does not use a turn, costs nothing, and its own events never
++## fire triggers, so it cannot loop). At most `max_per_round` times per round of the holder's turns.
++enum On { ALLY_ATTACKS, SELF_HIT, SELF_CRITS, ENEMY_DEFEATED }
++@export var on: On = On.ALLY_ATTACKS
++@export var move: MoveData
++@export var max_per_round: int = 1
++
++func validate() -> PackedStringArray:
++	var problems := PackedStringArray()
++	if move == null:
++		problems.append("trigger needs a move")
++	if max_per_round < 1:
++		problems.append("trigger max_per_round must be at least 1")
++	return problems
+diff -ruN a/game/content_types/turn_shift_effect.gd b/game/content_types/turn_shift_effect.gd
+--- a/game/content_types/turn_shift_effect.gd	1970-01-01 00:00:00.000000000 +0000
++++ b/game/content_types/turn_shift_effect.gd	2026-12-14 19:54:01.690631219 +0000
+@@ -0,0 +1,21 @@
++class_name TurnShiftEffect
++extends EffectData
++## SCRATCH PROTOTYPE (brief 17). Pulls each target's next turn closer (share > 0, "action advance")
++## or pushes it back (share < 0, "action delay"), as a share of the target's own full wait
++## (action_value_base / speed). 1.0 = acts next. The acting unit's own wait is reset at the end of its
++## turn, so a self-advance has no effect on the current turn (by design, like HSR).
++@export var share: float = 0.0
++
++func _init() -> void:
++	timing = Timing.ONCE
++
++func apply(ctx: EffectContext, _hit_index: int) -> void:
++	for t in ctx.targets_for(self):
++		var full := ctx.balance.action_value_base / t.effective_speed()
++		t.action_value = clampf(t.action_value - full * share, 0.0, full * 2.0)
++
++func validate() -> PackedStringArray:
++	var problems := PackedStringArray()
++	if share == 0.0 or absf(share) > 1.0:
++		problems.append("turn shift share must be between -1 and 1 and not 0")
++	return problems
+diff -ruN a/tools/_scratch/kit_lab.gd b/tools/_scratch/kit_lab.gd
+--- a/tools/_scratch/kit_lab.gd	1970-01-01 00:00:00.000000000 +0000
++++ b/tools/_scratch/kit_lab.gd	2026-12-14 19:54:01.710163501 +0000
+@@ -0,0 +1,214 @@
++extends SceneTree
++## SCRATCH LAB for research brief 17. Not part of the game. Plays BattleSim battles with a simple bot
++## and prints damage shares per move kind, skill point use, ultimates, follow-ups and turn counts.
++## Args: --squad=a,b,c,d --runs=N --seed=S --sp=max,start --mode=fight|crit|kit
++
++var reg: ContentRegistry
++var bal: BalanceConfig
++var args := {}
++
++func _init() -> void:
++	for a in OS.get_cmdline_user_args():
++		var p := a.trim_prefix("--").split("=", true, 1)
++		args[p[0]] = p[1] if p.size() > 1 else "true"
++	reg = ContentRegistry.new()
++	reg.load_all()
++	bal = reg.balance().duplicate()
++	if args.has("sp"):
++		var sp := String(args["sp"]).split(",")
++		bal.skill_point_max = int(sp[0])
++		bal.skill_point_start = int(sp[1])
++	match String(args.get("mode", "fight")):
++		"fight": _fights()
++		"crit": _crit()
++	quit(0)
++
++func _enemy_list() -> Array:
++	var ids := [&"mire_gnawer", &"hollow_sentinel", &"marsh_brute", &"bog_spitter", &"mire_gnawer",
++		&"marsh_brute", &"hollow_sentinel", &"bog_spitter"]
++	var out := []
++	for id in ids:
++		out.append(reg.enemy(id))
++	return out
++
++func _fights() -> void:
++	var squad: Array = []
++	for id in String(args.get("squad", "archer,ashbrand,dax,tamsin")).split(","):
++		squad.append(reg.character(StringName(id)))
++	if args.has("covermult"):
++		(reg.move(&"lab_pell_cover").effects[0] as DamageEffect).multiplier = float(args["covermult"])
++	var runs := int(args.get("runs", "200"))
++	var hp_mult := float(args.get("hp", "1.9"))
++	var atk_mult := float(args.get("atk", "1.5"))
++	var dmg_by_kind := {}
++	var dmg_by_unit := {}
++	var total := 0.0
++	var sp_hist := {}
++	var player_turns := 0
++	var ults := 0
++	var wins := 0
++	var turns_by_unit := {}
++	var trig := 0
++	var basic_forced := 0
++	var hp_lost := 0.0
++	for r in runs:
++		var sim := BattleSim.new(squad, _enemy_list(), bal, int(args.get("seed", "1")) + r)
++		for u in sim.enemies + sim.enemy_queue:
++			u.max_hp = roundi(u.max_hp * hp_mult); u.hp = u.max_hp
++			u.attack = roundi(u.attack * atk_mult)
++		if args.has("notrig"):
++			for u in sim.party:
++				u.triggers = [] as Array[TriggerData]
++		var steps := 0
++		while not sim.is_over() and steps < 5000:
++			steps += 1
++			var evs: Array[BattleEvent] = []
++			if sim.needs_replacement():
++				break
++			if sim.has_queued_actions():
++				evs = sim.resolve_next()
++			elif sim.is_player_turn():
++				var fired := false
++				for u in sim.party:
++					if sim.can_ultimate(u):
++						var ult := sim.ultimate_of(u)
++						if sim.queue_ultimate(u, _pick(sim, u, ult)):
++							ults += 1; fired = true
++				if fired:
++					continue
++				var me := sim.current_actor()
++				player_turns += 1
++				turns_by_unit[me.display_name] = turns_by_unit.get(me.display_name, 0) + 1
++				sp_hist[sim.skill_points] = sp_hist.get(sim.skill_points, 0) + 1
++				var mv := _choose(sim, me)
++				if mv.kind == MoveData.Kind.BASIC and sim.skill_points > 0:
++					pass
++				elif mv.kind == MoveData.Kind.BASIC:
++					basic_forced += 1
++				if not sim.queue_move(mv, _pick(sim, me, mv)):
++					if args.has("debug"):
++						print("queue fail ", me.display_name, " ", mv.id, " sp=", sim.skill_points, " can=", sim.can_use(mv))
++					var fb := me.move_of_kind(MoveData.Kind.BASIC)
++					if not sim.queue_move(fb, _pick(sim, me, fb)):
++						sim.skip_turn()
++			else:
++				evs = sim.run_enemy_turn()
++			for e in evs:
++				if (e.type == BattleEvent.Type.DAMAGE_DEALT or e.type == BattleEvent.Type.DOT_TICK) and e.source != null and e.source.is_party():
++					var k: String = "dot" if e.type == BattleEvent.Type.DOT_TICK else (MoveData.Kind.keys()[e.move.kind] if e.move != null else "?")
++					if e.move != null and String(e.move.display_name) in ["Retort", "Cover Shot"]:
++						k = "FOLLOW_UP"
++					dmg_by_kind[k] = dmg_by_kind.get(k, 0.0) + e.amount
++					dmg_by_unit[e.source.display_name] = dmg_by_unit.get(e.source.display_name, 0.0) + e.amount
++					total += e.amount
++		if sim.outcome == BattleSim.Outcome.VICTORY:
++			wins += 1
++		trig += sim.triggers_fired
++		var lost := 0.0; var mx := 0.0
++		for u in sim.party:
++			lost += u.max_hp - u.hp; mx += u.max_hp
++		hp_lost += lost / mx
++	print("squad=%s runs=%d sp=%d/%d wins=%d hp_lost=%.2f" % [args.get("squad", "default"), runs, bal.skill_point_max, bal.skill_point_start, wins, hp_lost / runs])
++	var line := "damage share:"
++	for k in dmg_by_kind:
++		line += " %s %.1f%%" % [k, 100.0 * dmg_by_kind[k] / total]
++	print(line)
++	line = "by unit:"
++	for k in dmg_by_unit:
++		line += " %s %.1f%%" % [k, 100.0 * dmg_by_unit[k] / total]
++	print(line)
++	print("player turns/fight %.1f  ults/fight %.2f  follow-ups/fight %.2f  basics with 0 SP %.1f%%" % [float(player_turns) / runs, float(ults) / runs, float(trig) / runs, 100.0 * basic_forced / player_turns])
++	var keys := sp_hist.keys(); keys.sort()
++	line = "SP at turn start:"
++	for k in keys:
++		line += " %d:%.0f%%" % [k, 100.0 * sp_hist[k] / player_turns]
++	print(line)
++	line = "turns by unit:"
++	for k in turns_by_unit:
++		line += " %s %.1f" % [k, float(turns_by_unit[k]) / runs]
++	print(line)
++
++## Bot: ally-pick moves on the lowest-HP ally (Sella's buffs on the strongest other ally);
++## spends skill points on Light vs layered targets, Heavy otherwise; Basic when out of points.
++func _choose(sim: BattleSim, me: Combatant) -> MoveData:
++	var basic := me.move_of_kind(MoveData.Kind.BASIC)
++	var light := me.move_of_kind(MoveData.Kind.LIGHT)
++	var heavy := me.move_of_kind(MoveData.Kind.HEAVY)
++	var reserve := int(args.get("reserve", "1"))
++	if sim.skill_points <= reserve - 1 or not sim.can_use(heavy):
++		return basic
++	var tgt := _weakest(sim.living(sim.enemies))
++	if light != null and light.pick == MoveData.Pick.ALLY:
++		return light if (me.display_name != "Sella" or sim.turn_number % 2 == 0) else heavy
++	if tgt != null and tgt.layers > 0 and light != null:
++		return light
++	return heavy
++
++func _pick(sim: BattleSim, me: Combatant, mv: MoveData) -> Combatant:
++	match mv.pick:
++		MoveData.Pick.OPPONENT:
++			var pool := sim.valid_targets_for(me, mv)
++			return _weakest(pool)
++		MoveData.Pick.ALLY:
++			var pool := sim.valid_targets_for(me, mv)
++			if me.display_name == "Sella":
++				var best: Combatant = null
++				for u in pool:
++					if u != me and (best == null or u.attack > best.attack):
++						best = u
++				return best if best != null else pool[0]
++			var low: Combatant = null
++			for u in pool:
++				if low == null or float(u.hp) / u.max_hp < float(low.hp) / low.max_hp:
++					low = u
++			return low
++	return null
++
++func _weakest(pool: Array) -> Combatant:
++	var w: Combatant = null
++	for u in pool:
++		if u.is_alive() and (w == null or u.hp < w.hp):
++			w = u
++	return w
++
++## Crit lab: one caster hits a huge dummy with the same total multiplier split over N hits.
++func _crit() -> void:
++	var runs := int(args.get("runs", "4000"))
++	for hits in [1, 2, 3, 5, 7, 10]:
++		for chance in [0.1, 0.35, 0.7]:
++			var mv := MoveData.new()
++			mv.kind = MoveData.Kind.HEAVY
++			mv.pick = MoveData.Pick.OPPONENT
++			var d := DamageEffect.new()
++			d.multiplier = 1.6
++			d.hits = hits
++			mv.effects = [d]
++			var vals: Array[float] = []
++			var rng := RandomNumberGenerator.new()
++			rng.seed = 7
++			var caster := Combatant.from_character(reg.character(&"dax"), 0)
++			caster.attack = 150
++			caster.crit_chance = chance
++			caster.crit_damage = 2.0
++			for i in runs:
++				var dummy := Combatant.from_enemy(reg.enemy(&"training_dummy"), 0, 0)
++				dummy.defense = 60
++				var cut := int(args.get("cut", "0"))
++				dummy.flat_damage_cut = cut
++				var evs: Array[BattleEvent] = []
++				var ctx := EffectContext.new(caster, mv, bal, rng, evs, [caster], [dummy], dummy)
++				for h in hits:
++					ctx.begin_hit()
++					d.apply(ctx, h)
++				var s := 0.0
++				for e in evs:
++					if e.type == BattleEvent.Type.DAMAGE_DEALT:
++						s += e.amount
++				vals.append(s)
++			var mean := 0.0
++			for v in vals: mean += v
++			mean /= vals.size()
++			var sd := 0.0
++			for v in vals: sd += (v - mean) * (v - mean)
++			sd = sqrt(sd / vals.size())
++			print("hits=%d crit=%.2f cut=%s mean=%.1f sd=%.1f cv=%.2f" % [hits, chance, args.get("cut", "0"), mean, sd, sd / mean])
+diff -ruN a/tools/_scratch/make_kits.py b/tools/_scratch/make_kits.py
+--- a/tools/_scratch/make_kits.py	1970-01-01 00:00:00.000000000 +0000
++++ b/tools/_scratch/make_kits.py	2026-12-14 19:54:01.713043196 +0000
+@@ -0,0 +1,195 @@
++"""Scratch generator for brief 17's six sample kits. Writes .tres into a scratch copy of the repo."""
++import os, sys
++ROOT = sys.argv[1]
++CT = "res://game/content_types/"
++def q(v):
++    if isinstance(v, bool): return "true" if v else "false"
++    if isinstance(v, str) and v.startswith("&"): return '&"%s"' % v[1:]
++    if isinstance(v, str): return '"%s"' % v
++    if isinstance(v, float): return repr(v)
++    return str(v)
++
++def write(path, text):
++    os.makedirs(os.path.dirname(path), exist_ok=True)
++    open(path, "w").write(text)
++
++def status(sid, script, cls, props):
++    lines = ['[gd_resource type="Resource" script_class="%s" format=3]' % cls, "",
++             '[ext_resource type="Script" path="%s%s.gd" id="1"]' % (CT, script), "", "[resource]",
++             'script = ExtResource("1")', 'id = &"%s"' % sid, 'display_name = "%s"' % sid]
++    lines += ["%s = %s" % (k, q(v)) for k, v in props.items()]
++    write(f"{ROOT}/content/statuses/{sid}.tres", "\n".join(lines) + "\n")
++
++def move(mid, name, kind, effects, **props):
++    """effects: list of (script, props) or ("@status", status_id)."""
++    ext = ['[ext_resource type="Script" path="%seffect_data.gd" id="1"]' % CT,
++           '[ext_resource type="Script" path="%smove_data.gd" id="2"]' % CT]
++    subs, refs, n = [], [], 3
++    scripts = {}
++    for i, (script, eprops) in enumerate(effects):
++        if script == "@status":
++            ext.append('[ext_resource type="Resource" path="res://content/statuses/%s.tres" id="%d"]' % (eprops, n))
++            refs.append('ExtResource("%d")' % n); n += 1; continue
++        if script not in scripts:
++            ext.append('[ext_resource type="Script" path="%s%s.gd" id="%d"]' % (CT, script, n)); scripts[script] = n; n += 1
++        body = ['[sub_resource type="Resource" id="eff_%d"]' % i, 'script = ExtResource("%d")' % scripts[script]]
++        for k, v in eprops.items():
++            if k == "status":
++                ext.append('[ext_resource type="Resource" path="res://content/statuses/%s.tres" id="%d"]' % (v, n))
++                body.append('status = ExtResource("%d")' % n); n += 1
++            elif k == "hit_weights":
++                body.append("hit_weights = Array[float]([%s])" % ", ".join(repr(float(w)) for w in v))
++            else:
++                body.append("%s = %s" % (k, q(v)))
++        subs.append("\n".join(body)); refs.append('SubResource("eff_%d")' % i)
++    lines = ['[gd_resource type="Resource" script_class="MoveData" format=3]', ""] + ext + [""]
++    for s in subs: lines += [s, ""]
++    lines += ["[resource]", 'script = ExtResource("2")', 'id = &"%s"' % mid, 'display_name = "%s"' % name, "kind = %d" % kind]
++    lines += ["%s = %s" % (k, q(v)) for k, v in props.items()]
++    lines.append("effects = Array[ExtResource(\"1\")]([%s])" % ", ".join(refs))
++    write(f"{ROOT}/content/moves/{mid}.tres", "\n".join(lines) + "\n")
++
++def trigger_file(tid, on, move_id, maxn):
++    t = ['[gd_resource type="Resource" script_class="TriggerData" format=3]', "",
++         '[ext_resource type="Script" path="%strigger_data.gd" id="1"]' % CT,
++         '[ext_resource type="Resource" path="res://content/moves/%s.tres" id="2"]' % move_id, "", "[resource]",
++         'script = ExtResource("1")', "on = %d" % on, 'move = ExtResource("2")', "max_per_round = %d" % maxn]
++    write(f"{ROOT}/content/lab_triggers/{tid}.tres", "\n".join(t) + "\n")
++
++def character(cid, name, desc, stats, slots, triggers=()):
++    ext = ['[ext_resource type="Script" path="%scharacter_data.gd" id="1"]' % CT,
++           '[ext_resource type="Script" path="%sskin_data.gd" id="2"]' % CT,
++           '[ext_resource type="Resource" path="res://content/skins/archer_default.tres" id="3"]']
++    body = []
++    for i, (slot, mid) in enumerate(slots.items()):
++        ext.append('[ext_resource type="Resource" path="res://content/moves/%s.tres" id="m%d"]' % (mid, i))
++        body.append('%s = ExtResource("m%d")' % (slot, i))
++    trefs = []
++    for i, tid in enumerate(triggers):
++        ext.append('[ext_resource type="Resource" path="res://content/lab_triggers/%s.tres" id="t%d"]' % (tid, i))
++        trefs.append('ExtResource("t%d")' % i)
++    if trefs:
++        ext.append('[ext_resource type="Script" path="%strigger_data.gd" id="ttype"]' % CT)
++        body.append('triggers = Array[ExtResource("ttype")]([%s])' % ", ".join(trefs))
++    lines = ['[gd_resource type="Resource" script_class="CharacterData" format=3]', ""] + ext + ["", "[resource]",
++             'script = ExtResource("1")', 'id = &"%s"' % cid, 'display_name = "%s"' % name, 'description = "%s"' % desc,
++             'weapon_class = &"sword"']
++    lines += ["%s = %s" % (k, q(v)) for k, v in stats.items()]
++    lines += body + ['default_skin = ExtResource("3")', 'skins = Array[ExtResource("2")]([ExtResource("3")])']
++    write(f"{ROOT}/content/characters/{cid}.tres", "\n".join(lines) + "\n")
++
++B, L, H, U, A, S = 0, 1, 2, 3, 4, 5
++OPP, ALLY, NONE = 1, 2, 0
++PICKED, ALL_EN, ALL_AL, CASTER = 0, 1, 2, 3
++PER_HIT, ONCE = 0, 1
++DMG = "damage_effect"
++def basic(mid, name, eff=None):
++    move(mid, name, B, eff or [(DMG, {"multiplier": 1.0, "hits": 1})], skill_point_change=1, energy_gain=20, pick=OPP)
++
++# ---- statuses
++status("lab_rot", "damage_over_time_effect", "DamageOverTimeEffect",
++       {"target": PICKED, "timing": PER_HIT, "good": False, "duration": 3, "max_stacks": 6, "multiplier": 0.1})
++status("lab_mark", "stat_change_effect", "StatChangeEffect",
++       {"target": PICKED, "timing": PER_HIT, "good": False, "duration": 3, "max_stacks": 4, "stat": 1, "share": -0.06})
++status("lab_ally_atk_up", "stat_change_effect", "StatChangeEffect",
++       {"target": PICKED, "timing": ONCE, "good": True, "duration": 2, "max_stacks": 1, "stat": 0, "share": 0.25})
++status("lab_team_atk_up", "stat_change_effect", "StatChangeEffect",
++       {"target": ALL_AL, "timing": ONCE, "good": True, "duration": 2, "max_stacks": 1, "stat": 0, "share": 0.15})
++status("lab_ally_shield", "shield_effect", "ShieldEffect",
++       {"target": PICKED, "timing": ONCE, "good": True, "duration": 2, "max_stacks": 1, "scale_with": 1, "multiplier": 0.18})
++status("lab_team_shield", "shield_effect", "ShieldEffect",
++       {"target": ALL_AL, "timing": ONCE, "good": True, "duration": 2, "max_stacks": 1, "scale_with": 1, "multiplier": 0.12})
++status("lab_team_hot", "heal_over_time_effect", "HealOverTimeEffect",
++       {"target": ALL_AL, "timing": ONCE, "good": True, "duration": 3, "max_stacks": 1, "share": 0.05})
++
++# ---- 1. Sella, Lamplighter: speed manipulator / buffer. Signature: action advance.
++basic("lab_sella_basic", "Spark")
++move("lab_sella_light", "Lantern Call", L, [("turn_shift_effect", {"target": PICKED, "share": 0.5}), ("@status", "lab_ally_atk_up")],
++     skill_point_change=-1, energy_gain=30, pick=ALLY)
++move("lab_sella_heavy", "Snuff the Wick", H, [(DMG, {"multiplier": 1.6, "hits": 2}), ("turn_shift_effect", {"target": PICKED, "share": -0.3})],
++     skill_point_change=-1, energy_gain=30, pick=OPP)
++move("lab_sella_ult", "Dawn Bell", U, [("turn_shift_effect", {"target": ALL_AL, "share": 0.35}), ("@status", "lab_team_atk_up")],
++     energy_gain=5, energy_cost=130, pick=NONE)
++move("lab_sella_assist", "Kindle", A, [("turn_shift_effect", {"target": PICKED, "share": 0.2})], energy_gain=15, pick=ALLY)
++move("lab_sella_support", "Beacon", S, [("turn_shift_effect", {"target": ALL_AL, "share": 0.25})], pick=NONE,
++     charge_source=2, charge_per_event=1, charge_needed=4)
++character("lab_sella", "Sella", "Speed manipulator: pulls allies' turns forward, pushes enemies back.",
++          {"max_hp": 950, "attack": 110, "defense": 60, "speed": 112, "max_energy": 130},
++          {"basic": "lab_sella_basic", "light": "lab_sella_light", "heavy": "lab_sella_heavy", "ultimate": "lab_sella_ult",
++           "assist": "lab_sella_assist", "support_skill": "lab_sella_support"})
++
++# ---- 2. Corvin, Hexblade: DoT stacker. Signature: rot stacks per hit, heavy and ult detonate.
++basic("lab_corvin_basic", "Hex Cut", [(DMG, {"multiplier": 1.0, "hits": 1}), ("@status", "lab_rot")])
++move("lab_corvin_light", "Thousand Cuts", L, [(DMG, {"multiplier": 1.6, "hits": 6}), ("@status", "lab_rot")],
++     skill_point_change=-1, energy_gain=30, pick=OPP)
++move("lab_corvin_heavy", "Bloom", H, [(DMG, {"multiplier": 1.2, "hits": 2}), ("detonate_effect", {"target": PICKED, "status": "lab_rot", "share": 1.0})],
++     skill_point_change=-1, energy_gain=30, pick=OPP)
++move("lab_corvin_ult", "Black Harvest", U, [(DMG, {"target": ALL_EN, "multiplier": 1.2, "hits": 1}),
++     ("detonate_effect", {"target": ALL_EN, "status": "lab_rot", "share": 2.0})], energy_gain=5, energy_cost=120, pick=NONE)
++move("lab_corvin_assist", "Spite", A, [(DMG, {"multiplier": 0.6, "hits": 2}), ("@status", "lab_rot")], energy_gain=15, pick=OPP)
++character("lab_corvin", "Corvin", "Damage over time: stacks rot with many hits, then makes it burst.",
++          {"max_hp": 880, "attack": 140, "defense": 50, "speed": 104, "max_energy": 120},
++          {"basic": "lab_corvin_basic", "light": "lab_corvin_light", "heavy": "lab_corvin_heavy", "ultimate": "lab_corvin_ult",
++           "assist": "lab_corvin_assist"})
++
++# ---- 3. Brakka, Bulwark: shielder / counter. Signature: hits taken fire a counter.
++basic("lab_brakka_basic", "Shove")
++move("lab_brakka_light", "Stand Behind Me", L, [("@status", "lab_ally_shield")], skill_point_change=-1, energy_gain=30, pick=ALLY)
++move("lab_brakka_heavy", "Provoke", H, [(DMG, {"multiplier": 1.6, "hits": 1}), ("@status", "placeholder_taunt")],
++     skill_point_change=-1, energy_gain=30, pick=OPP)
++move("lab_brakka_ult", "Stonewall", U, [("@status", "lab_team_shield"), ("@status", "placeholder_taunt")], energy_gain=5, energy_cost=120, pick=NONE)
++move("lab_brakka_retort", "Retort", B, [(DMG, {"multiplier": 0.7, "hits": 1})], pick=OPP)
++trigger_file("lab_brakka_counter", 1, "lab_brakka_retort", 2)
++move("lab_brakka_assist", "Brace", A, [("@status", "lab_ally_shield")], energy_gain=15, pick=ALLY)
++character("lab_brakka", "Brakka", "Shielder: draws hits with taunt and hits back each time.",
++          {"max_hp": 1500, "attack": 100, "defense": 120, "speed": 88, "max_energy": 120},
++          {"basic": "lab_brakka_basic", "light": "lab_brakka_light", "heavy": "lab_brakka_heavy", "ultimate": "lab_brakka_ult",
++           "assist": "lab_brakka_assist"}, ["lab_brakka_counter"])
++
++# ---- 4. Mirelle, Marked Hunter: debuffer + exploit. Signature: marks, then cash them in.
++basic("lab_mirelle_basic", "Tag", [(DMG, {"multiplier": 1.0, "hits": 1}), ("@status", "lab_mark")])
++move("lab_mirelle_light", "Scatter Marks", L, [(DMG, {"multiplier": 1.6, "hits": 4}), ("@status", "lab_mark")],
++     skill_point_change=-1, energy_gain=30, pick=OPP)
++move("lab_mirelle_heavy", "Collect", H, [("conditional_damage_effect", {"multiplier": 1.6, "hits": 1, "status": "lab_mark",
++     "bonus_per_stack": 0.4, "consume": True})], skill_point_change=-1, energy_gain=30, pick=OPP)
++move("lab_mirelle_ult", "Open Season", U, [("conditional_damage_effect", {"multiplier": 3.2, "hits": 2, "status": "lab_mark",
++     "bonus_per_stack": 0.6, "consume": True})], energy_gain=5, energy_cost=110, pick=OPP)
++move("lab_mirelle_assist", "Spotter", A, [(DMG, {"multiplier": 0.5, "hits": 2}), ("@status", "lab_mark")], energy_gain=15, pick=OPP)
++character("lab_mirelle", "Mirelle", "Debuffer: marks lower defense; her heavy and ultimate cash the marks in.",
++          {"max_hp": 900, "attack": 145, "defense": 55, "speed": 102, "max_energy": 110},
++          {"basic": "lab_mirelle_basic", "light": "lab_mirelle_light", "heavy": "lab_mirelle_heavy", "ultimate": "lab_mirelle_ult",
++           "assist": "lab_mirelle_assist"})
++
++# ---- 5. Pell, Quickdraw: follow-up attacker. Signature: shoots after each ally attack.
++basic("lab_pell_basic", "Snap Shot")
++move("lab_pell_light", "Fan the Hammer", L, [(DMG, {"multiplier": 1.6, "hits": 5})], skill_point_change=-1, energy_gain=30, pick=OPP)
++move("lab_pell_heavy", "Deadeye", H, [(DMG, {"multiplier": 1.6, "hits": 1})], skill_point_change=-1, energy_gain=30, pick=OPP)
++move("lab_pell_ult", "Quick Reload", U, [(DMG, {"multiplier": 3.4, "hits": 2}), ("turn_shift_effect", {"target": CASTER, "share": 1.0})],
++     energy_gain=5, energy_cost=120, pick=OPP)
++move("lab_pell_cover", "Cover Shot", B, [(DMG, {"multiplier": 0.6, "hits": 1})], energy_gain=10, pick=OPP)
++trigger_file("lab_pell_cover", 0, "lab_pell_cover", 1)
++move("lab_pell_assist", "Overwatch", A, [(DMG, {"multiplier": 0.8, "hits": 2})], energy_gain=15, pick=OPP)
++character("lab_pell", "Pell", "Follow-up attacker: fires a cover shot after an ally attacks, once per round.",
++          {"max_hp": 820, "attack": 150, "defense": 50, "speed": 106, "max_energy": 120, "crit_chance": 0.2, "crit_damage": 1.8},
++          {"basic": "lab_pell_basic", "light": "lab_pell_light", "heavy": "lab_pell_heavy", "ultimate": "lab_pell_ult",
++           "assist": "lab_pell_assist"}, ["lab_pell_cover"])
++
++# ---- 6. Oda, Wellspring: healer / battery. Signature: gives energy and skill points.
++basic("lab_oda_basic", "Trickle", [("heal_effect", {"target": PICKED, "timing": ONCE, "scale_with": 1, "multiplier": 0.08})])
++move("lab_oda_basic_fix", "unused", B, [("heal_effect", {"target": PICKED, "timing": ONCE, "scale_with": 1, "multiplier": 0.08})], pick=ALLY)
++move("lab_oda_light", "Springwater", L, [("heal_effect", {"target": PICKED, "timing": ONCE, "scale_with": 1, "multiplier": 0.2}),
++     ("energy_effect", {"target": PICKED, "timing": ONCE, "amount": 20})], skill_point_change=-1, energy_gain=30, pick=ALLY)
++move("lab_oda_heavy", "Rain", H, [("@status", "lab_team_hot"), ("cleanse_effect", {"target": ALL_AL, "timing": ONCE})],
++     skill_point_change=-1, energy_gain=30, pick=NONE)
++move("lab_oda_ult", "Wellspring", U, [("heal_effect", {"target": ALL_AL, "timing": ONCE, "scale_with": 1, "multiplier": 0.2}),
++     ("energy_effect", {"target": ALL_AL, "timing": ONCE, "amount": 15}), ("skill_points_effect", {"target": CASTER, "timing": ONCE, "amount": 2})],
++     energy_gain=5, energy_cost=140, pick=NONE)
++move("lab_oda_assist", "Dew", A, [("heal_effect", {"target": PICKED, "timing": ONCE, "scale_with": 1, "multiplier": 0.06})], energy_gain=15, pick=ALLY)
++move("lab_oda_support", "Font", S, [("skill_points_effect", {"target": CASTER, "timing": ONCE, "amount": 1})], pick=NONE,
++     charge_source=6, charge_per_event=1, charge_needed=3)
++character("lab_oda", "Oda", "Healer and battery: heals, and gives allies energy and the squad skill points.",
++          {"max_hp": 1100, "attack": 90, "defense": 70, "speed": 100, "max_energy": 140},
++          {"basic": "lab_oda_basic_fix", "light": "lab_oda_light", "heavy": "lab_oda_heavy", "ultimate": "lab_oda_ult",
++           "assist": "lab_oda_assist", "support_skill": "lab_oda_support"})
++os.remove(f"{ROOT}/content/moves/lab_oda_basic.tres")
++print("ok")
