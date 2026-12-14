@@ -219,7 +219,9 @@ func _load_foreign(file: String) -> Dictionary:
 	var err := doc.append_from_file(path, state, 0, file.get_base_dir())
 	if err != OK:
 		return {"error": "Godot could not read '%s' (error %d). The file may be damaged or an unsupported variant." % [file.get_file(), err]}
-	var node := doc.generate_scene(state)
+	# Godot bakes every bone curve at bake_fps (default 30). Bake at the clip's own rate, or a 60 fps
+	# source loses every second key (B04).
+	var node := doc.generate_scene(state, float(_args().get("fps", FPS)))
 	if node == null or not (node is Node3D):
 		return {"error": "Godot read '%s' but found no 3D scene in it." % file.get_file()}
 	return {"root": node}

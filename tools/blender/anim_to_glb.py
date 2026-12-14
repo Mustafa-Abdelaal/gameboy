@@ -15,7 +15,8 @@ src, dst = args
 ext = os.path.splitext(src)[1].lower()
 if ext == ".bvh":
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_anim.bvh(filepath=os.path.abspath(src), axis_forward="-Z", axis_up="Y", global_scale=0.01)
+    bpy.ops.import_anim.bvh(filepath=os.path.abspath(src), axis_forward="-Z", axis_up="Y", global_scale=0.01,
+                             update_scene_fps=True, update_scene_duration=True)
 elif ext == ".blend":
     bpy.ops.wm.open_mainfile(filepath=os.path.abspath(src))
 else:

@@ -26,7 +26,7 @@ ORIG_ARGS=("$@")
 GD_ARGS=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --name|--bonemap|--trim|--anim|--source-turn-y|--model|--out-lib|--library|--clips-json|--source-label)
+    --name|--bonemap|--trim|--anim|--source-turn-y|--model|--out-lib|--library|--clips-json|--source-label|--fps|--exclude-bones)
       [[ $# -ge 2 ]] || { echo "import_clip: $1 needs a value" >&2; exit 2; }
       GD_ARGS+=("$1=$2"); shift 2;;
     --loop|--no-root-motion|--in-place|--fingers|--no-attach|--no-record|--no-clearance)
