@@ -3,7 +3,7 @@
 > **Read this first.** One research task for a background agent. Question: What agent workflows, skills, subagent setups and prompts give the best results per dollar when building a Godot game with Claude Code, and what should we change in ours? Priority: **Medium**. Write the answer to `docs/research/results/25-agent-workflow-for-game-dev.md`.
 
 - Area: Process
-- Status: not started
+- Status: done 2026-12-14 (result in `docs/research/results/25-agent-workflow-for-game-dev.md`)
 - Date written: 2026-12-14
 
 ## The question

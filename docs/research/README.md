@@ -36,7 +36,7 @@ Every brief repeats a short project summary, so each file works alone. Rules for
 | [`21-sound-design-and-music.md`](21-sound-design-and-music.md) | Audio | Medium | Sound design and music for the golden battle | not started |
 | [`22-ui-and-hud-implementation.md`](22-ui-and-hud-implementation.md) | UI | Medium | HUD and UI: sleek tactical style built in Godot | not started |
 | [`23-stage-and-environment-art.md`](23-stage-and-environment-art.md) | Art | Medium | Stages and arenas: real environments instead of a green field | not started |
-| [`25-agent-workflow-for-game-dev.md`](25-agent-workflow-for-game-dev.md) | Process | Medium | How to run AI agents on a game project cheaply and well | not started |
+| [`25-agent-workflow-for-game-dev.md`](25-agent-workflow-for-game-dev.md) | Process | Medium | How to run AI agents on a game project cheaply and well | done 2026-12-14, see [`results/25-…`](results/25-agent-workflow-for-game-dev.md) |
 | [`27-original-characters-and-art-style.md`](27-original-characters-and-art-style.md) | Art | Medium | Going original: making our own characters (art path, not licences) | not started |
 | [`30-dev-tools-for-tuning.md`](30-dev-tools-for-tuning.md) | Tooling | Medium | In-game and editor tools for tuning feel and content | not started |
 | [`18-combat-depth-break-weakness-turns.md`](18-combat-depth-break-weakness-turns.md) | Design | Low | Combat depth: weakness, break, turn manipulation and statuses | not started |
