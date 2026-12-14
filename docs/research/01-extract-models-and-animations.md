@@ -3,7 +3,7 @@
 > **Read this first.** One research task for a background agent. Question: Is there a better, faster or more complete way than our current AnimeStudio route to extract HSR character models, skeletons, face rigs and animation clips, and what do we lose today? Priority: **High**. Write the answer to `docs/research/results/01-extract-models-and-animations.md`.
 
 - Area: Pipeline
-- Status: not started
+- Status: done 2026-12-14 (result in `docs/research/results/01-extract-models-and-animations.md`)
 - Date written: 2026-12-14
 
 ## The question
