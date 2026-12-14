@@ -1,0 +1,82 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-13 21:27:35",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/archer/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-13 21:28:04",
+      "seconds": 26.1,
+      "outputs": [
+        "pipeline/archer/work/inspect.json",
+        "pipeline/archer/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-13 21:28:07",
+      "seconds": 3.6,
+      "outputs": [
+        "pipeline/archer/work/archer_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-13 21:32:09",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/archer/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-13 21:33:49",
+      "seconds": 22.9,
+      "outputs": [
+        "assets/characters/archer/archer.glb",
+        "assets/characters/archer/archer.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-13 21:33:49",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/archer/archer_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-13 21:33:53",
+      "seconds": 4.3,
+      "outputs": [
+        "assets/characters/archer/archer_anims.res",
+        "assets/characters/archer/archer_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-13 21:33:57",
+      "seconds": 3.7,
+      "outputs": [
+        "pipeline/archer/work/logs/qa.log"
+      ]
+    },
+    "sheets": {
+      "done_at": "2026-12-13 21:34:25",
+      "seconds": 28.2,
+      "outputs": [
+        "pipeline/archer/work/sheets/Idle.png",
+        "pipeline/archer/work/sheets/Slash.png",
+        "pipeline/archer/work/sheets/Shoot.png",
+        "pipeline/archer/work/sheets/Defeat.png",
+        "pipeline/archer/work/sheets/Block.png",
+        "pipeline/archer/work/sheets/Shrug.png"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-13 21:33:15",
+      "seconds": 0.0,
+      "outputs": [
+        "content/skins/archer_default.tres"
+      ]
+    }
+  }
+}

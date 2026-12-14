@@ -1,0 +1,82 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-13 22:23:40",
+      "seconds": 0.2,
+      "outputs": [
+        "pipeline/mydei/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-13 22:23:56",
+      "seconds": 14.5,
+      "outputs": [
+        "pipeline/mydei/work/inspect.json",
+        "pipeline/mydei/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-13 22:24:01",
+      "seconds": 5.5,
+      "outputs": [
+        "pipeline/mydei/work/mydei_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-13 22:24:12",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/mydei/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-13 22:25:40",
+      "seconds": 25.6,
+      "outputs": [
+        "assets/characters/mydei/mydei.glb",
+        "assets/characters/mydei/mydei.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-13 22:25:40",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/mydei/mydei_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-13 22:25:45",
+      "seconds": 4.8,
+      "outputs": [
+        "assets/characters/mydei/mydei_anims.res",
+        "assets/characters/mydei/mydei_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-13 22:25:50",
+      "seconds": 4.1,
+      "outputs": [
+        "pipeline/mydei/work/logs/qa.log"
+      ]
+    },
+    "sheets": {
+      "done_at": "2026-12-13 22:26:21",
+      "seconds": 31.7,
+      "outputs": [
+        "pipeline/mydei/work/sheets/Idle.png",
+        "pipeline/mydei/work/sheets/Slash.png",
+        "pipeline/mydei/work/sheets/Shoot.png",
+        "pipeline/mydei/work/sheets/Defeat.png",
+        "pipeline/mydei/work/sheets/Block.png",
+        "pipeline/mydei/work/sheets/Shrug.png"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-13 22:25:03",
+      "seconds": 0.0,
+      "outputs": [
+        "content/skins/mydei_default.tres"
+      ]
+    }
+  }
+}

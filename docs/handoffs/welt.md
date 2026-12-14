@@ -17,14 +17,16 @@ model, his own animation clips, a Gravity Cane weapon, stats, five moves, hit ma
 |---|---|---|
 | Idle | `imported/Ani_StandBy` | |
 | Basic (Gravity Strike) | `imported/Ani_Skill01` | 2.5 s |
-| Light (Gravity Combo, 2 hits) | `imported/Ani_MazeAttack01` | 3.6 s |
-| Heavy (Bouncing Gravity, 3 hits) | `imported/Ani_Skill02` | 3.4 s |
-| Ultimate (Gravity Well) | `imported/Ani_Skill03` | 8 s |
-| Assist (Pull Chip) | `imported/Ani_MazeSkill01` | 4.9 s |
+| Light (Bouncing Gravity, 3 hits) | `imported/Ani_Skill02` | 3.4 s |
+| Heavy (Crushing Gravity, all enemies) | `imported/Ani_MazeSkill01` | 4.9 s |
+| Ultimate (Gravity Well) | `imported/Ani_Ultimate`: `Ani_Skill03` (the cane push, 1.5 s) joined to `Ani_Skill03_End` (overhead raise and slam, trimmed to 1.7 s, turned -124 degrees to face the enemies), 0.2 s blend | 3.4 s |
+| Assist | `imported/Ani_MazeAttack01` | 3.6 s |
 | Hit reaction | `imported/Ani_Hit_L` | |
 | Defeat | `imported/Ani_Die` | |
 
-Hit marks: basic 1.07 s; combo 0.30 s; heavy 0.42, 0.97, 1.10 s; ultimate 4.15, 4.87 s; assist 0.40 s.
+Hit marks: basic 1.07 s; light 0.42, 0.97, 1.10 s; heavy 0.35 s; ultimate 0.85 s (the push) and 2.65 s (the slam); assist 0.30, 0.45 s.
+
+The joined ultimate clip is built by `tools/anim/join_clips.gd` from `pipeline/welt/joins.json` (rerun it after the parts change: `tools/godot.sh headless --script res://tools/anim/join_clips.gd -- --spec=res://pipeline/welt/joins.json`). `Ani_Skill03_Ready` (the held pose while choosing the ultimate) is imported but not played: the battle has no held-pose-while-selected system.
 
 ## Stats
 HP 900, attack 150, defense 55, speed 100, energy bar 120. Basic gives 1 skill point. Light and heavy cost 1 skill point each. Ultimate costs 108 energy. Assist and support skill (attack up, from `support_attack_aura`) as rolled by the template tool.

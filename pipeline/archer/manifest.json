@@ -1,0 +1,63 @@
+{
+  "id": "archer",
+  "display_name": "Archer",
+  "source": "inbox/archer/hsr_export/avatar_00/model/Avatar_Archer_00_Model_Chara.fbx",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "deterministic": true,
+  "root_motion": {
+    "Ani_Skill01": false,
+    "Ani_Skill02": false,
+    "Ani_Skill03": false,
+    "Ani_Hit_H": false,
+    "Ani_Hit_L": false,
+    "Ani_MazeAttack01": false,
+    "Ani_MazeSkill01": false,
+    "Ani_Skill01_Ready": false,
+    "Ani_Die": true
+  },
+  "trim": {
+    "Ani_Hit_H": "0.05,2.33",
+    "Ani_Hit_L": "0.05,1.67",
+    "Ani_MazeAttack01": "0.05,2.58",
+    "Ani_Skill01": "0.05,2.92",
+    "Ani_Skill03": "3.4,6.6"
+  },
+  "exclude_bones": [],
+  "in_place": [
+    "Ani_Skill01",
+    "Ani_MazeAttack01"
+  ]
+}

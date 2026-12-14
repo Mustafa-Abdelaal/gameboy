@@ -40,13 +40,17 @@
     "Ani_MazeSkill01": false,
     "Ani_Hit_L": false,
     "Ani_Skill03": false,
-    "Ani_Die": true
+    "Ani_Die": true,
+    "Ani_Skill03_Start": false,
+    "Ani_Skill03_End": false
   },
   "deterministic": true,
   "trim": {
     "Ani_Skill03": "3.3,4.8",
     "Ani_Hit_L": "0.05,1.08",
-    "Ani_MazeSkill01": "0.05,4.867"
+    "Ani_MazeSkill01": "0.05,4.867",
+    "Ani_Skill03_Start": "0.05,3.3",
+    "Ani_Skill03_End": "4.84,8"
   },
   "exclude_bones": [
     "ClothBack"

@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://content/characters/liora.tres" id="h_liora"]
 [ext_resource type="Resource" path="res://content/characters/tamsin.tres" id="h_tamsin"]
 [ext_resource type="Resource" path="res://content/characters/welt.tres" id="h_welt"]
+[ext_resource type="Resource" path="res://content/characters/archer.tres" id="h_archer"]
 [ext_resource type="Resource" path="res://content/characters/brann.tres" id="h_brann"]
 [ext_resource type="Resource" path="res://content/characters/dax.tres" id="h_dax"]
 [ext_resource type="Resource" path="res://content/characters/mora.tres" id="h_mora"]
@@ -19,6 +20,8 @@
 [ext_resource type="Resource" path="res://content/characters/garrow.tres" id="c_garrow"]
 [ext_resource type="Resource" path="res://content/characters/kiana.tres" id="c_kiana"]
 [ext_resource type="Resource" path="res://content/characters/welt.tres" id="c_welt"]
+[ext_resource type="Resource" path="res://content/characters/archer.tres" id="c_archer"]
+[ext_resource type="Resource" path="res://content/characters/mydei.tres" id="c_mydei"]
 [ext_resource type="Resource" path="res://content/characters/liora.tres" id="c_liora"]
 [ext_resource type="Resource" path="res://content/characters/mora.tres" id="c_mora"]
 [ext_resource type="Resource" path="res://content/characters/orrin.tres" id="c_orrin"]
@@ -45,6 +48,8 @@
 [ext_resource type="Resource" path="res://content/weapons/garrow_weapon.tres" id="w_garrow"]
 [ext_resource type="Resource" path="res://content/weapons/kiana_weapon.tres" id="w_kiana"]
 [ext_resource type="Resource" path="res://content/weapons/welt_weapon.tres" id="w_welt"]
+[ext_resource type="Resource" path="res://content/weapons/archer_weapon.tres" id="w_archer"]
+[ext_resource type="Resource" path="res://content/weapons/mydei_weapon.tres" id="w_mydei"]
 [ext_resource type="Resource" path="res://content/weapons/liora_weapon.tres" id="w_liora"]
 [ext_resource type="Resource" path="res://content/weapons/mora_weapon.tres" id="w_mora"]
 [ext_resource type="Resource" path="res://content/weapons/orrin_weapon.tres" id="w_orrin"]
@@ -137,6 +142,28 @@ max_hp = 900
 attack = 150
 defense = 55
 speed = 100
+max_energy = 120
+
+[sub_resource type="Resource" id="rc_archer"]
+script = ExtResource("crowS")
+character = ExtResource("c_archer")
+rarity = 1
+price = 1
+max_hp = 900
+attack = 150
+defense = 55
+speed = 100
+max_energy = 120
+
+[sub_resource type="Resource" id="rc_mydei"]
+script = ExtResource("crowS")
+character = ExtResource("c_mydei")
+rarity = 1
+price = 1
+max_hp = 1000
+attack = 140
+defense = 65
+speed = 98
 max_energy = 120
 
 [sub_resource type="Resource" id="rc_liora"]
@@ -234,7 +261,7 @@ script = ExtResource("cfg")
 id = &"run"
 roster = Array[ExtResource("charS")]([ExtResource("h_ashbrand"), ExtResource("h_liora"), ExtResource("h_tamsin"), ExtResource("h_brann"), ExtResource("h_dax"), ExtResource("h_mora"), ExtResource("h_welt")])
 difficulties = Array[ExtResource("diffS")]([SubResource("d_short"), SubResource("d_normal"), SubResource("d_long")])
-characters = Array[ExtResource("crowS")]([SubResource("rc_ashbrand"), SubResource("rc_brann"), SubResource("rc_dax"), SubResource("rc_garrow"), SubResource("rc_kiana"), SubResource("rc_liora"), SubResource("rc_mora"), SubResource("rc_orrin"), SubResource("rc_tamsin"), SubResource("rc_vexa"), SubResource("rc_welt"), SubResource("rc_zephyra")])
+characters = Array[ExtResource("crowS")]([SubResource("rc_archer"), SubResource("rc_ashbrand"), SubResource("rc_brann"), SubResource("rc_dax"), SubResource("rc_garrow"), SubResource("rc_kiana"), SubResource("rc_liora"), SubResource("rc_mora"), SubResource("rc_mydei"), SubResource("rc_orrin"), SubResource("rc_tamsin"), SubResource("rc_vexa"), SubResource("rc_welt"), SubResource("rc_zephyra")])
 layer_min = 2
 layer_max = 3
 weight_easy = 4.0
@@ -280,7 +307,7 @@ boss_escorts = 0
 pool = Array[ExtResource("rowS")]([SubResource("row_mire_gnawer"), SubResource("row_hollow_sentinel"), SubResource("row_bog_spitter"), SubResource("row_marsh_brute")])
 stages = Array[ExtResource("stS")]([ExtResource("st_marsh"), ExtResource("st_ruins"), ExtResource("st_cave"), ExtResource("st_forest"), ExtResource("st_ember_wastes")])
 boss_stage = ExtResource("st_boss_arena")
-weapons = Array[ExtResource("weaponS")]([ExtResource("w_ashbrand"), ExtResource("w_brann"), ExtResource("w_dax"), ExtResource("w_garrow"), ExtResource("w_kiana"), ExtResource("w_liora"), ExtResource("w_mora"), ExtResource("w_orrin"), ExtResource("w_tamsin"), ExtResource("w_vexa"), ExtResource("w_welt"), ExtResource("w_zephyra")])
+weapons = Array[ExtResource("weaponS")]([ExtResource("w_archer"), ExtResource("w_ashbrand"), ExtResource("w_brann"), ExtResource("w_dax"), ExtResource("w_garrow"), ExtResource("w_kiana"), ExtResource("w_liora"), ExtResource("w_mora"), ExtResource("w_mydei"), ExtResource("w_orrin"), ExtResource("w_tamsin"), ExtResource("w_vexa"), ExtResource("w_welt"), ExtResource("w_zephyra")])
 weapon_drops_per_node = 1
 weapon_rarity_weights = Array[float]([60.0, 30.0, 10.0])
 weapon_prices = Array[int]([4, 8, 15])

@@ -183,6 +183,10 @@ def main(argv):
         manifest_exclude = json.load(open(os.path.join(ROOT, "pipeline", cid, "manifest.json"))).get("exclude_bones", [])
     except (OSError, ValueError):
         manifest_exclude = []
+    try:
+        in_place_list = json.load(open(os.path.join(ROOT, "pipeline", cid, "manifest.json"))).get("in_place", [])
+    except (OSError, ValueError):
+        in_place_list = []
     only = [o.strip().lower() for o in opt["only"].split(",")] if opt["only"] else None
     library = opt["library"]
     rows = []          # one dict per clip
@@ -228,6 +232,8 @@ def main(argv):
             elif name in rm_table:
                 nroot = not bool(rm_table[name])
             clip_entry = {"anim": a, "name": name, "loop": loop, "no_root_motion": nroot}
+            if key in in_place_list or name in in_place_list:
+                clip_entry["in_place"] = True      # manifest "in_place": ["Ani_Skill01"]: clips that dash away and come back
             if key in trim_table or name in trim_table:
                 clip_entry["trim"] = trim_table.get(key, trim_table.get(name))
             clips.append(clip_entry)

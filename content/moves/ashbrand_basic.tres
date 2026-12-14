@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("3")
-multiplier = 1.0
+multiplier = 3.25
 
 [resource]
 script = ExtResource("2")

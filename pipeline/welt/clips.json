@@ -268,6 +268,24 @@
       "source_animation": "Ani_Skill03",
       "source_file": "reports/port_pack/welt/anim_converted.glb"
     },
+    "Ani_Skill03_End": {
+      "imported": "2026-12-14",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill03_End",
+        "bonemap": "res://reports/port_pack/welt_ult/Src_extra_converted_bonemap.json",
+        "exclude-bones": "ClothBack",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1",
+        "trim": "4.84,8"
+      },
+      "redo": "tools/anim/import_clip.sh welt \"reports/port_pack/welt_ult/src_extra_converted.glb\" --name Ani_Skill03_End --library imported --no-root-motion --bonemap res://reports/port_pack/welt_ult/Src_extra_converted_bonemap.json --trim 4.84,8 --anim Ani_Skill03_End --fingers --fps 60.0 --no-clearance --exclude-bones ClothBack",
+      "source_animation": "Ani_Skill03_End",
+      "source_file": "reports/port_pack/welt_ult/src_extra_converted.glb"
+    },
     "Ani_Skill03_Ready": {
       "imported": "2026-12-13",
       "library": "imported",
@@ -283,6 +301,24 @@
       "redo": "tools/anim/import_clip.sh welt \"reports/port_pack/welt/anim_converted.glb\" --name Ani_Skill03_Ready --library imported --bonemap res://reports/port_pack/welt/Anim_converted_bonemap.json --anim Ani_Skill03_Ready --fingers --fps 60.0 --no-clearance --exclude-bones ClothBack",
       "source_animation": "Ani_Skill03_Ready",
       "source_file": "reports/port_pack/welt/anim_converted.glb"
+    },
+    "Ani_Skill03_Start": {
+      "imported": "2026-12-14",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill03_Start",
+        "bonemap": "res://reports/port_pack/welt_ult/Src_extra_converted_bonemap.json",
+        "exclude-bones": "ClothBack",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1",
+        "trim": "0.05,3.3"
+      },
+      "redo": "tools/anim/import_clip.sh welt \"reports/port_pack/welt_ult/src_extra_converted.glb\" --name Ani_Skill03_Start --library imported --no-root-motion --bonemap res://reports/port_pack/welt_ult/Src_extra_converted_bonemap.json --trim 0.05,3.3 --anim Ani_Skill03_Start --fingers --fps 60.0 --no-clearance --exclude-bones ClothBack",
+      "source_animation": "Ani_Skill03_Start",
+      "source_file": "reports/port_pack/welt_ult/src_extra_converted.glb"
     },
     "Ani_StandBy": {
       "imported": "2026-12-13",

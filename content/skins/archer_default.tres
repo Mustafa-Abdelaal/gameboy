@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/archer/archer_model.tscn" id="m"]
+
+[resource]
+script = ExtResource("script")
+id = &"archer_default"
+display_name = "Archer (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Ani_StandBy"
+anim_attack = &"imported/Ani_Skill01"
+anim_ultimate = &"imported/Ani_Skill03"
+anim_hit = &"imported/Ani_Hit_L"
+anim_defeat = &"imported/Ani_Die"
+move_anims = {
+&"archer_basic": [&"imported/Ani_Skill01"],
+&"archer_light": [&"imported/Ani_MazeAttack01"],
+&"archer_heavy": [&"imported/Ani_Skill02"],
+&"archer_ultimate": [&"imported/Ani_Skill03"],
+&"archer_assist": [&"imported/Ani_MazeSkill01"],
+&"archer_signature": [&"imported/Ani_Skill02"],
+&"archer_support": [&"imported/Ani_Skill01_Ready"]
+}

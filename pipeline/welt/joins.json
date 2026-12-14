@@ -1,0 +1,12 @@
+{
+  "library": "res://assets/characters/welt/welt_imported.res",
+  "joins": {
+    "Ani_Ultimate": {
+      "blend": 0.2,
+      "parts": [
+        {"clip": "Ani_Skill03", "from": 0.0, "to": 1.5, "yaw": 0.0},
+        {"clip": "Ani_Skill03_End", "from": 0.0, "to": 1.7, "yaw": -124.0}
+      ]
+    }
+  }
+}

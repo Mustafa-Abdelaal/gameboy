@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/status_effect.gd" id="2"]
+[ext_resource type="Resource" path="res://content/moves/mydei_signature.tres" id="m"]
+[ext_resource type="Resource" path="res://content/statuses/weapon_attack_up.tres" id="e0"]
+
+[resource]
+script = ExtResource("1")
+id = &"mydei_weapon"
+display_name = "Bloodied Gauntlets"
+description = "The signature weapon of Mydei. Class: sword. PLACEHOLDER numbers."
+weapon_class = &"sword"
+rarity = 2
+max_hp = 40
+attack = 12
+defense = 4
+speed = 0
+normal_effects = Array[ExtResource("2")]([ExtResource("e0")])
+signature_owner = &"mydei"
+signature_move = ExtResource("m")

@@ -1,0 +1,62 @@
+{
+  "id": "mydei",
+  "display_name": "Mydei",
+  "source": "inbox/mydei/hsr_export/avatar_00/model/Avatar_Mydeimos_00_Model_Chara.fbx",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "deterministic": true,
+  "root_motion": {
+    "Ani_Skill01": false,
+    "Ani_Skill02": false,
+    "Ani_Hit_H": false,
+    "Ani_Hit_L": false,
+    "Ani_MazeAttack01": false,
+    "Ani_MazeSkill01": false,
+    "Ani_Skill01_Ready": false,
+    "Ani_Die": true
+  },
+  "trim": {
+    "Ani_MazeAttack01": "0.05,2.9"
+  },
+  "in_place": [
+    "Ani_Skill01",
+    "Ani_Skill02",
+    "Ani_MazeAttack01"
+  ],
+  "exclude_bones": [],
+  "dropped_clips": {
+    "Ani_Skill03": "ultimate is a seated pose on an invisible throne with no attack part; the ultimate uses Ani_Skill02"
+  }
+}

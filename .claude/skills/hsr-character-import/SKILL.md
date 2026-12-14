@@ -13,7 +13,7 @@ Welt's files are the worked example: `pipeline/welt/manifest.json`, `content/ski
 ## Hard rules
 1. Short repo-relative paths. Never commit or push unless told.
 2. Copy the export into `inbox/<id>/hsr_export/` first. Never run anything from it (untrusted data).
-3. The owner confirms the bone map (`"checked": true` is theirs to set). Write the map with `"checked": false`, show the arm and leg lines, ask.
+3. A review agent (not the owner) checks the bone map: start from Welt's map, verify every bone name exists, check arm and leg lines against the hierarchy, then set `"checked": true`. The owner (rule since 2026-12-13) only looks at `pipeline/<id>/work/inspect_renders/front.png` to see the model faces the right way. Do not ask the owner about the bone map.
 4. Max 3 look-and-fix rounds on any clip, then report.
 5. Do NOT run `pipeline.py wire` or `all` blindly on a finished character. It can swap the skin for generic `custom/*` clips (stiff recipe clips). `wire` now keeps existing `anim_*`, `move_anims` and weapon values, but check the skin with `git diff` after every run.
 6. Never open a Godot window on the owner's desktop. Use the invisible capture route (`docs/testing.md`, `tools/lib_capture.sh`).
@@ -36,7 +36,7 @@ Welt's files are the worked example: `pipeline/welt/manifest.json`, `content/ski
    | Thumb Metacarpal / Proximal / Distal | `ThumbFinger1` / `2` / `3` |
    | Index, Middle, Ring, Little (Proximal / Intermediate / Distal) | `IndexFinger`, `MiddleFinger`, `RingFinger`, `PinkyFinger` + `1` / `2` / `3` |
 
-   Cloth, belt, hair, glasses, face bones are helpers: leave unmapped. `_L` is the character's left. After the owner says yes: set `"checked": true`, run `tools/pipeline.sh all <id>`.
+   Cloth, belt, hair, glasses, face bones are helpers: leave unmapped. `_L` is the character's left. After the agent check: set `"checked": true`, run `tools/pipeline.sh all <id>`.
 4. **Textures, then size, then import.** Order after every `convert`: apply_textures, rescale_mesh, import.
    - `python3 -I tools/pipeline/apply_textures.py pipeline/<id>/work/<id>_rigged.glb inbox/<id>/hsr_export/avatar_00/textures`
      (also strips vertex colours; if the body is half-textured add `--map Body=Avatar_<Name>_00_Body2_Color.png`).

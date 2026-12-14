@@ -1,0 +1,171 @@
+{
+  "clips": {
+    "Ani_Die": {
+      "imported": "2026-12-13",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Die",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_Die --library imported --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --anim Ani_Die --fingers --fps 60.0 --no-clearance",
+      "source_animation": "Ani_Die",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
+    "Ani_Hit_H": {
+      "imported": "2026-12-13",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Hit_H",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1",
+        "trim": "0.05,2.33"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_Hit_H --library imported --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --trim 0.05,2.33 --anim Ani_Hit_H --fingers --fps 60.0 --no-clearance",
+      "source_animation": "Ani_Hit_H",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
+    "Ani_Hit_L": {
+      "imported": "2026-12-13",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Hit_L",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1",
+        "trim": "0.05,1.67"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_Hit_L --library imported --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --trim 0.05,1.67 --anim Ani_Hit_L --fingers --fps 60.0 --no-clearance",
+      "source_animation": "Ani_Hit_L",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
+    "Ani_MazeAttack01": {
+      "imported": "2026-12-13",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_MazeAttack01",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "fingers": "1",
+        "fps": "60.0",
+        "in-place": "1",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1",
+        "trim": "0.05,2.58"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_MazeAttack01 --library imported --no-root-motion --in-place --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --trim 0.05,2.58 --anim Ani_MazeAttack01 --fingers --fps 60.0 --no-clearance",
+      "source_animation": "Ani_MazeAttack01",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
+    "Ani_MazeSkill01": {
+      "imported": "2026-12-13",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_MazeSkill01",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_MazeSkill01 --library imported --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --anim Ani_MazeSkill01 --fingers --fps 60.0 --no-clearance",
+      "source_animation": "Ani_MazeSkill01",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
+    "Ani_Skill01": {
+      "imported": "2026-12-13",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "fingers": "1",
+        "fps": "60.0",
+        "in-place": "1",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1",
+        "trim": "0.05,2.92"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_Skill01 --library imported --no-root-motion --in-place --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --trim 0.05,2.92 --anim Ani_Skill01 --fingers --fps 60.0 --no-clearance",
+      "source_animation": "Ani_Skill01",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
+    "Ani_Skill01_Ready": {
+      "imported": "2026-12-13",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01_Ready",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_Skill01_Ready --library imported --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --anim Ani_Skill01_Ready --fingers --fps 60.0 --no-clearance",
+      "source_animation": "Ani_Skill01_Ready",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
+    "Ani_Skill02": {
+      "imported": "2026-12-13",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill02",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_Skill02 --library imported --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --anim Ani_Skill02 --fingers --fps 60.0 --no-clearance",
+      "source_animation": "Ani_Skill02",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
+    "Ani_Skill03": {
+      "imported": "2026-12-13",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill03",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1",
+        "trim": "3.4,6.6"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_Skill03 --library imported --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --trim 3.4,6.6 --anim Ani_Skill03 --fingers --fps 60.0 --no-clearance",
+      "source_animation": "Ani_Skill03",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
+    "Ani_StandBy": {
+      "imported": "2026-12-13",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_StandBy",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "loop": "1",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_StandBy --library imported --loop --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --anim Ani_StandBy --fingers --fps 60.0 --no-clearance",
+      "source_animation": "Ani_StandBy",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    }
+  }
+}

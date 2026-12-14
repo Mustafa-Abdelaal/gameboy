@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
+[ext_resource type="Resource" path="res://content/skins/archer_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/moves/archer_basic.tres" id="basic"]
+[ext_resource type="Resource" path="res://content/moves/archer_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/moves/archer_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/archer_ultimate.tres" id="ultimate"]
+[ext_resource type="Resource" path="res://content/moves/archer_assist.tres" id="assist"]
+[ext_resource type="Resource" path="res://content/moves/archer_support.tres" id="support"]
+
+[resource]
+script = ExtResource("script")
+id = &"archer"
+weapon_class = &"sword"
+display_name = "Archer"
+description = "A swift swordsman: single-target strikes, a triple-cut heavy and a sword-rain ultimate."
+max_hp = 900
+attack = 150
+defense = 55
+speed = 100
+max_energy = 120
+basic = ExtResource("basic")
+light = ExtResource("light")
+heavy = ExtResource("heavy")
+ultimate = ExtResource("ultimate")
+assist = ExtResource("assist")
+support_skill = ExtResource("support")
+default_skin = ExtResource("skin")
+skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

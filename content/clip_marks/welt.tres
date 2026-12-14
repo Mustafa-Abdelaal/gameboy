@@ -11,6 +11,7 @@ marks = {
 "imported/Ani_MazeAttack01": PackedFloat32Array(0.3, 0.45),
 "imported/Ani_Skill02": PackedFloat32Array(0.417, 0.967, 1.1),
 "imported/Ani_Skill03": PackedFloat32Array(0.85, 1.35),
+"imported/Ani_Ultimate": PackedFloat32Array(0.85, 2.65),
 "imported/Ani_MazeSkill01": PackedFloat32Array(0.35)
 }
 extra_hit_gap = 0.12

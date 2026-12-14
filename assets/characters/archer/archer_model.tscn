@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/archer/archer.glb" id="1_glb"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/archer/archer_anims.res" id="2_lib"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/archer/archer_imported.res" id="9_imported"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/archer/archer_reset.res" id="9_reset"]
+
+[node name="ArcherModel" type="Node3D"]
+
+[node name="Wrap" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Rig" parent="Wrap" instance=ExtResource("1_glb")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Wrap/Rig"]
+libraries/ = ExtResource("9_reset")
+deterministic = true
+libraries/imported = ExtResource("9_imported")
+libraries/custom = ExtResource("2_lib")
