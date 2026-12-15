@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 ## Clip blending really happens (B03): a real imported character (Welt) goes from idle to an
-## attack clip through the real CombatantView, the AnimationPlayer is stepped by hand, and no
+## attack clip through the real CombatantView, the fighter's clock is stepped by hand, and no
 ## body bone may jump more than a limit in one frame. Godot 4.8 `AnimationPlayer.stop()` marks
 ## the old clip off, so a play() right after it cannot blend: the pose snapped by 35 to 78 degrees.
 
@@ -28,11 +28,11 @@ func before_test() -> void:
 	var welt := load("res://content/characters/welt.tres") as CharacterData
 	var unit := Combatant.from_character(welt, 0)
 	_view = VIEW_SCENE.instantiate()
+	_view.auto_tick = false  # the test drives the fighter's clock with tick()
 	add_child(_view)
 	_view.setup(unit, load(CONFIG_PATH) as BattlePresentationConfig)
 	auto_free(_view)
 	_anim = _view._anim
-	_anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	_skel = _view._model.find_child("*", true, false) as Skeleton3D
 	if _skel == null:
 		_skel = _view._model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
@@ -60,7 +60,7 @@ func _max_change(a: Array[Quaternion], b: Array[Quaternion]) -> float:
 
 func _play_idle_for_a_moment() -> void:
 	for i in int(IDLE_SECONDS / STEP):
-		_anim.advance(STEP)
+		_view.tick(STEP)
 
 
 ## The worst one-frame jump over the first frames after `start.call()` switches the clip.
@@ -70,7 +70,7 @@ func _worst_jump_after(start: Callable) -> float:
 	start.call()
 	var worst := 0.0
 	for f in FRAMES_AFTER_SWITCH:
-		_anim.advance(STEP)
+		_view.tick(STEP)
 		var now := _snapshot()
 		worst = maxf(worst, _max_change(before, now))
 		before = now
@@ -96,7 +96,7 @@ func test_idle_to_hit_blends_without_a_jump() -> void:
 func test_same_clip_twice_restarts_it_and_keeps_one_idle_queued() -> void:
 	var clip := _view.play_attack(false, &"welt_basic")
 	for i in 30:
-		_anim.advance(STEP)
+		_view.tick(STEP)
 	assert_float(_view.clip_position(clip)).is_greater(0.3)
 	_view.play_attack(false, &"welt_basic")
 	assert_float(_view.clip_position(clip)).is_less(0.05)

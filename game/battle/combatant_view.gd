@@ -11,8 +11,10 @@ var key: String
 var home_position: Vector3
 
 var _config: BattlePresentationConfig
-var _frozen := false
-var _freeze_token := 0
+var _frozen := false  # a hit-stop is holding the body
+var _freeze_left := 0.0  # game seconds of hit-stop still to hold
+var _time_factor := 1.0  # this fighter's own clock: 1 normal, below 1 slowed, 0 stopped
+var _skeleton: Skeleton3D  # the model's skeleton (first one), driven by hand with the clip
 var _move_tweens: Array[Tween] = []
 var _material: StandardMaterial3D
 var _visor_material: StandardMaterial3D
@@ -40,9 +42,19 @@ var _wobble: Tween
 var _smooth: MotionSmoothing  # blend times, interpolation, easing, hit-stop (content/animation_map/motion_smoothing.tres)
 ## Set by the battle before setup(), for dust and similar bursts.
 var fx: EffectsPlayer
+## When true (the game), `_process` runs this fighter's clock every frame. Tests turn it off
+## before adding the view to the tree and call `tick()` by hand.
+var auto_tick := true
 
 ## Clip names tried after the skin's own and the config's, per kind.
 const SMOOTHING_PATH := "res://content/animation_map/motion_smoothing.tres"
+## Bone helpers (skeleton modifiers) run in child order under the skeleton. Every helper goes
+## through `_add_bone_helper()`, which keeps this order: hit inertialization, look-at, squash,
+## and the cloth springs last (so cloth reacts to the final body pose).
+const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"squash", &"cloth"]
+const BONE_HELPER_META := &"bone_helper"
+## A hit-stop count at or below this many seconds is done (float rounding, not a feel number).
+const FREEZE_DONE_SECONDS := 0.000001  # tune-ok
 const CLIP_ALIASES := {
 	&"idle": [&"Idle", &"Idle_Loop", &"Pistol_Idle"],
 	&"attack": [&"Sword_Attack", &"Attack", &"Pistol_Shoot"],
@@ -112,6 +124,8 @@ func _setup_model(model: Node3D) -> void:
 			tinted.albedo_color = tinted.albedo_color.lerp(_base_color, _config.model_tint_strength)
 			m.material_override = tinted
 	_anim = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	var skeletons := model.find_children("*", "Skeleton3D", true, false)
+	_skeleton = skeletons[0] as Skeleton3D if not skeletons.is_empty() else null
 	_attach_weapon(model)
 	_add_skirt_physics(model)
 	_overlay = StandardMaterial3D.new()
@@ -121,6 +135,10 @@ func _setup_model(model: Node3D) -> void:
 	for mesh in model.find_children("*", "MeshInstance3D", true, false):
 		(mesh as MeshInstance3D).material_overlay = _overlay
 	if _anim != null:
+		# One clock for clip and cloth: tick() advances the clip, then the skeleton's helpers.
+		_anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+		if _skeleton != null:
+			_skeleton.modifier_callback_mode_process = Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_MANUAL
 		_smooth = load(SMOOTHING_PATH) as MotionSmoothing
 		_anim.playback_default_blend_time = _smooth.blend_default if _smooth != null else _config.anim_blend
 		if _smooth != null:
@@ -167,7 +185,7 @@ func _add_skirt_physics(model: Node3D) -> void:
 	var data := _skin.skirt_physics
 	var sim := SpringBoneSimulator3D.new()
 	sim.name = "SkirtPhysics"
-	skeleton.add_child(sim)
+	_add_bone_helper(skeleton, sim, &"cloth")
 	var chains := data.chains
 	sim.setting_count = chains.size()
 	for i in chains.size():
@@ -195,6 +213,23 @@ func _add_skirt_physics(model: Node3D) -> void:
 		cap.radius = c["radius"]
 		cap.height = c["height"]
 		cap.position_offset = c["offset"]
+
+
+## Adds a bone helper (a skeleton modifier) of `kind` (one of BONE_HELPER_ORDER) under `skeleton`,
+## before the first helper that must run after it, so the order holds whatever is added first.
+func _add_bone_helper(skeleton: Skeleton3D, helper: SkeletonModifier3D, kind: StringName) -> void:
+	var rank := BONE_HELPER_ORDER.find(kind)
+	assert(rank >= 0, "unknown bone helper kind " + String(kind))
+	helper.set_meta(BONE_HELPER_META, kind)
+	var before := -1
+	for child in skeleton.get_children():
+		if child is SkeletonModifier3D and child.has_meta(BONE_HELPER_META) \
+				and BONE_HELPER_ORDER.find(child.get_meta(BONE_HELPER_META)) > rank:
+			before = child.get_index()
+			break
+	skeleton.add_child(helper)
+	if before >= 0:
+		skeleton.move_child(helper, before)
 
 
 ## Puts the skin's weapons into the hands (bone attachments), if the model has the bones.
@@ -456,43 +491,84 @@ func play_hit(hit_info: Dictionary = {}) -> void:
 	_play_once(&"hit")
 
 
-## Hit-stop: holds the body (the clip and the movement tweens) for `seconds` of game time, so
-## slow motion stretches it. Effects, numbers and the camera are not touched. A new freeze
-## while one runs restarts the count. Clip marks wait with the frozen clip.
+func _process(delta: float) -> void:
+	if auto_tick:
+		tick(delta)
+
+
+## One frame of this fighter's clock (B09, one clock for clip and cloth). `dt` is game time: the
+## battle clock's slow motion already shrank it, and a paused tree does not call it. While a
+## hit-stop holds the body, or the time factor is 0, neither the clip nor the skeleton advances
+## at all (any advance, even by 0 s, would move the cloth springs). Otherwise both advance by
+## `dt * time factor`, the clip first so the springs follow the new pose.
+func tick(dt: float) -> void:
+	if dt <= 0.0:
+		return
+	if _frozen:
+		_freeze_left -= dt
+		if _freeze_left <= FREEZE_DONE_SECONDS:
+			_end_freeze()
+		return  # the frame the count runs out is still held
+	var step := dt * _time_factor
+	if step <= 0.0 or _anim == null:
+		return
+	_anim.advance(step)
+	if _skeleton != null:
+		_skeleton.advance(step)
+
+
+## This fighter's own time factor: 1 normal, 0.2 slowed (a later slow cue), 0 stopped. It slows
+## the clip, the cloth and the movement tweens together. A hit-stop holds the body on top of it.
+func set_time_factor(factor: float) -> void:
+	_time_factor = maxf(factor, 0.0)
+	_apply_clock_to_tweens()
+
+
+## The factor the body moves at right now: 0 while a hit-stop holds it, else the set factor.
+func time_factor() -> float:
+	return 0.0 if _frozen else _time_factor
+
+
+## Hit-stop: holds the body (the clip, the cloth and the movement tweens) for `seconds` of game
+## time, counted by tick(), so slow motion stretches it. Effects, numbers and the camera are not
+## touched. A new freeze while one runs restarts the count. Clip marks wait with the frozen clip.
 func freeze_body(seconds: float) -> void:
 	if seconds <= 0.0 or not is_inside_tree():
 		return
-	_freeze_token += 1
-	var token := _freeze_token
-	_frozen = true
-	if _anim != null:
-		_anim.speed_scale = 0.0
-	_set_tweens_paused(true)
-	await get_tree().create_timer(seconds, true, false, false).timeout
-	if token != _freeze_token or not is_instance_valid(self):
-		return
+	_freeze_left = seconds
+	if not _frozen:
+		_frozen = true
+		_apply_clock_to_tweens()
+
+
+func _end_freeze() -> void:
 	_frozen = false
-	if _anim != null and is_instance_valid(_anim):
-		_anim.speed_scale = 1.0
-	_set_tweens_paused(false)
+	_freeze_left = 0.0
+	_apply_clock_to_tweens()
 
 
 ## Remembers a movement tween so a hit-stop can hold it; a tween made during a freeze starts held.
 func _track_move(tween: Tween) -> Tween:
 	_move_tweens = _move_tweens.filter(func(t: Tween) -> bool: return t.is_valid())
 	_move_tweens.append(tween)
-	if _frozen:
-		tween.pause()
+	_clock_tween(tween)
 	return tween
 
 
-func _set_tweens_paused(on: bool) -> void:
+## Movement tweens follow the fighter's clock: held at 0, else played at the factor.
+func _apply_clock_to_tweens() -> void:
 	for t in _move_tweens:
 		if t.is_valid():
-			if on:
-				t.pause()
-			else:
-				t.play()
+			_clock_tween(t)
+
+
+func _clock_tween(t: Tween) -> void:
+	var f := time_factor()
+	if f <= 0.0:
+		t.pause()
+	else:
+		t.set_speed_scale(f)
+		t.play()
 
 
 ## Where shots leave from: the weapon's Muzzle, else a spot in front of the chest.
