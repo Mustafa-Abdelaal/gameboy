@@ -730,6 +730,7 @@ func _start_wave() -> void:
 	_show_buttons_for(null)
 	_stage_refresh()
 	_director.show_turn(null, false)
+	fx.warm_up(_effect_styles_in_battle())
 
 	if autoplay_actions >= 0:
 		_autoplay_left = autoplay_actions
@@ -1399,6 +1400,27 @@ func _present_break(ev: BattleEvent) -> void:
 	_boss_hud.hide_telegraph()
 	_boss_hud.notice(vfx.break_text, vfx.break_time, vfx.break_font_size, vfx.break_color)
 	await _wait(vfx.break_time)
+
+
+## Every effect style a fighter of this battle can hit with (each skin's default and per-move styles,
+## the config's defaults and the named boss effects), once each, for EffectsPlayer.warm_up.
+func _effect_styles_in_battle() -> Array:
+	var out: Array = []
+	var add := func(style: Variant) -> void:
+		if style != null and not out.has(style):
+			out.append(style)
+	for unit in sim.party + sim.back_row + sim.enemies:
+		if unit.skin == null:
+			continue
+		add.call(unit.skin.effect_style)
+		for style in unit.skin.move_effect_styles.values():
+			add.call(style)
+	add.call(config.default_hero_style)
+	add.call(config.default_enemy_style)
+	if config.vfx != null:
+		for style in config.vfx.named_effects.values():
+			add.call(style)
+	return out
 
 
 ## The look of `unit`'s attacks for `move`: the skin's style, else the config's default.

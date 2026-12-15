@@ -13,13 +13,20 @@ extends Node
 ## sheet. Extra args: [--step=3] (keep every 3rd frame) [--cells=16] [--cols=4]
 ## [--maxframes=180] [--cellw=480] [--fps=30]. Run with `--fixed-fps 30` so frames are deterministic.
 ## Used by tools/capture_clip.sh.
+##
+## Pipeline mode: `--pipelines=<frames> [--scene=...]` counts shader pipeline compiles (the
+## engine's five PIPELINE_COMPILATIONS monitors) every frame for that many frames after the scene
+## is in, and prints each frame where a count rose, with the effect nodes that appeared that frame
+## (a SceneFx node marks a scene hit effect). Used by tools/pipeline_probe.sh (first-hit stall check, B08).
 
 const DEFAULT_FRAMES := 10
 
 
 func _ready() -> void:
 	var args := _parse_user_args()
-	if args.has("clip"):
+	if args.has("pipelines"):
+		_run_pipelines.call_deferred(args)
+	elif args.has("clip"):
 		_run_clip.call_deferred(args)
 	elif args.has("screenshot"):
 		_run.call_deferred(args)
@@ -92,6 +99,65 @@ func _force_flash(scene: Node, args: Dictionary) -> void:
 			view.flash({}, tier)
 	for i in int(args.get("after", 0)):
 		await get_tree().process_frame
+
+
+# --- Pipeline mode -----------------------------------------------------------
+
+const _PIPELINE_MONITORS := {
+	"canvas": Performance.PIPELINE_COMPILATIONS_CANVAS,
+	"mesh": Performance.PIPELINE_COMPILATIONS_MESH,
+	"surface": Performance.PIPELINE_COMPILATIONS_SURFACE,
+	"draw": Performance.PIPELINE_COMPILATIONS_DRAW,
+	"specialization": Performance.PIPELINE_COMPILATIONS_SPECIALIZATION,
+}
+
+var _added_this_frame: PackedStringArray = []
+
+
+func _pipeline_counts() -> Dictionary:
+	var out := {}
+	for k in _PIPELINE_MONITORS:
+		out[k] = int(Performance.get_monitor(_PIPELINE_MONITORS[k]))
+	return out
+
+
+func _on_node_added(n: Node) -> void:
+	if n is SceneFx:
+		_added_this_frame.append("SceneFx:%s" % (n as SceneFx).look.id if (n as SceneFx).look != null else "SceneFx")
+	elif n is Light3D or n is GPUParticles3D or n is CPUParticles3D:
+		_added_this_frame.append(n.get_class())
+
+
+func _run_pipelines(args: Dictionary) -> void:
+	var frames := int(args["pipelines"])
+	if args.has("scene"):
+		get_tree().change_scene_to_file(args["scene"])
+	var wanted: String = args.get("scene", "")
+	var before := _pipeline_counts()
+	print("pipelines: at start %s" % before)
+	while get_tree().current_scene == null or \
+			(not wanted.is_empty() and get_tree().current_scene.scene_file_path != wanted):
+		await get_tree().process_frame
+	get_tree().node_added.connect(_on_node_added)
+	var last := _pipeline_counts()
+	print("pipelines: scene in, loading total %s" % last)
+	var play_total := 0
+	for f in frames:
+		_added_this_frame = []
+		await RenderingServer.frame_post_draw
+		var now := _pipeline_counts()
+		var rose := PackedStringArray()
+		for k in now:
+			if now[k] > last[k]:
+				rose.append("%s+%d" % [k, now[k] - last[k]])
+				play_total += now[k] - last[k]
+		if not rose.is_empty() or _added_this_frame.has("SceneFx:welt_basic_hit"):
+			print("pipelines: frame %d compiles [%s] added [%s]" % [f, ", ".join(rose), ", ".join(_added_this_frame)])
+		elif not _added_this_frame.is_empty():
+			print("pipelines: frame %d no compiles, added [%s]" % [f, ", ".join(_added_this_frame)])
+		last = now
+	print("pipelines: done, %d compiles in the %d frames after the scene was in; totals %s" % [play_total, frames, last])
+	get_tree().quit(0)
 
 
 # --- Clip mode ---------------------------------------------------------------

@@ -53,6 +53,7 @@ window steals keyboard focus. Rendering is the normal Forward+ renderer on mesa'
 |---|---|---|
 | `tools/screenshot.sh <out.png> [res://scene.tscn] [frames] [--autoplay=<n>]` | One 1920x1080 PNG | about 50 s |
 | `tools/capture_clip.sh <sheet.png> [action] [cells]` | Plays the battle by itself, records action number `action` from the moment it starts until it ends (cap 180 game frames, 30 per second), saves ONE grid PNG of `cells` numbered frames (default 16, 4 wide, 1920x1080). Prints which game frame and second each number is | about 80 s |
+| `tools/pipeline_probe.sh [frames] [extra args]` | Counts shader pipeline compiles (canvas, surface, specialization) per frame in a battle, with the same invisible capture and `--fixed-fps 30`; default is Welt's basic hit in rehearsal (hit at frame 34), `400 --autoplay=4` is a normal fight. Printed by `_run_pipelines` in `game/boot/screenshot_tool.gd`. Surface and canvas compiles on the hit frame are the ones that can hitch; specialization compiles run in the background | about 3 min |
 | `tools/screenshot.sh --windowed ...` | Old route: Windows `Godot.exe` in a real window (steals focus, avoid) | fast |
 
 - One-time setup: the Linux binary `Godot_v4.8-stable_linux.x86_64` (same version as the Windows

@@ -43,6 +43,12 @@ enum Shape { QUAD, SPHERE, MESH, SPARKS }
 @export var spark_damping_min_share: float = 0.8  # tune-ok
 @export var spark_damping_max_share: float = 1.6  # tune-ok
 
+## Runtime caches filled by SceneFx (not saved): one material and one mesh per layer, shared by every
+## spawn, so a hit never builds a new shader pipeline. An F9 reload makes new layer resources, so
+## they start empty again.
+var runtime_material: Material
+var runtime_mesh: Mesh
+
 
 ## Problems with this layer's numbers (empty = fine).
 func validate() -> Array[String]:

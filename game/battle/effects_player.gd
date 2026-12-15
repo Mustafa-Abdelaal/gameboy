@@ -29,10 +29,14 @@ var _cine_chest := Vector3.ZERO
 var _num_times: Array[float] = []  # when the last damage numbers started, for staggering
 var _marker: Node3D  # the red ring under the hero a boss attack is aimed at
 var _auras := {}  # "unit key/status id" -> the looping Node3D on that unit
+var _warming := false  # a warm-up copy: everything it spawns is tiny and silent (see warm_up)
 
 static var _glow_texture: Texture2D
 static var _crescent_texture: Texture2D
 static var _textures := {}  # cache of star / ring / arrow textures by name
+## How small a warm-up copy of the player is (invisible, but still drawn so its pipelines compile).
+const WARM_SCALE := 0.001  # tune-ok
+const WARM_FRAMES := 4  # tune-ok
 const OVERLAY_SHADER := preload("res://game/battle/vfx_overlay.gdshader")
 const BUBBLE_SHADER := preload("res://game/battle/vfx_bubble.gdshader")
 const TRAIL_SHADER := preload("res://game/battle/vfx_trail.gdshader")
@@ -101,7 +105,7 @@ func _make_overlay(layer_index: int) -> ColorRect:
 ## A quick jolt of the picture along `dir` (world direction of the blow) and a small
 ## field-of-view tightening, both by the camera director. Presentation only.
 func camera_punch(power: float, dir := Vector3.ZERO) -> void:
-	if _camera == null or director == null or _vfx == null or power <= 0.0 or fast:
+	if _camera == null or director == null or _vfx == null or power <= 0.0 or fast or _warming:
 		return
 	var v := director.to_camera_dir(dir)
 	if v == Vector2.ZERO:
@@ -160,6 +164,8 @@ func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: 
 		if fx != null:
 			if "size_scale" in fx:
 				fx.size_scale = style.hit_scene_scale * s
+			if _warming and "warming" in fx:
+				fx.warming = true
 			add_child(fx)
 			fx.global_position = to
 	var gain := 1.0
@@ -189,8 +195,41 @@ func dust(at: Vector3, color: Color, count: int) -> void:
 
 ## A hit effect's own shake (the old path); the tier shakes of a timeline go to the director directly.
 func shake(power: float, time: float) -> void:
+	if _warming:
+		return
 	if director != null and director.rig != null:
 		director.shake(power * director.rig.legacy_shake_scale, time)
+
+
+## Plays every style's hit once, tiny and silent, a few metres in front of the camera, so each shader
+## pipeline the hits need is compiled during battle setup and not on the first real hit. Pipelines
+## only compile for things that are really drawn, so the pieces sit inside the camera's view at
+## 0.001 scale. A scaled-down copy of this player does the playing (no shake, no screen flash, lights
+## at energy 0, speed lines at alpha 0) and is freed a few frames later. Normal hits and a heavy
+## crit are both played, so every piece (rings, cross slash, shards) is covered.
+func warm_up(styles: Array) -> void:
+	if _camera == null or _config == null or not is_inside_tree() or styles.is_empty():
+		return
+	var w := EffectsPlayer.new()
+	w._warming = true
+	w.director = director
+	w.fast = true
+	add_child(w)
+	w.scale = Vector3.ONE * WARM_SCALE
+	w.setup(_camera, _config)
+	var basis := _camera.global_basis
+	var to := _camera.global_position - basis.z * 6.0 + basis.x * 0.5  # a few metres ahead  # tune-ok
+	var from := to - basis.x * 1.0  # tune-ok
+	var feet := to - basis.y * 0.8  # tune-ok
+	for style in styles:
+		if style == null:
+			continue
+		w.hit(style, from, to, feet, Weight.NORMAL, false, 0.0, false)
+		w.hit(style, from, to, feet, Weight.HEAVY, true, 0.0, false)
+	for i in WARM_FRAMES:
+		await get_tree().process_frame
+	if is_instance_valid(w):
+		w.queue_free()
 
 
 # --- Building blocks ---------------------------------------------------------
@@ -256,6 +295,7 @@ func _crescent() -> Texture2D:
 ## Bright billboard glow that grows a little and fades, plus a short light.
 func _flash(at: Vector3, color: Color, size: float, time: float, energy: float, light_color: Color) -> void:
 	var quad := MeshInstance3D.new()
+	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mesh := QuadMesh.new()
 	mesh.size = Vector2.ONE * size
 	quad.mesh = mesh
@@ -269,7 +309,7 @@ func _flash(at: Vector3, color: Color, size: float, time: float, energy: float, 
 	if energy > 0.0:
 		var light := OmniLight3D.new()
 		light.light_color = light_color
-		light.light_energy = energy
+		light.light_energy = 0.0 if _warming else energy
 		light.omni_range = size * 6.0 + 1.0  # tune-ok
 		_add_temp(light, at, time + 0.05)  # tune-ok
 		t.tween_property(light, "light_energy", 0.0, time)
@@ -279,10 +319,14 @@ func _sparks(at: Vector3, color: Color, count: int, speed: float, size: float, l
 	if count <= 0:
 		return
 	var p := CPUParticles3D.new()
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	p.emitting = false
 	p.one_shot = true
 	p.explosiveness = 1.0
 	p.amount = count
+	if _warming:  # world-space particles ignore the player's scale, so shrink the particles themselves
+		p.scale_amount_min = WARM_SCALE
+		p.scale_amount_max = WARM_SCALE
 	p.lifetime = life
 	p.direction = dir if dir != Vector3.ZERO else Vector3.UP
 	p.spread = spread
@@ -343,6 +387,11 @@ func _ribbon(points: PackedVector3Array, width: float, color: Color, core: Color
 	var n := points.size()
 	if n < 2 or _camera == null or not is_inside_tree():  # tune-ok
 		return
+	if _warming:  # tiny, and squeezed toward its first point: the player itself is scaled down, to_local scales points back up
+		width *= WARM_SCALE
+		points = points.duplicate()
+		for i in n:
+			points[i] = points[0] + (points[i] - points[0]) * WARM_SCALE
 	var verts := PackedVector3Array()
 	var uvs := PackedVector2Array()
 	var idx := PackedInt32Array()
@@ -403,6 +452,7 @@ func _trail(style: EffectStyle, at: Vector3, s: float, color: Color) -> void:
 
 func _slash(style: EffectStyle, at: Vector3, s: float, color: Color) -> void:
 	var quad := MeshInstance3D.new()
+	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mesh := QuadMesh.new()
 	mesh.size = Vector2.ONE * style.slash_size * s
 	quad.mesh = mesh
@@ -425,6 +475,7 @@ func _slash(style: EffectStyle, at: Vector3, s: float, color: Color) -> void:
 
 func _ring(feet: Vector3, color: Color, radius: float, time: float) -> void:
 	var ring := MeshInstance3D.new()
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mesh := TorusMesh.new()
 	mesh.inner_radius = 0.88  # tune-ok
 	mesh.outer_radius = 1.0
@@ -442,6 +493,7 @@ func _ring(feet: Vector3, color: Color, radius: float, time: float) -> void:
 
 func _glob(style: EffectStyle, from: Vector3, to: Vector3) -> void:
 	var ball := MeshInstance3D.new()
+	ball.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mesh := SphereMesh.new()
 	mesh.radius = style.glob_size
 	mesh.height = style.glob_size * 2.0  # tune-ok
@@ -453,14 +505,14 @@ func _glob(style: EffectStyle, from: Vector3, to: Vector3) -> void:
 		if is_instance_valid(ball):
 			ball.global_position = from.lerp(to, k) + Vector3.UP * sin(k * PI) * style.glob_arc_height
 	var t := create_tween()
-	t.tween_method(step, 0.0, 1.0, style.glob_time)
+	t.tween_method(step, 0.0, 1.0, 0.01 if _warming else style.glob_time)  # tune-ok
 	await t.finished
 	if is_instance_valid(ball):
 		ball.queue_free()
 
 
 func _flash_screen(color: Color, time: float) -> void:
-	if _flash_rect == null:
+	if _flash_rect == null or _warming:
 		return
 	_flash_rect.color = color
 	var t := create_tween()
@@ -510,10 +562,14 @@ func _shards(at: Vector3, dir: Vector3, color: Color, count: int, s: float, spre
 	if count <= 0 or _vfx == null:
 		return
 	var p := CPUParticles3D.new()
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	p.emitting = false
 	p.one_shot = true
 	p.explosiveness = 1.0
 	p.amount = count
+	if _warming:  # world-space particles ignore the player's scale, so shrink the particles themselves
+		p.scale_amount_min = WARM_SCALE
+		p.scale_amount_max = WARM_SCALE
 	p.lifetime = _vfx.shard_time
 	p.direction = dir if dir != Vector3.ZERO else Vector3.UP
 	p.spread = spread
@@ -553,6 +609,7 @@ func play_named_effect(effect_id: StringName, at: Vector3) -> void:
 ## A hard-edged billboard that pops out fast and fades slowly.
 func _pop(at: Vector3, tex: Texture2D, color: Color, size: float, time: float, start: float) -> void:
 	var quad := MeshInstance3D.new()
+	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mesh := QuadMesh.new()
 	mesh.size = Vector2.ONE * size
 	quad.mesh = mesh
@@ -587,7 +644,7 @@ func _lines_pulse(at: Vector3, color: Color, alpha: float, count: float, time: f
 	mat.set_shader_parameter("dim_color", Color(0, 0, 0, 0))  # tune-ok
 	mat.set_shader_parameter("line_color", color)
 	mat.set_shader_parameter("line_count", count)
-	mat.set_shader_parameter("line_alpha", alpha)
+	mat.set_shader_parameter("line_alpha", 0.0 if _warming else alpha)
 	_lines_rect.visible = true
 	if _lines_tween != null:
 		_lines_tween.kill()
