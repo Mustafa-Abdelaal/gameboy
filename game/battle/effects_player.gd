@@ -102,15 +102,15 @@ func _make_overlay(layer_index: int) -> ColorRect:
 	return rect
 
 
-## A quick jolt of the picture along `dir` (world direction of the blow) and a small
-## field-of-view tightening, both by the camera director. Presentation only.
+## A quick jolt of the picture (trauma and a small kick along `dir`, the world direction of the
+## blow) and a small field-of-view tightening, both by the camera director. Presentation only.
 func camera_punch(power: float, dir := Vector3.ZERO) -> void:
 	if _camera == null or director == null or _vfx == null or power <= 0.0 or fast or _warming:
 		return
 	var v := director.to_camera_dir(dir)
 	if v == Vector2.ZERO:
 		v = Vector2(0.0, -1.0)
-	director.shake(power * director.rig.legacy_shake_scale, _vfx.punch_time, v)
+	director.add_trauma(power * director.rig.legacy_trauma_scale, v)
 	director.fov_kick(-_vfx.punch_fov * clampf(power / maxf(_vfx.crit_punch, 0.001), 0.0, 1.0), _vfx.punch_time)  # tune-ok
 
 
@@ -170,10 +170,10 @@ func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: 
 			fx.global_position = to
 	var gain := 1.0
 	if _vfx != null:
-		_anime_hit(style, to, s, weight, crit, away)
+		_anime_hit(style, to, s, weight, crit, away, with_shake)
 		gain += _vfx.shake_damage_gain * minf(damage_share, _vfx.shake_share_cap)
 	if with_shake:
-		shake(style.shake * s * gain, style.shake_time)
+		shake(style.shake * s * gain)
 
 
 ## The big effect when an ultimate starts: screen flash, ring, glow on the caster.
@@ -185,7 +185,7 @@ func ultimate(style: EffectStyle, feet: Vector3, chest: Vector3) -> void:
 	_ring(feet, c, style.ult_ring_radius, style.ult_ring_time)
 	_flash(chest, style.core_color, style.flash_size * 3.0, style.ult_glow_time, style.light_energy * 2.0, c)  # tune-ok
 	_sparks(feet, c, style.spark_count * 3, style.spark_speed * 0.8, style.spark_size, style.ult_glow_time, Vector3.UP, 35.0)  # tune-ok
-	shake(style.ult_shake, style.ult_glow_time * 0.5)  # tune-ok
+	shake(style.ult_shake)
 
 
 ## A puff of dust or smoke.
@@ -194,11 +194,11 @@ func dust(at: Vector3, color: Color, count: int) -> void:
 
 
 ## A hit effect's own shake (the old path); the tier shakes of a timeline go to the director directly.
-func shake(power: float, time: float) -> void:
+func shake(power: float) -> void:
 	if _warming:
 		return
 	if director != null and director.rig != null:
-		director.shake(power * director.rig.legacy_shake_scale, time)
+		director.add_trauma(power * director.rig.legacy_trauma_scale)
 
 
 ## Plays every style's hit once, tiny and silent, a few metres in front of the camera, so each shader
@@ -524,7 +524,7 @@ func _flash_screen(color: Color, time: float) -> void:
 ## Layered impact on top of the kind's own effect: bright core, spiky star, shock ring facing the
 ## camera, shards thrown along `away`, speed lines, and for a crit a color-shifted burst, flash and
 ## camera punch. Light, heavy (or ultimate) and crit hits get more of each.
-func _anime_hit(style: EffectStyle, to: Vector3, s: float, weight: Weight, crit: bool, away: Vector3) -> void:
+func _anime_hit(style: EffectStyle, to: Vector3, s: float, weight: Weight, crit: bool, away: Vector3, with_punch := true) -> void:
 	var color := _vfx.crit_star_color if crit else style.color
 	var core := _vfx.crit_core_color if crit else style.core_color
 	var k := _view_scale(to)
@@ -541,10 +541,12 @@ func _anime_hit(style: EffectStyle, to: Vector3, s: float, weight: Weight, crit:
 	_shards(to, away, core.lerp(color, 0.5), shards, s)  # tune-ok
 	if big and (style.kind == EffectStyle.Kind.SLASH or style.kind == EffectStyle.Kind.BITE):
 		_slash(style, to, s * _vfx.cross_slash_scale, style.core_color)
+	# The punch (shake + field-of-view kick) is the old path: a timeline's shake cue owns the shake.
 	if crit:
 		_flash_screen(Color(_vfx.crit_core_color, _vfx.crit_flash_alpha), _vfx.crit_flash_time)
-		camera_punch(_vfx.crit_punch, away)
-	elif big:
+		if with_punch:
+			camera_punch(_vfx.crit_punch, away)
+	elif big and with_punch:
 		camera_punch(_vfx.heavy_punch, away)
 	if big or shards > 0:
 		_lines_pulse(to, color, _vfx.hit_lines_alpha * (1.0 if big else 0.5), _vfx.hit_lines_count, _vfx.hit_lines_time)  # tune-ok
@@ -761,7 +763,7 @@ func _ult_charge(style: EffectStyle, feet: Vector3, chest: Vector3) -> void:
 	sparks.emitting = true
 	for i in _vfx.ult_charge_rings:
 		_ring_in(feet, style.color, _vfx.ult_charge_radius * 3.5, time * 0.7, time * 0.3 * float(i) / float(maxi(_vfx.ult_charge_rings, 1)))  # tune-ok
-	shake(style.ult_shake * 0.4, time)  # tune-ok
+	shake(style.ult_shake * 0.4)  # tune-ok
 
 
 ## A flat floor ring that starts wide and closes in on the hero, fading in as it goes.
@@ -884,7 +886,7 @@ func boss_break(boss_view: Node3D, boss_key: String) -> void:
 	_pop(chest, _tex_ring(), _vfx.break_color, _vfx.telegraph_aura_radius * 4.5 * k, _vfx.ult_burst_time * 1.2, 0.1)  # tune-ok
 	camera_punch(_vfx.crit_punch, Vector3.UP)
 	play_named_effect(&"boss_break", boss_view.global_position)
-	shake(_vfx.break_shake, 0.4)  # tune-ok
+	shake(_vfx.break_shake)
 
 
 # --- Anime look: heal and status effects --------------------------------------

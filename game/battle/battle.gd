@@ -1358,7 +1358,7 @@ func _present_phase(ev: BattleEvent) -> void:
 			tint = Color(t, 1.0)
 	_sfx(&"ultimate_blast")
 	view.play_attack(true)
-	fx.shake(config.vfx.phase_shake, config.vfx.phase_shake_time)
+	fx.shake(config.vfx.phase_shake)
 	await fx.ultimate_cinematic(_style_for(ev.source, null), ev.phase.display_name if ev.phase != null else "", view.global_position, view.chest_position(), tint, view)
 	if gen != _generation:
 		return

@@ -165,7 +165,6 @@ extends Resource
 ## Banner and burst color of a phase cinematic (the dim and lines come from the ultimate settings).
 @export var phase_color: Color
 @export var phase_shake: float
-@export var phase_shake_time: float
 
 @export_group("Hit layers (polish pass)")
 ## Directional shards thrown away from the attacker, by hit tier: light, heavy (or ultimate), crit.

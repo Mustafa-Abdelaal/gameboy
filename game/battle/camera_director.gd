@@ -5,8 +5,10 @@ extends Node
 ## A base shot (a CameraShot from the CameraRig, blended eased from the previous one) with layers
 ## on top, combined again every frame so a shake never fights a blend:
 ##   1. breathing sway (slow, small drift and rock)
-##   2. shake (smooth noise along a direction, fades fast; a punch is a shake)
+##   2. trauma shake: ONE value (0..1, capped, drains by itself); the picture turns (pitch, yaw, roll)
+##      by trauma squared, plus one tiny sideways kick so a blow still reads as coming from a side
 ##   3. field-of-view kick (a tightening or widening that settles back) and the ultimate's zoom
+## The final roll (shot + sway + shake) is capped at rig.max_total_roll_degrees.
 ## It runs on game time (the delta of _process), so BattleClock slow motion and pause apply.
 ## The maths is in static functions so a headless test can check it.
 
@@ -24,8 +26,6 @@ class Context extends RefCounted:
 		c.focus = focus_at
 		c.has_focus = with_focus
 		return c
-
-const MAX_SHAKES := 8  # tune-ok
 
 var camera: Camera3D
 var rig: CameraRig
@@ -47,7 +47,9 @@ var _blend_age := 0.0
 var _blend_time := 0.0
 var _sway_on := true
 var _clock := 0.0
-var _shakes: Array[Dictionary] = []
+var _trauma := 0.0
+var _nudge_dir := Vector2.ZERO
+var _nudge_age := 0.0
 var _kick_from := 0.0
 var _kick_to := 0.0
 var _kick_age := 0.0
@@ -62,7 +64,9 @@ func setup(cam: Camera3D, camera_rig: CameraRig) -> void:
 
 ## Drops every layer and any blend in progress (a new battle, a hot reload). The base stays.
 func reset() -> void:
-	_shakes.clear()
+	_trauma = 0.0
+	_nudge_dir = Vector2.ZERO
+	_nudge_age = 0.0
 	_kick_from = 0.0
 	_kick_to = 0.0
 	_kick_age = 0.0
@@ -146,25 +150,25 @@ static func sway(t: float, distance: float, roll_degrees: float, speed: float) -
 	return Vector3(sin(a) * distance, sin(a * 1.37 + 1.3) * distance * 0.6, sin(a * 0.83 + 2.1) * roll_degrees)  # tune-ok
 
 
-## Starts a shake: `strength` metres, fading to nothing over `time` seconds, wobbling at
-## `frequency` Hz (0 = the rig's default). `direction` is in camera axes (x right, y up);
-## zero = every way. `vertical` (0..1) moves that share of the wobble up and down instead of
-## along the direction: a light hit is a sideways micro-jolt, a heavy one a vertical rumble.
-func shake(strength: float, time: float, direction := Vector2.ZERO, frequency := 0.0, vertical := 0.0) -> void:
-	if strength <= 0.0 or time <= 0.0 or fast:
+## Adds shake trauma (capped at rig.trauma_max). `direction` is in camera axes (x right, y up);
+## it sets the one sideways kick (the latest one wins); zero = no kick. Does nothing in fast mode.
+func add_trauma(amount: float, direction := Vector2.ZERO) -> void:
+	if amount <= 0.0 or fast or rig == null:
 		return
-	if _shakes.size() >= MAX_SHAKES:
-		_shakes.pop_front()
-	_shakes.append({
-		"age": 0.0, "time": time, "strength": strength,
-		"frequency": frequency if frequency > 0.0 else (rig.shake_default_frequency if rig != null else 18.0),  # tune-ok
-		"direction": direction, "vertical": vertical,
-	})
+	_trauma = minf(_trauma + amount, rig.trauma_max)
+	if direction != Vector2.ZERO:
+		_nudge_dir = direction.normalized()
+		_nudge_age = 0.0
 
 
-## A shake of a feedback tier (FeedbackLibrary) for a blow along `world_dir` (zero = every way).
+## The trauma now (0..rig.trauma_max).
+func trauma() -> float:
+	return _trauma
+
+
+## The trauma of a feedback tier (FeedbackLibrary) for a blow along `world_dir` (zero = every way).
 func shake_tier(lib: FeedbackLibrary, tier: FeedbackLibrary.Tier, world_dir := Vector3.ZERO, multiplier := 1.0) -> void:
-	shake(lib.shake_strength(tier) * multiplier, lib.shake_time(tier), to_camera_dir(world_dir), lib.shake_frequency(tier), lib.shake_vertical(tier))
+	add_trauma(lib.trauma_add(tier) * multiplier, to_camera_dir(world_dir))
 
 
 ## A world direction as camera axes (x right, y up), normalised; zero when it points at or away from the lens.
@@ -175,18 +179,24 @@ func to_camera_dir(world_dir: Vector3) -> Vector2:
 	return v.normalized() if v.length() >= 0.2 else Vector2.ZERO  # tune-ok
 
 
-## The camera-axis offset (metres) of one shake `age` seconds in. Smooth noise, never random:
-## two sine waves per axis at unrelated speeds, times a fade of (1 - age/time) ^ decay_power.
-static func shake_offset(age: float, time: float, strength: float, frequency: float, direction: Vector2, vertical: float, decay_power: float) -> Vector2:
+## The shake's turn in degrees (x pitch, y yaw, z roll) at `clock` seconds of game time: smooth
+## noise (different phase per axis) times trauma ^ power. Never random.
+static func shake_rotation(trauma_now: float, clock: float, rig: CameraRig) -> Vector3:
+	if trauma_now <= 0.0:
+		return Vector3.ZERO
+	var size := pow(trauma_now, rig.trauma_power)
+	var x := clock * rig.trauma_frequency
+	return Vector3(
+		_noise(x) * rig.shake_max_pitch,
+		_noise(x + 11.7) * rig.shake_max_yaw,  # tune-ok
+		_noise(x + 23.1) * rig.shake_max_roll) * size  # tune-ok
+
+
+## The sideways kick (camera axes, metres) `age` seconds after the hit: full at 0, gone at `time`.
+static func nudge_offset(age: float, time: float, direction: Vector2, metres: float) -> Vector2:
 	if time <= 0.0 or age >= time:
 		return Vector2.ZERO
-	var fade := pow(1.0 - age / time, decay_power)
-	var n1 := _noise(age * frequency)
-	var n2 := _noise(age * frequency + 7.3)  # tune-ok
-	if direction == Vector2.ZERO:
-		return Vector2(n1, n2) * strength * fade
-	var along := direction.normalized() * n1 * (1.0 - vertical)
-	return (along + Vector2(0.0, n2 * vertical)) * strength * fade
+	return direction * metres * (1.0 - age / time)
 
 
 static func _noise(x: float) -> float:
@@ -224,10 +234,19 @@ static func fov_kick_value(from_value: float, to_value: float, age: float, time:
 
 
 ## Adds the layers to a base pose; returns the final pose. Pure, for tests and for _apply.
-static func compose(base: CameraPose, sway_value: Vector3, shake_value: Vector2, fov_offset: float, zoom_share: float) -> CameraPose:
-	var t := BattleCamera.transform_for(base.position, base.look, base.roll)
-	var off := t.basis.x * (sway_value.x + shake_value.x) + t.basis.y * (sway_value.y + shake_value.y)
-	return CameraPose.make(base.position + off, base.look + off, base.roll + sway_value.z, base.fov * (1.0 - zoom_share) + fov_offset)
+## `shake_move` = the kick (metres, camera axes), `shake_turn` = pitch, yaw, roll in degrees.
+## The final roll is clamped to +-`max_roll`.
+static func compose(base: CameraPose, sway_value: Vector3, shake_move: Vector2, shake_turn: Vector3, fov_offset: float, zoom_share: float, max_roll: float) -> CameraPose:
+	var t := BattleCamera.transform_for(base.position, base.look, 0.0)
+	var off := t.basis.x * (sway_value.x + shake_move.x) + t.basis.y * (sway_value.y + shake_move.y)
+	var pos := base.position + off
+	var view := base.look + off - pos
+	if shake_turn.x != 0.0 or shake_turn.y != 0.0:
+		view = view.rotated(t.basis.y, deg_to_rad(shake_turn.y))
+		var right := t.basis.x.rotated(t.basis.y, deg_to_rad(shake_turn.y))
+		view = view.rotated(right, deg_to_rad(shake_turn.x))
+	var roll := clampf(base.roll + sway_value.z + shake_turn.z, -max_roll, max_roll)
+	return CameraPose.make(pos, pos + view, roll, base.fov * (1.0 - zoom_share) + fov_offset)
 
 
 # --- Every frame -------------------------------------------------------------
@@ -244,12 +263,9 @@ func advance(delta: float) -> void:
 	_base = blended(_from, _to, _shot, _blend_age, _blend_time)
 	if _kick_age < _kick_time:
 		_kick_age = minf(_kick_age + delta, _kick_time)
-	var i := _shakes.size() - 1
-	while i >= 0:
-		_shakes[i]["age"] += delta
-		if _shakes[i]["age"] >= _shakes[i]["time"]:
-			_shakes.remove_at(i)
-		i -= 1
+	if rig != null:
+		_trauma = maxf(_trauma - rig.trauma_drain * delta, 0.0)
+		_nudge_age += delta
 	_apply()
 
 
@@ -258,11 +274,14 @@ func final_pose() -> CameraPose:
 	var sw := Vector3.ZERO
 	if _sway_on and rig != null:
 		sw = sway(_clock, rig.sway_distance, rig.sway_roll, rig.sway_speed)
-	var sh := Vector2.ZERO
-	var power := rig.shake_decay_power if rig != null else 2.0  # tune-ok
-	for s in _shakes:
-		sh += shake_offset(s["age"], s["time"], s["strength"], s["frequency"], s["direction"], s["vertical"], power)
-	return compose(_base, sw, sh, kick_value(), zoom)
+	var move := Vector2.ZERO
+	var turn := Vector3.ZERO
+	var max_roll := 90.0  # tune-ok
+	if rig != null:
+		turn = shake_rotation(_trauma, _clock, rig)
+		move = nudge_offset(_nudge_age, rig.shake_kick_time, _nudge_dir, rig.shake_kick_metres)
+		max_roll = rig.max_total_roll_degrees
+	return compose(_base, sw, move, turn, kick_value(), zoom, max_roll)
 
 
 func _apply() -> void:

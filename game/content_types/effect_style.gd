@@ -58,9 +58,8 @@ enum Kind {
 @export var hit_scene_scale: float = 1.0
 
 @export_group("Shake")
-## Camera shake distance (world units) of a normal hit; times the size multiplier.
+## Camera shake size of a normal hit (times the size multiplier); the rig's legacy_trauma_scale turns it into trauma.
 @export var shake: float = 0.03  # tune-ok
-@export var shake_time: float = 0.14  # tune-ok
 
 @export_group("Ultimate")
 @export var ult_flash_alpha: float = 0.35  # tune-ok

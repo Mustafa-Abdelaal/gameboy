@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## The camera director's layering maths: roll, shake fade, field-of-view kick, blend ends.
+## The camera director's layering maths: roll, field-of-view kick, blend ends. Trauma: test_camera_trauma.gd.
 
 const V := Vector3(0.001, 0.001, 0.001)
 
@@ -45,32 +45,12 @@ func test_a_blend_gives_the_start_at_zero_and_the_end_at_one() -> void:
 
 func test_roll_reaches_the_cameras_transform() -> void:
 	var base := CameraDirector.pose_for(_shot(5.0), _ctx())
-	var final := CameraDirector.compose(base, Vector3.ZERO, Vector2.ZERO, 0.0, 0.0)
+	var final := CameraDirector.compose(base, Vector3.ZERO, Vector2.ZERO, Vector3.ZERO, 0.0, 0.0, 8.0)
 	var t := BattleCamera.transform_for(final.position, final.look, final.roll)
 	assert_float(absf(t.basis.x.y)).is_equal_approx(sin(deg_to_rad(5.0)), 0.001)
 
 
-func test_a_shake_fades_to_zero() -> void:
-	var early := CameraDirector.shake_offset(0.02, 0.2, 0.3, 10.0, Vector2.RIGHT, 0.0, 2.0)
-	var late := CameraDirector.shake_offset(0.19, 0.2, 0.3, 10.0, Vector2.RIGHT, 0.0, 2.0)
-	assert_float(early.length()).is_greater(late.length())
-	assert_vector(CameraDirector.shake_offset(0.2, 0.2, 0.3, 10.0, Vector2.RIGHT, 0.0, 2.0)).is_equal(Vector2.ZERO)
-
-
-func test_a_light_shake_goes_sideways_and_a_heavy_one_vertically() -> void:
-	var sideways := Vector2.ZERO
-	var rumble := Vector2.ZERO
-	for i in 20:
-		var age := 0.01 * float(i)
-		sideways = sideways.max(CameraDirector.shake_offset(age, 0.3, 1.0, 12.0, Vector2.RIGHT, 0.0, 1.0).abs())
-		rumble = rumble.max(CameraDirector.shake_offset(age, 0.3, 1.0, 12.0, Vector2.RIGHT, 1.0, 1.0).abs())
-	assert_float(sideways.y).is_equal(0.0)
-	assert_float(sideways.x).is_greater(0.1)
-	assert_float(rumble.x).is_equal(0.0)
-	assert_float(rumble.y).is_greater(0.1)
-
-
-func test_the_director_shake_dies_out_and_the_fov_kick_returns_to_base() -> void:
+func test_the_director_trauma_dies_out_and_the_fov_kick_returns_to_base() -> void:
 	var cam := Camera3D.new()
 	add_child(cam)
 	auto_free(cam)
@@ -83,12 +63,12 @@ func test_the_director_shake_dies_out_and_the_fov_kick_returns_to_base() -> void
 	dir.cut_to(_shot(5.0), _ctx())
 	var rest_pos := cam.global_position
 	var rest_fov := cam.fov
-	dir.shake(0.5, 0.2)
+	dir.add_trauma(0.8, Vector2.RIGHT)
 	dir.fov_kick(-4.0, 0.2)
-	dir.advance(0.05)
+	dir.advance(0.01)
 	assert_bool(cam.global_position.is_equal_approx(rest_pos)).is_false()
 	assert_float(cam.fov).is_less(rest_fov)
-	dir.advance(0.5)
+	dir.advance(1.0)
 	assert_vector(cam.global_position).is_equal_approx(rest_pos, V)
 	assert_float(cam.fov).is_equal_approx(rest_fov, 0.001)
 

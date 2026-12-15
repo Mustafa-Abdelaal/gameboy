@@ -32,10 +32,5 @@ func test_frames_become_seconds_at_thirty_per_second() -> void:
 func test_out_of_range_flash_is_reported() -> void:
 	var fb := FeedbackLibrary.new()
 	fb.heavy_min_hit_tier = 1
-	fb.light_shake_frequency = 1.0
-	fb.heavy_shake_frequency = 1.0
-	fb.crit_shake_frequency = 1.0
-	fb.kill_shake_frequency = 1.0
-	fb.ultimate_shake_frequency = 1.0
 	fb.light_flash_alpha = 1.5
 	assert_bool(Array(fb.validate()).any(func(m: String) -> bool: return m.contains("flash alpha"))).is_true()
