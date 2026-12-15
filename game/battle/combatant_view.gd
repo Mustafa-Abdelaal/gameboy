@@ -14,6 +14,8 @@ var _config: BattlePresentationConfig
 var _frozen := false  # a hit-stop is holding the body
 var _freeze_left := 0.0  # game seconds of hit-stop still to hold
 var _time_factor := 1.0  # this fighter's own clock: 1 normal, below 1 slowed, 0 stopped
+var _cloth_sim: SpringBoneSimulator3D  # the coat/skirt springs, or null
+var _cloth_time := 0.0  # this fighter's own clock for the wind sway, advanced by tick()
 var _skeleton: Skeleton3D  # the model's skeleton (first one), driven by hand with the clip
 var _move_tweens: Array[Tween] = []
 var _material: StandardMaterial3D
@@ -186,6 +188,8 @@ func _add_skirt_physics(model: Node3D) -> void:
 	var sim := SpringBoneSimulator3D.new()
 	sim.name = "SkirtPhysics"
 	_add_bone_helper(skeleton, sim, &"cloth")
+	_cloth_sim = sim
+	_cloth_time = 0.0
 	var chains := data.chains
 	sim.setting_count = chains.size()
 	for i in chains.size():
@@ -203,6 +207,15 @@ func _add_skirt_physics(model: Node3D) -> void:
 		sim.set_drag(i, c["drag"])
 		sim.set_gravity(i, c["gravity"])
 		sim.set_gravity_direction(i, data.gravity_direction)
+		if data.end_bone_length > 0.0:
+			sim.set_end_bone_direction(i, SkirtPhysicsData.DIRECTIONS.get(data.end_bone_direction, SpringBoneSimulator3D.BONE_DIRECTION_FROM_PARENT))
+		if data.center == &"character":
+			# Swing relative to the model, so a dash of the whole body does not whip the cloth.
+			sim.set_center_from(i, SpringBoneSimulator3D.CENTER_FROM_NODE)
+			sim.set_center_node(i, sim.get_path_to(model))
+		else:
+			sim.set_center_from(i, SpringBoneSimulator3D.CENTER_FROM_WORLD_ORIGIN)
+	sim.external_force = data.wind
 	for c in data.colliders:
 		if skeleton.find_bone(c["bone"]) < 0:
 			continue
@@ -513,8 +526,20 @@ func tick(dt: float) -> void:
 	if step <= 0.0 or _anim == null:
 		return
 	_anim.advance(step)
+	_advance_wind(step)
 	if _skeleton != null:
 		_skeleton.advance(step)
+
+
+## The wind on the cloth for this fighter's own clock: steady, or swinging as a sine when the
+## skin's wind_sway_hz is above 0. Only called with a real step, so a hit-stop holds it too.
+func _advance_wind(step: float) -> void:
+	if _cloth_sim == null or _skin == null or _skin.skirt_physics == null:
+		return
+	var data := _skin.skirt_physics
+	if data.wind_sway_hz > 0.0:
+		_cloth_time += step
+		_cloth_sim.external_force = data.wind * sin(TAU * data.wind_sway_hz * _cloth_time)
 
 
 ## This fighter's own time factor: 1 normal, 0.2 slowed (a later slow cue), 0 stopped. It slows
@@ -614,6 +639,8 @@ func place(at: Vector3, look_target: Vector3) -> void:
 	home_position = at
 	position = at
 	look_at(Vector3(look_target.x, at.y, look_target.z), Vector3.UP)
+	if _cloth_sim != null:
+		_cloth_sim.reset()  # a teleport: the cloth must not fly from the old spot
 
 
 ## Sets the size of the whole view (back-row heroes are a little smaller).

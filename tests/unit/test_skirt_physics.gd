@@ -20,3 +20,33 @@ func test_bones_exist_in_model() -> void:
 	for c in data.colliders:
 		assert_int(skeleton.find_bone(c["bone"])).is_greater_equal(0)
 	model.free()
+
+
+func test_welt_cloth_data_loads_and_bones_exist() -> void:
+	var data := load("res://content/presentation/welt_cloth.tres") as SkirtPhysicsData
+	assert_object(data).is_not_null()
+	assert_array(data.validate()).is_empty()
+	assert_str(String(data.center)).is_equal("character")
+	assert_str(String(data.end_bone_direction)).is_equal("+x")
+	assert_vector(data.wind).is_equal(Vector3.ZERO)  # wind was never tried on screen
+	var model: Node = (load("res://assets/characters/welt/welt_model.tscn") as PackedScene).instantiate()
+	var skeleton := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	for c in data.chains:
+		assert_int(skeleton.find_bone(c["root"])).is_greater_equal(0)
+		assert_int(skeleton.find_bone(c["end"])).is_greater_equal(0)
+	for c in data.colliders:
+		assert_int(skeleton.find_bone(c["bone"])).is_greater_equal(0)
+	model.free()
+
+
+func test_validate_flags_bad_values() -> void:
+	var data := load("res://content/presentation/welt_cloth.tres").duplicate() as SkirtPhysicsData
+	data.center = &"moon"
+	data.end_bone_direction = &"sideways"
+	data.wind_sway_hz = -1.0
+	var problems := data.validate()
+	assert_int(problems.size()).is_equal(3)
+	data.center = &"world"
+	data.end_bone_direction = &"from_parent"
+	data.wind_sway_hz = 0.5
+	assert_array(data.validate()).is_empty()

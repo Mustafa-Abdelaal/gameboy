@@ -10,9 +10,32 @@ extends Resource
 @export var gravity_direction: Vector3 = Vector3(0, -1, 0)
 ## How far past the end bone the chain reaches (meters), so the hem swings too. 0 = off.
 @export var end_bone_length: float = 0.0
+## Which way the extended tip bone points (needs end_bone_length above 0): from_parent (Godot's
+## default, along the last bone), or +x, -x, +y, -y, +z, -z (that axis of the end bone).
+@export var end_bone_direction: StringName = &"from_parent"
+## What the springs swing relative to: "character" (the model, so a dash of the whole body does not
+## whip the cloth) or "world" (the cloth lags behind everything that moves, the old behaviour).
+@export var center: StringName = &"character"
+## Wind: a push on the cloth (meters per second squared, world space). (0, 0, 0) = no wind.
+@export var wind: Vector3 = Vector3.ZERO
+## How fast the wind swings in and out, in swings per second (a sine). 0 = a steady wind.
+@export var wind_sway_hz: float = 0.0
 ## One entry per leg capsule, a Dictionary with keys: bone (bone name), radius, height (meters),
 ## offset (Vector3, from the bone origin; along the bone's own axis for the middle of the limb).
 @export var colliders: Array[Dictionary] = []
+
+## The names end_bone_direction accepts, and the engine value each one means.
+const DIRECTIONS := {
+	&"from_parent": SpringBoneSimulator3D.BONE_DIRECTION_FROM_PARENT,
+	&"+x": SpringBoneSimulator3D.BONE_DIRECTION_PLUS_X,
+	&"-x": SpringBoneSimulator3D.BONE_DIRECTION_MINUS_X,
+	&"+y": SpringBoneSimulator3D.BONE_DIRECTION_PLUS_Y,
+	&"-y": SpringBoneSimulator3D.BONE_DIRECTION_MINUS_Y,
+	&"+z": SpringBoneSimulator3D.BONE_DIRECTION_PLUS_Z,
+	&"-z": SpringBoneSimulator3D.BONE_DIRECTION_MINUS_Z,
+}
+## The names center accepts.
+const CENTERS: Array[StringName] = [&"character", &"world"]
 
 
 ## Problems with this data, as plain sentences (empty = fine).
@@ -26,6 +49,12 @@ func validate() -> Array[String]:
 				out.append("skirt physics: a chain has no '%s'" % key)
 		if c.get("stiffness", 0.0) < 0.0 or c.get("drag", 0.0) < 0.0 or c.get("drag", 0.0) > 1.0 or c.get("radius", 0.0) < 0.0:
 			out.append("skirt physics: chain %s has a stiffness, drag (0..1) or radius out of range" % c.get("root", "?"))
+	if not DIRECTIONS.has(end_bone_direction):
+		out.append("skirt physics: end_bone_direction '%s' is not one of %s" % [end_bone_direction, DIRECTIONS.keys()])
+	if not CENTERS.has(center):
+		out.append("skirt physics: center '%s' is not one of %s" % [center, CENTERS])
+	if wind_sway_hz < 0.0:
+		out.append("skirt physics: wind_sway_hz must not be negative")
 	for c in colliders:
 		for key in ["bone", "radius", "height", "offset"]:
 			if not c.has(key):

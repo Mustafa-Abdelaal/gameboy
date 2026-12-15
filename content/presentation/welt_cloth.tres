@@ -9,6 +9,10 @@ chains = Array[Dictionary]([{
 }])
 gravity_direction = Vector3(0, -1, 0)
 end_bone_length = 0.16
+end_bone_direction = &"+x"
+center = &"character"
+wind = Vector3(0, 0, 0)
+wind_sway_hz = 0.0
 colliders = Array[Dictionary]([{
 "bone": &"Hips", "height": 0.4, "offset": Vector3(0, 0.06, 0), "radius": 0.13
 }, {
