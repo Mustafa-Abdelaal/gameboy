@@ -31,7 +31,7 @@ uniform sampler2D ramp_cool : source_color, filter_linear, repeat_disable, hint_
 
 // --- Switches -----------------------------------------------------------------------------------
 uniform bool has_second_set = false;
-uniform bool has_light_map = true;        // false: AO 0.5, material ID 0, no specular (Face, Face_Mask until B16)
+uniform bool has_light_map = true;        // false: AO 0.5, material ID 0, no specular (unused now: faces use toon_face.gdshader)
 uniform bool single_material = false;     // hair: the ramp has one material
 uniform bool use_vertex_ao = false;       // AO x vertex colour red (Welt's glb has no vertex colours)
 

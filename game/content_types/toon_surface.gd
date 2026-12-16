@@ -2,14 +2,14 @@ class_name ToonSurface
 extends Resource
 ## How one mesh of a toon-shaded character is shaded (build item B15): which texture goes where
 ## and the per-material-ID specular values. Used inside a ToonPreset; the shader is
-## game/battle/toon_body.gdshader. Every number here is tuned in the .tres file.
+## game/battle/toon_body.gdshader (face surfaces: toon_face.gdshader). Every number here is tuned in the .tres file.
 
 enum Kind { BODY, HAIR, FACE }
 
 ## The name of the MeshInstance3D this surface is applied to ("Body", "Hair", "Face", "Weapon"...).
 @export var mesh_name: String
 ## Body: light map and one ramp row per material ID (8). Hair: light map, one ramp row. Face: a base
-## colour and the ramps but no light map (neutral shadow, no specular) until the face shader (B16).
+## colour, a face map and a shadow colour (shader toon_face.gdshader); no light map, no specular.
 @export var kind: Kind = Kind.BODY
 ## Colour texture. Its alpha is the emission mask.
 @export var base: Texture2D
@@ -23,6 +23,16 @@ enum Kind { BODY, HAIR, FACE }
 @export var light_map_2: Texture2D
 ## True when the mesh has vertex colours with the AO in red (shadow position uses AO x colour red).
 @export var vertex_ao := false
+
+@export_group("Face (Kind.FACE only)")
+## The face map: its alpha is the shadow threshold per UV column (low where the shadow starts first).
+@export var face_map: Texture2D
+## The light colour in the face's shadow (what the nose and cheek shadow looks like).
+@export var face_shadow_color: Color = Color(0.875, 0.749, 0.776)  # tune-ok
+## Width of the shadow edge (0 = hard).
+@export_range(0.0, 0.2) var face_shadow_softness := 0.01  # tune-ok
+## Mirror U for the face map lookup (a mesh built mirrored, like Welt's Face_Mask).
+@export var face_map_flip_u := false
 
 @export_group("Specular per material ID")
 ## Eight entries each, one per material ID 0 to 7. Highlight where pow(N.H, shininess) passes the
@@ -86,6 +96,10 @@ func validate(label: String) -> PackedStringArray:
 		out.append("%s: mesh_name is empty" % label)
 	if base == null:
 		out.append("%s: base texture is missing" % label)
+	if kind == Kind.FACE and face_map == null:
+		out.append("%s: a FACE surface needs a face_map" % label)
+	if face_shadow_softness < 0.0:
+		out.append("%s: face_shadow_softness cannot be negative" % label)
 	if ramp_warm == null or ramp_cool == null:
 		out.append("%s: ramp_warm and ramp_cool are both needed" % label)
 	if has_light_map() and light_map == null:

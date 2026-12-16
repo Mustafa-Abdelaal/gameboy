@@ -85,3 +85,40 @@ func test_the_rim_light_leaves_the_toon_layer_out() -> void:
 	var rim := root.get_node("RimLight") as DirectionalLight3D
 	assert_int(rim.light_cull_mask & ToonLook.layer_mask()).is_equal(0)
 	assert_int(sun.light_cull_mask & ToonLook.layer_mask()).is_not_equal(0)
+
+
+func test_head_vectors_turn_with_the_head_bone() -> void:
+	var skeleton := Skeleton3D.new()
+	skeleton.add_bone("Head")
+	skeleton.set_bone_rest(0, Transform3D.IDENTITY)
+	add_child(skeleton)
+	auto_free(skeleton)
+	var forward := Vector3(0, 0, 1)
+	var right := Vector3(-1, 0, 0)
+	var still := ToonLook.head_vectors(skeleton, 0, forward, right)
+	assert_vector(still[0]).is_equal_approx(forward, Vector3.ONE * 0.001)
+	assert_vector(still[1]).is_equal_approx(right, Vector3.ONE * 0.001)
+	skeleton.set_bone_pose_rotation(0, Quaternion(Vector3.UP, deg_to_rad(90.0)))
+	var turned := ToonLook.head_vectors(skeleton, 0, forward, right)
+	assert_vector(turned[0]).is_equal_approx(Vector3(1, 0, 0), Vector3.ONE * 0.001)  # +Z turned 90 degrees about up is +X
+	assert_vector(turned[1]).is_equal_approx(Vector3(0, 0, 1), Vector3.ONE * 0.001)
+	# a scaled skeleton still gives unit vectors
+	skeleton.scale = Vector3.ONE * 3.0
+	assert_float((ToonLook.head_vectors(skeleton, 0, forward, right)[0] as Vector3).length()).is_equal_approx(1.0, 0.001)
+
+
+func test_welt_face_meshes_wear_the_face_shader_and_get_head_vectors() -> void:
+	var view := _make_view("res://content/characters/welt.tres")
+	assert_int(view._head_bone).is_greater_equal(0)
+	for mesh_name in ["Face", "Face_Mask"]:
+		var mesh := _mesh(view, mesh_name)
+		var mat := mesh.get_surface_override_material(0) as ShaderMaterial
+		assert_object(mat.shader).is_same(ToonLook.FACE_SHADER)
+		var f: Variant = mesh.get_instance_shader_parameter("head_forward")
+		var r: Variant = mesh.get_instance_shader_parameter("head_right")
+		assert_bool(f is Vector3 and (f as Vector3).is_equal_approx(Vector3(0, 0, 1))).is_false()
+		assert_float((f as Vector3).length()).is_equal_approx(1.0, 0.001)
+		assert_float((r as Vector3).length()).is_equal_approx(1.0, 0.001)
+		assert_float(absf((f as Vector3).dot(r as Vector3))).is_less(0.2)
+	assert_bool((_mesh(view, "Face_Mask").get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("flip_u")).is_true()
+	assert_object(_mesh(view, "Body").get_surface_override_material(0).shader).is_not_same(ToonLook.FACE_SHADER)

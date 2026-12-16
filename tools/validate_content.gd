@@ -100,12 +100,16 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 func _toon_skin_problems(skin: SkinData) -> Array[String]:
 	var out: Array[String] = []
 	var names := {}
+	var bones := {}
 	for scene in [skin.model_scene, skin.weapon_scene, skin.offhand_weapon_scene]:
 		if scene == null:
 			continue
 		var root: Node = scene.instantiate()
 		for mesh in root.find_children("*", "MeshInstance3D", true, false):
 			names[String(mesh.name)] = true
+		for skeleton in root.find_children("*", "Skeleton3D", true, false):
+			for i in (skeleton as Skeleton3D).get_bone_count():
+				bones[(skeleton as Skeleton3D).get_bone_name(i)] = true
 		root.free()
 	# The preset itself too: the registry never sees one with no id or one written inside the skin file.
 	for p in skin.toon_preset.validate():
@@ -113,4 +117,7 @@ func _toon_skin_problems(skin: SkinData) -> Array[String]:
 	for surface in skin.toon_preset.surfaces:
 		if surface != null and not names.has(surface.mesh_name):
 			out.append("skin %s: toon preset surface '%s' matches no mesh in the model or weapons" % [skin.id, surface.mesh_name])
+	var preset := skin.toon_preset
+	if preset.has_face() and not preset.head_bone.is_empty() and not bones.has(String(preset.head_bone)):
+		out.append("skin %s: toon preset head_bone '%s' is not a bone of the model's skeleton" % [skin.id, preset.head_bone])
 	return out

@@ -27,3 +27,29 @@ func test_an_out_of_range_ramp_window_is_reported() -> void:
 	var preset := (load(WELT) as ToonPreset).duplicate(true) as ToonPreset
 	preset.ramp_scale = 0.0
 	assert_bool(Array(preset.validate()).is_empty()).is_false()
+
+
+func test_a_face_surface_without_a_face_map_is_reported() -> void:
+	var preset := (load(WELT) as ToonPreset).duplicate(true) as ToonPreset
+	preset.surface_for("Face").face_map = null
+	assert_bool(Array(preset.validate()).any(func(m: String) -> bool: return m.contains("face_map"))).is_true()
+
+
+func test_a_face_but_no_head_bone_is_reported() -> void:
+	var preset := (load(WELT) as ToonPreset).duplicate(true) as ToonPreset
+	preset.head_bone = &""
+	assert_bool(Array(preset.validate()).any(func(m: String) -> bool: return m.contains("head_bone"))).is_true()
+
+
+func test_zero_or_parallel_head_axes_are_reported() -> void:
+	var preset := (load(WELT) as ToonPreset).duplicate(true) as ToonPreset
+	preset.head_right_axis = Vector3.ZERO
+	assert_bool(Array(preset.validate()).any(func(m: String) -> bool: return m.contains("axis"))).is_true()
+	preset.head_right_axis = preset.head_forward_axis * 2.0
+	assert_bool(Array(preset.validate()).any(func(m: String) -> bool: return m.contains("parallel"))).is_true()
+
+
+func test_welts_head_bone_is_set() -> void:
+	var preset := load(WELT) as ToonPreset
+	assert_str(String(preset.head_bone)).is_equal("Head")
+	assert_bool(preset.has_face()).is_true()

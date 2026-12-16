@@ -5,6 +5,7 @@ extends RefCounted
 ## view that wears the same preset; per-fighter values (hit flash, tint) are instance uniforms.
 
 const SHADER := preload("res://game/battle/toon_body.gdshader")
+const FACE_SHADER := preload("res://game/battle/toon_face.gdshader")
 ## The visual layer toon meshes sit on (1-based, named in project.godot). The stage's rim light
 ## leaves this layer out of its cull mask so the shader's own rim is not doubled.
 const TOON_LAYER := 2  # tune-ok
@@ -54,7 +55,17 @@ static func apply(meshes: Array, preset: ToonPreset) -> Array[MeshInstance3D]:
 	return matched
 
 
+## The world-space forward and right of a head, from the skeleton, the head bone's index and the two
+## axes in the bone's own space (B16). Returns [forward, right], unit length, no scale in them.
+## The bone's current global pose is used, so call it after the skeleton advanced.
+static func head_vectors(skeleton: Skeleton3D, bone: int, forward_axis: Vector3, right_axis: Vector3) -> Array[Vector3]:
+	var basis := (skeleton.global_transform * skeleton.get_bone_global_pose(bone)).basis.orthonormalized()
+	return [(basis * forward_axis).normalized(), (basis * right_axis).normalized()]
+
+
 static func _build(preset: ToonPreset, s: ToonSurface) -> ShaderMaterial:
+	if s.kind == ToonSurface.Kind.FACE:
+		return _build_face(preset, s)
 	var m := ShaderMaterial.new()
 	m.shader = SHADER
 	m.set_shader_parameter("base_tex", s.base)
@@ -87,6 +98,26 @@ static func _build(preset: ToonPreset, s: ToonSurface) -> ShaderMaterial:
 	for c in s.colors_16():
 		colors.append(Vector4(c.r, c.g, c.b, c.a))
 	m.set_shader_parameter("spec_color", colors)
+	return m
+
+
+static func _build_face(preset: ToonPreset, s: ToonSurface) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = FACE_SHADER
+	m.set_shader_parameter("base_tex", s.base)
+	m.set_shader_parameter("face_map", s.face_map)
+	m.set_shader_parameter("shadow_color", s.face_shadow_color)
+	m.set_shader_parameter("softness", s.face_shadow_softness)
+	m.set_shader_parameter("flip_u", s.face_map_flip_u)
+	m.set_shader_parameter("shadow_receive", preset.shadow_receive)
+	m.set_shader_parameter("ambient_strength", preset.ambient_strength)
+	m.set_shader_parameter("rim_width", preset.rim_width)
+	m.set_shader_parameter("rim_softness", preset.rim_softness)
+	m.set_shader_parameter("emission_threshold", preset.emission_threshold)
+	m.set_shader_parameter("emission_tint", preset.emission_tint)
+	m.set_shader_parameter("emission_strength", s.emission_strength)
+	m.set_shader_parameter("bloom_boost", s.bloom_boost)
+	m.set_shader_parameter("rim_strength", s.rim_strength)
 	return m
 
 

@@ -63,6 +63,8 @@ func _run(args: Dictionary) -> void:
 		await get_tree().process_frame
 	if args.has("closeup"):
 		await _force_closeup(scene, args)
+	if args.has("head_turn"):
+		await _force_head_turn(scene, args)
 	if args.has("flash"):
 		await _force_flash(scene, args)
 	if args.has("react"):
@@ -117,9 +119,54 @@ func _force_closeup(scene: Node, args: Dictionary) -> void:
 			var view: CombatantView = scene.views[key]
 			var target := view.global_position + Vector3.UP * float(args.get("closeupheight", 1.45))
 			var from: Vector3 = scene._camera.global_position
+			if args.has("closeupyaw"):  # swing the camera round the head, e.g. to look at the face from the front
+				from = target + Basis(Vector3.UP, deg_to_rad(float(args["closeupyaw"]))) * (from - target)
 			var pos := target + (from - target).normalized() * float(args.get("closeupdist", 2.2))
 			scene._director.place_fixed(pos, target, scene.config.camera_fov)
 			break
+	for i in 3:
+		await get_tree().process_frame
+
+
+## `--head_turn=<degrees>` (battle scenes, with `--closeup`): turns the head bone of the closeup fighter by that yaw
+## around the bone's own up axis (positive = towards the fighter's left), stops that fighter's clock so the pose is
+## held, and refreshes the face shadow's head vectors. `--closeupyaw=<deg>` (read by --closeup) swings the camera
+## round the fighter's head by that angle, 0 = the camera's own side. `--face_shadow_color=<html>` tries another shadow colour; `--old_face=1` puts the old body-shader face back; `--sun_yaw=<deg>` turns the sun round the vertical (45 = from the front right of a fighter facing +X). Used for the face shadow stills (B16).
+func _force_head_turn(scene: Node, args: Dictionary) -> void:
+	if scene == null or not "views" in scene:
+		printerr("screenshot: --head_turn needs a battle scene")
+		return
+	for key in scene.views:
+		if String(key).begins_with(args.get("closeup", "party")):
+			var view: CombatantView = scene.views[key]
+			view.auto_tick = false
+			var skeleton := view._skeleton
+			if skeleton == null or view._head_bone < 0:
+				printerr("screenshot: --head_turn found no head bone")
+				return
+			var q := skeleton.get_bone_pose_rotation(view._head_bone)
+			skeleton.set_bone_pose_rotation(view._head_bone, q * Quaternion(Vector3.UP, deg_to_rad(float(args["head_turn"]))))
+			view._update_face_shadow()
+			if args.has("old_face"):  # the B15 look for comparison: the body shader, no light map, on the face meshes
+				for mesh in view._face_meshes:
+					var surface := view._skin.toon_preset.surface_for(String(mesh.name))
+					var old := ShaderMaterial.new()
+					old.shader = ToonLook.SHADER
+					old.set_shader_parameter("base_tex", surface.base)
+					old.set_shader_parameter("ramp_warm", surface.ramp_warm)
+					old.set_shader_parameter("ramp_cool", surface.ramp_cool)
+					old.set_shader_parameter("has_light_map", false)
+					old.set_shader_parameter("ramp_scale", view._skin.toon_preset.ramp_scale)
+					old.set_shader_parameter("ramp_offset", view._skin.toon_preset.ramp_offset)
+					mesh.set_surface_override_material(0, old)
+			if args.has("face_shadow_color"):  # trial value to make the shadow easy to see, not saved
+				for mesh in view._face_meshes:
+					(mesh.get_surface_override_material(0) as ShaderMaterial).set_shader_parameter("shadow_color", Color(args["face_shadow_color"]))
+			print("head_turn: %s forward=%s right=%s" % [key, view._face_meshes[0].get_instance_shader_parameter("head_forward"), view._face_meshes[0].get_instance_shader_parameter("head_right")])
+			break
+	if args.has("sun_yaw") and scene.has_node("Sun"):  # trial sun direction, not saved (the stage's own sun is behind Welt's right shoulder)
+		var sun := scene.get_node("Sun") as DirectionalLight3D
+		sun.rotation_degrees = Vector3(sun.rotation_degrees.x, float(args["sun_yaw"]), 0.0)
 	for i in 3:
 		await get_tree().process_frame
 

@@ -39,6 +39,8 @@ var _run_weapon_holder: Node3D
 var _overlay: StandardMaterial3D
 var _anchor_mult := 1.0  # the skin's body_scale: moves every height with the bigger body
 var _toon_meshes: Array[MeshInstance3D] = []  # meshes wearing the skin's toon preset (B15)
+var _face_meshes: Array[MeshInstance3D] = []  # the toon meshes on a FACE surface: they get the head's direction (B16)
+var _head_bone := -1  # index of the preset's head bone in _skeleton, -1 when there is none
 var _overlay_base := Color(1, 1, 1, 0)  # the phase tint the hit flash fades back to
 var _glow_light: OmniLight3D
 var _wobble: Tween
@@ -149,6 +151,7 @@ func _setup_model(model: Node3D) -> void:
 	_toon_meshes.clear()
 	if _skin != null and _skin.toon_preset != null:
 		_toon_meshes = ToonLook.apply(model.find_children("*", "MeshInstance3D", true, false), _skin.toon_preset)
+	_setup_face_shadow()
 	_overlay = StandardMaterial3D.new()
 	_overlay.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_overlay.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -529,6 +532,43 @@ func _process(delta: float) -> void:
 		tick(delta)
 
 
+## Remembers the face meshes and the head bone, and writes the head direction once (B16).
+func _setup_face_shadow() -> void:
+	_face_meshes.clear()
+	_head_bone = -1
+	if _skin == null or _skin.toon_preset == null:
+		return
+	var preset := _skin.toon_preset
+	for mesh in _toon_meshes:
+		var surface := preset.surface_for(String(mesh.name))
+		if surface != null and surface.kind == ToonSurface.Kind.FACE:
+			_face_meshes.append(mesh)
+	if _skeleton != null and not preset.head_bone.is_empty():
+		_head_bone = _skeleton.find_bone(preset.head_bone)
+	_update_face_shadow()
+
+
+## Gives the face meshes the head's world forward and right. Without a head bone the model's own
+## forward and right are used. Cheap, so it runs every tick, also while the body is held in hit-stop.
+func _update_face_shadow() -> void:
+	if _face_meshes.is_empty():
+		return
+	var preset := _skin.toon_preset
+	var forward: Vector3
+	var right: Vector3
+	if _skeleton != null and _head_bone >= 0:
+		var v := ToonLook.head_vectors(_skeleton, _head_bone, preset.head_forward_axis, preset.head_right_axis)
+		forward = v[0]
+		right = v[1]
+	else:
+		var basis := _model.global_transform.basis.orthonormalized()
+		forward = (basis * preset.head_forward_axis).normalized()
+		right = (basis * preset.head_right_axis).normalized()
+	for mesh in _face_meshes:
+		mesh.set_instance_shader_parameter("head_forward", forward)
+		mesh.set_instance_shader_parameter("head_right", right)
+
+
 ## One frame of this fighter's clock (B09, one clock for clip and cloth). `dt` is game time: the
 ## battle clock's slow motion already shrank it, and a paused tree does not call it. While a
 ## hit-stop holds the body, or the time factor is 0, neither the clip nor the skeleton advances
@@ -542,14 +582,17 @@ func tick(dt: float) -> void:
 		_tick_shake(dt)
 		if _freeze_left <= FREEZE_DONE_SECONDS:
 			_end_freeze()
+		_update_face_shadow()
 		return  # the frame the count runs out is still held
 	var step := dt * _time_factor
 	if step <= 0.0 or _anim == null:
+		_update_face_shadow()
 		return
 	_anim.advance(step)
 	_advance_wind(step)
 	if _skeleton != null:
 		_skeleton.advance(step)
+	_update_face_shadow()
 
 
 ## The wind on the cloth for this fighter's own clock: steady, or swinging as a sine when the

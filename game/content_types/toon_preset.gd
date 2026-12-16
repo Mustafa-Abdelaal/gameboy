@@ -3,10 +3,17 @@ extends Resource
 ## How one skin is shaded in the Honkai: Star Rail toon style (build item B15). Picked by
 ## SkinData.toon_preset; null keeps the model's own materials. One ToonSurface per mesh. The shader is
 ## game/battle/toon_body.gdshader and the code that applies it is ToonLook. Files: content/presentation/toon/.
-## Not here yet: outline and the head-bone face shadow (items B16 and B17).
+## The face shadow (B16) follows the head bone named below. Not here yet: outline (B17).
 
 @export var id: StringName
 @export var surfaces: Array[ToonSurface] = []
+
+@export_group("Head (face shadow)")
+## The skeleton bone whose turn steers the face shadow. Needed when any surface is a FACE.
+@export var head_bone: StringName
+## The head's forward and the character's own right, as axes in the head bone's own space.
+@export var head_forward_axis := Vector3.ZERO
+@export var head_right_axis := Vector3.ZERO
 
 @export_group("Shadow ramp")
 ## 1 reads the warm ramp, 0 the cool one, between them a blend.
@@ -27,6 +34,14 @@ extends Resource
 ## Where the base colour's alpha is above this, the surface glows (strength per surface).
 @export_range(0.0, 1.0) var emission_threshold := 0.5  # tune-ok
 @export var emission_tint: Color = Color.WHITE
+
+
+## True when any surface is a face.
+func has_face() -> bool:
+	for s in surfaces:
+		if s != null and s.kind == ToonSurface.Kind.FACE:
+			return true
+	return false
 
 
 ## The surface for the mesh called `mesh_name`, or null.
@@ -55,6 +70,13 @@ func validate() -> PackedStringArray:
 			out.append("%s: mesh name %s is used by two surfaces" % [label, s.mesh_name])
 		seen[s.mesh_name] = true
 		out.append_array(s.validate("%s, surface %s" % [label, s.mesh_name if not s.mesh_name.is_empty() else str(i)]))
+	if has_face():
+		if head_bone.is_empty():
+			out.append("%s: a face surface needs a head_bone" % label)
+		if head_forward_axis.length() < 0.001 or head_right_axis.length() < 0.001:  # tune-ok
+			out.append("%s: head_forward_axis and head_right_axis must not be zero" % label)
+		elif head_forward_axis.cross(head_right_axis).length() < 0.001 * head_forward_axis.length() * head_right_axis.length():  # tune-ok
+			out.append("%s: head_forward_axis and head_right_axis must not be parallel" % label)
 	if warm_amount < 0.0 or warm_amount > 1.0:
 		out.append("%s: warm_amount must be 0 to 1" % label)
 	if ramp_scale <= 0.0 or ramp_scale > 1.0:

@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Body_Warm_Ramp.png" id="bw"]
 [ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Body_Cool_Ramp.png" id="bc"]
 [ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Face_Color.png" id="fc"]
+[ext_resource type="Texture2D" path="res://assets/characters/welt/welt_M_180_Male_FaceMap_00.png" id="fm"]
 [ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Hair_Color.png" id="hc"]
 [ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Hair_LightMap.png" id="hl"]
 [ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Hair_Warm_Ramp.png" id="hw"]
@@ -53,6 +54,9 @@ kind = 2
 base = ExtResource("fc")
 ramp_warm = ExtResource("bw")
 ramp_cool = ExtResource("bc")
+face_map = ExtResource("fm")
+face_shadow_color = Color(0.875, 0.749, 0.776, 1)
+face_shadow_softness = 0.03
 rim_strength = 0.6
 
 [sub_resource type="Resource" id="sm"]
@@ -62,6 +66,10 @@ kind = 2
 base = ExtResource("fc")
 ramp_warm = ExtResource("bw")
 ramp_cool = ExtResource("bc")
+face_map = ExtResource("fm")
+face_shadow_color = Color(0.875, 0.749, 0.776, 1)
+face_shadow_softness = 0.03
+face_map_flip_u = true
 rim_strength = 0.6
 
 [sub_resource type="Resource" id="sw"]
@@ -79,4 +87,7 @@ spec_strength = PackedFloat32Array(0.2, 1.0, 0.6, 0, 0, 0, 0, 0)
 [resource]
 script = ExtResource("s_preset")
 id = "welt_toon"
+head_bone = &"Head"
+head_forward_axis = Vector3(0, 0, 1)
+head_right_axis = Vector3(-1, 0, 0)
 surfaces = Array[ExtResource("s_surface")]([SubResource("sb"), SubResource("sh"), SubResource("sf"), SubResource("sm"), SubResource("sw")])
