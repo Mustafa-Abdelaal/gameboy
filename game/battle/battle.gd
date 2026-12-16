@@ -758,6 +758,7 @@ func _announce_wave() -> void:
 ## Debug hot reload (F9): re-reads every file in content/ and restarts.
 func reload_content() -> void:
 	Content.reload()
+	ToonLook.clear_cache()  # reloaded presets are new objects; drop the old materials and textures
 	RunSetup.refresh(Content.registry)
 	restart()
 	if _tuning != null:

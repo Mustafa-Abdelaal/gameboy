@@ -61,6 +61,8 @@ func _run(args: Dictionary) -> void:
 		await scene.autoplay_finished
 	for i in frames:
 		await get_tree().process_frame
+	if args.has("closeup"):
+		await _force_closeup(scene, args)
 	if args.has("flash"):
 		await _force_flash(scene, args)
 	if args.has("react"):
@@ -100,6 +102,25 @@ func _force_flash(scene: Node, args: Dictionary) -> void:
 			print("flash: %s overlay=%s material=%s visible=%s" % [key, view._overlay != null, view._material != null, view.is_visible_in_tree()])
 			view.flash({}, tier)
 	for i in int(args.get("after", 0)):
+		await get_tree().process_frame
+
+
+## `--closeup=<key prefix>` (battle scenes): puts the camera in front of the first fighter whose key
+## starts with that prefix, looking at `--closeupheight=<m>` (default 1.45, about the head) from
+## `--closeupdist=<m>` (default 2.2) away, along the camera's own line of sight, then waits 3 frames (B15).
+func _force_closeup(scene: Node, args: Dictionary) -> void:
+	if scene == null or not "views" in scene or not "_director" in scene:
+		printerr("screenshot: --closeup needs a battle scene")
+		return
+	for key in scene.views:
+		if String(key).begins_with(args["closeup"]):
+			var view: CombatantView = scene.views[key]
+			var target := view.global_position + Vector3.UP * float(args.get("closeupheight", 1.45))
+			var from: Vector3 = scene._camera.global_position
+			var pos := target + (from - target).normalized() * float(args.get("closeupdist", 2.2))
+			scene._director.place_fixed(pos, target, scene.config.camera_fov)
+			break
+	for i in 3:
 		await get_tree().process_frame
 
 

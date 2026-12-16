@@ -37,6 +37,25 @@ enabled=PackedStringArray("res://addons/gdUnit4/plugin.cfg")
 
 import/blender/enabled=false
 
+[layer_names]
+
+3d_render/layer_2="toon_characters"
+
 [rendering]
 
 anti_aliasing/quality/msaa_3d=2
+
+[shader_globals]
+
+toon_rim_color={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+toon_rim_dir={
+"type": "vec3",
+"value": Vector3(0, 0, 1)
+}
+toon_ambient={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}

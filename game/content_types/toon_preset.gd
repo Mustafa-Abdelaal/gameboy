@@ -1,0 +1,74 @@
+class_name ToonPreset
+extends Resource
+## How one skin is shaded in the Honkai: Star Rail toon style (build item B15). Picked by
+## SkinData.toon_preset; null keeps the model's own materials. One ToonSurface per mesh. The shader is
+## game/battle/toon_body.gdshader and the code that applies it is ToonLook. Files: content/presentation/toon/.
+## Not here yet: outline and the head-bone face shadow (items B16 and B17).
+
+@export var id: StringName
+@export var surfaces: Array[ToonSurface] = []
+
+@export_group("Shadow ramp")
+## 1 reads the warm ramp, 0 the cool one, between them a blend.
+@export_range(0.0, 1.0) var warm_amount := 1.0
+## The shadow position is remapped to position x scale + offset before the ramp is read, so the
+## darkest shadow is not the ramp's very first column.
+@export_range(0.01, 1.0) var ramp_scale := 0.85  # tune-ok
+@export_range(0.0, 1.0) var ramp_offset := 0.15  # tune-ok
+## How much the sun's cast shadow darkens (0 = the shape never gets cast shadows).
+@export_range(0.0, 1.0) var shadow_receive := 1.0
+## Share of the stage's ambient colour added back (the engine's own ambient is off in this shader).
+@export var ambient_strength := 1.0
+
+@export_group("Rim and glow")
+## How far in from the edge the rim reaches (0 to 1 of the edge falloff) and how soft its inner edge is.
+@export_range(0.0, 1.0) var rim_width := 0.35  # tune-ok
+@export_range(0.001, 0.5) var rim_softness := 0.05  # tune-ok
+## Where the base colour's alpha is above this, the surface glows (strength per surface).
+@export_range(0.0, 1.0) var emission_threshold := 0.5  # tune-ok
+@export var emission_tint: Color = Color.WHITE
+
+
+## The surface for the mesh called `mesh_name`, or null.
+func surface_for(mesh_name: String) -> ToonSurface:
+	for s in surfaces:
+		if s != null and s.mesh_name == mesh_name:
+			return s
+	return null
+
+
+## Problems with this preset, one line each (empty = fine).
+func validate() -> PackedStringArray:
+	var out := PackedStringArray()
+	var label := "toon preset %s" % id
+	if id.is_empty():
+		out.append("toon preset: id is empty")
+	if surfaces.is_empty():
+		out.append("%s: no surfaces" % label)
+	var seen := {}
+	for i in surfaces.size():
+		var s := surfaces[i]
+		if s == null:
+			out.append("%s: surface %d is empty" % [label, i])
+			continue
+		if seen.has(s.mesh_name):
+			out.append("%s: mesh name %s is used by two surfaces" % [label, s.mesh_name])
+		seen[s.mesh_name] = true
+		out.append_array(s.validate("%s, surface %s" % [label, s.mesh_name if not s.mesh_name.is_empty() else str(i)]))
+	if warm_amount < 0.0 or warm_amount > 1.0:
+		out.append("%s: warm_amount must be 0 to 1" % label)
+	if ramp_scale <= 0.0 or ramp_scale > 1.0:
+		out.append("%s: ramp_scale must be above 0 and at most 1" % label)
+	if ramp_offset < 0.0 or ramp_offset > 1.0:
+		out.append("%s: ramp_offset must be 0 to 1" % label)
+	if ramp_scale + ramp_offset > 1.001:  # tune-ok
+		out.append("%s: ramp_scale + ramp_offset is above 1 (the ramp would be read past its end)" % label)
+	if shadow_receive < 0.0 or shadow_receive > 1.0:
+		out.append("%s: shadow_receive must be 0 to 1" % label)
+	if rim_width < 0.0 or rim_width > 1.0 or rim_softness <= 0.0 or rim_softness > 0.5:  # tune-ok
+		out.append("%s: rim_width must be 0 to 1 and rim_softness above 0 and at most 0.5" % label)
+	if emission_threshold < 0.0 or emission_threshold > 1.0:
+		out.append("%s: emission_threshold must be 0 to 1" % label)
+	if ambient_strength < 0.0:
+		out.append("%s: ambient_strength cannot be negative" % label)
+	return out

@@ -1,0 +1,87 @@
+extends GdUnitTestSuite
+## The toon look wiring (B15): Welt's meshes get the toon shader and layer and no overlay, the hit
+## flash goes through instance uniforms and fades back, a skin without a preset keeps the old path,
+## and the stage's rim light leaves the toon layer out. No look tests: the owner judges those.
+
+const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
+const CONFIG_PATH := "res://content/presentation/battle_presentation.tres"
+const STEP := 1.0 / 60.0
+const WAIT_LIMIT_MS := 8000  # test limit, not a game number
+
+
+func _make_view(character_path: String) -> CombatantView:
+	var data := load(character_path) as CharacterData
+	var view: CombatantView = VIEW_SCENE.instantiate()
+	view.auto_tick = false
+	add_child(view)
+	view.setup(Combatant.from_character(data, 0), load(CONFIG_PATH) as BattlePresentationConfig)
+	auto_free(view)
+	assert_object(view._model).is_not_null()
+	return view
+
+
+func _mesh(view: CombatantView, mesh_name: String) -> MeshInstance3D:
+	for m in view._model.find_children(mesh_name, "MeshInstance3D", true, false):
+		return m as MeshInstance3D
+	return null
+
+
+## The mesh's hit_flash instance value; 0 when it has never been written.
+func _flash_of(mesh: MeshInstance3D) -> float:
+	var v: Variant = mesh.get_instance_shader_parameter("hit_flash")
+	return 0.0 if v == null else float(v)
+
+
+func test_welt_body_and_hair_wear_the_toon_shader_on_the_toon_layer() -> void:
+	var view := _make_view("res://content/characters/welt.tres")
+	for mesh_name in ["Body", "Hair", "Face", "Face_Mask"]:
+		var mesh := _mesh(view, mesh_name)
+		assert_object(mesh).is_not_null()
+		assert_object(mesh.get_surface_override_material(0)).is_instanceof(ShaderMaterial)
+		assert_object(mesh.material_overlay).is_null()
+		assert_int(mesh.layers).is_equal(ToonLook.layer_mask())
+
+
+func test_the_same_preset_shares_its_materials_between_views() -> void:
+	var a := _make_view("res://content/characters/welt.tres")
+	var b := _make_view("res://content/characters/welt.tres")
+	assert_object(_mesh(a, "Body").get_surface_override_material(0)).is_same(_mesh(b, "Body").get_surface_override_material(0))
+
+
+func test_flash_raises_the_hit_flash_and_it_returns_to_zero() -> void:
+	var view := _make_view("res://content/characters/welt.tres")
+	var body := _mesh(view, "Body")
+	assert_float(_flash_of(body)).is_equal(0.0)
+	view.flash({}, FeedbackLibrary.Tier.HEAVY)
+	assert_float(_flash_of(body)).is_greater(0.0)
+	var start := Time.get_ticks_msec()
+	while _flash_of(body) > 0.0 and Time.get_ticks_msec() - start < WAIT_LIMIT_MS:
+		await get_tree().process_frame
+	assert_float(_flash_of(body)).is_equal(0.0)
+
+
+func test_a_skin_without_a_preset_keeps_its_tint_and_overlay() -> void:
+	var view := _make_view("res://content/characters/kiana.tres")
+	assert_object(view._skin.toon_preset).is_null()
+	assert_array(view._toon_meshes).is_empty()
+	for mesh in view._model.find_children("*", "MeshInstance3D", true, false):
+		var m := mesh as MeshInstance3D
+		assert_object(m.material_overlay).is_not_null()
+		assert_int(m.layers).is_equal(1)
+
+
+func test_the_rim_light_leaves_the_toon_layer_out() -> void:
+	var root := Node3D.new()
+	var env := WorldEnvironment.new()
+	var sun := DirectionalLight3D.new()
+	add_child(root)
+	add_child(env)
+	add_child(sun)
+	auto_free(root)
+	auto_free(env)
+	auto_free(sun)
+	var stage := load("res://content/stages/marsh.tres") as StageData
+	StageBuilder.build(stage, root, env, sun)
+	var rim := root.get_node("RimLight") as DirectionalLight3D
+	assert_int(rim.light_cull_mask & ToonLook.layer_mask()).is_equal(0)
+	assert_int(sun.light_cull_mask & ToonLook.layer_mask()).is_not_equal(0)

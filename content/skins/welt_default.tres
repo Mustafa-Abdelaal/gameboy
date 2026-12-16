@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://assets/weapons/welt_cane/welt_cane.tscn" id="w_cane"]
 [ext_resource type="Resource" path="res://content/presentation/welt_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_basic.tres" id="st_basic"]
+[ext_resource type="Resource" path="res://content/presentation/toon/welt_toon.tres" id="toon"]
 
 [resource]
 script = ExtResource("script")
@@ -12,6 +13,7 @@ id = &"welt_default"
 display_name = "Welt (Default)"
 model_scene = ExtResource("m")
 tint_model = false
+toon_preset = ExtResource("toon")
 anim_idle = &"imported/Ani_StandBy"
 anim_attack = &"imported/Ani_Skill01"
 anim_ultimate = &"imported/Ani_Ultimate"

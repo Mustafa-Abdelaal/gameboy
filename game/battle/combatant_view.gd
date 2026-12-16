@@ -38,6 +38,7 @@ var _own_right_holder: Node3D  # the skin's own right-hand weapon, hidden while 
 var _run_weapon_holder: Node3D
 var _overlay: StandardMaterial3D
 var _anchor_mult := 1.0  # the skin's body_scale: moves every height with the bigger body
+var _toon_meshes: Array[MeshInstance3D] = []  # meshes wearing the skin's toon preset (B15)
 var _overlay_base := Color(1, 1, 1, 0)  # the phase tint the hit flash fades back to
 var _glow_light: OmniLight3D
 var _wobble: Tween
@@ -144,12 +145,17 @@ func _setup_model(model: Node3D) -> void:
 	_skeleton = skeletons[0] as Skeleton3D if not skeletons.is_empty() else null
 	_attach_weapon(model)
 	_add_skirt_physics(model)
+	# Meshes the skin's toon preset covers get the toon shader (no overlay, own flash); the rest keep the overlay.
+	_toon_meshes.clear()
+	if _skin != null and _skin.toon_preset != null:
+		_toon_meshes = ToonLook.apply(model.find_children("*", "MeshInstance3D", true, false), _skin.toon_preset)
 	_overlay = StandardMaterial3D.new()
 	_overlay.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_overlay.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_overlay.albedo_color = Color(1, 1, 1, 0)
 	for mesh in model.find_children("*", "MeshInstance3D", true, false):
-		(mesh as MeshInstance3D).material_overlay = _overlay
+		if not _toon_meshes.has(mesh):
+			(mesh as MeshInstance3D).material_overlay = _overlay
 	if _anim != null:
 		# One clock for clip and cloth: tick() advances the clip, then the skeleton's helpers.
 		_anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
@@ -820,17 +826,35 @@ func flash(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT) ->
 	var hot := Color(_config.hit_flash_color.r * bright, _config.hit_flash_color.g * bright, _config.hit_flash_color.b * bright)
 	if _material == null:
 		play_hit(hit_info)
+		var toon := not _toon_meshes.is_empty()
+		if toon:
+			# Toon meshes flash through their instance uniforms, same hold and fade; the overlay is not on them.
+			var lin := hot.srgb_to_linear()
+			for mesh in _toon_meshes:
+				mesh.set_instance_shader_parameter("flash_color", Vector3(lin.r, lin.g, lin.b))
+			_set_toon_flash(alpha)
 		if _overlay != null:
 			_overlay.albedo_color = Color(hot, alpha)
-			tween.tween_interval(hold)
+		tween.tween_interval(hold)
+		if _overlay != null:
 			tween.tween_property(_overlay, "albedo_color", _overlay_base, fade)
-		else:
-			tween.tween_interval(hold + fade)
+		if toon:
+			if _overlay != null:
+				tween.parallel()  # fade together with the overlay
+			tween.tween_method(_set_toon_flash, alpha, 0.0, fade)
+		if not toon and _overlay == null:
+			tween.tween_interval(fade)
 		return tween
 	_material.albedo_color = hot
 	tween.tween_interval(hold)
 	tween.tween_property(_material, "albedo_color", _base_color, fade)
 	return tween
+
+
+## Sets the hit flash amount (0 none .. 1 full) on every toon mesh.
+func _set_toon_flash(amount: float) -> void:
+	for mesh in _toon_meshes:
+		mesh.set_instance_shader_parameter("hit_flash", amount)
 
 
 ## The boss look for phase `index` (0 = opening): a tint over the model and a colored light, from the skin's data.
@@ -841,6 +865,9 @@ func set_phase_look(index: int) -> void:
 	if not _skin.phase_tints.is_empty():
 		tint = _skin.phase_tints[mini(index, _skin.phase_tints.size() - 1)]
 	_overlay_base = tint
+	for mesh in _toon_meshes:
+		var lin := tint.srgb_to_linear()  # the shader mixes it into linear colour
+		mesh.set_instance_shader_parameter("tint", Vector4(lin.r, lin.g, lin.b, tint.a))
 	if _overlay != null:
 		_overlay.albedo_color = tint
 	elif _material != null:

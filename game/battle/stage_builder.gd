@@ -19,7 +19,10 @@ static func build(data: StageData, root: Node3D, world_env: WorldEnvironment, su
 		rim.light_energy = data.rim_energy
 		rim.light_specular = data.rim_specular
 		rim.rotation_degrees = Vector3(data.rim_angle_degrees.x, data.rim_angle_degrees.y, 0.0)
+		# Toon characters draw their own rim in the shader: this light skips their layer.
+		rim.light_cull_mask = 0xFFFFFFFF ^ ToonLook.layer_mask()  # tune-ok
 		root.add_child(rim)
+	ToonLook.set_stage_globals(data)
 	root.add_child(_floor(data))
 	for prop in data.props:
 		if prop != null:

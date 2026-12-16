@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="ToonPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/toon_preset.gd" id="s_preset"]
+[ext_resource type="Script" path="res://game/content_types/toon_surface.gd" id="s_surface"]
+[ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Body1_Color.png" id="b1c"]
+[ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Body1_LightMap.png" id="b1l"]
+[ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Body2_Color.png" id="b2c"]
+[ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Body2_LightMap.png" id="b2l"]
+[ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Body_Warm_Ramp.png" id="bw"]
+[ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Body_Cool_Ramp.png" id="bc"]
+[ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Face_Color.png" id="fc"]
+[ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Hair_Color.png" id="hc"]
+[ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Hair_LightMap.png" id="hl"]
+[ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Hair_Warm_Ramp.png" id="hw"]
+[ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Hair_Cool_Ramp.png" id="hcool"]
+[ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Weapon_LightMap.png" id="wl"]
+[ext_resource type="Texture2D" path="res://assets/characters/welt/welt_Avatar_Welt_00_Weapon_Ramp.png" id="wr"]
+[ext_resource type="Texture2D" path="res://assets/weapons/welt_cane/welt_cane_Avatar_Welt_00_Weapon_Color.png" id="wc"]
+
+[sub_resource type="Resource" id="sb"]
+script = ExtResource("s_surface")
+mesh_name = "Body"
+kind = 0
+base = ExtResource("b1c")
+light_map = ExtResource("b1l")
+ramp_warm = ExtResource("bw")
+ramp_cool = ExtResource("bc")
+base_2 = ExtResource("b2c")
+light_map_2 = ExtResource("b2l")
+spec_shininess = PackedFloat32Array(10, 2.9, 2.9, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 1.98, 1.98, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0.04, 0.04, 0.04, 0.04, 0.2, 0.6, 0.4, 0.04)
+spec_shininess_2 = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness_2 = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength_2 = PackedFloat32Array(0.04, 0.04, 0.04, 0.04, 0.2, 0.6, 0.4, 0.04)
+
+[sub_resource type="Resource" id="sh"]
+script = ExtResource("s_surface")
+mesh_name = "Hair"
+kind = 1
+base = ExtResource("hc")
+light_map = ExtResource("hl")
+ramp_warm = ExtResource("hw")
+ramp_cool = ExtResource("hcool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1)
+
+[sub_resource type="Resource" id="sf"]
+script = ExtResource("s_surface")
+mesh_name = "Face"
+kind = 2
+base = ExtResource("fc")
+ramp_warm = ExtResource("bw")
+ramp_cool = ExtResource("bc")
+rim_strength = 0.6
+
+[sub_resource type="Resource" id="sm"]
+script = ExtResource("s_surface")
+mesh_name = "Face_Mask"
+kind = 2
+base = ExtResource("fc")
+ramp_warm = ExtResource("bw")
+ramp_cool = ExtResource("bc")
+rim_strength = 0.6
+
+[sub_resource type="Resource" id="sw"]
+script = ExtResource("s_surface")
+mesh_name = "Weapon"
+kind = 0
+base = ExtResource("wc")
+light_map = ExtResource("wl")
+ramp_warm = ExtResource("wr")
+ramp_cool = ExtResource("wr")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(1.8, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8)
+spec_strength = PackedFloat32Array(0.2, 1.0, 0.6, 0, 0, 0, 0, 0)
+
+[resource]
+script = ExtResource("s_preset")
+id = "welt_toon"
+surfaces = Array[ExtResource("s_surface")]([SubResource("sb"), SubResource("sh"), SubResource("sf"), SubResource("sm"), SubResource("sw")])

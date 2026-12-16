@@ -44,9 +44,14 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 		if skin.skirt_physics != null:
 			for p in skin.skirt_physics.validate():
 				out.append("skin %s: %s" % [skin.id, p])
+		if skin.toon_preset != null:
+			out.append_array(_toon_skin_problems(skin))
 		for key in skin.move_effect_styles:
 			if not skin.move_effect_styles[key] is EffectStyle:
 				out.append("skin %s: move_effect_styles[%s] is not an EffectStyle" % [skin.id, key])
+	for res in registry.all_of(&"ToonPreset"):
+		for p in (res as ToonPreset).validate():
+			out.append("toon preset %s: %s" % [(res as ToonPreset).id, p])
 	var sound_keys := {}
 	for res in registry.all_of(&"AudioMap"):
 		for e in (res as AudioMap).sounds:
@@ -87,4 +92,25 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 	for res in registry.all_of(&"ClipMarks"):
 		for p in (res as ClipMarks).validate():
 			out.append(p)
+	return out
+
+
+## A skin's toon preset must name only meshes its model (or held weapons) really has, and the
+## model needs at least one match; otherwise the preset would silently do nothing.
+func _toon_skin_problems(skin: SkinData) -> Array[String]:
+	var out: Array[String] = []
+	var names := {}
+	for scene in [skin.model_scene, skin.weapon_scene, skin.offhand_weapon_scene]:
+		if scene == null:
+			continue
+		var root: Node = scene.instantiate()
+		for mesh in root.find_children("*", "MeshInstance3D", true, false):
+			names[String(mesh.name)] = true
+		root.free()
+	# The preset itself too: the registry never sees one with no id or one written inside the skin file.
+	for p in skin.toon_preset.validate():
+		out.append("skin %s: toon preset: %s" % [skin.id, p])
+	for surface in skin.toon_preset.surfaces:
+		if surface != null and not names.has(surface.mesh_name):
+			out.append("skin %s: toon preset surface '%s' matches no mesh in the model or weapons" % [skin.id, surface.mesh_name])
 	return out

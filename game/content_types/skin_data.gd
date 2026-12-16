@@ -63,6 +63,8 @@ extends Resource
 @export var timelines: Dictionary = {}
 ## Optional spring-bone physics for a skirt or cape (built by the battle view when set).
 @export var skirt_physics: SkirtPhysicsData
+## HSR-style toon shading for the model's meshes (build item B15). Null = the imported materials, as before.
+@export var toon_preset: ToonPreset
 ## Procedural motion for models without a skeleton.
 @export var motion_style: MotionStyle
 
