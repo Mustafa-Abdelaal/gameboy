@@ -1,0 +1,178 @@
+extends GdUnitTestSuite
+## Hit reaction (B12): while a hit-stop holds the target it jitters along the blow, an imported
+## model squashes and is knocked back, and everything returns exactly to rest. The real Welt view
+## with a model, its clock driven by hand (auto_tick off). Tweens (squash, knockback) run on real
+## frame time, so those checks wait for real frames and use loose limits.
+
+const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
+const CONFIG_PATH := "res://content/presentation/battle_presentation.tres"
+const STEP := 1.0 / 60.0
+## Test limits, not game numbers.
+const SAME := 0.0001
+const WAIT_LIMIT_MS := 8000
+const WARM_UP_FRAMES := 10
+const BLOW := Vector3(1, 0, 0)
+
+
+func _make_view() -> CombatantView:
+	var welt := load("res://content/characters/welt.tres") as CharacterData
+	var view: CombatantView = VIEW_SCENE.instantiate()
+	view.auto_tick = false
+	add_child(view)
+	view.setup(Combatant.from_character(welt, 0), load(CONFIG_PATH) as BattlePresentationConfig)
+	auto_free(view)
+	assert_object(view._model).is_not_null()
+	return view
+
+
+func _lib() -> FeedbackLibrary:
+	return (load(CONFIG_PATH) as BattlePresentationConfig).feedback
+
+
+func _hit(view: CombatantView, tier: int, frames: int) -> void:
+	view.freeze_body(frames * STEP)
+	view.react(_lib(), tier, BLOW, frames * STEP)
+
+
+func _offset(view: CombatantView) -> Vector3:
+	return view._reaction.position
+
+
+## Ticks `n` frames; returns the offsets seen after each.
+func _run(view: CombatantView, n: int) -> Array[Vector3]:
+	var seen: Array[Vector3] = []
+	for f in n:
+		view.tick(STEP)
+		await get_tree().process_frame
+		seen.append(_offset(view))
+	return seen
+
+
+## True when no freeze holds the view and its squash and push-back tweens have finished.
+func _settled(view: CombatantView) -> bool:
+	return not view._frozen and view._react_tweens.all(func(t: Tween) -> bool: return not t.is_valid())
+
+
+## Real frames (with the clock ticking) until `done` is true; returns the milliseconds it took.
+func _until(view: CombatantView, done: Callable) -> int:
+	var start := Time.get_ticks_msec()
+	while not done.call() and Time.get_ticks_msec() - start < WAIT_LIMIT_MS:
+		view.tick(STEP)
+		await get_tree().process_frame
+	return Time.get_ticks_msec() - start
+
+
+func test_target_shakes_during_the_freeze_and_is_still_after() -> void:
+	var view := _make_view()
+	var attacker := _make_view()
+	var frames := 12
+	_hit(view, FeedbackLibrary.Tier.HEAVY, frames)
+	var moved := 0
+	var peak := 0.0
+	for f in frames - 1:
+		view.tick(STEP)
+		attacker.tick(STEP)
+		await get_tree().process_frame
+		var off := _offset(view)
+		# The squash and the push-back hold during the freeze; the jitter is what changes.
+		var jitter := (off - view._knock).length()
+		peak = maxf(peak, jitter)
+		if jitter > SAME:
+			moved += 1
+		assert_vector(_offset(attacker)).is_equal(Vector3.ZERO)
+	assert_int(moved).is_greater(frames / 2)
+	assert_float(peak).is_less_equal(_lib().victim_shake(FeedbackLibrary.Tier.HEAVY) + SAME)
+	view.tick(STEP)  # the frame the count runs out
+	assert_vector(view._shake_offset).is_equal(Vector3.ZERO)
+	assert_vector(_offset(view)).is_equal(view._knock)
+	# The shake runs along the blow only.
+	assert_float(absf(view._shake_dir.dot(BLOW))).is_equal_approx(1.0, 0.001)
+
+
+func test_knockback_waits_for_the_freeze_then_reaches_the_distance_and_returns() -> void:
+	var view := _make_view()
+	var lib := _lib()
+	var tier := FeedbackLibrary.Tier.HEAVY
+	var frames := 20
+	_hit(view, tier, frames)
+	for f in frames - 2:
+		view.tick(STEP)
+		await get_tree().process_frame
+		assert_vector(view._knock).is_equal(Vector3.ZERO)
+	var reach := lib.knockback_metres(tier)
+	var peak := [0.0]
+	var track := func() -> bool:
+		peak[0] = maxf(peak[0], view._knock.length())
+		return view._knock.length() >= reach * 0.999 and not view._frozen
+	await _until(view, track)
+	assert_float(peak[0]).is_equal_approx(reach, 0.01)
+	await _until(view, _settled.bind(view))
+	assert_vector(_offset(view)).is_equal(Vector3.ZERO)
+	assert_vector(view._reaction.scale).is_equal(Vector3.ONE)
+
+
+func test_squash_is_full_in_the_freeze_and_gone_after_the_recover() -> void:
+	var view := _make_view()
+	var lib := _lib()
+	var tier := FeedbackLibrary.Tier.HEAVY
+	var model_rest := view._model.scale
+	_hit(view, tier, 6)
+	var full := lib.squash_amount(tier)
+	await _run(view, 3)
+	assert_float(view._reaction.scale.y).is_equal_approx(1.0 - full, 0.0001)
+	assert_float(view._reaction.scale.x).is_equal_approx(1.0 + full * 0.5, 0.0001)
+	await _until(view, _settled.bind(view))
+	assert_vector(view._reaction.scale).is_equal(Vector3.ONE)
+	assert_vector(view._model.scale).is_equal(model_rest)  # the model's own scale was never touched
+
+
+func test_slow_time_stretches_the_knockback() -> void:
+	var tier := FeedbackLibrary.Tier.LIGHT
+	var reach := _lib().knockback_metres(tier)
+	var fast := _make_view()
+	var slow := _make_view()
+	slow.set_time_factor(0.2)
+	for i in WARM_UP_FRAMES:  # loading the models makes a few long frames: let them pass first
+		await get_tree().process_frame
+	_hit(fast, tier, 1)
+	_hit(slow, tier, 1)
+	fast.tick(STEP)  # the freezes end
+	slow.tick(STEP)
+	# Both run side by side, so they share every frame's real time: count the frames each needs.
+	var fast_frames := 0
+	var slow_frames := 0
+	var guard := 0
+	while slow_frames == 0 and guard < 2000:
+		guard += 1
+		await get_tree().process_frame
+		if fast_frames == 0 and fast._knock.length() >= reach * 0.999:
+			fast_frames = guard
+		if slow._knock.length() >= reach * 0.999:
+			slow_frames = guard
+	var ratio := float(slow_frames) / float(maxi(fast_frames, 1))
+	print("B12 knockback to the distance: %d frames normal, %d frames at 0.2 (x%.1f)" % [fast_frames, slow_frames, ratio])
+	assert_int(fast_frames).is_greater(0)
+	assert_float(ratio).is_between(3.5, 7.0)
+
+
+func test_no_drift_after_three_hits_in_a_row() -> void:
+	var view := _make_view()
+	var rest_pos := view._model.position
+	var rest_scale := view._model.scale
+	var body_pos := view._body.position
+	_hit(view, FeedbackLibrary.Tier.HEAVY, 6)
+	await _run(view, 3)
+	_hit(view, FeedbackLibrary.Tier.CRIT, 8)  # lands during the previous reaction
+	await _run(view, 12)
+	_hit(view, FeedbackLibrary.Tier.LIGHT, 3)
+	await _run(view, 5)
+	await _until(view, _settled.bind(view))
+	assert_vector(_offset(view)).is_equal(Vector3.ZERO)
+	assert_vector(view._reaction.scale).is_equal(Vector3.ONE)
+	assert_vector(view._model.position).is_equal(rest_pos)
+	assert_vector(view._model.scale).is_equal(rest_scale)
+	assert_vector(view._body.position).is_equal(body_pos)
+
+
+func test_feedback_library_reaction_numbers_are_valid() -> void:
+	assert_array(_lib().validate()).is_empty()

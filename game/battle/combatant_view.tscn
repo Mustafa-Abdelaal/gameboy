@@ -13,7 +13,10 @@ albedo_color = Color(1, 1, 1, 1)
 [node name="CombatantView" type="Node3D"]
 script = ExtResource("1_view")
 
-[node name="Body" type="Node3D" parent="."]
+[node name="Reaction" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Body" type="Node3D" parent="Reaction"]
 unique_name_in_owner = true
 
 [node name="Ring" type="MeshInstance3D" parent="."]

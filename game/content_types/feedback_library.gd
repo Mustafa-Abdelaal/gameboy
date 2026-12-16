@@ -56,6 +56,57 @@ const FPS := 30  # tune-ok
 @export var ultimate_flash_hold_frames: int
 @export var ultimate_flash_fade_frames: int
 
+## Hit reaction on the target: it jitters along the blow while the hit-stop holds it, squashes, and is
+## knocked back (B12). Shake peaks and knockback are in metres, squash is a share of the height, and
+## frames are counted at 30 per second. Squash and knockback are for imported models only.
+@export_group("Hit reaction")
+## How fast the victim's jitter swings, in times per second (one value for every tier).
+@export var victim_shake_frequency: float
+## Frames the squash takes to spring back once the body moves again.
+@export var squash_recover_frames: int
+## Frames the knocked-back body takes to slide home again.
+@export var knockback_return_frames: int
+## How far the light hit shakes the target sideways at the start of the hit-stop, in metres.
+@export var light_victim_shake: float
+## How much the light hit squashes the model (0.1 = 10% shorter, a little wider).
+@export var light_squash: float
+## How far the light hit pushes the model back, in metres.
+@export var light_knockback: float
+## Frames the light hit takes to push the model back.
+@export var light_knockback_frames: int
+## How far the heavy hit shakes the target sideways at the start of the hit-stop, in metres.
+@export var heavy_victim_shake: float
+## How much the heavy hit squashes the model (0.1 = 10% shorter, a little wider).
+@export var heavy_squash: float
+## How far the heavy hit pushes the model back, in metres.
+@export var heavy_knockback: float
+## Frames the heavy hit takes to push the model back.
+@export var heavy_knockback_frames: int
+## How far the crit hit shakes the target sideways at the start of the hit-stop, in metres.
+@export var crit_victim_shake: float
+## How much the crit hit squashes the model (0.1 = 10% shorter, a little wider).
+@export var crit_squash: float
+## How far the crit hit pushes the model back, in metres.
+@export var crit_knockback: float
+## Frames the crit hit takes to push the model back.
+@export var crit_knockback_frames: int
+## How far the kill hit shakes the target sideways at the start of the hit-stop, in metres.
+@export var kill_victim_shake: float
+## How much the kill hit squashes the model (0.1 = 10% shorter, a little wider).
+@export var kill_squash: float
+## How far the kill hit pushes the model back, in metres.
+@export var kill_knockback: float
+## Frames the kill hit takes to push the model back.
+@export var kill_knockback_frames: int
+## How far the ultimate hit shakes the target sideways at the start of the hit-stop, in metres.
+@export var ultimate_victim_shake: float
+## How much the ultimate hit squashes the model (0.1 = 10% shorter, a little wider).
+@export var ultimate_squash: float
+## How far the ultimate hit pushes the model back, in metres.
+@export var ultimate_knockback: float
+## Frames the ultimate hit takes to push the model back.
+@export var ultimate_knockback_frames: int
+
 
 ## The tier of one landed hit (see the order in the class comment).
 func tier_for(is_kill: bool, is_ultimate: bool, is_crit: bool, is_heavy_move: bool, hit_tier: int) -> Tier:
@@ -152,6 +203,74 @@ func flash_fade_seconds(tier: Tier) -> float:
 	return float(flash_fade_frames(tier)) / float(FPS)
 
 
+## Peak sideways jitter of the target during the hit-stop, in metres.
+func victim_shake(tier: Tier) -> float:
+	match tier:
+		Tier.HEAVY:
+			return heavy_victim_shake
+		Tier.CRIT:
+			return crit_victim_shake
+		Tier.KILL:
+			return kill_victim_shake
+		Tier.ULTIMATE:
+			return ultimate_victim_shake
+	return light_victim_shake
+
+
+## How much the model squashes (share of its height).
+func squash_amount(tier: Tier) -> float:
+	match tier:
+		Tier.HEAVY:
+			return heavy_squash
+		Tier.CRIT:
+			return crit_squash
+		Tier.KILL:
+			return kill_squash
+		Tier.ULTIMATE:
+			return ultimate_squash
+	return light_squash
+
+
+## How far the model is pushed back, in metres.
+func knockback_metres(tier: Tier) -> float:
+	match tier:
+		Tier.HEAVY:
+			return heavy_knockback
+		Tier.CRIT:
+			return crit_knockback
+		Tier.KILL:
+			return kill_knockback
+		Tier.ULTIMATE:
+			return ultimate_knockback
+	return light_knockback
+
+
+## Frames the push-back takes.
+func knockback_frames_of(tier: Tier) -> int:
+	match tier:
+		Tier.HEAVY:
+			return heavy_knockback_frames
+		Tier.CRIT:
+			return crit_knockback_frames
+		Tier.KILL:
+			return kill_knockback_frames
+		Tier.ULTIMATE:
+			return ultimate_knockback_frames
+	return light_knockback_frames
+
+
+func squash_recover_seconds() -> float:
+	return float(squash_recover_frames) / float(FPS)
+
+
+func knockback_seconds(tier: Tier) -> float:
+	return float(knockback_frames_of(tier)) / float(FPS)
+
+
+func knockback_return_seconds() -> float:
+	return float(knockback_return_frames) / float(FPS)
+
+
 ## The tier called `tier_name` (light, heavy, crit, kill, ultimate), or -1.
 static func tier_from_name(tier_name: StringName) -> int:
 	return Tier.keys().find(String(tier_name).to_upper())
@@ -173,4 +292,18 @@ func validate() -> PackedStringArray:
 			out.append("feedback: flash alpha of tier %s must be between 0 and 1" % Tier.keys()[tier])
 		if flash_hold_frames(tier) < 0 or flash_fade_frames(tier) < 0:
 			out.append("feedback: flash hold and fade frames of tier %s must not be negative" % Tier.keys()[tier])
+	if victim_shake_frequency <= 0.0:
+		out.append("feedback: victim_shake_frequency must be above 0")
+	if squash_recover_frames < 1 or knockback_return_frames < 1:
+		out.append("feedback: squash_recover_frames and knockback_return_frames must be at least 1")
+	for tier in Tier.values():
+		var tn: String = Tier.keys()[tier]
+		if victim_shake(tier) < 0.0:
+			out.append("feedback: victim shake of tier %s must not be negative" % tn)
+		if squash_amount(tier) < 0.0 or squash_amount(tier) >= 0.5:  # tune-ok
+			out.append("feedback: squash of tier %s must be at least 0 and below 0.5" % tn)
+		if knockback_metres(tier) < 0.0:
+			out.append("feedback: knockback of tier %s must not be negative" % tn)
+		if knockback_frames_of(tier) < 1:
+			out.append("feedback: knockback frames of tier %s must be at least 1" % tn)
 	return out

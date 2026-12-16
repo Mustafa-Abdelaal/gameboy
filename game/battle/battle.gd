@@ -1540,7 +1540,9 @@ func _hit_stop(ev: BattleEvent, move: MoveData, forced_tier := -1) -> void:
 	var tier: FeedbackLibrary.Tier = _hit_tier(ev, move) if forced_tier < 0 else forced_tier
 	var seconds := lib.hitstop_seconds(tier)
 	views[ev.source.key].freeze_body(seconds)
-	views[ev.target.key].freeze_body(seconds)
+	var target_view: CombatantView = views[ev.target.key]
+	target_view.freeze_body(seconds)
+	target_view.react(lib, tier, target_view.global_position - views[ev.source.key].global_position, seconds)
 
 
 ## The feedback tier of one landed hit (kill, ultimate, crit, heavy or light).

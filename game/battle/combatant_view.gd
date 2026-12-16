@@ -48,6 +48,16 @@ var fx: EffectsPlayer
 ## before adding the view to the tree and call `tick()` by hand.
 var auto_tick := true
 
+var _shake_peak := 0.0  # metres, the victim jitter at the start of the freeze
+var _shake_total := 0.0  # game seconds of the freeze the jitter is spread over
+var _shake_time := 0.0  # game seconds of jitter played so far
+var _shake_frequency := 25.0  # tune-ok
+var _shake_dir := Vector3.RIGHT  # the blow in view space (unit length)
+var _shake_offset := Vector3.ZERO  # the jitter now, view space
+var _knock := Vector3.ZERO  # the push-back now, view space
+var _squash := 0.0  # the squash now (0 = none)
+var _react_tweens: Array[Tween] = []
+
 ## Clip names tried after the skin's own and the config's, per kind.
 const SMOOTHING_PATH := "res://content/animation_map/motion_smoothing.tres"
 ## Bone helpers (skeleton modifiers) run in child order under the skeleton. Every helper goes
@@ -65,6 +75,10 @@ const CLIP_ALIASES := {
 	&"ultimate": [],
 }
 
+## Carries the hit reaction (shake, knockback, squash) above the body, so it composes with the
+## body's own position and scale (placeholder motion, the skin's body_scale) and with the view's
+## own travel and size. Nothing else writes it.
+@onready var _reaction: Node3D = %Reaction
 @onready var _body: Node3D = %Body
 @onready var _ring: MeshInstance3D = %Ring
 @onready var _pick_shape: CollisionShape3D = %PickShape
@@ -519,6 +533,7 @@ func tick(dt: float) -> void:
 		return
 	if _frozen:
 		_freeze_left -= dt
+		_tick_shake(dt)
 		if _freeze_left <= FREEZE_DONE_SECONDS:
 			_end_freeze()
 		return  # the frame the count runs out is still held
@@ -569,7 +584,91 @@ func freeze_body(seconds: float) -> void:
 func _end_freeze() -> void:
 	_frozen = false
 	_freeze_left = 0.0
+	_shake_peak = 0.0
+	_shake_offset = Vector3.ZERO
+	_apply_reaction()
 	_apply_clock_to_tweens()
+
+
+## Hit reaction of the target (B12), called by the battle next to freeze_body(): while the hit-stop
+## holds the body it jitters along the blow (peak and decay to 0 by the end of the freeze, driven by
+## tick() so slow motion stretches it); an imported model also squashes and is knocked back, as clock
+## tweens that wait during the freeze. The numbers come from `lib` (feedback.tres) by `tier`.
+## `blow_dir` is the world direction of the blow (attacker to target). A kill leaves the body where
+## it was pushed (the defeat animation plays there and the body is hidden), no slide back.
+func react(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, freeze_seconds: float) -> void:
+	if lib == null or not is_inside_tree():
+		return
+	var flat := Vector3(blow_dir.x, 0.0, blow_dir.z)
+	if flat.length_squared() < 0.000001:  # tune-ok
+		flat = global_transform.basis.x
+	var local := global_transform.basis.inverse() * flat.normalized()
+	_shake_dir = local.normalized() if local.length_squared() > 0.000001 else Vector3.RIGHT  # tune-ok
+	var metres_per_unit := 1.0 / maxf(global_transform.basis.get_scale().x, 0.0001)  # tune-ok
+	if _frozen and freeze_seconds > 0.0:
+		_shake_peak = lib.victim_shake(tier) * metres_per_unit
+		_shake_total = freeze_seconds
+		_shake_time = 0.0
+		_shake_frequency = lib.victim_shake_frequency
+	if _model == null:
+		return
+	for t in _react_tweens:
+		if t.is_valid():
+			t.kill()
+	_react_tweens.clear()
+	_squash = lib.squash_amount(tier)
+	var squash_tween := _track_move(create_tween())
+	squash_tween.tween_method(_set_squash, _squash, 0.0, lib.squash_recover_seconds())
+	_react_tweens.append(squash_tween)
+	var push := _shake_dir * lib.knockback_metres(tier) * metres_per_unit
+	var knock_tween := _track_move(create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT))
+	knock_tween.tween_method(_set_knock, _knock, push, lib.knockback_seconds(tier))
+	if tier != FeedbackLibrary.Tier.KILL:
+		knock_tween.tween_method(_set_knock, push, Vector3.ZERO, lib.knockback_return_seconds()).set_ease(Tween.EASE_IN_OUT)
+	_react_tweens.append(knock_tween)
+	_apply_reaction()
+
+
+## Smooth deterministic jitter (two sines that never line up) along the blow, shrinking to 0.
+func _tick_shake(dt: float) -> void:
+	if _shake_peak <= 0.0 or _shake_total <= 0.0:
+		return
+	_shake_time += dt
+	var left := clampf(_freeze_left / _shake_total, 0.0, 1.0)
+	var wave := 0.65 * sin(TAU * _shake_frequency * _shake_time) + 0.35 * sin(TAU * _shake_frequency * 1.7 * _shake_time + 1.3)  # tune-ok
+	_shake_offset = _shake_dir * (_shake_peak * left * wave)
+	_apply_reaction()
+
+
+func _set_squash(value: float) -> void:
+	_squash = value
+	_apply_reaction()
+
+
+func _set_knock(value: Vector3) -> void:
+	_knock = value
+	_apply_reaction()
+
+
+## Writes the reaction node: position = push-back + jitter, scale = squash with the volume roughly held.
+func _apply_reaction() -> void:
+	if _reaction == null:
+		return
+	_reaction.position = _knock + _shake_offset
+	_reaction.scale = Vector3(1.0 + _squash * 0.5, 1.0 - _squash, 1.0 + _squash * 0.5)  # tune-ok
+
+
+## Drops any reaction at once (a teleport or a new battle position).
+func _reset_reaction() -> void:
+	for t in _react_tweens:
+		if t.is_valid():
+			t.kill()
+	_react_tweens.clear()
+	_knock = Vector3.ZERO
+	_squash = 0.0
+	_shake_peak = 0.0
+	_shake_offset = Vector3.ZERO
+	_apply_reaction()
 
 
 ## Remembers a movement tween so a hit-stop can hold it; a tween made during a freeze starts held.
@@ -638,6 +737,7 @@ func _build_capsule() -> void:
 func place(at: Vector3, look_target: Vector3) -> void:
 	home_position = at
 	position = at
+	_reset_reaction()
 	look_at(Vector3(look_target.x, at.y, look_target.z), Vector3.UP)
 	if _cloth_sim != null:
 		_cloth_sim.reset()  # a teleport: the cloth must not fly from the old spot

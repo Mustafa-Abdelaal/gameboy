@@ -63,6 +63,8 @@ func _run(args: Dictionary) -> void:
 		await get_tree().process_frame
 	if args.has("flash"):
 		await _force_flash(scene, args)
+	if args.has("react"):
+		await _force_react(scene, args)
 	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
 	if image == null or image.is_empty():
@@ -97,6 +99,42 @@ func _force_flash(scene: Node, args: Dictionary) -> void:
 			var view: CombatantView = scene.views[key]
 			print("flash: %s overlay=%s material=%s visible=%s" % [key, view._overlay != null, view._material != null, view.is_visible_in_tree()])
 			view.flash({}, tier)
+	for i in int(args.get("after", 0)):
+		await get_tree().process_frame
+
+
+## `--react=<light|heavy|crit|kill|ultimate>` (battle scenes): starts that tier's hit on the first
+## view whose key starts with `--reactwho=` (default `enemy`), hit by the first fighter of the other side: hit-stop,
+## flash and the hit reaction (shake, squash, knockback). `--slow=<x>` first slows the battle clock
+## to x (0.25 = quarter speed); `--after=<n>` frames pass before the capture (B12).
+func _force_react(scene: Node, args: Dictionary) -> void:
+	if scene == null or not "views" in scene or scene.config.feedback == null:
+		printerr("screenshot: --react needs a battle scene")
+		return
+	var tier := FeedbackLibrary.tier_from_name(StringName(args["react"]))
+	if tier < 0:
+		printerr("screenshot: unknown react tier %s" % args["react"])
+		return
+	var who: String = args.get("reactwho", "enemy")
+	var target: CombatantView = null
+	var source: CombatantView = null
+	for key in scene.views:
+		var view: CombatantView = scene.views[key]
+		if target == null and String(key).begins_with(who):
+			target = view
+		elif source == null and String(key).begins_with("enemy" if who.begins_with("party") else "party"):
+			source = view
+	if target == null or source == null:
+		printerr("screenshot: --react found no target or no attacker")
+		return
+	print("react: target %s model=%s skeleton=%s" % [target.key, target._model != null, target._skeleton != null])
+	if args.has("slow"):
+		scene._clock.set_speed(float(args["slow"]))
+	var lib: FeedbackLibrary = scene.config.feedback
+	var seconds := lib.hitstop_seconds(tier)
+	target.freeze_body(seconds)
+	target.react(lib, tier, target.global_position - source.global_position, seconds)
+	target.flash({}, tier)
 	for i in int(args.get("after", 0)):
 		await get_tree().process_frame
 
