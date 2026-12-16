@@ -135,6 +135,24 @@ func test_lookup_uses_the_default_for_the_archetype_and_a_skin_override_wins() -
 	assert_object(Content.registry.timeline_for(skin, move)).is_same(own)
 
 
+func test_the_shipped_light_heavy_and_ranged_archetypes_have_their_own_timelines() -> void:
+	var cases := [
+		[MoveData.Kind.BASIC, MoveData.Delivery.MELEE, "basic_melee"],
+		[MoveData.Kind.LIGHT, MoveData.Delivery.MELEE, "light_melee"],
+		[MoveData.Kind.HEAVY, MoveData.Delivery.MELEE, "heavy_melee"],
+		[MoveData.Kind.LIGHT, MoveData.Delivery.PROJECTILE, "light_projectile"],
+		[MoveData.Kind.HEAVY, MoveData.Delivery.PROJECTILE, "heavy_projectile"],
+	]
+	for c in cases:
+		var move := MoveData.new()
+		move.id = &"m"
+		move.kind = c[0]
+		move.delivery = c[1]
+		var tl := Content.registry.timeline_for(null, move)
+		assert_object(tl).is_not_null()
+		assert_str(String(tl.id)).is_equal(c[2])
+
+
 func test_no_timeline_for_an_archetype_without_one() -> void:
 	var move := MoveData.new()
 	move.kind = MoveData.Kind.HEAVY

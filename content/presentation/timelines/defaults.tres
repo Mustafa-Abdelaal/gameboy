@@ -2,10 +2,18 @@
 
 [ext_resource type="Script" path="res://game/content_types/timeline_set.gd" id="1"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/basic_melee.tres" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/light_melee.tres" id="3"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/heavy_melee.tres" id="4"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/light_projectile.tres" id="5"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/heavy_projectile.tres" id="6"]
 
 [resource]
 script = ExtResource("1")
 id = &"defaults"
 timelines = {
-&"basic_melee": ExtResource("2")
+&"basic_melee": ExtResource("2"),
+&"light_melee": ExtResource("3"),
+&"heavy_melee": ExtResource("4"),
+&"light_projectile": ExtResource("5"),
+&"heavy_projectile": ExtResource("6")
 }
