@@ -75,6 +75,8 @@ static func validate(resources: Array) -> PackedStringArray:
 		elif res is CameraShot or res is CameraMove or res is CameraKey:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
+		elif res is HudBoxes:
+			problems.append_array(res.validate())
 		elif res is FeedbackLibrary:
 			problems.append_array(res.validate())
 		elif res is MoveTimeline:

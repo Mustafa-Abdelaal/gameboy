@@ -4,7 +4,7 @@ extends Node
 ## Opens the scene (or keeps the main scene), waits n frames, saves the
 ## viewport as a PNG, and quits. With --autoplay the battle scene plays n
 ## actions by itself first (it reads the arg); the screenshot waits until
-## they are done, then waits the frames. Exit code 0 on success, 1 on failure.
+## they are done, then waits the frames. `--shot=<name>` cuts to that camera shot first (B20). Exit code 0 on success, 1 on failure.
 ## Used by tools/screenshot.sh for visual checks; needs a display (tools/screenshot.sh
 ## gives it an invisible one by default).
 ##
@@ -63,6 +63,8 @@ func _run(args: Dictionary) -> void:
 		await scene.autoplay_finished
 	for i in frames:
 		await get_tree().process_frame
+	if args.has("shot"):
+		await _force_shot(scene, args)
 	if args.has("closeup"):
 		await _force_closeup(scene, args)
 	if args.has("head_turn"):
@@ -84,6 +86,17 @@ func _run(args: Dictionary) -> void:
 		return
 	print("screenshot: saved %s" % out_path)
 	get_tree().quit(0)
+
+
+## `--shot=<camera shot name>` (battle scenes): cuts the camera to that shot of the rig for the acting
+## unit (as at the start of its turn) and waits 3 frames. Used for the idle framing stills (B20).
+func _force_shot(scene: Node, args: Dictionary) -> void:
+	if scene == null or not "_director" in scene or not "sim" in scene:
+		printerr("screenshot: --shot needs a battle scene")
+		return
+	scene._director.show_actor(scene.sim.current_actor(), StringName(args["shot"]), false)
+	for i in 3:
+		await get_tree().process_frame
 
 
 ## `--flash=<light|heavy|crit|kill|ultimate>` (battle scenes): forces that tier's hit flash on the

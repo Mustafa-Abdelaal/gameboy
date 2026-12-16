@@ -735,7 +735,8 @@ func _start_wave() -> void:
 	if autoplay_actions >= 0:
 		_autoplay_left = autoplay_actions
 		autoplay_actions = -1  # applies to the whole run, set once
-	_autoplaying = _autoplay_left > 0
+	# Rehearsal never takes a next turn, so autoplay there would wait forever (the capture tool hung on it).
+	_autoplaying = _autoplay_left > 0 and _rehearse_id == &""
 	_run_autoplayed = _run_autoplayed or _autoplaying
 	_set_fast(_autoplaying)
 	if _rehearse_id != &"":

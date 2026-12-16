@@ -104,7 +104,7 @@ Sizes are agent hours. "Digest" is the page with the full item text and its "doe
 |---|---|---|---|---|---|
 | B18 | Camera move keys: `CameraKey` and `CameraMove` resources, a `camera_move` cue, orbit paths, the six fixed shot names moved into data. May take two sessions. **Done 2026-12-17** | feel: camera move keys | Sonnet high effort, Opus review | 7 | Orbit around one party slot in rehearsal stays on its circle; shake and field-of-view kick still layer on top |
 | B19 | Basic attack whip-pan as the first camera move **Done 2026-12-17**; capture in `docs/research/captures/b19/` | feel: whip-pan | Sonnet | 2 | Capture strip of the basic attack |
-| B20 | Framing test with HUD boxes as data; fix the bad five-enemy framings; capture today's idle shot and the flatter candidate side by side | feel: framing test, idle framing | Sonnet | 3 | Test passes; two captures in `docs/research/captures/` for the owner |
+| B20 | Framing test with HUD boxes as data; fix the bad five-enemy framings; capture today's idle shot and the flatter candidate side by side **Done 2026-12-17**; captures in `docs/research/captures/b20/` | feel: framing test, idle framing | Sonnet | 3 | Test passes; two captures in `docs/research/captures/` for the owner |
 
 ### Stage 6: effects
 

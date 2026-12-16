@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/attack_track.tres" id="5"]
 [ext_resource type="Resource" path="res://content/presentation/camera/contact_punch.tres" id="6"]
 [ext_resource type="Resource" path="res://content/presentation/camera/enemy_turn.tres" id="7"]
+[ext_resource type="Resource" path="res://content/presentation/camera/idle_flat.tres" id="11"]
 [ext_resource type="Script" path="res://game/content_types/camera_shot.gd" id="8"]
 [ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="9"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/whip_pan.tres" id="10"]
@@ -19,7 +20,8 @@ shots = Dictionary[StringName, ExtResource("8")]({
 &"target_pick": ExtResource("4"),
 &"attack_track": ExtResource("5"),
 &"contact_punch": ExtResource("6"),
-&"enemy_turn": ExtResource("7")
+&"enemy_turn": ExtResource("7"),
+&"idle_flat": ExtResource("11")
 })
 moves = Dictionary[StringName, ExtResource("9")]({
 &"whip_pan": ExtResource("10")
