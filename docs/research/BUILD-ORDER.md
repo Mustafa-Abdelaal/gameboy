@@ -170,3 +170,4 @@ One line per wrong claim found while building, so the next item doesn't repeat i
 
 - Result 10: "the camera director has no shake cap". It caps the count at 8; only the strength is uncapped.
 - Digests: "re-export Welt on the owner's PC". The textures are already exported; see "Decisions settled here".
+- Result 02 (B21): "decode_particles.py decodes the particle dumps with the Unity 2019.4 layout". On the real Welt dump it decodes 0 of 1484 objects exactly (every ParticleSystem reads past the end of its file; every renderer has 128 to 188 spare bytes), for Unity versions 2017.4 to 2022.3. The game uses a changed layout, so B21 is blocked. The script is saved as `tools/hsr/decode_particles.py` for a later layout fix.
