@@ -1,0 +1,6518 @@
+{
+ "eff_avatar_welt_00_skill01_hit": {
+  "ParticleSystem/ParticleSystem#29860": {
+   "status": "exact",
+   "name": "liziline",
+   "game_object": -6044491353094327029,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.029999999329447746
+   },
+   "start_lifetime": {
+    "min": 0.25,
+    "max": 1.0
+   },
+   "start_speed": {
+    "min": 20.0,
+    "max": 1.0
+   },
+   "start_size": {
+    "min": 0.019999999552965164,
+    "max": 0.10000000149011612
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 20.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "ClampVelocityModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29871": {
+   "status": "exact",
+   "name": "glow",
+   "game_object": -8000392182519552580,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.30000001192092896
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 2.309999942779541
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.199,
+      0.8314
+     ],
+     [
+      0.2666,
+      0.7971
+     ],
+     [
+      0.3121,
+      0.8796
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.715,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.724,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29872": {
+   "status": "exact",
+   "name": "blackhole2noiserongjie",
+   "game_object": -8224103373441548806,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 1.0
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 1.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1152,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29880": {
+   "status": "exact",
+   "name": "Distortion",
+   "game_object": -3085774988334260717,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.20000000298023224
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 3.0
+   },
+   "max_particles": 4,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.4,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.075,
+      0.075,
+      0.075
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.003,
+      0.0
+     ],
+     [
+      0.35,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29887": {
+   "status": "exact",
+   "name": "shine2",
+   "game_object": 7809820278347261799,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.20000000298023224
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 6.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.2293,
+      0.8484
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29888": {
+   "status": "exact",
+   "name": "blackhole2",
+   "game_object": 8753376537464368111,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.5
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 3.1500000953674316
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.199,
+      0.8314
+     ],
+     [
+      0.2666,
+      0.7971
+     ],
+     [
+      0.3121,
+      0.8796
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29890": {
+   "status": "exact",
+   "name": "blackhole2noise2",
+   "game_object": -8853703690287995059,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.44999998807907104
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 10.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1152,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.168,
+      1.0
+     ],
+     [
+      0.362,
+      0.509
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29895": {
+   "status": "exact",
+   "name": "shine1",
+   "game_object": -830971916248362533,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.05000000074505806
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 2.4800000190734863
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29896": {
+   "status": "exact",
+   "name": "blackhole2noise1",
+   "game_object": -7642719212558129031,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.5
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 2.5
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1152,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.441,
+      0.102,
+      0.0,
+      0.065
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.168,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29903": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": 6002918955052364529,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.009999999776482582
+   },
+   "start_lifetime": {
+    "min": 0.25,
+    "max": 0.75
+   },
+   "start_speed": {
+    "min": 20.0,
+    "max": 1.0
+   },
+   "start_size": {
+    "min": 0.20000000298023224,
+    "max": 0.05000000074505806
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 30.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1995,
+      1.0
+     ],
+     [
+      0.438,
+      0.837
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.315,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule",
+    "ClampVelocityModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29911": {
+   "status": "exact",
+   "name": "blackhole2cloud1",
+   "game_object": 8444119305271412007,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.699999988079071
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "min": 0.75,
+    "max": 1.25
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 2.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.3805
+     ],
+     [
+      0.199,
+      0.8314
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "RotationModule"
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29864": {
+   "status": "exact",
+   "name": "shine1",
+   "game_object": -830971916248362533,
+   "render_mode": 0,
+   "materials": [
+    2073403646025471184
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29865": {
+   "status": "exact",
+   "name": "glow",
+   "game_object": -8000392182519552580,
+   "render_mode": 0,
+   "materials": [
+    -7040415418162865163
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29868": {
+   "status": "exact",
+   "name": "blackhole2",
+   "game_object": 8753376537464368111,
+   "render_mode": 4,
+   "materials": [
+    -4891988979580108535
+   ],
+   "mesh": -3511319985660661543,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29876": {
+   "status": "exact",
+   "name": "liziline",
+   "game_object": -6044491353094327029,
+   "render_mode": 5,
+   "materials": [
+    8894931700599481421,
+    8894931700599481421
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29882": {
+   "status": "exact",
+   "name": "blackhole2noiserongjie",
+   "game_object": -8224103373441548806,
+   "render_mode": 4,
+   "materials": [
+    6955413045396563879
+   ],
+   "mesh": -4100037136191109728,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29884": {
+   "status": "exact",
+   "name": "blackhole2noise2",
+   "game_object": -8853703690287995059,
+   "render_mode": 4,
+   "materials": [
+    -6846235565947820279
+   ],
+   "mesh": 2059705475890088838,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29885": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": 6002918955052364529,
+   "render_mode": 0,
+   "materials": [
+    8894931700599481421
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29891": {
+   "status": "exact",
+   "name": "blackhole2noise1",
+   "game_object": -7642719212558129031,
+   "render_mode": 4,
+   "materials": [
+    -1982643203631545606
+   ],
+   "mesh": -4100037136191109728,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29898": {
+   "status": "exact",
+   "name": "blackhole2cloud1",
+   "game_object": 8444119305271412007,
+   "render_mode": 4,
+   "materials": [
+    4646582651402896992
+   ],
+   "mesh": -1058473101584735609,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29904": {
+   "status": "exact",
+   "name": "Distortion",
+   "game_object": -3085774988334260717,
+   "render_mode": 4,
+   "materials": [
+    3058340863417304942
+   ],
+   "mesh": -8054539150509298100,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29905": {
+   "status": "exact",
+   "name": "shine2",
+   "game_object": 7809820278347261799,
+   "render_mode": 0,
+   "materials": [
+    -1385220120622004157
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  }
+ },
+ "eff_avatar_welt_00_skill01_hit_lod0": {
+  "ParticleSystem/ParticleSystem#29921": {
+   "status": "exact",
+   "name": "shine1",
+   "game_object": 8768959105486223219,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.05000000074505806
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 2.4800000190734863
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29923": {
+   "status": "exact",
+   "name": "blackhole2noise2",
+   "game_object": 7827248940552164398,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.44999998807907104
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 10.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1152,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.168,
+      1.0
+     ],
+     [
+      0.362,
+      0.509
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29929": {
+   "status": "exact",
+   "name": "shine2",
+   "game_object": -3386648578991721032,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.20000000298023224
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 6.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.2293,
+      0.8484
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29930": {
+   "status": "exact",
+   "name": "glow",
+   "game_object": 3543813123894841588,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.30000001192092896
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 2.309999942779541
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.199,
+      0.8314
+     ],
+     [
+      0.2666,
+      0.7971
+     ],
+     [
+      0.3121,
+      0.8796
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.715,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.724,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29931": {
+   "status": "exact",
+   "name": "liziline",
+   "game_object": -6343528329542042108,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.029999999329447746
+   },
+   "start_lifetime": {
+    "min": 0.25,
+    "max": 1.0
+   },
+   "start_speed": {
+    "min": 20.0,
+    "max": 1.0
+   },
+   "start_size": {
+    "min": 0.019999999552965164,
+    "max": 0.10000000149011612
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 20.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "ClampVelocityModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29935": {
+   "status": "exact",
+   "name": "Distortion",
+   "game_object": 4935840900139273091,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.20000000298023224
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 3.0
+   },
+   "max_particles": 4,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.4,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.075,
+      0.075,
+      0.075
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.003,
+      0.0
+     ],
+     [
+      0.35,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29942": {
+   "status": "exact",
+   "name": "blackhole2",
+   "game_object": -9068161536354146258,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.5
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 3.1500000953674316
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.199,
+      0.8314
+     ],
+     [
+      0.2666,
+      0.7971
+     ],
+     [
+      0.3121,
+      0.8796
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29949": {
+   "status": "exact",
+   "name": "blackhole2noiserongjie",
+   "game_object": 6754537847223146416,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 1.0
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 1.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1152,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29954": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": -1347891692740671036,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.009999999776482582
+   },
+   "start_lifetime": {
+    "min": 0.25,
+    "max": 0.75
+   },
+   "start_speed": {
+    "min": 20.0,
+    "max": 1.0
+   },
+   "start_size": {
+    "min": 0.20000000298023224,
+    "max": 0.05000000074505806
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 30.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1995,
+      1.0
+     ],
+     [
+      0.438,
+      0.837
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.315,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule",
+    "ClampVelocityModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29959": {
+   "status": "exact",
+   "name": "blackhole2noise1",
+   "game_object": -9133244583470050422,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.5
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 2.5
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1152,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.441,
+      0.102,
+      0.0,
+      0.065
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.168,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29961": {
+   "status": "exact",
+   "name": "blackhole2cloud1",
+   "game_object": 1701820354733205346,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.699999988079071
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "min": 0.75,
+    "max": 1.25
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 2.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.3805
+     ],
+     [
+      0.199,
+      0.8314
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "RotationModule"
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29914": {
+   "status": "exact",
+   "name": "liziline",
+   "game_object": -6343528329542042108,
+   "render_mode": 5,
+   "materials": [
+    8894931700599481421,
+    8894931700599481421
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29915": {
+   "status": "exact",
+   "name": "shine1",
+   "game_object": 8768959105486223219,
+   "render_mode": 0,
+   "materials": [
+    2073403646025471184
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29920": {
+   "status": "exact",
+   "name": "blackhole2noise2",
+   "game_object": 7827248940552164398,
+   "render_mode": 4,
+   "materials": [
+    -6846235565947820279
+   ],
+   "mesh": 2059705475890088838,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29922": {
+   "status": "exact",
+   "name": "shine2",
+   "game_object": -3386648578991721032,
+   "render_mode": 0,
+   "materials": [
+    -1385220120622004157
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29925": {
+   "status": "exact",
+   "name": "blackhole2cloud1",
+   "game_object": 1701820354733205346,
+   "render_mode": 4,
+   "materials": [
+    4646582651402896992
+   ],
+   "mesh": -1058473101584735609,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29932": {
+   "status": "exact",
+   "name": "blackhole2noiserongjie",
+   "game_object": 6754537847223146416,
+   "render_mode": 4,
+   "materials": [
+    6955413045396563879
+   ],
+   "mesh": -4100037136191109728,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29936": {
+   "status": "exact",
+   "name": "Distortion",
+   "game_object": 4935840900139273091,
+   "render_mode": 4,
+   "materials": [
+    3058340863417304942
+   ],
+   "mesh": -8054539150509298100,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29938": {
+   "status": "exact",
+   "name": "blackhole2noise1",
+   "game_object": -9133244583470050422,
+   "render_mode": 4,
+   "materials": [
+    -1982643203631545606
+   ],
+   "mesh": -4100037136191109728,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29950": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": -1347891692740671036,
+   "render_mode": 0,
+   "materials": [
+    8894931700599481421
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29955": {
+   "status": "exact",
+   "name": "glow",
+   "game_object": 3543813123894841588,
+   "render_mode": 0,
+   "materials": [
+    -7040415418162865163
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29957": {
+   "status": "exact",
+   "name": "blackhole2",
+   "game_object": -9068161536354146258,
+   "render_mode": 4,
+   "materials": [
+    -4891988979580108535
+   ],
+   "mesh": -3511319985660661543,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  }
+ },
+ "eff_avatar_welt_00_skill01_hit_lod1": {
+  "ParticleSystem/ParticleSystem#29969": {
+   "status": "exact",
+   "name": "blackhole2noise1",
+   "game_object": -595361128314746665,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.5
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 2.5
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1152,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.441,
+      0.102,
+      0.0,
+      0.065
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.168,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29975": {
+   "status": "exact",
+   "name": "blackhole2noise2",
+   "game_object": -8199855879666350376,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.44999998807907104
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 10.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1152,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.168,
+      1.0
+     ],
+     [
+      0.362,
+      0.509
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29977": {
+   "status": "exact",
+   "name": "blackhole2noiserongjie",
+   "game_object": -4899788248971859442,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 1.0
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 1.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1152,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29979": {
+   "status": "exact",
+   "name": "blackhole2cloud1",
+   "game_object": 2638451743068285958,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.699999988079071
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "min": 0.75,
+    "max": 1.25
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 2.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.3805
+     ],
+     [
+      0.199,
+      0.8314
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "RotationModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#29981": {
+   "status": "exact",
+   "name": "blackhole2",
+   "game_object": -2705454834399768377,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.5
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 3.1500000953674316
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.199,
+      0.8314
+     ],
+     [
+      0.2666,
+      0.7971
+     ],
+     [
+      0.3121,
+      0.8796
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule"
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29971": {
+   "status": "exact",
+   "name": "blackhole2noise2",
+   "game_object": -8199855879666350376,
+   "render_mode": 4,
+   "materials": [
+    -6846235565947820279
+   ],
+   "mesh": 2059705475890088838,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29974": {
+   "status": "exact",
+   "name": "blackhole2noise1",
+   "game_object": -595361128314746665,
+   "render_mode": 4,
+   "materials": [
+    -1982643203631545606
+   ],
+   "mesh": -4100037136191109728,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29983": {
+   "status": "exact",
+   "name": "blackhole2",
+   "game_object": -2705454834399768377,
+   "render_mode": 4,
+   "materials": [
+    -4891988979580108535
+   ],
+   "mesh": -3511319985660661543,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29985": {
+   "status": "exact",
+   "name": "blackhole2noiserongjie",
+   "game_object": -4899788248971859442,
+   "render_mode": 4,
+   "materials": [
+    6955413045396563879
+   ],
+   "mesh": -4100037136191109728,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29987": {
+   "status": "exact",
+   "name": "blackhole2cloud1",
+   "game_object": 2638451743068285958,
+   "render_mode": 4,
+   "materials": [
+    4646582651402896992
+   ],
+   "mesh": -1058473101584735609,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  }
+ },
+ "eff_avatar_welt_00_skill01_start01": {
+  "ParticleSystem/ParticleSystem#30086": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": 1266764170047792054,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7900000214576721
+   },
+   "start_lifetime": {
+    "min": 0.5,
+    "max": 1.0
+   },
+   "start_speed": {
+    "min": 5.0,
+    "max": 1.0
+   },
+   "start_size": {
+    "min": 0.019999999552965164,
+    "max": 0.05000000074505806
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 20.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "VelocityModule",
+    "ClampVelocityModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30087": {
+   "status": "exact",
+   "name": "glowblend",
+   "game_object": -6740451185304312726,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7900000214576721
+   },
+   "start_lifetime": {
+    "const": 0.30000001192092896
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 3.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": "off",
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.168,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30093": {
+   "status": "exact",
+   "name": "light",
+   "game_object": -192549220310512920,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7200000286102295
+   },
+   "start_lifetime": {
+    "const": 0.20000000298023224
+   },
+   "start_speed": {
+    "const": 0.10000000149011612
+   },
+   "start_size": {
+    "const": 0.30000001192092896
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 2.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.3251,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.168,
+      0.667,
+      0.429,
+      1.0
+     ],
+     [
+      0.262,
+      0.113,
+      0.0,
+      0.0
+     ],
+     [
+      0.444,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.588,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.644,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.812,
+      0.094,
+      0.0,
+      0.0
+     ],
+     [
+      0.856,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.156,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule",
+    "UVModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30096": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": 6126153541364915487,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7200000286102295
+   },
+   "start_lifetime": {
+    "min": 1.0,
+    "max": 1.5
+   },
+   "start_speed": {
+    "const": 0.20000000298023224
+   },
+   "start_size": {
+    "min": 0.019999999552965164,
+    "max": 0.009999999776482582
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 50.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "NoiseModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30102": {
+   "status": "exact",
+   "name": "liziline2",
+   "game_object": -6343642303149133643,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7900000214576721
+   },
+   "start_lifetime": {
+    "min": 0.5,
+    "max": 0.30000001192092896
+   },
+   "start_speed": {
+    "min": 10.0,
+    "max": 1.0
+   },
+   "start_size": {
+    "min": 0.019999999552965164,
+    "max": 0.05000000074505806
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 10.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "VelocityModule",
+    "ClampVelocityModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30111": {
+   "status": "exact",
+   "name": "baodian",
+   "game_object": -5136892828727900187,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7900000214576721
+   },
+   "start_lifetime": {
+    "const": 0.30000001192092896
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 3.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.168,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30118": {
+   "status": "exact",
+   "name": "glow",
+   "game_object": 7372051995208539921,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7900000214576721
+   },
+   "start_lifetime": {
+    "const": 0.30000001192092896
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 3.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.043
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.456,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.487,
+      0.0,
+      0.623
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.168,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30084": {
+   "status": "exact",
+   "name": "liziline2",
+   "game_object": -6343642303149133643,
+   "render_mode": 5,
+   "materials": [
+    8894931700599481421,
+    8894931700599481421
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30089": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": 6126153541364915487,
+   "render_mode": 0,
+   "materials": [
+    1287932087210732504
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30100": {
+   "status": "exact",
+   "name": "light",
+   "game_object": -192549220310512920,
+   "render_mode": 1,
+   "materials": [
+    -6460818518149149603
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30101": {
+   "status": "exact",
+   "name": "baodian",
+   "game_object": -5136892828727900187,
+   "render_mode": 2,
+   "materials": [
+    -6495781009987071588
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30103": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": 1266764170047792054,
+   "render_mode": 1,
+   "materials": [
+    8894931700599481421
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30115": {
+   "status": "exact",
+   "name": "glowblend",
+   "game_object": -6740451185304312726,
+   "render_mode": 2,
+   "materials": [
+    1785401858694864059
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30120": {
+   "status": "exact",
+   "name": "glow",
+   "game_object": 7372051995208539921,
+   "render_mode": 0,
+   "materials": [
+    -6602781486082244981
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  }
+ },
+ "eff_avatar_welt_00_skill01_start01_lod0": {
+  "ParticleSystem/ParticleSystem#30124": {
+   "status": "exact",
+   "name": "glow",
+   "game_object": 199649196010746635,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7900000214576721
+   },
+   "start_lifetime": {
+    "const": 0.30000001192092896
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 3.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.043
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.456,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.487,
+      0.0,
+      0.623
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.168,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30129": {
+   "status": "exact",
+   "name": "glowblend",
+   "game_object": 1671086358149072567,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7900000214576721
+   },
+   "start_lifetime": {
+    "const": 0.30000001192092896
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 3.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": "off",
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.168,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30138": {
+   "status": "exact",
+   "name": "baodian",
+   "game_object": 7227208343928341944,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7900000214576721
+   },
+   "start_lifetime": {
+    "const": 0.30000001192092896
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 3.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.168,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30144": {
+   "status": "exact",
+   "name": "liziline2",
+   "game_object": -377472752839250689,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7900000214576721
+   },
+   "start_lifetime": {
+    "min": 0.5,
+    "max": 0.30000001192092896
+   },
+   "start_speed": {
+    "min": 10.0,
+    "max": 1.0
+   },
+   "start_size": {
+    "min": 0.019999999552965164,
+    "max": 0.05000000074505806
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 10.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "VelocityModule",
+    "ClampVelocityModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30150": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": 2531346591271994878,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7200000286102295
+   },
+   "start_lifetime": {
+    "min": 1.0,
+    "max": 1.5
+   },
+   "start_speed": {
+    "const": 0.20000000298023224
+   },
+   "start_size": {
+    "min": 0.019999999552965164,
+    "max": 0.009999999776482582
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 50.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "NoiseModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30155": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": 7260623713236301818,
+   "duration": 5.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7900000214576721
+   },
+   "start_lifetime": {
+    "min": 0.5,
+    "max": 1.0
+   },
+   "start_speed": {
+    "min": 5.0,
+    "max": 1.0
+   },
+   "start_size": {
+    "min": 0.019999999552965164,
+    "max": 0.05000000074505806
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 20.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "VelocityModule",
+    "ClampVelocityModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30156": {
+   "status": "exact",
+   "name": "light",
+   "game_object": -2598586723260959067,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7200000286102295
+   },
+   "start_lifetime": {
+    "const": 0.20000000298023224
+   },
+   "start_speed": {
+    "const": 0.10000000149011612
+   },
+   "start_size": {
+    "const": 0.30000001192092896
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 2.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.3251,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.168,
+      0.667,
+      0.429,
+      1.0
+     ],
+     [
+      0.262,
+      0.113,
+      0.0,
+      0.0
+     ],
+     [
+      0.444,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.588,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.644,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.812,
+      0.094,
+      0.0,
+      0.0
+     ],
+     [
+      0.856,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.156,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule",
+    "UVModule"
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30122": {
+   "status": "exact",
+   "name": "glowblend",
+   "game_object": 1671086358149072567,
+   "render_mode": 2,
+   "materials": [
+    1785401858694864059
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30125": {
+   "status": "exact",
+   "name": "glow",
+   "game_object": 199649196010746635,
+   "render_mode": 0,
+   "materials": [
+    -6602781486082244981
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30127": {
+   "status": "exact",
+   "name": "baodian",
+   "game_object": 7227208343928341944,
+   "render_mode": 2,
+   "materials": [
+    -6495781009987071588
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30128": {
+   "status": "exact",
+   "name": "light",
+   "game_object": -2598586723260959067,
+   "render_mode": 1,
+   "materials": [
+    -6460818518149149603
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30135": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": 2531346591271994878,
+   "render_mode": 0,
+   "materials": [
+    1287932087210732504
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30145": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": 7260623713236301818,
+   "render_mode": 1,
+   "materials": [
+    8894931700599481421
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30154": {
+   "status": "exact",
+   "name": "liziline2",
+   "game_object": -377472752839250689,
+   "render_mode": 5,
+   "materials": [
+    8894931700599481421,
+    8894931700599481421
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  }
+ },
+ "eff_avatar_welt_00_skill01_start01_lod1": {
+  "ParticleSystem/ParticleSystem#30172": {
+   "status": "exact",
+   "name": "baodian",
+   "game_object": -141158650022805791,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7900000214576721
+   },
+   "start_lifetime": {
+    "const": 0.30000001192092896
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 3.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.168,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30175": {
+   "status": "exact",
+   "name": "light",
+   "game_object": 6858772442580907825,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.7200000286102295
+   },
+   "start_lifetime": {
+    "const": 0.20000000298023224
+   },
+   "start_speed": {
+    "const": 0.10000000149011612
+   },
+   "start_size": {
+    "const": 0.30000001192092896
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 2.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.3251,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.168,
+      0.667,
+      0.429,
+      1.0
+     ],
+     [
+      0.262,
+      0.113,
+      0.0,
+      0.0
+     ],
+     [
+      0.444,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.588,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.644,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.812,
+      0.094,
+      0.0,
+      0.0
+     ],
+     [
+      0.856,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.156,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule",
+    "UVModule"
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30167": {
+   "status": "exact",
+   "name": "baodian",
+   "game_object": -141158650022805791,
+   "render_mode": 2,
+   "materials": [
+    -6495781009987071588
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30168": {
+   "status": "exact",
+   "name": "light",
+   "game_object": 6858772442580907825,
+   "render_mode": 1,
+   "materials": [
+    -6460818518149149603
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  }
+ },
+ "eff_avatar_welt_00_skill01_start02": {
+  "ParticleSystem/ParticleSystem#30180": {
+   "status": "exact",
+   "name": "shine",
+   "game_object": -5933688646125813444,
+   "duration": 0.5,
+   "loop": false,
+   "start_delay": {
+    "const": 0.15000000596046448
+   },
+   "start_lifetime": {
+    "const": 0.25
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 6.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 4.0
+   },
+   "bursts": [],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.043
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.264,
+      0.0,
+      0.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.168,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30191": {
+   "status": "exact",
+   "name": "shine1",
+   "game_object": 2569303612398293260,
+   "duration": 0.5,
+   "loop": false,
+   "start_delay": {
+    "const": 0.20000000298023224
+   },
+   "start_lifetime": {
+    "const": 0.20000000298023224
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 1.5
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 4.0
+   },
+   "bursts": [],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.043
+     ],
+     [
+      0.6182,
+      0.9118
+     ],
+     [
+      0.9982,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.259,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.453,
+      0.415,
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30201": {
+   "status": "exact",
+   "name": "lighting",
+   "game_object": 2766801495656236937,
+   "duration": 0.25,
+   "loop": false,
+   "start_delay": {
+    "const": 0.20000000298023224
+   },
+   "start_lifetime": {
+    "min": 0.4000000059604645,
+    "max": 0.3499999940395355
+   },
+   "start_speed": {
+    "const": 0.0010000000474974513
+   },
+   "start_size": {
+    "min": 0.5,
+    "max": 0.4000000059604645
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 10.0
+   },
+   "bursts": [],
+   "size_over_lifetime": "off",
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.097,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.256,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.491,
+      0.711,
+      0.711,
+      0.711
+     ],
+     [
+      0.603,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.797,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.885,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.953,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.085,
+      1.0
+     ],
+     [
+      0.376,
+      1.0
+     ],
+     [
+      0.526,
+      1.0
+     ],
+     [
+      0.856,
+      1.0
+     ],
+     [
+      0.915,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "ColorModule",
+    "UVModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30202": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": 3419375572833745353,
+   "duration": 0.5,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "min": 0.5,
+    "max": 1.0
+   },
+   "start_speed": {
+    "min": 0.30000001192092896,
+    "max": 0.10000000149011612
+   },
+   "start_size": {
+    "min": 0.019999999552965164,
+    "max": 0.05000000074505806
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 20.0
+   },
+   "bursts": [],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "VelocityModule",
+    "ClampVelocityModule"
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30176": {
+   "status": "exact",
+   "name": "shine",
+   "game_object": -5933688646125813444,
+   "render_mode": 0,
+   "materials": [
+    -666329731432237010
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30185": {
+   "status": "exact",
+   "name": "shine1",
+   "game_object": 2569303612398293260,
+   "render_mode": 0,
+   "materials": [
+    61873384639524982
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30187": {
+   "status": "exact",
+   "name": "lighting",
+   "game_object": 2766801495656236937,
+   "render_mode": 0,
+   "materials": [
+    -3595452321418144122
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30196": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": 3419375572833745353,
+   "render_mode": 0,
+   "materials": [
+    8894931700599481421
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  }
+ },
+ "eff_avatar_welt_00_skill01_start02_lod0": {
+  "ParticleSystem/ParticleSystem#30205": {
+   "status": "exact",
+   "name": "shine1",
+   "game_object": 9100716607033994011,
+   "duration": 0.5,
+   "loop": false,
+   "start_delay": {
+    "const": 0.20000000298023224
+   },
+   "start_lifetime": {
+    "const": 0.20000000298023224
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 1.5
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 4.0
+   },
+   "bursts": [],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.043
+     ],
+     [
+      0.6182,
+      0.9118
+     ],
+     [
+      0.9982,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.259,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.453,
+      0.415,
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30206": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": -6299662070402564782,
+   "duration": 0.5,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "min": 0.5,
+    "max": 1.0
+   },
+   "start_speed": {
+    "min": 0.30000001192092896,
+    "max": 0.10000000149011612
+   },
+   "start_size": {
+    "min": 0.019999999552965164,
+    "max": 0.05000000074505806
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 20.0
+   },
+   "bursts": [],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "VelocityModule",
+    "ClampVelocityModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30217": {
+   "status": "exact",
+   "name": "shine",
+   "game_object": 4513600899517656976,
+   "duration": 0.5,
+   "loop": false,
+   "start_delay": {
+    "const": 0.15000000596046448
+   },
+   "start_lifetime": {
+    "const": 0.25
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 6.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 4.0
+   },
+   "bursts": [],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.043
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.264,
+      0.0,
+      0.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.168,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30227": {
+   "status": "exact",
+   "name": "lighting",
+   "game_object": 1348212322273542324,
+   "duration": 0.25,
+   "loop": false,
+   "start_delay": {
+    "const": 0.20000000298023224
+   },
+   "start_lifetime": {
+    "min": 0.4000000059604645,
+    "max": 0.3499999940395355
+   },
+   "start_speed": {
+    "const": 0.0010000000474974513
+   },
+   "start_size": {
+    "min": 0.5,
+    "max": 0.4000000059604645
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 10.0
+   },
+   "bursts": [],
+   "size_over_lifetime": "off",
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.097,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.256,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.491,
+      0.711,
+      0.711,
+      0.711
+     ],
+     [
+      0.603,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.797,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.885,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.953,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.085,
+      1.0
+     ],
+     [
+      0.376,
+      1.0
+     ],
+     [
+      0.526,
+      1.0
+     ],
+     [
+      0.856,
+      1.0
+     ],
+     [
+      0.915,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "ColorModule",
+    "UVModule"
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30213": {
+   "status": "exact",
+   "name": "lighting",
+   "game_object": 1348212322273542324,
+   "render_mode": 0,
+   "materials": [
+    -3595452321418144122
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30216": {
+   "status": "exact",
+   "name": "shine",
+   "game_object": 4513600899517656976,
+   "render_mode": 0,
+   "materials": [
+    -666329731432237010
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30221": {
+   "status": "exact",
+   "name": "shine1",
+   "game_object": 9100716607033994011,
+   "render_mode": 0,
+   "materials": [
+    61873384639524982
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30222": {
+   "status": "exact",
+   "name": "lizi",
+   "game_object": -6299662070402564782,
+   "render_mode": 0,
+   "materials": [
+    8894931700599481421
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  }
+ },
+ "eff_avatar_welt_00_skill01_start02_lod1": {
+  "ParticleSystem/ParticleSystem#30232": {
+   "status": "exact",
+   "name": "lighting",
+   "game_object": 6811746812648790920,
+   "duration": 0.25,
+   "loop": false,
+   "start_delay": {
+    "const": 0.20000000298023224
+   },
+   "start_lifetime": {
+    "min": 0.4000000059604645,
+    "max": 0.3499999940395355
+   },
+   "start_speed": {
+    "const": 0.0010000000474974513
+   },
+   "start_size": {
+    "min": 0.5,
+    "max": 0.4000000059604645
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 10.0
+   },
+   "bursts": [],
+   "size_over_lifetime": "off",
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.097,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.256,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.491,
+      0.711,
+      0.711,
+      0.711
+     ],
+     [
+      0.603,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.797,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.885,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.953,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.085,
+      1.0
+     ],
+     [
+      0.376,
+      1.0
+     ],
+     [
+      0.526,
+      1.0
+     ],
+     [
+      0.856,
+      1.0
+     ],
+     [
+      0.915,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "ColorModule",
+    "UVModule"
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30238": {
+   "status": "exact",
+   "name": "lighting",
+   "game_object": 6811746812648790920,
+   "render_mode": 0,
+   "materials": [
+    -3595452321418144122
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ "eff_avatar_welt_00_skill01_start_hit": {
+  "ParticleSystem/ParticleSystem#29993": {
+   "status": "exact",
+   "name": "Distortion",
+   "game_object": -1706975954809116030,
+   "duration": 0.5,
+   "loop": false,
+   "start_delay": {
+    "const": 0.20000000298023224
+   },
+   "start_lifetime": {
+    "const": 0.20000000298023224
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 2.4000000953674316
+   },
+   "max_particles": 4,
+   "rate_over_time": {
+    "const": 7.0
+   },
+   "bursts": [],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.003,
+      0.0
+     ],
+     [
+      0.74,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30000": {
+   "status": "exact",
+   "name": "blackholeglow",
+   "game_object": -8223267415545931756,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.699999988079071
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "min": 0.7200000286102295,
+    "max": 1.350000023841858
+   },
+   "max_particles": 3,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 3.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.5,
+    "curve": [
+     [
+      0.0,
+      0.1818
+     ],
+     [
+      0.4918,
+      0.3419
+     ],
+     [
+      0.5982,
+      0.2402
+     ],
+     [
+      0.7211,
+      0.6429
+     ],
+     [
+      0.8793,
+      0.3669
+     ],
+     [
+      1.0,
+      0.8539
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "RotationModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30005": {
+   "status": "exact",
+   "name": "lighting02",
+   "game_object": -8642134298756921140,
+   "duration": 0.30000001192092896,
+   "loop": false,
+   "start_delay": {
+    "const": 0.30000001192092896
+   },
+   "start_lifetime": {
+    "min": 0.15000000596046448,
+    "max": 0.30000001192092896
+   },
+   "start_speed": {
+    "const": 9.999999747378752e-06
+   },
+   "start_size": {
+    "min": 0.5,
+    "max": 1.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 30.0
+   },
+   "bursts": [],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.2416,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.109,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.462,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.521,
+      0.113,
+      0.0,
+      0.0
+     ],
+     [
+      0.653,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.221,
+      0.0
+     ],
+     [
+      0.326,
+      1.0
+     ],
+     [
+      0.529,
+      1.0
+     ],
+     [
+      0.841,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule",
+    "UVModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30014": {
+   "status": "exact",
+   "name": "Ripple_Ring02",
+   "game_object": 2137442297546740501,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.699999988079071
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 2.200000047683716
+   },
+   "max_particles": 1,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.453,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.069,
+      0.0,
+      0.133
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.788,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30015": {
+   "status": "exact",
+   "name": "lighting",
+   "game_object": 4406763035550333483,
+   "duration": 0.25,
+   "loop": false,
+   "start_delay": {
+    "const": 0.20000000298023224
+   },
+   "start_lifetime": {
+    "min": 0.4000000059604645,
+    "max": 0.3499999940395355
+   },
+   "start_speed": {
+    "const": 0.0010000000474974513
+   },
+   "start_size": {
+    "min": 0.5,
+    "max": 2.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 10.0
+   },
+   "bursts": [],
+   "size_over_lifetime": "off",
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.097,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.256,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.491,
+      0.711,
+      0.711,
+      0.711
+     ],
+     [
+      0.603,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.797,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.885,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.953,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.085,
+      1.0
+     ],
+     [
+      0.376,
+      1.0
+     ],
+     [
+      0.526,
+      1.0
+     ],
+     [
+      0.856,
+      1.0
+     ],
+     [
+      0.915,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "ColorModule",
+    "UVModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30024": {
+   "status": "exact",
+   "name": "startlizi",
+   "game_object": 5648163664559555008,
+   "duration": 0.5,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "min": 0.25,
+    "max": 0.30000001192092896
+   },
+   "start_speed": {
+    "min": -10.0,
+    "max": -1.0
+   },
+   "start_size": {
+    "min": 0.019999999552965164,
+    "max": 0.20000000298023224
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 50.0
+   },
+   "bursts": [],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule",
+    "ClampVelocityModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30027": {
+   "status": "exact",
+   "name": "blackhole",
+   "game_object": -4220941589874805040,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.699999988079071
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "min": 0.5,
+    "max": 1.0
+   },
+   "max_particles": 3,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 3.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.5,
+    "curve": [
+     [
+      0.0,
+      0.1818
+     ],
+     [
+      0.4918,
+      0.3419
+     ],
+     [
+      0.5982,
+      0.2402
+     ],
+     [
+      0.7211,
+      0.6429
+     ],
+     [
+      0.8793,
+      0.3669
+     ],
+     [
+      1.0,
+      0.8539
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "RotationModule"
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29995": {
+   "status": "exact",
+   "name": "Distortion",
+   "game_object": -1706975954809116030,
+   "render_mode": 4,
+   "materials": [
+    3058340863417304942
+   ],
+   "mesh": -8054539150509298100,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29997": {
+   "status": "exact",
+   "name": "lighting02",
+   "game_object": -8642134298756921140,
+   "render_mode": 4,
+   "materials": [
+    -6634994061315591186
+   ],
+   "mesh": -6146816283473295778,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#29999": {
+   "status": "exact",
+   "name": "lighting",
+   "game_object": 4406763035550333483,
+   "render_mode": 0,
+   "materials": [
+    -3595452321418144122
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30007": {
+   "status": "exact",
+   "name": "Ripple_Ring02",
+   "game_object": 2137442297546740501,
+   "render_mode": 4,
+   "materials": [
+    2389295272790351183
+   ],
+   "mesh": 2998039669290923483,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30010": {
+   "status": "exact",
+   "name": "blackhole",
+   "game_object": -4220941589874805040,
+   "render_mode": 0,
+   "materials": [
+    -7911108372938476646
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30013": {
+   "status": "exact",
+   "name": "blackholeglow",
+   "game_object": -8223267415545931756,
+   "render_mode": 0,
+   "materials": [
+    -1358537630267235783
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30026": {
+   "status": "exact",
+   "name": "startlizi",
+   "game_object": 5648163664559555008,
+   "render_mode": 1,
+   "materials": [
+    8894931700599481421
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  }
+ },
+ "eff_avatar_welt_00_skill01_start_hit_lod0": {
+  "ParticleSystem/ParticleSystem#30029": {
+   "status": "exact",
+   "name": "blackhole",
+   "game_object": -8878691858309713431,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.699999988079071
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "min": 0.5,
+    "max": 1.0
+   },
+   "max_particles": 3,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 3.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.5,
+    "curve": [
+     [
+      0.0,
+      0.1818
+     ],
+     [
+      0.4918,
+      0.3419
+     ],
+     [
+      0.5982,
+      0.2402
+     ],
+     [
+      0.7211,
+      0.6429
+     ],
+     [
+      0.8793,
+      0.3669
+     ],
+     [
+      1.0,
+      0.8539
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "RotationModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30032": {
+   "status": "exact",
+   "name": "Distortion",
+   "game_object": -3579077782016417272,
+   "duration": 0.5,
+   "loop": false,
+   "start_delay": {
+    "const": 0.20000000298023224
+   },
+   "start_lifetime": {
+    "const": 0.20000000298023224
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 2.4000000953674316
+   },
+   "max_particles": 4,
+   "rate_over_time": {
+    "const": 7.0
+   },
+   "bursts": [],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.003,
+      0.0
+     ],
+     [
+      0.74,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30041": {
+   "status": "exact",
+   "name": "blackholeglow",
+   "game_object": 7703343161629847132,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.699999988079071
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "min": 0.7200000286102295,
+    "max": 1.350000023841858
+   },
+   "max_particles": 3,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 3.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.5,
+    "curve": [
+     [
+      0.0,
+      0.1818
+     ],
+     [
+      0.4918,
+      0.3419
+     ],
+     [
+      0.5982,
+      0.2402
+     ],
+     [
+      0.7211,
+      0.6429
+     ],
+     [
+      0.8793,
+      0.3669
+     ],
+     [
+      1.0,
+      0.8539
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "RotationModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30043": {
+   "status": "exact",
+   "name": "lighting",
+   "game_object": 6967017278481538185,
+   "duration": 0.25,
+   "loop": false,
+   "start_delay": {
+    "const": 0.20000000298023224
+   },
+   "start_lifetime": {
+    "min": 0.4000000059604645,
+    "max": 0.3499999940395355
+   },
+   "start_speed": {
+    "const": 0.0010000000474974513
+   },
+   "start_size": {
+    "min": 0.5,
+    "max": 2.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 10.0
+   },
+   "bursts": [],
+   "size_over_lifetime": "off",
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.097,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.256,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.491,
+      0.711,
+      0.711,
+      0.711
+     ],
+     [
+      0.603,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.797,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.885,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.953,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.085,
+      1.0
+     ],
+     [
+      0.376,
+      1.0
+     ],
+     [
+      0.526,
+      1.0
+     ],
+     [
+      0.856,
+      1.0
+     ],
+     [
+      0.915,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "ColorModule",
+    "UVModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30054": {
+   "status": "exact",
+   "name": "startlizi",
+   "game_object": -1697081793277095495,
+   "duration": 0.5,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "min": 0.25,
+    "max": 0.30000001192092896
+   },
+   "start_speed": {
+    "min": -10.0,
+    "max": -1.0
+   },
+   "start_size": {
+    "min": 0.019999999552965164,
+    "max": 0.20000000298023224
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 50.0
+   },
+   "bursts": [],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule",
+    "ClampVelocityModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30056": {
+   "status": "exact",
+   "name": "lighting02",
+   "game_object": 7677440444039465471,
+   "duration": 0.30000001192092896,
+   "loop": false,
+   "start_delay": {
+    "const": 0.30000001192092896
+   },
+   "start_lifetime": {
+    "min": 0.15000000596046448,
+    "max": 0.30000001192092896
+   },
+   "start_speed": {
+    "const": 9.999999747378752e-06
+   },
+   "start_size": {
+    "min": 0.5,
+    "max": 1.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 30.0
+   },
+   "bursts": [],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.2416,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.109,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.462,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.521,
+      0.113,
+      0.0,
+      0.0
+     ],
+     [
+      0.653,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.221,
+      0.0
+     ],
+     [
+      0.326,
+      1.0
+     ],
+     [
+      0.529,
+      1.0
+     ],
+     [
+      0.841,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule",
+    "UVModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30065": {
+   "status": "exact",
+   "name": "Ripple_Ring02",
+   "game_object": 2568396315605462902,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.699999988079071
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "const": 2.200000047683716
+   },
+   "max_particles": 1,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 1.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.453,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.069,
+      0.0,
+      0.133
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.788,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule"
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30031": {
+   "status": "exact",
+   "name": "lighting02",
+   "game_object": 7677440444039465471,
+   "render_mode": 4,
+   "materials": [
+    -6634994061315591186
+   ],
+   "mesh": -6146816283473295778,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30042": {
+   "status": "exact",
+   "name": "Ripple_Ring02",
+   "game_object": 2568396315605462902,
+   "render_mode": 4,
+   "materials": [
+    2389295272790351183
+   ],
+   "mesh": 2998039669290923483,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30045": {
+   "status": "exact",
+   "name": "blackhole",
+   "game_object": -8878691858309713431,
+   "render_mode": 0,
+   "materials": [
+    -7911108372938476646
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30047": {
+   "status": "exact",
+   "name": "startlizi",
+   "game_object": -1697081793277095495,
+   "render_mode": 1,
+   "materials": [
+    8894931700599481421
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30051": {
+   "status": "exact",
+   "name": "blackholeglow",
+   "game_object": 7703343161629847132,
+   "render_mode": 0,
+   "materials": [
+    -1358537630267235783
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30052": {
+   "status": "exact",
+   "name": "lighting",
+   "game_object": 6967017278481538185,
+   "render_mode": 0,
+   "materials": [
+    -3595452321418144122
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30053": {
+   "status": "exact",
+   "name": "Distortion",
+   "game_object": -3579077782016417272,
+   "render_mode": 4,
+   "materials": [
+    3058340863417304942
+   ],
+   "mesh": -8054539150509298100,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4
+   ]
+  }
+ },
+ "eff_avatar_welt_00_skill01_start_hit_lod1": {
+  "ParticleSystem/ParticleSystem#30066": {
+   "status": "exact",
+   "name": "blackhole",
+   "game_object": 1950748963593059475,
+   "duration": 1.0,
+   "loop": false,
+   "start_delay": {
+    "const": 0.0
+   },
+   "start_lifetime": {
+    "const": 0.699999988079071
+   },
+   "start_speed": {
+    "const": 0.0
+   },
+   "start_size": {
+    "min": 0.5,
+    "max": 1.0
+   },
+   "max_particles": 3,
+   "rate_over_time": {
+    "const": 0.0
+   },
+   "bursts": [
+    {
+     "time": 0.0,
+     "count": {
+      "const": 3.0
+     },
+     "cycles": 1,
+     "interval": 0.009999999776482582
+    }
+   ],
+   "size_over_lifetime": {
+    "scale": 1.5,
+    "curve": [
+     [
+      0.0,
+      0.1818
+     ],
+     [
+      0.4918,
+      0.3419
+     ],
+     [
+      0.5982,
+      0.2402
+     ],
+     [
+      0.7211,
+      0.6429
+     ],
+     [
+      0.8793,
+      0.3669
+     ],
+     [
+      1.0,
+      0.8539
+     ]
+    ]
+   },
+   "color_over_lifetime": "off",
+   "modules_on": [
+    "InitialModule",
+    "EmissionModule",
+    "SizeModule",
+    "RotationModule"
+   ]
+  },
+  "ParticleSystem/ParticleSystem#30077": {
+   "status": "exact",
+   "name": "lighting02",
+   "game_object": 5179381623828287240,
+   "duration": 0.30000001192092896,
+   "loop": false,
+   "start_delay": {
+    "const": 0.30000001192092896
+   },
+   "start_lifetime": {
+    "min": 0.15000000596046448,
+    "max": 0.30000001192092896
+   },
+   "start_speed": {
+    "const": 9.999999747378752e-06
+   },
+   "start_size": {
+    "min": 0.5,
+    "max": 1.0
+   },
+   "max_particles": 1000,
+   "rate_over_time": {
+    "const": 30.0
+   },
+   "bursts": [],
+   "size_over_lifetime": {
+    "scale": 1.0,
+    "curve": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.2416,
+      1.0
+     ]
+    ]
+   },
+   "color_over_lifetime": {
+    "state": 1,
+    "color_keys": [
+     [
+      0.109,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.462,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      0.521,
+      0.113,
+      0.0,
+      0.0
+     ],
+     [
+      0.653,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "alpha_keys": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.221,
+      0.0
+     ],
+     [
+      0.326,
+      1.0
+     ],
+     [
+      0.529,
+      1.0
+     ],
+     [
+      0.841,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "modules_on": [
+    "InitialModule",
+    "ShapeModule",
+    "EmissionModule",
+    "SizeModule",
+    "ColorModule",
+    "UVModule"
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30067": {
+   "status": "exact",
+   "name": "lighting02",
+   "game_object": 5179381623828287240,
+   "render_mode": 4,
+   "materials": [
+    -6634994061315591186
+   ],
+   "mesh": -6146816283473295778,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  },
+  "ParticleSystemRenderer/ParticleSystemRenderer#30070": {
+   "status": "exact",
+   "name": "blackhole",
+   "game_object": 1950748963593059475,
+   "render_mode": 0,
+   "materials": [
+    -7911108372938476646
+   ],
+   "mesh": 0,
+   "vertex_streams": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    34,
+    38
+   ]
+  }
+ }
+}

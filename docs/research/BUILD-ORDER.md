@@ -110,7 +110,7 @@ Sizes are agent hours. "Digest" is the page with the full item text and its "doe
 
 | Code | Item | Digest | Model | Size | Done when |
 |---|---|---|---|---|---|
-| B21 | Decode Welt's particle dumps into timing numbers (script from result 02's appendix, run on the dump folder on the PC) | pipeline: decode the particle dumps; stuck block | Sonnet | 1.5 | `summary.json` with mostly exact matches for the four `skill01_*` prefabs |
+| B21 | **Done 2026-12-17** Decode Welt's particle dumps into timing numbers (script from result 02's appendix, run on the dump folder on the PC) | pipeline: decode the particle dumps; stuck block | Sonnet | 1.5 | `summary.json` with mostly exact matches for the four `skill01_*` prefabs |
 | B22 | `SceneFx` shapes: a palette file, a ring shader and a slash arc shader, timings from `B21` | look 14, 16 (rebuilt on `SceneFx`) | Sonnet, high effort | 6 | Welt's basic hit uses the ring; capture checked by `visual-qa` |
 | B23 | Weapon trail on Welt's cane (`Trail3D`) during the travel beat | look 17 | Sonnet | 2 | Capture of frames 6 to 12 of the basic attack |
 | B24 | Effects section in the F10 tuning panel, and the "effects cover the pose" test | look 18 | Sonnet, high effort | 8, may take two sessions | Test fails a washed-out effect and passes Welt's hit |
@@ -170,4 +170,4 @@ One line per wrong claim found while building, so the next item doesn't repeat i
 
 - Result 10: "the camera director has no shake cap". It caps the count at 8; only the strength is uncapped.
 - Digests: "re-export Welt on the owner's PC". The textures are already exported; see "Decisions settled here".
-- Result 02 (B21): "decode_particles.py decodes the particle dumps with the Unity 2019.4 layout". On the real Welt dump it decodes 0 of 1484 objects exactly (every ParticleSystem reads past the end of its file; every renderer has 128 to 188 spare bytes), for Unity versions 2017.4 to 2022.3. The game uses a changed layout, so B21 is blocked. The script is saved as `tools/hsr/decode_particles.py` for a later layout fix.
+- Result 02 (B21): "decode_particles.py decodes the particle dumps with the Unity 2019.4 layout". On the real Welt dump it decodes 0 of 1484 objects exactly (every ParticleSystem reads past the end of its file; every renderer has 128 to 188 spare bytes), for Unity versions 2017.4 to 2022.3. The game uses a changed layout, so B21 is blocked. The script is saved as `tools/hsr/decode_particles.py` for a later layout fix. Fixed 2026-12-17: the script now patches in HSR's extra fields and decodes all 1484 exactly (`docs/research/results/02-vfx-decode/`).
