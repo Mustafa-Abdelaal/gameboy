@@ -55,9 +55,9 @@ scope = 0
 [sub_resource type="Resource" id="cue_1"]
 script = ExtResource("3")
 frame = -6
-kind = &"camera_shot"
+kind = &"camera_move"
 scope = 0
-name = &"attack_track"
+name = &"whip_pan"
 
 [sub_resource type="Resource" id="cue_2"]
 script = ExtResource("3")

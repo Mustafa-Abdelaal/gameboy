@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="CameraMove" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/camera_key.gd" id="2"]
+
+[sub_resource type="Resource" id="key_start"]
+script = ExtResource("2")
+frame = 0
+anchor = 0
+look_at = 1
+back = 4.2
+side = 3.6
+height = 3.4
+look_height = -0.5
+look_share = 0.46
+roll_degrees = 5.0
+fov = 44.0
+path = 0
+ease = 0
+
+[sub_resource type="Resource" id="key_whip"]
+script = ExtResource("2")
+frame = 2
+anchor = 0
+look_at = 1
+back = 3.9
+side = 3.5
+height = 3.3
+look_height = -0.5
+look_share = 0.85
+roll_degrees = 7.0
+fov = 49.0
+path = 1
+ease = 3
+
+[sub_resource type="Resource" id="key_land"]
+script = ExtResource("2")
+frame = 5
+anchor = 0
+look_at = 1
+back = 3.67
+side = 3.41
+height = 3.2
+look_height = -0.5
+look_share = 0.52
+roll_degrees = 3.0
+fov = 45.5
+path = 1
+ease = 2
+
+[resource]
+script = ExtResource("1")
+fps = 30
+keys = Array[ExtResource("2")]([SubResource("key_start"), SubResource("key_whip"), SubResource("key_land")])
+return_shot = &""

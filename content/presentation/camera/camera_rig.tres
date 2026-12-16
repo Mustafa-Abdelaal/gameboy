@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/enemy_turn.tres" id="7"]
 [ext_resource type="Script" path="res://game/content_types/camera_shot.gd" id="8"]
 [ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="9"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/whip_pan.tres" id="10"]
 
 [resource]
 script = ExtResource("1")
@@ -20,7 +21,9 @@ shots = Dictionary[StringName, ExtResource("8")]({
 &"contact_punch": ExtResource("6"),
 &"enemy_turn": ExtResource("7")
 })
-moves = Dictionary[StringName, ExtResource("9")]({})
+moves = Dictionary[StringName, ExtResource("9")]({
+&"whip_pan": ExtResource("10")
+})
 sway_distance = 0.04
 sway_roll = 0.25
 sway_speed = 0.22

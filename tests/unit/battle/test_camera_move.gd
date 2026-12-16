@@ -300,6 +300,8 @@ func _rig_with(move: CameraMove) -> CameraRig:
 
 func _timeline_with(kind: StringName, cue_name: StringName) -> MoveTimeline:
 	var tl := load("res://content/presentation/timelines/basic_melee.tres").duplicate(true) as MoveTimeline
+	# basic_melee already plays the shipped whip_pan; this test rig only knows its own moves
+	tl.cues = tl.cues.filter(func(c: TimelineCue) -> bool: return c.kind != &"camera_move")
 	var cue := TimelineCue.new()
 	cue.kind = kind
 	cue.name = cue_name
