@@ -16,6 +16,7 @@ None of them hold a real default number: a missing value shows up as 0 and the v
 | `EnemyData` | An enemy: stats, `flat_damage_cut`, `moves` (list of `EnemyMoveEntry`: move, weight, target rule RANDOM_HERO or LOWEST_HP_HERO), one skin |
 | `EncounterData` | The enemies of one fight |
 | `SandboxConfig` | The test battle the scene loads: party, encounter, random seed |
+| `CameraRig`, `CameraShot`, `CameraMove`, `CameraKey` | The battle camera: the rig holds named shots (`shots`) and named moves (`moves`) plus the shake, sway and field-of-view numbers. A move is an `fps` and a list of keys (frame, anchor, back/side/height, look, roll, fov, path LINE or ORBIT, ease) played by a `camera_move` timeline cue (`TimelineCue.KINDS`). Files in `content/presentation/camera/` |
 | `BattlePresentationConfig` | Looks only: battle positions and spacing, camera, capsule size, tween and pause times, damage-number size and float time, colors. One file, `content/presentation/battle_presentation.tres` (id `battle`, `Content.registry.presentation()`) |
 
 New kinds of effects are new `EffectData` subclasses that override `apply()` and `validate()`.

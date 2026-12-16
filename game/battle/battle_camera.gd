@@ -10,16 +10,22 @@ extends RefCounted
 ## the attacking enemy). `focus` pushes the view toward a point (a target being picked or hit);
 ## pass has_focus = false for none. The numbers are the shot's. Returns [camera_position, look_at_point].
 static func frame(anchor: Vector3, toward: Vector3, focus: Vector3, has_focus: bool, shot: CameraShot) -> Array[Vector3]:
-	var dir := toward - anchor
-	dir.y = 0.0
-	dir = dir.normalized() if dir.length() > 0.001 else Vector3.RIGHT  # tune-ok
-	var right := dir.cross(Vector3.UP).normalized()
-	var pos := anchor - dir * shot.back + Vector3.UP * shot.height + right * shot.side
+	var pos := camera_position(anchor, toward, shot.back, shot.side, shot.height)
 	var look := anchor.lerp(toward, shot.look_share) + Vector3.UP * shot.look_height
 	if has_focus:
 		look = look.lerp(focus + Vector3.UP * shot.look_height, shot.focus_share)
 		pos += (look - pos).normalized() * shot.push
 	return [pos, look]
+
+
+## Where a camera stands: `back` metres behind `anchor` (away from `toward`), `side` to the right
+## of that line (negative `back` = in front of the anchor) and `height` up. Used by shots and move keys.
+static func camera_position(anchor: Vector3, toward: Vector3, back: float, side: float, height: float) -> Vector3:
+	var dir := toward - anchor
+	dir.y = 0.0
+	dir = dir.normalized() if dir.length() > 0.001 else Vector3.RIGHT  # tune-ok
+	var right := dir.cross(Vector3.UP).normalized()
+	return anchor - dir * back + Vector3.UP * height + right * side
 
 
 ## The camera's transform for a position, a look-at point and a roll (degrees, positive = the

@@ -7,15 +7,20 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/attack_track.tres" id="5"]
 [ext_resource type="Resource" path="res://content/presentation/camera/contact_punch.tres" id="6"]
 [ext_resource type="Resource" path="res://content/presentation/camera/enemy_turn.tres" id="7"]
+[ext_resource type="Script" path="res://game/content_types/camera_shot.gd" id="8"]
+[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="9"]
 
 [resource]
 script = ExtResource("1")
-overview = ExtResource("2")
-actor_idle = ExtResource("3")
-target_pick = ExtResource("4")
-attack_track = ExtResource("5")
-contact_punch = ExtResource("6")
-enemy_turn = ExtResource("7")
+shots = Dictionary[StringName, ExtResource("8")]({
+&"overview": ExtResource("2"),
+&"actor_idle": ExtResource("3"),
+&"target_pick": ExtResource("4"),
+&"attack_track": ExtResource("5"),
+&"contact_punch": ExtResource("6"),
+&"enemy_turn": ExtResource("7")
+})
+moves = Dictionary[StringName, ExtResource("9")]({})
 sway_distance = 0.04
 sway_roll = 0.25
 sway_speed = 0.22

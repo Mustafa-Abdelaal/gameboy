@@ -58,6 +58,20 @@ New `EncounterData` in `content/encounters/` with the enemies in battle-position
 same enemy can appear twice). Then point `encounter` in `content/sandbox.tres` at it. Change
 `rng_seed` there to get a different (but repeatable) battle.
 
+## Add a camera move
+A camera move is a short camera path a move timeline can play (a whip-pan, an orbit, a face close-up).
+1. New `CameraMove` in `content/presentation/camera/moves/<name>.tres`: `fps` (key frames per second,
+   30 like a timeline; above 0) and `keys`, which are `CameraKey` sub-resources. Each key: `frame`
+   (counted at the move's `fps` from the cue; keep them in order; two keys on one frame are a cut), `anchor` (what the camera stands behind or beside: ACTOR, TARGET,
+   TARGETS_CENTRE, ENEMIES_CENTRE, PARTY_CENTRE), `look_at`, `back`/`side`/`height` in metres
+   (negative `back` = in front of the anchor), `look_height`, `look_share` (0 = look at the anchor,
+   1 = at the look_at point), `roll_degrees`, `fov` (10 to 90), `path` (LINE, or ORBIT to circle the
+   anchor without cutting through it) and `ease`. Optional `return_shot`: a shot name from the rig to blend back to.
+2. Add it to `moves` in `content/presentation/camera/camera_rig.tres` under its name.
+3. Put a cue of kind `camera_move` with that `name` in a timeline. The validator rejects names the rig does not have.
+4. Judge it in rehearsal (F9 reload, R replay); the F10 panel shows each key's numbers.
+Named shots work the same way: add the file and an entry in the rig's `shots`.
+
 ## Change the balance
 Edit `content/balance/balance.tres`. The fields:
 - `skill_point_max`, `skill_point_start`: the party's shared skill points.

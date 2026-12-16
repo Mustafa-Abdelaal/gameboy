@@ -247,10 +247,25 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			_b._show_damage(ev)
 		&"camera_shot":
 			_b._director.show_actor(ev.source, cue.name if not cue.name.is_empty() else &"attack_track", true, _action, ev.target if ev.target != ev.source else null)
+		&"camera_move":
+			_camera_move(cue, ev)
 		_:
 			if not _warned.has(cue.kind):
 				_warned[cue.kind] = true
 				push_warning("move timeline: unknown cue kind '%s', skipped" % cue.kind)
+
+
+## Plays the rig's move `cue.name` on the camera, aimed like a camera_shot cue. An unknown name warns once and is skipped.
+func _camera_move(cue: TimelineCue, ev: BattleEvent) -> void:
+	var rig: CameraRig = _b._director.rig
+	var move: CameraMove = rig.move(cue.name) if rig != null else null
+	if move == null:
+		var warned_key := "camera_move %s" % cue.name
+		if not _warned.has(warned_key):
+			_warned[warned_key] = true
+			push_warning("move timeline: camera_move cue names an unknown move '%s', skipped" % cue.name)
+		return
+	_b._director.play_move(move, ev.source, _action, ev.target if ev.target != ev.source else null)
 
 
 ## The tier a hit-stop or shake cue uses: the cue's own, else the hit's.

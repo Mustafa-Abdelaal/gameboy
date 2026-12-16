@@ -56,7 +56,7 @@ static func make_director(host: Node, rig: CameraRig) -> Array:
 	dir.setup(cam, rig)
 	dir.set_sway(false)
 	var ctx := CameraDirector.Context.make(Vector3.ZERO, Vector3(8, 0, 0))
-	dir.cut_to(rig.actor_idle, ctx)
+	dir.cut_to(rig.shot(&"actor_idle"), ctx)
 	return [dir, cam]
 
 
@@ -86,7 +86,7 @@ func _initialize() -> void:
 	await process_frame
 	var rig := load(RIG_PATH) as CameraRig
 	var ctx := CameraDirector.Context.make(Vector3.ZERO, Vector3(8, 0, 0))
-	var pose := CameraDirector.pose_for(rig.actor_idle, ctx)
+	var pose := CameraDirector.pose_for(rig.shot(&"actor_idle"), ctx)
 	print("shot actor_idle, camera to look point: %.2f m, fov %.1f" % [pose.position.distance_to(pose.look), pose.fov])
 	for name in ["light", "heavy", "crit"]:
 		var p := scenario(root, name)

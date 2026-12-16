@@ -7,7 +7,7 @@ extends Resource
 ## looks `look_share` of the way along that line, `look_height` up.
 
 ## How a blend into this shot is eased.
-enum Ease { LINEAR, QUAD_IN_OUT, CUBIC_OUT, EXPO_OUT, BACK_OUT }
+enum Ease { LINEAR, QUAD_IN_OUT, CUBIC_OUT, EXPO_OUT, BACK_OUT, SINE_IN_OUT }
 
 @export var back: float
 @export var height: float
@@ -29,8 +29,13 @@ enum Ease { LINEAR, QUAD_IN_OUT, CUBIC_OUT, EXPO_OUT, BACK_OUT }
 
 ## The eased share (0..1) of a blend that is `t` (0..1) done.
 func eased(t: float) -> float:
+	return ease_value(ease, t)
+
+
+## The one easing maths: shared by CameraShot blends and CameraKey legs.
+static func ease_value(kind: Ease, t: float) -> float:
 	t = clampf(t, 0.0, 1.0)
-	match ease:
+	match kind:
 		Ease.QUAD_IN_OUT:
 			return t * t * 2.0 if t < 0.5 else 1.0 - pow(-2.0 * t + 2.0, 2.0) / 2.0  # tune-ok
 		Ease.CUBIC_OUT:
@@ -40,6 +45,8 @@ func eased(t: float) -> float:
 		Ease.BACK_OUT:
 			var c := 1.70158  # tune-ok
 			return 1.0 + (c + 1.0) * pow(t - 1.0, 3.0) + c * pow(t - 1.0, 2.0)  # tune-ok
+		Ease.SINE_IN_OUT:
+			return -(cos(PI * t) - 1.0) / 2.0  # tune-ok
 	return t
 
 

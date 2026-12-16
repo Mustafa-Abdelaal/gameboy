@@ -20,6 +20,7 @@ static func validate(resources: Array) -> PackedStringArray:
 		if res is BalanceConfig:
 			_balance = res
 	var problems := PackedStringArray()
+	var rig := _find_camera_rig(resources)
 	_check_duplicate_ids(resources, problems)
 	var checked_skills := {}
 	for res in resources:
@@ -71,7 +72,7 @@ static func validate(resources: Array) -> PackedStringArray:
 				problems.append("%s: %s" % [_label(res), p])
 		elif res is CameraRig:
 			problems.append_array(res.validate())
-		elif res is CameraShot:
+		elif res is CameraShot or res is CameraMove or res is CameraKey:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
 		elif res is FeedbackLibrary:
@@ -80,8 +81,7 @@ static func validate(resources: Array) -> PackedStringArray:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
 			for cue in res.cues:
-				if cue.kind == &"camera_shot" and not CameraRig.SHOT_NAMES.has(cue.name):
-					problems.append("%s: camera_shot cue names an unknown shot '%s' (known: %s)" % [_label(res), cue.name, CameraRig.SHOT_NAMES])
+				_check_camera_cue(res, cue, rig, problems)
 			for w in res.warnings():
 				warnings.append("%s: %s" % [_label(res), w])
 		elif res is TimelineSet:
@@ -97,6 +97,27 @@ static func validate(resources: Array) -> PackedStringArray:
 			problems.append("%s: id is empty" % _label(res))
 	_check_weapon_set(resources, problems)
 	return problems
+
+
+## The camera rig the battle uses: a CameraRig among the resources, else the one the presentation config points at.
+static func _find_camera_rig(resources: Array) -> CameraRig:
+	for res in resources:
+		if res is CameraRig:
+			return res
+	for res in resources:
+		if res is BattlePresentationConfig and res.camera_rig != null:
+			return res.camera_rig
+	return null
+
+
+## A camera_shot cue must name a shot of the rig, a camera_move cue a move of it.
+static func _check_camera_cue(timeline: MoveTimeline, cue: TimelineCue, rig: CameraRig, problems: PackedStringArray) -> void:
+	if cue == null or rig == null:
+		return
+	if cue.kind == &"camera_shot" and rig.shot(cue.name) == null:
+		problems.append("%s: camera_shot cue names an unknown shot '%s' (known: %s)" % [_label(timeline), cue.name, rig.shots.keys()])
+	elif cue.kind == &"camera_move" and rig.move(cue.name) == null:
+		problems.append("%s: camera_move cue names an unknown move '%s' (known: %s)" % [_label(timeline), cue.name, rig.moves.keys()])
 
 
 static func _check_run(c: RunConfig, problems: PackedStringArray) -> void:

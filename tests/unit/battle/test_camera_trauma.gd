@@ -17,7 +17,7 @@ func _director(shot_roll := -1.0) -> Array:
 	auto_free(made[0])
 	auto_free(made[1])
 	if shot_roll >= 0.0:
-		var shot := rig.actor_idle.duplicate() as CameraShot
+		var shot := rig.shot(&"actor_idle").duplicate() as CameraShot
 		shot.roll_degrees = shot_roll
 		made[0].cut_to(shot, CameraDirector.Context.make(Vector3.ZERO, Vector3(8, 0, 0)))
 	return made

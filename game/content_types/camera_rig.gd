@@ -1,17 +1,16 @@
 class_name CameraRig
 extends Resource
 ## The battle camera's named shots plus the numbers of its layers (spec 07 job 4):
-## content/presentation/camera/camera_rig.tres. Code asks for a shot by name (`shot()`).
+## content/presentation/camera/camera_rig.tres. Code asks for a shot by name (`shot()`), a cue for a move (`move()`).
 
-## The shot names a move timeline's camera_shot cue may use.
-const SHOT_NAMES: Array[StringName] = [&"overview", &"actor_idle", &"target_pick", &"attack_track", &"contact_punch", &"enemy_turn"]
+## The shots the code asks for by name (camera_director.gd, cue_player.gd); validate() requires them.
+## Any other shot in `shots` is free for a camera_shot cue or a move's return_shot to name.
+const REQUIRED_SHOTS: Array[StringName] = [&"overview", &"actor_idle", &"target_pick", &"attack_track", &"enemy_turn"]
 
-@export var overview: CameraShot
-@export var actor_idle: CameraShot
-@export var target_pick: CameraShot
-@export var attack_track: CameraShot
-@export var contact_punch: CameraShot
-@export var enemy_turn: CameraShot
+## Every named shot (overview, actor_idle, target_pick, attack_track, contact_punch, enemy_turn, ...).
+@export var shots: Dictionary[StringName, CameraShot]
+## Every named camera move a camera_move cue may play (content/presentation/camera/moves/).
+@export var moves: Dictionary[StringName, CameraMove]
 @export_group("Breathing sway")
 ## How far the camera drifts (metres), how far it rocks (degrees) and how fast (cycles per second).
 @export var sway_distance: float
@@ -44,34 +43,42 @@ const SHOT_NAMES: Array[StringName] = [&"overview", &"actor_idle", &"target_pick
 @export var fov_settle_time: float
 
 
+## The shot called `shot_name`, or null when the rig has none.
 func shot(shot_name: StringName) -> CameraShot:
-	match shot_name:
-		&"overview":
-			return overview
-		&"actor_idle":
-			return actor_idle
-		&"target_pick":
-			return target_pick
-		&"attack_track":
-			return attack_track
-		&"contact_punch":
-			return contact_punch
-		&"enemy_turn":
-			return enemy_turn
-	return null
+	return shots.get(shot_name)
+
+
+## The move called `move_name`, or null when the rig has none.
+func move(move_name: StringName) -> CameraMove:
+	return moves.get(move_name)
 
 
 func validate() -> PackedStringArray:
 	var out := PackedStringArray()
-	for n in SHOT_NAMES:
-		var s := shot(n)
-		if s == null:
+	for n in REQUIRED_SHOTS:
+		if shot(n) == null:
 			out.append("camera rig: shot %s is missing" % n)
-		else:
-			for p in s.validate():
-				out.append("camera rig shot %s: %s" % [n, p])
-			if absf(s.roll_degrees) > max_total_roll_degrees:
-				out.append("camera rig shot %s: roll_degrees %s is past max_total_roll_degrees %s, so it would be cut" % [n, s.roll_degrees, max_total_roll_degrees])
+	for n in shots:
+		var s: CameraShot = shots[n]
+		if s == null:
+			out.append("camera rig: shot %s is empty" % n)
+			continue
+		for p in s.validate():
+			out.append("camera rig shot %s: %s" % [n, p])
+		if absf(s.roll_degrees) > max_total_roll_degrees:
+			out.append("camera rig shot %s: roll_degrees %s is past max_total_roll_degrees %s, so it would be cut" % [n, s.roll_degrees, max_total_roll_degrees])
+	for n in moves:
+		var m: CameraMove = moves[n]
+		if m == null:
+			out.append("camera rig: move %s is empty" % n)
+			continue
+		for p in m.validate():
+			out.append("camera rig move %s: %s" % [n, p])
+		if m.return_shot != &"" and shot(m.return_shot) == null:
+			out.append("camera rig move %s: return_shot '%s' is not a shot of the rig (known: %s)" % [n, m.return_shot, shots.keys()])
+		for key in m.keys:
+			if key != null and absf(key.roll_degrees) > max_total_roll_degrees:
+				out.append("camera rig move %s: roll_degrees %s is past max_total_roll_degrees %s, so it would be cut" % [n, key.roll_degrees, max_total_roll_degrees])
 	if sway_distance < 0.0 or sway_roll < 0.0 or sway_speed < 0.0:
 		out.append("camera rig: sway numbers must not be negative")
 	if trauma_max <= 0.0 or trauma_max > 1.0:

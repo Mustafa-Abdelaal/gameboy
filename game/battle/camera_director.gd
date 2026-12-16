@@ -8,6 +8,8 @@ extends Node
 ##   2. trauma shake: ONE value (0..1, capped, drains by itself); the picture turns (pitch, yaw, roll)
 ##      by trauma squared, plus one tiny sideways kick so a blow still reads as coming from a side
 ##   3. field-of-view kick (a tightening or widening that settles back) and the ultimate's zoom
+## A CameraMove (play_move) replaces the blend as the base: its keys are resolved from the live
+## unit positions when it starts, then sampled on game time; the layers stay on top.
 ## The final roll (shot + sway + shake) is capped at rig.max_total_roll_degrees.
 ## It runs on game time (the delta of _process), so BattleClock slow motion and pause apply.
 ## The maths is in static functions so a headless test can check it.
@@ -54,6 +56,17 @@ var _kick_from := 0.0
 var _kick_to := 0.0
 var _kick_age := 0.0
 var _kick_time := 0.0
+## The camera move being played (null = none), its keys' resolved poses and orbit pivots, the pose
+## the camera had when it began, the seconds since, and what to blend back to afterwards.
+var _move: CameraMove
+var _move_poses: Array[CameraPose] = []
+var _move_pivots: Array[Vector3] = []
+var _move_start: CameraPose
+var _move_age := 0.0
+var _move_done := false
+var _move_actor: Combatant
+var _move_action: BattleEvent
+var _move_focus: Combatant
 
 
 func setup(cam: Camera3D, camera_rig: CameraRig) -> void:
@@ -72,6 +85,7 @@ func reset() -> void:
 	_kick_age = 0.0
 	_kick_time = 0.0
 	zoom = 0.0
+	_move = null
 	_blend_age = _blend_time
 	_from = _to.copy()
 	_base = _to.copy()
@@ -102,6 +116,7 @@ func place_fixed(pos: Vector3, look: Vector3, field_of_view: float) -> void:
 
 
 func _start(shot: CameraShot, target: CameraPose, cut: bool) -> void:
+	_move = null  # a new shot cancels a move in progress; the blend starts from where the move got to
 	_shot = shot
 	_to = target
 	if cut or fast or shot == null or shot.blend_time <= 0.0:
@@ -136,6 +151,11 @@ func base_pose() -> CameraPose:
 
 func is_blending() -> bool:
 	return _blend_age < _blend_time
+
+
+## True while a camera move is still running its keys (not after the last key).
+func is_moving() -> bool:
+	return _move != null and not _move_done
 
 
 # --- Layers ------------------------------------------------------------------
@@ -258,15 +278,45 @@ func _process(delta: float) -> void:
 ## Moves the blend and the layers on by `delta` seconds of game time and sets the camera.
 func advance(delta: float) -> void:
 	_clock += delta
-	if _blend_age < _blend_time:
-		_blend_age = minf(_blend_age + delta, _blend_time)
-	_base = blended(_from, _to, _shot, _blend_age, _blend_time)
+	if _move != null:
+		_advance_move(delta)
+	else:
+		if _blend_age < _blend_time:
+			_blend_age = minf(_blend_age + delta, _blend_time)
+		_base = blended(_from, _to, _shot, _blend_age, _blend_time)
 	if _kick_age < _kick_time:
 		_kick_age = minf(_kick_age + delta, _kick_time)
 	if rig != null:
 		_trauma = maxf(_trauma - rig.trauma_drain * delta, 0.0)
 		_nudge_age += delta
 	_apply()
+
+
+## Moves the running camera move on and sets the base from it. After the last key it blends to the
+## return shot (or holds the last key when there is none).
+func _advance_move(delta: float) -> void:
+	if _move_done:
+		return
+	_move_age += delta
+	_base = CameraMove.sample(_move.keys, _move_poses, _move_pivots, _move_start, _move_age, _move.fps)
+	if _move_age >= _move.duration():
+		_finish_move()
+
+
+func _finish_move() -> void:
+	var return_name := _move.return_shot
+	_base = _move_poses[_move_poses.size() - 1].copy()
+	if return_name == &"":
+		_move_done = true  # holds the last key until something else takes the camera
+		return
+	# Hold the last key as the resting pose first, in case there is no shot to blend to.
+	_move = null
+	_shot = null
+	_to = _base.copy()
+	_from = _base.copy()
+	_blend_time = 0.0
+	_blend_age = 0.0
+	show_actor(_move_actor, return_name, not fast, _move_action, _move_focus)
 
 
 ## The pose now: base plus layers.
@@ -350,4 +400,86 @@ func show_pick(selected: Combatant) -> void:
 	if actor == null or not actor.is_party() or actor.in_back_row or not views.has(actor.key):
 		return
 	var ctx := Context.make(views[actor.key].home_position, BattleCamera.centroid(_homes(sim.enemies)), views[selected.key].home_position, selected != actor)
-	blend_to(rig.target_pick, ctx)
+	blend_to(rig.shot(&"target_pick"), ctx)
+
+
+# --- Camera moves ------------------------------------------------------------
+
+## Plays `move`: every key is resolved once from the units' home positions (alive ones), the
+## camera leaves its current base pose, and `advance` samples the move on game time. TARGET is
+## `focus_unit` (else the action's first target, else the enemies' centre). Shake, sway and the
+## field-of-view kick still land on top. Any cut_to, blend_to, place_fixed, reset or new move
+## cancels it. In fast mode the move jumps to its end.
+func play_move(move: CameraMove, actor: Combatant, action: BattleEvent = null, focus_unit: Combatant = null) -> void:
+	if rig == null or sim == null or not staged or move == null or move.keys.is_empty():
+		return
+	for key in move.keys:
+		if key == null:
+			push_warning("camera move: a key is empty, the move is skipped")
+			return
+	_move = null  # a move that is running is replaced
+	var poses: Array[CameraPose] = []
+	var pivots: Array[Vector3] = []
+	var facing := _facing(actor)
+	for key in move.keys:
+		var anchor_point := _anchor_point(key.anchor, actor, action, focus_unit)
+		var look_point := _anchor_point(key.look_at, actor, action, focus_unit)
+		poses.append(key.pose_for(anchor_point, look_point, facing))
+		pivots.append(anchor_point)
+	_move_poses = poses
+	_move_pivots = pivots
+	_move_start = _base.copy()
+	_move_age = 0.0
+	_move_done = false
+	_move_actor = actor
+	_move_action = action
+	_move_focus = focus_unit
+	_move = move
+	if fast:
+		_base = poses[poses.size() - 1].copy()
+		_finish_move()
+	else:
+		_base = CameraMove.sample(move.keys, poses, pivots, _move_start, 0.0, move.fps)
+	_apply()
+
+
+## The point a key's anchor or look_at names, from the live home positions.
+func _anchor_point(kind: CameraKey.Anchor, actor: Combatant, action: BattleEvent, focus_unit: Combatant) -> Vector3:
+	match kind:
+		CameraKey.Anchor.ACTOR:
+			if actor != null and views.has(actor.key):
+				return views[actor.key].home_position
+			return BattleCamera.centroid(_homes(sim.party))
+		CameraKey.Anchor.TARGET:
+			if focus_unit != null and views.has(focus_unit.key):
+				return views[focus_unit.key].home_position
+			if action != null and not action.targets.is_empty() and views.has(action.targets[0].key):
+				return views[action.targets[0].key].home_position
+			return BattleCamera.centroid(_homes(sim.enemies))
+		CameraKey.Anchor.TARGETS_CENTRE:
+			if action != null:
+				var points := _homes(action.targets)
+				if points.is_empty():  # the blow may already have defeated them
+					for target in action.targets:
+						if views.has(target.key):
+							points.append(views[target.key].home_position)
+				if not points.is_empty():
+					return BattleCamera.centroid(points)
+			return BattleCamera.centroid(_homes(sim.enemies))
+		CameraKey.Anchor.PARTY_CENTRE:
+			return BattleCamera.centroid(_homes(sim.party))
+	return BattleCamera.centroid(_homes(sim.enemies))
+
+
+## The way `actor` faces: toward the enemies' centre for a hero, toward the party's centre for an enemy.
+func _facing(actor: Combatant) -> Vector3:
+	var from := BattleCamera.centroid(_homes(sim.party))
+	var to := BattleCamera.centroid(_homes(sim.enemies))
+	if actor != null and views.has(actor.key):
+		from = views[actor.key].home_position
+		if not actor.is_party():
+			to = BattleCamera.centroid(_homes(sim.party))
+		# else: a hero looks at the enemies
+	var d := to - from
+	d.y = 0.0
+	return d.normalized() if d.length() > 0.001 else Vector3.RIGHT  # tune-ok

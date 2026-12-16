@@ -116,6 +116,12 @@ A character's strongest move. It can be used at any time, from the front row or 
 The one line that every action in a fight waits in: a move on someone's turn, an ultimate the player clicked, and later follow-up attacks and counters. Actions resolve one at a time, in order. An action that triggers another puts it at the back of the queue.
 _Avoid_: stack, interrupt
 
+**Camera move**:
+A short camera path played during a move (a whip-pan onto the target, a swing round the hero), made of a few camera keys; the shake and zoom effects still work on top of it.
+
+**Camera key**:
+One stop on a camera move: when it happens, where the camera stands and what it looks at (measured from a hero, the target or a group), how it is tilted and zoomed, and whether it gets there in a straight line or by circling.
+
 **Give up**:
 The way to leave a fight early, from the pause menu. It ends the run at once, and the result so far counts.
 

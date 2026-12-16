@@ -111,14 +111,29 @@ func _build_timeline() -> void:
 func _build_shots() -> void:
 	if _timeline == null or _battle.config.camera_rig == null:
 		return
+	var rig: CameraRig = _battle.config.camera_rig
 	var seen := {}
 	for cue in _timeline.cues:
-		if cue == null or cue.kind != &"camera_shot" or seen.has(cue.name):
+		if cue == null or (cue.kind != &"camera_shot" and cue.kind != &"camera_move") or seen.has(cue.name):
 			continue
 		seen[cue.name] = true
-		var shot: CameraShot = _battle.config.camera_rig.shot(cue.name)
+		if cue.kind == &"camera_move":
+			_build_move(rig.move(cue.name), cue.name)
+			continue
+		var shot: CameraShot = rig.shot(cue.name)
 		if shot != null:
 			_add_group("Camera shot %s" % cue.name, shot, shot, true)
+
+
+## One folded group per camera move, with each key's numbers (the move file is the one saved).
+func _build_move(move: CameraMove, move_name: StringName) -> void:
+	if move == null:
+		return
+	var fold := _add_fold("Camera move %s" % move_name, true)
+	for i in move.keys.size():
+		if move.keys[i] != null:
+			_add_label(fold, "key %d" % i)
+			_add_fields(fold, move, move.keys[i])
 
 
 func _add_group(title: String, root: Resource, res: Resource, folded: bool) -> void:
