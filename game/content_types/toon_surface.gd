@@ -55,6 +55,12 @@ enum Kind { BODY, HAIR, FACE }
 ## Share of the stage rim light this surface takes (0 = none).
 @export var rim_strength := 1.0
 
+@export_group("Ink outline")
+## Multiplies the preset's outline width on this surface (0 = no outline here).
+@export var outline_width := 0.0
+## The line colour: dark, leaning toward the surface's own hue.
+@export var outline_color: Color = Color(0.05, 0.03, 0.05)  # tune-ok
+
 const MATERIAL_IDS := 8  # tune-ok
 
 
@@ -129,6 +135,8 @@ func validate(label: String) -> PackedStringArray:
 			break
 	if emission_strength < 0.0 or bloom_boost < 0.0 or rim_strength < 0.0:
 		out.append("%s: emission_strength, bloom_boost and rim_strength cannot be negative" % label)
+	if outline_width < 0.0:
+		out.append("%s: outline_width cannot be negative" % label)
 	return out
 
 

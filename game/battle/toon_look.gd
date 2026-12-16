@@ -9,8 +9,16 @@ const FACE_SHADER := preload("res://game/battle/toon_face.gdshader")
 ## The visual layer toon meshes sit on (1-based, named in project.godot). The stage's rim light
 ## leaves this layer out of its cull mask so the shader's own rim is not doubled.
 const TOON_LAYER := 2  # tune-ok
+## The ink outline (B17). It is a second pass on each toon material, so it doubles the draw calls
+## of every outlined character mesh (Welt: Body, Hair and Face, three more draws per fighter).
+const OUTLINE_SHADER := preload("res://game/battle/toon_outline.gdshader")
+## Positions closer than this (metres) count as the same point when smoothed normals are averaged.
+const WELD_STEP := 0.0001  # tune-ok
 
 static var _cache: Dictionary = {}  # ToonPreset -> Array of ShaderMaterial (by surface index)
+static var _smooth_cache: Dictionary = {}  # source Mesh -> ArrayMesh with smoothed normals in TANGENT
+## Set false (the screenshot tool's --outline=0) to build and apply toon materials without outlines.
+static var outline_allowed := true
 
 
 ## The bit for TOON_LAYER in a layers or light_cull_mask value.
@@ -20,6 +28,7 @@ static func layer_mask() -> int:
 
 static func clear_cache() -> void:
 	_cache.clear()
+	_smooth_cache.clear()
 
 
 ## The material for surface `index` of `preset`, built once.
@@ -50,9 +59,61 @@ static func apply(meshes: Array, preset: ToonPreset) -> Array[MeshInstance3D]:
 				mesh.material_override = null  # an override would hide the toon surface material
 				mesh.set_surface_override_material(0, material_for(preset, i))
 				mesh.layers = layer_mask()
+				if outline_on(preset, surface) and mesh.mesh != null:
+					mesh.mesh = smoothed_mesh(mesh.mesh)
 				matched.append(mesh)
 				break
 	return matched
+
+
+## True when `surface` gets an ink outline under `preset`.
+static func outline_on(preset: ToonPreset, surface: ToonSurface) -> bool:
+	return outline_allowed and preset.outline_enabled and surface.outline_width > 0.0
+
+
+## A copy of `source` whose TANGENT holds, per vertex, the normalised average of the normals of every
+## vertex at the same position (so the outline hull does not tear at hard edges). Godot skins vertex,
+## normal and tangent, so the hull follows the animation. Everything else is kept. Built once per source mesh.
+static func smoothed_mesh(source: Mesh) -> ArrayMesh:
+	if _smooth_cache.has(source):
+		return _smooth_cache[source]
+	var copy := ArrayMesh.new()
+	for si in source.get_surface_count():
+		var arrays := source.surface_get_arrays(si)
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		if normals.size() == verts.size() and not verts.is_empty():
+			var sums := {}
+			var keys := PackedInt32Array()
+			keys.resize(verts.size())
+			var ids := {}
+			for i in verts.size():
+				var v := verts[i]
+				var k := Vector3i(roundi(v.x / WELD_STEP), roundi(v.y / WELD_STEP), roundi(v.z / WELD_STEP))
+				if not ids.has(k):
+					ids[k] = ids.size()
+					sums[ids[k]] = Vector3.ZERO
+				keys[i] = ids[k]
+				sums[keys[i]] += normals[i]
+			var tangents := PackedFloat32Array()
+			tangents.resize(verts.size() * 4)  # tune-ok
+			for i in verts.size():
+				var n: Vector3 = (sums[keys[i]] as Vector3).normalized()
+				if n == Vector3.ZERO:
+					n = normals[i]
+				tangents[i * 4] = n.x  # tune-ok
+				tangents[i * 4 + 1] = n.y  # tune-ok
+				tangents[i * 4 + 2] = n.z  # tune-ok
+				tangents[i * 4 + 3] = 1.0  # tune-ok
+			arrays[Mesh.ARRAY_TANGENT] = tangents
+		var flags: int = source.surface_get_format(si) & ~((1 << Mesh.ARRAY_MAX) - 1)
+		copy.add_surface_from_arrays(source.surface_get_primitive_type(si), arrays, [], {}, flags)
+		copy.surface_set_material(si, source.surface_get_material(si))
+	if source is ArrayMesh:
+		copy.custom_aabb = (source as ArrayMesh).custom_aabb
+	copy.resource_name = source.resource_name
+	_smooth_cache[source] = copy
+	return copy
 
 
 ## The world-space forward and right of a head, from the skeleton, the head bone's index and the two
@@ -64,6 +125,25 @@ static func head_vectors(skeleton: Skeleton3D, bone: int, forward_axis: Vector3,
 
 
 static func _build(preset: ToonPreset, s: ToonSurface) -> ShaderMaterial:
+	var m := _build_shading(preset, s)
+	if outline_on(preset, s):
+		m.next_pass = _build_outline(preset, s)
+	return m
+
+
+static func _build_outline(preset: ToonPreset, s: ToonSurface) -> ShaderMaterial:
+	var o := ShaderMaterial.new()
+	o.shader = OUTLINE_SHADER
+	o.set_shader_parameter("width_px", preset.outline_width_px * s.outline_width)
+	o.set_shader_parameter("reference_height", preset.outline_reference_height)
+	o.set_shader_parameter("ref_distance", preset.outline_ref_distance)
+	o.set_shader_parameter("width_clamp", preset.outline_width_clamp)
+	o.set_shader_parameter("z_push", preset.outline_z_push)
+	o.set_shader_parameter("outline_color", s.outline_color)
+	return o
+
+
+static func _build_shading(preset: ToonPreset, s: ToonSurface) -> ShaderMaterial:
 	if s.kind == ToonSurface.Kind.FACE:
 		return _build_face(preset, s)
 	var m := ShaderMaterial.new()

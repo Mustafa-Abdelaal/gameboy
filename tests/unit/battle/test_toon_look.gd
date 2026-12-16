@@ -122,3 +122,83 @@ func test_welt_face_meshes_wear_the_face_shader_and_get_head_vectors() -> void:
 		assert_float(absf((f as Vector3).dot(r as Vector3))).is_less(0.2)
 	assert_bool((_mesh(view, "Face_Mask").get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("flip_u")).is_true()
 	assert_object(_mesh(view, "Body").get_surface_override_material(0).shader).is_not_same(ToonLook.FACE_SHADER)
+
+
+# --- Ink outline (B17) --------------------------------------------------------------------------
+
+const WELT_PRESET := "res://content/presentation/toon/welt_toon.tres"
+
+
+func _welt_body_mesh() -> Mesh:
+	var scene := load("res://assets/characters/welt/welt.glb") as PackedScene
+	var root: Node = scene.instantiate()
+	auto_free(root)
+	for m in root.find_children("Body", "MeshInstance3D", true, false):
+		return (m as MeshInstance3D).mesh
+	return null
+
+
+func test_the_smoothed_copy_keeps_the_vertices_and_averages_normals_at_seams() -> void:
+	var source := _welt_body_mesh()
+	assert_object(source).is_not_null()
+	var copy := ToonLook.smoothed_mesh(source)
+	var a := source.surface_get_arrays(0)
+	var b := copy.surface_get_arrays(0)
+	var verts: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	assert_int((b[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()).is_equal(verts.size())
+	assert_bool(b[Mesh.ARRAY_BONES] != null and not (b[Mesh.ARRAY_BONES] as PackedInt32Array).is_empty()).is_true()
+	var tangents: PackedFloat32Array = b[Mesh.ARRAY_TANGENT]
+	assert_int(tangents.size()).is_equal(verts.size() * 4)
+	# Find a seam: two vertices at one position whose normals differ.
+	var first := {}
+	var checked := 0
+	for i in verts.size():
+		var k := Vector3i(roundi(verts[i].x / ToonLook.WELD_STEP), roundi(verts[i].y / ToonLook.WELD_STEP), roundi(verts[i].z / ToonLook.WELD_STEP))
+		if first.has(k):
+			var j: int = first[k]
+			if normals[i].dot(normals[j]) < 0.95:
+				var ti := Vector3(tangents[i * 4], tangents[i * 4 + 1], tangents[i * 4 + 2])
+				var tj := Vector3(tangents[j * 4], tangents[j * 4 + 1], tangents[j * 4 + 2])
+				assert_float(ti.distance_to(tj)).is_less(0.001)
+				assert_float(ti.length()).is_equal_approx(1.0, 0.001)
+				assert_float(ti.dot(normals[i])).is_greater(0.0)  # it leans toward each normal that shares the point
+				assert_float(ti.dot(normals[j])).is_greater(0.0)
+				checked += 1
+				if checked >= 5:
+					break
+		else:
+			first[k] = i
+	assert_int(checked).is_greater(0)
+	assert_object(ToonLook.smoothed_mesh(source)).is_same(copy)
+
+
+func test_the_outline_pass_is_there_when_enabled_and_gone_when_not() -> void:
+	var preset := (load(WELT_PRESET) as ToonPreset).duplicate(true) as ToonPreset
+	var body := preset.surface_for("Body")
+	assert_object(ToonLook.material_for(preset, 0).next_pass).is_not_null()
+	ToonLook.clear_cache()
+	preset.outline_enabled = false
+	assert_object(ToonLook.material_for(preset, 0).next_pass).is_null()
+	ToonLook.clear_cache()
+	preset.outline_enabled = true
+	body.outline_width = 0.0
+	assert_object(ToonLook.material_for(preset, 0).next_pass).is_null()
+	ToonLook.clear_cache()
+
+
+func test_clear_cache_drops_the_outline_materials_and_mesh_copies() -> void:
+	var preset := load(WELT_PRESET) as ToonPreset
+	var m := ToonLook.material_for(preset, 0)
+	var copy := ToonLook.smoothed_mesh(_welt_body_mesh())
+	ToonLook.clear_cache()
+	assert_object(ToonLook.material_for(preset, 0)).is_not_same(m)
+	assert_object(ToonLook.smoothed_mesh(_welt_body_mesh())).is_not_same(copy)
+	ToonLook.clear_cache()
+
+
+func test_an_outlined_toon_mesh_gets_the_smoothed_copy() -> void:
+	var view := _make_view("res://content/characters/welt.tres")
+	var body := _mesh(view, "Body")
+	assert_int((body.mesh.surface_get_arrays(0)[Mesh.ARRAY_TANGENT] as PackedFloat32Array).size()).is_equal((body.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() * 4)
+	assert_object(body.get_surface_override_material(0).next_pass).is_not_null()

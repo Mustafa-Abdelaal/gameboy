@@ -3,7 +3,7 @@ extends Resource
 ## How one skin is shaded in the Honkai: Star Rail toon style (build item B15). Picked by
 ## SkinData.toon_preset; null keeps the model's own materials. One ToonSurface per mesh. The shader is
 ## game/battle/toon_body.gdshader and the code that applies it is ToonLook. Files: content/presentation/toon/.
-## The face shadow (B16) follows the head bone named below. Not here yet: outline (B17).
+## The face shadow (B16) follows the head bone named below. The ink outline (B17) is set below and per surface (ToonSurface.outline_width).
 
 @export var id: StringName
 @export var surfaces: Array[ToonSurface] = []
@@ -34,6 +34,19 @@ extends Resource
 ## Where the base colour's alpha is above this, the surface glows (strength per surface).
 @export_range(0.0, 1.0) var emission_threshold := 0.5  # tune-ok
 @export var emission_tint: Color = Color.WHITE
+
+@export_group("Ink outline")
+## Turns the outline on for every surface whose outline_width is above 0.
+@export var outline_enabled := false
+## Line width in pixels at outline_reference_height screen pixels tall, at outline_ref_distance from the
+## camera; scaled to the real screen height. Each surface multiplies it by its own outline_width.
+@export var outline_width_px := 2.0  # tune-ok
+@export var outline_reference_height := 1080.0  # tune-ok
+@export var outline_ref_distance := 8.0  # tune-ok
+## The distance scaling (ref_distance / distance) is clamped to this min and max.
+@export var outline_width_clamp := Vector2(0.5, 1.5)  # tune-ok
+## Metres the hull is pushed away from the camera, so inner lines hide behind the surface.
+@export var outline_z_push := 0.0  # tune-ok
 
 
 ## True when any surface is a face.
@@ -93,4 +106,12 @@ func validate() -> PackedStringArray:
 		out.append("%s: emission_threshold must be 0 to 1" % label)
 	if ambient_strength < 0.0:
 		out.append("%s: ambient_strength cannot be negative" % label)
+	if outline_width_px < 0.0:
+		out.append("%s: outline_width_px cannot be negative" % label)
+	if outline_reference_height <= 0.0:
+		out.append("%s: outline_reference_height must be above 0" % label)
+	if outline_ref_distance <= 0.0:
+		out.append("%s: outline_ref_distance must be above 0" % label)
+	if outline_width_clamp.x < 0.0 or outline_width_clamp.x > outline_width_clamp.y:
+		out.append("%s: outline_width_clamp must be 0 or more with min at most max" % label)
 	return out

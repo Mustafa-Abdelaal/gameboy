@@ -44,6 +44,8 @@ func _parse_user_args() -> Dictionary:
 func _run(args: Dictionary) -> void:
 	var out_path: String = args["screenshot"]
 	var frames := int(args.get("frames", DEFAULT_FRAMES))
+	if args.get("outline", "1") == "0":  # `--outline=0`: toon characters without the ink outline, for before/after stills (B17)
+		ToonLook.outline_allowed = false
 	if args.has("scene"):
 		var err := get_tree().change_scene_to_file(args["scene"])
 		if err != OK:

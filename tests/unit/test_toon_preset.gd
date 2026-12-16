@@ -53,3 +53,16 @@ func test_welts_head_bone_is_set() -> void:
 	var preset := load(WELT) as ToonPreset
 	assert_str(String(preset.head_bone)).is_equal("Head")
 	assert_bool(preset.has_face()).is_true()
+
+
+func test_bad_outline_values_are_reported() -> void:
+	var preset := (load(WELT) as ToonPreset).duplicate(true) as ToonPreset
+	assert_array(Array(preset.validate())).is_empty()
+	preset.surfaces[0].outline_width = -1.0
+	assert_bool(Array(preset.validate()).any(func(m: String) -> bool: return m.contains("outline_width"))).is_true()
+	preset.surfaces[0].outline_width = 1.0
+	preset.outline_width_clamp = Vector2(2.0, 1.0)
+	assert_bool(Array(preset.validate()).any(func(m: String) -> bool: return m.contains("outline_width_clamp"))).is_true()
+	preset.outline_width_clamp = Vector2(0.5, 1.5)
+	preset.outline_reference_height = 0.0
+	assert_bool(Array(preset.validate()).any(func(m: String) -> bool: return m.contains("outline_reference_height"))).is_true()
