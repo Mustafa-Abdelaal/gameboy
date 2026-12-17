@@ -1,7 +1,12 @@
 extends SceneTree
-## Prints hips position every 0.2 s and yaw jumps over 40 degrees per clip of archer_imported.res (edit the path). Finds dashes that leave the spot and baked camera cuts.
+## Prints hips position every 0.2 s and yaw jumps over 40 degrees per clip of a library. Finds dashes that leave the spot and baked camera cuts.
+## `tools/godot.sh headless --script res://tools/anim/hip_scan.gd -- --lib=res://assets/characters/<id>/<id>_imported.res` (default: Archer's).
 func _init() -> void:
-	var lib := load("res://assets/characters/archer/archer_imported.res") as AnimationLibrary
+	var path := "res://assets/characters/archer/archer_imported.res"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--lib="):
+			path = a.trim_prefix("--lib=")
+	var lib := load(path) as AnimationLibrary
 	for n in lib.get_animation_list():
 		var an := lib.get_animation(n)
 		for i in an.get_track_count():

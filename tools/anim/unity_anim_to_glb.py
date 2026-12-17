@@ -128,7 +128,7 @@ def fix_quat_sign(vals):
 def main():
     argv = sys.argv[1:]
     fps = 30.0
-    strip = r"^Avatar_[A-Za-z0-9]+_\d+_"
+    strip = r"^(?:Avatar_[A-Za-z0-9]+_\d+_|Monster_.+?_\d\d_)"  # hero clips, or monster clips (Monster_AML_Minion03_00_Ani_X)
     skip = r"(?i)camera"
     skip_bones = {"Main"}
     pos = []

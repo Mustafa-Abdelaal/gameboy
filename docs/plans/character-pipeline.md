@@ -87,7 +87,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 
 ## Part C: the golden stage's enemies
 
-**[~] P11. The floating silver enemy**
+**[x] P11. The floating silver enemy** (done 2026-12-18; placeholder name and stats)
 - Who: sonnet/high. Size: large.
 - Read: `docs/research/results/16b-monster-export-test.md` (commands, blocks and the clip-name pattern), the `hsr-character-import` skill. **Check first:** one clip plays on the model without twisting.
 - Do: extend the import to take enemy folders. Toon look, outline, all its skills, hits, stagger, death, entrance.

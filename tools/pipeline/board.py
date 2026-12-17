@@ -177,9 +177,14 @@ def build_skin(path, audio_keys):
             plays["hit_heavy"] = (clip, "animation_map hit rule")
         if slot == "death" and "death" not in plays:
             plays["death"] = (clip, "animation_map")
+    # the skin's own moments table (SkinData.moments) names a clip per battle moment
+    mom = {a: sname(b) for a, b in dict_block(text, "moments")}
+    for key, moment in (("heavy_hit", "hit_heavy"), ("stagger_start", "stun"), ("entrance", "ready"), ("ready", "ready")):
+        if mom.get(key) and (moment != "ready" or "ready" not in plays or key == "ready"):
+            plays[moment] = (mom[key], "moments." + key)
     # moves outside the four main ones (assist, signature, support, enemy moves) also use clips
     extra_moves = {mid: clips for mid, clips in moves.items() if mid.rsplit("_", 1)[-1] not in MOVE_MOMENTS}
-    all_used = {c for c, _ in plays.values() if c} | {c for cl in moves.values() for c in cl} | {r[1] for r in rules}
+    all_used = {c for c, _ in plays.values() if c} | set(v for v in mom.values() if v) | {c for cl in moves.values() for c in cl} | {r[1] for r in rules}
 
     # slotless moments: a move or rule already playing a matching clip, else missing (available clips noted)
     for moment, pat in SLOTLESS.items():
@@ -305,7 +310,7 @@ def print_table(recs):
         print("  ".join(c.ljust(w) for c, w in zip(row[:-1], widths)) + "  " + row[-1])
     print("\nO own clip, B borrowed (from whom), S same clip as another moment (which), - missing, ? clips not listed.")
     print("TCWFSE = toon look, cloth, weapon, face, sounds, effects (letter = present, . = absent).")
-    print("hit_h / stun / ready have no slot in the game yet: they show S or - until a move or map rule plays a clip.")
+    print("hit_h / stun / ready come from the skin's moments table (heavy_hit, stagger_start, ready or entrance), else from a clip a move or map rule plays.")
     print("Full detail (unused clips by name, sources, marks): pipeline/board.json")
 
 

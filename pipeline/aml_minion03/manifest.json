@@ -1,0 +1,57 @@
+{
+  "id": "aml_minion03",
+  "display_name": "Silver Legion Fighter",
+  "source": "inbox/aml_minion03/hsr_export/model/Monster_AML_Minion03_00_Model.fbx",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "deterministic": true,
+  "in_place": [
+    "Ani_Break_Occur",
+    "Ani_Break_Recover",
+    "Ani_Hit_Break"
+  ],
+  "trim": {
+    "Ani_Break_Occur": "0.05,99",
+    "Ani_Die": "0.05,99",
+    "Ani_Hit_Break": "0.05,99",
+    "Ani_Hit_HB": "0.05,99",
+    "Ani_Hit_HF": "0.05,99",
+    "Ani_Skill05": "0.05,99"
+  },
+  "root_motion": {
+    "Ani_Die": true,
+    "Ani_Die_Fly": true
+  }
+}

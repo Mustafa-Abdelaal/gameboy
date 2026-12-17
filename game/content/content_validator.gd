@@ -323,14 +323,14 @@ static func _label(res: Resource) -> String:
 	return "%s '%s' (%s)" % [ContentRegistry.type_name_of(res), ContentRegistry.id_of(res), where]
 
 
-## An animation map (spec 06): its character exists, and every rule has a known slot, a `library/clip` name and valid conditions.
+## An animation map (spec 06): its character (or enemy) exists, and every rule has a known slot, a `library/clip` name and valid conditions.
 static func _check_animation_map(map: AnimationMap, resources: Array, problems: PackedStringArray) -> void:
 	var found := false
 	for res in resources:
-		if res is CharacterData and res.id == map.character_id:
+		if (res is CharacterData or res is EnemyData) and res.id == map.character_id:
 			found = true
 	if not found:
-		problems.append("%s: character '%s' does not exist" % [_label(map), map.character_id])
+		problems.append("%s: character or enemy '%s' does not exist" % [_label(map), map.character_id])
 	_check_animation_rules(map.rules, _label(map), problems)
 
 

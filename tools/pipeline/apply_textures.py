@@ -41,12 +41,12 @@ def main():
     js, binary = read_glb(glb)
     binary = bytearray(binary)
     colors = {}
-    for p in glob.glob(os.path.join(folder, "*_Color.png")):
-        m = re.match(r".*_\d+_(.+)_Color\.png$", p)
+    for p in sorted(glob.glob(os.path.join(folder, "*_Color*.png")), key=len):  # plain *_Color.png first
+        m = re.match(r".*_\d+_(.+?)_Color(?:_[A-Za-z])?\.png$", p)  # monsters: Body_Color_A.png
         if m:
-            colors[m.group(1)] = p
+            colors.setdefault(m.group(1), p)
     if not colors:
-        sys.exit("no *_Color.png files in " + folder)
+        sys.exit("no *_Color.png (or *_Color_A.png) files in " + folder)
     js.setdefault("materials", [])
     js.setdefault("images", [])
     js.setdefault("textures", [])

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/aml_minion03/aml_minion03_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/toon/aml_minion03_toon.tres" id="toon"]
+
+[resource]
+script = ExtResource("script")
+id = &"aml_minion03_default"
+display_name = "Silver Legion Fighter"
+model_scene = ExtResource("m")
+tint_model = false
+toon_preset = ExtResource("toon")
+anim_idle = &"imported/Ani_StandBy"
+anim_attack = &"imported/Ani_Skill01"
+anim_ultimate = &"imported/Ani_Skill05"
+anim_hit = &"imported/Ani_Hit_HF"
+anim_defeat = &"imported/Ani_Die"
+moments = {
+&"entrance": &"imported/Ani_Appear",
+&"light_hit": &"imported/Ani_Hit_HF",
+&"heavy_hit": &"imported/Ani_Hit_HB",
+&"stagger_start": &"imported/Ani_Break_Occur",
+&"stagger_loop": &"imported/Ani_Break_Loop",
+&"stagger_recover": &"imported/Ani_Break_Recover"
+}
+move_anims = {
+&"aml_minion03_basic": [&"imported/Ani_Skill01"],
+&"aml_minion03_light": [&"imported/Ani_Skill02"],
+&"aml_minion03_heavy": [&"imported/Ani_Skill03"],
+&"aml_minion03_special": [&"imported/Ani_Skill04"],
+&"aml_minion03_ultimate": [&"imported/Ani_Skill05"]
+}

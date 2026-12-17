@@ -140,6 +140,15 @@ Checks:
 - The mesh's left arm may dip into the body by up to 0.10 m. Not fixed; needs a per-clip offset or IK.
 - A looping clip that fails the loop check by a degree or so is fixed by `--loop-auto`/`--loop` (ends on its first key).
 
+## Enemies (monsters)
+A Star Rail enemy goes through the same steps with these differences. Worked example, every command: `docs/pipeline/aml-minion03-journey.md`.
+- Export with `python3 -I tools/pipeline/hsr_enemy_export.py <FOLDER> --out <dir>` (monsters live under `characters/monster/`, clips are `monster_<ch>_ani_*`; it scans for block hashes itself).
+- Body texture is `Body_Color_A.png` (apply_textures handles it). Clip names start `Monster_<Name>_NN_`; the converter's default prefix strip handles it.
+- `toon_setup.py <id> <textures> --weapon Weapon` copes with monster texture names and a model with no face or hair.
+- Welt's bone map works unchanged. Raw FBX is 100x too small: `rescale_mesh.py ... 100`.
+- The enemy needs `content/enemies/<id>.tres` plus `content/skins/<id>_default.tres` (moments table, `move_anims`), enemy moves, hit marks (`content/clip_marks/<id>.tres`, key = enemy id) and an optional `content/animation_map/<id>.tres`.
+- `hip_scan.gd -- --lib=res://assets/characters/<id>/<id>_imported.res` checks any library.
+
 ## Not covered yet
 These are what make HSR look like HSR, but this skill does not have a proven recipe for them. Do not invent one; ask the owner.
 - Visual effects (VFX) on skills and hits.

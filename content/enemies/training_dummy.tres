@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
 [ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1"]
-[ext_resource type="Resource" path="res://content/skins/hollow_sentinel_default.tres" id="sk"]
+[ext_resource type="Resource" path="res://content/skins/aml_minion03_default.tres" id="sk"]
 [ext_resource type="Script" path="res://game/content_types/enemy_move_entry.gd" id="er"]
 [ext_resource type="Resource" path="res://content/moves/mire_gnawer_gnaw.tres" id="mv_0"]
 

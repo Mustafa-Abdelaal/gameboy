@@ -164,14 +164,15 @@ def main():
         "hair_light": find(r"_\d+_Hair_LightMap\.png$"),
         "hair_warm": find(r"_\d+_Hair_Warm_Ramp\.png$"),
         "hair_cool": find(r"_\d+_Hair_Cool_Ramp\.png$"),
-        "body_warm": find(r"_\d+_Body_Warm_Ramp\.png$"),
-        "body_cool": find(r"_\d+_Body_Cool_Ramp\.png$"),
+        # Monsters have one ramp pair with no "Body_" in the name (Warm_Ramp, Cool_Ramp).
+        "body_warm": find(r"_\d+_(Body_)?Warm_Ramp\.png$"),
+        "body_cool": find(r"_\d+_(Body_)?Cool_Ramp\.png$"),
         # One body set (Body or Body_..._L) or two (Body1 + Body2, picked by UV x above 1).
-        "body_color": find(r"_\d+_Body1?(_L)?_Color(_L)?\.png$"),
+        "body_color": find(r"_\d+_Body1?(_L)?_Color(_L)?(_[A-Z])?\.png$"),
         "body_light": find(r"_\d+_Body1?(_L)?_LightMap(_L)?\.png$"),
         "body2_color": find(r"_\d+_Body2(_L)?_Color(_L)?\.png$"),
         "body2_light": find(r"_\d+_Body2(_L)?_LightMap(_L)?\.png$"),
-        "body_lut": find(r"^MaterialIDValuesLUT.*_Mat_Body1?(_D)?\.png$"),
+        "body_lut": find(r"^MaterialIDValuesLUT.*_(Mat_)?Body1?(_Mat)?(_D)?\.png$"),
         "body2_lut": find(r"^MaterialIDValuesLUT.*_Mat_Body2(_D)?\.png$"),
     }
     optional = {"body2_color", "body2_light", "body2_lut", "weapon_warm", "weapon_cool"}
@@ -180,9 +181,13 @@ def main():
             "weapon_color": find(r"_\d+_Weapon(_Color)?\.png$"),
             "weapon_light": find(r"_\d+_Weapon_LightMap\.png$"),
             "weapon_warm": find(r"_\d+_Weapon(_Warm)?_Ramp\.png$"),
-            "weapon_cool": find(r"_\d+_Weapon(_Cool)?_Ramp\.png$"),
-            "weapon_lut": find(r"^MaterialIDValuesLUT.*_Mat_Weapon\.png$"),
+            "weapon_cool": find(r"_\d+_(Cool_)?Weapon(_Cool)?_Ramp\.png$"),
+            "weapon_lut": find(r"^MaterialIDValuesLUT.*_(Mat_)?Weapon(_Mat)?\.png$"),
         })
+    if not any(m.startswith("Face") for m in meshes):  # monsters and other faceless models
+        optional |= {"face_color"}
+    if not any(m.startswith("Hair") for m in meshes):
+        optional |= {"hair_color", "hair_light", "hair_warm", "hair_cool"}
     missing = [k for k, v in files.items() if v is None and k not in optional]
     if missing:
         sys.exit("toon_setup: not found in %s: %s" % (args.textures, ", ".join(missing)))
@@ -191,8 +196,9 @@ def main():
     res, wanted = {}, []
     sources = {k: os.path.join(args.textures, v) for k, v in files.items() if v}
     targets = {k: "%s_%s" % (cid, files[k]) for k in sources}
-    sources["face_map"] = args.face_map
-    targets["face_map"] = "%s_%s" % (cid, re.sub(r"^.*?(?=[MW]_\d)", "", os.path.basename(args.face_map)))
+    if "face_color" in sources:  # a model with no face has no face shadow map
+        sources["face_map"] = args.face_map
+        targets["face_map"] = "%s_%s" % (cid, re.sub(r"^.*?(?=[MW]_\d)", "", os.path.basename(args.face_map)))
     for key, src in sources.items():
         dest = os.path.join(dest_dir, targets[key])
         if not (os.path.exists(dest) and os.path.samefile(src, dest)):
