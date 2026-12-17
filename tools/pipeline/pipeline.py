@@ -22,6 +22,7 @@ START = time.time()
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 os.chdir(ROOT)  # every path below is relative to the repo root (Windows tools mangle long absolute paths)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+sys.path.insert(0, os.path.join(ROOT, "tools", "pipeline"))
 import cleanup  # moves files into inbox/ and trash/ (tools/cleanup.py)
 
 BLENDER = "tools/blender/run_blender.sh"
@@ -1309,11 +1310,15 @@ COMMANDS = {
     "mixamo": cmd_mixamo, "mixamo-done": cmd_mixamo_done, "attach": cmd_attach, "convert": cmd_convert, "bonemap": cmd_bonemap, "import": cmd_import,
     "model": cmd_model, "anims": cmd_anims, "qa": cmd_qa, "sheets": cmd_sheets, "wire": cmd_wire,
     "shared": cmd_shared, "stock": cmd_stock, "add-skin": cmd_add_skin, "finish": cmd_finish,
-    "all": cmd_all,
+    "all": cmd_all, "board": None,
 }
 
 
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "board":  # one table for every skin, no <id> needed (tools/pipeline/board.py)
+        import board
+        board.cmd_board(sys.argv[2:])
+        return
     if len(sys.argv) < 3 or sys.argv[1] not in COMMANDS:
         say(__doc__)
         say("Commands: " + ", ".join(COMMANDS))

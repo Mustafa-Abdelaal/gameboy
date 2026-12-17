@@ -22,7 +22,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 
 ## Part A: see it and control it
 
-**[ ] P01. One record of every character**
+**[x] P01. One record of every character** (done 2026-12-17)
 - Who: sonnet/medium. Size: medium.
 - Read: `tools/pipeline.sh`, `tools/anim/ready_check.py`, `game/content_types/skin_data.gd`, one `pipeline/<id>/` folder.
 - Do: `tools/pipeline.sh board` reads the skins, clip libraries and sounds and writes `pipeline/board.json`: per character and enemy, each battle moment marked own, borrowed (and from whom), same clip as another move, or missing; plus toon look, cloth, weapon, face, sounds, effects. It prints a short table. It never trusts the old `status.json` files, which stopped being updated.

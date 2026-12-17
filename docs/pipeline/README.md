@@ -238,3 +238,7 @@ The rule: only the game's own files live in `assets/`. Everything else is moved,
 | The character skin | `content/skins/<id>_default.tres` (extra looks: `<id>_<skin_name>.tres`, models in `assets/characters/<id>/skins/<skin_name>/`) |
 
 More: the Blender half is in `tools/blender/`; the animation kit is described in [authoring-animations.md](authoring-animations.md); the Claude skill that runs all this is `.claude/skills/character-pipeline/SKILL.md`.
+
+`tools/pipeline.sh board` (no id) prints one row per skin: for each battle moment, whether its clip is own, borrowed, the same clip as another move, or missing.
+It also marks toon look, cloth, weapon, face, sounds and effects, and lists library clips no move plays. Full detail is written to `pipeline/board.json`.
+It reads the skin, animation map, clip marks and `clips.json` files as text; the old `status.json` files are ignored. Code: `tools/pipeline/board.py`.

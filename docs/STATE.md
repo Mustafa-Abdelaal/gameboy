@@ -39,6 +39,7 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - 2026-12-17: the golden stage and the pipeline each have a full plan; the `route` skill hands every slice to the right model.
 - 2026-12-17: Mydei has the toon look and 60 fps clips (Saber still to do).
 - 2026-12-17: `D02`: hero ultimates play from a timeline file on the cue player, with the same timing as before.
+- 2026-12-17: `P01`: `tools/pipeline.sh board` lists every character's battle moves (own, borrowed, repeated, missing).
 - 2026-12-17: Archer has the toon look and 60 fps clips; `tools/pipeline/toon_setup.py` sets up the next hero (Mydei and Saber still to do).
 - 2026-12-17: all 30 research results read, plan rebuilt as four milestones; enemy export proven; D01, B18 to B25; Ashbrand's ember hit.
 - 2026-12-16: B12 to B17 (hit reaction, timelines, toon shader, face shadow, outline).
