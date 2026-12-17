@@ -7,8 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_01.png" id="r5"]
 [ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_03.png" id="r6"]
 [ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Aura_15.png" id="r7"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Mask_01_Alpha.png" id="r8"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/meshes/eff_model_ripple_circle_03.fbx" id="r9"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="p1"]
 [ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_02.png" id="r10"]
 
 [sub_resource type="Resource" id="l0"]
@@ -104,20 +103,76 @@ spin_degrees_per_second = -300
 
 [sub_resource type="Resource" id="l6"]
 script = ExtResource("2")
-name = &"ripple"
-shape = 2
-texture = ExtResource("r8")
-mesh_scene = ExtResource("r9")
-billboard = false
+name = &"ring"
+shape = 4
+billboard = true
 additive = true
-color = Color(0.6, 0.25, 1, 0.9)
-brightness = 1.4
-size_start = 0.4
-size_end = 2.0
-delay = 0.02
-life = 0.45
-peak = 0.15
-rotation_degrees = Vector3(90, 0, 0)
+palette_color = &"white"
+end_palette_color = &"ring_end"
+color_mix_from = 0.453
+brightness = 2.0
+size_start = 0.0
+size_end = 2.2
+grow_power = 1.0
+delay = 0.0
+life = 0.7
+peak = 0.788
+hold_until = 1.0
+ring_band_width = 0.18
+ring_edge_soft = 0.08
+ring_noise_amount = 0.4
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("2")
+name = &"slash_lighting"
+shape = 5
+billboard = true
+additive = true
+palette_color = &"violet"
+end_palette_color = &"magenta"
+core_palette_color = &"slash_hot"
+color_mix_from = 0.0
+brightness = 2.0
+size_start = 1.25
+size_end = 1.25
+delay = 0.2
+life = 0.375
+peak = 0.0
+hold_until = 0.6
+sweep_end = 0.5
+sweep_power = 0.5
+flicker = 0.6
+rotation_degrees = Vector3(0, 0, -35)
+arc_degrees = 150.0
+arc_width = 0.3
+slash_tail = 0.6
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("2")
+name = &"slash_lighting02"
+shape = 5
+billboard = true
+additive = true
+palette_color = &"magenta"
+end_palette_color = &"violet"
+core_palette_color = &"white"
+color_mix_from = 0.0
+brightness = 2.0
+size_start = 0.0
+size_end = 0.75
+grow_share = 0.24
+grow_power = 1.0
+delay = 0.3
+life = 0.225
+peak = 0.0
+hold_until = 0.5
+sweep_end = 0.5
+sweep_power = 0.5
+flicker = 0.4
+rotation_degrees = Vector3(0, 0, 40)
+arc_degrees = 130.0
+arc_width = 0.35
+slash_tail = 0.6
 
 [sub_resource type="Resource" id="l7"]
 script = ExtResource("2")
@@ -141,4 +196,5 @@ spark_size = 0.12
 script = ExtResource("1")
 id = &"welt_basic_hit"
 scale = 1.0
-layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7")])
+palette = ExtResource("p1")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9")])

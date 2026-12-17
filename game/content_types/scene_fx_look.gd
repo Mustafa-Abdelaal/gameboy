@@ -7,6 +7,8 @@ extends Resource
 ## Everything is scaled by this (a quick way to make the whole effect bigger or smaller).
 @export var scale: float = 1.0
 ## Dark layers that should not be added as light use additive = false on the layer itself.
+## Named colours the layers pick from (SceneFxLayer.palette_color). Empty = every layer uses its own colour.
+@export var palette: SceneFxPalette
 @export var layers: Array[SceneFxLayer] = []
 
 
@@ -21,6 +23,11 @@ func validate() -> Array[String]:
 			out.append("scene fx %s: an empty layer" % id)
 		else:
 			out.append_array(l.validate())
+			for n in l.palette_names():
+				if palette == null or not palette.has_color(n):
+					out.append("scene fx %s: layer %s uses palette colour %s which the palette does not have" % [id, l.name, n])
+	if palette != null:
+		out.append_array(palette.validate())
 	return out
 
 

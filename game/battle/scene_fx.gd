@@ -5,6 +5,9 @@ extends Node3D
 ## Instantiating the scene again restarts it (replay in rehearsal mode does that).
 
 @export var look: SceneFxLook
+
+const RING_SHADER := preload("res://game/battle/scene_fx_ring.gdshader")
+const SLASH_SHADER := preload("res://game/battle/scene_fx_slash.gdshader")
 ## Extra size multiplier set by whoever plays the effect (the effect style's hit_scene_scale).
 var size_scale := 1.0
 ## Set by EffectsPlayer.warm_up before the node enters the tree: draw every layer at once, never fade.
@@ -30,7 +33,10 @@ func _build(layer: SceneFxLayer) -> void:
 	else:
 		var mi := MeshInstance3D.new()
 		mi.mesh = _layer_mesh(layer)
-		mi.material_override = _layer_material(layer)
+		if layer.shape == SceneFxLayer.Shape.RING or layer.shape == SceneFxLayer.Shape.SLASH:
+			mi.material_override = _shader_material(layer)
+		else:
+			mi.material_override = _layer_material(layer)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		node = mi
 	node.visible = false
@@ -46,7 +52,7 @@ func _build(layer: SceneFxLayer) -> void:
 func _layer_mesh(layer: SceneFxLayer) -> Mesh:
 	if layer.runtime_mesh == null:
 		match layer.shape:
-			SceneFxLayer.Shape.QUAD:
+			SceneFxLayer.Shape.QUAD, SceneFxLayer.Shape.RING, SceneFxLayer.Shape.SLASH:
 				var q := QuadMesh.new()
 				q.size = Vector2.ONE
 				layer.runtime_mesh = q
@@ -80,6 +86,50 @@ func _layer_material(layer: SceneFxLayer) -> StandardMaterial3D:
 	return layer.runtime_material as StandardMaterial3D
 
 
+## The shared material of a RING or SLASH layer: one ShaderMaterial per layer, every number from the
+## layer data (colours come from the look's palette when the layer names one). Only `progress` is
+## set per spawn, as an instance uniform on the node, so spawns never touch each other.
+func _shader_material(layer: SceneFxLayer) -> ShaderMaterial:
+	if layer.runtime_material == null:
+		var mat := ShaderMaterial.new()
+		var ring := layer.shape == SceneFxLayer.Shape.RING
+		mat.shader = RING_SHADER if ring else SLASH_SHADER
+		var start := _palette_pick(layer.palette_color, layer.color)
+		var end := _palette_pick(layer.end_palette_color, layer.end_color)
+		mat.set_shader_parameter("color_start", start)
+		mat.set_shader_parameter("color_end", end)
+		mat.set_shader_parameter("color_mix_from", layer.color_mix_from)
+		mat.set_shader_parameter("brightness", layer.brightness)
+		mat.set_shader_parameter("billboard", layer.billboard)
+		if ring:
+			mat.set_shader_parameter("fade_in_end", maxf(layer.peak, 0.001))  # avoid dividing by zero  # tune-ok
+			mat.set_shader_parameter("hold_until", maxf(layer.hold_until, layer.peak))
+			mat.set_shader_parameter("band_width", layer.ring_band_width)
+			mat.set_shader_parameter("edge_soft", layer.ring_edge_soft)
+			mat.set_shader_parameter("noise_amount", layer.ring_noise_amount)
+			mat.set_shader_parameter("noise_scale", layer.ring_noise_scale)
+			mat.set_shader_parameter("noise_speed", layer.ring_noise_speed)
+		else:
+			mat.set_shader_parameter("hold_until", maxf(layer.hold_until, layer.peak))
+			mat.set_shader_parameter("core_color", _palette_pick(layer.core_palette_color, layer.core_color))
+			mat.set_shader_parameter("roll_degrees", layer.rotation_degrees.z)
+			mat.set_shader_parameter("arc_degrees", layer.arc_degrees)
+			mat.set_shader_parameter("arc_width", layer.arc_width)
+			mat.set_shader_parameter("tail", layer.slash_tail)
+			mat.set_shader_parameter("sweep_end", layer.sweep_end)
+			mat.set_shader_parameter("sweep_power", layer.sweep_power)
+			mat.set_shader_parameter("flicker", layer.flicker)
+			mat.set_shader_parameter("flicker_speed", layer.flicker_speed)
+		layer.runtime_material = mat
+	return layer.runtime_material as ShaderMaterial
+
+
+func _palette_pick(color_name: StringName, fallback: Color) -> Color:
+	if look != null and look.palette != null:
+		return look.palette.pick(color_name, fallback)
+	return fallback
+
+
 ## Warm-up mode: every layer is drawn at once (and the sparks emit) so each pipeline compiles; the
 ## player frees the effect a few frames later. It never fades or finishes by itself.
 func _show_for_warm_up(layer: SceneFxLayer, node: Node3D) -> void:
@@ -88,7 +138,10 @@ func _show_for_warm_up(layer: SceneFxLayer, node: Node3D) -> void:
 		(node as CPUParticles3D).emitting = true
 	else:
 		node.scale = Vector3.ONE * maxf(layer.size_start * look.scale * size_scale, 0.001)  # avoid a zero scale  # tune-ok
-		(node as GeometryInstance3D).transparency = 0.5  # a fade state to draw, not gameplay  # tune-ok
+		if layer.shape == SceneFxLayer.Shape.RING or layer.shape == SceneFxLayer.Shape.SLASH:
+			(node as GeometryInstance3D).set_instance_shader_parameter("progress", 0.5)  # a mid-life state to draw  # tune-ok
+		else:
+			(node as GeometryInstance3D).transparency = 0.5  # a fade state to draw, not gameplay  # tune-ok
 
 
 func _first_mesh(scene: PackedScene) -> Mesh:
@@ -179,9 +232,14 @@ func _process(delta: float) -> void:
 				(node as CPUParticles3D).emitting = true
 			continue
 		node.visible = true
-		var grow := 1.0 - pow(1.0 - f, layer.grow_power)
+		var grow := 1.0 - pow(1.0 - minf(f / layer.grow_share, 1.0), layer.grow_power)
 		var size := lerpf(layer.size_start, layer.size_end, grow) * k
 		node.scale = Vector3.ONE * maxf(size, 0.001)  # avoid a zero scale  # tune-ok
+		if layer.shape == SceneFxLayer.Shape.RING or layer.shape == SceneFxLayer.Shape.SLASH:
+			(node as GeometryInstance3D).set_instance_shader_parameter("progress", f)
+			if layer.spin_degrees_per_second != 0.0 and not layer.billboard:
+				node.rotate_object_local(Vector3.UP, deg_to_rad(layer.spin_degrees_per_second) * delta)
+			continue
 		var a := f / layer.peak if (layer.peak > 0.0 and f < layer.peak) else 1.0 - (f - layer.peak) / maxf(1.0 - layer.peak, 0.001)  # avoid dividing by zero  # tune-ok
 		(node as GeometryInstance3D).transparency = 1.0 - clampf(a, 0.0, 1.0)
 		if layer.spin_degrees_per_second != 0.0 and not layer.billboard:

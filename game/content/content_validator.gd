@@ -91,6 +91,8 @@ static func validate(resources: Array) -> PackedStringArray:
 				problems.append("%s: %s" % [_label(res), p])
 		elif res is TuningRanges:
 			problems.append_array(res.validate())
+		elif res is SceneFxPalette:
+			problems.append_array(res.validate())
 		elif res is VfxConfig:
 			problems.append_array(res.validate())
 		elif res is WeaponLookConfig:

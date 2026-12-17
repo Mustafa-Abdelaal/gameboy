@@ -111,7 +111,7 @@ Sizes are agent hours. "Digest" is the page with the full item text and its "doe
 | Code | Item | Digest | Model | Size | Done when |
 |---|---|---|---|---|---|
 | B21 | **Done 2026-12-17** Decode Welt's particle dumps into timing numbers (script from result 02's appendix, run on the dump folder on the PC) | pipeline: decode the particle dumps; stuck block | Sonnet | 1.5 | `summary.json` with mostly exact matches for the four `skill01_*` prefabs |
-| B22 | `SceneFx` shapes: a palette file, a ring shader and a slash arc shader, timings from `B21` | look 14, 16 (rebuilt on `SceneFx`) | Sonnet, high effort | 6 | Welt's basic hit uses the ring; capture checked by `visual-qa` |
+| B22 | **Done 2026-12-17** `SceneFx` shapes: a palette file, a ring shader and a slash arc shader, timings from `B21` | look 14, 16 (rebuilt on `SceneFx`) | Sonnet, high effort | 6 | Welt's basic hit uses the ring; capture checked by `visual-qa` |
 | B23 | Weapon trail on Welt's cane (`Trail3D`) during the travel beat | look 17 | Sonnet | 2 | Capture of frames 6 to 12 of the basic attack |
 | B24 | Effects section in the F10 tuning panel, and the "effects cover the pose" test | look 18 | Sonnet, high effort | 8, may take two sessions | Test fails a washed-out effect and passes Welt's hit |
 
