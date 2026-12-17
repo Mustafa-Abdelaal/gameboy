@@ -81,13 +81,13 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 - Read: `docs/research/digest/pipeline.md` ("Export face expression clips", "Read every clip curve"), `tools/anim/unity_anim_to_glb.py`. **Check first:** that the `Emo_*` clips exist in the asset map and which bones or shapes they drive.
 - Do: Welt first: blink, focused, shout, hurt, smile. Blinks run by themselves. The others follow battle moments.
 
-**[~] P10. Wrong places: Saber's blade, Welt's arm**
+**[x] P10. Wrong places: Saber's blade, Welt's arm** (done 2026-12-18; Saber 20 degrees is a guess, tune in pipeline/saber/fixes.json)
 - Who: sonnet/medium. Size: small. Better after: P03.
 - Do: her blade crosses her face in idle; his left arm goes up to 10 cm into his body.
 
 ## Part C: the golden stage's enemies
 
-**[ ] P11. The floating silver enemy**
+**[~] P11. The floating silver enemy**
 - Who: sonnet/high. Size: large.
 - Read: `docs/research/results/16b-monster-export-test.md` (commands, blocks and the clip-name pattern), the `hsr-character-import` skill. **Check first:** one clip plays on the model without twisting.
 - Do: extend the import to take enemy folders. Toon look, outline, all its skills, hits, stagger, death, entrance.

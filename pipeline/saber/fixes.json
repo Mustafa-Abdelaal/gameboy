@@ -1,0 +1,6 @@
+{
+  "_note": "Saber idle: the blade pointed forward and inward, ending in front of her face seen from the front (tip 0.04 m from the head's centre line, 0.13 m below face height). Turning the right upper arm outward 20 degrees puts the tip about 0.45 m to her right.",
+  "bone_offsets": [
+    {"clip": "Ani_StandBy", "bone": "RightUpperArm", "euler_degrees": [0, 0, -20]}
+  ]
+}
