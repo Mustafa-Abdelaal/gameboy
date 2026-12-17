@@ -70,7 +70,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 - Read: `docs/pipeline/mydei-journey.md`. His real ultimate sits on an invisible throne after the first poses.
 - Do: list what each of his exported clips shows with a contact sheet, then pick different ones for heavy, ultimate and signature. One option is building the throne moment on purpose; that's a question for the owner, with a picture.
 
-**[ ] P08. Cloth and hair that move**
+**[x] P08. Cloth and hair that move** (done 2026-12-18; braid and Mydei belt not simulated)
 - Who: sonnet/high. Size: large, two sessions (Saber first, then Archer and Mydei). Better after: P03.
 - Read: `docs/research/digest/feel.md` (cloth and spring bones), `content/presentation/welt_cloth.tres`.
 - Do: skirt, ribbons, braid and coat run on physics with body colliders. Make the setup a script with a small data file per hero, so the next hero is cheap.

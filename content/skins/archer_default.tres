@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/archer/archer_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/toon/archer_toon.tres" id="toon"]
+[ext_resource type="Resource" path="res://content/presentation/archer_cloth.tres" id="cloth"]
 
 [resource]
 script = ExtResource("script")
@@ -25,3 +26,4 @@ move_anims = {
 &"archer_signature": [&"imported/Ani_Skill02"],
 &"archer_support": [&"imported/Ani_Skill01_Ready"]
 }
+skirt_physics = ExtResource("cloth")

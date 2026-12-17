@@ -114,7 +114,7 @@ def main():
                 continue
             seen.update(chain)
             chains.append({"root": chain[0], "end": chain[-1], "stiffness": g["stiffness"], "drag": g["drag"],
-                           "gravity": g["gravity"], "radius": g["radius"]})
+                           "gravity": g["gravity"], "radius": g["radius"], "bones": chain})
             found += 1
         print("cloth_setup: group %s: %d chains" % (g["name"], found))
         if found == 0:
@@ -133,13 +133,16 @@ def main():
     print("cloth_setup: wrote %s (%d chains, %d colliders)" % (res_rel, len(chains), len(colliders)))
     mpath = os.path.join(ROOT, "pipeline", a.id, "manifest.json")
     m = json.load(open(mpath))
-    if m.get("exclude_bones") != cfg["exclude_prefixes"]:
-        m["exclude_bones"] = cfg["exclude_prefixes"]
+    # "exclude_prefixes" in cloth.json wins; without it, exactly the bones of the chains found are excluded
+    # (their full names work as prefixes), so single loose bones that cannot be sprung stay keyed.
+    exclude = cfg["exclude_prefixes"] if "exclude_prefixes" in cfg else [b for c in chains for b in c["bones"]]
+    if m.get("exclude_bones") != exclude:
+        m["exclude_bones"] = exclude
         json.dump(m, open(mpath, "w"), indent=2)
         open(mpath, "a").write("\n")
         print("cloth_setup: manifest exclude_bones updated. Re-import the clips so they stop keying those bones:")
         print("  tools/anim/port_pack.sh %s <the clip file or folder> --bonemap pipeline/%s/bonemap.json --fingers --fps 60 --no-clearance --exclude-bones %s"
-              % (a.id, a.id, ",".join(cfg["exclude_prefixes"])))
+              % (a.id, a.id, ",".join(exclude)))
         print("  (or each clip's 'redo' line in pipeline/%s/clips.json with --exclude-bones added)" % a.id)
     if not a.no_skin:
         link_skin(a.id, "res://" + res_rel)

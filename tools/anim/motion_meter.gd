@@ -236,7 +236,7 @@ func _measure_jumps(first: int, last: int, seconds: Callable) -> Dictionary:
 			loose_name = sk.get_bone_name(i)
 		if not rig.hname.has(i):
 			for key in cloth_best:
-				if String(sk.get_bone_name(i)).contains(key) and best > cloth_best[key][0]:
+				if String(sk.get_bone_name(i)).to_lower().contains(key.to_lower()) and best > cloth_best[key][0]:
 					cloth_best[key] = [best, sk.get_bone_name(i), seconds.call(at)]
 	worst.sort_custom(func(a, b): return a[0] > b[0])
 	var details: Array = []

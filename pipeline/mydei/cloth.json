@@ -1,0 +1,103 @@
+{
+  "about": "Cloth setup for Mydei, read by tools/pipeline/cloth_setup.py (same format as pipeline/saber/cloth.json). No exclude_prefixes: exactly the bones of the chains found are left unkeyed. Armor plates (skirtArmorBase, BeltBack, elbow and knee armor) stay keyed. Collider sizes are Saber's scaled by 1.3 (Mydei is taller and broader).",
+  "shared": {
+    "gravity_direction": [
+      0,
+      -1,
+      0
+    ],
+    "end_bone_length": 0.05,
+    "end_bone_direction": "from_parent",
+    "center": "character"
+  },
+  "groups": [
+    {
+      "name": "skirt",
+      "roots": "^[sS]kirt[A-Za-z_]*_01_JNT$",
+      "stiffness": 0.6,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.025
+    },
+    {
+      "name": "hair",
+      "roots": "^(Hair[A-Za-z_]*|Braid_R)_00_JNT$",
+      "stiffness": 0.4,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.012
+    }
+  ],
+  "colliders": [
+    {
+      "bone": "Hips",
+      "radius": 0.091,
+      "height": 0.364,
+      "offset": [
+        0,
+        0.065,
+        0
+      ]
+    },
+    {
+      "bone": "Spine",
+      "radius": 0.104,
+      "height": 0.364,
+      "offset": [
+        0,
+        0.052,
+        0
+      ]
+    },
+    {
+      "bone": "LeftUpperLeg",
+      "radius": 0.085,
+      "height": 0.585,
+      "offset": [
+        0,
+        0.26,
+        0
+      ]
+    },
+    {
+      "bone": "RightUpperLeg",
+      "radius": 0.085,
+      "height": 0.585,
+      "offset": [
+        0,
+        0.26,
+        0
+      ]
+    },
+    {
+      "bone": "LeftUpperArm",
+      "radius": 0.058,
+      "height": 0.364,
+      "offset": [
+        0,
+        0.15,
+        0
+      ]
+    },
+    {
+      "bone": "RightUpperArm",
+      "radius": 0.058,
+      "height": 0.364,
+      "offset": [
+        0,
+        0.15,
+        0
+      ]
+    },
+    {
+      "bone": "Head",
+      "radius": 0.072,
+      "height": 0.26,
+      "offset": [
+        0,
+        0.13,
+        0.039
+      ]
+    }
+  ]
+}
