@@ -78,12 +78,12 @@ Written 2026-12-17 from the owner's answers of that day. Slice codes (`G01`) are
 
 Goal: one still of the battle that could pass for a finished game.
 
-**[ ] G06. Obsidian floor, night sky and light**
+**[~] G06. Obsidian floor, night sky and light**
 - Who: sonnet/medium. Size: medium.
 - Read: `docs/research/digest/stage-enemies-characters.md` (S1 only), `docs/research/results/23-scratch/shaders/`, `stage_data.gd`, `stage_builder.gd`.
 - Done when: rehearsal runs on the new floor, capture saved, the old stages still build.
 
-**[ ] G07. The golden encounter: two waves and 70% energy**
+**[~] G07. The golden encounter: two waves and 70% energy**
 - Who: sonnet/high. Size: medium. Rules change, so tests.
 - Read: `encounter_data.gd`, `game/combat/combatant.gd:88`, `battle.gd` (`_start_wave`), `game/run/` (how endless moves to its next wave), the `content-authoring` skill.
 - Do: an encounter can list waves and a starting energy share (default 0, so every other battle stays as it is). Wave 2 arrives without rebuilding the stage; heroes keep HP, energy and statuses. New `content/encounters/golden.tres`. One command starts it (`tools/godot.sh run -- --golden`).
