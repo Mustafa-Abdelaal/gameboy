@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+id = &"saber"
+character_id = &"saber"
+marks = {
+"imported/Ani_Skill01": PackedFloat32Array(0.67),
+"imported/Ani_MazeSkill01": PackedFloat32Array(0.6),
+"imported/Ani_Skill02": PackedFloat32Array(1.36),
+"imported/Ani_Skill03": PackedFloat32Array(1.3),
+"imported/Ani_MazeAttack01": PackedFloat32Array(0.28),
+"imported/Ani_Skill01_V2": PackedFloat32Array(0.43, 0.7, 1.55)
+}

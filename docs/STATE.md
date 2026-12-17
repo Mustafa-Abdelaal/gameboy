@@ -17,6 +17,7 @@ The four milestones in `docs/research/BUILD-ORDER.md`, picture first. Start with
 - **Look:** Welt has the full toon look (ramps, face shadow, ink outline). AgX colours, lighting presets per stage, layered hit effects (`SceneFx`), weapon trails.
 - **Camera:** named shots, keyed camera moves, whip-pan on the basic attack, a framing test against the HUD.
 - **Pipeline:** a Star Rail hero goes from game files to a playable skin (`docs/workflows.md`). Enemies export too (`docs/research/results/16b-monster-export-test.md`), not yet in the game.
+- **Saber:** playable hero with her own clips, sword and toon look (`tools/godot.sh run -- --rehearse=saber`; notes in `docs/pipeline/saber-journey.md`).
 
 ## What still looks unfinished
 - The battle stands on the green marsh stage, against a robot made of boxes.

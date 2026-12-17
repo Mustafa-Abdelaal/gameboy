@@ -196,9 +196,9 @@
         "library": "imported",
         "no-clearance": "1",
         "no-root-motion": "1",
-        "trim": "0.4,5.0"
+        "trim": "1.95,5.0"
       },
-      "redo": "tools/anim/import_clip.sh saber \"reports/port_pack/saber/anim_converted.glb\" --name Ani_Skill03 --library imported --no-root-motion --bonemap res://reports/port_pack/saber/Anim_converted_bonemap.json --trim 0.4,5.0 --anim Ani_Skill03 --fingers --fps 60.0 --no-clearance",
+      "redo": "tools/anim/import_clip.sh saber \"reports/port_pack/saber/anim_converted.glb\" --name Ani_Skill03 --library imported --no-root-motion --bonemap res://reports/port_pack/saber/Anim_converted_bonemap.json --trim 1.95,5.0 --anim Ani_Skill03 --fingers --fps 60.0 --no-clearance",
       "source_animation": "Ani_Skill03",
       "source_file": "reports/port_pack/saber/anim_converted.glb"
     },

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Contact sheet of one clip. Needs a display (headless cannot render).
+# Contact sheet of one clip. Renders in a virtual display (tools/lib_capture.sh), never on the desktop.
 # Usage: tools/anim/sheet.sh <model_scene> <library.res> <clip> <out.png> [frames] [views]
 #   model_scene  res://assets/.../x.tscn (or .glb), or a path inside the project
 #   library.res  an AnimationLibrary saved by tools/anim/build_library.gd
@@ -16,7 +16,7 @@ MODEL="$(res_path "$1")"; LIB="$(res_path "$2")"; CLIP="$3"; OUT="$4"
 FRAMES="${5:-8}"; VIEWS="${6:-front,side}"; EXTRA=("${@:7}")
 mkdir -p "$(dirname "$OUT")"
 OUT_ABS="$(cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")"
-if [[ "${GODOT_BIN:-}" == *.exe ]] && grep -qi microsoft /proc/version 2>/dev/null; then
-  OUT_ABS="$(wslpath -w "$OUT_ABS")"
-fi
-"$ROOT/tools/godot.sh" run --script res://tools/anim/sheet.gd -- "--model=$MODEL" "--lib=$LIB" "--clip=$CLIP" "--out=$OUT_ABS" "--frames=$FRAMES" "--views=$VIEWS" "${EXTRA[@]}"
+# Invisible route (virtual display), so no window ever opens on the desktop.
+# shellcheck source=tools/lib_capture.sh
+source "$ROOT/tools/lib_capture.sh"
+capture_run "$ROOT" "--script res://tools/anim/sheet.gd" -- "--model=$MODEL" "--lib=$LIB" "--clip=$CLIP" "--out=$OUT_ABS" "--frames=$FRAMES" "--views=$VIEWS" "${EXTRA[@]}"

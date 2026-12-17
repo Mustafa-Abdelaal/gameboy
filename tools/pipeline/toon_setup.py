@@ -13,9 +13,11 @@ It does four things:
      row of the body ramp. It does NOT edit the skin: set toon_preset on content/skins/<id>_default.tres.
   4. Runs the Godot import and checks the settings survived.
 
---face-map: the shared face shadow picture for the body type. The default is the ADULT MALE one; a woman or a
-boy needs a different one (w_170_lady, m_150_boy, m_170_lad).
---weapon: mesh name inside the weapon scene, if the character holds one (adds a surface for it).
+--face-map: the shared face shadow picture for the body type. The default is the ADULT MALE one; anyone else
+needs their own, exported from characters/avatar/00_common/textures/face_maps/ (W_140_Girl, W_160_Maid for a
+short woman like Saber at 1.55 m, W_168_Miss, W_170_Lady, M_150_Boy, M_170_Lad).
+--weapon: mesh name inside the weapon scene, if the character holds one (adds a surface for it). A weapon
+with no ramp textures of its own (Saber's sword) uses the body ramps.
 
 Needs assets/characters/<id>/<id>.glb (mesh names are read from it). Stdlib only; input files are only read.
 """
@@ -172,7 +174,7 @@ def main():
         "body_lut": find(r"^MaterialIDValuesLUT.*_Mat_Body1?(_D)?\.png$"),
         "body2_lut": find(r"^MaterialIDValuesLUT.*_Mat_Body2(_D)?\.png$"),
     }
-    optional = {"body2_color", "body2_light", "body2_lut"}
+    optional = {"body2_color", "body2_light", "body2_lut", "weapon_warm", "weapon_cool"}
     if args.weapon:
         files.update({
             "weapon_color": find(r"_\d+_Weapon(_Color)?\.png$"),
@@ -261,7 +263,8 @@ def main():
             else:
                 print("toon_setup: mesh %s has no rule, add a surface by hand" % mesh)
         if args.weapon:
-            surface(args.weapon, 0, textures("weapon", "weapon") + spec("weapon_lut"))
+            ramps = "weapon" if "weapon_warm" in ids and "weapon_cool" in ids else "body"
+            surface(args.weapon, 0, textures("weapon", ramps) + spec("weapon_lut"))
 
         text = '[gd_resource type="Resource" script_class="ToonPreset" format=3]\n\n' + "\n".join(ext) + "\n\n"
         text += "\n".join(subs)

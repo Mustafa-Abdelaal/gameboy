@@ -3,12 +3,14 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/saber/saber_model.tscn" id="m"]
 [ext_resource type="PackedScene" path="res://assets/weapons/saber_sword/saber_sword.tscn" id="w_sword"]
+[ext_resource type="Resource" path="res://content/presentation/toon/saber_toon.tres" id="toon"]
 
 [resource]
 script = ExtResource("script")
 id = &"saber_default"
 display_name = "Saber (Default)"
 model_scene = ExtResource("m")
+toon_preset = ExtResource("toon")
 tint_model = false
 anim_idle = &"imported/Ani_StandBy"
 anim_attack = &"imported/Ani_Skill01"
@@ -18,3 +20,12 @@ anim_defeat = &"imported/Ani_Die"
 weapon_scene = ExtResource("w_sword")
 weapon_offset = Vector3(-0.053, 0.015, 0.051)
 weapon_rotation_degrees = Vector3(0, -20, 110)
+move_anims = {
+&"saber_basic": [&"imported/Ani_Skill01"],
+&"saber_light": [&"imported/Ani_MazeSkill01"],
+&"saber_heavy": [&"imported/Ani_Skill02"],
+&"saber_ultimate": [&"imported/Ani_Skill03"],
+&"saber_assist": [&"imported/Ani_MazeAttack01"],
+&"saber_signature": [&"imported/Ani_Skill01_V2"],
+&"saber_support": [&"imported/Ani_Skill01_Ready"]
+}

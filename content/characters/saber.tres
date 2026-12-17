@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
+[ext_resource type="Resource" path="res://content/skins/saber_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/moves/saber_basic.tres" id="basic"]
+[ext_resource type="Resource" path="res://content/moves/saber_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/moves/saber_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/saber_ultimate.tres" id="ultimate"]
+[ext_resource type="Resource" path="res://content/moves/saber_assist.tres" id="assist"]
+[ext_resource type="Resource" path="res://content/moves/saber_support.tres" id="support"]
+
+[resource]
+script = ExtResource("script")
+id = &"saber"
+weapon_class = &"sword"
+display_name = "Saber"
+description = "A knight with a great sword: heavy single strikes, a three-hit signature and one huge slash on every enemy."
+max_hp = 900
+attack = 150
+defense = 55
+speed = 100
+max_energy = 120
+basic = ExtResource("basic")
+light = ExtResource("light")
+heavy = ExtResource("heavy")
+ultimate = ExtResource("ultimate")
+assist = ExtResource("assist")
+support_skill = ExtResource("support")
+default_skin = ExtResource("skin")
+skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

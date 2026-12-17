@@ -1,6 +1,6 @@
 # Saber import journey
 
-Fourth HSR character through `hsr-character-import` (after Welt, Archer and Mydei). This file covers Part 1 only: model, battle clips and sword. Game data, hit marks and the toon look are done separately.
+Fourth HSR character through `hsr-character-import` (after Welt, Archer and Mydei). Part 1 is the model, battle clips and sword. Part 2 (below) is game data, hit marks and the toon look.
 
 ## What is in
 - Export: `inbox/saber/hsr_export/avatar_00/`. Model `assets/characters/saber/`, sword `assets/weapons/saber_sword/`, minimal skin `content/skins/saber_default.tres`, pipeline files `pipeline/saber/`.
@@ -10,16 +10,16 @@ Fourth HSR character through `hsr-character-import` (after Welt, Archer and Myde
 
 ## Fixes made
 - Dash clips that fly out and back are in the manifest `in_place` list: `Ani_Skill01`, `Ani_Skill01_V2`, `Ani_MazeAttack01`, `Ani_PassiveSkill_Combo`.
-- Trims (seconds): Die `0.05,2`, Hit_L `0.05,1.58`, Hit_H `0.08,2.18`, Skill01 `0.05,2.76`, MazeAttack01 `0.05,2.2`, MazeSkill01 `0,2.2`, Skill03 `0.4,5.0`.
+- Trims (seconds): Die `0.05,2`, Hit_L `0.05,1.58`, Hit_H `0.08,2.18`, Skill01 `0.05,2.76`, MazeAttack01 `0.05,2.2`, MazeSkill01 `0,2.2`, Skill03 `1.95,5.0` (see Part 2).
 - `Ani_Skill03` (the ultimate, 7.1 s in the source) is usable: sword raised overhead, then a slash into a wide low stance. No camera cuts found mid-clip.
 
-## Which clip fits each move (guesses from the look)
+## Which clip plays each move (picked by look, not checked against the game)
 | Move | Clip | What it looks like |
 |---|---|---|
 | basic | `Ani_Skill01` | dash slash |
 | light | `Ani_MazeSkill01` | overhead chop, hits about 0.53 s |
 | heavy | `Ani_Skill02` | crouch, then two-handed forward thrust |
-| ultimate | `Ani_Skill03` | overhead raise and big slash, strike about 2.85 s |
+| ultimate | `Ani_Skill03` | overhead raise and big slash, strike about 1.3 s after the trim |
 | assist | `Ani_MazeAttack01` | lunging downward slash |
 | signature | `Ani_Skill01_V2` | spinning charge slash |
 | support | `Ani_Skill01_Ready` | guard stance |
@@ -29,9 +29,16 @@ Fourth HSR character through `hsr-character-import` (after Welt, Archer and Myde
 - Built from the single mesh `Weapon` in `Avatar_Saber_00_Model_Others.fbx`. The origin is inside the handle and the blade points down -Y; `Muzzle` marks the tip.
 - Right hand: offset `(-0.053, 0.015, 0.051)`, rotation `(0, -20, 110)` degrees. Found from the fist position in the idle pose, then checked on the sheets.
 
+## Part 2: data, hit marks, toon look (2026-12-17)
+- Data: `content/characters/saber.tres` (900 HP, the rest as Archer), seven `content/moves/saber_*.tres`, `content/weapons/saber_weapon.tres` (name "Sword of Victory"), and run rows in `content/run/run.tres`. Not in the endless pool. Move names are made up and the numbers are Archer's. Light, heavy and ultimate hit once, because their clips swing once.
+- Hit marks (`content/clip_marks/saber.tres`, seconds): Skill01 0.67, MazeSkill01 0.6, Skill02 1.36, Skill03 1.3, MazeAttack01 0.28, Skill01_V2 0.43 / 0.7 / 1.55.
+- Hero ultimates ignore hit marks: they play `content/presentation/timelines/ultimate_template.tres`, which shows the number at a fixed time (frame 169 at 100 fps) after the clip starts. So the clip itself has to be trimmed to fit. With the trim at `1.95` the sword is still raised on the impact flash and comes down right after.
+- Toon look: `tools/pipeline/toon_setup.py saber <textures> --weapon Weapon --face-map <...>/W_160_Maid_FaceMap_00.png`. She is 1.55 m tall, so the short-woman face map was picked over `W_170_Lady`. The sword has no ramp textures of its own and uses the body's.
+- Captures, in `docs/research/captures/saber/`: `battle_basic.png`, `battle_heavy.png`, `battle_ultimate.png`, `close_back.png`, `front_face.png`. All taken in rehearsal mode (`--rehearse=saber --rehearse-move=...`), so no content was edited for them.
+
 ## Open
-- The skin has no `move_anims`, toon look or hit marks yet. For the toon set-up: she needs the female face map (`--face-map`) and `--weapon Weapon`.
-- `ready_check` FAILs that are left are stylised poses and one-frame pops baked into ribbon, skirt or twist bones in the middle of a clip, so trimming cannot remove them: `Ani_Die` (ribbon pop at 1.03 s, foot sinks 0.055 m), `Ani_Skill01` (elbow-part pop, big head and spine bend, left knee bends back 17 degrees), `Ani_Skill03` (left upper arm pop at 2.85 s, left hand up to 1 cm inside the body), `Ani_MazeAttack01` (skirt pop at 0.26 s).
+- Idle: her right hand is relaxed, so the fingers lie across the handle instead of wrapping it. That is the finger pose in the idle clip; the hand closes in the attack clips.
 - In the idle pose seen from the front, the blade crosses in front of her face (it does not touch it). The owner judges whether to tune it.
+- No effects or sounds of her own.
+- `ready_check` FAILs that are left are stylised poses and one-frame pops baked into ribbon, skirt or twist bones in the middle of a clip, so trimming cannot remove them: `Ani_Die` (ribbon pop at 1.03 s, foot sinks 0.055 m), `Ani_Skill01` (elbow-part pop, big head and spine bend, left knee bends back 17 degrees), `Ani_Skill03` (left upper arm pop on the strike, spine bend 44 degrees at the end, arm inside the body), `Ani_MazeAttack01` (skirt pop at 0.26 s).
 - Not looked at with the sword in hand: `Ani_Skill01_Ready`, `Ani_Hit_L`, `Ani_Hit_H`, `Ani_PassiveSkill_Combo`.
-- Not captured in a real battle.

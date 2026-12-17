@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b02joo3ocgr2n"
-path="res://.godot/imported/saber_Avatar_Saber_00_Face_Color.png-89b531fea3f90abb80ba613f4f1da339.ctex"
+path.s3tc="res://.godot/imported/saber_Avatar_Saber_00_Face_Color.png-89b531fea3f90abb80ba613f4f1da339.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6860e13358b15a0b40ff230a3519747b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/saber/saber_Avatar_Saber_00_Face_Color.png"
-dest_files=["res://.godot/imported/saber_Avatar_Saber_00_Face_Color.png-89b531fea3f90abb80ba613f4f1da339.ctex"]
+dest_files=["res://.godot/imported/saber_Avatar_Saber_00_Face_Color.png-89b531fea3f90abb80ba613f4f1da339.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -37,7 +38,7 @@ process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2
 process/channel_remap/alpha=3
-process/fix_alpha_border=true
+process/fix_alpha_border=false
 process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false

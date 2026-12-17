@@ -81,10 +81,11 @@ The source `.anim` folder is `inbox/<id>/hsr_export/avatar_00/anim`.
    1. Read the weapon scene: where its origin is and which way the shaft runs (the cane origin is the hook base, shaft down -Y).
    2. Measure the fist: take the finger bone positions in hand space; the fist wraps an axis along the hand bone's X. Welt's centre was about (0.01, 0.04, 0.09).
    3. Put the weapon's grip point on that axis (`weapon_offset`), then aim it with `weapon_rotation_degrees` (Welt: offset `(0.102, 0.04, 0.013)`, rotation `(0, 40, -90)`).
-   4. Tune quickly with `tools/anim/sheet.sh ... --skin --wofs x,y,z --wrot x,y,z`. Check idle plus every strike: the shaft must stay in the fist and never swing across the body.
+   4. Tune quickly with `tools/anim/sheet.sh ... --skin --wofs x,y,z --wrot x,y,z` (renders invisibly). Check idle plus every strike: the shaft must stay in the fist and never swing across the body.
    5. Write the final values in the skin (`weapon_scene`, `weapon_offset`, `weapon_rotation_degrees`) and the manifest `weapons`.
 10. **Skin.** In `content/skins/<id>_default.tres` set `anim_idle/attack/ultimate/hit/defeat` and a `move_anims` entry for every move the character has, including signature and support (Welt: signature uses `Ani_Skill02`, support uses `Ani_Skill01_Ready`). Use `imported/Ani_<Name>` names.
 11. **Hit marks.** One mark per hit of each move, in the clip's own (trimmed) time, in `content/clip_marks/<id>.tres`. Get candidates with `tools/anim/detect_hits.sh res://assets/characters/<id>/<id>_model.tscn imported/Ani_Skill03 --lib=res://assets/characters/<id>/<id>_imported.res --hits=2`, then check by eye with `tools/anim/sheet.sh` (`--from/--to`) before trusting them. A move with 2 hits needs 2 marks.
+    - **Hero ultimates ignore marks**: the timeline `content/presentation/timelines/ultimate_template.tres` shows the number at a fixed time, about 1.7 s after the clip starts. Trim the ultimate clip so its strike is near there (Saber's ended at about 1.3 s of the trimmed clip), then check the capture.
 12. **Data checklist** (`content/characters/<id>.tres` and the moves):
     - `max_hp` on the same scale as the other heroes. Look at Vexa (900) and Ashbrand (950) first. A tiny value like 40 means the template was never filled in.
     - Marks per hit match each move's hit count.
@@ -93,7 +94,7 @@ The source `.anim` folder is `inbox/<id>/hsr_export/avatar_00/anim`.
 
 ## Part: toon look
 
-Star Rail shading (shadow ramps, highlights, face shadow, ink outline, rim). Done for Welt, Archer and Mydei. Do it after the model is in the game.
+Star Rail shading (shadow ramps, highlights, face shadow, ink outline, rim). Done for Welt, Archer, Mydei and Saber. Do it after the model is in the game.
 
 ```
 python3 -I tools/pipeline/toon_setup.py <id> inbox/<id>/hsr_export/avatar_00/textures
@@ -107,8 +108,8 @@ It copies the toon textures byte for byte, writes their `.import` settings (alph
 toon_preset = ExtResource("toon")
 ```
 
-- **Face map** is shared per body type and is not in the character's folder. The default is the adult male one (Welt, Archer, Mydei). A woman (Saber) needs `--face-map <w_170_lady FaceMap_00>`; export it from the game's `00_common/textures/face_maps/` first.
-- **Held weapon**: `--weapon <mesh name in the weapon scene>` adds its surface (needs `*_Weapon_*` textures). Only for one weapon that fits the skin's single `weapon_scene` slot.
+- **Face map** is shared per body type and is not in the character's folder. The default is the adult male one (Welt, Archer, Mydei). Other body types need `--face-map <png>`: export it with the `hsr-export` skill from the game's `characters/avatar/00_common/textures/face_maps/` into `inbox/<id>/hsr_export/face_maps/`. Names follow the body type: `W_160_Maid` (short woman, Saber at 1.55 m), `W_168_Miss`, `W_170_Lady` (tall woman), `W_140_Girl`.
+- **Held weapon**: `--weapon <mesh name in the weapon scene>` adds its surface (needs `*_Weapon_*` textures; a weapon with no ramp textures of its own uses the body's). Only for one weapon that fits the skin's single `weapon_scene` slot.
 - The script reads one body texture set (`Body_Color` or `Body_Color_L`) or two (`Body1` + `Body2`, picked in the shader by UV x above 1). If it stops with "not found", the export uses other names.
 - `outline` widths and colours, face shadow colour and highlight numbers are starting values. Tune them in the `.tres`.
 
@@ -122,7 +123,7 @@ Checks:
     1. `tools/anim/ready_check.sh <id>`: needs READY and 0 FAIL. Warnings about fast belt bones or an arm inside the body (up to about 0.10 m) are known; report them, do not chase them.
     2. `tools/anim/sheet.sh assets/characters/<id>/<id>_model.tscn assets/characters/<id>/<id>_imported.res <Clip> pipeline/<id>/work/sheets/<Clip>.png 8 front,side` for StandBy, a hit, each skill and Die. Read the PNGs. If an arm bends backwards the left/right in the bone map is swapped; if the body is mirrored, the axis mapping in `unity_anim_to_glb.py` needs flipping.
     3. `tools/viewer.sh <id>`: open the Animations tab, then the `imported/Ani_*` clips.
-    4. **Invisible real-battle capture.** Temporarily edit `content/sandbox.tres` so the character is the front-row hero (or swap a `move_anims` entry), capture basic, heavy and ultimate with `tools/lib_capture.sh` (`capture_run`) or `tools/screenshot.sh <out.png> res://game/battle/battle.tscn 60 --autoplay=3`. Look: he runs to the target, the number lands while the weapon is out, he walks back, the cloth swings without exploding, size next to an enemy is right. **Then revert `content/sandbox.tres` (and anything else you edited) with `git checkout`.**
+    4. **Invisible real-battle capture.** Rehearsal mode needs no content edits: `--rehearse=<id> --rehearse-move=basic|heavy|ultimate` (one hero against a training dummy; add `--closeup=party_0` for close-ups). Otherwise temporarily edit `content/sandbox.tres` so the character is the front-row hero (or swap a `move_anims` entry), capture basic, heavy and ultimate with `tools/lib_capture.sh` (`capture_run`) or `tools/screenshot.sh <out.png> res://game/battle/battle.tscn 60 --autoplay=3`. Look: he runs to the target, the number lands while the weapon is out, he walks back, the cloth swings without exploding, size next to an enemy is right. **Then revert `content/sandbox.tres` (and anything else you edited) with `git checkout`.**
     5. `tools/verify.sh`. Failures can come from other people's uncommitted content edits (a squad or multiplier change). Run `git diff` on the failing test's content file before blaming the character.
     6. Visual changes need a `visual-qa` review (project rule); fix P0 and P1 findings.
 14. **Write down what you learned** in `docs/pipeline/<id>-journey.md` (same format as Welt's: findings, log, recipe additions) and report in plain words with `tools/viewer.sh <id>`.
