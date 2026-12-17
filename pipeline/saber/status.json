@@ -1,0 +1,63 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-17 16:46:13",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/saber/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-17 16:46:36",
+      "seconds": 22.5,
+      "outputs": [
+        "pipeline/saber/work/inspect.json",
+        "pipeline/saber/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-17 16:46:40",
+      "seconds": 4.0,
+      "outputs": [
+        "pipeline/saber/work/saber_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-17 16:46:50",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/saber/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-17 16:47:50",
+      "seconds": 22.7,
+      "outputs": [
+        "assets/characters/saber/saber.glb",
+        "assets/characters/saber/saber.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-17 16:47:50",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/saber/saber_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-17 16:47:58",
+      "seconds": 4.4,
+      "outputs": [
+        "assets/characters/saber/saber_anims.res",
+        "assets/characters/saber/saber_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-17 16:48:02",
+      "seconds": 3.7,
+      "outputs": [
+        "pipeline/saber/work/logs/qa.log"
+      ]
+    }
+  }
+}

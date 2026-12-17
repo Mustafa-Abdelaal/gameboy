@@ -1,0 +1,70 @@
+{
+  "id": "saber",
+  "display_name": "Saber",
+  "source": "inbox/saber/hsr_export/avatar_00/model/Avatar_Saber_00_Model_Chara.fbx",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "res://assets/weapons/saber_sword/saber_sword.tscn",
+      "offset": [
+        -0.053,
+        0.015,
+        0.051
+      ],
+      "rotation": [
+        0,
+        -20,
+        110
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "deterministic": true,
+  "root_motion": {
+    "Ani_Skill01": false,
+    "Ani_Skill01_V2": false,
+    "Ani_Skill02": false,
+    "Ani_Skill02_End": false,
+    "Ani_Skill03": false,
+    "Ani_PassiveSkill_Combo": false,
+    "Ani_Hit_H": false,
+    "Ani_Hit_L": false,
+    "Ani_MazeAttack01": false,
+    "Ani_MazeSkill01": false,
+    "Ani_Skill01_Ready": false,
+    "Ani_Die": true
+  },
+  "trim": {
+    "Ani_Die": "0.05,2",
+    "Ani_Hit_L": "0.05,1.58",
+    "Ani_Hit_H": "0.08,2.18",
+    "Ani_Skill01": "0.05,2.76",
+    "Ani_MazeAttack01": "0.05,2.2",
+    "Ani_Skill03": "0.4,5.0",
+    "Ani_MazeSkill01": "0,2.2"
+  },
+  "exclude_bones": [],
+  "in_place": [
+    "Ani_Skill01",
+    "Ani_Skill01_V2",
+    "Ani_MazeAttack01",
+    "Ani_PassiveSkill_Combo"
+  ]
+}
