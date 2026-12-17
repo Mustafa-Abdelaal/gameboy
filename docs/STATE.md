@@ -5,10 +5,12 @@
 Last updated: 2026-12-17. Setup on a new PC: `docs/handoffs/START-HERE.md`.
 
 ## Next
-The four milestones in `docs/research/BUILD-ORDER.md`, picture first. Start with `M1.1` (obsidian floor, sky and light), then `M1.2` (the first real Star Rail enemy).
+Two plans, worked one slice at a time by the `route` skill. They can run side by side in two sessions.
+- `/route golden`: the battle (`docs/plans/golden-stage.md`). First slice: heroes walk home after their ultimate (`G01`).
+- `/route pipeline`: models and animations (`docs/plans/character-pipeline.md`). First slice: one table of what every character has and lacks (`P01`).
 
 ## In progress (other sessions, 2026-12-17)
-- Archer, Mydei and Saber: the toon look and everything else Welt got (`M4.1`).
+- Archer, Mydei and Saber: the toon look is done for all three; the rest of what Welt got is in the pipeline plan, part B.
 
 ## What works today
 - **Rules:** turn order, skill points, energy, damage, statuses, layers and breaking, boss, back row, support zone, the node-map run. Frozen; the owner hasn't played the run, back row or support zone.
@@ -27,13 +29,14 @@ The four milestones in `docs/research/BUILD-ORDER.md`, picture first. Start with
 - Enemy turns, the kill, battle start and victory have had no polish.
 
 ## Freeze
-No new waves, bosses, systems, run or shop work until the golden stage is done.
+No run, shop or new-system work until the golden stage is done. The golden battle itself has two waves and one Star Rail boss.
 
 ## Waiting for the owner
-- Tune Welt's moves in rehearsal (gate 2 in the build order).
+- Tune Welt's moves in rehearsal (gate 2 in the golden stage plan).
 - Run balance numbers (`content/run/run.tres`) are placeholders. The old 47% boss win rate came from a bot that never uses ultimates, so it means little.
 
 ## Done, newest first
+- 2026-12-17: the golden stage and the pipeline each have a full plan; the `route` skill hands every slice to the right model.
 - 2026-12-17: Mydei has the toon look and 60 fps clips (Saber still to do).
 - 2026-12-17: `D02`: hero ultimates play from a timeline file on the cue player, with the same timing as before.
 - 2026-12-17: Archer has the toon look and 60 fps clips; `tools/pipeline/toon_setup.py` sets up the next hero (Mydei and Saber still to do).

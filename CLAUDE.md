@@ -21,10 +21,12 @@ shared skill-point pool, energy), around a roguelike node-map run with a shop. N
 ## Current priority: the golden battle (since 2026-12-13)
 
 No new gameplay systems until one battle looks and feels like a finished game. The run, shop,
-back row and support zone stay frozen: no new waves, bosses or systems. Work is art, animation,
+back row and support zone stay frozen. The battle is two waves ending in one boss. Work is art, animation,
 camera, effects, sound and UI polish for that one battle. How: the `production-director` skill
 (it holds the session shape, the full build loop, the agent list and the planning notes).
-Four milestones, picture first: `docs/research/BUILD-ORDER.md`. Owner step-by-step: `docs/workflows.md`.
+Two plans, side by side: `docs/plans/golden-stage.md` and `docs/plans/character-pipeline.md`.
+**`/route golden` or `/route pipeline` builds the next slice** (the `route` skill: Sonnet coordinates,
+subagents build). Owner step-by-step: `docs/workflows.md`.
 
 ## Working mode: decide, build, look
 

@@ -1,8 +1,8 @@
 # Build order
 
 > **Read this first**
-> This is the to-do list for the golden stage: one battle as polished as Star Rail. Round 1 (B01 to B25) is done. On 2026-12-17 the last 15 research results were read and the rest was re-planned into four milestones, picture first.
-> Next step: start a fresh session and say "Build item M1.1 from `docs/research/BUILD-ORDER.md`". When it's committed, go straight on to the next one.
+> **Replaced on 2026-12-17.** The work to do now lives in two plans: `docs/plans/golden-stage.md` and `docs/plans/character-pipeline.md`. Type `/route golden` or `/route pipeline`.
+> This page stays for its history: round 1 (B01 to B25), the decisions settled then, and the research claims that turned out wrong. Don't build from the milestone tables below.
 
 Written 2026-12-14, re-planned 2026-12-17. Sources: the eight digests in `docs/research/digest/`. Item codes (`M1.1`, `B01`, `D03`) are defined in this file only; codes such as `S1` or `U1` in a "Details" column are defined in the digest named beside them.
 

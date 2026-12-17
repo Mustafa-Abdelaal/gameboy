@@ -2,6 +2,20 @@
 
 > **Read this first.** There are two separate jobs. The character workflow turns any model you find into a game-ready character. The game workflow makes battles look and feel finished, using only characters that passed the ready check. Run each in its own Claude session. Pending: the pipeline doesn't call the new bone-map matcher by itself yet (see the end).
 
+## The short version (since 2026-12-17)
+
+| You type | What happens |
+|---|---|
+| `/route golden` | Builds the next slice of the battle (`docs/plans/golden-stage.md`), commits it, tells you what to look at, stops |
+| `/route pipeline` | The same for models and animations (`docs/plans/character-pipeline.md`) |
+| `/route golden dry` | Only shows which slice is next and which model would do what |
+| `/route golden 3` | Three slices in a row |
+| `/route make the crit numbers bigger` | Any other task, split and handed out the same way |
+
+Type `/clear` between slices. For both at once, open two terminals and run one plan in each. The session switches itself to Sonnet at medium effort, so you don't have to pick a model.
+
+The steps below explain what happens underneath, and still work when you want to do one by hand.
+
 ## How the two connect
 
 A character is ready when `tools/anim/ready_check.sh <id>` says `READY`. That's the handover. The game only reads the character's skin file (`content/skins/<id>_default.tres`: which model, which clip for idle, attacks, hit, defeat, victory) and its hit marks (`content/clip_marks/<id>.tres`: the second each blow lands). It never looks at bones or source files. So new characters never need game code.

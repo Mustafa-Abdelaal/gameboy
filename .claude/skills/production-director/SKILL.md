@@ -35,23 +35,23 @@ game?". Tests prove the rules; only captures prove the look.
 
 ## Picture first (rule since 2026-12-17)
 
-Work goes in the order of `docs/research/BUILD-ORDER.md`'s four milestones. What fills the screen
+Work goes in the order of `docs/plans/golden-stage.md` and `docs/plans/character-pipeline.md`, one
+slice at a time through the `route` skill. What fills the screen
 (stage, enemies, camera, HUD) comes before what fine-tunes it. An item that can't say what the
 owner will see or hear differently waits. Looks get one capture and one broken-thing check, no
-new tests. Items chain: commit one, start the next; the owner is needed at the four gates only.
+new tests. A session builds one slice and stops, unless the owner asked for more.
 
 ## Session shape (the new workflow)
 
 - **One fresh session per shot-list item.** One item, with a done-check written before you start.
 - **Name the files to read in the prompt.** Don't make the session search or re-read big docs.
-- **Plan mode if the item touches more than 2 files.**
 - **After two failed corrections: `/clear`** and write one better prompt. Don't keep arguing.
 - **When done:** commit, one short line in `docs/STATE.md` (details at the bottom of
   `docs/state-log.md`), `/clear`.
 - **Pick the model at the start; don't switch mid-session.**
 - **Doc updates only when status changes.** Decision records only for real choices. No new
   handoff files; `docs/STATE.md` replaces them.
-- **Subagents only for noisy jobs** (verify, captures, searches), on Haiku, with short summaries.
+- **The session coordinates, subagents build.** Which model and effort gets which job: the `route` skill.
 
 ## How to build a feature (the full loop)
 
@@ -76,6 +76,8 @@ the "check first" in its row or digest. All 30 results are digested (2026-12-17)
 data-only tweak is a quick win and skips the digest.
 
 ## Who does what (cheapest first)
+
+The `route` skill has the full table with effort levels and wins where the two differ.
 
 | Job | Agent or tool | Model |
 |---|---|---|

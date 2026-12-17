@@ -1,0 +1,254 @@
+# Plan: the golden stage
+
+> **Read this first**
+> One complete battle, as polished as a Star Rail battle, cut into slices a fresh session can finish. Nothing here is built yet; the groundwork (B01 to B25, D01, D02) is in `docs/research/BUILD-ORDER.md`.
+> Next step: open a session and type `/route golden`. It builds the first open slice and stops.
+
+Written 2026-12-17 from the owner's answers of that day. Slice codes (`G01`) are defined here, `P01` codes in `docs/plans/character-pipeline.md`. Older codes (`M1.1`, `D03`) are in `BUILD-ORDER.md`, kept only because the research digests use them.
+
+## The battle we're building
+
+| Part | Decision |
+|---|---|
+| Heroes | Welt, Archer, Mydei, Saber. Welt gets every new thing first. Kael Ashbrand is out |
+| Wave 1 | Two small Star Rail enemies: the floating silver fighter (`AML_Minion03_00`) and the twin-blade one (`AML_Minion02_00`). Each gets its full set of moves |
+| Wave 2 | The boss walks in, same arena, no scene change: Flame Reaver (folder `W4_FireProwler_00`; the name is matched from memory, `P13` confirms it with a picture) |
+| Time Eater | Stays in the game, gets bones and moves later (pipeline plan, "Later") |
+| Hollow Tyrant | The stock boss is dropped; Flame Reaver takes its place (`G32`) |
+| Energy | Heroes start this battle with 70% energy |
+| Stage | The obsidian duel arena from `docs/art/target.md` |
+| Still frozen | Run, shop, back row, support zone, new combat rules |
+
+## What the owner pointed at, and where it's fixed
+
+| What you see | Why it happens | Slice |
+|---|---|---|
+| A hero steps forward for the ultimate and stays there | The ultimate is the only move timeline without a "walk home" step. It relies on a late fallback in `battle.gd` (`_return_lunger`) | G01 |
+| Hands teleport when a move starts | The switch from idle to an attack blends for a flat 0.1 s however far apart the poses are. The ultimates of Archer and Saber are also cut to start mid-swing (3.4 s and 1.95 s into the clip) | G02, then P06 |
+| No entrance, victory, stagger or heavy flinch | A skin file has only five clip slots: idle, attack, hit, defeat, ultimate. There's nowhere to put the rest | G03, then P05 |
+| Moves look the same | Mydei plays one clip for heavy, ultimate and signature. Welt's light and heavy use copies of the basic attack's timing | P07, G15, G16 |
+| Stiff faces, hair and cloth | Face clips were never exported. Only Welt has cloth physics | P08, P09 |
+| Stiff camera | Seven fixed shots and one moving one. Most moves cut between still frames | G08, G12 to G14 |
+
+## How to read a slice
+
+- **Who** is the starting model and effort for the builder: `sonnet/medium` means Sonnet at medium effort. The `route` skill says how to move up or down from there.
+- **Needs** lists slices that must be done first. "Better after" is not a blocker.
+- **Read** is all the builder has to open. Nothing else in `docs/research/` is needed.
+- A slice is done when its **Done when** holds, `tools/verify.sh` passes, and it's committed.
+- Marks: `[ ]` open, `[~]` a session is on it, `[x]` done, `[!]` blocked (the reason is on the next line).
+- Looks get one capture and one check for broken things, no new tests. Rules and data get tests.
+
+## Milestone 0: fix what you pointed at
+
+**[ ] G01. Heroes walk home after every move**
+- Who: sonnet/medium. Size: small.
+- Read: `content/presentation/timelines/ultimate_template.tres`, `basic_melee.tres` (its `return` beat and cue), `game/battle/cue_player.gd` (`_travel`, `_return`), `battle.gd` (`_return_lunger`).
+- Do: reproduce it first with each of the four heroes. Add a `return` beat and cue to the ultimate timeline. Check whether the clips also carry the body forward (only some ultimates are in the `in_place` lists in `pipeline/<id>/manifest.json`).
+- Done when: a test plays all moves of the four heroes and each hero ends on their home spot, also when the target dies mid-move and when the battle is restarted mid-move.
+
+**[ ] G02. Smooth in-between poses**
+- Who: opus/high (it touches every clip change). Size: large. Review: yes.
+- Read: `docs/research/results/13-animation-quality-and-retargeting.md` sections 3.1 and 3.2, `combatant_view.gd` (`_play_clip`, `_set_blend`, the bone-helper order), `content/animation_map/motion_smoothing.tres`.
+- Do: the new clip starts at once, and the difference between the old pose and the new one fades away over a few frames (the technique is called inertialization; result 13 tested a 40-line version that halved the snap). Hits still land on the same frame. Fade time grows with how far apart the poses are. All numbers go in `motion_smoothing.tres`. The helper runs before cloth, so coats react to the smoothed pose.
+- Done when: the largest one-frame jump of hands, elbows and head at every idle-to-move and move-to-idle switch is under a limit kept in data, for all four heroes. Before and after strips saved. Hit marks haven't moved.
+
+**[ ] G03. A slot for every battle moment**
+- Who: sonnet/high. Size: medium.
+- Read: `game/content_types/skin_data.gd`, `combatant_view.gd` (`_resolve_clip`, `play_hit`), `battle.gd` (event handling), `docs/pipeline/README.md` (the skin part).
+- Do: add one `moments` table to the skin: entrance, ready (waiting for your command), light hit, heavy hit, stagger start, stagger loop, stagger recover, revive, victory. The battle plays each on its event. An empty slot falls back to what happens today. The validator names unknown moments and missing clips.
+- Done when: Welt plays his already imported heavy hit and stun clips (`Ani_Hit_H`, `State_Stun*`) at the right events; tests cover the fallback.
+
+**[ ] G04. Pictures in 8 seconds, not 41, and the same every time**
+- Who: sonnet/medium. Size: medium.
+- Read: `docs/research/digest/speed-and-tools.md` ("Item 3"), `game/boot/screenshot_tool.gd`, `tools/screenshot.sh`, `tools/capture_clip.sh`, `docs/testing.md`.
+- Do: skip drawing before the wanted moment, seed the randomness, use game time. Add one command that renders a move as a strip of 12 numbered frames, and one that saves it as a slowed-down video (needed by `P02`). There is no `ffmpeg` on this PC: try Godot's own movie writer or Blender first.
+- Done when: the same command twice gives identical pictures, and a still takes under 15 s.
+
+**[ ] G05. Guard against sweeping commits**
+- Who: main session. Size: small. The owner approves the settings change when it comes up.
+- Do: add deny rules for `git add -A`, `git add .` and `git commit -a` to `.claude/settings.json`, because two sessions share this folder.
+- Done when: the command is refused.
+
+## Milestone 1: the picture
+
+Goal: one still of the battle that could pass for a finished game.
+
+**[ ] G06. Obsidian floor, night sky and light**
+- Who: sonnet/medium. Size: medium.
+- Read: `docs/research/digest/stage-enemies-characters.md` (S1 only), `docs/research/results/23-scratch/shaders/`, `stage_data.gd`, `stage_builder.gd`.
+- Done when: rehearsal runs on the new floor, capture saved, the old stages still build.
+
+**[ ] G07. The golden encounter: two waves and 70% energy**
+- Who: sonnet/high. Size: medium. Rules change, so tests.
+- Read: `encounter_data.gd`, `game/combat/combatant.gd:88`, `battle.gd` (`_start_wave`), `game/run/` (how endless moves to its next wave), the `content-authoring` skill.
+- Do: an encounter can list waves and a starting energy share (default 0, so every other battle stays as it is). Wave 2 arrives without rebuilding the stage; heroes keep HP, energy and statuses. New `content/encounters/golden.tres`. One command starts it (`tools/godot.sh run -- --golden`).
+- Done when: the battle runs from wave 1 to victory with today's stand-in enemies, and the tests cover energy and carry-over.
+
+**[ ] G08. The idle camera**
+- Who: sonnet/medium. Size: small. Needs: G06.
+- Read: `content/presentation/camera/idle_flat.tres`, `camera_director.gd`, the idle still in `docs/art/reference/` (`ref-01`).
+- Do: low, close over the acting hero's shoulder, a longer lens, a slow breathing drift. Make two variants.
+- Done when: both captures sit beside the Star Rail still, and the HUD framing test passes.
+
+**[ ] G09. Arena and backdrop**
+- Who: sonnet/medium. Size: medium. Needs: G06.
+- Read: the stage digest, S2 only (it lists three flaws to fix on purpose).
+- Done when: a wide capture shows depth, and nothing stands inside the battle circle.
+
+**[ ] G10. Battle screen layout**
+- Who: sonnet/high. Size: large.
+- Read: `docs/research/digest/sound-ui.md` (U1, U2), `game/battle/battle_hud.gd`, `docs/art/reference/ref-04*`.
+- Do: dark cut-corner panels, the Saira font, no text under 18 px. Use the `impeccable` skill's critique once on the capture.
+- Done when: before and after captures; no text is cut off with five enemies.
+
+**[ ] G11. Real faces and skill icons**
+- Who: haiku/medium. Size: small. Better after: G10.
+- Read: `docs/research/results/16b-monster-export-test.md` ("Also found"), the `hsr-export` skill, `docs/assets.md`.
+- Done when: no letter circles are left in the hero cards, turn order and action buttons; `docs/assets.md` has the rows.
+
+**Gate 1 (you, 10 minutes).** Needs P11 and P12 (the two enemies). Look at the still, say what looks cheap, pick the idle camera.
+
+## Milestone 2: one full round
+
+Goal: a hero's turn and an enemy's turn both look and sound finished.
+
+**[ ] G12. The camera plan**
+- Who: opus/high. Size: medium. This is design, so no cheaper model. Needs: G08.
+- Read: `docs/research/digest/feel.md` (camera parts), `docs/polish-checklist.md`, `content/presentation/camera/`, `camera_key.gd`, the reference stills.
+- Do: write `docs/art/camera-plan.md`: for every moment (turn start, picking a target, basic, light, heavy, ultimate, enemy turn, stagger, kill, wave change, victory) the start frame, end frame, movement, lens, length, what the eye should follow, and whether it cuts or glides. Name the three causes of today's stiffness and the rule that fixes each.
+- Done when: a builder can make every shot without asking a question.
+
+**[ ] G13. Camera: turn start, target pick, the way home**
+- Who: sonnet/high. Size: medium. Needs: G12, G01.
+- Done when: the camera glides between these moments with no hard stop, follows a hero who moves, and the framing test passes. Strips saved.
+
+**[ ] G14. Camera: light, heavy and enemy moves**
+- Who: sonnet/high. Size: medium. Needs: G13.
+- Done when: each move has its own camera move, readable in a strip.
+
+**[ ] G15. Welt's light move gets its own timing and effect**
+- Who: sonnet/high. Size: medium. Better after: G02.
+- Read: `docs/research/results/02-vfx-decode/summary.json` (his `skill02` parts), `game/battle/scene_fx.gd`, `content/presentation/welt_basic_hit_look.tres`.
+- Done when: light and basic are easy to tell apart in a strip.
+
+**[ ] G16. Welt's heavy move, the same way**
+- Who: sonnet/high. Size: medium. Needs: G15 (reuse what it made).
+
+**[ ] G17. Sound mix**
+- Who: sonnet/medium. Size: medium.
+- Read: sound digest, S1. Music down, louder hits by weight, nothing distorts, music dips under big moments.
+- Done when: measured loudness of a light hit is above the music, and nothing clips.
+
+**[ ] G18. The two small enemies: their kits**
+- Who: sonnet/medium. Size: medium. Data and tests. Needs: P11, P12.
+- Do: two or three moves each, built from effects that already exist, matched to the clips they have. Two layers each, so the stagger happens on screen.
+- Done when: the validator passes and an automatic battle finishes without errors.
+
+**[ ] G19. Enemy turns**
+- Who: sonnet/high. Size: large. Needs: G18, G14.
+- Do: a short wind-up you can read (looks only), the attack clip, the camera from the hero's side, the hit effect, the hero reacts and their card shakes. A turn takes 1.2 to 1.5 s.
+
+**[ ] G20. Hits by weight**
+- Who: sonnet/medium. Size: medium. Needs: G03, P05.
+- Do: light hits flinch, heavy hits throw the body back, the side of the blow picks left or right where a clip exists.
+
+**[ ] G21. The stagger moment**
+- Who: sonnet/high. Size: medium. Needs: G03, P11.
+- Read: combat digest, G1. Stagger clip, short slow motion, a loud sound. The enemy stays down until it recovers.
+
+**[ ] G22. The kill**
+- Who: sonnet/high. Size: medium. Needs: P11.
+- Do: death clip, the body dissolves, last-hit slow motion. Nobody sinks into the floor.
+
+**[ ] G23. Enemy sounds and Welt's voice**
+- Who: sonnet/high. Size: large.
+- Read: sound digest, V1; `tools/hsr_audio/`. **Check first:** his voice events can be found in the voice pack (never tried). If not after one honest attempt, do the sounds only and mark the voice blocked.
+
+**[ ] G24. Damage numbers**
+- Who: haiku/medium. Size: small. Needs: G10.
+- Read: sound digest, U4; combat digest, G3. New font, and a "Blocked" pop when a hit does 0.
+
+**[ ] G25. The F10 panel replays by itself**
+- Who: sonnet/medium. Size: medium.
+- Read: speed digest, items 4 and 5. Release a slider and the move replays; loop on or off; undo.
+- Done when: it's ready before gate 2, because that gate is your tuning hour.
+
+**Gate 2 (you, about an hour).** Tune Welt's three moves with the F10 panel and play a few rounds.
+
+## Milestone 3: the ultimate
+
+Goal: Welt's ultimate is the moment you'd show a friend.
+
+**[ ] G26. The takeover**
+- Who: sonnet/high. Size: large. Review: yes.
+- Read: look and feel digests, the `D03` parts. HUD gone, stage dark (`content/lighting/ultimate.tres` is ready), gold spotlight, speed lines, wipe, music dips.
+
+**[ ] G27. Three ultimate camera moves**
+- Who: sonnet/high. Size: medium. Needs: G12, G26. Face close-up, sweep, impact.
+
+**[ ] G28. The live face close-up**
+- Who: sonnet/medium. Size: small. Needs: P09 (faces that move), G27.
+
+**[ ] G29. Welt's ultimate effects**
+- Who: sonnet/high. Size: large. Needs: G26. Built from his decoded effect files, the loudest look and sound in the fight.
+
+**[ ] G30. Slow motion on the targets, skip, short version**
+- Who: sonnet/medium. Size: medium. Needs: G27. Full version the first time, about 2 s after that, a skip button always.
+
+**Gate 3 (you, 30 minutes).** Play and tune the ultimate.
+
+## Milestone 4: the whole fight
+
+Goal: you play from start to victory and have nothing left to point at.
+
+**[ ] G31. The boss's kit**
+- Who: opus/medium for the design of the kit, then sonnet/medium for the data. Size: medium. Needs: P14.
+- Read: `content/enemies/time_eater.tres` (phases, telegraphs and break limits that already exist), `docs/research/results/17-power-and-skill-design.md` (summary).
+- Do: four or five moves matched to his clips, one telegraphed big move, two phases. No new rules.
+- Done when: the balance bot that uses ultimates wins most fights but not all (start at 60% to 85%, in 4 to 8 rounds; the owner tunes it).
+
+**[ ] G32. Hollow Tyrant out, Flame Reaver in**
+- Who: haiku/medium. Size: small. Needs: G31.
+- Do: swap the boss in the run and endless lists; move the old boss's files to `trash/` with `tools/cleanup.sh`, don't delete them.
+
+**[ ] G33. The boss arrives**
+- Who: sonnet/high. Size: medium. Needs: P14, G07. Entrance clip, camera, boss bar slides in, music changes.
+
+**[ ] G34. Boss turns**
+- Who: sonnet/high. Size: large. Needs: G31, G19. The big telegraphed move reads in under a second; the second phase looks different.
+
+**[ ] G35. Archer: effects, sounds, voice, ultimate**
+**[ ] G36. Mydei: the same**
+**[ ] G37. Saber: the same**
+- Who: sonnet/high, one session each. Size: large each. Needs: G29, and P07 for Mydei. Copy Welt's structure; only the content differs.
+
+**[ ] G38. Battle start**
+- Who: sonnet/high. Size: medium. Needs: G03, P05, P11. Enemies arrive, the camera sweeps in, the HUD slides on.
+
+**[ ] G39. Victory**
+- Who: sonnet/high. Size: medium. Needs: G03, P05. The music ends cleanly, jingle, poses, result panel.
+
+**[ ] G40. Battle music**
+- Who: sonnet/medium. Size: medium. Try Star Rail's battle music. One honest attempt; if it can't be pulled out, keep today's loop.
+
+**[ ] G41. Buttons, bars and target marks in the new look**
+- Who: sonnet/medium. Size: medium. Needs: G10. Shapes as well as colours.
+
+**[ ] G42. Heads turn toward who they hit or who hits them**
+- Who: sonnet/high. Size: medium. Needs: G02 (bone-helper order).
+
+**[ ] G43. Speed on your graphics card**
+- Who: sonnet/medium. Size: medium. You run one battle with the monitors open first (5 minutes), then the slow part gets fixed.
+
+**Gate 4 (you).** Play it three times and write down everything that bothers you. One round of fixes, then one more. Then the golden stage is done.
+
+## Best order across both plans
+
+1. G01, G02, G03 (the things you feel most), with P01 and P02 beside them.
+2. G04, G06, G07, G08, with P05, P11 and P12 beside them.
+3. G09 to G11, then gate 1.
+4. Milestone 2, with P07 to P10 and P13, P14 beside it.
+5. Milestones 3 and 4, with the "one command" and "any humanoid" parts of the pipeline beside them.
+
+You can also run one plan alone. If the next slice needs something from the other plan, `/route` says so, skips to the next open slice, and tells you what it skipped.
