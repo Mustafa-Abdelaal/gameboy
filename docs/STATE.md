@@ -8,7 +8,6 @@ Last updated: 2026-12-17. Setup on a new PC: `docs/handoffs/START-HERE.md`.
 The four milestones in `docs/research/BUILD-ORDER.md`, picture first. Start with `M1.1` (obsidian floor, sky and light), then `M1.2` (the first real Star Rail enemy).
 
 ## In progress (other sessions, 2026-12-17)
-- `D02`: party ultimates on the cue player.
 - Archer, Mydei and Saber: the toon look and everything else Welt got (`M4.1`).
 
 ## What works today
@@ -35,6 +34,7 @@ No new waves, bosses, systems, run or shop work until the golden stage is done.
 
 ## Done, newest first
 - 2026-12-17: Mydei has the toon look and 60 fps clips (Saber still to do).
+- 2026-12-17: `D02`: hero ultimates play from a timeline file on the cue player, with the same timing as before.
 - 2026-12-17: Archer has the toon look and 60 fps clips; `tools/pipeline/toon_setup.py` sets up the next hero (Mydei and Saber still to do).
 - 2026-12-17: all 30 research results read, plan rebuilt as four milestones; enemy export proven; D01, B18 to B25; Ashbrand's ember hit.
 - 2026-12-16: B12 to B17 (hit reaction, timelines, toon shader, face shadow, outline).

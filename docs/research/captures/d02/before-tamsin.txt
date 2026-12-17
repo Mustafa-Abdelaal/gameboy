@@ -1,0 +1,118 @@
+
+hero tamsin fps 30.0
+audio: play wave_start
+audio: play turn_start
+audio: play pistol_reload
+audio: play ultimate_blast
+@1 sound x4
+@1 fx added 7
+@1 action banner on
+@1 shake up to 0.046
+@2 camera turn starts
+@15 camera turn stops
+@16 fx added 7
+@16 dim and lines on
+@16 name banner on
+@16 screen flash on
+@16 dim amount up 2/3
+@16 name banner x starts
+@16 shake up to 0.240
+@16 zoom starts
+@17 camera fov starts
+@17 camera turn starts
+@21 dim amount up 3/3
+@22 camera turn stops
+@23 screen flash off
+@23 name banner x stops
+@23 zoom stops
+@24 camera fov stops
+@46 dim amount down 2/3
+@46 name banner x starts
+@46 zoom starts
+@46 hero walk starts
+@47 camera fov starts
+@52 dim amount down 1/3
+@54 dim amount down 0/3
+audio: play pistol_shot
+audio: play hit_heavy
+@55 number 28
+@55 sound x2
+@55 dim and lines off
+@55 name banner off
+@55 name banner x stops
+@55 zoom stops
+@55 hero walk stops
+@56 camera fov stops
+@59 fx added 16
+@59 speed lines on
+@59 shake up to 0.255
+@60 camera fov starts
+@60 camera turn starts
+audio: play pistol_shot
+audio: play hit_heavy
+@65 number 28
+@65 sound x2
+@65 fx added 15
+@65 shake up to 0.255
+@65 camera turn stops
+@66 camera turn starts
+audio: play pistol_shot
+audio: play hit_crit
+@71 number 41!
+@71 sound x2
+@71 fx added 15
+@71 shake up to 0.462
+@71 camera turn stops
+@72 camera turn starts
+audio: play pistol_shot
+audio: play hit_heavy
+@77 number 28
+@77 sound x2
+@77 fx added 15
+@77 shake up to 0.417
+audio: play pistol_shot
+audio: play hit_heavy
+@83 number 28
+@83 sound x2
+@83 fx added 15
+@83 shake up to 0.372
+audio: play pistol_shot
+audio: play hit_heavy
+@89 number 28
+@89 sound x2
+@89 fx added 15
+@89 shake up to 0.327
+audio: play pistol_shot
+audio: play hit_heavy
+@95 number 28
+@95 sound x2
+@95 fx added 15
+@95 shake up to 0.282
+audio: play pistol_shot
+audio: play hit_heavy
+@101 number 28
+@101 sound x2
+@101 fx added 15
+@101 shake up to 0.255
+audio: play pistol_shot
+audio: play hit_heavy
+@107 number 28
+@107 sound x2
+@107 fx added 15
+@107 shake up to 0.255
+@107 camera turn stops
+@108 camera turn starts
+audio: play pistol_shot
+audio: play hit_heavy
+@113 number 28
+@113 sound x2
+@113 fx added 15
+@113 impact frame on
+@113 shake up to 0.255
+@113 camera turn stops
+@114 camera turn starts
+@115 impact frame off
+@119 speed lines off
+@119 camera turn stops
+@121 camera fov stops
+total 121 frames (4.033 s)

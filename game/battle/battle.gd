@@ -680,19 +680,30 @@ func play_again() -> void:
 	restart()
 
 
+## Breaks off the move that is playing, for a restart, the next wave and Give up. Its remaining cues never
+## fire, so whatever an ultimate's opening switched on is put back here: the dim, the zoom and the name
+## banner ease out, the HUD shows again and the music returns to its volume.
+func _stop_move() -> void:
+	_generation += 1  # stops every animation still playing
+	_cues.clear()
+	fx.ult_overlay_out()
+	fx.ult_banner_out()
+	if not _hud_was_visible.is_empty():
+		show_hud()
+	_hub.set_ducked(false)
+
+
 ## Builds the stage for the run's next wave. Heroes keep HP, energy and upgrades.
 func _start_wave() -> void:
-	_generation += 1
+	_stop_move()
 	_impact.stop()  # before the fighters go
 	FlashLimiter.keep_room(false)
-	_hub.set_ducked(false)
 	_sfx(&"wave_start")
 	_choosing = false
 	_swap_mode = false
 	_hide_replacement_prompt()
 	_lunging = null
 	_pending_hits = 0  # feedback of the old battle never finishes counting
-	_cues.clear()
 	_selected_skill = null
 	_selected_target = null
 	_set_fast(false)
@@ -1111,8 +1122,7 @@ func _present(ev: BattleEvent) -> void:
 			_stage_action(ev)
 			var is_ult := ev.move != null and ev.move.kind == MoveData.Kind.ULTIMATE
 			FlashLimiter.keep_room(false)  # an earlier ultimate may have ended before its last hit
-			var own_swing := _own_sound(ev.source, ev.move, true)
-			if is_ult and own_swing.is_empty():
+			if is_ult and _own_sound(ev.source, ev.move, true).is_empty():
 				_sfx(&"ultimate_blast")
 			_mark_times = PackedFloat32Array()
 			var timeline := _cues.timeline_for(ev)  # a move with a timeline is played by the cue player
@@ -1121,24 +1131,21 @@ func _present(ev: BattleEvent) -> void:
 			var played: StringName = &""
 			if views.has(ev.source.key):
 				played = views[ev.source.key].play_attack(is_ult, ev.move.id if ev.move != null else &"", 0, ev.move)
-				if not (is_ult and ev.source.is_party()):  # a cinematic ultimate runs on its own clock
+				if not (is_ult and ev.source.is_party()):  # a hero's ultimate runs on its own clock
 					_load_marks(ev, played)
-				if is_ult:
+				if is_ult and not ev.source.is_party():
 					var uv: CombatantView = views[ev.source.key]
-					if ev.source.is_party():
-						await fx.ultimate_cinematic(_style_for(ev.source, ev.move), ev.source.display_name, uv.global_position, uv.chest_position(), Color(0, 0, 0, 0), uv)  # tune-ok
-						if gen != _generation:
-							return
-						_keep_finisher_room(ev)
-					else:
-						_keep_finisher_room(ev)  # no cinematic: the opening flash would be too close to the hits
-						fx.ultimate(_style_for(ev.source, ev.move), uv.global_position, uv.chest_position())
-			if not own_swing.is_empty():
-				_sfx(own_swing)
-			elif _style_for(ev.source, ev.move).kind == EffectStyle.Kind.SLASH:
-				_sfx(&"swing_heavy" if ev.move != null and ev.move.kind == MoveData.Kind.HEAVY else &"swing")
+					_keep_finisher_room(ev)  # no opening: the opening flash would be too close to the hits
+					fx.ultimate(_style_for(ev.source, ev.move), uv.global_position, uv.chest_position())
+			if timeline == null or not timeline.hits_in_turn:  # else it is a cue of the opening
+				_sfx_swing(ev)
 			if timeline != null:
 				_cues.begin(ev, timeline, played)
+				await _cues.opening()  # a hero's ultimate: its hits and heals wait until this is over
+				if gen != _generation:
+					return
+				if is_ult:
+					_keep_finisher_room(ev)
 			else:
 				await _lunge(ev)
 		BattleEvent.Type.TURN_SKIPPED:
@@ -1624,6 +1631,15 @@ func _own_sound(unit: Combatant, move: MoveData, swing: bool) -> StringName:
 	return StringName(table.get(move.id, table.get(String(move.id), &"")))
 
 
+## The sound of the attacker's swing: the skin's own for this move, else the default of a blade.
+func _sfx_swing(ev: BattleEvent) -> void:
+	var own_swing := _own_sound(ev.source, ev.move, true)
+	if not own_swing.is_empty():
+		_sfx(own_swing)
+	elif _style_for(ev.source, ev.move).kind == EffectStyle.Kind.SLASH:
+		_sfx(&"swing_heavy" if ev.move != null and ev.move.kind == MoveData.Kind.HEAVY else &"swing")
+
+
 ## The attack sound of the style (gun shot, slash, bite...) plus how hard it lands (light, heavy, crit).
 func _sfx_hit(ev: BattleEvent, style: EffectStyle, move: MoveData) -> void:
 	if _hub == null or _hub.map == null:
@@ -2061,7 +2077,7 @@ func _close_pause() -> void:
 ## Pause menu, Give up: ends the run now and shows the end screen with the result so far.
 func _give_up() -> void:
 	_close_pause()
-	_generation += 1  # stops every animation still playing
+	_stop_move()
 	_set_fast(false)
 	_autoplaying = false
 	_choosing = false

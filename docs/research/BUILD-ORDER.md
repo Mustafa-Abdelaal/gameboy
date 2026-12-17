@@ -76,7 +76,7 @@ Done when Welt's ultimate is the moment you'd show a friend.
 
 | Code | Item | Size |
 |---|---|---|
-| D02 | Party ultimates on the cue player (being built 2026-12-17) | medium |
+| D02 | Party ultimates on the cue player. **Done 2026-12-17** | medium |
 | D03 | Takeover: HUD gone, stage goes dark, gold spotlight, speed lines, wipe. Includes the music dip so the ultimate is the loudest thing in the fight | large |
 | D04 | Three camera moves: face close-up, sweep, impact | medium |
 | D05 | Live close-up of the face | small |
@@ -197,7 +197,7 @@ Sizes are agent hours. "Digest" is the page with the full item text and its "doe
 | B10 | Spring bone centre ("relative to the character"), wind as data, `reset()` after `place()` | feel: spring bone centre | Sonnet | 2 | Two dashes: coat swing smaller with the centre setting (numbers in the report) |
 | B11 | One shake budget: one capped trauma value, mostly rotation; stop the second `camera_punch` when a timeline already shakes; cap total roll | feel: one shake budget | Sonnet | 3 | Total camera offset on a crit is no bigger than today's (logged before and after) |
 | B12 | Victim shake during hit-stop, plus squash and knockback on imported models, both on the new clock | feel: victim shake, squash and knockback | Sonnet | 3 | Slow-motion capture of a heavy hit: target jitters and squashes, weapon and effects follow |
-| B13 | Move timelines for light, heavy, ranged and ultimate moves, starting as copies of `basic_melee.tres`. **Done 2026-12-16** for light, heavy and ranged; hero ultimates wait for `D02`, which takes them off their own cinematic clock | feel: move timelines | Sonnet | 3 | Every Welt move in rehearsal plays through the cue player (basic, light and heavy; the ultimate after `D02`) |
+| B13 | Move timelines for light, heavy, ranged and ultimate moves, starting as copies of `basic_melee.tres`. **Done 2026-12-16** for light, heavy and ranged; hero ultimates followed with `D02`, which took them off their own cinematic clock | feel: move timelines | Sonnet | 3 | Every Welt move in rehearsal plays through the cue player (basic, light and heavy; the ultimate after `D02`) |
 
 **Owner checkpoint 1** (`O1`, 20 minutes): play Welt in rehearsal. See "Owner steps" below.
 

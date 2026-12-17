@@ -1,0 +1,71 @@
+
+hero ashbrand fps 30.0
+audio: play wave_start
+audio: play turn_start
+audio: play ultimate_blast
+@1 sound x3
+@1 fx added 7
+@1 action banner on
+@1 shake up to 0.046
+@2 camera turn starts
+@15 camera turn stops
+@16 fx added 7
+@16 dim and lines on
+@16 name banner on
+@16 screen flash on
+@16 dim amount up 2/3
+@16 name banner x starts
+@16 shake up to 0.240
+@16 zoom starts
+@17 camera fov starts
+@17 camera turn starts
+@21 dim amount up 3/3
+@22 camera turn stops
+@23 screen flash off
+@23 name banner x stops
+@23 zoom stops
+@24 camera fov stops
+audio: play swing
+@46 sound x1
+@46 dim amount down 2/3
+@46 name banner x starts
+@46 zoom starts
+@46 hero walk starts
+@47 camera fov starts
+@52 dim amount down 1/3
+@54 dim amount down 0/3
+audio: play slash
+audio: play hit_heavy
+@55 number 90
+@55 sound x2
+@55 fx added 11
+@55 dim and lines off
+@55 name banner off
+@55 speed lines on
+@55 name banner x stops
+@55 shake up to 0.255
+@55 zoom stops
+@55 hero walk stops
+@56 camera turn starts
+audio: play slash
+audio: play hit_heavy
+@61 number 90
+@61 sound x2
+@61 fx added 10
+@61 shake up to 0.255
+@61 camera turn stops
+@62 camera turn starts
+@66 camera turn stops
+audio: play slash
+audio: play hit_crit
+@67 number 135!
+@67 sound x2
+@67 fx added 10
+@67 impact frame on
+@67 shake up to 0.462
+@68 camera turn starts
+@69 impact frame off
+@73 speed lines off
+@75 camera fov stops
+@77 camera turn stops
+total 77 frames (2.567 s)

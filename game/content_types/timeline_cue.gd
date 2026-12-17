@@ -12,14 +12,28 @@ enum Scope {
 }
 
 ## The kinds CuePlayer can run. Anything else is skipped with one warning (validator: a warning too).
-const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off"]
+const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off",
+		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing"]
+
+## The kinds that make up an ultimate's opening. They need no target, and only the opening of a timeline
+## with `hits_in_turn` plays them.
+const OPENING_KINDS: Array[StringName] = [&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing"]
+
+## The names a kind accepts, as a pair where the second undoes the first. Any other kind takes any name.
+const PAIRS := {
+	&"overlay": [&"in", &"out"],
+	&"banner": [&"in", &"out"],
+	&"hud": [&"hide", &"show"],
+	&"duck": [&"on", &"off"],
+}
 
 @export var frame: int
 @export var kind: StringName
 @export var scope: Scope = Scope.EACH_HIT
 ## A name the kind understands: the shot (camera_shot) or the move (camera_move) of the CameraRig, a named effect (vfx; empty = the style's
 ## own hit effect), a sound key (sfx; empty = the style's hit sound), the ease (travel: out, in,
-## in_out, linear; empty = out).
+## in_out, linear; empty = out). Overlay (the dim and lines), banner (the hero's name), hud and duck (quieter
+## music) take one of the names in `PAIRS`; charge, burst and swing (the attacker's swing sound) take none.
 @export var name: StringName
 ## A feedback tier (light, heavy, crit, kill, ultimate) for hitstop and shake. Empty = the tier
 ## of the hit itself, so a crit hits harder than a plain blow.
@@ -28,7 +42,13 @@ const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"
 @export var distance: float
 ## Shake: multiplies the tier's strength (0 = 1).
 @export var amount: float
+## Vfx: the effect style's own camera shake plays with it. For a timeline without a `shake` cue.
+@export var own_shake: bool
 
 
 func is_known_kind() -> bool:
 	return KINDS.has(kind)
+
+
+func is_opening_kind() -> bool:
+	return OPENING_KINDS.has(kind)

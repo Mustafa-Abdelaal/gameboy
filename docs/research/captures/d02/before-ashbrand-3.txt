@@ -1,0 +1,109 @@
+
+hero ashbrand fps 30.0
+audio: play wave_start
+audio: play turn_start
+audio: play ultimate_blast
+@1 sound x3
+@1 fx added 7
+@1 action banner on
+@1 shake up to 0.046
+@2 camera turn starts
+@15 camera turn stops
+@16 fx added 7
+@16 dim and lines on
+@16 name banner on
+@16 screen flash on
+@16 dim amount up 2/3
+@16 name banner x starts
+@16 shake up to 0.240
+@16 zoom starts
+@17 camera fov starts
+@17 camera turn starts
+@21 dim amount up 3/3
+@22 camera turn stops
+@23 screen flash off
+@23 name banner x stops
+@23 zoom stops
+@24 camera fov stops
+audio: play swing
+@46 sound x1
+@46 dim amount down 2/3
+@46 name banner x starts
+@46 zoom starts
+@46 hero walk starts
+@47 camera fov starts
+@52 dim amount down 1/3
+@54 dim amount down 0/3
+audio: play slash
+audio: play hit_heavy
+@55 number 90
+@55 sound x2
+@55 fx added 11
+@55 dim and lines off
+@55 name banner off
+@55 speed lines on
+@55 name banner x stops
+@55 shake up to 0.255
+@55 zoom stops
+@55 hero walk stops
+@56 camera turn starts
+audio: play slash
+audio: play hit_heavy
+@61 number 90
+@61 sound x2
+@61 fx added 10
+@61 shake up to 0.255
+@61 camera turn stops
+@62 camera turn starts
+@66 camera turn stops
+audio: play slash
+audio: play hit_crit
+@67 number 135!
+@67 sound x2
+@67 fx added 10
+@67 shake up to 0.462
+@68 camera turn starts
+audio: play slash
+audio: play hit_heavy
+@73 number 90
+@73 sound x2
+@73 fx added 10
+@73 shake up to 0.417
+audio: play slash
+audio: play hit_heavy
+@79 number 90
+@79 sound x2
+@79 fx added 10
+@79 shake up to 0.372
+audio: play slash
+audio: play hit_heavy
+@85 number 90
+@85 sound x2
+@85 fx added 10
+@85 shake up to 0.327
+audio: play slash
+audio: play hit_heavy
+@91 number 90
+@91 sound x2
+@91 fx added 10
+@91 impact frame on
+@91 shake up to 0.282
+@93 impact frame off
+audio: play slash
+audio: play hit_heavy
+@97 number 90
+@97 sound x2
+@97 fx added 10
+@97 shake up to 0.255
+audio: play slash
+audio: play hit_heavy
+@103 number 90
+@103 sound x2
+@103 fx added 10
+@103 shake up to 0.255
+@103 camera turn stops
+@104 camera turn starts
+@109 speed lines off
+@109 camera turn stops
+@111 camera fov stops
+total 111 frames (3.7 s)

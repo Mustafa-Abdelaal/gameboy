@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/heavy_melee.tres" id="4"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/light_projectile.tres" id="5"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/heavy_projectile.tres" id="6"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/ultimate_template.tres" id="7"]
 
 [resource]
 script = ExtResource("1")
@@ -15,5 +16,6 @@ timelines = {
 &"light_melee": ExtResource("3"),
 &"heavy_melee": ExtResource("4"),
 &"light_projectile": ExtResource("5"),
-&"heavy_projectile": ExtResource("6")
+&"heavy_projectile": ExtResource("6"),
+&"ultimate": ExtResource("7")
 }

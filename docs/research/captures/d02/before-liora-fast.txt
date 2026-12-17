@@ -1,0 +1,11 @@
+
+hero liora fps 30.0
+audio: play ultimate_blast
+audio: play heal
+@1 number +0
+@1 sound x2
+@1 fx added 9
+@1 action banner on
+@1 screen flash on
+@8 screen flash off
+total 8 frames (0.267 s)

@@ -12,6 +12,12 @@ extends Resource
 @export var contact_frame: int
 ## Frames between two hits when the clip has no hit marks.
 @export var fallback_hit_gap_frames: int
+## A party ultimate's way to play: first the opening (every MOVE cue, at its frame before the contact),
+## then each damage event from start to end before the next one begins. A blow lands when the dash or the
+## blow before it is over, so the clip's hit marks and `fallback_hit_gap_frames` are not used, and
+## `contact_frame` is only where the sheet puts it: a hero who does not dash hits sooner, one who pulls
+## back before the dash a little later.
+@export var hits_in_turn: bool
 @export var beats: Array[TimelineBeat] = []
 @export var cues: Array[TimelineCue] = []
 
@@ -39,6 +45,14 @@ func total_frames() -> int:
 		if b != null:
 			last = maxi(last, b.end_frame)
 	return last
+
+
+## `list` without its empty entries, by frame; cues of the same frame keep the order of the file.
+static func in_order(list: Array[TimelineCue]) -> Array[TimelineCue]:
+	var out := list.filter(func(c: TimelineCue) -> bool: return c != null)
+	out.sort_custom(func(a: TimelineCue, b: TimelineCue) -> bool:
+		return a.frame < b.frame if a.frame != b.frame else list.find(a) < list.find(b))
+	return out
 
 
 ## Errors, one sentence each. Unknown cue kinds are not errors (see `warnings`).
@@ -78,9 +92,42 @@ func validate() -> PackedStringArray:
 			out.append("cue %s: distance and amount must not be negative" % cue.kind)
 		if cue.kind == &"number":
 			has_number = true
+		if TimelineCue.PAIRS.has(cue.kind) and not TimelineCue.PAIRS[cue.kind].has(cue.name):
+			out.append("cue %s needs the name %s, not '%s'" % [cue.kind, " or ".join(TimelineCue.PAIRS[cue.kind]), cue.name])
+		if cue.own_shake and cue.kind != &"vfx":
+			out.append("cue %s: own_shake belongs to vfx cues" % cue.kind)
+		if cue.is_opening_kind() and not (hits_in_turn and cue.scope == TimelineCue.Scope.MOVE):
+			out.append("cue %s is part of an opening: it needs scope MOVE and a timeline with hits_in_turn" % cue.kind)
 	if not has_number:
 		out.append("has no number cue: the damage number and HP bars would never update")
+	if hits_in_turn:
+		_validate_turns(out)
 	return out
+
+
+## The checks of a timeline with `hits_in_turn`: nothing may fall outside the opening or before a blow, and
+## what the opening switches on it must switch off again.
+func _validate_turns(out: PackedStringArray) -> void:
+	var opening := in_order(cues).filter(func(c: TimelineCue) -> bool: return c.scope == TimelineCue.Scope.MOVE)
+	for cue in cues:
+		if cue == null:
+			continue
+		if cue.scope == TimelineCue.Scope.MOVE and (cue.frame > 0 or contact_frame + cue.frame < 0):
+			out.append("cue %s at frame %d is outside the opening (%d to 0)" % [cue.kind, cue.frame, -contact_frame])
+		elif cue.scope != TimelineCue.Scope.MOVE and cue.frame < 0:
+			out.append("cue %s at frame %d: with hits_in_turn a hit's cue cannot come before its blow" % [cue.kind, cue.frame])
+		if cue.kind == &"travel" and (opening.is_empty() or opening.back() != cue):
+			out.append("the travel cue must be the last one of the opening: the blow waits for it")
+	for kind: StringName in TimelineCue.PAIRS:
+		var on := false
+		for cue: TimelineCue in opening:
+			if cue.kind != kind:
+				continue
+			if (cue.name == TimelineCue.PAIRS[kind][0]) == on:
+				out.append("cue %s %s at frame %d changes nothing: it already is" % [kind, cue.name, cue.frame])
+			on = cue.name == TimelineCue.PAIRS[kind][0]
+		if on:
+			out.append("cue %s %s is never followed by %s" % [kind, TimelineCue.PAIRS[kind][0], TimelineCue.PAIRS[kind][1]])
 
 
 ## Guideline breaks that are not errors: cue kinds this build does not know.

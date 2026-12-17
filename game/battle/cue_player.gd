@@ -14,6 +14,12 @@ extends Node
 ## Scopes: MOVE cues fire once, from the first hit; EACH_HIT cues at every hit; LAST_HIT cues
 ## only at the final hit. The cue actions only call code the battle already has; the timing
 ## maths is in the static functions at the top (tests/unit/battle/test_cue_player.gd).
+##
+## A timeline with `hits_in_turn` (a party ultimate) plays one thing after another instead: first its
+## opening (`opening`: the MOVE cues on the sheet's clock, the dash last), then each damage event from
+## start to end (`_blow`) before the battle goes on to the next. There the contact is the moment the
+## dash, or the blow before, is really over, so nothing has to be predicted. It waits on engine timers
+## and tweens instead of looking once a frame, so a step never starts a frame late.
 
 ## Shortest dash so a contact already close still shows some travel (seconds).
 const MIN_TRAVEL := 0.05  # tune-ok
@@ -94,11 +100,11 @@ static func schedule(timeline: MoveTimeline, contacts: PackedFloat32Array) -> Ar
 # --- Starting and stopping a move ----------------------------------------------
 
 ## The timeline this ACTION_USED event plays with, or null (then the old attack path runs).
-## A party ultimate with its cinematic and moves of units without a model never get one.
+## Moves of units without a model never get one, nor does an enemy's ultimate (it is only a burst).
 func timeline_for(ev: BattleEvent) -> MoveTimeline:
 	if ev.move == null or ev.source == null or not _b.views.has(ev.source.key):
 		return null
-	if ev.move.kind == MoveData.Kind.ULTIMATE and ev.source.is_party():
+	if ev.move.kind == MoveData.Kind.ULTIMATE and not ev.source.is_party():
 		return null
 	return Content.registry.timeline_for(ev.source.skin, ev.move)
 
@@ -114,7 +120,7 @@ func begin(ev: BattleEvent, timeline: MoveTimeline, clip: StringName) -> void:
 	var view: CombatantView = _b.views[ev.source.key]
 	var marks := PackedFloat32Array()
 	var gap := 0.0
-	if clip != &"":
+	if clip != &"" and not timeline.hits_in_turn:
 		marks = Content.registry.clip_marks(view.holder_id(), clip)
 		gap = Content.registry.clip_marks_gap(view.holder_id(), clip)
 	_use_clip = not marks.is_empty()
@@ -123,6 +129,29 @@ func begin(ev: BattleEvent, timeline: MoveTimeline, clip: StringName) -> void:
 	_stamps.resize(_contacts.size())
 	_stamps.fill(-1.0)
 	_t0 = _t
+
+
+## Plays the opening of a `hits_in_turn` move and returns when it is over: every MOVE cue at its frame,
+## one after the other, so the dash (the last one) has arrived. The battle awaits it before the move's
+## first event, so a move without a blow (a heal) has its opening too. Returns at once for any other
+## timeline. Autoplaying fast waits for no frame, only for the dash.
+func opening() -> void:
+	if _tl == null or not _tl.hits_in_turn:
+		return
+	var gen := _gen
+	var at := 0
+	for cue in MoveTimeline.in_order(_tl.cues):
+		if cue.scope != TimelineCue.Scope.MOVE:
+			continue
+		var frame := _tl.contact_frame + cue.frame
+		if frame > at and not _b.fx.fast:
+			await get_tree().create_timer(seconds(frame - at, _tl.fps), false).timeout
+			if gen != _b._generation:
+				return
+		at = maxi(at, frame)
+		await _fire(cue, _action, 0)
+		if gen != _b._generation:
+			return
 
 
 ## The event of the move that is playing or played last (its attacker and move), or null after a restart.
@@ -183,6 +212,9 @@ func _clock() -> float:
 ## One blow of the move: starts every cue that belongs to it and returns when its contact is
 ## reached (the cues go on by themselves; the battle's `_drain_hits` waits for them).
 func hit(ev: BattleEvent) -> void:
+	if _tl.hits_in_turn:
+		await _blow(ev)
+		return
 	var gen := _gen
 	var idx := clampi(ev.hit_index, 0, _contacts.size() - 1)
 	var cues := cues_for_hit(_tl, idx, _contacts.size(), _started_move)
@@ -201,6 +233,50 @@ func hit(ev: BattleEvent) -> void:
 		actor.play_attack(false, ev.move.id, idx, ev.move)  # the next shot of a multi-hit move without marks
 	if not has_number:
 		_b._show_damage(ev)  # a timeline without a number cue must still update the HP bars
+
+
+## One blow of a `hits_in_turn` move, from its contact (now) until its last cue is over. A cue whose
+## frame has passed while the one before was playing starts right after it.
+func _blow(ev: BattleEvent) -> void:
+	var gen := _gen
+	var hits := maxi(ev.move.hit_count(), 1)
+	var idx := clampi(ev.hit_index, 0, hits - 1)
+	var contact := _t
+	var landed := false
+	var has_number := false
+	_stamps[0] = contact  # the strip's playhead jumps back to the contact for every blow
+	for cue in MoveTimeline.in_order(cues_for_hit(_tl, idx, hits, true)):  # true: the opening played the MOVE cues
+		var wait := contact + seconds(cue.frame, _tl.fps) - _t
+		if cue.frame > 0 and wait > 0.0:
+			await get_tree().create_timer(wait, false).timeout
+			if gen != _b._generation:
+				return
+		var lands := cue.kind == &"vfx" and not landed
+		if lands:
+			await _shoot(ev)
+			if gen != _b._generation:
+				return
+		await _fire(cue, ev, idx)
+		if gen != _b._generation:
+			return
+		if lands:
+			landed = true
+			_b._impact_frame(ev)
+		has_number = has_number or cue.kind == &"number"
+	if not landed:
+		_b._impact_frame(ev)
+	if not has_number:
+		_b._show_damage(ev)  # a timeline without a number cue must still update the HP bars
+
+
+## Right before a blow's effects: a later hit plays the attack again, and a gun's first one waits
+## until the aim pose has shown.
+func _shoot(ev: BattleEvent) -> void:
+	var style: EffectStyle = _b._style_for(ev.source, ev.move)
+	if ev.hit_index > 0:
+		_b.views[ev.source.key].play_attack(ev.move.kind == MoveData.Kind.ULTIMATE, ev.move.id, ev.hit_index, ev.move)
+	elif style != null and style.kind == EffectStyle.Kind.GUN:
+		await _b._wait(_b.config.shot_windup)
 
 
 func _run_cue(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
@@ -228,10 +304,15 @@ func _wait_for(ref: int, offset: float) -> bool:
 
 func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 	var actor = _b.views.get(ev.source.key)
-	var target = _b.views.get(ev.target.key)
-	if actor == null or target == null or not is_instance_valid(actor) or not is_instance_valid(target):
+	var aimed_at := _aimed_at(ev)
+	var target = _b.views.get(aimed_at.key) if aimed_at != null else null
+	if actor == null or not is_instance_valid(actor):
+		return
+	if (target == null or not is_instance_valid(target)) and not cue.is_opening_kind():
 		return
 	match cue.kind:
+		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing":
+			_open(cue, ev, actor)
 		&"travel":
 			await _travel(cue, ev, idx, actor, target)
 		&"return":
@@ -265,6 +346,47 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 				push_warning("move timeline: unknown cue kind '%s', skipped" % cue.kind)
 
 
+## Who a cue is aimed at: the target of a blow; for the opening, which has no blow yet, the move's first
+## target that is not the attacker. Null when there is none.
+func _aimed_at(ev: BattleEvent) -> Combatant:
+	if ev.target != null:
+		return ev.target
+	for unit in ev.targets:
+		if unit != ev.source:
+			return unit
+	return null
+
+
+## One piece of an ultimate's opening (most are EffectsPlayer's `ult_*`).
+func _open(cue: TimelineCue, ev: BattleEvent, actor: CombatantView) -> void:
+	var style: EffectStyle = _b._style_for(ev.source, ev.move)
+	var fx: EffectsPlayer = _b.fx
+	match cue.kind:
+		&"charge":
+			fx.ult_charge(style, actor.global_position, actor.chest_position())
+		&"burst":
+			fx.ult_burst(style, actor.global_position, actor.chest_position(), actor)
+		&"overlay":
+			if cue.name == &"in":
+				fx.ult_overlay_in(style, actor.chest_position())
+			else:
+				fx.ult_overlay_out()
+		&"banner":
+			if cue.name == &"in":
+				fx.ult_banner_in(style, ev.source.display_name)
+			else:
+				fx.ult_banner_out()
+		&"hud":
+			if cue.name == &"hide":
+				_b.hide_hud()
+			else:
+				_b.show_hud()
+		&"duck":
+			_b._hub.set_ducked(cue.name == &"on")
+		&"swing":
+			_b._sfx_swing(ev)
+
+
 ## Plays the rig's move `cue.name` on the camera, aimed like a camera_shot cue. An unknown name warns once and is skipped.
 func _camera_move(cue: TimelineCue, ev: BattleEvent) -> void:
 	var rig: CameraRig = _b._director.rig
@@ -292,7 +414,9 @@ func _shake(cue: TimelineCue, ev: BattleEvent, world_dir: Vector3) -> void:
 	_b._director.shake_tier(lib, tier, world_dir.normalized(), cue.amount if cue.amount > 0.0 else 1.0)
 
 
-## Dash toward the target so that the blow lands as the dash ends.
+## Dash toward the target so that the blow lands as the dash ends. The short pull-back before a dash
+## (`CombatantView.move_to`) comes on top of that time. A blow of a `hits_in_turn` move waits for it; in
+## the other timelines the dash ends that much after the blow.
 func _travel(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, target: CombatantView) -> void:
 	if ev.target == ev.source:
 		return
@@ -303,6 +427,8 @@ func _travel(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, 
 	if fraction <= 0.0:
 		return
 	var left := _contacts[idx] - _clock()
+	if _tl.hits_in_turn:
+		left = seconds(-cue.frame, _tl.fps)
 	var duration := maxf(left if not is_inf(left) else 0.0, MIN_TRAVEL)
 	_b._lunging = actor  # so a move that never reaches its return cue is still walked home
 	await actor.move_to(actor.home_position.lerp(target.home_position, fraction), duration, cue.name).finished
@@ -331,4 +457,4 @@ func _vfx(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, target: Comba
 		weight = EffectsPlayer.Weight.ULTIMATE
 	elif ev.move != null and ev.move.kind == MoveData.Kind.HEAVY:
 		weight = EffectsPlayer.Weight.HEAVY
-	await _b.fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0), false, not _b._wants_impact(ev))
+	await _b.fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0), cue.own_shake, not _b._wants_impact(ev))

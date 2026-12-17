@@ -25,6 +25,7 @@ var _cine_rect: ColorRect
 var _lines_rect: ColorRect
 var _lines_tween: Tween
 var _cine_tween: Tween
+var _banner_tween: Tween
 var _cine_id := 0
 var _banner_bar: ColorRect
 var _banner_label: Label
@@ -60,6 +61,8 @@ func setup(camera: Camera3D, config: BattlePresentationConfig) -> void:
 	_marker = null
 	if _cine_tween != null:
 		_cine_tween.kill()
+	if _banner_tween != null:
+		_banner_tween.kill()
 	if _lines_tween != null:
 		_lines_tween.kill()
 	if _flash_rect == null:
@@ -716,11 +719,13 @@ func _lines_pulse(at: Vector3, color: Color, alpha: float, count: float, time: f
 
 # --- Anime look: ultimate cinematic ------------------------------------------
 
-## The ultimate's opening: the hero charges (aura, rising motes, rings closing in), a freeze-frame
-## flash on release, then the screen dims around the hero with colored radial lines, the field of
-## view zooms in and the hero's name sweeps in as a banner. Returns when the hold is over; the
-## ease-out then runs while the hits start. Only the field of view moves, never the camera, so it
-## works with the behind-the-hero camera and its glides. Just the old burst while autoplaying fast.
+## The whole ultimate opening in one call, for the boss phase and the `--vfx=ult` preview (a hero's
+## ultimate plays the same pieces from the cues of `ultimate_template.tres`): the hero charges
+## (`ult_charge`), a freeze-frame flash on release (`ult_burst`), then the screen dims around the
+## hero with colored radial lines and the field of view zooms (`ult_overlay_in`) while the name
+## sweeps in as a banner (`ult_banner_in`). Returns when the hold is over; the ease-out then runs.
+## Only the field of view moves, never the camera, so it works with the behind-the-hero camera and
+## its glides. Just the old burst while autoplaying fast.
 func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, chest: Vector3, tint := Color(0, 0, 0, 0), view: CombatantView = null) -> void:
 	if style == null:
 		return
@@ -736,10 +741,28 @@ func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, ch
 	if _cine_tween != null:
 		_cine_tween.kill()
 	if _vfx.ult_charge_time > 0.0:
-		_ult_charge(style, feet, chest)
+		ult_charge(style, feet, chest)
 		await get_tree().create_timer(_vfx.ult_charge_time, true, false, false).timeout
 		if id != _cine_id:
 			return
+	ult_burst(style, feet, chest, view)
+	ult_overlay_in(style, chest)
+	ult_banner_in(style, hero_name)
+	id = _cine_id
+	await get_tree().create_timer(_vfx.ult_in_time + _vfx.ult_hold_time, true, false, false).timeout
+	if id == _cine_id:
+		ult_overlay_out()
+		ult_banner_out()
+
+
+## The release: a white freeze flash, the hero's body held for the ultimate's hit-stop, the burst
+## (`ultimate`) and four pops behind the hero. The big flash asks the flash limiter for room.
+func ult_burst(style: EffectStyle, feet: Vector3, chest: Vector3, view: CombatantView = null) -> void:
+	if style == null:
+		return
+	if _vfx == null or fast or _camera == null or not is_inside_tree():
+		ultimate(style, feet, chest)
+		return
 	var soft := not _claim_flash(_vfx.ult_burst_time * 1.3)  # the burst's slowest ring  # tune-ok
 	_flash_screen(Color(1, 1, 1, _vfx.ult_freeze_flash_alpha), _vfx.ult_freeze_flash_time)
 	if view != null and _config != null and _config.feedback != null:
@@ -751,8 +774,17 @@ func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, ch
 	_pop(behind, star, style.core_color, _vfx.ult_burst_size * 0.45, _vfx.ult_burst_time * 0.8, 0.1, soft)  # tune-ok
 	_pop(behind, _tex_ring(), style.color, _vfx.ult_burst_size * 1.3, _vfx.ult_burst_time, 0.1, soft)  # tune-ok
 	_pop(behind, _tex_ring(), style.core_color, _vfx.ult_burst_size * 2.0, _vfx.ult_burst_time * 1.3, 0.1, soft)  # tune-ok
+
+
+## The dim around the hero with colored radial lines, and the field-of-view zoom, easing in. Starts a
+## new cinematic: whatever one was still easing out stops touching the screen.
+func ult_overlay_in(style: EffectStyle, chest: Vector3) -> void:
+	if style == null or _vfx == null or fast or _camera == null or not is_inside_tree():
+		return
+	_cine_id += 1
+	if _cine_tween != null:
+		_cine_tween.kill()
 	_cine_chest = chest
-	var size := get_viewport().get_visible_rect().size
 	var mat := _cine_rect.material as ShaderMaterial
 	mat.set_shader_parameter("center", _screen_uv(chest))
 	mat.set_shader_parameter("dim_color", _vfx.ult_dim_color)
@@ -765,6 +797,19 @@ func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, ch
 	mat.set_shader_parameter("line_alpha", _vfx.ult_line_alpha if SaveStore.flashes_on() else 0.0)
 	mat.set_shader_parameter("amount", 0.0)
 	_cine_rect.visible = true
+	var t := create_tween().set_parallel()
+	t.tween_method(_cine_step.bind(mat), 0.0, 1.0, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	t.tween_property(director, "zoom", _vfx.ult_fov_zoom, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	_cine_tween = t
+
+
+## The hero's name as a tilted banner sweeping in from the left.
+func ult_banner_in(style: EffectStyle, hero_name: String) -> void:
+	if style == null or _vfx == null or fast or _camera == null or not is_inside_tree():
+		return
+	if _banner_tween != null:
+		_banner_tween.kill()
+	var size := get_viewport().get_visible_rect().size
 	var h := _vfx.ult_banner_height
 	var rest := Vector2(-size.x * 0.2, size.y * _vfx.ult_banner_y - h / 2.0)  # tune-ok
 	_banner_bar.size = Vector2(size.x * 1.4, h)  # tune-ok
@@ -778,14 +823,8 @@ func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, ch
 	_banner_label.add_theme_color_override("font_outline_color", style.color.darkened(0.6))  # tune-ok
 	_banner_label.add_theme_constant_override("outline_size", _vfx.ult_banner_outline)
 	_banner_bar.visible = true
-	var t := create_tween().set_parallel()
-	t.tween_method(_cine_step.bind(mat), 0.0, 1.0, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	t.tween_property(director, "zoom", _vfx.ult_fov_zoom, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	t.tween_property(_banner_bar, "position", rest, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	_cine_tween = t
-	await get_tree().create_timer(_vfx.ult_in_time + _vfx.ult_hold_time, true, false, false).timeout
-	if id == _cine_id:
-		_cinematic_out(id, size)
+	_banner_tween = create_tween()
+	_banner_tween.tween_property(_banner_bar, "position", rest, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 
 
 ## One step of the dim and lines: the amount, and the spotlight follows the hero as the view zooms.
@@ -796,7 +835,9 @@ func _cine_step(value: float, mat: ShaderMaterial) -> void:
 
 
 ## The charge-up: a glow that swells on the hero, motes rising from the floor and rings closing in.
-func _ult_charge(style: EffectStyle, feet: Vector3, chest: Vector3) -> void:
+func ult_charge(style: EffectStyle, feet: Vector3, chest: Vector3) -> void:
+	if style == null or _vfx == null or fast or not is_inside_tree() or _vfx.ult_charge_time <= 0.0:
+		return
 	var time := _vfx.ult_charge_time
 	var aura := MeshInstance3D.new()
 	var mesh := QuadMesh.new()
@@ -840,22 +881,46 @@ func _ring_in(feet: Vector3, color: Color, radius: float, time: float, delay: fl
 	t.chain().tween_callback(quad.queue_free)
 
 
-func _cinematic_out(id: int, size: Vector2) -> void:
+## The dim, the lines and the zoom ease out and the overlay hides (unless a newer cinematic began). It starts
+## from where they are, so it also works while they are still easing in.
+func ult_overlay_out() -> void:
+	if _vfx == null or _cine_rect == null or not _cine_rect.visible:
+		return
+	var id := _cine_id
+	if _cine_tween != null:
+		_cine_tween.kill()
 	var mat := _cine_rect.material as ShaderMaterial
 	var t := create_tween().set_parallel()
-	t.tween_method(_cine_step.bind(mat), 1.0, 0.0, _vfx.ult_out_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_method(_cine_step.bind(mat), float(mat.get_shader_parameter("amount")), 0.0, _vfx.ult_out_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	t.tween_property(director, "zoom", 0.0, _vfx.ult_out_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	t.tween_property(_banner_bar, "position:x", _banner_bar.position.x + size.x * 1.6, _vfx.ult_out_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)  # tune-ok
-	t.chain().tween_callback(_cinematic_done.bind(id))
+	t.chain().tween_callback(_overlay_done.bind(id))
 	_cine_tween = t
 
 
-func _cinematic_done(id: int) -> void:
+## The name banner sweeps out to the right and hides.
+func ult_banner_out() -> void:
+	if _vfx == null or _banner_bar == null or not _banner_bar.visible:
+		return
+	if _banner_tween != null:
+		_banner_tween.kill()
+	var id := _cine_id
+	var size := get_viewport().get_visible_rect().size
+	var t := create_tween()
+	t.tween_property(_banner_bar, "position:x", _banner_bar.position.x + size.x * 1.6, _vfx.ult_out_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)  # tune-ok
+	t.tween_callback(_banner_done.bind(id))
+	_banner_tween = t
+
+
+func _overlay_done(id: int) -> void:
 	if id != _cine_id:
 		return
 	_cine_rect.visible = false
-	_banner_bar.visible = false
 	director.zoom = 0.0
+
+
+func _banner_done(id: int) -> void:
+	if id == _cine_id:
+		_banner_bar.visible = false
 
 
 # --- Boss moments --------------------------------------------------------------

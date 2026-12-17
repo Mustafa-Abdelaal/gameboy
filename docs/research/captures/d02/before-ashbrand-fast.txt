@@ -1,0 +1,31 @@
+
+hero ashbrand fps 30.0
+audio: play ultimate_blast
+audio: play swing
+@1 sound x2
+@1 fx added 4
+@1 action banner on
+@1 screen flash on
+@2 hero walk starts
+@8 screen flash off
+audio: play slash
+audio: play hit_heavy
+@10 number 90
+@10 sound x2
+@10 fx added 11
+@10 speed lines on
+@10 hero walk stops
+audio: play slash
+audio: play hit_heavy
+@16 number 90
+@16 sound x2
+@16 fx added 9
+audio: play slash
+audio: play hit_crit
+@22 number 135!
+@22 sound x2
+@22 fx added 10
+@22 screen flash on
+@26 screen flash off
+@28 speed lines off
+total 28 frames (0.933 s)

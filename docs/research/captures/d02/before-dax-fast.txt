@@ -1,0 +1,30 @@
+
+hero dax fps 30.0
+audio: play ultimate_blast
+@1 sound x1
+@1 fx added 4
+@1 action banner on
+@1 screen flash on
+@2 hero walk starts
+@8 screen flash off
+audio: play pistol_shot
+audio: play hit_crit
+@10 number 211!
+@10 sound x2
+@10 hero walk stops
+@14 fx added 16
+@14 speed lines on
+audio: play pistol_shot
+audio: play hit_heavy
+@20 number 96
+@20 sound x2
+@20 fx added 13
+audio: play pistol_shot
+audio: play hit_crit
+@26 number 634!
+@26 sound x2
+@26 fx added 15
+@26 screen flash on
+@30 screen flash off
+@32 speed lines off
+total 32 frames (1.067 s)

@@ -36,7 +36,8 @@ extends Resource
 @export var number_pop_time: float
 
 @export_group("Ultimate cinematic")
-## Seconds: dim and push in, hold on the banner, then ease out while the hits start.
+## Seconds: dim and push in, hold on the banner, then ease out while the hits start. The hold only times a
+## boss phase: a hero's ultimate waits by the cue frames of `timelines/ultimate_template.tres`.
 @export var ult_in_time: float
 @export var ult_hold_time: float
 @export var ult_out_time: float
@@ -202,6 +203,7 @@ extends Resource
 
 @export_group("Ultimate charge and release")
 ## Before the dim: an aura and rising motes on the hero, rings closing in. Skipped when autoplaying fast.
+## A hero's ultimate starts the dim by the cue frames of `timelines/ultimate_template.tres`, so change both.
 @export var ult_charge_time: float
 @export var ult_charge_count: int
 @export var ult_charge_rise: float

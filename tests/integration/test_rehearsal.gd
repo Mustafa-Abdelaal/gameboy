@@ -78,15 +78,3 @@ func test_welt_basic_light_and_heavy_play_their_own_timelines_and_walk_home() ->
 		assert_str(String(result["id"])).is_equal(pair[1])
 		assert_bool(result["damaged"]).is_true()
 		assert_bool(result["home"]).is_true()
-
-
-func test_welt_ultimate_gets_no_timeline_yet() -> void:
-	# Party ultimates keep their own cinematic clock; they move onto the cue player in a later
-	# item (D02), so for now the cue player returns null for them.
-	var battle := _battle()
-	await get_tree().process_frame
-	var hero = battle.sim.party[0]
-	var ev := BattleEvent.new(BattleEvent.Type.ACTION_USED)
-	ev.source = hero
-	ev.move = battle.sim.ultimate_of(hero)
-	assert_object(battle._cues.timeline_for(ev)).is_null()
