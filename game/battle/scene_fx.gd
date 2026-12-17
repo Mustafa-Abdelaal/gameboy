@@ -33,6 +33,8 @@ func _build(layer: SceneFxLayer) -> void:
 	else:
 		var mi := MeshInstance3D.new()
 		mi.mesh = _layer_mesh(layer)
+		if warming and layer.shape == SceneFxLayer.Shape.QUAD:
+			mi.mesh = _tiny_quad(mi.mesh as QuadMesh)
 		if layer.shape == SceneFxLayer.Shape.RING or layer.shape == SceneFxLayer.Shape.SLASH:
 			mi.material_override = _shader_material(layer)
 		else:
@@ -64,6 +66,14 @@ func _layer_mesh(layer: SceneFxLayer) -> Mesh:
 			SceneFxLayer.Shape.MESH:
 				layer.runtime_mesh = _first_mesh(layer.mesh_scene)
 	return layer.runtime_mesh
+
+
+## Warm-up only: a private copy of `quad` too small to see. Billboards and particles ignore the
+## warm-up player's tiny scale, so the mesh has to be tiny itself; the shared mesh is not touched.
+func _tiny_quad(quad: QuadMesh) -> QuadMesh:
+	var tiny := quad.duplicate() as QuadMesh
+	tiny.size *= EffectsPlayer.WARM_SCALE
+	return tiny
 
 
 ## The layer's material, built once and shared by every spawn. Its colour is the layer colour times
@@ -176,6 +186,8 @@ func _sparks(layer: SceneFxLayer) -> Node3D:
 	p.damping_max = layer.spark_speed * layer.spark_damping_max_share * k
 	var m := QuadMesh.new()
 	m.size = Vector2.ONE * layer.spark_size * k
+	if warming:
+		m = _tiny_quad(m)
 	p.mesh = m
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	p.material_override = _spark_material(layer)

@@ -298,6 +298,8 @@ func _flash(at: Vector3, color: Color, size: float, time: float, energy: float, 
 	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mesh := QuadMesh.new()
 	mesh.size = Vector2.ONE * size
+	if _warming:  # this billboard drops the node's scale, so the mesh itself has to be tiny
+		mesh.size *= WARM_SCALE
 	quad.mesh = mesh
 	var mat := _mat(color, _glow())
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
