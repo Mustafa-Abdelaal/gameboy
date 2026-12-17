@@ -6,10 +6,15 @@ uniform vec4 base_color : source_color = vec4(1.0, 0.4, 0.1, 0.2);
 uniform vec4 tip_color : source_color = vec4(1.0, 0.9, 0.6, 0.9);
 uniform float brightness = 1.5;
 uniform float fade_power = 1.5;
+uniform float edge_softness = 0.5;
 
 void fragment() {
 	float fade = pow(clamp(1.0 - UV.x, 0.0, 1.0), fade_power);
 	vec4 c = mix(base_color, tip_color, UV.y);
 	ALBEDO = c.rgb * brightness;
-	ALPHA = c.a * fade;
+	float edge = 1.0;
+	if (edge_softness > 0.0) {
+		edge = smoothstep(0.0, edge_softness, UV.y) * smoothstep(0.0, edge_softness, 1.0 - UV.y);
+	}
+	ALPHA = c.a * fade * edge;
 }

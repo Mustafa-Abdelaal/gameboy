@@ -172,6 +172,52 @@ func test_the_hud_boxes_are_valid_data() -> void:
 	assert_int(_hud.boxes.size()).is_greater(3)
 
 
+## The basic attack's whip-pan (B23 fix): sampled across the whole move, for every hero slot and
+## every target with 1, 3 and 5 enemies, the dashing hero's head and chest stay on screen and clear of
+## the HUD boxes. The dash is a quad ease-out from home to the lunge point over the move's length.
+func test_the_whip_pan_keeps_the_hero_on_screen_all_through_the_move() -> void:
+	var bad := PackedStringArray()
+	for party_size in [1, PARTY_SIZE]:  # a rehearsal has one hero, in the centre slot
+		var party: Array[Vector3] = []
+		for k in party_size:
+			party.append(_home(_config.party_center, _config.party_slot_spacing, party_size, k))
+		for n in ENEMY_COUNTS:
+			var foes := _enemy_homes(n)
+			for i in party_size:
+				for t in n:
+					_whip_pan_failures(bad, "%d heroes, %d enemies, hero %d hits enemy %d" % [party_size, n, i, t], party[i], foes[t])
+	assert_array(bad).override_failure_message("%d whip-pan framings break the limits:\n%s" % [bad.size(), "\n".join(bad)]).is_empty()
+
+
+## Where the dashing hero stands `t` seconds after the travel cue: CombatantView.move_to's tween
+## (a short step back, then a back-eased run to the lunge point), numbers from motion_smoothing.tres.
+func _dash_position(home: Vector3, foe: Vector3, t: float) -> Vector3:
+	var smooth := load("res://content/animation_map/motion_smoothing.tres") as MotionSmoothing
+	var lunge_at := home.lerp(foe, _config.lunge_fraction)
+	var back_at := home - (lunge_at - home) * smooth.anticipation_distance
+	if t < smooth.anticipation_time:
+		return home.lerp(back_at, sin(t / smooth.anticipation_time * PI / 2.0))
+	var q := minf((t - smooth.anticipation_time) / _config.lunge_duration, 1.0)
+	var c1 := 1.70158  # Godot's TRANS_BACK overshoot constant
+	var back_ease := 1.0 + (c1 + 1.0) * pow(q - 1.0, 3.0) + c1 * pow(q - 1.0, 2.0)
+	return back_at.lerp(lunge_at, back_ease)
+
+
+func _whip_pan_failures(out: PackedStringArray, label: String, hero_home: Vector3, foe_home: Vector3) -> void:
+	var move := _rig.move(&"whip_pan")
+	var poses: Array[CameraPose] = []
+	var pivots: Array[Vector3] = []
+	for key in move.keys:
+		poses.append(key.pose_for(hero_home, foe_home, Vector3.RIGHT))
+		pivots.append(hero_home)
+	var steps := 12  # tune-ok
+	for step in steps + 1:
+		var p := float(step) / steps
+		var pose := CameraMove.sample(move.keys, poses, pivots, poses[0], p * move.duration(), move.fps)
+		var feet := _dash_position(hero_home, foe_home, p * move.duration())
+		_check_hero(out, "whip_pan, %s, %d%% through" % [label, int(p * 100.0)], pose, feet, "hero (dashing)", false)
+
+
 ## The director's own pose for a shot, so the test frames exactly as the game does.
 class DirectorPose extends RefCounted:
 	static func pose(shot: CameraShot, anchor: Vector3, toward: Vector3, focus: Vector3, has_focus: bool) -> CameraPose:

@@ -20,6 +20,12 @@ extends Resource
 @export var brightness: float = 1.5  # tune-ok
 ## How fast the ribbon fades with age: 1 = straight line, 2 = fast at first then a soft tail.
 @export var fade_power: float = 1.5  # tune-ok
+## In-between slices drawn on a spline between two real slices, so a fast dash bends smoothly.
+@export var subdivisions: int = 4  # tune-ok
+## How fast the ribbon's width narrows with age: 1 = straight line to nothing, 2 = stays wide, then closes.
+@export var taper_power: float = 1.0  # tune-ok
+## Share of the width (0 to 0.5) at each edge that fades to see-through, so the edges are soft.
+@export var edge_softness: float = 0.5  # tune-ok
 ## When the base point jumps farther than this in one slice (a teleport; a fast dash is about 2 m a frame), the old
 ## ribbon is dropped so no long strip is drawn across the screen (metres).
 @export var break_distance: float = 4.0  # tune-ok
@@ -43,6 +49,12 @@ func validate() -> Array[String]:
 		out.append("%s: brightness is below 0" % label)
 	if fade_power <= 0.0:
 		out.append("%s: fade_power must be above 0" % label)
+	if subdivisions < 0 or subdivisions > 16:  # tune-ok
+		out.append("%s: subdivisions must be 0 to 16" % label)
+	if taper_power <= 0.0:
+		out.append("%s: taper_power must be above 0" % label)
+	if edge_softness < 0.0 or edge_softness > 0.5:  # tune-ok
+		out.append("%s: edge_softness must be 0 to 0.5" % label)
 	if break_distance <= 0.0:
 		out.append("%s: break_distance must be above 0" % label)
 	if base_color.a <= 0.0 and tip_color.a <= 0.0:

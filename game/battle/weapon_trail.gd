@@ -19,6 +19,7 @@ var _warming := false
 var _bases: Array[Vector3] = []
 var _tips: Array[Vector3] = []
 var _ages: Array[float] = []
+var _head_fresh := false  # the newest slice was added this frame and is still waiting for the final pose
 var _mesh := ImmediateMesh.new()
 
 
@@ -31,6 +32,8 @@ func setup(trail_look: WeaponTrailLook, weapon: Node3D) -> void:
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mesh = _mesh
 	material_override = material_for(look)
+	if not RenderingServer.frame_pre_draw.is_connected(_on_pre_draw):
+		RenderingServer.frame_pre_draw.connect(_on_pre_draw)
 
 
 ## The material every ribbon of `trail_look` shares: built once, all numbers from the look.
@@ -42,6 +45,7 @@ static func material_for(trail_look: WeaponTrailLook) -> ShaderMaterial:
 		mat.set_shader_parameter("tip_color", trail_look.tip_color)
 		mat.set_shader_parameter("brightness", trail_look.brightness)
 		mat.set_shader_parameter("fade_power", trail_look.fade_power)
+		mat.set_shader_parameter("edge_softness", trail_look.edge_softness)
 		trail_look.runtime_material = mat
 	return trail_look.runtime_material
 
@@ -67,6 +71,7 @@ func clear() -> void:
 	_bases.clear()
 	_tips.clear()
 	_ages.clear()
+	_head_fresh = false
 	_mesh.clear_surfaces()
 
 
@@ -96,6 +101,7 @@ func tick(dt: float) -> void:
 		_bases.append(base)
 		_tips.append(xf * look.tip_point)
 		_ages.append(0.0)
+		_head_fresh = true
 		while _ages.size() > look.max_samples:
 			_bases.remove_at(0)
 			_tips.remove_at(0)
@@ -103,18 +109,57 @@ func tick(dt: float) -> void:
 	_rebuild()
 
 
+## Just before the frame is drawn, the weapon and the body have their final pose for this frame (the
+## move tween and the skeleton update after the fighter's own tick). The newest slice is rewritten
+## from that pose, so the ribbon is joined to the blade and not one frame behind it.
+func _on_pre_draw() -> void:
+	if not _head_fresh or _warming or _ages.is_empty():
+		return
+	_head_fresh = false
+	if _weapon == null or not is_instance_valid(_weapon) or not _weapon.is_inside_tree():
+		return
+	var xf := _weapon.global_transform
+	var last := _ages.size() - 1
+	_bases[last] = xf * look.base_point
+	_tips[last] = xf * look.tip_point
+	_rebuild()
+
+
+## Builds the ribbon: the slices are smoothed with a spline (`subdivisions` in-between slices per
+## gap, so a fast dash still bends), each slice narrows towards the old end (`taper_power`), and
+## the shader softens the two edges and fades the age.
 func _rebuild() -> void:
 	_mesh.clear_surfaces()
-	if _ages.size() < 2:  # tune-ok
+	var n := _ages.size()
+	if n < 2:  # tune-ok
 		return
+	var steps := maxi(look.subdivisions, 1) + 1
 	_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
-	for i in _ages.size():
-		var u := clampf(_ages[i] / look.lifetime, 0.0, 1.0)
-		_mesh.surface_set_uv(Vector2(u, 0.0))
-		_mesh.surface_add_vertex(_bases[i])
-		_mesh.surface_set_uv(Vector2(u, 1.0))
-		_mesh.surface_add_vertex(_tips[i])
+	# slices are stored oldest first: index n-1 is the newest
+	for i in n - 1:
+		var b0 := _bases[maxi(i - 1, 0)]
+		var b1 := _bases[i]
+		var b2 := _bases[i + 1]
+		var b3 := _bases[mini(i + 2, n - 1)]  # tune-ok
+		var t0 := _tips[maxi(i - 1, 0)]
+		var t1 := _tips[i]
+		var t2 := _tips[i + 1]
+		var t3 := _tips[mini(i + 2, n - 1)]  # tune-ok
+		for k in steps:
+			var w := float(k) / steps
+			_add_slice(b1.cubic_interpolate(b2, b0, b3, w), t1.cubic_interpolate(t2, t0, t3, w), lerpf(_ages[i], _ages[i + 1], w))
+	_add_slice(_bases[n - 1], _tips[n - 1], _ages[n - 1])
 	_mesh.surface_end()
+
+
+func _add_slice(base: Vector3, tip: Vector3, age: float) -> void:
+	var u := clampf(age / look.lifetime, 0.0, 1.0)
+	var centre := (base + tip) * 0.5  # tune-ok
+	var s := pow(1.0 - u, look.taper_power)
+	_mesh.surface_set_uv(Vector2(u, 0.0))
+	_mesh.surface_add_vertex(centre + (base - centre) * s)
+	_mesh.surface_set_uv(Vector2(u, 1.0))
+	_mesh.surface_add_vertex(centre + (tip - centre) * s)
 
 
 ## Draws a tiny ribbon for a few frames so the shader's pipeline is compiled before the first swing.

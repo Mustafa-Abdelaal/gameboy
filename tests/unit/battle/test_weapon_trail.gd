@@ -164,8 +164,38 @@ func test_the_validator_rejects_bad_trail_data() -> void:
 	look.brightness = -1.0
 	look.fade_power = 0.0
 	look.break_distance = 0.0
+	look.subdivisions = -1
+	look.taper_power = 0.0
+	look.edge_softness = 0.9
 	look.base_color = Color(1, 1, 1, 0)
 	look.tip_color = Color(1, 1, 1, 0)
-	assert_int(look.validate().size()).is_equal(7)
+	assert_int(look.validate().size()).is_equal(10)
 	var problems := ContentValidator.validate([look])
-	assert_int(problems.size()).is_equal(7)
+	assert_int(problems.size()).is_equal(10)
+
+
+## The cause of the old gap: the move tween and the skeleton update after the fighter's tick, so the
+## newest slice sat one frame behind the blade. Before the frame is drawn it is rewritten.
+func test_the_newest_slice_is_joined_to_the_blade_at_draw_time() -> void:
+	var hero := await _ready_view("ashbrand")
+	hero.set_trail(true)
+	for i in 4:
+		await _frame(hero)
+	hero.tick(STEP)
+	hero.position += Vector3(2, 0, 0)  # the move tween runs after the tick: the body is now 2 m on
+	var trail: WeaponTrail = hero._trail
+	trail._on_pre_draw()
+	var weapon: Node3D = trail._weapon
+	var head: Vector3 = trail._bases[trail._bases.size() - 1]
+	assert_float(head.distance_to(weapon.global_transform * trail.look.base_point)).is_less(0.01)
+
+
+func test_the_ribbon_narrows_to_nothing_at_the_old_end() -> void:
+	var hero := await _ready_view("ashbrand")
+	hero.set_trail(true)
+	for i in 6:
+		await _frame(hero)
+	var mesh: ImmediateMesh = hero._trail._mesh
+	assert_int(mesh.get_surface_count()).is_equal(1)
+	var verts: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	assert_int(verts.size()).is_greater(12)  # in-between slices were added
