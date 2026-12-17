@@ -62,7 +62,8 @@ Written 2026-12-17 from the owner's answers of that day. Slice codes (`G01`) are
 - Do: add one `moments` table to the skin: entrance, ready (waiting for your command), light hit, heavy hit, stagger start, stagger loop, stagger recover, revive, victory. The battle plays each on its event. An empty slot falls back to what happens today. The validator names unknown moments and missing clips.
 - Done when: Welt plays his already imported heavy hit and stun clips (`Ani_Hit_H`, `State_Stun*`) at the right events; tests cover the fallback.
 
-**[~] G04. Pictures in 8 seconds, not 41, and the same every time**
+**[x] G04. Pictures in 8 seconds, not 41, and the same every time**
+- Done 2026-12-18: still ~11-15 s (was 60-75 s), byte-identical twice; `tools/move_strip.sh`, `move_video.sh`, `move_frames.sh`, `check_capture_determinism.sh`; capture reads a copy of the project in /tmp (`tools/capture_mirror.sh`) because the F: drive is slow.
 - Who: sonnet/medium. Size: medium.
 - Read: `docs/research/digest/speed-and-tools.md` ("Item 3"), `game/boot/screenshot_tool.gd`, `tools/screenshot.sh`, `tools/capture_clip.sh`, `docs/testing.md`.
 - Do: skip drawing before the wanted moment, seed the randomness, use game time. Add one command that renders a move as a strip of 12 numbered frames, and one that saves it as a slowed-down video (needed by `P02`). There is no `ffmpeg` on this PC: try Godot's own movie writer or Blender first.

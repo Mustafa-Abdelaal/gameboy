@@ -30,6 +30,7 @@ var _cine_id := 0
 var _banner_bar: ColorRect
 var _banner_label: Label
 var _cine_chest := Vector3.ZERO
+var _game_time := 0.0  # seconds of game time since the battle started (not the wall clock, so captures repeat exactly)
 var _num_times: Array[float] = []  # when the last damage numbers started, for staggering
 var _marker: Node3D  # the red ring under the hero a boss attack is aimed at
 var _auras := {}  # "unit key/status id" -> the looping Node3D on that unit
@@ -690,13 +691,17 @@ func _pop(at: Vector3, tex: Texture2D, color: Color, size: float, time: float, s
 	t.chain().tween_callback(quad.queue_free)
 
 
+func _process(delta: float) -> void:
+	_game_time += delta
+
+
 func _screen_uv(at: Vector3) -> Vector2:
 	return _camera.unproject_position(at) / get_viewport().get_visible_rect().size
 
 
 func _set_amount(value: float, mat: ShaderMaterial) -> void:
 	mat.set_shader_parameter("amount", value)
-	mat.set_shader_parameter("t", Time.get_ticks_msec() / 1000.0)  # tune-ok
+	mat.set_shader_parameter("t", _game_time)
 
 
 ## Radial speed lines around a world point, fading out. None when the player switched flashes off.
@@ -1099,7 +1104,7 @@ func animate_number(label: Label, start: Vector2, pop: float, rise: float, time:
 		label.create_tween().tween_property(label, "modulate:a", 0.0, time).finished.connect(label.queue_free)
 		return
 	var crit := pop >= _vfx.crit_number_pop - 0.001  # tune-ok
-	var now := Time.get_ticks_msec() / 1000.0  # tune-ok
+	var now := _game_time
 	_num_times = _num_times.filter(func(x: float) -> bool: return now - x < _vfx.number_stagger_window)
 	var n := _num_times.size()
 	_num_times.append(now)

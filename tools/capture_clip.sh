@@ -23,6 +23,7 @@ mkdir -p "$(dirname "$OUT")"
 OUT_ABS="$(cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")"
 # shellcheck source=tools/lib_capture.sh
 source "$ROOT/tools/lib_capture.sh"
-capture_run "$ROOT" "--fixed-fps 30" -- "--clip=$OUT_ABS" "--scene=res://game/battle/battle.tscn" \
+GAME_ROOT="$("$ROOT/tools/capture_mirror.sh")"  # fast copy of the project (see that script)
+capture_run "$GAME_ROOT" "--fixed-fps 30" -- "--clip=$OUT_ABS" "--scene=res://game/battle/battle.tscn" \
   "--autoplay=$ACTION" "--cells=$CELLS" "--fps=30" "${@:4}"
 exit $?

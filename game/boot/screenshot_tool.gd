@@ -11,8 +11,13 @@ extends Node
 ## Clip mode: `--clip=<sheet.png> --scene=... --autoplay=<n>` records frames of action n
 ## (from the moment it starts until it ends, or --maxframes) and saves one numbered contact
 ## sheet. Extra args: [--step=3] (keep every 3rd frame) [--cells=16] [--cols=4]
-## [--maxframes=180] [--cellw=480] [--fps=30] [--sync-hit=1] (rehearsal: frame 0 = the first hit landing). Run with `--fixed-fps 30` so frames are deterministic.
+## [--maxframes=180] [--cellw=480] [--seed=1] [--skipdraw=0 draws every frame] [--fps=30] [--sync-hit=1] (rehearsal: frame 0 = the first hit landing). Run with `--fixed-fps 30` so frames are deterministic.
 ## Used by tools/capture_clip.sh.
+##
+## Movie mode: `--movie=<time scale> --scene=...` only opens the scene and slows game time to that scale (0.25 = a
+## quarter speed), for Godot's own movie writer: `godot --write-movie out.avi --fixed-fps 30 --quit-after <frames> -- --movie=0.25 ...`
+## (every frame is drawn, so 1 s of move at 0.25 is 120 video frames). Used by tools/move_video.sh. `--seqdir=<dir>` (clip mode)
+## also saves every kept frame as a full-size numbered PNG there (tools/move_frames.sh).
 ##
 ## Pose-cover mode: `--cover=1 --scene=... --rehearse=<hero> --rehearse-move=<move>` runs PoseCoverProbe (B24); see tools/check_pose_cover.sh.
 ##
@@ -27,7 +32,11 @@ const DEFAULT_FRAMES := 10
 
 func _ready() -> void:
 	var args := _parse_user_args()
-	if args.has("cover"):
+	if args.has("screenshot") or args.has("clip") or args.has("cover") or args.has("pipelines") or args.has("movie"):
+		seed(int(args.get("seed", 1)))  # same random numbers every run (particles, pitch, tilt): same picture
+	if args.has("movie"):
+		_run_movie.call_deferred(args)
+	elif args.has("cover"):
 		_run_cover.call_deferred(args)
 	elif args.has("pipelines"):
 		_run_pipelines.call_deferred(args)
@@ -49,6 +58,9 @@ func _parse_user_args() -> Dictionary:
 func _run(args: Dictionary) -> void:
 	var out_path: String = args["screenshot"]
 	var frames := int(args.get("frames", DEFAULT_FRAMES))
+	var skip_draw: bool = args.get("skipdraw", "1") != "0"
+	if skip_draw:
+		_set_drawing(false)  # loading and the lead-in are not drawn, only the last frames are
 	if args.get("outline", "1") == "0":  # `--outline=0`: toon characters without the ink outline, for before/after stills (B17)
 		ToonLook.outline_allowed = false
 	if args.has("scene"):
@@ -63,11 +75,15 @@ func _run(args: Dictionary) -> void:
 			(not wanted.is_empty() and get_tree().current_scene.scene_file_path != wanted):
 		await get_tree().process_frame
 	var scene := get_tree().current_scene
+	# Skip drawing the lead-in: the game still runs every frame, only the (slow, software) render is off.
 	if args.has("autoplay") and scene != null and scene.has_method("is_autoplaying") \
 			and scene.is_autoplaying():
 		await scene.autoplay_finished
 	for i in frames:
+		if skip_draw and i == maxi(frames - 3, 0):
+			_set_drawing(true)  # a few drawn frames before the grab so effects and temporal passes settle
 		await get_tree().process_frame
+	_set_drawing(true)
 	if args.has("shot"):
 		await _force_shot(scene, args)
 	if args.has("closeup"):
@@ -91,6 +107,12 @@ func _run(args: Dictionary) -> void:
 		return
 	print("screenshot: saved %s" % out_path)
 	get_tree().quit(0)
+
+
+## Turns drawing of the main window on or off (the simulation keeps running either way).
+func _set_drawing(on: bool) -> void:
+	RenderingServer.viewport_set_update_mode(get_tree().root.get_viewport_rid(),
+			RenderingServer.VIEWPORT_UPDATE_ALWAYS if on else RenderingServer.VIEWPORT_UPDATE_DISABLED)
 
 
 ## `--shot=<camera shot name>` (battle scenes): cuts the camera to that shot of the rig for the acting
@@ -227,6 +249,14 @@ func _force_react(scene: Node, args: Dictionary) -> void:
 		await get_tree().process_frame
 
 
+# --- Movie mode ----------------------------------------------------------------
+
+func _run_movie(args: Dictionary) -> void:
+	if args.has("scene"):
+		get_tree().change_scene_to_file(args["scene"])
+	Engine.time_scale = float(args["movie"])
+
+
 # --- Pose-cover mode ---------------------------------------------------------
 
 ## `--cover=1 --scene=res://game/battle/battle.tscn --rehearse=<hero> --rehearse-move=<move> [--cover-wash=1]`:
@@ -335,6 +365,7 @@ func _run_clip(args: Dictionary) -> void:
 	var rehearsal := args.has("rehearse")
 	var first := int(args.get("from", 0))
 	# Wait for the last autoplayed action to start (the earlier ones run fast, unrecorded).
+	_set_drawing(false)  # nothing is drawn until a frame is kept
 	while not rehearsal and not scene.is_last_autoplay_action_running():
 		if not scene.is_autoplaying():
 			printerr("clip: autoplay ended before action %s started" % args.get("autoplay", "?"))
@@ -351,15 +382,21 @@ func _run_clip(args: Dictionary) -> void:
 		if args.has("track"):
 			track_dir = _track_fighter(scene, args, track_dir)
 		if frame >= first and (frame - first) % step == 0:
+			_set_drawing(true)
 			await RenderingServer.frame_post_draw
+			_set_drawing(false)
 			var img := get_viewport().get_texture().get_image()
 			img.convert(Image.FORMAT_RGB8)
+			if args.has("seqdir"):
+				DirAccess.make_dir_recursive_absolute(args["seqdir"])
+				img.save_png("%s/frame_%04d.png" % [args["seqdir"], frame])
 			var cell_h := int(round(cell_w * float(img.get_height()) / img.get_width()))
 			img.resize(cell_w, cell_h, Image.INTERPOLATE_LANCZOS)
 			shots.append(img)
 		else:
 			await get_tree().process_frame
 		frame += 1
+	_set_drawing(true)
 	# Take `cells` evenly spaced shots if there are more.
 	var picked: Array[int] = []
 	if shots.size() <= cells:

@@ -48,5 +48,6 @@ source "$ROOT/tools/lib_capture.sh"
 ARGS=(-- "--screenshot=$OUT_ABS" "--frames=$FRAMES")
 [[ -n "$SCENE" ]] && ARGS+=("--scene=$SCENE")
 [[ $# -gt 3 ]] && ARGS+=("${@:4}")
-capture_run "$ROOT" "" "${ARGS[@]}"
+GAME_ROOT="$("$ROOT/tools/capture_mirror.sh")"  # fast copy of the project (see that script)
+capture_run "$GAME_ROOT" "--fixed-fps 30" "${ARGS[@]}"
 exit $?
