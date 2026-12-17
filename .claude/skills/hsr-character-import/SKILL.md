@@ -5,7 +5,7 @@ description: Bring a Honkai Star Rail character exported with the hsr-export ski
 
 # Import an HSR character
 
-Proven on Welt and Archer (2026-12-12 to 12-17). The full story, with every finding: `docs/pipeline/welt-journey.md`.
+Proven on Welt, Archer and Mydei (2026-12-12 to 12-17). The full story, with every finding: `docs/pipeline/welt-journey.md`.
 Other background: `docs/pipeline/README.md`, `character-pipeline` skill (model half), `animate-character` skill (one clip at a time).
 Welt's files are the worked example: `pipeline/welt/manifest.json`, `content/skins/welt_default.tres`,
 `content/presentation/welt_cloth.tres`, `content/clip_marks/welt.tres`.
@@ -63,7 +63,7 @@ The source `.anim` folder is `inbox/<id>/hsr_export/avatar_00/anim`.
      [--exclude-bones ClothBack] --no-overview --out-dir reports/port_pack/<id>
    ```
    - `--fingers`: without it the hand stays open (fingers are skipped by default).
-   - `--fps 60`: the clips are baked at their real 60 fps. The default 30 smears fast swings. A library imported before 2026-12-14 was baked at 30 even with this flag: re-import it (same command, options come from the manifest). Check with `tools/godot.sh headless --script res://tools/anim/key_line_check.gd -- --lib=res://assets/characters/<id>/<id>_imported.res --clip=<Clip>`: the "fast keys only" share drops (Archer `Ani_MazeAttack01` 74.9% to 66.8%, `Ani_Skill02` 57.6% to 52.2%; Welt ended at 44-65%, matching the source files).
+   - `--fps 60`: the clips are baked at their real 60 fps. The default 30 smears fast swings. A library imported before 2026-12-14 was baked at 30 even with this flag: re-import it (same command, options come from the manifest). Check with `tools/godot.sh headless --script res://tools/anim/key_line_check.gd -- --lib=res://assets/characters/<id>/<id>_imported.res --clip=<Clip>`: the "fast keys only" share drops (Archer `Ani_MazeAttack01` 74.9% to 66.8%, `Ani_Skill02` 57.6% to 52.2%; Welt ended at 44-65%, matching the source files). The share only drops if the old library already stored 60 keys per second. If the check prints 30.5 keys per second for the old one, the share can go up (Mydei `Ani_Skill02` 15.6% to 33.0%); judge by the new keys per second (about 60). After a 60 fps import, `ready_check` may newly FAIL on one-frame pops in hair or skirt bones at the start of a clip (Mydei).
    - `--only` also takes the list of names already in `pipeline/<id>/clips.json`.
    - `--no-clearance`: the body-clearance pass re-keys arms and hurts clips from the character's own skeleton.
    - `--loop-auto`: loops `*_Loop`, `StandBy`, `Idle`; a looping clip ends exactly on its first key.
@@ -93,7 +93,7 @@ The source `.anim` folder is `inbox/<id>/hsr_export/avatar_00/anim`.
 
 ## Part: toon look
 
-Star Rail shading (shadow ramps, highlights, face shadow, ink outline, rim). Done for Welt and Archer. Do it after the model is in the game.
+Star Rail shading (shadow ramps, highlights, face shadow, ink outline, rim). Done for Welt, Archer and Mydei. Do it after the model is in the game.
 
 ```
 python3 -I tools/pipeline/toon_setup.py <id> inbox/<id>/hsr_export/avatar_00/textures
@@ -107,7 +107,7 @@ It copies the toon textures byte for byte, writes their `.import` settings (alph
 toon_preset = ExtResource("toon")
 ```
 
-- **Face map** is shared per body type and is not in the character's folder. The default is the adult male one (Welt, Archer). A woman (Saber) needs `--face-map <w_170_lady FaceMap_00>`; export it from the game's `00_common/textures/face_maps/` first.
+- **Face map** is shared per body type and is not in the character's folder. The default is the adult male one (Welt, Archer, Mydei). A woman (Saber) needs `--face-map <w_170_lady FaceMap_00>`; export it from the game's `00_common/textures/face_maps/` first.
 - **Held weapon**: `--weapon <mesh name in the weapon scene>` adds its surface (needs `*_Weapon_*` textures). Only for one weapon that fits the skin's single `weapon_scene` slot.
 - The script reads one body texture set (`Body_Color` or `Body_Color_L`) or two (`Body1` + `Body2`, picked in the shader by UV x above 1). If it stops with "not found", the export uses other names.
 - `outline` widths and colours, face shadow colour and highlight numbers are starting values. Tune them in the `.tres`.

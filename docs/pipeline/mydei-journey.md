@@ -19,6 +19,13 @@ Third HSR character through `hsr-character-import` (after Welt and Archer). The 
 - `ready_check`: 2 FAIL, both stylised: `Ani_MazeAttack01` (spine and head bend over 40 and 60 degrees at the start) and `Ani_Skill02` (left knee bends backwards 45 degrees and head bend 92 degrees at the end of the crouch roll). The sheets look like deliberate acrobatics; the owner judges feel.
 - Warning: no hit marks for `Ani_Skill01_Ready` (support move, no hit).
 - Heavy, light and ultimate all reuse a few clips, so the three hits of heavy and ultimate look identical.
-- No effects, no toon shader, no cloth physics (the baked cape looks fine in the captures).
+- No effects, no cloth physics (the baked cape looks fine in the captures).
 - `tools/verify.sh` still fails from other sessions' uncommitted edits: `check_magic_numbers` (`Color.WHITE` at `game/battle/battle.gd:1660`), `test_damage` (Ashbrand's basic multiplier is 3.25 in the working tree), `test_tuning_panel` (feedback file edits). Nothing from Mydei.
 - Captures: `reports/mydei_capture/` (`action3.png` basic, `swap_heavy.png` heavy, `heavy3.png` light, `swap_ultimate.png` fell back to light).
+
+## Toon look and 60 fps clips (2026-12-17)
+- `toon_setup.py mydei` worked unchanged; `content/skins/mydei_default.tres` points at `content/presentation/toon/mydei_toon.tres`. One body texture set; the face map is the adult male one (a guess, as for Welt). Bare-fisted, so no weapon surface.
+- The 9 clips were re-imported at 60 fps with the manifest's trim, root motion and in-place lists (old library: 30.5 keys per second, new: 60.5). Trim is unchanged, so the hit marks stayed; `detect_hits.sh` agrees as closely as before.
+- The share of fast keys on a straight line went UP (`Ani_Skill02` 15.6% to 33.0%), because the old library only stored 30 keys per second, so the two numbers do not compare. Odd and even keys score the same (33.2% and 32.8%), so nothing is baked at 30: the source files have 60 keys per second.
+- `ready_check` now has 4 FAIL (was 2): `Ani_Die`, `Ani_Hit_L`, `Ani_Skill01` flag a one-frame pop in a hair or skirt bone at the very start, `Ani_Skill02` a braid pop, plus its old knee and head bends. Not fixed; the owner judges by playing. `Ani_MazeAttack01` is down to a warning.
+- Captures: `docs/research/captures/toon-mydei/` (`before_*` and `after_*`: battle, close-up from behind, face from the front). Stills of the idle pose only; the re-imported attacks were not captured in battle.

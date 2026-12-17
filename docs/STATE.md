@@ -34,6 +34,7 @@ No new waves, bosses, systems, run or shop work until the golden stage is done.
 - Run balance numbers (`content/run/run.tres`) are placeholders. The old 47% boss win rate came from a bot that never uses ultimates, so it means little.
 
 ## Done, newest first
+- 2026-12-17: Mydei has the toon look and 60 fps clips (Saber still to do).
 - 2026-12-17: Archer has the toon look and 60 fps clips; `tools/pipeline/toon_setup.py` sets up the next hero (Mydei and Saber still to do).
 - 2026-12-17: all 30 research results read, plan rebuilt as four milestones; enemy export proven; D01, B18 to B25; Ashbrand's ember hit.
 - 2026-12-16: B12 to B17 (hit reaction, timelines, toon shader, face shadow, outline).
