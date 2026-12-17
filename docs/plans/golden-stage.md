@@ -41,7 +41,8 @@ Written 2026-12-17 from the owner's answers of that day. Slice codes (`G01`) are
 
 ## Milestone 0: fix what you pointed at
 
-**[ ] G01. Heroes walk home after every move**
+**[x] G01. Heroes walk home after every move**
+- Done 2026-12-17: ultimate timeline now has a `return` beat and cue; test `tests/integration/test_walk_home.gd`.
 - Who: sonnet/medium. Size: small.
 - Read: `content/presentation/timelines/ultimate_template.tres`, `basic_melee.tres` (its `return` beat and cue), `game/battle/cue_player.gd` (`_travel`, `_return`), `battle.gd` (`_return_lunger`).
 - Do: reproduce it first with each of the four heroes. Add a `return` beat and cue to the ultimate timeline. Check whether the clips also carry the body forward (only some ultimates are in the `in_place` lists in `pipeline/<id>/manifest.json`).

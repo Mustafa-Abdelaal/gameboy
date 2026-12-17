@@ -104,6 +104,10 @@ func test_the_template_has_every_step_of_the_old_cinematic_at_its_old_time() -> 
 		var at := CuePlayer.seconds(tl.contact_frame + cue.frame, tl.fps)
 		if cue.scope == TimelineCue.Scope.MOVE:
 			steps.append(("%.2f %s %s" % [at, cue.kind, cue.name]).strip_edges())
+		elif cue.kind == &"return":  # the walk home after the last blow, when its reaction is over
+			assert_int(cue.scope).is_equal(TimelineCue.Scope.LAST_HIT)
+			assert_int(cue.frame).is_equal(tl.beat(&"reaction").end_frame - tl.contact_frame)
+			steps.append("return")
 		else:
 			assert_int(cue.scope).is_equal(TimelineCue.Scope.EACH_HIT)
 			assert_int(cue.frame).is_equal(0)
@@ -112,7 +116,7 @@ func test_the_template_has_every_step_of_the_old_cinematic_at_its_old_time() -> 
 		"0.00 charge",
 		"0.50 burst", "0.50 overlay in", "0.50 banner in",
 		"1.47 overlay out", "1.47 banner out", "1.47 swing", "1.47 travel",
-		"number", "hitstop", "sfx", "vfx", "flash"] as Array[String])
+		"number", "hitstop", "sfx", "vfx", "flash", "return"] as Array[String])
 
 
 func test_the_template_keeps_the_waits_a_boss_phase_takes_from_the_effect_numbers() -> void:

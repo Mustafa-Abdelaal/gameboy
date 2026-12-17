@@ -39,6 +39,13 @@ start_frame = 169
 end_frame = 189
 color = Color(0.9, 0.8, 0.3, 1)
 
+[sub_resource type="Resource" id="beat_5"]
+script = ExtResource("2")
+name = &"return"
+start_frame = 189
+end_frame = 239
+color = Color(0.35, 0.75, 0.4, 1)
+
 [sub_resource type="Resource" id="cue_0"]
 script = ExtResource("3")
 frame = -169
@@ -122,11 +129,17 @@ frame = 0
 kind = &"flash"
 scope = 1
 
+[sub_resource type="Resource" id="cue_13"]
+script = ExtResource("3")
+frame = 20
+kind = &"return"
+scope = 2
+
 [resource]
 script = ExtResource("1")
 id = &"ultimate"
 fps = 100
 contact_frame = 169
 hits_in_turn = true
-beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12")])
+beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13")])

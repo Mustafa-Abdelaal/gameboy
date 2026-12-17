@@ -36,6 +36,7 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - Run balance numbers (`content/run/run.tres`) are placeholders. The old 47% boss win rate came from a bot that never uses ultimates, so it means little.
 
 ## Done, newest first
+- 2026-12-17: G01 done: heroes now walk home after their ultimate too (new return step in the ultimate timeline).
 - 2026-12-17: the golden stage and the pipeline each have a full plan; the `route` skill hands every slice to the right model.
 - 2026-12-17: Mydei has the toon look and 60 fps clips (Saber still to do).
 - 2026-12-17: `D02`: hero ultimates play from a timeline file on the cue player, with the same timing as before.
