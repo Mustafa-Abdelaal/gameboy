@@ -220,6 +220,7 @@ func _measure_jumps(first: int, last: int, seconds: Callable) -> Dictionary:
 	var worst: Array = []   # [degrees, bone name, second]
 	var loose := 0.0       # the worst bone that is not a humanoid body bone (hair, belts, cloth: spring physics), not judged
 	var loose_name := ""
+	var cloth_best := {"Ribbon": [0.0, "-", 0.0], "Skirt": [0.0, "-", 0.0]}   # worst one-frame turn of any ribbon / skirt bone in the clip's keys, printed only
 	for i in rig.n_bones:
 		var best := 0.0
 		var at := first
@@ -233,6 +234,10 @@ func _measure_jumps(first: int, last: int, seconds: Callable) -> Dictionary:
 		elif best > loose:
 			loose = best
 			loose_name = sk.get_bone_name(i)
+		if not rig.hname.has(i):
+			for key in cloth_best:
+				if String(sk.get_bone_name(i)).contains(key) and best > cloth_best[key][0]:
+					cloth_best[key] = [best, sk.get_bone_name(i), seconds.call(at)]
 	worst.sort_custom(func(a, b): return a[0] > b[0])
 	var details: Array = []
 	var over := 0
@@ -245,7 +250,8 @@ func _measure_jumps(first: int, last: int, seconds: Callable) -> Dictionary:
 		details.append("and %d more bones over the limit" % (over - details.size()))
 	var top: Array = worst[0] if not worst.is_empty() else [0.0, "-", 0.0]
 	return {"name": "bone jump", "ok": over == 0, "details": details,
-			"summary": "%s %.1f deg/frame at %.2f s (limit %.0f); %d bones over; cloth and hair not judged (worst %s %.0f)" % [top[1], top[0], top[2], limits.max_bone_jump_degrees, over, loose_name, loose]}
+			"summary": "%s %.1f deg/frame at %.2f s (limit %.0f); %d bones over; cloth and hair not judged (worst %s %.0f; keys of ribbon %s %.0f at %.2f s, skirt %s %.0f at %.2f s)" % [top[1], top[0], top[2], limits.max_bone_jump_degrees, over, loose_name, loose,
+				cloth_best["Ribbon"][1], cloth_best["Ribbon"][0], cloth_best["Ribbon"][2], cloth_best["Skirt"][1], cloth_best["Skirt"][0], cloth_best["Skirt"][2]]}
 
 
 ## 2. A foot on the ground that moves along the floor. Measured in the hero's own frame, so the dash

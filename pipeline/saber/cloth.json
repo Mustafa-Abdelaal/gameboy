@@ -1,0 +1,36 @@
+{
+  "about": "Cloth setup for Saber, read by tools/pipeline/cloth_setup.py. Each group finds chains by the name of their first bone (a regular expression) and follows the numbered bones (_00_, _01_, ...) down to the last one. All numbers end up in content/presentation/saber_cloth.tres.",
+  "exclude_prefixes": ["Skirt", "HeadRibbon", "HeadBtFly", "NeckRibbon", "NeckBtFly", "ShoulderBRibbon", "ShoulderFRibbon", "Hair"],
+  "shared": {
+    "gravity_direction": [0, -1, 0],
+    "end_bone_length": 0.05,
+    "end_bone_direction": "from_parent",
+    "center": "character"
+  },
+  "groups": [
+    {
+      "name": "skirt",
+      "roots": "^Skirt(B|BL|BR|F|FL|FR|L|R)_00_JNT$",
+      "stiffness": 0.6, "drag": 0.4, "gravity": 0.3, "radius": 0.02
+    },
+    {
+      "name": "ribbons",
+      "roots": "^(SkirtRibbon[LR]_[ab]|HeadRibbon[LR]|NeckRibbon[LR]|ShoulderBRibbon_[ab]|ShoulderFRibbon)_00_JNT$",
+      "stiffness": 0.2, "drag": 0.3, "gravity": 0.5, "radius": 0.01
+    },
+    {
+      "name": "hair",
+      "roots": "^(Hair[LR]_[de]|HairTop)_00_JNT$",
+      "stiffness": 0.4, "drag": 0.4, "gravity": 0.3, "radius": 0.01
+    }
+  ],
+  "colliders": [
+    {"bone": "Hips", "radius": 0.07, "height": 0.28, "offset": [0, 0.05, 0]},
+    {"bone": "Spine", "radius": 0.08, "height": 0.28, "offset": [0, 0.04, 0]},
+    {"bone": "LeftUpperLeg", "radius": 0.065, "height": 0.45, "offset": [0, 0.2, 0]},
+    {"bone": "RightUpperLeg", "radius": 0.065, "height": 0.45, "offset": [0, 0.2, 0]},
+    {"bone": "LeftUpperArm", "radius": 0.045, "height": 0.28, "offset": [0, 0.115, 0]},
+    {"bone": "RightUpperArm", "radius": 0.045, "height": 0.28, "offset": [0, 0.115, 0]},
+    {"bone": "Head", "radius": 0.055, "height": 0.2, "offset": [0, 0.1, 0.03]}
+  ]
+}

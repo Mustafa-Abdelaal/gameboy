@@ -346,7 +346,10 @@ func _run_clip(args: Dictionary) -> void:
 		await get_tree().process_frame
 	var shots: Array[Image] = []
 	var frame := 0
+	var track_dir := Vector3.ZERO  # --track: the fixed direction the camera looks from, set on the first frame
 	while (rehearsal or scene.is_last_autoplay_action_running()) and frame < max_frames:
+		if args.has("track"):
+			track_dir = _track_fighter(scene, args, track_dir)
 		if frame >= first and (frame - first) % step == 0:
 			await RenderingServer.frame_post_draw
 			var img := get_viewport().get_texture().get_image()
@@ -393,6 +396,24 @@ func _run_clip(args: Dictionary) -> void:
 			out_path, picked.size(), shots.size(), frame])
 	print("clip: ", ", ".join(labels))
 	get_tree().quit(0)
+
+
+## `--track=<key prefix>` (clip mode): every frame the camera follows that fighter from a fixed side, so a close
+## strip shows the cloth mid-move. `--trackdist=<m>` (default 3), `--trackheight=<m>` (default 1.0),
+## `--trackyaw=<deg>` swings the viewpoint round the fighter (0 = the battle camera's side, 180 = from behind).
+## Returns the viewing direction (pass it back in on the next frame).
+func _track_fighter(scene: Node, args: Dictionary, dir: Vector3) -> Vector3:
+	for key in scene.views:
+		if String(key).begins_with(args["track"]):
+			var view: CombatantView = scene.views[key]
+			var target := view.global_position + Vector3.UP * float(args.get("trackheight", 1.0))
+			if dir == Vector3.ZERO:
+				var d: Vector3 = scene._camera.global_position - target
+				d.y = 0.0
+				dir = (Basis(Vector3.UP, deg_to_rad(float(args.get("trackyaw", 0)))) * d).normalized()
+			scene._director.place_fixed(target + dir * float(args.get("trackdist", 3.0)), target, scene.config.camera_fov)
+			break
+	return dir
 
 
 func _draw_number(img: Image, n: int, at: Vector2i) -> void:

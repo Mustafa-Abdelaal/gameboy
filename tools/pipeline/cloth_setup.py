@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Give a character spring-bone cloth (skirt, ribbons, loose hair) from one small data file.
+
+    python3 -I tools/pipeline/cloth_setup.py <id> [--bones FILE.json] [--no-skin]
+
+Reads pipeline/<id>/cloth.json (see pipeline/saber/cloth.json: groups of chains found by the name of their
+first bone, shared settings, body colliders) and the bone names of assets/characters/<id>/<id>.glb
+(through tools/anim/list_bones.gd, or --bones with the BONES_JSON content already saved). Then:
+  1. Writes content/presentation/<id>_cloth.tres (a SkirtPhysicsData; every number comes from cloth.json).
+  2. Puts "exclude_prefixes" into pipeline/<id>/manifest.json as exclude_bones, so the clips stop keying
+     those bones (baked physics pops live in the keys). Re-import the clips afterwards: it prints the command.
+  3. Links the resource as skirt_physics in content/skins/<id>_default.tres (skipped with --no-skin or if set).
+A chain is the first bone plus its children named with the next number (_00_ -> _01_ -> ...). Safe to re-run.
+Stdlib only.
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+NUM = re.compile(r"^(.*_)(\d\d)(_JNT)$")
+
+
+def bones_of(cid, bones_file):
+    if bones_file:
+        data = json.load(open(bones_file))
+    else:
+        glb = "res://assets/characters/%s/%s.glb" % (cid, cid)
+        out = subprocess.run([os.path.join(ROOT, "tools/godot.sh"), "headless", "--script", "res://tools/anim/list_bones.gd",
+                              "--", "--file=" + glb], capture_output=True, text=True, cwd=ROOT).stdout
+        line = next((l for l in out.splitlines() if l.startswith("BONES_JSON ")), None)
+        if line is None:
+            sys.exit("cloth_setup: could not read the bones of %s (is GODOT_BIN set?)" % glb)
+        data = json.loads(line[len("BONES_JSON "):])
+    return [b["name"] for b in data["bones"]]
+
+
+def follow(first, names):
+    """The numbered chain starting at `first`: _00_, _01_, ... as long as each next bone exists."""
+    chain = [first]
+    while True:
+        m = NUM.match(chain[-1])
+        if not m:
+            break
+        nxt = "%s%02d%s" % (m.group(1), int(m.group(2)) + 1, m.group(3))
+        if nxt not in names:
+            break
+        chain.append(nxt)
+    return chain
+
+
+def vec(v):
+    return "Vector3(%s, %s, %s)" % tuple(("%g" % x) for x in v)
+
+
+def write_tres(path, shared, chains, colliders):
+    lines = ['[gd_resource type="Resource" script_class="SkirtPhysicsData" format=3]', "",
+             '[ext_resource type="Script" path="res://game/content_types/skirt_physics_data.gd" id="s"]', "",
+             "[resource]", 'script = ExtResource("s")']
+    rows = []
+    for c in chains:
+        rows.append('{\n"drag": %g, "end": &"%s", "gravity": %g, "radius": %g, "root": &"%s", "stiffness": %g\n}'
+                    % (c["drag"], c["end"], c["gravity"], c["radius"], c["root"], c["stiffness"]))
+    lines.append("chains = Array[Dictionary]([%s])" % ", ".join(rows))
+    lines.append("gravity_direction = " + vec(shared.get("gravity_direction", [0, -1, 0])))
+    lines.append("end_bone_length = %g" % shared.get("end_bone_length", 0.0))
+    lines.append('end_bone_direction = &"%s"' % shared.get("end_bone_direction", "from_parent"))
+    lines.append('center = &"%s"' % shared.get("center", "character"))
+    lines.append("wind = " + vec(shared.get("wind", [0, 0, 0])))
+    lines.append("wind_sway_hz = %g" % shared.get("wind_sway_hz", 0.0))
+    rows = ['{\n"bone": &"%s", "height": %g, "offset": %s, "radius": %g\n}' % (c["bone"], c["height"], vec(c["offset"]), c["radius"])
+            for c in colliders]
+    lines.append("colliders = Array[Dictionary]([%s])" % ", ".join(rows))
+    open(path, "w").write("\n".join(lines) + "\n")
+
+
+def link_skin(cid, res_path):
+    skin = os.path.join(ROOT, "content/skins/%s_default.tres" % cid)
+    if not os.path.exists(skin):
+        print("cloth_setup: no skin file %s; add skirt_physics = <the resource> by hand" % skin)
+        return
+    text = open(skin).read()
+    if "skirt_physics" in text:
+        print("cloth_setup: the skin already has skirt_physics, left alone")
+        return
+    text = re.sub(r'(\[ext_resource [^\n]*\n)(?!\[ext_resource)', lambda m: m.group(1) + '[ext_resource type="Resource" path="%s" id="cloth"]\n' % res_path, text, count=1)
+    text = text.rstrip("\n") + '\nskirt_physics = ExtResource("cloth")\n'
+    open(skin, "w").write(text)
+    print("cloth_setup: linked skirt_physics in", os.path.relpath(skin, ROOT))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("id")
+    ap.add_argument("--bones")
+    ap.add_argument("--no-skin", action="store_true")
+    a = ap.parse_args()
+    cfg = json.load(open(os.path.join(ROOT, "pipeline", a.id, "cloth.json")))
+    names = bones_of(a.id, a.bones)
+    nameset = set(names)
+    chains, seen = [], set()
+    for g in cfg["groups"]:
+        rx = re.compile(g["roots"])
+        found = 0
+        for n in names:
+            if not rx.match(n) or n in seen:
+                continue
+            chain = follow(n, nameset)
+            if len(chain) < 2:
+                print("cloth_setup: skipped %s (a chain needs two or more bones)" % n)
+                continue
+            seen.update(chain)
+            chains.append({"root": chain[0], "end": chain[-1], "stiffness": g["stiffness"], "drag": g["drag"],
+                           "gravity": g["gravity"], "radius": g["radius"]})
+            found += 1
+        print("cloth_setup: group %s: %d chains" % (g["name"], found))
+        if found == 0:
+            sys.exit("cloth_setup: group %s matched nothing; check its 'roots' pattern" % g["name"])
+    colliders = []
+    # colliders sit on body bones, which the game knows by their humanoid names (the keys of the bone map)
+    bonemap = os.path.join(ROOT, "pipeline", a.id, "bonemap.json")
+    body = set(json.load(open(bonemap))["map"].keys()) if os.path.exists(bonemap) else set()
+    for c in cfg["colliders"]:
+        if c["bone"] in nameset or c["bone"] in body:
+            colliders.append(c)
+        else:
+            print("cloth_setup: collider bone %s is not in the model, skipped" % c["bone"])
+    res_rel = "content/presentation/%s_cloth.tres" % a.id
+    write_tres(os.path.join(ROOT, res_rel), cfg.get("shared", {}), chains, colliders)
+    print("cloth_setup: wrote %s (%d chains, %d colliders)" % (res_rel, len(chains), len(colliders)))
+    mpath = os.path.join(ROOT, "pipeline", a.id, "manifest.json")
+    m = json.load(open(mpath))
+    if m.get("exclude_bones") != cfg["exclude_prefixes"]:
+        m["exclude_bones"] = cfg["exclude_prefixes"]
+        json.dump(m, open(mpath, "w"), indent=2)
+        open(mpath, "a").write("\n")
+        print("cloth_setup: manifest exclude_bones updated. Re-import the clips so they stop keying those bones:")
+        print("  tools/anim/port_pack.sh %s <the clip file or folder> --bonemap pipeline/%s/bonemap.json --fingers --fps 60 --no-clearance --exclude-bones %s"
+              % (a.id, a.id, ",".join(cfg["exclude_prefixes"])))
+        print("  (or each clip's 'redo' line in pipeline/%s/clips.json with --exclude-bones added)" % a.id)
+    if not a.no_skin:
+        link_skin(a.id, "res://" + res_rel)
+
+
+if __name__ == "__main__":
+    main()

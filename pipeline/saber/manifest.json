@@ -60,7 +60,16 @@
     "Ani_Skill03": "1.95,5.0",
     "Ani_MazeSkill01": "0,2.2"
   },
-  "exclude_bones": [],
+  "exclude_bones": [
+    "Skirt",
+    "HeadRibbon",
+    "HeadBtFly",
+    "NeckRibbon",
+    "NeckBtFly",
+    "ShoulderBRibbon",
+    "ShoulderFRibbon",
+    "Hair"
+  ],
   "in_place": [
     "Ani_Skill01",
     "Ani_Skill01_V2",

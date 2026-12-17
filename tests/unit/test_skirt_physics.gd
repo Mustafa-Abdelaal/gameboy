@@ -50,3 +50,31 @@ func test_validate_flags_bad_values() -> void:
 	data.end_bone_direction = &"from_parent"
 	data.wind_sway_hz = 0.5
 	assert_array(data.validate()).is_empty()
+
+
+func test_saber_cloth_data_loads_and_bones_exist() -> void:
+	var data := load("res://content/presentation/saber_cloth.tres") as SkirtPhysicsData
+	assert_object(data).is_not_null()
+	assert_array(data.validate()).is_empty()
+	var skin := load("res://content/skins/saber_default.tres") as SkinData
+	assert_object(skin.skirt_physics).is_same(data)
+	assert_int(data.chains.size()).is_greater(10)  # skirt, ribbons and hair
+	var model: Node = (load("res://assets/characters/saber/saber_model.tscn") as PackedScene).instantiate()
+	var skeleton := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	assert_array(data.missing_bones(skeleton)).is_empty()
+	model.free()
+
+
+func test_missing_bones_finds_a_wrong_name() -> void:
+	var data := load("res://content/presentation/saber_cloth.tres").duplicate() as SkirtPhysicsData
+	data.chains = [{"root": &"SkirtF_00_JNT", "end": &"NoSuchBone", "stiffness": 0.5, "drag": 0.3, "gravity": 0.3, "radius": 0.02}]
+	var model: Node = (load("res://assets/characters/saber/saber_model.tscn") as PackedScene).instantiate()
+	var skeleton := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	assert_array(data.missing_bones(skeleton)).contains_exactly(["NoSuchBone"])
+	model.free()
+
+
+func test_validate_flags_a_chain_with_bad_numbers() -> void:
+	var data := load("res://content/presentation/saber_cloth.tres").duplicate() as SkirtPhysicsData
+	data.chains = [{"root": &"a", "end": &"b", "stiffness": -1.0, "drag": 2.0, "gravity": 0.3, "radius": 0.02}]
+	assert_int(data.validate().size()).is_greater(0)

@@ -62,3 +62,17 @@ func validate() -> Array[String]:
 		if c.get("radius", 0.0) <= 0.0 or c.get("height", 0.0) <= 0.0:
 			out.append("skirt physics: collider %s needs a radius and height above 0" % c.get("bone", "?"))
 	return out
+
+
+## Bone names this data uses that `skeleton` does not have (empty = all there).
+func missing_bones(skeleton: Skeleton3D) -> Array[String]:
+	var out: Array[String] = []
+	var names: Array = []
+	for c in chains:
+		names.append_array([c.get("root", ""), c.get("end", "")])
+	for c in colliders:
+		names.append(c.get("bone", ""))
+	for n in names:
+		if skeleton.find_bone(n) < 0 and not out.has(String(n)):
+			out.append(String(n))
+	return out

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://assets/characters/saber/saber_model.tscn" id="m"]
 [ext_resource type="PackedScene" path="res://assets/weapons/saber_sword/saber_sword.tscn" id="w_sword"]
 [ext_resource type="Resource" path="res://content/presentation/toon/saber_toon.tres" id="toon"]
+[ext_resource type="Resource" path="res://content/presentation/saber_cloth.tres" id="cloth"]
 
 [resource]
 script = ExtResource("script")
@@ -29,3 +30,4 @@ move_anims = {
 &"saber_signature": [&"imported/Ani_Skill01_V2"],
 &"saber_support": [&"imported/Ani_Skill01_Ready"]
 }
+skirt_physics = ExtResource("cloth")

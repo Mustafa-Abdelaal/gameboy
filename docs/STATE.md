@@ -48,3 +48,4 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - 2026-12-15: B07 to B11 (flash, warm-up, one clock, coat, shake).
 - 2026-12-14: B01 to B06, phase B finished, Welt's kit and sounds.
 - 2026-12-18: P07 Mydei's ultimate plays Ani_Skill22 and his signature plays Ani_Passive, so heavy, ultimate and signature each have their own clip.
+- 2026-12-18: P08 (Saber half): Saber's skirt, ribbons and hair run as spring bones from `pipeline/saber/cloth.json` via `tools/pipeline/cloth_setup.py`; Archer and Mydei still to do.

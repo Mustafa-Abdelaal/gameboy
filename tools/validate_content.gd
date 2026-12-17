@@ -44,6 +44,13 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 		if skin.skirt_physics != null:
 			for p in skin.skirt_physics.validate():
 				out.append("skin %s: %s" % [skin.id, p])
+			if skin.model_scene != null:  # every bone the cloth names must be in the model (a wrong name means no physics, silently)
+				var model: Node = skin.model_scene.instantiate()
+				var skeletons := model.find_children("*", "Skeleton3D", true, false)
+				if not skeletons.is_empty():
+					for p in skin.skirt_physics.missing_bones(skeletons[0] as Skeleton3D):
+						out.append("skin %s: skirt physics names bone %s, which the model does not have" % [skin.id, p])
+				model.free()
 		if skin.toon_preset != null:
 			out.append_array(_toon_skin_problems(skin))
 		for key in skin.move_effect_styles:
