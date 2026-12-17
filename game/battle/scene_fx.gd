@@ -10,6 +10,9 @@ const RING_SHADER := preload("res://game/battle/scene_fx_ring.gdshader")
 const SLASH_SHADER := preload("res://game/battle/scene_fx_slash.gdshader")
 ## Extra size multiplier set by whoever plays the effect (the effect style's hit_scene_scale).
 var size_scale := 1.0
+## The size of everything the warm-up draws. It lives here, not in EffectsPlayer: the headless tools load
+## this script without the autoloads, and EffectsPlayer needs them.
+const WARM_SCALE := 0.001  # tune-ok
 ## Set by EffectsPlayer.warm_up before the node enters the tree: draw every layer at once, never fade.
 var warming := false
 
@@ -72,7 +75,7 @@ func _layer_mesh(layer: SceneFxLayer) -> Mesh:
 ## warm-up player's tiny scale, so the mesh has to be tiny itself; the shared mesh is not touched.
 func _tiny_quad(quad: QuadMesh) -> QuadMesh:
 	var tiny := quad.duplicate() as QuadMesh
-	tiny.size *= EffectsPlayer.WARM_SCALE
+	tiny.size *= WARM_SCALE
 	return tiny
 
 

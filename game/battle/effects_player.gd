@@ -35,7 +35,7 @@ static var _glow_texture: Texture2D
 static var _crescent_texture: Texture2D
 static var _textures := {}  # cache of star / ring / arrow textures by name
 ## How small a warm-up copy of the player is (invisible, but still drawn so its pipelines compile).
-const WARM_SCALE := 0.001  # tune-ok
+const WARM_SCALE := SceneFx.WARM_SCALE
 const WARM_FRAMES := 4  # tune-ok
 const OVERLAY_SHADER := preload("res://game/battle/vfx_overlay.gdshader")
 const BUBBLE_SHADER := preload("res://game/battle/vfx_bubble.gdshader")
