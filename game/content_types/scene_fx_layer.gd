@@ -35,6 +35,9 @@ enum Shape { QUAD, SPHERE, MESH, SPARKS, RING, SLASH }
 ## shapes; below `peak` it is the same as `peak`). 1 = never fades out by itself.
 @export_range(0.0, 1.0) var hold_until: float = 0.0  # tune-ok
 @export var offset: Vector3 = Vector3.ZERO
+## When on, `offset` is read in the camera's axes (x right, y up, z toward the camera) instead of the world's, so
+## a slash arc can be put across the target and in front of its body from whichever side the camera looks.
+@export var offset_in_view: bool = false
 ## Rotation of a mesh layer in degrees (to stand a flat ripple up toward the camera) and spin around its own axis.
 @export var rotation_degrees: Vector3 = Vector3.ZERO
 @export var spin_degrees_per_second: float = 0.0

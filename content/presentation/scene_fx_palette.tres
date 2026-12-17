@@ -12,5 +12,10 @@ colors = {
 &"magenta": Color(0.95, 0.4, 0.9, 1),
 &"gravity_core": Color(0.05, 0, 0.12, 1),
 &"ring_end": Color(0.069, 0, 0.133, 1),
-&"slash_hot": Color(0.9, 0.75, 1, 1)
+&"slash_hot": Color(0.9, 0.75, 1, 1),
+&"ember_core": Color(1, 0.93, 0.62, 1),
+&"ember_hot": Color(1, 0.68, 0.22, 1),
+&"ember_orange": Color(1, 0.42, 0.08, 1),
+&"ember_red": Color(0.78, 0.14, 0.03, 1),
+&"ember_dark": Color(0.28, 0.04, 0.01, 1)
 }

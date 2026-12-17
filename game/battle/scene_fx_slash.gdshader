@@ -5,6 +5,8 @@ render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
 // SceneFxLayer data; only `progress` changes per spawn (instance uniform).
 
 instance uniform float progress = 0.0;
+// 1 = full brightness; below 1 when the player switched screen flashes off (set per spawn, never on the shared material).
+instance uniform float strength = 1.0;
 uniform vec4 color_start : source_color = vec4(1.0);
 uniform vec4 color_end : source_color = vec4(1.0);
 uniform vec4 core_color : source_color = vec4(1.0);
@@ -61,5 +63,5 @@ void fragment() {
 	col = mix(col, core_color.rgb, clamp(hot * 1.2, 0.0, 1.0));
 	float flick = 1.0 - flicker * hash(floor(progress * flicker_speed));
 	ALBEDO = col * brightness * flick;
-	ALPHA = clamp(across * lit * inside * fade_out * mix(color_start.a, color_end.a, mixv), 0.0, 1.0);
+	ALPHA = clamp(across * lit * inside * fade_out * mix(color_start.a, color_end.a, mixv), 0.0, 1.0) * strength;
 }

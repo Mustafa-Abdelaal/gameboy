@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EffectStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/effects/ashbrand/ashbrand_basic_hit.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"ashbrand_cinder"
+kind = 3
+color = Color(1, 0.42, 0.08, 1)
+core_color = Color(1, 0.93, 0.62, 1)
+lunge_fraction = 0.6
+crit_scale = 1.45
+flash_size = 0.14
+flash_time = 0.06
+light_energy = 1.5
+spark_count = 5
+spark_speed = 3.0
+spark_size = 0.05
+ring_radius = 0.3
+hit_scene = ExtResource("2")
+hit_scene_scale = 1.0

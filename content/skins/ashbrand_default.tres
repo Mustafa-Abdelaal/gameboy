@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://content/presentation/styles/slash_ember.tres" id="st1"]
 
 [ext_resource type="Resource" path="res://content/presentation/weapon_trails/blade_ember.tres" id="tr1"]
+[ext_resource type="Resource" path="res://content/presentation/styles/ashbrand_cinder.tres" id="st2"]
 
 [resource]
 script = ExtResource("1_xvx31")
@@ -19,3 +20,6 @@ anim_idle = &"Sword_Idle"
 anim_attack = &"Sword_Attack"
 weapon_rotation_degrees = Vector3(-90, 0, 0)
 weapon_trail = ExtResource("tr1")
+move_effect_styles = {
+&"ashbrand_basic": ExtResource("st2")
+}

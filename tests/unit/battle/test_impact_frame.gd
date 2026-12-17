@@ -8,6 +8,9 @@ const HERO := &"ashbrand"
 const SAVE := "user://test_impact_frame.cfg"
 const FRAME := 1.0 / 30.0
 const OPTIONS := "res://game/main/options.tscn"
+const CINDER_STYLE := "res://content/presentation/styles/ashbrand_cinder.tres"
+const LARGE_POP := 2.0  # metres: a crit star, ring or glow and bigger, a spark or a small hit flash is smaller
+const BIG_FLASH := 0.45  # a test style's flash size, like the heroes with the biggest crit stars
 const WAIT_MS := 20000  # give up after this long, not a game number
 
 var _now := 0  # the fake clock, in milliseconds
@@ -302,6 +305,16 @@ func _bursts(battle: Node3D) -> Array:
 		return n is MeshInstance3D and n.mesh is QuadMesh and is_equal_approx(n.mesh.size.x, battle.config.vfx.ult_burst_size))
 
 
+## The big flat flashes of a crit that are on screen: its star and rings (5 to 11 m across, drawn on the target)
+## and the ultimate's own stars. A gun's muzzle flare is big too but is not a crit's, so it is left out.
+func _large_pops(battle: Node3D) -> Array:
+	var at := _dummy(battle).chest_position()
+	return battle.fx.get_children().filter(func(n: Node) -> bool:
+		if not (n is MeshInstance3D and n.mesh is QuadMesh and n.mesh.size.x >= LARGE_POP):
+			return false
+		return n.global_position.distance_to(at) < 0.01 or is_equal_approx(n.mesh.size.x, battle.config.vfx.ult_burst_size))
+
+
 # --- The shared limit -----------------------------------------------------------
 
 func test_every_large_flash_shares_one_limit() -> void:
@@ -378,7 +391,7 @@ func test_repeated_white_body_flashes_are_softened() -> void:
 
 
 ## Plays the hero's real ultimate with every hit a crit and looks at the screen every frame, like a flash
-## meter: the white paper, the full-screen flash and the ultimate's big star.
+## meter: the white paper, the full-screen flash, the ultimate's big star and every crit star and ring.
 func test_an_all_crit_ultimate_stays_under_the_limit_and_shows_its_finisher(hero: String, test_parameters := [["tamsin"], ["ashbrand"]]) -> void:
 	FlashLimiter.clock = Time.get_ticks_msec
 	RunSetup.rehearse_hero = StringName(hero)
@@ -405,7 +418,7 @@ func test_an_all_crit_ultimate_stays_under_the_limit_and_shows_its_finisher(hero
 		await get_tree().process_frame
 		var showing: bool = battle._impact.is_showing()
 		level = 1.0 if showing else battle.fx._flash_rect.color.a
-		for star: MeshInstance3D in _bursts(battle):
+		for star: MeshInstance3D in _large_pops(battle):  # the crit stars and rings too, not only the ultimate's finisher
 			level = maxf(level, star.material_override.albedo_color.a)
 		low = minf(low, level)
 		if level - low >= 0.3:  # it got clearly brighter
@@ -426,6 +439,79 @@ func test_an_all_crit_ultimate_stays_under_the_limit_and_shows_its_finisher(hero
 	assert_int(flashes.size()).override_failure_message("the release flash and the finisher").is_greater_equal(2)
 	assert_int(most).is_less_equal(3)
 	assert_int(papers).is_equal(1)
+
+
+## Plays Ashbrand's basic hit as a crit straight on the effects player.
+func _crit_hit(battle: Node3D, with_flash: bool) -> void:
+	var style: EffectStyle = (load(CINDER_STYLE) as EffectStyle).duplicate()
+	style.flash_size = BIG_FLASH  # the heroes with a big crit star: Ashbrand's own is small, so the limit would have nothing to dim
+	var at := _dummy(battle).chest_position()
+	battle.fx.hit(style, _hero(battle).chest_position(), at, _dummy(battle).global_position, EffectsPlayer.Weight.NORMAL, true, 0.0, false, with_flash)
+
+
+func test_a_crits_burst_asks_the_limit_and_takes_the_flash_when_it_is_free() -> void:
+	var battle := _battle()
+	_crit_hit(battle, true)
+	assert_int(_large_pops(battle).size()).is_greater(0)
+	for pop: MeshInstance3D in _large_pops(battle):
+		assert_float(pop.material_override.albedo_color.a).override_failure_message("a free burst is drawn at full strength").is_greater(0.5)
+	assert_bool(FlashLimiter._holder != 0).override_failure_message("the burst holds the flash while it shows").is_true()
+
+
+func test_a_crits_burst_is_drawn_dim_not_removed_inside_an_ultimate_and_leaves_the_finishers_room() -> void:
+	var battle := _battle()
+	FlashLimiter.keep_room(true)  # an ultimate is hitting: the room is kept for its last hit
+	_crit_hit(battle, true)
+	var pops := _large_pops(battle)
+	assert_int(pops.size()).override_failure_message("a refused burst is still drawn").is_greater(0)
+	var soft := FlashLimiter.soft(battle.config.feedback.flash_off_strength)
+	for pop: MeshInstance3D in pops:
+		assert_float(pop.material_override.albedo_color.a).is_less_equal(soft + 0.001)
+	assert_int(FlashLimiter._holder).override_failure_message("the burst did not take the flash").is_equal(0)
+	assert_bool(FlashLimiter.begin(self, battle.config.feedback.flash_min_gap, true)).override_failure_message("the finisher still has its room").is_true()
+	FlashLimiter.end(self)
+
+
+func test_a_crit_that_wants_an_impact_frame_leaves_the_budget_to_it_and_its_burst_is_dim() -> void:
+	var battle := _battle()
+	_crit_hit(battle, false)  # with_flash false: the battle plays an impact frame for this hit
+	var soft := FlashLimiter.soft(battle.config.feedback.flash_off_strength)
+	for pop: MeshInstance3D in _large_pops(battle):
+		assert_float(pop.material_override.albedo_color.a).is_less_equal(soft + 0.001)
+	assert_int(FlashLimiter._holder).is_equal(0)
+	assert_bool(_play(battle)).override_failure_message("the impact frame was not blocked by the burst").is_true()
+
+
+func test_with_flashes_off_a_skins_own_hit_scene_is_dim_and_the_shared_materials_stay_untouched() -> void:
+	var battle := _battle()
+	var style: EffectStyle = load(CINDER_STYLE)
+	var sample := style.hit_scene.instantiate() as SceneFx
+	var look: SceneFxLook = sample.look
+	sample.free()
+	var full := {}
+	for layer in look.layers:
+		if layer.runtime_material is StandardMaterial3D:
+			full[layer] = (layer.runtime_material as StandardMaterial3D).albedo_color
+	var soft := FlashLimiter.soft(battle.config.feedback.flash_off_strength)
+	for on: bool in [false, true]:
+		SaveStore.save_flashes(on)
+		battle.fx.hit(style, Vector3.ZERO, Vector3(0, 1, 0), Vector3.ZERO, EffectsPlayer.Weight.NORMAL, false, 0.0, false, false)
+		var scene: SceneFx = null
+		for n: Node in battle.fx.get_children():
+			if n is SceneFx:
+				scene = n
+		assert_object(scene).is_not_null()
+		assert_float(scene.strength).is_equal_approx(1.0 if on else soft, 0.001)
+		var shaped := 0
+		for n: Node in scene.get_children():
+			if n is MeshInstance3D and n.material_override is ShaderMaterial:
+				shaped += 1
+				assert_float(n.get_instance_shader_parameter("strength")).is_equal_approx(1.0 if on else soft, 0.001)
+				assert_object((n.material_override as ShaderMaterial).get_shader_parameter("strength")).override_failure_message("the shared material was edited").is_null()
+		assert_int(shaped).override_failure_message("the arc and ring layers are drawn").is_greater_equal(4)
+		for layer in full:
+			assert_object((layer.runtime_material as StandardMaterial3D).albedo_color).is_equal(full[layer])
+		scene.free()
 
 
 # --- Who is inked, and putting it all back ----------------------------------------

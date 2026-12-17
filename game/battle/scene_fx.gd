@@ -10,6 +10,10 @@ const RING_SHADER := preload("res://game/battle/scene_fx_ring.gdshader")
 const SLASH_SHADER := preload("res://game/battle/scene_fx_slash.gdshader")
 ## Extra size multiplier set by whoever plays the effect (the effect style's hit_scene_scale).
 var size_scale := 1.0
+## How bright the whole effect may be, 0 to 1. 1 normally; the player sets the soft strength (flash_off_strength)
+## when "Screen flashes and impact frames" is off. It is applied per spawn (the instance uniform `strength`, the
+## node's transparency, the particles' tint), never to a shared material, so switching flashes back on needs no rebuild.
+var strength := 1.0
 ## The size of everything the warm-up draws. It lives here, not in EffectsPlayer: the headless tools load
 ## this script without the autoloads, and EffectsPlayer needs them.
 const WARM_SCALE := 0.001  # tune-ok
@@ -45,7 +49,13 @@ func _build(layer: SceneFxLayer) -> void:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		node = mi
 	node.visible = false
-	node.position = layer.offset * look.scale * size_scale
+	if node is GeometryInstance3D and (layer.shape == SceneFxLayer.Shape.RING or layer.shape == SceneFxLayer.Shape.SLASH):
+		(node as GeometryInstance3D).set_instance_shader_parameter("strength", strength)
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	var off := layer.offset * look.scale * size_scale
+	if layer.offset_in_view and cam != null:
+		off = cam.global_transform.basis * off  # the camera's own axes; the node itself is not rotated
+	node.position = off
 	node.rotation_degrees = layer.rotation_degrees
 	add_child(node)
 	_items.append({"layer": layer, "node": node})
@@ -194,7 +204,7 @@ func _sparks(layer: SceneFxLayer) -> Node3D:
 	p.mesh = m
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	p.material_override = _spark_material(layer)
-	p.color = layer.color
+	p.color = Color(layer.color.r, layer.color.g, layer.color.b, layer.color.a * strength)
 	var ramp := Gradient.new()
 	ramp.set_color(0, Color.WHITE)  # fade ramp; the tint is layer.color  # tune-ok
 	ramp.set_color(1, Color(1, 1, 1, 0))
@@ -256,7 +266,7 @@ func _process(delta: float) -> void:
 				node.rotate_object_local(Vector3.UP, deg_to_rad(layer.spin_degrees_per_second) * delta)
 			continue
 		var a := f / layer.peak if (layer.peak > 0.0 and f < layer.peak) else 1.0 - (f - layer.peak) / maxf(1.0 - layer.peak, 0.001)  # avoid dividing by zero  # tune-ok
-		(node as GeometryInstance3D).transparency = 1.0 - clampf(a, 0.0, 1.0)
+		(node as GeometryInstance3D).transparency = 1.0 - clampf(a, 0.0, 1.0) * strength
 		if layer.spin_degrees_per_second != 0.0 and not layer.billboard:
 			node.rotate_object_local(Vector3.UP, deg_to_rad(layer.spin_degrees_per_second) * delta)
 	if done and _t > 0.0:

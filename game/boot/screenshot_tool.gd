@@ -11,7 +11,7 @@ extends Node
 ## Clip mode: `--clip=<sheet.png> --scene=... --autoplay=<n>` records frames of action n
 ## (from the moment it starts until it ends, or --maxframes) and saves one numbered contact
 ## sheet. Extra args: [--step=3] (keep every 3rd frame) [--cells=16] [--cols=4]
-## [--maxframes=180] [--cellw=480] [--fps=30]. Run with `--fixed-fps 30` so frames are deterministic.
+## [--maxframes=180] [--cellw=480] [--fps=30] [--sync-hit=1] (rehearsal: frame 0 = the first hit landing). Run with `--fixed-fps 30` so frames are deterministic.
 ## Used by tools/capture_clip.sh.
 ##
 ## Pose-cover mode: `--cover=1 --scene=... --rehearse=<hero> --rehearse-move=<move>` runs PoseCoverProbe (B24); see tools/check_pose_cover.sh.
@@ -340,6 +340,9 @@ func _run_clip(args: Dictionary) -> void:
 			printerr("clip: autoplay ended before action %s started" % args.get("autoplay", "?"))
 			get_tree().quit(1)
 			return
+		await get_tree().process_frame
+	# `--sync-hit`: frame 0 is the moment the first hit lands (its damage number shows), so the strip is the same every run.
+	while rehearsal and args.has("sync-hit") and "_move_total" in scene and int(scene._move_total) <= 0:
 		await get_tree().process_frame
 	var shots: Array[Image] = []
 	var frame := 0

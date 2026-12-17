@@ -5,6 +5,8 @@ render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
 // instance uniform, so every spawn shares one material and one pipeline.
 
 instance uniform float progress = 0.0;
+// 1 = full brightness; below 1 when the player switched screen flashes off (set per spawn, never on the shared material).
+instance uniform float strength = 1.0;
 uniform vec4 color_start : source_color = vec4(1.0);
 uniform vec4 color_end : source_color = vec4(1.0);
 uniform float color_mix_from = 0.5;
@@ -53,5 +55,5 @@ void fragment() {
 	float mixv = clamp((progress - color_mix_from) / max(1.0 - color_mix_from, 0.001), 0.0, 1.0);
 	vec3 col = mix(color_start.rgb, color_end.rgb, mixv);
 	ALBEDO = col * brightness;
-	ALPHA = clamp(ring * fade_in * fade_out * mix(color_start.a, color_end.a, mixv), 0.0, 1.0);
+	ALPHA = clamp(ring * fade_in * fade_out * mix(color_start.a, color_end.a, mixv), 0.0, 1.0) * strength;
 }

@@ -168,6 +168,8 @@ func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: 
 		if fx != null:
 			if "size_scale" in fx:
 				fx.size_scale = style.hit_scene_scale * s
+			if "strength" in fx and not SaveStore.flashes_on():
+				fx.strength = _soft_strength()  # flashes off: dim every layer of the skin's own effect, per spawn
 			if _warming and "warming" in fx:
 				fx.warming = true
 			add_child(fx)
@@ -580,13 +582,17 @@ func _anime_hit(style: EffectStyle, to: Vector3, s: float, weight: Weight, crit:
 	var size := style.flash_size * _vfx.star_size * s * k * (_vfx.crit_star_scale if crit else 1.0)
 	var big := crit or weight != Weight.NORMAL
 	var shards := _vfx.hit_shards_crit if crit else (_vfx.hit_shards_heavy if big else _vfx.hit_shards_light)
-	_pop(to, _glow(), core, style.flash_size * _vfx.core_flash_size * s * k * 2.0, _vfx.core_flash_time, 0.2)  # tune-ok
 	var star := _tex_star(_vfx.star_points)
-	_pop(to, star, color, size, _vfx.star_time, 0.3)  # tune-ok
-	_pop(to, star, core, size * 0.5, _vfx.star_time * 0.8, 0.3)  # tune-ok
-	_pop(to, _tex_ring(), color if crit else style.color, style.flash_size * _vfx.hit_ring_size * s * k, _vfx.hit_ring_time, 0.1)  # tune-ok
+	# A crit's big star and rings are a burst: they ask the flash limiter like the ultimate's. A hit that wants an
+	# impact frame (`with_flash` false) leaves the budget to it, so its burst is dim. Refused: drawn dim, not removed.
+	# The glow under the star is part of the burst (a big hit makes it several metres wide), so it follows the same answer.
+	var soft := crit and not (with_flash and _claim_flash(maxf(_vfx.star_time, _vfx.hit_ring_time * 1.5)))  # tune-ok
+	_pop(to, _glow(), core, style.flash_size * _vfx.core_flash_size * s * k * 2.0, _vfx.core_flash_time, 0.2, soft)  # tune-ok
+	_pop(to, star, color, size, _vfx.star_time, 0.3, soft)  # tune-ok
+	_pop(to, star, core, size * 0.5, _vfx.star_time * 0.8, 0.3, soft)  # tune-ok
+	_pop(to, _tex_ring(), color if crit else style.color, style.flash_size * _vfx.hit_ring_size * s * k, _vfx.hit_ring_time, 0.1, soft)  # tune-ok
 	if big:
-		_pop(to, _tex_ring(), core, style.flash_size * _vfx.hit_ring_size * s * k * 1.5, _vfx.hit_ring_time * 1.5, 0.1)  # tune-ok
+		_pop(to, _tex_ring(), core, style.flash_size * _vfx.hit_ring_size * s * k * 1.5, _vfx.hit_ring_time * 1.5, 0.1, soft)  # tune-ok
 	_shards(to, away, core.lerp(color, 0.5), shards, s)  # tune-ok
 	if big and (style.kind == EffectStyle.Kind.SLASH or style.kind == EffectStyle.Kind.BITE):
 		_slash(style, to, s * _vfx.cross_slash_scale, style.core_color)
