@@ -310,8 +310,12 @@ func _run_clip(args: Dictionary) -> void:
 		printerr("clip: the scene is not a battle (needs --autoplay=<n>)")
 		get_tree().quit(1)
 		return
+	# Rehearsal clip (B23): `--rehearse=<hero> --rehearse-move=basic --maxframes=N --from=F` records
+	# game frames F to N from the scene start, with no autoplay to wait for.
+	var rehearsal := args.has("rehearse")
+	var first := int(args.get("from", 0))
 	# Wait for the last autoplayed action to start (the earlier ones run fast, unrecorded).
-	while not scene.is_last_autoplay_action_running():
+	while not rehearsal and not scene.is_last_autoplay_action_running():
 		if not scene.is_autoplaying():
 			printerr("clip: autoplay ended before action %s started" % args.get("autoplay", "?"))
 			get_tree().quit(1)
@@ -319,8 +323,8 @@ func _run_clip(args: Dictionary) -> void:
 		await get_tree().process_frame
 	var shots: Array[Image] = []
 	var frame := 0
-	while scene.is_last_autoplay_action_running() and frame < max_frames:
-		if frame % step == 0:
+	while (rehearsal or scene.is_last_autoplay_action_running()) and frame < max_frames:
+		if frame >= first and (frame - first) % step == 0:
 			await RenderingServer.frame_post_draw
 			var img := get_viewport().get_texture().get_image()
 			img.convert(Image.FORMAT_RGB8)
@@ -355,8 +359,8 @@ func _run_clip(args: Dictionary) -> void:
 		# Number k+1 in the corner; the game frame it shows is picked[k] * step.
 		_draw_number(sheet, k + 1, Vector2i(x + 6, y + 6))
 		sheet.fill_rect(Rect2i(x + cw - 1, y, 1, ch), Color(0, 0, 0))
-		labels.append("%d=frame %d (%.2fs)" % [k + 1, picked[k] * step,
-				picked[k] * step / fps])
+		labels.append("%d=frame %d (%.2fs)" % [k + 1, first + picked[k] * step,
+				(first + picked[k] * step) / fps])
 	var save_err := sheet.save_png(out_path)
 	if save_err != OK:
 		printerr("clip: could not save %s (error %d)" % [out_path, save_err])

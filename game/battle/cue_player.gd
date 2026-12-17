@@ -249,6 +249,10 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			_b._director.show_actor(ev.source, cue.name if not cue.name.is_empty() else &"attack_track", true, _action, ev.target if ev.target != ev.source else null)
 		&"camera_move":
 			_camera_move(cue, ev)
+		&"trail_on":
+			actor.set_trail(true)
+		&"trail_off":
+			actor.set_trail(false)
 		_:
 			if not _warned.has(cue.kind):
 				_warned[cue.kind] = true
@@ -302,6 +306,7 @@ func _travel(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, 
 func _return(actor: CombatantView) -> void:
 	var gen := _gen
 	_b._lunging = null
+	actor.set_trail(false)  # a move cut short must not carry its ribbon home
 	if not actor.position.is_equal_approx(actor.home_position):
 		await actor.move_to(actor.home_position, _tl.beat_seconds(&"return", _b.config.lunge_return_duration)).finished
 	if gen == _b._generation:

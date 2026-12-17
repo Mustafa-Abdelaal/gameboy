@@ -29,6 +29,8 @@ extends Resource
 @export var weapon_offset: Vector3 = Vector3.ZERO
 @export var weapon_rotation_degrees: Vector3 = Vector3.ZERO
 ## Optional weapon held in the left hand, same rules as weapon_scene.
+## The ribbon the right-hand weapon leaves while the move's trail cue is on (B23). Empty = no trail.
+@export var weapon_trail: WeaponTrailLook
 @export var offhand_weapon_scene: PackedScene
 @export var offhand_weapon_offset: Vector3 = Vector3.ZERO
 @export var offhand_weapon_rotation_degrees: Vector3 = Vector3.ZERO

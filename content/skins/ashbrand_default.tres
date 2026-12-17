@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" path="res://assets/weapons/blade.tscn" id="w1"]
 [ext_resource type="Resource" path="res://content/presentation/styles/slash_ember.tres" id="st1"]
 
+[ext_resource type="Resource" path="res://content/presentation/weapon_trails/blade_ember.tres" id="tr1"]
+
 [resource]
 script = ExtResource("1_xvx31")
 id = &"ashbrand_default"
@@ -16,3 +18,4 @@ effect_style = ExtResource("st1")
 anim_idle = &"Sword_Idle"
 anim_attack = &"Sword_Attack"
 weapon_rotation_degrees = Vector3(-90, 0, 0)
+weapon_trail = ExtResource("tr1")

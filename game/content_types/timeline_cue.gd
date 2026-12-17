@@ -12,7 +12,7 @@ enum Scope {
 }
 
 ## The kinds CuePlayer can run. Anything else is skipped with one warning (validator: a warning too).
-const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move"]
+const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off"]
 
 @export var frame: int
 @export var kind: StringName

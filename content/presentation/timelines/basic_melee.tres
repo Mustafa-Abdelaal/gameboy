@@ -109,6 +109,18 @@ kind = &"camera_shot"
 scope = 2
 name = &"actor_idle"
 
+[sub_resource type="Resource" id="cue_11"]
+script = ExtResource("3")
+frame = -6
+kind = &"trail_on"
+scope = 1
+
+[sub_resource type="Resource" id="cue_12"]
+script = ExtResource("3")
+frame = 0
+kind = &"trail_off"
+scope = 1
+
 [sub_resource type="Resource" id="cue_8"]
 script = ExtResource("3")
 frame = 15
@@ -122,4 +134,4 @@ fps = 30
 contact_frame = 12
 fallback_hit_gap_frames = 8
 beats = Array[ExtResource("2")]([SubResource("beat_windup"), SubResource("beat_travel"), SubResource("beat_contact"), SubResource("beat_hold"), SubResource("beat_reaction"), SubResource("beat_return")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12")])

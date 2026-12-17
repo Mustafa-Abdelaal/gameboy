@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponTrailLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/weapon_trail_look.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"blade_ember"
+lifetime = 0.1
+max_samples = 24
+base_point = Vector3(0, 0, -0.1)
+tip_point = Vector3(0, 0, -1)
+base_color = Color(1, 0.35, 0.1, 0.15)
+tip_color = Color(1, 0.8, 0.4, 0.7)
+brightness = 1.8
+fade_power = 2.0
+break_distance = 4.0

@@ -36,6 +36,7 @@ var _motion: PlaceholderMotion
 var _muzzle: Marker3D
 var _own_right_holder: Node3D  # the skin's own right-hand weapon, hidden while a run weapon is shown
 var _run_weapon_holder: Node3D
+var _trail: WeaponTrail  # the ribbon behind the skin's own right-hand weapon (B23), or null without trail data
 var _overlay: StandardMaterial3D
 var _anchor_mult := 1.0  # the skin's body_scale: moves every height with the bigger body
 var _toon_meshes: Array[MeshInstance3D] = []  # meshes wearing the skin's toon preset (B15)
@@ -278,7 +279,32 @@ func _attach_weapon(model: Node3D) -> void:
 		return
 	var skeleton := skeletons[0] as Skeleton3D
 	_own_right_holder = _hold(skeleton, _skin.weapon_scene, [&"hand_r", &"RightHand"], _skin.weapon_offset, _skin.weapon_rotation_degrees)
+	_setup_trail()
 	_hold(skeleton, _skin.offhand_weapon_scene, [&"hand_l", &"LeftHand"], _skin.offhand_weapon_offset, _skin.offhand_weapon_rotation_degrees)
+
+
+## Builds the weapon ribbon when the skin has trail data and a held weapon (B23).
+func _setup_trail() -> void:
+	if _trail != null:
+		_trail.queue_free()
+		_trail = null
+	if _skin == null or _skin.weapon_trail == null or _own_right_holder == null or _own_right_holder.get_child_count() == 0:
+		return
+	_trail = WeaponTrail.new()
+	_trail.name = "WeaponTrail"
+	add_child(_trail)
+	_trail.setup(_skin.weapon_trail, _own_right_holder.get_child(0) as Node3D)
+	_trail.warm_up()
+
+
+## A move's trail cue: the ribbon behind the held weapon on or off. Heroes without trail data ignore it.
+func set_trail(on: bool) -> void:
+	if _trail != null:
+		_trail.set_emitting(on)
+
+
+func has_trail() -> bool:
+	return _trail != null
 
 
 func _hold(skeleton: Skeleton3D, scene: PackedScene, bones: Array, offset: Vector3, rotation_deg: Vector3) -> Node3D:
@@ -592,6 +618,8 @@ func tick(dt: float) -> void:
 	_advance_wind(step)
 	if _skeleton != null:
 		_skeleton.advance(step)
+	if _trail != null:
+		_trail.tick(step)  # after the pose, on this fighter's clock: a hit-stop returned above
 	_update_face_shadow()
 
 
@@ -787,6 +815,9 @@ func place(at: Vector3, look_target: Vector3) -> void:
 	home_position = at
 	position = at
 	_reset_reaction()
+	if _trail != null:
+		_trail.clear()  # a teleport: no ribbon from the old spot
+		_trail.set_emitting(false)
 	look_at(Vector3(look_target.x, at.y, look_target.z), Vector3.UP)
 	if _cloth_sim != null:
 		_cloth_sim.reset()  # a teleport: the cloth must not fly from the old spot
