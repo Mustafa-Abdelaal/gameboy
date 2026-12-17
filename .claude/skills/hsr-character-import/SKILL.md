@@ -5,7 +5,7 @@ description: Bring a Honkai Star Rail character exported with the hsr-export ski
 
 # Import an HSR character
 
-Proven on Welt (2026-12-12 and 12-13). The full story, with every finding: `docs/pipeline/welt-journey.md`.
+Proven on Welt and Archer (2026-12-12 to 12-17). The full story, with every finding: `docs/pipeline/welt-journey.md`.
 Other background: `docs/pipeline/README.md`, `character-pipeline` skill (model half), `animate-character` skill (one clip at a time).
 Welt's files are the worked example: `pipeline/welt/manifest.json`, `content/skins/welt_default.tres`,
 `content/presentation/welt_cloth.tres`, `content/clip_marks/welt.tres`.
@@ -63,7 +63,8 @@ The source `.anim` folder is `inbox/<id>/hsr_export/avatar_00/anim`.
      [--exclude-bones ClothBack] --no-overview --out-dir reports/port_pack/<id>
    ```
    - `--fingers`: without it the hand stays open (fingers are skipped by default).
-   - `--fps 60`: the default 30 smears fast swings.
+   - `--fps 60`: the clips are baked at their real 60 fps. The default 30 smears fast swings. A library imported before 2026-12-14 was baked at 30 even with this flag: re-import it (same command, options come from the manifest). Check with `tools/godot.sh headless --script res://tools/anim/key_line_check.gd -- --lib=res://assets/characters/<id>/<id>_imported.res --clip=<Clip>`: the "fast keys only" share drops (Archer `Ani_MazeAttack01` 74.9% to 66.8%, `Ani_Skill02` 57.6% to 52.2%; Welt ended at 44-65%, matching the source files).
+   - `--only` also takes the list of names already in `pipeline/<id>/clips.json`.
    - `--no-clearance`: the body-clearance pass re-keys arms and hurts clips from the character's own skeleton.
    - `--loop-auto`: loops `*_Loop`, `StandBy`, `Idle`; a looping clip ends exactly on its first key.
    - Expect about 195 tracks per clip for a 194-bone model. If you see 23, fingers or extra bones were skipped.
@@ -89,6 +90,31 @@ The source `.anim` folder is `inbox/<id>/hsr_export/avatar_00/anim`.
     - Marks per hit match each move's hit count.
     - Signature and support moves have clips (step 10).
     - Every number stays in `content/` (project rule); run `tools/check_magic_numbers.sh` if unsure.
+
+## Part: toon look
+
+Star Rail shading (shadow ramps, highlights, face shadow, ink outline, rim). Done for Welt and Archer. Do it after the model is in the game.
+
+```
+python3 -I tools/pipeline/toon_setup.py <id> inbox/<id>/hsr_export/avatar_00/textures
+```
+
+It copies the toon textures byte for byte, writes their `.import` settings (alpha is data, see `docs/art/welt-toon-textures.md`), writes a starter `content/presentation/toon/<id>_toon.tres` and runs the Godot import. It keeps an existing preset (`--force` overwrites). Then add to the skin:
+
+```
+[ext_resource type="Resource" path="res://content/presentation/toon/<id>_toon.tres" id="toon"]
+...
+toon_preset = ExtResource("toon")
+```
+
+- **Face map** is shared per body type and is not in the character's folder. The default is the adult male one (Welt, Archer). A woman (Saber) needs `--face-map <w_170_lady FaceMap_00>`; export it from the game's `00_common/textures/face_maps/` first.
+- **Held weapon**: `--weapon <mesh name in the weapon scene>` adds its surface (needs `*_Weapon_*` textures). Only for one weapon that fits the skin's single `weapon_scene` slot.
+- The script reads one body texture set (`Body_Color` or `Body_Color_L`) or two (`Body1` + `Body2`, picked in the shader by UV x above 1). If it stops with "not found", the export uses other names.
+- `outline` widths and colours, face shadow colour and highlight numbers are starting values. Tune them in the `.tres`.
+
+Checks:
+1. `tools/verify.sh` (the content validator checks the preset against the model's meshes and head bone).
+2. Invisible battle captures. Make the character act first (temporarily raise `speed` in `content/characters/<id>.tres` and put it in the squad in `content/endless/endless.tres`, restore both from copies): `tools/screenshot.sh <out.png> res://game/battle/battle.tscn 60`, then add `--closeup=party_0 --closeupyaw=30` (back) and `--closeup=party_0 --closeupyaw=155 --closeupdist=1.1 --closeupheight=1.65` (face). Take "before" shots first. Look: flat shadow colours, outline, nose shadow, no white or black patches, glow only where it belongs.
 
 ## Part 4: verification
 
@@ -117,8 +143,6 @@ The source `.anim` folder is `inbox/<id>/hsr_export/avatar_00/anim`.
 These are what make HSR look like HSR, but this skill does not have a proven recipe for them. Do not invent one; ask the owner.
 - Visual effects (VFX) on skills and hits.
 - Audio (voice, hits, music).
-- The game's toon shader (outline, rim light, ramps). Textures come out as flat colour.
-- Face shadow (the shaded-nose look).
 
 ## Escalate
 A clip bends backwards, the character is mirrored after the sheets, `import_clip.sh` rejects the bone map, or three look-and-fix rounds did not fix a clip: stop and report the clip name and the sheet path.

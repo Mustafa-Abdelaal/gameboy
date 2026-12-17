@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/archer/archer_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/toon/archer_toon.tres" id="toon"]
 
 [resource]
 script = ExtResource("script")
@@ -9,6 +10,7 @@ id = &"archer_default"
 display_name = "Archer (Default)"
 model_scene = ExtResource("m")
 tint_model = false
+toon_preset = ExtResource("toon")
 anim_idle = &"imported/Ani_StandBy"
 anim_attack = &"imported/Ani_Skill01"
 anim_ultimate = &"imported/Ani_Skill03"

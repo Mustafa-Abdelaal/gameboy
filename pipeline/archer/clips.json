@@ -1,7 +1,7 @@
 {
   "clips": {
     "Ani_Die": {
-      "imported": "2026-12-13",
+      "imported": "2026-12-17",
       "library": "imported",
       "options": {
         "anim": "Ani_Die",
@@ -16,7 +16,7 @@
       "source_file": "reports/port_pack/archer/anim_converted.glb"
     },
     "Ani_Hit_H": {
-      "imported": "2026-12-13",
+      "imported": "2026-12-17",
       "library": "imported",
       "options": {
         "anim": "Ani_Hit_H",
@@ -33,7 +33,7 @@
       "source_file": "reports/port_pack/archer/anim_converted.glb"
     },
     "Ani_Hit_L": {
-      "imported": "2026-12-13",
+      "imported": "2026-12-17",
       "library": "imported",
       "options": {
         "anim": "Ani_Hit_L",
@@ -50,7 +50,7 @@
       "source_file": "reports/port_pack/archer/anim_converted.glb"
     },
     "Ani_MazeAttack01": {
-      "imported": "2026-12-13",
+      "imported": "2026-12-17",
       "library": "imported",
       "options": {
         "anim": "Ani_MazeAttack01",
@@ -68,7 +68,7 @@
       "source_file": "reports/port_pack/archer/anim_converted.glb"
     },
     "Ani_MazeSkill01": {
-      "imported": "2026-12-13",
+      "imported": "2026-12-17",
       "library": "imported",
       "options": {
         "anim": "Ani_MazeSkill01",
@@ -84,7 +84,7 @@
       "source_file": "reports/port_pack/archer/anim_converted.glb"
     },
     "Ani_Skill01": {
-      "imported": "2026-12-13",
+      "imported": "2026-12-17",
       "library": "imported",
       "options": {
         "anim": "Ani_Skill01",
@@ -102,7 +102,7 @@
       "source_file": "reports/port_pack/archer/anim_converted.glb"
     },
     "Ani_Skill01_Ready": {
-      "imported": "2026-12-13",
+      "imported": "2026-12-17",
       "library": "imported",
       "options": {
         "anim": "Ani_Skill01_Ready",
@@ -118,7 +118,7 @@
       "source_file": "reports/port_pack/archer/anim_converted.glb"
     },
     "Ani_Skill02": {
-      "imported": "2026-12-13",
+      "imported": "2026-12-17",
       "library": "imported",
       "options": {
         "anim": "Ani_Skill02",
@@ -134,7 +134,7 @@
       "source_file": "reports/port_pack/archer/anim_converted.glb"
     },
     "Ani_Skill03": {
-      "imported": "2026-12-13",
+      "imported": "2026-12-17",
       "library": "imported",
       "options": {
         "anim": "Ani_Skill03",
@@ -151,7 +151,7 @@
       "source_file": "reports/port_pack/archer/anim_converted.glb"
     },
     "Ani_StandBy": {
-      "imported": "2026-12-13",
+      "imported": "2026-12-17",
       "library": "imported",
       "options": {
         "anim": "Ani_StandBy",
