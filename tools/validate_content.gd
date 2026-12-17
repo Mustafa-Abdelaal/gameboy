@@ -92,6 +92,8 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 	for res in registry.all_of(&"ClipMarks"):
 		for p in (res as ClipMarks).validate():
 			out.append(p)
+	for res in registry.all_of(&"MotionLimits"):
+		out.append_array((res as MotionLimits).validate())
 	return out
 
 

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MotionLimits" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/motion_limits.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"motion_limits"
+fps = 30
+lead_frames = 6
+settle_seconds = 1.0
+max_seconds = 20.0
+max_bone_jump_degrees = 60.0
+jump_report_count = 5
+foot_floor_margin_m = 0.05
+max_foot_slide_mps = 2.0
+slide_min_seconds = 0.1
+max_inside_depth_m = 0.02
+max_home_distance_m = 0.1
+movement_epsilon_degrees = 0.5

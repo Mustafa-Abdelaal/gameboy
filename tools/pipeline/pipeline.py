@@ -1242,6 +1242,13 @@ def step_done(st, name):
     return name in st["steps"]
 
 
+def cmd_motion(cid, args):
+    """Play one battle move and measure its motion faults (tools/anim/motion_meter.sh, docs/pipeline/motion-meter.md)."""
+    move = args[0] if args else "basic"
+    code = subprocess.run(["tools/anim/motion_meter.sh", cid, move] + args[1:]).returncode
+    sys.exit(code)
+
+
 def cmd_status(cid, args):
     m = load_manifest(cid)
     st = load_status(cid)
@@ -1310,7 +1317,7 @@ COMMANDS = {
     "mixamo": cmd_mixamo, "mixamo-done": cmd_mixamo_done, "attach": cmd_attach, "convert": cmd_convert, "bonemap": cmd_bonemap, "import": cmd_import,
     "model": cmd_model, "anims": cmd_anims, "qa": cmd_qa, "sheets": cmd_sheets, "wire": cmd_wire,
     "shared": cmd_shared, "stock": cmd_stock, "add-skin": cmd_add_skin, "finish": cmd_finish,
-    "all": cmd_all, "board": None,
+    "all": cmd_all, "board": None, "motion": cmd_motion,
 }
 
 

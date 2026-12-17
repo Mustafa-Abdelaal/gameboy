@@ -36,7 +36,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 - If it fails: stop and tell the owner. The next step is one month of ChatGPT Plus ($20) and the same ten clips on GPT-6.3 Astra.
 - Keep the ten clips and the answer key in `tools/motion_test/`, so any later model takes the same exam.
 
-**[ ] P03. The motion meter: faults found by measuring**
+**[x] P03. The motion meter: faults found by measuring** (done 2026-12-17)
 - Who: sonnet/high. Size: medium. Better after: P02 (the same ten clips are its test).
 - Read: `tools/anim/qa_library.gd`, `hip_scan.gd`, `body_clearance.gd`, `ready_check.gd`.
 - Do: one tool that plays a move in the real battle, start to finish, and measures: the biggest one-frame jump per bone, feet that slide while on the ground, hands inside the body, distance from home at the end, bones that never move. Limits live in a data file.
