@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PoseCoverConfig" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/pose_cover_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pose_cover"
+washed_threshold = 0.35
+visible_threshold = 0.1
+mask_cut = 0.5
+max_washed_share = 0.3
+flash_grace_seconds = 0.1
+min_effect_pixels = 200
+step_frames = 3
+window_frames = 90
+analysis_width = 640
+fps = 30

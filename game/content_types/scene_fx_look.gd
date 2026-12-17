@@ -31,6 +31,13 @@ func validate() -> Array[String]:
 	return out
 
 
+## Drops every layer's shared material and mesh (see SceneFxLayer.drop_runtime).
+func drop_runtime() -> void:
+	for l in layers:
+		if l != null:
+			l.drop_runtime()
+
+
 ## Seconds until the last layer is gone.
 func total_time() -> float:
 	var t := 0.0

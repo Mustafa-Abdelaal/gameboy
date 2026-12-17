@@ -14,6 +14,8 @@ extends Node
 ## [--maxframes=180] [--cellw=480] [--fps=30]. Run with `--fixed-fps 30` so frames are deterministic.
 ## Used by tools/capture_clip.sh.
 ##
+## Pose-cover mode: `--cover=1 --scene=... --rehearse=<hero> --rehearse-move=<move>` runs PoseCoverProbe (B24); see tools/check_pose_cover.sh.
+##
 ## Pipeline mode: `--pipelines=<frames> [--scene=...]` counts shader pipeline compiles (the
 ## engine's five PIPELINE_COMPILATIONS monitors) every frame for that many frames after the scene
 ## is in, and prints each frame where a count rose, with the effect nodes that appeared that frame
@@ -24,7 +26,9 @@ const DEFAULT_FRAMES := 10
 
 func _ready() -> void:
 	var args := _parse_user_args()
-	if args.has("pipelines"):
+	if args.has("cover"):
+		_run_cover.call_deferred(args)
+	elif args.has("pipelines"):
 		_run_pipelines.call_deferred(args)
 	elif args.has("clip"):
 		_run_clip.call_deferred(args)
@@ -220,6 +224,16 @@ func _force_react(scene: Node, args: Dictionary) -> void:
 	target.flash({}, tier)
 	for i in int(args.get("after", 0)):
 		await get_tree().process_frame
+
+
+# --- Pose-cover mode ---------------------------------------------------------
+
+## `--cover=1 --scene=res://game/battle/battle.tscn --rehearse=<hero> --rehearse-move=<move> [--cover-wash=1]`:
+## the "effects cover the pose" check (B24, PoseCoverProbe). Prints the samples and the verdict, exits 0 or 1.
+## Used by tools/check_pose_cover.sh (run with `--fixed-fps 30`).
+func _run_cover(args: Dictionary) -> void:
+	var code: int = await PoseCoverProbe.run(get_tree(), args)
+	get_tree().quit(code)
 
 
 # --- Pipeline mode -----------------------------------------------------------

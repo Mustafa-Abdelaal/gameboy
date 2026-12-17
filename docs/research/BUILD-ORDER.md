@@ -113,7 +113,7 @@ Sizes are agent hours. "Digest" is the page with the full item text and its "doe
 | B21 | **Done 2026-12-17** Decode Welt's particle dumps into timing numbers (script from result 02's appendix, run on the dump folder on the PC) | pipeline: decode the particle dumps; stuck block | Sonnet | 1.5 | `summary.json` with mostly exact matches for the four `skill01_*` prefabs |
 | B22 | **Done 2026-12-17** `SceneFx` shapes: a palette file, a ring shader and a slash arc shader, timings from `B21` | look 14, 16 (rebuilt on `SceneFx`) | Sonnet, high effort | 6 | Welt's basic hit uses the ring; capture checked by `visual-qa` |
 | B23 | **Done 2026-12-17** Weapon trail during the travel beat. Built as a general trail any hero with a held weapon can use (skin field `weapon_trail`), switched on for Ashbrand's blade, not on Welt's cane (Welt is another game's character); a custom ribbon, not `Trail3D` (see "Results that were wrong"); capture in `docs/research/captures/b23/` | look 17 | Sonnet | 2 | Capture of frames 6 to 12 of the basic attack |
-| B24 | Effects section in the F10 tuning panel, and the "effects cover the pose" test | look 18 | Sonnet, high effort | 8, may take two sessions | Test fails a washed-out effect and passes Welt's hit |
+| B24 | **Done 2026-12-17** Effects section in the F10 tuning panel, and the "effects cover the pose" test | look 18 | Sonnet, high effort | 8, may take two sessions | Test fails a washed-out effect and passes Ashbrand's basic hit |
 
 ### Stage 7: impact frame
 

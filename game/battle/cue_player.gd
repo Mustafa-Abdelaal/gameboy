@@ -125,6 +125,11 @@ func begin(ev: BattleEvent, timeline: MoveTimeline, clip: StringName) -> void:
 	_t0 = _t
 
 
+## The event of the move that is playing or played last (its attacker and move), or null after a restart.
+func action() -> BattleEvent:
+	return _action
+
+
 ## Forgets the move (a restart, or a move without a timeline): the strip hides.
 func clear() -> void:
 	_tl = null

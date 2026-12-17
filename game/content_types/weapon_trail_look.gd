@@ -34,6 +34,12 @@ extends Resource
 var runtime_material: ShaderMaterial
 
 
+## Forgets the shared material, so the next ribbon builds it again from the current numbers (the F10
+## panel calls this after an edit; a trail switching on picks the new material up).
+func drop_runtime() -> void:
+	runtime_material = null
+
+
 func validate() -> Array[String]:
 	var out: Array[String] = []
 	var label := "weapon trail %s" % id

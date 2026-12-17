@@ -7,14 +7,17 @@ extends PanelContainer
 ## unsaved edits, so the battle calls `refresh(true)` after it.
 ##
 ## Shown: the timeline of the move last played (its cues, beats, contact frame), the camera shots
-## that timeline names, the camera rig's own numbers and the hit-stop / shake numbers
-## (FeedbackLibrary). Which resource is being edited is the section; the file is the resource's own.
+## that timeline names, the effects of that move (every layer of its SceneFx look, the palette the
+## layers pick colours from, the attacker's weapon trail look), the camera rig's own numbers and the
+## hit-stop / shake numbers (FeedbackLibrary). An effect edit drops the shared material and mesh the
+## look cached (they are never saved), so the next replay builds them again from the new numbers. Which resource is being edited is the section; the file is the resource's own.
 
 const LABEL_WIDTH := 150.0  # tune-ok
 const BOX_WIDTH := 84.0  # tune-ok
 const FONT_SIZE := 13  # tune-ok
 const WARN := Color(1.0, 0.45, 0.35)  # tune-ok
 const GOOD := Color(0.55, 0.9, 0.55)  # tune-ok
+const SWATCH_RADIUS := 3  # tune-ok
 const TIERS: Array[String] = ["", "light", "heavy", "crit", "kill", "ultimate"]  # tune-ok
 
 var _battle  # the battle (Node3D): config and its CuePlayer
@@ -22,6 +25,7 @@ var _cues: CuePlayer
 var _ranges: TuningRanges
 var _timeline: MoveTimeline  # the move last played
 var _dirty := {}  # root resource -> true: edited since the last save, reset or reload
+var _effect_roots: Array[Resource] = []  # the effect looks and palettes shown now: their caches drop on an edit
 
 @onready var _sections: VBoxContainer = %Sections
 @onready var _marker: Label = %Marker
@@ -78,6 +82,11 @@ func refresh(dropped_edits := false) -> void:
 		child.queue_free()
 	_build_timeline()
 	_build_shots()
+	var effects_start := _sections.get_child_count()
+	_build_effects()
+	var effects_end := _sections.get_child_count()
+	if "--tuning-effects" in OS.get_cmdline_user_args():  # captures only
+		_show_effects_for_capture(effects_start, effects_end)
 	var cfg: BattlePresentationConfig = _battle.config
 	if cfg.feedback != null:
 		_add_group("Hit-stop and shake (feedback.tres)", cfg.feedback, cfg.feedback, false)
@@ -136,6 +145,137 @@ func _build_move(move: CameraMove, move_name: StringName) -> void:
 			_add_fields(fold, move, move.keys[i])
 
 
+## The effects of the move last played: every layer of each scene effect it plays, the palette those
+## layers take colours from, and the attacker's weapon trail. Edits go to the look's own file.
+func _build_effects() -> void:
+	_effect_roots.clear()
+	var ev: BattleEvent = _cues.action() if _cues != null else null
+	if _timeline == null or ev == null or ev.source == null:
+		return
+	var skin: SkinData = ev.source.skin
+	for look in EffectsTuning.looks_of(_battle._style_for(ev.source, ev.move)):
+		_build_look(look)
+	if skin != null and skin.weapon_trail != null and _timeline_has_cue(&"trail_on"):
+		var trail := skin.weapon_trail
+		_effect_roots.append(trail)
+		var fold := _add_fold("Weapon trail %s" % trail.id, true)
+		_add_fields(fold, trail, trail, EffectsTuning.TRAIL_NUMBERS)
+		for color_field in EffectsTuning.TRAIL_COLORS:
+			_add_color(fold, trail, trail, color_field, "")
+	if _effect_roots.is_empty():
+		_add_note("This move plays no scene effect layers or weapon trail.")
+
+
+## Capture only: unfold the effect folds (children `from` to `to` of the sections) and scroll them into view.
+func _show_effects_for_capture(from: int, to: int) -> void:
+	for i in range(from, to):
+		var node := _sections.get_child(i)
+		if node is FoldableContainer:
+			node.folded = false
+	if from < to:
+		await get_tree().process_frame
+		await get_tree().process_frame
+		$Margin/Column/Scroll.scroll_vertical = int(_sections.get_child(from).position.y)
+
+
+func _timeline_has_cue(kind: StringName) -> bool:
+	for cue in _timeline.cues:
+		if cue != null and cue.kind == kind:
+			return true
+	return false
+
+
+func _build_look(look: SceneFxLook) -> void:
+	_effect_roots.append(look)
+	var fold := _add_fold("Effect %s: %d layers" % [look.id, look.layers.size()], true)
+	_add_fields(fold, look, look, ["scale"])
+	for layer in look.layers:
+		if layer == null:
+			continue
+		_add_label(fold, "layer %s (%s)" % [layer.name, SceneFxLayer.Shape.keys()[layer.shape].to_lower()])
+		_add_fields(fold, look, layer, EffectsTuning.number_fields(layer))
+		for pair in EffectsTuning.color_fields(layer):
+			_add_color(fold, look, layer, pair[0], pair[1], look.palette)
+	if look.palette != null:
+		_effect_roots.append(look.palette)
+		var pal := _add_fold("Palette %s (%s)" % [look.palette.id, look.palette.resource_path.get_file()], true)
+		var names := EffectsTuning.palette_names(look.palette)
+		for color_name in names:
+			_add_palette_entry(pal, look.palette, color_name)
+
+
+## A colour picker for field `color_field` of `res`, plus a dropdown of palette names (`palette_field`) when the
+## layer's look has a palette: a chosen name replaces the picker's colour, "(own colour)" uses the picker.
+func _add_color(parent: Control, root: Resource, res: Resource, color_field: String, palette_field: String, palette: SceneFxPalette = null) -> void:
+	var row := HBoxContainer.new()
+	var label := Label.new()
+	label.text = color_field
+	label.custom_minimum_size.x = LABEL_WIDTH
+	label.clip_text = true
+	label.add_theme_font_size_override("font_size", FONT_SIZE)
+	var picker := ColorPickerButton.new()
+	picker.color = res.get(color_field)
+	picker.edit_alpha = true
+	picker.custom_minimum_size.x = BOX_WIDTH
+	_paint_swatch(picker)
+	picker.color_changed.connect(func(c: Color) -> void:
+		_paint_swatch(picker)
+		edit(root, res, color_field, c))
+	row.add_child(label)
+	row.add_child(picker)
+	if not palette_field.is_empty() and palette != null:
+		var names := EffectsTuning.palette_names(palette)
+		var drop := OptionButton.new()
+		drop.add_item("(own colour)")
+		for n in names:
+			drop.add_item(n)
+		var current := String(res.get(palette_field))
+		drop.select(names.find(current) + 1 if names.has(current) else 0)
+		drop.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		drop.add_theme_font_size_override("font_size", FONT_SIZE)
+		drop.item_selected.connect(func(index: int) -> void:
+			edit(root, res, palette_field, StringName(names[index - 1]) if index > 0 else &""))
+		row.add_child(drop)
+	parent.add_child(row)
+
+
+## Fills the picker button with its colour: the game's button theme hides the built-in swatch.
+func _paint_swatch(picker: ColorPickerButton) -> void:
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(picker.color, 1.0)
+	box.set_corner_radius_all(SWATCH_RADIUS)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		picker.add_theme_stylebox_override(state, box)
+
+
+## One named palette colour as a picker; the palette file is the one saved.
+func _add_palette_entry(parent: Control, palette: SceneFxPalette, color_name: String) -> void:
+	var row := HBoxContainer.new()
+	var label := Label.new()
+	label.text = color_name
+	label.custom_minimum_size.x = LABEL_WIDTH
+	label.clip_text = true
+	label.add_theme_font_size_override("font_size", FONT_SIZE)
+	var picker := ColorPickerButton.new()
+	picker.color = palette.pick(StringName(color_name), Color.WHITE)  # tune-ok
+	picker.custom_minimum_size.x = BOX_WIDTH
+	_paint_swatch(picker)
+	picker.color_changed.connect(func(c: Color) -> void:
+		_paint_swatch(picker)
+		edit_palette(palette, StringName(color_name), c))
+	row.add_child(label)
+	row.add_child(picker)
+	parent.add_child(row)
+
+
+## Changes one named colour of a palette in place (the layers that use the name pick it up on the next replay).
+func edit_palette(palette: SceneFxPalette, color_name: StringName, value: Color) -> void:
+	palette.colors[color_name] = value
+	EffectsTuning.drop_caches(_effect_roots)
+	_dirty[palette] = true
+	_update_marker()
+
+
 func _add_group(title: String, root: Resource, res: Resource, folded: bool) -> void:
 	var fold := _add_fold(title, folded)
 	_add_fields(fold, root, res)
@@ -169,8 +309,18 @@ func _add_label(parent: Control, text: String) -> void:
 
 ## One labelled slider with a number box for every numeric field of `res`. `root` is the file
 ## the edit belongs to (the resource that gets saved).
-func _add_fields(parent: Control, root: Resource, res: Resource) -> void:
-	for f in TuningFields.numeric_fields(res, _ranges):
+## `only` (field names) limits the rows to those fields, in that order; empty = every numeric field.
+func _add_fields(parent: Control, root: Resource, res: Resource, only: Array[String] = []) -> void:
+	var fields: Array = TuningFields.numeric_fields(res, _ranges)
+	if not only.is_empty():
+		var by_name := {}
+		for f in fields:
+			by_name[f["name"]] = f
+		fields = []
+		for field_name in only:
+			if by_name.has(field_name):
+				fields.append(by_name[field_name])
+	for f in fields:
 		var row := HBoxContainer.new()
 		var label := Label.new()
 		label.text = String(f["name"])
@@ -229,6 +379,7 @@ func edit(root: Resource, res: Resource, field: String, value: Variant) -> void:
 	if res.get(field) is int and value is float:
 		value = int(round(value))
 	res.set(field, value)
+	EffectsTuning.drop_caches(_effect_roots)  # a no-op unless an effect look is on show
 	_dirty[root] = true
 	_update_marker()
 

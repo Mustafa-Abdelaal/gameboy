@@ -54,6 +54,7 @@ window steals keyboard focus. Rendering is the normal Forward+ renderer on mesa'
 | `tools/screenshot.sh <out.png> [res://scene.tscn] [frames] [--autoplay=<n>]` | One 1920x1080 PNG | about 50 s |
 | `tools/capture_clip.sh <sheet.png> [action] [cells]` | Plays the battle by itself, records action number `action` from the moment it starts until it ends (cap 180 game frames, 30 per second), saves ONE grid PNG of `cells` numbered frames (default 16, 4 wide, 1920x1080). Prints which game frame and second each number is | about 80 s |
 | `tools/pipeline_probe.sh [frames] [extra args]` | Counts shader pipeline compiles (canvas, surface, specialization) per frame in a battle, with the same invisible capture and `--fixed-fps 30`; default is Welt's basic hit in rehearsal (hit at frame 34), `400 --autoplay=4` is a normal fight. Printed by `_run_pipelines` in `game/boot/screenshot_tool.gd`. Surface and canvas compiles on the hit frame are the ones that can hitch; specialization compiles run in the background | about 3 min |
+| `tools/check_pose_cover.sh [--wash] [hero] [move]` | The effects-cover-the-pose check (below). Default Ashbrand's basic hit; exit 0 passes, 1 fails | about 2 min |
 | `tools/screenshot.sh --windowed ...` | Old route: Windows `Godot.exe` in a real window (steals focus, avoid) | fast |
 
 - One-time setup: the Linux binary `Godot_v4.8-stable_linux.x86_64` (same version as the Windows
@@ -64,6 +65,27 @@ window steals keyboard focus. Rendering is the normal Forward+ renderer on mesa'
 - Differences from windowed: none seen in the picture. Timings are slow because everything is
   computed on the CPU. Run captures in parallel only if you have cores to spare.
 - `verify.sh` stays headless with the Windows binary; captures are not part of it.
+
+## Effects cover the pose check (B24)
+
+`tools/check_pose_cover.sh` fails a move whose effects wash out too much of the fighters.
+Headless cannot render, so it is a tool script (invisible capture, with a timeout,
+`CHECK_POSE_COVER_TIMEOUT` seconds, default 900), not part of `verify.sh`.
+
+- It plays the move in rehearsal, then every few frames freezes the game clock and takes three
+  pictures of that one instant: everything, effects hidden (SceneFx and weapon trail), and a mask
+  of the fighters only. A fighter pixel is washed out when its brightness changed by more than
+  `washed_threshold`. The share of washed pixels must stay under `max_washed_share` (30%), except
+  for a flash lasting at most `flash_grace_seconds`. All the numbers are in
+  `content/presentation/pose_cover.tres` (`PoseCoverConfig`).
+- The maths is `PoseCover` (`game/battle/pose_cover.gd`, plain static functions), tested with
+  made-up images in `tests/unit/battle/test_pose_cover.gd`. The probe that takes the pictures is
+  `game/battle/pose_cover_probe.gd`, started by `--cover` in `ScreenshotTool`.
+- `--wash` adds a deliberately washed-out effect (`tests/fixtures/pose_cover_wash.tres`, a huge
+  bright white quad in front of the camera) to prove the check can fail. Expected: exit 1.
+- `CHECK_POSE_COVER_DUMP=<folder>` keeps the three PNGs of every sample.
+- Measured 2026-12-17, Ashbrand basic hit: worst 7.9% at 0.50 s, PASSED. With `--wash`: worst
+  98% at 0.10 s, FAILED.
 
 ## Balance log (Run mode, 2026-12-12)
 

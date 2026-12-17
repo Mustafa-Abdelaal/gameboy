@@ -55,6 +55,8 @@ static func material_for(trail_look: WeaponTrailLook) -> ShaderMaterial:
 func set_emitting(on: bool) -> void:
 	if on and not _on:
 		clear()
+		if look != null:
+			material_override = material_for(look)  # an edit in the F10 panel dropped the old material
 	_on = on
 
 

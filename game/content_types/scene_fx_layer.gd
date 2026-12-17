@@ -82,6 +82,13 @@ var runtime_material: Material
 var runtime_mesh: Mesh
 
 
+## Forgets the shared material and mesh, so the next spawn builds them again from the current numbers
+## (the F10 panel calls this after an edit). Effects already on screen keep what they hold.
+func drop_runtime() -> void:
+	runtime_material = null
+	runtime_mesh = null
+
+
 ## Problems with this layer's numbers (empty = fine).
 func validate() -> Array[String]:
 	var out: Array[String] = []
