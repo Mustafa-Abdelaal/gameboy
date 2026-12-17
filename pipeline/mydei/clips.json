@@ -9,9 +9,10 @@
         "fingers": "1",
         "fps": "60.0",
         "library": "imported",
-        "no-clearance": "1"
+        "no-clearance": "1",
+        "trim": "0.05,999"
       },
-      "redo": "tools/anim/import_clip.sh mydei \"reports/port_pack/mydei/anim_converted.glb\" --name Ani_Die --library imported --bonemap res://reports/port_pack/mydei/Anim_converted_bonemap.json --anim Ani_Die --fingers --fps 60.0 --no-clearance",
+      "redo": "tools/anim/import_clip.sh mydei \"reports/port_pack/mydei/anim_converted.glb\" --name Ani_Die --library imported --bonemap res://reports/port_pack/mydei/Anim_converted_bonemap.json --trim 0.05,999 --anim Ani_Die --fingers --fps 60.0 --no-clearance",
       "source_animation": "Ani_Die",
       "source_file": "reports/port_pack/mydei/anim_converted.glb"
     },
@@ -41,9 +42,10 @@
         "fps": "60.0",
         "library": "imported",
         "no-clearance": "1",
-        "no-root-motion": "1"
+        "no-root-motion": "1",
+        "trim": "0.066,999"
       },
-      "redo": "tools/anim/import_clip.sh mydei \"reports/port_pack/mydei/anim_converted.glb\" --name Ani_Hit_L --library imported --no-root-motion --bonemap res://reports/port_pack/mydei/Anim_converted_bonemap.json --anim Ani_Hit_L --fingers --fps 60.0 --no-clearance",
+      "redo": "tools/anim/import_clip.sh mydei \"reports/port_pack/mydei/anim_converted.glb\" --name Ani_Hit_L --library imported --no-root-motion --bonemap res://reports/port_pack/mydei/Anim_converted_bonemap.json --trim 0.066,999 --anim Ani_Hit_L --fingers --fps 60.0 --no-clearance",
       "source_animation": "Ani_Hit_L",
       "source_file": "reports/port_pack/mydei/anim_converted.glb"
     },
@@ -92,9 +94,10 @@
         "in-place": "1",
         "library": "imported",
         "no-clearance": "1",
-        "no-root-motion": "1"
+        "no-root-motion": "1",
+        "trim": "0.05,999"
       },
-      "redo": "tools/anim/import_clip.sh mydei \"reports/port_pack/mydei/anim_converted.glb\" --name Ani_Skill01 --library imported --no-root-motion --in-place --bonemap res://reports/port_pack/mydei/Anim_converted_bonemap.json --anim Ani_Skill01 --fingers --fps 60.0 --no-clearance",
+      "redo": "tools/anim/import_clip.sh mydei \"reports/port_pack/mydei/anim_converted.glb\" --name Ani_Skill01 --library imported --no-root-motion --in-place --bonemap res://reports/port_pack/mydei/Anim_converted_bonemap.json --trim 0.05,999 --anim Ani_Skill01 --fingers --fps 60.0 --no-clearance",
       "source_animation": "Ani_Skill01",
       "source_file": "reports/port_pack/mydei/anim_converted.glb"
     },

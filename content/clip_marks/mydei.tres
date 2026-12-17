@@ -7,7 +7,7 @@ script = ExtResource("1_tl651")
 id = &"mydei"
 character_id = &"mydei"
 marks = {
-"imported/Ani_Skill01": PackedFloat32Array(0.7),
+"imported/Ani_Skill01": PackedFloat32Array(0.65),
 "imported/Ani_MazeAttack01": PackedFloat32Array(0.133, 0.3),
 "imported/Ani_Skill02": PackedFloat32Array(0.7, 1.417, 2.167),
 "imported/Ani_MazeSkill01": PackedFloat32Array(0.533)
