@@ -24,7 +24,7 @@ No new gameplay systems until one battle looks and feels like a finished game. T
 back row and support zone stay frozen: no new waves, bosses or systems. Work is art, animation,
 camera, effects, sound and UI polish for that one battle. How: the `production-director` skill
 (it holds the session shape, the full build loop, the agent list and the planning notes).
-Phases A to E are in `docs/roadmap.md`. Owner step-by-step: `docs/workflows.md`.
+Four milestones, picture first: `docs/research/BUILD-ORDER.md`. Owner step-by-step: `docs/workflows.md`.
 
 ## Working mode: decide, build, look
 
@@ -36,7 +36,7 @@ Phases A to E are in `docs/roadmap.md`. Owner step-by-step: `docs/workflows.md`.
   cut-off text, nothing on screen). **The owner judges FEEL by playing.** Never open a Godot
   window on the owner's desktop; use the invisible capture route in `docs/testing.md`.
 - **Session shape:** fresh session per shot-list item, one item with a done-check, name the files
-  to read in the prompt, commit, one line in `docs/STATE.md`, `/clear`. Details in the
+  to read in the prompt, commit, one short line in `docs/STATE.md`, `/clear`. Details in the
   `production-director` skill.
 - Cheapest model that gets it right; reading and summarising go to free models via `offload`.
 

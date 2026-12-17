@@ -4,17 +4,23 @@
 
 ## Current priority: the golden battle (set 2026-12-13)
 
-The game's systems are far ahead of its look: mannequins and shape-built enemies on a green field. So new gameplay systems are frozen (run, shop, back row, support stay as they are) until one battle looks and feels like a finished game. **The freeze holds: no new waves, bosses or systems.** How the work is run: `.claude/skills/production-director/SKILL.md`. Current state and next item: `docs/STATE.md`. Polish list: `docs/polish-checklist.md`.
+The goal: one complete battle, with effects, sound and animation, no less polished than a working Star Rail battle. After that only the character pipeline and the roguelike run are left. The game's systems are far ahead of its look: shape-built enemies on a green field. So new gameplay systems are frozen (run, shop, back row, support stay as they are) until one battle looks and feels like a finished game. **The freeze holds: no new waves, bosses or systems.** How the work is run: `.claude/skills/production-director/SKILL.md`. Current state and next item: `docs/STATE.md`. Polish list: `docs/polish-checklist.md`.
 
-| Phase | What it delivers | Status |
+**Re-planned 2026-12-17, picture first.** Phases C and D are now four milestones. The list of items, the picks for heroes, enemies and stage, and the owner's gates are in `docs/research/BUILD-ORDER.md`.
+
+| Step | What it delivers | Status |
 |---|---|---|
-| A Direction (owner, no AI) | `docs/art/target.md` filled in, 5 to 10 reference stills in `docs/art/reference/`, the beat sheet for one attack | done (2026-12-13) |
-| B Make the battle tunable | One Opus planning session writes `docs/specs/07-golden-stage.md`: split `battle.gd` into a cue player, a camera director, a HUD scene and a boss presentation; one AnimationPlayer sequence per move archetype with call-method cue tracks (contact, hitstop(tier), shake(tier), vfx, sfx, cam(shot)). Tuning tools come FIRST: slow motion keys (0.25x and 0.1x), replay last action, pause and single-step, debug sliders for hit-stop, shake and blend. One hit-stop system, not two. Overlapping beats. Plan: `docs/specs/07-golden-stage.md` (six jobs) | **in progress** |
-| C One perfect attack | One hero, one enemy, one basic attack. The owner tunes it by playing; the AI fills gaps, one item per session | planned |
-| D The golden battle | Copy the sequence to the other archetypes, then ultimate, enemy turn, defeat, victory, next wave | planned |
-| E Prove the swap | A second backdrop and a second ready character with zero code change. Only then unfreeze the run and shop | planned |
+| A Direction | `docs/art/target.md`, reference stills, one beat sheet | done (2026-12-13) |
+| B Tunable battle | Clock, rehearsal, move timelines, camera director, F10 tuning panel, HUD scene (`docs/specs/07-golden-stage.md`) | done (2026-12-14) |
+| C Feel and look under Welt's basic attack | Items B01 to B25: hit-stop, shake, toon shader, outline, camera moves, effects, impact frames | built (2026-12-17); the owner's tuning is at gate 2 |
+| Milestone 1: the screenshot | Obsidian arena, real Star Rail enemies, low camera, dark HUD with real portraits. One still that could pass for a finished game | **next** |
+| Milestone 2: one full round | Sound mix, Welt's three moves, enemy turns, the break, the kill, voices | planned |
+| Milestone 3: the ultimate | Takeover, camera, face close-up, full-arena effects, loudest sound | started (`D02`) |
+| Milestone 4: the whole fight | Archer, Mydei and Saber finished too, entrance, victory, music. The owner plays it start to finish with nothing left to point at | Archer, Mydei, Saber started |
+| E1 Character pipeline | One command from the game files to a ready hero or enemy. Proof: a fifth hero, a fourth enemy and a second stage with no new game code | after the golden stage |
+| E2 The run | Unfreeze the node-map run: balance bot, economy, deeper combat, friend trial (`docs/research/digest/combat-run-later.md`) | after E1 |
 
-**Research feeds the phases (2026-12-14).** Fifteen research results are in `docs/research/results/`. They are advice to check, not decisions. The route from result to build is in `docs/research/README.md` ("After a result lands"); the ordered build list will be `docs/research/BUILD-ORDER.md`. Roughly: bug fixes and data tweaks (briefs 04, 07, 08, 09, 13, 14) before phase C; the look and effects (02, 05, 06) and the feel pieces (10, 11) during phase C; ultimates (12), enemy readability (15) and sound (03) in phase D.
+**Research is finished (2026-12-17).** All 30 results are read and boiled down to eight pages in `docs/research/digest/`. They are advice to check, not decisions.
 
 The golden-stage kit (what phase B builds):
 | Piece | What it is |

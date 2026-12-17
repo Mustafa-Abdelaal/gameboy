@@ -33,13 +33,21 @@ game?". Tests prove the rules; only captures prove the look.
 8. **Done means:** `tools/verify.sh` passes, visual-qa found nothing broken, one line is
    updated in `docs/STATE.md`, and the owner gets a short "play this, judge this" list.
 
+## Picture first (rule since 2026-12-17)
+
+Work goes in the order of `docs/research/BUILD-ORDER.md`'s four milestones. What fills the screen
+(stage, enemies, camera, HUD) comes before what fine-tunes it. An item that can't say what the
+owner will see or hear differently waits. Looks get one capture and one broken-thing check, no
+new tests. Items chain: commit one, start the next; the owner is needed at the four gates only.
+
 ## Session shape (the new workflow)
 
 - **One fresh session per shot-list item.** One item, with a done-check written before you start.
 - **Name the files to read in the prompt.** Don't make the session search or re-read big docs.
 - **Plan mode if the item touches more than 2 files.**
 - **After two failed corrections: `/clear`** and write one better prompt. Don't keep arguing.
-- **When done:** commit, update one line in `docs/STATE.md`, `/clear`.
+- **When done:** commit, one short line in `docs/STATE.md` (details at the bottom of
+  `docs/state-log.md`), `/clear`.
 - **Pick the model at the start; don't switch mid-session.**
 - **Doc updates only when status changes.** Decision records only for real choices. No new
   handoff files; `docs/STATE.md` replaces them.
@@ -62,9 +70,9 @@ game?". Tests prove the rules; only captures prove the look.
 
 Results in `docs/research/results/` are advice from background agents, and many are marked
 "not tried on the real game files". Never build straight from one. The route (full text in
-`docs/research/README.md`): four Sonnet digests by theme, one Opus session that writes
-`docs/research/BUILD-ORDER.md`, then one fresh session per build item. The item's first step is
-the "does it hold" check from the result's own "Next step". A bug with a known one-line fix or a
+`docs/research/README.md`): Sonnet digests by theme, one Opus session that writes
+`docs/research/BUILD-ORDER.md`, then one fresh context per build item. The item's first step is
+the "check first" in its row or digest. All 30 results are digested (2026-12-17). A bug with a known one-line fix or a
 data-only tweak is a quick win and skips the digest.
 
 ## Who does what (cheapest first)

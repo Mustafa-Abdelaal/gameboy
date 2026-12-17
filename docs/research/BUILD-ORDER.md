@@ -1,22 +1,134 @@
-# Build order (research round 1)
+# Build order
 
 > **Read this first**
-> This is the ordered to-do list that turns the 15 research results into work. Each item is one fresh session with a check that proves it's done. The disagreements between results are settled below, so nobody has to decide them again.
-> Next step: start a fresh session and say "Build item B01 from `docs/research/BUILD-ORDER.md`".
+> This is the to-do list for the golden stage: one battle as polished as Star Rail. Round 1 (B01 to B25) is done. On 2026-12-17 the last 15 research results were read and the rest was re-planned into four milestones, picture first.
+> Next step: start a fresh session and say "Build item M1.1 from `docs/research/BUILD-ORDER.md`". When it's committed, go straight on to the next one.
 
-Written 2026-12-14 by the planning session. Sources: the four digests in `docs/research/digest/` (pipeline, look, feel, tooling-design). Item codes (`B01`, `D03`) are defined in this file only.
+Written 2026-12-14, re-planned 2026-12-17. Sources: the eight digests in `docs/research/digest/`. Item codes (`M1.1`, `B01`, `D03`) are defined in this file only; codes such as `S1` or `U1` in a "Details" column are defined in the digest named beside them.
+
+## The golden stage: four milestones (set 2026-12-17)
+
+**The goal, in the owner's words:** one complete battle with all its effects, sound and animation, no less polished than a working Star Rail battle. After that, only two jobs are left: the character pipeline (to add heroes and enemies sideways) and the roguelike run.
+
+**Why the order changed.** Items B01 to B25 and D01 went fast (26 items, about 13 hours of actual work, spread over 65 hours). It felt slow because most of them fixed things under the surface, while the floor, the backdrop and the enemies, which fill most of the screen, were never on the list: the research about them wasn't read yet when this file was written. So the new rule is **picture first**: what fills the screen comes before what fine-tunes it.
+
+### The golden battle, decided
+
+| Part | Pick | Why |
+|---|---|---|
+| Heroes | Welt, Archer, Mydei, Saber. Welt leads: every new thing is built on him first | The owner asked for the other three to get everything Welt got (2026-12-17). This undoes the autonomous run's switch to Kael Ashbrand, who is still an orange mannequin |
+| Enemies | Three Antimatter Legion fighters: `AML_Minion02_00` (twin blades), `AML_Minion03_00` (floating, silver), and `AML_Elite01_00` as the big one | They're in the owner's reference still, the export is proven, and they have broken-state clips (`results/16b-monster-export-test.md`) |
+| Enemy numbers | Reuse the stats and rules of enemies that already exist. The two small ones carry 2 layers, the elite 3 | No new systems. With layers, the break moment (the enemy staggers and loses its turn) happens on screen |
+| Stage | The obsidian duel arena | It's the look in `docs/art/target.md`; shaders and numbers exist in `results/23-scratch/` |
+| Camera | The low idle shot (`idle_flat`) as the starting point | The art target asks for a low over-the-shoulder angle; today's shot looks down at the floor |
+
+### How to work through it
+
+- **Every item must change what the owner sees or hears**, except the few in "Speed first". If an item can't name the change, it waits.
+- **Tests only for rules and data.** For looks: one capture, one check for broken things, done. Tests were 43% of the code added in round 1.
+- **Chain the items.** When one is committed, start the next one; don't wait for the owner between items. The owner is needed only at the four gates.
+- **Two lanes at once.** Lane 1 (stage, enemies, HUD, sound, ultimate) and lane 2 (Archer, Mydei, Saber). Commit by explicit path.
+- **Sizes** are small, medium or large. In round 1 an average item took about 30 minutes of work, and the largest about 2 hours; the old "agent hours" were far too high.
+
+### Speed first (do these before or beside milestone 1)
+
+| Code | Item | Details | Size |
+|---|---|---|---|
+| T1 | Faster pictures: skip drawing the frames before the wanted moment, and make the same command give the same picture. About 41 s down to 8 s per still in the research test. The saved patch no longer applies; redo it by hand. Wait until `D02` is committed (same files) | `digest/speed-and-tools.md`, item 3 | medium |
+| T2 | The F10 panel replays the move by itself after a slider is released, and can loop it. Needed before gate 1's tuning | `digest/speed-and-tools.md`, item 4 | medium |
+| T3 | Block `git add -A`, `git add .` and `git commit -a` in the project settings, since sessions share this folder | `digest/speed-and-tools.md`, item 2 | small |
+
+### Milestone 1: the screenshot
+
+Done when one still of the battle, HUD included, could pass for a finished game.
+
+| Code | Item | Details | Size | Done when |
+|---|---|---|---|---|
+| M1.1 | Obsidian floor, night sky and light; rehearsal moves off the marsh | `digest/stage-enemies-characters.md`, S1 | medium | Capture of Welt on the new floor |
+| M1.2 | First enemy in the game: `AML_Minion03_00`, with toon shader, outline, and idle, hit, attack, broken and death clips. Extend the export script to take monster folders. **Check first:** its `.anim` clips play on the model without twisting | `results/16b-monster-export-test.md` | large | It replaces the box robot in rehearsal and plays all five |
+| M1.3 | The other two enemies the same way | same | medium | Three enemies in one capture |
+| M1.4 | The golden encounter (`content/encounters/golden.tres`: three enemies, new stage) that rehearsal can also load, and the low idle camera | `idle_flat.tres`; B20's framing test | small | Capture beside the Star Rail reference still; framing test passes |
+| M1.5 | Arena and backdrop: raised disc, gold-capped pylons, dark shards and spires, floating light rings | stage digest, S2 | medium | Wide capture shows depth, nothing inside the battle circle |
+| M1.6 | HUD look: dark cut-corner panels, Saira font, no text under 18 px | `digest/sound-ui.md`, U1 and U2 | large | Before and after captures |
+| M1.7 | Real faces: hero and enemy portraits and skill icons from the game files, in the cards, turn order and action buttons | `results/16b-monster-export-test.md`, "Also found" | small | No letter circles left |
+
+**Gate 1 (owner, 10 minutes):** look at the still. Say what still looks cheap. Pick the idle camera.
+
+### Milestone 2: one full round
+
+Done when a hero's turn and an enemy's turn both look and sound finished.
+
+| Code | Item | Details | Size | Done when |
+|---|---|---|---|---|
+| M2.1 | Sound mix: limiter, music down, hits get louder by weight, smooth dip under big moments | sound digest, S1 | medium | Every light hit is heard over the music; nothing clips |
+| M2.2 | Welt's light and heavy moves get their own timing, camera and effects. Today both timelines are copies of the basic attack's | `results/02-vfx-decode/`, `SceneFx` | large | Each move reads differently in a capture strip |
+| M2.3 | Enemy turns: a short wind-up the player can read (looks only, no new charge rule), attack clip, camera from the hero's side, hit effect, the hero reacts | `docs/art/target.md` pace budget (1.2 to 1.5 s) | large | Both small enemies and the elite attack this way |
+| M2.4 | The break moment: stagger clip, short slow motion, loud sound, the enemy stays down until it recovers | combat digest, G1 | medium | Capture strip of a break |
+| M2.5 | The kill: death clip, dissolve, last-hit slow motion | `docs/polish-checklist.md` | medium | No enemy sinks into the floor any more |
+| M2.6 | Enemy sounds and Welt's voice lines from the game files, with a Voice channel. **Check first:** his voice events can be found in the voice pack (never tried) | sound digest, V1 | large | Welt speaks on skill and ultimate |
+| M2.7 | Damage numbers in the new font, and a "Blocked" pop for 0-damage hits | sound digest, U4; combat digest, G3 | small | Readable over bright effects |
+
+**Gate 2 (owner, about 1 hour):** tune Welt's three moves with the F10 panel (this is the old `O1` and `O3`), and play a few rounds.
+
+### Milestone 3: the ultimate
+
+Done when Welt's ultimate is the moment you'd show a friend.
+
+| Code | Item | Size |
+|---|---|---|
+| D02 | Party ultimates on the cue player (being built 2026-12-17) | medium |
+| D03 | Takeover: HUD gone, stage goes dark, gold spotlight, speed lines, wipe. Includes the music dip so the ultimate is the loudest thing in the fight | large |
+| D04 | Three camera moves: face close-up, sweep, impact | medium |
+| D05 | Live close-up of the face | small |
+| D08 | Face expressions (`Emo_*` clips), so the close-up isn't a frozen face. Moved up, because `D05` needs it | large |
+| M3.1 | Welt's own ultimate effects at full loudness, from his decoded effect files | large |
+| D06 | Target slow motion after the big hit | small |
+| D07 | Skip button, and a short version after the first time | medium |
+
+**Gate 3 (owner, 30 minutes):** play the ultimate, tune it.
+
+### Milestone 4: the whole fight
+
+Done when the owner plays the battle from start to victory and has nothing left to point at.
+
+| Code | Item | Size |
+|---|---|---|
+| M4.1 | Archer, Mydei and Saber get the toon look, outline, weapon and cloth (lane 2, already started) | large, three times |
+| M4.2 | Their effects, sounds, voice and ultimates, one hero per item | large, three times |
+| M4.3 | Battle start: enemies arrive with their entrance clips, camera sweeps in, HUD slides on | medium |
+| M4.4 | Victory: the music ends cleanly, jingle, victory poses, result panel | medium |
+| M4.5 | Music: try Star Rail's battle music; if it can't be pulled out, keep today's loop | medium |
+| M4.6 | Action buttons, bars and target marks in the new HUD style; shapes as well as colours | medium |
+| D13 | Heads turn toward who they hit or who hits them | medium |
+| D14 | Frame-time check on the owner's graphics card (`O2`, 5 minutes), then fix what's slow | medium |
+
+**Gate 4 (owner):** play it three times, write down everything that bothers you. One round of fixes, then one more. Then the golden stage is **done**.
+
+### After the golden stage
+
+1. **Character pipeline.** One command takes a Star Rail hero or enemy from the game files to ready. Proof: a fifth hero and a fourth enemy with no new game code. 90 enemies have a complete clip set, so variety won't be the limit.
+2. **The run.** Order in `digest/combat-run-later.md`: fix the balance bot first, then the economy, then deeper combat (weaknesses, turn shifting), then the friend trial.
+
+### What happened to the other phase D items
+
+| Code | Was | Now |
+|---|---|---|
+| D01 | Lighting presets | done |
+| D09 | Sound timeline from the datamine | Later, with the character pipeline. For Welt, placing sounds by ear is enough |
+| D10 | Sound variety kept on export | Later, with the character pipeline |
+| D11 | Plated Sentinel, enemy colours | Later. The Sentinel isn't in the golden battle any more, and real enemies bring their own colours |
+| D12 | Role badge on enemy nameplates | Later, with deeper combat |
+| D15 | Smoother blending into hit clips | Only if the owner finds hit reactions late |
 
 ## How to use this list
 
-- **One item per fresh session.** Start the session with: "Build item `<code>` from `docs/research/BUILD-ORDER.md`. Read the digest it names first." Then `/clear` when it's committed.
-- **First step of every item:** the "does it hold" check from its digest. If the check fails, stop, write one line under "Results that were wrong" at the bottom of this file, and tell the owner.
-- **Model per item** is in the table: Sonnet (`implementer`) by default, Opus (`implementer-hard`) for two items only, Haiku (`test-runner`, `visual-qa`) for running checks and looking at captures. The session the owner opens runs on Opus at high effort for every item, because it does the "does it hold" check and reads every diff.
-- **"High effort" in the Model column** means the session starts `implementer` with `effort: high` (it runs at medium by default). These are the big items that touch several files: `B03`, `B15`, `B18`, `B22`, `B24`.
-- **"Opus review" in the Model column** means a `code-reviewer` pass (Opus, independent) on the diff before the commit. Items: `B09`, `B15`, `B18`, `B25`.
-- **Last step of every item:** `tools/verify.sh` green, one line in `docs/STATE.md`, commit by explicit path.
+- **One item, one fresh context.** Start with: "Build item `<code>` from `docs/research/BUILD-ORDER.md`. Read the details it names first." To chain items, the main session hands each one to a fresh `implementer` and starts the next when it's committed.
+- **First step of every item:** the "check first" in its row or its digest. If the check fails, stop, write one line under "Results that were wrong" at the bottom of this file, and tell the owner.
+- **Model:** Sonnet (`implementer`) by default, with high effort for the large items. An independent Opus review (`code-reviewer`) only for `D02` and `D03`. `test-runner` runs the checks, `visual-qa` looks at captures. The session the owner opens reads every diff.
+- **Last step of every item:** `tools/verify.sh` green, one short line in `docs/STATE.md` (details go in `docs/state-log.md`), commit by explicit path.
 - **The number rule still holds:** every look or feel number an item adds goes in a `.tres` under `content/`, never in code.
 
-## Decisions settled here
+## Decisions settled in round 1
 
 These were the disagreements between research results. The owner asked the planning session to pick, so each is decided. All of them can be undone later.
 
@@ -37,8 +149,8 @@ These were the disagreements between research results. The owner asked the plann
 | Order of the bone helpers on one skeleton (hit blending, head look-at, squash, cloth) | **Hit blending, look-at, squash, cloth last**, set in one place in `combatant_view.gd` (`B09`) | Cloth must react to the final pose. |
 | Tonemap | **AgX** (`B06`), with before and after pictures for the owner | It stops bright spots clipping to flat white. Colours come out slightly less saturated; one value switches it back. |
 | How far to push the Star Rail toon look | **Body, hair and face shader first; ink outline only after the owner sees it** | The body shader is the biggest visible gain. The outline doubles the draw cost of every character. |
-| Hollow Sentinel identity | **Plated**: no shield layers, a flat cut of 30 (`D11`) | Then "use Heavy on the Sentinel" is a clear lesson. Today half the heroes prefer Light and half Heavy, so the player learns nothing. |
-| Enemy colours | **Bronze for grunts, steel blue for guards**, gold and white kept for heroes and the boss (`D11`) | Easy to change in the skin files. |
+| Hollow Sentinel identity (not in the golden battle since 2026-12-17) | **Plated**: no shield layers, a flat cut of 30 (`D11`) | Then "use Heavy on the Sentinel" is a clear lesson. Today half the heroes prefer Light and half Heavy, so the player learns nothing. |
+| Enemy colours (shape-built enemies only) | **Bronze for grunts, steel blue for guards**, gold and white kept for heroes and the boss (`D11`) | Easy to change in the skin files. |
 | Ultimate length | **Full version the first time in a battle, a short 2 s version after**, with a setting to always show the full one | Matches Star Rail and keeps repeat turns quick. |
 | Face close-up in ultimates | **Live 3D close-up of the model** | Nothing to draw, matches the reference stills. |
 | Sound timeline from a fan datamine (TurnBasedGameData) | **Use it**, pinned to one commit with a local copy | Guessing event names already fails for Mydei and Archer. |
@@ -50,7 +162,7 @@ Two digest claims turned out wrong while planning:
 - **"Only the owner can re-export Welt."** The export tool runs from WSL here (`hsr-export` skill), and the light maps, warm and cool ramps and material tables are already on disk in `C:\Users\Mustafa\Downloads\hsr\welt\avatar_00\textures`. Our pipeline only copied the colour images. `B14` copies the rest. Only the face shadow map may still need a search in the asset map.
 - **"The clip facts need the owner's PC."** The same folder holds Welt's 84 `.anim` files, so `B04` runs those searches itself.
 
-## Phase C: one perfect attack (Welt's basic attack)
+## Round 1, finished: B01 to B25 (Welt's basic attack)
 
 Sizes are agent hours. "Digest" is the page with the full item text and its "does it hold" check.
 
@@ -123,28 +235,6 @@ Sizes are agent hours. "Digest" is the page with the full item text and its "doe
 
 **Owner checkpoint 2** (`O3`, about an hour): the real phase C tuning session.
 
-## Phase D: the golden battle (after the owner calls Welt's basic attack done)
-
-| Code | Item | Digest | Model | Size |
-|---|---|---|---|---|
-| D01 | Lighting presets as data (`LightingPreset`), one owner for glow. **Done 2026-12-17** | look 10 | Sonnet | 4 |
-| D02 | Party ultimates on the cue player (refactor; nothing looks different) | feel: party ultimates | Sonnet | 2 |
-| D03 | Ultimate takeover: letterbox, dim by lighting preset, gold spotlight, wipe, music fade, speed lines | feel: takeover pieces; look 11 | Sonnet | 6 |
-| D04 | Ultimate camera shots as three camera-move files | feel: ultimate camera shots | Sonnet | 4 |
-| D05 | Face cut-in (live 3D close-up) | feel: face cut-in | Sonnet | 3 |
-| D06 | Target slow motion after the big hit (`slow` cue on the clock from `B09`) | feel: target slow motion | Sonnet | 1 |
-| D07 | Ultimate per-hero override file, skip button, short repeat version | feel: override and skip | Sonnet | 4 |
-| D08 | Face expression clips (`Emo_*`), so Welt's face moves in close-ups | pipeline: face clips, read every clip curve | Sonnet | 8 |
-| D09 | Sound: move sound timeline from TurnBasedGameData, voice packs in the resolver | pipeline: sound items | Sonnet | 5 |
-| D10 | Sound variety kept on export | pipeline: keep sound variety | Sonnet | 8 |
-| D11 | Hollow Sentinel plated; bronze and steel blue enemy colours (data only) | tooling-design 3, 4 | Sonnet | 2 |
-| D12 | Role badge on enemy nameplates | tooling-design 5 | Sonnet | 4 |
-| D13 | Head look-at toward who you hit or who hits you | feel: look-at head | Sonnet | 4 |
-| D14 | Graphics Low and High setting (after `O2`) | look 13 | Sonnet | 2 |
-| D15 | Hit inertialization, only if the owner finds hit reactions late | feel: hit inertialization | Sonnet | 8 |
-
-Enemy models wait for the open research brief 16 (enemy and creature models).
-
 ## Later: the second character and the pipeline (phase E)
 
 Not needed for the golden battle. Pick these up when a second hero goes through the pipeline: the FBX route straight into Godot, reading every clip curve with a drop report, the cane on the weapon bone, one command per character, spotting game updates, import self-checks, smaller clip libraries, 8 clips from free libraries, start-snap and gap checks, pillar and distortion effect layers, a sword user's effect dump, the godot-mcp-runtime trial.
@@ -157,16 +247,20 @@ Dropped: git-ignoring game files, the automatic physics-bone finder, the overlay
 
 | Code | What | When | Time |
 |---|---|---|---|
-| O1 | Play Welt in rehearsal (`tools/godot.sh run -- --rehearse=welt`, keys 1 to 4, R replays, F6 slow motion). Say what feels off. Try heavy hit-stop at 6 frames, then at 3 (F10 panel), keep the one you like | after `B13` | 20 min |
-| O2 | Measure frame time: run one battle and one ultimate with the Monitors tab open, note the GPU milliseconds | any time after `B06` | 5 min |
-| O3 | Phase C tuning: Welt's basic attack in rehearsal with the F10 panel until it feels finished. Save writes the numbers to the `.tres` files | after `B25` | 1 hour or more |
-| O4 | Optional: record a few Star Rail ultimates on your PC and run `beats.sh` from result 12 for real beat timings | before `D03` | 30 min |
+| O1 | Play Welt in rehearsal (`tools/godot.sh run -- --rehearse=welt`, keys 1 to 4, R replays, F6 slow motion). Say what feels off. Try heavy hit-stop at 6 frames, then at 3 (F10 panel), keep the one you like | gate 2 | 20 min |
+| O2 | Measure frame time: run one battle and one ultimate with the Monitors tab open, note the GPU milliseconds | any time, needed for `D14` | 5 min |
+| O3 | Phase C tuning: Welt's basic attack in rehearsal with the F10 panel until it feels finished. Save writes the numbers to the `.tres` files | gate 2 | 1 hour |
+| O4 | Optional: record a few Star Rail ultimates on your PC and run `beats.sh` from result 12 for real beat timings | before `D04` | 30 min |
 
 Picture choices come with the items that make them: AgX or not (`B06`), the toon look (`B15`), the outline (`B17`), the idle framing (`B20`). Each leaves two captures in `docs/research/captures/` for the owner to compare.
 
 ## Results that were wrong
 
 One line per wrong claim found while building, so the next item doesn't repeat it.
+
+- Result 16: "take Gnaw Sting (`SW_Minion01_02`) as the Mire Gnawer". It has only one battle clip of its own; see `results/16b-monster-export-test.md`. The same report's clip-name pattern also matches nothing.
+- Result 24: the saved capture patch no longer applies (checked 2026-12-17); redo it by hand, see `digest/speed-and-tools.md`.
+- The "agent hours" in this file: round 1 took about 13 hours of work for 26 items.
 
 - Result 10: "the camera director has no shake cap". It caps the count at 8; only the strength is uncapped.
 - Digests: "re-export Welt on the owner's PC". The textures are already exported; see "Decisions settled here".
