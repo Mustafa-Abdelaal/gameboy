@@ -48,7 +48,8 @@ Written 2026-12-17 from the owner's answers of that day. Slice codes (`G01`) are
 - Do: reproduce it first with each of the four heroes. Add a `return` beat and cue to the ultimate timeline. Check whether the clips also carry the body forward (only some ultimates are in the `in_place` lists in `pipeline/<id>/manifest.json`).
 - Done when: a test plays all moves of the four heroes and each hero ends on their home spot, also when the target dies mid-move and when the battle is restarted mid-move.
 
-**[ ] G02. Smooth in-between poses**
+**[x] G02. Smooth in-between poses**
+- Done 2026-12-18: inertialization in `game/battle/pose_inertializer.gd`; worst jump 0.80 m (old cross-fade) to 0.137 m; test `test_clip_switch_fade.gd`.
 - Who: opus/high (it touches every clip change). Size: large. Review: yes.
 - Read: `docs/research/results/13-animation-quality-and-retargeting.md` sections 3.1 and 3.2, `combatant_view.gd` (`_play_clip`, `_set_blend`, the bone-helper order), `content/animation_map/motion_smoothing.tres`.
 - Do: the new clip starts at once, and the difference between the old pose and the new one fades away over a few frames (the technique is called inertialization; result 13 tested a 40-line version that halved the snap). Hits still land on the same frame. Fade time grows with how far apart the poses are. All numbers go in `motion_smoothing.tres`. The helper runs before cloth, so coats react to the smoothed pose.

@@ -46,6 +46,8 @@ var _overlay_base := Color(1, 1, 1, 0)  # the phase tint the hit flash fades bac
 var _glow_light: OmniLight3D
 var _wobble: Tween
 var _smooth: MotionSmoothing  # blend times, interpolation, easing, hit-stop (content/animation_map/motion_smoothing.tres)
+var _inertia: PoseInertializer  # the clip switch fade (bone helper), or null when off or no skeleton
+var _queued_switch := false  # a queued clip took over last tick: tell the fade again this tick
 ## Set by the battle before setup(), for dust and similar bursts.
 var fx: EffectsPlayer
 ## When true (the game), `_process` runs this fighter's clock every frame. Tests turn it off
@@ -65,7 +67,7 @@ var _react_tweens: Array[Tween] = []
 ## Clip names tried after the skin's own and the config's, per kind.
 const SMOOTHING_PATH := "res://content/animation_map/motion_smoothing.tres"
 ## Bone helpers (skeleton modifiers) run in child order under the skeleton. Every helper goes
-## through `_add_bone_helper()`, which keeps this order: hit inertialization, look-at, squash,
+## through `_add_bone_helper()`, which keeps this order: the clip switch fade (inertialization), look-at, squash,
 ## and the cloth springs last (so cloth reacts to the final body pose).
 const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"squash", &"cloth"]
 const BONE_HELPER_META := &"bone_helper"
@@ -166,7 +168,13 @@ func _setup_model(model: Node3D) -> void:
 		if _skeleton != null:
 			_skeleton.modifier_callback_mode_process = Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_MANUAL
 		_smooth = load(SMOOTHING_PATH) as MotionSmoothing
+		if _smooth != null and _smooth.inertialize and _skeleton != null:
+			_inertia = PoseInertializer.new()
+			_inertia.name = "ClipSwitchFade"
+			_inertia.settings = _smooth
+			_add_bone_helper(_skeleton, _inertia, &"inertialization")
 		_anim.playback_default_blend_time = _smooth.blend_default if _smooth != null else _config.anim_blend
+		_set_blend(&"")
 		if _smooth != null:
 			for clip_name in _anim.get_animation_list():
 				_smooth.smooth_animation(_anim.get_animation(clip_name))
@@ -436,6 +444,7 @@ func _has_clip(kind: StringName) -> bool:
 func _play_idle() -> void:
 	if _has_clip(&"idle"):
 		_anim.play(_clips[&"idle"])
+		_switch_started()
 
 
 ## One-shot clip, then back to idle. No-op for capsules.
@@ -453,15 +462,26 @@ func _play_clip(clip: StringName, kind: StringName = &"attack") -> void:
 	_anim.play(clip)
 	if again:
 		_anim.seek(0.0, false)  # play() on the playing clip does nothing: restart it (still blends)
+	_switch_started()
 	if _has_clip(&"idle"):
 		_set_blend(&"idle")  # the settle back to idle
 		_anim.queue(_clips[&"idle"])
 
 
 ## Sets the blend time the next clip change uses, from the transition kind (data, not code).
+## With the clip switch fade on, every switch is instant and the fade smooths it instead.
 func _set_blend(kind: StringName) -> void:
 	if _anim != null and _smooth != null:
-		_anim.playback_default_blend_time = _smooth.blend_for(kind)
+		_anim.playback_default_blend_time = 0.0 if _inertia != null else _smooth.blend_for(kind)
+
+
+## Tells the clip switch fade that the AnimationPlayer just changed clips. `settle` = the queued
+## idle took over after a move (the only queued clip).
+func _switch_started(settle := false) -> void:
+	if not settle:
+		_queued_switch = false  # a new clip (a hit, say) replaced the idle handover: no settle fade
+	if _inertia != null:
+		_inertia.switch_started(settle)
 
 
 ## Kill callback: plays `clip` (`library/clip`) once, then back to idle. Returns a Tween that
@@ -614,7 +634,17 @@ func tick(dt: float) -> void:
 	if step <= 0.0 or _anim == null:
 		_update_face_shadow()
 		return
+	if _queued_switch:
+		_queued_switch = false
+		_switch_started(true)  # the queued clip's first pose arrives in this advance (see below)
+	var clip_before := _anim.current_animation
 	_anim.advance(step)
+	if _anim.current_animation != clip_before:
+		# A queued clip (the settle back to idle) took over inside advance(). Godot names it at
+		# once but still shows the old clip's last pose this frame; its own pose comes with the
+		# next advance. Fade from both frames: the second one holds the real gap.
+		_switch_started(true)
+		_queued_switch = true
 	_advance_wind(step)
 	if _skeleton != null:
 		_skeleton.advance(step)
@@ -1012,6 +1042,7 @@ func play_defeat(hit_info: Dictionary = {}) -> Tween:
 		var clip: StringName = mapped_death if mapped_death != &"" else _clips[&"defeat"]
 		_set_blend(&"defeat")
 		_anim.play(clip)
+		_switch_started()
 		_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
 		# Models play the clip instead of sinking; wait for it, then hide.
 		tween.tween_interval(maxf(_config.defeat_duration, _anim.get_animation(clip).length))
