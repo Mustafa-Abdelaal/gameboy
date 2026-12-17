@@ -52,3 +52,4 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - 2026-12-18: P07 Mydei's ultimate plays Ani_Skill22 and his signature plays Ani_Passive, so heavy, ultimate and signature each have their own clip.
 - 2026-12-18: P08 (Saber half): Saber's skirt, ribbons and hair run as spring bones from `pipeline/saber/cloth.json` via `tools/pipeline/cloth_setup.py`; Archer and Mydei still to do.
 - 2026-12-18: P08 done: Saber, Archer and Mydei cloth run as spring bones (`pipeline/<id>/cloth.json` + `tools/pipeline/cloth_setup.py`); colliders for Archer and Mydei are Saber's scaled, untuned.
+- 2026-12-18: P13 Flame Reaver exported (tall hooded figure, silver spikes, staff; 38 clips, 20 skill); look at `docs/research/results/29-flame-reaver/model.png` and its README.

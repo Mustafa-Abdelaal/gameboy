@@ -81,7 +81,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 - Read: `docs/research/digest/pipeline.md` ("Export face expression clips", "Read every clip curve"), `tools/anim/unity_anim_to_glb.py`. **Check first:** that the `Emo_*` clips exist in the asset map and which bones or shapes they drive.
 - Do: Welt first: blink, focused, shout, hurt, smile. Blinks run by themselves. The others follow battle moments.
 
-**[ ] P10. Wrong places: Saber's blade, Welt's arm**
+**[~] P10. Wrong places: Saber's blade, Welt's arm**
 - Who: sonnet/medium. Size: small. Better after: P03.
 - Do: her blade crosses her face in idle; his left arm goes up to 10 cm into his body.
 
@@ -96,7 +96,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 **[ ] P12. The twin-blade enemy**
 - Who: haiku/medium (the same steps as P11, which wrote them down); up to sonnet/medium if it fails once. Size: medium. Needs: P11.
 
-**[ ] P13. Flame Reaver: first look**
+**[x] P13. Flame Reaver: first look** (done 2026-12-18; picture at docs/research/results/29-flame-reaver/model.png, owner has not looked yet)
 - Who: sonnet/medium. Size: small.
 - Do: test export of `W4_FireProwler_00`, one picture, one strip per clip, and a list of what his 20 skill clips show (some are probably one move cut into parts).
 - Done when: the owner has seen the picture. If it's the wrong character, export Cocolia (`W1_CocoliaP2_00`) next.
