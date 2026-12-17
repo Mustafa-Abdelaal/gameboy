@@ -107,6 +107,37 @@ const FPS := 30  # tune-ok
 ## Frames the ultimate hit takes to push the model back.
 @export var ultimate_knockback_frames: int
 
+## Impact frame (B25): black fighters on white paper for a moment, on the biggest hits. ImpactFrame draws it.
+@export_group("Impact frame")
+@export var impact_on_crit: bool = true
+@export var impact_on_kill: bool = true
+## The last hit of an ultimate.
+@export var impact_on_ultimate_finisher: bool = true
+## How many frames it shows.
+@export_range(1, 6) var impact_frames: int = 2  # tune-ok
+@export var impact_ink: Color = Color.BLACK  # tune-ok
+@export var impact_paper: Color = Color.WHITE  # tune-ok
+## Radial lines around the hit. Distances are shares of the screen height, widths shares of one line's slot.
+@export_range(0, 300) var impact_line_count: int  # tune-ok
+## How far from the hit the nearest lines start, and how much further a line may start at random.
+@export_range(0.0, 1.0) var impact_line_inner: float
+@export_range(0.0, 1.0) var impact_line_start_spread: float
+## The thinnest line, and how much wider a line may be at random.
+@export_range(0.0, 1.0) var impact_line_width: float
+@export_range(0.0, 1.0) var impact_line_width_spread: float
+## The length over which a line's inner end fades in.
+@export_range(0.01, 1.0) var impact_line_fade: float = 0.08  # tune-ok
+
+## Photosensitivity limits. FlashLimiter holds them to a safe range in code as well.
+@export_group("Flash safety")
+## Real seconds from the end of one large flash (impact frame, full-screen flash, big burst) to the start of the next.
+@export_range(0.34, 2.0) var flash_min_gap: float = 0.34  # tune-ok
+## How strong a white body flash is when the last one began less than that gap ago (a share of its full strength).
+@export_range(0.0, 0.5) var flash_repeat_strength: float  # tune-ok
+## How strong the hit pops and the bursts are when the player switched flashes off, and how strong a big burst
+## is when the limit refuses it (a share of their full strength).
+@export_range(0.0, 0.5) var flash_off_strength: float  # tune-ok
+
 
 ## The tier of one landed hit (see the order in the class comment).
 func tier_for(is_kill: bool, is_ultimate: bool, is_crit: bool, is_heavy_move: bool, hit_tier: int) -> Tier:
@@ -271,6 +302,15 @@ func knockback_return_seconds() -> float:
 	return float(knockback_return_frames) / float(FPS)
 
 
+## True when a landed hit of this sort gets an impact frame.
+func wants_impact(is_kill: bool, is_ultimate_finisher: bool, is_crit: bool) -> bool:
+	return (is_kill and impact_on_kill) or (is_ultimate_finisher and impact_on_ultimate_finisher) or (is_crit and impact_on_crit)
+
+
+func impact_seconds() -> float:
+	return float(impact_frames) / float(FPS)
+
+
 ## The tier called `tier_name` (light, heavy, crit, kill, ultimate), or -1.
 static func tier_from_name(tier_name: StringName) -> int:
 	return Tier.keys().find(String(tier_name).to_upper())
@@ -306,4 +346,19 @@ func validate() -> PackedStringArray:
 			out.append("feedback: knockback of tier %s must not be negative" % tn)
 		if knockback_frames_of(tier) < 1:
 			out.append("feedback: knockback frames of tier %s must be at least 1" % tn)
+	if impact_frames < 1:
+		out.append("feedback: impact_frames must be at least 1")
+	if not flash_min_gap >= FlashLimiter.SAFE_GAP:
+		out.append("feedback: flash_min_gap must be at least %s seconds (photosensitivity limit)" % FlashLimiter.SAFE_GAP)
+	for strength: float in [flash_repeat_strength, flash_off_strength]:
+		if not (strength >= 0.0 and strength <= FlashLimiter.SAFE_SOFT):
+			out.append("feedback: flash_repeat_strength and flash_off_strength must be between 0 and %s (photosensitivity limit)" % FlashLimiter.SAFE_SOFT)
+	if impact_ink.a < 1.0 or impact_paper.a < 1.0:
+		out.append("feedback: impact_ink and impact_paper must be opaque")
+	if impact_ink.get_luminance() >= impact_paper.get_luminance():
+		out.append("feedback: impact_ink must be darker than impact_paper")
+	if impact_line_count < 0 or impact_line_inner < 0.0 or impact_line_start_spread < 0.0 or impact_line_width < 0.0 or impact_line_width_spread < 0.0:
+		out.append("feedback: the impact_line numbers must not be negative")
+	if impact_line_fade <= 0.0:
+		out.append("feedback: impact_line_fade must be above 0")
 	return out

@@ -195,6 +195,7 @@ func hit(ev: BattleEvent) -> void:
 		await get_tree().process_frame
 		if gen != _b._generation or _tl == null:
 			return
+	_b._impact_frame(ev)
 	if not _use_clip and idx > 0:
 		var actor: CombatantView = _b.views[ev.source.key]
 		actor.play_attack(false, ev.move.id, idx, ev.move)  # the next shot of a multi-hit move without marks
@@ -330,4 +331,4 @@ func _vfx(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, target: Comba
 		weight = EffectsPlayer.Weight.ULTIMATE
 	elif ev.move != null and ev.move.kind == MoveData.Kind.HEAVY:
 		weight = EffectsPlayer.Weight.HEAVY
-	await _b.fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0), false)
+	await _b.fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0), false, not _b._wants_impact(ev))

@@ -67,6 +67,7 @@ var _autoplaying := false
 var _run_autoplayed := false  # automatic runs never touch the saved best result
 var _fast := false
 var _clock: BattleClock
+var _impact: ImpactFrame
 var _clock_label: Label
 ## Combatant.key -> HeroCard
 var _move_total := 0
@@ -118,6 +119,7 @@ var _rehearse_last := ""  # the last move key pressed in rehearsal: basic, light
 var _rehearse_pending := ""  # a move to play as soon as the fresh battle has started
 const REHEARSE_ARG := "--rehearse="
 const REHEARSE_MOVE_ARG := "--rehearse-move="
+const REHEARSE_CRIT_ARG := "--rehearse-crit"  # every hit of the practising hero that can crit does
 const REHEARSE_KEYS := {KEY_1: "basic", KEY_2: "light", KEY_3: "heavy", KEY_4: "ultimate"}
 const REHEARSE_KINDS := {"basic": MoveData.Kind.BASIC, "light": MoveData.Kind.LIGHT, "heavy": MoveData.Kind.HEAVY}
 var _target_mode := false  # the player picked an action on purpose, so Escape backs out of it
@@ -137,6 +139,10 @@ func _ready() -> void:
 	_clock.name = "Clock"
 	add_child(_clock)
 	_clock.changed.connect(_on_clock_changed)
+	_impact = ImpactFrame.new()
+	_impact.name = "ImpactFrame"
+	_impact.setup(fx, _camera)
+	add_child(_impact)
 	_cues = CuePlayer.new()
 	_cues.name = "Cues"
 	add_child(_cues)
@@ -407,7 +413,10 @@ func _rehearsal_sim() -> BattleSim:
 	if encounter != null:
 		enemies.assign(encounter.enemies)
 	var seed_value := content.sandbox().rng_seed
-	return BattleSim.new([content.character(_rehearse_id)], enemies, content.balance(), seed_value)
+	var practice := BattleSim.new([content.character(_rehearse_id)], enemies, content.balance(), seed_value)
+	if REHEARSE_CRIT_ARG in OS.get_cmdline_user_args():
+		practice.party[0].crit_chance = 1.0
+	return practice
 
 
 ## Plays the start of the fresh battle, then the move that was asked for (if any).
@@ -664,6 +673,8 @@ func play_again() -> void:
 ## Builds the stage for the run's next wave. Heroes keep HP, energy and upgrades.
 func _start_wave() -> void:
 	_generation += 1
+	_impact.stop()  # before the fighters go
+	FlashLimiter.keep_room(false)
 	_hub.set_ducked(false)
 	_sfx(&"wave_start")
 	_choosing = false
@@ -731,6 +742,7 @@ func _start_wave() -> void:
 	_stage_refresh()
 	_director.show_turn(null, false)
 	fx.warm_up(_effect_styles_in_battle())
+	_impact.warm_up(views.values())
 
 	if autoplay_actions >= 0:
 		_autoplay_left = autoplay_actions
@@ -1085,6 +1097,7 @@ func _present(ev: BattleEvent) -> void:
 			_cur_source = ev.source
 			_stage_action(ev)
 			var is_ult := ev.move != null and ev.move.kind == MoveData.Kind.ULTIMATE
+			FlashLimiter.keep_room(false)  # an earlier ultimate may have ended before its last hit
 			var own_swing := _own_sound(ev.source, ev.move, true)
 			if is_ult and own_swing.is_empty():
 				_sfx(&"ultimate_blast")
@@ -1103,7 +1116,9 @@ func _present(ev: BattleEvent) -> void:
 						await fx.ultimate_cinematic(_style_for(ev.source, ev.move), ev.source.display_name, uv.global_position, uv.chest_position(), Color(0, 0, 0, 0), uv)  # tune-ok
 						if gen != _generation:
 							return
+						_keep_finisher_room(ev)
 					else:
+						_keep_finisher_room(ev)  # no cinematic: the opening flash would be too close to the hits
 						fx.ultimate(_style_for(ev.source, ev.move), uv.global_position, uv.chest_position())
 			if not own_swing.is_empty():
 				_sfx(own_swing)
@@ -1192,6 +1207,7 @@ func _present(ev: BattleEvent) -> void:
 			_sfx(&"enemy_growl")
 			_spawn_unit(ev.target, _enemy_middle, config.enemy_center, config.enemy_slot_spacing, config.party_center)
 			_update_wave_label()
+			_impact.warm_up([views[ev.target.key]])
 			_pop_in(ev.target)
 		BattleEvent.Type.BOSS_PHASE_STARTED:
 			await _present_phase(ev)
@@ -1442,7 +1458,41 @@ func _damage_feedback(ev: BattleEvent, marked: bool) -> void:
 	await _hit_effects(ev, marked)
 	if gen != _generation:
 		return
+	_impact_frame(ev)
 	await views[ev.target.key].flash(AnimationResolver.event_context(ev), _hit_tier(ev, ev.move)).finished
+
+
+## The impact frame of a landed hit that wants one. Called once per hit at its contact.
+func _impact_frame(ev: BattleEvent) -> void:
+	if not _wants_impact(ev):
+		return
+	var at := _camera.unproject_position((views[ev.target.key] as CombatantView).chest_position())
+	var finisher := _is_finisher(ev)
+	_impact.play(config.feedback, views.values(), at / get_viewport().get_visible_rect().size, finisher)
+	if finisher:
+		FlashLimiter.keep_room(false)
+
+
+## True when this landed hit asks for an impact frame: a crit, a kill or the last hit of an ultimate
+## (FeedbackLibrary.wants_impact). Inside an ultimate only its last hit asks, so an early crit or kill can't
+## take the moment from it. Never while autoplaying fast. Such a hit has no screen flash of its own, not even
+## when the impact frame is refused.
+func _wants_impact(ev: BattleEvent) -> bool:
+	if fx.fast or config.feedback == null or not views.has(ev.target.key):
+		return false
+	var finisher := _is_finisher(ev)
+	if not finisher and ev.move != null and ev.move.kind == MoveData.Kind.ULTIMATE:
+		return false
+	return config.feedback.wants_impact(ev.value <= 0, finisher, ev.is_crit)
+
+
+func _is_finisher(ev: BattleEvent) -> bool:
+	return ev.move != null and ev.move.kind == MoveData.Kind.ULTIMATE and ev.hit_index >= ev.move.hit_count() - 1
+
+
+## The ultimate `ev` starts hitting: the flash limiter keeps room for the impact frame of its last hit.
+func _keep_finisher_room(ev: BattleEvent) -> void:
+	FlashLimiter.keep_room(not fx.fast and config.feedback != null and config.feedback.impact_on_ultimate_finisher and ev.move.hit_count() > 0)
 
 
 ## The number part of a landed hit: damage number, HP bars (tag and card), boss bar, move total.
@@ -1529,7 +1579,7 @@ func _hit_effects(ev: BattleEvent, marked := false) -> void:
 		await _wait(config.shot_windup)  # let the aim pose show
 		if gen != _generation:
 			return
-	await fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0))
+	await fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0), true, not _wants_impact(ev))
 
 
 ## Hit-stop: holds the attacker's and the target's bodies for the length of this hit's tier

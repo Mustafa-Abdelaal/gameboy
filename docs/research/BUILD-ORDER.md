@@ -119,7 +119,7 @@ Sizes are agent hours. "Digest" is the page with the full item text and its "doe
 
 | Code | Item | Digest | Model | Size | Done when |
 |---|---|---|---|---|---|
-| B25 | Stencil impact frame on crits, kills and ultimate finishers; a settings switch to turn flashes and impact frames off; at most one per 0.33 s. If the paper comes out grey or the first show stalls over 100 ms, switch to the compositor route | feel: stencil impact frame, off switch; look section 3 | **Opus**, Opus review | 8 | Capture of Welt's crit: black fighters on white paper for 2 frames |
+| B25 | **Done 2026-12-17** Stencil impact frame on crits, kills and ultimate finishers; a settings switch to turn flashes and impact frames off; one shared limit for every large flash: the next may start 0.34 s after the last one ended. If the paper comes out grey or the first show stalls over 100 ms, switch to the compositor route (neither happened, so it stayed on the stencil); captures in `docs/research/captures/b25/` | feel: stencil impact frame, off switch; look section 3 | **Opus**, Opus review | 8 | Capture of Ashbrand's basic attack as a crit (`--rehearse-crit`): black fighters on white paper for 2 frames |
 
 **Owner checkpoint 2** (`O3`, about an hour): the real phase C tuning session.
 

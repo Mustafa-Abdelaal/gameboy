@@ -897,6 +897,16 @@ func flash(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT) ->
 		hold = lib.flash_hold_seconds(tier)
 		fade = lib.flash_fade_seconds(tier)
 		bright = lib.flash_brightness
+	if not SaveStore.flashes_on():  # the player's switch: no white, but the same hit clip and the same length
+		if _material == null:
+			play_hit(hit_info)
+		tween.tween_interval(hold + fade)
+		return tween
+	var strength := 1.0
+	if not FlashLimiter.full_body_flash(lib.flash_min_gap if lib != null else 0.0):  # white again too soon: softer
+		strength = FlashLimiter.soft(lib.flash_repeat_strength if lib != null else 0.0)
+		alpha *= strength
+		bright = 1.0  # an HDR white would still look white at a low alpha
 	var hot := Color(_config.hit_flash_color.r * bright, _config.hit_flash_color.g * bright, _config.hit_flash_color.b * bright)
 	if _material == null:
 		play_hit(hit_info)
@@ -919,10 +929,20 @@ func flash(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT) ->
 		if not toon and _overlay == null:
 			tween.tween_interval(fade)
 		return tween
-	_material.albedo_color = hot
+	_material.albedo_color = _base_color.lerp(hot, strength)
 	tween.tween_interval(hold)
 	tween.tween_property(_material, "albedo_color", _base_color, fade)
 	return tween
+
+
+## The meshes that are this fighter's body: the model or capsule with whatever it holds. Not the turn ring,
+## the blob shadow, status auras or the weapon trail.
+func body_meshes() -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	for mesh: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
+		if not mesh is WeaponTrail and not mesh.mesh is QuadMesh:
+			out.append(mesh)
+	return out
 
 
 ## Sets the hit flash amount (0 none .. 1 full) on every toon mesh.

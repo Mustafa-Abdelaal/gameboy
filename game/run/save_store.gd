@@ -9,6 +9,8 @@ const SAVE_PATH := "user://save.cfg"
 ## Tests set this to a temp path so they never touch the owner's save.
 static var path_override := ""
 
+static var _flashes := {}  # save path -> bool, so a hit never reads the file
+
 
 static func _path() -> String:
 	return path_override if not path_override.is_empty() else SAVE_PATH
@@ -36,6 +38,21 @@ static func save_settings(fullscreen: bool, size: Vector2i) -> void:
 	cfg.set_value("settings", "fullscreen", fullscreen)
 	cfg.set_value("settings", "window_width", size.x)
 	cfg.set_value("settings", "window_height", size.y)
+	cfg.save(_path())
+
+
+## The player's switch for flashes (the white hit flash, full-screen flashes and impact frames).
+## On unless switched off.
+static func flashes_on() -> bool:
+	if not _flashes.has(_path()):
+		_flashes[_path()] = bool(_open().get_value("settings", "flashes", true))
+	return _flashes[_path()]
+
+
+static func save_flashes(on: bool) -> void:
+	_flashes[_path()] = on
+	var cfg := _open()
+	cfg.set_value("settings", "flashes", on)
 	cfg.save(_path())
 
 

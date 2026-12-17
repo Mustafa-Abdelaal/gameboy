@@ -17,6 +17,9 @@ var director: CameraDirector
 var _camera: Camera3D
 var _config: BattlePresentationConfig
 var _flash_rect: ColorRect
+var _flash_tween: Tween
+var _open_flashes := 0  # layers of this player's large flash that are still on screen (see _claim_flash)
+var _layers_off := false  # an impact frame is showing
 var _vfx: VfxConfig
 var _cine_rect: ColorRect
 var _lines_rect: ColorRect
@@ -118,8 +121,9 @@ func camera_punch(power: float, dir := Vector3.ZERO) -> void:
 
 ## One hit landing: `from` is the muzzle (or the attacker's chest), `to` the
 ## target's chest, `feet` the target's feet. Waits for travelling effects (a glob).
-## `with_shake` false leaves the camera shake to a `shake` cue of a move timeline.
-func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: Weight, crit: bool, damage_share := 0.0, with_shake := true) -> void:
+## `with_shake` false leaves the camera shake to a `shake` cue of a move timeline. `with_flash` false drops a
+## crit's screen flash: the hit asks for an impact frame instead.
+func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: Weight, crit: bool, damage_share := 0.0, with_shake := true, with_flash := true) -> void:
 	if style == null:
 		return
 	var s := 1.0
@@ -170,7 +174,7 @@ func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: 
 			fx.global_position = to
 	var gain := 1.0
 	if _vfx != null:
-		_anime_hit(style, to, s, weight, crit, away, with_shake)
+		_anime_hit(style, to, s, weight, crit, away, with_shake, with_flash)
 		gain += _vfx.shake_damage_gain * minf(damage_share, _vfx.shake_share_cap)
 	if with_shake:
 		shake(style.shake * s * gain)
@@ -294,6 +298,9 @@ func _crescent() -> Texture2D:
 
 ## Bright billboard glow that grows a little and fades, plus a short light.
 func _flash(at: Vector3, color: Color, size: float, time: float, energy: float, light_color: Color) -> void:
+	if not SaveStore.flashes_on():
+		color.a *= _soft_strength()
+		energy *= _soft_strength()
 	var quad := MeshInstance3D.new()
 	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mesh := QuadMesh.new()
@@ -513,12 +520,52 @@ func _glob(style: EffectStyle, from: Vector3, to: Vector3) -> void:
 		ball.queue_free()
 
 
+## Asks FlashLimiter for a large flash that is on screen for `seconds` of game time. False: don't show it.
+## Everything asked for in the same frame is one flash, and it ends with its longest layer.
+func _claim_flash(seconds: float) -> bool:
+	if _warming or _layers_off or not SaveStore.flashes_on():
+		return false
+	if not FlashLimiter.begin(self, _config.feedback.flash_min_gap if _config != null and _config.feedback != null else 0.0):
+		return false
+	_open_flashes += 1
+	create_tween().tween_callback(_flash_layer_over).set_delay(seconds)
+	return true
+
+
+func _flash_layer_over() -> void:
+	_open_flashes -= 1
+	if _open_flashes == 0:
+		FlashLimiter.end(self)
+
+
+func _exit_tree() -> void:
+	FlashLimiter.end(self)
+
+
+## What is left of a bright effect when flashes are switched off, or of a big burst the limiter refused.
+func _soft_strength() -> float:
+	return FlashLimiter.soft(_config.feedback.flash_off_strength if _config != null and _config.feedback != null else 0.0)
+
+
 func _flash_screen(color: Color, time: float) -> void:
-	if _flash_rect == null or _warming:
+	if _flash_rect == null or not _claim_flash(time):
 		return
 	_flash_rect.color = color
-	var t := create_tween()
-	t.tween_property(_flash_rect, "color:a", 0.0, time)
+	_flash_tween = create_tween()
+	_flash_tween.tween_property(_flash_rect, "color:a", 0.0, time)
+
+
+## An impact frame takes the whole screen: the dim and the speed lines hide until it ends.
+func set_screen_layers_off(off: bool) -> void:
+	_layers_off = off
+	if _flash_rect == null:
+		return
+	if off:
+		if _flash_tween != null:
+			_flash_tween.kill()
+		_flash_rect.color.a = 0.0
+	for rect: ColorRect in [_cine_rect, _lines_rect]:
+		(rect.get_parent() as CanvasLayer).visible = not off
 
 
 # --- Anime look: impacts -----------------------------------------------------
@@ -526,7 +573,7 @@ func _flash_screen(color: Color, time: float) -> void:
 ## Layered impact on top of the kind's own effect: bright core, spiky star, shock ring facing the
 ## camera, shards thrown along `away`, speed lines, and for a crit a color-shifted burst, flash and
 ## camera punch. Light, heavy (or ultimate) and crit hits get more of each.
-func _anime_hit(style: EffectStyle, to: Vector3, s: float, weight: Weight, crit: bool, away: Vector3, with_punch := true) -> void:
+func _anime_hit(style: EffectStyle, to: Vector3, s: float, weight: Weight, crit: bool, away: Vector3, with_punch := true, with_flash := true) -> void:
 	var color := _vfx.crit_star_color if crit else style.color
 	var core := _vfx.crit_core_color if crit else style.core_color
 	var k := _view_scale(to)
@@ -545,7 +592,8 @@ func _anime_hit(style: EffectStyle, to: Vector3, s: float, weight: Weight, crit:
 		_slash(style, to, s * _vfx.cross_slash_scale, style.core_color)
 	# The punch (shake + field-of-view kick) is the old path: a timeline's shake cue owns the shake.
 	if crit:
-		_flash_screen(Color(_vfx.crit_core_color, _vfx.crit_flash_alpha), _vfx.crit_flash_time)
+		if with_flash:
+			_flash_screen(Color(_vfx.crit_core_color, _vfx.crit_flash_alpha), _vfx.crit_flash_time)
 		if with_punch:
 			camera_punch(_vfx.crit_punch, away)
 	elif big and with_punch:
@@ -610,8 +658,11 @@ func play_named_effect(effect_id: StringName, at: Vector3) -> void:
 	hit(style, at, at, at, Weight.HEAVY, false)
 
 
-## A hard-edged billboard that pops out fast and fades slowly.
-func _pop(at: Vector3, tex: Texture2D, color: Color, size: float, time: float, start: float) -> void:
+## A hard-edged billboard that pops out fast and fades slowly. `soft` = a big burst the flash limiter refused.
+## With flashes switched off every pop is as soft, so the hit can still be read.
+func _pop(at: Vector3, tex: Texture2D, color: Color, size: float, time: float, start: float, soft := false) -> void:
+	if soft or not SaveStore.flashes_on():
+		color.a *= _soft_strength()
 	var quad := MeshInstance3D.new()
 	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mesh := QuadMesh.new()
@@ -639,9 +690,9 @@ func _set_amount(value: float, mat: ShaderMaterial) -> void:
 	mat.set_shader_parameter("t", Time.get_ticks_msec() / 1000.0)  # tune-ok
 
 
-## Radial speed lines around a world point, fading out.
+## Radial speed lines around a world point, fading out. None when the player switched flashes off.
 func _lines_pulse(at: Vector3, color: Color, alpha: float, count: float, time: float) -> void:
-	if _lines_rect == null or _camera == null or _camera.is_position_behind(at):
+	if not SaveStore.flashes_on() or _lines_rect == null or _camera == null or _camera.is_position_behind(at):
 		return
 	var mat := _lines_rect.material as ShaderMaterial
 	mat.set_shader_parameter("center", _screen_uv(at))
@@ -683,16 +734,17 @@ func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, ch
 		await get_tree().create_timer(_vfx.ult_charge_time, true, false, false).timeout
 		if id != _cine_id:
 			return
+	var soft := not _claim_flash(_vfx.ult_burst_time * 1.3)  # the burst's slowest ring  # tune-ok
 	_flash_screen(Color(1, 1, 1, _vfx.ult_freeze_flash_alpha), _vfx.ult_freeze_flash_time)
 	if view != null and _config != null and _config.feedback != null:
 		view.freeze_body(_config.feedback.hitstop_seconds(FeedbackLibrary.Tier.ULTIMATE))
 	ultimate(style, feet, chest)
 	var behind := chest + (chest - _camera.global_position).normalized() * 0.6  # tune-ok
 	var star := _tex_star(_vfx.ult_star_points)
-	_pop(behind, star, style.color, _vfx.ult_burst_size, _vfx.ult_burst_time, 0.1)  # tune-ok
-	_pop(behind, star, style.core_color, _vfx.ult_burst_size * 0.45, _vfx.ult_burst_time * 0.8, 0.1)  # tune-ok
-	_pop(behind, _tex_ring(), style.color, _vfx.ult_burst_size * 1.3, _vfx.ult_burst_time, 0.1)  # tune-ok
-	_pop(behind, _tex_ring(), style.core_color, _vfx.ult_burst_size * 2.0, _vfx.ult_burst_time * 1.3, 0.1)  # tune-ok
+	_pop(behind, star, style.color, _vfx.ult_burst_size, _vfx.ult_burst_time, 0.1, soft)  # tune-ok
+	_pop(behind, star, style.core_color, _vfx.ult_burst_size * 0.45, _vfx.ult_burst_time * 0.8, 0.1, soft)  # tune-ok
+	_pop(behind, _tex_ring(), style.color, _vfx.ult_burst_size * 1.3, _vfx.ult_burst_time, 0.1, soft)  # tune-ok
+	_pop(behind, _tex_ring(), style.core_color, _vfx.ult_burst_size * 2.0, _vfx.ult_burst_time * 1.3, 0.1, soft)  # tune-ok
 	_cine_chest = chest
 	var size := get_viewport().get_visible_rect().size
 	var mat := _cine_rect.material as ShaderMaterial
@@ -704,7 +756,7 @@ func ultimate_cinematic(style: EffectStyle, hero_name: String, feet: Vector3, ch
 	mat.set_shader_parameter("tint_color", style.color)
 	mat.set_shader_parameter("tint_amount", 0.7)  # tune-ok
 	mat.set_shader_parameter("line_count", _vfx.ult_line_count)
-	mat.set_shader_parameter("line_alpha", _vfx.ult_line_alpha)
+	mat.set_shader_parameter("line_alpha", _vfx.ult_line_alpha if SaveStore.flashes_on() else 0.0)
 	mat.set_shader_parameter("amount", 0.0)
 	_cine_rect.visible = true
 	var h := _vfx.ult_banner_height
@@ -881,11 +933,12 @@ func boss_break(boss_view: Node3D, boss_key: String) -> void:
 	shards.explosiveness = 1.0
 	_add_temp(shards, chest, 1.0)  # tune-ok
 	shards.emitting = true
+	var soft := not _claim_flash(_vfx.ult_burst_time * 1.2)  # the ring below  # tune-ok
 	_flash_screen(Color(_vfx.break_color.r, _vfx.break_color.g, _vfx.break_color.b, _vfx.break_flash_alpha), _vfx.break_flash_time)
 	_ring(boss_view.global_position, _vfx.telegraph_color, _vfx.telegraph_aura_radius * 1.6, 0.5)  # tune-ok
 	var k := _view_scale(chest)  # a screen-facing burst, so it reads from the far camera
-	_pop(chest, _tex_star(_vfx.ult_star_points), _vfx.break_color, _vfx.telegraph_aura_radius * 3.0 * k, _vfx.ult_burst_time, 0.2)  # tune-ok
-	_pop(chest, _tex_ring(), _vfx.break_color, _vfx.telegraph_aura_radius * 4.5 * k, _vfx.ult_burst_time * 1.2, 0.1)  # tune-ok
+	_pop(chest, _tex_star(_vfx.ult_star_points), _vfx.break_color, _vfx.telegraph_aura_radius * 3.0 * k, _vfx.ult_burst_time, 0.2, soft)  # tune-ok
+	_pop(chest, _tex_ring(), _vfx.break_color, _vfx.telegraph_aura_radius * 4.5 * k, _vfx.ult_burst_time * 1.2, 0.1, soft)  # tune-ok
 	camera_punch(_vfx.crit_punch, Vector3.UP)
 	play_named_effect(&"boss_break", boss_view.global_position)
 	shake(_vfx.break_shake)

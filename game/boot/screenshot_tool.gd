@@ -20,6 +20,7 @@ extends Node
 ## engine's five PIPELINE_COMPILATIONS monitors) every frame for that many frames after the scene
 ## is in, and prints each frame where a count rose, with the effect nodes that appeared that frame
 ## (a SceneFx node marks a scene hit effect). Used by tools/pipeline_probe.sh (first-hit stall check, B08).
+## With `--times=1` it prints every frame's real milliseconds too, and marks the impact frames (B25).
 
 const DEFAULT_FRAMES := 10
 
@@ -279,7 +280,12 @@ func _run_pipelines(args: Dictionary) -> void:
 	var play_total := 0
 	for f in frames:
 		_added_this_frame = []
+		var t0 := Time.get_ticks_usec()
 		await RenderingServer.frame_post_draw
+		if args.has("times"):
+			var scene := get_tree().current_scene
+			var mark := " impact" if "_impact" in scene and scene._impact.is_showing() else ""
+			print("pipelines: frame %d took %.0f ms%s" % [f, (Time.get_ticks_usec() - t0) / 1000.0, mark])
 		var now := _pipeline_counts()
 		var rose := PackedStringArray()
 		for k in now:

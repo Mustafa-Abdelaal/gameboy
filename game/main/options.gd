@@ -6,6 +6,7 @@ extends Control
 signal closed
 
 @onready var _fullscreen: CheckBox = %FullscreenCheck
+@onready var _flashes: CheckBox = %FlashesCheck
 @onready var _sizes: OptionButton = %SizeOption
 @onready var _close: Button = %CloseButton
 var _hub: AudioHub
@@ -36,6 +37,8 @@ func _ready() -> void:
 	_add_slider("Master volume", _hub.master_volume, func(v: float) -> void: _hub.master_volume = v)
 	_add_slider("Music", _hub.music_volume, func(v: float) -> void: _hub.music_volume = v)
 	_add_slider("Effects", _hub.sfx_volume, func(v: float) -> void: _hub.sfx_volume = v)
+	_flashes.set_pressed_no_signal(SaveStore.flashes_on())
+	_flashes.toggled.connect(SaveStore.save_flashes)
 	_fullscreen.toggled.connect(_on_fullscreen_toggled)
 	_sizes.item_selected.connect(_on_size_selected)
 	_close.pressed.connect(close)

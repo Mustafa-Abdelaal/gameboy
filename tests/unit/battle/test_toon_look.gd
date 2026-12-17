@@ -9,6 +9,14 @@ const STEP := 1.0 / 60.0
 const WAIT_LIMIT_MS := 8000  # test limit, not a game number
 
 
+func before_test() -> void:
+	SaveStore.path_override = "user://test_toon_look.cfg"  # the owner may have flashes switched off
+
+
+func after_test() -> void:
+	SaveStore.path_override = ""
+
+
 func _make_view(character_path: String) -> CombatantView:
 	var data := load(character_path) as CharacterData
 	var view: CombatantView = VIEW_SCENE.instantiate()
