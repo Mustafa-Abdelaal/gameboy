@@ -243,14 +243,9 @@ extends Resource
 ## A crit starts in the start color and settles into its own over this many seconds.
 @export var number_crit_settle_time: float
 
-@export_group("Ground shadow and glow")
+@export_group("Ground shadow")
 @export var shadow_radius: float
 @export var shadow_alpha: float
-@export var glow_enabled: bool
-@export var glow_intensity: float
-@export var glow_strength: float
-@export var glow_bloom: float
-@export var glow_hdr_threshold: float
 
 @export_group("Named effects (boss hooks)")
 ## play_named_effect(id, position) looks the id up here. Used: boss_break (ring and dust when a charge shatters).

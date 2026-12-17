@@ -92,6 +92,9 @@ func refresh(dropped_edits := false) -> void:
 		_add_group("Hit-stop and shake (feedback.tres)", cfg.feedback, cfg.feedback, false)
 	if cfg.camera_rig != null:
 		_add_group("Camera rig (camera_rig.tres)", cfg.camera_rig, cfg.camera_rig, true)
+	var light: LightingPreset = _battle.lighting.base()
+	if light != null:  # the stage's own look; colours stay in the file (numbers only here)
+		_add_group("Lighting (%s)" % light.resource_path.get_file(), light, light, true)
 
 
 # --- Sections -------------------------------------------------------------------
@@ -380,6 +383,8 @@ func edit(root: Resource, res: Resource, field: String, value: Variant) -> void:
 		value = int(round(value))
 	res.set(field, value)
 	EffectsTuning.drop_caches(_effect_roots)  # a no-op unless an effect look is on show
+	if res is LightingPreset:
+		_battle.lighting.refresh()  # show the edit on the battle at once
 	_dirty[root] = true
 	_update_marker()
 

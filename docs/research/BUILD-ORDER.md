@@ -127,7 +127,7 @@ Sizes are agent hours. "Digest" is the page with the full item text and its "doe
 
 | Code | Item | Digest | Model | Size |
 |---|---|---|---|---|
-| D01 | Lighting presets as data (`LightingPreset`), one owner for glow | look 10 | Sonnet | 4 |
+| D01 | Lighting presets as data (`LightingPreset`), one owner for glow. **Done 2026-12-17** | look 10 | Sonnet | 4 |
 | D02 | Party ultimates on the cue player (refactor; nothing looks different) | feel: party ultimates | Sonnet | 2 |
 | D03 | Ultimate takeover: letterbox, dim by lighting preset, gold spotlight, wipe, music fade, speed lines | feel: takeover pieces; look 11 | Sonnet | 6 |
 | D04 | Ultimate camera shots as three camera-move files | feel: ultimate camera shots | Sonnet | 4 |

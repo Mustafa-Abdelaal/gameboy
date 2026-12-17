@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="LightingPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/lighting_preset.gd" id="1_lp"]
+
+[resource]
+script = ExtResource("1_lp")
+id = &"forest"
+ambient_color = Color(0.7, 0.8, 0.7, 1)
+ambient_energy = 0.7
+key_color = Color(1, 0.95, 0.75, 1)
+key_energy = 1.2
+key_angle_degrees = Vector2(-45, -40)
+rim_color = Color(0.5, 0.8, 0.9, 1)
+rim_energy = 0.0
+rim_angle_degrees = Vector2(-25, 160)
+rim_specular = 0.0
+exposure = 1.0
+agx_white = 16.29
+agx_contrast = 1.25
+glow_intensity = 0.6
+glow_strength = 0.9
+glow_bloom = 0.06
+glow_hdr_threshold = 1.0

@@ -20,6 +20,7 @@ const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
 const STATUS_SCENE := preload("res://game/battle/unit_status.tscn")
 const AUTOPLAY_ARG := "--autoplay="
 const STAGE_ARG := "--stage="
+const LIGHTING_ARG := "--lighting="  # developer: blend to this lighting preset after the start
 
 ## Actions to play by themselves at the start (hero and enemy turns both
 ## count). Negative: read `--autoplay=<n>` from the command line.
@@ -30,6 +31,8 @@ var autoplay_time_scale := 0.0
 var sim: BattleSim
 var _stage_root: Node3D
 var _default_env: Environment
+## The one owner of the battle's light: blends presets (game/battle/lighting_director.gd).
+var lighting: LightingDirector
 var _default_sun_transform: Transform3D
 ## The endless run the battles belong to.
 var run: EndlessRun
@@ -139,6 +142,9 @@ func _ready() -> void:
 	_clock.name = "Clock"
 	add_child(_clock)
 	_clock.changed.connect(_on_clock_changed)
+	lighting = LightingDirector.new()
+	lighting.name = "Lighting"
+	add_child(lighting)
 	_impact = ImpactFrame.new()
 	_impact.name = "ImpactFrame"
 	_impact.setup(fx, _camera)
@@ -173,7 +179,11 @@ func _ready() -> void:
 		_tuning.visible = "--tuning-open" in OS.get_cmdline_user_args()  # captures only
 	restart()
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--vfx="):
+		if arg.begins_with(LIGHTING_ARG):  # captures: blend to a lighting preset (content/lighting/<id>.tres)
+			var preset := Content.registry.find(&"LightingPreset", StringName(arg.trim_prefix(LIGHTING_ARG))) as LightingPreset
+			if preset != null:
+				lighting.blend_to(preset)
+		elif arg.begins_with("--vfx="):
 			_debug_vfx(arg.trim_prefix("--vfx="))
 		elif arg.begins_with("--bossfx="):
 			_debug_boss_fx(arg.trim_prefix("--bossfx="))
@@ -725,7 +735,6 @@ func _start_wave() -> void:
 	_director.sim = sim
 	_debug_boss_phase()
 	_apply_stage()
-	fx.apply_glow(($WorldEnvironment as WorldEnvironment).environment)
 	_update_wave_label()
 	for unit in sim.party + sim.back_row:
 		_add_view(unit, _home_for(unit), _look_for(unit))
@@ -819,8 +828,12 @@ func _apply_stage() -> void:
 		sun.transform = _default_sun_transform
 		sun.light_color = Color.WHITE  # tune-ok
 		sun.light_energy = 1.0
+		lighting.bind(world_env, sun, _stage_root)
+		lighting.set_base(config.plain_lighting)
 		return
 	StageBuilder.build(data, _stage_root, world_env, sun)
+	lighting.bind(world_env, sun, _stage_root)
+	lighting.set_base(data.lighting)
 
 
 ## The stage of this fight: the `--stage=<id>` argument, else the run's or endless list. Null = plain look.

@@ -1025,17 +1025,6 @@ func add_blob_shadow(view: Node3D) -> void:
 	view.set_meta(&"blob_shadow", true)
 
 
-## A light bloom on the battle's environment so the additive effects glow. Data in vfx.tres.
-func apply_glow(env: Environment) -> void:
-	if _vfx == null or env == null:
-		return
-	env.glow_enabled = _vfx.glow_enabled
-	env.glow_intensity = _vfx.glow_intensity
-	env.glow_strength = _vfx.glow_strength
-	env.glow_bloom = _vfx.glow_bloom
-	env.glow_hdr_threshold = _vfx.glow_hdr_threshold
-
-
 ## Animates one floating damage (or heal, or status) number that the battle already added to the
 ## screen at `start`: pops with an overshoot, drifts along a slight arc, fades. Numbers landing
 ## together stagger and fan out; a crit settles from a hot color. Outline and soft shadow included.

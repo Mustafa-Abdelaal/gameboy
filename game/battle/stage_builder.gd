@@ -2,27 +2,19 @@ class_name StageBuilder
 extends RefCounted
 ## Turns a StageData into 3D nodes. Presentation only: no rules here.
 ## Fills `root` (a Node3D that holds the floor, props and particles) and
-## sets the shared environment and sun. Everything look-related is in the data.
+## makes the shared environment; LightingDirector sets every light number. Everything look-related is in the data.
 
 ## Builds `data` under `root` (cleared first). `world_env` and `sun` are the scene's own nodes.
 static func build(data: StageData, root: Node3D, world_env: WorldEnvironment, sun: DirectionalLight3D) -> void:
 	clear(root)
 	world_env.environment = _environment(data)
 	sun.visible = true
-	sun.light_color = data.sun_color
-	sun.light_energy = data.sun_energy
-	sun.rotation_degrees = Vector3(data.sun_angle_degrees.x, data.sun_angle_degrees.y, 0.0)
-	if data.rim_energy > 0.0:
-		var rim := DirectionalLight3D.new()
-		rim.name = "RimLight"
-		rim.light_color = data.rim_color
-		rim.light_energy = data.rim_energy
-		rim.light_specular = data.rim_specular
-		rim.rotation_degrees = Vector3(data.rim_angle_degrees.x, data.rim_angle_degrees.y, 0.0)
-		# Toon characters draw their own rim in the shader: this light skips their layer.
-		rim.light_cull_mask = 0xFFFFFFFF ^ ToonLook.layer_mask()  # tune-ok
-		root.add_child(rim)
-	ToonLook.set_stage_globals(data)
+	# Colours, energies and angles of the lights come from the stage's LightingPreset, through LightingDirector.
+	var rim := DirectionalLight3D.new()
+	rim.name = "RimLight"
+	# Toon characters draw their own rim in the shader: this light skips their layer.
+	rim.light_cull_mask = 0xFFFFFFFF ^ ToonLook.layer_mask()  # tune-ok
+	root.add_child(rim)
 	root.add_child(_floor(data))
 	for prop in data.props:
 		if prop != null:
@@ -50,19 +42,10 @@ static func _environment(data: StageData) -> Environment:
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = data.ambient_color
-	env.ambient_light_energy = data.ambient_energy
 	env.tonemap_mode = data.tonemap_mode as Environment.ToneMapper
-	env.tonemap_exposure = data.tonemap_exposure
-	env.tonemap_agx_white = data.tonemap_agx_white
-	env.tonemap_agx_contrast = data.tonemap_agx_contrast
 	env.fog_enabled = data.fog_enabled
 	env.fog_light_color = data.fog_color
 	env.fog_density = data.fog_density
-	if data.glow > 0.0:
-		env.glow_enabled = true
-		env.glow_intensity = data.glow
-		env.glow_bloom = 0.1  # tune-ok
 	return env
 
 

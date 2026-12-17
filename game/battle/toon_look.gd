@@ -201,12 +201,16 @@ static func _build_face(preset: ToonPreset, s: ToonSurface) -> ShaderMaterial:
 	return m
 
 
-## Writes the stage's rim and ambient light into the shader's global uniforms (linear colours).
-static func set_stage_globals(data: StageData) -> void:
-	var rim := data.rim_color.srgb_to_linear()
-	var energy := data.rim_energy
-	var rot := Basis.from_euler(Vector3(deg_to_rad(data.rim_angle_degrees.x), deg_to_rad(data.rim_angle_degrees.y), 0.0))
-	var amb := data.ambient_color.srgb_to_linear()
-	RenderingServer.global_shader_parameter_set("toon_rim_color", Vector4(rim.r, rim.g, rim.b, energy))
+## The preset whose rim and ambient were last sent to the shader (tests read it: the headless renderer cannot give the values back).
+static var last_globals: LightingPreset
+
+## Writes a lighting preset's rim and ambient light into the shader's global uniforms (linear colours).
+## Called by LightingDirector on every change, so a blend moves the characters together with the world.
+static func set_light_globals(p: LightingPreset) -> void:
+	last_globals = p
+	var rim := p.rim_color.srgb_to_linear()
+	var rot := Basis.from_euler(Vector3(deg_to_rad(p.rim_angle_degrees.x), deg_to_rad(p.rim_angle_degrees.y), 0.0))
+	var amb := p.ambient_color.srgb_to_linear()
+	RenderingServer.global_shader_parameter_set("toon_rim_color", Vector4(rim.r, rim.g, rim.b, p.rim_energy))
 	RenderingServer.global_shader_parameter_set("toon_rim_dir", rot.z)
-	RenderingServer.global_shader_parameter_set("toon_ambient", Vector3(amb.r, amb.g, amb.b) * data.ambient_energy)
+	RenderingServer.global_shader_parameter_set("toon_ambient", Vector3(amb.r, amb.g, amb.b) * p.ambient_energy)

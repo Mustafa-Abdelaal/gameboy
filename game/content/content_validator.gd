@@ -48,6 +48,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_endless(res, problems)
 		elif res is StageData:
 			_check_stage(res, problems)
+		elif res is LightingPreset:
+			_check_lighting(res, problems)
 		elif res is RunConfig:
 			_check_run(res, problems)
 		elif res is MetaConfig:
@@ -221,14 +223,31 @@ static func _check_stage(c: StageData, problems: PackedStringArray) -> void:
 	var label := _label(c)
 	if c.id.is_empty() or c.display_name.is_empty():
 		problems.append("%s: needs an id and a display_name" % label)
-	if c.ambient_energy < 0.0 or c.sun_energy < 0.0 or c.fog_density < 0.0 or c.particle_amount < 0:
-		problems.append("%s: light, fog and particle values must not be negative" % label)
+	if c.lighting == null:
+		problems.append("%s: needs a lighting preset (content/lighting/<stage>.tres)" % label)
+	if c.fog_density < 0.0 or c.particle_amount < 0:
+		problems.append("%s: fog and particle values must not be negative" % label)
 	if c.particle_amount > 0 and (c.particle_lifetime <= 0.0 or c.particle_size <= 0.0):
 		problems.append("%s: particles need a lifetime and size above 0" % label)
 	for prop in c.props:
 		if prop == null or prop.size.x <= 0.0 or prop.size.y <= 0.0:
 			problems.append("%s: a prop is missing or has a size of 0" % label)
 			break
+
+
+## Light numbers: no negative energy, strength or time, and a name.
+static func _check_lighting(c: LightingPreset, problems: PackedStringArray) -> void:
+	var label := _label(c)
+	if c.id.is_empty():
+		problems.append("%s: needs an id" % label)
+	for field in [&"ambient_energy", &"sky_energy", &"key_energy", &"rim_energy", &"rim_specular", &"exposure",
+			&"saturation", &"glow_intensity", &"glow_strength", &"glow_bloom", &"glow_hdr_threshold", &"floor_glow",
+			&"blend_in_seconds", &"blend_out_seconds"]:
+		var value: float = c.get(field)
+		if value < 0.0 or is_nan(value) or is_inf(value):
+			problems.append("%s: %s must be a number of 0 or more" % [label, field])
+	if c.agx_white <= 0.0 or c.agx_contrast <= 0.0:
+		problems.append("%s: agx_white and agx_contrast must be above 0" % label)
 
 
 static func _check_endless(c: EndlessConfig, problems: PackedStringArray) -> void:
@@ -809,6 +828,8 @@ static func _check_hub_presentation(p: HubPresentationConfig, problems: PackedSt
 
 
 static func _check_presentation(p: BattlePresentationConfig, problems: PackedStringArray) -> void:
+	if p.plain_lighting == null:
+		problems.append("%s: needs plain_lighting (the light of a fight without a stage)" % _label(p))
 	var must_be_positive := {
 		"camera_fov": p.camera_fov, "capsule_height": p.capsule_height,
 		"capsule_radius": p.capsule_radius, "lunge_duration": p.lunge_duration,

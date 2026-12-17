@@ -196,3 +196,6 @@ extends Resource
 
 ## The 2D HUD look (turn rail, cards, action bar, pips, target marks, banners): content/presentation/battle_hud.tres.
 @export var hud: HudConfig
+
+## The light of the flat default look, used when a fight has no stage: content/lighting/plain.tres.
+@export var plain_lighting: LightingPreset

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StageData" format=3]
 
 [ext_resource type="Script" path="res://game/content_types/stage_data.gd" id="1_s"]
+[ext_resource type="Resource" path="res://content/lighting/boss_arena.tres" id="9_light"]
 [ext_resource type="Script" path="res://game/content_types/stage_prop.gd" id="2_p"]
 
 [sub_resource type="Resource" id="p0"]
@@ -205,14 +206,9 @@ emission_energy = 3.5
 script = ExtResource("1_s")
 id = &"boss_arena"
 display_name = "Boss Arena"
+lighting = ExtResource("9_light")
 sky_top_color = Color(0.03, 0.01, 0.08, 1)
 sky_horizon_color = Color(0.35, 0.1, 0.3, 1)
-ambient_color = Color(0.5, 0.4, 0.7, 1)
-ambient_energy = 0.45
-sun_color = Color(1, 0.8, 0.65, 1)
-sun_energy = 1.6
-sun_angle_degrees = Vector2(-35, -60)
-glow = 0.9
 fog_enabled = true
 fog_color = Color(0.15, 0.06, 0.2, 1)
 fog_density = 0.02

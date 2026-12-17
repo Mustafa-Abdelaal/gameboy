@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://content/presentation/feedback.tres" id="fb_1"]
 [ext_resource type="Resource" path="res://content/presentation/battle_hud.tres" id="hud_1"]
 [ext_resource type="Resource" path="res://content/presentation/camera/camera_rig.tres" id="rig_1"]
+[ext_resource type="Resource" path="res://content/lighting/plain.tres" id="light_plain"]
 
 [resource]
 script = ExtResource("1_bpres")
@@ -113,3 +114,4 @@ hud = ExtResource("hud_1")
 fallback_muzzle = Vector3(0.25, 1.25, -0.5)
 chest_height = 1.1
 shot_windup = 0.12
+plain_lighting = ExtResource("light_plain")
