@@ -46,6 +46,9 @@ extends Resource
 @export var anim_hit: StringName
 @export var anim_defeat: StringName
 @export var anim_ultimate: StringName
+## Clips for battle moments: moment name (one of MOMENTS) -> clip name. A moment not listed here
+## plays what the battle played before moments existed (the skin's hit clip, the idle...).
+@export var moments: Dictionary = {}
 ## Own clips per move: move id -> Array of clip names. The index is the hit
 ## (0 = the action start, 1 = the second hit...); the last entry repeats.
 @export var move_anims: Dictionary = {}
@@ -69,6 +72,39 @@ extends Resource
 @export var toon_preset: ToonPreset
 ## Procedural motion for models without a skeleton.
 @export var motion_style: MotionStyle
+
+
+## The battle moments a skin can give a clip to (see `moments`). Only some have a battle event yet:
+## light_hit, heavy_hit, stagger_start, stagger_loop, stagger_recover. entrance, ready, revive and
+## victory can be looked up with moment_clip() but nothing plays them yet.
+const MOMENTS: Array[StringName] = [
+	&"entrance", &"ready", &"light_hit", &"heavy_hit",
+	&"stagger_start", &"stagger_loop", &"stagger_recover", &"revive", &"victory",
+]
+
+
+## The clip this skin gives to `moment`, or an empty name when it has none.
+func moment_clip(moment: StringName) -> StringName:
+	var clip = moments.get(moment)
+	if clip == null:
+		clip = moments.get(String(moment))
+	return StringName(clip) if clip != null else &""
+
+
+## Problems with `moments`: a name that is not in MOMENTS, and a clip `has_clip` says the model lacks.
+## `has_clip` is a Callable taking a clip name and returning bool; invalid = do not check the clips.
+func moment_problems(has_clip: Callable = Callable()) -> Array[String]:
+	var out: Array[String] = []
+	for key in moments:
+		if not MOMENTS.has(StringName(key)):
+			out.append("moments: unknown moment name '%s' (known: %s)" % [key, ", ".join(MOMENTS)])
+			continue
+		var clip := StringName(moments[key])
+		if clip.is_empty():
+			out.append("moments[%s]: empty clip name (remove the entry instead)" % key)
+		elif has_clip.is_valid() and not has_clip.call(clip):
+			out.append("moments[%s]: the model has no clip '%s'" % [key, clip])
+	return out
 
 
 ## The style for `move_id`: its own entry, else the skin's style, else null.

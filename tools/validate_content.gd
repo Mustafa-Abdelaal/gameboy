@@ -53,6 +53,11 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 				model.free()
 		if skin.toon_preset != null:
 			out.append_array(_toon_skin_problems(skin))
+		if not skin.moments.is_empty():
+			var clips := _model_clips(skin)
+			var has_clip := (func(clip: StringName) -> bool: return clips.has(clip)) if skin.model_scene != null else Callable()
+			for p in skin.moment_problems(has_clip):
+				out.append("skin %s: %s" % [skin.id, p])
 		for key in skin.move_effect_styles:
 			if not skin.move_effect_styles[key] is EffectStyle:
 				out.append("skin %s: move_effect_styles[%s] is not an EffectStyle" % [skin.id, key])
@@ -101,6 +106,19 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 			out.append(p)
 	for res in registry.all_of(&"MotionLimits"):
 		out.append_array((res as MotionLimits).validate())
+	return out
+
+
+## Every clip name (`library/clip`) the skin's model has, from the animation players inside its scene.
+func _model_clips(skin: SkinData) -> Array[StringName]:
+	var out: Array[StringName] = []
+	if skin.model_scene == null:
+		return out
+	var model: Node = skin.model_scene.instantiate()
+	for player in model.find_children("*", "AnimationPlayer", true, false):
+		for clip in (player as AnimationPlayer).get_animation_list():
+			out.append(StringName(clip))
+	model.free()
 	return out
 
 

@@ -55,13 +55,14 @@ Written 2026-12-17 from the owner's answers of that day. Slice codes (`G01`) are
 - Do: the new clip starts at once, and the difference between the old pose and the new one fades away over a few frames (the technique is called inertialization; result 13 tested a 40-line version that halved the snap). Hits still land on the same frame. Fade time grows with how far apart the poses are. All numbers go in `motion_smoothing.tres`. The helper runs before cloth, so coats react to the smoothed pose.
 - Done when: the largest one-frame jump of hands, elbows and head at every idle-to-move and move-to-idle switch is under a limit kept in data, for all four heroes. Before and after strips saved. Hit marks haven't moved.
 
-**[ ] G03. A slot for every battle moment**
+**[x] G03. A slot for every battle moment**
+- Done 2026-12-18: `moments` table on skins, Welt filled in; `tests/unit/test_skin_moments.gd`. Entrance, ready, revive, victory have the lookup but no battle event yet (G38/G39).
 - Who: sonnet/high. Size: medium.
 - Read: `game/content_types/skin_data.gd`, `combatant_view.gd` (`_resolve_clip`, `play_hit`), `battle.gd` (event handling), `docs/pipeline/README.md` (the skin part).
 - Do: add one `moments` table to the skin: entrance, ready (waiting for your command), light hit, heavy hit, stagger start, stagger loop, stagger recover, revive, victory. The battle plays each on its event. An empty slot falls back to what happens today. The validator names unknown moments and missing clips.
 - Done when: Welt plays his already imported heavy hit and stun clips (`Ani_Hit_H`, `State_Stun*`) at the right events; tests cover the fallback.
 
-**[ ] G04. Pictures in 8 seconds, not 41, and the same every time**
+**[~] G04. Pictures in 8 seconds, not 41, and the same every time**
 - Who: sonnet/medium. Size: medium.
 - Read: `docs/research/digest/speed-and-tools.md` ("Item 3"), `game/boot/screenshot_tool.gd`, `tools/screenshot.sh`, `tools/capture_clip.sh`, `docs/testing.md`.
 - Do: skip drawing before the wanted moment, seed the randomness, use game time. Add one command that renders a move as a strip of 12 numbered frames, and one that saves it as a slowed-down video (needed by `P02`). There is no `ffmpeg` on this PC: try Godot's own movie writer or Blender first.

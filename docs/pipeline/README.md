@@ -219,6 +219,15 @@ Running `wire` again never touches the extra skins (it writes only `<id>_default
 same look refreshes its model and scene (do this after adding stock or shared animations to the base) but keeps its skin
 file as you left it. To make the game use a look, point a character's `default_skin` at it.
 
+## Battle moments (`moments` in the skin)
+
+Besides one clip per move, a skin can name a clip for a battle moment: `moments = { &"heavy_hit": &"imported/Ani_Hit_H", ... }` in
+`content/skins/<id>_default.tres`. Names: `entrance`, `ready`, `light_hit`, `heavy_hit`, `stagger_start`, `stagger_loop`, `stagger_recover`,
+`revive`, `victory`. An empty slot plays what the battle always played. `tools/validate_content.gd` reports unknown names and clips the model lacks.
+Played today: `light_hit` / `heavy_hit` (a landed hit; every feedback tier above light counts as heavy) and the three `stagger_*` (a boss break
+or broken enemy layers: start, loop until the stun ends or layers refill, recover). `entrance`, `ready`, `revive` and `victory` have no battle event yet:
+`CombatantView.moment_clip()` / `play_moment()` are there for when they do.
+
 ## Keeping it clean
 
 The rule: only the game's own files live in `assets/`. Everything else is moved, never deleted.

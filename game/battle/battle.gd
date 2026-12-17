@@ -1154,6 +1154,8 @@ func _present(ev: BattleEvent) -> void:
 				return
 			if _is_boss(ev.source) and (_tele_active or _boss_stunned):
 				var text := config.vfx.miss_text if _tele_active else config.vfx.stun_text
+				if _boss_stunned and views.has(ev.source.key):
+					views[ev.source.key].end_stagger()  # the stun is over: stagger_recover
 				_clear_telegraph()
 				_boss_stunned = false
 				_boss_hud.notice(text, config.vfx.notice_time)
@@ -1260,9 +1262,12 @@ func _present(ev: BattleEvent) -> void:
 			_spawn_number(ev.target, "BROKEN!", config.crit_color, config.crit_font_size)
 			if views.has(ev.target.key):
 				fx.play_named_effect(&"boss_break", views[ev.target.key].global_position)
+				views[ev.target.key].begin_stagger()  # the skin's stagger moments, if it has any
 			await _wait(config.hit_flash_duration)
 		BattleEvent.Type.LAYERS_REFILLED:
 			statuses[ev.target.key].set_layers(ev.amount, ev.target.layers_max)
+			if views.has(ev.target.key) and ev.target.is_alive():
+				views[ev.target.key].end_stagger()
 		BattleEvent.Type.BOSS_BREAK:
 			await _present_break(ev)
 			if gen != _generation:
@@ -1434,6 +1439,7 @@ func _present_break(ev: BattleEvent) -> void:
 	_sfx(&"hit_crit")
 	var view: CombatantView = views[ev.source.key]
 	fx.boss_break(view, ev.source.key)
+	view.begin_stagger()  # the skin's stagger moments, if it has any
 	view.wobble(vfx.break_wobble_degrees, vfx.break_wobble_time, vfx.break_wobble_swings)
 	_boss_hud.hide_telegraph()
 	_boss_hud.notice(vfx.break_text, vfx.break_time, vfx.break_font_size, vfx.break_color)

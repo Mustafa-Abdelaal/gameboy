@@ -36,6 +36,7 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - Run balance numbers (`content/run/run.tres`) are placeholders. The old 47% boss win rate came from a bot that never uses ultimates, so it means little.
 
 ## Done, newest first
+- 2026-12-18: G03 done: skins have a `moments` table (hit tiers, stagger start/loop/recover); Welt uses his heavy-hit and stun clips.
 - 2026-12-18: G02 done: moves start at once and the pose gap fades out (worst hand/elbow/head jump 0.80 m to 0.14 m).
 - 2026-12-17: G01 done: heroes now walk home after their ultimate too (new return step in the ultimate timeline).
 - 2026-12-17: the golden stage and the pipeline each have a full plan; the `route` skill hands every slice to the right model.

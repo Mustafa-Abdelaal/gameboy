@@ -454,7 +454,7 @@ func _play_once(kind: StringName) -> void:
 	_play_clip(_clips[kind], kind)
 
 
-func _play_clip(clip: StringName, kind: StringName = &"attack") -> void:
+func _play_clip(clip: StringName, kind: StringName = &"attack", then: StringName = &"") -> void:
 	# No stop() here: in Godot 4.8 it switches the old clip off, and play() then has nothing to
 	# blend from, so every clip snapped in. play() clears the old queue by itself.
 	var again := _anim.current_animation == String(clip)
@@ -463,7 +463,9 @@ func _play_clip(clip: StringName, kind: StringName = &"attack") -> void:
 	if again:
 		_anim.seek(0.0, false)  # play() on the playing clip does nothing: restart it (still blends)
 	_switch_started()
-	if _has_clip(&"idle"):
+	if then != &"":
+		_anim.queue(then)  # a stagger: the loop clip follows, not the idle
+	elif _has_clip(&"idle"):
 		_set_blend(&"idle")  # the settle back to idle
 		_anim.queue(_clips[&"idle"])
 
@@ -559,14 +561,68 @@ func _existing_clip(clip: StringName) -> StringName:
 	return clip if clip != &"" and _anim != null and _anim.has_animation(clip) else &""
 
 
+## The clip a hit of `tier` (FeedbackLibrary.Tier) plays: the skin's own light_hit or heavy_hit moment
+## (every tier above LIGHT counts as heavy), else the animation map's hit rule, else empty (the old hit clip).
 ## `hit_info` is AnimationResolver.event_context() of the damage event (empty = no map lookup context).
-func play_hit(hit_info: Dictionary = {}) -> void:
-	if _motion != null:
-		_motion.hit()
+func hit_clip(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT) -> StringName:
+	var own := moment_clip(&"light_hit" if tier == FeedbackLibrary.Tier.LIGHT else &"heavy_hit")
+	if own == &"" and tier != FeedbackLibrary.Tier.LIGHT:
+		own = moment_clip(&"light_hit")  # no heavy clip: the light one still beats the generic hit
+	if own != &"":
+		return own
 	var ctx := hit_info.duplicate()
 	ctx[&"holder_id"] = _holder_id
 	_with_weapon(ctx)
-	var mapped := _existing_clip(AnimationResolver.resolve(_map, &"hit", ctx))
+	return _existing_clip(AnimationResolver.resolve(_map, &"hit", ctx))
+
+
+## The skin's clip for a battle moment when the model has it, else an empty name.
+func moment_clip(moment: StringName) -> StringName:
+	return _existing_clip(_skin.moment_clip(moment)) if _skin != null else &""
+
+
+## Plays the moment's clip once, then the idle. False (nothing happens) when the skin has no such clip.
+func play_moment(moment: StringName) -> bool:
+	var clip := moment_clip(moment)
+	if clip == &"":
+		return false
+	_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
+	_play_clip(clip, &"hit")
+	return true
+
+
+## A stagger begins: stagger_start once, then stagger_loop until end_stagger(). False when the skin has neither clip.
+func begin_stagger() -> bool:
+	var start := moment_clip(&"stagger_start")
+	var loop := moment_clip(&"stagger_loop")
+	if loop != &"":
+		_anim.get_animation(loop).loop_mode = Animation.LOOP_LINEAR
+	if start == &"":
+		if loop == &"":
+			return false
+		_play_clip(loop, &"hit")
+		_anim.clear_queue()
+		return true
+	_anim.get_animation(start).loop_mode = Animation.LOOP_NONE
+	_play_clip(start, &"hit", loop)
+	return true
+
+
+## The stagger ends: stagger_recover once, then the idle. Without a recover clip the idle comes back at once
+## (only when begin_stagger() put the unit in a stagger loop; a unit with no stagger clips is left alone).
+func end_stagger() -> void:
+	if play_moment(&"stagger_recover"):
+		return
+	if moment_clip(&"stagger_loop") != &"" or moment_clip(&"stagger_start") != &"":
+		_play_idle()
+
+
+## `hit_info` is AnimationResolver.event_context() of the damage event (empty = no map lookup context).
+## `tier` is the hit's FeedbackLibrary.Tier (picks the skin's light or heavy hit moment).
+func play_hit(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT) -> void:
+	if _motion != null:
+		_motion.hit()
+	var mapped := hit_clip(hit_info, tier)
 	if mapped != &"":
 		_play_clip(mapped, &"hit")
 		return
@@ -929,7 +985,7 @@ func flash(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT) ->
 		bright = lib.flash_brightness
 	if not SaveStore.flashes_on():  # the player's switch: no white, but the same hit clip and the same length
 		if _material == null:
-			play_hit(hit_info)
+			play_hit(hit_info, tier)
 		tween.tween_interval(hold + fade)
 		return tween
 	var strength := 1.0
@@ -939,7 +995,7 @@ func flash(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT) ->
 		bright = 1.0  # an HDR white would still look white at a low alpha
 	var hot := Color(_config.hit_flash_color.r * bright, _config.hit_flash_color.g * bright, _config.hit_flash_color.b * bright)
 	if _material == null:
-		play_hit(hit_info)
+		play_hit(hit_info, tier)
 		var toon := not _toon_meshes.is_empty()
 		if toon:
 			# Toon meshes flash through their instance uniforms, same hold and fade; the overlay is not on them.
