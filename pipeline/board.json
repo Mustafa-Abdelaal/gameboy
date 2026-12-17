@@ -2013,10 +2013,9 @@
           "status": "own"
         },
         "ultimate": {
-          "clip": "imported/Ani_Skill02",
+          "clip": "imported/Ani_Skill22",
           "via": "move mydei_ultimate",
-          "status": "same",
-          "same_as": "heavy"
+          "status": "own"
         },
         "hit": {
           "clip": "imported/Ani_Hit_L",
@@ -2046,25 +2045,19 @@
           "status": "own"
         }
       },
-      "shared_clips": {
-        "imported/Ani_Skill02": [
-          "heavy",
-          "ultimate",
-          "signature"
-        ]
-      },
+      "shared_clips": {},
       "other_moves": {
         "mydei_assist": [
           "imported/Ani_MazeSkill01"
         ],
         "mydei_signature": [
-          "imported/Ani_Skill02"
+          "imported/Ani_Passive"
         ],
         "mydei_support": [
           "imported/Ani_Skill01_Ready"
         ]
       },
-      "library_clips": 9,
+      "library_clips": 11,
       "unused_clips": [
         "imported/Ani_Hit_H"
       ],
@@ -2090,7 +2083,6 @@
         "move_styles": 0
       },
       "problems": [
-        "Ani_Skill02 shared by heavy, ultimate, signature",
         "1 unused clip(s)"
       ]
     },

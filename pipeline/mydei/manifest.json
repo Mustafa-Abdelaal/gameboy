@@ -45,21 +45,28 @@
     "Ani_MazeAttack01": false,
     "Ani_MazeSkill01": false,
     "Ani_Skill01_Ready": false,
-    "Ani_Die": true
+    "Ani_Die": true,
+    "Ani_Skill22": false,
+    "Ani_Passive": false
   },
   "trim": {
     "Ani_MazeAttack01": "0.05,2.9",
     "Ani_Die": "0.05,999",
     "Ani_Hit_L": "0.066,999",
-    "Ani_Skill01": "0.05,999"
+    "Ani_Skill01": "0.05,999",
+    "Ani_Skill22": "0.05,3.5",
+    "Ani_Passive": "0.05,999"
   },
   "in_place": [
     "Ani_Skill01",
     "Ani_Skill02",
-    "Ani_MazeAttack01"
+    "Ani_MazeAttack01",
+    "Ani_Skill22",
+    "Ani_Passive"
   ],
   "exclude_bones": [],
   "dropped_clips": {
-    "Ani_Skill03": "ultimate is a seated pose on an invisible throne with no attack part; the ultimate uses Ani_Skill02"
+    "Ani_Skill03": "ultimate is a seated pose on an invisible throne with no attack part; the ultimate uses Ani_Skill22 (leap, then the crouch roll)",
+    "Ani_Skill21": "lunge for 0.4 s, then the hips fly 9 to 27 m up (camera-cut sky scene); no usable attack"
   }
 }

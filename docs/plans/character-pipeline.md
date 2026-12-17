@@ -65,7 +65,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 - Do: the game ships clips made for going from one pose to another (`Skill01_Ready`, `Skill02toStandby`, `Skill03_Ready`, `Skill01toSkill02`). Play "ready" when a hero's turn starts and the "to standby" clip after a move. Start the ultimates at a natural pose where the cut allows it.
 - Done when: the motion jumps measured in `G02` are smaller still, and turns aren't longer than the pace budget.
 
-**[ ] P07. Mydei gets a clip per move**
+**[x] P07. Mydei gets a clip per move** (done 2026-12-18)
 - Who: sonnet/high. Size: medium. Better after: P04, so you can compare on screen.
 - Read: `docs/pipeline/mydei-journey.md`. His real ultimate sits on an invisible throne after the first poses.
 - Do: list what each of his exported clips shows with a contact sheet, then pick different ones for heavy, ultimate and signature. One option is building the throne moment on purpose; that's a question for the owner, with a picture.
