@@ -36,6 +36,7 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - Run balance numbers (`content/run/run.tres`) are placeholders. The old 47% boss win rate came from a bot that never uses ultimates, so it means little.
 
 ## Done, newest first
+- 2026-12-18: G07 done: golden encounter (two waves, 70% start energy), start it with `tools/godot.sh run -- --golden`.
 - 2026-12-18: G04 done: a still takes ~11-15 s and is identical on repeat; new tools/move_strip.sh, move_video.sh, move_frames.sh (see docs/testing.md).
 - 2026-12-18: G03 done: skins have a `moments` table (hit tiers, stagger start/loop/recover); Welt uses his heavy-hit and stun clips.
 - 2026-12-18: G02 done: moves start at once and the pose gap fades out (worst hand/elbow/head jump 0.80 m to 0.14 m).

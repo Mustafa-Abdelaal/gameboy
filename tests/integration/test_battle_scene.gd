@@ -20,6 +20,8 @@ func _battle(autoplay: int) -> Node3D:
 
 func after_test() -> void:
 	Engine.time_scale = 1.0
+	RunSetup.fixed_encounter = &""
+	RunSetup.golden_flag_used = false
 
 
 ## Waits frame by frame until `condition` is true; false on timeout.
@@ -247,3 +249,29 @@ func test_hud_is_built_and_target_mode_backs_out() -> void:
 	assert_bool(battle._target_mode).is_false()
 	assert_object(battle._selected_skill).is_null()
 	assert_bool(battle._pause_menu.visible).is_false()
+
+
+## The golden battle (content/encounters/golden.tres): wave 1, then wave 2 in the same scene, then the end screen.
+func test_golden_battle_plays_two_waves_to_the_end_screen(timeout := 36000000) -> void:  # tune-ok
+	RunSetup.fixed_encounter = &"golden"
+	var battle := _battle(1000000)  # tune-ok
+	var finished := [false]
+	battle.battle_finished.connect(func(_outcome: BattleSim.Outcome) -> void: finished[0] = true)
+	var first_hero: Combatant = battle.sim.party[0]
+	assert_int(first_hero.energy).is_equal(roundi(first_hero.max_energy * 0.7))  # tune-ok: the golden share
+	assert_int(battle.sim.enemies.size()).is_equal(2)
+	await assert_signal(battle).wait_until(120000).is_emitted("battle_finished", [any()])
+	assert_bool(finished[0]).is_true()
+	assert_int(battle.run.wave).is_equal(2)  # the boss wave was reached in the same scene
+	assert_bool(battle.is_end_screen_visible()).is_true()
+	assert_int(battle.run.waves_cleared).is_equal(2)
+	assert_str((battle.get_node("%ResultLabel") as Label).text).is_equal("Victory")
+
+
+## The `--golden` flag starts the golden battle once; after the menu, battles are endless again.
+func test_golden_flag_counts_only_once() -> void:
+	var battle := _battle(0)
+	assert_object(battle._golden_encounter(true)).is_not_null()  # first use: golden
+	assert_object(battle._golden_encounter(false)).is_not_null()  # a restart replays it
+	RunSetup.fixed_encounter = &""  # the main menu clears this
+	assert_object(battle._golden_encounter(true)).is_null()  # the flag is used up: endless

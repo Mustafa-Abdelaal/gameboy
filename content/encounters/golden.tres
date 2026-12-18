@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/encounter_data.gd" id="1_enc"]
+[ext_resource type="Script" path="res://game/content_types/encounter_wave.gd" id="2_wave"]
+[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="3_enemy"]
+[ext_resource type="Resource" path="res://content/enemies/mire_gnawer.tres" id="4_gnawer"]
+[ext_resource type="Resource" path="res://content/enemies/bog_spitter.tres" id="5_spitter"]
+[ext_resource type="Resource" path="res://content/enemies/hollow_tyrant.tres" id="6_tyrant"]
+
+[sub_resource type="Resource" id="wave_1"]
+script = ExtResource("2_wave")
+enemies = Array[ExtResource("3_enemy")]([ExtResource("4_gnawer"), ExtResource("5_spitter")])
+is_boss = false
+
+[sub_resource type="Resource" id="wave_2"]
+script = ExtResource("2_wave")
+enemies = Array[ExtResource("3_enemy")]([ExtResource("6_tyrant")])
+is_boss = true
+
+[resource]
+script = ExtResource("1_enc")
+id = &"golden"
+display_name = "The Golden Battle"
+enemies = Array[ExtResource("3_enemy")]([])
+waves = Array[ExtResource("2_wave")]([SubResource("wave_1"), SubResource("wave_2")])
+start_energy_share = 0.7

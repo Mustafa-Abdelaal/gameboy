@@ -29,6 +29,12 @@ calls `finish_battle(sim)` on the end, and its one end-screen button leads to th
 
 **Weapon screens.** The hub top bar has a Weapons button that opens `WeaponModal` (`game/run_ui/weapon_modal.gd`): the bag as cards on the left, the heroes of board and bench on the right; click a weapon, then a hero to equip (each hero shows green "stats + effect", "stats only", or "signature move: X"); click a hero first to Unequip; Sell weapon shows the value. The shop window's "Item shop" tab (only when `item_shop_open`) shows the five weapon offers with price, refresh button and disabled reasons (`ShopModal._build_items`). `WeaponText` builds the words; `HubCard.make_text` is the text-only card. Hero cards on the bench, the 3D board name tags and the battle show the equipped weapon: `CombatantView.set_run_weapon(weapon, looks)` attaches a placeholder shape (boxes, cylinders, spheres from `content/presentation/weapon_looks.tres`, a `WeaponLookConfig` with one `WeaponClassLook` per class) with a `BoneAttachment3D` to the right-hand bone (`SkinData.hand_bone` first, then `fallback_hand_bones`; nothing is shown when the model or bone is missing) and hides the skin's own right-hand weapon meanwhile. The sim does not know about it. Screenshots: `--hubweapons` (demo hub with weapons), `--hubweaponmodal[=bag index]`, `--hubshop=items`.
 
+### The fixed fight (golden battle)
+`EndlessRun.encounter` (an `EncounterData` with `waves` and `start_energy_share`) turns the endless runner into a fixed fight:
+the waves in order, enemies as written (no growth), no reward cards, `BattleSim.adopt_party(..., keep_statuses = true)` from wave 2 so
+heroes keep HP, energy and statuses, `is_over()` true after the last win. Wave 2 does not rebuild the stage. `--golden` (or
+`RunSetup.fixed_encounter = &"golden"`) starts it from the battle scene. Tests: `tests/unit/run/test_fixed_encounter.gd`.
+
 ## Planned
 - **Real models and animations (M2)**: Mixamo characters as skin `model_scene`s, playing
   attack, hit and defeat animations from the same events.

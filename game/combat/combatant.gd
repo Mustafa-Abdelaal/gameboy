@@ -71,6 +71,11 @@ var layers: int = 0
 var broken_turns_left: int = 0
 
 
+## Sets the energy to `share` of the maximum (0 to 1), rounded to a whole point.
+func fill_energy(share: float) -> void:
+	energy = clampi(roundi(max_energy * share), 0, max_energy)
+
+
 static func from_character(c: CharacterData, slot_index: int, back_row := false) -> Combatant:
 	var unit := Combatant.new()
 	unit.team = Combatant.Team.PARTY

@@ -35,3 +35,10 @@ static func refresh(registry: ContentRegistry) -> void:
 ## Rehearsal mode (developer): the hero id to practise with. Empty = a normal battle.
 ## Set by the main menu button or the `--rehearse=<id>` user arg; cleared when the menu opens.
 static var rehearse_hero: StringName = &""
+
+## A fixed fight to play in the battle scene instead of endless: the id of an EncounterData with waves
+## (the golden battle is &"golden"). Empty = endless. Set by the `--golden` flag (main menu) or a screen.
+static var fixed_encounter: StringName = &""
+## True once the `--golden` command-line flag has been used (by the main menu or the battle scene),
+## so it starts the golden battle only the first time and later battles are endless again.
+static var golden_flag_used := false

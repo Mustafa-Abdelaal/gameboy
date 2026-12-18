@@ -83,7 +83,8 @@ Goal: one still of the battle that could pass for a finished game.
 - Read: `docs/research/digest/stage-enemies-characters.md` (S1 only), `docs/research/results/23-scratch/shaders/`, `stage_data.gd`, `stage_builder.gd`.
 - Done when: rehearsal runs on the new floor, capture saved, the old stages still build.
 
-**[~] G07. The golden encounter: two waves and 70% energy**
+**[x] G07. The golden encounter: two waves and 70% energy**
+- Done 2026-12-18: `tools/godot.sh run -- --golden` plays wave 1 (two stand-ins) then the boss then Victory; 70% start energy is `start_energy_share` in `content/encounters/golden.tres`. The boss spawns in place (it does not walk in yet: G33).
 - Who: sonnet/high. Size: medium. Rules change, so tests.
 - Read: `encounter_data.gd`, `game/combat/combatant.gd:88`, `battle.gd` (`_start_wave`), `game/run/` (how endless moves to its next wave), the `content-authoring` skill.
 - Do: an encounter can list waves and a starting energy share (default 0, so every other battle stays as it is). Wave 2 arrives without rebuilding the stage; heroes keep HP, energy and statuses. New `content/encounters/golden.tres`. One command starts it (`tools/godot.sh run -- --golden`).

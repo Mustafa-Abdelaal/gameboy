@@ -41,6 +41,12 @@ func _ready() -> void:
 	AudioHub.get_hub(get_tree())
 	RunSession.clear()  # no node-map run goes on once you are in the menu
 	RunSetup.rehearse_hero = &""  # leaving a rehearsal: the next battle is a normal one
+	RunSetup.fixed_encounter = &""
+	if "--golden" in OS.get_cmdline_user_args() and not RunSetup.golden_flag_used:
+		RunSetup.golden_flag_used = true  # only the first time: the battle's menu button comes back here
+		RunSetup.fixed_encounter = &"golden"
+		get_tree().change_scene_to_file.call_deferred(BATTLE_SCENE)
+		return
 	_start_button.pressed.connect(_on_start_pressed)
 	_run_button.pressed.connect(_on_run_pressed)
 	if SaveStore.has_run():

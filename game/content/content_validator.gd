@@ -754,10 +754,24 @@ static func _check_phases(e: EnemyData, problems: PackedStringArray, checked: Di
 
 
 static func _check_encounter(enc: EncounterData, problems: PackedStringArray) -> void:
-	if enc.enemies.is_empty():
-		problems.append("%s: has no enemies" % _label(enc))
-	if enc.enemies.has(null):
-		problems.append("%s: enemies list has an empty slot" % _label(enc))
+	if enc.start_energy_share < 0.0 or enc.start_energy_share > 1.0:
+		problems.append("%s: start_energy_share must be between 0 and 1" % _label(enc))
+	if enc.waves.is_empty():
+		if enc.enemies.is_empty():
+			problems.append("%s: has no enemies" % _label(enc))
+		if enc.enemies.has(null):
+			problems.append("%s: enemies list has an empty slot" % _label(enc))
+		return
+	if not enc.enemies.is_empty():
+		problems.append("%s: lists waves, so `enemies` must stay empty (put the enemies in the waves)" % _label(enc))
+	for i in enc.waves.size():
+		var wave := enc.waves[i]
+		if wave == null:
+			problems.append("%s: wave %d is an empty slot" % [_label(enc), i + 1])
+		elif wave.enemies.is_empty():
+			problems.append("%s: wave %d has no enemies" % [_label(enc), i + 1])
+		elif wave.enemies.has(null):
+			problems.append("%s: wave %d has an empty enemy slot" % [_label(enc), i + 1])
 
 
 static func _check_sandbox(sb: SandboxConfig, problems: PackedStringArray) -> void:

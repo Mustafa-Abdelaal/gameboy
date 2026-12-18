@@ -122,3 +122,22 @@ func test_catches_free_ultimate() -> void:
 	var hero := F.hero(&"h")
 	hero.ultimate.energy_cost = 0
 	_problems_contain([hero], "ultimate energy_cost must be above 0")
+
+
+func test_catches_bad_waves_and_energy_share() -> void:
+	var enc := EncounterData.new()
+	enc.id = &"enc"
+	enc.start_energy_share = 1.5
+	enc.waves.assign([EncounterWave.new(), null])
+	enc.enemies = [F.enemy(&"e")] as Array[EnemyData]
+	_problems_contain([enc], "start_energy_share must be between 0 and 1")
+	_problems_contain([enc], "`enemies` must stay empty")
+	_problems_contain([enc], "wave 1 has no enemies")
+	_problems_contain([enc], "wave 2 is an empty slot")
+
+
+func test_shipped_golden_encounter_is_valid() -> void:
+	var registry := ContentRegistry.new()
+	registry.load_all()
+	var golden := registry.encounter(&"golden")
+	assert_array(Array(ContentValidator.validate([golden]))).is_empty()

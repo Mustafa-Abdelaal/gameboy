@@ -110,12 +110,24 @@ func _init(party_data: Array, enemy_data: Array, balance_config: BalanceConfig, 
 
 
 static func from_sandbox(sandbox: SandboxConfig, balance_config: BalanceConfig) -> BattleSim:
-	return BattleSim.new(sandbox.party, sandbox.encounter.enemies, balance_config, sandbox.rng_seed, sandbox.back_row, sandbox.support)
+	var sim := BattleSim.new(sandbox.party, sandbox.encounter.enemies_of_wave(0), balance_config, sandbox.rng_seed, sandbox.back_row, sandbox.support)
+	sim.start_heroes_with_energy(sandbox.encounter.start_energy_share)
+	return sim
+
+
+## Gives every front-row and back-row hero `share` of their max energy (0 = nothing, 1 = full). Call it before start().
+func start_heroes_with_energy(share: float) -> void:
+	if share <= 0.0:
+		return
+	for unit in party + back_row:
+		unit.fill_energy(share)
 
 
 ## Endless runs: puts existing heroes (with their HP, energy and upgrades) into a
 ## freshly built wave. Skill points are already at the start value; turn order restarts.
-func adopt_party(units: Array[Combatant], back_units: Array[Combatant] = [], support_units: Array[Combatant] = []) -> void:
+## `keep_statuses` (a fight of several waves): the heroes keep the statuses they carry, which then
+## count down from the new wave's first turn; otherwise every status is cleared.
+func adopt_party(units: Array[Combatant], back_units: Array[Combatant] = [], support_units: Array[Combatant] = [], keep_statuses := false) -> void:
 	party = units
 	back_row = back_units
 	support = support_units
@@ -123,9 +135,15 @@ func adopt_party(units: Array[Combatant], back_units: Array[Combatant] = [], sup
 		u.in_back_row = false
 	for u in back_row:
 		u.in_back_row = true
-	clear_all_statuses()
+	if keep_statuses:
+		for unit in party + back_row + support:
+			for status in unit.statuses:
+				status.applied_turn = 0
+	else:
+		clear_all_statuses()
 	for unit in all_units():
-		_apply_innate_statuses(unit)
+		if not keep_statuses or not unit.statuses.any(func(s: ActiveStatus) -> bool: return s.permanent):
+			_apply_innate_statuses(unit)
 	_apply_support_buffs()
 	for unit in all_units():
 		unit.action_value = _base_action_value(unit)

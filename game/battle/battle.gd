@@ -20,6 +20,8 @@ const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
 const STATUS_SCENE := preload("res://game/battle/unit_status.tscn")
 const AUTOPLAY_ARG := "--autoplay="
 const STAGE_ARG := "--stage="
+const GOLDEN_ARG := "--golden"  # play content/encounters/golden.tres (two waves, then victory) instead of endless
+const GOLDEN_ENCOUNTER_ID := &"golden"
 const LIGHTING_ARG := "--lighting="  # developer: blend to this lighting preset after the start
 
 ## Actions to play by themselves at the start (hero and enemy turns both
@@ -653,7 +655,24 @@ func restart() -> void:
 	if _run_seed < 0:
 		_run_seed = RunSetup.rng_seed if RunSetup.rng_seed >= 0 else content.endless().rng_seed
 	run = EndlessRun.new(content.endless(), content.balance(), content.upgrades(), _run_seed)
+	if run_state == null and _rehearse_id == &"":
+		run.encounter = _golden_encounter()
 	_start_wave()
+
+
+## The fixed fight to play instead of endless (the golden battle): set by `--golden` or RunSetup.fixed_encounter.
+## Null = endless.
+func _golden_encounter(flag_given := GOLDEN_ARG in OS.get_cmdline_user_args()) -> EncounterData:
+	if flag_given and not RunSetup.golden_flag_used:
+		RunSetup.golden_flag_used = true  # the flag counts once; restarts replay it through fixed_encounter
+		RunSetup.fixed_encounter = GOLDEN_ENCOUNTER_ID
+	var id := RunSetup.fixed_encounter
+	if id == &"":
+		return null
+	var encounter := Content.registry.encounter(id)
+	if encounter == null:
+		push_warning("golden: no encounter '%s', playing endless" % id)
+	return encounter
 
 
 ## Debug for screenshots: `--fullsquad` starts with 4 front, 4 back and 1 support hero.
@@ -745,7 +764,8 @@ func _start_wave() -> void:
 		sim = run_state.start_battle() if run_state != null else run.start_wave()
 	_director.sim = sim
 	_debug_boss_phase()
-	_apply_stage()
+	if not _keeps_stage():
+		_apply_stage()
 	_update_wave_label()
 	for unit in sim.party + sim.back_row:
 		_add_view(unit, _home_for(unit), _look_for(unit))
@@ -777,6 +797,11 @@ func _start_wave() -> void:
 	if run != null:
 		_announce_wave()
 	_play(sim.start())
+
+
+## True from the second wave of a fixed fight on: the arena stays as it is (no rebuild, no scene change).
+func _keeps_stage() -> bool:
+	return run != null and run_state == null and run.encounter != null and run.wave > 1 and _stage_root != null
 
 
 ## Endless: the notice at the start of each wave ("WAVE 3", or "BOSS WAVE"). It fades by itself.
@@ -2062,12 +2087,30 @@ func _show_end(outcome: BattleSim.Outcome) -> void:
 	run.record_wave_result()
 	if outcome == BattleSim.Outcome.VICTORY:
 		_sfx(&"victory")
-		if run.reward_due():
+		if run.encounter != null and run.is_final_wave():
+			_show_fixed_fight_end(true)
+		elif run.reward_due():
 			_show_rewards()
 		else:
 			_start_wave()
 		return
+	if run.encounter != null:
+		_show_fixed_fight_end(false)
+		return
 	_show_defeat("Defeat")
+
+
+## The end of a fixed fight (the golden battle): Victory after its last wave, Defeat if the squad fell.
+## Nothing is written to the endless best result.
+func _show_fixed_fight_end(won: bool) -> void:
+	_result_label.text = "Victory" if won else "Defeat"
+	_result_label.add_theme_color_override("font_color", config.victory_color if won else config.defeat_color)
+	_stats_label.text = "Waves cleared: %d / %d\nEnemies defeated: %d" % [run.waves_cleared, run.encounter.wave_count(), run.enemies_defeated]
+	_sfx(&"victory" if won else &"defeat")
+	_hub.set_ducked(true)
+	_end_screen.visible = true
+	_restart_button.grab_focus()
+	battle_finished.emit(BattleSim.Outcome.VICTORY if won else BattleSim.Outcome.DEFEAT)
 
 
 func _open_pause() -> void:
@@ -2095,6 +2138,9 @@ func _give_up() -> void:
 		_on_menu_pressed()  # giving up a node-map run: back to the main menu
 		return
 	run.abandon()
+	if run.encounter != null:
+		_show_fixed_fight_end(false)
+		return
 	_show_defeat("Run over")
 
 

@@ -58,6 +58,11 @@ New `EncounterData` in `content/encounters/` with the enemies in battle-position
 same enemy can appear twice). Then point `encounter` in `content/sandbox.tres` at it. Change
 `rng_seed` there to get a different (but repeatable) battle.
 
+A fight can have several waves in one arena: fill `waves` (each an `EncounterWave` with its `enemies` and an
+`is_boss` flag) and leave `enemies` empty. `start_energy_share` (0 to 1, default 0) is the share of max energy every
+hero starts the first wave with. Heroes keep HP, energy and statuses between waves. The golden battle is
+`content/encounters/golden.tres`; `tools/godot.sh run -- --golden` plays it (wave 1, wave 2, Victory screen).
+
 ## Add a camera move
 A camera move is a short camera path a move timeline can play (a whip-pan, an orbit, a face close-up).
 1. New `CameraMove` in `content/presentation/camera/moves/<name>.tres`: `fps` (key frames per second,

@@ -24,6 +24,9 @@ var support_squad: Array[Combatant] = []
 var sim: BattleSim
 ## The current wave, 1 for the first. 0 before start_wave().
 var wave := 0
+## Set for a fixed fight (the golden battle): its waves are played in order instead of the endless pool,
+## with no reward cards and no growth. Heroes keep HP, energy and statuses between waves. Null = endless.
+var encounter: EncounterData
 var waves_cleared := 0
 var enemies_defeated := 0
 var _recorded := false
@@ -60,12 +63,16 @@ func entry_for(wave_number: int) -> EndlessWaveEntry:
 
 ## True when the wave (default: the current one) has a boss.
 func is_boss_wave(wave_number: int = -1) -> bool:
+	if encounter != null:
+		return encounter.is_boss_wave((wave if wave_number < 0 else wave_number) - 1)
 	var entry := entry_for(wave if wave_number < 0 else wave_number)
 	return entry != null and entry.boss_count > 0
 
 
 ## The stage the pattern asks for in the current wave (null = use the normal stage list).
 func pattern_stage() -> StageData:
+	if encounter != null:
+		return encounter.stage
 	var entry := entry_for(wave)
 	return entry.stage if entry != null else null
 
@@ -75,8 +82,16 @@ static func growth_factor(growth: float, wave_number: int) -> float:
 	return pow(growth, wave_number - 1)
 
 
+## True when the run has ended: the squad fell, or a fixed fight's last wave was won.
 func is_over() -> bool:
-	return sim != null and sim.outcome == BattleSim.Outcome.DEFEAT
+	if sim == null:
+		return false
+	return sim.outcome == BattleSim.Outcome.DEFEAT or (is_final_wave() and sim.outcome == BattleSim.Outcome.VICTORY)
+
+
+## True while a fixed fight is on its last wave (never for the endless run).
+func is_final_wave() -> bool:
+	return encounter != null and wave >= encounter.wave_count()
 
 
 func enemies_queued() -> int:
@@ -88,6 +103,8 @@ func enemies_queued() -> int:
 func start_wave() -> BattleSim:
 	wave += 1
 	_recorded = false
+	if encounter != null:
+		return _start_encounter_wave()
 	var picks: Array[EnemyData] = []
 	var entry := entry_for(wave)
 	var boss_count := 0
@@ -126,6 +143,16 @@ func start_wave() -> BattleSim:
 	return sim
 
 
+## A wave of the fixed fight: its enemies as written (no growth), the first wave gives the heroes the
+## fight's starting energy, and statuses go with the heroes into the next wave.
+func _start_encounter_wave() -> BattleSim:
+	sim = BattleSim.new([], encounter.enemies_of_wave(wave - 1), balance, rng.randi())
+	sim.adopt_party(squad, back_squad, support_squad, wave > 1)
+	if wave == 1:
+		sim.start_heroes_with_energy(encounter.start_energy_share)
+	return sim
+
+
 ## Call once when the wave's battle is over: counts kills and a cleared wave.
 func record_wave_result() -> void:
 	if sim == null or not sim.is_over() or _recorded:
@@ -134,7 +161,8 @@ func record_wave_result() -> void:
 	for unit in sim.enemies:
 		if not unit.is_alive():
 			enemies_defeated += 1
-	sim.clear_all_statuses()
+	if encounter == null:
+		sim.clear_all_statuses()
 	if sim.outcome == BattleSim.Outcome.VICTORY:
 		waves_cleared += 1
 
@@ -151,7 +179,7 @@ func abandon() -> void:
 
 ## True when a reward is offered after the wave just cleared.
 func reward_due() -> bool:
-	return config.reward_every_waves > 0 and waves_cleared % config.reward_every_waves == 0
+	return encounter == null and config.reward_every_waves > 0 and waves_cleared % config.reward_every_waves == 0
 
 
 ## The cards for the wave just cleared: always a squad heal, then upgrades; if a
