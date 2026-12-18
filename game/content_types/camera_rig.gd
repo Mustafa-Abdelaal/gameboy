@@ -62,6 +62,10 @@ const REQUIRED_SHOTS: Array[StringName] = [&"overview", &"actor_idle", &"target_
 @export var kill_move: StringName
 @export var wave_move: StringName
 @export var victory_move: StringName
+## Played instead of `wave_move` for a fight's first wave, while everyone makes their entrance.
+@export var opening_move: StringName
+## Played instead of `wave_move` when a boss arrives in the same arena; TARGET is the boss.
+@export var boss_move: StringName
 ## The field-of-view jolt (degrees, negative = tighter) of a fall that does not end the wave, and the
 ## seconds it takes to settle.
 @export var kill_fov_kick: float
@@ -131,7 +135,7 @@ func validate() -> PackedStringArray:
 		out.append("camera rig: max_total_roll_degrees must be above 0")
 	if fov_settle_time <= 0.0:
 		out.append("camera rig: fov_settle_time must be above 0")
-	for n: StringName in [stagger_move, kill_move, wave_move, victory_move]:
+	for n: StringName in [stagger_move, kill_move, wave_move, victory_move, boss_move, opening_move]:
 		if n != &"" and move(n) == null:
 			out.append("camera rig: battle moment move '%s' is not a move of the rig" % n)
 	if kill_fov_time < 0.0 or victory_panel_delay < 0.0:

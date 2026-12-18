@@ -7,6 +7,10 @@ render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
 instance uniform float progress = 0.0;
 // 1 = full brightness; below 1 when the player switched screen flashes off (set per spawn, never on the shared material).
 instance uniform float strength = 1.0;
+// Radians the pattern has turned (the polygon and its wobble turn inside the quad, so it works billboarded too).
+instance uniform float spin = 0.0;
+// 0 = a circle, 3 or more = a polygon with its corners on the radius.
+uniform int sides = 0;
 uniform vec4 color_start : source_color = vec4(1.0);
 uniform vec4 color_end : source_color = vec4(1.0);
 uniform float color_mix_from = 0.5;
@@ -44,10 +48,14 @@ void vertex() {
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
 	float r = length(p);
+	float ang = atan(p.y, p.x) + spin;
+	if (sides >= 3) {
+		float sector = TAU / float(sides);
+		r *= cos(mod(ang, sector) - sector * 0.5) / cos(sector * 0.5);
+	}
 	float inner = 1.0 - band_width;
 	float soft = max(edge_soft, 0.001);
 	float ring = smoothstep(inner - soft, inner, r) * (1.0 - smoothstep(1.0 - soft, 1.0, r));
-	float ang = atan(p.y, p.x);
 	float n = vnoise(vec2(ang * noise_scale, r * noise_scale + progress * noise_speed * 4.0));
 	ring *= mix(1.0, n * 1.6, noise_amount);
 	float fade_in = clamp(progress / max(fade_in_end, 0.001), 0.0, 1.0);

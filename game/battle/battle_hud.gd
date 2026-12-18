@@ -27,6 +27,8 @@ var _marks: TargetMarks
 var _cards: Dictionary = {}  # unit key -> HeroCard
 var _bar_actor: Combatant  # whose actions the bar shows (it pops in when this changes)
 var _bar_tween: Tween
+var _slide_tween: Tween
+var _slide_time := 0.0
 
 @onready var _cards_column: VBoxContainer = %Cards
 @onready var _back_cards_box: HBoxContainer = %BackCards
@@ -116,6 +118,34 @@ func hide_all() -> void:
 
 func show_all() -> void:
 	visible = true
+
+
+## The battle's opening: the turn rail comes in from the left, the hero cards from below and the
+## action column from the right, each from `distance` pixels away, over `time` seconds.
+func slide_on(time: float, distance: float) -> void:
+	_slide_time = time
+	_slide_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	var pieces := {_turn_rail: Vector2.LEFT, _cards_column: Vector2.DOWN, _column: Vector2.RIGHT}
+	for piece: Control in pieces:
+		var home := Vector4(piece.offset_left, piece.offset_top, piece.offset_right, piece.offset_bottom)
+		var place := _place_slid.bind(piece, home, pieces[piece] * distance)
+		place.call(1.0)  # off screen from this frame on
+		_slide_tween.tween_method(place, 1.0, 0.0, time)
+
+
+## Puts a slide_on() still under way straight at its end.
+func finish_slide() -> void:
+	if _slide_tween != null and _slide_tween.is_valid():
+		_slide_tween.custom_step(_slide_time)
+
+
+## `share` of the way out: 1 = `away` from home, 0 = home.
+func _place_slid(share: float, piece: Control, home: Vector4, away: Vector2) -> void:
+	var by := away * share
+	piece.offset_left = home.x + by.x
+	piece.offset_top = home.y + by.y
+	piece.offset_right = home.z + by.x
+	piece.offset_bottom = home.w + by.y
 
 
 ## Rehearsal mode: one hero and a dummy that never acts, so no action bar, target picking or rail.

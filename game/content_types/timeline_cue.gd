@@ -27,6 +27,10 @@ const PAIRS := {
 	&"duck": [&"on", &"off"],
 }
 
+## Where a named effect (vfx) plays: the target's chest, the attacker's feet, the floor in the middle of
+## the move's enemies, or once at the feet of each of those enemies.
+enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
+
 @export var frame: int
 @export var kind: StringName
 @export var scope: Scope = Scope.EACH_HIT
@@ -43,6 +47,8 @@ const PAIRS := {
 @export var distance: float
 ## Shake: multiplies the tier's strength (0 = 1).
 @export var amount: float
+## Vfx with a name: where the named effect plays.
+@export var place: Place = Place.TARGET
 ## Vfx: the effect style's own camera shake plays with it. For a timeline without a `shake` cue.
 @export var own_shake: bool
 

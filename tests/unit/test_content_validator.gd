@@ -100,6 +100,16 @@ func test_catches_bad_presentation_values() -> void:
 	_problems_contain([config], "autoplay_time_scale must be at least 1")
 
 
+func test_catches_bad_boss_arrival_values() -> void:
+	var config: BattlePresentationConfig = load("res://content/presentation/battle_presentation.tres").duplicate()
+	var audio: AudioMap = load("res://content/audio/audio.tres")
+	assert_array(Array(ContentValidator.validate([config, audio]))).is_empty()
+	config.boss_music_key = &"no_such_track"
+	config.boss_bar_slide_time = 0.0
+	_problems_contain([config, audio], "sound key no_such_track is not in the audio map")
+	_problems_contain([config, audio], "boss bar slide")
+
+
 func test_catches_bad_death_values() -> void:
 	var config: BattlePresentationConfig = load("res://content/presentation/battle_presentation.tres").duplicate()
 	config.dissolve_duration = 0.0

@@ -12,9 +12,11 @@ const COMMON_NUMBERS: Array[String] = [
 ]
 ## Extra numbers by shape. A shape not listed here has none.
 const SHAPE_NUMBERS := {
-	S.RING: ["hold_until", "color_mix_from", "ring_band_width", "ring_edge_soft", "ring_noise_amount", "ring_noise_scale", "ring_noise_speed"],
+	S.RING: ["hold_until", "color_mix_from", "ring_band_width", "ring_edge_soft", "ring_noise_amount", "ring_noise_scale", "ring_noise_speed", "ring_sides"],
 	S.SLASH: ["hold_until", "color_mix_from", "arc_degrees", "arc_width", "slash_tail", "sweep_end", "sweep_power", "flicker", "flicker_speed"],
-	S.SPARKS: ["spark_count", "spark_speed", "spark_size", "spark_spread_degrees", "spark_speed_min_share", "spark_damping_min_share", "spark_damping_max_share"],
+	S.SPARKS: ["spark_count", "spark_speed", "spark_size", "spark_spread_degrees", "spark_speed_min_share", "spark_damping_min_share", "spark_damping_max_share", "spark_gravity", "spark_explosiveness", "spark_emit_radius"],
+	S.SHARDS: ["spark_count", "spark_speed", "spark_size", "spark_spread_degrees", "spark_speed_min_share", "spark_damping_min_share", "spark_damping_max_share", "spark_gravity", "spark_explosiveness", "spark_emit_radius", "shard_length"],
+	S.COLUMN: ["hold_until", "color_mix_from", "ring_edge_soft", "column_height", "column_fade_from"],
 }
 ## Colour fields of a layer, each with the palette-name field that overrides it. A shape lists the colours it uses.
 const COLORS_ALL := [["color", "palette_color"]]
@@ -31,7 +33,7 @@ const TRAIL_COLORS: Array[String] = ["base_color", "tip_color"]
 static func number_fields(layer: SceneFxLayer) -> Array[String]:
 	var out: Array[String] = []
 	out.append_array(COMMON_NUMBERS)
-	if layer.shape == S.SPARKS:
+	if layer.shape == S.SPARKS or layer.shape == S.SHARDS:
 		out.erase("size_start")
 		out.erase("size_end")
 		out.erase("grow_power")
@@ -46,7 +48,7 @@ static func number_fields(layer: SceneFxLayer) -> Array[String]:
 ## [colour field, palette-name field] pairs the layer uses.
 static func color_fields(layer: SceneFxLayer) -> Array:
 	var out: Array = COLORS_ALL.duplicate()
-	if layer.shape == S.RING or layer.shape == S.SLASH:
+	if layer.shape == S.RING or layer.shape == S.SLASH or layer.shape == S.COLUMN:
 		out.append_array(COLORS_SHADER)
 	if layer.shape == S.SLASH:
 		out.append_array(COLORS_SLASH)

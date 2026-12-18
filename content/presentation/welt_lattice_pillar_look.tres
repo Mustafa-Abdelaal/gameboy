@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="3"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"pillar"
+shape = 6
+palette_color = &"gold"
+life = 1.55
+size_start = 0.55
+size_end = 0.3
+peak = 0.12
+hold_until = 0.85
+column_height = 4.2
+column_fade_from = 0.35
+ring_edge_soft = 0.9
+brightness = 0.9
+end_palette_color = &"gold"
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"pillar_core"
+shape = 6
+palette_color = &"gold_white"
+life = 1.55
+size_start = 0.16
+size_end = 0.08
+peak = 0.12
+hold_until = 0.85
+column_height = 4.2
+column_fade_from = 0.45
+ring_edge_soft = 0.8
+brightness = 0.9
+end_palette_color = &"gold_white"
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"foot"
+shape = 4
+billboard = false
+palette_color = &"gold"
+end_palette_color = &"gold"
+size_start = 2.2
+size_end = 1.2
+life = 1.55
+ring_noise_amount = 0.15
+ring_edge_soft = 0.02
+peak = 0.12
+hold_until = 0.85
+ring_band_width = 0.09
+brightness = 1.5
+offset = Vector3(0, 0.08, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_lattice_pillar"
+palette = ExtResource("3")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])

@@ -114,6 +114,12 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	add_child(_notice)
 
 
+## The boss arrives: the whole bar waits above the screen for `delay`, then slides down into place.
+func slide_in(delay: float, time: float, distance: float) -> void:
+	position.y = -distance
+	create_tween().tween_property(self, "position:y", 0.0, time).set_delay(delay).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
 func set_hp(value: int, max_hp: int) -> void:
 	_hp_label.text = "%d / %d" % [value, max_hp]
 	if _hp_tween != null:

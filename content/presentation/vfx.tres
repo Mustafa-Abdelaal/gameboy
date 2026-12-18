@@ -7,6 +7,12 @@
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_light_collapse.tres" id="3_wlc"]
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_heavy_well.tres" id="4_whw"]
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_heavy_burst.tres" id="5_whb"]
+[ext_resource type="Resource" path="res://content/presentation/styles/welt_lattice_gather.tres" id="wl_0"]
+[ext_resource type="Resource" path="res://content/presentation/styles/welt_lattice.tres" id="wl_1"]
+[ext_resource type="Resource" path="res://content/presentation/styles/welt_lattice_pillar.tres" id="wl_2"]
+[ext_resource type="Resource" path="res://content/presentation/styles/welt_lattice_collapse.tres" id="wl_3"]
+[ext_resource type="Resource" path="res://content/presentation/styles/welt_lattice_shatter.tres" id="wl_4"]
+[ext_resource type="Resource" path="res://content/presentation/styles/welt_lattice_release.tres" id="wl_5"]
 [ext_resource type="Resource" path="res://content/presentation/number_look.tres" id="90_numbers"]
 [ext_resource type="Resource" path="res://content/presentation/styles/alice_gather.tres" id="6_ag"]
 [ext_resource type="Resource" path="res://content/presentation/styles/alice_gather_big.tres" id="7_agb"]
@@ -193,6 +199,12 @@ number_look = ExtResource("90_numbers")
 shadow_radius = 0.85
 shadow_alpha = 0.4
 named_effects = {
+&"welt_lattice_gather": ExtResource("wl_0"),
+&"welt_lattice": ExtResource("wl_1"),
+&"welt_lattice_pillar": ExtResource("wl_2"),
+&"welt_lattice_collapse": ExtResource("wl_3"),
+&"welt_lattice_shatter": ExtResource("wl_4"),
+&"welt_lattice_release": ExtResource("wl_5"),
 &"boss_break": ExtResource("2_break"),
 &"welt_gravity_collapse": ExtResource("3_wlc"),
 &"enemy_windup": ExtResource("4_tell"),

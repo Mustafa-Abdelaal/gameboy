@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="3"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"gold_slivers"
+shape = 7
+palette_color = &"gold_white"
+life = 0.4
+brightness = 2.2
+spark_count = 10
+spark_speed = 6.0
+spark_size = 0.06
+shard_length = 0.32
+spark_speed_min_share = 0.5
+spark_damping_min_share = 0.8
+spark_damping_max_share = 1.6
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"crimson_slivers"
+shape = 7
+palette_color = &"crimson"
+life = 0.45
+brightness = 2.2
+spark_count = 8
+spark_speed = 4.5
+spark_size = 0.08
+shard_length = 0.26
+spark_speed_min_share = 0.5
+spark_damping_min_share = 0.8
+spark_damping_max_share = 1.6
+spark_gravity = 4.0
+
+[resource]
+script = ExtResource("1")
+id = &"welt_lattice_hit"
+palette = ExtResource("3")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1")])

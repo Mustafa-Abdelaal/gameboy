@@ -56,6 +56,9 @@ enum Kind {
 @export var hit_scene: PackedScene
 ## Size multiplier of that scene.
 @export var hit_scene_scale: float = 1.0
+## The hit is only `hit_scene` (and the shake): none of the kind's flash, star, rings or dust. For named
+## set-piece effects (a gathering core, a lattice over the enemies).
+@export var scene_only: bool = false
 
 @export_group("Shake")
 ## Camera shake size of a normal hit (times the size multiplier); the rig's legacy_trauma_scale turns it into trauma.

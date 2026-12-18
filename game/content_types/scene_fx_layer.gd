@@ -3,7 +3,7 @@ extends Resource
 ## One layer of a scene effect (SceneFxLook): a camera-facing glow, a mesh from an effect model,
 ## or a burst of sparks. Presentation only. All numbers are meant to be tuned.
 
-enum Shape { QUAD, SPHERE, MESH, SPARKS, RING, SLASH }
+enum Shape { QUAD, SPHERE, MESH, SPARKS, RING, SLASH, COLUMN, SHARDS }
 
 @export var name: StringName
 @export var shape: Shape = Shape.QUAD
@@ -31,8 +31,8 @@ enum Shape { QUAD, SPHERE, MESH, SPARKS, RING, SLASH }
 @export var grow_power: float = 2.0  # tune-ok
 ## Share of the life over which the size grows from size_start to size_end (1 = the whole life).
 @export_range(0.01, 1.0) var grow_share: float = 1.0  # tune-ok
-## Share of the life where the layer is still at full strength before it fades out (RING and SLASH
-## shapes; below `peak` it is the same as `peak`). 1 = never fades out by itself.
+## Share of the life where the layer is still at full strength before it fades out (not SPARKS or
+## SHARDS; below `peak` it is the same as `peak`). 1 = never fades out by itself.
 @export_range(0.0, 1.0) var hold_until: float = 0.0  # tune-ok
 @export var offset: Vector3 = Vector3.ZERO
 ## When on, `offset` is read in the camera's axes (x right, y up, z toward the camera) instead of the world's, so
@@ -41,7 +41,7 @@ enum Shape { QUAD, SPHERE, MESH, SPARKS, RING, SLASH }
 ## Rotation of a mesh layer in degrees (to stand a flat ripple up toward the camera) and spin around its own axis.
 @export var rotation_degrees: Vector3 = Vector3.ZERO
 @export var spin_degrees_per_second: float = 0.0
-@export_group("Shader shapes (RING and SLASH)")
+@export_group("Shader shapes (RING, SLASH and COLUMN)")
 ## The colour the layer moves toward over its life, and the share of life where the move starts.
 ## `end_palette_color` (a palette name) wins over `end_color`. Equal to the start colour = no change.
 @export var end_color: Color = Color.WHITE
@@ -56,6 +56,14 @@ enum Shape { QUAD, SPHERE, MESH, SPARKS, RING, SLASH }
 @export_range(0.0, 1.0) var ring_noise_amount: float = 0.3  # tune-ok
 @export var ring_noise_scale: float = 4.0  # tune-ok
 @export var ring_noise_speed: float = 1.0  # tune-ok
+## RING: 0 = a circle, 3 or more = a polygon with that many sides (6 = a hexagon), its corners on the radius.
+## `spin_degrees_per_second` turns the polygon and its wobble inside the quad.
+@export var ring_sides: int = 0  # tune-ok
+## COLUMN: an upright tube standing on the layer's place. `size_start`/`size_end` are its width; this is
+## its height in metres, and the share of the height where it starts to fade away toward the top.
+## `ring_edge_soft` softens its sides.
+@export var column_height: float = 3.0  # tune-ok
+@export_range(0.0, 1.0) var column_fade_from: float = 0.4  # tune-ok
 ## SLASH: the arc's length in degrees, its thickness as a share of the radius, how long the lit tail
 ## behind the head is (share of the arc), the share of life the head takes to cross, how fast it
 ## starts (below 1 = fast then slow), and how hard the brightness flickers (0 = steady).
@@ -66,7 +74,7 @@ enum Shape { QUAD, SPHERE, MESH, SPARKS, RING, SLASH }
 @export_range(0.1, 3.0) var sweep_power: float = 0.5  # tune-ok
 @export_range(0.0, 1.0) var flicker: float = 0.0  # tune-ok
 @export var flicker_speed: float = 30.0  # tune-ok
-@export_group("Sparks")
+@export_group("Sparks and shards")
 @export var spark_count: int = 12  # tune-ok
 @export var spark_speed: float = 3.0  # tune-ok
 @export var spark_size: float = 0.04  # tune-ok
@@ -77,6 +85,14 @@ enum Shape { QUAD, SPHERE, MESH, SPARKS, RING, SLASH }
 ## How hard sparks brake, as a share of spark_speed (a random value between the two).
 @export var spark_damping_min_share: float = 0.8  # tune-ok
 @export var spark_damping_max_share: float = 1.6  # tune-ok
+## Pull downward in metres per second squared (0 = none).
+@export var spark_gravity: float = 0.0  # tune-ok
+## 1 = all at once; lower = they keep coming for that much of the life (0 = spread over the whole life).
+@export_range(0.0, 1.0) var spark_explosiveness: float = 1.0  # tune-ok
+## Radius of the ball the sparks start in (0 = all from one point).
+@export var spark_emit_radius: float = 0.0  # tune-ok
+## SHARDS: thin solid slivers that point where they fly; `spark_size` is the width, this the length.
+@export var shard_length: float = 0.25  # tune-ok
 
 ## Runtime caches filled by SceneFx (not saved): one material and one mesh per layer, shared by every
 ## spawn, so a hit never builds a new shader pipeline. An F9 reload makes new layer resources, so
@@ -105,15 +121,23 @@ func validate() -> Array[String]:
 		out.append("layer %s: brightness is negative" % name)
 	if grow_power <= 0.0:
 		out.append("layer %s: grow_power is 0 or less" % name)
-	if shape == Shape.SPARKS and spark_count <= 0:
+	if (shape == Shape.SPARKS or shape == Shape.SHARDS) and spark_count <= 0:
 		out.append("layer %s: spark_count is 0 or less" % name)
 	if shape == Shape.RING and ring_band_width <= 0.0:
 		out.append("layer %s: ring_band_width is 0 or less" % name)
+	if shape == Shape.RING and ring_sides != 0 and ring_sides < 3:  # tune-ok
+		out.append("layer %s: ring_sides must be 0 (circle) or at least 3" % name)
+	if shape == Shape.COLUMN and column_height <= 0.0:
+		out.append("layer %s: column_height is 0 or less" % name)
+	if shape == Shape.SHARDS and shard_length <= 0.0:
+		out.append("layer %s: shard_length is 0 or less" % name)
+	if spark_explosiveness < 0.0 or spark_explosiveness > 1.0 or spark_emit_radius < 0.0:
+		out.append("layer %s: spark_explosiveness must be 0 to 1 and spark_emit_radius not negative" % name)
 	if shape == Shape.SLASH and (arc_degrees <= 0.0 or arc_width <= 0.0 or slash_tail <= 0.0):
 		out.append("layer %s: arc_degrees, arc_width and slash_tail must be above 0" % name)
 	if grow_share <= 0.0:
 		out.append("layer %s: grow_share is 0 or less" % name)
-	if shape != Shape.SPARKS and (size_start < 0.0 or size_end < 0.0):
+	if shape != Shape.SPARKS and shape != Shape.SHARDS and (size_start < 0.0 or size_end < 0.0):
 		out.append("layer %s: a size is negative" % name)
 	return out
 

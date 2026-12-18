@@ -309,7 +309,7 @@ func _rig_with(move: CameraMove) -> CameraRig:
 	var moves: Dictionary[StringName, CameraMove] = {}
 	moves[&"swoop"] = move
 	rig.moves = moves
-	for slot: String in ["stagger_move", "kill_move", "wave_move", "victory_move"]:
+	for slot: String in ["stagger_move", "kill_move", "wave_move", "victory_move", "boss_move", "opening_move"]:
 		rig.set(slot, &"")  # they name shipped moves
 	return rig
 

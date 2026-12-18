@@ -117,6 +117,24 @@ extends Resource
 @export var boss_wave_banner_text: String
 ## How long the wave notice stays before it fades.
 @export var wave_banner_time: float
+
+## The boss's arrival in a fixed fight's later wave (same arena): it plays its entrance moment while the
+## camera rig's `boss_move` runs. Sound keys of content/audio/audio.tres; an empty name = none.
+@export var boss_music_key: StringName  # replaces the battle music until the battle restarts or is left
+@export var boss_arrival_sound: StringName
+## Seconds before the boss bar starts sliding in, how long the slide takes, and from how many pixels above.
+@export var boss_bar_slide_delay: float
+@export var boss_bar_slide_time: float
+@export var boss_bar_slide_distance: float
+## The first wave's opening (the camera rig's `opening_move`): seconds from its start until the enemies'
+## entrance moments, the first hero's, the gap between heroes, and until the HUD slides on.
+@export var opening_enemy_delay: float
+@export var opening_hero_delay: float
+@export var opening_hero_stagger: float
+@export var opening_hud_delay: float
+## How long the HUD takes to slide on, and from how many pixels off its place.
+@export var opening_hud_slide_time: float
+@export var opening_hud_slide_distance: float
 ## How much faster everything runs during --autoplay (and in the scene test).
 @export var autoplay_time_scale: float
 ## The debug slow-motion key cycles through these speed factors; the first is normal speed (1).

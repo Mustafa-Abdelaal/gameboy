@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="3"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"in_a"
+shape = 4
+billboard = false
+palette_color = &"gold"
+end_palette_color = &"gold"
+size_start = 7.0
+size_end = 0.6
+life = 1.0
+ring_noise_amount = 0.15
+ring_edge_soft = 0.02
+peak = 0.15
+hold_until = 0.7
+grow_power = 1.0
+ring_band_width = 0.06
+brightness = 2.0
+offset = Vector3(0, 0.05, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"in_b"
+shape = 4
+billboard = false
+palette_color = &"gold_deep"
+end_palette_color = &"gold_deep"
+size_start = 7.0
+size_end = 0.6
+life = 0.95
+ring_noise_amount = 0.15
+ring_edge_soft = 0.02
+delay = 0.15
+peak = 0.15
+hold_until = 0.7
+grow_power = 1.0
+ring_band_width = 0.05
+brightness = 2.0
+offset = Vector3(0, 0.07, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"in_c"
+shape = 4
+billboard = false
+palette_color = &"gold"
+end_palette_color = &"gold"
+size_start = 7.0
+size_end = 0.6
+life = 0.9
+ring_noise_amount = 0.15
+ring_edge_soft = 0.02
+delay = 0.3
+peak = 0.15
+hold_until = 0.7
+grow_power = 1.0
+ring_band_width = 0.04
+brightness = 1.6
+offset = Vector3(0, 0.09, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"column_sparks"
+shape = 3
+palette_color = &"gold_white"
+life = 0.8
+brightness = 2.5
+spark_count = 44
+spark_speed = 2.4
+spark_size = 0.028
+spark_spread_degrees = 4.0
+spark_speed_min_share = 0.5
+spark_damping_min_share = 0.0
+spark_damping_max_share = 0.0
+spark_explosiveness = 0.1
+spark_emit_radius = 0.45
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"core"
+shape = 1
+palette_color = &"obsidian"
+life = 1.2
+additive = false
+size_start = 0.05
+size_end = 0.22
+peak = 0.25
+hold_until = 0.85
+grow_power = 1.5
+offset = Vector3(0.55, 1.15, 0.25)
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"core_halo"
+shape = 4
+billboard = true
+palette_color = &"gold"
+end_palette_color = &"gold"
+size_start = 0.15
+size_end = 0.45
+life = 1.2
+ring_noise_amount = 0.4
+ring_edge_soft = 0.3
+peak = 0.25
+hold_until = 0.85
+ring_band_width = 0.4
+ring_noise_speed = 3.0
+brightness = 1.6
+offset = Vector3(0.55, 1.15, 0.25)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_lattice_gather"
+palette = ExtResource("3")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5")])

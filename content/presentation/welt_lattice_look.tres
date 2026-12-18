@@ -1,0 +1,117 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="3"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"hex_in"
+shape = 4
+billboard = true
+palette_color = &"gold_white"
+end_palette_color = &"gold_white"
+size_start = 1.0
+size_end = 3.2
+life = 1.26
+ring_noise_amount = 0.1
+ring_edge_soft = 0.012
+ring_sides = 6
+spin_degrees_per_second = 100.0
+ring_band_width = 0.07
+offset = Vector3(0, 2.3, 0)
+grow_share = 0.3
+peak = 0.12
+hold_until = 1.0
+brightness = 1.4
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"hex_mid"
+shape = 4
+billboard = true
+palette_color = &"gold"
+end_palette_color = &"gold"
+size_start = 2.0
+size_end = 4.4
+life = 1.26
+ring_noise_amount = 0.1
+ring_edge_soft = 0.012
+ring_sides = 6
+spin_degrees_per_second = -100.0
+ring_band_width = 0.05
+offset = Vector3(0, 2.3, 0)
+grow_share = 0.35
+peak = 0.18
+hold_until = 1.0
+brightness = 1.6
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"hex_out"
+shape = 4
+billboard = true
+palette_color = &"crimson"
+end_palette_color = &"crimson"
+size_start = 3.0
+size_end = 5.6
+life = 1.26
+ring_noise_amount = 0.1
+ring_edge_soft = 0.012
+ring_sides = 6
+spin_degrees_per_second = 50.0
+ring_band_width = 0.04
+offset = Vector3(0, 2.3, 0)
+grow_share = 0.4
+peak = 0.25
+hold_until = 1.0
+brightness = 1.7
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"floor_crimson"
+shape = 4
+billboard = false
+palette_color = &"crimson"
+end_palette_color = &"crimson"
+size_start = 1.0
+size_end = 8.5
+life = 1.8
+ring_noise_amount = 0.5
+ring_edge_soft = 0.02
+grow_share = 0.3
+peak = 0.1
+hold_until = 0.85
+ring_band_width = 0.045
+brightness = 1.4
+spin_degrees_per_second = 30.0
+offset = Vector3(0, 0.04, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"floor_hex"
+shape = 4
+billboard = false
+palette_color = &"gold_deep"
+end_palette_color = &"gold_deep"
+size_start = 0.8
+size_end = 6.8
+life = 1.8
+ring_noise_amount = 0.15
+ring_edge_soft = 0.02
+ring_sides = 6
+grow_share = 0.35
+peak = 0.15
+hold_until = 0.85
+ring_band_width = 0.03
+brightness = 1.4
+spin_degrees_per_second = -40.0
+offset = Vector3(0, 0.06, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_lattice"
+palette = ExtResource("3")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4")])

@@ -22,6 +22,7 @@ static func validate(resources: Array) -> PackedStringArray:
 	var problems := PackedStringArray()
 	var rig := _find_camera_rig(resources)
 	_check_duplicate_ids(resources, problems)
+	_check_presentation_sounds(resources, problems)
 	var checked_skills := {}
 	for res in resources:
 		if res is MoveData:
@@ -397,6 +398,23 @@ static func _check_animation_rules(rules: Array, label: String, problems: Packed
 				continue
 			for p in c.validate():
 				problems.append("%s: slot '%s': %s" % [label, rule.slot, p])
+
+
+## The sound keys the presentation config names must be in an audio map (skipped when none is given).
+static func _check_presentation_sounds(resources: Array, problems: PackedStringArray) -> void:
+	var keys := {}
+	for res in resources:
+		if res is AudioMap:
+			for e in (res as AudioMap).sounds:
+				if e != null:
+					keys[e.key] = true
+	if keys.is_empty():
+		return
+	for res in resources:
+		if res is BattlePresentationConfig:
+			for key: StringName in [res.boss_music_key, res.boss_arrival_sound]:
+				if key != &"" and not keys.has(key):
+					problems.append("%s: sound key %s is not in the audio map" % [_label(res), key])
 
 
 static func _check_audio(map: AudioMap, problems: PackedStringArray) -> void:
@@ -923,6 +941,12 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		problems.append("%s: feedback (the hit-stop library) is missing" % _label(p))
 	if p.autoplay_time_scale < 1:
 		problems.append("%s: autoplay_time_scale must be at least 1" % _label(p))
+	if p.boss_bar_slide_delay < 0.0 or p.boss_bar_slide_time <= 0.0 or p.boss_bar_slide_distance < 0.0:
+		problems.append("%s: boss bar slide: delay and distance must not be negative, time must be above 0" % _label(p))
+	if p.opening_enemy_delay < 0.0 or p.opening_hero_delay < 0.0 or p.opening_hero_stagger < 0.0 or p.opening_hud_delay < 0.0:
+		problems.append("%s: opening delays must not be negative" % _label(p))
+	if p.opening_hud_slide_time <= 0.0 or p.opening_hud_slide_distance < 0.0:
+		problems.append("%s: opening HUD slide: time must be above 0, distance not negative" % _label(p))
 	if p.camera_position.is_equal_approx(p.camera_look_at):
 		problems.append("%s: camera_position and camera_look_at must differ" % _label(p))
 	if p.actor_fade_time < 0 or p.actor_pop_scale <= 0:

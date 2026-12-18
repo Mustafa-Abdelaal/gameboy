@@ -22,6 +22,7 @@ const AUTOPLAY_ARG := "--autoplay="
 const STAGE_ARG := "--stage="
 const GOLDEN_ARG := "--golden"  # play content/encounters/golden.tres (two waves, then victory) instead of endless
 const GOLDEN_ENCOUNTER_ID := &"golden"
+const OPENING_ARG := "--opening"  # still captures skip the first wave's opening unless this is given
 const LIGHTING_ARG := "--lighting="  # developer: blend to this lighting preset after the start
 
 ## Actions to play by themselves at the start (hero and enemy turns both
@@ -95,6 +96,10 @@ var _stage_actor: Combatant  # whose turn / action it is on screen (HSR camera)
 var _revealed: Dictionary = {}  # hero key -> true while an action touches a hero who is not the actor
 var _director: CameraDirector
 var _victory_tween: Tween  # the camera making room for the result panel
+## The first wave's opening (entrances, camera sweep, HUD slide-on). Off in headless runs (the tests).
+var opening_enabled := _opening_by_default()
+var _opening_on := false  # it is playing: a key or click skips it
+var _opening: Tween  # its timed entrances and HUD reveal
 
 @onready var _camera: Camera3D = %Camera
 @onready var _units_root: Node3D = %Units
@@ -336,6 +341,7 @@ func _sfx(key: StringName) -> void:
 func _exit_tree() -> void:
 	if is_instance_valid(_hub):
 		_hub.set_ducked(false)
+		_hub.set_music_override(&"")
 		_end_victory()
 	get_tree().paused = false
 	_set_fast(false)
@@ -395,6 +401,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo and key.keycode == KEY_F9:
 		reload_content()
+		get_viewport().set_input_as_handled()
+	elif _opening_on and event.is_pressed() and not event.is_echo() and (key != null or event is InputEventMouseButton or event is InputEventJoypadButton):
+		skip_opening()
 		get_viewport().set_input_as_handled()
 	elif key != null and key.pressed and not key.echo and _rehearsal_key(key.keycode):
 		get_viewport().set_input_as_handled()
@@ -734,6 +743,9 @@ func play_again() -> void:
 ## banner ease out, the HUD shows again and the music returns to its volume.
 func _stop_move() -> void:
 	_generation += 1  # stops every animation still playing
+	_opening_on = false
+	if _opening != null:
+		_opening.kill()
 	_clock.end_punch()
 	_cues.clear()
 	_takeover.stop()
@@ -742,6 +754,7 @@ func _stop_move() -> void:
 	if not _hud_was_visible.is_empty():
 		show_hud()
 	_hub.set_ducked(false)
+	_hub.set_music_override(&"")
 	_end_victory()
 
 
@@ -838,8 +851,8 @@ func _start_wave() -> void:
 	if _rehearse_id != &"":
 		_rehearsal_begin()
 		return
-	if run != null:
-		_announce_wave()
+	if run != null and not _wants_opening():
+		_announce_wave()  # the opening brings it in with the HUD
 	_start_after_arrival()
 
 
@@ -847,12 +860,78 @@ func _start_wave() -> void:
 func _start_after_arrival() -> void:
 	var gen := _generation
 	hud.hide_action_bar()
-	_director.play_named(config.camera_rig.wave_move, null)
-	while _director.is_moving():
+	if _keeps_stage() and _boss != null:
+		_boss_arrives()
+	elif _wants_opening():
+		_start_opening()
+	else:
+		_director.play_named(config.camera_rig.wave_move, null)
+	while _director.is_moving() or (_opening_on and _opening.is_running()):
 		await get_tree().process_frame
 		if gen != _generation:
 			return
+	_opening_on = false
 	_play(sim.start())
+
+
+static func _opening_by_default() -> bool:
+	if DisplayServer.get_name() == "headless":
+		return false
+	var args := OS.get_cmdline_user_args()
+	return OPENING_ARG in args or not Array(args).any(func(a: String) -> bool: return a.begins_with("--screenshot="))
+
+
+## Only a fight's first wave opens this way; not in a map run, rehearsal or autoplay.
+func _wants_opening() -> bool:
+	return opening_enabled and run_state == null and run != null and run.wave == 1 and _rehearse_id == &"" and not _fast
+
+
+## Enemies arrive, the camera sweeps in over the heroes' entrances, then the HUD slides on.
+func _start_opening() -> void:
+	_opening_on = true
+	hide_hud()
+	_director.play_named(config.camera_rig.opening_move, null)
+	_opening = create_tween().set_parallel()
+	var heroes := 0
+	for unit in sim.enemies + sim.party:
+		var delay := config.opening_enemy_delay
+		if unit.is_party():
+			delay = config.opening_hero_delay + config.opening_hero_stagger * heroes
+			heroes += 1
+		_opening.tween_callback(views[unit.key].play_moment.bind(&"entrance")).set_delay(delay)
+	_opening.tween_callback(_reveal_hud).set_delay(config.opening_hud_delay)
+	_opening.tween_interval(config.opening_hud_delay + config.opening_hud_slide_time)
+
+
+func _reveal_hud() -> void:
+	show_hud()
+	hud.slide_on(config.opening_hud_slide_time, config.opening_hud_slide_distance)
+	if run != null:
+		_announce_wave()
+
+
+## Jumps to the opening's end: the camera on its last key, everyone idle, the HUD in place.
+func skip_opening() -> void:
+	if not _opening_on:
+		return
+	_opening_on = false
+	_opening.kill()
+	_director.skip_move()
+	for unit in sim.enemies + sim.party:
+		views[unit.key].settle()
+	show_hud()
+	hud.finish_slide()
+
+
+## A later wave's boss comes into the same arena: its entrance clip under its own camera move, a hit,
+## the boss music, and the boss bar sliding in. `_stop_move` takes the music back.
+func _boss_arrives() -> void:
+	_hub.set_music_override(config.boss_music_key)
+	_sfx(config.boss_arrival_sound)
+	views[_boss.key].play_moment(&"entrance")
+	_director.play_named(config.camera_rig.boss_move, null, _boss)
+	if not _fast:
+		_boss_hud.slide_in(config.boss_bar_slide_delay, config.boss_bar_slide_time, config.boss_bar_slide_distance)
 
 
 ## True from the second wave of a fixed fight on: the arena stays as it is (no rebuild, no scene change).

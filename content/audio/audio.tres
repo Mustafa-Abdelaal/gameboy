@@ -451,6 +451,22 @@ path = "res://assets/audio/music/menu_grasslands.ogg"
 volume_db = -6.0
 pitch_random = 0.0
 
+[sub_resource type="Resource" id="boss_loop"]
+script = ExtResource("2_ent")
+key = &"boss_loop"
+path = "res://assets/audio/music/battle_loop.wav"
+volume_db = 1.0
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="boss_arrive"]
+script = ExtResource("2_ent")
+key = &"boss_arrive"
+path = "res://assets/audio/sfx/kenney/impactPlate_heavy_000.ogg"
+volume_db = 0.0
+pitch_random = 0.0
+duck_seconds = 1.5
+layers = Array[StringName]([&"enemy_stomp"])
+
 [sub_resource type="Resource" id="e49"]
 script = ExtResource("2_ent")
 key = &"welt_basic_swing"
@@ -779,10 +795,128 @@ pitch_random = 0.04
 cooldown = 0.04
 layers = Array[StringName]([&"minion03_hit_impact"])
 
+[sub_resource type="Resource" id="welt_lattice_gather"]
+script = ExtResource("2_ent")
+key = &"welt_lattice_gather"
+path = "res://assets/audio/sfx/ultimate_charge.wav"
+volume_db = -9.0
+cooldown = 0.2
+layers = Array[StringName]([&"layer_lattice_hum", &"layer_lattice_ring_a", &"layer_lattice_ring_b"])
+
+[sub_resource type="Resource" id="layer_lattice_hum"]
+script = ExtResource("2_ent")
+key = &"layer_lattice_hum"
+path = "res://assets/audio/sfx/kenney/lowDown.ogg"
+volume_db = -12.0
+cooldown = 0.2
+
+[sub_resource type="Resource" id="layer_lattice_ring_a"]
+script = ExtResource("2_ent")
+key = &"layer_lattice_ring_a"
+path = "res://assets/audio/sfx/kenney/glass_005.ogg"
+volume_db = -12.0
+cooldown = 0.2
+delay = 0.7
+
+[sub_resource type="Resource" id="layer_lattice_ring_b"]
+script = ExtResource("2_ent")
+key = &"layer_lattice_ring_b"
+path = "res://assets/audio/sfx/kenney/glass_005.ogg"
+volume_db = -10.0
+cooldown = 0.2
+delay = 0.95
+
+[sub_resource type="Resource" id="welt_lattice_rise"]
+script = ExtResource("2_ent")
+key = &"welt_lattice_rise"
+path = "res://assets/audio/sfx/kenney/phaserUp5.ogg"
+volume_db = -9.0
+cooldown = 0.2
+layers = Array[StringName]([&"layer_lattice_bell_a", &"layer_lattice_bell_b", &"layer_lattice_bell_c"])
+
+[sub_resource type="Resource" id="layer_lattice_bell_a"]
+script = ExtResource("2_ent")
+key = &"layer_lattice_bell_a"
+path = "res://assets/audio/sfx/kenney/impactBell_heavy_000.ogg"
+volume_db = -10.0
+cooldown = 0.2
+
+[sub_resource type="Resource" id="layer_lattice_bell_b"]
+script = ExtResource("2_ent")
+key = &"layer_lattice_bell_b"
+path = "res://assets/audio/sfx/kenney/impactBell_heavy_001.ogg"
+volume_db = -11.0
+cooldown = 0.2
+delay = 0.18
+
+[sub_resource type="Resource" id="layer_lattice_bell_c"]
+script = ExtResource("2_ent")
+key = &"layer_lattice_bell_c"
+path = "res://assets/audio/sfx/kenney/impactBell_heavy_002.ogg"
+volume_db = -12.0
+cooldown = 0.2
+delay = 0.36
+
+[sub_resource type="Resource" id="welt_lattice_collapse"]
+script = ExtResource("2_ent")
+key = &"welt_lattice_collapse"
+path = "res://assets/audio/sfx/kenney/phaserDown2.ogg"
+volume_db = -6.0
+cooldown = 0.2
+layers = Array[StringName]([&"layer_lattice_suck"])
+
+[sub_resource type="Resource" id="layer_lattice_suck"]
+script = ExtResource("2_ent")
+key = &"layer_lattice_suck"
+path = "res://assets/audio/sfx/kenney/phaseJump3.ogg"
+volume_db = -10.0
+cooldown = 0.2
+delay = 0.1
+
+[sub_resource type="Resource" id="welt_lattice_break"]
+script = ExtResource("2_ent")
+key = &"welt_lattice_break"
+path = "res://assets/audio/sfx/ultimate_blast.wav"
+volume_db = -5.0
+cooldown = 0.2
+layers = Array[StringName]([&"layer_lattice_glass_a", &"layer_lattice_glass_b", &"layer_lattice_thud", &"layer_lattice_chime"])
+duck_seconds = 1.4
+
+[sub_resource type="Resource" id="layer_lattice_glass_a"]
+script = ExtResource("2_ent")
+key = &"layer_lattice_glass_a"
+path = "res://assets/audio/sfx/kenney/impactGlass_heavy_000.ogg"
+volume_db = -6.0
+cooldown = 0.2
+
+[sub_resource type="Resource" id="layer_lattice_glass_b"]
+script = ExtResource("2_ent")
+key = &"layer_lattice_glass_b"
+path = "res://assets/audio/sfx/kenney/impactGlass_heavy_002.ogg"
+volume_db = -5.0
+cooldown = 0.2
+delay = 0.25
+
+[sub_resource type="Resource" id="layer_lattice_thud"]
+script = ExtResource("2_ent")
+key = &"layer_lattice_thud"
+path = "res://assets/audio/sfx/kenney/impactPlate_heavy_001.ogg"
+volume_db = -8.0
+cooldown = 0.2
+delay = 0.25
+
+[sub_resource type="Resource" id="layer_lattice_chime"]
+script = ExtResource("2_ent")
+key = &"layer_lattice_chime"
+path = "res://assets/audio/sfx/kenney/glass_003.ogg"
+volume_db = -11.0
+cooldown = 0.2
+delay = 0.45
+
 [resource]
 script = ExtResource("1_map")
 id = &"audio"
-sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("e49"), SubResource("e50"), SubResource("e51"), SubResource("e52"), SubResource("e53"), SubResource("e54"), SubResource("e55"), SubResource("e56"), SubResource("e57"), SubResource("e58"), SubResource("vx0"), SubResource("vx1"), SubResource("vx2"), SubResource("vx3"), SubResource("vx4"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25")])
+sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("e49"), SubResource("e50"), SubResource("e51"), SubResource("e52"), SubResource("e53"), SubResource("e54"), SubResource("e55"), SubResource("e56"), SubResource("e57"), SubResource("e58"), SubResource("vx0"), SubResource("vx1"), SubResource("vx2"), SubResource("vx3"), SubResource("vx4"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25"), SubResource("boss_loop"), SubResource("boss_arrive"), SubResource("welt_lattice_gather"), SubResource("layer_lattice_hum"), SubResource("layer_lattice_ring_a"), SubResource("layer_lattice_ring_b"), SubResource("welt_lattice_rise"), SubResource("layer_lattice_bell_a"), SubResource("layer_lattice_bell_b"), SubResource("layer_lattice_bell_c"), SubResource("welt_lattice_collapse"), SubResource("layer_lattice_suck"), SubResource("welt_lattice_break"), SubResource("layer_lattice_glass_a"), SubResource("layer_lattice_glass_b"), SubResource("layer_lattice_thud"), SubResource("layer_lattice_chime")])
 kind_sounds = {
 "GUN": &"pistol_shot",
 "SLASH": &"slash",

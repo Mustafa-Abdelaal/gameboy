@@ -218,10 +218,11 @@ Goal: Welt's ultimate is the moment you'd show a friend.
 **[ ] G28. The live face close-up**
 - Who: sonnet/medium. Size: small. Needs: P09 (faces that move), G27.
 
-**[~] G29. Welt's ultimate effects**
+**[x] G29. Welt's ultimate effects**
+- Done 2026-12-19: our own effect (gather, lattice, collapse, release). Strip: `docs/art/captures/g29-welt-ultimate.png`. Open: gather rings hidden behind the close-up; only captured against one enemy; a death mid-round delays the other enemies' hits.
 - Who: sonnet/high. Size: large. Needs: G26. Our own design ("Event Horizon Lattice": gather, lattice, collapse, release), the loudest look and sound in the fight.
 
-**[ ] G30. Slow motion on the targets, skip, short version**
+**[~] G30. Slow motion on the targets, skip, short version**
 - Who: sonnet/medium. Size: medium. Needs: G27. Full version the first time, about 2 s after that, a skip button always.
 
 **Gate 3 (you, 30 minutes).** Play and tune the ultimate.
@@ -242,10 +243,11 @@ Goal: you play from start to victory and have nothing left to point at.
 - Who: haiku/medium. Size: small. Needs: G31.
 - Do: swap the boss in the run and endless lists; move the old boss's files to `trash/` with `tools/cleanup.sh`, don't delete them.
 
-**[~] G33. The boss arrives**
+**[x] G33. The boss arrives**
+- Done 2026-12-19: entrance clip, boss-only camera move, bar slide-in, music change to our old placeholder loop. Strip: `docs/art/captures/g33-boss-arrives.png`.
 - Who: sonnet/high. Size: medium. Needs: P14, G07. Entrance clip, camera, boss bar slides in, music changes.
 
-**[ ] G34. Boss turns**
+**[~] G34. Boss turns**
 - Who: sonnet/high. Size: large. Needs: G31, G19. The big telegraphed move reads in under a second; the second phase looks different.
 
 **[ ] G35. Archer: effects, sounds, voice, ultimate**
@@ -253,7 +255,8 @@ Goal: you play from start to victory and have nothing left to point at.
 **[ ] G37. Saber: the same**
 - Who: sonnet/high, one session each. Size: large each. Needs: G29, and P07 for Mydei. Copy Welt's structure; only the content differs.
 
-**[ ] G38. Battle start**
+**[x] G38. Battle start**
+- Done 2026-12-19: wave 1 opening, skippable with a key or click. Strip: `docs/art/captures/g38-battle-start.png`.
 - Who: sonnet/high. Size: medium. Needs: G03, P05, P11. Enemies arrive, the camera sweeps in, the HUD slides on.
 
 **[x] G39. Victory**

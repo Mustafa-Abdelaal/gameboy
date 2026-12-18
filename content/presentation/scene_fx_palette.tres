@@ -17,5 +17,10 @@ colors = {
 &"ember_hot": Color(1, 0.68, 0.22, 1),
 &"ember_orange": Color(1, 0.42, 0.08, 1),
 &"ember_red": Color(0.78, 0.14, 0.03, 1),
-&"ember_dark": Color(0.28, 0.04, 0.01, 1)
+&"ember_dark": Color(0.28, 0.04, 0.01, 1),
+&"gold": Color(1, 0.72, 0.2, 1),
+&"gold_white": Color(1, 0.94, 0.72, 1),
+&"gold_deep": Color(0.75, 0.45, 0.07, 1),
+&"crimson": Color(0.92, 0.07, 0.15, 1),
+&"obsidian": Color(0.022, 0.012, 0.045, 1)
 }

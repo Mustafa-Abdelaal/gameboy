@@ -19,7 +19,8 @@ extends Node
 ## opening (`opening`: the MOVE cues on the sheet's clock, the dash last), then each damage event from
 ## start to end (`_blow`) before the battle goes on to the next. There the contact is the moment the
 ## dash, or the blow before, is really over, so nothing has to be predicted. It waits on engine timers
-## and tweens instead of looking once a frame, so a step never starts a frame late.
+## and tweens instead of looking once a frame, so a step never starts a frame late. With `hits_in_rounds`
+## the blows of one round land together (on every target) and each round waits the sheet's gap.
 
 ## Shortest dash so a contact already close still shows some travel (seconds).
 const MIN_TRAVEL := 0.05  # tune-ok
@@ -39,6 +40,8 @@ var _t := 0.0  # game seconds since this node started (frozen in pause, scaled i
 var _t0 := 0.0
 var _gen := 0
 var _started_move := false
+var _round := -1  # hits_in_rounds: the hit index of the round in play, -1 = none yet
+var _round_at := 0.0  # game time that round began
 var _warned := {}
 
 
@@ -194,6 +197,7 @@ func clear() -> void:
 	_contacts = PackedFloat32Array()
 	_stamps = PackedFloat32Array()
 	_started_move = false
+	_round = -1
 
 
 ## True when this DAMAGE_DEALT event is one blow of the move that is being played from a timeline.
@@ -268,22 +272,37 @@ func _blow(ev: BattleEvent) -> void:
 	var gen := _gen
 	var hits := maxi(ev.move.hit_count(), 1)
 	var idx := clampi(ev.hit_index, 0, hits - 1)
+	var together := _tl.hits_in_rounds
+	if together and idx != _round:  # the first blow of a round: the gap since the round before
+		var rest := 0.0 if _round < 0 else _round_at + seconds(_tl.fallback_hit_gap_frames, _tl.fps) - _t
+		if rest > 0.0 and not _b.fx.fast:
+			await get_tree().create_timer(rest, false).timeout
+			if gen != _b._generation:
+				return
+		_round = idx
+		_round_at = _t
 	var contact := _t
 	var landed := false
 	var has_number := false
 	_stamps[0] = contact  # the strip's playhead jumps back to the contact for every blow
 	for cue in MoveTimeline.in_order(cues_for_hit(_tl, idx, hits, true)):  # true: the opening played the MOVE cues
+		if together and cue.frame > 0:
+			_fire_later(cue, ev, idx)  # it must not hold up the next target's blow
+			continue
 		var wait := contact + seconds(cue.frame, _tl.fps) - _t
 		if cue.frame > 0 and wait > 0.0:
 			await get_tree().create_timer(wait, false).timeout
 			if gen != _b._generation:
 				return
 		var lands := cue.kind == &"vfx" and not landed
-		if lands:
+		if lands and not together:
 			await _shoot(ev)
 			if gen != _b._generation:
 				return
-		await _fire(cue, ev, idx)
+		if together and cue.kind == &"flash":
+			_fire(cue, ev, idx)
+		else:
+			await _fire(cue, ev, idx)
 		if gen != _b._generation:
 			return
 		if lands:
@@ -294,6 +313,17 @@ func _blow(ev: BattleEvent) -> void:
 		_b._impact_frame(ev)
 	if not has_number:
 		_b._show_damage(ev)  # a timeline without a number cue must still update the HP bars
+
+
+## A cue after the contact of a blow that lands with others: fires by itself, and `_drain_hits` waits for it.
+func _fire_later(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
+	var gen := _gen
+	_b._pending_hits += 1
+	await get_tree().create_timer(seconds(cue.frame, _tl.fps), false).timeout
+	if gen == _b._generation:
+		await _fire(cue, ev, idx)
+	if gen == _b._generation:
+		_b._pending_hits -= 1
 
 
 ## Right before a blow's effects: a later hit plays the attack again, and a gun's first one waits
@@ -488,7 +518,8 @@ func _return(actor: CombatantView) -> void:
 
 func _vfx(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, target: CombatantView) -> void:
 	if not cue.name.is_empty():
-		_b.fx.play_named_effect(cue.name, target.chest_position())
+		for at in _places(cue, ev, actor, target):
+			_b.fx.play_named_effect(cue.name, at)
 		return
 	var style: EffectStyle = _b._style_for(ev.source, ev.move)
 	if style == null:
@@ -499,3 +530,22 @@ func _vfx(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, target: Comba
 	elif ev.move != null and ev.move.kind == MoveData.Kind.HEAVY:
 		weight = EffectsPlayer.Weight.HEAVY
 	await _b.fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0), cue.own_shake, not _b._wants_impact(ev), _b._hit_size(ev.target))
+
+
+## Where a named effect plays (TimelineCue.Place). The move's enemies are those of its ACTION_USED event.
+func _places(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, target: CombatantView) -> Array[Vector3]:
+	match cue.place:
+		TimelineCue.Place.ACTOR:
+			return [actor.global_position]
+		TimelineCue.Place.ENEMY_CENTRE, TimelineCue.Place.EACH_ENEMY:
+			var feet: Array[Vector3] = []
+			var sum := Vector3.ZERO
+			for unit: Combatant in (_action if _action != null else ev).targets:
+				var view = _b.views.get(unit.key)
+				if unit.is_party() != ev.source.is_party() and view != null and is_instance_valid(view):
+					feet.append(view.global_position)
+					sum += view.global_position
+			if cue.place == TimelineCue.Place.EACH_ENEMY or feet.is_empty():
+				return feet
+			return [sum / float(feet.size())]
+	return [target.chest_position()]

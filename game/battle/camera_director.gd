@@ -635,6 +635,15 @@ func play_named(move_name: StringName, actor: Combatant, focus_unit: Combatant =
 		play_move(rig.move(move_name), actor, null, focus_unit)
 
 
+## Puts a move that is under way on its last key at once (a skipped opening).
+func skip_move() -> void:
+	if not is_moving() or _move == null:
+		return
+	_move_age = _move.duration()
+	_finish_move()
+	_apply()
+
+
 ## The point a key's anchor or look_at names, from the live home positions.
 func _anchor_point(kind: CameraKey.Anchor, actor: Combatant, action: BattleEvent, focus_unit: Combatant) -> Vector3:
 	match kind:

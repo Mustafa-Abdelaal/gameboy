@@ -755,6 +755,11 @@ func play_moment(moment: StringName) -> bool:
 	return true
 
 
+## Breaks off a one-off moment (a skipped opening) and goes to the idle.
+func settle() -> void:
+	_play_idle()
+
+
 ## The unit's turn starts: its ready moment once, then ready_loop until another clip or end_ready().
 ## False when the skin does not have both clips.
 func begin_ready() -> bool:

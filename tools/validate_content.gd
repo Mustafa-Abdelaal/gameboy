@@ -61,6 +61,23 @@ func _floor_problems(registry: ContentRegistry) -> Array[String]:
 
 ## Checks for the look fields (weapons, effect styles, motion styles). Kept here,
 ## apart from ContentValidator, which holds the gameplay rules.
+## Timeline cues that name a named effect (vfx, tell) or a sound (sfx) that does not exist: the cue would do nothing.
+static func cue_name_problems(timelines: Array, vfx_configs: Array, sound_keys: Dictionary) -> Array[String]:
+	var named := {}
+	for config: VfxConfig in vfx_configs:
+		named.merge(config.named_effects)
+	var out: Array[String] = []
+	for timeline: MoveTimeline in timelines:
+		for cue in timeline.cues:
+			if cue == null or cue.name.is_empty():
+				continue
+			if (cue.kind == &"vfx" or cue.kind == &"tell") and not named.has(cue.name):
+				out.append("timeline %s: %s cue names %s, which is not in the vfx named effects" % [timeline.id, cue.kind, cue.name])
+			elif cue.kind == &"sfx" and not sound_keys.has(cue.name):
+				out.append("timeline %s: sfx cue names %s, which is not in the audio map" % [timeline.id, cue.name])
+	return out
+
+
 func _look_problems(registry: ContentRegistry) -> Array[String]:
 	var out: Array[String] = []
 	for res in registry.all_of(&"SkinData"):
@@ -125,12 +142,15 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 		for key in wanted:
 			if not sound_keys.has(key):
 				out.append("skin %s: sound key %s is not in the audio map" % [skin.id, key])
+	out.append_array(cue_name_problems(registry.all_of(&"MoveTimeline"), registry.all_of(&"VfxConfig"), sound_keys))
 	for res in registry.all_of(&"EffectStyle"):
 		var style := res as EffectStyle
 		if style.flash_time <= 0.0 or style.tracer_time <= 0.0 or style.slash_time <= 0.0 or style.glob_time <= 0.0 or style.ring_time <= 0.0:
 			out.append("effect style %s: a time is 0 or less" % style.id)
 		if style.hit_scene_scale <= 0.0:
 			out.append("effect style %s: hit_scene_scale is 0 or less" % style.id)
+		if style.scene_only and style.hit_scene == null:
+			out.append("effect style %s: scene_only needs a hit_scene" % style.id)
 		if style.hit_scene != null:
 			var probe := style.hit_scene.instantiate()
 			if not probe is SceneFx or (probe as SceneFx).look == null:

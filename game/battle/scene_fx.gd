@@ -8,6 +8,7 @@ extends Node3D
 
 const RING_SHADER := preload("res://game/battle/scene_fx_ring.gdshader")
 const SLASH_SHADER := preload("res://game/battle/scene_fx_slash.gdshader")
+const COLUMN_SHADER := preload("res://game/battle/scene_fx_column.gdshader")
 ## Extra size multiplier set by whoever plays the effect (the effect style's hit_scene_scale).
 var size_scale := 1.0
 ## How bright the whole effect may be, 0 to 1. 1 normally; the player sets the soft strength (flash_off_strength)
@@ -35,32 +36,42 @@ func _ready() -> void:
 
 func _build(layer: SceneFxLayer) -> void:
 	var node: Node3D
-	if layer.shape == SceneFxLayer.Shape.SPARKS:
+	if _is_particles(layer):
 		node = _sparks(layer)
 	else:
 		var mi := MeshInstance3D.new()
 		mi.mesh = _layer_mesh(layer)
 		if warming and layer.shape == SceneFxLayer.Shape.QUAD:
 			mi.mesh = _tiny_quad(mi.mesh as QuadMesh)
-		if layer.shape == SceneFxLayer.Shape.RING or layer.shape == SceneFxLayer.Shape.SLASH:
+		if _is_shader(layer):
 			mi.material_override = _shader_material(layer)
 		else:
 			mi.material_override = _layer_material(layer)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		node = mi
 	node.visible = false
-	if node is GeometryInstance3D and (layer.shape == SceneFxLayer.Shape.RING or layer.shape == SceneFxLayer.Shape.SLASH):
+	if node is GeometryInstance3D and _is_shader(layer):
 		(node as GeometryInstance3D).set_instance_shader_parameter("strength", strength)
 	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
 	var off := layer.offset * look.scale * size_scale
 	if layer.offset_in_view and cam != null:
 		off = cam.global_transform.basis * off  # the camera's own axes; the node itself is not rotated
+	if layer.shape == SceneFxLayer.Shape.COLUMN:
+		off.y += layer.column_height * look.scale * size_scale * 0.5  # the tube stands on its place  # tune-ok
 	node.position = off
 	node.rotation_degrees = layer.rotation_degrees
 	add_child(node)
 	_items.append({"layer": layer, "node": node})
 	if warming:
 		_show_for_warm_up(layer, node)
+
+
+static func _is_particles(layer: SceneFxLayer) -> bool:
+	return layer.shape == SceneFxLayer.Shape.SPARKS or layer.shape == SceneFxLayer.Shape.SHARDS
+
+
+static func _is_shader(layer: SceneFxLayer) -> bool:
+	return layer.shape == SceneFxLayer.Shape.RING or layer.shape == SceneFxLayer.Shape.SLASH or layer.shape == SceneFxLayer.Shape.COLUMN
 
 
 ## The layer's mesh, built once and shared by every spawn.
@@ -76,6 +87,14 @@ func _layer_mesh(layer: SceneFxLayer) -> Mesh:
 				s.radius = 0.5  # unit sphere, sized by the layer  # tune-ok
 				s.height = 1.0
 				layer.runtime_mesh = s
+			SceneFxLayer.Shape.COLUMN:
+				var c := CylinderMesh.new()
+				c.top_radius = 0.5  # unit tube, sized by the layer  # tune-ok
+				c.bottom_radius = 0.5  # tune-ok
+				c.height = 1.0
+				c.cap_top = false
+				c.cap_bottom = false
+				layer.runtime_mesh = c
 			SceneFxLayer.Shape.MESH:
 				layer.runtime_mesh = _first_mesh(layer.mesh_scene)
 	return layer.runtime_mesh
@@ -104,27 +123,35 @@ func _layer_material(layer: SceneFxLayer) -> StandardMaterial3D:
 			mat.albedo_texture = layer.texture
 		if layer.billboard and layer.shape == SceneFxLayer.Shape.QUAD:
 			mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-		mat.albedo_color = Color(layer.color.r * layer.brightness, layer.color.g * layer.brightness, layer.color.b * layer.brightness, layer.color.a)
+		var tint := _palette_pick(layer.palette_color, layer.color)
+		mat.albedo_color = Color(tint.r * layer.brightness, tint.g * layer.brightness, tint.b * layer.brightness, tint.a)
 		layer.runtime_material = mat
 	return layer.runtime_material as StandardMaterial3D
 
 
-## The shared material of a RING or SLASH layer: one ShaderMaterial per layer, every number from the
+## The shared material of a RING, SLASH or COLUMN layer: one ShaderMaterial per layer, every number from the
 ## layer data (colours come from the look's palette when the layer names one). Only `progress` is
 ## set per spawn, as an instance uniform on the node, so spawns never touch each other.
 func _shader_material(layer: SceneFxLayer) -> ShaderMaterial:
 	if layer.runtime_material == null:
 		var mat := ShaderMaterial.new()
 		var ring := layer.shape == SceneFxLayer.Shape.RING
-		mat.shader = RING_SHADER if ring else SLASH_SHADER
+		var column := layer.shape == SceneFxLayer.Shape.COLUMN
+		mat.shader = RING_SHADER if ring else (COLUMN_SHADER if column else SLASH_SHADER)
 		var start := _palette_pick(layer.palette_color, layer.color)
 		var end := _palette_pick(layer.end_palette_color, layer.end_color)
 		mat.set_shader_parameter("color_start", start)
 		mat.set_shader_parameter("color_end", end)
 		mat.set_shader_parameter("color_mix_from", layer.color_mix_from)
 		mat.set_shader_parameter("brightness", layer.brightness)
-		mat.set_shader_parameter("billboard", layer.billboard)
-		if ring:
+		if not column:
+			mat.set_shader_parameter("billboard", layer.billboard)
+		if column:
+			mat.set_shader_parameter("fade_in_end", maxf(layer.peak, 0.001))  # avoid dividing by zero  # tune-ok
+			mat.set_shader_parameter("hold_until", maxf(layer.hold_until, layer.peak))
+			mat.set_shader_parameter("edge_soft", layer.ring_edge_soft)
+			mat.set_shader_parameter("fade_from", layer.column_fade_from)
+		elif ring:
 			mat.set_shader_parameter("fade_in_end", maxf(layer.peak, 0.001))  # avoid dividing by zero  # tune-ok
 			mat.set_shader_parameter("hold_until", maxf(layer.hold_until, layer.peak))
 			mat.set_shader_parameter("band_width", layer.ring_band_width)
@@ -132,6 +159,7 @@ func _shader_material(layer: SceneFxLayer) -> ShaderMaterial:
 			mat.set_shader_parameter("noise_amount", layer.ring_noise_amount)
 			mat.set_shader_parameter("noise_scale", layer.ring_noise_scale)
 			mat.set_shader_parameter("noise_speed", layer.ring_noise_speed)
+			mat.set_shader_parameter("sides", layer.ring_sides)
 		else:
 			mat.set_shader_parameter("hold_until", maxf(layer.hold_until, layer.peak))
 			mat.set_shader_parameter("core_color", _palette_pick(layer.core_palette_color, layer.core_color))
@@ -161,7 +189,7 @@ func _show_for_warm_up(layer: SceneFxLayer, node: Node3D) -> void:
 		(node as CPUParticles3D).emitting = true
 	else:
 		node.scale = Vector3.ONE * maxf(layer.size_start * look.scale * size_scale, 0.001)  # avoid a zero scale  # tune-ok
-		if layer.shape == SceneFxLayer.Shape.RING or layer.shape == SceneFxLayer.Shape.SLASH:
+		if _is_shader(layer):
 			(node as GeometryInstance3D).set_instance_shader_parameter("progress", 0.5)  # a mid-life state to draw  # tune-ok
 		else:
 			(node as GeometryInstance3D).transparency = 0.5  # a fade state to draw, not gameplay  # tune-ok
@@ -187,24 +215,34 @@ func _sparks(layer: SceneFxLayer) -> Node3D:
 	var p := CPUParticles3D.new()
 	p.emitting = false
 	p.one_shot = true
-	p.explosiveness = 1.0
+	p.explosiveness = layer.spark_explosiveness
 	p.amount = layer.spark_count
 	p.lifetime = layer.life
 	p.direction = Vector3.UP
 	p.spread = layer.spark_spread_degrees
 	p.initial_velocity_min = layer.spark_speed * layer.spark_speed_min_share * k
 	p.initial_velocity_max = layer.spark_speed * k
-	p.gravity = Vector3.ZERO
+	p.gravity = Vector3.DOWN * layer.spark_gravity * k
+	if layer.spark_emit_radius > 0.0:
+		p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+		p.emission_sphere_radius = layer.spark_emit_radius * k
 	p.damping_min = layer.spark_speed * layer.spark_damping_min_share * k
 	p.damping_max = layer.spark_speed * layer.spark_damping_max_share * k
-	var m := QuadMesh.new()
-	m.size = Vector2.ONE * layer.spark_size * k
-	if warming:
-		m = _tiny_quad(m)
-	p.mesh = m
+	if layer.shape == SceneFxLayer.Shape.SHARDS:
+		var sliver := PrismMesh.new()
+		sliver.size = Vector3(layer.spark_size, layer.shard_length, layer.spark_size * 0.4) * k * (WARM_SCALE if warming else 1.0)  # a flat sliver  # tune-ok
+		p.mesh = sliver
+		p.particle_flag_align_y = true
+	else:
+		var m := QuadMesh.new()
+		m.size = Vector2.ONE * layer.spark_size * k
+		if warming:
+			m = _tiny_quad(m)
+		p.mesh = m
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	p.material_override = _spark_material(layer)
-	p.color = Color(layer.color.r, layer.color.g, layer.color.b, layer.color.a * strength)
+	var tint := _palette_pick(layer.palette_color, layer.color)
+	p.color = Color(tint.r, tint.g, tint.b, tint.a * strength)
 	var ramp := Gradient.new()
 	ramp.set_color(0, Color.WHITE)  # fade ramp; the tint is layer.color  # tune-ok
 	ramp.set_color(1, Color(1, 1, 1, 0))
@@ -218,7 +256,10 @@ func _spark_material(layer: SceneFxLayer) -> StandardMaterial3D:
 		var mat := StandardMaterial3D.new()
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		if layer.shape == SceneFxLayer.Shape.SHARDS:
+			mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		else:
+			mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 		if layer.additive:
 			mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 		mat.albedo_texture = layer.texture
@@ -245,12 +286,12 @@ func _process(delta: float) -> void:
 		if local >= layer.life:
 			if node.visible and not it.get("sparks_started", false):
 				node.visible = false
-			if layer.shape == SceneFxLayer.Shape.SPARKS and local < layer.life + 0.05:  # grace frames before cleanup  # tune-ok
+			if _is_particles(layer) and local < layer.life * (2.0 - layer.spark_explosiveness) + 0.05:  # grace frames before cleanup  # tune-ok
 				done = false
 			continue
 		done = false
 		var f := local / layer.life
-		if layer.shape == SceneFxLayer.Shape.SPARKS:
+		if _is_particles(layer):
 			if not it.get("sparks_started", false):
 				it["sparks_started"] = true
 				node.visible = true
@@ -259,13 +300,15 @@ func _process(delta: float) -> void:
 		node.visible = true
 		var grow := 1.0 - pow(1.0 - minf(f / layer.grow_share, 1.0), layer.grow_power)
 		var size := lerpf(layer.size_start, layer.size_end, grow) * k
-		node.scale = Vector3.ONE * maxf(size, 0.001)  # avoid a zero scale  # tune-ok
-		if layer.shape == SceneFxLayer.Shape.RING or layer.shape == SceneFxLayer.Shape.SLASH:
+		var wide := maxf(size, 0.001)  # avoid a zero scale  # tune-ok
+		node.scale = Vector3(wide, layer.column_height * k if layer.shape == SceneFxLayer.Shape.COLUMN else wide, wide)
+		if _is_shader(layer):
 			(node as GeometryInstance3D).set_instance_shader_parameter("progress", f)
-			if layer.spin_degrees_per_second != 0.0 and not layer.billboard:
-				node.rotate_object_local(Vector3.UP, deg_to_rad(layer.spin_degrees_per_second) * delta)
+			if layer.shape == SceneFxLayer.Shape.RING and layer.spin_degrees_per_second != 0.0:
+				(node as GeometryInstance3D).set_instance_shader_parameter("spin", deg_to_rad(layer.spin_degrees_per_second) * local)
 			continue
-		var a := f / layer.peak if (layer.peak > 0.0 and f < layer.peak) else 1.0 - (f - layer.peak) / maxf(1.0 - layer.peak, 0.001)  # avoid dividing by zero  # tune-ok
+		var hold := maxf(layer.hold_until, layer.peak)
+		var a := f / layer.peak if (layer.peak > 0.0 and f < layer.peak) else 1.0 - maxf(f - hold, 0.0) / maxf(1.0 - hold, 0.001)  # avoid dividing by zero  # tune-ok
 		(node as GeometryInstance3D).transparency = 1.0 - clampf(a, 0.0, 1.0) * strength
 		if layer.spin_degrees_per_second != 0.0 and not layer.billboard:
 			node.rotate_object_local(Vector3.UP, deg_to_rad(layer.spin_degrees_per_second) * delta)

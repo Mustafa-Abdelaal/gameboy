@@ -18,6 +18,10 @@ extends Resource
 ## `contact_frame` is only where the sheet puts it: a hero who does not dash hits sooner, one who pulls
 ## back before the dash a little later.
 @export var hits_in_turn: bool
+## With `hits_in_turn`: the blows of one round (the first hit on every target, then the second...) land
+## together, `fallback_hit_gap_frames` after the round before, instead of one after the other. The attack
+## clip is not played again for a later round, and a hit's cues do not hold up the next target.
+@export var hits_in_rounds: bool
 ## Enemy turns: the attacker's clip is warped so its hit marks land on this sheet's frames (contact_frame,
 ## then every fallback_hit_gap_frames), however long the clip is. See CuePlayer.fit_keys.
 @export var fit_clip: bool
@@ -73,6 +77,8 @@ func validate() -> PackedStringArray:
 		out.append("fit_clip needs windup_rate >= 0, strike_max_rate above 0, follow_through_frames >= 0 and no hits_in_turn")
 	if fallback_hit_gap_frames < 0:
 		out.append("fallback_hit_gap_frames must not be negative")
+	if hits_in_rounds and not (hits_in_turn and fallback_hit_gap_frames > 0):
+		out.append("hits_in_rounds needs hits_in_turn and fallback_hit_gap_frames above 0")
 	var previous_end := -1
 	var contact_inside := false
 	for b in beats:
@@ -107,6 +113,8 @@ func validate() -> PackedStringArray:
 			out.append("cue %s needs the name %s, not '%s'" % [cue.kind, " or ".join(TimelineCue.PAIRS[cue.kind]), cue.name])
 		if cue.own_shake and cue.kind != &"vfx":
 			out.append("cue %s: own_shake belongs to vfx cues" % cue.kind)
+		if cue.place != TimelineCue.Place.TARGET and (cue.kind != &"vfx" or cue.name.is_empty()):
+			out.append("cue %s: a place belongs to vfx cues with a named effect" % cue.kind)
 		if cue.is_opening_kind() and not (hits_in_turn and cue.scope == TimelineCue.Scope.MOVE):
 			out.append("cue %s is part of an opening: it needs scope MOVE and a timeline with hits_in_turn" % cue.kind)
 	if not has_number:

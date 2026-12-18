@@ -140,6 +140,11 @@ func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: 
 		s *= style.crit_scale
 	var weight_scale := s  # the shake keeps the blow's weight when `size` shrinks what is drawn
 	s *= size
+	if style.scene_only:
+		_hit_scene(style, to, s)
+		if with_shake:
+			shake(style.shake * weight_scale)
+		return
 	var away := to - from  # the way the blow travels: sparks and shards fly this way
 	away = away.normalized() if away.length() > 0.01 else Vector3.UP  # tune-ok
 	match style.kind:
@@ -169,23 +174,30 @@ func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: 
 			await _glob(style, from, to)
 			_impact(style, to, s, away)
 			_flash(to, style.core_color, style.flash_size * s, style.flash_time, style.light_energy * 0.5, style.color)  # tune-ok
-	if style.hit_scene != null:
-		var fx := style.hit_scene.instantiate() as Node3D
-		if fx != null:
-			if "size_scale" in fx:
-				fx.size_scale = style.hit_scene_scale * s
-			if "strength" in fx and not SaveStore.flashes_on():
-				fx.strength = _soft_strength()  # flashes off: dim every layer of the skin's own effect, per spawn
-			if _warming and "warming" in fx:
-				fx.warming = true
-			add_child(fx)
-			fx.global_position = to
+	_hit_scene(style, to, s)
 	var gain := 1.0
 	if _vfx != null:
 		_anime_hit(style, to, s, weight, crit, away, with_shake, with_flash, size)
 		gain += _vfx.shake_damage_gain * minf(damage_share, _vfx.shake_share_cap)
 	if with_shake:
 		shake(style.shake * weight_scale * gain)
+
+
+## The style's own effect scene, if it has one, at `to`; `s` is the hit's size.
+func _hit_scene(style: EffectStyle, to: Vector3, s: float) -> void:
+	if style.hit_scene == null:
+		return
+	var fx := style.hit_scene.instantiate() as Node3D
+	if fx == null:
+		return
+	if "size_scale" in fx:
+		fx.size_scale = style.hit_scene_scale * s
+	if "strength" in fx and not SaveStore.flashes_on():
+		fx.strength = _soft_strength()  # flashes off: dim every layer of the skin's own effect, per spawn
+	if _warming and "warming" in fx:
+		fx.warming = true
+	add_child(fx)
+	fx.global_position = to
 
 
 ## The big effect when an ultimate starts: screen flash, ring, glow on the caster.

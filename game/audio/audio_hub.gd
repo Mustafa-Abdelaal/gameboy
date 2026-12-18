@@ -33,6 +33,7 @@ var _music: Array[AudioStreamPlayer] = []  # two players for crossfading
 var _active_music := 0
 var _music_key := &""
 var _music_held := false  # stop_music was called: the scene's music stays off until release_music or play_music
+var _music_override := &""  # plays instead of the scene's own music (a boss track); empty = none
 var _music_tween: Tween
 var _streams := {}  # key -> AudioStream
 var _ducked := false
@@ -290,6 +291,16 @@ func release_music() -> void:
 	_music_held = false
 
 
+## `key` plays instead of the current scene's own music until this is called with an empty name.
+## A key the map does not know is ignored.
+func set_music_override(key: StringName) -> void:
+	_music_override = key if map != null and map.entry(key) != null else &""
+
+
+func music_override() -> StringName:
+	return _music_override
+
+
 ## Cuts every player still playing `key` (a jingle, when the battle restarts under it).
 func stop_sfx(key: StringName) -> void:
 	var stream := _stream_for(map.entry(key)) if map != null else null
@@ -326,12 +337,9 @@ func _stream_for_path(path: String, loop := false) -> AudioStream:
 		stream = ogg
 	if stream is AudioStreamWAV and loop:
 		var wav := (stream as AudioStreamWAV).duplicate() as AudioStreamWAV
-		var bytes_per_sample := 2 if wav.format == AudioStreamWAV.FORMAT_16_BITS else 1
-		if wav.stereo:
-			bytes_per_sample *= 2
 		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		wav.loop_begin = 0
-		wav.loop_end = wav.data.size() / bytes_per_sample
+		wav.loop_end = int(wav.get_length() * wav.mix_rate)  # right for compressed WAVs too
 		stream = wav
 	_streams[cache_key] = stream
 	return stream
@@ -347,7 +355,7 @@ func _process(_delta: float) -> void:
 	if scene != null and map != null and not _music_held:
 		var key = map.scene_music.get(scene.scene_file_path)
 		if key != null:
-			play_music(StringName(key))
+			play_music(_music_override if _music_override != &"" else StringName(key))
 
 
 func _on_node_added(node: Node) -> void:
