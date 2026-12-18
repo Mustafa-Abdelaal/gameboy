@@ -111,3 +111,5 @@ Phase C picks one item at a time, one fresh session per item. Each has a done-ch
 - 2026-12-18: P14 Flame Reaver is in the game (icon_check encounter); every body has a floor_offset so soles touch the floor; Welt's face is hooked into the battle.
 - 2026-12-18 G14b: stagger, kill, wave arrival and victory camera moves; CameraMove.holds_camera delays turn shots. Open for the owner: victory panel covers the two middle heroes; first turn waits about 2.5 s per arrival with an empty TURN ORDER heading; stagger only slightly closer than before.
 - 2026-12-18 G19: enemy attacks use their own timelines (`fit_clip` fits the clip to the sheet). `enemy_turn_delay` 0.6 to 0.2 s. Committed with pipeline P06 (in-between clips), which shared battle.gd and combatant_view.gd.
+
+2026-12-18 G20: skins gained optional `hit_back`, `hit_left`, `hit_right` moments; test `tests/unit/test_hit_sides.gd`. In the golden battle blows arrive near the front, so the front clip is the one normally seen. One verify run crashed with Godot out of memory in the content reload test and passed on rerun.

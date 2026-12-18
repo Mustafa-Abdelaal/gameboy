@@ -18,12 +18,15 @@ toon_preset = ExtResource("toon")
 anim_idle = &"imported/Ani_StandBy"
 anim_attack = &"imported/Ani_Skill01"
 anim_ultimate = &"imported/Ani_Skill04"
-anim_hit = &"imported/Ani_Hit_HB"
+anim_hit = &"imported/Ani_Hit_HF"
 anim_defeat = &"imported/Ani_Die"
 moments = {
 &"entrance": &"imported/Ani_Appear",
-&"light_hit": &"imported/Ani_Hit_HB",
+&"light_hit": &"imported/Ani_Hit_HF",
 &"heavy_hit": &"imported/Ani_Hit_HF",
+&"hit_back": &"imported/Ani_Hit_HB",
+&"hit_left": &"imported/Ani_Hit_HL",
+&"hit_right": &"imported/Ani_Hit_HR",
 &"stagger_start": &"imported/Ani_Break_Occur",
 &"stagger_loop": &"imported/Ani_Break_Loop",
 &"stagger_recover": &"imported/Ani_Break_Recover"

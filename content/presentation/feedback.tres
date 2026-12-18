@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1")
 heavy_min_hit_tier = 3
+hit_front_half_angle_degrees = 45.0
 light_frames = 3
 heavy_frames = 6
 crit_frames = 8

@@ -22,6 +22,9 @@ const FPS := 30  # tune-ok
 
 ## A hit tier (index into hit_tiers.tres) of this or more counts as heavy.
 @export var heavy_min_hit_tier: int
+## Which side a blow came from, for skins with side hit clips: an attacker within this many degrees of the
+## target's forward is in front, within as many of straight behind is at the back, else on the left or right.
+@export var hit_front_half_angle_degrees: float
 @export_group("Hit-stop frames")
 @export var light_frames: int
 @export var heavy_frames: int
@@ -150,6 +153,20 @@ func tier_for(is_kill: bool, is_ultimate: bool, is_crit: bool, is_heavy_move: bo
 	if is_heavy_move or hit_tier >= heavy_min_hit_tier:
 		return Tier.HEAVY
 	return Tier.LIGHT
+
+
+## The skin moment for a blow from a side: &"hit_back", &"hit_left", &"hit_right", or empty for the front.
+## `to_attacker` is the direction from the target to the attacker in the target's own space
+## (-Z forward, +X right; height ignored). A zero direction counts as the front.
+func hit_side_moment(to_attacker: Vector3) -> StringName:
+	if Vector2(to_attacker.x, to_attacker.z).is_zero_approx():
+		return &""
+	var degrees := rad_to_deg(atan2(to_attacker.x, -to_attacker.z))  # 0 = ahead, positive = right
+	if absf(degrees) <= hit_front_half_angle_degrees:
+		return &""
+	if absf(degrees) >= 180.0 - hit_front_half_angle_degrees:  # tune-ok
+		return &"hit_back"
+	return &"hit_right" if degrees > 0.0 else &"hit_left"
 
 
 func hitstop_frames(tier: Tier) -> int:
@@ -320,6 +337,8 @@ func validate() -> PackedStringArray:
 	var out := PackedStringArray()
 	if heavy_min_hit_tier < 0:
 		out.append("feedback: heavy_min_hit_tier must not be negative")
+	if not (hit_front_half_angle_degrees > 0.0 and hit_front_half_angle_degrees < 90.0):  # tune-ok
+		out.append("feedback: hit_front_half_angle_degrees must be above 0 and below 90")
 	for tier in Tier.values():
 		if hitstop_frames(tier) < 0:
 			out.append("feedback: hit-stop frames of tier %s must not be negative" % Tier.keys()[tier])

@@ -1550,7 +1550,14 @@ func _damage_feedback(ev: BattleEvent, marked: bool) -> void:
 	if gen != _generation:
 		return
 	_impact_frame(ev)
-	await views[ev.target.key].flash(AnimationResolver.event_context(ev), _hit_tier(ev, ev.move), _flash_share(ev.target)).finished
+	await views[ev.target.key].flash(AnimationResolver.event_context(ev), _hit_tier(ev, ev.move), _flash_share(ev.target), _blow_dir(ev)).finished
+
+
+## World direction of a hit's blow (attacker to target); zero when there is no attacker.
+func _blow_dir(ev: BattleEvent) -> Vector3:
+	if ev.source == null or not views.has(ev.source.key):
+		return Vector3.ZERO
+	return views[ev.target.key].global_position - views[ev.source.key].global_position
 
 
 ## The impact frame of a landed hit that wants one. Called once per hit at its contact.

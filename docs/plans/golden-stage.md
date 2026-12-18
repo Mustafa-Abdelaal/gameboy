@@ -169,7 +169,8 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Who: sonnet/high. Size: large. Needs: G18, G14.
 - Do: a short wind-up you can read (looks only), the attack clip, the camera from the hero's side, the hit effect, the hero reacts and their card shakes. A turn takes 1.2 to 1.5 s.
 
-**[ ] G20. Hits by weight**
+**[x] G20. Hits by weight**
+- Done 2026-12-18: the two small enemies and Flame Reaver pick the hit clip by the side of the blow (45 degrees, `feedback.tres`); heroes have only light and heavy clips. No capture taken. Flame Reaver left and right unconfirmed.
 - Who: sonnet/medium. Size: medium. Needs: G03, P05.
 - Do: light hits flinch, heavy hits throw the body back, the side of the blow picks left or right where a clip exists.
 

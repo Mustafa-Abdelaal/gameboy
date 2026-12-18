@@ -628,7 +628,12 @@ func _existing_clip(clip: StringName) -> StringName:
 ## The clip a hit of `tier` (FeedbackLibrary.Tier) plays: the skin's own light_hit or heavy_hit moment
 ## (every tier above LIGHT counts as heavy), else the animation map's hit rule, else empty (the old hit clip).
 ## `hit_info` is AnimationResolver.event_context() of the damage event (empty = no map lookup context).
-func hit_clip(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT) -> StringName:
+## `blow_dir` is the world direction of the blow (attacker to target): from the side or behind, the skin's
+## hit_left, hit_right or hit_back clip wins when it has one. Zero = from the front.
+func hit_clip(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT, blow_dir := Vector3.ZERO) -> StringName:
+	var sided := _side_hit_clip(blow_dir)
+	if sided != &"":
+		return sided
 	var own := moment_clip(&"light_hit" if tier == FeedbackLibrary.Tier.LIGHT else &"heavy_hit")
 	if own == &"" and tier != FeedbackLibrary.Tier.LIGHT:
 		own = moment_clip(&"light_hit")  # no heavy clip: the light one still beats the generic hit
@@ -638,6 +643,14 @@ func hit_clip(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT)
 	ctx[&"holder_id"] = _holder_id
 	_with_weapon(ctx)
 	return _existing_clip(AnimationResolver.resolve(_map, &"hit", ctx))
+
+
+## The skin's clip for the side the blow came from, or empty (front, no feedback.tres or no such clip).
+func _side_hit_clip(blow_dir: Vector3) -> StringName:
+	if _config.feedback == null or blow_dir.is_zero_approx():
+		return &""
+	var moment := _config.feedback.hit_side_moment(global_transform.basis.orthonormalized().inverse() * -blow_dir)
+	return moment_clip(moment) if moment != &"" else &""
 
 
 ## The skin's clip for a battle moment when the model has it, else an empty name.
@@ -709,13 +722,13 @@ func end_stagger() -> void:
 
 
 ## `hit_info` is AnimationResolver.event_context() of the damage event (empty = no map lookup context).
-## `tier` is the hit's FeedbackLibrary.Tier (picks the skin's light or heavy hit moment).
-func play_hit(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT) -> void:
+## `tier` is the hit's FeedbackLibrary.Tier (picks the skin's light or heavy hit moment); `blow_dir` as in hit_clip().
+func play_hit(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT, blow_dir := Vector3.ZERO) -> void:
 	if _motion != null:
 		_motion.hit()
 	if _face != null:
 		_face.on_moment(&"hit")
-	var mapped := hit_clip(hit_info, tier)
+	var mapped := hit_clip(hit_info, tier, blow_dir)
 	if mapped != &"":
 		_play_clip(mapped, &"hit")
 		return
@@ -1068,7 +1081,7 @@ func move_to(target: Vector3, duration: float, ease_name: StringName = &"") -> T
 ## The target's hit flash. `tier` (FeedbackLibrary.Tier) picks how white it goes and how many frames
 ## it holds and fades (feedback.tres); no tier = light. The flash tween is not a movement tween, so a
 ## hit-stop does not freeze it: its hold plays out during the freeze.
-func flash(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT, share := 1.0) -> Tween:
+func flash(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT, share := 1.0, blow_dir := Vector3.ZERO) -> Tween:
 	var tween := create_tween()
 	var lib: FeedbackLibrary = _config.feedback
 	# Fallback values, used only when no feedback.tres is loaded.
@@ -1083,7 +1096,7 @@ func flash(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT, sh
 		bright = lib.flash_brightness
 	if not SaveStore.flashes_on():  # the player's switch: no white, but the same hit clip and the same length
 		if _material == null:
-			play_hit(hit_info, tier)
+			play_hit(hit_info, tier, blow_dir)
 		tween.tween_interval(hold + fade)
 		return tween
 	var strength := 1.0
@@ -1097,7 +1110,7 @@ func flash(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT, sh
 		bright = 1.0
 	var hot := Color(_config.hit_flash_color.r * bright, _config.hit_flash_color.g * bright, _config.hit_flash_color.b * bright)
 	if _material == null:
-		play_hit(hit_info, tier)
+		play_hit(hit_info, tier, blow_dir)
 		var toon := not _toon_meshes.is_empty()
 		if toon:
 			# Toon meshes flash through their instance uniforms, same hold and fade; the overlay is not on them.
