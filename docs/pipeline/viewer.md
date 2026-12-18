@@ -77,7 +77,7 @@ revive, defeat, victory), each with its mark (own, borrowed, same clip as anothe
 the clip name. Hover a row for where the clip comes from. Middle: the model. Click a moment: the model goes from its
 idle into that clip and back, through the same clip switch the battle uses (`CombatantView.play_callback`).
 **Play again** or a second click on the same row replays it; **Repeat** replays it by itself; **Speed** goes from 0.1x to 2x.
-Drag in the 3D view to turn the model, wheel to zoom. Nothing is saved: this first version only looks.
+Drag in the 3D view to turn the model, wheel to zoom. The stagger loop moment loops while it is selected.
 
 **Refresh from files** runs `tools/pipeline.sh board` (through `wsl.exe` when Godot is the Windows build) and reloads
 the list; if that cannot run, run the command in a terminal and press the button again. The workshop never writes the board.
@@ -87,6 +87,24 @@ table (`SkinData.moments`), and assist and signature from the board's `other_mov
 The order, the labels, the mark colours and every size are data: `content/presentation/workshop_look.tres`
 (`game/content_types/workshop_look.gd`, checked by the validator). Code: `tools/viewer/workshop.gd` (screen),
 `tools/viewer/workshop_board.gd` (reads the board, no nodes).
+
+### Changing a clip and leaving notes
+
+- **Swap a clip.** Under the moment list, "Clips for: <moment>" lists this character's own clips first, then other
+  characters' clips of the same body type (`content/body_profiles/`), each labelled with its owner. Click a clip to
+  preview it, then **Use this clip**. The workshop edits that one line in `content/skins/<id>.tres` (`moments`
+  table, `move_anims` entry or the plain `anim_*` property) with a text patcher; nothing else in the file changes.
+  Other characters' clips are listed greyed: they are not on this model until imported
+  (`tools/anim/import_clip.sh`, `docs/pipeline/fit-body.md`). The game needs F9 or a restart to see the change.
+- **Good / Something's wrong.** Two buttons under the model, with a text box for what is wrong (what and when).
+  Both append to `pipeline/<character>/review.json` (moment, clip, verdict, note, time, status). A moment marked good
+  gets a tick in the list, and changing its clip asks for a confirmation first.
+- **Read the notes.** `tools/pipeline.sh notes` prints every open "wrong" entry across all characters in plain words
+  (this is what `/route pipeline notes` works from). After fixing one, set its `status` to `done` in the file.
+- **Capture options (agents).** `--swap=<clip>`, `--good=1`, `--note=<text>`, `--wrong=1` act as if clicked. They
+  write only to a scratch copy under `user://workshop_scratch/` unless `--write` is also given.
+- Wording, colours and sizes are in `workshop_look.tres`. Code: `tools/viewer/workshop_swap.gd` (the patcher, no
+  nodes), `tools/viewer/workshop_review.gd` (review file rules), `tools/pipeline/notes.py` (the notes command).
 
 For a picture without a window (agents): `CAPTURE_MIRROR=off tools/screenshot.sh out.png res://tools/viewer/workshop.tscn 100 --select=mydei_default:ultimate --speed=0.5`.
 `CAPTURE_MIRROR=off` is needed because the capture mirror leaves out the `pipeline/` folder, so the board file would be missing.

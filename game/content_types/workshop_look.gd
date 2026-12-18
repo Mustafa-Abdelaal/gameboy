@@ -54,8 +54,61 @@ const SUMMARIES: Array[StringName] = [&"all_own", &"some_shared", &"some_missing
 @export var repeat_text: String
 @export var speed_text: String
 
+@export_group("Changing a clip and leaving notes")
+## Words. Formats with %s take the moment's label, then the clip (or the owner) where the name says so.
+@export var clips_heading_format: String  ## %s = the moment's label
+@export var clips_empty_text: String  ## shown while no moment is picked
+@export var group_own: String  ## heading over the clips on this character's own model
+@export var group_stock: String  ## heading over the stock library clips
+@export var group_others: String  ## heading over other characters' clips that are not on this model yet
+@export var origin_own: String  ## second column for a clip of this character
+@export var origin_stock: String  ## second column for a stock clip
+@export var origin_other_format: String  ## %s = the owner's character id
+@export var playing_now_text: String  ## second column for the clip the moment plays now
+@export var use_button: String
+@export var good_button: String
+@export var wrong_button: String
+@export var note_hint: String  ## grey text inside the empty note box
+@export var swap_saved_format: String  ## %s moment label, %s clip
+@export var good_saved_format: String  ## %s moment label, %s clip
+@export var wrong_saved_format: String  ## %s moment label
+@export var wrong_needs_note_text: String
+@export var pick_clip_text: String
+@export var cannot_swap_format: String  ## %s = the reason
+@export var not_on_model_format: String  ## %s clip, %s owner
+@export var scratch_note: String  ## added when the write went to a scratch copy
+@export var confirm_title: String
+@export var confirm_format: String  ## %s moment label, %s clip
+@export var confirm_ok: String
+@export var tick_hint: String  ## tooltip of the tick on a moment marked good
+## Moments whose clip plays round and round while the moment is selected (a stagger loop).
+@export var looping_ids: Array[StringName] = []
+## Where things are read and written. Skins are changed in place; notes go to pipeline/<character>/review.json.
+## Scratch mode (the workshop's capture options) writes under scratch_dir instead and never touches the real files.
+@export var skins_dir: String
+@export var review_path_format: String  ## %s = the character id
+@export var profiles_dir: String
+@export var pipeline_dir: String
+@export var scratch_dir: String
+
 @export_group("Sizes and colours")
 @export var left_width: int
+## Width of the "n of m" column of the left list, so a long name never pushes it out.
+@export var left_count_width: int
+## How the right column is shared between the moment list and the clip list (stretch ratios).
+@export var moments_share: int
+@export var clips_share: int
+## The clip list's columns: clip, where it comes from.
+@export var clip_column_ratios: PackedInt32Array = PackedInt32Array()
+## Height of the note box, in pixels.
+@export var note_height: int
+## The tick next to a moment marked good.
+@export var tick_color: Color = Color.WHITE
+@export var tick_thickness: int
+## How strongly a button (and the selected row) is tinted with the heading colour when hovered or pressed, 0..1.
+@export var button_hover_alpha: float
+## A clip that is not on this model (listed for information, cannot be picked).
+@export var unavailable_color: Color = Color.WHITE
 ## How the columns of the two lists share their width: left (name, count), right (moment, mark, clip).
 @export var left_column_ratios: PackedInt32Array = PackedInt32Array()
 @export var right_column_ratios: PackedInt32Array = PackedInt32Array()
@@ -221,6 +274,47 @@ func validate() -> Array[String]:
 			out.append("workshop look %s: a column ratio must be above 0" % id)
 	if board_path.is_empty():
 		out.append("workshop look %s: board_path is empty" % id)
+	out.append_array(_validate_review_part())
 	if refresh_script.is_empty():
 		out.append("workshop look %s: refresh_script is empty" % id)
+	return out
+
+
+## The checks for the clip swap and note part.
+func _validate_review_part() -> Array[String]:
+	var out: Array[String] = []
+	for pair in [["clips_heading_format", clips_heading_format], ["swap_saved_format", swap_saved_format],
+			["good_saved_format", good_saved_format], ["wrong_saved_format", wrong_saved_format],
+			["cannot_swap_format", cannot_swap_format], ["not_on_model_format", not_on_model_format],
+			["confirm_format", confirm_format], ["origin_other_format", origin_other_format]]:
+		if not "%s" in String(pair[1]):
+			out.append("workshop look %s: %s needs a %%s for the name it shows" % [id, pair[0]])
+	for pair in [["clips_empty_text", clips_empty_text], ["group_own", group_own], ["group_stock", group_stock],
+			["group_others", group_others], ["origin_own", origin_own], ["origin_stock", origin_stock],
+			["playing_now_text", playing_now_text], ["use_button", use_button], ["good_button", good_button],
+			["wrong_button", wrong_button], ["note_hint", note_hint], ["wrong_needs_note_text", wrong_needs_note_text],
+			["pick_clip_text", pick_clip_text], ["scratch_note", scratch_note], ["confirm_title", confirm_title],
+			["confirm_ok", confirm_ok], ["tick_hint", tick_hint], ["skins_dir", skins_dir],
+			["review_path_format", review_path_format], ["profiles_dir", profiles_dir], ["pipeline_dir", pipeline_dir],
+			["scratch_dir", scratch_dir]]:
+		if String(pair[1]).strip_edges().is_empty():
+			out.append("workshop look %s: %s is empty" % [id, pair[0]])
+	if not review_path_format.contains("%s"):
+		out.append("workshop look %s: review_path_format needs a %%s for the character id" % id)
+	for pair in [["left_count_width", left_count_width], ["moments_share", moments_share], ["clips_share", clips_share],
+			["note_height", note_height], ["tick_thickness", tick_thickness]]:
+		if int(pair[1]) <= 0:
+			out.append("workshop look %s: %s must be above 0" % [id, pair[0]])
+	if clip_column_ratios.size() != 2:  # tune-ok
+		out.append("workshop look %s: the clip list has 2 column ratios" % id)
+	for r in clip_column_ratios:
+		if r <= 0:
+			out.append("workshop look %s: a column ratio must be above 0" % id)
+	if button_hover_alpha <= 0.0 or button_hover_alpha > 1.0:  # tune-ok
+		out.append("workshop look %s: button_hover_alpha must be above 0 and at most 1" % id)
+	if tick_color.a <= 0.0 or unavailable_color.a <= 0.0:
+		out.append("workshop look %s: tick_color and unavailable_color must be visible" % id)
+	for l in looping_ids:
+		if not moment_ids.has(l):
+			out.append("workshop look %s: looping moment '%s' is not in the moment list" % [id, l])
 	return out
