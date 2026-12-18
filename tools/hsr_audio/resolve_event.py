@@ -75,7 +75,8 @@ def main():
             if r[0] not in [u[0] for u in uniq]: uniq.append(r)
         n=0
         for src,st,bi in uniq:
-            if src in embedded:
+            # st != 0: streamed or prefetch; the bank then holds at most the first fraction, the whole file is in a pack
+            if src in embedded and not (st and src in streamed):
                 pck,bid,off,sz=embedded[src];bank=[x for x in akpk.parse(pck)[1] if x[0]==bid][0];w=akpk.blob(pck,bank)[off:off+sz]
             elif src in streamed: w=akpk.blob(*streamed[src])
             else: print(nm,'source',src,'missing');continue
