@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/archer_fx_palette.tres" id="3"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"ice"
+shape = 6
+palette_color = &"ice_white"
+end_palette_color = &"ice_white"
+billboard = false
+size_start = 0.1
+size_end = 0.04
+life = 1.15
+column_height = 3.2
+column_fade_from = 0.45
+brightness = 0.8
+ring_edge_soft = 0.4
+peak = 0.2
+hold_until = 0.65
+offset = Vector3(0, 0.0, 0)
+
+[resource]
+script = ExtResource("1")
+id = &"archer_ult_mark_hero"
+palette = ExtResource("3")
+layers = Array[ExtResource("2")]([SubResource("l0")])

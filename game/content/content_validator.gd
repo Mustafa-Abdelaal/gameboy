@@ -276,6 +276,12 @@ static func _check_takeover(c: UltimateTakeover, problems: PackedStringArray) ->
 		problems.append("%s: pool_soft_start must be 0 or more and below 1" % label)
 	if not (c.beam_top_strength >= 0.0 and c.beam_top_strength <= 1.0):
 		problems.append("%s: beam_top_strength must be between 0 and 1" % label)
+	if not c.short_seconds > 0.0:
+		problems.append("%s: short_seconds must be above 0" % label)
+	if not c.skip_rate >= 1.0:
+		problems.append("%s: skip_rate must be 1 or more" % label)
+	if not (c.target_slow_factor > 0.0 and c.target_slow_factor <= 1.0):
+		problems.append("%s: target_slow_factor must be above 0 and at most 1" % label)
 
 
 static func _check_endless(c: EndlessConfig, problems: PackedStringArray) -> void:

@@ -23,6 +23,8 @@ extends Resource
 @export var phase_tints: Array[Color] = []
 ## Strength of a colored light on the unit per phase, same indexing as phase_tints.
 @export var phase_glow: Array[float] = []
+## Color of a floor sigil under the unit per phase, same indexing (alpha 0 or empty = none).
+@export var phase_floor: Array[Color] = []
 ## Optional weapon held in the right hand (a scene with a Marker3D named Muzzle).
 @export var weapon_scene: PackedScene
 ## Fine tuning of how the weapon sits in the hand bone.
@@ -88,13 +90,15 @@ extends Resource
 
 ## The battle moments a skin can give a clip to (see `moments`). Only some have a battle event yet:
 ## ready, ready_loop, light_hit, heavy_hit, hit_back, hit_left, hit_right, stagger_start, stagger_loop,
-## stagger_recover. light_hit and heavy_hit are blows from the front; the optional hit_back, hit_left and
+## stagger_recover, and for a boss charge_start, charge_loop (the held wind-up of a telegraphed
+## move) and phase_change. light_hit and heavy_hit are blows from the front; the optional hit_back, hit_left and
 ## hit_right replace them (any tier) when the blow comes from that side of the unit. entrance,
 ## revive and victory can be looked up with moment_clip() but nothing plays them yet.
 const MOMENTS: Array[StringName] = [
 	&"entrance", &"ready", &"ready_loop", &"light_hit", &"heavy_hit",
 	&"hit_back", &"hit_left", &"hit_right",
 	&"stagger_start", &"stagger_loop", &"stagger_recover", &"revive", &"victory",
+	&"charge_start", &"charge_loop", &"phase_change",
 ]
 
 

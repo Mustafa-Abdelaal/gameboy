@@ -121,8 +121,11 @@ extends Resource
 @export var boss_tick_width: float
 ## Telegraph: red pulsing aura around the charging boss, marker ring under the marked hero.
 @export var telegraph_color: Color
-## {move} becomes the move name.
+## {move} becomes the move name, {hero} the marked hero's name.
 @export var telegraph_text: String
+## The line under the meter that says how to break the charge; {damage} becomes the damage needed.
+@export var telegraph_hint_text: String
+@export var telegraph_hint_font_size: int
 @export var telegraph_banner_top: float
 ## Pixels the banner and meter sit right of the screen center (keeps them off the hero name tags).
 @export var telegraph_offset_x: float
@@ -139,6 +142,18 @@ extends Resource
 @export var telegraph_marker_diameter: float
 @export var telegraph_marker_alpha: float
 @export var telegraph_sparks: int
+## The boss's turn lasts at least this long on the warning, so the wind-up and the mark are seen.
+@export var telegraph_hold_time: float
+## The floor mark under the marked hero: hooked blades, and seconds for one turn (0 = still).
+@export var telegraph_marker_blades: int
+@export var telegraph_marker_spin_time: float
+## The fang over the marked hero's head: width and height, pixels above the name tag, how far it bobs, its word.
+@export var telegraph_mark_size: Vector2
+@export var telegraph_mark_lift: float
+@export var telegraph_mark_bob: float
+@export var telegraph_mark_text: String
+@export var telegraph_mark_font_size: int
+@export var telegraph_card_font_size: int  # the same word as a tag on the marked hero's card
 ## Skipped attack and a stunned boss: text and how long it stays.
 @export var miss_text: String
 @export var stun_text: String
@@ -170,6 +185,17 @@ extends Resource
 ## Banner and burst color of a phase cinematic (the dim and lines come from the ultimate settings).
 @export var phase_color: Color
 @export var phase_shake: float
+## Sound of a phase change (key of content/audio/audio.tres) and seconds the battle waits after the
+## cinematic, so the phase-change clip is seen.
+@export var phase_sound: StringName
+@export var phase_hold_time: float
+## The boss bar from the second phase on: its color; {name} and {phase} make its title.
+@export var phase_bar_color: Color
+@export var phase_bar_title: String
+## The floor sigil under a boss whose skin gives the phase a `phase_floor` color.
+@export var phase_floor_diameter: float
+@export var phase_floor_blades: int
+@export var phase_floor_spin_time: float
 
 @export_group("Hit layers (polish pass)")
 ## Directional shards thrown away from the attacker, by hit tier: light, heavy (or ultimate), crit.
@@ -269,6 +295,12 @@ func validate() -> PackedStringArray:
 	for key in named_effects:
 		if not named_effects[key] is EffectStyle:
 			problems.append("vfx: named effect %s is not an EffectStyle" % key)
+	if telegraph_marker_blades < 1 or phase_floor_blades < 1:  # tune-ok
+		problems.append("vfx: telegraph_marker_blades and phase_floor_blades must be at least 1")
+	if telegraph_hold_time < 0.0 or phase_hold_time < 0.0:
+		problems.append("vfx: telegraph_hold_time and phase_hold_time must not be negative")
+	if telegraph_mark_size.x <= 0.0 or telegraph_mark_size.y <= 0.0 or phase_floor_diameter <= 0.0:
+		problems.append("vfx: telegraph_mark_size and phase_floor_diameter must be above 0")
 	if number_look == null:
 		problems.append("vfx: number_look is missing")
 		return problems

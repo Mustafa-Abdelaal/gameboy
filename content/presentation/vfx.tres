@@ -16,6 +16,13 @@
 [ext_resource type="Resource" path="res://content/presentation/number_look.tres" id="90_numbers"]
 [ext_resource type="Resource" path="res://content/presentation/styles/alice_gather.tres" id="6_ag"]
 [ext_resource type="Resource" path="res://content/presentation/styles/alice_gather_big.tres" id="7_agb"]
+[ext_resource type="Resource" path="res://content/presentation/styles/archer_heavy_mark.tres" id="ar_0"]
+[ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_mark.tres" id="ar_1"]
+[ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_mark_hero.tres" id="ar_2"]
+[ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_draw.tres" id="ar_3"]
+[ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_draw_hero.tres" id="ar_4"]
+[ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_converge.tres" id="ar_5"]
+[ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_pierce.tres" id="ar_6"]
 
 [resource]
 script = ExtResource("1_vfx")
@@ -101,7 +108,9 @@ boss_hp_font_size = 22
 boss_tick_color = Color(1, 1, 1, 0.9)
 boss_tick_width = 4.0
 telegraph_color = Color(1, 0.12, 0.1, 1)
-telegraph_text = "{move} next turn!"
+telegraph_text = "{move} on {hero} next turn!"
+telegraph_hint_text = "Hit the boss for {damage} damage first to break it"
+telegraph_hint_font_size = 26
 telegraph_banner_top = 100.0
 telegraph_offset_x = 300.0
 telegraph_banner_font_size = 46
@@ -110,13 +119,22 @@ telegraph_meter_height = 30.0
 telegraph_meter_color = Color(1, 0.8, 0.2, 1)
 telegraph_meter_text = "Break it: %d / %d"
 telegraph_aura_radius = 2.1
-telegraph_aura_alpha = 0.18
-telegraph_aura_pulse = 0.3
+telegraph_aura_alpha = 0.02
+telegraph_aura_pulse = 0.08
 telegraph_pulse_time = 0.8
 telegraph_light_energy = 4.0
 telegraph_marker_diameter = 3.0
 telegraph_marker_alpha = 0.9
 telegraph_sparks = 6
+telegraph_hold_time = 1.6
+telegraph_marker_blades = 3
+telegraph_marker_spin_time = 2.4
+telegraph_mark_size = Vector2(64, 76)
+telegraph_mark_lift = 34.0
+telegraph_mark_bob = 8.0
+telegraph_mark_text = "TARGET"
+telegraph_mark_font_size = 26
+telegraph_card_font_size = 18
 miss_text = "Missed: target left the front row"
 stun_text = "Stunned!"
 notice_time = 1.1
@@ -141,6 +159,13 @@ break_wobble_time = 0.14
 break_wobble_swings = 5
 phase_color = Color(0.9, 0.25, 0.3, 1)
 phase_shake = 0.18
+phase_sound = &"boss_arrive"
+phase_hold_time = 1.6
+phase_bar_color = Color(0.62, 0.22, 0.85, 1)
+phase_bar_title = "{name}  -  {phase}"
+phase_floor_diameter = 4.6
+phase_floor_blades = 5
+phase_floor_spin_time = 7.0
 hit_shards_light = 6
 hit_shards_heavy = 11
 hit_shards_crit = 18
@@ -205,6 +230,13 @@ named_effects = {
 &"welt_lattice_collapse": ExtResource("wl_3"),
 &"welt_lattice_shatter": ExtResource("wl_4"),
 &"welt_lattice_release": ExtResource("wl_5"),
+&"archer_heavy_mark": ExtResource("ar_0"),
+&"archer_ult_mark": ExtResource("ar_1"),
+&"archer_ult_mark_hero": ExtResource("ar_2"),
+&"archer_ult_draw": ExtResource("ar_3"),
+&"archer_ult_draw_hero": ExtResource("ar_4"),
+&"archer_ult_converge": ExtResource("ar_5"),
+&"archer_ult_pierce": ExtResource("ar_6"),
 &"boss_break": ExtResource("2_break"),
 &"welt_gravity_collapse": ExtResource("3_wlc"),
 &"enemy_windup": ExtResource("4_tell"),

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EffectStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+[ext_resource type="PackedScene" path="res://content/presentation/effects/archer_ult_draw_hero.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"archer_ult_draw_hero"
+kind = 3
+color = Color(0.2, 0.62, 0.66, 1)
+core_color = Color(0.86, 0.96, 1, 1)
+heavy_scale = 1.0
+shake = 0.0
+scene_only = true
+hit_scene = ExtResource("2")

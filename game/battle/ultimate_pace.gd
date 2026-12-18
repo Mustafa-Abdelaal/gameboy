@@ -1,0 +1,97 @@
+class_name UltimatePace
+extends CanvasLayer
+## The pace of a hero's ultimate: in full the first time in a battle and about `short_seconds` after
+## that, the hit targets in slow motion, and a skip button that runs the rest very fast. Skipping drops
+## nothing: every cue, hit and number still plays and the move ends the usual way, which restores the
+## camera, HUD, lights and music. Numbers: UltimateTakeover. Presentation only.
+
+const LAYER := 8  # over the name banner (7)  # tune-ok
+
+var _clock: BattleClock
+var _button: Button
+var _data: UltimateTakeover
+var _source := ""  # key of the hero whose ultimate is playing, "" = none
+var _skipped := false
+var _seen := {}  # hero keys whose ultimate played in this battle
+var _slowed: Array[CombatantView] = []
+
+
+## How many times as fast a repeat plays so a move of `full_seconds` lasts `short_seconds` (never slower).
+static func short_rate(full_seconds: float, short_seconds: float) -> float:
+	return maxf(full_seconds / short_seconds, 1.0) if short_seconds > 0.0 else 1.0
+
+
+func setup(clock: BattleClock) -> void:
+	_clock = clock
+	layer = LAYER
+	_button = Button.new()
+	_button.name = "SkipButton"
+	_button.text = "Skip  >>"
+	_button.focus_mode = Control.FOCUS_NONE
+	_button.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_button.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_button.custom_minimum_size = Vector2(220, 72)  # tune-ok
+	_button.position = -_button.custom_minimum_size - Vector2(48, 48)  # tune-ok
+	_button.add_theme_font_size_override("font_size", 32)  # tune-ok
+	_button.pressed.connect(skip)
+	_button.visible = false
+	add_child(_button)
+
+
+func is_on() -> bool:
+	return not _source.is_empty()
+
+
+## A new battle: every hero's next ultimate plays in full again.
+func forget() -> void:
+	_seen.clear()
+
+
+## The ultimate of the hero `key` starts, played from `timeline` (null = none).
+func begin(key: String, timeline: MoveTimeline, data: UltimateTakeover) -> void:
+	end()
+	if data == null:
+		return
+	_data = data
+	_source = key
+	_skipped = false
+	if _seen.has(key) and timeline != null:
+		_clock.set_cinematic(short_rate(float(timeline.total_frames()) / float(maxi(timeline.fps, 1)), data.short_seconds))
+	_seen[key] = true
+	_button.disabled = false
+	_button.visible = true
+
+
+## A blow of the ultimate lands on `target`.
+func hit(source_key: String, target: CombatantView) -> void:
+	if source_key != _source or _skipped or target == null or _slowed.has(target):
+		return
+	target.set_time_factor(_data.target_slow_factor)
+	_slowed.append(target)
+
+
+func skip() -> void:
+	if not is_on() or _skipped:
+		return
+	_skipped = true
+	_button.disabled = true
+	_release()
+	_clock.set_cinematic(_data.skip_rate)
+
+
+## The ultimate is over or broken off: normal speed everywhere, no button.
+func end() -> void:
+	if not is_on():
+		return
+	_source = ""
+	_release()
+	_clock.set_cinematic(1.0)
+	_button.visible = false
+
+
+func _release() -> void:
+	for view in _slowed:
+		if is_instance_valid(view):
+			view.set_time_factor(1.0)
+	_slowed.clear()

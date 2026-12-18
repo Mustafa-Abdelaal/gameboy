@@ -197,6 +197,12 @@ func ult_ready(unit: Combatant) -> bool:
 	return card != null and card.ult_ready
 
 
+## Tags the card of the hero the boss is aiming at; an empty key takes the tag off.
+func set_target_mark(key: String, text := "", color := Color.WHITE, font_size := 0) -> void:
+	for card_key: String in _cards:
+		(_cards[card_key] as HeroCard).set_target_mark(text if card_key == key else "", color, font_size)
+
+
 func set_active_card(key: String) -> void:
 	for card_key: String in _cards:
 		_cards[card_key].set_active(card_key == key)

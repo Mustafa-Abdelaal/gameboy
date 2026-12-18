@@ -35,6 +35,7 @@ var sim: BattleSim
 var _stage_root: Node3D
 var _default_env: Environment
 var _takeover: TakeoverStage  # the dark, spotlight and wipe of a hero's ultimate
+var _pace: UltimatePace  # short repeats, target slow motion and skip of a hero's ultimate
 ## The one owner of the battle's light: blends presets (game/battle/lighting_director.gd).
 var lighting: LightingDirector
 var _default_sun_transform: Transform3D
@@ -153,6 +154,10 @@ func _ready() -> void:
 	_clock.name = "Clock"
 	add_child(_clock)
 	_clock.changed.connect(_on_clock_changed)
+	_pace = UltimatePace.new()
+	_pace.name = "UltimatePace"
+	add_child(_pace)
+	_pace.setup(_clock)
 	lighting = LightingDirector.new()
 	lighting.name = "Lighting"
 	add_child(lighting)
@@ -569,6 +574,7 @@ func begin_takeover(hero: CombatantView) -> void:
 
 
 func end_takeover() -> void:
+	_pace.end()  # also when there was no takeover
 	if not _takeover.is_on():
 		return
 	_takeover.leave()
@@ -680,6 +686,7 @@ func _cycle_target(step: int) -> void:
 
 ## Starts a new run from the current content (same seed unless play_again()).
 func restart() -> void:
+	_pace.forget()
 	var content := Content.registry
 	if RunSession.state == null and "--boss" in OS.get_cmdline_user_args():
 		_debug_jump_to_boss()
@@ -749,6 +756,7 @@ func _stop_move() -> void:
 	_clock.end_punch()
 	_cues.clear()
 	_takeover.stop()
+	_pace.end()
 	fx.ult_overlay_out()
 	fx.ult_banner_out()
 	if not _hud_was_visible.is_empty():
@@ -1095,6 +1103,8 @@ func _setup_boss() -> void:
 		_boss_hud.setup(unit, config)
 		statuses[unit.key].set_boss_mode()
 		views[unit.key].set_phase_look(unit.phases_started)
+		if unit.phases_started > 0:
+			_boss_hud.set_phase(enemy.phases[unit.phases_started - 1].display_name)
 		return
 
 
@@ -1108,6 +1118,9 @@ func _clear_telegraph() -> void:
 		return
 	fx.telegraph_clear(_boss.key)
 	_boss_hud.hide_telegraph()
+	hud.set_target_mark("")
+	if views.has(_boss.key):
+		views[_boss.key].end_charge()
 	_tele_active = false
 	_tele_dealt = 0
 
@@ -1310,6 +1323,8 @@ func _present(ev: BattleEvent) -> void:
 					fx.ultimate(_style_for(ev.source, ev.move), uv.global_position, uv.chest_position())
 			if timeline == null or not timeline.hits_in_turn:  # else it is a cue of the opening
 				_sfx_swing(ev)
+			if is_ult and ev.source.is_party() and not fx.fast:
+				_pace.begin(ev.source.key, timeline, config.ultimate_takeover)
 			if timeline != null:
 				_cues.begin(ev, timeline, played)
 				await _cues.opening()  # a hero's ultimate: its hits and heals wait until this is over
@@ -1325,7 +1340,8 @@ func _present(ev: BattleEvent) -> void:
 				return
 			if views.has(ev.source.key):
 				views[ev.source.key].end_ready()
-			if _is_boss(ev.source) and (_tele_active or _boss_stunned):
+			# A stunned or broken boss that is still charging keeps its wind-up: the sim fires it later.
+			if _is_boss(ev.source) and (_boss_stunned or (_tele_active and ev.amount == 0)):
 				var text := config.vfx.miss_text if _tele_active else config.vfx.stun_text
 				if _boss_stunned and views.has(ev.source.key):
 					views[ev.source.key].end_stagger()  # the stun is over: stagger_recover
@@ -1343,6 +1359,8 @@ func _present(ev: BattleEvent) -> void:
 				return
 			_hide_banner()
 		BattleEvent.Type.DAMAGE_DEALT:
+			if ev.source != null and ev.move != null and ev.move.kind == MoveData.Kind.ULTIMATE and ev.target != null:
+				_pace.hit(ev.source.key, views.get(ev.target.key))
 			if _cues.handles(ev):
 				await _cues.hit(ev)  # returns at the blow's contact; its cues play on by themselves
 				if gen != _generation:
@@ -1585,13 +1603,19 @@ func _present_phase(ev: BattleEvent) -> void:
 		var t := skin.phase_tints[mini(look, skin.phase_tints.size() - 1)]
 		if t.a > 0.0:
 			tint = Color(t, 1.0)
-	_sfx(&"ultimate_blast")
-	view.play_attack(true)
+	_sfx(config.vfx.phase_sound)
+	if not view.play_moment(&"phase_change"):
+		view.play_attack(true)
+	_director.play_named(config.camera_rig.boss_move, null, ev.source)
 	fx.shake(config.vfx.phase_shake)
 	await fx.ultimate_cinematic(_style_for(ev.source, null), ev.phase.display_name if ev.phase != null else "", view.global_position, view.chest_position(), tint, view)
 	if gen != _generation:
 		return
 	view.set_phase_look(look)
+	if _boss_hud != null and ev.phase != null:
+		_boss_hud.set_phase(ev.phase.display_name)
+	if not fx.fast:
+		await _wait(config.vfx.phase_hold_time)
 
 
 ## The boss spends its turn marking a hero: red aura on the boss, ring under the hero, banner and break meter.
@@ -1606,9 +1630,12 @@ func _present_telegraph(ev: BattleEvent) -> void:
 		_tele_dealt = 0
 		_sfx(&"enemy_growl")
 	var hero_view: CombatantView = views.get(ev.target.key) if ev.target != null else null
+	views[ev.source.key].begin_charge()
 	fx.telegraph_start(views[ev.source.key], ev.source.key, hero_view)
-	_boss_hud.show_telegraph(ev.move.display_name if ev.move != null else "", ev.amount, _tele_dealt)
-	await _wait(config.after_action_pause)
+	_boss_hud.show_telegraph(ev.move.display_name if ev.move != null else "", ev.amount, _tele_dealt, ev.target.display_name if ev.target != null else "")
+	_boss_hud.mark_hero(_camera, hero_view)
+	hud.set_target_mark(ev.target.key if ev.target != null else "", config.vfx.telegraph_mark_text, config.vfx.telegraph_color, config.vfx.telegraph_card_font_size)
+	await _wait(config.after_action_pause if fx.fast else config.vfx.telegraph_hold_time)
 
 
 ## The charge breaks: shards, a flash, BROKEN!, and the boss staggers.
@@ -1624,10 +1651,12 @@ func _present_break(ev: BattleEvent) -> void:
 	_boss_stunned = true
 	_sfx(&"hit_crit")
 	var view: CombatantView = views[ev.source.key]
+	view.end_charge()  # before the stagger, so the stagger does not queue the wind-up
 	fx.boss_break(view, ev.source.key)
 	view.begin_stagger()  # the skin's stagger moments, if it has any
 	view.wobble(vfx.break_wobble_degrees, vfx.break_wobble_time, vfx.break_wobble_swings)
 	_boss_hud.hide_telegraph()
+	hud.set_target_mark("")
 	_boss_hud.notice(vfx.break_text, vfx.break_time, vfx.break_font_size, vfx.break_color)
 	await _wait(vfx.break_time)
 

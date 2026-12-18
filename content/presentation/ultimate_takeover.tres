@@ -25,3 +25,6 @@ wipe_seconds = 0.38
 wipe_width = 0.9
 wipe_edge_width = 0.025
 wipe_slant = 0.3
+short_seconds = 2.0
+skip_rate = 12.0
+target_slow_factor = 0.3

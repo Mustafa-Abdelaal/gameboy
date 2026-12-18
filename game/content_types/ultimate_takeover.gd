@@ -40,3 +40,12 @@ extends Resource
 @export var wipe_edge_width: float
 ## How far the band leans: the sideways offset from top to bottom, as a share of the screen's width.
 @export var wipe_slant: float
+
+@export_group("Pace")
+## A hero's ultimate plays in full the first time in a battle; after that it is sped up to last about
+## this many seconds.
+@export var short_seconds: float
+## How many times as fast the rest of an ultimate runs after the skip button.
+@export var skip_rate: float
+## Time factor of a target from the moment the ultimate hits it until the ultimate is over (1 = none).
+@export var target_slow_factor: float

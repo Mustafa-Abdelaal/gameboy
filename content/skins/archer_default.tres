@@ -5,6 +5,12 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/archer_toon.tres" id="toon"]
 [ext_resource type="Resource" path="res://content/presentation/archer_cloth.tres" id="cloth"]
 [ext_resource type="Texture2D" path="res://assets/icons/hsr/heroes/archer.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/archer_light.tres" id="st_light"]
+[ext_resource type="Resource" path="res://content/presentation/styles/archer_heavy.tres" id="st_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/styles/archer_ultimate.tres" id="st_ult"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/archer_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/archer_heavy.tres" id="tl_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/archer_ultimate.tres" id="tl_ult"]
 
 [resource]
 script = ExtResource("script")
@@ -42,5 +48,20 @@ move_anims = {
 &"archer_assist": [&"imported/Ani_MazeSkill01"],
 &"archer_signature": [&"imported/Ani_Skill02"],
 &"archer_support": [&"imported/Ani_Skill01_Ready"]
+}
+move_hit_sounds = {
+&"archer_light": &"archer_light_hit",
+&"archer_heavy": &"archer_heavy_hit",
+&"archer_ultimate": &"archer_ult_hit"
+}
+move_effect_styles = {
+&"archer_light": ExtResource("st_light"),
+&"archer_heavy": ExtResource("st_heavy"),
+&"archer_ultimate": ExtResource("st_ult")
+}
+timelines = {
+&"archer_light": ExtResource("tl_light"),
+&"archer_heavy": ExtResource("tl_heavy"),
+&"archer_ultimate": ExtResource("tl_ult")
 }
 skirt_physics = ExtResource("cloth")

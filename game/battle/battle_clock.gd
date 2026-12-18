@@ -1,6 +1,7 @@
 class_name BattleClock
 extends Node
 ## The only code that writes Engine.time_scale and AudioServer.playback_speed_scale (spec 07).
+## A party ultimate's short or skipped version adds its own rate (set_cinematic), which sound ignores too.
 ## The factors multiply: slow motion (a debug step list from the presentation config), speed
 ## (autoplay's fast mode, later 2x), pause (0 or 1) and a short timed punch of slow motion (a shield
 ## break). Sound follows all but the punch, so sync can be judged slowly and the break keeps its bang.
@@ -22,6 +23,7 @@ var _speed := 1.0
 var _paused := false
 var _step_left := 0.0  # game seconds of an ongoing single-step
 var _punch := 1.0  # tune-ok
+var _cinematic := 1.0  # tune-ok
 var _punch_left := 0.0  # game seconds the punch still holds
 var _last_real := 0.016  # tune-ok
 
@@ -112,6 +114,13 @@ func is_punching() -> bool:
 	return _punch_left > 0.0
 
 
+## Runs the game `rate` times as fast (an ultimate's short or skipped version; 1 = back to normal).
+## Sound keeps its own pace.
+func set_cinematic(rate: float) -> void:
+	_cinematic = rate if rate > 0.0 else 1.0
+	_apply()
+
+
 ## While paused: let one frame of game time through, then pause again.
 func step() -> void:
 	if not _paused:
@@ -128,6 +137,7 @@ func reset() -> void:
 	_step_left = 0.0
 	_punch = 1.0
 	_punch_left = 0.0
+	_cinematic = 1.0
 	_apply()
 
 
@@ -165,9 +175,9 @@ func _apply() -> void:
 
 
 func _unpaused() -> float:
-	return combine(slow_factor() * _punch, _speed, false)
+	return combine(slow_factor() * _punch * _cinematic, _speed, false)
 
 
 func _write(factor: float) -> void:
 	Engine.time_scale = factor
-	AudioServer.playback_speed_scale = maxf(factor / _punch, MIN_AUDIO_SCALE)
+	AudioServer.playback_speed_scale = maxf(factor / (_punch * _cinematic), MIN_AUDIO_SCALE)

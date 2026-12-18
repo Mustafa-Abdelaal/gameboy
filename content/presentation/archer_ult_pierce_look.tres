@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/archer_fx_palette.tres" id="3"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_05.png" id="glow"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"flash"
+shape = 0
+palette_color = &"white"
+size_start = 1.5
+size_end = 4.0
+life = 0.22
+peak = 0.05
+brightness = 1.8
+offset = Vector3(0, 1.1, 0)
+texture = ExtResource("glow")
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"needles"
+shape = 7
+palette_color = &"ice_white"
+life = 0.8
+brightness = 2.4
+spark_count = 26
+spark_speed = 11.0
+spark_size = 0.035
+shard_length = 0.9
+spark_spread_degrees = 20.0
+offset = Vector3(0, 0.1, 0)
+spark_emit_radius = 0.45
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"needles_teal"
+shape = 7
+palette_color = &"steel_teal"
+life = 0.75
+brightness = 2.4
+spark_count = 18
+spark_speed = 8.0
+spark_size = 0.025
+shard_length = 0.6
+spark_spread_degrees = 20.0
+offset = Vector3(0, 0.1, 0)
+spark_emit_radius = 0.6
+delay = 0.06
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"wave"
+shape = 4
+palette_color = &"steel_teal"
+end_palette_color = &"steel_teal"
+billboard = false
+ring_sides = 3
+size_start = 1.0
+size_end = 6.5
+life = 0.7
+brightness = 2.0
+ring_band_width = 0.09
+ring_edge_soft = 0.03
+ring_noise_amount = 0.05
+peak = 0.1
+hold_until = 0.6
+offset = Vector3(0, 0.05, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+grow_power = 2.5
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"wave_echo"
+shape = 4
+palette_color = &"cold_blue"
+end_palette_color = &"cold_blue"
+billboard = false
+ring_sides = 3
+size_start = 1.0
+size_end = 5.0
+life = 0.7
+brightness = 2.0
+ring_band_width = 0.05
+ring_edge_soft = 0.03
+ring_noise_amount = 0.05
+peak = 0.1
+hold_until = 0.6
+offset = Vector3(0, 0.08, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+delay = 0.1
+
+[resource]
+script = ExtResource("1")
+id = &"archer_ult_pierce"
+palette = ExtResource("3")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4")])

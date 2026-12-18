@@ -1,0 +1,244 @@
+[gd_resource type="Resource" script_class="MoveTimeline" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/move_timeline.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/timeline_beat.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/timeline_cue.gd" id="3"]
+
+[sub_resource type="Resource" id="beat_0"]
+script = ExtResource("2")
+name = &"mark"
+start_frame = 0
+end_frame = 110
+color = Color(0.9, 0.55, 0.2, 1)
+
+[sub_resource type="Resource" id="beat_1"]
+script = ExtResource("2")
+name = &"draw"
+start_frame = 110
+end_frame = 220
+color = Color(0.6, 0.35, 0.8, 1)
+
+[sub_resource type="Resource" id="beat_2"]
+script = ExtResource("2")
+name = &"converge"
+start_frame = 220
+end_frame = 275
+color = Color(0.9, 0.25, 0.25, 1)
+
+[sub_resource type="Resource" id="beat_3"]
+script = ExtResource("2")
+name = &"pierce"
+start_frame = 275
+end_frame = 360
+color = Color(0.9, 0.8, 0.3, 1)
+
+[sub_resource type="Resource" id="beat_4"]
+script = ExtResource("2")
+name = &"return"
+start_frame = 360
+end_frame = 430
+color = Color(0.4, 0.5, 0.6, 1)
+
+[sub_resource type="Resource" id="cue_0"]
+script = ExtResource("3")
+frame = -275
+kind = &"charge"
+scope = 0
+
+[sub_resource type="Resource" id="cue_1"]
+script = ExtResource("3")
+frame = -275
+kind = &"takeover"
+scope = 0
+
+[sub_resource type="Resource" id="cue_2"]
+script = ExtResource("3")
+frame = -275
+kind = &"camera_move"
+scope = 0
+name = &"ult_face"
+
+[sub_resource type="Resource" id="cue_5"]
+script = ExtResource("3")
+frame = -225
+kind = &"camera_move"
+scope = 0
+name = &"ult_sweep"
+
+[sub_resource type="Resource" id="cue_6"]
+script = ExtResource("3")
+frame = -225
+kind = &"burst"
+scope = 0
+
+[sub_resource type="Resource" id="cue_7"]
+script = ExtResource("3")
+frame = -225
+kind = &"overlay"
+scope = 0
+name = &"in"
+
+[sub_resource type="Resource" id="cue_8"]
+script = ExtResource("3")
+frame = -225
+kind = &"banner"
+scope = 0
+name = &"in"
+
+[sub_resource type="Resource" id="cue_9"]
+script = ExtResource("3")
+frame = -155
+kind = &"overlay"
+scope = 0
+name = &"out"
+
+[sub_resource type="Resource" id="cue_10"]
+script = ExtResource("3")
+frame = -155
+kind = &"banner"
+scope = 0
+name = &"out"
+
+[sub_resource type="Resource" id="cue_11"]
+script = ExtResource("3")
+frame = -155
+kind = &"swing"
+scope = 0
+
+[sub_resource type="Resource" id="cue_12"]
+script = ExtResource("3")
+frame = -155
+kind = &"camera_move"
+scope = 0
+name = &"ult_impact"
+
+[sub_resource type="Resource" id="cue_21"]
+script = ExtResource("3")
+frame = 0
+kind = &"number"
+scope = 1
+
+[sub_resource type="Resource" id="cue_22"]
+script = ExtResource("3")
+frame = 0
+kind = &"hitstop"
+scope = 1
+
+[sub_resource type="Resource" id="cue_23"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 1
+
+[sub_resource type="Resource" id="cue_24"]
+script = ExtResource("3")
+frame = 0
+kind = &"vfx"
+scope = 1
+own_shake = true
+
+[sub_resource type="Resource" id="cue_25"]
+script = ExtResource("3")
+frame = 0
+kind = &"flash"
+scope = 1
+
+[sub_resource type="Resource" id="cue_26"]
+script = ExtResource("3")
+frame = 80
+kind = &"return"
+scope = 2
+
+[sub_resource type="Resource" id="cue_27"]
+script = ExtResource("3")
+frame = 100
+kind = &"camera_shot"
+scope = 2
+name = &"idle"
+
+[sub_resource type="Resource" id="a_0"]
+script = ExtResource("3")
+frame = -275
+kind = &"vfx"
+scope = 0
+name = &"archer_ult_mark"
+place = 3
+
+[sub_resource type="Resource" id="a_1"]
+script = ExtResource("3")
+frame = -275
+kind = &"vfx"
+scope = 0
+name = &"archer_ult_mark_hero"
+place = 1
+
+[sub_resource type="Resource" id="a_2"]
+script = ExtResource("3")
+frame = -275
+kind = &"sfx"
+scope = 0
+name = &"archer_ult_mark"
+
+[sub_resource type="Resource" id="a_3"]
+script = ExtResource("3")
+frame = -165
+kind = &"vfx"
+scope = 0
+name = &"archer_ult_draw"
+place = 3
+
+[sub_resource type="Resource" id="a_4"]
+script = ExtResource("3")
+frame = -165
+kind = &"vfx"
+scope = 0
+name = &"archer_ult_draw_hero"
+place = 1
+
+[sub_resource type="Resource" id="a_5"]
+script = ExtResource("3")
+frame = -165
+kind = &"sfx"
+scope = 0
+name = &"archer_ult_draw"
+
+[sub_resource type="Resource" id="a_6"]
+script = ExtResource("3")
+frame = -55
+kind = &"vfx"
+scope = 0
+name = &"archer_ult_converge"
+place = 3
+
+[sub_resource type="Resource" id="a_7"]
+script = ExtResource("3")
+frame = -55
+kind = &"sfx"
+scope = 0
+name = &"archer_ult_converge"
+
+[sub_resource type="Resource" id="a_8"]
+script = ExtResource("3")
+frame = 0
+kind = &"vfx"
+scope = 0
+name = &"archer_ult_pierce"
+place = 3
+
+[sub_resource type="Resource" id="a_9"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 0
+name = &"archer_ult_pierce"
+
+[resource]
+script = ExtResource("1")
+id = &"archer_ultimate"
+fps = 100
+contact_frame = 275
+fallback_hit_gap_frames = 25
+hits_in_turn = true
+hits_in_rounds = true
+beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("a_0"), SubResource("a_1"), SubResource("a_2"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("a_3"), SubResource("a_4"), SubResource("a_5"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("a_6"), SubResource("a_7"), SubResource("a_8"), SubResource("a_9"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27")])

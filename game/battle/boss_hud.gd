@@ -15,6 +15,9 @@ var _tele_box: VBoxContainer
 var _tele_label: Label
 var _meter: ProgressBar
 var _meter_label: Label
+var _hint: Label
+var _mark: BossMarks.Overhead
+var _title: String
 var _notice: Label
 var _notice_id := 0
 var _tele_tween: Tween
@@ -38,7 +41,8 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	column.add_theme_constant_override("separation", 4)  # tune-ok
 	add_child(column)
 
-	_name_label = _label(unit.display_name.to_upper(), _vfx.boss_name_font_size, Color.WHITE)  # tune-ok
+	_title = unit.display_name
+	_name_label = _label(_title.to_upper(), _vfx.boss_name_font_size, Color.WHITE)  # tune-ok
 	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(_name_label)
 
@@ -103,6 +107,9 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_meter_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_meter_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_meter.add_child(_meter_label)
+	_hint = _label("", _vfx.telegraph_hint_font_size, Color.WHITE)  # tune-ok
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_tele_box.add_child(_hint)
 
 	_notice = _label("", _vfx.notice_font_size, _vfx.notice_color)
 	_notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
@@ -128,9 +135,34 @@ func set_hp(value: int, max_hp: int) -> void:
 	_hp_tween.tween_property(_bar, "value", float(value), _hp_duration)
 
 
-## Shows the charge warning for `move_name`; `threshold` is the damage that breaks it.
-func show_telegraph(move_name: String, threshold: int, dealt := 0) -> void:
-	_tele_label.text = _vfx.telegraph_text.replace("{move}", move_name.to_upper())
+## A later phase: its own bar color and the phase's name next to the boss's.
+func set_phase(phase_name: String) -> void:
+	_name_label.text = _vfx.phase_bar_title.replace("{name}", _title).replace("{phase}", phase_name).to_upper()
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = _vfx.phase_bar_color
+	_bar.add_theme_stylebox_override("fill", fill)
+
+
+## Hangs the fang mark over the marked hero's head (it replaces an earlier one).
+func mark_hero(camera: Camera3D, view: CombatantView) -> void:
+	_clear_mark()
+	if view == null:
+		return
+	_mark = BossMarks.Overhead.new()
+	_mark.setup(_vfx, camera, view)
+	add_child(_mark)
+
+
+func _clear_mark() -> void:
+	if _mark != null:
+		_mark.queue_free()
+		_mark = null
+
+
+## Shows the charge warning for `move_name` on `hero_name`; `threshold` is the damage that breaks it.
+func show_telegraph(move_name: String, threshold: int, dealt := 0, hero_name := "") -> void:
+	_tele_label.text = _vfx.telegraph_text.replace("{move}", move_name.to_upper()).replace("{hero}", hero_name)
+	_hint.text = _vfx.telegraph_hint_text.replace("{damage}", str(threshold))
 	_tele_box.visible = true
 	_meter.max_value = maxi(threshold, 1)
 	set_meter(dealt)
@@ -149,6 +181,7 @@ func set_meter(dealt: int) -> void:
 
 func hide_telegraph() -> void:
 	_tele_box.visible = false
+	_clear_mark()
 	if _tele_tween != null:
 		_tele_tween.kill()
 

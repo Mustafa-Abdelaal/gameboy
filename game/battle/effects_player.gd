@@ -1016,10 +1016,11 @@ func _move_marker(hero_view: Node3D) -> void:
 	_marker = null
 	if hero_view == null or not is_instance_valid(hero_view):
 		return
-	var quad := _flat_ring(_vfx.telegraph_color, _vfx.telegraph_marker_diameter)
+	var quad := BossMarks.sigil(_vfx.telegraph_marker_diameter, _vfx.telegraph_marker_blades, _vfx.telegraph_color)
 	var mat := quad.material_override as StandardMaterial3D
 	quad.position = Vector3.UP * 0.07  # tune-ok
 	hero_view.add_child(quad)
+	BossMarks.spin(quad, _vfx.telegraph_marker_spin_time)
 	var t := quad.create_tween().set_loops().set_parallel()
 	t.tween_property(quad, "scale", Vector3.ONE, _vfx.telegraph_pulse_time).from(Vector3.ONE * 0.6).set_trans(Tween.TRANS_SINE)  # tune-ok
 	t.tween_property(mat, "albedo_color:a", 0.25, _vfx.telegraph_pulse_time).from(_vfx.telegraph_marker_alpha).set_trans(Tween.TRANS_QUAD)  # tune-ok

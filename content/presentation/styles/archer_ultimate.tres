@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EffectStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+[ext_resource type="PackedScene" path="res://content/presentation/effects/archer_ult_hit.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"archer_ultimate"
+kind = 3
+color = Color(0.2, 0.62, 0.66, 1)
+core_color = Color(0.86, 0.96, 1, 1)
+lunge_fraction = 0.0
+heavy_scale = 1.0
+ultimate_scale = 1.0
+flash_size = 0.4
+spark_count = 8
+ring_radius = 1.5
+shake = 0.05
+hit_scene = ExtResource("2")

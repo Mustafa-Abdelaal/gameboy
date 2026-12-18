@@ -23,6 +23,7 @@ var chips: StatusChips
 var _shake_left := 0.0
 var _shake_pixels := 0.0
 var _shake_base := Vector2.ZERO
+var _target_tag: Label
 
 
 ## Only a shake needs the frame callback. Set here: Godot turns it on again when the card enters the
@@ -135,6 +136,21 @@ func set_energy(value: int, max_value: int, animate := true) -> void:
 	_shown_energy = value
 	_ring.set_energy(value, max_value, animate)
 	_refresh()
+
+
+## The boss is aiming at this hero: a tag on the card's top edge. An empty text takes it off.
+func set_target_mark(text: String, color := Color.WHITE, font_size := 0) -> void:
+	if _target_tag != null:
+		_target_tag.queue_free()
+		_target_tag = null
+	if text == "":
+		return
+	_target_tag = HudKit.label(_hud, text, font_size)
+	_target_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_target_tag.add_theme_stylebox_override("normal", HudKit.panel_style(_hud, color, _hud.text_color, 1))
+	add_child(_target_tag)
+	var tag_size := _target_tag.get_combined_minimum_size()
+	_target_tag.position = Vector2(custom_minimum_size.x - tag_size.x, -tag_size.y / 2.0)  # tune-ok
 
 
 ## The card jolts sideways and settles (the hero was hit). Numbers: HudConfig card_hit_shake_*.

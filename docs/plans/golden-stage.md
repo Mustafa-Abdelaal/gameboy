@@ -222,7 +222,8 @@ Goal: Welt's ultimate is the moment you'd show a friend.
 - Done 2026-12-19: our own effect (gather, lattice, collapse, release). Strip: `docs/art/captures/g29-welt-ultimate.png`. Open: gather rings hidden behind the close-up; only captured against one enemy; a death mid-round delays the other enemies' hits.
 - Who: sonnet/high. Size: large. Needs: G26. Our own design ("Event Horizon Lattice": gather, lattice, collapse, release), the loudest look and sound in the fight.
 
-**[~] G30. Slow motion on the targets, skip, short version**
+**[x] G30. Slow motion on the targets, skip, short version**
+- Done 2026-12-19: slow targets, full version first then about 2 s, skip button. Open: skipping bunches the remaining sounds; in rehearsal the button overlaps the developer timeline.
 - Who: sonnet/medium. Size: medium. Needs: G27. Full version the first time, about 2 s after that, a skip button always.
 
 **Gate 3 (you, 30 minutes).** Play and tune the ultimate.
@@ -247,11 +248,13 @@ Goal: you play from start to victory and have nothing left to point at.
 - Done 2026-12-19: entrance clip, boss-only camera move, bar slide-in, music change to our old placeholder loop. Strip: `docs/art/captures/g33-boss-arrives.png`.
 - Who: sonnet/high. Size: medium. Needs: P14, G07. Entrance clip, camera, boss bar slides in, music changes.
 
-**[~] G34. Boss turns**
+**[x] G34. Boss turns**
+- Done 2026-12-19: wind-up and held pose, mark on the target, break hint, purple phase 2. Strip: `docs/art/captures/g34-boss-turns.png`. Open: turn list covers the marked hero; break text unreadable on the bar.
 - Who: sonnet/high. Size: large. Needs: G31, G19. The big telegraphed move reads in under a second; the second phase looks different.
 
-**[ ] G35. Archer: effects, sounds, voice, ultimate**
-**[ ] G36. Mydei: the same**
+**[x] G35. Archer: effects, sounds, voice, ultimate**
+- Done 2026-12-19 except voice: own light, heavy and "Sightline" ultimate. Voice waits for the owner to export the files. Open: the mark rings are barely in frame.
+**[~] G36. Mydei: the same**
 **[ ] G37. Saber: the same**
 - Who: sonnet/high, one session each. Size: large each. Needs: G29, and P07 for Mydei. Copy Welt's structure; only the content differs.
 

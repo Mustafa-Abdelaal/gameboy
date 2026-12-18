@@ -61,6 +61,9 @@ var _warp_keys := PackedVector2Array()  # see warp_clip(); empty = the clip play
 var _warp_t := 0.0  # seconds since the warped move began, on this fighter's clock
 var _readying := false  # in the ready pose or its loop (begin_ready)
 var _stagger_loop: StringName = &""  # set while the unit is down (begin_stagger): other clips come back to it
+var _charge_loop: StringName = &""  # set while a boss holds its wind-up (begin_charge)
+var _charge_start: StringName = &""  # the clip that leads into it
+var _floor_mark: MeshInstance3D  # the phase's floor sigil, or null
 var _queued_switch := false  # a queued clip took over last tick: tell the fade again this tick
 ## Set by the battle before setup(), for dust and similar bursts.
 var fx: EffectsPlayer
@@ -319,7 +322,7 @@ func _add_head_look() -> void:
 ## Turns the head gently toward the world point `point` (another fighter's chest), then eases back.
 ## Ignored during an ultimate, while staggered, in the ready pose, after defeat and without a head bone.
 func look_toward(point: Vector3) -> void:
-	if _head_look == null or _defeated or _readying or _stagger_loop != &"":
+	if _head_look == null or _defeated or _readying or _held_loop() != &"":
 		return
 	if _ultimate_clip != "" and _anim.current_animation == _ultimate_clip:
 		return
@@ -519,8 +522,8 @@ func _has_clip(kind: StringName) -> bool:
 
 func _play_idle() -> void:
 	_readying = false
-	if _stagger_loop != &"":
-		_anim.play(_stagger_loop)
+	if _held_loop() != &"":
+		_anim.play(_held_loop())
 		_switch_started()
 	elif _has_clip(&"idle"):
 		_anim.play(_clips[&"idle"])
@@ -547,9 +550,9 @@ func _play_clip(clip: StringName, kind: StringName = &"attack", then: StringName
 	_switch_started()
 	if then != &"":
 		_anim.queue(then)  # a stagger: the loop clip follows, not the idle
-	elif _stagger_loop != &"":
+	elif _held_loop() != &"":
 		_set_blend(&"idle")
-		_anim.queue(_stagger_loop)  # down until end_stagger(): a flinch comes back to the loop
+		_anim.queue(_held_loop())  # down or charging: other clips come back to the loop
 	elif _has_clip(&"idle"):
 		_set_blend(&"idle")  # the settle back to idle
 		var recover := _existing_clip(_skin.recover_clip(clip)) if _skin != null else &""
@@ -639,6 +642,7 @@ func play_callback(clip: StringName) -> Tween:
 ## (empty for capsules and models without one), so the battle can look up its hit marks.
 func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0, move: MoveData = null) -> StringName:
 	_stagger_loop = &""  # a unit that attacks is not down
+	_charge_loop = &""  # and its wind-up is over
 	if _motion != null:
 		_motion.attack()
 	if _face != null:
@@ -788,6 +792,42 @@ func end_ready() -> void:
 		_play_idle()
 
 
+## The loop that other clips come back to: down (a stagger), else charging, else none (the idle).
+func _held_loop() -> StringName:
+	return _stagger_loop if _stagger_loop != &"" else _charge_loop
+
+
+## A boss's wind-up: charge_start once, then charge_loop held until end_charge() or an attack.
+## Calling it again while held does nothing. False when the skin has no charge_loop.
+func begin_charge() -> bool:
+	var loop := moment_clip(&"charge_loop")
+	if loop == &"":
+		return false
+	if _charge_loop == loop:
+		return true
+	_anim.get_animation(loop).loop_mode = Animation.LOOP_LINEAR
+	_charge_loop = loop
+	_charge_start = moment_clip(&"charge_start")
+	_release_look()
+	if _charge_start != &"":
+		_anim.get_animation(_charge_start).loop_mode = Animation.LOOP_NONE
+		_play_clip(_charge_start, &"attack", loop)
+	else:
+		_play_clip(loop, &"attack")
+	return true
+
+
+## The wind-up is over without a strike (broken, missed): back to the idle.
+func end_charge() -> void:
+	if _charge_loop == &"":
+		return
+	var playing := StringName(_anim.current_animation)
+	var holding := playing == _charge_loop or playing == _charge_start
+	_charge_loop = &""
+	if holding:
+		_play_idle()
+
+
 ## A stagger begins: stagger_start once, then stagger_loop until end_stagger(). False when the skin has neither clip.
 func begin_stagger() -> bool:
 	var start := moment_clip(&"stagger_start")
@@ -832,6 +872,8 @@ func play_hit(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT,
 		return  # still going down: the collapse plays out (the body still shakes and flashes)
 	if _stagger_loop != &"":
 		tier = FeedbackLibrary.Tier.LIGHT  # a downed unit only flinches
+	elif _charge_loop != &"":
+		return  # the wind-up stays held (the body still shakes and flashes)
 	var mapped := hit_clip(hit_info, tier, blow_dir)
 	if mapped != &"":
 		_play_clip(mapped, &"hit")
@@ -1286,6 +1328,21 @@ func set_phase_look(index: int) -> void:
 	if _glow_light != null:
 		_glow_light.light_color = Color(tint, 1.0) if tint.a > 0.0 else Color.WHITE  # tune-ok
 		_glow_light.light_energy = glow
+	_set_floor_mark(_skin.phase_floor[mini(index, _skin.phase_floor.size() - 1)] if not _skin.phase_floor.is_empty() else Color.TRANSPARENT)
+
+
+## The turning sigil on the floor under a boss in a later phase; a clear color takes it away.
+func _set_floor_mark(color: Color) -> void:
+	if _floor_mark != null:
+		_floor_mark.queue_free()
+		_floor_mark = null
+	var vfx := _config.vfx
+	if vfx == null or color.a <= 0.0:
+		return
+	_floor_mark = BossMarks.sigil(vfx.phase_floor_diameter * _anchor_mult, vfx.phase_floor_blades, color)
+	_floor_mark.position = Vector3.UP * 0.05  # just above the floor  # tune-ok
+	add_child(_floor_mark)
+	BossMarks.spin(_floor_mark, vfx.phase_floor_spin_time)
 
 
 ## A stagger: the body rocks side to side and settles (a broken boss charge).
@@ -1306,6 +1363,8 @@ func wobble(degrees: float, swing_time: float, swings: int) -> void:
 ## hit-stop holds it with the clip.
 func play_defeat(hit_info: Dictionary = {}) -> Tween:
 	_stagger_loop = &""
+	_charge_loop = &""
+	_set_floor_mark(Color.TRANSPARENT)
 	_release_look()
 	_defeated = true
 	if _face != null:
