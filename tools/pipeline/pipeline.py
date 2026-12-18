@@ -2,6 +2,7 @@
 """Character pipeline: one command per step, from a static 3D model to a playable skin.
 
     python3 tools/pipeline/pipeline.py <command> <id> [...]      (or tools/pipeline.sh ...)
+    tools/pipeline.sh hsr <name> [--id <id>] [--from <step>] [--only <step>] [--answer key=value]   one Star Rail hero in one go
 
 Run `status <id>` any time: it shows what is done and the exact next command.
 Walkthrough for humans: docs/pipeline/README.md. Python standard library only.
@@ -1317,7 +1318,7 @@ COMMANDS = {
     "mixamo": cmd_mixamo, "mixamo-done": cmd_mixamo_done, "attach": cmd_attach, "convert": cmd_convert, "bonemap": cmd_bonemap, "import": cmd_import,
     "model": cmd_model, "anims": cmd_anims, "qa": cmd_qa, "sheets": cmd_sheets, "wire": cmd_wire,
     "shared": cmd_shared, "stock": cmd_stock, "add-skin": cmd_add_skin, "finish": cmd_finish,
-    "all": cmd_all, "board": None, "motion": cmd_motion,
+    "all": cmd_all, "board": None, "motion": cmd_motion, "hsr": None,
 }
 
 
@@ -1326,6 +1327,9 @@ def main():
         import board
         board.cmd_board(sys.argv[2:])
         return
+    if len(sys.argv) >= 2 and sys.argv[1] == "hsr":  # one command per Star Rail hero (tools/pipeline/hsr.py, docs/pipeline/hsr-one-command-design.md)
+        import hsr
+        sys.exit(hsr.main(sys.modules[__name__], sys.argv[2:]))
     if len(sys.argv) < 3 or sys.argv[1] not in COMMANDS:
         say(__doc__)
         say("Commands: " + ", ".join(COMMANDS))
