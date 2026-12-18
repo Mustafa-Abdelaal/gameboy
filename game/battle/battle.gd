@@ -708,6 +708,7 @@ func play_again() -> void:
 ## banner ease out, the HUD shows again and the music returns to its volume.
 func _stop_move() -> void:
 	_generation += 1  # stops every animation still playing
+	_clock.end_punch()
 	_cues.clear()
 	fx.ult_overlay_out()
 	fx.ult_banner_out()
@@ -1305,7 +1306,9 @@ func _present(ev: BattleEvent) -> void:
 			_sfx(&"hit_shield")
 			statuses[ev.target.key].set_layers(ev.amount, ev.value)
 		BattleEvent.Type.LAYERS_BROKEN:
-			_sfx(&"hit_heavy")
+			_sfx(&"layers_break")
+			if not _fast:
+				_clock.punch(config.break_slow_scale, config.break_slow_time)
 			statuses[ev.target.key].set_layers(0, ev.target.layers_max, true)
 			_spawn_number(ev.target, "BROKEN!", config.crit_color, config.crit_font_size)
 			if views.has(ev.target.key):

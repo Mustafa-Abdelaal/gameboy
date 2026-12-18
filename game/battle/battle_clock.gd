@@ -1,8 +1,9 @@
 class_name BattleClock
 extends Node
 ## The only code that writes Engine.time_scale and AudioServer.playback_speed_scale (spec 07).
-## Three factors multiply: slow motion (a debug step list from the presentation config), speed
-## (autoplay's fast mode, later 2x) and pause (0 or 1). Sound follows, so sync can be judged slowly.
+## The factors multiply: slow motion (a debug step list from the presentation config), speed
+## (autoplay's fast mode, later 2x), pause (0 or 1) and a short timed punch of slow motion (a shield
+## break). Sound follows all but the punch, so sync can be judged slowly and the break keeps its bang.
 ## Single-step: while paused, step() lets exactly one frame of game time (1 / FPS s) pass.
 ## The maths is in the static functions so it runs headless in tests.
 
@@ -20,6 +21,8 @@ var _slow_index := 0
 var _speed := 1.0
 var _paused := false
 var _step_left := 0.0  # game seconds of an ongoing single-step
+var _punch := 1.0  # tune-ok
+var _punch_left := 0.0  # game seconds the punch still holds
 var _last_real := 0.016  # tune-ok
 
 
@@ -86,12 +89,35 @@ func toggle_pause() -> void:
 	set_paused(not _paused)
 
 
+## Slow motion by `factor` (above 0) for `seconds` of game time, then back by itself. A second punch
+## replaces the first; the debug slow, speed and pause factors stay as they are.
+func punch(factor: float, seconds: float) -> void:
+	if factor <= 0.0 or seconds <= 0.0:
+		return
+	_punch = factor
+	_punch_left = seconds
+	_apply()
+
+
+## Drops a running punch (a new fight, a restart).
+func end_punch() -> void:
+	if _punch_left <= 0.0:
+		return
+	_punch = 1.0
+	_punch_left = 0.0
+	_apply()
+
+
+func is_punching() -> bool:
+	return _punch_left > 0.0
+
+
 ## While paused: let one frame of game time through, then pause again.
 func step() -> void:
 	if not _paused:
 		return
 	_step_left = STEP_SECONDS
-	_write(step_scale(combine(slow_factor(), _speed, false), _step_left, _last_real))
+	_write(step_scale(_unpaused(), _step_left, _last_real))
 
 
 ## Everything back to 1: normal speed, no pause, no slow motion. Called when the battle is left.
@@ -100,6 +126,8 @@ func reset() -> void:
 	_speed = 1.0
 	_paused = false
 	_step_left = 0.0
+	_punch = 1.0
+	_punch_left = 0.0
 	_apply()
 
 
@@ -111,13 +139,20 @@ func _process(delta: float) -> void:
 	var scale := Engine.time_scale
 	if scale > 0.0:
 		_last_real = delta / scale
+	if _punch_left > 0.0:
+		_punch_left -= delta
+		if _punch_left <= 0.0:
+			_punch = 1.0
+			_punch_left = 0.0
+			if _step_left <= 0.0:  # a single-step writes its own scale below
+				_apply()
 	if _step_left > 0.0:
 		_step_left -= delta
 		if _step_left <= 0.0001:  # tune-ok
 			_step_left = 0.0
 			_write(0.0)
 		else:
-			_write(step_scale(combine(slow_factor(), _speed, false), _step_left, _last_real))
+			_write(step_scale(_unpaused(), _step_left, _last_real))
 
 
 func _exit_tree() -> void:
@@ -125,10 +160,14 @@ func _exit_tree() -> void:
 
 
 func _apply() -> void:
-	_write(combine(slow_factor(), _speed, _paused))
+	_write(0.0 if _paused else _unpaused())
 	changed.emit()
+
+
+func _unpaused() -> float:
+	return combine(slow_factor() * _punch, _speed, false)
 
 
 func _write(factor: float) -> void:
 	Engine.time_scale = factor
-	AudioServer.playback_speed_scale = maxf(factor, MIN_AUDIO_SCALE)
+	AudioServer.playback_speed_scale = maxf(factor / _punch, MIN_AUDIO_SCALE)

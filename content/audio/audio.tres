@@ -22,6 +22,17 @@ layers = Array[StringName]([&"hit_crit", &"layer_ultimate_blast"])
 cooldown = 0.5
 duck_seconds = 1.2
 
+[sub_resource type="Resource" id="e_layers_break"]
+script = ExtResource("2_ent")
+key = &"layers_break"
+path = "res://assets/audio/sfx/kenney/impactGlass_heavy_001.ogg"
+volume_db = -3.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/kenney/impactGlass_heavy_002.ogg"])
+layers = Array[StringName]([&"layer_hit_crit", &"layer_ultimate_blast"])
+cooldown = 0.3
+duck_seconds = 0.8
+
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("2_ent")
 key = &"buff_up"
@@ -535,7 +546,7 @@ cooldown = 0.1
 [resource]
 script = ExtResource("1_map")
 id = &"audio"
-sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("e49"), SubResource("e50"), SubResource("e51"), SubResource("e52"), SubResource("e53"), SubResource("e54"), SubResource("e55"), SubResource("e56"), SubResource("e57"), SubResource("e58")])
+sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("e49"), SubResource("e50"), SubResource("e51"), SubResource("e52"), SubResource("e53"), SubResource("e54"), SubResource("e55"), SubResource("e56"), SubResource("e57"), SubResource("e58")])
 kind_sounds = {
 "GUN": &"pistol_shot",
 "SLASH": &"slash",

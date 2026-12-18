@@ -54,6 +54,7 @@ var _warp_clip := ""  # the clip `_warp_keys` maps
 var _warp_keys := PackedVector2Array()  # see warp_clip(); empty = the clip plays at its own pace
 var _warp_t := 0.0  # seconds since the warped move began, on this fighter's clock
 var _readying := false  # in the ready pose or its loop (begin_ready)
+var _stagger_loop: StringName = &""  # set while the unit is down (begin_stagger): other clips come back to it
 var _queued_switch := false  # a queued clip took over last tick: tell the fade again this tick
 ## Set by the battle before setup(), for dust and similar bursts.
 var fx: EffectsPlayer
@@ -476,7 +477,10 @@ func _has_clip(kind: StringName) -> bool:
 
 func _play_idle() -> void:
 	_readying = false
-	if _has_clip(&"idle"):
+	if _stagger_loop != &"":
+		_anim.play(_stagger_loop)
+		_switch_started()
+	elif _has_clip(&"idle"):
 		_anim.play(_clips[&"idle"])
 		_switch_started()
 
@@ -501,6 +505,9 @@ func _play_clip(clip: StringName, kind: StringName = &"attack", then: StringName
 	_switch_started()
 	if then != &"":
 		_anim.queue(then)  # a stagger: the loop clip follows, not the idle
+	elif _stagger_loop != &"":
+		_set_blend(&"idle")
+		_anim.queue(_stagger_loop)  # down until end_stagger(): a flinch comes back to the loop
 	elif _has_clip(&"idle"):
 		_set_blend(&"idle")  # the settle back to idle
 		var recover := _existing_clip(_skin.recover_clip(clip)) if _skin != null else &""
@@ -589,6 +596,7 @@ func play_callback(clip: StringName) -> Tween:
 ## one, else the plain attack (or ultimate) clip. Returns the clip name that plays
 ## (empty for capsules and models without one), so the battle can look up its hit marks.
 func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0, move: MoveData = null) -> StringName:
+	_stagger_loop = &""  # a unit that attacks is not down
 	if _motion != null:
 		_motion.attack()
 	if _face != null:
@@ -705,6 +713,8 @@ func play_moment(moment: StringName) -> bool:
 ## The unit's turn starts: its ready moment once, then ready_loop until another clip or end_ready().
 ## False when the skin does not have both clips.
 func begin_ready() -> bool:
+	if _stagger_loop != &"":
+		return false
 	if _readying:
 		return true
 	var start := moment_clip(&"ready")
@@ -733,6 +743,7 @@ func begin_stagger() -> bool:
 	var loop := moment_clip(&"stagger_loop")
 	if loop != &"":
 		_anim.get_animation(loop).loop_mode = Animation.LOOP_LINEAR
+	_stagger_loop = loop
 	if start == &"":
 		if loop == &"":
 			return false
@@ -747,6 +758,7 @@ func begin_stagger() -> bool:
 ## The stagger ends: stagger_recover once, then the idle. Without a recover clip the idle comes back at once
 ## (only when begin_stagger() put the unit in a stagger loop; a unit with no stagger clips is left alone).
 func end_stagger() -> void:
+	_stagger_loop = &""
 	if play_moment(&"stagger_recover"):
 		return
 	if moment_clip(&"stagger_loop") != &"" or moment_clip(&"stagger_start") != &"":
@@ -760,6 +772,10 @@ func play_hit(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT,
 		_motion.hit()
 	if _face != null:
 		_face.on_moment(&"hit")
+	if _stagger_loop != &"" and _anim.current_animation == String(moment_clip(&"stagger_start")):
+		return  # still going down: the collapse plays out (the body still shakes and flashes)
+	if _stagger_loop != &"":
+		tier = FeedbackLibrary.Tier.LIGHT  # a downed unit only flinches
 	var mapped := hit_clip(hit_info, tier, blow_dir)
 	if mapped != &"":
 		_play_clip(mapped, &"hit")
@@ -1227,6 +1243,7 @@ func wobble(degrees: float, swing_time: float, swings: int) -> void:
 
 ## `hit_info` is AnimationResolver.event_context() of the killing hit (empty when unknown).
 func play_defeat(hit_info: Dictionary = {}) -> Tween:
+	_stagger_loop = &""
 	if _face != null:
 		_face.on_moment(&"defeat")
 	set_ring(Color.TRANSPARENT)

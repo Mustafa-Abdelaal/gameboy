@@ -409,7 +409,7 @@ static func _check_audio(map: AudioMap, problems: PackedStringArray) -> void:
 			problems.append("audio map: scene_music scene %s does not exist" % scene)
 		if not keys.has(StringName(map.scene_music[scene])):
 			problems.append("audio map: scene_music[%s] names a missing sound" % scene)
-	for key in [&"ui_click", &"ui_hover", &"ui_back", &"ui_confirm", &"shop_buy", &"node_select", &"boss_break"]:
+	for key in [&"ui_click", &"ui_hover", &"ui_back", &"ui_confirm", &"shop_buy", &"node_select", &"boss_break", &"layers_break"]:
 		if not keys.has(key):
 			problems.append("audio map: sound %s is required" % key)
 
@@ -884,6 +884,10 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		if step <= 0.0 or step > 1.0:
 			problems.append("%s: every slow_motion_steps value must be above 0 and at most 1" % _label(p))
 			break
+	if p.break_slow_scale <= 0.0 or p.break_slow_scale > 1.0:
+		problems.append("%s: break_slow_scale must be above 0 and at most 1" % _label(p))
+	if p.break_slow_time < 0.0:
+		problems.append("%s: break_slow_time must not be negative" % _label(p))
 	if p.feedback == null:
 		problems.append("%s: feedback (the hit-stop library) is missing" % _label(p))
 	if p.autoplay_time_scale < 1:

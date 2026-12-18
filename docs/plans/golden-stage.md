@@ -174,7 +174,8 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Who: sonnet/medium. Size: medium. Needs: G03, P05.
 - Do: light hits flinch, heavy hits throw the body back, the side of the blow picks left or right where a clip exists.
 
-**[ ] G21. The stagger moment**
+**[x] G21. The stagger moment**
+- Done 2026-12-18: 0.3x slow motion, `layers_break` sound, the enemy stays down until recovery. Strip: `docs/art/captures/g21-stagger.png`. Sound not listened to.
 - Who: sonnet/high. Size: medium. Needs: G03, P11.
 - Read: combat digest, G1. Stagger clip, short slow motion, a loud sound. The enemy stays down until it recovers.
 
@@ -191,7 +192,7 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Who: haiku/medium. Size: small. Needs: G10.
 - Read: sound digest, U4; combat digest, G3. New font, and a "Blocked" pop when a hit does 0.
 
-**[ ] G25. The F10 panel replays by itself**
+**[~] G25. The F10 panel replays by itself**
 - Who: sonnet/medium. Size: medium.
 - Read: speed digest, items 4 and 5. Release a slider and the move replays; loop on or off; undo.
 - Done when: it's ready before gate 2, because that gate is your tuning hour.

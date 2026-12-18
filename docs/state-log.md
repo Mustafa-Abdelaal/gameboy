@@ -114,3 +114,4 @@ Phase C picks one item at a time, one fresh session per item. Each has a done-ch
 
 2026-12-18 G20: skins gained optional `hit_back`, `hit_left`, `hit_right` moments; test `tests/unit/test_hit_sides.gd`. In the golden battle blows arrive near the front, so the front clip is the one normally seen. One verify run crashed with Godot out of memory in the content reload test and passed on rerun.
 - 2026-12-18: Gilgamesh after the owner's first look: blade points up, sword shown only in the ultimate (`SkinData.weapon_shown_in`), light attack uses the basic's clip. AI motion test retried, model still busy. Open: light's second hit lands 0.12 s after the first; a weapon rebuild would put the Muzzle at the hilt.
+- 2026-12-18 G21: `BattleClock.punch`, `break_slow_scale`/`break_slow_time`, `layers_break` sound; downed units use the light flinch. The F6 slow-motion key does nothing because `_clock.configure()` is never called.

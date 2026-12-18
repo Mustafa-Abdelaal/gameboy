@@ -113,6 +113,10 @@ extends Resource
 @export var autoplay_time_scale: float
 ## The debug slow-motion key cycles through these speed factors; the first is normal speed (1).
 @export var slow_motion_steps: PackedFloat32Array
+## A shield break slows the whole fight to this speed factor (above 0, 1 = no slow motion)...
+@export var break_slow_scale: float
+## ...for this many seconds of game time (real time is this divided by the factor). 0 = none.
+@export var break_slow_time: float
 
 @export_group("Numbers and text")
 ## How far damage numbers float up, in pixels of the 1920x1080 design size.
