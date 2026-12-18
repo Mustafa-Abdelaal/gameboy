@@ -132,7 +132,7 @@ The idea: a move belongs to everyone. A clip is stored once with its body type a
 - Do: correct feet and hands while importing and save the result into the clip. Then nothing extra runs in the battle, and you see the final result in the workshop. Two-handed weapons keep both hands on the grip.
 - Done when: the motion meter passes for Welt's clips on a tall, a medium and a short character.
 
-**[ ] P19. The shared move library**
+**[~] P19. The shared move library**
 - Who: sonnet/high. Size: medium. Needs: P18, P04.
 - Do: one catalog of shared moves with name, moment, weapon, body types, source. The workshop can filter it and give a character a whole set at once (idle, three attacks, hits, stagger, victory).
 
