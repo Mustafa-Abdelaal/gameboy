@@ -32,6 +32,8 @@ var _voice_priority := 0
 var _music: Array[AudioStreamPlayer] = []  # two players for crossfading
 var _active_music := 0
 var _music_key := &""
+var _music_held := false  # stop_music was called: the scene's music stays off until release_music or play_music
+var _music_tween: Tween
 var _streams := {}  # key -> AudioStream
 var _ducked := false
 var _last_hover := 0.0
@@ -238,9 +240,14 @@ func _free_player() -> AudioStreamPlayer:
 
 ## Plays `key` as looping music, crossfading from the current track. Same key again does nothing.
 func play_music(key: StringName) -> void:
-	if map == null or not is_inside_tree() or key == _music_key:
+	if map == null or not is_inside_tree():
+		return
+	_music_held = false
+	if key == _music_key:
 		return
 	_music_key = key
+	if _music_tween != null:
+		_music_tween.kill()
 	var old := _music[_active_music]
 	_active_music = 1 - _active_music
 	var next := _music[_active_music]
@@ -248,6 +255,7 @@ func play_music(key: StringName) -> void:
 	var stream := _stream_for(entry, true)
 	var fade := map.music_fade_time
 	var tween := create_tween().set_parallel(true)
+	_music_tween = tween
 	if old.playing:
 		tween.tween_property(old, "volume_db", -80.0, fade)  # tune-ok
 		tween.chain().tween_callback(old.stop)
@@ -262,11 +270,34 @@ func play_music(key: StringName) -> void:
 		print("audio: music ", key)
 
 
+## Fades the music out and keeps it off: the scene's own music does not start again until
+## release_music (or a play_music call).
 func stop_music() -> void:
 	_music_key = &""
+	_music_held = true
+	if _music_tween != null:
+		_music_tween.kill()
+	var fade := map.music_fade_time if map != null else 1.0  # tune-ok
 	for m in _music:
 		if m.playing:
-			create_tween().tween_property(m, "volume_db", -80.0, map.music_fade_time if map != null else 1.0).finished.connect(m.stop)  # tune-ok
+			if _music_tween == null or not _music_tween.is_valid():
+				_music_tween = create_tween().set_parallel(true)
+			_music_tween.tween_property(m, "volume_db", -80.0, fade)  # tune-ok
+			_music_tween.tween_callback(m.stop).set_delay(fade)
+
+
+func release_music() -> void:
+	_music_held = false
+
+
+## Cuts every player still playing `key` (a jingle, when the battle restarts under it).
+func stop_sfx(key: StringName) -> void:
+	var stream := _stream_for(map.entry(key)) if map != null else null
+	if stream == null:
+		return
+	for p in _pool:
+		if p.stream == stream:
+			p.stop()
 
 
 func _loop_again(player: AudioStreamPlayer) -> void:
@@ -313,7 +344,7 @@ func _process(_delta: float) -> void:
 	_fade_duck((ticks - _duck_ticks) / 1000.0)  # tune-ok
 	_duck_ticks = ticks
 	var scene := get_tree().current_scene
-	if scene != null and map != null:
+	if scene != null and map != null and not _music_held:
 		var key = map.scene_music.get(scene.scene_file_path)
 		if key != null:
 			play_music(StringName(key))

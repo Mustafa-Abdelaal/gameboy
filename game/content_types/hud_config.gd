@@ -195,3 +195,26 @@ extends Resource
 @export var banner_accent_color: Color
 @export var toast_accent_color: Color
 @export var toast_color: Color
+
+@export_group("Result panel")
+## Share of the screen width left free on the left; the panel is centred in what remains, so the
+## heroes' victory poses stay in view. 0 centres it on the screen.
+@export var result_area_left: float
+## Metres the camera's picture slides sideways on a win (positive = the heroes move left on screen).
+@export var result_camera_shift: float
+@export var result_width: float
+## Space inside the panel: left and right (x), top and bottom (y).
+@export var result_padding: Vector2
+@export var result_row_gap: int
+@export var result_title_font_size: int
+@export var result_stats_font_size: int
+@export var result_button_height: float
+@export var result_button_font_size: int
+## The line under the title, in the result's colour.
+@export var result_rule_size: Vector2
+@export var result_dim_color: Color
+## The panel rises result_slide pixels while it fades in over result_in_time seconds; its rows
+## (title, line, numbers, buttons) follow one another result_row_stagger seconds apart.
+@export var result_in_time: float
+@export var result_slide: float
+@export var result_row_stagger: float

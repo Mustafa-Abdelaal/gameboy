@@ -94,6 +94,7 @@ var _boss_stunned := false
 var _stage_actor: Combatant  # whose turn / action it is on screen (HSR camera)
 var _revealed: Dictionary = {}  # hero key -> true while an action touches a hero who is not the actor
 var _director: CameraDirector
+var _victory_tween: Tween  # the camera making room for the result panel
 
 @onready var _camera: Camera3D = %Camera
 @onready var _units_root: Node3D = %Units
@@ -103,7 +104,7 @@ var _director: CameraDirector
 @onready var _toast: Label = %Toast
 @onready var _support_column: HBoxContainer = %SupportColumn
 @onready var _support_buff_label: Label = %SupportBuffLabel
-@onready var _end_screen: Control = %EndScreen
+@onready var _end_screen: ResultPanel = %EndScreen
 @onready var _result_label: Label = %ResultLabel
 @onready var _restart_button: Button = %RestartButton
 @onready var _menu_button: Button = %MenuButton
@@ -335,6 +336,7 @@ func _sfx(key: StringName) -> void:
 func _exit_tree() -> void:
 	if is_instance_valid(_hub):
 		_hub.set_ducked(false)
+		_end_victory()
 	get_tree().paused = false
 	_set_fast(false)
 	if is_instance_valid(_clock):
@@ -740,6 +742,17 @@ func _stop_move() -> void:
 	if not _hud_was_visible.is_empty():
 		show_hud()
 	_hub.set_ducked(false)
+	_end_victory()
+
+
+## Undoes the victory moment (and is harmless without one): the jingle is cut, the scene's music may
+## play again and the camera is centred. The combat HUD comes back through show_hud.
+func _end_victory() -> void:
+	_hub.stop_sfx(&"victory")
+	_hub.release_music()
+	if _victory_tween != null:
+		_victory_tween.kill()
+	_camera.h_offset = 0.0
 
 
 ## Builds the stage for the run's next wave. Heroes keep HP, energy and upgrades.
@@ -766,7 +779,7 @@ func _start_wave() -> void:
 	_support_cards.clear()
 	_total_token += 1
 	_move_total_label.visible = false
-	_end_screen.visible = false
+	_end_screen.close()
 	_reward_screen.visible = false
 	_hide_banner(true)
 	if _boss_hud != null:
@@ -2194,7 +2207,6 @@ func _show_end(outcome: BattleSim.Outcome) -> void:
 	run.record_wave_result()
 	if outcome == BattleSim.Outcome.VICTORY:
 		_stage_set_actor(null)  # wave change or victory: the whole team
-		_sfx(&"victory")
 		if run.encounter != null and run.is_final_wave():
 			_show_fixed_fight_end(true)
 		elif run.reward_due():
@@ -2212,11 +2224,11 @@ func _show_end(outcome: BattleSim.Outcome) -> void:
 ## Nothing is written to the endless best result.
 func _show_fixed_fight_end(won: bool) -> void:
 	_result_label.text = "Victory" if won else "Defeat"
-	_result_label.add_theme_color_override("font_color", config.victory_color if won else config.defeat_color)
 	_stats_label.text = "Waves cleared: %d / %d\nEnemies defeated: %d" % [run.waves_cleared, run.encounter.wave_count(), run.enemies_defeated]
-	_sfx(&"victory" if won else &"defeat")
+	if not won:
+		_sfx(&"defeat")  # the win's jingle already played in _victory_moment
 	_hub.set_ducked(true)
-	_end_screen.visible = true
+	_end_screen.open(_hud, config.victory_color if won else config.defeat_color, not _fast)
 	_restart_button.grab_focus()
 	battle_finished.emit(BattleSim.Outcome.VICTORY if won else BattleSim.Outcome.DEFEAT)
 
@@ -2263,8 +2275,7 @@ func _show_defeat(title: String) -> void:
 	_result_label.text = title
 	_sfx(&"defeat")
 	_hub.set_ducked(true)
-	_result_label.add_theme_color_override("font_color", config.defeat_color)
-	_end_screen.visible = true
+	_end_screen.open(_hud, config.defeat_color, not _fast)
 	_restart_button.grab_focus()
 	battle_finished.emit(BattleSim.Outcome.DEFEAT)
 
@@ -2275,12 +2286,12 @@ func _show_run_end(outcome: BattleSim.Outcome) -> void:
 	_run_gold = run_state.finish_battle(sim)
 	var won := outcome == BattleSim.Outcome.VICTORY
 	_result_label.text = "Victory" if won else "Defeat"
-	_result_label.add_theme_color_override("font_color", config.victory_color if won else config.defeat_color)
 	_stats_label.text = "Gold won: %d\nGold: %d" % [_run_gold, run_state.gold] if won else "Your squad fell."
-	_sfx(&"victory" if won else &"defeat")
+	if not won:
+		_sfx(&"defeat")
 	_restart_button.text = "Continue"
 	_change_squad_button.visible = false
-	_end_screen.visible = true
+	_end_screen.open(_hud, config.victory_color if won else config.defeat_color, not _fast)
 	_restart_button.grab_focus()
 	battle_finished.emit(outcome)
 	if _run_autoplayed:
@@ -2467,11 +2478,20 @@ func _is_last_fight() -> bool:
 	return run_state != null or (run.encounter != null and run.is_final_wave())
 
 
-## The win: every front-row hero comes on screen and celebrates and the camera swings round to face
-## them; the end panel follows rig.victory_panel_delay later.
+## The win: the battle music fades out, the jingle plays, the combat HUD goes, every front-row hero comes
+## on screen and celebrates and the camera swings round to face them, framed to leave room on the right for
+## the result panel, which follows rig.victory_panel_delay later.
 func _victory_moment() -> void:
+	_hub.stop_music()
+	_sfx(&"victory")
 	_show_buttons_for(null)
-	hud.clear_turn()  # the turn order would cover the heroes
+	hud.clear_turn()
+	hide_hud()
+	if _fast:
+		_camera.h_offset = _hud.result_camera_shift
+	else:
+		_victory_tween = create_tween()
+		_victory_tween.tween_property(_camera, "h_offset", _hud.result_camera_shift, config.camera_rig.victory_panel_delay)
 	_stage_set_actor(null)
 	for unit in sim.party:
 		if unit.is_alive() and views.has(unit.key):

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/battle/battle.gd" id="1_battle"]
 
 [ext_resource type="Script" path="res://game/main/pause_menu.gd" id="2_pause"]
+[ext_resource type="Script" path="res://game/battle/result_panel.gd" id="result_panel"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
 size = Vector2(80, 80)
@@ -123,6 +124,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("result_panel")
 
 [node name="Dim" type="ColorRect" parent="HUD/Root/EndScreen"]
 layout_mode = 1
@@ -131,7 +133,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.55)
 
 [node name="Center" type="CenterContainer" parent="HUD/Root/EndScreen"]
 layout_mode = 1
@@ -143,47 +144,39 @@ grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="HUD/Root/EndScreen/Center"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("Style_end")
 
 [node name="VBox" type="VBoxContainer" parent="HUD/Root/EndScreen/Center/Panel"]
-custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
-theme_override_constants/separation = 24
 
 [node name="ResultLabel" type="Label" parent="HUD/Root/EndScreen/Center/Panel/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 80
 text = "Victory"
 horizontal_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="HUD/Root/EndScreen/Center/Panel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
 
 [node name="StatsLabel" type="Label" parent="HUD/Root/EndScreen/Center/Panel/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 
 [node name="RestartButton" type="Button" parent="HUD/Root/EndScreen/Center/Panel/VBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
 text = "Play again"
 
 [node name="ChangeSquadButton" type="Button" parent="HUD/Root/EndScreen/Center/Panel/VBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
 text = "Change squad"
 
 [node name="MenuButton" type="Button" parent="HUD/Root/EndScreen/Center/Panel/VBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
 text = "Main menu"
 
 [node name="WaveLabel" type="Label" parent="HUD/Root"]

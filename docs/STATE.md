@@ -38,6 +38,7 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - Run balance numbers (`content/run/run.tres`) are placeholders. The old 47% boss win rate came from a bot that never uses ultimates, so it means little.
 
 ## Done, newest first
+- 2026-12-18: ultimate camera moves (G27) and the victory moment (G39). Owner to play.
 - 2026-12-18: Welt speaks and the small enemies make sounds (G23). Gate 2 (owner tunes Welt's three moves) is now open.
 - 2026-12-18: ultimate takeover (G26), new boss Ashveil Reaper (G31, G32), head turns (G42), new button and bar shapes (G41). Owner to play.
 - 2026-12-18: Gilgamesh fixed (sword up, only in ultimate, light = basic clip). Owner to look.

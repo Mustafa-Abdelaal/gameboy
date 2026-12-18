@@ -242,7 +242,7 @@ Goal: you play from start to victory and have nothing left to point at.
 - Who: haiku/medium. Size: small. Needs: G31.
 - Do: swap the boss in the run and endless lists; move the old boss's files to `trash/` with `tools/cleanup.sh`, don't delete them.
 
-**[ ] G33. The boss arrives**
+**[~] G33. The boss arrives**
 - Who: sonnet/high. Size: medium. Needs: P14, G07. Entrance clip, camera, boss bar slides in, music changes.
 
 **[ ] G34. Boss turns**
@@ -256,7 +256,8 @@ Goal: you play from start to victory and have nothing left to point at.
 **[ ] G38. Battle start**
 - Who: sonnet/high. Size: medium. Needs: G03, P05, P11. Enemies arrive, the camera sweeps in, the HUD slides on.
 
-**[~] G39. Victory**
+**[x] G39. Victory**
+- Done 2026-12-18: music fades, jingle once, poses, animated result panel. Picture: `docs/art/captures/g39-victory.png`. The panel overlaps Welt's right edge slightly.
 - Who: sonnet/high. Size: medium. Needs: G03, P05. The music ends cleanly, jingle, poses, result panel.
 
 **[!] G40. Battle music**
