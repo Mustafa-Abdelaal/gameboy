@@ -76,7 +76,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 - Do: skirt, ribbons, braid and coat run on physics with body colliders. Make the setup a script with a small data file per hero, so the next hero is cheap.
 - Done when: no cloth passes through the body in the six test moves, and Saber's ribbon pops are gone.
 
-**[ ] P09. Faces that move**
+**[~] P09. Faces that move**
 - Who: sonnet/high. Size: large.
 - Read: `docs/research/digest/pipeline.md` ("Export face expression clips", "Read every clip curve"), `tools/anim/unity_anim_to_glb.py`. **Check first:** that the `Emo_*` clips exist in the asset map and which bones or shapes they drive.
 - Do: Welt first: blink, focused, shout, hurt, smile. Blinks run by themselves. The others follow battle moments.
@@ -125,7 +125,7 @@ The idea: a move belongs to everyone. A clip is stored once with its body type a
 - Who: opus/medium. Size: medium. Needs: P16.
 - Do: measure every character once (leg, arm, shoulder, hip height, hand size) and store it. Use it when a clip is moved. Sort bodies into a few types and mark each clip with the types it suits. Leg scaling exists in `import_clip.gd`; arms and shoulders don't.
 
-**[ ] P18. Feet on the floor, hands in place**
+**[~] P18. Feet on the floor, hands in place**
 - Who: opus/high. Size: large. Review: yes. Needs: P17.
 - Read: `docs/research/results/13-animation-quality-and-retargeting.md` (option H), Godot's `TwoBoneIK3D`.
 - Do: correct feet and hands while importing and save the result into the clip. Then nothing extra runs in the battle, and you see the final result in the workshop. Two-handed weapons keep both hands on the grip.
