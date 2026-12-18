@@ -1,0 +1,41 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-18 13:10:29",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/flame_reaver/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-18 13:10:33",
+      "seconds": 3.1,
+      "outputs": [
+        "pipeline/flame_reaver/work/inspect.json",
+        "pipeline/flame_reaver/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-18 13:10:35",
+      "seconds": 2.5,
+      "outputs": [
+        "pipeline/flame_reaver/work/flame_reaver_rigged.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-18 13:11:21",
+      "seconds": 28.1,
+      "outputs": [
+        "assets/characters/flame_reaver/flame_reaver.glb",
+        "assets/characters/flame_reaver/flame_reaver.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-18 13:21:43",
+      "seconds": 22.5,
+      "outputs": [
+        "assets/characters/flame_reaver/flame_reaver_model.tscn"
+      ]
+    }
+  }
+}

@@ -40,6 +40,7 @@ var _trail: WeaponTrail  # the ribbon behind the skin's own right-hand weapon (B
 var _overlay: StandardMaterial3D
 var _anchor_mult := 1.0  # the skin's body_scale: moves every height with the bigger body
 var _toon_meshes: Array[MeshInstance3D] = []  # meshes wearing the skin's toon preset (B15)
+var _face: FacePlayer  # moves the face bones (blink, expressions); null when the skin has no face data
 var _face_meshes: Array[MeshInstance3D] = []  # the toon meshes on a FACE surface: they get the head's direction (B16)
 var _head_bone := -1  # index of the preset's head bone in _skeleton, -1 when there is none
 var _overlay_base := Color(1, 1, 1, 0)  # the phase tint the hit flash fades back to
@@ -124,6 +125,7 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 		_anchor_mult = skin.body_scale
 		if _model != null:
 			_model.scale *= _anchor_mult  # not the body: the placeholder motion rewrites its scale
+			_model.position.y *= _anchor_mult
 		else:
 			_body.scale = Vector3.ONE * _anchor_mult
 		_pick_area.scale = Vector3.ONE * _anchor_mult
@@ -134,6 +136,8 @@ func _setup_model(model: Node3D) -> void:
 	var own_scale := _skin.model_scale if _skin != null and _skin.model_scale > 0.0 else _config.model_scale
 	model.scale = Vector3.ONE * own_scale
 	model.rotation_degrees.y = _config.model_yaw_degrees
+	if _skin != null and _skin.model_scene != null:
+		model.position.y = -Content.registry.floor_offset(_skin.model_scene.resource_path) * own_scale  # soles on the floor
 	_body.add_child(model)
 	_model = model
 	# Tint a private copy of each mesh's material so the shared import stays untouched.
@@ -155,6 +159,7 @@ func _setup_model(model: Node3D) -> void:
 	if _skin != null and _skin.toon_preset != null:
 		_toon_meshes = ToonLook.apply(model.find_children("*", "MeshInstance3D", true, false), _skin.toon_preset)
 	_setup_face_shadow()
+	_face = FacePlayer.create(model, _skin.id if _skin != null else &"")
 	_overlay = StandardMaterial3D.new()
 	_overlay.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_overlay.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -504,6 +509,8 @@ func play_callback(clip: StringName) -> Tween:
 func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0, move: MoveData = null) -> StringName:
 	if _motion != null:
 		_motion.attack()
+	if _face != null:
+		_face.on_moment(&"ultimate" if ultimate else &"attack")
 	var mapped := _mapped_attack_clip(ultimate, move_id, move)
 	if mapped != &"":
 		_play_clip(mapped)
@@ -583,6 +590,8 @@ func moment_clip(moment: StringName) -> StringName:
 
 ## Plays the moment's clip once, then the idle. False (nothing happens) when the skin has no such clip.
 func play_moment(moment: StringName) -> bool:
+	if _face != null:
+		_face.on_moment(moment)
 	var clip := moment_clip(moment)
 	if clip == &"":
 		return false
@@ -622,6 +631,8 @@ func end_stagger() -> void:
 func play_hit(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT) -> void:
 	if _motion != null:
 		_motion.hit()
+	if _face != null:
+		_face.on_moment(&"hit")
 	var mapped := hit_clip(hit_info, tier)
 	if mapped != &"":
 		_play_clip(mapped, &"hit")
@@ -695,6 +706,8 @@ func tick(dt: float) -> void:
 		_switch_started(true)  # the queued clip's first pose arrives in this advance (see below)
 	var clip_before := _anim.current_animation
 	_anim.advance(step)
+	if _face != null:
+		_face.tick(step)  # right after the body clip, before the skeleton's own advance
 	if _anim.current_animation != clip_before:
 		# A queued clip (the settle back to idle) took over inside advance(). Godot names it at
 		# once but still shows the old clip's last pose this frame; its own pose comes with the
@@ -1079,6 +1092,8 @@ func wobble(degrees: float, swing_time: float, swings: int) -> void:
 
 ## `hit_info` is AnimationResolver.event_context() of the killing hit (empty when unknown).
 func play_defeat(hit_info: Dictionary = {}) -> Tween:
+	if _face != null:
+		_face.on_moment(&"defeat")
 	set_ring(Color.TRANSPARENT)
 	_pick_area.input_ray_pickable = false
 	var tween := create_tween().set_parallel()

@@ -585,7 +585,7 @@ def cmd_attach(cid, args):
     say("Next:  tools/pipeline.sh import %s" % cid)
 
 
-def import_template(glb_path, bonemap=None):
+def import_template(glb_path, bonemap=None, hips_in_metres=False):
     """The Godot .import text for a rigged glb: the Kiana template, with the uid, path and dest file removed.
     With a bone map (dict humanoid name -> bone name) the embedded BoneMap is filled from it instead of the Mixamo names,
     and the skeleton's node path is taken from the glb."""
@@ -613,6 +613,11 @@ def import_template(glb_path, bonemap=None):
             text = re.sub(r'^"bone_map/(\w+)": &"([^"]*)",$',
                           lambda mo: mo.group(0) if (not mo.group(2) or mo.group(2) in have)
                           else '"bone_map/%s": &"",' % mo.group(1), text, flags=re.M)
+    if hips_in_metres:
+        # manifest "hips_in_metres": the clips store the hips in real metres. Without this Godot sets the
+        # skeleton's motion_scale and multiplies them by it, so a tall body hangs far above the floor.
+        text = text.replace('"retarget/bone_map":',
+                            '"retarget/rest_fixer/normalize_position_tracks": false,\n"retarget/bone_map":', 1)
     return text
 
 
@@ -651,7 +656,7 @@ def cmd_import(cid, args):
             die("This model has its own bone names, so it needs a checked bone map. Run: tools/pipeline.sh bonemap %s" % cid)
         bonemap = data["map"]
     with open(glb + ".import", "w") as f:
-        f.write(import_template(glb, bonemap))
+        f.write(import_template(glb, bonemap, m.get("hips_in_metres", False)))
     # Godot imports the whole project; it only does new work for the new files.
     run_or_fail("import", cid, [GODOT, "import"], "import", retry=True)
     run_or_fail("import", cid, [GODOT, "headless", "--script", "res://tools/pipeline/check_import.gd", "--",
@@ -939,7 +944,7 @@ def cmd_add_skin(cid, args):
         if data and data.get("checked"):
             bonemap = data["map"]
     with open(glb + ".import", "w") as f:
-        f.write(import_template(glb, bonemap))
+        f.write(import_template(glb, bonemap, m.get("hips_in_metres", False)))
     run_or_fail("import", cid, [GODOT, "import"], "add_skin_import", retry=True)
     # the skin's model scene is the base scene with this skin's model swapped in (same animation libraries)
     scene = os.path.join(folder, skin_id(cid, name) + "_model.tscn")

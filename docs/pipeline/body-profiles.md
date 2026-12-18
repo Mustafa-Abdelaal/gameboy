@@ -36,6 +36,32 @@ the mesh the feet carry (the sole), not the lowest bone.
 | `torso_length` | Hips to Neck |
 | `head_height` | Neck to the top of the head |
 | `body_type` | the type from `body_types.tres` (written by the measuring tool) |
+| `floor_offset`, `floats` | how far the view lowers the model, see "Floor offset" |
+
+## Floor offset
+
+A character stands with its soles on the floor. `floor_offset` is how high the soles are above the
+model scene's y = 0 in the first frame of the idle clip (negative: below). The battle view and the
+workshop (both use `CombatantView`) lower the model by it. `floats = true` marks a body that hovers on
+purpose (the silver fighter, `aml_minion03`): offset stays 0 and the check skips it.
+
+```
+tools/anim/measure_soles.sh               # table with the offsets applied (how it looks in battle)
+tools/anim/measure_soles.sh --no-offset=1 # table of the models as their scenes place them
+tools/anim/measure_soles.sh --write=1     # measure and store floor_offset in every profile
+```
+
+Run `--write=1` after a model or idle clip changes; `tools/validate_content.gd` fails when the soles
+are more than 1 cm off.
+
+Why they were off: Godot multiplies a clip's hips position by the skeleton's `motion_scale`. Some
+clips already store real metres, so on Kiana (1.145), Raiden Mei (1.212), Kenshiro, Saber, Welt and
+others the hips move by that factor. Alice, La Signora and Raiden Shogun are different: their model
+already sits below the floor at rest.
+
+**Known limit:** the error from `motion_scale` grows with hip height, and the offset is one number.
+Standing poses land right; lying poses end too low (Kiana's and Raiden Mei's defeat). Fixing that
+means correcting `motion_scale` or the hips tracks, not the offset.
 
 ## Body types
 

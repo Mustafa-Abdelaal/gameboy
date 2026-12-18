@@ -1,6 +1,6 @@
 # Result 29: the Flame Reaver (`W4_FireProwler_00`), looked at before it goes in the game
 
-Made 2026-12-18. Nothing here is wired into the game. Picture: `model.png` (four views: left side, front, right side, back; rest pose, plain colour map only, no toon shader, so it looks flatter and greyer than in Star Rail). One strip per clip: `strips/<clip name>.png` (8 stills spread evenly from the first to the last frame, left to right, camera fixed at the model's front-right).
+Made 2026-12-18. Later the same day he went into the game (slice P14, see "In the game" at the end); the text below is the first look, before that. Picture: `model.png` (four views: left side, front, right side, back; rest pose, plain colour map only, no toon shader, so it looks flatter and greyer than in Star Rail). One strip per clip: `strips/<clip name>.png` (8 stills spread evenly from the first to the last frame, left to right, camera fixed at the model's front-right).
 
 ## What it is
 
@@ -71,3 +71,19 @@ These look like pieces of one move, not separate attacks:
 - The long skills were judged from 8 stills each with a camera that does not follow the figure; the strips with the figure off screen hide real motion.
 - The `_2` clips come from the other form `W4_FireProwler_01`, and `Skill01_StandBy_2` is only 0.03 s (a single pose).
 - No toon shader, effects or sounds were applied, so the fire look is unseen.
+
+## In the game (P14)
+
+Enemy `content/enemies/flame_reaver.tres`, listed in `content/encounters/icon_check.tres` (play it with `--encounter=icon_check`). Name, stats, move names and damage are placeholders. Same steps as `docs/pipeline/aml-minion03-journey.md`, export id `flame_reaver`, weapon toon mesh `Weapon_01` (surfaces for `Weapon_02` and `Cloak` were added by hand in the toon file). Capture: `in_battle.png`.
+
+| Move | Clip | Hit marks (s) |
+|---|---|---|
+| basic | `Skill01` | 1.95, 2.933 |
+| light | `Skill02` | 1.9, 2.117 |
+| heavy | `Skill08` (jump and landing) | 1.5 |
+| special (hits the whole party) | `Skill03` | 0.983, 2.2 |
+| ultimate | `Skill04` | 1.367 |
+
+Which attack is which is a guess. Left out: `Skill05_Pre` and `Skill05_Attack` (one move in two parts: he sinks 5 m under the floor, then drops in from 8.7 m up, which needs a hide effect we do not have), `Skill06A/B/C` (8 s cinematic, off screen half the time), the stance and hold pieces, the charged and second-form clips. The clip choice is also recorded in `pipeline/flame_reaver/manifest.json`. Hit marks come from `detect_hits.sh`, not checked by eye.
+
+He floats on purpose: the idle holds his hips 32 cm above the standing pose, toes down (soles 11 to 19 cm up at model scale), so `content/body_profiles/flame_reaver.tres` says `floats = true`. The 138 cm first measured was a fault: Godot set the skeleton's `motion_scale` to 1.715 and multiplied hips keys that are already in metres. `"hips_in_metres": true` in the manifest switches that off at import.

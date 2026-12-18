@@ -73,6 +73,11 @@ func _main() -> void:
 		elif not dry:
 			_round(bp)
 			var path := "%s/%s.tres" % [out_dir, cid]
+			var before := "%s/%s.tres" % [OUT_DIR, cid]  # the floor fields belong to measure_soles.sh: keep them
+			if ResourceLoader.exists(before):
+				var old := ResourceLoader.load(before, "", ResourceLoader.CACHE_MODE_IGNORE) as BodyProfile
+				bp.floor_offset = old.floor_offset
+				bp.floats = old.floats
 			var serr := ResourceSaver.save(bp, path)
 			if serr != OK:
 				printerr("measure_bodies: could not save %s (error %d)" % [path, serr])

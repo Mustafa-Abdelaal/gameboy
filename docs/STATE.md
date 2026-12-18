@@ -76,3 +76,5 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - 2026-12-18: P15 done: Phainon imported with `tools/pipeline.sh hsr phainon`, no code edits, one question asked. He is not in runs yet (`pending_roster` flag). Weapon grip, three hit marks, faces and 7 clips still need a human look.
 - 2026-12-18: P20 done: `tools/pipeline.sh character <file>` takes any humanoid model through 12 steps (about 10 min, 3 questions); proven on a scratch copy of Gintoki. Gaps in `docs/pipeline/character-command.md`.
 - 2026-12-18: G05 and G12 done; `--golden` now uses the obsidian arena, Welt/Saber/Archer/Mydei and the two Legion Fighters (owner picked idle camera A). Camera plan: `docs/art/camera-plan.md`.
+- 2026-12-18: G13 camera glides (hero drawn alone only on their own turn), G17 sound mix (needs a listen) and G24 damage numbers done; enemy-turn tilt comparison in `docs/art/captures/enemy-tilt-compare.png`, -2 until the owner picks.
+- 2026-12-18: P14 Flame Reaver is in the game (icon_check encounter); every body has a floor_offset so soles touch the floor; Welt's face is hooked into the battle.

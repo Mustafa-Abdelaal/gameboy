@@ -108,3 +108,4 @@ Phase C picks one item at a time, one fresh session per item. Each has a done-ch
 - 2026-12-18 P20: character.py (12 steps, --answer), character_defaults.json, test_character.py (25), cloth_setup follow() walks hierarchy for models without numbered bones, weapon-kind word-start fix (elbow != bow). Gaps: no toon look, no cloth for OPTION_NN bones, no weapon grip, bow/gun use unarmed set, 4 low-confidence hit marks, meter faults on stock-based moves, facing needs a look at front.png, docs/assets.md row not added by runner.
 
 - 2026-12-18: golden battle got its own party (`party` on EncounterData); verify passed; still `docs/art/captures/golden-party.png`.
+- 2026-12-18: P14 Flame Reaver is in the game (icon_check encounter); every body has a floor_offset so soles touch the floor; Welt's face is hooked into the battle.

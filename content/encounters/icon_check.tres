@@ -4,9 +4,10 @@
 [ext_resource type="Resource" path="res://content/enemies/aml_minion02.tres" id="2_m2"]
 [ext_resource type="Resource" path="res://content/enemies/aml_minion03.tres" id="3_m3"]
 [ext_resource type="Script" path="res://game/content_types/encounter_data.gd" id="4_enc"]
+[ext_resource type="Resource" path="res://content/enemies/flame_reaver.tres" id="5_fr"]
 
 [resource]
 script = ExtResource("4_enc")
 id = &"icon_check"
 display_name = "Icon Check"
-enemies = Array[ExtResource("1_en")]([ExtResource("2_m2"), ExtResource("3_m3")])
+enemies = Array[ExtResource("1_en")]([ExtResource("2_m2"), ExtResource("3_m3"), ExtResource("5_fr")])

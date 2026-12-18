@@ -937,6 +937,102 @@
       ]
     },
     {
+      "id": "flame_reaver_default",
+      "character": "flame_reaver",
+      "model": "assets/characters/flame_reaver/flame_reaver_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Ani_StandBy",
+          "via": "anim_idle",
+          "status": "own"
+        },
+        "basic": {
+          "clip": "imported/Ani_Skill01",
+          "via": "move flame_reaver_basic",
+          "status": "own"
+        },
+        "light": {
+          "clip": "imported/Ani_Skill02",
+          "via": "move flame_reaver_light",
+          "status": "own"
+        },
+        "heavy": {
+          "clip": "imported/Ani_Skill08",
+          "via": "move flame_reaver_heavy",
+          "status": "own"
+        },
+        "ultimate": {
+          "clip": "imported/Ani_Skill04",
+          "via": "move flame_reaver_ultimate",
+          "status": "own"
+        },
+        "hit": {
+          "clip": "imported/Ani_Hit_HB",
+          "via": "anim_hit",
+          "status": "own"
+        },
+        "hit_heavy": {
+          "clip": "imported/Ani_Hit_HF",
+          "via": "moments.heavy_hit",
+          "status": "own"
+        },
+        "stun": {
+          "clip": "imported/Ani_Break_Occur",
+          "via": "moments.stagger_start",
+          "status": "own"
+        },
+        "ready": {
+          "clip": "imported/Ani_Appear",
+          "via": "moments.entrance",
+          "status": "own"
+        },
+        "death": {
+          "clip": "imported/Ani_Die",
+          "via": "anim_defeat",
+          "status": "own"
+        }
+      },
+      "shared_clips": {},
+      "other_moves": {
+        "flame_reaver_special": [
+          "imported/Ani_Skill03"
+        ]
+      },
+      "library_clips": 18,
+      "unused_clips": [
+        "imported/Ani_Hit_Break",
+        "imported/Ani_Hit_HL",
+        "imported/Ani_Hit_HR",
+        "imported/Ani_Skill05_Attack",
+        "imported/Ani_Skill05_Pre"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": true,
+        "face_surface": false,
+        "surfaces": 4
+      },
+      "face": false,
+      "cloth": false,
+      "weapon": false,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "5 unused clip(s)"
+      ]
+    },
+    {
       "id": "garrow_default",
       "character": "garrow",
       "model": "",
@@ -1035,21 +1131,20 @@
           "status": "own"
         },
         "basic": {
-          "clip": "custom/Slash",
-          "via": "anim_attack",
-          "status": "own"
+          "clip": "imported/Shared_saber_basic",
+          "via": "move gintoki_basic",
+          "status": "unknown"
         },
         "light": {
           "clip": "custom/Slash",
           "via": "anim_attack",
-          "status": "same",
-          "same_as": "basic"
+          "status": "own"
         },
         "heavy": {
           "clip": "custom/Slash",
           "via": "anim_attack",
           "status": "same",
-          "same_as": "basic"
+          "same_as": "light"
         },
         "ultimate": {
           "clip": "",
@@ -1087,13 +1182,12 @@
       },
       "shared_clips": {
         "custom/Slash": [
-          "basic",
           "light",
           "heavy"
         ]
       },
       "other_moves": {},
-      "library_clips": 49,
+      "library_clips": 50,
       "unused_clips": [
         "imported/Dance_SenteMais_1",
         "imported/Dance_SenteMais_2",
@@ -1146,7 +1240,8 @@
         "stock/Stock_Withdrawing_Sword"
       ],
       "clips_without_hit_marks": [
-        "custom/Slash"
+        "custom/Slash",
+        "imported/Shared_saber_basic"
       ],
       "toon": {
         "present": false
@@ -1167,7 +1262,7 @@
         "move_styles": 0
       },
       "problems": [
-        "Slash shared by basic, light, heavy",
+        "Slash shared by light, heavy",
         "no clip: ultimate",
         "49 unused clip(s)"
       ]

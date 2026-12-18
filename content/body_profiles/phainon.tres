@@ -17,4 +17,5 @@ shoulder_width = 0.315
 hip_width = 0.17200000000000001
 torso_length = 0.484
 head_height = 0.305
+floor_offset = 0.046
 body_type = &"standard"

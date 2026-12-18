@@ -100,6 +100,15 @@ func weapon(id: StringName) -> WeaponData:
 	return find(&"WeaponData", id) as WeaponData
 
 
+## How far the model scene at `model_scene_path` is lowered so its soles touch the floor (BodyProfile.floor_offset,
+## model scene metres); 0 for a model with no body profile.
+func floor_offset(model_scene_path: String) -> float:
+	for res in all_of(&"BodyProfile"):
+		if (res as BodyProfile).model_scene == model_scene_path:
+			return (res as BodyProfile).floor_offset
+	return 0.0
+
+
 func skin(id: StringName) -> SkinData:
 	return find(&"SkinData", id) as SkinData
 

@@ -1,0 +1,85 @@
+{
+  "id": "flame_reaver",
+  "display_name": "Flame Reaver",
+  "source": "inbox/flame_reaver/hsr_export/model/Monster_W4_FireProwler_00_Model.fbx",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "hips_in_metres": true,
+  "deterministic": true,
+  "in_place": [
+    "Ani_Skill01",
+    "Ani_Skill02",
+    "Ani_Break_Occur",
+    "Ani_Break_Recover",
+    "Ani_Hit_Break",
+    "Ani_Hit_HL",
+    "Ani_Hit_HR"
+  ],
+  "root_motion": {
+    "Ani_Die": true
+  },
+  "trim": {
+    "Ani_Die": "0.05,99",
+    "Ani_Hit_HF": "0.05,99",
+    "Ani_Hit_HB": "0.05,99"
+  },
+  "clip_choice": {
+    "imported": [
+      "Ani_StandBy",
+      "Ani_Appear",
+      "Ani_Skill01",
+      "Ani_Skill02",
+      "Ani_Skill03",
+      "Ani_Skill04",
+      "Ani_Skill08",
+      "Ani_Hit_HF",
+      "Ani_Hit_HB",
+      "Ani_Hit_HL",
+      "Ani_Hit_HR",
+      "Ani_Hit_Break",
+      "Ani_Break_Occur",
+      "Ani_Break_Loop",
+      "Ani_Break_Recover",
+      "Ani_Die"
+    ],
+    "left_out": {
+      "Skill05_Pre/Skill05_Attack": "one move in two parts: Pre sinks the hips 5 m below the floor (hide), Attack starts 8.7 m above and drops in. Needs a hide-and-drop effect the game does not have.",
+      "Skill06A/B/C": "8 s each, figure off screen for the first half (cinematic ultimate with a camera clip)",
+      "Skill01_StandBy/StandStill/StandBy_Die, Skill02_*, Skill04_Loop/StandStill": "stance and hold pieces of the skills, no move plays them",
+      "*_Charge, ChangePhase, *_2 (second form), Adv_*": "other forms or story clips, not used"
+    },
+    "guess": "Which skill is which attack is a guess from the clip names and stills (README of docs/research/results/29-flame-reaver)."
+  }
+}

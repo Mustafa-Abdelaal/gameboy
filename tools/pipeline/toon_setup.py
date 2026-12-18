@@ -205,7 +205,8 @@ def main():
         "body_light": find(r"_\d+_Body1?(_L)?_LightMap(_L)?\.png$"),
         "body2_color": find(r"_\d+_Body2(_L)?_Color(_L)?\.png$"),
         "body2_light": find(r"_\d+_Body2(_L)?_LightMap(_L)?\.png$"),
-        "body_lut": find(r"^MaterialIDValuesLUT.*_(Mat_)?Body1?(_Mat)?(_D)?\.png$"),
+        # Flame Reaver's body table is named only "..._Mat_D.png" (no "Body"); "_Mat_S" is a second table, not used.
+        "body_lut": find(r"^MaterialIDValuesLUT.*_(Mat_)?Body1?(_Mat)?(_D)?\.png$") or find(r"^MaterialIDValuesLUT(?!.*Weapon).*_Mat_D\.png$"),
         "body2_lut": find(r"^MaterialIDValuesLUT.*_Mat_Body2(_D)?\.png$"),
     }
     optional = {"body2_color", "body2_light", "body2_lut", "weapon_warm", "weapon_cool"}

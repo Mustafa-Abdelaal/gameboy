@@ -17,4 +17,5 @@ shoulder_width = 0.394
 hip_width = 0.155
 torso_length = 0.47200000000000003
 head_height = 0.26
+floor_offset = 0.071
 body_type = &"broad"

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/flame_reaver/flame_reaver_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/toon/flame_reaver_toon.tres" id="toon"]
+[ext_resource type="Texture2D" path="res://assets/icons/hsr/enemies/flame_reaver.png" id="portrait_tex"]
+
+[resource]
+script = ExtResource("script")
+id = &"flame_reaver_default"
+portrait = ExtResource("portrait_tex")
+display_name = "Flame Reaver"
+model_scene = ExtResource("m")
+model_scale = 0.5
+body_scale = 1.6
+tint_model = false
+toon_preset = ExtResource("toon")
+anim_idle = &"imported/Ani_StandBy"
+anim_attack = &"imported/Ani_Skill01"
+anim_ultimate = &"imported/Ani_Skill04"
+anim_hit = &"imported/Ani_Hit_HB"
+anim_defeat = &"imported/Ani_Die"
+moments = {
+&"entrance": &"imported/Ani_Appear",
+&"light_hit": &"imported/Ani_Hit_HB",
+&"heavy_hit": &"imported/Ani_Hit_HF",
+&"stagger_start": &"imported/Ani_Break_Occur",
+&"stagger_loop": &"imported/Ani_Break_Loop",
+&"stagger_recover": &"imported/Ani_Break_Recover"
+}
+move_anims = {
+&"flame_reaver_basic": [&"imported/Ani_Skill01"],
+&"flame_reaver_light": [&"imported/Ani_Skill02"],
+&"flame_reaver_heavy": [&"imported/Ani_Skill08"],
+&"flame_reaver_special": [&"imported/Ani_Skill03"],
+&"flame_reaver_ultimate": [&"imported/Ani_Skill04"]
+}

@@ -17,4 +17,5 @@ shoulder_width = 0.225
 hip_width = 0.17300000000000001
 torso_length = 0.278
 head_height = 0.329
+floor_offset = 0.253
 body_type = &"slim"

@@ -6,13 +6,19 @@ extends SceneTree
 ##   tools/godot.sh headless --script res://tools/validate_content.gd
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
+const SoleHeight := preload("res://tools/anim/sole_height.gd")
 
 
 func _initialize() -> void:
+	_run.call_deferred()  # after the first frame starts: the floor check puts models in the scene tree
+
+
+func _run() -> void:
 	var registry := ContentRegistry.new()
 	registry.load_all(ResourceLoader.CACHE_MODE_IGNORE)
 	var problems := ContentValidator.validate(registry.all_resources())
 	problems.append_array(_look_problems(registry))
+	problems.append_array(await _floor_problems(registry))
 	for path in registry.failed_paths:
 		problems.append("could not load %s" % path)
 	for p in problems:
@@ -22,6 +28,35 @@ func _initialize() -> void:
 	print("validate_content: %d files checked, %d problems" % [
 		registry.all_resources().size() + registry.failed_paths.size(), problems.size()])
 	quit(1 if problems.size() > 0 else 0)
+
+
+## Every body profile that does not float: with its floor_offset applied, the soles in the first frame of the idle clip
+## stand within BodyProfile.FLOOR_TOLERANCE of the floor. The idle comes from a skin that uses the profile's model.
+func _floor_problems(registry: ContentRegistry) -> Array[String]:
+	var out: Array[String] = []
+	var configs := registry.all_of(&"BattlePresentationConfig")
+	var config: BattlePresentationConfig = configs[0] as BattlePresentationConfig if not configs.is_empty() else null
+	for res in registry.all_of(&"BodyProfile"):
+		var p := res as BodyProfile
+		if p.floats:
+			continue
+		var skin: SkinData = null
+		for s in registry.all_of(&"SkinData"):
+			if (s as SkinData).model_scene != null and (s as SkinData).model_scene.resource_path == p.model_scene:
+				skin = s as SkinData
+				break
+		if skin == null:
+			continue  # no skin shows this body yet, so there is no idle to measure
+		var model := skin.model_scene.instantiate() as Node3D
+		root.add_child(model)
+		await process_frame
+		var anim := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		var sole: float = SoleHeight.idle_sole(model, SoleHeight.idle_clip(skin, config, anim))["idle"] - p.floor_offset
+		model.free()
+		if absf(sole) > BodyProfile.FLOOR_TOLERANCE:
+			out.append("body profile %s: with floor_offset %.3f the soles stand %.1f cm %s the floor in the idle; run tools/anim/measure_soles.sh --write=1 (or set floats = true if it hovers on purpose)" % [
+				p.id, p.floor_offset, absf(sole) * 100.0, "above" if sole > 0.0 else "below"])
+	return out
 
 
 ## Checks for the look fields (weapons, effect styles, motion styles). Kept here,

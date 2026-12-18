@@ -7,6 +7,9 @@ extends Resource
 ## Every length is in metres in the model scene's own scale; heights are above the floor (the lowest
 ## point of the mesh the feet carry: soles and heels, not hair or capes that hang lower). No field has a real default: a missing value is 0 and the validator complains.
 
+## How close the soles must be to the floor once floor_offset is applied (the validator's limit; metres).
+const FLOOR_TOLERANCE := 0.01  # tune-ok
+
 @export var id: StringName
 
 ## The model scene that was measured.
@@ -35,6 +38,16 @@ extends Resource
 @export var torso_length: float
 ## Neck bone to the top of the head.
 @export var head_height: float
+
+## How far the model must be lowered (metres, model scene scale) so its soles touch the floor in the first
+## frame of the idle clip: the height of the lowest sole point above y = 0 there. The battle view and the workshop
+## lower the model by this (times the model's scale). The validator checks the soles then sit on the floor.
+## Written by tools/anim/measure_soles.sh --write=1; never typed by hand. 0 for a model that stands on y = 0.
+@export var floor_offset: float
+
+## True for a body that hovers on purpose (the floating silver enemy): its soles are meant to be off the floor,
+## so floor_offset stays 0 and the validator does not check the floor for it.
+@export var floats: bool
 
 ## The body type this body falls into, worked out from content/body_profiles/body_types.tres.
 ## The measuring tool fills it in; the validator checks it still matches the thresholds.
@@ -75,6 +88,8 @@ func validate() -> Array[String]:
 		out.append("body profile %s: ankle_height cannot be negative" % id)
 	if height > 0.0 and (hips_height >= height or hip_joint_height >= height):
 		out.append("body profile %s: the hips are not below the top of the body" % id)
+	if floats and floor_offset != 0.0:
+		out.append("body profile %s: floats is on, so floor_offset must stay 0 (got %s)" % [id, floor_offset])
 	if body_type == &"":
 		out.append("body profile %s: body_type is empty" % id)
 	return out

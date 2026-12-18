@@ -28,7 +28,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 - Do: `tools/pipeline.sh board` reads the skins, clip libraries and sounds and writes `pipeline/board.json`: per character and enemy, each battle moment marked own, borrowed (and from whom), same clip as another move, or missing; plus toon look, cloth, weapon, face, sounds, effects. It prints a short table. It never trusts the old `status.json` files, which stopped being updated.
 - Done when: the table matches the audit for the four heroes (Mydei's three moves on one clip show up, Welt's unused stun clips show up).
 
-**[!] P02. Can an AI judge motion? A fair test** (blocked 2026-12-18: `offload` cannot send video or images yet and no Gemini key is set up for direct calls; needs the owner)
+**[~] P02. Can an AI judge motion? A fair test** (unblocked 2026-12-18: owner added GEMINI_API_KEY)
 - Who: sonnet/medium. Size: medium. Needs: G04.
 - Do: render ten 2-second clips of our heroes. Six have a fault we put there: a pose snap, a sliding foot, an arm inside the body, a hero who doesn't walk home, a frozen coat, a twisted wrist. Four are clean. Slow them down four times, because Gemini samples at most 24 frames a second. Send each to the free Gemini 4 Hydrogen with the same question: what is wrong, where, at what second. The owner agreed to this on 2026-12-17; send only clips made from the game. The free limit is about 20 calls a day.
 - Pass mark: at least 5 of 6 faults found at the right moment, and at most 1 false alarm on the 4 clean clips.
@@ -101,7 +101,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 - Do: test export of `W4_FireProwler_00`, one picture, one strip per clip, and a list of what his 20 skill clips show (some are probably one move cut into parts).
 - Done when: the owner has seen the picture. If it's the wrong character, export Cocolia (`W1_CocoliaP2_00`) next.
 
-**[ ] P14. Flame Reaver in the game**
+**[x] P14. Flame Reaver in the game** (done 2026-12-18; in the icon_check encounter; name, stats, attack choice and hit marks are guesses)
 - Who: sonnet/high. Size: large. Needs: P11, P13.
 
 ## Part D: one command for Star Rail characters
