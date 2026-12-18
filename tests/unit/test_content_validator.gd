@@ -141,3 +141,18 @@ func test_shipped_golden_encounter_is_valid() -> void:
 	registry.load_all()
 	var golden := registry.encounter(&"golden")
 	assert_array(Array(ContentValidator.validate([golden]))).is_empty()
+
+
+func test_pending_roster_hero_needs_no_weapon_but_others_do() -> void:
+	var weapon := WeaponData.new()
+	weapon.id = &"w_weapon"
+	weapon.signature_owner = &"w"
+	weapon.weapon_class = &"sword"
+	var owner := F.hero(&"w")
+	owner.weapon_class = &"sword"
+	var pending := F.hero(&"p")
+	pending.pending_roster = true
+	var missing := F.hero(&"m")
+	var problems := " | ".join(ContentValidator.validate([weapon, owner, pending, missing]))
+	assert_bool(problems.contains("character p must own")).override_failure_message(problems).is_false()
+	assert_bool(problems.contains("character m must own exactly one signature weapon")).override_failure_message(problems).is_true()

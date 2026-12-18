@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="ToonPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/toon_preset.gd" id="s_preset"]
+[ext_resource type="Script" path="res://game/content_types/toon_surface.gd" id="s_surface"]
+[ext_resource type="Texture2D" path="res://assets/characters/phainon/phainon_Avatar_Phainon_00_Face_Color.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/characters/phainon/phainon_Avatar_Phainon_00_Hair_Color.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/characters/phainon/phainon_Avatar_Phainon_00_Hair_LightMap.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/characters/phainon/phainon_Avatar_Phainon_00_Hair_Warm_Ramp.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/characters/phainon/phainon_Avatar_Phainon_00_Hair_Cool_Ramp.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/characters/phainon/phainon_Avatar_Phainon_00_Body_Warm_Ramp.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/characters/phainon/phainon_Avatar_Phainon_00_Body_Cool_Ramp.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/characters/phainon/phainon_Avatar_Phainon_00_Body_Color_L.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/characters/phainon/phainon_Avatar_Phainon_00_Body_LightMap_L.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/characters/phainon/phainon_Avatar_Phainon_00_Cloak_Color.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/characters/phainon/phainon_Avatar_Phainon_00_Cloak_LightMap.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/characters/phainon/phainon_Avatar_Phainon_00_Weapon_Color.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/characters/phainon/phainon_Avatar_Phainon_00_Weapon_LightMap.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/characters/phainon/phainon_M_180_Male_FaceMap_00.png" id="t13"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("s_surface")
+mesh_name = "Body"
+kind = 0
+base = ExtResource("t7")
+light_map = ExtResource("t8")
+ramp_warm = ExtResource("t5")
+ramp_cool = ExtResource("t6")
+base_2 = ExtResource("t9")
+light_map_2 = ExtResource("t10")
+spec_shininess_2 = PackedFloat32Array(0, 9.92, 10, 9.96, 9.92, 10, 10, 10)
+spec_roughness_2 = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.8, 0.02, 0.02, 0.02)
+spec_strength_2 = PackedFloat32Array(0.04, 0.04, 0.4, 0.04, 0.04, 0.4, 0.4, 0.6)
+spec_shininess = PackedFloat32Array(0, 0, 0, 0, 0, 9.96, 9.92, 0)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 1, 1, 0.02)
+spec_strength = PackedFloat32Array(0.04, 0.04, 0.4, 0.04, 0.04, 0.2, 0.04, 0.4)
+outline_width = 1.0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("s_surface")
+mesh_name = "Face"
+kind = 2
+base = ExtResource("t0")
+ramp_warm = ExtResource("t5")
+ramp_cool = ExtResource("t6")
+face_map = ExtResource("t13")
+face_shadow_color = Color(1.000, 0.957, 0.941, 1)
+face_shadow_softness = 0.03
+rim_strength = 0.6
+outline_width = 0.3
+outline_color = Color(0.2, 0.1, 0.1, 1)
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("s_surface")
+mesh_name = "Face_Mask"
+kind = 2
+base = ExtResource("t0")
+ramp_warm = ExtResource("t5")
+ramp_cool = ExtResource("t6")
+face_map = ExtResource("t13")
+face_shadow_color = Color(1.000, 0.957, 0.941, 1)
+face_shadow_softness = 0.03
+rim_strength = 0.6
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("s_surface")
+mesh_name = "Hair"
+kind = 1
+base = ExtResource("t1")
+light_map = ExtResource("t2")
+ramp_warm = ExtResource("t3")
+ramp_cool = ExtResource("t4")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1)
+outline_width = 0.6
+outline_color = Color(0.1, 0.08, 0.1, 1)
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("s_surface")
+mesh_name = "Weapon"
+kind = 0
+base = ExtResource("t11")
+light_map = ExtResource("t12")
+ramp_warm = ExtResource("t5")
+ramp_cool = ExtResource("t6")
+spec_shininess = PackedFloat32Array(0, 9.92, 10, 9.96, 10, 9.92, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 1, 0.02, 0.02, 0.8, 1.6, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0.04, 0.04, 0.4, 0.04, 0.04, 0.4, 0.4, 0.6)
+
+[resource]
+script = ExtResource("s_preset")
+id = "phainon_toon"
+head_bone = &"Head"
+head_forward_axis = Vector3(0, 0, 1)
+head_right_axis = Vector3(-1, 0, 0)
+outline_enabled = true
+surfaces = Array[ExtResource("s_surface")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4")])

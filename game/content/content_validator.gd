@@ -211,6 +211,9 @@ static func _check_run_characters(c: RunConfig, label: String, problems: PackedS
 	if dir != null:
 		for f in dir.get_files():
 			if f.ends_with(".tres") and not seen.has(f.get_basename()):
+				var file_data := load("res://content/characters/" + f) as CharacterData
+				if file_data != null and file_data.pending_roster:
+					continue
 				problems.append("%s: content/characters/%s has no run row" % [label, f])
 
 
@@ -476,6 +479,8 @@ static func _check_weapon_set(resources: Array, problems: PackedStringArray) -> 
 			problems.append("%s: class '%s' differs from its owner %s ('%s')" % [_label(w), w.weapon_class, owner_id, (characters[owner_id] as CharacterData).weapon_class])
 		owned[owner_id] = int(owned.get(owner_id, 0)) + 1
 	for id in characters:
+		if (characters[id] as CharacterData).pending_roster and not owned.has(id):
+			continue
 		if int(owned.get(id, 0)) != 1:
 			problems.append("character %s must own exactly one signature weapon, has %d" % [id, int(owned.get(id, 0))])
 	for run in runs:

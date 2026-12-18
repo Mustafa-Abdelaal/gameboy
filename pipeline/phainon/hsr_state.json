@@ -1,0 +1,220 @@
+{
+  "steps": {
+    "export": {
+      "status": "done",
+      "at": "2026-12-18 08:11:59",
+      "seconds": 27.9,
+      "outputs": [
+        "inbox/phainon/hsr_export/avatar_00"
+      ],
+      "notes": [
+        "copied from /mnt/c/Users/Mustafa/Downloads/hsr/phainon/avatar_00",
+        "2 model files, 22 textures, 22 battle clips (Adv_Ani story clips left out; --all-anim copies them)"
+      ]
+    },
+    "model": {
+      "status": "done",
+      "at": "2026-12-18 08:12:16",
+      "seconds": 16.6,
+      "outputs": [
+        "pipeline/phainon/work/inspect.json",
+        "pipeline/phainon/work/phainon_rigged.glb",
+        "pipeline/phainon/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "292 bones, 4 meshes (Body, Face, Face_Mask, Hair)",
+        "look at pipeline/phainon/work/inspect_renders/front.png: the face should show"
+      ]
+    },
+    "bonemap": {
+      "status": "done",
+      "at": "2026-12-18 08:12:16",
+      "seconds": 0.2,
+      "outputs": [
+        "pipeline/phainon/bonemap.json"
+      ],
+      "notes": [
+        "MATCHED template 'hsr_unity' (52 bones). Wrote /mnt/f/Projects/gameboy/pipeline/phainon/bonemap.json (checked: true)",
+        "52 humanoid bones mapped (template:hsr_unity)"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-18 08:12:17",
+      "seconds": 0.4,
+      "outputs": [
+        "pipeline/phainon/work/phainon_rigged.glb"
+      ],
+      "notes": [
+        "Body <- Avatar_Phainon_00_Body_Color_L.png",
+        "Face <- Avatar_Phainon_00_Face_Color.png",
+        "Face_Mask <- Avatar_Phainon_00_Face_Color.png",
+        "Hair <- Avatar_Phainon_00_Hair_Color.png",
+        "4 mesh(es) textured in pipeline/phainon/work/phainon_rigged.glb"
+      ]
+    },
+    "scale": {
+      "status": "done",
+      "at": "2026-12-18 08:12:41",
+      "seconds": 24.1,
+      "outputs": [
+        "assets/characters/phainon/phainon.glb",
+        "assets/characters/phainon/phainon_model.tscn"
+      ],
+      "notes": [
+        "rescaled the mesh x100: 0.0186 m -> 1.86 m",
+        "height 1.856 m; imported into Godot; model scene written"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-18 08:12:47",
+      "seconds": 6.7,
+      "outputs": [
+        "pipeline/phainon/cloth.json",
+        "content/presentation/phainon_cloth.tres"
+      ],
+      "notes": [
+        "cloth_propose: wrote pipeline/phainon/cloth.json: skirt 10, ribbons 10, hair 12",
+        "content/presentation/phainon_cloth.tres written; 111 bones leave the clips to the physics"
+      ]
+    },
+    "clips": {
+      "status": "done",
+      "at": "2026-12-18 08:15:25",
+      "seconds": 157.8,
+      "outputs": [
+        "assets/characters/phainon/phainon_imported.res",
+        "pipeline/phainon/clip_guess.json"
+      ],
+      "notes": [
+        "22 clips in assets/characters/phainon/phainon_imported.res, 6 loop",
+        "guess: 7 clips in place (the battle moves the hero): Ani_Hit_H, Ani_MazeAttack01, Ani_Skill01, Ani_Skill01toSkill02, Ani_Skill02, Ani_Skill03, Ani_State_Stun",
+        "guess: 5 with a start trim, a cut or a long action to trim: Ani_Die 0.05,2, Ani_MazeAttack01 0.05,3.33, Ani_Skill02toSkill01 0.05,3, Ani_Skill03 0,2.37, Ani_State_Stun 0.05,1.83",
+        "QA of the import, as port_pack.sh counts it: 22 clips: 11 PASS, 8 WARN, 3 FAIL"
+      ]
+    },
+    "moments": {
+      "status": "done",
+      "at": "2026-12-18 08:15:25",
+      "seconds": 0.1,
+      "outputs": [
+        "content/skins/phainon_default.tres"
+      ],
+      "notes": [
+        "wrote content/skins/phainon_default.tres",
+        "borrowed: entrance -> Ani_Skill01_Ready; victory -> Ani_TeamStandBy",
+        "7 imported clips no moment or move uses: Ani_Die_Loop, Ani_Hit_Stun, Ani_Skill01_Ready_Loop, Ani_Skill01toSkill02, Ani_Skill02_Ready_Loop, Ani_Skill02toSkill01, Ani_Skill03_End",
+        "no toon look yet (the toon step adds it)",
+        "no portrait picture in assets/icons/hsr/heroes"
+      ]
+    },
+    "weapon": {
+      "status": "done",
+      "at": "2026-12-18 08:18:32",
+      "seconds": 186.9,
+      "outputs": [
+        "assets/weapons/phainon_weapon/phainon_weapon.tscn",
+        "content/skins/phainon_default.tres",
+        "pipeline/phainon/work/sheets/weapon_idle.png",
+        "pipeline/phainon/work/sheets/weapon_strike.png"
+      ],
+      "notes": [
+        "weapon Weapon: 1.91 m long (axis y), tip against the fist's axis",
+        "grip: offset [-0.001, 0.024, 0.09], rotation [2.4, 2.5, 92.4] (a first guess: look at the sheets)",
+        "sheet: pipeline/phainon/work/sheets/weapon_idle.png",
+        "sheet: pipeline/phainon/work/sheets/weapon_strike.png"
+      ]
+    },
+    "toon": {
+      "status": "done",
+      "at": "2026-12-18 08:18:50",
+      "seconds": 17.4,
+      "outputs": [
+        "content/presentation/toon/phainon_toon.tres",
+        "content/skins/phainon_default.tres"
+      ],
+      "notes": [
+        "face shadow map: the adult male one (1.86 m)",
+        "linked toon_preset in content/skins/phainon_default.tres"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2026-12-18 08:20:53",
+      "seconds": 24.4,
+      "outputs": [
+        "content/clip_marks/phainon.tres",
+        "pipeline/phainon/work/hsr_marks.json"
+      ],
+      "notes": [
+        "basic (Ani_Skill01): 1 marks at 0.433",
+        "light (Ani_MazeAttack01): 2 marks at 0.233, 1.517",
+        "heavy (Ani_Skill02): 3 marks at 1.117, 1.983, 3.683",
+        "ultimate (Ani_Skill03): 2 marks at 0.450, 0.967",
+        "assist (Ani_MazeSkill01): 1 marks at 0.167",
+        "guess: light (Ani_MazeAttack01) at 1.517 s scores 0.11, under 0.50: a guess",
+        "guess: heavy (Ani_Skill02) at 1.117 s scores 0.32, under 0.50: a guess",
+        "guess: ultimate (Ani_Skill03) at 0.450 s scores 0.03, under 0.50: a guess"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-18 08:20:56",
+      "seconds": 3.8,
+      "outputs": [
+        "content/characters/phainon.tres",
+        "content/moves/phainon_basic.tres",
+        "content/moves/phainon_light.tres",
+        "content/moves/phainon_heavy.tres",
+        "content/moves/phainon_ultimate.tres",
+        "content/moves/phainon_assist.tres",
+        "content/moves/phainon_support.tres"
+      ],
+      "notes": [
+        "stats copied from archer: hp 900, attack 150, defense 55, speed 100, energy 120",
+        "moves from templates: basic=basic_jab, light=light_double, heavy=heavy_triple, ultimate=ult_sweep, assist=assist_chip, support=support_attack_aura",
+        "the move numbers are placeholders rolled from those templates (the owner tunes them in content/moves/phainon_*.tres)"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-18 08:21:00",
+      "seconds": 3.7,
+      "outputs": [
+        "content/body_profiles/phainon.tres"
+      ],
+      "notes": [
+        "body profile written: | phainon | 1.831 | 1.044 | 1.044 | 0.098 | 0.948 | 0.487 | 0.164 | 0.315 | 0.172 | 0.484 | 0.305 | standard |"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2026-12-18 08:36:22",
+      "seconds": 921.4,
+      "outputs": [
+        "pipeline/phainon/work/hsr_report.md",
+        "pipeline/phainon/work/hsr_check.json",
+        "pipeline/phainon/work/sheets/StandBy.png",
+        "pipeline/phainon/work/sheets/Hit_L.png",
+        "pipeline/phainon/work/sheets/Skill01.png",
+        "pipeline/phainon/work/sheets/Skill02.png",
+        "pipeline/phainon/work/sheets/Skill03.png",
+        "pipeline/phainon/work/sheets/Die.png"
+      ],
+      "notes": [
+        "ready check: 2 FAIL, 5 WARN, 3 PASS",
+        "motion meter: basic FAULTS (2 of 5 measures faulted); heavy FAULTS (2 of 5 measures faulted); ultimate FAULTS (1 of 5 measures faulted)",
+        "tools/verify.sh: OPEN ITEMS ONLY",
+        "report: pipeline/phainon/work/hsr_report.md"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "clips_library": "assets/characters/phainon/phainon_imported.res",
+    "toon_preset": "content/presentation/toon/phainon_toon.tres",
+    "marks_file": "content/clip_marks/phainon.tres",
+    "data_file": "content/characters/phainon.tres"
+  }
+}

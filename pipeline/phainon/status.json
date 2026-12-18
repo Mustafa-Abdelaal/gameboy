@@ -1,0 +1,48 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-18 08:11:59",
+      "seconds": 28.1,
+      "outputs": [
+        "pipeline/phainon/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-18 08:12:13",
+      "seconds": 41.8,
+      "outputs": [
+        "pipeline/phainon/work/inspect.json",
+        "pipeline/phainon/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-18 08:12:16",
+      "seconds": 44.6,
+      "outputs": [
+        "pipeline/phainon/work/phainon_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-18 08:12:16",
+      "seconds": 44.8,
+      "outputs": [
+        "pipeline/phainon/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-18 08:12:41",
+      "seconds": 23.6,
+      "outputs": [
+        "assets/characters/phainon/phainon.glb",
+        "assets/characters/phainon/phainon.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-18 08:12:41",
+      "seconds": 69.3,
+      "outputs": [
+        "assets/characters/phainon/phainon_model.tscn"
+      ]
+    }
+  }
+}

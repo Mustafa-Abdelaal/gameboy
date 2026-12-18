@@ -2371,6 +2371,116 @@
       ]
     },
     {
+      "id": "phainon_default",
+      "character": "phainon",
+      "model": "assets/characters/phainon/phainon_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Ani_StandBy",
+          "via": "anim_idle",
+          "status": "own"
+        },
+        "basic": {
+          "clip": "imported/Ani_Skill01",
+          "via": "move phainon_basic",
+          "status": "own"
+        },
+        "light": {
+          "clip": "imported/Ani_MazeAttack01",
+          "via": "move phainon_light",
+          "status": "own"
+        },
+        "heavy": {
+          "clip": "imported/Ani_Skill02",
+          "via": "move phainon_heavy",
+          "status": "own"
+        },
+        "ultimate": {
+          "clip": "imported/Ani_Skill03",
+          "via": "move phainon_ultimate",
+          "status": "own"
+        },
+        "hit": {
+          "clip": "imported/Ani_Hit_L",
+          "via": "anim_hit",
+          "status": "own"
+        },
+        "hit_heavy": {
+          "clip": "imported/Ani_Hit_H",
+          "via": "moments.heavy_hit",
+          "status": "own"
+        },
+        "stun": {
+          "clip": "imported/Ani_State_Stun",
+          "via": "moments.stagger_start",
+          "status": "own"
+        },
+        "ready": {
+          "clip": "imported/Ani_Skill01_Ready",
+          "via": "moments.ready",
+          "status": "own"
+        },
+        "death": {
+          "clip": "imported/Ani_Die",
+          "via": "anim_defeat",
+          "status": "own"
+        }
+      },
+      "shared_clips": {
+        "imported/Ani_Skill02": [
+          "heavy",
+          "signature"
+        ]
+      },
+      "other_moves": {
+        "phainon_assist": [
+          "imported/Ani_MazeSkill01"
+        ],
+        "phainon_signature": [
+          "imported/Ani_Skill02"
+        ],
+        "phainon_support": [
+          "imported/Ani_Skill01_Ready"
+        ]
+      },
+      "library_clips": 22,
+      "unused_clips": [
+        "imported/Ani_Die_Loop",
+        "imported/Ani_Hit_Stun",
+        "imported/Ani_Skill01_Ready_Loop",
+        "imported/Ani_Skill01toSkill02",
+        "imported/Ani_Skill02_Ready_Loop",
+        "imported/Ani_Skill02toSkill01",
+        "imported/Ani_Skill03_End"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": true,
+        "face_surface": true,
+        "surfaces": 5
+      },
+      "face": true,
+      "cloth": true,
+      "weapon": true,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "Ani_Skill02 shared by heavy, signature",
+        "7 unused clip(s)"
+      ]
+    },
+    {
       "id": "raiden_mei_default",
       "character": "raiden_mei",
       "model": "assets/characters/raiden_mei/raiden_mei_model.tscn",

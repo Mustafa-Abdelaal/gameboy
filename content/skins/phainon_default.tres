@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/phainon/phainon_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/phainon_cloth.tres" id="cloth"]
+[ext_resource type="PackedScene" path="res://assets/weapons/phainon_weapon/phainon_weapon.tscn" id="w_weapon"]
+[ext_resource type="Resource" path="res://content/presentation/toon/phainon_toon.tres" id="toon"]
+
+[resource]
+script = ExtResource("script")
+id = &"phainon_default"
+display_name = "Phainon (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Ani_StandBy"
+anim_attack = &"imported/Ani_Skill01"
+anim_ultimate = &"imported/Ani_Skill03"
+anim_hit = &"imported/Ani_Hit_L"
+anim_defeat = &"imported/Ani_Die"
+moments = {
+&"entrance": &"imported/Ani_Skill01_Ready",
+&"ready": &"imported/Ani_Skill01_Ready",
+&"light_hit": &"imported/Ani_Hit_L",
+&"heavy_hit": &"imported/Ani_Hit_H",
+&"stagger_start": &"imported/Ani_State_Stun",
+&"stagger_loop": &"imported/Ani_State_Stun_Loop",
+&"stagger_recover": &"imported/Ani_State_Stun_Recover",
+&"revive": &"imported/Ani_Revive",
+&"victory": &"imported/Ani_TeamStandBy"
+}
+move_anims = {
+&"phainon_basic": [&"imported/Ani_Skill01"],
+&"phainon_light": [&"imported/Ani_MazeAttack01"],
+&"phainon_heavy": [&"imported/Ani_Skill02"],
+&"phainon_ultimate": [&"imported/Ani_Skill03"],
+&"phainon_assist": [&"imported/Ani_MazeSkill01"],
+&"phainon_signature": [&"imported/Ani_Skill02"],
+&"phainon_support": [&"imported/Ani_Skill01_Ready"]
+}
+skirt_physics = ExtResource("cloth")
+weapon_scene = ExtResource("w_weapon")
+weapon_offset = Vector3(-0.0006, 0.0235, 0.09)
+weapon_rotation_degrees = Vector3(2.3625, 2.4652, 92.4387)
+toon_preset = ExtResource("toon")

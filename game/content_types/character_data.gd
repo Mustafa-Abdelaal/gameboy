@@ -7,6 +7,10 @@ extends Resource
 @export_multiline var description: String
 ## Weapon class (spec 05): one of WeaponData.CLASSES. Decides whose weapons give this hero their normal effect.
 @export var weapon_class: StringName
+## True while the character is imported but not yet part of the game's runs and rosters: it has no
+## run row and no signature weapon yet, and the content validator skips those two checks for it.
+## Set it back to false (or remove the line) when the run row and weapon are added.
+@export var pending_roster: bool = false
 
 @export_group("Stats")
 @export var max_hp: int = 0
