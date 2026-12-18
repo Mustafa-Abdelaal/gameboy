@@ -20,6 +20,11 @@ class Context extends RefCounted:
 	var toward := Vector3.RIGHT
 	var focus := Vector3.ZERO
 	var has_focus := false
+	var size := 1.0
+	## The unit keys the three points belong to ("" = a group or a fixed spot), for live tracking.
+	var anchor_key := ""
+	var toward_key := ""
+	var focus_key := ""
 
 	static func make(anchor_at: Vector3, toward_at: Vector3, focus_at := Vector3.ZERO, with_focus := false) -> Context:
 		var c := Context.new()
@@ -34,6 +39,11 @@ var rig: CameraRig
 ## The battle's simulation and its unit views (key -> CombatantView), for the show_* helpers.
 var sim: BattleSim
 var views: Dictionary = {}
+## Unit key -> body height in metres (BodyMeasure), for shots and keys that scale by size.
+var body_heights: Dictionary = {}
+## True = the whole party is on screen on an enemy's turn, so the camera stays behind all of it
+## (BattlePresentationConfig.team_visible_outside_hero_turns).
+var team_on_enemy_turns := false
 ## False = the old fixed camera (BattlePresentationConfig.only_actor_visible off): no shot is aimed.
 var staged := true
 ## Autoplay's fast mode: every blend becomes a cut.
@@ -45,6 +55,8 @@ var _from: CameraPose = CameraPose.new()
 var _to: CameraPose = CameraPose.new()
 var _base: CameraPose = CameraPose.new()
 var _shot: CameraShot
+var _aim: Context  # what _shot frames (null for a fixed placement)
+var _speed: CameraPose = _still()  # how fast the base pose moves, per second (roll and fov too)
 var _blend_age := 0.0
 var _blend_time := 0.0
 var _sway_on := true
@@ -72,6 +84,7 @@ var _move_focus: Combatant
 func setup(cam: Camera3D, camera_rig: CameraRig) -> void:
 	camera = cam
 	rig = camera_rig
+	body_heights.clear()
 	reset()
 
 
@@ -86,6 +99,8 @@ func reset() -> void:
 	_kick_time = 0.0
 	zoom = 0.0
 	_move = null
+	_aim = null
+	_speed = _still()
 	_blend_age = _blend_time
 	_from = _to.copy()
 	_base = _to.copy()
@@ -95,40 +110,104 @@ func reset() -> void:
 
 ## The pose a shot gives for a context.
 static func pose_for(shot: CameraShot, ctx: Context) -> CameraPose:
-	var framing := BattleCamera.frame(ctx.anchor, ctx.toward, ctx.focus, ctx.has_focus, shot)
+	var framing := BattleCamera.frame(ctx.anchor, ctx.toward, ctx.focus, ctx.has_focus, shot, ctx.size)
 	return CameraPose.make(framing[0], framing[1], shot.roll_degrees, shot.fov)
 
 
 ## Jumps to a shot with no blend.
 func cut_to(shot: CameraShot, ctx: Context) -> void:
-	_start(shot, pose_for(shot, ctx), true)
+	_start(shot, ctx, true)
 
 
 ## Eases to a shot over its blend_time, from wherever the base is now.
 func blend_to(shot: CameraShot, ctx: Context) -> void:
-	_start(shot, pose_for(shot, ctx), false)
+	_start(shot, ctx, false)
 
 
 ## A fixed placement (the old camera when only_actor_visible is off). Cuts.
 func place_fixed(pos: Vector3, look: Vector3, field_of_view: float) -> void:
+	_move = null
 	_shot = null
-	_start(null, CameraPose.make(pos, look, 0.0, field_of_view), true)
+	_aim = null
+	_jump(CameraPose.make(pos, look, 0.0, field_of_view))
+	_apply()
 
 
-func _start(shot: CameraShot, target: CameraPose, cut: bool) -> void:
+func _start(shot: CameraShot, ctx: Context, cut: bool) -> void:
 	_move = null  # a new shot cancels a move in progress; the blend starts from where the move got to
 	_shot = shot
-	_to = target
-	if cut or fast or shot == null or shot.blend_time <= 0.0:
-		_from = target.copy()
-		_base = target.copy()
-		_blend_time = 0.0
-		_blend_age = 0.0
+	_aim = ctx
+	# The glide limit is judged on home spots, so a hero still walking back is not a cut.
+	var target := pose_for(shot, ctx)
+	cut = cut or fast or shot.blend_time <= 0.0 or _too_far(_base, target)
+	if shot.track_live:
+		target = pose_for(shot, _live(ctx))
+	if cut:
+		_jump(target)
 	else:
 		_from = _base.copy()
+		_to = target
 		_blend_time = shot.blend_time
 		_blend_age = 0.0
 	_apply()
+
+
+func _jump(target: CameraPose) -> void:
+	_to = target
+	_from = target.copy()
+	_base = target.copy()
+	_speed = _still()
+	_blend_time = 0.0
+	_blend_age = 0.0
+
+
+func _too_far(from: CameraPose, to: CameraPose) -> bool:
+	if rig == null or rig.glide_max_metres <= 0.0:
+		return false
+	if from.position.distance_to(to.position) > rig.glide_max_metres:
+		return true
+	var turn := (from.look - from.position).angle_to(to.look - to.position)
+	return rad_to_deg(turn) > rig.glide_max_degrees
+
+
+## The context with every unit's point read from where its view stands now.
+func _live(ctx: Context) -> Context:
+	var c := Context.make(_live_point(ctx.anchor_key, ctx.anchor), _live_point(ctx.toward_key, ctx.toward),
+			_live_point(ctx.focus_key, ctx.focus), ctx.has_focus)
+	c.size = ctx.size
+	return c
+
+
+func _live_point(key: String, home: Vector3) -> Vector3:
+	var view: Variant = views.get(key)
+	if view is Node3D and is_instance_valid(view) and (view as Node3D).is_inside_tree():
+		return (view as Node3D).global_position
+	return home
+
+
+static func _still() -> CameraPose:
+	return CameraPose.make(Vector3.ZERO, Vector3.ZERO, 0.0, 0.0)
+
+
+## One step of a critically damped spring toward `goal`: moves `pose` and `speed` on by `delta`.
+static func spring_step(pose: CameraPose, speed: CameraPose, goal: CameraPose, omega: float, delta: float) -> void:
+	var fade := exp(-omega * delta)
+	var x := pose.position - goal.position
+	var push := (speed.position + x * omega) * delta
+	pose.position = goal.position + (x + push) * fade
+	speed.position = (speed.position - push * omega) * fade
+	x = pose.look - goal.look
+	push = (speed.look + x * omega) * delta
+	pose.look = goal.look + (x + push) * fade
+	speed.look = (speed.look - push * omega) * fade
+	var r := pose.roll - goal.roll
+	var r_push := (speed.roll + r * omega) * delta
+	pose.roll = goal.roll + (r + r_push) * fade
+	speed.roll = (speed.roll - r_push * omega) * fade
+	var f := pose.fov - goal.fov
+	var f_push := (speed.fov + f * omega) * delta
+	pose.fov = goal.fov + (f + f_push) * fade
+	speed.fov = (speed.fov - f_push * omega) * fade
 
 
 ## The base pose after `age` of a blend of `time` seconds (no layers). t = 0 gives the start, 1 the end.
@@ -281,9 +360,7 @@ func advance(delta: float) -> void:
 	if _move != null:
 		_advance_move(delta)
 	else:
-		if _blend_age < _blend_time:
-			_blend_age = minf(_blend_age + delta, _blend_time)
-		_base = blended(_from, _to, _shot, _blend_age, _blend_time)
+		_advance_shot(delta)
 	if _kick_age < _kick_time:
 		_kick_age = minf(_kick_age + delta, _kick_time)
 	if rig != null:
@@ -292,13 +369,40 @@ func advance(delta: float) -> void:
 	_apply()
 
 
+## Moves the base toward the current shot. A spring keeps going after blend_time, so a live target
+## stays followed; the other eases run from _from to _to. Either way the speed is remembered.
+func _advance_shot(delta: float) -> void:
+	if _shot != null and _aim != null and _shot.track_live:
+		_to = pose_for(_shot, _live(_aim))
+	_blend_age = minf(_blend_age + delta, _blend_time)
+	if _shot != null and _shot.ease == CameraShot.Ease.SPRING and _shot.blend_time > 0.0 and not fast:
+		spring_step(_base, _speed, _to, CameraShot.SPRING_SETTLE / _shot.blend_time, delta)
+		return
+	var before := _base
+	_base = blended(_from, _to, _shot, _blend_age, _blend_time)
+	_keep_speed(before, delta)
+
+
+func _keep_speed(before: CameraPose, delta: float) -> void:
+	if delta <= 0.0:
+		return
+	_speed = CameraPose.make((_base.position - before.position) / delta, (_base.look - before.look) / delta,
+			(_base.roll - before.roll) / delta, (_base.fov - before.fov) / delta)
+
+
 ## Moves the running camera move on and sets the base from it. After the last key it blends to the
 ## return shot (or holds the last key when there is none).
 func _advance_move(delta: float) -> void:
 	if _move_done:
 		return
+	var was := _move_age
 	_move_age += delta
+	var before := _base
 	_base = CameraMove.sample(_move.keys, _move_poses, _move_pivots, _move_start, _move_age, _move.fps)
+	if _crosses_cut(_move, was, _move_age):
+		_speed = _still()
+	else:
+		_keep_speed(before, delta)
 	if _move_age >= _move.duration():
 		_finish_move()
 
@@ -308,6 +412,7 @@ func _finish_move() -> void:
 	_base = _move_poses[_move_poses.size() - 1].copy()
 	if return_name == &"":
 		_move_done = true  # holds the last key until something else takes the camera
+		_speed = _still()
 		return
 	# Hold the last key as the resting pose first, in case there is no shot to blend to.
 	_move = null
@@ -317,6 +422,15 @@ func _finish_move() -> void:
 	_blend_time = 0.0
 	_blend_age = 0.0
 	show_actor(_move_actor, return_name, not fast, _move_action, _move_focus)
+
+
+## Whether a cut key (two keys on one frame) lies in the seconds (from, to] of the move.
+static func _crosses_cut(move: CameraMove, from: float, to: float) -> bool:
+	for i in range(1, move.keys.size()):
+		var at := float(move.keys[i].frame) / move.fps
+		if move.keys[i].frame == move.keys[i - 1].frame and at > from and at <= to:
+			return true
+	return false
 
 
 ## The pose now: base plus layers.
@@ -356,34 +470,70 @@ func _homes(units: Array[Combatant]) -> Array[Vector3]:
 
 
 ## Aims shot `shot_name` for `actor` (null = the whole party). A hero actor: behind it, looking
-## at the enemy group. An enemy actor: behind the party (or behind the hero it hits, once the
-## action is known), looking at that enemy. `focus_unit` is the target kept in view.
+## at the enemy group. An enemy actor: looking at that enemy from behind the party (or, when only
+## the hit heroes are on screen, behind the one it hits once the action is known). `focus_unit` is
+## the target kept in view.
 func show_actor(actor: Combatant, shot_name: StringName, animate: bool, action: BattleEvent = null, focus_unit: Combatant = null) -> void:
 	if rig == null or sim == null or not staged:
 		return
 	var shot := rig.shot(shot_name)
 	if shot == null:
 		return
-	var anchor := BattleCamera.centroid(_homes(sim.party))
-	var toward := BattleCamera.centroid(_homes(sim.enemies))
+	var ctx := Context.make(BattleCamera.centroid(_homes(sim.party)), _enemy_centre())
 	if actor != null and actor.is_party() and not actor.in_back_row and views.has(actor.key):
-		anchor = views[actor.key].home_position
+		ctx.anchor = views[actor.key].home_position
+		ctx.anchor_key = actor.key
 	elif actor != null and not actor.is_party() and views.has(actor.key):
-		toward = views[actor.key].home_position
-		if action != null:
+		ctx.toward = views[actor.key].home_position
+		ctx.toward_key = actor.key
+		if action != null and not team_on_enemy_turns:
 			var hit: Array[Vector3] = []
 			for target in action.targets:
 				if target.is_party() and not target.in_back_row and views.has(target.key):
 					hit.append(views[target.key].home_position)
 			if not hit.is_empty():
-				anchor = BattleCamera.centroid(hit)
-	var has_focus := focus_unit != null and focus_unit != actor and views.has(focus_unit.key)
-	var focus: Vector3 = views[focus_unit.key].home_position if has_focus else Vector3.ZERO
-	var ctx := Context.make(anchor, toward, focus, has_focus)
+				ctx.anchor = BattleCamera.centroid(hit)
+	if focus_unit != null and focus_unit != actor and views.has(focus_unit.key):
+		ctx.focus = views[focus_unit.key].home_position
+		ctx.focus_key = focus_unit.key
+		ctx.has_focus = true
+	ctx.size = _size_of(shot.size_from, actor, action, focus_unit)
 	if animate:
 		blend_to(shot, ctx)
 	else:
 		cut_to(shot, ctx)
+
+
+## The enemies' centre (where they stood, once the last one has fallen).
+func _enemy_centre() -> Vector3:
+	var points := _homes(sim.enemies)
+	if points.is_empty():
+		for unit in sim.enemies:
+			if views.has(unit.key):
+				points.append(views[unit.key].home_position)
+	return BattleCamera.centroid(points)
+
+
+## The framing scale for a shot or key that takes its size from `from`.
+func _size_of(from: CameraShot.SizeFrom, actor: Combatant, action: BattleEvent, focus_unit: Combatant) -> float:
+	var framed := focus_unit
+	if framed == null and action != null and not action.targets.is_empty():
+		framed = action.targets[0]
+	var units: Array[Combatant] = []
+	match from:
+		CameraShot.SizeFrom.ACTOR:
+			units = [actor]
+		CameraShot.SizeFrom.FOCUS:
+			units = [framed]
+		CameraShot.SizeFrom.TALLEST:
+			units = [actor, framed]
+			if action != null:
+				units.append_array(action.targets)
+	var tallest := 0.0
+	for unit in units:
+		if unit != null:
+			tallest = maxf(tallest, body_heights.get(unit.key, 0.0))
+	return rig.size_scale(tallest)
 
 
 ## The shot a hero's idle turn uses: the rig's `idle_shot`, else `actor_idle`.
@@ -409,8 +559,7 @@ func show_pick(selected: Combatant) -> void:
 	var actor := sim.current_actor()
 	if actor == null or not actor.is_party() or actor.in_back_row or not views.has(actor.key):
 		return
-	var ctx := Context.make(views[actor.key].home_position, BattleCamera.centroid(_homes(sim.enemies)), views[selected.key].home_position, selected != actor)
-	blend_to(rig.shot(&"target_pick"), ctx)
+	show_actor(actor, &"target_pick", true, null, selected)
 
 
 # --- Camera moves ------------------------------------------------------------
@@ -434,7 +583,7 @@ func play_move(move: CameraMove, actor: Combatant, action: BattleEvent = null, f
 	for key in move.keys:
 		var anchor_point := _anchor_point(key.anchor, actor, action, focus_unit)
 		var look_point := _anchor_point(key.look_at, actor, action, focus_unit)
-		poses.append(key.pose_for(anchor_point, look_point, facing))
+		poses.append(key.pose_for(anchor_point, look_point, facing, _size_of(key.size_from, actor, action, focus_unit)))
 		pivots.append(anchor_point)
 	_move_poses = poses
 	_move_pivots = pivots

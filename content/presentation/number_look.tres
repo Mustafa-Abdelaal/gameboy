@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="NumberLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/number_look.gd" id="1_look"]
+[ext_resource type="Script" path="res://game/content_types/number_style.gd" id="2_style"]
+[ext_resource type="FontFile" path="res://assets/fonts/saira/Saira.ttf" id="3_saira"]
+
+[sub_resource type="FontVariation" id="font_damage"]
+base_font = ExtResource("3_saira")
+variation_opentype = {
+2003265652: 750.0
+}
+opentype_features = {
+1953396077: 1
+}
+
+[sub_resource type="Resource" id="style_damage"]
+script = ExtResource("2_style")
+font = SubResource("font_damage")
+outline_size = 12
+outline_color = Color(0.09, 0.05, 0.04, 1)
+
+[sub_resource type="FontVariation" id="font_crit"]
+base_font = ExtResource("3_saira")
+variation_opentype = {
+2003265652: 900.0
+}
+opentype_features = {
+1953396077: 1
+}
+
+[sub_resource type="Resource" id="style_crit"]
+script = ExtResource("2_style")
+font = SubResource("font_crit")
+outline_size = 18
+outline_color = Color(0.2, 0.03, 0.02, 1)
+
+[sub_resource type="FontVariation" id="font_heal"]
+base_font = ExtResource("3_saira")
+variation_opentype = {
+2003265652: 650.0
+}
+opentype_features = {
+1953396077: 1
+}
+
+[sub_resource type="Resource" id="style_heal"]
+script = ExtResource("2_style")
+font = SubResource("font_heal")
+outline_size = 10
+outline_color = Color(0.02, 0.13, 0.06, 1)
+
+[sub_resource type="FontVariation" id="font_shield"]
+base_font = ExtResource("3_saira")
+variation_opentype = {
+2003265652: 600.0
+}
+opentype_features = {
+1953396077: 1
+}
+
+[sub_resource type="Resource" id="style_shield"]
+script = ExtResource("2_style")
+font = SubResource("font_shield")
+outline_size = 9
+outline_color = Color(0.03, 0.09, 0.2, 1)
+
+[sub_resource type="FontVariation" id="font_dot"]
+base_font = ExtResource("3_saira")
+variation_opentype = {
+2003265652: 500.0
+}
+opentype_features = {
+1953396077: 1
+}
+
+[sub_resource type="Resource" id="style_dot"]
+script = ExtResource("2_style")
+font = SubResource("font_dot")
+outline_size = 8
+outline_color = Color(0.12, 0.03, 0.17, 1)
+
+[sub_resource type="FontVariation" id="font_status"]
+base_font = ExtResource("3_saira")
+variation_opentype = {
+2003265652: 700.0
+}
+opentype_features = {
+1953396077: 1
+}
+
+[sub_resource type="Resource" id="style_status"]
+script = ExtResource("2_style")
+font = SubResource("font_status")
+outline_size = 12
+outline_color = Color(0.04, 0.05, 0.08, 1)
+
+[sub_resource type="FontVariation" id="font_blocked"]
+base_font = ExtResource("3_saira")
+variation_opentype = {
+2003265652: 800.0
+}
+opentype_features = {
+1953396077: 1
+}
+
+[sub_resource type="Resource" id="style_blocked"]
+script = ExtResource("2_style")
+font = SubResource("font_blocked")
+outline_size = 11
+outline_color = Color(0.11, 0.13, 0.17, 1)
+
+[resource]
+script = ExtResource("1_look")
+damage = SubResource("style_damage")
+crit = SubResource("style_crit")
+heal = SubResource("style_heal")
+shield = SubResource("style_shield")
+dot = SubResource("style_dot")
+status = SubResource("style_status")
+blocked = SubResource("style_blocked")
+blocked_text = "Blocked"
+blocked_color = Color(0.8, 0.85, 0.93, 1)
+blocked_font_size = 38

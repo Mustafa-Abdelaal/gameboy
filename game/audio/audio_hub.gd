@@ -34,6 +34,8 @@ var _last_hover := 0.0
 var _last_played := {}  # key -> msec of the last play (cooldowns)
 var _last_variant := {}  # key -> index of the last variant picked
 var _duck_until := 0
+var _duck_now := 0.0  # dB the music is turned down at this moment (fades toward the target)
+var _duck_ticks := 0
 
 
 ## The hub for this tree, created on first use. Safe to call from any _ready.
@@ -57,6 +59,7 @@ func _ready() -> void:
 	_make_bus(MUSIC_BUS)
 	_make_bus(SFX_BUS)
 	_make_bus(UI_BUS)
+	_add_limiter()
 	var pool_size := map.pool_size if map != null else 8  # tune-ok
 	for i in maxi(pool_size, 1):
 		var p := AudioStreamPlayer.new()
@@ -94,6 +97,19 @@ static func _make_bus(bus_name: StringName) -> void:
 	AudioServer.set_bus_send(index, &"Master")
 
 
+## One hard limiter on Master, shared by every hub.
+func _add_limiter() -> void:
+	if map == null:
+		return
+	for i in AudioServer.get_bus_effect_count(0):
+		if AudioServer.get_bus_effect(0, i) is AudioEffectHardLimiter:
+			return
+	var limiter := AudioEffectHardLimiter.new()
+	limiter.ceiling_db = map.limiter_ceiling_db
+	limiter.release = map.limiter_release
+	AudioServer.add_bus_effect(0, limiter)
+
+
 ## Sets the three volume levels (linear 0..1) on the buses.
 func apply_volumes() -> void:
 	if not is_inside_tree():
@@ -104,13 +120,26 @@ func apply_volumes() -> void:
 	var music_db := map.music_bus_db if map != null else 0.0
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(SFX_BUS), linear_to_db(sfx_volume) + sfx_db)
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(UI_BUS), linear_to_db(sfx_volume) + ui_db)
-	var duck := map.duck_db if (map != null and (_ducked or _duck_until > Time.get_ticks_msec())) else 0.0
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(MUSIC_BUS), linear_to_db(music_volume) + music_db + duck)
+	_duck_now = _duck_target()  # at once: only the fade in _process is gradual
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(MUSIC_BUS), linear_to_db(music_volume) + music_db + _duck_now)
+
+
+func _duck_target() -> float:
+	return map.duck_db if (map != null and (_ducked or _duck_until > Time.get_ticks_msec())) else 0.0
+
+
+## Moves the music toward its ducked or normal level over `seconds` of real time (hit-stop and slow motion do not count).
+func _fade_duck(seconds: float) -> void:
+	var target := _duck_target()
+	if map == null or is_equal_approx(_duck_now, target):
+		return
+	var time := map.duck_attack if target < _duck_now else map.duck_release
+	_duck_now = move_toward(_duck_now, target, absf(map.duck_db) * seconds / maxf(time, 0.001))  # tune-ok
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(MUSIC_BUS), linear_to_db(music_volume) + map.music_bus_db + _duck_now)
 
 
 func set_ducked(on: bool) -> void:
-	_ducked = on
-	apply_volumes()
+	_ducked = on  # _process fades to it
 
 
 func play_sfx(key: StringName) -> void:
@@ -130,8 +159,6 @@ func play_sfx(key: StringName) -> void:
 	_last_played[key] = now
 	if entry.duck_seconds > 0.0:
 		_duck_until = maxi(_duck_until, now + int(entry.duck_seconds * 1000.0))  # tune-ok
-		apply_volumes()
-		get_tree().create_timer(entry.duck_seconds + map.duck_release).timeout.connect(apply_volumes)
 	play_count += 1
 	if log_plays:
 		print("audio: play ", key)
@@ -249,6 +276,9 @@ func _stream_for_path(path: String, loop := false) -> AudioStream:
 # --- Buttons and scene music ---------------------------------------------------
 
 func _process(_delta: float) -> void:
+	var ticks := Time.get_ticks_msec()
+	_fade_duck((ticks - _duck_ticks) / 1000.0)  # tune-ok
+	_duck_ticks = ticks
 	var scene := get_tree().current_scene
 	if scene != null and map != null:
 		var key = map.scene_music.get(scene.scene_file_path)

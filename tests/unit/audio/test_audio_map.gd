@@ -43,3 +43,34 @@ func test_hub_creates_four_buses_and_plays() -> void:
 	hub.play_sfx(&"boss_break")  # cooldown: the second one is skipped
 	assert_int(AudioHub.play_count).is_equal(before + 3)
 	hub.queue_free()
+
+
+func test_master_has_one_limiter() -> void:
+	for i in 2:
+		var hub := AudioHub.new()
+		add_child(hub)
+		hub.queue_free()
+	var found := 0
+	for i in AudioServer.get_bus_effect_count(0):
+		if AudioServer.get_bus_effect(0, i) is AudioEffectHardLimiter:
+			found += 1
+	assert_int(found).is_equal(1)
+
+
+func test_the_duck_fades_down_and_back() -> void:
+	var hub := AudioHub.new()
+	add_child(hub)
+	hub.map = _map
+	hub.set_process(false)
+	hub.apply_volumes()
+	var bus := AudioServer.get_bus_index(AudioHub.MUSIC_BUS)
+	var loud := AudioServer.get_bus_volume_db(bus)
+	hub.set_ducked(true)
+	hub._fade_duck(_map.duck_attack * 0.5)
+	assert_float(AudioServer.get_bus_volume_db(bus)).is_equal_approx(loud + _map.duck_db * 0.5, 0.01)
+	hub._fade_duck(_map.duck_attack)
+	assert_float(AudioServer.get_bus_volume_db(bus)).is_equal_approx(loud + _map.duck_db, 0.01)
+	hub.set_ducked(false)
+	hub._fade_duck(_map.duck_release * 0.5)
+	assert_float(AudioServer.get_bus_volume_db(bus)).is_equal_approx(loud + _map.duck_db * 0.5, 0.01)
+	hub.queue_free()

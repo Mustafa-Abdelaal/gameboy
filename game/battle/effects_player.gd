@@ -1104,6 +1104,8 @@ func animate_number(label: Label, start: Vector2, pop: float, rise: float, time:
 		label.create_tween().tween_property(label, "modulate:a", 0.0, time).finished.connect(label.queue_free)
 		return
 	var crit := pop >= _vfx.crit_number_pop - 0.001  # tune-ok
+	start = _style_number(label, start, crit, drift_sideways)
+	crit = crit and (_vfx.number_look == null or label.text != _vfx.number_look.blocked_text)
 	var now := _game_time
 	_num_times = _num_times.filter(func(x: float) -> bool: return now - x < _vfx.number_stagger_window)
 	var n := _num_times.size()
@@ -1147,6 +1149,36 @@ func animate_number(label: Label, start: Vector2, pop: float, rise: float, time:
 		get_tree().create_timer(delay, true, false, false).timeout.connect(go)
 	else:
 		go.call()
+
+
+## Dresses a floating number by its kind (content/presentation/number_look.tres) and turns a
+## hit for nothing into the "Blocked" pop. Returns the start position that keeps it centred.
+func _style_number(label: Label, start: Vector2, crit: bool, drift_sideways: bool) -> Vector2:
+	var look := _vfx.number_look
+	if look == null:
+		return start
+	var center := start + label.get_combined_minimum_size() / 2.0  # tune-ok
+	var style := look.damage
+	if not drift_sideways:
+		style = look.status  # only status words stay put
+	elif label.text == "0" or label.text == "0!":
+		style = look.blocked
+		label.text = look.blocked_text
+		label.add_theme_color_override("font_color", look.blocked_color)
+		label.add_theme_font_size_override("font_size", look.blocked_font_size)
+	elif crit:
+		style = look.crit
+	elif label.text.begins_with("+"):
+		style = look.heal
+	elif label.get_theme_color("font_color") == _config.shield_number_color:
+		style = look.shield
+	elif label.get_theme_color("font_color") == _config.dot_color:
+		style = look.dot
+	label.add_theme_font_override("font", style.font)
+	label.add_theme_constant_override("outline_size", style.outline_size)
+	label.add_theme_color_override("font_outline_color", style.outline_color)
+	label.reset_size()
+	return center - label.get_combined_minimum_size() / 2.0  # tune-ok
 
 
 ## A status landed: a short burst now, and a light looping aura while it lasts.

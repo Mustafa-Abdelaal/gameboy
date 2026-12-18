@@ -20,6 +20,7 @@ camera_position = Vector3(-8.0, 4.8, 9.0)
 camera_look_at = Vector3(0.5, 0.8, -2.5)
 camera_fov = 34.0
 only_actor_visible = true
+team_visible_outside_hero_turns = true
 camera_rig = ExtResource("rig_1")
 actor_fade_time = 0.25
 actor_pop_scale = 0.6

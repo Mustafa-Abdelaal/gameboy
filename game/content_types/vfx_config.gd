@@ -244,6 +244,8 @@ extends Resource
 @export var number_crit_start_color: Color
 ## A crit starts in the start color and settles into its own over this many seconds.
 @export var number_crit_settle_time: float
+## Font and outline per kind of number, and the "Blocked" pop.
+@export var number_look: NumberLook
 
 @export_group("Ground shadow")
 @export var shadow_radius: float
@@ -263,4 +265,13 @@ func validate() -> PackedStringArray:
 	for key in named_effects:
 		if not named_effects[key] is EffectStyle:
 			problems.append("vfx: named effect %s is not an EffectStyle" % key)
+	if number_look == null:
+		problems.append("vfx: number_look is missing")
+		return problems
+	for kind: String in ["damage", "crit", "heal", "shield", "dot", "status", "blocked"]:
+		var style: NumberStyle = number_look.get(kind)
+		if style == null or style.font == null:
+			problems.append("vfx: number_look %s needs a style with a font" % kind)
+	if number_look.blocked_text.is_empty() or number_look.blocked_font_size <= 0:
+		problems.append("vfx: number_look needs blocked_text and a blocked_font_size above 0")
 	return problems

@@ -5,6 +5,7 @@ extends Resource
 
 ## The shots the code asks for by name (camera_director.gd, cue_player.gd); validate() requires them.
 ## Any other shot in `shots` is free for a camera_shot cue or a move's return_shot to name.
+const IDLE_NAME := &"idle"  # in cues and return_shot: the rig's idle shot, whichever it is
 const REQUIRED_SHOTS: Array[StringName] = [&"overview", &"actor_idle", &"target_pick", &"attack_track", &"enemy_turn"]
 
 ## Every named shot (overview, actor_idle, target_pick, attack_track, contact_punch, enemy_turn, ...).
@@ -13,6 +14,17 @@ const REQUIRED_SHOTS: Array[StringName] = [&"overview", &"actor_idle", &"target_
 @export var moves: Dictionary[StringName, CameraMove]
 ## Which shot a hero's idle turn (waiting for orders) uses: the name of one of `shots`.
 @export var idle_shot: StringName = &"actor_idle"
+@export_group("Glides")
+## A glide that would move the camera further than this (metres) or turn it more than this
+## (degrees) is a cut instead.
+@export var glide_max_metres: float
+@export var glide_max_degrees: float
+@export_group("Framing by size")
+## A shot with size_from scales by the framed fighter's height / reference_height (metres),
+## kept between size_scale_min and size_scale_max.
+@export var reference_height: float
+@export var size_scale_min: float
+@export var size_scale_max: float
 @export_group("Breathing sway")
 ## How far the camera drifts (metres), how far it rocks (degrees) and how fast (cycles per second).
 @export var sway_distance: float
@@ -45,9 +57,16 @@ const REQUIRED_SHOTS: Array[StringName] = [&"overview", &"actor_idle", &"target_
 @export var fov_settle_time: float
 
 
-## The shot called `shot_name`, or null when the rig has none.
+## The shot called `shot_name` (IDLE_NAME = whatever idle_shot names), or null when the rig has none.
 func shot(shot_name: StringName) -> CameraShot:
-	return shots.get(shot_name)
+	return shots.get(idle_shot if shot_name == IDLE_NAME else shot_name)
+
+
+## How much to scale a framing of a fighter `height` metres tall.
+func size_scale(height: float) -> float:
+	if height <= 0.0 or reference_height <= 0.0:
+		return 1.0
+	return clampf(height / reference_height, size_scale_min, size_scale_max)
 
 
 ## The move called `move_name`, or null when the rig has none.
@@ -83,6 +102,10 @@ func validate() -> PackedStringArray:
 				out.append("camera rig move %s: roll_degrees %s is past max_total_roll_degrees %s, so it would be cut" % [n, key.roll_degrees, max_total_roll_degrees])
 	if idle_shot != &"" and shot(idle_shot) == null:
 		out.append("camera rig: idle_shot '%s' is not a shot of the rig" % idle_shot)
+	if glide_max_metres <= 0.0 or glide_max_degrees <= 0.0:
+		out.append("camera rig: glide_max_metres and glide_max_degrees must be above 0")
+	if reference_height <= 0.0 or size_scale_min <= 0.0 or size_scale_max < size_scale_min:
+		out.append("camera rig: reference_height and size_scale_min must be above 0, size_scale_max at least size_scale_min")
 	if sway_distance < 0.0 or sway_roll < 0.0 or sway_speed < 0.0:
 		out.append("camera rig: sway numbers must not be negative")
 	if trauma_max <= 0.0 or trauma_max > 1.0:

@@ -12,9 +12,10 @@ const ENEMY_COUNTS := [1, 3, 5]
 const FOE_HEAD := 1.9  # metres above the feet
 const HERO_HEAD := 1.8
 const HERO_CHEST := 1.3
+const BIG_FOE := 1.6  # the biggest size a shot scales to (a boss)
+const TALL_HERO := 1.15
 const HERO_HEAD_X := Vector2(0.20, 0.35)  # the acting hero's head, share of screen width, on idle shots
 const HORIZON_Y := Vector2(0.45, 0.70)  # enemies' feet, share of screen height, on the flat idle shot
-const ROLL_PICK := Vector2(5.0, 10.0)
 const ROLL_OTHER := 5.0
 
 enum Kind { OVERVIEW, IDLE, PICK, ATTACK, ENEMY_TURN }
@@ -108,8 +109,10 @@ func _failures(shot_name: StringName) -> PackedStringArray:
 			Kind.OVERVIEW:
 				var pose := DirectorPose.pose(shot, BattleCamera.centroid(party), foe_centre, Vector3.ZERO, false)
 				var label := "%s, %d enemies" % [shot_name, n]
-				for j in n:  # no hero shows on the overview (only_actor_visible)
+				for j in n:
 					_check_foe(out, label, pose, foes[j], "enemy %d" % j)
+				for i in PARTY_SIZE:  # outside a hero's turn the whole team is on screen
+					_check_hero(out, label, pose, party[i], "hero %d" % i, false)
 			Kind.IDLE, Kind.PICK:
 				for i in PARTY_SIZE:
 					for pick in (n if kind == Kind.PICK else 1):
@@ -127,12 +130,12 @@ func _failures(shot_name: StringName) -> PackedStringArray:
 						for j in range(maxi(t - 1, 0), mini(t + 2, n)):
 							_check_foe(out, label, pose, foes[j], "enemy %d" % j)
 			Kind.ENEMY_TURN:
-				for j in n:
+				for j in n:  # behind the whole party, all four on screen
+					var pose := DirectorPose.pose(shot, BattleCamera.centroid(party), foes[j], Vector3.ZERO, false)
+					var label := "%s, %d enemies, enemy %d acts" % [shot_name, n, j]
+					_check_foe(out, label, pose, foes[j], "attacker")
 					for i in PARTY_SIZE:
-						var pose := DirectorPose.pose(shot, party[i], foes[j], Vector3.ZERO, false)
-						var label := "%s, %d enemies, enemy %d hits hero %d" % [shot_name, n, j, i]
-						_check_foe(out, label, pose, foes[j], "attacker")
-						_check_hero(out, label, pose, party[i], "hit hero", false)
+						_check_hero(out, label, pose, party[i], "hero %d" % i, false)
 	return out
 
 
@@ -146,10 +149,58 @@ func test_every_shot_keeps_the_fighters_on_screen_and_off_the_hud() -> void:
 func test_shot_roll_stays_in_its_band() -> void:
 	for shot_name in _rig.shots:
 		var roll := _rig.shot(shot_name).roll_degrees
-		if KINDS.get(shot_name, Kind.IDLE) == Kind.PICK:
-			assert_float(absf(roll)).override_failure_message("%s roll %s" % [shot_name, roll]).is_between(ROLL_PICK.x, ROLL_PICK.y)
-		else:
-			assert_float(absf(roll)).override_failure_message("%s roll %s" % [shot_name, roll]).is_less_equal(ROLL_OTHER)
+		assert_float(absf(roll)).override_failure_message("%s roll %s" % [shot_name, roll]).is_less_equal(ROLL_OTHER)
+
+
+## A 1.6x enemy and a 1.15x hero: the three resting shots scale with them, and the tallest head
+## stays below the top HUD boxes.
+func test_big_and_tall_fighters_keep_their_heads_under_the_top_hud() -> void:
+	var bad := PackedStringArray()
+	var top := 0.0  # the lower edge of the boxes along the top of the screen
+	for box: Rect2 in _hud.boxes.values():
+		if box.position.y < _hud.screen_size.y * 0.1:
+			top = maxf(top, box.end.y)
+	var party := _party_homes()
+	for n in ENEMY_COUNTS:
+		var foes := _enemy_homes(n)
+		var centre := BattleCamera.centroid(foes)
+		for j in n:
+			var foe_head := foes[j] + Vector3.UP * FOE_HEAD * BIG_FOE
+			var shown: Array = []  # [label, pose, heads]
+			for i in PARTY_SIZE:
+				var hero_head := party[i] + Vector3.UP * HERO_HEAD * TALL_HERO
+				for shot_name: StringName in [_rig.idle_shot, &"target_pick"]:
+					var shot := _rig.shot(shot_name)
+					var size := _rig.size_scale(HERO_HEAD * TALL_HERO) if shot.size_from != CameraShot.SizeFrom.NONE else 1.0
+					var pose := DirectorPose.pose(shot, party[i], centre, foes[j], shot_name == &"target_pick", size)
+					shown.append(["%s, hero %d" % [shot_name, i], pose, [hero_head, foe_head]])
+			var enemy_shot := _rig.shot(&"enemy_turn")
+			var big := _rig.size_scale(FOE_HEAD * BIG_FOE) if enemy_shot.size_from != CameraShot.SizeFrom.NONE else 1.0
+			var heads: Array = [foe_head]
+			for i in PARTY_SIZE:
+				heads.append(party[i] + Vector3.UP * HERO_HEAD * TALL_HERO)
+			shown.append(["enemy_turn", DirectorPose.pose(enemy_shot, BattleCamera.centroid(party), foes[j], Vector3.ZERO, false, big), heads])
+			for entry in shown:
+				for head: Vector3 in entry[2]:
+					var p := _project(entry[1], head)
+					var why := _problem(p)
+					if not why.is_empty() or p.y <= top:
+						bad.append("%s, %d enemies, enemy %d: head at (%d, %d) %s" % [entry[0], n, j, p.x, p.y, why])
+	assert_array(bad).override_failure_message("%d heads break the limit:\n%s" % [bad.size(), "\n".join(bad)]).is_empty()
+
+
+## A turn passes between a hero's idle shot and the enemy turn shot as a glide, not a cut.
+func test_hero_and_enemy_turns_are_within_one_glide() -> void:
+	var party := _party_homes()
+	for n in ENEMY_COUNTS:
+		var foes := _enemy_homes(n)
+		for i in PARTY_SIZE:
+			var idle := DirectorPose.pose(_rig.shot(_rig.idle_shot), party[i], BattleCamera.centroid(foes), Vector3.ZERO, false)
+			for j in n:
+				var enemy := DirectorPose.pose(_rig.shot(&"enemy_turn"), BattleCamera.centroid(party), foes[j], Vector3.ZERO, false)
+				assert_float(idle.position.distance_to(enemy.position)).is_less_equal(_rig.glide_max_metres)
+				var turn := rad_to_deg((idle.look - idle.position).angle_to(enemy.look - enemy.position))
+				assert_float(turn).is_less_equal(_rig.glide_max_degrees)
 
 
 ## The flatter idle candidate also puts the enemies' feet across the middle of the screen.
@@ -220,5 +271,7 @@ func _whip_pan_failures(out: PackedStringArray, label: String, hero_home: Vector
 
 ## The director's own pose for a shot, so the test frames exactly as the game does.
 class DirectorPose extends RefCounted:
-	static func pose(shot: CameraShot, anchor: Vector3, toward: Vector3, focus: Vector3, has_focus: bool) -> CameraPose:
-		return CameraDirector.pose_for(shot, CameraDirector.Context.make(anchor, toward, focus, has_focus))
+	static func pose(shot: CameraShot, anchor: Vector3, toward: Vector3, focus: Vector3, has_focus: bool, size := 1.0) -> CameraPose:
+		var ctx := CameraDirector.Context.make(anchor, toward, focus, has_focus)
+		ctx.size = size
+		return CameraDirector.pose_for(shot, ctx)

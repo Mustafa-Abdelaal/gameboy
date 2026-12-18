@@ -31,6 +31,11 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"whip_pan": ExtResource("10")
 })
 idle_shot = &"idle_shoulder_a"
+glide_max_metres = 11.0
+glide_max_degrees = 75.0
+reference_height = 1.7
+size_scale_min = 0.85
+size_scale_max = 1.6
 sway_distance = 0.04
 sway_roll = 0.25
 sway_speed = 0.22

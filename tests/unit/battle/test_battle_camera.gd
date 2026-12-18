@@ -10,6 +10,37 @@ func test_only_actor_and_touched_front_row_heroes_show() -> void:
 	assert_bool(BattleCamera.party_visible(false, true, false, false)).is_true()  # old view: everyone
 
 
+func test_the_whole_front_row_shows_outside_a_single_heros_turn() -> void:
+	assert_bool(BattleCamera.party_visible(true, false, false, false, false)).is_true()
+	assert_bool(BattleCamera.party_visible(true, true, false, false, false)).is_false()  # back row never shows
+
+
+## In a real battle: everyone at the start, only the actor on a hero's turn (plus a touched ally),
+## everyone again on an enemy's turn and between waves.
+func test_who_is_on_screen_through_the_turns_of_a_battle() -> void:
+	var battle: Node3D = load("res://game/battle/battle.tscn").instantiate()
+	battle.autoplay_actions = -1
+	add_child(battle)
+	auto_free(battle)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var front: Array = battle.sim.party.filter(func(u: Combatant) -> bool: return not u.in_back_row)
+	assert_int(front.size()).is_greater(1)
+	battle._choosing = false
+	battle._stage_set_actor(null)
+	assert_array(_on_screen(battle, front)).contains_exactly(front)
+	battle._stage_set_actor(front[1])
+	assert_array(_on_screen(battle, front)).contains_exactly([front[1]])
+	battle._stage_reveal(front[0])  # an ally healed or shielded by the move
+	assert_array(_on_screen(battle, front)).contains_exactly([front[0], front[1]])
+	battle._stage_set_actor(battle.sim.enemies[0])
+	assert_array(_on_screen(battle, front)).contains_exactly(front)
+
+
+func _on_screen(battle: Node3D, units: Array) -> Array:
+	return units.filter(func(u: Combatant) -> bool: return battle.views[u.key].visible)
+
+
 func test_camera_stands_behind_the_actor_looking_at_the_enemies() -> void:
 	var cfg := CameraShot.new()
 	cfg.back = 4.0

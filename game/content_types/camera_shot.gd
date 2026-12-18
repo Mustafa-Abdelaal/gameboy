@@ -7,7 +7,14 @@ extends Resource
 ## looks `look_share` of the way along that line, `look_height` up.
 
 ## How a blend into this shot is eased.
-enum Ease { LINEAR, QUAD_IN_OUT, CUBIC_OUT, EXPO_OUT, BACK_OUT, SINE_IN_OUT }
+## SPRING: the director glides there as a critically damped spring that keeps the camera's speed
+## (`blend_time` = the time it takes to all but arrive).
+enum Ease { LINEAR, QUAD_IN_OUT, CUBIC_OUT, EXPO_OUT, BACK_OUT, SINE_IN_OUT, SPRING }
+## Whose body height scales a framing: nobody, the actor, the target in view, or the tallest of them.
+enum SizeFrom { NONE, ACTOR, FOCUS, TALLEST }
+
+## A spring's stiffness x blend_time: 98% of the way there when the blend time is up.
+const SPRING_SETTLE := 5.8  # tune-ok
 
 @export var back: float
 @export var height: float
@@ -30,6 +37,10 @@ enum Ease { LINEAR, QUAD_IN_OUT, CUBIC_OUT, EXPO_OUT, BACK_OUT, SINE_IN_OUT }
 ## Seconds to blend into this shot (0 = cut).
 @export var blend_time: float
 @export var ease: Ease = Ease.QUAD_IN_OUT
+## On: while this shot is current the units it frames are followed where they stand now.
+@export var track_live := false
+## Whose height scales back, side, height, look_height and push (CameraRig.size_scale).
+@export var size_from: SizeFrom = SizeFrom.NONE
 
 
 ## The eased share (0..1) of a blend that is `t` (0..1) done.
@@ -52,6 +63,9 @@ static func ease_value(kind: Ease, t: float) -> float:
 			return 1.0 + (c + 1.0) * pow(t - 1.0, 3.0) + c * pow(t - 1.0, 2.0)  # tune-ok
 		Ease.SINE_IN_OUT:
 			return -(cos(PI * t) - 1.0) / 2.0  # tune-ok
+		Ease.SPRING:  # the spring's curve from rest, stretched to end exactly on 1
+			var left := (1.0 + SPRING_SETTLE * t) * exp(-SPRING_SETTLE * t)
+			return (1.0 - left) / (1.0 - (1.0 + SPRING_SETTLE) * exp(-SPRING_SETTLE))
 	return t
 
 

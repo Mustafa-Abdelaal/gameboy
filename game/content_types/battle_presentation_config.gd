@@ -44,6 +44,9 @@ extends Resource
 ## On: the camera stands behind the acting hero and only that hero (plus the heroes an action
 ## touches) is shown; back-row heroes are never shown. Off: the old fixed camera, everyone shown.
 @export var only_actor_visible := true
+## With only_actor_visible on: the whole front row shows outside a single hero's turn (battle
+## start, enemy turns, wave change, victory). Off: only heroes an action touches show there too.
+@export var team_visible_outside_hero_turns := true
 ## The named camera shots and the sway, shake and field-of-view layers (CameraDirector).
 @export var camera_rig: CameraRig
 ## Seconds a hero takes to pop in when it appears, and the size it starts at (share of full size).

@@ -27,18 +27,20 @@ enum Path { LINE, ORBIT }
 @export var path: Path
 ## How the leg from the previous key to this one is eased.
 @export var ease: CameraShot.Ease
+## Whose height scales back, side, height and look_height (CameraRig.size_scale).
+@export var size_from: CameraShot.SizeFrom = CameraShot.SizeFrom.NONE
 
 
 ## The camera pose this key gives for live positions. `facing` is the direction the actor faces
 ## (toward the other side); it only matters when the anchor and look_at points are the same.
-func pose_for(anchor_point: Vector3, look_point: Vector3, facing: Vector3) -> CameraPose:
+func pose_for(anchor_point: Vector3, look_point: Vector3, facing: Vector3, size := 1.0) -> CameraPose:
 	var toward := look_point
 	var flat := look_point - anchor_point
 	flat.y = 0.0
 	if flat.length() <= 0.001:  # tune-ok
 		toward = anchor_point + facing
-	var pos := BattleCamera.camera_position(anchor_point, toward, back, side, height)
-	var look := anchor_point.lerp(look_point, look_share) + Vector3.UP * look_height
+	var pos := BattleCamera.camera_position(anchor_point, toward, back * size, side * size, height * size)
+	var look := anchor_point.lerp(look_point, look_share) + Vector3.UP * look_height * size
 	return CameraPose.make(pos, look, roll_degrees, fov)
 
 

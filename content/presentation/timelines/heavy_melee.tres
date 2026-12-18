@@ -107,7 +107,7 @@ script = ExtResource("3")
 frame = 15
 kind = &"camera_shot"
 scope = 2
-name = &"actor_idle"
+name = &"idle"
 
 [sub_resource type="Resource" id="cue_8"]
 script = ExtResource("3")

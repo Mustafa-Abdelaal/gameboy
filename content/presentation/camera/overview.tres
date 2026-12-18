@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1")
-back = 4.2
+back = 9.0
 height = 3.4
 side = 3.6
 look_share = 0.4

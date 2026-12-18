@@ -132,7 +132,8 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Do: write `docs/art/camera-plan.md`: for every moment (turn start, picking a target, basic, light, heavy, ultimate, enemy turn, stagger, kill, wave change, victory) the start frame, end frame, movement, lens, length, what the eye should follow, and whether it cuts or glides. Name the three causes of today's stiffness and the rule that fixes each.
 - Done when: a builder can make every shot without asking a question.
 
-**[ ] G13. Camera: turn start, target pick, the way home**
+**[x] G13. Camera: turn start, target pick, the way home**
+- Done 2026-12-18: spring glides that follow a moving hero; only the acting hero is drawn on their turn, the team otherwise (owner's pick); strips `docs/art/captures/camera-g13-*.png`. `target_pick`, `enemy_turn` and `overview` numbers differ from the plan so everyone stays in frame. Boss turn not captured.
 - Who: sonnet/high. Size: medium. Needs: G12, G01.
 - Done when: the camera glides between these moments with no hard stop, follows a hero who moves, and the framing test passes. Strips saved.
 
@@ -148,7 +149,8 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 **[ ] G16. Welt's heavy move, the same way**
 - Who: sonnet/high. Size: medium. Needs: G15 (reuse what it made).
 
-**[ ] G17. Sound mix**
+**[x] G17. Sound mix**
+- Done 2026-12-18: levels measured with `tools/measure_mix.sh`, not yet listened to. The big-moment dip fires on every enemy kill.
 - Who: sonnet/medium. Size: medium.
 - Read: sound digest, S1. Music down, louder hits by weight, nothing distorts, music dips under big moments.
 - Done when: measured loudness of a light hit is above the music, and nothing clips.
@@ -178,7 +180,8 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Who: sonnet/high. Size: large.
 - Read: sound digest, V1; `tools/hsr_audio/`. **Check first:** his voice events can be found in the voice pack (never tried). If not after one honest attempt, do the sounds only and mark the voice blocked.
 
-**[ ] G24. Damage numbers**
+**[x] G24. Damage numbers**
+- Done 2026-12-18: `content/presentation/number_look.tres`; a 0-damage hit pops "Blocked".
 - Who: haiku/medium. Size: small. Needs: G10.
 - Read: sound digest, U4; combat digest, G3. New font, and a "Blocked" pop when a hit does 0.
 

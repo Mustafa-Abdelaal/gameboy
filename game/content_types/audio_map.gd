@@ -16,6 +16,8 @@ extends Resource
 @export var music_fade_time: float = 1.0  # tune-ok
 ## Music bus is this many dB quieter on the end screen and under sounds with duck_seconds.
 @export var duck_db: float = -12.0  # tune-ok
+## How fast (seconds) the music goes down into a duck.
+@export var duck_attack: float = 0.15  # tune-ok
 ## How many sound effects can play at the same moment.
 @export var pool_size: int = 12  # tune-ok
 ## Seconds before the same hover sound may repeat (stops buzzing when sweeping the mouse).
@@ -26,6 +28,10 @@ extends Resource
 @export var ui_bus_db: float = -4.0  # tune-ok
 ## How fast (seconds) the music comes back after a duck.
 @export var duck_release: float = 0.6  # tune-ok
+## Safety limiter on the Master bus: no sample leaves above this level, so loud pile-ups cannot clip.
+@export var limiter_ceiling_db: float = -1.0  # tune-ok
+## Seconds the limiter takes to let go after a loud moment.
+@export var limiter_release: float = 0.1  # tune-ok
 
 
 func entry(key: StringName) -> AudioEntry:

@@ -755,6 +755,7 @@ func _start_wave() -> void:
 	_build_hud()
 	_director.setup(_camera, config.camera_rig)
 	_director.staged = config.only_actor_visible
+	_director.team_on_enemy_turns = config.team_visible_outside_hero_turns
 	_director.views = views
 	_director.fast = _fast
 	_director.set_sway(true)
@@ -1008,6 +1009,7 @@ func _add_view(unit: Combatant, at: Vector3, look_target: Vector3) -> void:
 	view.setup(unit, config)
 	view.place(at, look_target)
 	_show_run_weapon(view, unit)
+	_director.body_heights[unit.key] = BodyMeasure.height_of(view, config, Content.registry)
 	if unit.in_back_row:
 		view.set_size_factor(config.back_row_scale)
 	view.clicked.connect(_on_view_clicked)
@@ -1788,6 +1790,7 @@ func _refresh_rings() -> void:
 	elif _choosing and _selected_skill != null:
 		valid = sim.valid_targets(_selected_skill)
 	_valid_now = valid
+	_stage_refresh()  # picking an ally shows the allies that can be picked
 	for key: String in views:
 		var unit: Combatant = _units_by_key[key]
 		var color := Color.TRANSPARENT
@@ -2089,6 +2092,7 @@ func _show_end(outcome: BattleSim.Outcome) -> void:
 		return
 	run.record_wave_result()
 	if outcome == BattleSim.Outcome.VICTORY:
+		_stage_set_actor(null)  # wave change or victory: the whole team
 		_sfx(&"victory")
 		if run.encounter != null and run.is_final_wave():
 			_show_fixed_fight_end(true)
@@ -2338,8 +2342,9 @@ func _stage_reveal(unit: Combatant) -> void:
 	_stage_refresh()
 
 
-## The start of an action: shows its targets and glides/pushes the camera for it. Ultimates
-## keep their own cinematic, so the camera is only re-aimed for them, not pushed.
+## The start of an action: shows its targets and aims the camera (a hero's move keeps the target
+## pick framing, an enemy's the enemy turn one; the move's own camera cues take over from there).
+## Ultimates keep their own cinematic.
 func _stage_action(ev: BattleEvent) -> void:
 	var changed := _stage_actor != ev.source
 	if changed:
@@ -2357,19 +2362,21 @@ func _stage_action(ev: BattleEvent) -> void:
 		if target != ev.source and views.has(target.key):
 			focus_unit = target
 			break
-	_director.show_actor(ev.source, &"attack_track", true, ev, focus_unit)
+	_director.show_actor(ev.source, &"target_pick" if ev.source.is_party() else &"enemy_turn", true, ev, focus_unit)
 
 
 ## Shows or hides every hero's model (and its name tag) from the current actor and reveals.
 func _stage_refresh() -> void:
 	if config == null:
 		return
+	var hero_turn := not config.team_visible_outside_hero_turns or (_stage_actor != null and _stage_actor.is_party())
 	for key: String in views:
 		var unit: Combatant = _units_by_key[key]
 		if not unit.is_party():
 			continue
 		var view: CombatantView = views[key]
-		var on := BattleCamera.party_visible(config.only_actor_visible, unit.in_back_row, unit == _stage_actor, _revealed.has(key))
+		var picking := _choosing and _selected_skill != null and not _selected_skill.targets_opponents() and _valid_now.has(unit)
+		var on := BattleCamera.party_visible(config.only_actor_visible, unit.in_back_row, unit == _stage_actor, _revealed.has(key) or picking, hero_turn)
 		if on and not view.visible:
 			_stage_pop(view, unit, statuses[key])
 		view.visible = on

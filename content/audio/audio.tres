@@ -15,7 +15,7 @@ cooldown = 0.15
 script = ExtResource("2_ent")
 key = &"boss_break"
 path = "res://assets/audio/sfx/kenney/impactGlass_heavy_000.ogg"
-volume_db = -2.0
+volume_db = -8.0
 pitch_random = 0.03
 variants = Array[String](["res://assets/audio/sfx/kenney/impactGlass_heavy_001.ogg", "res://assets/audio/sfx/kenney/impactGlass_heavy_002.ogg"])
 layers = Array[StringName]([&"hit_crit", &"layer_ultimate_blast"])
@@ -63,11 +63,12 @@ cooldown = 0.08
 script = ExtResource("2_ent")
 key = &"enemy_defeat"
 path = "res://assets/audio/sfx/kenney/impactSoft_heavy_001.ogg"
-volume_db = -3.0
+volume_db = 2.5
 pitch_random = 0.04
 variants = Array[String](["res://assets/audio/sfx/kenney/impactMining_000.ogg"])
 layers = Array[StringName]([&"layer_enemy_defeat"])
 cooldown = 0.15
+duck_seconds = 0.8
 
 [sub_resource type="Resource" id="e7"]
 script = ExtResource("2_ent")
@@ -146,17 +147,17 @@ cooldown = 0.08
 script = ExtResource("2_ent")
 key = &"hit_heavy_body"
 path = "res://assets/audio/sfx/kenney/impactPunch_heavy_001.ogg"
-volume_db = -4.0
+volume_db = -3.0
 pitch_random = 0.05
 
 [sub_resource type="Resource" id="e16"]
 script = ExtResource("2_ent")
 key = &"hit_light"
 path = "res://assets/audio/sfx/kenney/impactSoft_medium_000.ogg"
-volume_db = -5.0
+volume_db = -2.0
 pitch_random = 0.06
 variants = Array[String](["res://assets/audio/sfx/kenney/impactSoft_medium_001.ogg", "res://assets/audio/sfx/kenney/impactSoft_medium_002.ogg", "res://assets/audio/sfx/kenney/impactPunch_medium_000.ogg", "res://assets/audio/sfx/kenney/impactPunch_medium_001.ogg", "res://assets/audio/sfx/kenney/impactPunch_medium_002.ogg"])
-volume_random_db = 2.0
+volume_random_db = 1.0
 cooldown = 0.04
 
 [sub_resource type="Resource" id="e17"]
@@ -180,7 +181,7 @@ pitch_random = 0.03
 script = ExtResource("2_ent")
 key = &"layer_enemy_defeat"
 path = "res://assets/audio/sfx/enemy_defeat.wav"
-volume_db = -8.0
+volume_db = -4.0
 pitch_random = 0.03
 
 [sub_resource type="Resource" id="e20"]
@@ -208,7 +209,7 @@ pitch_random = 0.03
 script = ExtResource("2_ent")
 key = &"layer_hit_crit"
 path = "res://assets/audio/sfx/hit_crit.wav"
-volume_db = -6.0
+volume_db = 2.0
 pitch_random = 0.03
 
 [sub_resource type="Resource" id="e24"]
@@ -331,7 +332,7 @@ cooldown = 0.12
 script = ExtResource("2_ent")
 key = &"turn_start"
 path = "res://assets/audio/sfx/kenney/switch_002.ogg"
-volume_db = -12.0
+volume_db = -3.0
 pitch_random = 0.04
 variants = Array[String](["res://assets/audio/sfx/kenney/switch_004.ogg", "res://assets/audio/sfx/kenney/toggle_001.ogg"])
 volume_random_db = 2.0
@@ -352,7 +353,7 @@ bus = &"UI"
 script = ExtResource("2_ent")
 key = &"ui_click"
 path = "res://assets/audio/sfx/kenney/click_001.ogg"
-volume_db = -6.0
+volume_db = 2.0
 pitch_random = 0.04
 variants = Array[String](["res://assets/audio/sfx/kenney/click_002.ogg", "res://assets/audio/sfx/kenney/click_003.ogg", "res://assets/audio/sfx/kenney/click_004.ogg", "res://assets/audio/sfx/kenney/click_005.ogg"])
 volume_random_db = 2.0
@@ -383,7 +384,7 @@ bus = &"UI"
 script = ExtResource("2_ent")
 key = &"ui_hover"
 path = "res://assets/audio/sfx/kenney/tick_001.ogg"
-volume_db = -14.0
+volume_db = -6.0
 pitch_random = 0.05
 variants = Array[String](["res://assets/audio/sfx/kenney/tick_002.ogg", "res://assets/audio/sfx/kenney/tick_004.ogg"])
 volume_random_db = 3.0
@@ -452,7 +453,7 @@ cooldown = 0.1
 script = ExtResource("2_ent")
 key = &"welt_basic_hit"
 path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_cast_hit_welt_01.wav"
-volume_db = -4.0
+volume_db = -2.0
 pitch_random = 0.03
 variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_cast_hit_welt_02.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_cast_hit_welt_03.wav"])
 cooldown = 0.04
@@ -470,7 +471,7 @@ cooldown = 0.1
 script = ExtResource("2_ent")
 key = &"welt_skill_hit"
 path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_hit_welt_01.wav"
-volume_db = -4.0
+volume_db = -2.0
 pitch_random = 0.03
 variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_hit_welt_02.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_hit_welt_03.wav"])
 cooldown = 0.04
@@ -510,15 +511,17 @@ volume_db = -4.0
 pitch_random = 0.03
 variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_cast_welt_02.wav"])
 cooldown = 0.1
+duck_seconds = 3.0
 
 [sub_resource type="Resource" id="e57"]
 script = ExtResource("2_ent")
 key = &"welt_ult_hit"
 path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_01.wav"
-volume_db = -5.0
+volume_db = -2.0
 pitch_random = 0.03
 variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_02.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_03.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_04.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_05.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_06.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_07.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_08.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_09.wav"])
 cooldown = 0.04
+duck_seconds = 1.0
 
 [sub_resource type="Resource" id="e58"]
 script = ExtResource("2_ent")
@@ -551,7 +554,10 @@ music_fade_time = 1.5
 duck_db = -10.0
 pool_size = 12
 hover_cooldown = 0.05
-music_bus_db = -6.0
+music_bus_db = -12.0
 sfx_bus_db = 0.0
-ui_bus_db = -4.0
+ui_bus_db = 0.0
 duck_release = 0.6
+limiter_ceiling_db = -1.5
+limiter_release = 0.1
+duck_attack = 0.15

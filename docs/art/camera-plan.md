@@ -197,8 +197,9 @@ Today only the field of view moves (`effects_player.gd`, the `zoom` tween); G27 
 
 `tools/move_strip.sh` strips (12 frames) of: a turn start between two heroes, a target switch, Welt's basic, light and heavy, one enemy hit, and the boss's arrival. In each strip the camera never stops between two beats, the hero stays on the left and the enemy on the right, and the boss's head stays under the top HUD boxes.
 
-## Questions for the owner (taste only)
+## Owner's answers (2026-12-18)
 
-1. **Victory:** the plan swings the camera round to face the four heroes, as Star Rail does. Or would you rather stay behind them, looking out over the empty arena?
-2. **Enemy turns** tilt the picture the other way (-2 to -5 degrees) to say "danger". Keep the tilt, or keep enemy turns level?
-3. **Energy overall:** these numbers are calm, close to Star Rail. If you want it punchier, like a fighting game, every contact punch (fov drop and tilt) can be doubled with one pass over the move files.
+- **Who is drawn:** as in Star Rail. Only the acting hero during their own turn; the whole team outside a single hero's turn.
+- **Victory:** the camera swings round to face the four heroes.
+- **Enemy-turn tilt:** not decided; the owner asked to see a comparison (`docs/art/captures/enemy-tilt-compare.png`). -2 until then.
+- **Hit jolts:** stay calm; tune later by playing.

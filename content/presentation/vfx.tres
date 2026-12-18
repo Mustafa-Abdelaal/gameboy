@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/vfx_config.gd" id="1_vfx"]
 
 [ext_resource type="Resource" path="res://content/presentation/styles/boss_break.tres" id="2_break"]
+[ext_resource type="Resource" path="res://content/presentation/number_look.tres" id="90_numbers"]
 
 [resource]
 script = ExtResource("1_vfx")
@@ -180,6 +181,7 @@ number_shadow_color = Color(0, 0, 0, 0.45)
 number_shadow_offset = Vector2(3, 5)
 number_crit_start_color = Color(1, 1, 0.9, 1)
 number_crit_settle_time = 0.35
+number_look = ExtResource("90_numbers")
 shadow_radius = 0.85
 shadow_alpha = 0.4
 named_effects = {
