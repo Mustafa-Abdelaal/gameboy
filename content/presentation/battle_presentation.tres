@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BattlePresentationConfig" format=3]
 
+[ext_resource type="Resource" path="res://content/presentation/ultimate_takeover.tres" id="takeover_1"]
 [ext_resource type="Script" path="res://game/content_types/battle_presentation_config.gd" id="1_bpres"]
 [ext_resource type="Resource" path="res://content/presentation/styles/gun_amber.tres" id="sty_h"]
 [ext_resource type="Resource" path="res://content/presentation/styles/slam_stone.tres" id="sty_e"]
@@ -22,6 +23,7 @@ camera_fov = 34.0
 only_actor_visible = true
 team_visible_outside_hero_turns = true
 camera_rig = ExtResource("rig_1")
+ultimate_takeover = ExtResource("takeover_1")
 actor_fade_time = 0.25
 actor_pop_scale = 0.6
 capsule_height = 1.8

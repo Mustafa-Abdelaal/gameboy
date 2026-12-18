@@ -338,7 +338,7 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 	if (target == null or not is_instance_valid(target)) and not cue.is_opening_kind():
 		return
 	match cue.kind:
-		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing":
+		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover":
 			_open(cue, ev, actor)
 		&"tell":
 			_tell(cue, actor)
@@ -422,6 +422,8 @@ func _open(cue: TimelineCue, ev: BattleEvent, actor: CombatantView) -> void:
 			_b._hub.set_ducked(cue.name == &"on")
 		&"swing":
 			_b._sfx_swing(ev)
+		&"takeover":
+			_b.begin_takeover(actor)
 
 
 ## Plays the rig's move `cue.name` on the camera, aimed like a camera_shot cue. An unknown name warns once and is skipped.

@@ -38,6 +38,7 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - Run balance numbers (`content/run/run.tres`) are placeholders. The old 47% boss win rate came from a bot that never uses ultimates, so it means little.
 
 ## Done, newest first
+- 2026-12-18: ultimate takeover (G26), new boss Ashveil Reaper (G31, G32), head turns (G42), new button and bar shapes (G41). Owner to play.
 - 2026-12-18: Gilgamesh fixed (sword up, only in ultimate, light = basic clip). Owner to look.
 - 2026-12-18 G20: enemies now flinch from the side they are hit (heavy hits no longer play the hit-from-behind clip).
 - 2026-12-18: P06, P21, P22 done: heroes take a ready pose on their turn; Gilgamesh and Alice (four ranged spells) play in rehearsal (`tools/godot.sh run -- --rehearse=alice`). Both wait for the owner's look.

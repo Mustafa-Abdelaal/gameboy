@@ -1,12 +1,13 @@
 class_name TargetPlate
 extends PanelContainer
 ## The name plate of the unit you are aiming at (or hovering): name, HP with numbers, shield
-## layers. Slides in from the right edge when a target appears and fades when there is none.
+## layer pips. Slides in from the right edge when a target appears and fades when there is none.
 ## Values come from the sim while the player is choosing (nothing is playing then, so they are current).
 
 var _hud: HudConfig
 var _name: Label
 var _bar: TrailBar
+var _pips: LayerPips
 var _extra: Label
 var _shown_key := ""
 var _tween: Tween
@@ -32,8 +33,17 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_bar = TrailBar.new()
 	_bar.setup(hud, config.enemy_hp_color, config.bar_background_color, hud.card_hp_height, hud.card_hp_font_size)
 	box.add_child(_bar)
+	# The pips share the status line, so the plate does not grow down into the turn order.
+	var line := HBoxContainer.new()
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_theme_constant_override("separation", 12)  # tune-ok
+	box.add_child(line)
+	_pips = LayerPips.new()
+	_pips.setup(hud)
+	_pips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(_pips)
 	_extra = HudKit.label(hud, "", hud.plate_font_size, hud.dim_text_color)
-	box.add_child(_extra)
+	line.add_child(_extra)
 	_base_x = offset_left
 
 
@@ -45,8 +55,8 @@ func show_unit(unit: Combatant, hp_color: Color) -> void:
 	_bar.set_value_now(unit.hp, unit.max_hp)
 	_bar.set_fill_color(hp_color)
 	var lines := PackedStringArray()
-	if unit.layers_max > 0:
-		lines.append("Layers %d/%d" % [unit.layers, unit.layers_max])
+	_pips.visible = unit.layers_max > 0
+	_pips.set_layers(unit.layers, unit.layers_max)
 	var statuses := unit.status_list()
 	lines.append("%d status%s" % [statuses.size(), "" if statuses.size() == 1 else "es"] if not statuses.is_empty() else "no statuses")
 	_extra.text = "  |  ".join(lines)

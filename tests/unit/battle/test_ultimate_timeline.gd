@@ -113,7 +113,7 @@ func test_the_template_has_every_step_of_the_old_cinematic_at_its_old_time() -> 
 			assert_int(cue.frame).is_equal(0)
 			steps.append(String(cue.kind))
 	assert_array(steps).is_equal([
-		"0.00 charge",
+		"0.00 charge", "0.00 takeover",
 		"0.50 burst", "0.50 overlay in", "0.50 banner in",
 		"1.47 overlay out", "1.47 banner out", "1.47 swing", "1.47 travel",
 		"number", "hitstop", "sfx", "vfx", "flash", "return"] as Array[String])
@@ -199,9 +199,11 @@ func test_the_ultimate_of_every_hero_in_the_game_plays_to_its_end() -> void:
 			done[0] = true
 		play.call()
 		var opened := false
+		var taken_over := false
 		for i in GIVE_UP:
 			await get_tree().process_frame
 			opened = opened or (battle.fx._cine_rect.visible and battle.fx._banner_bar.visible)
+			taken_over = taken_over or (battle._takeover.is_on() and not battle.hud.visible)
 			if battle._impact.is_showing():
 				assert_int(cues.hitting).override_failure_message("%s: an impact frame before the last hit" % hero).is_equal(ult.hit_count() - 1)
 			if done[0] and not battle.fx._cine_rect.visible and not battle.fx._banner_bar.visible:
@@ -211,6 +213,9 @@ func test_the_ultimate_of_every_hero_in_the_game_plays_to_its_end() -> void:
 		assert_array(cues.log_lines).override_failure_message("%s: %s, not %s" % [hero, cues.log_lines, want]).is_equal(want)
 		assert_bool(battle.fx._cine_rect.visible).override_failure_message("%s: the dim stays" % hero).is_false()
 		assert_bool(battle.fx._banner_bar.visible).override_failure_message("%s: the banner stays" % hero).is_false()
+		assert_bool(taken_over).override_failure_message("%s: no takeover" % hero).is_true()
+		assert_bool(battle._takeover.is_on()).override_failure_message("%s: the takeover stays" % hero).is_false()
+		assert_bool(battle.hud.visible).override_failure_message("%s: the HUD stays hidden" % hero).is_true()
 		battle.restart()
 
 
@@ -316,8 +321,10 @@ func test_a_restart_in_the_middle_puts_everything_back() -> void:
 	assert_float(volume.call()).is_less(loud)
 	assert_float(battle.lighting.current().ambient_energy).is_not_equal(battle.lighting.base().ambient_energy)
 
+	assert_bool(battle._takeover.is_on()).is_true()
 	battle.restart()
 	var old_numbers: int = battle._number_layer.get_child_count()
+	assert_bool(battle._takeover.is_on()).is_false()
 	assert_bool(battle.hud.visible).is_true()
 	assert_bool(battle._wave_label.visible).is_equal(wave_label)
 	assert_bool(battle.fx._cine_rect.visible).is_false()

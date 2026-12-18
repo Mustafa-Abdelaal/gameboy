@@ -53,6 +53,9 @@ var _defeat_tween: Tween
 var _wobble: Tween
 var _smooth: MotionSmoothing  # blend times, interpolation, easing, hit-stop (content/animation_map/motion_smoothing.tres)
 var _inertia: PoseInertializer  # the clip switch fade (bone helper), or null when off or no skeleton
+var _head_look: HeadLook  # turns the head to the other fighter (bone helper), or null without a head bone
+var _ultimate_clip := ""  # the ultimate's clip from play_attack(): no head turn while it plays
+var _defeated := false  # no head turn after play_defeat() until restore_body()
 var _warp_clip := ""  # the clip `_warp_keys` maps
 var _warp_keys := PackedVector2Array()  # see warp_clip(); empty = the clip plays at its own pace
 var _warp_t := 0.0  # seconds since the warped move began, on this fighter's clock
@@ -77,6 +80,7 @@ var _react_tweens: Array[Tween] = []
 
 ## Clip names tried after the skin's own and the config's, per kind.
 const SMOOTHING_PATH := "res://content/animation_map/motion_smoothing.tres"
+const HEAD_LOOK_PATH := "res://content/presentation/head_look.tres"
 ## Bone helpers (skeleton modifiers) run in child order under the skeleton. Every helper goes
 ## through `_add_bone_helper()`, which keeps this order: the clip switch fade (inertialization), look-at, squash,
 ## and the cloth springs last (so cloth reacts to the final body pose).
@@ -198,6 +202,7 @@ func _setup_model(model: Node3D) -> void:
 			_clips[kind] = _resolve_clip(kind)
 		_loop_idle()
 		_play_idle()
+		_add_head_look()
 	elif _skin != null and _skin.motion_style != null:
 		_motion = PlaceholderMotion.new()
 		add_child(_motion)
@@ -291,6 +296,39 @@ func _add_bone_helper(skeleton: Skeleton3D, helper: SkeletonModifier3D, kind: St
 	skeleton.add_child(helper)
 	if before >= 0:
 		skeleton.move_child(helper, before)
+
+
+## Adds the head turn when the model has a skeleton with a head bone; others are left alone.
+func _add_head_look() -> void:
+	var cfg := Content.registry.find(&"HeadLookConfig", &"head_look") as HeadLookConfig  # fresh after F9
+	if cfg == null:
+		cfg = load(HEAD_LOOK_PATH) as HeadLookConfig  # no registry
+	if cfg == null or _skeleton == null:
+		return
+	var bone := HeadLook.head_bone_in(_skeleton, cfg)
+	if bone < 0:
+		return
+	_head_look = HeadLook.new()
+	_head_look.name = "HeadLook"
+	_head_look.settings = cfg
+	_head_look.view = self
+	_head_look.bone = bone
+	_add_bone_helper(_skeleton, _head_look, &"look_at")
+
+
+## Turns the head gently toward the world point `point` (another fighter's chest), then eases back.
+## Ignored during an ultimate, while staggered, in the ready pose, after defeat and without a head bone.
+func look_toward(point: Vector3) -> void:
+	if _head_look == null or _defeated or _readying or _stagger_loop != &"":
+		return
+	if _ultimate_clip != "" and _anim.current_animation == _ultimate_clip:
+		return
+	_head_look.look(point)
+
+
+func _release_look() -> void:
+	if _head_look != null:
+		_head_look.release()
 
 
 ## Puts the skin's weapons into the hands (bone attachments), if the model has the bones.
@@ -606,6 +644,9 @@ func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0, m
 	if _face != null:
 		_face.on_moment(&"ultimate" if ultimate else &"attack")
 	var clip := _play_attack_clip(ultimate, move_id, hit_index, move)
+	_ultimate_clip = String(clip) if ultimate else ""
+	if ultimate:
+		_release_look()
 	var fallback_kind := MoveData.Kind.ULTIMATE if ultimate else MoveData.Kind.BASIC
 	_show_weapons_for(move.kind if move != null else fallback_kind, clip)
 	return clip
@@ -731,6 +772,7 @@ func begin_ready() -> bool:
 	_anim.get_animation(loop).loop_mode = Animation.LOOP_LINEAR
 	_play_clip(start, &"attack", loop)
 	_readying = true
+	_release_look()
 	return true
 
 
@@ -748,6 +790,7 @@ func begin_stagger() -> bool:
 	if loop != &"":
 		_anim.get_animation(loop).loop_mode = Animation.LOOP_LINEAR
 	_stagger_loop = loop
+	_release_look()
 	if start == &"":
 		if loop == &"":
 			return false
@@ -776,6 +819,10 @@ func play_hit(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT,
 		_motion.hit()
 	if _face != null:
 		_face.on_moment(&"hit")
+	if hit_info.get(&"move_kind", &"") == &"ultimate":
+		_release_look()
+	elif not blow_dir.is_zero_approx():
+		look_toward(chest_position() - blow_dir)  # back along the blow: who is hitting
 	if _stagger_loop != &"" and _anim.current_animation == String(moment_clip(&"stagger_start")):
 		return  # still going down: the collapse plays out (the body still shakes and flashes)
 	if _stagger_loop != &"":
@@ -818,8 +865,9 @@ func _update_face_shadow() -> void:
 	var right: Vector3
 	if _skeleton != null and _head_bone >= 0:
 		var v := ToonLook.head_vectors(_skeleton, _head_bone, preset.head_forward_axis, preset.head_right_axis)
-		forward = v[0]
-		right = v[1]
+		var turn := _head_look.world_turn() if _head_look != null else Basis.IDENTITY  # the pose read here is without it
+		forward = turn * v[0]
+		right = turn * v[1]
 	else:
 		var basis := _model.global_transform.basis.orthonormalized()
 		forward = (basis * preset.head_forward_axis).normalized()
@@ -1065,6 +1113,8 @@ func place(at: Vector3, look_target: Vector3) -> void:
 	home_position = at
 	position = at
 	_reset_reaction()
+	if _head_look != null:
+		_head_look.reset()
 	if _trail != null:
 		_trail.clear()  # a teleport: no ribbon from the old spot
 		_trail.set_emitting(false)
@@ -1251,6 +1301,8 @@ func wobble(degrees: float, swing_time: float, swings: int) -> void:
 ## hit-stop holds it with the clip.
 func play_defeat(hit_info: Dictionary = {}) -> Tween:
 	_stagger_loop = &""
+	_release_look()
+	_defeated = true
 	if _face != null:
 		_face.on_moment(&"defeat")
 	set_ring(Color.TRANSPARENT)
@@ -1317,6 +1369,7 @@ func restore_body() -> void:
 		_defeat_tween.kill()
 		_defeat_tween = null
 	_dissolve.restore()
+	_defeated = false
 	if _blob_shadow() != null:
 		_blob_shadow().transparency = 0.0
 	for mat in [_material, _visor_material]:

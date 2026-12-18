@@ -49,6 +49,8 @@ extends Resource
 @export var team_visible_outside_hero_turns := true
 ## The named camera shots and the sway, shake and field-of-view layers (CameraDirector).
 @export var camera_rig: CameraRig
+## The screen takeover of a hero's ultimate (the `takeover` cue).
+@export var ultimate_takeover: UltimateTakeover
 ## Seconds a hero takes to pop in when it appears, and the size it starts at (share of full size).
 @export var actor_fade_time: float
 @export var actor_pop_scale: float

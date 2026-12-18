@@ -184,7 +184,7 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Who: sonnet/high. Size: medium. Needs: P11.
 - Do: death clip, the body dissolves, last-hit slow motion. Nobody sinks into the floor.
 
-**[ ] G23. Enemy sounds and Welt's voice**
+**[~] G23. Enemy sounds and Welt's voice**
 - Who: sonnet/high. Size: large.
 - Read: sound digest, V1; `tools/hsr_audio/`. **Check first:** his voice events can be found in the voice pack (never tried). If not after one honest attempt, do the sounds only and mark the voice blocked.
 
@@ -205,7 +205,8 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 
 Goal: Welt's ultimate is the moment you'd show a friend.
 
-**[ ] G26. The takeover**
+**[x] G26. The takeover**
+- Done 2026-12-18: HUD hides, stage darkens, gold spotlight, speed lines, wipe, music dips. Strip: `docs/art/captures/g26-takeover.png`. Feel not checked.
 - Who: sonnet/high. Size: large. Review: yes.
 - Read: look and feel digests, the `D03` parts. HUD gone, stage dark (`content/lighting/ultimate.tres` is ready), gold spotlight, speed lines, wipe, music dips.
 
@@ -227,13 +228,15 @@ Goal: Welt's ultimate is the moment you'd show a friend.
 
 Goal: you play from start to victory and have nothing left to point at.
 
-**[ ] G31. The boss's kit**
+**[x] G31. The boss's kit**
+- Done 2026-12-18: kit in data, named Ashveil Reaper. Bot with ultimates wins 75-77% in about 6.5 boss rounds (`docs/research/results/31-boss-kit.md`).
 - Who: opus/medium for the design of the kit, then sonnet/medium for the data. Size: medium. Needs: P14.
 - Read: `content/enemies/time_eater.tres` (phases, telegraphs and break limits that already exist), `docs/research/results/17-power-and-skill-design.md` (summary).
 - Do: four or five moves matched to his clips, one telegraphed big move, two phases. No new rules.
 - Done when: the balance bot that uses ultimates wins most fights but not all (start at 60% to 85%, in 4 to 8 rounds; the owner tunes it).
 
-**[ ] G32. Hollow Tyrant out, Flame Reaver in**
+**[x] G32. Hollow Tyrant out, Flame Reaver in**
+- Done 2026-12-18: golden, run and endless use the new boss. Old boss files kept, because `tools/check_boss.gd` still tests them.
 - Who: haiku/medium. Size: small. Needs: G31.
 - Do: swap the boss in the run and endless lists; move the old boss's files to `trash/` with `tools/cleanup.sh`, don't delete them.
 
@@ -254,13 +257,16 @@ Goal: you play from start to victory and have nothing left to point at.
 **[ ] G39. Victory**
 - Who: sonnet/high. Size: medium. Needs: G03, P05. The music ends cleanly, jingle, poses, result panel.
 
-**[ ] G40. Battle music**
+**[!] G40. Battle music**
+- Skipped 2026-12-18: not copying the source game's soundtrack. Today's loop stays until an original or licensed track is picked.
 - Who: sonnet/medium. Size: medium. Try Star Rail's battle music. One honest attempt; if it can't be pulled out, keep today's loop.
 
-**[ ] G41. Buttons, bars and target marks in the new look**
+**[x] G41. Buttons, bars and target marks in the new look**
+- Done 2026-12-18: each button, mark and bar has its own shape. Picture: `docs/art/captures/g41-hud.png`.
 - Who: sonnet/medium. Size: medium. Needs: G10. Shapes as well as colours.
 
-**[ ] G42. Heads turn toward who they hit or who hits them**
+**[x] G42. Heads turn toward who they hit or who hits them**
+- Done 2026-12-18: `content/presentation/head_look.tres`. The turn is subtle; feel not checked.
 - Who: sonnet/high. Size: medium. Needs: G02 (bone-helper order).
 
 **[ ] G43. Speed on your graphics card**

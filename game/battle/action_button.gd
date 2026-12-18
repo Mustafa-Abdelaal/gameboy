@@ -33,7 +33,7 @@ func setup(hud: HudConfig, glyph: Glyph, title: String, hotkey: String) -> void:
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "top", "right", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 10)  # tune-ok
+		margin.add_theme_constant_override("margin_" + side, int(_side_inset() if side in ["left", "right"] else hud.action_padding * 2.0))  # tune-ok
 	add_child(margin)
 	var column := VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -58,9 +58,9 @@ func setup(hud: HudConfig, glyph: Glyph, title: String, hotkey: String) -> void:
 	column.add_child(_detail)
 	_badge = HudKit.label(hud, hotkey, hud.hotkey_font_size, hud.dim_text_color)
 	_badge.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	_badge.offset_left = -(_badge.get_combined_minimum_size().x + 12.0)  # tune-ok
+	_badge.offset_left = -(_badge.get_combined_minimum_size().x + _side_inset())
 	_badge.offset_top = 4.0  # tune-ok
-	_badge.offset_right = -8.0  # tune-ok
+	_badge.offset_right = -_side_inset()
 	_badge.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	add_child(_badge)
 	_apply_styles()
@@ -97,7 +97,7 @@ func show_move(move: MoveData, kind_name: String, usable: bool, selected: bool, 
 
 ## One-line move name, shrunk to the button's inner width (never wrapped or cut mid-word).
 func _fit_name(text: String) -> void:
-	HudKit.fit(_hud, _name, text, _hud.action_font_size, _hud.action_size.x - 20.0 - 8.0)  # tune-ok
+	HudKit.fit(_hud, _name, text, _hud.action_font_size, _hud.action_size.x - _side_inset() * 2.0)  # tune-ok
 
 
 ## The Swap button: no move, only an on/off look.
@@ -124,20 +124,71 @@ func pop_in(delay: float) -> void:
 	tween.tween_property(self, "modulate:a", 1.0, _hud.action_pop_time * 0.6).set_delay(delay)  # tune-ok
 
 
+## The button's box is drawn by _draw() (its own shape per action), so the theme boxes are empty.
 func _apply_styles() -> void:
-	var normal := _style(_hud.action_normal_color, _hud.action_border_color)
-	add_theme_stylebox_override("normal", normal)
-	add_theme_stylebox_override("hover", _style(_hud.action_hover_color, _hud.pip_flash_color))
-	add_theme_stylebox_override("pressed", _style(_hud.action_selected_color, _hud.action_selected_border_color))
-	add_theme_stylebox_override("hover_pressed", _style(_hud.action_selected_color, _hud.action_selected_border_color))
-	add_theme_stylebox_override("disabled", _style(_hud.action_disabled_color, _hud.card_idle_border_color))
-	add_theme_stylebox_override("focus", _style(_hud.action_hover_color, _hud.pip_flash_color))
+	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
+		add_theme_stylebox_override(state, StyleBoxEmpty.new())
 
 
-func _style(bg: Color, border: Color) -> StyleBoxFlat:
-	var style := HudKit.panel_style(_hud, bg, border, 0)
-	style.set_border_width_all(_hud.panel_border_width + 1)  # tune-ok
-	return style
+## How far the contents stay from the left and right edges, so they never cross the outline.
+func _side_inset() -> float:
+	var own := _hud.action_padding * 2.0  # tune-ok
+	match _glyph:
+		Glyph.LIGHT:
+			return _hud.action_slant * 0.5 + _hud.action_padding * 1.5  # tune-ok
+		Glyph.HEAVY:
+			return own + _hud.action_heavy_line_width
+		Glyph.SIGNATURE:
+			return _hud.action_point + _hud.action_padding
+	return own
+
+
+## The outline of this action's shape, pulled `inset` pixels inside the button.
+func outline_points(inset := 0.0) -> PackedVector2Array:
+	var r := Rect2(Vector2.ZERO, size).grow(-inset)
+	var l := r.position.x
+	var t := r.position.y
+	var x := r.end.x
+	var y := r.end.y
+	match _glyph:
+		Glyph.BASIC:
+			var c := float(_hud.panel_cut)
+			return PackedVector2Array([Vector2(l + c, t), Vector2(x, t), Vector2(x, y - c), Vector2(x - c, y), Vector2(l, y), Vector2(l, t + c)])
+		Glyph.LIGHT:
+			var s := _hud.action_slant
+			return PackedVector2Array([Vector2(l + s, t), Vector2(x, t), Vector2(x - s, y), Vector2(l, y)])
+		Glyph.HEAVY:
+			var k := _hud.action_heavy_cut
+			return PackedVector2Array([Vector2(l + k, t), Vector2(x - k, t), Vector2(x, t + k), Vector2(x, y - k), Vector2(x - k, y), Vector2(l + k, y), Vector2(l, y - k), Vector2(l, t + k)])
+		Glyph.SIGNATURE:
+			var p := _hud.action_point
+			var mid := (t + y) / 2.0  # tune-ok
+			return PackedVector2Array([Vector2(l + p, t), Vector2(x - p, t), Vector2(x, mid), Vector2(x - p, y), Vector2(l + p, y), Vector2(l, mid)])
+	return PackedVector2Array([Vector2(l, t), Vector2(x, t), Vector2(x, y), Vector2(l, y)])
+
+
+func _draw() -> void:
+	var fill := _hud.action_normal_color
+	var line := _hud.action_border_color
+	match get_draw_mode():
+		DRAW_DISABLED:
+			fill = _hud.action_disabled_color
+			line = _hud.card_idle_border_color.darkened(0.4)  # tune-ok
+		DRAW_PRESSED, DRAW_HOVER_PRESSED:
+			fill = _hud.action_selected_color
+			line = _hud.action_selected_border_color
+		DRAW_HOVER:
+			fill = _hud.action_hover_color
+			line = _hud.pip_flash_color
+	var width := _hud.action_heavy_line_width if _glyph == Glyph.HEAVY else _hud.action_line_width
+	var points := outline_points(width / 2.0)  # tune-ok
+	draw_colored_polygon(points, fill)
+	points.append(points[0])
+	draw_polyline(points, line, width, true)
+	if _glyph == Glyph.SIGNATURE:
+		var inner := outline_points(width + _hud.action_inner_line_gap)
+		inner.append(inner[0])
+		draw_polyline(inner, line, 1.0, true)  # tune-ok
 
 
 func _make_custom_tooltip(for_text: String) -> Object:

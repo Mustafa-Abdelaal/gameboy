@@ -33,6 +33,7 @@ var autoplay_time_scale := 0.0
 var sim: BattleSim
 var _stage_root: Node3D
 var _default_env: Environment
+var _takeover: TakeoverStage  # the dark, spotlight and wipe of a hero's ultimate
 ## The one owner of the battle's light: blends presets (game/battle/lighting_director.gd).
 var lighting: LightingDirector
 var _default_sun_transform: Transform3D
@@ -149,6 +150,9 @@ func _ready() -> void:
 	lighting = LightingDirector.new()
 	lighting.name = "Lighting"
 	add_child(lighting)
+	_takeover = TakeoverStage.new()
+	_takeover.name = "Takeover"
+	add_child(_takeover)
 	_impact = ImpactFrame.new()
 	_impact.name = "ImpactFrame"
 	_impact.setup(fx, _camera)
@@ -543,6 +547,26 @@ func show_hud() -> void:
 	_hud_was_visible.clear()
 
 
+## The `takeover` cue of a hero's ultimate: the HUD hides, the stage goes dark under a spotlight and the
+## music dips, until `end_takeover` (the move is over) or `_stop_move` (it is broken off).
+func begin_takeover(hero: CombatantView) -> void:
+	if fx.fast or config.ultimate_takeover == null:
+		return
+	hide_hud()
+	_hub.set_ducked(true)
+	_takeover.enter(hero, config.ultimate_takeover, lighting)
+
+
+func end_takeover() -> void:
+	if not _takeover.is_on():
+		return
+	_takeover.leave()
+	var total_shown := _move_total_label.visible  # the move's total came up while the HUD was hidden
+	show_hud()
+	_move_total_label.visible = total_shown
+	_hub.set_ducked(false)
+
+
 ## Developer-mode debug keys for the battle clock: F6 cycles slow motion, F7 pauses, F8 steps one frame.
 func _clock_key(keycode: Key) -> bool:
 	if _clock == null or not AnimationMapStore.developer_mode():
@@ -710,6 +734,7 @@ func _stop_move() -> void:
 	_generation += 1  # stops every animation still playing
 	_clock.end_punch()
 	_cues.clear()
+	_takeover.stop()
 	fx.ult_overlay_out()
 	fx.ult_banner_out()
 	if not _hud_was_visible.is_empty():
@@ -1076,6 +1101,7 @@ func _play(events: Array[BattleEvent]) -> void:
 	await _drain_hits()
 	if gen != _generation:
 		return
+	end_takeover()  # also a move with no blow (a heal), or one cut short
 	if sim.needs_replacement():
 		# Nothing else can run until a back-row hero steps in.
 		if _autoplaying:
@@ -1144,6 +1170,7 @@ func _present(ev: BattleEvent) -> void:
 			await _return_lunger()
 			if gen != _generation:
 				return
+			end_takeover()
 			_sfx(&"turn_start")
 			if ev.source.is_party() and _style_for(ev.source, null).kind == EffectStyle.Kind.GUN:
 				_sfx(&"pistol_reload")  # a pistol hero reloads as the next turn starts
@@ -1159,6 +1186,7 @@ func _present(ev: BattleEvent) -> void:
 			await _return_lunger()
 			if gen != _generation:
 				return
+			end_takeover()
 			_move_total = 0
 			_move_total_label.visible = false
 			if _is_boss(ev.source) and _tele_active:
@@ -1178,6 +1206,10 @@ func _present(ev: BattleEvent) -> void:
 			var played: StringName = &""
 			if views.has(ev.source.key):
 				played = views[ev.source.key].play_attack(is_ult, ev.move.id if ev.move != null else &"", 0, ev.move)
+				for t in ev.targets:  # the head turns to the first opponent hit (look only)
+					if t.is_party() != ev.source.is_party() and views.has(t.key):
+						views[ev.source.key].look_toward(views[t.key].chest_position())
+						break
 				if not (is_ult and ev.source.is_party()):  # a hero's ultimate runs on its own clock
 					_load_marks(ev, played)
 				if is_ult and not ev.source.is_party():
@@ -1391,6 +1423,8 @@ func _present(ev: BattleEvent) -> void:
 				_support_pop(ev.source, "Support!" if not ev.targets.is_empty() else "no target")
 		BattleEvent.Type.BATTLE_ENDED:
 			await _return_lunger()
+			if gen == _generation:
+				end_takeover()
 			while _director.is_holding() and gen == _generation:  # the last kill's move runs out
 				await get_tree().process_frame
 			if gen == _generation and ev.outcome == BattleSim.Outcome.VICTORY and _is_last_fight():
@@ -1450,6 +1484,7 @@ func _present_phase(ev: BattleEvent) -> void:
 	await _return_lunger()
 	if gen != _generation or not views.has(ev.source.key):
 		return
+	end_takeover()  # the boss has a cinematic of its own
 	var view: CombatantView = views[ev.source.key]
 	var look := ev.amount + 1
 	var tint := config.vfx.phase_color

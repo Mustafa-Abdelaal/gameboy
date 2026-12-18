@@ -1,8 +1,8 @@
 class_name TargetMarks
 extends Control
-## Bracket corners drawn around the units an action can hit, so the target is clear at a glance:
-## red corners on the units you may pick, white corners on the one Enter will hit, gold on the
-## one under the mouse. The battle gives it a screen rectangle per unit every frame.
+## Marks drawn around the units an action can hit, so the target is clear at a glance. Enemies get
+## square corners with a down triangle on top; allies get round side arcs with a plus on top. The
+## colour says which one may be picked, which Enter will hit and which is under the mouse. The battle gives it a screen rectangle per unit every frame.
 
 var _hud: HudConfig
 var _marks: Dictionary = {}  # unit key -> Bracket
@@ -27,6 +27,7 @@ func update_marks(rects: Dictionary, colors: Dictionary) -> void:
 		if mark == null:
 			mark = Bracket.new()
 			mark.setup(_hud)
+			mark.ally = not key.begins_with("enemy_")
 			add_child(mark)
 			_marks[key] = mark
 		mark.place(rects[key], colors[key])
@@ -42,10 +43,11 @@ func mark_count() -> int:
 	return _marks.size()
 
 
-## Four L-shaped corners around a rectangle that breathe slowly in and out.
+## One unit's mark around a rectangle; it breathes slowly in and out.
 class Bracket extends Control:
 	var _hud: HudConfig
 	var _color := Color(1, 1, 1, 1)
+	var ally := false
 	var breathe := 0.0:
 		set(v):
 			breathe = v
@@ -77,6 +79,15 @@ class Bracket extends Control:
 		var selected := _color.is_equal_approx(_hud.bracket_picked_color)
 		var arm := _hud.bracket_selected_length if selected else _hud.bracket_length
 		var w := _hud.bracket_selected_width if selected else _hud.bracket_width
+		var color := _color
+		if ally and color.is_equal_approx(_hud.bracket_valid_color):
+			color = _hud.bracket_ally_color
+		var sign_size := _hud.bracket_sign_size
+		var mark := Vector2(rect.get_center().x, rect.position.y - _hud.bracket_sign_gap - sign_size / 2.0)  # tune-ok
+		if ally:
+			_draw_ally(rect, mark, sign_size, color, w)
+			return
+		draw_colored_polygon(PackedVector2Array([mark + Vector2(-sign_size, -sign_size) / 2.0, mark + Vector2(sign_size, -sign_size) / 2.0, mark + Vector2(0, sign_size / 2.0)]), color)  # tune-ok
 		var corners := [
 			[rect.position, Vector2(1, 0), Vector2(0, 1)],
 			[rect.position + Vector2(rect.size.x, 0), Vector2(-1, 0), Vector2(0, 1)],
@@ -84,5 +95,15 @@ class Bracket extends Control:
 			[rect.position + Vector2(0, rect.size.y), Vector2(1, 0), Vector2(0, -1)]]
 		for corner in corners:
 			var origin: Vector2 = corner[0]
-			draw_line(origin, origin + corner[1] * arm, _color, w, true)
-			draw_line(origin, origin + corner[2] * arm, _color, w, true)  # tune-ok
+			draw_line(origin, origin + corner[1] * arm, color, w, true)
+			draw_line(origin, origin + corner[2] * arm, color, w, true)  # tune-ok
+
+	## A round arc on each side (an oval as tall as the rectangle) and a plus above.
+	func _draw_ally(rect: Rect2, mark: Vector2, sign_size: float, color: Color, w: float) -> void:
+		var half := deg_to_rad(_hud.bracket_arc_degrees)
+		var radius := rect.size.y / 2.0 / sin(half)  # tune-ok
+		var reach := Vector2(radius - rect.size.x / 2.0, 0)  # tune-ok
+		draw_arc(rect.get_center() + reach, radius, PI - half, PI + half, 32, color, w, true)  # tune-ok
+		draw_arc(rect.get_center() - reach, radius, -half, half, 32, color, w, true)  # tune-ok
+		draw_line(mark - Vector2(sign_size / 2.0, 0), mark + Vector2(sign_size / 2.0, 0), color, w, true)  # tune-ok
+		draw_line(mark - Vector2(0, sign_size / 2.0), mark + Vector2(0, sign_size / 2.0), color, w, true)  # tune-ok

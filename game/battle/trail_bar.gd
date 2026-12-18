@@ -67,14 +67,12 @@ func set_value(value: float, max_v: float) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), _back_color)
-	var trail_w := size.x * clampf(trail / max_value, 0.0, 1.0)
-	var fill_w := size.x * clampf(fill / max_value, 0.0, 1.0)
-	draw_rect(Rect2(0, 0, trail_w, size.y), _hud.hp_trail_color)
+	_draw_slab(1.0, _back_color)  # tune-ok
+	_draw_slab(trail / max_value, _hud.hp_trail_color)
 	var color := _fill_color
 	if _low_warning and fill / max_value <= _hud.hp_low_share:
 		color = _hud.hp_low_color
-	draw_rect(Rect2(0, 0, fill_w, size.y), color)
+	_draw_slab(fill / max_value, color)
 	if font_size > 0:
 		var text := "%d / %d" % [int(round(_target)), int(max_value)]
 		var font := get_theme_default_font()
@@ -82,3 +80,12 @@ func _draw() -> void:
 		var at := Vector2((size.x - text_size.x) / 2.0, (size.y + text_size.y) / 2.0 - font.get_descent(font_size))  # tune-ok
 		draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, _hud.outline_size, _hud.outline_color)
 		draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, _hud.text_color)
+
+
+## A slanted slab filling `share` of the bar from the left.
+func _draw_slab(share: float, color: Color) -> void:
+	var slant := minf(_hud.hp_bar_slant, size.y)
+	var width := (size.x - slant) * clampf(share, 0.0, 1.0)
+	if width < 1.0:  # tune-ok
+		return
+	draw_colored_polygon(PackedVector2Array([Vector2(slant, 0), Vector2(slant + width, 0), Vector2(width, size.y), Vector2(0, size.y)]), color)

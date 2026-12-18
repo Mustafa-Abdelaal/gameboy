@@ -77,6 +77,16 @@ extends Resource
 @export var hp_trail_time: float
 @export var hp_low_share: float
 @export var hp_low_color: Color
+## HP bars are slanted slabs: how far (pixels) the top edge leans right of the bottom edge.
+@export var hp_bar_slant: float
+## Shield layers are a row of shield-shaped pips: one pip's size, the gap, and their colours.
+@export var layer_pip_size: Vector2
+@export var layer_pip_gap: float
+@export var layer_full_color: Color
+@export var layer_empty_color: Color
+## Energy is a ring cut into this many blocks, with this gap (degrees) between them.
+@export var energy_segments: int
+@export var energy_segment_gap_degrees: float
 
 @export_group("Action bar")
 @export var action_size: Vector2
@@ -101,6 +111,17 @@ extends Resource
 @export var cost_gain_color: Color
 @export var tooltip_width: float
 @export var tooltip_font_size: int
+## Each action has its own outline: basic a slab with two small cuts (panel_cut), light a leaning
+## parallelogram, heavy a deep-cut octagon, ultimate pointed sides with a double line, swap a plain box.
+@export var action_slant: float
+@export var action_heavy_cut: float
+@export var action_point: float
+## Gap between the outline and the button's contents, on top of the shape's own inset.
+@export var action_padding: float
+@export var action_line_width: float
+@export var action_heavy_line_width: float
+## Gap between the ultimate's outer and inner line.
+@export var action_inner_line_gap: float
 
 @export_group("Skill points")
 @export var pip_size: float
@@ -132,6 +153,14 @@ extends Resource
 @export var bracket_valid_color: Color
 @export var bracket_picked_color: Color
 @export var bracket_hover_color: Color
+## Enemy marks are square corners with a down triangle on top; ally marks are two round side
+## arcs with a plus on top, in this colour while the ally is only selectable.
+@export var bracket_ally_color: Color
+## Size (pixels) of the triangle or plus above the mark, and its gap to the rectangle.
+@export var bracket_sign_size: float
+@export var bracket_sign_gap: float
+## Half the angle (degrees) each ally side arc covers.
+@export var bracket_arc_degrees: float
 @export var plate_width: float
 @export var plate_top: float
 @export var plate_name_font_size: int

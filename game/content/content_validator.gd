@@ -50,6 +50,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_stage(res, problems)
 		elif res is LightingPreset:
 			_check_lighting(res, problems)
+		elif res is UltimateTakeover:
+			_check_takeover(res, problems)
 		elif res is RunConfig:
 			_check_run(res, problems)
 		elif res is MetaConfig:
@@ -255,6 +257,24 @@ static func _check_lighting(c: LightingPreset, problems: PackedStringArray) -> v
 			problems.append("%s: %s must be a number of 0 or more" % [label, field])
 	if c.agx_white <= 0.0 or c.agx_contrast <= 0.0:
 		problems.append("%s: agx_white and agx_contrast must be above 0" % label)
+
+
+static func _check_takeover(c: UltimateTakeover, problems: PackedStringArray) -> void:
+	var label := _label(c)
+	if c.id.is_empty():
+		problems.append("%s: needs an id" % label)
+	if c.lighting == null:
+		problems.append("%s: needs a lighting preset (the dark)" % label)
+	for field in [&"spot_height", &"spot_radius", &"land_seconds", &"fade_seconds", &"wipe_seconds", &"wipe_width"]:
+		if not c.get(field) > 0.0:
+			problems.append("%s: %s must be above 0" % [label, field])
+	for field in [&"spot_energy", &"beam_top_radius", &"land_delay", &"wipe_edge_width"]:
+		if not c.get(field) >= 0.0:
+			problems.append("%s: %s must be 0 or more" % [label, field])
+	if not (c.pool_soft_start >= 0.0 and c.pool_soft_start < 1.0):
+		problems.append("%s: pool_soft_start must be 0 or more and below 1" % label)
+	if not (c.beam_top_strength >= 0.0 and c.beam_top_strength <= 1.0):
+		problems.append("%s: beam_top_strength must be between 0 and 1" % label)
 
 
 static func _check_endless(c: EndlessConfig, problems: PackedStringArray) -> void:
@@ -905,3 +925,5 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		problems.append("%s: actor_pop_scale must be above 0; actor_fade_time must not be negative" % _label(p))
 	if p.camera_rig == null:
 		problems.append("%s: camera_rig (the named camera shots) is missing" % _label(p))
+	if p.ultimate_takeover == null:
+		problems.append("%s: ultimate_takeover is missing" % _label(p))

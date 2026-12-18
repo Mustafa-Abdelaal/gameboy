@@ -145,6 +145,8 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 			out.append("presentation %s: default_hero_style / default_enemy_style missing" % cfg.id)
 	for res in registry.all_of(&"MotionSmoothing"):
 		out.append_array((res as MotionSmoothing).validate())
+	for res in registry.all_of(&"HeadLookConfig"):
+		out.append_array((res as HeadLookConfig).validate())
 	for res in registry.all_of(&"ClipMarks"):
 		for p in (res as ClipMarks).validate():
 			out.append(p)

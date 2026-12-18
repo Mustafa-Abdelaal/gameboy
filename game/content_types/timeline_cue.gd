@@ -13,11 +13,11 @@ enum Scope {
 
 ## The kinds CuePlayer can run. Anything else is skipped with one warning (validator: a warning too).
 const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off", &"tell",
-		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing"]
+		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover"]
 
 ## The kinds that make up an ultimate's opening. They need no target, and only the opening of a timeline
 ## with `hits_in_turn` plays them.
-const OPENING_KINDS: Array[StringName] = [&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing"]
+const OPENING_KINDS: Array[StringName] = [&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover"]
 
 ## The names a kind accepts, as a pair where the second undoes the first. Any other kind takes any name.
 const PAIRS := {
@@ -33,7 +33,8 @@ const PAIRS := {
 ## A name the kind understands: the shot (camera_shot) or the move (camera_move) of the CameraRig, a named effect (vfx; empty = the style's
 ## own hit effect), a sound key (sfx; empty = the style's hit sound), the named effect whose colour and size the wind-up glow takes (tell), the ease (travel: out, in,
 ## in_out, linear; empty = out). Overlay (the dim and lines), banner (the hero's name), hud and duck (quieter
-## music) take one of the names in `PAIRS`; charge, burst and swing (the attacker's swing sound) take none.
+## music) take one of the names in `PAIRS`; charge, burst and swing (the attacker's swing sound) take none,
+## nor does takeover (dark stage, spotlight, wipe, no HUD, quieter music): the battle ends it when the move is over.
 @export var name: StringName
 ## A feedback tier (light, heavy, crit, kill, ultimate) for hitstop and shake. Empty = the tier
 ## of the hit itself, so a crit hits harder than a plain blow.

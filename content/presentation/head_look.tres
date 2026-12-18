@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="HeadLookConfig" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/head_look_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"head_look"
+head_bones = Array[StringName]([&"Head", &"head"])
+weight = 0.85
+max_yaw_degrees = 35.0
+max_pitch_degrees = 12.0
+give_up_degrees = 120.0
+blend_in = 0.25
+hold = 0.7
+blend_out = 0.45

@@ -70,7 +70,7 @@ func setup(camera: Camera3D, config: BattlePresentationConfig) -> void:
 		_cine_rect = _make_overlay(4)  # tune-ok
 		_lines_rect = _make_overlay(4)  # tune-ok
 		var layer := CanvasLayer.new()
-		layer.layer = 5  # tune-ok: above the 3D view, below nothing important  # tune-ok
+		layer.layer = 6  # draw order: the screen flash, over the takeover's wipe (5)  # tune-ok
 		add_child(layer)
 		_flash_rect = ColorRect.new()
 		_flash_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -78,7 +78,7 @@ func setup(camera: Camera3D, config: BattlePresentationConfig) -> void:
 		_flash_rect.color = Color.TRANSPARENT
 		layer.add_child(_flash_rect)
 		var banner_layer := CanvasLayer.new()
-		banner_layer.layer = 6  # tune-ok
+		banner_layer.layer = 7  # draw order: the name banner, over the flash  # tune-ok
 		add_child(banner_layer)
 		_banner_bar = ColorRect.new()
 		_banner_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE

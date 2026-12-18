@@ -63,10 +63,13 @@ func setup(combatant: Combatant, presentation: BattlePresentationConfig, hotkey 
 	_pill.add_theme_color_override("font_pressed_color", _hud.outline_color)
 	_pill.add_theme_color_override("font_disabled_color", _hud.dim_text_color)
 	var pill_style := HudKit.panel_style(_hud, presentation.ult_ready_color, _hud.pip_flash_color, 2)  # tune-ok
+	_point(pill_style)
 	_pill.add_theme_stylebox_override("normal", pill_style)
 	_pill.add_theme_stylebox_override("hover", pill_style)
 	_pill.add_theme_stylebox_override("pressed", pill_style)
-	_pill.add_theme_stylebox_override("disabled", HudKit.panel_style(_hud, _hud.ring_empty_color, _hud.card_idle_border_color, 2))  # tune-ok
+	var off_style := HudKit.panel_style(_hud, _hud.ring_empty_color, _hud.card_idle_border_color, 2)  # tune-ok
+	_point(off_style)
+	_pill.add_theme_stylebox_override("disabled", off_style)
 	_pill.pressed.connect(func() -> void: pressed.emit())
 	_pill.visible = false
 	_ring.add_child(_pill)
@@ -89,6 +92,11 @@ func setup(combatant: Combatant, presentation: BattlePresentationConfig, hotkey 
 	set_hp(unit.hp, unit.max_hp)
 	set_energy(unit.energy, unit.max_energy, false)
 	_apply_style()
+
+
+## The ultimate's shape, the same as its action button: pointed left and right ends.
+func _point(style: StyleBoxFlat) -> void:
+	style.set_corner_radius_all(int(_hud.ult_pill_size.y / 2.0))  # tune-ok
 
 
 ## Back-row look: a smaller card (size and font from the presentation config), no portrait.
@@ -244,9 +252,15 @@ class EnergyRing extends Control:
 		var ring_radius := radius + _hud.card_ring_width / 2.0 + 2.0  # tune-ok
 		if _ready:
 			draw_arc(center, ring_radius + _hud.ult_glow_width * 0.5, 0.0, TAU, 48, Color(_ready_color, 0.25 + 0.5 * glow), _hud.ult_glow_width * (1.0 + glow * 0.5), true)  # tune-ok
-		draw_arc(center, ring_radius, 0.0, TAU, 48, _hud.ring_empty_color, _hud.card_ring_width, true)  # tune-ok
-		if share > 0.0:
-			draw_arc(center, ring_radius, -PI / 2.0, -PI / 2.0 + TAU * share, 48, _ready_color if _ready else _color_ring, _hud.card_ring_width, true)  # tune-ok
+		# Energy is cut into blocks, so it never reads like the HP bar; a block fills part by part.
+		var block := TAU / _hud.energy_segments
+		var gap := deg_to_rad(_hud.energy_segment_gap_degrees)
+		for i in _hud.energy_segments:
+			var from := -PI / 2.0 + i * block + gap / 2.0  # tune-ok
+			draw_arc(center, ring_radius, from, from + block - gap, 8, _hud.ring_empty_color, _hud.card_ring_width, true)  # tune-ok
+			var part := clampf(share * _hud.energy_segments - i, 0.0, 1.0)
+			if part > 0.0:
+				draw_arc(center, ring_radius, from, from + (block - gap) * part, 8, _ready_color if _ready else _color_ring, _hud.card_ring_width, true)  # tune-ok
 		draw_circle(center, radius, _portrait.darkened(0.25))  # tune-ok
 		if _texture != null:
 			draw_texture_rect(_texture, Rect2(center - Vector2.ONE * radius, Vector2.ONE * radius * 2.0), false)  # tune-ok
