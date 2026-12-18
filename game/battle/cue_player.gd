@@ -32,6 +32,7 @@ var _tl: MoveTimeline
 var _action: BattleEvent
 var _clip: StringName
 var _use_clip := false  # contact times come from the clip's marks (else from the frame numbers)
+var _warped := false  # the clip runs on the sheet's time (MoveTimeline.fit_clip)
 var _contacts := PackedFloat32Array()  # second of each hit's contact on the move clock
 var _stamps := PackedFloat32Array()  # game time each contact was seen at, -1 = not yet
 var _t := 0.0  # game seconds since this node started (frozen in pause, scaled in slow motion)
@@ -97,6 +98,27 @@ static func schedule(timeline: MoveTimeline, contacts: PackedFloat32Array) -> Ar
 	return out
 
 
+## The time map that fits a clip into a `fit_clip` timeline: `marks` are the seconds into the clip
+## of each blow, `times` the seconds into the move they must land at. The wind-up creeps (the readable
+## hold), then the strike runs into the first blow, starting late in a long clip so it never has to go
+## faster than `strike_max_rate`; a long wait between blows is jumped over. See CombatantView.warp_clip.
+static func fit_keys(timeline: MoveTimeline, marks: PackedFloat32Array, times: PackedFloat32Array) -> PackedVector2Array:
+	var first := times[0]
+	var windup := minf(timeline.beat_seconds(&"wind-up", 0.0), first)
+	var creep := windup * timeline.windup_rate
+	var start := maxf(marks[0] - creep - (first - windup) * timeline.strike_max_rate, 0.0)
+	var held := start + minf(creep, maxf(marks[0] - start, 0.0) * windup / first)
+	var keys := PackedVector2Array([Vector2(0.0, start), Vector2(windup, held), Vector2(first, marks[0])])
+	var follow := seconds(timeline.follow_through_frames, timeline.fps)
+	for i in range(1, mini(marks.size(), times.size())):
+		var gap := times[i] - times[i - 1]
+		if marks[i] - marks[i - 1] > gap * timeline.strike_max_rate and follow < gap:
+			keys.append(Vector2(times[i - 1] + follow, marks[i - 1] + follow))
+			keys.append(Vector2(times[i - 1] + follow, marks[i] - (gap - follow) * timeline.strike_max_rate))
+		keys.append(Vector2(times[i], marks[i]))
+	return keys
+
+
 # --- Starting and stopping a move ----------------------------------------------
 
 ## The timeline this ACTION_USED event plays with, or null (then the old attack path runs).
@@ -106,7 +128,7 @@ func timeline_for(ev: BattleEvent) -> MoveTimeline:
 		return null
 	if ev.move.kind == MoveData.Kind.ULTIMATE and not ev.source.is_party():
 		return null
-	return Content.registry.timeline_for(ev.source.skin, ev.move)
+	return Content.registry.timeline_for(ev.source.skin, ev.move, not ev.source.is_party())
 
 
 ## Starts a move: the clip `clip` of the attacker has just started playing.
@@ -125,6 +147,11 @@ func begin(ev: BattleEvent, timeline: MoveTimeline, clip: StringName) -> void:
 		gap = Content.registry.clip_marks_gap(view.holder_id(), clip)
 	_use_clip = not marks.is_empty()
 	_contacts = contact_times(timeline, ev.move.hit_count(), marks, view.clip_length(clip), gap)
+	_warped = timeline.fit_clip and _use_clip
+	if _warped:  # the clip is fitted to the sheet, not the sheet to the clip
+		var at_frames := contact_times(timeline, ev.move.hit_count(), PackedFloat32Array(), 0.0, 0.0)
+		view.warp_clip(clip, fit_keys(timeline, _contacts, at_frames))
+		_contacts = at_frames
 	_stamps = PackedFloat32Array()
 	_stamps.resize(_contacts.size())
 	_stamps.fill(-1.0)
@@ -204,7 +231,7 @@ func _clock() -> float:
 	var view = _b.views.get(_action.source.key)
 	if view == null or not is_instance_valid(view):
 		return INF
-	return view.clip_position(_clip)
+	return view.warp_time(_clip) if _warped else view.clip_position(_clip)
 
 
 # --- Playing the hits -----------------------------------------------------------
@@ -313,6 +340,8 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 	match cue.kind:
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing":
 			_open(cue, ev, actor)
+		&"tell":
+			_tell(cue, actor)
 		&"travel":
 			await _travel(cue, ev, idx, actor, target)
 		&"return":
@@ -329,7 +358,7 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			else:
 				_b._sfx(cue.name)
 		&"flash":
-			await target.flash(AnimationResolver.event_context(ev), _b._hit_tier(ev, ev.move)).finished
+			await target.flash(AnimationResolver.event_context(ev), _b._hit_tier(ev, ev.move), _b._flash_share(ev.target)).finished
 		&"number":
 			_b._show_damage(ev)
 		&"camera_shot":
@@ -344,6 +373,14 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			if not _warned.has(cue.kind):
 				_warned[cue.kind] = true
 				push_warning("move timeline: unknown cue kind '%s', skipped" % cue.kind)
+
+
+## The wind-up warning on the attacker: the named effect's colour and size, gathering until the blow.
+func _tell(cue: TimelineCue, actor: CombatantView) -> void:
+	var vfx: VfxConfig = _b.config.vfx
+	var style: EffectStyle = vfx.named_effects.get(cue.name)
+	if style != null:
+		_b.fx.windup_tell(style, actor.global_position, actor.chest_position(), seconds(-cue.frame, _tl.fps))
 
 
 ## Who a cue is aimed at: the target of a blow; for the opening, which has no blow yet, the move's first
@@ -459,4 +496,4 @@ func _vfx(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, target: Comba
 		weight = EffectsPlayer.Weight.ULTIMATE
 	elif ev.move != null and ev.move.kind == MoveData.Kind.HEAVY:
 		weight = EffectsPlayer.Weight.HEAVY
-	await _b.fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0), cue.own_shake, not _b._wants_impact(ev))
+	await _b.fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0), cue.own_shake, not _b._wants_impact(ev), _b._hit_size(ev.target))

@@ -48,6 +48,10 @@ var _glow_light: OmniLight3D
 var _wobble: Tween
 var _smooth: MotionSmoothing  # blend times, interpolation, easing, hit-stop (content/animation_map/motion_smoothing.tres)
 var _inertia: PoseInertializer  # the clip switch fade (bone helper), or null when off or no skeleton
+var _warp_clip := ""  # the clip `_warp_keys` maps
+var _warp_keys := PackedVector2Array()  # see warp_clip(); empty = the clip plays at its own pace
+var _warp_t := 0.0  # seconds since the warped move began, on this fighter's clock
+var _readying := false  # in the ready pose or its loop (begin_ready)
 var _queued_switch := false  # a queued clip took over last tick: tell the fade again this tick
 ## Set by the battle before setup(), for dust and similar bursts.
 var fx: EffectsPlayer
@@ -447,6 +451,7 @@ func _has_clip(kind: StringName) -> bool:
 
 
 func _play_idle() -> void:
+	_readying = false
 	if _has_clip(&"idle"):
 		_anim.play(_clips[&"idle"])
 		_switch_started()
@@ -460,6 +465,8 @@ func _play_once(kind: StringName) -> void:
 
 
 func _play_clip(clip: StringName, kind: StringName = &"attack", then: StringName = &"") -> void:
+	_warp_keys = PackedVector2Array()  # any new clip plays at its own pace
+	_readying = false
 	# No stop() here: in Godot 4.8 it switches the old clip off, and play() then has nothing to
 	# blend from, so every clip snapped in. play() clears the old queue by itself.
 	var again := _anim.current_animation == String(clip)
@@ -472,7 +479,57 @@ func _play_clip(clip: StringName, kind: StringName = &"attack", then: StringName
 		_anim.queue(then)  # a stagger: the loop clip follows, not the idle
 	elif _has_clip(&"idle"):
 		_set_blend(&"idle")  # the settle back to idle
+		var recover := _existing_clip(_skin.recover_clip(clip)) if _skin != null else &""
+		if recover != &"":
+			_anim.get_animation(recover).loop_mode = Animation.LOOP_NONE
+			_anim.queue(recover)
 		_anim.queue(_clips[&"idle"])
+
+
+## Plays the clip that has just started on a time map instead of at its own pace (MoveTimeline
+## `fit_clip`). Each key is (seconds since the move began, seconds into the clip), in time order; two
+## keys at the same time are a jump in the clip, which the clip switch fade smooths. After the last
+## key the clip runs at its own pace. No-op when `clip` is not the playing one.
+func warp_clip(clip: StringName, keys: PackedVector2Array) -> void:
+	if _anim == null or _anim.current_animation != String(clip) or keys.size() < 2:  # tune-ok
+		return
+	_warp_clip = String(clip)
+	_warp_keys = keys
+	_warp_t = 0.0
+	_anim.seek(keys[0].y, false)
+
+
+## Seconds since the warped move began, or INF once its clip has ended or was replaced.
+func warp_time(clip: StringName) -> float:
+	if _warp_keys.is_empty() or _anim == null or _anim.current_animation != String(clip):
+		return INF
+	return _warp_t
+
+
+## The second of the clip a warp shows `t` seconds into the move.
+static func warp_at(keys: PackedVector2Array, t: float) -> float:
+	for i in range(1, keys.size()):
+		if t < keys[i].x:
+			var a := keys[i - 1]
+			return lerpf(a.y, keys[i].y, clampf((t - a.x) / (keys[i].x - a.x), 0.0, 1.0))
+	var last := keys[keys.size() - 1]
+	return last.y + (t - last.x)
+
+
+func _advance_warped(step: float) -> void:
+	var t := _warp_t + step
+	var to := warp_at(_warp_keys, t)
+	var jumped := false
+	for i in range(1, _warp_keys.size()):
+		if _warp_keys[i].x == _warp_keys[i - 1].x and _warp_t < _warp_keys[i].x and t >= _warp_keys[i].x:
+			jumped = true
+	_warp_t = t
+	if jumped:
+		_anim.seek(to, false)
+		_switch_started()
+		_anim.advance(0.0)
+	else:
+		_anim.advance(maxf(to - _anim.current_animation_position, 0.0))
 
 
 ## Sets the blend time the next clip change uses, from the transition kind (data, not code).
@@ -482,8 +539,8 @@ func _set_blend(kind: StringName) -> void:
 		_anim.playback_default_blend_time = 0.0 if _inertia != null else _smooth.blend_for(kind)
 
 
-## Tells the clip switch fade that the AnimationPlayer just changed clips. `settle` = the queued
-## idle took over after a move (the only queued clip).
+## Tells the clip switch fade that the AnimationPlayer just changed clips. `settle` = a queued
+## clip took over by itself (the idle or a recover clip after a move, a ready or stagger loop).
 func _switch_started(settle := false) -> void:
 	if not settle:
 		_queued_switch = false  # a new clip (a hit, say) replaced the idle handover: no settle fade
@@ -600,6 +657,31 @@ func play_moment(moment: StringName) -> bool:
 	return true
 
 
+## The unit's turn starts: its ready moment once, then ready_loop until another clip or end_ready().
+## False when the skin does not have both clips.
+func begin_ready() -> bool:
+	if _readying:
+		return true
+	var start := moment_clip(&"ready")
+	var loop := moment_clip(&"ready_loop")
+	if start == &"" or loop == &"":
+		return false
+	if _face != null:
+		_face.on_moment(&"ready")
+	_anim.get_animation(start).loop_mode = Animation.LOOP_NONE
+	_anim.get_animation(loop).loop_mode = Animation.LOOP_LINEAR
+	_play_clip(start, &"attack", loop)
+	_readying = true
+	return true
+
+
+## The turn passed without a move (skipped, swapped out): from the ready pose back to idle.
+## No-op when the unit is not in it.
+func end_ready() -> void:
+	if _readying:
+		_play_idle()
+
+
 ## A stagger begins: stagger_start once, then stagger_loop until end_stagger(). False when the skin has neither clip.
 func begin_stagger() -> bool:
 	var start := moment_clip(&"stagger_start")
@@ -705,11 +787,14 @@ func tick(dt: float) -> void:
 		_queued_switch = false
 		_switch_started(true)  # the queued clip's first pose arrives in this advance (see below)
 	var clip_before := _anim.current_animation
-	_anim.advance(step)
+	if not _warp_keys.is_empty() and _anim.current_animation == _warp_clip:
+		_advance_warped(step)
+	else:
+		_anim.advance(step)
 	if _face != null:
 		_face.tick(step)  # right after the body clip, before the skeleton's own advance
 	if _anim.current_animation != clip_before:
-		# A queued clip (the settle back to idle) took over inside advance(). Godot names it at
+		# A queued clip (the idle, a recover clip, a loop) took over inside advance(). Godot names it at
 		# once but still shows the old clip's last pose this frame; its own pose comes with the
 		# next advance. Fade from both frames: the second one holds the real gap.
 		_switch_started(true)
@@ -983,7 +1068,7 @@ func move_to(target: Vector3, duration: float, ease_name: StringName = &"") -> T
 ## The target's hit flash. `tier` (FeedbackLibrary.Tier) picks how white it goes and how many frames
 ## it holds and fades (feedback.tres); no tier = light. The flash tween is not a movement tween, so a
 ## hit-stop does not freeze it: its hold plays out during the freeze.
-func flash(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT) -> Tween:
+func flash(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT, share := 1.0) -> Tween:
 	var tween := create_tween()
 	var lib: FeedbackLibrary = _config.feedback
 	# Fallback values, used only when no feedback.tres is loaded.
@@ -1006,6 +1091,10 @@ func flash(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT) ->
 		strength = FlashLimiter.soft(lib.flash_repeat_strength if lib != null else 0.0)
 		alpha *= strength
 		bright = 1.0  # an HDR white would still look white at a low alpha
+	if share < 1.0:  # a toned-down flash (VfxConfig.hero_hit_flash)
+		strength *= share
+		alpha *= share
+		bright = 1.0
 	var hot := Color(_config.hit_flash_color.r * bright, _config.hit_flash_color.g * bright, _config.hit_flash_color.b * bright)
 	if _material == null:
 		play_hit(hit_info, tier)
@@ -1112,6 +1201,7 @@ func play_defeat(hit_info: Dictionary = {}) -> Tween:
 	if mapped_death != &"" or _has_clip(&"defeat"):
 		var clip: StringName = mapped_death if mapped_death != &"" else _clips[&"defeat"]
 		_set_blend(&"defeat")
+		_readying = false
 		_anim.play(clip)
 		_switch_started()
 		_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE

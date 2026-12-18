@@ -164,7 +164,8 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Do: two or three moves each, built from effects that already exist, matched to the clips they have. Two layers each, so the stagger happens on screen.
 - Done when: the validator passes and an automatic battle finishes without errors.
 
-**[ ] G19. Enemy turns**
+**[x] G19. Enemy turns**
+- Done 2026-12-18: `timelines/enemy_{melee,ranged,area}.tres`, red wind-up glow, camera from the hero's side, card shake; turns 1.2 to 1.43 s. Lunges stop halfway; area attacks keep the wide shot; the Horned heavy was not seen on screen. Strip: `docs/art/captures/g19-enemy-turn.png`.
 - Who: sonnet/high. Size: large. Needs: G18, G14.
 - Do: a short wind-up you can read (looks only), the attack clip, the camera from the hero's side, the hit effect, the hero reacts and their card shakes. A turn takes 1.2 to 1.5 s.
 

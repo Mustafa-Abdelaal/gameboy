@@ -3,10 +3,13 @@
 [ext_resource type="Script" path="res://game/content_types/vfx_config.gd" id="1_vfx"]
 
 [ext_resource type="Resource" path="res://content/presentation/styles/boss_break.tres" id="2_break"]
+[ext_resource type="Resource" path="res://content/presentation/styles/enemy_windup.tres" id="4_tell"]
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_light_collapse.tres" id="3_wlc"]
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_heavy_well.tres" id="4_whw"]
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_heavy_burst.tres" id="5_whb"]
 [ext_resource type="Resource" path="res://content/presentation/number_look.tres" id="90_numbers"]
+[ext_resource type="Resource" path="res://content/presentation/styles/alice_gather.tres" id="6_ag"]
+[ext_resource type="Resource" path="res://content/presentation/styles/alice_gather_big.tres" id="7_agb"]
 
 [resource]
 script = ExtResource("1_vfx")
@@ -22,6 +25,8 @@ shake_share_cap = 0.5
 hit_lines_alpha = 0.3
 hit_lines_time = 0.18
 hit_lines_count = 70.0
+hero_hit_size = 0.35
+hero_hit_flash = 0.3
 crit_core_color = Color(1, 1, 0.8, 1)
 crit_flash_alpha = 0.5
 crit_flash_time = 0.12
@@ -190,6 +195,9 @@ shadow_alpha = 0.4
 named_effects = {
 &"boss_break": ExtResource("2_break"),
 &"welt_gravity_collapse": ExtResource("3_wlc"),
+&"enemy_windup": ExtResource("4_tell"),
 &"welt_gravity_well": ExtResource("4_whw"),
-&"welt_gravity_burst": ExtResource("5_whb")
+&"welt_gravity_burst": ExtResource("5_whb"),
+&"alice_gather": ExtResource("6_ag"),
+&"alice_gather_big": ExtResource("7_agb")
 }

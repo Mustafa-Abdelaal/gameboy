@@ -172,6 +172,11 @@ func set_active_card(key: String) -> void:
 		_cards[card_key].set_active(card_key == key)
 
 
+func shake_card(unit: Combatant, heavy: bool) -> void:
+	if _cards.has(unit.key):
+		_cards[unit.key].shake(heavy)
+
+
 func set_card_hp(unit: Combatant, hp: int) -> void:
 	if _cards.has(unit.key):
 		_cards[unit.key].set_hp(hp, unit.max_hp)

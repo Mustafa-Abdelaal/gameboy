@@ -8,6 +8,9 @@ extends Resource
 
 @export var id: StringName
 @export var timelines: Dictionary = {}
+## Enemies' attacks by delivery (melee, projectile, area, magic), so their turn is timed apart from a
+## hero's. A delivery with no entry falls back to `timelines`.
+@export var enemy_timelines: Dictionary = {}
 
 
 static func archetype_of(move: MoveData) -> StringName:
@@ -25,6 +28,16 @@ func for_move(move: MoveData) -> MoveTimeline:
 	return found
 
 
+## The timeline for an enemy using `move`.
+func for_enemy_move(move: MoveData) -> MoveTimeline:
+	if move == null:
+		return null
+	var found = enemy_timelines.get(move.delivery_name())
+	if found == null:
+		found = enemy_timelines.get(String(move.delivery_name()))
+	return found as MoveTimeline if found != null else for_move(move)
+
+
 ## The timeline for `archetype`, or null.
 func for_archetype(archetype: StringName) -> MoveTimeline:
 	var found = timelines.get(archetype)
@@ -35,6 +48,9 @@ func for_archetype(archetype: StringName) -> MoveTimeline:
 
 func validate() -> PackedStringArray:
 	var out := PackedStringArray()
+	for key in enemy_timelines:
+		if not enemy_timelines[key] is MoveTimeline or not MoveData.DELIVERY_NAMES.has(StringName(key)):
+			out.append("enemy timeline '%s' must be a delivery name mapped to a MoveTimeline" % key)
 	for key in timelines:
 		if not timelines[key] is MoveTimeline:
 			out.append("%s is not a MoveTimeline" % key)

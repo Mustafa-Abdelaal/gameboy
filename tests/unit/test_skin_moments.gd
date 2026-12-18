@@ -85,3 +85,48 @@ func test_no_stagger_clips_leave_the_unit_alone() -> void:
 	assert_bool(view.begin_stagger()).is_false()
 	view.end_stagger()
 	assert_str(view._anim.current_animation).is_equal(before)
+
+
+func test_ready_plays_then_loops_and_end_ready_goes_back_to_idle() -> void:
+	var view := _view()
+	var idle := String(view._anim.current_animation)
+	assert_bool(view.begin_ready()).is_true()
+	assert_str(view._anim.current_animation).is_equal("imported/Ani_Skill01_Ready")
+	assert_str(view._anim.get_queue()[0]).is_equal("imported/Ani_Skill01_Ready_Loop")
+	view.end_ready()
+	assert_str(view._anim.current_animation).is_equal(idle)
+
+
+func test_end_ready_leaves_a_move_that_replaced_the_ready_pose_alone() -> void:
+	var view := _view()
+	view.begin_ready()
+	view.play_hit({}, FeedbackLibrary.Tier.LIGHT)
+	view.end_ready()
+	assert_str(view._anim.current_animation).is_equal("imported/Ani_Hit_L")
+
+
+func test_a_skin_without_a_ready_loop_stays_in_idle() -> void:
+	var skin := (load(WELT_SKIN) as SkinData).duplicate() as SkinData
+	skin.moments = {&"ready": &"imported/Ani_Skill01_Ready"}
+	var view := _view(skin)
+	var idle := String(view._anim.current_animation)
+	assert_bool(view.begin_ready()).is_false()
+	assert_str(view._anim.current_animation).is_equal(idle)
+
+
+func test_a_move_with_a_recover_clip_queues_it_before_the_idle() -> void:
+	var skin := (load(WELT_SKIN) as SkinData).duplicate() as SkinData
+	skin.recover_clips = {&"imported/Ani_Hit_H": &"imported/Ani_Hit_L"}
+	var view := _view(skin)
+	var idle := String(view._anim.current_animation)
+	view.play_hit({}, FeedbackLibrary.Tier.HEAVY)
+	assert_array(Array(view._anim.get_queue())).is_equal([&"imported/Ani_Hit_L", StringName(idle)])
+
+
+func test_recover_clips_with_missing_or_repeated_names_are_reported() -> void:
+	var skin := SkinData.new()
+	skin.recover_clips = {&"lib/Big": &"lib/Gone", &"lib/Same": &"lib/Same"}
+	var problems := skin.recover_problems(func(clip: StringName) -> bool: return clip != &"lib/Gone")
+	assert_int(problems.size()).is_equal(2)
+	assert_bool(problems.any(func(m: String) -> bool: return m.contains("lib/Gone"))).is_true()
+	assert_bool(problems.any(func(m: String) -> bool: return m.contains("follows itself"))).is_true()

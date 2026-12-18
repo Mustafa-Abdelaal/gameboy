@@ -1146,6 +1146,8 @@ func _present(ev: BattleEvent) -> void:
 			_sfx(&"turn_start")
 			if ev.source.is_party() and _style_for(ev.source, null).kind == EffectStyle.Kind.GUN:
 				_sfx(&"pistol_reload")  # a pistol hero reloads as the next turn starts
+			if ev.source.is_party() and views.has(ev.source.key):
+				views[ev.source.key].begin_ready()  # not awaited: the player can act at once
 			hud.set_actor_text("%s's turn" % ev.source.display_name)
 			hud.set_active_card(ev.source.key)
 			_stage_set_actor(ev.source)
@@ -1196,6 +1198,8 @@ func _present(ev: BattleEvent) -> void:
 			await _return_lunger()
 			if gen != _generation:
 				return
+			if views.has(ev.source.key):
+				views[ev.source.key].end_ready()
 			if _is_boss(ev.source) and (_tele_active or _boss_stunned):
 				var text := config.vfx.miss_text if _tele_active else config.vfx.stun_text
 				if _boss_stunned and views.has(ev.source.key):
@@ -1361,6 +1365,7 @@ func _present(ev: BattleEvent) -> void:
 				_show_banner("%s swaps with %s" % [ev.source.display_name, ev.target.display_name])
 			_stage_reveal(ev.source)
 			_stage_reveal(ev.target)
+			views[ev.source.key].end_ready()  # a hero that swaps out on its turn drops the ready pose
 			views[ev.source.key].relocate(_home_for(ev.source), config.back_row_scale, config.swap_duration)
 			var came_forward: Tween = views[ev.target.key].relocate(_home_for(ev.target), 1.0, config.swap_duration)
 			statuses[ev.source.key].set_compact(true)
@@ -1528,6 +1533,15 @@ func _style_for(unit: Combatant, move: MoveData) -> EffectStyle:
 	return style
 
 
+## How big a hit's effect is drawn and how strong the body flash is: toned down on a hero (VfxConfig).
+func _hit_size(target: Combatant) -> float:
+	return config.vfx.hero_hit_size if config.vfx != null and target.is_party() else 1.0
+
+
+func _flash_share(target: Combatant) -> float:
+	return config.vfx.hero_hit_flash if config.vfx != null and target.is_party() else 1.0
+
+
 ## Everything one landed hit shows: damage number, HP bars, effects, sound, the target's flash and reaction.
 func _damage_feedback(ev: BattleEvent, marked: bool) -> void:
 	var gen := _generation
@@ -1536,7 +1550,7 @@ func _damage_feedback(ev: BattleEvent, marked: bool) -> void:
 	if gen != _generation:
 		return
 	_impact_frame(ev)
-	await views[ev.target.key].flash(AnimationResolver.event_context(ev), _hit_tier(ev, ev.move)).finished
+	await views[ev.target.key].flash(AnimationResolver.event_context(ev), _hit_tier(ev, ev.move), _flash_share(ev.target)).finished
 
 
 ## The impact frame of a landed hit that wants one. Called once per hit at its contact.
@@ -1581,6 +1595,8 @@ func _show_damage(ev: BattleEvent) -> void:
 	_spawn_number(ev.target, text, config.crit_color if ev.is_crit else config.damage_color, font_size, config.vfx.crit_number_pop if ev.is_crit else config.vfx.number_pop)
 	statuses[ev.target.key].set_hp(ev.value, ev.target.max_hp)
 	_card_hp(ev.target, ev.value)
+	if ev.target.is_party():
+		hud.shake_card(ev.target, config.feedback != null and _hit_tier(ev, ev.move) != FeedbackLibrary.Tier.LIGHT)
 	_boss_hit(ev)
 	_add_move_total(ev.amount)
 
@@ -1656,7 +1672,7 @@ func _hit_effects(ev: BattleEvent, marked := false) -> void:
 		await _wait(config.shot_windup)  # let the aim pose show
 		if gen != _generation:
 			return
-	await fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0), true, not _wants_impact(ev))
+	await fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0), true, not _wants_impact(ev), _hit_size(ev.target))
 
 
 ## Hit-stop: holds the attacker's and the target's bodies for the length of this hit's tier

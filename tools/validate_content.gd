@@ -92,10 +92,10 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 				model.free()
 		if skin.toon_preset != null:
 			out.append_array(_toon_skin_problems(skin))
-		if not skin.moments.is_empty():
+		if not skin.moments.is_empty() or not skin.recover_clips.is_empty():
 			var clips := _model_clips(skin)
 			var has_clip := (func(clip: StringName) -> bool: return clips.has(clip)) if skin.model_scene != null else Callable()
-			for p in skin.moment_problems(has_clip):
+			for p in skin.moment_problems(has_clip) + skin.recover_problems(has_clip):
 				out.append("skin %s: %s" % [skin.id, p])
 		for key in skin.move_effect_styles:
 			if not skin.move_effect_styles[key] is EffectStyle:

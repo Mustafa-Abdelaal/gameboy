@@ -20,6 +20,15 @@ var _compact := false
 var _active := false
 var _hotkey := ""
 var chips: StatusChips
+var _shake_left := 0.0
+var _shake_pixels := 0.0
+var _shake_base := Vector2.ZERO
+
+
+## Only a shake needs the frame callback. Set here: Godot turns it on again when the card enters the
+## tree, and an idle card must never write its position (the row container owns it).
+func _ready() -> void:
+	set_process(false)
 
 
 func setup(combatant: Combatant, presentation: BattlePresentationConfig, hotkey := "") -> void:
@@ -118,6 +127,26 @@ func set_energy(value: int, max_value: int, animate := true) -> void:
 	_shown_energy = value
 	_ring.set_energy(value, max_value, animate)
 	_refresh()
+
+
+## The card jolts sideways and settles (the hero was hit). Numbers: HudConfig card_hit_shake_*.
+func shake(heavy: bool) -> void:
+	if _shake_left <= 0.0:
+		_shake_base = position
+	_shake_pixels = _hud.card_hit_shake_heavy_pixels if heavy else _hud.card_hit_shake_pixels
+	_shake_left = _hud.card_hit_shake_time
+	set_process(_shake_left > 0.0)
+
+
+func _process(delta: float) -> void:
+	_shake_left -= delta
+	if _shake_left <= 0.0:
+		position = _shake_base
+		set_process(false)
+		return
+	var left := _shake_left / _hud.card_hit_shake_time
+	var swing := sin(TAU * _hud.card_hit_shake_frequency * (_hud.card_hit_shake_time - _shake_left))
+	position = _shake_base + Vector2(_shake_pixels * left * swing, 0.0)
 
 
 func _apply_style() -> void:

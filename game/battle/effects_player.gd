@@ -127,7 +127,7 @@ func camera_punch(power: float, dir := Vector3.ZERO) -> void:
 ## target's chest, `feet` the target's feet. Waits for travelling effects (a glob).
 ## `with_shake` false leaves the camera shake to a `shake` cue of a move timeline. `with_flash` false drops a
 ## crit's screen flash: the hit asks for an impact frame instead.
-func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: Weight, crit: bool, damage_share := 0.0, with_shake := true, with_flash := true) -> void:
+func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: Weight, crit: bool, damage_share := 0.0, with_shake := true, with_flash := true, size := 1.0) -> void:
 	if style == null:
 		return
 	var s := 1.0
@@ -138,6 +138,8 @@ func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: 
 			s = style.ultimate_scale
 	if crit:
 		s *= style.crit_scale
+	var weight_scale := s  # the shake keeps the blow's weight when `size` shrinks what is drawn
+	s *= size
 	var away := to - from  # the way the blow travels: sparks and shards fly this way
 	away = away.normalized() if away.length() > 0.01 else Vector3.UP  # tune-ok
 	match style.kind:
@@ -180,10 +182,10 @@ func hit(style: EffectStyle, from: Vector3, to: Vector3, feet: Vector3, weight: 
 			fx.global_position = to
 	var gain := 1.0
 	if _vfx != null:
-		_anime_hit(style, to, s, weight, crit, away, with_shake, with_flash)
+		_anime_hit(style, to, s, weight, crit, away, with_shake, with_flash, size)
 		gain += _vfx.shake_damage_gain * minf(damage_share, _vfx.shake_share_cap)
 	if with_shake:
-		shake(style.shake * s * gain)
+		shake(style.shake * weight_scale * gain)
 
 
 ## The big effect when an ultimate starts: screen flash, ring, glow on the caster.
@@ -579,7 +581,7 @@ func set_screen_layers_off(off: bool) -> void:
 ## Layered impact on top of the kind's own effect: bright core, spiky star, shock ring facing the
 ## camera, shards thrown along `away`, speed lines, and for a crit a color-shifted burst, flash and
 ## camera punch. Light, heavy (or ultimate) and crit hits get more of each.
-func _anime_hit(style: EffectStyle, to: Vector3, s: float, weight: Weight, crit: bool, away: Vector3, with_punch := true, with_flash := true) -> void:
+func _anime_hit(style: EffectStyle, to: Vector3, s: float, weight: Weight, crit: bool, away: Vector3, with_punch := true, with_flash := true, size_share := 1.0) -> void:
 	var color := _vfx.crit_star_color if crit else style.color
 	var core := _vfx.crit_core_color if crit else style.core_color
 	var k := _view_scale(to)
@@ -603,13 +605,13 @@ func _anime_hit(style: EffectStyle, to: Vector3, s: float, weight: Weight, crit:
 	# The punch (shake + field-of-view kick) is the old path: a timeline's shake cue owns the shake.
 	if crit:
 		if with_flash:
-			_flash_screen(Color(_vfx.crit_core_color, _vfx.crit_flash_alpha), _vfx.crit_flash_time)
+			_flash_screen(Color(_vfx.crit_core_color, _vfx.crit_flash_alpha * size_share), _vfx.crit_flash_time)
 		if with_punch:
 			camera_punch(_vfx.crit_punch, away)
 	elif big and with_punch:
 		camera_punch(_vfx.heavy_punch, away)
 	if big or shards > 0:
-		_lines_pulse(to, color, _vfx.hit_lines_alpha * (1.0 if big else 0.5), _vfx.hit_lines_count, _vfx.hit_lines_time)  # tune-ok
+		_lines_pulse(to, color, _vfx.hit_lines_alpha * (1.0 if big else 0.5) * size_share, _vfx.hit_lines_count, _vfx.hit_lines_time)  # tune-ok
 
 
 ## Billboards for far targets are scaled up so they read from the HSR camera's distance.
@@ -870,6 +872,30 @@ func ult_charge(style: EffectStyle, feet: Vector3, chest: Vector3) -> void:
 	for i in _vfx.ult_charge_rings:
 		_ring_in(feet, style.color, _vfx.ult_charge_radius * 3.5, time * 0.7, time * 0.3 * float(i) / float(maxi(_vfx.ult_charge_rings, 1)))  # tune-ok
 	shake(style.ult_shake * 0.4)  # tune-ok
+
+
+## An enemy's wind-up warning: a glow that swells on its body and a floor ring that closes in, both over
+## `time` (the blow comes as they end). The style gives colour (alpha = strength), size and ring radius.
+func windup_tell(style: EffectStyle, feet: Vector3, chest: Vector3, time: float) -> void:
+	if style == null or fast or not is_inside_tree() or time <= 0.0:
+		return
+	var aura := MeshInstance3D.new()
+	aura.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mesh := QuadMesh.new()
+	mesh.size = Vector2.ONE * style.flash_size
+	aura.mesh = mesh
+	var mat := _mat(Color(style.color, 0.0), _glow())
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.billboard_keep_scale = true
+	aura.material_override = mat
+	add_child(aura)
+	aura.global_position = chest
+	aura.scale = Vector3.ONE * 0.4  # tune-ok
+	var t := create_tween().set_parallel()
+	t.tween_property(aura, "scale", Vector3.ONE, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(mat, "albedo_color:a", style.color.a, time * 0.7)  # tune-ok
+	t.chain().tween_callback(aura.queue_free)
+	_ring_in(feet, style.color, style.ring_radius, time, 0.0)
 
 
 ## A flat floor ring that starts wide and closes in on the hero, fading in as it goes.

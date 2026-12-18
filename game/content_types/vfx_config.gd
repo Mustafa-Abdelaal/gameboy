@@ -23,6 +23,10 @@ extends Resource
 @export var hit_lines_alpha: float
 @export var hit_lines_time: float
 @export var hit_lines_count: float
+## An enemy's blow on a hero: the camera stands right behind the hero, so the hit effect's size (sparks,
+## star, rings, speed lines) and the white body flash are multiplied by these (1 = same as on enemies).
+@export var hero_hit_size: float = 1.0
+@export var hero_hit_flash: float = 1.0
 
 @export_group("Crit")
 @export var crit_core_color: Color

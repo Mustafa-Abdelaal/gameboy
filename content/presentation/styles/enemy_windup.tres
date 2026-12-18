@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EffectStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"enemy_windup"
+color = Color(1, 0.25, 0.18, 0.75)
+flash_size = 3.2
+ring_radius = 2.2

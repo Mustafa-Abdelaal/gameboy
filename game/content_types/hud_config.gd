@@ -63,6 +63,12 @@ extends Resource
 @export var hotkey_font_size: int
 @export var ult_hotkeys: PackedStringArray
 
+## A hero's card jolts sideways when the hero is hit: pixels for a light hit and for a heavier one,
+## how long it lasts (seconds) and swings per second.
+@export var card_hit_shake_pixels: float
+@export var card_hit_shake_heavy_pixels: float
+@export var card_hit_shake_time: float
+@export var card_hit_shake_frequency: float
 @export_group("Bars")
 @export var hp_trail_color: Color
 @export var hp_heal_color: Color

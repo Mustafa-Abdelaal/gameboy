@@ -49,6 +49,9 @@ extends Resource
 ## Clips for battle moments: moment name (one of MOMENTS) -> clip name. A moment not listed here
 ## plays what the battle played before moments existed (the skin's hit clip, the idle...).
 @export var moments: Dictionary = {}
+## The way back after a move's clip: clip name -> clip that plays right after it, before the idle.
+## A clip not listed settles straight into the idle.
+@export var recover_clips: Dictionary = {}
 ## Own clips per move: move id -> Array of clip names. The index is the hit
 ## (0 = the action start, 1 = the second hit...); the last entry repeats.
 @export var move_anims: Dictionary = {}
@@ -75,10 +78,10 @@ extends Resource
 
 
 ## The battle moments a skin can give a clip to (see `moments`). Only some have a battle event yet:
-## light_hit, heavy_hit, stagger_start, stagger_loop, stagger_recover. entrance, ready, revive and
-## victory can be looked up with moment_clip() but nothing plays them yet.
+## ready, ready_loop, light_hit, heavy_hit, stagger_start, stagger_loop, stagger_recover. entrance,
+## revive and victory can be looked up with moment_clip() but nothing plays them yet.
 const MOMENTS: Array[StringName] = [
-	&"entrance", &"ready", &"light_hit", &"heavy_hit",
+	&"entrance", &"ready", &"ready_loop", &"light_hit", &"heavy_hit",
 	&"stagger_start", &"stagger_loop", &"stagger_recover", &"revive", &"victory",
 ]
 
@@ -104,6 +107,32 @@ func moment_problems(has_clip: Callable = Callable()) -> Array[String]:
 			out.append("moments[%s]: empty clip name (remove the entry instead)" % key)
 		elif has_clip.is_valid() and not has_clip.call(clip):
 			out.append("moments[%s]: the model has no clip '%s'" % [key, clip])
+	return out
+
+
+## The clip that follows `clip` on the way back to idle (see `recover_clips`), or an empty name.
+func recover_clip(clip: StringName) -> StringName:
+	var out = recover_clips.get(clip)
+	if out == null:
+		out = recover_clips.get(String(clip))
+	return StringName(out) if out != null else &""
+
+
+## Problems with `recover_clips`: an empty name, a clip that follows itself, and a clip `has_clip`
+## says the model lacks. `has_clip` as in moment_problems().
+func recover_problems(has_clip: Callable = Callable()) -> Array[String]:
+	var out: Array[String] = []
+	for key in recover_clips:
+		var from := StringName(key)
+		var to := StringName(recover_clips[key])
+		if from.is_empty() or to.is_empty():
+			out.append("recover_clips: empty clip name (remove the entry instead)")
+		elif from == to:
+			out.append("recover_clips[%s]: the clip follows itself" % key)
+		elif has_clip.is_valid():
+			for clip in [from, to]:
+				if not has_clip.call(clip):
+					out.append("recover_clips[%s]: the model has no clip '%s'" % [key, clip])
 	return out
 
 

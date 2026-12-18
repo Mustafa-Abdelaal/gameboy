@@ -32,12 +32,13 @@ Two plans, worked one slice at a time by the `route` skill. They can run side by
 No run, shop or new-system work until the golden stage is done. The golden battle itself has two waves and one Star Rail boss.
 
 ## Waiting for the owner
-- Watch Mydei's new signature strike in a battle and say if it feels right.
+- Owner, 2026-12-18: the camera moves, Welt's light and heavy moves and Mydei's signature strike look good.
 - Phainon's weapon grip: looks good (owner, 2026-12-18). Nothing to do.
 - Tune Welt's moves in rehearsal (gate 2 in the golden stage plan).
 - Run balance numbers (`content/run/run.tres`) are placeholders. The old 47% boss win rate came from a bot that never uses ultimates, so it means little.
 
 ## Done, newest first
+- 2026-12-18 G19: enemy turns have a wind-up, hero-side camera, smaller hit flash on heroes and card shake.
 - 2026-12-18: G11 done: real portraits and skill icons in the HUD (no letter circles for the four heroes and the two Star Rail minions). Gate 1 is next (yours).
 - 2026-12-18: G08 to G10 done: two idle camera shots, arena dressing, new HUD look (Saira, cut-corner panels). Look at docs/art/captures/ (idle-cam-compare, obsidian-wide, hud-after).
 - 2026-12-18: G06 done: obsidian arena floor, night sky and light (rehearsal battle uses it); picture in docs/art/captures/obsidian-arena.png.

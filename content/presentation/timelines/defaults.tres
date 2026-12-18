@@ -7,6 +7,9 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/light_projectile.tres" id="5"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/heavy_projectile.tres" id="6"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/ultimate_template.tres" id="7"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/enemy_melee.tres" id="8"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/enemy_ranged.tres" id="9"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/enemy_area.tres" id="10"]
 
 [resource]
 script = ExtResource("1")
@@ -18,4 +21,10 @@ timelines = {
 &"light_projectile": ExtResource("5"),
 &"heavy_projectile": ExtResource("6"),
 &"ultimate": ExtResource("7")
+}
+enemy_timelines = {
+&"melee": ExtResource("8"),
+&"projectile": ExtResource("9"),
+&"magic": ExtResource("9"),
+&"area": ExtResource("10")
 }
