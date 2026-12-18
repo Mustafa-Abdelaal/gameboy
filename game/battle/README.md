@@ -10,7 +10,7 @@ Moved from `docs/architecture.md` on 2026-12-13 (split by folder). Index: `docs/
   are updated from the values inside the events.
 - The presentation queue: `_play(events)` awaits each event's animation before the next
   (`ACTION_USED` lunges toward the target, `DAMAGE_DEALT` flashes the target and floats a
-  number, crits bigger, `HEALED` green numbers, `UNIT_DEFEATED` fades and sinks, the actor walks
+  number, crits bigger, `HEALED` green numbers, `UNIT_DEFEATED` plays the death clip, then an enemy's body dissolves (`dissolve.gd`; heroes stay down, nobody sinks) and the blow that ends a wave lands in slow motion (`kill_slow_*`), the actor walks
   back before the next `TURN_STARTED`). Then it hands the turn to the player, to
   `run_enemy_turn()` after a pause, or to the autoplayer.
 - `combatant_view.tscn`: one unit, keyed by `Combatant.key`. A capsule in the skin's

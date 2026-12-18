@@ -43,6 +43,17 @@ func _restart() -> Tween:
 	return _action
 
 
+## Back to standing and idling (a defeated body that is shown again).
+func reset() -> void:
+	if _action != null and _action.is_valid():
+		_action.kill()
+	_offset = Vector3.ZERO
+	_squash = Vector3.ONE
+	_tilt = 0.0
+	_hop = 0.0
+	_idle = true
+
+
 ## Wind-up (pull back and squash), then strike (push forward, stretch), then settle.
 func attack() -> void:
 	var t := _restart()

@@ -100,6 +100,20 @@ func test_catches_bad_presentation_values() -> void:
 	_problems_contain([config], "autoplay_time_scale must be at least 1")
 
 
+func test_catches_bad_death_values() -> void:
+	var config: BattlePresentationConfig = load("res://content/presentation/battle_presentation.tres").duplicate()
+	config.dissolve_duration = 0.0
+	config.dissolve_edge_width = 2.0
+	config.dissolve_cell_size = 0.0
+	config.kill_slow_scale = 0.0
+	config.kill_slow_time = -1.0
+	_problems_contain([config], "dissolve_duration must be above 0")
+	_problems_contain([config], "dissolve_edge_width must be above 0 and at most 1")
+	_problems_contain([config], "dissolve_cell_size must be above 0")
+	_problems_contain([config], "kill_slow_scale must be above 0 and at most 1")
+	_problems_contain([config], "kill_slow_time must not be negative")
+
+
 func test_catches_basic_that_spends_skill_points() -> void:
 	var hero := F.hero(&"h")
 	hero.basic.skill_point_change = -1

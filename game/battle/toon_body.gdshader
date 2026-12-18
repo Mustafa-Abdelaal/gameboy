@@ -11,6 +11,8 @@ shader_type spatial;
 // the UV: a UV x above 1 means "use set 2, at x - 1" (Welt's body is built that way).
 render_mode ambient_light_disabled, cull_disabled;
 
+#include "res://game/battle/dissolve.gdshaderinc"
+
 // --- Global uniforms, written by StageBuilder from the stage's StageData -----------------------
 global uniform vec4 toon_rim_color;     // rgb: rim light colour (linear), a: its energy
 global uniform vec3 toon_rim_dir;       // world direction the rim light comes FROM (unit length)
@@ -71,6 +73,11 @@ vec2 ramp_uv(float u, int id) {
 }
 
 
+void vertex() {
+	v_dissolve_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+
 void fragment() {
 	bool second = has_second_set && UV.x >= 1.0;
 	vec2 uv = second ? vec2(UV.x - 1.0, UV.y) : UV;
@@ -119,6 +126,17 @@ void fragment() {
 	// Hit flash, at the very end: albedo toward black, emission to the flash colour (result 10 Appendix C).
 	ALBEDO = mix(albedo, vec3(0.0), hit_flash);
 	EMISSION = mix(emit, flash_color, hit_flash);
+
+	if (dissolve > 0.0) {
+		float margin = dissolve_margin();
+		if (margin < 0.0) {
+			discard;
+		}
+		if (margin < dissolve_edge_width) {
+			ALBEDO = vec3(0.0);
+			EMISSION = dissolve_edge_color.rgb;
+		}
+	}
 }
 
 

@@ -9,6 +9,8 @@ shader_type spatial;
 // ToonPreset through ToonLook (content/presentation/toon/*.tres).
 render_mode ambient_light_disabled, cull_disabled;
 
+#include "res://game/battle/dissolve.gdshaderinc"
+
 global uniform vec4 toon_rim_color;     // rgb: rim light colour (linear), a: its energy
 global uniform vec3 toon_rim_dir;       // world direction the rim light comes FROM (unit length)
 global uniform vec3 toon_ambient;       // stage ambient colour x energy (linear)
@@ -36,6 +38,11 @@ uniform float rim_softness : hint_range(0.001, 0.5) = 0.05;
 uniform float rim_strength = 1.0;
 
 
+void vertex() {
+	v_dissolve_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+
 void fragment() {
 	vec4 base = texture(base_tex, UV);
 	vec3 albedo = mix(base.rgb, tint.rgb, tint.a);
@@ -55,6 +62,17 @@ void fragment() {
 
 	ALBEDO = mix(albedo, vec3(0.0), hit_flash);
 	EMISSION = mix(emit, flash_color, hit_flash);
+
+	if (dissolve > 0.0) {
+		float margin = dissolve_margin();
+		if (margin < 0.0) {
+			discard;
+		}
+		if (margin < dissolve_edge_width) {
+			ALBEDO = vec3(0.0);
+			EMISSION = dissolve_edge_color.rgb;
+		}
+	}
 }
 
 

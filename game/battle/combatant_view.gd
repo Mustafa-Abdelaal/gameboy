@@ -47,6 +47,9 @@ var _face_meshes: Array[MeshInstance3D] = []  # the toon meshes on a FACE surfac
 var _head_bone := -1  # index of the preset's head bone in _skeleton, -1 when there is none
 var _overlay_base := Color(1, 1, 1, 0)  # the phase tint the hit flash fades back to
 var _glow_light: OmniLight3D
+var _dissolves := false  # an enemy: its body dissolves after the death clip
+var _dissolve := Dissolve.new()
+var _defeat_tween: Tween
 var _wobble: Tween
 var _smooth: MotionSmoothing  # blend times, interpolation, easing, hit-stop (content/animation_map/motion_smoothing.tres)
 var _inertia: PoseInertializer  # the clip switch fade (bone helper), or null when off or no skeleton
@@ -112,6 +115,7 @@ func _ready() -> void:
 func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	key = unit.key
 	name = unit.key
+	_dissolves = not unit.is_party()
 	_config = config
 	var skin := unit.skin
 	_skin = skin
@@ -1242,44 +1246,90 @@ func wobble(degrees: float, swing_time: float, swings: int) -> void:
 
 
 ## `hit_info` is AnimationResolver.event_context() of the killing hit (empty when unknown).
+## The death clip (or placeholder motion) plays in full, then an enemy's body dissolves; the body is
+## hidden at the end. A hero just stays down until then. The tween runs on this fighter's clock, so a
+## hit-stop holds it with the clip.
 func play_defeat(hit_info: Dictionary = {}) -> Tween:
 	_stagger_loop = &""
 	if _face != null:
 		_face.on_moment(&"defeat")
 	set_ring(Color.TRANSPARENT)
 	_pick_area.input_ray_pickable = false
-	var tween := create_tween().set_parallel()
+	var tween := _track_move(create_tween())
+	_defeat_tween = tween
+	var hold := _config.defeat_duration
+	var clip: StringName = &""
 	if _motion != null:
 		_motion.defeat()
 		var style := _skin.motion_style
 		if fx != null:
 			fx.dust(global_position, style.dust_color, 14)  # tune-ok
-		tween.tween_interval(maxf(_config.defeat_duration, style.defeat_time))
-		tween.chain().tween_callback(_body.hide)
-		return tween
-	var death_ctx := hit_info.duplicate()
-	death_ctx[&"holder_id"] = _holder_id
-	_with_weapon(death_ctx)
-	var mapped_death := _existing_clip(AnimationResolver.resolve(_map, &"death", death_ctx))
-	if mapped_death != &"" or _has_clip(&"defeat"):
-		var clip: StringName = mapped_death if mapped_death != &"" else _clips[&"defeat"]
-		_set_blend(&"defeat")
-		_readying = false
-		_anim.play(clip)
-		_switch_started()
-		_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
-		# Models play the clip instead of sinking; wait for it, then hide.
-		tween.tween_interval(maxf(_config.defeat_duration, _anim.get_animation(clip).length))
-		tween.chain().tween_callback(_body.hide)
-		return tween
-	tween.tween_property(self, "position:y", home_position.y - _config.defeat_sink_depth, _config.defeat_duration)
+		hold = maxf(hold, style.defeat_time)
+	else:
+		var death_ctx := hit_info.duplicate()
+		death_ctx[&"holder_id"] = _holder_id
+		_with_weapon(death_ctx)
+		clip = _existing_clip(AnimationResolver.resolve(_map, &"death", death_ctx))
+		if clip == &"" and _has_clip(&"defeat"):
+			clip = _clips[&"defeat"]
+		if clip != &"":
+			_set_blend(&"defeat")
+			_readying = false
+			_anim.play(clip)
+			_switch_started()
+			_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
+			hold = maxf(hold, _anim.get_animation(clip).length)
+	if _dissolves:
+		tween.tween_interval(hold)
+		tween.tween_callback(_begin_dissolve)
+		tween.tween_method(_dissolve.set_amount, 0.0, 1.0, _config.dissolve_duration)
+		if _blob_shadow() != null:
+			tween.parallel().tween_property(_blob_shadow(), "transparency", 1.0, _config.dissolve_duration)
+	elif _motion == null and clip == &"":
+		# A hero's capsule has nothing to play: it fades out.
+		tween.set_parallel()
+		tween.tween_interval(hold)
+		for mat in [_material, _visor_material]:
+			if mat != null:
+				mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				tween.tween_property(mat, "albedo_color:a", 0.0, _config.defeat_duration)
+		tween.set_parallel(false)
+	else:
+		tween.tween_interval(hold)
+	tween.tween_callback(_body.hide)
+	return tween
+
+
+func _begin_dissolve() -> void:
+	_dissolve.begin(body_meshes(), _config.dissolve_edge_color, _config.dissolve_edge_width, _config.dissolve_cell_size)
+	if _glow_light != null:
+		_glow_light.light_energy = 0.0  # a boss's phase light goes out with the body
+
+
+## The soft blob under the feet (EffectsPlayer.add_blob_shadow), or null.
+func _blob_shadow() -> GeometryInstance3D:
+	return get_meta(&"blob_shadow") as GeometryInstance3D if has_meta(&"blob_shadow") else null
+
+
+## A revived or reused view: stops the defeat and shows the body solid and standing again.
+func restore_body() -> void:
+	if _defeat_tween != null:
+		_defeat_tween.kill()
+		_defeat_tween = null
+	_dissolve.restore()
+	if _blob_shadow() != null:
+		_blob_shadow().transparency = 0.0
 	for mat in [_material, _visor_material]:
 		if mat != null:
-			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			tween.tween_property(mat, "albedo_color:a", 0.0, _config.defeat_duration)
-	# Hide it fully at the end (also covers models, which don't fade yet).
-	tween.chain().tween_callback(_body.hide)
-	return tween
+			mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+			mat.albedo_color.a = 1.0  # tune-ok
+	_body.show()
+	_pick_area.input_ray_pickable = true
+	if _motion != null:
+		_motion.reset()
+	if _anim != null:
+		_set_blend(&"")
+		_play_idle()
 
 
 func _on_pick_input(_camera: Node, event: InputEvent, _pos: Vector3, _normal: Vector3, _shape: int) -> void:

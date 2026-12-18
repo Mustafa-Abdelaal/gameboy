@@ -95,8 +95,14 @@ extends Resource
 @export var hp_bar_duration: float
 @export var number_float_time: float
 @export var defeat_duration: float
-## How far a defeated unit sinks into the floor.
-@export var defeat_sink_depth: float
+## After its death clip an enemy's body dissolves for this long, then it is hidden.
+@export var dissolve_duration: float
+## The glow along the edge of the dissolve.
+@export var dissolve_edge_color: Color
+## How wide that glow is, as a share of the whole dissolve (above 0, at most 1).
+@export var dissolve_edge_width: float
+## Size in metres of one blob of the dissolve noise.
+@export var dissolve_cell_size: float
 ## Pause before an enemy acts on its own.
 @export var enemy_turn_delay: float
 ## Pause before a back-row hero's assist plays on its own.
@@ -117,6 +123,10 @@ extends Resource
 @export var break_slow_scale: float
 ## ...for this many seconds of game time (real time is this divided by the factor). 0 = none.
 @export var break_slow_time: float
+## The blow that drops the last enemy of a wave slows the fight to this speed factor (above 0, 1 = none)...
+@export var kill_slow_scale: float
+## ...for this many seconds of game time. 0 = none. Never while autoplaying.
+@export var kill_slow_time: float
 
 @export_group("Numbers and text")
 ## How far damage numbers float up, in pixels of the 1920x1080 design size.

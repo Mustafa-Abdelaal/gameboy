@@ -864,6 +864,7 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		"lunge_return_duration": p.lunge_return_duration, "hit_flash_duration": p.hit_flash_duration,
 		"hp_bar_duration": p.hp_bar_duration, "number_float_time": p.number_float_time,
 		"defeat_duration": p.defeat_duration, "toast_duration": p.toast_duration,
+		"dissolve_duration": p.dissolve_duration, "dissolve_cell_size": p.dissolve_cell_size,
 		"wave_banner_time": p.wave_banner_time,
 		"number_font_size": p.number_font_size, "crit_font_size": p.crit_font_size,
 		"turn_preview_count": p.turn_preview_count, "back_row_scale": p.back_row_scale,
@@ -872,8 +873,8 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 	for field in must_be_positive:
 		if must_be_positive[field] <= 0:
 			problems.append("%s: %s must be above 0" % [_label(p), field])
-	if p.enemy_turn_delay < 0 or p.after_action_pause < 0 or p.defeat_sink_depth < 0:
-		problems.append("%s: enemy_turn_delay, after_action_pause and defeat_sink_depth must not be negative" % _label(p))
+	if p.enemy_turn_delay < 0 or p.after_action_pause < 0:
+		problems.append("%s: enemy_turn_delay and after_action_pause must not be negative" % _label(p))
 	if p.visor_size_shares.x <= 0 or p.visor_size_shares.y <= 0 or p.visor_size_shares.z <= 0:
 		problems.append("%s: visor_size_shares must be above 0 in every axis" % _label(p))
 	if p.lunge_fraction < 0 or p.lunge_fraction > 1:
@@ -888,6 +889,12 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		problems.append("%s: break_slow_scale must be above 0 and at most 1" % _label(p))
 	if p.break_slow_time < 0.0:
 		problems.append("%s: break_slow_time must not be negative" % _label(p))
+	if p.kill_slow_scale <= 0.0 or p.kill_slow_scale > 1.0:
+		problems.append("%s: kill_slow_scale must be above 0 and at most 1" % _label(p))
+	if p.kill_slow_time < 0.0:
+		problems.append("%s: kill_slow_time must not be negative" % _label(p))
+	if p.dissolve_edge_width <= 0.0 or p.dissolve_edge_width > 1.0:
+		problems.append("%s: dissolve_edge_width must be above 0 and at most 1" % _label(p))
 	if p.feedback == null:
 		problems.append("%s: feedback (the hit-stop library) is missing" % _label(p))
 	if p.autoplay_time_scale < 1:

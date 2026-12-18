@@ -1609,6 +1609,13 @@ func _show_damage(ev: BattleEvent) -> void:
 		hud.shake_card(ev.target, config.feedback != null and _hit_tier(ev, ev.move) != FeedbackLibrary.Tier.LIGHT)
 	_boss_hit(ev)
 	_add_move_total(ev.amount)
+	_kill_slow(ev)
+
+
+## The blow that drops the wave's last enemy lands in slow motion. Not while autoplaying.
+func _kill_slow(ev: BattleEvent) -> void:
+	if _wave_ender != null and ev.target == _wave_ender.target and ev.value <= 0 and not _autoplaying:
+		_clock.punch(config.kill_slow_scale, config.kill_slow_time)
 
 
 ## Looks up the hit marks of the clip the attacker just started and turns them into one time per hit.

@@ -179,7 +179,8 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Who: sonnet/high. Size: medium. Needs: G03, P11.
 - Read: combat digest, G1. Stagger clip, short slow motion, a loud sound. The enemy stays down until it recovers.
 
-**[~] G22. The kill**
+**[x] G22. The kill**
+- Done 2026-12-18: death clip, dissolve (`game/battle/dissolve.gd`), slow motion on the wave's last hit. Strip: `docs/art/captures/g22-kill-golden.png`. The two small enemies dissolve about 1 m in the air; feel and slow motion not checked.
 - Who: sonnet/high. Size: medium. Needs: P11.
 - Do: death clip, the body dissolves, last-hit slow motion. Nobody sinks into the floor.
 

@@ -8,6 +8,8 @@ shader_type spatial;
 // below is a fallback; the real ones come from the ToonPreset and ToonSurface through ToonLook.
 render_mode unshaded, cull_front;
 
+#include "res://game/battle/dissolve.gdshaderinc"
+
 uniform float width_px = 2.0;               // line width in pixels on a screen reference_height tall, at ref_distance
 uniform float reference_height = 1080.0;
 uniform float ref_distance = 8.0;
@@ -16,6 +18,7 @@ uniform float z_push = 0.0;                 // metres away from the camera, hide
 uniform vec4 outline_color : source_color = vec4(0.05, 0.03, 0.05, 1.0);
 
 void vertex() {
+	v_dissolve_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec4 view_pos = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
 	vec3 view_n = normalize((MODELVIEW_MATRIX * vec4(TANGENT, 0.0)).xyz);
 	view_pos.z -= z_push;
@@ -36,4 +39,13 @@ void vertex() {
 
 void fragment() {
 	ALBEDO = outline_color.rgb;
+	if (dissolve > 0.0) {
+		float margin = dissolve_margin();
+		if (margin < 0.0) {
+			discard;
+		}
+		if (margin < dissolve_edge_width) {
+			ALBEDO = dissolve_edge_color.rgb;
+		}
+	}
 }

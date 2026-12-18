@@ -1118,7 +1118,7 @@ func add_blob_shadow(view: Node3D) -> void:
 	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	quad.material_override = _mat(Color(0, 0, 0, _vfx.shadow_alpha), _glow(), false)
 	view.add_child(quad)
-	view.set_meta(&"blob_shadow", true)
+	view.set_meta(&"blob_shadow", quad)  # the view fades it out when the body dissolves
 
 
 ## Animates one floating damage (or heal, or status) number that the battle already added to the
