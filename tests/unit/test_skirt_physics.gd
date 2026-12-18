@@ -78,3 +78,18 @@ func test_validate_flags_a_chain_with_bad_numbers() -> void:
 	var data := load("res://content/presentation/saber_cloth.tres").duplicate() as SkirtPhysicsData
 	data.chains = [{"root": &"a", "end": &"b", "stiffness": -1.0, "drag": 2.0, "gravity": 0.3, "radius": 0.02}]
 	assert_int(data.validate().size()).is_greater(0)
+
+
+func test_every_cloth_chain_ends_inside_its_root_subtree() -> void:
+	for hero in ["mydei", "saber", "archer", "welt"]:
+		var data := load("res://content/presentation/%s_cloth.tres" % hero) as SkirtPhysicsData
+		var model: Node = (load("res://assets/characters/%s/%s_model.tscn" % [hero, hero]) as PackedScene).instantiate()
+		var skeleton := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+		assert_array(data.chains_outside_root(skeleton)).is_empty()
+		model.free()
+	var bad := SkirtPhysicsData.new()
+	var mydei: Node = (load("res://assets/characters/mydei/mydei_model.tscn") as PackedScene).instantiate()
+	var sk := mydei.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	bad.chains = [{"root": &"skirtL_b_01_JNT", "end": &"skirtL_b_02_JNT"}]  # siblings, not a chain
+	assert_int(bad.chains_outside_root(sk).size()).is_equal(1)
+	mydei.free()

@@ -76,3 +76,20 @@ func missing_bones(skeleton: Skeleton3D) -> Array[String]:
 		if skeleton.find_bone(n) < 0 and not out.has(String(n)):
 			out.append(String(n))
 	return out
+
+
+## Chains whose end bone is not the root bone or one of its descendants in `skeleton` (the engine
+## rejects those with "End bone must be the same as or a child of the root bone"). Names that
+## are missing from the skeleton are reported by missing_bones(), not here.
+func chains_outside_root(skeleton: Skeleton3D) -> Array[String]:
+	var out: Array[String] = []
+	for c in chains:
+		var root := skeleton.find_bone(c.get("root", ""))
+		var bone := skeleton.find_bone(c.get("end", ""))
+		if root < 0 or bone < 0:
+			continue
+		while bone >= 0 and bone != root:
+			bone = skeleton.get_bone_parent(bone)
+		if bone < 0:
+			out.append("%s -> %s" % [c["root"], c["end"]])
+	return out

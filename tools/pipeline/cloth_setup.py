@@ -24,7 +24,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 NUM = re.compile(r"^(.*_)(\d\d)(_JNT)$")
 
 
-def bones_of(cid, bones_file):
+def bone_data(cid, bones_file):
     if bones_file:
         data = json.load(open(bones_file))
     else:
@@ -35,18 +35,24 @@ def bones_of(cid, bones_file):
         if line is None:
             sys.exit("cloth_setup: could not read the bones of %s (is GODOT_BIN set?)" % glb)
         data = json.loads(line[len("BONES_JSON "):])
-    return [b["name"] for b in data["bones"]]
+    return data["bones"]
 
 
-def follow(first, names):
-    """The numbered chain starting at `first`: _00_, _01_, ... as long as each next bone exists."""
+def bones_of(cid, bones_file):
+    return [b["name"] for b in bone_data(cid, bones_file)]
+
+
+def follow(first, names, parents=None):
+    """The numbered chain starting at `first`: _00_, _01_, ... as long as each next bone exists
+    and (when `parents` is given) is a child of the bone before it. Siblings that merely have
+    consecutive numbers are not a chain; the engine rejects an end bone outside the root's subtree."""
     chain = [first]
     while True:
         m = NUM.match(chain[-1])
         if not m:
             break
         nxt = "%s%02d%s" % (m.group(1), int(m.group(2)) + 1, m.group(3))
-        if nxt not in names:
+        if nxt not in names or (parents is not None and parents.get(nxt) != chain[-1]):
             break
         chain.append(nxt)
     return chain
@@ -99,7 +105,9 @@ def main():
     ap.add_argument("--no-skin", action="store_true")
     a = ap.parse_args()
     cfg = json.load(open(os.path.join(ROOT, "pipeline", a.id, "cloth.json")))
-    names = bones_of(a.id, a.bones)
+    bones = bone_data(a.id, a.bones)
+    names = [b["name"] for b in bones]
+    parents = {b["name"]: b.get("parent", "") for b in bones}
     nameset = set(names)
     chains, seen = [], set()
     for g in cfg["groups"]:
@@ -108,7 +116,7 @@ def main():
         for n in names:
             if not rx.match(n) or n in seen:
                 continue
-            chain = follow(n, nameset)
+            chain = follow(n, nameset, parents)
             if len(chain) < 2:
                 print("cloth_setup: skipped %s (a chain needs two or more bones)" % n)
                 continue

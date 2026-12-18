@@ -17,8 +17,6 @@ chains = Array[Dictionary]([{
 }, {
 "drag": 0.4, "end": &"Skirt_FL_03_JNT", "gravity": 0.3, "radius": 0.025, "root": &"Skirt_FL_01_JNT", "stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"skirtL_b_02_JNT", "gravity": 0.3, "radius": 0.025, "root": &"skirtL_b_01_JNT", "stiffness": 0.6
-}, {
 "drag": 0.4, "end": &"skirtOBR_a_03_JNT", "gravity": 0.3, "radius": 0.025, "root": &"skirtOBR_a_01_JNT", "stiffness": 0.6
 }, {
 "drag": 0.4, "end": &"skirtOBR_b_03_JNT", "gravity": 0.3, "radius": 0.025, "root": &"skirtOBR_b_01_JNT", "stiffness": 0.6

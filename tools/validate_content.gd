@@ -52,6 +52,8 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 				if not skeletons.is_empty():
 					for p in skin.skirt_physics.missing_bones(skeletons[0] as Skeleton3D):
 						out.append("skin %s: skirt physics names bone %s, which the model does not have" % [skin.id, p])
+					for p in skin.skirt_physics.chains_outside_root(skeletons[0] as Skeleton3D):
+						out.append("skin %s: skirt physics chain %s ends outside its root bone's subtree" % [skin.id, p])
 				model.free()
 		if skin.toon_preset != null:
 			out.append_array(_toon_skin_problems(skin))
