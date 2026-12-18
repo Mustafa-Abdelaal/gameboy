@@ -107,7 +107,7 @@ The hero doesn't dash, so the camera stays behind them and leans the look down t
 | heavy_shot 2 | 32 | ACTOR / TARGET | 3.4 | 1.9 | 1.0 | 0.85 | 1.2 | 4 | 34 | LINE, SINE_IN_OUT | ACTOR |
 
 ### Enemy turn
-- **Turn start:** spring glide (0.5 s) to `enemy_turn`: behind the party (behind the hero it will hit once the action is known), looking 80% of the way to the enemy, tilted -2 degrees so the picture says "their turn". `size_from = ACTOR` (the enemy), so a boss pushes the camera back and up and stays whole in frame.
+- **Turn start:** spring glide (0.5 s) to `enemy_turn`: behind the party (behind the hero it will hit once the action is known), looking 80% of the way to the enemy, tilted -5 degrees so the picture says "their turn". `size_from = ACTOR` (the enemy), so a boss pushes the camera back and up and stays whole in frame.
 - **The attack** (move `enemy_strike`, cue at -6, scope MOVE, in the enemy timelines G19 writes): the camera sits behind the hero being hit and the enemy rushes into frame toward the lens.
 
 | key | frame | anchor / look_at | back | side | height | look_share | look_height | roll | fov | path, ease | size_from |
@@ -201,5 +201,5 @@ Today only the field of view moves (`effects_player.gd`, the `zoom` tween); G27 
 
 - **Who is drawn:** as in Star Rail. Only the acting hero during their own turn; the whole team outside a single hero's turn.
 - **Victory:** the camera swings round to face the four heroes.
-- **Enemy-turn tilt:** not decided; the owner asked to see a comparison (`docs/art/captures/enemy-tilt-compare.png`). -2 until then.
+- **Enemy-turn tilt:** -5, the stronger one (owner picked it 2026-12-18 from `docs/art/captures/enemy-tilt-compare.png`).
 - **Hit jolts:** stay calm; tune later by playing.
