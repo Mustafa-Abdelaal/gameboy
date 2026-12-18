@@ -9,14 +9,14 @@
     "right": {
       "scene": "res://assets/weapons/gilgamesh_weapon/gilgamesh_weapon.tscn",
       "offset": [
-        -1.2191,
-        -0.0102,
-        0.1578
+        1.2166,
+        0.0935,
+        0.0572
       ],
       "rotation": [
-        2.44,
-        -87.64,
-        -2.34
+        -2.44,
+        92.36,
+        -2.54
       ]
     },
     "left": {
@@ -48,8 +48,8 @@
     "trim": "hand: Skill03 cut to 0-3.0 s, from 3.2 s the clip drops him 63 m under the floor",
     "borrowed_moments": "auto: no Star Rail entrance or victory clip: borrowed from the standard table",
     "hsr.weapon_mesh": "auto: the Others file holds one mesh named Weapon",
-    "hsr.weapon_flip": "hand: the sword mesh has its origin at the tip, without this the blade points backwards",
-    "hsr.weapon_grip_from_end_m": "hand: gives the grip the skin had"
+    "hsr.weapon_flip": "hand: false on purpose (the mesh origin is at the blade tip): this points the blade up out of the fist. A weapon rebuild then puts the Muzzle at the hilt end",
+    "hsr.weapon_grip_from_end_m": "hand: the grip, measured from the blade tip because weapon_flip is false"
   },
   "hsr": {
     "name": "gilgamesh",
@@ -81,14 +81,16 @@
     "skip_clips": [],
     "texture_map": {},
     "hide_meshes": [],
-    "moves": {},
+    "moves": {
+      "light": "Ani_Skill01"
+    },
     "moments": {},
     "face_map": "default",
     "data_template": "archer",
     "face": false,
     "weapon_mesh": "Weapon",
-    "weapon_flip": true,
-    "weapon_grip_from_end_m": 0.108
+    "weapon_flip": false,
+    "weapon_grip_from_end_m": 1.22
   },
   "exclude_bones": [
     "SkirtB_01_JNT",

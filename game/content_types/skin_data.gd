@@ -34,6 +34,9 @@ extends Resource
 @export var offhand_weapon_scene: PackedScene
 @export var offhand_weapon_offset: Vector3 = Vector3.ZERO
 @export var offhand_weapon_rotation_degrees: Vector3 = Vector3.ZERO
+## Move kinds during whose clip the skin's own weapons (both hands) are shown; hidden at every other
+## moment (idle, other moves, hit, defeat). Empty = always shown.
+@export var weapon_shown_in: Array[MoveData.Kind] = []
 ## Name of the right-hand bone the run weapon (the placeholder from the weapon bag) is attached to.
 ## Empty = the first of the weapon looks' fallback bone names the skeleton has. Missing bone = no weapon shown.
 @export var hand_bone: StringName

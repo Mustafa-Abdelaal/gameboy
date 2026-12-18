@@ -36,6 +36,8 @@ var _motion: PlaceholderMotion
 var _muzzle: Marker3D
 var _own_right_holder: Node3D  # the skin's own right-hand weapon, hidden while a run weapon is shown
 var _run_weapon_holder: Node3D
+var _own_left_holder: Node3D  # the skin's own left-hand weapon
+var _weapon_clip := ""  # the playing clip the skin's weapons are shown for (SkinData.weapon_shown_in)
 var _trail: WeaponTrail  # the ribbon behind the skin's own right-hand weapon (B23), or null without trail data
 var _overlay: StandardMaterial3D
 var _anchor_mult := 1.0  # the skin's body_scale: moves every height with the bigger body
@@ -297,7 +299,28 @@ func _attach_weapon(model: Node3D) -> void:
 	var skeleton := skeletons[0] as Skeleton3D
 	_own_right_holder = _hold(skeleton, _skin.weapon_scene, [&"hand_r", &"RightHand"], _skin.weapon_offset, _skin.weapon_rotation_degrees)
 	_setup_trail()
-	_hold(skeleton, _skin.offhand_weapon_scene, [&"hand_l", &"LeftHand"], _skin.offhand_weapon_offset, _skin.offhand_weapon_rotation_degrees)
+	_own_left_holder = _hold(skeleton, _skin.offhand_weapon_scene, [&"hand_l", &"LeftHand"], _skin.offhand_weapon_offset, _skin.offhand_weapon_rotation_degrees)
+	_update_weapon_visibility()
+
+
+## A skin with weapon_shown_in holds its own weapons only while the clip of such a move plays.
+## Skins without it are left alone. A run weapon keeps replacing the right-hand one.
+func _update_weapon_visibility() -> void:
+	if _skin == null or _skin.weapon_shown_in.is_empty():
+		return
+	var shown := not _weapon_clip.is_empty() and _anim != null and _anim.current_animation == _weapon_clip
+	if _own_right_holder != null and is_instance_valid(_own_right_holder):
+		_own_right_holder.visible = shown and _run_weapon_holder == null
+	if _own_left_holder != null and is_instance_valid(_own_left_holder):
+		_own_left_holder.visible = shown
+
+
+## An attack clip has just started: the skin's weapons show with it when its move kind asks for them.
+func _show_weapons_for(kind: MoveData.Kind, clip: StringName) -> void:
+	if _skin == null or _skin.weapon_shown_in.is_empty():
+		return
+	_weapon_clip = String(clip) if _skin.weapon_shown_in.has(kind) else ""
+	_update_weapon_visibility()
 
 
 ## Builds the weapon ribbon when the skin has trail data and a held weapon (B23).
@@ -360,6 +383,7 @@ func set_run_weapon(weapon: OwnedWeapon, looks: WeaponLookConfig) -> void:
 	_run_weapon_holder = null
 	if _own_right_holder != null and is_instance_valid(_own_right_holder):
 		_own_right_holder.visible = true
+		_update_weapon_visibility()
 	if weapon == null or weapon.data == null or looks == null or _model == null or not is_inside_tree():
 		return
 	var look := looks.look_for(weapon.data.weapon_class)
@@ -544,6 +568,7 @@ func _set_blend(kind: StringName) -> void:
 func _switch_started(settle := false) -> void:
 	if not settle:
 		_queued_switch = false  # a new clip (a hit, say) replaced the idle handover: no settle fade
+	_update_weapon_visibility()
 	if _inertia != null:
 		_inertia.switch_started(settle)
 
@@ -568,6 +593,13 @@ func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0, m
 		_motion.attack()
 	if _face != null:
 		_face.on_moment(&"ultimate" if ultimate else &"attack")
+	var clip := _play_attack_clip(ultimate, move_id, hit_index, move)
+	var fallback_kind := MoveData.Kind.ULTIMATE if ultimate else MoveData.Kind.BASIC
+	_show_weapons_for(move.kind if move != null else fallback_kind, clip)
+	return clip
+
+
+func _play_attack_clip(ultimate: bool, move_id: StringName, hit_index: int, move: MoveData) -> StringName:
 	var mapped := _mapped_attack_clip(ultimate, move_id, move)
 	if mapped != &"":
 		_play_clip(mapped)
@@ -971,7 +1003,8 @@ func _clock_tween(t: Tween) -> void:
 
 ## Where shots leave from: the weapon's Muzzle, else a spot in front of the chest.
 func muzzle_position() -> Vector3:
-	if _muzzle != null and is_instance_valid(_muzzle):
+	var hidden := _skin != null and not _skin.weapon_shown_in.is_empty() and _muzzle != null and not _muzzle.is_visible_in_tree()
+	if _muzzle != null and is_instance_valid(_muzzle) and not hidden:
 		return _muzzle.global_position
 	return to_global(_config.fallback_muzzle * scale.y * _anchor_mult)
 

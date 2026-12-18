@@ -76,6 +76,11 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 				weapon.free()
 		if weapons > 0 and muzzles == 0:
 			out.append("skin %s: no held weapon has a Marker3D named Muzzle" % skin.id)
+		if not skin.weapon_shown_in.is_empty() and weapons == 0:
+			out.append("skin %s: weapon_shown_in is set but the skin has no weapon" % skin.id)
+		for kind in skin.weapon_shown_in:
+			if not MoveData.Kind.values().has(kind):
+				out.append("skin %s: weapon_shown_in has unknown move kind %d" % [skin.id, kind])
 		if skin.model_scale < 0.0:
 			out.append("skin %s: model_scale is negative" % skin.id)
 		if skin.skirt_physics != null:

@@ -28,7 +28,7 @@ moments = {
 }
 move_anims = {
 &"gilgamesh_basic": [&"imported/Ani_Skill01"],
-&"gilgamesh_light": [&"imported/Ani_MazeAttack01"],
+&"gilgamesh_light": [&"imported/Ani_Skill01"],
 &"gilgamesh_heavy": [&"imported/Ani_Skill02"],
 &"gilgamesh_ultimate": [&"imported/Ani_Skill03"],
 &"gilgamesh_assist": [&"imported/Ani_MazeSkill01"],
@@ -36,6 +36,7 @@ move_anims = {
 }
 skirt_physics = ExtResource("cloth")
 weapon_scene = ExtResource("w_weapon")
-weapon_offset = Vector3(-1.2191, -0.0102, 0.1578)
-weapon_rotation_degrees = Vector3(2.4367, -87.6352, -2.3382)
+weapon_offset = Vector3(1.2166, 0.0935, 0.0572)
+weapon_rotation_degrees = Vector3(-2.437, 92.365, -2.539)
+weapon_shown_in = Array[int]([3])
 toon_preset = ExtResource("toon")
