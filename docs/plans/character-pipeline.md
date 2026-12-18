@@ -43,7 +43,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 - Why: snaps, sliding and "didn't come back" are numbers. Measuring them costs nothing and doesn't guess. AI eyes are for what can't be measured: does it look heavy, does it look alive.
 - Done when: it finds the measurable faults in the ten test clips and passes the clean ones.
 
-**[~] P04. The workshop screen**
+**[~] P04. The workshop screen** (session 1 done 2026-12-18: `tools/workshop.sh`; session 2 left: swap clip, Good / Something's wrong, review.json; also widen the left list so long names don't show "...")
 - Who: sonnet/high. Size: large, two sessions. Needs: P01, G03.
 - Read: `tools/viewer/viewer.gd`, `docs/pipeline/viewer.md`, `game/animation_ui/`.
 - Do, first session: grow the viewer. Left, the characters with a "complete" count. Right, the battle moments in fight order, each with its mark. Click one and it plays on the character, going from idle into the move and back, the way the battle does it.

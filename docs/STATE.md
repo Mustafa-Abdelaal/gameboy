@@ -67,3 +67,4 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - 2026-12-18: P09 Welt's face has a self-running blink and expressions per battle moment (`game/battle/face_player.gd`, `docs/pipeline/face-expressions.md`); not yet hooked into `combatant_view.gd` (5 lines, listed in the doc).
 - 2026-12-18 P18: `import_clip --fit-body` fixes foot slide and keeps two-handed grips together when a clip lands on another body; numbers in `content/clip_marks/fit_limits.tres`; how to use it is in `docs/pipeline/fit-body.md`.
 - 2026-12-18: P15 session 1: `tools/pipeline.sh hsr <name> [--id] [--from] [--only] [--answer]` runs export, model, bone map, textures and scale; rebuilt Archer's model identically in a scratch id. Steps 6 to 15 are later sessions.
+- 2026-12-18: P04 session 1: `tools/workshop.sh` opens the workshop (characters with counts, the model, 17 battle moments with marks, click to play); swapping clips and notes come in session 2.

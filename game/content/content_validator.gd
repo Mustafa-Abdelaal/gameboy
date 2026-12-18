@@ -105,6 +105,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			problems.append_array(res.validate())
 		elif res is WeaponLookConfig:
 			problems.append_array(res.validate())
+		elif res is WorkshopLook:
+			problems.append_array(res.validate())
 		if res is Resource and res.get("id") != null and ContentRegistry.id_of(res).is_empty():
 			problems.append("%s: id is empty" % _label(res))
 	_check_weapon_set(resources, problems)

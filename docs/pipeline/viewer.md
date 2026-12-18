@@ -61,3 +61,33 @@ Start on a look: `tools/viewer.sh sonic --skin=super` (`--skin=default` is the b
 saves one picture and quits. Other options: `--sub=pieces|skeleton|pipeline`, `--select=<piece>`, `--bone=<bone>`,
 `--view=side|back|three`, `--wire=1`, `--flat=1`, `--turn=1`. (It is `--shot`, not `--screenshot`, because the game
 has its own `--screenshot` option.) Needs a display.
+
+## The workshop (every character, every battle moment)
+
+```
+tools/workshop.sh                                  # opens the workshop window
+tools/workshop.sh --select=welt_default:heavy_hit  # opens with that character and moment playing
+```
+
+Left: every character and enemy from `pipeline/board.json` with "n of m" (battle moments that have a clip, out of
+all the moments it lists) and a colour square: green = every moment its own clip, amber = some borrowed, shared or not
+checked, red = some missing. Right: the moments in fight order (entrance, ready pose, idle, basic, light, heavy,
+ultimate, signature and assist where the character has them, hit light, hit heavy, stagger start, loop, recover,
+revive, defeat, victory), each with its mark (own, borrowed, same clip as another moment, missing, not checked) and
+the clip name. Hover a row for where the clip comes from. Middle: the model. Click a moment: the model goes from its
+idle into that clip and back, through the same clip switch the battle uses (`CombatantView.play_callback`).
+**Play again** or a second click on the same row replays it; **Repeat** replays it by itself; **Speed** goes from 0.1x to 2x.
+Drag in the 3D view to turn the model, wheel to zoom. Nothing is saved: this first version only looks.
+
+**Refresh from files** runs `tools/pipeline.sh board` (through `wsl.exe` when Godot is the Windows build) and reloads
+the list; if that cannot run, run the command in a terminal and press the button again. The workshop never writes the board.
+Entrance, stagger loop, stagger recover, revive and victory are not in `board.json`; they come from the skin's `moments`
+table (`SkinData.moments`), and assist and signature from the board's `other_moves`.
+
+The order, the labels, the mark colours and every size are data: `content/presentation/workshop_look.tres`
+(`game/content_types/workshop_look.gd`, checked by the validator). Code: `tools/viewer/workshop.gd` (screen),
+`tools/viewer/workshop_board.gd` (reads the board, no nodes).
+
+For a picture without a window (agents): `CAPTURE_MIRROR=off tools/screenshot.sh out.png res://tools/viewer/workshop.tscn 100 --select=mydei_default:ultimate --speed=0.5`.
+`CAPTURE_MIRROR=off` is needed because the capture mirror leaves out the `pipeline/` folder, so the board file would be missing.
+At 30 frames a second, 100 frames is 3.3 seconds into the move; `--speed=0.5` stretches a move so the picture lands mid-move.
