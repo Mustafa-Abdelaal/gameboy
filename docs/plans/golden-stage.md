@@ -91,18 +91,18 @@ Goal: one still of the battle that could pass for a finished game.
 - Do: an encounter can list waves and a starting energy share (default 0, so every other battle stays as it is). Wave 2 arrives without rebuilding the stage; heroes keep HP, energy and statuses. New `content/encounters/golden.tres`. One command starts it (`tools/godot.sh run -- --golden`).
 - Done when: the battle runs from wave 1 to victory with today's stand-in enemies, and the tests cover energy and carry-over.
 
-**[ ] G08. The idle camera**
+**[~] G08. The idle camera**
 - Who: sonnet/medium. Size: small. Needs: G06.
 - Read: `content/presentation/camera/idle_flat.tres`, `camera_director.gd`, the idle still in `docs/art/reference/` (`ref-01`).
 - Do: low, close over the acting hero's shoulder, a longer lens, a slow breathing drift. Make two variants.
 - Done when: both captures sit beside the Star Rail still, and the HUD framing test passes.
 
-**[ ] G09. Arena and backdrop**
+**[~] G09. Arena and backdrop**
 - Who: sonnet/medium. Size: medium. Needs: G06.
 - Read: the stage digest, S2 only (it lists three flaws to fix on purpose).
 - Done when: a wide capture shows depth, and nothing stands inside the battle circle.
 
-**[ ] G10. Battle screen layout**
+**[~] G10. Battle screen layout**
 - Who: sonnet/high. Size: large.
 - Read: `docs/research/digest/sound-ui.md` (U1, U2), `game/battle/battle_hud.gd`, `docs/art/reference/ref-04*`.
 - Do: dark cut-corner panels, the Saira font, no text under 18 px. Use the `impeccable` skill's critique once on the capture.
