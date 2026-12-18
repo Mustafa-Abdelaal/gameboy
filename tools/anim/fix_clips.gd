@@ -11,6 +11,12 @@ extends SceneTree
 ##   "bone_offsets": [                    // a constant turn of one bone, put on top of the clip's own key
 ##     {"clip": "Ani_StandBy", "bone": "RightUpperArm", "euler_degrees": [0, 0, 8],
 ##      "from": 0.0, "to": -1.0, "fade": 0.2}   // seconds; to -1 = end of clip; fade = ramp in/out (0 = none)
+##   ],
+##   "smooth": [                          // one even turn of a bone from its key at "from" to its key at "to" (removes a snap)
+##     {"clip": "Ani_Die", "bone": "EarlobeR_a_01_JNT", "from": 0.0, "to": 0.1}
+##   ],
+##   "drop_tracks": [                     // remove a bone's tracks (it stays at rest): only for a bone no mesh hangs on
+##     {"clip": "Ani_Skill03", "bone": "Weapon_a_02_JNT"}
 ##   ]
 ## }
 ## euler_degrees is a turn in the bone's parent frame (applied as turn * the clip's key).
@@ -54,10 +60,48 @@ func _init() -> void:
 			print(clearance.fix_note(clip, anim))
 	for o in data.get("bone_offsets", []):
 		_offset(lib, o)
+	for o in data.get("smooth", []):
+		_smooth(lib, o)
+	for o in data.get("drop_tracks", []):
+		_drop(lib, o)
 	if not report:
 		var e := ResourceSaver.save(lib, lib_path)
 		print("saved ", lib_path, " (error ", e, ")")
 	quit(0)
+
+
+func _smooth(lib: AnimationLibrary, o: Dictionary) -> void:
+	var anim := lib.get_animation(String(o["clip"]))
+	var ti := anim.find_track(_track_path(anim, String(o["bone"])), Animation.TYPE_ROTATION_3D)
+	if ti < 0:
+		printerr("fix_clips: no rotation track for ", o["bone"], " in ", o["clip"])
+		return
+	var t0 := float(o["from"])
+	var t1 := float(o["to"])
+	var a := anim.rotation_track_interpolate(ti, t0)
+	var b := anim.rotation_track_interpolate(ti, t1)
+	for k in anim.track_get_key_count(ti):
+		var t := anim.track_get_key_time(ti, k)
+		if t > t0 and t < t1:
+			anim.track_set_key_value(ti, k, a.slerp(b, (t - t0) / (t1 - t0)).normalized())
+	print("smooth %s %s over %.2f-%.2f s" % [o["clip"], o["bone"], t0, t1])
+
+
+func _drop(lib: AnimationLibrary, o: Dictionary) -> void:
+	var anim := lib.get_animation(String(o["clip"]))
+	var n := 0
+	for i in range(anim.get_track_count() - 1, -1, -1):
+		if anim.track_get_path(i).get_concatenated_subnames() == String(o["bone"]):
+			anim.remove_track(i)
+			n += 1
+	print("drop %s %s: %d track(s)" % [o["clip"], o["bone"], n])
+
+
+func _track_path(anim: Animation, bone: String) -> NodePath:
+	for i in anim.get_track_count():
+		if anim.track_get_path(i).get_concatenated_subnames() == bone:
+			return anim.track_get_path(i)
+	return NodePath()
 
 
 func _offset(lib: AnimationLibrary, o: Dictionary) -> void:

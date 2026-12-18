@@ -1,0 +1,11 @@
+{
+  "_note": "Both are in the original Star Rail keys, not import faults. Die: the earrings whip round in the first 2 frames (up to 179 degrees in one frame), so the first 0.1 s is made an even swing. Skill03: Weapon_a_02_JNT and Weapon_a_03_JNT are the spinning parts of his sword (about 106 degrees a frame); our sword is a separate rigid model on the hand and no mesh hangs on those bones, so their tracks are dropped.",
+  "smooth": [
+    {"clip": "Ani_Die", "bone": "EarlobeR_a_01_JNT", "from": 0.0, "to": 0.1},
+    {"clip": "Ani_Die", "bone": "EarlobeL_a_01_JNT", "from": 0.0, "to": 0.1}
+  ],
+  "drop_tracks": [
+    {"clip": "Ani_Skill03", "bone": "Weapon_a_02_JNT"},
+    {"clip": "Ani_Skill03", "bone": "Weapon_a_03_JNT"}
+  ]
+}

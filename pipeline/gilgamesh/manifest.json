@@ -9,14 +9,14 @@
     "right": {
       "scene": "res://assets/weapons/gilgamesh_weapon/gilgamesh_weapon.tscn",
       "offset": [
-        0.1185,
-        0.0467,
-        0.1026
+        -1.2191,
+        -0.0102,
+        0.1578
       ],
       "rotation": [
-        -2.44,
-        92.36,
-        -2.54
+        2.44,
+        -87.64,
+        -2.34
       ]
     },
     "left": {
@@ -47,7 +47,9 @@
     "root_motion": "auto: guessed from where the hips go (tools/pipeline/propose_clip_options.py)",
     "trim": "hand: Skill03 cut to 0-3.0 s, from 3.2 s the clip drops him 63 m under the floor",
     "borrowed_moments": "auto: no Star Rail entrance or victory clip: borrowed from the standard table",
-    "hsr.weapon_mesh": "auto: the Others file holds one mesh named Weapon"
+    "hsr.weapon_mesh": "auto: the Others file holds one mesh named Weapon",
+    "hsr.weapon_flip": "hand: the sword mesh has its origin at the tip, without this the blade points backwards",
+    "hsr.weapon_grip_from_end_m": "hand: gives the grip the skin had"
   },
   "hsr": {
     "name": "gilgamesh",
@@ -84,7 +86,9 @@
     "face_map": "default",
     "data_template": "archer",
     "face": false,
-    "weapon_mesh": "Weapon"
+    "weapon_mesh": "Weapon",
+    "weapon_flip": true,
+    "weapon_grip_from_end_m": 0.108
   },
   "exclude_bones": [
     "SkirtB_01_JNT",

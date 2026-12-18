@@ -60,7 +60,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 - Do: for all four heroes import and plug in the heavy hit, hit-while-stunned, stun start, loop and recover, ready pose, and team standby. Look in the asset map for entrance and victory clips. If a hero has none, use the ready pose for the entrance and the team standby for victory, and mark them borrowed.
 - Done when: the P01 table shows no empty battle moment for the four heroes.
 
-**[ ] P06. Use Star Rail's own in-between clips**
+**[x] P06. Use Star Rail's own in-between clips** (done 2026-12-18: ready pose and loop on turn start; standby return only exists for Archer's Skill02)
 - Who: sonnet/medium. Size: medium. Needs: G02, P05.
 - Do: the game ships clips made for going from one pose to another (`Skill01_Ready`, `Skill02toStandby`, `Skill03_Ready`, `Skill01toSkill02`). Play "ready" when a hero's turn starts and the "to standby" clip after a move. Start the ultimates at a natural pose where the cut allows it.
 - Done when: the motion jumps measured in `G02` are smaller still, and turns aren't longer than the pace budget.
@@ -145,12 +145,12 @@ The idea: a move belongs to everyone. A clip is stored once with its body type a
 
 ## Part F: the next characters (added 2026-12-18)
 
-**[~] P21. Gilgamesh, with his own Star Rail moves**
+**[x] P21. Gilgamesh, with his own Star Rail moves** (done 2026-12-18; owner has not looked yet)
 - Who: sonnet/medium. Needs: P15.
 - Do: `tools/pipeline.sh hsr gilgamesh`. He has Star Rail animations, so he is not the test for generic models.
 - Done when: he stands in rehearsal with his own moves.
 
-**[~] P22. Alice, the generic-model test**
+**[x] P22. Alice, the generic-model test** (done 2026-12-18; owner has not looked yet)
 - Who: sonnet/high. Needs: P20.
 - The owner's pick for Gate E. The model is Genshin's Alice and doesn't look quite right yet. She has no canon moves anywhere, so she gets generic but visually impressive spellcaster animations.
 - Done when: the model looks right and she fights with a caster move set.

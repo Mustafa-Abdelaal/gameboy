@@ -114,13 +114,14 @@ def glb_bounds(path):
     return None if lo is None else (lo, hi)
 
 
-def shaft_of(lo, hi, grip_from_end_m, end_fraction):
+def shaft_of(lo, hi, grip_from_end_m, end_fraction, flip=False):
     """The weapon's long axis from its bounds, with the origin taken as the grip end when it sits near one end.
 
     Returns {"dir": unit vector from the grip toward the tip, "length", "tip": point, "grip": point}.
     The tip is the end of the long axis farther from the origin. When the origin is within end_fraction of the length
     of the nearer end (a hilt, a cane hook), the grip is grip_from_end_m along the shaft from the origin; else the grip is
-    the origin itself (a weapon modelled around its handle)."""
+    the origin itself (a weapon modelled around its handle).
+    flip: this mesh's origin is at the TIP, not the hilt: the tip and grip ends swap."""
     size = [hi[i] - lo[i] for i in range(3)]
     a = max(range(3), key=lambda i: size[i])
     ends = (lo[a], hi[a])
@@ -135,7 +136,19 @@ def shaft_of(lo, hi, grip_from_end_m, end_fraction):
     grip = [0.0, 0.0, 0.0]
     if abs(near) <= end_fraction * length:
         grip[a] = sign * grip_from_end_m
+    if flip:
+        d[a] = -sign
+        tip[a] = near
+        grip[a] = far - sign * grip_from_end_m
     return {"dir": d, "length": length, "tip": tip, "grip": grip, "axis": a}
+
+
+def hero_shaft(id_, bounds, lim):
+    """shaft_of with the hand settings of pipeline/<id>/manifest.json: hsr.weapon_flip and hsr.weapon_grip_from_end_m."""
+    path = os.path.join(ROOT, "pipeline", id_, "manifest.json")
+    hsr = json.load(open(path)).get("hsr", {}) if os.path.exists(path) else {}
+    return shaft_of(bounds[0], bounds[1], hsr.get("weapon_grip_from_end_m", lim["weapon_grip_from_end_m"]),
+                    lim["weapon_end_fraction"], bool(hsr.get("weapon_flip", False)))
 
 
 def placement(fist_center, across, axes_in_skeleton, shaft, forward=(0.0, 0.0, 1.0)):
@@ -265,7 +278,7 @@ def build(id_, mesh, lim, say=print):
     bounds = glb_bounds(os.path.join(ROOT, glb_rel))
     if bounds is None:
         raise SystemExit("weapon: the saved weapon has no mesh")
-    shaft = shaft_of(bounds[0], bounds[1], lim["weapon_grip_from_end_m"], lim["weapon_end_fraction"])
+    shaft = hero_shaft(id_, bounds, lim)
     scene_rel = "%s/%s_weapon.tscn" % (wdir, id_)
     open(os.path.join(ROOT, scene_rel), "w").write(scene_text(id_, "res://" + glb_rel, shaft["tip"]))
     code, out = run(["tools/godot.sh", "headless", "--import"], "%s/logs/weapon_import.log" % work)
@@ -298,7 +311,7 @@ def main(argv):
     # place: from the saved weapon only
     glb_rel = "assets/weapons/%s_weapon/%s_weapon.glb" % (id_, id_)
     bounds = glb_bounds(os.path.join(ROOT, glb_rel))
-    shaft = shaft_of(bounds[0], bounds[1], lim["weapon_grip_from_end_m"], lim["weapon_end_fraction"])
+    shaft = hero_shaft(id_, bounds, lim)
     fist = measure_fist(id_, lim, "pipeline/%s/work/logs/weapon_fist.log" % id_)
     p = placement(fist["center"], fist["across"], fist["hand_axes_in_skeleton"], shaft)
     write_skin(id_, "res://assets/weapons/%s_weapon/%s_weapon.tscn" % (id_, id_), p["offset"], p["rotation"])
