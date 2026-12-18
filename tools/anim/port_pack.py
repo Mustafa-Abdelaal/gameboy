@@ -274,6 +274,12 @@ def main(argv):
         if not rep["results"]:
             problems.append("%s: the import run did not finish. Read %s" % (os.path.basename(path), os.path.relpath(log_p, ROOT)))
     imported = [r for r in rows if r["ok"]]
+    # ---- joined clips (pipeline/<id>/joins.json: one clip cut from parts of several); made again after every import
+    joins_p = os.path.join(ROOT, "pipeline", cid, "joins.json")
+    if imported and library == "imported" and not opt["raw"] and os.path.exists(joins_p):
+        code, out = run_godot(["--script", "res://tools/anim/join_clips.gd", "--", "--spec=" + res(joins_p)], os.path.join(outdir, "joins.log"))
+        if code != 0:
+            problems.append("join_clips.gd failed. Read " + os.path.relpath(os.path.join(outdir, "joins.log"), ROOT))
     # ---- QA
     qa = {}
     if imported:

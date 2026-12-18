@@ -1,0 +1,19 @@
+motion_meter: mydei heavy | clip imported/Ani_Strike | idle clip imported/Ani_StandBy | measured 5.20 s (156 frames at 30 fps), move starts at 0.00 s, ends 5.00 s
+measure      result worst / limit
+bone jump    FAULT  RightHand 103.0 deg/frame at 0.40 s (limit 60); 19 bones over; cloth and hair not judged (worst L_BeltBack3_JNT 138; keys of ribbon - 0 at 0.00 s, skirt skirtArmorBase_L_00_JNT 54 at 0.03 s)
+               - RightHand turns 103 degrees in one frame at 0.40 s
+               - Head turns 100 degrees in one frame at 1.87 s
+               - LeftUpperArm turns 95 degrees in one frame at 1.80 s
+               - LeftFoot turns 91 degrees in one frame at 0.40 s
+               - LeftIndexProximal turns 88 degrees in one frame at 3.70 s
+               - and 14 more bones over the limit
+foot slide   FAULT  Right foot 19.13 m/s at 0.03 s while on the ground (limit 2.00 for 0.10 s)
+               - Left foot slides up to 5.50 m/s from 1.80 s to 1.90 s
+               - Left foot slides up to 4.83 m/s from 3.13 s to 3.27 s
+               - Right foot slides up to 5.75 m/s from 0.83 s to 0.93 s
+               - Right foot slides up to 6.97 m/s from 1.77 s to 1.87 s
+               - Right foot slides up to 8.27 m/s from 3.13 s to 3.30 s
+hands in body PASS   Right upper arm 0.000 m deep at 0.17 s (limit 0.018)
+home         PASS   0.000 m from home at the end (limit 0.10), furthest 7.62 m
+dead bones   PASS   0 of 18 main bones never move (limit 0.5 deg); 183 other bones are still too (not judged)
+motion_meter: RESULT FAULTS (2 of 5 measures faulted)

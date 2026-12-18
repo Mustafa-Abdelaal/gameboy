@@ -1,0 +1,25 @@
+{
+  "library": "res://assets/characters/mydei/mydei_imported.res",
+  "joins": {
+    "Ani_Strike": {
+      "blend": 0.15,
+      "parts": [
+        {
+          "clip": "Ani_Skill21",
+          "from": 0.0,
+          "to": 0.45
+        },
+        {
+          "clip": "Ani_Skill22",
+          "from": 0.45,
+          "to": 1.15
+        },
+        {
+          "clip": "Ani_Skill22",
+          "from": 1.9,
+          "to": 3.45
+        }
+      ]
+    }
+  }
+}

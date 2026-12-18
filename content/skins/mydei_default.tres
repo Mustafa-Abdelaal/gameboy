@@ -36,7 +36,7 @@ move_anims = {
 &"mydei_heavy": [&"imported/Ani_Skill02"],
 &"mydei_ultimate": [&"imported/Ani_Skill22"],
 &"mydei_assist": [&"imported/Ani_MazeSkill01"],
-&"mydei_signature": [&"imported/Ani_Passive"],
+&"mydei_signature": [&"imported/Ani_Strike"],
 &"mydei_support": [&"imported/Ani_Skill01_Ready"]
 }
 skirt_physics = ExtResource("cloth")

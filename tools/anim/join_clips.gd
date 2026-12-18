@@ -6,7 +6,8 @@ extends SceneTree
 ## Spec: {"library": "res://...imported.res", "joins": {"Ani_Ultimate": {"blend": 0.2, "parts": [
 ##   {"clip": "Ani_Skill03", "from": 0.0, "to": 1.5, "yaw": 0.0}, {"clip": "Ani_Skill03_End", "from": 0.0, "to": 1.7, "yaw": -124.0}]}}}
 ## Time between two parts is `blend` seconds: the keys interpolate linearly across it (a cross blend).
-## Run again after the parts change; the joined clip is replaced.
+## Run again after the parts change; the joined clip is replaced. tools/anim/port_pack.sh runs
+## pipeline/<id>/joins.json by itself after an import, so a rebuild keeps the joined clips.
 
 const STEP := 1.0 / 60.0
 
@@ -25,6 +26,10 @@ func _run() -> void:
 	var lib := load(lib_path) as AnimationLibrary
 	for name in spec["joins"]:
 		var j: Dictionary = spec["joins"][name]
+		var missing: Array = j["parts"].filter(func(p: Dictionary) -> bool: return not lib.has_animation(String(p["clip"])))
+		if not missing.is_empty():  # a partial import (--only) may not have a source yet
+			printerr("join_clips: %s skipped, no clip %s in the library" % [name, missing[0]["clip"]])
+			continue
 		var out := _join(lib, j)
 		if lib.has_animation(name):
 			lib.remove_animation(name)

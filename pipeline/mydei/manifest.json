@@ -47,7 +47,8 @@
     "Ani_Skill01_Ready": false,
     "Ani_Die": true,
     "Ani_Skill22": false,
-    "Ani_Passive": false
+    "Ani_Passive": false,
+    "Ani_Skill21": false
   },
   "trim": {
     "Ani_MazeAttack01": "0.05,2.9",
@@ -62,7 +63,8 @@
     "Ani_Skill02",
     "Ani_MazeAttack01",
     "Ani_Skill22",
-    "Ani_Passive"
+    "Ani_Passive",
+    "Ani_Skill21"
   ],
   "exclude_bones": [
     "skirtBL_a_01_JNT",
@@ -170,8 +172,7 @@
     "HairUR_c_01_JNT"
   ],
   "dropped_clips": {
-    "Ani_Skill03": "ultimate is a seated pose on an invisible throne with no attack part; the ultimate uses Ani_Skill22 (leap, then the crouch roll)",
-    "Ani_Skill21": "lunge for 0.4 s, then the hips fly 9 to 27 m up (camera-cut sky scene); no usable attack"
+    "Ani_Skill03": "ultimate is a seated pose on an invisible throne with no attack part; the ultimate uses Ani_Skill22 (leap, then the crouch roll)"
   },
   "borrowed_moments": {
     "entrance": "Ani_Skill01_Ready (no Star Rail entrance clip exported)",
