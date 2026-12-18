@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"well_core"
+shape = 1
+additive = false
+color = Color(0.05, 0, 0.08, 0.92)
+size_start = 0.4
+size_end = 2.8
+delay = 0.0
+life = 0.46
+peak = 0.7
+grow_power = 1.4
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"pull_1"
+shape = 4
+color = Color(1, 0.22, 0.6, 1)
+end_color = Color(0.55, 0.02, 0.3, 0.9)
+brightness = 2.4
+size_start = 4.6
+size_end = 0.6
+delay = 0.0
+life = 0.3
+peak = 0.15
+hold_until = 0.55
+offset = Vector3(0, 0, 0)
+billboard = true
+ring_band_width = 0.14
+ring_edge_soft = 0.08
+ring_noise_amount = 0.35
+grow_power = 0.6
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"pull_2"
+shape = 4
+color = Color(1, 0.78, 0.9, 1)
+end_color = Color(0.55, 0.02, 0.3, 0.9)
+brightness = 2.4
+size_start = 3.6
+size_end = 0.5
+delay = 0.09
+life = 0.28
+peak = 0.15
+hold_until = 0.55
+offset = Vector3(0, 0, 0)
+billboard = true
+ring_band_width = 0.12
+ring_edge_soft = 0.08
+ring_noise_amount = 0.35
+grow_power = 0.6
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"floor_pull"
+shape = 4
+color = Color(1, 0.22, 0.6, 1)
+end_color = Color(0.55, 0.02, 0.3, 0.9)
+brightness = 2.4
+size_start = 6.0
+size_end = 1.0
+delay = 0.0
+life = 0.36
+peak = 0.15
+hold_until = 0.55
+offset = Vector3(0, -0.9, 0)
+billboard = false
+rotation_degrees = Vector3(-90, 0, 0)
+ring_band_width = 0.2
+ring_edge_soft = 0.08
+ring_noise_amount = 0.35
+grow_power = 0.7
+
+[resource]
+script = ExtResource("1")
+id = &"welt_heavy_well"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])

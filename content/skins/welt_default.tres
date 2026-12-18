@@ -7,6 +7,8 @@
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_basic.tres" id="st_basic"]
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_light.tres" id="st_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/welt_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/styles/welt_heavy.tres" id="st_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/welt_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/toon/welt_toon.tres" id="toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/hsr/heroes/welt.png" id="portrait_tex"]
 
@@ -58,10 +60,12 @@ move_hit_sounds = {
 defeat_sound = &"welt_die"
 move_effect_styles = {
 &"welt_basic": ExtResource("st_basic"),
-&"welt_light": ExtResource("st_light")
+&"welt_light": ExtResource("st_light"),
+&"welt_heavy": ExtResource("st_heavy")
 }
 timelines = {
-&"welt_light": ExtResource("tl_light")
+&"welt_light": ExtResource("tl_light"),
+&"welt_heavy": ExtResource("tl_heavy")
 }
 weapon_scene = ExtResource("w_cane")
 weapon_offset = Vector3(0.102, 0.04, 0.013)

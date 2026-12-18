@@ -147,7 +147,8 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Read: `docs/research/results/02-vfx-decode/summary.json` (his `skill02` parts), `game/battle/scene_fx.gd`, `content/presentation/welt_basic_hit_look.tres`.
 - Done when: light and basic are easy to tell apart in a strip.
 
-**[~] G16. Welt's heavy move, the same way**
+**[x] G16. Welt's heavy move, the same way**
+- Done 2026-12-18: `timelines/welt_heavy.tres`, pink rings pulled in, a hit, then a second blast. Only seen against one dummy. Strip: `docs/art/captures/g16-compare.png`.
 - Who: sonnet/high. Size: medium. Needs: G15 (reuse what it made).
 
 **[x] G17. Sound mix**

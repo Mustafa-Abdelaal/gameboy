@@ -4,6 +4,8 @@
 
 [ext_resource type="Resource" path="res://content/presentation/styles/boss_break.tres" id="2_break"]
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_light_collapse.tres" id="3_wlc"]
+[ext_resource type="Resource" path="res://content/presentation/styles/welt_heavy_well.tres" id="4_whw"]
+[ext_resource type="Resource" path="res://content/presentation/styles/welt_heavy_burst.tres" id="5_whb"]
 [ext_resource type="Resource" path="res://content/presentation/number_look.tres" id="90_numbers"]
 
 [resource]
@@ -187,5 +189,7 @@ shadow_radius = 0.85
 shadow_alpha = 0.4
 named_effects = {
 &"boss_break": ExtResource("2_break"),
-&"welt_gravity_collapse": ExtResource("3_wlc")
+&"welt_gravity_collapse": ExtResource("3_wlc"),
+&"welt_gravity_well": ExtResource("4_whw"),
+&"welt_gravity_burst": ExtResource("5_whb")
 }

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EffectStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+[ext_resource type="PackedScene" path="res://content/presentation/effects/welt_heavy_well.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"welt_heavy_well"
+kind = 3
+color = Color(1, 0.25, 0.65, 1)
+core_color = Color(1, 0.75, 0.9, 1)
+heavy_scale = 1.0
+flash_size = 0.01
+light_energy = 0.0
+spark_count = 1
+spark_size = 0.01
+ring_radius = 0.01
+hit_scene = ExtResource("2")

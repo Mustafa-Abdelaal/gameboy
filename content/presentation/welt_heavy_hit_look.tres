@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Streak_04.png" id="star"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"crush_core"
+shape = 1
+additive = false
+color = Color(0.05, 0, 0.08, 0.92)
+size_start = 3.4
+size_end = 0.4
+delay = 0.0
+life = 0.34
+peak = 0.3
+grow_power = 0.6
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"crush_rim"
+shape = 4
+color = Color(1, 0.78, 0.9, 1)
+end_color = Color(1, 0.22, 0.6, 1)
+brightness = 2.4
+size_start = 3.8
+size_end = 1.0
+delay = 0.0
+life = 0.3
+peak = 0.15
+hold_until = 0.55
+offset = Vector3(0, 0, 0)
+billboard = true
+ring_band_width = 0.2
+ring_edge_soft = 0.08
+ring_noise_amount = 0.35
+grow_power = 0.7
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"crush_floor"
+shape = 4
+color = Color(1, 0.22, 0.6, 1)
+end_color = Color(0.55, 0.02, 0.3, 0.9)
+brightness = 2.4
+size_start = 1.0
+size_end = 5.0
+delay = 0.0
+life = 0.42
+peak = 0.15
+hold_until = 0.55
+offset = Vector3(0, -0.9, 0)
+billboard = false
+rotation_degrees = Vector3(-90, 0, 0)
+ring_band_width = 0.24
+ring_edge_soft = 0.08
+ring_noise_amount = 0.35
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"cross"
+shape = 0
+texture = ExtResource("star")
+color = Color(1, 0.78, 0.9, 1)
+brightness = 1.8
+size_start = 2.4
+size_end = 5.0
+delay = 0.0
+life = 0.2
+peak = 0.1
+offset = Vector3(0, 0, 0)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_heavy_hit"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])
