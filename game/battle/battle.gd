@@ -157,6 +157,7 @@ func _ready() -> void:
 	_cues.setup(self)
 	_hub = AudioHub.get_hub(get_tree())
 	UiTheme.apply($HUD/Root)
+	$HUD/Root.theme = HudKit.theme_for(Content.registry.presentation().hud)  # Saira and cut-corner panels for the whole battle HUD
 	_register_inputs()
 	_restart_button.pressed.connect(play_again)
 	_menu_button.pressed.connect(_on_menu_pressed)
@@ -1808,6 +1809,7 @@ func _build_hud() -> void:
 		hud.get_parent().remove_child(hud)  # leaves the tree now, so the unique names are free
 		hud.queue_free()
 	_hud = config.hud
+	$HUD/Root.theme = HudKit.theme_for(_hud)  # a content reload (F9) restyles the whole HUD
 	for overlay_name in ["RehearsalHint", "TimelineStrip"]:  # the rehearsal overlays are rebuilt with the HUD
 		var old := get_node_or_null("HUD/Root/" + overlay_name)
 		if old != null:
@@ -2347,7 +2349,7 @@ func _stage_action(ev: BattleEvent) -> void:
 		return
 	if ev.move.kind == MoveData.Kind.ULTIMATE:
 		if changed:
-			_director.show_actor(ev.source, &"actor_idle", false)  # another hero's ultimate: cut to behind that hero
+			_director.show_actor(ev.source, _director.idle_shot_name(), false)  # another hero's ultimate: cut to behind that hero
 		return
 	var focus_unit: Combatant = null
 	for target in ev.targets:

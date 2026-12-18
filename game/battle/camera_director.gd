@@ -323,7 +323,10 @@ func _finish_move() -> void:
 func final_pose() -> CameraPose:
 	var sw := Vector3.ZERO
 	if _sway_on and rig != null:
-		sw = sway(_clock, rig.sway_distance, rig.sway_roll, rig.sway_speed)
+		if _shot != null and _shot.drift_period > 0.0:
+			sw = sway(_clock, _shot.drift_distance, _shot.drift_roll, 1.0 / _shot.drift_period)
+		else:
+			sw = sway(_clock, rig.sway_distance, rig.sway_roll, rig.sway_speed)
 	var move := Vector2.ZERO
 	var turn := Vector3.ZERO
 	var max_roll := 90.0  # tune-ok
@@ -383,12 +386,19 @@ func show_actor(actor: Combatant, shot_name: StringName, animate: bool, action: 
 		cut_to(shot, ctx)
 
 
+## The shot a hero's idle turn uses: the rig's `idle_shot`, else `actor_idle`.
+func idle_shot_name() -> StringName:
+	if rig != null and rig.idle_shot != &"" and rig.shot(rig.idle_shot) != null:
+		return rig.idle_shot
+	return &"actor_idle"
+
+
 ## A turn starts (or a pick is cancelled): `actor_idle` behind a hero, `enemy_turn` for an enemy,
 ## `overview` of the whole party for null.
 func show_turn(actor: Combatant, animate: bool) -> void:
 	var shot_name := &"overview"
 	if actor != null:
-		shot_name = &"actor_idle" if actor.is_party() else &"enemy_turn"
+		shot_name = idle_shot_name() if actor.is_party() else &"enemy_turn"
 	show_actor(actor, shot_name, animate)
 
 

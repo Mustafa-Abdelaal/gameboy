@@ -36,6 +36,7 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - Run balance numbers (`content/run/run.tres`) are placeholders. The old 47% boss win rate came from a bot that never uses ultimates, so it means little.
 
 ## Done, newest first
+- 2026-12-18: G08 to G10 done: two idle camera shots, arena dressing, new HUD look (Saira, cut-corner panels). Look at docs/art/captures/ (idle-cam-compare, obsidian-wide, hud-after).
 - 2026-12-18: G06 done: obsidian arena floor, night sky and light (rehearsal battle uses it); picture in docs/art/captures/obsidian-arena.png.
 - 2026-12-18: G07 done: golden encounter (two waves, 70% start energy), start it with `tools/godot.sh run -- --golden`.
 - 2026-12-18: G04 done: a still takes ~11-15 s and is identical on repeat; new tools/move_strip.sh, move_video.sh, move_frames.sh (see docs/testing.md).

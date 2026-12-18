@@ -63,7 +63,7 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_style_label(_hint_label, hud.hint_font_size, hud.dim_text_color)
 	_hint_label.custom_minimum_size.x = hud.hint_width
 	_hint_label.get_parent().add_theme_constant_override("separation", int(hud.action_gap))
-	_confirm_button.add_theme_font_size_override("font_size", hud.confirm_font_size)
+	_confirm_button.add_theme_font_size_override("font_size", maxi(hud.confirm_font_size, hud.min_font_size))
 	_confirm_button.pressed.connect(confirm_pressed.emit)
 	var pip_row := _pip_caption.get_parent()
 	pip_row.add_theme_constant_override("separation", int(hud.action_gap))
@@ -95,11 +95,12 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_marks.setup(hud)
 	add_child(_marks)
 	UiTheme.apply(self, false)
+	theme = HudKit.theme_for(hud)  # the battle look (Saira, cut-corner panels) over the shared menu theme
 
 
 func _style_label(label: Label, size: int, color: Color = Color(0, 0, 0, 0)) -> void:
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override("font_size", size)
+	label.add_theme_font_size_override("font_size", maxi(size, _hud.min_font_size))
 	label.add_theme_color_override("font_color", color if color.a > 0.0 else _hud.text_color)
 	label.add_theme_color_override("font_outline_color", _hud.outline_color)
 	label.add_theme_constant_override("outline_size", _hud.outline_size)

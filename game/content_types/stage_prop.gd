@@ -3,7 +3,7 @@ extends Resource
 ## One placeholder shape in a battle stage (a reed, a pillar, a crystal).
 ## Presentation only. Sub-resource of StageData.
 
-enum Shape { BOX, CYLINDER, SPHERE, CONE }
+enum Shape { BOX, CYLINDER, SPHERE, CONE, TORUS }
 
 @export var shape: Shape = Shape.BOX
 ## Center of the shape. The floor is at y = 0.

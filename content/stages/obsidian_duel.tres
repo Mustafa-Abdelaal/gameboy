@@ -5,6 +5,134 @@
 [ext_resource type="Shader" path="res://game/battle/arena_floor.gdshader" id="3_floor"]
 [ext_resource type="Shader" path="res://game/battle/sky_void.gdshader" id="4_sky"]
 
+[ext_resource type="Script" path="res://game/content_types/stage_ring.gd" id="5_ring"]
+
+[sub_resource type="Resource" id="ring_1"]
+script = ExtResource("5_ring")
+shape = 4
+count = 1
+radius_min = 0
+radius_max = 0
+size_min = Vector3(37, 1.6, 1)
+size_max = Vector3(37, 1.6, 1)
+base_height = 0.0
+color = Color(0.02, 0.021, 0.028, 1)
+emission_energy = 0.0
+start_angle_degrees = 0
+random_seed = 1
+
+[sub_resource type="Resource" id="ring_2"]
+script = ExtResource("5_ring")
+shape = 4
+count = 1
+radius_min = 0
+radius_max = 0
+size_min = Vector3(34.4, 0.2, 1)
+size_max = Vector3(34.4, 0.2, 1)
+base_height = 0.85
+color = Color(0.7, 0.88, 1, 1)
+emission_energy = 2.4
+start_angle_degrees = 0
+random_seed = 2
+
+[sub_resource type="Resource" id="ring_3"]
+script = ExtResource("5_ring")
+shape = 1
+count = 8
+radius_min = 20
+radius_max = 20
+size_min = Vector3(1, 1.4, 1)
+size_max = Vector3(1.1, 1.4, 1.1)
+base_height = 0.0
+color = Color(0.02, 0.021, 0.028, 1)
+emission_energy = 0.0
+start_angle_degrees = 22.5
+random_seed = 3
+
+[sub_resource type="Resource" id="ring_4"]
+script = ExtResource("5_ring")
+shape = 1
+count = 8
+radius_min = 20
+radius_max = 20
+size_min = Vector3(1.15, 0.2, 1.15)
+size_max = Vector3(1.25, 0.2, 1.25)
+base_height = 1.4
+color = Color(1, 0.72, 0.32, 1)
+emission_energy = 3.0
+start_angle_degrees = 22.5
+random_seed = 3
+
+[sub_resource type="Resource" id="ring_5"]
+script = ExtResource("5_ring")
+shape = 0
+count = 56
+radius_min = 30
+radius_max = 52
+size_min = Vector3(2.5, 10, 2.5)
+size_max = Vector3(7, 34, 7)
+base_height = -1.0
+color = Color(0.012, 0.016, 0.028, 1)
+emission_energy = 0.0
+start_angle_degrees = 0
+random_seed = 5
+
+[sub_resource type="Resource" id="ring_6"]
+script = ExtResource("5_ring")
+shape = 3
+count = 40
+radius_min = 70
+radius_max = 95
+size_min = Vector3(3, 20, 3)
+size_max = Vector3(6, 55, 6)
+base_height = -1.0
+color = Color(0.008, 0.011, 0.02, 1)
+emission_energy = 0.0
+start_angle_degrees = 4
+random_seed = 6
+
+[sub_resource type="Resource" id="ring_7"]
+script = ExtResource("5_ring")
+shape = 4
+count = 1
+radius_min = 0
+radius_max = 0
+size_min = Vector3(48.25, 0.25, 1)
+size_max = Vector3(48.25, 0.25, 1)
+base_height = 16.0
+color = Color(0.6, 0.85, 1, 1)
+emission_energy = 2.0
+start_angle_degrees = 0
+random_seed = 7
+
+[sub_resource type="Resource" id="ring_8"]
+script = ExtResource("5_ring")
+shape = 4
+count = 1
+radius_min = 0
+radius_max = 0
+size_min = Vector3(66.25, 0.25, 1)
+size_max = Vector3(66.25, 0.25, 1)
+base_height = 23.0
+color = Color(1, 0.75, 0.35, 1)
+emission_energy = 2.0
+start_angle_degrees = 0
+random_seed = 8
+
+[sub_resource type="Resource" id="ring_9"]
+script = ExtResource("5_ring")
+shape = 4
+count = 1
+radius_min = 0
+radius_max = 0
+size_min = Vector3(84.25, 0.25, 1)
+size_max = Vector3(84.25, 0.25, 1)
+base_height = 30.0
+color = Color(0.6, 0.85, 1, 1)
+emission_energy = 2.0
+start_angle_degrees = 0
+random_seed = 9
+
 [sub_resource type="ShaderMaterial" id="floor_mat"]
 shader = ExtResource("3_floor")
 shader_parameter/base_color = Color(0.012, 0.013, 0.018, 1)
@@ -15,8 +143,8 @@ shader_parameter/pattern = 0
 shader_parameter/cell_size = 1.6
 shader_parameter/line_width = 0.02
 shader_parameter/line_color = Color(0.25, 0.7, 1, 1)
-shader_parameter/line_energy = 2.2
-shader_parameter/line_fade_start = 5.0
+shader_parameter/line_energy = 1.6
+shader_parameter/line_fade_start = 4.0
 shader_parameter/line_fade_end = 11.5
 shader_parameter/ring_color = Color(1, 0.76, 0.38, 1)
 shader_parameter/ring_energy = 3.0
@@ -43,6 +171,8 @@ sky_material = SubResource("sky_mat")
 lighting = ExtResource("2_light")
 fog_enabled = true
 fog_color = Color(0.02, 0.03, 0.05, 1)
-fog_density = 0.004
+fog_density = 0.007
 floor_color = Color(0.012, 0.013, 0.018, 1)
 floor_material = SubResource("floor_mat")
+battle_radius = 16.0
+rings = [SubResource("ring_1"), SubResource("ring_2"), SubResource("ring_3"), SubResource("ring_4"), SubResource("ring_5"), SubResource("ring_6"), SubResource("ring_7"), SubResource("ring_8"), SubResource("ring_9")]

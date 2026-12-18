@@ -11,6 +11,8 @@ const REQUIRED_SHOTS: Array[StringName] = [&"overview", &"actor_idle", &"target_
 @export var shots: Dictionary[StringName, CameraShot]
 ## Every named camera move a camera_move cue may play (content/presentation/camera/moves/).
 @export var moves: Dictionary[StringName, CameraMove]
+## Which shot a hero's idle turn (waiting for orders) uses: the name of one of `shots`.
+@export var idle_shot: StringName = &"actor_idle"
 @export_group("Breathing sway")
 ## How far the camera drifts (metres), how far it rocks (degrees) and how fast (cycles per second).
 @export var sway_distance: float
@@ -79,6 +81,8 @@ func validate() -> PackedStringArray:
 		for key in m.keys:
 			if key != null and absf(key.roll_degrees) > max_total_roll_degrees:
 				out.append("camera rig move %s: roll_degrees %s is past max_total_roll_degrees %s, so it would be cut" % [n, key.roll_degrees, max_total_roll_degrees])
+	if idle_shot != &"" and shot(idle_shot) == null:
+		out.append("camera rig: idle_shot '%s' is not a shot of the rig" % idle_shot)
 	if sway_distance < 0.0 or sway_roll < 0.0 or sway_speed < 0.0:
 		out.append("camera rig: sway numbers must not be negative")
 	if trauma_max <= 0.0 or trauma_max > 1.0:

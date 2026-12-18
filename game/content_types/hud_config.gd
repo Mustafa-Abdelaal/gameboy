@@ -8,7 +8,15 @@ extends Resource
 @export var panel_color: Color
 @export var panel_border_color: Color
 @export var panel_border_width: int
-@export var panel_radius: int
+## Size of the diagonal cut on the top-left and bottom-right corners of every panel (pixels),
+## and the smaller cut for small pieces (pills, portraits).
+@export var panel_cut: int
+@export var panel_cut_small: int
+## No text anywhere in the HUD is drawn smaller than this (pixels at the 1920x1080 design size).
+@export var min_font_size: int
+## The battle HUD look: the Saira font, dark cut-corner panels and buttons (content/ui/hud_theme.tres).
+## Merged over the shared menu theme, so anything it does not define keeps the menu look.
+@export var theme: Theme
 @export var text_color: Color
 @export var dim_text_color: Color
 @export var outline_color: Color

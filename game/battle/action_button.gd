@@ -105,7 +105,7 @@ func show_swap(enabled: bool, selected: bool) -> void:
 	disabled = not enabled
 	set_pressed_no_signal(selected)
 	_fit_name(_title)
-	_detail.text = "with a back-row hero"
+	_detail.text = "Back-row hero"
 	_cost.set_cost(0, false, 0)
 	tooltip_text = "Swap places with a back-row hero."
 
@@ -140,6 +140,7 @@ func _style(bg: Color, border: Color) -> StyleBoxFlat:
 
 func _make_custom_tooltip(for_text: String) -> Object:
 	var panel := PanelContainer.new()
+	panel.theme = HudKit.theme_for(_hud)
 	panel.add_theme_stylebox_override("panel", HudKit.panel_style(_hud, _hud.panel_color, _hud.action_selected_border_color, 12))  # tune-ok
 	var box := VBoxContainer.new()
 	panel.add_child(box)

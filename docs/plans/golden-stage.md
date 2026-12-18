@@ -91,18 +91,21 @@ Goal: one still of the battle that could pass for a finished game.
 - Do: an encounter can list waves and a starting energy share (default 0, so every other battle stays as it is). Wave 2 arrives without rebuilding the stage; heroes keep HP, energy and statuses. New `content/encounters/golden.tres`. One command starts it (`tools/godot.sh run -- --golden`).
 - Done when: the battle runs from wave 1 to victory with today's stand-in enemies, and the tests cover energy and carry-over.
 
-**[~] G08. The idle camera**
+**[x] G08. The idle camera**
+- Done 2026-12-18: two idle shots `idle_shoulder_a/b.tres` (switch with `idle_shot` in `camera_rig.tres`); captures `docs/art/captures/idle-cam-*.png`. The HUD turn rail forced a wider lens (fov 38/40) than Star Rail.
 - Who: sonnet/medium. Size: small. Needs: G06.
 - Read: `content/presentation/camera/idle_flat.tres`, `camera_director.gd`, the idle still in `docs/art/reference/` (`ref-01`).
 - Do: low, close over the acting hero's shoulder, a longer lens, a slow breathing drift. Make two variants.
 - Done when: both captures sit beside the Star Rail still, and the HUD framing test passes.
 
-**[~] G09. Arena and backdrop**
+**[x] G09. Arena and backdrop**
+- Done 2026-12-18: plinth, edge ring, pylons, prisms, spires and floating rings in `obsidian_duel.tres`, all outside `battle_radius` 16 m; capture `docs/art/captures/obsidian-wide.png`.
 - Who: sonnet/medium. Size: medium. Needs: G06.
 - Read: the stage digest, S2 only (it lists three flaws to fix on purpose).
 - Done when: a wide capture shows depth, and nothing stands inside the battle circle.
 
-**[~] G10. Battle screen layout**
+**[x] G10. Battle screen layout**
+- Done 2026-12-18: Saira font, cut-corner dark panels, min font 18 px (data in `content/presentation/battle_hud.tres`); before/after `docs/art/captures/hud-*.png`; `--encounter=<id>` for captures. Not done: panel behind the "Wave 1 / Enemies waiting" text, filled "WAVE 1" banner.
 - Who: sonnet/high. Size: large.
 - Read: `docs/research/digest/sound-ui.md` (U1, U2), `game/battle/battle_hud.gd`, `docs/art/reference/ref-04*`.
 - Do: dark cut-corner panels, the Saira font, no text under 18 px. Use the `impeccable` skill's critique once on the capture.

@@ -63,6 +63,8 @@ func _run(args: Dictionary) -> void:
 		_set_drawing(false)  # loading and the lead-in are not drawn, only the last frames are
 	if args.get("outline", "1") == "0":  # `--outline=0`: toon characters without the ink outline, for before/after stills (B17)
 		ToonLook.outline_allowed = false
+	if args.has("encounter"):  # `--encounter=<id>`: play that fixed encounter (e.g. five_enemies for HUD checks)
+		RunSetup.fixed_encounter = StringName(args["encounter"])
 	if args.has("scene"):
 		var err := get_tree().change_scene_to_file(args["scene"])
 		if err != OK:

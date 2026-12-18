@@ -34,7 +34,9 @@ func setup(combatant: Combatant, hud: HudConfig, config: BattlePresentationConfi
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_style = HudKit.panel_style(hud, hud.panel_color, _edge_color(), 0)
 	_portrait_style.bg_color = HudKit.portrait_color(unit, hud, config.turn_strip_fallback_color).darkened(config.turn_strip_darken * 0.5)  # tune-ok
-	_portrait_style.set_corner_radius_all(maxi(hud.panel_radius - 3, 2))  # tune-ok
+	_portrait_style.corner_radius_top_left = hud.panel_cut_small
+	_portrait_style.corner_radius_bottom_right = hud.panel_cut_small
+	_portrait_style.corner_detail = 1
 	_initial = HudKit.label(hud, HudKit.initial(unit), hud.rail_font_size)
 	_initial.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_initial.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

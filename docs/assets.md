@@ -6,6 +6,7 @@ Never commit assets ripped from other games.
 | File or folder | What it is | Source URL | Author | License | Added |
 |---|---|---|---|---|---|
 | `addons/gdUnit4/` | GdUnit4 6.2.3 test framework (code, not game art) | https://github.com/godot-gdunit-labs/gdUnit4 | Mike Schulze and contributors | MIT | 2026-12-11 |
+| `assets/fonts/saira/` | Saira variable font (weight 100-900, width 50-125, tabular digits) for the battle HUD, plus its OFL.txt | https://github.com/google/fonts/tree/main/ofl/saira (project: https://github.com/Omnibus-Type/Saira) | Omnibus-Type | SIL OFL 1.1 | 2026-12-18 |
 | `assets/animations/ual1/`, `ual2/` (plus copies of the two Standard files in `humanoid/`, imported with a humanoid BoneMap for retargeting) | Universal Animation Library 1 and 2, Standard (about 43 clips each, with and without root motion) | https://quaternius.com/packs/universalanimationlibrary.html | Quaternius | CC0 (see License.txt in each folder) | 2026-12-12 |
 | `assets/characters/mannequin/` | Female mannequin on the same rig as the animation libraries | https://quaternius.com/packs/universalanimationlibrary2.html | Quaternius | CC0 | 2026-12-12 |
 | (was `assets/_extras/`, now in `trash/2026-12-12/assets/_extras/`) | Unity files, Blender file, readmes and setup images from the packs; moved out of the game folders on 2026-12-12 | same | Quaternius | CC0 | 2026-12-12 |

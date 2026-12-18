@@ -22,6 +22,11 @@ enum Ease { LINEAR, QUAD_IN_OUT, CUBIC_OUT, EXPO_OUT, BACK_OUT, SINE_IN_OUT }
 ## Camera tilt around the view axis in degrees (a Dutch angle). Positive = clockwise on screen.
 @export var roll_degrees: float
 @export var fov: float
+## Breathing drift of this shot: how far it floats (metres), how far it rocks (degrees) and the
+## seconds one cycle takes. A period of 0 = no drift of its own, the rig's breathing sway is used.
+@export var drift_distance: float
+@export var drift_roll: float
+@export var drift_period: float
 ## Seconds to blend into this shot (0 = cut).
 @export var blend_time: float
 @export var ease: Ease = Ease.QUAD_IN_OUT
@@ -58,6 +63,8 @@ func validate() -> PackedStringArray:
 		out.append("camera shot: blend_time must not be negative")
 	if look_share < 0.0 or look_share > 1.0 or focus_share < 0.0 or focus_share > 1.0:
 		out.append("camera shot: look_share and focus_share must be between 0 and 1")
+	if drift_distance < 0.0 or drift_roll < 0.0 or drift_period < 0.0:
+		out.append("camera shot: drift numbers must not be negative")
 	if absf(roll_degrees) > 45.0:  # tune-ok
 		out.append("camera shot: roll_degrees beyond 45 is not a camera tilt")
 	return out

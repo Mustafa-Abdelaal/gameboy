@@ -8,6 +8,8 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/contact_punch.tres" id="6"]
 [ext_resource type="Resource" path="res://content/presentation/camera/enemy_turn.tres" id="7"]
 [ext_resource type="Resource" path="res://content/presentation/camera/idle_flat.tres" id="11"]
+[ext_resource type="Resource" path="res://content/presentation/camera/idle_shoulder_a.tres" id="12"]
+[ext_resource type="Resource" path="res://content/presentation/camera/idle_shoulder_b.tres" id="13"]
 [ext_resource type="Script" path="res://game/content_types/camera_shot.gd" id="8"]
 [ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="9"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/whip_pan.tres" id="10"]
@@ -21,11 +23,14 @@ shots = Dictionary[StringName, ExtResource("8")]({
 &"attack_track": ExtResource("5"),
 &"contact_punch": ExtResource("6"),
 &"enemy_turn": ExtResource("7"),
-&"idle_flat": ExtResource("11")
+&"idle_flat": ExtResource("11"),
+&"idle_shoulder_a": ExtResource("12"),
+&"idle_shoulder_b": ExtResource("13")
 })
 moves = Dictionary[StringName, ExtResource("9")]({
 &"whip_pan": ExtResource("10")
 })
+idle_shot = &"idle_shoulder_a"
 sway_distance = 0.04
 sway_roll = 0.25
 sway_speed = 0.22

@@ -19,6 +19,10 @@ static func build(data: StageData, root: Node3D, world_env: WorldEnvironment, su
 	for prop in data.props:
 		if prop != null:
 			root.add_child(_prop(prop))
+	for ring in data.rings:
+		if ring != null:
+			for item in ring_items(ring):
+				root.add_child(_ring_node(ring, item))
 	if data.particle_amount > 0:
 		root.add_child(_particles(data))
 
@@ -87,6 +91,12 @@ static func _prop(prop: StageProp) -> MeshInstance3D:
 			sphere.radius = prop.size.x * 0.5  # tune-ok
 			sphere.height = prop.size.y
 			mesh = sphere
+		StageProp.Shape.TORUS:
+			var torus := TorusMesh.new()
+			torus.outer_radius = prop.size.x * 0.5  # tune-ok
+			torus.inner_radius = prop.size.x * 0.5 - prop.size.y  # tune-ok
+			torus.rings = 64  # tune-ok
+			mesh = torus
 		_:
 			var cyl := CylinderMesh.new()
 			cyl.top_radius = 0.0 if prop.shape == StageProp.Shape.CONE else prop.size.x * 0.5  # tune-ok
@@ -106,6 +116,38 @@ static func _prop(prop: StageProp) -> MeshInstance3D:
 	node.position = prop.position
 	node.rotation_degrees = prop.rotation_degrees
 	return node
+
+
+## The shapes of one ring: each a Dictionary with `position`, `size`, `yaw` (degrees) and
+## `reach`, the nearest it comes to the arena centre on the ground. Same seed, same result.
+static func ring_items(ring: StageRing) -> Array[Dictionary]:
+	var items: Array[Dictionary] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = ring.random_seed
+	for i in ring.count:
+		var angle := deg_to_rad(ring.start_angle_degrees) + TAU * float(i) / float(maxi(ring.count, 1))
+		var dist := rng.randf_range(ring.radius_min, ring.radius_max)
+		var t := rng.randf()
+		var size := ring.size_min.lerp(ring.size_max, t)
+		var pos := Vector3(cos(angle) * dist, ring.base_height, sin(angle) * dist)
+		var reach := dist - maxf(size.x, size.z) * 0.5  # tune-ok
+		if ring.shape == StageProp.Shape.TORUS:
+			reach = size.x * 0.5 - size.y  # tune-ok
+		else:
+			pos.y += size.y * 0.5  # tune-ok
+		items.append({"position": pos, "size": size, "yaw": rad_to_deg(-angle), "reach": reach})
+	return items
+
+
+static func _ring_node(ring: StageRing, item: Dictionary) -> MeshInstance3D:
+	var prop := StageProp.new()
+	prop.shape = ring.shape
+	prop.position = item["position"]
+	prop.size = item["size"]
+	prop.rotation_degrees = Vector3(0, item["yaw"], 0)  # tune-ok
+	prop.color = ring.color
+	prop.emission_energy = ring.emission_energy
+	return _prop(prop)
 
 
 static func _particles(data: StageData) -> CPUParticles3D:

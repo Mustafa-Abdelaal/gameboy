@@ -50,3 +50,9 @@ extends Resource
 @export var particle_area: Vector3 = Vector3(18, 4, 12)  # tune-ok
 @export var particle_center: Vector3 = Vector3(0, 2, -1)  # tune-ok
 @export var particle_lifetime: float = 6.0  # tune-ok
+
+@export_group("Surroundings")
+## Rings of shapes around the arena (edge ring, pylons, far prisms, floating rings). Empty = none.
+@export var rings: Array[StageRing] = []
+## Clear circle around the arena centre where fighters stand. Nothing in `rings` may reach into it.
+@export var battle_radius: float = 0.0
