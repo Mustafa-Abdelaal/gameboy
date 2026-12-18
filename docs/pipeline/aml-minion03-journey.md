@@ -98,3 +98,21 @@ Before, only a clip played by a move or map rule counted, so Welt showed hit_h a
 ## Open
 - The English name, the stats and which skill is which move are placeholders.
 - The Skill01 elbow warning and the hit-from-the-side clips are not judged in a real battle.
+
+## What was different for AML_Minion02_00 (horned helmet, twin blades; 2026-12-18)
+- **Colour map was missing from the export.** `hsr_enemy_export.py` filters by container regex (`.../texture/`), and for this enemy
+  `Monster_AML_Minion02_00_Body_Color_A` and `Body_Mask` (both `.tga`) never came out of block `1feba3ab...` (only the `.png` ramps did),
+  in Convert, Dump and Raw. The fix: run `AnimeStudio.CLI.exe` on that one block with `--types Texture2D` and NO `--containers`/`--names` filter
+  (`--export_type Convert --group_assets None`). It then exports all 8 textures of the block, including `Body_Color_A.png` (1.1 MB) and `Body_Mask.png`.
+  The block also holds textures of neighbouring enemies (`Minion03_..._Weapon_LightMap`, `Minion04_...`): copy only the `Minion02` files.
+  How to find the block: the scan json in `~/.cache/hsr-export/aml_minion02_00.json`, entries with classId 28.
+- Real height is smaller than Minion03: hips y about 0.63 at rest (a crouched stance); the 100x mesh rescale is still needed.
+- Clips: only Skill01, Skill02, Skill03 and Skill03_Fly (plus the shared Appear / StandBy / Hit / Break / Die set). The `.anim` folder also holds
+  loose files (`Skill01_1.anim`, `maze.anim`): `--only` skips them.
+- Skill01 and Skill02 are dashes (hips travel 4-5 m, then snap back): `in_place` in the manifest. Die and Die_Fly keep their fall (`root_motion` true).
+  Skill02 is a spin (hip yaw jumps about 45 degrees per frame): real, not a camera cut. Skill03's first 0.15 s and Skill03_Fly's first 0.1 s are trimmed (start snap).
+- Moves: basic = Skill01, light = Skill01, heavy = Skill02, special = Skill03, ultimate = Skill03 (shared clips show as `S=` on the board). Hit marks
+  (hand picked from `detect_hits.sh`): Skill01 0.817 and 2.183, Skill02 2.0 and 2.15, Skill03 1.467 and 2.7. Every move has 2 hits to match.
+  Placeholder name "Horned Legion Fighter"; stats copied from `aml_minion03`. `Ani_Skill03_Fly` is in the library but no move plays it.
+- Rehearsal has no enemy picker: `content/encounters/rehearsal.tres` always uses `training_dummy`, and Minion03 only shows there because the dummy wears its skin.
+  Minion02 is not reachable there on purpose (the dummy's skin stays Minion03). Checked on the model alone with `tools/anim/sheet.sh`.

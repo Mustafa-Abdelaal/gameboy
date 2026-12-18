@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="ToonPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/toon_preset.gd" id="s_preset"]
+[ext_resource type="Script" path="res://game/content_types/toon_surface.gd" id="s_surface"]
+[ext_resource type="Texture2D" path="res://assets/characters/aml_minion02/aml_minion02_Monster_AML_Minion02_00_Warm_Ramp.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/characters/aml_minion02/aml_minion02_Monster_AML_Minion02_00_Cool_Ramp.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/characters/aml_minion02/aml_minion02_Monster_AML_Minion02_00_Body_Color_A.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/characters/aml_minion02/aml_minion02_Monster_AML_Minion02_00_Body_LightMap.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/characters/aml_minion02/aml_minion02_Monster_AML_Minion02_00_Weapon_Color.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/characters/aml_minion02/aml_minion02_Monster_AML_Minion02_00_Weapon_LightMap.png" id="t5"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("s_surface")
+mesh_name = "Body"
+kind = 0
+base = ExtResource("t2")
+light_map = ExtResource("t3")
+ramp_warm = ExtResource("t0")
+ramp_cool = ExtResource("t1")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0.6, 0, 2, 0.8, 1, 2, 0, 0)
+outline_width = 1.0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("s_surface")
+mesh_name = "Weapon"
+kind = 0
+base = ExtResource("t4")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t0")
+ramp_cool = ExtResource("t1")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0.6, 0, 0, 0, 0, 0, 2, 1.6)
+
+[resource]
+script = ExtResource("s_preset")
+id = "aml_minion02_toon"
+head_bone = &"Head"
+head_forward_axis = Vector3(0, 0, 1)
+head_right_axis = Vector3(-1, 0, 0)
+outline_enabled = true
+surfaces = Array[ExtResource("s_surface")]([SubResource("s0"), SubResource("s1")])

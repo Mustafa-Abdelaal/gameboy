@@ -1,0 +1,41 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-18 01:46:54",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/aml_minion02/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-18 01:47:05",
+      "seconds": 11.2,
+      "outputs": [
+        "pipeline/aml_minion02/work/inspect.json",
+        "pipeline/aml_minion02/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-18 01:48:34",
+      "seconds": 1.9,
+      "outputs": [
+        "pipeline/aml_minion02/work/aml_minion02_rigged.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-18 01:48:54",
+      "seconds": 16.0,
+      "outputs": [
+        "assets/characters/aml_minion02/aml_minion02.glb",
+        "assets/characters/aml_minion02/aml_minion02.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-18 01:50:18",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/aml_minion02/aml_minion02_model.tscn"
+      ]
+    }
+  }
+}

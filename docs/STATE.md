@@ -56,3 +56,4 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - 2026-12-18: P13 Flame Reaver exported (tall hooded figure, silver spikes, staff; 38 clips, 20 skill); look at `docs/research/results/29-flame-reaver/model.png` and its README.
 - 2026-12-18: P10 Welt's left hand no longer sits inside his body and Saber's idle blade is clear of her face; `tools/anim/fix_clips.gd` applies `pipeline/<id>/fixes.json` (re-run after any clip re-import).
 - 2026-12-18: P11 the floating silver enemy (AML_Minion03_00, placeholder name 'Silver Legion Fighter') is in the game and replaces the box robot in rehearsal; steps are in `docs/pipeline/aml-minion03-journey.md`.
+- 2026-12-18: P12 the twin-blade enemy (AML_Minion02_00, placeholder name 'Horned Legion Fighter') is in the game; the colour map came from exporting the whole texture block with no container filter (see `docs/pipeline/aml-minion03-journey.md`).

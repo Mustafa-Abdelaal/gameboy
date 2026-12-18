@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="3"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("3")
+multiplier = 0.8
+hits = 2
+
+[resource]
+script = ExtResource("2")
+id = &"aml_minion02_ultimate"
+display_name = "Judgement Fall"
+description = "PLACEHOLDER enemy move (stats copied from the Hollow Sentinel's style). Plays the clip Ani_Skill03 (shared with the special move)."
+kind = 3
+pick = 1
+impact = 50
+delivery = 0
+effects = Array[ExtResource("1")]([SubResource("eff_0")])

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AnimationMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/animation_map.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/animation_rule.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/animation_condition.gd" id="3"]
+
+[sub_resource type="Resource" id="cond_heavy"]
+script = ExtResource("3")
+kind = &"hit_tier"
+min_tier = 3
+
+[sub_resource type="Resource" id="rule_death_fly"]
+script = ExtResource("2")
+slot = &"death"
+clip = &"imported/Ani_Die_Fly"
+conditions = Array[ExtResource("3")]([SubResource("cond_heavy")])
+note = "A killing blow that is a heavy or launching hit sends it flying (Ani_Die_Fly); any other kill plays Ani_Die."
+
+[resource]
+script = ExtResource("1")
+id = &"aml_minion02"
+character_id = &"aml_minion02"
+rules = Array[ExtResource("2")]([SubResource("rule_death_fly")])

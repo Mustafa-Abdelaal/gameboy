@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://content/skins/aml_minion02_default.tres" id="sk"]
+[ext_resource type="Script" path="res://game/content_types/enemy_move_entry.gd" id="er"]
+[ext_resource type="Resource" path="res://content/moves/aml_minion02_basic.tres" id="mv_0"]
+[ext_resource type="Resource" path="res://content/moves/aml_minion02_light.tres" id="mv_1"]
+[ext_resource type="Resource" path="res://content/moves/aml_minion02_heavy.tres" id="mv_2"]
+[ext_resource type="Resource" path="res://content/moves/aml_minion02_special.tres" id="mv_3"]
+[ext_resource type="Resource" path="res://content/moves/aml_minion02_ultimate.tres" id="mv_4"]
+
+[sub_resource type="Resource" id="row_0"]
+script = ExtResource("er")
+move = ExtResource("mv_0")
+weight = 3.0
+target_rule = 0
+
+[sub_resource type="Resource" id="row_1"]
+script = ExtResource("er")
+move = ExtResource("mv_1")
+weight = 2.0
+target_rule = 0
+
+[sub_resource type="Resource" id="row_2"]
+script = ExtResource("er")
+move = ExtResource("mv_2")
+weight = 2.0
+target_rule = 0
+
+[sub_resource type="Resource" id="row_3"]
+script = ExtResource("er")
+move = ExtResource("mv_3")
+weight = 1.0
+target_rule = 0
+
+[sub_resource type="Resource" id="row_4"]
+script = ExtResource("er")
+move = ExtResource("mv_4")
+weight = 1.0
+target_rule = 0
+
+[resource]
+script = ExtResource("1")
+id = &"aml_minion02"
+display_name = "Horned Legion Fighter"
+max_hp = 900
+shield_layers = 3
+attack = 110
+defense = 80
+speed = 80
+flat_damage_cut = 25
+moves = Array[ExtResource("er")]([SubResource("row_0"), SubResource("row_1"), SubResource("row_2"), SubResource("row_3"), SubResource("row_4")])
+skin = ExtResource("sk")

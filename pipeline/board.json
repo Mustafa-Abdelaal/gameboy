@@ -153,6 +153,113 @@
       ]
     },
     {
+      "id": "aml_minion02_default",
+      "character": "aml_minion02",
+      "model": "assets/characters/aml_minion02/aml_minion02_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Ani_StandBy",
+          "via": "anim_idle",
+          "status": "own"
+        },
+        "basic": {
+          "clip": "imported/Ani_Skill01",
+          "via": "move aml_minion02_basic",
+          "status": "own"
+        },
+        "light": {
+          "clip": "imported/Ani_Skill01",
+          "via": "move aml_minion02_light",
+          "status": "same",
+          "same_as": "basic"
+        },
+        "heavy": {
+          "clip": "imported/Ani_Skill02",
+          "via": "move aml_minion02_heavy",
+          "status": "own"
+        },
+        "ultimate": {
+          "clip": "imported/Ani_Skill03",
+          "via": "move aml_minion02_ultimate",
+          "status": "own"
+        },
+        "hit": {
+          "clip": "imported/Ani_Hit_HF",
+          "via": "anim_hit",
+          "status": "own"
+        },
+        "hit_heavy": {
+          "clip": "imported/Ani_Hit_HB",
+          "via": "moments.heavy_hit",
+          "status": "own"
+        },
+        "stun": {
+          "clip": "imported/Ani_Break_Occur",
+          "via": "moments.stagger_start",
+          "status": "own"
+        },
+        "ready": {
+          "clip": "imported/Ani_Appear",
+          "via": "moments.entrance",
+          "status": "own"
+        },
+        "death": {
+          "clip": "imported/Ani_Die",
+          "via": "anim_defeat",
+          "status": "own"
+        }
+      },
+      "shared_clips": {
+        "imported/Ani_Skill01": [
+          "basic",
+          "light"
+        ],
+        "imported/Ani_Skill03": [
+          "ultimate",
+          "special"
+        ]
+      },
+      "other_moves": {
+        "aml_minion02_special": [
+          "imported/Ani_Skill03"
+        ]
+      },
+      "library_clips": 16,
+      "unused_clips": [
+        "imported/Ani_Hit_Break",
+        "imported/Ani_Hit_HL",
+        "imported/Ani_Hit_HR",
+        "imported/Ani_Skill03_Fly"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": true,
+        "face_surface": false,
+        "surfaces": 2
+      },
+      "face": false,
+      "cloth": false,
+      "weapon": false,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "Ani_Skill01 shared by basic, light",
+        "Ani_Skill03 shared by ultimate, special",
+        "4 unused clip(s)"
+      ]
+    },
+    {
       "id": "aml_minion03_default",
       "character": "aml_minion03",
       "model": "assets/characters/aml_minion03/aml_minion03_model.tscn",

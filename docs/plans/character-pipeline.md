@@ -93,7 +93,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 - Do: extend the import to take enemy folders. Toon look, outline, all its skills, hits, stagger, death, entrance.
 - Done when: it stands in rehearsal in place of the box robot, and the P01 table shows every moment filled.
 
-**[ ] P12. The twin-blade enemy**
+**[x] P12. The twin-blade enemy** (done 2026-12-18; haiku stopped at the missing colour map, sonnet/high finished; placeholder name and stats)
 - Who: haiku/medium (the same steps as P11, which wrote them down); up to sonnet/medium if it fails once. Size: medium. Needs: P11.
 
 **[x] P13. Flame Reaver: first look** (done 2026-12-18; picture at docs/research/results/29-flame-reaver/model.png, owner has not looked yet)
@@ -116,7 +116,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 
 The idea: a move belongs to everyone. A clip is stored once with its body type and weapon, and each character plays it adjusted to their own arms and legs.
 
-**[ ] P16. What breaks today**
+**[~] P16. What breaks today**
 - Who: sonnet/medium. Size: medium. Needs: P03.
 - Do: put Welt's and Saber's main clips on Gintoki, Kiana and one very short character; put a stock clip on Welt. Nobody has ever tried this. Measure with the motion meter and make strips.
 - Done when: a ranked list of real faults. P17 to P19 are adjusted to it before anyone builds them.
