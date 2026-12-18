@@ -1,0 +1,103 @@
+{
+ "note": "Seconds are video seconds (4x slowed). A find counts when it names the fault (or the same thing in other words) within 0.75 s of the window. Fixed before any model saw the clips.",
+ "clips": [
+  {
+   "clip": "clip_01.mp4",
+   "hero": "mydei",
+   "move": "basic",
+   "fault": "pose snap",
+   "body_part": "spine and head",
+   "video_seconds": [
+    3.6,
+    4.0
+   ]
+  },
+  {
+   "clip": "clip_02.mp4",
+   "hero": "mydei",
+   "move": "light",
+   "fault": "sliding feet (whole body glides)",
+   "body_part": "feet",
+   "video_seconds": [
+    8.0,
+    11.2
+   ]
+  },
+  {
+   "clip": "clip_03.mp4",
+   "hero": "saber",
+   "move": "basic",
+   "fault": "arms inside the body",
+   "body_part": "arms",
+   "video_seconds": [
+    3.2,
+    8.0
+   ]
+  },
+  {
+   "clip": "clip_04.mp4",
+   "hero": "mydei",
+   "move": "basic",
+   "fault": "does not walk home",
+   "body_part": "whole body",
+   "video_seconds": [
+    8.3,
+    9.3
+   ]
+  },
+  {
+   "clip": "clip_05.mp4",
+   "hero": "archer",
+   "move": "basic",
+   "fault": "frozen coat (subtle: hard to see even side by side)",
+   "body_part": "coat",
+   "video_seconds": [
+    2.0,
+    9.3
+   ]
+  },
+  {
+   "clip": "clip_06.mp4",
+   "hero": "welt",
+   "move": "light",
+   "fault": "twisted wrists",
+   "body_part": "hands/wrists",
+   "video_seconds": [
+    3.2,
+    8.0
+   ]
+  },
+  {
+   "clip": "clip_07.mp4",
+   "hero": "mydei",
+   "move": "basic",
+   "fault": null,
+   "body_part": null,
+   "video_seconds": null
+  },
+  {
+   "clip": "clip_08.mp4",
+   "hero": "welt",
+   "move": "light",
+   "fault": null,
+   "body_part": null,
+   "video_seconds": null
+  },
+  {
+   "clip": "clip_09.mp4",
+   "hero": "saber",
+   "move": "basic",
+   "fault": null,
+   "body_part": null,
+   "video_seconds": null
+  },
+  {
+   "clip": "clip_10.mp4",
+   "hero": "archer",
+   "move": "basic",
+   "fault": null,
+   "body_part": null,
+   "video_seconds": null
+  }
+ ]
+}

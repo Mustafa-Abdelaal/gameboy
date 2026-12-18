@@ -20,6 +20,6 @@ capture_run() {
     export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json
   fi
   # shellcheck disable=SC2086
-  xvfb-run -a -s "-screen 0 1920x1080x24" "$bin" --path "$root" --resolution 1920x1080 $engine_args "$@" \
+  xvfb-run -a -s "-screen 0 1920x1080x24" "$bin" --path "$root" --resolution ${CAPTURE_RES:-1920x1080} $engine_args "$@" \
     2> >(grep -v "freedreno\|libasound\|libpulse\|audio drivers failed\|audio_driver.cpp" >&2)
 }
