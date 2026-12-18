@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
 [ext_resource type="Resource" path="res://content/statuses/welt_gravity_slow.tres" id="st_slow"]
+[ext_resource type="Texture2D" path="res://assets/icons/hsr/skills/welt/ultimate.png" id="skill_icon"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
@@ -15,6 +16,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"welt_ultimate"
+icon = ExtResource("skill_icon")
 display_name = "Gravity Well"
 description = "Two hits on every enemy, then a slow on them."
 kind = 3

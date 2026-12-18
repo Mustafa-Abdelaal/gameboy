@@ -23,6 +23,8 @@ const DELIVERY_NAMES: Array[StringName] = [&"melee", &"projectile", &"area", &"m
 @export var display_name: String
 @export_multiline var description: String
 @export var kind: Kind = Kind.BASIC
+## Optional square skill icon for the action button (empty = the drawn symbol).
+@export var icon: Texture2D
 ## Change to the party's shared skill points when used: positive gains,
 ## negative spends (and the move can't be used without enough). Ignored for enemies.
 @export var skill_point_change: int = 0

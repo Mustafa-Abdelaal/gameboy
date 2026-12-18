@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
+[ext_resource type="Texture2D" path="res://assets/icons/hsr/skills/archer/heavy.png" id="skill_icon"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
@@ -14,6 +15,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"archer_heavy"
+icon = ExtResource("skill_icon")
 display_name = "Triple Cut"
 description = "Three hits on the picked enemy."
 kind = 2

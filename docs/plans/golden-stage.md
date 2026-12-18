@@ -111,7 +111,8 @@ Goal: one still of the battle that could pass for a finished game.
 - Do: dark cut-corner panels, the Saira font, no text under 18 px. Use the `impeccable` skill's critique once on the capture.
 - Done when: before and after captures; no text is cut off with five enemies.
 
-**[~] G11. Real faces and skill icons**
+**[x] G11. Real faces and skill icons**
+- Done 2026-12-18: Star Rail round icons on hero cards and turn rail, skill icons on the buttons (`assets/icons/hsr/`, field `icon` on moves, `portrait` on skins); capture `docs/art/captures/hud-icons.png`. The three enemy icons were picked by eye (no id map in the game files). The four hero skins hold the `portrait` line but the other session commits those files.
 - Who: haiku/medium. Size: small. Better after: G10.
 - Read: `docs/research/results/16b-monster-export-test.md` ("Also found"), the `hsr-export` skill, `docs/assets.md`.
 - Done when: no letter circles are left in the hero cards, turn order and action buttons; `docs/assets.md` has the rows.

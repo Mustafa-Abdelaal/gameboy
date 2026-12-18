@@ -65,6 +65,15 @@ func _run(args: Dictionary) -> void:
 		ToonLook.outline_allowed = false
 	if args.has("encounter"):  # `--encounter=<id>`: play that fixed encounter (e.g. five_enemies for HUD checks)
 		RunSetup.fixed_encounter = StringName(args["encounter"])
+	if args.has("squad"):  # `--squad=welt,archer,mydei,saber`: these heroes in the front row (HUD icon checks)
+		var heroes: Array[CharacterData] = []
+		var registry := ContentRegistry.new()
+		registry.load_all()
+		for hero_id in String(args["squad"]).split(","):
+			var hero := registry.character(StringName(hero_id))
+			if hero != null:
+				heroes.append(hero)
+		RunSetup.squad = heroes
 	if args.has("scene"):
 		var err := get_tree().change_scene_to_file(args["scene"])
 		if err != OK:

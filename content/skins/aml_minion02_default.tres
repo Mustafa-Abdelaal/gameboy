@@ -3,10 +3,12 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/aml_minion02/aml_minion02_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/toon/aml_minion02_toon.tres" id="toon"]
+[ext_resource type="Texture2D" path="res://assets/icons/hsr/enemies/aml_minion02.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"aml_minion02_default"
+portrait = ExtResource("portrait_tex")
 display_name = "Horned Legion Fighter"
 model_scene = ExtResource("m")
 tint_model = false

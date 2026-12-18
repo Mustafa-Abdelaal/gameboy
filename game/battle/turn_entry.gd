@@ -38,6 +38,7 @@ func setup(combatant: Combatant, hud: HudConfig, config: BattlePresentationConfi
 	_portrait_style.corner_radius_bottom_right = hud.panel_cut_small
 	_portrait_style.corner_detail = 1
 	_initial = HudKit.label(hud, HudKit.initial(unit), hud.rail_font_size)
+	_initial.visible = unit.skin == null or unit.skin.portrait == null  # a picture replaces the letter
 	_initial.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_initial.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(_initial)

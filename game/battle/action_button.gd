@@ -71,6 +71,8 @@ func setup(hud: HudConfig, glyph: Glyph, title: String, hotkey: String) -> void:
 func show_move(move: MoveData, kind_name: String, usable: bool, selected: bool, skill_points: int) -> void:
 	skill = move
 	_unaffordable = move != null and not usable
+	_icon.texture = move.icon if move != null else null
+	_icon.queue_redraw()
 	disabled = move == null or not usable
 	set_pressed_no_signal(selected)
 	if move == null:
@@ -163,6 +165,8 @@ func _make_custom_tooltip(for_text: String) -> Object:
 class Icon extends Control:
 	var _hud: HudConfig
 	var _glyph: ActionButton.Glyph
+	## The move's skill icon picture; null = draw the symbol.
+	var texture: Texture2D
 
 	func setup(hud: HudConfig, glyph: ActionButton.Glyph) -> void:
 		_hud = hud
@@ -175,6 +179,9 @@ class Icon extends Control:
 		var c := size / 2.0  # tune-ok
 		draw_circle(c, s * 0.5, _hud.panel_color.darkened(0.4))  # tune-ok
 		draw_arc(c, s * 0.5 - 1.0, 0.0, TAU, 32, _hud.action_border_color, 2.0, true)  # tune-ok
+		if texture != null:
+			draw_texture_rect(texture, Rect2(Vector2.ZERO, Vector2.ONE * s), false)
+			return
 		var col := _hud.text_color
 		match _glyph:
 			ActionButton.Glyph.BASIC:
