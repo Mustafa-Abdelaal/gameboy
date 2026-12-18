@@ -1,0 +1,143 @@
+[gd_resource type="Resource" script_class="MoveTimeline" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/move_timeline.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/timeline_beat.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/timeline_cue.gd" id="3"]
+
+[sub_resource type="Resource" id="beat_windup"]
+script = ExtResource("2")
+name = &"wind-up"
+start_frame = 0
+end_frame = 6
+color = Color(0.35, 0.5, 0.9, 1)
+
+[sub_resource type="Resource" id="beat_travel"]
+script = ExtResource("2")
+name = &"travel"
+start_frame = 6
+end_frame = 12
+color = Color(0.2, 0.75, 0.85, 1)
+
+[sub_resource type="Resource" id="beat_contact"]
+script = ExtResource("2")
+name = &"contact"
+start_frame = 12
+end_frame = 12
+color = Color(1, 0.95, 0.5, 1)
+
+[sub_resource type="Resource" id="beat_hold"]
+script = ExtResource("2")
+name = &"hold"
+start_frame = 12
+end_frame = 15
+color = Color(0.95, 0.6, 0.2, 1)
+
+[sub_resource type="Resource" id="beat_reaction"]
+script = ExtResource("2")
+name = &"reaction"
+start_frame = 15
+end_frame = 31
+color = Color(0.85, 0.3, 0.3, 1)
+
+[sub_resource type="Resource" id="beat_return"]
+script = ExtResource("2")
+name = &"return"
+start_frame = 31
+end_frame = 52
+color = Color(0.35, 0.75, 0.4, 1)
+
+[sub_resource type="Resource" id="cue_0"]
+script = ExtResource("3")
+frame = -8
+kind = &"travel"
+scope = 0
+name = &"in_out"
+
+[sub_resource type="Resource" id="cue_1"]
+script = ExtResource("3")
+frame = -6
+kind = &"camera_move"
+scope = 0
+name = &"light_shot"
+
+[sub_resource type="Resource" id="cue_2"]
+script = ExtResource("3")
+frame = 0
+kind = &"number"
+scope = 1
+
+[sub_resource type="Resource" id="cue_3"]
+script = ExtResource("3")
+frame = 0
+kind = &"vfx"
+scope = 1
+
+[sub_resource type="Resource" id="cue_4"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 1
+
+[sub_resource type="Resource" id="cue_5"]
+script = ExtResource("3")
+frame = 0
+kind = &"flash"
+scope = 1
+
+[sub_resource type="Resource" id="cue_6"]
+script = ExtResource("3")
+frame = 0
+kind = &"hitstop"
+scope = 1
+tier = &"light"
+
+[sub_resource type="Resource" id="cue_7"]
+script = ExtResource("3")
+frame = 0
+kind = &"shake"
+scope = 1
+tier = &"light"
+amount = 0.7
+
+[sub_resource type="Resource" id="cue_10"]
+script = ExtResource("3")
+frame = 15
+kind = &"camera_shot"
+scope = 2
+name = &"idle"
+
+[sub_resource type="Resource" id="cue_8"]
+script = ExtResource("3")
+frame = 20
+kind = &"return"
+scope = 2
+
+[sub_resource type="Resource" id="cue_c0"]
+script = ExtResource("3")
+frame = 5
+kind = &"vfx"
+scope = 2
+name = &"welt_gravity_collapse"
+
+[sub_resource type="Resource" id="cue_c1"]
+script = ExtResource("3")
+frame = 5
+kind = &"hitstop"
+scope = 2
+tier = &"heavy"
+
+[sub_resource type="Resource" id="cue_c2"]
+script = ExtResource("3")
+frame = 5
+kind = &"shake"
+scope = 2
+tier = &"heavy"
+
+[resource]
+script = ExtResource("1")
+id = &"welt_light"
+fps = 30
+contact_frame = 12
+fallback_hit_gap_frames = 8
+beats = Array[ExtResource("2")]([SubResource("beat_windup"), SubResource("beat_travel"), SubResource("beat_contact"), SubResource("beat_hold"), SubResource("beat_reaction"), SubResource("beat_return")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_c0"), SubResource("cue_c1"), SubResource("cue_c2"), SubResource("cue_8"), SubResource("cue_10")])

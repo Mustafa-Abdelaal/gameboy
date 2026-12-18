@@ -73,7 +73,7 @@ func _play_move(battle: Node3D, which: String) -> Dictionary:
 func test_welt_basic_light_and_heavy_play_their_own_timelines_and_walk_home() -> void:
 	var battle := _battle()
 	await get_tree().process_frame
-	for pair in [["basic", "basic_melee"], ["light", "light_melee"], ["heavy", "heavy_melee"]]:
+	for pair in [["basic", "basic_melee"], ["light", "welt_light"], ["heavy", "heavy_melee"]]:
 		var result: Dictionary = await _play_move(battle, pair[0])
 		assert_str(String(result["id"])).is_equal(pair[1])
 		assert_bool(result["damaged"]).is_true()

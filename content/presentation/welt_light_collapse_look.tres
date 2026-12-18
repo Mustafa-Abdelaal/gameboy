@@ -1,0 +1,156 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Streak_04.png" id="star"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_05.png" id="glow"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_trashice_04.png" id="shard"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"column_1"
+shape = 0
+texture = ExtResource("glow")
+color = Color(0.3, 0.4, 1, 0.85)
+brightness = 2.2
+size_start = 1.2
+size_end = 0.72
+delay = 0.0
+life = 0.24
+peak = 0.15
+offset = Vector3(0, 2.3, 0)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"column_2"
+shape = 0
+texture = ExtResource("glow")
+color = Color(0.3, 0.4, 1, 0.85)
+brightness = 2.2
+size_start = 1.4
+size_end = 0.84
+delay = 0.03
+life = 0.26
+peak = 0.15
+offset = Vector3(0, 1.5, 0)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"column_3"
+shape = 0
+texture = ExtResource("glow")
+color = Color(0.3, 0.4, 1, 0.85)
+brightness = 2.2
+size_start = 1.6
+size_end = 0.96
+delay = 0.06
+life = 0.28
+peak = 0.15
+offset = Vector3(0, 0.7, 0)
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"column_4"
+shape = 0
+texture = ExtResource("glow")
+color = Color(0.3, 0.4, 1, 0.85)
+brightness = 2.2
+size_start = 1.8
+size_end = 1.08
+delay = 0.09
+life = 0.3
+peak = 0.15
+offset = Vector3(0, -0.1, 0)
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"cage_top"
+shape = 4
+billboard = false
+color = Color(0.45, 0.55, 1, 1)
+end_color = Color(0.3, 0.15, 0.9, 0.8)
+brightness = 2.2
+size_start = 3.2
+size_end = 0.8
+delay = 0.0
+life = 0.24
+peak = 0.15
+hold_until = 0.55
+offset = Vector3(0, 1.4, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+ring_band_width = 0.26
+ring_edge_soft = 0.08
+ring_noise_amount = 0.2
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"floor_ring"
+shape = 4
+billboard = false
+color = Color(0.9, 0.95, 1, 1)
+end_color = Color(0.35, 0.2, 1, 0.9)
+brightness = 2.2
+size_start = 0.6
+size_end = 5.0
+delay = 0.09
+life = 0.5
+peak = 0.15
+hold_until = 0.55
+offset = Vector3(0, -0.9, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+ring_band_width = 0.3
+ring_edge_soft = 0.08
+ring_noise_amount = 0.2
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("2")
+name = &"floor_ring_inner"
+shape = 4
+billboard = false
+color = Color(0.45, 0.55, 1, 1)
+end_color = Color(0.3, 0.15, 0.9, 0.8)
+brightness = 2.2
+size_start = 0.4
+size_end = 3.2
+delay = 0.17
+life = 0.4
+peak = 0.15
+hold_until = 0.55
+offset = Vector3(0, -0.9, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+ring_band_width = 0.14
+ring_edge_soft = 0.08
+ring_noise_amount = 0.2
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("2")
+name = &"star"
+shape = 0
+texture = ExtResource("star")
+color = Color(0.65, 0.75, 1, 1)
+brightness = 1.6
+size_start = 1.6
+size_end = 3.6
+delay = 0.1
+life = 0.22
+peak = 0.1
+offset = Vector3(0, -0.3, 0)
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("2")
+name = &"shards"
+shape = 3
+texture = ExtResource("shard")
+color = Color(0.55, 0.6, 1, 1)
+brightness = 1.8
+delay = 0.1
+life = 0.35
+offset = Vector3(0, -0.5, 0)
+spark_count = 22
+spark_speed = 6.5
+spark_size = 0.13
+
+[resource]
+script = ExtResource("1")
+id = &"welt_light_collapse"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8")])

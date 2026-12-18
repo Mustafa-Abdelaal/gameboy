@@ -141,7 +141,8 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Who: sonnet/high. Size: medium. Needs: G13.
 - Done when: each move has its own camera move, readable in a strip.
 
-**[~] G15. Welt's light move gets its own timing and effect**
+**[x] G15. Welt's light move gets its own timing and effect**
+- Done 2026-12-18: `timelines/welt_light.tres`, blue rings and a gravity slam; uses the `light_shot` camera since he barely steps in. Contact flash is still the shared white one. Strip: `docs/art/captures/g15-compare.png`.
 - Who: sonnet/high. Size: medium. Better after: G02.
 - Read: `docs/research/results/02-vfx-decode/summary.json` (his `skill02` parts), `game/battle/scene_fx.gd`, `content/presentation/welt_basic_hit_look.tres`.
 - Done when: light and basic are easy to tell apart in a strip.

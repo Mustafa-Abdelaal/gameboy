@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EffectStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+[ext_resource type="PackedScene" path="res://content/presentation/effects/welt_light_collapse.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"welt_light_collapse"
+kind = 3
+color = Color(0.4, 0.45, 1, 1)
+core_color = Color(0.55, 0.65, 1, 1)
+heavy_scale = 1.0
+flash_size = 0.4
+spark_count = 8
+ring_radius = 3.0
+hit_scene = ExtResource("2")

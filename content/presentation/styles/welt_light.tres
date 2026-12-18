@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EffectStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+[ext_resource type="PackedScene" path="res://content/presentation/effects/welt_light_hit.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"welt_light"
+kind = 3
+color = Color(0.4, 0.45, 1, 1)
+core_color = Color(0.55, 0.65, 1, 1)
+lunge_fraction = 0.25
+flash_size = 0.22
+spark_count = 3
+ring_radius = 1.2
+hit_scene = ExtResource("2")
