@@ -143,6 +143,18 @@ The idea: a move belongs to everyone. A clip is stored once with its body type a
 
 **Gate E (you, 20 minutes).** Pick the model for P20 and judge it in the workshop.
 
+## Part F: the next characters (added 2026-12-18)
+
+**[~] P21. Gilgamesh, with his own Star Rail moves**
+- Who: sonnet/medium. Needs: P15.
+- Do: `tools/pipeline.sh hsr gilgamesh`. He has Star Rail animations, so he is not the test for generic models.
+- Done when: he stands in rehearsal with his own moves.
+
+**[~] P22. Alice, the generic-model test**
+- Who: sonnet/high. Needs: P20.
+- The owner's pick for Gate E. The model is Genshin's Alice and doesn't look quite right yet. She has no canon moves anywhere, so she gets generic but visually impressive spellcaster animations.
+- Done when: the model looks right and she fights with a caster move set.
+
 ## Later, not sliced yet
 
 - **Video to animation.** Try one clip with a free tool (QuickMagic or Rokoko have free tiers) once P18 exists, because that's the cleanup step it needs.

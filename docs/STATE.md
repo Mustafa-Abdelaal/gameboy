@@ -32,6 +32,8 @@ Two plans, worked one slice at a time by the `route` skill. They can run side by
 No run, shop or new-system work until the golden stage is done. The golden battle itself has two waves and one Star Rail boss.
 
 ## Waiting for the owner
+- Watch Mydei's new signature strike in a battle and say if it feels right.
+- Phainon's weapon grip: looks good (owner, 2026-12-18). Nothing to do.
 - Tune Welt's moves in rehearsal (gate 2 in the golden stage plan).
 - Run balance numbers (`content/run/run.tres`) are placeholders. The old 47% boss win rate came from a bot that never uses ultimates, so it means little.
 

@@ -86,6 +86,20 @@ Every row is a starting point. A model or effort written in the slice wins over 
   `offload` refuses this folder unless the owner has allowed it; if `offload route` says DELEGATE
   and `offload ask` works, use it for reading over 6,000 tokens.
 
+### Keep something running, paced by memory
+
+The owner set this on 2026-12-18, after a session sat idle for an hour waiting for memory.
+
+- **Never sit with nothing running** while there is work left. If two agents are wanted and only one fits,
+  run them one after the other. If no heavy agent fits, run a light one (reading, docs, planning) or do a
+  small job yourself, and free memory in the meantime.
+- **When memory is short, find out why** before waiting: `free -m`, `ps -eo pid,rss,etimes,args --sort=-rss | head`,
+  `du -sh /tmp/*` (`/tmp` is held in RAM), and `ListAgents` for what the other session is doing.
+- **Clear caches nobody is using.** The usual one is `/tmp/gameboy-capture-mirror` (1.5 GB or more, rebuilt in
+  about a minute): delete it when `pgrep -af "godot|blender|rsync"` shows nothing. Don't stop another
+  session's processes; ask that session, or the owner.
+- WSL has 10 GB of RAM and 4 GB of swap in total (`.wslconfig`).
+
 ## 4. Write the brief
 
 The agent knows nothing but the brief. Always these parts, in under 400 words:
@@ -147,6 +161,15 @@ Check with `offload evidence list --days 30 | grep gameboy`.
    - the next slice: what it does, and what it waits for, if anything
    - remind them to type `/clear` before the next `/route`
 5. Stop, unless they asked for more slices.
+
+### The last message is the only one the owner reads
+
+After a long session they don't scroll up. So the final report:
+- holds everything that still matters from the whole session: what changed, what to look at, every question
+  and every open item, each explained again in full;
+- starts with a plain line saying the work is **DONE**, and that nothing is still running. Check that first
+  (no agent, no background command). A shell that shows as "running" may be stuck: stop your own, and
+  say so. If something really is still running, don't call it done.
 
 ## Stop and ask the owner
 
