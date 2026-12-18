@@ -116,6 +116,31 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 	for res in registry.all_of(&"HsrGuessLimits"):
 		out.append_array((res as HsrGuessLimits).validate())
 	out.append_array(BodyTypes.check_all(registry.all_of(&"BodyTypes"), registry.all_of(&"BodyProfile"), registry.all_of(&"ClipSuits")))
+	out.append_array(_shared_move_problems(registry))
+	return out
+
+
+## The shared move library (docs/pipeline/shared-moves.md): the catalog against the body types, the profiles, the
+## clip libraries and the workshop's moments, and the sets against the catalog.
+func _shared_move_problems(registry: ContentRegistry) -> Array[String]:
+	var out: Array[String] = []
+	var types: BodyTypes = null
+	if not registry.all_of(&"BodyTypes").is_empty():
+		types = registry.all_of(&"BodyTypes")[0] as BodyTypes
+	var catalogs := registry.all_of(&"SharedMoveCatalog")
+	if catalogs.size() > 1:
+		out.append("shared moves: more than one catalog file; there must be one (content/shared_moves/catalog.tres)")
+	var catalog: SharedMoveCatalog = catalogs[0] as SharedMoveCatalog if not catalogs.is_empty() else null
+	if catalog != null:
+		out.append_array(catalog.validate(types, registry.all_of(&"BodyProfile")))
+		for look in registry.all_of(&"WorkshopLook"):
+			for m in catalog.moments:
+				if not (look as WorkshopLook).moment_ids.has(m):
+					out.append("shared moves: the moment %s is not one of the workshop's moments" % m)
+	for res in registry.all_of(&"SharedMoveSets"):
+		if catalog == null:
+			out.append("shared move sets exist but content/shared_moves/catalog.tres is missing")
+		out.append_array((res as SharedMoveSets).validate(catalog))
 	return out
 
 

@@ -1,0 +1,1006 @@
+[gd_resource type="Resource" script_class="SharedMoveCatalog" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/shared_move_catalog.gd" id="1_cat"]
+[ext_resource type="Script" path="res://game/content_types/shared_move.gd" id="2_move"]
+
+[sub_resource type="Resource" id="Resource_welt_idle"]
+script = ExtResource("2_move")
+id = &"welt_idle"
+display_name = "Welt: idle stance"
+moment = &"idle"
+weapon = &"staff"
+source = "welt/Ani_StandBy"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+loop = true
+no_root_motion = true
+note = "Idle stance."
+
+[sub_resource type="Resource" id="Resource_welt_basic"]
+script = ExtResource("2_move")
+id = &"welt_basic"
+display_name = "Welt: cane strike"
+moment = &"basic"
+weapon = &"staff"
+source = "welt/Ani_Skill01"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Cane strike."
+
+[sub_resource type="Resource" id="Resource_welt_light"]
+script = ExtResource("2_move")
+id = &"welt_light"
+display_name = "Welt: cane skill"
+moment = &"light"
+weapon = &"staff"
+source = "welt/Ani_Skill02"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Cane skill."
+
+[sub_resource type="Resource" id="Resource_welt_heavy"]
+script = ExtResource("2_move")
+id = &"welt_heavy"
+display_name = "Welt: heavy cane attack"
+moment = &"heavy"
+weapon = &"staff"
+source = "welt/Ani_MazeSkill01"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Heavy cane attack."
+
+[sub_resource type="Resource" id="Resource_welt_ultimate"]
+script = ExtResource("2_move")
+id = &"welt_ultimate"
+display_name = "Welt: ultimate"
+moment = &"ultimate"
+weapon = &"staff"
+source = "welt/Ani_Ultimate"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Ultimate."
+
+[sub_resource type="Resource" id="Resource_welt_light_hit"]
+script = ExtResource("2_move")
+id = &"welt_light_hit"
+display_name = "Welt: light hit reaction"
+moment = &"light_hit"
+weapon = &"none"
+source = "welt/Ani_Hit_L"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Light hit reaction."
+
+[sub_resource type="Resource" id="Resource_welt_heavy_hit"]
+script = ExtResource("2_move")
+id = &"welt_heavy_hit"
+display_name = "Welt: heavy hit reaction"
+moment = &"heavy_hit"
+weapon = &"none"
+source = "welt/Ani_Hit_H"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Heavy hit reaction."
+
+[sub_resource type="Resource" id="Resource_welt_stagger_start"]
+script = ExtResource("2_move")
+id = &"welt_stagger_start"
+display_name = "Welt: stagger start"
+moment = &"stagger_start"
+weapon = &"none"
+source = "welt/Ani_State_Stun"
+source_body = &"standard"
+body_types = PackedStringArray("standard", "small")
+note = "Stagger start."
+
+[sub_resource type="Resource" id="Resource_welt_stagger_loop"]
+script = ExtResource("2_move")
+id = &"welt_stagger_loop"
+display_name = "Welt: stagger loop"
+moment = &"stagger_loop"
+weapon = &"none"
+source = "welt/Ani_State_Stun_Loop"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+loop = true
+no_root_motion = true
+note = "Stagger loop."
+
+[sub_resource type="Resource" id="Resource_welt_stagger_recover"]
+script = ExtResource("2_move")
+id = &"welt_stagger_recover"
+display_name = "Welt: stagger recovery"
+moment = &"stagger_recover"
+weapon = &"none"
+source = "welt/Ani_State_Stun_Recover"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Stagger recovery."
+
+[sub_resource type="Resource" id="Resource_welt_revive"]
+script = ExtResource("2_move")
+id = &"welt_revive"
+display_name = "Welt: getting back up"
+moment = &"revive"
+weapon = &"none"
+source = "welt/Ani_Revive"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Getting back up."
+
+[sub_resource type="Resource" id="Resource_welt_defeat"]
+script = ExtResource("2_move")
+id = &"welt_defeat"
+display_name = "Welt: defeat"
+moment = &"defeat"
+weapon = &"none"
+source = "welt/Ani_Die"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Defeat."
+
+[sub_resource type="Resource" id="Resource_welt_victory"]
+script = ExtResource("2_move")
+id = &"welt_victory"
+display_name = "Welt: victory pose"
+moment = &"victory"
+weapon = &"staff"
+source = "welt/Ani_TeamStandBy"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+loop = true
+no_root_motion = true
+note = "Victory pose."
+
+[sub_resource type="Resource" id="Resource_welt_entrance"]
+script = ExtResource("2_move")
+id = &"welt_entrance"
+display_name = "Welt: entrance, readying the cane"
+moment = &"entrance"
+weapon = &"staff"
+source = "welt/Ani_Skill01_Ready"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Entrance, readying the cane."
+
+[sub_resource type="Resource" id="Resource_saber_idle"]
+script = ExtResource("2_move")
+id = &"saber_idle"
+display_name = "Saber: idle stance"
+moment = &"idle"
+weapon = &"two_handed_sword"
+source = "saber/Ani_StandBy"
+source_body = &"slim"
+body_types = PackedStringArray("slim")
+loop = true
+no_root_motion = true
+note = "Idle stance."
+
+[sub_resource type="Resource" id="Resource_saber_basic"]
+script = ExtResource("2_move")
+id = &"saber_basic"
+display_name = "Saber: sword slash"
+moment = &"basic"
+weapon = &"two_handed_sword"
+source = "saber/Ani_Skill01"
+source_body = &"slim"
+body_types = PackedStringArray("slim")
+no_root_motion = true
+in_place = true
+note = "Sword slash."
+
+[sub_resource type="Resource" id="Resource_saber_light"]
+script = ExtResource("2_move")
+id = &"saber_light"
+display_name = "Saber: quick sword attack"
+moment = &"light"
+weapon = &"two_handed_sword"
+source = "saber/Ani_MazeAttack01"
+source_body = &"slim"
+body_types = PackedStringArray("slim")
+no_root_motion = true
+in_place = true
+note = "Quick sword attack."
+
+[sub_resource type="Resource" id="Resource_saber_heavy"]
+script = ExtResource("2_move")
+id = &"saber_heavy"
+display_name = "Saber: heavy sword swing"
+moment = &"heavy"
+weapon = &"two_handed_sword"
+source = "saber/Ani_Skill02"
+source_body = &"slim"
+body_types = PackedStringArray("slim")
+no_root_motion = true
+note = "Heavy sword swing."
+
+[sub_resource type="Resource" id="Resource_saber_ultimate"]
+script = ExtResource("2_move")
+id = &"saber_ultimate"
+display_name = "Saber: ultimate sword strike"
+moment = &"ultimate"
+weapon = &"two_handed_sword"
+source = "saber/Ani_Skill03"
+source_body = &"slim"
+body_types = PackedStringArray("slim")
+no_root_motion = true
+note = "Ultimate sword strike."
+
+[sub_resource type="Resource" id="Resource_saber_light_hit"]
+script = ExtResource("2_move")
+id = &"saber_light_hit"
+display_name = "Saber: light hit reaction"
+moment = &"light_hit"
+weapon = &"none"
+source = "saber/Ani_Hit_L"
+source_body = &"slim"
+body_types = PackedStringArray("slim", "broad")
+no_root_motion = true
+note = "Light hit reaction."
+
+[sub_resource type="Resource" id="Resource_saber_heavy_hit"]
+script = ExtResource("2_move")
+id = &"saber_heavy_hit"
+display_name = "Saber: heavy hit reaction"
+moment = &"heavy_hit"
+weapon = &"none"
+source = "saber/Ani_Hit_H"
+source_body = &"slim"
+body_types = PackedStringArray("slim")
+no_root_motion = true
+note = "Heavy hit reaction."
+
+[sub_resource type="Resource" id="Resource_saber_stagger_start"]
+script = ExtResource("2_move")
+id = &"saber_stagger_start"
+display_name = "Saber: stagger start"
+moment = &"stagger_start"
+weapon = &"none"
+source = "saber/Ani_State_Stun"
+source_body = &"slim"
+body_types = PackedStringArray("slim")
+no_root_motion = true
+note = "Stagger start."
+
+[sub_resource type="Resource" id="Resource_saber_stagger_loop"]
+script = ExtResource("2_move")
+id = &"saber_stagger_loop"
+display_name = "Saber: stagger loop"
+moment = &"stagger_loop"
+weapon = &"none"
+source = "saber/Ani_State_Stun_Loop"
+source_body = &"slim"
+body_types = PackedStringArray("slim")
+loop = true
+no_root_motion = true
+note = "Stagger loop."
+
+[sub_resource type="Resource" id="Resource_saber_stagger_recover"]
+script = ExtResource("2_move")
+id = &"saber_stagger_recover"
+display_name = "Saber: stagger recovery"
+moment = &"stagger_recover"
+weapon = &"none"
+source = "saber/Ani_State_Stun_Recover"
+source_body = &"slim"
+body_types = PackedStringArray("slim")
+no_root_motion = true
+note = "Stagger recovery."
+
+[sub_resource type="Resource" id="Resource_saber_revive"]
+script = ExtResource("2_move")
+id = &"saber_revive"
+display_name = "Saber: getting back up"
+moment = &"revive"
+weapon = &"none"
+source = "saber/Ani_Revive"
+source_body = &"slim"
+body_types = PackedStringArray("slim")
+no_root_motion = true
+note = "Getting back up."
+
+[sub_resource type="Resource" id="Resource_saber_defeat"]
+script = ExtResource("2_move")
+id = &"saber_defeat"
+display_name = "Saber: defeat"
+moment = &"defeat"
+weapon = &"none"
+source = "saber/Ani_Die"
+source_body = &"slim"
+body_types = PackedStringArray("slim")
+note = "Defeat."
+
+[sub_resource type="Resource" id="Resource_saber_victory"]
+script = ExtResource("2_move")
+id = &"saber_victory"
+display_name = "Saber: victory pose"
+moment = &"victory"
+weapon = &"two_handed_sword"
+source = "saber/Ani_TeamStandBy"
+source_body = &"slim"
+body_types = PackedStringArray("slim")
+loop = true
+no_root_motion = true
+note = "Victory pose."
+
+[sub_resource type="Resource" id="Resource_saber_entrance"]
+script = ExtResource("2_move")
+id = &"saber_entrance"
+display_name = "Saber: entrance, raising the sword"
+moment = &"entrance"
+weapon = &"two_handed_sword"
+source = "saber/Ani_Skill01_Ready"
+source_body = &"slim"
+body_types = PackedStringArray("slim")
+no_root_motion = true
+note = "Entrance, raising the sword."
+
+[sub_resource type="Resource" id="Resource_archer_idle"]
+script = ExtResource("2_move")
+id = &"archer_idle"
+display_name = "Archer: idle stance"
+moment = &"idle"
+weapon = &"dual_blades"
+source = "archer/Ani_StandBy"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+loop = true
+no_root_motion = true
+note = "Idle stance."
+
+[sub_resource type="Resource" id="Resource_archer_basic"]
+script = ExtResource("2_move")
+id = &"archer_basic"
+display_name = "Archer: opening attack"
+moment = &"basic"
+weapon = &"dual_blades"
+source = "archer/Ani_Skill01"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+in_place = true
+note = "Opening attack."
+
+[sub_resource type="Resource" id="Resource_archer_light"]
+script = ExtResource("2_move")
+id = &"archer_light"
+display_name = "Archer: quick attack"
+moment = &"light"
+weapon = &"dual_blades"
+source = "archer/Ani_MazeAttack01"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+in_place = true
+note = "Quick attack."
+
+[sub_resource type="Resource" id="Resource_archer_heavy"]
+script = ExtResource("2_move")
+id = &"archer_heavy"
+display_name = "Archer: heavy attack"
+moment = &"heavy"
+weapon = &"dual_blades"
+source = "archer/Ani_Skill02"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Heavy attack."
+
+[sub_resource type="Resource" id="Resource_archer_ultimate"]
+script = ExtResource("2_move")
+id = &"archer_ultimate"
+display_name = "Archer: ultimate"
+moment = &"ultimate"
+weapon = &"dual_blades"
+source = "archer/Ani_Skill03"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Ultimate."
+
+[sub_resource type="Resource" id="Resource_archer_light_hit"]
+script = ExtResource("2_move")
+id = &"archer_light_hit"
+display_name = "Archer: light hit reaction"
+moment = &"light_hit"
+weapon = &"none"
+source = "archer/Ani_Hit_L"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Light hit reaction."
+
+[sub_resource type="Resource" id="Resource_archer_heavy_hit"]
+script = ExtResource("2_move")
+id = &"archer_heavy_hit"
+display_name = "Archer: heavy hit reaction"
+moment = &"heavy_hit"
+weapon = &"none"
+source = "archer/Ani_Hit_H"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Heavy hit reaction."
+
+[sub_resource type="Resource" id="Resource_archer_stagger_start"]
+script = ExtResource("2_move")
+id = &"archer_stagger_start"
+display_name = "Archer: stagger start"
+moment = &"stagger_start"
+weapon = &"none"
+source = "archer/Ani_State_Stun"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Stagger start."
+
+[sub_resource type="Resource" id="Resource_archer_stagger_loop"]
+script = ExtResource("2_move")
+id = &"archer_stagger_loop"
+display_name = "Archer: stagger loop"
+moment = &"stagger_loop"
+weapon = &"none"
+source = "archer/Ani_State_Stun_Loop"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+loop = true
+no_root_motion = true
+note = "Stagger loop."
+
+[sub_resource type="Resource" id="Resource_archer_stagger_recover"]
+script = ExtResource("2_move")
+id = &"archer_stagger_recover"
+display_name = "Archer: stagger recovery"
+moment = &"stagger_recover"
+weapon = &"none"
+source = "archer/Ani_State_Stun_Recover"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Stagger recovery."
+
+[sub_resource type="Resource" id="Resource_archer_revive"]
+script = ExtResource("2_move")
+id = &"archer_revive"
+display_name = "Archer: getting back up"
+moment = &"revive"
+weapon = &"none"
+source = "archer/Ani_Revive"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Getting back up."
+
+[sub_resource type="Resource" id="Resource_archer_defeat"]
+script = ExtResource("2_move")
+id = &"archer_defeat"
+display_name = "Archer: defeat"
+moment = &"defeat"
+weapon = &"none"
+source = "archer/Ani_Die"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Defeat."
+
+[sub_resource type="Resource" id="Resource_archer_victory"]
+script = ExtResource("2_move")
+id = &"archer_victory"
+display_name = "Archer: victory pose"
+moment = &"victory"
+weapon = &"dual_blades"
+source = "archer/Ani_TeamStandBy"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+loop = true
+no_root_motion = true
+note = "Victory pose."
+
+[sub_resource type="Resource" id="Resource_archer_entrance"]
+script = ExtResource("2_move")
+id = &"archer_entrance"
+display_name = "Archer: entrance"
+moment = &"entrance"
+weapon = &"dual_blades"
+source = "archer/Ani_Skill01_Ready"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Entrance."
+
+[sub_resource type="Resource" id="Resource_mydei_idle"]
+script = ExtResource("2_move")
+id = &"mydei_idle"
+display_name = "Mydei: idle stance"
+moment = &"idle"
+weapon = &"none"
+source = "mydei/Ani_StandBy"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+loop = true
+no_root_motion = true
+note = "Idle stance."
+
+[sub_resource type="Resource" id="Resource_mydei_basic"]
+script = ExtResource("2_move")
+id = &"mydei_basic"
+display_name = "Mydei: bare-fisted strike"
+moment = &"basic"
+weapon = &"none"
+source = "mydei/Ani_Skill01"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+in_place = true
+note = "Bare-fisted strike."
+
+[sub_resource type="Resource" id="Resource_mydei_light"]
+script = ExtResource("2_move")
+id = &"mydei_light"
+display_name = "Mydei: quick strike"
+moment = &"light"
+weapon = &"none"
+source = "mydei/Ani_MazeAttack01"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+in_place = true
+note = "Quick strike."
+
+[sub_resource type="Resource" id="Resource_mydei_heavy"]
+script = ExtResource("2_move")
+id = &"mydei_heavy"
+display_name = "Mydei: heavy strike"
+moment = &"heavy"
+weapon = &"none"
+source = "mydei/Ani_Skill02"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+in_place = true
+note = "Heavy strike."
+
+[sub_resource type="Resource" id="Resource_mydei_ultimate"]
+script = ExtResource("2_move")
+id = &"mydei_ultimate"
+display_name = "Mydei: ultimate"
+moment = &"ultimate"
+weapon = &"none"
+source = "mydei/Ani_Skill22"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+in_place = true
+note = "Ultimate."
+
+[sub_resource type="Resource" id="Resource_mydei_light_hit"]
+script = ExtResource("2_move")
+id = &"mydei_light_hit"
+display_name = "Mydei: light hit reaction"
+moment = &"light_hit"
+weapon = &"none"
+source = "mydei/Ani_Hit_L"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Light hit reaction."
+
+[sub_resource type="Resource" id="Resource_mydei_heavy_hit"]
+script = ExtResource("2_move")
+id = &"mydei_heavy_hit"
+display_name = "Mydei: heavy hit reaction"
+moment = &"heavy_hit"
+weapon = &"none"
+source = "mydei/Ani_Hit_H"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Heavy hit reaction."
+
+[sub_resource type="Resource" id="Resource_mydei_stagger_start"]
+script = ExtResource("2_move")
+id = &"mydei_stagger_start"
+display_name = "Mydei: stagger start"
+moment = &"stagger_start"
+weapon = &"none"
+source = "mydei/Ani_State_Stun"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Stagger start."
+
+[sub_resource type="Resource" id="Resource_mydei_stagger_loop"]
+script = ExtResource("2_move")
+id = &"mydei_stagger_loop"
+display_name = "Mydei: stagger loop"
+moment = &"stagger_loop"
+weapon = &"none"
+source = "mydei/Ani_State_Stun_Loop"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+loop = true
+no_root_motion = true
+note = "Stagger loop."
+
+[sub_resource type="Resource" id="Resource_mydei_stagger_recover"]
+script = ExtResource("2_move")
+id = &"mydei_stagger_recover"
+display_name = "Mydei: stagger recovery"
+moment = &"stagger_recover"
+weapon = &"none"
+source = "mydei/Ani_State_Stun_Recover"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Stagger recovery."
+
+[sub_resource type="Resource" id="Resource_mydei_revive"]
+script = ExtResource("2_move")
+id = &"mydei_revive"
+display_name = "Mydei: getting back up"
+moment = &"revive"
+weapon = &"none"
+source = "mydei/Ani_Revive"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Getting back up."
+
+[sub_resource type="Resource" id="Resource_mydei_defeat"]
+script = ExtResource("2_move")
+id = &"mydei_defeat"
+display_name = "Mydei: defeat"
+moment = &"defeat"
+weapon = &"none"
+source = "mydei/Ani_Die"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Defeat."
+
+[sub_resource type="Resource" id="Resource_mydei_victory"]
+script = ExtResource("2_move")
+id = &"mydei_victory"
+display_name = "Mydei: victory pose"
+moment = &"victory"
+weapon = &"none"
+source = "mydei/Ani_TeamStandBy"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+loop = true
+no_root_motion = true
+note = "Victory pose."
+
+[sub_resource type="Resource" id="Resource_mydei_entrance"]
+script = ExtResource("2_move")
+id = &"mydei_entrance"
+display_name = "Mydei: entrance"
+moment = &"entrance"
+weapon = &"none"
+source = "mydei/Ani_Skill01_Ready"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+no_root_motion = true
+note = "Entrance."
+
+[sub_resource type="Resource" id="Resource_aml_minion02_idle"]
+script = ExtResource("2_move")
+id = &"aml_minion02_idle"
+display_name = "Minion 02: idle stance"
+moment = &"idle"
+weapon = &"none"
+source = "aml_minion02/Ani_StandBy"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+loop = true
+no_root_motion = true
+note = "Idle stance."
+
+[sub_resource type="Resource" id="Resource_aml_minion02_basic"]
+script = ExtResource("2_move")
+id = &"aml_minion02_basic"
+display_name = "Minion 02: attack"
+moment = &"basic"
+weapon = &"none"
+source = "aml_minion02/Ani_Skill01"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+in_place = true
+note = "Attack."
+
+[sub_resource type="Resource" id="Resource_aml_minion02_stagger_start"]
+script = ExtResource("2_move")
+id = &"aml_minion02_stagger_start"
+display_name = "Minion 02: breaking"
+moment = &"stagger_start"
+weapon = &"none"
+source = "aml_minion02/Ani_Break_Occur"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+in_place = true
+note = "Breaking."
+
+[sub_resource type="Resource" id="Resource_aml_minion02_stagger_loop"]
+script = ExtResource("2_move")
+id = &"aml_minion02_stagger_loop"
+display_name = "Minion 02: stunned loop"
+moment = &"stagger_loop"
+weapon = &"none"
+source = "aml_minion02/Ani_Break_Loop"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+loop = true
+no_root_motion = true
+note = "Stunned loop."
+
+[sub_resource type="Resource" id="Resource_aml_minion02_stagger_recover"]
+script = ExtResource("2_move")
+id = &"aml_minion02_stagger_recover"
+display_name = "Minion 02: getting up from a break"
+moment = &"stagger_recover"
+weapon = &"none"
+source = "aml_minion02/Ani_Break_Recover"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+in_place = true
+note = "Getting up from a break."
+
+[sub_resource type="Resource" id="Resource_aml_minion02_light_hit"]
+script = ExtResource("2_move")
+id = &"aml_minion02_light_hit"
+display_name = "Minion 02: hit from the left"
+moment = &"light_hit"
+weapon = &"none"
+source = "aml_minion02/Ani_Hit_HL"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Hit from the left."
+
+[sub_resource type="Resource" id="Resource_aml_minion02_heavy_hit"]
+script = ExtResource("2_move")
+id = &"aml_minion02_heavy_hit"
+display_name = "Minion 02: hit from the front"
+moment = &"heavy_hit"
+weapon = &"none"
+source = "aml_minion02/Ani_Hit_HF"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Hit from the front."
+
+[sub_resource type="Resource" id="Resource_aml_minion02_defeat"]
+script = ExtResource("2_move")
+id = &"aml_minion02_defeat"
+display_name = "Minion 02: defeat"
+moment = &"defeat"
+weapon = &"none"
+source = "aml_minion02/Ani_Die"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Defeat."
+
+[sub_resource type="Resource" id="Resource_aml_minion03_idle"]
+script = ExtResource("2_move")
+id = &"aml_minion03_idle"
+display_name = "Minion 03: idle stance"
+moment = &"idle"
+weapon = &"none"
+source = "aml_minion03/Ani_StandBy"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+loop = true
+no_root_motion = true
+note = "Idle stance."
+
+[sub_resource type="Resource" id="Resource_aml_minion03_basic"]
+script = ExtResource("2_move")
+id = &"aml_minion03_basic"
+display_name = "Minion 03: attack"
+moment = &"basic"
+weapon = &"none"
+source = "aml_minion03/Ani_Skill01"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Attack."
+
+[sub_resource type="Resource" id="Resource_aml_minion03_stagger_start"]
+script = ExtResource("2_move")
+id = &"aml_minion03_stagger_start"
+display_name = "Minion 03: breaking"
+moment = &"stagger_start"
+weapon = &"none"
+source = "aml_minion03/Ani_Break_Occur"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+in_place = true
+note = "Breaking."
+
+[sub_resource type="Resource" id="Resource_aml_minion03_stagger_loop"]
+script = ExtResource("2_move")
+id = &"aml_minion03_stagger_loop"
+display_name = "Minion 03: stunned loop"
+moment = &"stagger_loop"
+weapon = &"none"
+source = "aml_minion03/Ani_Break_Loop"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+loop = true
+no_root_motion = true
+note = "Stunned loop."
+
+[sub_resource type="Resource" id="Resource_aml_minion03_stagger_recover"]
+script = ExtResource("2_move")
+id = &"aml_minion03_stagger_recover"
+display_name = "Minion 03: getting up from a break"
+moment = &"stagger_recover"
+weapon = &"none"
+source = "aml_minion03/Ani_Break_Recover"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+in_place = true
+note = "Getting up from a break."
+
+[sub_resource type="Resource" id="Resource_aml_minion03_light_hit"]
+script = ExtResource("2_move")
+id = &"aml_minion03_light_hit"
+display_name = "Minion 03: hit from the left"
+moment = &"light_hit"
+weapon = &"none"
+source = "aml_minion03/Ani_Hit_HL"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Hit from the left."
+
+[sub_resource type="Resource" id="Resource_aml_minion03_heavy_hit"]
+script = ExtResource("2_move")
+id = &"aml_minion03_heavy_hit"
+display_name = "Minion 03: hit from the front"
+moment = &"heavy_hit"
+weapon = &"none"
+source = "aml_minion03/Ani_Hit_HF"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Hit from the front."
+
+[sub_resource type="Resource" id="Resource_aml_minion03_defeat"]
+script = ExtResource("2_move")
+id = &"aml_minion03_defeat"
+display_name = "Minion 03: defeat"
+moment = &"defeat"
+weapon = &"none"
+source = "aml_minion03/Ani_Die"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Defeat."
+
+[sub_resource type="Resource" id="Resource_stock_idle"]
+script = ExtResource("2_move")
+id = &"stock_idle"
+display_name = "Stock: idle stance"
+moment = &"idle"
+weapon = &"none"
+source = "stock/Stock_Idle"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+loop = true
+note = "Idle stance (Mixamo style stock clip)."
+
+[sub_resource type="Resource" id="Resource_stock_hook_punch"]
+script = ExtResource("2_move")
+id = &"stock_hook_punch"
+display_name = "Stock: hook punch"
+moment = &"basic"
+weapon = &"none"
+source = "stock/Stock_Hook_Punch"
+source_body = &"standard"
+body_types = PackedStringArray("standard", "small")
+note = "Hook punch (Mixamo style stock clip)."
+
+[sub_resource type="Resource" id="Resource_stock_kicking"]
+script = ExtResource("2_move")
+id = &"stock_kicking"
+display_name = "Stock: kick"
+moment = &"light"
+weapon = &"none"
+source = "stock/Stock_Kicking"
+source_body = &"standard"
+body_types = PackedStringArray("standard", "small")
+note = "Kick (Mixamo style stock clip)."
+
+[sub_resource type="Resource" id="Resource_stock_mma_kick"]
+script = ExtResource("2_move")
+id = &"stock_mma_kick"
+display_name = "Stock: big kick"
+moment = &"heavy"
+weapon = &"none"
+source = "stock/Stock_Mma_Kick"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+in_place = true
+note = "Big kick (Mixamo style stock clip)."
+
+[sub_resource type="Resource" id="Resource_stock_sword_inward"]
+script = ExtResource("2_move")
+id = &"stock_sword_inward"
+display_name = "Stock: one-handed inward sword slash"
+moment = &"basic"
+weapon = &"sword"
+source = "stock/Stock_Stable_Sword_Inward_Slash"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "One-handed inward sword slash (Mixamo style stock clip)."
+
+[sub_resource type="Resource" id="Resource_stock_sword_outward"]
+script = ExtResource("2_move")
+id = &"stock_sword_outward"
+display_name = "Stock: one-handed outward sword slash"
+moment = &"light"
+weapon = &"sword"
+source = "stock/Stock_Stable_Sword_Outward_Slash"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "One-handed outward sword slash (Mixamo style stock clip)."
+
+[sub_resource type="Resource" id="Resource_stock_sword_fight"]
+script = ExtResource("2_move")
+id = &"stock_sword_fight"
+display_name = "Stock: sword fight combo"
+moment = &"heavy"
+weapon = &"sword"
+source = "stock/Stock_Sword_Fight_One"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Sword fight combo (Mixamo style stock clip)."
+
+[sub_resource type="Resource" id="Resource_stock_hit_reaction"]
+script = ExtResource("2_move")
+id = &"stock_hit_reaction"
+display_name = "Stock: hit reaction"
+moment = &"light_hit"
+weapon = &"none"
+source = "stock/Stock_Hit_Reaction"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Hit reaction (Mixamo style stock clip)."
+
+[sub_resource type="Resource" id="Resource_stock_getting_smashed"]
+script = ExtResource("2_move")
+id = &"stock_getting_smashed"
+display_name = "Stock: knocked back"
+moment = &"heavy_hit"
+weapon = &"none"
+source = "stock/Stock_Getting_Smashed"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+in_place = true
+note = "Knocked back (Mixamo style stock clip)."
+
+[sub_resource type="Resource" id="Resource_stock_dying"]
+script = ExtResource("2_move")
+id = &"stock_dying"
+display_name = "Stock: dying"
+moment = &"defeat"
+weapon = &"none"
+source = "stock/Stock_Dying"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+in_place = true
+note = "Dying (Mixamo style stock clip)."
+
+[sub_resource type="Resource" id="Resource_stock_victory"]
+script = ExtResource("2_move")
+id = &"stock_victory"
+display_name = "Stock: victory pose"
+moment = &"victory"
+weapon = &"none"
+source = "stock/Stock_Victory_Idle"
+source_body = &"standard"
+body_types = PackedStringArray("standard")
+note = "Victory pose (Mixamo style stock clip)."
+
+[resource]
+script = ExtResource("1_cat")
+id = &"shared_moves"
+moments = Array[StringName]([&"entrance", &"ready", &"idle", &"basic", &"light", &"heavy", &"ultimate", &"light_hit", &"heavy_hit", &"stagger_start", &"stagger_loop", &"stagger_recover", &"revive", &"defeat", &"victory"])
+weapons = Array[StringName]([&"none", &"staff", &"sword", &"two_handed_sword", &"dual_blades", &"spear", &"bow", &"gun"])
+library_path_format = "res://assets/characters/%s/%s_imported.res"
+stock_catalog_path = "res://content/animation_catalog/stock_clips.json"
+moves = Array[ExtResource("2_move")]([SubResource("Resource_welt_idle"), SubResource("Resource_welt_basic"), SubResource("Resource_welt_light"), SubResource("Resource_welt_heavy"), SubResource("Resource_welt_ultimate"), SubResource("Resource_welt_light_hit"), SubResource("Resource_welt_heavy_hit"), SubResource("Resource_welt_stagger_start"), SubResource("Resource_welt_stagger_loop"), SubResource("Resource_welt_stagger_recover"), SubResource("Resource_welt_revive"), SubResource("Resource_welt_defeat"), SubResource("Resource_welt_victory"), SubResource("Resource_welt_entrance"), SubResource("Resource_saber_idle"), SubResource("Resource_saber_basic"), SubResource("Resource_saber_light"), SubResource("Resource_saber_heavy"), SubResource("Resource_saber_ultimate"), SubResource("Resource_saber_light_hit"), SubResource("Resource_saber_heavy_hit"), SubResource("Resource_saber_stagger_start"), SubResource("Resource_saber_stagger_loop"), SubResource("Resource_saber_stagger_recover"), SubResource("Resource_saber_revive"), SubResource("Resource_saber_defeat"), SubResource("Resource_saber_victory"), SubResource("Resource_saber_entrance"), SubResource("Resource_archer_idle"), SubResource("Resource_archer_basic"), SubResource("Resource_archer_light"), SubResource("Resource_archer_heavy"), SubResource("Resource_archer_ultimate"), SubResource("Resource_archer_light_hit"), SubResource("Resource_archer_heavy_hit"), SubResource("Resource_archer_stagger_start"), SubResource("Resource_archer_stagger_loop"), SubResource("Resource_archer_stagger_recover"), SubResource("Resource_archer_revive"), SubResource("Resource_archer_defeat"), SubResource("Resource_archer_victory"), SubResource("Resource_archer_entrance"), SubResource("Resource_mydei_idle"), SubResource("Resource_mydei_basic"), SubResource("Resource_mydei_light"), SubResource("Resource_mydei_heavy"), SubResource("Resource_mydei_ultimate"), SubResource("Resource_mydei_light_hit"), SubResource("Resource_mydei_heavy_hit"), SubResource("Resource_mydei_stagger_start"), SubResource("Resource_mydei_stagger_loop"), SubResource("Resource_mydei_stagger_recover"), SubResource("Resource_mydei_revive"), SubResource("Resource_mydei_defeat"), SubResource("Resource_mydei_victory"), SubResource("Resource_mydei_entrance"), SubResource("Resource_aml_minion02_idle"), SubResource("Resource_aml_minion02_basic"), SubResource("Resource_aml_minion02_stagger_start"), SubResource("Resource_aml_minion02_stagger_loop"), SubResource("Resource_aml_minion02_stagger_recover"), SubResource("Resource_aml_minion02_light_hit"), SubResource("Resource_aml_minion02_heavy_hit"), SubResource("Resource_aml_minion02_defeat"), SubResource("Resource_aml_minion03_idle"), SubResource("Resource_aml_minion03_basic"), SubResource("Resource_aml_minion03_stagger_start"), SubResource("Resource_aml_minion03_stagger_loop"), SubResource("Resource_aml_minion03_stagger_recover"), SubResource("Resource_aml_minion03_light_hit"), SubResource("Resource_aml_minion03_heavy_hit"), SubResource("Resource_aml_minion03_defeat"), SubResource("Resource_stock_idle"), SubResource("Resource_stock_hook_punch"), SubResource("Resource_stock_kicking"), SubResource("Resource_stock_mma_kick"), SubResource("Resource_stock_sword_inward"), SubResource("Resource_stock_sword_outward"), SubResource("Resource_stock_sword_fight"), SubResource("Resource_stock_hit_reaction"), SubResource("Resource_stock_getting_smashed"), SubResource("Resource_stock_dying"), SubResource("Resource_stock_victory")])

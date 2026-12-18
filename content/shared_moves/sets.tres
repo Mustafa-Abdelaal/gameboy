@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="SharedMoveSets" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/shared_move_sets.gd" id="1_sets"]
+[ext_resource type="Script" path="res://game/content_types/shared_move_set.gd" id="2_set"]
+
+[sub_resource type="Resource" id="Resource_sword_basic"]
+script = ExtResource("2_set")
+id = &"sword_basic"
+display_name = "Sword fighter (Saber's moves)"
+description = "Two-handed sword: idle, three attacks, two hits, the three stagger parts, defeat and victory, all made on Saber."
+entries = Dictionary[StringName, StringName]({
+&"idle": &"saber_idle",
+&"basic": &"saber_basic",
+&"light": &"saber_light",
+&"heavy": &"saber_heavy",
+&"light_hit": &"saber_light_hit",
+&"heavy_hit": &"saber_heavy_hit",
+&"stagger_start": &"saber_stagger_start",
+&"stagger_loop": &"saber_stagger_loop",
+&"stagger_recover": &"saber_stagger_recover",
+&"defeat": &"saber_defeat",
+&"victory": &"saber_victory"
+})
+
+[sub_resource type="Resource" id="Resource_staff_basic"]
+script = ExtResource("2_set")
+id = &"staff_basic"
+display_name = "Cane fighter (Welt's moves)"
+description = "Cane or staff in one hand: idle, three attacks, hits, stagger, defeat and victory, all made on Welt."
+entries = Dictionary[StringName, StringName]({
+&"idle": &"welt_idle",
+&"basic": &"welt_basic",
+&"light": &"welt_light",
+&"heavy": &"welt_heavy",
+&"light_hit": &"welt_light_hit",
+&"heavy_hit": &"welt_heavy_hit",
+&"stagger_start": &"welt_stagger_start",
+&"stagger_loop": &"welt_stagger_loop",
+&"stagger_recover": &"welt_stagger_recover",
+&"defeat": &"welt_defeat",
+&"victory": &"welt_victory"
+})
+
+[sub_resource type="Resource" id="Resource_brawler_basic"]
+script = ExtResource("2_set")
+id = &"brawler_basic"
+display_name = "Bare-handed fighter (Mydei's moves)"
+description = "No weapon: idle, three strikes, hits, stagger, defeat and victory, all made on Mydei."
+entries = Dictionary[StringName, StringName]({
+&"idle": &"mydei_idle",
+&"basic": &"mydei_basic",
+&"light": &"mydei_light",
+&"heavy": &"mydei_heavy",
+&"light_hit": &"mydei_light_hit",
+&"heavy_hit": &"mydei_heavy_hit",
+&"stagger_start": &"mydei_stagger_start",
+&"stagger_loop": &"mydei_stagger_loop",
+&"stagger_recover": &"mydei_stagger_recover",
+&"defeat": &"mydei_defeat",
+&"victory": &"mydei_victory"
+})
+
+[sub_resource type="Resource" id="Resource_unarmed_basic"]
+script = ExtResource("2_set")
+id = &"unarmed_basic"
+display_name = "Unarmed (stock punches and kicks)"
+description = "Hook punch, kick, big kick and Mixamo-style stock hits; the stagger comes from Welt because the stock list has none."
+entries = Dictionary[StringName, StringName]({
+&"idle": &"stock_idle",
+&"basic": &"stock_hook_punch",
+&"light": &"stock_kicking",
+&"heavy": &"stock_mma_kick",
+&"light_hit": &"stock_hit_reaction",
+&"heavy_hit": &"stock_getting_smashed",
+&"stagger_start": &"welt_stagger_start",
+&"stagger_loop": &"welt_stagger_loop",
+&"stagger_recover": &"welt_stagger_recover",
+&"defeat": &"stock_dying",
+&"victory": &"stock_victory"
+})
+
+[sub_resource type="Resource" id="Resource_stock_sword_basic"]
+script = ExtResource("2_set")
+id = &"stock_sword_basic"
+display_name = "Sword (stock slashes)"
+description = "Three one-handed stock sword attacks with the same stock hits as the unarmed set."
+entries = Dictionary[StringName, StringName]({
+&"idle": &"stock_idle",
+&"basic": &"stock_sword_inward",
+&"light": &"stock_sword_outward",
+&"heavy": &"stock_sword_fight",
+&"light_hit": &"stock_hit_reaction",
+&"heavy_hit": &"stock_getting_smashed",
+&"stagger_start": &"welt_stagger_start",
+&"stagger_loop": &"welt_stagger_loop",
+&"stagger_recover": &"welt_stagger_recover",
+&"defeat": &"stock_dying",
+&"victory": &"stock_victory"
+})
+
+[resource]
+script = ExtResource("1_sets")
+id = &"shared_move_sets"
+sets = Array[ExtResource("2_set")]([SubResource("Resource_sword_basic"), SubResource("Resource_staff_basic"), SubResource("Resource_brawler_basic"), SubResource("Resource_unarmed_basic"), SubResource("Resource_stock_sword_basic")])

@@ -122,6 +122,31 @@ const SUMMARIES: Array[StringName] = [&"all_own", &"some_shared", &"some_missing
 @export var muted_color: Color = Color.WHITE
 @export var heading_color: Color = Color.WHITE
 
+@export_group("Shared moves")
+## The shared move library part of the right column (tools/viewer/workshop_shared.gd).
+@export var shared_heading: String
+@export var shared_any_text: String  ## the "no filter" entry of the moment, weapon and body type pickers
+@export var shared_filter_hint: String  ## tooltip over the three pickers
+@export var shared_set_label: String  ## text in front of the set picker
+@export var shared_apply_set_button: String
+@export var shared_use_move_button: String  ## applies the one move picked in the list to the selected moment
+@export var shared_pick_text: String  ## shown when a button is pressed without a pick
+@export var shared_empty_text: String  ## the list when no catalog move fits the filters
+@export var shared_count_format: String  ## %d = how many moves fit the filters
+@export var shared_running_text: String
+@export var shared_failed_text: String
+@export var shared_dialog_title: String
+@export var shared_dialog_write: String  ## the confirm button that does the real write
+@export var shared_dialog_close: String
+@export var shared_done_text: String
+@export var shared_move_hint_format: String  ## %s = the move's note line shown under the list
+@export var shared_script: String  ## the tool the buttons run, from the project folder
+@export var shared_godot_bin: String  ## used for GODOT_BIN only when the shell has none
+@export var shared_dialog_size: Vector2i = Vector2i.ZERO
+@export var shared_list_share: int  ## stretch of the move list in the right column
+@export var shared_column_ratios: PackedInt32Array = PackedInt32Array()
+@export var shared_dialog_font_size: int
+
 @export_group("3D view")
 @export var view_background_color: Color = Color.BLACK
 @export var floor_color: Color = Color.BLACK
@@ -277,6 +302,30 @@ func validate() -> Array[String]:
 	out.append_array(_validate_review_part())
 	if refresh_script.is_empty():
 		out.append("workshop look %s: refresh_script is empty" % id)
+	out.append_array(_validate_shared_part())
+	return out
+
+
+## The checks for the shared move part.
+func _validate_shared_part() -> Array[String]:
+	var out: Array[String] = []
+	for pair in [["shared_heading", shared_heading], ["shared_any_text", shared_any_text],
+			["shared_filter_hint", shared_filter_hint], ["shared_set_label", shared_set_label],
+			["shared_apply_set_button", shared_apply_set_button], ["shared_use_move_button", shared_use_move_button],
+			["shared_pick_text", shared_pick_text], ["shared_empty_text", shared_empty_text],
+			["shared_running_text", shared_running_text], ["shared_failed_text", shared_failed_text],
+			["shared_dialog_title", shared_dialog_title], ["shared_dialog_write", shared_dialog_write],
+			["shared_dialog_close", shared_dialog_close], ["shared_done_text", shared_done_text],
+			["shared_script", shared_script], ["shared_godot_bin", shared_godot_bin]]:
+		if String(pair[1]).strip_edges().is_empty():
+			out.append("workshop look %s: %s is empty" % [id, pair[0]])
+	for pair in [["shared_count_format", shared_count_format], ["shared_move_hint_format", shared_move_hint_format]]:
+		if not "%" in String(pair[1]):
+			out.append("workshop look %s: %s needs a %% for what it shows" % [id, pair[0]])
+	if shared_dialog_size.x <= 0 or shared_dialog_size.y <= 0 or shared_list_share <= 0 or shared_dialog_font_size <= 0:
+		out.append("workshop look %s: the shared move sizes must be above 0" % id)
+	if shared_column_ratios.size() != 2:  # tune-ok
+		out.append("workshop look %s: the shared move list has 2 column ratios" % id)
 	return out
 
 

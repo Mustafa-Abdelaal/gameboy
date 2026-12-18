@@ -17,6 +17,7 @@ extends Control
 const Board := preload("res://tools/viewer/workshop_board.gd")
 const Swap := preload("res://tools/viewer/workshop_swap.gd")
 const Review := preload("res://tools/viewer/workshop_review.gd")
+const Shared := preload("res://tools/viewer/workshop_shared.gd")
 const LOOK_PATH := "res://content/presentation/workshop_look.tres"
 const CONFIG_PATH := "res://content/presentation/battle_presentation.tres"
 const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
@@ -47,6 +48,7 @@ var _right_tree: Tree
 var _clip_tree: Tree
 var _clips_heading: Label
 var _use_button: Button
+var _shared: Shared  # the shared move library panel (filter, catalog list, apply a set)
 var _note_edit: TextEdit
 var _result: Label
 var _confirm: ConfirmationDialog
@@ -284,6 +286,8 @@ func _build_ui() -> void:
 	_use_button.disabled = true
 	_use_button.pressed.connect(_on_use_pressed)
 	right.add_child(_use_button)
+	_shared = Shared.new()
+	_shared.build(right, _look, self, _heading(""), func(text: String) -> void: _result.text = text)
 	var legend := HFlowContainer.new()
 	legend.add_theme_constant_override("h_separation", _look.row_gap * 2)
 	right.add_child(legend)
@@ -542,6 +546,7 @@ func _select_skin(id: String, move_list := true) -> void:
 	_clip_tree.clear()
 	_clips_heading.text = _look.clips_empty_text
 	_use_button.disabled = true
+	_shared.set_context(_character_of_current(), &"", _body_type_of(_character_of_current()))
 	var sum := Board.summarize(_rows)
 	_name_label.text = "%s  (%s)" % [rec["id"], _look.count_format % [sum["filled"], sum["total"]]]
 	_status.text = "" if _skin_of(rec) != null and _skin_of(rec).model_scene != null else _look.no_model_text
@@ -605,6 +610,7 @@ func _select_moment(id: StringName) -> void:
 			_row_items[i].select(0)
 			_right_tree.scroll_to_item(_row_items[i])
 			_fill_clips()
+			_shared.set_context(_character_of_current(), id, _body_type_of(_character_of_current()))
 			_play_selected()
 			return
 
@@ -972,6 +978,8 @@ func _apply_ticks() -> void:
 # =====================================================================
 ## `--good=1`, `--swap=<clip>`, `--note=<text>`, `--wrong=1`, in that order, after `--select` has picked a moment.
 func _capture_actions() -> void:
+	if _args.has("shared-set"):  # capture only: pick that set and press "Apply whole set" (dry run, the popup opens)
+		_shared.apply_set_named(String(_args["shared-set"]))
 	if _args.has("good"):
 		_on_good_pressed()
 	if _args.has("swap"):
