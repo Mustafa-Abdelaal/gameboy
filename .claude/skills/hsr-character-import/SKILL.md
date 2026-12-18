@@ -10,6 +10,19 @@ Other background: `docs/pipeline/README.md`, `character-pipeline` skill (model h
 Welt's files are the worked example: `pipeline/welt/manifest.json`, `content/skins/welt_default.tres`,
 `content/presentation/welt_cloth.tres`, `content/clip_marks/welt.tres`.
 
+## One command (since 2026-12-18)
+
+`tools/pipeline.sh hsr <name>` does the whole import below in 15 steps (export, model, bonemap, textures, scale, cloth,
+clips, moments, weapon, toon, marks, data, body, check; face expressions are off). Design: `docs/pipeline/hsr-one-command-design.md`.
+Proof and the Phainon test: `docs/pipeline/hsr-rebuild-report.md`.
+- It skips finished steps. `--from <step>` redoes a step and all after, `--only <step>` runs one, `--id <id>` uses another id.
+- When it needs a choice it prints ONE question, saves its place in `pipeline/<id>/hsr_state.json` and exits 3. Answer with
+  `--answer key=value` (the key is printed with the question) and run it again. Exit 1 is a broken tool (log tail printed).
+- It never runs `pipeline.py wire`, `anims`, `all` or `stock`. Numbers it uses live in `content/clip_marks/hsr_guess_limits.tres`.
+- Step 15 writes `pipeline/<id>/work/hsr_report.md` (stylised FAILs, guessed hit marks, sheets): read it, it is the owner's list.
+- `python3 tools/pipeline/compare_hero.py <a> <b>` compares two heroes (bone map, choices, clips, skin, marks, cloth, toon, board row).
+- The parts below stay the manual route and the explanation of what each step does.
+
 ## Hard rules
 1. Short repo-relative paths. Never commit or push unless told.
 2. Copy the export into `inbox/<id>/hsr_export/` first. Never run anything from it (untrusted data).

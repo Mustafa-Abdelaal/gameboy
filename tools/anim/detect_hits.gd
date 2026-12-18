@@ -5,6 +5,7 @@ extends SceneTree
 ##   --clip=Sword_Attack[,a,b]    clip name(s) as the skin uses them (library/Clip)
 ##   [--lib=res://lib.res]        an AnimationLibrary; the part of the clip before "/" is its name
 ##   [--hits=N]                   keep the N strongest candidates (default: all above the threshold)
+##   [--min-score=0.15]           the threshold itself (default MIN_SCORE; lower it to find a weak second blow)
 ##   [--write --character=<id>]   store the marks in content/clip_marks/<id>.tres (stock/... clips
 ##                                go to _stock.tres by themselves)
 ## Method: sample at 60 fps the world position of both hands, both feet and a held weapon's
@@ -21,6 +22,7 @@ const DROP_WINDOW := 0.15
 const MERGE_WITHIN := 0.12
 const TRACKED := ["hand_r", "hand_l", "foot_r", "foot_l", "righthand", "lefthand", "rightfoot", "leftfoot"]
 var _debug := false
+var _min_score := MIN_SCORE
 const HIP_NAMES := ["pelvis", "hips", "hip"]
 
 
@@ -40,6 +42,7 @@ func _args() -> Dictionary:
 func _run() -> void:
 	var args := _args()
 	_debug = args.has("debug")
+	_min_score = float(args.get("min-score", MIN_SCORE))
 	var scene := load(String(args.get("model", ""))) as PackedScene
 	if scene == null or not args.has("clip"):
 		printerr("detect_hits: need --model=res://... and --clip=Name")
@@ -154,7 +157,7 @@ func _detect(player: AnimationPlayer, skeleton: Skeleton3D, points: Array[int], 
 	for k in tracks:
 		var sp: PackedFloat32Array = speed[k]
 		for i in range(1, steps - 1):
-			if sp[i] < sp[i - 1] or sp[i] <= sp[i + 1] or sp[i] < top * MIN_SCORE:
+			if sp[i] < sp[i - 1] or sp[i] <= sp[i + 1] or sp[i] < top * _min_score:
 				continue
 			var low := sp[i]
 			var at := i
@@ -166,7 +169,7 @@ func _detect(player: AnimationPlayer, skeleton: Skeleton3D, points: Array[int], 
 					at = j
 				low = minf(low, sp[j])
 			var score := (sp[i] - low) / maxf(top, 0.0001)
-			if score >= MIN_SCORE:
+			if score >= _min_score:
 				found.append([float(at) / SAMPLE_FPS, score])
 	found.sort_custom(func(a, b): return a[1] > b[1])
 	var kept: Array = []

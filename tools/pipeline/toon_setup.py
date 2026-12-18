@@ -19,6 +19,9 @@ short woman like Saber at 1.55 m, W_168_Miss, W_170_Lady, M_150_Boy, M_170_Lad).
 --weapon: mesh name inside the weapon scene, if the character holds one (adds a surface for it). A weapon
 with no ramp textures of its own (Saber's sword) uses the body ramps.
 
+Any other texture set with a *_<Part>_Color and *_<Part>_LightMap (Phainon's Cloak, with its *_Mat_<Part>_D table) gets
+a surface using the body ramps: its own surface when a mesh has that name, else the body's second set (UVs above 1).
+
 Needs assets/characters/<id>/<id>.glb (mesh names are read from it). Stdlib only; input files are only read.
 """
 import argparse
@@ -107,6 +110,36 @@ def mesh_info(glb):
     return out
 
 
+def mesh_uv_max(glb):
+    """{mesh name: largest UV x}. A body mesh with UVs above 1 holds a second texture set (Body2, a Cloak)."""
+    d = open(glb, "rb").read()
+    n = struct.unpack("<I", d[12:16])[0]
+    js, binary = json.loads(d[20:20 + n]), d[28 + n:]
+    out = {}
+    for mesh in js["meshes"]:
+        a = js["accessors"][mesh["primitives"][0]["attributes"]["TEXCOORD_0"]]
+        view = js["bufferViews"][a["bufferView"]]
+        stride = view.get("byteStride", 8)
+        start = view.get("byteOffset", 0) + a.get("byteOffset", 0)
+        out[mesh["name"]] = max(struct.unpack_from("<f", binary, start + k * stride)[0] for k in range(a["count"]))
+    return out
+
+
+# parts of the export that are not an extra texture set of the fighter
+KNOWN_PARTS = ("Body", "Body1", "Body2", "Face", "Hair", "Weapon", "Idleshow", "Phone")
+
+
+def extra_parts(names, meshes):
+    """Texture sets nobody asked for (Phainon's Cloak): the part names that have a *_<Part>_Color and a *_<Part>_LightMap."""
+    found = []
+    for n in names:
+        m = re.search(r"_\d+_([A-Za-z0-9]+)_Color(_[A-Z])?\.png$", n)
+        if m and m.group(1) not in KNOWN_PARTS and m.group(1) not in found:
+            if any(re.search(r"_\d+_%s_LightMap(_[A-Z])?\.png$" % m.group(1), x) for x in names):
+                found.append(m.group(1))
+    return found
+
+
 def write_import(dest, params):
     path = dest + ".import"
     if os.path.exists(path):
@@ -176,6 +209,22 @@ def main():
         "body2_lut": find(r"^MaterialIDValuesLUT.*_Mat_Body2(_D)?\.png$"),
     }
     optional = {"body2_color", "body2_light", "body2_lut", "weapon_warm", "weapon_cool"}
+    # An extra set (a Cloak with its own Color, LightMap and material table): a mesh of that name gets its own
+    # surface with the body ramps; otherwise it is the body's second set (UVs above 1), like Welt's Body2.
+    extras, uv_max = {}, mesh_uv_max(glb)
+    for part in extra_parts(names, meshes):
+        lut = find(r"^MaterialIDValuesLUT.*_Mat_%s(_D)?\.png$" % part)
+        color = find(r"_\d+_%s_Color(_[A-Z])?\.png$" % part)
+        light = find(r"_\d+_%s_LightMap(_[A-Z])?\.png$" % part)
+        if part in meshes:
+            extras[part] = "mesh"
+            files.update({"x_%s_color" % part: color, "x_%s_light" % part: light, "x_%s_lut" % part: lut})
+            optional |= {"x_%s_lut" % part}
+        elif files["body2_color"] is None and uv_max.get("Body", 0.0) > 1.0:
+            extras[part] = "body2"
+            files.update({"body2_color": color, "body2_light": light, "body2_lut": lut})
+        else:
+            print("toon_setup: texture set %s matches no mesh and the body has no second UV set: left out" % part)
     if args.weapon:
         files.update({
             "weapon_color": find(r"_\d+_Weapon(_Color)?\.png$"),
@@ -268,6 +317,10 @@ def main():
                 surface(mesh, 2, body)
             else:
                 print("toon_setup: mesh %s has no rule, add a surface by hand" % mesh)
+        for part, how in extras.items():
+            if how == "mesh":
+                surface(part, 0, "base = %s\nlight_map = %s\nramp_warm = %s\nramp_cool = %s\n" % (
+                    ids["x_%s_color" % part], ids["x_%s_light" % part], ids["body_warm"], ids["body_cool"]) + spec("x_%s_lut" % part))
         if args.weapon:
             ramps = "weapon" if "weapon_warm" in ids and "weapon_cool" in ids else "body"
             surface(args.weapon, 0, textures("weapon", ramps) + spec("weapon_lut"))

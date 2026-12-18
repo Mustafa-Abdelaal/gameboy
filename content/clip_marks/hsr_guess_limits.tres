@@ -75,3 +75,29 @@ standard_moments = Dictionary[StringName, StringName]({
 &"victory": &"TeamStandBy"
 })
 borrowed_moment_keys = PackedStringArray("entrance", "victory")
+weapon_mesh_name = "Weapon"
+weapon_hand_bone = &"RightHand"
+weapon_finger_bones = PackedStringArray("RightIndexProximal", "RightMiddleProximal", "RightRingProximal", "RightLittleProximal")
+weapon_pose_clip = "Ani_StandBy"
+weapon_pose_seconds = 0.5
+weapon_grip_from_end_m = 0.12
+weapon_end_fraction = 0.1
+weapon_sheet_frames = 8
+toon_adult_face_map_min_height_m = 1.75
+toon_default_face_map = "assets/characters/welt/welt_M_180_Male_FaceMap_00.png"
+toon_face_maps = Dictionary[StringName, String]({
+&"short_woman": "W_160_Maid_FaceMap_00.png",
+&"tall_woman": "W_170_Lady_FaceMap_00.png",
+&"girl": "W_140_Girl_FaceMap_00.png",
+&"boy": "M_150_Boy_FaceMap_00.png"
+})
+marks_guess_score = 0.5
+marks_ultimate_min_seconds = 1.0
+marks_ultimate_max_seconds = 1.8
+marks_merge_seconds = 0.1
+marks_compare_seconds = 0.05
+marks_retry_min_score = 0.02
+check_sheet_clips = PackedStringArray("StandBy", "Hit_L", "Skill01", "Skill02", "Skill03", "Die")
+check_sheet_frames = 6
+check_sheet_views = "front,side"
+check_motion_moves = PackedStringArray("basic", "heavy", "ultimate")

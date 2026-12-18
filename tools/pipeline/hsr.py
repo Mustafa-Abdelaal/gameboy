@@ -8,8 +8,9 @@ Runs the steps in order and skips the ones already done (record: pipeline/<id>/h
 it prints ONE question, saves where it stopped and exits with code 3; answer with --answer and run it again.
 Exit codes: 0 done, 3 a question is waiting, 1 a step failed (a broken tool: the log tail and a hint are printed), 2 bad usage.
 
-Built so far: 1 export, 2 model, 3 bonemap, 4 textures, 5 scale (session S1); 6 cloth, 7 clips, 8 moments (session S2).
-Steps 9 to 15 are listed as "not built yet".
+Steps: 1 export, 2 model, 3 bonemap, 4 textures, 5 scale (session S1); 6 cloth, 7 clips, 8 moments (session S2);
+9 weapon, 10 toon, 12 marks, 13 data, 14 body, 15 check (session S3, tools/pipeline/hsr_late.py).
+Step 11 (face expressions) is optional, off by default and not built yet: the run skips it.
 It never runs pipeline.py wire, anims, all or stock: those write the generic stiff clips into the skin.
 
 The manifest (pipeline/<id>/manifest.json) keeps every old key and gets an "hsr" block plus "decided_by". A step may rewrite
@@ -41,7 +42,7 @@ KNOWN_PROPS = ("Idleshow", "Phone")  # meshes in the hero file that are not part
 HEIGHT_RANGE = (1.2, 2.2)  # metres: a hero outside this gets the "is that right?" question
 TINY = 0.1  # a model shorter than this (metres) has its mesh still in the FBX's centimetre units
 
-# (name, built in session, one line). The order is the order they run in. Steps after 5 are later sessions.
+# (name, built in session, one line). The order is the order they run in. Step 11, face, is the one not built yet.
 STEPS = [
     ("export", 1, "get the game files into inbox/<id>/hsr_export/<variant>"),
     ("model", 1, "manifest, inspect, convert to one rigged .glb"),
@@ -60,7 +61,7 @@ STEPS = [
     ("check", 3, "ready check, board, sheets, report"),
 ]
 STEP_NAMES = [s[0] for s in STEPS]
-BUILT = {s[0] for s in STEPS if s[1] in (1, 2)}
+BUILT = {s[0] for s in STEPS if s[1] in (1, 2, 3)}
 # a step that rewrites the model file makes the later steps that depend on it stale
 INVALIDATES = {"model": ["textures", "scale"], "textures": ["scale"], "scale": ["cloth", "clips", "moments"]}
 
@@ -710,6 +711,18 @@ def step_clips(ctx):
     pm.write_json(pm.work(ctx.id, "lib_clips.json"), dump[0] if isinstance(dump[0], list) else dump)
     lst = dump[0] if isinstance(dump[0], list) else dump
     notes.insert(0, "%d clips in %s, %d loop" % (len(lst), lib_file, sum(1 for c in lst if c.get("loop"))))
+    # pipeline/<id>/clips.json is port_pack's record; pass 1 imported every clip, so the record still lists clips pass 2 left out
+    # of the library (the board would count them as unused). Keep only what is really in the library.
+    rec_path = os.path.join(pm.pdir(ctx.id), "clips.json")
+    if os.path.exists(rec_path):
+        rec = json.load(open(rec_path))
+        have = {c["clip"].split("/")[-1] for c in lst}
+        gone = [k for k in rec.get("clips", {}) if k not in have]
+        for k in gone:
+            del rec["clips"][k]
+        if gone:
+            pm.write_json(rec_path, rec)
+            notes.append("clips.json record: dropped %d clips that pass 2 left out of the library" % len(gone))
     absent = sorted(set(clips) - {c["clip"] for c in lst})
     if absent:
         notes.append("%d of the %d wanted clips did not come out of the import (an empty clip is skipped): %s" % (len(absent), len(clips), ", ".join(absent)))
@@ -753,6 +766,8 @@ def step_moments(ctx):
 
 STEP_FUNCS = {"export": step_export, "model": step_model, "bonemap": step_bonemap, "textures": step_textures, "scale": step_scale,
               "cloth": step_cloth, "clips": step_clips, "moments": step_moments}
+import hsr_late  # noqa: E402  (steps 9, 10, 12 to 15, session S3)
+hsr_late.register(sys.modules[__name__])
 
 
 # ---------------------------------------------------------------- answers
@@ -862,6 +877,8 @@ def main(pm, argv):
         return 2
     pm.say("hsr %s (id %s, skin %s)" % (ctx.name, ctx.id, ctx.variant))
     for name in selected:
+        if name == "face":  # step 11 is optional and off by default (face expressions: a later session)
+            continue
         if name not in BUILT:
             pm.say("\nSteps from '%s' on are not built yet (later sessions): %s." % (name, ", ".join(n for n in STEP_NAMES if n not in BUILT)))
             break

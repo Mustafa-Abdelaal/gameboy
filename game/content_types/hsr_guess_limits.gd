@@ -73,6 +73,51 @@ extends Resource
 @export var borrowed_moment_keys: PackedStringArray = PackedStringArray()
 
 
+@export_group("Weapon (step 9)")
+## The mesh name that means "his one weapon" in the Others file; a file with just this one mesh needs no question.
+@export var weapon_mesh_name: String
+## The hand bone the weapon sits on, and the first finger joints (index first, little finger last) that tell where the fist is.
+@export var weapon_hand_bone: StringName
+@export var weapon_finger_bones: PackedStringArray = PackedStringArray()
+## The pose the fist is measured in: this clip (name without the library) at this second.
+@export var weapon_pose_clip: String
+@export var weapon_pose_seconds: float
+## A weapon whose origin is at one end (cane hook, hilt) is held this far (metres) along its length from that end.
+@export var weapon_grip_from_end_m: float
+## The weapon's origin counts as "at one end" when it is within this fraction of the weapon's length from that end.
+@export var weapon_end_fraction: float
+## Columns of the review sheets of the weapon.
+@export var weapon_sheet_frames: int
+
+@export_group("Toon (step 10)")
+## From this height (metres) a hero uses the default adult face shadow map; shorter heroes need hsr.face_map in the manifest.
+@export var toon_adult_face_map_min_height_m: float
+## The default face map picture (repo path) and the other body types: answer name -> picture file name in the export's face_maps folder.
+@export var toon_default_face_map: String
+@export var toon_face_maps: Dictionary[StringName, String] = {}
+
+@export_group("Hit marks (step 12)")
+## A blow found by detect_hits.gd with a score under this (0 to 1) is listed as a guess in the report.
+@export var marks_guess_score: float
+## The ultimate's strike should land between these seconds into the trimmed clip (hero ultimates play a fixed timeline); else the owner is asked.
+@export var marks_ultimate_min_seconds: float
+@export var marks_ultimate_max_seconds: float
+## Two found blows closer than this (seconds) count as one mark.
+@export var marks_merge_seconds: float
+## Marks are written to the clip as this many hundredths of precision (see detect_hits.gd); compare_hero.py treats marks this close (seconds) as the same.
+@export var marks_compare_seconds: float
+## When the detector finds fewer blows than the template hero's move has, it looks again with this lower score threshold
+## (a fast dash can hide a weak second blow); those weak blows are listed as guesses.
+@export var marks_retry_min_score: float
+
+@export_group("Check (step 15)")
+## Sheets drawn for the report (clip names without Ani_), their columns and views.
+@export var check_sheet_clips: PackedStringArray = PackedStringArray()
+@export var check_sheet_frames: int
+@export var check_sheet_views: String
+## Moves whose motion is measured by motion_meter.sh.
+@export var check_motion_moves: PackedStringArray = PackedStringArray()
+
 ## Checks the data; returns one sentence per problem.
 func validate() -> Array[String]:
 	var out: Array[String] = []
@@ -125,4 +170,18 @@ func validate() -> Array[String]:
 			out.append(who + "borrowed_moment_keys '%s' is not in standard_moments" % key)
 	if root_motion_prefixes.is_empty():
 		out.append(who + "root_motion_prefixes is empty")
+	if weapon_mesh_name == "" or String(weapon_hand_bone) == "" or weapon_finger_bones.size() < 2 or weapon_pose_clip == "": # tune-ok
+		out.append(who + "weapon_mesh_name, weapon_hand_bone, weapon_pose_clip and at least two weapon_finger_bones are needed")
+	if weapon_pose_seconds < 0.0 or weapon_grip_from_end_m < 0.0 or weapon_end_fraction <= 0.0 or weapon_end_fraction >= 0.5 or weapon_sheet_frames <= 0: # tune-ok
+		out.append(who + "weapon_pose_seconds and weapon_grip_from_end_m cannot be negative, weapon_end_fraction must be in (0, 0.5), weapon_sheet_frames must be above 0")
+	if toon_adult_face_map_min_height_m <= 0.0 or toon_default_face_map == "" or toon_face_maps.is_empty():
+		out.append(who + "toon_adult_face_map_min_height_m must be above 0, toon_default_face_map and toon_face_maps are needed")
+	if marks_guess_score <= 0.0 or marks_guess_score > 1.0 or marks_merge_seconds <= 0.0 or marks_compare_seconds <= 0.0:
+		out.append(who + "marks_guess_score must be in (0, 1], marks_merge_seconds and marks_compare_seconds above 0")
+	if marks_retry_min_score <= 0.0 or marks_retry_min_score >= marks_guess_score:
+		out.append(who + "marks_retry_min_score must be above 0 and below marks_guess_score")
+	if marks_ultimate_min_seconds <= 0.0 or marks_ultimate_max_seconds <= marks_ultimate_min_seconds:
+		out.append(who + "marks_ultimate_max_seconds must be above marks_ultimate_min_seconds, which must be above 0")
+	if check_sheet_clips.is_empty() or check_sheet_frames <= 0 or check_sheet_views == "" or check_motion_moves.is_empty():
+		out.append(who + "check_sheet_clips, check_sheet_frames, check_sheet_views and check_motion_moves are needed")
 	return out
