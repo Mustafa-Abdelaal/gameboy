@@ -11,6 +11,12 @@ extends Resource
 @export var by_field: Dictionary = {}
 ## Fields the panel never shows (for example the frame rate of a timeline).
 @export var hidden: PackedStringArray = PackedStringArray()
+## Seconds after an edit that no slider drag ends (number box, dropdown, colour) before the move replays.
+@export var replay_delay: float
+## Loop: seconds waited after the move's sheet ends before it plays again.
+@export var loop_gap: float
+## Loop: the length used for a move without a timeline, in seconds.
+@export var loop_fallback_length: float
 
 
 ## The (min, max, step) for a field.
@@ -38,4 +44,6 @@ func validate() -> PackedStringArray:
 	for r in all:
 		if r.x >= r.y or r.z <= 0.0:
 			out.append("tuning ranges: %s needs min below max and a step above 0" % str(r))
+	if replay_delay < 0.0 or loop_gap < 0.0 or loop_fallback_length <= 0.0:
+		out.append("tuning ranges: replay_delay and loop_gap must not be negative, loop_fallback_length above 0")
 	return out

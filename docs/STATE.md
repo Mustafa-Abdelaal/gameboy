@@ -86,3 +86,4 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - 2026-12-18: P14 Flame Reaver is in the game (icon_check encounter); every body has a floor_offset so soles touch the floor; Welt's face is hooked into the battle.
 - 2026-12-18: G14, G15, G16, G18 done: attack and event cameras, Welt light (blue) and heavy (pink), three attacks per small enemy; enemy-turn tilt is -5. Compare strips `docs/art/captures/g14*`, `g15*`, `g16*` wait for the owner.
 - 2026-12-18: G21 done: breaking an enemy gives short slow motion and a shatter sound, and it stays down until it recovers.
+- 2026-12-18: G25 done: the F10 tuning panel replays the move when you let go of a slider, with a loop toggle and Undo.

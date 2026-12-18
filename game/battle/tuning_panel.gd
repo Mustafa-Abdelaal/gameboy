@@ -5,6 +5,8 @@ extends PanelContainer
 ## objects and shows on the next replay (R). Save writes the edited files back to content/
 ## (TuningFields.save_all); Reset reloads them from disk in place. F9 reloads everything and drops
 ## unsaved edits, so the battle calls `refresh(true)` after it.
+## An edit replays the last move by itself once the slider is let go; Loop replays it again after it
+## ends; Undo takes back one edit (a whole drag) at a time. The waits are in tuning_ranges.tres.
 ##
 ## Shown: the timeline of the move last played (its cues, beats, contact frame), the camera shots
 ## that timeline names, the effects of that move (every layer of its SceneFx look, the palette the
@@ -24,7 +26,15 @@ var _battle  # the battle (Node3D): config and its CuePlayer
 var _cues: CuePlayer
 var _ranges: TuningRanges
 var _timeline: MoveTimeline  # the move last played
-var _dirty := {}  # root resource -> true: edited since the last save, reset or reload
+var _history := TuningFields.History.new()  # edits since the last reset or reload
+var _dirty: Dictionary:  # root resource -> true: differs from what is on disk
+	get:
+		return _history.dirty_roots()
+var _replay_in := -1.0  # seconds until an edit replays the move; below 0 = nothing waiting
+var _dragging := false  # a slider is held
+var _since_replay := 0.0  # game seconds since the battle last started over (for the loop)
+var _seen_generation := -1
+var _folds := {}  # section title -> folded, kept over a rebuild
 var _effect_roots: Array[Resource] = []  # the effect looks and palettes shown now: their caches drop on an edit
 
 @onready var _sections: VBoxContainer = %Sections
@@ -32,6 +42,8 @@ var _effect_roots: Array[Resource] = []  # the effect looks and palettes shown n
 @onready var _status: Label = %Status
 @onready var _save: Button = %Save
 @onready var _reset: Button = %Reset
+@onready var _loop: CheckButton = %Loop
+@onready var _undo: Button = %Undo
 
 
 func setup(battle, cues: CuePlayer) -> void:
@@ -43,16 +55,64 @@ func _ready() -> void:
 	UiTheme.apply(self, false)
 	_save.pressed.connect(save)
 	_reset.pressed.connect(reset)
+	_undo.pressed.connect(undo)
+	var key := InputEventKey.new()
+	key.keycode = KEY_Z
+	key.ctrl_pressed = true
+	var shortcut := Shortcut.new()
+	shortcut.events = [key]
+	_undo.shortcut = shortcut
+	for button: Button in [_loop, _undo]:
+		button.add_theme_font_size_override("font_size", FONT_SIZE)
 	_marker.add_theme_color_override("font_color", WARN)
 	for label in [%Marker, %Status, $Margin/Column/Note, $Margin/Column/Header/Title]:
 		label.add_theme_font_size_override("font_size", FONT_SIZE)
 	_update_marker()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if visible and _cues != null and _cues.active != null and _cues.active != _timeline:
 		_timeline = _cues.active
 		refresh()
+	_run_replay(delta)
+
+
+## Replays after an edit (once nothing is held), or again in the loop after the move has ended.
+func _run_replay(delta: float) -> void:
+	_since_replay += delta
+	if _battle != null and _battle._generation != _seen_generation:  # any restart, keys 1-4 and R too
+		_seen_generation = _battle._generation
+		_since_replay = 0.0
+	if _dragging or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		return
+	if _replay_in >= 0.0:  # the wait is in real seconds, also in slow motion
+		_replay_in -= delta / maxf(Engine.time_scale, 0.001)  # tune-ok
+		if _replay_in <= 0.0:
+			_replay_in = -1.0
+			_history.end_step()
+			_replay()
+	elif visible and _loop.button_pressed and _battle != null and _battle._pending_hits == 0:
+		var ranges := _timing()
+		if ranges == null:
+			return
+		var length := ranges.loop_fallback_length
+		if _timeline != null:
+			length = CuePlayer.seconds(_timeline.total_frames(), _timeline.fps)
+		if _since_replay >= length + ranges.loop_gap:
+			_replay()
+
+
+func _replay() -> void:
+	if not visible or _battle == null or _battle._rehearse_last.is_empty() or _battle._pause_menu.visible:
+		return
+	_since_replay = 0.0
+	_battle._rehearsal_run(_battle._rehearse_last)
+
+
+func _timing() -> TuningRanges:
+	if _ranges == null and Content.registry != null:
+		_ranges = Content.registry.find(&"TuningRanges", &"tuning_ranges") as TuningRanges
+	return _ranges
 
 
 func toggle() -> void:
@@ -69,7 +129,8 @@ func has_unsaved() -> bool:
 ## old objects and their unsaved marks are gone.
 func refresh(dropped_edits := false) -> void:
 	if dropped_edits:
-		_dirty.clear()
+		_history.clear()
+		_replay_in = -1.0
 		_timeline = null
 		_status.text = "Reloaded from disk, edits dropped."
 		_status.remove_theme_color_override("font_color")
@@ -77,7 +138,10 @@ func refresh(dropped_edits := false) -> void:
 	if _battle == null or _battle.config == null:
 		return
 	_ranges = Content.registry.find(&"TuningRanges", &"tuning_ranges") as TuningRanges
+	_dragging = false  # a held slider is about to be freed
 	for child in _sections.get_children():
+		if child is FoldableContainer:
+			_folds[child.title] = child.folded
 		_sections.remove_child(child)
 		child.queue_free()
 	_build_timeline()
@@ -273,10 +337,7 @@ func _add_palette_entry(parent: Control, palette: SceneFxPalette, color_name: St
 
 ## Changes one named colour of a palette in place (the layers that use the name pick it up on the next replay).
 func edit_palette(palette: SceneFxPalette, color_name: StringName, value: Color) -> void:
-	palette.colors[color_name] = value
-	EffectsTuning.drop_caches(_effect_roots)
-	_dirty[palette] = true
-	_update_marker()
+	edit(palette, palette, TuningFields.PALETTE_PREFIX + color_name, value)
 
 
 func _add_group(title: String, root: Resource, res: Resource, folded: bool) -> void:
@@ -287,7 +348,7 @@ func _add_group(title: String, root: Resource, res: Resource, folded: bool) -> v
 func _add_fold(title: String, folded: bool) -> VBoxContainer:
 	var fold := FoldableContainer.new()
 	fold.title = title
-	fold.folded = folded
+	fold.folded = _folds.get(title, folded)
 	fold.add_theme_font_size_override("font_size", FONT_SIZE)
 	var box := VBoxContainer.new()
 	fold.add_child(box)
@@ -349,6 +410,14 @@ func _add_fields(parent: Control, root: Resource, res: Resource, only: Array[Str
 		box.value_changed.connect(func(v: float) -> void:
 			slider.set_value_no_signal(v)
 			edit(root, res, f["name"], v))
+		slider.drag_started.connect(func() -> void:
+			_dragging = true
+			_history.end_step())
+		slider.drag_ended.connect(func(changed: bool) -> void:
+			_dragging = false
+			_history.end_step()
+			if changed:
+				_replay_in = 0.0)
 		row.add_child(label)
 		row.add_child(slider)
 		row.add_child(box)
@@ -377,27 +446,47 @@ func _add_tier(parent: Control, root: Resource, cue: TimelineCue) -> void:
 
 # --- Edit, save, reset -------------------------------------------------------------
 
-## Sets one field on the live resource and marks its file as edited. Numbers keep the field's type.
+## Sets one field on the live resource, remembers it for undo and asks for a replay. Numbers keep the
+## field's type.
 func edit(root: Resource, res: Resource, field: String, value: Variant) -> void:
-	if res.get(field) is int and value is float:
+	var old: Variant = TuningFields.read(res, field)
+	if old is int and value is float:
 		value = int(round(value))
-	res.set(field, value)
+	TuningFields.write(res, field, value)
+	_history.record(root, res, field, old, value)
+	_applied(root, res)
+
+
+## Takes back the newest edit (a whole drag is one) and replays.
+func undo() -> void:
+	var step := _history.undo()
+	if step.is_empty():
+		return
+	_applied(step["root"], step["res"])
+	_say("Undid %s." % String(step["field"]).trim_prefix(TuningFields.PALETTE_PREFIX), false)
+	refresh()
+
+
+func _applied(root: Resource, res: Resource) -> void:
 	EffectsTuning.drop_caches(_effect_roots)  # a no-op unless an effect look is on show
+	EffectsTuning.drop_caches([root])  # an undone look may not be the one on show
 	if res is LightingPreset:
 		_battle.lighting.refresh()  # show the edit on the battle at once
-	_dirty[root] = true
+	var ranges := _timing()
+	_replay_in = ranges.replay_delay if ranges != null else 0.0
 	_update_marker()
 
 
 ## Writes every edited file back to content/ (developer mode only), then checks them with the validator.
 func save() -> void:
-	if _dirty.is_empty():
+	var dirty := _history.dirty_roots()
+	if dirty.is_empty():
 		_say("Nothing to save.", false)
 		return
 	var written := PackedStringArray()
-	var errors := TuningFields.save_all(_dirty.keys(), AnimationMapStore.developer_mode(), written)
+	var errors := TuningFields.save_all(dirty.keys(), AnimationMapStore.developer_mode(), written)
 	if errors.is_empty():
-		_dirty.clear()
+		_history.mark_saved()
 		_update_marker()
 		_say("Saved %d file(s): %s" % [written.size(), ", ".join(written)], false)
 	else:
@@ -405,12 +494,14 @@ func save() -> void:
 
 
 ## Loads the edited files from disk again into the same objects (the battle keeps using them).
+## The undo history goes with them.
 func reset() -> void:
-	for root in _dirty.keys():
+	for root: Resource in _history.dirty_roots():
 		TuningFields.reload_into(root)
-	_dirty.clear()
+	_history.clear()
 	_say("Reset from disk.", false)
 	refresh()
+	_update_marker()
 
 
 func _say(text: String, is_error: bool) -> void:
@@ -420,4 +511,5 @@ func _say(text: String, is_error: bool) -> void:
 
 func _update_marker() -> void:
 	if _marker != null:
-		_marker.visible = not _dirty.is_empty()
+		_marker.visible = has_unsaved()
+		_undo.disabled = not _history.can_undo()

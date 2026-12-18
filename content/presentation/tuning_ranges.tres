@@ -78,3 +78,6 @@ by_field = {
 "scale": Vector3(0.1, 4, 0.05)
 }
 hidden = PackedStringArray("fps")
+replay_delay = 0.3
+loop_gap = 1.0
+loop_fallback_length = 2.0

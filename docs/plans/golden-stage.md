@@ -179,7 +179,7 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Who: sonnet/high. Size: medium. Needs: G03, P11.
 - Read: combat digest, G1. Stagger clip, short slow motion, a loud sound. The enemy stays down until it recovers.
 
-**[ ] G22. The kill**
+**[~] G22. The kill**
 - Who: sonnet/high. Size: medium. Needs: P11.
 - Do: death clip, the body dissolves, last-hit slow motion. Nobody sinks into the floor.
 
@@ -192,7 +192,8 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Who: haiku/medium. Size: small. Needs: G10.
 - Read: sound digest, U4; combat digest, G3. New font, and a "Blocked" pop when a hit does 0.
 
-**[~] G25. The F10 panel replays by itself**
+**[x] G25. The F10 panel replays by itself**
+- Done 2026-12-18: letting go of a slider replays the last move (press 1 to 4 once first), loop toggle, Undo (Ctrl+Z). Not tried live.
 - Who: sonnet/medium. Size: medium.
 - Read: speed digest, items 4 and 5. Release a slider and the move replays; loop on or off; undo.
 - Done when: it's ready before gate 2, because that gate is your tuning hour.

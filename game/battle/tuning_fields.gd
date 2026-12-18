@@ -1,7 +1,89 @@
 class_name TuningFields
 extends RefCounted
 ## What the rehearsal tuning panel (spec 07 job 5) does with resources, apart from any scene:
-## find the numeric fields of a resource, and write edited resources back to their .tres files.
+## find the numeric fields of a resource, write edited resources back to their .tres files, and
+## remember edits (History) for undo and for the unsaved mark.
+
+## A field name "colors:<name>" means that entry of a palette's `colors`.
+const PALETTE_PREFIX := "colors:"
+
+
+static func read(res: Resource, field: String) -> Variant:
+	if field.begins_with(PALETTE_PREFIX):
+		return (res as SceneFxPalette).colors[StringName(field.trim_prefix(PALETTE_PREFIX))]
+	return res.get(field)
+
+
+static func write(res: Resource, field: String, value: Variant) -> void:
+	if field.begins_with(PALETTE_PREFIX):
+		(res as SceneFxPalette).colors[StringName(field.trim_prefix(PALETTE_PREFIX))] = value
+	else:
+		res.set(field, value)
+
+
+## The edits made in the panel, newest last, and the value each edited field has on disk.
+## Edits of one field made before `end_step` count as one undo step (a whole slider drag).
+class History extends RefCounted:
+	var _steps: Array[Dictionary] = []  # root, res, field, old, new
+	var _saved := {}  # [res, field] -> {root, value}
+	var _open := false
+
+	## Call after `res.field` changed from `old` to `new`. `root` is the file the edit belongs to.
+	func record(root: Resource, res: Resource, field: String, old: Variant, new: Variant) -> void:
+		if _same(old, new):
+			return
+		var key := [res, field]
+		if not _saved.has(key):
+			_saved[key] = {"root": root, "value": old}
+		if _open and _steps.back()["res"] == res and _steps.back()["field"] == field:
+			_steps.back()["new"] = new
+		else:
+			end_step()
+			_steps.append({"root": root, "res": res, "field": field, "old": old, "new": new})
+			_open = true
+
+	## Closes the step being built. A step that ended where it began is forgotten.
+	func end_step() -> void:
+		if _open and _same(_steps.back()["old"], _steps.back()["new"]):
+			_steps.pop_back()
+		_open = false
+
+	func can_undo() -> bool:
+		return not _steps.is_empty()
+
+	## Puts the newest step's old value back and returns the step ({} when there is none).
+	func undo() -> Dictionary:
+		end_step()
+		if _steps.is_empty():
+			return {}
+		var step: Dictionary = _steps.pop_back()
+		TuningFields.write(step["res"], step["field"], step["old"])
+		return step
+
+	## Root resource -> true for every file whose values differ from what is on disk.
+	func dirty_roots() -> Dictionary:
+		var out := {}
+		for key: Array in _saved:
+			if not _same(TuningFields.read(key[0], key[1]), _saved[key]["value"]):
+				out[_saved[key]["root"]] = true
+		return out
+
+	## The current values are now the ones on disk. Undo still works afterwards.
+	func mark_saved() -> void:
+		end_step()
+		for key: Array in _saved:
+			_saved[key]["value"] = TuningFields.read(key[0], key[1])
+
+	func clear() -> void:
+		_steps.clear()
+		_saved.clear()
+		_open = false
+
+	static func _same(a: Variant, b: Variant) -> bool:
+		if a is float and b is float:
+			return is_equal_approx(a, b)
+		return a == b
+
 
 ## The numbers of `res` a slider can edit: its exported int and float fields (enums and names are
 ## left out), in declaration order. Each entry: name, is_int, min, max, step. `ranges` may be null.

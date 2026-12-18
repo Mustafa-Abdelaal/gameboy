@@ -42,8 +42,25 @@ text = "unsaved changes"
 
 [node name="Note" type="Label" parent="Margin/Column"]
 layout_mode = 2
-text = "Changes apply on the next replay (R). F9 reloads from disk and drops unsaved edits."
+text = "Letting go of a slider replays the move (R replays by hand). F9 reloads from disk and drops unsaved edits."
 autowrap_mode = 3
+
+[node name="Replay" type="HBoxContainer" parent="Margin/Column"]
+layout_mode = 2
+
+[node name="Loop" type="CheckButton" parent="Margin/Column/Replay"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Loop the move"
+
+[node name="Undo" type="Button" parent="Margin/Column/Replay"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+disabled = true
+text = "Undo (Ctrl+Z)"
 
 [node name="Status" type="Label" parent="Margin/Column"]
 unique_name_in_owner = true
