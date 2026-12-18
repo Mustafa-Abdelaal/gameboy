@@ -6,6 +6,9 @@ extends Resource
 @export var display_name: String
 ## The same enemy can appear more than once.
 @export var enemies: Array[EnemyData] = []
+## Optional: the heroes who fight this battle, in standing order (front row only, no back row and no
+## support). Empty = the squad picked in team select, or the one in content/endless/endless.tres.
+@export var party: Array[CharacterData] = []
 ## Optional: the stage to show (presentation only). Empty = the run's or endless list decides.
 @export var stage: StageData
 ## Optional: waves fought one after another in the same arena, with no scene change. Heroes keep HP,

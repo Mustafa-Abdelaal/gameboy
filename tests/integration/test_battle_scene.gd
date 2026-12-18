@@ -258,7 +258,8 @@ func test_golden_battle_plays_two_waves_to_the_end_screen(timeout := 36000000) -
 	var finished := [false]
 	battle.battle_finished.connect(func(_outcome: BattleSim.Outcome) -> void: finished[0] = true)
 	var first_hero: Combatant = battle.sim.party[0]
-	assert_int(first_hero.energy).is_equal(roundi(first_hero.max_energy * 0.7))  # tune-ok: the golden share
+	assert_int(first_hero.energy).is_greater_equal(roundi(first_hero.max_energy * 0.7))  # tune-ok: the share, plus any early hits
+	assert_str(String((first_hero.data as CharacterData).id)).is_equal("welt")  # the encounter's own party
 	assert_int(battle.sim.enemies.size()).is_equal(2)
 	await assert_signal(battle).wait_until(120000).is_emitted("battle_finished", [any()])
 	assert_bool(finished[0]).is_true()

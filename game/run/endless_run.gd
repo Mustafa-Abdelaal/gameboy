@@ -5,7 +5,7 @@ extends RefCounted
 ## the reward cards, and counts waves and kills. Ends when the whole squad is
 ## defeated. The same seed gives the same run (given the same choices).
 ##
-##   var run := EndlessRun.new(config, balance, upgrades, seed)
+##   var run := EndlessRun.new(config, balance, upgrades, seed)  # plus a fixed EncounterData, if any
 ##   var sim := run.start_wave()      # play the battle with it
 ##   run.record_wave_result()         # when the battle is over
 ##   var cards := run.make_rewards()  # after a victory
@@ -32,11 +32,17 @@ var enemies_defeated := 0
 var _recorded := false
 
 
-func _init(endless: EndlessConfig, balance_config: BalanceConfig, upgrade_list: Array, rng_seed: int) -> void:
+func _init(endless: EndlessConfig, balance_config: BalanceConfig, upgrade_list: Array, rng_seed: int,
+		fixed: EncounterData = null) -> void:
 	config = endless
 	balance = balance_config
 	upgrades.assign(upgrade_list)
 	rng.seed = rng_seed
+	encounter = fixed
+	if encounter != null and not encounter.party.is_empty():  # its own heroes; RunSetup stays as it is
+		for i in encounter.party.size():
+			squad.append(Combatant.from_character(encounter.party[i], i))
+		return
 	var heroes: Array[CharacterData] = RunSetup.squad if not RunSetup.squad.is_empty() else config.squad
 	for i in heroes.size():
 		squad.append(Combatant.from_character(heroes[i], i))

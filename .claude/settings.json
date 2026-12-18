@@ -22,7 +22,10 @@
       "Bash(git ls-files:*)"
     ],
     "deny": [
-      "Read(docs/archive/**)"
+      "Read(docs/archive/**)",
+      "Bash(git add -A:*)",
+      "Bash(git add .)",
+      "Bash(git commit -a:*)"
     ]
   }
 }

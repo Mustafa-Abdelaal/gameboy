@@ -3,13 +3,20 @@
 [ext_resource type="Script" path="res://game/content_types/encounter_data.gd" id="1_enc"]
 [ext_resource type="Script" path="res://game/content_types/encounter_wave.gd" id="2_wave"]
 [ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="3_enemy"]
-[ext_resource type="Resource" path="res://content/enemies/mire_gnawer.tres" id="4_gnawer"]
-[ext_resource type="Resource" path="res://content/enemies/bog_spitter.tres" id="5_spitter"]
+[ext_resource type="Resource" path="res://content/enemies/aml_minion02.tres" id="4_minion02"]
+[ext_resource type="Resource" path="res://content/enemies/aml_minion03.tres" id="5_minion03"]
 [ext_resource type="Resource" path="res://content/enemies/hollow_tyrant.tres" id="6_tyrant"]
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="7_char"]
+[ext_resource type="Resource" path="res://content/characters/welt.tres" id="8_welt"]
+[ext_resource type="Resource" path="res://content/characters/saber.tres" id="9_saber"]
+[ext_resource type="Resource" path="res://content/characters/archer.tres" id="10_archer"]
+[ext_resource type="Resource" path="res://content/characters/mydei.tres" id="11_mydei"]
+
+[ext_resource type="Resource" path="res://content/stages/obsidian_duel.tres" id="stage"]
 
 [sub_resource type="Resource" id="wave_1"]
 script = ExtResource("2_wave")
-enemies = Array[ExtResource("3_enemy")]([ExtResource("4_gnawer"), ExtResource("5_spitter")])
+enemies = Array[ExtResource("3_enemy")]([ExtResource("4_minion02"), ExtResource("5_minion03")])
 is_boss = false
 
 [sub_resource type="Resource" id="wave_2"]
@@ -21,6 +28,8 @@ is_boss = true
 script = ExtResource("1_enc")
 id = &"golden"
 display_name = "The Golden Battle"
+stage = ExtResource("stage")
 enemies = Array[ExtResource("3_enemy")]([])
+party = Array[ExtResource("7_char")]([ExtResource("8_welt"), ExtResource("9_saber"), ExtResource("10_archer"), ExtResource("11_mydei")])
 waves = Array[ExtResource("2_wave")]([SubResource("wave_1"), SubResource("wave_2")])
 start_energy_share = 0.7

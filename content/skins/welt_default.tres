@@ -6,10 +6,12 @@
 [ext_resource type="Resource" path="res://content/presentation/welt_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_basic.tres" id="st_basic"]
 [ext_resource type="Resource" path="res://content/presentation/toon/welt_toon.tres" id="toon"]
+[ext_resource type="Texture2D" path="res://assets/icons/hsr/heroes/welt.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"welt_default"
+portrait = ExtResource("portrait_tex")
 display_name = "Welt (Default)"
 model_scene = ExtResource("m")
 tint_model = false
@@ -20,10 +22,10 @@ anim_ultimate = &"imported/Ani_Ultimate"
 anim_hit = &"imported/Ani_Hit_L"
 anim_defeat = &"imported/Ani_Die"
 moments = {
-&"light_hit": &"imported/Ani_Hit_L",
-&"heavy_hit": &"imported/Ani_Hit_H",
 &"entrance": &"imported/Ani_Skill01_Ready",
 &"ready": &"imported/Ani_Skill01_Ready",
+&"light_hit": &"imported/Ani_Hit_L",
+&"heavy_hit": &"imported/Ani_Hit_H",
 &"stagger_start": &"imported/Ani_State_Stun",
 &"stagger_loop": &"imported/Ani_State_Stun_Loop",
 &"stagger_recover": &"imported/Ani_State_Stun_Recover",

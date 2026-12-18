@@ -655,9 +655,10 @@ func restart() -> void:
 	run_state = RunSession.state
 	if _run_seed < 0:
 		_run_seed = RunSetup.rng_seed if RunSetup.rng_seed >= 0 else content.endless().rng_seed
-	run = EndlessRun.new(content.endless(), content.balance(), content.upgrades(), _run_seed)
+	var fixed: EncounterData = null
 	if run_state == null and _rehearse_id == &"":
-		run.encounter = _golden_encounter()
+		fixed = _golden_encounter()
+	run = EndlessRun.new(content.endless(), content.balance(), content.upgrades(), _run_seed, fixed)
 	_start_wave()
 
 

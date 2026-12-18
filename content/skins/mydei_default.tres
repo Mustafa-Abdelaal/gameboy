@@ -4,10 +4,12 @@
 [ext_resource type="PackedScene" path="res://assets/characters/mydei/mydei_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/toon/mydei_toon.tres" id="toon"]
 [ext_resource type="Resource" path="res://content/presentation/mydei_cloth.tres" id="cloth"]
+[ext_resource type="Texture2D" path="res://assets/icons/hsr/heroes/mydei.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"mydei_default"
+portrait = ExtResource("portrait_tex")
 display_name = "Mydei (Default)"
 model_scene = ExtResource("m")
 toon_preset = ExtResource("toon")
@@ -17,8 +19,6 @@ anim_attack = &"imported/Ani_Skill01"
 anim_ultimate = &"imported/Ani_Skill22"
 anim_hit = &"imported/Ani_Hit_L"
 anim_defeat = &"imported/Ani_Die"
-move_anims = {
-&"mydei_basic": [&"imported/Ani_Skill01"],
 moments = {
 &"entrance": &"imported/Ani_Skill01_Ready",
 &"ready": &"imported/Ani_Skill01_Ready",
@@ -30,6 +30,8 @@ moments = {
 &"revive": &"imported/Ani_Revive",
 &"victory": &"imported/Ani_TeamStandBy"
 }
+move_anims = {
+&"mydei_basic": [&"imported/Ani_Skill01"],
 &"mydei_light": [&"imported/Ani_MazeAttack01"],
 &"mydei_heavy": [&"imported/Ani_Skill02"],
 &"mydei_ultimate": [&"imported/Ani_Skill22"],

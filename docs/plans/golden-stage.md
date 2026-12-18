@@ -69,7 +69,8 @@ Written 2026-12-17 from the owner's answers of that day. Slice codes (`G01`) are
 - Do: skip drawing before the wanted moment, seed the randomness, use game time. Add one command that renders a move as a strip of 12 numbered frames, and one that saves it as a slowed-down video (needed by `P02`). There is no `ffmpeg` on this PC: try Godot's own movie writer or Blender first.
 - Done when: the same command twice gives identical pictures, and a still takes under 15 s.
 
-**[ ] G05. Guard against sweeping commits**
+**[x] G05. Guard against sweeping commits**
+- Done 2026-12-18: three deny rules in `.claude/settings.json` (owner approved).
 - Who: main session. Size: small. The owner approves the settings change when it comes up.
 - Do: add deny rules for `git add -A`, `git add .` and `git commit -a` to `.claude/settings.json`, because two sessions share this folder.
 - Done when: the command is refused.
@@ -118,12 +119,14 @@ Goal: one still of the battle that could pass for a finished game.
 - Done when: no letter circles are left in the hero cards, turn order and action buttons; `docs/assets.md` has the rows.
 
 **Gate 1 (you, 10 minutes).** Needs P11 and P12 (the two enemies). Look at the still, say what looks cheap, pick the idle camera.
+Done 2026-12-18: owner picked camera A (more room for big or odd-shaped models); "everything else looks good for now"; asked for Welt, Saber, Archer and Mydei in the golden battle.
 
 ## Milestone 2: one full round
 
 Goal: a hero's turn and an enemy's turn both look and sound finished.
 
-**[ ] G12. The camera plan**
+**[x] G12. The camera plan**
+- Done 2026-12-18: `docs/art/camera-plan.md` (every moment with numbers; missing code is listed there for G13 and G14). Move numbers not yet checked in a capture. Three taste questions for the owner at the end.
 - Who: opus/high. Size: medium. This is design, so no cheaper model. Needs: G08.
 - Read: `docs/research/digest/feel.md` (camera parts), `docs/polish-checklist.md`, `content/presentation/camera/`, `camera_key.gd`, the reference stills.
 - Do: write `docs/art/camera-plan.md`: for every moment (turn start, picking a target, basic, light, heavy, ultimate, enemy turn, stagger, kill, wave change, victory) the start frame, end frame, movement, lens, length, what the eye should follow, and whether it cuts or glides. Name the three causes of today's stiffness and the rule that fixes each.

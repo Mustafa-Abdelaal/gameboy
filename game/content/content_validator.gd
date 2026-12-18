@@ -765,6 +765,11 @@ static func _check_phases(e: EnemyData, problems: PackedStringArray, checked: Di
 static func _check_encounter(enc: EncounterData, problems: PackedStringArray) -> void:
 	if enc.start_energy_share < 0.0 or enc.start_energy_share > 1.0:
 		problems.append("%s: start_energy_share must be between 0 and 1" % _label(enc))
+	for i in enc.party.size():
+		if enc.party[i] == null:
+			problems.append("%s: party has an empty slot" % _label(enc))
+		elif enc.party.find(enc.party[i]) < i:
+			problems.append("%s: party lists '%s' twice" % [_label(enc), enc.party[i].id])
 	if enc.waves.is_empty():
 		if enc.enemies.is_empty():
 			problems.append("%s: has no enemies" % _label(enc))

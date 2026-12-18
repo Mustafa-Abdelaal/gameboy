@@ -159,3 +159,34 @@ func test_no_reward_and_the_run_is_over_after_the_last_win() -> void:
 	assert_bool(run.is_over()).is_true()
 	run.record_wave_result()
 	assert_int(run.waves_cleared).is_equal(2)
+
+
+func _ids(units: Array) -> Array:
+	return units.map(func(unit: Combatant) -> StringName: return (unit.data as CharacterData).id)
+
+
+func test_the_encounter_party_replaces_the_squad_and_leaves_it_saved() -> void:
+	var enc := _encounter(0.0)
+	enc.party.assign([F.hero(&"p1"), F.hero(&"p2")])
+	RunSetup.squad.assign([F.hero(&"h1")])
+	RunSetup.back_row.assign([F.hero(&"h2")])
+	var saved_squad := RunSetup.squad.duplicate()
+	var saved_back := RunSetup.back_row.duplicate()
+	var run := EndlessRun.new(registry.endless(), registry.balance(), [], 7, enc)
+	assert_array(_ids(run.squad)).contains_exactly([&"p1", &"p2"])
+	assert_array(run.back_squad).is_empty()
+	assert_array(run.support_squad).is_empty()
+	assert_int(run.start_wave().party.size()).is_equal(2)
+	assert_array(RunSetup.squad).contains_exactly(saved_squad)
+	assert_array(RunSetup.back_row).contains_exactly(saved_back)
+
+
+func test_golden_party_is_the_four_heroes_and_endless_is_unchanged() -> void:
+	var golden := registry.encounter(&"golden")
+	var run := EndlessRun.new(registry.endless(), registry.balance(), [], 7, golden)
+	assert_array(_ids(run.squad)).contains_exactly([&"welt", &"saber", &"archer", &"mydei"])
+	RunSetup.squad.clear()
+	var endless := EndlessRun.new(registry.endless(), registry.balance(), [], 7)
+	assert_array(_ids(endless.squad)).contains_exactly(registry.endless().squad.map(
+			func(hero: CharacterData) -> StringName: return hero.id))
+	assert_int(endless.back_squad.size()).is_equal(registry.endless().back_row.size())
