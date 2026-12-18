@@ -136,7 +136,7 @@ The idea: a move belongs to everyone. A clip is stored once with its body type a
 - Who: sonnet/high. Size: medium. Needs: P18, P04.
 - Do: one catalog of shared moves with name, moment, weapon, body types, source. The workshop can filter it and give a character a whole set at once (idle, three attacks, hits, stagger, victory).
 
-**[ ] P20. `tools/pipeline.sh character <file>`**
+**[~] P20. `tools/pipeline.sh character <file>`**
 - Who: sonnet/high. Size: medium. Needs: P15, P19.
 - Do: the same one command for any humanoid model. Loose hair and cloth get physics from a default setup.
 - Done when: a model the owner picks, never seen before, fights in rehearsal with a full set of moves in one session.
