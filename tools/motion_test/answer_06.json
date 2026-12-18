@@ -1,0 +1,17 @@
+[
+  {
+    "fault": "Sudden position snap/pop sideways to the right in a single frame",
+    "second": 2.42,
+    "body_part": "whole body"
+  },
+  {
+    "fault": "Feet slide sideways across the floor without stepping",
+    "second": 2.54,
+    "body_part": "feet"
+  },
+  {
+    "fault": "Sudden pose snap/pop dropping the arm downward in a single frame",
+    "second": 8.08,
+    "body_part": "right arm"
+  }
+]

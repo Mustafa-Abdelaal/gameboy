@@ -1,0 +1,7 @@
+[
+  {
+    "fault": "Character stops in a crouched pose displaced toward the target and does not return to her starting position or idle pose",
+    "second": 8.75,
+    "body_part": "whole body"
+  }
+]

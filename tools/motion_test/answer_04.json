@@ -1,0 +1,22 @@
+[
+  {
+    "fault": "Sudden position pop/snap to the right",
+    "second": 3.38,
+    "body_part": "whole body"
+  },
+  {
+    "fault": "Feet sliding to the left across the floor without stepping",
+    "second": 4.0,
+    "body_part": "feet"
+  },
+  {
+    "fault": "Sudden position pop/snap to the right at the end of the animation",
+    "second": 8.67,
+    "body_part": "whole body"
+  },
+  {
+    "fault": "Character does not return to starting position",
+    "second": 8.67,
+    "body_part": "whole body"
+  }
+]

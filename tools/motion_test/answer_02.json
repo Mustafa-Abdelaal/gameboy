@@ -1,0 +1,12 @@
+[
+  {
+    "fault": "Both feet slide across the floor to come together without stepping or lifting",
+    "second": 7.0,
+    "body_part": "feet"
+  },
+  {
+    "fault": "Character finishes shifted to the right and facing a different direction instead of returning to his starting position",
+    "second": 7.7,
+    "body_part": "whole body"
+  }
+]

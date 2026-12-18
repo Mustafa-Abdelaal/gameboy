@@ -1,21 +1,21 @@
 # Motion exam results (slice P02)
 
-**Status 2026-12-18: not run. No pass or fail yet.** Gemini 4 Hydrogen never answered: 6 requests with
-`clip_01.mp4`, five got `HTTP 503 UNAVAILABLE` ("This model is currently experiencing high demand") and one
-timed out after 300 s. The key was accepted by the model list (HTTP 200). No video has been judged.
+**Result 2026-12-18: FAIL. 1 of 6 planted faults found (the pass mark is 5).** Gemini 4 Hydrogen answered
+clips 01-07; clip 08 was "busy" three times, so 08-10 were not judged. They are clean clips, so they cannot
+change the result. Raw answers: `answer_01.json` to `answer_07.json`.
 
-| Clip | Hero, move | Planted fault | Video seconds | Model's answer |
-|---|---|---|---|---|
-| 01 | Mydei basic | pose snap | 3.6-4.0 | not judged (model busy) |
-| 02 | Mydei light | body glides, feet still | 8.0-11.2 | not sent |
-| 03 | Saber basic | arms inside the body | 3.2-8.0 | not sent |
-| 04 | Mydei basic | does not walk home | 8.3-9.3 | not sent |
-| 05 | Archer basic | frozen coat | 2.0-9.3 | not sent |
-| 06 | Welt light | twisted wrists | 3.2-8.0 | not sent |
-| 07 | Mydei basic | none | | not sent |
-| 08 | Welt light | none | | not sent |
-| 09 | Saber basic | none | | not sent |
-| 10 | Archer basic | none | | not sent |
+| Clip | Hero, move | Planted fault | Video seconds | Model's answer | Score |
+|---|---|---|---|---|---|
+| 01 | Mydei basic | pose snap | 3.6-4.0 | does not return to start (8.7 s) | missed |
+| 02 | Mydei light | body glides, feet still | 8.0-11.2 | feet slide (7.0 s), ends off its start spot (7.7 s) | missed: the slide is 0.25 s outside the allowed time |
+| 03 | Saber basic | arms inside the body | 3.2-8.0 | does not return to start (8.75 s) | missed |
+| 04 | Mydei basic | does not walk home | 8.3-9.3 | does not return to start (8.7 s), plus snaps and a foot slide | found |
+| 05 | Archer basic | frozen coat | 2.0-9.3 | arms snap (2.7 s) | missed |
+| 06 | Welt light | twisted wrists | 3.2-8.0 | body snap and foot slide (2.4-2.5 s), arm snap (8.1 s) | missed |
+| 07 | Mydei basic | none | | nothing | no false alarm |
+| 08 | Welt light | none | | not judged (busy) | |
+| 09 | Saber basic | none | | not sent | |
+| 10 | Archer basic | none | | not sent | |
 
 Pass mark: at least 5 of 6 faults found at the right moment (within 0.75 s of the window) and at most 1 false
 alarm on clips 07-10.
