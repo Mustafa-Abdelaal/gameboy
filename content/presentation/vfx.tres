@@ -23,6 +23,11 @@
 [ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_draw_hero.tres" id="ar_4"]
 [ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_converge.tres" id="ar_5"]
 [ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_pierce.tres" id="ar_6"]
+[ext_resource type="Resource" path="res://content/presentation/styles/mydei_heavy_mark.tres" id="my_0"]
+[ext_resource type="Resource" path="res://content/presentation/styles/mydei_ult_heat.tres" id="my_1"]
+[ext_resource type="Resource" path="res://content/presentation/styles/mydei_ult_plates.tres" id="my_2"]
+[ext_resource type="Resource" path="res://content/presentation/styles/mydei_ult_press.tres" id="my_3"]
+[ext_resource type="Resource" path="res://content/presentation/styles/mydei_ult_quake.tres" id="my_4"]
 
 [resource]
 script = ExtResource("1_vfx")
@@ -237,6 +242,11 @@ named_effects = {
 &"archer_ult_draw_hero": ExtResource("ar_4"),
 &"archer_ult_converge": ExtResource("ar_5"),
 &"archer_ult_pierce": ExtResource("ar_6"),
+&"mydei_heavy_mark": ExtResource("my_0"),
+&"mydei_ult_heat": ExtResource("my_1"),
+&"mydei_ult_plates": ExtResource("my_2"),
+&"mydei_ult_press": ExtResource("my_3"),
+&"mydei_ult_quake": ExtResource("my_4"),
 &"boss_break": ExtResource("2_break"),
 &"welt_gravity_collapse": ExtResource("3_wlc"),
 &"enemy_windup": ExtResource("4_tell"),

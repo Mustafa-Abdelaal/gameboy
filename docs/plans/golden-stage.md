@@ -254,8 +254,9 @@ Goal: you play from start to victory and have nothing left to point at.
 
 **[x] G35. Archer: effects, sounds, voice, ultimate**
 - Done 2026-12-19 except voice: own light, heavy and "Sightline" ultimate. Voice waits for the owner to export the files. Open: the mark rings are barely in frame.
-**[~] G36. Mydei: the same**
-**[ ] G37. Saber: the same**
+**[x] G36. Mydei: the same**
+- Done 2026-12-19: own light, heavy and "Forge-weight" ultimate. No voice. Open: the first beat sits behind the name banner.
+**[~] G37. Saber: the same**
 - Who: sonnet/high, one session each. Size: large each. Needs: G29, and P07 for Mydei. Copy Welt's structure; only the content differs.
 
 **[x] G38. Battle start**

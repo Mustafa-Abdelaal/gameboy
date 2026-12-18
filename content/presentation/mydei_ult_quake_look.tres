@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/mydei_fx_palette.tres" id="3"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"wave"
+shape = 4
+palette_color = &"copper"
+end_palette_color = &"copper"
+billboard = false
+ring_sides = 4
+size_start = 1.2
+size_end = 9.0
+life = 0.7
+brightness = 2.0
+ring_band_width = 0.09
+ring_edge_soft = 0.03
+ring_noise_amount = 0.05
+peak = 0.08
+hold_until = 0.6
+offset = Vector3(0, 0.06, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+grow_power = 2.5
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"wave_echo"
+shape = 4
+palette_color = &"oxblood"
+end_palette_color = &"oxblood"
+billboard = false
+ring_sides = 4
+size_start = 1.0
+size_end = 7.0
+life = 0.75
+brightness = 2.6
+ring_band_width = 0.07
+ring_edge_soft = 0.03
+ring_noise_amount = 0.05
+peak = 0.08
+hold_until = 0.6
+offset = Vector3(0, 0.09, 0)
+rotation_degrees = Vector3(-90, 45, 0)
+grow_power = 2.5
+delay = 0.12
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"slab"
+shape = 6
+palette_color = &"copper"
+end_palette_color = &"oxblood"
+size_start = 1.5
+size_end = 4.2
+column_height = 0.9
+life = 0.55
+peak = 0.08
+hold_until = 0.4
+brightness = 1.6
+ring_edge_soft = 0.35
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"shards"
+shape = 7
+palette_color = &"copper"
+life = 0.8
+brightness = 2.0
+spark_count = 34
+spark_speed = 9.0
+spark_size = 0.12
+shard_length = 0.4
+spark_spread_degrees = 96.0
+offset = Vector3(0, 0.5, 0)
+spark_emit_radius = 0.5
+spark_gravity = 26.0
+spark_damping_min_share = 0.1
+spark_damping_max_share = 0.3
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"bone_shards"
+shape = 7
+palette_color = &"bone"
+life = 0.6
+brightness = 1.8
+spark_count = 12
+spark_speed = 7.0
+spark_size = 0.06
+shard_length = 0.3
+spark_spread_degrees = 90.0
+offset = Vector3(0, 0.4, 0)
+spark_gravity = 30.0
+spark_damping_min_share = 0.1
+spark_damping_max_share = 0.3
+
+[resource]
+script = ExtResource("1")
+id = &"mydei_ult_quake"
+palette = ExtResource("3")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4")])

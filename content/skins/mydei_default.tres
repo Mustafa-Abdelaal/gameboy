@@ -5,6 +5,12 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/mydei_toon.tres" id="toon"]
 [ext_resource type="Resource" path="res://content/presentation/mydei_cloth.tres" id="cloth"]
 [ext_resource type="Texture2D" path="res://assets/icons/hsr/heroes/mydei.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/mydei_light.tres" id="st_light"]
+[ext_resource type="Resource" path="res://content/presentation/styles/mydei_heavy.tres" id="st_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/styles/mydei_ultimate.tres" id="st_ultimate"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/mydei_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/mydei_heavy.tres" id="tl_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/mydei_ultimate.tres" id="tl_ultimate"]
 
 [resource]
 script = ExtResource("script")
@@ -39,5 +45,20 @@ move_anims = {
 &"mydei_assist": [&"imported/Ani_MazeSkill01"],
 &"mydei_signature": [&"imported/Ani_Strike"],
 &"mydei_support": [&"imported/Ani_Skill01_Ready"]
+}
+move_hit_sounds = {
+&"mydei_light": &"mydei_light_hit",
+&"mydei_heavy": &"mydei_heavy_hit",
+&"mydei_ultimate": &"mydei_ult_hit"
+}
+move_effect_styles = {
+&"mydei_light": ExtResource("st_light"),
+&"mydei_heavy": ExtResource("st_heavy"),
+&"mydei_ultimate": ExtResource("st_ultimate")
+}
+timelines = {
+&"mydei_light": ExtResource("tl_light"),
+&"mydei_heavy": ExtResource("tl_heavy"),
+&"mydei_ultimate": ExtResource("tl_ultimate")
 }
 skirt_physics = ExtResource("cloth")

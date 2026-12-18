@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SceneFxPalette" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_palette.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mydei"
+colors = {
+&"bone": Color(0.96, 0.92, 0.82, 1),
+&"copper": Color(0.95, 0.44, 0.15, 1),
+&"ember": Color(1, 0.62, 0.24, 1),
+&"oxblood": Color(0.5, 0.05, 0.07, 1),
+&"oxblood_deep": Color(0.26, 0.02, 0.04, 1)
+}

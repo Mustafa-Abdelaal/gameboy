@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/mydei_fx_palette.tres" id="3"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"mark"
+shape = 4
+palette_color = &"copper"
+end_palette_color = &"copper"
+billboard = false
+ring_sides = 4
+size_start = 3.0
+size_end = 1.8
+life = 0.55
+brightness = 2.0
+ring_band_width = 0.08
+ring_edge_soft = 0.03
+ring_noise_amount = 0.05
+peak = 0.08
+hold_until = 0.6
+offset = Vector3(0, -1.05, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+grow_power = 2.5
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"mark_in"
+shape = 4
+palette_color = &"oxblood"
+end_palette_color = &"oxblood"
+billboard = false
+ring_sides = 4
+size_start = 2.0
+size_end = 1.1
+life = 0.5
+brightness = 2.6
+ring_band_width = 0.1
+ring_edge_soft = 0.03
+ring_noise_amount = 0.05
+peak = 0.08
+hold_until = 0.6
+offset = Vector3(0, -1.03, 0)
+rotation_degrees = Vector3(-90, 45, 0)
+grow_power = 2.5
+delay = 0.06
+
+[resource]
+script = ExtResource("1")
+id = &"mydei_heavy_mark"
+palette = ExtResource("3")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1")])

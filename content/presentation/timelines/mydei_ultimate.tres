@@ -1,0 +1,228 @@
+[gd_resource type="Resource" script_class="MoveTimeline" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/move_timeline.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/timeline_beat.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/timeline_cue.gd" id="3"]
+
+[sub_resource type="Resource" id="beat_0"]
+script = ExtResource("2")
+name = &"heat"
+start_frame = 0
+end_frame = 120
+color = Color(0.9, 0.55, 0.2, 1)
+
+[sub_resource type="Resource" id="beat_1"]
+script = ExtResource("2")
+name = &"plates"
+start_frame = 120
+end_frame = 240
+color = Color(0.6, 0.35, 0.8, 1)
+
+[sub_resource type="Resource" id="beat_2"]
+script = ExtResource("2")
+name = &"press"
+start_frame = 240
+end_frame = 275
+color = Color(0.9, 0.25, 0.25, 1)
+
+[sub_resource type="Resource" id="beat_3"]
+script = ExtResource("2")
+name = &"quake"
+start_frame = 275
+end_frame = 380
+color = Color(0.9, 0.8, 0.3, 1)
+
+[sub_resource type="Resource" id="beat_4"]
+script = ExtResource("2")
+name = &"return"
+start_frame = 380
+end_frame = 450
+color = Color(0.4, 0.5, 0.6, 1)
+
+[sub_resource type="Resource" id="cue_0"]
+script = ExtResource("3")
+frame = -275
+kind = &"charge"
+scope = 0
+
+[sub_resource type="Resource" id="cue_1"]
+script = ExtResource("3")
+frame = -275
+kind = &"takeover"
+scope = 0
+
+[sub_resource type="Resource" id="cue_2"]
+script = ExtResource("3")
+frame = -275
+kind = &"camera_move"
+scope = 0
+name = &"ult_face"
+
+[sub_resource type="Resource" id="cue_5"]
+script = ExtResource("3")
+frame = -225
+kind = &"camera_move"
+scope = 0
+name = &"ult_sweep"
+
+[sub_resource type="Resource" id="cue_6"]
+script = ExtResource("3")
+frame = -225
+kind = &"burst"
+scope = 0
+
+[sub_resource type="Resource" id="cue_7"]
+script = ExtResource("3")
+frame = -225
+kind = &"overlay"
+scope = 0
+name = &"in"
+
+[sub_resource type="Resource" id="cue_8"]
+script = ExtResource("3")
+frame = -225
+kind = &"banner"
+scope = 0
+name = &"in"
+
+[sub_resource type="Resource" id="cue_9"]
+script = ExtResource("3")
+frame = -155
+kind = &"overlay"
+scope = 0
+name = &"out"
+
+[sub_resource type="Resource" id="cue_10"]
+script = ExtResource("3")
+frame = -155
+kind = &"banner"
+scope = 0
+name = &"out"
+
+[sub_resource type="Resource" id="cue_11"]
+script = ExtResource("3")
+frame = -155
+kind = &"swing"
+scope = 0
+
+[sub_resource type="Resource" id="cue_12"]
+script = ExtResource("3")
+frame = -155
+kind = &"camera_move"
+scope = 0
+name = &"ult_impact"
+
+[sub_resource type="Resource" id="cue_21"]
+script = ExtResource("3")
+frame = 0
+kind = &"number"
+scope = 1
+
+[sub_resource type="Resource" id="cue_22"]
+script = ExtResource("3")
+frame = 0
+kind = &"hitstop"
+scope = 1
+
+[sub_resource type="Resource" id="cue_23"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 1
+
+[sub_resource type="Resource" id="cue_24"]
+script = ExtResource("3")
+frame = 0
+kind = &"vfx"
+scope = 1
+own_shake = true
+
+[sub_resource type="Resource" id="cue_25"]
+script = ExtResource("3")
+frame = 0
+kind = &"flash"
+scope = 1
+
+[sub_resource type="Resource" id="cue_26"]
+script = ExtResource("3")
+frame = 110
+kind = &"return"
+scope = 2
+
+[sub_resource type="Resource" id="cue_27"]
+script = ExtResource("3")
+frame = 130
+kind = &"camera_shot"
+scope = 2
+name = &"idle"
+
+[sub_resource type="Resource" id="m_heat"]
+script = ExtResource("3")
+frame = -275
+kind = &"vfx"
+scope = 0
+name = &"mydei_ult_heat"
+place = 1
+
+[sub_resource type="Resource" id="m_heat_s"]
+script = ExtResource("3")
+frame = -275
+kind = &"sfx"
+scope = 0
+name = &"mydei_ult_heat"
+
+[sub_resource type="Resource" id="m_plates"]
+script = ExtResource("3")
+frame = -155
+kind = &"vfx"
+scope = 0
+name = &"mydei_ult_plates"
+place = 3
+
+[sub_resource type="Resource" id="m_plates_s"]
+script = ExtResource("3")
+frame = -148
+kind = &"sfx"
+scope = 0
+name = &"mydei_ult_plates"
+
+[sub_resource type="Resource" id="m_press"]
+script = ExtResource("3")
+frame = -35
+kind = &"vfx"
+scope = 0
+name = &"mydei_ult_press"
+place = 3
+
+[sub_resource type="Resource" id="m_press_s"]
+script = ExtResource("3")
+frame = -35
+kind = &"sfx"
+scope = 0
+name = &"mydei_ult_press"
+
+[sub_resource type="Resource" id="m_quake"]
+script = ExtResource("3")
+frame = 0
+kind = &"vfx"
+scope = 0
+name = &"mydei_ult_quake"
+place = 2
+
+[sub_resource type="Resource" id="m_quake_s"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 0
+name = &"mydei_ult_quake"
+
+[resource]
+script = ExtResource("1")
+id = &"mydei_ultimate"
+fps = 100
+contact_frame = 275
+fallback_hit_gap_frames = 25
+hits_in_turn = true
+hits_in_rounds = true
+beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("m_heat"), SubResource("m_heat_s"), SubResource("m_plates"), SubResource("m_plates_s"), SubResource("m_press"), SubResource("m_press_s"), SubResource("m_quake"), SubResource("m_quake_s"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27")])

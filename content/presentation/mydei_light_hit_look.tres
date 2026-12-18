@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/mydei_fx_palette.tres" id="3"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"slash"
+shape = 5
+palette_color = &"copper"
+end_palette_color = &"oxblood"
+core_palette_color = &"bone"
+billboard = true
+size_start = 1.4
+size_end = 1.7
+life = 0.2
+arc_degrees = 85.0
+arc_width = 0.2
+slash_tail = 0.7
+brightness = 2.0
+rotation_degrees = Vector3(0, 0, -30)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"floor"
+shape = 4
+palette_color = &"copper"
+end_palette_color = &"copper"
+billboard = false
+ring_sides = 4
+size_start = 0.5
+size_end = 1.5
+life = 0.32
+brightness = 2.0
+ring_band_width = 0.1
+ring_edge_soft = 0.03
+ring_noise_amount = 0.05
+peak = 0.08
+hold_until = 0.6
+offset = Vector3(0, -1.05, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+grow_power = 2.5
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"sparks"
+shape = 3
+palette_color = &"ember"
+life = 0.5
+brightness = 2.4
+spark_count = 7
+spark_speed = 4.0
+spark_size = 0.07
+spark_spread_degrees = 120.0
+spark_gravity = 18.0
+spark_damping_min_share = 0.1
+spark_damping_max_share = 0.3
+
+[resource]
+script = ExtResource("1")
+id = &"mydei_light_hit"
+palette = ExtResource("3")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])
