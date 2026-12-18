@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="HsrGuessLimits" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/hsr_guess_limits.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hsr_guess_limits"
+hip_sample_seconds = 0.1
+yaw_fps = 30
+in_place_out_m = 0.3
+root_motion_prefixes = PackedStringArray("Die")
+start_jump_deg = 40.0
+start_window_seconds = 0.1
+start_trim_seconds = 0.05
+cut_jump_deg = 90.0
+cut_calm_deg = 30.0
+cut_edge_seconds = 0.2
+cut_margin_seconds = 0.05
+cut_min_part_seconds = 1.0
+cut_blow_score = 0.5
+long_clip_seconds = 5.0
+blow_cluster_seconds = 1.0
+blow_lead_seconds = 1.4
+blow_tail_seconds = 1.4
+cloth_reference_height_m = 1.852
+cloth_min_chain_bones = 2
+cloth_end_bone_length = 0.05
+cloth_families = Array[Dictionary]([{
+"drag": 0.4, "gravity": 0.3, "name": "skirt", "pattern": "skirt", "radius": 0.023, "stiffness": 0.6
+}, {
+"drag": 0.4, "gravity": 0.3, "name": "belts", "pattern": "belt", "radius": 0.02, "stiffness": 0.6
+}, {
+"drag": 0.3, "gravity": 0.5, "name": "pendants", "pattern": "pendant", "radius": 0.012, "stiffness": 0.3
+}, {
+"drag": 0.3, "gravity": 0.5, "name": "ribbons", "pattern": "ribbon", "radius": 0.012, "stiffness": 0.2
+}, {
+"drag": 0.4, "gravity": 0.3, "name": "hair", "pattern": "hair", "radius": 0.012, "stiffness": 0.4
+}, {
+"drag": 0.4, "gravity": 0.3, "name": "cloak", "pattern": "cloak|cape|clothback", "radius": 0.02, "stiffness": 0.6
+}])
+cloth_colliders = Array[Dictionary]([{
+"bone": &"Hips", "height": 0.328, "offset": Vector3(0, 0.058, 0), "radius": 0.082
+}, {
+"bone": &"Spine", "height": 0.328, "offset": Vector3(0, 0.047, 0), "radius": 0.094
+}, {
+"bone": &"LeftUpperLeg", "height": 0.526, "offset": Vector3(0, 0.234, 0), "radius": 0.076
+}, {
+"bone": &"RightUpperLeg", "height": 0.526, "offset": Vector3(0, 0.234, 0), "radius": 0.076
+}, {
+"bone": &"LeftUpperArm", "height": 0.328, "offset": Vector3(0, 0.135, 0), "radius": 0.053
+}, {
+"bone": &"RightUpperArm", "height": 0.328, "offset": Vector3(0, 0.135, 0), "radius": 0.053
+}, {
+"bone": &"Head", "height": 0.234, "offset": Vector3(0, 0.117, 0.035), "radius": 0.064
+}])
+standard_moments = Dictionary[StringName, StringName]({
+&"idle": &"StandBy",
+&"basic": &"Skill01",
+&"light": &"MazeAttack01",
+&"heavy": &"Skill02",
+&"ultimate": &"Skill03",
+&"assist": &"MazeSkill01",
+&"signature": &"Skill02",
+&"support": &"Skill01_Ready",
+&"hit": &"Hit_L",
+&"defeat": &"Die",
+&"entrance": &"Skill01_Ready",
+&"ready": &"Skill01_Ready",
+&"light_hit": &"Hit_L",
+&"heavy_hit": &"Hit_H",
+&"stagger_start": &"State_Stun",
+&"stagger_loop": &"State_Stun_Loop",
+&"stagger_recover": &"State_Stun_Recover",
+&"revive": &"Revive",
+&"victory": &"TeamStandBy"
+})
+borrowed_moment_keys = PackedStringArray("entrance", "victory")

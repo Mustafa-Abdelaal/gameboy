@@ -2,7 +2,7 @@
 """Port a pack of animations (many clips) onto one of our characters with ONE command. Run it through tools/anim/port_pack.sh.
 
     tools/anim/port_pack.sh <id> <file or folder> [--only A,B,C] [--share] [--loop-auto] [--library NAME] [--bonemap FILE]
-                            [--rig RIGGED.GLB] [--out-dir DIR] [--fingers] [--fps N] [--exclude-bones A,B] [--no-clearance] [--no-overview] [--rows N]
+                            [--rig RIGGED.GLB] [--out-dir DIR] [--fingers] [--fps N] [--exclude-bones A,B] [--no-clearance] [--raw] [--no-overview] [--rows N]
 
 What it does: reads the skeleton of the source, finds its bone map from the templates in tools/anim/bonemaps/
 (tools/anim/match_bonemap.py), imports the clips in ONE Godot run per source file (tools/anim/import_clips_batch.gd),
@@ -117,7 +117,7 @@ def parse_qa(text):
 
 def main(argv):
     pos, opt = [], {"only": None, "share": False, "loop_auto": False, "library": "imported", "bonemap": None,
-                    "out_dir": None, "overview": True, "rows": 10, "rig": None, "fingers": False, "fps": None, "exclude_bones": None, "no_clearance": False}
+                    "out_dir": None, "overview": True, "rows": 10, "rig": None, "fingers": False, "fps": None, "exclude_bones": None, "no_clearance": False, "raw": False}
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -131,6 +131,8 @@ def main(argv):
             opt["fingers"] = True
         elif a == "--no-clearance":
             opt["no_clearance"] = True
+        elif a == "--raw":
+            opt["raw"] = True
         elif a == "--loop-auto":
             opt["loop_auto"] = True
         elif a == "--no-overview":
@@ -187,6 +189,8 @@ def main(argv):
         in_place_list = json.load(open(os.path.join(ROOT, "pipeline", cid, "manifest.json"))).get("in_place", [])
     except (OSError, ValueError):
         in_place_list = []
+    if opt["raw"]:   # --raw: ignore the manifest's root_motion, trim and in_place tables (first pass of tools/pipeline.sh hsr: look at the unedited clips)
+        rm_table, trim_table, in_place_list = {}, {}, []
     only = [o.strip().lower() for o in opt["only"].split(",")] if opt["only"] else None
     library = opt["library"]
     rows = []          # one dict per clip

@@ -8,6 +8,11 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hsr  # noqa: E402
+import cloth_propose  # noqa: E402
+import compare_library  # noqa: E402
+import propose_clip_options as pco  # noqa: E402
+import tres_data  # noqa: E402
+import write_hsr_skin as ws  # noqa: E402
 
 
 class ManifestMerge(unittest.TestCase):
@@ -117,6 +122,134 @@ class Clips(unittest.TestCase):
             self.assertEqual(hsr.clip_list(d), ["Ani_Die_Loop", "Ani_Skill03", "Ani_StandBy"])
         self.assertTrue(hsr.is_battle_clip_file("Avatar_A_00_Ani_StandBy.anim"))
         self.assertFalse(hsr.is_battle_clip_file("Avatar_A_00_Adv_Ani_StandBy.anim"))
+
+
+LIM = tres_data.load_limits()
+
+
+def rec(clip, yaw=None, pos=None, length=3.0):
+    yaw = yaw if yaw is not None else [0] * int(length * 30)
+    return {"clip": clip, "length": length, "tracks": 10, "yaw_fps": 30, "pos_step": 0.1, "yaw": yaw, "pos": pos or [[0, 1, 0]] * 31, "pos_end": (pos or [[0, 1, 0]])[-1]}
+
+
+class GuessData(unittest.TestCase):
+    def test_limits_file_reads(self):
+        self.assertEqual(LIM["root_motion_prefixes"], ["Die"])
+        self.assertIn("skirt", [f["name"] for f in LIM["cloth_families"]])
+        self.assertEqual(LIM["standard_moments"]["idle"], "StandBy")
+
+    def test_tres_values(self):
+        self.assertEqual(tres_data.parse_value('&"a"'), "a")
+        self.assertEqual(tres_data.parse_value('Array[Dictionary]([{"x": 1.5}])'), [{"x": 1.5}])
+        self.assertEqual(tres_data.parse_value('PackedStringArray("a", "b")'), ["a", "b"])
+        with self.assertRaises(ValueError):
+            tres_data.parse_value("ExtResource(\"1\")")
+
+
+class Cloth(unittest.TestCase):
+    NAMES = ["Hips", "Skirt_01_JNT", "Skirt_02_JNT", "Skirt_03_JNT", "Skirt_Lone_JNT", "Hair_01_JNT", "Hair_02_JNT", "Collar_01_JNT", "Belt_B_01_JNT", "Belt_B_02_JNT"]
+
+    def test_chains_found_with_two_or_more_bones(self):
+        chains = cloth_propose.find_chains(self.NAMES, 2)
+        self.assertIn(["Skirt_01_JNT", "Skirt_02_JNT", "Skirt_03_JNT"], chains)
+        self.assertIn(["Hair_01_JNT", "Hair_02_JNT"], chains)
+        self.assertNotIn(["Collar_01_JNT"], chains)  # a lone bone cannot be sprung
+
+    def test_no_chains_means_no_proposal(self):
+        self.assertIsNone(cloth_propose.propose(["Hips", "Head"], 1.8, LIM))
+
+
+class HipRules(unittest.TestCase):
+    def test_die_keeps_root_motion_others_lose_it(self):
+        res = pco.propose([rec("Ani_Die"), rec("Ani_Die_Loop"), rec("Ani_Skill01")], LIM)
+        self.assertEqual(res["root_motion"], {"Ani_Die": True, "Ani_Die_Loop": True, "Ani_Skill01": False})
+
+    def test_dash_out_and_back_is_in_place(self):
+        out = [[0, 1, 0]] * 5 + [[0, 1, 2.0]] * 15 + [[0, 1, 0.1]] * 11
+        res = pco.propose([rec("Ani_Skill01", pos=out)], LIM)
+        self.assertEqual(res["in_place"], ["Ani_Skill01"])
+        lunge = [[0, 1, 0]] + [[0, 1, 1.0]] * 29 + [[0, 1, 1.4]]  # goes one metre at once and ends a bit further
+        self.assertEqual(pco.propose([rec("Ani_MazeAttack01", pos=lunge)], LIM)["in_place"], ["Ani_MazeAttack01"])
+
+    def test_walk_away_is_not_in_place(self):
+        walk = [[0, 1, i * 0.1] for i in range(31)]
+        self.assertEqual(pco.propose([rec("Ani_Run", pos=walk)], LIM)["in_place"], [])
+
+    def test_start_jump_trims_the_first_frames(self):
+        yaw = [40] + [-34] * 89
+        res = pco.propose([rec("Ani_State_Stun", yaw=yaw, length=1.83)], LIM)
+        self.assertEqual(res["trim"], {"Ani_State_Stun": "0.05,1.83"})
+
+    def test_camera_cut_keeps_the_longer_part_without_blows(self):
+        yaw = [0] * 30 + [150] * 60  # a cut at 1.0 s of a 3 s clip
+        res = pco.propose([rec("Ani_Skill03", yaw=yaw)], LIM)
+        self.assertEqual(res["cuts"], {"Ani_Skill03": [1.0]})
+        self.assertEqual(res["trim"], {"Ani_Skill03": "1.05,3"})
+
+    def test_blows_on_both_sides_ask_and_the_answer_decides(self):
+        yaw = [0] * 45 + [150] * 45
+        r = rec("Ani_Skill03", yaw=yaw)
+        res = pco.propose([r], LIM, {"Ani_Skill03": [(0.5, 0.9), (2.0, 0.9)]})
+        self.assertEqual(res["ask"][0]["clip"], "Ani_Skill03")
+        res = pco.propose([r], LIM, None, {"Ani_Skill03": "B"})
+        self.assertEqual(res["ask"], [])
+        self.assertEqual(res["trim"], {"Ani_Skill03": "1.55,3"})
+
+    def test_long_clip_is_cut_to_the_action(self):
+        r = rec("Ani_Skill03", length=8.13)
+        hits = [(0.85, 0.30), (2.07, 0.35), (4.83, 0.36), (5.22, 0.98)]
+        self.assertEqual(pco.propose([r], LIM, {"Ani_Skill03": hits})["trim"], {"Ani_Skill03": "3.43,6.62"})
+        self.assertEqual(pco.propose([r], LIM, {"Ani_Skill03": hits}, None, set())["trim"], {})  # not played by a move: left whole
+
+    def test_a_spin_is_not_a_cut(self):
+        yaw = [i * 100 % 360 - 180 for i in range(90)]
+        self.assertEqual(pco.find_cuts(rec("x", yaw=yaw), LIM), [])
+
+
+class SkinWriter(unittest.TestCase):
+    CLIPS = ["Ani_" + c for c in ("StandBy", "Skill01", "Skill02", "Skill03", "Hit_L", "Hit_H", "Die", "Skill01_Ready", "TeamStandBy", "Revive")]
+
+    def want(self):
+        w = ws.plan(LIM["standard_moments"], None, None, self.CLIPS, LIM["borrowed_moment_keys"])
+        w["move_prefix"] = "zed"
+        return w
+
+    def test_plan_leaves_out_missing_clips_and_borrows(self):
+        w = self.want()
+        self.assertEqual(w["anims"]["anim_idle"], "Ani_StandBy")
+        self.assertEqual(w["borrowed"], {"entrance": "Ani_Skill01_Ready", "victory": "Ani_TeamStandBy"})
+        self.assertIn(("light", "Ani_MazeAttack01"), w["missing"])
+        self.assertNotIn("light", w["moves"])
+
+    def test_override_wins(self):
+        w = ws.plan(LIM["standard_moments"], {"basic": "Skill02"}, None, self.CLIPS, [])
+        self.assertEqual(w["moves"]["basic"], "Ani_Skill02")
+
+    def test_new_skin_text_has_the_fields(self):
+        t = ws.render_new("zed", "Zed", self.want(), {}, {})
+        self.assertIn('id = &"zed_default"', t)
+        self.assertIn('&"zed_basic": [&"imported/Ani_Skill01"]', t)
+        self.assertIn('&"victory": &"imported/Ani_TeamStandBy"', t)
+
+    def test_existing_skin_is_only_filled(self):
+        t = ws.render_new("zed", "Zed", self.want(), {}, {})
+        t = t.replace('anim_hit = &"imported/Ani_Hit_L"\n', 'anim_hit = &"imported/Ani_Hit_H"\n').replace('&"stagger_start"', '&"stagger_start_x"')
+        t = t.replace('&"zed_basic": [&"imported/Ani_Skill01"],\n', "")
+        t2, filled, diffs = ws.fill_existing(t, self.want(), {}, {})
+        self.assertTrue(any("anim_hit" in d for d in diffs))  # a different value stays and is listed
+        self.assertIn('anim_hit = &"imported/Ani_Hit_H"', t2)
+        self.assertTrue(any("basic" in f for f in filled))
+        self.assertIn('&"zed_basic": [&"imported/Ani_Skill01"]', t2)
+        self.assertEqual(ws.fill_existing(t2, self.want(), {}, {})[1], [])  # a second run fills nothing
+
+    def test_comparison_by_move_suffix(self):
+        ref = {"a": {"clip": "Ani_A", "length": 1.0, "tracks": 5}}
+        res = compare_library.compare(ref, {"a": {"clip": "Ani_A", "length": 1.01, "tracks": 5}}, {"fields": {}, "moments": {}, "moves": {"basic": "Ani_A"}},
+                                      {"fields": {}, "moments": {}, "moves": {"basic": "Ani_A"}})
+        self.assertEqual(res["bad"], 0)
+        res = compare_library.compare(ref, {"a": {"clip": "Ani_A", "length": 1.5, "tracks": 5}}, {"fields": {}, "moments": {}, "moves": {}},
+                                      {"fields": {}, "moments": {}, "moves": {}})
+        self.assertEqual(res["bad"], 1)
 
 
 if __name__ == "__main__":

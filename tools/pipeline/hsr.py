@@ -8,7 +8,8 @@ Runs the steps in order and skips the ones already done (record: pipeline/<id>/h
 it prints ONE question, saves where it stopped and exits with code 3; answer with --answer and run it again.
 Exit codes: 0 done, 3 a question is waiting, 1 a step failed (a broken tool: the log tail and a hint are printed), 2 bad usage.
 
-Built so far (session S1): 1 export, 2 model, 3 bonemap, 4 textures, 5 scale. Steps 6 to 15 are listed as "not built yet".
+Built so far: 1 export, 2 model, 3 bonemap, 4 textures, 5 scale (session S1); 6 cloth, 7 clips, 8 moments (session S2).
+Steps 9 to 15 are listed as "not built yet".
 It never runs pipeline.py wire, anims, all or stock: those write the generic stiff clips into the skin.
 
 The manifest (pipeline/<id>/manifest.json) keeps every old key and gets an "hsr" block plus "decided_by". A step may rewrite
@@ -31,6 +32,8 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from glb_compare import glb_height, mesh_names, read_glb  # noqa: E402
+import propose_clip_options as pco  # noqa: E402
+import tres_data  # noqa: E402
 
 DEFAULT_VARIANT = "avatar_00"
 EXPORT_SKILL = os.path.expanduser("~/.claude/skills/hsr-export/hsr_export.py")
@@ -57,9 +60,9 @@ STEPS = [
     ("check", 3, "ready check, board, sheets, report"),
 ]
 STEP_NAMES = [s[0] for s in STEPS]
-BUILT = {s[0] for s in STEPS if s[1] == 1}
+BUILT = {s[0] for s in STEPS if s[1] in (1, 2)}
 # a step that rewrites the model file makes the later steps that depend on it stale
-INVALIDATES = {"model": ["textures", "scale"], "textures": ["scale"]}
+INVALIDATES = {"model": ["textures", "scale"], "textures": ["scale"], "scale": ["cloth", "clips", "moments"]}
 
 
 # ---------------------------------------------------------------- the manifest: who decided what
@@ -332,6 +335,9 @@ class Ctx:
 HINTS = {
     "export": "Is the export in Downloads\\hsr\\<name>\\avatar_00? Otherwise run the hsr-export skill by hand (python3 -I ~/.claude/skills/hsr-export/hsr_export.py export <name>).",
     "textures": "Read the log. The pictures must be the game's *_Color*.png files in the export's textures folder.",
+    "cloth": "Read the log. cloth.json lists the cloth chains (pipeline/archer/cloth.json is an example); tools/pipeline/cloth_setup.py <id> --no-skin turns it into the cloth resource.",
+    "clips": "Read the log in reports/port_pack/<id>/ (import.log) and pipeline/<id>/work/logs. The clips come from the export's anim folder and need pipeline/<id>/work/<id>_rigged.glb and a checked bonemap.json.",
+    "moments": "Read the output above. The skin is content/skins/<id>_default.tres; the clip names come from pipeline/<id>/work/lib_clips.json.",
     "scale": "Read the log above. rescale_mesh.py multiplies the vertices by 100 once; check the height with python3 -I tools/pipeline/glb_compare.py pipeline/<id>/work/<id>_rigged.glb.",
 }
 
@@ -551,7 +557,202 @@ def step_scale(ctx):
     return {"outputs": out, "notes": notes}
 
 
-STEP_FUNCS = {"export": step_export, "model": step_model, "bonemap": step_bonemap, "textures": step_textures, "scale": step_scale}
+# ---------------------------------------------------------------- steps 6 to 8 (session S2)
+
+def godot_run(ctx, args, log):
+    """tools/godot.sh headless <args>: no window. Returns (exit code, stdout text); the output is also saved in log."""
+    os.makedirs(os.path.dirname(log), exist_ok=True)
+    p = subprocess.run(["tools/godot.sh", "headless"] + args, capture_output=True, text=True, errors="replace")
+    open(log, "w").write(p.stdout + p.stderr)
+    return p.returncode, p.stdout
+
+
+def lib_paths(ctx):
+    """(res:// path, file path) of the imported clip library."""
+    rel = ctx.pm.adir(ctx.id, ctx.id + "_imported.res").replace(os.sep, "/")
+    return "res://" + rel, rel
+
+
+def step_cloth(ctx):
+    pm = ctx.pm
+    m = ensure_manifest(ctx)
+    if not os.path.exists(pm.adir(ctx.id, ctx.id + "_model.tscn")):
+        raise Failure("the model scene is missing", "Run: %s --from scale" % ctx.command())
+    notes, cj = [], os.path.join(pm.pdir(ctx.id), "cloth.json")
+    had_cloth_json = os.path.exists(cj)
+    if not had_cloth_json:
+        log = pm.work(ctx.id, "logs", "hsr_cloth_propose.log")
+        code = pm.run(["python3", "-I", "tools/pipeline/cloth_propose.py", ctx.id], log)
+        if code == 4:
+            notes.append("no cloth chains found (no numbered bones like skirt_01_JNT): the hero gets no cloth physics")
+            return {"outputs": [], "notes": notes}
+        if code != 0:
+            pm.say(pm.tail(log))
+            raise Failure("cloth_propose.py exit code %d" % code, HINTS["cloth"])
+        notes.append(pm.tail(log, 1))
+    else:
+        notes.append("kept the cloth.json that is already there")
+    before = m.get("exclude_bones")
+    by_before = decided(m, ["exclude_bones"])
+    log = pm.work(ctx.id, "logs", "hsr_cloth_setup.log")
+    code = pm.run(["python3", "-I", "tools/pipeline/cloth_setup.py", ctx.id, "--no-skin"], log)
+    if code != 0:
+        pm.say(pm.tail(log))
+        raise Failure("cloth_setup.py exit code %d" % code, HINTS["cloth"])
+    m = ctx.manifest()  # cloth_setup wrote exclude_bones into it
+    after = m.get("exclude_bones")
+    if before is not None and not (by_before and by_before.startswith("auto")) and after != before:
+        m["exclude_bones"] = before  # a person's list wins over the proposal
+        notes.append("kept the hand list of %d excluded cloth bones (the proposal had %d)" % (len(before), len(after or [])))
+    else:
+        m.setdefault("decided_by", {})["exclude_bones"] = "auto: the cloth chains" if not had_cloth_json else (by_before or "hand")
+    ctx.save_manifest(m)
+    res = os.path.join("content", "presentation", ctx.id + "_cloth.tres")
+    notes.append("%s written; %d bones leave the clips to the physics" % (res, len(m.get("exclude_bones", []))))
+    return {"outputs": [cj, res], "notes": notes}
+
+
+def table_notes(prop):
+    return ["guess: %d clips in place (the battle moves the hero): %s" % (len(prop["in_place"]), ", ".join(prop["in_place"]) or "none"),
+            "guess: %d with a start trim, a cut or a long action to trim: %s" % (len(prop["trim"]), ", ".join("%s %s" % (k, v) for k, v in sorted(prop["trim"].items())) or "none")]
+
+
+def step_clips(ctx):
+    pm = ctx.pm
+    m = ensure_manifest(ctx)
+    scene = pm.adir(ctx.id, ctx.id + "_model.tscn")
+    if not os.path.exists(scene) or not os.path.exists(ctx.glb):
+        raise Failure("the model scene or the rigged glb is missing", "Run: %s --from model" % ctx.command())
+    if not (pm.read_json(pm.bonemap_path(ctx.id)) or {}).get("checked"):
+        raise Failure("the bone map is not marked checked", "Run: %s --from bonemap" % ctx.command())
+    clips = [c for c in m["hsr"].get("clips", []) if c not in m["hsr"].get("skip_clips", [])]
+    if not clips:
+        raise Failure("no clips to import (hsr.clips is empty)", "Is the export's anim folder empty? Run: %s --from export" % ctx.command())
+    lim = tres_data.load_limits()
+    lib_res, lib_file = lib_paths(ctx)
+    ours = ctx.state["args"].get("clips_library") == lib_file
+    if os.path.exists(lib_file) and not ours:
+        return {"outputs": [lib_file], "notes": ["%s exists and was not made by this command: left alone (delete it to rebuild the clips)" % lib_file]}
+    if os.path.exists(lib_file):  # our own earlier library: rebuild so clips that are no longer wanted go away
+        os.remove(lib_file)
+        quiet(ctx, pm.cmd_model, ctx.id, [])
+    outdir = os.path.join("reports", "port_pack", ctx.id)
+    common = [os.path.join(ctx.export_dir, "anim"), "--only", ",".join(clips), "--bonemap", pm.bonemap_path(ctx.id), "--loop-auto",
+              "--fingers", "--fps", "60", "--no-clearance", "--no-overview", "--out-dir", outdir]
+    notes = []
+
+    def import_pass(raw):
+        log = pm.work(ctx.id, "logs", "hsr_clips_pass%d.log" % (1 if raw else 2))
+        code = pm.run(["tools/anim/port_pack.sh", ctx.id] + common + (["--raw"] if raw else []), log)
+        # exit code 1 only means some clip got a QA verdict FAIL (a raw clip with a camera cut does); 2 or no library is a real failure
+        if code not in (0, 1) or not os.path.exists(lib_file):
+            pm.say(pm.tail(log))
+            raise Failure("port_pack.sh exit code %d on pass %d" % (code, 1 if raw else 2), HINTS["clips"])
+        qa = re.findall(r"\d+ clips: .*PASS.*FAIL", open(log, errors="replace").read())
+        if not raw and qa:
+            notes.append("QA of the import, as port_pack.sh counts it: " + qa[-1].split("Library")[0].strip().rstrip("."))
+
+    # pass 1: the unedited clips, to look at where the hips go
+    import_pass(True)
+    ctx.state["args"]["clips_library"] = lib_file  # from here on the library is ours (a failed or waiting run may rebuild it)
+    code, out = godot_run(ctx, ["--script", "res://tools/anim/hip_scan.gd", "--", "--lib=" + lib_res, "--json"], pm.work(ctx.id, "logs", "hsr_hipscan.log"))
+    records = pco.parse_hipscan(out)
+    if not records:
+        raise Failure("hip_scan.gd printed no clips (exit code %d)" % code, "Read pipeline/%s/work/logs/hsr_hipscan.log" % ctx.id)
+    pm.write_json(pm.work(ctx.id, "hipscan_raw.json"), records)  # kept so a guess can be looked at again without importing
+    cut_choice = m["hsr"].get("cut_part", {})
+    used = {"Ani_" + str(v) if not str(v).startswith("Ani_") else str(v) for v in lim["standard_moments"].values()}
+    used |= {v if v.startswith("Ani_") else "Ani_" + v for v in list(m["hsr"].get("moves", {}).values()) + list(m["hsr"].get("moments", {}).values())}
+    prop = pco.propose(records, lim, None, cut_choice, used)
+    blows = {}
+    look = set(prop["cuts"]) | {r["clip"] for r in records if r["length"] > lim["long_clip_seconds"] and r["clip"] in used}
+    for clip in sorted(look):  # where are the blows: on which side of a cut, and where is the action of a long clip?
+        if clip in cut_choice:
+            continue
+        c2, o2 = godot_run(ctx, ["--script", "res://tools/anim/detect_hits.gd", "--", "--model=res://" + scene.replace(os.sep, "/"),
+                                 "--clip=%s/%s" % ("imported", clip), "--lib=" + lib_res], pm.work(ctx.id, "logs", "hsr_hits_%s.log" % clip))
+        blows[clip] = [(float(a), float(b)) for a, b in re.findall(r"hit at ([\d.]+) s\s+score ([\d.]+)", o2)]
+    prop = pco.propose(records, lim, blows, cut_choice, used)
+    guess_path = os.path.join(pm.pdir(ctx.id), "clip_guess.json")
+    pm.write_json(guess_path, {k: prop[k] for k in ("in_place", "root_motion", "trim", "cuts", "notes")})
+    if prop["ask"]:
+        a = prop["ask"][0]
+        parts = ", ".join("%s = %.2f to %.2f s" % (n, p[0], p[1]) for n, p in a["parts"].items())
+        raise Question("clips", "%s has a camera cut at %s s and blows on both sides of it. Which part do we keep? (%s)" %
+                       (a["clip"], ", ".join("%.2f" % c for c in a["cuts"]), parts), list(a["parts"].keys()), ["hsr", "cut_part", a["clip"]], "choice")
+    m = ctx.manifest()
+    kept = []
+    for key, val in (("in_place", prop["in_place"]), ("root_motion", prop["root_motion"]), ("trim", prop["trim"])):
+        if not set_auto(m, [key], val, "guessed from where the hips go (tools/pipeline/propose_clip_options.py)"):
+            kept.append(key)
+    ctx.save_manifest(m)
+    if kept:
+        notes.append("kept the hand values of: %s (the guesses are in %s)" % (", ".join(kept), guess_path))
+    notes += table_notes(prop)
+    # pass 2: with the tables
+    import_pass(False)
+    log = pm.work(ctx.id, "logs", "hsr_make_reset.log")
+    code, _ = godot_run(ctx, ["--script", "res://tools/anim/make_reset.gd", "--", "--character=" + ctx.id], log)
+    if code != 0:
+        pm.say(pm.tail(log))
+        raise Failure("make_reset.gd exit code %d" % code)
+    if os.path.exists(os.path.join(pm.pdir(ctx.id), "fixes.json")):
+        log = pm.work(ctx.id, "logs", "hsr_fix_clips.log")
+        code, _ = godot_run(ctx, ["--script", "res://tools/anim/fix_clips.gd", "--", "--character=" + ctx.id], log)
+        if code != 0:
+            pm.say(pm.tail(log))
+            raise Failure("fix_clips.gd exit code %d" % code)
+        notes.append("applied pipeline/%s/fixes.json" % ctx.id)
+    code, out = godot_run(ctx, ["--script", "res://tools/pipeline/lib_dump.gd", "--", "--lib=" + lib_res], pm.work(ctx.id, "logs", "hsr_libdump.log"))
+    dump = [json.loads(l.split("LIBDUMP_JSON ", 1)[1]) for l in out.splitlines() if "LIBDUMP_JSON " in l]
+    if not dump:
+        raise Failure("lib_dump.gd printed nothing (exit code %d)" % code)
+    pm.write_json(pm.work(ctx.id, "lib_clips.json"), dump[0] if isinstance(dump[0], list) else dump)
+    lst = dump[0] if isinstance(dump[0], list) else dump
+    notes.insert(0, "%d clips in %s, %d loop" % (len(lst), lib_file, sum(1 for c in lst if c.get("loop"))))
+    absent = sorted(set(clips) - {c["clip"] for c in lst})
+    if absent:
+        notes.append("%d of the %d wanted clips did not come out of the import (an empty clip is skipped): %s" % (len(absent), len(clips), ", ".join(absent)))
+    return {"outputs": [lib_file, guess_path], "notes": notes}
+
+
+def step_moments(ctx):
+    pm = ctx.pm
+    m = ensure_manifest(ctx)
+    cj = pm.work(ctx.id, "lib_clips.json")
+    if not os.path.exists(cj):
+        raise Failure("no clip list (%s): the clips step has not run" % cj, "Run: %s --from clips" % ctx.command())
+    log = pm.work(ctx.id, "logs", "hsr_skin.log")
+    p = subprocess.run(["python3", "-I", "tools/pipeline/write_hsr_skin.py", ctx.id], capture_output=True, text=True)
+    open(log, "w").write(p.stdout + p.stderr)
+    line = [l for l in p.stdout.splitlines() if l.startswith("SKIN_RESULT ")]
+    if p.returncode != 0 or not line:
+        pm.say(pm.tail(log))
+        raise Failure("write_hsr_skin.py exit code %d" % p.returncode, HINTS["moments"])
+    r = json.loads(line[0][len("SKIN_RESULT "):])
+    m = ctx.manifest()
+    if r["borrowed"]:
+        set_auto(m, ["borrowed_moments"], r["borrowed"], "no Star Rail entrance or victory clip: borrowed from the standard table")
+        ctx.save_manifest(m)
+    notes = [("wrote " if r["created"] else "completed ") + r["skin"]]
+    if r["filled"]:
+        notes.append("filled in: " + "; ".join(r["filled"]))
+    for d in r["differences"]:
+        notes.append("difference left as it is: " + d)
+    for key, clip in r["missing"]:
+        notes.append("no clip for '%s' (the table says %s): that moment plays the default" % (key, clip))
+    if r["borrowed"]:
+        notes.append("borrowed: " + "; ".join("%s -> %s" % (k, v.split(" ")[0]) for k, v in sorted(r["borrowed"].items())))
+    if r["unused"]:
+        notes.append("%d imported clips no moment or move uses: %s" % (len(r["unused"]), ", ".join(r["unused"])))
+    for flag, text in (("no_cloth", "no cloth resource linked"), ("no_toon", "no toon look yet (the toon step adds it)"), ("no_portrait", "no portrait picture in assets/icons/hsr/heroes")):
+        if r[flag]:
+            notes.append(text)
+    return {"outputs": [r["skin"]], "notes": notes}
+
+
+STEP_FUNCS = {"export": step_export, "model": step_model, "bonemap": step_bonemap, "textures": step_textures, "scale": step_scale,
+              "cloth": step_cloth, "clips": step_clips, "moments": step_moments}
 
 
 # ---------------------------------------------------------------- answers

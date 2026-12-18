@@ -113,6 +113,8 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 	for res in registry.all_of(&"FitLimits"):
 		out.append_array(_fit_exempt_problems(res as FitLimits, registry.all_of(&"BodyProfile")))
 		out.append_array((res as FitLimits).validate())
+	for res in registry.all_of(&"HsrGuessLimits"):
+		out.append_array((res as HsrGuessLimits).validate())
 	out.append_array(BodyTypes.check_all(registry.all_of(&"BodyTypes"), registry.all_of(&"BodyProfile"), registry.all_of(&"ClipSuits")))
 	return out
 
