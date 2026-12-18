@@ -17,6 +17,8 @@ const TALL_HERO := 1.15
 const HERO_HEAD_X := Vector2(0.20, 0.35)  # the acting hero's head, share of screen width, on idle shots
 const HORIZON_Y := Vector2(0.45, 0.70)  # enemies' feet, share of screen height, on the flat idle shot
 const ROLL_OTHER := 5.0
+## The attack moves and how many frames after their camera cue the hero's dash starts.
+const STRIKES := {&"basic_strike": 0, &"light_strike": 0, &"heavy_strike": 6, &"light_shot": 0, &"heavy_shot": 6}
 
 enum Kind { OVERVIEW, IDLE, PICK, ATTACK, ENEMY_TURN }
 const KINDS := {&"overview": Kind.OVERVIEW, &"target_pick": Kind.PICK, &"attack_track": Kind.ATTACK,
@@ -223,21 +225,23 @@ func test_the_hud_boxes_are_valid_data() -> void:
 	assert_int(_hud.boxes.size()).is_greater(3)
 
 
-## The basic attack's whip-pan (B23 fix): sampled across the whole move, for every hero slot and
-## every target with 1, 3 and 5 enemies, the dashing hero's head and chest stay on screen and clear of
-## the HUD boxes. The dash is a quad ease-out from home to the lunge point over the move's length.
-func test_the_whip_pan_keeps_the_hero_on_screen_all_through_the_move() -> void:
+## The attack moves, from the idle shot through every key to the hold, for every hero slot and target
+## with 1, 3 and 5 enemies, normal and boss sized: the acting hero's head and chest and the target's
+## head and feet stay on screen and clear of the HUD boxes, the hero left of the target. A melee hero
+## dashes (move name ending in _strike), a shooter is taken at home.
+func test_the_attack_moves_keep_hero_and_target_in_frame() -> void:
 	var bad := PackedStringArray()
-	for party_size in [1, PARTY_SIZE]:  # a rehearsal has one hero, in the centre slot
-		var party: Array[Vector3] = []
-		for k in party_size:
-			party.append(_home(_config.party_center, _config.party_slot_spacing, party_size, k))
-		for n in ENEMY_COUNTS:
-			var foes := _enemy_homes(n)
-			for i in party_size:
-				for t in n:
-					_whip_pan_failures(bad, "%d heroes, %d enemies, hero %d hits enemy %d" % [party_size, n, i, t], party[i], foes[t])
-	assert_array(bad).override_failure_message("%d whip-pan framings break the limits:\n%s" % [bad.size(), "\n".join(bad)]).is_empty()
+	for move_name: StringName in STRIKES:
+		for party_size in [1, PARTY_SIZE]:  # a rehearsal has one hero, in the centre slot
+			for n in ENEMY_COUNTS:
+				var foes := _enemy_homes(n)
+				for i in party_size:
+					var hero := _home(_config.party_center, _config.party_slot_spacing, party_size, i)
+					for t in n:
+						for big: float in [1.0, BIG_FOE]:
+							var label := "%s, %d heroes, %d enemies, hero %d hits enemy %d x%.1f" % [move_name, party_size, n, i, t, big]
+							_move_failures(bad, label, move_name, hero, foes, t, big)
+	assert_array(bad).override_failure_message("%d attack move framings break the limits:\n%s" % [bad.size(), "\n".join(bad)]).is_empty()
 
 
 ## Where the dashing hero stands `t` seconds after the travel cue: CombatantView.move_to's tween
@@ -254,19 +258,42 @@ func _dash_position(home: Vector3, foe: Vector3, t: float) -> Vector3:
 	return back_at.lerp(lunge_at, back_ease)
 
 
-func _whip_pan_failures(out: PackedStringArray, label: String, hero_home: Vector3, foe_home: Vector3) -> void:
-	var move := _rig.move(&"whip_pan")
+func _move_failures(out: PackedStringArray, label: String, move_name: StringName, hero_home: Vector3, foes: Array[Vector3], t: int, big: float) -> void:
+	var move := _rig.move(move_name)
+	var foe_home := foes[t]
+	var facing := (foe_home - hero_home).normalized()
 	var poses: Array[CameraPose] = []
 	var pivots: Array[Vector3] = []
 	for key in move.keys:
-		poses.append(key.pose_for(hero_home, foe_home, Vector3.RIGHT))
-		pivots.append(hero_home)
-	var steps := 12  # tune-ok
-	for step in steps + 1:
-		var p := float(step) / steps
-		var pose := CameraMove.sample(move.keys, poses, pivots, poses[0], p * move.duration(), move.fps)
-		var feet := _dash_position(hero_home, foe_home, p * move.duration())
-		_check_hero(out, "whip_pan, %s, %d%% through" % [label, int(p * 100.0)], pose, feet, "hero (dashing)", false)
+		var points := {CameraKey.Anchor.ACTOR: hero_home, CameraKey.Anchor.TARGET: foe_home}
+		var height := HERO_HEAD if key.size_from == CameraShot.SizeFrom.ACTOR else FOE_HEAD * big
+		poses.append(key.pose_for(points[key.anchor], points[key.look_at], facing, _rig.size_scale(height)))
+		pivots.append(points[key.anchor])
+	var start := DirectorPose.pose(_rig.shot(_rig.idle_shot), hero_home, BattleCamera.centroid(foes), Vector3.ZERO, false)
+	var melee := String(move_name).ends_with("_strike")
+	# The dash begins on the timeline's travel cue, this long after the move's own cue.
+	var dash_from: float = STRIKES[move_name] / float(move.fps)
+	var last: int = move.keys[move.keys.size() - 1].frame
+	var smooth := load("res://content/animation_map/motion_smoothing.tres") as MotionSmoothing
+	for frame in last + 1:
+		var at := frame / float(move.fps)
+		var pose := CameraMove.sample(move.keys, poses, pivots, start, at, move.fps)
+		var feet := hero_home
+		if melee and at >= dash_from:
+			feet = _dash_position(hero_home, foe_home, at - dash_from)
+		var here := "%s, frame %d" % [label, frame]
+		# The dash rocks the hero back for a moment first; a move heading forward can't follow that.
+		var wind_back := melee and at > dash_from and at - dash_from < smooth.anticipation_time
+		if not wind_back:
+			_check_hero(out, here, pose, feet, "hero", false)
+		# The boss-sized target may leave the frame while the camera is still on its way in.
+		if frame >= move.keys[0].frame:
+			for part: float in [0.0, FOE_HEAD * big]:
+				var why := _problem(_project(pose, foe_home + Vector3.UP * part))
+				if not why.is_empty():
+					out.append("%s: target at %.1f m %s" % [here, part, why])
+			if _project(pose, feet + Vector3.UP * HERO_HEAD).x >= _project(pose, foe_home + Vector3.UP * FOE_HEAD * big).x:
+				out.append("%s: the hero is right of the target" % here)
 
 
 ## The director's own pose for a shot, so the test frames exactly as the game does.

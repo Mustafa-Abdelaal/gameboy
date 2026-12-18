@@ -4,21 +4,13 @@
 [ext_resource type="Resource" path="res://content/skins/aml_minion03_default.tres" id="sk"]
 [ext_resource type="Script" path="res://game/content_types/enemy_move_entry.gd" id="er"]
 [ext_resource type="Resource" path="res://content/moves/aml_minion03_basic.tres" id="mv_0"]
-[ext_resource type="Resource" path="res://content/moves/aml_minion03_light.tres" id="mv_1"]
 [ext_resource type="Resource" path="res://content/moves/aml_minion03_heavy.tres" id="mv_2"]
 [ext_resource type="Resource" path="res://content/moves/aml_minion03_special.tres" id="mv_3"]
-[ext_resource type="Resource" path="res://content/moves/aml_minion03_ultimate.tres" id="mv_4"]
 
 [sub_resource type="Resource" id="row_0"]
 script = ExtResource("er")
 move = ExtResource("mv_0")
 weight = 3.0
-target_rule = 0
-
-[sub_resource type="Resource" id="row_1"]
-script = ExtResource("er")
-move = ExtResource("mv_1")
-weight = 2.0
 target_rule = 0
 
 [sub_resource type="Resource" id="row_2"]
@@ -30,13 +22,7 @@ target_rule = 0
 [sub_resource type="Resource" id="row_3"]
 script = ExtResource("er")
 move = ExtResource("mv_3")
-weight = 1.0
-target_rule = 0
-
-[sub_resource type="Resource" id="row_4"]
-script = ExtResource("er")
-move = ExtResource("mv_4")
-weight = 1.0
+weight = 1.5
 target_rule = 0
 
 [resource]
@@ -44,10 +30,10 @@ script = ExtResource("1")
 id = &"aml_minion03"
 display_name = "Silver Legion Fighter"
 max_hp = 900
-shield_layers = 3
+shield_layers = 2
 attack = 110
 defense = 80
 speed = 80
 flat_damage_cut = 25
-moves = Array[ExtResource("er")]([SubResource("row_0"), SubResource("row_1"), SubResource("row_2"), SubResource("row_3"), SubResource("row_4")])
+moves = Array[ExtResource("er")]([SubResource("row_0"), SubResource("row_2"), SubResource("row_3")])
 skin = ExtResource("sk")

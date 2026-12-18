@@ -397,6 +397,8 @@ func _camera_move(cue: TimelineCue, ev: BattleEvent) -> void:
 			_warned[warned_key] = true
 			push_warning("move timeline: camera_move cue names an unknown move '%s', skipped" % cue.name)
 		return
+	if move.heroes_only and not ev.source.is_party():
+		return  # the camera stays on the enemy turn shot
 	_b._director.play_move(move, ev.source, _action, ev.target if ev.target != ev.source else null)
 
 

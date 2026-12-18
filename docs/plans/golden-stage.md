@@ -137,16 +137,16 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Who: sonnet/high. Size: medium. Needs: G12, G01.
 - Done when: the camera glides between these moments with no hard stop, follows a hero who moves, and the framing test passes. Strips saved.
 
-**[ ] G14. Camera: light, heavy and enemy moves**
+**[~] G14. Camera: light, heavy and enemy moves**
 - Who: sonnet/high. Size: medium. Needs: G13.
 - Done when: each move has its own camera move, readable in a strip.
 
-**[ ] G15. Welt's light move gets its own timing and effect**
+**[~] G15. Welt's light move gets its own timing and effect**
 - Who: sonnet/high. Size: medium. Better after: G02.
 - Read: `docs/research/results/02-vfx-decode/summary.json` (his `skill02` parts), `game/battle/scene_fx.gd`, `content/presentation/welt_basic_hit_look.tres`.
 - Done when: light and basic are easy to tell apart in a strip.
 
-**[ ] G16. Welt's heavy move, the same way**
+**[~] G16. Welt's heavy move, the same way**
 - Who: sonnet/high. Size: medium. Needs: G15 (reuse what it made).
 
 **[x] G17. Sound mix**
@@ -155,7 +155,8 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Read: sound digest, S1. Music down, louder hits by weight, nothing distorts, music dips under big moments.
 - Done when: measured loudness of a light hit is above the music, and nothing clips.
 
-**[ ] G18. The two small enemies: their kits**
+**[x] G18. The two small enemies: their kits**
+- Done 2026-12-18: three attacks and two break layers each; names still placeholders. Stagger and area attacks not yet seen on screen.
 - Who: sonnet/medium. Size: medium. Data and tests. Needs: P11, P12.
 - Do: two or three moves each, built from effects that already exist, matched to the clips they have. Two layers each, so the stagger happens on screen.
 - Done when: the validator passes and an automatic battle finishes without errors.

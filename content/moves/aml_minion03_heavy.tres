@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("3")
-multiplier = 0.7
+multiplier = 1.2
 hits = 2
 
 [resource]

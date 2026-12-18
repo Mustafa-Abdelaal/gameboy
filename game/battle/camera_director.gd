@@ -583,7 +583,11 @@ func play_move(move: CameraMove, actor: Combatant, action: BattleEvent = null, f
 	for key in move.keys:
 		var anchor_point := _anchor_point(key.anchor, actor, action, focus_unit)
 		var look_point := _anchor_point(key.look_at, actor, action, focus_unit)
-		poses.append(key.pose_for(anchor_point, look_point, facing, _size_of(key.size_from, actor, action, focus_unit)))
+		var key_facing := facing
+		# A key about the target alone looks along the blow, from the actor to that target.
+		if key.anchor == CameraKey.Anchor.TARGET and key.look_at == CameraKey.Anchor.TARGET and actor != null and views.has(actor.key):
+			key_facing = _flat_direction(views[actor.key].home_position, anchor_point, facing)
+		poses.append(key.pose_for(anchor_point, look_point, key_facing, _size_of(key.size_from, actor, action, focus_unit)))
 		pivots.append(anchor_point)
 	_move_poses = poses
 	_move_pivots = pivots
@@ -639,6 +643,11 @@ func _facing(actor: Combatant) -> Vector3:
 		if not actor.is_party():
 			to = BattleCamera.centroid(_homes(sim.party))
 		# else: a hero looks at the enemies
+	return _flat_direction(from, to, Vector3.RIGHT)
+
+
+## The level direction from `from` to `to`; `fallback` when they stand on the same spot.
+static func _flat_direction(from: Vector3, to: Vector3, fallback: Vector3) -> Vector3:
 	var d := to - from
 	d.y = 0.0
-	return d.normalized() if d.length() > 0.001 else Vector3.RIGHT  # tune-ok
+	return d.normalized() if d.length() > 0.001 else fallback  # tune-ok

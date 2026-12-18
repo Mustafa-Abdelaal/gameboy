@@ -10,6 +10,9 @@ extends Resource
 @export var keys: Array[CameraKey]
 ## A named shot of the rig to blend back to after the last key (its own blend_time). Empty = hold the last key.
 @export var return_shot: StringName
+## On: a camera_move cue skips this move when an enemy attacks (the timelines are shared by both
+## sides, and a hero's framing from the far side would swap left and right).
+@export var heroes_only := false
 
 
 ## Seconds from the cue to the last key.

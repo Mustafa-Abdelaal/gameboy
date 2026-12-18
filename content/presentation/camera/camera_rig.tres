@@ -12,7 +12,12 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/idle_shoulder_b.tres" id="13"]
 [ext_resource type="Script" path="res://game/content_types/camera_shot.gd" id="8"]
 [ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="9"]
-[ext_resource type="Resource" path="res://content/presentation/camera/moves/whip_pan.tres" id="10"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/basic_strike.tres" id="20"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/light_strike.tres" id="21"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/heavy_strike.tres" id="22"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/light_shot.tres" id="23"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/heavy_shot.tres" id="24"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/enemy_strike.tres" id="25"]
 
 [resource]
 script = ExtResource("1")
@@ -28,7 +33,12 @@ shots = Dictionary[StringName, ExtResource("8")]({
 &"idle_shoulder_b": ExtResource("13")
 })
 moves = Dictionary[StringName, ExtResource("9")]({
-&"whip_pan": ExtResource("10")
+&"basic_strike": ExtResource("20"),
+&"light_strike": ExtResource("21"),
+&"heavy_strike": ExtResource("22"),
+&"light_shot": ExtResource("23"),
+&"heavy_shot": ExtResource("24"),
+&"enemy_strike": ExtResource("25")
 })
 idle_shot = &"idle_shoulder_a"
 glide_max_metres = 11.0
