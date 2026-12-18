@@ -7,6 +7,9 @@ extends SceneTree
 ##   [--fingers=1] [--fps=30] [--no-extra-bones=1] [--exclude-bones=ClothBack,Hair] [--source-turn-y=<degrees>] [--model=res://x.tscn] [--out-lib=res://x.res]
 ##   [--in-place=1] (hips never move sideways: for clips that walk out and back, e.g. Mixamo entrances)
 ##   [--no-attach=1] [--no-record=1] [--library=<name>]  (library name: imported by default; stock = assets/characters/<id>/<id>_stock.res)
+##   [--use-profile=1] [--source-profile=<character id>]  (body profiles, docs/pipeline/body-profiles.md: hips travel
+##   scaled by the hip-joint height ratio, and each hand placed around the chest scaled to our body; the
+##   file's body is measured on the spot unless --source-profile names whose clip it is)
 ##
 ## How the retarget works (absolute pose, per bone):
 ##   D = how far the source bone turned from its own rest orientation (world space)
@@ -20,6 +23,8 @@ extends SceneTree
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
 const BodyClearance := preload("res://tools/anim/body_clearance.gd")
+const BodyMeasure := preload("res://tools/anim/body_measure.gd")
+const PROFILE_DIR := "res://content/body_profiles"
 const FPS := 30.0
 ## The library the clip goes into: "imported" by default, or --library=<name> (e.g. "stock").
 var LIB_NAME := "imported"
@@ -517,6 +522,21 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 		return {"error": "cannot work out the leg length (hips are not above the feet in the rest pose)"}
 	var ratio := t_leg / s_leg
 	print("leg length ratio (our character / file) %.2f" % ratio)
+	# body profiles: travel by the hip-joint height ratio, hands placed around the chest at our body's size
+	var use_profile := _flag("use-profile")
+	var arm_fit := {}
+	if use_profile:
+		var prof := _profiles(s_root, s_skel, smap)
+		if prof.has("error"):
+			return prof
+		var tp_: BodyProfile = prof["target"]
+		var sp_: BodyProfile = prof["source"]
+		ratio = tp_.hip_joint_height / sp_.hip_joint_height
+		print("body profiles: %s (%s) <- %s (%s); hips travel ratio (hip-joint height) %.2f, was %.2f by hips over ankles" % [
+			tp_.id, tp_.body_type, sp_.id, sp_.body_type, ratio, t_leg / s_leg])
+		arm_fit = _arm_fit_setup(smap, tp_, sp_)
+		if arm_fit.has("error"):
+			return arm_fit
 
 	# sample times
 	var span := t1 - t0
@@ -567,7 +587,11 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 			else:
 				lq[i] = _rot(rig.rest_local[i].basis)
 				g_q[i] = gpq * lq[i]
+		if not arm_fit.is_empty():
+			_arm_fit_frame(arm_fit, lq, g_q, sg, s_frame, aw, s_rw, tq, t_rw, t_frame)
 		frames_q.append(lq)
+	if not arm_fit.is_empty() and int(arm_fit["count"]) > 0:
+		print("hands moved to fit the body: mean %.3f m, most %.3f m" % [float(arm_fit["moved_sum"]) / int(arm_fit["count"]), arm_fit["moved_max"]])
 	if not moved:
 		warnings.append("the file's animation does not move the hips orientation at all; it may be a still pose")
 
@@ -586,6 +610,8 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 		if _flag("in-place"):
 			dxz = Vector2.ZERO                   # no sideways hips motion at all (only up and down)
 		var target_w := Vector3(t_hips_w.x + dxz.x * ratio, t_foot_y + (hw.y - s_foot_y) * ratio, t_hips_w.z + dxz.y * ratio)
+		if use_profile:
+			target_w.y = t_hips_w.y + (hw.y - s_hips_w.y) * ratio     # up and down from our own rest height
 		var p_sk := t_frame.affine_inverse() * target_w
 		if hp >= 0:
 			p_sk = rig.rest_g[hp].affine_inverse() * p_sk
@@ -627,6 +653,140 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 			prev = q
 			anim.rotation_track_insert_key(tr, times[ti], q)
 	return {"anim": anim, "frames": times.size(), "warnings": warnings}
+
+
+# ------------------------------------------------------------------ body profiles (--use-profile)
+
+## The file's skeleton seen like a PoseLib, so tools/anim/body_measure.gd can measure it.
+class SourceRig:
+	var sk: Skeleton3D
+	var n_bones := 0
+	var parent: Array[int] = []
+	var rest_g: Array[Transform3D] = []
+	var hmap := {}
+
+	func _init(skel: Skeleton3D, smap: Dictionary, rest: Array[Transform3D]) -> void:
+		sk = skel
+		n_bones = skel.get_bone_count()
+		for i in n_bones:
+			parent.append(skel.get_bone_parent(i))
+		rest_g = rest
+		hmap = smap
+
+
+## {"target": our BodyProfile, "source": the file's} or {"error": ...}. Ours comes from
+## content/body_profiles/<id>.tres; the file's from --source-profile=<id>, else it is measured now.
+func _profiles(s_root: Node3D, s_skel: Skeleton3D, smap: Dictionary) -> Dictionary:
+	var out := {}
+	for side in ["target", "source"]:
+		var pid := String(args["character"]) if side == "target" else String(args.get("source-profile", ""))
+		if pid == "":
+			continue
+		var path := "%s/%s.tres" % [PROFILE_DIR, pid]
+		var p: BodyProfile = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as BodyProfile if ResourceLoader.exists(path) else null
+		if p == null:
+			return {"error": "--use-profile: no body profile %s (make it with tools/anim/measure_bodies.sh %s)" % [path, pid]}
+		out[side] = p
+	if not out.has("source"):
+		var sp: BodyProfile = BodyMeasure.measure(s_root, SourceRig.new(s_skel, smap, _rest_globals(s_skel)))
+		sp.id = &"the file (measured now)"
+		var types := load(PROFILE_DIR + "/body_types.tres") as BodyTypes
+		sp.body_type = types.classify(sp) if types != null else &""
+		print("the file's body: hip joints %.3f m, arm %.3f m, shoulders %.3f m" % [sp.hip_joint_height, sp.arm_length, sp.shoulder_width])
+		out["source"] = sp
+	for side in out:
+		var p: BodyProfile = out[side]
+		if p.hip_joint_height <= 0.0 or p.arm_length <= 0.0 or p.shoulder_width <= 0.0:
+			return {"error": "--use-profile: the %s body profile %s has a zero length; measure it again" % [side, p.id]}
+	return out
+
+
+## What the hand fitting needs once: the chest bone both rigs have, and the scale from the file's
+## body to ours along the chest's sideways axis (x: shoulder plus arm) and its up and forward axes (arm).
+func _arm_fit_setup(smap: Dictionary, tp: BodyProfile, sp: BodyProfile) -> Dictionary:
+	var chest := ""
+	for h in ["UpperChest", "Chest", "Spine"]:
+		if smap.has(h) and rig.hmap.has(h):
+			chest = h
+			break
+	for s in PoseLib.SIDES:
+		for b in ["UpperArm", "LowerArm", "Hand"]:
+			if not smap.has(s + b) or not rig.hmap.has(s + b):
+				return {"error": "--use-profile: %s is missing in one of the two skeletons" % (s + b)}
+	if chest == "":
+		return {"error": "--use-profile: no spine or chest bone in both skeletons"}
+	var arm_k := tp.arm_length / sp.arm_length
+	var k := Vector3(tp.side_reach() / sp.side_reach(), arm_k, arm_k)
+	print("hands placed around the %s, scaled sideways %.2f, up and forward %.2f" % [chest, k.x, k.y])
+	return {"chest": chest, "k": k, "smap": smap, "moved_sum": 0.0, "moved_max": 0.0, "count": 0, "pole": {}}
+
+
+## One frame: move each hand to where the file's hand is around its chest, scaled to our body, and bend
+## the arm to reach it (two-bone, the elbow keeps its side). The hand keeps its turned orientation.
+## lq and g_q (our local and skeleton-space rotations) are changed in place.
+func _arm_fit_frame(fit: Dictionary, lq: Array[Quaternion], g_q: Array[Quaternion], sg: Array[Transform3D],
+		s_frame: Transform3D, aw: Dictionary, s_rw: Dictionary, tq: Quaternion, t_rw: Dictionary, t_frame: Transform3D) -> void:
+	var n := rig.n_bones
+	var gt: Array[Transform3D] = []      # our pose, skeleton space (hips at rest: only offsets matter here)
+	gt.resize(n)
+	for i in n:
+		var rl := rig.rest_local[i]
+		var loc := Transform3D(Basis(lq[i]) * Basis.from_scale(rl.basis.get_scale()), rl.origin)
+		gt[i] = loc if rig.parent[i] < 0 else gt[rig.parent[i]] * loc
+	var chest: String = fit["chest"]
+	var sw := func(h: String) -> Vector3:
+		return s_frame * sg[int(fit["smap"][h])].origin
+	var c_s: Vector3 = ((sw.call("LeftUpperArm") as Vector3) + (sw.call("RightUpperArm") as Vector3)) * 0.5
+	var r_s: Quaternion = (aw[chest] as Quaternion) * (s_rw[chest] as Quaternion).inverse()
+	var ua_l: int = rig.hmap["LeftUpperArm"]
+	var ua_r: int = rig.hmap["RightUpperArm"]
+	var c_t: Vector3 = t_frame * ((gt[ua_l].origin + gt[ua_r].origin) * 0.5)
+	var r_t: Quaternion = (tq * g_q[rig.hmap[chest]]) * (t_rw[chest] as Quaternion).inverse()
+	var k: Vector3 = fit["k"]
+	var inv := t_frame.affine_inverse()
+	var want := {}       # bone index -> wanted skeleton-space rotation
+	for s in PoseLib.SIDES:
+		var ua: int = rig.hmap[s + "UpperArm"]
+		var la: int = rig.hmap[s + "LowerArm"]
+		var hd: int = rig.hmap[s + "Hand"]
+		var off: Vector3 = r_s.inverse() * ((sw.call(s + "Hand") as Vector3) - c_s)
+		var goal: Vector3 = inv * (c_t + r_t * (off * k))
+		var sp := gt[ua].origin
+		var ep := gt[la].origin
+		var wp := gt[hd].origin
+		var l1 := (ep - sp).length()
+		var l2 := (wp - ep).length()
+		var to := goal - sp
+		var dist := clampf(to.length(), absf(l1 - l2) + 0.001, (l1 + l2) * 0.999)
+		var dir := to.normalized()
+		var line := (wp - sp).normalized()
+		var pole := (ep - sp) - line * line.dot(ep - sp)          # where the elbow points now
+		pole -= dir * dir.dot(pole)
+		if pole.length() < 0.001 * (l1 + l2):
+			pole = fit["pole"].get(s, Vector3.BACK)              # a straight arm keeps the last bend side
+		pole = pole.normalized()
+		fit["pole"][s] = pole
+		var a := (l1 * l1 - l2 * l2 + dist * dist) / (2.0 * dist)
+		var e2 := sp + dir * a + pole * sqrt(maxf(l1 * l1 - a * a, 0.0))
+		var w2 := sp + dir * dist
+		var r_u := Quaternion((ep - sp).normalized(), (e2 - sp).normalized())
+		var w_r := e2 + r_u * (wp - ep)
+		var r_l := Quaternion((w_r - e2).normalized(), (w2 - e2).normalized())
+		want[ua] = r_u * g_q[ua]
+		want[la] = r_l * r_u * g_q[la]
+		want[hd] = g_q[hd]
+		var moved := (t_frame.basis * (w2 - wp)).length()
+		fit["moved_sum"] = float(fit["moved_sum"]) + moved
+		fit["moved_max"] = maxf(float(fit["moved_max"]), moved)
+		fit["count"] = int(fit["count"]) + 1
+	for i in n:
+		var p := rig.parent[i]
+		var gpq := Quaternion.IDENTITY if p < 0 else g_q[p]
+		if want.has(i):
+			g_q[i] = want[i]
+			lq[i] = gpq.inverse() * g_q[i]
+		else:
+			g_q[i] = gpq * lq[i]
 
 
 # ------------------------------------------------------------------ shared clips (dances from MikuMikuDance)

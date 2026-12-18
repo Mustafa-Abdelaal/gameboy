@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_413rc"]
+
+[resource]
+script = ExtResource("1_413rc")
+id = &"kenshiro"
+model_scene = "res://assets/characters/kenshiro/kenshiro_model.tscn"
+height = 1.8
+hips_height = 1.069
+hip_joint_height = 1.048
+ankle_height = 0.105
+leg_length = 0.9430000000000001
+arm_length = 0.457
+hand_length = 0.162
+shoulder_width = 0.394
+hip_width = 0.155
+torso_length = 0.47200000000000003
+head_height = 0.26
+body_type = &"broad"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_yq20v"]
+
+[resource]
+script = ExtResource("1_yq20v")
+id = &"sonic"
+model_scene = "res://assets/characters/sonic/sonic_model.tscn"
+height = 0.931
+hips_height = 0.437
+hip_joint_height = 0.438
+ankle_height = 0.14300000000000002
+leg_length = 0.299
+arm_length = 0.209
+hand_length = 0.192
+shoulder_width = 0.145
+hip_width = 0.074
+torso_length = 0.187
+head_height = 0.307
+body_type = &"small"

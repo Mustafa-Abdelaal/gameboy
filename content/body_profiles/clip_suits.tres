@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ClipSuits" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_suits.gd" id="1_suits"]
+
+[resource]
+script = ExtResource("1_suits")
+id = &"clip_suits"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_8sutb"]
+
+[resource]
+script = ExtResource("1_8sutb")
+id = &"lasignora"
+model_scene = "res://assets/characters/lasignora/lasignora_model.tscn"
+height = 2.047
+hips_height = 1.087
+hip_joint_height = 1.087
+ankle_height = 0.151
+leg_length = 0.9400000000000001
+arm_length = 0.495
+hand_length = 0.152
+shoulder_width = 0.229
+hip_width = 0.17400000000000002
+torso_length = 0.49
+head_height = 0.47100000000000003
+body_type = &"slim"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_xwcw8"]
+
+[resource]
+script = ExtResource("1_xwcw8")
+id = &"alice"
+model_scene = "res://assets/characters/alice/alice_model.tscn"
+height = 1.956
+hips_height = 1.05
+hip_joint_height = 1.05
+ankle_height = 0.14
+leg_length = 0.912
+arm_length = 0.47000000000000003
+hand_length = 0.122
+shoulder_width = 0.229
+hip_width = 0.17400000000000002
+torso_length = 0.446
+head_height = 0.46
+body_type = &"slim"

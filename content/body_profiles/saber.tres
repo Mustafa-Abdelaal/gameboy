@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_1m0rs"]
+
+[resource]
+script = ExtResource("1_1m0rs")
+id = &"saber"
+model_scene = "res://assets/characters/saber/saber_model.tscn"
+height = 1.603
+hips_height = 0.9440000000000001
+hip_joint_height = 0.9450000000000001
+ankle_height = 0.115
+leg_length = 0.8320000000000001
+arm_length = 0.419
+hand_length = 0.136
+shoulder_width = 0.197
+hip_width = 0.137
+torso_length = 0.386
+head_height = 0.275
+body_type = &"slim"

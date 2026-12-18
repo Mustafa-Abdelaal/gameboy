@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BodyTypes" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_types.gd" id="1_types"]
+[ext_resource type="Script" path="res://game/content_types/body_type_rule.gd" id="2_rule"]
+
+[sub_resource type="Resource" id="Resource_small"]
+script = ExtResource("2_rule")
+id = &"small"
+description = "Very short, cartoon-like body (Sonic): hips under 0.7 m, so arm swings and reach shrink a lot."
+max_hips_height = 0.7
+
+[sub_resource type="Resource" id="Resource_broad"]
+script = ExtResource("2_rule")
+id = &"broad"
+description = "Wide chest and shoulders (Gintoki, Kenshiro): two-handed grips from narrower bodies split apart."
+min_shoulder_share = 0.32
+
+[sub_resource type="Resource" id="Resource_standard"]
+script = ExtResource("2_rule")
+id = &"standard"
+description = "The Star Rail grown-man build (Welt, Archer, Mydei and the two minions share one skeleton)."
+min_shoulder_share = 0.26
+
+[sub_resource type="Resource" id="Resource_slim"]
+script = ExtResource("2_rule")
+id = &"slim"
+description = "Narrow shoulders and chest (Saber, Kiana, Mei, Ei, La Signora, Alice): wide arm swings from broader bodies cut into the torso."
+
+[resource]
+script = ExtResource("1_types")
+id = &"body_types"
+rules = Array[ExtResource("2_rule")]([SubResource("Resource_small"), SubResource("Resource_broad"), SubResource("Resource_standard"), SubResource("Resource_slim")])

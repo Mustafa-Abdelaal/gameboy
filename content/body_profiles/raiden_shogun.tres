@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_r85tg"]
+
+[resource]
+script = ExtResource("1_r85tg")
+id = &"raiden_shogun"
+model_scene = "res://assets/characters/raiden_shogun/raiden_shogun_model.tscn"
+height = 1.7790000000000001
+hips_height = 1.0190000000000001
+hip_joint_height = 1.018
+ankle_height = 0.154
+leg_length = 0.868
+arm_length = 0.436
+hand_length = 0.14200000000000002
+shoulder_width = 0.229
+hip_width = 0.17400000000000002
+torso_length = 0.439
+head_height = 0.321
+body_type = &"slim"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_ye66q"]
+
+[resource]
+script = ExtResource("1_ye66q")
+id = &"gintoki"
+model_scene = "res://assets/characters/gintoki/gintoki_model.tscn"
+height = 1.824
+hips_height = 1.045
+hip_joint_height = 0.9520000000000001
+ankle_height = 0.091
+leg_length = 0.861
+arm_length = 0.486
+hand_length = 0.155
+shoulder_width = 0.352
+hip_width = 0.17400000000000002
+torso_length = 0.465
+head_height = 0.314
+body_type = &"broad"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_ufqfc"]
+
+[resource]
+script = ExtResource("1_ufqfc")
+id = &"raiden_mei"
+model_scene = "res://assets/characters/raiden_mei/raiden_mei_model.tscn"
+height = 1.816
+hips_height = 1.212
+hip_joint_height = 1.181
+ankle_height = 0.095
+leg_length = 1.088
+arm_length = 0.433
+hand_length = 0.15
+shoulder_width = 0.225
+hip_width = 0.17300000000000001
+torso_length = 0.278
+head_height = 0.329
+body_type = &"slim"

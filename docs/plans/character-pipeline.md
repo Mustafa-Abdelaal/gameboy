@@ -121,7 +121,7 @@ The idea: a move belongs to everyone. A clip is stored once with its body type a
 - Do: put Welt's and Saber's main clips on Gintoki, Kiana and one very short character; put a stock clip on Welt. Nobody has ever tried this. Measure with the motion meter and make strips.
 - Done when: a ranked list of real faults. P17 to P19 are adjusted to it before anyone builds them.
 
-**[~] P17. Body profiles**
+**[x] P17. Body profiles** (done 2026-12-18; arm fitting is a first pass, P18 does hands and feet)
 - Who: opus/medium. Size: medium. Needs: P16.
 - Do: measure every character once (leg, arm, shoulder, hip height, hand size) and store it. Use it when a clip is moved. Sort bodies into a few types and mark each clip with the types it suits. Leg scaling exists in `import_clip.gd`; arms and shoulders don't.
 

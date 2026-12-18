@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_vr1n4"]
+
+[resource]
+script = ExtResource("1_vr1n4")
+id = &"kiana"
+model_scene = "res://assets/characters/kiana_model.tscn"
+height = 1.943
+hips_height = 1.226
+hip_joint_height = 1.187
+ankle_height = 0.08700000000000001
+leg_length = 1.103
+arm_length = 0.483
+hand_length = 0.202
+shoulder_width = 0.253
+hip_width = 0.181
+torso_length = 0.34900000000000003
+head_height = 0.371
+body_type = &"slim"
