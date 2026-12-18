@@ -47,6 +47,15 @@ def follow(first, names, parents=None):
     and (when `parents` is given) is a child of the bone before it. Siblings that merely have
     consecutive numbers are not a chain; the engine rejects an end bone outside the root's subtree."""
     chain = [first]
+    if parents is not None and not NUM.match(first):
+        # a model with its own names (`tools/pipeline.sh character`): no numbers to follow, so walk down the hierarchy
+        # for as long as each bone has exactly one child
+        kids = {}
+        for child, par in parents.items():
+            kids.setdefault(par, []).append(child)
+        while len(kids.get(chain[-1], [])) == 1 and len(chain) < 12:
+            chain.append(kids[chain[-1]][0])
+        return chain
     while True:
         m = NUM.match(chain[-1])
         if not m:

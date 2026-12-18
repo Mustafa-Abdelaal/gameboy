@@ -1,0 +1,26 @@
+{
+  "about": "Choices of tools/pipeline/character.py (tools/pipeline.sh character <file>). Names of sets, moves and heroes, and the limits of the bone map check. No gameplay numbers: stats and moves are copied from the template hero's content/characters/<id>.tres and the move templates.",
+  "template_hero": "archer",
+  "weapon_kinds": {
+    "sword": {"set": "sword_basic", "ultimate": "saber_ultimate"},
+    "two_handed_sword": {"set": "sword_basic", "ultimate": "saber_ultimate"},
+    "dual_blades": {"set": "sword_basic", "ultimate": "archer_ultimate"},
+    "staff": {"set": "staff_basic", "ultimate": "welt_ultimate"},
+    "spear": {"set": "staff_basic", "ultimate": "welt_ultimate"},
+    "bow": {"set": "unarmed_basic", "ultimate": "mydei_ultimate"},
+    "gun": {"set": "unarmed_basic", "ultimate": "mydei_ultimate"},
+    "none": {"set": "brawler_basic", "ultimate": "mydei_ultimate"}
+  },
+  "weapon_name_patterns": [
+    ["staff|cane|rod|pole", "staff"],
+    ["spear|lance|halberd", "spear"],
+    ["katana|sword|blade|bokken|saber|sabre", "sword"],
+    ["bow|longbow|crossbow", "bow"],
+    ["gun|rifle|pistol|revolver", "gun"]
+  ],
+  "bonemap_key_bones": ["Hips", "Head", "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightUpperArm", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg"],
+  "bonemap_shin_over_thigh_min": 0.6,
+  "bonemap_shin_over_thigh_max": 1.6,
+  "cloth_max_chain_bones": 12,
+  "junk_min_vertices": 1
+}

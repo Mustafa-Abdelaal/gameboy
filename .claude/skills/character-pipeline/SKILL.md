@@ -76,6 +76,17 @@ HeavySlash, HeavyHeadshot, Victory, Block), checked, with a skin file. One comma
    docs/pipeline/README.md "Adding another look"). Pass on its bone-mismatch warning to the owner. Ball forms and face-part
    files are NOT skins: do not add them.
 
+## One command for any model
+
+`tools/pipeline.sh character <model file>` (P20) runs this whole skill plus the shared moves, the body profile, cloth and
+the placeholder game data in one go, for any humanoid model that is NOT from Star Rail (Star Rail heroes: `tools/pipeline.sh hsr`).
+It stops with exit code 3 and ONE question when it needs a person, and you run the same command again with `--answer key=value`:
+`drop` (junk pieces), `facing` (front or back, look at `pipeline/<id>/work/inspect_renders/front.png`), `bonemap` (yes, after reading
+the key bones it prints), `mixamo` (path of the rigged FBX, for a model with no skeleton), `weapon` (only when no node name says it),
+`textures`, `set` (another shared move set). The rules above still hold: only the owner answers `drop`, `bonemap` and `mixamo`.
+It ends with `pending_roster = true` in the character file and a report in `pipeline/<id>/work/character_report.md`.
+Steps, questions, timing and the known gaps (no toon look, no cloth for numbered helper bones, no weapon grip): `docs/pipeline/character-command.md`.
+
 ## Done means
 `status` shows every step `[done]` or `[skip]`, sheets looked at, `verify.sh` says PASSED, report written.
 
