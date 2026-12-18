@@ -413,3 +413,52 @@ func test_a_camera_move_cue_starts_the_move_on_the_director() -> void:
 func test_a_camera_move_cue_with_an_unknown_name_is_skipped() -> void:
 	var out: Array = await _fire_cue(&"nope")
 	assert_bool((out[0] as CameraDirector).is_moving()).is_false()
+
+
+# --- The ultimate's three moves (G27) ----------------------------------------------
+
+const ULT_MOVES: Array[StringName] = [&"ult_face", &"ult_sweep", &"ult_impact"]
+const ULT_TIMELINE := "res://content/presentation/timelines/ultimate_template.tres"
+
+
+func test_the_ultimate_timeline_plays_the_three_moves_and_then_goes_home() -> void:
+	var tl := load(ULT_TIMELINE) as MoveTimeline
+	var played: Array[StringName] = []
+	var home: TimelineCue = null
+	for cue in MoveTimeline.in_order(tl.cues):
+		if cue.kind == &"camera_move":
+			played.append(cue.name)
+		elif cue.kind == &"camera_shot":
+			home = cue
+	assert_array(played).is_equal(ULT_MOVES)
+	assert_str(String(home.name)).is_equal(String(CameraRig.IDLE_NAME))
+	assert_int(home.scope).is_equal(TimelineCue.Scope.LAST_HIT)
+
+
+func test_the_face_close_up_is_at_face_height_for_a_short_and_a_tall_hero() -> void:
+	var rig := load(RIG_PATH) as CameraRig
+	var key: CameraKey = rig.move(&"ult_face").keys[0]
+	for height: float in [1.55, 1.95]:
+		var pose := key.pose_for(Vector3.ZERO, Vector3.ZERO, Vector3.RIGHT, rig.size_scale(height))
+		assert_float(pose.look.y / height).is_between(0.8, 0.95)
+		assert_float(pose.position.x).is_greater(0.0)  # in front of the hero
+
+
+func test_a_reset_in_the_middle_of_an_ultimate_move_drops_it() -> void:
+	var made := _director()
+	var dir: CameraDirector = made[0]
+	dir.play_move(dir.rig.move(&"ult_sweep"), made[2], null, made[3])
+	dir.advance(0.3)
+	dir.reset()
+	assert_bool(dir.is_moving()).is_false()
+	dir.show_turn(made[2], false)
+	assert_object(dir.current_shot()).is_same(dir.rig.shot(dir.idle_shot_name()))
+
+
+func test_the_ultimate_zoom_waits_while_a_move_has_the_camera() -> void:
+	var made := _director()
+	var dir: CameraDirector = made[0]
+	dir.zoom = 0.2
+	assert_float(dir.final_pose().fov).is_less(dir.base_pose().fov)
+	dir.play_move(dir.rig.move(&"ult_face"), made[2], null, made[3])
+	assert_float(dir.final_pose().fov).is_equal_approx(dir.base_pose().fov, 0.001)

@@ -463,7 +463,8 @@ func final_pose() -> CameraPose:
 		turn = shake_rotation(_trauma, _clock, rig)
 		move = nudge_offset(_nudge_age, rig.shake_kick_time, _nudge_dir, rig.shake_kick_metres)
 		max_roll = rig.max_total_roll_degrees
-	return compose(_base, sw, move, turn, kick_value(), zoom, max_roll)
+	# A move's keys set their own lens, so the ultimate's zoom waits while one is the base.
+	return compose(_base, sw, move, turn, kick_value(), 0.0 if _move != null else zoom, max_roll)
 
 
 func _apply() -> void:

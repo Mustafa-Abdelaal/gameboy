@@ -101,6 +101,8 @@ func test_the_template_has_every_step_of_the_old_cinematic_at_its_old_time() -> 
 	assert_bool(tl.hits_in_turn).is_true()
 	var steps: Array[String] = []
 	for cue in MoveTimeline.in_order(tl.cues):
+		if cue.kind in [&"camera_move", &"camera_shot"]:
+			continue  # not part of the old cinematic (test_camera_move.gd checks them)
 		var at := CuePlayer.seconds(tl.contact_frame + cue.frame, tl.fps)
 		if cue.scope == TimelineCue.Scope.MOVE:
 			steps.append(("%.2f %s %s" % [at, cue.kind, cue.name]).strip_edges())
@@ -325,6 +327,7 @@ func test_a_restart_in_the_middle_puts_everything_back() -> void:
 	battle.restart()
 	var old_numbers: int = battle._number_layer.get_child_count()
 	assert_bool(battle._takeover.is_on()).is_false()
+	assert_bool(battle._director.is_moving()).is_false()
 	assert_bool(battle.hud.visible).is_true()
 	assert_bool(battle._wave_label.visible).is_equal(wave_label)
 	assert_bool(battle.fx._cine_rect.visible).is_false()

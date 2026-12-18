@@ -211,7 +211,8 @@ Goal: Welt's ultimate is the moment you'd show a friend.
 - Who: sonnet/high. Size: large. Review: yes.
 - Read: look and feel digests, the `D03` parts. HUD gone, stage dark (`content/lighting/ultimate.tres` is ready), gold spotlight, speed lines, wipe, music dips.
 
-**[~] G27. Three ultimate camera moves**
+**[x] G27. Three ultimate camera moves**
+- Done 2026-12-18: face close-up, sweep, impact. Strip: `docs/art/captures/g27-ult-camera.png`. Open: the close-up aims by standing height (Mydei low, Archer's arm over his face); aim at the head bone.
 - Who: sonnet/high. Size: medium. Needs: G12, G26. Face close-up, sweep, impact.
 
 **[ ] G28. The live face close-up**
@@ -255,7 +256,7 @@ Goal: you play from start to victory and have nothing left to point at.
 **[ ] G38. Battle start**
 - Who: sonnet/high. Size: medium. Needs: G03, P05, P11. Enemies arrive, the camera sweeps in, the HUD slides on.
 
-**[ ] G39. Victory**
+**[~] G39. Victory**
 - Who: sonnet/high. Size: medium. Needs: G03, P05. The music ends cleanly, jingle, poses, result panel.
 
 **[!] G40. Battle music**

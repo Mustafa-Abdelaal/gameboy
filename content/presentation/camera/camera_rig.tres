@@ -22,6 +22,9 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/kill_finish.tres" id="31"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/wave_arrival.tres" id="32"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/victory_pose.tres" id="33"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/ult_face.tres" id="34"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/ult_sweep.tres" id="35"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/ult_impact.tres" id="36"]
 
 [resource]
 script = ExtResource("1")
@@ -46,7 +49,10 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"stagger_hit": ExtResource("30"),
 &"kill_finish": ExtResource("31"),
 &"wave_arrival": ExtResource("32"),
-&"victory_pose": ExtResource("33")
+&"victory_pose": ExtResource("33"),
+&"ult_face": ExtResource("34"),
+&"ult_sweep": ExtResource("35"),
+&"ult_impact": ExtResource("36")
 })
 idle_shot = &"idle_shoulder_a"
 glide_max_metres = 11.0
