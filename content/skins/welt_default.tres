@@ -28,6 +28,7 @@ anim_defeat = &"imported/Ani_Die"
 moments = {
 &"entrance": &"imported/Ani_Skill01_Ready",
 &"ready": &"imported/Ani_Skill01_Ready",
+&"ready_loop": &"imported/Ani_Skill01_Ready_Loop",
 &"light_hit": &"imported/Ani_Hit_L",
 &"heavy_hit": &"imported/Ani_Hit_H",
 &"stagger_start": &"imported/Ani_State_Stun",
