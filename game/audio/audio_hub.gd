@@ -6,13 +6,15 @@ extends Node
 ##
 ##   AudioHub.play(tree, &"ui_click")
 ##
-## Buses (made in code): Music, SFX and UI, all sent to Master. Volumes are linear 0..1. The sliders set
-## Master, Music and SFX; UI follows SFX. Fixed bus levels, variants, layers, cooldowns and ducking come
+## Buses (made in code): Music, SFX, UI and Voice, all sent to Master. Voice has one player (one line at a
+## time, by priority) and turns the music down while a line plays. Volumes are linear 0..1. The sliders set
+## Master, Music and SFX; UI and Voice follow SFX. Fixed bus levels, variants, layers, cooldowns and ducking come
 ## from the map (AudioMap / AudioEntry).
 
 const MUSIC_BUS := &"Music"
 const SFX_BUS := &"SFX"
 const UI_BUS := &"UI"
+const VOICE_BUS := &"Voice"
 
 static var _hub: AudioHub
 ## Counts plays; for debug checks only.
@@ -25,6 +27,8 @@ var music_volume := 1.0
 var sfx_volume := 1.0
 
 var _pool: Array[AudioStreamPlayer] = []
+var _voice: AudioStreamPlayer
+var _voice_priority := 0
 var _music: Array[AudioStreamPlayer] = []  # two players for crossfading
 var _active_music := 0
 var _music_key := &""
@@ -59,6 +63,7 @@ func _ready() -> void:
 	_make_bus(MUSIC_BUS)
 	_make_bus(SFX_BUS)
 	_make_bus(UI_BUS)
+	_make_bus(VOICE_BUS)
 	_add_limiter()
 	var pool_size := map.pool_size if map != null else 8  # tune-ok
 	for i in maxi(pool_size, 1):
@@ -66,6 +71,9 @@ func _ready() -> void:
 		p.bus = SFX_BUS
 		add_child(p)
 		_pool.append(p)
+	_voice = AudioStreamPlayer.new()
+	_voice.bus = VOICE_BUS
+	add_child(_voice)
 	for i in 2:
 		var m := AudioStreamPlayer.new()
 		m.bus = MUSIC_BUS
@@ -120,12 +128,19 @@ func apply_volumes() -> void:
 	var music_db := map.music_bus_db if map != null else 0.0
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(SFX_BUS), linear_to_db(sfx_volume) + sfx_db)
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(UI_BUS), linear_to_db(sfx_volume) + ui_db)
+	var voice_db := map.voice_bus_db if map != null else 0.0
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(VOICE_BUS), linear_to_db(sfx_volume) + voice_db)
 	_duck_now = _duck_target()  # at once: only the fade in _process is gradual
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(MUSIC_BUS), linear_to_db(music_volume) + music_db + _duck_now)
 
 
 func _duck_target() -> float:
-	return map.duck_db if (map != null and (_ducked or _duck_until > Time.get_ticks_msec())) else 0.0
+	if map == null:
+		return 0.0
+	var target := map.duck_db if (_ducked or _duck_until > Time.get_ticks_msec()) else 0.0
+	if _voice != null and _voice.playing and _voice_priority >= map.voice_duck_min_priority:
+		target = minf(target, map.voice_duck_db)
+	return target
 
 
 ## Moves the music toward its ducked or normal level over `seconds` of real time (hit-stop and slow motion do not count).
@@ -134,7 +149,7 @@ func _fade_duck(seconds: float) -> void:
 	if map == null or is_equal_approx(_duck_now, target):
 		return
 	var time := map.duck_attack if target < _duck_now else map.duck_release
-	_duck_now = move_toward(_duck_now, target, absf(map.duck_db) * seconds / maxf(time, 0.001))  # tune-ok
+	_duck_now = move_toward(_duck_now, target, maxf(absf(map.duck_db), absf(map.voice_duck_db)) * seconds / maxf(time, 0.001))  # tune-ok
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(MUSIC_BUS), linear_to_db(music_volume) + map.music_bus_db + _duck_now)
 
 
@@ -164,22 +179,40 @@ func play_sfx(key: StringName) -> void:
 		print("audio: play ", key)
 
 
-## Plays one entry (and, when `with_layers`, its layers). False when the entry has no loadable sound.
+## Plays one entry (and, when `with_layers`, its layers), after its delay. False when nothing will play:
+## its chance roll failed, it has no loadable sound, or a more important voice line is speaking.
 func _play_entry(entry: AudioEntry, with_layers: bool) -> bool:
+	if randf() >= entry.chance:
+		return false
 	var stream := _pick_stream(entry)
 	if stream == null:
 		return false
-	var player := _free_player()
-	player.stream = stream
-	player.bus = entry.bus
-	player.volume_db = entry.volume_db - randf() * entry.volume_random_db
-	player.pitch_scale = 1.0 + randf_range(-entry.pitch_random, entry.pitch_random)
-	player.play()
+	if entry.delay > 0.0:
+		get_tree().create_timer(entry.delay, false).timeout.connect(_start.bind(entry, stream))
+	elif not _start(entry, stream):
+		return false
 	if with_layers:
 		for layer_key in entry.layers:
 			var layer := map.entry(layer_key)
 			if layer != null:
 				_play_entry(layer, false)
+	return true
+
+
+func _start(entry: AudioEntry, stream: AudioStream) -> bool:
+	var player: AudioStreamPlayer
+	if entry.bus == VOICE_BUS:
+		if _voice.playing and entry.priority < _voice_priority:
+			return false
+		_voice_priority = entry.priority
+		player = _voice
+	else:
+		player = _free_player()
+	player.stream = stream
+	player.bus = entry.bus
+	player.volume_db = entry.volume_db - randf() * entry.volume_random_db
+	player.pitch_scale = 1.0 + randf_range(-entry.pitch_random, entry.pitch_random)
+	player.play()
 	return true
 
 

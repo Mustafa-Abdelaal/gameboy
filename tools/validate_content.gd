@@ -115,8 +115,11 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 				sound_keys[e.key] = true
 	for res in registry.all_of(&"SkinData"):
 		var skin := res as SkinData
-		var wanted: Array = [skin.defeat_sound] if not skin.defeat_sound.is_empty() else []
-		for table in [skin.move_swing_sounds, skin.move_hit_sounds]:
+		var wanted: Array = []
+		for own in [skin.defeat_sound, skin.hurt_sound, skin.hurt_heavy_sound]:
+			if not own.is_empty():
+				wanted.append(own)
+		for table in [skin.move_swing_sounds, skin.move_hit_sounds, skin.move_voice_sounds]:
 			for move_id in table:
 				wanted.append(StringName(table[move_id]))
 		for key in wanted:

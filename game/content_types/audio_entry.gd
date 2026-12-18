@@ -16,7 +16,14 @@ extends Resource
 @export var volume_random_db: float = 0.0  # tune-ok
 ## Seconds before this sound may play again (so fast multi-hit combos do not stack into noise). 0 = no limit.
 @export var cooldown: float = 0.0  # tune-ok
-## Bus it plays on: "SFX" or "UI".
+## Chance (0..1) that a play is heard at all (voice barks should not fire every time).
+@export_range(0.0, 1.0) var chance: float = 1.0  # tune-ok
+## Seconds after the call before it plays (a layer can land later than the sound it belongs to).
+@export var delay: float = 0.0  # tune-ok
+## Voice bus only (one line at a time): a line is skipped while one of higher priority is playing,
+## otherwise it replaces the playing one.
+@export var priority: int = 0  # tune-ok
+## Bus it plays on: "SFX", "UI" or "Voice".
 @export var bus: StringName = &"SFX"  # tune-ok
 ## The music bus ducks (gets quieter, see AudioMap.duck_db) for this many seconds when it plays. 0 = no ducking.
 @export var duck_seconds: float = 0.0  # tune-ok

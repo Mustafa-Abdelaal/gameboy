@@ -1645,6 +1645,15 @@ func _show_damage(ev: BattleEvent) -> void:
 	_boss_hit(ev)
 	_add_move_total(ev.amount)
 	_kill_slow(ev)
+	_sfx_hurt(ev)
+
+
+## The target's own grunt for a hit it survives (a death has the defeat sound).
+func _sfx_hurt(ev: BattleEvent) -> void:
+	if ev.target.skin == null or ev.value <= 0:
+		return
+	var heavy := config.feedback != null and _hit_tier(ev, ev.move) != FeedbackLibrary.Tier.LIGHT
+	_sfx(ev.target.skin.hurt_heavy_sound if heavy else ev.target.skin.hurt_sound)
 
 
 ## The blow that drops the wave's last enemy lands in slow motion. Not while autoplaying.
@@ -1758,6 +1767,8 @@ func _own_sound(unit: Combatant, move: MoveData, swing: bool) -> StringName:
 
 ## The sound of the attacker's swing: the skin's own for this move, else the default of a blade.
 func _sfx_swing(ev: BattleEvent) -> void:
+	if ev.source.skin != null and ev.move != null:
+		_sfx(StringName(ev.source.skin.move_voice_sounds.get(ev.move.id, &"")))
 	var own_swing := _own_sound(ev.source, ev.move, true)
 	if not own_swing.is_empty():
 		_sfx(own_swing)

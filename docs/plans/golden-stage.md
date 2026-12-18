@@ -184,7 +184,8 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Who: sonnet/high. Size: medium. Needs: P11.
 - Do: death clip, the body dissolves, last-hit slow motion. Nobody sinks into the floor.
 
-**[~] G23. Enemy sounds and Welt's voice**
+**[x] G23. Enemy sounds and Welt's voice**
+- Done 2026-12-18: Welt's voice and the two small enemies' sounds are wired, with a Voice bus that ducks the music. Nobody has listened yet.
 - Who: sonnet/high. Size: large.
 - Read: sound digest, V1; `tools/hsr_audio/`. **Check first:** his voice events can be found in the voice pack (never tried). If not after one honest attempt, do the sounds only and mark the voice blocked.
 
@@ -210,14 +211,14 @@ Goal: Welt's ultimate is the moment you'd show a friend.
 - Who: sonnet/high. Size: large. Review: yes.
 - Read: look and feel digests, the `D03` parts. HUD gone, stage dark (`content/lighting/ultimate.tres` is ready), gold spotlight, speed lines, wipe, music dips.
 
-**[ ] G27. Three ultimate camera moves**
+**[~] G27. Three ultimate camera moves**
 - Who: sonnet/high. Size: medium. Needs: G12, G26. Face close-up, sweep, impact.
 
 **[ ] G28. The live face close-up**
 - Who: sonnet/medium. Size: small. Needs: P09 (faces that move), G27.
 
-**[ ] G29. Welt's ultimate effects**
-- Who: sonnet/high. Size: large. Needs: G26. Built from his decoded effect files, the loudest look and sound in the fight.
+**[~] G29. Welt's ultimate effects**
+- Who: sonnet/high. Size: large. Needs: G26. Our own design ("Event Horizon Lattice": gather, lattice, collapse, release), the loudest look and sound in the fight.
 
 **[ ] G30. Slow motion on the targets, skip, short version**
 - Who: sonnet/medium. Size: medium. Needs: G27. Full version the first time, about 2 s after that, a skip button always.

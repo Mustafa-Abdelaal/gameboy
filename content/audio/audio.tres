@@ -543,10 +543,246 @@ pitch_random = 0.03
 variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_die_welt_02.wav"])
 cooldown = 0.1
 
+[sub_resource type="Resource" id="vx0"]
+script = ExtResource("2_ent")
+key = &"welt_vo_attack"
+path = "res://assets/audio/welt/voice/Ev_vo_avatar_atk_cast_welt_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/welt/voice/Ev_vo_avatar_atk_cast_welt_02.wav", "res://assets/audio/welt/voice/Ev_vo_avatar_atk_cast_welt_03.wav"])
+chance = 0.8
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vx1"]
+script = ExtResource("2_ent")
+key = &"welt_vo_skill"
+path = "res://assets/audio/welt/voice/Ev_vo_avatar_skill_cast_welt_01.wav"
+volume_db = -1.0
+variants = Array[String](["res://assets/audio/welt/voice/Ev_vo_avatar_skill_cast_welt_02.wav", "res://assets/audio/welt/voice/Ev_vo_avatar_skill_cast_welt_03.wav"])
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vx2"]
+script = ExtResource("2_ent")
+key = &"welt_vo_ult"
+path = "res://assets/audio/welt/voice/Ev_vo_avatar_ultra_skill_cast_welt_01.wav"
+volume_db = 0.0
+variants = Array[String](["res://assets/audio/welt/voice/Ev_vo_avatar_ultra_skill_cast_welt_02.wav"])
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vx3"]
+script = ExtResource("2_ent")
+key = &"welt_vo_hurt"
+path = "res://assets/audio/welt/voice/Ev_vo_avatar_hit_light_welt_01.wav"
+volume_db = -4.0
+variants = Array[String](["res://assets/audio/welt/voice/Ev_vo_avatar_hit_light_welt_02.wav"])
+chance = 0.7
+priority = 0
+cooldown = 1.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vx4"]
+script = ExtResource("2_ent")
+key = &"welt_vo_hurt_heavy"
+path = "res://assets/audio/welt/voice/Ev_vo_avatar_hit_heavy_welt_02.wav"
+volume_db = -3.0
+variants = Array[String](["res://assets/audio/welt/voice/Ev_vo_avatar_hit_heavy_welt_03.wav", "res://assets/audio/welt/voice/Ev_vo_avatar_hit_heavy_welt_04.wav"])
+priority = 1
+cooldown = 0.5
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vx5"]
+script = ExtResource("2_ent")
+key = &"minion02_vo_skill01"
+path = "res://assets/audio/sfx/enemies/Ev_vo_monster_aml_minion02_00_skill01_01.wav"
+volume_db = -5.0
+pitch_random = 0.04
+cooldown = 0.1
+
+[sub_resource type="Resource" id="vx6"]
+script = ExtResource("2_ent")
+key = &"minion02_vo_skill02"
+path = "res://assets/audio/sfx/enemies/Ev_vo_monster_aml_minion02_00_skill02_01.wav"
+volume_db = -5.0
+pitch_random = 0.04
+cooldown = 0.1
+
+[sub_resource type="Resource" id="vx7"]
+script = ExtResource("2_ent")
+key = &"minion02_hurt"
+path = "res://assets/audio/sfx/enemies/Ev_vo_monster_aml_minion02_00_hit_light_01.wav"
+volume_db = -7.0
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_vo_monster_aml_minion02_00_hit_light_02.wav"])
+pitch_random = 0.05
+cooldown = 0.4
+
+[sub_resource type="Resource" id="vx8"]
+script = ExtResource("2_ent")
+key = &"minion02_hurt_heavy"
+path = "res://assets/audio/sfx/enemies/Ev_vo_monster_aml_minion02_00_hit_heavy_01.wav"
+volume_db = -5.0
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_vo_monster_aml_minion02_00_hit_heavy_02.wav"])
+pitch_random = 0.05
+cooldown = 0.4
+
+[sub_resource type="Resource" id="vx9"]
+script = ExtResource("2_ent")
+key = &"minion02_die"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_die_aml_minion02_01.wav"
+volume_db = -4.0
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_sfx_monster_die_aml_minion02_02.wav"])
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="vx10"]
+script = ExtResource("2_ent")
+key = &"minion03_vo_skill01"
+path = "res://assets/audio/sfx/enemies/Ev_vo_monster_aml_minion03_00_skill01_01.wav"
+volume_db = -5.0
+pitch_random = 0.04
+cooldown = 0.1
+
+[sub_resource type="Resource" id="vx11"]
+script = ExtResource("2_ent")
+key = &"minion03_vo_skill02"
+path = "res://assets/audio/sfx/enemies/Ev_vo_monster_aml_minion03_00_skill02_01.wav"
+volume_db = -5.0
+pitch_random = 0.04
+cooldown = 0.1
+
+[sub_resource type="Resource" id="vx12"]
+script = ExtResource("2_ent")
+key = &"minion03_hurt"
+path = "res://assets/audio/sfx/enemies/Ev_vo_monster_aml_minion03_00_hit_light_01.wav"
+volume_db = -7.0
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_vo_monster_aml_minion03_00_hit_light_02.wav"])
+pitch_random = 0.05
+cooldown = 0.4
+
+[sub_resource type="Resource" id="vx13"]
+script = ExtResource("2_ent")
+key = &"minion03_hurt_heavy"
+path = "res://assets/audio/sfx/enemies/Ev_vo_monster_aml_minion03_00_hit_heavy_01.wav"
+volume_db = -5.0
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_vo_monster_aml_minion03_00_hit_heavy_02.wav"])
+pitch_random = 0.05
+cooldown = 0.4
+
+[sub_resource type="Resource" id="vx14"]
+script = ExtResource("2_ent")
+key = &"minion03_die"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_die_aml_minion03_01.wav"
+volume_db = -4.0
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_sfx_monster_die_aml_minion03_02.wav"])
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="vx15"]
+script = ExtResource("2_ent")
+key = &"minion02_attack1_late"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_aml_minion02_as_01.wav"
+volume_db = -6.0
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_aml_minion02_as_02.wav"])
+pitch_random = 0.03
+delay = 1.96
+
+[sub_resource type="Resource" id="vx16"]
+script = ExtResource("2_ent")
+key = &"minion02_attack1"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_aml_minion02_01.wav"
+volume_db = -6.0
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_aml_minion02_02.wav"])
+pitch_random = 0.03
+cooldown = 0.1
+layers = Array[StringName]([&"minion02_attack1_late"])
+
+[sub_resource type="Resource" id="vx17"]
+script = ExtResource("2_ent")
+key = &"minion02_attack2_late"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_02_aml_minion02_as_02.wav"
+volume_db = -6.0
+pitch_random = 0.03
+delay = 2.49
+
+[sub_resource type="Resource" id="vx18"]
+script = ExtResource("2_ent")
+key = &"minion02_attack2"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_02_aml_minion02_01.wav"
+volume_db = -8.0
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_02_aml_minion02_02.wav"])
+pitch_random = 0.03
+cooldown = 0.1
+layers = Array[StringName]([&"minion02_attack2_late"])
+
+[sub_resource type="Resource" id="vx19"]
+script = ExtResource("2_ent")
+key = &"minion02_hit1"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_hit_aml_minion02_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_hit_aml_minion02_02.wav"])
+pitch_random = 0.04
+cooldown = 0.04
+
+[sub_resource type="Resource" id="vx20"]
+script = ExtResource("2_ent")
+key = &"minion02_hit2"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_02_hit_aml_minion02_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_02_hit_aml_minion02_02.wav"])
+pitch_random = 0.04
+cooldown = 0.04
+
+[sub_resource type="Resource" id="vx21"]
+script = ExtResource("2_ent")
+key = &"minion02_hit2_heavy"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_02_hit_hvy_aml_minion02_01.wav"
+volume_db = -3.0
+pitch_random = 0.04
+cooldown = 0.04
+
+[sub_resource type="Resource" id="vx22"]
+script = ExtResource("2_ent")
+key = &"minion03_attack1"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_aml_minion03_01.wav"
+volume_db = -6.0
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_aml_minion03_02.wav"])
+pitch_random = 0.03
+cooldown = 0.1
+
+[sub_resource type="Resource" id="vx23"]
+script = ExtResource("2_ent")
+key = &"minion03_attack2"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_02_aml_minion03_04.wav"
+volume_db = -8.0
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_02_aml_minion03_05.wav"])
+pitch_random = 0.03
+cooldown = 0.1
+
+[sub_resource type="Resource" id="vx24"]
+script = ExtResource("2_ent")
+key = &"minion03_hit_impact"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_hit_aml_minion03_04.wav"
+volume_db = -10.0
+pitch_random = 0.04
+
+[sub_resource type="Resource" id="vx25"]
+script = ExtResource("2_ent")
+key = &"minion03_hit"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_hit_aml_minion03_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_hit_aml_minion03_02.wav"])
+pitch_random = 0.04
+cooldown = 0.04
+layers = Array[StringName]([&"minion03_hit_impact"])
+
 [resource]
 script = ExtResource("1_map")
 id = &"audio"
-sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("e49"), SubResource("e50"), SubResource("e51"), SubResource("e52"), SubResource("e53"), SubResource("e54"), SubResource("e55"), SubResource("e56"), SubResource("e57"), SubResource("e58")])
+sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("e49"), SubResource("e50"), SubResource("e51"), SubResource("e52"), SubResource("e53"), SubResource("e54"), SubResource("e55"), SubResource("e56"), SubResource("e57"), SubResource("e58"), SubResource("vx0"), SubResource("vx1"), SubResource("vx2"), SubResource("vx3"), SubResource("vx4"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25")])
 kind_sounds = {
 "GUN": &"pistol_shot",
 "SLASH": &"slash",
@@ -572,3 +808,6 @@ duck_release = 0.6
 limiter_ceiling_db = -1.5
 limiter_release = 0.1
 duck_attack = 0.15
+voice_bus_db = 0.0
+voice_duck_db = -8.0
+voice_duck_min_priority = 2

@@ -63,6 +63,12 @@ extends Resource
 ## the attack-style sound and the light / heavy impact; a crit still adds its own). Empty = defaults.
 @export var move_swing_sounds: Dictionary = {}
 @export var move_hit_sounds: Dictionary = {}
+## move id -> voice line or shout played when that move starts, on top of its swing sound.
+@export var move_voice_sounds: Dictionary = {}
+## Sound keys played when this unit takes a hit it survives: a light one, and a heavy one (anything above
+## the light feedback tier). Empty = no grunt.
+@export var hurt_sound: StringName
+@export var hurt_heavy_sound: StringName
 ## Sound key played when this unit is defeated (empty = the default hero / enemy defeat sound).
 @export var defeat_sound: StringName
 ## How this unit's attacks look (empty = the config's default for heroes or enemies).

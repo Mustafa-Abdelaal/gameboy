@@ -26,6 +26,12 @@ extends Resource
 @export var music_bus_db: float = -6.0  # tune-ok
 @export var sfx_bus_db: float = 0.0  # tune-ok
 @export var ui_bus_db: float = -4.0  # tune-ok
+## The Voice bus level in dB, under the SFX slider.
+@export var voice_bus_db: float = 0.0  # tune-ok
+## Music bus is this many dB quieter while a voice line of at least voice_duck_min_priority plays.
+@export var voice_duck_db: float = -8.0  # tune-ok
+## Voice lines below this priority (grunts) do not duck the music.
+@export var voice_duck_min_priority: int = 1  # tune-ok
 ## How fast (seconds) the music comes back after a duck.
 @export var duck_release: float = 0.6  # tune-ok
 ## Safety limiter on the Master bus: no sample leaves above this level, so loud pile-ups cannot clip.

@@ -36,3 +36,27 @@ move_anims = {
 &"aml_minion02_special": [&"imported/Ani_Skill03"],
 &"aml_minion02_ultimate": [&"imported/Ani_Skill03"]
 }
+move_swing_sounds = {
+&"aml_minion02_basic": &"minion02_attack1",
+&"aml_minion02_light": &"minion02_attack1",
+&"aml_minion02_heavy": &"minion02_attack2",
+&"aml_minion02_special": &"minion02_attack2",
+&"aml_minion02_ultimate": &"minion02_attack2"
+}
+move_hit_sounds = {
+&"aml_minion02_basic": &"minion02_hit1",
+&"aml_minion02_light": &"minion02_hit1",
+&"aml_minion02_heavy": &"minion02_hit2_heavy",
+&"aml_minion02_special": &"minion02_hit2",
+&"aml_minion02_ultimate": &"minion02_hit2"
+}
+move_voice_sounds = {
+&"aml_minion02_basic": &"minion02_vo_skill01",
+&"aml_minion02_light": &"minion02_vo_skill01",
+&"aml_minion02_heavy": &"minion02_vo_skill02",
+&"aml_minion02_special": &"minion02_vo_skill02",
+&"aml_minion02_ultimate": &"minion02_vo_skill02"
+}
+defeat_sound = &"minion02_die"
+hurt_sound = &"minion02_hurt"
+hurt_heavy_sound = &"minion02_hurt_heavy"

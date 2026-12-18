@@ -59,6 +59,14 @@ move_hit_sounds = {
 &"welt_ultimate": &"welt_ult_hit"
 }
 defeat_sound = &"welt_die"
+move_voice_sounds = {
+&"welt_basic": &"welt_vo_attack",
+&"welt_light": &"welt_vo_skill",
+&"welt_heavy": &"welt_vo_skill",
+&"welt_ultimate": &"welt_vo_ult"
+}
+hurt_sound = &"welt_vo_hurt"
+hurt_heavy_sound = &"welt_vo_hurt_heavy"
 move_effect_styles = {
 &"welt_basic": ExtResource("st_basic"),
 &"welt_light": ExtResource("st_light"),

@@ -413,8 +413,12 @@ static func _check_audio(map: AudioMap, problems: PackedStringArray) -> void:
 		for v in e.variants:
 			if not ResourceLoader.exists(v):
 				problems.append("audio map: %s: variant file %s does not exist" % [e.key, v])
-		if e.bus != &"SFX" and e.bus != &"UI":
-			problems.append("audio map: %s: bus must be SFX or UI" % e.key)
+		if not e.bus in [AudioHub.SFX_BUS, AudioHub.UI_BUS, AudioHub.VOICE_BUS]:
+			problems.append("audio map: %s: bus must be SFX, UI or Voice" % e.key)
+		if e.chance <= 0.0 or e.chance > 1.0 or e.delay < 0.0 or e.priority < 0:
+			problems.append("audio map: %s: chance must be above 0 and at most 1, delay and priority not negative" % e.key)
+	if map.voice_duck_db > 0.0:
+		problems.append("audio map: voice_duck_db must be 0 or less")
 	for e in map.sounds:
 		for layer in e.layers:
 			if not keys.has(layer):
