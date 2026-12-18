@@ -3,11 +3,11 @@
 [ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1"]
 [ext_resource type="Resource" path="res://content/skins/flame_reaver_default.tres" id="sk"]
 [ext_resource type="Script" path="res://game/content_types/enemy_move_entry.gd" id="er"]
+[ext_resource type="Script" path="res://game/content_types/boss_phase.gd" id="ph"]
 [ext_resource type="Resource" path="res://content/moves/flame_reaver_basic.tres" id="mv_0"]
 [ext_resource type="Resource" path="res://content/moves/flame_reaver_light.tres" id="mv_1"]
 [ext_resource type="Resource" path="res://content/moves/flame_reaver_heavy.tres" id="mv_2"]
 [ext_resource type="Resource" path="res://content/moves/flame_reaver_special.tres" id="mv_3"]
-[ext_resource type="Resource" path="res://content/moves/flame_reaver_ultimate.tres" id="mv_4"]
 
 [sub_resource type="Resource" id="row_0"]
 script = ExtResource("er")
@@ -17,39 +17,66 @@ target_rule = 0
 
 [sub_resource type="Resource" id="row_1"]
 script = ExtResource("er")
-move = ExtResource("mv_1")
+move = ExtResource("mv_3")
 weight = 2.0
 target_rule = 0
 
 [sub_resource type="Resource" id="row_2"]
 script = ExtResource("er")
 move = ExtResource("mv_2")
+weight = 1.0
+target_rule = 0
+telegraphed = true
+break_threshold = 0.15
+delay_turns = 1
+
+[sub_resource type="Resource" id="p2_basic"]
+script = ExtResource("er")
+move = ExtResource("mv_0")
 weight = 2.0
 target_rule = 0
 
-[sub_resource type="Resource" id="row_3"]
+[sub_resource type="Resource" id="p2_light"]
+script = ExtResource("er")
+move = ExtResource("mv_1")
+weight = 2.0
+target_rule = 1
+
+[sub_resource type="Resource" id="p2_special"]
 script = ExtResource("er")
 move = ExtResource("mv_3")
-weight = 1.0
+weight = 2.5
 target_rule = 0
 
-[sub_resource type="Resource" id="row_4"]
+[sub_resource type="Resource" id="p2_heavy"]
 script = ExtResource("er")
-move = ExtResource("mv_4")
-weight = 1.0
+move = ExtResource("mv_2")
+weight = 2.5
 target_rule = 0
+telegraphed = true
+break_threshold = 0.2
+delay_turns = 1
+
+[sub_resource type="Resource" id="phase_2"]
+script = ExtResource("ph")
+display_name = "Veil Ablaze"
+hp_threshold = 50.0
+moves = Array[ExtResource("er")]([SubResource("p2_basic"), SubResource("p2_light"), SubResource("p2_special"), SubResource("p2_heavy")])
+attack_mult = 1.2
+speed_mult = 1.15
 
 [resource]
 script = ExtResource("1")
 id = &"flame_reaver"
-; PLACEHOLDER name and stats (stats copied from the Horned Legion Fighter).
-display_name = "Flame Reaver"
-max_hp = 900
-shield_layers = 3
-attack = 110
-defense = 80
-speed = 80
-flat_damage_cut = 25
+display_name = "Ashveil Reaper"
+max_hp = 4000
+shield_layers = 24
+attack = 230
+defense = 60
+speed = 95
+flat_damage_cut = 10
+poise = 30
 size_class = &"huge"
-moves = Array[ExtResource("er")]([SubResource("row_0"), SubResource("row_1"), SubResource("row_2"), SubResource("row_3"), SubResource("row_4")])
+moves = Array[ExtResource("er")]([SubResource("row_0"), SubResource("row_1"), SubResource("row_2")])
 skin = ExtResource("sk")
+phases = Array[ExtResource("ph")]([SubResource("phase_2")])

@@ -6,14 +6,14 @@
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("3")
-multiplier = 0.4
+multiplier = 2.2
 hits = 2
 
 [resource]
 script = ExtResource("2")
 id = &"flame_reaver_basic"
 display_name = "Reaping Swing"
-description = "PLACEHOLDER enemy move (stats copied from the Horned Legion Fighter). Plays the clip Ani_Skill01."
+description = "A reaching staff strike on one hero. Plays the clip Ani_Skill01."
 kind = 0
 pick = 1
 impact = 10

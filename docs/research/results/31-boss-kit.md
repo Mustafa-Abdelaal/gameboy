@@ -128,3 +128,20 @@ One thing to watch: `Ani_Skill04` as the wind-up needs G34, because today the te
 5. **24 shield layers.** Unusually high, but needed so he acts at all against four heroes.
 6. **Balance target counted for the boss wave only** (rounds of wave 2), not both waves.
 7. **A small tool change** (section 6) is needed before the "done when" of G31 can be checked.
+
+## 9. Measured (2026-12-18)
+
+`tools/balance_sim.sh --mode=encounter --encounter=golden --runs=200`, squad Welt, Saber, Archer, Mydei. One change from section 4: the boss's `attack` went from 160 to **230** (phase 2: 276). At 160 the smart bot won every fight.
+
+| `attack` | Bot | Seed | Wins | Median boss rounds | Telegraphs / broken per run |
+|---|---|---|---|---|---|
+| 160 | smart | 1 and 2 | 100% | 6.50 | 0.91 / 0.25 |
+| 160 | simple | 1 and 2 | 0% | 8.50 | 1.76 / 0.08 |
+| **230** | smart | 1 | **76%** | **6.50** | 1.09 / 0.24 |
+| **230** | smart | 2 | **75%** | **6.50** | 1.10 / 0.24 |
+| **230** | smart | 1001 | **77%** | **6.25** | 1.04 / 0.22 |
+| 230 | simple | 1, 2 and 1001 | 0% | 5.75 | 1.18 to 1.28 / 0.02 to 0.03 |
+
+- Both targets are met: the smart bot wins 60% to 85%, and the boss wave is 4 to 8 rounds.
+- The big jump attack shows up less than section 6 hoped: about 1.1 times per fight, not 2 or more. To see it more, raise the `weight` of Falling Crescent and lower `attack` to compensate.
+- Seeds 1 and 2 are nearly the same test (the tool uses seed, seed + 1, and so on), so seed 1001 is the independent check.

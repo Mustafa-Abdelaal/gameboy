@@ -3,10 +3,11 @@
 [ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1"]
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="2"]
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="3"]
+[ext_resource type="Resource" path="res://content/statuses/flame_reaver_scorch.tres" id="scorch"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("3")
-multiplier = 0.5
+multiplier = 1.0
 hits = 2
 target = 1
 
@@ -14,8 +15,8 @@ target = 1
 script = ExtResource("2")
 id = &"flame_reaver_special"
 display_name = "Ember Call"
-description = "PLACEHOLDER enemy move (stats copied from the Horned Legion Fighter). Plays the clip Ani_Skill03."
+description = "A fire chant that burns the whole squad. Plays the clip Ani_Skill03."
 kind = 1
 impact = 25
 delivery = 2
-effects = Array[ExtResource("1")]([SubResource("eff_0")])
+effects = Array[ExtResource("1")]([SubResource("eff_0"), ExtResource("scorch")])

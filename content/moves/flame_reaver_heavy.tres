@@ -6,16 +6,22 @@
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("3")
-multiplier = 1.4
+multiplier = 4.0
 hits = 1
+
+[sub_resource type="Resource" id="eff_1"]
+script = ExtResource("3")
+multiplier = 0.5
+hits = 1
+target = 1
 
 [resource]
 script = ExtResource("2")
 id = &"flame_reaver_heavy"
 display_name = "Falling Crescent"
-description = "PLACEHOLDER enemy move (stats copied from the Horned Legion Fighter). Plays the clip Ani_Skill08."
+description = "A leaping strike on the marked hero that splashes the whole squad. Plays the clip Ani_Skill08."
 kind = 2
 pick = 1
-impact = 40
+impact = 60
 delivery = 0
-effects = Array[ExtResource("1")]([SubResource("eff_0")])
+effects = Array[ExtResource("1")]([SubResource("eff_0"), SubResource("eff_1")])

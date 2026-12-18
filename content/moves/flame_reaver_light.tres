@@ -6,14 +6,14 @@
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("3")
-multiplier = 0.6
+multiplier = 2.0
 hits = 2
 
 [resource]
 script = ExtResource("2")
 id = &"flame_reaver_light"
 display_name = "Cloak Sweep"
-description = "PLACEHOLDER enemy move (stats copied from the Horned Legion Fighter). Plays the clip Ani_Skill02."
+description = "A wide sweep at the weakest hero. Plays the clip Ani_Skill02."
 kind = 1
 pick = 1
 impact = 15

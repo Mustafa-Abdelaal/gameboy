@@ -6,6 +6,7 @@ extends SceneTree
 ## Run mode: --weapons=off makes the bot ignore weapons (default on: it buys and equips them).
 ## Run: tools/balance_sim.sh --mode=endless --runs=20 --seed=1 [--max-waves=30]
 ##      tools/balance_sim.sh --mode=run --runs=20 --seed=1 --difficulty=short|normal|long
+##      tools/balance_sim.sh --mode=encounter --encounter=golden --runs=200 --seed=1
 ## Not part of tools/verify.sh. Tunables come from content/ or from these arguments.
 
 const MAX_STEPS_DEFAULT := 20000  # safety stop per battle, not a gameplay number
@@ -41,17 +42,24 @@ func _init() -> void:
 			_endless(registry, runs, seed_value, int(_args.get("max-waves", "30")))
 		"run":
 			_run_mode(registry, runs, seed_value, StringName(_args.get("difficulty", "short")))
+		"encounter":
+			var fixed := registry.encounter(StringName(_args.get("encounter", "golden")))
+			if fixed == null:
+				printerr("unknown --encounter")
+				quit(1)
+				return
+			_encounter_mode(registry, fixed, runs, seed_value)
 		_:
-			printerr("unknown --mode=%s (endless or run)" % mode)
+			printerr("unknown --mode=%s (endless, run or encounter)" % mode)
 			quit(1)
 			return
 	quit(0)
 
 
-## Plays the battle to its end with the bot. Returns the number of bot (hero) turns.
-func _play(sim: BattleSim) -> void:
+## Plays the battle to its end with the bot, or only `limit` steps of it. Adds the bot turns to _turns.
+func _play(sim: BattleSim, limit: int = 0) -> void:
 	var steps := 0
-	var max_steps := int(_args.get("max-steps", str(MAX_STEPS_DEFAULT)))
+	var max_steps := limit if limit > 0 else int(_args.get("max-steps", str(MAX_STEPS_DEFAULT)))
 	while not sim.is_over() and steps < max_steps:
 		steps += 1
 		if sim.needs_replacement():
@@ -61,6 +69,9 @@ func _play(sim: BattleSim) -> void:
 			sim.resolve_next()
 		elif sim.is_player_turn():
 			_turns += 1
+			if _smart and _args.get("mode", "") == "encounter":  # the other modes keep their old bot
+				_smart_turn(sim)
+				continue
 			var usable := sim.usable_actions()
 			if usable.is_empty():
 				sim.skip_turn()
@@ -69,7 +80,7 @@ func _play(sim: BattleSim) -> void:
 				sim.perform(skill, sim.valid_targets(skill)[0])
 		else:
 			sim.run_enemy_turn()
-	if not sim.is_over():
+	if not sim.is_over() and limit == 0:
 		printerr("battle did not finish in %d steps" % max_steps)
 
 
@@ -456,6 +467,79 @@ func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty
 		keys.sort()
 		for k in keys:
 			print("    %-24s %d" % [k, deaths[k]])
+
+
+## One fixed fight, played `runs` times. Boss rounds = hero turns in the last wave / 4.
+func _encounter_mode(registry: ContentRegistry, fixed: EncounterData, runs: int, seed_value: int) -> void:
+	var wins := 0
+	var rounds: Array[float] = []
+	var telegraphs := 0
+	var breaks := 0
+	print("")
+	print("run | result | boss rounds | heroes down | telegraphs | broken | boss HP left")
+	for r in runs:
+		_turns = 0
+		_buff_wait.clear()
+		var run := EndlessRun.new(registry.endless(), registry.balance(), registry.upgrades(), seed_value + r, fixed)
+		var started := 0
+		var broken := 0
+		var before := 0
+		var sim: BattleSim
+		while not run.is_over():
+			sim = run.start_wave()
+			before = _turns
+			var counted := _play_counting(sim)
+			started += counted.x
+			broken += counted.y
+			run.record_wave_result()
+			if not sim.is_over():
+				break
+		var won := sim.outcome == BattleSim.Outcome.VICTORY and run.is_final_wave()
+		var boss_rounds := (_turns - before) / 4.0 if run.is_final_wave() else 0.0
+		var down := 0
+		for unit in run.squad:
+			if not unit.is_alive():
+				down += 1
+		var boss_hp := 0
+		if not won and run.is_final_wave():
+			for unit in sim.enemies:
+				boss_hp += unit.hp
+		wins += 1 if won else 0
+		if run.is_final_wave():
+			rounds.append(boss_rounds)
+		telegraphs += started
+		breaks += broken
+		print("%3d | %6s | %11.2f | %11d | %10d | %6d | %12d" % [r + 1, "won" if won else "lost", boss_rounds, down, started, broken, boss_hp])
+	rounds.sort()
+	var median := 0.0
+	if not rounds.is_empty():
+		median = (rounds[(rounds.size() - 1) / 2] + rounds[rounds.size() / 2]) / 2.0
+	print("")
+	print("ENCOUNTER %s  bot=%s  runs=%d  seed=%d" % [fixed.id, "smart" if _smart else "simple", runs, seed_value])
+	print("  wins: %d / %d (%.0f%%)   median boss-wave rounds: %.2f   reached the last wave: %d" % [wins, runs, 100.0 * wins / maxi(runs, 1), median, rounds.size()])
+	print("  telegraphs per run: %.2f   broken per run: %.2f" % [float(telegraphs) / maxi(runs, 1), float(breaks) / maxi(runs, 1)])
+
+
+## _play one step at a time, watching the enemies' charges. Returns (telegraphs started, broken).
+func _play_counting(sim: BattleSim) -> Vector2i:
+	var counts := Vector2i.ZERO
+	var charging := {}
+	var was_broken := {}
+	var max_steps := int(_args.get("max-steps", str(MAX_STEPS_DEFAULT)))
+	var steps := 0
+	while not sim.is_over() and steps < max_steps:
+		steps += 1
+		_play(sim, 1)
+		for unit in sim.enemies:
+			if unit.is_charging() and not charging.get(unit, false):
+				counts.x += 1
+			if unit.charge_broken and not was_broken.get(unit, false):
+				counts.y += 1
+			charging[unit] = unit.is_charging()
+			was_broken[unit] = unit.charge_broken
+	if not sim.is_over():
+		printerr("battle did not finish in %d steps" % max_steps)
+	return counts
 
 
 func _party_hp(sim: BattleSim) -> float:
