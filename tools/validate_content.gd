@@ -5,6 +5,8 @@ extends SceneTree
 ## Run through tools/verify.sh, or:
 ##   tools/godot.sh headless --script res://tools/validate_content.gd
 
+const PoseLib := preload("res://tools/anim/pose_lib.gd")
+
 
 func _initialize() -> void:
 	var registry := ContentRegistry.new()
@@ -106,7 +108,45 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 			out.append(p)
 	for res in registry.all_of(&"MotionLimits"):
 		out.append_array((res as MotionLimits).validate())
+	for res in registry.all_of(&"FitLimits"):
+		out.append_array(_fit_exempt_problems(res as FitLimits, registry.all_of(&"BodyProfile")))
+		out.append_array((res as FitLimits).validate())
 	out.append_array(BodyTypes.check_all(registry.all_of(&"BodyTypes"), registry.all_of(&"BodyProfile"), registry.all_of(&"ClipSuits")))
+	return out
+
+
+## The body_exempt patterns of fit_limits against what each character really has: no pattern may match one of
+## the character's humanoid body bones (by the real bone name in its skeleton) or a material listed as body for
+## it in body_named_materials. (FitLimits.validate() checks the pattern shape and the humanoid names.)
+func _fit_exempt_problems(lim: FitLimits, profiles: Array) -> Array[String]:
+	var out: Array[String] = []
+	for cid in lim.body_exempt:
+		var pats: PackedStringArray = lim.body_exempt[cid]
+		var body_mats: PackedStringArray = lim.body_named_materials.get(cid, PackedStringArray())
+		for pat in pats:
+			for m in body_mats:
+				if m.matchn(pat):
+					out.append("fit limits %s: body_exempt pattern '%s' for %s matches the body material %s" % [lim.id, pat, cid, m])
+		var scene: PackedScene = null
+		for p in profiles:
+			if (p as BodyProfile).id == cid:
+				scene = load((p as BodyProfile).model_scene) as PackedScene
+		if scene == null:
+			out.append("fit limits %s: body_exempt names character %s, which has no body profile with a model scene" % [lim.id, cid])
+			continue
+		var model: Node = scene.instantiate()
+		var skeletons := model.find_children("*", "Skeleton3D", true, false)
+		if skeletons.is_empty():
+			out.append("fit limits %s: the model of %s has no skeleton to check body_exempt against" % [lim.id, cid])
+		else:
+			var rig := PoseLib.new()
+			if rig.setup(skeletons[0] as Skeleton3D, "") == "":
+				for h in rig.hmap:
+					var bone_name: String = rig.names[rig.hmap[h]]
+					for pat in pats:
+						if bone_name.matchn(pat):
+							out.append("fit limits %s: body_exempt pattern '%s' for %s matches the body bone %s (%s)" % [lim.id, pat, cid, bone_name, h])
+		model.free()
 	return out
 
 

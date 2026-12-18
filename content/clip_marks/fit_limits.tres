@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FitLimits" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fit_limits.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fit_limits"
+plant_height_m = 0.05
+plant_speed_mps = 1.0
+plant_min_seconds = 0.1
+foot_blend_seconds = 0.1
+drag_speed_mps = 1.5
+drag_lift_m = 0.07
+foot_miss_report_m = 0.01
+limb_straight_share = 0.02
+grip_gap_max_m = 0.15
+grip_min_share = 0.2
+grip_blend_seconds = 0.1
+grip_main_side = &"Right"
+clear_max_push_arm_share = 0.3
+clear_max_elbow_roll_deg = 30.0
+clear_max_arm_turn_deg = 30.0
+clear_min_elbow_lever_share = 0.05
+clear_steps = 8
+clear_margin_m = 0.003
+clear_blend_seconds = 0.15
+body_exempt = Dictionary[StringName, PackedStringArray]({
+&"kiana": PackedStringArray("New_Material_1.001", "New_Material_2.001", "New_Material_3")
+})
+body_exempt_cloth = true
+body_named = PackedStringArray("Hips", "Spine", "Chest", "UpperChest", "Neck", "Head", "LeftShoulder", "LeftUpperArm", "LeftLowerArm", "LeftHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "LeftToes", "RightShoulder", "RightUpperArm", "RightLowerArm", "RightHand", "RightUpperLeg", "RightLowerLeg", "RightFoot", "RightToes")
+body_named_materials = Dictionary[StringName, PackedStringArray]({
+&"kiana": PackedStringArray("New_Material", "New_Material_1", "New_Material_2", "New_Material_Variant", "New_Material_Variant_Variant", "material", "material_10", "Mat_0", "Mat_1", "Mat_2")
+})
+guard_on = true
+guard_warn_turn_deg = 45.0

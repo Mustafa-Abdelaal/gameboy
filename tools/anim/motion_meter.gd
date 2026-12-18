@@ -10,6 +10,7 @@ extends SceneTree
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
 const BodyClearance := preload("res://tools/anim/body_clearance.gd")
+const BodyExempt := preload("res://tools/anim/body_exempt.gd")
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const LIMITS_ID := &"motion_limits"
 ## Bones that are expected to move in any move, by humanoid name (fingers and toes are left out).
@@ -126,6 +127,7 @@ func _find_hero() -> void:
 		done = true
 		return
 	clearance = BodyClearance.new()
+	clearance.exempt = BodyExempt.patterns(String(hero_id))   # loose cloth a hand may brush (docs/pipeline/fit-body.md)
 	var cerr := clearance.setup(view._model, rig)
 	if cerr != "":
 		printerr("motion_meter: body layer skipped (%s)" % cerr)

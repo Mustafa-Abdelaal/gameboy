@@ -8,6 +8,7 @@ extends SceneTree
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
 const BodyClearance := preload("res://tools/anim/body_clearance.gd")
+const BodyExempt := preload("res://tools/anim/body_exempt.gd")
 const CORE_BONES := ["Hips", "Spine", "Chest", "UpperChest", "Neck", "Head", "UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot"]
 
 var limits: MotionLimits
@@ -52,6 +53,7 @@ func _main() -> void:
 	if err != "":
 		printerr("p16_meter: ", err); quit(2); return
 	clearance = BodyClearance.new()
+	clearance.exempt = BodyExempt.patterns(BodyExempt.id_for_model(String(a["model"])))   # loose cloth (fit-body.md)
 	var cerr := clearance.setup(model, rig)
 	if cerr != "":
 		printerr("p16_meter: body layer skipped (%s)" % cerr)

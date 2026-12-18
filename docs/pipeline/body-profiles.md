@@ -105,6 +105,8 @@ With `--use-profile`:
    spot (the same measuring code).
 
 The arm-in-body fix (clearance) still runs after this unless `--no-clearance` is given.
+`--fit-body` does all of the above and then fixes feet, two-handed grips and hands in the body
+with capped IK instead of the old clearance: `docs/pipeline/fit-body.md`.
 
 ## Proof (scratch copies only)
 
@@ -151,7 +153,7 @@ What this says, honestly:
 
 - `height` and `head_height` include hats and hair on the head (Alice, La Signora, Kiana,
   the tall AML minion). Types do not use height for this reason.
-- Foot sliding is not addressed here (that is P18), and the arm fit only moves hands toward
-  a scaled target; it does not hold a two-hand grip together.
+- Foot sliding is not addressed here, and the arm fit only moves hands toward a scaled
+  target; it does not hold a two-hand grip together. Both are `--fit-body` (`docs/pipeline/fit-body.md`).
 - The thresholds were picked to match the 14 bodies we have; a new body near a border
   (shoulder share around 0.26 or 0.32) may need a look.

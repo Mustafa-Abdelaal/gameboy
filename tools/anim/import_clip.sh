@@ -16,13 +16,15 @@
 #   --fingers              also copy finger poses (off by default)
 #   --source-turn-y DEG    turn the file's character by DEG degrees first (when it faces the wrong way)
 #   --use-profile          fit the move to our body with the body profiles (docs/pipeline/body-profiles.md)
+#   --fit-body             also keep planted feet still, two-handed grips together and hands out of the body
+#                          (implies --use-profile; docs/pipeline/fit-body.md)
 #   --source-profile ID    whose body the file's clip was made on (default: measure the file's body now)
 # Short paths from the repo folder work best (long Windows paths get mangled).
 # Then look at it:  tools/viewer.sh <id>   or   tools/anim/sheet.sh (see docs/pipeline/authoring-animations.md)
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT" || exit 1
-if [[ $# -lt 2 || "$1" == -* ]]; then sed -n '2,20p' "${BASH_SOURCE[0]}"; exit 2; fi
+if [[ $# -lt 2 || "$1" == -* ]]; then sed -n '2,22p' "${BASH_SOURCE[0]}"; exit 2; fi
 CID="$1"; FILE="$2"; shift 2
 ORIG_ARGS=("$@")
 GD_ARGS=()
@@ -31,7 +33,7 @@ while [[ $# -gt 0 ]]; do
     --name|--bonemap|--trim|--anim|--source-turn-y|--model|--out-lib|--library|--clips-json|--source-label|--fps|--exclude-bones|--source-profile)
       [[ $# -ge 2 ]] || { echo "import_clip: $1 needs a value" >&2; exit 2; }
       GD_ARGS+=("$1=$2"); shift 2;;
-    --loop|--no-root-motion|--in-place|--fingers|--no-attach|--no-record|--no-clearance|--use-profile)
+    --loop|--no-root-motion|--in-place|--fingers|--no-attach|--no-record|--no-clearance|--use-profile|--fit-body)
       GD_ARGS+=("$1=1"); shift;;
     *) echo "import_clip: unknown option '$1' (see the top of tools/anim/import_clip.sh)" >&2; exit 2;;
   esac

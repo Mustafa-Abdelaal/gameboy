@@ -125,7 +125,7 @@ The idea: a move belongs to everyone. A clip is stored once with its body type a
 - Who: opus/medium. Size: medium. Needs: P16.
 - Do: measure every character once (leg, arm, shoulder, hip height, hand size) and store it. Use it when a clip is moved. Sort bodies into a few types and mark each clip with the types it suits. Leg scaling exists in `import_clip.gd`; arms and shoulders don't.
 
-**[~] P18. Feet on the floor, hands in place**
+**[x] P18. Feet on the floor, hands in place** (done 2026-12-18; `import_clip --fit-body`, reviewed; Welt on Kiana, Gintoki, Sonic passes)
 - Who: opus/high. Size: large. Review: yes. Needs: P17.
 - Read: `docs/research/results/13-animation-quality-and-retargeting.md` (option H), Godot's `TwoBoneIK3D`.
 - Do: correct feet and hands while importing and save the result into the clip. Then nothing extra runs in the battle, and you see the final result in the workshop. Two-handed weapons keep both hands on the grip.

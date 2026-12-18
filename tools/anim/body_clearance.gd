@@ -74,6 +74,11 @@ var head_on := false                  # the head is big, so it is part of the la
 var n_head_points := 0
 var knuckle := {}                     # side -> Vector3 knuckle point in the Hand bone's frame (rest)
 var error := ""
+## Name patterns left out of the layer (loose cloth a hand may brush): bones (and everything under
+## them), mesh node names and material names; `*` wildcards, case ignored. Set before setup(); empty
+## keeps the layer as before. Filled from content/clip_marks/fit_limits.tres by tools/anim/body_exempt.gd.
+var exempt := PackedStringArray()
+var n_exempt_points := 0
 var _axis_lo := Vector3.ZERO          # body middle line: hips joint ...
 var _axis_hi := Vector3.ZERO          # ... to head joint (rest pose)
 var _torso := {}                      # bone index of Spine, Chest, UpperChest -> true
@@ -111,6 +116,9 @@ func setup(model_root: Node, p_rig: PoseLib) -> String:
 		var binds := _binds(mi)
 		for s in mi.mesh.get_surface_count():
 			var arr := mi.mesh.surface_get_arrays(s)
+			if _exempt_surface(mi, s):
+				n_exempt_points += (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+				continue
 			if arr[Mesh.ARRAY_BONES] == null or arr[Mesh.ARRAY_WEIGHTS] == null:
 				continue
 			_add_surface(arr, binds, cls, pts, head_pts)
@@ -180,6 +188,8 @@ func _classify_bones() -> PackedInt32Array:
 		var b: int = i
 		var res := -2
 		while b >= 0:
+			if not rig.hname.has(b) and _exempt_name(rig.sk.get_bone_name(b)):
+				break                              # loose cloth: not body (res stays -2)
 			if rig.hname.has(b):
 				var h: String = rig.hname[b]
 				if h.contains("Shoulder") or h.contains("Arm") or h.contains("Hand") or PoseLib._is_finger(h):
@@ -190,6 +200,24 @@ func _classify_bones() -> PackedInt32Array:
 			b = rig.parent[b]
 		out[i] = res
 	return out
+
+
+func _exempt_name(n: String) -> bool:
+	for pat in exempt:
+		if n.matchn(pat):
+			return true
+	return false
+
+
+func _exempt_surface(mi: MeshInstance3D, s: int) -> bool:
+	if exempt.is_empty():
+		return false
+	if _exempt_name(String(mi.name)):
+		return true
+	for m in [mi.get_surface_override_material(s), mi.mesh.surface_get_material(s)]:
+		if m != null and _exempt_name((m as Material).resource_name):
+			return true
+	return false
 
 
 ## Bone -> the Neck or Head bone it belongs to (hair, eyes and jaw count as Head), -1 for every other bone.
@@ -686,7 +714,8 @@ func _pose_at(anim: Animation, t: float, tracks: Dictionary) -> Array:
 			if tr.has("rot"):
 				q = anim.rotation_track_interpolate(tr["rot"], t)
 			if tr.has("pos"):
-				o = anim.position_track_interpolate(tr["pos"], t)
+				# Godot scales position keys by the skeleton's motion_scale when it plays them (Sonic: 0.44)
+				o = anim.position_track_interpolate(tr["pos"], t) * rig.sk.motion_scale
 		var local := Transform3D(Basis(q), o)
 		g[i] = local if rig.parent[i] < 0 else (g[rig.parent[i]] as Transform3D) * local
 	return g

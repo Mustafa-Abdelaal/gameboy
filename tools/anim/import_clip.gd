@@ -10,6 +10,10 @@ extends SceneTree
 ##   [--use-profile=1] [--source-profile=<character id>]  (body profiles, docs/pipeline/body-profiles.md: hips travel
 ##   scaled by the hip-joint height ratio, and each hand placed around the chest scaled to our body; the
 ##   file's body is measured on the spot unless --source-profile names whose clip it is)
+##   [--fit-body=1]  (implies --use-profile; docs/pipeline/fit-body.md: feet planted in the file stay still
+##   on our floor, a two-handed grip stays together, hands are pushed out of the body with small capped
+##   arm turns, then the old clearance only where an arm is still inside (the guard); loose cloth listed
+##   in content/clip_marks/fit_limits.tres does not count as body; numbers there too)
 ##
 ## How the retarget works (absolute pose, per bone):
 ##   D = how far the source bone turned from its own rest orientation (world space)
@@ -24,6 +28,9 @@ extends SceneTree
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
 const BodyClearance := preload("res://tools/anim/body_clearance.gd")
 const BodyMeasure := preload("res://tools/anim/body_measure.gd")
+const FitBody := preload("res://tools/anim/fit_body.gd")
+const BodyExempt := preload("res://tools/anim/body_exempt.gd")
+const FIT_LIMITS := "res://content/clip_marks/fit_limits.tres"
 const PROFILE_DIR := "res://content/body_profiles"
 const FPS := 30.0
 ## The library the clip goes into: "imported" by default, or --library=<name> (e.g. "stock").
@@ -55,6 +62,7 @@ var args := {}
 var rig := PoseLib.new()          # our character
 var t_skel: Skeleton3D
 var t_root: Node3D
+var _fit_ran := false              # --fit-body ran on this clip (then the guard runs at save)
 
 
 func _initialize() -> void:
@@ -107,6 +115,8 @@ func _run() -> int:
 
 	var file := String(args["file"])
 	if file.get_extension().to_lower() == "json":
+		if _flag("fit-body"):
+			print("note: --fit-body works on .glb/.gltf/.fbx files only; ignored for a shared clip (the plain arm clearance runs instead)")
 		return _run_shared(cid, model_path, file)
 	# ---- read the foreign file
 	var loaded := _load_foreign(file)
@@ -172,10 +182,14 @@ func _save_clip(cid: String, model_path: String, file: String, clip_name: String
 	var replaced := lib.has_animation(clip_name)
 	if replaced:
 		lib.remove_animation(clip_name)
-	if not _flag("no-clearance"):
+	# the plain clearance runs whenever the fit did not (no --fit-body, or a shared .json clip that ignores it)
+	var mode := FitBody.clearance_mode(_flag("no-clearance"), _fit_ran)
+	if mode == "old":
 		var clearance := BodyClearance.new()
 		clearance.setup(t_root, rig)
 		print(clearance.fix_note(clip_name, anim))
+	elif mode == "guard":
+		_fit_guard(cid, clip_name, anim)
 	lib.add_animation(clip_name, anim)
 	var serr := ResourceSaver.save(lib, lib_path)
 	if serr != OK:
@@ -523,8 +537,10 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 	var ratio := t_leg / s_leg
 	print("leg length ratio (our character / file) %.2f" % ratio)
 	# body profiles: travel by the hip-joint height ratio, hands placed around the chest at our body's size
-	var use_profile := _flag("use-profile")
+	var fit_on := _flag("fit-body")
+	var use_profile := _flag("use-profile") or fit_on
 	var arm_fit := {}
+	var fit_src := {}      # --fit-body: what the file's body does, per frame (see tools/anim/fit_body.gd)
 	if use_profile:
 		var prof := _profiles(s_root, s_skel, smap)
 		if prof.has("error"):
@@ -537,6 +553,10 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 		arm_fit = _arm_fit_setup(smap, tp_, sp_)
 		if arm_fit.has("error"):
 			return arm_fit
+		if fit_on:
+			fit_src = _fit_source_setup(smap, s_rest, s_rw, s_frame, tp_, sp_)
+			if fit_src.has("error"):
+				return fit_src
 
 	# sample times
 	var span := t1 - t0
@@ -565,6 +585,8 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 		elif not moved and not aw["Hips"].is_equal_approx(first_pose_rot):
 			moved = true
 		hips_world.append(s_frame * sg[smap["Hips"]].origin)
+		if fit_on:
+			_fit_source_frame(fit_src, smap, sg, aw, s_frame)
 		# our local rotations
 		var lq: Array[Quaternion] = []
 		lq.resize(t_n)
@@ -616,6 +638,18 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 		if hp >= 0:
 			p_sk = rig.rest_g[hp].affine_inverse() * p_sk
 		hips_local.append(p_sk)
+
+	if fit_on:
+		# the fit reads the hips where they will play: Godot scales position keys by motion_scale
+		var hips_played: Array[Vector3] = []
+		for h in hips_local:
+			hips_played.append(h * t_skel.motion_scale)
+		fit_src["travel_scale"] = float(fit_src["travel_scale"]) * t_skel.motion_scale   # feet creep as the hips travel
+		fit_src["motion_scale"] = t_skel.motion_scale             # foot heights follow the hips' played size too
+		var fit_err := _fit_body(frames_q, hips_played, fit_src, t_frame, fps)
+		if fit_err != "":
+			return {"error": fit_err}
+		_fit_ran = true
 
 	# build the Animation
 	var skel_path := PoseLib.default_skel_path(t_root, t_skel)
@@ -699,6 +733,82 @@ func _profiles(s_root: Node3D, s_skel: Skeleton3D, smap: Dictionary) -> Dictiona
 		if p.hip_joint_height <= 0.0 or p.arm_length <= 0.0 or p.shoulder_width <= 0.0:
 			return {"error": "--use-profile: the %s body profile %s has a zero length; measure it again" % [side, p.id]}
 	return out
+
+
+## --fit-body: what the fit needs from the file once (docs/pipeline/fit-body.md).
+func _fit_source_setup(smap: Dictionary, s_rest: Array[Transform3D], s_rw: Dictionary, s_frame: Transform3D, tp: BodyProfile, sp: BodyProfile) -> Dictionary:
+	for s in PoseLib.SIDES:
+		for b in ["UpperLeg", "LowerLeg", "Foot"]:
+			if not smap.has(s + b) or not rig.hmap.has(s + b):
+				return {"error": "--fit-body: %s is missing in one of the two skeletons" % (s + b)}
+	var lift := tp.leg_length / sp.leg_length if tp.leg_length > 0.0 and sp.leg_length > 0.0 else tp.hip_joint_height / sp.hip_joint_height
+	var grip := tp.hand_length / sp.hand_length if tp.hand_length > 0.0 and sp.hand_length > 0.0 else tp.arm_length / sp.arm_length
+	var out := {"feet": {}, "feet_rest_y": {}, "hands": {}, "hands_rest": {}, "lift_scale": lift, "grip_scale": grip,
+		"travel_scale": tp.hip_joint_height / sp.hip_joint_height,      # the same ratio the hips travel by
+		"lock_feet": not _flag("no-root-motion") and not _flag("in-place")}
+	for s in PoseLib.SIDES:
+		out["feet"][s] = PackedVector3Array()
+		out["feet_rest_y"][s] = (s_frame * s_rest[smap[s + "Foot"]].origin).y
+		out["hands"][s] = []
+		out["hands_rest"][s] = s_rw[s + "Hand"]
+	print("fit body: foot heights scaled %.2f (leg length), grip offsets scaled %.2f (hand length)" % [lift, grip])
+	return out
+
+
+## --fit-body: one frame of the file: each foot's and hand's world position (hands with their world turn).
+func _fit_source_frame(fit_src: Dictionary, smap: Dictionary, sg: Array[Transform3D], aw: Dictionary, s_frame: Transform3D) -> void:
+	for s in PoseLib.SIDES:
+		var feet: PackedVector3Array = fit_src["feet"][s]
+		feet.append(s_frame * sg[smap[s + "Foot"]].origin)
+		fit_src["feet"][s] = feet
+		(fit_src["hands"][s] as Array).append(Transform3D(Basis(aw[s + "Hand"] as Quaternion), s_frame * sg[smap[s + "Hand"]].origin))
+
+
+## --fit-body: runs tools/anim/fit_body.gd on the retargeted frames (changed in place). Returns an error or "".
+func _fit_body(frames_q: Array, hips_local: Array[Vector3], fit_src: Dictionary, t_frame: Transform3D, fps: float) -> String:
+	var lim := ResourceLoader.load(FIT_LIMITS, "", ResourceLoader.CACHE_MODE_IGNORE) as FitLimits
+	if lim == null:
+		return "--fit-body: cannot read %s" % FIT_LIMITS
+	var bad := lim.validate()
+	if not bad.is_empty():
+		return "--fit-body: " + "; ".join(bad)
+	var clear: BodyClearance = null
+	if not _flag("no-clearance"):
+		clear = BodyClearance.new()
+		clear.exempt = BodyExempt.patterns(String(args["character"]), lim)
+		clear.setup(t_root, rig)
+		if not clear.exempt.is_empty():
+			print("fit body: left out of the body (loose cloth): %s, %d vertices" % [", ".join(clear.exempt), clear.n_exempt_points])
+	var fb := FitBody.new(rig, lim, clear, t_frame, fps, _flag("loop"))
+	for line in fb.apply(frames_q, hips_local, fit_src):
+		print(line)
+	return ""
+
+
+## --fit-body guard: the old clearance on the fitted clip, with the same loose cloth left out. It only
+## turns arms on frames still inside the body, starting from the fitted pose, so the fit never leaves
+## a hand deeper than a plain import would.
+func _fit_guard(cid: String, clip_name: String, anim: Animation) -> void:
+	var lim := ResourceLoader.load(FIT_LIMITS, "", ResourceLoader.CACHE_MODE_IGNORE) as FitLimits
+	if lim == null or not lim.guard_on:
+		return
+	var clearance := BodyClearance.new()
+	clearance.exempt = BodyExempt.patterns(cid, lim)
+	clearance.setup(t_root, rig)
+	if clearance.error != "":
+		print("fit guard: skipped (%s)" % clearance.error)
+		return
+	var r := clearance.fix(anim)
+	var b: Dictionary = r["before"]
+	var a: Dictionary = r["after"]
+	if not r["changed"]:
+		print("fit guard %s: arms clear after the fit (%d frames checked)" % [clip_name, b["total"]])
+		return
+	print("fit guard %s: arm still inside on %d of %d frames (up to %.3f m) -> %d after (arms turned up to %.0f deg)%s" % [
+		clip_name, b["frames"], b["total"], b["worst"], a["frames"], r["max_deg"],
+		"" if int(a["frames"]) == 0 else "; still inside: " + String(a["where"])])
+	if float(r["max_deg"]) > lim.guard_warn_turn_deg:
+		print("WARNING: fit guard turned an arm %.0f deg (more than %.0f): look at the strip for a T-pose" % [r["max_deg"], lim.guard_warn_turn_deg])
 
 
 ## What the hand fitting needs once: the chest bone both rigs have, and the scale from the file's
@@ -1073,7 +1183,7 @@ func _record(cid: String, clip_name: String, file: String, anim_name: StringName
 			data = parsed
 	var src := String(args.get("source-label", file))
 	var opts := {}
-	for k in ["library", "loop", "no-root-motion", "in-place", "bonemap", "trim", "anim", "fingers", "source-turn-y", "fps", "no-clearance", "exclude-bones"]:
+	for k in ["library", "loop", "no-root-motion", "in-place", "bonemap", "trim", "anim", "fingers", "source-turn-y", "fps", "no-clearance", "exclude-bones", "use-profile", "fit-body"]:
 		if args.has(k):
 			opts[k] = args[k]
 	var tool := "import_vmd.sh" if file.get_extension().to_lower() == "json" else "import_clip.sh"
