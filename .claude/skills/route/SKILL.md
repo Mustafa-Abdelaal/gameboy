@@ -100,6 +100,15 @@ The owner set this on 2026-12-18, after a session sat idle for an hour waiting f
   session's processes; ask that session, or the owner.
 - WSL has 10 GB of RAM and 4 GB of swap in total (`.wslconfig`).
 
+### Check that nothing is stuck
+
+The owner set this on 2026-12-18. Whenever agents run in the background, also run
+`tools/agent_watch.sh <their output files>` as a background command. It wakes you when an agent has
+written nothing for 15 minutes, a Godot or test run is over 30 minutes old, or 30 minutes have passed.
+Then look (`ps`, the files' modified times, never the transcript itself), tell the owner what you saw,
+and start the watcher again with the agents still running. A full test run takes about 10 minutes, so
+a quiet agent that has one running is fine.
+
 ## 4. Write the brief
 
 The agent knows nothing but the brief. Always these parts, in under 400 words:
