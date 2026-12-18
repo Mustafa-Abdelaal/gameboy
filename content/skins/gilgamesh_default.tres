@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/gilgamesh/gilgamesh_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/gilgamesh_cloth.tres" id="cloth"]
+[ext_resource type="PackedScene" path="res://assets/weapons/gilgamesh_weapon/gilgamesh_weapon.tscn" id="w_weapon"]
+[ext_resource type="Resource" path="res://content/presentation/toon/gilgamesh_toon.tres" id="toon"]
+
+[resource]
+script = ExtResource("script")
+id = &"gilgamesh_default"
+display_name = "Gilgamesh (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Ani_StandBy"
+anim_attack = &"imported/Ani_Skill01"
+anim_ultimate = &"imported/Ani_Skill03"
+anim_hit = &"imported/Ani_Hit_L"
+anim_defeat = &"imported/Ani_Die"
+moments = {
+&"light_hit": &"imported/Ani_Hit_L",
+&"heavy_hit": &"imported/Ani_Hit_H",
+&"stagger_start": &"imported/Ani_State_Stun",
+&"stagger_loop": &"imported/Ani_State_Stun_Loop",
+&"stagger_recover": &"imported/Ani_State_Stun_Recover",
+&"revive": &"imported/Ani_Revive",
+&"victory": &"imported/Ani_TeamStandBy"
+}
+move_anims = {
+&"gilgamesh_basic": [&"imported/Ani_Skill01"],
+&"gilgamesh_light": [&"imported/Ani_MazeAttack01"],
+&"gilgamesh_heavy": [&"imported/Ani_Skill02"],
+&"gilgamesh_ultimate": [&"imported/Ani_Skill03"],
+&"gilgamesh_assist": [&"imported/Ani_MazeSkill01"],
+&"gilgamesh_signature": [&"imported/Ani_Skill02"]
+}
+skirt_physics = ExtResource("cloth")
+weapon_scene = ExtResource("w_weapon")
+weapon_offset = Vector3(-1.2191, -0.0102, 0.1578)
+weapon_rotation_degrees = Vector3(2.4367, -87.6352, -2.3382)
+toon_preset = ExtResource("toon")

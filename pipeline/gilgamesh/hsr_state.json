@@ -1,0 +1,225 @@
+{
+  "steps": {
+    "export": {
+      "status": "done",
+      "at": "2026-12-18 17:33:29",
+      "seconds": 401.5,
+      "outputs": [
+        "inbox/gilgamesh/hsr_export/avatar_00"
+      ],
+      "notes": [
+        "exported with the hsr-export skill",
+        "2 model files, 20 textures, 21 battle clips (Adv_Ani story clips left out; --all-anim copies them)"
+      ]
+    },
+    "model": {
+      "status": "done",
+      "at": "2026-12-18 17:33:40",
+      "seconds": 10.4,
+      "outputs": [
+        "pipeline/gilgamesh/work/inspect.json",
+        "pipeline/gilgamesh/work/gilgamesh_rigged.glb",
+        "pipeline/gilgamesh/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "300 bones, 4 meshes (Body, Face, Face_Mask, Hair)",
+        "look at pipeline/gilgamesh/work/inspect_renders/front.png: the face should show"
+      ]
+    },
+    "bonemap": {
+      "status": "done",
+      "at": "2026-12-18 17:33:40",
+      "seconds": 0.2,
+      "outputs": [
+        "pipeline/gilgamesh/bonemap.json"
+      ],
+      "notes": [
+        "MATCHED template 'hsr_unity' (52 bones). Wrote /mnt/f/Projects/gameboy/pipeline/gilgamesh/bonemap.json (checked: true)",
+        "52 humanoid bones mapped (template:hsr_unity)"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-18 17:33:40",
+      "seconds": 0.5,
+      "outputs": [
+        "pipeline/gilgamesh/work/gilgamesh_rigged.glb"
+      ],
+      "notes": [
+        "Body <- Avatar_Gilgamesh_00_Body_Color_L.png",
+        "Face <- Avatar_Gilgamesh_00_Face_Color.png",
+        "Face_Mask <- Avatar_Gilgamesh_00_Face_Color.png",
+        "Hair <- Avatar_Gilgamesh_00_Hair_Color.png",
+        "4 mesh(es) textured in pipeline/gilgamesh/work/gilgamesh_rigged.glb"
+      ]
+    },
+    "scale": {
+      "status": "done",
+      "at": "2026-12-18 17:34:17",
+      "seconds": 37.0,
+      "outputs": [
+        "assets/characters/gilgamesh/gilgamesh.glb",
+        "assets/characters/gilgamesh/gilgamesh_model.tscn"
+      ],
+      "notes": [
+        "rescaled the mesh x100: 0.0184 m -> 1.84 m",
+        "height 1.843 m; imported into Godot; model scene written"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-18 17:34:26",
+      "seconds": 8.8,
+      "outputs": [
+        "pipeline/gilgamesh/cloth.json",
+        "content/presentation/gilgamesh_cloth.tres"
+      ],
+      "notes": [
+        "cloth_propose: wrote pipeline/gilgamesh/cloth.json: skirt 10, belts 2, ribbons 1, hair 1",
+        "content/presentation/gilgamesh_cloth.tres written; 62 bones leave the clips to the physics"
+      ]
+    },
+    "clips": {
+      "status": "done",
+      "at": "2026-12-18 18:28:46",
+      "seconds": 213.1,
+      "outputs": [
+        "assets/characters/gilgamesh/gilgamesh_imported.res",
+        "pipeline/gilgamesh/clip_guess.json"
+      ],
+      "notes": [
+        "20 clips in assets/characters/gilgamesh/gilgamesh_imported.res, 5 loop",
+        "kept the hand values of: trim (the guesses are in pipeline/gilgamesh/clip_guess.json)",
+        "guess: 3 clips in place (the battle moves the hero): Ani_Hit_H, Ani_PassiveSkill_Combo, Ani_State_Stun",
+        "guess: 2 with a start trim, a cut or a long action to trim: Ani_Skill02 0,3.3, Ani_Skill03 4.1,6.9",
+        "QA of the import, as port_pack.sh counts it: 20 clips: 2 PASS, 15 WARN, 3 FAIL",
+        "1 of the 21 wanted clips did not come out of the import (an empty clip is skipped): Ani_PassiveSkill_Combo_Empty"
+      ]
+    },
+    "moments": {
+      "status": "done",
+      "at": "2026-12-18 17:37:58",
+      "seconds": 0.3,
+      "outputs": [
+        "content/skins/gilgamesh_default.tres"
+      ],
+      "notes": [
+        "wrote content/skins/gilgamesh_default.tres",
+        "no clip for 'support' (the table says Ani_Skill01_Ready): that moment plays the default",
+        "no clip for 'entrance' (the table says Ani_Skill01_Ready): that moment plays the default",
+        "no clip for 'ready' (the table says Ani_Skill01_Ready): that moment plays the default",
+        "borrowed: victory -> Ani_TeamStandBy",
+        "6 imported clips no moment or move uses: Ani_Die_Loop, Ani_Hit_Stun, Ani_PassiveSkill_Combo, Ani_Skill02_Ready, Ani_Skill02_Ready_Loop, Ani_Skill03_Ready",
+        "no toon look yet (the toon step adds it)",
+        "no portrait picture in assets/icons/hsr/heroes"
+      ]
+    },
+    "weapon": {
+      "status": "done",
+      "at": "2026-12-18 17:43:16",
+      "seconds": 318.3,
+      "outputs": [
+        "assets/weapons/gilgamesh_weapon/gilgamesh_weapon.tscn",
+        "content/skins/gilgamesh_default.tres",
+        "pipeline/gilgamesh/work/sheets/weapon_idle.png",
+        "pipeline/gilgamesh/work/sheets/weapon_strike.png"
+      ],
+      "notes": [
+        "weapon Weapon: 1.33 m long (axis z), tip against the fist's axis",
+        "grip: offset [0.119, 0.047, 0.103], rotation [-2.4, 92.4, -2.5] (a first guess: look at the sheets)",
+        "sheet: pipeline/gilgamesh/work/sheets/weapon_idle.png",
+        "sheet: pipeline/gilgamesh/work/sheets/weapon_strike.png"
+      ]
+    },
+    "toon": {
+      "status": "done",
+      "at": "2026-12-18 17:43:57",
+      "seconds": 40.6,
+      "outputs": [
+        "content/presentation/toon/gilgamesh_toon.tres",
+        "content/skins/gilgamesh_default.tres"
+      ],
+      "notes": [
+        "face shadow map: the adult male one (1.84 m)",
+        "linked toon_preset in content/skins/gilgamesh_default.tres"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2026-12-18 18:29:18",
+      "seconds": 32.2,
+      "outputs": [
+        "content/clip_marks/gilgamesh.tres",
+        "pipeline/gilgamesh/work/hsr_marks.json"
+      ],
+      "notes": [
+        "basic (Ani_Skill01): 1 marks at 0.433",
+        "light (Ani_MazeAttack01): 2 marks at 0.050, 0.267",
+        "heavy (Ani_Skill02): 3 marks at 1.367, 1.750, 3.033",
+        "ultimate (Ani_Skill03): 2 marks at 1.033, 1.583",
+        "assist (Ani_MazeSkill01): 1 marks at 0.050",
+        "guess: heavy (Ani_Skill02) at 3.033 s scores 0.39, under 0.50: a guess",
+        "guess: ultimate (Ani_Skill03) at 1.583 s scores 0.06, under 0.50: a guess"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-18 17:44:34",
+      "seconds": 5.9,
+      "outputs": [
+        "content/characters/gilgamesh.tres",
+        "content/moves/gilgamesh_basic.tres",
+        "content/moves/gilgamesh_light.tres",
+        "content/moves/gilgamesh_heavy.tres",
+        "content/moves/gilgamesh_ultimate.tres",
+        "content/moves/gilgamesh_assist.tres",
+        "content/moves/gilgamesh_support.tres"
+      ],
+      "notes": [
+        "stats copied from archer: hp 900, attack 150, defense 55, speed 100, energy 120",
+        "moves from templates: basic=basic_jab, light=light_double, heavy=heavy_triple, ultimate=ult_sweep, assist=assist_chip, support=support_attack_aura",
+        "the move numbers are placeholders rolled from those templates (the owner tunes them in content/moves/gilgamesh_*.tres)",
+        "hit count set to the number of marks: ultimate -> 1 hits"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-18 17:44:39",
+      "seconds": 5.3,
+      "outputs": [
+        "content/body_profiles/gilgamesh.tres"
+      ],
+      "notes": [
+        "body profile written: | gilgamesh | 1.823 | 1.043 | 1.043 | 0.097 | 0.948 | 0.487 | 0.164 | 0.315 | 0.172 | 0.484 | 0.298 | standard |"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2026-12-18 18:09:02",
+      "seconds": 1463.0,
+      "outputs": [
+        "pipeline/gilgamesh/work/hsr_report.md",
+        "pipeline/gilgamesh/work/hsr_check.json",
+        "pipeline/gilgamesh/work/sheets/StandBy.png",
+        "pipeline/gilgamesh/work/sheets/Hit_L.png",
+        "pipeline/gilgamesh/work/sheets/Skill01.png",
+        "pipeline/gilgamesh/work/sheets/Skill02.png",
+        "pipeline/gilgamesh/work/sheets/Skill03.png",
+        "pipeline/gilgamesh/work/sheets/Die.png"
+      ],
+      "notes": [
+        "ready check: 2 FAIL, 6 WARN, 4 PASS",
+        "motion meter: basic FAULTS (1 of 5 measures faulted); heavy FAULTS (2 of 5 measures faulted); ultimate FAULTS (1 of 5 measures faulted)",
+        "tools/verify.sh: FAILED",
+        "report: pipeline/gilgamesh/work/hsr_report.md"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "clips_library": "assets/characters/gilgamesh/gilgamesh_imported.res",
+    "toon_preset": "content/presentation/toon/gilgamesh_toon.tres",
+    "marks_file": "content/clip_marks/gilgamesh.tres",
+    "data_file": "content/characters/gilgamesh.tres"
+  }
+}

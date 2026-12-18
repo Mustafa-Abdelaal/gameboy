@@ -1,0 +1,66 @@
+{
+  "in_place": [
+    "Ani_Hit_H",
+    "Ani_PassiveSkill_Combo",
+    "Ani_State_Stun"
+  ],
+  "root_motion": {
+    "Ani_Die": true,
+    "Ani_Die_Loop": true,
+    "Ani_Hit_H": false,
+    "Ani_Hit_L": false,
+    "Ani_Hit_Stun": false,
+    "Ani_MazeAttack01": false,
+    "Ani_MazeSkill01": false,
+    "Ani_PassiveSkill_Combo": false,
+    "Ani_Revive": false,
+    "Ani_Skill01": false,
+    "Ani_Skill02": false,
+    "Ani_Skill02_Ready": false,
+    "Ani_Skill02_Ready_Loop": false,
+    "Ani_Skill03": false,
+    "Ani_Skill03_Ready": false,
+    "Ani_StandBy": false,
+    "Ani_State_Stun": false,
+    "Ani_State_Stun_Loop": false,
+    "Ani_State_Stun_Recover": false,
+    "Ani_TeamStandBy": false
+  },
+  "trim": {
+    "Ani_Skill02": "0,3.3",
+    "Ani_Skill03": "4.1,6.9"
+  },
+  "cuts": {},
+  "notes": {
+    "Ani_Die": [],
+    "Ani_Die_Loop": [],
+    "Ani_Hit_H": [
+      "hips leave the straight line from start to end by 0.36 m (start to end 0.08 m)"
+    ],
+    "Ani_Hit_L": [],
+    "Ani_Hit_Stun": [],
+    "Ani_MazeAttack01": [],
+    "Ani_MazeSkill01": [],
+    "Ani_PassiveSkill_Combo": [
+      "hips leave the straight line from start to end by 0.39 m (start to end 0.65 m)"
+    ],
+    "Ani_Revive": [],
+    "Ani_Skill01": [],
+    "Ani_Skill02": [
+      "long clip (5.2 s): kept the action around the blows at 1.37, 1.75, 1.90, 3.03 s"
+    ],
+    "Ani_Skill02_Ready": [],
+    "Ani_Skill02_Ready_Loop": [],
+    "Ani_Skill03": [
+      "long clip (7.0 s): kept the action around the blows at 1.03, 5.50 s"
+    ],
+    "Ani_Skill03_Ready": [],
+    "Ani_StandBy": [],
+    "Ani_State_Stun": [
+      "hips leave the straight line from start to end by 0.41 m (start to end 0.41 m)"
+    ],
+    "Ani_State_Stun_Loop": [],
+    "Ani_State_Stun_Recover": [],
+    "Ani_TeamStandBy": []
+  }
+}

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
+[ext_resource type="Script" path="res://game/content_types/support_buff_effect.gd" id="support_buff_effect"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("support_buff_effect")
+stat = 0
+share = 0.1
+target = 3
+timing = 1
+
+[resource]
+script = ExtResource("move_data")
+id = &"gilgamesh_support"
+display_name = "Battle Aura"
+description = "Permanent attack bonus for the squad."
+kind = 5
+skill_point_change = 0
+energy_gain = 0
+energy_cost = 0
+pick = 0
+effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])

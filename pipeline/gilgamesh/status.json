@@ -1,0 +1,48 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-18 17:33:29",
+      "seconds": 401.6,
+      "outputs": [
+        "pipeline/gilgamesh/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-18 17:33:36",
+      "seconds": 407.9,
+      "outputs": [
+        "pipeline/gilgamesh/work/inspect.json",
+        "pipeline/gilgamesh/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-18 17:33:40",
+      "seconds": 412.0,
+      "outputs": [
+        "pipeline/gilgamesh/work/gilgamesh_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-18 17:33:40",
+      "seconds": 412.2,
+      "outputs": [
+        "pipeline/gilgamesh/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-18 17:34:17",
+      "seconds": 36.4,
+      "outputs": [
+        "assets/characters/gilgamesh/gilgamesh.glb",
+        "assets/characters/gilgamesh/gilgamesh.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-18 18:25:13",
+      "seconds": 0.2,
+      "outputs": [
+        "assets/characters/gilgamesh/gilgamesh_model.tscn"
+      ]
+    }
+  }
+}

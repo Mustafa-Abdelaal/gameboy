@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("damage_effect")
+multiplier = 1.68
+hits = 3
+target = 0
+timing = 0
+
+[resource]
+script = ExtResource("move_data")
+id = &"gilgamesh_heavy"
+display_name = "Triple Smash"
+description = "3 solid hits."
+kind = 2
+skill_point_change = -1
+energy_gain = 29
+energy_cost = 0
+pick = 1
+effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])
