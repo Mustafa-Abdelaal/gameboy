@@ -43,7 +43,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 - Why: snaps, sliding and "didn't come back" are numbers. Measuring them costs nothing and doesn't guess. AI eyes are for what can't be measured: does it look heavy, does it look alive.
 - Done when: it finds the measurable faults in the ten test clips and passes the clean ones.
 
-**[ ] P04. The workshop screen**
+**[~] P04. The workshop screen**
 - Who: sonnet/high. Size: large, two sessions. Needs: P01, G03.
 - Read: `tools/viewer/viewer.gd`, `docs/pipeline/viewer.md`, `game/animation_ui/`.
 - Do, first session: grow the viewer. Left, the characters with a "complete" count. Right, the battle moments in fight order, each with its mark. Click one and it plays on the character, going from idle into the move and back, the way the battle does it.
@@ -106,7 +106,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 
 ## Part D: one command for Star Rail characters
 
-**[ ] P15. `tools/pipeline.sh hsr <name>`**
+**[~] P15. `tools/pipeline.sh hsr <name>`**
 - Who: opus/medium writes the design of the steps and the manifest, then sonnet/high builds. Size: large, two or three sessions. Needs: P05, P08, P11 (so every step has been done by hand at least twice).
 - Read: the four journey notes' repeated steps, `docs/research/digest/pipeline.md` ("One command per character").
 - Do: export, bone map (call `match_bonemap.py`, which exists but isn't wired in), textures, scale, clips, trims found by the motion meter, weapon, toon look, cloth, moments, hit marks, ready check. Each step can be re-run alone. It stops with one clear question when it can't decide.
