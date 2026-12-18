@@ -116,7 +116,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 
 The idea: a move belongs to everyone. A clip is stored once with its body type and weapon, and each character plays it adjusted to their own arms and legs.
 
-**[~] P16. What breaks today**
+**[x] P16. What breaks today** (done 2026-12-18; list in docs/pipeline/shared-moves-faults.md)
 - Who: sonnet/medium. Size: medium. Needs: P03.
 - Do: put Welt's and Saber's main clips on Gintoki, Kiana and one very short character; put a stock clip on Welt. Nobody has ever tried this. Measure with the motion meter and make strips.
 - Done when: a ranked list of real faults. P17 to P19 are adjusted to it before anyone builds them.
