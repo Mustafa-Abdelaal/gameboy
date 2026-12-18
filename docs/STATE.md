@@ -78,3 +78,4 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - 2026-12-18: G05 and G12 done; `--golden` now uses the obsidian arena, Welt/Saber/Archer/Mydei and the two Legion Fighters (owner picked idle camera A). Camera plan: `docs/art/camera-plan.md`.
 - 2026-12-18: G13 camera glides (hero drawn alone only on their own turn), G17 sound mix (needs a listen) and G24 damage numbers done; enemy-turn tilt comparison in `docs/art/captures/enemy-tilt-compare.png`, -2 until the owner picks.
 - 2026-12-18: P14 Flame Reaver is in the game (icon_check encounter); every body has a floor_offset so soles touch the floor; Welt's face is hooked into the battle.
+- 2026-12-18: G14, G15, G16, G18 done: attack and event cameras, Welt light (blue) and heavy (pink), three attacks per small enemy; enemy-turn tilt is -5. Compare strips `docs/art/captures/g14*`, `g15*`, `g16*` wait for the owner.

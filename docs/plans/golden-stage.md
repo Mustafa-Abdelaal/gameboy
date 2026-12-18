@@ -137,7 +137,8 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Who: sonnet/high. Size: medium. Needs: G12, G01.
 - Done when: the camera glides between these moments with no hard stop, follows a hero who moves, and the framing test passes. Strips saved.
 
-**[~] G14. Camera: light, heavy and enemy moves**
+**[x] G14. Camera: light, heavy and enemy moves**
+- Done 2026-12-18: moves for basic, light, heavy, stagger, wave-ending kill, wave arrival and victory; `enemy_strike` waits for G19 to use it. Pull-backs differ from the plan so nobody is cropped. Strips: `docs/art/captures/g14*-compare*.png`.
 - Who: sonnet/high. Size: medium. Needs: G13.
 - Done when: each move has its own camera move, readable in a strip.
 

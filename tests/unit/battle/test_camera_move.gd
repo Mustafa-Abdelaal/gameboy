@@ -189,6 +189,20 @@ func test_a_move_with_an_empty_key_slot_is_skipped() -> void:
 	assert_vector(dir.base_pose().position).is_equal(before)
 
 
+func test_a_shot_asked_for_during_a_holding_move_waits_for_its_end() -> void:
+	var made := _director()
+	var dir: CameraDirector = made[0]
+	var m := _orbit_move()
+	m.holds_camera = true
+	dir.play_move(m, made[2], null, made[3])
+	dir.show_turn(made[2], true)
+	assert_bool(dir.is_holding()).is_true()
+	for i in 40:
+		dir.advance(1.0 / FPS)
+	assert_bool(dir.is_holding()).is_false()
+	assert_object(dir.current_shot()).is_same(load(RIG_PATH).shot(dir.idle_shot_name()))
+
+
 func test_a_move_drives_the_base_pose_around_the_circle() -> void:
 	var made := _director()
 	var dir: CameraDirector = made[0]
@@ -295,6 +309,8 @@ func _rig_with(move: CameraMove) -> CameraRig:
 	var moves: Dictionary[StringName, CameraMove] = {}
 	moves[&"swoop"] = move
 	rig.moves = moves
+	for slot: String in ["stagger_move", "kill_move", "wave_move", "victory_move"]:
+		rig.set(slot, &"")  # they name shipped moves
 	return rig
 
 

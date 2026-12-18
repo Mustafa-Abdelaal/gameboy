@@ -13,6 +13,8 @@ extends Resource
 ## On: a camera_move cue skips this move when an enemy attacks (the timelines are shared by both
 ## sides, and a hero's framing from the far side would swap left and right).
 @export var heroes_only := false
+## On: camera_shot cues and turn shots wait until this move has run its keys (another move still replaces it).
+@export var holds_camera := false
 
 
 ## Seconds from the cue to the last key.

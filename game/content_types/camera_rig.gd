@@ -55,6 +55,19 @@ const REQUIRED_SHOTS: Array[StringName] = [&"overview", &"actor_idle", &"target_
 @export_group("Field of view kick")
 ## Seconds a camera punch's field-of-view tightening takes to settle back.
 @export var fov_settle_time: float
+@export_group("Battle moments")
+## The moves (names in `moves`) the battle plays when an enemy's layers break, when the last enemy of
+## a wave falls, when a wave arrives and when the fight is won. Empty = no move for that moment.
+@export var stagger_move: StringName
+@export var kill_move: StringName
+@export var wave_move: StringName
+@export var victory_move: StringName
+## The field-of-view jolt (degrees, negative = tighter) of a fall that does not end the wave, and the
+## seconds it takes to settle.
+@export var kill_fov_kick: float
+@export var kill_fov_time: float
+## Seconds the victory move runs before the end panel comes in.
+@export var victory_panel_delay: float
 
 
 ## The shot called `shot_name` (IDLE_NAME = whatever idle_shot names), or null when the rig has none.
@@ -118,4 +131,9 @@ func validate() -> PackedStringArray:
 		out.append("camera rig: max_total_roll_degrees must be above 0")
 	if fov_settle_time <= 0.0:
 		out.append("camera rig: fov_settle_time must be above 0")
+	for n: StringName in [stagger_move, kill_move, wave_move, victory_move]:
+		if n != &"" and move(n) == null:
+			out.append("camera rig: battle moment move '%s' is not a move of the rig" % n)
+	if kill_fov_time < 0.0 or victory_panel_delay < 0.0:
+		out.append("camera rig: kill_fov_time and victory_panel_delay must not be negative")
 	return out

@@ -79,6 +79,8 @@ var _move_done := false
 var _move_actor: Combatant
 var _move_action: BattleEvent
 var _move_focus: Combatant
+## The shot asked for while a holds_camera move was running (empty = none); the latest one wins.
+var _waiting := Callable()
 
 
 func setup(cam: Camera3D, camera_rig: CameraRig) -> void:
@@ -99,6 +101,7 @@ func reset() -> void:
 	_kick_time = 0.0
 	zoom = 0.0
 	_move = null
+	_waiting = Callable()
 	_aim = null
 	_speed = _still()
 	_blend_age = _blend_time
@@ -127,6 +130,7 @@ func blend_to(shot: CameraShot, ctx: Context) -> void:
 ## A fixed placement (the old camera when only_actor_visible is off). Cuts.
 func place_fixed(pos: Vector3, look: Vector3, field_of_view: float) -> void:
 	_move = null
+	_waiting = Callable()
 	_shot = null
 	_aim = null
 	_jump(CameraPose.make(pos, look, 0.0, field_of_view))
@@ -135,6 +139,7 @@ func place_fixed(pos: Vector3, look: Vector3, field_of_view: float) -> void:
 
 func _start(shot: CameraShot, ctx: Context, cut: bool) -> void:
 	_move = null  # a new shot cancels a move in progress; the blend starts from where the move got to
+	_waiting = Callable()
 	_shot = shot
 	_aim = ctx
 	# The glide limit is judged on home spots, so a hero still walking back is not a cut.
@@ -235,6 +240,11 @@ func is_blending() -> bool:
 ## True while a camera move is still running its keys (not after the last key).
 func is_moving() -> bool:
 	return _move != null and not _move_done
+
+
+## True while the running move keeps the camera: camera_shot cues and turn shots wait for its end.
+func is_holding() -> bool:
+	return is_moving() and _move.holds_camera
 
 
 # --- Layers ------------------------------------------------------------------
@@ -409,8 +419,10 @@ func _advance_move(delta: float) -> void:
 
 func _finish_move() -> void:
 	var return_name := _move.return_shot
+	var waiting := _waiting
+	_waiting = Callable()
 	_base = _move_poses[_move_poses.size() - 1].copy()
-	if return_name == &"":
+	if return_name == &"" and not waiting.is_valid():
 		_move_done = true  # holds the last key until something else takes the camera
 		_speed = _still()
 		return
@@ -421,7 +433,10 @@ func _finish_move() -> void:
 	_from = _base.copy()
 	_blend_time = 0.0
 	_blend_age = 0.0
-	show_actor(_move_actor, return_name, not fast, _move_action, _move_focus)
+	if waiting.is_valid():
+		waiting.call()  # what was asked for meanwhile replaces the return shot
+	else:
+		show_actor(_move_actor, return_name, not fast, _move_action, _move_focus)
 
 
 ## Whether a cut key (two keys on one frame) lies in the seconds (from, to] of the move.
@@ -472,9 +487,12 @@ func _homes(units: Array[Combatant]) -> Array[Vector3]:
 ## Aims shot `shot_name` for `actor` (null = the whole party). A hero actor: behind it, looking
 ## at the enemy group. An enemy actor: looking at that enemy from behind the party (or, when only
 ## the hit heroes are on screen, behind the one it hits once the action is known). `focus_unit` is
-## the target kept in view.
+## the target kept in view. While a holds_camera move runs, the request waits for its end.
 func show_actor(actor: Combatant, shot_name: StringName, animate: bool, action: BattleEvent = null, focus_unit: Combatant = null) -> void:
 	if rig == null or sim == null or not staged:
+		return
+	if is_holding():
+		_waiting = show_actor.bind(actor, shot_name, animate, action, focus_unit)
 		return
 	var shot := rig.shot(shot_name)
 	if shot == null:
@@ -529,6 +547,8 @@ func _size_of(from: CameraShot.SizeFrom, actor: Combatant, action: BattleEvent, 
 			units = [actor, framed]
 			if action != null:
 				units.append_array(action.targets)
+			if actor == null and framed == null:  # a moment about nobody: the tallest on the field
+				units = sim.living(sim.party) + sim.living(sim.enemies)
 	var tallest := 0.0
 	for unit in units:
 		if unit != null:
@@ -577,6 +597,7 @@ func play_move(move: CameraMove, actor: Combatant, action: BattleEvent = null, f
 			push_warning("camera move: a key is empty, the move is skipped")
 			return
 	_move = null  # a move that is running is replaced
+	_waiting = Callable()
 	var poses: Array[CameraPose] = []
 	var pivots: Array[Vector3] = []
 	var facing := _facing(actor)
@@ -606,6 +627,13 @@ func play_move(move: CameraMove, actor: Combatant, action: BattleEvent = null, f
 	_apply()
 
 
+## Plays the rig's move called `move_name` for one of the battle's own moments (stagger, kill, wave,
+## victory). No move of that name = nothing.
+func play_named(move_name: StringName, actor: Combatant, focus_unit: Combatant = null) -> void:
+	if rig != null:
+		play_move(rig.move(move_name), actor, null, focus_unit)
+
+
 ## The point a key's anchor or look_at names, from the live home positions.
 func _anchor_point(kind: CameraKey.Anchor, actor: Combatant, action: BattleEvent, focus_unit: Combatant) -> Vector3:
 	match kind:
@@ -618,7 +646,7 @@ func _anchor_point(kind: CameraKey.Anchor, actor: Combatant, action: BattleEvent
 				return views[focus_unit.key].home_position
 			if action != null and not action.targets.is_empty() and views.has(action.targets[0].key):
 				return views[action.targets[0].key].home_position
-			return BattleCamera.centroid(_homes(sim.enemies))
+			return _enemy_centre()
 		CameraKey.Anchor.TARGETS_CENTRE:
 			if action != null:
 				var points := _homes(action.targets)
@@ -628,16 +656,16 @@ func _anchor_point(kind: CameraKey.Anchor, actor: Combatant, action: BattleEvent
 							points.append(views[target.key].home_position)
 				if not points.is_empty():
 					return BattleCamera.centroid(points)
-			return BattleCamera.centroid(_homes(sim.enemies))
+			return _enemy_centre()
 		CameraKey.Anchor.PARTY_CENTRE:
 			return BattleCamera.centroid(_homes(sim.party))
-	return BattleCamera.centroid(_homes(sim.enemies))
+	return _enemy_centre()
 
 
 ## The way `actor` faces: toward the enemies' centre for a hero, toward the party's centre for an enemy.
 func _facing(actor: Combatant) -> Vector3:
 	var from := BattleCamera.centroid(_homes(sim.party))
-	var to := BattleCamera.centroid(_homes(sim.enemies))
+	var to := _enemy_centre()
 	if actor != null and views.has(actor.key):
 		from = views[actor.key].home_position
 		if not actor.is_party():

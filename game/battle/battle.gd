@@ -53,6 +53,8 @@ var _enemy_middle := 0.0
 ## Goes up on every (re)start, so animations from an old battle stop early.
 var _generation := 0
 var _choosing := false
+## The defeat in the batch being played that ends the wave (null = none): it gets the kill move.
+var _wave_ender: BattleEvent
 var _selected_skill: MoveData
 var _selected_target: Combatant
 var _lunging: CombatantView
@@ -799,6 +801,18 @@ func _start_wave() -> void:
 		return
 	if run != null:
 		_announce_wave()
+	_start_after_arrival()
+
+
+## The wave's arrival move plays out, then the first turn starts (its shot glides on from there).
+func _start_after_arrival() -> void:
+	var gen := _generation
+	hud.hide_action_bar()
+	_director.play_named(config.camera_rig.wave_move, null)
+	while _director.is_moving():
+		await get_tree().process_frame
+		if gen != _generation:
+			return
 	_play(sim.start())
 
 
@@ -1053,6 +1067,7 @@ func _play(events: Array[BattleEvent]) -> void:
 	_show_buttons_for(null)
 	# The sim has already moved on to the next actor; rings come back on its TURN_STARTED.
 	_clear_rings()
+	_wave_ender = _wave_ending_defeat(events)
 	for ev in events:
 		await _present(ev)
 		if gen != _generation:
@@ -1292,6 +1307,8 @@ func _present(ev: BattleEvent) -> void:
 			if views.has(ev.target.key):
 				fx.play_named_effect(&"boss_break", views[ev.target.key].global_position)
 				views[ev.target.key].begin_stagger()  # the skin's stagger moments, if it has any
+			if not ev.target.is_party():
+				_director.play_named(config.camera_rig.stagger_move, ev.source, ev.target)
 			await _wait(config.hit_flash_duration)
 		BattleEvent.Type.LAYERS_REFILLED:
 			statuses[ev.target.key].set_layers(ev.amount, ev.target.layers_max)
@@ -1320,6 +1337,7 @@ func _present(ev: BattleEvent) -> void:
 			statuses[ev.target.key].play_defeat()
 			_card_hp(ev.target, 0)
 			_refresh_pair_idles()
+			_frame_defeat(ev)
 			await views[ev.target.key].play_defeat(AnimationResolver.event_context(ev)).finished
 			if gen != _generation:
 				return
@@ -1365,6 +1383,10 @@ func _present(ev: BattleEvent) -> void:
 				_support_pop(ev.source, "Support!" if not ev.targets.is_empty() else "no target")
 		BattleEvent.Type.BATTLE_ENDED:
 			await _return_lunger()
+			while _director.is_holding() and gen == _generation:  # the last kill's move runs out
+				await get_tree().process_frame
+			if gen == _generation and ev.outcome == BattleSim.Outcome.VICTORY and _is_last_fight():
+				await _victory_moment()
 			if gen != _generation:
 				return
 			_show_end(ev.outcome)
@@ -2340,6 +2362,44 @@ func _stage_reveal(unit: Combatant) -> void:
 		return
 	_revealed[unit.key] = true
 	_stage_refresh()
+
+
+## The defeat that ends the wave: the last enemy to fall in a batch that won. Null otherwise.
+func _wave_ending_defeat(events: Array[BattleEvent]) -> BattleEvent:
+	if sim.outcome != BattleSim.Outcome.VICTORY:
+		return null
+	for i in range(events.size() - 1, -1, -1):
+		if events[i].type == BattleEvent.Type.UNIT_DEFEATED and not events[i].target.is_party():
+			return events[i]
+	return null
+
+
+## A fighter falls: the wave's last enemy gets the kill move, any other fall a small field-of-view jolt.
+func _frame_defeat(ev: BattleEvent) -> void:
+	var rig := config.camera_rig
+	if ev == _wave_ender:
+		_director.play_named(rig.kill_move, ev.source, ev.target)
+	else:
+		_director.fov_kick(rig.kill_fov_kick, rig.kill_fov_time)
+
+
+## No wave follows a win here: a node-map battle, or the last wave of a fixed fight.
+func _is_last_fight() -> bool:
+	return run_state != null or (run.encounter != null and run.is_final_wave())
+
+
+## The win: every front-row hero comes on screen and celebrates and the camera swings round to face
+## them; the end panel follows rig.victory_panel_delay later.
+func _victory_moment() -> void:
+	_show_buttons_for(null)
+	hud.clear_turn()  # the turn order would cover the heroes
+	_stage_set_actor(null)
+	for unit in sim.party:
+		if unit.is_alive() and views.has(unit.key):
+			views[unit.key].play_moment(&"victory")
+	_director.play_named(config.camera_rig.victory_move, null)
+	if not _fast:
+		await _wait(config.camera_rig.victory_panel_delay)
 
 
 ## The start of an action: shows its targets and aims the camera (a hero's move keeps the target

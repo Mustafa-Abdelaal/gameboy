@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="CameraMove" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/camera_key.gd" id="2"]
+
+[sub_resource type="Resource" id="key_0"]
+script = ExtResource("2")
+frame = 0
+anchor = 4
+look_at = 3
+back = 7.8
+side = 3.0
+height = 2.6
+look_height = 0.30
+look_share = 0.60
+roll_degrees = 0.0
+fov = 42.0
+path = 0
+ease = 0
+size_from = 3
+
+[sub_resource type="Resource" id="key_1"]
+script = ExtResource("2")
+frame = 75
+anchor = 4
+look_at = 3
+back = 7.0
+side = 2.8
+height = 2.3
+look_height = 0.30
+look_share = 0.60
+roll_degrees = 2.0
+fov = 40.0
+path = 0
+ease = 5
+size_from = 3
+
+[resource]
+script = ExtResource("1")
+fps = 30
+keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1")])
+return_shot = &""

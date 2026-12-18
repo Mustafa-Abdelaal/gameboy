@@ -222,6 +222,12 @@ func clear_turn() -> void:
 
 # --- Action buttons -------------------------------------------------------------
 
+## Before the first turn of a wave: hides the blank buttons a fresh bar holds; the next hero's turn
+## shows it again.
+func hide_action_bar() -> void:
+	_action_row.modulate.a = 0.0
+
+
 ## Shows the action bar for `actor` (null: nobody can act, the bar fades out). `skills[i]` is the
 ## actor's move of kind `ACTION_KINDS[i]` (or null), `usable[i]` whether it can be used now.
 func show_buttons(actor: Combatant, points: int, skills: Array, usable: Array, selected: MoveData, swap_mode: bool, back_row_exists: bool, can_swap: bool) -> void:

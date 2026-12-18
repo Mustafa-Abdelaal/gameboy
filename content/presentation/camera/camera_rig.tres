@@ -18,6 +18,10 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/light_shot.tres" id="23"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/heavy_shot.tres" id="24"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/enemy_strike.tres" id="25"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/stagger_hit.tres" id="30"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/kill_finish.tres" id="31"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/wave_arrival.tres" id="32"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/victory_pose.tres" id="33"]
 
 [resource]
 script = ExtResource("1")
@@ -38,7 +42,11 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"heavy_strike": ExtResource("22"),
 &"light_shot": ExtResource("23"),
 &"heavy_shot": ExtResource("24"),
-&"enemy_strike": ExtResource("25")
+&"enemy_strike": ExtResource("25"),
+&"stagger_hit": ExtResource("30"),
+&"kill_finish": ExtResource("31"),
+&"wave_arrival": ExtResource("32"),
+&"victory_pose": ExtResource("33")
 })
 idle_shot = &"idle_shoulder_a"
 glide_max_metres = 11.0
@@ -61,3 +69,10 @@ shake_kick_time = 0.033
 max_total_roll_degrees = 8.0
 legacy_trauma_scale = 3.0
 fov_settle_time = 0.22
+stagger_move = &"stagger_hit"
+kill_move = &"kill_finish"
+wave_move = &"wave_arrival"
+victory_move = &"victory_pose"
+kill_fov_kick = -3.0
+kill_fov_time = 0.35
+victory_panel_delay = 1.0
