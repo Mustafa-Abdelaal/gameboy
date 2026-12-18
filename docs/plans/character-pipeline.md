@@ -107,6 +107,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 ## Part D: one command for Star Rail characters
 
 **[~] P15. `tools/pipeline.sh hsr <name>`**
+- Design written 2026-12-18: `docs/pipeline/hsr-one-command-design.md`. Build in four sessions: S1 runner and steps 1-5 (`[ ]`), S2 steps 6-8 (`[ ]`), S3 steps 9-15 and the compare script (`[ ]`), S4 Phainon through it (`[ ]`). Mark each here when done.
 - Who: opus/medium writes the design of the steps and the manifest, then sonnet/high builds. Size: large, two or three sessions. Needs: P05, P08, P11 (so every step has been done by hand at least twice).
 - Read: the four journey notes' repeated steps, `docs/research/digest/pipeline.md` ("One command per character").
 - Do: export, bone map (call `match_bonemap.py`, which exists but isn't wired in), textures, scale, clips, trims found by the motion meter, weapon, toon look, cloth, moments, hit marks, ready check. Each step can be re-run alone. It stops with one clear question when it can't decide.
