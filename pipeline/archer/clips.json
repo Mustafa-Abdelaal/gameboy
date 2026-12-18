@@ -52,6 +52,23 @@
       "source_animation": "Ani_Hit_L",
       "source_file": "reports/port_pack/archer/anim_converted.glb"
     },
+    "Ani_Hit_Stun": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Hit_Stun",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "exclude-bones": "skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_Hit_Stun --library imported --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --anim Ani_Hit_Stun --fingers --fps 60.0 --no-clearance --exclude-bones skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
+      "source_animation": "Ani_Hit_Stun",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
     "Ani_MazeAttack01": {
       "imported": "2026-12-18",
       "library": "imported",
@@ -86,6 +103,23 @@
       },
       "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_MazeSkill01 --library imported --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --anim Ani_MazeSkill01 --fingers --fps 60.0 --no-clearance --exclude-bones skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
       "source_animation": "Ani_MazeSkill01",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
+    "Ani_Revive": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Revive",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "exclude-bones": "skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_Revive --library imported --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --anim Ani_Revive --fingers --fps 60.0 --no-clearance --exclude-bones skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
+      "source_animation": "Ani_Revive",
       "source_file": "reports/port_pack/archer/anim_converted.glb"
     },
     "Ani_Skill01": {
@@ -175,6 +209,76 @@
       },
       "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_StandBy --library imported --loop --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --anim Ani_StandBy --fingers --fps 60.0 --no-clearance --exclude-bones skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
       "source_animation": "Ani_StandBy",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
+    "Ani_State_Stun": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_State_Stun",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "exclude-bones": "skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_State_Stun --library imported --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --anim Ani_State_Stun --fingers --fps 60.0 --no-clearance --exclude-bones skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
+      "source_animation": "Ani_State_Stun",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
+    "Ani_State_Stun_Loop": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_State_Stun_Loop",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "exclude-bones": "skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "loop": "1",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_State_Stun_Loop --library imported --loop --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --anim Ani_State_Stun_Loop --fingers --fps 60.0 --no-clearance --exclude-bones skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
+      "source_animation": "Ani_State_Stun_Loop",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
+    "Ani_State_Stun_Recover": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_State_Stun_Recover",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "exclude-bones": "skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_State_Stun_Recover --library imported --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --anim Ani_State_Stun_Recover --fingers --fps 60.0 --no-clearance --exclude-bones skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
+      "source_animation": "Ani_State_Stun_Recover",
+      "source_file": "reports/port_pack/archer/anim_converted.glb"
+    },
+    "Ani_TeamStandBy": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_TeamStandBy",
+        "bonemap": "res://reports/port_pack/archer/Anim_converted_bonemap.json",
+        "exclude-bones": "skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "loop": "1",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh archer \"reports/port_pack/archer/anim_converted.glb\" --name Ani_TeamStandBy --library imported --loop --no-root-motion --bonemap res://reports/port_pack/archer/Anim_converted_bonemap.json --anim Ani_TeamStandBy --fingers --fps 60.0 --no-clearance --exclude-bones skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
+      "source_animation": "Ani_TeamStandBy",
       "source_file": "reports/port_pack/archer/anim_converted.glb"
     }
   }

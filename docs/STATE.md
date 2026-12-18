@@ -61,3 +61,4 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - 2026-12-18: P11 the floating silver enemy (AML_Minion03_00, placeholder name 'Silver Legion Fighter') is in the game and replaces the box robot in rehearsal; steps are in `docs/pipeline/aml-minion03-journey.md`.
 - 2026-12-18: P12 the twin-blade enemy (AML_Minion02_00, placeholder name 'Horned Legion Fighter') is in the game; the colour map came from exporting the whole texture block with no container filter (see `docs/pipeline/aml-minion03-journey.md`).
 - 2026-12-18: P16 ranked faults of playing one hero's moves on another body are in `docs/pipeline/shared-moves-faults.md` (worst: arms and hands inside the body, broken two-handed grips, foot slide).
+- 2026-12-18: P05 all four heroes have stun start, loop, recover, ready, entrance, victory and heavy-hit moments in their skins; entrance and victory are borrowed (no Star Rail clips exported).

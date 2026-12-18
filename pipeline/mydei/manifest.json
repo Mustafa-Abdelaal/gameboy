@@ -174,5 +174,9 @@
   "dropped_clips": {
     "Ani_Skill03": "ultimate is a seated pose on an invisible throne with no attack part; the ultimate uses Ani_Skill22 (leap, then the crouch roll)",
     "Ani_Skill21": "lunge for 0.4 s, then the hips fly 9 to 27 m up (camera-cut sky scene); no usable attack"
+  },
+  "borrowed_moments": {
+    "entrance": "Ani_Skill01_Ready (no Star Rail entrance clip exported)",
+    "victory": "Ani_TeamStandBy (no Star Rail victory clip exported)"
   }
 }

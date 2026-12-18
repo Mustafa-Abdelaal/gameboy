@@ -54,5 +54,9 @@
   },
   "exclude_bones": [
     "ClothBack"
-  ]
+  ],
+  "borrowed_moments": {
+    "entrance": "Ani_Skill01_Ready (no Star Rail entrance clip exported)",
+    "victory": "Ani_TeamStandBy (no Star Rail victory clip exported)"
+  }
 }

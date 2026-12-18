@@ -22,10 +22,13 @@ anim_defeat = &"imported/Ani_Die"
 moments = {
 &"light_hit": &"imported/Ani_Hit_L",
 &"heavy_hit": &"imported/Ani_Hit_H",
+&"entrance": &"imported/Ani_Skill01_Ready",
+&"ready": &"imported/Ani_Skill01_Ready",
 &"stagger_start": &"imported/Ani_State_Stun",
 &"stagger_loop": &"imported/Ani_State_Stun_Loop",
 &"stagger_recover": &"imported/Ani_State_Stun_Recover",
-&"revive": &"imported/Ani_Revive"
+&"revive": &"imported/Ani_Revive",
+&"victory": &"imported/Ani_TeamStandBy"
 }
 move_anims = {
 &"welt_basic": [&"imported/Ani_Skill01"],

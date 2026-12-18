@@ -54,7 +54,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 
 ## Part B: finish the starter heroes
 
-**[ ] P05. Fill the missing moments**
+**[x] P05. Fill the missing moments** (done 2026-12-18; entrance and victory borrowed, hit-while-stunned has no slot)
 - Who: sonnet/medium. Size: medium. Needs: G03.
 - Read: the `hsr-character-import` skill, `pipeline/<id>/manifest.json`, the `.anim` folders in `C:\Users\Mustafa\Downloads\hsr\<name>\avatar_00\anim`.
 - Do: for all four heroes import and plug in the heavy hit, hit-while-stunned, stun start, loop and recover, ready pose, and team standby. Look in the asset map for entrance and victory clips. If a hero has none, use the ready pose for the entrance and the team standby for victory, and mark them borrowed.
@@ -121,7 +121,7 @@ The idea: a move belongs to everyone. A clip is stored once with its body type a
 - Do: put Welt's and Saber's main clips on Gintoki, Kiana and one very short character; put a stock clip on Welt. Nobody has ever tried this. Measure with the motion meter and make strips.
 - Done when: a ranked list of real faults. P17 to P19 are adjusted to it before anyone builds them.
 
-**[ ] P17. Body profiles**
+**[~] P17. Body profiles**
 - Who: opus/medium. Size: medium. Needs: P16.
 - Do: measure every character once (leg, arm, shoulder, hip height, hand size) and store it. Use it when a clip is moved. Sort bodies into a few types and mark each clip with the types it suits. Leg scaling exists in `import_clip.gd`; arms and shoulders don't.
 

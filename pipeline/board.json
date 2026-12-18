@@ -390,20 +390,18 @@
           "status": "own"
         },
         "hit_heavy": {
-          "clip": "",
-          "via": "",
-          "status": "missing",
-          "note": "no slot plays it; library has imported/Ani_Hit_H"
+          "clip": "imported/Ani_Hit_H",
+          "via": "moments.heavy_hit",
+          "status": "own"
         },
         "stun": {
-          "clip": "",
-          "via": "",
-          "status": "missing",
-          "note": "no slot, no clip"
+          "clip": "imported/Ani_State_Stun",
+          "via": "moments.stagger_start",
+          "status": "own"
         },
         "ready": {
           "clip": "imported/Ani_Skill01_Ready",
-          "via": "move archer_support",
+          "via": "moments.ready",
           "status": "own"
         },
         "death": {
@@ -429,9 +427,9 @@
           "imported/Ani_Skill01_Ready"
         ]
       },
-      "library_clips": 10,
+      "library_clips": 16,
       "unused_clips": [
-        "imported/Ani_Hit_H"
+        "imported/Ani_Hit_Stun"
       ],
       "clips_without_hit_marks": [],
       "toon": {
@@ -2224,20 +2222,18 @@
           "status": "own"
         },
         "hit_heavy": {
-          "clip": "",
-          "via": "",
-          "status": "missing",
-          "note": "no slot plays it; library has imported/Ani_Hit_H"
+          "clip": "imported/Ani_Hit_H",
+          "via": "moments.heavy_hit",
+          "status": "own"
         },
         "stun": {
-          "clip": "",
-          "via": "",
-          "status": "missing",
-          "note": "no slot, no clip"
+          "clip": "imported/Ani_State_Stun",
+          "via": "moments.stagger_start",
+          "status": "own"
         },
         "ready": {
           "clip": "imported/Ani_Skill01_Ready",
-          "via": "move mydei_support",
+          "via": "moments.ready",
           "status": "own"
         },
         "death": {
@@ -2258,9 +2254,9 @@
           "imported/Ani_Skill01_Ready"
         ]
       },
-      "library_clips": 11,
+      "library_clips": 17,
       "unused_clips": [
-        "imported/Ani_Hit_H"
+        "imported/Ani_Hit_Stun"
       ],
       "clips_without_hit_marks": [],
       "toon": {
@@ -2700,20 +2696,18 @@
           "status": "own"
         },
         "hit_heavy": {
-          "clip": "",
-          "via": "",
-          "status": "missing",
-          "note": "no slot plays it; library has imported/Ani_Hit_H"
+          "clip": "imported/Ani_Hit_H",
+          "via": "moments.heavy_hit",
+          "status": "own"
         },
         "stun": {
-          "clip": "",
-          "via": "",
-          "status": "missing",
-          "note": "no slot, no clip"
+          "clip": "imported/Ani_State_Stun",
+          "via": "moments.stagger_start",
+          "status": "own"
         },
         "ready": {
           "clip": "imported/Ani_Skill01_Ready",
-          "via": "move saber_support",
+          "via": "moments.ready",
           "status": "own"
         },
         "death": {
@@ -2734,9 +2728,9 @@
           "imported/Ani_Skill01_Ready"
         ]
       },
-      "library_clips": 13,
+      "library_clips": 19,
       "unused_clips": [
-        "imported/Ani_Hit_H",
+        "imported/Ani_Hit_Stun",
         "imported/Ani_PassiveSkill_Combo",
         "imported/Ani_Skill02_End"
       ],
@@ -3520,7 +3514,7 @@
         },
         "ready": {
           "clip": "imported/Ani_Skill01_Ready",
-          "via": "move welt_support",
+          "via": "moments.ready",
           "status": "own"
         },
         "death": {
@@ -3557,8 +3551,7 @@
         "imported/Ani_Skill03",
         "imported/Ani_Skill03_End",
         "imported/Ani_Skill03_Ready",
-        "imported/Ani_Skill03_Start",
-        "imported/Ani_TeamStandBy"
+        "imported/Ani_Skill03_Start"
       ],
       "clips_without_hit_marks": [],
       "toon": {
@@ -3584,7 +3577,7 @@
       "problems": [
         "ultimate: clip not in pipeline/welt/clips.json",
         "Ani_Skill02 shared by light, signature",
-        "11 unused clip(s)"
+        "10 unused clip(s)"
       ]
     },
     {
