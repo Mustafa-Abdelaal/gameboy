@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="FaceExpressions" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/face_expressions.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/face_set.gd" id="2"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/welt/welt_face.res" id="3"]
+
+[sub_resource type="Resource" id="Resource_welt"]
+script = ExtResource("2")
+skin_id = &"welt_default"
+library = ExtResource("3")
+idle = &"focused"
+moments = {
+&"attack": &"focused",
+&"defeat": &"hurt",
+&"hit": &"hurt",
+&"ultimate": &"shout",
+&"victory": &"smile"
+}
+hold_seconds = {
+&"hurt": 0.9,
+&"shout": 1.6
+}
+blend_seconds = 0.08
+blink_clip = &"blink"
+blink_min_seconds = 2.0
+blink_max_seconds = 5.0
+blink_in = Array[StringName]([&"focused", &"smile", &"neutral"])
+
+[resource]
+script = ExtResource("1")
+id = &"face_expressions"
+sets = Array[ExtResource("2")]([SubResource("Resource_welt")])

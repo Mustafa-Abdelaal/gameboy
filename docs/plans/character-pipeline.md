@@ -76,7 +76,7 @@ Written 2026-12-17 from a code audit of that day and the owner's answers. Slice 
 - Do: skirt, ribbons, braid and coat run on physics with body colliders. Make the setup a script with a small data file per hero, so the next hero is cheap.
 - Done when: no cloth passes through the body in the six test moves, and Saber's ribbon pops are gone.
 
-**[~] P09. Faces that move**
+**[x] P09. Faces that move** (done 2026-12-18 for Welt; hook into combatant_view.gd still to add, see docs/pipeline/face-expressions.md)
 - Who: sonnet/high. Size: large.
 - Read: `docs/research/digest/pipeline.md` ("Export face expression clips", "Read every clip curve"), `tools/anim/unity_anim_to_glb.py`. **Check first:** that the `Emo_*` clips exist in the asset map and which bones or shapes they drive.
 - Do: Welt first: blink, focused, shout, hurt, smile. Blinks run by themselves. The others follow battle moments.

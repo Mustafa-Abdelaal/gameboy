@@ -1,0 +1,196 @@
+{
+ "_about": "Welt's face library. Source: Star Rail Emo_Welt_00 clips (assets/asbres/characters/emotionclip/avatar/welt_00), converted by tools/anim/unity_anim_to_glb.py. The game has no open-mouth clip: shout, hurt and smile add a lower-lip drop (metres) on top of the closest clip. Rebuild: tools/anim/face_import.sh. See docs/pipeline/face-expressions.md.",
+ "model": "res://assets/characters/welt/welt_model.tscn",
+ "glb": "res://pipeline/welt/work/face_all.glb",
+ "out": "res://assets/characters/welt/welt_face.res",
+ "clips": {
+  "neutral": {
+   "from": "Ani_Default"
+  },
+  "focused": {
+   "from": "Ani_PhotoGraph_Angry"
+  },
+  "shout": {
+   "from": "Ani_PhotoGraph_Angry",
+   "add": [
+    {
+     "bone": "lipLower_M",
+     "move": [
+      0,
+      -0.015,
+      0
+     ]
+    },
+    {
+     "bone": "lipLower_00_L",
+     "move": [
+      0,
+      -0.015,
+      0
+     ]
+    },
+    {
+     "bone": "lipLower_00_R",
+     "move": [
+      0,
+      -0.015,
+      0
+     ]
+    },
+    {
+     "bone": "lipLower_01_L",
+     "move": [
+      0,
+      -0.015,
+      0
+     ]
+    },
+    {
+     "bone": "lipLower_01_R",
+     "move": [
+      0,
+      -0.015,
+      0
+     ]
+    },
+    {
+     "bone": "lipUpper_M",
+     "move": [
+      0,
+      0.004,
+      0
+     ]
+    },
+    {
+     "bone": "lipUpper_00_L",
+     "move": [
+      0,
+      0.004,
+      0
+     ]
+    },
+    {
+     "bone": "lipUpper_00_R",
+     "move": [
+      0,
+      0.004,
+      0
+     ]
+    },
+    {
+     "bone": "lipUpper_01_L",
+     "move": [
+      0,
+      0.004,
+      0
+     ]
+    },
+    {
+     "bone": "lipUpper_01_R",
+     "move": [
+      0,
+      0.004,
+      0
+     ]
+    }
+   ]
+  },
+  "hurt": {
+   "from": "Ani_Battle_Hit",
+   "add": [
+    {
+     "bone": "lipLower_M",
+     "move": [
+      0,
+      -0.006,
+      0
+     ]
+    },
+    {
+     "bone": "lipLower_00_L",
+     "move": [
+      0,
+      -0.006,
+      0
+     ]
+    },
+    {
+     "bone": "lipLower_00_R",
+     "move": [
+      0,
+      -0.006,
+      0
+     ]
+    },
+    {
+     "bone": "lipLower_01_L",
+     "move": [
+      0,
+      -0.006,
+      0
+     ]
+    },
+    {
+     "bone": "lipLower_01_R",
+     "move": [
+      0,
+      -0.006,
+      0
+     ]
+    }
+   ]
+  },
+  "smile": {
+   "from": "Ani_PhotoGraph_Gentle",
+   "add": [
+    {
+     "bone": "lipLower_M",
+     "move": [
+      0,
+      -0.006,
+      0
+     ]
+    },
+    {
+     "bone": "lipLower_00_L",
+     "move": [
+      0,
+      -0.006,
+      0
+     ]
+    },
+    {
+     "bone": "lipLower_00_R",
+     "move": [
+      0,
+      -0.006,
+      0
+     ]
+    },
+    {
+     "bone": "lipLower_01_L",
+     "move": [
+      0,
+      -0.006,
+      0
+     ]
+    },
+    {
+     "bone": "lipLower_01_R",
+     "move": [
+      0,
+      -0.006,
+      0
+     ]
+    }
+   ]
+  },
+  "blink": {
+   "from": "Ani_Blink",
+   "bones": [
+    "eyeup_",
+    "eyedn_"
+   ]
+  }
+ }
+}

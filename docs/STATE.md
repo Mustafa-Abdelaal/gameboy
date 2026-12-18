@@ -64,3 +64,4 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - 2026-12-18: P16 ranked faults of playing one hero's moves on another body are in `docs/pipeline/shared-moves-faults.md` (worst: arms and hands inside the body, broken two-handed grips, foot slide).
 - 2026-12-18: P05 all four heroes have stun start, loop, recover, ready, entrance, victory and heavy-hit moments in their skins; entrance and victory are borrowed (no Star Rail clips exported).
 - 2026-12-18: P17 every character has a body profile and one of four body types (small, broad, standard, slim) in `content/body_profiles/`; `import_clip --use-profile` scales arms and hips travel to the target body (off by default). See `docs/pipeline/body-profiles.md`.
+- 2026-12-18: P09 Welt's face has a self-running blink and expressions per battle moment (`game/battle/face_player.gd`, `docs/pipeline/face-expressions.md`); not yet hooked into `combatant_view.gd` (5 lines, listed in the doc).

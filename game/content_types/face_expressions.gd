@@ -1,0 +1,33 @@
+class_name FaceExpressions
+extends Resource
+## The faces of every character that has moving expressions: content/presentation/face_expressions.tres.
+## FacePlayer (game/battle/face_player.gd) plays them. Look only: nothing here touches gameplay.
+
+## The battle moments a face reacts to. The combatant view tells FacePlayer these names:
+## idle (back to rest), attack, ultimate, hit, defeat, victory.
+const MOMENTS: Array[StringName] = [&"idle", &"attack", &"ultimate", &"hit", &"defeat", &"victory"]
+
+@export var id: StringName
+@export var sets: Array[FaceSet] = []
+
+
+## The face for a skin, or null when that skin has none.
+func set_for(skin_id: StringName) -> FaceSet:
+	for s in sets:
+		if s != null and s.skin_id == skin_id:
+			return s
+	return null
+
+
+func validate() -> Array[String]:
+	var out: Array[String] = []
+	var seen := {}
+	for s in sets:
+		if s == null:
+			out.append("face expressions %s: an entry is empty" % id)
+			continue
+		if seen.has(s.skin_id):
+			out.append("face expressions %s: two faces for skin '%s'" % [id, s.skin_id])
+		seen[s.skin_id] = true
+		out.append_array(s.validate())
+	return out
