@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Fire_01.png" id="Eff_Fire_01"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Flash_01.png" id="Eff_Flash_01"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Streak_04.png" id="Eff_Streak_04"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"shell"
+shape = 1
+additive = true
+color = Color(0.9, 0.08, 0.05, 0.32)
+size_start = 0.5
+size_end = 2.6
+delay = 0.0
+life = 0.3
+peak = 0.1
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"air_ring"
+shape = 4
+color = Color(1, 0.93, 0.62, 1)
+end_color = Color(0.92, 0.12, 0.08, 1)
+brightness = 2.4
+size_start = 0.6
+size_end = 3.6
+delay = 0.0
+life = 0.4
+peak = 0.15
+hold_until = 0.55
+ring_band_width = 0.14
+ring_edge_soft = 0.08
+ring_noise_amount = 0.3
+billboard = true
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"floor_ripple"
+shape = 4
+color = Color(1, 0.42, 0.08, 1)
+end_color = Color(0.55, 0.02, 0.04, 0.9)
+brightness = 2.4
+size_start = 0.6
+size_end = 4.0
+delay = 0.04
+life = 0.5
+peak = 0.15
+hold_until = 0.55
+ring_band_width = 0.18
+ring_edge_soft = 0.08
+ring_noise_amount = 0.3
+billboard = false
+offset = Vector3(0, -0.9, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"flare"
+shape = 0
+texture = ExtResource("Eff_Fire_01")
+color = Color(1, 1, 1, 1)
+brightness = 1.3
+size_start = 1.0
+size_end = 2.8
+delay = 0.0
+life = 0.3
+peak = 0.1
+offset = Vector3(0, 0.0, 0)
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"star"
+shape = 0
+texture = ExtResource("Eff_Streak_04")
+color = Color(1, 0.93, 0.62, 1)
+brightness = 1.8
+size_start = 1.5
+size_end = 3.2
+delay = 0.0
+life = 0.22
+peak = 0.1
+offset = Vector3(0, 0.0, 0)
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"embers"
+shape = 3
+texture = ExtResource("Eff_Flash_01")
+color = Color(1, 0.42, 0.08, 1)
+brightness = 2.0
+delay = 0.0
+life = 0.55
+offset = Vector3(0, 0.0, 0)
+spark_count = 30
+spark_speed = 7.0
+spark_size = 0.18
+
+[resource]
+script = ExtResource("1")
+id = &"alice_twin_hit"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5")])

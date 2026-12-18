@@ -1,0 +1,111 @@
+{
+  "about": "Proposed by tools/pipeline/character.py: chains found by bone NAME (families of content/clip_marks/hsr_guess_limits.tres), numbers scaled by height 2.09 m. Read by tools/pipeline/cloth_setup.py. Edit freely: an existing file is never rewritten.",
+  "shared": {
+    "gravity_direction": [
+      0,
+      -1,
+      0
+    ],
+    "end_bone_length": 0.05,
+    "end_bone_direction": "from_parent",
+    "center": "character"
+  },
+  "groups": [
+    {
+      "name": "skirt",
+      "roots": "^(Bone_SkirtD01_L|Bone_SkirtD01_R|Bone_SkirtA01_L|Bone_SkirtA01_R|Bone_SkirtB01_L|Bone_SkirtB01_R|Bone_RibbonB01_L|Bone_RibbonB01_R)$",
+      "stiffness": 0.6,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.026
+    },
+    {
+      "name": "ribbons",
+      "roots": "^(Bone_RibbonA01_L|Bone_RibbonA01_R)$",
+      "stiffness": 0.2,
+      "drag": 0.3,
+      "gravity": 0.5,
+      "radius": 0.0136
+    },
+    {
+      "name": "hair",
+      "roots": "^(Bone_HairD01_R|Bone_HairF02_R|Bone_HairG01_R|Bone_HairH01_L|Bone_HairJ02_L|Bone_HairL01_L)$",
+      "stiffness": 0.4,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.0136
+    }
+  ],
+  "colliders": [
+    {
+      "bone": "Hips",
+      "radius": 0.0926,
+      "height": 0.37,
+      "offset": [
+        0.0,
+        0.0655,
+        0.0
+      ]
+    },
+    {
+      "bone": "Spine",
+      "radius": 0.106,
+      "height": 0.37,
+      "offset": [
+        0.0,
+        0.0531,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperLeg",
+      "radius": 0.0858,
+      "height": 0.594,
+      "offset": [
+        0.0,
+        0.264,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightUpperLeg",
+      "radius": 0.0858,
+      "height": 0.594,
+      "offset": [
+        0.0,
+        0.264,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperArm",
+      "radius": 0.0599,
+      "height": 0.37,
+      "offset": [
+        0.0,
+        0.152,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightUpperArm",
+      "radius": 0.0599,
+      "height": 0.37,
+      "offset": [
+        0.0,
+        0.152,
+        0.0
+      ]
+    },
+    {
+      "bone": "Head",
+      "radius": 0.0723,
+      "height": 0.264,
+      "offset": [
+        0.0,
+        0.132,
+        0.0395
+      ]
+    }
+  ]
+}

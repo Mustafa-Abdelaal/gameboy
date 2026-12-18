@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EffectStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+[ext_resource type="PackedScene" path="res://content/presentation/effects/alice_sigil.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"alice_heavy"
+kind = 3
+color = Color(0.92, 0.12, 0.08, 1)
+core_color = Color(1, 0.93, 0.62, 1)
+lunge_fraction = 0.0
+heavy_scale = 1.0
+flash_size = 0.4
+spark_count = 10
+ring_radius = 3.0
+shake = 0.12
+hit_scene = ExtResource("2")

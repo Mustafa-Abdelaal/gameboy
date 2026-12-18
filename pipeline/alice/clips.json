@@ -16,8 +16,146 @@
       "source_animation": "shared clip",
       "source_file": "assets/animations/shared/sente_mais_2.json"
     },
+    "Shared_stock_spell_cast": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Magic Spell Casting.fbx\" --name Shared_stock_spell_cast --in-place --fingers --fit-body",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Magic Spell Casting.fbx"
+    },
+    "Shared_stock_victory": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Victory Idle.fbx\" --name Shared_stock_victory --fingers --fit-body",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Victory Idle.fbx"
+    },
+    "Shared_welt_basic": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/welt__Ani_Skill01.glb\" --name Shared_welt_basic --fingers --fit-body",
+      "source_animation": "Ani_Skill01",
+      "source_file": "pipeline/alice/work/shared/welt__Ani_Skill01.glb"
+    },
+    "Shared_welt_defeat": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/welt__Ani_Die.glb\" --name Shared_welt_defeat --fingers --fit-body",
+      "source_animation": "Ani_Die",
+      "source_file": "pipeline/alice/work/shared/welt__Ani_Die.glb"
+    },
+    "Shared_welt_heavy_hit": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/welt__Ani_Hit_H.glb\" --name Shared_welt_heavy_hit --fingers --fit-body",
+      "source_animation": "Ani_Hit_H",
+      "source_file": "pipeline/alice/work/shared/welt__Ani_Hit_H.glb"
+    },
+    "Shared_welt_idle": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1",
+        "loop": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/welt__Ani_StandBy.glb\" --name Shared_welt_idle --loop --no-root-motion --fingers --fit-body",
+      "source_animation": "Ani_StandBy",
+      "source_file": "pipeline/alice/work/shared/welt__Ani_StandBy.glb"
+    },
+    "Shared_welt_light": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/welt__Ani_Skill02.glb\" --name Shared_welt_light --fingers --fit-body",
+      "source_animation": "Ani_Skill02",
+      "source_file": "pipeline/alice/work/shared/welt__Ani_Skill02.glb"
+    },
+    "Shared_welt_light_hit": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/welt__Ani_Hit_L.glb\" --name Shared_welt_light_hit --no-root-motion --fingers --fit-body",
+      "source_animation": "Ani_Hit_L",
+      "source_file": "pipeline/alice/work/shared/welt__Ani_Hit_L.glb"
+    },
+    "Shared_welt_stagger_loop": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1",
+        "loop": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/welt__Ani_State_Stun_Loop.glb\" --name Shared_welt_stagger_loop --loop --no-root-motion --fingers --fit-body",
+      "source_animation": "Ani_State_Stun_Loop",
+      "source_file": "pipeline/alice/work/shared/welt__Ani_State_Stun_Loop.glb"
+    },
+    "Shared_welt_stagger_recover": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/welt__Ani_State_Stun_Recover.glb\" --name Shared_welt_stagger_recover --fingers --fit-body",
+      "source_animation": "Ani_State_Stun_Recover",
+      "source_file": "pipeline/alice/work/shared/welt__Ani_State_Stun_Recover.glb"
+    },
+    "Shared_welt_stagger_start": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/welt__Ani_State_Stun.glb\" --name Shared_welt_stagger_start --fingers --fit-body",
+      "source_animation": "Ani_State_Stun",
+      "source_file": "pipeline/alice/work/shared/welt__Ani_State_Stun.glb"
+    },
+    "Shared_welt_ultimate": {
+      "imported": "2026-12-18",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/welt__Ani_Ultimate.glb\" --name Shared_welt_ultimate --fingers --fit-body",
+      "source_animation": "Ani_Ultimate",
+      "source_file": "pipeline/alice/work/shared/welt__Ani_Ultimate.glb"
+    },
     "Stock_Block": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -28,7 +166,7 @@
       "source_file": "assets/animations/stock/Block.fbx"
     },
     "Stock_Brutal_Assassination": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -40,7 +178,7 @@
       "source_file": "assets/animations/stock/Brutal Assassination.fbx"
     },
     "Stock_Butterfly_Twirl": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -52,7 +190,7 @@
       "source_file": "assets/animations/stock/Butterfly Twirl.fbx"
     },
     "Stock_Chapa_Giratoria": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -64,7 +202,7 @@
       "source_file": "assets/animations/stock/Chapa-Giratoria.fbx"
     },
     "Stock_Defeated": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -75,7 +213,7 @@
       "source_file": "assets/animations/stock/Defeated.fbx"
     },
     "Stock_Dying": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -87,7 +225,7 @@
       "source_file": "assets/animations/stock/Dying.fbx"
     },
     "Stock_Entry": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -99,7 +237,7 @@
       "source_file": "assets/animations/stock/Entry.fbx"
     },
     "Stock_Female_Idle": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -111,7 +249,7 @@
       "source_file": "assets/animations/stock/female/Idle.fbx"
     },
     "Stock_Flip_Kick": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -123,7 +261,7 @@
       "source_file": "assets/animations/stock/Flip Kick.fbx"
     },
     "Stock_Flying_Kick": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -135,7 +273,7 @@
       "source_file": "assets/animations/stock/Flying Kick.fbx"
     },
     "Stock_Getting_Smashed": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -147,7 +285,7 @@
       "source_file": "assets/animations/stock/Getting Smashed.fbx"
     },
     "Stock_Hip_Hop_Dancing": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -158,7 +296,7 @@
       "source_file": "assets/animations/stock/Hip Hop Dancing.fbx"
     },
     "Stock_Hit_Reaction": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -169,7 +307,7 @@
       "source_file": "assets/animations/stock/Hit Reaction.fbx"
     },
     "Stock_Hook_Punch": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -180,7 +318,7 @@
       "source_file": "assets/animations/stock/Hook Punch.fbx"
     },
     "Stock_Idle": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -192,7 +330,7 @@
       "source_file": "assets/animations/stock/Idle.fbx"
     },
     "Stock_Kicking": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -203,7 +341,7 @@
       "source_file": "assets/animations/stock/Kicking.fbx"
     },
     "Stock_Magic_Spell_Casting": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -215,7 +353,7 @@
       "source_file": "assets/animations/stock/Magic Spell Casting.fbx"
     },
     "Stock_Martelo_2": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -227,7 +365,7 @@
       "source_file": "assets/animations/stock/Martelo 2.fbx"
     },
     "Stock_Mma_Kick": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -239,7 +377,7 @@
       "source_file": "assets/animations/stock/Mma Kick.fbx"
     },
     "Stock_Sheathing_Sword": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -250,7 +388,7 @@
       "source_file": "assets/animations/stock/Sheathing Sword.fbx"
     },
     "Stock_Shooting_Arrow": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -261,7 +399,7 @@
       "source_file": "assets/animations/stock/Shooting Arrow.fbx"
     },
     "Stock_Shoulder_Hit_And_Fall": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -273,7 +411,7 @@
       "source_file": "assets/animations/stock/Shoulder Hit And Fall.fbx"
     },
     "Stock_Stable_Sword_Inward_Slash": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -284,7 +422,7 @@
       "source_file": "assets/animations/stock/Stable Sword Inward Slash.fbx"
     },
     "Stock_Stable_Sword_Outward_Slash": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -295,7 +433,7 @@
       "source_file": "assets/animations/stock/Stable Sword Outward Slash.fbx"
     },
     "Stock_Standing_Block_Start": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -306,7 +444,7 @@
       "source_file": "assets/animations/stock/Standing Block Start.fbx"
     },
     "Stock_Standing_Death_Backward_01": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -318,7 +456,7 @@
       "source_file": "assets/animations/stock/Standing Death Backward 01.fbx"
     },
     "Stock_Standing_Death_Right_01": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -330,7 +468,7 @@
       "source_file": "assets/animations/stock/Standing Death Right 01.fbx"
     },
     "Stock_Standing_Death_Right_02": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "in-place": "1",
@@ -342,7 +480,7 @@
       "source_file": "assets/animations/stock/Standing Death Right 02.fbx"
     },
     "Stock_Standing_Melee_Attack_Horizontal": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -353,7 +491,7 @@
       "source_file": "assets/animations/stock/Standing Melee Attack Horizontal.fbx"
     },
     "Stock_Standing_React_Small_From_Right": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -364,7 +502,7 @@
       "source_file": "assets/animations/stock/Standing React Small From Right.fbx"
     },
     "Stock_Sword_And_Shield_Block_Idle": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -376,7 +514,7 @@
       "source_file": "assets/animations/stock/Sword And Shield Block Idle.fbx"
     },
     "Stock_Sword_And_Shield_Casting": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -387,7 +525,7 @@
       "source_file": "assets/animations/stock/Sword And Shield Casting.fbx"
     },
     "Stock_Sword_Fight_One": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -398,7 +536,7 @@
       "source_file": "assets/animations/stock/Sword Fight One.fbx"
     },
     "Stock_Taunt": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -409,7 +547,7 @@
       "source_file": "assets/animations/stock/Taunt.fbx"
     },
     "Stock_Victory_Idle": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -420,7 +558,7 @@
       "source_file": "assets/animations/stock/Victory Idle.fbx"
     },
     "Stock_Victory_Idle_1": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -431,7 +569,7 @@
       "source_file": "assets/animations/stock/Victory Idle (1).fbx"
     },
     "Stock_Victory_Idle_2": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",
@@ -442,7 +580,7 @@
       "source_file": "assets/animations/stock/Victory Idle (2).fbx"
     },
     "Stock_Withdrawing_Sword": {
-      "imported": "2026-12-12",
+      "imported": "2026-12-18",
       "library": "stock",
       "options": {
         "library": "stock",

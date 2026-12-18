@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EffectStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+[ext_resource type="PackedScene" path="res://content/presentation/effects/alice_grimoire.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"alice_ultimate"
+kind = 3
+color = Color(1, 0.62, 0.14, 1)
+core_color = Color(1, 0.93, 0.62, 1)
+lunge_fraction = 0.0
+ultimate_scale = 1.0
+flash_size = 0.5
+spark_count = 14
+ring_radius = 5.0
+ult_ring_radius = 8.0
+hit_scene = ExtResource("2")

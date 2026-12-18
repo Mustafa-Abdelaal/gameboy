@@ -35,5 +35,149 @@
   },
   "effect_style": "",
   "clips": {},
-  "overrides": {}
+  "overrides": {},
+  "eye_holes": {
+    "mesh": "Face_Eye",
+    "source": "alice_Avatar_Lady_Undefined_Alice_Tex_Face_Diffuse.png",
+    "out": "alice_eyes_Diffuse.png",
+    "lid_uv": [
+      [
+        0.2,
+        0.41,
+        0.46,
+        0.53
+      ],
+      [
+        0.54,
+        0.41,
+        0.8,
+        0.53
+      ]
+    ],
+    "white_uv": [
+      [
+        0.34,
+        0.86,
+        0.5,
+        1.0
+      ],
+      [
+        0.5,
+        0.86,
+        0.66,
+        1.0
+      ]
+    ]
+  },
+  "model_fixes": {
+    "skeleton": "NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton",
+    "hide": [
+      "Face_Eye_UV1",
+      "Face_Eye_UV2"
+    ],
+    "materials": {
+      "Face_Eye": "alice_eye_mat.tres",
+      "Face": "alice_face_mat.tres",
+      "EyeStar": "alice_face_mat.tres",
+      "Body:0": "alice_hair_mat.tres",
+      "Body:1": "alice_body_mat.tres",
+      "Body:2": "alice_dress_mat.tres",
+      "Hat:0": "alice_hair_mat.tres",
+      "Hat:1": "alice_body_mat.tres",
+      "Bang": "alice_hair_mat.tres"
+    }
+  },
+  "character": {
+    "set": "caster_basic,ultimate=welt_ultimate",
+    "weapon": "none",
+    "drop": "none",
+    "bonemap": "yes"
+  },
+  "decided_by": {
+    "character.set": "owner 2026-12-18",
+    "character.weapon": "owner 2026-12-18",
+    "character.drop": "owner 2026-12-18",
+    "character.bonemap": "owner 2026-12-18",
+    "turn_y_degrees": "auto: inspect.json says: -Y (front toward the camera in Blender)"
+  },
+  "drop_nodes": [],
+  "turn_y_degrees": 0,
+  "exclude_bones": [
+    "Bone_SkirtD01_L",
+    "Bone_SkirtD02_L",
+    "Bone_SkirtD03_L",
+    "Bone_SkirtD01_R",
+    "Bone_SkirtD02_R",
+    "Bone_SkirtD03_R",
+    "Bone_SkirtA01_L",
+    "Bone_SkirtA02_L",
+    "Bone_SkirtA01_R",
+    "Bone_SkirtA02_R",
+    "Bone_SkirtB01_L",
+    "Bone_SkirtB02_L",
+    "Bone_SkirtDecor01_L",
+    "Bone_SkirtDecor02_L",
+    "Bone_SkirtB01_R",
+    "Bone_SkirtB02_R",
+    "Bone_SkirtDecor01_R",
+    "Bone_SkirtDecor02_R",
+    "Bone_RibbonB01_L",
+    "Bone_RibbonB02_L",
+    "Bone_RibbonB03_L",
+    "Bone_RibbonB05_L",
+    "Bone_RibbonB04_L",
+    "Bone_RibbonB01_R",
+    "Bone_RibbonB02_R",
+    "Bone_RibbonB03_R",
+    "Bone_RibbonB05_R",
+    "Bone_RibbonB04_R",
+    "Bone_RibbonA01_L",
+    "Bone_RibbonA02_L",
+    "Bone_RibbonA03_L",
+    "Bone_RibbonA04_L",
+    "Bone_RibbonA05_L",
+    "Bone_RibbonA06_L",
+    "Bone_RibbonA01_R",
+    "Bone_RibbonA02_R",
+    "Bone_RibbonA03_R",
+    "Bone_RibbonA04_R",
+    "Bone_RibbonA05_R",
+    "Bone_RibbonA06_R",
+    "Bone_HairD01_R",
+    "Bone_HairD02_R",
+    "Bone_HairF02_R",
+    "Bone_HairF03_R",
+    "Bone_HairF04_R",
+    "Bone_HairF05_R",
+    "Bone_HairF06_R",
+    "Bone_HairG01_R",
+    "Bone_HairG02_R",
+    "Bone_HairG03_R",
+    "Bone_HairH01_L",
+    "Bone_HairH02_L",
+    "Bone_HairH03_L",
+    "Bone_HairJ02_L",
+    "Bone_HairJ03_L",
+    "Bone_HairJ04_L",
+    "Bone_HairJ05_L",
+    "Bone_HairJ06_L",
+    "Bone_HairL01_L",
+    "Bone_HairL02_L",
+    "Bone_HairL03_L"
+  ],
+  "genshin_toon": {
+    "prefix": "Avatar_Lady_Undefined_Alice_Tex_",
+    "parts": [
+      "Body",
+      "Dress",
+      "Hair"
+    ],
+    "part_tint": {"Body": [0.86, 0.81, 0.81], "Dress": [0.9, 0.84, 0.84], "Hair": [0.8, 0.7, 0.66]},
+    "skin_row": 3,
+    "skin_tint": [
+      1.0,
+      0.9,
+      0.85
+    ]
+  }
 }

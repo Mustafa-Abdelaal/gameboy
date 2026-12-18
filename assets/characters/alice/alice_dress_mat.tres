@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/battle/toon_body.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/characters/alice/alice_Avatar_Lady_Undefined_Alice_Tex_Dress_Diffuse.png" id="base"]
+[ext_resource type="Texture2D" path="res://assets/characters/alice/alice_dress_lightmap.png" id="lm"]
+[ext_resource type="Texture2D" path="res://assets/characters/alice/alice_dress_ramp_warm.png" id="warm"]
+[ext_resource type="Texture2D" path="res://assets/characters/alice/alice_dress_ramp_cool.png" id="cool"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/base_tex = ExtResource("base")
+shader_parameter/ramp_warm = ExtResource("warm")
+shader_parameter/ramp_cool = ExtResource("cool")
+shader_parameter/has_light_map = true
+shader_parameter/light_map = ExtResource("lm")
+shader_parameter/warm_amount = 0.8
+shader_parameter/shadow_receive = 0.6
+shader_parameter/rim_width = 0.3
+shader_parameter/rim_strength = 0.3
+shader_parameter/spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10)
+shader_parameter/spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+shader_parameter/spec_strength = PackedFloat32Array(0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05)
+shader_parameter/spec_color = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)

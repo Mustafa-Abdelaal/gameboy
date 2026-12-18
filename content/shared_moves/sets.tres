@@ -98,7 +98,26 @@ entries = Dictionary[StringName, StringName]({
 &"victory": &"stock_victory"
 })
 
+[sub_resource type="Resource" id="Resource_caster_basic"]
+script = ExtResource("2_set")
+id = &"caster_basic"
+display_name = "Spellcaster (empty hands)"
+description = "No weapon, magic user: Welt's casts for the basic and light moves, a two-handed stock spell for the heavy, a stock raised-hand victory."
+entries = Dictionary[StringName, StringName]({
+&"idle": &"welt_idle",
+&"basic": &"welt_basic",
+&"light": &"welt_light",
+&"heavy": &"stock_spell_cast",
+&"light_hit": &"welt_light_hit",
+&"heavy_hit": &"welt_heavy_hit",
+&"stagger_start": &"welt_stagger_start",
+&"stagger_loop": &"welt_stagger_loop",
+&"stagger_recover": &"welt_stagger_recover",
+&"defeat": &"welt_defeat",
+&"victory": &"stock_victory"
+})
+
 [resource]
 script = ExtResource("1_sets")
 id = &"shared_move_sets"
-sets = Array[ExtResource("2_set")]([SubResource("Resource_sword_basic"), SubResource("Resource_staff_basic"), SubResource("Resource_brawler_basic"), SubResource("Resource_unarmed_basic"), SubResource("Resource_stock_sword_basic")])
+sets = Array[ExtResource("2_set")]([SubResource("Resource_sword_basic"), SubResource("Resource_staff_basic"), SubResource("Resource_brawler_basic"), SubResource("Resource_unarmed_basic"), SubResource("Resource_stock_sword_basic"), SubResource("Resource_caster_basic")])

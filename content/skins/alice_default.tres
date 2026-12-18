@@ -2,6 +2,14 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/alice/alice_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/alice_cloth.tres" id="cloth"]
+[ext_resource type="Resource" path="res://content/presentation/styles/alice_basic.tres" id="st_basic"]
+[ext_resource type="Resource" path="res://content/presentation/styles/alice_light.tres" id="st_light"]
+[ext_resource type="Resource" path="res://content/presentation/styles/alice_heavy.tres" id="st_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/styles/alice_ultimate.tres" id="st_ult"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/alice_basic.tres" id="tl_basic"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/alice_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/alice_heavy.tres" id="tl_heavy"]
 
 [resource]
 script = ExtResource("script")
@@ -9,7 +17,44 @@ id = &"alice_default"
 display_name = "Alice (Default)"
 model_scene = ExtResource("m")
 tint_model = false
-anim_idle = &"custom/Idle"
-anim_attack = &"custom/Slash"
-anim_hit = &"custom/Hit"
-anim_defeat = &"custom/Defeat"
+anim_idle = &"imported/Shared_welt_idle"
+anim_attack = &"custom/AliceCastSpark"
+anim_hit = &"imported/Shared_welt_light_hit"
+anim_defeat = &"imported/Shared_welt_defeat"
+skirt_physics = ExtResource("cloth")
+move_anims = {
+&"alice_basic": [&"custom/AliceCastSpark"],
+&"alice_light": [&"custom/AliceCastTwin"],
+&"alice_heavy": [&"custom/AliceCastSigil"],
+&"alice_ultimate": [&"custom/AliceCastGrand", &"custom/AliceCastGrandPulse"]
+}
+move_effect_styles = {
+&"alice_basic": ExtResource("st_basic"),
+&"alice_light": ExtResource("st_light"),
+&"alice_heavy": ExtResource("st_heavy"),
+&"alice_ultimate": ExtResource("st_ult")
+}
+timelines = {
+&"alice_basic": ExtResource("tl_basic"),
+&"alice_light": ExtResource("tl_light"),
+&"alice_heavy": ExtResource("tl_heavy")
+}
+move_swing_sounds = {
+&"alice_basic": &"welt_basic_swing",
+&"alice_light": &"welt_skill_swing",
+&"alice_heavy": &"welt_maze_swing",
+&"alice_ultimate": &"welt_ult_cast"
+}
+move_hit_sounds = {
+&"alice_basic": &"welt_basic_hit",
+&"alice_light": &"welt_skill_hit",
+&"alice_heavy": &"welt_maze_hit",
+&"alice_ultimate": &"welt_maze_hit"
+}
+moments = {
+&"heavy_hit": &"imported/Shared_welt_heavy_hit",
+&"stagger_start": &"imported/Shared_welt_stagger_start",
+&"stagger_loop": &"imported/Shared_welt_stagger_loop",
+&"stagger_recover": &"imported/Shared_welt_stagger_recover",
+&"victory": &"imported/Shared_stock_victory"
+}

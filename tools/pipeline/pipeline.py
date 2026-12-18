@@ -674,6 +674,11 @@ def write_model_scene(cid, m):
     # clips imported from other files (tools/anim/import_clip.sh) live in their own library, kept across 'anims'
     imp = adir(cid, cid + "_imported.res")
     has_imp = os.path.exists(imp)
+    stk = adir(cid, cid + "_stock.res")
+    has_stk = os.path.exists(stk)
+    # manifest "model_fixes": meshes to hide and materials to put on meshes, kept across re-imports
+    fixes = m.get("model_fixes", {})
+    mats = fixes.get("materials", {})
     # deterministic mode: every clip blends from the RESET pose (library made by tools/anim/make_reset.gd; manifest "deterministic": true)
     rst = adir(cid, cid + "_reset.res")
     has_rst = bool(m.get("deterministic")) and os.path.exists(rst)
@@ -685,6 +690,11 @@ def write_model_scene(cid, m):
         lines.append('[ext_resource type="AnimationLibrary" path="%s" id="3_imported"]' % res(imp))
     if has_rst:
         lines.append('[ext_resource type="AnimationLibrary" path="%s" id="9_reset"]' % res(rst))
+    if has_stk:
+        lines.append('[ext_resource type="AnimationLibrary" path="%s" id="4_stock"]' % res(stk))
+    mat_files = list(dict.fromkeys(mats.values()))
+    for i, name in enumerate(mat_files):
+        lines.append('[ext_resource type="Material" path="%s" id="mat_%d"]' % (res(adir(cid, name)), i))
     lines += ['', '[node name="%sModel" type="Node3D"]' % m["display_name"].replace(" ", ""), '',
               '[node name="Wrap" type="Node3D" parent="."]',
               'transform = Transform3D(%g, 0, 0, 0, %g, 0, 0, 0, %g, 0, 0, 0)' % (s, s, s), '',
@@ -696,6 +706,19 @@ def write_model_scene(cid, m):
         lines.append('libraries/custom = ExtResource("2_lib")')
     if has_imp:
         lines.append('libraries/imported = ExtResource("3_imported")')
+    if has_stk:
+        lines.append('libraries/stock = ExtResource("4_stock")')
+    # a "materials" key is a mesh name, or "mesh:surface" for a mesh with more than one surface
+    surfaces = {}
+    for key, name in mats.items():
+        mesh, _, surface = key.partition(":")
+        surfaces.setdefault(mesh, {})[int(surface or 0)] = name
+    for mesh in dict.fromkeys(list(surfaces) + fixes.get("hide", [])):
+        lines += ['', '[node name="%s" parent="Wrap/Rig/%s"]' % (mesh, fixes["skeleton"])]
+        if mesh in fixes.get("hide", []):
+            lines.append('visible = false')
+        for surface, name in sorted(surfaces.get(mesh, {}).items()):
+            lines.append('surface_material_override/%d = ExtResource("mat_%d")' % (surface, mat_files.index(name)))
     path = adir(cid, cid + "_model.tscn")
     with open(path, "w") as f:
         f.write("\n".join(lines) + "\n")

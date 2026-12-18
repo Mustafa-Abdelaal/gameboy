@@ -1,0 +1,156 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Fire_01.png" id="Eff_Fire_01"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Flash_01.png" id="Eff_Flash_01"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_01.png" id="Eff_Glow_01"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"circle_outer"
+shape = 4
+color = Color(1, 0.93, 0.62, 1)
+end_color = Color(1, 0.72, 0.2, 1)
+brightness = 2.4
+size_start = 2.0
+size_end = 5.2
+delay = 0.0
+life = 0.8
+peak = 0.15
+hold_until = 0.55
+ring_band_width = 0.08
+ring_edge_soft = 0.08
+ring_noise_amount = 0.3
+billboard = false
+offset = Vector3(0, -0.9, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"circle_mid"
+shape = 4
+color = Color(0.92, 0.12, 0.08, 1)
+end_color = Color(0.55, 0.02, 0.04, 0.9)
+brightness = 2.4
+size_start = 1.4
+size_end = 3.8
+delay = 0.03
+life = 0.75
+peak = 0.15
+hold_until = 0.55
+ring_band_width = 0.16
+ring_edge_soft = 0.08
+ring_noise_amount = 0.3
+billboard = false
+offset = Vector3(0, -0.9, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"circle_inner"
+shape = 4
+color = Color(1, 0.72, 0.2, 1)
+end_color = Color(1, 0.42, 0.08, 1)
+brightness = 2.4
+size_start = 0.6
+size_end = 2.2
+delay = 0.06
+life = 0.7
+peak = 0.15
+hold_until = 0.55
+ring_band_width = 0.1
+ring_edge_soft = 0.08
+ring_noise_amount = 0.3
+billboard = false
+offset = Vector3(0, -0.9, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"flame_low"
+shape = 0
+texture = ExtResource("Eff_Fire_01")
+color = Color(1, 0.75, 0.55, 1)
+brightness = 1.4
+size_start = 1.4
+size_end = 2.6
+delay = 0.0
+life = 0.45
+peak = 0.1
+offset = Vector3(0, -0.6, 0)
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"flame_mid"
+shape = 0
+texture = ExtResource("Eff_Fire_01")
+color = Color(1, 0.6, 0.35, 1)
+brightness = 1.4
+size_start = 1.2
+size_end = 2.3
+delay = 0.05
+life = 0.45
+peak = 0.1
+offset = Vector3(0, 0.25, 0)
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"flame_high"
+shape = 0
+texture = ExtResource("Eff_Fire_01")
+color = Color(1, 0.35, 0.2, 1)
+brightness = 1.4
+size_start = 1.0
+size_end = 2.0
+delay = 0.1
+life = 0.45
+peak = 0.1
+offset = Vector3(0, 1.1, 0)
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("2")
+name = &"flame_top"
+shape = 0
+texture = ExtResource("Eff_Fire_01")
+color = Color(0.9, 0.15, 0.08, 1)
+brightness = 1.4
+size_start = 0.7
+size_end = 1.5
+delay = 0.15
+life = 0.45
+peak = 0.1
+offset = Vector3(0, 1.9, 0)
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("2")
+name = &"base_glow"
+shape = 0
+texture = ExtResource("Eff_Glow_01")
+color = Color(0.92, 0.12, 0.08, 1)
+brightness = 1.6
+size_start = 2.0
+size_end = 4.0
+delay = 0.0
+life = 0.5
+peak = 0.1
+offset = Vector3(0, -0.7, 0)
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("2")
+name = &"cinders"
+shape = 3
+texture = ExtResource("Eff_Flash_01")
+color = Color(1, 0.72, 0.2, 1)
+brightness = 2.0
+delay = 0.0
+life = 0.7
+offset = Vector3(0, -0.6, 0)
+spark_count = 36
+spark_speed = 7.5
+spark_size = 0.18
+
+[resource]
+script = ExtResource("1")
+id = &"alice_sigil"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8")])

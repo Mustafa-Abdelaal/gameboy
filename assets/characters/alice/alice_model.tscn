@@ -2,12 +2,13 @@
 
 [ext_resource type="PackedScene" path="res://assets/characters/alice/alice.glb" id="1_glb"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/alice/alice_anims.res" id="2_lib"]
-[ext_resource type="AnimationLibrary" path="res://assets/characters/alice/alice_imported.res" id="9_imported"]
-[ext_resource type="AnimationLibrary" path="res://assets/characters/alice/alice_stock.res" id="9_stock"]
-
-[ext_resource type="Material" path="res://assets/characters/alice/alice_eye_mat.tres" id="10_eye"]
-
-[ext_resource type="Material" path="res://assets/characters/alice/alice_face_mat.tres" id="11_face"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/alice/alice_imported.res" id="3_imported"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/alice/alice_stock.res" id="4_stock"]
+[ext_resource type="Material" path="res://assets/characters/alice/alice_eye_mat.tres" id="mat_0"]
+[ext_resource type="Material" path="res://assets/characters/alice/alice_face_mat.tres" id="mat_1"]
+[ext_resource type="Material" path="res://assets/characters/alice/alice_hair_mat.tres" id="mat_2"]
+[ext_resource type="Material" path="res://assets/characters/alice/alice_body_mat.tres" id="mat_3"]
+[ext_resource type="Material" path="res://assets/characters/alice/alice_dress_mat.tres" id="mat_4"]
 
 [node name="AliceModel" type="Node3D"]
 
@@ -17,18 +18,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 [node name="Rig" parent="Wrap" instance=ExtResource("1_glb")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Wrap/Rig"]
-libraries/stock = ExtResource("9_stock")
-libraries/imported = ExtResource("9_imported")
 libraries/custom = ExtResource("2_lib")
+libraries/imported = ExtResource("3_imported")
+libraries/stock = ExtResource("4_stock")
 
-[node name="Face_Eye" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton" index="5"]
-surface_material_override/0 = ExtResource("10_eye")
+[node name="Face_Eye" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton"]
+surface_material_override/0 = ExtResource("mat_0")
 
-[node name="Face_Eye_UV1" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton" index="6"]
-surface_material_override/0 = ExtResource("10_eye")
+[node name="Face" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton"]
+surface_material_override/0 = ExtResource("mat_1")
 
-[node name="Face_Eye_UV2" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton" index="7"]
-surface_material_override/0 = ExtResource("10_eye")
+[node name="EyeStar" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton"]
+surface_material_override/0 = ExtResource("mat_1")
 
-[node name="Face" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton" index="4"]
-surface_material_override/0 = ExtResource("11_face")
+[node name="Body" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton"]
+surface_material_override/0 = ExtResource("mat_2")
+surface_material_override/1 = ExtResource("mat_3")
+surface_material_override/2 = ExtResource("mat_4")
+
+[node name="Hat" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton"]
+surface_material_override/0 = ExtResource("mat_2")
+surface_material_override/1 = ExtResource("mat_3")
+
+[node name="Bang" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton"]
+surface_material_override/0 = ExtResource("mat_2")
+
+[node name="Face_Eye_UV1" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton"]
+visible = false
+
+[node name="Face_Eye_UV2" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton"]
+visible = false

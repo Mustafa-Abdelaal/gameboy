@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EffectStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"alice_gather"
+kind = 3
+color = Color(1, 0.72, 0.2, 0.7)
+core_color = Color(1, 0.93, 0.62, 1)
+flash_size = 2.0

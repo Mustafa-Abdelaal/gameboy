@@ -1,0 +1,173 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2026-12-18 17:41:34",
+      "seconds": 13.3,
+      "outputs": [
+        "pipeline/alice/work/inspect.json",
+        "pipeline/alice/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "verdict already_rigged; 172 bones, height 2.09 m; textures: 4",
+        "warning: 2 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms",
+        "warning: 1 piece(s) float below the feet",
+        "warning: head is very wide for the body (0.79 of height): looks chibi, Mixamo may fail",
+        "LOOK at pipeline/alice/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2026-12-18 17:41:39",
+      "seconds": 4.9,
+      "outputs": [
+        "pipeline/alice/work/alice_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/alice/bonemap.json",
+        "172 bones, 10 meshes"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2026-12-18 17:42:33",
+      "seconds": 54.4,
+      "outputs": [
+        "assets/characters/alice/alice.glb",
+        "assets/characters/alice/alice_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-18 17:42:34",
+      "seconds": 0.2,
+      "outputs": [],
+      "notes": [
+        "7 of 7 materials have a colour picture",
+        "no toon look: toon_setup.py needs Star Rail's texture set; this model keeps its imported materials (a known gap)"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2026-12-18 17:42:58",
+      "seconds": 24.4,
+      "outputs": [
+        "content/skins/alice_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "stock": {
+      "status": "done",
+      "at": "2026-12-18 17:48:01",
+      "seconds": 7.2,
+      "outputs": [
+        "assets/characters/alice/alice_stock.res"
+      ],
+      "notes": [
+        "stock clips built into the 'stock' library"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-18 17:48:07",
+      "seconds": 5.8,
+      "outputs": [
+        "content/body_profiles/alice.tres"
+      ],
+      "notes": [
+        "body profile written: | alice | 1.956 | 1.050 | 1.050 | 0.140 | 0.912 | 0.470 | 0.122 | 0.229 | 0.174 | 0.446 | 0.460 | slim |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-18 17:48:19",
+      "seconds": 12.1,
+      "outputs": [
+        "pipeline/alice/cloth.json",
+        "content/presentation/alice_cloth.tres"
+      ],
+      "notes": [
+        "cloth chains found by name: skirt: Bone_SkirtD01_L, Bone_SkirtD01_R, Bone_SkirtA01_L, Bone_SkirtA01_R, Bone_SkirtB01_L, Bone_SkirtB01_R, Bone_RibbonB01_L, Bone_RibbonB01_R; ribbons: Bone_RibbonA01_L, Bone_RibbonA01_R; hair: Bone_HairD01_R, Bone_HairF02_R, Bone_HairG01_R, Bone_HairH01_L, Bone_HairJ02_L, Bone_HairL01_L",
+        "content/presentation/alice_cloth.tres written and linked in the skin"
+      ]
+    },
+    "moves": {
+      "status": "done",
+      "at": "2026-12-18 17:51:06",
+      "seconds": 167.0,
+      "outputs": [
+        "content/skins/alice_default.tres",
+        "assets/characters/alice/alice_imported.res"
+      ],
+      "notes": [
+        "weapon kind none, move set 'caster_basic,ultimate=welt_ultimate' written to content/skins/alice_default.tres",
+        "Notes:",
+        "- 12 moves were made for standard bodies and are not looked at on slim yet (welt_idle, welt_basic, welt_light, ...); run the motion meter and look at a strip"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2026-12-18 17:51:31",
+      "seconds": 24.7,
+      "outputs": [
+        "content/clip_marks/alice.tres"
+      ],
+      "notes": [
+        "basic (Shared_welt_basic): 1 marks at 1.067",
+        "light (Shared_welt_light): 2 marks at 0.417, 1.100",
+        "heavy (Shared_stock_spell_cast): 3 marks at 0.933, 1.100, 1.933",
+        "ultimate (Shared_welt_ultimate): 2 marks at 0.850, 3.167",
+        "no clip for the assist move: no marks",
+        "guess: light (Shared_welt_light) at 0.417 s scores 0.39: a guess",
+        "guess: heavy (Shared_stock_spell_cast) at 0.933 s scores 0.31: a guess"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-18 17:51:37",
+      "seconds": 6.3,
+      "outputs": [
+        "content/characters/alice.tres",
+        "content/moves/alice_basic.tres",
+        "content/moves/alice_light.tres",
+        "content/moves/alice_heavy.tres",
+        "content/moves/alice_ultimate.tres",
+        "content/moves/alice_assist.tres",
+        "content/moves/alice_support.tres"
+      ],
+      "notes": [
+        "stats copied from archer: hp 900, attack 150, defense 55, speed 100, energy 120",
+        "moves from templates: basic=basic_jab, light=light_double, heavy=heavy_triple, ultimate=ult_sweep, assist=assist_chip, support=support_attack_aura",
+        "move numbers are placeholders rolled from those templates (tune them in content/moves/alice_*.tres)",
+        "pending_roster = true: he is not in the run roster yet"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2026-12-18 17:58:47",
+      "seconds": 430.1,
+      "outputs": [
+        "pipeline/alice/work/character_report.md",
+        "pipeline/alice/work/sheets/basic.png",
+        "pipeline/alice/work/sheets/heavy.png",
+        "pipeline/alice/work/sheets/ultimate.png"
+      ],
+      "notes": [
+        "ready check: 0 FAIL, 2 WARN, 4 PASS",
+        "motion meter: basic FAULTS (1 of 5 measures faulted); heavy FAULTS (1 of 5 measures faulted); ultimate FAULTS (1 of 5 measures faulted)",
+        "board row: ? ? ? B:stock ? ? ? ? - ? .C.... 40 40 unused clip(s)",
+        "report: pipeline/alice/work/character_report.md"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "marks_file": "content/clip_marks/alice.tres",
+    "data_file": "content/characters/alice.tres"
+  }
+}

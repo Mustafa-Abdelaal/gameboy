@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1_yuv3g"]
+
+[resource]
+script = ExtResource("1_yuv3g")
+id = &"alice"
+character_id = &"alice"
+marks = {
+"custom/AliceCastGrand": PackedFloat32Array(1.62, 2.3),
+"custom/AliceCastSigil": PackedFloat32Array(1.0, 1.3, 1.6),
+"custom/AliceCastSpark": PackedFloat32Array(0.5),
+"custom/AliceCastTwin": PackedFloat32Array(0.55, 1.05),
+"imported/Shared_stock_spell_cast": PackedFloat32Array(0.933, 1.1, 1.933),
+"imported/Shared_welt_basic": PackedFloat32Array(1.067),
+"imported/Shared_welt_light": PackedFloat32Array(0.417, 1.1),
+"imported/Shared_welt_ultimate": PackedFloat32Array(0.85, 3.167)
+}
+extra_hit_gap = 0.12
