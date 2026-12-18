@@ -111,7 +111,7 @@ Goal: one still of the battle that could pass for a finished game.
 - Do: dark cut-corner panels, the Saira font, no text under 18 px. Use the `impeccable` skill's critique once on the capture.
 - Done when: before and after captures; no text is cut off with five enemies.
 
-**[ ] G11. Real faces and skill icons**
+**[~] G11. Real faces and skill icons**
 - Who: haiku/medium. Size: small. Better after: G10.
 - Read: `docs/research/results/16b-monster-export-test.md` ("Also found"), the `hsr-export` skill, `docs/assets.md`.
 - Done when: no letter circles are left in the hero cards, turn order and action buttons; `docs/assets.md` has the rows.
