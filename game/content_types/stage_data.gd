@@ -10,6 +10,9 @@ extends Resource
 @export var sky_top_color: Color = Color(0.1, 0.12, 0.2)  # tune-ok
 @export var sky_horizon_color: Color = Color(0.2, 0.22, 0.3)  # tune-ok
 
+## Optional sky shader (game/battle/sky_void.gdshader). Empty keeps the two-colour sky above.
+@export var sky_material: Material
+
 @export_group("Light")
 ## Ambient, sun, rim light, exposure, glow and the rest of the light (content/lighting/<stage>.tres).
 @export var lighting: LightingPreset
@@ -30,6 +33,8 @@ extends Resource
 @export var floor_pattern_color: Color = Color(0, 0, 0, 0)
 ## Size of one checker square in meters.
 @export var floor_pattern_size: float = 2.0  # tune-ok
+## Optional floor material (a ShaderMaterial such as game/battle/arena_floor.gdshader). Empty keeps the plain or checker floor.
+@export var floor_material: Material
 ## Height of the ground plane. Below 0 only for a raised platform prop that carries the units.
 @export var ground_height: float = 0.0
 

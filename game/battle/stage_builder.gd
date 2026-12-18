@@ -38,6 +38,8 @@ static func _environment(data: StageData) -> Environment:
 	sky_material.sun_angle_max = 0.0
 	var sky := Sky.new()
 	sky.sky_material = sky_material
+	if data.sky_material != null:
+		sky.sky_material = data.sky_material
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
@@ -65,7 +67,7 @@ static func _floor(data: StageData) -> MeshInstance3D:
 		material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 		var tiles := mesh.size.x / maxf(data.floor_pattern_size, 0.1) / 2.0  # tune-ok
 		material.uv1_scale = Vector3(tiles, tiles, 1)
-	mesh.material = material
+	mesh.material = data.floor_material if data.floor_material != null else material
 	var node := MeshInstance3D.new()
 	node.name = "Floor"
 	node.mesh = mesh

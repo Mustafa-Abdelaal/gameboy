@@ -78,7 +78,8 @@ Written 2026-12-17 from the owner's answers of that day. Slice codes (`G01`) are
 
 Goal: one still of the battle that could pass for a finished game.
 
-**[~] G06. Obsidian floor, night sky and light**
+**[x] G06. Obsidian floor, night sky and light**
+- Done 2026-12-18: `content/stages/obsidian_duel.tres` (night sky, glossy obsidian floor, gold rings) used by the rehearsal battle; capture `docs/art/captures/obsidian-arena.png`; `tests/unit/battle/test_stages_build.gd` builds every stage. Not built: the plinth, pylons and ice-white edge ring (G09). The sky is not seen from the idle camera yet.
 - Who: sonnet/medium. Size: medium.
 - Read: `docs/research/digest/stage-enemies-characters.md` (S1 only), `docs/research/results/23-scratch/shaders/`, `stage_data.gd`, `stage_builder.gd`.
 - Done when: rehearsal runs on the new floor, capture saved, the old stages still build.
