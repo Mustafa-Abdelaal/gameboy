@@ -286,6 +286,25 @@ Goal: you play from start to victory and have nothing left to point at.
 
 **Gate 4 (you).** Play it three times and write down everything that bothers you. One round of fixes, then one more. Then the golden stage is done.
 
+## Milestone 5: the owner's first play (added 2026-12-19)
+
+Owner, 2026-12-19: the Star Rail heroes are finished assets to build the game around before original characters come later. Use their Star Rail assets wherever possible (ultimate animations and cameras, voices, music, effects, names). This replaces "our own designs" in G29 and G35 to G37, and the skip in G40.
+
+**[~] G44. Reactions wait for the ultimate to end**
+- Who: sonnet/high. Size: medium. Review: yes.
+- Done when: deaths, broken toughness, stagger and the boss's phase change that an ultimate causes all play after the ultimate is over, at normal ultimate-free speed. Damage numbers still pop on each hit.
+
+**[~] G45. The heroes' real Star Rail ultimates**
+- Who: opus/high. Size: large.
+- Done when: each hero's ultimate plays its Star Rail wind-up, body clip and camera clip (Mydei on the right clip), with no long stretch of a hero standing still.
+
+**[ ] G46. Star Rail names, voices, icons and battle music**
+- Who: sonnet/high. Size: medium.
+- Done when: Saber's ultimate is "Excalibur" again, her move names and icons match Star Rail, Archer, Mydei and Saber speak, and the battle plays Star Rail's music.
+
+**[ ] G47. The Star Rail ultimate effects** (Welt's black hole, Saber's light, Archer's bow, arrows and Unlimited Blade Works, Mydei's throne)
+- Who: opus/medium writes the slices first, then per hero. Size: very large.
+
 ## Best order across both plans
 
 1. G01, G02, G03 (the things you feel most), with P01 and P02 beside them.
