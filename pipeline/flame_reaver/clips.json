@@ -283,6 +283,36 @@
       "redo": "tools/anim/import_clip.sh flame_reaver \"reports/port_pack/flame_reaver/anim_converted.glb\" --name Ani_StandBy --library imported --loop --no-root-motion --bonemap res://reports/port_pack/flame_reaver/Anim_converted_bonemap.json --anim Ani_StandBy --fingers --fps 60.0 --no-clearance",
       "source_animation": "Ani_StandBy",
       "source_file": "reports/port_pack/flame_reaver/anim_converted.glb"
+    },
+    "Ani_Skill04_Loop": {
+      "imported": "2026-12-19",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill04_Loop",
+        "bonemap": "res://reports/port_pack/flame_reaver/Anim_converted_bonemap.json",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1"
+      },
+      "redo": "tools/anim/import_clip.sh flame_reaver \"reports/port_pack/flame_reaver/anim_converted.glb\" --name Ani_Skill04_Loop --library imported --bonemap res://reports/port_pack/flame_reaver/Anim_converted_bonemap.json --anim Ani_Skill04_Loop --fingers --fps 60.0 --no-clearance",
+      "source_animation": "Ani_Skill04_Loop",
+      "source_file": "reports/port_pack/flame_reaver/anim_converted.glb"
+    },
+    "Ani_ChangePhase": {
+      "imported": "2026-12-19",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_ChangePhase",
+        "bonemap": "res://reports/port_pack/flame_reaver/Anim_converted_bonemap.json",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1"
+      },
+      "redo": "tools/anim/import_clip.sh flame_reaver \"reports/port_pack/flame_reaver/anim_converted.glb\" --name Ani_ChangePhase --library imported --bonemap res://reports/port_pack/flame_reaver/Anim_converted_bonemap.json --anim Ani_ChangePhase --fingers --fps 60.0 --no-clearance",
+      "source_animation": "Ani_ChangePhase",
+      "source_file": "reports/port_pack/flame_reaver/anim_converted.glb"
     }
   }
 }
