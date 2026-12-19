@@ -1081,10 +1081,112 @@ path = "res://assets/audio/sfx/ultimate_blast.wav"
 volume_db = -5.0
 cooldown = 0.2
 
+[sub_resource type="Resource" id="saber_light_hit"]
+script = ExtResource("2_ent")
+key = &"saber_light_hit"
+path = "res://assets/audio/sfx/swoosh/swing_light_a.wav"
+volume_db = -4.0
+cooldown = 0.1
+layers = Array[StringName]([&"saber_layer_light_slash"])
+
+[sub_resource type="Resource" id="saber_layer_light_slash"]
+script = ExtResource("2_ent")
+key = &"saber_layer_light_slash"
+path = "res://assets/audio/sfx/swoosh/slash_a.wav"
+volume_db = -6.0
+cooldown = 0.1
+delay = 0.05
+
+[sub_resource type="Resource" id="saber_heavy_hit"]
+script = ExtResource("2_ent")
+key = &"saber_heavy_hit"
+path = "res://assets/audio/sfx/swoosh/swing_heavy_b.wav"
+volume_db = -3.0
+cooldown = 0.1
+layers = Array[StringName]([&"saber_layer_heavy_metal"])
+
+[sub_resource type="Resource" id="saber_layer_heavy_metal"]
+script = ExtResource("2_ent")
+key = &"saber_layer_heavy_metal"
+path = "res://assets/audio/sfx/kenney/impactMetal_heavy_000.ogg"
+volume_db = -6.0
+cooldown = 0.1
+delay = 0.09
+
+[sub_resource type="Resource" id="saber_ult_hit"]
+script = ExtResource("2_ent")
+key = &"saber_ult_hit"
+path = "res://assets/audio/sfx/swoosh/slash_c.wav"
+volume_db = -10.0
+cooldown = 0.1
+
+[sub_resource type="Resource" id="saber_ult_gather"]
+script = ExtResource("2_ent")
+key = &"saber_ult_gather"
+path = "res://assets/audio/sfx/kenney/maximize_003.ogg"
+volume_db = -7.0
+cooldown = 0.2
+layers = Array[StringName]([&"saber_layer_gather_tone"])
+
+[sub_resource type="Resource" id="saber_layer_gather_tone"]
+script = ExtResource("2_ent")
+key = &"saber_layer_gather_tone"
+path = "res://assets/audio/sfx/kenney/threeTone2.ogg"
+volume_db = -10.0
+cooldown = 0.2
+delay = 0.55
+
+[sub_resource type="Resource" id="saber_ult_crescents"]
+script = ExtResource("2_ent")
+key = &"saber_ult_crescents"
+path = "res://assets/audio/sfx/swoosh/slash_a.wav"
+volume_db = -3.0
+cooldown = 0.1
+layers = Array[StringName]([&"saber_layer_cres_b", &"saber_layer_cres_c"])
+
+[sub_resource type="Resource" id="saber_layer_cres_b"]
+script = ExtResource("2_ent")
+key = &"saber_layer_cres_b"
+path = "res://assets/audio/sfx/swoosh/slash_b.wav"
+volume_db = -3.0
+cooldown = 0.1
+delay = 0.4
+
+[sub_resource type="Resource" id="saber_layer_cres_c"]
+script = ExtResource("2_ent")
+key = &"saber_layer_cres_c"
+path = "res://assets/audio/sfx/swoosh/slash_c.wav"
+volume_db = -2.0
+cooldown = 0.1
+delay = 0.8
+
+[sub_resource type="Resource" id="saber_ult_eye"]
+script = ExtResource("2_ent")
+key = &"saber_ult_eye"
+path = "res://assets/audio/sfx/kenney/highUp.ogg"
+volume_db = -7.0
+cooldown = 0.2
+
+[sub_resource type="Resource" id="saber_ult_scatter"]
+script = ExtResource("2_ent")
+key = &"saber_ult_scatter"
+path = "res://assets/audio/sfx/kenney/impactMetal_heavy_002.ogg"
+volume_db = -2.0
+cooldown = 0.2
+layers = Array[StringName]([&"saber_layer_scatter_blast"])
+duck_seconds = 1.6
+
+[sub_resource type="Resource" id="saber_layer_scatter_blast"]
+script = ExtResource("2_ent")
+key = &"saber_layer_scatter_blast"
+path = "res://assets/audio/sfx/ultimate_blast.wav"
+volume_db = -5.0
+cooldown = 0.2
+
 [resource]
 script = ExtResource("1_map")
 id = &"audio"
-sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("e49"), SubResource("e50"), SubResource("e51"), SubResource("e52"), SubResource("e53"), SubResource("e54"), SubResource("e55"), SubResource("e56"), SubResource("e57"), SubResource("e58"), SubResource("vx0"), SubResource("vx1"), SubResource("vx2"), SubResource("vx3"), SubResource("vx4"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25"), SubResource("boss_loop"), SubResource("boss_arrive"), SubResource("welt_lattice_gather"), SubResource("layer_lattice_hum"), SubResource("layer_lattice_ring_a"), SubResource("layer_lattice_ring_b"), SubResource("welt_lattice_rise"), SubResource("layer_lattice_bell_a"), SubResource("layer_lattice_bell_b"), SubResource("layer_lattice_bell_c"), SubResource("welt_lattice_collapse"), SubResource("layer_lattice_suck"), SubResource("welt_lattice_break"), SubResource("layer_lattice_glass_a"), SubResource("layer_lattice_glass_b"), SubResource("layer_lattice_thud"), SubResource("layer_lattice_chime"), SubResource("archer_ult_mark"), SubResource("archer_layer_mark_glass"), SubResource("archer_ult_draw"), SubResource("archer_ult_converge"), SubResource("archer_ult_pierce"), SubResource("archer_layer_pierce"), SubResource("archer_ult_hit"), SubResource("archer_light_hit"), SubResource("archer_heavy_hit"), SubResource("archer_layer_heavy_metal"), SubResource("mydei_light_hit"), SubResource("mydei_heavy_hit"), SubResource("mydei_layer_heavy_stone"), SubResource("mydei_ult_hit"), SubResource("mydei_ult_heat"), SubResource("mydei_layer_heat_rise"), SubResource("mydei_ult_plates"), SubResource("mydei_layer_plate_b"), SubResource("mydei_layer_plate_c"), SubResource("mydei_ult_press"), SubResource("mydei_ult_quake"), SubResource("mydei_layer_quake_blast")])
+sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("e49"), SubResource("e50"), SubResource("e51"), SubResource("e52"), SubResource("e53"), SubResource("e54"), SubResource("e55"), SubResource("e56"), SubResource("e57"), SubResource("e58"), SubResource("vx0"), SubResource("vx1"), SubResource("vx2"), SubResource("vx3"), SubResource("vx4"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25"), SubResource("boss_loop"), SubResource("boss_arrive"), SubResource("welt_lattice_gather"), SubResource("layer_lattice_hum"), SubResource("layer_lattice_ring_a"), SubResource("layer_lattice_ring_b"), SubResource("welt_lattice_rise"), SubResource("layer_lattice_bell_a"), SubResource("layer_lattice_bell_b"), SubResource("layer_lattice_bell_c"), SubResource("welt_lattice_collapse"), SubResource("layer_lattice_suck"), SubResource("welt_lattice_break"), SubResource("layer_lattice_glass_a"), SubResource("layer_lattice_glass_b"), SubResource("layer_lattice_thud"), SubResource("layer_lattice_chime"), SubResource("archer_ult_mark"), SubResource("archer_layer_mark_glass"), SubResource("archer_ult_draw"), SubResource("archer_ult_converge"), SubResource("archer_ult_pierce"), SubResource("archer_layer_pierce"), SubResource("archer_ult_hit"), SubResource("archer_light_hit"), SubResource("archer_heavy_hit"), SubResource("archer_layer_heavy_metal"), SubResource("mydei_light_hit"), SubResource("mydei_heavy_hit"), SubResource("mydei_layer_heavy_stone"), SubResource("mydei_ult_hit"), SubResource("mydei_ult_heat"), SubResource("mydei_layer_heat_rise"), SubResource("mydei_ult_plates"), SubResource("mydei_layer_plate_b"), SubResource("mydei_layer_plate_c"), SubResource("mydei_ult_press"), SubResource("mydei_ult_quake"), SubResource("mydei_layer_quake_blast"), SubResource("saber_light_hit"), SubResource("saber_layer_light_slash"), SubResource("saber_heavy_hit"), SubResource("saber_layer_heavy_metal"), SubResource("saber_ult_hit"), SubResource("saber_ult_gather"), SubResource("saber_layer_gather_tone"), SubResource("saber_ult_crescents"), SubResource("saber_layer_cres_b"), SubResource("saber_layer_cres_c"), SubResource("saber_ult_eye"), SubResource("saber_ult_scatter"), SubResource("saber_layer_scatter_blast")])
 kind_sounds = {
 "GUN": &"pistol_shot",
 "SLASH": &"slash",

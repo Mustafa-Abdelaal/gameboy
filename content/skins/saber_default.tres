@@ -6,6 +6,12 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/saber_toon.tres" id="toon"]
 [ext_resource type="Resource" path="res://content/presentation/saber_cloth.tres" id="cloth"]
 [ext_resource type="Texture2D" path="res://assets/icons/hsr/heroes/saber.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/saber_light.tres" id="st_light"]
+[ext_resource type="Resource" path="res://content/presentation/styles/saber_heavy.tres" id="st_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/styles/saber_ultimate.tres" id="st_ultimate"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/saber_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/saber_heavy.tres" id="tl_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/saber_ultimate.tres" id="tl_ultimate"]
 
 [resource]
 script = ExtResource("script")
@@ -43,5 +49,20 @@ move_anims = {
 &"saber_assist": [&"imported/Ani_MazeAttack01"],
 &"saber_signature": [&"imported/Ani_Skill01_V2"],
 &"saber_support": [&"imported/Ani_Skill01_Ready"]
+}
+move_hit_sounds = {
+&"saber_light": &"saber_light_hit",
+&"saber_heavy": &"saber_heavy_hit",
+&"saber_ultimate": &"saber_ult_hit"
+}
+move_effect_styles = {
+&"saber_light": ExtResource("st_light"),
+&"saber_heavy": ExtResource("st_heavy"),
+&"saber_ultimate": ExtResource("st_ultimate")
+}
+timelines = {
+&"saber_light": ExtResource("tl_light"),
+&"saber_heavy": ExtResource("tl_heavy"),
+&"saber_ultimate": ExtResource("tl_ultimate")
 }
 skirt_physics = ExtResource("cloth")

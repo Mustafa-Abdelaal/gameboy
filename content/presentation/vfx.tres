@@ -28,6 +28,10 @@
 [ext_resource type="Resource" path="res://content/presentation/styles/mydei_ult_plates.tres" id="my_2"]
 [ext_resource type="Resource" path="res://content/presentation/styles/mydei_ult_press.tres" id="my_3"]
 [ext_resource type="Resource" path="res://content/presentation/styles/mydei_ult_quake.tres" id="my_4"]
+[ext_resource type="Resource" path="res://content/presentation/styles/saber_ult_gather.tres" id="sb_0"]
+[ext_resource type="Resource" path="res://content/presentation/styles/saber_ult_crescents.tres" id="sb_1"]
+[ext_resource type="Resource" path="res://content/presentation/styles/saber_ult_eye.tres" id="sb_2"]
+[ext_resource type="Resource" path="res://content/presentation/styles/saber_ult_scatter.tres" id="sb_3"]
 
 [resource]
 script = ExtResource("1_vfx")
@@ -247,6 +251,10 @@ named_effects = {
 &"mydei_ult_plates": ExtResource("my_2"),
 &"mydei_ult_press": ExtResource("my_3"),
 &"mydei_ult_quake": ExtResource("my_4"),
+&"saber_ult_gather": ExtResource("sb_0"),
+&"saber_ult_crescents": ExtResource("sb_1"),
+&"saber_ult_eye": ExtResource("sb_2"),
+&"saber_ult_scatter": ExtResource("sb_3"),
 &"boss_break": ExtResource("2_break"),
 &"welt_gravity_collapse": ExtResource("3_wlc"),
 &"enemy_windup": ExtResource("4_tell"),

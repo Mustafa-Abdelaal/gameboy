@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SceneFxPalette" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_palette.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"saber"
+colors = {
+&"jade": Color(0.1, 0.72, 0.46, 1),
+&"jade_deep": Color(0.02, 0.32, 0.24, 1),
+&"mint": Color(0.74, 1, 0.88, 1),
+&"silver": Color(0.8, 0.86, 0.88, 1)
+}

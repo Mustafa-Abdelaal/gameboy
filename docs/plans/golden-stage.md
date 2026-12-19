@@ -256,7 +256,8 @@ Goal: you play from start to victory and have nothing left to point at.
 - Done 2026-12-19 except voice: own light, heavy and "Sightline" ultimate. Voice waits for the owner to export the files. Open: the mark rings are barely in frame.
 **[x] G36. Mydei: the same**
 - Done 2026-12-19: own light, heavy and "Forge-weight" ultimate. No voice. Open: the first beat sits behind the name banner.
-**[~] G37. Saber: the same**
+**[x] G37. Saber: the same**
+- Done 2026-12-19: own light, heavy and "Crosswind" ultimate (renamed from Excalibur). No voice. Open: skill icons and the heavy move name "Strike Air" are still the old ones.
 - Who: sonnet/high, one session each. Size: large each. Needs: G29, and P07 for Mydei. Copy Welt's structure; only the content differs.
 
 **[x] G38. Battle start**
