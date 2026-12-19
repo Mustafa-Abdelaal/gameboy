@@ -761,6 +761,8 @@ static func _check_enemy(e: EnemyData, problems: PackedStringArray, checked: Dic
 		_check_telegraph(e, entry, problems)
 	if e.skin == null:
 		problems.append("%s: skin is empty" % _label(e))
+	elif e.skin.defeat_drop < 0.0:
+		problems.append("%s: skin %s: defeat_drop must not be negative" % [_label(e), e.skin.id])
 	_check_phases(e, problems, checked)
 
 
@@ -941,6 +943,8 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		problems.append("%s: kill_slow_scale must be above 0 and at most 1" % _label(p))
 	if p.kill_slow_time < 0.0:
 		problems.append("%s: kill_slow_time must not be negative" % _label(p))
+	if p.defeat_drop_start_share < 0.0 or p.defeat_drop_start_share >= 1.0:
+		problems.append("%s: defeat_drop_start_share must be 0 or more and below 1" % _label(p))
 	if p.dissolve_edge_width <= 0.0 or p.dissolve_edge_width > 1.0:
 		problems.append("%s: dissolve_edge_width must be above 0 and at most 1" % _label(p))
 	if p.feedback == null:

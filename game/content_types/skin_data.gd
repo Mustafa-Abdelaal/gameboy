@@ -50,6 +50,8 @@ extends Resource
 @export var anim_attack: StringName
 @export var anim_hit: StringName
 @export var anim_defeat: StringName
+## Metres an enemy's body falls during its death clip, for a clip that ends in the air (0 = none).
+@export var defeat_drop: float = 0.0  # tune-ok
 @export var anim_ultimate: StringName
 ## Clips for battle moments: moment name (one of MOMENTS) -> clip name. A moment not listed here
 ## plays what the battle played before moments existed (the skin's hit clip, the idle...).

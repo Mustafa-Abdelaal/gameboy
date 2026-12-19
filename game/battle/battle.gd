@@ -818,6 +818,7 @@ func _start_wave() -> void:
 	_revealed.clear()
 
 	config = Content.registry.presentation()
+	_clock.configure(config.slow_motion_steps)
 	_build_hud()
 	_director.setup(_camera, config.camera_rig)
 	_director.staged = config.only_actor_visible

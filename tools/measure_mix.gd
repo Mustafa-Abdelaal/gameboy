@@ -3,7 +3,8 @@ extends Node
 ## pile-up of the loudest moments, and watches the music dip. tools/measure_mix.sh runs it and reads the WAVs.
 ##   tools/godot.sh headless res://tools/measure_mix.tscn -- --out=<folder>
 
-const HITS: Array[StringName] = [&"hit_light", &"welt_basic_hit", &"hit_heavy", &"welt_skill_hit", &"hit_crit", &"enemy_defeat", &"ultimate_blast", &"welt_ult_hit", &"boss_break"]
+const HITS: Array[StringName] = [&"hit_light", &"welt_basic_hit", &"hit_heavy", &"welt_skill_hit", &"hit_crit", &"enemy_defeat", &"ultimate_blast", &"welt_ult_hit", &"boss_break",
+		&"layers_break", &"archer_light_hit", &"mydei_light_hit", &"saber_light_hit"]
 const MUSIC_SECONDS := 15.0  # tune-ok
 const SOUND_SECONDS := 0.7  # tune-ok
 
@@ -30,6 +31,11 @@ func _ready() -> void:
 	await _record("music", MUSIC_SECONDS)
 
 	# Each file of each hit, alone, at full level (no random quieter or pitch).
+	# The music of the golden battle's boss wave, for the same comparison.
+	_hub.play_music(&"boss_loop")
+	await _wait(_hub.map.music_fade_time + 0.2)
+	await _record("music_boss", MUSIC_SECONDS)
+
 	var originals := {}
 	for e in _hub.map.sounds:
 		originals[e.key] = [e.path, e.variants]

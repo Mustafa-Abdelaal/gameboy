@@ -1477,7 +1477,12 @@ func play_defeat(hit_info: Dictionary = {}) -> Tween:
 			_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
 			hold = maxf(hold, _anim.get_animation(clip).length)
 	if _dissolves:
-		tween.tween_interval(hold)
+		if _skin != null and _skin.defeat_drop > 0.0:  # the clip ends in the air: bring the body down
+			var wait := hold * _config.defeat_drop_start_share
+			tween.tween_property(_body, "position:y", -_skin.defeat_drop * _anchor_mult, hold - wait) \
+					.set_delay(wait).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		else:
+			tween.tween_interval(hold)
 		tween.tween_callback(_begin_dissolve)
 		tween.tween_method(_dissolve.set_amount, 0.0, 1.0, _config.dissolve_duration)
 		if _blob_shadow() != null:
@@ -1514,6 +1519,7 @@ func restore_body() -> void:
 		_defeat_tween.kill()
 		_defeat_tween = null
 	_dissolve.restore()
+	_body.position.y = 0.0
 	_defeated = false
 	if _blob_shadow() != null:
 		_blob_shadow().transparency = 0.0

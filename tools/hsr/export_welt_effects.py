@@ -28,7 +28,7 @@ def run(kind, block, rows, out, done):
     conts = sorted({r[2] for r in rows})
     cmd = [ANIME + "/AnimeStudio.CLI.exe", ASB + "\\" + block, wpath(sub), "--game", "SR",
            "--map_op", "Load", "--map_name", "hsr_map", "--map_type", "MessagePack",
-           "--logger_flags", "Info", "--types", "Texture2D" if kind == "tex" else "Mesh",
+           "--logger_flags", "Info", "--types", "Texture2D" if kind == "tex" else "Mesh", "Shader:None",
            ]
     if kind == "tex":
         cmd += ["--containers", *[re.escape(c) + "$" for c in conts]]

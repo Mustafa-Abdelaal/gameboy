@@ -56,11 +56,16 @@ static func label_text(slow: float, speed: float, paused: bool) -> String:
 	return "%sx" % String.num(f, 2)  # tune-ok
 
 
+## Only writes the time scale when the factor changes: this runs on every wave start, and must not
+## undo a time scale someone else set (the tests run the battle fast).
 func configure(steps: PackedFloat32Array) -> void:
-	if not steps.is_empty():
-		slow_steps = steps
-		_slow_index = mini(_slow_index, steps.size() - 1)
-	_apply()
+	if steps.is_empty():
+		return
+	var before := slow_factor()
+	slow_steps = steps
+	_slow_index = mini(_slow_index, steps.size() - 1)
+	if not is_equal_approx(slow_factor(), before):
+		_apply()
 
 
 func slow_factor() -> float:

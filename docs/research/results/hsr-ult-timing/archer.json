@@ -1,0 +1,16 @@
+[
+  {"effect": "phase: wind-up", "prefab_guess": null, "start_s": 0.0, "end_s": 2.75, "attach": "actor", "note": "0 s = video 0.0. Ours: Ready 0-1.0 s (frames -349 to -289), so the video holds longer.", "source": "from video"},
+  {"effect": "phase: body clip", "prefab_guess": null, "start_s": 2.75, "end_s": 11.0, "attach": "actor", "note": "Ultimate appears to end at about 11.0, back in the arena.", "source": "from video"},
+  {"effect": "phase: hit", "prefab_guess": null, "start_s": 9.5, "end_s": 11.0, "attach": "each enemy", "note": "Impact frame 9.5, fireball 9.75-11.0. Our contact_frame 349 is 5.82 s.", "source": "from video"},
+  {"effect": "blue aura and lightning at feet", "prefab_guess": "ready, baoqi_01, baoqi_02", "start_s": 0.0, "end_s": 2.75, "attach": "actor", "note": "Lightning grows from 1.75.", "source": "from video"},
+  {"effect": "face close-up with blue flames, hand to lens", "prefab_guess": "baoqi_cam", "start_s": 2.75, "end_s": 3.75, "attach": "camera", "note": "Guess.", "source": "from video"},
+  {"effect": "expanding dome that reveals the sword world", "prefab_guess": "brokengeo, brokengeo_01, scene_01", "start_s": 3.75, "end_s": 4.5, "attach": "stage", "note": "World swap; arena hidden from 3.75.", "source": "from video"},
+  {"effect": "Unlimited Blade Works world: sky, gears, planted swords", "prefab_guess": "scene_01 to scene_05", "start_s": 4.0, "end_s": 9.5, "attach": "stage", "note": "Gears clear from 7.5. Which scene is which is unknown.", "source": "from video"},
+  {"effect": "swords gathering and flying in the sky", "prefab_guess": "swordarray, swordarray_01, swordarray_03, swordarray_appear_02, swordarray_cam_01, swords_pat", "start_s": 4.75, "end_s": 8.25, "attach": "stage", "note": "Camera flies with them, then looks down at target.", "source": "from video"},
+  {"effect": "volley converging on target", "prefab_guess": "jianyu, swords_01 to swords_04, swords_hit_01 to 07", "start_s": 8.25, "end_s": 9.5, "attach": "target", "note": "Blue beam streaks.", "source": "from video"},
+  {"effect": "black-on-white impact frame", "prefab_guess": "flash", "start_s": 9.5, "end_s": 9.75, "attach": "camera", "note": "Guess.", "source": "from video"},
+  {"effect": "fire explosion and smoke", "prefab_guess": "boom_01 to boom_04", "start_s": 9.75, "end_s": 11.0, "attach": "target", "note": "", "source": "from video"},
+  {"effect": "glass shards on return to arena", "prefab_guess": "hit", "start_s": 11.0, "end_s": 11.75, "attach": "stage", "note": "Guess.", "source": "from video"},
+  {"effect": "NOT ultimate, probably: blue melee slashes (skill)", "prefab_guess": null, "start_s": 12.5, "end_s": 14.25, "attach": "target", "note": "Likely his skill; skill02/skill01 assets, not skill03.", "source": "from video"},
+  {"effect": "NOT ultimate, probably: bow draw, red then blue arrow, dome explosion", "prefab_guess": null, "start_s": 15.25, "end_s": 20.5, "attach": "target", "note": "Likely follow-up or bow shot (G47c2 reference). Target hit 20.75.", "source": "from video"}
+]

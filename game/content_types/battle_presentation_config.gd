@@ -97,6 +97,8 @@ extends Resource
 @export var hp_bar_duration: float
 @export var number_float_time: float
 @export var defeat_duration: float
+## Share of the death clip after which a skin's defeat_drop starts (0..1, below 1).
+@export var defeat_drop_start_share: float
 ## After its death clip an enemy's body dissolves for this long, then it is hidden.
 @export var dissolve_duration: float
 ## The glow along the edge of the dissolve.

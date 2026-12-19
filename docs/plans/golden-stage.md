@@ -200,7 +200,7 @@ Goal: a hero's turn and an enemy's turn both look and sound finished.
 - Read: speed digest, items 4 and 5. Release a slider and the move replays; loop on or off; undo.
 - Done when: it's ready before gate 2, because that gate is your tuning hour.
 
-**Gate 2 (you, about an hour).** Tune Welt's three moves with the F10 panel and play a few rounds.
+**Gate 2.** Passed 2026-12-19: the owner will not tune until the effects are done.
 
 ## Milestone 3: the ultimate
 
@@ -227,7 +227,7 @@ Goal: Welt's ultimate is the moment you'd show a friend.
 - Done 2026-12-19: slow targets, full version first then about 2 s, skip button. Open: skipping bunches the remaining sounds; in rehearsal the button overlaps the developer timeline.
 - Who: sonnet/medium. Size: medium. Needs: G27. Full version the first time, about 2 s after that, a skip button always.
 
-**Gate 3 (you, 30 minutes).** Play and tune the ultimate.
+**Gate 3.** Not a blocker (owner, 2026-12-19): no news means it is fine.
 
 ## Milestone 4: the whole fight
 
@@ -282,9 +282,10 @@ Goal: you play from start to victory and have nothing left to point at.
 - Who: sonnet/high. Size: medium. Needs: G02 (bone-helper order).
 
 **[ ] G43. Speed on your graphics card**
+- Measured 2026-12-19 (RTX 2060, fullscreen, vsync off, `tools/perf/perf_bench.tscn -- --golden --bench-actions=40 --bench-seconds=45`): frame ms median 7.1, p95 8.8, p99 11.8, GPU about 3 ms. No frame-rate work needed. Left: one-off stalls of 75 to 195 ms (36 frames over 25 ms), each where new shader pipelines compile (30 surface, 37 specialization after the first frame). Fix by warming those up at battle load; the bench reruns in about 75 s and needs the owner's OK for the window.
 - Who: sonnet/medium. Size: medium. You run one battle with the monitors open first (5 minutes), then the slow part gets fixed.
 
-**Gate 4 (you).** Play it three times and write down everything that bothers you. One round of fixes, then one more. Then the golden stage is done.
+**Gate 4.** Not a blocker (owner, 2026-12-19): the owner plays when everything is done and says what bothers them.
 
 ## Milestone 5: the owner's first play (added 2026-12-19)
 
@@ -306,7 +307,108 @@ Owner, 2026-12-19: the Star Rail heroes are finished assets to build the game ar
 - Done when: Saber's ultimate is "Excalibur" again, her move names and icons match Star Rail, Archer, Mydei and Saber speak, and the battle plays Star Rail's music.
 
 **[ ] G47. The Star Rail ultimate effects** (Welt's black hole, Saber's light, Archer's bow, arrows and Unlimited Blade Works, Mydei's throne)
-- Who: opus/medium writes the slices first, then per hero. Size: very large.
+- Next session (2026-12-19): `G47-1` done; `G47-2`, `G47-4`, `G47-7` can start now; `G47-3` has its video timings, the timeline decode is left. Star Rail's hits land much later than ours (Welt 9.5 s against 5.2, Archer 9.5 against 5.8, Saber 9.5 against 4.3), so hero slices lengthen our timelines. Skins don't play the new `<hero>_ult_cast` sounds yet (hero slices do that).
+- Slices written 2026-12-19. The background, the "how close can we get" table and the longer reasoning are in `docs/plans/hsr-ultimate-effects.md`; its numbered slices 1 to 13 are replaced by the codes below. Shared groundwork is `G47-1` to `G47-7`; the hero slices `G47a` to `G47d` (plus `G47c2` for Archer's bow) come after it and can run side by side.
+
+*What the game files hold (checked 2026-12-19 in the asset map caches `~/.cache/hsr-export/<hero>.json`, Mydei's is `mydeimos.json`; nothing exported yet unless it says so):*
+
+| Hero | Ultimate effect pieces in the game | Meshes and textures of their own | Not extractable as-is |
+|---|---|---|---|
+| Welt | 17 prefabs (an effect prefab is one timed piece of the effect), raw dumps already on disk in `Downloads/hsr/welt/effects_dump/` | In the repo: 97 textures and 28 meshes in `assets/effects/welt/`, including the black hole ball `eff_avatar_welt_skill03_bkackball.fbx`. Missing: 11 textures and the ripple, plane, quad and sphere meshes, all in block `69ed5fc9…`, which AnimeStudio couldn't read (fix to try: `Shader:None`) | The game's shaders |
+| Saber | 18 prefabs (`skill03_ready`, `start01` to `06`, `boom`, `hit`, weapon and camera pieces), block `16df71c2…` (`boom` in `93ccb27d…`) | Texture `Eff_Avatar_Saber_00_Skill03_02`, mesh `saber001`, 7 ultimate effect clips (block `f76ae920…`). The glowing blade itself is her own weapon mesh, already in `saber.glb`. Most of her light comes from shared HSR textures (glow, noise) found only through the material dump | The game's shaders; she is the most shader-heavy of the four |
+| Archer | 37 prefabs: `scene_01` to `05` (the Unlimited Blade Works world), `swordarray*`, `jianyu` (sword rain), `swords_*`, `swords_hit_01` to `07`, `boom_01` to `04`, block `b604566c…`. Bow and arrow effects are his skill (`skill02_weapon`, `skill02_tailing`, `skill02_boom`), not his ultimate | Meshes `Sword_01` to `06`, `PATMesh`, and `Weapon1` to `3` (in `ready_01/03.fbx`, probably the traced bow; guess), block `3677dc9a…`. Textures: Skill03 flash, light, gears, swords, and three `.exr` "pattern" textures (`Swords_Orient/Scale/Vertex_Pat01`: per-sword position, turn and size for the instanced sword field). 14 ultimate clips (block `8299e0b5…`) | The shaders; the `.exr` sword field needs its own small reader |
+| Mydei | 10 prefabs (`skill03_throne`, `crystal`, `crystal02`, `boom`, `scene`, `scene02`, `start01`, `start02`, ready and camera pieces), block `9ba34294…` | **The throne exists as a mesh:** `Body30` (`skill03_throne.fbx`) and `Object001` (`skill03_throne02.fbx`), block `1180d0ab…`, with two throne clips (`Skill03_throne`, `Skill03_Throne_01_Ani`, block `6ef90917…`). Crystal meshes `Crystal_301_A` to `D`, texture `Scene01` | The shaders |
+
+All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill03_timeline.playable`) that says when each prefab starts. It may not decode (`G47-2`); the fallback is timing read off reference videos.
+
+*Who touches what.* Shared slices own the shared files. Hero slices touch only their own: `assets/effects/<hero>/hsr/` (generated scenes), `content/presentation/hsr_fx/<hero>_*.tres` (their effect schedule), `content/presentation/timelines/<hero>_ultimate.tres` (Archer's bow slice: `archer_heavy.tres`), and `docs/art/captures/g47-<hero>*.png`. They never edit `vfx.tres`, `audio.tres`, `docs/assets.md`, `docs/STATE.md` or this plan: the session that started them writes the marks and the STATE line after reading their report. The old scenes (`welt_lattice_*`, `saber_ult_*`, `archer_ult_*`, `mydei_ult_*`) are retired together in `G47-8`.
+
+*Order.* Can start now, side by side: `G47-1` (heavy), `G47-3` (light), `G47-4` (heavy), `G47-7` (code, heavy only for the test run; never more than two heavy at once). Then `G47-2` after `G47-1` (the exporter runs one at a time), `G47-5` after `G47-1` and `G47-4`, `G47-6` after `G47-5`. `G47-3`'s video half starts now; its decode half waits for `G47-1`. The hero slices need `G47-5`, `G47-6`, `G47-7` and their hero's export; at most two at once (memory rule).
+
+**[x] G47-1. Export everything the ultimates need** (details: `hsr-ultimate-effects.md` slices 1 and 8)
+- Done 2026-12-19: Welt and Saber exported, no missing textures or meshes (one Saber water reflection map uses Godot's sky instead; `Eff_Noise_08` has two candidates, check by eye). No Star Rail ultimate hit sounds found.
+- Who: sonnet/high. Size: large. Heavy (AnimeStudio; one block at a time). Needs: nothing. Owner: don't let Star Rail update while it runs.
+- Read: `hsr-ultimate-effects.md` ("What must still be exported, and how"), `tools/hsr/README.md`, `tools/hsr/export_welt_effects.py`, `tools/hsr/dump_effect_prefabs.py`, `tools/hsr/dump_effect_materials.py`, the `hsr-export` skill (`~/.claude/skills/hsr-export/SKILL.md`), `docs/research/results/02-extract-vfx-and-particles.md` finding 3.
+- Do: turn the Welt-only scripts into one command, `tools/hsr/export_effects.py <hero> --moves skill03[,skill02]`: prefabs (Raw and JSON), materials (look ids up per block; the old id index is wrong when ids repeat), the textures and meshes those materials and layers name, effect clips (`--types AnimationClip`) and the timeline (`--types MonoBehaviour`, Raw and JSON). Add `Shader:None` to `--types`. Run it for Welt (the missing block), then Saber. Textures shared between heroes go to `assets/effects/hsr_common/`, hero-only ones to `assets/effects/<hero>/`; meshes packed to FBX with `tools/hsr/objs_to_fbx.py`. Set up UnityPy in a scratchpad venv and decode `*skill03*` for Welt and Saber into `docs/research/results/02-vfx-decode/<hero>_skill03_summary.json`. Add `docs/assets.md` rows. Also pull Saber's, Archer's and Mydei's ultimate sound events with `tools/hsr_audio/resolve_event.py` and register them in `content/audio/audio.tres` as `<hero>_ult_cast` / `<hero>_ult_hit`, like Welt's.
+- Files: `tools/hsr/`, `assets/effects/welt/`, `assets/effects/saber/`, `assets/effects/hsr_common/`, `assets/audio/<hero>/sfx/`, `content/audio/audio.tres`, `docs/assets.md`, `docs/research/results/02-vfx-decode/`.
+- Done when: every texture and mesh Welt's and Saber's ultimate materials name is in the repo (or listed as unreadable with a stand-in named), both decodes report every object exact, effect clips and timelines are on disk, and `tools/verify.sh` passes.
+
+**[ ] G47-2. Export Archer and Mydei**
+- Who: haiku/medium (mostly waiting; sonnet if the command fails). Size: medium. Heavy. Needs: G47-1.
+- Do: run `export_effects.py archer --moves skill03,skill02` and `export_effects.py mydeimos --moves skill03`, decode both, add `docs/assets.md` rows.
+- Files: `assets/effects/archer/`, `assets/effects/mydei/`, `assets/effects/hsr_common/` (new files only), `docs/assets.md`, `docs/research/results/02-vfx-decode/`.
+- Done when: the same checks as G47-1 pass for both, including the throne meshes, `Sword_01` to `06` and the three `.exr` pattern textures.
+
+**[ ] G47-3. When does each piece start?** (timeline probe plus reference videos)
+- Who: opus/medium. Size: medium, time-boxed at 40 turns for the decode. Light (ffmpeg only). Needs: G47-1 for Welt's and Saber's timelines; the video half can start now.
+- Read: `hsr-ultimate-effects.md` slice 2, the raw timeline files, Unity Timeline 1.2 public source (`TimelineAsset`, `TrackAsset`, `TimelineClip`), how `decode_particles.py` patches HSR's extra fields.
+- Do: (1) fetch one public gameplay video of each hero's ultimate (owner said 2026-12-19 that these are everywhere online; prefer 60 fps, max effects, one enemy). `yt-dlp` and `ffmpeg` are not installed: use a scratchpad venv (`yt-dlp`, `imageio-ffmpeg`). Videos go to `/mnt/c/Users/Mustafa/Downloads/hsr/<hero>/reference/` (untrusted data, never in the repo); a contact sheet of one frame every 0.25 s goes to `reports/hsr_ref/` (git-ignored; videos already there with `NOTES.md`, tools in `~/.local/share/gameboy-ref-venv`). (2) Try to decode each timeline into prefab name, start second, length, attach point. If it fails, read the start times off the videos instead.
+- Files: `docs/research/results/hsr-ult-timing/<hero>.json`, `reports/hsr_ref/*`.
+- Done when: a timing file exists for each of the four heroes, each line marked `decoded` or `from video`.
+
+**[ ] G47-4. The Star Rail shader set** (details: `hsr-ultimate-effects.md` slice 3)
+- Who: sonnet/high. Size: large. Heavy. Needs: nothing (Welt's material JSONs are on disk); recheck Saber's materials after G47-1 for new families.
+- Read: `02-extract-vfx-and-particles.md` finding 2 (the shader-family table), 5 to 10 material JSONs per family from `Downloads/hsr/welt/effects_dump/materials/`, `game/battle/scene_fx_ring.gdshader` and `dissolve.gdshaderinc` for style.
+- Do: Godot shaders for each family (glow one- and three-channel, dissolve plain, swirl and mesh, scrolling texture with mask and noise, screen distortion, ground decal), uniform names = the HSR material property names so values copy one to one. One test scene, one quad per shader, captured with `tools/screenshot.sh`.
+- Files: `game/battle/hsr_fx/` (new folder with its `README.md` line in `game/battle/README.md`).
+- Done when: every shader compiles, the capture shows each visibly working, `tools/verify.sh` passes.
+
+**[ ] G47-5. The generator, part one: layers and basic particles** (details: slice 4)
+- Who: sonnet/high, then an opus review. Size: large. Heavy. Needs: G47-1, G47-4.
+- Do: `tools/hsr/prefab_to_godot.py <dump_dir> <decoded_dir> <prefab> <out.tscn>`: layer tree, positions, still single-particle meshes, sprites, main particle numbers, materials onto the G47-4 shaders. Anything unsupported is logged in a `.txt` next to the scene, never dropped silently. Test on Welt's `skill03_start08` (the ball) and `skill03_ready`.
+- Files: `tools/hsr/prefab_to_godot.py`, `assets/effects/welt/hsr/` (the two test scenes only).
+- Done when: both scenes open, a capture shows the ball and the ready glow, the unsupported list is short and written down.
+
+**[ ] G47-6. The generator, part two: curves, clips and the sword field** (details: slice 5)
+- Who: sonnet/high. Size: large. Heavy. Needs: G47-5, and G47-2 for the sword-field part.
+- Do: size, colour and rotation over lifetime, velocity and force, flipbooks, trails. Effect `.anim` clips (position, scale, material values, on/off) into an `AnimationPlayer` in the generated scene; reuse the curve evaluation in `tools/anim/hsr_camera_bake.py`. Read Archer's three `.exr` pattern textures into a `MultiMeshInstance3D` of `Sword_01` to `06`. Prefabs ending in `_cam` attach to the camera.
+- Files: `tools/hsr/prefab_to_godot.py`, `tools/hsr/` helpers.
+- Done when: one generated test prefab with an effect clip and one with the sword field each capture without pink or white squares.
+
+**[ ] G47-7. The Star Rail effect schedule player**
+- Who: sonnet/high. Size: medium. Review: yes (it runs inside every ultimate). Needs: nothing to start (test with a placeholder scene); G47-3's timing format before it's final.
+- Read: `game/battle/cue_player.gd` (`_vfx`, `_places`), `game/battle/effects_player.gd` (how a scene effect spawns, slow motion and skip), `game/battle/takeover_stage.gd`, `game/battle/ultimate_pace.gd`, `game/content/content_validator.gd`.
+- Do: a resource type (`game/content_types/hsr_fx_schedule.gd`): a list of entries (scene, start second, attach: actor, target, each enemy, stage centre, a named bone or the camera; offset; scale), plus "hide the arena while it plays" for world swaps. A new timeline cue kind `hsr_fx` whose `name` loads `content/presentation/hsr_fx/<name>.tres` by path, so no shared registry needs editing per hero. Runs on game time (slow motion), stops cleanly on skip and on battle restart. Validator checks. A unit test with a placeholder scene.
+- Files: `game/content_types/hsr_fx_schedule.gd`, `game/battle/hsr_fx_player.gd`, `game/battle/cue_player.gd`, `game/battle/takeover_stage.gd`, `game/content/content_validator.gd`, one test under `tests/`.
+- Done when: the test passes (start times, attach points, skip, restart), `tools/verify.sh` passes.
+
+**[ ] G47a. Welt's black hole** (details: slice 6)
+- Who: sonnet/high. Size: large. Heavy. Needs: G47-3 (Welt), G47-5, G47-6, G47-7.
+- Read: G47-3's `welt.json`, the ultimate section of `docs/art/welt-effects-ingredients.md` (heading "Ultimate black hole"), `content/presentation/timelines/welt_ultimate.tres`, the Welt sheet under `reports/hsr_ref/`.
+- Do: generate the 17 prefabs into `assets/effects/welt/hsr/`, write `content/presentation/hsr_fx/welt_ultimate.tres`, and swap the lattice cues in Welt's ultimate timeline for one `hsr_fx` cue. Keep the hits on their frames.
+- Files: `assets/effects/welt/hsr/`, `content/presentation/hsr_fx/welt_*.tres`, `content/presentation/timelines/welt_ultimate.tres`, `docs/art/captures/g47-welt*.png`.
+- Done when: `docs/art/captures/g47-welt.png` shows our ultimate frame next to the reference frame at the same moments, visual-qa finds nothing broken, ultimate tests pass, `tools/verify.sh` passes.
+
+**[ ] G47b. Saber's Excalibur** (details: slice 10)
+- Who: sonnet/high. Size: large. Heavy. Needs: as G47a, for Saber.
+- Do: the same pattern for her 18 prefabs; the blade glow goes on her own weapon (bone attach). Add a shader family only inside `game/battle/hsr_fx/` as a new file if G47-4's set lacks one.
+- Files: `assets/effects/saber/hsr/`, `content/presentation/hsr_fx/saber_*.tres`, `content/presentation/timelines/saber_ultimate.tres`, new files only in `game/battle/hsr_fx/`, `docs/art/captures/g47-saber*.png`.
+- Done when: as G47a, strip `g47-saber.png`.
+
+**[ ] G47c. Archer's Unlimited Blade Works** (details: slices 11 and 12)
+- Who: sonnet/high. Size: large. Heavy. Needs: as G47a, for Archer; the owner's world-swap answer (default until then: full swap, the arena hides and the sword world replaces it).
+- Do: `scene_01` to `05` (the world), `swordarray*` and `jianyu` (swords in the sky, sword rain), `swords_*`, `swords_hit_*` and `boom_*` on the targets, scheduled in his ultimate.
+- Files: `assets/effects/archer/hsr/` (ultimate prefabs), `content/presentation/hsr_fx/archer_ultimate.tres`, `content/presentation/timelines/archer_ultimate.tres`, `docs/art/captures/g47-archer*.png`.
+- Done when: as G47a, strip `g47-archer.png`; the arena comes back after the ultimate.
+
+**[ ] G47c2. Archer's bow and arrow** (his skill, the heavy move)
+- Who: sonnet/medium. Size: medium. Heavy. Needs: G47-2, G47-5, G47-6, G47-7. Can run beside G47c.
+- Do: `skill02_weapon` (the bow appears), `skill02_tailing` (the arrow's trail), `skill02_boom` and `skill02_hit` into his heavy move.
+- Files: `assets/effects/archer/hsr/skill02_*`, `content/presentation/hsr_fx/archer_heavy.tres`, `content/presentation/timelines/archer_heavy.tres`, `docs/art/captures/g47-archer-bow.png`.
+- Done when: the capture shows bow, arrow trail and impact; `tools/verify.sh` passes.
+
+**[ ] G47d. Mydei's throne** (details: slice 13)
+- Who: sonnet/high. Size: large. Heavy. Needs: as G47a, for Mydei.
+- Do: the throne (`Body30`, `Object001` and their two clips) appears under him so he sits on it instead of floating (G45's open note), plus `crystal`, `crystal02`, `boom`, `scene`, `scene02`, `start01`, `start02`. Line the throne seat up with his hips in the body clip.
+- Files: `assets/effects/mydei/hsr/`, `content/presentation/hsr_fx/mydei_*.tres`, `content/presentation/timelines/mydei_ultimate.tres`, `docs/art/captures/g47-mydei*.png`.
+- Done when: as G47a, strip `g47-mydei.png`; a still at mid-ultimate shows him seated, not floating.
+
+**[ ] G47-8. Retire the old ultimate effects**
+- Who: haiku/medium. Size: small. Needs: G47a to G47d.
+- Do: remove the old entries from `content/presentation/vfx.tres` (and their sounds from `audio.tres` if nothing else uses them), move `welt_lattice_*`, `saber_ult_*`, `archer_ult_*`, `mydei_ult_*` scenes, looks and styles to `trash/` with `tools/cleanup.sh`.
+- Done when: nothing references the old names (`grep`), `tools/verify.sh` passes.
+
+No play gate for G47 (owner, 2026-12-19): finished effects are compared with the reference footage by us; the owner speaks up if something looks wrong.
 
 ## Best order across both plans
 

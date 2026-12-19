@@ -18,6 +18,7 @@ anim_attack = &"imported/Ani_Skill01"
 anim_ultimate = &"imported/Ani_Skill03"
 anim_hit = &"imported/Ani_Hit_HF"
 anim_defeat = &"imported/Ani_Die"
+defeat_drop = 0.9
 moments = {
 &"entrance": &"imported/Ani_Appear",
 &"light_hit": &"imported/Ani_Hit_HF",

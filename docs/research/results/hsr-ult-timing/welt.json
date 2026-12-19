@@ -1,0 +1,17 @@
+[
+  {"effect": "phase: wind-up (move-name card)", "prefab_guess": null, "start_s": 0.0, "end_s": 1.0, "attach": "camera", "note": "0 s = video 3.25. Same 1.0 s as timeline Ani_Skill03_Ready (frames -309 to -249).", "source": "from video"},
+  {"effect": "phase: body clip", "prefab_guess": null, "start_s": 1.0, "end_s": 10.5, "attach": "actor", "note": "Ani_Skill03_Full from 1.0. Video ends at 10.5 (video 13.75), still showing damage.", "source": "from video"},
+  {"effect": "phase: hit", "prefab_guess": null, "start_s": 9.5, "end_s": 10.25, "attach": "each enemy", "note": "Impact frame 9.5, cracks 9.75, numbers 10.0-10.25. Our contact_frame 309 is 5.15 s: about 4.4 s earlier than the video.", "source": "from video"},
+  {"effect": "portrait card with shards, battle dimmed", "prefab_guess": null, "start_s": 0.0, "end_s": 1.0, "attach": "camera", "note": "UI card; fades 0.75-1.0.", "source": "from video"},
+  {"effect": "pink energy ribbons around Welt", "prefab_guess": "eff_avatar_welt_00_skill03_ready, start01, start02", "start_s": 1.0, "end_s": 2.5, "attach": "actor", "note": "Arena visible, low side camera. Prefab numbers are guesses.", "source": "from video"},
+  {"effect": "dark space backdrop", "prefab_guess": "start03 or start04", "start_s": 2.5, "end_s": 3.5, "attach": "stage", "note": "Arena replaced; numbers guessed.", "source": "from video"},
+  {"effect": "lightning on weapon arm", "prefab_guess": "start05, start06", "start_s": 2.5, "end_s": 3.5, "attach": "actor", "note": "Pink bolts; guess.", "source": "from video"},
+  {"effect": "cross star flare on weapon", "prefab_guess": "start07", "start_s": 3.0, "end_s": 3.25, "attach": "actor", "note": "Guess.", "source": "from video"},
+  {"effect": "black hole: ringed sphere, cross star, floating rubble, pink bolts", "prefab_guess": "start08 (ball, per plan), BkackBall_01-03", "start_s": 3.5, "end_s": 5.5, "attach": "target", "note": "Star core grows from 4.5.", "source": "from video"},
+  {"effect": "white-out", "prefab_guess": "start09 or start10", "start_s": 5.5, "end_s": 6.25, "attach": "camera", "note": "Swells from the star 5.5, fully white about 6.0.", "source": "from video"},
+  {"effect": "bright diagonal slash line and ring on black", "prefab_guess": "start11, start12", "start_s": 6.25, "end_s": 7.25, "attach": "target", "note": "Near-still hold with speed lines.", "source": "from video"},
+  {"effect": "glowing glasses close-up, dark backdrop then white rush", "prefab_guess": "start13", "start_s": 7.25, "end_s": 7.75, "attach": "actor", "note": "Guess.", "source": "from video"},
+  {"effect": "arena returns bright, long pink line across the sky", "prefab_guess": "start14", "start_s": 7.75, "end_s": 9.5, "attach": "stage", "note": "Line stays until the hit.", "source": "from video"},
+  {"effect": "black-and-white impact frame", "prefab_guess": "start15", "start_s": 9.5, "end_s": 9.75, "attach": "camera", "note": "One frame at 4 fps.", "source": "from video"},
+  {"effect": "pink shatter cracks", "prefab_guess": "start16", "start_s": 9.75, "end_s": 10.5, "attach": "target", "note": "Numbers over it.", "source": "from video"}
+]

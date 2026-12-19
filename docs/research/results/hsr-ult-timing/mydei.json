@@ -1,0 +1,20 @@
+[
+  {"effect": "phase: wind-up", "prefab_guess": null, "start_s": 0.0, "end_s": 1.25, "attach": "actor", "note": "0 s = video 0.0. Ours: Ready 0-1.0 s (frames -424 to -364).", "source": "from video"},
+  {"effect": "phase: body clip", "prefab_guess": null, "start_s": 1.25, "end_s": 14.75, "attach": "actor", "note": "To video end.", "source": "from video"},
+  {"effect": "phase: hit 1", "prefab_guess": null, "start_s": 6.0, "end_s": 8.75, "attach": "each enemy", "note": "Burst 6.0, impact frame 6.5, held field. Our contact_frame 424 is 7.07 s.", "source": "from video"},
+  {"effect": "phase: hit 2 (final)", "prefab_guess": null, "start_s": 13.5, "end_s": 14.75, "attach": "each enemy", "note": "Meteor 13.5, explosion 13.75.", "source": "from video"},
+  {"effect": "red spikes and ring at the feet", "prefab_guess": "ready, start01", "start_s": 0.0, "end_s": 0.75, "attach": "actor", "note": "", "source": "from video"},
+  {"effect": "extreme face close-up", "prefab_guess": "crystal_cam", "start_s": 0.75, "end_s": 1.25, "attach": "camera", "note": "Guess.", "source": "from video"},
+  {"effect": "crystal throne erupts and grows", "prefab_guess": "throne, crystal", "start_s": 1.25, "end_s": 4.5, "attach": "actor", "note": "Camera pulls back from 2.0; throne fully crystal by 2.5.", "source": "from video"},
+  {"effect": "purple arcade backdrop and mist", "prefab_guess": "scene", "start_s": 2.5, "end_s": 4.5, "attach": "stage", "note": "Guess between scene and scene02.", "source": "from video"},
+  {"effect": "crystal field sweeping toward target", "prefab_guess": "crystal, crystal02", "start_s": 3.0, "end_s": 4.5, "attach": "stage", "note": "Target visible at 3.5-3.75.", "source": "from video"},
+  {"effect": "small spinning gem with rings, face close-up", "prefab_guess": "start02", "start_s": 4.75, "end_s": 6.0, "attach": "actor", "note": "Quiet beat.", "source": "from video"},
+  {"effect": "crystal burst", "prefab_guess": "boom", "start_s": 6.0, "end_s": 6.5, "attach": "target", "note": "", "source": "from video"},
+  {"effect": "black-on-white impact frame", "prefab_guess": "boom", "start_s": 6.5, "end_s": 6.75, "attach": "camera", "note": "", "source": "from video"},
+  {"effect": "damaged field with lava cracks and spikes", "prefab_guess": "boom, scene02", "start_s": 6.75, "end_s": 8.75, "attach": "stage", "note": "", "source": "from video"},
+  {"effect": "glowing sun emblem gathers to the fist", "prefab_guess": "start02", "start_s": 9.0, "end_s": 9.75, "attach": "actor", "note": "Guess.", "source": "from video"},
+  {"effect": "giant crystal lion head behind Mydei", "prefab_guess": "scene02", "start_s": 10.5, "end_s": 11.5, "attach": "actor", "note": "Its prefab is unknown.", "source": "from video"},
+  {"effect": "punch wind-up with fire trail, punch into lens", "prefab_guess": null, "start_s": 11.75, "end_s": 13.0, "attach": "actor", "note": "Crystal knuckles fill screen at 12.75.", "source": "from video"},
+  {"effect": "lion head close-up", "prefab_guess": null, "start_s": 13.0, "end_s": 13.5, "attach": "camera", "note": "", "source": "from video"},
+  {"effect": "meteor strike and radial crystal explosion", "prefab_guess": "boom", "start_s": 13.5, "end_s": 14.75, "attach": "target", "note": "", "source": "from video"}
+]
