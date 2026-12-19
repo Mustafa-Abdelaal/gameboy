@@ -281,7 +281,8 @@ Goal: you play from start to victory and have nothing left to point at.
 - Done 2026-12-18: `content/presentation/head_look.tres`. The turn is subtle; feel not checked.
 - Who: sonnet/high. Size: medium. Needs: G02 (bone-helper order).
 
-**[ ] G43. Speed on your graphics card**
+**[x] G43. Speed on your graphics card**
+- Done 2026-12-19: bench rerun on the RTX 2060 after the warm-up: median 7.1 ms, p99 11.0 ms, worst 43 ms, 4 frames over 25 ms (before: 36, up to 195 ms).
 - 2026-12-19: warm-up at battle load is in (`game/battle/shader_warmup.gd`). Left only: rerun the bench on the graphics card (needs the owner's OK for the window) and close if the stalls are gone.
 - Measured 2026-12-19 (RTX 2060, fullscreen, vsync off, `tools/perf/perf_bench.tscn -- --golden --bench-actions=40 --bench-seconds=45`): frame ms median 7.1, p95 8.8, p99 11.8, GPU about 3 ms. No frame-rate work needed. Left: one-off stalls of 75 to 195 ms (36 frames over 25 ms), each where new shader pipelines compile (30 surface, 37 specialization after the first frame). Fix by warming those up at battle load; the bench reruns in about 75 s and needs the owner's OK for the window.
 - Who: sonnet/medium. Size: medium. You run one battle with the monitors open first (5 minutes), then the slow part gets fixed.
