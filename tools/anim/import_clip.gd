@@ -33,6 +33,7 @@ const BodyExempt := preload("res://tools/anim/body_exempt.gd")
 const FIT_LIMITS := "res://content/clip_marks/fit_limits.tres"
 const PROFILE_DIR := "res://content/body_profiles"
 const FPS := 30.0
+const EXTRA_MOVE_EPS := 0.001      # same-skeleton extra bones: position or scale off rest by more than this gets keyed
 ## The library the clip goes into: "imported" by default, or --library=<name> (e.g. "stock").
 var LIB_NAME := "imported"
 ## Bones whose direction (towards the next bone down the chain) is matched between the rigs.
@@ -567,6 +568,13 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 		times.append(minf(span * float(i) / float(n), span))
 
 	var frames_q: Array = []        # per frame: Array[Quaternion] per our bone index (local)
+	# same skeleton: the extra bones' local position and scale too. HSR moves props this way: a weapon bone is a
+	# child of the hips that rests on the floor and is carried into the hand by position keys (and hidden by scale 0).
+	var x_pos := {}                 # our bone index -> Array[Vector3] per frame
+	var x_scl := {}                 # our bone index -> Array[Vector3] per frame
+	for i in extra:
+		x_pos[i] = []
+		x_scl[i] = []
 	var hips_world: Array[Vector3] = []   # per frame: source hips world position
 	s_player.assigned_animation = anim_name
 	s_player.play(anim_name)
@@ -602,7 +610,11 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 				g_q[i] = tq.inverse() * want_w
 				lq[i] = gpq.inverse() * g_q[i]
 			elif extra.has(i):
-				var xq: Quaternion = sq * _rot(sg[extra[i]].basis)
+				var sb: Basis = sg[extra[i]].basis
+				# a bone scaled to 0 (a hidden prop) has no usable basis: chain the pose rotations instead
+				var xq: Quaternion = sq * (_rot(sb) if absf(sb.determinant()) > 1e-9 else _pose_global_rot(s_skel, extra[i]))
+				(x_pos[i] as Array).append(s_skel.get_bone_pose_position(extra[i]))
+				(x_scl[i] as Array).append(s_skel.get_bone_pose_scale(extra[i]))
 				var xd: Quaternion = xq * (x_srw[i] as Quaternion).inverse()
 				g_q[i] = tq.inverse() * (xd * (x_trw[i] as Quaternion))
 				lq[i] = gpq.inverse() * g_q[i]
@@ -663,6 +675,17 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 		anim.position_track_insert_key(tp, times[ti], hips_local[ti])
 	# bones whose name starts with one of these are not keyed (runtime spring bones drive them, see SkirtPhysicsData)
 	var exclude: PackedStringArray = String(args.get("exclude-bones", "")).split(",", false)
+	var moved_bones: Array[String] = []      # extra bones that also got position or scale keys
+	# only bones with no copied humanoid bone below them (props, weapons, cloth, hair): a twist bone inside an arm
+	# or leg (HipPart1_L, ElbowPart1_L) keeps its rest offset, else it would stretch the limb our way and not the file's
+	var holds_body := {}
+	for i in t_n:
+		var h: String = rig.hname.get(i, "")
+		if h != "" and copy.has(h):
+			var p := rig.parent[i]
+			while p >= 0 and not holds_body.has(p):
+				holds_body[p] = true
+				p = rig.parent[p]
 	for i in t_n:
 		var h: String = rig.hname.get(i, "")
 		if not extra.has(i) and (h == "" or not copy.has(h)):
@@ -686,7 +709,49 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 				q = q0 if prev.dot(q0) >= 0.0 else -q0
 			prev = q
 			anim.rotation_track_insert_key(tr, times[ti], q)
+		if extra.has(i) and not holds_body.has(i):
+			_key_extra_move(anim, "%s:%s" % [skel_path, rig.names[i]], times, x_pos[i], rig.rest_local[i].origin, true, moved_bones)
+			_key_extra_move(anim, "%s:%s" % [skel_path, rig.names[i]], times, x_scl[i], rig.rest_local[i].basis.get_scale(), false, moved_bones)
+	if not moved_bones.is_empty():
+		print("same skeleton: also keyed position or scale on %d bones that move or hide (%s)" % [moved_bones.size(), ", ".join(PackedStringArray(moved_bones.slice(0, 6)))])
 	return {"anim": anim, "frames": times.size(), "warnings": warnings}
+
+
+## Global rotation of a source bone from its pose rotations alone (scale ignored, so a bone scaled to 0 still has one).
+func _pose_global_rot(sk: Skeleton3D, bone: int) -> Quaternion:
+	var q := Quaternion.IDENTITY
+	var b := bone
+	while b >= 0:
+		q = sk.get_bone_pose_rotation(b) * q
+		b = sk.get_bone_parent(b)
+	return q
+
+
+## Same-skeleton extra bone: keys its local position (is_pos) or scale when it leaves the rest value by more than
+## EXTRA_MOVE_EPS on any frame. Same rig on both sides, so the source's local values are copied as they are.
+func _key_extra_move(anim: Animation, path: String, times: Array[float], vals: Array, rest: Vector3, is_pos: bool, moved_bones: Array[String]) -> void:
+	var off := false
+	for v in vals:
+		if ((v as Vector3) - rest).length() > EXTRA_MOVE_EPS:
+			off = true
+			break
+	if not off:
+		return
+	var ms := t_skel.motion_scale if is_pos and t_skel.motion_scale > 0.0 else 1.0   # Godot multiplies position keys by it
+	var tr := anim.add_track(Animation.TYPE_POSITION_3D if is_pos else Animation.TYPE_SCALE_3D)
+	anim.track_set_path(tr, path)
+	anim.track_set_interpolation_type(tr, Animation.INTERPOLATION_LINEAR)
+	for ti in times.size():
+		var v: Vector3 = vals[ti]
+		if ti == times.size() - 1 and ti > 0 and _flag("loop"):
+			v = vals[0]      # a loop closes exactly, like the rotations
+		if is_pos:
+			anim.position_track_insert_key(tr, times[ti], v / ms)
+		else:
+			anim.scale_track_insert_key(tr, times[ti], v)
+	var bone := path.get_slice(":", 1)
+	if not moved_bones.has(bone):
+		moved_bones.append(bone)
 
 
 # ------------------------------------------------------------------ body profiles (--use-profile)
