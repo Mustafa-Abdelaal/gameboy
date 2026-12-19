@@ -12,7 +12,7 @@ hits = 2
 [resource]
 script = ExtResource("2")
 id = &"flame_reaver_light"
-display_name = "Cloak Sweep"
+display_name = "Ashen Sweep"
 description = "A wide sweep at the weakest hero. Plays the clip Ani_Skill02."
 kind = 1
 pick = 1

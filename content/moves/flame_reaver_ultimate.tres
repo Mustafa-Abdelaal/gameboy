@@ -12,8 +12,8 @@ hits = 1
 [resource]
 script = ExtResource("2")
 id = &"flame_reaver_ultimate"
-display_name = "Pyre Rite"
-description = "PLACEHOLDER enemy move (stats copied from the Horned Legion Fighter). Plays the clip Ani_Skill04."
+display_name = "Hour of Cinders"
+description = "The last hour he keeps: a pillar of violet fire comes down on one hero."
 kind = 3
 pick = 1
 impact = 50

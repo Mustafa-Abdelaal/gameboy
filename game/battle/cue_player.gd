@@ -135,11 +135,13 @@ static func fit_keys(timeline: MoveTimeline, marks: PackedFloat32Array, times: P
 # --- Starting and stopping a move ----------------------------------------------
 
 ## The timeline this ACTION_USED event plays with, or null (then the old attack path runs).
-## Moves of units without a model never get one, nor does an enemy's ultimate (it is only a burst).
+## Moves of units without a model never get one. An enemy's ultimate is only a burst unless its skin
+## has its own timeline for it.
 func timeline_for(ev: BattleEvent) -> MoveTimeline:
 	if ev.move == null or ev.source == null or not _b.views.has(ev.source.key):
 		return null
-	if ev.move.kind == MoveData.Kind.ULTIMATE and not ev.source.is_party():
+	if ev.move.kind == MoveData.Kind.ULTIMATE and not ev.source.is_party() \
+			and (ev.source.skin == null or ev.source.skin.timeline_for(ev.move.id) == null):
 		return null
 	return Content.registry.timeline_for(ev.source.skin, ev.move, not ev.source.is_party())
 

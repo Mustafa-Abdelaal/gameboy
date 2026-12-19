@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_cast_dirge.tscn" id="fr_cast_dirge"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_erupt.tscn" id="fr_erupt"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_omen.tscn" id="fr_omen"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_sigil_dirge.tscn" id="fr_sigil_dirge"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("fr_cast_dirge")
+start = 0
+seconds = 1.2
+attach = 4
+bone = &"UpperChest"
+upright = true
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("fr_sigil_dirge")
+start = 0
+seconds = 1.7
+attach = 0
+upright = true
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+scene = ExtResource("fr_omen")
+start = 0.35
+seconds = 1.9
+attach = 2
+upright = true
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("fr_erupt")
+start = 1.2
+seconds = 0.75
+attach = 2
+upright = true
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+scene = ExtResource("fr_erupt")
+start = 2
+seconds = 0.75
+attach = 2
+upright = true
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4")])

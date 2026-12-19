@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_flame.gdshader" id="flame"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 0
+shader = ExtResource("flame")
+shader_parameter/color_hot = Color(1, 0.86, 0.55, 1)
+shader_parameter/color_mid = Color(1, 0.32, 0.22, 1)
+shader_parameter/color_edge = Color(0.4, 0.06, 0.75, 1)
+shader_parameter/intensity = 2
+shader_parameter/detail = 3
+shader_parameter/speed = 3.2
+shader_parameter/ragged = 0.95
+shader_parameter/tall = 1.6
+shader_parameter/view_push = 0.35
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"tongue"
+material = SubResource("m0")
+shape = 0
+life = 0.75
+size_start = 0.9
+size_end = 1.5
+grow_power = 3
+offset = Vector3(0, 0, 0)
+fade_in = 0.08
+fade_out = 0.55
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/color_a = Color(1, 0.86, 0.55, 1)
+shader_parameter/color_b = Color(1, 0.32, 0.22, 1)
+shader_parameter/kind = 2
+shader_parameter/billboard = false
+shader_parameter/intensity = 2.6
+shader_parameter/width = 0.07
+shader_parameter/falloff = 3.5
+shader_parameter/detail = 14
+shader_parameter/speed = 4
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"ring"
+material = SubResource("m1")
+shape = 1
+life = 0.45
+size_start = 0.5
+size_end = 2.6
+grow_power = 3
+offset = Vector3(0, 0.08, 0)
+fade_in = 0.02
+fade_out = 0.7
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1")])

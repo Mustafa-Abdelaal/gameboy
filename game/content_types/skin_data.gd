@@ -94,6 +94,8 @@ extends Resource
 @export var skirt_physics: SkirtPhysicsData
 ## HSR-style toon shading for the model's meshes (build item B15). Null = the imported materials, as before.
 @export var toon_preset: ToonPreset
+## Fire the unit carries at every moment until it falls (AuraFx on its skeleton). Null = none.
+@export var aura: AuraLook
 ## Procedural motion for models without a skeleton.
 @export var motion_style: MotionStyle
 

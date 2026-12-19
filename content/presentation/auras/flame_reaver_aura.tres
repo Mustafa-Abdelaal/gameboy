@@ -1,0 +1,133 @@
+[gd_resource type="Resource" script_class="AuraLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/aura_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/aura_emitter.gd" id="emit"]
+[ext_resource type="Shader" path="res://game/battle/aura_flame.gdshader" id="shader"]
+
+[sub_resource type="ShaderMaterial" id="mat"]
+render_priority = 0
+shader = ExtResource("shader")
+shader_parameter/intensity = 1.5
+shader_parameter/tall = 1.7
+shader_parameter/speed = 2.5
+shader_parameter/view_push = 0.12
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("emit")
+bone = &"CloakA_L_03_JNT"
+amount = 31
+life = 0.8
+radius = 0.08
+rise = 0.55
+size_min = 0.175
+size_max = 0.444
+color_young = Color(1, 0.86, 0.55, 0.65)
+color_mid = Color(1, 0.32, 0.22, 0.4875)
+color_old = Color(0.4, 0.06, 0.75, 0)
+bone_to = &"CloakA_L_10_JNT"
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("emit")
+bone = &"CloakA_R_03_JNT"
+amount = 31
+life = 0.8
+radius = 0.08
+rise = 0.55
+size_min = 0.175
+size_max = 0.444
+color_young = Color(1, 0.86, 0.55, 0.65)
+color_mid = Color(1, 0.32, 0.22, 0.4875)
+color_old = Color(0.4, 0.06, 0.75, 0)
+bone_to = &"CloakA_R_09_JNT"
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("emit")
+bone = &"CloakB_L_07_JNT"
+amount = 28
+life = 0.9
+radius = 0.12
+rise = 0.45
+size_min = 0.21
+size_max = 0.481
+color_young = Color(1, 0.86, 0.55, 0.52)
+color_mid = Color(1, 0.32, 0.22, 0.39)
+color_old = Color(0.4, 0.06, 0.75, 0)
+bone_to = &"CloakB_R_07_JNT"
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("emit")
+bone = &"WeaponA_01_JNT"
+amount = 17
+life = 0.5
+radius = 0.12
+rise = 0.8
+size_min = 0.14
+size_max = 0.37
+color_young = Color(1, 0.86, 0.55, 0.78)
+color_mid = Color(1, 0.32, 0.22, 0.585)
+color_old = Color(0.4, 0.06, 0.75, 0)
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("emit")
+bone = &"WeaponB_01_JNT"
+amount = 17
+life = 0.5
+radius = 0.12
+rise = 0.8
+size_min = 0.14
+size_max = 0.37
+color_young = Color(1, 0.86, 0.55, 0.78)
+color_mid = Color(1, 0.32, 0.22, 0.585)
+color_old = Color(0.4, 0.06, 0.75, 0)
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("emit")
+bone = &"LeftUpperArm"
+amount = 10
+life = 0.6
+radius = 0.1
+rise = 0.6
+size_min = 0.14
+size_max = 0.315
+color_young = Color(1, 0.86, 0.55, 0.52)
+color_mid = Color(1, 0.32, 0.22, 0.39)
+color_old = Color(0.4, 0.06, 0.75, 0)
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("emit")
+bone = &"RightUpperArm"
+amount = 10
+life = 0.6
+radius = 0.1
+rise = 0.6
+size_min = 0.14
+size_max = 0.315
+color_young = Color(1, 0.86, 0.55, 0.52)
+color_mid = Color(1, 0.32, 0.22, 0.39)
+color_old = Color(0.4, 0.06, 0.75, 0)
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("emit")
+bone = &"Head"
+amount = 8
+life = 0.5
+radius = 0.08
+rise = 0.6
+size_min = 0.105
+size_max = 0.241
+color_young = Color(1, 0.86, 0.55, 0.52)
+color_mid = Color(1, 0.32, 0.22, 0.39)
+color_old = Color(0.4, 0.06, 0.75, 0)
+offset = Vector3(0, 0.15, 0)
+
+[resource]
+script = ExtResource("look")
+material = SubResource("mat")
+emitters = Array[ExtResource("emit")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7")])
+light_bone = &"UpperChest"
+light_color = Color(1, 0.45, 0.35, 1)
+light_energy = 2.6
+light_range = 4.5
+flicker = 0.3
+flicker_speed = 3.0
+fade_out = 0.8

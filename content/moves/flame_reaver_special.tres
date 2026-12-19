@@ -14,7 +14,7 @@ target = 1
 [resource]
 script = ExtResource("2")
 id = &"flame_reaver_special"
-display_name = "Ember Call"
+display_name = "Dirge of Embers"
 description = "A fire chant that burns the whole squad. Plays the clip Ani_Skill03."
 kind = 1
 impact = 25

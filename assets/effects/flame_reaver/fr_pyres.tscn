@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx.gd" id="1"]
+[ext_resource type="Resource" path="res://content/presentation/flame_reaver_fx/fr_pyres.tres" id="2"]
+
+[node name="FrPyres" type="Node3D"]
+script = ExtResource("1")
+look = ExtResource("2")

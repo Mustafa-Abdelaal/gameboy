@@ -17,6 +17,7 @@ var _time_factor := 1.0  # this fighter's own clock: 1 normal, below 1 slowed, 0
 var _cloth_sim: SpringBoneSimulator3D  # the coat/skirt springs, or null
 var _cloth_time := 0.0  # this fighter's own clock for the wind sway, advanced by tick()
 var _skeleton: Skeleton3D  # the model's skeleton (first one), driven by hand with the clip
+var _aura: AuraFx  # the fire the skin carries, null = none
 var _move_tweens: Array[Tween] = []
 var _material: StandardMaterial3D
 var _visor_material: StandardMaterial3D
@@ -173,6 +174,11 @@ func _setup_model(model: Node3D) -> void:
 	_skeleton = skeletons[0] as Skeleton3D if not skeletons.is_empty() else null
 	_attach_weapon(model)
 	_add_skirt_physics(model)
+	if _skin != null and _skin.aura != null and _skeleton != null:
+		_aura = AuraFx.new()
+		_aura.name = "Aura"
+		_body.add_child(_aura)
+		_aura.setup(_skin.aura, _skeleton)
 	# Meshes the skin's toon preset covers get the toon shader (no overlay, own flash); the rest keep the overlay.
 	_toon_meshes.clear()
 	if _skin != null and _skin.toon_preset != null:
@@ -1448,6 +1454,8 @@ func play_defeat(hit_info: Dictionary = {}) -> Tween:
 	_set_floor_mark(Color.TRANSPARENT)
 	_release_look()
 	_defeated = true
+	if _aura != null:
+		_aura.stop()
 	if _face != null:
 		_face.on_moment(&"defeat")
 	set_ring(Color.TRANSPARENT)

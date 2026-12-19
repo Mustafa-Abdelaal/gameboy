@@ -273,6 +273,33 @@ func _debug_boss_phase() -> void:
 				unit.phases_started = n - 1
 
 
+## Debug for captures: `--bossmove=<move id>` (with `--golden`) starts on the boss's wave; the boss
+## goes first and uses only that move, never telegraphed. `--audiolog` prints every sound played.
+func _debug_boss_move_id() -> StringName:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--bossmove="):
+			return StringName(arg.trim_prefix("--bossmove="))
+	return &""
+
+
+func _debug_boss_move() -> void:
+	if "--audiolog" in OS.get_cmdline_user_args():
+		AudioHub.log_plays = true
+	var move := Content.registry.find(&"MoveData", _debug_boss_move_id()) as MoveData
+	if move == null:
+		return
+	for unit in sim.enemies:
+		var enemy := unit.data as EnemyData
+		if enemy != null and not enemy.phases.is_empty():
+			var entry := EnemyMoveEntry.new()
+			entry.move = move
+			entry.weight = 1.0
+			unit.enemy_entries.assign([entry])
+			unit.moves.assign([move])
+			unit.action_value = 0.0
+			sim._current = unit  # the turn order was already worked out: hand him the first turn
+
+
 ## Debug: `--bossfx=<telegraph|retarget|meter|break|miss|phase1|phase2>@<seconds>` plays the boss
 ## events by hand through the normal presentation, then freezes the game that many seconds after the last one starts.
 func _debug_boss_fx(spec: String) -> void:
@@ -721,6 +748,9 @@ func _golden_encounter(flag_given := GOLDEN_ARG in OS.get_cmdline_user_args()) -
 	var encounter := Content.registry.encounter(id)
 	if encounter == null:
 		push_warning("golden: no encounter '%s', playing endless" % id)
+	elif encounter.wave_count() > 1 and _debug_boss_move_id() != &"":
+		encounter = encounter.duplicate() as EncounterData
+		encounter.waves = encounter.waves.slice(-1)
 	return encounter
 
 
@@ -835,6 +865,7 @@ func _start_wave() -> void:
 		sim = run_state.start_battle() if run_state != null else run.start_wave()
 	_director.sim = sim
 	_debug_boss_phase()
+	_debug_boss_move()
 	if not _keeps_stage():
 		_apply_stage()
 	_update_wave_label()

@@ -4,6 +4,12 @@
 [ext_resource type="PackedScene" path="res://assets/characters/flame_reaver/flame_reaver_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/toon/flame_reaver_toon.tres" id="toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/hsr/enemies/flame_reaver.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/auras/flame_reaver_aura.tres" id="aura"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_basic.tres" id="tl_basic"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_heavy.tres" id="tl_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_special.tres" id="tl_special"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_ultimate.tres" id="tl_ultimate"]
 
 [resource]
 script = ExtResource("script")
@@ -44,3 +50,28 @@ move_anims = {
 &"flame_reaver_special": [&"imported/Ani_Skill03"],
 &"flame_reaver_ultimate": [&"imported/Ani_Skill04"]
 }
+timelines = {
+&"flame_reaver_basic": ExtResource("tl_basic"),
+&"flame_reaver_light": ExtResource("tl_light"),
+&"flame_reaver_heavy": ExtResource("tl_heavy"),
+&"flame_reaver_special": ExtResource("tl_special"),
+&"flame_reaver_ultimate": ExtResource("tl_ultimate")
+}
+aura = ExtResource("aura")
+move_swing_sounds = {
+&"flame_reaver_basic": &"fr_cast_reap",
+&"flame_reaver_light": &"fr_cast_sweep",
+&"flame_reaver_heavy": &"fr_cast_fall",
+&"flame_reaver_special": &"fr_cast_dirge",
+&"flame_reaver_ultimate": &"fr_cast_hour"
+}
+move_hit_sounds = {
+&"flame_reaver_basic": &"fr_hit_reap",
+&"flame_reaver_light": &"fr_hit_sweep",
+&"flame_reaver_heavy": &"fr_hit_fall",
+&"flame_reaver_special": &"fr_hit_dirge",
+&"flame_reaver_ultimate": &"fr_hit_hour"
+}
+hurt_sound = &"fr_hurt"
+hurt_heavy_sound = &"fr_hurt"
+defeat_sound = &"fr_die"

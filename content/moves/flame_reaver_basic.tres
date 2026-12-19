@@ -12,7 +12,7 @@ hits = 2
 [resource]
 script = ExtResource("2")
 id = &"flame_reaver_basic"
-display_name = "Reaping Swing"
+display_name = "Cinder Reap"
 description = "A reaching staff strike on one hero. Plays the clip Ani_Skill01."
 kind = 0
 pick = 1

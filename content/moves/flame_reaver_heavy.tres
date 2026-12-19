@@ -18,7 +18,7 @@ target = 1
 [resource]
 script = ExtResource("2")
 id = &"flame_reaver_heavy"
-display_name = "Falling Crescent"
+display_name = "Falling Pyre"
 description = "A leaping strike on the marked hero that splashes the whole squad. Plays the clip Ani_Skill08."
 kind = 2
 pick = 1

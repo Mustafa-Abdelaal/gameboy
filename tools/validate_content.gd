@@ -112,6 +112,16 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 					for p in skin.skirt_physics.chains_outside_root(skeletons[0] as Skeleton3D):
 						out.append("skin %s: skirt physics chain %s ends outside its root bone's subtree" % [skin.id, p])
 				model.free()
+		if skin.aura != null:
+			for p in skin.aura.validate():
+				out.append("skin %s: %s" % [skin.id, p])
+			if skin.model_scene != null:
+				var body: Node = skin.model_scene.instantiate()
+				var rigs := body.find_children("*", "Skeleton3D", true, false)
+				if not rigs.is_empty():
+					for p in skin.aura.missing_bones(rigs[0] as Skeleton3D):
+						out.append("skin %s: aura names bone %s, which the model does not have" % [skin.id, p])
+				body.free()
 		if skin.toon_preset != null:
 			out.append_array(_toon_skin_problems(skin))
 		var timeline_clips := _timeline_clips(skin)
