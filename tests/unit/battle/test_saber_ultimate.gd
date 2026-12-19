@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Saber's ultimate (Crosswind): the data holds together, and her skin points at her own moves.
+## Saber's ultimate (Excalibur): the data holds together, and her skin points at her own moves.
 
 const TIMELINE := "res://content/presentation/timelines/saber_ultimate.tres"
 const Validator := preload("res://tools/validate_content.gd")

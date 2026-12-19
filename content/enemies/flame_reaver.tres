@@ -68,7 +68,7 @@ speed_mult = 1.15
 [resource]
 script = ExtResource("1")
 id = &"flame_reaver"
-display_name = "Ashveil Reaper"
+display_name = "Flame Reaver"
 max_hp = 4000
 shield_layers = 24
 attack = 230

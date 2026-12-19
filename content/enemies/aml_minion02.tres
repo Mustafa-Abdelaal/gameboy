@@ -28,7 +28,7 @@ target_rule = 0
 [resource]
 script = ExtResource("1")
 id = &"aml_minion02"
-display_name = "Horned Legion Fighter"
+display_name = "Voidranger: Reaver"
 max_hp = 900
 shield_layers = 2
 attack = 110

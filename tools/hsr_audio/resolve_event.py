@@ -82,4 +82,4 @@ def main():
             else: print(nm,'source',src,'missing');continue
             n+=1;open(f'{out}/{nm}_{n:02d}.wem','wb').write(w)
         print(nm,'wems:',n,[u[0] for u in uniq])
-main()
+if __name__=="__main__": main()

@@ -440,8 +440,8 @@ pitch_random = 0.0
 [sub_resource type="Resource" id="e47"]
 script = ExtResource("2_ent")
 key = &"battle_loop"
-path = "res://assets/audio/music/battle_fight_looped.ogg"
-volume_db = -4.0
+path = "res://assets/audio/music/hsr_battle_amphoreus.wav"
+volume_db = -1.0
 pitch_random = 0.0
 
 [sub_resource type="Resource" id="e48"]
@@ -454,8 +454,8 @@ pitch_random = 0.0
 [sub_resource type="Resource" id="boss_loop"]
 script = ExtResource("2_ent")
 key = &"boss_loop"
-path = "res://assets/audio/music/battle_loop.wav"
-volume_db = 1.0
+path = "res://assets/audio/music/hsr_boss_flame_reaver.wav"
+volume_db = -2.0
 pitch_random = 0.0
 
 [sub_resource type="Resource" id="boss_arrive"]
@@ -1183,10 +1183,205 @@ path = "res://assets/audio/sfx/ultimate_blast.wav"
 volume_db = -5.0
 cooldown = 0.2
 
+[sub_resource type="Resource" id="vo_archer_attack"]
+script = ExtResource("2_ent")
+key = &"archer_vo_attack"
+path = "res://assets/audio/archer/voice/Ev_vo_avatar_atk_cast_archer_06.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/archer/voice/Ev_vo_avatar_atk_cast_archer_07.wav", "res://assets/audio/archer/voice/Ev_vo_avatar_atk_cast_archer_08.wav"])
+chance = 0.8
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_archer_skill"]
+script = ExtResource("2_ent")
+key = &"archer_vo_skill"
+path = "res://assets/audio/archer/voice/Ev_vo_avatar_skill_cast01_archer_03.wav"
+volume_db = -1.0
+variants = Array[String](["res://assets/audio/archer/voice/Ev_vo_avatar_skill_cast01_archer_04.wav"])
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_archer_ult"]
+script = ExtResource("2_ent")
+key = &"archer_vo_ult"
+path = "res://assets/audio/archer/voice/Ev_vo_avatar_ultra_skill_cast_archer_01.wav"
+volume_db = 0.0
+variants = Array[String](["res://assets/audio/archer/voice/Ev_vo_avatar_ultra_skill_cast_archer_02.wav"])
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_archer_hurt"]
+script = ExtResource("2_ent")
+key = &"archer_vo_hurt"
+path = "res://assets/audio/archer/voice/Ev_vo_avatar_hit_light_archer_06.wav"
+volume_db = -4.0
+variants = Array[String](["res://assets/audio/archer/voice/Ev_vo_avatar_hit_light_archer_07.wav", "res://assets/audio/archer/voice/Ev_vo_avatar_hit_light_archer_09.wav"])
+chance = 0.7
+priority = 0
+cooldown = 1.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_archer_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"archer_vo_hurt_heavy"
+path = "res://assets/audio/archer/voice/Ev_vo_avatar_hit_heavy_archer_01.wav"
+volume_db = -3.0
+variants = Array[String](["res://assets/audio/archer/voice/Ev_vo_avatar_hit_heavy_archer_02.wav", "res://assets/audio/archer/voice/Ev_vo_avatar_hit_heavy_archer_03.wav"])
+priority = 1
+cooldown = 0.5
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_archer_die"]
+script = ExtResource("2_ent")
+key = &"archer_vo_die"
+path = "res://assets/audio/archer/voice/Ev_vo_avatar_die_archer_03.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/archer/voice/Ev_vo_avatar_die_archer_04.wav"])
+layers = Array[StringName]([&"hero_defeat", &"layer_hero_defeat"])
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_saber_attack"]
+script = ExtResource("2_ent")
+key = &"saber_vo_attack"
+path = "res://assets/audio/saber/voice/Ev_vo_avatar_atk_cast_saber_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/saber/voice/Ev_vo_avatar_atk_cast_saber_02.wav", "res://assets/audio/saber/voice/Ev_vo_avatar_atk_cast_saber_03.wav"])
+chance = 0.8
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_saber_skill"]
+script = ExtResource("2_ent")
+key = &"saber_vo_skill"
+path = "res://assets/audio/saber/voice/Ev_vo_avatar_skill_cast01_saber_05.wav"
+volume_db = -1.0
+variants = Array[String](["res://assets/audio/saber/voice/Ev_vo_avatar_skill_cast01_saber_06.wav", "res://assets/audio/saber/voice/Ev_vo_avatar_skill_cast01_saber_07.wav"])
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_saber_ult"]
+script = ExtResource("2_ent")
+key = &"saber_vo_ult"
+path = "res://assets/audio/saber/voice/Ev_vo_avatar_ultra_skill_cast_saber_01.wav"
+volume_db = 0.0
+variants = Array[String](["res://assets/audio/saber/voice/Ev_vo_avatar_ultra_skill_cast_saber_02.wav"])
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_saber_hurt"]
+script = ExtResource("2_ent")
+key = &"saber_vo_hurt"
+path = "res://assets/audio/saber/voice/Ev_vo_avatar_hit_light_saber_02.wav"
+volume_db = -4.0
+variants = Array[String](["res://assets/audio/saber/voice/Ev_vo_avatar_hit_light_saber_03.wav"])
+chance = 0.7
+priority = 0
+cooldown = 1.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_saber_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"saber_vo_hurt_heavy"
+path = "res://assets/audio/saber/voice/Ev_vo_avatar_hit_heavy_saber_06.wav"
+volume_db = -3.0
+variants = Array[String](["res://assets/audio/saber/voice/Ev_vo_avatar_hit_heavy_saber_07.wav", "res://assets/audio/saber/voice/Ev_vo_avatar_hit_heavy_saber_08.wav"])
+priority = 1
+cooldown = 0.5
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_saber_die"]
+script = ExtResource("2_ent")
+key = &"saber_vo_die"
+path = "res://assets/audio/saber/voice/Ev_vo_avatar_die_saber_03.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/saber/voice/Ev_vo_avatar_die_saber_04.wav"])
+layers = Array[StringName]([&"hero_defeat", &"layer_hero_defeat"])
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_mydei_attack"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_attack"
+path = "res://assets/audio/mydei/voice/Ev_vo_avatar_atk_cast_mydei_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/mydei/voice/Ev_vo_avatar_atk_cast_mydei_02.wav", "res://assets/audio/mydei/voice/Ev_vo_avatar_atk_cast_mydei_03.wav"])
+chance = 0.8
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_mydei_skill"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_skill"
+path = "res://assets/audio/mydei/voice/Ev_vo_avatar_skill_cast01_mydei_01.wav"
+volume_db = -1.0
+variants = Array[String](["res://assets/audio/mydei/voice/Ev_vo_avatar_skill_cast01_mydei_02.wav", "res://assets/audio/mydei/voice/Ev_vo_avatar_skill_cast01_mydei_03.wav"])
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_mydei_ult"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_ult"
+path = "res://assets/audio/mydei/voice/Ev_vo_avatar_ultra_skill_cast_mydei_01.wav"
+volume_db = 0.0
+variants = Array[String](["res://assets/audio/mydei/voice/Ev_vo_avatar_ultra_skill_cast_mydei_02.wav"])
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_mydei_hurt"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_hurt"
+path = "res://assets/audio/mydei/voice/Ev_vo_avatar_hit_light_mydei_02.wav"
+volume_db = -4.0
+variants = Array[String](["res://assets/audio/mydei/voice/Ev_vo_avatar_hit_light_mydei_03.wav"])
+chance = 0.7
+priority = 0
+cooldown = 1.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_mydei_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_hurt_heavy"
+path = "res://assets/audio/mydei/voice/Ev_vo_avatar_hit_heavy_mydei_01.wav"
+volume_db = -3.0
+variants = Array[String](["res://assets/audio/mydei/voice/Ev_vo_avatar_hit_heavy_mydei_02.wav", "res://assets/audio/mydei/voice/Ev_vo_avatar_hit_heavy_mydei_03.wav"])
+priority = 1
+cooldown = 0.5
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_mydei_die"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_die"
+path = "res://assets/audio/mydei/voice/Ev_vo_avatar_die_mydei_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/mydei/voice/Ev_vo_avatar_die_mydei_02.wav"])
+layers = Array[StringName]([&"hero_defeat", &"layer_hero_defeat"])
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
 [resource]
 script = ExtResource("1_map")
 id = &"audio"
-sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("e49"), SubResource("e50"), SubResource("e51"), SubResource("e52"), SubResource("e53"), SubResource("e54"), SubResource("e55"), SubResource("e56"), SubResource("e57"), SubResource("e58"), SubResource("vx0"), SubResource("vx1"), SubResource("vx2"), SubResource("vx3"), SubResource("vx4"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25"), SubResource("boss_loop"), SubResource("boss_arrive"), SubResource("welt_lattice_gather"), SubResource("layer_lattice_hum"), SubResource("layer_lattice_ring_a"), SubResource("layer_lattice_ring_b"), SubResource("welt_lattice_rise"), SubResource("layer_lattice_bell_a"), SubResource("layer_lattice_bell_b"), SubResource("layer_lattice_bell_c"), SubResource("welt_lattice_collapse"), SubResource("layer_lattice_suck"), SubResource("welt_lattice_break"), SubResource("layer_lattice_glass_a"), SubResource("layer_lattice_glass_b"), SubResource("layer_lattice_thud"), SubResource("layer_lattice_chime"), SubResource("archer_ult_mark"), SubResource("archer_layer_mark_glass"), SubResource("archer_ult_draw"), SubResource("archer_ult_converge"), SubResource("archer_ult_pierce"), SubResource("archer_layer_pierce"), SubResource("archer_ult_hit"), SubResource("archer_light_hit"), SubResource("archer_heavy_hit"), SubResource("archer_layer_heavy_metal"), SubResource("mydei_light_hit"), SubResource("mydei_heavy_hit"), SubResource("mydei_layer_heavy_stone"), SubResource("mydei_ult_hit"), SubResource("mydei_ult_heat"), SubResource("mydei_layer_heat_rise"), SubResource("mydei_ult_plates"), SubResource("mydei_layer_plate_b"), SubResource("mydei_layer_plate_c"), SubResource("mydei_ult_press"), SubResource("mydei_ult_quake"), SubResource("mydei_layer_quake_blast"), SubResource("saber_light_hit"), SubResource("saber_layer_light_slash"), SubResource("saber_heavy_hit"), SubResource("saber_layer_heavy_metal"), SubResource("saber_ult_hit"), SubResource("saber_ult_gather"), SubResource("saber_layer_gather_tone"), SubResource("saber_ult_crescents"), SubResource("saber_layer_cres_b"), SubResource("saber_layer_cres_c"), SubResource("saber_ult_eye"), SubResource("saber_ult_scatter"), SubResource("saber_layer_scatter_blast")])
+sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("e49"), SubResource("e50"), SubResource("e51"), SubResource("e52"), SubResource("e53"), SubResource("e54"), SubResource("e55"), SubResource("e56"), SubResource("e57"), SubResource("e58"), SubResource("vx0"), SubResource("vx1"), SubResource("vx2"), SubResource("vx3"), SubResource("vx4"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25"), SubResource("boss_loop"), SubResource("boss_arrive"), SubResource("welt_lattice_gather"), SubResource("layer_lattice_hum"), SubResource("layer_lattice_ring_a"), SubResource("layer_lattice_ring_b"), SubResource("welt_lattice_rise"), SubResource("layer_lattice_bell_a"), SubResource("layer_lattice_bell_b"), SubResource("layer_lattice_bell_c"), SubResource("welt_lattice_collapse"), SubResource("layer_lattice_suck"), SubResource("welt_lattice_break"), SubResource("layer_lattice_glass_a"), SubResource("layer_lattice_glass_b"), SubResource("layer_lattice_thud"), SubResource("layer_lattice_chime"), SubResource("archer_ult_mark"), SubResource("archer_layer_mark_glass"), SubResource("archer_ult_draw"), SubResource("archer_ult_converge"), SubResource("archer_ult_pierce"), SubResource("archer_layer_pierce"), SubResource("archer_ult_hit"), SubResource("archer_light_hit"), SubResource("archer_heavy_hit"), SubResource("archer_layer_heavy_metal"), SubResource("mydei_light_hit"), SubResource("mydei_heavy_hit"), SubResource("mydei_layer_heavy_stone"), SubResource("mydei_ult_hit"), SubResource("mydei_ult_heat"), SubResource("mydei_layer_heat_rise"), SubResource("mydei_ult_plates"), SubResource("mydei_layer_plate_b"), SubResource("mydei_layer_plate_c"), SubResource("mydei_ult_press"), SubResource("mydei_ult_quake"), SubResource("mydei_layer_quake_blast"), SubResource("saber_light_hit"), SubResource("saber_layer_light_slash"), SubResource("saber_heavy_hit"), SubResource("saber_layer_heavy_metal"), SubResource("saber_ult_hit"), SubResource("saber_ult_gather"), SubResource("saber_layer_gather_tone"), SubResource("saber_ult_crescents"), SubResource("saber_layer_cres_b"), SubResource("saber_layer_cres_c"), SubResource("saber_ult_eye"), SubResource("saber_ult_scatter"), SubResource("saber_layer_scatter_blast"), SubResource("vo_archer_attack"), SubResource("vo_archer_skill"), SubResource("vo_archer_ult"), SubResource("vo_archer_hurt"), SubResource("vo_archer_hurt_heavy"), SubResource("vo_archer_die"), SubResource("vo_saber_attack"), SubResource("vo_saber_skill"), SubResource("vo_saber_ult"), SubResource("vo_saber_hurt"), SubResource("vo_saber_hurt_heavy"), SubResource("vo_saber_die"), SubResource("vo_mydei_attack"), SubResource("vo_mydei_skill"), SubResource("vo_mydei_ult"), SubResource("vo_mydei_hurt"), SubResource("vo_mydei_hurt_heavy"), SubResource("vo_mydei_die")])
 kind_sounds = {
 "GUN": &"pistol_shot",
 "SLASH": &"slash",

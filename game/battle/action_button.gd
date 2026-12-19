@@ -83,7 +83,7 @@ func show_move(move: MoveData, kind_name: String, usable: bool, selected: bool, 
 		return
 	var tag := " (placeholder)"
 	var move_name := move.display_name.replace(tag, "")
-	_fit_name(move_name)
+	_fit_name(move.short_name if move.short_name != "" else move_name)
 	var parts := PackedStringArray()
 	parts.append(kind_name)
 	if move.hit_count() > 0:
@@ -197,7 +197,8 @@ func _make_custom_tooltip(for_text: String) -> Object:
 	panel.add_theme_stylebox_override("panel", HudKit.panel_style(_hud, _hud.panel_color, _hud.action_selected_border_color, 12))  # tune-ok
 	var box := VBoxContainer.new()
 	panel.add_child(box)
-	box.add_child(HudKit.label(_hud, _name.text, _hud.tooltip_font_size + 4))  # tune-ok
+	var title := skill.display_name if skill != null else _name.text
+	box.add_child(HudKit.label(_hud, title, _hud.tooltip_font_size + 4))  # tune-ok
 	var body := Label.new()
 	body.text = for_text
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

@@ -9,7 +9,7 @@
 script = ExtResource("script")
 id = &"aml_minion03_default"
 portrait = ExtResource("portrait_tex")
-display_name = "Silver Legion Fighter"
+display_name = "Voidranger: Distorter"
 model_scene = ExtResource("m")
 tint_model = false
 toon_preset = ExtResource("toon")

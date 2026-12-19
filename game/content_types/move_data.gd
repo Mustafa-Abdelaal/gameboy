@@ -21,6 +21,8 @@ const DELIVERY_NAMES: Array[StringName] = [&"melee", &"projectile", &"area", &"m
 
 @export var id: StringName
 @export var display_name: String
+## Shorter name for the action button when the full one does not fit (empty = display_name).
+@export var short_name: String
 @export_multiline var description: String
 @export var kind: Kind = Kind.BASIC
 ## Optional square skill icon for the action button (empty = the drawn symbol).

@@ -55,6 +55,15 @@ move_hit_sounds = {
 &"archer_heavy": &"archer_heavy_hit",
 &"archer_ultimate": &"archer_ult_hit"
 }
+move_voice_sounds = {
+&"archer_basic": &"archer_vo_attack",
+&"archer_light": &"archer_vo_skill",
+&"archer_heavy": &"archer_vo_skill",
+&"archer_ultimate": &"archer_vo_ult"
+}
+hurt_sound = &"archer_vo_hurt"
+hurt_heavy_sound = &"archer_vo_hurt_heavy"
+defeat_sound = &"archer_vo_die"
 move_effect_styles = {
 &"archer_light": ExtResource("st_light"),
 &"archer_heavy": ExtResource("st_heavy"),

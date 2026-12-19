@@ -269,8 +269,8 @@ Goal: you play from start to victory and have nothing left to point at.
 - Done 2026-12-18: music fades, jingle once, poses, animated result panel. Picture: `docs/art/captures/g39-victory.png`. The panel overlaps Welt's right edge slightly.
 - Who: sonnet/high. Size: medium. Needs: G03, P05. The music ends cleanly, jingle, poses, result panel.
 
-**[!] G40. Battle music**
-- Skipped 2026-12-18: not copying the source game's soundtrack. Today's loop stays until an original or licensed track is picked.
+**[x] G40. Battle music**
+- Done 2026-12-19: Star Rail's Amphoreus combat theme and the Flame Reaver boss theme (first phase only). Loudness not checked by ear.
 - Who: sonnet/medium. Size: medium. Try Star Rail's battle music. One honest attempt; if it can't be pulled out, keep today's loop.
 
 **[x] G41. Buttons, bars and target marks in the new look**
@@ -300,7 +300,8 @@ Owner, 2026-12-19: the Star Rail heroes are finished assets to build the game ar
 - Who: opus/high. Size: large.
 - Done when: each hero's ultimate plays its Star Rail wind-up, body clip and camera clip (Mydei on the right clip), with no long stretch of a hero standing still.
 
-**[ ] G46. Star Rail names, voices, icons and battle music**
+**[x] G46. Star Rail names, voices, icons and battle music**
+- Done 2026-12-19: names, voices and music in; light and heavy icons swapped for Saber, Archer and Mydei to match what each move plays.
 - Who: sonnet/high. Size: medium.
 - Done when: Saber's ultimate is "Excalibur" again, her move names and icons match Star Rail, Archer, Mydei and Saber speak, and the battle plays Star Rail's music.
 

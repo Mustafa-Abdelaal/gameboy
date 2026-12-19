@@ -9,7 +9,7 @@
 script = ExtResource("script")
 id = &"aml_minion02_default"
 portrait = ExtResource("portrait_tex")
-display_name = "Horned Legion Fighter"
+display_name = "Voidranger: Reaver"
 model_scene = ExtResource("m")
 tint_model = false
 toon_preset = ExtResource("toon")

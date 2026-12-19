@@ -56,6 +56,15 @@ move_hit_sounds = {
 &"saber_heavy": &"saber_heavy_hit",
 &"saber_ultimate": &"saber_ult_hit"
 }
+move_voice_sounds = {
+&"saber_basic": &"saber_vo_attack",
+&"saber_light": &"saber_vo_skill",
+&"saber_heavy": &"saber_vo_skill",
+&"saber_ultimate": &"saber_vo_ult"
+}
+hurt_sound = &"saber_vo_hurt"
+hurt_heavy_sound = &"saber_vo_hurt_heavy"
+defeat_sound = &"saber_vo_die"
 move_effect_styles = {
 &"saber_light": ExtResource("st_light"),
 &"saber_heavy": ExtResource("st_heavy"),

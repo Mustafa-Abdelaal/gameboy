@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
-[ext_resource type="Texture2D" path="res://assets/icons/hsr/skills/saber/heavy.png" id="skill_icon"]
+[ext_resource type="Texture2D" path="res://assets/icons/hsr/skills/saber/light.png" id="skill_icon"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
@@ -16,7 +16,8 @@ timing = 0
 script = ExtResource("move_data")
 id = &"saber_heavy"
 icon = ExtResource("skill_icon")
-display_name = "Strike Air"
+display_name = "Strike Air: Hammer of the Wind King"
+short_name = "Strike Air"
 description = "A two-handed thrust on the picked enemy."
 kind = 2
 skill_point_change = -1
