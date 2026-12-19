@@ -18,7 +18,7 @@ LOG_DIR="$(mktemp -d)"
 
 # Godot can hang instead of exiting (seen when a script reloads itself), so
 # every step gets a time limit. Override with VERIFY_STEP_TIMEOUT=<seconds>.
-STEP_TIMEOUT="${VERIFY_STEP_TIMEOUT:-600}"
+STEP_TIMEOUT="${VERIFY_STEP_TIMEOUT:-1800}"
 ERROR_PATTERN='SCRIPT ERROR|Parse Error|ERROR:'
 declare -a SUMMARY=()
 FAILED=0

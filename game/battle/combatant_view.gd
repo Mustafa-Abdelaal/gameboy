@@ -55,6 +55,7 @@ var _smooth: MotionSmoothing  # blend times, interpolation, easing, hit-stop (co
 var _inertia: PoseInertializer  # the clip switch fade (bone helper), or null when off or no skeleton
 var _head_look: HeadLook  # turns the head to the other fighter (bone helper), or null without a head bone
 var _ultimate_clip := ""  # the ultimate's clip from play_attack(): no head turn while it plays
+var _clip_offset := Vector3.ZERO  # where a recorded camera's body offset has put the model (set_clip_offset)
 var _defeated := false  # no head turn after play_defeat() until restore_body()
 var _warp_clip := ""  # the clip `_warp_keys` maps
 var _warp_keys := PackedVector2Array()  # see warp_clip(); empty = the clip plays at its own pace
@@ -637,6 +638,37 @@ func play_callback(clip: StringName) -> Tween:
 	return tween
 
 
+## Plays `clip` (`library/clip`) once right away, then back to idle: a timeline `clip` cue (an
+## ultimate's wind-up, then its body clip). During an ultimate the new clip counts as the ultimate's (no
+## head turn, the weapons stay out). False when the model lacks the clip.
+func play_now(clip: StringName) -> bool:
+	if _existing_clip(clip) == &"":
+		return false
+	_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
+	if not _weapon_clip.is_empty():
+		_weapon_clip = String(clip)
+	if not _ultimate_clip.is_empty():
+		_ultimate_clip = String(clip)
+	_play_clip(clip)
+	_update_weapon_visibility()
+	return true
+
+
+## The model's transform in the world: the space a recorded camera (CameraTrack) is in. The view's own
+## when there is no model.
+func model_frame() -> Transform3D:
+	return _model.global_transform if _model != null else global_transform
+
+
+## Moves the model by `offset` in its own space (a recorded camera's body offset: Star Rail moves or hides
+## the whole body with a bone our clips drop). Vector3.ZERO puts it back.
+func set_clip_offset(offset: Vector3) -> void:
+	if _model == null or offset.is_equal_approx(_clip_offset):
+		return
+	_model.position += _model.basis * (offset - _clip_offset)
+	_clip_offset = offset
+
+
 ## Plays the attack clip: the skin's own clip for this move and hit when it has
 ## one, else the plain attack (or ultimate) clip. Returns the clip name that plays
 ## (empty for capsules and models without one), so the battle can look up its hit marks.
@@ -683,9 +715,40 @@ func clip_position(clip: StringName) -> float:
 	return _anim.current_animation_position
 
 
+## The clip the running ultimate has on this unit (a timeline `clip` cue changes it), &"" for none.
+func ultimate_clip() -> StringName:
+	return StringName(_ultimate_clip)
+
+
 ## Length of `clip` in seconds, 0 when the model lacks it.
 func clip_length(clip: StringName) -> float:
 	return _anim.get_animation(clip).length if _existing_clip(clip) != &"" else 0.0
+
+
+## Seconds into `clip` where it hands over to what follows: the skin's end for it (SkinData.clip_ends),
+## else its length. 0 when the model lacks it.
+func clip_end(clip: StringName) -> float:
+	var length := clip_length(clip)
+	var end := _skin.clip_end(clip) if _skin != null else 0.0
+	return minf(end, length) if end > 0.0 else length
+
+
+## At the skin's end for the playing clip (SkinData.clip_ends), the queued clip (recover, idle, a loop)
+## takes over as if the clip had run out: tick() then tells the clip switch fade, like any queued switch.
+func _end_clip_early() -> void:
+	var playing := StringName(_anim.current_animation)
+	if _skin == null or playing == &"":
+		return
+	var end := _skin.clip_end(playing)
+	if end <= 0.0 or _anim.current_animation_position < end:
+		return
+	var rest := _anim.get_queue()
+	if rest.is_empty():
+		return  # nothing follows: the clip plays out
+	_anim.clear_queue()
+	_anim.play(rest[0])
+	for i in range(1, rest.size()):
+		_anim.queue(rest[i])
 
 
 ## The animation map's clip for an attack, when the map has a rule that matches and the model has the clip.
@@ -970,6 +1033,7 @@ func tick(dt: float) -> void:
 		_anim.advance(step)
 	if _face != null:
 		_face.tick(step)  # right after the body clip, before the skeleton's own advance
+	_end_clip_early()
 	if _anim.current_animation != clip_before:
 		# A queued clip (the idle, a recover clip, a loop) took over inside advance(). Godot names it at
 		# once but still shows the old clip's last pose this frame; its own pose comes with the

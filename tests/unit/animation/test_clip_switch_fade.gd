@@ -204,3 +204,21 @@ func test_fade_numbers_behave() -> void:
 	assert_float(s.inertia_fade_time(0.0, true)).is_equal(maxf(s.inertia_fade_min, s.inertia_settle_min))
 	s.inertia_fade_power = 0.0
 	assert_array(s.validate()).is_not_empty()
+
+
+## A Star Rail ultimate ends where the skin says (SkinData.clip_ends), not after seconds of standing
+## still: the idle takes over on that frame, through the clip switch fade.
+func test_an_ultimate_hands_over_at_its_end_in_the_skin() -> void:
+	for hero in HEROES:
+		var view := _make_view(hero, Mode.FADE)
+		var data := load("res://content/characters/%s.tres" % hero) as CharacterData
+		var clip := view.play_attack(true, data.ultimate.id, 0, data.ultimate)
+		var end := view.clip_end(clip)
+		assert_float(end).override_failure_message("%s: the ultimate clip has no end in its skin" % hero).is_less(view.clip_length(clip))
+		var frames := 0
+		while view.clip_position(clip) != INF and frames < MAX_FRAMES:
+			view.tick(STEP)
+			frames += 1
+		assert_float(frames * STEP).override_failure_message("%s: handed over at %.3f s, the skin says %.3f s" % [hero, frames * STEP, end]) \
+			.is_between(end, end + 2.0 * STEP)
+		assert_bool(view._queued_switch).override_failure_message("%s: the handover skipped the settle fade" % hero).is_true()

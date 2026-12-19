@@ -117,3 +117,4 @@ Phase C picks one item at a time, one fresh session per item. Each has a done-ch
 - 2026-12-18 G21: `BattleClock.punch`, `break_slow_scale`/`break_slow_time`, `layers_break` sound; downed units use the light flinch. The F6 slow-motion key does nothing because `_clock.configure()` is never called.
 
 - 2026-12-18 G26/G31/G32/G41/G42: boss attack raised 160 to 230 after measuring (160 won 100%). Golden battle test now keeps heroes alive, because its first-move autoplayer always loses to the new boss. Smart bot is wired for --mode=encounter only; run/endless still use the first usable move. tools/check_boss.gd still targets hollow_tyrant.
+- 2026-12-19 G44/G45: UltimatePace holds reactions; CameraTrack + tools/anim/hsr_camera_bake.py play HSR camera clips; SkinData.clip_ends ends each ultimate early; verify step timeout raised to 1800 s.

@@ -95,3 +95,4 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - 2026-12-18: G21 done: breaking an enemy gives short slow motion and a shatter sound, and it stays down until it recovers.
 - 2026-12-18: G25 done: the F10 tuning panel replays the move when you let go of a slider, with a loop toggle and Undo.
 - 2026-12-18: G22 done: dead enemies play their death clip and dissolve, and the last kill of a wave is in slow motion.
+- 2026-12-19: G44 and G45 done: ultimate reactions wait until it ends; the four ultimates play Star Rail's clips and cameras. Owner: use Star Rail assets and names everywhere; G46 and G47 next.

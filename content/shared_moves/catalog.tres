@@ -56,10 +56,10 @@ id = &"welt_ultimate"
 display_name = "Welt: ultimate"
 moment = &"ultimate"
 weapon = &"staff"
-source = "welt/Ani_Ultimate"
+source = "welt/Ani_Skill03_Full"
 source_body = &"standard"
 body_types = PackedStringArray("standard")
-note = "Ultimate."
+note = "The full Star Rail ultimate body clip (about 8 s; the hero's own skin plays it after Ani_Skill03_Ready, with its recorded camera)."
 
 [sub_resource type="Resource" id="Resource_welt_light_hit"]
 script = ExtResource("2_move")
@@ -222,11 +222,11 @@ id = &"saber_ultimate"
 display_name = "Saber: ultimate sword strike"
 moment = &"ultimate"
 weapon = &"two_handed_sword"
-source = "saber/Ani_Skill03"
+source = "saber/Ani_Skill03_Full"
 source_body = &"slim"
 body_types = PackedStringArray("slim")
 no_root_motion = true
-note = "Ultimate sword strike."
+note = "The full Star Rail ultimate body clip (about 8 s; the hero's own skin plays it after Ani_Skill03_Ready, with its recorded camera)."
 
 [sub_resource type="Resource" id="Resource_saber_light_hit"]
 script = ExtResource("2_move")
@@ -394,11 +394,11 @@ id = &"archer_ultimate"
 display_name = "Archer: ultimate"
 moment = &"ultimate"
 weapon = &"dual_blades"
-source = "archer/Ani_Skill03"
+source = "archer/Ani_Skill03_Full"
 source_body = &"standard"
 body_types = PackedStringArray("standard")
 no_root_motion = true
-note = "Ultimate."
+note = "The full Star Rail ultimate body clip (about 8 s; the hero's own skin plays it after Ani_Skill03_Ready, with its recorded camera)."
 
 [sub_resource type="Resource" id="Resource_archer_light_hit"]
 script = ExtResource("2_move")
@@ -567,11 +567,11 @@ id = &"mydei_ultimate"
 display_name = "Mydei: ultimate"
 moment = &"ultimate"
 weapon = &"none"
-source = "mydei/Ani_Skill22"
+source = "mydei/Ani_Skill03_Full"
 source_body = &"standard"
 body_types = PackedStringArray("standard")
 in_place = true
-note = "Ultimate."
+note = "The full Star Rail ultimate body clip (about 8 s; the hero's own skin plays it after Ani_Skill03_Ready, with its recorded camera)."
 
 [sub_resource type="Resource" id="Resource_mydei_light_hit"]
 script = ExtResource("2_move")

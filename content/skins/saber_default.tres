@@ -12,6 +12,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/saber_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/saber_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/saber_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Resource" path="res://content/presentation/camera/tracks/saber_ultimate.tres" id="ult_cam"]
 
 [resource]
 script = ExtResource("script")
@@ -23,7 +24,7 @@ toon_preset = ExtResource("toon")
 tint_model = false
 anim_idle = &"imported/Ani_StandBy"
 anim_attack = &"imported/Ani_Skill01"
-anim_ultimate = &"imported/Ani_Skill03"
+anim_ultimate = &"imported/Ani_Skill03_Full"
 anim_hit = &"imported/Ani_Hit_L"
 anim_defeat = &"imported/Ani_Die"
 weapon_scene = ExtResource("w_sword")
@@ -45,7 +46,7 @@ move_anims = {
 &"saber_basic": [&"imported/Ani_Skill01"],
 &"saber_light": [&"imported/Ani_MazeSkill01"],
 &"saber_heavy": [&"imported/Ani_Skill02"],
-&"saber_ultimate": [&"imported/Ani_Skill03"],
+&"saber_ultimate": [&"imported/Ani_Skill03_Full"],
 &"saber_assist": [&"imported/Ani_MazeAttack01"],
 &"saber_signature": [&"imported/Ani_Skill01_V2"],
 &"saber_support": [&"imported/Ani_Skill01_Ready"]
@@ -59,6 +60,12 @@ move_effect_styles = {
 &"saber_light": ExtResource("st_light"),
 &"saber_heavy": ExtResource("st_heavy"),
 &"saber_ultimate": ExtResource("st_ultimate")
+}
+clip_cameras = {
+&"imported/Ani_Skill03_Full": ExtResource("ult_cam")
+}
+clip_ends = {
+&"imported/Ani_Skill03_Full": 3.9
 }
 timelines = {
 &"saber_light": ExtResource("tl_light"),

@@ -21,6 +21,29 @@ static func short_rate(full_seconds: float, short_seconds: float) -> float:
 	return maxf(full_seconds / short_seconds, 1.0) if short_seconds > 0.0 else 1.0
 
 
+## True for an event of a hero's ultimate that waits until the ultimate is over: what its blows caused.
+static func plays_after(ev: BattleEvent) -> bool:
+	match ev.type:
+		BattleEvent.Type.UNIT_DEFEATED, BattleEvent.Type.LAYERS_BROKEN, BattleEvent.Type.BOSS_BREAK, BattleEvent.Type.SUPPORT_CHARGED:
+			return true
+		BattleEvent.Type.STATUS_APPLIED, BattleEvent.Type.STATUS_EXPIRED:
+			# A buff on the party is the ultimate's own; an enemy's shield used up by a blow breaks after it.
+			return ev.target != null and not ev.target.is_party()
+	return false
+
+
+## True for an event that is no part of the ultimate any more: it has to be over before this one plays.
+## Not STATUS_EXPIRED: a blow that uses up a shield sends one in the middle of the ultimate.
+static func closes(ev: BattleEvent) -> bool:
+	return ev.type in [
+		BattleEvent.Type.ACTION_USED, BattleEvent.Type.SUPPORT_FIRED, BattleEvent.Type.TURN_STARTED,
+		BattleEvent.Type.TURN_SKIPPED, BattleEvent.Type.FOLLOW_UP_TURN, BattleEvent.Type.SWAPPED,
+		BattleEvent.Type.BOSS_PHASE_STARTED, BattleEvent.Type.BOSS_TELEGRAPH, BattleEvent.Type.ENEMY_ENTERED,
+		BattleEvent.Type.STATUS_TICKED, BattleEvent.Type.LAYERS_REFILLED,
+		BattleEvent.Type.DOT_TICK, BattleEvent.Type.BATTLE_ENDED,
+	]
+
+
 func setup(clock: BattleClock) -> void:
 	_clock = clock
 	layer = LAYER

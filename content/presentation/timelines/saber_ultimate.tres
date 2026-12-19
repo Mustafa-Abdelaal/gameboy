@@ -6,111 +6,192 @@
 
 [sub_resource type="Resource" id="beat_0"]
 script = ExtResource("2")
-name = &"gather"
+name = &"windup"
 start_frame = 0
-end_frame = 110
+end_frame = 60
 color = Color(0.9, 0.55, 0.2, 1)
 
 [sub_resource type="Resource" id="beat_1"]
 script = ExtResource("2")
-name = &"crescents"
-start_frame = 110
-end_frame = 230
+name = &"slashes"
+start_frame = 60
+end_frame = 158
 color = Color(0.6, 0.35, 0.8, 1)
 
 [sub_resource type="Resource" id="beat_2"]
 script = ExtResource("2")
-name = &"eye"
-start_frame = 230
-end_frame = 275
+name = &"excalibur"
+start_frame = 158
+end_frame = 257
 color = Color(0.9, 0.25, 0.25, 1)
 
 [sub_resource type="Resource" id="beat_3"]
 script = ExtResource("2")
-name = &"scatter"
-start_frame = 275
-end_frame = 360
+name = &"aftermath"
+start_frame = 257
+end_frame = 287
 color = Color(0.9, 0.8, 0.3, 1)
 
 [sub_resource type="Resource" id="beat_4"]
 script = ExtResource("2")
+name = &"follow"
+start_frame = 287
+end_frame = 332
+color = Color(0.5, 0.6, 0.7, 1)
+
+[sub_resource type="Resource" id="beat_5"]
+script = ExtResource("2")
 name = &"return"
-start_frame = 360
-end_frame = 560
+start_frame = 332
+end_frame = 347
 color = Color(0.4, 0.5, 0.6, 1)
 
 [sub_resource type="Resource" id="cue_0"]
 script = ExtResource("3")
-frame = -275
+frame = -257
 kind = &"charge"
 scope = 0
 
 [sub_resource type="Resource" id="cue_1"]
 script = ExtResource("3")
-frame = -275
+frame = -257
 kind = &"takeover"
 scope = 0
 
 [sub_resource type="Resource" id="cue_2"]
 script = ExtResource("3")
-frame = -275
+frame = -257
 kind = &"camera_move"
 scope = 0
 name = &"ult_face"
 
+[sub_resource type="Resource" id="cue_3"]
+script = ExtResource("3")
+frame = -257
+kind = &"clip"
+scope = 0
+name = &"imported/Ani_Skill03_Ready"
+
+[sub_resource type="Resource" id="cue_4"]
+script = ExtResource("3")
+frame = -257
+kind = &"vfx"
+scope = 0
+name = &"saber_ult_gather"
+place = 1
+
 [sub_resource type="Resource" id="cue_5"]
 script = ExtResource("3")
-frame = -225
+frame = -257
+kind = &"sfx"
+scope = 0
+name = &"saber_ult_gather"
+
+[sub_resource type="Resource" id="cue_6"]
+script = ExtResource("3")
+frame = -197
+kind = &"clip"
+scope = 0
+name = &"imported/Ani_Skill03_Full"
+
+[sub_resource type="Resource" id="cue_7"]
+script = ExtResource("3")
+frame = -197
 kind = &"camera_move"
 scope = 0
 name = &"ult_sweep"
 
-[sub_resource type="Resource" id="cue_6"]
+[sub_resource type="Resource" id="cue_8"]
 script = ExtResource("3")
-frame = -225
+frame = -197
 kind = &"burst"
 scope = 0
 
-[sub_resource type="Resource" id="cue_7"]
-script = ExtResource("3")
-frame = -225
-kind = &"overlay"
-scope = 0
-name = &"in"
-
-[sub_resource type="Resource" id="cue_8"]
-script = ExtResource("3")
-frame = -225
-kind = &"banner"
-scope = 0
-name = &"in"
-
 [sub_resource type="Resource" id="cue_9"]
 script = ExtResource("3")
-frame = -155
+frame = -197
 kind = &"overlay"
 scope = 0
-name = &"out"
+name = &"in"
 
 [sub_resource type="Resource" id="cue_10"]
 script = ExtResource("3")
-frame = -155
+frame = -197
 kind = &"banner"
 scope = 0
-name = &"out"
+name = &"in"
 
 [sub_resource type="Resource" id="cue_11"]
 script = ExtResource("3")
 frame = -155
-kind = &"swing"
+kind = &"overlay"
 scope = 0
+name = &"out"
 
 [sub_resource type="Resource" id="cue_12"]
 script = ExtResource("3")
 frame = -155
+kind = &"banner"
+scope = 0
+name = &"out"
+
+[sub_resource type="Resource" id="cue_13"]
+script = ExtResource("3")
+frame = -93
+kind = &"swing"
+scope = 0
+
+[sub_resource type="Resource" id="cue_14"]
+script = ExtResource("3")
+frame = -6
 kind = &"camera_move"
 scope = 0
 name = &"ult_impact"
+
+[sub_resource type="Resource" id="cue_15"]
+script = ExtResource("3")
+frame = -99
+kind = &"vfx"
+scope = 0
+name = &"saber_ult_crescents"
+place = 2
+
+[sub_resource type="Resource" id="cue_16"]
+script = ExtResource("3")
+frame = -99
+kind = &"sfx"
+scope = 0
+name = &"saber_ult_crescents"
+
+[sub_resource type="Resource" id="cue_17"]
+script = ExtResource("3")
+frame = -27
+kind = &"vfx"
+scope = 0
+name = &"saber_ult_eye"
+place = 2
+
+[sub_resource type="Resource" id="cue_18"]
+script = ExtResource("3")
+frame = -27
+kind = &"sfx"
+scope = 0
+name = &"saber_ult_eye"
+
+[sub_resource type="Resource" id="cue_19"]
+script = ExtResource("3")
+frame = 0
+kind = &"vfx"
+scope = 0
+name = &"saber_ult_scatter"
+place = 2
+
+[sub_resource type="Resource" id="cue_20"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 0
+name = &"saber_ult_scatter"
 
 [sub_resource type="Resource" id="cue_21"]
 script = ExtResource("3")
@@ -145,84 +226,24 @@ scope = 1
 
 [sub_resource type="Resource" id="cue_26"]
 script = ExtResource("3")
-frame = 160
+frame = 75
 kind = &"return"
 scope = 2
 
 [sub_resource type="Resource" id="cue_27"]
 script = ExtResource("3")
-frame = 185
+frame = 75
 kind = &"camera_shot"
 scope = 2
 name = &"idle"
 
-[sub_resource type="Resource" id="s_gather"]
-script = ExtResource("3")
-frame = -275
-kind = &"vfx"
-scope = 0
-name = &"saber_ult_gather"
-place = 1
-
-[sub_resource type="Resource" id="s_gather_s"]
-script = ExtResource("3")
-frame = -275
-kind = &"sfx"
-scope = 0
-name = &"saber_ult_gather"
-
-[sub_resource type="Resource" id="s_crescents"]
-script = ExtResource("3")
-frame = -165
-kind = &"vfx"
-scope = 0
-name = &"saber_ult_crescents"
-place = 2
-
-[sub_resource type="Resource" id="s_crescents_s"]
-script = ExtResource("3")
-frame = -165
-kind = &"sfx"
-scope = 0
-name = &"saber_ult_crescents"
-
-[sub_resource type="Resource" id="s_eye"]
-script = ExtResource("3")
-frame = -45
-kind = &"vfx"
-scope = 0
-name = &"saber_ult_eye"
-place = 2
-
-[sub_resource type="Resource" id="s_eye_s"]
-script = ExtResource("3")
-frame = -45
-kind = &"sfx"
-scope = 0
-name = &"saber_ult_eye"
-
-[sub_resource type="Resource" id="s_scatter"]
-script = ExtResource("3")
-frame = 0
-kind = &"vfx"
-scope = 0
-name = &"saber_ult_scatter"
-place = 2
-
-[sub_resource type="Resource" id="s_scatter_s"]
-script = ExtResource("3")
-frame = 0
-kind = &"sfx"
-scope = 0
-name = &"saber_ult_scatter"
-
 [resource]
 script = ExtResource("1")
 id = &"saber_ultimate"
-fps = 100
-contact_frame = 275
+fps = 60
+contact_frame = 257
 fallback_hit_gap_frames = 25
 hits_in_turn = true
 hits_in_rounds = true
-beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("s_gather"), SubResource("s_gather_s"), SubResource("s_crescents"), SubResource("s_crescents_s"), SubResource("s_eye"), SubResource("s_eye_s"), SubResource("s_scatter"), SubResource("s_scatter_s"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27")])
+beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27")])

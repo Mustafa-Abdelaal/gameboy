@@ -11,6 +11,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/archer_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/archer_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/archer_ultimate.tres" id="tl_ult"]
+[ext_resource type="Resource" path="res://content/presentation/camera/tracks/archer_ultimate.tres" id="ult_cam"]
 
 [resource]
 script = ExtResource("script")
@@ -22,7 +23,7 @@ tint_model = false
 toon_preset = ExtResource("toon")
 anim_idle = &"imported/Ani_StandBy"
 anim_attack = &"imported/Ani_Skill01"
-anim_ultimate = &"imported/Ani_Skill03"
+anim_ultimate = &"imported/Ani_Skill03_Full"
 anim_hit = &"imported/Ani_Hit_L"
 anim_defeat = &"imported/Ani_Die"
 moments = {
@@ -44,7 +45,7 @@ move_anims = {
 &"archer_basic": [&"imported/Ani_Skill01"],
 &"archer_light": [&"imported/Ani_MazeAttack01"],
 &"archer_heavy": [&"imported/Ani_Skill02"],
-&"archer_ultimate": [&"imported/Ani_Skill03"],
+&"archer_ultimate": [&"imported/Ani_Skill03_Full"],
 &"archer_assist": [&"imported/Ani_MazeSkill01"],
 &"archer_signature": [&"imported/Ani_Skill02"],
 &"archer_support": [&"imported/Ani_Skill01_Ready"]
@@ -58,6 +59,12 @@ move_effect_styles = {
 &"archer_light": ExtResource("st_light"),
 &"archer_heavy": ExtResource("st_heavy"),
 &"archer_ultimate": ExtResource("st_ult")
+}
+clip_cameras = {
+&"imported/Ani_Skill03_Full": ExtResource("ult_cam")
+}
+clip_ends = {
+&"imported/Ani_Skill03_Full": 5.6
 }
 timelines = {
 &"archer_light": ExtResource("tl_light"),

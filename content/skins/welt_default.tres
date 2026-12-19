@@ -13,6 +13,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/welt_ultimate.tres" id="tl_ult"]
 [ext_resource type="Resource" path="res://content/presentation/toon/welt_toon.tres" id="toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/hsr/heroes/welt.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/camera/tracks/welt_ultimate.tres" id="ult_cam"]
 
 [resource]
 script = ExtResource("script")
@@ -24,7 +25,7 @@ tint_model = false
 toon_preset = ExtResource("toon")
 anim_idle = &"imported/Ani_StandBy"
 anim_attack = &"imported/Ani_Skill01"
-anim_ultimate = &"imported/Ani_Ultimate"
+anim_ultimate = &"imported/Ani_Skill03_Full"
 anim_hit = &"imported/Ani_Hit_L"
 anim_defeat = &"imported/Ani_Die"
 moments = {
@@ -43,7 +44,7 @@ move_anims = {
 &"welt_basic": [&"imported/Ani_Skill01"],
 &"welt_light": [&"imported/Ani_Skill02"],
 &"welt_heavy": [&"imported/Ani_MazeSkill01"],
-&"welt_ultimate": [&"imported/Ani_Ultimate"],
+&"welt_ultimate": [&"imported/Ani_Skill03_Full"],
 &"welt_assist": [&"imported/Ani_MazeAttack01"],
 &"welt_signature": [&"imported/Ani_Skill02"],
 &"welt_support": [&"imported/Ani_Skill01_Ready"]
@@ -74,6 +75,12 @@ move_effect_styles = {
 &"welt_light": ExtResource("st_light"),
 &"welt_heavy": ExtResource("st_heavy"),
 &"welt_ultimate": ExtResource("st_ult")
+}
+clip_cameras = {
+&"imported/Ani_Skill03_Full": ExtResource("ult_cam")
+}
+clip_ends = {
+&"imported/Ani_Skill03_Full": 7.5
 }
 timelines = {
 &"welt_light": ExtResource("tl_light"),

@@ -286,21 +286,37 @@
       "source_animation": "Ani_Skill03_End",
       "source_file": "reports/port_pack/welt_ult/src_extra_converted.glb"
     },
-    "Ani_Skill03_Ready": {
-      "imported": "2026-12-14",
+    "Ani_Skill03_Full": {
+      "imported": "2026-12-19",
       "library": "imported",
       "options": {
-        "anim": "Ani_Skill03_Ready",
-        "bonemap": "res://reports/port_pack/welt/Anim_converted_bonemap.json",
+        "anim": "Ani_Skill03_Full",
+        "bonemap": "res://reports/port_pack/welt_ult/Welt_converted_bonemap.json",
         "exclude-bones": "ClothBack",
         "fingers": "1",
         "fps": "60.0",
         "library": "imported",
         "no-clearance": "1"
       },
-      "redo": "tools/anim/import_clip.sh welt \"reports/port_pack/welt/anim_converted.glb\" --name Ani_Skill03_Ready --library imported --bonemap res://reports/port_pack/welt/Anim_converted_bonemap.json --anim Ani_Skill03_Ready --fingers --fps 60.0 --no-clearance --exclude-bones ClothBack",
+      "redo": "tools/anim/import_clip.sh welt \"reports/port_pack/welt_ult/welt_converted.glb\" --name Ani_Skill03_Full --library imported --bonemap res://reports/port_pack/welt_ult/Welt_converted_bonemap.json --anim Ani_Skill03_Full --fingers --fps 60.0 --no-clearance --exclude-bones ClothBack",
+      "source_animation": "Ani_Skill03_Full",
+      "source_file": "reports/port_pack/welt_ult/welt_converted.glb"
+    },
+    "Ani_Skill03_Ready": {
+      "imported": "2026-12-19",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill03_Ready",
+        "bonemap": "res://reports/port_pack/welt_ult/Welt_converted_bonemap.json",
+        "exclude-bones": "ClothBack",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1"
+      },
+      "redo": "tools/anim/import_clip.sh welt \"reports/port_pack/welt_ult/welt_converted.glb\" --name Ani_Skill03_Ready --library imported --bonemap res://reports/port_pack/welt_ult/Welt_converted_bonemap.json --anim Ani_Skill03_Ready --fingers --fps 60.0 --no-clearance --exclude-bones ClothBack",
       "source_animation": "Ani_Skill03_Ready",
-      "source_file": "reports/port_pack/welt/anim_converted.glb"
+      "source_file": "reports/port_pack/welt_ult/welt_converted.glb"
     },
     "Ani_Skill03_Start": {
       "imported": "2026-12-14",

@@ -58,6 +58,8 @@ var _generation := 0
 var _choosing := false
 ## The defeat in the batch being played that ends the wave (null = none): it gets the kill move.
 var _wave_ender: BattleEvent
+var _ult: BattleEvent  # the ACTION_USED of a hero's ultimate that is not over yet, else null
+var _after_ult: Array[BattleEvent] = []  # what its blows caused: plays once it is over
 var _selected_skill: MoveData
 var _selected_target: Combatant
 var _lunging: CombatantView
@@ -757,6 +759,8 @@ func _stop_move() -> void:
 	_cues.clear()
 	_takeover.stop()
 	_pace.end()
+	_ult = null
+	_after_ult.clear()
 	fx.ult_overlay_out()
 	fx.ult_banner_out()
 	if not _hud_was_visible.is_empty():
@@ -1200,10 +1204,21 @@ func _play(events: Array[BattleEvent]) -> void:
 	_clear_rings()
 	_wave_ender = _wave_ending_defeat(events)
 	for ev in events:
+		if _ult != null:
+			if UltimatePace.plays_after(ev):
+				_after_ult.append(ev)
+				continue
+			if UltimatePace.closes(ev):
+				await _finish_ultimate()
+				if gen != _generation:
+					return
 		await _present(ev)
 		if gen != _generation:
 			return
 	await _drain_hits()
+	if gen != _generation:
+		return
+	await _finish_ultimate()
 	if gen != _generation:
 		return
 	end_takeover()  # also a move with no blow (a heal), or one cut short
@@ -1226,6 +1241,56 @@ func _play(events: Array[BattleEvent]) -> void:
 	if _fire_queued():
 		return
 	_next_turn()
+
+
+## Waits until a hero's ultimate is completely over (every cue run, the attacker's clip and the camera
+## done, the lights and HUD back), then plays what its blows caused, all at once.
+func _finish_ultimate() -> void:
+	if _ult == null:
+		return
+	var gen := _generation
+	await _drain_hits()
+	if gen != _generation:
+		return
+	var view: CombatantView = views.get(_ult.source.key)
+	var clip := view.ultimate_clip() if view != null else &""  # a `clip` cue may have changed it
+	# Up to the clip's end in the skin (SkinData.clip_ends): the still tail of a Star Rail clip is skipped.
+	if clip != &"" and view.clip_position(clip) < view.clip_end(clip):
+		await _wait(view.clip_end(clip) - view.clip_position(clip))
+	# Not is_blending(): a camera move started mid-blend leaves it true for good. A blend back runs
+	# out during the fade below.
+	while gen == _generation and _director.is_moving():
+		await get_tree().process_frame
+	if gen != _generation:
+		return
+	var lit := _takeover.is_on()
+	end_takeover()
+	if lit:
+		var data := config.ultimate_takeover
+		await _wait(maxf(data.fade_seconds, data.lighting.blend_out_seconds if data.lighting != null else 0.0))
+		if gen != _generation:
+			return
+	var caused := _after_ult.duplicate()
+	_after_ult.clear()
+	_ult = null
+	await _play_together(caused)
+
+
+## Plays `events` at the same time and returns when the last one is done.
+func _play_together(events: Array[BattleEvent]) -> void:
+	var gen := _generation
+	var left := [events.size()]
+	for ev in events:
+		if ev == _wave_ender and not _autoplaying:
+			_clock.punch(config.kill_slow_scale, config.kill_slow_time)  # its blow landed inside the ultimate
+		_present_counted(ev, left)
+	while left[0] > 0 and gen == _generation:
+		await get_tree().process_frame
+
+
+func _present_counted(ev: BattleEvent, left: Array) -> void:
+	await _present(ev)
+	left[0] -= 1
 
 
 ## If an ultimate was queued while events played, plays it now. True if it did.
@@ -1324,6 +1389,8 @@ func _present(ev: BattleEvent) -> void:
 					fx.ultimate(_style_for(ev.source, ev.move), uv.global_position, uv.chest_position())
 			if timeline == null or not timeline.hits_in_turn:  # else it is a cue of the opening
 				_sfx_swing(ev)
+			if is_ult and ev.source.is_party():
+				_ult = ev
 			if is_ult and ev.source.is_party() and not fx.fast:
 				_pace.begin(ev.source.key, timeline, config.ultimate_takeover)
 			if timeline != null:
@@ -1780,7 +1847,7 @@ func _sfx_hurt(ev: BattleEvent) -> void:
 
 ## The blow that drops the wave's last enemy lands in slow motion. Not while autoplaying.
 func _kill_slow(ev: BattleEvent) -> void:
-	if _wave_ender != null and ev.target == _wave_ender.target and ev.value <= 0 and not _autoplaying:
+	if _ult == null and _wave_ender != null and ev.target == _wave_ender.target and ev.value <= 0 and not _autoplaying:
 		_clock.punch(config.kill_slow_scale, config.kill_slow_time)
 
 
@@ -1876,7 +1943,9 @@ func _hit_stop(ev: BattleEvent, move: MoveData, forced_tier := -1) -> void:
 ## The feedback tier of one landed hit (kill, ultimate, crit, heavy or light).
 func _hit_tier(ev: BattleEvent, move: MoveData) -> FeedbackLibrary.Tier:
 	var kind_is := func(kind: MoveData.Kind) -> bool: return move != null and move.kind == kind
-	return config.feedback.tier_for(ev.value <= 0, kind_is.call(MoveData.Kind.ULTIMATE), ev.is_crit, kind_is.call(MoveData.Kind.HEAVY), ev.hit_tier)
+	# A kill inside a hero's ultimate lands like its other blows: the death waits until the ultimate is over.
+	var in_ult := _ult != null and ev.source == _ult.source and move == _ult.move
+	return config.feedback.tier_for(ev.value <= 0 and not in_ult, kind_is.call(MoveData.Kind.ULTIMATE), ev.is_crit, kind_is.call(MoveData.Kind.HEAVY), ev.hit_tier)
 
 
 ## The skin's own swing (`swing` true) or hit sound for `move`, or empty for the defaults.

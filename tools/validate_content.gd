@@ -114,11 +114,18 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 				model.free()
 		if skin.toon_preset != null:
 			out.append_array(_toon_skin_problems(skin))
-		if not skin.moments.is_empty() or not skin.recover_clips.is_empty():
+		var timeline_clips := _timeline_clips(skin)
+		if not skin.moments.is_empty() or not skin.recover_clips.is_empty() or not skin.clip_cameras.is_empty() \
+				or not skin.clip_ends.is_empty() or not timeline_clips.is_empty():
 			var clips := _model_clips(skin)
 			var has_clip := (func(clip: StringName) -> bool: return clips.has(clip)) if skin.model_scene != null else Callable()
-			for p in skin.moment_problems(has_clip) + skin.recover_problems(has_clip):
+			for p in skin.moment_problems(has_clip) + skin.recover_problems(has_clip) + skin.clip_camera_problems(has_clip) \
+					+ skin.clip_end_problems(has_clip):
 				out.append("skin %s: %s" % [skin.id, p])
+			if has_clip.is_valid():
+				for clip in timeline_clips:
+					if not has_clip.call(clip):
+						out.append("skin %s: a timeline clip cue names %s, which the model does not have" % [skin.id, clip])
 		for key in skin.move_effect_styles:
 			if not skin.move_effect_styles[key] is EffectStyle:
 				out.append("skin %s: move_effect_styles[%s] is not an EffectStyle" % [skin.id, key])
@@ -243,6 +250,19 @@ func _fit_exempt_problems(lim: FitLimits, profiles: Array) -> Array[String]:
 						if bone_name.matchn(pat):
 							out.append("fit limits %s: body_exempt pattern '%s' for %s matches the body bone %s (%s)" % [lim.id, pat, cid, bone_name, h])
 		model.free()
+	return out
+
+
+## The clips the `clip` cues of the skin's own timelines play.
+func _timeline_clips(skin: SkinData) -> Array[StringName]:
+	var out: Array[StringName] = []
+	for key in skin.timelines:
+		var timeline := skin.timelines[key] as MoveTimeline
+		if timeline == null:
+			continue
+		for cue in timeline.cues:
+			if cue != null and cue.kind == &"clip" and not cue.name.is_empty() and not out.has(cue.name):
+				out.append(cue.name)
 	return out
 
 

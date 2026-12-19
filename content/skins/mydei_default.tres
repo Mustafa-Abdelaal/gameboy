@@ -11,6 +11,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/mydei_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/mydei_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/mydei_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Resource" path="res://content/presentation/camera/tracks/mydei_ultimate.tres" id="ult_cam"]
 
 [resource]
 script = ExtResource("script")
@@ -22,7 +23,7 @@ toon_preset = ExtResource("toon")
 tint_model = false
 anim_idle = &"imported/Ani_StandBy"
 anim_attack = &"imported/Ani_Skill01"
-anim_ultimate = &"imported/Ani_Skill22"
+anim_ultimate = &"imported/Ani_Skill03_Full"
 anim_hit = &"imported/Ani_Hit_L"
 anim_defeat = &"imported/Ani_Die"
 moments = {
@@ -41,7 +42,7 @@ move_anims = {
 &"mydei_basic": [&"imported/Ani_Skill01"],
 &"mydei_light": [&"imported/Ani_MazeAttack01"],
 &"mydei_heavy": [&"imported/Ani_Skill02"],
-&"mydei_ultimate": [&"imported/Ani_Skill22"],
+&"mydei_ultimate": [&"imported/Ani_Skill03_Full"],
 &"mydei_assist": [&"imported/Ani_MazeSkill01"],
 &"mydei_signature": [&"imported/Ani_Strike"],
 &"mydei_support": [&"imported/Ani_Skill01_Ready"]
@@ -55,6 +56,12 @@ move_effect_styles = {
 &"mydei_light": ExtResource("st_light"),
 &"mydei_heavy": ExtResource("st_heavy"),
 &"mydei_ultimate": ExtResource("st_ultimate")
+}
+clip_cameras = {
+&"imported/Ani_Skill03_Full": ExtResource("ult_cam")
+}
+clip_ends = {
+&"imported/Ani_Skill03_Full": 5.85
 }
 timelines = {
 &"mydei_light": ExtResource("tl_light"),

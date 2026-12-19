@@ -399,6 +399,8 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			actor.set_trail(true)
 		&"trail_off":
 			actor.set_trail(false)
+		&"clip":
+			_clip_cue(cue, ev, actor)
 		_:
 			if not _warned.has(cue.kind):
 				_warned[cue.kind] = true
@@ -456,8 +458,27 @@ func _open(cue: TimelineCue, ev: BattleEvent, actor: CombatantView) -> void:
 			_b.begin_takeover(actor)
 
 
-## Plays the rig's move `cue.name` on the camera, aimed like a camera_shot cue. An unknown name warns once and is skipped.
+## Plays the attacker's clip `cue.name` now. When the skin links a recorded camera to it (SkinData.clip_cameras)
+## the camera follows the clip frame by frame until it ends; otherwise the timeline's camera moves stay in charge.
+func _clip_cue(cue: TimelineCue, ev: BattleEvent, actor: CombatantView) -> void:
+	if not actor.play_now(cue.name):
+		var warned_key := "clip %s" % cue.name
+		if not _warned.has(warned_key):
+			_warned[warned_key] = true
+			push_warning("move timeline: clip cue names %s, which %s's model does not have, skipped" % [cue.name, ev.source.key])
+		return
+	var track: CameraTrack = ev.source.skin.clip_camera(cue.name) if ev.source.skin != null else null
+	if track != null:
+		_b._director.play_track(track, actor.model_frame(), actor.clip_position.bind(cue.name), actor.set_clip_offset)
+
+
+## Plays the rig's move `cue.name` on the camera, aimed like a camera_shot cue. An unknown name warns once and is
+## skipped. While a recorded camera plays the move waits for its end (the latest one wins), so a track that
+## stops early (CameraTrack.end_frame) hands over to the timeline's own camera even when the clip runs late.
 func _camera_move(cue: TimelineCue, ev: BattleEvent) -> void:
+	if _b._director.is_tracking():
+		_b._director.after_track(_camera_move.bind(cue, ev))
+		return
 	var rig: CameraRig = _b._director.rig
 	var move: CameraMove = rig.move(cue.name) if rig != null else null
 	if move == null:

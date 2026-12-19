@@ -14,7 +14,7 @@ func test_the_timeline_is_valid_and_lands_each_round_together() -> void:
 	assert_array(timeline.validate()).is_empty()
 	assert_array(timeline.warnings()).is_empty()
 	assert_bool(timeline.hits_in_turn and timeline.hits_in_rounds).is_true()
-	assert_float(CuePlayer.seconds(timeline.fallback_hit_gap_frames, timeline.fps)).is_equal_approx(0.25, 0.001)
+	assert_float(CuePlayer.seconds(timeline.fallback_hit_gap_frames, timeline.fps)).is_equal_approx(0.416667, 0.001)  # the gap between the Star Rail clip's hit marks
 
 
 func test_every_named_effect_and_sound_of_his_timelines_exists() -> void:

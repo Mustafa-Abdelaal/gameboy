@@ -60,6 +60,14 @@ extends Resource
 ## Own clips per move: move id -> Array of clip names. The index is the hit
 ## (0 = the action start, 1 = the second hit...); the last entry repeats.
 @export var move_anims: Dictionary = {}
+## Recorded cameras that go with a clip: clip name -> CameraTrack (a Star Rail ultimate camera,
+## content/presentation/camera/tracks/). A timeline `clip` cue that plays the clip plays the camera with it.
+@export var clip_cameras: Dictionary = {}
+## Where a clip's real motion ends: clip name -> seconds into the clip. The fighter goes on to what
+## follows (its recover clip, the idle) there instead of at the clip's last frame, with the usual clip
+## switch fade. For clips that end in seconds of standing still, or fly the body off screen (a Star Rail
+## ultimate). A clip not listed plays to its end.
+@export var clip_ends: Dictionary = {}
 ## Own sounds (keys of content/audio/audio.tres). move id -> sound key played when that move starts
 ## (replaces the default swing / ultimate blast), move id -> sound key played on each hit (replaces
 ## the attack-style sound and the light / heavy impact; a crit still adds its own). Empty = defaults.
@@ -132,6 +140,51 @@ func recover_clip(clip: StringName) -> StringName:
 	if out == null:
 		out = recover_clips.get(String(clip))
 	return StringName(out) if out != null else &""
+
+
+## The recorded camera linked to `clip` (see `clip_cameras`), or null.
+func clip_camera(clip: StringName) -> CameraTrack:
+	var out = clip_cameras.get(clip)
+	if out == null:
+		out = clip_cameras.get(String(clip))
+	return out as CameraTrack
+
+
+## Problems with `clip_cameras`: an entry that is not a CameraTrack, a broken track, and a clip `has_clip`
+## says the model lacks. `has_clip` as in moment_problems().
+func clip_camera_problems(has_clip: Callable = Callable()) -> Array[String]:
+	var out: Array[String] = []
+	for key in clip_cameras:
+		var track := clip_cameras[key] as CameraTrack
+		if track == null:
+			out.append("clip_cameras[%s]: not a CameraTrack" % key)
+			continue
+		for problem in track.problems():
+			out.append("clip_cameras[%s]: %s" % [key, problem])
+		if has_clip.is_valid() and not has_clip.call(StringName(key)):
+			out.append("clip_cameras[%s]: the model has no clip '%s'" % [key, key])
+	return out
+
+
+## Seconds into `clip` where it hands over to what follows (see `clip_ends`), 0 = it plays to its end.
+func clip_end(clip: StringName) -> float:
+	var out = clip_ends.get(clip)
+	if out == null:
+		out = clip_ends.get(String(clip))
+	return float(out) if out is float or out is int else 0.0
+
+
+## Problems with `clip_ends`: a time that is not a number above 0, and a clip `has_clip` says the model
+## lacks. `has_clip` as in moment_problems().
+func clip_end_problems(has_clip: Callable = Callable()) -> Array[String]:
+	var out: Array[String] = []
+	for key in clip_ends:
+		var at = clip_ends[key]
+		if not (at is float or at is int) or float(at) <= 0.0:
+			out.append("clip_ends[%s]: needs a time above 0 seconds" % key)
+		if has_clip.is_valid() and not has_clip.call(StringName(key)):
+			out.append("clip_ends[%s]: the model has no clip '%s'" % [key, key])
+	return out
 
 
 ## Problems with `recover_clips`: an empty name, a clip that follows itself, and a clip `has_clip`

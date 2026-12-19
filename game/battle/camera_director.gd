@@ -82,6 +82,11 @@ var _move_focus: Combatant
 var _move_facing := Vector3.RIGHT
 ## The shot asked for while a holds_camera move was running (empty = none); the latest one wins.
 var _waiting := Callable()
+# A recorded camera track playing (play_track): the camera follows a clip frame by frame.
+var _track: CameraTrack
+var _track_frame := Transform3D.IDENTITY  # the hero model's transform when the track began
+var _track_clock := Callable()  # () -> seconds into the clip, INF once the clip is over or replaced
+var _track_body := Callable()  # (Vector3) -> moves the hero's body by the track's body offset
 
 
 func setup(cam: Camera3D, camera_rig: CameraRig) -> void:
@@ -101,6 +106,7 @@ func reset() -> void:
 	_kick_age = 0.0
 	_kick_time = 0.0
 	zoom = 0.0
+	_stop_track()
 	_move = null
 	_waiting = Callable()
 	_aim = null
@@ -130,6 +136,7 @@ func blend_to(shot: CameraShot, ctx: Context) -> void:
 
 ## A fixed placement (the old camera when only_actor_visible is off). Cuts.
 func place_fixed(pos: Vector3, look: Vector3, field_of_view: float) -> void:
+	_stop_track()
 	_move = null
 	_waiting = Callable()
 	_shot = null
@@ -139,6 +146,7 @@ func place_fixed(pos: Vector3, look: Vector3, field_of_view: float) -> void:
 
 
 func _start(shot: CameraShot, ctx: Context, cut: bool) -> void:
+	_stop_track()
 	_move = null  # a new shot cancels a move in progress; the blend starts from where the move got to
 	_waiting = Callable()
 	_shot = shot
@@ -238,14 +246,20 @@ func is_blending() -> bool:
 	return _blend_age < _blend_time
 
 
-## True while a camera move is still running its keys (not after the last key).
+## True while a camera move is still running its keys (not after the last key), or a track plays.
 func is_moving() -> bool:
-	return _move != null and not _move_done
+	return _track != null or (_move != null and not _move_done)
 
 
 ## True while the running move keeps the camera: camera_shot cues and turn shots wait for its end.
+## A recorded track always keeps it.
 func is_holding() -> bool:
-	return is_moving() and _move.holds_camera
+	return _track != null or (is_moving() and _move.holds_camera)
+
+
+## True while a recorded camera track (play_track) drives the camera.
+func is_tracking() -> bool:
+	return _track != null
 
 
 # --- Layers ------------------------------------------------------------------
@@ -368,7 +382,9 @@ func _process(delta: float) -> void:
 ## Moves the blend and the layers on by `delta` seconds of game time and sets the camera.
 func advance(delta: float) -> void:
 	_clock += delta
-	if _move != null:
+	if _track != null:
+		_advance_track()
+	elif _move != null:
 		_advance_move(delta)
 	else:
 		_advance_shot(delta)
@@ -467,8 +483,11 @@ func final_pose() -> CameraPose:
 		turn = shake_rotation(_trauma, _clock, rig)
 		move = nudge_offset(_nudge_age, rig.shake_kick_time, _nudge_dir, rig.shake_kick_metres)
 		max_roll = rig.max_total_roll_degrees
-	# A move's keys set their own lens, so the ultimate's zoom waits while one is the base.
-	return compose(_base, sw, move, turn, kick_value(), 0.0 if _move != null else zoom, max_roll)
+	# A move's keys set their own lens, so the ultimate's zoom waits while one is the base. A recorded
+	# track is the whole camera: no zoom and no drift on top (shake and kicks still land).
+	if _track != null:
+		sw = Vector3.ZERO
+	return compose(_base, sw, move, turn, kick_value(), 0.0 if (_move != null or _track != null) else zoom, max_roll)
 
 
 func _apply() -> void:
@@ -477,6 +496,84 @@ func _apply() -> void:
 	var p := final_pose()
 	camera.global_transform = BattleCamera.transform_for(p.position, p.look, p.roll)
 	camera.fov = p.fov
+
+
+# --- Recorded tracks ---------------------------------------------------------
+
+## Plays a recorded camera (a Star Rail ultimate camera) in sync with a clip: every frame the camera
+## takes the track's pose at `clock`'s time (seconds into the clip; INF = the clip is over), placed by
+## `frame` (the hero model's global transform when the clip starts). Cuts in the track stay cuts.
+## `body` (optional) gets the track's body offset each frame and Vector3.ZERO at the end. When the
+## clip ends the camera holds the last pose, or takes what was asked for meanwhile (show_actor waits).
+## Any cut_to, blend_to, place_fixed, reset or play_move stops it. Returns false when it cannot play
+## (no rig, not staged, fast mode, an empty track): the caller keeps its own camera then.
+func play_track(track: CameraTrack, frame: Transform3D, clock: Callable, body := Callable()) -> bool:
+	if rig == null or not staged or fast or track == null or track.frame_count() < 2 or not clock.is_valid():  # tune-ok
+		return false
+	_stop_track()
+	_move = null
+	_waiting = Callable()
+	_shot = null
+	_aim = null
+	_track = track
+	_track_frame = frame
+	_track_clock = clock
+	_track_body = body
+	_jump(track.world_pose(frame, maxf(_clock_time(), 0.0)))
+	_speed = _still()
+	_apply()
+	return true
+
+
+func _clock_time() -> float:
+	var t: Variant = _track_clock.call() if _track_clock.is_valid() else INF
+	return float(t) if t is float or t is int else INF
+
+
+func _advance_track() -> void:
+	var t := _clock_time()
+	if is_inf(t) or t >= _track.duration():
+		_finish_track()
+		return
+	_base = _track.world_pose(_track_frame, t)
+	_to = _base.copy()
+	_from = _base.copy()
+	if _track_body.is_valid():
+		_track_body.call(_track.body_offset_at(t))
+
+
+## The clip is over: hold the track's last pose and hand the camera to whatever waited for it.
+func _finish_track() -> void:
+	var last := _track.world_pose(_track_frame, _track.duration())
+	_stop_track()
+	_shot = null
+	_jump(last)
+	_speed = _still()
+	var waiting := _waiting
+	_waiting = Callable()
+	if waiting.is_valid():
+		waiting.call()
+
+
+## Runs `call` once the recorded track is over (the latest call wins, like a shot that waits), or now when
+## no track plays.
+func after_track(call: Callable) -> void:
+	if _track == null:
+		call.call()
+	else:
+		_waiting = call
+
+
+## Drops a playing track without moving the camera; the body goes back to where it stands.
+func _stop_track() -> void:
+	if _track == null:
+		return
+	var body := _track_body
+	_track = null
+	_track_clock = Callable()
+	_track_body = Callable()
+	if body.is_valid():
+		body.call(Vector3.ZERO)
 
 
 # --- Aiming from the battle --------------------------------------------------
@@ -601,6 +698,7 @@ func play_move(move: CameraMove, actor: Combatant, action: BattleEvent = null, f
 		if key == null:
 			push_warning("camera move: a key is empty, the move is skipped")
 			return
+	_stop_track()
 	_move = null  # a move that is running is replaced
 	_waiting = Callable()
 	_move_actor = actor
@@ -669,6 +767,10 @@ func play_named(move_name: StringName, actor: Combatant, focus_unit: Combatant =
 
 ## Puts a move that is under way on its last key at once (a skipped opening).
 func skip_move() -> void:
+	if _track != null:
+		_finish_track()
+		_apply()
+		return
 	if not is_moving() or _move == null:
 		return
 	_move_age = _move.duration()

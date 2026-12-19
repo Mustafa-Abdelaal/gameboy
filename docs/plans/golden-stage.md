@@ -290,11 +290,13 @@ Goal: you play from start to victory and have nothing left to point at.
 
 Owner, 2026-12-19: the Star Rail heroes are finished assets to build the game around before original characters come later. Use their Star Rail assets wherever possible (ultimate animations and cameras, voices, music, effects, names). This replaces "our own designs" in G29 and G35 to G37, and the skip in G40.
 
-**[~] G44. Reactions wait for the ultimate to end**
+**[x] G44. Reactions wait for the ultimate to end**
+- Done 2026-12-19: reviewed; deaths, breaks and the phase change play together after the ultimate.
 - Who: sonnet/high. Size: medium. Review: yes.
 - Done when: deaths, broken toughness, stagger and the boss's phase change that an ultimate causes all play after the ultimate is over, at normal ultimate-free speed. Damage numbers still pop on each hit.
 
-**[~] G45. The heroes' real Star Rail ultimates**
+**[x] G45. The heroes' real Star Rail ultimates**
+- Done 2026-12-19: Star Rail wind-up, clip and camera for all four. Open: wide shots are bare until G47; Mydei floats (no throne yet) and holds a 2.7 s close-up; his pose pop and backwards knee not looked at.
 - Who: opus/high. Size: large.
 - Done when: each hero's ultimate plays its Star Rail wind-up, body clip and camera clip (Mydei on the right clip), with no long stretch of a hero standing still.
 
