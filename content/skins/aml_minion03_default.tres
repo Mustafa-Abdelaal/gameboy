@@ -4,6 +4,24 @@
 [ext_resource type="PackedScene" path="res://assets/characters/aml_minion03/aml_minion03_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/toon/aml_minion03_toon.tres" id="toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/hsr/enemies/aml_minion03.png" id="portrait_tex"]
+[ext_resource type="Script" path="res://game/content_types/moment_fx.gd" id="mfx"]
+[ext_resource type="PackedScene" path="res://assets/effects/aml_minion03/m3_appear.tscn" id="appear_scene"]
+[ext_resource type="PackedScene" path="res://assets/effects/aml_minion03/m3_death.tscn" id="death_scene"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/aml_minion03_basic.tres" id="tl_basic"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/aml_minion03_heavy.tres" id="tl_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/aml_minion03_special.tres" id="tl_special"]
+
+[sub_resource type="Resource" id="appear"]
+script = ExtResource("mfx")
+scene = ExtResource("appear_scene")
+seconds = 1.5
+sound = &"m3_appear"
+
+[sub_resource type="Resource" id="death"]
+script = ExtResource("mfx")
+scene = ExtResource("death_scene")
+seconds = 2.3
+delay = 0.35
 
 [resource]
 script = ExtResource("script")
@@ -28,7 +46,8 @@ moments = {
 &"hit_right": &"imported/Ani_Hit_HR",
 &"stagger_start": &"imported/Ani_Break_Occur",
 &"stagger_loop": &"imported/Ani_Break_Loop",
-&"stagger_recover": &"imported/Ani_Break_Recover"
+&"stagger_recover": &"imported/Ani_Break_Recover",
+&"defeat_heavy": &"imported/Ani_Die_Fly"
 }
 move_anims = {
 &"aml_minion03_basic": [&"imported/Ani_Skill01"],
@@ -37,19 +56,26 @@ move_anims = {
 &"aml_minion03_special": [&"imported/Ani_Skill04"],
 &"aml_minion03_ultimate": [&"imported/Ani_Skill05"]
 }
+timelines = {
+&"aml_minion03_basic": ExtResource("tl_basic"),
+&"aml_minion03_heavy": ExtResource("tl_heavy"),
+&"aml_minion03_special": ExtResource("tl_special")
+}
+appear_fx = SubResource("appear")
+defeat_fx = SubResource("death")
 move_swing_sounds = {
-&"aml_minion03_basic": &"minion03_attack1",
-&"aml_minion03_light": &"minion03_attack1",
-&"aml_minion03_heavy": &"minion03_attack2",
-&"aml_minion03_special": &"minion03_attack2",
-&"aml_minion03_ultimate": &"minion03_attack2"
+&"aml_minion03_basic": &"m3_cast_pulse",
+&"aml_minion03_light": &"m3_cast_pulse",
+&"aml_minion03_heavy": &"m3_cast_warp",
+&"aml_minion03_special": &"m3_cast_warp",
+&"aml_minion03_ultimate": &"m3_cast_warp"
 }
 move_hit_sounds = {
-&"aml_minion03_basic": &"minion03_hit",
-&"aml_minion03_light": &"minion03_hit",
-&"aml_minion03_heavy": &"minion03_hit",
-&"aml_minion03_special": &"minion03_hit",
-&"aml_minion03_ultimate": &"minion03_hit"
+&"aml_minion03_basic": &"m3_hit_pulse",
+&"aml_minion03_light": &"m3_hit_pulse",
+&"aml_minion03_heavy": &"m3_hit_warp",
+&"aml_minion03_special": &"m3_hit_warp",
+&"aml_minion03_ultimate": &"m3_hit_warp"
 }
 move_voice_sounds = {
 &"aml_minion03_basic": &"minion03_vo_skill01",
@@ -58,6 +84,6 @@ move_voice_sounds = {
 &"aml_minion03_special": &"minion03_vo_skill02",
 &"aml_minion03_ultimate": &"minion03_vo_skill02"
 }
-defeat_sound = &"minion03_die"
+defeat_sound = &"m3_die"
 hurt_sound = &"minion03_hurt"
 hurt_heavy_sound = &"minion03_hurt_heavy"

@@ -544,7 +544,8 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 - Do: `skill01`, `mazeattack01`, `skill02`, `hit` prefabs; basic, light and heavy schedules; his `Skill21` camera clip only if his heavy plays `Ani_Skill21` (check his skin).
 - Done when: as G54, strip `g57-mydei.png`.
 
-**[ ] G58. The two Voidrangers: effects, appear and death**
+**[x] G58. The two Voidrangers: effects, appear and death**
+- Done 2026-12-20: original effects and synthesised sounds per attack, entrance and death.
 - Who: sonnet/medium. Size: medium. Heavy. Needs: G48, G47-5, G47-6, G47-7.
 - Read: their skins, `content/presentation/timelines/enemy_*.tres`, `docs/pipeline/aml-minion03-journey.md`.
 - Do: their skill effects on each of their moves (an enemy timeline per enemy if the shared one can't hold them, set through the skin's `timelines`), the appear effect on their wave entrance, the die effect with the death clip, and `Ani_Die_Fly` when a heavy hit or ultimate kills them.

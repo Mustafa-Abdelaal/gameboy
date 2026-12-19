@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/aml_minion03/m3_cast_warp.tscn" id="m3_cast_warp"]
+[ext_resource type="PackedScene" path="res://assets/effects/aml_minion03/m3_warp.tscn" id="m3_warp"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("m3_cast_warp")
+start = 0
+seconds = 1.2
+attach = 0
+upright = true
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("m3_warp")
+start = 0.42
+seconds = 1
+attach = 1
+upright = true
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1")])

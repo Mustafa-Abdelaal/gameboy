@@ -300,6 +300,37 @@ func _debug_boss_move() -> void:
 			sim._current = unit  # the turn order was already worked out: hand him the first turn
 
 
+## Debug for captures (with `--golden`): `--enemymove=<move id>` gives the first enemy that has the
+## move only that one and the first turn, `--heromove=<move id>` does the same for a hero, and
+## `--enemyhp=<n>` sets every enemy's HP with no shield layers. Sounds print with `--audiolog`.
+func _debug_enemies() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--enemyhp="):
+			for unit in sim.enemies:
+				unit.hp = arg.trim_prefix("--enemyhp=").to_int()
+				unit.layers = 0
+				unit.layers_max = 0
+		elif arg.begins_with("--enemymove="):
+			var id := StringName(arg.trim_prefix("--enemymove="))
+			for unit in sim.enemies:
+				for entry: EnemyMoveEntry in unit.enemy_entries:
+					if entry.move.id == id:
+						unit.enemy_entries.assign([entry])
+						_debug_first_turn(unit, entry.move)
+		elif arg.begins_with("--heromove="):
+			var id := StringName(arg.trim_prefix("--heromove="))
+			for unit in sim.party:
+				for move: MoveData in unit.moves:
+					if move.id == id:
+						_debug_first_turn(unit, move)
+
+
+func _debug_first_turn(unit: Combatant, move: MoveData) -> void:
+	unit.moves.assign([move])
+	unit.action_value = 0.0
+	sim._current = unit  # the turn order was already worked out
+
+
 ## Debug: `--bossfx=<telegraph|retarget|meter|break|miss|phase1|phase2>@<seconds>` plays the boss
 ## events by hand through the normal presentation, then freezes the game that many seconds after the last one starts.
 func _debug_boss_fx(spec: String) -> void:
@@ -866,6 +897,7 @@ func _start_wave() -> void:
 	_director.sim = sim
 	_debug_boss_phase()
 	_debug_boss_move()
+	_debug_enemies()
 	if not _keeps_stage():
 		_apply_stage()
 	_update_wave_label()
@@ -917,6 +949,10 @@ func _start_after_arrival() -> void:
 		_start_opening()
 	else:
 		_director.play_named(config.camera_rig.wave_move, null)
+		if not _fast:
+			for unit in sim.enemies:
+				if unit.skin != null and unit.skin.appear_fx != null:
+					_enter(unit)
 	while _director.is_moving() or (_opening_on and _opening.is_running()):
 		await get_tree().process_frame
 		if gen != _generation:
@@ -949,9 +985,17 @@ func _start_opening() -> void:
 		if unit.is_party():
 			delay = config.opening_hero_delay + config.opening_hero_stagger * heroes
 			heroes += 1
-		_opening.tween_callback(views[unit.key].play_moment.bind(&"entrance")).set_delay(delay)
+		_opening.tween_callback(_enter.bind(unit)).set_delay(delay)
 	_opening.tween_callback(_reveal_hud).set_delay(config.opening_hud_delay)
 	_opening.tween_interval(config.opening_hud_delay + config.opening_hud_slide_time)
+
+
+## A unit's arrival: its entrance clip, plus its skin's appear effect and sound.
+func _enter(unit: Combatant) -> void:
+	views[unit.key].play_moment(&"entrance")
+	if unit.skin != null and unit.skin.appear_fx != null:
+		views[unit.key].play_moment_fx(unit.skin.appear_fx)
+		_sfx(unit.skin.appear_fx.sound)
 
 
 func _reveal_hud() -> void:

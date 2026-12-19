@@ -112,6 +112,10 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 					for p in skin.skirt_physics.chains_outside_root(skeletons[0] as Skeleton3D):
 						out.append("skin %s: skirt physics chain %s ends outside its root bone's subtree" % [skin.id, p])
 				model.free()
+		for moment_fx: MomentFx in [skin.appear_fx, skin.defeat_fx]:
+			if moment_fx != null:
+				for p in moment_fx.validate():
+					out.append("skin %s: %s" % [skin.id, p])
 		if skin.aura != null:
 			for p in skin.aura.validate():
 				out.append("skin %s: %s" % [skin.id, p])
@@ -153,6 +157,9 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 		for own in [skin.defeat_sound, skin.hurt_sound, skin.hurt_heavy_sound]:
 			if not own.is_empty():
 				wanted.append(own)
+		for moment_fx: MomentFx in [skin.appear_fx, skin.defeat_fx]:
+			if moment_fx != null and not moment_fx.sound.is_empty():
+				wanted.append(moment_fx.sound)
 		for table in [skin.move_swing_sounds, skin.move_hit_sounds, skin.move_voice_sounds]:
 			for move_id in table:
 				wanted.append(StringName(table[move_id]))

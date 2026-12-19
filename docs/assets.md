@@ -20,6 +20,7 @@ Never commit assets ripped from other games.
 | `assets/audio/music/menu_grasslands.ogg` | Menu music loop (track "Grasslands" of the JRPG Music Pack 1 Exploration) | https://opengameart.org/content/jrpg-pack-1-exploration | Juhani Junkala (uploaded by pebonius) | CC0 | 2026-12-12 |
 | `assets/audio/sfx/swoosh/*.wav` | Swing and slash whooshes | own synthesis, `tools/make_swoosh_sounds.py` | us | own work | 2026-12-12 |
 | `assets/audio/sfx/flame_reaver/*.wav` | Flame Reaver: casts, hits, hurt and death | own synthesis, `tools/make_boss_sounds.py` | us | own work | 2026-12-19 |
+| `assets/audio/sfx/aml_minion0*/*.wav` | The two Voidrangers: casts, hits, appear and death | own synthesis, `tools/make_minion_sounds.py` | us | own work | 2026-12-20 |
 
 | `assets/characters/alice/alice.glb` and its `alice_*_Diffuse.png` textures | Alice, a Genshin Impact non-playable character model (FBX from the owner's inbox) | Genshin Impact asset rip supplied by the owner | HoYoverse | game asset, personal project | 2026-12-12 |
 | `assets/characters/alice/alice_eyes_Diffuse.png` | Alice's face texture with the closed-eyelid patch made see-through, so her real eyes behind show (`alice_eye_mat.tres`) | made by `tools/pipeline/genshin_eyes.gd` from her face texture | us | project-owned | 2026-12-18 |

@@ -11,6 +11,7 @@ extends Node
 ## Clip mode: `--clip=<sheet.png> --scene=... --autoplay=<n>` records frames of action n
 ## (from the moment it starts until it ends, or --maxframes) and saves one numbered contact
 ## sheet. Extra args: [--step=3] (keep every 3rd frame) [--cells=16] [--cols=4]
+## [--fromstart=1 records from the scene start, no autoplay]
 ## [--maxframes=180] [--cellw=480] [--seed=1] [--skipdraw=0 draws every frame] [--fps=30] [--sync-hit=1] (rehearsal: frame 0 = the first hit landing). Run with `--fixed-fps 30` so frames are deterministic.
 ## Used by tools/capture_clip.sh.
 ##
@@ -373,7 +374,7 @@ func _run_clip(args: Dictionary) -> void:
 		return
 	# Rehearsal clip (B23): `--rehearse=<hero> --rehearse-move=basic --maxframes=N --from=F` records
 	# game frames F to N from the scene start, with no autoplay to wait for.
-	var rehearsal := args.has("rehearse")
+	var rehearsal := args.has("rehearse") or args.has("fromstart")  # fromstart: no autoplay (the opening)
 	var first := int(args.get("from", 0))
 	# Wait for the last autoplayed action to start (the earlier ones run fast, unrecorded).
 	_set_drawing(false)  # nothing is drawn until a frame is kept

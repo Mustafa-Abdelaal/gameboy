@@ -828,6 +828,19 @@ func play_moment(moment: StringName) -> bool:
 	return true
 
 
+## Shows the skin's effect for a moment at the unit's feet, on the view itself so it outlives the body.
+func play_moment_fx(look: MomentFx) -> void:
+	if look == null or look.scene == null:
+		return
+	var holder := Node3D.new()
+	add_child(holder)
+	var tween := holder.create_tween()
+	tween.tween_interval(maxf(look.delay, 0.001))  # tune-ok
+	tween.tween_callback(func() -> void: holder.add_child(look.scene.instantiate()))
+	tween.tween_interval(look.seconds)
+	tween.tween_callback(holder.queue_free)
+
+
 ## Breaks off a one-off moment (a skipped opening) and goes to the idle.
 func settle() -> void:
 	_play_idle()
@@ -1477,6 +1490,8 @@ func play_defeat(hit_info: Dictionary = {}) -> Tween:
 		clip = _existing_clip(AnimationResolver.resolve(_map, &"death", death_ctx))
 		if clip == &"" and _has_clip(&"defeat"):
 			clip = _clips[&"defeat"]
+		if hit_info.get(&"move_kind") in [&"heavy", &"ultimate"] and moment_clip(&"defeat_heavy") != &"":
+			clip = moment_clip(&"defeat_heavy")
 		if clip != &"":
 			_set_blend(&"defeat")
 			_readying = false
@@ -1484,6 +1499,8 @@ func play_defeat(hit_info: Dictionary = {}) -> Tween:
 			_switch_started()
 			_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
 			hold = maxf(hold, _anim.get_animation(clip).length)
+	if _skin != null:
+		play_moment_fx(_skin.defeat_fx)
 	if _dissolves:
 		if _skin != null and _skin.defeat_drop > 0.0:  # the clip ends in the air: bring the body down
 			var wait := hold * _config.defeat_drop_start_share

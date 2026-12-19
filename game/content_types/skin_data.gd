@@ -96,6 +96,9 @@ extends Resource
 @export var toon_preset: ToonPreset
 ## Fire the unit carries at every moment until it falls (AuraFx on its skeleton). Null = none.
 @export var aura: AuraLook
+## Effect shown when the unit arrives with its wave, and when it falls. Null = none.
+@export var appear_fx: MomentFx
+@export var defeat_fx: MomentFx
 ## Procedural motion for models without a skeleton.
 @export var motion_style: MotionStyle
 
@@ -106,10 +109,11 @@ extends Resource
 ## move) and phase_change. light_hit and heavy_hit are blows from the front; the optional hit_back, hit_left and
 ## hit_right replace them (any tier) when the blow comes from that side of the unit. entrance,
 ## revive and victory can be looked up with moment_clip() but nothing plays them yet.
+## defeat_heavy is the death clip when a heavy hit or an ultimate kills.
 const MOMENTS: Array[StringName] = [
 	&"entrance", &"ready", &"ready_loop", &"light_hit", &"heavy_hit",
 	&"hit_back", &"hit_left", &"hit_right",
-	&"stagger_start", &"stagger_loop", &"stagger_recover", &"revive", &"victory",
+	&"stagger_start", &"stagger_loop", &"stagger_recover", &"revive", &"victory", &"defeat_heavy",
 	&"charge_start", &"charge_loop", &"phase_change",
 ]
 

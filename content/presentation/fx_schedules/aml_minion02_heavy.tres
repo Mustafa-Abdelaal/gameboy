@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/aml_minion02/m2_cast_rend.tscn" id="m2_cast_rend"]
+[ext_resource type="PackedScene" path="res://assets/effects/aml_minion02/m2_rend.tscn" id="m2_rend"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("m2_cast_rend")
+start = 0
+seconds = 1.2
+attach = 0
+upright = true
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("m2_rend")
+start = 0.47
+seconds = 1
+attach = 1
+upright = true
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1")])
