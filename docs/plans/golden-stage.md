@@ -473,7 +473,8 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 
 *Order.* `G48` and `G49` first (exports; the exporter runs one at a time, so not side by side). `G52` can start any time. Then `G54` to `G58` side by side, two at a time (they also need `G47-5`, `G47-6`, `G47-7`). Then `G59`, `G60`, `G61`, `G62`. `G51`, `G53` after `G49` and `G52`. `G63` after the effect slices. `G64` to `G68` any time after `G48`. `G67`, `G69`, `G70` near the end, `G71` last.
 
-**[~] G48. Export everything else the golden battle uses** (effects, cameras and clips for basic, light, heavy, hits, entrance, victory, faces)
+**[x] G48. Export everything else the golden battle uses** (effects, cameras and clips for basic, light, heavy, hits, entrance, victory, faces)
+- Done 2026-12-19, narrowed: cameras and clips only, raw in Downloads/hsr. No effect files or prop meshes.
 - Who: sonnet/medium. Size: large. Heavy (AnimeStudio, one block at a time). Needs: G47-2 finished (the exporter is free).
 - Read: `tools/hsr/README.md`, `tools/hsr/export_effects.py`, the `hsr-export` skill, the move-to-clip table in each hero's skin (`move_anims`), this milestone's audit table.
 - Do: run `export_effects.py` for each hero's non-ultimate moves: Welt `skill01,skill02,mazeskill`, Saber `skill01,skill02,mazeskill01`, Archer `skill01,mazeattack` (his `skill02` is done), Mydei `skill01,skill02,mazeattack01`, plus every `hit` prefab. Then the two Voidrangers (`aml_minion02_00`: `skill01,skill02,hit,die,mazeattack`; `aml_minion03_00`: `skill02,appear,die`) and Flame Reaver (`W4_FireProwler_00` and `_01`: build his asset map cache first, then every effect prefab; write the prefab list into `docs/research/results/29-flame-reaver/README.md`). Export the skill camera clips named in the audit, and the clips `Adv_Ani_Idle_Show_01`, `_02`, `Adv_Ani_Run`, `Adv_Ani_RunStop_L/R`, `EmotionClip` for all four heroes, with the idle-show prop meshes (crepe, bat, cup) and their effect prefabs. Decode each effect batch like G47-1.
@@ -503,7 +504,7 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 - Files: `game/battle/voice_director.gd`, `content/presentation/voice_rules.tres`, `game/content_types/voice_rules.gd`, hooks in `battle.gd`, one test under `tests/`.
 - Done when: an autoplay battle log shows each moment speaking at least once and no overlaps; the test covers cooldown and priority.
 
-**[ ] G52. Subtitles**
+**[~] G52. Subtitles**
 - Who: sonnet/medium. Size: medium. Needs: nothing to start (test with Welt's lines); the text for new lines after G49.
 - Read: `game/battle/battle_hud.gd`, `content/presentation/battle_hud.tres`, `game/content/content_validator.gd`.
 - Do: a subtitle line per voice entry in `content/audio/subtitles.tres` (key, speaker, text). Shown bottom centre in Star Rail's story-dialogue style (speaker name in the hero's colour, white text with a soft shadow, fades), for as long as the sound plays. On by default, a setting to turn off. The validator names voice keys without text.

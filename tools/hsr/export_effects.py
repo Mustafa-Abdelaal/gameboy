@@ -300,7 +300,8 @@ def allow_duplicates():
             f.write(before)
 
 def export_timeline(entries, hero, moves, dump):
-    rx = re.compile(rf"/camera/timeline/avatar/character_{hero}_00_(?:{'|'.join(moves)})\w*\.playable$")
+    who = "monster/monster_w4_fireprowler_[0-9]+" if hero == "fireprowler" else f"avatar/character_{hero}_00"
+    rx = re.compile(rf"/camera/timeline/{who}_(?:{'|'.join(moves)})\w*\.playable$")
     lines = {e["container"]: e["block"] for e in entries if rx.search(e["container"])}
     for c, b in sorted(lines.items()):
         out = os.path.join(dump, "timeline", os.path.basename(c)[:-9])
