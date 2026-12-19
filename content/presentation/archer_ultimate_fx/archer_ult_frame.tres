@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 0
+shader_parameter/billboard = true
+shader_parameter/color_a = Color(1, 0.75, 0.45, 0.32)
+shader_parameter/color_b = Color(0.6, 0.05, 0.16, 1.0)
+shader_parameter/intensity = 1.0
+shader_parameter/falloff = 0.8
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"wash"
+shape = 0
+material = SubResource("m0")
+delay = 0.0
+life = 0.26
+size_start = 4.0
+size_end = 5.0
+fade_in = 0.05
+fade_out = 0.8
+flash = true
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0")])

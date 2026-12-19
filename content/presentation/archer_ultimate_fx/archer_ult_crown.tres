@@ -1,0 +1,147 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_blade_trails.gdshader" id="blade_trails"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_blades.gdshader" id="blades"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 2
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(1, 0.95, 0.84, 1.0)
+shader_parameter/color_b = Color(1, 0.62, 0.22, 1.0)
+shader_parameter/intensity = 1.5
+shader_parameter/width = 0.02
+shader_parameter/detail = 40.0
+shader_parameter/speed = 2.0
+shader_parameter/falloff = 8.0
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"crown_ring"
+shape = 1
+material = SubResource("m0")
+delay = 0.0
+life = 1.45
+size_start = 7.0
+size_end = 6.2
+fade_in = 0.2
+fade_out = 0.3
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 0
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(1, 0.55, 0.25, 0.5)
+shader_parameter/color_b = Color(0.6, 0.05, 0.16, 1.0)
+shader_parameter/intensity = 0.9
+shader_parameter/falloff = 1.8
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"crown_glow"
+shape = 1
+material = SubResource("m1")
+delay = 0.0
+life = 1.45
+size_start = 6.0
+size_end = 8.0
+fade_in = 0.2
+fade_out = 0.3
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 0
+shader = ExtResource("blades")
+shader_parameter/motion = 0
+shader_parameter/appear_seconds = 0.18
+shader_parameter/leave_at = 0.95
+shader_parameter/leave_spread = 0.3
+shader_parameter/leave_speed = 40.0
+shader_parameter/leave_dir = Vector3(0.0, -1.0, 0.0)
+shader_parameter/ring_radius = 3.3
+shader_parameter/blade_length = 1.3
+shader_parameter/spin = 0.9
+shader_parameter/appear_stagger = 0.45
+shader_parameter/point_out = -0.25
+shader_parameter/point_down = 1.0
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"crown"
+shape = 6
+material = SubResource("m2")
+count = 20
+seed_value = 31
+delay = 0.0
+life = 1.55
+fade_in = 0.0
+fade_out = 0.08
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 0
+shader = ExtResource("blade_trails")
+shader_parameter/motion = 0
+shader_parameter/appear_seconds = 0.18
+shader_parameter/leave_at = 0.95
+shader_parameter/leave_spread = 0.3
+shader_parameter/leave_speed = 40.0
+shader_parameter/leave_dir = Vector3(0.0, -1.0, 0.0)
+shader_parameter/ring_radius = 3.3
+shader_parameter/blade_length = 1.3
+shader_parameter/spin = 0.9
+shader_parameter/appear_stagger = 0.45
+shader_parameter/point_out = -0.25
+shader_parameter/point_down = 1.0
+shader_parameter/intensity = 1.8
+shader_parameter/trail_length = 3.0
+shader_parameter/trail_width = 0.12
+shader_parameter/color_a = Color(1, 0.95, 0.84, 1.0)
+shader_parameter/color_b = Color(0.95, 0.2, 0.34, 1.0)
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"crown_wake"
+shape = 7
+material = SubResource("m3")
+count = 20
+seed_value = 31
+delay = 0.0
+life = 1.55
+fade_in = 0.0
+fade_out = 0.08
+
+[sub_resource type="ShaderMaterial" id="m4"]
+render_priority = 0
+shader = ExtResource("blades")
+shader_parameter/motion = 0
+shader_parameter/appear_seconds = 0.18
+shader_parameter/leave_at = 0.95
+shader_parameter/leave_spread = 0.3
+shader_parameter/leave_speed = 40.0
+shader_parameter/leave_dir = Vector3(0.0, -1.0, 0.0)
+shader_parameter/ring_radius = 1.6
+shader_parameter/blade_length = 1.0
+shader_parameter/spin = -1.3
+shader_parameter/appear_stagger = 0.35
+shader_parameter/point_out = -0.5
+shader_parameter/point_down = 1.0
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("layer")
+name = &"crown_in"
+shape = 6
+material = SubResource("m4")
+count = 10
+seed_value = 32
+delay = 0.15
+life = 1.45
+fade_in = 0.0
+fade_out = 0.08
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4")])

@@ -1,0 +1,169 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 2
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(1, 0.95, 0.84, 1.0)
+shader_parameter/color_b = Color(1, 0.62, 0.22, 1.0)
+shader_parameter/intensity = 2.0
+shader_parameter/width = 0.04
+shader_parameter/detail = 6.0
+shader_parameter/speed = 0.3
+shader_parameter/falloff = 6.0
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"sigil"
+shape = 1
+material = SubResource("m0")
+delay = 0.05
+life = 4.7
+size_start = 2.6
+size_end = 3.0
+offset = Vector3(0, 0.05, 0)
+fade_in = 0.06
+fade_out = 0.1
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 4
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(1, 0.84, 0.48, 1.0)
+shader_parameter/color_b = Color(0.95, 0.2, 0.34, 1.0)
+shader_parameter/intensity = 1.6
+shader_parameter/width = 0.035
+shader_parameter/detail = 12.0
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"sigil_cracks"
+shape = 1
+material = SubResource("m1")
+delay = 0.05
+life = 4.7
+size_start = 2.2
+size_end = 4.4
+offset = Vector3(0, 0.04, 0)
+fade_in = 0.1
+fade_out = 0.15
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 2
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(1, 0.95, 0.84, 1.0)
+shader_parameter/color_b = Color(0.95, 0.2, 0.34, 1.0)
+shader_parameter/intensity = 1.8
+shader_parameter/width = 0.06
+shader_parameter/detail = 18.0
+shader_parameter/falloff = 5.0
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"pulse_0"
+shape = 1
+material = SubResource("m2")
+delay = 1.0
+life = 0.7
+size_start = 0.8
+size_end = 7.0
+offset = Vector3(0, 0.08, 0)
+grow_power = 2.5
+fade_out = 0.6
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 2
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(1, 0.95, 0.84, 1.0)
+shader_parameter/color_b = Color(1, 0.62, 0.22, 1.0)
+shader_parameter/intensity = 1.6
+shader_parameter/width = 0.06
+shader_parameter/detail = 18.0
+shader_parameter/falloff = 5.0
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"pulse_1"
+shape = 1
+material = SubResource("m3")
+delay = 2.9
+life = 0.7
+size_start = 0.8
+size_end = 6.0
+offset = Vector3(0, 0.08, 0)
+grow_power = 2.5
+fade_out = 0.6
+
+[sub_resource type="ShaderMaterial" id="m4"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 0
+shader_parameter/color_a = Color(1, 0.95, 0.84, 1.0)
+shader_parameter/color_b = Color(1, 0.62, 0.22, 1.0)
+shader_parameter/intensity = 2.6
+shader_parameter/radius_min = 1.2
+shader_parameter/radius_max = 3.2
+shader_parameter/end_radius = 0.15
+shader_parameter/height_min = 0.0
+shader_parameter/height_max = 2.6
+shader_parameter/turns = 0.6
+shader_parameter/pull_power = 2.0
+shader_parameter/stagger = 0.5
+shader_parameter/size_min = 0.01
+shader_parameter/size_max = 0.035
+shader_parameter/stretch = 2.5
+shader_parameter/max_length = 0.5
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("layer")
+name = &"gather"
+shape = 5
+material = SubResource("m4")
+count = 80
+seed_value = 3
+delay = 0.0
+life = 1.4
+
+[sub_resource type="ShaderMaterial" id="m5"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 3
+shader_parameter/color_a = Color(1, 0.84, 0.48, 1.0)
+shader_parameter/color_b = Color(0.95, 0.2, 0.34, 1.0)
+shader_parameter/intensity = 2.4
+shader_parameter/radius_min = 0.5
+shader_parameter/radius_max = 1.5
+shader_parameter/height_min = 0.0
+shader_parameter/height_max = 2.4
+shader_parameter/turns = 0.08
+shader_parameter/loop_rate = 0.6
+shader_parameter/size_min = 0.012
+shader_parameter/size_max = 0.035
+shader_parameter/stretch = 2.0
+shader_parameter/max_length = 0.4
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("layer")
+name = &"rising"
+shape = 5
+material = SubResource("m5")
+count = 60
+seed_value = 5
+delay = 0.3
+life = 4.4
+fade_out = 0.1
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5")])

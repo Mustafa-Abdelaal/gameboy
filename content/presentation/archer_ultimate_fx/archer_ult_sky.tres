@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_dusk_floor.gdshader" id="dusk_floor"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_dusk_sky.gdshader" id="dusk_sky"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = -30
+shader = ExtResource("dusk_sky")
+shader_parameter/color_top = Color(0.055, 0.025, 0.14, 1.0)
+shader_parameter/color_mid = Color(0.34, 0.06, 0.3, 1.0)
+shader_parameter/color_horizon = Color(0.93, 0.34, 0.34, 1.0)
+shader_parameter/color_cloud = Color(0.15, 0.03, 0.13, 1.0)
+shader_parameter/color_light = Color(1, 0.74, 0.52, 1.0)
+shader_parameter/color_hoop = Color(0.3, 0.95, 0.82, 1.0)
+shader_parameter/sun_dir = Vector3(1, 0.2, -0.55)
+shader_parameter/sun_size = 0.15
+shader_parameter/corona_intensity = 2.0
+shader_parameter/cloud_speed = 0.14
+shader_parameter/brightness = 1.0
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"sky"
+shape = 2
+material = SubResource("m0")
+life = 8.3
+size_start = 31.0
+size_end = 31.0
+fade_in = 0.05
+fade_out = 0.11
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = -25
+shader = ExtResource("dusk_floor")
+shader_parameter/color_floor = Color(0.065, 0.018, 0.075, 0.96)
+shader_parameter/color_glow = Color(0.55, 0.15, 0.09, 1.0)
+shader_parameter/color_line = Color(1, 0.62, 0.22, 1.0)
+shader_parameter/line_intensity = 0.85
+shader_parameter/rings = 8.0
+shader_parameter/spin = 0.015
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"floor"
+shape = 1
+material = SubResource("m1")
+life = 8.3
+size_start = 31.6
+size_end = 31.6
+offset = Vector3(0, 0.02, 0)
+fade_in = 0.05
+fade_out = 0.11
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 3
+shader_parameter/color_a = Color(1, 0.84, 0.48, 1.0)
+shader_parameter/color_b = Color(0.95, 0.2, 0.34, 1.0)
+shader_parameter/intensity = 2.2
+shader_parameter/radius_min = 3.0
+shader_parameter/radius_max = 12.0
+shader_parameter/height_min = 0.0
+shader_parameter/height_max = 5.0
+shader_parameter/turns = 0.012
+shader_parameter/loop_rate = 0.14
+shader_parameter/size_min = 0.02
+shader_parameter/size_max = 0.055
+shader_parameter/stretch = 1.0
+shader_parameter/max_length = 0.3
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"sky_embers"
+shape = 5
+material = SubResource("m2")
+count = 150
+seed_value = 11
+delay = 0.1
+life = 8.1
+fade_in = 0.08
+fade_out = 0.12
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])

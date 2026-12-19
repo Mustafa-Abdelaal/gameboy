@@ -34,7 +34,7 @@ func _process(delta: float) -> void:
 
 func _build(layer: GravityFxLayer) -> void:
 	var node: GeometryInstance3D
-	if layer.shape == GravityFxLayer.Shape.CHUNKS or layer.shape == GravityFxLayer.Shape.STREAKS:
+	if layer.is_swarm():
 		var swarm := MultiMeshInstance3D.new()
 		swarm.multimesh = _swarm(layer)
 		swarm.extra_cull_margin = SWARM_CULL_MARGIN
@@ -109,13 +109,24 @@ static func _swarm(layer: GravityFxLayer) -> MultiMesh:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = true
-	mm.mesh = _chunk_mesh() if layer.shape == GravityFxLayer.Shape.CHUNKS else _mesh(GravityFxLayer.Shape.QUAD)
+	match layer.shape:
+		GravityFxLayer.Shape.CHUNKS:
+			mm.mesh = _chunk_mesh()
+		GravityFxLayer.Shape.BLADES:
+			mm.mesh = _blade_mesh()
+		_:
+			mm.mesh = _mesh(GravityFxLayer.Shape.QUAD)
+	# Swords are spaced evenly round their ring, so their first number is their place in it.
+	var in_order := layer.shape == GravityFxLayer.Shape.BLADES or layer.shape == GravityFxLayer.Shape.BLADE_TRAILS
 	mm.instance_count = layer.count
 	var rng := RandomNumberGenerator.new()
 	rng.seed = layer.seed_value
 	for i in layer.count:
 		mm.set_instance_transform(i, Transform3D.IDENTITY)
-		mm.set_instance_custom_data(i, Color(rng.randf(), rng.randf(), rng.randf(), rng.randf()))
+		var random := Color(rng.randf(), rng.randf(), rng.randf(), rng.randf())
+		if in_order:
+			random.r = (i + 0.5) / layer.count  # tune-ok
+		mm.set_instance_custom_data(i, random)
 	return mm
 
 
@@ -136,3 +147,71 @@ static func _chunk_mesh() -> Mesh:
 				st.set_normal(normal)
 				st.add_vertex(v)
 	return st.commit()
+
+
+## Our own glass sword, one metre long: the point at the origin, the pommel up +Y. A leaf-shaped
+## blade with a waist, a six-sided ring for a guard with two barbs, a thin grip and a gem pommel.
+## UV.x is the part (0 blade, 1 guard and pommel, 2 grip), UV.y the height; COLOR.r is 1 on the edges.
+static func _blade_mesh() -> Mesh:
+	# Unit shape of the sword, not gameplay.
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var profile: Array[Vector3] = [Vector3(0.0, 0.0, 0.0), Vector3(0.2, 0.085, 0.024), Vector3(0.44, 0.045, 0.022), Vector3(0.7, 0.066, 0.02), Vector3(0.77, 0.028, 0.016)]  # tune-ok
+	for i in profile.size() - 1:
+		var a := _blade_section(profile[i])
+		var b := _blade_section(profile[i + 1])
+		for k in a.size():
+			var n := (k + 1) % a.size()
+			var edge_k := 1.0 if k % 2 == 0 else 0.0  # tune-ok
+			var edge_n := 1.0 - edge_k
+			_face(st, 0, [a[k], b[k], b[n]], [edge_k, edge_k, edge_n])
+			_face(st, 0, [a[k], b[n], a[n]], [edge_k, edge_n, edge_n])
+	var centre := Vector3(0.0, 0.825, 0.0)  # tune-ok
+	var sides := 6  # tune-ok
+	for i in sides:
+		var u := Vector3(sin(TAU * i / sides), cos(TAU * i / sides), 0.0)
+		var v := Vector3(sin(TAU * (i + 1) / sides), cos(TAU * (i + 1) / sides), 0.0)
+		for z: float in [-0.013, 0.013]:  # tune-ok
+			var depth := Vector3(0.0, 0.0, z)
+			_face(st, 1, [centre + u * 0.092 + depth, centre + v * 0.092 + depth, centre + v * 0.058 + depth], [1.0, 1.0, 0.0])  # tune-ok
+			_face(st, 1, [centre + u * 0.092 + depth, centre + v * 0.058 + depth, centre + u * 0.058 + depth], [1.0, 0.0, 0.0])  # tune-ok
+		var deep := Vector3(0.0, 0.0, 0.013)  # tune-ok
+		for r: float in [0.092, 0.058]:  # tune-ok
+			_face(st, 1, [centre + u * r - deep, centre + v * r - deep, centre + v * r + deep], [1.0, 1.0, 1.0])
+			_face(st, 1, [centre + u * r - deep, centre + v * r + deep, centre + u * r + deep], [1.0, 1.0, 1.0])
+	for side: float in [-1.0, 1.0]:
+		_spike(st, Vector3(side * 0.082, 0.83, 0.0), Vector3(side * 0.15, 0.62, 0.0), 0.022)  # tune-ok
+	_spike(st, Vector3(0.0, 0.965, 0.0), Vector3(0.0, 0.92, 0.0), 0.03)  # tune-ok
+	_spike(st, Vector3(0.0, 0.965, 0.0), Vector3(0.0, 1.02, 0.0), 0.03)  # tune-ok
+	for i in sides:
+		var u := Vector3(cos(TAU * i / sides), 0.0, sin(TAU * i / sides)) * 0.016  # tune-ok
+		var v := Vector3(cos(TAU * (i + 1) / sides), 0.0, sin(TAU * (i + 1) / sides)) * 0.016  # tune-ok
+		var low := Vector3(0.0, 0.88, 0.0)  # tune-ok
+		var high := Vector3(0.0, 0.95, 0.0)  # tune-ok
+		_face(st, 2, [low + u, low + v, high + v], [0.0, 0.0, 0.0])  # tune-ok
+		_face(st, 2, [low + u, high + v, high + u], [0.0, 0.0, 0.0])  # tune-ok
+	return st.commit()
+
+
+## The four corners of the blade at one height (x of `at`): edge, ridge, edge, ridge.
+static func _blade_section(at: Vector3) -> Array[Vector3]:
+	return [Vector3(-at.y, at.x, 0.0), Vector3(0.0, at.x, at.z), Vector3(at.y, at.x, 0.0), Vector3(0.0, at.x, -at.z)]
+
+
+## A thin four-sided point from a square base to a tip.
+static func _spike(st: SurfaceTool, base: Vector3, tip: Vector3, half: float) -> void:
+	var along := (tip - base).normalized()
+	var across := along.cross(Vector3(0.0, 0.0, 1.0)).normalized() * half
+	var through := Vector3(0.0, 0.0, half * 0.6)  # tune-ok
+	var corners: Array[Vector3] = [base + across, base + through, base - across, base - through]
+	for k in corners.size():
+		_face(st, 1, [corners[k], corners[(k + 1) % corners.size()], tip], [0.0, 0.0, 1.0])
+
+
+static func _face(st: SurfaceTool, part: int, corners: Array, edges: Array) -> void:
+	var normal: Vector3 = (corners[2] - corners[0]).cross(corners[1] - corners[0]).normalized()  # tune-ok
+	for i in corners.size():
+		st.set_color(Color(edges[i], 0.0, 0.0))
+		st.set_uv(Vector2(part, (corners[i] as Vector3).y))
+		st.set_normal(normal)
+		st.add_vertex(corners[i])

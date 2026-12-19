@@ -393,7 +393,8 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Files: `assets/effects/saber/hsr/`, `content/presentation/fx_schedules/saber_*.tres`, `content/presentation/timelines/saber_ultimate.tres`, new files only in `game/battle/hsr_fx/`, `docs/art/captures/g47-saber*.png`.
 - Done when: as G47a, strip `g47-saber.png`.
 
-**[~] G47c. Archer's Unlimited Blade Works** (details: slices 11 and 12)
+**[x] G47c. Archer's Unlimited Blade Works** (details: slices 11 and 12)
+- Done 2026-12-19 as an original effect. Open: burst columns are bright, skip not captured.
 - Who: sonnet/high. Size: large. Heavy. Needs: as G47a, for Archer; the owner's world-swap answer (default until then: full swap, the arena hides and the sword world replaces it).
 - Do: `scene_01` to `05` (the world), `swordarray*` and `jianyu` (swords in the sky, sword rain), `swords_*`, `swords_hit_*` and `boom_*` on the targets, scheduled in his ultimate.
 - Files: `assets/effects/archer/hsr/` (ultimate prefabs), `content/presentation/fx_schedules/archer_ultimate.tres`, `content/presentation/timelines/archer_ultimate.tres`, `docs/art/captures/g47-archer*.png`.
@@ -405,7 +406,7 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Files: `assets/effects/archer/hsr/skill02_*`, `content/presentation/fx_schedules/archer_heavy.tres`, `content/presentation/timelines/archer_heavy.tres`, `docs/art/captures/g47-archer-bow.png`.
 - Done when: the capture shows bow, arrow trail and impact; `tools/verify.sh` passes.
 
-**[ ] G47d. Mydei's throne** (details: slice 13)
+**[~] G47d. Mydei's throne** (details: slice 13)
 - Who: sonnet/high. Size: large. Heavy. Needs: as G47a, for Mydei.
 - Do: the throne (`Body30`, `Object001` and their two clips) appears under him so he sits on it instead of floating (G45's open note), plus `crystal`, `crystal02`, `boom`, `scene`, `scene02`, `start01`, `start02`. Line the throne seat up with his hips in the body clip.
 - Files: `assets/effects/mydei/hsr/`, `content/presentation/fx_schedules/mydei_*.tres`, `content/presentation/timelines/mydei_ultimate.tres`, `docs/art/captures/g47-mydei*.png`.

@@ -5,8 +5,9 @@ extends Resource
 ## number here. Presentation only.
 
 ## QUAD stands upright in XY (the shader may turn it to the camera), FLAT lies on the floor plane,
-## SPHERE and TUBE are unit sized; CHUNKS and STREAKS are swarms moved by gravity_fx_swarm.gdshaderinc.
-enum Shape { QUAD, FLAT, SPHERE, TUBE, CHUNKS, STREAKS }
+## SPHERE and TUBE are unit sized; CHUNKS and STREAKS are swarms moved by gravity_fx_swarm.gdshaderinc;
+## BLADES (swords) and BLADE_TRAILS (their wakes) are swarms moved by gravity_fx_blades.gdshaderinc.
+enum Shape { QUAD, FLAT, SPHERE, TUBE, CHUNKS, STREAKS, BLADES, BLADE_TRAILS }
 
 @export var name: StringName
 @export var shape: Shape = Shape.QUAD
@@ -32,11 +33,15 @@ enum Shape { QUAD, FLAT, SPHERE, TUBE, CHUNKS, STREAKS }
 ## flies or swings.
 @export var travel: Vector3
 @export var turn_degrees: Vector3
-## CHUNKS and STREAKS: how many, and the seed that places them (the same picture every time).
+## Swarms: how many, and the seed that places them (the same picture every time).
 @export var count: int = 0
 @export var seed_value: int = 1  # tune-ok
 ## A bright full-screen-ish layer: dimmed when the player switched screen flashes off.
 @export var flash: bool
+
+
+func is_swarm() -> bool:
+	return shape == Shape.CHUNKS or shape == Shape.STREAKS or shape == Shape.BLADES or shape == Shape.BLADE_TRAILS
 
 
 func validate() -> PackedStringArray:
@@ -47,6 +52,6 @@ func validate() -> PackedStringArray:
 		out.append("layer %s: life must be above 0 and delay not negative" % name)
 	if size_start < 0.0 or size_end < 0.0 or grow_power <= 0.0 or height <= 0.0:
 		out.append("layer %s: sizes must not be negative, grow_power and height above 0" % name)
-	if (shape == Shape.CHUNKS or shape == Shape.STREAKS) and count <= 0:
+	if is_swarm() and count <= 0:
 		out.append("layer %s: a swarm needs a count" % name)
 	return out

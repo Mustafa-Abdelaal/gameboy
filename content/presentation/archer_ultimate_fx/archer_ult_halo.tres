@@ -1,0 +1,188 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_blade_trails.gdshader" id="blade_trails"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_blades.gdshader" id="blades"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 1
+shader_parameter/billboard = true
+shader_parameter/color_a = Color(1, 0.95, 0.84, 1.0)
+shader_parameter/color_b = Color(1, 0.62, 0.22, 1.0)
+shader_parameter/intensity = 0.6
+shader_parameter/detail = 18.0
+shader_parameter/speed = 0.8
+shader_parameter/falloff = 2.5
+shader_parameter/view_push = -0.5
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"hub"
+shape = 0
+material = SubResource("m0")
+delay = 0.0
+life = 3.9
+size_start = 1.0
+size_end = 1.4
+fade_in = 0.15
+fade_out = 0.08
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 2
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(1, 0.84, 0.48, 1.0)
+shader_parameter/color_b = Color(0.95, 0.2, 0.34, 1.0)
+shader_parameter/intensity = 1.3
+shader_parameter/width = 0.025
+shader_parameter/detail = 30.0
+shader_parameter/speed = 1.5
+shader_parameter/falloff = 9.0
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"rim"
+shape = 1
+material = SubResource("m1")
+delay = 0.1
+life = 3.8
+size_start = 3.2
+size_end = 3.5
+fade_in = 0.2
+fade_out = 0.08
+rotation_degrees = Vector3(0, 0, 90)
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 0
+shader = ExtResource("blades")
+shader_parameter/motion = 0
+shader_parameter/appear_seconds = 0.22
+shader_parameter/point_out = 1.0
+shader_parameter/point_down = 0.0
+shader_parameter/leave_at = 3.9
+shader_parameter/leave_spread = 0.25
+shader_parameter/leave_speed = 55.0
+shader_parameter/leave_dir = Vector3(0.0, -1.0, 0.0)
+shader_parameter/ring_radius = 1.2
+shader_parameter/blade_length = 0.95
+shader_parameter/spin = 0.35
+shader_parameter/appear_stagger = 1.0
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"inner"
+shape = 6
+material = SubResource("m2")
+count = 14
+seed_value = 21
+delay = 0.0
+life = 4.55
+fade_in = 0.0
+fade_out = 0.05
+rotation_degrees = Vector3(0, 0, 90)
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 0
+shader = ExtResource("blade_trails")
+shader_parameter/motion = 0
+shader_parameter/appear_seconds = 0.22
+shader_parameter/point_out = 1.0
+shader_parameter/point_down = 0.0
+shader_parameter/leave_at = 3.9
+shader_parameter/leave_spread = 0.25
+shader_parameter/leave_speed = 55.0
+shader_parameter/leave_dir = Vector3(0.0, -1.0, 0.0)
+shader_parameter/ring_radius = 1.2
+shader_parameter/blade_length = 0.95
+shader_parameter/spin = 0.35
+shader_parameter/appear_stagger = 1.0
+shader_parameter/intensity = 2.0
+shader_parameter/trail_length = 3.0
+shader_parameter/trail_width = 0.1
+shader_parameter/color_a = Color(1, 0.95, 0.84, 1.0)
+shader_parameter/color_b = Color(0.95, 0.2, 0.34, 1.0)
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"inner_wake"
+shape = 7
+material = SubResource("m3")
+count = 14
+seed_value = 21
+delay = 0.0
+life = 4.55
+fade_in = 0.0
+fade_out = 0.05
+rotation_degrees = Vector3(0, 0, 90)
+
+[sub_resource type="ShaderMaterial" id="m4"]
+render_priority = 0
+shader = ExtResource("blades")
+shader_parameter/motion = 0
+shader_parameter/appear_seconds = 0.22
+shader_parameter/point_out = -1.0
+shader_parameter/point_down = 0.0
+shader_parameter/leave_at = 3.9
+shader_parameter/leave_spread = 0.25
+shader_parameter/leave_speed = 55.0
+shader_parameter/leave_dir = Vector3(0.0, -1.0, 0.0)
+shader_parameter/ring_radius = 2.35
+shader_parameter/blade_length = 0.75
+shader_parameter/spin = -0.22
+shader_parameter/appear_stagger = 2.2
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("layer")
+name = &"outer"
+shape = 6
+material = SubResource("m4")
+count = 22
+seed_value = 22
+delay = 0.25
+life = 4.3
+fade_in = 0.0
+fade_out = 0.05
+rotation_degrees = Vector3(0, 0, 90)
+
+[sub_resource type="ShaderMaterial" id="m5"]
+render_priority = 0
+shader = ExtResource("blade_trails")
+shader_parameter/motion = 0
+shader_parameter/appear_seconds = 0.22
+shader_parameter/point_out = -1.0
+shader_parameter/point_down = 0.0
+shader_parameter/leave_at = 3.9
+shader_parameter/leave_spread = 0.25
+shader_parameter/leave_speed = 55.0
+shader_parameter/leave_dir = Vector3(0.0, -1.0, 0.0)
+shader_parameter/ring_radius = 2.35
+shader_parameter/blade_length = 0.75
+shader_parameter/spin = -0.22
+shader_parameter/appear_stagger = 2.2
+shader_parameter/intensity = 1.6
+shader_parameter/trail_length = 2.4
+shader_parameter/trail_width = 0.08
+shader_parameter/color_a = Color(1, 0.95, 0.84, 1.0)
+shader_parameter/color_b = Color(0.6, 0.05, 0.16, 1.0)
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("layer")
+name = &"outer_wake"
+shape = 7
+material = SubResource("m5")
+count = 22
+seed_value = 22
+delay = 0.25
+life = 4.3
+fade_in = 0.0
+fade_out = 0.05
+rotation_degrees = Vector3(0, 0, 90)
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5")])
