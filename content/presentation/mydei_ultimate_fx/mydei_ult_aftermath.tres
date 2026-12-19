@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_shade.gdshader" id="shade"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 0
+shader = ExtResource("shade")
+shader_parameter/kind = 1
+shader_parameter/billboard = true
+shader_parameter/color_a = Color(0.1, 0.005, 0.02, 0.4)
+shader_parameter/color_b = Color(0.34, 0.02, 0.05, 1)
+shader_parameter/detail = 2.6
+shader_parameter/speed = 0.4
+shader_parameter/view_push = 0.5
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"haze"
+shape = 0
+material = SubResource("m0")
+life = 1.0
+size_start = 5.0
+size_end = 7.5
+offset = Vector3(0, 0.9, 0)
+grow_power = 2.0
+fade_in = 0.15
+fade_out = 0.6
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 2
+shader_parameter/color_a = Color(1, 0.78, 0.62, 1)
+shader_parameter/color_b = Color(1, 0.24, 0.2, 1)
+shader_parameter/intensity = 2.4
+shader_parameter/burst_speed = 5.0
+shader_parameter/burst_drag = 1.6
+shader_parameter/fall = 2.5
+shader_parameter/floor_y = -2.0
+shader_parameter/size_min = 0.012
+shader_parameter/size_max = 0.035
+shader_parameter/stretch = 1.5
+shader_parameter/max_length = 0.25
+shader_parameter/stagger = 0.2
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"falling"
+shape = 5
+material = SubResource("m1")
+life = 1.0
+count = 90
+seed_value = 51
+offset = Vector3(0, 2, 0)
+fade_in = 0.05
+fade_out = 0.5
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1")])

@@ -72,13 +72,12 @@ kind = &"clip"
 scope = 0
 name = &"imported/Ani_Skill03_Ready"
 
-[sub_resource type="Resource" id="cue_4"]
+[sub_resource type="Resource" id="cue_fx"]
 script = ExtResource("3")
 frame = -424
-kind = &"vfx"
+kind = &"fx_schedule"
 scope = 0
-name = &"mydei_ult_heat"
-place = 1
+name = &"mydei_ultimate"
 
 [sub_resource type="Resource" id="cue_5"]
 script = ExtResource("3")
@@ -148,28 +147,12 @@ kind = &"camera_move"
 scope = 0
 name = &"ult_impact"
 
-[sub_resource type="Resource" id="cue_15"]
-script = ExtResource("3")
-frame = -93
-kind = &"vfx"
-scope = 0
-name = &"mydei_ult_plates"
-place = 3
-
 [sub_resource type="Resource" id="cue_16"]
 script = ExtResource("3")
 frame = -89
 kind = &"sfx"
 scope = 0
 name = &"mydei_ult_plates"
-
-[sub_resource type="Resource" id="cue_17"]
-script = ExtResource("3")
-frame = -21
-kind = &"vfx"
-scope = 0
-name = &"mydei_ult_press"
-place = 3
 
 [sub_resource type="Resource" id="cue_18"]
 script = ExtResource("3")
@@ -178,13 +161,13 @@ kind = &"sfx"
 scope = 0
 name = &"mydei_ult_press"
 
-[sub_resource type="Resource" id="cue_19"]
+[sub_resource type="Resource" id="cue_shake"]
 script = ExtResource("3")
 frame = 0
-kind = &"vfx"
+kind = &"shake"
+tier = &"heavy"
+amount = 1.0
 scope = 0
-name = &"mydei_ult_quake"
-place = 2
 
 [sub_resource type="Resource" id="cue_20"]
 script = ExtResource("3")
@@ -246,4 +229,4 @@ fallback_hit_gap_frames = 11
 hits_in_turn = true
 hits_in_rounds = true
 beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_fx"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_16"), SubResource("cue_18"), SubResource("cue_shake"), SubResource("cue_20"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27")])

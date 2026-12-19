@@ -20,3 +20,8 @@ enum Attach { ACTOR, TARGET, EACH_ENEMY, STAGE_CENTRE, BONE, CAMERA, ENEMY_CENTR
 @export var bone: StringName
 @export var offset: Vector3
 @export var scale: float = 1.0  # tune-ok
+## BONE and ACTOR: follow the point only, standing upright and turned the way the attacker faces
+## (+Z ahead), so the bone's own tilt does not tip the scene over.
+@export var upright: bool
+## Turn the scene so its +Z points from where it sits to the middle of the move's enemies (on the floor).
+@export var face_enemies: bool

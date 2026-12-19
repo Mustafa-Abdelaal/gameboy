@@ -41,7 +41,7 @@ func _build(layer: GravityFxLayer) -> void:
 		node = swarm
 	else:
 		var mesh := MeshInstance3D.new()
-		mesh.mesh = _mesh(layer.shape)
+		mesh.mesh = _cluster_mesh(layer.shards) if layer.shape == GravityFxLayer.Shape.CLUSTER else _mesh(layer.shape)
 		mesh.extra_cull_margin = maxf(1.0, maxf(layer.size_start, layer.size_end))  # billboards and beams reach outside their flat box  # tune-ok
 		node = mesh
 	node.material_override = layer.material
@@ -114,10 +114,13 @@ static func _swarm(layer: GravityFxLayer) -> MultiMesh:
 			mm.mesh = _chunk_mesh()
 		GravityFxLayer.Shape.BLADES:
 			mm.mesh = _blade_mesh()
+		GravityFxLayer.Shape.SPIKES:
+			# A shard one metre tall; the layer's size stays 1, the shader sizes each spike.
+			mm.mesh = _cluster_mesh(PackedVector3Array([Vector3.ZERO, Vector3.UP, Vector3(1.0, 0.0, 0.0)]))
 		_:
 			mm.mesh = _mesh(GravityFxLayer.Shape.QUAD)
 	# Swords are spaced evenly round their ring, so their first number is their place in it.
-	var in_order := layer.shape == GravityFxLayer.Shape.BLADES or layer.shape == GravityFxLayer.Shape.BLADE_TRAILS
+	var in_order := layer.shape == GravityFxLayer.Shape.SPIKES or layer.shape == GravityFxLayer.Shape.BLADES or layer.shape == GravityFxLayer.Shape.BLADE_TRAILS
 	mm.instance_count = layer.count
 	var rng := RandomNumberGenerator.new()
 	rng.seed = layer.seed_value
@@ -128,6 +131,57 @@ static func _swarm(layer: GravityFxLayer) -> MultiMesh:
 			random.r = (i + 0.5) / layer.count  # tune-ok
 		mm.set_instance_custom_data(i, random)
 	return mm
+
+
+## Our own crystals: per shard an uneven five-sided prism that narrows to a shoulder and ends in an
+## off-centre point, with a short point below the base. COLOR marks the real edges (0 on an edge), UV.x
+## is the height along the shard and UV.y a random number per face. CUSTOM0 holds the shard's base and
+## its delay, so the shader can grow each shard out of its own base.
+static func _cluster_mesh(shards: PackedVector3Array) -> Mesh:
+	# Unit shape of one crystal, not gameplay: (turn in fifths, radius share) of the five ridges.
+	var ridges: Array[Vector2] = [Vector2(0.0, 1.0), Vector2(0.95, 0.72), Vector2(2.1, 0.96), Vector2(2.95, 0.68), Vector2(3.9, 0.9)]  # tune-ok
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7  # tune-ok
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_custom_format(0, SurfaceTool.CUSTOM_RGBA_FLOAT)
+	for s in range(0, shards.size(), 3):  # tune-ok
+		var base := shards[s]
+		var tip := shards[s + 1]
+		var radius := shards[s + 2].x  # tune-ok
+		var custom := Color(base.x, base.y, base.z, shards[s + 2].y)  # tune-ok
+		var axis := tip - base
+		var up := axis.normalized()
+		var side := up.cross(Vector3.RIGHT if absf(up.x) < 0.9 else Vector3.BACK).normalized()  # tune-ok
+		var front := side.cross(up)
+		var twist := rng.randf() * TAU
+		var low: Array[Vector3] = []
+		var high: Array[Vector3] = []
+		for ridge in ridges:
+			var angle := twist + ridge.x / 5.0 * TAU  # tune-ok
+			var out := (side * cos(angle) + front * sin(angle)) * ridge.y * radius
+			low.append(base + out * 0.8)  # tune-ok
+			high.append(base + axis * rng.randf_range(0.62, 0.8) + out)  # tune-ok
+		var heel := base - up * radius * 0.6  # tune-ok
+		for i in ridges.size():
+			var n := (i + 1) % ridges.size()
+			var shade := rng.randf()
+			# The diagonal of each side is not an edge: its mark is pushed past 1.
+			_crystal_face(st, custom, shade, [low[i], high[i], high[n]], [Color(1, 1, 0), Color(0, 1, 0), Color(0, 1, 1)], [0.0, 0.7, 0.7])  # tune-ok
+			_crystal_face(st, custom, shade, [low[i], high[n], low[n]], [Color(1, 0, 1), Color(0, 1, 1), Color(0, 0, 1)], [0.0, 0.7, 0.0])  # tune-ok
+			_crystal_face(st, custom, rng.randf(), [high[i], tip, high[n]], [Color(1, 0, 0), Color(0, 1, 0), Color(0, 0, 1)], [0.7, 1.0, 0.7])  # tune-ok
+			_crystal_face(st, custom, shade, [heel, low[i], low[n]], [Color(1, 0, 0), Color(0, 1, 0), Color(0, 0, 1)], [0.0, 0.0, 0.0])
+	return st.commit()
+
+
+static func _crystal_face(st: SurfaceTool, custom: Color, shade: float, corners: Array, marks: Array, heights: Array) -> void:
+	var normal: Vector3 = (corners[2] - corners[0]).cross(corners[1] - corners[0]).normalized()  # tune-ok
+	for i in corners.size():
+		st.set_color(marks[i])
+		st.set_uv(Vector2(heights[i], shade))
+		st.set_normal(normal)
+		st.set_custom(0, custom)
+		st.add_vertex(corners[i])
 
 
 ## A broken stone: an uneven eight-sided solid with flat faces, one metre across.

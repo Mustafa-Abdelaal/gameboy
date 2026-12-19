@@ -98,6 +98,8 @@ func _spawn(e: FxScheduleEntry) -> void:
 	for anchor in _anchors(e):
 		var holder := Node3D.new()  # keeps the scene root's own transform
 		add_child(holder)
+		if e.upright or e.face_enemies:
+			anchor = _turned.bind(anchor, e.face_enemies)
 		var item := {"holder": holder, "anchor": anchor, "local": Transform3D(Basis.from_scale(Vector3.ONE * e.scale), e.offset), "end": e.start + e.seconds, "on_skeleton": e.attach == FxScheduleEntry.Attach.BONE or e.attach == FxScheduleEntry.Attach.WEAPON}
 		_place(item)
 		holder.add_child(e.scene.instantiate())
@@ -170,6 +172,24 @@ func _place_on_skeleton() -> void:
 	for item in _live:
 		if item["on_skeleton"]:
 			_place(item)
+
+
+## `anchor`'s point, standing upright and facing where the attacker does (+Z is the model's front), or
+## the middle of the enemies.
+func _turned(anchor: Callable, to_enemies: bool) -> Variant:
+	var at: Variant = anchor.call()
+	if at == null:
+		return null
+	var origin := (at as Transform3D).origin
+	var ahead := Vector3.BACK
+	var middle: Variant = _middle(_enemies) if to_enemies else null
+	if middle != null:
+		ahead = (middle as Transform3D).origin - origin
+	elif is_instance_valid(_actor):
+		var skeletons := _actor.find_children("*", "Skeleton3D", true, false)
+		var body := skeletons[0] as Node3D if not skeletons.is_empty() else _actor
+		ahead = body.global_basis.z
+	return Transform3D(Basis(Vector3.UP, atan2(ahead.x, ahead.z)), origin)
 
 
 # The anchors take untyped arguments: a freed node cannot be passed as a typed one.

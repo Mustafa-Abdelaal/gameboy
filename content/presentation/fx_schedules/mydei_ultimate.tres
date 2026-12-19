@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_caster.tscn" id="caster"]
+[ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_erupt.tscn" id="erupt"]
+[ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_seat.tscn" id="seat"]
+[ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_break.tscn" id="break"]
+[ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_wave.tscn" id="wave"]
+[ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_bloom.tscn" id="bloom"]
+[ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_frame.tscn" id="frame"]
+[ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_aftermath.tscn" id="aftermath"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("caster")
+start = 0.0
+seconds = 6.4
+attach = 0
+upright = true
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("erupt")
+start = 1.15
+seconds = 5.0
+attach = 0
+upright = true
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+scene = ExtResource("seat")
+start = 2.4
+seconds = 4.45
+attach = 4
+bone = &"Hips"
+upright = true
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("break")
+start = 6.83
+seconds = 1.4
+attach = 0
+upright = true
+offset = Vector3(0, 1.75, -0.87)
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+scene = ExtResource("wave")
+start = 6.2
+seconds = 2.2
+attach = 0
+face_enemies = true
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+scene = ExtResource("bloom")
+start = 7.02
+seconds = 1.8
+attach = 2
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("entry")
+scene = ExtResource("frame")
+start = 7.066
+seconds = 0.3
+attach = 5
+offset = Vector3(0, 0, -1)
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("entry")
+scene = ExtResource("aftermath")
+start = 7.85
+seconds = 1.0
+attach = 6
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7")])

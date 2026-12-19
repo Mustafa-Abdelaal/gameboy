@@ -7,7 +7,9 @@ extends Resource
 ## QUAD stands upright in XY (the shader may turn it to the camera), FLAT lies on the floor plane,
 ## SPHERE and TUBE are unit sized; CHUNKS and STREAKS are swarms moved by gravity_fx_swarm.gdshaderinc;
 ## BLADES (swords) and BLADE_TRAILS (their wakes) are swarms moved by gravity_fx_blades.gdshaderinc.
-enum Shape { QUAD, FLAT, SPHERE, TUBE, CHUNKS, STREAKS, BLADES, BLADE_TRAILS }
+## CLUSTER is one mesh of crystal shards listed in `shards` (gravity_fx_cluster.gdshader); SPIKES is a
+## swarm of shards erupting from the floor (gravity_fx_spikes.gdshader).
+enum Shape { QUAD, FLAT, SPHERE, TUBE, CHUNKS, STREAKS, BLADES, BLADE_TRAILS, CLUSTER, SPIKES }
 
 @export var name: StringName
 @export var shape: Shape = Shape.QUAD
@@ -33,6 +35,9 @@ enum Shape { QUAD, FLAT, SPHERE, TUBE, CHUNKS, STREAKS, BLADES, BLADE_TRAILS }
 ## flies or swings.
 @export var travel: Vector3
 @export var turn_degrees: Vector3
+## CLUSTER: three vectors per shard: where its base is, where its tip is (metres, layer space), then
+## (radius in metres, seconds after the layer starts that it grows, 0).
+@export var shards: PackedVector3Array
 ## Swarms: how many, and the seed that places them (the same picture every time).
 @export var count: int = 0
 @export var seed_value: int = 1  # tune-ok
@@ -41,7 +46,7 @@ enum Shape { QUAD, FLAT, SPHERE, TUBE, CHUNKS, STREAKS, BLADES, BLADE_TRAILS }
 
 
 func is_swarm() -> bool:
-	return shape == Shape.CHUNKS or shape == Shape.STREAKS or shape == Shape.BLADES or shape == Shape.BLADE_TRAILS
+	return shape == Shape.CHUNKS or shape == Shape.STREAKS or shape == Shape.BLADES or shape == Shape.BLADE_TRAILS or shape == Shape.SPIKES
 
 
 func validate() -> PackedStringArray:
@@ -54,4 +59,6 @@ func validate() -> PackedStringArray:
 		out.append("layer %s: sizes must not be negative, grow_power and height above 0" % name)
 	if is_swarm() and count <= 0:
 		out.append("layer %s: a swarm needs a count" % name)
+	if shape == Shape.CLUSTER and (shards.is_empty() or shards.size() % 3 != 0):  # tune-ok
+		out.append("layer %s: a cluster needs shards, three vectors each" % name)
 	return out

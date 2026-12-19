@@ -406,7 +406,8 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Files: `assets/effects/archer/hsr/skill02_*`, `content/presentation/fx_schedules/archer_heavy.tres`, `content/presentation/timelines/archer_heavy.tres`, `docs/art/captures/g47-archer-bow.png`.
 - Done when: the capture shows bow, arrow trail and impact; `tools/verify.sh` passes.
 
-**[~] G47d. Mydei's throne** (details: slice 13)
+**[x] G47d. Mydei's throne** (details: slice 13)
+- Done 2026-12-19 as an original effect with a crystal seat that follows his hips. Open for G63: the seated pose is only seen briefly and from far away.
 - Who: sonnet/high. Size: large. Heavy. Needs: as G47a, for Mydei.
 - Do: the throne (`Body30`, `Object001` and their two clips) appears under him so he sits on it instead of floating (G45's open note), plus `crystal`, `crystal02`, `boom`, `scene`, `scene02`, `start01`, `start02`. Line the throne seat up with his hips in the body clip.
 - Files: `assets/effects/mydei/hsr/`, `content/presentation/fx_schedules/mydei_*.tres`, `content/presentation/timelines/mydei_ultimate.tres`, `docs/art/captures/g47-mydei*.png`.
@@ -507,7 +508,7 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 - Files: `game/battle/voice_director.gd`, `content/presentation/voice_rules.tres`, `game/content_types/voice_rules.gd`, hooks in `battle.gd`, one test under `tests/`.
 - Done when: an autoplay battle log shows each moment speaking at least once and no overlaps; the test covers cooldown and priority.
 
-**[ ] G52. Subtitles**
+**[~] G52. Subtitles**
 - Who: sonnet/medium. Size: medium. Needs: nothing to start (test with Welt's lines); the text for new lines after G49.
 - Read: `game/battle/battle_hud.gd`, `content/presentation/battle_hud.tres`, `game/content/content_validator.gd`.
 - Do: a subtitle line per voice entry in `content/audio/subtitles.tres` (key, speaker, text). Shown bottom centre in Star Rail's story-dialogue style (speaker name in the hero's colour, white text with a soft shadow, fades), for as long as the sound plays. On by default, a setting to turn off. The validator names voice keys without text.
