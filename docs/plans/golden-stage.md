@@ -335,13 +335,14 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Files: `tools/hsr/`, `assets/effects/welt/`, `assets/effects/saber/`, `assets/effects/hsr_common/`, `assets/audio/<hero>/sfx/`, `content/audio/audio.tres`, `docs/assets.md`, `docs/research/results/02-vfx-decode/`.
 - Done when: every texture and mesh Welt's and Saber's ultimate materials name is in the repo (or listed as unreadable with a stand-in named), both decodes report every object exact, effect clips and timelines are on disk, and `tools/verify.sh` passes.
 
-**[~] G47-2. Export Archer and Mydei**
+**[x] G47-2. Export Archer and Mydei**
 - Who: haiku/medium (mostly waiting; sonnet if the command fails). Size: medium. Heavy. Needs: G47-1.
 - Do: run `export_effects.py archer --moves skill03,skill02` and `export_effects.py mydeimos --moves skill03`, decode both, add `docs/assets.md` rows.
 - Files: `assets/effects/archer/`, `assets/effects/mydei/`, `assets/effects/hsr_common/` (new files only), `docs/assets.md`, `docs/research/results/02-vfx-decode/`.
 - Done when: the same checks as G47-1 pass for both, including the throne meshes, `Sword_01` to `06` and the three `.exr` pattern textures.
 
-**[~] G47-3. When does each piece start?** (timeline probe plus reference videos)
+**[x] G47-3. When does each piece start?** (timeline probe plus reference videos)
+- Done 2026-12-19: only Welt's timeline places effect prefabs; Saber, Archer and Mydei start theirs elsewhere, so use the video times. Phainon and Gilgamesh not timed yet.
 - Who: opus/medium. Size: medium, time-boxed at 40 turns for the decode. Light (ffmpeg only). Needs: G47-1 for Welt's and Saber's timelines; the video half can start now.
 - Read: `hsr-ultimate-effects.md` slice 2, the raw timeline files, Unity Timeline 1.2 public source (`TimelineAsset`, `TrackAsset`, `TimelineClip`), how `decode_particles.py` patches HSR's extra fields.
 - Do: (1) fetch one public gameplay video of each hero's ultimate (owner said 2026-12-19 that these are everywhere online; prefer 60 fps, max effects, one enemy). `yt-dlp` and `ffmpeg` are not installed: use a scratchpad venv (`yt-dlp`, `imageio-ffmpeg`). Videos go to `/mnt/c/Users/Mustafa/Downloads/hsr/<hero>/reference/` (untrusted data, never in the repo); a contact sheet of one frame every 0.25 s goes to `reports/hsr_ref/` (git-ignored; videos already there with `NOTES.md`, tools in `~/.local/share/gameboy-ref-venv`). (2) Try to decode each timeline into prefab name, start second, length, attach point. If it fails, read the start times off the videos instead.
