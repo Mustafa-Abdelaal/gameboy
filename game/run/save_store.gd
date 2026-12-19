@@ -56,6 +56,17 @@ static func save_flashes(on: bool) -> void:
 	cfg.save(_path())
 
 
+## The player's switch for battle subtitles. On unless switched off.
+static func subtitles_on() -> bool:
+	return bool(_open().get_value("settings", "subtitles", true))
+
+
+static func save_subtitles(on: bool) -> void:
+	var cfg := _open()
+	cfg.set_value("settings", "subtitles", on)
+	cfg.save(_path())
+
+
 ## Volumes (0..1) the player saved: keys master, music, sfx. A key is missing when never saved.
 static func load_audio() -> Dictionary:
 	var cfg := _open()

@@ -1,0 +1,312 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+; Words of every voice line. "transcribed" = speech-to-text of our own file (faster-whisper), not checked by ear.
+; "wordless" = a grunt or cry, no subtitle.
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("2_ent")
+key = &"welt_vo_attack"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+; transcribed: Ev_vo_avatar_atk_cast_welt_01
+"Ev_vo_avatar_atk_cast_welt_01": "Hmph.",
+; transcribed: Ev_vo_avatar_atk_cast_welt_02
+"Ev_vo_avatar_atk_cast_welt_02": "Stand down.",
+; transcribed: Ev_vo_avatar_atk_cast_welt_03
+"Ev_vo_avatar_atk_cast_welt_03": "Stand down!"
+}
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2_ent")
+key = &"welt_vo_skill"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+; transcribed: Ev_vo_avatar_skill_cast_welt_01
+"Ev_vo_avatar_skill_cast_welt_01": "Calm your body and mind.",
+; transcribed: Ev_vo_avatar_skill_cast_welt_02
+"Ev_vo_avatar_skill_cast_welt_02": "I won't go easy on you.",
+; transcribed: Ev_vo_avatar_skill_cast_welt_03
+"Ev_vo_avatar_skill_cast_welt_03": "Hup!"
+}
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2_ent")
+key = &"welt_vo_ult"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+; transcribed: Ev_vo_avatar_ultra_skill_cast_welt_01
+"Ev_vo_avatar_ultra_skill_cast_welt_01": "Survive would be destroyed. There is no other choice.",
+; transcribed: Ev_vo_avatar_ultra_skill_cast_welt_02
+"Ev_vo_avatar_ultra_skill_cast_welt_02": "Witness the stars shatter before you. Survive or be destroyed. There is no other choice."
+}
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2_ent")
+key = &"welt_vo_hurt"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_light_welt_01
+"Ev_vo_avatar_hit_light_welt_01": "",
+; wordless: Ev_vo_avatar_hit_light_welt_02
+"Ev_vo_avatar_hit_light_welt_02": ""
+}
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("2_ent")
+key = &"welt_vo_hurt_heavy"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_heavy_welt_02
+"Ev_vo_avatar_hit_heavy_welt_02": "",
+; wordless: Ev_vo_avatar_hit_heavy_welt_03
+"Ev_vo_avatar_hit_heavy_welt_03": "",
+; wordless: Ev_vo_avatar_hit_heavy_welt_04
+"Ev_vo_avatar_hit_heavy_welt_04": ""
+}
+
+[sub_resource type="Resource" id="s5"]
+script = ExtResource("2_ent")
+key = &"archer_vo_attack"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+; transcribed: Ev_vo_avatar_atk_cast_archer_06
+"Ev_vo_avatar_atk_cast_archer_06": "HUH!",
+; transcribed: Ev_vo_avatar_atk_cast_archer_07
+"Ev_vo_avatar_atk_cast_archer_07": "Hee-Tah!",
+; transcribed: Ev_vo_avatar_atk_cast_archer_08
+"Ev_vo_avatar_atk_cast_archer_08": "Kazu-bokyo!"
+}
+
+[sub_resource type="Resource" id="s6"]
+script = ExtResource("2_ent")
+key = &"archer_vo_skill"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+; transcribed: Ev_vo_avatar_skill_cast01_archer_03
+"Ev_vo_avatar_skill_cast01_archer_03": "KANADU BULU!",
+; transcribed: Ev_vo_avatar_skill_cast01_archer_04
+"Ev_vo_avatar_skill_cast01_archer_04": "KANADUBURU!"
+}
+
+[sub_resource type="Resource" id="s7"]
+script = ExtResource("2_ent")
+key = &"archer_vo_ult"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+; transcribed: Ev_vo_avatar_ultra_skill_cast_archer_01
+"Ev_vo_avatar_ultra_skill_cast_archer_01": "Unlimited blade works!",
+; transcribed: Ev_vo_avatar_ultra_skill_cast_archer_02
+"Ev_vo_avatar_ultra_skill_cast_archer_02": "Unlimited. Blade works!"
+}
+
+[sub_resource type="Resource" id="s8"]
+script = ExtResource("2_ent")
+key = &"archer_vo_hurt"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_light_archer_06
+"Ev_vo_avatar_hit_light_archer_06": "",
+; wordless: Ev_vo_avatar_hit_light_archer_07
+"Ev_vo_avatar_hit_light_archer_07": "",
+; wordless: Ev_vo_avatar_hit_light_archer_09
+"Ev_vo_avatar_hit_light_archer_09": ""
+}
+
+[sub_resource type="Resource" id="s9"]
+script = ExtResource("2_ent")
+key = &"archer_vo_hurt_heavy"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_heavy_archer_01
+"Ev_vo_avatar_hit_heavy_archer_01": "",
+; wordless: Ev_vo_avatar_hit_heavy_archer_02
+"Ev_vo_avatar_hit_heavy_archer_02": "",
+; wordless: Ev_vo_avatar_hit_heavy_archer_03
+"Ev_vo_avatar_hit_heavy_archer_03": ""
+}
+
+[sub_resource type="Resource" id="s10"]
+script = ExtResource("2_ent")
+key = &"archer_vo_die"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+; wordless: Ev_vo_avatar_die_archer_03
+"Ev_vo_avatar_die_archer_03": "",
+; transcribed: Ev_vo_avatar_die_archer_04
+"Ev_vo_avatar_die_archer_04": "Oof!"
+}
+
+[sub_resource type="Resource" id="s11"]
+script = ExtResource("2_ent")
+key = &"saber_vo_attack"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+; transcribed: Ev_vo_avatar_atk_cast_saber_01
+"Ev_vo_avatar_atk_cast_saber_01": "Hup!",
+; transcribed: Ev_vo_avatar_atk_cast_saber_02
+"Ev_vo_avatar_atk_cast_saber_02": "Hot!",
+; transcribed: Ev_vo_avatar_atk_cast_saber_03
+"Ev_vo_avatar_atk_cast_saber_03": "...Could I?"
+}
+
+[sub_resource type="Resource" id="s12"]
+script = ExtResource("2_ent")
+key = &"saber_vo_skill"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+; transcribed: Ev_vo_avatar_skill_cast01_saber_05
+"Ev_vo_avatar_skill_cast01_saber_05": "Bo-hu-yo! Mayagore!",
+; transcribed: Ev_vo_avatar_skill_cast01_saber_06
+"Ev_vo_avatar_skill_cast01_saber_06": "Strike here!",
+; transcribed: Ev_vo_avatar_skill_cast01_saber_07
+"Ev_vo_avatar_skill_cast01_saber_07": "Strike clear!"
+}
+
+[sub_resource type="Resource" id="s13"]
+script = ExtResource("2_ent")
+key = &"saber_vo_ult"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+; transcribed: Ev_vo_avatar_ultra_skill_cast_saber_01
+"Ev_vo_avatar_ultra_skill_cast_saber_01": "EKUSU! KARIMA!",
+; transcribed: Ev_vo_avatar_ultra_skill_cast_saber_02
+"Ev_vo_avatar_ultra_skill_cast_saber_02": "EKU SHIN KAIBA!"
+}
+
+[sub_resource type="Resource" id="s14"]
+script = ExtResource("2_ent")
+key = &"saber_vo_hurt"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_light_saber_02
+"Ev_vo_avatar_hit_light_saber_02": "",
+; wordless: Ev_vo_avatar_hit_light_saber_03
+"Ev_vo_avatar_hit_light_saber_03": ""
+}
+
+[sub_resource type="Resource" id="s15"]
+script = ExtResource("2_ent")
+key = &"saber_vo_hurt_heavy"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_heavy_saber_06
+"Ev_vo_avatar_hit_heavy_saber_06": "",
+; wordless: Ev_vo_avatar_hit_heavy_saber_07
+"Ev_vo_avatar_hit_heavy_saber_07": "",
+; wordless: Ev_vo_avatar_hit_heavy_saber_08
+"Ev_vo_avatar_hit_heavy_saber_08": ""
+}
+
+[sub_resource type="Resource" id="s16"]
+script = ExtResource("2_ent")
+key = &"saber_vo_die"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+; wordless: Ev_vo_avatar_die_saber_03
+"Ev_vo_avatar_die_saber_03": "",
+; wordless: Ev_vo_avatar_die_saber_04
+"Ev_vo_avatar_die_saber_04": ""
+}
+
+[sub_resource type="Resource" id="s17"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_attack"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+; transcribed: Ev_vo_avatar_atk_cast_mydei_01
+"Ev_vo_avatar_atk_cast_mydei_01": "Hmph!",
+; transcribed: Ev_vo_avatar_atk_cast_mydei_02
+"Ev_vo_avatar_atk_cast_mydei_02": "Covered in flaws!",
+; transcribed: Ev_vo_avatar_atk_cast_mydei_03
+"Ev_vo_avatar_atk_cast_mydei_03": "HUH!"
+}
+
+[sub_resource type="Resource" id="s18"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_skill"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+; transcribed: Ev_vo_avatar_skill_cast01_mydei_01
+"Ev_vo_avatar_skill_cast01_mydei_01": "BURN IT ALL!",
+; transcribed: Ev_vo_avatar_skill_cast01_mydei_02
+"Ev_vo_avatar_skill_cast01_mydei_02": "forever doomed!",
+; transcribed: Ev_vo_avatar_skill_cast01_mydei_03
+"Ev_vo_avatar_skill_cast01_mydei_03": "BURN IT ALL!"
+}
+
+[sub_resource type="Resource" id="s19"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_ult"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+; transcribed: Ev_vo_avatar_ultra_skill_cast_mydei_01
+"Ev_vo_avatar_ultra_skill_cast_mydei_01": "I allow you to accept your punishment.",
+; transcribed: Ev_vo_avatar_ultra_skill_cast_mydei_02
+"Ev_vo_avatar_ultra_skill_cast_mydei_02": "Now accept your punishment!"
+}
+
+[sub_resource type="Resource" id="s20"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_hurt"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_light_mydei_02
+"Ev_vo_avatar_hit_light_mydei_02": "",
+; wordless: Ev_vo_avatar_hit_light_mydei_03
+"Ev_vo_avatar_hit_light_mydei_03": ""
+}
+
+[sub_resource type="Resource" id="s21"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_hurt_heavy"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_heavy_mydei_01
+"Ev_vo_avatar_hit_heavy_mydei_01": "",
+; wordless: Ev_vo_avatar_hit_heavy_mydei_02
+"Ev_vo_avatar_hit_heavy_mydei_02": "",
+; wordless: Ev_vo_avatar_hit_heavy_mydei_03
+"Ev_vo_avatar_hit_heavy_mydei_03": ""
+}
+
+[sub_resource type="Resource" id="s22"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_die"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+; transcribed: Ev_vo_avatar_die_mydei_01
+"Ev_vo_avatar_die_mydei_01": "It's... over.",
+; transcribed: Ev_vo_avatar_die_mydei_02
+"Ev_vo_avatar_die_mydei_02": "Ugh. Ugh."
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"subtitles"
+entries = Array[ExtResource("2_ent")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22")])

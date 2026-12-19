@@ -508,7 +508,8 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 - Files: `game/battle/voice_director.gd`, `content/presentation/voice_rules.tres`, `game/content_types/voice_rules.gd`, hooks in `battle.gd`, one test under `tests/`.
 - Done when: an autoplay battle log shows each moment speaking at least once and no overlaps; the test covers cooldown and priority.
 
-**[~] G52. Subtitles**
+**[x] G52. Subtitles**
+- Done 2026-12-19: text is transcribed from our audio, not checked by ear (least sure: Saber's two ultimate lines, atk_cast_archer_08).
 - Who: sonnet/medium. Size: medium. Needs: nothing to start (test with Welt's lines); the text for new lines after G49.
 - Read: `game/battle/battle_hud.gd`, `content/presentation/battle_hud.tres`, `game/content/content_validator.gd`.
 - Do: a subtitle line per voice entry in `content/audio/subtitles.tres` (key, speaker, text). Shown bottom centre in Star Rail's story-dialogue style (speaker name in the hero's colour, white text with a soft shadow, fades), for as long as the sound plays. On by default, a setting to turn off. The validator names voice keys without text.
@@ -550,7 +551,7 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 - Files: `assets/effects/aml_minion02/`, `aml_minion03/` (`hsr/` folders), `fx_schedules/aml_minion0*.tres`, `timelines/aml_minion0*_*.tres` (new), their skins' `timelines` and `moments` lines, `docs/art/captures/g58-*.png`.
 - Done when: a strip of each attack, the entrance and both deaths; visual-qa finds nothing broken.
 
-**[ ] G59. Flame Reaver: fire, sounds, voice and Star Rail names**
+**[~] G59. Flame Reaver: fire, sounds, voice and Star Rail names**
 - Who: sonnet/high. Size: large. Heavy. Needs: G48, G49, G47-5, G47-6, G47-7.
 - Read: `docs/research/results/29-flame-reaver/README.md`, his skin and `content/enemies/flame_reaver.tres`, `content/moves/flame_reaver_*.tres`.
 - Do: his effects on each of his five moves, the fire glow he carries in Star Rail (body, staff, cloak edges), his sounds and voice from G49 in his skin (today he has none). Rename his moves to their Star Rail names (from the wiki's enemy page; keep ours where none exists).

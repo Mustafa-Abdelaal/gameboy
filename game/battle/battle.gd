@@ -2106,6 +2106,18 @@ func _refresh_rings() -> void:
 
 # --- The 2D HUD ----------------------------------------------------------------
 
+## The subtitle strip sits beside the HUD, so an ultimate's takeover leaves it up.
+func _build_subtitles() -> void:
+	var old := get_node_or_null("HUD/Root/Subtitles")
+	if old != null:
+		old.get_parent().remove_child(old)
+		old.queue_free()
+	var strip := SubtitleStrip.new()
+	strip.name = "Subtitles"
+	_add_overlay(strip)
+	strip.setup(_hud, Content.registry.subtitles(), hud, _hub)
+
+
 ## Instances the HUD scene (`battle_hud.tscn`) and sets it up from the HudConfig. The old one, if any,
 ## is replaced, so a content reload restyles it.
 func _build_hud() -> void:
@@ -2124,6 +2136,7 @@ func _build_hud() -> void:
 	root.add_child(hud)
 	root.move_child(hud, 0)  # under the banner, toast and menus
 	hud.setup(_hud, config)
+	_build_subtitles()
 	hud.action_pressed.connect(_on_action_button)
 	hud.swap_pressed.connect(_on_swap_button)
 	hud.confirm_pressed.connect(_confirm_selected)

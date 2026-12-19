@@ -218,3 +218,19 @@ extends Resource
 @export var result_in_time: float
 @export var result_slide: float
 @export var result_row_stagger: float
+
+@export_group("Subtitles")
+## Widest a subtitle line may be before it wraps (pixels).
+@export var subtitle_width: float
+## Distance of the line's bottom edge from the screen's bottom, with the HUD up and hidden.
+@export var subtitle_bottom: float
+@export var subtitle_bottom_hud_hidden: float
+@export var subtitle_speaker_font_size: int
+@export var subtitle_font_size: int
+@export var subtitle_shadow_color: Color
+@export var subtitle_shadow_offset: Vector2i
+## Spread of the soft shadow (pixels).
+@export var subtitle_shadow_size: int
+## Seconds to fade in and out.
+@export var subtitle_fade_in: float
+@export var subtitle_fade_out: float

@@ -23,6 +23,7 @@ static func validate(resources: Array) -> PackedStringArray:
 	var rig := _find_camera_rig(resources)
 	_check_duplicate_ids(resources, problems)
 	_check_presentation_sounds(resources, problems)
+	_check_subtitles(resources, problems)
 	var checked_skills := {}
 	for res in resources:
 		if res is MoveData:
@@ -441,6 +442,29 @@ static func _check_presentation_sounds(resources: Array, problems: PackedStringA
 			for key: StringName in [res.boss_music_key, res.boss_arrival_sound]:
 				if key != &"" and not keys.has(key):
 					problems.append("%s: sound key %s is not in the audio map" % [_label(res), key])
+
+
+## Every file of every voice line needs its entry in a SubtitleMap (an empty line = a sound with no words).
+static func _check_subtitles(resources: Array, problems: PackedStringArray) -> void:
+	var map: SubtitleMap
+	for res in resources:
+		if res is SubtitleMap:
+			map = res
+	for res in resources:
+		if not res is AudioMap:
+			continue
+		for e in (res as AudioMap).sounds:
+			if e == null or e.bus != AudioHub.VOICE_BUS:
+				continue
+			var sub := map.entry(e.key) if map != null else null
+			if sub == null:
+				problems.append("subtitles: voice key %s has no text" % e.key)
+				continue
+			if sub.speaker.is_empty():
+				problems.append("subtitles: %s has no speaker" % e.key)
+			for path: String in [e.path] + Array(e.variants):
+				if not sub.lines.has(path.get_file().get_basename()):
+					problems.append("subtitles: %s: no line for %s" % [e.key, path.get_file()])
 
 
 static func _check_audio(map: AudioMap, problems: PackedStringArray) -> void:

@@ -29,6 +29,7 @@ var sfx_volume := 1.0
 var _pool: Array[AudioStreamPlayer] = []
 var _voice: AudioStreamPlayer
 var _voice_priority := 0
+var _voice_key := &""
 var _music: Array[AudioStreamPlayer] = []  # two players for crossfading
 var _active_music := 0
 var _music_key := &""
@@ -208,6 +209,7 @@ func _start(entry: AudioEntry, stream: AudioStream) -> bool:
 		if _voice.playing and entry.priority < _voice_priority:
 			return false
 		_voice_priority = entry.priority
+		_voice_key = entry.key
 		player = _voice
 	else:
 		player = _free_player()
@@ -230,6 +232,18 @@ func _pick_stream(entry: AudioEntry) -> AudioStream:
 			index = (index + 1) % paths.size()
 		_last_variant[entry.key] = index
 	return _stream_for_path(paths[index])
+
+
+## The file of the voice line sounding right now, or empty.
+func voice_path() -> String:
+	if _voice == null or not _voice.playing or _voice.stream == null:
+		return ""
+	return _voice.stream.resource_path
+
+
+## The sound key of that line.
+func voice_key() -> StringName:
+	return _voice_key
 
 
 func _free_player() -> AudioStreamPlayer:

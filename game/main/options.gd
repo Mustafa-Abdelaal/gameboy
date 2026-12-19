@@ -39,6 +39,7 @@ func _ready() -> void:
 	_add_slider("Effects", _hub.sfx_volume, func(v: float) -> void: _hub.sfx_volume = v)
 	_flashes.set_pressed_no_signal(SaveStore.flashes_on())
 	_flashes.toggled.connect(SaveStore.save_flashes)
+	_add_subtitle_check()
 	_fullscreen.toggled.connect(_on_fullscreen_toggled)
 	_sizes.item_selected.connect(_on_size_selected)
 	_close.pressed.connect(close)
@@ -72,6 +73,16 @@ func _add_slider(title: String, value: float, setter: Callable) -> void:
 	var box := _close.get_parent()
 	box.add_child(row)
 	box.move_child(row, _close.get_index())
+
+
+func _add_subtitle_check() -> void:
+	var check := CheckBox.new()
+	check.name = "SubtitlesCheck"
+	check.text = "Subtitles"
+	check.add_theme_font_size_override("font_size", 26)  # tune-ok
+	check.set_pressed_no_signal(SaveStore.subtitles_on())
+	check.toggled.connect(SaveStore.save_subtitles)
+	_flashes.add_sibling(check)
 
 
 func close() -> void:

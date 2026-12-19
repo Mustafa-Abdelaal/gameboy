@@ -149,6 +149,10 @@ func options(id: StringName = &"options") -> OptionsConfig:
 	return find(&"OptionsConfig", id) as OptionsConfig
 
 
+func subtitles(id: StringName = &"subtitles") -> SubtitleMap:
+	return find(&"SubtitleMap", id) as SubtitleMap
+
+
 func audio(id: StringName = &"audio") -> AudioMap:
 	return find(&"AudioMap", id) as AudioMap
 
