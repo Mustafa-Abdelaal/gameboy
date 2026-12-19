@@ -86,3 +86,19 @@ To export again: give `tools/hsr_audio/resolve_event.py` one folder holding link
 - `die_aml_minion03` 01-02: death
 - `vo_..._hit_light` 01-02 and `hit_heavy` 01-02 (each enemy): it is hurt
 - `vo_..._skill01` and `skill02` (each enemy): its shout on the first and second attack
+
+## Battle voice coverage (what is in the repo, 2026-12-19)
+
+Each cell is the key in `content/audio/audio.tres`, then the event name. "-" means nothing is in the repo; the game files were not searched for it.
+
+| Moment | Welt | Saber | Archer | Mydei |
+|---|---|---|---|---|
+| Basic | `welt_vo_attack` (`atk_cast`) | `saber_vo_attack` (`atk_cast`) | `archer_vo_attack` (`atk_cast`) | `mydei_vo_attack` (`atk_cast`) |
+| Skill | `welt_vo_skill` (`skill_cast`) | `saber_vo_skill` (`skill_cast01`) | `archer_vo_skill` (`skill_cast01`) | `mydei_vo_skill` (`skill_cast01`) |
+| Ultimate cast | `welt_vo_ult` (`ultra_skill_cast`) | `saber_vo_ult` (`ultra_skill_cast`) | `archer_vo_ult` (`ultra_skill_cast`) | `mydei_vo_ult` (`ultra_skill_cast`) |
+| Hurt | `welt_vo_hurt` (`hit_light`) | `saber_vo_hurt` (`hit_light`) | `archer_vo_hurt` (`hit_light`) | `mydei_vo_hurt` (`hit_light`) |
+| Hurt, heavy | `welt_vo_hurt_heavy` (`hit_heavy`) | `saber_vo_hurt_heavy` (`hit_heavy`) | `archer_vo_hurt_heavy` (`hit_heavy`) | `mydei_vo_hurt_heavy` (`hit_heavy`) |
+| Downed | - (`welt_die` is a sound effect) | `saber_vo_die` (`die`) | `archer_vo_die` (`die`) | `mydei_vo_die` (`die`) |
+| Battle start, turn start, waiting, ultimate ready, ultimate unleash, weakness break, ally downed, revive, battle won | - | - | - | - |
+
+Full event names are `Ev_vo_avatar_<event>_<hero>`. The Flame Reaver has no sound or voice keys.
