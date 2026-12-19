@@ -29,6 +29,9 @@ enum Path { LINE, ORBIT }
 @export var ease: CameraShot.Ease
 ## Whose height scales back, side, height and look_height (CameraRig.size_scale).
 @export var size_from: CameraShot.SizeFrom = CameraShot.SizeFrom.NONE
+## On: an ACTOR or TARGET anchor or look_at is that unit's head bone instead of its feet, followed
+## every frame, so height and look_height are offsets from the head (a face close-up).
+@export var from_head := false
 
 
 ## The camera pose this key gives for live positions. `facing` is the direction the actor faces

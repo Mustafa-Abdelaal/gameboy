@@ -1282,6 +1282,7 @@ func _present(ev: BattleEvent) -> void:
 			if ev.source.is_party() and views.has(ev.source.key):
 				views[ev.source.key].begin_ready()  # not awaited: the player can act at once
 			hud.set_actor_text("%s's turn" % ev.source.display_name)
+			hud.set_rail_compact(not ev.source.is_party())
 			hud.set_active_card(ev.source.key)
 			_stage_set_actor(ev.source)
 			_director.show_turn(ev.source, true)

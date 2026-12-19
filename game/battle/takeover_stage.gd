@@ -1,7 +1,7 @@
 class_name TakeoverStage
 extends Node3D
 ## The screen takeover of a hero's ultimate (UltimateTakeover): the stage blends to the dark, a spotlight
-## lands on the hero and follows her, and a wipe crosses the screen. `enter` switches it on, `leave` eases
+## lands on the hero and follows her, and a wipe crosses the screen and the hero's face shows on a slanted panel. `enter` switches it on, `leave` eases
 ## it off, `stop` removes it at once (restart). The HUD and the music are the battle's. Presentation only.
 
 const LIGHT_SHADER := preload("res://game/battle/takeover_light.gdshader")
@@ -14,6 +14,7 @@ var _lighting: LightingDirector
 var _hero: Node3D
 var _rig: Node3D  # the lamp, cone and pool of this takeover
 var _wipe: CanvasLayer
+var _face: FaceCutinPanel
 var _tween: Tween
 
 
@@ -30,6 +31,10 @@ func enter(hero: Node3D, data: UltimateTakeover, lighting: LightingDirector) -> 
 	lighting.blend_to(data.lighting)
 	_start_wipe()
 	_start_spotlight()
+	if data.face_cutin != null and hero is CombatantView:
+		_face = FaceCutinPanel.new()
+		add_child(_face)
+		_face.show_face(hero as CombatantView, data.face_cutin)
 
 
 ## Eases back to the stage's own look.
@@ -37,6 +42,8 @@ func leave() -> void:
 	if not _on:
 		return
 	_on = false
+	if is_instance_valid(_face):
+		_face.queue_free()
 	_lighting.blend_back()
 	if _tween != null:
 		_tween.kill()
@@ -60,11 +67,12 @@ func stop_nodes() -> void:
 	if _tween != null:
 		_tween.kill()
 		_tween = null
-	for node in [_rig, _wipe]:  # untyped: the wipe frees itself when it has crossed
+	for node in [_rig, _wipe, _face]:  # untyped: the wipe and the face panel free themselves when done
 		if is_instance_valid(node):
 			node.queue_free()
 	_rig = null
 	_wipe = null
+	_face = null
 
 
 func _process(_delta: float) -> void:

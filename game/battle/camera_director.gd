@@ -79,6 +79,7 @@ var _move_done := false
 var _move_actor: Combatant
 var _move_action: BattleEvent
 var _move_focus: Combatant
+var _move_facing := Vector3.RIGHT
 ## The shot asked for while a holds_camera move was running (empty = none); the latest one wins.
 var _waiting := Callable()
 
@@ -407,6 +408,9 @@ func _advance_move(delta: float) -> void:
 		return
 	var was := _move_age
 	_move_age += delta
+	for i in _move.keys.size():
+		if _move.keys[i].from_head:
+			_resolve_key(_move.keys[i], i)
 	var before := _base
 	_base = CameraMove.sample(_move.keys, _move_poses, _move_pivots, _move_start, _move_age, _move.fps)
 	if _crosses_cut(_move, was, _move_age):
@@ -599,26 +603,22 @@ func play_move(move: CameraMove, actor: Combatant, action: BattleEvent = null, f
 			return
 	_move = null  # a move that is running is replaced
 	_waiting = Callable()
-	var poses: Array[CameraPose] = []
-	var pivots: Array[Vector3] = []
-	var facing := _facing(actor)
-	for key in move.keys:
-		var anchor_point := _anchor_point(key.anchor, actor, action, focus_unit)
-		var look_point := _anchor_point(key.look_at, actor, action, focus_unit)
-		var key_facing := facing
-		# A key about the target alone looks along the blow, from the actor to that target.
-		if key.anchor == CameraKey.Anchor.TARGET and key.look_at == CameraKey.Anchor.TARGET and actor != null and views.has(actor.key):
-			key_facing = _flat_direction(views[actor.key].home_position, anchor_point, facing)
-		poses.append(key.pose_for(anchor_point, look_point, key_facing, _size_of(key.size_from, actor, action, focus_unit)))
-		pivots.append(anchor_point)
-	_move_poses = poses
-	_move_pivots = pivots
-	_move_start = _base.copy()
-	_move_age = 0.0
-	_move_done = false
 	_move_actor = actor
 	_move_action = action
 	_move_focus = focus_unit
+	_move_facing = _facing(actor)
+	var poses: Array[CameraPose] = []
+	var pivots: Array[Vector3] = []
+	for key in move.keys:
+		poses.append(null)
+		pivots.append(Vector3.ZERO)
+	_move_poses = poses
+	_move_pivots = pivots
+	for i in move.keys.size():
+		_resolve_key(move.keys[i], i)
+	_move_start = _base.copy()
+	_move_age = 0.0
+	_move_done = false
 	_move = move
 	if fast:
 		_base = poses[poses.size() - 1].copy()
@@ -626,6 +626,38 @@ func play_move(move: CameraMove, actor: Combatant, action: BattleEvent = null, f
 	else:
 		_base = CameraMove.sample(move.keys, poses, pivots, _move_start, 0.0, move.fps)
 	_apply()
+
+
+## Turns key `i` of a move into its pose and pivot from where the units are now.
+func _resolve_key(key: CameraKey, i: int) -> void:
+	var size := _size_of(key.size_from, _move_actor, _move_action, _move_focus)
+	var anchor_point := _anchor_point(key.anchor, _move_actor, _move_action, _move_focus)
+	var look_point := _anchor_point(key.look_at, _move_actor, _move_action, _move_focus)
+	var key_facing := _move_facing
+	# A key about the target alone looks along the blow, from the actor to that target.
+	if key.anchor == CameraKey.Anchor.TARGET and key.look_at == CameraKey.Anchor.TARGET and _move_actor != null and views.has(_move_actor.key):
+		key_facing = _flat_direction(views[_move_actor.key].home_position, anchor_point, _move_facing)
+	if key.from_head:
+		anchor_point = _head_point(key.anchor, anchor_point, size)
+		look_point = _head_point(key.look_at, look_point, size)
+	_move_poses[i] = key.pose_for(anchor_point, look_point, key_facing, size)
+	_move_pivots[i] = anchor_point
+
+
+## The head of the unit an ACTOR or TARGET anchor names; other anchors keep `point`.
+func _head_point(kind: CameraKey.Anchor, point: Vector3, size: float) -> Vector3:
+	var unit: Combatant = null
+	if kind == CameraKey.Anchor.ACTOR:
+		unit = _move_actor
+	elif kind == CameraKey.Anchor.TARGET:
+		unit = _move_focus
+		if unit == null and _move_action != null and not _move_action.targets.is_empty():
+			unit = _move_action.targets[0]
+	if unit == null or not views.has(unit.key):
+		return point
+	var fallback := point + Vector3.UP * rig.head_fallback_height * size
+	var view: Variant = views[unit.key]
+	return view.head_position(fallback) if view.has_method("head_position") else fallback
 
 
 ## Plays the rig's move called `move_name` for one of the battle's own moments (stagger, kill, wave,

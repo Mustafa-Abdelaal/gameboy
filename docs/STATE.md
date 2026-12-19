@@ -38,6 +38,7 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - Run balance numbers (`content/run/run.tres`) are placeholders. The old 47% boss win rate came from a bot that never uses ultimates, so it means little.
 
 ## Done, newest first
+- 2026-12-19: live face close-up (G28) and fixes: turn list on enemy turns, break text, close-up aim, Archer camera, victory panel. Left: gates 2-4 (owner), G43 (needs the owner), G40 (skipped).
 - 2026-12-19: Mydei's and Saber's effects and ultimates (G36, G37, no voice). Owner to play.
 - 2026-12-19: ultimate slow motion and skip (G30), boss turns (G34), Archer's effects and ultimate (G35, no voice). Owner to play.
 - 2026-12-19: Welt's ultimate effect (G29), boss entrance (G33), battle opening (G38). Owner to play.

@@ -435,12 +435,13 @@ func test_the_ultimate_timeline_plays_the_three_moves_and_then_goes_home() -> vo
 	assert_int(home.scope).is_equal(TimelineCue.Scope.LAST_HIT)
 
 
-func test_the_face_close_up_is_at_face_height_for_a_short_and_a_tall_hero() -> void:
+func test_the_face_close_up_aims_just_above_the_head_and_from_in_front() -> void:
 	var rig := load(RIG_PATH) as CameraRig
-	var key: CameraKey = rig.move(&"ult_face").keys[0]
-	for height: float in [1.55, 1.95]:
-		var pose := key.pose_for(Vector3.ZERO, Vector3.ZERO, Vector3.RIGHT, rig.size_scale(height))
-		assert_float(pose.look.y / height).is_between(0.8, 0.95)
+	var head := Vector3(0.0, 1.1, 0.0)  # a crouch: the head is what counts, not the standing height
+	for key: CameraKey in rig.move(&"ult_face").keys:
+		assert_bool(key.from_head).is_true()
+		var pose := key.pose_for(head, head, Vector3.RIGHT)
+		assert_float(pose.look.y - head.y).is_between(0.0, 0.2)
 		assert_float(pose.position.x).is_greater(0.0)  # in front of the hero
 
 

@@ -56,7 +56,7 @@ script = ExtResource("3")
 frame = -275
 kind = &"camera_move"
 scope = 0
-name = &"ult_face"
+name = &"archer_ult_face"
 
 [sub_resource type="Resource" id="cue_5"]
 script = ExtResource("3")
@@ -110,7 +110,7 @@ script = ExtResource("3")
 frame = -155
 kind = &"camera_move"
 scope = 0
-name = &"ult_impact"
+name = &"archer_ult_draw"
 
 [sub_resource type="Resource" id="cue_21"]
 script = ExtResource("3")
@@ -158,7 +158,7 @@ name = &"idle"
 
 [sub_resource type="Resource" id="a_0"]
 script = ExtResource("3")
-frame = -275
+frame = -90
 kind = &"vfx"
 scope = 0
 name = &"archer_ult_mark"
@@ -232,6 +232,13 @@ kind = &"sfx"
 scope = 0
 name = &"archer_ult_pierce"
 
+[sub_resource type="Resource" id="a_10"]
+script = ExtResource("3")
+frame = -90
+kind = &"camera_move"
+scope = 0
+name = &"archer_ult_target"
+
 [resource]
 script = ExtResource("1")
 id = &"archer_ultimate"
@@ -241,4 +248,4 @@ fallback_hit_gap_frames = 25
 hits_in_turn = true
 hits_in_rounds = true
 beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("a_0"), SubResource("a_1"), SubResource("a_2"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("a_3"), SubResource("a_4"), SubResource("a_5"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("a_6"), SubResource("a_7"), SubResource("a_8"), SubResource("a_9"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("a_0"), SubResource("a_1"), SubResource("a_2"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("a_3"), SubResource("a_4"), SubResource("a_5"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("a_10"), SubResource("a_6"), SubResource("a_7"), SubResource("a_8"), SubResource("a_9"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27")])

@@ -384,7 +384,7 @@ func _run_clip(args: Dictionary) -> void:
 			return
 		await get_tree().process_frame
 	# `--sync-hit`: frame 0 is the moment the first hit lands (its damage number shows), so the strip is the same every run.
-	while rehearsal and args.has("sync-hit") and "_move_total" in scene and int(scene._move_total) <= 0:
+	while rehearsal and args.get("sync-hit", "0") != "0" and "_move_total" in scene and int(scene._move_total) <= 0:
 		await get_tree().process_frame
 	var shots: Array[Image] = []
 	var frame := 0

@@ -102,11 +102,10 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_meter.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_style(_meter, _vfx.telegraph_meter_color, config.bar_background_color)
 	meter_row.add_child(_meter)
-	_meter_label = _label("", int(_vfx.telegraph_meter_height * 0.8), Color.WHITE)  # tune-ok
-	_meter_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# Its own line under the meter: on the bright fill the numbers cannot be read.
+	_meter_label = _label("", _vfx.telegraph_hint_font_size, Color.WHITE)  # tune-ok
 	_meter_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_meter_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_meter.add_child(_meter_label)
+	_tele_box.add_child(_meter_label)
 	_hint = _label("", _vfx.telegraph_hint_font_size, Color.WHITE)  # tune-ok
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_tele_box.add_child(_hint)

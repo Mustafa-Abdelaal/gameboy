@@ -215,7 +215,8 @@ Goal: Welt's ultimate is the moment you'd show a friend.
 - Done 2026-12-18: face close-up, sweep, impact. Strip: `docs/art/captures/g27-ult-camera.png`. Open: the close-up aims by standing height (Mydei low, Archer's arm over his face); aim at the head bone.
 - Who: sonnet/high. Size: medium. Needs: G12, G26. Face close-up, sweep, impact.
 
-**[ ] G28. The live face close-up**
+**[x] G28. The live face close-up**
+- Done 2026-12-19: slanted live face panel. Picture: `docs/art/captures/g28-face.png`. Size and place are a first guess.
 - Who: sonnet/medium. Size: small. Needs: P09 (faces that move), G27.
 
 **[x] G29. Welt's ultimate effects**

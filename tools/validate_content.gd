@@ -166,6 +166,8 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 		var cfg := res as BattlePresentationConfig
 		if cfg.default_hero_style == null or cfg.default_enemy_style == null:
 			out.append("presentation %s: default_hero_style / default_enemy_style missing" % cfg.id)
+	for res in registry.all_of(&"FaceCutin"):
+		out.append_array((res as FaceCutin).validate())
 	for res in registry.all_of(&"MotionSmoothing"):
 		out.append_array((res as MotionSmoothing).validate())
 	for res in registry.all_of(&"HeadLookConfig"):

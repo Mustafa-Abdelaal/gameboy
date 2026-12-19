@@ -27,6 +27,9 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/ult_impact.tres" id="36"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/boss_arrival.tres" id="37"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/opening.tres" id="38"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_ult_face.tres" id="39"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_ult_draw.tres" id="40"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_ult_target.tres" id="41"]
 
 [resource]
 script = ExtResource("1")
@@ -55,6 +58,9 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"ult_face": ExtResource("34"),
 &"ult_sweep": ExtResource("35"),
 &"ult_impact": ExtResource("36"),
+&"archer_ult_face": ExtResource("39"),
+&"archer_ult_draw": ExtResource("40"),
+&"archer_ult_target": ExtResource("41"),
 &"boss_arrival": ExtResource("37"),
 &"opening": ExtResource("38")
 })
@@ -64,6 +70,7 @@ glide_max_degrees = 75.0
 reference_height = 1.7
 size_scale_min = 0.85
 size_scale_max = 1.6
+head_fallback_height = 1.5
 sway_distance = 0.04
 sway_roll = 0.25
 sway_speed = 0.22

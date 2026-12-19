@@ -10,6 +10,7 @@ var _hud: HudConfig
 var _config: BattlePresentationConfig
 var _entries: Dictionary = {}  # token -> TurnEntry
 var _title: Label
+var _compact := false
 
 
 func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
@@ -18,6 +19,14 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title = HudKit.label(hud, hud.rail_title, hud.rail_speed_font_size + 3, hud.dim_text_color)  # tune-ok
 	add_child(_title)
+
+
+## Portraits only (an enemy turn: the full chips would cover the leftmost hero).
+func set_compact(on: bool) -> void:
+	_compact = on
+	_title.visible = not on
+	for entry: TurnEntry in _entries.values():
+		entry.compact = on
 
 
 func refresh(order: Array[Combatant]) -> void:
@@ -48,6 +57,7 @@ func refresh(order: Array[Combatant]) -> void:
 			entry = TurnEntry.new()
 			add_child(entry)
 			entry.setup(order[i], _hud, _config)
+			entry.compact = _compact
 			entry.square = target_size
 			entry.position = target + Vector2(0, _hud.rail_icon_size)
 			entry.modulate.a = 0.0

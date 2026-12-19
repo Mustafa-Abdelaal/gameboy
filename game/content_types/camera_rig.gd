@@ -25,6 +25,8 @@ const REQUIRED_SHOTS: Array[StringName] = [&"overview", &"actor_idle", &"target_
 @export var reference_height: float
 @export var size_scale_min: float
 @export var size_scale_max: float
+## Head height (metres, before size scaling) for a `from_head` key when the model has no head bone.
+@export var head_fallback_height: float
 @export_group("Breathing sway")
 ## How far the camera drifts (metres), how far it rocks (degrees) and how fast (cycles per second).
 @export var sway_distance: float
@@ -123,6 +125,8 @@ func validate() -> PackedStringArray:
 		out.append("camera rig: glide_max_metres and glide_max_degrees must be above 0")
 	if reference_height <= 0.0 or size_scale_min <= 0.0 or size_scale_max < size_scale_min:
 		out.append("camera rig: reference_height and size_scale_min must be above 0, size_scale_max at least size_scale_min")
+	if head_fallback_height <= 0.0:
+		out.append("camera rig: head_fallback_height must be above 0")
 	if sway_distance < 0.0 or sway_roll < 0.0 or sway_speed < 0.0:
 		out.append("camera rig: sway numbers must not be negative")
 	if trauma_max <= 0.0 or trauma_max > 1.0:

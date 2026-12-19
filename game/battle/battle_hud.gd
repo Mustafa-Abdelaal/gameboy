@@ -239,6 +239,10 @@ func show_turns(order: Array[Combatant]) -> void:
 	_turn_rail.refresh(order)
 
 
+func set_rail_compact(on: bool) -> void:
+	_turn_rail.set_compact(on)
+
+
 func turn_entry_count() -> int:
 	return _turn_rail.entry_count()
 

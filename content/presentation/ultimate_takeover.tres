@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" path="res://game/content_types/ultimate_takeover.gd" id="1_ut"]
 [ext_resource type="Resource" path="res://content/lighting/ultimate.tres" id="2_dark"]
+[ext_resource type="Resource" path="res://content/presentation/face_cutin.tres" id="3_face"]
 
 [resource]
 script = ExtResource("1_ut")
 id = &"ultimate_takeover"
 lighting = ExtResource("2_dark")
+face_cutin = ExtResource("3_face")
 spot_color = Color(1, 0.78, 0.3, 1)
 spot_energy = 6.0
 spot_height = 4.5

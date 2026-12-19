@@ -8,6 +8,12 @@ extends Control
 var unit: Combatant
 var token := ""
 var is_current := false
+## Portrait only (no name or speed), so the chip stays clear of the field on enemy turns.
+var compact := false:
+	set(v):
+		compact = v
+		if _hud != null:
+			square = square  # resizes and lays out again
 var _hud: HudConfig
 var _style := StyleBoxFlat.new()
 var _portrait_style := StyleBoxFlat.new()
@@ -20,12 +26,16 @@ var square := 0.0:
 		square = v
 		if _hud == null:
 			return
-		custom_minimum_size = Vector2(_hud.rail_chip_width, v)
-		size = Vector2(_hud.rail_chip_width, v)
+		custom_minimum_size = Vector2(chip_width(), v)
+		size = custom_minimum_size
 		pivot_offset = size / 2.0  # tune-ok
 		if _initial != null:
 			_layout()
 		queue_redraw()
+
+
+func chip_width() -> float:
+	return square if compact else _hud.rail_chip_width
 
 
 func setup(combatant: Combatant, hud: HudConfig, config: BattlePresentationConfig) -> void:
@@ -66,9 +76,13 @@ func set_current(on: bool) -> void:
 func _layout() -> void:
 	var pad := 4.0  # tune-ok
 	var face := square - pad * 2.0  # tune-ok
+	_speed.visible = not compact
+	_name.visible = not compact
 	_initial.size = Vector2(face, face)
 	_initial.position = Vector2(pad, pad)
 	_initial.add_theme_font_size_override("font_size", int(_hud.rail_font_size * face / (_hud.rail_icon_size - pad * 2.0)))  # tune-ok
+	if compact:
+		return
 	var speed_size := _speed.get_combined_minimum_size()
 	_speed.position = Vector2(_hud.rail_chip_width - speed_size.x - 10.0, (square - speed_size.y) / 2.0)  # tune-ok
 	var name_x := square + 6.0  # tune-ok
@@ -83,7 +97,7 @@ func _layout() -> void:
 func _draw() -> void:
 	if _hud == null:
 		return
-	draw_style_box(_style, Rect2(Vector2.ZERO, Vector2(_hud.rail_chip_width, square)))
+	draw_style_box(_style, Rect2(Vector2.ZERO, Vector2(chip_width(), square)))
 	var pad := 4.0  # tune-ok
 	var face := Rect2(Vector2.ONE * pad, Vector2.ONE * (square - pad * 2.0))  # tune-ok
 	draw_style_box(_portrait_style, face)

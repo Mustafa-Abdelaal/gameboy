@@ -8,6 +8,8 @@ extends Resource
 @export var id: StringName
 ## The dark. Its own blend_in_seconds and blend_out_seconds time the change.
 @export var lighting: LightingPreset
+## The panel with the hero's face (null = none).
+@export var face_cutin: FaceCutin
 
 @export_group("Spotlight")
 ## Colour of the lamp that lights the hero, and its strength (0 = no lamp, only the beam).

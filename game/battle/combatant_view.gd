@@ -886,6 +886,23 @@ func _process(delta: float) -> void:
 		tick(delta)
 
 
+## Where the head bone is now (world), or `fallback` when there is none.
+func head_position(fallback: Vector3) -> Vector3:
+	if _skeleton == null or _head_bone < 0 or not _skeleton.is_inside_tree():
+		return fallback
+	return _skeleton.global_transform * _skeleton.get_bone_global_pose(_head_bone).origin
+
+
+## The way the face looks (world): the head bone's forward, else the model's.
+func head_forward() -> Vector3:
+	var preset := _skin.toon_preset if _skin != null else null
+	if preset != null and _skeleton != null and _head_bone >= 0:
+		var turn := _head_look.world_turn() if _head_look != null else Basis.IDENTITY
+		return turn * ToonLook.head_vectors(_skeleton, _head_bone, preset.head_forward_axis, preset.head_right_axis)[0]
+	var basis := _model.global_transform.basis if _model != null else global_transform.basis
+	return basis.orthonormalized().z
+
+
 ## Remembers the face meshes and the head bone, and writes the head direction once (B16).
 func _setup_face_shadow() -> void:
 	_face_meshes.clear()
