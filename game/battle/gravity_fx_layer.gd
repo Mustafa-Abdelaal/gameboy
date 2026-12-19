@@ -1,6 +1,6 @@
 class_name GravityFxLayer
 extends Resource
-## One layer of a gravity effect (GravityFxLook): a mesh or a swarm of meshes with its own shader
+## One layer of a layered effect (GravityFxLook; used by Welt's and Saber's ultimates): a mesh or a swarm of meshes with its own shader
 ## material, alive for a part of the scene's time. Every look number is on the material, every timing
 ## number here. Presentation only.
 
@@ -28,6 +28,10 @@ enum Shape { QUAD, FLAT, SPHERE, TUBE, CHUNKS, STREAKS }
 @export var rotation_degrees: Vector3
 ## Turn around the layer's own up axis.
 @export var spin_degrees_per_second: float
+## Added to offset and rotation_degrees over the life, eased like the size (grow_power): a layer that
+## flies or swings.
+@export var travel: Vector3
+@export var turn_degrees: Vector3
 ## CHUNKS and STREAKS: how many, and the seed that places them (the same picture every time).
 @export var count: int = 0
 @export var seed_value: int = 1  # tune-ok

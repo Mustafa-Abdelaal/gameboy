@@ -42,7 +42,7 @@ func _build(layer: GravityFxLayer) -> void:
 	else:
 		var mesh := MeshInstance3D.new()
 		mesh.mesh = _mesh(layer.shape)
-		mesh.extra_cull_margin = 1.0  # billboards reach outside their flat box  # tune-ok
+		mesh.extra_cull_margin = maxf(1.0, maxf(layer.size_start, layer.size_end))  # billboards and beams reach outside their flat box  # tune-ok
 		node = mesh
 	node.material_override = layer.material
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -71,7 +71,8 @@ func _apply() -> void:
 			fade *= _flash_strength
 		var grow := 1.0 - pow(1.0 - f, layer.grow_power) if layer.grow_power >= 1.0 else pow(f, 1.0 / layer.grow_power)
 		var size := maxf(lerpf(layer.size_start, layer.size_end, grow), 0.001)  # tune-ok
-		node.rotation_degrees = layer.rotation_degrees
+		node.position = layer.offset + layer.travel * grow
+		node.rotation_degrees = layer.rotation_degrees + layer.turn_degrees * grow
 		if layer.spin_degrees_per_second != 0.0:
 			node.rotate_object_local(Vector3.UP, deg_to_rad(layer.spin_degrees_per_second) * age)
 		node.scale = Vector3(size, layer.height if layer.shape == GravityFxLayer.Shape.TUBE else size, size)

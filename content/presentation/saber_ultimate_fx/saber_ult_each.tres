@@ -1,0 +1,126 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_blade.gdshader" id="blade"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 0
+shader = ExtResource("blade")
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/color_c = Color(0.42, 0.24, 1, 1.0)
+shader_parameter/intensity = 2.0
+shader_parameter/width = 0.16
+shader_parameter/core = 0.2
+shader_parameter/flow = 10.0
+shader_parameter/ripple = 0.8
+shader_parameter/tip_start = 0.5
+shader_parameter/foot = 0.02
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"lance"
+shape = 0
+material = SubResource("m0")
+delay = 0.0
+life = 0.6
+size_start = 5.0
+size_end = 7.0
+offset = Vector3(0, 0, 0)
+grow_power = 3.0
+fade_in = 0.03
+fade_out = 0.6
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 1
+shader_parameter/billboard = true
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.42, 0.24, 1, 1.0)
+shader_parameter/intensity = 2.0
+shader_parameter/falloff = 2.0
+shader_parameter/detail = 10.0
+shader_parameter/speed = 6.0
+shader_parameter/roll_speed = -1.5
+shader_parameter/view_push = 0.8
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"burst"
+shape = 0
+material = SubResource("m1")
+delay = 0.04
+life = 0.3
+size_start = 1.0
+size_end = 3.0
+offset = Vector3(0, 1.1, 0)
+grow_power = 2.5
+fade_in = 0.0
+fade_out = 0.6
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 2
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/intensity = 2.6
+shader_parameter/width = 0.07
+shader_parameter/falloff = 4.0
+shader_parameter/detail = 16.0
+shader_parameter/speed = 3.0
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"foot_ring"
+shape = 1
+material = SubResource("m2")
+delay = 0.0
+life = 0.5
+size_start = 0.6
+size_end = 3.6
+offset = Vector3(0, 0.08, 0)
+fade_in = 0.05
+fade_out = 0.6
+grow_power = 2.5
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 3
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/intensity = 2.6
+shader_parameter/radius_min = 0.3
+shader_parameter/radius_max = 1.0
+shader_parameter/height_min = 0.0
+shader_parameter/height_max = 2.2
+shader_parameter/turns = 0.3
+shader_parameter/loop_rate = 1.0
+shader_parameter/size_min = 0.015
+shader_parameter/size_max = 0.04
+shader_parameter/stretch = 2.5
+shader_parameter/max_length = 0.5
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"rising"
+shape = 5
+material = SubResource("m3")
+delay = 0.05
+life = 1.1
+size_start = 1.0
+size_end = 1.0
+count = 36
+seed_value = 61
+fade_in = 0.05
+fade_out = 0.5
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])

@@ -6,8 +6,9 @@ extends Resource
 ## fighters' feet and STAGE_CENTRE the world origin (offset in world axes); BONE is a bone of the
 ## attacker's skeleton and CAMERA the battle camera (offset and turn are the bone's or camera's own,
 ## so in front of the camera is -Z). ENEMY_CENTRE is the floor in the middle of the move's enemies
-## (offset in world axes).
-enum Attach { ACTOR, TARGET, EACH_ENEMY, STAGE_CENTRE, BONE, CAMERA, ENEMY_CENTRE }
+## (offset in world axes). WEAPON is the weapon the attacker holds in the right hand: offset and turn are
+## the weapon's own, so effects lie along the blade whatever the hand bone or skin offset.
+enum Attach { ACTOR, TARGET, EACH_ENEMY, STAGE_CENTRE, BONE, CAMERA, ENEMY_CENTRE, WEAPON }
 
 @export var scene: PackedScene
 ## Seconds after the schedule starts (game time).

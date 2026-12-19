@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_shade.gdshader" id="shade"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_slash.gdshader" id="slash"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 5
+shader = ExtResource("shade")
+shader_parameter/kind = 0
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(0.0, 0.02, 0.08, 0.6)
+shader_parameter/falloff = 0.08
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"dim"
+shape = 0
+material = SubResource("m0")
+delay = 0.0
+life = 0.2
+size_start = 2.6
+size_end = 2.6
+fade_in = 0.0
+fade_out = 0.6
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 6
+shader = ExtResource("slash")
+shader_parameter/kind = 1
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/color_c = Color(0.42, 0.24, 1, 1.0)
+shader_parameter/intensity = 1.8
+shader_parameter/depth = 0.35
+shader_parameter/detail = 56.0
+shader_parameter/speed = 3.0
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"speed_lines"
+shape = 0
+material = SubResource("m1")
+delay = 0.0
+life = 0.34
+size_start = 1.35
+size_end = 1.6
+fade_in = 0.0
+fade_out = 0.6
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 7
+shader = ExtResource("sprite")
+shader_parameter/kind = 0
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(0.92, 0.98, 1, 0.55)
+shader_parameter/color_b = Color(0.4, 0.8, 1, 0.55)
+shader_parameter/intensity = 1.2
+shader_parameter/falloff = 0.35
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"flash"
+shape = 0
+material = SubResource("m2")
+delay = 0.0
+life = 0.16
+size_start = 2.2
+size_end = 2.2
+fade_in = 0.0
+fade_out = 0.85
+flash = true
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])

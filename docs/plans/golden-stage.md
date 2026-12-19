@@ -386,13 +386,14 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Files: `assets/effects/welt/hsr/`, `content/presentation/fx_schedules/welt_*.tres`, `content/presentation/timelines/welt_ultimate.tres`, `docs/art/captures/g47-welt*.png`.
 - Done when: `docs/art/captures/g47-welt.png` shows our ultimate frame next to the reference frame at the same moments, visual-qa finds nothing broken, ultimate tests pass, `tools/verify.sh` passes.
 
-**[~] G47b. Saber's Excalibur** (details: slice 10)
+**[x] G47b. Saber's Excalibur** (details: slice 10)
+- Done 2026-12-19 as an original effect. Open for G63: the camera stays on her face during the swing, so the sweep only shows as crescents after impact.
 - Who: sonnet/high. Size: large. Heavy. Needs: as G47a, for Saber.
 - Do: the same pattern for her 18 prefabs; the blade glow goes on her own weapon (bone attach). Add a shader family only inside `game/battle/hsr_fx/` as a new file if G47-4's set lacks one.
 - Files: `assets/effects/saber/hsr/`, `content/presentation/fx_schedules/saber_*.tres`, `content/presentation/timelines/saber_ultimate.tres`, new files only in `game/battle/hsr_fx/`, `docs/art/captures/g47-saber*.png`.
 - Done when: as G47a, strip `g47-saber.png`.
 
-**[ ] G47c. Archer's Unlimited Blade Works** (details: slices 11 and 12)
+**[~] G47c. Archer's Unlimited Blade Works** (details: slices 11 and 12)
 - Who: sonnet/high. Size: large. Heavy. Needs: as G47a, for Archer; the owner's world-swap answer (default until then: full swap, the arena hides and the sword world replaces it).
 - Do: `scene_01` to `05` (the world), `swordarray*` and `jianyu` (swords in the sky, sword rain), `swords_*`, `swords_hit_*` and `boom_*` on the targets, scheduled in his ultimate.
 - Files: `assets/effects/archer/hsr/` (ultimate prefabs), `content/presentation/fx_schedules/archer_ultimate.tres`, `content/presentation/timelines/archer_ultimate.tres`, `docs/art/captures/g47-archer*.png`.
@@ -505,7 +506,7 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 - Files: `game/battle/voice_director.gd`, `content/presentation/voice_rules.tres`, `game/content_types/voice_rules.gd`, hooks in `battle.gd`, one test under `tests/`.
 - Done when: an autoplay battle log shows each moment speaking at least once and no overlaps; the test covers cooldown and priority.
 
-**[~] G52. Subtitles**
+**[ ] G52. Subtitles**
 - Who: sonnet/medium. Size: medium. Needs: nothing to start (test with Welt's lines); the text for new lines after G49.
 - Read: `game/battle/battle_hud.gd`, `content/presentation/battle_hud.tres`, `game/content/content_validator.gd`.
 - Do: a subtitle line per voice entry in `content/audio/subtitles.tres` (key, speaker, text). Shown bottom centre in Star Rail's story-dialogue style (speaker name in the hero's colour, white text with a soft shadow, fades), for as long as the sound plays. On by default, a setting to turn off. The validator names voice keys without text.

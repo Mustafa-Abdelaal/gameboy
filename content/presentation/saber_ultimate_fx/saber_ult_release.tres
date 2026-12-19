@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_blade.gdshader" id="blade"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 0
+shader = ExtResource("blade")
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/color_c = Color(0.42, 0.24, 1, 1.0)
+shader_parameter/intensity = 2.6
+shader_parameter/width = 0.12
+shader_parameter/core = 0.24
+shader_parameter/flow = 8.0
+shader_parameter/detail = 14.0
+shader_parameter/ripple = 0.5
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"swing"
+shape = 0
+material = SubResource("m0")
+delay = 0.0
+life = 0.25
+size_start = 17.0
+size_end = 17.0
+offset = Vector3(0, 2.4, 0)
+turn_degrees = Vector3(0, 0, -96)
+grow_power = 0.45
+fade_in = 0.05
+fade_out = 0.0
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("blade")
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/color_c = Color(0.42, 0.24, 1, 1.0)
+shader_parameter/intensity = 0.9
+shader_parameter/width = 0.2
+shader_parameter/core = 0.1
+shader_parameter/flow = 5.0
+shader_parameter/ripple = 1.0
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"swing_ghost"
+shape = 0
+material = SubResource("m1")
+delay = 0.05
+life = 0.25
+size_start = 16.0
+size_end = 16.0
+offset = Vector3(0, 2.4, 0)
+turn_degrees = Vector3(0, 0, -80)
+grow_power = 0.45
+fade_in = 0.1
+fade_out = 0.3
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 0
+shader = ExtResource("blade")
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/color_c = Color(0.42, 0.24, 1, 1.0)
+shader_parameter/intensity = 2.4
+shader_parameter/width = 0.13
+shader_parameter/core = 0.2
+shader_parameter/flow = 10.0
+shader_parameter/detail = 16.0
+shader_parameter/ripple = 0.9
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"fallen"
+shape = 0
+material = SubResource("m2")
+delay = 0.25
+life = 0.35
+size_start = 17.0
+size_end = 18.0
+offset = Vector3(0, 2.4, 0)
+rotation_degrees = Vector3(0, 0, -96)
+fade_in = 0.0
+fade_out = 0.9
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])

@@ -1,0 +1,373 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_blade.gdshader" id="blade"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_disk.gdshader" id="disk"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_shell.gdshader" id="shell"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 0
+shader = ExtResource("blade")
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/color_c = Color(0.42, 0.24, 1, 1.0)
+shader_parameter/intensity = 2.4
+shader_parameter/width = 0.11
+shader_parameter/core = 0.22
+shader_parameter/flow = 3.5
+shader_parameter/detail = 14.0
+shader_parameter/ripple = 0.45
+shader_parameter/tip_start = 0.84
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"great_blade"
+shape = 0
+material = SubResource("m0")
+delay = 0.0
+life = 1.5
+size_start = 3.0
+size_end = 19.0
+offset = Vector3(0, 2.4, 0)
+grow_power = 3.0
+fade_in = 0.08
+fade_out = 0.12
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("blade")
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/color_c = Color(0.42, 0.24, 1, 1.0)
+shader_parameter/intensity = 0.9
+shader_parameter/width = 0.3
+shader_parameter/core = 0.1
+shader_parameter/flow = 2.0
+shader_parameter/detail = 9.0
+shader_parameter/ripple = 1.0
+shader_parameter/tip_start = 0.7
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"great_halo"
+shape = 0
+material = SubResource("m1")
+delay = 0.15
+life = 1.35
+size_start = 4.0
+size_end = 20.0
+offset = Vector3(0, 2.2, 0)
+grow_power = 3.0
+fade_in = 0.2
+fade_out = 0.15
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 1
+shader_parameter/billboard = true
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/intensity = 1.8
+shader_parameter/falloff = 2.0
+shader_parameter/detail = 14.0
+shader_parameter/speed = 3.0
+shader_parameter/roll_speed = 0.5
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"guard_star"
+shape = 0
+material = SubResource("m2")
+delay = 0.0
+life = 1.45
+size_start = 2.0
+size_end = 4.5
+offset = Vector3(0, 2.5, 0)
+grow_power = 3.0
+fade_in = 0.05
+fade_out = 0.3
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 0
+shader = ExtResource("shell")
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/intensity = 1.0
+shader_parameter/upright = true
+shader_parameter/detail = 16.0
+shader_parameter/speed = -3.0
+shader_parameter/streakiness = 0.9
+shader_parameter/rim_power = 2.0
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"column"
+shape = 3
+material = SubResource("m3")
+delay = 0.0
+life = 1.4
+size_start = 5.5
+size_end = 2.6
+offset = Vector3(0, 4.0, 0)
+height = 8.0
+grow_power = 2.0
+fade_in = 0.15
+fade_out = 0.3
+
+[sub_resource type="ShaderMaterial" id="m4"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 2
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/intensity = 2.4
+shader_parameter/width = 0.05
+shader_parameter/falloff = 4.0
+shader_parameter/detail = 16.0
+shader_parameter/speed = 3.0
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("layer")
+name = &"quake_0"
+shape = 1
+material = SubResource("m4")
+delay = 0.0
+life = 0.9
+size_start = 1.0
+size_end = 18.0
+offset = Vector3(0, 0.08, 0)
+fade_in = 0.05
+fade_out = 0.6
+grow_power = 2.5
+
+[sub_resource type="ShaderMaterial" id="m5"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 2
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.42, 0.24, 1, 1.0)
+shader_parameter/intensity = 2.4
+shader_parameter/width = 0.05
+shader_parameter/falloff = 4.0
+shader_parameter/detail = 16.0
+shader_parameter/speed = 3.0
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("layer")
+name = &"quake_1"
+shape = 1
+material = SubResource("m5")
+delay = 0.35
+life = 0.9
+size_start = 1.0
+size_end = 15.0
+offset = Vector3(0, 0.08, 0)
+fade_in = 0.05
+fade_out = 0.6
+grow_power = 2.5
+
+[sub_resource type="ShaderMaterial" id="m6"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 2
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/intensity = 2.0
+shader_parameter/width = 0.05
+shader_parameter/falloff = 4.0
+shader_parameter/detail = 16.0
+shader_parameter/speed = 3.0
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("layer")
+name = &"quake_2"
+shape = 1
+material = SubResource("m6")
+delay = 0.7
+life = 0.7
+size_start = 1.0
+size_end = 14.0
+offset = Vector3(0, 0.08, 0)
+fade_in = 0.05
+fade_out = 0.6
+grow_power = 2.5
+
+[sub_resource type="ShaderMaterial" id="m7"]
+render_priority = 0
+shader = ExtResource("disk")
+shader_parameter/color_hot = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_mid = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/color_edge = Color(0.42, 0.24, 1, 1.0)
+shader_parameter/intensity = 1.2
+shader_parameter/inner_radius = 0.2
+shader_parameter/outer_radius = 0.98
+shader_parameter/arms = 11.0
+shader_parameter/twist = 0.6
+shader_parameter/speed = -2.5
+shader_parameter/streak_sharpness = 3.5
+shader_parameter/orbit_lines = 4.0
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("layer")
+name = &"ground_burn"
+shape = 1
+material = SubResource("m7")
+delay = 0.0
+life = 1.45
+size_start = 4.0
+size_end = 14.0
+offset = Vector3(0, 0.09, 0)
+grow_power = 3.0
+fade_in = 0.1
+fade_out = 0.25
+
+[sub_resource type="ShaderMaterial" id="m8"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 3
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/intensity = 2.6
+shader_parameter/radius_min = 1.0
+shader_parameter/radius_max = 6.5
+shader_parameter/height_min = 0.0
+shader_parameter/height_max = 6.0
+shader_parameter/turns = 0.06
+shader_parameter/loop_rate = 1.1
+shader_parameter/size_min = 0.03
+shader_parameter/size_max = 0.09
+shader_parameter/stretch = 3.0
+shader_parameter/max_length = 1.6
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("layer")
+name = &"updraft"
+shape = 5
+material = SubResource("m8")
+delay = 0.0
+life = 1.45
+size_start = 1.0
+size_end = 1.0
+count = 110
+seed_value = 31
+fade_in = 0.15
+fade_out = 0.2
+
+[sub_resource type="ShaderMaterial" id="m9"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 2
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/intensity = 2.2
+shader_parameter/width = 0.08
+shader_parameter/falloff = 4.0
+shader_parameter/detail = 18.0
+shader_parameter/speed = 4.0
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("layer")
+name = &"climb_0"
+shape = 1
+material = SubResource("m9")
+delay = 0.1
+life = 0.6
+size_start = 5.0
+size_end = 1.4
+offset = Vector3(0, 2.6, 0)
+travel = Vector3(0, 13, 0)
+fade_in = 0.15
+fade_out = 0.45
+
+[sub_resource type="ShaderMaterial" id="m10"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 2
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.42, 0.24, 1, 1.0)
+shader_parameter/intensity = 2.2
+shader_parameter/width = 0.08
+shader_parameter/falloff = 4.0
+shader_parameter/detail = 18.0
+shader_parameter/speed = 4.0
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("layer")
+name = &"climb_1"
+shape = 1
+material = SubResource("m10")
+delay = 0.36
+life = 0.6
+size_start = 5.0
+size_end = 1.4
+offset = Vector3(0, 2.6, 0)
+travel = Vector3(0, 13, 0)
+fade_in = 0.15
+fade_out = 0.45
+
+[sub_resource type="ShaderMaterial" id="m11"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 2
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.16, 0.82, 0.95, 1.0)
+shader_parameter/intensity = 2.2
+shader_parameter/width = 0.08
+shader_parameter/falloff = 4.0
+shader_parameter/detail = 18.0
+shader_parameter/speed = 4.0
+
+[sub_resource type="Resource" id="l11"]
+script = ExtResource("layer")
+name = &"climb_2"
+shape = 1
+material = SubResource("m11")
+delay = 0.62
+life = 0.6
+size_start = 5.0
+size_end = 1.4
+offset = Vector3(0, 2.6, 0)
+travel = Vector3(0, 13, 0)
+fade_in = 0.15
+fade_out = 0.45
+
+[sub_resource type="ShaderMaterial" id="m12"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 2
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(0.92, 0.98, 1, 1.0)
+shader_parameter/color_b = Color(0.42, 0.24, 1, 1.0)
+shader_parameter/intensity = 2.2
+shader_parameter/width = 0.08
+shader_parameter/falloff = 4.0
+shader_parameter/detail = 18.0
+shader_parameter/speed = 4.0
+
+[sub_resource type="Resource" id="l12"]
+script = ExtResource("layer")
+name = &"climb_3"
+shape = 1
+material = SubResource("m12")
+delay = 0.88
+life = 0.6
+size_start = 5.0
+size_end = 1.4
+offset = Vector3(0, 2.6, 0)
+travel = Vector3(0, 13, 0)
+fade_in = 0.15
+fade_out = 0.45
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12")])

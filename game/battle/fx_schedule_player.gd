@@ -14,7 +14,8 @@ var skipped := Callable()
 var _schedule: FxSchedule
 var _t := 0.0
 var _waiting: Array[FxScheduleEntry] = []
-var _live: Array[Dictionary] = []  # {holder, anchor, local, end}
+var _live: Array[Dictionary] = []  # {holder, anchor, local, end, on_skeleton}
+var _skeletons: Array[Skeleton3D] = []  # their poses move what BONE and WEAPON entries follow
 var _actor: Node3D
 var _target: Node3D
 var _enemies: Array[Node3D] = []
@@ -57,6 +58,10 @@ func stop() -> void:
 	for item in _live:
 		_remove(item["holder"])
 	_live.clear()
+	for skeleton in _skeletons:
+		if is_instance_valid(skeleton):
+			skeleton.skeleton_updated.disconnect(_place_on_skeleton)
+	_skeletons.clear()
 	for mesh in _hidden:
 		if is_instance_valid(mesh):
 			mesh.visible = true
@@ -93,7 +98,7 @@ func _spawn(e: FxScheduleEntry) -> void:
 	for anchor in _anchors(e):
 		var holder := Node3D.new()  # keeps the scene root's own transform
 		add_child(holder)
-		var item := {"holder": holder, "anchor": anchor, "local": Transform3D(Basis.from_scale(Vector3.ONE * e.scale), e.offset), "end": e.start + e.seconds}
+		var item := {"holder": holder, "anchor": anchor, "local": Transform3D(Basis.from_scale(Vector3.ONE * e.scale), e.offset), "end": e.start + e.seconds, "on_skeleton": e.attach == FxScheduleEntry.Attach.BONE or e.attach == FxScheduleEntry.Attach.WEAPON}
 		_place(item)
 		holder.add_child(e.scene.instantiate())
 		_live.append(item)
@@ -123,15 +128,48 @@ func _anchors(e: FxScheduleEntry) -> Array[Callable]:
 			for skeleton: Skeleton3D in skeletons:
 				var index := skeleton.find_bone(e.bone)
 				if index >= 0:
+					_follow(skeleton)
 					out.append(_bone.bind(skeleton, index))
 					break
 			if out.is_empty() and not _warned.has(e.bone):
 				_warned[e.bone] = true
 				push_warning("fx schedule: the attacker has no bone '%s', entry skipped" % e.bone)
+		FxScheduleEntry.Attach.WEAPON:
+			var weapon := _held_weapon()
+			if weapon != null:
+				out.append(_node_at.bind(weapon))
+			elif not _warned.has(&"weapon"):
+				_warned[&"weapon"] = true
+				push_warning("fx schedule: the attacker holds no weapon, entry skipped")
 		FxScheduleEntry.Attach.CAMERA:
 			if is_instance_valid(_camera):
 				out.append(_view_of.bind(_camera))
 	return out
+
+
+## The right-hand weapon scene under its BoneAttachment3D (CombatantView names it Weapon_<bone>,
+## the right hand first), or null.
+func _held_weapon() -> Node3D:
+	if not is_instance_valid(_actor):
+		return null
+	for holder in _actor.find_children("Weapon_*", "BoneAttachment3D", true, false):
+		if holder.get_child_count() > 0 and holder.get_parent() is Skeleton3D:
+			_follow(holder.get_parent() as Skeleton3D)
+			return holder.get_child(0) as Node3D
+	return null
+
+
+## Bone modifiers (blends, cloth) pose the skeleton after _process, so what follows it is placed again then.
+func _follow(skeleton: Skeleton3D) -> void:
+	if not _skeletons.has(skeleton):
+		_skeletons.append(skeleton)
+		skeleton.skeleton_updated.connect(_place_on_skeleton)
+
+
+func _place_on_skeleton() -> void:
+	for item in _live:
+		if item["on_skeleton"]:
+			_place(item)
 
 
 # The anchors take untyped arguments: a freed node cannot be passed as a typed one.
@@ -153,6 +191,10 @@ func _bone(skeleton, index: int) -> Variant:
 	if not is_instance_valid(skeleton):
 		return null
 	return (skeleton.global_transform * skeleton.get_bone_global_pose(index)).orthonormalized()
+
+
+func _node_at(node) -> Variant:
+	return (node as Node3D).global_transform.orthonormalized() if is_instance_valid(node) else null
 
 
 func _view_of(camera) -> Variant:

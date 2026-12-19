@@ -97,6 +97,9 @@ static func validate(resources: Array) -> PackedStringArray:
 		elif res is FxSchedule:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
+		elif res is GravityFxLook:
+			for p in res.validate():
+				problems.append("%s: %s" % [_label(res), p])
 		elif res is TimelineSet:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
