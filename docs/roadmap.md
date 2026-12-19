@@ -8,6 +8,8 @@ The goal: one complete battle, with effects, sound and animation, no less polish
 
 **Re-planned 2026-12-17, picture first.** Phases C and D are now four milestones, in `docs/plans/golden-stage.md`. The character pipeline (E1) no longer waits: it runs beside them, in `docs/plans/character-pipeline.md`.
 
+**Planned 2026-12-19, the owner's full plan.** Three milestones added to `docs/plans/golden-stage.md`, with an audit of the battle against Star Rail: Milestone 6, AAA polish of the golden battle in every area (effects on every move, voice at every moment with subtitles, boss fire and phase 2, HUD, transitions, music); Milestone 7, Gintoki fights in Saber's place on her Star Rail clips; Milestone 8, Alice gets a kit and real model and animation work.
+
 | Step | What it delivers | Status |
 |---|---|---|
 | A Direction | `docs/art/target.md`, reference stills, one beat sheet | done (2026-12-13) |

@@ -5,9 +5,9 @@
 Last updated: 2026-12-17. Setup on a new PC: `docs/handoffs/START-HERE.md`.
 
 ## Next
-Two plans, worked one slice at a time by the `route` skill. They can run side by side in two sessions.
-- `/route golden`: the battle (`docs/plans/golden-stage.md`). First slice: heroes walk home after their ultimate (`G01`).
-- `/route pipeline`: models and animations (`docs/plans/character-pipeline.md`). First slice: one table of what every character has and lacks (`P01`).
+The owner's full plan (2026-12-19), in `docs/plans/golden-stage.md`, worked one slice at a time by `/route golden` and `/route pipeline`:
+- Finish the Star Rail ultimate effects (`G47`), then Milestone 6: the golden battle at Star Rail's polish in everything, with voice and subtitles (`G48` to `G71`).
+- Milestone 7: Gintoki in Saber's place, on her clips, looking good (`G72` to `G78`). Milestone 8: Alice, our own model, kit and animations (`G80` to `G89`).
 
 ## In progress (other sessions, 2026-12-17)
 - Archer, Mydei and Saber: the toon look is done for all three; the rest of what Welt got is in the pipeline plan, part B.

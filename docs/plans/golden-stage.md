@@ -323,7 +323,7 @@ Owner, 2026-12-19: the Star Rail heroes are finished assets to build the game ar
 
 All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill03_timeline.playable`) that says when each prefab starts. It may not decode (`G47-2`); the fallback is timing read off reference videos.
 
-*Who touches what.* Shared slices own the shared files. Hero slices touch only their own: `assets/effects/<hero>/hsr/` (generated scenes), `content/presentation/hsr_fx/<hero>_*.tres` (their effect schedule), `content/presentation/timelines/<hero>_ultimate.tres` (Archer's bow slice: `archer_heavy.tres`), and `docs/art/captures/g47-<hero>*.png`. They never edit `vfx.tres`, `audio.tres`, `docs/assets.md`, `docs/STATE.md` or this plan: the session that started them writes the marks and the STATE line after reading their report. The old scenes (`welt_lattice_*`, `saber_ult_*`, `archer_ult_*`, `mydei_ult_*`) are retired together in `G47-8`.
+*Who touches what.* Shared slices own the shared files. Hero slices touch only their own: `assets/effects/<hero>/hsr/` (generated scenes), `content/presentation/fx_schedules/<hero>_*.tres` (their effect schedule), `content/presentation/timelines/<hero>_ultimate.tres` (Archer's bow slice: `archer_heavy.tres`), and `docs/art/captures/g47-<hero>*.png`. They never edit `vfx.tres`, `audio.tres`, `docs/assets.md`, `docs/STATE.md` or this plan: the session that started them writes the marks and the STATE line after reading their report. The old scenes (`welt_lattice_*`, `saber_ult_*`, `archer_ult_*`, `mydei_ult_*`) are retired together in `G47-8`.
 
 *Order.* Can start now, side by side: `G47-1` (heavy), `G47-3` (light), `G47-4` (heavy), `G47-7` (code, heavy only for the test run; never more than two heavy at once). Then `G47-2` after `G47-1` (the exporter runs one at a time), `G47-5` after `G47-1` and `G47-4`, `G47-6` after `G47-5`. `G47-3`'s video half starts now; its decode half waits for `G47-1`. The hero slices need `G47-5`, `G47-6`, `G47-7` and their hero's export; at most two at once (memory rule).
 
@@ -335,20 +335,20 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Files: `tools/hsr/`, `assets/effects/welt/`, `assets/effects/saber/`, `assets/effects/hsr_common/`, `assets/audio/<hero>/sfx/`, `content/audio/audio.tres`, `docs/assets.md`, `docs/research/results/02-vfx-decode/`.
 - Done when: every texture and mesh Welt's and Saber's ultimate materials name is in the repo (or listed as unreadable with a stand-in named), both decodes report every object exact, effect clips and timelines are on disk, and `tools/verify.sh` passes.
 
-**[ ] G47-2. Export Archer and Mydei**
+**[~] G47-2. Export Archer and Mydei**
 - Who: haiku/medium (mostly waiting; sonnet if the command fails). Size: medium. Heavy. Needs: G47-1.
 - Do: run `export_effects.py archer --moves skill03,skill02` and `export_effects.py mydeimos --moves skill03`, decode both, add `docs/assets.md` rows.
 - Files: `assets/effects/archer/`, `assets/effects/mydei/`, `assets/effects/hsr_common/` (new files only), `docs/assets.md`, `docs/research/results/02-vfx-decode/`.
 - Done when: the same checks as G47-1 pass for both, including the throne meshes, `Sword_01` to `06` and the three `.exr` pattern textures.
 
-**[ ] G47-3. When does each piece start?** (timeline probe plus reference videos)
+**[~] G47-3. When does each piece start?** (timeline probe plus reference videos)
 - Who: opus/medium. Size: medium, time-boxed at 40 turns for the decode. Light (ffmpeg only). Needs: G47-1 for Welt's and Saber's timelines; the video half can start now.
 - Read: `hsr-ultimate-effects.md` slice 2, the raw timeline files, Unity Timeline 1.2 public source (`TimelineAsset`, `TrackAsset`, `TimelineClip`), how `decode_particles.py` patches HSR's extra fields.
 - Do: (1) fetch one public gameplay video of each hero's ultimate (owner said 2026-12-19 that these are everywhere online; prefer 60 fps, max effects, one enemy). `yt-dlp` and `ffmpeg` are not installed: use a scratchpad venv (`yt-dlp`, `imageio-ffmpeg`). Videos go to `/mnt/c/Users/Mustafa/Downloads/hsr/<hero>/reference/` (untrusted data, never in the repo); a contact sheet of one frame every 0.25 s goes to `reports/hsr_ref/` (git-ignored; videos already there with `NOTES.md`, tools in `~/.local/share/gameboy-ref-venv`). (2) Try to decode each timeline into prefab name, start second, length, attach point. If it fails, read the start times off the videos instead.
 - Files: `docs/research/results/hsr-ult-timing/<hero>.json`, `reports/hsr_ref/*`.
 - Done when: a timing file exists for each of the four heroes, each line marked `decoded` or `from video`.
 
-**[ ] G47-4. The Star Rail shader set** (details: `hsr-ultimate-effects.md` slice 3)
+**[~] G47-4. The Star Rail shader set** (details: `hsr-ultimate-effects.md` slice 3)
 - Who: sonnet/high. Size: large. Heavy. Needs: nothing (Welt's material JSONs are on disk); recheck Saber's materials after G47-1 for new families.
 - Read: `02-extract-vfx-and-particles.md` finding 2 (the shader-family table), 5 to 10 material JSONs per family from `Downloads/hsr/welt/effects_dump/materials/`, `game/battle/scene_fx_ring.gdshader` and `dissolve.gdshaderinc` for style.
 - Do: Godot shaders for each family (glow one- and three-channel, dissolve plain, swirl and mesh, scrolling texture with mask and noise, screen distortion, ground decal), uniform names = the HSR material property names so values copy one to one. One test scene, one quad per shader, captured with `tools/screenshot.sh`.
@@ -371,40 +371,50 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Done 2026-12-19: reviewed. Named `fx_schedule` (cue kind, `content/presentation/fx_schedules/<name>.tres`), one cue per timeline. No schedule uses it yet, so not seen in a real battle.
 - Who: sonnet/high. Size: medium. Review: yes (it runs inside every ultimate). Needs: nothing to start (test with a placeholder scene); G47-3's timing format before it's final.
 - Read: `game/battle/cue_player.gd` (`_vfx`, `_places`), `game/battle/effects_player.gd` (how a scene effect spawns, slow motion and skip), `game/battle/takeover_stage.gd`, `game/battle/ultimate_pace.gd`, `game/content/content_validator.gd`.
-- Do: a resource type (`game/content_types/hsr_fx_schedule.gd`): a list of entries (scene, start second, attach: actor, target, each enemy, stage centre, a named bone or the camera; offset; scale), plus "hide the arena while it plays" for world swaps. A new timeline cue kind `hsr_fx` whose `name` loads `content/presentation/hsr_fx/<name>.tres` by path, so no shared registry needs editing per hero. Runs on game time (slow motion), stops cleanly on skip and on battle restart. Validator checks. A unit test with a placeholder scene.
+- Do: a resource type (`game/content_types/hsr_fx_schedule.gd`): a list of entries (scene, start second, attach: actor, target, each enemy, stage centre, a named bone or the camera; offset; scale), plus "hide the arena while it plays" for world swaps. A new timeline cue kind `hsr_fx` whose `name` loads `content/presentation/fx_schedules/<name>.tres` by path, so no shared registry needs editing per hero. Runs on game time (slow motion), stops cleanly on skip and on battle restart. Validator checks. A unit test with a placeholder scene.
 - Files: `game/content_types/hsr_fx_schedule.gd`, `game/battle/hsr_fx_player.gd`, `game/battle/cue_player.gd`, `game/battle/takeover_stage.gd`, `game/content/content_validator.gd`, one test under `tests/`.
 - Done when: the test passes (start times, attach points, skip, restart), `tools/verify.sh` passes.
 
 **[ ] G47a. Welt's black hole** (details: slice 6)
 - Who: sonnet/high. Size: large. Heavy. Needs: G47-3 (Welt), G47-5, G47-6, G47-7.
 - Read: G47-3's `welt.json`, the ultimate section of `docs/art/welt-effects-ingredients.md` (heading "Ultimate black hole"), `content/presentation/timelines/welt_ultimate.tres`, the Welt sheet under `reports/hsr_ref/`.
-- Do: generate the 17 prefabs into `assets/effects/welt/hsr/`, write `content/presentation/hsr_fx/welt_ultimate.tres`, and swap the lattice cues in Welt's ultimate timeline for one `hsr_fx` cue. Keep the hits on their frames.
-- Files: `assets/effects/welt/hsr/`, `content/presentation/hsr_fx/welt_*.tres`, `content/presentation/timelines/welt_ultimate.tres`, `docs/art/captures/g47-welt*.png`.
+- Do: generate the 17 prefabs into `assets/effects/welt/hsr/`, write `content/presentation/fx_schedules/welt_ultimate.tres`, and swap the lattice cues in Welt's ultimate timeline for one `fx_schedule` cue. Keep the hits on their frames.
+- Files: `assets/effects/welt/hsr/`, `content/presentation/fx_schedules/welt_*.tres`, `content/presentation/timelines/welt_ultimate.tres`, `docs/art/captures/g47-welt*.png`.
 - Done when: `docs/art/captures/g47-welt.png` shows our ultimate frame next to the reference frame at the same moments, visual-qa finds nothing broken, ultimate tests pass, `tools/verify.sh` passes.
 
 **[ ] G47b. Saber's Excalibur** (details: slice 10)
 - Who: sonnet/high. Size: large. Heavy. Needs: as G47a, for Saber.
 - Do: the same pattern for her 18 prefabs; the blade glow goes on her own weapon (bone attach). Add a shader family only inside `game/battle/hsr_fx/` as a new file if G47-4's set lacks one.
-- Files: `assets/effects/saber/hsr/`, `content/presentation/hsr_fx/saber_*.tres`, `content/presentation/timelines/saber_ultimate.tres`, new files only in `game/battle/hsr_fx/`, `docs/art/captures/g47-saber*.png`.
+- Files: `assets/effects/saber/hsr/`, `content/presentation/fx_schedules/saber_*.tres`, `content/presentation/timelines/saber_ultimate.tres`, new files only in `game/battle/hsr_fx/`, `docs/art/captures/g47-saber*.png`.
 - Done when: as G47a, strip `g47-saber.png`.
 
 **[ ] G47c. Archer's Unlimited Blade Works** (details: slices 11 and 12)
 - Who: sonnet/high. Size: large. Heavy. Needs: as G47a, for Archer; the owner's world-swap answer (default until then: full swap, the arena hides and the sword world replaces it).
 - Do: `scene_01` to `05` (the world), `swordarray*` and `jianyu` (swords in the sky, sword rain), `swords_*`, `swords_hit_*` and `boom_*` on the targets, scheduled in his ultimate.
-- Files: `assets/effects/archer/hsr/` (ultimate prefabs), `content/presentation/hsr_fx/archer_ultimate.tres`, `content/presentation/timelines/archer_ultimate.tres`, `docs/art/captures/g47-archer*.png`.
+- Files: `assets/effects/archer/hsr/` (ultimate prefabs), `content/presentation/fx_schedules/archer_ultimate.tres`, `content/presentation/timelines/archer_ultimate.tres`, `docs/art/captures/g47-archer*.png`.
 - Done when: as G47a, strip `g47-archer.png`; the arena comes back after the ultimate.
 
 **[ ] G47c2. Archer's bow and arrow** (his skill, the heavy move)
 - Who: sonnet/medium. Size: medium. Heavy. Needs: G47-2, G47-5, G47-6, G47-7. Can run beside G47c.
 - Do: `skill02_weapon` (the bow appears), `skill02_tailing` (the arrow's trail), `skill02_boom` and `skill02_hit` into his heavy move.
-- Files: `assets/effects/archer/hsr/skill02_*`, `content/presentation/hsr_fx/archer_heavy.tres`, `content/presentation/timelines/archer_heavy.tres`, `docs/art/captures/g47-archer-bow.png`.
+- Files: `assets/effects/archer/hsr/skill02_*`, `content/presentation/fx_schedules/archer_heavy.tres`, `content/presentation/timelines/archer_heavy.tres`, `docs/art/captures/g47-archer-bow.png`.
 - Done when: the capture shows bow, arrow trail and impact; `tools/verify.sh` passes.
 
 **[ ] G47d. Mydei's throne** (details: slice 13)
 - Who: sonnet/high. Size: large. Heavy. Needs: as G47a, for Mydei.
 - Do: the throne (`Body30`, `Object001` and their two clips) appears under him so he sits on it instead of floating (G45's open note), plus `crystal`, `crystal02`, `boom`, `scene`, `scene02`, `start01`, `start02`. Line the throne seat up with his hips in the body clip.
-- Files: `assets/effects/mydei/hsr/`, `content/presentation/hsr_fx/mydei_*.tres`, `content/presentation/timelines/mydei_ultimate.tres`, `docs/art/captures/g47-mydei*.png`.
+- Files: `assets/effects/mydei/hsr/`, `content/presentation/fx_schedules/mydei_*.tres`, `content/presentation/timelines/mydei_ultimate.tres`, `docs/art/captures/g47-mydei*.png`.
 - Done when: as G47a, strip `g47-mydei.png`; a still at mid-ultimate shows him seated, not floating.
+
+**[ ] G47e. Phainon's ultimate effects** (added 2026-12-19: the owner asked for the whole Star Rail roster)
+- Who: sonnet/high. Size: large. Heavy. Needs: as G47a, for Phainon (his export is part of G47-2; his reference video and timing are still to fetch).
+- Do: the same pattern as G47a, matching Star Rail. Files: `assets/effects/phainon/hsr/`, `content/presentation/fx_schedules/phainon_*.tres`, `content/presentation/timelines/phainon_ultimate.tres` (new if missing), `docs/art/captures/g47-phainon*.png`.
+- Done when: as G47a, strip `g47-phainon.png`.
+
+**[ ] G47f. Gilgamesh's ultimate effects** (added 2026-12-19, as G47e)
+- Who: sonnet/high. Size: large. Heavy. Needs: as G47e, for Gilgamesh.
+- Do: the same pattern. Files: `assets/effects/gilgamesh/hsr/`, `content/presentation/fx_schedules/gilgamesh_*.tres`, `content/presentation/timelines/gilgamesh_ultimate.tres` (new if missing), `docs/art/captures/g47-gilgamesh*.png`.
+- Done when: as G47a, strip `g47-gilgamesh.png`.
 
 **[ ] G47-8. Retire the old ultimate effects**
 - Who: haiku/medium. Size: small. Needs: G47a to G47d.
@@ -413,6 +423,302 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 
 No play gate for G47 (owner, 2026-12-19): finished effects are compared with the reference footage by us; the owner speaks up if something looks wrong.
 
+## The owner's full plan (2026-12-19)
+
+Owner, 2026-12-19, leaving the work to run on its own: "DO NOT STOP until we're 100% done the entire plan". Three steps, in this order:
+1. **Milestone 6:** the golden battle at Star Rail's level of polish in everything: animations, effects, music, sound effects, voice lines with subtitles, camera, screens. Use Star Rail assets for heroes and enemies alike.
+2. **Milestone 7:** Gintoki (not a Star Rail model) takes Saber's place in the golden battle, playing Saber's own animations, and actually looks good. This proves Star Rail animations work on our own models.
+3. **Milestone 8:** Alice, whose model and animations we made ourselves; she gets a kit, then real work on both model and animations.
+
+Standing rules for all three: no slice waits on the owner judging or tuning (silence means happy); any question about a Star Rail hero is answered by matching Star Rail; numbers live in `content/`. Each milestone ends with a check against Star Rail footage that files follow-up slices for what is still short.
+
+### Where the golden battle stands against Star Rail (audit, 2026-12-19)
+
+Checked in the files on 2026-12-19, not by playing. "Unverified" means the file exists but nobody has looked at it on screen, or the Star Rail side wasn't checked. The asset map caches are `~/.cache/hsr-export/<id>.json` (Mydei's is `mydeimos.json`; Flame Reaver has none).
+
+| Area | Today | Star Rail has (in the game files) | Gap, and the slice |
+|---|---|---|---|
+| Hero idle, hits, stun, death, revive | All four heroes play their own Star Rail clips (`Ani_StandBy`, `Ani_Hit_L/H`, `Ani_State_Stun*`, `Ani_Die`, `Ani_Revive`) | Same | None found |
+| Hero entrance | Borrowed: `Ani_Skill01_Ready` | No battle entrance clip. Map clips exist: `Adv_Ani_Run`, `RunStop_L/R` | Run-in from map clips (`G48`, `G50`) |
+| Hero victory | Borrowed: `Ani_TeamStandBy` | No battle victory clip. Every hero has `Adv_Ani_Idle_Show_01/02`, a flourish with a prop (Saber's crepe, Archer's bat, Mydei's cup) and its own effects | Victory from the idle show (`G48`, `G50`) |
+| Hero faces | Welt only (`face_player.gd`) | `EmotionClip` and `GraphEmotion` for all four | Saber, Archer, Mydei faces (`G48`, `G50`) |
+| Hero basic, light, heavy effects | Our own looks (`<hero>_light_hit_look.tres` and the like); basics use the shared `basic_melee` timeline | Prefabs per move: Welt `skill01` 12, `skill02` 23; Saber 13, 44, plus `mazeskill01`; Archer 11, 43, plus `mazeattack`; Mydei 2, 21, plus `mazeattack01`. Hit prefabs for each | Star Rail effects on every move (`G48`, `G54` to `G57`); Archer's heavy is `G47c2` |
+| Hero skill cameras | Our own camera moves | Camera clips for Saber `Skill01_V2` and `Skill02`, Archer `Skill02` (two), Mydei `Skill21`. Welt has only his ultimate one | Use them where the move matches (`G54` to `G57`) |
+| Ultimates | Star Rail clip and camera (G45); effects being rebuilt | Everything | `G47` (in progress) |
+| Screen effects inside moves | Our own flash, slow motion, impact frames | Timeline tracks: chromatic aberration, colour grading, depth of field, motion blur, gaussian blur, camera shake | A screen-effect cue that reads them (`G62`) |
+| Small enemies | Star Rail model, clips, `Ani_Appear` entrance, sounds and grunts | Prefabs: Reaver `skill01` 8, `skill02` 5, hit, die 2; Distorter `skill02` 7, appear 2, die 2. `Ani_Die_Fly` unused | Their effects, appear and die effects, fly-away death (`G58`) |
+| Boss (Flame Reaver) | Star Rail model and clips, our own move names ("Reaping Swing"), **no sounds at all**, no effects, purple phase-2 tint | About 40 fire effect textures (unverified which prefabs), a cinematic move `Skill06A/B/C` with its own camera clip, a second form `W4_FireProwler_01`, `Ani_ChangePhase` | Fire effects, sounds, voice, Star Rail names (`G59`); cinematic big move and second form (`G60`) |
+| Hits, breaks, kills | White flash, our own shatter sound, dissolve | Common hit sparks, element-coloured toughness break, "Weakness Break" text, per-enemy die prefabs | `G61` |
+| Music | Amphoreus battle theme; Flame Reaver boss theme (first phase only); our own victory jingle | Boss themes usually have a second phase (unverified for this boss); victory sting (unverified) | `G49`, `G67` |
+| Sound effects | Welt: 36 Star Rail sounds. Saber, Archer, Mydei: 3 each. UI: Kenney and generic | Per-move sounds for every hero, UI sounds (unverified names) | `G49` |
+| Voice | Attack, skill, ultimate, hurt light and heavy, death for the four heroes (death not for Welt) | Battle start, turn start, idle on turn, ultimate ready, weakness break, ally downed, revive, battle won (names unverified) | `G49`, `G51` |
+| Subtitles | None anywhere | Star Rail does not subtitle battle lines; its story dialogue has a speaker-name subtitle style | Subtitles for every line in that style (`G52`, `G53`) |
+| Camera | Planned per moment (`docs/art/camera-plan.md`), all our own except ultimates | Reference videos in `reports/hsr_ref/` are ultimates only | Pass against basic and skill footage after the effects (`G63`) |
+| HUD | Dark cut-corner panels, Star Rail portraits and icons | Action-value turn list, diamond skill points, round ultimate portraits that fill and shine when ready, HP and toughness bars over enemies | `G64` |
+| Battle entry, wave change, boss warning | Wave 1 opening (G38), boss walks in (G33). No panel behind "Wave 1" text, no filled banner (G10 note) | Screen-shatter entry, "Wave 2/2" banner, enemies appear with an effect | `G65` |
+| Results | Animated result panel (G39). No defeat screen checked | Normal battles have none; Simulated Universe and events have reward panels | `G66` |
+| Arena | Obsidian arena, sky, pylons | Living backdrops: drifting motes, slow clouds, light shafts | `G68` |
+| Speed | Median 7.1 ms, worst 43 ms before the Star Rail effects | — | Re-measure with every effect in (`G70`) |
+
+Not possible from the Star Rail files: subtitle text (the voice files hold no words; `G52` gets it from the Star Rail wiki or by transcribing), battle entrance and victory clips (none exist; the map clips stand in), the game's shaders (rebuilt in `G47-4`), and anything for Gintoki and Alice.
+
+## Milestone 6: AAA polish (added 2026-12-19)
+
+Goal: every second of the golden battle could sit next to Star Rail footage. Slice numbers leave gaps so the final check (`G71`) can file follow-ups as `G71a`, `G71b` and so on.
+
+*Who touches what.* Hero slices `G54` to `G57` touch only their hero's files: `assets/effects/<hero>/hsr/`, `content/presentation/fx_schedules/<hero>_*.tres`, `content/presentation/timelines/<hero>_*.tres`, their skin's `timelines` lines, `docs/art/captures/g5x-<hero>*.png`. Enemy slices `G58` to `G60` the same for their enemy. Only `G49` edits `content/audio/audio.tres` and `docs/assets.md`; later slices that need a sound add it to their report and the coordinating session registers it. `game/battle/battle.gd` is shared: `G51`, `G53`, `G60`, `G65`, `G66` touch it, so never two of them at once. Memory rule: at most two heavy slices at once.
+
+*Order.* `G48` and `G49` first (exports; the exporter runs one at a time, so not side by side). `G52` can start any time. Then `G54` to `G58` side by side, two at a time (they also need `G47-5`, `G47-6`, `G47-7`). Then `G59`, `G60`, `G61`, `G62`. `G51`, `G53` after `G49` and `G52`. `G63` after the effect slices. `G64` to `G68` any time after `G48`. `G67`, `G69`, `G70` near the end, `G71` last.
+
+**[ ] G48. Export everything else the golden battle uses** (effects, cameras and clips for basic, light, heavy, hits, entrance, victory, faces)
+- Who: sonnet/medium. Size: large. Heavy (AnimeStudio, one block at a time). Needs: G47-2 finished (the exporter is free).
+- Read: `tools/hsr/README.md`, `tools/hsr/export_effects.py`, the `hsr-export` skill, the move-to-clip table in each hero's skin (`move_anims`), this milestone's audit table.
+- Do: run `export_effects.py` for each hero's non-ultimate moves: Welt `skill01,skill02,mazeskill`, Saber `skill01,skill02,mazeskill01`, Archer `skill01,mazeattack` (his `skill02` is done), Mydei `skill01,skill02,mazeattack01`, plus every `hit` prefab. Then the two Voidrangers (`aml_minion02_00`: `skill01,skill02,hit,die,mazeattack`; `aml_minion03_00`: `skill02,appear,die`) and Flame Reaver (`W4_FireProwler_00` and `_01`: build his asset map cache first, then every effect prefab; write the prefab list into `docs/research/results/29-flame-reaver/README.md`). Export the skill camera clips named in the audit, and the clips `Adv_Ani_Idle_Show_01`, `_02`, `Adv_Ani_Run`, `Adv_Ani_RunStop_L/R`, `EmotionClip` for all four heroes, with the idle-show prop meshes (crepe, bat, cup) and their effect prefabs. Decode each effect batch like G47-1.
+- Files: `tools/hsr/` (fixes only), `assets/effects/<id>/`, `assets/effects/hsr_common/` (new files only), `Downloads/hsr/<id>/` (raw), `docs/research/results/02-vfx-decode/`, `docs/assets.md`.
+- Done when: every prefab, texture, mesh and clip listed above is on disk or listed as unreadable with a stand-in named; `tools/verify.sh` passes.
+- Check first: Flame Reaver has effect prefabs of his own at all. If not, `G59` builds his fire from his 40 textures and `hsr_common`.
+
+**[ ] G49. Every Star Rail sound and voice line the battle needs**
+- Who: sonnet/high. Size: large. Light (Python on the game's sound packs). Needs: nothing.
+- Read: `tools/hsr_audio/resolve_event.py`, `scan_strings.py`, `resolve_music.py`, `docs/research/digest/sound-ui.md` (V1, S1), `content/audio/audio.tres` (how entries look), the voice names already in `assets/audio/<hero>/voice/`.
+- Do: find the event names with `scan_strings.py` (never guess blind), then pull: (1) voice for every battle moment and hero: battle start, turn start, waiting on turn, ultimate ready, ultimate cast and unleash, skill, basic, weakness break, ally downed, revive, battle won, hurt, downed (Welt's die line too); (2) per-move sounds for Saber, Archer and Mydei like Welt's 36 (swing, hit, skill, maze); (3) Star Rail UI sounds: button, target change, skill point gain and spend, ultimate ready ping, turn start, battle start, wave start, weakness break, victory; (4) Flame Reaver's sounds and voice, if any; (5) the second boss phase music and a victory sting. Register each as an entry in `audio.tres` with keys `<hero>_vo_<moment>`, `ui_*`, `flame_reaver_*`. Rows in `docs/assets.md`.
+- Files: `assets/audio/<hero>/`, `assets/audio/ui/` (new), `assets/audio/enemies/flame_reaver/` (new), `assets/audio/music/`, `content/audio/audio.tres`, `docs/assets.md`.
+- Done when: a table in `assets/audio/README.md` lists every moment by hero with its key or "not in the game files"; the validator passes; nothing is wired yet except where a key already existed.
+
+**[ ] G50. Run-in, victory flourish and faces for the four heroes**
+- Who: sonnet/medium. Size: medium. Heavy. Needs: G48.
+- Read: `docs/pipeline/face-expressions.md`, `game/battle/face_player.gd`, `docs/workflows.md` (adding a clip), each hero's `pipeline/<hero>/clips.json`.
+- Do: import the run and run-stop clips as the `entrance` moment (the hero runs in and stops on their spot) and `Adv_Ani_Idle_Show_01` (or `_02` if `_01` needs a prop that didn't export) as `victory`, with its prop on the right bone. Face clips for Saber, Archer and Mydei in `content/presentation/face_expressions.tres`, like Welt's.
+- Files: `pipeline/<hero>/`, `assets/characters/<hero>/`, `content/skins/<hero>_default.tres` (`moments` and face lines only), `content/presentation/face_expressions.tres`, `docs/art/captures/g50-*.png`.
+- Done when: a strip per hero shows the run-in, the flourish with its prop in the hand, and a blink and a shout; visual-qa finds nothing broken.
+
+**[ ] G51. Voice at every battle moment**
+- Who: sonnet/high. Size: medium. Needs: G49, G52 (each line shows its subtitle).
+- Read: `game/battle/audio_hub.gd`, how `move_voice_sounds` play today (grep `voice` in `combatant_view.gd` and `battle.gd`), `G49`'s table in `assets/audio/README.md`.
+- Do: a small voice director (`game/battle/voice_director.gd`) that plays the right line on each event: battle start (one hero), turn start and waiting (only sometimes, as in Star Rail), ultimate ready, cast, weakness break, hurt, ally downed, revive, battle won. Rules in data (`content/presentation/voice_rules.tres`): chance per moment, cooldown, never two lines at once, ultimate lines always win. A short spoken exchange at battle start and when the boss arrives, built only from existing lines.
+- Files: `game/battle/voice_director.gd`, `content/presentation/voice_rules.tres`, `game/content_types/voice_rules.gd`, hooks in `battle.gd`, one test under `tests/`.
+- Done when: an autoplay battle log shows each moment speaking at least once and no overlaps; the test covers cooldown and priority.
+
+**[ ] G52. Subtitles**
+- Who: sonnet/medium. Size: medium. Needs: nothing to start (test with Welt's lines); the text for new lines after G49.
+- Read: `game/battle/battle_hud.gd`, `content/presentation/battle_hud.tres`, `game/content/content_validator.gd`.
+- Do: a subtitle line per voice entry in `content/audio/subtitles.tres` (key, speaker, text). Shown bottom centre in Star Rail's story-dialogue style (speaker name in the hero's colour, white text with a soft shadow, fades), for as long as the sound plays. On by default, a setting to turn off. The validator names voice keys without text.
+- Text: the voice files hold no words. Take the English line from the Star Rail wiki's voice-over page for each hero (the battle section lists each moment's lines); match by moment and number, then by listening length. If a line can't be matched, transcribe it with a free speech-to-text model in a scratchpad venv. Mark each line `wiki` or `transcribed` in a comment.
+- Files: `game/content_types/subtitle_*.gd`, `game/battle/subtitle_strip.gd` and scene, `content/audio/subtitles.tres`, `battle_hud.tres` (new fields), validator check, one test.
+- Done when: every voice key used in the golden battle has text; a capture shows a subtitle during an ultimate cast; text never covers the HUD bars.
+
+**[ ] G53. The battle's spoken exchanges, with subtitles**
+- Who: sonnet/medium. Size: small. Needs: G51, G52.
+- Do: the opening exchange (two heroes, before the first turn), the boss arrival (boss line if `G49` found one, then a hero), the boss's phase change, the final kill and victory. Each skippable with the battle-start skip key. Timings in `voice_rules.tres`.
+- Done when: a strip of each exchange shows the right speaker name; `tools/verify.sh` passes.
+
+**[ ] G54. Welt: Star Rail effects on basic, light and heavy**
+- Who: sonnet/high. Size: large. Heavy. Needs: G48, G47-5, G47-6, G47-7. Better after: G47a (reuse what it learned).
+- Read: `G47a`'s report or capture notes, `content/presentation/timelines/welt_light.tres`, `welt_heavy.tres`, `basic_melee.tres`, `docs/art/welt-effects-ingredients.md`.
+- Do: generate his `skill01`, `skill02`, `mazeskill` and `hit` prefabs, write `fx_schedules/welt_basic.tres`, `welt_light.tres`, `welt_heavy.tres`, give him his own basic timeline, and swap our looks for the Star Rail ones. Hits stay on their frames. Match the timing to his reference footage (fetch a basic and skill video like `G47-3` did).
+- Files: as "Who touches what", plus `content/presentation/timelines/welt_basic.tres` (new).
+- Done when: strip `docs/art/captures/g54-welt.png` shows each move next to the reference frame; visual-qa finds nothing broken; `tools/verify.sh` passes.
+
+**[ ] G55. Saber: the same, with her Star Rail skill cameras**
+- Who: sonnet/high. Size: large. Heavy. Needs: as G54. Better after: G47b.
+- Do: `skill01`, `mazeskill01`, `skill02`, `hit` prefabs; her basic, light and heavy schedules and timelines; her `Skill02` and `Skill01_V2` camera clips baked with `tools/anim/hsr_camera_bake.py` on the moves that play those clips (heavy, signature). Swing and hit sounds from G49 in her skin.
+- Done when: as G54, strip `g55-saber.png`.
+
+**[ ] G56. Archer: basic and light, with his skill cameras**
+- Who: sonnet/high. Size: medium. Heavy. Needs: as G54, and G47c2 (his heavy).
+- Do: `skill01`, `mazeattack` (trail, weapon, hit), `hit` prefabs; basic and light schedules; his two `Skill02` camera clips on the heavy (only the timeline's camera lines, not G47c2's effect lines).
+- Done when: as G54, strip `g56-archer.png`.
+
+**[ ] G57. Mydei: the same**
+- Who: sonnet/high. Size: large. Heavy. Needs: as G54. Better after: G47d.
+- Do: `skill01`, `mazeattack01`, `skill02`, `hit` prefabs; basic, light and heavy schedules; his `Skill21` camera clip only if his heavy plays `Ani_Skill21` (check his skin).
+- Done when: as G54, strip `g57-mydei.png`.
+
+**[ ] G58. The two Voidrangers: effects, appear and death**
+- Who: sonnet/medium. Size: medium. Heavy. Needs: G48, G47-5, G47-6, G47-7.
+- Read: their skins, `content/presentation/timelines/enemy_*.tres`, `docs/pipeline/aml-minion03-journey.md`.
+- Do: their skill effects on each of their moves (an enemy timeline per enemy if the shared one can't hold them, set through the skin's `timelines`), the appear effect on their wave entrance, the die effect with the death clip, and `Ani_Die_Fly` when a heavy hit or ultimate kills them.
+- Files: `assets/effects/aml_minion02/`, `aml_minion03/` (`hsr/` folders), `fx_schedules/aml_minion0*.tres`, `timelines/aml_minion0*_*.tres` (new), their skins' `timelines` and `moments` lines, `docs/art/captures/g58-*.png`.
+- Done when: a strip of each attack, the entrance and both deaths; visual-qa finds nothing broken.
+
+**[ ] G59. Flame Reaver: fire, sounds, voice and Star Rail names**
+- Who: sonnet/high. Size: large. Heavy. Needs: G48, G49, G47-5, G47-6, G47-7.
+- Read: `docs/research/results/29-flame-reaver/README.md`, his skin and `content/enemies/flame_reaver.tres`, `content/moves/flame_reaver_*.tres`.
+- Do: his effects on each of his five moves, the fire glow he carries in Star Rail (body, staff, cloak edges), his sounds and voice from G49 in his skin (today he has none). Rename his moves to their Star Rail names (from the wiki's enemy page; keep ours where none exists).
+- Files: `assets/effects/flame_reaver/`, `fx_schedules/flame_reaver_*.tres`, `timelines/flame_reaver_*.tres` (new), his skin's sound, `timelines` lines, `content/moves/flame_reaver_*.tres` (`display_name` only), `docs/art/captures/g59-*.png`.
+- Done when: every boss move has a strip with effects and is heard in the autoplay log; names match the wiki.
+
+**[ ] G60. The boss's big move and his second phase**
+- Who: sonnet/high. Size: large. Heavy. Review: yes. Needs: G59.
+- Do: his telegraphed big move plays `Skill06A`, `06B`, `06C` with their camera clip (G48), cut to stay under about 8 s with the skip button; his phase change plays `Ani_ChangePhase` with its effects and, if the clips fit, the second form's clips for phase 2 (keep the purple tint only if Star Rail has no look of its own); the music switches to phase-2 music (G49). No rule changes.
+- Files: his skin, his timelines and schedules, `battle.gd` (only if the phase hook lacks a music switch).
+- Done when: strips of the big move and the phase change; the phase-2 track plays from the change to the end.
+
+**[ ] G61. Hits, breaks and kills in Star Rail style**
+- Who: sonnet/high. Size: medium. Heavy. Needs: G48.
+- Read: `content/presentation/vfx.tres`, `feedback.tres`, `number_look.tres`, `game/battle/scene_fx.gd`, `dissolve.gd`.
+- Do: the common Star Rail hit spark under every hit, coloured by the hitting hero's Star Rail element (Welt and Mydei imaginary, Saber wind, Archer quantum, kept as a look field in each hero's `fx_palette`); the toughness break in the breaker's element with the "Weakness Break" text pop; damage numbers in element colours; enemy kills use their own die effect (from G58 or G59) before the dissolve.
+- Files: `vfx.tres`, `feedback.tres`, `number_look.tres`, `content/presentation/<hero>_fx_palette.tres`, `game/battle/scene_fx*.gd`, `docs/art/captures/g61-*.png`.
+- Done when: a strip of one hit, one break and one kill per hero; visual-qa finds nothing broken.
+
+**[ ] G62. Screen effects from Star Rail's timelines**
+- Who: sonnet/high. Size: medium. Heavy for the test run. Review: yes (runs inside every move).
+- Read: the decoded timelines in `docs/research/results/hsr-ult-timing/`, `game/battle/cue_player.gd`, `game/battle/hsr_fx_player.gd`.
+- Do: one screen-effect layer (chromatic aberration, colour grading, depth of field, radial and motion blur, camera shake) driven by schedule entries, numbers copied from the timeline tracks. Wire it into the four ultimate schedules and any skill schedule whose timeline has such tracks.
+- Files: `game/battle/hsr_fx/screen_*.gdshader`, `game/battle/screen_fx_player.gd`, `game/content_types/hsr_fx_schedule.gd` (new entry kind), one test.
+- Done when: the test passes; an ultimate strip shows the colour grade and aberration at the timeline's seconds; off on skip and restart.
+
+**[ ] G63. Camera pass against Star Rail**
+- Who: sonnet/high. Size: large. Heavy. Needs: G54 to G60.
+- Read: `docs/art/camera-plan.md`, `content/presentation/camera/`.
+- Do: fetch one basic, one skill and one enemy-turn reference video per hero and enemy (as G47-3); compare each move's camera beat by beat; fix framing, timing and lens where ours differs and no Star Rail camera clip is used. Keep the HUD framing test green.
+- Done when: `docs/art/captures/g63-camera-*.png` pairs every move with its reference; differences left are written in the strip's notes.
+
+**[ ] G64. HUD at Star Rail's level**
+- Who: sonnet/high. Size: large. Heavy. Needs: G49 (UI sounds).
+- Read: `game/battle/battle_hud.gd`, `content/presentation/battle_hud.tres`, `hud_boxes.tres`, `docs/art/reference/ref-04*`, the `impeccable` skill.
+- Do: turn list with action values and a smooth slide, diamond skill points, round ultimate portraits that fill with energy and shine when ready, enemy HP and toughness over their heads, the target mark, key hints on the buttons, a sound on every UI action. Fix the G10 notes (panel behind the "Wave 1" text, filled wave banner).
+- Done when: before and after captures beside a Star Rail HUD still; nothing cut off with three enemies or the boss; `tools/verify.sh` passes.
+
+**[ ] G65. Battle entry, wave change and boss warning**
+- Who: sonnet/high. Size: medium. Heavy.
+- Read: `battle.gd` (`_start_wave`), the G38 and G33 notes above.
+- Do: a screen-shatter entry into the battle, a "Wave 1/2" and "Wave 2/2" banner, enemies of the next wave appear with their appear effect (G58), a boss warning card before Flame Reaver walks in. Numbers in `content/presentation/transitions.tres`.
+- Done when: a strip of each; skip still works.
+
+**[ ] G66. Results and defeat screens**
+- Who: sonnet/medium. Size: medium. Heavy.
+- Read: `game/battle/result_panel.gd`, `battle.gd` (`_victory_moment`).
+- Do: results in the style of Star Rail's reward panels (title, turns taken, total damage, top damage hero with their portrait, continue), the victory sting (G49) under it; a defeat screen with retry and quit. Both on keys and mouse.
+- Done when: captures of both; retry restarts the golden battle cleanly.
+
+**[ ] G67. Music and the final mix**
+- Who: sonnet/medium. Size: medium. Heavy. Needs: G49, G51, G54 to G60.
+- Read: `tools/measure_mix.sh`, sound digest S1.
+- Do: loop seams of the battle and boss tracks are inaudible (crossfade or loop points), phase-2 and victory music in place, voice ducks music, the big-moment dip only on wave-ending kills and ultimates (G17 note), every new sound measured.
+- Done when: `measure_mix.sh` shows voice and hits above music and nothing clipping across a full autoplay battle.
+
+**[ ] G68. A living arena**
+- Who: sonnet/medium. Size: medium. Heavy.
+- Read: `content/stages/obsidian_duel.tres`, `game/battle/stage_builder.gd`, the stage digest.
+- Do: drifting motes and embers (the boss is a fire enemy), slow clouds in the sky, soft light shafts, `hsr_common` ground decals under the fighters. Nothing inside `battle_radius`.
+- Done when: a wide and an idle capture; frame time in the capture stays near today's.
+
+**[ ] G69. Leftover notes from earlier slices**
+- Who: sonnet/medium. Size: medium. Heavy.
+- Do: go through every "Open:" note in G06 to G47 above, check each on a capture, fix what's still true: Mydei's pose pop and knee (G45), Archer's mark rings off frame (G35), Mydei's first beat behind the name banner (G36), skip bunching sounds (G30), the skip button over the developer timeline (G30), the face panel's size (G28), Flame Reaver's left and right hits (G20), the head-turn strength (G42).
+- Done when: each note is marked fixed, gone or still true with a reason, in this slice's done line.
+
+**[ ] G70. Speed with every effect in**
+- Who: sonnet/medium. Size: small. Heavy. Needs: G54 to G68.
+- Do: rerun the G43 bench on the graphics card (it needs a visible window: only while the owner is away). Fix new stalls with the shader warm-up; anything over 25 ms more than a few times gets a fix.
+- Done when: median and worst frame written here, no more frames over 25 ms than G43 had.
+
+**[ ] G71. The AAA check against Star Rail**
+- Who: opus/medium. Size: medium. Heavy.
+- Do: play the golden battle with autoplay, capture a strip of every moment (entry, each hero's moves, each enemy move, break, kill, wave change, boss arrival, big move, phase change, ultimates, victory, results) and set each beside the matching Star Rail frame. Listen-check by measurement (voice on every moment, subtitles match). Write the gaps into `docs/art/aaa-check.md` and file each as a slice `G71a`, `G71b`… in this plan.
+- Done when: the comparison doc exists and every gap is a slice or marked "accepted" with a reason.
+
+## Milestone 7: Gintoki in Saber's place, on her animations (added 2026-12-19)
+
+Goal: Gintoki (a non Star Rail model, `assets/characters/gintoki/`) fights in the golden battle in Saber's slot, playing Saber's own Star Rail clips, and looks as good as she does. This proves the shared-move idea from the pipeline plan, part E: a clip is stored once and each body plays it fitted to its arms and legs. **Every fix goes into the shared route** (his body profile in `content/body_profiles/gintoki.tres`, the fit limits, his `pipeline/gintoki/fixes.json`), never a hand-edited copy of a clip, so the next model gets it for free. These slices are pipeline-session files unless they say otherwise.
+
+Known from P16 to P19 (`docs/pipeline/shared-moves-faults.md`): his shoulders are 0.35 m wide against Saber's 0.20 m, both hands drift apart on two-handed grips (0.15 m gap against Saber's 0.02 m), `saber_basic` on him has a wrist jump and foot slide. His model has 240 bones in its own naming and no Star Rail face rig; the skin has no toon look and only `Shared_saber_basic` from Saber.
+
+**[ ] G72. Baseline: every Saber move on Gintoki today**
+- Who: sonnet/high. Size: medium. Heavy. Needs: nothing.
+- Read: `docs/pipeline/shared-moves-faults.md`, `body-profiles.md`, `fit-body.md`, `motion-meter.md`, `pipeline/gintoki/manifest.json`, `bonemap.json`.
+- Do: import every clip Saber's skin uses (`move_anims` and `moments`) onto Gintoki with `--use-profile --fit-body`, run the motion meter on each, capture a strip of each beside Saber's. Write the ranked faults and a fix plan into `docs/pipeline/gintoki-as-saber.md`.
+- Check first: whether his model holds a sword (his wooden one), blend shapes for the face, and loose hair and sleeve pieces. Write what exists.
+- Done when: the doc lists every clip with its meter numbers and the top faults; strips in `docs/art/captures/g72-*.png`.
+
+**[ ] G73. His skeleton and proportions on her clips**
+- Who: opus/high. Size: large. Heavy. Review: yes. Needs: G72.
+- Do: fix the faults G72 ranks highest in the shared route: shoulder width (arms through the chest), hip height and stride (foot slide), spine and neck lean. Her feminine stance (knees in, hip sway) toned down for him through per-bone offsets in his profile, so the moves read as his.
+- Done when: the motion meter passes on every Saber clip on Gintoki, and the strips show no arm or hand inside the body.
+
+**[ ] G74. His sword and her grip**
+- Who: sonnet/high. Size: medium. Heavy. Needs: G73.
+- Do: use his own wooden sword if the model has one; otherwise model a simple wooden sword in Blender by script (`tools/blender/`), toon-shaded. Fix it to the bone Saber's sword hangs from, so her swings carry it. Two-handed grips close on the hilt in every frame (fit limits).
+- Done when: stills at the hit frame of every move show both hands on the hilt; G47b's blade glow sits on his sword.
+
+**[ ] G75. Toon look, hair and clothes**
+- Who: sonnet/medium. Size: medium. Heavy. Needs: G72.
+- Do: `tools/pipeline/toon_setup.py` for Gintoki (ramps, face shadow, outline), matched to Saber's look in the same arena light; spring bones for his hair and the kimono sleeve from `cloth_setup.py`, with colliders so nothing passes through his body during her ultimate.
+- Done when: a still beside Saber in the obsidian arena shows the same shading style; a strip of her ultimate on him shows the sleeve moving and nothing poking through.
+
+**[ ] G76. His face**
+- Who: sonnet/medium. Size: small. Heavy. Needs: G72.
+- Do: if the model has blend shapes, map blink, shout, focused, hurt and smile into `face_expressions.tres` like Welt; if not, eye and mouth texture swaps. The ultimate close-up (G28) aims at his head bone.
+- Done when: a close-up strip shows a blink and a shout.
+
+**[ ] G77. Gintoki joins the golden battle**
+- Who: sonnet/medium. Size: medium. Heavy. Needs: G73 to G76.
+- Do: `content/characters/gintoki.tres` with Saber's numbers and her moves' timelines, effects and sounds, his own move names (one plain Gintama-flavoured name per move, picked by us) and Saber's icons until he has his own. No voice: no Gintoki lines exist in the repo (check `inbox/gintoki/` first), so his voice keys stay empty and no subtitle shows. Swap him into Saber's slot in `content/encounters/golden.tres`; keep Saber's version as `content/encounters/golden_saber.tres` for comparison.
+- Done when: `tools/godot.sh run -- --golden` plays to victory with Gintoki; the autoplay log has no errors.
+
+**[ ] G78. Check: Gintoki next to Saber and Star Rail**
+- Who: opus/medium. Size: medium. Heavy. Needs: G77.
+- Do: stills of every Saber move (basic, light, heavy, ultimate, hits, stun, death, entrance, victory) on Gintoki next to Saber's own, plus the Star Rail reference frames for her ultimate. visual-qa looks for anything broken; we compare shape and timing.
+- Done when: `docs/art/captures/g78-gintoki-vs-saber.png` shows nothing broken next to Saber's; every gap is filed as `G78a`… here.
+
+## Milestone 8: Alice (added 2026-12-19)
+
+Goal: Alice is our first character with real work on both model and animations, not just importing. Today (`content/characters/alice.tres`, `pending_roster`): a Genshin model that "doesn't look quite right yet" (P22), four cast clips made from recipes (`tools/anim/recipes/AliceCast*.json`, stiff), and Welt's male idle, hit and death clips on her body. Her moves are placeholders ("Chip Shot", "Spark Hex"…). Pipeline-session files, except the kit (`content/moves/`, `content/characters/`) and effects.
+
+**[ ] G80. Her kit, in Star Rail's shape**
+- Who: opus/medium for the design, then sonnet/medium for the data. Size: medium. Light (balance bot is heavy).
+- Read: `docs/research/results/17-power-and-skill-design.md` (summary), `content/moves/alice_*.tres`, Welt's and Archer's kits for shape.
+- Do: one clear identity (a mage whose spells and ultimate read as one theme), a Star Rail path and element as look data, basic (one target), light and heavy as the two halves of a Star Rail skill (one target and a spread to neighbours if the sim already has that target shape), ultimate on all enemies, names in Star Rail's style. Only effects the sim already has. Numbers in her `.tres` files.
+- Done when: `docs/design/alice-kit.md` lists each move with its look and sound in one line; the validator passes; the balance bot wins the golden battle with her in Mydei's place about as often as with Mydei.
+
+**[ ] G81. Her model looks right**
+- Who: sonnet/high. Size: medium. Heavy. Needs: nothing.
+- Check first: `git status` for her texture files (another session may be on them).
+- Do: list what looks wrong on a still beside a Genshin reference picture (proportions, face, hair colour, outline, shading), fix it with the toon setup and her materials (`assets/characters/alice/alice_*_mat.tres`).
+- Done when: a turnaround still beside the reference, visual-qa finds nothing broken.
+
+**[ ] G82. Her own body clips**
+- Who: sonnet/high. Size: medium. Heavy. Needs: G81.
+- Do: replace Welt's male idle, hits, stun, death with female ones: Saber's Star Rail hits, stun, death and revive through `--fit-body` (they don't depend on her sword), a light-footed caster idle (from `Stock_Female_Idle` or Saber's idle with arms free), entrance and victory from the shared library.
+- Done when: the workshop shows every moment filled and the motion meter passes.
+
+**[ ] G83. Her basic and light cast, animated properly**
+- Who: opus/high. Size: large. Heavy. Needs: G82, G80.
+- Read: `docs/pipeline/authoring-animations.md`, `tools/anim/recipes/`, a Star Rail caster's basic and skill reference video (fetch as G47-3; pick an Erudition or Nihility mage).
+- Do: rebuild both clips with anticipation, overshoot, follow-through, arcs, hand poses and a held pose at the cast; at 60 fps; times close to the Star Rail reference.
+- Done when: strips next to the reference; the motion meter passes.
+
+**[ ] G84. Her heavy cast and ultimate body clip**
+- Who: opus/high. Size: large. Heavy. Needs: G83.
+- Do: the same for the heavy and the ultimate (wind-up, rise, release, aftermath, long enough for the takeover).
+- Done when: as G83.
+
+**[ ] G85. Hair, dress and face**
+- Who: sonnet/medium. Size: medium. Heavy. Needs: G82.
+- Do: tune `pipeline/alice/cloth.json` for hair and dress against her new clips, face blink and expressions like G76.
+- Done when: a strip of her ultimate shows hair and dress moving with nothing through the body; a close-up blinks.
+
+**[ ] G86. Her effects for basic, light and heavy**
+- Who: sonnet/high. Size: large. Heavy. Needs: G80, G83, G84, G47-4.
+- Do: Star Rail-style effects built from `hsr_common` pieces and the G47-4 shaders (Alice has no Star Rail effects of her own), one dominant colour, schedules and timelines like G54.
+- Done when: a strip of each move; visual-qa finds nothing broken.
+
+**[ ] G87. Her ultimate**
+- Who: sonnet/high. Size: large. Heavy. Needs: G84, G86.
+- Do: takeover, our own camera moves in Star Rail's pattern (`reports/hsr_ref/NOTES.md`, "What all four share"), the face close-up, the effect schedule, an impact frame.
+- Done when: a strip beside one Star Rail ultimate at the same beats.
+
+**[ ] G88. Her sounds**
+- Who: sonnet/medium. Size: medium. Light.
+- Do: casts, hits and the ultimate from Star Rail's shared spell sounds (G49 pulls them). Voice only if Alice lines exist on disk (check `inbox/alice/`); none otherwise, so no subtitles.
+- Done when: every move has a swing and hit sound in her skin; `measure_mix.sh` is clean.
+
+**[ ] G89. Alice in the golden battle, and the check**
+- Who: opus/medium. Size: medium. Heavy. Needs: G80 to G88.
+- Do: `content/encounters/golden_alice.tres` (Alice in Mydei's slot), drop `pending_roster`; strips of every moment beside Star Rail references, gaps filed as `G89a`… here.
+- Done when: `tools/godot.sh run -- --encounter=golden_alice` plays to victory, and the comparison is in `docs/art/captures/g89-alice*.png`.
+
 ## Best order across both plans
 
 1. G01, G02, G03 (the things you feel most), with P01 and P02 beside them.
@@ -420,5 +726,9 @@ No play gate for G47 (owner, 2026-12-19): finished effects are compared with the
 3. G09 to G11, then gate 1.
 4. Milestone 2, with P07 to P10 and P13, P14 beside it.
 5. Milestones 3 and 4, with the "one command" and "any humanoid" parts of the pipeline beside them.
+6. Finish G47 (Star Rail ultimate effects). Beside it: G49 (sounds and voice), G52 (subtitles), G72 (Gintoki baseline, pipeline session) and G81 (Alice's model).
+7. Milestone 6 in its own order (above), ending with G71. Gintoki's G73 to G76 can run beside it in the pipeline session.
+8. Milestone 7: G77, G78.
+9. Milestone 8: G80 to G89 (G81, G82 may already be done from step 6).
 
 You can also run one plan alone. If the next slice needs something from the other plan, `/route` says so, skips to the next open slice, and tells you what it skipped.
