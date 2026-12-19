@@ -118,3 +118,4 @@ Phase C picks one item at a time, one fresh session per item. Each has a done-ch
 
 - 2026-12-18 G26/G31/G32/G41/G42: boss attack raised 160 to 230 after measuring (160 won 100%). Golden battle test now keeps heroes alive, because its first-move autoplayer always loses to the new boss. Smart bot is wired for --mode=encounter only; run/endless still use the first usable move. tools/check_boss.gd still targets hollow_tyrant.
 - 2026-12-19 G44/G45: UltimatePace holds reactions; CameraTrack + tools/anim/hsr_camera_bake.py play HSR camera clips; SkinData.clip_ends ends each ultimate early; verify step timeout raised to 1800 s.
+- 2026-12-19 G43/G47-7: ShaderWarmup draws effects, status looks and later enemies behind a black cover before the first turn (`shader_warmup_frames`); new schedules made with `fx_schedule` are not warmed. FxSchedulePlayer: skip and restart stop it, `hide_arena` hides floor, props and particles.

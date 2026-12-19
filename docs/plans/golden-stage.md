@@ -282,6 +282,7 @@ Goal: you play from start to victory and have nothing left to point at.
 - Who: sonnet/high. Size: medium. Needs: G02 (bone-helper order).
 
 **[ ] G43. Speed on your graphics card**
+- 2026-12-19: warm-up at battle load is in (`game/battle/shader_warmup.gd`). Left only: rerun the bench on the graphics card (needs the owner's OK for the window) and close if the stalls are gone.
 - Measured 2026-12-19 (RTX 2060, fullscreen, vsync off, `tools/perf/perf_bench.tscn -- --golden --bench-actions=40 --bench-seconds=45`): frame ms median 7.1, p95 8.8, p99 11.8, GPU about 3 ms. No frame-rate work needed. Left: one-off stalls of 75 to 195 ms (36 frames over 25 ms), each where new shader pipelines compile (30 surface, 37 specialization after the first frame). Fix by warming those up at battle load; the bench reruns in about 75 s and needs the owner's OK for the window.
 - Who: sonnet/medium. Size: medium. You run one battle with the monitors open first (5 minutes), then the slow part gets fixed.
 
@@ -365,7 +366,8 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Files: `tools/hsr/prefab_to_godot.py`, `tools/hsr/` helpers.
 - Done when: one generated test prefab with an effect clip and one with the sword field each capture without pink or white squares.
 
-**[ ] G47-7. The Star Rail effect schedule player**
+**[x] G47-7. The Star Rail effect schedule player**
+- Done 2026-12-19: reviewed. Named `fx_schedule` (cue kind, `content/presentation/fx_schedules/<name>.tres`), one cue per timeline. No schedule uses it yet, so not seen in a real battle.
 - Who: sonnet/high. Size: medium. Review: yes (it runs inside every ultimate). Needs: nothing to start (test with a placeholder scene); G47-3's timing format before it's final.
 - Read: `game/battle/cue_player.gd` (`_vfx`, `_places`), `game/battle/effects_player.gd` (how a scene effect spawns, slow motion and skip), `game/battle/takeover_stage.gd`, `game/battle/ultimate_pace.gd`, `game/content/content_validator.gd`.
 - Do: a resource type (`game/content_types/hsr_fx_schedule.gd`): a list of entries (scene, start second, attach: actor, target, each enemy, stage centre, a named bone or the camera; offset; scale), plus "hide the arena while it plays" for world swaps. A new timeline cue kind `hsr_fx` whose `name` loads `content/presentation/hsr_fx/<name>.tres` by path, so no shared registry needs editing per hero. Runs on game time (slow motion), stops cleanly on skip and on battle restart. Validator checks. A unit test with a placeholder scene.

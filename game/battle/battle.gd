@@ -80,6 +80,7 @@ var _run_autoplayed := false  # automatic runs never touch the saved best result
 var _fast := false
 var _clock: BattleClock
 var _impact: ImpactFrame
+var _warmup: ShaderWarmup  # one per battle scene: compiled pipelines outlive a restart
 var _clock_label: Label
 ## Combatant.key -> HeroCard
 var _move_total := 0
@@ -873,6 +874,12 @@ func _start_wave() -> void:
 func _start_after_arrival() -> void:
 	var gen := _generation
 	hud.hide_action_bar()
+	if _warmup == null and ShaderWarmup.wanted():
+		_warmup = ShaderWarmup.new()
+		add_child(_warmup)
+		await _warmup.run(self)
+		if gen != _generation:
+			return
 	if _keeps_stage() and _boss != null:
 		_boss_arrives()
 	elif _wants_opening():

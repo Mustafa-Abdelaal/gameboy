@@ -1,0 +1,195 @@
+class_name ShaderWarmup
+extends Node
+## Draws once, at battle load and behind a black cover, what the battle can show later (effects, status
+## looks, the takeover, the face cut-in, dissolve, later waves' enemies), so the render pipelines compile
+## before the first turn and not in the middle of the fight. Makes no sound, claims no flash, shakes no
+## camera and touches no battle state. The node stays in the battle afterwards only to hold the drawn
+## materials: a StandardMaterial3D shader dies with its last material, and its pipelines with it.
+
+const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
+const COVER_LAYER := 127  # over every battle layer  # tune-ok
+const KEY := "shader_warmup"
+
+## What the last run drew (for the log line and the tests).
+var named_effects: Array[StringName] = []
+var style_count := 0
+var status_count := 0
+var enemies: Array[StringName] = []
+var kept: Dictionary = {}  # Material -> true
+
+
+## Headless draws nothing, so there is nothing to compile.
+static func wanted() -> bool:
+	return DisplayServer.get_name() != "headless"
+
+
+## `battle` is the battle scene, with its first wave already built.
+func run(battle: Node) -> void:
+	var config: BattlePresentationConfig = battle.config
+	var camera: Camera3D = battle._camera
+	var view_basis := camera.global_basis
+	var chest := camera.global_position - view_basis.z * 6.0  # a few metres ahead  # tune-ok
+	var feet := chest - view_basis.y * config.chest_height
+	var from := chest - view_basis.x  # a shooter beside the target
+
+	var cover := CanvasLayer.new()
+	cover.layer = COVER_LAYER
+	add_child(cover)
+	for shader: Shader in [EffectsPlayer.OVERLAY_SHADER, TakeoverStage.WIPE_SHADER]:
+		cover.add_child(_screen_rect(shader))
+	var black := ColorRect.new()
+	black.color = Color.BLACK  # tune-ok
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cover.add_child(black)
+
+	var player := EffectsPlayer.new()
+	player._warming = true  # no shake, no screen flash, no flash budget
+	player.director = battle._director
+	add_child(player)
+	player.setup(camera, config)
+
+	_takeover_light(feet)
+
+	var styles: Array = battle._effect_styles_in_battle()
+	var views := _later_enemies(battle, styles, feet, -view_basis.x)
+	for style: EffectStyle in styles:
+		player.hit(style, from, chest, feet, EffectsPlayer.Weight.NORMAL, false, 0.0, false)
+		player.hit(style, from, chest, feet, EffectsPlayer.Weight.HEAVY, true, 0.0, false)
+	style_count = styles.size()
+	named_effects.clear()
+	if config.vfx != null:
+		for id: StringName in config.vfx.named_effects:
+			player.play_named_effect(id, chest)
+			named_effects.append(id)
+
+	var hero := Node3D.new()
+	var boss := Node3D.new()
+	for dummy: Node3D in [hero, boss]:
+		add_child(dummy)
+		dummy.global_position = feet
+	status_count = 0
+	for resource in Content.registry.all_resources():
+		if resource is StatusEffect:
+			player.status_applied(hero, KEY, resource as StatusEffect)
+			status_count += 1
+	player.shield_hit(KEY)
+	player.bleed_tick(chest)
+	player.heal(feet, chest)
+	player.dust(feet, Color.GRAY, 1)
+	player.telegraph_start(boss, KEY, hero)
+	var style := config.default_hero_style
+	player.ult_burst(style, feet, chest)
+	player.ult_charge(style, feet, chest)
+	player.windup_tell(style, feet, chest, 1.0)  # tune-ok
+	player.ult_banner_in(style, "")
+
+	var takeover := config.ultimate_takeover
+	if takeover != null and takeover.face_cutin != null:
+		for unit: Combatant in battle.sim.party:
+			var panel := FaceCutinPanel.new()
+			add_child(panel)
+			panel.show_face(battle.views[unit.key], takeover.face_cutin)
+
+	var frames := maxi(config.shader_warmup_frames, 2)  # tune-ok
+	for i in frames:
+		if i == frames / 2:  # the looks that replace others get their own frames  # tune-ok
+			player.boss_break(boss, KEY)
+			player.defeat(feet, chest, Color.WHITE)  # tune-ok
+			for view: CombatantView in views:
+				Dissolve.new().begin(view.body_meshes(), config.dissolve_edge_color, config.dissolve_edge_width, config.dissolve_cell_size)
+		_keep(self)
+		await get_tree().process_frame
+	_keep(self)
+	for child in get_children():
+		child.queue_free()
+	print("shader warm-up: %d named effects, %d hit styles, %d status effects, later enemies %s, %d materials kept, %d frames" % [
+			named_effects.size(), style_count, status_count, enemies, kept.size(), frames])
+
+
+## A view of every enemy that is not on screen yet (later waves, the boss, its summons); their skins'
+## effect styles are added to `styles`.
+func _later_enemies(battle: Node, styles: Array, feet: Vector3, side: Vector3) -> Array[CombatantView]:
+	var seen: Array = []
+	var queue: Array = []
+	for unit: Combatant in battle.sim.enemies:
+		seen.append(unit.data)
+	for unit: Combatant in battle.sim.enemy_queue:
+		queue.append(unit.data)
+	var encounter: EncounterData = battle.run.encounter if battle.run != null else null
+	if encounter != null:
+		for wave in encounter.wave_count():
+			queue.append_array(encounter.enemies_of_wave(wave))
+	for data: EnemyData in seen + queue:
+		for phase in data.phases:
+			queue.append_array(phase.summons)
+
+	var out: Array[CombatantView] = []
+	enemies.clear()
+	for data: EnemyData in queue:
+		if seen.has(data):
+			continue
+		seen.append(data)
+		enemies.append(data.id)
+		if data.skin != null:
+			for style in [data.skin.effect_style] + data.skin.move_effect_styles.values():
+				if style != null and not styles.has(style):
+					styles.append(style)
+		var unit := Combatant.from_enemy(data, out.size(), out.size())
+		unit.key = "%s_%d" % [KEY, out.size()]
+		var view: CombatantView = VIEW_SCENE.instantiate()
+		add_child(view)
+		view.setup(unit, battle.config)
+		view.place(feet + side * (out.size() * 0.5), battle._camera.global_position)  # tune-ok
+		view.set_phase_look(data.phases.size())
+		out.append(view)
+	return out
+
+
+## The two meshes of the takeover's spotlight (TakeoverStage), drawn without touching the lighting.
+func _takeover_light(at: Vector3) -> void:
+	var cone := CylinderMesh.new()
+	cone.cap_top = false
+	cone.cap_bottom = false
+	var disc := PlaneMesh.new()
+	disc.flip_faces = true
+	for mesh: PrimitiveMesh in [cone, disc]:
+		var node := MeshInstance3D.new()
+		node.mesh = mesh
+		var material := ShaderMaterial.new()
+		material.shader = TakeoverStage.LIGHT_SHADER
+		node.material_override = material
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(node)
+		node.global_position = at
+
+
+func _screen_rect(shader: Shader) -> ColorRect:
+	var rect := ColorRect.new()
+	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	rect.material = material
+	return rect
+
+
+## Holds on to every material drawn under `node` right now.
+func _keep(node: Node) -> void:
+	var found: Array = []
+	if node is GeometryInstance3D:
+		found.append(node.material_override)
+		found.append(node.material_overlay)
+		var mesh: Mesh = null
+		if node is MeshInstance3D or node is CPUParticles3D:
+			mesh = node.mesh
+		if mesh != null:
+			for i in mesh.get_surface_count():
+				found.append(node.get_active_material(i) if node is MeshInstance3D else mesh.surface_get_material(i))
+		if node is GPUParticles3D:
+			found.append(node.process_material)
+	elif node is CanvasItem:
+		found.append(node.material)
+	for material: Material in found:
+		if material != null:
+			kept[material] = true
+	for child in node.get_children():
+		_keep(child)

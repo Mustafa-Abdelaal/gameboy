@@ -136,4 +136,5 @@ hud = ExtResource("hud_1")
 fallback_muzzle = Vector3(0.25, 1.25, -0.5)
 chest_height = 1.1
 shot_windup = 0.12
+shader_warmup_frames = 30
 plain_lighting = ExtResource("light_plain")

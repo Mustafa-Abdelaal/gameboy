@@ -27,6 +27,12 @@ const MIN_TRAVEL := 0.05  # tune-ok
 
 ## The timeline of the move that is playing (the rehearsal strip draws it), or null.
 var active: MoveTimeline
+## Where the `fx_schedule` cue looks for its file (tests point it elsewhere).
+var schedule_dir := FxSchedule.DIR
+## Plays the effect scenes of an `fx_schedule` cue.
+var schedule_player: FxSchedulePlayer
+## Schedule cues this move has started: an area hit plays its LAST_HIT cues once per enemy.
+var _started_schedules: Dictionary[TimelineCue, bool] = {}
 
 var _b  # the battle (Node3D); the player may use its members and its underscore helpers
 var _tl: MoveTimeline
@@ -47,6 +53,10 @@ var _warned := {}
 
 func setup(battle) -> void:
 	_b = battle
+	schedule_player = FxSchedulePlayer.new()
+	schedule_player.name = "FxSchedule"
+	schedule_player.skipped = _ultimate_skipped
+	add_child(schedule_player)
 
 
 # --- Timing maths (static, tested) --------------------------------------------
@@ -136,6 +146,7 @@ func timeline_for(ev: BattleEvent) -> MoveTimeline:
 
 ## Starts a move: the clip `clip` of the attacker has just started playing.
 func begin(ev: BattleEvent, timeline: MoveTimeline, clip: StringName) -> void:
+	_started_schedules.clear()
 	clear()
 	_tl = timeline
 	active = timeline
@@ -191,6 +202,8 @@ func action() -> BattleEvent:
 
 ## Forgets the move (a restart, or a move without a timeline): the strip hides.
 func clear() -> void:
+	if schedule_player != null:
+		schedule_player.stop()
 	_tl = null
 	active = null
 	_action = null
@@ -365,7 +378,7 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 	var target = _b.views.get(aimed_at.key) if aimed_at != null else null
 	if actor == null or not is_instance_valid(actor):
 		return
-	if (target == null or not is_instance_valid(target)) and not cue.is_opening_kind():
+	if (target == null or not is_instance_valid(target)) and not cue.is_opening_kind() and cue.kind != &"fx_schedule":
 		return
 	match cue.kind:
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover":
@@ -401,10 +414,54 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			actor.set_trail(false)
 		&"clip":
 			_clip_cue(cue, ev, actor)
+		&"fx_schedule":
+			_start_schedule(cue, ev, actor, target)  # not awaited: the timeline goes on beside it
 		_:
 			if not _warned.has(cue.kind):
 				_warned[cue.kind] = true
 				push_warning("move timeline: unknown cue kind '%s', skipped" % cue.kind)
+
+
+## Starts the effect scenes of content/presentation/fx_schedules/<cue name>.tres. The move is not over
+## before they are (`_drain_hits` waits). Nothing plays while autoplaying fast or after a skip.
+func _start_schedule(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, target: CombatantView) -> void:
+	if schedule_player == null or _b.fx.fast or _ultimate_skipped() or _started_schedules.has(cue):
+		return
+	_started_schedules[cue] = true
+	var path := FxSchedule.path_for(cue.name, schedule_dir)
+	# Replaced in the cache each time, so an edit shows after F9.
+	var schedule: FxSchedule = null
+	if ResourceLoader.exists(path):
+		schedule = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_REPLACE) as FxSchedule
+	if schedule == null:
+		if not _warned.has(path):
+			_warned[path] = true
+			push_warning("move timeline: fx_schedule cue: no schedule at %s, skipped" % path)
+		return
+	var gen := _gen
+	var arena: Array[Node] = [_b.get_node_or_null("Floor"), _b._stage_root]
+	schedule_player.play(schedule, actor, target, _enemy_views(ev), _b._camera, arena)
+	if not schedule_player.is_playing():
+		return
+	_b._pending_hits += 1
+	await schedule_player.finished
+	if gen == _b._generation:
+		_b._pending_hits -= 1
+
+
+func _ultimate_skipped() -> bool:
+	var pace = _b.get("_pace")
+	return pace != null and pace.is_skipped()
+
+
+## The views of the move's enemies (those of its ACTION_USED event).
+func _enemy_views(ev: BattleEvent) -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	for unit: Combatant in (_action if _action != null else ev).targets:
+		var view = _b.views.get(unit.key)
+		if unit.is_party() != ev.source.is_party() and view != null and is_instance_valid(view):
+			out.append(view)
+	return out
 
 
 ## The wind-up warning on the attacker: the named effect's colour and size, gathering until the blow.
@@ -561,11 +618,9 @@ func _places(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, target: Co
 		TimelineCue.Place.ENEMY_CENTRE, TimelineCue.Place.EACH_ENEMY:
 			var feet: Array[Vector3] = []
 			var sum := Vector3.ZERO
-			for unit: Combatant in (_action if _action != null else ev).targets:
-				var view = _b.views.get(unit.key)
-				if unit.is_party() != ev.source.is_party() and view != null and is_instance_valid(view):
-					feet.append(view.global_position)
-					sum += view.global_position
+			for view in _enemy_views(ev):
+				feet.append(view.global_position)
+				sum += view.global_position
 			if cue.place == TimelineCue.Place.EACH_ENEMY or feet.is_empty():
 				return feet
 			return [sum / float(feet.size())]

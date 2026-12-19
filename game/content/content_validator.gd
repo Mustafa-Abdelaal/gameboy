@@ -87,10 +87,16 @@ static func validate(resources: Array) -> PackedStringArray:
 		elif res is MoveTimeline:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
+			if res.cues.filter(func(c: TimelineCue) -> bool: return c != null and c.kind == &"fx_schedule").size() > 1:
+				problems.append("%s: only one fx_schedule cue, a second would cut off the first" % _label(res))
 			for cue in res.cues:
 				_check_camera_cue(res, cue, rig, problems)
+				_check_schedule_cue(res, cue, problems)
 			for w in res.warnings():
 				warnings.append("%s: %s" % [_label(res), w])
+		elif res is FxSchedule:
+			for p in res.validate():
+				problems.append("%s: %s" % [_label(res), p])
 		elif res is TimelineSet:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
@@ -135,6 +141,17 @@ static func _check_camera_cue(timeline: MoveTimeline, cue: TimelineCue, rig: Cam
 		problems.append("%s: camera_shot cue names an unknown shot '%s' (known: %s)" % [_label(timeline), cue.name, rig.shots.keys()])
 	elif cue.kind == &"camera_move" and rig.move(cue.name) == null:
 		problems.append("%s: camera_move cue names an unknown move '%s' (known: %s)" % [_label(timeline), cue.name, rig.moves.keys()])
+
+
+## An fx_schedule cue names a schedule file, and does not restart it at every hit.
+static func _check_schedule_cue(timeline: MoveTimeline, cue: TimelineCue, problems: PackedStringArray) -> void:
+	if cue == null or cue.kind != &"fx_schedule":
+		return
+	var path := FxSchedule.path_for(cue.name)
+	if cue.name.is_empty() or not ResourceLoader.exists(path):
+		problems.append("%s: fx_schedule cue names no schedule file (%s)" % [_label(timeline), path])
+	if cue.scope == TimelineCue.Scope.EACH_HIT:
+		problems.append("%s: fx_schedule cue '%s' would restart at every hit: scope must be MOVE or LAST_HIT" % [_label(timeline), cue.name])
 
 
 static func _check_run(c: RunConfig, problems: PackedStringArray) -> void:

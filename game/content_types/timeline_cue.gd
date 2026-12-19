@@ -13,7 +13,7 @@ enum Scope {
 
 ## The kinds CuePlayer can run. Anything else is skipped with one warning (validator: a warning too).
 const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off", &"tell",
-		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip"]
+		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip", &"fx_schedule"]
 
 ## The kinds that make up an ultimate's opening. They need no target, and only the opening of a timeline
 ## with `hits_in_turn` plays them.

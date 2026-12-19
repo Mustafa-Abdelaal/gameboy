@@ -226,6 +226,8 @@ extends Resource
 @export var chest_height: float
 ## Time between shots is the hit flash; this pause before the first shot lets the aim pose show.
 @export var shot_windup: float
+## Frames the load warm-up (ShaderWarmup) draws every effect behind its cover, before the first turn.
+@export var shader_warmup_frames: int
 
 ## The anime-style effect look (star bursts, ultimate cinematic, status effects): content/presentation/vfx.tres.
 @export var vfx: VfxConfig

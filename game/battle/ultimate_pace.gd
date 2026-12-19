@@ -66,6 +66,10 @@ func is_on() -> bool:
 	return not _source.is_empty()
 
 
+func is_skipped() -> bool:
+	return is_on() and _skipped
+
+
 ## A new battle: every hero's next ultimate plays in full again.
 func forget() -> void:
 	_seen.clear()
