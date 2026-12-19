@@ -1,0 +1,4147 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://game/battle/hsr_fx/hsr_glow.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/effects/hsr_common/textures/Eff_Glow_17.png" id="2"]
+[ext_resource type="Shader" path="res://game/battle/hsr_fx/hsr_three_channel.gdshader" id="3"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Object_006.png" id="4"]
+[ext_resource type="Shader" path="res://game/battle/hsr_fx/hsr_scroll.gdshader" id="5"]
+[ext_resource type="Texture2D" path="res://assets/effects/hsr_common/textures/Eff_Aura_83.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Smoke_04.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/effects/hsr_common/textures/Eff_Noise_05.png" id="8"]
+[ext_resource type="Shader" path="res://game/battle/hsr_fx/hsr_dissolve.gdshader" id="9"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Noise_19.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Aura_15.png" id="11"]
+[ext_resource type="Shader" path="res://game/battle/hsr_fx/hsr_dissolve_mesh.gdshader" id="12"]
+[ext_resource type="Texture2D" path="res://assets/effects/hsr_common/textures/Eff_Mask_012.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Noise_20.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Noise_17.png" id="15"]
+[ext_resource type="Shader" path="res://game/battle/hsr_fx/hsr_distortion.gdshader" id="16"]
+[ext_resource type="Texture2D" path="res://assets/effects/hsr_common/textures/Eff_Distortion_10.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Mask_26.png" id="18"]
+[ext_resource type="Shader" path="res://game/battle/hsr_fx/hsr_decal.gdshader" id="19"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Mask_07_03.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/effects/hsr_common/textures/Eff_Noise_01.png" id="21"]
+[ext_resource type="Shader" path="res://game/battle/hsr_fx/hsr_splash.gdshader" id="22"]
+[ext_resource type="Texture2D" path="res://assets/effects/hsr_common/textures/Eff_Splash_301.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/effects/hsr_common/textures/Eff_Matcap_02a.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/effects/hsr_common/textures/Eff_Noise_08.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/effects/hsr_common/textures/Eff_Normal_301.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Star_01.png" id="27"]
+
+[sub_resource type="QuadMesh" id="quad"]
+size = Vector2(2.3, 2.3)
+
+[sub_resource type="SphereMesh" id="sphere"]
+radius = 1.15
+height = 2.3
+
+[sub_resource type="ShaderMaterial" id="m_hsr_glow"]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/_DstBlend = 10.0
+shader_parameter/_EmissionIntensity = 10.0
+shader_parameter/_SrcBlend = 5.0
+shader_parameter/_MainColor = Vector4(1, 1, 1, 0.1)
+shader_parameter/_MainTex = ExtResource("2")
+shader_parameter/_MainTex_ST = Vector4(1, 1, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m_hsr_three_channel"]
+render_priority = 0
+shader = ExtResource("3")
+shader_parameter/_Cull = 0.0
+shader_parameter/_DstBlend = 10.0
+shader_parameter/_SrcBlend = 5.0
+shader_parameter/_MainChannel = Vector4(1, 0, 0, 0)
+shader_parameter/_MainColorB = Vector4(4.85636, 0, 2.33512, 1)
+shader_parameter/_MainColorG = Vector4(0.0377358, 0.00694197, 0.0300374, 1)
+shader_parameter/_MainColorR = Vector4(0.264151, 0.0311499, 0.176776, 1)
+shader_parameter/_MainColorR2 = Vector4(0.264151, 0.0311499, 0.176776, 1)
+shader_parameter/_MainTex = ExtResource("4")
+shader_parameter/_MainTex_ST = Vector4(1, 1, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m_hsr_scroll"]
+render_priority = 0
+shader = ExtResource("5")
+shader_parameter/_Cull = 0.0
+shader_parameter/_DstBlend = 10.0
+shader_parameter/_SrcBlend = 5.0
+shader_parameter/_MainChannelRGB = Vector4(0, 0, 0, 0)
+shader_parameter/_MainColor = Vector4(1, 1, 1, 0.796078)
+shader_parameter/_MainSpeed = Vector4(1, 0, 5, 0)
+shader_parameter/_MaskChannel = Vector4(1, 1, 1, 1)
+shader_parameter/_NoiseSpeed = Vector4(3, 3, 0.5, 0)
+shader_parameter/_MainTex = ExtResource("6")
+shader_parameter/_MainTex_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_MaskTex = ExtResource("7")
+shader_parameter/_MaskTex_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_NoiseTex = ExtResource("8")
+shader_parameter/_NoiseTex_ST = Vector4(0.5, 0.5, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m_hsr_dissolve"]
+render_priority = 0
+shader = ExtResource("9")
+shader_parameter/_DisTexG = 1.0
+shader_parameter/_DstBlend = 10.0
+shader_parameter/_Mid = 1.0
+shader_parameter/_SrcBlend = 5.0
+shader_parameter/_DisGSpeed = Vector4(0.1, 0, 0.5, 0)
+shader_parameter/_DisRSpeed = Vector4(-0.1, 0, 0, 0)
+shader_parameter/_MainChannel = Vector4(1, 0, 0, 0)
+shader_parameter/_MainSpeed = Vector4(-0.3, 0, 5, 0)
+shader_parameter/_MidColor = Vector4(45.2548, 0, 0.675428, 0.419608)
+shader_parameter/_NoiseSpeed = Vector4(-0.1, 0, 0.5, 1)
+shader_parameter/_SmoothStep = Vector4(0, 0, -2.27, 0.26)
+shader_parameter/_DisTex = ExtResource("10")
+shader_parameter/_DisTex_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_MainTex = ExtResource("11")
+shader_parameter/_MainTex_ST = Vector4(2, 2, 0, 0)
+shader_parameter/_NoiseTex = ExtResource("10")
+shader_parameter/_NoiseTex_ST = Vector4(1, 1, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m_hsr_dissolve_mesh"]
+render_priority = 0
+shader = ExtResource("12")
+shader_parameter/_Cull = 1.0
+shader_parameter/_DstBlend = 1.0
+shader_parameter/_SrcBlend = 5.0
+shader_parameter/_Fresnel = Vector4(0, 0, 0, 0)
+shader_parameter/_FresnelColor = Vector4(11.1818, 3.80531, 9.71818, 1)
+shader_parameter/_MainChannelRGB = Vector4(1, 1, 0, 0)
+shader_parameter/_MainSpeed = Vector4(0.5, -0.2, 1.5, 0)
+shader_parameter/_NoiseSpeed = Vector4(0, 0.2, 1, 1)
+shader_parameter/_SmoothStep = Vector4(6.13, 0, 0, 0)
+shader_parameter/_DisTex = ExtResource("13")
+shader_parameter/_DisTex_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_MainTex = ExtResource("14")
+shader_parameter/_MainTex_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_NoiseTex = ExtResource("15")
+shader_parameter/_NoiseTex_ST = Vector4(1, 2, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m_hsr_distortion"]
+render_priority = -1
+shader = ExtResource("16")
+shader_parameter/_Distortion = 1.0
+shader_parameter/_DistortionIntensity = 0.2
+shader_parameter/_MaskOn = 1.0
+shader_parameter/_TimeScale = Vector4(0, -0.6, 0, 0)
+shader_parameter/_DistortionTex = ExtResource("17")
+shader_parameter/_DistortionTex_ST = Vector4(3, 0.5, 0, 0)
+shader_parameter/_MaskTex = ExtResource("18")
+shader_parameter/_MaskTex_ST = Vector4(1, 1, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m_hsr_decal"]
+render_priority = 0
+shader = ExtResource("19")
+shader_parameter/_DecalClip = 0.5
+shader_parameter/_EnableClip = 1.0
+shader_parameter/_MainColorScale = 20.0
+shader_parameter/_TurnOnAnnularUV = 1.0
+shader_parameter/_MainColor = Vector4(1, 1, 1, 0.109804)
+shader_parameter/_MainSpeed = Vector4(0, 0, 1, 0)
+shader_parameter/_MaskChannel = Vector4(1, 0, 0, 0)
+shader_parameter/_MaskSpeed = Vector4(0.05, 0.15, -0.1, 0.5)
+shader_parameter/_NoiseSpeed = Vector4(0, 0.2, 0.5, 0.5)
+shader_parameter/_MainTex = ExtResource("20")
+shader_parameter/_MainTex_ST = Vector4(1, 30, 0, -18.1)
+shader_parameter/_MaskTex = ExtResource("21")
+shader_parameter/_MaskTex_ST = Vector4(10, 7, 0, 0)
+shader_parameter/_NoiseTex = ExtResource("21")
+shader_parameter/_NoiseTex_ST = Vector4(3, 0.3, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m_hsr_splash"]
+render_priority = 0
+shader = ExtResource("22")
+shader_parameter/_Cull = 0.0
+shader_parameter/_DstBlend = 10.0
+shader_parameter/_SrcBlend = 5.0
+shader_parameter/_MainColor = Vector4(1, 1, 1, 0.14902)
+shader_parameter/_MainSpeed = Vector4(0, 0, 2, 0)
+shader_parameter/_NormalSpeed = Vector4(0, 0, 1, 0)
+shader_parameter/_MainTex = ExtResource("23")
+shader_parameter/_MainTex_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_MatCap = ExtResource("24")
+shader_parameter/_MatCap_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_NoiseTex = ExtResource("25")
+shader_parameter/_NoiseTex_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_NormalTex = ExtResource("26")
+shader_parameter/_NormalTex_ST = Vector4(1, 1, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m_part"]
+render_priority = 0
+shader = ExtResource("9")
+shader_parameter/_Cull = 0.0
+shader_parameter/_DstBlend = 10.0
+shader_parameter/_SrcBlend = 5.0
+shader_parameter/_DisGSpeed = Vector4(0, 0, 0.5, 0.5)
+shader_parameter/_DisRSpeed = Vector4(-1, 0, 0, 0)
+shader_parameter/_MainSpeed = Vector4(0, 0, 2, 1)
+shader_parameter/_MidColor = Vector4(1, 1, 1, 1)
+shader_parameter/_DisTex = ExtResource("15")
+shader_parameter/_DisTex_ST = Vector4(5, 0.2, 0, 0)
+shader_parameter/_MainTex = ExtResource("27")
+shader_parameter/_MainTex_ST = Vector4(1, 1, 0, 0)
+shader_parameter/hsr_billboard = true
+shader_parameter/hsr_dissolve_from_life = 1.0
+
+[sub_resource type="Gradient" id="grad"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.3, 0.2, 1, 0.3, 1, 0.4, 1, 0.3, 0.5, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="gradtex"]
+gradient = SubResource("grad")
+
+[sub_resource type="ParticleProcessMaterial" id="proc"]
+emission_shape = 3
+emission_box_extents = Vector3(5.5, 0.05, 0)
+gravity = Vector3(0, 0, 0)
+angle_min = -180.0
+angle_max = 180.0
+color_initial_ramp = SubResource("gradtex")
+
+[sub_resource type="QuadMesh" id="pquad"]
+material = SubResource("m_part")
+size = Vector2(0.85, 0.85)
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+shading_mode = 0
+albedo_color = Color(0.05, 0.05, 0.07, 1)
+
+[sub_resource type="StandardMaterial3D" id="light"]
+shading_mode = 0
+albedo_color = Color(0.2, 0.2, 0.25, 1)
+
+[sub_resource type="QuadMesh" id="tile"]
+size = Vector2(0.4, 0.4)
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.03, 1)
+glow_enabled = true
+glow_intensity = 0.6
+glow_hdr_threshold = 1.0
+
+[node name="HsrFxTest" type="Node3D"]
+
+[node name="Glow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 2.55, 0)
+mesh = SubResource("quad")
+material_override = SubResource("m_hsr_glow")
+instance_shader_parameters/hsr_tint = Vector4(0.45, 0.7, 1.0, 1)
+
+[node name="GlowLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 1.2699999999999998, 0.5)
+pixel_size = 0.0045
+text = "hsr_glow
+Eff_Glow_17_OneChannel_01"
+font_size = 30
+outline_size = 10
+
+[node name="ThreeChannel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 2.55, 0)
+mesh = SubResource("quad")
+material_override = SubResource("m_hsr_three_channel")
+
+
+[node name="ThreeChannelLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.2699999999999998, 0.5)
+pixel_size = 0.0045
+text = "hsr_three_channel
+Eff_Object_006_TreeChannel_29"
+font_size = 30
+outline_size = 10
+
+[node name="Scroll" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 2.55, 0)
+mesh = SubResource("quad")
+material_override = SubResource("m_hsr_scroll")
+instance_shader_parameters/hsr_tint = Vector4(0.75, 0.45, 1.0, 1)
+
+[node name="ScrollLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.2699999999999998, 0.5)
+pixel_size = 0.0045
+text = "hsr_scroll
+Eff_Aura_82_UVMove_02"
+font_size = 30
+outline_size = 10
+
+[node name="Dissolve" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 2.55, 0)
+mesh = SubResource("quad")
+material_override = SubResource("m_hsr_dissolve")
+instance_shader_parameters/hsr_dissolve = 0.3
+
+[node name="DissolveLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 1.2699999999999998, 0.5)
+pixel_size = 0.0045
+text = "hsr_dissolve
+Eff_Aura_15_DissovleSwirl_01"
+font_size = 30
+outline_size = 10
+
+[node name="DissolveMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, -0.25, 0)
+mesh = SubResource("sphere")
+material_override = SubResource("m_hsr_dissolve_mesh")
+instance_shader_parameters/hsr_dissolve = 0.2
+instance_shader_parameters/hsr_tint = Vector4(0.8, 0.5, 1.0, 1)
+
+[node name="DissolveMeshLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, -1.53, 0.5)
+pixel_size = 0.0045
+text = "hsr_dissolve_mesh
+Eff_Noise_20_DissovleM_21"
+font_size = 30
+outline_size = 10
+
+[node name="Distortion" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, -0.25, 0)
+mesh = SubResource("quad")
+material_override = SubResource("m_hsr_distortion")
+
+
+[node name="DistortionLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, -1.53, 0.5)
+pixel_size = 0.0045
+text = "hsr_distortion
+Eff_Distortion_10_Distortion_32"
+font_size = 30
+outline_size = 10
+
+[node name="Decal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -0.25, 0)
+mesh = SubResource("quad")
+material_override = SubResource("m_hsr_decal")
+instance_shader_parameters/hsr_tint = Vector4(1.0, 0.55, 0.2, 1)
+
+[node name="DecalLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -1.53, 0.5)
+pixel_size = 0.0045
+text = "hsr_decal
+Eff_Mask_07_01_Decal_03"
+font_size = 30
+outline_size = 10
+
+[node name="Splash" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, -0.25, 0)
+mesh = SubResource("quad")
+material_override = SubResource("m_hsr_splash")
+instance_shader_parameters/hsr_tint = Vector4(0.55, 0.8, 1.0, 1)
+
+[node name="SplashLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, -1.53, 0.5)
+pixel_size = 0.0045
+text = "hsr_splash
+Eff_Splash_301_Normail_01a"
+font_size = 30
+outline_size = 10
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.6, 0)
+amount = 16
+lifetime = 2.0
+preprocess = 1.9
+fixed_fps = 30
+use_fixed_seed = true
+seed = 7
+process_material = SubResource("proc")
+draw_pass_1 = SubResource("pquad")
+
+[node name="ParticlesLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.3, 0.5)
+pixel_size = 0.0045
+text = "GPUParticles3D: billboard, particle COLOR, dissolve over particle age"
+font_size = 30
+outline_size = 10
+
+[node name="Backdrop" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+
+[node name="T0_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T0_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T0_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T0_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T0_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T0_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T0_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T0_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T0_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T0_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T0_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T0_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T0_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T0_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T0_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T0_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T0_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T0_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T0_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T0_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T0_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T1_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T1_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T1_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T1_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T1_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T1_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T1_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T1_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T1_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T1_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T1_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T1_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T1_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T1_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T1_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T1_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T1_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T1_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T1_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T1_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T1_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T2_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T2_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T2_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T2_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T2_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T2_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T2_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T2_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T2_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T2_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T2_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T2_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T2_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T2_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T2_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T2_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T2_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T2_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T2_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T2_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T2_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T3_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T3_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T3_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T3_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T3_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T3_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T3_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T3_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T3_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T3_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T3_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T3_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T3_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T3_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T3_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T3_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T3_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T3_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T3_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T3_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T3_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T4_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T4_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T4_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T4_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T4_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T4_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T4_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T4_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T4_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T4_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T4_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T4_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T4_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T4_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T4_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T4_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T4_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T4_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T4_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T4_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T4_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T5_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T5_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T5_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T5_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T5_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T5_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T5_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T5_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T5_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T5_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T5_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T5_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T5_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T5_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T5_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T5_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T5_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T5_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T5_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T5_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T5_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T6_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T6_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T6_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T6_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T6_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T6_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T6_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T6_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T6_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T6_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T6_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T6_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T6_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T6_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T6_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T6_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T6_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T6_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T6_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T6_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T6_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T7_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T7_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T7_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T7_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T7_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T7_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T7_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T7_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T7_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T7_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T7_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T7_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T7_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T7_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T7_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T7_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T7_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T7_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T7_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T7_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T7_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T8_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T8_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T8_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T8_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T8_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T8_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T8_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T8_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T8_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T8_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T8_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T8_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T8_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T8_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T8_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T8_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T8_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T8_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T8_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T8_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T8_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T9_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T9_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T9_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T9_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T9_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T9_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T9_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T9_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T9_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T9_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T9_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T9_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T9_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T9_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T9_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T9_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T9_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T9_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T9_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T9_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T9_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T10_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T10_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T10_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T10_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T10_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T10_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T10_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T10_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T10_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T10_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T10_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T10_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T10_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T10_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T10_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T10_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T10_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T10_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T10_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T10_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T10_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T11_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T11_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T11_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T11_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T11_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T11_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T11_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T11_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T11_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T11_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T11_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T11_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T11_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T11_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T11_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T11_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T11_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T11_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T11_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T11_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T11_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T12_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T12_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T12_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T12_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T12_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T12_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T12_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T12_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T12_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T12_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T12_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T12_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T12_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T12_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T12_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T12_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T12_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T12_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T12_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T12_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T12_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T13_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T13_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T13_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T13_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T13_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T13_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T13_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T13_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T13_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T13_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T13_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T13_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T13_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T13_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T13_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T13_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T13_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T13_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T13_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T13_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T13_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T14_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T14_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T14_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T14_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T14_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T14_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T14_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T14_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T14_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T14_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T14_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T14_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T14_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T14_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T14_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T14_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T14_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T14_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T14_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T14_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T14_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T15_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T15_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T15_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T15_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T15_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T15_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T15_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T15_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T15_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T15_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T15_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T15_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T15_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T15_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T15_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T15_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T15_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T15_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T15_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T15_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T15_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T16_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T16_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T16_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T16_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T16_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T16_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T16_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T16_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T16_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T16_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T16_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T16_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T16_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T16_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T16_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T16_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T16_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T16_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T16_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T16_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T16_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T17_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T17_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T17_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T17_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T17_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T17_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T17_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T17_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T17_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T17_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T17_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T17_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T17_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T17_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T17_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T17_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T17_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T17_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T17_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T17_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T17_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T18_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T18_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T18_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T18_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T18_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T18_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T18_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T18_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T18_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T18_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T18_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T18_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T18_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T18_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T18_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T18_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T18_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T18_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T18_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T18_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T18_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T19_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T19_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T19_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T19_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T19_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T19_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T19_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T19_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T19_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T19_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T19_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T19_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T19_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T19_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T19_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T19_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T19_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T19_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T19_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T19_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T19_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T20_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T20_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T20_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T20_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T20_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T20_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T20_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T20_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T20_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T20_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T20_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T20_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T20_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T20_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T20_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T20_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T20_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T20_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T20_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T20_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T20_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T21_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T21_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T21_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T21_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T21_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T21_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T21_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T21_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T21_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T21_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T21_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T21_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T21_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T21_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T21_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T21_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T21_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T21_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T21_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T21_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T21_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T22_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T22_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T22_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T22_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T22_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T22_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T22_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T22_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T22_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T22_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T22_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T22_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T22_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T22_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T22_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T22_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T22_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T22_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T22_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T22_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T22_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T23_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T23_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T23_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T23_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T23_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T23_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T23_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T23_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T23_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T23_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T23_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T23_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T23_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T23_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T23_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T23_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T23_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T23_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T23_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T23_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T23_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T24_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T24_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T24_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T24_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T24_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T24_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T24_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T24_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T24_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T24_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T24_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T24_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T24_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T24_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T24_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T24_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T24_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T24_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T24_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T24_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T24_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T25_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T25_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T25_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T25_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T25_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T25_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T25_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T25_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T25_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T25_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T25_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T25_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T25_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T25_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T25_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T25_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T25_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T25_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T25_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T25_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T25_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T26_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T26_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T26_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T26_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T26_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T26_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T26_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T26_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T26_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T26_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T26_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T26_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T26_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T26_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T26_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T26_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T26_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T26_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T26_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T26_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T26_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T27_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T27_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T27_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T27_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T27_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T27_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T27_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T27_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T27_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T27_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T27_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T27_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T27_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T27_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T27_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T27_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T27_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T27_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T27_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T27_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T27_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T28_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T28_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T28_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T28_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T28_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T28_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T28_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T28_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T28_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T28_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T28_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T28_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T28_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T28_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T28_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T28_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T28_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T28_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T28_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T28_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T28_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T29_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T29_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T29_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T29_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T29_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T29_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T29_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T29_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T29_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T29_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T29_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T29_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T29_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T29_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T29_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T29_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T29_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T29_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T29_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T29_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T29_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T30_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T30_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T30_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T30_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T30_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T30_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T30_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T30_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T30_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T30_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T30_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T30_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T30_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T30_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T30_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T30_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T30_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T30_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T30_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T30_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T30_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T31_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T31_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T31_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T31_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T31_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T31_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T31_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T31_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T31_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T31_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T31_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T31_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T31_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T31_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T31_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T31_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T31_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T31_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T31_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T31_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T31_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T32_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T32_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T32_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T32_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T32_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T32_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T32_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T32_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T32_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T32_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T32_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T32_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T32_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T32_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T32_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T32_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T32_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T32_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T32_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T32_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T32_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T33_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T33_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T33_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T33_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T33_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T33_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T33_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T33_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T33_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T33_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T33_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T33_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T33_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T33_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T33_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T33_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T33_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T33_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T33_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T33_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T33_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T34_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T34_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T34_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T34_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T34_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T34_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T34_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T34_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T34_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T34_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T34_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T34_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T34_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T34_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T34_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T34_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T34_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T34_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T34_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T34_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T34_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T35_0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, -4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T35_1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, -3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T35_2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, -3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T35_3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, -2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T35_4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, -2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T35_5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, -2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T35_6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, -1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T35_7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, -1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T35_8" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, -0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T35_9" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, -0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T35_10" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 0.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T35_11" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 0.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T35_12" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 0.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T35_13" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 1.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T35_14" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 1.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T35_15" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 2.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T35_16" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 2.4, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T35_17" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 2.8, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T35_18" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 3.2, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="T35_19" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 3.6, 0)
+mesh = SubResource("tile")
+material_override = SubResource("dark")
+
+[node name="T35_20" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 4.0, 0)
+mesh = SubResource("tile")
+material_override = SubResource("light")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+projection = 1
+size = 7.6
+current = true
+
+[node name="Env" type="WorldEnvironment" parent="."]
+environment = SubResource("env")

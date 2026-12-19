@@ -1,0 +1,42 @@
+shader_type spatial;
+render_mode unshaded, blend_premul_alpha, cull_disabled, depth_draw_never, fog_disabled, shadows_disabled;
+// Star Rail "UVMove" (and the trail shader): a scrolling texture times a scrolling mask, wobbled by noise.
+
+#include "res://game/battle/hsr_fx/hsr_common.gdshaderinc"
+
+uniform sampler2D _MainTex : source_color, hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 _MainTex_ST = vec4(1.0, 1.0, 0.0, 0.0);
+uniform sampler2D _MaskTex : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 _MaskTex_ST = vec4(1.0, 1.0, 0.0, 0.0);
+uniform sampler2D _NoiseTex : hint_default_transparent, filter_linear_mipmap, repeat_enable;
+uniform vec4 _NoiseTex_ST = vec4(1.0, 1.0, 0.0, 0.0);
+uniform vec4 _MainChannel = vec4(1.0, 0.0, 0.0, 0.0);
+uniform vec4 _MainChannelRGB = vec4(0.0);
+uniform vec4 _MaskChannel = vec4(1.0, 0.0, 0.0, 0.0);
+uniform vec4 _MainColor = vec4(1.0);
+uniform vec4 _MainSpeed = vec4(0.0, 0.0, 1.0, 0.0);
+uniform vec4 _MaskSpeed = vec4(0.0);
+uniform vec4 _NoiseSpeed = vec4(0.0);
+uniform vec4 _NoiseSpeedG = vec4(0.0);
+uniform float _Opacity = 1.0;
+uniform bool hsr_main_clamp = false;
+uniform bool hsr_mask_clamp = false;
+
+void fragment() {
+	if (hsr_culled(FRONT_FACING, _Cull)) {
+		discard;
+	}
+	float n = hsr_noise(texture(_NoiseTex, hsr_uv(UV, _NoiseTex_ST, _NoiseSpeed.xy, TIME, false)));
+	float n2 = hsr_noise(texture(_NoiseTex, hsr_uv(UV, _NoiseTex_ST, _NoiseSpeedG.xy, TIME, false)));
+	vec2 offset = vec2(n * clamp(_NoiseSpeed.z, -1.0, 1.0), n2 * clamp(_NoiseSpeedG.z, -1.0, 1.0));
+	vec4 texel = texture(_MainTex, hsr_uv(UV + offset, _MainTex_ST, _MainSpeed.xy, TIME, hsr_main_clamp));
+	float mask = hsr_channel(texture(_MaskTex,
+			hsr_uv(UV + offset * _MaskSpeed.z, _MaskTex_ST, _MaskSpeed.xy, TIME, hsr_mask_clamp)), _MaskChannel);
+	vec3 color = _MainColor.rgb * COLOR.rgb * hsr_tint.rgb * hsr_shade(texel, _MainChannelRGB)
+			* hsr_boost(_MainSpeed.z) * hsr_intensity;
+	float alpha = hsr_channel(texel, _MainChannel) * mask * _MainColor.a
+			* _Opacity * COLOR.a * hsr_tint.a;
+	vec4 result = hsr_blend(color, alpha, _DstBlend);
+	ALBEDO = result.rgb;
+	ALPHA = result.a;
+}

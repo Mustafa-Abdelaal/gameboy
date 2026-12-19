@@ -348,14 +348,14 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Files: `docs/research/results/hsr-ult-timing/<hero>.json`, `reports/hsr_ref/*`.
 - Done when: a timing file exists for each of the four heroes, each line marked `decoded` or `from video`.
 
-**[~] G47-4. The Star Rail shader set** (details: `hsr-ultimate-effects.md` slice 3)
+**[x] G47-4. The Star Rail shader set** (details: `hsr-ultimate-effects.md` slice 3)
 - Who: sonnet/high. Size: large. Heavy. Needs: nothing (Welt's material JSONs are on disk); recheck Saber's materials after G47-1 for new families.
 - Read: `02-extract-vfx-and-particles.md` finding 2 (the shader-family table), 5 to 10 material JSONs per family from `Downloads/hsr/welt/effects_dump/materials/`, `game/battle/scene_fx_ring.gdshader` and `dissolve.gdshaderinc` for style.
 - Do: Godot shaders for each family (glow one- and three-channel, dissolve plain, swirl and mesh, scrolling texture with mask and noise, screen distortion, ground decal), uniform names = the HSR material property names so values copy one to one. One test scene, one quad per shader, captured with `tools/screenshot.sh`.
 - Files: `game/battle/hsr_fx/` (new folder with its `README.md` line in `game/battle/README.md`).
 - Done when: every shader compiles, the capture shows each visibly working, `tools/verify.sh` passes.
 
-**[ ] G47-5. The generator, part one: layers and basic particles** (details: slice 4)
+**[~] G47-5. The generator, part one: layers and basic particles** (details: slice 4)
 - Who: sonnet/high, then an opus review. Size: large. Heavy. Needs: G47-1, G47-4.
 - Do: `tools/hsr/prefab_to_godot.py <dump_dir> <decoded_dir> <prefab> <out.tscn>`: layer tree, positions, still single-particle meshes, sprites, main particle numbers, materials onto the G47-4 shaders. Anything unsupported is logged in a `.txt` next to the scene, never dropped silently. Test on Welt's `skill03_start08` (the ball) and `skill03_ready`.
 - Files: `tools/hsr/prefab_to_godot.py`, `assets/effects/welt/hsr/` (the two test scenes only).
