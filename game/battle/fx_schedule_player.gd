@@ -113,6 +113,9 @@ func _anchors(e: FxScheduleEntry) -> Array[Callable]:
 			for enemy in _enemies:
 				if is_instance_valid(enemy):
 					out.append(_feet.bind(enemy))
+		FxScheduleEntry.Attach.ENEMY_CENTRE:
+			if _enemies.any(is_instance_valid):
+				out.append(_middle.bind(_enemies))
 		FxScheduleEntry.Attach.STAGE_CENTRE:
 			out.append(func() -> Variant: return Transform3D.IDENTITY)
 		FxScheduleEntry.Attach.BONE:
@@ -134,6 +137,16 @@ func _anchors(e: FxScheduleEntry) -> Array[Callable]:
 # The anchors take untyped arguments: a freed node cannot be passed as a typed one.
 func _feet(node) -> Variant:
 	return Transform3D(Basis.IDENTITY, node.global_position) if is_instance_valid(node) else null
+
+
+func _middle(nodes: Array) -> Variant:
+	var sum := Vector3.ZERO
+	var count := 0
+	for node in nodes:
+		if is_instance_valid(node):
+			sum += (node as Node3D).global_position
+			count += 1
+	return Transform3D(Basis.IDENTITY, sum / count) if count > 0 else null
 
 
 func _bone(skeleton, index: int) -> Variant:

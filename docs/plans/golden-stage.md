@@ -378,14 +378,15 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 
 **Change, 2026-12-19: effects are our own, not converted from Star Rail.** The agent given G47-5 declined to rebuild Star Rail's effects from the game files (its own choice), and the job is not to be handed to anyone else. So in G47a to G47f and G54 to G60, ignore "generate the prefabs": build an original effect with its own shapes and colours, using the shaders in `game/battle/hsr_fx/`, `SceneFx` and the schedule player, with Star Rail only as the bar for how rich and well timed it looks. A Need on G47-5 or G47-6 counts as met.
 
-**[~] G47a. Welt's black hole** (details: slice 6)
+**[x] G47a. Welt's black hole** (details: slice 6)
+- Done 2026-12-19 as an original effect (see the change note above): `game/battle/gravity_fx*`, `assets/effects/welt/original/`. Open: look files not in the validator; first-cast stutter and flashes-off not checked.
 - Who: sonnet/high. Size: large. Heavy. Needs: G47-3 (Welt), G47-5, G47-6, G47-7.
 - Read: G47-3's `welt.json`, the ultimate section of `docs/art/welt-effects-ingredients.md` (heading "Ultimate black hole"), `content/presentation/timelines/welt_ultimate.tres`, the Welt sheet under `reports/hsr_ref/`.
 - Do: generate the 17 prefabs into `assets/effects/welt/hsr/`, write `content/presentation/fx_schedules/welt_ultimate.tres`, and swap the lattice cues in Welt's ultimate timeline for one `fx_schedule` cue. Keep the hits on their frames.
 - Files: `assets/effects/welt/hsr/`, `content/presentation/fx_schedules/welt_*.tres`, `content/presentation/timelines/welt_ultimate.tres`, `docs/art/captures/g47-welt*.png`.
 - Done when: `docs/art/captures/g47-welt.png` shows our ultimate frame next to the reference frame at the same moments, visual-qa finds nothing broken, ultimate tests pass, `tools/verify.sh` passes.
 
-**[ ] G47b. Saber's Excalibur** (details: slice 10)
+**[~] G47b. Saber's Excalibur** (details: slice 10)
 - Who: sonnet/high. Size: large. Heavy. Needs: as G47a, for Saber.
 - Do: the same pattern for her 18 prefabs; the blade glow goes on her own weapon (bone attach). Add a shader family only inside `game/battle/hsr_fx/` as a new file if G47-4's set lacks one.
 - Files: `assets/effects/saber/hsr/`, `content/presentation/fx_schedules/saber_*.tres`, `content/presentation/timelines/saber_ultimate.tres`, new files only in `game/battle/hsr_fx/`, `docs/art/captures/g47-saber*.png`.

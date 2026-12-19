@@ -1,0 +1,235 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_shell.gdshader" id="shell"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 0
+shader = ExtResource("shell")
+shader_parameter/color_a = Color(1, 0.9, 0.74, 1)
+shader_parameter/color_b = Color(0.56, 0.22, 1, 1)
+shader_parameter/intensity = 1.9
+shader_parameter/rim_power = 2
+shader_parameter/upright = true
+shader_parameter/detail = 12
+shader_parameter/speed = -4
+shader_parameter/streakiness = 0.8
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"pillar_0"
+shape = 3
+material = SubResource("m0")
+delay = 0
+size_start = 1.9
+size_end = 0.5
+height = 7
+life = 0.65
+grow_power = 2
+fade_in = 0.05
+fade_out = 0.6
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/intensity = 2
+shader_parameter/width = 0.1
+shader_parameter/falloff = 3
+shader_parameter/detail = 16
+shader_parameter/speed = 3
+shader_parameter/kind = 2
+shader_parameter/color_a = Color(1, 0.9, 0.74, 1)
+shader_parameter/color_b = Color(0.56, 0.22, 1, 1)
+shader_parameter/billboard = false
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"ground_ring_0"
+shape = 1
+material = SubResource("m1")
+offset = Vector3(0, 0.08, 0)
+delay = 0
+size_start = 0.6
+size_end = 5.5
+life = 0.5
+grow_power = 2.5
+fade_in = 0
+fade_out = 0.6
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/intensity = 2
+shader_parameter/falloff = 1.7
+shader_parameter/detail = 12
+shader_parameter/speed = 9
+shader_parameter/view_push = 0.8
+shader_parameter/roll_speed = 1.5
+shader_parameter/kind = 1
+shader_parameter/color_a = Color(1, 0.97, 1, 1)
+shader_parameter/color_b = Color(0.56, 0.22, 1, 1)
+shader_parameter/billboard = true
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"hit_star_0"
+shape = 0
+material = SubResource("m2")
+offset = Vector3(0, 1.1, 0)
+delay = 0
+size_start = 1.6
+size_end = 3.6
+life = 0.22
+grow_power = 2.5
+fade_in = 0
+fade_out = 0.7
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 2
+shader_parameter/color_a = Color(1, 0.9, 0.74, 1)
+shader_parameter/color_b = Color(0.56, 0.22, 1, 1)
+shader_parameter/intensity = 2.6
+shader_parameter/burst_speed = 8
+shader_parameter/burst_drag = 3
+shader_parameter/fall = 5
+shader_parameter/floor_y = -1.05
+shader_parameter/upward_bias = 0.45
+shader_parameter/size_min = 0.008
+shader_parameter/size_max = 0.03
+shader_parameter/stretch = 1.4
+shader_parameter/max_length = 0.6
+shader_parameter/stagger = 0.04
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"hit_sparks_0"
+shape = 5
+material = SubResource("m3")
+offset = Vector3(0, 1.1, 0)
+delay = 0
+count = 50
+seed_value = 51
+life = 0.7
+fade_in = 0
+fade_out = 0.4
+
+[sub_resource type="ShaderMaterial" id="m4"]
+render_priority = 0
+shader = ExtResource("shell")
+shader_parameter/color_a = Color(1, 0.97, 1, 1)
+shader_parameter/color_b = Color(0.93, 0.3, 0.86, 1)
+shader_parameter/intensity = 1.9
+shader_parameter/rim_power = 2
+shader_parameter/upright = true
+shader_parameter/detail = 12
+shader_parameter/speed = -4
+shader_parameter/streakiness = 0.8
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("layer")
+name = &"pillar_1"
+shape = 3
+material = SubResource("m4")
+delay = 0.5
+size_start = 1.52
+size_end = 0.4
+height = 5.6
+life = 0.65
+grow_power = 2
+fade_in = 0.05
+fade_out = 0.6
+
+[sub_resource type="ShaderMaterial" id="m5"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/intensity = 2
+shader_parameter/width = 0.1
+shader_parameter/falloff = 3
+shader_parameter/detail = 16
+shader_parameter/speed = 3
+shader_parameter/kind = 2
+shader_parameter/color_a = Color(1, 0.97, 1, 1)
+shader_parameter/color_b = Color(0.93, 0.3, 0.86, 1)
+shader_parameter/billboard = false
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("layer")
+name = &"ground_ring_1"
+shape = 1
+material = SubResource("m5")
+offset = Vector3(0, 0.08, 0)
+delay = 0.5
+size_start = 0.48
+size_end = 4.4
+life = 0.5
+grow_power = 2.5
+fade_in = 0
+fade_out = 0.6
+
+[sub_resource type="ShaderMaterial" id="m6"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/intensity = 2
+shader_parameter/falloff = 1.7
+shader_parameter/detail = 12
+shader_parameter/speed = 9
+shader_parameter/view_push = 0.8
+shader_parameter/roll_speed = 1.5
+shader_parameter/kind = 1
+shader_parameter/color_a = Color(1, 0.97, 1, 1)
+shader_parameter/color_b = Color(0.93, 0.3, 0.86, 1)
+shader_parameter/billboard = true
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("layer")
+name = &"hit_star_1"
+shape = 0
+material = SubResource("m6")
+offset = Vector3(0, 1.1, 0)
+delay = 0.5
+size_start = 1.28
+size_end = 2.88
+life = 0.22
+grow_power = 2.5
+fade_in = 0
+fade_out = 0.7
+
+[sub_resource type="ShaderMaterial" id="m7"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 2
+shader_parameter/color_a = Color(1, 0.97, 1, 1)
+shader_parameter/color_b = Color(0.93, 0.3, 0.86, 1)
+shader_parameter/intensity = 2.6
+shader_parameter/burst_speed = 8
+shader_parameter/burst_drag = 3
+shader_parameter/fall = 5
+shader_parameter/floor_y = -1.05
+shader_parameter/upward_bias = 0.45
+shader_parameter/size_min = 0.008
+shader_parameter/size_max = 0.03
+shader_parameter/stretch = 1.4
+shader_parameter/max_length = 0.6
+shader_parameter/stagger = 0.04
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("layer")
+name = &"hit_sparks_1"
+shape = 5
+material = SubResource("m7")
+offset = Vector3(0, 1.1, 0)
+delay = 0.5
+count = 50
+seed_value = 52
+life = 0.7
+fade_in = 0
+fade_out = 0.4
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7")])
