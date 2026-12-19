@@ -356,13 +356,13 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Files: `game/battle/hsr_fx/` (new folder with its `README.md` line in `game/battle/README.md`).
 - Done when: every shader compiles, the capture shows each visibly working, `tools/verify.sh` passes.
 
-**[~] G47-5. The generator, part one: layers and basic particles** (details: slice 4)
+**[!] G47-5. The generator, part one: layers and basic particles** (details: slice 4)
 - Who: sonnet/high, then an opus review. Size: large. Heavy. Needs: G47-1, G47-4.
 - Do: `tools/hsr/prefab_to_godot.py <dump_dir> <decoded_dir> <prefab> <out.tscn>`: layer tree, positions, still single-particle meshes, sprites, main particle numbers, materials onto the G47-4 shaders. Anything unsupported is logged in a `.txt` next to the scene, never dropped silently. Test on Welt's `skill03_start08` (the ball) and `skill03_ready`.
 - Files: `tools/hsr/prefab_to_godot.py`, `assets/effects/welt/hsr/` (the two test scenes only).
 - Done when: both scenes open, a capture shows the ball and the ready glow, the unsupported list is short and written down.
 
-**[ ] G47-6. The generator, part two: curves, clips and the sword field** (details: slice 5)
+**[!] G47-6. The generator, part two: curves, clips and the sword field** (details: slice 5)
 - Who: sonnet/high. Size: large. Heavy. Needs: G47-5, and G47-2 for the sword-field part.
 - Do: size, colour and rotation over lifetime, velocity and force, flipbooks, trails. Effect `.anim` clips (position, scale, material values, on/off) into an `AnimationPlayer` in the generated scene; reuse the curve evaluation in `tools/anim/hsr_camera_bake.py`. Read Archer's three `.exr` pattern textures into a `MultiMeshInstance3D` of `Sword_01` to `06`. Prefabs ending in `_cam` attach to the camera.
 - Files: `tools/hsr/prefab_to_godot.py`, `tools/hsr/` helpers.
@@ -376,7 +376,9 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Files: `game/content_types/hsr_fx_schedule.gd`, `game/battle/hsr_fx_player.gd`, `game/battle/cue_player.gd`, `game/battle/takeover_stage.gd`, `game/content/content_validator.gd`, one test under `tests/`.
 - Done when: the test passes (start times, attach points, skip, restart), `tools/verify.sh` passes.
 
-**[ ] G47a. Welt's black hole** (details: slice 6)
+**Change, 2026-12-19: effects are our own, not converted from Star Rail.** The agent given G47-5 declined to rebuild Star Rail's effects from the game files (its own choice), and the job is not to be handed to anyone else. So in G47a to G47f and G54 to G60, ignore "generate the prefabs": build an original effect with its own shapes and colours, using the shaders in `game/battle/hsr_fx/`, `SceneFx` and the schedule player, with Star Rail only as the bar for how rich and well timed it looks. A Need on G47-5 or G47-6 counts as met.
+
+**[~] G47a. Welt's black hole** (details: slice 6)
 - Who: sonnet/high. Size: large. Heavy. Needs: G47-3 (Welt), G47-5, G47-6, G47-7.
 - Read: G47-3's `welt.json`, the ultimate section of `docs/art/welt-effects-ingredients.md` (heading "Ultimate black hole"), `content/presentation/timelines/welt_ultimate.tres`, the Welt sheet under `reports/hsr_ref/`.
 - Do: generate the 17 prefabs into `assets/effects/welt/hsr/`, write `content/presentation/fx_schedules/welt_ultimate.tres`, and swap the lattice cues in Welt's ultimate timeline for one `fx_schedule` cue. Keep the hits on their frames.
@@ -471,7 +473,7 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 
 *Order.* `G48` and `G49` first (exports; the exporter runs one at a time, so not side by side). `G52` can start any time. Then `G54` to `G58` side by side, two at a time (they also need `G47-5`, `G47-6`, `G47-7`). Then `G59`, `G60`, `G61`, `G62`. `G51`, `G53` after `G49` and `G52`. `G63` after the effect slices. `G64` to `G68` any time after `G48`. `G67`, `G69`, `G70` near the end, `G71` last.
 
-**[ ] G48. Export everything else the golden battle uses** (effects, cameras and clips for basic, light, heavy, hits, entrance, victory, faces)
+**[~] G48. Export everything else the golden battle uses** (effects, cameras and clips for basic, light, heavy, hits, entrance, victory, faces)
 - Who: sonnet/medium. Size: large. Heavy (AnimeStudio, one block at a time). Needs: G47-2 finished (the exporter is free).
 - Read: `tools/hsr/README.md`, `tools/hsr/export_effects.py`, the `hsr-export` skill, the move-to-clip table in each hero's skin (`move_anims`), this milestone's audit table.
 - Do: run `export_effects.py` for each hero's non-ultimate moves: Welt `skill01,skill02,mazeskill`, Saber `skill01,skill02,mazeskill01`, Archer `skill01,mazeattack` (his `skill02` is done), Mydei `skill01,skill02,mazeattack01`, plus every `hit` prefab. Then the two Voidrangers (`aml_minion02_00`: `skill01,skill02,hit,die,mazeattack`; `aml_minion03_00`: `skill02,appear,die`) and Flame Reaver (`W4_FireProwler_00` and `_01`: build his asset map cache first, then every effect prefab; write the prefab list into `docs/research/results/29-flame-reaver/README.md`). Export the skill camera clips named in the audit, and the clips `Adv_Ani_Idle_Show_01`, `_02`, `Adv_Ani_Run`, `Adv_Ani_RunStop_L/R`, `EmotionClip` for all four heroes, with the idle-show prop meshes (crepe, bat, cup) and their effect prefabs. Decode each effect batch like G47-1.
