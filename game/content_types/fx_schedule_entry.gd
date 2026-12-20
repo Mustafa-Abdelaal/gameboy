@@ -30,3 +30,6 @@ enum Attach { ACTOR, TARGET, EACH_ENEMY, STAGE_CENTRE, BONE, CAMERA, ENEMY_CENTR
 @export var fly_seconds: float
 ## Projectile: the point it flies to, from the target's feet in world axes.
 @export var fly_to: Vector3
+## A beam: from where it sits (following its attach point) the scene's +Z turns to the point `fly_to`
+## above the target's feet and its length (local Z, authored 1 m) stretches to the distance between them.
+@export var stretch_to_target: bool

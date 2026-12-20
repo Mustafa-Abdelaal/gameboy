@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_charge.tscn" id="welt_light_charge"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_beam_1.tscn" id="welt_light_beam_1"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_beam_2.tscn" id="welt_light_beam_2"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_beam_3.tscn" id="welt_light_beam_3"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_slash.tscn" id="welt_light_slash"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("welt_light_charge")
+start = 0.16
+seconds = 0.22
+attach = 7
+offset = Vector3(0, -1.069, 0)
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("welt_light_beam_1")
+start = 0.34
+seconds = 0.16
+attach = 7
+offset = Vector3(0, -0.2, 0)
+fly_to = Vector3(0, 1.1, 0)
+stretch_to_target = true
+scale = 2.2
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+scene = ExtResource("welt_light_beam_2")
+start = 0.99
+seconds = 0.16
+attach = 7
+offset = Vector3(0, -0.2, 0)
+fly_to = Vector3(0, 1.1, 0)
+stretch_to_target = true
+scale = 2.2
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("welt_light_beam_3")
+start = 1.22
+seconds = 0.16
+attach = 7
+offset = Vector3(0, -0.2, 0)
+fly_to = Vector3(0, 1.1, 0)
+stretch_to_target = true
+scale = 2.2
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+scene = ExtResource("welt_light_slash")
+start = 1.29
+seconds = 0.5
+attach = 1
+offset = Vector3(0, 1.1, 0)
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4")])

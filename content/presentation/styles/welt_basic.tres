@@ -15,3 +15,5 @@ spark_count = 4
 ring_radius = 0.8
 hit_scene = ExtResource("2")
 hit_scene_scale = 1.0
+scene_only = true
+element_spark = false

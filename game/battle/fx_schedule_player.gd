@@ -103,6 +103,8 @@ func _spawn(e: FxScheduleEntry) -> void:
 		var item := {"holder": holder, "anchor": anchor, "local": Transform3D(Basis.from_scale(Vector3.ONE * e.scale), e.offset), "end": e.start + e.seconds, "on_skeleton": e.attach == FxScheduleEntry.Attach.BONE or e.attach == FxScheduleEntry.Attach.WEAPON}
 		if e.fly_seconds > 0.0 and is_instance_valid(_target):
 			_launch(item, e)
+		if e.stretch_to_target and is_instance_valid(_target):
+			item["beam_to"] = _target.global_position + e.fly_to
 		_place(item)
 		holder.add_child(e.scene.instantiate())
 		_live.append(item)
@@ -244,8 +246,20 @@ func _place(item: Dictionary) -> void:
 		(item["holder"] as Node3D).global_transform = Transform3D(item["basis"], (flight["from"] as Vector3).lerp(flight["to"], share))
 		return
 	var at: Variant = (item["anchor"] as Callable).call()
-	if at != null:  # a gone anchor leaves the scene where it was
-		(item["holder"] as Node3D).global_transform = (at as Transform3D) * (item["local"] as Transform3D)
+	if at == null:  # a gone anchor leaves the scene where it was
+		return
+	var placed := (at as Transform3D) * (item["local"] as Transform3D)
+	if item.has("beam_to"):
+		placed = _beam(placed.origin, item["beam_to"], (item["local"] as Transform3D).basis.get_scale().x)
+	(item["holder"] as Node3D).global_transform = placed
+
+
+## A beam's transform: it stands at `from`, its +Z turned to `to` and stretched to the distance.
+func _beam(from: Vector3, to: Vector3, wide: float) -> Transform3D:
+	if from.is_equal_approx(to):
+		return Transform3D(Basis.IDENTITY, from)
+	var turn := Basis.looking_at(to - from, Vector3.UP, true)
+	return Transform3D(turn * Basis.from_scale(Vector3(wide, wide, from.distance_to(to))), from)
 
 
 func _remove(holder: Node3D) -> void:

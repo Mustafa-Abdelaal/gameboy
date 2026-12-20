@@ -2,199 +2,175 @@
 
 [ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
 [ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_03.png" id="r3"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_05.png" id="r4"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_01.png" id="r5"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_03.png" id="r6"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Aura_15.png" id="r7"]
-[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="p1"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_02.png" id="r10"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Flash_01.png" id="r1"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_03.png" id="r2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_05.png" id="r3"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_07.png" id="r4"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Object_005.png" id="r5"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Noise_17.png" id="r6"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_05.png" id="r7"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Ripple_Circle_06.obj" id="r8"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_02.png" id="r9"]
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("2")
 name = &"flash"
 shape = 0
-texture = ExtResource("r3")
-billboard = true
-additive = true
-color = Color(0.85, 0.6, 1, 1)
-brightness = 1.5
-size_start = 1.0
-size_end = 2.2
-delay = 0
-life = 0.16
-peak = 0.15
+texture = ExtResource("r1")
+billboard_scales = true
+size_start = 2.2
+size_end = 4.0
+life = 0.12
+peak = 0.1
+color = Color(0.85, 0.45, 1, 1.0)
+brightness = 1.8
+offset = Vector3(0.0, 0.0, 0.75)
+offset_in_view = true
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("2")
-name = &"glow"
+name = &"disc"
 shape = 0
-texture = ExtResource("r4")
-billboard = true
-additive = true
-color = Color(0.6, 0.2, 1, 0.9)
-brightness = 1.4
-size_start = 0.8
-size_end = 2.0
-delay = 0
-life = 0.35
-peak = 0.2
+texture = ExtResource("r2")
+texture_channel = 3
+color = Color(0.02, 0, 0.05, 1.0)
+size_start = 0.4
+size_end = 1.7
+life = 0.45
+additive = false
+peak = 0.08
+hold_until = 0.6
+grow_share = 0.55
+offset = Vector3(0.0, 0.0, 0.66)
+offset_in_view = true
 
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("2")
-name = &"star"
-shape = 0
-texture = ExtResource("r5")
-billboard = true
-additive = true
-color = Color(0.9, 0.5, 1, 1)
-brightness = 1.5
-size_start = 1.5
-size_end = 3.4
-delay = 0
-life = 0.2
-peak = 0.1
+name = &"ring"
+shape = 4
+palette_color = &"crimson"
+end_palette_color = &"ring_end"
+color_mix_from = 0.45
+brightness = 2.6
+size_start = 0.4
+size_end = 3.2
+life = 0.5
+peak = 0.08
+hold_until = 0.75
+ring_band_width = 0.14
+ring_edge_soft = 0.06
+ring_noise_amount = 0.3
+offset = Vector3(0.0, 0.0, 0.55)
+offset_in_view = true
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("2")
-name = &"lightning"
+name = &"rim"
 shape = 0
-texture = ExtResource("r6")
-billboard = true
-additive = true
-color = Color(1, 0.3, 0.9, 1)
-brightness = 1.5
-size_start = 0.8
-size_end = 1.7
-delay = 0
-life = 0.3
-peak = 0.2
+texture = ExtResource("r3")
+billboard_scales = true
+size_start = 0.55
+size_end = 2.6
+life = 0.45
+peak = 0.08
+hold_until = 0.6
+grow_share = 0.55
+brightness = 1.8
+color = Color(1, 0.55, 0.9, 1.0)
+offset = Vector3(0.0, 0.0, 0.6)
+offset_in_view = true
 
 [sub_resource type="Resource" id="l4"]
 script = ExtResource("2")
-name = &"blackhole"
-shape = 1
-texture = ExtResource("r7")
-billboard = false
-additive = false
-color = Color(0.05, 0, 0.12, 0.95)
-size_start = 0.15
-size_end = 0.55
-delay = 0.03
-life = 0.5
-peak = 0.3
-spin_degrees_per_second = 200
+name = &"rim_inner"
+shape = 0
+texture = ExtResource("r4")
+billboard_scales = true
+size_start = 0.45
+size_end = 2.2
+life = 0.42
+peak = 0.08
+hold_until = 0.6
+grow_share = 0.55
+brightness = 1.0
+color = Color(0.9, 0.35, 1, 1.0)
+offset = Vector3(0.0, 0.0, 0.62)
+offset_in_view = true
 
 [sub_resource type="Resource" id="l5"]
 script = ExtResource("2")
-name = &"blackhole_rim"
-shape = 1
-texture = ExtResource("r7")
-billboard = false
-additive = true
-color = Color(0.5, 0.15, 1, 0.8)
-brightness = 1.4
-size_start = 0.25
-size_end = 0.8
-delay = 0.03
-life = 0.45
-peak = 0.25
-spin_degrees_per_second = -300
+name = &"crack"
+shape = 0
+texture = ExtResource("r5")
+texture_channel = 0
+color = Color(1, 0.25, 0.9, 1.0)
+size_start = 2.0
+size_end = 3.8
+life = 0.55
+peak = 0.06
+hold_until = 0.75
+grow_share = 0.35
+brightness = 3.2
+erode_texture = ExtResource("r6")
+erode_from = 0.3
+offset = Vector3(0.0, 0.0, 0.7)
+offset_in_view = true
 
 [sub_resource type="Resource" id="l6"]
 script = ExtResource("2")
-name = &"ring"
-shape = 4
-billboard = true
-additive = true
-palette_color = &"white"
-end_palette_color = &"ring_end"
-color_mix_from = 0.453
-brightness = 2.0
-size_start = 0.0
-size_end = 2.2
-grow_power = 1.0
-delay = 0.0
-life = 0.7
-peak = 0.788
-hold_until = 1.0
-ring_band_width = 0.18
-ring_edge_soft = 0.08
-ring_noise_amount = 0.4
-
-[sub_resource type="Resource" id="l8"]
-script = ExtResource("2")
-name = &"slash_lighting"
-shape = 5
-billboard = true
-additive = true
-palette_color = &"violet"
-end_palette_color = &"magenta"
-core_palette_color = &"slash_hot"
-color_mix_from = 0.0
-brightness = 2.0
-size_start = 1.25
-size_end = 1.25
-delay = 0.2
-life = 0.375
-peak = 0.0
-hold_until = 0.6
-sweep_end = 0.5
-sweep_power = 0.5
-flicker = 0.6
-rotation_degrees = Vector3(0, 0, -35)
-arc_degrees = 150.0
-arc_width = 0.3
-slash_tail = 0.6
-
-[sub_resource type="Resource" id="l9"]
-script = ExtResource("2")
-name = &"slash_lighting02"
-shape = 5
-billboard = true
-additive = true
-palette_color = &"magenta"
-end_palette_color = &"violet"
-core_palette_color = &"white"
-color_mix_from = 0.0
-brightness = 2.0
-size_start = 0.0
-size_end = 0.75
-grow_share = 0.24
-grow_power = 1.0
-delay = 0.3
-life = 0.225
-peak = 0.0
+name = &"ripple_a"
+shape = 2
+texture = ExtResource("r7")
+texture_channel = 0
+color = Color(0.62, 0.18, 1, 1.0)
+size_start = 0.3
+size_end = 0.85
+life = 0.5
+mesh = ExtResource("r8")
+billboard = false
+peak = 0.1
 hold_until = 0.5
-sweep_end = 0.5
-sweep_power = 0.5
-flicker = 0.4
-rotation_degrees = Vector3(0, 0, 40)
-arc_degrees = 130.0
-arc_width = 0.35
-slash_tail = 0.6
+brightness = 2.2
+erode_texture = ExtResource("r6")
+erode_from = 0.4
+offset = Vector3(0, -1.07, 0)
+rotation_degrees = Vector3(-90, 0, 0)
 
 [sub_resource type="Resource" id="l7"]
 script = ExtResource("2")
+name = &"ripple_b"
+shape = 2
+texture = ExtResource("r7")
+texture_channel = 0
+color = Color(1, 0.25, 0.9, 1.0)
+size_start = 0.3
+size_end = 0.85
+life = 0.5
+mesh = ExtResource("r8")
+billboard = false
+peak = 0.1
+hold_until = 0.5
+brightness = 2.2
+erode_texture = ExtResource("r6")
+erode_from = 0.4
+offset = Vector3(0, -1.07, 0)
+rotation_degrees = Vector3(-90, 180, 0)
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("2")
 name = &"sparks"
 shape = 3
-texture = ExtResource("r10")
-billboard = true
-additive = true
-color = Color(0.95, 0.4, 0.9, 1)
+texture = ExtResource("r9")
+color = Color(0.95, 0.4, 0.9, 1.0)
 brightness = 2.0
-size_start = 1
-size_end = 1
-delay = 0
-life = 0.5
-peak = 0.1
-spark_count = 16
-spark_speed = 4.0
+life = 0.45
+spark_count = 18
+spark_speed = 4.5
 spark_size = 0.12
 
 [resource]
 script = ExtResource("1")
 id = &"welt_basic_hit"
-scale = 1.0
-palette = ExtResource("p1")
-layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9")])
+palette = ExtResource("r0")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8")])

@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_06.png" id="r1"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_01.png" id="r2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_05.png" id="r3"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"glow"
+shape = 0
+texture = ExtResource("r1")
+billboard_scales = true
+size_start = 0.25
+size_end = 0.8
+life = 0.22
+peak = 0.4
+hold_until = 0.8
+brightness = 2.4
+color = Color(0.85, 0.3, 1, 1.0)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"halo"
+shape = 0
+texture = ExtResource("r2")
+texture_channel = 3
+color = Color(0.75, 0.15, 1, 0.8)
+size_start = 0.4
+size_end = 1.1
+life = 0.22
+peak = 0.4
+hold_until = 0.8
+brightness = 1.5
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"bolts_a"
+shape = 0
+texture = ExtResource("r3")
+texture_channel = 0
+color = Color(1, 0.25, 0.9, 1.0)
+size_start = 0.6
+size_end = 1.15
+life = 0.22
+peak = 0.2
+hold_until = 0.8
+brightness = 2.6
+spin_degrees_per_second = 900
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"bolts_b"
+shape = 0
+texture = ExtResource("r3")
+texture_channel = 0
+color = Color(1, 0.75, 1, 1.0)
+size_start = 0.5
+size_end = 0.9
+life = 0.2
+delay = 0.04
+peak = 0.2
+hold_until = 0.8
+brightness = 2.6
+spin_degrees_per_second = -700
+rotation_degrees = Vector3(0, 0, 90)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_light_charge"
+palette = ExtResource("r0")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])

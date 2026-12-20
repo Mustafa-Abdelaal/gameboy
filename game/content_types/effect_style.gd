@@ -59,6 +59,9 @@ enum Kind {
 ## The hit is only `hit_scene` (and the shake): none of the kind's flash, star, rings or dust. For named
 ## set-piece effects (a gathering core, a lattice over the enemies).
 @export var scene_only: bool = false
+## The shared element spark under a landed hit (a small shape in the hero's element colour). Off for a
+## move whose own hit scene already says where it landed.
+@export var element_spark: bool = true
 
 @export_group("Shake")
 ## Camera shake size of a normal hit (times the size multiplier); the rig's legacy_trauma_scale turns it into trauma.

@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_07.png" id="r1"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_01.png" id="r2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_03.png" id="r3"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_09.png" id="r4"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Line_18.png" id="r5"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Trail_03.obj" id="r6"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"rim"
+shape = 0
+texture = ExtResource("r1")
+billboard_scales = true
+size_start = 0.75
+size_end = 0.75
+life = 0.24
+peak = 0.05
+hold_until = 0.9
+brightness = 2.6
+color = Color(0.95, 0.3, 1, 1.0)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"halo"
+shape = 0
+texture = ExtResource("r2")
+texture_channel = 3
+color = Color(0.8, 0.1, 1, 0.85)
+size_start = 1.35
+size_end = 1.35
+life = 0.24
+peak = 0.05
+hold_until = 0.9
+brightness = 1.5
+offset = Vector3(0.0, 0.0, -0.05)
+offset_in_view = true
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"core"
+shape = 0
+texture = ExtResource("r3")
+texture_channel = 3
+color = Color(0.02, 0, 0.05, 1.0)
+size_start = 0.42
+size_end = 0.42
+life = 0.24
+additive = false
+peak = 0.05
+hold_until = 0.9
+offset = Vector3(0.0, 0.0, 0.05)
+offset_in_view = true
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"core_skin"
+shape = 0
+texture = ExtResource("r4")
+billboard_scales = true
+size_start = 0.5
+size_end = 0.5
+life = 0.24
+additive = false
+peak = 0.05
+hold_until = 0.9
+color = Color(1, 1, 1, 1.0)
+offset = Vector3(0.0, 0.0, 0.07)
+offset_in_view = true
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"tail_a"
+shape = 2
+texture = ExtResource("r5")
+texture_channel = 0
+color = Color(1, 0.25, 0.9, 1.0)
+size_start = 0.55
+size_end = 0.55
+life = 0.24
+mesh = ExtResource("r6")
+billboard = false
+peak = 0.1
+hold_until = 0.85
+brightness = 2.4
+rotation_degrees = Vector3(0, 180, 0)
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"tail_b"
+shape = 2
+texture = ExtResource("r5")
+texture_channel = 0
+color = Color(0.62, 0.18, 1, 1.0)
+size_start = 0.45
+size_end = 0.45
+life = 0.24
+mesh = ExtResource("r6")
+billboard = false
+peak = 0.1
+hold_until = 0.85
+brightness = 2.4
+rotation_degrees = Vector3(0, 180, 180)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_basic_orb"
+palette = ExtResource("r0")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5")])

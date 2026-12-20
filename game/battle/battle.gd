@@ -1942,6 +1942,8 @@ func _element_spark(ev: BattleEvent, palette: SceneFxPalette) -> void:
 	var look := config.vfx.element_fx
 	if palette == null or look == null or ev.amount <= 0 or not views.has(ev.target.key):
 		return
+	if ev.source != null and not _style_for(ev.source, ev.move).element_spark:
+		return
 	var size := look.size_light
 	if ev.is_crit or ev.value <= 0:
 		size = look.size_crit

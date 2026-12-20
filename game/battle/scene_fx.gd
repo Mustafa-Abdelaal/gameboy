@@ -9,6 +9,8 @@ extends Node3D
 const RING_SHADER := preload("res://game/battle/scene_fx_ring.gdshader")
 const SLASH_SHADER := preload("res://game/battle/scene_fx_slash.gdshader")
 const COLUMN_SHADER := preload("res://game/battle/scene_fx_column.gdshader")
+const MASK_SHADER := preload("res://game/battle/scene_fx_mask.gdshader")
+const MASK_BLEND_SHADER := preload("res://game/battle/scene_fx_mask_blend.gdshader")
 ## Extra size multiplier set by whoever plays the effect (the effect style's hit_scene_scale).
 var size_scale := 1.0
 ## How bright the whole effect may be, 0 to 1. 1 normally; the player sets the soft strength (flash_off_strength)
@@ -71,6 +73,8 @@ static func _is_particles(layer: SceneFxLayer) -> bool:
 
 
 static func _is_shader(layer: SceneFxLayer) -> bool:
+	if layer.texture_channel >= 0 and not _is_particles(layer):
+		return true
 	return layer.shape == SceneFxLayer.Shape.RING or layer.shape == SceneFxLayer.Shape.SLASH or layer.shape == SceneFxLayer.Shape.COLUMN
 
 
@@ -96,7 +100,7 @@ func _layer_mesh(layer: SceneFxLayer) -> Mesh:
 				c.cap_bottom = false
 				layer.runtime_mesh = c
 			SceneFxLayer.Shape.MESH:
-				layer.runtime_mesh = _first_mesh(layer.mesh_scene)
+				layer.runtime_mesh = layer.mesh if layer.mesh != null else _first_mesh(layer.mesh_scene)
 	return layer.runtime_mesh
 
 
@@ -123,6 +127,7 @@ func _layer_material(layer: SceneFxLayer) -> StandardMaterial3D:
 			mat.albedo_texture = layer.texture
 		if layer.billboard and layer.shape == SceneFxLayer.Shape.QUAD:
 			mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+			mat.billboard_keep_scale = layer.billboard_scales
 		var tint := _palette_pick(layer.palette_color, layer.color)
 		mat.albedo_color = Color(tint.r * layer.brightness, tint.g * layer.brightness, tint.b * layer.brightness, tint.a)
 		layer.runtime_material = mat
@@ -133,6 +138,8 @@ func _layer_material(layer: SceneFxLayer) -> StandardMaterial3D:
 ## layer data (colours come from the look's palette when the layer names one). Only `progress` is
 ## set per spawn, as an instance uniform on the node, so spawns never touch each other.
 func _shader_material(layer: SceneFxLayer) -> ShaderMaterial:
+	if layer.texture_channel >= 0:
+		return _mask_material(layer)
 	if layer.runtime_material == null:
 		var mat := ShaderMaterial.new()
 		var ring := layer.shape == SceneFxLayer.Shape.RING
@@ -171,6 +178,33 @@ func _shader_material(layer: SceneFxLayer) -> ShaderMaterial:
 			mat.set_shader_parameter("sweep_power", layer.sweep_power)
 			mat.set_shader_parameter("flicker", layer.flicker)
 			mat.set_shader_parameter("flicker_speed", layer.flicker_speed)
+		layer.runtime_material = mat
+	return layer.runtime_material as ShaderMaterial
+
+
+## The shared material of a layer that draws one channel of its texture as a tinted mask.
+func _mask_material(layer: SceneFxLayer) -> ShaderMaterial:
+	if layer.runtime_material == null:
+		var mat := ShaderMaterial.new()
+		mat.shader = MASK_SHADER if layer.additive else MASK_BLEND_SHADER
+		mat.set_shader_parameter("mask", layer.texture)
+		mat.set_shader_parameter("channel", layer.texture_channel)
+		mat.set_shader_parameter("color_start", _palette_pick(layer.palette_color, layer.color))
+		var changes := layer.end_palette_color != &"" or layer.end_color != Color.WHITE  # tune-ok
+		mat.set_shader_parameter("color_end", _palette_pick(layer.end_palette_color, layer.end_color) if changes else _palette_pick(layer.palette_color, layer.color))
+		mat.set_shader_parameter("color_mix_from", layer.color_mix_from)
+		mat.set_shader_parameter("brightness", layer.brightness)
+		# Particles fade by their own colour ramp and are turned by the engine, so the shader leaves both alone.
+		var particles := _is_particles(layer)
+		mat.set_shader_parameter("timed", not particles)
+		mat.set_shader_parameter("billboard", layer.billboard or particles)
+		mat.set_shader_parameter("roll", deg_to_rad(layer.rotation_degrees.z))
+		mat.set_shader_parameter("fade_in_end", layer.peak)
+		mat.set_shader_parameter("hold_until", maxf(layer.hold_until, layer.peak))
+		if layer.erode_texture != null:
+			mat.set_shader_parameter("erode", true)
+			mat.set_shader_parameter("erode_noise", layer.erode_texture)
+			mat.set_shader_parameter("erode_from", layer.erode_from)
 		layer.runtime_material = mat
 	return layer.runtime_material as ShaderMaterial
 
@@ -240,7 +274,7 @@ func _sparks(layer: SceneFxLayer) -> Node3D:
 			m = _tiny_quad(m)
 		p.mesh = m
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	p.material_override = _spark_material(layer)
+	p.material_override = _mask_material(layer) if layer.texture_channel >= 0 else _spark_material(layer)
 	var tint := _palette_pick(layer.palette_color, layer.color)
 	p.color = Color(tint.r, tint.g, tint.b, tint.a * strength)
 	var ramp := Gradient.new()
@@ -304,8 +338,11 @@ func _process(delta: float) -> void:
 		node.scale = Vector3(wide, layer.column_height * k if layer.shape == SceneFxLayer.Shape.COLUMN else wide, wide)
 		if _is_shader(layer):
 			(node as GeometryInstance3D).set_instance_shader_parameter("progress", f)
-			if layer.shape == SceneFxLayer.Shape.RING and layer.spin_degrees_per_second != 0.0:
-				(node as GeometryInstance3D).set_instance_shader_parameter("spin", deg_to_rad(layer.spin_degrees_per_second) * local)
+			if (layer.shape == SceneFxLayer.Shape.RING or layer.texture_channel >= 0) and layer.spin_degrees_per_second != 0.0:
+				if layer.texture_channel >= 0 and not layer.billboard:
+					node.rotate_object_local(Vector3.UP, deg_to_rad(layer.spin_degrees_per_second) * delta)  # a mesh turns itself
+				else:
+					(node as GeometryInstance3D).set_instance_shader_parameter("spin", deg_to_rad(layer.spin_degrees_per_second) * local)
 			continue
 		var hold := maxf(layer.hold_until, layer.peak)
 		var a := f / layer.peak if (layer.peak > 0.0 and f < layer.peak) else 1.0 - maxf(f - hold, 0.0) / maxf(1.0 - hold, 0.001)  # avoid dividing by zero  # tune-ok

@@ -10,8 +10,21 @@ enum Shape { QUAD, SPHERE, MESH, SPARKS, RING, SLASH, COLUMN, SHARDS }
 @export var texture: Texture2D
 ## For Shape.MESH: an imported model (FBX) whose first mesh is drawn.
 @export var mesh_scene: PackedScene
+## For Shape.MESH: a plain Mesh (an .obj, or a sized quad). Wins over `mesh_scene`.
+@export var mesh: Mesh
 ## Quads turn to face the camera. Meshes and spheres do not.
 @export var billboard: bool = true
+## QUAD with its own colours: the facing quad grows with size_start and size_end. Off keeps it 1 m
+## across whatever the size says (how the older looks were tuned). Mask layers always grow.
+@export var billboard_scales: bool = false
+## -1 = the texture's own colours. 0, 1, 2 or 3 = use its red, green, blue or alpha channel as a white
+## mask, tinted by the layer colour (for textures that pack several masks).
+@export_range(-1, 3) var texture_channel: int = -1  # tune-ok
+## Mask layers only: a noise texture that eats the shape away, so a hit breaks up instead of only
+## fading. Empty = no erosion.
+@export var erode_texture: Texture2D
+## Share of the life where the erosion starts.
+@export_range(0.0, 1.0) var erode_from: float = 0.3  # tune-ok
 @export var additive: bool = true
 @export var color: Color = Color.WHITE
 ## A colour name from the look's palette. When set (and in the palette) it replaces `color`.
@@ -115,8 +128,16 @@ func validate() -> Array[String]:
 		out.append("layer %s: life is 0 or less" % name)
 	if delay < 0.0:
 		out.append("layer %s: delay is negative" % name)
-	if shape == Shape.MESH and mesh_scene == null:
-		out.append("layer %s: shape MESH needs a mesh_scene" % name)
+	if shape == Shape.MESH and mesh == null and mesh_scene == null:
+		out.append("layer %s: shape MESH needs a mesh or a mesh_scene" % name)
+	if texture_channel < -1 or texture_channel > 3:  # tune-ok
+		out.append("layer %s: texture_channel must be -1 to 3" % name)
+	if texture_channel >= 0 and texture == null:
+		out.append("layer %s: texture_channel needs a texture" % name)
+	if texture_channel >= 0 and (shape == Shape.RING or shape == Shape.SLASH or shape == Shape.COLUMN or shape == Shape.SHARDS):
+		out.append("layer %s: texture_channel works on QUAD, SPHERE, MESH and SPARKS only" % name)
+	if erode_texture != null and texture_channel < 0:
+		out.append("layer %s: erode_texture needs a texture_channel" % name)
 	if brightness < 0.0:
 		out.append("layer %s: brightness is negative" % name)
 	if grow_power <= 0.0:

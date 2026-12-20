@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_basic.tres" id="st_basic"]
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_light.tres" id="st_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/welt_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/welt_basic.tres" id="tl_basic"]
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_heavy.tres" id="st_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/welt_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_ultimate.tres" id="st_ult"]
@@ -84,7 +85,7 @@ clip_cameras = {
 clip_ends = {
 &"imported/Ani_Skill03_Full": 7.5
 }
-timelines = {
+timelines = {&"welt_basic": ExtResource("tl_basic"), 
 &"welt_light": ExtResource("tl_light"),
 &"welt_heavy": ExtResource("tl_heavy"),
 &"welt_ultimate": ExtResource("tl_ult")

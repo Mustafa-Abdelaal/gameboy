@@ -2,127 +2,115 @@
 
 [ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
 [ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Streak_04.png" id="star"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_05.png" id="glow"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_trashice_04.png" id="shard"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Flash_01.png" id="r1"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_03.png" id="r2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_05.png" id="r3"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Noise_17.png" id="r4"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_02.png" id="r5"]
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("2")
-name = &"press_top"
-shape = 4
-billboard = false
-color = Color(0.45, 0.55, 1, 1)
-end_color = Color(0.3, 0.15, 0.9, 0.8)
-brightness = 2.2
-size_start = 1.9
-size_end = 1.1
-delay = 0.0
-life = 0.22
-peak = 0.15
-hold_until = 0.55
-offset = Vector3(0, 1.0, 0)
-rotation_degrees = Vector3(-90, 0, 0)
-ring_band_width = 0.3
-ring_edge_soft = 0.08
-ring_noise_amount = 0.2
+name = &"flash"
+shape = 0
+texture = ExtResource("r1")
+billboard_scales = true
+size_start = 1.43
+size_end = 2.86
+life = 0.11
+peak = 0.1
+color = Color(0.9, 0.5, 1, 1.0)
+brightness = 2.0
+offset = Vector3(0.0, 0.0, 0.65)
+offset_in_view = true
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("2")
-name = &"press_mid"
-shape = 4
-billboard = false
-color = Color(0.45, 0.55, 1, 1)
-end_color = Color(0.3, 0.15, 0.9, 0.8)
-brightness = 2.2
-size_start = 2.2
-size_end = 1.4
-delay = 0.05
+name = &"disc"
+shape = 0
+texture = ExtResource("r2")
+texture_channel = 3
+color = Color(0.02, 0, 0.05, 1.0)
+size_start = 0.45
+size_end = 1.6
 life = 0.22
-peak = 0.15
-hold_until = 0.55
-offset = Vector3(0, 0.2, 0)
-rotation_degrees = Vector3(-90, 0, 0)
-ring_band_width = 0.3
-ring_edge_soft = 0.08
-ring_noise_amount = 0.2
+additive = false
+peak = 0.1
+hold_until = 0.5
+offset = Vector3(0.0, 0.0, 0.55)
+offset_in_view = true
 
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("2")
-name = &"press_floor"
+name = &"ring"
 shape = 4
-billboard = false
-color = Color(0.45, 0.55, 1, 1)
-end_color = Color(0.3, 0.15, 0.9, 0.8)
-brightness = 2.2
-size_start = 0.8
-size_end = 3.4
-delay = 0.1
-life = 0.35
-peak = 0.15
-hold_until = 0.55
-offset = Vector3(0, -0.9, 0)
-rotation_degrees = Vector3(-90, 0, 0)
-ring_band_width = 0.32
+palette_color = &"magenta"
+end_palette_color = &"violet"
+color_mix_from = 0.1
+brightness = 1.8
+size_start = 0.39
+size_end = 2.47
+life = 0.26
+peak = 0.1
+hold_until = 0.5
+ring_band_width = 0.16
 ring_edge_soft = 0.08
-ring_noise_amount = 0.2
+ring_noise_amount = 0.45
+offset = Vector3(0.0, 0.0, 0.5)
+offset_in_view = true
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("2")
-name = &"drop_top"
+name = &"zap"
 shape = 0
-texture = ExtResource("glow")
-color = Color(0.3, 0.4, 1, 0.85)
-brightness = 1.5
-size_start = 0.75
-size_end = 0.45
-delay = 0.0
-life = 0.16
-peak = 0.15
-offset = Vector3(0, 0.85, 0)
+texture = ExtResource("r3")
+texture_channel = 0
+color = Color(1, 0.25, 0.9, 1.0)
+size_start = 1.2
+size_end = 3.0
+life = 0.24
+peak = 0.1
+hold_until = 0.6
+brightness = 3.0
+erode_texture = ExtResource("r4")
+erode_from = 0.35
+offset = Vector3(0.0, 0.0, 0.6)
+offset_in_view = true
 
 [sub_resource type="Resource" id="l4"]
 script = ExtResource("2")
-name = &"drop_mid"
-shape = 0
-texture = ExtResource("glow")
-color = Color(0.3, 0.4, 1, 0.85)
-brightness = 1.5
-size_start = 0.85
-size_end = 0.51
-delay = 0.04
-life = 0.16
+name = &"floor"
+shape = 4
+color = Color(0.75, 0.25, 1, 1.0)
+end_color = Color(0.35, 0.05, 0.55, 0.8)
+brightness = 2.2
+billboard = false
+size_start = 0.78
+size_end = 3.38
+delay = 0.03
+life = 0.3
 peak = 0.15
-offset = Vector3(0, 0.3, 0)
+hold_until = 0.55
+offset = Vector3(0, -1.05, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+ring_band_width = 0.2
+ring_edge_soft = 0.08
+ring_noise_amount = 0.2
 
 [sub_resource type="Resource" id="l5"]
 script = ExtResource("2")
-name = &"star"
-shape = 0
-texture = ExtResource("star")
-color = Color(0.65, 0.75, 1, 1)
-brightness = 1.6
-size_start = 0.9
-size_end = 1.7
-delay = 0.06
-life = 0.16
-peak = 0.1
-offset = Vector3(0, 0.0, 0)
-
-[sub_resource type="Resource" id="l6"]
-script = ExtResource("2")
-name = &"shards"
+name = &"sparks"
 shape = 3
-texture = ExtResource("shard")
-color = Color(0.55, 0.6, 1, 1)
-brightness = 1.8
-delay = 0.06
+texture = ExtResource("r5")
+color = Color(1, 0.4, 0.95, 1.0)
+brightness = 2.2
 life = 0.35
-offset = Vector3(0, 0.0, 0)
-spark_count = 8
-spark_speed = 4.0
+spark_count = 10
+spark_speed = 4.5
 spark_size = 0.1
 
 [resource]
 script = ExtResource("1")
 id = &"welt_light_hit"
-layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6")])
+palette = ExtResource("r0")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5")])

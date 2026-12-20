@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_basic_charge.tscn" id="welt_basic_charge"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_basic_orb.tscn" id="welt_basic_orb"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("welt_basic_charge")
+start = 0.35
+seconds = 0.5
+attach = 7
+offset = Vector3(0, -1.069, 0)
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("welt_basic_orb")
+start = 0.85
+seconds = 0.22
+attach = 7
+offset = Vector3(0, -1.069, 0)
+fly_seconds = 0.2
+fly_to = Vector3(0, 1.1, 0)
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1")])

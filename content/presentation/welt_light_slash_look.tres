@@ -1,0 +1,180 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Trail_67.png" id="r1"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Noise_17.png" id="r2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_05.png" id="r3"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Ring_17.obj" id="r4"]
+
+[sub_resource type="QuadMesh" id="q0"]
+size = Vector2(1.0, 0.72)
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"a_edge"
+shape = 2
+texture = ExtResource("r1")
+texture_channel = 3
+color = Color(0.02, 0, 0.05, 1.0)
+size_start = 2.177
+size_end = 6.221
+life = 0.42
+mesh = SubResource("q0")
+delay = 0.0
+peak = 0.08
+hold_until = 0.55
+grow_share = 0.3
+grow_power = 3.0
+rotation_degrees = Vector3(0, 0, 36)
+erode_texture = ExtResource("r2")
+erode_from = 0.5
+offset = Vector3(0.0, 0.0, 0.7)
+offset_in_view = true
+additive = false
+
+[sub_resource type="QuadMesh" id="q1"]
+size = Vector2(1.0, 0.34)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"a_body"
+shape = 2
+texture = ExtResource("r1")
+texture_channel = 3
+color = Color(1, 0.05, 0.7, 1.0)
+size_start = 2.01
+size_end = 5.742
+life = 0.42
+mesh = SubResource("q1")
+delay = 0.0
+peak = 0.08
+hold_until = 0.55
+grow_share = 0.3
+grow_power = 3.0
+rotation_degrees = Vector3(0, 0, 36)
+erode_texture = ExtResource("r2")
+erode_from = 0.5
+offset = Vector3(0.0, 0.0, 0.72)
+offset_in_view = true
+brightness = 1.35
+
+[sub_resource type="QuadMesh" id="q2"]
+size = Vector2(1.0, 0.1)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"a_core"
+shape = 2
+texture = ExtResource("r1")
+texture_channel = 3
+color = Color(1, 0.85, 1, 1.0)
+size_start = 1.898
+size_end = 5.423
+life = 0.42
+mesh = SubResource("q2")
+delay = 0.0
+peak = 0.08
+hold_until = 0.55
+grow_share = 0.3
+grow_power = 3.0
+rotation_degrees = Vector3(0, 0, 36)
+erode_texture = ExtResource("r2")
+erode_from = 0.5
+offset = Vector3(0.0, 0.0, 0.74)
+offset_in_view = true
+brightness = 1.4
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"b_edge"
+shape = 2
+texture = ExtResource("r1")
+texture_channel = 3
+color = Color(0.02, 0, 0.05, 1.0)
+size_start = 2.177
+size_end = 6.221
+life = 0.42
+mesh = SubResource("q0")
+delay = 0.07
+peak = 0.08
+hold_until = 0.55
+grow_share = 0.3
+grow_power = 3.0
+rotation_degrees = Vector3(0, 0, -36)
+erode_texture = ExtResource("r2")
+erode_from = 0.5
+offset = Vector3(0.0, 0.0, 0.76)
+offset_in_view = true
+additive = false
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"b_body"
+shape = 2
+texture = ExtResource("r1")
+texture_channel = 3
+color = Color(0.65, 0.05, 1, 1.0)
+size_start = 2.01
+size_end = 5.742
+life = 0.42
+mesh = SubResource("q1")
+delay = 0.07
+peak = 0.08
+hold_until = 0.55
+grow_share = 0.3
+grow_power = 3.0
+rotation_degrees = Vector3(0, 0, -36)
+erode_texture = ExtResource("r2")
+erode_from = 0.5
+offset = Vector3(0.0, 0.0, 0.78)
+offset_in_view = true
+brightness = 1.35
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"b_core"
+shape = 2
+texture = ExtResource("r1")
+texture_channel = 3
+color = Color(1, 0.85, 1, 1.0)
+size_start = 1.898
+size_end = 5.423
+life = 0.42
+mesh = SubResource("q2")
+delay = 0.07
+peak = 0.08
+hold_until = 0.55
+grow_share = 0.3
+grow_power = 3.0
+rotation_degrees = Vector3(0, 0, -36)
+erode_texture = ExtResource("r2")
+erode_from = 0.5
+offset = Vector3(0.0, 0.0, 0.8)
+offset_in_view = true
+brightness = 1.4
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("2")
+name = &"pull_ring"
+shape = 2
+texture = ExtResource("r3")
+texture_channel = 0
+color = Color(1, 0.25, 0.9, 1.0)
+size_start = 1.105
+size_end = 0.156
+life = 0.3
+mesh = ExtResource("r4")
+peak = 0.15
+hold_until = 0.8
+grow_power = 1.0
+brightness = 2.4
+offset = Vector3(0.0, 0.0, 0.5)
+offset_in_view = true
+
+[resource]
+script = ExtResource("1")
+id = &"welt_light_slash"
+palette = ExtResource("r0")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6")])

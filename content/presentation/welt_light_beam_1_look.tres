@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_03.png" id="r1"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_01.obj" id="r2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Line_18.png" id="r3"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_02.obj" id="outer"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"bolt"
+shape = 2
+texture = ExtResource("r1")
+texture_channel = 3
+color = Color(1, 0.6, 1, 1.0)
+size_start = 1.0638
+size_end = 1.0638
+life = 0.16
+rotation_degrees = Vector3(90, 0, 0)
+brightness = 2.6
+mesh = ExtResource("r2")
+billboard = false
+peak = 0.08
+hold_until = 0.55
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"bolt_outer"
+shape = 2
+texture = ExtResource("r1")
+texture_channel = 3
+color = Color(0.8, 0.12, 1, 0.75)
+size_start = 0.5495
+size_end = 0.5495
+life = 0.16
+rotation_degrees = Vector3(90, 0, 0)
+brightness = 1.8
+mesh = ExtResource("outer")
+billboard = false
+peak = 0.08
+hold_until = 0.55
+
+[sub_resource type="QuadMesh" id="q0"]
+size = Vector2(1.0, 0.6)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"glow_flat"
+shape = 2
+texture = ExtResource("r3")
+texture_channel = 0
+color = Color(0.95, 0.25, 1, 1.0)
+size_start = 1
+size_end = 1
+life = 0.16
+mesh = SubResource("q0")
+rotation_degrees = Vector3(-90, 90, 0)
+offset = Vector3(0, 0, 0.5)
+brightness = 3.2
+billboard = false
+peak = 0.08
+hold_until = 0.55
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"glow_up"
+shape = 2
+texture = ExtResource("r3")
+texture_channel = 0
+color = Color(0.6, 0.15, 1, 1.0)
+size_start = 1
+size_end = 1
+life = 0.16
+mesh = SubResource("q0")
+rotation_degrees = Vector3(0, 90, 0)
+offset = Vector3(0, 0, 0.5)
+brightness = 3.2
+billboard = false
+peak = 0.08
+hold_until = 0.55
+
+[resource]
+script = ExtResource("1")
+id = &"welt_light_beam_1"
+palette = ExtResource("r0")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])
