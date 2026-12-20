@@ -36,6 +36,8 @@ func validate() -> PackedStringArray:
 			out.append("fx schedule: entry %d has no scene" % i)
 		if e.start < 0.0 or e.seconds <= 0.0 or e.scale <= 0.0:
 			out.append("fx schedule: entry %d: start must not be negative, seconds and scale above 0" % i)
+		if e.fly_seconds < 0.0:
+			out.append("fx schedule: entry %d: fly_seconds must not be negative" % i)
 		if e.attach == FxScheduleEntry.Attach.BONE and e.bone.is_empty():
 			out.append("fx schedule: entry %d is on a bone but names none" % i)
 	return out

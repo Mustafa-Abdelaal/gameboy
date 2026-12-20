@@ -14,7 +14,7 @@ var skipped := Callable()
 var _schedule: FxSchedule
 var _t := 0.0
 var _waiting: Array[FxScheduleEntry] = []
-var _live: Array[Dictionary] = []  # {holder, anchor, local, end, on_skeleton}
+var _live: Array[Dictionary] = []  # {holder, anchor, local, end, on_skeleton, flight?}
 var _skeletons: Array[Skeleton3D] = []  # their poses move what BONE and WEAPON entries follow
 var _actor: Node3D
 var _target: Node3D
@@ -101,6 +101,8 @@ func _spawn(e: FxScheduleEntry) -> void:
 		if e.upright or e.face_enemies:
 			anchor = _turned.bind(anchor, e.face_enemies)
 		var item := {"holder": holder, "anchor": anchor, "local": Transform3D(Basis.from_scale(Vector3.ONE * e.scale), e.offset), "end": e.start + e.seconds, "on_skeleton": e.attach == FxScheduleEntry.Attach.BONE or e.attach == FxScheduleEntry.Attach.WEAPON}
+		if e.fly_seconds > 0.0 and is_instance_valid(_target):
+			_launch(item, e)
 		_place(item)
 		holder.add_child(e.scene.instantiate())
 		_live.append(item)
@@ -221,7 +223,26 @@ func _view_of(camera) -> Variant:
 	return camera.global_transform if is_instance_valid(camera) else null
 
 
+## Turns `item` into a projectile: its start is taken once, so the hand it left does not drag it.
+func _launch(item: Dictionary, e: FxScheduleEntry) -> void:
+	var at: Variant = (item["anchor"] as Callable).call()
+	if at == null:
+		return
+	var from: Vector3 = ((at as Transform3D) * (item["local"] as Transform3D)).origin
+	var to := _target.global_position + e.fly_to
+	if from.is_equal_approx(to):
+		return
+	item["flight"] = {"from": from, "to": to, "start": e.start, "seconds": e.fly_seconds}
+	item["basis"] = Basis.looking_at(to - from, Vector3.UP, true).scaled(Vector3.ONE * e.scale)
+	item["on_skeleton"] = false
+
+
 func _place(item: Dictionary) -> void:
+	if item.has("flight"):
+		var flight: Dictionary = item["flight"]
+		var share := clampf((_t - flight["start"]) / flight["seconds"], 0.0, 1.0)
+		(item["holder"] as Node3D).global_transform = Transform3D(item["basis"], (flight["from"] as Vector3).lerp(flight["to"], share))
+		return
 	var at: Variant = (item["anchor"] as Callable).call()
 	if at != null:  # a gone anchor leaves the scene where it was
 		(item["holder"] as Node3D).global_transform = (at as Transform3D) * (item["local"] as Transform3D)

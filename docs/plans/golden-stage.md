@@ -400,7 +400,8 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Files: `assets/effects/archer/hsr/` (ultimate prefabs), `content/presentation/fx_schedules/archer_ultimate.tres`, `content/presentation/timelines/archer_ultimate.tres`, `docs/art/captures/g47-archer*.png`.
 - Done when: as G47a, strip `g47-archer.png`; the arena comes back after the ultimate.
 
-**[~] G47c2. Archer's bow and arrow** (his skill, the heavy move)
+**[x] G47c2. Archer's bow and arrow** (his skill, the heavy move)
+- Done 2026-12-20 as an original effect. Open for G63: the general hit flash covers much of the new burst, and arrow times are fixed, so a hit stop from an early crit can shift later arrows slightly.
 - Who: sonnet/medium. Size: medium. Heavy. Needs: G47-2, G47-5, G47-6, G47-7. Can run beside G47c.
 - Do: `skill02_weapon` (the bow appears), `skill02_tailing` (the arrow's trail), `skill02_boom` and `skill02_hit` into his heavy move.
 - Files: `assets/effects/archer/hsr/skill02_*`, `content/presentation/fx_schedules/archer_heavy.tres`, `content/presentation/timelines/archer_heavy.tres`, `docs/art/captures/g47-archer-bow.png`.

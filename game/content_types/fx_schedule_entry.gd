@@ -25,3 +25,8 @@ enum Attach { ACTOR, TARGET, EACH_ENEMY, STAGE_CENTRE, BONE, CAMERA, ENEMY_CENTR
 @export var upright: bool
 ## Turn the scene so its +Z points from where it sits to the middle of the move's enemies (on the floor).
 @export var face_enemies: bool
+## Above 0: a projectile. The scene starts where its attach point is at that moment and flies to the
+## target in this many seconds (+Z along the way), then stays there.
+@export var fly_seconds: float
+## Projectile: the point it flies to, from the target's feet in world axes.
+@export var fly_to: Vector3

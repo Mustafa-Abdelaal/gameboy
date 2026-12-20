@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_bow_draw.tscn" id="draw"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_bow_arrow.tscn" id="arrow"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_bow_impact.tscn" id="impact"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("draw")
+start = 0.0
+seconds = 2.45
+attach = 4
+bone = &"LeftHand"
+upright = true
+face_enemies = true
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("arrow")
+start = 0.84
+seconds = 0.5
+attach = 4
+bone = &"LeftHand"
+offset = Vector3(0, 0, 0.1)
+upright = true
+face_enemies = true
+fly_seconds = 0.16
+fly_to = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+scene = ExtResource("arrow")
+start = 1.307
+seconds = 0.5
+attach = 4
+bone = &"LeftHand"
+offset = Vector3(0, 0, 0.1)
+upright = true
+face_enemies = true
+fly_seconds = 0.16
+fly_to = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("arrow")
+start = 1.907
+seconds = 0.5
+attach = 4
+bone = &"LeftHand"
+offset = Vector3(0, 0, 0.1)
+upright = true
+face_enemies = true
+fly_seconds = 0.16
+fly_to = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+scene = ExtResource("impact")
+start = 1
+seconds = 0.65
+attach = 1
+offset = Vector3(0, 1, 0)
+scale = 1
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+scene = ExtResource("impact")
+start = 1.467
+seconds = 0.65
+attach = 1
+offset = Vector3(0, 1, 0)
+scale = 1
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("entry")
+scene = ExtResource("impact")
+start = 2.067
+seconds = 0.65
+attach = 1
+offset = Vector3(0, 1, 0)
+scale = 1.45
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6")])

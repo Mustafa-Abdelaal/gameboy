@@ -11,7 +11,6 @@
 [ext_resource type="Resource" path="res://content/presentation/element_fx.tres" id="91_element"]
 [ext_resource type="Resource" path="res://content/presentation/styles/alice_gather.tres" id="6_ag"]
 [ext_resource type="Resource" path="res://content/presentation/styles/alice_gather_big.tres" id="7_agb"]
-[ext_resource type="Resource" path="res://content/presentation/styles/archer_heavy_mark.tres" id="ar_0"]
 [ext_resource type="Resource" path="res://content/presentation/styles/mydei_heavy_mark.tres" id="my_0"]
 
 [resource]
@@ -215,7 +214,6 @@ element_fx = ExtResource("91_element")
 shadow_radius = 0.85
 shadow_alpha = 0.4
 named_effects = {
-&"archer_heavy_mark": ExtResource("ar_0"),
 &"mydei_heavy_mark": ExtResource("my_0"),
 &"boss_break": ExtResource("2_break"),
 &"welt_gravity_collapse": ExtResource("3_wlc"),
