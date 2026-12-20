@@ -12,9 +12,11 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/archer_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/archer_ultimate.tres" id="tl_ult"]
 [ext_resource type="Resource" path="res://content/presentation/camera/tracks/archer_ultimate.tres" id="ult_cam"]
+[ext_resource type="Resource" path="res://content/presentation/archer_fx_palette.tres" id="fx_palette"]
 
 [resource]
 script = ExtResource("script")
+fx_palette = ExtResource("fx_palette")
 id = &"archer_default"
 portrait = ExtResource("portrait_tex")
 display_name = "Archer (Default)"

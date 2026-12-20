@@ -36,6 +36,8 @@ var _marker: Node3D  # the red ring under the hero a boss attack is aimed at
 var _auras := {}  # "unit key/status id" -> the looping Node3D on that unit
 var _warming := false  # a warm-up copy: everything it spawns is tiny and silent (see warm_up)
 
+var _element_looks := {}  # [shared look, hero palette] -> the tinted copy
+
 static var _glow_texture: Texture2D
 static var _crescent_texture: Texture2D
 static var _textures := {}  # cache of star / ring / arrow textures by name
@@ -198,6 +200,29 @@ func _hit_scene(style: EffectStyle, to: Vector3, s: float) -> void:
 		fx.warming = true
 	add_child(fx)
 	fx.global_position = to
+
+
+## A shared element effect (ElementFxLook) in a hero's colours, standing at `at`. Each pair of look and
+## palette gets its own copy once, so the layers' shared materials keep their colour.
+func element_burst(look: SceneFxLook, palette: SceneFxPalette, at: Vector3, size := 1.0) -> void:
+	if look == null or palette == null:
+		return
+	var key := [look, palette]
+	if not _element_looks.has(key):
+		var tinted := look.duplicate() as SceneFxLook
+		tinted.palette = palette
+		var layers: Array[SceneFxLayer] = []
+		for layer in look.layers:
+			layers.append(layer.duplicate() as SceneFxLayer)
+		tinted.layers = layers
+		_element_looks[key] = tinted
+	var node := SceneFx.new()
+	node.look = _element_looks[key]
+	node.size_scale = size * _view_scale(at)
+	if not SaveStore.flashes_on():
+		node.strength = _soft_strength()
+	add_child(node)
+	node.global_position = at
 
 
 ## The big effect when an ultimate starts: screen flash, ring, glow on the caster.
@@ -1039,23 +1064,25 @@ func telegraph_clear(boss_key: String) -> void:
 
 
 ## The charge aura shatters: shards fly out, a flash, a ring and a shake.
-func boss_break(boss_view: Node3D, boss_key: String) -> void:
+func boss_break(boss_view: Node3D, boss_key: String, tint := Color(0, 0, 0, 0)) -> void:
 	if _vfx == null:
 		return
+	var color := _vfx.break_color if tint.a == 0.0 else tint  # the breaker's element
 	var chest := boss_view.global_position + Vector3.UP * _config.chest_height * boss_view.scale.y
 	telegraph_clear(boss_key)
-	var shards := _quad_particles(_tex_star(5), _vfx.break_color, _vfx.break_shatter_count, 0.7, _vfx.break_shatter_size, Vector3.UP, _vfx.break_shatter_speed, 180.0, Vector3(0, -9, 0), false)  # tune-ok
+	var shards := _quad_particles(_tex_star(5), color, _vfx.break_shatter_count, 0.7, _vfx.break_shatter_size, Vector3.UP, _vfx.break_shatter_speed, 180.0, Vector3(0, -9, 0), false)  # tune-ok
 	shards.explosiveness = 1.0
 	_add_temp(shards, chest, 1.0)  # tune-ok
 	shards.emitting = true
 	var soft := not _claim_flash(_vfx.ult_burst_time * 1.2)  # the ring below  # tune-ok
-	_flash_screen(Color(_vfx.break_color.r, _vfx.break_color.g, _vfx.break_color.b, _vfx.break_flash_alpha), _vfx.break_flash_time)
+	_flash_screen(Color(color.r, color.g, color.b, _vfx.break_flash_alpha), _vfx.break_flash_time)
 	_ring(boss_view.global_position, _vfx.telegraph_color, _vfx.telegraph_aura_radius * 1.6, 0.5)  # tune-ok
 	var k := _view_scale(chest)  # a screen-facing burst, so it reads from the far camera
-	_pop(chest, _tex_star(_vfx.ult_star_points), _vfx.break_color, _vfx.telegraph_aura_radius * 3.0 * k, _vfx.ult_burst_time, 0.2, soft)  # tune-ok
-	_pop(chest, _tex_ring(), _vfx.break_color, _vfx.telegraph_aura_radius * 4.5 * k, _vfx.ult_burst_time * 1.2, 0.1, soft)  # tune-ok
+	_pop(chest, _tex_star(_vfx.ult_star_points), color, _vfx.telegraph_aura_radius * 3.0 * k, _vfx.ult_burst_time, 0.2, soft)  # tune-ok
+	_pop(chest, _tex_ring(), color, _vfx.telegraph_aura_radius * 4.5 * k, _vfx.ult_burst_time * 1.2, 0.1, soft)  # tune-ok
 	camera_punch(_vfx.crit_punch, Vector3.UP)
-	play_named_effect(&"boss_break", boss_view.global_position)
+	if tint.a == 0.0:
+		play_named_effect(&"boss_break", boss_view.global_position)
 	shake(_vfx.break_shake)
 
 

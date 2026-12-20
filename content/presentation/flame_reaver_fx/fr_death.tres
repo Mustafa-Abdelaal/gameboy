@@ -1,0 +1,193 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+
+[sub_resource type="Gradient" id="g_glow"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("g_glow")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Resource" id="d0"]
+script = ExtResource("layer")
+name = &"pillar"
+shape = 6
+color = Color(1, 0.45, 0.12, 0.8)
+end_color = Color(0.45, 0.05, 0.3, 0.8)
+brightness = 1.8
+size_start = 1.8
+size_end = 0.3
+column_height = 6.0
+column_fade_from = 0.35
+life = 1.5
+peak = 0.15
+hold_until = 0.5
+ring_edge_soft = 0.6
+
+[sub_resource type="Resource" id="d1"]
+script = ExtResource("layer")
+name = &"floor_in"
+shape = 4
+size_start = 5.5
+size_end = 0.8
+life = 1.0
+delay = 0.0
+ring_sides = 5
+ring_band_width = 0.1
+ring_edge_soft = 0.04
+ring_noise_amount = 0.35
+brightness = 2.2
+spin_degrees_per_second = -90.0
+offset = Vector3(0, 0.05, 0)
+offset_in_view = false
+billboard = false
+peak = 0.08
+hold_until = 0.35
+grow_power = 3.0
+rotation_degrees = Vector3(-90, 0, 0)
+color = Color(1, 0.6, 0.2, 1)
+end_color = Color(0.6, 0.08, 0.2, 1)
+
+[sub_resource type="Resource" id="d2"]
+script = ExtResource("layer")
+name = &"flare"
+shape = 0
+texture = SubResource("glow")
+size_start = 1.5
+size_end = 3.6
+life = 0.5
+delay = 0.0
+peak = 0.1
+brightness = 1.4
+offset = Vector3(0, 1.4, 0.8)
+offset_in_view = true
+color = Color(1, 0.4, 0.1, 1)
+
+[sub_resource type="Resource" id="d3"]
+script = ExtResource("layer")
+name = &"embers"
+shape = 3
+texture = SubResource("glow")
+spark_count = 60
+spark_speed = 2.6
+spark_size = 0.13
+life = 1.8
+delay = 0.0
+brightness = 2.4
+spark_gravity = -1.6
+offset = Vector3(0, 1.1, 0.5)
+offset_in_view = true
+spark_emit_radius = 0.8
+spark_explosiveness = 0.35
+spark_spread_degrees = 180.0
+color = Color(1, 0.55, 0.15, 1)
+
+[sub_resource type="Resource" id="d4"]
+script = ExtResource("layer")
+name = &"ash"
+shape = 7
+spark_count = 24
+spark_speed = 4.0
+spark_size = 0.09
+shard_length = 0.22
+life = 1.1
+delay = 0.2
+brightness = 1.6
+spark_gravity = 5.0
+offset = Vector3(0, 1.4, 0.8)
+offset_in_view = true
+spark_spread_degrees = 180.0
+color = Color(0.55, 0.1, 0.3, 1)
+
+[sub_resource type="Resource" id="d5"]
+script = ExtResource("layer")
+name = &"last_core"
+shape = 0
+texture = SubResource("glow")
+size_start = 0.6
+size_end = 3.2
+life = 0.45
+delay = 1.5
+peak = 0.1
+brightness = 2.4
+offset = Vector3(0, 1.4, 0.8)
+offset_in_view = true
+color = Color(1, 0.9, 0.65, 1)
+
+[sub_resource type="Resource" id="d6"]
+script = ExtResource("layer")
+name = &"last_ring"
+shape = 4
+size_start = 0.5
+size_end = 6.5
+life = 0.7
+delay = 1.5
+ring_sides = 5
+ring_band_width = 0.09
+ring_edge_soft = 0.04
+ring_noise_amount = 0.35
+brightness = 2.4
+spin_degrees_per_second = 80.0
+offset = Vector3(0, 1.4, 0.8)
+offset_in_view = true
+billboard = true
+peak = 0.08
+hold_until = 0.35
+grow_power = 3.0
+color = Color(1, 0.8, 0.45, 1)
+end_color = Color(0.65, 0.1, 0.35, 1)
+
+[sub_resource type="Resource" id="d7"]
+script = ExtResource("layer")
+name = &"floor_out"
+shape = 4
+size_start = 0.6
+size_end = 7.0
+life = 0.9
+delay = 1.55
+ring_sides = 0
+ring_band_width = 0.12
+ring_edge_soft = 0.04
+ring_noise_amount = 0.4
+brightness = 1.8
+spin_degrees_per_second = 0.0
+offset = Vector3(0, 0.05, 0)
+offset_in_view = false
+billboard = false
+peak = 0.08
+hold_until = 0.35
+grow_power = 3.0
+rotation_degrees = Vector3(-90, 0, 0)
+color = Color(1, 0.5, 0.15, 1)
+end_color = Color(0.4, 0.05, 0.25, 1)
+
+[sub_resource type="Resource" id="d8"]
+script = ExtResource("layer")
+name = &"last_embers"
+shape = 3
+texture = SubResource("glow")
+spark_count = 44
+spark_speed = 4.5
+spark_size = 0.16
+life = 1.3
+delay = 1.5
+brightness = 2.4
+spark_gravity = -1.2
+offset = Vector3(0, 1.4, 0.8)
+offset_in_view = true
+spark_emit_radius = 0.4
+spark_explosiveness = 1.0
+spark_spread_degrees = 180.0
+color = Color(1, 0.7, 0.3, 1)
+
+[resource]
+script = ExtResource("look")
+id = &"fr_death"
+layers = Array[ExtResource("layer")]([SubResource("d0"), SubResource("d1"), SubResource("d2"), SubResource("d3"), SubResource("d4"), SubResource("d5"), SubResource("d6"), SubResource("d7"), SubResource("d8")])

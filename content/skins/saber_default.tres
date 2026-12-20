@@ -13,9 +13,11 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/saber_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/saber_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/camera/tracks/saber_ultimate.tres" id="ult_cam"]
+[ext_resource type="Resource" path="res://content/presentation/saber_fx_palette.tres" id="fx_palette"]
 
 [resource]
 script = ExtResource("script")
+fx_palette = ExtResource("fx_palette")
 id = &"saber_default"
 portrait = ExtResource("portrait_tex")
 display_name = "Saber (Default)"

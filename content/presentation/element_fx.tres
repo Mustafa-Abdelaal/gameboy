@@ -1,0 +1,375 @@
+[gd_resource type="Resource" script_class="ElementFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/element_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_palette.gd" id="palette"]
+[ext_resource type="FontFile" path="res://assets/fonts/saira/Saira.ttf" id="saira"]
+
+[sub_resource type="Gradient" id="g_glow"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("g_glow")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Resource" id="plain"]
+script = ExtResource("palette")
+id = &"element_plain"
+colors = {
+&"element": Color(0.9, 0.9, 0.95, 1),
+&"element_core": Color(1, 1, 1, 1),
+&"element_deep": Color(0.35, 0.35, 0.45, 1)
+}
+
+[sub_resource type="Resource" id="h0"]
+script = ExtResource("layer")
+name = &"halo"
+shape = 0
+texture = SubResource("glow")
+size_start = 0.7
+size_end = 1.7
+life = 0.24
+delay = 0.0
+peak = 0.1
+brightness = 1.3
+offset = Vector3(0, 0, 0.7)
+offset_in_view = true
+palette_color = &"element"
+
+[sub_resource type="Resource" id="h1"]
+script = ExtResource("layer")
+name = &"core"
+shape = 0
+texture = SubResource("glow")
+size_start = 0.45
+size_end = 0.9
+life = 0.13
+delay = 0.0
+peak = 0.1
+brightness = 2.4
+offset = Vector3(0, 0, 0.7)
+offset_in_view = true
+palette_color = &"element_core"
+
+[sub_resource type="Resource" id="h2"]
+script = ExtResource("layer")
+name = &"diamond"
+shape = 4
+size_start = 0.35
+size_end = 1.9
+life = 0.3
+delay = 0.0
+ring_sides = 4
+ring_band_width = 0.14
+ring_edge_soft = 0.04
+ring_noise_amount = 0.1
+brightness = 2.4
+spin_degrees_per_second = 160.0
+offset = Vector3(0, 0, 0.7)
+offset_in_view = true
+billboard = true
+peak = 0.08
+hold_until = 0.35
+grow_power = 3.0
+palette_color = &"element_core"
+end_palette_color = &"element"
+
+[sub_resource type="Resource" id="h3"]
+script = ExtResource("layer")
+name = &"ripple"
+shape = 4
+size_start = 0.3
+size_end = 1.4
+life = 0.34
+delay = 0.05
+ring_sides = 0
+ring_band_width = 0.09
+ring_edge_soft = 0.04
+ring_noise_amount = 0.1
+brightness = 1.8
+spin_degrees_per_second = 0.0
+offset = Vector3(0, 0, 0.7)
+offset_in_view = true
+billboard = true
+peak = 0.08
+hold_until = 0.35
+grow_power = 3.0
+palette_color = &"element"
+end_palette_color = &"element_deep"
+
+[sub_resource type="Resource" id="h4"]
+script = ExtResource("layer")
+name = &"streaks"
+shape = 7
+spark_count = 9
+spark_speed = 7.0
+spark_size = 0.04
+shard_length = 0.5
+life = 0.22
+delay = 0.0
+brightness = 2.6
+spark_gravity = 0.0
+offset = Vector3(0, 0, 0.7)
+offset_in_view = true
+spark_spread_degrees = 180.0
+palette_color = &"element_core"
+
+[sub_resource type="Resource" id="h5"]
+script = ExtResource("layer")
+name = &"splinters"
+shape = 7
+spark_count = 8
+spark_speed = 3.8
+spark_size = 0.055
+shard_length = 0.22
+life = 0.36
+delay = 0.0
+brightness = 1.8
+spark_gravity = 4.0
+offset = Vector3(0, 0, 0.7)
+offset_in_view = true
+spark_spread_degrees = 180.0
+palette_color = &"element"
+
+[sub_resource type="Resource" id="h6"]
+script = ExtResource("layer")
+name = &"motes"
+shape = 3
+texture = SubResource("glow")
+spark_count = 12
+spark_speed = 3.0
+spark_size = 0.11
+life = 0.45
+delay = 0.0
+brightness = 2.0
+spark_gravity = 2.0
+offset = Vector3(0, 0, 0.7)
+offset_in_view = true
+spark_emit_radius = 0.0
+spark_explosiveness = 1.0
+spark_spread_degrees = 180.0
+palette_color = &"element"
+
+[sub_resource type="Resource" id="hit"]
+script = ExtResource("look")
+id = &"element_hit"
+palette = SubResource("plain")
+layers = Array[ExtResource("layer")]([SubResource("h0"), SubResource("h1"), SubResource("h2"), SubResource("h3"), SubResource("h4"), SubResource("h5"), SubResource("h6")])
+
+[sub_resource type="Resource" id="b0"]
+script = ExtResource("layer")
+name = &"halo"
+shape = 0
+texture = SubResource("glow")
+size_start = 1.4
+size_end = 3.2
+life = 0.5
+delay = 0.0
+peak = 0.1
+brightness = 1.0
+offset = Vector3(0, 0, 0.7)
+offset_in_view = true
+palette_color = &"element"
+
+[sub_resource type="Resource" id="b1"]
+script = ExtResource("layer")
+name = &"core"
+shape = 0
+texture = SubResource("glow")
+size_start = 0.7
+size_end = 1.5
+life = 0.18
+delay = 0.0
+peak = 0.1
+brightness = 1.6
+offset = Vector3(0, 0, 0.7)
+offset_in_view = true
+palette_color = &"element_core"
+
+[sub_resource type="Resource" id="b2"]
+script = ExtResource("layer")
+name = &"plate"
+shape = 4
+size_start = 0.6
+size_end = 3.4
+life = 0.5
+delay = 0.0
+ring_sides = 6
+ring_band_width = 0.12
+ring_edge_soft = 0.04
+ring_noise_amount = 0.1
+brightness = 2.0
+spin_degrees_per_second = 55.0
+offset = Vector3(0, 0, 0.7)
+offset_in_view = true
+billboard = true
+peak = 0.08
+hold_until = 0.35
+grow_power = 3.0
+palette_color = &"element"
+end_palette_color = &"element_deep"
+
+[sub_resource type="Resource" id="b3"]
+script = ExtResource("layer")
+name = &"plate_back"
+shape = 4
+size_start = 0.4
+size_end = 2.4
+life = 0.5
+delay = 0.07
+ring_sides = 6
+ring_band_width = 0.3
+ring_edge_soft = 0.04
+ring_noise_amount = 0.1
+brightness = 1.5
+spin_degrees_per_second = -70.0
+offset = Vector3(0, 0, 0.5)
+offset_in_view = true
+billboard = true
+peak = 0.08
+hold_until = 0.35
+grow_power = 3.0
+palette_color = &"element"
+end_palette_color = &"element_deep"
+
+[sub_resource type="Resource" id="b4"]
+script = ExtResource("layer")
+name = &"shock"
+shape = 4
+size_start = 0.8
+size_end = 4.6
+life = 0.55
+delay = 0.12
+ring_sides = 0
+ring_band_width = 0.06
+ring_edge_soft = 0.04
+ring_noise_amount = 0.3
+brightness = 1.6
+spin_degrees_per_second = 0.0
+offset = Vector3(0, 0, 0.7)
+offset_in_view = true
+billboard = true
+peak = 0.08
+hold_until = 0.35
+grow_power = 3.0
+palette_color = &"element"
+end_palette_color = &"element_deep"
+
+[sub_resource type="Resource" id="b5"]
+script = ExtResource("layer")
+name = &"floor"
+shape = 4
+size_start = 0.8
+size_end = 4.6
+life = 0.7
+delay = 0.0
+ring_sides = 6
+ring_band_width = 0.1
+ring_edge_soft = 0.04
+ring_noise_amount = 0.1
+brightness = 1.8
+spin_degrees_per_second = 30.0
+offset = Vector3(0, -1.1, 0)
+offset_in_view = false
+billboard = false
+peak = 0.08
+hold_until = 0.35
+grow_power = 3.0
+rotation_degrees = Vector3(-90, 0, 0)
+palette_color = &"element"
+end_palette_color = &"element_deep"
+
+[sub_resource type="Resource" id="b6"]
+script = ExtResource("layer")
+name = &"glass"
+shape = 7
+spark_count = 22
+spark_speed = 8.5
+spark_size = 0.085
+shard_length = 0.34
+life = 0.7
+delay = 0.0
+brightness = 1.5
+spark_gravity = 9.0
+offset = Vector3(0, 0, 0.7)
+offset_in_view = true
+spark_spread_degrees = 180.0
+palette_color = &"element_core"
+
+[sub_resource type="Resource" id="b7"]
+script = ExtResource("layer")
+name = &"chips"
+shape = 7
+spark_count = 20
+spark_speed = 5.0
+spark_size = 0.16
+shard_length = 0.24
+life = 0.85
+delay = 0.05
+brightness = 1.5
+spark_gravity = 10.0
+offset = Vector3(0, 0, 0.7)
+offset_in_view = true
+spark_spread_degrees = 180.0
+palette_color = &"element"
+
+[sub_resource type="Resource" id="b8"]
+script = ExtResource("layer")
+name = &"motes"
+shape = 3
+texture = SubResource("glow")
+spark_count = 30
+spark_speed = 4.0
+spark_size = 0.13
+life = 0.9
+delay = 0.0
+brightness = 2.2
+spark_gravity = 1.5
+offset = Vector3(0, 0, 0.7)
+offset_in_view = true
+spark_emit_radius = 0.3
+spark_explosiveness = 1.0
+spark_spread_degrees = 180.0
+palette_color = &"element"
+
+[sub_resource type="Resource" id="break"]
+script = ExtResource("look")
+id = &"element_break"
+palette = SubResource("plain")
+layers = Array[ExtResource("layer")]([SubResource("b0"), SubResource("b1"), SubResource("b2"), SubResource("b3"), SubResource("b4"), SubResource("b5"), SubResource("b6"), SubResource("b7"), SubResource("b8")])
+
+[sub_resource type="FontVariation" id="font_pop"]
+base_font = ExtResource("saira")
+variation_opentype = {
+2003265652: 900.0
+}
+variation_transform = Transform2D(1, 0.18, 0, 1, 0, 0)
+
+[resource]
+script = ExtResource("1")
+hit = SubResource("hit")
+size_light = 0.85
+size_heavy = 1.15
+size_crit = 1.45
+break_burst = SubResource("break")
+pop_font = SubResource("font_pop")
+pop_outline_size = 20
+pop_outline_color = Color(0.05, 0.03, 0.08, 1)
+pop_start_scale = 2.4
+pop_in_time = 0.18
+pop_hold_time = 0.75
+pop_fade_time = 0.3
+pop_tilt_degrees = -5.0
+pop_lift = 150.0
+pop_drift = 40.0
+pop_bar_height = 16.0
+pop_bar_width = 1.35
+pop_bar_fade = 0.3
+pop_bar_alpha = 0.85
+pop_edge_margin = 40.0

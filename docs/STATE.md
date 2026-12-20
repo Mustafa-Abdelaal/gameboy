@@ -2,9 +2,10 @@
 
 > **Read this first.** Where the project stands and what to do next. One short line per finished item here; the details go at the bottom of `docs/state-log.md` (search it by item code, don't read it whole).
 
-Last updated: 2026-12-19. Setup on a new PC: `docs/handoffs/START-HERE.md`.
+Last updated: 2026-12-20. Setup on a new PC: `docs/handoffs/START-HERE.md`.
 
 ## Next
+- 2026-12-20: the golden battle has our own effects for all four ultimates, the boss, both small enemies and hits, plus subtitles. Next in `docs/plans/golden-stage.md`: HUD (`G64`), transitions (`G65`), results screen (`G66`). Gintoki and Alice not started.
 The owner's full plan (2026-12-19), in `docs/plans/golden-stage.md`, worked one slice at a time by `/route golden` and `/route pipeline`:
 - Finish the Star Rail ultimate effects (`G47`), then Milestone 6: the golden battle at Star Rail's polish in everything, with voice and subtitles (`G48` to `G71`).
 - Milestone 7: Gintoki in Saber's place, on her clips, looking good (`G72` to `G78`). Milestone 8: Alice, our own model, kit and animations (`G80` to `G89`).

@@ -116,6 +116,10 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 			if moment_fx != null:
 				for p in moment_fx.validate():
 					out.append("skin %s: %s" % [skin.id, p])
+		if skin.fx_palette != null:
+			for color_name in ElementFxLook.COLORS:
+				if not skin.fx_palette.has_color(color_name):
+					out.append("skin %s: fx_palette has no %s colour" % [skin.id, color_name])
 		if skin.aura != null:
 			for p in skin.aura.validate():
 				out.append("skin %s: %s" % [skin.id, p])

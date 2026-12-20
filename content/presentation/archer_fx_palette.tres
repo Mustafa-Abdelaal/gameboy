@@ -6,6 +6,9 @@
 script = ExtResource("1")
 id = &"archer"
 colors = {
+&"element": Color(0.6, 0.42, 1, 1),
+&"element_core": Color(0.9, 0.85, 1, 1),
+&"element_deep": Color(0.22, 0.1, 0.62, 1),
 &"white": Color(1, 1, 1, 1),
 &"ice_white": Color(0.86, 0.96, 1, 1),
 &"steel_teal": Color(0.2, 0.62, 0.66, 1),

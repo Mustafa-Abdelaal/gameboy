@@ -6,6 +6,9 @@
 script = ExtResource("1")
 id = &"mydei"
 colors = {
+&"element": Color(1, 0.82, 0.18, 1),
+&"element_core": Color(1, 0.97, 0.78, 1),
+&"element_deep": Color(0.8, 0.38, 0.05, 1),
 &"bone": Color(0.96, 0.92, 0.82, 1),
 &"copper": Color(0.95, 0.44, 0.15, 1),
 &"ember": Color(1, 0.62, 0.24, 1),

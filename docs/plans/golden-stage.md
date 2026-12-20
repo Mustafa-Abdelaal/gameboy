@@ -566,7 +566,8 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 - Files: his skin, his timelines and schedules, `battle.gd` (only if the phase hook lacks a music switch).
 - Done when: strips of the big move and the phase change; the phase-2 track plays from the change to the end.
 
-**[ ] G61. Hits, breaks and kills in Star Rail style**
+**[x] G61. Hits, breaks and kills in Star Rail style**
+- Done 2026-12-20: element-coloured hit sparks, break pop, boss death effect, our own designs.
 - Who: sonnet/high. Size: medium. Heavy. Needs: G48.
 - Read: `content/presentation/vfx.tres`, `feedback.tres`, `number_look.tres`, `game/battle/scene_fx.gd`, `dissolve.gd`.
 - Do: the common Star Rail hit spark under every hit, coloured by the hitting hero's Star Rail element (Welt and Mydei imaginary, Saber wind, Archer quantum, kept as a look field in each hero's `fx_palette`); the toughness break in the breaker's element with the "Weakness Break" text pop; damage numbers in element colours; enemy kills use their own die effect (from G58 or G59) before the dissolve.
@@ -587,6 +588,7 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 - Done when: `docs/art/captures/g63-camera-*.png` pairs every move with its reference; differences left are written in the strip's notes.
 
 **[ ] G64. HUD at Star Rail's level**
+- Also fix (broken-picture check, 2026-12-20): the small "Flame Reaver" panel overlaps the boss health bar (`g59-idle.png`); a flat grey disc under the boss; damage numbers printing on top of each other (`g59-heavy.png`, `g47-mydei.png`).
 - Who: sonnet/high. Size: large. Heavy. Needs: G49 (UI sounds).
 - Read: `game/battle/battle_hud.gd`, `content/presentation/battle_hud.tres`, `hud_boxes.tres`, `docs/art/reference/ref-04*`, the `impeccable` skill.
 - Do: turn list with action values and a smooth slide, diamond skill points, round ultimate portraits that fill with energy and shine when ready, enemy HP and toughness over their heads, the target mark, key hints on the buttons, a sound on every UI action. Fix the G10 notes (panel behind the "Wave 1" text, filled wave banner).

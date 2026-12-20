@@ -276,6 +276,7 @@ extends Resource
 @export var number_crit_settle_time: float
 ## Font and outline per kind of number, and the "Blocked" pop.
 @export var number_look: NumberLook
+@export var element_fx: ElementFxLook
 
 @export_group("Ground shadow")
 @export var shadow_radius: float
@@ -301,6 +302,10 @@ func validate() -> PackedStringArray:
 		problems.append("vfx: telegraph_hold_time and phase_hold_time must not be negative")
 	if telegraph_mark_size.x <= 0.0 or telegraph_mark_size.y <= 0.0 or phase_floor_diameter <= 0.0:
 		problems.append("vfx: telegraph_mark_size and phase_floor_diameter must be above 0")
+	if element_fx == null:
+		problems.append("vfx: element_fx is missing")
+	else:
+		problems.append_array(element_fx.validate())
 	if number_look == null:
 		problems.append("vfx: number_look is missing")
 		return problems

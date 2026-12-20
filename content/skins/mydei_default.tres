@@ -12,9 +12,11 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/mydei_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/mydei_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/camera/tracks/mydei_ultimate.tres" id="ult_cam"]
+[ext_resource type="Resource" path="res://content/presentation/mydei_fx_palette.tres" id="fx_palette"]
 
 [resource]
 script = ExtResource("script")
+fx_palette = ExtResource("fx_palette")
 id = &"mydei_default"
 portrait = ExtResource("portrait_tex")
 display_name = "Mydei (Default)"

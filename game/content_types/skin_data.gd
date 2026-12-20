@@ -85,6 +85,9 @@ extends Resource
 @export var defeat_sound: StringName
 ## How this unit's attacks look (empty = the config's default for heroes or enemies).
 @export var effect_style: EffectStyle
+## A hero's effect colours. Its element colours (ElementFxLook.COLORS) tint the shared hit spark, the
+## Weakness Break and the damage numbers of this unit's hits. Null = none of those.
+@export var fx_palette: SceneFxPalette
 ## Different styles for single moves: move id -> EffectStyle.
 @export var move_effect_styles: Dictionary = {}
 ## Own move timelines (spec 07 job 3): move id -> MoveTimeline. A move not listed here gets the

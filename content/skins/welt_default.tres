@@ -14,9 +14,11 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/welt_toon.tres" id="toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/hsr/heroes/welt.png" id="portrait_tex"]
 [ext_resource type="Resource" path="res://content/presentation/camera/tracks/welt_ultimate.tres" id="ult_cam"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="fx_palette"]
 
 [resource]
 script = ExtResource("script")
+fx_palette = ExtResource("fx_palette")
 id = &"welt_default"
 portrait = ExtResource("portrait_tex")
 display_name = "Welt (Default)"

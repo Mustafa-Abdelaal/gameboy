@@ -10,9 +10,18 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_special.tres" id="tl_special"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Script" path="res://game/content_types/moment_fx.gd" id="mfx"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_death.tscn" id="death_scene"]
+
+[sub_resource type="Resource" id="death"]
+script = ExtResource("mfx")
+scene = ExtResource("death_scene")
+seconds = 3.2
+delay = 0.25
 
 [resource]
 script = ExtResource("script")
+defeat_fx = SubResource("death")
 id = &"flame_reaver_default"
 portrait = ExtResource("portrait_tex")
 display_name = "Flame Reaver"

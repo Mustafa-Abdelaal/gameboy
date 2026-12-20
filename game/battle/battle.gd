@@ -302,7 +302,8 @@ func _debug_boss_move() -> void:
 
 ## Debug for captures (with `--golden`): `--enemymove=<move id>` gives the first enemy that has the
 ## move only that one and the first turn, `--heromove=<move id>` does the same for a hero, and
-## `--enemyhp=<n>` sets every enemy's HP with no shield layers. Sounds print with `--audiolog`.
+## `--enemyhp=<n>` sets every enemy's HP with no shield layers, `--enemylayers=<n>` leaves every enemy that
+## has shield layers <n> of them (1 = the next hit breaks it). Sounds print with `--audiolog`.
 func _debug_enemies() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--enemyhp="):
@@ -310,6 +311,9 @@ func _debug_enemies() -> void:
 				unit.hp = arg.trim_prefix("--enemyhp=").to_int()
 				unit.layers = 0
 				unit.layers_max = 0
+		elif arg.begins_with("--enemylayers="):
+			for unit in sim.enemies:
+				unit.layers = mini(unit.layers, arg.trim_prefix("--enemylayers=").to_int())
 		elif arg.begins_with("--enemymove="):
 			var id := StringName(arg.trim_prefix("--enemymove="))
 			for unit in sim.enemies:
@@ -1603,9 +1607,11 @@ func _present(ev: BattleEvent) -> void:
 			if not _fast:
 				_clock.punch(config.break_slow_scale, config.break_slow_time)
 			statuses[ev.target.key].set_layers(0, ev.target.layers_max, true)
-			_spawn_number(ev.target, "BROKEN!", config.crit_color, config.crit_font_size)
+			_weakness_break(ev.target, ev.source)
 			if views.has(ev.target.key):
-				fx.play_named_effect(&"boss_break", views[ev.target.key].global_position)
+				if _element_palette(ev.source) == null:
+					fx.play_named_effect(&"boss_break", views[ev.target.key].global_position)
+				fx.shake(config.vfx.break_shake)
 				views[ev.target.key].begin_stagger()  # the skin's stagger moments, if it has any
 			if not ev.target.is_party():
 				_director.play_named(config.camera_rig.stagger_move, ev.source, ev.target)
@@ -1789,7 +1795,7 @@ func _present_telegraph(ev: BattleEvent) -> void:
 	await _wait(config.after_action_pause if fx.fast else config.vfx.telegraph_hold_time)
 
 
-## The charge breaks: shards, a flash, BROKEN!, and the boss staggers.
+## The charge breaks: shards, a flash, the break text, and the boss staggers.
 func _present_break(ev: BattleEvent) -> void:
 	var gen := _generation
 	await _return_lunger()
@@ -1803,12 +1809,13 @@ func _present_break(ev: BattleEvent) -> void:
 	_sfx(&"hit_crit")
 	var view: CombatantView = views[ev.source.key]
 	view.end_charge()  # before the stagger, so the stagger does not queue the wind-up
-	fx.boss_break(view, ev.source.key)
+	var breaker := _element_palette(_cur_source)  # whose blows broke the charge
+	fx.boss_break(view, ev.source.key, breaker.pick(&"element", vfx.break_color) if breaker != null else Color(0, 0, 0, 0))
 	view.begin_stagger()  # the skin's stagger moments, if it has any
 	view.wobble(vfx.break_wobble_degrees, vfx.break_wobble_time, vfx.break_wobble_swings)
 	_boss_hud.hide_telegraph()
 	hud.set_target_mark("")
-	_boss_hud.notice(vfx.break_text, vfx.break_time, vfx.break_font_size, vfx.break_color)
+	_weakness_break(ev.source, _cur_source)
 	await _wait(vfx.break_time)
 
 
@@ -1909,7 +1916,12 @@ func _show_damage(ev: BattleEvent) -> void:
 	_stage_reveal(ev.target)
 	var font_size := config.crit_font_size if ev.is_crit else config.number_font_size
 	var text := ("%d!" if ev.is_crit else "%d") % ev.amount
-	_spawn_number(ev.target, text, config.crit_color if ev.is_crit else config.damage_color, font_size, config.vfx.crit_number_pop if ev.is_crit else config.vfx.number_pop)
+	var element := _element_palette(ev.source)
+	var color := config.crit_color if ev.is_crit else config.damage_color
+	if element != null:
+		color = element.pick(&"element", color)
+	_element_spark(ev, element)
+	_spawn_number(ev.target, text, color, font_size, config.vfx.crit_number_pop if ev.is_crit else config.vfx.number_pop)
 	statuses[ev.target.key].set_hp(ev.value, ev.target.max_hp)
 	_card_hp(ev.target, ev.value)
 	if ev.target.is_party():
@@ -1918,6 +1930,38 @@ func _show_damage(ev: BattleEvent) -> void:
 	_add_move_total(ev.amount)
 	_kill_slow(ev)
 	_sfx_hurt(ev)
+
+
+## The element colours of a hero (SkinData.fx_palette), or null.
+func _element_palette(unit: Combatant) -> SceneFxPalette:
+	return unit.skin.fx_palette if unit != null and unit.skin != null else null
+
+
+## The shared hit spark under a landed hit, in the hitter's element colours.
+func _element_spark(ev: BattleEvent, palette: SceneFxPalette) -> void:
+	var look := config.vfx.element_fx
+	if palette == null or look == null or ev.amount <= 0 or not views.has(ev.target.key):
+		return
+	var size := look.size_light
+	if ev.is_crit or ev.value <= 0:
+		size = look.size_crit
+	elif config.feedback != null and _hit_tier(ev, ev.move) != FeedbackLibrary.Tier.LIGHT:
+		size = look.size_heavy
+	fx.element_burst(look.hit, palette, (views[ev.target.key] as CombatantView).chest_position(), size * _hit_size(ev.target))
+
+
+## A broken toughness bar: the burst and the "Weakness Break" text on the unit, in the breaker's element.
+func _weakness_break(target: Combatant, breaker: Combatant) -> void:
+	var look := config.vfx.element_fx
+	if look == null or not views.has(target.key):
+		return
+	var chest: Vector3 = (views[target.key] as CombatantView).chest_position()
+	var palette := _element_palette(breaker)
+	var color := config.vfx.break_color
+	if palette != null:
+		color = palette.pick(&"element", color)
+		fx.element_burst(look.break_burst, palette, chest)
+	BreakPop.spawn(_number_layer, _camera.unproject_position(chest), config.vfx.break_text, color, config.vfx.break_font_size, look)
 
 
 ## The target's own grunt for a hit it survives (a death has the defeat sound).
