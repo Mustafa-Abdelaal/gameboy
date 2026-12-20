@@ -23,6 +23,8 @@ uniform float hold_until = 0.2;
 uniform bool erode = false;
 uniform sampler2D erode_noise : filter_linear_mipmap, repeat_enable;
 uniform float erode_from = 0.3;
+// Share of the radius that fades toward the edge (0 = off): a square card reads as a soft round one.
+uniform float edge_fade = 0.0;
 
 void vertex() {
 	if (billboard) {
@@ -41,6 +43,9 @@ void fragment() {
 	vec4 t = texture(mask, UV);
 	float shape = channel == 3 ? t.a : pow(t[channel], 1.0 / 2.2);
 	shape = clamp((shape - BLACK_LEVEL) / (1.0 - BLACK_LEVEL), 0.0, 1.0);
+	if (edge_fade > 0.0) {
+		shape *= 1.0 - smoothstep(1.0 - edge_fade, 1.0, length(UV * 2.0 - 1.0));
+	}
 	float fade = 1.0;
 	float mixv = 0.0;
 	if (timed) {

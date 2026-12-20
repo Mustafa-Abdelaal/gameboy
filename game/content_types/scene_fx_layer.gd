@@ -29,6 +29,11 @@ enum Shape { QUAD, SPHERE, MESH, SPARKS, RING, SLASH, COLUMN, SHARDS }
 @export var color: Color = Color.WHITE
 ## A colour name from the look's palette. When set (and in the palette) it replaces `color`.
 @export var palette_color: StringName
+## Mask QUAD layers: how much of the radius fades away toward the edge, so a square card reads as a
+## soft round one. 0 = off.
+@export_range(0.0, 1.0) var mask_edge_fade: float = 0.0  # tune-ok
+## Stretches the layer on its own axes after sizing (a dome flattened to a disc). One = as is.
+@export var squash: Vector3 = Vector3.ONE
 ## Multiplies the colour's red, green and blue (not its see-through part). 1 = as drawn. Above 1
 ## the layer is brighter than white, which is what makes it bloom (glow only picks up what is over 1).
 @export var brightness: float = 1.0
@@ -138,6 +143,10 @@ func validate() -> Array[String]:
 		out.append("layer %s: texture_channel works on QUAD, SPHERE, MESH and SPARKS only" % name)
 	if erode_texture != null and texture_channel < 0:
 		out.append("layer %s: erode_texture needs a texture_channel" % name)
+	if squash.x <= 0.0 or squash.y <= 0.0 or squash.z <= 0.0:
+		out.append("layer %s: squash must be above 0 on every axis" % name)
+	if mask_edge_fade > 0.0 and texture_channel < 0:
+		out.append("layer %s: mask_edge_fade needs a texture_channel" % name)
 	if brightness < 0.0:
 		out.append("layer %s: brightness is negative" % name)
 	if grow_power <= 0.0:

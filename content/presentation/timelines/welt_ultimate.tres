@@ -36,14 +36,14 @@ color = Color(0.9, 0.8, 0.3, 1)
 script = ExtResource("2")
 name = &"follow"
 start_frame = 369
-end_frame = 540
+end_frame = 432
 color = Color(0.5, 0.6, 0.7, 1)
 
 [sub_resource type="Resource" id="beat_5"]
 script = ExtResource("2")
 name = &"return"
-start_frame = 540
-end_frame = 555
+start_frame = 432
+end_frame = 447
 color = Color(0.4, 0.5, 0.6, 1)
 
 [sub_resource type="Resource" id="cue_0"]
@@ -95,10 +95,10 @@ name = &"imported/Ani_Skill03_Full"
 
 [sub_resource type="Resource" id="cue_7"]
 script = ExtResource("3")
-frame = -249
+frame = -153
 kind = &"camera_move"
 scope = 0
-name = &"ult_sweep"
+name = &"welt_ult_sweep"
 
 [sub_resource type="Resource" id="cue_8"]
 script = ExtResource("3")
@@ -142,10 +142,10 @@ scope = 0
 
 [sub_resource type="Resource" id="cue_14"]
 script = ExtResource("3")
-frame = -93
+frame = -9
 kind = &"camera_move"
 scope = 0
-name = &"ult_impact"
+name = &"welt_ult_impact"
 
 [sub_resource type="Resource" id="cue_17"]
 script = ExtResource("3")
@@ -201,13 +201,13 @@ scope = 1
 
 [sub_resource type="Resource" id="cue_28"]
 script = ExtResource("3")
-frame = 201
+frame = 123
 kind = &"return"
 scope = 2
 
 [sub_resource type="Resource" id="cue_29"]
 script = ExtResource("3")
-frame = 201
+frame = 123
 kind = &"camera_shot"
 scope = 2
 name = &"idle"

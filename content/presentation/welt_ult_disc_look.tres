@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="p"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Avatar_Welt_00_Welt_Skill03_BkackBall_01.obj" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Trail_100.png" id="r1"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Avatar_Welt_00_Welt_Skill03_BkackBall_02.obj" id="r2"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"disc_0"
+shape = 2
+mesh = ExtResource("r0")
+texture = ExtResource("r1")
+texture_channel = 0
+billboard = false
+color = Color(0.95, 0.22, 1, 1)
+brightness = 2.4
+size_start = 2.38
+size_end = 3.4
+life = 2.6
+peak = 0.15
+hold_until = 0.92
+grow_power = 1.4
+squash = Vector3(1, 0.12, 1)
+rotation_degrees = Vector3(10, 0, 15)
+spin_degrees_per_second = 150
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"disc_1"
+shape = 2
+mesh = ExtResource("r2")
+texture = ExtResource("r1")
+texture_channel = 1
+billboard = false
+color = Color(0.5, 0.2, 1, 1)
+brightness = 2.0
+size_start = 2.87
+size_end = 4.1
+life = 2.6
+peak = 0.15
+hold_until = 0.92
+grow_power = 1.4
+squash = Vector3(1, 0.12, 1)
+rotation_degrees = Vector3(10, 0, 15)
+spin_degrees_per_second = -95
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"disc_2"
+shape = 2
+mesh = ExtResource("r0")
+texture = ExtResource("r1")
+texture_channel = 0
+billboard = false
+color = Color(1, 0.75, 1, 0.7)
+brightness = 2.2
+size_start = 1.82
+size_end = 2.6
+life = 2.6
+peak = 0.15
+hold_until = 0.92
+grow_power = 1.4
+squash = Vector3(1, 0.12, 1)
+rotation_degrees = Vector3(10, 0, 15)
+spin_degrees_per_second = 260
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_disc"
+palette = ExtResource("p")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])

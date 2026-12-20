@@ -31,6 +31,8 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_ult_draw.tres" id="40"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_ult_target.tres" id="41"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_cast.tres" id="42"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_ult_sweep.tres" id="43"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_ult_impact.tres" id="44"]
 
 [resource]
 script = ExtResource("1")
@@ -51,6 +53,8 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"heavy_strike": ExtResource("22"),
 &"light_shot": ExtResource("23"),
 &"welt_cast": ExtResource("42"),
+&"welt_ult_sweep": ExtResource("43"),
+&"welt_ult_impact": ExtResource("44"),
 &"heavy_shot": ExtResource("24"),
 &"enemy_strike": ExtResource("25"),
 &"stagger_hit": ExtResource("30"),

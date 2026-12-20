@@ -201,6 +201,7 @@ func _mask_material(layer: SceneFxLayer) -> ShaderMaterial:
 		mat.set_shader_parameter("roll", deg_to_rad(layer.rotation_degrees.z))
 		mat.set_shader_parameter("fade_in_end", layer.peak)
 		mat.set_shader_parameter("hold_until", maxf(layer.hold_until, layer.peak))
+		mat.set_shader_parameter("edge_fade", layer.mask_edge_fade)
 		if layer.erode_texture != null:
 			mat.set_shader_parameter("erode", true)
 			mat.set_shader_parameter("erode_noise", layer.erode_texture)
@@ -335,7 +336,7 @@ func _process(delta: float) -> void:
 		var grow := 1.0 - pow(1.0 - minf(f / layer.grow_share, 1.0), layer.grow_power)
 		var size := lerpf(layer.size_start, layer.size_end, grow) * k
 		var wide := maxf(size, 0.001)  # avoid a zero scale  # tune-ok
-		node.scale = Vector3(wide, layer.column_height * k if layer.shape == SceneFxLayer.Shape.COLUMN else wide, wide)
+		node.scale = Vector3(wide, layer.column_height * k if layer.shape == SceneFxLayer.Shape.COLUMN else wide, wide) * layer.squash
 		if _is_shader(layer):
 			(node as GeometryInstance3D).set_instance_shader_parameter("progress", f)
 			if (layer.shape == SceneFxLayer.Shape.RING or layer.texture_channel >= 0) and layer.spin_degrees_per_second != 0.0:

@@ -514,7 +514,7 @@ func _open(cue: TimelineCue, ev: BattleEvent, actor: CombatantView) -> void:
 		&"swing":
 			_b._sfx_swing(ev)
 		&"takeover":
-			_b.begin_takeover(actor)
+			_b.begin_takeover(actor, ev.source.skin)
 
 
 ## Plays the attacker's clip `cue.name` now. When the skin links a recorded camera to it (SkinData.clip_cameras)

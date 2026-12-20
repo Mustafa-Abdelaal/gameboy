@@ -630,12 +630,13 @@ func show_hud() -> void:
 
 ## The `takeover` cue of a hero's ultimate: the HUD hides, the stage goes dark under a spotlight and the
 ## music dips, until `end_takeover` (the move is over) or `_stop_move` (it is broken off).
-func begin_takeover(hero: CombatantView) -> void:
+func begin_takeover(hero: CombatantView, skin: SkinData = null) -> void:
 	if fx.fast or config.ultimate_takeover == null:
 		return
+	var data := skin.ultimate_takeover if skin != null and skin.ultimate_takeover != null else config.ultimate_takeover
 	hide_hud()
 	_hub.set_ducked(true)
-	_takeover.enter(hero, config.ultimate_takeover, lighting)
+	_takeover.enter(hero, data, lighting)
 
 
 func end_takeover() -> void:

@@ -70,6 +70,8 @@ extends Resource
 ## switch fade. For clips that end in seconds of standing still, or fly the body off screen (a Star Rail
 ## ultimate). A clip not listed plays to its end.
 @export var clip_ends: Dictionary = {}
+## This hero's own stage look for the ultimate takeover (colours and lighting). Empty = the battle's.
+@export var ultimate_takeover: UltimateTakeover
 ## Own sounds (keys of content/audio/audio.tres). move id -> sound key played when that move starts
 ## (replaces the default swing / ultimate blast), move id -> sound key played on each hit (replaces
 ## the attack-style sound and the light / heavy impact; a crit still adds its own). Empty = defaults.

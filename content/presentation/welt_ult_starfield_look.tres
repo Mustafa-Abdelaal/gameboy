@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="p"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Aura_82.png" id="r0"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"night"
+texture_channel = 3
+additive = false
+color = Color(0.012, 0, 0.035, 0.88)
+mask_edge_fade = 0.45
+offset = Vector3(2.4, -0.3, -1.4)
+size_start = 9.0
+size_end = 10.5
+life = 2.6
+peak = 0.12
+hold_until = 0.9
+grow_power = 1.0
+shape = 0
+texture = ExtResource("r0")
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"nebula"
+texture_channel = 2
+color = Color(0.48, 0.07, 0.85, 0.8)
+brightness = 0.9
+mask_edge_fade = 0.55
+spin_degrees_per_second = 9
+offset = Vector3(2.4, -0.3, -1.4)
+size_start = 9.0
+size_end = 10.5
+life = 2.6
+peak = 0.12
+hold_until = 0.9
+grow_power = 1.0
+shape = 0
+texture = ExtResource("r0")
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"stars"
+texture_channel = 0
+color = Color(1, 0.7, 1, 0.8)
+brightness = 0.7
+mask_edge_fade = 0.5
+spin_degrees_per_second = 9
+offset = Vector3(2.4, -0.3, -1.4)
+size_start = 9.0
+size_end = 10.5
+life = 2.6
+peak = 0.12
+hold_until = 0.9
+grow_power = 1.0
+shape = 0
+texture = ExtResource("r0")
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_starfield"
+palette = ExtResource("p")
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])
