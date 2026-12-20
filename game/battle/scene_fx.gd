@@ -125,6 +125,9 @@ func _layer_material(layer: SceneFxLayer) -> StandardMaterial3D:
 			mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 		if layer.texture != null:
 			mat.albedo_texture = layer.texture
+		if layer.atlas_cell >= 0:
+			mat.uv1_scale = Vector3(0.5, 0.5, 1.0)  # one quarter of a 2x2 texture  # tune-ok
+			mat.uv1_offset = Vector3(0.5 * (layer.atlas_cell % 2), 0.5 * floorf(layer.atlas_cell / 2.0), 0.0)  # tune-ok
 		if layer.billboard and layer.shape == SceneFxLayer.Shape.QUAD:
 			mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 			mat.billboard_keep_scale = layer.billboard_scales
@@ -337,6 +340,13 @@ func _process(delta: float) -> void:
 		var size := lerpf(layer.size_start, layer.size_end, grow) * k
 		var wide := maxf(size, 0.001)  # avoid a zero scale  # tune-ok
 		node.scale = Vector3(wide, layer.column_height * k if layer.shape == SceneFxLayer.Shape.COLUMN else wide, wide) * layer.squash
+		if layer.moves:
+			var m := pow(minf(f / layer.move_share, 1.0), layer.move_power)
+			node.position = layer.offset.lerp(layer.offset_end, m) * k
+			if layer.turn_degrees != Vector3.ZERO:
+				var turned := node.scale  # setting the rotation keeps the size set above
+				node.rotation_degrees = layer.rotation_degrees + layer.turn_degrees * m
+				node.scale = turned
 		if _is_shader(layer):
 			(node as GeometryInstance3D).set_instance_shader_parameter("progress", f)
 			if (layer.shape == SceneFxLayer.Shape.RING or layer.texture_channel >= 0) and layer.spin_degrees_per_second != 0.0:

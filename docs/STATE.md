@@ -38,6 +38,7 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 
 ## Done, newest first
 
+- 2026-12-20: Welt's heavy has its own effects and camera (`welt-polish.md` slice 3, G54 done). Not seen against the golden enemy group. Owner: effects look good, but wanted HSR's own.
 - 2026-12-20: Welt's ultimate re-staged around a bigger purple black hole (`welt-polish.md` slice 2). Only seen against one dummy.
 - 2026-12-20: Welt's basic and light are ranged casts with our own effects (`docs/plans/welt-polish.md` slice 1).
 - 2026-12-20: Welt's effect pictures and shapes (111 PNG, 46 OBJ) are imported into `assets/effects/welt/`, ready for our own effects; nothing uses the new ones yet.

@@ -1,0 +1,141 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_01.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_05.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_05.png" id="t2"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"aura"
+shape = 0
+texture = ExtResource("t0")
+texture_channel = 3
+color = Color(0.45, 0.08, 1, 0.65)
+size_start = 0.22
+size_end = 0.72
+life = 0.46
+peak = 0.85
+hold_until = 0.95
+brightness = 1.4
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"heart"
+shape = 0
+texture = ExtResource("t0")
+texture_channel = 3
+color = Color(1, 0.55, 1, 0.9)
+size_start = 0.06
+size_end = 0.28
+life = 0.46
+peak = 0.9
+hold_until = 0.97
+brightness = 1.8
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"core"
+shape = 0
+texture = ExtResource("t0")
+texture_channel = 3
+color = Color(0.03, 0, 0.08, 1)
+size_start = 0.04
+size_end = 0.13
+life = 0.46
+peak = 0.5
+hold_until = 0.95
+additive = false
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"bolts_a"
+shape = 0
+texture = ExtResource("t1")
+texture_channel = 0
+color = Color(1, 0.25, 0.9, 0.9)
+size_start = 0.2
+size_end = 0.55
+life = 0.46
+delay = 0.0
+peak = 0.8
+hold_until = 0.95
+brightness = 2.0
+spin_degrees_per_second = 720
+rotation_degrees = Vector3(0, 0, 0)
+mask_edge_fade = 0.4
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"bolts_b"
+shape = 0
+texture = ExtResource("t1")
+texture_channel = 0
+color = Color(0.62, 0.3, 1, 0.9)
+size_start = 0.3
+size_end = 0.45
+life = 0.34
+delay = 0.12
+peak = 0.6
+hold_until = 0.95
+brightness = 2.0
+spin_degrees_per_second = -520
+rotation_degrees = Vector3(0, 0, 100)
+mask_edge_fade = 0.4
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"pull_1"
+shape = 0
+texture = ExtResource("t2")
+texture_channel = 0
+color = Color(1, 0.25, 0.9, 1.0)
+size_start = 0.5
+size_end = 0.15
+life = 0.2
+delay = 0.0
+peak = 0.5
+hold_until = 0.7
+grow_power = 1.0
+brightness = 1.25
+rotation_degrees = Vector3(0, 0, 30)
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("2")
+name = &"pull_2"
+shape = 0
+texture = ExtResource("t2")
+texture_channel = 0
+color = Color(0.62, 0.18, 1, 1.0)
+size_start = 0.46
+size_end = 0.15
+life = 0.2
+delay = 0.13
+peak = 0.5
+hold_until = 0.7
+grow_power = 1.0
+brightness = 1.25
+rotation_degrees = Vector3(0, 0, 110)
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("2")
+name = &"pull_3"
+shape = 0
+texture = ExtResource("t2")
+texture_channel = 0
+color = Color(1, 0.65, 1, 1.0)
+size_start = 0.4
+size_end = 0.15
+life = 0.18
+delay = 0.26
+peak = 0.5
+hold_until = 0.7
+grow_power = 1.0
+brightness = 1.25
+rotation_degrees = Vector3(0, 0, 200)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_light_recharge"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7")])

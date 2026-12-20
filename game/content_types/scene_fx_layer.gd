@@ -59,6 +59,18 @@ enum Shape { QUAD, SPHERE, MESH, SPARKS, RING, SLASH, COLUMN, SHARDS }
 ## Rotation of a mesh layer in degrees (to stand a flat ripple up toward the camera) and spin around its own axis.
 @export var rotation_degrees: Vector3 = Vector3.ZERO
 @export var spin_degrees_per_second: float = 0.0
+@export_group("Movement (not SPARKS or SHARDS)")
+## When on, the layer moves from `offset` to `offset_end` (world axes) and turns by `turn_degrees` over
+## `move_share` of its life, then rests there: a disc coming down, a falling rock.
+@export var moves: bool = false
+@export var offset_end: Vector3 = Vector3.ZERO
+@export var turn_degrees: Vector3 = Vector3.ZERO
+@export_range(0.01, 1.0) var move_share: float = 1.0  # tune-ok
+## 1 = steady, above 1 = slow first then rushing (a fall), below 1 = fast first then settling.
+@export var move_power: float = 1.0  # tune-ok
+## QUAD with its own colours, for a 2x2 texture: draw one quarter (0 to 3, left to right, top to
+## bottom). -1 = the whole texture.
+@export_range(-1, 3) var atlas_cell: int = -1  # tune-ok
 @export_group("Shader shapes (RING, SLASH and COLUMN)")
 ## The colour the layer moves toward over its life, and the share of life where the move starts.
 ## `end_palette_color` (a palette name) wins over `end_color`. Equal to the start colour = no change.
@@ -143,6 +155,14 @@ func validate() -> Array[String]:
 		out.append("layer %s: texture_channel works on QUAD, SPHERE, MESH and SPARKS only" % name)
 	if erode_texture != null and texture_channel < 0:
 		out.append("layer %s: erode_texture needs a texture_channel" % name)
+	if moves and move_power <= 0.0:
+		out.append("layer %s: move_power is 0 or less" % name)
+	if moves and move_share <= 0.0:
+		out.append("layer %s: move_share is 0 or less" % name)
+	if atlas_cell < -1 or atlas_cell > 3:  # tune-ok
+		out.append("layer %s: atlas_cell must be -1 to 3" % name)
+	if atlas_cell >= 0 and (shape != Shape.QUAD or texture_channel >= 0):
+		out.append("layer %s: atlas_cell works on a QUAD with its own colours" % name)
 	if squash.x <= 0.0 or squash.y <= 0.0 or squash.z <= 0.0:
 		out.append("layer %s: squash must be above 0 on every axis" % name)
 	if mask_edge_fade > 0.0 and texture_channel < 0:

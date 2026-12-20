@@ -2,82 +2,149 @@
 
 [ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
 [ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_01.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Nosie_86.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_05.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Noise_17.png" id="t3"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Ripple_Circle_08.obj" id="t4"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Ring_20.obj" id="t5"]
+
+[sub_resource type="PlaneMesh" id="m_plane"]
+size = Vector2(1, 1)
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("2")
-name = &"well_core"
-shape = 1
+name = &"shade"
+shape = 2
+mesh = SubResource("m_plane")
+billboard = false
+texture = ExtResource("t0")
+texture_channel = 3
+color = Color(0.08, 0, 0.16, 0.9)
+size_start = 2.0
+size_end = 4.6
+life = 1.1
+offset = Vector3(0, 0.02, 0)
 additive = false
-color = Color(0.05, 0, 0.08, 0.92)
-size_start = 0.4
-size_end = 2.8
-delay = 0.0
-life = 0.46
-peak = 0.7
-grow_power = 1.4
+peak = 0.25
+hold_until = 0.75
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("2")
-name = &"pull_1"
-shape = 4
-color = Color(1, 0.22, 0.6, 1)
-end_color = Color(0.55, 0.02, 0.3, 0.9)
-brightness = 2.4
-size_start = 4.6
-size_end = 0.6
-delay = 0.0
-life = 0.3
-peak = 0.15
-hold_until = 0.55
-offset = Vector3(0, 0, 0)
-billboard = true
-ring_band_width = 0.14
-ring_edge_soft = 0.08
-ring_noise_amount = 0.35
-grow_power = 0.6
+name = &"caustic_a"
+shape = 2
+mesh = SubResource("m_plane")
+billboard = false
+texture = ExtResource("t1")
+texture_channel = 0
+color = Color(0.62, 0.15, 1, 0.55)
+size_start = 3.4
+size_end = 4.4
+life = 1.1
+offset = Vector3(0, 0.035, 0)
+brightness = 1.8
+mask_edge_fade = 0.65
+peak = 0.25
+hold_until = 0.7
+spin_degrees_per_second = 28
 
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("2")
-name = &"pull_2"
-shape = 4
-color = Color(1, 0.78, 0.9, 1)
-end_color = Color(0.55, 0.02, 0.3, 0.9)
-brightness = 2.4
-size_start = 3.6
-size_end = 0.5
-delay = 0.09
-life = 0.28
-peak = 0.15
-hold_until = 0.55
-offset = Vector3(0, 0, 0)
-billboard = true
-ring_band_width = 0.12
-ring_edge_soft = 0.08
-ring_noise_amount = 0.35
-grow_power = 0.6
+name = &"caustic_b"
+shape = 2
+mesh = SubResource("m_plane")
+billboard = false
+texture = ExtResource("t1")
+texture_channel = 0
+color = Color(1, 0.2, 0.8, 0.4)
+size_start = 3.8
+size_end = 3.0
+life = 1.1
+offset = Vector3(0, 0.04, 0)
+brightness = 1.4
+mask_edge_fade = 0.6
+peak = 0.3
+hold_until = 0.65
+spin_degrees_per_second = -40
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("2")
-name = &"floor_pull"
-shape = 4
-color = Color(1, 0.22, 0.6, 1)
-end_color = Color(0.55, 0.02, 0.3, 0.9)
-brightness = 2.4
-size_start = 6.0
-size_end = 1.0
-delay = 0.0
-life = 0.36
-peak = 0.15
-hold_until = 0.55
-offset = Vector3(0, -0.9, 0)
+name = &"edge"
+shape = 2
+mesh = SubResource("m_plane")
 billboard = false
+texture = ExtResource("t2")
+texture_channel = 0
+color = Color(0.8, 0.25, 1, 0.9)
+size_start = 6.4
+size_end = 3.2
+life = 0.45
+offset = Vector3(0, 0.05, 0)
+brightness = 2.0
+peak = 0.3
+hold_until = 0.7
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"edge_2"
+shape = 2
+mesh = SubResource("m_plane")
+billboard = false
+texture = ExtResource("t2")
+texture_channel = 0
+color = Color(1, 0.3, 0.85, 0.9)
+size_start = 5.6
+size_end = 1.6
+life = 0.38
+offset = Vector3(0, 0.055, 0)
+delay = 0.14
+brightness = 2.0
+peak = 0.4
+hold_until = 0.75
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"ripple"
+shape = 2
+mesh = ExtResource("t4")
+billboard = false
+texture = ExtResource("t3")
+texture_channel = 0
+color = Color(0.8, 0.3, 1, 0.85)
+brightness = 1.8
+size_start = 1.75
+size_end = 0.6
+delay = 0.0
+life = 0.42
+peak = 0.2
+hold_until = 0.75
+grow_power = 1.2
 rotation_degrees = Vector3(-90, 0, 0)
-ring_band_width = 0.2
-ring_edge_soft = 0.08
-ring_noise_amount = 0.35
-grow_power = 0.7
+offset = Vector3(0, 0.06, 0)
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("2")
+name = &"ring"
+shape = 2
+mesh = ExtResource("t5")
+billboard = false
+texture = ExtResource("t3")
+texture_channel = 0
+color = Color(1, 0.35, 0.85, 0.8)
+brightness = 1.6
+size_start = 1.45
+size_end = 0.45
+delay = 0.12
+life = 0.45
+peak = 0.2
+hold_until = 0.75
+grow_power = 1.2
+rotation_degrees = Vector3(-90, 0, 0)
+offset = Vector3(0, 0.07, 0)
 
 [resource]
 script = ExtResource("1")
 id = &"welt_heavy_well"
-layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6")])

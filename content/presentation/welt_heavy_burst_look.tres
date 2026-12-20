@@ -2,109 +2,94 @@
 
 [ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
 [ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_trashice_04.png" id="shard"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Streak_04.png" id="star"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_05.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_01.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_05.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Smoke_04.png" id="t3"]
+
+[sub_resource type="PlaneMesh" id="m_plane"]
+size = Vector2(1, 1)
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("2")
-name = &"blast_shell"
-shape = 1
-additive = true
-color = Color(0.75, 0.05, 0.4, 0.3)
-size_start = 1.0
-size_end = 6.0
-delay = 0.0
-life = 0.4
-peak = 0.1
+name = &"wave"
+shape = 2
+mesh = SubResource("m_plane")
+billboard = false
+texture = ExtResource("t0")
+texture_channel = 0
+color = Color(1, 0.35, 0.9, 0.9)
+size_start = 1.2
+size_end = 7.5
+life = 0.45
+offset = Vector3(0, -1.0, 0)
+brightness = 2.2
+peak = 0.08
+hold_until = 0.35
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("2")
-name = &"wave_outer"
-shape = 4
-color = Color(1, 0.78, 0.9, 1)
-end_color = Color(1, 0.22, 0.6, 1)
-brightness = 2.4
-size_start = 1.5
-size_end = 12.0
-delay = 0.0
-life = 0.7
-peak = 0.15
-hold_until = 0.55
-offset = Vector3(0, -0.9, 0)
+name = &"wave_2"
+shape = 2
+mesh = SubResource("m_plane")
 billboard = false
-rotation_degrees = Vector3(-90, 0, 0)
-ring_band_width = 0.22
-ring_edge_soft = 0.08
-ring_noise_amount = 0.35
+texture = ExtResource("t0")
+texture_channel = 0
+color = Color(0.6, 0.2, 1, 0.7)
+size_start = 0.8
+size_end = 5.6
+life = 0.45
+offset = Vector3(0, -0.98, 0)
+delay = 0.08
+brightness = 1.8
+peak = 0.1
+hold_until = 0.35
 
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("2")
-name = &"wave_inner"
-shape = 4
-color = Color(1, 0.22, 0.6, 1)
-end_color = Color(0.55, 0.02, 0.3, 0.9)
-brightness = 2.4
-size_start = 0.8
-size_end = 7.0
-delay = 0.1
-life = 0.55
-peak = 0.15
-hold_until = 0.55
-offset = Vector3(0, -0.9, 0)
-billboard = false
-rotation_degrees = Vector3(-90, 0, 0)
-ring_band_width = 0.16
-ring_edge_soft = 0.08
-ring_noise_amount = 0.35
+name = &"core"
+shape = 0
+texture = ExtResource("t1")
+texture_channel = 3
+color = Color(0.9, 0.45, 1, 0.8)
+size_start = 0.6
+size_end = 2.2
+life = 0.2
+peak = 0.1
+brightness = 1.5
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("2")
-name = &"wave_air"
-shape = 4
-color = Color(1, 0.78, 0.9, 1)
-end_color = Color(1, 0.22, 0.6, 1)
-brightness = 2.4
-size_start = 1.0
-size_end = 9.0
-delay = 0.0
-life = 0.45
-peak = 0.15
-hold_until = 0.55
-offset = Vector3(0, 0, 0)
-billboard = true
-ring_band_width = 0.12
-ring_edge_soft = 0.08
-ring_noise_amount = 0.35
+name = &"motes"
+shape = 3
+texture = ExtResource("t2")
+texture_channel = 0
+color = Color(0.9, 0.4, 1, 1)
+brightness = 2.2
+life = 0.55
+offset = Vector3(0, -0.9, 0)
+spark_count = 30
+spark_speed = 4.0
+spark_size = 0.16
+spark_spread_degrees = 55.0
+spark_emit_radius = 0.8
 
 [sub_resource type="Resource" id="l4"]
 script = ExtResource("2")
-name = &"flare"
-shape = 0
-texture = ExtResource("star")
-color = Color(1, 0.78, 0.9, 1)
-brightness = 1.6
-size_start = 3.0
-size_end = 6.5
-delay = 0.0
-life = 0.26
-peak = 0.1
-offset = Vector3(0, 0, 0)
-
-[sub_resource type="Resource" id="l5"]
-script = ExtResource("2")
-name = &"debris"
+name = &"smoke"
 shape = 3
-texture = ExtResource("shard")
-color = Color(1, 0.4, 0.75, 1)
-brightness = 2.0
-delay = 0.0
+texture = ExtResource("t3")
+additive = false
+color = Color(0.16, 0.07, 0.26, 0.55)
 life = 0.6
-offset = Vector3(0, -0.4, 0)
-spark_count = 44
-spark_speed = 9.0
-spark_size = 0.18
+offset = Vector3(0, -0.85, 0)
+spark_count = 10
+spark_speed = 2.2
+spark_size = 1.1
+spark_spread_degrees = 90.0
+spark_emit_radius = 0.7
 
 [resource]
 script = ExtResource("1")
 id = &"welt_heavy_burst"
-layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5")])
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4")])

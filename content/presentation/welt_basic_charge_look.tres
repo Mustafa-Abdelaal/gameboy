@@ -2,90 +2,156 @@
 
 [ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
 [ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
-[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="r0"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_06.png" id="r1"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_01.png" id="r2"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_03.png" id="r3"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Star_01.png" id="r4"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_05.png" id="r5"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_01.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_05.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_05.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_05.png" id="t3"]
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("2")
-name = &"glow"
+name = &"aura"
 shape = 0
-texture = ExtResource("r1")
-billboard_scales = true
-size_start = 0.25
-size_end = 0.85
+texture = ExtResource("t0")
+texture_channel = 3
+color = Color(0.45, 0.08, 1, 0.75)
+size_start = 0.5
+size_end = 1.45
 life = 0.5
-peak = 0.3
+peak = 0.5
 hold_until = 0.85
-brightness = 2.2
-color = Color(0.8, 0.3, 1, 1.0)
+brightness = 1.3
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("2")
-name = &"halo"
+name = &"body"
 shape = 0
-texture = ExtResource("r2")
+texture = ExtResource("t0")
 texture_channel = 3
-color = Color(0.7, 0.15, 1, 0.8)
+color = Color(0.75, 0.2, 1, 0.9)
 size_start = 0.3
-size_end = 1.2
+size_end = 0.8
 life = 0.5
 peak = 0.4
 hold_until = 0.85
-brightness = 1.4
+brightness = 1.6
 
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("2")
-name = &"core"
+name = &"heart"
 shape = 0
-texture = ExtResource("r3")
+texture = ExtResource("t0")
 texture_channel = 3
-color = Color(0.02, 0, 0.05, 1.0)
-size_start = 0.08
-size_end = 0.24
+color = Color(1, 0.55, 1, 0.9)
+size_start = 0.12
+size_end = 0.42
 life = 0.5
-additive = false
-peak = 0.3
+peak = 0.6
 hold_until = 0.9
+brightness = 1.8
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("2")
-name = &"star"
+name = &"core"
 shape = 0
-texture = ExtResource("r4")
+texture = ExtResource("t0")
 texture_channel = 3
-color = Color(1, 0.75, 1, 1.0)
-size_start = 0.25
-size_end = 0.75
+color = Color(0.03, 0, 0.08, 1)
+size_start = 0.08
+size_end = 0.22
 life = 0.5
 peak = 0.3
-hold_until = 0.8
-brightness = 2.0
-spin_degrees_per_second = 420
+hold_until = 0.9
+additive = false
 
 [sub_resource type="Resource" id="l4"]
 script = ExtResource("2")
+name = &"rim"
+shape = 0
+texture = ExtResource("t1")
+texture_channel = 0
+color = Color(0.62, 0.18, 1, 0.55)
+size_start = 1.15
+size_end = 0.42
+life = 0.34
+delay = 0.12
+peak = 0.5
+hold_until = 0.75
+grow_power = 1.0
+brightness = 1.4
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"wisp_a"
+shape = 0
+texture = ExtResource("t2")
+texture_channel = 0
+color = Color(1, 0.25, 0.9, 0.9)
+size_start = 0.35
+size_end = 0.75
+life = 0.46
+delay = 0.04
+peak = 0.35
+hold_until = 0.8
+brightness = 2.0
+spin_degrees_per_second = 540
+rotation_degrees = Vector3(0, 0, 0)
+mask_edge_fade = 0.4
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("2")
+name = &"wisp_b"
+shape = 0
+texture = ExtResource("t2")
+texture_channel = 0
+color = Color(0.62, 0.3, 1, 0.9)
+size_start = 0.55
+size_end = 0.95
+life = 0.4
+delay = 0.1
+peak = 0.35
+hold_until = 0.8
+brightness = 2.0
+spin_degrees_per_second = -380
+rotation_degrees = Vector3(0, 0, 120)
+mask_edge_fade = 0.4
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("2")
+name = &"glint"
+shape = 0
+texture = ExtResource("t0")
+texture_channel = 3
+color = Color(1, 0.8, 1, 0.8)
+size_start = 0.4
+size_end = 1.3
+life = 0.2
+delay = 0.3
+peak = 0.5
+brightness = 1.6
+squash = Vector3(1, 0.09, 1)
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("2")
 name = &"pull_1"
 shape = 0
-texture = ExtResource("r5")
+texture = ExtResource("t3")
 texture_channel = 0
 color = Color(1, 0.25, 0.9, 1.0)
 size_start = 0.7
 size_end = 0.15
 life = 0.24
+delay = 0.0
 peak = 0.5
 hold_until = 0.7
 grow_power = 1.0
 brightness = 1.25
+rotation_degrees = Vector3(0, 0, 0)
 
-[sub_resource type="Resource" id="l5"]
+[sub_resource type="Resource" id="l9"]
 script = ExtResource("2")
 name = &"pull_2"
 shape = 0
-texture = ExtResource("r5")
+texture = ExtResource("t3")
 texture_channel = 0
 color = Color(0.62, 0.18, 1, 1.0)
 size_start = 0.65
@@ -98,18 +164,18 @@ grow_power = 1.0
 brightness = 1.25
 rotation_degrees = Vector3(0, 0, 70)
 
-[sub_resource type="Resource" id="l6"]
+[sub_resource type="Resource" id="l10"]
 script = ExtResource("2")
 name = &"pull_3"
 shape = 0
-texture = ExtResource("r5")
+texture = ExtResource("t3")
 texture_channel = 0
 color = Color(1, 0.25, 0.9, 1.0)
 size_start = 0.55
 size_end = 0.15
 life = 0.2
 delay = 0.29
-peak = 0.4
+peak = 0.5
 hold_until = 0.7
 grow_power = 1.0
 brightness = 1.25
@@ -118,5 +184,4 @@ rotation_degrees = Vector3(0, 0, 150)
 [resource]
 script = ExtResource("1")
 id = &"welt_basic_charge"
-palette = ExtResource("r0")
-layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6")])
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10")])

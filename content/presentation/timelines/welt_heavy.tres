@@ -11,9 +11,9 @@ start_frame = 0
 end_frame = 6
 color = Color(0.35, 0.5, 0.9, 1)
 
-[sub_resource type="Resource" id="beat_travel"]
+[sub_resource type="Resource" id="beat_cast"]
 script = ExtResource("2")
-name = &"travel"
+name = &"cast"
 start_frame = 6
 end_frame = 12
 color = Color(0.2, 0.75, 0.85, 1)
@@ -36,40 +36,33 @@ color = Color(0.95, 0.6, 0.2, 1)
 script = ExtResource("2")
 name = &"reaction"
 start_frame = 20
-end_frame = 40
+end_frame = 30
 color = Color(0.85, 0.3, 0.3, 1)
 
-[sub_resource type="Resource" id="beat_return"]
+[sub_resource type="Resource" id="beat_recover"]
 script = ExtResource("2")
-name = &"return"
-start_frame = 40
-end_frame = 62
+name = &"recover"
+start_frame = 30
+end_frame = 40
 color = Color(0.35, 0.75, 0.4, 1)
-
-[sub_resource type="Resource" id="cue_0"]
-script = ExtResource("3")
-frame = -10
-kind = &"travel"
-scope = 0
-name = &"in_out"
 
 [sub_resource type="Resource" id="cue_1"]
 script = ExtResource("3")
 frame = -12
 kind = &"camera_move"
 scope = 0
-name = &"heavy_shot"
+name = &"welt_heavy_shot"
 
 [sub_resource type="Resource" id="cue_2"]
 script = ExtResource("3")
-frame = -10
-kind = &"vfx"
+frame = -12
+kind = &"fx_schedule"
 scope = 0
-name = &"welt_gravity_well"
+name = &"welt_heavy"
 
 [sub_resource type="Resource" id="cue_3"]
 script = ExtResource("3")
-frame = 0
+frame = 2
 kind = &"number"
 scope = 1
 
@@ -129,16 +122,10 @@ amount = 1.6
 
 [sub_resource type="Resource" id="cue_12"]
 script = ExtResource("3")
-frame = 24
+frame = 10
 kind = &"camera_shot"
 scope = 2
 name = &"idle"
-
-[sub_resource type="Resource" id="cue_13"]
-script = ExtResource("3")
-frame = 28
-kind = &"return"
-scope = 2
 
 [resource]
 script = ExtResource("1")
@@ -146,5 +133,5 @@ id = &"welt_heavy"
 fps = 30
 contact_frame = 12
 fallback_hit_gap_frames = 8
-beats = Array[ExtResource("2")]([SubResource("beat_windup"), SubResource("beat_travel"), SubResource("beat_contact"), SubResource("beat_hold"), SubResource("beat_reaction"), SubResource("beat_return")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13")])
+beats = Array[ExtResource("2")]([SubResource("beat_windup"), SubResource("beat_cast"), SubResource("beat_contact"), SubResource("beat_hold"), SubResource("beat_reaction"), SubResource("beat_recover")])
+cues = Array[ExtResource("3")]([SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12")])

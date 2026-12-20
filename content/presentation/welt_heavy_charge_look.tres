@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_01.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_06.png" id="t1"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_04.obj" id="t2"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"aura"
+shape = 0
+texture = ExtResource("t0")
+texture_channel = 3
+color = Color(0.45, 0.08, 1, 0.7)
+size_start = 0.3
+size_end = 0.85
+life = 0.36
+peak = 0.7
+hold_until = 0.95
+brightness = 1.4
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"glow"
+shape = 0
+texture = ExtResource("t1")
+billboard_scales = true
+color = Color(0.8, 0.3, 1, 1)
+brightness = 2.0
+size_start = 0.6
+size_end = 0.2
+life = 0.35
+peak = 0.6
+hold_until = 0.9
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"heart"
+shape = 0
+texture = ExtResource("t0")
+texture_channel = 3
+color = Color(1, 0.6, 1, 0.9)
+size_start = 0.1
+size_end = 0.45
+life = 0.36
+peak = 0.8
+hold_until = 0.95
+brightness = 2.0
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"bolt_a"
+shape = 2
+mesh = ExtResource("t2")
+billboard = false
+color = Color(1, 0.3, 0.95, 1)
+brightness = 2.2
+size_start = 0.1
+size_end = 0.19
+life = 0.36
+peak = 0.5
+hold_until = 0.9
+spin_degrees_per_second = 1100
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"bolt_b"
+shape = 2
+mesh = ExtResource("t2")
+billboard = false
+color = Color(0.65, 0.3, 1, 1)
+brightness = 2.2
+size_start = 0.08
+size_end = 0.16
+life = 0.3
+delay = 0.05
+peak = 0.5
+hold_until = 0.9
+spin_degrees_per_second = -900
+rotation_degrees = Vector3(150, 60, 0)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_heavy_charge"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4")])

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_heavy_charge.tscn" id="welt_heavy_charge"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_heavy_field.tscn" id="welt_heavy_field"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_heavy_crush.tscn" id="welt_heavy_crush"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_heavy_debris.tscn" id="welt_heavy_debris"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_heavy_lens.tscn" id="welt_heavy_lens"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("welt_heavy_charge")
+start = 0.0
+seconds = 0.37
+attach = 7
+offset = Vector3(0, -1.069, 0)
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("welt_heavy_field")
+start = 0.05
+seconds = 1.1
+attach = 2
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+scene = ExtResource("welt_heavy_crush")
+start = 0.2
+seconds = 1.28
+attach = 2
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("welt_heavy_debris")
+start = 0.35
+seconds = 0.9
+attach = 2
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+scene = ExtResource("welt_heavy_lens")
+start = 0.35
+seconds = 0.4
+attach = 2
+offset = Vector3(0, 1.1, 0)
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4")])

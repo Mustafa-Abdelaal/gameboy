@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_beam_2.tscn" id="welt_light_beam_2"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_beam_3.tscn" id="welt_light_beam_3"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_slash.tscn" id="welt_light_slash"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_residue.tscn" id="welt_light_residue"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_recharge.tscn" id="welt_light_recharge"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
@@ -57,6 +59,22 @@ seconds = 0.5
 attach = 1
 offset = Vector3(0, 1.1, 0)
 
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+scene = ExtResource("welt_light_residue")
+start = 0.44
+seconds = 0.58
+attach = 1
+offset = Vector3(0, 1.1, 0)
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("entry")
+scene = ExtResource("welt_light_recharge")
+start = 0.52
+seconds = 0.47
+attach = 7
+offset = Vector3(0, -0.78, 0)
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6")])

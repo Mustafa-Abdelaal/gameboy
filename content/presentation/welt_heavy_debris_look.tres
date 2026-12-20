@@ -1,0 +1,250 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Object_003.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Object_004.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_05.png" id="t2"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"rock_0"
+shape = 0
+texture = ExtResource("t0")
+atlas_cell = 0
+additive = false
+billboard_scales = true
+color = Color(0.9, 0.68, 1, 1)
+brightness = 2.2
+size_start = 0.72
+size_end = 0.72
+delay = 0.0
+life = 0.8
+peak = 0.05
+hold_until = 0.75
+moves = true
+offset = Vector3(-1.35, 2.2, 0.35)
+offset_end = Vector3(-1.107, 0.216, 0.287)
+move_share = 0.24
+move_power = 2.2
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"rock_1"
+shape = 0
+texture = ExtResource("t0")
+atlas_cell = 1
+additive = false
+billboard_scales = true
+color = Color(0.9, 0.68, 1, 1)
+brightness = 2.2
+size_start = 0.62
+size_end = 0.62
+delay = 0.012
+life = 0.8
+peak = 0.05
+hold_until = 0.75
+moves = true
+offset = Vector3(1.2, 2.7, 0.15)
+offset_end = Vector3(0.9839999999999999, 0.186, 0.12299999999999998)
+move_share = 0.27
+move_power = 2.2
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"rock_2"
+shape = 0
+texture = ExtResource("t1")
+atlas_cell = 2
+additive = false
+billboard_scales = true
+color = Color(0.9, 0.68, 1, 1)
+brightness = 4.8
+size_start = 0.52
+size_end = 0.52
+delay = 0.024
+life = 0.8
+peak = 0.05
+hold_until = 0.75
+moves = true
+offset = Vector3(-0.55, 3.1, -0.95)
+offset_end = Vector3(-0.451, 0.156, -0.7789999999999999)
+move_share = 0.3
+move_power = 2.2
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"rock_3"
+shape = 0
+texture = ExtResource("t0")
+atlas_cell = 3
+additive = false
+billboard_scales = true
+color = Color(0.9, 0.68, 1, 1)
+brightness = 2.2
+size_start = 0.8
+size_end = 0.8
+delay = 0.036
+life = 0.8
+peak = 0.05
+hold_until = 0.75
+moves = true
+offset = Vector3(0.8, 1.7, 0.95)
+offset_end = Vector3(0.656, 0.24, 0.7789999999999999)
+move_share = 0.24
+move_power = 2.2
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"rock_4"
+shape = 0
+texture = ExtResource("t0")
+atlas_cell = 1
+additive = false
+billboard_scales = true
+color = Color(0.9, 0.68, 1, 1)
+brightness = 2.2
+size_start = 0.48
+size_end = 0.48
+delay = 0.0
+life = 0.8
+peak = 0.05
+hold_until = 0.75
+moves = true
+offset = Vector3(-1.75, 1.5, -0.45)
+offset_end = Vector3(-1.4349999999999998, 0.144, -0.369)
+move_share = 0.27
+move_power = 2.2
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"rock_5"
+shape = 0
+texture = ExtResource("t1")
+atlas_cell = 2
+additive = false
+billboard_scales = true
+color = Color(0.9, 0.68, 1, 1)
+brightness = 4.8
+size_start = 0.56
+size_end = 0.56
+delay = 0.012
+life = 0.8
+peak = 0.05
+hold_until = 0.75
+moves = true
+offset = Vector3(1.75, 2.1, -0.7)
+offset_end = Vector3(1.4349999999999998, 0.168, -0.574)
+move_share = 0.3
+move_power = 2.2
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("2")
+name = &"rock_6"
+shape = 0
+texture = ExtResource("t0")
+atlas_cell = 0
+additive = false
+billboard_scales = true
+color = Color(0.9, 0.68, 1, 1)
+brightness = 2.2
+size_start = 0.46
+size_end = 0.46
+delay = 0.024
+life = 0.8
+peak = 0.05
+hold_until = 0.75
+moves = true
+offset = Vector3(0.15, 2.4, 1.35)
+offset_end = Vector3(0.12299999999999998, 0.138, 1.107)
+move_share = 0.24
+move_power = 2.2
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("2")
+name = &"rock_7"
+shape = 0
+texture = ExtResource("t0")
+atlas_cell = 3
+additive = false
+billboard_scales = true
+color = Color(0.9, 0.68, 1, 1)
+brightness = 2.2
+size_start = 0.52
+size_end = 0.52
+delay = 0.036
+life = 0.8
+peak = 0.05
+hold_until = 0.75
+moves = true
+offset = Vector3(-0.85, 1.2, 1.15)
+offset_end = Vector3(-0.697, 0.156, 0.9429999999999998)
+move_share = 0.27
+move_power = 2.2
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("2")
+name = &"rock_8"
+shape = 0
+texture = ExtResource("t1")
+atlas_cell = 0
+additive = false
+billboard_scales = true
+color = Color(0.9, 0.68, 1, 1)
+brightness = 4.8
+size_start = 0.38
+size_end = 0.38
+delay = 0.0
+life = 0.8
+peak = 0.05
+hold_until = 0.75
+moves = true
+offset = Vector3(1.45, 1.1, 0.55)
+offset_end = Vector3(1.1889999999999998, 0.114, 0.451)
+move_share = 0.3
+move_power = 2.2
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("2")
+name = &"rock_9"
+shape = 0
+texture = ExtResource("t0")
+atlas_cell = 1
+additive = false
+billboard_scales = true
+color = Color(0.9, 0.68, 1, 1)
+brightness = 2.2
+size_start = 0.42
+size_end = 0.42
+delay = 0.012
+life = 0.8
+peak = 0.05
+hold_until = 0.75
+moves = true
+offset = Vector3(-0.2, 2.9, -1.45)
+offset_end = Vector3(-0.164, 0.126, -1.1889999999999998)
+move_share = 0.24
+move_power = 2.2
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("2")
+name = &"dust"
+shape = 3
+texture = ExtResource("t2")
+texture_channel = 0
+color = Color(0.8, 0.35, 1, 1)
+brightness = 2.0
+life = 0.45
+delay = 0.22
+offset = Vector3(0, 0.2, 0)
+spark_count = 28
+spark_speed = 4.5
+spark_size = 0.22
+spark_spread_degrees = 88.0
+spark_gravity = 6.0
+spark_emit_radius = 0.5
+
+[resource]
+script = ExtResource("1")
+id = &"welt_heavy_debris"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10")])

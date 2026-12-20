@@ -7,11 +7,13 @@
 script = ExtResource("1")
 id = &"welt_heavy_burst"
 kind = 3
-color = Color(1, 0.25, 0.65, 1)
-core_color = Color(1, 0.75, 0.9, 1)
+color = Color(0.75, 0.25, 1, 1)
+core_color = Color(1, 0.7, 1, 1)
 heavy_scale = 1.0
 flash_size = 0.6
 spark_count = 18
 spark_speed = 8.0
 ring_radius = 6.0
 hit_scene = ExtResource("2")
+scene_only = true
+element_spark = false
