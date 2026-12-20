@@ -528,7 +528,8 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 - Do: the opening exchange (two heroes, before the first turn), the boss arrival (boss line if `G49` found one, then a hero), the boss's phase change, the final kill and victory. Each skippable with the battle-start skip key. Timings in `voice_rules.tres`.
 - Done when: a strip of each exchange shows the right speaker name; `tools/verify.sh` passes.
 
-**[ ] G54. Welt: Star Rail effects on basic, light and heavy**
+**[~] G54. Welt: Star Rail effects on basic, light and heavy**
+- 2026-12-20: built as our own effects from the three slices in `docs/plans/welt-polish.md` (also re-stages the ultimate). That plan replaces the "Do" below.
 - Who: sonnet/high. Size: large. Heavy. Needs: G48, G47-5, G47-6, G47-7. Better after: G47a (reuse what it learned).
 - Read: `G47a`'s report or capture notes, `content/presentation/timelines/welt_light.tres`, `welt_heavy.tres`, `basic_melee.tres`, `docs/art/welt-effects-ingredients.md`.
 - Do: generate his `skill01`, `skill02`, `mazeskill` and `hit` prefabs, write `fx_schedules/welt_basic.tres`, `welt_light.tres`, `welt_heavy.tres`, give him his own basic timeline, and swap our looks for the Star Rail ones. Hits stay on their frames. Match the timing to his reference footage (fetch a basic and skill video like `G47-3` did).
