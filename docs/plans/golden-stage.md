@@ -400,7 +400,7 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Files: `assets/effects/archer/hsr/` (ultimate prefabs), `content/presentation/fx_schedules/archer_ultimate.tres`, `content/presentation/timelines/archer_ultimate.tres`, `docs/art/captures/g47-archer*.png`.
 - Done when: as G47a, strip `g47-archer.png`; the arena comes back after the ultimate.
 
-**[ ] G47c2. Archer's bow and arrow** (his skill, the heavy move)
+**[~] G47c2. Archer's bow and arrow** (his skill, the heavy move)
 - Who: sonnet/medium. Size: medium. Heavy. Needs: G47-2, G47-5, G47-6, G47-7. Can run beside G47c.
 - Do: `skill02_weapon` (the bow appears), `skill02_tailing` (the arrow's trail), `skill02_boom` and `skill02_hit` into his heavy move.
 - Files: `assets/effects/archer/hsr/skill02_*`, `content/presentation/fx_schedules/archer_heavy.tres`, `content/presentation/timelines/archer_heavy.tres`, `docs/art/captures/g47-archer-bow.png`.
@@ -423,7 +423,8 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Do: the same pattern. Files: `assets/effects/gilgamesh/hsr/`, `content/presentation/fx_schedules/gilgamesh_*.tres`, `content/presentation/timelines/gilgamesh_ultimate.tres` (new if missing), `docs/art/captures/g47-gilgamesh*.png`.
 - Done when: as G47a, strip `g47-gilgamesh.png`.
 
-**[ ] G47-8. Retire the old ultimate effects**
+**[x] G47-8. Retire the old ultimate effects**
+- Done 2026-12-20, together with removing the exported Star Rail textures and meshes nothing used.
 - Who: haiku/medium. Size: small. Needs: G47a to G47d.
 - Do: remove the old entries from `content/presentation/vfx.tres` (and their sounds from `audio.tres` if nothing else uses them), move `welt_lattice_*`, `saber_ult_*`, `archer_ult_*`, `mydei_ult_*` scenes, looks and styles to `trash/` with `tools/cleanup.sh`.
 - Done when: nothing references the old names (`grep`), `tools/verify.sh` passes.

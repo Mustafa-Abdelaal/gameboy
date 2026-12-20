@@ -5,6 +5,7 @@
 Last updated: 2026-12-20. Setup on a new PC: `docs/handoffs/START-HERE.md`.
 
 ## Next
+- 2026-12-20: removed the unused exported Star Rail effect files (about 150 MB) and the old ultimate effects (`G47-8`).
 - 2026-12-20: the golden battle has our own effects for all four ultimates, the boss, both small enemies and hits, plus subtitles. Next in `docs/plans/golden-stage.md`: HUD (`G64`), transitions (`G65`), results screen (`G66`). Gintoki and Alice not started.
 The owner's full plan (2026-12-19), in `docs/plans/golden-stage.md`, worked one slice at a time by `/route golden` and `/route pipeline`:
 - Finish the Star Rail ultimate effects (`G47`), then Milestone 6: the golden battle at Star Rail's polish in everything, with voice and subtitles (`G48` to `G71`).

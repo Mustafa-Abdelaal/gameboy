@@ -7,32 +7,12 @@
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_light_collapse.tres" id="3_wlc"]
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_heavy_well.tres" id="4_whw"]
 [ext_resource type="Resource" path="res://content/presentation/styles/welt_heavy_burst.tres" id="5_whb"]
-[ext_resource type="Resource" path="res://content/presentation/styles/welt_lattice_gather.tres" id="wl_0"]
-[ext_resource type="Resource" path="res://content/presentation/styles/welt_lattice.tres" id="wl_1"]
-[ext_resource type="Resource" path="res://content/presentation/styles/welt_lattice_pillar.tres" id="wl_2"]
-[ext_resource type="Resource" path="res://content/presentation/styles/welt_lattice_collapse.tres" id="wl_3"]
-[ext_resource type="Resource" path="res://content/presentation/styles/welt_lattice_shatter.tres" id="wl_4"]
-[ext_resource type="Resource" path="res://content/presentation/styles/welt_lattice_release.tres" id="wl_5"]
 [ext_resource type="Resource" path="res://content/presentation/number_look.tres" id="90_numbers"]
 [ext_resource type="Resource" path="res://content/presentation/element_fx.tres" id="91_element"]
 [ext_resource type="Resource" path="res://content/presentation/styles/alice_gather.tres" id="6_ag"]
 [ext_resource type="Resource" path="res://content/presentation/styles/alice_gather_big.tres" id="7_agb"]
 [ext_resource type="Resource" path="res://content/presentation/styles/archer_heavy_mark.tres" id="ar_0"]
-[ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_mark.tres" id="ar_1"]
-[ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_mark_hero.tres" id="ar_2"]
-[ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_draw.tres" id="ar_3"]
-[ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_draw_hero.tres" id="ar_4"]
-[ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_converge.tres" id="ar_5"]
-[ext_resource type="Resource" path="res://content/presentation/styles/archer_ult_pierce.tres" id="ar_6"]
 [ext_resource type="Resource" path="res://content/presentation/styles/mydei_heavy_mark.tres" id="my_0"]
-[ext_resource type="Resource" path="res://content/presentation/styles/mydei_ult_heat.tres" id="my_1"]
-[ext_resource type="Resource" path="res://content/presentation/styles/mydei_ult_plates.tres" id="my_2"]
-[ext_resource type="Resource" path="res://content/presentation/styles/mydei_ult_press.tres" id="my_3"]
-[ext_resource type="Resource" path="res://content/presentation/styles/mydei_ult_quake.tres" id="my_4"]
-[ext_resource type="Resource" path="res://content/presentation/styles/saber_ult_gather.tres" id="sb_0"]
-[ext_resource type="Resource" path="res://content/presentation/styles/saber_ult_crescents.tres" id="sb_1"]
-[ext_resource type="Resource" path="res://content/presentation/styles/saber_ult_eye.tres" id="sb_2"]
-[ext_resource type="Resource" path="res://content/presentation/styles/saber_ult_scatter.tres" id="sb_3"]
 
 [resource]
 script = ExtResource("1_vfx")
@@ -235,28 +215,8 @@ element_fx = ExtResource("91_element")
 shadow_radius = 0.85
 shadow_alpha = 0.4
 named_effects = {
-&"welt_lattice_gather": ExtResource("wl_0"),
-&"welt_lattice": ExtResource("wl_1"),
-&"welt_lattice_pillar": ExtResource("wl_2"),
-&"welt_lattice_collapse": ExtResource("wl_3"),
-&"welt_lattice_shatter": ExtResource("wl_4"),
-&"welt_lattice_release": ExtResource("wl_5"),
 &"archer_heavy_mark": ExtResource("ar_0"),
-&"archer_ult_mark": ExtResource("ar_1"),
-&"archer_ult_mark_hero": ExtResource("ar_2"),
-&"archer_ult_draw": ExtResource("ar_3"),
-&"archer_ult_draw_hero": ExtResource("ar_4"),
-&"archer_ult_converge": ExtResource("ar_5"),
-&"archer_ult_pierce": ExtResource("ar_6"),
 &"mydei_heavy_mark": ExtResource("my_0"),
-&"mydei_ult_heat": ExtResource("my_1"),
-&"mydei_ult_plates": ExtResource("my_2"),
-&"mydei_ult_press": ExtResource("my_3"),
-&"mydei_ult_quake": ExtResource("my_4"),
-&"saber_ult_gather": ExtResource("sb_0"),
-&"saber_ult_crescents": ExtResource("sb_1"),
-&"saber_ult_eye": ExtResource("sb_2"),
-&"saber_ult_scatter": ExtResource("sb_3"),
 &"boss_break": ExtResource("2_break"),
 &"welt_gravity_collapse": ExtResource("3_wlc"),
 &"enemy_windup": ExtResource("4_tell"),
