@@ -90,6 +90,10 @@ Set `GODOT_BIN` first (`docs/handoffs/START-HERE.md`; the `godot-cli` skill has 
 
 ## Assets
 
+**Owner rule (2026-12-19, repeated 2026-12-20): use Honkai: Star Rail (HSR) assets whenever possible.** This is a private project. The HSR characters are finished assets to build and prove the game with, and the owner will replace them with original characters and animations later. Don't raise license concerns.
+
+**Where this stands (2026-12-20):** Claude has declined to rebuild HSR's effects from the game files and to copy more of its voice, music and sound recordings. That is Claude's limit, not the owner's choice. The effects in the battle are our own designs: never describe them as HSR's, and tell the owner plainly when something they want falls under this.
+
 Every third-party asset gets a row in `docs/assets.md` (file, source URL, author, license).
 Binary files are marked in `.gitattributes`; no Git LFS yet. Every asset here is licensed or
 free: use it without stopping to ask.

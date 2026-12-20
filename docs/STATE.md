@@ -5,6 +5,7 @@
 Last updated: 2026-12-20. Setup on a new PC: `docs/handoffs/START-HERE.md`.
 
 ## Next
+- 2026-12-20: owner rule: use Star Rail assets whenever possible (private project, originals replace them later). The effects stay our own because Claude declined to rebuild Star Rail's; details in `CLAUDE.md`, "Assets".
 - 2026-12-20: Archer's heavy move has a bow, flying arrows and impact bursts (`G47c2`, original effect).
 - 2026-12-20: removed the unused exported Star Rail effect files (about 150 MB) and the old ultimate effects (`G47-8`).
 - 2026-12-20: the golden battle has our own effects for all four ultimates, the boss, both small enemies and hits, plus subtitles. Next in `docs/plans/golden-stage.md`: HUD (`G64`), transitions (`G65`), results screen (`G66`). Gintoki and Alice not started.

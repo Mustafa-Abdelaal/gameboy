@@ -6,6 +6,10 @@
 
 Written 2026-12-17 from a code audit of that day and the owner's answers. Slice codes (`P01`) are defined here, `G01` codes in `docs/plans/golden-stage.md`. How to read a slice (Who, Needs, marks) is explained there too.
 
+**Owner rule (2026-12-19, repeated 2026-12-20): use Honkai: Star Rail (HSR) assets whenever possible.** This is a private project. The HSR characters are finished assets to build and prove the game with, and the owner will replace them with original characters and animations later. Don't raise license concerns.
+
+**Where this stands (2026-12-20):** Claude has declined to rebuild HSR's effects from the game files and to copy more of its voice, music and sound recordings. That is Claude's limit, not the owner's choice. The effects in the battle are our own designs: never describe them as HSR's, and tell the owner plainly when something they want falls under this.
+
 ## Where the pipeline stands
 
 | You bring | Today | After this plan |
