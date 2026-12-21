@@ -16,8 +16,8 @@ shader = ExtResource("shade")
 shader_parameter/falloff = 1.1
 shader_parameter/view_push = -1.8
 shader_parameter/kind = 0
-shader_parameter/color_a = Color(0.015, 0, 0.035, 0.8)
-shader_parameter/color_b = Color(0.015, 0, 0.035, 1)
+shader_parameter/color_a = Color(0.006, 0, 0.016, 0.92)
+shader_parameter/color_b = Color(0.012, 0, 0.028, 1)
 shader_parameter/billboard = true
 
 [sub_resource type="Resource" id="l0"]
@@ -35,12 +35,16 @@ fade_out = 0.04
 [sub_resource type="ShaderMaterial" id="m1"]
 render_priority = 0
 shader = ExtResource("sprite")
-shader_parameter/intensity = 0.85
-shader_parameter/falloff = 2.6
-shader_parameter/view_push = -0.9
-shader_parameter/kind = 0
-shader_parameter/color_a = Color(0.82, 0.62, 1, 1)
-shader_parameter/color_b = Color(0.56, 0.22, 1, 1)
+shader_parameter/kind = 5
+shader_parameter/intensity = 2.2
+shader_parameter/falloff = 15.0
+shader_parameter/width = 0.05
+shader_parameter/detail = 6.0
+shader_parameter/speed = 0.6
+shader_parameter/ring_radius = 0.79
+shader_parameter/ring_wobble = 0.06
+shader_parameter/color_a = Color(1, 0.32, 0.96, 1)
+shader_parameter/color_b = Color(0.6, 0.08, 0.92, 1)
 shader_parameter/billboard = true
 
 [sub_resource type="Resource" id="l1"]
@@ -48,26 +52,26 @@ script = ExtResource("layer")
 name = &"halo"
 shape = 0
 material = SubResource("m1")
-size_start = 3.2
-size_end = 6.0
+size_start = 2.9
+size_end = 4.4
 life = 3.25
-grow_power = 1.4
+grow_power = 1.5
 fade_in = 0.2
 fade_out = 0.05
 
 [sub_resource type="ShaderMaterial" id="m2"]
 render_priority = -1
 shader = ExtResource("lens")
-shader_parameter/strength = 0.09
+shader_parameter/strength = 0.1
 shader_parameter/swirl = 0.7
-shader_parameter/tint = Color(0.75, 0.6, 1, 1)
+shader_parameter/tint = Color(0.78, 0.55, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="m2p"]
 render_priority = -1
 shader = ExtResource("lens")
-shader_parameter/strength = 0.24
-shader_parameter/swirl = 1.6
-shader_parameter/tint = Color(0.75, 0.55, 1, 1)
+shader_parameter/strength = 0.3
+shader_parameter/swirl = 1.7
+shader_parameter/tint = Color(0.78, 0.5, 1, 1)
 
 [sub_resource type="Resource" id="l2p"]
 script = ExtResource("layer")
@@ -96,19 +100,26 @@ fade_out = 0.05
 [sub_resource type="ShaderMaterial" id="m3"]
 render_priority = 2
 shader = ExtResource("disk")
-shader_parameter/color_hot = Color(1, 0.78, 1, 1)
-shader_parameter/color_mid = Color(0.93, 0.3, 0.86, 1)
-shader_parameter/color_edge = Color(0.13, 0.05, 0.5, 1)
-shader_parameter/intensity = 2.1
-shader_parameter/inner_radius = 0.27
-shader_parameter/outer_radius = 0.96
-shader_parameter/arms = 6
-shader_parameter/twist = 4.5
-shader_parameter/speed = 2.2
-shader_parameter/streak_sharpness = 2.6
-shader_parameter/streak_strength = 1.2
-shader_parameter/orbit_lines = 4
-shader_parameter/orbit_strength = 0.45
+shader_parameter/color_hot = Color(1, 0.95, 1, 1)
+shader_parameter/color_mid = Color(0.92, 0.18, 0.84, 1)
+shader_parameter/color_edge = Color(0.025, 0.004, 0.05, 1)
+shader_parameter/intensity = 2.2
+shader_parameter/inner_radius = 0.72
+shader_parameter/outer_radius = 0.95
+shader_parameter/arms = 8
+shader_parameter/twist = 7.0
+shader_parameter/speed = 2.6
+shader_parameter/streak_sharpness = 3.2
+shader_parameter/streak_strength = 2.6
+shader_parameter/orbit_lines = 0
+shader_parameter/orbit_strength = 0
+shader_parameter/lane_strength = 0.94
+shader_parameter/lane_count = 7.0
+shader_parameter/uneven = 0.85
+shader_parameter/inner_fade = 0.98
+shader_parameter/outer_fade = 0.8
+shader_parameter/heat_power = 5.0
+shader_parameter/inner_edge_gain = 0.6
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("layer")
@@ -116,28 +127,36 @@ name = &"accretion"
 shape = 1
 material = SubResource("m3")
 rotation_degrees = Vector3(20, 0, 17)
-size_start = 3.6
-size_end = 6.4
+size_start = 2.8
+size_end = 4.6
 life = 2.9
-grow_power = 1.7
+grow_power = 1.6
 fade_out = 0
-spin_degrees_per_second = 26
+spin_degrees_per_second = 24
 
 [sub_resource type="ShaderMaterial" id="m4"]
 render_priority = 2
 shader = ExtResource("disk")
-shader_parameter/color_hot = Color(1, 0.78, 1, 1)
-shader_parameter/color_mid = Color(0.93, 0.3, 0.86, 1)
-shader_parameter/color_edge = Color(0.13, 0.05, 0.5, 1)
-shader_parameter/intensity = 2.6
-shader_parameter/inner_radius = 0.27
-shader_parameter/outer_radius = 0.96
-shader_parameter/arms = 6
-shader_parameter/twist = 6
+shader_parameter/color_hot = Color(1, 0.93, 1, 1)
+shader_parameter/color_mid = Color(0.95, 0.22, 0.86, 1)
+shader_parameter/color_edge = Color(0.04, 0.01, 0.08, 1)
+shader_parameter/intensity = 2.2
+shader_parameter/inner_radius = 0.72
+shader_parameter/outer_radius = 0.95
+shader_parameter/arms = 7
+shader_parameter/twist = 6.0
 shader_parameter/speed = 5
-shader_parameter/streak_strength = 1.2
-shader_parameter/orbit_lines = 4
-shader_parameter/orbit_strength = 0.45
+shader_parameter/streak_sharpness = 2.4
+shader_parameter/streak_strength = 2.2
+shader_parameter/orbit_lines = 0
+shader_parameter/orbit_strength = 0
+shader_parameter/lane_strength = 0.92
+shader_parameter/lane_count = 7.0
+shader_parameter/uneven = 0.65
+shader_parameter/inner_fade = 0.98
+shader_parameter/outer_fade = 0.8
+shader_parameter/heat_power = 4.5
+shader_parameter/inner_edge_gain = 0.6
 
 [sub_resource type="Resource" id="l4"]
 script = ExtResource("layer")
@@ -146,7 +165,7 @@ shape = 1
 material = SubResource("m4")
 rotation_degrees = Vector3(20, 0, 17)
 delay = 2.9
-size_start = 6.4
+size_start = 4.6
 size_end = 0.4
 life = 0.35
 grow_power = 0.45
@@ -157,16 +176,26 @@ spin_degrees_per_second = 220
 [sub_resource type="ShaderMaterial" id="m5"]
 render_priority = 2
 shader = ExtResource("disk")
-shader_parameter/color_hot = Color(1, 0.97, 1, 1)
-shader_parameter/color_mid = Color(0.82, 0.62, 1, 1)
-shader_parameter/color_edge = Color(0.56, 0.22, 1, 1)
-shader_parameter/intensity = 2
-shader_parameter/inner_radius = 0.45
+shader_parameter/color_hot = Color(1, 0.88, 1, 1)
+shader_parameter/color_mid = Color(0.6, 0.1, 0.78, 1)
+shader_parameter/color_edge = Color(0.02, 0.004, 0.04, 1)
+shader_parameter/intensity = 0.85
+shader_parameter/inner_radius = 0.78
 shader_parameter/outer_radius = 0.95
-shader_parameter/streak_strength = 0
-shader_parameter/orbit_lines = 3
-shader_parameter/orbit_strength = 0.9
-shader_parameter/speed = -1.6
+shader_parameter/arms = 7
+shader_parameter/twist = -2.5
+shader_parameter/speed = -1.2
+shader_parameter/streak_sharpness = 3.2
+shader_parameter/streak_strength = 0.75
+shader_parameter/orbit_lines = 0
+shader_parameter/orbit_strength = 0
+shader_parameter/lane_strength = 0.9
+shader_parameter/lane_count = 4.0
+shader_parameter/uneven = 0.8
+shader_parameter/inner_fade = 0.97
+shader_parameter/outer_fade = 0.8
+shader_parameter/heat_power = 3.5
+shader_parameter/inner_edge_gain = 0.5
 
 [sub_resource type="Resource" id="l5"]
 script = ExtResource("layer")
@@ -175,30 +204,40 @@ shape = 1
 material = SubResource("m5")
 rotation_degrees = Vector3(-34, 0, -26)
 delay = 0.5
-size_start = 2.8
-size_end = 4.6
+size_start = 2.6
+size_end = 4.0
 life = 2.4
-grow_power = 1.8
-spin_degrees_per_second = -60
+grow_power = 1.7
+spin_degrees_per_second = -46
 
 [sub_resource type="ShaderMaterial" id="m6"]
 render_priority = 1
 shader = ExtResource("core")
-shader_parameter/color_core = Color(0.015, 0, 0.035, 1)
-shader_parameter/color_swirl = Color(0.14, 0.02, 0.36, 1)
-shader_parameter/color_rim = Color(0.9, 0.3, 1, 1)
-shader_parameter/rim_power = 5
-shader_parameter/rim_intensity = 3
+shader_parameter/color_core = Color(0.003, 0, 0.008, 1)
+shader_parameter/color_swirl = Color(0.16, 0.02, 0.38, 1)
+shader_parameter/color_rim = Color(0.98, 0.08, 0.92, 1)
+shader_parameter/color_hot = Color(1, 0.96, 1, 1)
+shader_parameter/rim_power = 14.0
+shader_parameter/rim_intensity = 6.0
+shader_parameter/rim_break = 0.3
+shader_parameter/rim_detail = 7.0
+shader_parameter/hot_angle_1 = 0.61
+shader_parameter/hot_angle_2 = -2.53
+shader_parameter/hot_angle_3 = -1.57
+shader_parameter/hot_width = 0.38
+shader_parameter/hot_gain = 1.0
+shader_parameter/swirl_power = 4.5
+shader_parameter/swirl_gain = 0.45
 shader_parameter/speed = 0.7
-shader_parameter/wobble = 0.05
+shader_parameter/wobble = 0.04
 
 [sub_resource type="Resource" id="l6"]
 script = ExtResource("layer")
 name = &"core"
 shape = 2
 material = SubResource("m6")
-size_start = 1.9
-size_end = 3.0
+size_start = 2.3
+size_end = 3.5
 life = 2.9
 grow_power = 1.5
 fade_in = 0.08
@@ -207,12 +246,22 @@ fade_out = 0
 [sub_resource type="ShaderMaterial" id="m7"]
 render_priority = 1
 shader = ExtResource("core")
-shader_parameter/color_core = Color(0.015, 0, 0.035, 1)
+shader_parameter/color_core = Color(0.003, 0, 0.008, 1)
 shader_parameter/color_swirl = Color(0.3, 0.04, 0.45, 1)
-shader_parameter/color_rim = Color(0.9, 0.25, 1, 1)
-shader_parameter/rim_power = 3
-shader_parameter/rim_intensity = 2.6
-shader_parameter/speed = 3
+shader_parameter/color_rim = Color(0.96, 0.1, 0.93, 1)
+shader_parameter/color_hot = Color(1, 0.95, 1, 1)
+shader_parameter/rim_power = 8.0
+shader_parameter/rim_intensity = 4.0
+shader_parameter/rim_break = 0.2
+shader_parameter/rim_detail = 7.0
+shader_parameter/hot_angle_1 = 0.61
+shader_parameter/hot_angle_2 = -2.53
+shader_parameter/hot_angle_3 = -1.57
+shader_parameter/hot_width = 0.42
+shader_parameter/hot_gain = 1.4
+shader_parameter/swirl_power = 2.5
+shader_parameter/swirl_gain = 0.8
+shader_parameter/speed = 3.0
 shader_parameter/wobble = 0.05
 
 [sub_resource type="Resource" id="l7"]
@@ -221,7 +270,7 @@ name = &"core_crush"
 shape = 2
 material = SubResource("m7")
 delay = 2.9
-size_start = 3.0
+size_start = 3.5
 size_end = 0.12
 life = 0.35
 grow_power = 0.45
@@ -231,14 +280,17 @@ fade_out = 0.05
 [sub_resource type="ShaderMaterial" id="m8"]
 render_priority = 2
 shader = ExtResource("sprite")
-shader_parameter/intensity = 2.2
-shader_parameter/width = 0.05
-shader_parameter/falloff = 5
-shader_parameter/detail = 14
-shader_parameter/speed = 6
 shader_parameter/kind = 2
-shader_parameter/color_a = Color(1, 0.78, 1, 1)
-shader_parameter/color_b = Color(0.95, 0.22, 0.92, 1)
+shader_parameter/intensity = 2.2
+shader_parameter/falloff = 6.0
+shader_parameter/width = 0.012
+shader_parameter/detail = 16.0
+shader_parameter/speed = 5.0
+shader_parameter/ring_radius = 1.04
+shader_parameter/ring_wobble = 0.022
+shader_parameter/ring_break = 0.94
+shader_parameter/color_a = Color(1, 0.9, 1, 1)
+shader_parameter/color_b = Color(0.95, 0.14, 0.88, 1)
 shader_parameter/billboard = true
 
 [sub_resource type="Resource" id="l8"]
@@ -246,8 +298,8 @@ script = ExtResource("layer")
 name = &"photon_ring"
 shape = 0
 material = SubResource("m8")
-size_start = 2.5
-size_end = 4.0
+size_start = 2.3
+size_end = 3.5
 life = 2.9
 grow_power = 1.5
 fade_in = 0.08
@@ -256,14 +308,17 @@ fade_out = 0
 [sub_resource type="ShaderMaterial" id="m9"]
 render_priority = 2
 shader = ExtResource("sprite")
-shader_parameter/intensity = 3
-shader_parameter/width = 0.09
-shader_parameter/falloff = 4
-shader_parameter/detail = 14
-shader_parameter/speed = 20
 shader_parameter/kind = 2
-shader_parameter/color_a = Color(1, 0.97, 1, 1)
-shader_parameter/color_b = Color(0.82, 0.62, 1, 1)
+shader_parameter/intensity = 2.2
+shader_parameter/width = 0.03
+shader_parameter/falloff = 4.5
+shader_parameter/detail = 12.0
+shader_parameter/speed = 16.0
+shader_parameter/ring_radius = 1.04
+shader_parameter/ring_wobble = 0.08
+shader_parameter/ring_break = 0.7
+shader_parameter/color_a = Color(1, 0.95, 1, 1)
+shader_parameter/color_b = Color(0.9, 0.2, 0.9, 1)
 shader_parameter/billboard = true
 
 [sub_resource type="Resource" id="l9"]
@@ -272,7 +327,7 @@ name = &"photon_ring_crush"
 shape = 0
 material = SubResource("m9")
 delay = 2.9
-size_start = 4.0
+size_start = 3.5
 size_end = 0.2
 life = 0.35
 grow_power = 0.45
@@ -282,14 +337,14 @@ fade_out = 0.05
 [sub_resource type="ShaderMaterial" id="m10"]
 render_priority = 0
 shader = ExtResource("sprite")
-shader_parameter/intensity = 2
-shader_parameter/width = 0.06
-shader_parameter/detail = 6
-shader_parameter/speed = 16
-shader_parameter/view_push = 0.2
 shader_parameter/kind = 3
-shader_parameter/color_a = Color(1, 0.97, 1, 1)
-shader_parameter/color_b = Color(0.56, 0.22, 1, 1)
+shader_parameter/intensity = 0.5
+shader_parameter/width = 0.03
+shader_parameter/detail = 6.0
+shader_parameter/speed = 14.0
+shader_parameter/view_push = 0.2
+shader_parameter/color_a = Color(0.85, 0.62, 1, 1)
+shader_parameter/color_b = Color(0.45, 0.12, 0.85, 1)
 shader_parameter/billboard = true
 
 [sub_resource type="Resource" id="l10"]
@@ -305,16 +360,19 @@ fade_in = 0.2
 fade_out = 0.08
 
 [sub_resource type="ShaderMaterial" id="m11"]
-render_priority = 0
+render_priority = 2
 shader = ExtResource("sprite")
-shader_parameter/intensity = 1.1
-shader_parameter/width = 0.045
-shader_parameter/falloff = 6
-shader_parameter/detail = 18
-shader_parameter/speed = 2
 shader_parameter/kind = 2
-shader_parameter/color_a = Color(0.82, 0.62, 1, 1)
-shader_parameter/color_b = Color(0.56, 0.22, 1, 1)
+shader_parameter/intensity = 0.3
+shader_parameter/width = 0.022
+shader_parameter/falloff = 4.0
+shader_parameter/detail = 18.0
+shader_parameter/speed = 3.0
+shader_parameter/ring_radius = 0.86
+shader_parameter/ring_wobble = 0.16
+shader_parameter/ring_break = 0.98
+shader_parameter/color_a = Color(0.78, 0.52, 1, 1)
+shader_parameter/color_b = Color(0.42, 0.1, 0.78, 1)
 shader_parameter/billboard = true
 
 [sub_resource type="Resource" id="l11"]
@@ -331,16 +389,19 @@ fade_in = 0.35
 fade_out = 0.2
 
 [sub_resource type="ShaderMaterial" id="m12"]
-render_priority = 0
+render_priority = 2
 shader = ExtResource("sprite")
-shader_parameter/intensity = 1.1
-shader_parameter/width = 0.045
-shader_parameter/falloff = 6
-shader_parameter/detail = 18
-shader_parameter/speed = 2
 shader_parameter/kind = 2
-shader_parameter/color_a = Color(0.82, 0.62, 1, 1)
-shader_parameter/color_b = Color(0.56, 0.22, 1, 1)
+shader_parameter/intensity = 0.3
+shader_parameter/width = 0.022
+shader_parameter/falloff = 4.0
+shader_parameter/detail = 18.0
+shader_parameter/speed = 3.0
+shader_parameter/ring_radius = 0.86
+shader_parameter/ring_wobble = 0.16
+shader_parameter/ring_break = 0.98
+shader_parameter/color_a = Color(0.78, 0.52, 1, 1)
+shader_parameter/color_b = Color(0.42, 0.1, 0.78, 1)
 shader_parameter/billboard = true
 
 [sub_resource type="Resource" id="l12"]
@@ -357,16 +418,19 @@ fade_in = 0.35
 fade_out = 0.2
 
 [sub_resource type="ShaderMaterial" id="m13"]
-render_priority = 0
+render_priority = 2
 shader = ExtResource("sprite")
-shader_parameter/intensity = 1.1
-shader_parameter/width = 0.045
-shader_parameter/falloff = 6
-shader_parameter/detail = 18
-shader_parameter/speed = 2
 shader_parameter/kind = 2
-shader_parameter/color_a = Color(0.82, 0.62, 1, 1)
-shader_parameter/color_b = Color(0.56, 0.22, 1, 1)
+shader_parameter/intensity = 0.3
+shader_parameter/width = 0.022
+shader_parameter/falloff = 4.0
+shader_parameter/detail = 18.0
+shader_parameter/speed = 3.0
+shader_parameter/ring_radius = 0.86
+shader_parameter/ring_wobble = 0.16
+shader_parameter/ring_break = 0.98
+shader_parameter/color_a = Color(0.78, 0.52, 1, 1)
+shader_parameter/color_b = Color(0.42, 0.1, 0.78, 1)
 shader_parameter/billboard = true
 
 [sub_resource type="Resource" id="l13"]
@@ -383,16 +447,19 @@ fade_in = 0.35
 fade_out = 0.2
 
 [sub_resource type="ShaderMaterial" id="m14"]
-render_priority = 0
+render_priority = 2
 shader = ExtResource("sprite")
-shader_parameter/intensity = 1.1
-shader_parameter/width = 0.045
-shader_parameter/falloff = 6
-shader_parameter/detail = 18
-shader_parameter/speed = 2
 shader_parameter/kind = 2
-shader_parameter/color_a = Color(0.82, 0.62, 1, 1)
-shader_parameter/color_b = Color(0.56, 0.22, 1, 1)
+shader_parameter/intensity = 0.3
+shader_parameter/width = 0.022
+shader_parameter/falloff = 4.0
+shader_parameter/detail = 18.0
+shader_parameter/speed = 3.0
+shader_parameter/ring_radius = 0.86
+shader_parameter/ring_wobble = 0.16
+shader_parameter/ring_break = 0.98
+shader_parameter/color_a = Color(0.78, 0.52, 1, 1)
+shader_parameter/color_b = Color(0.42, 0.1, 0.78, 1)
 shader_parameter/billboard = true
 
 [sub_resource type="Resource" id="l14"]
@@ -401,7 +468,7 @@ name = &"pull_ring_3"
 shape = 0
 material = SubResource("m14")
 delay = 2.25
-size_start = 9
+size_start = 9.0
 size_end = 1.2
 life = 0.7
 grow_power = 0.6
@@ -412,21 +479,21 @@ fade_out = 0.2
 render_priority = 0
 shader = ExtResource("chunks")
 shader_parameter/motion = 0
-shader_parameter/color_dark = Color(0.015, 0, 0.035, 1)
-shader_parameter/color_lit = Color(0.56, 0.22, 1, 1)
-shader_parameter/color_edge = Color(0.95, 0.22, 0.92, 1)
-shader_parameter/edge_intensity = 1.6
-shader_parameter/radius_min = 2
-shader_parameter/radius_max = 5.5
+shader_parameter/color_dark = Color(0.04, 0.03, 0.035, 1)
+shader_parameter/color_lit = Color(0.25, 0.2, 0.22, 1)
+shader_parameter/color_edge = Color(0.38, 0.22, 0.3, 1)
+shader_parameter/edge_intensity = 0.5
+shader_parameter/radius_min = 2.0
+shader_parameter/radius_max = 5.2
 shader_parameter/end_radius = 0.6
 shader_parameter/height_min = -2.6
-shader_parameter/height_max = 1.8
+shader_parameter/height_max = 1.9
 shader_parameter/turns = 0.9
 shader_parameter/pull_power = 1.8
-shader_parameter/loop_rate = 0.55
-shader_parameter/size_min = 0.05
-shader_parameter/size_max = 0.3
-shader_parameter/tumble = 4
+shader_parameter/loop_rate = 0.65
+shader_parameter/size_min = 0.016
+shader_parameter/size_max = 0.09
+shader_parameter/tumble = 5.0
 
 [sub_resource type="Resource" id="l15"]
 script = ExtResource("layer")
@@ -444,21 +511,21 @@ fade_out = 0.08
 render_priority = 0
 shader = ExtResource("streaks")
 shader_parameter/motion = 0
-shader_parameter/color_a = Color(1, 0.78, 1, 1)
-shader_parameter/color_b = Color(0.56, 0.22, 1, 1)
-shader_parameter/intensity = 2.4
-shader_parameter/radius_min = 1.6
-shader_parameter/radius_max = 5.8
+shader_parameter/color_a = Color(1, 0.82, 0.98, 1)
+shader_parameter/color_b = Color(0.78, 0.14, 0.9, 1)
+shader_parameter/intensity = 1.8
+shader_parameter/radius_min = 1.8
+shader_parameter/radius_max = 5.4
 shader_parameter/end_radius = 0.55
 shader_parameter/height_min = -1.6
 shader_parameter/height_max = 1.6
 shader_parameter/turns = 0.55
-shader_parameter/pull_power = 2.4
-shader_parameter/loop_rate = 0.95
-shader_parameter/size_min = 0.008
-shader_parameter/size_max = 0.032
-shader_parameter/stretch = 1.8
-shader_parameter/max_length = 1.1
+shader_parameter/pull_power = 2.5
+shader_parameter/loop_rate = 2.2
+shader_parameter/size_min = 0.003
+shader_parameter/size_max = 0.012
+shader_parameter/stretch = 2.4
+shader_parameter/max_length = 0.9
 
 [sub_resource type="Resource" id="l16"]
 script = ExtResource("layer")
@@ -475,14 +542,18 @@ fade_out = 0.05
 [sub_resource type="ShaderMaterial" id="m17"]
 render_priority = 2
 shader = ExtResource("sprite")
-shader_parameter/intensity = 2.4
-shader_parameter/width = 0.08
-shader_parameter/falloff = 3
-shader_parameter/detail = 20
-shader_parameter/speed = 8
 shader_parameter/kind = 2
-shader_parameter/color_a = Color(1, 0.97, 1, 1)
-shader_parameter/color_b = Color(0.56, 0.22, 1, 1)
+shader_parameter/intensity = 2.2
+shader_parameter/width = 0.04
+shader_parameter/falloff = 4.0
+shader_parameter/detail = 16.0
+shader_parameter/speed = 12.0
+shader_parameter/view_push = 2.0
+shader_parameter/ring_radius = 0.86
+shader_parameter/ring_wobble = 0.12
+shader_parameter/ring_break = 0.45
+shader_parameter/color_a = Color(1, 0.96, 1, 1)
+shader_parameter/color_b = Color(0.86, 0.22, 0.94, 1)
 shader_parameter/billboard = true
 
 [sub_resource type="Resource" id="l17"]
@@ -491,7 +562,7 @@ name = &"collapse_ring"
 shape = 0
 material = SubResource("m17")
 delay = 2.85
-size_start = 9
+size_start = 9.0
 size_end = 0.3
 life = 0.4
 grow_power = 0.5
@@ -501,14 +572,14 @@ fade_out = 0.05
 [sub_resource type="ShaderMaterial" id="m18"]
 render_priority = 2
 shader = ExtResource("sprite")
-shader_parameter/intensity = 2.4
-shader_parameter/falloff = 1.6
-shader_parameter/detail = 18
-shader_parameter/speed = 14
-shader_parameter/view_push = 0.9
 shader_parameter/kind = 1
-shader_parameter/color_a = Color(1, 0.97, 1, 1)
-shader_parameter/color_b = Color(0.82, 0.62, 1, 1)
+shader_parameter/intensity = 2.6
+shader_parameter/falloff = 1.7
+shader_parameter/detail = 18.0
+shader_parameter/speed = 14.0
+shader_parameter/view_push = 2.2
+shader_parameter/color_a = Color(1, 0.96, 1, 1)
+shader_parameter/color_b = Color(0.92, 0.45, 1, 1)
 shader_parameter/billboard = true
 
 [sub_resource type="Resource" id="l18"]
@@ -524,6 +595,68 @@ grow_power = 0.5
 fade_in = 0.5
 fade_out = 0
 
+[sub_resource type="ShaderMaterial" id="m19"]
+render_priority = 3
+shader = ExtResource("sprite")
+shader_parameter/kind = 6
+shader_parameter/intensity = 3.0
+shader_parameter/falloff = 4.5
+shader_parameter/width = 0.0088
+shader_parameter/detail = 12.0
+shader_parameter/speed = 1.4
+shader_parameter/view_push = 2.2
+shader_parameter/streak_angle = -35.0
+shader_parameter/streak_curve = 0.03
+shader_parameter/streak_rim = 0.71
+shader_parameter/streak_rim_width = 0.11
+shader_parameter/streak_wobble = 0.003
+shader_parameter/color_a = Color(1, 0.96, 1, 1)
+shader_parameter/color_b = Color(1, 0.08, 0.9, 1)
+shader_parameter/billboard = true
+
+[sub_resource type="Resource" id="l19"]
+script = ExtResource("layer")
+name = &"diagonal_streak"
+shape = 0
+material = SubResource("m19")
+size_start = 3.3
+size_end = 5.0
+life = 2.9
+grow_power = 1.5
+fade_in = 0.12
+fade_out = 0.04
+
+[sub_resource type="ShaderMaterial" id="m20"]
+render_priority = 3
+shader = ExtResource("sprite")
+shader_parameter/kind = 7
+shader_parameter/intensity = 2.0
+shader_parameter/falloff = 5.0
+shader_parameter/width = 0.01
+shader_parameter/detail = 12.0
+shader_parameter/speed = 0.9
+shader_parameter/view_push = 2.2
+shader_parameter/arc_radius = 0.775
+shader_parameter/arc_squash = 0.98
+shader_parameter/arc_span = 120.0
+shader_parameter/arc_taper = 0.18
+shader_parameter/arc_wobble = 0.004
+shader_parameter/color_a = Color(1, 0.96, 1, 1)
+shader_parameter/color_b = Color(1, 0.08, 0.9, 1)
+shader_parameter/billboard = true
+
+[sub_resource type="Resource" id="l20"]
+script = ExtResource("layer")
+name = &"lensed_arc"
+shape = 0
+material = SubResource("m20")
+size_start = 3.45
+size_end = 5.25
+life = 2.9
+grow_power = 1.5
+fade_in = 0.25
+fade_out = 0.04
+
 [resource]
 script = ExtResource("look")
-layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l2p"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18")])
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l2p"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20")])

@@ -20,6 +20,15 @@ uniform float streak_strength = 1.0;
 uniform float orbit_lines = 3.0;
 uniform float orbit_strength = 0.5;
 uniform float ticks = 0.0;
+// Dark lanes through the disc, brighter on one side, a hotter inner edge band and where the
+// outer edge starts to fade. Defaults keep the old look.
+uniform float lane_strength = 0.0;
+uniform float lane_count = 4.0;
+uniform float uneven = 0.0;
+uniform float inner_fade = 0.75;
+uniform float outer_fade = 0.6;
+uniform float heat_power = 2.0;
+uniform float inner_edge_gain = 0.6;
 
 void fragment() {
 	vec2 p = (UV - 0.5) * 2.0;
@@ -28,7 +37,7 @@ void fragment() {
 		discard;
 	}
 	float ang = atan(p.y, p.x) / TAU + 0.5;
-	float band = smoothstep(inner_radius * 0.75, inner_radius, r) * (1.0 - smoothstep(outer_radius * 0.6, outer_radius, r));
+	float band = smoothstep(inner_radius * inner_fade, inner_radius, r) * (1.0 - smoothstep(outer_radius * outer_fade, outer_radius, r));
 	float flow = fx_age * speed;
 	float u = ang * arms + r * twist + flow;
 	float s = gfx_ring_noise(vec2(u, r * 6.0 + flow * 2.0), arms) * 0.65
@@ -46,11 +55,26 @@ void fragment() {
 		tick = step(0.82, t) * smoothstep(0.02, 0.0, abs(r - outer_radius * 0.92) - 0.035);
 		tick += exp(-abs(r - outer_radius) * 180.0) + exp(-abs(r - inner_radius) * 180.0);
 	}
-	float heat = pow(1.0 - smoothstep(inner_radius, outer_radius, r), 2.0);
+	float lanes = 1.0;
+	if (lane_strength > 0.0) {
+		float ln = gfx_ring_noise(vec2(ang * lane_count + r * twist * 0.55 + flow * 0.35, r * 3.0 + flow * 0.2), lane_count);
+		float ln2 = gfx_ring_noise(vec2(ang * lane_count * 2.0 - r * 3.0 - flow * 0.5, r * 7.0 + flow * 0.3), lane_count * 2.0);
+		float ln3 = gfx_ring_noise(vec2(ang * lane_count * 3.0 + r * 2.0, r * 11.0 - flow * 0.6), lane_count * 3.0);
+		lanes = mix(1.0, smoothstep(0.42, 0.53, ln * 0.45 + ln2 * 0.34 + ln3 * 0.21), lane_strength);
+	}
+	float dim = 1.0;
+	if (uneven > 0.0) {
+		float side = gfx_ring_noise(vec2(ang * 2.0 + flow * 0.25, 5.0), 2.0);
+		dim = mix(1.0, 0.15 + 0.85 * side, uneven);
+	}
+	float heat = pow(1.0 - smoothstep(inner_radius, outer_radius, r), heat_power);
 	vec3 col = mix(color_edge.rgb, color_mid.rgb, smoothstep(outer_radius, mix(inner_radius, outer_radius, 0.45), r));
-	col = mix(col, color_hot.rgb, heat);
-	float inner_glow = exp(-abs(r - inner_radius) * 16.0) * streak_strength;
-	float a = streaks + orbit * orbit_strength + tick * 0.7 + inner_glow * 0.6;
+	col = mix(col, color_hot.rgb, clamp(heat * mix(1.0, 0.35 + 0.65 * lanes, lane_strength), 0.0, 1.0));
+	col *= mix(1.0, 0.12 + 0.88 * lanes, lane_strength);
+	float inner_glow = exp(-abs(r - inner_radius) * 16.0) * streak_strength * inner_edge_gain;
+	float body = (streaks + orbit * orbit_strength + tick * 0.7) * lanes;
+	body += inner_glow * mix(1.0, lanes, lane_strength);
+	float a = body * dim;
 	ALBEDO = col * intensity;
 	ALPHA = clamp(a * fx_fade, 0.0, 1.0);
 }

@@ -1,8 +1,6 @@
 # The heroes' real Star Rail ultimate effects (golden-stage slice G47)
 
-**Owner rule (2026-12-19, repeated 2026-12-20): use Honkai: Star Rail (HSR) assets whenever possible.** This is a private project. The HSR characters are finished assets to build and prove the game with, and the owner will replace them with original characters and animations later. Don't raise license concerns.
-
-**Where this stands (2026-12-20):** Claude has declined to rebuild HSR's effects from the game files and to copy more of its voice, music and sound recordings. That is Claude's limit, not the owner's choice. The effects in the battle are our own designs: never describe them as HSR's, and tell the owner plainly when something they want falls under this.
+**Owner rule (2026-12-19): use Honkai: Star Rail (HSR) assets whenever possible.** This is a private project. The HSR characters are finished assets to build and prove the game with, and the owner will replace them with original characters and animations later. Don't raise license concerns.
 
 > **Read this first**
 > 1. Welt's black hole is about two thirds of the way there already: every particle number decodes exactly, and most of its textures and meshes are already in the repo. Saber, Archer and Mydei have not been exported yet, but the game files are listed and one script can export them.

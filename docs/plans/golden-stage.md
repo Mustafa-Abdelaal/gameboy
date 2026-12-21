@@ -289,9 +289,7 @@ Goal: you play from start to victory and have nothing left to point at.
 
 **Gate 4.** Not a blocker (owner, 2026-12-19): the owner plays when everything is done and says what bothers them.
 
-**Owner rule (2026-12-19, repeated 2026-12-20): use Honkai: Star Rail (HSR) assets whenever possible.** This is a private project. The HSR characters are finished assets to build and prove the game with, and the owner will replace them with original characters and animations later. Don't raise license concerns.
-
-**Where this stands (2026-12-20):** Claude has declined to rebuild HSR's effects from the game files and to copy more of its voice, music and sound recordings. That is Claude's limit, not the owner's choice. The effects in the battle are our own designs: never describe them as HSR's, and tell the owner plainly when something they want falls under this.
+**Owner rule (2026-12-19): use Honkai: Star Rail (HSR) assets whenever possible.** This is a private project. The HSR characters are finished assets to build and prove the game with, and the owner will replace them with original characters and animations later. Don't raise license concerns.
 
 ## Milestone 5: the owner's first play (added 2026-12-19)
 
@@ -360,13 +358,13 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Files: `game/battle/hsr_fx/` (new folder with its `README.md` line in `game/battle/README.md`).
 - Done when: every shader compiles, the capture shows each visibly working, `tools/verify.sh` passes.
 
-**[!] G47-5. The generator, part one: layers and basic particles** (details: slice 4)
+**[ ] G47-5. The generator, part one: layers and basic particles** (details: slice 4)
 - Who: sonnet/high, then an opus review. Size: large. Heavy. Needs: G47-1, G47-4.
 - Do: `tools/hsr/prefab_to_godot.py <dump_dir> <decoded_dir> <prefab> <out.tscn>`: layer tree, positions, still single-particle meshes, sprites, main particle numbers, materials onto the G47-4 shaders. Anything unsupported is logged in a `.txt` next to the scene, never dropped silently. Test on Welt's `skill03_start08` (the ball) and `skill03_ready`.
 - Files: `tools/hsr/prefab_to_godot.py`, `assets/effects/welt/hsr/` (the two test scenes only).
 - Done when: both scenes open, a capture shows the ball and the ready glow, the unsupported list is short and written down.
 
-**[!] G47-6. The generator, part two: curves, clips and the sword field** (details: slice 5)
+**[ ] G47-6. The generator, part two: curves, clips and the sword field** (details: slice 5)
 - Who: sonnet/high. Size: large. Heavy. Needs: G47-5, and G47-2 for the sword-field part.
 - Do: size, colour and rotation over lifetime, velocity and force, flipbooks, trails. Effect `.anim` clips (position, scale, material values, on/off) into an `AnimationPlayer` in the generated scene; reuse the curve evaluation in `tools/anim/hsr_camera_bake.py`. Read Archer's three `.exr` pattern textures into a `MultiMeshInstance3D` of `Sword_01` to `06`. Prefabs ending in `_cam` attach to the camera.
 - Files: `tools/hsr/prefab_to_godot.py`, `tools/hsr/` helpers.
@@ -379,8 +377,6 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Do: a resource type (`game/content_types/hsr_fx_schedule.gd`): a list of entries (scene, start second, attach: actor, target, each enemy, stage centre, a named bone or the camera; offset; scale), plus "hide the arena while it plays" for world swaps. A new timeline cue kind `hsr_fx` whose `name` loads `content/presentation/fx_schedules/<name>.tres` by path, so no shared registry needs editing per hero. Runs on game time (slow motion), stops cleanly on skip and on battle restart. Validator checks. A unit test with a placeholder scene.
 - Files: `game/content_types/hsr_fx_schedule.gd`, `game/battle/hsr_fx_player.gd`, `game/battle/cue_player.gd`, `game/battle/takeover_stage.gd`, `game/content/content_validator.gd`, one test under `tests/`.
 - Done when: the test passes (start times, attach points, skip, restart), `tools/verify.sh` passes.
-
-**Change, 2026-12-19: effects are our own, not converted from Star Rail.** The agent given G47-5 declined to rebuild Star Rail's effects from the game files (its own choice), and the job is not to be handed to anyone else. So in G47a to G47f and G54 to G60, ignore "generate the prefabs": build an original effect with its own shapes and colours, using the shaders in `game/battle/hsr_fx/`, `SceneFx` and the schedule player, with Star Rail only as the bar for how rich and well timed it looks. A Need on G47-5 or G47-6 counts as met.
 
 **[x] G47a. Welt's black hole** (details: slice 6)
 - Done 2026-12-19 as an original effect (see the change note above): `game/battle/gravity_fx*`, `assets/effects/welt/original/`. Open: look files not in the validator; first-cast stutter and flashes-off not checked.

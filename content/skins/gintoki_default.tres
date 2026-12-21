@@ -13,3 +13,6 @@ anim_idle = &"custom/Idle"
 anim_attack = &"custom/Slash"
 anim_hit = &"custom/Hit"
 anim_defeat = &"custom/Defeat"
+move_anims = {
+&"gintoki_basic": [&"imported/Shared_saber_basic"]
+}

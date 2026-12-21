@@ -19,48 +19,45 @@
       "kind": "hero",
       "moments": {
         "idle": {
-          "clip": "custom/Idle",
+          "clip": "imported/Shared_welt_idle",
           "via": "anim_idle",
-          "status": "own"
+          "status": "unknown"
         },
         "basic": {
-          "clip": "custom/Slash",
-          "via": "anim_attack",
-          "status": "own"
+          "clip": "imported/Shared_welt_basic",
+          "via": "move alice_basic",
+          "status": "unknown"
         },
         "light": {
-          "clip": "custom/Slash",
-          "via": "anim_attack",
-          "status": "same",
-          "same_as": "basic"
+          "clip": "imported/Shared_welt_light",
+          "via": "move alice_light",
+          "status": "unknown"
         },
         "heavy": {
-          "clip": "custom/Slash",
-          "via": "anim_attack",
-          "status": "same",
-          "same_as": "basic"
+          "clip": "imported/Shared_stock_spell_cast",
+          "via": "move alice_heavy",
+          "status": "borrowed",
+          "from": "stock library"
         },
         "ultimate": {
-          "clip": "",
-          "via": "anim_ultimate",
-          "status": "missing"
+          "clip": "imported/Shared_welt_ultimate",
+          "via": "move alice_ultimate",
+          "status": "unknown"
         },
         "hit": {
-          "clip": "custom/Hit",
+          "clip": "imported/Shared_welt_light_hit",
           "via": "anim_hit",
-          "status": "own"
+          "status": "unknown"
         },
         "hit_heavy": {
-          "clip": "",
-          "via": "",
-          "status": "missing",
-          "note": "no slot, no clip"
+          "clip": "imported/Shared_welt_heavy_hit",
+          "via": "moments.heavy_hit",
+          "status": "unknown"
         },
         "stun": {
-          "clip": "",
-          "via": "",
-          "status": "missing",
-          "note": "no slot, no clip"
+          "clip": "imported/Shared_welt_stagger_start",
+          "via": "moments.stagger_start",
+          "status": "unknown"
         },
         "ready": {
           "clip": "",
@@ -69,20 +66,14 @@
           "note": "no slot, no clip"
         },
         "death": {
-          "clip": "custom/Defeat",
+          "clip": "imported/Shared_welt_defeat",
           "via": "anim_defeat",
-          "status": "own"
+          "status": "unknown"
         }
       },
-      "shared_clips": {
-        "custom/Slash": [
-          "basic",
-          "light",
-          "heavy"
-        ]
-      },
+      "shared_clips": {},
       "other_moves": {},
-      "library_clips": 40,
+      "library_clips": 52,
       "unused_clips": [
         "imported/Dance_SenteMais_1",
         "imported/Dance_SenteMais_2",
@@ -125,14 +116,12 @@
         "stock/Stock_Victory_Idle_2",
         "stock/Stock_Withdrawing_Sword"
       ],
-      "clips_without_hit_marks": [
-        "custom/Slash"
-      ],
+      "clips_without_hit_marks": [],
       "toon": {
         "present": false
       },
       "face": false,
-      "cloth": false,
+      "cloth": true,
       "weapon": false,
       "sounds": {
         "present": false,
@@ -147,8 +136,6 @@
         "move_styles": 0
       },
       "problems": [
-        "Slash shared by basic, light, heavy",
-        "no clip: ultimate",
         "40 unused clip(s)"
       ]
     },
@@ -1117,6 +1104,113 @@
       },
       "problems": [
         "no clip: basic,light,heavy,ultimate"
+      ]
+    },
+    {
+      "id": "gilgamesh_default",
+      "character": "gilgamesh",
+      "model": "assets/characters/gilgamesh/gilgamesh_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Ani_StandBy",
+          "via": "anim_idle",
+          "status": "own"
+        },
+        "basic": {
+          "clip": "imported/Ani_Skill01",
+          "via": "move gilgamesh_basic",
+          "status": "own"
+        },
+        "light": {
+          "clip": "imported/Ani_MazeAttack01",
+          "via": "move gilgamesh_light",
+          "status": "own"
+        },
+        "heavy": {
+          "clip": "imported/Ani_Skill02",
+          "via": "move gilgamesh_heavy",
+          "status": "own"
+        },
+        "ultimate": {
+          "clip": "imported/Ani_Skill03",
+          "via": "move gilgamesh_ultimate",
+          "status": "own"
+        },
+        "hit": {
+          "clip": "imported/Ani_Hit_L",
+          "via": "anim_hit",
+          "status": "own"
+        },
+        "hit_heavy": {
+          "clip": "imported/Ani_Hit_H",
+          "via": "moments.heavy_hit",
+          "status": "own"
+        },
+        "stun": {
+          "clip": "imported/Ani_State_Stun",
+          "via": "moments.stagger_start",
+          "status": "own"
+        },
+        "ready": {
+          "clip": "",
+          "via": "",
+          "status": "missing",
+          "note": "no slot plays it; library has imported/Ani_Skill02_Ready, imported/Ani_Skill02_Ready_Loop, imported/Ani_Skill03_Ready"
+        },
+        "death": {
+          "clip": "imported/Ani_Die",
+          "via": "anim_defeat",
+          "status": "own"
+        }
+      },
+      "shared_clips": {
+        "imported/Ani_Skill02": [
+          "heavy",
+          "signature"
+        ]
+      },
+      "other_moves": {
+        "gilgamesh_assist": [
+          "imported/Ani_MazeSkill01"
+        ],
+        "gilgamesh_signature": [
+          "imported/Ani_Skill02"
+        ]
+      },
+      "library_clips": 20,
+      "unused_clips": [
+        "imported/Ani_Die_Loop",
+        "imported/Ani_Hit_Stun",
+        "imported/Ani_PassiveSkill_Combo",
+        "imported/Ani_Skill02_Ready",
+        "imported/Ani_Skill02_Ready_Loop",
+        "imported/Ani_Skill03_Ready"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": true,
+        "face_surface": true,
+        "surfaces": 5
+      },
+      "face": true,
+      "cloth": true,
+      "weapon": true,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "Ani_Skill02 shared by heavy, signature",
+        "6 unused clip(s)"
       ]
     },
     {
@@ -2343,15 +2437,17 @@
           "imported/Ani_MazeSkill01"
         ],
         "mydei_signature": [
-          "imported/Ani_Passive"
+          "imported/Ani_Strike"
         ],
         "mydei_support": [
           "imported/Ani_Skill01_Ready"
         ]
       },
-      "library_clips": 17,
+      "library_clips": 18,
       "unused_clips": [
-        "imported/Ani_Hit_Stun"
+        "imported/Ani_Hit_Stun",
+        "imported/Ani_Passive",
+        "imported/Ani_Skill21"
       ],
       "clips_without_hit_marks": [],
       "toon": {
@@ -2375,7 +2471,7 @@
         "move_styles": 0
       },
       "problems": [
-        "1 unused clip(s)"
+        "3 unused clip(s)"
       ]
     },
     {
@@ -3777,7 +3873,7 @@
       "effects": {
         "present": true,
         "default_style": false,
-        "move_styles": 1
+        "move_styles": 3
       },
       "problems": [
         "ultimate: clip not in pipeline/welt/clips.json",
