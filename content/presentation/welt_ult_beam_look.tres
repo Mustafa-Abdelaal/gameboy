@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_25.png" id="r0"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"beam_halo"
+color = Color(1.0, 0.118, 0.541, 1.0)
+brightness = 0.7
+size_start = 0.05
+size_end = 0.06
+ring_edge_soft = 1.0
+shape = 6
+life = 1.15
+peak = 0.06
+hold_until = 0.95
+grow_power = 1.0
+offset = Vector3(0.0, -1.1, 0.0)
+column_height = 1.15
+column_fade_from = 0.35
+rotation_degrees = Vector3(180.0, 0.0, 0.0)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"beam_edge"
+color = Color(1.0, 0.55, 0.8, 1.0)
+brightness = 0.8
+size_start = 0.02
+size_end = 0.024
+ring_edge_soft = 0.8
+shape = 6
+life = 1.15
+peak = 0.06
+hold_until = 0.95
+grow_power = 1.0
+offset = Vector3(0.0, -1.1, 0.0)
+column_height = 1.15
+column_fade_from = 0.35
+rotation_degrees = Vector3(180.0, 0.0, 0.0)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"hand_glow"
+texture = ExtResource("r0")
+texture_channel = 0
+color = Color(1.0, 0.118, 0.541, 1.0)
+brightness = 0.8
+billboard_scales = true
+size_start = 0.35
+size_end = 0.55
+life = 1.15
+peak = 0.15
+hold_until = 0.9
+grow_power = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_beam"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])

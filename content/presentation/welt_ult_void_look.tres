@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Aura_82.png" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_25.png" id="r1"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"black"
+additive = false
+color = Color(0.006, 0.002, 0.012, 1.0)
+size_start = 60.0
+size_end = 60.0
+life = 7.07
+peak = 0.001
+hold_until = 1.0
+offset = Vector3(0.0, 0.0, -14.0)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"red_haze"
+texture = ExtResource("r0")
+texture_channel = 2
+color = Color(0.55, 0.03, 0.22, 1.0)
+brightness = 0.12
+size_start = 34.0
+size_end = 36.0
+life = 7.07
+peak = 0.001
+hold_until = 1.0
+mask_edge_fade = 0.3
+offset = Vector3(0.0, 0.0, -13.5)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"tiny_stars"
+texture = ExtResource("r1")
+texture_channel = 0
+shape = 3
+color = Color(0.8, 0.75, 1.0, 1.0)
+brightness = 0.9
+life = 7.07
+spark_count = 260
+spark_speed = 0.02
+spark_size = 0.035
+spark_damping_min_share = 0.0
+spark_damping_max_share = 0.0
+spark_gravity = 0.0
+spark_emit_radius = 12.0
+offset = Vector3(0.0, 0.0, -13.0)
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"red_motes"
+texture = ExtResource("r1")
+texture_channel = 0
+shape = 3
+color = Color(1.0, 0.12, 0.3, 1.0)
+brightness = 2.2
+life = 7.07
+spark_count = 70
+spark_speed = 0.25
+spark_size = 0.03
+spark_damping_min_share = 0.0
+spark_damping_max_share = 0.0
+spark_gravity = -0.03
+spark_emit_radius = 3.5
+offset = Vector3(0.0, 0.0, -4.0)
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"violet_motes"
+texture = ExtResource("r1")
+texture_channel = 0
+shape = 3
+color = Color(0.7, 0.2, 1.0, 1.0)
+brightness = 2.0
+life = 7.07
+spark_count = 60
+spark_speed = 0.2
+spark_size = 0.035
+spark_damping_min_share = 0.0
+spark_damping_max_share = 0.0
+spark_gravity = -0.02
+spark_emit_radius = 4.0
+offset = Vector3(0.0, 0.0, -5.0)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_void"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4")])

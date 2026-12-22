@@ -4,5 +4,6 @@
 [ext_resource type="Resource" path="res://content/presentation/welt_ult_bolts_look.tres" id="2"]
 
 [node name="WeltUltBolts" type="Node3D"]
+rotation = Vector3(0, 0, 1.2)
 script = ExtResource("1")
 look = ExtResource("2")

@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_void.tscn" id="void"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_bolts.tscn" id="bolts"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_cane_arcs.tscn" id="cane_arcs"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_beam.tscn" id="beam"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_tendrils.tscn" id="tendrils"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_curtain.tscn" id="curtain"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("void")
+start = 0.0
+seconds = 7.07
+attach = 5
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("bolts")
+start = 0.0
+seconds = 1.12
+attach = 7
+scale = 1.2
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+scene = ExtResource("cane_arcs")
+start = 0.0
+seconds = 1.12
+attach = 7
+
+[sub_resource type="Resource" id="e_beam"]
+script = ExtResource("entry")
+scene = ExtResource("beam")
+start = 0.0
+seconds = 1.12
+attach = 7
+
+[sub_resource type="Resource" id="e_tendrils"]
+script = ExtResource("entry")
+scene = ExtResource("tendrils")
+start = 0.05
+seconds = 1.07
+attach = 5
+offset = Vector3(0.1, 0, -1.5)
+
+[sub_resource type="Resource" id="e_curtain"]
+script = ExtResource("entry")
+scene = ExtResource("curtain")
+start = 4.77
+seconds = 0.55
+attach = 5
+offset = Vector3(0, 0, -8)
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e_beam"), SubResource("e_tendrils"), SubResource("e_curtain")])
+hide_arena = true

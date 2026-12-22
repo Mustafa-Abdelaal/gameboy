@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_smear.tscn" id="smear"]
+
+[sub_resource type="Resource" id="e_smear"]
+script = ExtResource("entry")
+scene = ExtResource("smear")
+start = 0.0
+seconds = 1.28
+attach = 5
+offset = Vector3(-0.67, -0.2, -2.6)
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e_smear")])

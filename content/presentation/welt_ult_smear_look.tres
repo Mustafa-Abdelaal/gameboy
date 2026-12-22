@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Trail_99.png" id="r0"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"smear_low"
+texture = ExtResource("r0")
+texture_channel = 0
+color = Color(1.0, 0.118, 0.541, 1.0)
+brightness = 0.9
+size_start = 1.5
+size_end = 1.7249999999999999
+delay = 0.0
+life = 1.4
+peak = 0.25
+hold_until = 0.95
+grow_power = 1.0
+squash = Vector3(1.0, 0.45, 1.0)
+mask_edge_fade = 0.35
+scroll = Vector2(0.8, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 8)
+offset = Vector3(-0.25, -0.12, 0.3)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"smear_hand"
+texture = ExtResource("r0")
+texture_channel = 0
+color = Color(1.0, 0.118, 0.541, 1.0)
+brightness = 0.7
+size_start = 0.45
+size_end = 0.55
+delay = 0.0
+life = 1.4
+peak = 0.25
+hold_until = 0.95
+grow_power = 1.0
+squash = Vector3(1.0, 0.4, 1.0)
+mask_edge_fade = 0.35
+scroll = Vector2(1.1, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -25)
+offset = Vector3(0.3, -0.12, 0.2)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"smear_back"
+texture = ExtResource("r0")
+texture_channel = 0
+color = Color(1.0, 0.118, 0.541, 1.0)
+brightness = 0.6
+size_start = 1.6
+size_end = 1.8399999999999999
+delay = 0.0
+life = 1.4
+peak = 0.25
+hold_until = 0.95
+grow_power = 1.0
+squash = Vector3(1.0, 0.35, 1.0)
+mask_edge_fade = 0.35
+scroll = Vector2(0.6, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -6)
+offset = Vector3(-0.35, 0.05, -0.5)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_smear"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])

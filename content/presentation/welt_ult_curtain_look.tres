@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"curtain"
+additive = false
+color = Color(0.006, 0.002, 0.012, 1.0)
+size_start = 40.0
+size_end = 40.0
+life = 0.6
+peak = 0.001
+hold_until = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_curtain"
+layers = Array[ExtResource("2")]([SubResource("l0")])

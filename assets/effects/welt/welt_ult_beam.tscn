@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/battle/scene_fx.gd" id="1"]
+[ext_resource type="Resource" path="res://content/presentation/welt_ult_beam_look.tres" id="2"]
+
+[node name="WeltUltBeam" type="Node3D"]
+script = ExtResource("1")
+look = ExtResource("2")
+
+[node name="HandLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+light_color = Color(1, 0.118, 0.541, 1)
+light_energy = 1.1
+omni_range = 2.2
