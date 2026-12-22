@@ -10,8 +10,15 @@ These are real game movements moved onto Gintoki. Play one as `imported/<name>`.
 | `HSR_TwoSword_String` | Two swords (katana right, bokuto left): swings, a turn, a low lunge that holds | 1.90 | Heavy attack hits | Good. In the last lunge the katana hangs a bit lower than the original |
 | `HSR_Sword_RaiseWide` | Stands on one leg, both swords spread wide, held still | 1.00 | Heavy attack wind-up hold | Good |
 | `HSR_AfterCut` | Sword comes down, he stands half turned away, blade low | 1.60 | Pose after the cut (light attack) | Good |
-| `HSR_Resheath` | Stands still with the katana held out to the side | 1.05 | Calm sword-out stand | Does NOT show sheathing. The original holds a sheathed sword in the hand; Gintoki's sheath stays on his hip |
-| `HSR_Guard_Push` | Stands upright, right hand raised at the chest, both swords on the hip | 0.50 | Nothing yet | Does NOT read as a guard push: the hands never reach the sword. Make this beat with a recipe instead |
+
+## Do NOT use these (the name is wrong)
+
+They are in `gintoki_imported.res`, but do not show what they are called. Make the beat with a recipe.
+
+- `HSR_Resheath`: no sheathing happens. He only stands with the katana held out to the side.
+- `HSR_Guard_Push`: no guard push. His right hand goes to his chest and never reaches the sword.
+
+To use a clip as one part of a move, write `{"clip": "imported/<name>"}` in a `.move.json` (SKILL.md).
 
 The black trousers sometimes poke through the white robe. That is the model, not the clip.
 

@@ -457,7 +457,7 @@ static func load_all_recipes(model_path: String = "") -> Dictionary:
 		if d == null:
 			continue
 		for f in d.get_files():
-			if f.ends_with(".json"):
+			if f.ends_with(".json") and not f.ends_with(".move.json"):  # .move.json joins clips (move.sh)
 				var r: Variant = load_json(dir + f)
 				if r != null:
 					out[String(r.get("name", f.get_basename()))] = r

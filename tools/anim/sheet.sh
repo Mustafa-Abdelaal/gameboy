@@ -14,6 +14,7 @@ fi
 res_path() { case "$1" in res://*) echo "$1";; *) echo "res://${1#"$ROOT"/}";; esac; }
 MODEL="$(res_path "$1")"; LIB="$(res_path "$2")"; CLIP="$3"; OUT="$4"
 FRAMES="${5:-8}"; VIEWS="${6:-front,side}"; EXTRA=("${@:7}")
+OUT="${OUT#res://}"; [[ "$OUT" = /* ]] || OUT="$PWD/$OUT"
 mkdir -p "$(dirname "$OUT")"
 OUT_ABS="$(cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")"
 # Invisible route (virtual display), so no window ever opens on the desktop.

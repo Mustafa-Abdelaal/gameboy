@@ -138,6 +138,7 @@ func _run() -> void:
 			var img := vp.get_texture().get_image()
 			img.convert(Image.FORMAT_RGB8)
 			sheet.blit_rect(img, Rect2i(Vector2i.ZERO, CELL), Vector2i(f * CELL.x, v * CELL.y))
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out.get_base_dir()))
 	var err := sheet.save_png(out)
 	print("sheet ", out, " err=", err, " len=", anim.length)
 	quit(0 if err == OK else 1)

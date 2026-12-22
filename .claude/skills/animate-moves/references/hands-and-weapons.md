@@ -12,7 +12,9 @@ a guard). Do not guess arm angles for that. Full format: `docs/pipeline/authorin
   minus**), y = up, z = forward.
 - `R_HandPos`, `L_HandPos`: where the fist is. Key `[time, "anchor", x, y, z, "ease"]`.
 - `R_Blade`, `L_Blade`: which way the weapon points, grip to tip. Key `[time, x, y, z, "ease"]`.
-- `"free"` instead of numbers (`[time, "free"]`): the arm goes back to its angle channels.
+- `"free"` instead of numbers (`[time, "free"]`): from this time, stop placing the hand. The arm goes
+  back to what its `UpperArm` / `LowerArm` lines say; with no such lines it hangs at the side as in the
+  standing pose. Use it as the last key to let go. Every recipe starts and ends "free" by itself.
 - **Weapons block**: the `"weapons"` part of a recipe. It says where each sword is:
   `[time, "place", metres the blade is slid out of the sheath]`.
 

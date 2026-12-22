@@ -1,186 +1,132 @@
 ---
 name: animate-moves
-description: Animate every move on a character's moves sheet (pipeline/<id>/moves.md), one by one, with fixed steps a small model can follow - use a prepared real clip, else a template or a hand-written recipe (hands and swords placed by position), else mark it missing; lint, build, check numbers and pictures, connect it, report. Use for "animate these moves", "animate the moves sheet for X", or after the owner writes new moves for a character.
+description: Animate every move on a character's moves sheet (pipeline/<id>/moves.md), one by one, with two safe commands a small model can follow (tools/anim/move.sh try and keep) - use a prepared real clip, else a template or a hand-written recipe, join parts, else mark it missing; check numbers and pictures, keep, connect to the skin, report. Use for "animate these moves", "animate the moves sheet for X", or after the owner writes new moves for a character.
 ---
 
 # animate-moves
 
-Turn a list of described moves into animations. Follow the steps in order. **Do not invent
-numbers**: they come from a template or from the files in `references/`.
+Turn described moves into animations. Do the steps in order. **Do not invent numbers**: copy them
+from a template or from the files in `references/`.
 
-## Words used here (once)
+## Words (once)
 
-- **Clip**: one saved animation. **Frame**: one picture; we count 60 per second.
-- **Key**: the pose of one body part at one time. **Recipe**: a small JSON file listing keys.
-- **Template**: a ready recipe you copy and change. **Ease**: how speed changes on the way to a key.
-- **Library**: the file that holds a character's clips. **Lint**: a script that lists a recipe's faults.
-- **Strip**: one picture showing several moments of a clip side by side.
-- **Bind**: tell the game which clip plays for which move.
-- **Moment**: when a move plays (`basic`, `light_hit`, `victory` and so on).
+- **Clip**: one saved animation. **Recipe**: a small JSON file that lists poses at times.
+- **Key**: one body part's pose at one time. **Template**: a ready recipe you copy and change.
+- **Join file**: `<Name>.move.json`, which plays several clips one after another.
+- **Blend**: the short smooth change from one part to the next. **Pop**: a sudden visible jump.
+- **Library**: the file holding a character's clips. **Lint**: a script that lists a recipe's faults.
+- **Moment**: when a move plays: `idle basic light heavy ultimate light_hit heavy_hit stagger_start
+  stagger_loop stagger_recover revive defeat victory entrance ready`. `light` is the character's
+  skill, `heavy` the stronger one.
 
-## Rules
+## Never
 
-- Run commands from the repo folder, one Godot command at a time.
-- Never touch anything named `kiana`. Never commit or push. Never edit a template, a general
-  recipe in `tools/anim/recipes/` or another character's files.
-- At most **3 fix rounds** per move. Then report it as "needs the owner".
+- Never run `build_library.gd`, `join_clips.gd`, `tools/pipeline.sh wire`, or `tools/pipeline.sh
+  anims` on a character that already has `<id>_anims.res`. They delete clips or rewrite the skin.
+  `move.sh` is the only way you build or save.
+- Never touch anything named `kiana`. Never commit or push.
+- Never edit a template, anything in `tools/anim/recipes/`, or another character's files.
+- Never run two `move.sh` or Godot commands at once.
 
-## Input: the moves sheet `pipeline/<id>/moves.md`
-
-One line per move: `- <Name> | <moment> | <plain description>`. A "Beats" part below may list
-each move step by step. `<Name>` is unique (letters, numbers, `_`). Moments: `idle basic light
-heavy ultimate light_hit heavy_hit stagger_start stagger_loop stagger_recover revive defeat
-victory entrance ready`. In this game `light` is the character's skill and `heavy` the stronger one.
-
-Before the first move, check that `assets/characters/<id>/<id>_model.tscn` exists. If not, stop
-and report that the character has not been imported.
-
-## Parts and source order
-
-A move may be **several parts** (a stance, a draw, a still pose, a sheathe). Split it by its
-beats. For **each part** take the first source that works: **(a)**, else **(b)**, else **(c)**.
-Note which part came from where.
-
-**Battle work is not yours.** Vanishing, dashing or appearing behind the enemy, moving back home,
-hit effects (cut lines, flashes, sparks, sound) and hit timing belong to the battle code.
-Animate only what the body and weapons do, standing in place, and list the rest in the report.
-
-### (a) A prepared real clip
-
-A real clip is an animation taken from a finished game. Look in this order:
-
-1. [real-clips](references/real-clips.md): if it lists a clip for this part, follow its steps.
-2. The shared move library (finished clips any character can use). Take one only if the name
-   clearly matches: same action, same weapon.
+## The two commands
 
 ```
-tools/anim/apply_move_set.sh --list --moment <moment>
-tools/anim/apply_move_set.sh <id> <moment>=<move id>            # trial only, writes nothing
-tools/anim/apply_move_set.sh <id> <moment>=<move id> --write    # writes the clip and binds it
-tools/anim/motion_meter.sh <id>
-tools/anim/sheet.sh assets/characters/<id>/<id>_model.tscn assets/characters/<id>/<id>_imported.res Shared_<move id> pipeline/<id>/work/sheets/Shared_<move id>.png 8 front,side
+tools/anim/move.sh <id> try <Name> --moment <moment>   # checks and pictures; saves nothing
+tools/anim/move.sh <id> keep <Name>                    # only after PASS and good pictures
 ```
 
-Motion meter exit code: 0 good, 1 fault, 2 could not run. Then do step 4 (look). Real clips are
-not edited; if it looks wrong, go to (b).
+`try` takes 3 to 6 minutes. Use a 600000 ms Bash timeout. If it goes to the background, wait for the
+notice; do not start it again. It prints PASS or FAIL, then `FIX` lines (must fix, each says how),
+`LOOK` lines (check that moment in the pictures), and two PNG paths.
 
-### (b) A recipe: from a template, or written by hand
+## Steps for each move
 
-**Template** (no hand has to be at a particular spot). Pick from `templates/` and read
-`templates/README.md` for the knobs (the values you may change):
+The list is `pipeline/<id>/moves.md`, one line per move: `- <Name> | <moment> | <description>`.
+First check `assets/characters/<id>/<id>_model.tscn` exists. If not, stop and report it.
 
-| The description says | Template |
-|---|---|
-| stands, waits, breathes | `idle.json` |
-| swing, slash, sweep, swipe | `slash.json` |
-| chop, smash down, overhead | `overhead_chop.json` |
-| punch, jab, thrust, stab | `punch.json` |
-| cast, spell, point, push out a hand | `cast.json` |
-| small hit, flinch / big hit, staggers back | `hit_light.json` / `hit_heavy.json` |
-| cheer, win, show off | `victory.json` |
+### 1. Split the move into parts
 
-Copy it to `pipeline/<id>/recipes/<Name>.json`, set `"name"` to `<Name>`, change only the knobs.
-[timing](references/timing.md) gives seconds; [posing](references/posing.md) turns words like
-"arm high" into numbers.
+A move may have several beats (draw, strike, sheathe). Vanishing, dashing, moving home, hit effects,
+sound and hit timing are **battle code, not yours**: list them in the report, animate only the body
+and weapons standing in place.
 
-**By hand** (a hand grabs, holds or aims something: draw, sheathe, two swords, hand in clothes).
-Read [hands-and-weapons](references/hands-and-weapons.md). Place hands with `R_HandPos` /
-`L_HandPos` and point swords with `R_Blade` / `L_Blade`; **never guess arm angles for this**.
-Copy its blocks into a recipe with `"name"`, `"length"`, `"interp": "eased"`,
-`"base": "stance_relaxed"`, `"loop"`, `"hold_end"` and `"keys"`. Take body, hips and feet from the
-nearest template or from posing. A character with swords also needs a `"weapons"` block.
+### 2. Pick a source for each part (first that works)
 
-### (c) Otherwise: missing
+1. **Real clip** (taken from a finished game): [real-clips](references/real-clips.md), including its
+   "Do NOT use" list. To see shared clips:
+   `tools/anim/apply_move_set.sh --list --moment <moment>`; take one only if the name clearly matches
+   (same action, same weapon); `<id> <moment>=<move id> --write` adds it to `<id>_imported.res`.
+2. **Template**, when no hand has to be at a particular spot. Copy it to
+   `pipeline/<id>/recipes/<Name>.json`, set `"name"`, change only the knobs in `templates/README.md`.
+   stands or breathes: `idle`; swing or slash: `slash`; chop down: `overhead_chop`; punch or stab:
+   `punch`; cast or point: `cast`; flinch: `hit_light`; staggers back: `hit_heavy`; cheer: `victory`.
+3. **By hand**, when a hand grabs, holds or aims (draw, sheathe, two swords). Copy blocks from
+   [hands-and-weapons](references/hands-and-weapons.md). Place hands with `R_HandPos` / `L_HandPos`
+   and swords with `R_Blade` / `L_Blade`; **never guess arm angles for this**. Swords need a
+   `"weapons"` block. Seconds are in [timing](references/timing.md), words to numbers in
+   [posing](references/posing.md).
+4. Else write `missing` and why (spin, flip, jump, run, grabbing someone, face or finger acting,
+   moving camera). Still do the other parts.
 
-Write `missing` and why, then go on. Examples: a full spin, flip, jump or run; grabbing another
-body; face or separate finger acting; a cinematic ultimate (moving camera). Do the other parts.
+### 3. Join parts (only if there is more than one, or you cut or re-time a real clip)
 
-### Putting parts together
+Write `pipeline/<id>/recipes/<Name>.move.json`. Do not give it the same name as a recipe.
 
-- Parts that are all recipes: write them as **one recipe**, one after another in time.
-- Parts that are all clips in one library: list them in `pipeline/<id>/joins.json` (copy the
-  shape of `pipeline/welt/joins.json`), then run the command below. The joined clip **loses its
-  parts' sword positions** (swords go back to the hip), so do not join sword-drawing parts.
-- A move with several hits: the skin's `move_anims` list may hold one clip per hit.
-- Anything else: leave the parts unbound and report "needs the owner: join parts".
-
-```
-tools/godot.sh headless --script res://tools/anim/join_clips.gd -- --spec=res://pipeline/<id>/joins.json
+```json
+{"parts": [
+  {"clip": "Gintoki_Heavy_Draw", "to": 0.9},
+  {"clip": "imported/HSR_TwoSword_String"},
+  {"clip": "Gintoki_Heavy_Finish", "blend": 0.2}
+]}
 ```
 
-## Check and fix a recipe
+`clip` is a recipe name, or `imported/<clip>`. Optional per part: `from`, `to` (seconds of that
+clip), `speed` (2 = twice as fast), `hold` (seconds frozen on its last pose), `blend` (seconds into
+the next part, normally 0.15). Parts before the last need **not** return to standing: end them in the
+pose the next part starts from (cut a recipe with `to` before it walks home). Swords stay where each
+part puts them. For the whole move, `"hold_end": true` or `"loop": true` if needed.
 
-**Step 1, lint** (no Godot). Fix every FAIL; fix a WARN only if the strip shows the problem.
+### 4. Try
 
-```
-python3 tools/anim/lint_recipe.py pipeline/<id>/recipes/<Name>.json --moment <moment>
-```
+Run `try`. Fix every `FIX` line, then `try` again. Each new `try` after a change is one **fix round**;
+after 3 rounds report "needs the owner". For a problem with no clear fix:
+[symptoms](references/symptoms.md).
 
-**Step 2, build.** This rebuilds the character's recipe library. Exit code 5: run it again. Read
-its `WARNING` lines (`wrist clamped`, `out of reach`); fixes are in hands-and-weapons.
+### 5. Look (after EVERY try that made pictures)
 
-```
-tools/godot.sh headless --script res://tools/anim/build_library.gd -- --model res://assets/characters/<id>/<id>_model.tscn --out res://assets/characters/<id>/<id>_anims.res --recipes all --library-name custom
-```
+Open **both** PNGs with Read. Before judging, write **one honest line per picture row** saying what
+you actually see: full front, full side, fast front, fast side. "Looks fine" is not a line; say where
+the hands and swords are and how the pose changes. Then check:
 
-If the model has never had a library, also run `tools/pipeline.sh model <id>` once.
+**Good looks like**
+- Starts standing normally (no arms straight out), ends standing unless it is a defeat.
+- An attack: pulls back the opposite way, strikes fast, holds the pose a moment, comes home.
+- The main pose reads as a clear black shape; chest and hips help the arms; feet stay on the floor.
+- It shows what the description says; swords are in the right hand or sheath at each moment.
 
-**Step 3, numbers.** FAIL means fix. WARN means look at it in the strip.
+**Common failures (any one means not good)**
+- A sword or an arm crosses the face.
+- Both arms do the same thing (mirror images).
+- The pose barely changes from picture to picture.
+- Arm or weapon inside the body or floor; elbow or knee bent backwards.
+- A sword jumps, or floats away from the hand (fingers not closing round the grip is a known limit).
+- Strike keys closer than 0.08 s apart: it flickers. Spread them.
 
-```
-tools/godot.sh headless --script res://tools/anim/qa_library.gd -- --model res://assets/characters/<id>/<id>_model.tscn --lib res://assets/characters/<id>/<id>_anims.res --clips <Name>
-```
+### 6. Keep and connect
 
-**Step 4, look.** Make the strip, then open the PNG with the Read tool.
+Only after PASS **and** good pictures: run `keep`. It adds or replaces that one clip and keeps all
+others. It then prints the lines to change in `content/skins/<id>_default.tres`: change only those.
+(For a real clip used alone with no changes, skip `keep` and write `imported/<clip>` in the skin.)
 
-```
-tools/anim/sheet.sh assets/characters/<id>/<id>_model.tscn assets/characters/<id>/<id>_anims.res <Name> pipeline/<id>/work/sheets/<Name>.png 8 front,side
-```
+If the skin has a `timelines` entry for that move, its hit times belong to the old clip. Do not edit
+it; get the new times for the report:
+`tools/anim/detect_hits.sh assets/characters/<id>/<id>_model.tscn <Name> --lib=assets/characters/<id>/<id>_anims.res`
 
-To zoom in add `--from <seconds> --to <seconds>`. Answer each with yes or no:
+## Finish
 
-1. Is the character standing normally in frame one (no T-shape with arms straight out)?
-2. Does it show what the description says?
-3. Attack: is there a picture pulled back the opposite way before the strike?
-4. Is the main pose readable as a black shape from the front or side?
-5. Are hands, arms and weapon outside the body and the floor?
-6. Are both arms doing different things (not mirror images), unless asked?
-7. Do the chest and hips help, not only the arms?
-8. Are the feet on the floor, not sliding?
-9. Are elbows and knees bending the natural way?
-10. Does the last picture match the first (not for defeat or victory)?
-11. Swords: in the right place at each moment, hand on the grip, no sudden jump?
+After all moves run `tools/verify.sh`. Report one table, then stop:
 
-Fingers not wrapping round a grip is a known limit, not a "no". Any "no", FAIL or meter fault:
-find it in [symptoms](references/symptoms.md) or the traps table in hands-and-weapons, apply that
-one fix, go back to step 1. That is one fix round. [rules](references/rules.md) says why.
-
-## Bind (only moves on the sheet, only after they pass)
-
-Edit `content/skins/<id>_default.tres`. Change only the lines for this move. `custom/<Name>` is a
-recipe clip; for a real clip use the library name shown by its source (for example `imported/`).
-
-| Moment | Line to change |
-|---|---|
-| basic, light, heavy, ultimate | in `move_anims`: `&"<id>_<moment>": [&"custom/<Name>"]` (the id is in `content/moves/<id>_<moment>.tres`); for basic also `anim_attack`, for ultimate also `anim_ultimate` |
-| idle | `anim_idle = &"custom/<Name>"` |
-| light_hit | in `moments`: `&"light_hit"`, and `anim_hit` |
-| defeat | `anim_defeat` |
-| any other | in `moments`: `&"<moment>": &"custom/<Name>"` |
-
-If the skin has a `timelines` entry for that move, its hit times were made for the old clip.
-Do not edit it; get the new times and put them in the report.
-
-```
-tools/anim/detect_hits.sh assets/characters/<id>/<id>_model.tscn <Name> --lib=assets/characters/<id>/<id>_anims.res
-```
-
-After all moves run `tools/verify.sh`. Do not run `tools/pipeline.sh wire <id>` afterwards: it
-rewrites the skin file.
-
-## Report (one table, then stop)
-
-| Move | Moment | Parts and where each came from (real clip / template / hand-written / missing) | Fix rounds | Result (pass / needs owner / missing) | Battle work needed (vanish, dash, effects, hit times) | Note (why, WARNs left) |
+| Move | Moment | Parts and source (real / template / by hand / missing) | Fix rounds | Result (pass / needs owner / missing) | Battle work needed | Picture lines and LOOKs left |
 |---|---|---|---|---|---|---|
 
 End with: the owner judges how it feels by playing, or in `tools/viewer.sh <id>` (Animations tab).

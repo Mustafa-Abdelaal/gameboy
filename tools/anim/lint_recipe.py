@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check an animation recipe (JSON) for faults a script can see, before building it.
 
-Usage:  python3 tools/anim/lint_recipe.py <recipe.json> --moment <moment>
+Usage:  python3 tools/anim/lint_recipe.py <recipe.json> --moment <moment> [--part]
+--part: the recipe is a part of a joined move and not its last one, so it need not end standing.
 
 A recipe is the small file that lists key poses (one pose at one time) for each body part;
 see docs/pipeline/authoring-animations.md. Prints PASS / WARN / FAIL lines with a fix (NOTE lines need no fix).
@@ -307,6 +308,9 @@ def check_hands(r, rep):
                 rep.add("FAIL", "%s: bad key %r." % (ch, k),
                         ("write [time, anchor, x, y, z, ease?]; anchors: %s." % ", ".join(ANCHORS)) if ch in HAND_POS
                         else "write [time, x, y, z, ease?], not all zero.")
+                if ch in HAND_POS:
+                    rep.lines[-1] += (' Or [time, "free"]: stop placing this hand, so the arm goes back to what its '
+                                      'UpperArm / LowerArm lines say (normally hanging at the side).')
                 break
             t, anchor, v, ease = p
             anchor = anchor or r.get("anchors", {}).get(ch, "chest")
@@ -378,8 +382,10 @@ def check_timing_shape(r, moment, rep):
             rep.add("NOTE", "every body part is keyed at the same instants; fine unless the strip looks like a doll.")
 
 
-def check_loop_and_end(r, moment, base, chans, rep):
+def check_loop_and_end(r, moment, base, chans, rep, part=False):
     loop, hold = bool(r.get("loop", False)), bool(r.get("hold_end", False))
+    if part:    # the next part takes over from wherever this one ends
+        return
     if moment in STILL_MOMENTS and not loop:
         rep.add("FAIL", "a %s clip has to repeat." % moment, "set \"loop\": true.")
     if moment in ATTACKS + HITS and hold:
@@ -403,8 +409,10 @@ def check_loop_and_end(r, moment, base, chans, rep):
         rep.add("FAIL", "the loop jumps at the seam: %s end differently from how they start." % ", ".join(bad),
                 "make the key at the last second equal to the key at 0.")
     elif bad:
-        rep.add("FAIL", "%s do not return to the start pose." % ", ".join(bad),
-                "delete the key at the last second (the builder adds the return), or set \"hold_end\": true.")
+        rep.add("FAIL", "%s do not return to the standing pose: their last key differs from the 'base' stance "
+                "(it is not compared with your first key)." % ", ".join(bad),
+                "delete those parts' key at the last second (the builder adds the return). If this is meant to "
+                "stay there (defeat), set \"hold_end\": true; if another part follows, join them in a .move.json.")
 
 
 def check_angles(r, chans, rep):
@@ -500,6 +508,15 @@ def longest_run(flags):
     return best
 
 
+def spread_fix(keys, at, over):
+    """The exact cure for a pop: how far apart the two keys around `at` have to be."""
+    for a, b in zip(keys, keys[1:]):
+        if a[0] < at <= b[0] + 1.0 / FPS:
+            return ("the keys at %.2fs and %.2fs are too close; put them at least %.2f s apart (or use \"inout\" "
+                    "instead of \"snap\" / \"hold\")." % (a[0], b[0], max((b[0] - a[0]) * over, 0.08) + 0.02))
+    return "give that move more time."
+
+
 def check_motion(r, moment, chans, rep):
     length = float(r["length"])
     eased = any(k[2] for lst in chans.values() for k in lst)
@@ -522,7 +539,7 @@ def check_motion(r, moment, chans, rep):
         fail = HAND_POP_FAIL_DEG if c.endswith("Hand") else POP_FAIL_DEG
         if top > fail:
             rep.add("FAIL", "%s turns %.0f degrees in one frame at %.2fs (a pop)." % (c, top, at),
-                    "give that move more time, or use \"in\" instead of \"snap\" or \"hold\".")
+                    spread_fix(chans[c], at, top / fail))
         elif top > POP_WARN_DEG and not c.endswith("Hand"):
             rep.add("WARN", "%s turns %.0f degrees in one frame at %.2fs." % (c, top, at), "look at that moment in the strip.")
 
@@ -612,7 +629,7 @@ def check_motion(r, moment, chans, rep):
                 "repeat the wind-up key 0.08 s later with the same numbers.")
 
 
-def lint(recipe, moment, file_name="", folder=""):
+def lint(recipe, moment, file_name="", folder="", part=False):
     rep = Report()
     if not check_format(recipe, rep):
         return rep
@@ -626,9 +643,16 @@ def lint(recipe, moment, file_name="", folder=""):
         return rep
     chans = channels_of(recipe, base)
     check_timing_shape(recipe, moment, rep)
-    check_loop_and_end(recipe, moment, base, chans, rep)
+    check_loop_and_end(recipe, moment, base, chans, rep, part)
     check_angles(recipe, chans, rep)
+    first = len(rep.lines)
     check_motion(recipe, moment, chans, rep)
+    if part:    # a part may be only the wind-up or a stance: strike shape is advice there, pops still fail
+        for i in range(first, len(rep.lines)):
+            if rep.lines[i].startswith("FAIL") and "(a pop)" not in rep.lines[i] and " jumps " not in rep.lines[i]:
+                rep.lines[i] = "WARN" + rep.lines[i][4:]
+                rep.fails -= 1
+                rep.warns += 1
     return rep
 
 
@@ -636,6 +660,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description="Check an animation recipe for faults.")
     p.add_argument("recipe")
     p.add_argument("--moment", required=True, help=", ".join(MOMENTS))
+    p.add_argument("--part", action="store_true", help="a part of a joined move that is not the last one")
     a = p.parse_args(argv)
     moment = ALIASES.get(a.moment, a.moment)
     if moment not in MOMENTS:
@@ -647,7 +672,7 @@ def main(argv=None):
         print("FAIL  cannot read the recipe: %s  Fix: check commas and brackets." % e)
         return 1
     rep = lint(recipe, moment, os.path.splitext(os.path.basename(a.recipe))[0],
-               os.path.basename(os.path.dirname(os.path.abspath(a.recipe))))
+               os.path.basename(os.path.dirname(os.path.abspath(a.recipe))), a.part)
     for line in rep.lines:
         print(line)
     print("%s  %s: %d FAIL, %d WARN" % ("FAIL" if rep.fails else "PASS", os.path.basename(a.recipe), rep.fails, rep.warns))
