@@ -13,7 +13,7 @@ side = 0.0
 height = 2.0
 look_height = 2.0
 look_share = 0.3
-roll_degrees = -4.0
+roll_degrees = 0.0
 fov = 36.0
 path = 0
 ease = 0
@@ -24,15 +24,15 @@ script = ExtResource("2")
 frame = 25
 anchor = 3
 look_at = 0
-back = -5.6
+back = -6.0
 side = 0.0
 height = 2.0
 look_height = 2.0
 look_share = 0.3
-roll_degrees = -2.0
+roll_degrees = 0.0
 fov = 36.0
 path = 0
-ease = 5
+ease = 0
 size_from = 0
 
 [resource]

@@ -2,77 +2,143 @@
 
 [ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
 [ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Aura_82.png" id="r0"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Symbol_114.png" id="r1"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Aura_82.png" id="t_Aura_82"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_25.png" id="t_Glow_25"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Noise_17.png" id="t_Noise_17"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Symbol_114.png" id="t_Symbol_114"]
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("2")
 name = &"night"
-texture = ExtResource("r0")
-shape = 0
+texture = ExtResource("t_Aura_82")
 texture_channel = 3
 additive = false
-color = Color(0.012, 0.0, 0.04, 1.0)
+color = Color(0.01, 0.0, 0.03, 1.0)
 size_start = 16.0
 size_end = 16.0
-life = 1.15
-peak = 0.01
-hold_until = 1.0
-grow_power = 1.0
+billboard_scales = true
 offset = Vector3(0.0, 0.0, -1.2)
+shape = 0
+life = 1.15
+peak = 0.0
+hold_until = 0.6609
+grow_power = 1.0
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("2")
-name = &"nebula"
-texture = ExtResource("r0")
-shape = 0
+name = &"nebula_violet"
+texture = ExtResource("t_Aura_82")
 texture_channel = 2
-color = Color(0.5, 0.08, 0.9, 1.0)
-brightness = 0.25
-size_start = 16.0
-size_end = 16.64
-life = 1.15
-peak = 0.01
-hold_until = 1.0
-grow_power = 1.0
+color = Color(0.4, 0.05, 0.9, 1.0)
+brightness = 0.35
+size_start = 15.0
+size_end = 16.0
+spin_degrees_per_second = 6.0
 rotation_degrees = Vector3(0.0, 0.0, 15.0)
 offset = Vector3(0.0, 0.0, -0.7)
+shape = 0
+life = 1.15
+peak = 0.0
+hold_until = 0.6609
+grow_power = 1.0
 
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("2")
-name = &"stars_sym114"
-texture = ExtResource("r1")
-shape = 0
+name = &"nebula_crimson"
+texture = ExtResource("t_Aura_82")
 texture_channel = 0
-color = Color(1.0, 0.8, 1.0, 1.0)
-brightness = 0.16
-size_start = 17.0
-size_end = 17.8
+color = Color(1.0, 0.05, 0.3, 1.0)
+brightness = 0.6
+size_start = 14.0
+size_end = 15.0
+spin_degrees_per_second = -8.0
+rotation_degrees = Vector3(0.0, 0.0, 120.0)
+offset = Vector3(1.6, 0.6, -0.6)
+shape = 0
 life = 1.15
-peak = 0.01
-hold_until = 1.0
+peak = 0.0
+hold_until = 0.6609
 grow_power = 1.0
-rotation_degrees = Vector3(0.0, 0.0, -20.0)
-offset = Vector3(0.0, 0.0, -0.1)
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("2")
-name = &"blue_clouds"
-texture = ExtResource("r1")
+name = &"cloud_crimson"
+texture = ExtResource("t_Glow_25")
+texture_channel = 0
+erode_texture = ExtResource("t_Noise_17")
+erode_from = 0.0
+color = Color(1.0, 0.03, 0.35, 1.0)
+brightness = 0.7
+size_start = 5.0
+size_end = 6.0
+squash = Vector3(1.7, 0.6, 1.0)
+rotation_degrees = Vector3(0.0, 0.0, -18.0)
+offset = Vector3(1.4, 1.1, -0.5)
+billboard_scales = true
 shape = 0
-texture_channel = 2
-color = Color(0.35, 0.1, 0.8, 1.0)
-brightness = 0.3
-size_start = 17.0
-size_end = 17.8
 life = 1.15
-peak = 0.01
-hold_until = 1.0
+peak = 0.0
+hold_until = 0.6609
 grow_power = 1.0
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"cloud_violet"
+texture = ExtResource("t_Glow_25")
+texture_channel = 0
+erode_texture = ExtResource("t_Noise_17")
+erode_from = 0.0
+color = Color(0.5, 0.05, 1.0, 1.0)
+brightness = 0.6
+size_start = 5.0
+size_end = 6.0
+squash = Vector3(1.2, 0.8, 1.0)
+rotation_degrees = Vector3(0.0, 0.0, 20.0)
+offset = Vector3(2.2, -1.0, -0.45)
+billboard_scales = true
+shape = 0
+life = 1.15
+peak = 0.0
+hold_until = 0.6609
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"stars"
+texture = ExtResource("t_Symbol_114")
+texture_channel = 0
+color = Color(1.0, 0.8, 1.0, 1.0)
+brightness = 0.22
+size_start = 9.0
+size_end = 9.4
 rotation_degrees = Vector3(0.0, 0.0, -20.0)
-offset = Vector3(0.0, 0.0, -0.5)
+offset = Vector3(0.0, 0.0, -0.1)
+shape = 0
+life = 1.15
+peak = 0.0
+hold_until = 0.6609
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("2")
+name = &"magenta_wash"
+texture = ExtResource("t_Glow_25")
+texture_channel = 0
+billboard_scales = true
+delay = 0.36
+life = 0.36
+peak = 0.6
+hold_until = 0.7
+color = Color(1.0, 0.02, 0.75, 1.0)
+brightness = 2.4
+size_start = 8.0
+size_end = 11.0
+squash = Vector3(1.5, 0.4, 1.0)
+rotation_degrees = Vector3(0.0, 0.0, -14.0)
+offset = Vector3(1.0, 1.5, 0.0)
+grow_power = 1.0
 
 [resource]
 script = ExtResource("1")
 id = &"welt_ult_space"
-layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6")])

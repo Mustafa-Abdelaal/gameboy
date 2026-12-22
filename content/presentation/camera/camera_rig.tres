@@ -39,8 +39,6 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_ult_hole.tres" id="48"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_ult_slash.tres" id="49"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_ult_face.tres" id="50"]
-[ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_ult_scar.tres" id="51"]
-[ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_ult_burst.tres" id="52"]
 
 [resource]
 script = ExtResource("1")
@@ -68,8 +66,6 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"welt_ult_hole": ExtResource("48"),
 &"welt_ult_slash": ExtResource("49"),
 &"welt_ult_face": ExtResource("50"),
-&"welt_ult_scar": ExtResource("51"),
-&"welt_ult_burst": ExtResource("52"),
 &"heavy_shot": ExtResource("24"),
 &"welt_heavy_shot": ExtResource("45"),
 &"enemy_strike": ExtResource("25"),

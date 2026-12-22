@@ -84,7 +84,10 @@ clip_cameras = {
 &"imported/Ani_Skill03_Full": ExtResource("ult_cam")
 }
 clip_ends = {
-&"imported/Ani_Skill03_Full": 7.9
+&"imported/Ani_Skill03_Full": 6.35
+}
+recover_clips = {
+&"imported/Ani_Skill03_Full": &"imported/Ani_Skill03_End"
 }
 ultimate_takeover = ExtResource("ult_takeover")
 timelines = {&"welt_basic": ExtResource("tl_basic"), 

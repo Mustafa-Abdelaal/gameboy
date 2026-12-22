@@ -7,13 +7,12 @@
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_cane_arcs.tscn" id="cane_arcs"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_beam.tscn" id="beam"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_tendrils.tscn" id="tendrils"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_curtain.tscn" id="curtain"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
 scene = ExtResource("void")
 start = 0.0
-seconds = 7.07
+seconds = 5.5
 attach = 5
 
 [sub_resource type="Resource" id="e1"]
@@ -46,15 +45,7 @@ seconds = 1.07
 attach = 5
 offset = Vector3(0.1, 0, -1.5)
 
-[sub_resource type="Resource" id="e_curtain"]
-script = ExtResource("entry")
-scene = ExtResource("curtain")
-start = 4.77
-seconds = 0.55
-attach = 5
-offset = Vector3(0, 0, -8)
-
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e_beam"), SubResource("e_tendrils"), SubResource("e_curtain")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e_beam"), SubResource("e_tendrils")])
 hide_arena = true

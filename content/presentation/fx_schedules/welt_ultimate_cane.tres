@@ -16,16 +16,17 @@ attach = 7
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
 scene = ExtResource("burst")
-start = 4.05
-seconds = 0.4
+start = 4.2
+seconds = 0.25
 attach = 7
 offset = Vector3(0, 0.05, 0)
+scale = 0.35
 
 [sub_resource type="Resource" id="e_pink"]
 script = ExtResource("entry")
 scene = ExtResource("pinkfill")
-start = 4.05
-seconds = 0.4
+start = 4.35
+seconds = 0.3
 attach = 3
 
 [resource]

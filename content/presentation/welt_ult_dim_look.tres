@@ -5,16 +5,18 @@
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("2")
-name = &"curtain"
+name = &"dim"
+billboard_scales = true
 additive = false
-color = Color(0.006, 0.002, 0.012, 1.0)
-size_start = 40.0
-size_end = 40.0
-life = 0.6
-peak = 0.001
-hold_until = 1.0
+color = Color(0.01, 0.0, 0.03, 0.6)
+size_start = 30.0
+size_end = 30.0
+life = 0.32
+peak = 0.5
+hold_until = 0.9
+grow_power = 1.0
 
 [resource]
 script = ExtResource("1")
-id = &"welt_ult_curtain"
+id = &"welt_ult_dim"
 layers = Array[ExtResource("2")]([SubResource("l0")])

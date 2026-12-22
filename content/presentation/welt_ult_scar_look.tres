@@ -2,124 +2,115 @@
 
 [ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
 [ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Mask_54.png" id="t_Mask_54"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Noise_17.png" id="t_Noise_17"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_25.png" id="t_Glow_25"]
 [ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Trail_68.png" id="t_Trail_68"]
-[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Trail_12.obj" id="m_Model_Trail_12"]
-[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Trail_16.obj" id="m_Model_Trail_16"]
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("2")
-name = &"scar_glow"
-shape = 0
-texture = ExtResource("t_Mask_54")
-erode_texture = ExtResource("t_Noise_17")
-life = 1.7
-peak = 0.04
-hold_until = 0.3
-grow_power = 1
-billboard = false
-rotation_degrees = Vector3(0, 0, 6)
+name = &"line_glow"
+texture = ExtResource("t_Glow_25")
 texture_channel = 0
-color = Color(1, 0.03, 0.25, 1)
-brightness = 1.4
-mask_edge_fade = 0.5
-size_start = 1
-size_end = 1
-squash = Vector3(24, 3.2, 1)
-offset = Vector3(0, 4.7, 7.5)
-erode_from = 0.35
+color = Color(1.0, 0.03, 0.4, 1.0)
+brightness = 0.9
+size_start = 34.0
+size_end = 34.0
+squash = Vector3(1.0, 0.045, 1.0)
+billboard = false
+life = 1.72
+peak = 0.05
+hold_until = 0.97
+rotation_degrees = Vector3(0.0, -59.0, -6.0)
+grow_power = 1.0
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("2")
-name = &"scar_halo"
-shape = 2
-mesh = ExtResource("m_Model_Trail_12")
+name = &"line_body"
 texture = ExtResource("t_Trail_68")
-erode_texture = ExtResource("t_Noise_17")
-life = 1.7
-peak = 0.04
-hold_until = 0.3
-grow_power = 1
-billboard = false
-rotation_degrees = Vector3(0, 0, 6)
 texture_channel = 2
-color = Color(1, 0.05, 0.35, 1)
-brightness = 1.4
-size_start = 2.6
-size_end = 2.6
-squash = Vector3(1, 0.7, 1)
-offset = Vector3(0, 4.7, 7.45)
-erode_from = 0.4
+color = Color(1.0, 0.05, 0.42, 1.0)
+brightness = 1.7
+size_start = 36.0
+size_end = 36.0
+squash = Vector3(1.0, 0.013, 1.0)
+billboard = false
+life = 1.72
+peak = 0.05
+hold_until = 0.97
+rotation_degrees = Vector3(0.0, -59.0, -6.0)
+grow_power = 1.0
 
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("2")
-name = &"scar_body"
-shape = 2
-mesh = ExtResource("m_Model_Trail_12")
+name = &"line_core"
 texture = ExtResource("t_Trail_68")
-erode_texture = ExtResource("t_Noise_17")
-life = 1.7
-peak = 0.04
-hold_until = 0.3
-grow_power = 1
-billboard = false
-rotation_degrees = Vector3(0, 0, 6)
 texture_channel = 2
-color = Color(1, 0.25, 0.5, 1)
-brightness = 2.8
-mask_edge_fade = 0.1
-size_start = 2.6
-size_end = 2.6
-squash = Vector3(1, 0.28, 1)
-offset = Vector3(0, 4.7, 7.4)
-erode_from = 0.45
+color = Color(1.0, 0.6, 0.8, 1.0)
+brightness = 2.2
+size_start = 36.0
+size_end = 36.0
+squash = Vector3(1.0, 0.0035, 1.0)
+billboard = false
+life = 1.72
+peak = 0.05
+hold_until = 0.97
+rotation_degrees = Vector3(0.0, -59.0, -6.0)
+grow_power = 1.0
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("2")
-name = &"scar_core"
-shape = 2
-mesh = ExtResource("m_Model_Trail_12")
-texture = ExtResource("t_Trail_68")
-erode_texture = ExtResource("t_Noise_17")
-life = 1.7
-peak = 0.04
-hold_until = 0.3
-grow_power = 1
+name = &"pulse_0"
+texture = ExtResource("t_Glow_25")
+texture_channel = 0
 billboard = false
-rotation_degrees = Vector3(0, 0, 6)
-texture_channel = 2
-color = Color(1, 0.8, 0.85, 1)
-brightness = 3
-size_start = 2.6
-size_end = 2.6
-squash = Vector3(1, 0.14, 1)
-offset = Vector3(0, 4.7, 7.35)
-erode_from = 0.3
+delay = 0.55
+life = 0.3
+peak = 0.45
+hold_until = 0.5
+color = Color(1.0, 0.15, 0.6, 1.0)
+brightness = 1.1
+size_start = 26.0
+size_end = 36.0
+squash = Vector3(1.0, 0.06, 1.0)
+rotation_degrees = Vector3(0.0, -59.0, -6.0)
+grow_power = 1.0
 
 [sub_resource type="Resource" id="l4"]
 script = ExtResource("2")
-name = &"scar_haze"
-shape = 2
-mesh = ExtResource("m_Model_Trail_16")
-texture = ExtResource("t_Trail_68")
-erode_texture = ExtResource("t_Noise_17")
-life = 1.7
-peak = 0.04
-hold_until = 0.3
-grow_power = 1
+name = &"pulse_1"
+texture = ExtResource("t_Glow_25")
+texture_channel = 0
 billboard = false
-rotation_degrees = Vector3(0, 0, -84)
-texture_channel = 2
-color = Color(0.6, 0, 0.3, 1)
-brightness = 0.9
-size_start = 0.9
-size_end = 0.9
-squash = Vector3(1, 0.4, 1)
-offset = Vector3(-6, 5.2, 7.6)
-erode_from = 0.3
+delay = 0.95
+life = 0.3
+peak = 0.45
+hold_until = 0.5
+color = Color(1.0, 0.15, 0.6, 1.0)
+brightness = 1.43
+size_start = 26.0
+size_end = 36.0
+squash = Vector3(1.0, 0.06, 1.0)
+rotation_degrees = Vector3(0.0, -59.0, -6.0)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"pulse_2"
+texture = ExtResource("t_Glow_25")
+texture_channel = 0
+billboard = false
+delay = 1.35
+life = 0.34
+peak = 0.45
+hold_until = 0.5
+color = Color(1.0, 0.15, 0.6, 1.0)
+brightness = 2.42
+size_start = 26.0
+size_end = 36.0
+squash = Vector3(1.0, 0.06, 1.0)
+rotation_degrees = Vector3(0.0, -59.0, -6.0)
+grow_power = 1.0
 
 [resource]
 script = ExtResource("1")
 id = &"welt_ult_scar"
-layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4")])
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5")])
