@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_gather.tscn" id="gather"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_bolts.tscn" id="bolts"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_cane_arcs.tscn" id="cane_arcs"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_space.tscn" id="space"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_burst.tscn" id="burst"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_pinkfill.tscn" id="pinkfill"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("gather")
+start = 1.95
+seconds = 1.4
+attach = 7
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("bolts")
+start = 3.33
+seconds = 1.12
+attach = 0
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+scene = ExtResource("cane_arcs")
+start = 3.33
+seconds = 1.12
+attach = 7
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("space")
+start = 3.33
+seconds = 1.12
+attach = 5
+offset = Vector3(0, 0, -7)
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+scene = ExtResource("burst")
+start = 4.05
+seconds = 0.4
+attach = 7
+offset = Vector3(0, 0.05, 0)
+
+[sub_resource type="Resource" id="e_pink"]
+script = ExtResource("entry")
+scene = ExtResource("pinkfill")
+start = 4.05
+seconds = 0.4
+attach = 3
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e_pink")])

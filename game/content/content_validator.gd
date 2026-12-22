@@ -88,8 +88,7 @@ static func validate(resources: Array) -> PackedStringArray:
 		elif res is MoveTimeline:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
-			if res.cues.filter(func(c: TimelineCue) -> bool: return c != null and c.kind == &"fx_schedule").size() > 1:
-				problems.append("%s: only one fx_schedule cue, a second would cut off the first" % _label(res))
+			# Several fx_schedule cues are fine: the cue player gives each running schedule its own player.
 			for cue in res.cues:
 				_check_camera_cue(res, cue, rig, problems)
 				_check_schedule_cue(res, cue, problems)

@@ -3,83 +3,23 @@
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/original/welt_ult_caster.tscn" id="welt_ult_caster"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/original/welt_ult_well.tscn" id="welt_ult_well"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/original/welt_ult_singularity.tscn" id="welt_ult_singularity"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/original/welt_ult_release.tscn" id="welt_ult_release"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/original/welt_ult_impact.tscn" id="welt_ult_impact"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/original/welt_ult_aftermath.tscn" id="welt_ult_aftermath"]
 
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_charge.tscn" id="welt_ult_charge"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_starfield.tscn" id="welt_ult_starfield"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_disc.tscn" id="welt_ult_disc"]
-
-[sub_resource type="Resource" id="e6"]
-script = ExtResource("entry")
-scene = ExtResource("welt_ult_charge")
-start = 1.6
-seconds = 1.05
-attach = 7
-
-[sub_resource type="Resource" id="e7"]
-script = ExtResource("entry")
-scene = ExtResource("welt_ult_starfield")
-start = 2.55
-seconds = 2.6
-attach = 6
-offset = Vector3(-1.9, 2.9, 1.1)
-
-[sub_resource type="Resource" id="e8"]
-script = ExtResource("entry")
-scene = ExtResource("welt_ult_disc")
-start = 2.55
-seconds = 2.6
-attach = 6
-offset = Vector3(-1.9, 2.9, 1.1)
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
 scene = ExtResource("welt_ult_caster")
 start = 0
-seconds = 3.2
+seconds = 4.45
 attach = 0
-
-[sub_resource type="Resource" id="e1"]
-script = ExtResource("entry")
-scene = ExtResource("welt_ult_well")
-start = 1.85
-seconds = 3.3
-attach = 6
-
-[sub_resource type="Resource" id="e2"]
-script = ExtResource("entry")
-scene = ExtResource("welt_ult_singularity")
-start = 1.9
-seconds = 3.25
-attach = 6
-offset = Vector3(-1.9, 2.9, 1.1)
-
-[sub_resource type="Resource" id="e3"]
-script = ExtResource("entry")
-scene = ExtResource("welt_ult_release")
-start = 5.15
-seconds = 1.65
-attach = 6
-offset = Vector3(-1.9, 2.9, 1.1)
-
-[sub_resource type="Resource" id="e4"]
-script = ExtResource("entry")
-scene = ExtResource("welt_ult_impact")
-start = 5.15
-seconds = 1.3
-attach = 2
 
 [sub_resource type="Resource" id="e5"]
 script = ExtResource("entry")
 scene = ExtResource("welt_ult_aftermath")
-start = 5.3
+start = 10.8
 seconds = 2.15
 attach = 6
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e5")])

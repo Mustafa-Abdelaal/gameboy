@@ -124,6 +124,17 @@ enum Shape { QUAD, SPHERE, MESH, SPARKS, RING, SLASH, COLUMN, SHARDS }
 ## SHARDS: thin solid slivers that point where they fly; `spark_size` is the width, this the length.
 @export var shard_length: float = 0.25  # tune-ok
 
+@export_group("Scrolling (mask layers)")
+## Mask layers only: how far the picture slides across the shape, in texture widths per second (x along
+## the texture's width, y along its height). 0,0 = still (the default). A tube mesh with a streak texture
+## and a scroll along its length makes streaks rush past; positive y moves the picture toward the lower v.
+@export var scroll: Vector2 = Vector2.ZERO
+## Mask layers only: how many times the texture repeats across the shape (2,1 = twice around). 1,1 = once.
+@export var scroll_tiles: Vector2 = Vector2.ONE
+## Mask layers only: where the picture starts, in texture widths. With scroll_tiles 1,0.25 this picks one
+## picture out of a texture that holds four stacked ones.
+@export var scroll_from: Vector2 = Vector2.ZERO
+
 ## Runtime caches filled by SceneFx (not saved): one material and one mesh per layer, shared by every
 ## spawn, so a hit never builds a new shader pipeline. An F9 reload makes new layer resources, so
 ## they start empty again.
@@ -165,6 +176,10 @@ func validate() -> Array[String]:
 		out.append("layer %s: atlas_cell works on a QUAD with its own colours" % name)
 	if squash.x <= 0.0 or squash.y <= 0.0 or squash.z <= 0.0:
 		out.append("layer %s: squash must be above 0 on every axis" % name)
+	if scroll_tiles.x <= 0.0 or scroll_tiles.y <= 0.0:
+		out.append("layer %s: scroll_tiles must be above 0 on both axes" % name)
+	if uses_scroll() and texture_channel < 0:
+		out.append("layer %s: scroll, scroll_tiles and scroll_from need a texture_channel" % name)
 	if mask_edge_fade > 0.0 and texture_channel < 0:
 		out.append("layer %s: mask_edge_fade needs a texture_channel" % name)
 	if brightness < 0.0:
@@ -190,6 +205,11 @@ func validate() -> Array[String]:
 	if shape != Shape.SPARKS and shape != Shape.SHARDS and (size_start < 0.0 or size_end < 0.0):
 		out.append("layer %s: a size is negative" % name)
 	return out
+
+
+## True when the layer moves, repeats or offsets its texture (otherwise the plain texture lookup is used).
+func uses_scroll() -> bool:
+	return scroll != Vector2.ZERO or scroll_tiles != Vector2.ONE or scroll_from != Vector2.ZERO
 
 
 ## Palette colour names this layer asks for (the look checks they exist).

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ScreenFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/screen_fx_look.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_flare_screen"
+white_delay = 0.0
+white_in = 0.03
+white_hold = 0.05
+white_out = 0.12
+white_color = Color(1, 0.92, 1, 1)
+flash_min_gap = 0.34
+flash_off_strength = 0.3

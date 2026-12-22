@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ScreenFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/screen_fx_look.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_pinkfill"
+split_delay = 0.0
+split_life = 0.3
+split_start = 0.0
+split_end = 0.03
+split_power = 1.0
+split_edge = 0.8
+split_radial = 0.8
+split_angle_degrees = 0.0
+split_centre = Vector2(0.55, 0.5)
+split_fade_out = 0.4
+white_delay = 0.0
+white_in = 0.03
+white_hold = 0.07
+white_out = 0.15
+white_color = Color(1, 0.35, 0.9, 1)
+flash_min_gap = 0.34
+flash_off_strength = 0.45

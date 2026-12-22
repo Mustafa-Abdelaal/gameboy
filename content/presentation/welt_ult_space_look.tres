@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Aura_82.png" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Symbol_114.png" id="r1"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"night"
+texture = ExtResource("r0")
+shape = 0
+texture_channel = 3
+additive = false
+color = Color(0.012, 0.0, 0.04, 1.0)
+size_start = 16.0
+size_end = 16.0
+life = 1.15
+peak = 0.01
+hold_until = 1.0
+grow_power = 1.0
+offset = Vector3(0.0, 0.0, -1.2)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"nebula"
+texture = ExtResource("r0")
+shape = 0
+texture_channel = 2
+color = Color(0.5, 0.08, 0.9, 1.0)
+brightness = 0.25
+size_start = 16.0
+size_end = 16.64
+life = 1.15
+peak = 0.01
+hold_until = 1.0
+grow_power = 1.0
+rotation_degrees = Vector3(0.0, 0.0, 15.0)
+offset = Vector3(0.0, 0.0, -0.7)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"stars_sym114"
+texture = ExtResource("r1")
+shape = 0
+texture_channel = 0
+color = Color(1.0, 0.8, 1.0, 1.0)
+brightness = 0.16
+size_start = 17.0
+size_end = 17.8
+life = 1.15
+peak = 0.01
+hold_until = 1.0
+grow_power = 1.0
+rotation_degrees = Vector3(0.0, 0.0, -20.0)
+offset = Vector3(0.0, 0.0, -0.1)
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"blue_clouds"
+texture = ExtResource("r1")
+shape = 0
+texture_channel = 2
+color = Color(0.35, 0.1, 0.8, 1.0)
+brightness = 0.3
+size_start = 17.0
+size_end = 17.8
+life = 1.15
+peak = 0.01
+hold_until = 1.0
+grow_power = 1.0
+rotation_degrees = Vector3(0.0, 0.0, -20.0)
+offset = Vector3(0.0, 0.0, -0.5)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_space"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])

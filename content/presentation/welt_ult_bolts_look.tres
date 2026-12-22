@@ -1,0 +1,1026 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_04.obj" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_05.png" id="r1"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_01.obj" id="r2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_07.png" id="r3"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_03.obj" id="r4"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_02.obj" id="r5"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_03.png" id="r6"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_40.png" id="r7"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_25.png" id="r8"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"bolt_0"
+mesh = ExtResource("r0")
+texture = ExtResource("r1")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.62, 0.15, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.2047
+size_end = 1.2047
+delay = 0.0
+life = 0.0829
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(0.5954, 226.7578, 14.6488)
+offset = Vector3(-0.3653, 0.3641, -0.1411)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"bolt_1"
+mesh = ExtResource("r2")
+texture = ExtResource("r3")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(1.0, 1.0, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.4893
+size_end = 1.4893
+delay = 0.0
+life = 0.1158
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(5.7781, 56.6979, -24.25)
+offset = Vector3(0.0255, 0.0715, -0.0764)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"bolt_2"
+mesh = ExtResource("r0")
+texture = ExtResource("r1")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(0.62, 0.15, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.1643
+size_end = 1.1643
+delay = 0.0545
+life = 0.1063
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(7.0146, 179.9183, 8.1225)
+offset = Vector3(-0.0384, 0.3338, 0.4485)
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"bolt_3"
+mesh = ExtResource("r4")
+texture = ExtResource("r1")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(1.0, 0.2, 0.85, 1.0)
+brightness = 4.0
+size_start = 1.3548
+size_end = 1.3548
+delay = 0.1543
+life = 0.0721
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(3.1571, 38.8537, -19.6098)
+offset = Vector3(-0.1882, 0.0802, -0.189)
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"bolt_4"
+mesh = ExtResource("r5")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(1.0, 1.0, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.182
+size_end = 1.182
+delay = 0.2354
+life = 0.0994
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(3.3121, 71.4564, 8.7455)
+offset = Vector3(-0.1468, 0.3735, -0.1902)
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"bolt_5"
+mesh = ExtResource("r5")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.3242
+size_end = 1.3242
+delay = 0.3
+life = 0.0742
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(14.8511, 63.9641, 2.9648)
+offset = Vector3(-0.0473, 0.2288, 0.2757)
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("2")
+name = &"bolt_6"
+mesh = ExtResource("r0")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(0.62, 0.15, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.1369
+size_end = 1.1369
+delay = 0.3478
+life = 0.07
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(18.2167, 350.9485, 4.637)
+offset = Vector3(0.4481, 0.0236, -0.0783)
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("2")
+name = &"bolt_7"
+mesh = ExtResource("r2")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(0.62, 0.15, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.4936
+size_end = 1.4936
+delay = 0.3478
+life = 0.1009
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(-24.5212, 219.7199, 16.5145)
+offset = Vector3(-0.1024, 0.0891, -0.0643)
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("2")
+name = &"bolt_8"
+mesh = ExtResource("r5")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(1.0, 0.2, 0.85, 1.0)
+brightness = 4.0
+size_start = 1.2608
+size_end = 1.2608
+delay = 0.3478
+life = 0.1136
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(-18.6389, 211.4177, 16.618)
+offset = Vector3(-0.3278, 0.4633, 0.2077)
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("2")
+name = &"bolt_9"
+mesh = ExtResource("r5")
+texture = ExtResource("r3")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.62, 0.15, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.0139
+size_end = 1.0139
+delay = 0.4065
+life = 0.1181
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(-5.5895, 173.7058, -21.0751)
+offset = Vector3(-0.4073, 0.1309, 0.133)
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("2")
+name = &"bolt_10"
+mesh = ExtResource("r0")
+texture = ExtResource("r1")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(1.0, 1.0, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.1525
+size_end = 1.1525
+delay = 0.4618
+life = 0.0905
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(-16.2283, 259.3272, -21.5612)
+offset = Vector3(-0.2444, 0.6712, 0.3541)
+
+[sub_resource type="Resource" id="l11"]
+script = ExtResource("2")
+name = &"bolt_11"
+mesh = ExtResource("r2")
+texture = ExtResource("r1")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(0.62, 0.15, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.0274
+size_end = 1.0274
+delay = 0.4618
+life = 0.1224
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(-21.5423, 148.1136, -12.5468)
+offset = Vector3(-0.4081, 0.3384, 0.1452)
+
+[sub_resource type="Resource" id="l12"]
+script = ExtResource("2")
+name = &"bolt_12"
+mesh = ExtResource("r5")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(1.0, 1.0, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.1173
+size_end = 1.1173
+delay = 0.4618
+life = 0.1386
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(7.8466, 248.8398, 4.222)
+offset = Vector3(-0.3237, 0.0421, -0.1884)
+
+[sub_resource type="Resource" id="l13"]
+script = ExtResource("2")
+name = &"bolt_13"
+mesh = ExtResource("r4")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 4.0
+size_start = 0.9128
+size_end = 0.9128
+delay = 0.5564
+life = 0.1038
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(11.5249, 114.8056, 24.9679)
+offset = Vector3(-0.3823, 0.6553, 0.2791)
+
+[sub_resource type="Resource" id="l14"]
+script = ExtResource("2")
+name = &"bolt_14"
+mesh = ExtResource("r5")
+texture = ExtResource("r3")
+shape = 2
+texture_channel = 2
+billboard = false
+color = Color(1.0, 0.2, 0.85, 1.0)
+brightness = 4.0
+size_start = 1.478
+size_end = 1.478
+delay = 0.5564
+life = 0.0946
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(9.2573, 324.3009, 18.5551)
+offset = Vector3(-0.0746, 0.9486, 0.3613)
+
+[sub_resource type="Resource" id="l15"]
+script = ExtResource("2")
+name = &"bolt_15"
+mesh = ExtResource("r2")
+texture = ExtResource("r3")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(1.0, 1.0, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.2974
+size_end = 1.2974
+delay = 0.5564
+life = 0.1108
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(5.4433, 28.8727, 6.9702)
+offset = Vector3(0.444, 1.0558, 0.2733)
+
+[sub_resource type="Resource" id="l16"]
+script = ExtResource("2")
+name = &"bolt_16"
+mesh = ExtResource("r0")
+texture = ExtResource("r1")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.1776
+size_end = 1.1776
+delay = 0.6197
+life = 0.1063
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(0.7266, 111.6846, -20.6134)
+offset = Vector3(-0.4299, 1.1489, -0.1266)
+
+[sub_resource type="Resource" id="l17"]
+script = ExtResource("2")
+name = &"bolt_17"
+mesh = ExtResource("r0")
+texture = ExtResource("r1")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(1.0, 0.2, 0.85, 1.0)
+brightness = 4.0
+size_start = 1.4379
+size_end = 1.4379
+delay = 0.6197
+life = 0.0911
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(8.9068, 72.9268, -16.5196)
+offset = Vector3(0.3651, 0.792, 0.0873)
+
+[sub_resource type="Resource" id="l18"]
+script = ExtResource("2")
+name = &"bolt_18"
+mesh = ExtResource("r5")
+texture = ExtResource("r1")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(1.0, 0.2, 0.85, 1.0)
+brightness = 4.0
+size_start = 1.1429
+size_end = 1.1429
+delay = 0.6197
+life = 0.0839
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(-3.4552, 290.1558, 20.7111)
+offset = Vector3(0.3422, 0.4613, 0.179)
+
+[sub_resource type="Resource" id="l19"]
+script = ExtResource("2")
+name = &"bolt_19"
+mesh = ExtResource("r5")
+texture = ExtResource("r1")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.1104
+size_end = 1.1104
+delay = 0.6787
+life = 0.1198
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(22.5, 99.6466, -16.5436)
+offset = Vector3(-0.0444, 0.3302, -0.0608)
+
+[sub_resource type="Resource" id="l20"]
+script = ExtResource("2")
+name = &"bolt_20"
+mesh = ExtResource("r0")
+texture = ExtResource("r3")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(1.0, 1.0, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.0892
+size_end = 1.0892
+delay = 0.7435
+life = 0.0924
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(16.4364, 100.1245, 5.3777)
+offset = Vector3(0.1604, 0.3373, 0.0302)
+
+[sub_resource type="Resource" id="l21"]
+script = ExtResource("2")
+name = &"bolt_21"
+mesh = ExtResource("r2")
+texture = ExtResource("r3")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(1.0, 1.0, 1.0, 1.0)
+brightness = 4.0
+size_start = 0.9815
+size_end = 0.9815
+delay = 0.7435
+life = 0.0833
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(13.4607, 95.9085, 13.9627)
+offset = Vector3(0.2672, 1.1808, -0.1251)
+
+[sub_resource type="Resource" id="l22"]
+script = ExtResource("2")
+name = &"bolt_22"
+mesh = ExtResource("r2")
+texture = ExtResource("r3")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(1.0, 0.2, 0.85, 1.0)
+brightness = 4.0
+size_start = 1.2212
+size_end = 1.2212
+delay = 0.7435
+life = 0.1371
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(9.2246, 71.7629, -1.2429)
+offset = Vector3(-0.2892, 0.0129, 0.1069)
+
+[sub_resource type="Resource" id="l23"]
+script = ExtResource("2")
+name = &"bolt_23"
+mesh = ExtResource("r5")
+texture = ExtResource("r1")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(0.62, 0.15, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.3672
+size_end = 1.3672
+delay = 0.8264
+life = 0.0975
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(14.5966, 326.2453, -20.6395)
+offset = Vector3(0.3893, 0.8669, -0.1156)
+
+[sub_resource type="Resource" id="l24"]
+script = ExtResource("2")
+name = &"bolt_24"
+mesh = ExtResource("r2")
+texture = ExtResource("r1")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(1.0, 0.2, 0.85, 1.0)
+brightness = 4.0
+size_start = 1.23
+size_end = 1.23
+delay = 0.8936
+life = 0.1025
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(7.5661, 73.762, 11.0968)
+offset = Vector3(0.2865, 0.7699, 0.2665)
+
+[sub_resource type="Resource" id="l25"]
+script = ExtResource("2")
+name = &"bolt_25"
+mesh = ExtResource("r5")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.44
+size_end = 1.44
+delay = 0.8936
+life = 0.1384
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(1.8478, 284.6834, -8.9803)
+offset = Vector3(0.369, 1.0269, 0.0265)
+
+[sub_resource type="Resource" id="l26"]
+script = ExtResource("2")
+name = &"bolt_26"
+mesh = ExtResource("r2")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(1.0, 1.0, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.1645
+size_end = 1.1645
+delay = 0.8936
+life = 0.1238
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(-0.6276, 10.2277, 15.457)
+offset = Vector3(-0.3923, 0.9598, -0.0876)
+
+[sub_resource type="Resource" id="l27"]
+script = ExtResource("2")
+name = &"bolt_27"
+mesh = ExtResource("r0")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(1.0, 1.0, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.4999
+size_end = 1.4999
+delay = 0.9537
+life = 0.1362
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(-0.3709, 341.6956, -20.6988)
+offset = Vector3(-0.2507, 0.632, -0.0114)
+
+[sub_resource type="Resource" id="l28"]
+script = ExtResource("2")
+name = &"bolt_28"
+mesh = ExtResource("r5")
+texture = ExtResource("r3")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(1.0, 0.2, 0.85, 1.0)
+brightness = 4.0
+size_start = 1.2085
+size_end = 1.2085
+delay = 1.0374
+life = 0.0918
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(-5.9392, 304.2938, 20.0263)
+offset = Vector3(-0.2626, 1.0209, 0.4295)
+
+[sub_resource type="Resource" id="l29"]
+script = ExtResource("2")
+name = &"bolt_29"
+mesh = ExtResource("r4")
+texture = ExtResource("r3")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(1.0, 1.0, 1.0, 1.0)
+brightness = 4.0
+size_start = 1.1986
+size_end = 1.1986
+delay = 1.0374
+life = 0.1075
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(0.1587, 217.882, -23.6122)
+offset = Vector3(0.4225, 0.6192, 0.0604)
+
+[sub_resource type="Resource" id="l30"]
+script = ExtResource("2")
+name = &"bolt_30"
+mesh = ExtResource("r2")
+texture = ExtResource("r1")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.62, 0.15, 1.0, 1.0)
+brightness = 4.0
+size_start = 0.9559
+size_end = 0.9559
+delay = 1.0374
+life = 0.0746
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(1.9358, 148.9587, 22.8433)
+offset = Vector3(0.3811, 0.3231, 0.1076)
+
+[sub_resource type="Resource" id="l31"]
+script = ExtResource("2")
+name = &"arc_31"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 1
+color = Color(0.62, 0.15, 1.0, 1.0)
+brightness = 3.5
+billboard_scales = true
+squash = Vector3(0.405, 1.0, 1.0)
+size_start = 1.7108
+size_end = 1.7963
+delay = 0.0
+life = 0.09
+peak = 0.3
+hold_until = 0.7
+rotation_degrees = Vector3(0.0, 0.0, -31.3109)
+offset = Vector3(-0.0805, 0.2353, 0.2)
+
+[sub_resource type="Resource" id="l32"]
+script = ExtResource("2")
+name = &"arc_32"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 2
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.5
+billboard_scales = true
+squash = Vector3(0.3071, 1.0, 1.0)
+size_start = 1.6014
+size_end = 1.6814
+delay = 0.0682
+life = 0.09
+peak = 0.3
+hold_until = 0.7
+rotation_degrees = Vector3(0.0, 0.0, -27.5577)
+offset = Vector3(-0.4882, 0.5409, 0.2)
+
+[sub_resource type="Resource" id="l33"]
+script = ExtResource("2")
+name = &"arc_33"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 0
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.5
+billboard_scales = true
+squash = Vector3(0.3999, 1.0, 1.0)
+size_start = 1.4578
+size_end = 1.5307
+delay = 0.1689
+life = 0.09
+peak = 0.3
+hold_until = 0.7
+rotation_degrees = Vector3(0.0, 0.0, 6.5789)
+offset = Vector3(0.3519, 0.9482, 0.2)
+
+[sub_resource type="Resource" id="l34"]
+script = ExtResource("2")
+name = &"arc_34"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 2
+color = Color(0.62, 0.15, 1.0, 1.0)
+brightness = 3.5
+billboard_scales = true
+squash = Vector3(0.3047, 1.0, 1.0)
+size_start = 1.3773
+size_end = 1.4462
+delay = 0.2691
+life = 0.09
+peak = 0.3
+hold_until = 0.7
+rotation_degrees = Vector3(0.0, 0.0, 10.6405)
+offset = Vector3(0.3252, 0.939, 0.2)
+
+[sub_resource type="Resource" id="l35"]
+script = ExtResource("2")
+name = &"arc_35"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 2
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.5
+billboard_scales = true
+squash = Vector3(0.4059, 1.0, 1.0)
+size_start = 1.3806
+size_end = 1.4496
+delay = 0.3568
+life = 0.09
+peak = 0.3
+hold_until = 0.7
+rotation_degrees = Vector3(0.0, 0.0, 28.1007)
+offset = Vector3(0.1117, 1.2281, 0.2)
+
+[sub_resource type="Resource" id="l36"]
+script = ExtResource("2")
+name = &"arc_36"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 2
+color = Color(0.62, 0.15, 1.0, 1.0)
+brightness = 3.5
+billboard_scales = true
+squash = Vector3(0.4805, 1.0, 1.0)
+size_start = 1.4651
+size_end = 1.5384
+delay = 0.4231
+life = 0.09
+peak = 0.3
+hold_until = 0.7
+rotation_degrees = Vector3(0.0, 0.0, -14.7301)
+offset = Vector3(-0.185, 1.3073, 0.2)
+
+[sub_resource type="Resource" id="l37"]
+script = ExtResource("2")
+name = &"arc_37"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 0
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.5
+billboard_scales = true
+squash = Vector3(0.4778, 1.0, 1.0)
+size_start = 1.6988
+size_end = 1.7837
+delay = 0.4883
+life = 0.09
+peak = 0.3
+hold_until = 0.7
+rotation_degrees = Vector3(0.0, 0.0, -29.3967)
+offset = Vector3(-0.4119, 0.6655, 0.2)
+
+[sub_resource type="Resource" id="l38"]
+script = ExtResource("2")
+name = &"arc_38"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 1
+color = Color(1.0, 0.2, 0.85, 1.0)
+brightness = 3.5
+billboard_scales = true
+squash = Vector3(0.3252, 1.0, 1.0)
+size_start = 1.3889
+size_end = 1.4584
+delay = 0.5688
+life = 0.09
+peak = 0.3
+hold_until = 0.7
+rotation_degrees = Vector3(0.0, 0.0, -7.7777)
+offset = Vector3(0.1852, 0.2213, 0.2)
+
+[sub_resource type="Resource" id="l39"]
+script = ExtResource("2")
+name = &"arc_39"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 2
+color = Color(0.62, 0.15, 1.0, 1.0)
+brightness = 3.5
+billboard_scales = true
+squash = Vector3(0.3231, 1.0, 1.0)
+size_start = 1.2218
+size_end = 1.2829
+delay = 0.6328
+life = 0.09
+peak = 0.3
+hold_until = 0.7
+rotation_degrees = Vector3(0.0, 0.0, 0.4545)
+offset = Vector3(0.2582, 0.8033, 0.2)
+
+[sub_resource type="Resource" id="l40"]
+script = ExtResource("2")
+name = &"arc_40"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 0
+color = Color(0.62, 0.15, 1.0, 1.0)
+brightness = 3.5
+billboard_scales = true
+squash = Vector3(0.3212, 1.0, 1.0)
+size_start = 1.6226
+size_end = 1.7037
+delay = 0.7308
+life = 0.09
+peak = 0.3
+hold_until = 0.7
+rotation_degrees = Vector3(0.0, 0.0, -37.0051)
+offset = Vector3(0.0517, 0.8178, 0.2)
+
+[sub_resource type="Resource" id="l41"]
+script = ExtResource("2")
+name = &"arc_41"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 0
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.5
+billboard_scales = true
+squash = Vector3(0.3408, 1.0, 1.0)
+size_start = 1.0706
+size_end = 1.1241
+delay = 0.8206
+life = 0.09
+peak = 0.3
+hold_until = 0.7
+rotation_degrees = Vector3(0.0, 0.0, 27.2171)
+offset = Vector3(0.4903, 1.3123, 0.2)
+
+[sub_resource type="Resource" id="l42"]
+script = ExtResource("2")
+name = &"arc_42"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 0
+color = Color(1.0, 0.2, 0.85, 1.0)
+brightness = 3.5
+billboard_scales = true
+squash = Vector3(0.3924, 1.0, 1.0)
+size_start = 1.021
+size_end = 1.0721
+delay = 0.8773
+life = 0.09
+peak = 0.3
+hold_until = 0.7
+rotation_degrees = Vector3(0.0, 0.0, 21.1776)
+offset = Vector3(-0.1732, 0.7604, 0.2)
+
+[sub_resource type="Resource" id="l43"]
+script = ExtResource("2")
+name = &"arc_43"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 1
+color = Color(0.62, 0.15, 1.0, 1.0)
+brightness = 3.5
+billboard_scales = true
+squash = Vector3(0.3026, 1.0, 1.0)
+size_start = 1.0891
+size_end = 1.1435
+delay = 0.9634
+life = 0.09
+peak = 0.3
+hold_until = 0.7
+rotation_degrees = Vector3(0.0, 0.0, 16.0824)
+offset = Vector3(0.3443, 0.4175, 0.2)
+
+[sub_resource type="Resource" id="l44"]
+script = ExtResource("2")
+name = &"arc_44"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 2
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.5
+billboard_scales = true
+squash = Vector3(0.421, 1.0, 1.0)
+size_start = 1.2332
+size_end = 1.2948
+delay = 1.0452
+life = 0.09
+peak = 0.3
+hold_until = 0.7
+rotation_degrees = Vector3(0.0, 0.0, -32.4159)
+offset = Vector3(0.2923, 0.5884, 0.2)
+
+[sub_resource type="Resource" id="l45"]
+script = ExtResource("2")
+name = &"glint_0"
+texture = ExtResource("r7")
+shape = 0
+texture_channel = 1
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.0
+billboard_scales = true
+size_start = 0.1
+size_end = 0.5
+delay = 0.1
+life = 0.2
+peak = 0.3
+hold_until = 0.4
+offset = Vector3(0.2735, 1.3005, 0.3)
+
+[sub_resource type="Resource" id="l46"]
+script = ExtResource("2")
+name = &"glint_1"
+texture = ExtResource("r7")
+shape = 0
+texture_channel = 1
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.0
+billboard_scales = true
+size_start = 0.1
+size_end = 0.5
+delay = 0.23
+life = 0.2
+peak = 0.3
+hold_until = 0.4
+offset = Vector3(0.327, 1.3517, 0.3)
+
+[sub_resource type="Resource" id="l47"]
+script = ExtResource("2")
+name = &"glint_2"
+texture = ExtResource("r7")
+shape = 0
+texture_channel = 1
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.0
+billboard_scales = true
+size_start = 0.1
+size_end = 0.5
+delay = 0.36
+life = 0.2
+peak = 0.3
+hold_until = 0.4
+offset = Vector3(0.0557, 0.7528, 0.3)
+
+[sub_resource type="Resource" id="l48"]
+script = ExtResource("2")
+name = &"glint_3"
+texture = ExtResource("r7")
+shape = 0
+texture_channel = 1
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.0
+billboard_scales = true
+size_start = 0.1
+size_end = 0.5
+delay = 0.49
+life = 0.2
+peak = 0.3
+hold_until = 0.4
+offset = Vector3(0.0677, 0.8728, 0.3)
+
+[sub_resource type="Resource" id="l49"]
+script = ExtResource("2")
+name = &"glint_4"
+texture = ExtResource("r7")
+shape = 0
+texture_channel = 1
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.0
+billboard_scales = true
+size_start = 0.1
+size_end = 0.5
+delay = 0.62
+life = 0.2
+peak = 0.3
+hold_until = 0.4
+offset = Vector3(0.2099, 0.8236, 0.3)
+
+[sub_resource type="Resource" id="l50"]
+script = ExtResource("2")
+name = &"glint_5"
+texture = ExtResource("r7")
+shape = 0
+texture_channel = 1
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.0
+billboard_scales = true
+size_start = 0.1
+size_end = 0.5
+delay = 0.75
+life = 0.2
+peak = 0.3
+hold_until = 0.4
+offset = Vector3(-0.307, 1.1944, 0.3)
+
+[sub_resource type="Resource" id="l51"]
+script = ExtResource("2")
+name = &"glint_6"
+texture = ExtResource("r7")
+shape = 0
+texture_channel = 1
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.0
+billboard_scales = true
+size_start = 0.1
+size_end = 0.5
+delay = 0.88
+life = 0.2
+peak = 0.3
+hold_until = 0.4
+offset = Vector3(-0.272, 1.347, 0.3)
+
+[sub_resource type="Resource" id="l52"]
+script = ExtResource("2")
+name = &"glint_7"
+texture = ExtResource("r7")
+shape = 0
+texture_channel = 1
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.0
+billboard_scales = true
+size_start = 0.1
+size_end = 0.5
+delay = 1.01
+life = 0.2
+peak = 0.3
+hold_until = 0.4
+offset = Vector3(-0.2934, 0.8639, 0.3)
+
+[sub_resource type="Resource" id="l53"]
+script = ExtResource("2")
+name = &"aura"
+texture = ExtResource("r8")
+shape = 0
+texture_channel = 0
+color = Color(0.45, 0.1, 0.9, 1.0)
+brightness = 1.4
+billboard_scales = true
+size_start = 1.8
+size_end = 2.2
+life = 1.15
+peak = 0.2
+hold_until = 0.9
+grow_power = 1.0
+offset = Vector3(0.0, 0.9, 0.1)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_bolts"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22"), SubResource("l23"), SubResource("l24"), SubResource("l25"), SubResource("l26"), SubResource("l27"), SubResource("l28"), SubResource("l29"), SubResource("l30"), SubResource("l31"), SubResource("l32"), SubResource("l33"), SubResource("l34"), SubResource("l35"), SubResource("l36"), SubResource("l37"), SubResource("l38"), SubResource("l39"), SubResource("l40"), SubResource("l41"), SubResource("l42"), SubResource("l43"), SubResource("l44"), SubResource("l45"), SubResource("l46"), SubResource("l47"), SubResource("l48"), SubResource("l49"), SubResource("l50"), SubResource("l51"), SubResource("l52"), SubResource("l53")])

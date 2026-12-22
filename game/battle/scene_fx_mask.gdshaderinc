@@ -7,6 +7,12 @@ instance uniform float progress = 0.0;
 instance uniform float strength = 1.0;
 instance uniform float spin = 0.0;
 uniform sampler2D mask : source_color, filter_linear_mipmap, repeat_disable;
+// The same texture again, set only on layers that scroll or tile it (the lookup must wrap around).
+uniform sampler2D mask_wrap : source_color, filter_linear_mipmap, repeat_enable;
+uniform bool scrolled = false;
+uniform vec2 scroll_total = vec2(0.0); // texture widths slid over the whole life
+uniform vec2 tiles = vec2(1.0);
+uniform vec2 scroll_from = vec2(0.0);
 // Faint leftovers in a packed channel are dropped, or the quad shows as a thin square.
 const float BLACK_LEVEL = 0.05;
 uniform int channel = 0;
@@ -40,7 +46,7 @@ void vertex() {
 
 void fragment() {
 	// The mask channel is data, not a colour: undo the sRGB decode of the sampler for red, green and blue.
-	vec4 t = texture(mask, UV);
+	vec4 t = scrolled ? texture(mask_wrap, UV * tiles + scroll_from + scroll_total * progress) : texture(mask, UV);
 	float shape = channel == 3 ? t.a : pow(t[channel], 1.0 / 2.2);
 	shape = clamp((shape - BLACK_LEVEL) / (1.0 - BLACK_LEVEL), 0.0, 1.0);
 	if (edge_fade > 0.0) {

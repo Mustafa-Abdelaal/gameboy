@@ -9,6 +9,7 @@ enum Scope {
 	MOVE,      ## once per move, timed from the first hit's contact
 	EACH_HIT,  ## at every hit's contact
 	LAST_HIT,  ## only at the final hit's contact
+	FIRST_HIT, ## only at the first hit's contact (a `hits_in_turn` move's cues between its two rounds of blows)
 }
 
 ## The kinds CuePlayer can run. Anything else is skipped with one warning (validator: a warning too).

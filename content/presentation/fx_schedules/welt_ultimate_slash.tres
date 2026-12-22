@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_slash.tscn" id="welt_ult_slash"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_space.tscn" id="welt_ult_space"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_embers.tscn" id="welt_ult_embers"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_flare.tscn" id="welt_ult_flare"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_flare_screen.tscn" id="welt_ult_flare_screen"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_scar.tscn" id="welt_ult_scar"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_blackbar.tscn" id="welt_ult_blackbar"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_strike.tscn" id="welt_ult_strike"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("welt_ult_slash")
+start = 7.27
+seconds = 0.98
+attach = 5
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("welt_ult_space")
+start = 8.1
+seconds = 0.32
+attach = 5
+offset = Vector3(0, 0, -7)
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+scene = ExtResource("welt_ult_embers")
+start = 8.1
+seconds = 0.34
+attach = 5
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("welt_ult_flare")
+start = 8.42
+seconds = 0.25
+attach = 5
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+scene = ExtResource("welt_ult_flare_screen")
+start = 8.42
+seconds = 0.3
+attach = 3
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+scene = ExtResource("welt_ult_scar")
+start = 8.65
+seconds = 1.75
+attach = 0
+face_enemies = true
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("entry")
+scene = ExtResource("welt_ult_blackbar")
+start = 10.35
+seconds = 0.3
+attach = 5
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("entry")
+scene = ExtResource("welt_ult_strike")
+start = 10.65
+seconds = 1.0
+attach = 5
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7")])

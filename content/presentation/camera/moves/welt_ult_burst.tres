@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CameraMove" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/camera_key.gd" id="2"]
+
+[sub_resource type="Resource" id="key_0"]
+script = ExtResource("2")
+frame = 0
+anchor = 3
+look_at = 0
+back = -3.2
+side = 0.4
+height = 1.6
+look_height = 1.7
+look_share = 0.1
+roll_degrees = 8.0
+fov = 30.0
+path = 0
+ease = 0
+size_from = 0
+
+[sub_resource type="Resource" id="key_1"]
+script = ExtResource("2")
+frame = 20
+anchor = 3
+look_at = 0
+back = -2.7
+side = 0.4
+height = 1.6
+look_height = 1.7
+look_share = 0.1
+roll_degrees = 4.0
+fov = 27.0
+path = 0
+ease = 2
+size_from = 0
+
+[resource]
+script = ExtResource("1")
+fps = 30
+keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1")])
+return_shot = &""
+heroes_only = true

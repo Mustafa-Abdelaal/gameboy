@@ -205,6 +205,12 @@ func _mask_material(layer: SceneFxLayer) -> ShaderMaterial:
 		mat.set_shader_parameter("fade_in_end", layer.peak)
 		mat.set_shader_parameter("hold_until", maxf(layer.hold_until, layer.peak))
 		mat.set_shader_parameter("edge_fade", layer.mask_edge_fade)
+		if layer.uses_scroll():
+			mat.set_shader_parameter("scrolled", true)
+			mat.set_shader_parameter("mask_wrap", layer.texture)
+			mat.set_shader_parameter("scroll_total", layer.scroll * layer.life)
+			mat.set_shader_parameter("tiles", layer.scroll_tiles)
+			mat.set_shader_parameter("scroll_from", layer.scroll_from)
 		if layer.erode_texture != null:
 			mat.set_shader_parameter("erode", true)
 			mat.set_shader_parameter("erode_noise", layer.erode_texture)

@@ -12,7 +12,7 @@ extends Node
 ## before the blow). A cue at a positive frame starts counting game time from the moment contact
 ## was seen, so a hit-stop at frame 0 delays nothing else.
 ## Scopes: MOVE cues fire once, from the first hit; EACH_HIT cues at every hit; LAST_HIT cues
-## only at the final hit. The cue actions only call code the battle already has; the timing
+## only at the final hit; FIRST_HIT cues only at the first hit. The cue actions only call code the battle already has; the timing
 ## maths is in the static functions at the top (tests/unit/battle/test_cue_player.gd).
 ##
 ## A timeline with `hits_in_turn` (a party ultimate) plays one thing after another instead: first its
@@ -31,6 +31,9 @@ var active: MoveTimeline
 var schedule_dir := FxSchedule.DIR
 ## Plays the effect scenes of an `fx_schedule` cue.
 var schedule_player: FxSchedulePlayer
+## More players, made while `schedule_player` is busy: several schedule cues start at the same moment
+## (one player holds one schedule), and each plays beside the others.
+var _extra_schedule_players: Array[FxSchedulePlayer] = []
 ## Schedule cues this move has started: an area hit plays its LAST_HIT cues once per enemy.
 var _started_schedules: Dictionary[TimelineCue, bool] = {}
 
@@ -94,6 +97,9 @@ static func cues_for_hit(timeline: MoveTimeline, hit_index: int, hit_count: int,
 				out.append(cue)
 			TimelineCue.Scope.LAST_HIT:
 				if hit_index == hit_count - 1:
+					out.append(cue)
+			TimelineCue.Scope.FIRST_HIT:
+				if hit_index == 0:
 					out.append(cue)
 	return out
 
@@ -206,6 +212,11 @@ func action() -> BattleEvent:
 func clear() -> void:
 	if schedule_player != null:
 		schedule_player.stop()
+	for extra in _extra_schedule_players:
+		if is_instance_valid(extra):
+			extra.stop()
+			extra.queue_free()
+	_extra_schedule_players.clear()
 	_tl = null
 	active = null
 	_action = null
@@ -442,13 +453,22 @@ func _start_schedule(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, ta
 		return
 	var gen := _gen
 	var arena: Array[Node] = [_b.get_node_or_null("Floor"), _b._stage_root]
-	schedule_player.play(schedule, actor, target, _enemy_views(ev), _b._camera, arena)
-	if not schedule_player.is_playing():
+	var player := schedule_player
+	if player.is_playing():  # another schedule of this move runs: this one gets its own player
+		player = FxSchedulePlayer.new()
+		player.skipped = _ultimate_skipped
+		add_child(player)
+		_extra_schedule_players.append(player)
+	player.play(schedule, actor, target, _enemy_views(ev), _b._camera, arena)
+	if not player.is_playing():
 		return
 	_b._pending_hits += 1
-	await schedule_player.finished
+	await player.finished
 	if gen == _b._generation:
 		_b._pending_hits -= 1
+	if player != schedule_player and is_instance_valid(player):
+		_extra_schedule_players.erase(player)
+		player.queue_free()
 
 
 func _ultimate_skipped() -> bool:

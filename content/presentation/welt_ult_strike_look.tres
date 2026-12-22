@@ -1,0 +1,844 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_25.png" id="t_Glow_25"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_40.png" id="t_Glow_40"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_07.png" id="t_Lightning_07"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Streak_08.png" id="t_Streak_08"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Star_01.png" id="t_Star_01"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Trail_100.png" id="t_Trail_100"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Player_M_Skill03_002.obj" id="m_Model_Player_M_Skill03_002"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Player_M_Skill03_003.obj" id="m_Model_Player_M_Skill03_003"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Player_M_Skill03_004.obj" id="m_Model_Player_M_Skill03_004"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Trail_12_01.obj" id="m_Model_Trail_12_01"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Trail_12_02.obj" id="m_Model_Trail_12_02"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"core_glow"
+shape = 0
+texture = ExtResource("t_Glow_25")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.2, 0.9, 1)
+brightness = 2.2
+size_start = 1
+size_end = 3.2
+life = 0.4
+peak = 0.1
+hold_until = 0.3
+grow_power = 2
+offset = Vector3(0.55, 0.32, -3)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"core_white"
+shape = 0
+texture = ExtResource("t_Glow_25")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 1, 1, 1)
+brightness = 2
+size_start = 0.5
+size_end = 1.2
+life = 0.2
+peak = 0.15
+hold_until = 0.3
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.9)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"flare_star"
+shape = 0
+texture = ExtResource("t_Glow_40")
+texture_channel = 1
+billboard_scales = true
+color = Color(1, 0.7, 1, 1)
+brightness = 2.2
+size_start = 1
+size_end = 2.6
+life = 0.4
+peak = 0.1
+hold_until = 0.3
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.8)
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"flare_lines"
+shape = 0
+texture = ExtResource("t_Glow_40")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.2, 0.95, 1)
+brightness = 1.8
+size_start = 1.5
+size_end = 4.5
+life = 0.4
+peak = 0.1
+hold_until = 0.3
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.8)
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"bolt_0"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_002")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 0
+billboard = false
+color = Color(1, 0.8, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0, 0)
+size_start = 1.7835
+size_end = 2.9725
+delay = 0.2928
+life = 0.1576
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, -93.9151)
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"bolt_1"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_003")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.35, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0.25, 0)
+size_start = 2.1912
+size_end = 3.6521
+delay = 0.358
+life = 0.1891
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, -60.9892)
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("2")
+name = &"bolt_2"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_004")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 2
+billboard = false
+color = Color(1, 0.8, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0.5, 0)
+size_start = 1.8731
+size_end = 3.1218
+delay = 0.4924
+life = 0.1235
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, -44.2097)
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("2")
+name = &"bolt_3"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_002")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 0
+billboard = false
+color = Color(1, 0.35, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0.75, 0)
+size_start = 2.1775
+size_end = 3.6292
+delay = 0.0219
+life = 0.1852
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, -13.5169)
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("2")
+name = &"bolt_4"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_003")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.8, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0, 0)
+size_start = 2.1622
+size_end = 3.6037
+delay = 0.3669
+life = 0.1831
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, 13.8388)
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("2")
+name = &"bolt_5"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_004")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 2
+billboard = false
+color = Color(1, 0.35, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0.25, 0)
+size_start = 2.0628
+size_end = 3.438
+delay = 0.2522
+life = 0.1851
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, 22.7862)
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("2")
+name = &"bolt_6"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_002")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 0
+billboard = false
+color = Color(1, 0.8, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0.5, 0)
+size_start = 2.3534
+size_end = 3.9223
+delay = 0.292
+life = 0.1904
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, 60.0936)
+
+[sub_resource type="Resource" id="l11"]
+script = ExtResource("2")
+name = &"bolt_7"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_003")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.35, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0.75, 0)
+size_start = 2.2256
+size_end = 3.7093
+delay = 0.115
+life = 0.1128
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, 81.6579)
+
+[sub_resource type="Resource" id="l12"]
+script = ExtResource("2")
+name = &"bolt_8"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_004")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 2
+billboard = false
+color = Color(1, 0.8, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0, 0)
+size_start = 1.9063
+size_end = 3.1771
+delay = 0.0525
+life = 0.1852
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, 94.6619)
+
+[sub_resource type="Resource" id="l13"]
+script = ExtResource("2")
+name = &"bolt_9"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_002")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 0
+billboard = false
+color = Color(1, 0.35, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0.25, 0)
+size_start = 2.1627
+size_end = 3.6044
+delay = 0.3131
+life = 0.1713
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, 127.1705)
+
+[sub_resource type="Resource" id="l14"]
+script = ExtResource("2")
+name = &"bolt_10"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_003")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.8, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0.5, 0)
+size_start = 1.5632
+size_end = 2.6053
+delay = 0.3988
+life = 0.1773
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, 149.7859)
+
+[sub_resource type="Resource" id="l15"]
+script = ExtResource("2")
+name = &"bolt_11"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_004")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 2
+billboard = false
+color = Color(1, 0.35, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0.75, 0)
+size_start = 2.0738
+size_end = 3.4563
+delay = 0.3296
+life = 0.1159
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, 174.0594)
+
+[sub_resource type="Resource" id="l16"]
+script = ExtResource("2")
+name = &"bolt_12"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_002")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 0
+billboard = false
+color = Color(1, 0.8, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0, 0)
+size_start = 1.8021
+size_end = 3.0035
+delay = 0.0372
+life = 0.1339
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, 202.7358)
+
+[sub_resource type="Resource" id="l17"]
+script = ExtResource("2")
+name = &"bolt_13"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_003")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.35, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0.25, 0)
+size_start = 1.757
+size_end = 2.9283
+delay = 0.3699
+life = 0.1978
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, 226.5867)
+
+[sub_resource type="Resource" id="l18"]
+script = ExtResource("2")
+name = &"bolt_14"
+shape = 2
+mesh = ExtResource("m_Model_Player_M_Skill03_004")
+texture = ExtResource("t_Lightning_07")
+texture_channel = 2
+billboard = false
+color = Color(1, 0.8, 1, 1)
+brightness = 2.4
+scroll_tiles = Vector2(0.25, 1)
+scroll_from = Vector2(0.5, 0)
+size_start = 1.9273
+size_end = 3.2121
+delay = 0.2395
+life = 0.1715
+peak = 0.2
+hold_until = 0.5
+grow_power = 2
+offset = Vector3(0.55, 0.32, -2.7)
+rotation_degrees = Vector3(0, 0, 245.879)
+
+[sub_resource type="Resource" id="l19"]
+script = ExtResource("2")
+name = &"spike_0"
+shape = 0
+texture = ExtResource("t_Streak_08")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.12, 0.9, 1)
+brightness = 2.4
+size_start = 1
+size_end = 2.8
+squash = Vector3(1, 0.45, 1)
+delay = 0.0771
+life = 0.32
+peak = 0.15
+hold_until = 0.4
+grow_power = 2
+offset = Vector3(1.1833, 0.3673, -2.85)
+rotation_degrees = Vector3(0, 0, 184.2715)
+
+[sub_resource type="Resource" id="l20"]
+script = ExtResource("2")
+name = &"spike_1"
+shape = 0
+texture = ExtResource("t_Streak_08")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.12, 0.9, 1)
+brightness = 2.4
+size_start = 1
+size_end = 2.8
+squash = Vector3(1, 0.45, 1)
+delay = 0.0305
+life = 0.32
+peak = 0.15
+hold_until = 0.4
+grow_power = 2
+offset = Vector3(1.0041, 0.515, -2.85)
+rotation_degrees = Vector3(0, 0, 203.2395)
+
+[sub_resource type="Resource" id="l21"]
+script = ExtResource("2")
+name = &"spike_2"
+shape = 0
+texture = ExtResource("t_Streak_08")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.12, 0.9, 1)
+brightness = 2.4
+size_start = 1
+size_end = 2.8
+squash = Vector3(1, 0.45, 1)
+delay = 0.0681
+life = 0.32
+peak = 0.15
+hold_until = 0.4
+grow_power = 2
+offset = Vector3(0.7882, 0.8061, -2.85)
+rotation_degrees = Vector3(0, 0, 243.8915)
+
+[sub_resource type="Resource" id="l22"]
+script = ExtResource("2")
+name = &"spike_3"
+shape = 0
+texture = ExtResource("t_Streak_08")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.12, 0.9, 1)
+brightness = 2.4
+size_start = 1
+size_end = 2.8
+squash = Vector3(1, 0.45, 1)
+delay = 0.0323
+life = 0.32
+peak = 0.15
+hold_until = 0.4
+grow_power = 2
+offset = Vector3(0.6135, 0.7839, -2.85)
+rotation_degrees = Vector3(0, 0, 262.1995)
+
+[sub_resource type="Resource" id="l23"]
+script = ExtResource("2")
+name = &"spike_4"
+shape = 0
+texture = ExtResource("t_Streak_08")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.12, 0.9, 1)
+brightness = 2.4
+size_start = 1
+size_end = 2.8
+squash = Vector3(1, 0.45, 1)
+delay = 0.0811
+life = 0.32
+peak = 0.15
+hold_until = 0.4
+grow_power = 2
+offset = Vector3(0.1942, 0.8731, -2.85)
+rotation_degrees = Vector3(0, 0, 302.752)
+
+[sub_resource type="Resource" id="l24"]
+script = ExtResource("2")
+name = &"spike_5"
+shape = 0
+texture = ExtResource("t_Streak_08")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.12, 0.9, 1)
+brightness = 2.4
+size_start = 1
+size_end = 2.8
+squash = Vector3(1, 0.45, 1)
+delay = 0.0558
+life = 0.32
+peak = 0.15
+hold_until = 0.4
+grow_power = 2
+offset = Vector3(0.0446, 0.6525, -2.85)
+rotation_degrees = Vector3(0, 0, 326.6537)
+
+[sub_resource type="Resource" id="l25"]
+script = ExtResource("2")
+name = &"spike_6"
+shape = 0
+texture = ExtResource("t_Streak_08")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.12, 0.9, 1)
+brightness = 2.4
+size_start = 1
+size_end = 2.8
+squash = Vector3(1, 0.45, 1)
+delay = 0.1072
+life = 0.32
+peak = 0.15
+hold_until = 0.4
+grow_power = 2
+offset = Vector3(0.0645, 0.3246, -2.85)
+rotation_degrees = Vector3(0, 0, 359.4614)
+
+[sub_resource type="Resource" id="l26"]
+script = ExtResource("2")
+name = &"spike_7"
+shape = 0
+texture = ExtResource("t_Streak_08")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.12, 0.9, 1)
+brightness = 2.4
+size_start = 1
+size_end = 2.8
+squash = Vector3(1, 0.45, 1)
+delay = 0.1124
+life = 0.32
+peak = 0.15
+hold_until = 0.4
+grow_power = 2
+offset = Vector3(-0.1227, 0.0036, -2.85)
+rotation_degrees = Vector3(0, 0, 385.188)
+
+[sub_resource type="Resource" id="l27"]
+script = ExtResource("2")
+name = &"spike_8"
+shape = 0
+texture = ExtResource("t_Streak_08")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.12, 0.9, 1)
+brightness = 2.4
+size_start = 1
+size_end = 2.8
+squash = Vector3(1, 0.45, 1)
+delay = 0.0984
+life = 0.32
+peak = 0.15
+hold_until = 0.4
+grow_power = 2
+offset = Vector3(0.1904, -0.1449, -2.85)
+rotation_degrees = Vector3(0, 0, 412.2801)
+
+[sub_resource type="Resource" id="l28"]
+script = ExtResource("2")
+name = &"spike_9"
+shape = 0
+texture = ExtResource("t_Streak_08")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.12, 0.9, 1)
+brightness = 2.4
+size_start = 1
+size_end = 2.8
+squash = Vector3(1, 0.45, 1)
+delay = 0.0322
+life = 0.32
+peak = 0.15
+hold_until = 0.4
+grow_power = 2
+offset = Vector3(0.6262, -0.2598, -2.85)
+rotation_degrees = Vector3(0, 0, 457.4897)
+
+[sub_resource type="Resource" id="l29"]
+script = ExtResource("2")
+name = &"spike_10"
+shape = 0
+texture = ExtResource("t_Streak_08")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.12, 0.9, 1)
+brightness = 2.4
+size_start = 1
+size_end = 2.8
+squash = Vector3(1, 0.45, 1)
+delay = 0.0253
+life = 0.32
+peak = 0.15
+hold_until = 0.4
+grow_power = 2
+offset = Vector3(0.8642, -0.343, -2.85)
+rotation_degrees = Vector3(0, 0, 475.3574)
+
+[sub_resource type="Resource" id="l30"]
+script = ExtResource("2")
+name = &"spike_11"
+shape = 0
+texture = ExtResource("t_Streak_08")
+texture_channel = 1
+billboard = false
+color = Color(1, 0.12, 0.9, 1)
+brightness = 2.4
+size_start = 1
+size_end = 2.8
+squash = Vector3(1, 0.45, 1)
+delay = 0.0629
+life = 0.32
+peak = 0.15
+hold_until = 0.4
+grow_power = 2
+offset = Vector3(0.982, 0.0835, -2.85)
+rotation_degrees = Vector3(0, 0, 511.3036)
+
+[sub_resource type="Resource" id="l31"]
+script = ExtResource("2")
+name = &"star_0"
+shape = 0
+texture = ExtResource("t_Star_01")
+texture_channel = 3
+billboard_scales = true
+color = Color(1, 0.85, 1, 1)
+brightness = 2.2
+size_start = 0.15
+size_end = 0.5
+delay = 0.3811
+life = 0.2265
+peak = 0.25
+hold_until = 0.5
+grow_power = 1
+offset = Vector3(1.5107, 0.3375, -2.8)
+
+[sub_resource type="Resource" id="l32"]
+script = ExtResource("2")
+name = &"star_1"
+shape = 0
+texture = ExtResource("t_Star_01")
+texture_channel = 3
+billboard_scales = true
+color = Color(1, 0.85, 1, 1)
+brightness = 2.2
+size_start = 0.15
+size_end = 0.5
+delay = 0.3547
+life = 0.3407
+peak = 0.25
+hold_until = 0.5
+grow_power = 1
+offset = Vector3(-0.2558, 1.1154, -2.8)
+
+[sub_resource type="Resource" id="l33"]
+script = ExtResource("2")
+name = &"star_2"
+shape = 0
+texture = ExtResource("t_Star_01")
+texture_channel = 3
+billboard_scales = true
+color = Color(1, 0.85, 1, 1)
+brightness = 2.2
+size_start = 0.15
+size_end = 0.5
+delay = 0.1945
+life = 0.205
+peak = 0.25
+hold_until = 0.5
+grow_power = 1
+offset = Vector3(-0.9392, 0.3034, -2.8)
+
+[sub_resource type="Resource" id="l34"]
+script = ExtResource("2")
+name = &"star_3"
+shape = 0
+texture = ExtResource("t_Star_01")
+texture_channel = 3
+billboard_scales = true
+color = Color(1, 0.85, 1, 1)
+brightness = 2.2
+size_start = 0.15
+size_end = 0.5
+delay = 0.1803
+life = 0.2604
+peak = 0.25
+hold_until = 0.5
+grow_power = 1
+offset = Vector3(-0.5279, 0.0079, -2.8)
+
+[sub_resource type="Resource" id="l35"]
+script = ExtResource("2")
+name = &"star_4"
+shape = 0
+texture = ExtResource("t_Star_01")
+texture_channel = 3
+billboard_scales = true
+color = Color(1, 0.85, 1, 1)
+brightness = 2.2
+size_start = 0.15
+size_end = 0.5
+delay = 0.1264
+life = 0.368
+peak = 0.25
+hold_until = 0.5
+grow_power = 1
+offset = Vector3(-0.9448, 0.8215, -2.8)
+
+[sub_resource type="Resource" id="l36"]
+script = ExtResource("2")
+name = &"star_5"
+shape = 0
+texture = ExtResource("t_Star_01")
+texture_channel = 3
+billboard_scales = true
+color = Color(1, 0.85, 1, 1)
+brightness = 2.2
+size_start = 0.15
+size_end = 0.5
+delay = 0.3356
+life = 0.224
+peak = 0.25
+hold_until = 0.5
+grow_power = 1
+offset = Vector3(1.8292, 0.746, -2.8)
+
+[sub_resource type="Resource" id="l37"]
+script = ExtResource("2")
+name = &"star_6"
+shape = 0
+texture = ExtResource("t_Star_01")
+texture_channel = 3
+billboard_scales = true
+color = Color(1, 0.85, 1, 1)
+brightness = 2.2
+size_start = 0.15
+size_end = 0.5
+delay = 0.3606
+life = 0.258
+peak = 0.25
+hold_until = 0.5
+grow_power = 1
+offset = Vector3(0.1667, 0.1058, -2.8)
+
+[sub_resource type="Resource" id="l38"]
+script = ExtResource("2")
+name = &"star_7"
+shape = 0
+texture = ExtResource("t_Star_01")
+texture_channel = 3
+billboard_scales = true
+color = Color(1, 0.85, 1, 1)
+brightness = 2.2
+size_start = 0.15
+size_end = 0.5
+delay = 0.3995
+life = 0.3178
+peak = 0.25
+hold_until = 0.5
+grow_power = 1
+offset = Vector3(0.1321, 0.1761, -2.8)
+
+[sub_resource type="Resource" id="l39"]
+script = ExtResource("2")
+name = &"black_ribbon_0"
+shape = 2
+mesh = ExtResource("m_Model_Trail_12_01")
+texture = ExtResource("t_Trail_100")
+texture_channel = 1
+billboard = false
+additive = false
+color = Color(0.02, 0, 0.05, 1)
+brightness = 1
+size_start = 0.6
+size_end = 1
+delay = 0.05
+life = 0.7
+peak = 0.1
+hold_until = 0.4
+grow_power = 2
+offset = Vector3(0.35, 0.47, -2.6)
+rotation_degrees = Vector3(0, 0, 25)
+
+[sub_resource type="Resource" id="l40"]
+script = ExtResource("2")
+name = &"black_ribbon_1"
+shape = 2
+mesh = ExtResource("m_Model_Trail_12_02")
+texture = ExtResource("t_Trail_100")
+texture_channel = 1
+billboard = false
+additive = false
+color = Color(0.02, 0, 0.05, 1)
+brightness = 1
+size_start = 0.48
+size_end = 0.8
+delay = 0.05
+life = 0.7
+peak = 0.1
+hold_until = 0.4
+grow_power = 2
+offset = Vector3(0.85, -0.18, -2.6)
+rotation_degrees = Vector3(0, 0, -60)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_strike"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22"), SubResource("l23"), SubResource("l24"), SubResource("l25"), SubResource("l26"), SubResource("l27"), SubResource("l28"), SubResource("l29"), SubResource("l30"), SubResource("l31"), SubResource("l32"), SubResource("l33"), SubResource("l34"), SubResource("l35"), SubResource("l36"), SubResource("l37"), SubResource("l38"), SubResource("l39"), SubResource("l40")])

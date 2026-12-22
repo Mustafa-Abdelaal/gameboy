@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_dive.tscn" id="welt_ult_dive"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_dive_screen.tscn" id="welt_ult_dive_screen"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_whiteout.tscn" id="welt_ult_whiteout"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_blackbar.tscn" id="welt_ult_blackbar"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("welt_ult_dive")
+start = 5.75
+seconds = 1.05
+attach = 5
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("welt_ult_dive_screen")
+start = 5.75
+seconds = 1.4
+attach = 3
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+scene = ExtResource("welt_ult_whiteout")
+start = 6.65
+seconds = 0.5
+attach = 5
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("welt_ult_blackbar")
+start = 7.09
+seconds = 0.2
+attach = 5
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3")])

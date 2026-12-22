@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cy605shql2rhl"
+path="res://.godot/imported/Eff_Avatar_Welt_00_Welt_Skill03_BkackBall_01.obj-30fe7401d7c2d0a8c5c2d946433cf3c0.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Eff_Avatar_Welt_00_Welt_Skill03_BkackBall_01.obj-30fe7401d7c2d0a8c5c2d946433cf3c0.mesh"]
+
+source_file="res://assets/effects/welt/meshes/Eff_Avatar_Welt_00_Welt_Skill03_BkackBall_01.obj"
+dest_files=["res://.godot/imported/Eff_Avatar_Welt_00_Welt_Skill03_BkackBall_01.obj-30fe7401d7c2d0a8c5c2d946433cf3c0.mesh", "res://.godot/imported/Eff_Avatar_Welt_00_Welt_Skill03_BkackBall_01.obj-30fe7401d7c2d0a8c5c2d946433cf3c0.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

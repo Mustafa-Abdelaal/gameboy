@@ -1,0 +1,138 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_25.png" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Aura_87.png" id="r1"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"orange_flood"
+texture = ExtResource("r0")
+texture_channel = 0
+color = Color(1, 0.45, 0.1, 1)
+end_color = Color(1, 0.8, 0.5, 1)
+color_mix_from = 0.3
+brightness = 3.2
+billboard_scales = true
+size_start = 14
+size_end = 60
+life = 0.45
+peak = 0.1
+hold_until = 1
+grow_power = 1
+offset = Vector3(1.8, 1.4, -14)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"white_flood"
+texture = ExtResource("r0")
+texture_channel = 0
+color = Color(1, 1, 1, 1)
+brightness = 5
+billboard_scales = true
+size_start = 6
+size_end = 60
+delay = 0.05
+life = 0.4
+peak = 0.5
+hold_until = 1
+grow_power = 1
+offset = Vector3(1.8, 1.4, -14)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"shards_0"
+texture = ExtResource("r1")
+texture_channel = 3
+billboard = false
+additive = false
+color = Color(0.62, 0.5, 0.72, 1)
+brightness = 1.3
+scroll_tiles = Vector2(1, 0.25)
+scroll_from = Vector2(0, 0)
+size_start = 14
+size_end = 34
+squash = Vector3(1.78, 1, 1)
+delay = 0
+life = 0.45
+peak = 0.2
+hold_until = 1
+grow_power = 1
+offset = Vector3(0, 0, -6)
+rotation_degrees = Vector3(0, 0, 0)
+spin_degrees_per_second = 0
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"shards_1"
+texture = ExtResource("r1")
+texture_channel = 3
+billboard = false
+additive = false
+color = Color(0.62, 0.5, 0.72, 1)
+brightness = 1.3
+scroll_tiles = Vector2(1, 0.25)
+scroll_from = Vector2(0, 0.25)
+size_start = 16
+size_end = 38
+squash = Vector3(1.78, 1, 1)
+delay = 0.03
+life = 0.42
+peak = 0.2
+hold_until = 1
+grow_power = 1
+offset = Vector3(0, 0, -6.5)
+rotation_degrees = Vector3(0, 0, 17)
+spin_degrees_per_second = 0
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"shards_2"
+texture = ExtResource("r1")
+texture_channel = 3
+billboard = false
+additive = false
+color = Color(0.62, 0.5, 0.72, 1)
+brightness = 1.3
+scroll_tiles = Vector2(1, 0.25)
+scroll_from = Vector2(0, 0.5)
+size_start = 18
+size_end = 42
+squash = Vector3(1.78, 1, 1)
+delay = 0.06
+life = 0.39
+peak = 0.2
+hold_until = 1
+grow_power = 1
+offset = Vector3(0, 0, -7)
+rotation_degrees = Vector3(0, 0, 34)
+spin_degrees_per_second = 0
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"shards_3"
+texture = ExtResource("r1")
+texture_channel = 3
+billboard = false
+additive = false
+color = Color(0.62, 0.5, 0.72, 1)
+brightness = 1.3
+scroll_tiles = Vector2(1, 0.25)
+scroll_from = Vector2(0, 0.75)
+size_start = 20
+size_end = 46
+squash = Vector3(1.78, 1, 1)
+delay = 0.09
+life = 0.36
+peak = 0.2
+hold_until = 1
+grow_power = 1
+offset = Vector3(0, 0, -7.5)
+rotation_degrees = Vector3(0, 0, 51)
+spin_degrees_per_second = 0
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_whiteout"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5")])

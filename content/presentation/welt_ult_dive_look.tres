@@ -1,0 +1,1304 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Fx_Cylinde_05_3.obj" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Line_31.png" id="r1"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Mask_55.png" id="r2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Trail_81.png" id="r3"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Noise_56.png" id="r4"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Trail_03.obj" id="r5"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Trail_68.png" id="r6"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Trail_04.obj" id="r7"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Line_18.png" id="r8"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_25.png" id="r9"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_40.png" id="r10"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"tube_magenta"
+mesh = ExtResource("r0")
+texture = ExtResource("r1")
+texture_channel = 0
+color = Color(1, 0.2, 0.85, 1)
+brightness = 0.8
+scroll = Vector2(0, 3)
+scroll_tiles = Vector2(4, 2)
+shape = 2
+billboard = false
+size_start = 4
+size_end = 4
+squash = Vector3(1, 1, 7.5)
+offset = Vector3(0, 0, 0.5)
+life = 1
+peak = 0.15
+hold_until = 0.85
+grow_power = 1
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"tube_orange"
+mesh = ExtResource("r0")
+texture = ExtResource("r1")
+texture_channel = 1
+color = Color(1, 0.45, 0.1, 1)
+end_color = Color(1, 0.8, 0.5, 1)
+color_mix_from = 0.3
+brightness = 0.6
+scroll = Vector2(0, 4.5)
+scroll_tiles = Vector2(3, 2)
+shape = 2
+billboard = false
+size_start = 4
+size_end = 4
+squash = Vector3(1, 1, 7.5)
+offset = Vector3(0, 0, 0.5)
+life = 1
+peak = 0.3
+hold_until = 0.85
+grow_power = 1
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"tube_bands"
+mesh = ExtResource("r0")
+texture = ExtResource("r2")
+texture_channel = 0
+color = Color(0.62, 0.15, 1, 1)
+brightness = 0.12
+scroll = Vector2(0, 5)
+scroll_tiles = Vector2(1, 5)
+shape = 2
+billboard = false
+size_start = 3.2
+size_end = 3.2
+squash = Vector3(1, 1, 7.5)
+offset = Vector3(0, 0, 0.5)
+life = 1
+peak = 0.15
+hold_until = 0.85
+grow_power = 1
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"tube_trail"
+mesh = ExtResource("r0")
+texture = ExtResource("r3")
+texture_channel = 1
+color = Color(1, 0.6, 1, 1)
+brightness = 0.12
+scroll = Vector2(0.3, 6)
+scroll_tiles = Vector2(2, 4)
+shape = 2
+billboard = false
+size_start = 3.6
+size_end = 3.6
+squash = Vector3(1, 1, 7.5)
+offset = Vector3(0, 0, 0.5)
+life = 1
+peak = 0.4
+hold_until = 0.85
+grow_power = 1
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"tube_noise"
+mesh = ExtResource("r0")
+texture = ExtResource("r4")
+texture_channel = 0
+color = Color(1, 0.2, 0.85, 1)
+brightness = 0.2
+scroll = Vector2(0, 7)
+scroll_tiles = Vector2(1, 6)
+shape = 2
+billboard = false
+size_start = 4.4
+size_end = 4.4
+squash = Vector3(1, 1, 7.5)
+offset = Vector3(0, 0, 0.5)
+life = 1
+peak = 0.15
+hold_until = 0.85
+grow_power = 1
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"ribbon_0"
+mesh = ExtResource("r5")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.62, 0.15, 1, 1)
+brightness = 2.6
+size_start = 2.5
+size_end = 3.5
+delay = 0.05
+life = 0.45
+peak = 0.25
+hold_until = 0.6
+moves = true
+move_power = 1.5
+offset = Vector3(2.5559, 0.3957, -30)
+offset_end = Vector3(3.3227, 0.5144, 2)
+rotation_degrees = Vector3(0, 0, 8.8002)
+scroll = Vector2(0, 3)
+scroll_tiles = Vector2(1, 1)
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("2")
+name = &"ribbon_1"
+mesh = ExtResource("r7")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.62, 0.15, 1, 1)
+brightness = 2.6
+size_start = 2.5
+size_end = 3.5
+delay = 0.16
+life = 0.45
+peak = 0.25
+hold_until = 0.6
+moves = true
+move_power = 1.5
+offset = Vector3(1.2305, 1.2789, -30)
+offset_end = Vector3(1.5996, 1.6625, 2)
+rotation_degrees = Vector3(0, 0, 46.1047)
+scroll = Vector2(0, 3)
+scroll_tiles = Vector2(1, 1)
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("2")
+name = &"ribbon_2"
+mesh = ExtResource("r5")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(1, 0.6, 1, 1)
+brightness = 2.6
+size_start = 2.5
+size_end = 3.5
+delay = 0.27
+life = 0.45
+peak = 0.25
+hold_until = 0.6
+moves = true
+move_power = 1.5
+offset = Vector3(-0.6765, 1.4789, -30)
+offset_end = Vector3(-0.8795, 1.9225, 2)
+rotation_degrees = Vector3(0, 0, 114.5816)
+scroll = Vector2(0, 3)
+scroll_tiles = Vector2(1, 1)
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("2")
+name = &"ribbon_3"
+mesh = ExtResource("r7")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(1, 0.6, 1, 1)
+brightness = 2.6
+size_start = 2.5
+size_end = 3.5
+delay = 0.38
+life = 0.45
+peak = 0.25
+hold_until = 0.6
+moves = true
+move_power = 1.5
+offset = Vector3(-2.0816, -0.2517, -30)
+offset_end = Vector3(-2.7061, -0.3272, 2)
+rotation_degrees = Vector3(0, 0, 186.8947)
+scroll = Vector2(0, 3)
+scroll_tiles = Vector2(1, 1)
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("2")
+name = &"ribbon_4"
+mesh = ExtResource("r5")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 2.6
+size_start = 2.5
+size_end = 3.5
+delay = 0.49
+life = 0.45
+peak = 0.25
+hold_until = 0.6
+moves = true
+move_power = 1.5
+offset = Vector3(-1.1489, -2.1519, -30)
+offset_end = Vector3(-1.4936, -2.7975, 2)
+rotation_degrees = Vector3(0, 0, 241.9025)
+scroll = Vector2(0, 3)
+scroll_tiles = Vector2(1, 1)
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("2")
+name = &"ribbon_5"
+mesh = ExtResource("r7")
+texture = ExtResource("r6")
+shape = 2
+texture_channel = 0
+billboard = false
+color = Color(0.62, 0.15, 1, 1)
+brightness = 2.6
+size_start = 2.5
+size_end = 3.5
+delay = 0.6
+life = 0.45
+peak = 0.25
+hold_until = 0.6
+moves = true
+move_power = 1.5
+offset = Vector3(1.2961, -1.5268, -30)
+offset_end = Vector3(1.6849, -1.9848, 2)
+rotation_degrees = Vector3(0, 0, 310.3285)
+scroll = Vector2(0, 3)
+scroll_tiles = Vector2(1, 1)
+
+[sub_resource type="Resource" id="l11"]
+script = ExtResource("2")
+name = &"streak_0"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.6, 1, 1)
+brightness = 1.9886
+squash = Vector3(1, 0.0879, 1)
+size_start = 1.8889
+size_end = 4.7222
+delay = 0.1446
+life = 0.2786
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.0122, 0.7509, -16.9378)
+offset_end = Vector3(4.7064, -7.4912, -3.1901)
+rotation_degrees = Vector3(0, 0, 288.1018)
+
+[sub_resource type="Resource" id="l12"]
+script = ExtResource("2")
+name = &"streak_1"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.6, 1, 1)
+brightness = 2.0335
+squash = Vector3(1, 0.1547, 1)
+size_start = 1.9771
+size_end = 4.9427
+delay = 0.1763
+life = 0.2516
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.3144, 1.9842, -21.1465)
+offset_end = Vector3(-6.0097, 10.7945, -4.756)
+rotation_degrees = Vector3(0, 0, 129.7366)
+
+[sub_resource type="Resource" id="l13"]
+script = ExtResource("2")
+name = &"streak_2"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 1.7798
+squash = Vector3(1, 0.0848, 1)
+size_start = 1.8515
+size_end = 4.6287
+delay = 0.1604
+life = 0.2717
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.6303, 1.6122, -22.7862)
+offset_end = Vector3(-3.9922, 8.6411, -3.1969)
+rotation_degrees = Vector3(0, 0, 128.6567)
+
+[sub_resource type="Resource" id="l14"]
+script = ExtResource("2")
+name = &"streak_3"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.45, 0.1, 1)
+brightness = 2.0186
+squash = Vector3(1, 0.1225, 1)
+size_start = 1.9072
+size_end = 4.768
+delay = 0.2697
+life = 0.2633
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.1654, 0.7732, -17.8875)
+offset_end = Vector3(6.7651, -7.1168, -3.092)
+rotation_degrees = Vector3(0, 0, 300.2414)
+
+[sub_resource type="Resource" id="l15"]
+script = ExtResource("2")
+name = &"streak_4"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.12, 0.2, 1)
+brightness = 1.6453
+squash = Vector3(1, 0.0625, 1)
+size_start = 2.3977
+size_end = 5.9941
+delay = 0.7051
+life = 0.3071
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.6521, 1.989, -17.8535)
+offset_end = Vector3(-0.523, 10.6526, -4.5788)
+rotation_degrees = Vector3(0, 0, 104.0937)
+
+[sub_resource type="Resource" id="l16"]
+script = ExtResource("2")
+name = &"streak_5"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.12, 0.2, 1)
+brightness = 2.3407
+squash = Vector3(1, 0.1112, 1)
+size_start = 1.7234
+size_end = 4.3084
+delay = 0.1383
+life = 0.2816
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.4474, 0.7566, -24.3126)
+offset_end = Vector3(-2.7254, -6.8582, -5.2863)
+rotation_degrees = Vector3(0, 0, 241.2782)
+
+[sub_resource type="Resource" id="l17"]
+script = ExtResource("2")
+name = &"streak_6"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 1.6563
+squash = Vector3(1, 0.1542, 1)
+size_start = 1.3516
+size_end = 3.379
+delay = 0.3251
+life = 0.3113
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.1958, 1.5906, -16.1854)
+offset_end = Vector3(-10.0483, 5.1383, -4.3828)
+rotation_degrees = Vector3(0, 0, 162.4889)
+
+[sub_resource type="Resource" id="l18"]
+script = ExtResource("2")
+name = &"streak_7"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 2.1213
+squash = Vector3(1, 0.1122, 1)
+size_start = 1.6646
+size_end = 4.1615
+delay = 0.3576
+life = 0.2761
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.7866, 1.8461, -22.1218)
+offset_end = Vector3(1.4492, 13.1169, -3.4378)
+rotation_degrees = Vector3(0, 0, 91.7148)
+
+[sub_resource type="Resource" id="l19"]
+script = ExtResource("2")
+name = &"streak_8"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.12, 0.2, 1)
+brightness = 2.375
+squash = Vector3(1, 0.0846, 1)
+size_start = 1.9722
+size_end = 4.9306
+delay = 0.5251
+life = 0.219
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.389, 1.4858, -25.131)
+offset_end = Vector3(-5.4421, 2.9111, -4.668)
+rotation_degrees = Vector3(0, 0, 168.214)
+
+[sub_resource type="Resource" id="l20"]
+script = ExtResource("2")
+name = &"streak_9"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 1.762
+squash = Vector3(1, 0.1241, 1)
+size_start = 1.8539
+size_end = 4.6349
+delay = 0.6757
+life = 0.3024
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.0513, 0.9267, -25.6466)
+offset_end = Vector3(6.6205, -7.6781, -3.139)
+rotation_degrees = Vector3(0, 0, 297.9684)
+
+[sub_resource type="Resource" id="l21"]
+script = ExtResource("2")
+name = &"streak_10"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.12, 0.2, 1)
+brightness = 1.4758
+squash = Vector3(1, 0.1558, 1)
+size_start = 2.0952
+size_end = 5.238
+delay = 0.1671
+life = 0.2445
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.0917, 1.5204, -22.1343)
+offset_end = Vector3(12.893, 5.9765, -3.9774)
+rotation_degrees = Vector3(0, 0, 22.4189)
+
+[sub_resource type="Resource" id="l22"]
+script = ExtResource("2")
+name = &"streak_11"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.6, 1, 1)
+brightness = 2.0456
+squash = Vector3(1, 0.1428, 1)
+size_start = 1.9354
+size_end = 4.8386
+delay = 0.3332
+life = 0.308
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.3912, 1.2559, -19.1833)
+offset_end = Vector3(9.6394, -0.5101, -2.6319)
+rotation_degrees = Vector3(0, 0, 346.3065)
+
+[sub_resource type="Resource" id="l23"]
+script = ExtResource("2")
+name = &"streak_12"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.12, 0.2, 1)
+brightness = 1.8997
+squash = Vector3(1, 0.1685, 1)
+size_start = 1.8654
+size_end = 4.6634
+delay = 0.0146
+life = 0.2765
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.3727, 0.9496, -24.3266)
+offset_end = Vector3(-3.281, -3.9563, -2.7924)
+rotation_degrees = Vector3(0, 0, 226.5111)
+
+[sub_resource type="Resource" id="l24"]
+script = ExtResource("2")
+name = &"streak_13"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.45, 0.1, 1)
+brightness = 1.4637
+squash = Vector3(1, 0.1121, 1)
+size_start = 1.782
+size_end = 4.4551
+delay = 0.5761
+life = 0.3174
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.9303, 1.1151, -20.7916)
+offset_end = Vector3(6.7555, -9.4389, -4.0382)
+rotation_degrees = Vector3(0, 0, 294.5697)
+
+[sub_resource type="Resource" id="l25"]
+script = ExtResource("2")
+name = &"streak_14"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 1.4319
+squash = Vector3(1, 0.106, 1)
+size_start = 2.3527
+size_end = 5.8818
+delay = 0.0617
+life = 0.298
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.6284, 2.1443, -24.5808)
+offset_end = Vector3(0.1673, 8.4801, -3.4793)
+rotation_degrees = Vector3(0, 0, 102.9854)
+
+[sub_resource type="Resource" id="l26"]
+script = ExtResource("2")
+name = &"streak_15"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 2.1007
+squash = Vector3(1, 0.1791, 1)
+size_start = 1.0729
+size_end = 2.6822
+delay = 0.2473
+life = 0.2093
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.4641, 1.0013, -17.7329)
+offset_end = Vector3(-2.5282, -3.7374, -3.7967)
+rotation_degrees = Vector3(0, 0, 229.8862)
+
+[sub_resource type="Resource" id="l27"]
+script = ExtResource("2")
+name = &"streak_16"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.45, 0.1, 1)
+brightness = 2.3785
+squash = Vector3(1, 0.0596, 1)
+size_start = 1.1053
+size_end = 2.7631
+delay = 0.1337
+life = 0.285
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.7689, 1.1334, -20.6405)
+offset_end = Vector3(0.6935, -8.0869, -4.2309)
+rotation_degrees = Vector3(0, 0, 263.3472)
+
+[sub_resource type="Resource" id="l28"]
+script = ExtResource("2")
+name = &"streak_17"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 1.8191
+squash = Vector3(1, 0.1404, 1)
+size_start = 2.3231
+size_end = 5.8078
+delay = 0.1175
+life = 0.238
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.0603, 1.9884, -24.5007)
+offset_end = Vector3(5.7194, 10.259, -5.2884)
+rotation_degrees = Vector3(0, 0, 66.1344)
+
+[sub_resource type="Resource" id="l29"]
+script = ExtResource("2")
+name = &"streak_18"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.12, 0.2, 1)
+brightness = 1.4097
+squash = Vector3(1, 0.0995, 1)
+size_start = 1.4554
+size_end = 3.6384
+delay = 0.6083
+life = 0.2637
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.833, 1.9424, -21.6892)
+offset_end = Vector3(2.4836, 12.6412, -3.1585)
+rotation_degrees = Vector3(0, 0, 86.5201)
+
+[sub_resource type="Resource" id="l30"]
+script = ExtResource("2")
+name = &"streak_19"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 1.5641
+squash = Vector3(1, 0.0741, 1)
+size_start = 1.3807
+size_end = 3.4516
+delay = 0.4503
+life = 0.2462
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.9657, 1.1721, -21.4393)
+offset_end = Vector3(6.3178, -4.8155, -5.1001)
+rotation_degrees = Vector3(0, 0, 306.0121)
+
+[sub_resource type="Resource" id="l31"]
+script = ExtResource("2")
+name = &"streak_20"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.6, 1, 1)
+brightness = 1.4599
+squash = Vector3(1, 0.0978, 1)
+size_start = 1.1402
+size_end = 2.8505
+delay = 0.1618
+life = 0.2488
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.0076, 1.4838, -17.1459)
+offset_end = Vector3(11.794, 5.4346, -4.9887)
+rotation_degrees = Vector3(0, 0, 21.9842)
+
+[sub_resource type="Resource" id="l32"]
+script = ExtResource("2")
+name = &"streak_21"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.12, 0.2, 1)
+brightness = 1.5201
+squash = Vector3(1, 0.0576, 1)
+size_start = 1.8028
+size_end = 4.5069
+delay = 0.0808
+life = 0.318
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.8525, 0.7896, -16.9271)
+offset_end = Vector3(2.8548, -10.8739, -2.7705)
+rotation_degrees = Vector3(0, 0, 274.9119)
+
+[sub_resource type="Resource" id="l33"]
+script = ExtResource("2")
+name = &"streak_22"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.12, 0.2, 1)
+brightness = 1.6319
+squash = Vector3(1, 0.0873, 1)
+size_start = 1.9114
+size_end = 4.7784
+delay = 0.5874
+life = 0.2785
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.5151, 1.6324, -22.7594)
+offset_end = Vector3(12.5015, 4.8781, -5.053)
+rotation_degrees = Vector3(0, 0, 18.0046)
+
+[sub_resource type="Resource" id="l34"]
+script = ExtResource("2")
+name = &"streak_23"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 2.177
+squash = Vector3(1, 0.1766, 1)
+size_start = 2.0246
+size_end = 5.0614
+delay = 0.0674
+life = 0.2714
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.2278, 1.2698, -16.1311)
+offset_end = Vector3(-6.2481, -0.4307, -4.3446)
+rotation_degrees = Vector3(0, 0, 192.8153)
+
+[sub_resource type="Resource" id="l35"]
+script = ExtResource("2")
+name = &"streak_24"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.12, 0.2, 1)
+brightness = 2.0857
+squash = Vector3(1, 0.1732, 1)
+size_start = 2.2898
+size_end = 5.7246
+delay = 0.6993
+life = 0.2413
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.2114, 1.4859, -25.4847)
+offset_end = Vector3(8.7728, 2.855, -2.598)
+rotation_degrees = Vector3(0, 0, 11.7868)
+
+[sub_resource type="Resource" id="l36"]
+script = ExtResource("2")
+name = &"streak_25"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 1.5324
+squash = Vector3(1, 0.1301, 1)
+size_start = 1.948
+size_end = 4.8699
+delay = 0.3018
+life = 0.2218
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.1944, 1.4763, -20.6363)
+offset_end = Vector3(10.942, 3.1676, -3.4229)
+rotation_degrees = Vector3(0, 0, 10.9431)
+
+[sub_resource type="Resource" id="l37"]
+script = ExtResource("2")
+name = &"streak_26"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 1.6991
+squash = Vector3(1, 0.0851, 1)
+size_start = 1.6726
+size_end = 4.1815
+delay = 0.0237
+life = 0.291
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.2259, 1.3385, -21.6354)
+offset_end = Vector3(11.6907, -0.0278, -4.694)
+rotation_degrees = Vector3(0, 0, 351.7859)
+
+[sub_resource type="Resource" id="l38"]
+script = ExtResource("2")
+name = &"streak_27"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.12, 0.2, 1)
+brightness = 1.8737
+squash = Vector3(1, 0.0698, 1)
+size_start = 1.2247
+size_end = 3.0616
+delay = 0.6205
+life = 0.2637
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.0418, 1.5869, -25.2841)
+offset_end = Vector3(7.3038, 5.6541, -2.5091)
+rotation_degrees = Vector3(0, 0, 37.7016)
+
+[sub_resource type="Resource" id="l39"]
+script = ExtResource("2")
+name = &"streak_28"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.6, 1, 1)
+brightness = 1.7378
+squash = Vector3(1, 0.1695, 1)
+size_start = 1.2161
+size_end = 3.0402
+delay = 0.1813
+life = 0.2159
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.5643, 0.7547, -24.419)
+offset_end = Vector3(-1.4628, -7.5324, -5.6477)
+rotation_degrees = Vector3(0, 0, 249.9337)
+
+[sub_resource type="Resource" id="l40"]
+script = ExtResource("2")
+name = &"streak_29"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 2.3266
+squash = Vector3(1, 0.1309, 1)
+size_start = 1.1155
+size_end = 2.7889
+delay = 0.0642
+life = 0.2456
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.3087, 1.9167, -16.0536)
+offset_end = Vector3(-4.326, 7.8429, -3.5672)
+rotation_degrees = Vector3(0, 0, 133.5557)
+
+[sub_resource type="Resource" id="l41"]
+script = ExtResource("2")
+name = &"streak_30"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.12, 0.2, 1)
+brightness = 2.3211
+squash = Vector3(1, 0.1509, 1)
+size_start = 1.7284
+size_end = 4.321
+delay = 0.6357
+life = 0.2394
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.3248, 1.9305, -21.1981)
+offset_end = Vector3(10.0762, 9.7661, -5.8391)
+rotation_degrees = Vector3(0, 0, 45.3097)
+
+[sub_resource type="Resource" id="l42"]
+script = ExtResource("2")
+name = &"streak_31"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.45, 0.1, 1)
+brightness = 2.0031
+squash = Vector3(1, 0.0554, 1)
+size_start = 1.3662
+size_end = 3.4155
+delay = 0.5182
+life = 0.2186
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.6985, 0.9783, -22.6378)
+offset_end = Vector3(-0.0895, -6.4475, -5.8843)
+rotation_degrees = Vector3(0, 0, 256.4621)
+
+[sub_resource type="Resource" id="l43"]
+script = ExtResource("2")
+name = &"streak_32"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.6, 1, 1)
+brightness = 1.6161
+squash = Vector3(1, 0.1364, 1)
+size_start = 2.372
+size_end = 5.93
+delay = 0.2436
+life = 0.3168
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.532, 1.3913, -23.7903)
+offset_end = Vector3(-8.5882, 1.0646, -2.8033)
+rotation_degrees = Vector3(0, 0, 181.8494)
+
+[sub_resource type="Resource" id="l44"]
+script = ExtResource("2")
+name = &"streak_33"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.45, 0.1, 1)
+brightness = 1.5105
+squash = Vector3(1, 0.1706, 1)
+size_start = 1.6707
+size_end = 4.1768
+delay = 0.4422
+life = 0.2547
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.9448, 1.0852, -18.2558)
+offset_end = Vector3(6.8708, -9.6271, -2.9393)
+rotation_degrees = Vector3(0, 0, 294.6954)
+
+[sub_resource type="Resource" id="l45"]
+script = ExtResource("2")
+name = &"streak_34"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.6, 1, 1)
+brightness = 1.4611
+squash = Vector3(1, 0.0856, 1)
+size_start = 2.2763
+size_end = 5.6909
+delay = 0.4711
+life = 0.2576
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.98, 0.8876, -25.711)
+offset_end = Vector3(5.4289, -8.9281, -4.691)
+rotation_degrees = Vector3(0, 0, 289.3594)
+
+[sub_resource type="Resource" id="l46"]
+script = ExtResource("2")
+name = &"streak_35"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 1.542
+squash = Vector3(1, 0.0937, 1)
+size_start = 2.3071
+size_end = 5.7677
+delay = 0.5442
+life = 0.2444
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.5339, 1.1137, -24.9248)
+offset_end = Vector3(-2.5964, -3.3313, -2.8549)
+rotation_degrees = Vector3(0, 0, 227.1015)
+
+[sub_resource type="Resource" id="l47"]
+script = ExtResource("2")
+name = &"streak_36"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 1.4125
+squash = Vector3(1, 0.1782, 1)
+size_start = 1.2112
+size_end = 3.028
+delay = 0.7158
+life = 0.3163
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.8484, 0.7555, -25.4578)
+offset_end = Vector3(2.6515, -9.9396, -5.6112)
+rotation_degrees = Vector3(0, 0, 274.2945)
+
+[sub_resource type="Resource" id="l48"]
+script = ExtResource("2")
+name = &"streak_37"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 1.8379
+squash = Vector3(1, 0.1786, 1)
+size_start = 2.1123
+size_end = 5.2808
+delay = 0.1838
+life = 0.265
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.5878, 0.9605, -17.2107)
+offset_end = Vector3(-1.2044, -4.823, -4.9675)
+rotation_degrees = Vector3(0, 0, 244.2291)
+
+[sub_resource type="Resource" id="l49"]
+script = ExtResource("2")
+name = &"streak_38"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 2.0615
+squash = Vector3(1, 0.0559, 1)
+size_start = 2.0057
+size_end = 5.0142
+delay = 0.4479
+life = 0.2004
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.5014, 1.8341, -20.5295)
+offset_end = Vector3(-4.9057, 11.1474, -5.9342)
+rotation_degrees = Vector3(0, 0, 124.526)
+
+[sub_resource type="Resource" id="l50"]
+script = ExtResource("2")
+name = &"streak_39"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 1.5906
+squash = Vector3(1, 0.0773, 1)
+size_start = 1.0195
+size_end = 2.5488
+delay = 0.2002
+life = 0.2327
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.1601, 1.0571, -17.7027)
+offset_end = Vector3(8.8376, -5.3014, -2.624)
+rotation_degrees = Vector3(0, 0, 316.4017)
+
+[sub_resource type="Resource" id="l51"]
+script = ExtResource("2")
+name = &"streak_40"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 1.9771
+squash = Vector3(1, 0.156, 1)
+size_start = 1.0038
+size_end = 2.5096
+delay = 0.2519
+life = 0.2573
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.544, 2.1468, -23.0745)
+offset_end = Vector3(-1.1302, 9.9465, -3.1005)
+rotation_degrees = Vector3(0, 0, 108.9243)
+
+[sub_resource type="Resource" id="l52"]
+script = ExtResource("2")
+name = &"streak_41"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.6, 1, 1)
+brightness = 1.9845
+squash = Vector3(1, 0.1763, 1)
+size_start = 2.0268
+size_end = 5.0671
+delay = 0.4457
+life = 0.2731
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.4889, 1.0274, -22.2229)
+offset_end = Vector3(-5.7795, -7.6761, -2.9301)
+rotation_degrees = Vector3(0, 0, 230.1343)
+
+[sub_resource type="Resource" id="l53"]
+script = ExtResource("2")
+name = &"streak_42"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 2.0404
+squash = Vector3(1, 0.0828, 1)
+size_start = 2.1718
+size_end = 5.4294
+delay = 0.26
+life = 0.2943
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.7297, 1.9786, -20.8245)
+offset_end = Vector3(0.302, 13.7254, -4.754)
+rotation_degrees = Vector3(0, 0, 96.9298)
+
+[sub_resource type="Resource" id="l54"]
+script = ExtResource("2")
+name = &"streak_43"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.45, 0.1, 1)
+brightness = 1.7183
+squash = Vector3(1, 0.0579, 1)
+size_start = 2.3125
+size_end = 5.7813
+delay = 0.4775
+life = 0.2609
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.7984, 1.1433, -20.142)
+offset_end = Vector3(1.731, -9.4466, -4.7493)
+rotation_degrees = Vector3(0, 0, 269.6353)
+
+[sub_resource type="Resource" id="l55"]
+script = ExtResource("2")
+name = &"streak_44"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 2.1149
+squash = Vector3(1, 0.0502, 1)
+size_start = 1.3684
+size_end = 3.4211
+delay = 0.249
+life = 0.2484
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(2.0355, 1.5259, -21.3361)
+offset_end = Vector3(9.6477, 5.5953, -3.118)
+rotation_degrees = Vector3(0, 0, 28.1283)
+
+[sub_resource type="Resource" id="l56"]
+script = ExtResource("2")
+name = &"streak_45"
+texture = ExtResource("r8")
+shape = 0
+billboard = false
+color = Color(1, 0.2, 0.85, 1)
+brightness = 1.6404
+squash = Vector3(1, 0.0834, 1)
+size_start = 1.6256
+size_end = 4.064
+delay = 0.0108
+life = 0.2061
+peak = 0.25
+hold_until = 0.5
+moves = true
+move_power = 1.7
+offset = Vector3(1.5998, 0.7296, -17.1484)
+offset_end = Vector3(-0.2506, -5.4674, -5.3061)
+rotation_degrees = Vector3(0, 0, 253.3747)
+
+[sub_resource type="Resource" id="l57"]
+script = ExtResource("2")
+name = &"point_glow"
+texture = ExtResource("r9")
+texture_channel = 0
+color = Color(1, 0.45, 0.1, 1)
+end_color = Color(1, 0.8, 0.5, 1)
+color_mix_from = 0.5
+brightness = 1.8
+billboard_scales = true
+size_start = 0.5
+size_end = 6
+life = 1
+peak = 0.2
+hold_until = 0.9
+grow_power = 1
+offset = Vector3(1.8, 1.4, -14)
+
+[sub_resource type="Resource" id="l58"]
+script = ExtResource("2")
+name = &"point_halo"
+texture = ExtResource("r9")
+texture_channel = 0
+color = Color(1, 0.12, 0.2, 1)
+brightness = 0.7
+billboard_scales = true
+size_start = 1.5
+size_end = 10
+life = 1
+peak = 0.2
+hold_until = 0.9
+grow_power = 1
+offset = Vector3(1.8, 1.4, -14)
+
+[sub_resource type="Resource" id="l59"]
+script = ExtResource("2")
+name = &"point_star"
+texture = ExtResource("r10")
+texture_channel = 1
+color = Color(1, 0.8, 0.5, 1)
+brightness = 1.8
+billboard_scales = true
+size_start = 0.5
+size_end = 3.5
+life = 1
+peak = 0.2
+hold_until = 0.9
+grow_power = 1
+offset = Vector3(1.8, 1.4, -14)
+spin_degrees_per_second = 30
+
+[sub_resource type="Resource" id="l60"]
+script = ExtResource("2")
+name = &"point_core"
+texture = ExtResource("r9")
+texture_channel = 0
+color = Color(1, 1, 1, 1)
+brightness = 3
+billboard_scales = true
+size_start = 0.2
+size_end = 2.5
+life = 1
+peak = 0.3
+hold_until = 0.9
+grow_power = 1
+offset = Vector3(1.8, 1.4, -14)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_dive"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22"), SubResource("l23"), SubResource("l24"), SubResource("l25"), SubResource("l26"), SubResource("l27"), SubResource("l28"), SubResource("l29"), SubResource("l30"), SubResource("l31"), SubResource("l32"), SubResource("l33"), SubResource("l34"), SubResource("l35"), SubResource("l36"), SubResource("l37"), SubResource("l38"), SubResource("l39"), SubResource("l40"), SubResource("l41"), SubResource("l42"), SubResource("l43"), SubResource("l44"), SubResource("l45"), SubResource("l46"), SubResource("l47"), SubResource("l48"), SubResource("l49"), SubResource("l50"), SubResource("l51"), SubResource("l52"), SubResource("l53"), SubResource("l54"), SubResource("l55"), SubResource("l56"), SubResource("l57"), SubResource("l58"), SubResource("l59"), SubResource("l60")])

@@ -343,7 +343,7 @@ func test_the_validator_rejects_bad_keys() -> void:
 	var m := _orbit_move()
 	m.keys[1].frame = -3
 	m.keys[1].fov = 5.0
-	m.keys[0].roll_degrees = 20.0
+	m.keys[0].roll_degrees = 40.0
 	var text := "\n".join(_rig_with(m).validate())
 	assert_str(text).contains("frame must not be negative")
 	assert_str(text).contains("fov must be between 10 and 90")

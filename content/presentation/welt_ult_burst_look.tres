@@ -1,0 +1,146 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_07.png" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_25.png" id="r1"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_40.png" id="r2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_42.png" id="r3"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"vignette"
+texture = ExtResource("r0")
+shape = 0
+additive = false
+color = Color(0.5, 0.2, 0.5, 1.0)
+billboard_scales = true
+size_start = 1.5
+size_end = 4.0
+life = 0.42
+peak = 0.25
+hold_until = 0.6
+grow_power = 1.0
+offset = Vector3(0.0, 0.05, -0.6)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"glow"
+texture = ExtResource("r1")
+shape = 0
+texture_channel = 0
+color = Color(1.0, 0.2, 0.85, 1.0)
+brightness = 1.6
+billboard_scales = true
+size_start = 0.3
+size_end = 1.6
+life = 0.42
+peak = 0.15
+hold_until = 0.45
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"core"
+texture = ExtResource("r1")
+shape = 0
+texture_channel = 0
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.0
+billboard_scales = true
+size_start = 0.15
+size_end = 0.7
+life = 0.42
+peak = 0.15
+hold_until = 0.4
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"cross"
+texture = ExtResource("r2")
+shape = 0
+texture_channel = 1
+color = Color(1.0, 0.65, 1.0, 1.0)
+brightness = 3.0
+billboard_scales = true
+size_start = 0.8
+size_end = 2.2
+life = 0.42
+peak = 0.12
+hold_until = 0.45
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"cross_edge"
+texture = ExtResource("r2")
+shape = 0
+texture_channel = 0
+color = Color(1.0, 0.3, 0.9, 1.0)
+brightness = 3.5
+billboard_scales = true
+size_start = 1.6
+size_end = 4.0
+life = 0.42
+peak = 0.12
+hold_until = 0.45
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"star_g"
+texture = ExtResource("r3")
+shape = 0
+texture_channel = 1
+color = Color(1.0, 0.45, 1.0, 1.0)
+brightness = 1.8
+billboard_scales = true
+size_start = 0.6
+size_end = 2.2
+life = 0.42
+peak = 0.15
+hold_until = 0.45
+grow_power = 1.0
+spin_degrees_per_second = 35.0
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("2")
+name = &"specks_glow"
+texture = ExtResource("r2")
+shape = 3
+texture_channel = 1
+color = Color(1.0, 0.6, 1.0, 1.0)
+brightness = 3.0
+life = 0.42
+spark_count = 26
+spark_speed = 4.5
+spark_size = 0.22
+spark_spread_degrees = 180.0
+spark_speed_min_share = 0.3
+spark_damping_min_share = 0.2
+spark_damping_max_share = 0.5
+spark_explosiveness = 0.9
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("2")
+name = &"specks_dot"
+texture = ExtResource("r1")
+shape = 3
+texture_channel = 0
+color = Color(1.0, 0.2, 0.85, 1.0)
+brightness = 3.0
+life = 0.42
+spark_count = 30
+spark_speed = 5.5
+spark_size = 0.09
+spark_spread_degrees = 180.0
+spark_speed_min_share = 0.3
+spark_damping_min_share = 0.2
+spark_damping_max_share = 0.5
+spark_explosiveness = 0.9
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_burst"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7")])
