@@ -6,6 +6,9 @@ extends SceneTree
 ##   [--no-root-motion=1] [--bonemap=<json>] [--trim=start,end] [--anim=<animation name in the file>]
 ##   [--fingers=1] [--fps=30] [--no-extra-bones=1] [--exclude-bones=ClothBack,Hair] [--source-turn-y=<degrees>] [--model=res://x.tscn] [--out-lib=res://x.res]
 ##   [--in-place=1] (hips never move sideways: for clips that walk out and back, e.g. Mixamo entrances)
+##   [--speed=1.5] (play the kept part faster: 2 = twice as fast)
+##   [--segments=a-b@speed+hold,...] (instead of --trim/--speed: pieces of the file in seconds, in rising order, each
+##   with an optional speed and an optional freeze in seconds on its last pose, e.g. 0.1-0.7@1.5+0.1,1.4-2.25@2)
 ##   [--no-attach=1] [--no-record=1] [--library=<name>]  (library name: imported by default; stock = assets/characters/<id>/<id>_stock.res)
 ##   [--use-profile=1] [--source-profile=<character id>]  (body profiles, docs/pipeline/body-profiles.md: hips travel
 ##   scaled by the hip-joint height ratio, and each hand placed around the chest scaled to our body; the
@@ -159,8 +162,11 @@ func _run() -> int:
 		t1 = clampf(float(parts[1]), 0.0, src_anim.length)
 		if t1 - t0 < 0.05:
 			return _fail(2, "--trim leaves less than 0.05 s of animation (the clip is %.2f s long)" % src_anim.length)
+	var pieces := _pieces(t0, t1, src_anim.length)
+	if pieces.is_empty():
+		return _fail(2, "--segments wants a-b@speed+hold pieces in seconds with rising times inside the clip (%.2f s long), --speed a number above 0, and --segments goes without --trim/--speed" % src_anim.length)
 	var turn_y := deg_to_rad(float(args.get("source-turn-y", 0.0)))
-	var res := _retarget(s_root, s_skel, s_player, picked, smap, t0, t1, turn_y)
+	var res := _retarget(s_root, s_skel, s_player, picked, smap, pieces, turn_y)
 	if res.has("error"):
 		return _fail(1, String(res["error"]))
 	var anim: Animation = res["anim"]
@@ -170,6 +176,43 @@ func _run() -> int:
 	for w in res["warnings"]:
 		print("note: ", w)
 	return _save_clip(cid, model_path, file, clip_name, anim, picked, t0, t1)
+
+
+## The parts of the file to play, [from, to, speed, hold]: --segments, else --trim at --speed. [] = bad input.
+func _pieces(t0: float, t1: float, length: float) -> Array:
+	var speed := String(args.get("speed", "1"))
+	if not args.has("segments"):
+		return [[t0, t1, float(speed), 0.0]] if speed.is_valid_float() and float(speed) > 0.0 else []
+	if args.has("trim") or args.has("speed"):
+		return []
+	var re := RegEx.create_from_string("^([0-9.]+)-([0-9.]+)(@([0-9.]+))?(\\+([0-9.]+))?$")
+	var out := []
+	var last := 0.0
+	for text in String(args["segments"]).split(",", false):
+		var m := re.search(text.strip_edges())
+		if m == null:
+			return []
+		var a := float(m.get_string(1))
+		var b := float(m.get_string(2))
+		var v := float(m.get_string(4)) if m.get_string(4) != "" else 1.0
+		if a < last - 0.0001 or b <= a or b > length + 0.005 or v <= 0.0:
+			return []
+		last = b
+		out.append([a, minf(b, length), v, float(m.get_string(6))])
+	return out
+
+
+## Where in the file the new clip is at time t.
+func _source_time(pieces: Array, t: float) -> float:
+	for p in pieces:
+		var moving: float = (p[1] - p[0]) / p[2]
+		if t <= moving:
+			return p[0] + t * p[2]
+		t -= moving
+		if t <= p[3]:
+			return p[1]
+		t -= p[3]
+	return pieces[-1][1]
 
 
 ## Saves the clip into the character's "imported" library (other clips stay), attaches the library
@@ -192,7 +235,10 @@ func _save_clip(cid: String, model_path: String, file: String, clip_name: String
 		print(clearance.fix_note(clip_name, anim))
 	elif mode == "guard":
 		_fit_guard(cid, clip_name, anim)
-	var weapon_err := WeaponTracks.add(anim, model_path)
+	var spec := WeaponTracks.clip_spec(model_path, clip_name)
+	var weapon_err := WeaponTracks.add(anim, model_path, spec)
+	if weapon_err != "" and not spec.is_empty():
+		return _fail(1, "clip_weapons.json, %s (the new clip is %.2f s long): %s" % [clip_name, anim.length, weapon_err])
 	if weapon_err != "":
 		print("note: no weapon tracks: ", weapon_err)
 	lib.add_animation(clip_name, anim)
@@ -447,7 +493,7 @@ func _lowest_foot_y(g: Array[Transform3D], map: Dictionary, frame: Transform3D) 
 	return y
 
 
-func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, anim_name: StringName, smap: Dictionary, t0: float, t1: float, turn_y: float) -> Dictionary:
+func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, anim_name: StringName, smap: Dictionary, pieces: Array, turn_y: float) -> Dictionary:
 	var warnings: PackedStringArray = []
 	var s_rest0 := _rest_globals(s_skel)
 	if not args.has("source-turn-y"):
@@ -564,7 +610,9 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 				return fit_src
 
 	# sample times
-	var span := t1 - t0
+	var span := 0.0
+	for p in pieces:
+		span += (p[1] - p[0]) / p[2] + p[3]
 	var fps := float(args.get("fps", FPS))
 	var n := maxi(int(ceil(span * fps)), 1)
 	var times: Array[float] = []
@@ -586,7 +634,7 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 	var first_pose_rot := Quaternion.IDENTITY
 	var moved := false
 	for ti in times.size():
-		s_player.seek(t0 + times[ti], true)
+		s_player.seek(_source_time(pieces, times[ti]), true)
 		s_player.advance(0.0)
 		var sg := _pose_globals(s_skel)
 		var aw := {}
@@ -643,7 +691,9 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 		var hw := hips_world[ti]
 		var dxz := Vector2(hw.x - s_hips_w.x, hw.z - s_hips_w.z)
 		if no_root:
-			var u := times[ti] / span
+			# share of the file gone by, so a freeze does not slide the feet
+			var from := _source_time(pieces, 0.0)
+			var u := (_source_time(pieces, times[ti]) - from) / maxf(_source_time(pieces, span) - from, 0.001)
 			dxz -= d_first.lerp(d_last, u)       # remove the net travel, keep sway and out-and-back moves
 		if _flag("in-place"):
 			dxz = Vector2.ZERO                   # no sideways hips motion at all (only up and down)
@@ -1252,7 +1302,7 @@ func _record(cid: String, clip_name: String, file: String, anim_name: StringName
 			data = parsed
 	var src := String(args.get("source-label", file))
 	var opts := {}
-	for k in ["library", "loop", "no-root-motion", "in-place", "bonemap", "trim", "anim", "fingers", "source-turn-y", "fps", "no-clearance", "exclude-bones", "use-profile", "fit-body"]:
+	for k in ["library", "loop", "no-root-motion", "in-place", "bonemap", "trim", "speed", "segments", "anim", "fingers", "source-turn-y", "fps", "no-clearance", "exclude-bones", "use-profile", "fit-body"]:
 		if args.has(k):
 			opts[k] = args[k]
 	var tool := "import_vmd.sh" if file.get_extension().to_lower() == "json" else "import_clip.sh"

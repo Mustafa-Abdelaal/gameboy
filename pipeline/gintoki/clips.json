@@ -16,6 +16,81 @@
       "source_animation": "shared clip",
       "source_file": "assets/animations/shared/sente_mais_2.json"
     },
+    "HSR_AfterCut": {
+      "imported": "2026-12-22",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill03_End",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1",
+        "segments": "2.9-4.2+0.3"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/acheron/anim.glb\" --name HSR_AfterCut --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --segments 2.9-4.2+0.3 --anim Ani_Skill03_End --fingers --fit-body",
+      "source_animation": "Ani_Skill03_End",
+      "source_file": "pipeline/gintoki/work/sword_src/acheron/anim.glb"
+    },
+    "HSR_Guard_Push": {
+      "imported": "2026-12-22",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01toSkill02",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1",
+        "trim": "0.25,0.75"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/acheron/anim.glb\" --name HSR_Guard_Push --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --trim 0.25,0.75 --anim Ani_Skill01toSkill02 --fingers --fit-body",
+      "source_animation": "Ani_Skill01toSkill02",
+      "source_file": "pipeline/gintoki/work/sword_src/acheron/anim.glb"
+    },
+    "HSR_Resheath": {
+      "imported": "2026-12-22",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_MazeSkill01",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1",
+        "segments": "1.25-2.0+0.3"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/acheron/anim.glb\" --name HSR_Resheath --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --segments 1.25-2.0+0.3 --anim Ani_MazeSkill01 --fingers --fit-body",
+      "source_animation": "Ani_MazeSkill01",
+      "source_file": "pipeline/gintoki/work/sword_src/acheron/anim.glb"
+    },
+    "HSR_Sword_RaiseWide": {
+      "imported": "2026-12-22",
+      "library": "imported",
+      "options": {
+        "anim": "Avatar_Mar_7th_10_Ani_Skill03",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1",
+        "trim": "6.9,7.9"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/mar_7th/anim.glb\" --name HSR_Sword_RaiseWide --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --trim 6.9,7.9 --anim Avatar_Mar_7th_10_Ani_Skill03 --fingers --fit-body",
+      "source_animation": "Avatar_Mar_7th_10_Ani_Skill03",
+      "source_file": "pipeline/gintoki/work/sword_src/mar_7th/anim.glb"
+    },
+    "HSR_TwoSword_String": {
+      "imported": "2026-12-22",
+      "library": "imported",
+      "options": {
+        "anim": "Avatar_Mar_7th_10_Ani_Skill11_Alt",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1",
+        "segments": "0.1-1.3@1.25,1.3-2.1@1.25+0.3"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/mar_7th/anim.glb\" --name HSR_TwoSword_String --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --segments 0.1-1.3@1.25,1.3-2.1@1.25+0.3 --anim Avatar_Mar_7th_10_Ani_Skill11_Alt --fingers --fit-body",
+      "source_animation": "Avatar_Mar_7th_10_Ani_Skill11_Alt",
+      "source_file": "pipeline/gintoki/work/sword_src/mar_7th/anim.glb"
+    },
     "Set_Attack": {
       "imported": "2026-12-12",
       "library": "imported",

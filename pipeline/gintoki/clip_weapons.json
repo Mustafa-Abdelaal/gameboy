@@ -1,0 +1,7 @@
+{
+  "HSR_TwoSword_String": {"katana": [[0, "right_hand"]], "bokuto": [[0, "left_hand"]]},
+  "HSR_Sword_RaiseWide": {"katana": [[0, "right_hand"]], "bokuto": [[0, "left_hand"]]},
+  "HSR_Guard_Push": {"katana": [[0, "hip", 0], [0.25, "hip", 0.06]]},
+  "HSR_Resheath": {"katana": [[0, "right_hand"]]},
+  "HSR_AfterCut": {"katana": [[0, "right_hand"]]}
+}

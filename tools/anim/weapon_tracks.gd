@@ -20,6 +20,19 @@ static func config_for(path: String) -> Dictionary:
 	return data
 
 
+## An imported clip's sword states, from pipeline/<id>/clip_weapons.json: {clip name: "weapons" block}, or {}.
+static func clip_spec(model_path: String, clip_name: String) -> Dictionary:
+	var cid := model_path.trim_prefix(CHARACTER_DIR).get_slice("/", 0)
+	var file := "res://pipeline/%s/clip_weapons.json" % cid
+	if not model_path.begins_with(CHARACTER_DIR) or not FileAccess.file_exists(file):
+		return {}
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(file))
+	if not data is Dictionary:
+		printerr("weapon_tracks: cannot parse ", file)
+		return {}
+	return (data as Dictionary).get(clip_name, {})
+
+
 ## Adds the prop tracks a clip does not have yet. spec is a recipe's "weapons" block:
 ## {weapon: [[time, place, slide metres (optional)], ...]}; a weapon not named stays at the default place.
 ## Places: the file's "places", or "none". Returns "" or what is wrong with spec.

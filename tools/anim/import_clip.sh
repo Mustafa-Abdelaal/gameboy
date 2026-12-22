@@ -9,6 +9,10 @@
 #   --no-root-motion       remove forward/side travel of the hips (keeps height and sway)
 #   --bonemap file.json    bone names of the file -> Godot humanoid names (only when they are not Mixamo style)
 #   --trim start,end       keep only this part, in seconds (e.g. --trim 0.5,2.0)
+#   --speed N              play the kept part N times as fast (--trim 0.5,2.0 --speed 1.5)
+#   --segments LIST        instead of --trim/--speed: from-to@speed+hold pieces, comma separated, rising times
+#                          (e.g. 0.1-0.7@1.5+0.1,1.4-2.25@2+0.5 : @ = speed, + = freeze in seconds; both optional)
+#                          Sword states of the new clip: pipeline/<id>/clip_weapons.json (by --name)
 #   --anim NAME            which animation of the file, if it has several (default: the longest)
 #   --in-place             hips never move sideways at all (stronger than --no-root-motion: for clips that walk away and come back)
 #   --no-clearance         do not push the arms out of the body and dress (body_clearance.gd)
@@ -24,13 +28,13 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT" || exit 1
-if [[ $# -lt 2 || "$1" == -* ]]; then sed -n '2,22p' "${BASH_SOURCE[0]}"; exit 2; fi
+if [[ $# -lt 2 || "$1" == -* ]]; then sed -n '2,26p' "${BASH_SOURCE[0]}"; exit 2; fi
 CID="$1"; FILE="$2"; shift 2
 ORIG_ARGS=("$@")
 GD_ARGS=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --name|--bonemap|--trim|--anim|--source-turn-y|--model|--out-lib|--library|--clips-json|--source-label|--fps|--exclude-bones|--source-profile)
+    --name|--bonemap|--trim|--speed|--segments|--anim|--source-turn-y|--model|--out-lib|--library|--clips-json|--source-label|--fps|--exclude-bones|--source-profile)
       [[ $# -ge 2 ]] || { echo "import_clip: $1 needs a value" >&2; exit 2; }
       GD_ARGS+=("$1=$2"); shift 2;;
     --loop|--no-root-motion|--in-place|--fingers|--no-attach|--no-record|--no-clearance|--use-profile|--fit-body)
@@ -110,7 +114,7 @@ if [[ $CODE -eq 3 && ( "$EXT" == glb || "$EXT" == gltf ) ]]; then
     echo
     echo "I wrote a first guess of the bone map: $PROP"
     echo "Open it, check every line (left vs right, knee = LowerLeg, ankle = Foot), set \"checked\": true, then run again with:"
-    echo "  tools/anim/import_clip.sh $CID \"$FILE\" --bonemap $PROP ${GD_ARGS[*]:-}" | sed 's/--source-label=[^ ]*//; s/--\([a-z-]*\)=1/--\1/g; s/--\([a-z-]*\)=/--\1 /g'
+    echo "  tools/anim/import_clip.sh $CID \"$FILE\" --bonemap $PROP ${GD_ARGS[*]:-}" | sed 's/--source-label=[^ ]*//; s/--\([a-z-]*\)=1\( \|$\)/--\1\2/g; s/--\([a-z-]*\)=/--\1 /g'
   }
 fi
 rm -f "$LOG"

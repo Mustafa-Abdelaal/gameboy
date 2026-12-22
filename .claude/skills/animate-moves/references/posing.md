@@ -7,6 +7,9 @@ added to it. `L_` is the character's left, `R_` the right.
 Standing pose for the arms: `R_UpperArm -4,0,54`, `L_UpperArm -4,0,-54`, both `LowerArm -16,0,0`,
 curl `0.25`.
 
+A hand that must be at a particular spot (grip, sheath, face, clothes): do not use these arm
+tables; place it by position, see [hands-and-weapons](hands-and-weapons.md).
+
 ## Upper arm (N = how many degrees up from hanging)
 
 | Words | Right arm `[x, y, z]` | Left arm `[x, y, z]` |
