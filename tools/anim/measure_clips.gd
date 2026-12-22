@@ -2,6 +2,7 @@ extends SceneTree
 ## Measures the timing of animation clips. Read-only: it samples each clip 60 times a second and prints numbers.
 ## Usage: tools/godot.sh headless --script res://tools/anim/measure_clips.gd -- \
 ##          [--chars=welt,saber] [--clips=Ani_Skill01] [--md=res://out.md | /abs/out.md]
+##          [--model=res://x.tscn --lib=res://x.res]   (measure one library instead, such as recipe clips)
 ## With no --chars it measures every Star Rail character below. A clip's "moment" (idle, basic, ...) comes from
 ## content/shared_moves/catalog.tres, else from the same clip name on another character. All limits are the
 ## constants below. Method and limits: docs/research/animation/first-pass/our-clips-measured.md.
@@ -49,9 +50,14 @@ func _initialize() -> void:
 		if not by_name.has(clip):
 			by_name[clip] = String(m.moment)
 	var rows: Array = []
+	if args.has("lib"):
+		chars = [String(args["lib"]).get_file().get_basename()]
 	for cid: String in chars:
 		var model_path := "res://assets/characters/%s/%s_model.tscn" % [cid, cid]
 		var lib_path := "res://assets/characters/%s/%s_imported.res" % [cid, cid]
+		if args.has("lib"):
+			model_path = String(args["model"])
+			lib_path = String(args["lib"])
 		if not ResourceLoader.exists(model_path) or not ResourceLoader.exists(lib_path):
 			printerr("skip %s: no model or library" % cid)
 			continue

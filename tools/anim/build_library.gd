@@ -69,7 +69,7 @@ func _initialize() -> void:
 		clearance.setup(model, rig)
 		print(clearance.describe())
 
-	var recipes := PoseLib.load_all_recipes()
+	var recipes := PoseLib.load_all_recipes(String(args["model"]))
 	var wanted: Array = recipes.keys()
 	wanted.sort()
 	var sel := String(args.get("recipes", "all"))

@@ -8,6 +8,7 @@ description: Make or import ONE animation for a finished character (one already 
 Needs a character that finished the pipeline (`tools/pipeline.sh status <id>` shows everything done). If not,
 use the `character-pipeline` skill first. Detailed reference for recipes: `docs/pipeline/authoring-animations.md`
 and `.claude/skills/author-animation/SKILL.md` (read both before Branch 1; do not copy their text here).
+When writing a recipe, use the timing, posing and fault tables in `.claude/skills/animate-moves/references/`.
 
 ## Hard rules
 1. Short paths from the repo folder only. Never commit or push. Never touch `assets/characters/kiana_*`, `content/*/kiana_*`.

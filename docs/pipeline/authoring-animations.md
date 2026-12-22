@@ -12,6 +12,10 @@ same recipe fits every humanoid. The builder converts them for the model it is g
 Files:
 - `tools/anim/recipes/<Name>.json` the recipes (Idle, Hit, Defeat, Slash, Shoot, HeavySlash,
   HeavyHeadshot, Victory, Block)
+- `pipeline/<id>/recipes/<Name>.json` one character's own recipes (optional folder). Loaded on top
+  of the shared ones when the model is in `assets/characters/<id>/`, so `--recipes all` includes
+  them; on the same name the character's recipe wins. Other characters are not affected. Ready-made
+  starting points: `.claude/skills/animate-moves/templates/`.
 - `tools/anim/stances/<name>.json` a resting pose recipes start from (`stance_relaxed`)
 - `tools/anim/bonemaps/*.json` bone-name tables for rigs that do not use humanoid names (UE names)
 - `tools/anim/pose_lib.gd` the shared math. Do not re-derive it elsewhere.

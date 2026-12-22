@@ -12,6 +12,8 @@ extends RefCounted
 ## Children inherit the parent's delta, so a triple on the lower arm is "extra on top of the arm".
 
 const RECIPE_DIR := "res://tools/anim/recipes/"
+const CHARACTER_DIR := "res://assets/characters/"
+const OWN_RECIPE_DIR := "res://pipeline/%s/recipes/"
 const STANCE_DIR := "res://tools/anim/stances/"
 const BONEMAP_DIR := "res://tools/anim/bonemaps/"
 
@@ -405,17 +407,24 @@ func _leg_ik(upper: int, lower: int, foot: int, parent_g: Transform3D, foot_off:
 
 # ------------------------------------------------------------------ recipes
 
-## Load every recipe in RECIPE_DIR: name -> Dictionary.
-static func load_all_recipes() -> Dictionary:
+## Load every recipe in RECIPE_DIR, then the model's own ones: name -> Dictionary.
+## A model in res://assets/characters/<id>/ also gets res://pipeline/<id>/recipes/*.json; on a
+## same name the character's recipe wins.
+static func load_all_recipes(model_path: String = "") -> Dictionary:
 	var out := {}
-	var d := DirAccess.open(RECIPE_DIR)
-	if d == null:
-		return out
-	for f in d.get_files():
-		if f.ends_with(".json"):
-			var r: Variant = load_json(RECIPE_DIR + f)
-			if r != null:
-				out[String(r.get("name", f.get_basename()))] = r
+	var dirs: Array[String] = [RECIPE_DIR]
+	var parts := model_path.trim_prefix(CHARACTER_DIR).split("/")
+	if model_path.begins_with(CHARACTER_DIR) and parts.size() > 1:
+		dirs.append(OWN_RECIPE_DIR % parts[0])
+	for dir in dirs:
+		var d := DirAccess.open(dir)
+		if d == null:
+			continue
+		for f in d.get_files():
+			if f.ends_with(".json"):
+				var r: Variant = load_json(dir + f)
+				if r != null:
+					out[String(r.get("name", f.get_basename()))] = r
 	return out
 
 
