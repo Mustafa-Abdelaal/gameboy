@@ -1,0 +1,84 @@
+# Animation research topics
+
+> **Read this first:** each file is one deep research task that works on its own. Run the **High** ones first, save each answer in `results/`, then ask a session to merge the results into the `animate-moves` skill.
+
+Earlier research already covers where to get clips (`../results/14-…`), blending and retargeting faults (`../results/13-…`), hit-stop and impact frames (`../results/10-…`) and ultimate cut-ins (`../results/12-…`). Our own quick first pass on these topics is in `first-pass/`.
+
+
+## What makes motion look good or bad
+
+| File | What it answers | Priority | Done |
+|---|---|---|---|
+| [`A01`](A01-stiff-and-janky.md) | Why animation looks stiff or janky | High | |
+| [`A02`](A02-twelve-principles.md) | The 12 animation principles for anime-style game combat | High | |
+| [`A03`](A03-timing-and-spacing.md) | Timing and spacing: frame counts and easing | High | |
+| [`A04`](A04-showing-speed.md) | Showing speed without a broken teleport | High | |
+| [`A05`](A05-posing.md) | Strong poses: line of action, silhouette, weight | High | |
+| [`A06`](A06-arcs-overlap-settle.md) | Arcs, overlap, follow-through, overshoot and settle | High | |
+| [`A07`](A07-frame-rate-style.md) | Smooth 60 frames a second or held anime frames | Medium | |
+| [`A08`](A08-impact-and-weight.md) | Selling weight and impact through the body | High | |
+| [`A09`](A09-transitions.md) | Joining clips so nothing pops | Medium | |
+| [`A10`](A10-idle-and-life.md) | Idle stances and looking alive | Medium | |
+
+## How other games and studios do it
+
+| File | What it answers | Priority | Done |
+|---|---|---|---|
+| [`B01`](B01-honkai-star-rail.md) | Character animation in Honkai: Star Rail | High | |
+| [`B02`](B02-genshin-impact.md) | Character animation in Genshin Impact | Medium | |
+| [`B03`](B03-honkai-impact-3rd.md) | Character animation in Honkai Impact 3rd | High | |
+| [`B04`](B04-zenless-zone-zero.md) | Character animation in Zenless Zone Zero | High | |
+| [`B05`](B05-wuthering-waves.md) | Character animation in Wuthering Waves | Medium | |
+| [`B06`](B06-punishing-gray-raven.md) | Character animation in Punishing: Gray Raven | Medium | |
+| [`B07`](B07-naruto-storm.md) | Character animation in Naruto Ultimate Ninja Storm and other CyberConnect2 games | High | |
+| [`B08`](B08-arc-system-works.md) | Character animation in Guilty Gear Xrd and Strive, Dragon Ball FighterZ (Arc System Works) | High | |
+| [`B09`](B09-granblue.md) | Character animation in Granblue Fantasy Versus and Relink | Medium | |
+| [`B10`](B10-persona-metaphor.md) | Character animation in Persona 5 and Metaphor: ReFantazio | Medium | |
+| [`B11`](B11-sakuga.md) | Hand-drawn anime action (sakuga) that 3D games copy | Medium | |
+| [`B12`](B12-action-game-benchmarks.md) | Action games known for great combat motion | Low | |
+
+## Each kind of move
+
+| File | What it answers | Priority | Done |
+|---|---|---|---|
+| [`C01`](C01-basic-attacks.md) | Basic attacks | High | |
+| [`C02`](C02-skills-and-heavy-attacks.md) | Skills and heavy attacks | High | |
+| [`C03`](C03-hits-stagger-death.md) | Hit reactions, stagger, knockdown and death | High | |
+| [`C04`](C04-moving-around.md) | Dashing to the target, returning, jumping, dodging | High | |
+| [`C05`](C05-entrance-victory-showcase.md) | Entrance, victory, defeat and showcase poses | Low | |
+| [`C06`](C06-melee-weapons.md) | Moving with melee weapons | High | |
+| [`C07`](C07-ranged-and-magic.md) | Moving with guns, bows, thrown things and magic | High | |
+| [`C08`](C08-moveset-design.md) | Designing a full moveset for one character | High | |
+
+## Body parts and extras
+
+| File | What it answers | Priority | Done |
+|---|---|---|---|
+| [`D01`](D01-hair-and-cloth-motion.md) | Hair, cloth and ribbons that help the motion | Medium | |
+| [`D02`](D02-faces-and-eyes.md) | Faces and eyes in combat | Medium | |
+| [`D03`](D03-hands-and-grip.md) | Hands, fingers and weapon grip | Medium | |
+| [`D04`](D04-feet-and-ground.md) | Feet, ground contact and hip movement | High | |
+| [`D05`](D05-trails-and-effects-with-motion.md) | Weapon trails and small effects that sell the motion | Medium | |
+| [`D06`](D06-sound-and-voice-sync.md) | Sound and voice timed to movement | Low | |
+
+## Making it with AI and tools
+
+| File | What it answers | Priority | Done |
+|---|---|---|---|
+| [`E01`](E01-llm-writes-poses.md) | Getting an AI model to write good poses | High | |
+| [`E02`](E02-procedural-polish.md) | Code that polishes rough poses automatically | High | |
+| [`E03`](E03-ai-motion-tools.md) | Text-to-motion and video-to-motion, what works now | Medium | |
+| [`E04`](E04-automatic-quality-checks.md) | Scoring animation quality with numbers | High | |
+| [`E05`](E05-reusing-clips.md) | Making new moves from existing clips | High | |
+| [`E06`](E06-blender-and-cascadeur-by-agent.md) | Driving Blender or Cascadeur from an AI agent | Medium | |
+
+## Ultimates and cinematics (for the separate cinematic skill)
+
+| File | What it answers | Priority | Done |
+|---|---|---|---|
+| [`F01`](F01-ultimate-structure.md) | How anime game ultimates are built, beat by beat | High | |
+| [`F02`](F02-cinematic-camera.md) | Camera work in ultimates and finishers | High | |
+| [`F03`](F03-camera-cheats.md) | Cheating for the camera | Medium | |
+| [`F04`](F04-screen-effects.md) | Screen effects in cinematics | Medium | |
+| [`F05`](F05-cinematic-sync.md) | Keeping animation, camera, effects, music and voice in step | Medium | |
+| [`F06`](F06-studying-reference-video.md) | Turning a reference video into timing data | Medium | |

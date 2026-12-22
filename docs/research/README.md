@@ -2,6 +2,8 @@
 
 > **Read this first.** Each file here is one self-contained research task for a background research agent. Give the agent one file, it writes its answer to `docs/research/results/`. Start with the **High** priority ones: they feed the golden battle (`docs/roadmap.md`).
 
+**Animation has its own set:** 48 topics in [`animation/`](animation/README.md), added 2026-12-22.
+
 ## How to use
 1. Pick a brief. Send its path to the research agent (for example "do `docs/research/01-extract-models-and-animations.md`").
 2. The agent writes `docs/research/results/<same name>.md` with sources.
