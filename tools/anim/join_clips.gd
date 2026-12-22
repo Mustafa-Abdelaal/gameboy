@@ -9,6 +9,7 @@ extends SceneTree
 ## Run again after the parts change; the joined clip is replaced. tools/anim/port_pack.sh runs
 ## pipeline/<id>/joins.json by itself after an import, so a rebuild keeps the joined clips.
 
+const WeaponTracks := preload("res://tools/anim/weapon_tracks.gd")
 const STEP := 1.0 / 60.0
 
 
@@ -85,4 +86,6 @@ func _join(lib: AnimationLibrary, j: Dictionary) -> Animation:
 					out.scale_track_insert_key(ot, offset + kt - a, src.scale_track_interpolate(i, kt))
 		offset += (b - a) + blend
 	out.length = offset - blend
+	# the parts' own weapon keys are not carried over: a joined clip starts from the default places
+	WeaponTracks.add(out, lib.resource_path)
 	return out

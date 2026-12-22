@@ -155,6 +155,37 @@ in the game.
   says which). Arms against each other, and the arm against a normal-size head or the chest in
   front, are not checked. The tuning numbers are at the top of `body_clearance.gd`.
 
+## Weapons built into a model (props)
+
+Some models arrive with their weapons as part of the body mesh (Gintoki: swords stuck to his
+wrists). `pipeline/<id>/weapons.json` turns them into props that clips can put at the hip or in
+either hand. The file says which meshes to hide, which meshes make each weapon, where the fist
+holds it, and where it sits in each place (metres and directions in the character's own axes, arms
+as in the model's rest pose).
+
+After editing that file run `tools/anim/weapons.sh <id>`. It writes the prop meshes, puts their
+nodes into the model scene (`pipeline.sh model` and `anims` keep them), and adds default prop
+tracks to clips that have none.
+
+A recipe places them with a `weapons` block, `[time, place, metres the blade is slid out]`:
+
+```json
+"weapons": {
+  "bokuto": [[0.0, "hip"], [0.23, "right_hand"]],
+  "katana": [[0.0, "hip"], [0.3, "hip", 0.07], [0.45, "right_hand"]]
+}
+```
+
+- Places: `hip`, `right_hand`, `left_hand`, `none` (not shown). A place change is instant.
+- The slide is only used at the hip. It moves smoothly from one key to the next (no eases), and a
+  key without a number means 0. The katana's sheath always stays at the hip.
+- Every clip of such a character keys every prop at time 0 (default: all at the hip), so a new clip
+  never inherits a drawn sword. `build_library.gd`, `import_clip.sh` (also stock clips and dances)
+  and `join_clips.gd` add this by themselves. A joined clip loses its parts' own weapon keys.
+- After changing a clip's `weapons` block, rebuild that clip. `weapons.sh` only fills in missing
+  tracks, so it never overwrites them.
+- Curl the hand that holds a weapon (`R_curl` / `L_curl` 1.0). `sheet.sh` shows the props.
+
 ## Craft tips
 
 - Anticipation: a small move the opposite way before the main move. Then the hit, then a settle.

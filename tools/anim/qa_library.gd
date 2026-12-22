@@ -138,6 +138,8 @@ func _check_clip(model: Node, cname: String, anim: Animation) -> void:
 		path_bad = "track paths do not resolve to the model's skeleton"
 	for ti in anim.get_track_count():
 		var p := anim.track_get_path(ti)
+		if String(p).contains("/WeaponAt_"):
+			continue
 		var bone := String(p.get_concatenated_subnames())
 		var bi := skel.find_bone(bone)
 		if bi < 0:

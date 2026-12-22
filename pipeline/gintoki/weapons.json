@@ -1,0 +1,30 @@
+{
+  "_about": "Weapons built into the model, turned into props. Build: tools/anim/weapons.sh gintoki (docs/pipeline/authoring-animations.md). Metres; pos is measured from the bone's rest position in the character's own directions (x = its left, y = up, z = forward); tip and edge are directions in the same axes, with the arms in the model's rest pose (straight out).",
+  "hide": ["|model|arm_S_SKIN_009", "|model|arm_S_SKIN_011", "|model|arm_S_SKIN_012", "|model|arm_S_SKIN_028", "|model|arm_S_SKIN_029", "|model|arm_S_SKIN_030", "|model|arm_S_SKIN_031"],
+  "places": {"hip": "Hips", "right_hand": "RightHand", "left_hand": "LeftHand"},
+  "default": "hip",
+  "weapons": {
+    "bokuto": {
+      "grip": 0.25,
+      "parts": [{"name": "wood", "meshes": ["|model|arm_S_SKIN_011"]}],
+      "at": {
+        "hip": {"pos": [0.19, -0.04, 0.19], "tip": [0.035, -0.43, -0.9], "edge": [0, 1, -0.47]},
+        "right_hand": {"pos": [-0.07, -0.025, 0.005], "tip": [-0.18, 0, 1], "edge": [-1, 0, -0.18]},
+        "left_hand": {"pos": [0.07, -0.025, 0.005], "tip": [0.18, 0, 1], "edge": [1, 0, -0.18]}
+      }
+    },
+    "katana": {
+      "grip": 0.22,
+      "parts": [
+        {"name": "blade", "meshes": ["|model|arm_S_SKIN_029", "|model|arm_S_SKIN_030"], "slides": true,
+         "steel": {"mesh": "|model|arm_S_SKIN_029", "from": 0.34, "color": [0.78, 0.81, 0.86]}},
+        {"name": "sheath", "meshes": ["|model|arm_S_SKIN_028"], "stays_at": "hip", "wrap": {"mesh": "|model|arm_S_SKIN_029", "from": 0.34, "x": 3.0, "z": 1.6}}
+      ],
+      "at": {
+        "hip": {"pos": [0.18, 0.035, 0.2], "tip": [0.035, -0.36, -0.93], "edge": [0, 1, -0.39]},
+        "right_hand": {"pos": [-0.07, -0.025, 0.005], "tip": [-0.18, 0, 1], "edge": [-1, 0, -0.18]},
+        "left_hand": {"pos": [0.07, -0.025, 0.005], "tip": [0.18, 0, 1], "edge": [1, 0, -0.18]}
+      }
+    }
+  }
+}

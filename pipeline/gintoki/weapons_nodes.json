@@ -1,0 +1,41 @@
+{
+  "ext": [
+    "[ext_resource type=\"ArrayMesh\" path=\"res://assets/characters/gintoki/weapons/bokuto_wood.res\" id=\"wpn_bokuto_wood\"]",
+    "[ext_resource type=\"ArrayMesh\" path=\"res://assets/characters/gintoki/weapons/katana_blade.res\" id=\"wpn_katana_blade\"]",
+    "[ext_resource type=\"ArrayMesh\" path=\"res://assets/characters/gintoki/weapons/katana_sheath.res\" id=\"wpn_katana_sheath\"]"
+  ],
+  "hide": [
+    "|model|arm_S_SKIN_009",
+    "|model|arm_S_SKIN_011",
+    "|model|arm_S_SKIN_012",
+    "|model|arm_S_SKIN_028",
+    "|model|arm_S_SKIN_029",
+    "|model|arm_S_SKIN_030",
+    "|model|arm_S_SKIN_031"
+  ],
+  "nodes": [
+    "[node name=\"|model|arm_S_SKIN_009\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton\"]\nvisible = false",
+    "[node name=\"|model|arm_S_SKIN_011\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton\"]\nvisible = false",
+    "[node name=\"|model|arm_S_SKIN_012\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton\"]\nvisible = false",
+    "[node name=\"|model|arm_S_SKIN_028\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton\"]\nvisible = false",
+    "[node name=\"|model|arm_S_SKIN_029\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton\"]\nvisible = false",
+    "[node name=\"|model|arm_S_SKIN_030\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton\"]\nvisible = false",
+    "[node name=\"|model|arm_S_SKIN_031\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton\"]\nvisible = false",
+    "[node name=\"WeaponAt_hip\" type=\"BoneAttachment3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton\"]\nbone_name = \"Hips\"",
+    "[node name=\"bokuto\" type=\"Node3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton/WeaponAt_hip\"]\ntransform = Transform3D(0.9993849, 0.035068013, 0.00022259838, 0.01491687, -0.43083557, 0.9023071, 0.03173802, -0.90174884, -0.43109366, 0.19, -0.03999996, 0.19)",
+    "[node name=\"wood\" type=\"MeshInstance3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton/WeaponAt_hip/bokuto\"]\nmesh = ExtResource(\"wpn_bokuto_wood\")",
+    "[node name=\"katana\" type=\"Node3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton/WeaponAt_hip\"]\ntransform = Transform3D(0.9993847, 0.035075054, -8.84194e-05, 0.012744395, -0.36077198, 0.932567, 0.032677937, -0.9319943, -0.360997, 0.18, 0.034999967, 0.2)",
+    "[node name=\"blade\" type=\"MeshInstance3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton/WeaponAt_hip/katana\"]\nmesh = ExtResource(\"wpn_katana_blade\")",
+    "[node name=\"sheath\" type=\"MeshInstance3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton/WeaponAt_hip/katana\"]\nmesh = ExtResource(\"wpn_katana_sheath\")",
+    "[node name=\"WeaponAt_right_hand\" type=\"BoneAttachment3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton\"]\nbone_name = \"RightHand\"",
+    "[node name=\"bokuto\" type=\"Node3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton/WeaponAt_right_hand\"]\ntransform = Transform3D(0, 0.9841834, -0.17715299, 0, 0.177153, 0.9841834, 1.0000001, 0, 0, 0.005, 0.06999999, 0.024999976)",
+    "[node name=\"wood\" type=\"MeshInstance3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton/WeaponAt_right_hand/bokuto\"]\nvisible = false\nmesh = ExtResource(\"wpn_bokuto_wood\")",
+    "[node name=\"katana\" type=\"Node3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton/WeaponAt_right_hand\"]\ntransform = Transform3D(0, 0.9841834, -0.17715299, 0, 0.177153, 0.9841834, 1.0000001, 0, 0, 0.005, 0.06999999, 0.024999976)",
+    "[node name=\"blade\" type=\"MeshInstance3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton/WeaponAt_right_hand/katana\"]\nvisible = false\nmesh = ExtResource(\"wpn_katana_blade\")",
+    "[node name=\"WeaponAt_left_hand\" type=\"BoneAttachment3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton\"]\nbone_name = \"LeftHand\"",
+    "[node name=\"bokuto\" type=\"Node3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton/WeaponAt_left_hand\"]\ntransform = Transform3D(0, -0.9841834, 0.17715299, 0, 0.177153, 0.9841834, -1.0000001, 0, 0, -0.005, 0.06999999, 0.024999976)",
+    "[node name=\"wood\" type=\"MeshInstance3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton/WeaponAt_left_hand/bokuto\"]\nvisible = false\nmesh = ExtResource(\"wpn_bokuto_wood\")",
+    "[node name=\"katana\" type=\"Node3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton/WeaponAt_left_hand\"]\ntransform = Transform3D(0, -0.9841834, 0.17715299, 0, 0.177153, 0.9841834, -1.0000001, 0, 0, -0.005, 0.06999999, 0.024999976)",
+    "[node name=\"blade\" type=\"MeshInstance3D\" parent=\"Wrap/Rig/NULL_2/GeneralSkeleton/WeaponAt_left_hand/katana\"]\nvisible = false\nmesh = ExtResource(\"wpn_katana_blade\")"
+  ]
+}

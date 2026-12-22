@@ -25,6 +25,7 @@ extends SceneTree
 ## character (assets/characters/<id>/<id>_imported.res) next to the existing clips, never over them.
 ## Exit codes: 0 ok, 1 failed, 2 bad usage, 3 bones could not be mapped, 4 file cannot be read.
 
+const WeaponTracks := preload("res://tools/anim/weapon_tracks.gd")
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
 const BodyClearance := preload("res://tools/anim/body_clearance.gd")
 const BodyMeasure := preload("res://tools/anim/body_measure.gd")
@@ -191,6 +192,9 @@ func _save_clip(cid: String, model_path: String, file: String, clip_name: String
 		print(clearance.fix_note(clip_name, anim))
 	elif mode == "guard":
 		_fit_guard(cid, clip_name, anim)
+	var weapon_err := WeaponTracks.add(anim, model_path)
+	if weapon_err != "":
+		print("note: no weapon tracks: ", weapon_err)
 	lib.add_animation(clip_name, anim)
 	var serr := ResourceSaver.save(lib, lib_path)
 	if serr != OK:

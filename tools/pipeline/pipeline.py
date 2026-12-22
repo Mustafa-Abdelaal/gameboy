@@ -666,6 +666,28 @@ def cmd_import(cid, args):
     say("Next:  tools/pipeline.sh model %s" % cid)
 
 
+def splice_weapons(cid, text):
+    """The model scene with the weapon props of tools/anim/weapons.sh put in (again)."""
+    frag_path = os.path.join("pipeline", cid, "weapons_nodes.json")
+    if not os.path.exists(frag_path):
+        return text
+    with open(frag_path) as f:
+        frag = json.load(f)
+    def ours(block):
+        head = block.split("\n", 1)[0]
+        return ('id="wpn_' in head or 'name="WeaponAt_' in head or "/WeaponAt_" in head
+                or any('[node name="%s" ' % n in head for n in frag["hide"]))
+    blocks = []
+    for block in text.strip().split("\n\n"):
+        if block.startswith("[ext_resource"):
+            block = "\n".join(l for l in block.split("\n") if 'id="wpn_' not in l)
+        if block and not ours(block):
+            blocks.append(block)
+    last_ext = max(i for i, b in enumerate(blocks) if b.startswith("[ext_resource"))
+    blocks[last_ext] += "\n" + "\n".join(frag["ext"])
+    return "\n\n".join(blocks + frag["nodes"]) + "\n"
+
+
 def write_model_scene(cid, m):
     glb = adir(cid, cid + ".glb")
     lib = adir(cid, cid + "_anims.res")
@@ -721,7 +743,7 @@ def write_model_scene(cid, m):
             lines.append('surface_material_override/%d = ExtResource("mat_%d")' % (surface, mat_files.index(name)))
     path = adir(cid, cid + "_model.tscn")
     with open(path, "w") as f:
-        f.write("\n".join(lines) + "\n")
+        f.write(splice_weapons(cid, "\n".join(lines) + "\n"))
     return path
 
 

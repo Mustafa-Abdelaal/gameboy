@@ -14,6 +14,7 @@ extends SceneTree
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
 const BodyClearance := preload("res://tools/anim/body_clearance.gd")
+const WeaponTracks := preload("res://tools/anim/weapon_tracks.gd")
 
 
 func _args() -> Dictionary:
@@ -94,6 +95,12 @@ func _initialize() -> void:
 			var anim: Animation = res["anim"]
 			if clearance != null:
 				print(clearance.fix_note(v[0], anim))
+			var weapon_err := WeaponTracks.add(anim, String(args["model"]), recipes[nm].get("weapons", {}),
+				v[1] != bool(recipes[nm].get("mirror", false)))
+			if weapon_err != "":
+				printerr("build_library: ", v[0], ": ", weapon_err)
+				failed = true
+				continue
 			lib.add_animation(v[0], anim)
 			print("built %-22s length %.2fs  tracks %d  %s" % [v[0], anim.length, anim.get_track_count(), "loop" if anim.loop_mode == Animation.LOOP_LINEAR else ""])
 	if failed:
