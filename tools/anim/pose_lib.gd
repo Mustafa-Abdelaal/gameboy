@@ -11,6 +11,7 @@ extends RefCounted
 ## rotation (arms tilted to the canonical rest if the rig rests differently) and d is the triple.
 ## Children inherit the parent's delta, so a triple on the lower arm is "extra on top of the arm".
 
+const HandIk := preload("res://tools/anim/hand_ik.gd")
 const RECIPE_DIR := "res://tools/anim/recipes/"
 const CHARACTER_DIR := "res://assets/characters/"
 const OWN_RECIPE_DIR := "res://pipeline/%s/recipes/"
@@ -65,6 +66,10 @@ var pos_scale := 1.0
 var map_name := "humanoid names"
 var arm_correction_deg := {"Left": 0.0, "Right": 0.0}
 var missing_optional: PackedStringArray = []
+# for the hand channels (hand_ik.gd); filled by use_weapons()
+var grip_offset := {}                  # side -> fist centre from the wrist, model rest axes
+var blade_tip := {}                    # side -> way the held prop's long axis points, model rest axes
+var warnings := {}                     # message without numbers -> "message at time"
 
 
 # ------------------------------------------------------------------ static helpers
@@ -291,12 +296,34 @@ func _is_descendant(i: int, anc: int) -> bool:
 	return false
 
 
+## cfg: the character's weapons.json (weapon_tracks.gd config_for), {} for none. The first weapon's
+## hand placement says where the fist holds and which way the blade points.
+func use_weapons(cfg: Dictionary) -> void:
+	grip_offset.clear()
+	blade_tip.clear()
+	if cfg.is_empty():
+		return
+	var first: Dictionary = cfg["weapons"].values()[0]["at"]
+	for s in SIDES:
+		var place: String = s.to_lower() + "_hand"
+		if first.has(place):
+			grip_offset[s] = to_vec(first[place]["pos"])
+			blade_tip[s] = to_vec(first[place]["tip"])
+
+
+func warn(message: String, t: float) -> void:
+	var id := message.rstrip("0123456789. m").split(" by ")[0]
+	if not warnings.has(id):
+		warnings[id] = "%s (first at %.2fs)" % [message, t]
+
+
 # ------------------------------------------------------------------ solving one pose
 
 ## pose: Dictionary channel -> Vector3 (see channel_names()). Returns
 ## {"q": Array[Quaternion] local rotation per bone, "hips": Vector3 local hips position,
 ##  "g": Array[Transform3D] global transforms in skeleton space}.
-func solve(pose: Dictionary) -> Dictionary:
+## hand: channel -> HandIk.sample() for the position channels; empty = angle posing only.
+func solve(pose: Dictionary, hand: Dictionary = {}, elbow_hints: Dictionary = {}, t: float = 0.0) -> Dictionary:
 	var q: Array[Quaternion] = []
 	q.resize(n_bones)
 	var g: Array[Transform3D] = []
@@ -343,7 +370,21 @@ func solve(pose: Dictionary) -> Dictionary:
 			lq = ep.inverse() * d * eff[i]
 		q[i] = lq
 		g[i] = Transform3D(Basis(gp.basis.get_rotation_quaternion() * lq), gp * origin)
-	return {"q": q, "hips": hips_pos, "g": g}
+	var out := {"q": q, "hips": hips_pos, "g": g}
+	if not hand.is_empty():
+		out["q"] = HandIk.apply(self, out, hand, elbow_hints, t)
+		out["g"] = _globals(out["q"], hips_pos)
+	return out
+
+
+func _globals(q: Array[Quaternion], hips_pos: Vector3) -> Array[Transform3D]:
+	var g: Array[Transform3D] = []
+	g.resize(n_bones)
+	for i in n_bones:
+		var gp := Transform3D.IDENTITY if parent[i] < 0 else g[parent[i]]
+		var origin := hips_pos if i == hips_idx else rest_local[i].origin
+		g[i] = Transform3D(Basis(gp.basis.get_rotation_quaternion() * q[i]), gp * origin)
+	return g
 
 
 static func _is_finger(h: String) -> bool:
@@ -438,9 +479,12 @@ static func validate_recipe(r: Dictionary) -> PackedStringArray:
 	var length := float(r["length"])
 	var known := channel_names()
 	var keys: Dictionary = r.get("keys", {})
+	bad.append_array(HandIk.validate(r, EASES))
 	for ch in keys:
+		if HandIk.is_channel(ch):
+			continue
 		if not known.has(ch):
-			bad.append("%s: unknown channel '%s' (valid: %s)" % [nm, ch, ", ".join(known)])
+			bad.append("%s: unknown channel '%s' (valid: %s)" % [nm, ch, ", ".join(known + HandIk.CHANNELS)])
 			continue
 		var want := 2 if is_scalar_channel(ch) else 4
 		var last_t := -1.0
@@ -507,6 +551,12 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 				lst2.append(mirrored)
 			m[mirror_key(ch)] = lst2
 		chans = m
+	var hand_chans := HandIk.channels(r, EASES, do_mirror)
+	var hints := HandIk.elbows(r, do_mirror)
+	for ch in hand_chans:
+		for kv in hand_chans[ch]:
+			times[snappedf(kv[0], TIME_STEP) if eased else float(kv[0])] = true
+	warnings.clear()
 	var tlist: Array = times.keys()
 	tlist.sort()
 	if interp == "smooth":
@@ -523,17 +573,45 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 		tlist.sort()
 	elif eased:
 		tlist = _eased_times(chans, tlist, length)
+	# arcs and IK only exist at baked times: with hand channels, bake at 60 fps with straight lines
+	if not hand_chans.is_empty() and not eased:
+		var both := chans.duplicate()
+		both.merge(hand_chans)
+		tlist = _eased_times(both, tlist, length)
+	elif eased and not hand_chans.is_empty():
+		for ch in hand_chans:
+			for kv in hand_chans[ch]:
+				if kv[2] == "hold" and kv[0] > 0.0:
+					tlist.append(snappedf(kv[0] - HOLD_GAP, TIME_STEP))
+		var unique := {}
+		for t in tlist:
+			unique[t] = true
+		tlist = unique.keys()
+		tlist.sort()
 	var solved: Array = []
 	for t in tlist:
 		var pose := {}
 		for ch in chans:
 			pose[ch] = eval_channel(chans[ch], t, interp)
-		solved.append(solve(pose))
-	return {"anim": _to_animation(tlist, solved, length, loop, interp, skel_path)}
+		var hand := {}
+		for ch in hand_chans:
+			hand[ch] = HandIk.sample(hand_chans[ch], t, interp, ease_amount)
+		solved.append(solve(pose, hand, hints, t))
+	var track_interp := interp if hand_chans.is_empty() else "eased"
+	var sides: Array = []
+	for s in ["Left", "Right"]:
+		if hand_chans.has(s.left(1) + "_HandPos") or hand_chans.has(s.left(1) + "_Blade"):
+			sides.append(s)
+	return {"anim": _to_animation(tlist, solved, length, loop, track_interp, skel_path),
+		"warnings": warnings.values(), "hand_sides": sides}
 
 
 static func _has_eases(keys: Dictionary) -> bool:
+	if HandIk.has_eases(keys):
+		return true
 	for ch in keys:
+		if HandIk.is_channel(ch):
+			continue
 		var want := 2 if is_scalar_channel(ch) else 4
 		for k in keys[ch]:
 			if (k as Array).size() > want:

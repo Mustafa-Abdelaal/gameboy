@@ -56,6 +56,7 @@ func _initialize() -> void:
 		model.free()
 		quit(1)
 		return
+	rig.use_weapons(WeaponTracks.config_for(String(args["model"])))
 	var skel_path := String(args.get("skeleton-path", PoseLib.default_skel_path(model, skel)))
 	var lib_name := String(args.get("library-name", "custom"))
 	print("rig: %s, %d bones, map: %s, hips height %.3f (position scale %.2f), arm tilt applied: L %.1f R %.1f deg" % [
@@ -93,8 +94,15 @@ func _initialize() -> void:
 				failed = true
 				continue
 			var anim: Animation = res["anim"]
+			for w in res["warnings"]:
+				print("WARNING %s: %s" % [v[0], w])
 			if clearance != null:
+				var placed := anim.duplicate(true) as Animation
 				print(clearance.fix_note(v[0], anim))
+				_keep_arms(anim, placed, rig, res["hand_sides"])
+				if not res["hand_sides"].is_empty():
+					print("note %s: %s arm(s) placed by hand channels are not moved by clearance; look at the strip" % [
+						v[0], " and ".join(res["hand_sides"])])
 			var weapon_err := WeaponTracks.add(anim, String(args["model"]), recipes[nm].get("weapons", {}),
 				v[1] != bool(recipes[nm].get("mirror", false)))
 			if weapon_err != "":
@@ -111,3 +119,15 @@ func _initialize() -> void:
 	print("saved ", args["out"], " (", lib.get_animation_list().size(), " clips; attach as library '", lib_name, "', track paths '", skel_path, ":Bone') err=", save_err)
 	model.free()
 	quit(0 if save_err == OK else 1)
+
+
+## Clearance must not move an arm the recipe placed by position: put those arm tracks back.
+func _keep_arms(anim: Animation, placed: Animation, rig: PoseLib, sides: Array) -> void:
+	for side in sides:
+		for bone in ["UpperArm", "LowerArm", "Hand"]:
+			var bone_name: String = rig.names[rig.hmap[side + bone]]
+			for i in placed.get_track_count():
+				var path := placed.track_get_path(i)
+				if path.get_concatenated_subnames() == bone_name:
+					anim.remove_track(anim.find_track(path, placed.track_get_type(i)))
+					placed.copy_track(i, anim)

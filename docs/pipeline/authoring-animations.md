@@ -18,7 +18,7 @@ Files:
   starting points: `.claude/skills/animate-moves/templates/`.
 - `tools/anim/stances/<name>.json` a resting pose recipes start from (`stance_relaxed`)
 - `tools/anim/bonemaps/*.json` bone-name tables for rigs that do not use humanoid names (UE names)
-- `tools/anim/pose_lib.gd` the shared math. Do not re-derive it elsewhere.
+- `tools/anim/pose_lib.gd` and `tools/anim/hand_ik.gd` the shared math. Do not re-derive it elsewhere.
 
 ## Schema
 
@@ -51,8 +51,83 @@ Files:
 
 Channels: `Hips_pos`, `Hips`, `Spine`, `Chest`, `UpperChest`, `Neck`, `Head`, and for `L_` and `R_`:
 `Shoulder`, `UpperArm`, `LowerArm`, `Hand`, `Foot` (absolute world rotation), `Toes`, `curl`, `FootPos` (leg IK, ankle offset).
+Hands can be placed the same way: `R_HandPos`, `L_HandPos`, `R_Blade`, `L_Blade` (see "Placing the hands").
 Legs are solved by IK from the foot position, so use FootPos for steps and kicks, not leg rotations.
 Required bones in a model: Hips, Spine, Head, and both sides' upper/lower arm, hand, upper/lower leg, foot. Chest, neck, shoulders, toes and fingers are optional.
+
+## Placing the hands (easier than arm angles)
+
+Instead of guessing shoulder and elbow angles, say **where the hand goes**; the builder works out
+the arm. Say **where the blade points**; the builder turns the wrist. Use these whenever a hand has
+to be at a particular spot (a hilt, the face, a guard).
+
+| Channel | Key | Meaning |
+|---|---|---|
+| `R_HandPos`, `L_HandPos` | `[time, "anchor", x, y, z, ease?]` | the middle of the fist (where it grips), at anchor + offset |
+| `R_Blade`, `L_Blade` | `[time, x, y, z, ease?]` | the way the held weapon points, from grip to tip |
+| any of the four | `[time, "free", ease?]` | this arm goes back to its angle channels |
+
+Offsets are metres in the character's own directions (x = its left, so **its right is negative
+x**; y = up; z = forward), scaled to its size. Blade directions use the same three: `[0,0,1]`
+forward, `[-1,0,0]` straight to its right, `[0,1,0]` up. Blade length does not matter.
+
+Anchors are spots that move with the body:
+
+| Anchor | Where it is (at zero offset) | Moves with |
+|---|---|---|
+| `chest` | just in front of the breastbone | chest |
+| `front` | a forearm ahead of the lower chest | chest |
+| `head` | just in front of the face | head |
+| `hip_l` | just in front of the left hip, where a sword hilt sits | hips |
+| `hip_r` | the same on the right | hips |
+| `over_r_shoulder` | above the right shoulder | chest |
+| `over_l_shoulder` | above the left shoulder | chest |
+| `low_front` | at hip height, ahead of the belly | hips |
+
+- The anchor can be left out of a key and set once: `"anchors": {"R_HandPos": "front"}` (default `chest`).
+- The elbow bends the natural way by itself. To force it: `"elbows": {"R_HandPos": [-1, 0, 0]}` (the way the elbow sticks out).
+- Between two hand keys the hand swings in an arc round the shoulder. Before the first key and
+  after the last, the arm eases from and back to its angle pose (`hold_end` keeps the last key).
+- Never put `UpperArm` or `LowerArm` angles on an arm for the same time as its `HandPos`; the
+  position wins. `Shoulder` and `curl` still work. `Hand` angles work until a `Blade` key takes over.
+- The wrist bends at most 70 degrees. The build prints `WARNING ... wrist clamped` or `... out of
+  reach`. Fix a clamp by moving the hand (a fist pointing forward holds a blade sideways or up
+  easily, but not along its own forearm). Fix "out of reach" by moving the target closer or turning
+  the Spine toward it.
+- A blade asked to turn more than about 150 degrees between two keys may go round either way: add a
+  key in the middle.
+- Body clearance leaves hand-placed arms where you put them, so look at the strip for an arm cutting
+  through the chest. Reaching across the body, turn `Spine` and the `Shoulder` toward the target.
+- "Where the fist holds" and "which way the blade points" come from the character's `weapons.json`
+  (its first weapon); without one, the palm and a forward-pointing blade are assumed.
+
+**Worked example A: the right hand grabs the hilt at the left hip** (Gintoki, numbers tested: the
+fist lands on the wooden sword's grip, and the sword is in the hand from 0.6 s with no visible jump).
+
+```json
+"keys": {
+  "Spine":      [[0.35, 10, 24, 0, "out"], [0.6, 10, 24, 0]],
+  "R_Shoulder": [[0.35, 0, 22, 5, "out"], [0.6, 0, 22, 5]],
+  "R_curl":     [[0.3, 1.0]],
+  "R_HandPos":  [[0.35, "hip_l", 0.03, -0.045, 0.05, "out"], [0.6, "hip_l", 0.03, -0.045, 0.05]],
+  "R_Blade":    [[0.35, 0.035, -0.43, -0.9, "out"], [0.6, 0.035, -0.43, -0.9]]
+},
+"weapons": {"bokuto": [[0.0, "hip"], [0.6, "right_hand"]]}
+```
+
+The `R_Blade` direction is the `tip` of the sword's `hip` place in `weapons.json`, which is what
+makes the change from hip to hand invisible.
+
+**Worked example B: the blade held straight out to the right.** The hand is in front of the right
+side of the chest with the forearm pointing forward, and the blade points to the right.
+
+```json
+"keys": {
+  "R_curl":    [[0.2, 1.0]],
+  "R_HandPos": [[0.3, "chest", -0.3, -0.12, 0.2, "out"], [0.9, "chest", -0.3, -0.12, 0.2]],
+  "R_Blade":   [[0.3, -1, 0, 0, "out"], [0.9, -1, 0, 0]]
+}
+```
 
 ## Easing (holds, snaps, overshoot)
 

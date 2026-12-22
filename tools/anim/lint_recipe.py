@@ -97,6 +97,13 @@ INTERPS = ("cubic", "linear", "smooth", "eased")
 CENTER = ("Hips", "Spine", "Chest", "UpperChest", "Neck", "Head")
 SIDE = ("Shoulder", "UpperArm", "LowerArm", "Hand", "Foot", "Toes", "curl", "FootPos")
 CHANNELS = ("Hips_pos",) + CENTER + tuple(s + b for s in ("L_", "R_") for b in SIDE)
+HAND_POS = ("R_HandPos", "L_HandPos")       # [time, anchor?, x, y, z, ease?]
+BLADE = ("R_Blade", "L_Blade")              # [time, x, y, z, ease?]
+HAND_CHANNELS = HAND_POS + BLADE
+ANCHORS = ("chest", "head", "hip_l", "hip_r", "front", "over_r_shoulder", "over_l_shoulder", "low_front")
+HAND_FAR_M = 0.9                # offset from the anchor longer than an arm (guess)
+HAND_POP_M = 0.25               # hand metres per frame between two keys at one anchor (guess)
+BLADE_FLIP_DEG = 150.0          # past this the blade may turn either way round
 STANCES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stances")
 
 
@@ -227,7 +234,13 @@ def check_format(r, rep):
     if not isinstance(keys, dict) or not keys:
         rep.add("FAIL", "'keys' is missing or empty.", "copy a template again.")
         return False
+    before_hands = rep.fails
+    check_hands(r, rep)
+    if rep.fails != before_hands:
+        return False
     for ch, lst in keys.items():
+        if ch in HAND_CHANNELS:
+            continue
         if ch not in CHANNELS:
             rep.add("FAIL", "unknown body part %r." % ch, "legs use L_FootPos / R_FootPos; see posing.md.")
             continue
@@ -250,6 +263,72 @@ def check_format(r, rep):
                 break
             last = k[0]
     return rep.fails == before
+
+
+def parse_hand_key(ch, k):
+    """-> (time, anchor or "free", [x, y, z] or None, ease or None), or None when malformed."""
+    if not isinstance(k, list) or len(k) < 2 or not is_number(k[0]):
+        return None
+    ease = k[-1] if len(k) > 2 and isinstance(k[-1], str) and k[-1] != "free" else None
+    body = k[1:-1] if ease else k[1:]
+    if ease and ease not in EASES:
+        return None
+    if body == ["free"]:
+        return k[0], "free", None, ease
+    anchor = ""
+    if ch in HAND_POS and len(body) == 4 and isinstance(body[0], str):
+        anchor, body = body[0], body[1:]
+        if anchor not in ANCHORS:
+            return None
+    if len(body) != 3 or not all(is_number(x) for x in body) or (ch in BLADE and not any(body)):
+        return None
+    return k[0], anchor, list(body), ease
+
+
+def check_hands(r, rep):
+    """The hand-position and blade channels (see "Placing the hands" in the authoring doc)."""
+    length = r["length"]
+    for block in ("anchors", "elbows"):
+        for ch, v in r.get(block, {}).items():
+            if ch not in HAND_POS:
+                rep.add("FAIL", "'%s' names %r." % (block, ch), "only R_HandPos and L_HandPos go there.")
+            elif block == "anchors" and v not in ANCHORS:
+                rep.add("FAIL", "unknown anchor %r." % v, "use one of %s." % ", ".join(ANCHORS))
+    for ch, lst in r["keys"].items():
+        if ch not in HAND_CHANNELS:
+            continue
+        if not isinstance(lst, list) or not lst:
+            rep.add("FAIL", "%s has no list of keys." % ch, "write [[time, ...]].")
+            continue
+        last = None
+        for k in lst:
+            p = parse_hand_key(ch, k)
+            if p is None:
+                rep.add("FAIL", "%s: bad key %r." % (ch, k),
+                        ("write [time, anchor, x, y, z, ease?]; anchors: %s." % ", ".join(ANCHORS)) if ch in HAND_POS
+                        else "write [time, x, y, z, ease?], not all zero.")
+                break
+            t, anchor, v, ease = p
+            anchor = anchor or r.get("anchors", {}).get(ch, "chest")
+            if t < 0 or t > length + 0.0001 or (last and t <= last[0]):
+                rep.add("FAIL", "%s: key time %s is out of order or outside 0..%s." % (ch, t, length),
+                        "times must rise and stay within the length.")
+                break
+            if v and ch in HAND_POS:
+                if math.hypot(*v) > HAND_FAR_M:
+                    rep.add("WARN", "%s at %.2fs is %.2f m from its anchor." % (ch, t, math.hypot(*v)),
+                            "an arm is about 0.55 m; use a nearer anchor.")
+                if last and last[2] and last[1] == anchor and ease != "hold":
+                    speed = math.dist(v, last[2]) / max((t - last[0]) * FPS, 1.0)
+                    if speed > HAND_POP_M:
+                        rep.add("WARN", "%s jumps %.2f m a frame near %.2fs." % (ch, speed, t), "give the move more time.")
+            if v and ch in BLADE and last and last[2]:
+                dot = sum(a * b for a, b in zip(v, last[2])) / (math.hypot(*v) * math.hypot(*last[2]))
+                angle = math.degrees(math.acos(max(-1.0, min(1.0, dot))))
+                if angle > BLADE_FLIP_DEG:
+                    rep.add("WARN", "%s turns %.0f degrees before %.2fs and may go round either way." % (ch, angle, t),
+                            "add a key in the middle.")
+            last = (t, anchor, v)
 
 
 def channels_of(r, base):
@@ -277,7 +356,7 @@ def channels_of(r, base):
 def check_timing_shape(r, moment, rep):
     length = float(r["length"])
     keys = r["keys"]
-    eased = any(len(k) > (2 if ch.endswith("curl") else 4) for ch, lst in keys.items() for k in lst)
+    eased = any(isinstance(k[-1], str) and k[-1] in EASES for lst in keys.values() for k in lst)
     if moment not in STILL_MOMENTS:
         times = sorted({0.0, length} | {round(float(k[0]), 4) for lst in keys.values() for k in lst})
         gaps = [b - a for a, b in zip(times, times[1:])]
@@ -292,7 +371,7 @@ def check_timing_shape(r, moment, rep):
             rep.add("WARN", "no ease words, so holds drift and the strike has no snap.",
                     "add \"out\" into the wind-up, \"in\" or \"snap\" on the strike, \"out\" on the settle.")
         sets = [tuple(round(float(k[0]), 4) for k in lst if 0 < float(k[0]) < length)
-                for ch, lst in keys.items() if not ch.endswith("curl")]
+                for ch, lst in keys.items() if not ch.endswith("curl") and ch not in HAND_CHANNELS]
         sets = [s for s in sets if s]
         if len(sets) >= SAME_INSTANT_CHANNELS and len(sets[0]) > 1 and len(set(sets)) == 1:
             # Only a note: the measured clips show no steady order between hips and hand.
@@ -459,6 +538,10 @@ def check_motion(r, moment, chans, rep):
         if arm_top > SLOW_MOMENT_WARN_DEG:
             rep.add("WARN", "arms turn %.0f degrees a frame; %s is slow in the real games (under 10)." % (arm_top, moment),
                     "move the keys further apart.")
+        return
+
+    if any(ch in HAND_POS for ch in r["keys"]):
+        rep.add("NOTE", "hands are placed by position, so strike speed, wind-up and holds are not checked; look at the strip.")
         return
 
     # the striking limb
