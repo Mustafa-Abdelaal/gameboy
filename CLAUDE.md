@@ -1,5 +1,13 @@
 # Untitled Roguelike RPG
 
+## Talk simply and explain every term (owner rule, 2026-12-22)
+
+This covers every reply, report and doc written for the owner, in every session and subagent.
+- Use short, everyday sentences.
+- Explain each technical term the first time it appears, in one plain sentence. Game development
+  words above all: rig, clip, keyframe, retargeting, shader, particle, hit-stop and the like.
+- Don't assume the owner has made a game before. If a simpler word exists, use it.
+
 ## The rule that matters most: every gameplay number lives in content/
 
 Stats, costs, multipliers, durations, speeds, the skill-point cap, energy amounts and
