@@ -2,24 +2,15 @@
 
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/original/welt_ult_caster.tscn" id="welt_ult_caster"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/original/welt_ult_aftermath.tscn" id="welt_ult_aftermath"]
-
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_card.tscn" id="card"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
-scene = ExtResource("welt_ult_caster")
-start = 0
-seconds = 4.45
-attach = 0
-
-[sub_resource type="Resource" id="e5"]
-script = ExtResource("entry")
-scene = ExtResource("welt_ult_aftermath")
-start = 10.8
-seconds = 2.15
-attach = 6
+scene = ExtResource("card")
+start = 1.0
+seconds = 0.95
+attach = 5
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e5")])
+entries = Array[ExtResource("entry")]([SubResource("e0")])

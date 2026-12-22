@@ -2,20 +2,18 @@
 
 [ext_resource type="Script" path="res://game/content_types/ultimate_takeover.gd" id="1_ut"]
 [ext_resource type="Resource" path="res://content/lighting/welt_ultimate.tres" id="2_dark"]
-[ext_resource type="Resource" path="res://content/presentation/face_cutin.tres" id="3_face"]
 
 [resource]
 script = ExtResource("1_ut")
 id = &"welt_ultimate_takeover"
 lighting = ExtResource("2_dark")
-face_cutin = ExtResource("3_face")
-spot_color = Color(0.74, 0.45, 1, 1)
+spot_color = Color(0.7, 0.85, 1, 1)
 spot_energy = 6.0
 spot_height = 4.5
 spot_radius = 1.1
-beam_color = Color(0.6, 0.22, 1, 0.22)
+beam_color = Color(0.6, 0.22, 1, 0)
 beam_top_radius = 0.25
-pool_color = Color(0.66, 0.18, 1, 0.55)
+pool_color = Color(0.66, 0.18, 1, 0)
 pool_soft_start = 0.45
 beam_top_strength = 0.35
 land_delay = 0.18

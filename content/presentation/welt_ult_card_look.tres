@@ -1,0 +1,135 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_25.png" id="t_Glow_25"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Aura_87.png" id="t_Aura_87"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"blue_window"
+texture = ExtResource("t_Glow_25")
+texture_channel = 0
+color = Color(0.18, 0.38, 1, 1)
+brightness = 4.0
+billboard_scales = true
+size_start = 3.3
+size_end = 5.1
+life = 0.95
+peak = 0.12
+hold_until = 0.85
+grow_power = 2
+offset = Vector3(0, 0.2, -6.5)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"white_core"
+texture = ExtResource("t_Glow_25")
+texture_channel = 0
+color = Color(0.8, 0.92, 1, 1)
+brightness = 3.2
+billboard_scales = true
+size_start = 1.5
+size_end = 2.7
+life = 0.95
+peak = 0.12
+hold_until = 0.85
+grow_power = 2
+offset = Vector3(0, 0.2, -6.4)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"shards_0"
+texture = ExtResource("t_Aura_87")
+texture_channel = 3
+billboard = false
+additive = true
+color = Color(0.92, 0.96, 1, 1)
+brightness = 2
+scroll_tiles = Vector2(1, 0.25)
+scroll_from = Vector2(0, 0.25)
+size_start = 2.96
+size_end = 3.7
+squash = Vector3(1, 1, 1)
+mask_edge_fade = 0.45
+delay = 0.0
+life = 0.95
+peak = 0.1
+hold_until = 0.85
+grow_power = 3
+offset = Vector3(0, 0.2, -6.0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"shards_1"
+texture = ExtResource("t_Aura_87")
+texture_channel = 3
+billboard = false
+additive = true
+color = Color(0.92, 0.96, 1, 1)
+brightness = 2
+scroll_tiles = Vector2(1, 0.25)
+scroll_from = Vector2(0, 0.0)
+size_start = 2.72
+size_end = 3.4
+squash = Vector3(1, 1, 1)
+mask_edge_fade = 0.45
+delay = 0.03
+life = 0.9199999999999999
+peak = 0.1
+hold_until = 0.85
+grow_power = 3
+offset = Vector3(0, 0.2, -6.1)
+rotation_degrees = Vector3(0, 0, 180)
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"shards_2"
+texture = ExtResource("t_Aura_87")
+texture_channel = 3
+billboard = false
+additive = true
+color = Color(0.92, 0.96, 1, 1)
+brightness = 2
+scroll_tiles = Vector2(1, 0.25)
+scroll_from = Vector2(0, 0.5)
+size_start = 2.56
+size_end = 3.2
+squash = Vector3(1, 1, 1)
+mask_edge_fade = 0.45
+delay = 0.06
+life = 0.8899999999999999
+peak = 0.1
+hold_until = 0.85
+grow_power = 3
+offset = Vector3(0, 0.2, -6.2)
+rotation_degrees = Vector3(0, 0, 8)
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"shards_3"
+texture = ExtResource("t_Aura_87")
+texture_channel = 3
+billboard = false
+additive = true
+color = Color(0.92, 0.96, 1, 1)
+brightness = 2
+scroll_tiles = Vector2(1, 0.25)
+scroll_from = Vector2(0, 0.75)
+size_start = 2.88
+size_end = 3.6
+squash = Vector3(1, 1, 1)
+mask_edge_fade = 0.45
+delay = 0.09
+life = 0.86
+peak = 0.1
+hold_until = 0.85
+grow_power = 3
+offset = Vector3(0, 0.2, -6.3)
+rotation_degrees = Vector3(0, 0, 188)
+
+[resource]
+script = ExtResource("1")
+id = &"welt_ult_card"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5")])

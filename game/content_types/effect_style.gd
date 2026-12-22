@@ -67,6 +67,20 @@ enum Kind {
 ## Camera shake size of a normal hit (times the size multiplier); the rig's legacy_trauma_scale turns it into trauma.
 @export var shake: float = 0.03  # tune-ok
 
+@export_group("Ultimate name card")
+## Empty = the hero's name on the tilted band (the shared look). Filled = a caption card: this title in plain
+## text with a thin bar under it, placed by the numbers below (Welt: "Synthetic Black Hole", like the demo).
+@export var banner_title: String = ""
+@export var banner_caption_font_size: int = 54  # tune-ok
+## Where the caption's left end and its bottom bar sit, and the bar's width, as shares of the screen.
+@export var banner_caption_position: Vector2 = Vector2(0.64, 0.74)  # tune-ok
+@export var banner_caption_width: float = 0.25  # tune-ok
+@export var banner_caption_bar_height: float = 8.0  # tune-ok
+@export var banner_caption_bar_color: Color = Color(1, 1, 1, 0.9)  # tune-ok
+## The coloured part of the bar, and the share of the bar's width it fills.
+@export var banner_caption_fill_color: Color = Color(1, 0.6, 0.12, 1)  # tune-ok
+@export_range(0.0, 1.0) var banner_caption_fill_share: float = 0.5  # tune-ok
+
 @export_group("Ultimate")
 @export var ult_flash_alpha: float = 0.35  # tune-ok
 @export var ult_flash_time: float = 0.25  # tune-ok

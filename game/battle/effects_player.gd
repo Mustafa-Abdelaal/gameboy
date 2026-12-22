@@ -29,6 +29,7 @@ var _banner_tween: Tween
 var _cine_id := 0
 var _banner_bar: ColorRect
 var _banner_label: Label
+var _banner_fill: ColorRect  # the coloured part of a caption card's bar
 var _cine_chest := Vector3.ZERO
 var _game_time := 0.0  # seconds of game time since the battle started (not the wall clock, so captures repeat exactly)
 var _num_times: Array[float] = []  # when the last damage numbers started, for staggering
@@ -91,6 +92,10 @@ func setup(camera: Camera3D, config: BattlePresentationConfig) -> void:
 		_banner_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_banner_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_banner_bar.add_child(_banner_label)
+		_banner_fill = ColorRect.new()
+		_banner_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_banner_fill.visible = false
+		_banner_bar.add_child(_banner_fill)
 	_cine_rect.visible = false
 	_lines_rect.visible = false
 	_banner_bar.visible = false
@@ -854,6 +859,15 @@ func ult_banner_in(style: EffectStyle, hero_name: String) -> void:
 	if _banner_tween != null:
 		_banner_tween.kill()
 	var size := get_viewport().get_visible_rect().size
+	if style.banner_title != "":
+		_banner_caption_in(style, size)
+		return
+	_banner_fill.visible = false
+	_banner_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_banner_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_banner_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_banner_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_banner_bar.modulate = Color.WHITE  # tune-ok
 	var h := _vfx.ult_banner_height
 	var rest := Vector2(-size.x * 0.2, size.y * _vfx.ult_banner_y - h / 2.0)  # tune-ok
 	_banner_bar.size = Vector2(size.x * 1.4, h)  # tune-ok
@@ -869,6 +883,37 @@ func ult_banner_in(style: EffectStyle, hero_name: String) -> void:
 	_banner_bar.visible = true
 	_banner_tween = create_tween()
 	_banner_tween.tween_property(_banner_bar, "position", rest, _vfx.ult_in_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+
+
+## The caption card of a style with a `banner_title`: the title in plain white text and a thin bar under it
+## (part white, part coloured), fading in where the style's numbers put it. No tilted band.
+func _banner_caption_in(style: EffectStyle, size: Vector2) -> void:
+	var bar_w := size.x * style.banner_caption_width
+	var text_h := float(style.banner_caption_font_size) * 2.6  # room for two lines  # tune-ok
+	_banner_bar.size = Vector2(bar_w, style.banner_caption_bar_height)
+	_banner_bar.pivot_offset = Vector2.ZERO
+	_banner_bar.rotation_degrees = 0.0
+	_banner_bar.position = Vector2(size.x * style.banner_caption_position.x, size.y * style.banner_caption_position.y)
+	_banner_bar.color = style.banner_caption_bar_color
+	_banner_fill.size = Vector2(bar_w * style.banner_caption_fill_share, style.banner_caption_bar_height)
+	_banner_fill.position = Vector2.ZERO
+	_banner_fill.color = style.banner_caption_fill_color
+	_banner_fill.visible = true
+	_banner_label.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_banner_label.size = Vector2(bar_w, text_h)
+	_banner_label.position = Vector2(0.0, -text_h - style.banner_caption_bar_height)
+	_banner_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_banner_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_banner_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_banner_label.text = style.banner_title
+	_banner_label.add_theme_font_size_override("font_size", style.banner_caption_font_size)
+	_banner_label.add_theme_color_override("font_color", Color.WHITE)  # tune-ok
+	_banner_label.add_theme_color_override("font_outline_color", style.color.darkened(0.7))  # tune-ok
+	_banner_label.add_theme_constant_override("outline_size", _vfx.ult_banner_outline)
+	_banner_bar.modulate = Color(1, 1, 1, 0)
+	_banner_bar.visible = true
+	_banner_tween = create_tween()
+	_banner_tween.tween_property(_banner_bar, "modulate:a", 1.0, _vfx.ult_in_time)
 
 
 ## One step of the dim and lines: the amount, and the spotlight follows the hero as the view zooms.
@@ -974,7 +1019,10 @@ func ult_banner_out() -> void:
 	var id := _cine_id
 	var size := get_viewport().get_visible_rect().size
 	var t := create_tween()
-	t.tween_property(_banner_bar, "position:x", _banner_bar.position.x + size.x * 1.6, _vfx.ult_out_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)  # tune-ok
+	if _banner_fill.visible:  # a caption card fades instead of sliding
+		t.tween_property(_banner_bar, "modulate:a", 0.0, _vfx.ult_out_time)
+	else:
+		t.tween_property(_banner_bar, "position:x", _banner_bar.position.x + size.x * 1.6, _vfx.ult_out_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)  # tune-ok
 	t.tween_callback(_banner_done.bind(id))
 	_banner_tween = t
 
