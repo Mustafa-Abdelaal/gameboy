@@ -322,8 +322,7 @@ func warn(message: String, t: float) -> void:
 ## pose: Dictionary channel -> Vector3 (see channel_names()). Returns
 ## {"q": Array[Quaternion] local rotation per bone, "hips": Vector3 local hips position,
 ##  "g": Array[Transform3D] global transforms in skeleton space}.
-## hand: channel -> HandIk.sample() for the position channels; empty = angle posing only.
-func solve(pose: Dictionary, hand: Dictionary = {}, elbow_hints: Dictionary = {}, t: float = 0.0) -> Dictionary:
+func solve(pose: Dictionary) -> Dictionary:
 	var q: Array[Quaternion] = []
 	q.resize(n_bones)
 	var g: Array[Transform3D] = []
@@ -370,11 +369,7 @@ func solve(pose: Dictionary, hand: Dictionary = {}, elbow_hints: Dictionary = {}
 			lq = ep.inverse() * d * eff[i]
 		q[i] = lq
 		g[i] = Transform3D(Basis(gp.basis.get_rotation_quaternion() * lq), gp * origin)
-	var out := {"q": q, "hips": hips_pos, "g": g}
-	if not hand.is_empty():
-		out["q"] = HandIk.apply(self, out, hand, elbow_hints, t)
-		out["g"] = _globals(out["q"], hips_pos)
-	return out
+	return {"q": q, "hips": hips_pos, "g": g}
 
 
 func _globals(q: Array[Quaternion], hips_pos: Vector3) -> Array[Transform3D]:
@@ -593,10 +588,9 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 		var pose := {}
 		for ch in chans:
 			pose[ch] = eval_channel(chans[ch], t, interp)
-		var hand := {}
-		for ch in hand_chans:
-			hand[ch] = HandIk.sample(hand_chans[ch], t, interp, ease_amount)
-		solved.append(solve(pose, hand, hints, t))
+		solved.append(solve(pose))
+	if not hand_chans.is_empty():
+		HandIk.apply(self, solved, tlist, hand_chans, hints, interp, ease_amount)
 	var track_interp := interp if hand_chans.is_empty() else "eased"
 	var sides: Array = []
 	for s in ["Left", "Right"]:

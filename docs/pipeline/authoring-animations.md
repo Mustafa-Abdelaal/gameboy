@@ -86,7 +86,8 @@ Anchors are spots that move with the body:
 
 - The anchor can be left out of a key and set once: `"anchors": {"R_HandPos": "front"}` (default `chest`).
 - The elbow bends the natural way by itself. To force it: `"elbows": {"R_HandPos": [-1, 0, 0]}` (the way the elbow sticks out).
-- Between two hand keys the hand swings in an arc round the shoulder. Before the first key and
+- Between two hand keys the hand swings in an arc round the shoulder, bent forward where it would
+  cross the head or torso. Before the first key and
   after the last, the arm eases from and back to its angle pose (`hold_end` keeps the last key).
 - Never put `UpperArm` or `LowerArm` angles on an arm for the same time as its `HandPos`; the
   position wins. `Shoulder` and `curl` still work. `Hand` angles work until a `Blade` key takes over.
@@ -94,8 +95,11 @@ Anchors are spots that move with the body:
   reach`. Fix a clamp by moving the hand (a fist pointing forward holds a blade sideways or up
   easily, but not along its own forearm). Fix "out of reach" by moving the target closer or turning
   the Spine toward it.
-- A blade asked to turn more than about 150 degrees between two keys may go round either way: add a
-  key in the middle.
+- The blade also swings round the body where a clear way exists. Asked to point the opposite way, it
+  goes over the top; add a key in the middle to choose another way.
+- The builder picks the elbow and wrist for the whole clip at once (`tools/anim/arm_path.gd`), so
+  they never flip, whatever you ask. A request the arm cannot meet comes out as a near miss with a
+  warning. A "very fast move" from the QA script then means the keys are too close together.
 - Body clearance leaves hand-placed arms where you put them, so look at the strip for an arm cutting
   through the chest. Reaching across the body, turn `Spine` and the `Shoulder` toward the target.
 - "Where the fist holds" and "which way the blade points" come from the character's `weapons.json`
