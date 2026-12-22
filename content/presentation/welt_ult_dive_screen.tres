@@ -21,4 +21,4 @@ white_hold = 0.2
 white_out = 0.05
 white_color = Color(1, 1, 1, 1)
 flash_min_gap = 0.34
-flash_off_strength = 0.3
+flash_off_strength = 0.5

@@ -193,6 +193,9 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 	for res in registry.all_of(&"ScreenFxLook"):
 		for p in (res as ScreenFxLook).validate():
 			out.append(p)
+	for res in registry.all_of(&"SplashCardLook"):
+		for p in (res as SplashCardLook).validate():
+			out.append(p)
 	for res in registry.all_of(&"BattlePresentationConfig"):
 		var cfg := res as BattlePresentationConfig
 		if cfg.default_hero_style == null or cfg.default_enemy_style == null:

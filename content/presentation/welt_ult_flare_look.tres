@@ -521,4 +521,8 @@ offset = Vector3(-0.1308, -0.1049, -0.75)
 [resource]
 script = ExtResource("1")
 id = &"welt_ult_flare"
+flash_gated = true
+flash_seconds = 0.25
+flash_min_gap = 0.34
+flash_off_strength = 0.5
 layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22"), SubResource("l23"), SubResource("l24"), SubResource("l25")])

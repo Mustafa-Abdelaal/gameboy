@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_card.tscn" id="card"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_splash.tscn" id="card"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
 scene = ExtResource("card")
-start = 1.0
-seconds = 0.95
-attach = 5
+start = 0.0
+seconds = 1.95
+attach = 3
 
 [resource]
 script = ExtResource("schedule")

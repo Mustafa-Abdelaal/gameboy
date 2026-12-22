@@ -10,12 +10,26 @@ extends Resource
 ## Named colours the layers pick from (SceneFxLayer.palette_color). Empty = every layer uses its own colour.
 @export var palette: SceneFxPalette
 @export var layers: Array[SceneFxLayer] = []
+@export_group("Flash safety")
+## A full-screen flash (photosensitivity): the effect asks FlashLimiter when it appears. Refused, or the player has
+## screen flashes off: it plays at `flash_off_strength` (0 to 1) instead of full. Off = a normal effect.
+@export var flash_gated: bool = false
+## Seconds after it appears that it counts as one flash (the limiter's gap counts from there).
+@export var flash_seconds: float = 0.3  # tune-ok
+## The gap (real seconds) it keeps after the last big flash. The limiter's own minimum wins over a smaller number.
+@export var flash_min_gap: float = 0.34  # tune-ok
+## How bright it stays when refused. The limiter holds it to its safe range.
+@export_range(0.0, 1.0) var flash_off_strength: float = 0.5  # tune-ok
+## The last hit of an ultimate: may use the room the limiter keeps for it.
+@export var flash_finisher: bool = false
 
 
 func validate() -> Array[String]:
 	var out: Array[String] = []
 	if scale <= 0.0:
 		out.append("scene fx %s: scale is 0 or less" % id)
+	if flash_gated and flash_seconds <= 0.0:
+		out.append("scene fx %s: flash_seconds must be above 0 when flash_gated" % id)
 	if layers.is_empty():
 		out.append("scene fx %s: no layers" % id)
 	for l in layers:

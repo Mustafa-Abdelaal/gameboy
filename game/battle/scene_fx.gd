@@ -25,15 +25,39 @@ var warming := false
 
 var _t := 0.0
 var _items: Array[Dictionary] = []
+var _flash_open := false  # this effect holds FlashLimiter's one flash slot (SceneFxLook.flash_gated)
 
 
 func _ready() -> void:
 	if look == null:
 		queue_free()
 		return
+	if look.flash_gated and not warming:
+		_ask_for_the_flash()
 	for layer in look.layers:
 		if layer != null:
 			_build(layer)
+
+
+## A gated look is a big flash: it asks FlashLimiter once, now. No (or the player has flashes off): it plays
+## at the soft strength. The save settings are an autoload the headless tools don't have, so it is looked up.
+func _ask_for_the_flash() -> void:
+	var save := get_node_or_null("/root/SaveStore") if is_inside_tree() else null
+	var allowed: bool = save == null or save.flashes_on()
+	if allowed and FlashLimiter.begin(self, look.flash_min_gap, look.flash_finisher):
+		_flash_open = true
+	else:
+		strength = minf(strength, FlashLimiter.soft(look.flash_off_strength))
+
+
+func _end_flash() -> void:
+	if _flash_open:
+		_flash_open = false
+		FlashLimiter.end(self)
+
+
+func _exit_tree() -> void:
+	_end_flash()
 
 
 func _build(layer: SceneFxLayer) -> void:
@@ -318,6 +342,8 @@ func _process(delta: float) -> void:
 	if warming:
 		return
 	_t += delta
+	if _flash_open and _t >= look.flash_seconds:
+		_end_flash()
 	var done := true
 	var k := look.scale * size_scale
 	for it in _items:
