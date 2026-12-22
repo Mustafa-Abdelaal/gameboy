@@ -39,7 +39,7 @@ Files:
 
 - `length` seconds. `loop` true means the end must match the start (Idle).
 - `hold_end` true means the last key stays (Defeat, Victory, Block). Otherwise the pose returns to the base.
-- `interp`: `cubic` (smooth, default), `linear`, or `smooth` (extra-dense linear).
+- `interp`: `cubic` (smooth, default), `linear`, `smooth` (extra-dense linear), or `eased` (see "Easing" below).
 - `side`: which hand the clip was written for (`right`, `left`, `none`).
 - `mirror` true flips the whole clip left/right. `--mirror-variants` on the build also saves `<Name>_Mirror`.
 - `base`: stance the pose starts from. At t=0 and t=length every channel is implicitly back at base unless `hold_end`.
@@ -49,6 +49,47 @@ Channels: `Hips_pos`, `Hips`, `Spine`, `Chest`, `UpperChest`, `Neck`, `Head`, an
 `Shoulder`, `UpperArm`, `LowerArm`, `Hand`, `Foot` (absolute world rotation), `Toes`, `curl`, `FootPos` (leg IK, ankle offset).
 Legs are solved by IK from the foot position, so use FootPos for steps and kicks, not leg rotations.
 Required bones in a model: Hips, Spine, Head, and both sides' upper/lower arm, hand, upper/lower leg, foot. Chest, neck, shoulders, toes and fingers are optional.
+
+## Easing (holds, snaps, overshoot)
+
+A "key" is one pose at one time. "Easing" means how the speed changes on the way from one key to
+the next. You can name an ease as one extra word at the end of a key: `[time, x, y, z, "snap"]`,
+or `[time, value, "snap"]` for finger curl. It shapes the move that **arrives** at that key.
+
+| Ease | What it does | Use for |
+|---|---|---|
+| `linear` | same speed all the way | mechanical motion |
+| `in` | slow start, fast end | the strike |
+| `out` | fast start, slow end | settling down |
+| `inout` | slow, fast, slow (the default in an eased recipe) | normal moves |
+| `snap` | very fast, then creeps in; most of the way in the first quarter of the time | impacts, sudden poses |
+| `over` | goes about 10 percent past the target and comes back ("overshoot") | bouncy, lively stops |
+| `hold` | does not move, then jumps on this key's time | freezes and instant pose changes |
+
+A recipe is "eased" as soon as one key has an ease word, or with `"interp": "eased"`. Then:
+
+- keys without a word use `inout`;
+- two identical keys in a row stay perfectly still (a true hold). In the default `cubic` mode they
+  drift, because the curve is also shaped by the keys on either side;
+- the clip is "baked" (worked out ahead of time and stored) 60 times per second with straight lines
+  in between, so what is calculated is what plays.
+
+Recipes with no ease words build exactly as before. Body clearance (below) can still add a small,
+gradual turn to the arms on top.
+
+Example: wind up, freeze, strike with a little overshoot, settle.
+
+```json
+"R_UpperArm": [
+  [0.20, -20, 30, -60, "out"],
+  [0.35, -20, 30, -60],
+  [0.45, -40, 70, -10, "over"],
+  [0.80, 0, 0, -54, "out"]
+]
+```
+
+The arm eases into the wind-up, stays frozen from 0.20 to 0.35 seconds, whips to the strike and
+passes it slightly, then settles.
 
 ## Axis cheat sheet (model space, from real tests)
 

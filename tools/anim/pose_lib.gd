@@ -30,6 +30,16 @@ const CURL_DISTAL := 55.0
 const CURL_METACARPAL := 15.0
 const THUMB_FACTOR := 0.6
 
+## Per-key easing (the optional string at the end of a recipe key). Curve maths, not gameplay.
+const EASES: PackedStringArray = ["linear", "in", "out", "inout", "snap", "over", "hold"]
+const DEFAULT_EASE := "inout"
+const EASE_POWER := 3.0        # how sharp "in" and "out" bend
+const SNAP_POWER := 6.0        # "snap": about 80 % of the way after a quarter of the time
+const OVER_BACK := 1.70158     # "over": the standard "back" constant, peaks 10 % past the target
+const EASED_BAKE_FPS := 60.0
+const TIME_STEP := 0.0001      # eased key times are rounded to this
+const HOLD_GAP := 0.0002       # "hold": the old value is keyed this long before the jump
+
 const SIDES := ["Left", "Right"]
 const FINGERS := ["Index", "Middle", "Ring", "Little"]
 const FINGER_SEGS := ["Proximal", "Intermediate", "Distal"]
@@ -426,8 +436,11 @@ static func validate_recipe(r: Dictionary) -> PackedStringArray:
 		var want := 2 if is_scalar_channel(ch) else 4
 		var last_t := -1.0
 		for k in keys[ch]:
-			if not (k is Array) or k.size() != want:
-				bad.append("%s.%s: each key needs %d numbers (time%s)" % [nm, ch, want, "" if want == 2 else ", x, y, z"])
+			if not (k is Array) or (k.size() != want and not (k.size() == want + 1 and k[want] is String)):
+				bad.append("%s.%s: each key needs %d numbers (time%s), plus an optional ease name" % [nm, ch, want, "" if want == 2 else ", x, y, z"])
+				break
+			if k.size() > want and not EASES.has(k[want]):
+				bad.append("%s.%s: unknown ease '%s' (valid: %s)" % [nm, ch, k[want], ", ".join(EASES)])
 				break
 			var t := float(k[0])
 			if t < 0.0 or t > length + 0.0001 or t <= last_t:
@@ -451,18 +464,23 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 	var hold := bool(r.get("hold_end", false))
 	var interp := String(r.get("interp", "cubic"))
 	var do_mirror := mirror != bool(r.get("mirror", false))
-	# per channel: sorted key list [[t, Vector3]], with implicit base keys at both ends
+	var keys: Dictionary = r.get("keys", {})
+	if _has_eases(keys):
+		interp = "eased"
+	var eased := interp == "eased"
+	# per channel: sorted key list [[t, Vector3, ease (optional)]], with implicit base keys at both ends
 	var chans := {}
 	var times := {0.0: true, length: true}
-	var keys: Dictionary = r.get("keys", {})
 	for ch in base:
 		var base_v: Vector3 = base[ch]
 		var lst: Array = []
 		for k in keys.get(ch, []):
 			var a: Array = k
 			var v := Vector3(a[1], 0, 0) if is_scalar_channel(ch) else Vector3(a[1], a[2], a[3])
-			lst.append([float(a[0]), v])
-			times[float(a[0])] = true
+			var t := snappedf(float(a[0]), TIME_STEP) if eased else float(a[0])
+			var want := 2 if is_scalar_channel(ch) else 4
+			lst.append([t, v, String(a[want])] if a.size() > want else [t, v])
+			times[t] = true
 		if lst.is_empty():
 			lst.append([0.0, base_v])
 		if lst[0][0] > 0.0:
@@ -475,7 +493,9 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 		for ch in chans:
 			var lst2: Array = []
 			for kv in chans[ch]:
-				lst2.append([kv[0], mirror_value(ch, kv[1])])
+				var mirrored: Array = (kv as Array).duplicate()
+				mirrored[1] = mirror_value(ch, kv[1])
+				lst2.append(mirrored)
 			m[mirror_key(ch)] = lst2
 		chans = m
 	var tlist: Array = times.keys()
@@ -492,6 +512,8 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 				dense[snappedf(steps[i] + span * j / n, 0.0001)] = true
 		tlist = dense.keys()
 		tlist.sort()
+	elif eased:
+		tlist = _eased_times(chans, tlist, length)
 	var solved: Array = []
 	for t in tlist:
 		var pose := {}
@@ -501,7 +523,55 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 	return {"anim": _to_animation(tlist, solved, length, loop, interp, skel_path)}
 
 
-## Value of one channel at time t. keys: sorted [[t, Vector3]] covering 0..length.
+static func _has_eases(keys: Dictionary) -> bool:
+	for ch in keys:
+		var want := 2 if is_scalar_channel(ch) else 4
+		for k in keys[ch]:
+			if (k as Array).size() > want:
+				return true
+	return false
+
+
+## Bake times of an eased clip: the key times, a 60 fps grid, and the frame before each "hold" jump.
+static func _eased_times(chans: Dictionary, key_times: Array, length: float) -> Array:
+	var out := {}
+	for t in key_times:
+		out[t] = true
+	for ch in chans:
+		for kv in chans[ch]:
+			if kv.size() > 2 and kv[2] == "hold" and kv[0] > 0.0:
+				out[snappedf(kv[0] - HOLD_GAP, TIME_STEP)] = true
+	var fixed: Array = out.keys()
+	for i in range(1, int(ceil(length * EASED_BAKE_FPS))):
+		var t := snappedf(i / EASED_BAKE_FPS, TIME_STEP)
+		# a grid point right beside a key would only make two keys at nearly the same time
+		if t < length and not fixed.any(func(f: float) -> bool: return absf(f - t) <= HOLD_GAP + TIME_STEP):
+			out[t] = true
+	var list: Array = out.keys()
+	list.sort()
+	return list
+
+
+## How far along the move (0 = previous key, 1 = this key) at fraction u of the segment's time.
+static func ease_amount(ease_name: String, u: float) -> float:
+	match ease_name:
+		"linear":
+			return u
+		"in":
+			return pow(u, EASE_POWER)
+		"out":
+			return 1.0 - pow(1.0 - u, EASE_POWER)
+		"snap":
+			return 1.0 - pow(1.0 - u, SNAP_POWER)
+		"over":
+			var v := u - 1.0
+			return 1.0 + (OVER_BACK + 1.0) * v * v * v + OVER_BACK * v * v
+		"hold":
+			return 0.0 if u < 1.0 else 1.0
+	return u * u * (3.0 - 2.0 * u)   # inout
+
+
+## Value of one channel at time t. keys: sorted [[t, Vector3, ease (optional)]] covering 0..length.
 static func eval_channel(keys: Array, t: float, interp: String) -> Vector3:
 	var n := keys.size()
 	if n == 1 or t <= keys[0][0]:
@@ -516,6 +586,9 @@ static func eval_channel(keys: Array, t: float, interp: String) -> Vector3:
 	var p0: Vector3 = keys[i][1]
 	var p1: Vector3 = keys[i + 1][1]
 	var u := (t - t0) / (t1 - t0)
+	if interp == "eased":
+		var next: Array = keys[i + 1]
+		return p0 + (p1 - p0) * ease_amount(next[2] if next.size() > 2 else DEFAULT_EASE, u)
 	if interp == "linear":
 		return p0.lerp(p1, u)
 	if interp == "smooth":
