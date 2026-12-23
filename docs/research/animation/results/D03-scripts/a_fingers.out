@@ -1,0 +1,36 @@
+===== saber
+  idle Right [0.157, 0.27, 0.321, 0.318, -0.06] spread 17.5 (rest 8.3 )
+  idle Left [0.046, 0.082, 0.292, 0.338, -0.113] spread 14.5 (rest 8.3 )
+  cascade (index<=middle<=ring<=little, 0.05 slack) in 5157/6421 = 80% of curled frames; little-index median 0.12 [p25 0.06 p75 0.21]
+  grips (mean curl>0.6, n=3589): middle MCP/PIP/DIP extra bend [72. 68. 50.] index [46. 70. 48.]  (builder at 1.0: 80/95/55)
+  thumb curl in grips median 0.09; thumb off-axis median 38 deg vs middle finger off-axis 9
+===== phainon
+  idle Right [0.75, 0.756, 0.781, 0.687, -0.101] spread 3.4 (rest 2.1 )
+  idle Left [0.084, 0.2, 0.29, 0.27, -0.164] spread 20.5 (rest 2.1 )
+  cascade (index<=middle<=ring<=little, 0.05 slack) in 2647/5967 = 44% of curled frames; little-index median 0.19 [p25 0.05 p75 0.23]
+  grips (mean curl>0.6, n=2588): middle MCP/PIP/DIP extra bend [46. 71. 50.] index [33. 68. 40.]  (builder at 1.0: 80/95/55)
+  thumb curl in grips median -0.10; thumb off-axis median 33 deg vs middle finger off-axis 7
+===== welt
+  idle Right [-0.068, 0.2, 0.306, 0.25, 0.018] spread 46.3 (rest 2.1 )
+  idle Left [-0.028, 0.123, 0.259, 0.355, 0.052] spread 40.0 (rest 2.1 )
+  cascade (index<=middle<=ring<=little, 0.05 slack) in 3983/6287 = 63% of curled frames; little-index median 0.32 [p25 0.12 p75 0.38]
+  grips (mean curl>0.6, n=903): middle MCP/PIP/DIP extra bend [45. 73. 38.] index [37. 66. 33.]  (builder at 1.0: 80/95/55)
+  thumb curl in grips median -0.10; thumb off-axis median 61 deg vs middle finger off-axis 6
+===== archer
+  idle Right [0.567, 0.717, 0.718, 0.601, -0.114] spread 29.8 (rest 2.1 )
+  idle Left [0.568, 0.719, 0.721, 0.603, -0.133] spread 29.8 (rest 2.1 )
+  cascade (index<=middle<=ring<=little, 0.05 slack) in 1675/4973 = 34% of curled frames; little-index median 0.04 [p25 0.03 p75 0.22]
+  grips (mean curl>0.6, n=3729): middle MCP/PIP/DIP extra bend [46. 70. 50.] index [32. 72. 26.]  (builder at 1.0: 80/95/55)
+  thumb curl in grips median -0.13; thumb off-axis median 35 deg vs middle finger off-axis 7
+===== mydei
+  idle Right [0.035, 0.224, 0.377, 0.427, -0.215] spread 48.0 (rest 2.1 )
+  idle Left [0.075, 0.265, 0.342, 0.416, -0.062] spread 52.8 (rest 2.1 )
+  cascade (index<=middle<=ring<=little, 0.05 slack) in 4708/5837 = 81% of curled frames; little-index median 0.24 [p25 0.15 p75 0.38]
+  grips (mean curl>0.6, n=2137): middle MCP/PIP/DIP extra bend [58. 93. 58.] index [53. 92. 51.]  (builder at 1.0: 80/95/55)
+  thumb curl in grips median -0.18; thumb off-axis median 52 deg vs middle finger off-axis 6
+===== gilgamesh
+  idle Right [0.15, 0.213, 0.238, 0.17, 0.0] spread 18.2 (rest 2.1 )
+  idle Left [0.006, 0.079, 0.12, 0.066, 0.0] spread 15.4 (rest 2.1 )
+  cascade (index<=middle<=ring<=little, 0.05 slack) in 2677/3929 = 68% of curled frames; little-index median 0.20 [p25 0.07 p75 0.33]
+  grips (mean curl>0.6, n=1514): middle MCP/PIP/DIP extra bend [34. 97. 46.] index [16. 91. 30.]  (builder at 1.0: 80/95/55)
+  thumb curl in grips median -0.20; thumb off-axis median 14 deg vs middle finger off-axis 8

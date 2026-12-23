@@ -1,0 +1,8 @@
+mydei    Ani_Skill02              f42   Meta  13.9 deg about a-0.78 r+0.55 n-0.30 | Prox  21.9 deg about a-0.88 r+0.02 n+0.47 | Dist  60.9 deg about a-0.63 r-0.24 n+0.74
+mydei    Ani_Skill03_Full         f380  Meta  20.3 deg about a-0.54 r-0.20 n-0.82 | Prox  22.4 deg about a-0.11 r+0.02 n+0.99 | Dist  59.3 deg about a-0.36 r+0.15 n+0.92
+saber    Ani_Skill01_Ready_Loop   f0    Meta  71.3 deg about a-0.90 r+0.06 n-0.43 | Prox  22.5 deg about a-0.33 r+0.25 n+0.91 | Dist  33.2 deg about a-0.57 r-0.04 n+0.82
+phainon  Ani_StandBy              f0    Meta  14.0 deg about a-0.08 r+0.59 n-0.80 | Prox  25.6 deg about a-0.54 r-0.24 n+0.81 | Dist  32.9 deg about a-0.54 r-0.24 n+0.81
+archer   Ani_StandBy              f0    Meta  36.0 deg about a-0.68 r+0.21 n-0.70 | Prox  10.1 deg about a-0.54 r-0.24 n+0.81 | Dist  34.2 deg about a-0.54 r-0.24 n+0.81
+saber    Ani_StandBy              f0    Meta   8.3 deg about a-0.94 r+0.34 n-0.09 | Prox  26.9 deg about a-0.93 r-0.35 n+0.13 | Dist   7.0 deg about a-0.43 r+0.15 n+0.89
+mydei    Ani_StandBy              f0    Meta  33.5 deg about a-0.58 r-0.68 n-0.46 | Prox  11.4 deg about a-0.62 r+0.59 n-0.51 | Dist  19.0 deg about a+0.26 r+0.01 n+0.97
+builder thumb axis (model z) in the same frame: a+0.15 r+0.99 n+0.06

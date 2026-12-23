@@ -1,0 +1,51 @@
+{
+ "_about": "D03 scratch test only: Saber's skin attach (content/skins/saber_default.tres) written as weapons.json 'at' entries.",
+ "places": {
+  "hip": "Hips",
+  "right_hand": "RightHand",
+  "left_hand": "LeftHand"
+ },
+ "default": "right_hand",
+ "weapons": {
+  "sword": {
+   "grip": 0.1,
+   "parts": [],
+   "at": {
+    "right_hand": {
+     "pos": [
+      -0.015,
+      -0.051,
+      -0.053
+     ],
+     "tip": [
+      -0.342,
+      -0.321,
+      0.883
+     ],
+     "edge": [
+      0,
+      1,
+      0
+     ]
+    },
+    "left_hand": {
+     "pos": [
+      0.015,
+      -0.051,
+      -0.053
+     ],
+     "tip": [
+      0.342,
+      -0.321,
+      0.883
+     ],
+     "edge": [
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  }
+ }
+}

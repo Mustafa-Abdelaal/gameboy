@@ -1,0 +1,24 @@
+== saber
+clips ['D03Curl', 'D03Wrist']
+D03Curl frame 0: curl I M R L T [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] thumb off-axis 0.0 middle seg [0, 0, 0]
+D03Curl frame 60: curl I M R L T [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5)] thumb off-axis 0.0 middle seg [40, 48, 28]
+D03Curl frame 90: curl I M R L T [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)] thumb off-axis 0.0 middle seg [80, 95, 55]
+D03Curl frame 120: curl I M R L T [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)] thumb off-axis 0.0 middle seg [80, 95, 55]
+D03Wrist frame  40: flexion    3.3 deviation(+radial)    0.3 hand roll   28.9 forearm-bone roll   29.0
+D03Wrist frame  90: flexion  -14.8 deviation(+radial)  -58.3 hand roll   41.3 forearm-bone roll   41.2
+D03Wrist frame 130: flexion  -36.6 deviation(+radial)  -28.5 hand roll   44.8 forearm-bone roll   44.3
+D03Wrist frame 170: flexion  -12.0 deviation(+radial)  -50.7 hand roll   -5.4 forearm-bone roll   -5.8
+D03Wrist frame 215: flexion    4.5 deviation(+radial)  -57.9 hand roll  -43.6 forearm-bone roll  -44.2
+D03Wrist frame 240: flexion    1.0 deviation(+radial)  -58.4 hand roll  -43.0 forearm-bone roll  -43.5
+== mydei
+clips ['D03Curl', 'D03Wrist']
+D03Curl frame 0: curl I M R L T [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] thumb off-axis 0.0 middle seg [0, 0, 0]
+D03Curl frame 60: curl I M R L T [np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5), np.float64(0.5)] thumb off-axis 0.0 middle seg [40, 48, 27]
+D03Curl frame 90: curl I M R L T [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)] thumb off-axis 0.0 middle seg [80, 95, 55]
+D03Curl frame 120: curl I M R L T [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)] thumb off-axis 0.0 middle seg [80, 95, 55]
+D03Wrist frame  40: flexion   10.4 deviation(+radial)    0.2 hand roll   27.5 forearm-bone roll   26.7
+D03Wrist frame  90: flexion  -14.9 deviation(+radial)  -56.1 hand roll   46.8 forearm-bone roll   44.1
+D03Wrist frame 130: flexion  -45.1 deviation(+radial)  -24.8 hand roll   40.3 forearm-bone roll   42.3
+D03Wrist frame 170: flexion    9.0 deviation(+radial)  -52.8 hand roll  -18.0 forearm-bone roll  -19.2
+D03Wrist frame 215: flexion   22.5 deviation(+radial)  -57.6 hand roll  -44.1 forearm-bone roll  -44.8
+D03Wrist frame 240: flexion   21.8 deviation(+radial)  -57.7 hand roll  -44.1 forearm-bone roll  -44.7

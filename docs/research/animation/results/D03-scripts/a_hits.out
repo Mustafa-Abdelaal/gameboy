@@ -1,0 +1,130 @@
+hit marks: mean curl (index..little) at -12,-6,0,+6,+12 frames; frame of tightest curl rel. to mark; curl at mark minus window min
+  saber Ani_MazeAttack01 L 17 [0.63 0.71 0.67 0.67 0.67] -5 0.04
+  saber Ani_MazeAttack01 R 17 [0.87 0.83 0.89 0.89 0.89] -1 0.07
+  saber Ani_MazeSkill01 L 36 [0.47 0.46 0.   0.12 0.24] -7 0.01
+  saber Ani_MazeSkill01 R 36 [0.78 0.79 0.11 0.28 0.33] -6 0.04
+  saber Ani_Skill01 L 40 [0.79 0.81 0.75 0.67 0.75] -8 0.09
+  saber Ani_Skill01 R 40 [0.79 0.8  0.62 0.63 0.63] -7 0.0
+  saber Ani_Skill01_V2 L 26 [0.77 0.8  0.8  0.75 0.75] -2 0.06
+  saber Ani_Skill01_V2 L 42 [0.76 0.75 0.74 0.74 0.75] -12 0.0
+  saber Ani_Skill01_V2 L 93 [0.75 0.83 0.85 0.79 0.75] -3 0.11
+  saber Ani_Skill01_V2 R 26 [0.77 0.76 0.81 0.78 0.73] -3 0.08
+  saber Ani_Skill01_V2 R 42 [0.81 0.77 0.78 0.84 0.86] 9 0.07
+  saber Ani_Skill01_V2 R 93 [0.85 0.72 0.79 0.77 0.89] 5 0.07
+  saber Ani_Skill02 L 82 [0.68 0.69 0.79 0.73 0.87] 3 0.11
+  saber Ani_Skill02 R 82 [0.87 0.87 0.79 0.74 0.68] -3 0.11
+  saber Ani_Skill03 L 78 [0.53 0.53 0.53 0.53 0.53] -12 0.0
+  saber Ani_Skill03 R 78 [0.71 0.71 0.71 0.71 0.71] -12 0.0
+  saber Ani_Skill03_Full L 197 [0.53 0.53 0.53 0.53 0.53] -12 0.0
+  saber Ani_Skill03_Full R 197 [0.71 0.71 0.71 0.71 0.71] -12 0.0
+  phainon Ani_MazeAttack01 L 14 [0.21 0.21 0.22 0.19 0.33] 12 0.04
+  phainon Ani_MazeAttack01 L 91 [0.29 0.24 0.18 0.14 0.1 ] -12 0.09
+  phainon Ani_MazeAttack01 R 14 [0.63 0.64 0.64 0.63 0.63] 0 0.02
+  phainon Ani_MazeAttack01 R 91 [0.24 0.2  0.16 0.08 0.07] -12 0.1
+  phainon Ani_Skill01 L 26 [0.21 0.21 0.22 0.2  0.18] -3 0.04
+  phainon Ani_Skill01 R 26 [0.63 0.64 0.64 0.65 0.65] 3 0.01
+  phainon Ani_Skill02 L 67 [0.27 0.22 0.23 0.24 0.24] -12 0.01
+  phainon Ani_Skill02 L 119 [0.24 0.24 0.22 0.22 0.21] -5 0.01
+  phainon Ani_Skill02 R 67 [0.64 0.64 0.62 0.61 0.61] -12 0.02
+  phainon Ani_Skill02 R 119 [0.6  0.6  0.58 0.58 0.58] -12 0.0
+  phainon Ani_Skill03 L 27 [0.4  0.43 0.46 0.49 0.51] 11 0.05
+  phainon Ani_Skill03 L 58 [0.4  0.37 0.47 0.33 0.38] 1 0.15
+  phainon Ani_Skill03 R 27 [0.69 0.69 0.69 0.69 0.69] -12 0.0
+  phainon Ani_Skill03 R 58 [0.69 0.69 0.69 0.69 0.69] -12 0.0
+  welt Ani_MazeAttack01 L 18 [0.12 0.19 0.21 0.21 0.25] 11 0.09
+  welt Ani_MazeAttack01 L 27 [0.21 0.2  0.24 0.24 0.2 ] 2 0.04
+  welt Ani_MazeAttack01 R 18 [0.3  0.64 0.23 0.29 0.3 ] -6 0.09
+  welt Ani_MazeAttack01 R 27 [0.26 0.28 0.29 0.3  0.3 ] 10 0.15
+  welt Ani_MazeSkill01 L 21 [0.13 0.16 0.08 0.07 0.07] -3 0.01
+  welt Ani_MazeSkill01 R 21 [0.63 0.64 0.43 0.43 0.43] -10 0.0
+  welt Ani_Skill01 L 64 [0.09 0.09 0.09 0.09 0.09] -12 0.0
+  welt Ani_Skill01 R 64 [ 0.37 -0.    0.13  0.25  0.3 ] -12 0.18
+  welt Ani_Skill02 L 25 [0.24 0.21 0.17 0.14 0.1 ] -12 0.07
+  welt Ani_Skill02 L 58 [0.25 0.56 0.68 0.68 0.68] -1 0.42
+  welt Ani_Skill02 L 66 [0.63 0.68 0.68 0.68 0.68] 5 0.05
+  welt Ani_Skill02 R 25 [0.62 0.54 0.39 0.42 0.63] -10 0.03
+  welt Ani_Skill02 R 58 [0.6  0.64 0.64 0.64 0.43] -6 0.2
+  welt Ani_Skill02 R 66 [0.64 0.64 0.53 0.43 0.43] -12 0.1
+  welt Ani_Skill03 L 51 [-0.  0.  0.  0.  0.] -8 0.0
+  welt Ani_Skill03 R 51 [0.19 0.19 0.19 0.19 0.19] -12 0.0
+  welt Ani_Skill03_Full L 249 [-0.  0.  0.  0.  0.] -8 0.0
+  welt Ani_Skill03_Full L 279 [0.  0.  0.  0.  0.2] 11 0.0
+  welt Ani_Skill03_Full R 249 [0.19 0.19 0.19 0.19 0.19] -12 0.0
+  welt Ani_Skill03_Full R 279 [0.19 0.19 0.19 0.19 0.66] 11 0.0
+  welt Ani_Ultimate L 51 [-0.  0.  0.  0.  0.] -8 0.0
+  welt Ani_Ultimate L 159 [0.18 0.19 0.31 0.4  0.51] 11 0.13
+  welt Ani_Ultimate R 51 [0.19 0.19 0.19 0.19 0.19] -12 0.0
+  welt Ani_Ultimate R 159 [0.66 0.66 0.69 0.58 0.39] 0 0.3
+  archer Ani_MazeAttack01 L 21 [0.52 0.28 0.2  0.29 0.4 ] -12 0.0
+  archer Ani_MazeAttack01 R 21 [0.63 0.35 0.21 0.29 0.39] -12 0.0
+  archer Ani_MazeSkill01 L 20 [0.89 0.89 0.89 0.89 0.89] -12 0.0
+  archer Ani_MazeSkill01 R 20 [0.52 0.54 0.69 0.69 0.16] -1 0.53
+  archer Ani_Skill01 L 47 [0.61 0.59 0.57 0.55 0.53] -12 0.04
+  archer Ani_Skill01 R 47 [0.63 0.62 0.62 0.62 0.63] 12 0.0
+  archer Ani_Skill02 L 60 [0.71 0.74 0.89 0.89 0.89] -4 0.18
+  archer Ani_Skill02 L 77 [0.89 0.89 0.89 0.85 0.77] -12 0.12
+  archer Ani_Skill02 L 100 [0.79 0.72 0.71 0.71 0.71] -12 0.0
+  archer Ani_Skill02 R 60 [0.66 0.66 0.64 0.59 0.55] -12 0.09
+  archer Ani_Skill02 R 77 [0.6  0.55 0.61 0.59 0.58] 0 0.07
+  archer Ani_Skill02 R 100 [0.58 0.58 0.16 0.15 0.15] -12 0.02
+  archer Ani_Skill03 L 85 [0.18 0.18 0.18 0.18 0.18] 2 0.01
+  archer Ani_Skill03 L 110 [ 0.17 -0.04 -0.19 -0.13 -0.07] -12 0.0
+  archer Ani_Skill03 R 85 [0.17 0.16 0.15 0.15 0.12] -12 0.04
+  archer Ani_Skill03 R 110 [0.11 0.05 0.08 0.16 0.18] 12 0.05
+  archer Ani_Skill03_Full L 289 [0.18 0.18 0.18 0.18 0.18] 2 0.01
+  archer Ani_Skill03_Full L 314 [ 0.17 -0.04 -0.19 -0.13 -0.07] -12 0.0
+  archer Ani_Skill03_Full R 289 [0.17 0.16 0.15 0.15 0.12] -12 0.04
+  archer Ani_Skill03_Full R 314 [0.11 0.05 0.08 0.16 0.18] 12 0.05
+  mydei Ani_MazeAttack01 L 18 [0.43 0.64 0.51 0.31 0.29] -6 0.21
+  mydei Ani_MazeAttack01 R 18 [ 0.14 -0.01  0.08 -0.04  0.04] -12 0.13
+  mydei Ani_MazeSkill01 L 32 [0.27 0.28 0.35 0.31 0.45] 9 0.16
+  mydei Ani_MazeSkill01 R 32 [0.15 0.26 0.63 0.74 0.74] 5 0.48
+  mydei Ani_Passive L 99 [1.06 1.06 0.1  0.16 0.17] -12 0.0
+  mydei Ani_Passive L 117 [0.16 0.17 0.17 0.17 0.17] -11 0.01
+  mydei Ani_Passive L 135 [0.17 0.17 0.17 0.17 0.17] -12 0.0
+  mydei Ani_Passive R 99 [1.06 1.06 0.09 0.2  0.2 ] -12 0.02
+  mydei Ani_Passive R 117 [0.2 0.2 0.2 0.2 0.2] -8 0.0
+  mydei Ani_Passive R 135 [0.2 0.2 0.2 0.2 0.2] -12 0.0
+  mydei Ani_Skill01 L 39 [0.35 0.36 0.41 0.5  0.53] 10 0.06
+  mydei Ani_Skill01 R 39 [0.03 0.07 0.11 0.14 0.18] 12 0.08
+  mydei Ani_Skill02 L 42 [1.03 1.06 0.77 0.77 0.77] -6 0.0
+  mydei Ani_Skill02 L 85 [0.77 0.77 0.77 0.77 0.77] -12 0.0
+  mydei Ani_Skill02 L 130 [0.77 0.69 0.17 0.58 0.68] -8 0.01
+  mydei Ani_Skill02 R 42 [0.24 0.66 1.12 1.05 0.92] -3 0.87
+  mydei Ani_Skill02 R 85 [0.92 0.92 0.59 0.2  0.17] -12 0.43
+  mydei Ani_Skill02 R 130 [0.14 0.14 0.12 0.13 0.14] -12 0.0
+  mydei Ani_Skill03_Full L 364 [0.83 0.83 0.83 0.83 0.83] -12 0.0
+  mydei Ani_Skill03_Full L 375 [0.83 0.83 0.83 0.83 0.83] -12 0.0
+  mydei Ani_Skill03_Full L 386 [0.83 0.83 0.83 0.83 0.83] -12 0.0
+  mydei Ani_Skill03_Full R 364 [0.99 0.91 0.89 0.89 0.89] -12 0.0
+  mydei Ani_Skill03_Full R 375 [0.89 0.89 0.89 0.89 0.89] -12 0.0
+  mydei Ani_Skill03_Full R 386 [0.89 0.89 0.89 0.89 0.89] -12 0.0
+  mydei Ani_Skill22 L 48 [1.03 1.06 0.77 0.77 0.77] -8 0.0
+  mydei Ani_Skill22 L 87 [0.77 0.77 0.77 0.77 0.77] -12 0.0
+  mydei Ani_Skill22 L 127 [0.77 0.77 0.77 0.77 0.77] -5 0.0
+  mydei Ani_Skill22 R 48 [0.29 0.95 1.12 0.99 0.92] 0 0.83
+  mydei Ani_Skill22 R 87 [0.92 0.92 0.92 0.92 0.92] -12 0.0
+  mydei Ani_Skill22 R 127 [0.92 1.12 1.02 0.42 0.21] -6 0.81
+  mydei Ani_Strike L 57 [1.03 1.06 0.77 0.77 0.77] -8 0.0
+  mydei Ani_Strike L 100 [0.77 0.77 0.77 0.77 0.77] -5 0.0
+  mydei Ani_Strike R 57 [0.29 0.95 1.12 0.99 0.92] 0 0.83
+  mydei Ani_Strike R 100 [0.92 1.12 1.02 0.42 0.21] -6 0.81
+  gilgamesh Ani_MazeAttack01 L 16 [0.71 0.76 0.77 0.74 0.74] -1 0.07
+  gilgamesh Ani_MazeAttack01 R 16 [0.7  0.53 0.03 0.02 0.03] -12 0.04
+  gilgamesh Ani_Skill01 L 26 [0.74 0.74 0.74 0.74 0.74] -8 0.0
+  gilgamesh Ani_Skill01 R 26 [0.65 0.58 0.14 0.12 0.13] -12 0.03
+  gilgamesh Ani_Skill02 L 82 [0.69 0.7  0.6  0.6  0.7 ] -3 0.0
+  gilgamesh Ani_Skill02 L 105 [ 0.66  0.6   0.34  0.13 -0.04] -9 0.38
+  gilgamesh Ani_Skill02 L 182 [-0.02 -0.01 -0.1  -0.1  -0.1 ] -3 0.0
+  gilgamesh Ani_Skill02 R 82 [0.74 0.74 0.59 0.59 0.59] -12 0.0
+  gilgamesh Ani_Skill02 R 105 [ 0.59  0.59  0.42  0.12 -0.04] -12 0.46
+  gilgamesh Ani_Skill02 R 182 [-0.02 -0.01 -0.09 -0.09 -0.08] -3 0.0
+  gilgamesh Ani_Skill03 L 62 [0.74 0.74 0.74 0.74 0.74] -12 0.0
+  gilgamesh Ani_Skill03 R 62 [0.67 0.67 0.67 0.67 0.67] -12 0.0
+tighten at mark vs window min: median 0.015 share >=0.05 0.3770491803278688
+curl changes of 0.2 or more: n 277 frames median 13.0 p10 3.0 p90 37.400000000000006
+  size 0.2-0.4: n 139 frames median 9.0 p10 2.0
+  size 0.4-0.7: n 105 frames median 15.0 p10 4.0
+  size 0.7-2: n 33 frames median 15.0 p10 4.0
+fastest middle-finger (MCP+PIP) change per frame, top 8: [(np.float64(122.6), 'mydei', 'Ani_Passive', 'Left'), (np.float64(119.0), 'gilgamesh', 'Ani_MazeAttack01', 'Right'), (np.float64(100.2), 'mydei', 'Ani_Skill03_Full', 'Left'), (np.float64(88.9), 'gilgamesh', 'Ani_MazeSkill01', 'Left'), (np.float64(82.9), 'welt', 'Ani_Skill03_Full', 'Right'), (np.float64(81.6), 'gilgamesh', 'Ani_MazeAttack01', 'Left'), (np.float64(72.7), 'phainon', 'Ani_Hit_H', 'Left'), (np.float64(65.0), 'mydei', 'Ani_Passive', 'Right')]
+median of per-clip max 4.5

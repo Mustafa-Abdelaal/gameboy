@@ -1,0 +1,14 @@
+k 4 sse 4902.2
+k 5 sse 4168.1
+k 6 sse 3626.4
+k 7 sse 3222.7
+k 8 sse 3000.9
+k 9 sse 2850.3
+k 10 sse 2665.9
+shape 6: share 5%  curl I M R L T [-0.12 -0.05 -0.02  0.    0.04] spread 43deg  heroes {'saber': 5, 'phainon': 57, 'welt': 522, 'archer': 483, 'mydei': 313, 'gilgamesh': 531}  top clips [('archer:Ani_Skill03_Full', 339), ('gilgamesh:Ani_Die_Loop', 242), ('welt:Ani_Skill03_Full', 198), ('gilgamesh:Ani_Skill02', 172)]
+shape 3: share 21%  curl I M R L T [ 0.07  0.14  0.2   0.2  -0.1 ] spread 17deg  heroes {'saber': 1226, 'phainon': 1977, 'welt': 1174, 'archer': 1037, 'mydei': 934, 'gilgamesh': 2180}  top clips [('gilgamesh:Ani_PassiveSkill_Combo', 620), ('welt:Ani_MazeSkill01', 381), ('archer:Ani_Skill03_Full', 344), ('welt:Ani_MazeAttack01', 282)]
+shape 1: share 17%  curl I M R L T [ 0.01  0.21  0.32  0.37 -0.07] spread 50deg  heroes {'saber': 133, 'phainon': 329, 'welt': 3473, 'archer': 387, 'mydei': 2541, 'gilgamesh': 95}  top clips [('mydei:Ani_StandBy', 282), ('mydei:Ani_TeamStandBy', 282), ('welt:Ani_State_Stun_Loop', 281), ('welt:Ani_Skill01', 244)]
+shape 2: share 13%  curl I M R L T [ 0.16  0.32  0.42  0.44 -0.06] spread 24deg  heroes {'saber': 928, 'phainon': 717, 'welt': 1239, 'archer': 341, 'mydei': 728, 'gilgamesh': 1212}  top clips [('welt:Ani_Skill03_Full', 316), ('gilgamesh:Ani_State_Stun_Loop', 302), ('gilgamesh:Ani_Skill03_Ready', 242), ('saber:Ani_Hit_H', 217)]
+shape 4: share 20%  curl I M R L T [ 0.57  0.69  0.72  0.65 -0.08] spread 23deg  heroes {'saber': 1651, 'phainon': 1501, 'welt': 816, 'archer': 2841, 'mydei': 978, 'gilgamesh': 168}  top clips [('saber:Ani_Skill03_Full', 682), ('saber:Ani_Skill03', 326), ('archer:Ani_Skill02', 291), ('archer:Ani_Skill01', 289)]
+shape 0: share 14%  curl I M R L T [ 0.54  0.72  0.76  0.72 -0.11] spread 54deg  heroes {'saber': 1107, 'phainon': 1852, 'welt': 516, 'archer': 525, 'mydei': 327, 'gilgamesh': 1290}  top clips [('gilgamesh:Ani_Skill03', 362), ('gilgamesh:Ani_Skill02_Ready_Loop', 242), ('phainon:Ani_Skill03', 238), ('phainon:Ani_Skill02', 219)]
+shape 5: share 10%  curl I M R L T [ 0.83  0.94  0.98  0.94 -0.03] spread 28deg  heroes {'saber': 1640, 'phainon': 51, 'archer': 520, 'mydei': 1361, 'gilgamesh': 226}  top clips [('mydei:Ani_Skill03_Full', 498), ('saber:Ani_PassiveSkill_Combo', 257), ('saber:Ani_Skill01_Ready_Loop', 242), ('saber:Ani_Skill03_Ready', 242)]

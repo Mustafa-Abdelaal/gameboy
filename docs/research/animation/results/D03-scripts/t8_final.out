@@ -1,0 +1,32 @@
+== D03_TwoHandCutHands
+  f  0 fist gap 0.033 | R curl 0.25 flex    -0 dev    +0 roll    +0 | L curl 0.25 flex    -0 dev    +0 roll    -0
+  f  9 fist gap 0.083 | R curl 0.75 flex    +1 dev    -4 roll   +24 | L curl 0.80 flex    -8 dev    +8 roll   -18
+  f 16 fist gap 0.082 | R curl 0.75 flex   -12 dev   -16 roll   +22 | L curl 0.80 flex   -13 dev    -6 roll   -11
+  f 22 fist gap 0.082 | R curl 0.75 flex   -12 dev   -21 roll   +17 | L curl 0.80 flex    +3 dev   -11 roll    -3
+  f 24 fist gap 0.082 | R curl 0.68 flex   -13 dev   -23 roll   +17 | L curl 0.72 flex    +3 dev   -13 roll    -3
+  f 26 fist gap 0.083 | R curl 0.81 flex   -14 dev   -24 roll   +17 | L curl 0.86 flex    +3 dev   -15 roll    -3
+  f 27 fist gap 0.082 | R curl 0.84 flex   -10 dev   -26 roll   +22 | L curl 0.89 flex    -9 dev   -23 roll    -9
+  f 28 fist gap 0.082 | R curl 0.85 flex   -28 dev   -41 roll   +28 | L curl 0.90 flex   -40 dev   -46 roll   -18
+  f 29 fist gap 0.083 | R curl 0.85 flex   -34 dev   -40 roll   +32 | L curl 0.90 flex   -52 dev   -43 roll   -27
+  f 30 fist gap 0.083 | R curl 0.85 flex   -32 dev   -44 roll   +35 | L curl 0.90 flex   -56 dev   -43 roll   -39
+  f 34 fist gap 0.083 | R curl 0.85 flex   -21 dev   -34 roll   +36 | L curl 0.90 flex   -49 dev   -34 roll   -42
+  f 51 fist gap 0.083 | R curl 0.85 flex   -21 dev   -34 roll   +36 | L curl 0.90 flex   -49 dev   -34 roll   -42
+  f 60 fist gap 0.041 | R curl 0.61 flex    +7 dev   -14 roll   +17 | L curl 0.64 flex    +1 dev   -19 roll   -19
+  f 72 fist gap 0.033 | R curl 0.25 flex    -0 dev    +0 roll    +0 | L curl 0.25 flex    -0 dev    +0 roll    -0
+  frames 9-57: fist gap 0.049..0.083 m; largest |deviation| 46, |flexion| 56
+== C06_TwoHandCut
+  f  0 fist gap 0.033 | R curl 0.25 flex    -0 dev    +0 roll    +0 | L curl 0.25 flex    -0 dev    +0 roll    -0
+  f  9 fist gap 0.083 | R curl 1.00 flex   -10 dev   -10 roll   +13 | L curl 1.00 flex    +0 dev    +0 roll    -0
+  f 16 fist gap 0.082 | R curl 1.00 flex   -18 dev   -26 roll   +11 | L curl 1.00 flex    -0 dev    -0 roll    +0
+  f 22 fist gap 0.082 | R curl 1.00 flex   -14 dev   -29 roll    +5 | L curl 1.00 flex    -0 dev    +0 roll    +0
+  f 24 fist gap 0.082 | R curl 1.00 flex   -15 dev   -31 roll    +5 | L curl 1.00 flex    -0 dev    -0 roll    +0
+  f 26 fist gap 0.083 | R curl 1.00 flex   -15 dev   -33 roll    +5 | L curl 1.00 flex    -0 dev    +0 roll    +0
+  f 27 fist gap 0.082 | R curl 1.00 flex   -16 dev   -35 roll    +9 | L curl 1.00 flex    -0 dev    +0 roll    +0
+  f 28 fist gap 0.082 | R curl 1.00 flex    -9 dev   -28 roll   +12 | L curl 1.00 flex    -0 dev    +0 roll    +0
+  f 29 fist gap 0.058 | R curl 1.00 flex    -2 dev   -21 roll   +14 | L curl 1.00 flex    +0 dev    +0 roll    -0
+  f 30 fist gap 0.021 | R curl 1.00 flex    -8 dev   -39 roll   +17 | L curl 1.00 flex    -0 dev    +0 roll    -0
+  f 34 fist gap 0.012 | R curl 1.00 flex   -10 dev   -36 roll   +18 | L curl 1.00 flex    -0 dev    +0 roll    +0
+  f 51 fist gap 0.012 | R curl 1.00 flex   -10 dev   -36 roll   +18 | L curl 1.00 flex    -0 dev    +0 roll    +0
+  f 60 fist gap 0.057 | R curl 0.70 flex    -0 dev   -16 roll    +9 | L curl 0.70 flex    -0 dev    +0 roll    -0
+  f 72 fist gap 0.033 | R curl 0.25 flex    -0 dev    +0 roll    +0 | L curl 0.25 flex    -0 dev    +0 roll    -0
+  frames 9-57: fist gap 0.011..0.083 m; largest |deviation| 40, |flexion| 19

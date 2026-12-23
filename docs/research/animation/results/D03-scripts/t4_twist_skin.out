@@ -1,0 +1,24 @@
+  other bones sharing wrist points with the hand: []
+saber: 824 skin points on the right forearm and wrist (t = 0 at the elbow joint, 1 at the wrist joint)
+  points with any weight on ElbowPart1/WristAss: 752
+  roll  45 deg -> hand_only: wrist min 0.93 (5th pct 0.97), elbow min 1.00 | builder: wrist min 0.98 (5th pct 0.99), elbow min 0.98 | star_rail: wrist min 0.98 (5th pct 0.99), elbow min 0.99
+  roll  90 deg -> hand_only: wrist min 0.72 (5th pct 0.90), elbow min 1.00 | builder: wrist min 0.93 (5th pct 0.97), elbow min 0.92 | star_rail: wrist min 0.93 (5th pct 0.95), elbow min 0.94
+  roll 135 deg -> hand_only: wrist min 0.41 (5th pct 0.82), elbow min 1.00 | builder: wrist min 0.84 (5th pct 0.94), elbow min 0.83 | star_rail: wrist min 0.84 (5th pct 0.89), elbow min 0.87
+  other bones sharing wrist points with the hand: []
+phainon: 969 skin points on the right forearm and wrist (t = 0 at the elbow joint, 1 at the wrist joint)
+  points with any weight on ElbowPart1/WristAss: 862
+  roll  45 deg -> hand_only: wrist min 0.92 (5th pct 0.93), elbow min 1.00 | builder: wrist min 0.98 (5th pct 0.98), elbow min 0.98 | star_rail: wrist min 0.98 (5th pct 0.98), elbow min 0.98
+  roll  90 deg -> hand_only: wrist min 0.71 (5th pct 0.71), elbow min 1.00 | builder: wrist min 0.92 (5th pct 0.93), elbow min 0.92 | star_rail: wrist min 0.92 (5th pct 0.93), elbow min 0.92
+  roll 135 deg -> hand_only: wrist min 0.38 (5th pct 0.40), elbow min 1.00 | builder: wrist min 0.83 (5th pct 0.83), elbow min 0.83 | star_rail: wrist min 0.83 (5th pct 0.83), elbow min 0.83
+  other bones sharing wrist points with the hand: []
+welt: 1640 skin points on the right forearm and wrist (t = 0 at the elbow joint, 1 at the wrist joint)
+  points with any weight on ElbowPart1/WristAss: 1495
+  roll  45 deg -> hand_only: wrist min 0.92 (5th pct 0.95), elbow min 1.00 | builder: wrist min 0.98 (5th pct 0.99), elbow min 0.98 | star_rail: wrist min 0.98 (5th pct 0.99), elbow min 0.98
+  roll  90 deg -> hand_only: wrist min 0.71 (5th pct 0.80), elbow min 1.00 | builder: wrist min 0.92 (5th pct 0.95), elbow min 0.92 | star_rail: wrist min 0.92 (5th pct 0.95), elbow min 0.92
+  roll 135 deg -> hand_only: wrist min 0.38 (5th pct 0.63), elbow min 1.00 | builder: wrist min 0.83 (5th pct 0.88), elbow min 0.83 | star_rail: wrist min 0.83 (5th pct 0.88), elbow min 0.83
+  other bones sharing wrist points with the hand: [('WristFix_R_JNT', 105)]
+mydei: 1510 skin points on the right forearm and wrist (t = 0 at the elbow joint, 1 at the wrist joint)
+  points with any weight on ElbowPart1/WristAss: 1048
+  roll  45 deg -> hand_only: wrist min 0.92 (5th pct 0.92), elbow min 1.00 | builder: wrist min 0.92 (5th pct 0.92), elbow min 0.98 | star_rail: wrist min 0.92 (5th pct 0.92), elbow min 0.98
+  roll  90 deg -> hand_only: wrist min 0.71 (5th pct 0.71), elbow min 1.00 | builder: wrist min 0.71 (5th pct 0.71), elbow min 0.92 | star_rail: wrist min 0.71 (5th pct 0.71), elbow min 0.92
+  roll 135 deg -> hand_only: wrist min 0.38 (5th pct 0.40), elbow min 1.00 | builder: wrist min 0.38 (5th pct 0.40), elbow min 0.83 | star_rail: wrist min 0.38 (5th pct 0.40), elbow min 0.83
