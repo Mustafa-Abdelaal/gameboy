@@ -41,8 +41,9 @@ each with your pick. Usually these are the ones worth asking:
 
 He offers a choice himself ("a vial, or a spellbook")? Pick one, and tell him which.
 
-**Say before he agrees** what the game cannot do yet: hiding the hero, moving a body along a curve, faces,
-hand shapes, props. Offer a version without it. A face is only 15 to 70 pixels tall in battle, so a move must
+**Say before he agrees** what the game cannot do yet. It can hide a fighter, move one along a path, slow time and
+play enemy reactions. It still lacks: props and effects with no file yet, extra camera moves, cloth on cue. When the
+form is written, `tools/anim/move.sh <id> wire <form> --dry-run` lists every row it lacks. Offer a version without it. A face is only 15 to 70 pixels tall in battle, so a move must
 read from the body.
 
 ## 3. Study what he named

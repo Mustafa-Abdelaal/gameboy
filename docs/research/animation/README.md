@@ -82,3 +82,29 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 | [`F04`](F04-screen-effects.md) | Screen effects in cinematics | Medium | [done 2026-12-23](results/F04-screen-effects.md) |
 | [`F05`](F05-cinematic-sync.md) | Keeping animation, camera, effects, music and voice in step | Medium | [done 2026-12-23](results/F05-cinematic-sync.md) |
 | [`F06`](F06-studying-reference-video.md) | Turning a reference video into timing data | Medium | [done 2026-12-23](results/F06-studying-reference-video.md) |
+
+## Later reports (no task file here; G07 was never used)
+
+| Report | What it answers |
+|---|---|
+| [`G01`](results/G01-ai-anime-video-formula.md) | What makes the good AI-made anime fight videos work |
+| [`G02`](results/G02-impact-and-environment.md) | Layered impact, and surroundings that react to power |
+| [`G03`](results/G03-polished-effects-craft.md) | Why an effect looks polished, and why ours look janky |
+| [`G04`](results/G04-effects-library-in-godot.md) | A shelf of finished anime effects in Godot |
+| [`G05`](results/G05-anime-fight-direction.md) | How famous anime fights are directed: shots, camera, cuts, speed |
+| [`G06`](results/G06-launch-air-hit-fly.md) | Dodging, launching, hitting in the air, sending flying, landing |
+| [`G08`](results/G08-description-to-animation.md) | From a written description to a good animation with a small model |
+
+## Digests (short summaries: open these before a full report)
+
+- [motion-quality](digest/motion-quality.md): open when a move looks stiff, floaty or janky, or you need timing and posing rules.
+- [weight-joins-idle-hands-feet](digest/weight-joins-idle-hands-feet.md): open when hits lack weight, clips pop where they join, or idle, hands or feet look wrong.
+- [games-hoyo-and-gacha](digest/games-hoyo-and-gacha.md): open when the owner names Star Rail, Genshin or a similar game to copy.
+- [games-storm-arcsys-sakuga](digest/games-storm-arcsys-sakuga.md): open when the owner names Naruto Storm, Guilty Gear, Persona or hand-drawn anime.
+- [kinds-of-moves](digest/kinds-of-moves.md): open when planning a basic, heavy, hit reaction, dash, weapon or magic move.
+- [effects-cloth-face-sound](digest/effects-cloth-face-sound.md): open when adding trails, effects, hair and cloth, faces, sound or a victory pose.
+- [ultimates-and-camera](digest/ultimates-and-camera.md): open when working on an ultimate or the battle camera.
+- [tools-and-checks](digest/tools-and-checks.md): open when changing the scripts that build or check moves for a small model.
+- [our-effects-and-cinematics-audit](digest/our-effects-and-cinematics-audit.md): open when our own effects look cheap and you need to know what we already have.
+- [alice-readiness](digest/alice-readiness.md): open when before animating Alice: what was wrong with her model on 2026-12-23.
+- [where-the-time-goes](digest/where-the-time-goes.md): open when deciding how to make move building faster or cheaper.

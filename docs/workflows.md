@@ -70,6 +70,25 @@ Ready check mira and show me the slots picture.
 ### When something is wrong
 Tell the session what looks wrong in plain words ("her left arm twists in the hit clip"). It has 3 fix rounds per clip, then reports what's still off. A clip that won't fix gets replaced from another source; that's usually cheaper than fixing it.
 
+## Make a new move
+
+For a basic, light or heavy attack, a follow-up (an extra hit that triggers by itself) or a buff (a move that helps an ally). The character must already be ready. Use a session on Opus or Sonnet (type `/model` to pick).
+
+1. **Describe it in words.** Type:
+   ```
+   /describe-move Alice's basic: she flicks a spark and it pops
+   ```
+   You can name a scene or game to copy. Claude asks at most three questions, then writes a move form (a table of what happens at each moment) in `pipeline/<id>/forms/`.
+2. **Read the plain summary.** A few sentences: the move, its length, what Claude chose for you and what the game can't do yet. Say what to change.
+3. **Say build it:**
+   ```
+   Build it: use the animate-moves skill on <the form path Claude gave you>, on Haiku.
+   ```
+   Haiku (the small, cheap model) builds the movement, effects and sound, and reports.
+4. **Watch it in the game.** Run `tools/godot.sh run`. To see only the movement, run `tools/viewer.sh alice` and open the Animations tab. Say what feels off in plain words.
+
+An ultimate (the big 5 to 8 second move) is different: ask Claude to "fill a shot card for Alice's ultimate" on Opus or Sonnet, then "animate this ultimate". It only builds once the pieces it needs in `docs/animation/cinematic-build-list.md` are marked done.
+
 ## Workflow 2: the game
 
 Use the **game session** (gameplay, battle, UI). It follows the `production-director` skill.

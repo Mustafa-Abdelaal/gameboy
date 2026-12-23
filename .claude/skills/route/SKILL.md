@@ -69,7 +69,10 @@ Every row is a starting point. A model or effort written in the slice wins over 
 | Several systems together, effects, shaders, timing, or a vague bug | `implementer` | sonnet | high |
 | Bone maths, the animation core, one clock for many parts, or anything Sonnet got wrong twice | `implementer-hard` | opus | high |
 | Design: camera shots, a boss kit, how a tool should be shaped | `Plan`, or `implementer` when it writes a doc | opus | medium or high, as the slice says |
-| One new animation for one character | `animator` | sonnet | medium |
+| The owner's words about a move to a move form (a table of the move): `describe-move` skill | yourself or `implementer` | sonnet or opus | high |
+| A move form to a basic, light, heavy, follow-up or buff, with effects: `animate-moves` skill | `implementer` | haiku | medium |
+| A shot card (the ultimate's table) to an ultimate, once what it needs in `docs/animation/cinematic-build-list.md` is marked done: `animate-ultimate` skill | `implementer` | haiku | medium |
+| One single clip (one saved animation): `animate-character` skill | `animator` | sonnet | medium |
 | A new model through the stock steps | `model-onboarder` | haiku | low |
 | How does X work, across many files | `researcher` | sonnet | medium |
 | Is the picture broken | `visual-qa` | sonnet | low |

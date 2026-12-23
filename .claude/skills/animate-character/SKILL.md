@@ -5,6 +5,8 @@ description: Make or import ONE animation for a finished character (one already 
 
 # Make or import an animation for a character
 
+This is for one single clip. A whole move (basic, light, heavy, follow-up, buff) goes to `animate-moves`; no move form yet: `describe-move` first.
+
 Needs a character that finished the pipeline (`tools/pipeline.sh status <id>` shows everything done). If not,
 use the `character-pipeline` skill first. Detailed reference for recipes: `docs/pipeline/authoring-animations.md`
 and `.claude/skills/author-animation/SKILL.md` (read both before Branch 1; do not copy their text here).

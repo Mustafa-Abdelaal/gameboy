@@ -84,7 +84,10 @@ The `route` skill has the full table with effort levels and wins where the two d
 | Where is X, what files touch Y | `finder` | Haiku |
 | Run verify, tests, capture batches | `test-runner` | Haiku |
 | New model through the stock pipeline | `model-onboarder` | as set in the agent |
-| One new animation | `animator` | as set in the agent |
+| The owner describes a move in words | `describe-move` skill, writes a move form (a table of the move) | Opus or Sonnet |
+| A move form to a finished basic, light, heavy, follow-up or buff, with effects | `implementer` using `animate-moves` | Haiku |
+| A shot card (the ultimate's table) to a cinematic ultimate, once the pieces it needs in `docs/animation/cinematic-build-list.md` are marked done | `implementer` using `animate-ultimate` | Haiku |
+| One single clip (one saved animation) | `animator`, using `animate-character` | as set in the agent |
 | Read and summarise docs or long logs | `offload ask` | free models |
 | Build code, scenes, shaders, VFX, data | `implementer` | Sonnet |
 | Check stills for broken things | `visual-qa` | Sonnet |
@@ -112,8 +115,8 @@ gameplay systems or modes. If a task drifts into one, park it as a line in `docs
   `code-reviewer`, `test-runner`) come from the global setup. Don't copy them into this repo.
 - This repo adds the `visual-qa` agent (broken-thing check on stills), the `animator` and
   `model-onboarder` agents, the `godot-cli`, `content-authoring`, `character-pipeline`,
-  `animate-character`, `author-animation`, `hsr-character-import` and `rig-humanoid` skills,
-  and this skill.
+  `describe-move`, `animate-moves`, `animate-ultimate`, `animate-character`, `author-animation`,
+  `hsr-character-import` and `rig-humanoid` skills, and this skill.
 
 ## Planning: wayfinder
 
