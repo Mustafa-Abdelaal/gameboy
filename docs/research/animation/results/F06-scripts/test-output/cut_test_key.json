@@ -1,0 +1,32 @@
+{
+ "cuts": [
+  111,
+  172,
+  316
+ ],
+ "dissolve": [
+  [
+   233,
+   242
+  ]
+ ],
+ "traps": [
+  {
+   "what": "game hit flash",
+   "frame": 85
+  },
+  {
+   "what": "2 white impact frames",
+   "frame": 273
+  },
+  {
+   "what": "2 negative impact frames",
+   "frame": 290
+  },
+  {
+   "what": "6-frame whip pan",
+   "frame": 323
+  }
+ ],
+ "frames": 336
+}

@@ -1,0 +1,4 @@
+ffmpeg 6.1.1 on cut_test.mp4 (frame = time x 30)
+scdet t=10: 111 273 275 290 292 316 
+scdet t=5: 71 111 273 275 290 292 316 323 
+select scene>0.3: 273 275 290 292 316 

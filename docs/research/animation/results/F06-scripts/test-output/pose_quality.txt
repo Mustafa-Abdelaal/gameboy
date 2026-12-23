@@ -1,0 +1,7 @@
+pose07.tsv frames 279 found 274 upside_down 0 lr_swaps 40 wrist_vis_median 0.78
+pose01.tsv frames 279 found 267 upside_down 41 lr_swaps 31 wrist_vis_median 0.79
+poseimg07.tsv frames 279 found 261 upside_down 34 lr_swaps 57 wrist_vis_median 0.90
+poseimg01.tsv frames 279 found 272 upside_down 33 lr_swaps 51 wrist_vis_median 0.88
+pose08.tsv frames 279 found 276 upside_down 0 lr_swaps 32 wrist_vis_median 0.73
+pose09.tsv frames 279 found 272 upside_down 58 lr_swaps 17 wrist_vis_median 0.44
+pose10.tsv frames 279 found 274 upside_down 15 lr_swaps 16 wrist_vis_median 0.50

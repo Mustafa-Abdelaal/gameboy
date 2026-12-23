@@ -1,0 +1,9 @@
+  71  cut or fast camera: look 26.8 0.15
+  93  dissolve? look       21.4 8.33
+ 111  cut                  25.7 0.06
+ 172  cut or fast camera: look 23.4 0.14
+ 176  cut or fast camera: look 24.4 0.19
+ 235  dissolve? look       13.5 5.18
+ 273  flash/impact frame   220.5 6.18
+ 290  flash/impact frame   196.6 10.41
+ 316  cut                  40.3 0.00

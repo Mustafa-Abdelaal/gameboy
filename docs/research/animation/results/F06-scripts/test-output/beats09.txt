@@ -1,0 +1,44 @@
+character beats (video frame -> game frame @60):
+     0-   0 (g -18.5- -18.5,   0.5 game frames) still
+     1-   2 (g -18.0- -17.5,   1.0 game frames) fast peak 2 (g-17.5) 768 px
+     3-  36 (g -17.0-  -0.5,  17.0 game frames) still
+    37-  51 (g   0.0-   7.0,   7.5 game frames) move
+    52-  53 (g   7.5-   8.0,   1.0 game frames) fast peak 53 (g8.0) 13 px
+    54-  54 (g   8.5-   8.5,   0.5 game frames) move
+    55-  56 (g   9.0-   9.5,   1.0 game frames) fast peak 55 (g9.0) 22 px
+    57-  57 (g  10.0-  10.0,   0.5 game frames) move
+    58-  58 (g  10.5-  10.5,   0.5 game frames) fast peak 58 (g10.5) 13 px
+    59-  72 (g  11.0-  17.5,   7.0 game frames) move
+    73-  88 (g  18.0-  25.5,   8.0 game frames) still
+    89-  93 (g  26.0-  28.0,   2.5 game frames) move
+    94- 116 (g  28.5-  39.5,  11.5 game frames) fast peak 106 (g34.5) 161 px
+   117- 117 (g  40.0-  40.0,   0.5 game frames) move
+   118- 118 (g  40.5-  40.5,   0.5 game frames) fast peak 118 (g40.5) 29 px
+   119- 120 (g  41.0-  41.5,   1.0 game frames) move
+   121- 121 (g  42.0-  42.0,   0.5 game frames) still
+   122- 123 (g  42.5-  43.0,   1.0 game frames) move
+   124- 124 (g  43.5-  43.5,   0.5 game frames) still
+   125- 125 (g  44.0-  44.0,   0.5 game frames) fast peak 125 (g44.0) 21 px
+   126- 128 (g  44.5-  45.5,   1.5 game frames) move
+   129- 136 (g  46.0-  49.5,   4.0 game frames) fast peak 133 (g48.0) 25 px
+   137- 138 (g  50.0-  50.5,   1.0 game frames) move
+   139- 180 (g  51.0-  71.5,  21.0 game frames) still
+   181- 190 (g  72.0-  76.5,   5.0 game frames) move
+   191- 191 (g  77.0-  77.0,   0.5 game frames) fast peak 191 (g77.0) 13 px
+   192- 192 (g  77.5-  77.5,   0.5 game frames) move
+   193- 253 (g  78.0- 108.0,  30.5 game frames) fast peak 221 (g92.0) 39 px
+   254- 263 (g 108.5- 113.0,   5.0 game frames) move
+   264- 278 (g 113.5- 120.5,   7.5 game frames) still
+camera:
+     3-  58 (g -17.0-  10.5) camera still
+    60-  94 (g  11.5-  28.5) camera still
+    95- 117 (g  29.0-  40.0) camera moves
+   118- 129 (g  40.5-  46.0) camera still
+   130- 138 (g  46.5-  50.5) camera moves
+   139- 184 (g  51.0-  73.5) camera still
+   185- 188 (g  74.0-  75.5) camera moves
+   202- 204 (g  82.5-  83.5) camera still
+   209- 216 (g  86.0-  89.5) camera still
+   220- 256 (g  91.5- 109.5) camera moves
+   261- 278 (g 112.0- 120.5) camera still
+flashes: [2, 118]

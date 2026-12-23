@@ -1,0 +1,36 @@
+character beats (video frame -> game frame @60):
+     0-   0 (g -18.5- -18.5,   0.5 game frames) still
+     1-   2 (g -18.0- -17.5,   1.0 game frames) fast peak 2 (g-17.5) 360 px
+     3-  36 (g -17.0-  -0.5,  17.0 game frames) still
+    37-  61 (g   0.0-  12.0,  12.5 game frames) move
+    62-  62 (g  12.5-  12.5,   0.5 game frames) still
+    63-  80 (g  13.0-  21.5,   9.0 game frames) move
+    81- 106 (g  22.0-  34.5,  13.0 game frames) still
+   107- 131 (g  35.0-  47.0,  12.5 game frames) fast peak 118 (g40.5) 213 px
+   132- 134 (g  47.5-  48.5,   1.5 game frames) move
+   135- 135 (g  49.0-  49.0,   0.5 game frames) fast peak 135 (g49.0) 32 px
+   136- 137 (g  49.5-  50.0,   1.0 game frames) still
+   138- 139 (g  50.5-  51.0,   1.0 game frames) move
+   140- 140 (g  51.5-  51.5,   0.5 game frames) fast peak 140 (g51.5) 113 px
+   141- 141 (g  52.0-  52.0,   0.5 game frames) still
+   142- 142 (g  52.5-  52.5,   0.5 game frames) move
+   143- 151 (g  53.0-  57.0,   4.5 game frames) fast peak 145 (g54.0) 40 px
+   152- 152 (g  57.5-  57.5,   0.5 game frames) move
+   153- 193 (g  58.0-  78.0,  20.5 game frames) still
+   194- 204 (g  78.5-  83.5,   5.5 game frames) move
+   205- 267 (g  84.0- 115.0,  31.5 game frames) fast peak 239 (g101.0) 43 px
+   268- 278 (g 115.5- 120.5,   5.5 game frames) move
+camera:
+     2- 107 (g -17.5-  35.0) camera still
+   108- 130 (g  35.5-  46.5) camera moves
+   131- 142 (g  47.0-  52.5) camera still
+   143- 145 (g  53.0-  54.0) camera moves
+   147- 151 (g  55.0-  57.0) camera moves
+   152- 197 (g  57.5-  80.0) camera still
+   198- 203 (g  80.5-  83.0) camera moves
+   205- 227 (g  84.0-  95.0) camera moves
+   230- 233 (g  96.5-  98.0) camera still
+   234- 255 (g  98.5- 109.0) camera moves
+   257- 272 (g 110.0- 117.5) camera moves
+   273- 278 (g 118.0- 120.5) camera still
+flashes: [2, 131]
