@@ -1,0 +1,70 @@
+hero->enemy home distance (4 heroes, 3 enemies): min 9.46 m, max 15.71 m, middle 11.83 m
+default lunge_fraction 0.6: travel 5.67 to 9.43 m; gap left to target 3.78 to 6.28 m
+pull-back first: 12% of the dash distance over 5 frames at 60/s
+
+timeline                     fps travel_start(frames before contact)  dash_s  dash_f60  return_beat_f60  speed m/s at frac .6 (min-max)
+alice_basic                   30  no travel cue                      return 14.0
+alice_heavy                   30  no travel cue                      return 34.0
+alice_light                   30  no travel cue                      return 24.0
+aml_minion02_basic            30    7                                   0.233   14.0      12.0    24.3- 40.4
+aml_minion02_heavy            30    7                                   0.233   14.0      12.0    24.3- 40.4
+aml_minion02_special          30  no travel cue                      return 12.0
+aml_minion03_basic            30    7                                   0.233   14.0      12.0    24.3- 40.4
+aml_minion03_heavy            30    7                                   0.233   14.0      12.0    24.3- 40.4
+aml_minion03_special          30  no travel cue                      return 12.0
+archer_heavy                  30    6                                   0.200   12.0      42.0    28.4- 47.1
+archer_light                  30    6                                   0.200   12.0      42.0    28.4- 47.1
+archer_ultimate               60  no travel cue                      return 15.0
+basic_melee                   30    6                                   0.200   12.0      42.0    28.4- 47.1
+defaults                      30  no travel cue                      return None
+enemy_area                    30  no travel cue                      return 12.0
+enemy_melee                   30    7                                   0.233   14.0      12.0    24.3- 40.4
+enemy_ranged                  30  no travel cue                      return 12.0
+flame_reaver_basic            30    9                                   0.300   18.0      24.0    18.9- 31.4
+flame_reaver_heavy            30    9                                   0.300   18.0      24.0    18.9- 31.4
+flame_reaver_light            30    9                                   0.300   18.0      24.0    18.9- 31.4
+flame_reaver_special          30  no travel cue                      return 24.0
+flame_reaver_ultimate         30  no travel cue                      return 24.0
+heavy_melee                   30    6                                   0.200   12.0      42.0    28.4- 47.1
+heavy_projectile              30    6                                   0.200   12.0      42.0    28.4- 47.1
+light_melee                   30    6                                   0.200   12.0      42.0    28.4- 47.1
+light_projectile              30    6                                   0.200   12.0      42.0    28.4- 47.1
+mydei_heavy                   30    6                                   0.200   12.0      42.0    28.4- 47.1
+mydei_light                   30    6                                   0.200   12.0      42.0    28.4- 47.1
+mydei_ultimate                60  no travel cue                      return 15.0
+saber_heavy                   30    6                                   0.200   12.0      42.0    28.4- 47.1
+saber_light                   30    6                                   0.200   12.0      42.0    28.4- 47.1
+saber_ultimate                60  no travel cue                      return 15.0
+ultimate_template            100   22                                   0.220   13.2      30.0    25.8- 42.8
+welt_basic                    30  no travel cue                      return None
+welt_heavy                    30  no travel cue                      return None
+welt_light                    30  no travel cue                      return None
+welt_ultimate                 60  no travel cue                      return 15.0
+
+styles that change the dash length (lunge_fraction; -1 = use the default 0.6, 0 = no dash):
+  alice_basic          0.0
+  alice_heavy          0.0
+  alice_light          0.0
+  alice_ultimate       0.0
+  archer_heavy         0.0
+  archer_light         0.0
+  archer_ultimate      0.0
+  ashbrand_cinder      0.6
+  bite_white           0.6
+  mydei_heavy          -1.0
+  mydei_heavy_mark     -1.0
+  mydei_light          -1.0
+  mydei_ultimate       -1.0
+  saber_heavy          -1.0
+  saber_light          -1.0
+  saber_ultimate       -1.0
+  slam_mud             0.5
+  slam_stone           0.5
+  slash_ember          0.6
+  slash_steel          0.6
+  spit_green           0.1
+  stomp_dust           0.3
+  welt_basic           0.6
+  welt_heavy           0.12
+  welt_light           0.25
+  welt_ultimate        0.0

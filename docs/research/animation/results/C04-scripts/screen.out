@@ -1,0 +1,14 @@
+hero slot -> enemy slot: world gap after a 0.6 dash | screen gap between chests (px) | metres per px at the target | dash px per frame over 12 frames (mean, peak with ease-out)
+  H0 -> E0: 3.96 m |   212 px (2.38 m across the screen) | 11.2 mm |    46 mean,    93 peak
+  H0 -> E1: 5.07 m |   271 px (3.24 m across the screen) | 12.0 mm |    63 mean,   126 peak
+  H0 -> E2: 6.28 m |   317 px (4.03 m across the screen) | 12.7 mm |    78 mean,   157 peak
+  H1 -> E0: 3.78 m |   133 px (1.50 m across the screen) | 11.2 mm |    30 mean,    60 peak
+  H1 -> E1: 4.73 m |   190 px (2.27 m across the screen) | 12.0 mm |    45 mean,    91 peak
+  H1 -> E2: 5.84 m |   237 px (3.01 m across the screen) | 12.7 mm |    60 mean,   120 peak
+  H2 -> E0: 3.79 m |    80 px (0.89 m across the screen) | 11.2 mm |    18 mean,    37 peak
+  H2 -> E1: 4.52 m |   117 px (1.40 m across the screen) | 12.0 mm |    29 mean,    57 peak
+  H2 -> E2: 5.50 m |   161 px (2.04 m across the screen) | 12.7 mm |    42 mean,    84 peak
+  H3 -> E0: 3.98 m |   107 px (1.20 m across the screen) | 11.2 mm |    25 mean,    51 peak
+  H3 -> E1: 4.47 m |    82 px (0.98 m across the screen) | 12.0 mm |    21 mean,    41 peak
+  H3 -> E2: 5.28 m |    98 px (1.24 m across the screen) | 12.7 mm |    26 mean,    53 peak
+angle between the dash direction and the camera direction on the floor: 23 deg

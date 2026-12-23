@@ -1,0 +1,37 @@
+== aml_minion02 Ani_Appear: 93 frames, hips farthest 3.29 m at frame 58, peak hips floor speed 5.0 m/s at 38, hips rise 0.06 m
+   hips faster than 0.5 m/s from frame 1 to 77; both feet off the floor 4 frames (27-30)
+   LeftToes : planted  71/93 frames, 1 lift-offs, highest lift 0.47 m, sliding frames 10 (planted speed median 0.02, max 8.91 m/s)
+   RightToes: planted  68/93 frames, 2 lift-offs, highest lift 0.33 m, sliding frames 13 (planted speed median 0.03, max 5.95 m/s)
+== flame_reaver Ani_Skill05_Pre: 71 frames, hips farthest 1.54 m at frame 34, peak hips floor speed 12.7 m/s at 28, hips rise 0.00 m
+   hips faster than 0.5 m/s from frame 22 to 34; both feet off the floor 35 frames (0-34)
+   LeftToes : planted  36/71 frames, 0 lift-offs, highest lift 5.12 m, sliding frames 0 (planted speed median 0.00, max 0.06 m/s)
+   RightToes: planted  36/71 frames, 0 lift-offs, highest lift 4.85 m, sliding frames 0 (planted speed median 0.00, max 0.04 m/s)
+== flame_reaver Ani_Skill05_Attack: 203 frames, hips farthest 3.86 m at frame 201, peak hips floor speed 22.6 m/s at 127, hips rise 0.00 m
+   hips faster than 0.5 m/s from frame 8 to 165; both feet off the floor 135 frames (0-202)
+   LeftToes : planted  68/203 frames, 1 lift-offs, highest lift 7.32 m, sliding frames 9 (planted speed median 0.06, max 21.75 m/s)
+   RightToes: planted  66/203 frames, 1 lift-offs, highest lift 7.68 m, sliding frames 16 (planted speed median 0.12, max 14.08 m/s)
+== saber Ani_Skill01: 164 frames, hips farthest 0.00 m at frame 0, peak hips floor speed 0.0 m/s at 0, hips rise 0.31 m
+   LeftToes : planted 116/164 frames, 4 lift-offs, highest lift 0.36 m, sliding frames 64 (planted speed median 0.34, max 28.06 m/s)
+   RightToes: planted   6/164 frames, 4 lift-offs, highest lift 0.46 m, sliding frames 6 (planted speed median 11.25, max 21.17 m/s)
+== saber Ani_Skill02: 226 frames, hips farthest 0.77 m at frame 67, peak hips floor speed 10.8 m/s at 88, hips rise 0.06 m
+   hips faster than 0.5 m/s from frame 3 to 156; both feet off the floor 5 frames (83-87)
+   LeftToes : planted 221/226 frames, 1 lift-offs, highest lift 0.07 m, sliding frames 179 (planted speed median 0.22, max 13.22 m/s)
+   RightToes: planted 214/226 frames, 1 lift-offs, highest lift 0.09 m, sliding frames 191 (planted speed median 0.23, max 10.78 m/s)
+== welt Ani_Skill01: 151 frames, hips farthest 0.45 m at frame 60, peak hips floor speed 1.0 m/s at 17, hips rise 0.01 m
+   hips faster than 0.5 m/s from frame 9 to 133; both feet off the floor 0 frames
+   LeftToes : planted 151/151 frames, 0 lift-offs, highest lift 0.02 m, sliding frames 40 (planted speed median 0.04, max 1.15 m/s)
+   RightToes: planted 151/151 frames, 0 lift-offs, highest lift 0.00 m, sliding frames 42 (planted speed median 0.05, max 3.82 m/s)
+== mydei Ani_Skill01: 118 frames, hips farthest 0.00 m at frame 0, peak hips floor speed 0.0 m/s at 0, hips rise 0.40 m
+   LeftToes : planted  71/118 frames, 4 lift-offs, highest lift 0.18 m, sliding frames 33 (planted speed median 0.14, max 14.99 m/s)
+   RightToes: planted  73/118 frames, 1 lift-offs, highest lift 0.64 m, sliding frames 29 (planted speed median 0.10, max 13.57 m/s)
+== mydei Ani_Skill03_Full: 483 frames, hips farthest 10.70 m at frame 372, peak hips floor speed 396.9 m/s at 362, hips rise 10.82 m
+   hips faster than 0.5 m/s from frame 98 to 363; both feet off the floor 128 frames (355-482)
+   LeftToes : planted 225/483 frames, 3 lift-offs, highest lift 11.35 m, sliding frames 22 (planted speed median 0.00, max 2.52 m/s)
+   RightToes: planted 355/483 frames, 1 lift-offs, highest lift 11.39 m, sliding frames 23 (planted speed median 0.00, max 0.95 m/s)
+== phainon Ani_Skill01: 136 frames, hips farthest 0.00 m at frame 0, peak hips floor speed 0.0 m/s at 0, hips rise 0.25 m
+   LeftToes : planted 108/136 frames, 2 lift-offs, highest lift 0.30 m, sliding frames 77 (planted speed median 0.54, max 15.76 m/s)
+   RightToes: planted  98/136 frames, 2 lift-offs, highest lift 0.60 m, sliding frames 66 (planted speed median 0.45, max 6.65 m/s)
+== welt Ani_Hit_H: 123 frames, hips farthest 0.36 m at frame 15, peak hips floor speed 6.3 m/s at 1, hips rise 0.05 m
+   hips faster than 0.5 m/s from frame 1 to 78; both feet off the floor 0 frames
+   LeftToes : planted 103/123 frames, 1 lift-offs, highest lift 0.07 m, sliding frames 24 (planted speed median 0.03, max 14.07 m/s)
+   RightToes: planted 123/123 frames, 0 lift-offs, highest lift 0.00 m, sliding frames 28 (planted speed median 0.04, max 1.32 m/s)

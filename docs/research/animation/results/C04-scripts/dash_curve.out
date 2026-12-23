@@ -1,0 +1,8 @@
+dash 5.67 m: pull-back 0.68 m over 5 frames, then per-frame moves (m): 2.22, 1.71, 1.26, 0.88, 0.55, 0.29, 0.08, -0.07, -0.16, -0.19, -0.16, -0.07
+   first dash frame covers 2.22 m (35% of the dash); overshoot 0.63 m past the stop; frames over 0.30 m: 5
+   hero return 42 frames: mean 8.1 m/s, peak 15.8 m/s
+   enemy return 12 frames: mean 28.3 m/s, peak 52.0 m/s
+dash 9.43 m: pull-back 1.13 m over 5 frames, then per-frame moves (m): 3.68, 2.84, 2.10, 1.46, 0.92, 0.47, 0.13, -0.12, -0.26, -0.31, -0.26, -0.11
+   first dash frame covers 3.68 m (35% of the dash); overshoot 1.06 m past the stop; frames over 0.30 m: 9
+   hero return 42 frames: mean 13.5 m/s, peak 26.3 m/s
+   enemy return 12 frames: mean 47.1 m/s, peak 86.4 m/s

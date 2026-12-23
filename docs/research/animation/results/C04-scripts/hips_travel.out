@@ -1,0 +1,72 @@
+char | clip | frames@60 | farthest hips travel m (frame) | end offset m | peak floor speed m/s (frame) | hips rise m
+mydei         Ani_Skill03_Full                    483  10.70 (372)  10.70   396.86 (362)   10.82
+flame_reaver  Ani_Skill05_Attack                  203   3.86 (201)   3.86   22.58 (127)    0.00
+aml_minion02  Ani_Appear                           92   3.29 ( 58)   3.11    5.01 ( 38)    0.06
+flame_reaver  Ani_Skill05_Pre                      71   1.54 ( 34)   1.54   12.72 ( 28)    0.00
+aml_minion02  Ani_Die_Fly                          85   1.43 ( 84)   1.43    5.18 (  2)    0.89
+aml_minion02  Ani_Die                             123   1.38 ( 88)   1.38    5.39 (  6)    0.73
+aml_minion03  Ani_Die                             127   0.98 ( 80)   0.98    1.68 ( 40)    0.45
+aml_minion02  Ani_Skill03                         243   0.80 ( 51)   0.75    3.21 ( 83)    1.71
+saber         Ani_Skill02                         226   0.77 ( 67)   0.00   10.82 ( 88)    0.06
+flame_reaver  Ani_Die                              96   0.63 ( 10)   0.38    8.37 (  4)    0.39
+welt          Ani_MazeSkill01                     290   0.63 ( 15)   0.00    5.03 ( 13)    0.06
+aml_minion03  Ani_Die_Fly                         130   0.61 ( 21)   0.30    5.26 (  3)    0.31
+mydei         Ani_Hit_H                           131   0.58 ( 13)   0.00    8.62 (  1)    0.14
+kiana_rigged_anims.res Death01                             145   0.53 ( 56)   0.50    1.95 ( 49)    0.00
+aml_minion03  Ani_Skill02                         221   0.50 (113)   0.00    0.84 (185)    0.31
+archer        Ani_Die                             110   0.49 (  9)   0.26    9.31 (  2)    0.00
+alice         Shared_welt_basic                   151   0.45 ( 60)   0.01    1.01 ( 18)    0.01
+welt          Ani_Skill01                         151   0.45 ( 60)   0.01    1.01 ( 17)    0.01
+raiden_mei    Set_Heavy                            81   0.44 ( 29)   0.00    2.14 ( 23)    0.00
+gintoki       Set_Heavy                           261   0.43 ( 30)   0.00   11.88 ( 29)    0.00
+raiden_mei    Set_Defeat                          145   0.41 ( 55)   0.00    2.18 ( 49)    0.00
+gilgamesh     Ani_Die                             121   0.41 ( 77)   0.39   12.58 (  1)    0.00
+aml_minion02  Ani_Skill03_Fly                     177   0.40 ( 94)   0.10    3.46 ( 98)    2.03
+raiden_mei    Stock_Hip_Hop_Dancing               941   0.38 (688)   0.00    0.67 (390)    0.07
+welt          Ani_Skill03_Full                    481   0.37 (447)   0.36   20.31 (290)    0.02
+kiana_stock.res Stock_Hip_Hop_Dancing               941   0.36 (688)   0.00    0.64 (390)    0.07
+alice         Shared_welt_heavy_hit               122   0.36 ( 16)   0.25    5.05 (  1)    0.05
+welt          Ani_Hit_H                           122   0.36 ( 15)   0.25    6.30 (  1)    0.05
+gintoki       Set_Defeat                          145   0.35 ( 55)   0.00    1.86 ( 49)    0.00
+aml_minion03  Ani_Hit_HR                           80   0.34 ( 22)   0.00    6.18 (  2)    0.18
+alice         Shared_welt_light                   206   0.34 ( 22)   0.01    2.47 ( 55)    0.01
+welt          Ani_Skill02                         206   0.33 ( 22)   0.01    2.57 ( 55)    0.01
+kenshiro      Stock_Hip_Hop_Dancing               941   0.33 (688)   0.00    0.58 (390)    0.06
+gintoki       Stock_Hip_Hop_Dancing               941   0.33 (688)   0.00    0.58 (390)    0.06
+alice         Shared_welt_defeat                   86   0.32 ( 82)   0.32    3.76 (  3)    0.00
+lasignora     Stock_Hip_Hop_Dancing               941   0.32 (688)   0.00    0.57 (390)    0.06
+welt          Ani_Die                              86   0.32 ( 79)   0.32    5.26 (  3)    0.00
+archer        Ani_Hit_H                           137   0.32 ( 29)   0.00    4.39 (  1)    0.15
+mydei         Ani_State_Stun                      110   0.31 ( 10)   0.00    9.70 (  1)    0.00
+alice         Stock_Hip_Hop_Dancing               941   0.31 (688)   0.00    0.55 (390)    0.06
+flame_reaver  Ani_Hit_HF                          248   0.30 ( 16)   0.12    3.44 (  1)    0.13
+raiden_mei    Stock_Stable_Sword_Inward_Slash     133   0.30 ( 58)   0.00    1.02 ( 71)    0.23
+phainon       Ani_MazeSkill01                     231   0.30 ( 15)   0.00    2.33 (  6)    0.45
+saber         Ani_State_Stun                       99   0.30 (  8)   0.00   12.67 (  1)    0.00
+raiden_shogun Stock_Hip_Hop_Dancing               941   0.30 (688)   0.00    0.52 (390)    0.05
+phainon       Ani_Revive                           91   0.29 ( 24)   0.00    1.25 ( 11)    0.41
+aml_minion03  Ani_Hit_HL                           80   0.29 ( 18)   0.00    4.99 (  2)    0.20
+kiana_stock.res Stock_Stable_Sword_Inward_Slash     133   0.29 ( 58)   0.00    0.97 ( 71)    0.22
+archer        Ani_Skill03_Full                    488   0.28 (288)   0.15    7.90 (288)    0.01
+aml_minion02  Ani_Hit_HB                          113   0.28 (112)   0.28    1.76 (  1)    0.09
+aml_minion02  Ani_Hit_HR                          116   0.28 (  3)   0.00    9.03 (  2)    0.01
+flame_reaver  Ani_Hit_HB                           88   0.28 ( 16)   0.03    1.87 (  2)    0.01
+phainon       Ani_Skill01_Ready                   201   0.27 ( 15)   0.00    1.59 (  7)    0.01
+raiden_mei    Stock_Victory_Idle_2                113   0.27 ( 24)   0.00    1.34 ( 16)    0.02
+raiden_mei    Stock_Kicking                       131   0.26 ( 68)   0.00    1.09 ( 79)    0.05
+raiden_mei    Stock_Hit_Reaction                   97   0.26 ( 18)   0.00    2.63 ( 14)    0.04
+kenshiro      Stock_Stable_Sword_Inward_Slash     133   0.26 ( 58)   0.00    0.88 ( 71)    0.20
+kiana_stock.res Stock_Victory_Idle_2                113   0.26 ( 24)   0.00    1.28 ( 16)    0.02
+gintoki       Stock_Stable_Sword_Inward_Slash     133   0.26 ( 58)   0.00    0.87 ( 71)    0.20
+lasignora     Stock_Stable_Sword_Inward_Slash     133   0.25 ( 58)   0.00    0.85 ( 72)    0.19
+kiana_stock.res Stock_Kicking                       131   0.25 ( 68)   0.00    1.03 ( 79)    0.04
+saber         Ani_Skill02_End                     151   0.25 ( 60)   0.00    1.62 ( 83)    0.29
+kiana_stock.res Stock_Hit_Reaction                   97   0.25 ( 18)   0.00    2.51 ( 14)    0.04
+alice         Stock_Stable_Sword_Inward_Slash     133   0.25 ( 58)   0.00    0.83 ( 72)    0.19
+raiden_mei    Stock_Sword_And_Shield_Casting      179   0.24 (134)   0.00    0.79 (150)    0.04
+gilgamesh     Ani_State_Stun_Recover              101   0.24 ( 35)   0.00    0.84 ( 21)    0.09
+raiden_mei    HeavySlash                           49   0.24 ( 31)   0.19    3.17 ( 23)    0.00
+phainon       Ani_State_Stun_Recover              131   0.23 ( 63)   0.00    0.70 ( 39)    0.05
+saber         Ani_MazeSkill01                     133   0.23 ( 14)   0.00    2.42 (  2)    0.08
+raiden_shogun Stock_Stable_Sword_Inward_Slash     133   0.23 ( 58)   0.00    0.79 ( 71)    0.18
+clips measured: 765 ; with travel > 0.5 m: 15 ; > 1 m: 6

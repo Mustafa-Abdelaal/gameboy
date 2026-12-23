@@ -44,7 +44,7 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 | [`C01`](C01-basic-attacks.md) | Basic attacks | High | |
 | [`C02`](C02-skills-and-heavy-attacks.md) | Skills and heavy attacks | High | [done 2026-12-23](results/C02-skills-and-heavy-attacks.md) |
 | [`C03`](C03-hits-stagger-death.md) | Hit reactions, stagger, knockdown and death | High | |
-| [`C04`](C04-moving-around.md) | Dashing to the target, returning, jumping, dodging | High | |
+| [`C04`](C04-moving-around.md) | Dashing to the target, returning, jumping, dodging | High | [done 2026-12-23](results/C04-moving-around.md) |
 | [`C05`](C05-entrance-victory-showcase.md) | Entrance, victory, defeat and showcase poses | Low | [done 2026-12-23](results/C05-entrance-victory-showcase.md) |
 | [`C06`](C06-melee-weapons.md) | Moving with melee weapons | High | [done 2026-12-23](results/C06-melee-weapons.md) |
 | [`C07`](C07-ranged-and-magic.md) | Moving with guns, bows, thrown things and magic | High | [done 2026-12-23](results/C07-ranged-and-magic.md) |
