@@ -1,0 +1,186 @@
+## BF jjk_blackflash 0.0-12.64 hit@7.3
+ 1  0.00- 0.50 len 0.50 MS   S cam travel        shift 0.26% zoom  0.00% held 0.11
+ 2  0.50- 1.00 len 0.50 CU   S cam travel        shift 0.70% zoom -0.02% held 0.33
+ 3  1.00- 1.33 len 0.33 CU   S cam still         shift 0.06% zoom  0.06% held 0.40
+ 4  1.33- 1.75 len 0.42 FS   A cam travel        shift 0.46% zoom  0.04% held 0.00
+ 5  1.75- 2.67 len 0.92 MS   S cam travel        shift 0.30% zoom -0.00% held 0.11
+ 6  2.67- 4.42 len 1.75 WS   A cam travel        shift 0.51% zoom  0.00% held 0.10
+ 7  4.42- 5.42 len 1.00 WS   A cam travel        shift 1.27% zoom -1.24% held 0.62
+ 8  5.42- 7.30 len 1.88 CU   A cam still         shift 0.04% zoom  0.10% held 0.00
+ 9  7.30- 8.17 len 0.88 CU   C cam still         shift 0.05% zoom  0.00% held 0.35
+10  8.17-11.43 len 3.25 MS   C cam travel        shift 0.70% zoom  0.00% held 0.01
+11 11.43-11.76 len 0.33 WS   R cam travel        shift 0.22% zoom  0.00% held 0.40
+12 11.76-12.64 len 0.88 WS   R cam zoom/push in  shift 0.07% zoom  0.24% held 0.50
+## ZEN ds_zenitsu 33.3-43.96 hit@39.65
+ 1  0.00- 0.94 len 0.94 WS   S cam travel        shift 0.15% zoom -0.00% held 0.00
+ 2  0.94- 1.61 len 0.67 CU   S cam travel        shift 0.14% zoom  0.08% held 0.00
+ 3  1.61- 3.15 len 1.54 MS   S cam travel        shift 1.00% zoom  4.07% held 0.00
+ 4  3.15- 3.74 len 0.58 WS   S cam zoom/push in  shift 0.46% zoom  4.53% held 0.00
+ 5  3.74- 5.24 len 1.50 MCU  A cam travel        shift 1.98% zoom  5.79% held 0.00
+ 6  5.24- 6.37 len 1.13 WS   A cam travel        shift 3.92% zoom  0.02% held 0.00
+ 7  6.37- 6.57 len 0.21 CU   C cam travel        shift 17.15% zoom  0.13% held 0.00
+ 8  6.57- 7.66 len 1.08 WS   R cam travel        shift 0.17% zoom -0.02% held 0.09
+ 9  7.66-10.66 len 3.00 WS   R cam still         shift 0.11% zoom -0.00% held 0.41
+## HIN ds_hinokami 25.9-38.04 hit@31.35
+ 1  0.00- 1.92 len 1.92 CU   S cam travel        shift 0.45% zoom  0.01% held 0.00
+ 2  1.92- 3.13 len 1.21 CU   S cam travel        shift 0.70% zoom  0.00% held 0.00
+ 3  3.13- 4.05 len 0.92 CU   A cam ?             shift  nan% zoom   nan% held 0.00
+ 4  4.05- 4.63 len 0.58 MS   A cam ?             shift  nan% zoom   nan% held 0.00
+ 5  4.63- 5.55 len 0.92 WS   A cam zoom/push in  shift 0.19% zoom  0.52% held 0.00
+ 6  5.55- 5.76 len 0.21 CU   C cam ?             shift  nan% zoom   nan% held 0.00
+ 7  5.76- 7.63 len 1.88 WS   C cam still         shift 0.06% zoom  0.00% held 0.21
+ 8  7.63- 9.38 len 1.75 WS   R cam still         shift 0.00% zoom -0.00% held 0.26
+ 9  9.38-12.14 len 2.75 CU   R cam still         shift 0.03% zoom -0.01% held 0.46
+## VAC opm01_vaccine 53.0-70.7 hit@57.2
+ 1  0.00- 0.68 len 0.68 EWS  S cam still         shift 0.00% zoom  0.00% held 0.79
+ 2  0.68- 0.93 len 0.25 CU   S cam ?             shift  nan% zoom   nan% held 0.00
+ 3  0.93- 2.81 len 1.88 FS   S cam still         shift 0.11% zoom -0.01% held 0.50
+ 4  2.81- 3.85 len 1.04 CU   S cam still         shift 0.09% zoom -0.00% held 0.05
+ 5  3.85- 5.18 len 1.33 MS   C cam travel        shift 0.74% zoom -0.00% held 0.00
+ 6  5.18- 6.39 len 1.21 MS   R cam travel        shift 0.55% zoom  0.00% held 0.04
+ 7  6.39- 6.89 len 0.50 MS   R cam travel        shift 0.22% zoom -0.02% held 0.00
+ 8  6.89-11.19 len 4.30 FS   R cam travel        shift 0.22% zoom  0.00% held 0.09
+ 9 11.19-14.86 len 3.67 MS   R cam still         shift 0.01% zoom -0.07% held 0.52
+10 14.86-17.70 len 2.84 EWS  R cam still         shift 0.10% zoom  0.00% held 0.35
+## KAM opm01_kameda 17.3-26.28 hit@20.15
+ 1  0.00- 0.55 len 0.55 FS   A cam travel        shift 0.47% zoom -0.00% held 0.00
+ 2  0.55- 2.05 len 1.50 CU   S cam travel        shift 0.14% zoom  0.00% held 0.00
+ 3  2.05- 2.80 len 0.75 CU   C cam still         shift 0.00% zoom  0.00% held 0.13
+ 4  2.80- 4.30 len 1.50 MS   C cam zoom/push in  shift 0.55% zoom  0.13% held 0.03
+ 5  4.30- 5.47 len 1.17 WS   R cam travel        shift 1.75% zoom -0.03% held 0.00
+ 6  5.47- 8.98 len 3.51 EWS  R cam travel        shift 0.18% zoom -0.08% held 0.09
+## WALL opm12_imai 15.45-28.0 hit@17.3
+ 1  0.00- 1.32 len 1.32 MS   A cam travel        shift 0.63% zoom  0.08% held 0.03
+ 2  1.32- 2.19 len 0.88 MS   C cam travel        shift 0.34% zoom -0.00% held 0.00
+ 3  2.19- 3.11 len 0.92 MS   R cam still         shift 0.01% zoom -0.00% held 0.47
+ 4  3.11- 4.24 len 1.13 MS   R cam travel        shift 1.09% zoom -0.02% held 0.00
+ 5  4.24- 7.61 len 3.38 WS   R cam travel        shift 1.08% zoom  0.48% held 0.00
+ 6  7.61- 9.70 len 2.09 WS   R cam travel        shift 0.49% zoom  0.01% held 0.13
+ 7  9.70-10.45 len 0.75 WS   R cam still         shift 0.01% zoom -0.00% held 0.67
+ 8 10.45-12.55 len 2.10 FS   R cam still         shift 0.01% zoom  0.00% held 0.62
+## FMA fmab62 5.85-12.43 hit@10.55
+ 1  0.00- 0.78 len 0.78 CU   S cam still         shift 0.01% zoom -0.01% held 0.19
+ 2  0.78- 1.37 len 0.58 CU   S cam travel        shift 0.36% zoom -0.03% held 0.09
+ 3  1.37- 1.37 len 0.00 MS   S cam ?             shift  nan% zoom   nan% held 0.00
+ 4  1.37- 2.20 len 0.83 MS   S cam still         shift 0.01% zoom -0.01% held 0.24
+ 5  2.20- 3.24 len 1.04 WS   A cam zoom/pull out shift 0.20% zoom -0.31% held 0.14
+ 6  3.24- 3.78 len 0.54 WS   A cam ?             shift  nan% zoom   nan% held 0.00
+ 7  3.78- 4.74 len 0.96 CU   A cam travel        shift 0.79% zoom  0.02% held 0.00
+ 8  4.74- 5.58 len 0.83 MS   C cam travel        shift 0.75% zoom -0.02% held 0.00
+ 9  5.58- 5.79 len 0.21 CU   C cam travel        shift 3.74% zoom  0.06% held 0.00
+10  5.79- 6.58 len 0.79 FS   R cam travel        shift 2.00% zoom -0.02% held 0.00
+## BEAM fate_excal 0.0-17.14 hit@6.2
+ 1  0.00- 0.83 len 0.83 FS   S cam zoom/push in  shift 0.15% zoom  0.21% held 0.53
+ 2  0.83- 1.67 len 0.83 FS   S cam travel        shift 1.02% zoom  0.00% held 0.00
+ 3  1.67- 2.59 len 0.92 WS   S cam travel        shift 1.07% zoom -0.26% held 0.00
+ 4  2.59- 3.92 len 1.33 MS   A cam zoom/pull out shift 0.39% zoom -0.48% held 0.00
+ 5  3.92- 5.34 len 1.42 WS   S cam zoom/push in  shift 0.32% zoom  1.40% held 0.00
+ 6  5.34- 6.13 len 0.79 MS   A cam still         shift 0.05% zoom  0.01% held 0.00
+ 7  6.13- 9.63 len 3.50 WS   C cam travel        shift 0.33% zoom  0.00% held 0.00
+ 8  9.63-10.93 len 1.29 CU   C cam still         shift 0.01% zoom  0.01% held 0.00
+ 9 10.93-11.80 len 0.88 MS   C cam zoom/pull out shift 0.06% zoom -0.25% held 0.06
+10 11.80-12.47 len 0.67 WS   S cam zoom/pull out shift 0.06% zoom -0.28% held 0.31
+11 12.47-14.39 len 1.92 WS   A cam travel        shift 0.15% zoom  0.11% held 0.07
+12 14.39-15.52 len 1.13 EWS  R cam zoom/pull out shift 0.19% zoom -0.18% held 0.38
+13 15.52-17.14 len 1.62 EWS  R cam zoom/pull out shift 0.49% zoom -0.52% held 0.00
+## BOW fate_beam12 10.6-15.31 hit@13.55
+ 1  0.00- 0.95 len 0.95 FS   S cam still         shift 0.00% zoom -0.00% held 0.75
+ 2  0.95- 2.20 len 1.25 EWS  S cam zoom/pull out shift 0.38% zoom -0.97% held 0.48
+ 3  2.20- 2.79 len 0.58 CU   S cam travel        shift 1.03% zoom -1.35% held 0.00
+ 4  2.79- 4.71 len 1.92 WS   C cam travel        shift 1.78% zoom -0.02% held 0.00
+## AOT aot_levi 37.87-49.2 hit@42.4
+ 1  0.00- 0.75 len 0.75 WS   S cam still         shift 0.02% zoom -0.05% held 0.00
+ 2  0.75- 1.17 len 0.42 WS   A cam travel        shift 2.47% zoom -0.94% held 0.00
+ 3  1.17- 1.63 len 0.46 CU   A cam travel        shift 5.34% zoom -3.99% held 0.00
+ 4  1.63- 2.67 len 1.04 WS   C cam zoom/pull out shift 0.30% zoom -0.19% held 0.00
+ 5  2.67- 3.30 len 0.63 CU   R cam travel        shift 1.05% zoom  0.00% held 0.08
+ 6  3.30- 4.51 len 1.21 MS   S cam travel        shift 0.20% zoom -0.01% held 0.12
+ 7  4.51- 5.92 len 1.42 WS   C cam zoom/pull out shift 0.46% zoom -0.20% held 0.00
+ 8  5.92- 6.80 len 0.88 CU   C cam travel        shift 0.98% zoom  0.01% held 0.00
+ 9  6.80- 7.59 len 0.79 WS   C cam travel        shift 1.78% zoom  0.43% held 0.00
+10  7.59- 7.97 len 0.38 CU   C cam travel        shift 0.36% zoom  0.01% held 0.00
+11  7.97- 8.43 len 0.46 WS   C cam travel        shift 1.05% zoom  1.11% held 0.00
+12  8.43- 8.76 len 0.33 CU   C cam zoom/push in  shift 0.30% zoom  0.27% held 0.00
+13  8.76- 9.26 len 0.50 MS   R cam still         shift 0.04% zoom -0.03% held 0.00
+14  9.26-10.05 len 0.79 CU   R cam travel        shift 4.17% zoom -2.47% held 0.00
+15 10.05-11.33 len 1.28 MS   R cam still         shift 0.10% zoom  0.01% held 0.00
+## VIN vinland09 13.97-22.45 hit@19.8
+ 1  0.00- 0.50 len 0.50 MS   S cam travel        shift 0.66% zoom  0.00% held 0.00
+ 2  0.50- 1.50 len 1.00 CU   S cam still         shift 0.06% zoom  0.03% held 0.43
+ 3  1.50- 1.67 len 0.17 CU   A cam ?             shift  nan% zoom   nan% held 0.00
+ 4  1.67- 4.55 len 2.88 MS   A cam still         shift 0.09% zoom  0.00% held 0.00
+ 5  4.55- 5.84 len 1.29 WS   A cam travel        shift 1.42% zoom  0.01% held 0.00
+ 6  5.84- 6.55 len 0.71 WS   C cam travel        shift 3.89% zoom  0.05% held 0.00
+ 7  6.55- 7.43 len 0.88 MCU  R cam still         shift 0.10% zoom  0.02% held 0.00
+ 8  7.43- 8.48 len 1.05 WS   R cam still         shift 0.06% zoom -0.00% held 0.36
+## DOM jjk_mahito 37.0-49.2 hit@45.9
+ 1  0.00- 0.79 len 0.79 CU   S cam travel        shift 0.27% zoom -0.01% held 0.00
+ 2  0.79- 3.71 len 2.92 MS   S cam still         shift 0.00% zoom -0.00% held 0.51
+ 3  3.71- 6.17 len 2.46 MS   S cam zoom/push in  shift 0.06% zoom  0.23% held 0.00
+ 4  6.17- 8.88 len 2.71 CU   S cam still         shift 0.11% zoom -0.04% held 0.18
+ 5  8.88-10.30 len 1.42 WS   C cam travel        shift 0.70% zoom -0.01% held 0.13
+ 6 10.30-12.20 len 1.90 MS   R cam travel        shift 2.40% zoom  0.00% held 0.00
+## HI3 hi3_cg 4.45-18.9 hit@14.65
+ 1  0.00- 1.38 len 1.38 CU   S cam still         shift 0.12% zoom  0.06% held 0.06
+ 2  1.38- 2.13 len 0.75 MS   S cam still         shift 0.02% zoom -0.01% held 0.00
+ 3  2.13- 2.92 len 0.79 WS   A cam zoom/pull out shift 0.05% zoom -0.89% held 0.06
+ 4  2.92- 4.80 len 1.88 WS   A cam zoom/pull out shift 0.03% zoom -0.18% held 0.00
+ 5  4.80- 6.80 len 2.00 WS   A cam still         shift 0.04% zoom  0.00% held 0.00
+ 6  6.80-10.09 len 3.29 EWS  A cam still         shift 0.00% zoom  0.00% held 0.66
+ 7 10.09-10.59 len 0.50 CU   C cam still         shift 0.00% zoom  0.00% held 0.22
+ 8 10.59-11.09 len 0.50 EWS  C cam travel        shift 0.16% zoom  0.01% held 0.33
+ 9 11.09-14.45 len 3.36 EWS  R cam travel        shift 1.70% zoom  0.07% held 0.05
+## HSR hsr_fight 23.9-43.45 hit@43.0
+ 1  0.00- 1.48 len 1.48 CU   S cam travel        shift 0.29% zoom  0.00% held 0.00
+ 2  1.48- 2.48 len 1.00 CU   S cam travel        shift 0.22% zoom  0.01% held 0.00
+ 3  2.48- 3.89 len 1.42 MS   S cam still         shift 0.00% zoom -0.00% held 0.39
+ 4  3.89- 5.98 len 2.08 MS   S cam still         shift 0.04% zoom  0.00% held 0.26
+ 5  5.98- 7.23 len 1.25 CU   S cam still         shift 0.00% zoom -0.00% held 0.30
+ 6  7.23- 8.10 len 0.88 WS   S cam still         shift 0.03% zoom -0.05% held 0.00
+ 7  8.10- 9.77 len 1.67 CU   S cam still         shift 0.02% zoom  0.02% held 0.51
+ 8  9.77-13.23 len 3.46 WS   A cam still         shift 0.02% zoom -0.09% held 0.20
+ 9 13.23-17.35 len 4.12 CU   A cam still         shift 0.00% zoom  0.00% held 0.58
+10 17.35-19.55 len 2.20 WS   C cam still         shift 0.00% zoom -0.00% held 0.10
+## RED jjk_domain 24.15-43.5 hit@39.3
+ 1  0.00- 4.04 len 4.04 MS   S cam still         shift 0.00% zoom  0.05% held 0.99
+ 2  4.04- 8.59 len 4.55 MS   S cam still         shift 0.01% zoom  0.04% held 0.03
+ 3  8.59-13.10 len 4.50 CU   S cam still         shift 0.12% zoom  0.00% held 0.05
+ 4 13.10-15.35 len 2.25 EWS  A cam travel        shift 0.51% zoom  0.12% held 0.00
+ 5 15.35-15.85 len 0.50 CU   C cam travel        shift 0.92% zoom  0.04% held 0.00
+ 6 15.85-18.02 len 2.17 CU   C cam travel        shift 6.79% zoom -0.04% held 0.14
+ 7 18.02-19.35 len 1.33 WS   R cam travel        shift 2.98% zoom -1.33% held 0.14
+
+SHOTS 136 median 1.0427083333333318 mean 1.3856464460784315 min 0.0 max 4.546208333333336 p25 0.7505625 p75 1.8754651521381573
+S shots 47 median len 0.95
+A shots 29 median len 1.13
+C shots 29 median len 0.88
+R shots 31 median len 1.21
+cam share by shots Counter({'travel': 64, 'still': 46, 'zoom/pull out': 11, 'zoom/push in': 8, '?': 7})
+cam share by time {'zoom/push in': 0.05, 'travel': 0.42, 'still': 0.44, '?': 0.01, 'zoom/pull out': 0.07}
+sizes Counter({'CU': 41, 'WS': 41, 'MS': 33, 'EWS': 10, 'FS': 9, 'MCU': 2})
+
+per sequence: dur, shots, median len, share before/at/after contact-time, share by phase S A C R, hit time share
+BF     12.6s 12 med 0.88 min 0.33 before 0.58 after 0.42 | S 0.18 A 0.40 C 0.33 R 0.10 | cut->hit 0.00s hit->cut 0.87s
+ZEN    10.7s  9 med 1.08 min 0.21 before 0.60 after 0.40 | S 0.35 A 0.25 C 0.02 R 0.38 | cut->hit 1.11s hit->cut 0.02s
+HIN    12.1s  9 med 1.21 min 0.21 before 0.45 after 0.55 | S 0.26 A 0.20 C 0.17 R 0.37 | cut->hit 0.82s hit->cut 0.10s
+VAC    17.7s 10 med 1.27 min 0.25 before 0.24 after 0.76 | S 0.22 A 0.00 C 0.08 R 0.71 | cut->hit 0.35s hit->cut 0.98s
+KAM     9.0s  6 med 1.33 min 0.55 before 0.32 after 0.68 | S 0.17 A 0.06 C 0.25 R 0.52 | cut->hit 0.05s hit->cut 1.45s
+WALL   12.6s  8 med 1.22 min 0.75 before 0.15 after 0.85 | S 0.00 A 0.10 C 0.07 R 0.83 | cut->hit 0.53s hit->cut 0.34s
+FMA     6.6s 10 med 0.79 min 0.00 before 0.71 after 0.29 | S 0.33 A 0.39 C 0.16 R 0.12 | cut->hit 0.92s hit->cut 0.04s
+BEAM   17.1s 13 med 1.13 min 0.67 before 0.36 after 0.64 | S 0.27 A 0.24 C 0.33 R 0.16 | cut->hit 0.07s hit->cut 3.43s
+BOW     4.7s  4 med 1.10 min 0.58 before 0.63 after 0.37 | S 0.59 A 0.00 C 0.41 R 0.00 | cut->hit 0.16s hit->cut 1.76s
+AOT    11.3s 15 med 0.75 min 0.33 before 0.40 after 0.60 | S 0.17 A 0.08 C 0.47 R 0.28 | cut->hit 0.02s hit->cut 1.39s
+VIN     8.5s  8 med 0.94 min 0.17 before 0.69 after 0.31 | S 0.18 A 0.51 C 0.08 R 0.23 | cut->hit 1.28s hit->cut 0.01s
+DOM    12.2s  6 med 2.18 min 0.79 before 0.73 after 0.27 | S 0.73 A 0.00 C 0.12 R 0.16 | cut->hit 0.02s hit->cut 1.40s
+HI3    14.4s  9 med 1.38 min 0.50 before 0.71 after 0.29 | S 0.15 A 0.55 C 0.07 R 0.23 | cut->hit 0.11s hit->cut 0.39s
+HSR    19.6s 10 med 1.57 min 0.88 before 0.98 after 0.02 | S 0.50 A 0.39 C 0.11 R 0.00 | cut->hit 1.75s hit->cut 0.45s
+RED    19.4s  7 med 2.25 min 0.50 before 0.78 after 0.22 | S 0.68 A 0.12 C 0.14 R 0.07 | cut->hit 2.05s hit->cut 0.20s
+median hit position 0.5956848030018761
+size steps at cuts Counter({2: 39, 0: 33, 4: 25, 3: 10, 1: 8, 5: 6}) first shot sizes Counter({'CU': 5, 'MS': 4, 'FS': 3, 'WS': 2, 'EWS': 1}) last shot sizes Counter({'WS': 6, 'EWS': 4, 'FS': 2, 'MS': 2, 'CU': 1})
+last shot len median 1.9185833333333324 cam Counter({'still': 7, 'travel': 6, 'zoom/push in': 1, 'zoom/pull out': 1})
+S still share 0.45
+A still share 0.24
+C still share 0.21
+R still share 0.39
+CLEAN shots 135 median 1.04 mean 1.4 p10 0.5 p25 0.75 p75 1.88 p90 2.97 max 4.55
+shots under 0.5s 13 under 1s 62 over 2s 26
