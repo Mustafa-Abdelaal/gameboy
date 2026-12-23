@@ -1,5 +1,7 @@
 # Posing: plain words to recipe numbers
 
+Opened by step 3. A word such as "crouch" or "claw" that is not below: [dictionary](dictionary.md).
+
 A key is `[time, x, y, z, "ease"]` in degrees; for `..._curl` it is `[time, value]`; for
 `..._pos` / `..._FootPos` it is in metres. Numbers **replace** the standing pose, they are not
 added to it. `L_` is the character's left, `R_` the right.
@@ -8,7 +10,7 @@ Standing pose for the arms: `R_UpperArm -4,0,54`, `L_UpperArm -4,0,-54`, both `L
 curl `0.25`.
 
 A hand that must be at a particular spot (grip, sheath, face, clothes): do not use these arm
-tables; place it by position, see [hands-and-weapons](hands-and-weapons.md).
+tables; place it by position, see [weapons](weapons.md).
 
 ## Upper arm (N = how many degrees up from hanging)
 
@@ -37,7 +39,10 @@ Example: right arm straight ahead (N = 90): `-37, 88, 0`. Right arm high overhea
 | step forward / back | `FootPos z` plus / minus (0.25 a step) |
 | feet wider | `L_FootPos x` plus, `R_FootPos x` minus |
 | foot turned out | `L_Foot y` plus, `R_Foot y` minus |
-| fingers | curl `0.9-1.0` fist or weapon grip, `0.6` drawing, `0.3` relaxed, `0.05` open |
+| fingers | curl `0.9` fist, `0.7-0.75` weapon grip, `0.25` relaxed, `0.05` open |
+
+The **ease** word says how the body arrives at that key: `in` for a strike, `out` for a wind-up or
+follow-through, `inout` for the rest. Not `linear`, not `hold`.
 
 Do not key knees: put the feet with `FootPos` and lower the hips; the knees bend by themselves.
 
@@ -58,9 +63,9 @@ x in `_pos`).
 
 Need a bigger turn than the back allows: add it to `Hips y`.
 
-## A good pose (guess, common animator advice)
+## A good pose (untested)
 
 - **Silhouette** (the pose as a solid black shape) is readable: arms away from the body.
 - **Line of action**: one smooth curve from head to foot, not a straight post.
-- Hips and shoulders tilt or turn opposite ways; weight mostly on one leg.
+- In an idle or victory pose, hips and shoulders tilt opposite ways, weight on one leg.
 - Head, chest and hips do not all face the same way.

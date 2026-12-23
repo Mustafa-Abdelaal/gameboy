@@ -1,0 +1,118 @@
+---
+name: describe-move
+description: Turn the owner's words about a move ("she flicks a spark and it pops", "like Acheron's skill") into a filled-in move form that animate-moves can build. For a strong model (Opus or Sonnet), not Haiku. Use when the owner describes a basic, light, heavy, follow-up or ally buff, names a scene or game to copy, or asks for ideas for a character's moves.
+---
+
+# describe-move
+
+The owner says a sentence. You make every decision and write them down as a **move form**, a small table of
+what each body part, effect and camera does at each moment. A small model then builds it with
+`animate-moves` and decides nothing. Whatever you leave vague, it will get wrong.
+
+Shared files, read when you need them. Never copy their lists into this skill or a form:
+
+- [form-lists](../animate-moves/references/form-lists.md): the rows and every allowed word. Always read this.
+- [dictionary](../animate-moves/references/dictionary.md): what the owner's words mean in form words.
+- [styles](../animate-moves/references/styles.md): how each game or show moves.
+- [timing](../animate-moves/references/timing.md): lengths per kind of move.
+- [two-bodies](../animate-moves/references/two-bodies.md): dodge, launch, fly, land, go home.
+- [effects](../animate-moves/references/effects.md), section 3: effect names. Section 4: camera names.
+
+Filled forms to start from: `pipeline/alice/forms/`, `docs/animation/examples/`.
+
+## 1. Normal move or ultimate?
+
+It is an **ultimate** if it needs 5 seconds or more, camera cuts, a changed arena, or the screen to itself.
+That is another skill: say so and stop. A normal move has small camera moves and no cuts; a heavy may have one
+stronger camera moment. It may also help an ally instead of hitting.
+
+The idea is too big for a normal move? Offer the cut version. Cut in this order: go home with a blink
+(`X_BLINK`), end while the enemy is still down, drop a missed swing. One main hit; a heavy may be a string of
+up to four beats.
+
+## 2. Ask little
+
+Decide the routine things yourself. Ask only what changes the move, at most three questions, in one message,
+each with your pick. Usually these are the ones worth asking:
+
+- Which kind of move is it, if he didn't say?
+- What must a viewer understand? ("I'd go for: she makes no effort at all.")
+- Which of two readings, when the sentence allows both?
+
+He offers a choice himself ("a vial, or a spellbook")? Pick one, and tell him which.
+
+**Say before he agrees** what the game cannot do yet: hiding the hero, moving a body along a curve, faces,
+hand shapes, props. Offer a version without it. A face is only 15 to 70 pixels tall in battle, so a move must
+read from the body.
+
+## 3. Study what he named
+
+- **A Star Rail character:** real motion we can measure. Look for the clip with `find` (section 5), or bring it
+  in with the `hsr-export` skill.
+- **Another 3D game:** good video for timing and poses. How:
+  `docs/research/animation/results/F06-studying-reference-video.md`.
+- **A drawn show:** take the order of beats, key poses and rough timing by eye. Its frames are not real
+  motion. Start with the style card.
+- Write in `REFERENCE` what you took from where. Not watched it? Write "from memory".
+
+## 4. Fill the form
+
+Save it as `pipeline/<id>/forms/<Name>.form.md`, with the name `<Hero>_<Kind>_<ShortName>`.
+
+1. **`MUST_READ_AS` first**, at most three points, then `MUST_NOT`. Feelings go there and in `FEEL`; every
+   other row is something you can see.
+2. **Frames.** Frame 0 is the hit, 60 frames a second. Start from the nearest pattern below.
+3. **Hero.** One leading limb per beat; say what the other hand does. Always a `wait` between `gather` and
+   `strike`. Left and right are the character's own.
+4. **Other body.** As carefully as the hero. Default: heavy hits launch high, light hits launch low, or not at
+   all for a small tap.
+5. **Contacts, places,** then the prop, effects, camera and loose parts. Effects are names from the shelf,
+   never numbers of your own. Check `content/presentation/fx_presets/` for what exists today.
+6. **Source clip**, the last field of each `A` row: a clip name, "recipe" (hand-written poses, only for a hand
+   gesture), or empty when `find` should choose.
+
+He gives frames at 30 a second? form-lists says how to convert them.
+
+### Patterns, in frames per beat (untested in our game)
+
+| Pattern | Beats |
+|---|---|
+| step and hit | gather 16, wait 6, strike 4, follow 7, hold 15, settle 26 |
+| leap and hit | gather 8, pounce 16, land 3, gather 20, wait 14, strike 5, follow 9, hold 28, home 54 |
+| flick or small cast | gather 13, wait 6, strike 4, follow 8, hold 13, settle 46 |
+| grow and send | cast 26, gather 9, wait 6, strike 4, follow 10, hold 37, gesture 38, settle 32 |
+| miss, miss, hit | strike 6, follow 14, strike 6, follow 14, gather 12, wait 8, strike 8 |
+| launch and chase | strike 8, follow 8, gather 8, rise 16, strike 6, air 10, fall 24, land 8, hold 30 |
+| vanish cut | draw 14, gather 12, wait 16, strike 6, vanish 6, land 10, hold 32, sheathe 30, home 54 |
+| help an ally | gather 16, wait 8, strike 6 (contact `release`), hold 24, settle 30; the ally: receive 12, power_up 40 (contact `give`) |
+
+"Miss, miss, hit" and "launch and chase" are middles: add the approach before and the way home after.
+
+### What a form cannot say
+
+- How a prop looks: it needs a picture or model. One per prop.
+- One prop that splits: name each part as its own prop.
+- A beam from a sigil: use the prop state `lock`.
+- Several enemies hit a moment apart: write it in `TARGET`.
+- A changed arena: a separate scene job. Tell the owner.
+
+## 5. Check the form
+
+```
+tools/anim/move.sh <id> form pipeline/<id>/forms/<Name>.form.md
+tools/anim/move.sh <id> find pipeline/<id>/forms/<Name>.form.md
+```
+
+- Fix until there is no `FAIL`. Each `WARN`: fix it, or know why you keep it.
+- `find` says `NOTHING FITS` for a beat: first try a neighbour verb, way or height that still reads the
+  same, at most two such changes per beat. Then a recipe if it is a hand gesture. Else tell the owner that
+  motion is missing. Known gaps: open-hand swipes while running, a launch with a punch in the air.
+- Read the pose sentences alone, as a stranger. Can you act it out without guessing? If not, rewrite.
+
+## 6. Show the owner
+
+Plain words, no frame lists: the move in three or four sentences, its length, what you chose for him, what
+is missing or needs game code. After his yes: "Use the animate-moves skill on `<form path>`."
+
+After the build, compare the pictures with `MUST_READ_AS`. Something missing: change the form, not the build.
+You check that it reads; only the owner judges how it feels.

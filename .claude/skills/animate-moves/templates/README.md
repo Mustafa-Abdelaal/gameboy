@@ -9,13 +9,13 @@ Eight ready-made recipes (a recipe is one small JSON file that describes one ani
    `assets/characters/`). Only that character gets it.
 2. Change the `"name"` line to `<Name>`. A name equal to a shared recipe (`Slash`, `Idle`, ...)
    replaces the shared one for this character.
-3. Build into a scratch library, check, look (never overwrite a committed `.res`):
+3. Build, check and look with the one safe command. It saves nothing until you run `keep`:
 
 ```
-tools/godot.sh headless --script res://tools/anim/build_library.gd -- --model res://assets/characters/<id>/<id>_model.tscn --out res://pipeline/<id>/work/test.res --recipes <Name>
-tools/godot.sh headless --script res://tools/anim/qa_library.gd -- --model res://assets/characters/<id>/<id>_model.tscn --lib res://pipeline/<id>/work/test.res
-tools/anim/sheet.sh res://assets/characters/<id>/<id>_model.tscn res://pipeline/<id>/work/test.res <Name> /tmp/<Name>.png 8 front,side --from=0 --to=1.2
+tools/anim/move.sh <id> try <Name> --moment <moment>
 ```
+
+Never run `build_library.gd` by hand: on a character that already has clips it can delete them.
 
 Speed numbers (compare with `docs/research/animation/first-pass/our-clips-measured.md`):
 `tools/godot.sh headless --script res://tools/anim/measure_clips.gd -- --model=<scene> --lib=<library.res>`
