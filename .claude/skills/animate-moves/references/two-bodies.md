@@ -58,12 +58,12 @@ Starts at the contact frame. Copy the freeze into the `C` row.
 | `H_LAUNCH_LOW` | small uppercut | 12 | launch 12, hang 24, tumble 10 | 0.35 BH | back 0.15 BH | 40 degrees |
 | `H_LAUNCH_HIGH` | big kick upward | 12 | launch 12, hang 20, hang 20, tumble 12 | 0.9 BH (untested) | back 0.25 BH | 60 degrees |
 | `H_AIRHIT` | an enemy already in the air | 16 | jolt 16, hang 20 | dips 0.04 BH in 3 frames, then up 0.05 | back 0.08 BH | 18 degrees more |
-| `H_BLAST` | the finishing hit | 16 | fly 36, tumble 10 | 0.3 BH above the hit, 1.2 BH at most | 3 BH back | flat, 90 degrees |
+| `H_BLAST` | the finishing hit | 16 | fly 36, tumble 10 | 0.3 BH above the hit, 1.2 BH at most | 4 BH back | flat, 90 degrees |
 | `H_SWEEP` | a leg sweep | 12 | launch 12, tumble 12 | 0.2 BH | 1 BH (untested) | flat (untested) |
 
 - Going up is fast then slowing; the hang is almost still; coming down is slow then very fast.
-- `H_BLAST`: 60% of the way in the first 12 frames, 25% in the next 24, the rest in the fall. The study
-  says 4 BH; that breaks the checker's limit of 0.30 m a frame, so 3 BH here.
+- `H_BLAST`: 60% of the way in the first 12 frames, 25% in the next 24, the rest in the fall. The checker
+  allows 0.45 m a frame inside launch, fly and tumble rows, and 0.30 everywhere else.
 - `H_LAUNCH_LOW` was measured with 8 frames up and 30 of hang; the form allows 12 at least and 24 at most.
 - An air hit needs the enemy in a `hang` row, at least 20 frames after the launch. End the hang row there.
 - Never above 1.2 BH: higher, the enemy leaves the picture.

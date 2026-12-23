@@ -5,15 +5,14 @@ description: Build a character's move from a filled-in move form (pipeline/<id>/
 
 # animate-moves
 
-You turn one **move form** into a finished animation. The form holds every decision. Do the steps in order,
-one move at a time. **Never invent a number**: copy it from the form, a command or the file a step names.
+You turn one **move form** into an animation. The form holds every decision. Do the steps in order. **Never invent a number**: copy it from the form, a command or the file a step names.
 
 ## Words
 
 - **Clip**: one saved animation. **Beat**: one `A` row of the form (gather, wait, strike...).
 - **Join file**: `pipeline/<id>/recipes/<Name>.move.json`, which plays pieces of clips in a row.
 - **Part**: one piece in it. **Blend**: the smooth change into the next part. **Pop**: a visible jump.
-- **Recipe**: a small file of hand-written poses, `pipeline/<id>/recipes/<Name>_hand.json`.
+- **Recipe**: a small file of poses, `pipeline/<id>/recipes/<Name>_hand.json`.
 - **Timeline**: the file that fires effects, sound and camera. **Skin**: `content/skins/<id>_default.tres`.
 - **Needs game code**: the game cannot do this yet. Report the row and go on.
 - `<id>` is the character's folder name. `<Name>` is the form's `MOVE:` line. `<moment>` is its `KIND:` line
@@ -29,7 +28,7 @@ No form, but an idle or a victory pose: open [idle](references/idle.md) instead 
 - Never touch anything named `kiana`, a template, `tools/anim/recipes/` or another character's files.
   Never change the form, commit, or push.
 - Never type an effect size, colour or strength. Never decide left or right from a picture.
-- Never write a whole attack by hand. Hand poses are for gestures and single held poses.
+- Never write a whole attack by hand.
 
 ## Step 1. Check the form
 
@@ -60,8 +59,8 @@ For each `A` row, use the **first** line of this table that is true:
 | its last field names a clip | that clip |
 | the character is Gintoki and [gintoki-formulas](references/gintoki-formulas.md) has this move | that formula |
 | `find` gave clips, and one is the clip the beat before it uses | that one |
-| `find` gave clips | number 1. Gintoki: skip the "Do not use" list in [real-clips](references/real-clips.md) |
-| `NOTHING FITS`, and the lead is a hand or finger, and the verb is `gather`, `strike`, `toss`, `follow` or `gesture`, and `WEAPON` is none | a recipe: step 3 |
+| `find` gave clips | number 1, or the next one that is right. Gintoki: skip the "Do not use" list in [real-clips](references/real-clips.md) |
+| `NOTHING FITS`, and the lead is a hand or finger, or the verb is `cast`, and `WEAPON` is none | a recipe: step 3 |
 | `NOTHING FITS`, anything else | stop. Report the row and "no clip fits" |
 
 `move.sh` later says a clip is not found: it belongs to another hero. Take the next one. None left: stop,
@@ -74,9 +73,8 @@ works. The names: [two-bodies](references/two-bodies.md).
 
 ## Step 3. Only if a beat needs a recipe
 
-Open [gestures](references/gestures.md) and copy its nearest block. Put all recipe beats that follow
-each other in **one** recipe named `<Name>_hand`. A weapon in the hand: also open
-[weapons](references/weapons.md). Turning words into numbers: [posing](references/posing.md).
+`plan` writes it, named `<Name>_hand`. [gestures](references/gestures.md) lists what it knows.
+A weapon in the hand: also [weapons](references/weapons.md).
 
 ## Step 4. Plan
 
@@ -84,20 +82,25 @@ each other in **one** recipe named `<Name>_hand`. A weapon in the hand: also ope
 tools/anim/move.sh <id> plan pipeline/<id>/forms/<Name>.form.md
 ```
 
-It writes the join file and prints the effect and sound frames. **Keep that printout for step 8.**
+It takes clip 1 of `find` for each beat. You picked another: add `--pick 2=3` (beat 2 of `find`, its
+clip 3), once per beat. `--pick 2=recipe` makes a recipe.
+
+It writes the join file and recipes, and prints the effect and sound frames. **Keep that printout for
+step 8.** `MISSING`: stop, report "gesture missing". `KEPT`: an older file stayed.
+New pick since? Copy the printed `parts` into the join file.
 Open the join file and check each part against this list. Change only what breaks a line:
 
 1. The first and last parts are the idle clip.
-2. `clip` is the one you picked in step 2. All recipe beats together are one part, `<Name>_hand`, no `speed`.
+2. `clip` is the one you picked in step 2. Recipe parts have no `speed`; keep their `"legs"`.
 3. `speed` is 0.85 to 1.3. Two exceptions: a `wait` or `hold` part is 0.3 to 0.4, and the strike part of
    a recorded free clip (`Stock_`, `Mix_`) is 3 (2.5 to 4 allowed, untested).
-4. No `hold` value. A frozen body looks dead; the slow part of line 3 drifts a little instead.
+4. No `hold` value: a frozen body looks dead. Use the slow part of line 3.
 5. `blend` is on the list in [joining](references/joining.md). Two pieces of the same clip: about `0`.
 6. Swords are taken out or put away in that blend: `"swap": true`.
 
 A Gintoki formula replaces the whole `parts` list and keeps its own numbers.
 
-A command stops with an error not named on this page: report its last 5 lines and stop.
+An error not named on this page: report its last 5 lines and stop.
 
 ## Step 5. Try
 
@@ -105,8 +108,9 @@ A command stops with an error not named on this page: report its last 5 lines an
 tools/anim/move.sh <id> try <Name> --moment <moment>
 ```
 
-It takes 3 to 6 minutes: use a Bash timeout of 600000. It prints `PASS` or `FAIL`, `FIX` lines (must fix),
-`LOOK` lines (check in the pictures), the length, and two picture paths.
+It takes about 1 minute: use a Bash timeout of 600000. It prints `PASS` or `FAIL`, `FIX` lines (must fix),
+`LOOK` lines (check in the pictures), the length, the pose at the
+end of each beat, and two or three picture paths.
 
 After a `FAIL`, fix **the first `FIX` line only**, then try again. That is one **fix round**. You have 3.
 Keep a copy of the join file before each round; go back to it if the round makes things worse.
@@ -117,7 +121,6 @@ Keep a copy of the join file before each round; go back to it if the round makes
 | "strike too slow" | strike part `speed` +0.2 for a game clip (at most 1.3), +0.5 for a recorded one (at most 4) |
 | "no wind-up" | start the gather part 0.1 s earlier in its clip |
 | "not a recipe", clip not found | spelling; if right, use the next clip `find` gave for that beat |
-| "both ... exist" | rename the recipe to `<Name>_hand.json` |
 | memory, or exit code 2 | wait for other work to end, run it once more, then report |
 | body, foot, elbow, knee, wrist, or anything else | [symptoms](references/symptoms.md); not there: stop, report the line |
 
@@ -126,7 +129,7 @@ change `to` of the settle part, never the strike.
 
 ## Step 6. Look
 
-Open **both** pictures with Read, after every try. In each, the top row is the front, the bottom row the
+Open **all** pictures with Read, after every try. In each, the top row is the front, the bottom row the
 side. Write one line per row: where the hands are and what changes. Then answer yes or no:
 
 1. Does it start and end standing like the idle?
@@ -142,15 +145,15 @@ Any "no": find it in [symptoms](references/symptoms.md) and use one fix round. A
 
 ## Step 7. Keep it, then check the hit
 
-Only after `PASS` and seven good answers:
+After `PASS` and seven good answers:
 
 ```
 tools/anim/move.sh <id> keep <Name>
 tools/anim/detect_hits.sh assets/characters/<id>/<id>_model.tscn <Name> --lib=assets/characters/<id>/<id>_anims.res
 ```
 
-`keep` prints lines for the skin: change only those lines. `detect_hits.sh` prints when the limb
-stops, in seconds. Work out the planned time: (frame of the `C` row minus first `A` frame) / 60.
+`keep` prints lines for the skin: change only those. `detect_hits.sh` prints when the limb
+stops, in seconds. The planned time: (frame of the `C` row minus first `A` frame) / 60.
 Use the `C` row with kind `release` if there is one, else `hit`.
 
 - Within 0.03 s: good. If not: change `to` of the gather part by the difference, then steps 5 to 7 again.
@@ -158,15 +161,17 @@ Use the `C` row with kind `release` if there is one, else `hit`.
 - A small finger or wrist move may print nothing. Write "not measured" in the report.
 - Never add `--write`.
 
+Then `tools/anim/move.sh <id> reindex`: `find` can then offer `custom/<Name>`.
+
 ## Step 8. Effects, sound, camera, face, props
 
-Open [effects](references/effects.md) and follow it, with the frames `plan` printed. Rows it calls "needs game code" go in the report, not in a file. Then run:
+Open [effects](references/effects.md) and follow it, with the frames `plan` printed. "Needs game code" rows go in the report. Then run:
 
 ```
 tools/godot.sh headless --script res://tools/validate_content.gd
 ```
 
-It must end without errors. An error names the file you just wrote: correct it.
+It must end without errors. An error names your file: correct it.
 
 ## Step 9. Report, then stop
 
@@ -177,4 +182,4 @@ It must end without errors. An error names the file you just wrote: correct it.
 End with: "Watch it with `tools/viewer.sh <id>`, Animations tab." The main session runs
 `tools/verify.sh`, not you.
 
-A step is unclear? One whole move, form to report: [worked-example](references/worked-example.md).
+One whole move, form to report: [worked-example](references/worked-example.md).

@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""tools/anim/move.sh: try one move safely, then keep it.
+"""tools/anim/move.sh: from a filled move form to a clip in the game.
 
+  move.sh <id> form <form>                    check the form; <form> is pipeline/<id>/forms/<Name>.form.md
+  move.sh <id> find <form>                    up to three clips for every beat, or NOTHING FITS
+  move.sh <id> plan <form>                    write the join file, print the frames for effects and sound
+                                              (--pick 2=3: for beat 2 use clip 3; --pick 2=recipe; --force: write over)
   move.sh <id> try <Name> --moment <moment>   check and picture it; writes only in pipeline/<id>/work/
   move.sh <id> keep <Name>                    put the tried clip into the character's library
+  move.sh <id> reindex                        let `find` know the clips this character has kept
 
 <Name> is pipeline/<id>/recipes/<Name>.json (a recipe) or <Name>.move.json (parts joined together).
 Exit code: 0 PASS, 1 FAIL, 2 could not run.
@@ -14,14 +19,21 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_form  # noqa: E402
+import find_clip  # noqa: E402
+import index_own  # noqa: E402
 import lint_recipe  # noqa: E402
+import move_checks  # noqa: E402
+import plan_move  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MIN_FREE_MB = 2000
 MOVE_KEYS = {"parts", "blend", "loop", "hold_end"}
-PART_KEYS = {"clip", "from", "to", "speed", "hold", "blend", "swap"}
+PART_KEYS = {"clip", "from", "to", "speed", "hold", "blend", "swap", "drift", "legs"}
+LIBRARIES = {"imported": "_imported.res", "custom": "_anims.res"}    # what comes before the / in a part's clip
 # QA message -> what to do about it
 QA_FIXES = (
     ("inside", "move that hand out (offset z +0.05; right hand x minus, left hand x plus) or turn that UpperArm out."),
@@ -31,8 +43,6 @@ QA_FIXES = (
     ("knee bends backwards", "move that FootPos closer to the body."),
     ("bend", "use smaller Spine / Chest / Neck / Head numbers."),
     ("loop does not close", "make the last key equal the first key."),
-    ("fast", "look at that moment in the zoomed picture; if it jumps, put those keys further apart."),
-    ("pop", "put the keys around that time further apart."),
 )
 
 
@@ -101,14 +111,19 @@ def load_move(cid, name):
                    "the file may have %s." % (name, ", ".join(sorted(PART_KEYS - {"clip"})), ", ".join(sorted(MOVE_KEYS))))
     recipes = {}
     for p in parts:
-        if not p["clip"].startswith("imported/"):
+        if p["clip"] == "custom/" + name:
+            raise Stop("part %r is this move itself. Fix: use the clips it was made from." % p["clip"])
+        if p["clip"].split("/")[0] not in LIBRARIES:
             path = recipe_path(cid, p["clip"])
             if not path:
-                raise Stop("part %r is not a recipe. Fix: a part is a recipe name or imported/<clip name>." % p["clip"])
+                raise Stop("part %r is not a recipe. Fix: a part is a recipe name, imported/<clip name> or custom/<kept clip name>." % p["clip"])
             recipes[p["clip"]] = path
+        if "legs" in p and (p["clip"] not in recipes or p["legs"].split("/")[0] not in LIBRARIES):
+            raise Stop('"legs" on part %r. Fix: only a recipe part takes "legs", and it is written imported/<idle clip>.' % p["clip"])
     files += sorted(recipes.values())
-    if any(p["clip"].startswith("imported/") for p in parts):
-        files.append(os.path.join(ROOT, "assets/characters", cid, cid + "_imported.res"))
+    for kind, end in LIBRARIES.items():
+        if any(c.startswith(kind + "/") for p in parts for c in (p["clip"], p.get("legs", ""))):
+            files.append(os.path.join(ROOT, "assets/characters", cid, cid + end))
     return move, files, recipes
 
 
@@ -153,18 +168,23 @@ def build(cid, name, move, recipes, work, problems):
         if code != 0 or not os.path.exists(parts_lib):
             tail = [x for x in out.splitlines() if x.startswith(("build_library", "ERROR", "usage"))]
             raise Stop("the build failed: %s" % " | ".join(tail[:4] or out.splitlines()[-4:]))
-    spec = {"name": name, "loop": move.get("loop", False), "parts": []}
+    spec = {"name": name, "loop": move.get("loop", False), "drift_speed": find_clip.LIMITS["join"]["drift_speed"], "parts": []}
     if "blend" in move:
         spec["blend"] = move["blend"]
     for p in move["parts"]:
         clip = p["clip"]
-        real = clip.startswith("imported/")
-        lib = "res://assets/characters/%s/%s_imported.res" % (cid, cid) if real else res(parts_lib)
-        spec["parts"].append(dict(p, clip=clip.split("/", 1)[1] if real else clip, lib=lib))
+        end = LIBRARIES.get(clip.split("/")[0])
+        lib = "res://assets/characters/%s/%s%s" % (cid, cid, end) if end else res(parts_lib)
+        part = dict(p, clip=clip.split("/", 1)[1] if end else clip, lib=lib, real=bool(end))
+        if "legs" in p:
+            kind, part["legs"] = p["legs"].split("/", 1)
+            part["legs_lib"] = "res://assets/characters/%s/%s%s" % (cid, cid, LIBRARIES[kind])
+        spec["parts"].append(part)
     spec_file = os.path.join(work, "spec.json")
     with open(spec_file, "w") as f:
         json.dump(spec, f)
-    code, out = godot("move_clip.gd", "--mode=make", "--model=" + model, "--spec=" + res(spec_file), "--out=" + res(out_lib))
+    dump = os.path.join(work, "motion.json")
+    code, out = godot("move_clip.gd", "--mode=make", "--model=" + model, "--spec=" + res(spec_file), "--out=" + res(out_lib), "--dump=" + res(dump))
     fastest = length = None
     spans = []
     for line in out.splitlines():
@@ -182,7 +202,7 @@ def build(cid, name, move, recipes, work, problems):
         if any(level == "FAIL" for level, _ in problems):
             return None
         raise Stop("the clip was not made: %s" % " | ".join(out.splitlines()[-5:]))
-    return out_lib, fastest or 0.0, length, spans
+    return out_lib, fastest or 0.0, length, spans, read_json(dump)
 
 
 def qa(cid, name, lib, spans, problems):
@@ -192,7 +212,7 @@ def qa(cid, name, lib, spans, problems):
         raise Stop("the number check did not finish: %s" % " | ".join(out.splitlines()[-5:]))
     for line in out.splitlines():
         m = re.match(r"(FAIL|WARN)\s+%s\s+(.*)" % re.escape(name), line)
-        if m:
+        if m and not m.group(2).startswith(("pop:", "very fast move:")):    # move_checks.py looks for jumps
             level, text = m.group(1), m.group(2)
             fix = next((f for key, f in QA_FIXES if key in text), "look at that moment in the pictures.")
             when = re.search(r"at (\d+\.\d+)s\)", text)
@@ -207,20 +227,34 @@ def qa(cid, name, lib, spans, problems):
             problems.append((level, text + "  Fix: " + fix))
 
 
-def pictures(cid, name, lib, work, fastest, length):
+def hand_span(recipes, spans, fastest):
+    """-> (bone, from, to) for the close-up of the hand, or None when no recipe shapes the fingers. The recipe with the strike goes first."""
+    for a, b, _, _, clip in sorted(spans, key=lambda s: not s[0] - 0.1 <= fastest <= s[1]):
+        r = read_json(recipes[clip]) if clip in recipes else {}
+        hands = [side for side in ("L", "R") if side + "_hand_shape" in r.get("keys", {})]
+        if hands:
+            left = r.get("side") == "left" if len(hands) == 2 else hands == ["L"]
+            return ("LeftHand" if left else "RightHand", max(0.0, a - 0.1), min(b, a + 0.4))
+    return None
+
+
+def pictures(cid, name, lib, work, fastest, length, hand=None):
     full = os.path.join(work, name + "_full.png")
     zoom = os.path.join(work, name + "_fast.png")
     lo = max(0.0, min(fastest - 0.25, length - 0.4))
-    for path, frames, extra in ((full, 12 if length > 2.0 else 8, []),
-                                (zoom, 8, ["--from=%.2f" % lo, "--to=%.2f" % min(length, lo + 0.4)])):
+    close = os.path.join(work, name + "_hand.png")
+    more = ["--out3=" + close, "--focus3=" + hand[0], "--from3=%.2f" % hand[1], "--to3=%.2f" % hand[2]] if hand else []
+    for path in (full, zoom, close):
         if os.path.exists(path):
             os.remove(path)
-        p = subprocess.run([os.path.join(ROOT, "tools/anim/sheet.sh"), "assets/characters/%s/%s_model.tscn" % (cid, cid),
-                            os.path.relpath(lib, ROOT), name, os.path.relpath(path, ROOT), str(frames), "front,side", *extra],
-                           cwd=ROOT, capture_output=True, text=True, errors="replace", timeout=600)
-        if not os.path.exists(path):
-            raise Stop("no picture was made: %s" % " | ".join((p.stdout + p.stderr).splitlines()[-4:]))
-    return full, zoom, lo, min(length, lo + 0.4)
+    # both pictures in one Godot start: loading the hero is the slow part
+    p = subprocess.run([os.path.join(ROOT, "tools/anim/sheet.sh"), "assets/characters/%s/%s_model.tscn" % (cid, cid),
+                        os.path.relpath(lib, ROOT), name, os.path.relpath(full, ROOT), str(12 if length > 2.0 else 8), "front,side",
+                        "--out2=" + zoom, "--frames2=8", "--from2=%.2f" % lo, "--to2=%.2f" % min(length, lo + 0.4), *more],
+                       cwd=ROOT, capture_output=True, text=True, errors="replace", timeout=600)
+    if not (os.path.exists(full) and os.path.exists(zoom) and (not hand or os.path.exists(close))):
+        raise Stop("no picture was made: %s" % " | ".join((p.stdout + p.stderr).splitlines()[-4:]))
+    return full, zoom, lo, min(length, lo + 0.4), close if hand else None
 
 
 def report(name, problems):
@@ -237,12 +271,89 @@ def report(name, problems):
     return not fails
 
 
+def load_form(cid, name):
+    """The form as (head, rows, lines of the check). name: a path or a move name."""
+    path = name if name.endswith(".md") else os.path.join("pipeline", cid, "forms", name + ".form.md")
+    path = path if os.path.isabs(path) or os.path.isfile(path) else os.path.join(ROOT, path)
+    if not os.path.isfile(path):
+        raise Stop("there is no form %s. Fix: check the spelling." % path)
+    blocks = check_form.forms(path)
+    if len(blocks) != 1:
+        raise Stop("%s must hold exactly one ```form block, it has %d." % (path, len(blocks)))
+    lines = check_form.check(blocks[0])
+    head, rows = check_form.parse(blocks[0]) if not any(x.startswith("FAIL") for x in lines) else ({}, {})
+    if head and head["MOVE"] != form_name(path):
+        lines.insert(0, "FAIL MOVE is %s, but the file is called %s.form.md. Fix: give both the same name." % (head["MOVE"], form_name(path)))
+    return head, rows, lines
+
+
+def form_name(path):
+    return re.sub(r"(\.form)?\.md$", "", os.path.basename(path))
+
+
+def other_entries(cid, name):
+    """The clip index without the kept version of this same move."""
+    return [e for e in find_clip.load_index(cid) if e["id"] != "%s/custom/%s" % (cid, name)]
+
+
+def do_form(cid, command, path, picks, force):
+    head, rows, lines = load_form(cid, path)
+    failed = any(x.startswith("FAIL") for x in lines)
+    if command == "form" or failed:
+        print("\n".join(lines))
+        if command != "form":
+            print("The form has a fault, so nothing was done. Fix the FAIL lines first.")
+        return 1 if failed else 0
+    name = form_name(path)
+    if command == "find":
+        print("\n".join(find_clip.say(rows, cid, head["WEAPON"], other_entries(cid, name))))
+        return 0
+    code, out = plan_move.plan(cid, name, head, rows, picks, force, other_entries(cid, name))
+    print("\n".join(out))
+    return code
+
+
+def do_reindex(cid):
+    lib = os.path.join(ROOT, "assets/characters", cid, cid + "_anims.res")
+    if not os.path.isfile(lib):
+        raise Stop("%s has no kept clips yet." % cid)
+    check_memory()
+    work = os.path.join(ROOT, "pipeline", cid, "work")
+    os.makedirs(work, exist_ok=True)
+    dump = os.path.join(work, "kept_motion.json")
+    if os.path.exists(dump):
+        os.remove(dump)
+    _, out = godot("move_clip.gd", "--mode=probe", "--model=res://assets/characters/%s/%s_model.tscn" % (cid, cid), "--lib=" + res(lib), "--dump=" + res(dump))
+    if not os.path.exists(dump):
+        raise Stop("the kept clips could not be read: %s" % " | ".join(out.splitlines()[-4:]))
+    entries = index_own.entries(cid, read_json(dump))
+    path = os.path.join(ROOT, "tools/anim/index", "own_%s.json" % cid)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("[\n" + ",\n".join(json.dumps(e) for e in entries) + "\n]\n")
+    os.remove(dump)
+    print("Indexed %d kept clips in %s. `find` offers them as custom/<name>." % (len(entries), path))
+    return 0
+
+
+def where_of(cid, name, spans):
+    """-> (what turns seconds into beats and parts, form frames of the hits)"""
+    if not os.path.isfile(os.path.join(ROOT, "pipeline", cid, "forms", name + ".form.md")):
+        return move_checks.Where(spans), []
+    _, rows, _ = load_form(cid, name)
+    if not rows:
+        return move_checks.Where(spans), []
+    return move_checks.Where(spans, find_clip.beats(rows)), [int(c[0]) for c in rows["C"]]
+
+
 def do_try(cid, name, moment, work):
+    began = time.time()
     stamp = os.path.join(work, "passed.json")
     if os.path.exists(stamp):
         os.remove(stamp)
     move, files, recipes = load_move(cid, name)
     problems = lint(move, recipes, moment)
+    spans = move_checks.rough_spans(move["parts"], {clip: float(read_json(path).get("length", 0)) for clip, path in recipes.items()}, move.get("blend", 0.15))
+    problems += move_checks.join_checks(move, where_of(cid, name, spans)[0] if spans else None)
     if any(level == "FAIL" for level, _ in problems):
         report(name, problems)
         print("Nothing was built. Fix the FIX lines and run try again.")
@@ -253,13 +364,25 @@ def do_try(cid, name, moment, work):
     if built is None:
         report(name, problems)
         return 1
-    lib, fastest, length, spans = built
+    lib, fastest, length, spans, motion = built
+    where, contacts = where_of(cid, name, spans)
+    found, poses = move_checks.motion_checks(motion, moment, where, contacts, move["parts"])
+    problems += found
     qa(cid, name, lib, spans, problems)
-    full, zoom, lo, hi = pictures(cid, name, lib, work, fastest, length)
+    hand = hand_span(recipes, spans, fastest)
+    full, zoom, lo, hi, close = pictures(cid, name, lib, work, fastest, length, hand)
     ok = report(name, problems)
-    print("Length %.2f s. Open BOTH pictures with Read (top row front, bottom row side):" % length)
+    if poses:
+        print("What the body does at the end of each beat (compare with the form):")
+        print("\n".join("  " + x for x in poses))
+        planned = (where.beats[-1]["b"] - where.first) / 60.0
+        if abs(length - planned) > planned * 0.1:
+            print("  The form asks for %.2f s, this is %.2f s. Fix: change 'to' of the last part." % (planned, length))
+    print("Took %.0f s. Length %.2f s. Open ALL pictures with Read (top row front, bottom row side):" % (time.time() - began, length))
     print("  whole move:            " + full)
     print("  fastest part %.2f-%.2f: %s" % (lo, hi, zoom))
+    if close:
+        print("  the hand    %.2f-%.2f: %s" % (hand[1], hand[2], close))
     if ok:
         with open(stamp, "w") as f:
             json.dump({"moment": moment, "files": files, "mark": mark, "lib": fingerprint([lib])}, f)
@@ -287,6 +410,7 @@ def do_keep(cid, name, work):
     print("\n".join(kept) or "\n".join(out.splitlines()[-5:]))
     if code != 0:
         return 1
+    print("To let `find` offer it for later moves: tools/anim/move.sh %s reindex" % cid)
     clip = '&"custom/%s"' % name
     moment = lint_recipe.ALIASES.get(s["moment"], s["moment"])
     print("Saved in %s. To make the game play it, edit content/skins/%s_default.tres (change only these lines):" % (into, cid))
@@ -308,24 +432,38 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="tools/anim/move.sh", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("id")
-    p.add_argument("command", choices=("try", "keep"))
-    p.add_argument("name")
-    p.add_argument("--moment", help=", ".join(lint_recipe.MOMENTS))
+    p.add_argument("command", choices=("form", "find", "plan", "try", "keep", "reindex"))
+    p.add_argument("name", nargs="?", default="")
+    p.add_argument("--moment", help=", ".join(lint_recipe.MOMENTS) + "; followup counts as light")
+    p.add_argument("--pick", action="append", default=[], metavar="BEAT=CLIP")
+    p.add_argument("--force", action="store_true")
     a = p.parse_args(argv)
     try:
-        if not re.fullmatch(r"[a-z0-9_]+", a.id) or not re.fullmatch(r"\w+", a.name):
-            raise Stop("id is lower case letters, numbers, _; Name is letters, numbers, _ (no .json).")
+        if not re.fullmatch(r"[a-z0-9_]+", a.id):
+            raise Stop("id is lower case letters, numbers, _.")
+        if a.command in ("form", "find", "plan"):
+            if not a.name:
+                raise Stop("%s needs the form: pipeline/%s/forms/<Name>.form.md" % (a.command, a.id))
+            if not all(re.fullmatch(r"\d+=(\d+|recipe)", x) for x in a.pick):
+                raise Stop("--pick is written like 2=3 (beat 2, clip 3 of find) or 2=recipe.")
+            picks = {int(x.split("=")[0]): x.split("=")[1] if x.endswith("recipe") else int(x.split("=")[1]) for x in a.pick}
+            return do_form(a.id, a.command, a.name, picks, a.force)
+        if a.command != "reindex" and not re.fullmatch(r"\w+", a.name):
+            raise Stop("Name is letters, numbers, _ (no .json).")
         if not os.path.isfile(os.path.join(ROOT, "assets/characters", a.id, a.id + "_model.tscn")):
             raise Stop("no assets/characters/%s/%s_model.tscn: the character has not been imported." % (a.id, a.id))
+        if a.command == "reindex":
+            return do_reindex(a.id)
         work = os.path.join(ROOT, "pipeline", a.id, "work", "try", a.name)
         os.makedirs(work, exist_ok=True)
         if a.command == "keep":
             return do_keep(a.id, a.name, work)
-        if lint_recipe.ALIASES.get(a.moment, a.moment) not in lint_recipe.MOMENTS:
+        moment = "light" if a.moment == "followup" else lint_recipe.ALIASES.get(a.moment, a.moment)
+        if moment not in lint_recipe.MOMENTS:
             raise Stop("try needs --moment, one of: %s" % ", ".join(lint_recipe.MOMENTS))
-        return do_try(a.id, a.name, lint_recipe.ALIASES.get(a.moment, a.moment), work)
+        return do_try(a.id, a.name, moment, work)
     except (Stop, subprocess.TimeoutExpired) as e:
-        print("FAIL  %s: %s" % (a.name, e))
+        print("FAIL  %s: %s" % (a.name or a.command, e))
         return 2
 
 

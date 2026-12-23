@@ -16,8 +16,17 @@ extends Resource
 ## The run is given up after this many seconds (a move that never ends).
 @export var max_seconds: float
 
-## Bone jump: a bone's local rotation turning more than this many degrees from one frame to the next is a snap.
-@export var max_bone_jump_degrees: float
+## Bone jump (tools/anim/bone_jumps.gd): one bone leaves its own smooth path. A fast turn alone is no jump.
+## Snap: a one-frame turn above these degrees AND this many times bigger than the frame before and after it.
+@export var jump_snap_degrees: float
+@export var jump_snap_ratio: float
+## Spike: out and back in two frames; the two turns together above these degrees AND this many times what is left of them.
+@export var jump_spike_degrees: float
+@export var jump_spike_ratio: float
+## Judged only while every other bone turns less than these degrees a frame, or less than this share of the jump, within this many frames.
+@export var jump_calm_degrees: float
+@export var jump_calm_share: float
+@export var jump_calm_frames: int
 ## How many of the worst bones the report lists.
 @export var jump_report_count: int
 
@@ -46,8 +55,10 @@ func validate() -> Array[String]:
 		out.append("motion limits %s: fps must be 1 or more, lead_frames 0 or more, jump_report_count 1 or more" % id)
 	if settle_seconds < 0.0 or max_seconds <= settle_seconds:
 		out.append("motion limits %s: settle_seconds cannot be negative and max_seconds must be above it" % id)
-	if max_bone_jump_degrees <= 0.0 or movement_epsilon_degrees <= 0.0:
-		out.append("motion limits %s: max_bone_jump_degrees and movement_epsilon_degrees must be above 0" % id)
+	if minf(minf(jump_snap_degrees, jump_spike_degrees), minf(jump_calm_degrees, movement_epsilon_degrees)) <= 0.0:
+		out.append("motion limits %s: jump_snap_degrees, jump_spike_degrees, jump_calm_degrees and movement_epsilon_degrees must be above 0" % id)
+	if jump_snap_ratio <= 1.0 or jump_spike_ratio <= 1.0 or jump_calm_share < 0.0 or jump_calm_frames < 0:
+		out.append("motion limits %s: jump_snap_ratio and jump_spike_ratio must be above 1, jump_calm_share and jump_calm_frames 0 or more" % id)
 	if foot_floor_margin_m <= 0.0 or max_foot_slide_mps <= 0.0 or slide_min_seconds < 0.0:
 		out.append("motion limits %s: foot_floor_margin_m and max_foot_slide_mps must be above 0, slide_min_seconds 0 or more" % id)
 	if max_inside_depth_m <= 0.0 or max_home_distance_m <= 0.0:

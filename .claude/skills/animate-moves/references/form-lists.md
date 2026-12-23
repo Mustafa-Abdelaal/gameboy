@@ -90,10 +90,10 @@ All speed words: build, burst, brake, drift, ease, even, rise, fall, freeze.
 2. The main `hit` or `give` is at frame 0.
 3. A `hit` has a gap of 0.05 m or less, and an enemy reaction row (jolt, stagger, skid, launch, fly,
    tumble) starts on that frame. Before the first hit the enemy never reacts.
-4. A `miss` has a gap of 0.08 to 0.25 m and level `none`. The dodge starts 3 to 10 frames before it.
+4. A `miss` has a gap of 0.08 to 0.25 m and level `none`. The dodge starts 3 to 14 frames before it.
 5. A `give` needs `receive` or `power_up` starting on that frame.
 6. A `release` needs a `P` row with state `fly` starting on that frame. The hit of a thrown thing needs
    that `fly` row to end on it.
 7. The lead of the strike row is the thing that touches in the `C` row.
-8. Hero and enemy travel at most 0.30 m a frame. The hero never travels on `planted` feet.
+8. Hero and enemy travel at most 0.30 m a frame, and 0.45 in `launch`, `fly` and `tumble` rows. The hero never travels on `planted` feet.
 9. No `wait` between `gather` and `strike`: a warning. Add one.

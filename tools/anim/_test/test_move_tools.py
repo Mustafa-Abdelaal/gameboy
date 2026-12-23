@@ -1,0 +1,144 @@
+"""Rules of form, find, plan and try that need no Godot. Run: python3 tools/anim/_test/test_move_tools.py"""
+import math
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import check_form  # noqa: E402
+import find_clip as fc  # noqa: E402
+import lint_recipe  # noqa: E402
+import move_checks as mc  # noqa: E402
+import plan_move as pm  # noqa: E402
+
+ROOT = fc.ROOT
+BASIC = os.path.join(ROOT, "pipeline/alice/forms/Alice_Basic_TinySpark.form.md")
+HEAVY = os.path.join(ROOT, "pipeline/alice/forms/Alice_Heavy_TooMuchPowder.form.md")
+CUT = os.path.join(ROOT, "docs/animation/examples/Unsheathe_Vanish_Cut.form.md")
+
+
+def motion(n=60, jump=None, slide=0.0):
+    """A body turning gently for n frames. jump: (bone, frame, degrees). slide: metres the feet move in all."""
+    bones = {}
+    for b in mc.MAIN:
+        rot = []
+        for i in range(n):
+            deg = 0.5 * i + (jump[2] if jump and b == jump[0] and i >= jump[1] else 0)
+            rot.append([math.sin(math.radians(deg / 2)), 0, 0, math.cos(math.radians(deg / 2))])
+        foot = "Foot" in b or "Toes" in b
+        side = 0.1 if b.startswith("Left") else -0.1 if b.startswith("Right") else 0
+        bones[b] = {"rot": rot, "pos": [[side, 0.05 if foot else 1.0, slide * i / n if foot else 0] for i in range(n)]}
+    return {"fps": 60, "hip": 1.0, "toe": 0.0, "bones": bones}
+
+
+def where(real, clip="imported/X", n=60, beats=None):
+    return mc.Where([(0.0, n / 60, n / 60, real, clip)], beats)
+
+
+def form(path):
+    return check_form.parse(check_form.forms(path)[0])
+
+
+class Checks(unittest.TestCase):
+    def jumps(self, m, real):
+        steps = mc.turns(m)
+        return mc.jump_problems(m, "basic", where(real), steps)
+
+    def test_a_jump_fails_only_in_our_own_work(self):
+        m = motion(jump=("RightHand", 30, 90))
+        self.assertEqual([x[0] for x in self.jumps(m, False)], ["FAIL"])
+        self.assertEqual([x[0] for x in self.jumps(m, True)], ["WARN"])
+
+    def test_a_smooth_move_has_no_jump(self):
+        self.assertEqual(self.jumps(motion(), False), [])
+
+    def test_same_clip_change_freezes_the_body(self):
+        move = {"parts": [{"clip": "imported/A", "to": 0.5, "blend": 0.15}, {"clip": "imported/A", "from": 0.5}]}
+        out = mc.join_checks(move, None)
+        self.assertEqual([x[0] for x in out], ["FAIL"])
+        self.assertIn('"blend": 0 on part 1', out[0][1])
+
+    def test_speed_and_dead_hold(self):
+        def levels(**part):
+            return [x[0] for x in mc.join_checks({"parts": [dict(clip="imported/A", **part)]}, None)]
+        self.assertEqual(levels(speed=1.3), [])
+        self.assertEqual(levels(speed=2.5), ["FAIL"])
+        self.assertEqual([x[0] for x in mc.join_checks({"parts": [{"clip": "imported/Stock_Cut", "speed": 3}]}, None)], [])
+        self.assertEqual(levels(hold=0.4), ["WARN"])
+        self.assertEqual(levels(hold=0.4, drift=True), [])
+
+    def test_planted_foot_that_slides_names_its_beat(self):
+        beat = dict(a=0, b=60, label="wait 0>60", feet="planted", verb="wait")
+        for slide, want in ((0.0, []), (0.8, ["FAIL"])):
+            out = mc.foot_problems(motion(slide=slide), "basic", where(False, "Mine_hand", beats=[beat]))
+            self.assertEqual([x[0] for x in out], want)
+        self.assertIn("beat wait 0>60", out[0][1])
+
+
+class Plan(unittest.TestCase):
+    def parts(self, path, cid):
+        head, rows = form(path)
+        segs, _ = pm.segments(rows, cid, {}, head["WEAPON"], head["MOVE"], fc.load_index(cid))
+        parts, table, _ = pm.join(segs)
+        pm.mark_swaps(parts, table, head["WEAPON"], fc.beats(rows))
+        beats = fc.beats(rows)
+        hidden = sum(b["n"] for b in beats if b["verb"] == "vanish")
+        return parts, table, (beats[-1]["b"] - beats[0]["a"]) / 60, hidden
+
+    def test_the_move_is_as_long_as_the_form(self):
+        for path, cid in ((BASIC, "alice"), (CUT, "gintoki")):
+            parts, table, length, _ = self.parts(path, cid)
+            self.assertAlmostEqual(table[-1][1] + table[-1][2], length, delta=length * 0.02)
+            self.assertNotIn("hold", str([list(p) for p in parts]))
+
+    def test_swords_change_only_where_the_form_says(self):
+        self.assertFalse(any("swap" in p for p in self.parts(BASIC, "alice")[0]))
+        self.assertTrue(any("swap" in p for p in self.parts(CUT, "gintoki")[0]))
+
+    def test_kept_clips_keep_their_folder(self):
+        self.assertEqual(fc.as_part("custom/Alice_Basic"), "custom/Alice_Basic")
+        self.assertEqual(fc.as_part("HSR_Idle"), "imported/HSR_Idle")
+
+
+class Gestures(unittest.TestCase):
+    """The recipes plan writes when no clip fits, on Alice's heavy: both hands grow a bomb, then one finger boops it."""
+    @classmethod
+    def setUpClass(cls):
+        head, rows = form(HEAVY)
+        segs, _ = pm.segments(rows, "alice", {}, head["WEAPON"], "H", fc.load_index("alice"))
+        cls.parts = pm.join(segs)[0]
+        made = [s for s in segs if s["kind"] == "recipe"]
+        cls.cast, cls.boop = [pm.hand_recipe(s["clip"], s["group"], rows, head["SENTENCE"], s["length"], i == 1) for i, s in enumerate(made)]
+
+    def test_the_cast_uses_both_arms_as_mirror_images(self):
+        right, left = self.cast["keys"]["R_UpperArm"], self.cast["keys"]["L_UpperArm"]
+        self.assertEqual([[t, x, -y, -z] for t, x, y, z, *_ in right], [k[:4] for k in left])
+        self.assertEqual(self.cast["gesture"], "cast")
+
+    def test_the_body_leans_as_the_form_says(self):
+        self.assertAlmostEqual(self.boop["keys"]["Spine"][0][1], 4)
+        self.assertAlmostEqual(max(k[1] for k in self.boop["keys"]["Spine"]), 8)
+        self.assertAlmostEqual(self.cast["keys"]["Chest"][-1][1], -4.5)
+
+    def test_keys_go_forward_in_time_and_the_swing_advice_stays_quiet(self):
+        for r in (self.cast, self.boop):
+            for line in r["keys"].values():
+                self.assertEqual([k[0] for k in line], sorted({k[0] for k in line}))
+            self.assertNotIn("strike too slow", "".join(x for x in lint_recipe.lint(r, "heavy", part=True).lines if not x.startswith("NOTE")))
+
+    def test_planted_feet_come_from_the_idle(self):
+        self.assertEqual(["legs" in p for p in self.parts], [False, True, True, False])
+
+
+class Hands(unittest.TestCase):
+    def lint(self, shape):
+        r = {"name": "H", "length": 1.0, "hold_end": True, "keys": {"R_hand_shape": [[0, "flick"], [0.5, shape]]}}
+        return "\n".join(lint_recipe.lint(r, "basic", part=True).lines)
+
+    def test_named_hands(self):
+        self.assertNotIn("hand_shape", self.lint("open"))
+        self.assertIn("FAIL", self.lint("banana"))
+
+
+if __name__ == "__main__":
+    unittest.main()

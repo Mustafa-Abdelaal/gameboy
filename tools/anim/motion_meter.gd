@@ -217,7 +217,7 @@ func _angle_deg(a: Quaternion, b: Quaternion) -> float:
 	return rad_to_deg(a.angle_to(b))
 
 
-## 1. The biggest one-frame turn of every bone.
+## 1. Jumps: one bone leaving its own smooth path (bone_jumps.gd). The biggest one-frame turns are printed too.
 func _measure_jumps(first: int, last: int, seconds: Callable) -> Dictionary:
 	var worst: Array = []   # [degrees, bone name, second]
 	var loose := 0.0       # the worst bone that is not a humanoid body bone (hair, belts, cloth: spring physics), not judged
@@ -242,17 +242,16 @@ func _measure_jumps(first: int, last: int, seconds: Callable) -> Dictionary:
 					cloth_best[key] = [best, sk.get_bone_name(i), seconds.call(at)]
 	worst.sort_custom(func(a, b): return a[0] > b[0])
 	var details: Array = []
-	var over := 0
-	for w in worst:
-		if w[0] > limits.max_bone_jump_degrees:
-			over += 1
-			if details.size() < limits.jump_report_count:
-				details.append("%s turns %.0f degrees in one frame at %.2f s" % [w[1], w[0], w[2]])
+	var jumps := preload("res://tools/anim/bone_jumps.gd").find(rot_log, rig.hname.keys(), first, last, limits)
+	var over := jumps.size()
+	for j in jumps:
+		if details.size() < limits.jump_report_count:
+			details.append("%s jumps %.0f degrees in one frame at %.2f s" % [sk.get_bone_name(j[1]), j[0], seconds.call(j[2])])
 	if over > details.size():
-		details.append("and %d more bones over the limit" % (over - details.size()))
+		details.append("and %d more bones jump" % (over - details.size()))
 	var top: Array = worst[0] if not worst.is_empty() else [0.0, "-", 0.0]
 	return {"name": "bone jump", "ok": over == 0, "details": details,
-			"summary": "%s %.1f deg/frame at %.2f s (limit %.0f); %d bones over; cloth and hair not judged (worst %s %.0f; keys of ribbon %s %.0f at %.2f s, skirt %s %.0f at %.2f s)" % [top[1], top[0], top[2], limits.max_bone_jump_degrees, over, loose_name, loose,
+			"summary": "%s %.1f deg/frame at %.2f s ; %d bones jump; cloth and hair not judged (worst %s %.0f; keys of ribbon %s %.0f at %.2f s, skirt %s %.0f at %.2f s)" % [top[1], top[0], top[2], over, loose_name, loose,
 				cloth_best["Ribbon"][1], cloth_best["Ribbon"][0], cloth_best["Ribbon"][2], cloth_best["Skirt"][1], cloth_best["Skirt"][0], cloth_best["Skirt"][2]]}
 
 

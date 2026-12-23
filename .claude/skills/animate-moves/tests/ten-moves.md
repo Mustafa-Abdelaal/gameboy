@@ -44,7 +44,8 @@ Run these after every bigger change to `animate-moves` or `describe-move`, to se
 - In each strike the right limb leads, goes the way the form says, and ends at that height.
 - The strike takes 3 to 8 frames and has a short wait before it.
 - What should touch is within 0.05 m. A miss passes at 0.08 to 0.25 m.
-- No planted foot slides. No body travels over 0.30 m a frame, unless hidden.
+- No planted foot slides. No body travels over 0.30 m a frame (0.45 while launched, flying or tumbling),
+  unless hidden.
 - No joint bends past its limit. No jump over 0.2 m where two pieces meet.
 - The enemy moves only in its own rows and ends in the right place.
 - The length is within 10% of the form.

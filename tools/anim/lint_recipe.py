@@ -66,6 +66,7 @@ RETURN_POS_TOL_M = 0.1          # measured: attacks end with the hips within 0.1
 EVEN_GAP_TOL = 0.1              # key gaps within 10 percent of each other = "all even" (guess)
 SAME_INSTANT_CHANNELS = 4       # this many parts keyed at identical times = warned (guess)
 TURN_180 = 180.0
+SWING_ADVICE = ("strike too slow", "no wind-up", "no held pose after", "wind-up pose is never held", "to see the wind-up", "the return is faster than")
 
 # Joint limits, degrees (docs/research/animation/first-pass/posing-and-moves.md).
 # The back (Spine + Chest + UpperChest) and the neck (Neck + Head) are added up.
@@ -98,6 +99,11 @@ INTERPS = ("cubic", "linear", "smooth", "eased")
 CENTER = ("Hips", "Spine", "Chest", "UpperChest", "Neck", "Head")
 SIDE = ("Shoulder", "UpperArm", "LowerArm", "Hand", "Foot", "Toes", "curl", "FootPos")
 CHANNELS = ("Hips_pos",) + CENTER + tuple(s + b for s in ("L_", "R_") for b in SIDE)
+FINGERS = ("Thumb", "Index", "Middle", "Ring", "Little")
+FINGER_CURLS = tuple("%s_%s_curl" % (s, f) for s in "LR" for f in FINGERS)    # a finger without keys follows its hand's curl
+SHAPE_KEYS = ("R_hand_shape", "L_hand_shape")    # [time, "flick", ease?]: a named hand, short for all five fingers
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "move_limits.json"), encoding="utf-8") as _f:
+    HANDS = {k: v for k, v in json.load(_f)["hands"].items() if isinstance(v, dict)}
 HAND_POS = ("R_HandPos", "L_HandPos")       # [time, anchor?, x, y, z, ease?]
 BLADE = ("R_Blade", "L_Blade")              # [time, x, y, z, ease?]
 HAND_CHANNELS = HAND_POS + BLADE
@@ -217,6 +223,22 @@ def is_number(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
 
+def expand_hands(r, rep):
+    """The recipe with each named hand written out as five finger channels, as pose_lib.gd does."""
+    keys = r.get("keys") if isinstance(r, dict) else None
+    if not isinstance(keys, dict) or not set(SHAPE_KEYS) & set(keys):
+        return r
+    keys = dict(keys)
+    for name in SHAPE_KEYS:
+        lst = keys.pop(name, [])
+        if not isinstance(lst, list) or any(not isinstance(k, list) or len(k) < 2 or k[1] not in HANDS for k in lst):
+            rep.add("FAIL", "%s: a key is [time, \"hand\", ease?]." % name, "use one of these hands: %s." % ", ".join(HANDS))
+            continue
+        for f in FINGERS if lst else ():
+            keys.setdefault("%s_%s_curl" % (name[0], f), [[k[0], HANDS[k[1]][f]] + k[2:] for k in lst])
+    return dict(r, keys=keys)
+
+
 def check_format(r, rep):
     """Returns True when the recipe is well-formed enough to check further."""
     before = rep.fails
@@ -242,8 +264,8 @@ def check_format(r, rep):
     for ch, lst in keys.items():
         if ch in HAND_CHANNELS:
             continue
-        if ch not in CHANNELS:
-            rep.add("FAIL", "unknown body part %r." % ch, "legs use L_FootPos / R_FootPos; see posing.md.")
+        if ch not in CHANNELS + FINGER_CURLS:
+            rep.add("FAIL", "unknown body part %r." % ch, "legs use L_FootPos / R_FootPos, one finger R_Index_curl, a named hand R_hand_shape; see posing.md.")
             continue
         want = 2 if ch.endswith("curl") else 4
         if not isinstance(lst, list) or not lst:
@@ -513,7 +535,7 @@ def spread_fix(keys, at, over):
     for a, b in zip(keys, keys[1:]):
         if a[0] < at <= b[0] + 1.0 / FPS:
             return ("the keys at %.2fs and %.2fs are too close; put them at least %.2f s apart (or use \"inout\" "
-                    "instead of \"snap\" / \"hold\")." % (a[0], b[0], max((b[0] - a[0]) * over, 0.08) + 0.02))
+                    "instead of \"snap\" / \"hold\")." % (a[0], b[0], math.ceil(max((b[0] - a[0]) * over, 3 / FPS) * 100 + 0.5) / 100))    # real strikes take 3 to 5 frames
     return "give that move more time."
 
 
@@ -595,7 +617,7 @@ def check_motion(r, moment, chans, rep):
 
     if moment in ATTACKS:
         low, warn, unit = (STRIKE_FAIL_FOOT_M, STRIKE_WARN_FOOT_M, "m") if kick else (STRIKE_FAIL_DEG, STRIKE_WARN_DEG, "degrees")
-        fix = "bring the two strike keys closer in time (0.07 to 0.12 s apart) and use \"in\" or \"snap\"."
+        fix = "bring the two strike keys closer in time (0.05 to 0.08 s apart) and use \"in\" or \"snap\"."
         if peak < warn:
             rep.add("FAIL" if peak < low else "WARN",
                     "strike too slow: %s top speed is %.2f %s a frame." % (limb, peak, unit), fix)
@@ -605,7 +627,7 @@ def check_motion(r, moment, chans, rep):
         total = sum(speed[limb][start:end + 1])
         if burst < BURST_MIN_FRAMES and not kick and total > BIG_TURN_DEG:
             rep.add("WARN", "strike too fast: the whole swing happens in one frame.",
-                    "give the strike 0.07 s and use \"in\" instead of \"hold\".")
+                    "give the strike 0.05 s and use \"in\" instead of \"hold\".")
         moved = change(limb, poses[limb][0], poses[limb][start])
         if moved < (WINDUP_MIN_FOOT_M if kick else WINDUP_MIN_DEG):
             rep.add("FAIL", "no wind-up: %s starts its fast swing from the standing pose." % limb,
@@ -631,7 +653,8 @@ def check_motion(r, moment, chans, rep):
 
 def lint(recipe, moment, file_name="", folder="", part=False):
     rep = Report()
-    if not check_format(recipe, rep):
+    recipe = expand_hands(recipe, rep)
+    if rep.fails or not check_format(recipe, rep):
         return rep
     template = str(recipe.get("name", "")).startswith("Tpl") and folder == "templates"
     if file_name and recipe.get("name") != file_name and not template:
@@ -641,6 +664,7 @@ def lint(recipe, moment, file_name="", folder="", part=False):
     except OSError:
         rep.add("FAIL", "stance %r does not exist." % recipe.get("base"), "use \"base\": \"stance_relaxed\".")
         return rep
+    base.update({ch: base[ch[:2] + "curl"] for ch in FINGER_CURLS if ch in recipe["keys"]})
     chans = channels_of(recipe, base)
     check_timing_shape(recipe, moment, rep)
     check_loop_and_end(recipe, moment, base, chans, rep, part)
@@ -653,6 +677,13 @@ def lint(recipe, moment, file_name="", folder="", part=False):
                 rep.lines[i] = "WARN" + rep.lines[i][4:]
                 rep.fails -= 1
                 rep.warns += 1
+    if recipe.get("gesture"):    # written by `plan` as a small hand gesture: it is not a swing, so the swing advice would spoil it
+        for i, line in enumerate(rep.lines):
+            level = line.split(" ")[0]
+            if level in ("FAIL", "WARN") and any(x in line for x in SWING_ADVICE):
+                rep.lines[i] = "NOTE" + line[4:]
+                rep.fails -= level == "FAIL"
+                rep.warns -= level == "WARN"
     return rep
 
 

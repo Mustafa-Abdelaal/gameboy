@@ -2,10 +2,14 @@ extends SceneTree
 ## The Godot half of tools/anim/move.sh (don't run it by hand).
 ## --mode=make: builds one move clip from parts into a SCRATCH library and measures it.
 ##   --model=res://x.tscn --spec=res://<scratch>/spec.json --out=res://<scratch>/x.res
-##   spec: {"name", "loop"?, "blend", "parts": [{"clip", "lib", "from"?, "to"?, "speed"?, "hold"?, "blend"?, "swap"?}]}
+##   spec: {"name", "loop"?, "blend", "parts": [{"clip", "lib", "from"?, "to"?, "speed"?, "hold"?, "blend"?, "swap"?, "drift"?, "real"?, "legs"?, "legs_lib"?}], "drift_speed"}
 ##   One part with no from/to/speed/hold is copied as it is. Otherwise the parts are played one after
 ##   another, "blend" seconds of smooth cross-fade between them, sword states taken from every part.
+##   drift: during "hold" the clip goes on very slowly instead of standing dead still.
+##   legs: hips, legs and feet of the part come from that clip (the idle), so a hand gesture keeps her own stance.
 ##   Prints "PROBLEM FAIL|WARN <text>", "FASTEST <seconds>" and "LENGTH <seconds>".
+##   --dump=res://<scratch>/x.json: writes where every main bone is, 60 times a second, for move_checks.py.
+## --mode=probe: --model= --lib=res://x.res --dump=res://<scratch>/x.json: the same numbers for every clip of a library.
 ## --mode=keep: --from=res://scratch.res --into=res://assets/.../x_anims.res --clip=<name>
 ##   Adds or replaces that one clip; every other clip stays. Exit 1 (file untouched or restored) if not.
 
@@ -14,6 +18,7 @@ const WeaponTracks := preload("res://tools/anim/weapon_tracks.gd")
 const STEP := 1.0 / 60.0
 const LIMITS := "res://content/clip_marks/motion_limits.tres"
 const BODY := ["Hips", "Spine", "Chest", "UpperChest", "Neck", "Head", "Shoulder", "UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot"]
+const DUMPED := ["Hips", "Spine", "Chest", "UpperChest", "Neck", "Head", "Shoulder", "UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot", "Toes"]
 
 var args := {}
 var rest := {}    # bone name -> rest Transform3D
@@ -21,6 +26,7 @@ var body := {}    # bone name -> true for the main body bones
 var feet: Array = []    # foot bone indexes
 var hips := -1
 var skel: Skeleton3D
+var dumped := {}    # humanoid name -> bone index
 
 
 func _initialize() -> void:
@@ -28,7 +34,10 @@ func _initialize() -> void:
 		if a.begins_with("--") and "=" in a:
 			var p := a.substr(2).split("=", true, 1)
 			args[p[0]] = p[1]
-	quit(_keep() if args.get("mode") == "keep" else _make())
+	match args.get("mode"):
+		"keep": quit(_keep())
+		"probe": quit(_probe())
+		_: quit(_make())
 
 
 func _keep() -> int:
@@ -61,16 +70,84 @@ func _keep() -> int:
 	return 0
 
 
-func _make() -> int:
-	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(String(args["spec"])))
-	var model_path := String(args["model"])
+func _probe() -> int:
+	var model := _rig(String(args["model"]))
+	var lib := load(String(args["lib"])) as AnimationLibrary
+	if model == null or lib == null:
+		printerr("move_clip: cannot read the model or ", args["lib"])
+		return 2
+	var out := {}
+	for clip in lib.get_animation_list():
+		out[String(clip)] = _motion(lib.get_animation(clip))
+	model.free()
+	return 0 if _write_json(out) else 2
+
+
+func _write_json(what: Dictionary) -> bool:
+	var f := FileAccess.open(String(args["dump"]), FileAccess.WRITE)
+	if f == null:
+		printerr("move_clip: cannot write ", args["dump"])
+		return false
+	f.store_string(JSON.stringify(what))
+	f.close()
+	return true
+
+
+## Where the main bones are in the skeleton's own space, and their own turns, 60 times a second.
+func _motion(anim: Animation) -> Dictionary:
+	var need := {}
+	for h in dumped:
+		var i: int = dumped[h]
+		while i >= 0:
+			need[i] = true
+			i = skel.get_bone_parent(i)
+	var order: Array = need.keys()
+	order.sort()    # a parent always has the lower number
+	var turns := {}
+	var moves := {}
+	for i: int in order:
+		var path := NodePath("%%GeneralSkeleton:%s" % skel.get_bone_name(i))
+		turns[i] = anim.find_track(path, Animation.TYPE_ROTATION_3D)
+		moves[i] = anim.find_track(path, Animation.TYPE_POSITION_3D)
+	var bones := {}
+	for h in dumped:
+		bones[h] = {"pos": [], "rot": []}
+	var n := int(round(anim.length / STEP)) + 1
+	for f in n:
+		var t := minf(f * STEP, anim.length)
+		var at := {}
+		var own := {}
+		for i: int in order:
+			var local := skel.get_bone_rest(i)
+			own[i] = local.basis.get_rotation_quaternion() if turns[i] < 0 else anim.rotation_track_interpolate(turns[i], t)
+			if turns[i] >= 0:
+				local.basis = Basis(own[i])
+			if moves[i] >= 0:
+				local.origin = anim.position_track_interpolate(moves[i], t)
+			var p := skel.get_bone_parent(i)
+			at[i] = local if p < 0 else at[p] * local
+		for h in dumped:
+			var o: Vector3 = at[dumped[h]].origin
+			var q: Quaternion = own[dumped[h]]
+			bones[h]["pos"].append([snappedf(o.x, 0.00001), snappedf(o.y, 0.00001), snappedf(o.z, 0.00001)])
+			bones[h]["rot"].append([q.x, q.y, q.z, q.w])
+	var toe := INF
+	for h in ["LeftToes", "RightToes", "LeftFoot", "RightFoot"]:
+		if dumped.has(h):
+			toe = minf(toe, skel.get_bone_global_rest(dumped[h]).origin.y)
+	return {"fps": 60, "hip": skel.get_bone_global_rest(hips).origin.y, "toe": toe, "bones": bones}
+
+
+## Loads the model and notes its bones. Null when the skeleton is no use.
+func _rig(model_path: String) -> Node:
 	var model: Node = (load(model_path) as PackedScene).instantiate()
 	skel = PoseLib.find_skeleton(model)
 	var rig := PoseLib.new()
 	var err := rig.setup(skel, "")
 	if err != "":
 		printerr("move_clip: ", err)
-		return 2
+		model.free()
+		return null
 	for i in skel.get_bone_count():
 		rest[skel.get_bone_name(i)] = skel.get_bone_rest(i)
 	feet = [rig.hmap["LeftFoot"], rig.hmap["RightFoot"]]
@@ -79,6 +156,18 @@ func _make() -> int:
 		for b in BODY:
 			if String(h).ends_with(b):
 				body[skel.get_bone_name(rig.hmap[h])] = true
+		for b in DUMPED:
+			if String(h).trim_prefix("Left").trim_prefix("Right") == b:
+				dumped[String(h)] = rig.hmap[h]
+	return model
+
+
+func _make() -> int:
+	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(String(args["spec"])))
+	var model_path := String(args["model"])
+	var model := _rig(model_path)
+	if model == null:
+		return 2
 	var parts: Array = []
 	for p: Dictionary in spec["parts"]:
 		var lib := load(String(p["lib"])) as AnimationLibrary
@@ -87,14 +176,23 @@ func _make() -> int:
 				p["clip"], p["lib"], ", ".join(lib.get_animation_list()) if lib else "(no such file)"])
 			return 1
 		var anim: Animation = lib.get_animation(String(p["clip"])).duplicate(true)
+		if p.has("legs"):
+			var stance := load(String(p["legs_lib"])) as AnimationLibrary
+			if stance == null or not stance.has_animation(String(p["legs"])):
+				print("PROBLEM FAIL part '%s': there is no clip '%s' for \"legs\". Fix: write the idle clip there." % [p["clip"], p["legs"]])
+				return 1
+			_stand_like(anim, stance.get_animation(String(p["legs"])))
 		WeaponTracks.add(anim, model_path)    # only adds the sword tracks a part does not have
 		var a := float(p.get("from", 0.0))
 		var b := minf(float(p.get("to", anim.length)), anim.length)
 		if a < 0.0 or b - a < STEP or float(p.get("speed", 1.0)) <= 0.0:
 			print("PROBLEM FAIL part '%s': from %.2f to %.2f is empty (the clip is %.2f s). Fix: from must be smaller than to, speed above 0." % [p["clip"], a, b, anim.length])
 			return 1
-		parts.append({"real": String(p["lib"]).ends_with("_imported.res"), "anim": anim, "name": String(p["clip"]), "a": a, "b": b, "speed": float(p.get("speed", 1.0)),
-			"hold": float(p.get("hold", 0.0)), "blend": float(p.get("blend", spec.get("blend", 0.15))), "swap": bool(p.get("swap", false))})
+		parts.append({"real": bool(p.get("real", false)), "anim": anim, "name": String(p["clip"]), "a": a, "b": b, "speed": float(p.get("speed", 1.0)),
+			"hold": float(p.get("hold", 0.0)), "blend": float(p.get("blend", spec.get("blend", 0.15))), "swap": bool(p.get("swap", false)),
+			"drift": float(spec.get("drift_speed", 0.0)) if bool(p.get("drift", false)) else 0.0})
+		if bool(p.get("drift", false)) and float(p.get("hold", 0.0)) > 0.0 and anim.length - b < STEP:
+			print("PROBLEM WARN part %d (%s) ends with its clip, so \"drift\" has nothing left to play and it stands still. Fix: 'to' a little earlier." % [parts.size(), p["clip"]])
 	var out: Animation
 	var spans: Array = []    # [start, end of the part, end of the blend after it] per part, seconds of the new clip
 	var plain: bool = parts.size() == 1 and not ["from", "to", "speed", "hold"].any(func(k: String) -> bool: return spec["parts"][0].has(k))
@@ -108,12 +206,41 @@ func _make() -> int:
 	for pi in parts.size():
 		print("SPAN %.3f %.3f %.3f %d %s" % [spans[pi][0], spans[pi][1], spans[pi][2], int(parts[pi]["real"]), parts[pi]["name"]])
 	_measure(out, parts, spans)
+	if args.has("dump") and not _write_json(_motion(out)):
+		return 2
 	var lib_out := AnimationLibrary.new()
 	lib_out.add_animation(String(spec["name"]), out)
 	var save := ResourceSaver.save(lib_out, String(args["out"]))
 	print("LENGTH %.3f" % out.length)
 	model.free()
 	return 0 if save == OK else 2
+
+
+## Hips, legs and feet as in `stance`; the spine is turned back by the same amount, so the upper body stays as the recipe made it.
+func _stand_like(anim: Animation, stance: Animation) -> void:
+	var hip_path := NodePath("%%GeneralSkeleton:%s" % skel.get_bone_name(hips))
+	var spine_path := NodePath("%%GeneralSkeleton:%s" % skel.get_bone_name(dumped["Spine"]))
+	var rot := Animation.TYPE_ROTATION_3D
+	var steps := int(round(anim.length / STEP)) + 1
+	var spine: Array[Quaternion] = []
+	for f in steps:
+		var t := minf(f * STEP, anim.length)
+		var own: Quaternion = _value(anim, anim.find_track(hip_path, rot), rot, t, hip_path)
+		var other: Quaternion = _value(stance, stance.find_track(hip_path, rot), rot, fposmod(t, stance.length), hip_path)
+		spine.append((other.inverse() * own * (_value(anim, anim.find_track(spine_path, rot), rot, t, spine_path) as Quaternion)).normalized())
+	for h: String in dumped:
+		if h != "Hips" and h != "Spine" and not ["UpperLeg", "LowerLeg", "Foot", "Toes"].any(func(b: String) -> bool: return h.ends_with(b)):
+			continue
+		var path := NodePath("%%GeneralSkeleton:%s" % skel.get_bone_name(dumped[h]))
+		for type: int in ([rot, Animation.TYPE_POSITION_3D] if h == "Hips" else [rot]):
+			var old := anim.find_track(path, type)
+			if old >= 0:
+				anim.remove_track(old)
+			var track := anim.add_track(type)
+			anim.track_set_path(track, path)
+			for f in steps:
+				var t := minf(f * STEP, anim.length)
+				_put(anim, track, type, t, spine[f] if h == "Spine" else _value(stance, stance.find_track(path, type), type, fposmod(t, stance.length), path))
 
 
 func _join(parts: Array, spans: Array) -> Animation:
@@ -156,9 +283,9 @@ func _join(parts: Array, spans: Array) -> Animation:
 				continue
 			var time: float = span[0]
 			while time < span[1] - 0.0005:
-				_put(out, t, type, time, _value(p["anim"], ids[pi], type, minf(p["a"] + (time - span[0]) * p["speed"], p["b"]), path))
+				_put(out, t, type, time, _value(p["anim"], ids[pi], type, _source_time(p, time - span[0]), path))
 				time += STEP
-			var last: Variant = _value(p["anim"], ids[pi], type, p["b"], path)
+			var last: Variant = _value(p["anim"], ids[pi], type, _source_time(p, span[1] - span[0]), path)
 			_put(out, t, type, span[1], last)
 			if pi < parts.size() - 1:
 				var next: Variant = _value(parts[pi + 1]["anim"], ids[pi + 1], type, parts[pi + 1]["a"], path)
@@ -170,6 +297,14 @@ func _join(parts: Array, spans: Array) -> Animation:
 					time += STEP
 	_plant(out, spans)
 	return out
+
+
+## Which second of its clip a part shows, `t` seconds after the part started. After 'to' it stands still, or drifts.
+static func _source_time(p: Dictionary, t: float) -> float:
+	var play: float = (p["b"] - p["a"]) / p["speed"]
+	if t <= play:
+		return p["a"] + t * p["speed"]
+	return minf(p["b"] + (t - play) * p["drift"], maxf((p["anim"] as Animation).length, p["b"]))
 
 
 ## Cross-fading bent and straight legs can push the feet through the floor: lift the hips that much in blends.
@@ -242,9 +377,8 @@ func _value(src: Animation, i: int, type: int, time: float, path: NodePath) -> V
 	return false
 
 
-## Sword jumps at seams, one-frame body pops (the motion meter's limit and frame rate), fastest moment.
+## Sword jumps at seams and the fastest moment. Body pops are found by move_checks.py from the dump.
 func _measure(anim: Animation, parts: Array, spans: Array) -> void:
-	var limit: float = load(LIMITS).max_bone_jump_degrees
 	var dt: float = 1.0 / float(load(LIMITS).fps)
 	for pi in parts.size() - 1:
 		var moved := {}    # sword -> [shown at before, shown at after]
@@ -271,36 +405,12 @@ func _measure(anim: Animation, parts: Array, spans: Array) -> void:
 				sword, moved[sword][0], moved[sword][1], pi + 1, parts[pi]["name"], pi + 2, parts[pi + 1]["name"], pi + 1, pi + 2, pi + 1])
 	var tracks: Array = range(anim.get_track_count()).filter(func(i: int) -> bool:
 		return anim.track_get_type(i) == Animation.TYPE_ROTATION_3D and body.has(String(anim.track_get_path(i).get_concatenated_subnames())))
-	var worst := {}    # where (part number or seam) -> [degrees, bone, time]
 	var fastest := [0.0, 0.0]
 	var time := dt
 	while time <= anim.length + 0.0005:    # a 1/30 s window slid in small steps, so no turn is missed
-		var where := ""
-		for pi in spans.size():
-			if time <= spans[pi][1] + 0.001:
-				where = "part %d" % pi
-				break
-			if time <= spans[pi][2] + dt:
-				where = "seam %d" % pi
-				break
 		for i in tracks:
 			var deg := rad_to_deg(anim.rotation_track_interpolate(i, time - dt).angle_to(anim.rotation_track_interpolate(i, time)))
 			if deg > fastest[0]:
 				fastest = [deg, time]
-			if deg > limit and deg > worst.get(where, [0.0])[0]:
-				worst[where] = [deg, String(anim.track_get_path(i).get_concatenated_subnames()), time]
 		time += dt / 4.0
-	for where: String in worst:
-		var w: Array = worst[where]
-		var pi := int(where.get_slice(" ", 1))
-		var level := "FAIL"    # only a blend is this tool's own doing; a part's own speed is judged by eye
-		var fix := ""
-		if where.begins_with("seam"):
-			fix = "set \"blend\": %.2f on part %d in the .move.json, or pick 'to'/'from' where the two poses are closer." % [
-				(spans[pi][2] - spans[pi][1]) * w[0] / limit + 0.05, pi + 1]
-		else:
-			level = "WARN"    # lint and the QA step already fail a real pop inside a part
-			fix = "a fast turn inside %s%s. Only if the zoomed picture jumps: %s" % ["the real clip " if parts[pi]["real"] else "", parts[pi]["name"],
-				"cut it with 'from'/'to' or lower \"speed\"." if parts[pi]["real"] else "put the keys around %.2f s of that recipe further apart." % ((w[2] - spans[pi][0]) * parts[pi]["speed"] + parts[pi]["a"])]
-		print("PROBLEM %s pop: %s turns %.0f degrees in one frame (limit %.0f) at %.2f s of the move. Fix: %s" % [level, w[1], w[0], limit, w[2], fix])
 	print("FASTEST %.3f" % fastest[1])

@@ -25,7 +25,7 @@ report count from the moment the move was fired (negative = the idle lead-in).
 
 | Measure | What it measures | FAULT when |
 |---|---|---|
-| bone jump | Each humanoid body bone's local turn from one frame to the next (degrees). Lists the worst bones and the second. Hair, belts and cloth (spring bones) are not judged, the worst one is only printed. | a bone turns more than `max_bone_jump_degrees` in one frame (a snap or a pop) |
+| bone jump | Each humanoid body bone's local turn from one frame to the next (degrees). Lists the worst bones and the second. Hair, belts and cloth (spring bones) are not judged, the worst one is only printed. | one bone leaves its own smooth path for a frame (a pop) or skips to a new place (a snap) while the rest of the body does not move that fast: the `jump_...` limits. A fast turn alone is fine: the old limit of 60 degrees failed 18 of 24 real Star Rail attacks, this rule fails 2 |
 | foot slide | Each ankle's speed along the floor while it is near its idle height, in the hero's own frame (the battle's dash and turn of the whole body do not count). | faster than `max_foot_slide_mps` for at least `slide_min_seconds` |
 | hands in body | Arm points (upper arm, elbow, forearm, wrist, hand) against the body's outer layer. It reuses `tools/anim/body_clearance.gd`, the same layer and test the import tools use. | a point is deeper than `max_inside_depth_m` (the report gives the seconds of each span) |
 | home | Distance of the hero from its home spot at the end of the move. | more than `max_home_distance_m` (the "hero did not walk home" bug) |
@@ -38,7 +38,7 @@ All limits are in one file: `content/clip_marks/motion_limits.tres` (class `Moti
 the meter again; no code change. The same file holds `fps` (must match `--fixed-fps`, the wrapper
 reads it from the file), `lead_frames`, `settle_seconds` and `max_seconds`.
 
-The shipped numbers are a first guess, set by looking at Welt and Mydei, not a verdict on what is
+The `jump_...` numbers are calibrated on 104 real clips (at 30 frames a second). The others are a first guess, set by looking at Welt and Mydei, not a verdict on what is
 acceptable. A dash that glides on flat feet reads as a slide here; if the owner likes a glide, raise
 `max_foot_slide_mps` or `slide_min_seconds` instead of fixing the clip.
 

@@ -3,6 +3,8 @@ extends SceneTree
 ## Use tools/anim/sheet.sh (it converts paths). Args after "--":
 ##   --model=res://x.tscn --lib=res://lib.res --clip=Slash|custom/Slash --out=<png>
 ##   [--frames=8] [--views=front,side] [--from=0] [--to=<len>] [--zoom=1]
+##   [--out2=<png> --from2= --to2= --frames2=]  a second sheet of the same clip in the same run (loading is the slow part)
+##   [--out3=<png> --from3= --to3= --focus3=RightHand]  a close-up that follows one bone, 8 columns
 ## Views: front, side (camera on the character's right), sideL (its left), back, three (3/4).
 ## One row per view, one column per frame, all frames evenly spaced over the clip.
 
@@ -11,7 +13,10 @@ const CELL := Vector2i(360, 520)
 const FOV := 28.0
 ## Camera distance per unit of character height so the whole body plus a lunge fits.
 const DIST_PER_HEIGHT := 2.9
+const CLOSE_UP := 4.5
 var zoom := 1.0
+var _focus := -1    # the bone the camera follows, -1 for none
+var _skel: Skeleton3D
 var center := Vector3(0, 1.0, 0)
 var dist0 := 4.8
 
@@ -116,6 +121,25 @@ func _run() -> void:
 	cam.fov = FOV
 	vp.add_child(cam)
 	cam.current = true
+	var err := await _sheet(ap, play_name, anim, vp, cam, views, args, out, frames, t_from, t_to)
+	if err == OK and args.has("out2"):
+		err = await _sheet(ap, play_name, anim, vp, cam, views, args, String(args["out2"]), int(args.get("frames2", 8)),
+				float(args.get("from2", 0.0)), float(args.get("to2", -1.0)))
+	if err == OK and args.has("out3"):
+		_focus = skel.find_bone(String(args.get("focus3", "RightHand")))
+		_skel = skel
+		if _focus < 0:
+			printerr("sheet: no bone named ", args.get("focus3"))
+			quit(1)
+			return
+		zoom = CLOSE_UP
+		err = await _sheet(ap, play_name, anim, vp, cam, views, args, String(args["out3"]), 8, float(args.get("from3", 0.0)), float(args.get("to3", -1.0)))
+	quit(0 if err == OK else 1)
+
+
+## One picture: one column per frame, one row per view.
+func _sheet(ap: AnimationPlayer, play_name: String, anim: Animation, vp: SubViewport, cam: Camera3D, views: PackedStringArray, args: Dictionary,
+		out: String, frames: int, t_from: float, t_to: float) -> Error:
 	var sheet := Image.create(CELL.x * frames, CELL.y * views.size(), false, Image.FORMAT_RGB8)
 	for f in frames:
 		var span := (anim.length if t_to < 0.0 else t_to) - t_from
@@ -130,6 +154,9 @@ func _run() -> void:
 			var wt := _skin_weapon.global_transform
 			var bt := _skin_holder.global_transform
 			print("DBG weapon origin ", wt.origin, " tip(-Y) dir ", -wt.basis.y.normalized(), " bone basis x ", bt.basis.x.normalized(), " y ", bt.basis.y.normalized(), " z ", bt.basis.z.normalized())
+		if _focus >= 0:
+			await process_frame    # the bone has to be in its new place before the camera follows it
+			center = (_skel.global_transform * _skel.get_bone_global_pose(_focus)).origin
 		for v in views.size():
 			_place_cam(cam, views[v])
 			await process_frame
@@ -141,7 +168,7 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out.get_base_dir()))
 	var err := sheet.save_png(out)
 	print("sheet ", out, " err=", err, " len=", anim.length)
-	quit(0 if err == OK else 1)
+	return err
 
 
 var _skin_weapon: Node3D

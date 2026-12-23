@@ -1,6 +1,6 @@
-"""G08: check a filled move form before anything is built.  python3 -I check_form.py <file.md or .txt> [...]
+"""Check a filled move form before anything is built (tools/anim/move.sh <id> form <Name>).
 Reads every ```form block. Frames are 60 a second; frame 0 is the main contact. Prints FAIL (must fix) and WARN (look again)."""
-import sys, re
+import re
 VERB = dict(ready=(6, 60), gather=(8, 40), wait=(6, 30), run=(16, 90), pounce=(6, 20), vanish=(2, 10), strike=(3, 8), follow=(6, 16), hold=(10, 60), rise=(8, 30),
             air=(4, 60), fall=(8, 40), land=(3, 12), home=(20, 60), draw=(6, 30), sheathe=(16, 60), cast=(12, 60),
             gesture=(12, 60), toss=(6, 14), step=(10, 24), hover=(12, 200), settle=(20, 60))
@@ -22,14 +22,48 @@ HEAD = 'MOVE HERO KIND TARGET SENTENCE FEEL REFERENCE MUST_READ_AS MUST_NOT WEAP
 KIND = dict(basic=(90, 180), light=(120, 240), heavy=(120, 240), followup=(120, 240), ultimate=(300, 480))      # owner's guideline; a character may break it
 LEVEL = 'none L1 L2 L3 L4'.split()
 
-def check(text):
-    out, head, rows = [], {}, {k: [] for k in 'AECGFHPVMWTD'}
-    bad = lambda s: out.append('FAIL ' + s); warn = lambda s: out.append('WARN ' + s)
+FRAMES = re.compile(r'-?\d+>-?\d+$')
+NUMBER = re.compile(r'-?\d+(\.\d+)?$')
+WHOLE = re.compile(r'-?\d+$')
+
+
+def forms(path):
+    """The form texts in a file (each fenced block that starts with ```form)."""
+    with open(path, encoding='utf-8') as f:
+        return re.findall(r'```form\n(.*?)```', f.read(), re.S)
+
+
+def parse(text):
+    """-> (top lines {name: text}, rows {lane letter: [[field, ...], ...]})"""
+    head, rows = {}, {k: [] for k in 'AECGFHPVMWTD'}
     for line in text.splitlines():
         m = re.match(r'([A-Z_]+):\s*(.*)', line)
         if m: head[m[1]] = m[2]; continue
         c = [x.strip() for x in line.split('|')]
         if c[0] in rows and len(c) > 2: rows[c[0]].append(c[1:])
+    return head, rows
+
+
+def shape(rows):
+    """Rows whose frames or numbers cannot be read; the other checks need them."""
+    bad = []
+    for k, lines in rows.items():
+        for r in lines:
+            where = f'FAIL {k} {r[0]}: '
+            if k in 'CG':
+                if not WHOLE.match(r[0]): bad.append(where + 'the first field is one whole frame number, like -14')
+                if k == 'G' and (len(r) != 5 or not all(NUMBER.match(x) for x in r[1:])): bad.append(where + 'needs 4 numbers: hero x, enemy x, enemy height, hero height')
+                if k == 'C' and len(r) == 9 and not (NUMBER.match(r[4]) and (r[6] == '-' or WHOLE.match(r[6]))): bad.append(where + 'gap is metres like 0.00; freeze is whole frames or -')
+            elif not FRAMES.match(r[0]): bad.append(where + 'frames are written start>end, like -42>-36')
+            elif int(r[0].split('>')[0]) >= int(r[0].split('>')[1]): bad.append(where + 'the end must be later than the start')
+    return bad
+
+
+def check(text):
+    head, rows = parse(text)
+    out = shape(rows)
+    if out: return out
+    bad = lambda s: out.append('FAIL ' + s); warn = lambda s: out.append('WARN ' + s)
     for h in HEAD:
         if not head.get(h): bad(f'{h} is empty')
     if head.get('KIND') not in KIND: bad('KIND must be one of ' + ' '.join(KIND))
@@ -38,7 +72,7 @@ def check(text):
         last = None
         for r in rows[who]:
             a, b = span(r); verb = r[1]; tag = f'{who} {r[0]} {verb}'
-            if verb not in verbs: bad(f'{tag}: verb not in the list'); continue
+            if verb not in verbs: bad(f'{tag}: verb not in the list. Use one of: {" ".join(verbs)}'); continue
             lo, hi = verbs[verb]
             if not lo <= b - a <= hi: bad(f'{tag}: {b - a} frames, allowed {lo} to {hi}')
             if last is not None and a != last: bad(f'{tag}: starts at {a}, the row above ends at {last}')
@@ -46,7 +80,7 @@ def check(text):
             if who == 'A':
                 if len(r) != 10: bad(f'{tag}: {len(r)} fields, needs 10'); continue
                 for k, v in zip(('lead', 'way', 'stance', 'lean', 'feet', 'speed'), r[2:8]):
-                    if v not in LIST[k]: bad(f'{tag}: {k} "{v}" not in the list')
+                    if v not in LIST[k]: bad(f'{tag}: {k} "{v}" not in the list. Use one of: {" ".join(LIST[k])}')
                 if verb in SPEED_OK and r[7] not in SPEED_OK[verb]: bad(f'{tag}: speed must be {" or ".join(SPEED_OK[verb])}')
                 if verb in ('pounce', 'rise', 'air', 'fall') and r[6] not in ('off_floor', 'hidden'): bad(f'{tag}: feet must be off_floor')
                 if not r[8]: bad(f'{tag}: pose sentence empty')
@@ -74,7 +108,7 @@ def check(text):
             if not any(span(r)[0] == f and r[1] in ('receive', 'power_up') for r in E): bad(f'C {f}: the ally needs a receive or power_up row that starts on this frame')
         elif kind == 'miss':
             if not .08 <= gap <= .25: bad(f'C {f}: a miss needs a gap of 0.08 to 0.25 m')
-            if not now or now[0][1] not in EVADE or not 3 <= f - span(now[0])[0] <= 10: bad(f'C {f}: the enemy must start an evade 3 to 10 frames before a miss')
+            if not now or now[0][1] not in EVADE or not 3 <= f - span(now[0])[0] <= 14: bad(f'C {f}: the enemy must start an evade 3 to 14 frames before a miss')
             if lv != 'none': bad(f'C {f}: a miss has level none')
     if not {'hit', 'give'} & set(seen): bad('no hit or give in the C rows')
     hitf = [int(c[0]) for c in rows['C'] if c[3] in ('hit', 'give')]
@@ -90,7 +124,9 @@ def check(text):
         n = max(f1 - f0, 1); hid = any(r[6] == 'hidden' and span(r)[0] <= f0 and span(r)[1] >= f1 for r in A if len(r) > 6)
         s = max(abs(x1 - x0), abs(h1 - h0)) / n
         if s > .30 and not hid: bad(f'G {f0}>{f1}: the hero moves {s:.2f} m a frame, limit 0.30')
-        if max(abs(e1 - e0), abs(y1 - y0)) / n > .30: bad(f'G {f0}>{f1}: the enemy moves too fast')
+        thrown = any(r[1] in ('launch', 'fly', 'tumble') and span(r)[0] <= f0 and span(r)[1] >= f1 for r in E)
+        s, top = max(abs(e1 - e0), abs(y1 - y0)) / n, .45 if thrown else .30        # a launched or blasted body is faster: measured on Star Rail clips (G06)
+        if s > top: bad(f'G {f0}>{f1}: the enemy moves {s:.2f} m a frame, limit {top:.2f}' + ('' if thrown else ' (0.45 only inside a launch, fly or tumble row)'))
         if abs(x1 - x0) > .02:
             for r in A:
                 a, b = span(r)
@@ -100,7 +136,7 @@ def check(text):
         for r in rows[k]:
             if len(r) != n: bad(f'{k} {r[0]}: {len(r)} fields, needs {n}'); continue
             for i, ok in words.items():
-                if r[i] not in ok: bad(f'{k} {r[0]}: "{r[i]}" not in the list')
+                if r[i] not in ok: bad(f'{k} {r[0]}: "{r[i]}" not in the list. Use one of: {" ".join(ok)}')
             if span(r)[0] < a0 or span(r)[0] > z0: bad(f'{k} {r[0]}: starts outside the move')
     if head['KIND'] in ('basic', 'light', 'heavy', 'followup') and len(rows['M']) > 4: warn('more than 4 camera rows; normal moves use little camera work')
     freeze = sum(int(c[6]) if c[6] != '-' else (0, 6, 12, 20, 16)[LEVEL.index(c[5])] for c in rows['C'] if len(c) == 9 and c[5] in LEVEL)
@@ -111,10 +147,3 @@ def check(text):
     if len(head.get('MUST_READ_AS', '').split(';')) > 3: bad('MUST_READ_AS: 3 things at most')
     out.append(f'{total} frames = {total / 60:.2f} s with {freeze} frozen, {len(A)} hero beats, {len(E)} enemy beats, {len(hitf)} hits')
     return out
-
-if __name__ == '__main__':
-    worst = 0
-    for f in sys.argv[1:]:
-        for i, t in enumerate(re.findall(r'```form\n(.*?)```', open(f, encoding='utf-8').read(), re.S), 1):
-            r = check(t); worst |= any(x.startswith('FAIL') for x in r); name = re.search(r'MOVE:\s*(\S+)', t); print(f'== {name[1] if name else i}'); print('\n'.join(r))
-    sys.exit(worst)

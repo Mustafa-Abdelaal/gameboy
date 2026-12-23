@@ -3,8 +3,12 @@
   python -I index_clips.py <out.json> bvh <source name> <files.bvh ...>
 GAMEBOY_REPO must point at the repo for "game". Needs numpy. All lengths are divided by standing hip height."""
 import sys, os, json, re
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'E05-scripts'))   # fk.py and friends live there
-import numpy as np
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, 'docs/research/animation/results/E05-scripts'))   # fk.py and friends live there
+try:
+    import numpy as np
+except ImportError:    # words() and LIMB work without it (index_own.py)
+    np = None
 F = 60
 LIMB = {'R hand': 'RightHand', 'L hand': 'LeftHand', 'R foot': 'RightFoot', 'L foot': 'LeftFoot'}
 BONES = ['Hips', 'Chest', 'Neck', 'Head', 'LeftHand', 'RightHand', 'LeftFoot', 'RightFoot', 'LeftToes', 'RightToes', 'LeftUpperArm',

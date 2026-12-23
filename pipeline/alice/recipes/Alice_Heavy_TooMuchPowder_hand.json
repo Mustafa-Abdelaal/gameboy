@@ -1,0 +1,14 @@
+{"name": "Alice_Heavy_TooMuchPowder_hand", "gesture": "cast", "length": 0.233, "loop": false, "hold_end": true, "interp": "eased", "side": "right", "base": "stance_relaxed",
+ "keys": {
+  "Spine": [[0, -4.5, 0, 0], [0.233, -4.5, 0, 0, "inout"]],
+  "Chest": [[0, -4.5, 0, 0], [0.233, -4.5, 0, 0, "inout"]],
+  "Head": [[0, 10, 0, 0], [0.233, 2, 0, 4, "inout"]],
+  "R_UpperArm": [[0, 16, 42, -12], [0.047, 16, 42, -12, "inout"], [0.233, -8, 17, -10, "inout"]],
+  "R_LowerArm": [[0, -98, 26, 60], [0.047, -98, 26, 60, "inout"], [0.233, -69, 19, 33, "inout"]],
+  "R_Hand": [[0, -21, -15, -3], [0.047, -21, -15, -3, "inout"], [0.233, -24, -18, -9, "inout"]],
+  "L_UpperArm": [[0, 16, -42, 12], [0.047, 16, -42, 12, "inout"], [0.233, -8, -17, 10, "inout"]],
+  "L_LowerArm": [[0, -98, -26, -60], [0.047, -98, -26, -60, "inout"], [0.233, -69, -19, -33, "inout"]],
+  "L_Hand": [[0, -21, 15, 3], [0.047, -21, 15, 3, "inout"], [0.233, -24, 18, 9, "inout"]],
+  "R_hand_shape": [[0, "cup"], [0.233, "cup"]],
+  "L_hand_shape": [[0, "cup"], [0.233, "cup"]]
+ }}

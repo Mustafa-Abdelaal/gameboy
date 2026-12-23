@@ -45,6 +45,11 @@ const HOLD_GAP := 0.0002       # "hold": the old value is keyed this long before
 
 const SIDES := ["Left", "Right"]
 const FINGERS := ["Index", "Middle", "Ring", "Little"]
+## Single fingers, "R_Index_curl": 0 straight, 1 fist. A finger with no keys of its own follows R_curl / L_curl.
+const CURL_FINGERS := ["Thumb", "Index", "Middle", "Ring", "Little"]
+## Named hands: "R_hand_shape": [[time, "flick", ease?], ...] is short for keys on all five fingers. Values: "hands" in this file.
+const SHAPE_KEY := "_hand_shape"
+const HANDS_FILE := "res://tools/anim/move_limits.json"
 const FINGER_SEGS := ["Proximal", "Intermediate", "Distal"]
 const SIDE_BONES := ["Shoulder", "UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot", "Toes"]
 const CENTER_BONES := ["Hips", "Spine", "Chest", "UpperChest", "Neck", "Head"]
@@ -119,6 +124,15 @@ static func channel_names() -> PackedStringArray:
 			out.append(s + b)
 		out.append(s + "curl")
 		out.append(s + "FootPos")
+	return out
+
+
+## The single-finger channels. Not in channel_names(): a finger without keys has no channel, it follows its hand.
+static func finger_channels() -> PackedStringArray:
+	var out := PackedStringArray()
+	for s in ["L_", "R_"]:
+		for f in CURL_FINGERS:
+			out.append(s + f + "_curl")
 	return out
 
 
@@ -358,7 +372,8 @@ func solve(pose: Dictionary) -> Dictionary:
 			lq = gp.basis.get_rotation_quaternion().inverse() * want
 		elif _is_finger(h):
 			var left := h.begins_with("Left")
-			var curl: float = (pose["L_curl" if left else "R_curl"] as Vector3).x
+			var side3 := "L_" if left else "R_"
+			var curl: float = (pose.get(_finger_channel(h, side3), pose[side3 + "curl"]) as Vector3).x
 			lq = rest_local[i].basis.get_rotation_quaternion() * _finger_curl(i, h, curl, left)
 		else:
 			var d := Quaternion.IDENTITY
@@ -394,6 +409,40 @@ static func _channel_for(h: String) -> String:
 	if h.begins_with("Right"):
 		return "R_" + h.substr(5)
 	return h
+
+
+static func _finger_channel(h: String, side: String) -> String:
+	for f: String in CURL_FINGERS:
+		if h.contains(f):
+			return side + f + "_curl"
+	return side + "curl"
+
+
+## The recipe with every "R_hand_shape" / "L_hand_shape" written out as five finger channels.
+## A finger that also has keys of its own keeps those. Problems go into `bad`.
+static func expand_hands(r: Dictionary, bad: PackedStringArray) -> Dictionary:
+	var keys: Dictionary = r.get("keys", {})
+	if not keys.has("R" + SHAPE_KEY) and not keys.has("L" + SHAPE_KEY):
+		return r
+	var hands: Dictionary = (load_json(HANDS_FILE) as Dictionary)["hands"]
+	var out := r.duplicate(true)
+	for side in ["R", "L"]:
+		if not keys.has(side + SHAPE_KEY):
+			continue
+		out["keys"].erase(side + SHAPE_KEY)
+		for f: String in CURL_FINGERS:
+			var ch := "%s_%s_curl" % [side, f]
+			if keys.has(ch):
+				continue
+			var lst: Array = []
+			for k in keys[side + SHAPE_KEY]:
+				if not (k is Array) or k.size() < 2 or not (hands.get(k[1]) is Dictionary):
+					bad.append("%s.%s%s: write [time, hand, ease?]; hands: %s" % [r.get("name", "?"), side, SHAPE_KEY,
+						", ".join(hands.keys().filter(func(h: String) -> bool: return hands[h] is Dictionary))])
+					return out
+				lst.append([k[0], float(hands[k[1]][f])] + (k as Array).slice(2))
+			out["keys"][ch] = lst
+	return out
 
 
 func _finger_curl(i: int, h: String, c: float, left: bool) -> Quaternion:
@@ -467,12 +516,15 @@ static func load_all_recipes(model_path: String = "") -> Dictionary:
 ## Checks a recipe's shape. Returns an Array of problem strings (empty = fine).
 static func validate_recipe(r: Dictionary) -> PackedStringArray:
 	var bad := PackedStringArray()
+	r = expand_hands(r, bad)
+	if not bad.is_empty():
+		return bad
 	var nm := String(r.get("name", "?"))
 	if not r.has("length") or float(r["length"]) <= 0.0:
 		bad.append("%s: 'length' (seconds, > 0) is required" % nm)
 		return bad
 	var length := float(r["length"])
-	var known := channel_names()
+	var known := channel_names() + finger_channels()
 	var keys: Dictionary = r.get("keys", {})
 	bad.append_array(HandIk.validate(r, EASES))
 	for ch in keys:
@@ -504,6 +556,7 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 	var problems := validate_recipe(r)
 	if not problems.is_empty():
 		return {"error": "\n".join(problems)}
+	r = expand_hands(r, problems)
 	var base := load_stance(String(r.get("base", "stance_relaxed")))
 	if base.is_empty():
 		return {"error": "%s: stance '%s' not found" % [r.get("name", "?"), r.get("base", "")]}
@@ -513,6 +566,9 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 	var interp := String(r.get("interp", "cubic"))
 	var do_mirror := mirror != bool(r.get("mirror", false))
 	var keys: Dictionary = r.get("keys", {})
+	for ch: String in keys:    # a single finger starts and ends like the rest of its hand
+		if ch.ends_with("_curl") and not base.has(ch) and base.has(ch.left(2) + "curl"):
+			base[ch] = base[ch.left(2) + "curl"]
 	if _has_eases(keys):
 		interp = "eased"
 	var eased := interp == "eased"

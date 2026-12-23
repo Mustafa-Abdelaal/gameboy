@@ -26,7 +26,7 @@ Opened by steps 5 and 6. Apply **one** fix, then try again. First ask: is that b
 |---|---|
 | weak hit; "strike too slow" | strike key 0.07 to 0.08 s after the wait key, ease `in`; move later keys earlier by the same amount |
 | arm jumps; "a pop"; "strike too fast" | 0.03 s more in that gap |
-| "no wind-up" | before the strike, a key that moves the arm 15 degrees the other way, ease `out` |
+| "no wind-up" (a `NOTE` needs nothing) | before the strike, a key that moves the arm 15 degrees the other way, ease `out` |
 | frozen in the hold; "no held pose" | a key 0.2 s later with the numbers 1 to 2 degrees different, ease `inout` |
 | robot, one speed | no `linear`; short gap at the strike, long ones elsewhere; `"interp": "eased"` |
 | doll, all parts move at once | `Hips` keys of the strike 0.03 s earlier, `Chest` 0.02 s earlier |
