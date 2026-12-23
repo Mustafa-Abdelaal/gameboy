@@ -1,0 +1,690 @@
+#!/usr/bin/env python3
+"""tools/anim/move.sh <id> wire <form> [--dry-run]: write a move's timeline, effect schedule and skin lines from its form.
+tools/anim/move.sh <id> unwire <form> [--dry-run]: put back what was there before.
+
+The rules are .claude/skills/animate-moves/references/effects.md. It never touches content/moves/ (the gameplay numbers).
+Exit code: 0 done, 1 the form has a FAIL or a file cannot be changed, 2 could not run.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import check_form  # noqa: E402
+import find_clip  # noqa: E402
+import plan_move  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(HERE))
+
+WRITTEN, NOT_NEEDED, NOT_YET = "WRITTEN", "NOT NEEDED", "NOT IN THE GAME YET"
+
+# Words of a form's sound field -> sound name in content/audio/audio.tres. The first line that matches wins.
+HIT_SOUNDS = ((r"crack|boom|thud|crash|heavy|blast", "hit_heavy"), (r"pop|sparkle|chime|magic|spark|burst", "welt_basic_hit"),
+              (r"light|tap|slap|cut", "hit_light"))
+SWING_SOUNDS = ((r"deep|heavy|big|roar", "swing_heavy"), (r"whoosh|swing|snap|hiss|swish", "swing"))
+
+# How far (metres) a body must leave its place before it gets a path; a smaller move is left to the hit reaction and the clip.
+HERO_MOVES, ENEMY_MOVES = 0.1, 0.25
+HOME_FRAMES = 23    # timeline frames for the way back when the form leaves a body away (two-bodies L_HOME, 46 form frames)
+HIT_GAP = 9         # frames between hits when the form has one hit and the old timeline says nothing
+BEAT_COLOURS = ("0.35, 0.5, 0.9", "0.2, 0.75, 0.85", "1, 0.95, 0.5", "0.95, 0.6, 0.2", "0.85, 0.3, 0.3", "0.35, 0.75, 0.4")
+
+# The reaction an E row asks for, by its verb. Verbs not here are the game's own hit reaction or nothing.
+REACTIONS = {"launch": "launch", "fly": "launch", "lie": "knockdown", "recover": "get_up"}
+NAMED = re.compile(r"\b([EAXVHL]_[A-Z_]+)\b")
+
+
+class Stop(Exception):
+    pass
+
+
+def half(frame):
+    """A form frame (60 a second) on the timeline (30 a second), halves rounded toward 0."""
+    return int(frame / 2)
+
+
+def num(value):
+    return "%g" % (round(value, 2) + 0)
+
+
+def read(path):
+    with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+        return f.read()
+
+
+def exists(path):
+    return os.path.isfile(os.path.join(ROOT, path))
+
+
+def span(row):
+    a, b = row[0].split(">")
+    return int(a), int(b)
+
+
+class Table:
+    """One line per form row. A row may get several answers; none may get nothing."""
+
+    def __init__(self, rows):
+        self.rows = [(lane, i, r) for lane in "AECGFHPVMWTD" for i, r in enumerate(rows[lane])]
+        self.answers = {(lane, i): [] for lane, i, _ in self.rows}
+
+    def add(self, lane, i, status, detail):
+        if (status, detail) not in self.answers[(lane, i)]:
+            self.answers[(lane, i)].append((status, detail))
+
+    def lines(self):
+        out = []
+        for lane, i, r in self.rows:
+            label = "%s %s %s" % (lane, r[0], " ".join(r[1:3]))
+            for status, detail in self.answers[(lane, i)] or [(NOT_YET, "no rule reads this row")]:
+                out.append("%-34s | %-19s | %s" % (label[:34], status, detail))
+        return out
+
+    def count(self):
+        """Rows by the worst answer they got: written, not needed, not in the game yet."""
+        out = {WRITTEN: 0, NOT_NEEDED: 0, NOT_YET: 0}
+        for key in self.answers:
+            found = [s for s, _ in self.answers[key]] or [NOT_YET]
+            out[NOT_YET if NOT_YET in found else WRITTEN if WRITTEN in found else NOT_NEEDED] += 1
+        return out
+
+
+def known_kinds():
+    """Which of the newest cue kinds this build of the game knows."""
+    text = "".join(read(p) for p in ("game/content_types/timeline_cue.gd", "game/battle/cue_player.gd") if exists(p))
+    return {k for k in ("face", "prop") if '&"%s"' % k in text}
+
+
+def limits():
+    text = read("content/presentation/body_cues.tres")
+    return {k: float(v) for k, v in re.findall(r"^(path_max_\w+|speed_\w+) = ([\d.]+)", text, re.M)}
+
+
+def pick_sound(table, words, fallback):
+    """-> (sound name, the sentence that says how it was picked)"""
+    keys = set(re.findall(r'^key = &"(\w+)"', read("content/audio/audio.tres"), re.M))
+    for pattern, name in table:
+        if name in keys and re.search(r"\b(%s)" % pattern, words, re.I):
+            return name, '%s for "%s"' % (name, words)
+    return fallback, 'nearest %s, the form wishes "%s"' % (fallback, words or "nothing said")
+
+
+# --- body paths from the G rows --------------------------------------------------
+
+def body_path(G, column, height, sign_words, least, hidden, lim, lane_end):
+    """G rows -> (cue frame, path lines, note) for one body, (None, None, why) without one.
+    column / height: the G fields of the body's place and height. sign_words: (farther x, nearer x)."""
+    if len(G) < 2:
+        return None, None, "no G rows"
+    base = float(G[0][column])
+    points = [(int(g[0]), float(g[column]) - base, float(g[height])) for g in G]
+    if max(max(abs(x), y) for _, x, y in points) < least:
+        return None, None, "moves less than %s m: the hit reaction and the clip cover it" % num(least)
+    away = [i for i, (_, x, y) in enumerate(points) if abs(x) > 0.005 or y > 0.005]
+    start, last = max(away[0] - 1, 0), min(away[-1] + 1, len(points) - 1)
+    frame = half(points[start][0])
+    by_time = {}
+    for i in range(start + 1, last + 1):
+        f, x, y = points[i]
+        before = points[i - 1]
+        words = []
+        if y > 0.005:
+            words.append("up %s" % num(y))
+        if abs(x) > 0.005:
+            words.append("%s %s" % (sign_words[0] if x > 0 else sign_words[1], num(abs(x))))
+        line = " ".join(words) or "home"
+        if (x, y) != (before[1], before[2]):
+            if any(a <= before[0] and f <= b for a, b in hidden):
+                line += " cut"
+            elif y > before[2] + 0.005:
+                line += " rise"
+            elif y < before[2] - 0.005:
+                line += " fall"
+            elif line == "home":
+                line += " in_out"
+        by_time[max(half(f) - frame, 1)] = line
+    note = ""
+    end_f, end_x, end_y = points[last]
+    if abs(end_x) > 0.005 or end_y > 0.005:
+        back = max(half(max(end_f, lane_end)) - frame, max(by_time) + 1) + HOME_FRAMES
+        by_time[back] = "home in_out"
+        note = " (the form leaves it away from home: a way back of %d frames was added)" % HOME_FRAMES
+    out = ["%d %s" % (t, by_time[t]) for t in sorted(by_time)]
+    if max(by_time) > lim["path_max_frames"]:
+        return None, None, "the path is %d frames, more than the %s allowed in body_cues.tres" % (max(by_time), num(lim["path_max_frames"]))
+    if any(y > lim["path_max_height"] or abs(x) > lim["path_max_sideways"] for _, x, y in points):
+        return None, None, "farther or higher than body_cues.tres allows"
+    return frame, out, note
+
+
+# --- the plan: form -> cues, effects, sounds, table ------------------------------
+
+def old_cues(text):
+    """The cues of a timeline file as dicts of their raw lines."""
+    out = []
+    for block in re.findall(r'\[sub_resource type="Resource" id="[^"]*"\]\n(.*?)(?=\n\n|\n\[|\Z)', text, re.S):
+        fields = dict(re.findall(r"^(\w+) = (.*)$", block, re.M))
+        if "kind" in fields:
+            out.append(fields)
+    return out
+
+
+def build(cid, moment, head, rows, old_text):
+    """-> dict: cues, entries, contact, gap, beats, sounds {skin dict: name}, table, notes"""
+    table, notes, cues, entries, sounds = Table(rows), [], [], [], {}
+    kinds, lim, kind = known_kinds(), limits(), head["KIND"]
+    move = "%s_%s" % (cid, moment)
+    first = int(rows["A"][0][0].split(">")[0])
+    limbs = check_form.LIST["lead"]
+    hits = sorted((int(c[0]), i, c) for i, c in enumerate(rows["C"]) if c[3] in ("hit", "give"))
+    main = next((c for f, _, c in hits if f == 0), hits[0][2])
+    ally = all(c[3] == "give" for _, _, c in hits)
+    thrown = all(c[1] not in limbs for _, _, c in hits)
+    contact = half(hits[0][0] - first)
+
+    def cue(frame, what, scope=0, **more):
+        new = dict(frame=frame, kind=what, scope=scope, **more)
+        if new not in cues:
+            cues.append(new)
+        return "%s at %d" % (what, frame)
+
+    # contacts and sounds
+    release = next((c for c in rows["C"] if c[3] == "release"), None)
+    for i, c in enumerate(rows["C"]):
+        f, what = int(c[0]), c[3]
+        if what == "release":
+            sounds["move_swing_sounds"], said = pick_sound(SWING_SOUNDS, c[8], "swing_heavy" if kind == "heavy" else "swing")
+            table.add("C", i, WRITTEN, "skin swing sound: %s. It plays when the move starts" % said)
+        elif what == "miss":
+            table.add("C", i, NOT_YET, "a miss has no cue of its own")
+        else:
+            level = main[5]
+            tier = {"tier": plan_move.LEVEL[level]} if level in plan_move.LEVEL else {}
+            names = ["number", "sfx"]
+            cue(0, "number", 1)
+            cue(0, "sfx", 1)
+            if what == "hit":
+                cue(0, "flash", 1)
+                cue(0, "hitstop", 1, **tier)
+                cue(0, "shake", 1, **tier)
+                names += ["flash", "hitstop", "shake"]
+            table.add("C", i, WRITTEN, "timeline: %s at 0, every hit%s" % (", ".join(names), ", tier %s" % tier["tier"] if tier and what == "hit" else ""))
+            if c is main:
+                sounds["move_hit_sounds"], said = pick_sound(HIT_SOUNDS, c[8], "hit_heavy" if level in ("L2", "L3", "L4") else "hit_light")
+                table.add("C", i, WRITTEN, "skin hit sound: %s" % said)
+            if f != 0:
+                table.add("C", i, NOT_NEEDED, "its own frame is not used: the cues fire at every hit the clip marks")
+            if "IMPACT_DRAWING" in c[7]:
+                table.add("C", i, NOT_YET, "the black and white impact drawing is for ultimates only")
+    if release is None and any(r[1] in ("strike", "toss") and r[2] not in ("body", "head", "none") for r in rows["A"]):
+        sounds["move_swing_sounds"], said = pick_sound(SWING_SOUNDS, "", "swing_heavy" if kind == "heavy" else "swing")
+        notes.append("Swing sound: %s" % said)
+
+    # the hero
+    A = plan_move.fc.beats(rows)
+    hidden = []
+    for b in A:
+        if b["verb"] == "vanish" or b["feet"] == "hidden":
+            if hidden and hidden[-1][1] == b["a"]:
+                hidden[-1] = (hidden[-1][0], b["b"])
+            else:
+                hidden.append((b["a"], b["b"]))
+    for a, b in hidden:
+        scope = 0 if a < 0 else 2
+        cue(half(a), "hide", scope, who=1)
+        cue(half(b), "show", scope, who=1)
+    hero_frame, hero_path, hero_note = body_path(rows["G"], 1, 4, ("toward", "away"), HERO_MOVES, hidden, lim, A[-1]["b"])
+    if hero_path:
+        cue(hero_frame, "path", 0 if hero_frame < 0 else 2, who=1, path=hero_path)
+    travels = lambda a, b: bool(hero_path) and any(float(x[1]) != float(y[1]) or float(x[4]) != float(y[4])
+                                                  for x, y in zip(rows["G"], rows["G"][1:]) if int(x[0]) < b and int(y[0]) > a)
+    for i, b in enumerate(A):
+        done = False
+        if any(a <= b["a"] and b["b"] <= z for a, z in hidden):
+            table.add("A", i, WRITTEN, "timeline: hide and show the hero, %d to %d" % (half(b["a"]), half(b["b"])))
+            done = True
+        if travels(b["a"], b["b"]):
+            table.add("A", i, WRITTEN, "timeline: the hero's path at %d" % hero_frame)
+            done = True
+        elif NAMED.search(b["pose"]):
+            table.add("A", i, NOT_YET, "%s: no path, %s" % (NAMED.search(b["pose"])[1], hero_note))
+            done = True
+        if b["verb"] == "home":
+            if hero_path:
+                table.add("A", i, NOT_NEEDED, "no return cue: the path brings the hero home")
+            else:
+                table.add("A", i, WRITTEN, "timeline: %s, last hit" % cue(half(b["a"]), "return", 2))
+        elif not done:
+            table.add("A", i, NOT_NEEDED, "the clip plays it")
+
+    # the enemy
+    E = rows["E"]
+    foe_frame, foe_path, foe_note = body_path(rows["G"], 2, 3, ("away", "toward"), ENEMY_MOVES, [], lim, span(E[-1])[1])
+    if foe_path:
+        cue(foe_frame, "path", 3 if foe_frame < 0 else 2, path=foe_path)
+    down = None
+    for i, r in enumerate(E):
+        a, b = span(r)
+        verb, named = r[1], NAMED.search(r[2])
+        react = REACTIONS.get(verb)
+        if react == "get_up" and not down:
+            react = None
+        if react in ("launch", "knockdown") and down:
+            react = None
+            table.add("E", i, NOT_NEEDED, "the enemy is already down or in the air")
+        moving = foe_path and any(float(x[2]) != float(y[2]) or float(x[3]) != float(y[3])
+                                  for x, y in zip(rows["G"], rows["G"][1:]) if int(x[0]) < b and int(y[0]) > a)
+        if react:
+            table.add("E", i, WRITTEN, "timeline: react %s at %d, last hit" % (react, half(a)))
+            cue(half(a), "react", 2, name=react)
+            down = None if react == "get_up" else react
+        if moving:
+            table.add("E", i, WRITTEN, "timeline: the enemy's path at %d" % foe_frame)
+        if verb in ("sway", "duck", "hop_back"):
+            table.add("E", i, NOT_YET, "the dodge pose%s" % (" (%s)" % named[1] if named else ""))
+        elif verb in ("notice", "brace", "unaware", "receive", "power_up"):
+            table.add("E", i, NOT_YET, "the game has no cue for this acting (%s)" % verb)
+        elif not react and not moving:
+            if named:
+                table.add("E", i, NOT_YET, "%s: no reaction cue and no path, %s" % (named[1], foe_note))
+            else:
+                table.add("E", i, NOT_NEEDED, "the game plays the enemy's own reaction or idle")
+    if down:    # the game wants every launch and knockdown followed by get_up
+        at = max(half(span(E[-1])[1]), max(c["frame"] for c in cues if c["kind"] == "react") + 1)
+        cue(at, "react", 2, name="get_up")
+        notes.append("The form leaves the enemy down: react get_up was added at %d." % at)
+
+    # places
+    for i, g in enumerate(rows["G"]):
+        said = False
+        x, y = float(g[1]) - float(rows["G"][0][1]), float(g[2]) - float(rows["G"][0][2])
+        for who, path, value, height, why in (("hero", hero_path, x, float(g[4]), hero_note), ("enemy", foe_path, y, float(g[3]), foe_note)):
+            if abs(value) > 0.005 or height > 0.005:
+                if path:
+                    table.add("G", i, WRITTEN, "timeline: a point of the %s's path" % who)
+                elif why.startswith("moves less"):
+                    table.add("G", i, NOT_NEEDED, "the %s %s" % (who, why))
+                else:
+                    table.add("G", i, NOT_YET, "%s: %s" % (who, why))
+                said = True
+        if not said:
+            table.add("G", i, NOT_NEEDED, "both stand at their places")
+
+    # effects
+    missing = []
+    weight = plan_move.WEIGHT.get(main[5], "light")
+    palettes = re.findall(r'&"(\w+)": ExtResource', read("content/presentation/fx_picks.tres").split("palettes = {")[1].split("}")[0])
+    for i, v in enumerate(rows["V"]):
+        f = span(v)[0]
+        name, there = plan_move.preset(v[1], thrown)
+        if not there:
+            wish = name or re.sub(r"^missing:\s*", "", v[1])
+            missing.append(wish)
+            table.add("V", i, NOT_YET, "effect missing: %s" % wish)
+            continue
+        words = v[1].split()[1:]
+        palette = next((w for w in words if w in palettes), None)
+        if not palette:
+            palette = "light"
+            asked = next((w for w in words if not re.fullmatch(r"S|M|L|XL", w)), "none given")
+            notes.append("palette missing: %s (V %s uses light)" % (asked, v[0]))
+        size = next((w for w in words if re.fullmatch(r"S|M|L|XL", w)), None)
+        if not size:
+            metres = re.search(r"([\d.]+) m\b", v[4])
+            m = float(metres[1]) if metres else None
+            size = "M" if m is None else "S" if m < 0.7 else "M" if m <= 1.3 else "L" if m <= 2 else "XL"
+        direction = next((w for w in words if re.fullmatch(r"across_lr|across_rl|down_right|down_left|up_right|up|down", w)), "auto")
+        at = "contact" if f == 0 or name in ("bolt_small", "glint") else "contact%+d" % f
+        entries.append(dict(preset=name, palette=palette, size=size, direction=direction, at=at, weight=weight))
+        table.add("V", i, WRITTEN, "schedule: %s %s %s %s, %s" % (name, palette, size, direction, at))
+    old = old_cues(old_text)
+    if entries:
+        cue(half(first), "fx_schedule", 0, name=move)
+
+    # camera
+    moved = False
+    for i, m in enumerate(rows["M"]):
+        f, how = span(m)[0], m[2]
+        if how in ("push", "follow") and not moved and not ally and (kind, not thrown) in plan_move.CAMERA:
+            moved = True
+            name = plan_move.CAMERA[(kind, not thrown)]
+            table.add("M", i, WRITTEN, "timeline: %s %s" % (cue(half(f), "camera_move", 0, name=name), name))
+        elif how == "return":
+            table.add("M", i, WRITTEN, "timeline: %s idle, last hit" % cue(half(f), "camera_shot", 2, name="idle"))
+        elif how == "shake" and any(c["kind"] == "shake" for c in cues):
+            table.add("M", i, NOT_NEEDED, "the shake cue of the hit does it")
+        elif how == "still":
+            table.add("M", i, NOT_NEEDED, "the camera stands still by itself")
+        elif ally and how in ("push", "follow"):
+            table.add("M", i, NOT_NEEDED, "a buff on an ally gets no camera move")
+        else:
+            table.add("M", i, NOT_YET, "camera: %s %s (a normal move gets one camera move and no cuts)" % (m[1], how))
+
+    # face, hands, props, surroundings, time, loose parts
+    for i, r in enumerate(rows["F"]):
+        if "face" in kinds:
+            table.add("F", i, WRITTEN, "timeline: %s %s" % (cue(half(span(r)[0]), "face", 0, name=r[1]), r[1]))
+        else:
+            table.add("F", i, NOT_YET, "face %s" % r[1])
+    for i, _ in enumerate(rows["H"]):
+        table.add("H", i, NOT_NEEDED, "hand shapes belong to the animation (plan puts them in a recipe), not the timeline")
+    props = {}
+    for i, r in enumerate(rows["P"]):
+        props.setdefault(r[1], []).append((i, r))
+    for prop, lines in props.items():
+        path = []
+        for i, r in lines:
+            sizes = re.findall(r"\d+(?:\.\d+)?", r[4])[:2]
+            path.append(" ".join([num(span(r)[0] / 2), r[2], r[3]] + sizes))
+        if "prop" in kinds:
+            cue(half(span(lines[0][1])[0]), "prop", 0, name=prop, path=path)
+        for i, r in lines:
+            table.add("P", i, WRITTEN if "prop" in kinds else NOT_YET, ("timeline: prop %s, %s" if "prop" in kinds else "prop %s: %s") % (prop, r[2]))
+    for i, r in enumerate(rows["W"]):
+        table.add("W", i, NOT_YET, "surroundings: %s" % r[1])
+    for i, r in enumerate(rows["T"]):
+        a, b = span(r)
+        speed = re.search(r"\d*\.?\d+", r[1])
+        frames = max(half(b - a), 1)
+        if speed and lim["speed_min"] <= float(speed[0]) <= lim["speed_max"] and frames <= lim["speed_max_frames"]:
+            table.add("T", i, WRITTEN, "timeline: %s, speed %s for %d frames" % (cue(half(a), "speed", 0, amount=float(speed[0]), frames=frames), speed[0], frames))
+        else:
+            table.add("T", i, NOT_YET, "speed '%s' for %d frames: not a number inside the limits of body_cues.tres" % (r[1], frames))
+    for i, r in enumerate(rows["D"]):
+        table.add("D", i, NOT_YET, "loose parts: %s" % r[1])
+
+    # what stays from the old file when the form gives no effect
+    if not entries:
+        for o in old:
+            if o["kind"] in ('&"vfx"', '&"tell"'):
+                raw = {k: v for k, v in o.items() if k not in ("script", "frame", "kind", "scope")}
+                cue(int(o.get("frame", "0")), o["kind"][2:-1], int(o.get("scope", "0")), raw=raw)
+    made = {(c["kind"], c["frame"]) for c in cues}
+    gone = ["%s at %s" % (o["kind"][2:-1], o.get("frame", "0")) for o in old if (o["kind"][2:-1], int(o.get("frame", "0"))) not in made]
+    if gone:
+        notes.append("Old cues the form does not ask for, removed: %s" % ", ".join(gone))
+
+    beats = [(b["verb"] if b["verb"] != "home" else "return", half(b["a"] - hits[0][0]) + contact, half(b["b"] - hits[0][0]) + contact) for b in A]
+    later = [f for f, _, _ in hits if f > hits[0][0]]
+    found = re.search(r"^fallback_hit_gap_frames = (\d+)", old_text, re.M)
+    gap = half(later[0] - hits[0][0]) if later else int(found[1]) if found else HIT_GAP
+    order = sorted(range(len(cues)), key=lambda n: (cues[n]["frame"], n))
+    return dict(cues=[cues[n] for n in order], entries=entries, contact=contact, gap=gap, beats=beats, sounds=sounds, table=table, notes=notes,
+                missing=missing, props=sorted(props), form_hits=len(hits))
+
+
+# --- the files -------------------------------------------------------------------
+
+def header(script_class, old_text):
+    """The first line, keeping the uid Godot gave an older file."""
+    uid = re.search(r'^\[gd_resource[^\]]*uid="([^"]+)"', old_text)
+    return '[gd_resource type="Resource" script_class="%s" format=3%s]\n' % (script_class, ' uid="%s"' % uid[1] if uid else "")
+
+
+def timeline_text(move, plan, old_text):
+    out = [header("MoveTimeline", old_text)]
+    for n, name in ((1, "move_timeline"), (2, "timeline_beat"), (3, "timeline_cue")):
+        out.append('[ext_resource type="Script" path="res://game/content_types/%s.gd" id="%d"]' % (name, n))
+    for i, (name, a, b) in enumerate(plan["beats"]):
+        out.append('\n[sub_resource type="Resource" id="beat_%d"]\nscript = ExtResource("2")\nname = &"%s"\nstart_frame = %d\nend_frame = %d\ncolor = Color(%s, 1)'
+                   % (i, name, a, b, BEAT_COLOURS[i % len(BEAT_COLOURS)]))
+    for i, c in enumerate(plan["cues"]):
+        lines = ['\n[sub_resource type="Resource" id="cue_%d"]' % i, 'script = ExtResource("3")', "frame = %d" % c["frame"], 'kind = &"%s"' % c["kind"], "scope = %d" % c["scope"]]
+        if "name" in c:
+            lines.append('name = &"%s"' % c["name"])
+        if "tier" in c:
+            lines.append('tier = &"%s"' % c["tier"])
+        for key in ("amount", "who", "frames"):
+            if key in c:
+                lines.append("%s = %s" % (key, num(c[key])))
+        if "path" in c:
+            lines.append("path = PackedStringArray(%s)" % ", ".join(json.dumps(p) for p in c["path"]))
+        lines += ["%s = %s" % kv for kv in c.get("raw", {}).items()]
+        out.append("\n".join(lines))
+    refs = lambda word, count: ", ".join('SubResource("%s_%d")' % (word, i) for i in range(count))
+    out.append('\n[resource]\nscript = ExtResource("1")\nid = &"%s"\nfps = 30\ncontact_frame = %d\nfallback_hit_gap_frames = %d' % (move, plan["contact"], plan["gap"]))
+    out.append('beats = Array[ExtResource("2")]([%s])\ncues = Array[ExtResource("3")]([%s])' % (refs("beat", len(plan["beats"])), refs("cue", len(plan["cues"]))))
+    return "\n".join(out) + "\n"
+
+
+def schedule_text(plan, old_text):
+    out = [header("FxSchedule", old_text),
+           '[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]',
+           '[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]']
+    for i, e in enumerate(plan["entries"]):
+        out.append('\n[sub_resource type="Resource" id="e%d"]\nscript = ExtResource("entry")\npreset = &"%s"\npalette = &"%s"\nsize = &"%s"\ndirection = &"%s"\nat = "%s"\nweight = &"%s"'
+                   % (i, e["preset"], e["palette"], e["size"], e["direction"], e["at"], e["weight"]))
+    out.append('\n[resource]\nscript = ExtResource("schedule")\nentries = Array[ExtResource("entry")]([%s])' % ", ".join('SubResource("e%d")' % i for i in range(len(plan["entries"]))))
+    return "\n".join(out) + "\n"
+
+
+def dict_get(text, name, move):
+    """The value of &"move" in the skin's dictionary `name`, or None."""
+    block = re.search(r"^%s = \{\n(.*?)^\}" % name, text, re.M | re.S)
+    found = block and re.search(r'^&"%s": (.*?),?$' % move, block[1], re.M)
+    return found[1] if found else None
+
+
+def dict_set(text, name, move, value):
+    """Sets, adds or (value None) removes one line of a dictionary of the skin; nothing else changes."""
+    line = '&"%s": %s' % (move, value)
+    block = re.search(r"^%s = \{\n(.*?)^\}\n?" % name, text, re.M | re.S)
+    if not block:
+        return text if value is None else text.rstrip("\n") + "\n%s = {\n%s\n}\n" % (name, line)
+    lines = [x.rstrip(",") for x in block[1].splitlines()]
+    at = next((i for i, x in enumerate(lines) if x.startswith('&"%s": ' % move)), None)
+    if value is None:
+        if at is None:
+            return text
+        del lines[at]
+    elif at is None:
+        lines.append(line)
+    else:
+        lines[at] = line
+    new = "%s = {\n%s\n}\n" % (name, ",\n".join(lines)) if lines else ""
+    return text[:block.start()] + new + text[block.end():]
+
+
+def skin_lines(text, move, moment, timeline, sounds):
+    """The skin with this move's timeline and sounds -> (text, {dict name: new value})"""
+    res = "res://" + timeline
+    have = re.search(r'^\[ext_resource [^\]]*path="%s"[^\]]* id="([^"]+)"\]' % re.escape(res), text, re.M)
+    ident = have[1] if have else "tl_%s" % moment
+    if not have:
+        if re.search(r'\bid="%s"' % ident, text):
+            ident = "tl_wire_%s" % moment
+        last = list(re.finditer(r"^\[ext_resource .*\n", text, re.M))[-1]
+        text = text[:last.end()] + '[ext_resource type="Resource" path="%s" id="%s"]\n' % (res, ident) + text[last.end():]
+    values = {"timelines": 'ExtResource("%s")' % ident}
+    values.update({k: '&"%s"' % v for k, v in sounds.items()})
+    for name, value in values.items():
+        text = dict_set(text, name, move, value)
+    return text, values
+
+
+def sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def put(path, text):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+def backup_dir(cid, moment):
+    return os.path.join("pipeline", cid, "work", "before_wire", moment)
+
+
+def save(cid, moment, files, skin, skin_text, values):
+    """Writes what differs, after keeping what was there before. -> the written paths"""
+    move, folder = "%s_%s" % (cid, moment), backup_dir(cid, moment)
+    manifest = json.loads(read(folder + "/manifest.json")) if exists(folder + "/manifest.json") else {"files": {}, "skin": {}}
+    before = json.dumps(manifest, sort_keys=True)
+    written = []
+    for path, text in files.items():
+        now = read(path) if exists(path) else None
+        kept = manifest["files"].get(path)
+        if kept is None or (now is not None and sha(now) != kept["wrote"] and now != text):    # someone changed it since: keep that version
+            if now != text:
+                if now is not None:
+                    put(folder + "/" + os.path.basename(os.path.dirname(path)) + "__" + os.path.basename(path), now)
+                manifest["files"][path] = {"existed": now is not None, "wrote": sha(text)}
+        else:
+            kept["wrote"] = sha(text)
+        if now != text:
+            put(path, text)
+            written.append(path)
+    old = read(skin)
+    for name, value in values.items():
+        now = dict_get(old, name, move)
+        kept = manifest["skin"].get(name)
+        if kept is None or (now != kept["wrote"] and now != value):
+            if now != value:
+                manifest["skin"][name] = {"before": now, "wrote": value}
+        else:
+            kept["wrote"] = value
+    if old != skin_text:
+        put(skin, skin_text)
+        written.append(skin)
+    if json.dumps(manifest, sort_keys=True) != before:
+        put(folder + "/manifest.json", json.dumps(manifest, indent=1, sort_keys=True) + "\n")
+    return written
+
+
+def unwire(cid, moment, dry=False):
+    move, folder = "%s_%s" % (cid, moment), backup_dir(cid, moment)
+    if not exists(folder + "/manifest.json"):
+        return 1, ["FAIL  unwire %s: nothing was wired (no %s)." % (move, folder)]
+    manifest = json.loads(read(folder + "/manifest.json"))
+    skin = "content/skins/%s_default.tres" % cid
+    out, text = [], read(skin)
+    for name, kept in manifest["skin"].items():
+        ident = re.match(r'ExtResource\("(.*)"\)', kept["wrote"])
+        text = dict_set(text, name, move, kept["before"])
+        if ident and kept["before"] != kept["wrote"] and text.count('ExtResource("%s")' % ident[1]) == 0:
+            text = re.sub(r'^\[ext_resource [^\n]* id="%s"\]\n' % ident[1], "", text, flags=re.M)
+        out.append("%s  skin %s: %s" % ("WOULD PUT BACK" if dry else "PUT BACK", name, kept["before"] or "no line"))
+    for path, kept in manifest["files"].items():
+        copy = folder + "/" + os.path.basename(os.path.dirname(path)) + "__" + os.path.basename(path)
+        out.append("%s  %s" % (("WOULD PUT BACK" if dry else "PUT BACK") if kept["existed"] else ("WOULD DELETE" if dry else "DELETED"), path))
+        if dry:
+            continue
+        if kept["existed"]:
+            put(path, read(copy))
+        elif exists(path):
+            os.remove(os.path.join(ROOT, path))
+    if not dry:
+        put(skin, text)
+        shutil.rmtree(os.path.join(ROOT, folder))
+    return 0, out
+
+
+def warnings(cid, moment, name, plan, skin_text):
+    out = []
+    move = "content/moves/%s_%s.tres" % (cid, moment)
+    if not exists(move):
+        out.append("WARN  no %s: the move's number of hits could not be compared." % move)
+    else:
+        found = re.search(r"^hits = (\d+)", read(move), re.M)
+        hits = int(found[1]) if found else 1
+        if hits != plan["form_hits"]:
+            out.append("WARN  the form has %d hit(s), %s has %d. The move's numbers were not touched; tell the owner." % (plan["form_hits"], move, hits))
+    marks = "content/clip_marks/%s.tres" % cid
+    if exists(marks):
+        clips = ["custom/" + name] + re.findall(r'"([^"]+)"', dict_get(skin_text, "move_anims", "%s_%s" % (cid, moment)) or "")
+        for clip in clips:
+            if '"%s"' % clip in read(marks):
+                out.append("WARN  clip_marks: %s has saved hit times for %s. They win over contact_frame. Not edited." % (marks, clip))
+    return out
+
+
+def wire(cid, form, dry=False, undo=False):
+    """-> (exit code, printed lines)"""
+    path = form if os.path.isabs(form) or os.path.isfile(form) else os.path.join(ROOT, form)
+    if not os.path.isfile(path):
+        raise Stop("there is no form %s. Fix: check the spelling." % form)
+    blocks = check_form.forms(path)
+    if len(blocks) != 1:
+        raise Stop("%s must hold exactly one ```form block, it has %d." % (form, len(blocks)))
+    checked = check_form.check(blocks[0])
+    fails = [x for x in checked if x.startswith("FAIL")]
+    head, rows = check_form.parse(blocks[0])
+    if fails and not (undo and head.get("KIND")):
+        return 1, fails + ["Nothing was written. The form's writer fixes the form."]
+    name, kind = head["MOVE"], head["KIND"]
+    moment = "light" if kind == "followup" else kind
+    move = "%s_%s" % (cid, moment)
+    if undo:
+        return unwire(cid, moment, dry)
+    skin = "content/skins/%s_default.tres" % cid
+    timeline = "content/presentation/timelines/%s.tres" % move
+    schedule = "content/presentation/fx_schedules/%s.tres" % move
+    old_text = read(timeline) if exists(timeline) else ""
+    ultimate = kind == "ultimate"
+    plan = build(cid, moment, head, rows, old_text)
+    out = [x for x in checked if x.startswith("WARN")]
+    skin_text = read(skin) if exists(skin) else ""
+    written, refused = [], ""
+    if ultimate:
+        refused = "an ultimate is another skill's work. Nothing was written; WRITTEN below means what a normal timeline would hold."
+    elif re.search(r"^(hits_in_turn|fit_clip) = true", old_text, re.M):
+        refused = "%s is a hand-built timeline with hits_in_turn or fit_clip. It is not replaced." % timeline
+    elif not skin_text:
+        refused = "no %s." % skin
+    if not refused:
+        files = {timeline: timeline_text(move, plan, old_text)}
+        if plan["entries"]:
+            files[schedule] = schedule_text(plan, read(schedule) if exists(schedule) else "")
+        new_skin, values = skin_lines(skin_text, move, moment, timeline, plan["sounds"])
+        for sound, value in values.items():
+            was = dict_get(skin_text, sound, move)
+            if sound != "timelines" and was and was != value:
+                plan["notes"].append("Skin %s was %s, now %s." % (sound, was, value))
+        if dry:
+            written = [p for p, t in files.items() if not exists(p) or read(p) != t] + ([skin] if new_skin != skin_text else [])
+        else:
+            written = save(cid, moment, files, skin, new_skin, values)
+    out += plan["table"].lines()
+    n = plan["table"].count()
+    out.append("Rows: %d written, %d not needed, %d not in the game yet (%d in all)" % (n[WRITTEN], n[NOT_NEEDED], n[NOT_YET], sum(n.values())))
+    if plan["missing"]:
+        out.append("Missing effects: %s" % ", ".join(sorted(set(plan["missing"]))))
+    if plan["props"] and "prop" not in known_kinds():
+        out.append("Props the game cannot show yet: %s" % ", ".join(plan["props"]))
+    out += ["NOTE  " + x for x in plan["notes"]] + warnings(cid, moment, name, plan, skin_text)
+    if refused:
+        out.append("NOT WRITTEN: " + refused)
+        return (0 if dry or ultimate else 1), out
+    out.append("%s: %s" % ("DRY RUN, would change" if dry else "CHANGED", ", ".join(written) or "nothing"))
+    if not dry:
+        out.append("Put it back with: tools/anim/move.sh %s unwire %s" % (cid, form))
+    return 0, out
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="tools/anim/move.sh", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("id")
+    p.add_argument("command", choices=("wire", "unwire"))
+    p.add_argument("form", help="pipeline/<id>/forms/<Name>.form.md")
+    p.add_argument("--dry-run", action="store_true")
+    a = p.parse_args(argv)
+    try:
+        if not re.fullmatch(r"[a-z0-9_]+", a.id):
+            raise Stop("id is lower case letters, numbers, _.")
+        code, out = wire(a.id, a.form, a.dry_run, a.command == "unwire")
+    except (Stop, OSError, KeyError, IndexError, ValueError) as e:
+        print("FAIL  %s: %s: %s" % (a.command, type(e).__name__, e))
+        return 2
+    print("\n".join(out))
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

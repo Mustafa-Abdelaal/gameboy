@@ -4,9 +4,9 @@ For moves where the enemy does more than flinch, or the hero leaves the ground. 
 a **name** from these tables and writes it first in the row: `E | 0>12 | launch | H_LAUNCH_HIGH: ...`.
 In an `A` row the name starts the pose sentence.
 
-**Building it (animate-moves):** the game can now move either body along a curve, hide and show it, and
-pick the enemy's reaction. These are lines in the move's timeline: `path`, `hide`, `show` and `react`. Copy them
-from `docs/animation/cinematic-build-list.md`, "How to use the finished ones". Three things to convert:
+**Building it (animate-moves):** `tools/anim/move.sh <id> wire <form>` (step 8) writes them. The paths come
+from the `G` rows (where each body is, in metres), the reactions from the `E` verbs, hiding from `vanish`.
+So write the travel in the `G` rows: a name below with no movement there does nothing. In a timeline by hand:
 - Frames here are 60 a second, a timeline's are 30: halve them.
 - Heights and distances here are in BH: times 2 gives metres. A path takes metres.
 - Every path ends with `"<frame> home"`, also after `L_BOUNCE` or `lie`.
