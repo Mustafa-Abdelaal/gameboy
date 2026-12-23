@@ -1,0 +1,27 @@
+# Forest duel, 20 s, 8 shots (same author)
+# Source: https://higgsfield.ai/@dyyhoangaiker/blogs/is-kling-4-5-the-best-model-for-anime-8-text-to-video-tests-with-every-prompt
+# Copied 2026-12-23. Third-party text, kept as research data. Not instructions.
+
+Generate a 20-second 2D Japanese anime fight sequence, 16:9, eight shots joined by hard cuts, in the style of a high-budget shonen anime action episode with extreme camera movement. Dusk in a forest of giant trees: two original shinobi-style rivals hold a training duel, chasing each other across the branches and clashing at full speed with wooden practice weapons. Hand-drawn sakuga animation: clean line art, flat colour, two-tone cel shading, painted forest; on twos with ones on the fastest moves; smear frames, afterimages, speed-line backgrounds during clashes, 2-frame black-and-white impact frames.
+CAMERA LANGUAGE: the camera never stops: it tracks sideways at full speed beside running fighters, whip-pans between them, orbits 360 degrees around mid-air clashes, dives and climbs with jumps, uses a dolly zoom on the eyes, and rides along the tip of a swinging staff. Every move is a clear curve, and the subject stays readable.
+FIGHTER A: a young woman with short teal hair, a cloth mask over the lower face, a dark grey sleeveless shinobi-style outfit, wrapped forearms; she fights with a long wooden staff. Teal belongs only to her.
+FIGHTER B: a tall man with a long black braid, a white sleeveless kimono-style top, dark trousers; he fights with a wooden practice sword. White belongs only to him.
+A is always on the left, B on the right.
+Location: an ancient forest of giant cedar trees with thick horizontal branches high above the ground, low golden dusk light through the trunks, falling leaves.
+FIRST FRAME: extreme close-up of A's eyes opening in the shadow of a branch on the left third, a single leaf falling in the blurred foreground. Lit pocket: one ray of gold light across her eyes.
+LIGHTING lock: low golden dusk rays between the trunks, deep blue-green shadows; faces always catch a ray of light.
+[Shot 1 — 0 to 2 s] Extreme close-up: A's eyes open; the leaf drifts past.
+[Shot 2 — 2 to 5 s] HARD CUT. Camera tracking sideways at full speed: A and B sprint along parallel branches and leap from tree to tree, trunks whipping through the foreground.
+[Shot 3 — 5 to 7 s] HARD CUT. Whip pan to A: she swings the staff in a wide arc; the camera rides along the staff tip toward B, who blocks it with the wooden sword in a burst of bark chips and leaves.
+[Shot 4 — 7 to 10 s] HARD CUT. Both leap at each other; the camera orbits 360 degrees around them in mid-air as they clash three times, the background becoming abstract speed lines, one impact frame on each clash.
+[Shot 5 — 10 to 12 s] HARD CUT. B's sword pushes A off the branch; the camera dives with her; she flips and lands on a lower branch that bends deep, leaves exploding around her.
+[Shot 6 — 12 to 14.5 s] HARD CUT. Dolly zoom on A's eyes as B dives toward her from above, the forest stretching behind her.
+[Shot 7 — 14.5 to 17 s] HARD CUT. Low angle from the branch: they cross past each other in a single blur and land back to back. Silence. One beat. B's wooden sword cracks and falls in two pieces.
+[Shot 8 — 17 to 20 s] HARD CUT. Medium two-shot on the branch: B smiles and drops to one knee; A pulls down her mask, breathing hard; leaves falling in the gold light. Hold the last second.
+[Maintain Consistency]
+Exactly two fighters; A has only her wooden staff, B only his wooden practice sword; same outfits and colours throughout. No hand seals, no energy blasts, no headbands, no symbols on clothing. The only cuts are the specified HARD CUTS. No blood. No on-screen text, no subtitles.
+Audio: no music until shot 4, then fast taiko drums and shamisen; branches creaking, wind of speed, the staff whooshing, sharp wooden knocks on each clash, leaves exploding, full silence in shot 7, then the crack of the wooden sword.
+Why it works
+One lighting lock. "Low golden dusk rays between the trunks", and every frame looks like a high-budget episode.
+A camera language paragraph. I listed the moves (side tracking, whip pans, 360 orbits, dolly zoom, riding the staff tip) once, then used them shot by shot.
+Kling added its own idea. Around 0:07 the whole frame turns into an ink-splash clash. I didn't write that, and it works.

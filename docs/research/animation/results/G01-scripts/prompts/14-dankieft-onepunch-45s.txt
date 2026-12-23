@@ -1,0 +1,148 @@
+# One-punch gag fight, 45 s, 20 shots (Dan Kieft)
+# Source: https://kling-4-5-ai-animation.vercel.app/
+# Copied 2026-12-23. Third-party text, kept as research data. Not instructions.
+
+Sound: five short spoken lines in Japanese, the sounds of the street and the fight, and an original hard-rock score in the fight only.
+SCENE CONTEXT
+A 45-second action-comedy anime film, 16:9, WITH CUTS: twenty shots joined by nineteen hard cuts, every shot from a new angle. A sunny afternoon on a quiet suburban Japanese shopping street. DAN, a bored young man, is checking a cabbage at an outdoor vegetable stand run by a small, timid middle-aged woman, THE VENDOR, already anxious, while a towering two-headed bio-mechanical monster looms behind him. The monster mocks him and slams a hand on his shoulder; DAN's blond wig flies off and THE VENDOR ducks behind her crates. DAN, bored, throws one lazy punch: impact frames, a slow-motion close-up of the monster's stunned face as it screams, then it is blasted far down the street and crashes into the crossroads. The monster returns in full combat mode; DAN dodges everything without effort, vanishes, and is found back at the stand with his back to the street. The monster charges him from behind; without looking, DAN turns around straight into one punch that blows it into a thousand pieces and rips down the whole street. THE VENDOR rises shaking and, trembling visibly, sells him one cabbage; DAN apologises for the mess and walks away. The film opens on the start frame.
+THE GAG - CRITICAL: the comedy is the contrast between two drawing modes. In the calm beats, DAN is drawn simply and flatly: a blank, half-lidded, bored face, few lines, almost no shading. In the fight beats, the monster and the destruction are drawn in explosive, hyper-detailed action animation. DAN never changes expression, never takes a fighting stance, never breathes hard, from the first frame to the last.
+THE MONSTER IS A REAL THREAT - CRITICAL: a dangerous, skilled, fast bio-mechanical war machine: armour plates that shift and lock, glowing red reactor veins, forearm vents that blast red exhaust for bursts of speed, forearm cannons that unfold from the ribbed segments, joints that hiss steam. It fights like a trained four-armed martial artist.
+THE HAIRLINE - CRITICAL: under the wig DAN has monk-style baldness: a large round shiny bald patch covering the whole top of his head, with a ring of short, thin BLOND hair around the sides and the back and a few sparse blond wisps at the front. This look holds from shot 3 to shot 19.
+THE VENDOR - CRITICAL: in shot 1 she stands behind her crates, visibly anxious: hunched, clutching her apron with both hands, eyes darting up at the monster, lips pressed tight, trembling slightly. In shot 2, the instant the wig flies, she ducks out of sight. From shot 2 to shot 18, in every shot where the stall is seen, she is crouched on the floor behind her crates, hands over her head, trembling, now and then peeking over the edge with wide eyes. She is never hit. In shot 19 she is hesitant and terrified: she rises halfway, flinches, and holds the cabbage out with both arms shaking so visibly that the cabbage trembles.
+THE FIRST PUNCH - CRITICAL, shots 4 and 5: impact frames on contact, then a slow-motion close-up of the monster's stunned face as it screams, then a snap back to full speed as it is blasted down the street; in shot 6 we see it land.
+CRITICAL - What holds through the whole film.
+C1 Exactly three figures: DAN, THE MONSTER and THE VENDOR, who stays at her stall. The street is empty of other people.
+C2 In every shot where both are seen side by side, DAN is on the LEFT of frame and THE MONSTER on the RIGHT. Exceptions, named in their text: shots 14 and 16, and the start of shot 17, where DAN's back is turned.
+C3 DAN holds the white plastic bag in his LEFT hand through the whole film. He punches, pays and takes the cabbage only with his RIGHT hand.
+C4 DAN is never hit by an attack: every attack misses him by a hair or explodes around him. He moves only to dodge, with the smallest possible motion.
+C5 THE MONSTER's end is cartoonish: chunks of cracked dark armour and glowing purple goo. No red blood. No human is ever hurt.
+STYLE
+Japanese TV action-comedy anime in the style of the start frame: clean black ink outlines, flat bright colours, hard cel shading, sunny afternoon light, a deep blue sky with white clouds. Calm beats are drawn simply and held almost still. Fight beats switch to top-tier hand-drawn action animation (sakuga): smear frames, afterimages, white ribbon trails of dust behind every dash, explosions as flat cel shapes of white and orange light with black rubble spinning in front, flat grey cel smoke. Not 3D, not CG, not live action.
+CAMERA LAW
+A virtual anime camera. Calm beats: locked off or very slow pushes, eye level, deadpan. Fight beats: wide lenses close to the bodies, low tracking, whip pans, aerial views, shake on every hit. One camera behaviour per shot, named in its text.
+GEOGRAPHY, fixed for the whole film
+A quiet suburban shopping street. The VEGETABLE STAND: on the LEFT side of the street, under a dark green awning, crates of cabbages, carrots, tomatoes and leeks. Shop fronts with glass doors on the RIGHT side. The street runs away to a wide empty crossroads.
+CHARACTER DAN: a young man in his late 20s, as in the start frame, with a thin moustache and a small beauty mark on his cheek. Oversized black T-shirt, loose beige trousers, white sneakers. Until shot 2 he wears a messy blond wig; under it, THE HAIRLINE. His face is always blank and bored, eyes half-closed. He moves slowly and lazily, except when he moves too fast to see.
+VOICE DAN: speaks Japanese; a young man, low, flat, monotone and bored, the sentence trailing off.
+CHARACTER THE MONSTER: as in the start frame: about three metres tall, two heads with glowing red eyes and grinning teeth, a dark violet armoured exoskeleton with glowing red veins, four long arms with huge clawed hands.
+VOICE THE MONSTER: speaks Japanese; only its RIGHT head speaks; a huge, deep, gravelly voice with a metallic echo; arrogant, every sentence ending on a growl. Its LEFT head only grins and roars.
+CHARACTER THE VENDOR: a small, round middle-aged Japanese woman with short permed dark hair, a white headscarf, a green apron over a pale cardigan and black rubber boots. She never speaks; at most a tiny frightened squeak.
+ACTING: each one first sees or hears the thing, the face reacts, then the line comes. DAN's reaction is always a slow blink. The lines are exactly as written in { }, each said once by its own speaker, nothing added; whoever is not speaking keeps the mouth closed.
+PROPS
+CABBAGE: one round green cabbage in DAN's RIGHT hand in shot 1; he drops it back on the stand in shot 2. In shot 19 THE VENDOR hands him a cabbage; he takes it with his RIGHT hand and in shot 20 drops it into his bag.
+BAG: one thin white plastic shopping bag, in DAN's LEFT hand from the first frame to the last.
+WIG: a messy blond wig, on DAN's head until shot 2; it lands on the cabbages and stays there until DAN puts it back on in shot 20.
+FORMAT - Multi-shot: exactly twenty shots, 45 seconds in all, hard cuts at 2.5s, 4.5s, 6s, 7.5s, 10s, 12s, 13s, 14.5s, 17s, 19s, 21.5s, 24s, 25.5s, 27s, 29s, 30.5s, 34s, 37.5s and 41s. Real speed everywhere except the slow-motion beats written inside shots 5, 11 and 17.
+FIRST FRAME: exactly the start frame.
+SHOTS
+SHOT 1 (0-2.5s)
+1.1 START The start frame: DAN at the vegetable stand checking the cabbage, the bag in his LEFT hand, THE MONSTER looming right behind him; THE VENDOR behind her crates, hunched and anxious, clutching her apron, eyes darting up at the monster.
+1.2 ACTION The monster's RIGHT head leans down over DAN's shoulder, grinning. THE MONSTER, a mocking growl: {おい、虫けら。} THE VENDOR shrinks back a little, trembling.
+1.3 CAMERA Locked off, the slightest push-in.
+1.4 SOUND Cicadas, light street ambience, hissing joints, the line.
+SHOT 2 (2.5-4.5s) - cut to a shot
+2.1 START Medium shot from the side: DAN on the LEFT, THE MONSTER's huge clawed hand coming down from the RIGHT, THE VENDOR behind the crates.
+2.2 ACTION The clawed hand swats down across DAN's head and slams onto his shoulder; DAN's body does not move at all, but the blond wig flies off, flips once in the air and lands on the cabbages; the cabbage drops from his hand onto the stand. The instant the wig flies, THE VENDOR ducks out of sight behind the crates with a tiny squeak.
+2.3 CAMERA Locked off; a small shake on the slam; the wig flip held for a beat at its top.
+2.4 SOUND A heavy slap, a soft comic pop, a tiny squeak, the wig landing with a flop.
+SHOT 3 (4.5-6s) - cut to a shot
+3.1 START Front close-up of DAN, slightly from above: the shiny bald crown, the thin ring of blond hair, a comic glint sparkling across the top; his face blank.
+3.2 ACTION He blinks once, slowly, and slides his eyes toward the monster without turning his head.
+3.3 CAMERA Locked off, dead centre, deadpan.
+3.4 SOUND One cicada, a tiny sparkle sound.
+SHOT 4 (6-7.5s) - cut to a shot
+4.1 START Medium two-shot from the side, DAN on the LEFT, THE MONSTER on the RIGHT, still grinning.
+4.2 ACTION DAN throws a lazy, almost careless RIGHT punch into the monster's face. At contact, impact frames: a pure white frame, an inverted black-and-white frame, a frame of rough line art only.
+4.3 CAMERA Locked off, a hard shake on contact.
+4.4 SOUND A small dull tap, then a sudden silence.
+SHOT 5 (7.5-10s) - cut to a shot, with a slow-motion beat
+5.1 START Extreme close-up of the monster's RIGHT head, DAN's fist pressed into its cheek at the edge of frame.
+5.2 ACTION In slow motion the cheek and jaw ripple outward from the fist in a shock wave, the eyes bulge, the pupils shrink to dots, and the mouth stretches wide. THE MONSTER, a long, stretched, stunned scream: {なにいいいいっ！？} At 9.2s the shot snaps back to full speed: the head whips away out of frame and THE MONSTER is blasted backward down the street like a missile, a long white ribbon of dust trailing behind it into the sky.
+5.3 CAMERA Locked tight on the face during the slow motion, then a whip pan after the flying monster. Still moving at the cut.
+5.4 SOUND The scream stretched low and slow, then a sonic boom and a fading whistle.
+SHOT 6 (10-12s) - cut to a shot
+6.1 START Wide at the empty crossroads far down the street, still and quiet.
+6.2 ACTION THE MONSTER comes flying in from the RIGHT of frame like a missile, the white ribbon of dust behind it, and slams back-first into the asphalt: the road bursts into a huge crater, chunks of asphalt spin through the air, a dome of dust and smoke rolls outward and a lamp post bends flat; the monster lies sprawled in the crater, sparks crackling over its armour.
+6.3 CAMERA Locked off wide, a violent shake on the landing.
+6.4 SOUND A rising whistle, a colossal crash, debris raining down.
+SHOT 7 (12-13s) - cut to a shot
+7.1 START Low in front of the crater: THE MONSTER rising out of the smoke.
+7.2 ACTION Its armour plates lock with clacks, the red veins flare, the forearm vents hiss steam; its glowing red pupils narrow to points and lock on target.
+7.3 CAMERA A fast push-in onto its eyes.
+7.4 SOUND Mechanical clacks, hissing steam, a double roar; the score hits here with heavy drums and distorted guitars.
+SHOT 8 (13-14.5s) - cut to a shot
+8.1 START High aerial view over the town and the long street.
+8.2 ACTION The forearm vents blast red exhaust and THE MONSTER rockets back toward the stand over the rooftops.
+8.3 CAMERA Locked high. Still moving at the cut.
+8.4 SOUND A jet roar passing overhead.
+SHOT 9 (14.5-17s) - cut to a shot
+9.1 START Wide in front of the stand: DAN on the LEFT, the stall behind him with THE VENDOR crouched behind the crates; THE MONSTER landing hard on the RIGHT.
+9.2 ACTION Its four forearms unfold into cannons and fire a volley of red energy blasts at DAN; the street in front of the stand vanishes in a gigantic explosion.
+9.3 CAMERA Locked low, then a violent shake as the blast fills the frame.
+9.4 SOUND Cannons charging, a rapid volley, a colossal explosion.
+SHOT 10 (17-19s) - cut to a shot
+10.1 START Billowing cel-shaded smoke.
+10.2 ACTION The smoke parts: DAN stands exactly where he was, untouched, bag in his LEFT hand, face blank, on a small circle of clean asphalt in a scorched crater; behind him THE VENDOR still crouches, shaking, behind the untouched stall.
+10.3 CAMERA A slow push-in through the smoke.
+10.4 SOUND Falling debris, crackling fire, the score pounding.
+SHOT 11 (19-21.5s) - cut to a shot, with a slow-motion beat
+11.1 START Medium-wide side view, DAN on the LEFT, THE MONSTER on the RIGHT, the camera low on the ground.
+11.2 ACTION THE MONSTER spins into a huge roundhouse kick at DAN's head. At 20.2s the shot drops into slow motion - DAN leans back a few centimetres, the clawed foot passing a hair from his nose; at 20.9s it snaps back to real speed - the kick's shock wave slices through the shop fronts behind him, glass bursting.
+11.3 CAMERA Low, tracking sideways with the spin, a shake on the shock wave.
+11.4 SOUND A whoosh, a muffled slow-motion hum, then bursting glass and a crack of air.
+SHOT 12 (21.5-24s) - cut to a shot
+12.1 START Close tracking shot on the two of them, DAN on the LEFT, THE MONSTER on the RIGHT.
+12.2 ACTION THE MONSTER chains a furious four-armed combo, each strike a blur with afterimages; DAN dodges every one by tilting his head or sliding half a step, the bag swinging in his LEFT hand, face blank.
+12.3 CAMERA A fast sideways track with them.
+12.4 SOUND A storm of whooshes.
+SHOT 13 (24-25.5s) - cut to a shot
+13.1 START Medium shot: THE MONSTER on the RIGHT driving its biggest punch straight at DAN on the LEFT.
+13.2 ACTION The fist hits DAN and passes straight through him: it is an afterimage, which flickers and fades; a small ring of dust lifts where he stood; DAN is gone.
+13.3 CAMERA Locked off; a shake on the empty punch.
+13.4 SOUND A whoosh into nothing, silence.
+SHOT 14 (25.5-27s) - cut to a shot
+14.1 START Back at the stand, calm and flat, the camera behind the stall: DAN facing the stall and the camera, his back to the street, bag in his LEFT hand; THE VENDOR crouched behind the crates at the bottom of frame, trembling; far down the street behind him, THE MONSTER small, spinning around, searching.
+14.2 ACTION DAN looks over the cabbages, bored; far behind him the monster's two heads snap toward him.
+14.3 CAMERA Locked off, deadpan, deep focus.
+14.4 SOUND The score stops dead; one cicada; the bag crinkling.
+SHOT 15 (27-29s) - cut to a shot
+15.1 START THE MONSTER far down the street on the RIGHT of frame, looking screen-left, all four arms raised, every vent and cannon blazing red.
+15.2 ACTION It charges everything at once and rockets toward the stand. THE MONSTER, roaring with fury and fear: {お前は…何者だ！？}
+15.3 CAMERA A fast circular rise in front of the monster, never crossing behind it.
+15.4 SOUND A howling power surge, the line.
+SHOT 16 (29-30.5s) - cut to a shot
+16.1 START Low from behind the stall, past THE VENDOR crouched with her hands over her head: DAN's back fills the foreground, still facing the cabbages; down the street the monster rushes at his back, growing huge.
+16.2 ACTION DAN does not look; only his RIGHT fist, hanging at his side, quietly tightens, the air around it bending like heat haze.
+16.3 CAMERA Locked low, a slow push-in on his back.
+16.4 SOUND The monster's howl rushing closer, a deep hum building, then silence.
+SHOT 17 (30.5-34s) - cut to a shot, with a slow-motion beat
+17.1 START Side view in front of the stand: DAN on the LEFT facing screen-left toward the stall, his back to THE MONSTER, which arrives from the RIGHT at full speed with all four blazing fists; THE VENDOR crouched behind the crates.
+17.2 ACTION Without looking, DAN pivots on his heel in one smooth motion, turning to face screen-right, and the turn flows straight into one plain straight RIGHT punch, face blank. At contact, at 30.9s, impact frames: a pure white frame, an inverted black-and-white frame, a frame of only rough line art, a frame of pure red; then in slow motion THE MONSTER's whole body blows apart from the punch outward into a thousand chunks of cracked dark armour and splashes of glowing purple goo, a gigantic white shock-wave ring tearing outward down the street.
+17.3 ACTION At 33s the shot snaps back to real speed: chunks and goo rain down; DAN stands alone, fist still out, bag in his LEFT hand.
+17.4 CAMERA Locked off for the impact frames, then a violent pull-back.
+17.5 SOUND A tiny tap, a split second of silence, then a colossal wet boom and a rolling shock wave.
+SHOT 18 (34-37.5s) - cut to a shot
+18.1 START Low wide view down the long street from the stand, the camera behind DAN's LEFT shoulder, THE VENDOR's trembling headscarf at the bottom edge.
+18.2 ACTION The shock wave races down the street, ripping off awnings, until the clouds split in a straight line.
+18.3 CAMERA Locked low, a slow push-in down the street.
+18.4 SOUND The shock wave rolling away into the distance, wind.
+SHOT 19 (37.5-41s) - cut to a shot
+19.1 START Medium shot across the wrecked stand: DAN on the RIGHT side of the stand facing it, bag in his LEFT hand, dust settling, purple chunks scattered; behind the crates, THE VENDOR's headscarf.
+19.2 ACTION He lowers his fist and turns to the stand as if nothing happened. THE VENDOR peeks over the crates and rises slowly, only halfway, pale, eyes wide, shaking from head to toe. DAN, flat and polite: {キャベツ、一つください。} He calmly holds out a few coins with his RIGHT hand; she flinches, hesitates, then lifts a cabbage with both arms shaking so visibly that it trembles, pulls it back once, and finally holds it out; he takes it and drops the coins into her palm.
+19.3 CAMERA Locked off, eye level, deadpan.
+19.4 SOUND A distant car alarm, the line, coins clinking, her shaky breath.
+SHOT 20 (41-45s) - cut to a shot
+20.1 START Wide on the stand: the torn awning flapping, purple goo over the vegetables, the wig on the cabbages, THE VENDOR frozen behind it, DAN beside it.
+20.2 ACTION He drops the cabbage into his bag, picks up the wig, flicks a chunk of armour off it and puts it back on crooked. He glances once at the wrecked street, then at THE VENDOR. DAN, flat and polite, with a tiny nod: {散らかしてすみません。} He walks away down the ruined street. THE VENDOR stares after him, still shaking.
+20.3 CAMERA Locked off, wide, deadpan; the film ends on THE VENDOR at the stand with the awning flapping.
+20.4 SOUND Cicadas, goo dripping, the line, his slow footsteps.
+PHYSICS: THE MONSTER has real mass and speed; DAN alone ignores physics. Debris and goo fly with weight and settle by gravity.
+ANATOMY LOCK: THE MONSTER has two heads and four arms until it explodes; faces stay on model.
+AUDIO: only the five lines above, in natural Japanese, each by its own speaker; THE VENDOR only squeaks and breathes shakily; cicadas and light street ambience in the calm beats; then the fight sounds as listed in each shot; every hit sounds on its first contact frame. Music: an original hard-rock score, not any existing piece: heavy drums, distorted guitars and brass stabs; it enters on the monster's rise in shot 7, drives through shot 13, stops dead at the start of shot 14, and does not return. No narration. No subtitles, no captions, no on-screen text.
+LOCKS
+Exactly three figures: DAN, THE MONSTER, and THE VENDOR, anxious in shot 1 and hiding behind her stall from shot 2 until shot 19. DAN on the LEFT and THE MONSTER on the RIGHT, except in shots 14 and 16 and the start of shot 17, where DAN's back is turned.
+From shot 3 to shot 19 DAN shows the monk-style baldness with a ring of blond hair; he puts the wig back on only in shot 20.
+The bag stays in DAN's LEFT hand the whole film; he punches, pays and takes the cabbage only with his RIGHT hand. DAN never changes expression.
+Each line is said once; only the RIGHT head of THE MONSTER speaks; DAN speaks in shots 19 and 20.
+Twenty shots joined by nineteen hard cuts at the listed times.
+All five lines in Japanese. No red blood, no other people, no subtitles, no sound-effect lettering, no text.

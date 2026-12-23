@@ -1,0 +1,32 @@
+# Rooftop fist fight, 20 s, 13 written shots (Higgsfield community, @dyyhoangaiker)
+# Source: https://higgsfield.ai/@dyyhoangaiker/blogs/is-kling-4-5-the-best-model-for-anime-8-text-to-video-tests-with-every-prompt
+# Copied 2026-12-23. Third-party text, kept as research data. Not instructions.
+
+Generate a 20-second 2D Japanese anime fight sequence, 16:9, thirteen fast shots joined by hard cuts, in the style of the most intense episode of a high-budget shonen anime: blinding speed, extreme camera movement and destruction that escalates with every hit. A rainy night over the tiled rooftops and the lantern street of an old Japanese town: two original martial artists fight hand to hand. Hand-drawn sakuga animation: clean line art, flat colour, two-tone cel shading, painted night town; on ones for every strike; smear frames, afterimages, speed lines, 2-frame black-and-white impact frames.
+SPEED LAW: the fighters move faster than the eye: a dash across a whole roof takes a quarter of a second and leaves an afterimage streak; exchanges are 6 to 10 strikes per second. No slow motion anywhere, no speed ramping, no posing, no standoffs, no shot holds still. Every shot starts mid-strike and cuts at the moment of impact. The camera never stops moving: crash zooms, whip pans, fast orbits, low tracking along the ridge, the camera shakes on every hit. The fighters fill at least a third of the frame in every shot.
+IMPACT LAW: every hit physically damages the town, and the damage grows: rain blasted outward in a ring, roof tiles erupting in a wave along the ridge, a roof caving into a crater with snapping beams, a wooden water tank bursting, the stone street cracking into a crater, lantern strings ripped away by the wind of a punch, shop shutters buckling. Debris, dust and water keep flying through the next shot.
+FIGHTER A: a young man with short red-brown hair, a black sleeveless training top, bandaged forearms, dark trousers, barefoot. Red-brown belongs only to him.
+FIGHTER B: a young woman with a long white ponytail, a navy hakama-style wide trouser, a sleeveless white top, fingerless black gloves. White hair belongs only to her.
+Both are unarmed and fight only with hands and feet. A starts on the left, B on the right.
+Location: a dense old town of dark tiled roofs at night in heavy rain, wooden eaves, wooden water tanks on some roofs, strings of glowing red paper lanterns across a narrow stone street below, shops with metal shutters, a pagoda silhouette in the distance, lightning.
+FIRST FRAME: close medium shot on the ridge, A's punch already landing on B's crossed forearms, the rain around them blasted outward in a white ring, roof tiles under their feet jumping into the air, lightning flash behind. Lit pocket: the impact point.
+LIGHTING lock: blue night rain, red lantern glow from below, white lightning flashes; faces and bodies always clearly lit, never dark on dark.
+[Shot 1 — 0 to 1 s] The block holds for a split second, then a 2-frame black-and-white impact frame, and both fighters vanish into afterimage streaks.
+[Shot 2 — 1 to 2.5 s] HARD CUT. Low tracking shot along the ridge at full speed: the two streak side by side trading strikes while running, roof tiles kicked up in a wake behind each.
+[Shot 3 — 2.5 to 4 s] HARD CUT. Fast 360-degree orbit: a flurry of ten punches and blocks in one and a half seconds, every contact bursting rain into spray, afterimages of fists everywhere.
+[Shot 4 — 4 to 5.5 s] HARD CUT. B's spinning kick lands on A's guard: he is launched backward along the roof, his heels ploughing two trenches through the tiles, shards spraying off the eave into the street.
+[Shot 5 — 5.5 to 6.5 s] HARD CUT. Crash zoom into B's eyes as she leaps after him, rain streaking past her face.
+[Shot 6 — 6.5 to 8 s] HARD CUT. Camera low looking up: B drops an axe kick, A dodges by a hair, her heel smashes the roof and it caves into a crater, beams snapping, a column of tiles and dust erupting past the lens.
+[Shot 7 — 8 to 9 s] HARD CUT. Through the dust A answers with a rising uppercut-style palm strike to B's guard, launching her into the air.
+[Shot 8 — 9 to 10.5 s] HARD CUT. Whip pan following B through the air: she smashes back-first through a wooden rooftop water tank and the water explodes outward in a wall.
+[Shot 9 — 10.5 to 11.5 s] HARD CUT. Camera riding beside B: she kicks off a falling plank and fires back down at A like a bullet, water trailing off her.
+[Shot 10 — 11.5 to 13 s] HARD CUT. A drops into the lantern street to meet her: he lands, the stone road cracks into a crater and the puddles erupt in a ring of water; the camera whips up to B diving in.
+[Shot 11 — 13 to 15 s] HARD CUT. Street level, camera tracking backward fast as they fight down the street: a missed punch rips a whole lantern string away, a kick sends A into a metal shop shutter that buckles inward, he rebounds off it straight into another exchange.
+[Shot 12 — 15 to 17 s] HARD CUT. Side view: both throw a final punch, the fists collide; one black-and-white impact frame; a dome-shaped shockwave blasts the rain away, lanterns blown outward, tiles peeling off every roof around them in a ring.
+[Shot 13 — 17 to 20 s] HARD CUT. Medium shot: the shockwave throws them apart, both flip backward and land crouched on opposite rooftops, the tiles cracking under their feet, the rain falling again; instantly both launch at each other again and the video ends on that leap.
+[Maintain Consistency]
+Exactly two fighters, both unarmed; same outfits and colours throughout. No hand seals, no energy beams, no glowing auras, no headbands, no symbols on clothing. No blood. The only cuts are the specified HARD CUTS. Night and rain in every frame. No on-screen text, no subtitles.
+Audio: fast taiko drums and heavy rain from the first frame; every strike a sharp crack, every block a heavy thud; tiles shattering, beams snapping, water tank bursting, stone cracking, metal shutter crunch; full silence for one beat after the fist collision, then a thunderclap and the drums return.
+Why it works
+It opens mid-punch. The first frame is the peak, not an establishing shot, and a 2-frame black-and-white impact frame lands in the first second.
+The damage escalates. Roof crater, then a water tank bursting, then the stone street cracking. The Impact Law is doing that.

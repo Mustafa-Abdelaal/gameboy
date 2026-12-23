@@ -1,0 +1,39 @@
+# Charge-up and clash, part 2, 30 s, 6 shots
+# Source: https://note.com/takaweekendprog/n/nfe59410129c3?hl=en
+# Copied 2026-12-23. Third-party text, kept as research data. Not instructions.
+
+Continue the same scene in the same cel-shaded 2D anime style, with the same two
+characters, the same night courtyard, and the same lineart and colour treatment.
+@Reina is the tall swordswoman with the long navy ponytail; @Mio is the shorter fighter
+with the short reddish-orange hair and the steel gauntlets. Keep Reina clearly taller
+than Mio. Both still carry the injuries from the previous exchange, as in @Reina-hurt
+and @Mio-hurt. The location is @Courtyard.
+Camera, overall: a cut sequence, not one continuous take. Change the shot size and the
+camera angle at every cut. Never use the same framing twice in a row. Hold the camera
+still during the two charging-up shots so the release feels faster by contrast.
+Shots, by timestamp:
+0-4s: [WIDE, eye level, very slow push in] The two stand apart, staring each other down.
+Aura begins to rise from their feet — cold blue around Reina, deep crimson around Mio.
+The wind picks up.
+4-9s: [MEDIUM on Reina, slightly low angle, camera holds still] She sheathes the katana
+and drops into a low iaido draw stance, one hand on the scabbard, weight low. Blue light
+runs along the blade inside the scabbard. She closes her eyes, then opens them.
+9-14s: [MEDIUM on Mio, slightly low angle, camera holds still] She slams her two
+gauntlets together. The steel glows red-hot and crimson flame-like aura wraps her arms.
+She grins, showing her teeth, and shouts in Japanese "ikku yo!"
+14-18s: [LOW ANGLE at ground level, fast lateral track] Both push off at the same
+instant. The stone pavement shatters behind their feet. Two trails of light — one blue,
+one crimson — converge toward the centre.
+18-24s: [EXTREME CLOSE on the point of impact, then snap to WIDE] The moment they cross.
+Slow motion, then snapping back to full speed. Reina shouts in Japanese "sougetsu-ryuu,
+tsukikage issen"; Mio shouts in Japanese "hoshikudaki, guren-ken". A blue slash and a
+crimson fist collide head-on. The screen blows out to white in a flash.
+24-30s: [WIDE, eye level, slow pull back] The light clears. The two are standing back to
+back, unmoving. They slowly lower their guard. Mio glances back over her shoulder and
+grins; Reina's mouth lifts very slightly at one corner. Night wind. Cherry petals drift
+through the frame.
+Audio: only Japanese character voices and diegetic sound effects — rising energy hum,
+metal on metal, roaring flame, shattering stone, the impact, then wind and quiet.
+No background music, no soundtrack, no narration, no on-screen text, no subtitles.
+Do not render this in a photorealistic or 3D style. Keep flat anime cel shading
+throughout.

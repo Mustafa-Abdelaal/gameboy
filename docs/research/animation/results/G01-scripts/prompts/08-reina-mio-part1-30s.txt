@@ -1,0 +1,58 @@
+# Sword vs gauntlets, part 1, 30 s, 7 shots (note.com author takaweekendprog)
+# Source: https://note.com/takaweekendprog/n/nfe59410129c3?hl=en
+# Copied 2026-12-23. Third-party text, kept as research data. Not instructions.
+
+Style: cel-shaded 2D Japanese anime action, flat ink linework, constant-width lineart,
+traditional anime cel animation with anime speed lines and impact frames.
+Match the art style and colour treatment of @Anime-look.
+Characters. @Reina is the swordswoman: tall and slender, very long dark navy hair in a
+high ponytail, white ornate short haori jacket over a navy dress, white thigh-high
+boots. She fights with @Katana.
+@Mio is the fighter: clearly shorter and more compact, short spiky reddish-orange hair,
+white cropped hooded jacket, black crop top. She fights with @Gauntlet, which covers
+both her forearms to the elbow.
+@Duo-scale defines their relative heights — Reina is a full head taller than Mio. Keep
+this height difference in every single shot. Use @Duo-scale for scale only; do not copy
+its plain grey background.
+Setting: @Courtyard is one stone-paved courtyard in a Japanese garden at night, shown
+from several angles — eye level, low angle, reverse angle, side view, overhead layout
+and close detail. Treat these as views of one continuous space, and keep the stone
+lanterns, cherry trees, tiled wall, wooden gate and the even blue moonlight consistent
+as the camera moves between shots. The full moon hangs above the wooden gate and is
+only visible when the camera faces the gate; it is out of frame in shots looking the
+other way. Use @Courtyard for the environment only; there are no people in it.
+Camera, overall: this is a cut sequence, not one continuous take. Change the shot size
+and the camera angle at every cut. Never use the same framing twice in a row. Alternate
+between wide, medium and close, and between eye level, low angle and over-the-shoulder.
+The camera itself moves in at least four of the seven shots. Use the different views of
+@Courtyard so the space stays the same while the camera position changes.
+Shots, by timestamp:
+0-4s: [WIDE two-shot, eye level, slow lateral dolly to the right] Reina and Mio face
+each other across the courtyard, both visibly out of breath, shoulders rising and
+falling, sweat on their faces. Night wind moves their hair.
+4-8s: [MEDIUM, low angle looking up at Reina, camera tracks backward as she charges]
+She shouts "yaa!" in Japanese and lunges forward, drawing the katana in one motion and
+slashing.
+8-12s: [CLOSE on Mio's face, then pull back to MEDIUM] Mio arches backward and the blade
+grazes her cheek. She lands and says in Japanese "aikawarazu, surudoi ne" in a light
+teasing tone, but her eyes are not smiling and she is breathing hard.
+12-17s: [WIDE, side view at ninety degrees to the previous angle, camera holds still]
+Reina says in Japanese "itsumademo nigerareru to omou na" quietly, then steps in and
+strikes. Mio blocks with her steel gauntlet. Blue-white sparks burst.
+17-21s: [MEDIUM, over Mio's shoulder, camera whips upward to follow the leap] Mio
+counters with a straight punch, fist fully clenched. Reina twists her upper body away
+from it and leaps into the air.
+21-26s: [LOW ANGLE looking straight up from the ground, camera pushes in on the impact]
+Reina brings the katana down from above. Mio crosses both gauntlets to block. The stone
+pavement cracks under them and dust bursts outward.
+26-30s: [Rapid cuts alternating CLOSE and MEDIUM, then settle into a WIDE] A fast
+exchange of blows. The blade grazes Mio's upper arm and Mio's fist grazes Reina's cheek.
+Both are knocked apart and land at a distance. From this moment on they look like
+@Reina-hurt and @Mio-hurt — a thin cut on Reina's cheek, a thin cut on Mio's upper arm.
+The sound drops away and they hold still, facing each other.
+Audio: only Japanese character voices and diegetic sound effects — heavy breathing,
+footsteps on gravel and stone, sword draw, metal impacts, cracking stone, night wind.
+No background music, no soundtrack, no narration, no on-screen text, no subtitles.
+Do not render this in a photorealistic or 3D style. Keep flat anime cel shading
+throughout. Keep each character's face, hair colour and costume identical to their
+element references in every shot.

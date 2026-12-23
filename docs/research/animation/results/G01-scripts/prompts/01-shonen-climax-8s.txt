@@ -1,0 +1,83 @@
+# Shonen fight climax, 8 s (Higgsfield Seedance anime skill, example 1)
+# Source: https://github.com/beshuaxian/higgsfield-seedance2-jineng/blob/main/skills/08-anime-action/SKILL.md
+# Copied 2026-12-23. Third-party text, kept as research data. Not instructions.
+
+Generate an anime-style video using Seedance 2.0 on Higgsfield.
+
+GENRE: Shonen action anime (climactic fight moment)
+AESTHETIC: Explosive energy, high impact, dramatic lighting
+RESOLUTION: 4K (3840x2160)
+DURATION: 8 seconds
+FRAME RATE: 24fps
+ASPECT RATIO: 16:9
+
+[OPENING 2-SECOND HOOK - 0:00-0:02]
+Hook: Dramatic Eye Close-Up with Power-Up Aura Explosion
+
+Open on an extreme close-up of a male anime character's eye. The iris is golden-amber with a four-pointed star-shaped highlight. As the eye fills the frame, a surge of blue electric aura radiates outward from behind the head, visible at the edge of frame. The aura pulses outward in two expanding rings, with electric sparks trailing in its wake. Speed lines (perspective lines from behind) zoom past the character's face to indicate acceleration. Eye pupil contracts sharply at 0.1 seconds into the scene.
+
+Camera zoom-out reveals the character's determined face, spiky dark hair floating upward with impossible wind physics. A collar or clothing is visible at frame bottom.
+
+Art style: Cel-shaded 2D anime character on slightly abstracted blue-electric background. Lighting: Rim light from electric aura (bright blue on edges of face). Shadows on face are dark navy, not gradients. Highlights on cheekbones and forehead are stark white.
+
+Color palette: Deep blues, electric cyan, black shadows, white highlights, skin warm peachy tone. Saturation: 140% (over-saturated for power moment).
+
+Sound design: Electronic power-up charge tone (ascending pitch) reaching crescendo at 0.5 seconds, followed by orchestral impact sting at 1.0 seconds.
+
+[SCENE 1 - 0:02-0:05]
+SETTING: Open valley at sunset. Golden-orange sky fills upper 70% of frame. Ground is rocky, sparse grass. Two combatants face each other at opposite frame edges, roughly 20 meters apart. Dramatic lighting from sun low on horizon (golden hour extreme). Deep blue shadows on ground. Volumetric light rays visible in dust-filled air between them.
+
+MAIN ACTION: Character A (from previous eye close-up) stands at frame left in power stance — legs planted shoulder-width apart, fists clenched. Aura of electric blue energy surrounds full body in a 1-meter radius. Second character (opponent) at frame right in neutral stance, watching.
+
+ANIMATION STYLE: Character A's aura pulses with 0.3-second rhythm (expand outward, retract inward, repeat). Hair and clothing flutter in response to aura pressure. Limited animation: character body is stationary, only aura and hair moving. Extreme 2-frame (12fps internal) movement for aura pulsing to emphasize limited animation aesthetic.
+
+LIGHTING: Rim lighting on Character A from sun behind and to right — golden outline on left silhouette. Heavy directional light from sunset creates long shadows stretched across ground toward right. Character B is partially backlit, appears in silhouette.
+
+COLOR: Golden-orange sky (70% frame), deep blue shadows, character A glowing cyan-blue aura, black silhouette for character B. Saturation: 130%.
+
+SPECIAL EFFECTS:
+- Aura: Electric blue glow surrounding character, with 4-5 concentric rings expanding and retracting
+- Sparks: White/yellow spark particles drift upward from aura surface
+- Speed lines: Stationary character still radiates subtle speed lines outward (indicating contained explosive energy)
+- Dust: Tan/gray dust particles swirl around character's feet
+- Screen tone: Brief (0.2-second) diagonal line pattern overlay at 0.3 seconds into this scene (manga-style emphasis of power moment)
+
+[SCENE 2 - 0:05-0:08]
+SETTING: Same valley, but dynamic energy explosion has occurred. Rocky ground now cratered at center point between combatants. Dust cloud fills lower half of frame. Sky remains golden-orange above dust layer.
+
+MAIN ACTION: Character A launches forward at extreme speed. Character B braces for incoming attack.
+
+ANIMATION STYLE: Limited animation with impact emphasis. Character A's movement from standing to launch should happen in two key frames with speed lines filling gap (smear frame effect). Character B reaction shot: eyes widening, pupils dilating, mouth opening slightly. These reactions are held 0.2 seconds (static frame).
+
+MOVEMENT SEQUENCE:
+- 0:05.0-0:05.2: Character A contract pose (coiling back for attack) — static hold, speed lines radiating outward
+- 0:05.2-0:05.5: Character A launches forward — speed lines create motion sense, blue aura trails behind (motion blur)
+- 0:05.5-0:06.0: Mid-attack smear frame — character slightly blurred/elongated showing extreme speed
+- 0:06.0-0:06.3: Impact moment — white flash covers frame center (0.5 brightness intensity), Character A fist contacts (implied), impact cross-shaped highlight appears
+- 0:06.3-0:08.0: Reaction moment — Character B blown backward by impact, mouth open in shock, sweat drop falling from forehead (glossy, light-reflecting), speed lines trail behind B's motion
+
+LIGHTING: During impact flash (0:06.0-0:06.3), screen brighten significantly (white impacts light), then returns to golden-orange sunset. Impact point illuminated from within by character A's aura. Dynamic shadows shift with motion.
+
+COLOR: Golden-orange sky, blue-cyan aura bright, tan dust, white impact flash at 0:06.0. Saturation 140% during impact.
+
+SPECIAL EFFECTS:
+- Speed lines: Emanating from Character A's launch point during 0:05.0-0:05.5 (radial perspective lines suggesting speed)
+- Motion blur: Trail of blue aura light behind Character A during 0:05.2-0:06.0 (soft blue streaks)
+- Impact flash: White light covers center 60% of frame, pulling back at 0:06.3
+- Impact cross: Bright white cross-shaped highlight at fist-contact point (0.2 seconds duration)
+- Dust burst: Tan/gray dust particles explode outward and upward from impact point
+- Afterimage: 2-3 slightly transparent ghosted images of Character A's form trailing behind actual character during launch (indicates superhuman speed)
+
+[AUDIO]
+0:00-0:05: Rising orchestral strings with electronic power charge tone
+0:05.0: Dramatic orchestral sting hits (full brass section)
+0:06.0: Impact crash sound (heavy, resonant bass note paired with high metallic crash)
+0:06.3-0:08: Tense orchestral strings with Character B's reaction
+
+[OUTPUT]
+- Duration: 8 seconds
+- Resolution: 4K
+- Frame rate: 24fps base, with 12fps (2-frame) internal motion for aura pulsing
+- Aspect ratio: 16:9
+- Color grade: Warm golden-orange dominated (saturation +40%), cool blue accents (electric effects), deep blue shadows
+- Final output: Cinematic MP4 or ProRes

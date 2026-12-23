@@ -1,0 +1,37 @@
+# Close-quarters fight, 15 s, 10 shots of 1.5 s, by @Adam38363368936 (live action, not anime)
+# Source: https://x.com/Adam38363368936/status/2123742353709998574 via https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts
+# Copied 2026-12-23. Third-party text, kept as research data. Not instructions.
+
+Why do bad guys always have bald heads🤔
+
+Generate a 15-second, 16:9 landscape realistic cinematic action short film, generated directly from text.
+
+【Core Requirements】
+High density, fast pace, continuous close-quarters combat, like the most intense fight scene in a top-tier action movie. The first frame is already mid-engagement; no intro, walking, standoff, or posing. No slow motion throughout; all actions are at real-time speed. Each shot lasts about 1.5 seconds, completing one clear offense-defense exchange, showing the result of the hit. Actions connect tightly between shots; the result of the previous action is the start of the next; no pauses throughout the film.
+
+【Characters】
+Protagonist: Adult East Asian male, approx. 30 years old, short black hair, rugged face, muscular build. Wears black long-sleeve shirt, dark gray cargo pants, black work boots, sleeves rolled up, unarmed.
+Opponent: Tall adult male, bald, industrial-style tattoos on arms, wears dark cargo vest, black long-sleeve shirt, heavy work boots, holds a metal pipe in right hand.
+Only these two people throughout the film; appearances, clothing, and weapons remain consistent.
+
+【Scene】
+Late-night printing factory, machines shut down, cold white ceiling lights illuminate large printing presses, paper stacks, metal trays, and conveyor belts. Paper scraps on ground, fine dust in air, low hum of ventilation equipment in distance. Entire film takes place beside the same printing press; positions of machine, paper stacks, conveyors, and the two characters are spatially coherent.
+
+【Shot Breakdown】
+Shot 1 (0–1.5s): Side medium shot. Opponent sweeps metal pipe at protagonist's lower body; protagonist lifts leg to dodge; pipe hits metal tray.
+Shot 2 (1.5–3s): Handheld tracking shot. Opponent jabs protagonist's abdomen with pipe tip; protagonist retreats and crashes into paper stack.
+Shot 3 (3–4.5s): Medium shot. Protagonist dodges opponent's strike, hits opponent's ribs with elbow.
+Shot 4 (4.5–6s): Medium shot. Opponent grabs protagonist and slams his back into the printing press body.
+Shot 5 (6–7.5s): Side medium shot. Opponent swings pipe again; protagonist grabs middle of metal pipe.
+Shot 6 (7.5–9s): Close-up. Protagonist kicks opponent's knee and twists metal pipe; opponent lets go; pipe rolls to paper stack.
+Shot 7 (9–10.5s): Medium shot. Opponent punches; protagonist blocks and delivers rapid short punches to chest.
+Shot 8 (10.5–12s): Medium shot. Opponent lunges for takedown; protagonist pins his head/neck.
+Shot 9 (12–13.5s): Wider medium shot. Protagonist throws opponent into printing press body; opponent falls after impact.
+Shot 10 (13.5–15s): Protagonist face close-up, cold white light on face, dust and scratches on face, panting heavily, fierce stare at fallen opponent, screen ends directly.
+
+【Action & Cinematography】
+Realistic cinematic quality, cold white industrial lighting, metal printing press, paper scraps, dust, mechanical spatial layers, clear faces. Every punch/kick must make contact with target first, then show physical reaction, retreat, or imbalance; no hitting air, no falling early without contact. Actions are aggressive and close-quarters, utilizing printing press, paper stacks, conveyors, and metal trays for leverage; getting hit causes pain and imbalance, not invincibility. Slight camera shake allowed at impact moments, but must clearly show who hit whom. Left-right positions consistent between adjacent shots; no teleportation, no clipping, no extra hands/weapons. Metal pipe stays by paper stack after release; no one picks it up. No flips, flying kicks, or superpowers; no gore close-ups. Camera focuses on action, no deliberate body part close-ups.
+
+【Audio】
+Empty reverberation of printing factory, low hum of ventilation. Sounds of metal pipe hitting tray, jabbing abdomen, crashing into press, pipe landing, impacts, falling to ground, paper scraps flying are accurately synced with visuals. From second one, tense, fast, drum-heavy action soundtrack; music dips briefly when protagonist hits press, rhythm explodes again after reversal, peaks when opponent falls into press, ending leaves breathing and ventilation sounds.
+No dialogue, no narration, no subtitles, no text, no watermarks.
