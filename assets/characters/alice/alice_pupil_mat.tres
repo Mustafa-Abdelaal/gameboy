@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/battle/toon_body.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/characters/alice/alice_Avatar_Lady_Undefined_Alice_Tex_Body_Diffuse.png" id="base"]
+[ext_resource type="Texture2D" path="res://assets/characters/alice/alice_face_ramp.png" id="warm"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/base_tex = ExtResource("base")
+shader_parameter/ramp_warm = ExtResource("warm")
+shader_parameter/ramp_cool = ExtResource("warm")
+shader_parameter/has_light_map = false
+shader_parameter/single_material = true
+shader_parameter/rim_strength = 0.0

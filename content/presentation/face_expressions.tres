@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/face_expressions.gd" id="1"]
 [ext_resource type="Script" path="res://game/content_types/face_set.gd" id="2"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/welt/welt_face.res" id="3"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/alice/alice_face.res" id="4"]
 
 [sub_resource type="Resource" id="Resource_welt"]
 script = ExtResource("2")
@@ -26,7 +27,30 @@ blink_min_seconds = 2.0
 blink_max_seconds = 5.0
 blink_in = Array[StringName]([&"focused", &"smile", &"neutral"])
 
+[sub_resource type="Resource" id="Resource_alice"]
+script = ExtResource("2")
+skin_id = &"alice_default"
+library = ExtResource("4")
+idle = &"neutral"
+moments = {
+&"attack": &"half_smile",
+&"defeat": &"hurt",
+&"hit": &"hurt",
+&"ultimate": &"delighted",
+&"victory": &"eyes_shut_happy"
+}
+hold_seconds = {
+&"delighted": 1.6,
+&"half_smile": 1.2,
+&"hurt": 0.9
+}
+blend_seconds = 0.08
+blink_clip = &"blink"
+blink_min_seconds = 2.0
+blink_max_seconds = 5.0
+blink_in = Array[StringName]([&"neutral", &"half_smile"])
+
 [resource]
 script = ExtResource("1")
 id = &"face_expressions"
-sets = Array[ExtResource("2")]([SubResource("Resource_welt")])
+sets = Array[ExtResource("2")]([SubResource("Resource_welt"), SubResource("Resource_alice")])

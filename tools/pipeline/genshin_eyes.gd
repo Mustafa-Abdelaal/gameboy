@@ -3,6 +3,8 @@ extends SceneTree
 ## real eye white and pupils. This writes a copy of the face picture that is see-through (alpha 0)
 ## wherever that patch lies over the eye white, so an alpha-scissor material shows the eyes behind.
 ## The patch and the white are picked by the UV rectangles in pipeline/<id>/manifest.json "eye_holes".
+## The eye white reaches past the lids, so "opening" (optional) gives the outline of the open eye: points
+## [x, y] in the model's own space for the eye on the +x side, mirrored for the other. Only that is cut.
 ##   tools/godot.sh headless --script res://tools/pipeline/genshin_eyes.gd -- --id=alice
 
 const SUB := 4  # samples per texel side, for a smooth edge
@@ -45,6 +47,8 @@ func _initialize() -> void:
 	var whites: Array[PackedVector2Array] = []
 	for t in range(0, idx.size(), 3):
 		var box: Rect2 = bounds[_root(parent, idx[t])]
+		if cfg.has("opening"):  # the patch may be part of the whole-face piece: pick it triangle by triangle
+			box = Rect2(uv[idx[t]], Vector2.ZERO).expand(uv[idx[t + 1]]).expand(uv[idx[t + 2]])
 		if _in_any(box, cfg["lid_uv"]):
 			lids.append(PackedInt32Array([idx[t], idx[t + 1], idx[t + 2]]))
 		elif _in_any(box, cfg["white_uv"]):
@@ -52,6 +56,10 @@ func _initialize() -> void:
 	if lids.is_empty() or whites.is_empty():
 		_fail("found %d eyelid and %d eye white triangles: check the UV rectangles" % [lids.size(), whites.size()])
 		return
+
+	var opening := PackedVector2Array()
+	for point: Array in cfg.get("opening", []):
+		opening.append(Vector2(point[0], point[1]))
 
 	var size := Vector2(img.get_size())
 	var hit := {}  # texel -> {sample number: true}
@@ -68,6 +76,12 @@ func _initialize() -> void:
 					if w.x < -0.001 or w.y < -0.001 or w.z < -0.001:
 						continue
 					var at := _xy(pos[tri[0]]) * w.x + _xy(pos[tri[1]]) * w.y + _xy(pos[tri[2]]) * w.z
+					if not opening.is_empty():
+						if Geometry2D.is_point_in_polygon(Vector2(absf(at.x), at.y), opening):
+							if not hit.has(Vector2i(x, y)):
+								hit[Vector2i(x, y)] = {}
+							hit[Vector2i(x, y)][s] = true
+						continue
 					for white in whites:
 						if Geometry2D.point_is_inside_triangle(at, white[0], white[1], white[2]):
 							var key := Vector2i(x, y)

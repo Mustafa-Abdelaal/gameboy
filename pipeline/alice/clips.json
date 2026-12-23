@@ -3,18 +3,37 @@
     "Dance_SenteMais_1": {
       "imported": "2026-12-12",
       "library": "imported",
-      "options": {},
-      "redo": "tools/anim/import_vmd.sh alice \"assets/animations/shared/sente_mais_1.json\" --name Dance_SenteMais_1",
+      "options": {
+        "fingers": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/shared/sente_mais_1.json\" --name Dance_SenteMais_1 --fingers",
       "source_animation": "shared clip",
       "source_file": "assets/animations/shared/sente_mais_1.json"
     },
     "Dance_SenteMais_2": {
       "imported": "2026-12-12",
       "library": "imported",
-      "options": {},
-      "redo": "tools/anim/import_vmd.sh alice \"assets/animations/shared/sente_mais_2.json\" --name Dance_SenteMais_2",
+      "options": {
+        "fingers": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/shared/sente_mais_2.json\" --name Dance_SenteMais_2 --fingers",
       "source_animation": "shared clip",
       "source_file": "assets/animations/shared/sente_mais_2.json"
+    },
+    "HSR_Idle_HandOnHip": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "anim": "Adv_Ani_Idle_Show_01",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1",
+        "loop": "1"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/gintoki/work/sword_src/saber/anim.glb\" --name ShowFull --in-place --bonemap tools/anim/bonemaps/hsr_unity.json --anim Adv_Ani_Idle_Show_01 --fingers --fit-body --loop --no-attach --no-record --out-lib res://pipeline/alice/work/idle_full.res && tools/godot.sh headless --script res://tools/anim/swing_loop.gd -- --in=res://pipeline/alice/work/idle_full.res --clip=ShowFull --range=3.6,5.1 --length=4 --out=res://assets/characters/alice/alice_imported.res --name=HSR_Idle_HandOnHip",
+      "source_animation": "Adv_Ani_Idle_Show_01",
+      "source_file": "pipeline/gintoki/work/sword_src/saber/anim.glb"
     },
     "Shared_stock_spell_cast": {
       "imported": "2026-12-18",
@@ -158,10 +177,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Block.fbx\" --name Stock_Block --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Block.fbx\" --name Stock_Block --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Block.fbx"
     },
@@ -169,11 +189,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Brutal Assassination.fbx\" --name Stock_Brutal_Assassination --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Brutal Assassination.fbx\" --name Stock_Brutal_Assassination --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Brutal Assassination.fbx"
     },
@@ -181,11 +202,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Butterfly Twirl.fbx\" --name Stock_Butterfly_Twirl --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Butterfly Twirl.fbx\" --name Stock_Butterfly_Twirl --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Butterfly Twirl.fbx"
     },
@@ -193,11 +215,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Chapa-Giratoria.fbx\" --name Stock_Chapa_Giratoria --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Chapa-Giratoria.fbx\" --name Stock_Chapa_Giratoria --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Chapa-Giratoria.fbx"
     },
@@ -205,10 +228,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Defeated.fbx\" --name Stock_Defeated --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Defeated.fbx\" --name Stock_Defeated --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Defeated.fbx"
     },
@@ -216,11 +240,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Dying.fbx\" --name Stock_Dying --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Dying.fbx\" --name Stock_Dying --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Dying.fbx"
     },
@@ -228,11 +253,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Entry.fbx\" --name Stock_Entry --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Entry.fbx\" --name Stock_Entry --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Entry.fbx"
     },
@@ -240,11 +266,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "loop": "1",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/female/Idle.fbx\" --name Stock_Female_Idle --library stock --loop --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/female/Idle.fbx\" --name Stock_Female_Idle --library stock --loop --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/female/Idle.fbx"
     },
@@ -252,11 +279,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Flip Kick.fbx\" --name Stock_Flip_Kick --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Flip Kick.fbx\" --name Stock_Flip_Kick --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Flip Kick.fbx"
     },
@@ -264,11 +292,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Flying Kick.fbx\" --name Stock_Flying_Kick --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Flying Kick.fbx\" --name Stock_Flying_Kick --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Flying Kick.fbx"
     },
@@ -276,11 +305,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Getting Smashed.fbx\" --name Stock_Getting_Smashed --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Getting Smashed.fbx\" --name Stock_Getting_Smashed --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Getting Smashed.fbx"
     },
@@ -288,10 +318,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Hip Hop Dancing.fbx\" --name Stock_Hip_Hop_Dancing --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Hip Hop Dancing.fbx\" --name Stock_Hip_Hop_Dancing --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Hip Hop Dancing.fbx"
     },
@@ -299,10 +330,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Hit Reaction.fbx\" --name Stock_Hit_Reaction --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Hit Reaction.fbx\" --name Stock_Hit_Reaction --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Hit Reaction.fbx"
     },
@@ -310,10 +342,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Hook Punch.fbx\" --name Stock_Hook_Punch --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Hook Punch.fbx\" --name Stock_Hook_Punch --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Hook Punch.fbx"
     },
@@ -321,11 +354,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "loop": "1",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Idle.fbx\" --name Stock_Idle --library stock --loop --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Idle.fbx\" --name Stock_Idle --library stock --loop --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Idle.fbx"
     },
@@ -333,10 +367,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Kicking.fbx\" --name Stock_Kicking --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Kicking.fbx\" --name Stock_Kicking --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Kicking.fbx"
     },
@@ -344,11 +379,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Magic Spell Casting.fbx\" --name Stock_Magic_Spell_Casting --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Magic Spell Casting.fbx\" --name Stock_Magic_Spell_Casting --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Magic Spell Casting.fbx"
     },
@@ -356,11 +392,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Martelo 2.fbx\" --name Stock_Martelo_2 --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Martelo 2.fbx\" --name Stock_Martelo_2 --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Martelo 2.fbx"
     },
@@ -368,11 +405,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Mma Kick.fbx\" --name Stock_Mma_Kick --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Mma Kick.fbx\" --name Stock_Mma_Kick --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Mma Kick.fbx"
     },
@@ -380,10 +418,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Sheathing Sword.fbx\" --name Stock_Sheathing_Sword --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Sheathing Sword.fbx\" --name Stock_Sheathing_Sword --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Sheathing Sword.fbx"
     },
@@ -391,10 +430,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Shooting Arrow.fbx\" --name Stock_Shooting_Arrow --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Shooting Arrow.fbx\" --name Stock_Shooting_Arrow --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Shooting Arrow.fbx"
     },
@@ -402,11 +442,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Shoulder Hit And Fall.fbx\" --name Stock_Shoulder_Hit_And_Fall --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Shoulder Hit And Fall.fbx\" --name Stock_Shoulder_Hit_And_Fall --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Shoulder Hit And Fall.fbx"
     },
@@ -414,10 +455,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Stable Sword Inward Slash.fbx\" --name Stock_Stable_Sword_Inward_Slash --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Stable Sword Inward Slash.fbx\" --name Stock_Stable_Sword_Inward_Slash --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Stable Sword Inward Slash.fbx"
     },
@@ -425,10 +467,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Stable Sword Outward Slash.fbx\" --name Stock_Stable_Sword_Outward_Slash --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Stable Sword Outward Slash.fbx\" --name Stock_Stable_Sword_Outward_Slash --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Stable Sword Outward Slash.fbx"
     },
@@ -436,10 +479,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Standing Block Start.fbx\" --name Stock_Standing_Block_Start --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Standing Block Start.fbx\" --name Stock_Standing_Block_Start --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Standing Block Start.fbx"
     },
@@ -447,11 +491,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Standing Death Backward 01.fbx\" --name Stock_Standing_Death_Backward_01 --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Standing Death Backward 01.fbx\" --name Stock_Standing_Death_Backward_01 --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Standing Death Backward 01.fbx"
     },
@@ -459,11 +504,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Standing Death Right 01.fbx\" --name Stock_Standing_Death_Right_01 --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Standing Death Right 01.fbx\" --name Stock_Standing_Death_Right_01 --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Standing Death Right 01.fbx"
     },
@@ -471,11 +517,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "in-place": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Standing Death Right 02.fbx\" --name Stock_Standing_Death_Right_02 --library stock --no-root-motion --in-place",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Standing Death Right 02.fbx\" --name Stock_Standing_Death_Right_02 --library stock --no-root-motion --in-place --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Standing Death Right 02.fbx"
     },
@@ -483,10 +530,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Standing Melee Attack Horizontal.fbx\" --name Stock_Standing_Melee_Attack_Horizontal --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Standing Melee Attack Horizontal.fbx\" --name Stock_Standing_Melee_Attack_Horizontal --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Standing Melee Attack Horizontal.fbx"
     },
@@ -494,10 +542,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Standing React Small From Right.fbx\" --name Stock_Standing_React_Small_From_Right --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Standing React Small From Right.fbx\" --name Stock_Standing_React_Small_From_Right --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Standing React Small From Right.fbx"
     },
@@ -505,11 +554,12 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "loop": "1",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Sword And Shield Block Idle.fbx\" --name Stock_Sword_And_Shield_Block_Idle --library stock --loop --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Sword And Shield Block Idle.fbx\" --name Stock_Sword_And_Shield_Block_Idle --library stock --loop --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Sword And Shield Block Idle.fbx"
     },
@@ -517,10 +567,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Sword And Shield Casting.fbx\" --name Stock_Sword_And_Shield_Casting --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Sword And Shield Casting.fbx\" --name Stock_Sword_And_Shield_Casting --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Sword And Shield Casting.fbx"
     },
@@ -528,10 +579,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Sword Fight One.fbx\" --name Stock_Sword_Fight_One --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Sword Fight One.fbx\" --name Stock_Sword_Fight_One --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Sword Fight One.fbx"
     },
@@ -539,10 +591,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Taunt.fbx\" --name Stock_Taunt --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Taunt.fbx\" --name Stock_Taunt --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Taunt.fbx"
     },
@@ -550,10 +603,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Victory Idle.fbx\" --name Stock_Victory_Idle --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Victory Idle.fbx\" --name Stock_Victory_Idle --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Victory Idle.fbx"
     },
@@ -561,10 +615,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Victory Idle (1).fbx\" --name Stock_Victory_Idle_1 --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Victory Idle (1).fbx\" --name Stock_Victory_Idle_1 --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Victory Idle (1).fbx"
     },
@@ -572,10 +627,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Victory Idle (2).fbx\" --name Stock_Victory_Idle_2 --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Victory Idle (2).fbx\" --name Stock_Victory_Idle_2 --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Victory Idle (2).fbx"
     },
@@ -583,10 +639,11 @@
       "imported": "2026-12-18",
       "library": "stock",
       "options": {
+        "fingers": "1",
         "library": "stock",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Withdrawing Sword.fbx\" --name Stock_Withdrawing_Sword --library stock --no-root-motion",
+      "redo": "tools/anim/import_clip.sh alice \"assets/animations/stock/Withdrawing Sword.fbx\" --name Stock_Withdrawing_Sword --library stock --no-root-motion --fingers",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Withdrawing Sword.fbx"
     }

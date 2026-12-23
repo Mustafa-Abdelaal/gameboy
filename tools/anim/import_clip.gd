@@ -575,6 +575,10 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 			big.append("%s %.0f deg" % [h, ang])
 	if not big.is_empty():
 		print("rest poses differ (file vs our character): ", ", ".join(big), " - corrected")
+	# fingers follow the hand's correction, or they bend off a hand whose arm rests at another angle
+	for h in copy:
+		if PoseLib._is_finger(h):
+			c_of[h] = c_of.get("LeftHand" if h.begins_with("Left") else "RightHand", Quaternion.IDENTITY)
 
 	# hips scaling: leg-length ratio (hips height above the ankles)
 	var s_foot_y := _lowest_foot_y(s_rest, smap, s_frame)

@@ -9,6 +9,7 @@
 [ext_resource type="Material" path="res://assets/characters/alice/alice_hair_mat.tres" id="mat_2"]
 [ext_resource type="Material" path="res://assets/characters/alice/alice_body_mat.tres" id="mat_3"]
 [ext_resource type="Material" path="res://assets/characters/alice/alice_dress_mat.tres" id="mat_4"]
+[ext_resource type="Material" path="res://assets/characters/alice/alice_pupil_mat.tres" id="mat_5"]
 
 [node name="AliceModel" type="Node3D"]
 
@@ -42,6 +43,12 @@ surface_material_override/1 = ExtResource("mat_3")
 
 [node name="Bang" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton"]
 surface_material_override/0 = ExtResource("mat_2")
+
+[node name="Pupil" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton"]
+surface_material_override/0 = ExtResource("mat_5")
+
+[node name="Brow" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton"]
+surface_material_override/0 = ExtResource("mat_1")
 
 [node name="Face_Eye_UV1" parent="Wrap/Rig/NPC_Avatar_Lady_Undefined_Alice_001/GeneralSkeleton"]
 visible = false

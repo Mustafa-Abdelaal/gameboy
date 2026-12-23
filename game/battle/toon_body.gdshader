@@ -22,6 +22,8 @@ global uniform vec3 toon_ambient;       // stage ambient colour x energy (linear
 instance uniform float hit_flash = 0.0;                          // 0 none .. 1 fully the flash colour
 instance uniform vec3 flash_color = vec3(1.0);                   // linear, may go above 1 (HDR)
 instance uniform vec4 tint = vec4(1.0, 1.0, 1.0, 0.0);           // boss phase tint: rgb, a = strength
+instance uniform float eye_shut_l = 0.0;                         // 1: fill the eye hole (alpha_cut) again, for a shut eye; keyed by the face library
+instance uniform float eye_shut_r = 0.0;                         // the character's right eye: the left half of the face picture
 
 // --- Textures -----------------------------------------------------------------------------------
 uniform sampler2D base_tex : source_color, filter_linear_mipmap, repeat_enable, hint_default_white;   // rgb colour, a = emission mask
@@ -36,6 +38,7 @@ uniform bool has_second_set = false;
 uniform bool has_light_map = true;        // false: AO 0.5, material ID 0, no specular (unused now: faces use toon_face.gdshader)
 uniform bool single_material = false;     // hair: the ramp has one material
 uniform bool use_vertex_ao = false;       // AO x vertex colour red (Welt's glb has no vertex colours)
+uniform float alpha_cut : hint_range(0.0, 1.0) = 0.0;   // above 0: texels with less alpha are cut out (Alice's upper face has eye holes); 0 = off
 
 // --- Shadow and ramp ----------------------------------------------------------------------------
 uniform float warm_amount : hint_range(0.0, 1.0) = 1.0;   // 1 warm ramp, 0 cool ramp
@@ -84,6 +87,9 @@ void fragment() {
 	vec4 base1 = texture(base_tex, uv);
 	vec4 base2 = texture(base_tex_2, uv);
 	vec4 base = second ? base2 : base1;
+	if (alpha_cut > 0.0 && base.a < alpha_cut && (uv.x < 0.5 ? eye_shut_r : eye_shut_l) < 0.95) {
+		discard;
+	}
 
 	vec4 lm = vec4(1.0, 0.5, 0.0, 0.0);
 	int id = 0;

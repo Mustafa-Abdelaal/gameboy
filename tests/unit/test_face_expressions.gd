@@ -4,6 +4,7 @@ extends GdUnitTestSuite
 
 const DATA_PATH := "res://content/presentation/face_expressions.tres"
 const WELT_SKIN := &"welt_default"
+const ALICE_SKIN := &"alice_default"
 
 
 func _data() -> FaceExpressions:
@@ -26,6 +27,36 @@ func test_welt_has_a_face_with_the_five_expressions() -> void:
 	assert_object(face).is_not_null()
 	for id in [&"blink", &"focused", &"shout", &"hurt", &"smile"]:
 		assert_bool(face.library.has_animation(id)).is_true()
+
+
+func test_alice_has_her_ten_expressions() -> void:
+	var face := _data().set_for(ALICE_SKIN)
+	assert_object(face).is_not_null()
+	for id in [&"neutral", &"blink", &"half_smile", &"big_grin", &"delighted", &"smug", &"surprised", &"eyes_shut_happy", &"angry", &"hurt"]:
+		assert_bool(face.library.has_animation(id)).override_failure_message("missing %s" % id).is_true()
+
+
+## Every expression keys the same tracks, so nothing of the last one stays on her face.
+## The blink is the exception: it runs on top of another expression and moves only the eyes.
+func test_alice_expressions_reset_what_they_do_not_use() -> void:
+	var library := _data().set_for(ALICE_SKIN).library
+	var expected := _track_names(library.get_animation(&"neutral"))
+	assert_int(expected.size()).is_greater(0)
+	for id in library.get_animation_list():
+		var tracks := _track_names(library.get_animation(id))
+		if id == &"blink":
+			assert_array(expected).contains(tracks)
+			assert_int(tracks.size()).is_less(expected.size())
+		else:
+			assert_array(tracks).override_failure_message("%s keys other tracks than neutral" % id).is_equal(expected)
+
+
+func _track_names(clip: Animation) -> Array[String]:
+	var names: Array[String] = []
+	for i in clip.get_track_count():
+		names.append(String(clip.track_get_path(i)))
+	names.sort()
+	return names
 
 
 func test_moments_pick_the_expressions_the_brief_names() -> void:

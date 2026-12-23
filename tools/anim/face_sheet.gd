@@ -59,11 +59,15 @@ func _run() -> void:
 		printerr("face_sheet: need a model with a skeleton and a library")
 		quit(1)
 		return
+	var own := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	var own_root: Node = own.get_node(own.root_node) if own != null else null
 	for n in model.find_children("*", "AnimationPlayer", true, false):
 		n.get_parent().remove_child(n)
 		n.free()
 	var first := lib.get_animation(StringName(clips[0].get_slice("@", 0)))
 	var proot := PoseLib.player_root_for(model, skel, first)
+	if proot == null and first.get_track_count() > 0 and first.track_get_type(0) == Animation.TYPE_BLEND_SHAPE:
+		proot = own_root      # face shapes (face_shapes.gd): the tracks name meshes, from the body player's root
 	if proot == null:
 		printerr("face_sheet: the track paths do not resolve on this model")
 		quit(1)
