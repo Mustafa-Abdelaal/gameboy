@@ -56,10 +56,8 @@ var _warned := {}
 
 func setup(battle) -> void:
 	_b = battle
-	schedule_player = FxSchedulePlayer.new()
+	schedule_player = _new_schedule_player()
 	schedule_player.name = "FxSchedule"
-	schedule_player.skipped = _ultimate_skipped
-	add_child(schedule_player)
 
 
 # --- Timing maths (static, tested) --------------------------------------------
@@ -435,6 +433,26 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 				push_warning("move timeline: unknown cue kind '%s', skipped" % cue.kind)
 
 
+func _new_schedule_player() -> FxSchedulePlayer:
+	var player := FxSchedulePlayer.new()
+	player.skipped = _ultimate_skipped
+	player.height_of = func(who: Node3D) -> float:
+		return BodyMeasure.height_of(who as CombatantView, _b.config, Content.registry) if who is CombatantView else 0.0
+	player.flash_strength = func() -> float:
+		return 1.0 if SaveStore.flashes_on() else _b.fx._soft_strength()
+	add_child(player)
+	return player
+
+
+## Seconds from now until the blow `cue` is timed by (0 = now or past), for ready-made effects.
+func _contact_in(cue: TimelineCue, ev: BattleEvent) -> float:
+	if _contacts.is_empty() or _action == null:
+		return 0.0
+	var ref := 0 if cue.scope == TimelineCue.Scope.MOVE else clampi(ev.hit_index, 0, _contacts.size() - 1)
+	var left := _contacts[ref] - _clock()
+	return maxf(left, 0.0) if _stamps[ref] < 0.0 and not is_inf(left) else 0.0
+
+
 ## Starts the effect scenes of content/presentation/fx_schedules/<cue name>.tres. The move is not over
 ## before they are (`_drain_hits` waits). Nothing plays while autoplaying fast or after a skip.
 func _start_schedule(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, target: CombatantView) -> void:
@@ -455,11 +473,9 @@ func _start_schedule(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, ta
 	var arena: Array[Node] = [_b.get_node_or_null("Floor"), _b._stage_root]
 	var player := schedule_player
 	if player.is_playing():  # another schedule of this move runs: this one gets its own player
-		player = FxSchedulePlayer.new()
-		player.skipped = _ultimate_skipped
-		add_child(player)
+		player = _new_schedule_player()
 		_extra_schedule_players.append(player)
-	player.play(schedule, actor, target, _enemy_views(ev), _b._camera, arena)
+	player.play(schedule, actor, target, _enemy_views(ev), _b._camera, arena, _contact_in(cue, ev))
 	if not player.is_playing():
 		return
 	_b._pending_hits += 1

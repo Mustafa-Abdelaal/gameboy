@@ -1,0 +1,123 @@
+class_name SceneFxRampLayer
+extends SceneFxLayer
+## One layer of a ready-made effect (FxPreset). Its picture says where the shape is, how hot each spot is and
+## in which order it appears and dies; the colours are palette ROLES (core, body, deep...), so any palette fits.
+## It dies by breaking apart (`erode_curve`) or shrinking, not by turning see-through.
+## Used from the parent: name, texture, additive, delay, life, size_start, size_end, offset(s), moves, the
+## spark_* numbers and rotation_degrees. Sizes are metres at size M. Presentation only.
+
+## CARD faces the camera. PLATE lies in the effect's own X-Y plane (its +Z is where the hit goes).
+## NEEDLE keeps its long side (the picture's top) along the effect's +Z and turns around it to face the camera.
+## BITS are particles. TRAIL is a ribbon through the places the effect has been. LAMP is a short light.
+enum Kind { CARD, PLATE, NEEDLE, BITS, TRAIL, LAMP }
+
+@export var kind: Kind = Kind.CARD
+@export_group("Colour roles")
+## The palette roles painted on the picture's dark, middle and hot tones (LAMP uses `tone_mid`).
+@export var tone_low: StringName = &"deep"
+@export var tone_mid: StringName = &"body"
+@export var tone_high: StringName = &"core"
+## Multiplies the three tones (x dark, y middle, z hot), so one role can give three shades.
+@export var tone_gain: Vector3 = Vector3.ONE
+## The picture is a soft glow: drawn see-through by its shape, in the middle tone, never cut or eroded.
+@export var soft: bool = false
+@export_group("Over its life (x = share of the life)")
+## 0 = size_start, 1 = size_end. Empty = steady.
+@export var size_curve: Curve
+## How much of the shape has appeared, in the picture's own order. Empty = all of it.
+@export var reveal_curve: Curve
+## How far it has broken apart. Empty = never.
+@export var erode_curve: Curve
+## Brightness of a glow or lamp (and opacity of the others). Empty = full.
+@export var strength_curve: Curve
+## Brightness of the hot tone alone: white for a few frames, then the palette's own colour. Empty = full.
+@export var heat_curve: Curve
+@export_group("Breaking apart")
+@export var noise: Texture2D
+@export var noise_tiles: float = 1.0
+## How much the picture's order decides what dies first, against the noise (1 = order only).
+@export_range(0.0, 1.0) var erode_by_order: float = 0.3  # tune-ok
+## Width of the hot rim around the holes (0 = none).
+@export_range(0.0, 0.5) var erode_rim: float = 0.06  # tune-ok
+@export_group("Drawing")
+## The outline is redrawn every so many seconds (0 = never), like hand-drawn frames, and by how much
+## (share of the picture). Needs `noise`.
+@export var redraw_seconds: float = 0.0
+@export_range(0.0, 0.3) var boil: float = 0.0  # tune-ok
+## Which layer covers which: -2 behind, 0 middle, 1 front.
+@export var draw_order: int = 0
+## Metres the layer is pulled toward the camera, so a body does not swallow it.
+@export var pull: float = 0.0
+## Width and height against the size (CARD, PLATE, NEEDLE, TRAIL width).
+@export var stretch: Vector2 = Vector2.ONE
+## CARD: turned so the picture's right side points along the hit (or the picked direction).
+@export var follows_aim: bool = false
+## CARD and PLATE: a random turn per spawn.
+@export var random_roll: bool = false
+## The picture wavers like a flame toward its bottom: how far (share of the width) and how fast.
+@export var waver: float = 0.0
+@export var waver_speed: float = 3.0  # tune-ok
+## Metres above the floor over which the layer fades in (0 = off), so smoke has no hard line on the ground.
+@export var floor_fade: float = 0.0
+@export_group("Bits (particles)")
+## Little pictures in the texture, columns and rows, played once over each bit's life.
+@export var flipbook: Vector2i = Vector2i.ONE
+## Bits point where they fly, this many times longer than wide (0 = round, facing the camera).
+@export var bit_stretch: float = 0.0
+## Smallest bit against `spark_size`, and the share of the life by which some die earlier.
+@export_range(0.05, 1.0) var bit_size_min: float = 0.5  # tune-ok
+@export_range(0.0, 0.9) var bit_life_spread: float = 0.0  # tune-ok
+## Main way they fly, in the effect's own axes (+Z along the hit), and how flat they spread (1 = on the floor).
+@export var bit_direction: Vector3 = Vector3.UP
+@export_range(0.0, 1.0) var bit_flatness: float = 0.0
+## How fast they tumble, degrees per second (either way).
+@export var bit_tumble: float = 0.0
+@export_group("Trail and lamp")
+## TRAIL: seconds a spot of the ribbon stays.
+@export var trail_seconds: float = 0.2  # tune-ok
+@export var lamp_energy: float = 2.0  # tune-ok
+
+## Extra time a particle burst needs before its last bit is surely gone.
+const BITS_GRACE := 0.05  # tune-ok
+
+var runtime_ramp: Gradient
+
+
+func drop_runtime() -> void:
+	super()
+	runtime_ramp = null
+
+
+## When this layer is completely gone (seconds after the effect starts), with late bits and the ribbon's tail.
+func end_time() -> float:
+	match kind:
+		Kind.BITS:
+			return delay + life * (2.0 - spark_explosiveness) + BITS_GRACE  # tune-ok
+		Kind.TRAIL:
+			return delay + life + trail_seconds
+	return delay + life
+
+
+func palette_names() -> Array[StringName]:
+	if kind == Kind.LAMP or soft:
+		return [tone_mid]
+	return [tone_low, tone_mid, tone_high]
+
+
+func validate() -> Array[String]:
+	var out: Array[String] = []
+	if life <= 0.0 or delay < 0.0:
+		out.append("layer %s: life must be above 0 and delay not negative" % name)
+	if kind != Kind.LAMP and texture == null:
+		out.append("layer %s: no texture" % name)
+	if (erode_curve != null or boil > 0.0 or waver > 0.0) and noise == null:
+		out.append("layer %s: erode_curve, boil and waver need a noise texture" % name)
+	if kind != Kind.BITS and (size_start < 0.0 or size_end < 0.0 or maxf(size_start, size_end) <= 0.0):
+		out.append("layer %s: size_start and size_end must not be negative or both 0" % name)
+	if kind == Kind.BITS and (spark_count <= 0 or spark_size <= 0.0 or flipbook.x < 1 or flipbook.y < 1):
+		out.append("layer %s: spark_count, spark_size and flipbook must be above 0" % name)
+	if kind == Kind.TRAIL and trail_seconds <= 0.0:
+		out.append("layer %s: trail_seconds is 0 or less" % name)
+	if kind == Kind.LAMP and lamp_energy <= 0.0:
+		out.append("layer %s: lamp_energy is 0 or less" % name)
+	return out

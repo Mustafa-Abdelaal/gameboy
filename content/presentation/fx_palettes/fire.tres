@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SceneFxPalette" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_palette.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fx_fire"
+colors = {
+&"core": Color(9.1, 4.2, 0.5, 1),
+&"body": Color(1.16, 0.06, 0.01, 1),
+&"deep": Color(0.26, 0.02, 0.02, 1),
+&"smoke": Color(0.3, 0.25, 0.215, 1),
+&"rock": Color(0.01, 0.0105, 0.0145, 1)
+}

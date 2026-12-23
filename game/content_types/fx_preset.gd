@@ -1,0 +1,71 @@
+class_name FxPreset
+extends Resource
+## A finished effect that moves pick by name (FxScheduleEntry.preset): glint, bolt_small, hit_burst... Everything
+## that makes it look good is in here; a move only chooses palette, size, direction, moment and weight (FxPicks).
+## Files: content/presentation/fx_presets/<id>.tres. Presentation only.
+
+const DIR := "res://content/presentation/fx_presets"
+
+## TARGET_CHEST and TARGET_FEET are on the enemy hit, ACTOR_FEET and ACTOR_HAND on the attacker.
+enum Place { TARGET_CHEST, TARGET_FEET, ACTOR_FEET, ACTOR_HAND }
+
+@export var id: StringName
+## What it is for, in one line (whoever picks reads only this).
+@export var use_for: String
+@export var look: SceneFxLook
+@export var place: Place = Place.TARGET_CHEST
+## Frames (FxPicks.fps) before the contact that it starts when the move just says `contact`.
+@export var lead_frames: int = 0
+## Above 0: it flies from its place to the target's chest in this many frames.
+@export var fly_frames: int = 0
+## A flight bows out by this many metres at its middle (x to the attacker's right, y up). 0 = straight.
+@export var fly_bow: Vector2 = Vector2.ZERO
+
+
+static func path_for(preset_name: StringName) -> String:
+	return "%s/%s.tres" % [DIR, preset_name]
+
+
+## A wind-up or a flight has to end on the contact, so the weight does not stretch its time.
+func keeps_time() -> bool:
+	return lead_frames > 0 or fly_frames > 0
+
+
+## Seconds until its last piece is gone, at normal weight.
+func seconds() -> float:
+	return look.full_time()
+
+
+func validate(picks: FxPicks) -> Array[String]:
+	var out: Array[String] = []
+	if id == &"" or not resource_path.is_empty() and resource_path.get_file().get_basename() != String(id):
+		out.append("fx preset %s: the id must be the file's name" % id)
+	if use_for.is_empty():
+		out.append("fx preset %s: use_for is empty" % id)
+	if lead_frames < 0 or fly_frames < 0:
+		out.append("fx preset %s: lead_frames and fly_frames must not be negative" % id)
+	if look == null:
+		out.append("fx preset %s: no look" % id)
+		return out
+	for p in look.validate():
+		out.append("fx preset %s: %s" % [id, p])
+	if picks == null:
+		return out
+	var starts := {}
+	var ends := {}
+	for l in look.layers:
+		if l == null:
+			continue
+		var layer := l as SceneFxRampLayer
+		if layer == null:
+			out.append("fx preset %s: layer %s must be a SceneFxRampLayer (colours by role)" % [id, l.name])
+			continue
+		starts[snappedf(layer.delay, 0.001)] = true  # tune-ok
+		ends[snappedf(layer.end_time(), 0.001)] = true  # tune-ok
+		for role in layer.palette_names():
+			if not picks.roles.has(role):
+				out.append("fx preset %s: layer %s: '%s' is not a colour role" % [id, layer.name, role])
+	if starts.size() < picks.min_layer_starts or ends.size() < picks.min_layer_ends:
+		out.append("fx preset %s: layers start at %d and end at %d different times (needs %d and %d)" % [
+				id, starts.size(), ends.size(), picks.min_layer_starts, picks.min_layer_ends])
+	return out

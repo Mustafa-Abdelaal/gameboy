@@ -22,9 +22,21 @@ var strength := 1.0
 const WARM_SCALE := 0.001  # tune-ok
 ## Set by EffectsPlayer.warm_up before the node enters the tree: draw every layer at once, never fade.
 var warming := false
+## Plays the look in these colours instead of its own (FxPreset picks). Set before the node enters the tree.
+var palette: SceneFxPalette
+## Weight of a preset: how much longer everything takes and how many more particles there are.
+var life_scale := 1.0
+var count_scale := 1.0
+## Which way the hit goes on the screen, in degrees (up = 90). NAN = the way the effect's own +Z points.
+var aim_degrees := NAN
+## Height of the floor under the effect, for smoke. NAN = where the effect stands.
+var floor_y := NAN
+## Two plays look exactly the same (the test bench).
+var repeatable := false
 
 var _t := 0.0
 var _items: Array[Dictionary] = []
+var _ramps: Array[SceneFxRamp] = []
 var _flash_open := false  # this effect holds FlashLimiter's one flash slot (SceneFxLook.flash_gated)
 
 
@@ -34,8 +46,15 @@ func _ready() -> void:
 		return
 	if look.flash_gated and not warming:
 		_ask_for_the_flash()
+	var rng := RandomNumberGenerator.new()
+	if repeatable:
+		rng.seed = hash(look.id)
 	for layer in look.layers:
-		if layer != null:
+		if layer is SceneFxRampLayer:
+			_ramps.append(SceneFxRamp.new(self, layer as SceneFxRampLayer, rng))
+			if warming:
+				_ramps.back().warm()
+		elif layer != null:
 			_build(layer)
 
 
@@ -140,7 +159,8 @@ func _tiny_quad(quad: QuadMesh) -> QuadMesh:
 ## the brightness; the fade runs per instance on `GeometryInstance3D.transparency`, so two effects
 ## playing at once do not touch each other.
 func _layer_material(layer: SceneFxLayer) -> StandardMaterial3D:
-	if layer.runtime_material == null:
+	var made := cached_material(layer)
+	if made == null:
 		var mat := StandardMaterial3D.new()
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -157,8 +177,9 @@ func _layer_material(layer: SceneFxLayer) -> StandardMaterial3D:
 			mat.billboard_keep_scale = layer.billboard_scales
 		var tint := _palette_pick(layer.palette_color, layer.color)
 		mat.albedo_color = Color(tint.r * layer.brightness, tint.g * layer.brightness, tint.b * layer.brightness, tint.a)
-		layer.runtime_material = mat
-	return layer.runtime_material as StandardMaterial3D
+		made = mat
+		store_material(layer, made)
+	return made as StandardMaterial3D
 
 
 ## The shared material of a RING, SLASH or COLUMN layer: one ShaderMaterial per layer, every number from the
@@ -167,7 +188,8 @@ func _layer_material(layer: SceneFxLayer) -> StandardMaterial3D:
 func _shader_material(layer: SceneFxLayer) -> ShaderMaterial:
 	if layer.texture_channel >= 0:
 		return _mask_material(layer)
-	if layer.runtime_material == null:
+	var made := cached_material(layer)
+	if made == null:
 		var mat := ShaderMaterial.new()
 		var ring := layer.shape == SceneFxLayer.Shape.RING
 		var column := layer.shape == SceneFxLayer.Shape.COLUMN
@@ -205,13 +227,15 @@ func _shader_material(layer: SceneFxLayer) -> ShaderMaterial:
 			mat.set_shader_parameter("sweep_power", layer.sweep_power)
 			mat.set_shader_parameter("flicker", layer.flicker)
 			mat.set_shader_parameter("flicker_speed", layer.flicker_speed)
-		layer.runtime_material = mat
-	return layer.runtime_material as ShaderMaterial
+		made = mat
+		store_material(layer, made)
+	return made as ShaderMaterial
 
 
 ## The shared material of a layer that draws one channel of its texture as a tinted mask.
 func _mask_material(layer: SceneFxLayer) -> ShaderMaterial:
-	if layer.runtime_material == null:
+	var made := cached_material(layer)
+	if made == null:
 		var mat := ShaderMaterial.new()
 		mat.shader = MASK_SHADER if layer.additive else MASK_BLEND_SHADER
 		mat.set_shader_parameter("mask", layer.texture)
@@ -239,14 +263,52 @@ func _mask_material(layer: SceneFxLayer) -> ShaderMaterial:
 			mat.set_shader_parameter("erode", true)
 			mat.set_shader_parameter("erode_noise", layer.erode_texture)
 			mat.set_shader_parameter("erode_from", layer.erode_from)
-		layer.runtime_material = mat
-	return layer.runtime_material as ShaderMaterial
+		made = mat
+		store_material(layer, made)
+	return made as ShaderMaterial
 
 
 func _palette_pick(color_name: StringName, fallback: Color) -> Color:
-	if look != null and look.palette != null:
-		return look.palette.pick(color_name, fallback)
-	return fallback
+	var used := _used_palette()
+	return used.pick(color_name, fallback) if used != null else fallback
+
+
+func _used_palette() -> SceneFxPalette:
+	return palette if palette != null or look == null else look.palette
+
+
+## A colour role of a ramp layer in the palette this spawn plays in.
+func role(role_name: StringName) -> Color:
+	return _palette_pick(role_name, Color.MAGENTA)  # a missing role must be seen  # tune-ok
+
+
+## The layer's shared material for this spawn's palette, or null when it is not built yet.
+func cached_material(layer: SceneFxLayer) -> Material:
+	if palette == null or palette == look.palette:
+		return layer.runtime_material
+	return layer.runtime_by_palette.get(palette)
+
+
+func store_material(layer: SceneFxLayer, made: Material) -> void:
+	if palette == null or palette == look.palette:
+		layer.runtime_material = made
+	else:
+		layer.runtime_by_palette[palette] = made
+
+
+func floor_height() -> float:
+	return global_position.y if is_nan(floor_y) else floor_y
+
+
+## Radians `at` must turn so a picture's right side points along the hit as the camera sees it.
+func aim_turn(at: Node3D) -> float:
+	if not is_nan(aim_degrees):
+		return deg_to_rad(aim_degrees)
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return 0.0
+	var seen := camera.global_basis.inverse() * global_basis.z
+	return atan2(seen.y, seen.x) if Vector2(seen.x, seen.y).length() > 0.01 else at.rotation.z  # tune-ok
 
 
 ## Warm-up mode: every layer is drawn at once (and the sparks emit) so each pipeline compiles; the
@@ -320,7 +382,8 @@ func _sparks(layer: SceneFxLayer) -> Node3D:
 
 ## The spark material is the same for every spawn of the layer, so it is built once.
 func _spark_material(layer: SceneFxLayer) -> StandardMaterial3D:
-	if layer.runtime_material == null:
+	var made := cached_material(layer)
+	if made == null:
 		var mat := StandardMaterial3D.new()
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -334,14 +397,15 @@ func _spark_material(layer: SceneFxLayer) -> StandardMaterial3D:
 		mat.vertex_color_use_as_albedo = true
 		# The boost goes in the material (a float), so it multiplies the particle tint and is not clamped.
 		mat.albedo_color = Color(layer.brightness, layer.brightness, layer.brightness, 1.0)
-		layer.runtime_material = mat
-	return layer.runtime_material as StandardMaterial3D
+		made = mat
+		store_material(layer, made)
+	return made as StandardMaterial3D
 
 
 func _process(delta: float) -> void:
 	if warming:
 		return
-	_t += delta
+	_t += delta / life_scale
 	if _flash_open and _t >= look.flash_seconds:
 		_end_flash()
 	var done := true
@@ -392,5 +456,8 @@ func _process(delta: float) -> void:
 		(node as GeometryInstance3D).transparency = 1.0 - clampf(a, 0.0, 1.0) * strength
 		if layer.spin_degrees_per_second != 0.0 and not layer.billboard:
 			node.rotate_object_local(Vector3.UP, deg_to_rad(layer.spin_degrees_per_second) * delta)
+	for ramp in _ramps:
+		if ramp.step(_t):
+			done = false
 	if done and _t > 0.0:
 		queue_free()

@@ -32,6 +32,10 @@ func validate() -> PackedStringArray:
 		if e == null:
 			out.append("fx schedule: entry %d is empty" % i)
 			continue
+		if e.preset != &"":
+			if e.scene != null:
+				out.append("fx schedule: entry %d has both a scene and a preset" % i)
+			continue  # its words are checked by FxPicks
 		if e.scene == null:
 			out.append("fx schedule: entry %d has no scene" % i)
 		if e.start < 0.0 or e.seconds <= 0.0 or e.scale <= 0.0:

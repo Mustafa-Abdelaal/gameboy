@@ -59,3 +59,12 @@ func total_time() -> float:
 		if l != null:
 			t = maxf(t, l.delay + l.life)
 	return t
+
+
+## Seconds until nothing is left on screen: `total_time` plus particles that were born late and ribbon tails.
+func full_time() -> float:
+	var t := total_time()
+	for l in layers:
+		if l is SceneFxRampLayer:
+			t = maxf(t, (l as SceneFxRampLayer).end_time())
+	return t

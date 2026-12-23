@@ -1,0 +1,5 @@
+[gd_resource type="Curve" format=3]
+
+[resource]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.12, 1), 0.0, -4.44444, 1, 1, Vector2(0.3, 0.2), -4.44444, -0.11429, 1, 1, Vector2(1, 0.12), -0.11429, 0.0, 1, 1]
+point_count = 4

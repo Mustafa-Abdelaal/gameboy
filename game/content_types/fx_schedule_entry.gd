@@ -33,3 +33,18 @@ enum Attach { ACTOR, TARGET, EACH_ENEMY, STAGE_CENTRE, BONE, CAMERA, ENEMY_CENTR
 ## A beam: from where it sits (following its attach point) the scene's +Z turns to the point `fly_to`
 ## above the target's feet and its length (local Z, authored 1 m) stretches to the distance between them.
 @export var stretch_to_target: bool
+@export_group("Ready-made effect")
+## Name of an FxPreset (content/presentation/fx_presets). Set it instead of `scene`: then only the picks below count
+## (and `bone`, to name the hand it starts from); start, time, place and size are worked out from them. The words
+## are listed in content/presentation/fx_picks.tres.
+@export var preset: StringName
+@export var palette: StringName = &"light"
+@export var size: StringName = &"M"
+## `auto` = the way the hit goes.
+@export var direction: StringName = &"auto"
+## `contact` (a wind-up or flight starts early enough by itself), or the start in frames: `contact-24`, `contact+6`.
+@export var at: String = "contact"
+@export var weight: StringName = &"light"
+
+## Set by FxSchedulePlayer on its own copy of a preset entry (never saved): the effect to build.
+var made: Dictionary = {}

@@ -10,9 +10,16 @@ signal finished
 
 ## Returns true once the player pressed skip: the schedule stops.
 var skipped := Callable()
+## Height in metres of a fighter, for the size of ready-made effects. Unset = the reference height.
+var height_of := Callable()
+## How bright ready-made effects may flash right now (0 to 1; the player can switch flashes off). Unset = full.
+var flash_strength := Callable()
+## Ready-made effects look the same every time (the test bench).
+var repeatable := false
 
 var _schedule: FxSchedule
 var _t := 0.0
+var _length := 0.0
 var _waiting: Array[FxScheduleEntry] = []
 var _live: Array[Dictionary] = []  # {holder, anchor, local, end, on_skeleton, flight?}
 var _skeletons: Array[Skeleton3D] = []  # their poses move what BONE and WEAPON entries follow
@@ -34,7 +41,8 @@ func is_playing() -> bool:
 
 ## Starts `schedule` (a running one stops first). `arena` holds the nodes whose meshes and particles
 ## hide with `hide_arena`; its lights stay. A missing fighter or camera skips the entries on it.
-func play(schedule: FxSchedule, actor: Node3D, target: Node3D, enemies: Array[Node3D], camera: Camera3D, arena: Array[Node]) -> void:
+## `contact_in`: seconds from now to the blow, for the entries that are timed by it (ready-made effects).
+func play(schedule: FxSchedule, actor: Node3D, target: Node3D, enemies: Array[Node3D], camera: Camera3D, arena: Array[Node], contact_in := 0.0) -> void:
 	stop()
 	_schedule = schedule
 	_t = 0.0
@@ -42,9 +50,16 @@ func play(schedule: FxSchedule, actor: Node3D, target: Node3D, enemies: Array[No
 	_target = target
 	_enemies = enemies.duplicate()
 	_camera = camera
+	_length = 0.0
 	for e in schedule.entries:
-		if e != null and e.scene != null:
+		if e != null and e.preset != &"":
+			e = _resolve(e, contact_in)
+		elif e != null and e.scene == null:
+			_length = maxf(_length, e.start + e.seconds)
+			continue
+		if e != null:
 			_waiting.append(e)
+			_length = maxf(_length, e.start + e.seconds)
 	if schedule.hide_arena:
 		_hide(arena)
 	_advance()
@@ -90,7 +105,7 @@ func _advance() -> void:
 		if _t >= e.start:
 			_waiting.erase(e)
 			_spawn(e)
-	if _t >= _schedule.length():
+	if _t >= _length:
 		stop()
 
 
@@ -101,13 +116,104 @@ func _spawn(e: FxScheduleEntry) -> void:
 		if e.upright or e.face_enemies:
 			anchor = _turned.bind(anchor, e.face_enemies)
 		var item := {"holder": holder, "anchor": anchor, "local": Transform3D(Basis.from_scale(Vector3.ONE * e.scale), e.offset), "end": e.start + e.seconds, "on_skeleton": e.attach == FxScheduleEntry.Attach.BONE or e.attach == FxScheduleEntry.Attach.WEAPON}
+		if not e.made.is_empty():
+			item["anchor"] = _toward_target.bind(anchor)
 		if e.fly_seconds > 0.0 and is_instance_valid(_target):
 			_launch(item, e)
 		if e.stretch_to_target and is_instance_valid(_target):
 			item["beam_to"] = _target.global_position + e.fly_to
 		_place(item)
-		holder.add_child(e.scene.instantiate())
+		holder.add_child(e.scene.instantiate() if e.made.is_empty() else _effect(e.made))
 		_live.append(item)
+
+
+## A preset entry turned into a plain one (a copy; the file is not touched): when it starts and ends, where it
+## sits and how big it is follow from its words. Null when the preset is missing (warned once).
+func _resolve(e: FxScheduleEntry, contact_in: float) -> FxScheduleEntry:
+	var picks := load(FxPicks.PATH) as FxPicks
+	var problems := picks.problems_of(e)
+	if not problems.is_empty():
+		if not _warned.has(e.preset):
+			_warned[e.preset] = true
+			push_warning("fx schedule: preset entry skipped: %s" % ", ".join(problems))
+		return null
+	var preset := load(FxPreset.path_for(e.preset)) as FxPreset
+	var weight: Vector3 = picks.weights[e.weight]
+	var tall := _height(_target, picks)
+	var out := FxScheduleEntry.new()
+	var life := 1.0 if preset.keeps_time() else weight.y
+	out.start = maxf(contact_in + picks.offset_of(e.at, preset.lead_frames), 0.0)
+	var chest := Vector3.UP * tall * picks.chest_share
+	if preset.fly_frames > 0:
+		out.fly_seconds = preset.fly_frames / picks.fps
+		if e.at == "contact" and contact_in > 0.0:  # a short wind-up leaves less time to fly: it still lands on the blow
+			out.fly_seconds = minf(out.fly_seconds, contact_in - out.start)
+		life = out.fly_seconds * picks.fps / preset.fly_frames
+		out.fly_to = chest
+	out.seconds = preset.seconds() * life
+	match preset.place:
+		FxPreset.Place.TARGET_CHEST, FxPreset.Place.TARGET_FEET:
+			out.attach = FxScheduleEntry.Attach.EACH_ENEMY if e.attach == FxScheduleEntry.Attach.EACH_ENEMY else FxScheduleEntry.Attach.TARGET
+			out.offset = chest if preset.place == FxPreset.Place.TARGET_CHEST else Vector3.ZERO
+		FxPreset.Place.ACTOR_FEET:
+			out.attach = FxScheduleEntry.Attach.ACTOR
+		FxPreset.Place.ACTOR_HAND:
+			out.attach = FxScheduleEntry.Attach.BONE
+			out.bone = e.bone if e.bone != &"" else _hand(picks)
+	out.made = {
+		"look": preset.look,
+		"palette": picks.palettes[e.palette],
+		"size": picks.sizes[e.size] * weight.x * tall / picks.reference_height,
+		"life": life,
+		"count": weight.z,
+		"aim": NAN if e.direction == FxPicks.AUTO else float(picks.directions[e.direction]),
+	}
+	if preset.fly_bow != Vector2.ZERO:
+		out.made["bow"] = preset.fly_bow
+	return out
+
+
+func _height(who, picks: FxPicks) -> float:
+	var tall: float = height_of.call(who) if height_of.is_valid() and is_instance_valid(who) else 0.0
+	return tall if tall > 0.0 else picks.reference_height
+
+
+func _hand(picks: FxPicks) -> StringName:
+	if is_instance_valid(_actor):
+		for skeleton: Skeleton3D in _actor.find_children("*", "Skeleton3D", true, false):
+			for bone in picks.hand_bones:
+				if skeleton.find_bone(bone) >= 0:
+					return bone
+	return picks.hand_bones[0]
+
+
+func _effect(made: Dictionary) -> SceneFx:
+	var fx := SceneFx.new()
+	fx.look = made["look"]
+	fx.palette = made["palette"]
+	fx.size_scale = made["size"]
+	fx.life_scale = made["life"]
+	fx.count_scale = made["count"]
+	fx.aim_degrees = made["aim"]
+	fx.repeatable = repeatable
+	if flash_strength.is_valid():
+		fx.strength = flash_strength.call()
+	if is_instance_valid(_target):
+		fx.floor_y = _target.global_position.y
+	return fx
+
+
+## `anchor`'s point, upright, its +Z the way from the attacker to the target.
+func _toward_target(anchor: Callable) -> Variant:
+	var at: Variant = anchor.call()
+	if at == null:
+		return null
+	var ahead := Vector3.BACK
+	if is_instance_valid(_actor) and is_instance_valid(_target):
+		var way := _target.global_position - _actor.global_position
+		if Vector2(way.x, way.z).length() > 0.01:  # tune-ok
+			ahead = Vector3(way.x, 0.0, way.z).normalized()
+	return Transform3D(Basis.looking_at(ahead, Vector3.UP, true), (at as Transform3D).origin)
 
 
 ## One Callable per place the entry appears at; each returns that point's transform, or null once it is gone.
@@ -235,6 +341,9 @@ func _launch(item: Dictionary, e: FxScheduleEntry) -> void:
 	if from.is_equal_approx(to):
 		return
 	item["flight"] = {"from": from, "to": to, "start": e.start, "seconds": e.fly_seconds}
+	if e.made.has("bow"):
+		var right := (to - from).cross(Vector3.UP).normalized()
+		item["flight"]["bow"] = right * e.made["bow"].x + Vector3.UP * e.made["bow"].y
 	item["basis"] = Basis.looking_at(to - from, Vector3.UP, true).scaled(Vector3.ONE * e.scale)
 	item["on_skeleton"] = false
 
@@ -243,7 +352,12 @@ func _place(item: Dictionary) -> void:
 	if item.has("flight"):
 		var flight: Dictionary = item["flight"]
 		var share := clampf((_t - flight["start"]) / flight["seconds"], 0.0, 1.0)
-		(item["holder"] as Node3D).global_transform = Transform3D(item["basis"], (flight["from"] as Vector3).lerp(flight["to"], share))
+		var spot := (flight["from"] as Vector3).lerp(flight["to"], share)
+		if flight.has("bow"):  # a bowed path, and the effect points along it
+			spot += flight["bow"] * sin(share * PI)
+			var ahead: Vector3 = (flight["to"] - flight["from"]) + flight["bow"] * PI * cos(share * PI)
+			item["basis"] = Basis.looking_at(ahead, Vector3.UP, true)
+		(item["holder"] as Node3D).global_transform = Transform3D(item["basis"], spot)
 		return
 	var at: Variant = (item["anchor"] as Callable).call()
 	if at == null:  # a gone anchor leaves the scene where it was

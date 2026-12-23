@@ -62,6 +62,13 @@ func run(battle: Node) -> void:
 			player.play_named_effect(id, chest)
 			named_effects.append(id)
 
+	for preset: FxPreset in Content.registry.all_of(&"FxPreset"):
+		var fx := SceneFx.new()
+		fx.look = preset.look
+		fx.warming = true
+		add_child(fx)
+		fx.global_position = chest
+
 	var hero := Node3D.new()
 	var boss := Node3D.new()
 	for dummy: Node3D in [hero, boss]:

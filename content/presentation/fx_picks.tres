@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="FxPicks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_picks.gd" id="1"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/fire.tres" id="fire"]
+
+[resource]
+script = ExtResource("1")
+id = &"fx_picks"
+fps = 60.0
+roles = Array[StringName]([&"core", &"body", &"deep", &"smoke", &"rock"])
+palettes = {
+&"light": ExtResource("light"),
+&"fire": ExtResource("fire")
+}
+sizes = {
+&"S": 0.6,
+&"M": 1.0,
+&"L": 1.6,
+&"XL": 2.4
+}
+reference_height = 1.7
+chest_share = 0.72
+directions = {
+&"across_lr": 0.0,
+&"across_rl": 180.0,
+&"up": 90.0,
+&"down": -90.0,
+&"up_right": 45.0,
+&"down_right": -45.0,
+&"down_left": -135.0
+}
+weights = {
+&"light": Vector3(1, 1, 1),
+&"heavy": Vector3(1.4, 1.3, 1.5),
+&"finisher": Vector3(2.2, 1.5, 2)
+}
+hand_bones = Array[StringName]([&"hand_r", &"mixamorig_RightHand", &"mixamorig:RightHand", &"RightHand"])
+min_layer_starts = 3
+min_layer_ends = 3

@@ -1,0 +1,148 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/puff_4x4.png" id="puff_4x4"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/pop_hold.tres" id="pop_hold"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+
+[sub_resource type="Resource" id="ring"]
+script = ExtResource("ramp")
+name = &"ring"
+kind = 3
+texture = ExtResource("puff_4x4")
+flipbook = Vector2i(4, 4)
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+tone_gain = Vector3(0.36, 0.36, 0.85)
+bit_stretch = 1.9
+bit_direction = Vector3(1, 0, 0)
+bit_flatness = 1.0
+spark_spread_degrees = 180.0
+size_curve = ExtResource("pop_hold")
+floor_fade = 0.05
+delay = 0
+life = 0.53333
+spark_count = 12
+spark_size = 0.62
+bit_size_min = 0.6
+spark_speed = 10.5
+spark_speed_min_share = 0.75
+spark_damping_min_share = 8.0
+spark_damping_max_share = 10.0
+spark_emit_radius = 0.4
+spark_gravity = -0.12
+bit_life_spread = 0.25
+offset = Vector3(0, 0.1, 0)
+draw_order = -1
+additive = false
+
+[sub_resource type="Resource" id="tongues"]
+script = ExtResource("ramp")
+name = &"tongues"
+kind = 3
+texture = ExtResource("puff_4x4")
+flipbook = Vector2i(4, 4)
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+tone_gain = Vector3(0.36, 0.36, 0.85)
+bit_stretch = 2.6
+bit_direction = Vector3(1, 0, 0)
+bit_flatness = 1.0
+spark_spread_degrees = 180.0
+size_curve = ExtResource("pop_hold")
+floor_fade = 0.05
+delay = 0.01667
+life = 0.43333
+spark_count = 5
+spark_size = 0.36
+bit_size_min = 0.6
+spark_speed = 14.0
+spark_speed_min_share = 0.75
+spark_damping_min_share = 8.0
+spark_damping_max_share = 10.0
+spark_emit_radius = 0.4
+spark_gravity = -0.1
+bit_life_spread = 0.3
+offset = Vector3(0, 0.1, 0)
+draw_order = 0
+additive = false
+
+[sub_resource type="Resource" id="grit"]
+script = ExtResource("ramp")
+name = &"grit"
+kind = 3
+texture = ExtResource("mote")
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+tone_gain = Vector3(0.5, 0.8, 1.3)
+delay = 0
+life = 0.36667
+size_curve = ExtResource("hold_shrink")
+spark_count = 8
+spark_size = 0.07
+spark_speed = 3.0
+spark_speed_min_share = 0.4
+spark_spread_degrees = 60.0
+spark_gravity = 8.0
+spark_emit_radius = 0.25
+random_roll = true
+bit_tumble = 500.0
+bit_life_spread = 0.4
+offset = Vector3(0, 0.05, 0)
+draw_order = 1
+additive = false
+
+[sub_resource type="Resource" id="late"]
+script = ExtResource("ramp")
+name = &"late"
+kind = 3
+texture = ExtResource("puff_4x4")
+flipbook = Vector2i(4, 4)
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+tone_gain = Vector3(0.36, 0.36, 0.85)
+bit_stretch = 1.9
+bit_direction = Vector3(1, 0, 0)
+bit_flatness = 1.0
+spark_spread_degrees = 180.0
+size_curve = ExtResource("pop_hold")
+floor_fade = 0.05
+delay = 0.08333
+life = 0.56667
+spark_count = 4
+spark_size = 0.42
+bit_size_min = 0.6
+spark_speed = 2.2
+spark_speed_min_share = 0.7
+spark_damping_min_share = 1.2
+spark_damping_max_share = 1.8
+spark_emit_radius = 0.2
+spark_gravity = -0.35
+bit_life_spread = 0.3
+offset = Vector3(0, 0.13, 0)
+draw_order = 0
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"dust_puff"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("ring"), SubResource("tongues"), SubResource("grit"), SubResource("late")])
+
+[resource]
+script = ExtResource("preset")
+id = &"dust_puff"
+use_for = "Dust thrown out along the floor by a landing, a step or a hit."
+look = SubResource("the_look")
+place = 1
+lead_frames = 0
+fly_frames = 0

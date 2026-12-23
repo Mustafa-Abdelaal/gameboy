@@ -16,9 +16,12 @@ static var _balance: BalanceConfig
 static func validate(resources: Array) -> PackedStringArray:
 	warnings = PackedStringArray()
 	_balance = null
+	var picks: FxPicks = null
 	for res in resources:
 		if res is BalanceConfig:
 			_balance = res
+		elif res is FxPicks:
+			picks = res
 	var problems := PackedStringArray()
 	var rig := _find_camera_rig(resources)
 	_check_duplicate_ids(resources, problems)
@@ -97,6 +100,14 @@ static func validate(resources: Array) -> PackedStringArray:
 		elif res is FxSchedule:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
+			for e: FxScheduleEntry in res.entries:
+				if e != null and e.preset != &"" and picks != null:
+					for p in picks.problems_of(e):
+						problems.append("%s: %s" % [_label(res), p])
+		elif res is FxPicks:
+			problems.append_array(res.validate())
+		elif res is FxPreset:
+			problems.append_array(res.validate(picks))
 		elif res is GravityFxLook:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])

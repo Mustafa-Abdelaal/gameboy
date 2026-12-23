@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/streak.png" id="streak"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/glint_star.png" id="glint_star"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/twinkle.tres" id="twinkle"]
+
+[sub_resource type="Resource" id="flakes"]
+script = ExtResource("ramp")
+name = &"flakes"
+kind = 3
+texture = ExtResource("mote")
+delay = 0.05
+life = 1.16667
+size_curve = ExtResource("hold_shrink")
+spark_count = 20
+spark_size = 0.15
+bit_size_min = 0.35
+spark_speed = 0.9
+spark_speed_min_share = 0.3
+spark_spread_degrees = 180.0
+spark_gravity = -1.1
+spark_damping_min_share = 0.2
+spark_damping_max_share = 0.6
+spark_emit_radius = 0.85
+random_roll = true
+bit_tumble = 220.0
+bit_life_spread = 0.4
+draw_order = 1
+pull = 0.4
+additive = false
+
+[sub_resource type="Resource" id="sparks"]
+script = ExtResource("ramp")
+name = &"sparks"
+kind = 3
+texture = ExtResource("streak")
+delay = 0
+life = 0.56667
+size_curve = ExtResource("hold_shrink")
+spark_count = 9
+spark_size = 0.05
+bit_stretch = 5.0
+spark_speed = 2.6
+spark_speed_min_share = 0.4
+spark_spread_degrees = 80.0
+spark_gravity = -0.4
+spark_damping_min_share = 0.6
+spark_damping_max_share = 1.0
+spark_emit_radius = 0.35
+bit_direction = Vector3(0, 1, 0.2)
+bit_life_spread = 0.5
+draw_order = 1
+pull = 0.4
+additive = false
+
+[sub_resource type="Resource" id="twinkles"]
+script = ExtResource("ramp")
+name = &"twinkles"
+kind = 3
+texture = ExtResource("glint_star")
+delay = 0.13333
+life = 0.73333
+size_curve = ExtResource("twinkle")
+spark_count = 8
+spark_size = 0.3
+spark_speed = 0.5
+spark_spread_degrees = 180.0
+spark_gravity = -0.8
+spark_explosiveness = 0.4
+spark_emit_radius = 0.7
+bit_life_spread = 0.4
+draw_order = 2
+pull = 0.4
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"embers"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("flakes"), SubResource("sparks"), SubResource("twinkles")])
+
+[resource]
+script = ExtResource("preset")
+id = &"embers"
+use_for = "Glowing flakes drifting up after a hit. Gentle, no blow of its own."
+look = SubResource("the_look")
+place = 0
+lead_frames = 0
+fly_frames = 0

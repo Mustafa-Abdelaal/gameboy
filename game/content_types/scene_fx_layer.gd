@@ -139,6 +139,8 @@ enum Shape { QUAD, SPHERE, MESH, SPARKS, RING, SLASH, COLUMN, SHARDS }
 ## spawn, so a hit never builds a new shader pipeline. An F9 reload makes new layer resources, so
 ## they start empty again.
 var runtime_material: Material
+## The same for a spawn played in another palette than the look's own: palette -> material.
+var runtime_by_palette: Dictionary = {}
 var runtime_mesh: Mesh
 
 
@@ -146,6 +148,7 @@ var runtime_mesh: Mesh
 ## (the F10 panel calls this after an edit). Effects already on screen keep what they hold.
 func drop_runtime() -> void:
 	runtime_material = null
+	runtime_by_palette.clear()
 	runtime_mesh = null
 
 
