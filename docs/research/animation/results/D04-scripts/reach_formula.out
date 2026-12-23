@@ -1,0 +1,8 @@
+formula minus the true 98 % limit at random placements (positive = the formula is lower, so safe):
+  welt          min -0.002  median +0.020  max +0.061
+  saber         min -0.005  median +0.009  max +0.079
+  gintoki       min +0.000  median +0.017  max +0.053
+  flame_reaver  min -0.009  median +0.012  max +0.058
+  alice         min +0.003  median +0.019  max +0.082
+  raiden_shogun min -0.000  median +0.014  max +0.082
+  lasignora     min -0.001  median +0.022  max +0.074

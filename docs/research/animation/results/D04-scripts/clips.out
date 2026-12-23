@@ -1,0 +1,9 @@
+185 clips from 9 characters: aml_minion02, aml_minion03, archer, flame_reaver, gilgamesh, mydei, phainon, saber, welt
+category clips median stretch    p95 frames>98% frames>99.5% clips w/ pops knee med heel lift med/max hips low med
+idle        24          99.6%  99.9%        89%          64%             0      9.3      1.6/51.9           -0.024
+attack      75          98.9%  99.9%        61%          40%            53     17.0     26.7/59.6           -0.059
+hit         33          92.8%  98.9%        26%          12%             7     44.0     18.0/57.9           -0.124
+stun        18          95.9%  97.2%        25%          15%             7     33.0      5.1/44.4           -0.105
+defeat      14          74.6%  94.5%         5%           4%             8     83.8     28.8/56.4           -0.731
+other       21          93.3%  99.5%        35%          18%             7     39.9     37.6/54.8           -0.457
+(per-clip rows are in clips.json)
