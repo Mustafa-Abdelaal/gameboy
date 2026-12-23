@@ -1,0 +1,73 @@
+
+### Avatar Skill01: anim-event effect start minus the next damage step, in frames (x146)
+start                  n=108 med -10 q1 -30 q3 -3 min -61 max +0   e.g. Skill01_Start01, Skill01_Attack, Skill01_Start02, Skill01_Attack01
+other                  n=91 med -16 q1 -34 q3 -4 min -74 max -0   e.g. Skill01_01, Skill01_02, Skill01, Skill01_03
+weapon                 n=18 med -42 q1 -51 q3 -28 min -67 max -5   e.g. Skill01_Weapon, Skill01_Weapon_01, Skill02_Weapon, Skill01_Weapon_Mat
+trail                  n=17 med -24 q1 -28 q3 -5 min -61 max -1   e.g. Skill01_Trail_01, Skill01_Trail, Skill01_Ready_Trail_Appear_02, Skill01_Ready_Trail_Appear_03
+dust                   n=12 med -19 q1 -25 q3 -10 min -48 max -1   e.g. Skill01_Smoke, Eff_Monster_AML_Elite01_01_Skill02_Smoke_2, Skill01_Attack02_Smoke, Skill03_Smoke
+start(after last hit)  n=11 med +28 q1 +1 q3 +45 min +0 max +53   e.g. 
+fire                   n=9 med -3 q1 -7 q3 -1 min -55 max +0   e.g. Skill01_Fire, 01_Skill01_Attack_Fire_Start, Skill01_Fire_02, Skill01_Fire_03
+other(after last hit)  n=7 med +4 q1 +1 q3 +20 min +0 max +44   e.g. 
+spark                  n=6 med -31 q1 -39 q3 -24 min -40 max -8   e.g. Skill01_Star01, Skill01_Star02, Skill01_Star01_EX, PassiveSkill_Star01
+dust(after last hit)   n=3 med +54 q1 +53 q3 +60 min +53 max +60   e.g. 
+weapon(after last hit) n=3 med +23 q1 +9 q3 +42 min +9 max +42   e.g. 
+hit(after last hit)    n=3 med +1 q1 +0 q3 +2 min +0 max +2   e.g. 
+fire(after last hit)   n=2 med +2 q1 +1 q3 +3 min +1 max +3   e.g. 
+spark(after last hit)  n=2 med +30 q1 +29 q3 +30 min +29 max +30   e.g. 
+trail(after last hit)  n=1 med +37 q1 +37 q3 +37 min +37 max +37   e.g. 
+hit                    n=1 med -31 q1 -31 q3 -31 min -31 max -31   e.g. Skill01_Hit01
+
+### Avatar Skill02: anim-event effect start minus the next damage step, in frames (x146)
+other                  n=144 med -27 q1 -51 q3 -5 min -96 max -0   e.g. Skill02_01, Skill02_02, Skill02_03, Skill02
+start                  n=79 med -18 q1 -42 q3 -6 min -96 max -0   e.g. Skill02_Start01, Skill02_Start02, Skill02_Start03, Skill02_Attack02
+weapon                 n=46 med -39 q1 -59 q3 -18 min -96 max -1   e.g. Skill02_Weapon, Skill02_Weapon_02, Skill02_Weapon_04, Skill02_Weapon_01
+other(after last hit)  n=22 med +27 q1 +2 q3 +54 min +0 max +85   e.g. 
+trail                  n=12 med -24 q1 -36 q3 -3 min -64 max -2   e.g. Skill02_Trail_02, Skill02_DG, Skill02_Xuli_Trail, Skill02_Trail
+fire                   n=11 med -5 q1 -27 q3 -3 min -80 max +0   e.g. Skill02_Fire01, Skill02_Fire02, Skill02_Fire03, Skill02_Fire
+spark                  n=10 med -41 q1 -60 q3 -21 min -66 max -7   e.g. Skill02_Light, Skill02_Star01, Skill02_Start06_Light, Skill02_Star03
+start(after last hit)  n=8 med +6 q1 +2 q3 +29 min +0 max +57   e.g. 
+dust                   n=7 med -13 q1 -60 q3 -2 min -60 max -1   e.g. Skill02_smoke_02, Skill02_smoke, Skill02_Ground, Skill02_2smoke
+weapon(after last hit) n=5 med +30 q1 +10 q3 +36 min +9 max +86   e.g. 
+hit                    n=5 med -13 q1 -15 q3 -9 min -60 max -1   e.g. Skill02_Boom_Hit01, Skill02_Water_Hit_01, Skill02_prop_Hit, Skill02_Hit00
+trail(after last hit)  n=4 med +30 q1 +29 q3 +59 min +2 max +59   e.g. 
+dust(after last hit)   n=2 med +10 q1 +3 q3 +18 min +3 max +18   e.g. 
+hit(after last hit)    n=2 med +3 q1 +1 q3 +5 min +1 max +5   e.g. 
+
+### Monster Skill01: anim-event effect start minus the next damage step, in frames (x146)
+start                  n=191 med -13 q1 -38 q3 -4 min -78 max +0   e.g. Skill01_Attack, Skill01_Attack01, Skill01_Start01, Skill01_Attack02
+other                  n=76 med -33 q1 -45 q3 -10 min -76 max +0   e.g. Skill01_01, Skill01_Hand, Skill01, Skill01_Xuli
+dust                   n=31 med -17 q1 -27 q3 -6 min -51 max +0   e.g. Skill01_Smoke, Skill01_Dust, Skill01_Attack02_Smoke, Eff_Monster_SW_Boss_01_Skill01_Smoke02
+spark                  n=24 med -38 q1 -51 q3 -26 min -55 max -13   e.g. Skill01_Shine, Skill01_Star01, Skill01_Light_00, Eff_Monster_W2_Mecha01_02_Skill01_star01
+other(after last hit)  n=23 med +36 q1 +21 q3 +55 min +1 max +63   e.g. 
+dust(after last hit)   n=22 med +55 q1 +49 q3 +63 min +30 max +77   e.g. 
+weapon                 n=20 med -40 q1 -49 q3 -24 min -58 max -3   e.g. Skill01_Weapon, Eff_Monster_W2_Yanqing_01_Skill01_Weapon, Eff_Monster_AML_Minion02_01_Weapon01, Eff_Monster_W1_Soldier01_04_Skill01_Weapon
+start(after last hit)  n=12 med +29 q1 +2 q3 +44 min +0 max +48   e.g. 
+fire                   n=7 med -4 q1 -41 q3 -4 min -55 max -4   e.g. Skill01_Fire, Eff_Monster_AML_Minion01_01_Skill01_Fire, Eff_Monster_AML_Minion01_02_Skill01_Fire, 01_Skill01_Attack_Fire_Start
+hit                    n=5 med -2 q1 -3 q3 -1 min -17 max -0   e.g. Eff_Monster_SW_Minion01_02_Attack_Hit_02, Eff_Monster_SW_Minion01_02_Attack_Hit_03, Eff_Monster_Art_W1_Soldier02_01_Bullet_Hit, Skill01_01_Hit
+trail                  n=5 med -20 q1 -52 q3 -20 min -58 max -19   e.g. Skill01_Trail_00, Skill01_DG, Skill01_Weapon_Trail_01, Skill01_Weapon_Trail
+hit(after last hit)    n=3 med +1 q1 +1 q3 +37 min +1 max +37   e.g. 
+weapon(after last hit) n=2 med +33 q1 +33 q3 +33 min +33 max +33   e.g. 
+trail(after last hit)  n=1 med +22 q1 +22 q3 +22 min +22 max +22   e.g. 
+fire(after last hit)   n=1 med +7 q1 +7 q3 +7 min +7 max +7   e.g. 
+wind                   n=1 med -37 q1 -37 q3 -37 min -37 max -37   e.g. Skill01_Wind
+
+### Monster Skill02: anim-event effect start minus the next damage step, in frames (x146)
+other                  n=124 med -36 q1 -53 q3 -10 min -93 max -0   e.g. Skill02_01, Skill02_03, Skill02_Camera, Skill02_02
+start                  n=104 med -30 q1 -54 q3 -4 min -108 max -0   e.g. Skill02_Start01, Skill02_Attack01, Skill02_Attack, Skill02_Start02
+dust                   n=18 med -28 q1 -57 q3 -23 min -108 max -1   e.g. Skill02_Smoke, Skill02_Smoke_2, Eff_Monster_AML_Elite01_01_Skill02_Smoke_2, Eff_Monster_SW_Boss_01_Skill02_Smoke01
+weapon                 n=17 med -33 q1 -65 q3 -30 min -73 max -4   e.g. Skill02_Weapon, Skill01_Weapon_01, Skill02_weapon_01, Skill01_Weapon
+other(after last hit)  n=15 med +20 q1 +12 q3 +46 min +4 max +67   e.g. 
+dust(after last hit)   n=14 med +53 q1 +45 q3 +60 min +5 max +64   e.g. 
+fire                   n=11 med -15 q1 -29 q3 -4 min -44 max +0   e.g. Skill02_Fire, Skill01_Fire, Skill02_Fire_03, Skill02_Fire_01
+hit                    n=11 med -3 q1 -13 q3 -1 min -49 max -0   e.g. Skill02_Hit, Skill01_01_Hit, Skill03_Attack_Hit_02, Skill02_Hit_05
+spark                  n=11 med -67 q1 -67 q3 -35 min -70 max -27   e.g. Eff_Monster_W2_Valkyrie01_01_Skill02_Shine, Skill02_flash01, Skill02_flash, Skill02_flash02
+trail                  n=10 med -46 q1 -46 q3 -42 min -46 max -2   e.g. Skill02_DG01, Skill02_Trail_01, Eff_Monster_W3_Sam_01_Skill02_Trail_01, Skill02_tail_03
+start(after last hit)  n=9 med +18 q1 +18 q3 +34 min +3 max +48   e.g. 
+hit(after last hit)    n=1 med +0 q1 +0 q3 +0 min +0 max +0   e.g. 
+
+### Hit properties on damage steps (Avatar Skill01)
+damage steps with a HitEffect {True: 118, False: 44} | heroes with one 81 of 104
+HitTimeSlowType [(None, 117), ('Impact', 21), ('Puncture', 20), ('Slash', 4)]
+HitAngleHorizontal [(None, 112), (-70, 7), (30, 6), (45, 5), (70, 5), (-60, 3), (60, 3), (10, 3), (90, 3), (-30, 3)]
+HitAngleVertical [(None, 108), (30, 14), (-30, 8), (20, 4), (90, 4), (80, 3), (-90, 3), (50, 3), (-5, 2), (-15, 1)]
+HitEffectHeight [(None, 68), (1, 29), (1.2, 12), (1.3, 7), (1.4, 6), (0.8, 5), (0.88, 4), (0.9, 4)]

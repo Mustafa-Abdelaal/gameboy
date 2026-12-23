@@ -58,7 +58,7 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 | [`D02`](D02-faces-and-eyes.md) | Faces and eyes in combat | Medium | |
 | [`D03`](D03-hands-and-grip.md) | Hands, fingers and weapon grip | Medium | |
 | [`D04`](D04-feet-and-ground.md) | Feet, ground contact and hip movement | High | |
-| [`D05`](D05-trails-and-effects-with-motion.md) | Weapon trails and small effects that sell the motion | Medium | |
+| [`D05`](D05-trails-and-effects-with-motion.md) | Weapon trails and small effects that sell the motion | Medium | [done 2026-12-23](results/D05-trails-and-effects-with-motion.md) |
 | [`D06`](D06-sound-and-voice-sync.md) | Sound and voice timed to movement | Low | |
 
 ## Making it with AI and tools

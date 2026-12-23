@@ -1,0 +1,35 @@
+
+saber Ani_Skill01 hit 36: fast part starts 30 (-6), peak 35 (-1), path in fast part 1.56 m
+  lifetime 0.16 s | on -12: 100% (wind-up  64 cm) | on -8: 100% (wind-up  48 cm) | on -6: 100% (wind-up  29 cm) | on -4:  86% (wind-up   0 cm) | on -2:  65% (wind-up   0 cm) | on +0:  12% (wind-up   0 cm)
+  lifetime 0.25 s | on -12: 100% (wind-up  64 cm) | on -8: 100% (wind-up  48 cm) | on -6: 100% (wind-up  29 cm) | on -4:  86% (wind-up   0 cm) | on -2:  65% (wind-up   0 cm) | on +0:  12% (wind-up   0 cm)
+  lifetime 0.40 s | on -12: 100% (wind-up  64 cm) | on -8: 100% (wind-up  48 cm) | on -6: 100% (wind-up  29 cm) | on -4:  86% (wind-up   0 cm) | on -2:  65% (wind-up   0 cm) | on +0:  12% (wind-up   0 cm)
+
+archer Ani_Skill01 hit 21: fast part starts 14 (-7), peak 15 (-6), path in fast part 2.69 m
+  lifetime 0.16 s | on -12: 100% (wind-up  34 cm) | on -8: 100% (wind-up  26 cm) | on -6: 100% (wind-up   0 cm) | on -4:  69% (wind-up   0 cm) | on -2:  44% (wind-up   0 cm) | on +0:  16% (wind-up   0 cm)
+  lifetime 0.25 s | on -12: 100% (wind-up  34 cm) | on -8: 100% (wind-up  26 cm) | on -6: 100% (wind-up   0 cm) | on -4:  69% (wind-up   0 cm) | on -2:  44% (wind-up   0 cm) | on +0:  16% (wind-up   0 cm)
+  lifetime 0.40 s | on -12: 100% (wind-up  34 cm) | on -8: 100% (wind-up  26 cm) | on -6: 100% (wind-up   0 cm) | on -4:  69% (wind-up   0 cm) | on -2:  44% (wind-up   0 cm) | on +0:  16% (wind-up   0 cm)
+
+archer Ani_Skill01 hit 48: fast part starts 43 (-5), peak 46 (-2), path in fast part 1.78 m
+  lifetime 0.16 s | on -12: 100% (wind-up  60 cm) | on -8: 100% (wind-up  49 cm) | on -6: 100% (wind-up  25 cm) | on -4: 100% (wind-up   0 cm) | on -2:  45% (wind-up   0 cm) | on +0:   2% (wind-up   0 cm)
+  lifetime 0.25 s | on -12: 100% (wind-up  60 cm) | on -8: 100% (wind-up  49 cm) | on -6: 100% (wind-up  25 cm) | on -4: 100% (wind-up   0 cm) | on -2:  45% (wind-up   0 cm) | on +0:   2% (wind-up   0 cm)
+  lifetime 0.40 s | on -12: 100% (wind-up  60 cm) | on -8: 100% (wind-up  49 cm) | on -6: 100% (wind-up  25 cm) | on -4: 100% (wind-up   0 cm) | on -2:  45% (wind-up   0 cm) | on +0:   2% (wind-up   0 cm)
+
+phainon Ani_Skill01 hit 23: fast part starts 22 (-1), peak 24 (+1), path in fast part 0.22 m
+  lifetime 0.16 s | on -12: 100% (wind-up 116 cm) | on -8: 100% (wind-up  92 cm) | on -6: 100% (wind-up  77 cm) | on -4: 100% (wind-up  66 cm) | on -2: 100% (wind-up  43 cm) | on +0: 100% (wind-up   0 cm)
+  lifetime 0.25 s | on -12: 100% (wind-up 116 cm) | on -8: 100% (wind-up  92 cm) | on -6: 100% (wind-up  77 cm) | on -4: 100% (wind-up  66 cm) | on -2: 100% (wind-up  43 cm) | on +0: 100% (wind-up   0 cm)
+  lifetime 0.40 s | on -12: 100% (wind-up 116 cm) | on -8: 100% (wind-up  92 cm) | on -6: 100% (wind-up  77 cm) | on -4: 100% (wind-up  66 cm) | on -2: 100% (wind-up  43 cm) | on +0: 100% (wind-up   0 cm)
+
+phainon Ani_Skill02 hit 127: fast part starts 113 (-14), peak 124 (-3), path in fast part 2.51 m
+  lifetime 0.16 s | on -12:  66% (wind-up   0 cm) | on -8:  50% (wind-up   0 cm) | on -6:  34% (wind-up   0 cm) | on -4:  25% (wind-up   0 cm) | on -2:   9% (wind-up   0 cm) | on +0:   1% (wind-up   0 cm)
+  lifetime 0.25 s | on -12:  97% (wind-up   0 cm) | on -8:  50% (wind-up   0 cm) | on -6:  34% (wind-up   0 cm) | on -4:  25% (wind-up   0 cm) | on -2:   9% (wind-up   0 cm) | on +0:   1% (wind-up   0 cm)
+  lifetime 0.40 s | on -12:  97% (wind-up   0 cm) | on -8:  50% (wind-up   0 cm) | on -6:  34% (wind-up   0 cm) | on -4:  25% (wind-up   0 cm) | on -2:   9% (wind-up   0 cm) | on +0:   1% (wind-up   0 cm)
+
+aml_minion02 Ani_Skill01 hit 44: fast part starts 39 (-5), peak 42 (-2), path in fast part 0.96 m
+  lifetime 0.16 s | on -12: 100% (wind-up  49 cm) | on -8: 100% (wind-up  35 cm) | on -6: 100% (wind-up  22 cm) | on -4: 100% (wind-up   0 cm) | on -2:  48% (wind-up   0 cm) | on +0:   2% (wind-up   0 cm)
+  lifetime 0.25 s | on -12: 100% (wind-up  49 cm) | on -8: 100% (wind-up  35 cm) | on -6: 100% (wind-up  22 cm) | on -4: 100% (wind-up   0 cm) | on -2:  48% (wind-up   0 cm) | on +0:   2% (wind-up   0 cm)
+  lifetime 0.40 s | on -12: 100% (wind-up  49 cm) | on -8: 100% (wind-up  35 cm) | on -6: 100% (wind-up  22 cm) | on -4: 100% (wind-up   0 cm) | on -2:  48% (wind-up   0 cm) | on +0:   2% (wind-up   0 cm)
+
+aml_minion02 Ani_Skill01 hit 72: fast part starts 71 (-1), peak 72 (+0), path in fast part 0.21 m
+  lifetime 0.16 s | on -12: 100% (wind-up  28 cm) | on -8: 100% (wind-up  25 cm) | on -6: 100% (wind-up  25 cm) | on -4: 100% (wind-up  24 cm) | on -2: 100% (wind-up  21 cm) | on +0: 100% (wind-up   0 cm)
+  lifetime 0.25 s | on -12: 100% (wind-up  28 cm) | on -8: 100% (wind-up  25 cm) | on -6: 100% (wind-up  25 cm) | on -4: 100% (wind-up  24 cm) | on -2: 100% (wind-up  21 cm) | on +0: 100% (wind-up   0 cm)
+  lifetime 0.40 s | on -12: 100% (wind-up  28 cm) | on -8: 100% (wind-up  25 cm) | on -6: 100% (wind-up  25 cm) | on -4: 100% (wind-up  24 cm) | on -2: 100% (wind-up  21 cm) | on +0: 100% (wind-up   0 cm)

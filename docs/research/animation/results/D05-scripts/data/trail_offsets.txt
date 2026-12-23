@@ -1,0 +1,51 @@
+row | effect | t | next hit | dt (norm) | dt frames x146 | dt real frames
+Avatar_Castorice_00:Skill01 | Skill01_Trail | 0.000 | 0.163 | -0.163 | -24 | 
+Avatar_Castorice_00 Skill01 Skill01_Trail02 0.5944 after last hit 37
+Avatar_Cipher_00:Skill01 | Skill01_Trail_01 | 0.122 | 0.139 | -0.017 | -2 | 
+Avatar_Cipher_00:Skill02 | Skill02_Xuli_Trail | 0.000 | 0.221 | -0.221 | -32 | 
+Avatar_Evanescia_00:Skill02 | Skill02_Trail_02 | 0.392 | 0.409 | -0.017 | -3 | 
+Avatar_Evanescia_00:Skill02 | Skill02_Trail | 0.413 | 0.512 | -0.099 | -14 | 
+Avatar_Feixiao_00:Skill02 | Skill02_Dg01 | 0.506 | 0.526 | -0.020 | -3 | 
+Avatar_Fugue_00:Skill01 | Skill01_Ready_Trail_Appear_02 | 0.000 | 0.190 | -0.190 | -28 | 
+Avatar_Fugue_00:Skill01 | Skill01_Ready_Trail_Appear_03 | 0.000 | 0.190 | -0.190 | -28 | 
+Avatar_Fugue_00:Skill01 | Skill01_Ready_Trail_Appear_01 | 0.000 | 0.190 | -0.190 | -28 | 
+Avatar_Fugue_00:Skill01 | Skill01_Trail_Effect | 0.000 | 0.190 | -0.190 | -28 | 
+Avatar_Fugue_00:Skill01 | Skill01_Ready_Trail_Appear_04 | 0.000 | 0.190 | -0.190 | -28 | 
+Avatar_Fugue_00:Skill01 | Skill01_Trail_01 | 0.142 | 0.190 | -0.048 | -7 | 
+Avatar_Harscyline_00:Skill02 | Skill02_DG_04 | 0.012 | 0.412 | -0.400 | -58 | 
+Avatar_Hook_00:Skill02 | Skill02_Trail01 | 0.155 | 0.312 | -0.157 | -23 | 
+Avatar_Jade_00:Skill01 | Skill01_Trail_01 | 0.000 | 0.290 | -0.290 | -42 | 
+Avatar_Jingliu_00:Skill01 | Skill01_DG_01 | 0.111 | 0.140 | -0.029 | -4 | 
+Avatar_Jingliu_00:Skill01 | Skill01_DG_02 | 0.261 | 0.289 | -0.028 | -4 | 
+Avatar_Jingliu_00:Skill02 | Skill12_DG | 0.228 | 0.405 | -0.177 | -26 | 
+Avatar_Jingliu_00:Skill02 | Skill02_DG | 0.393 | 0.405 | -0.012 | -2 | 
+Avatar_Jingliu_00 Skill02 Skill12_DG_02 0.807 after last hit 59
+Avatar_Lingsha_00:Skill01 | Skill01_Trail_02 | 0.000 | 0.205 | -0.205 | -30 | 
+Avatar_Lingsha_00:Skill01 | Skill01_Trail_01 | 0.156 | 0.205 | -0.049 | -7 | 
+Avatar_Lingsha_00:Skill02 | Skill02_Trail_01 | 0.000 | 0.436 | -0.436 | -64 | 
+Avatar_Lingsha_00:Skill02 | Skill02_Trail_02 | 0.192 | 0.436 | -0.244 | -36 | 
+Avatar_Pearl_00:Skill01 | Skill01_daoguang | 0.169 | 0.203 | -0.034 | -5 | 
+Avatar_Phainon_00:Skill02 | Skill02_Dg | 0.474 | 0.554 | -0.080 | -12 | -18
+Avatar_Phainon_00 Skill02 Skill02_Dg_canliu 0.7696 after last hit 31
+Avatar_Sam_00 Skill02 Skill02_01_DG_01 0.5148 after last hit 2
+Avatar_Sam_00 Skill02 Skill02_01_DG_02 0.6982 after last hit 29
+Avatar_Sparkle_00:Skill01 | Skill01_Trail | 0.091 | 0.511 | -0.420 | -61 | 
+Avatar_Yanqing_00:Skill01 | Skill01_DG02 | 0.385 | 0.422 | -0.037 | -5 | 
+Avatar_Yanqing_00:Skill01 | Skill01_DG03 | 0.412 | 0.422 | -0.010 | -1 | 
+Avatar_Yanqing_00:Skill02 | Skill02_DG | 0.048 | 0.370 | -0.322 | -47 | 
+Monster_W2_Argenti_00:Skill02 | Skill02_DG01 | 0.392 | 0.407 | -0.015 | -2 | 
+Monster_W2_Feixiao_00:Skill01 | Skill01_Trail_00 | 0.015 | 0.142 | -0.127 | -19 | 
+Monster_W2_Feixiao_00 Skill01 Skill01_Trail_01 0.5274 after last hit 22
+Monster_W3_Figure_00:Skill01 | Skill01_DG | 0.395 | 0.534 | -0.139 | -20 | 
+Monster_W3_Sam_00:Skill02 | Skill02_Trail_01 | 0.194 | 0.481 | -0.287 | -42 | 
+Monster_W3_Sam_01:Skill02 | Eff_Monster_W3_Sam_01_Skill02_Trail_01 | 0.194 | 0.481 | -0.287 | -42 | 
+Monster_W3_Sunday_00:Skill01 | Skill01_Weapon_Trail_01 | 0.000 | 0.400 | -0.400 | -58 | 
+Monster_W3_Sunday_00:Skill01 | Skill01_Weapon_Trail | 0.265 | 0.400 | -0.135 | -20 | 
+Monster_W3_TV_03:Skill01 | Eff_Monster_W3_TV_03_Skill01_Trail01 | 0.000 | 0.355 | -0.355 | -52 | 
+Monster_W4_Manta_00:Skill02 | Skill02_tail_03 | 0.075 | 0.390 | -0.315 | -46 | 
+Monster_W4_Manta_00:Skill02 | Skill02_tail_02 | 0.075 | 0.390 | -0.315 | -46 | 
+Monster_W4_Manta_00:Skill02 | Skill02_tail_04 | 0.075 | 0.390 | -0.315 | -46 | 
+Monster_W4_Manta_00:Skill02 | Skill02_tail_05 | 0.075 | 0.390 | -0.315 | -46 | 
+Monster_W4_Manta_00:Skill02 | Skill02_tail | 0.075 | 0.390 | -0.315 | -46 | 
+Monster_W4_Manta_00:Skill02 | Skill02_tail_01 | 0.075 | 0.390 | -0.315 | -46 | 
+Monster_W5_PamPart_00:Skill02 | Skill01_Hit01_Trail | 0.000 | 0.206 | -0.206 | -30 | 
