@@ -49,10 +49,10 @@ P | -50>-32 | bomb | grow   | between_hands | 0.10 > 0.90 m | in 3 jumps, not ev
 P | -32>-14 | bomb | rattle | between_hands | 0.90 m        | shakes 0.01 > 0.04 m, floats free of her hands
 P | -14>0   | bomb | fly    | low_arc       | 0.90 m        | rises 0.4 m, rolls once, squashed along the path
 P | 0>2     | bomb | burst  | on_target     | 0.90 > 0 m    | gone behind the first flash
-V | -58>-14 | charge_gather fire L (missing) | BODY  | the bomb           | plus white steam jets every 8 frames, orange sparks
-V | -14>20  | bolt_small fire L              | DEEP  | behind the bomb    | 2.0 m long, scorched wind, ash and cinders on the floor
-V | 0>48    | blast fire XL (missing)        | BODY  | under the target   | 3.6 m wide, ball shape, mushroom in 3 layers, rises to 4.5 m
-V | 2>30    | ground_slam fire XL (missing)  | CORE  | floor at the target | 3 hex rings, start 6 frames apart, up to 6 m
+V | -58>-14 | charge_gather crimson L | BODY  | the bomb           | plus white steam jets every 8 frames, orange sparks
+V | -14>20  | bolt_small crimson L            | DEEP  | behind the bomb    | 2.0 m long, scorched wind, ash and cinders on the floor
+V | 0>48    | blast crimson XL     | BODY  | under the target   | 3.6 m wide, ball shape, mushroom in 3 layers, rises to 4.5 m
+V | 2>30    | shock_floor light XL  | CORE  | floor at the target | 3 hex rings, start 6 frames apart, up to 6 m
 V | 6>90    | embers fire XL                 | SMOKE | blast centre       | smoke too, thins from 50, clear of her face
 M | -66>-20 | low_wide | push   | slow, camera rolls to 3 degrees | she is in front, enemies behind
 M | -14>-4  | wide     | whip   | 10 frames, roll back to 0       | whole impact zone in frame

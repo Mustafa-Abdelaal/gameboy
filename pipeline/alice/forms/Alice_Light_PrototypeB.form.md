@@ -48,18 +48,18 @@ H | -40>-24 | cup     | relaxed
 H | -24>18  | open    | relaxed
 H | 18>36   | flat    | flat
 H | 36>74   | relaxed | relaxed
-P | -54>-50 | orb   | appear | L_hand        | 0.02 > 0.12 m | clockwork ball inside thin gold rings, glowing
-P | -50>-40 | orb   | spin   | L_hand        | 0.12 m        | hops once off the fingertips, spinning, and drops to the right palm
-P | -40>-24 | orb   | held   | R_hand        | 0.12 m        | rings keep turning
-P | -24>-14 | orb   | fly    | high_arc      | 0.12 m        | rises toward the point above the enemy
-P | -14>-10 | orb   | open   | above_target  | 0.12 > 0.60 m | splits into three gold six-sided frames
+P | -54>-50 | orb   | appear | L_hand        | 0.02 > 0.18 m | clockwork ball inside thin gold rings, glowing
+P | -50>-40 | orb   | spin   | L_hand        | 0.18 m        | hops once off the fingertips, spinning, and drops to the right palm
+P | -40>-24 | orb   | held   | R_hand        | 0.18 m        | rings keep turning
+P | -24>-14 | orb   | fly    | high_arc      | 0.18 > 0.28 m | rises toward the point above the enemy
+P | -14>-10 | orb   | open   | above_target  | 0.28 > 0.60 m | splits into three gold six-sided frames
 P | -10>-6  | sigil | hover  | above_target  | 0.90 m        | the three frames lock together and turn
 P | -6>0    | sigil | lock   | around_target | 0.90 > 0.60 m | drops into a tight ring at the waist and fires a beam down
 P | 0>6     | sigil | burst  | on_target     | 0.60 > 1.20 m | breaks into rune shards
 P | 16>60   | sigil | fade   | on_target     | 0.60 > 0 m    | fragments turn to gold ash and twinkles
 V | -54>-44 | glint light S           | CORE  | left fingertips             | 0.2 m
-V | -12>0   | magic_circle light M (missing) | BODY  | with the sigil, at the target | 1.2 m
-V | -4>6    | pillar light M (missing) | BODY  | from the sigil down onto the target | 1.2 m
+V | -12>0   | magic_circle light M | BODY  | with the sigil, at the target | 1.2 m
+V | -4>6    | pillar light M | BODY  | from the sigil down onto the target | 1.2 m
 V | 0>16    | hit_burst light M up    | CORE  | target's waist              | 1.2 m, clean round burst
 V | 2>40    | embers fire M           | BODY  | around the target           | small, they drift down
 V | 4>24    | dust_puff fire S        | SMOKE | under the target's feet     | 0.5 m

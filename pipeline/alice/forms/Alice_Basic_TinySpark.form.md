@@ -40,8 +40,8 @@ H | -17>54  | open    | relaxed
 P | -23>-14 | spark | appear | R_hand       | 0.03 > 0.12 m | folds itself like paper, spins slowly
 P | -14>0   | spark | fly    | low_arc      | 0.15 m        | rises 0.25 m, spins twice
 P | 0>4     | spark | burst  | on_target    | 0.15 > 0 m    | swallowed by the star
-V | -14>10  | bolt_small fire M              | BODY | behind the spark | 1.2 m long, ember ribbon, each point lives 10
-V | 0>10    | hit_burst fire M               | CORE | target's chest   | 0.9 m, star and ring 1.0 m
+V | -14>10  | bolt_small crimson M           | BODY | behind the spark | 1.2 m long, ember ribbon, each point lives 10
+V | 0>10    | hit_burst light M              | CORE | target's chest   | 0.9 m, star and ring 1.0 m
 V | 1>30    | embers fire S                  | BODY | target's chest   | 14 bits, 0.03 m, they fall
 M | -42>-20 | hand    | push   | 10% closer, starts slowly         | three-quarter front, chest height
 M | -14>0   | target  | follow | pans with the spark, no cut       | both bodies in frame at contact
