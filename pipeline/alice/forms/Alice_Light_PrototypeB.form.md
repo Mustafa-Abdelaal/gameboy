@@ -58,8 +58,8 @@ P | -6>0    | sigil | lock   | around_target | 0.90 > 0.60 m | drops into a tigh
 P | 0>6     | sigil | burst  | on_target     | 0.60 > 1.20 m | breaks into rune shards
 P | 16>60   | sigil | fade   | on_target     | 0.60 > 0 m    | fragments turn to gold ash and twinkles
 V | -54>-44 | glint light S           | CORE  | left fingertips             | 0.2 m
-V | -12>0   | magic_circle light M    | BODY  | with the sigil, at the target | 1.2 m
-V | -4>6    | pillar light M          | BODY  | from the sigil down onto the target | 1.2 m
+V | -12>0   | magic_circle light M (missing) | BODY  | with the sigil, at the target | 1.2 m
+V | -4>6    | pillar light M (missing) | BODY  | from the sigil down onto the target | 1.2 m
 V | 0>16    | hit_burst light M up    | CORE  | target's waist              | 1.2 m, clean round burst
 V | 2>40    | embers fire M           | BODY  | around the target           | small, they drift down
 V | 4>24    | dust_puff fire S        | SMOKE | under the target's feet     | 0.5 m

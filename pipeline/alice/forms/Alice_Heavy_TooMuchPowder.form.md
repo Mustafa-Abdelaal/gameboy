@@ -15,7 +15,7 @@ MUST_READ_AS: the bomb is far too big and unstable; one finger sends it; silence
 MUST_NOT: effort or strain in her body; a throw; the blast starting during the freeze; the blast hiding her final pose
 WEAPON: none
 COLOUR: crimson and gold; white and black only in the impact frame; dark slate smoke
-A | -66>-58 | ready   | none       | none    | upright | none   | planted | ease  | faces the enemy, hands loose | her idle
+A | -66>-58 | ready   | none       | none    | upright | none   | planted | ease  | faces the enemy, hands loose |
 A | -58>-32 | cast    | both_hands | up      | upright | back   | planted | ease  | hands meet at the chest, elbows up, then are pushed apart as the bomb grows | Stock_Magic_Spell_Casting, arms from a recipe
 A | -32>-23 | gather  | R_finger   | back    | upright | slight | planted | build | left hand steadies the bomb, right hand draws back, one finger out | recipe
 A | -23>-17 | wait    | R_finger   | none    | upright | slight | planted | drift | finger hangs in the air, bomb wobbles | recipe, held
@@ -23,7 +23,7 @@ A | -17>-13 | strike  | R_finger   | forward | upright | lean   | planted | burs
 A | -13>-3  | follow  | R_hand     | up      | upright | slight | planted | brake | finger stays out, then points up | recipe
 A | -3>34   | hold    | none       | none    | upright | none   | planted | drift | still and pleased; the blast wind hits her at 6 | recipe, held
 A | 34>72   | gesture | R_hand     | up      | upright | back   | planted | ease  | back of the right hand shades her eyes, chin up | recipe
-A | 72>104  | settle  | R_hand     | down    | upright | none   | planted | ease  | hand comes down, weight back on one hip | recipe into idle
+A | 72>104  | settle  | R_hand     | down    | upright | none   | planted | ease  | hand comes down, weight back on one hip |
 E | -66>-14 | stand   | in its idle
 E | -14>0   | brace   | arms up, leans away from the bomb
 E | 0>30    | skid    | folds deeply at the waist, thrown back, feet scrape the floor
@@ -49,11 +49,11 @@ P | -50>-32 | bomb | grow   | between_hands | 0.10 > 0.90 m | in 3 jumps, not ev
 P | -32>-14 | bomb | rattle | between_hands | 0.90 m        | shakes 0.01 > 0.04 m, floats free of her hands
 P | -14>0   | bomb | fly    | low_arc       | 0.90 m        | rises 0.4 m, rolls once, squashed along the path
 P | 0>2     | bomb | burst  | on_target     | 0.90 > 0 m    | gone behind the first flash
-V | -58>-14 | CHARGE_GATHER HEAVY            | BODY  | the bomb           | plus white steam jets every 8 frames, orange sparks
-V | -14>20  | PROJECTILE HEAVY, scorched wind | DEEP  | behind the bomb    | 2.0 m long, ash and cinders on the floor
-V | 0>48    | BLAST_BEAM HEAVY, ball version | BODY  | under the target   | 3.6 m wide, mushroom in 3 layers, rises to 4.5 m
-V | 2>30    | GROUND_SLAM HEAVY, 3 hex rings | CORE  | floor at the target | start 6 frames apart, up to 6 m
-V | 6>90    | smoke and falling embers       | SMOKE | blast centre       | thins from 50, clear of her face
+V | -58>-14 | charge_gather fire L (missing) | BODY  | the bomb           | plus white steam jets every 8 frames, orange sparks
+V | -14>20  | bolt_small fire L              | DEEP  | behind the bomb    | 2.0 m long, scorched wind, ash and cinders on the floor
+V | 0>48    | blast fire XL (missing)        | BODY  | under the target   | 3.6 m wide, ball shape, mushroom in 3 layers, rises to 4.5 m
+V | 2>30    | ground_slam fire XL (missing)  | CORE  | floor at the target | 3 hex rings, start 6 frames apart, up to 6 m
+V | 6>90    | embers fire XL                 | SMOKE | blast centre       | smoke too, thins from 50, clear of her face
 M | -66>-20 | low_wide | push   | slow, camera rolls to 3 degrees | she is in front, enemies behind
 M | -14>-4  | wide     | whip   | 10 frames, roll back to 0       | whole impact zone in frame
 M | 0>24    | wide     | shake  | kill strength, dies out in 24   | starts after the freeze

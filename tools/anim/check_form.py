@@ -59,14 +59,16 @@ def shape(rows):
     return bad
 
 
-def check(text):
+def check(text, search=False):
+    """search: a draft with only A rows is enough for `find`; only those rows are checked."""
     head, rows = parse(text)
+    draft = search and bool(rows['A']) and not rows['E'] and not rows['C']
     out = shape(rows)
     if out: return out
     bad = lambda s: out.append('FAIL ' + s); warn = lambda s: out.append('WARN ' + s)
     for h in HEAD:
-        if not head.get(h): bad(f'{h} is empty')
-    if head.get('KIND') not in KIND: bad('KIND must be one of ' + ' '.join(KIND))
+        if not draft and not head.get(h): bad(f'{h} is empty')
+    if not draft and head.get('KIND') not in KIND: bad('KIND must be one of ' + ' '.join(KIND))
     span = lambda r: tuple(int(x) for x in r[0].split('>'))
     for who, verbs, col in (('A', VERB, None), ('E', FOE, None)):
         last = None
@@ -84,6 +86,7 @@ def check(text):
                 if verb in SPEED_OK and r[7] not in SPEED_OK[verb]: bad(f'{tag}: speed must be {" or ".join(SPEED_OK[verb])}')
                 if verb in ('pounce', 'rise', 'air', 'fall') and r[6] not in ('off_floor', 'hidden'): bad(f'{tag}: feet must be off_floor')
                 if not r[8]: bad(f'{tag}: pose sentence empty')
+    if draft: return out
     A, E = rows['A'], rows['E']
     if not A or not E or not rows['C'] or any(x.startswith('FAIL') and 'KIND' in x for x in out): bad('needs a KIND and A, E and C rows'); return out
     if span(A[0])[0] != span(E[0])[0] or span(A[-1])[1] != span(E[-1])[1]: bad('attacker and enemy rows must start and end on the same frames')

@@ -28,13 +28,13 @@ points, split by `;`.
 | `F` face | frames, expression, eyes on, head | if a face is seen |
 | `H` hands | frames, right, left | bare hands, casters |
 | `P` prop | frames, name, state, place or path, size, note | if there is one |
-| `V` effect | frames, shelf name and picks, colour role, place, size | one or more |
+| `V` effect | frames, shelf name and picks, colour role, place, size ([effects](effects.md) 3) | one or more |
 | `M` camera | frames, shot, move, amount, what must be in frame | at most 4 |
 | `W` surroundings | frames, what changes, note | rare |
 | `T` time | frames, speed, note | slow motion only |
 | `D` loose parts | frames, part (hair, coat), what it does | one or more |
 
-Effect names come from [effects](effects.md), section 3. **An enemy that dodges, flies, falls or gets
+Effect names, colour roles and how to mark a missing one: [effects](effects.md), section 3. **An enemy that dodges, flies, falls or gets
 launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H_LAUNCH_HIGH` from
 [two-bodies](two-bodies.md). It starts the row's sentence, and the row's verbs and frames come from there.
 
@@ -57,7 +57,27 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
   **Camera moves**: still, push, pull, follow, whip, orbit, cut, return, shake.
 - **Contact kinds**: `hit`, `miss`, `give` (a buff arrives), `release` (the thing leaves the hand).
   **Where**: head, chin, chest, waist, legs, floor, body.
+- **A `release` row**: "what touches" is the hand (the `strike` or `toss` row leads with it), "where" is the
+  **prop's name**, and a `P` row of that prop starts `fly` on that frame.
+- **A thrown prop's `hit`**: "what touches" is the prop's name, and its `P` row with state `fly` or `lock` (the
+  only two that count as arriving) ends on that frame.
 - **Level**: none, L1 light, L2 heavy, L3 finisher, L4 last hit of an ultimate.
+
+## Source clip (last field of an `A` row)
+
+- `ready`, `settle`, `home`: leave it empty. `plan` always plays the hero's idle and ignores the field.
+- `vanish`: empty. Hiding the hero is game code.
+- Other verbs: a clip name, or `recipe` (hand-written poses), or empty so `find` chooses. "her idle" means nothing.
+
+## Words with no form word
+
+| Owner says | Write | Built? |
+|---|---|---|
+| bounce | "a small bounce back" in the `strike` or `follow` pose sentence | yes, the body |
+| turns away | "turned a little away" in the pose sentence | yes, a small turn only; no back to the enemy |
+| snaps fingers | "snaps her fingers"; `H` rows `pinch`, then `flick` (there is no `snap` hand) | yes |
+| claps | a `gesture` row with `both_hands` | no: tell the owner a clap pose is missing |
+| spins it on a finger | `P` state `spin` on `R_hand`, `H` shape `point` | no: the spinning is game code |
 
 ## Hero verbs: allowed frames and the speed word each needs
 
@@ -92,8 +112,7 @@ All speed words: build, burst, brake, drift, ease, even, rise, fall, freeze.
    tumble) starts on that frame. Before the first hit the enemy never reacts.
 4. A `miss` has a gap of 0.08 to 0.25 m and level `none`. The dodge starts 3 to 14 frames before it.
 5. A `give` needs `receive` or `power_up` starting on that frame.
-6. A `release` needs a `P` row with state `fly` starting on that frame. The hit of a thrown thing needs
-   that `fly` row to end on it.
+6. A `release` and a thrown thing's hit need their `P` rows as described under Lists.
 7. The lead of the strike row is the thing that touches in the `C` row.
 8. Hero and enemy travel at most 0.30 m a frame, and 0.45 in `launch`, `fly` and `tumble` rows. The hero never travels on `planted` feet.
 9. No `wait` between `gather` and `strike`: a warning. Add one.

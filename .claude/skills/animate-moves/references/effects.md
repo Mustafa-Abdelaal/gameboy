@@ -51,9 +51,19 @@ pops: `welt_basic_hit`. Light blow: `hit_light`. Heavy blow: `hit_heavy`. Swing:
 
 ## 3. Effects: pick a name from the shelf
 
-A ready-made effect is a file in `content/presentation/fx_presets/`. For each `V` row find its name in the
-table below, then look: is `<name>.tres` in that folder? Not there: write "effect missing: <name>" in the
-report and go to the next row. Never use another effect instead.
+A ready-made effect is a file in `content/presentation/fx_presets/`. A `V` row has five fields:
+
+`V | frames | <name> <palette> <size> [direction] | colour role | place | metres and notes`
+
+- `V | 0>16 | hit_burst light M up | CORE | target's waist | 1.2 m, clean round burst`
+- **Colour role**: the part of a palette that should stand out: `CORE` (hot centre), `BODY` (main colour),
+  `DEEP` (dark edge), `SMOKE`, `ROCK`. A note for the reader; the preset already has its colours.
+- `at` and `weight` are not written in the row: they come from its frames and from the `C` row's level.
+- A name from the table with no file yet: end field two with `(missing)`. No name in the table fits:
+  `missing: <plain words>`.
+
+No `<name>.tres` in that folder: write "effect missing: <name>" in the report and go to the next row. Never
+use another effect instead.
 
 Put the ones that are there in **one** new file, `content/presentation/fx_schedules/<id>_<moment>.tres`.
 Copy this and change only the words in quotes. One `sub_resource` per effect, `e0`, `e1`, and so on:
@@ -108,10 +118,7 @@ No effect of the form is on disk: make no file, keep the old cues.
 | smoke after a blast (heavy) | `aftermath_smoke` |
 | ultimates only | `beam`, `star_fall`, `screen_ripple` |
 
-Older forms say `PROJECTILE` (use `bolt_small`), `BLUNT_HIT` (`hit_blunt`; for a spell or thrown spark
-`hit_burst`), `CHARGE_GATHER` (`charge_gather`), "glitter puff" (`embers`).
-
-Picks, words only:
+Picks, words only (the lists are `content/presentation/fx_picks.tres`):
 
 | Pick | Allowed words, and which to take |
 |---|---|

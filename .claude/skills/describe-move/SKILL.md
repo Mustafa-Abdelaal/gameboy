@@ -61,15 +61,19 @@ Save it as `pipeline/<id>/forms/<Name>.form.md`, with the name `<Hero>_<Kind>_<S
 
 1. **`MUST_READ_AS` first**, at most three points, then `MUST_NOT`. Feelings go there and in `FEEL`; every
    other row is something you can see.
-2. **Frames.** Frame 0 is the hit, 60 frames a second. Start from the nearest pattern below.
+2. **Frames.** Frame 0 is the hit, 60 frames a second. Start from the nearest pattern below. A throw, cast or shot:
+   [timing](../animate-moves/references/timing.md), "Casting, throwing, shooting".
 3. **Hero.** One leading limb per beat; say what the other hand does. Always a `wait` between `gather` and
-   `strike`. Left and right are the character's own.
+   `strike`. Left and right are the character's own. The right
+   hand acts unless the owner says otherwise. Look at the hero's idle first (Alice rests her right hand on
+   her hip): the `ready` row describes it.
 4. **Other body.** As carefully as the hero. Default: heavy hits launch high, light hits launch low, or not at
    all for a small tap.
-5. **Contacts, places,** then the prop, effects, camera and loose parts. Effects are names from the shelf,
-   never numbers of your own. Check `content/presentation/fx_presets/` for what exists today.
-6. **Source clip**, the last field of each `A` row: a clip name, "recipe" (hand-written poses, only for a hand
-   gesture), or empty when `find` should choose.
+5. **Contacts, places,** then the prop, effects, camera and loose parts. The enemy stands 6.3 m away: `G`
+   rows start and end with hero x 0.0, enemy x 6.3. Effects are names from the shelf, never numbers of your
+   own. No file in `content/presentation/fx_presets/`: mark it `(missing)`.
+6. **Source clip**, the last field of each `A` row: empty for `ready`, `settle`, `home` and `vanish`. Else a
+   clip name, "recipe" (hand-written poses, only for a hand gesture), or empty when `find` should choose.
 
 He gives frames at 30 a second? form-lists says how to convert them.
 
@@ -103,6 +107,8 @@ tools/anim/move.sh <id> form pipeline/<id>/forms/<Name>.form.md
 tools/anim/move.sh <id> find pipeline/<id>/forms/<Name>.form.md
 ```
 
+- To search before the rest is filled: put only `A` rows in the ```` ```form ```` block (no `E` or `C` rows)
+  and run `find`. They still touch end to start and use allowed words. `form` and `plan` need the whole form.
 - Fix until there is no `FAIL`. Each `WARN`: fix it, or know why you keep it.
 - `find` says `NOTHING FITS` for a beat: first try a neighbour verb, way or height that still reads the
   same, at most two such changes per beat. Then a recipe if it is a hand gesture. Else tell the owner that

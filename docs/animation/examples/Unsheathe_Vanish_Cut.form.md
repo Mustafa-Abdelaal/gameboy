@@ -15,7 +15,7 @@ MUST_READ_AS: a finger of blade shows before he goes; he was in front, now he is
 MUST_NOT: a full draw before the dash; a visible run; the enemy flinching early; the hero turning to look back
 WEAPON: sheathed > finger_out (-60) > drawn (-26) > sheathed (+52)
 COLOUR: hero's element row, one colour
-A | -84>-74  | ready    | none   | none     | upright | none   | planted   | ease  | stands side-on, left hand on the sheath | HSR_Draw_Stand
+A | -84>-74  | ready    | none   | none     | upright | none   | planted   | ease  | stands side-on, left hand on the sheath |
 A | -74>-60  | draw     | R_hand | forward  | bent    | slight | planted   | ease  | thumb and right hand push the hilt out 0.06 m; blade glints | HSR_Draw_Stand
 A | -60>-48  | gather   | body   | down_forward | deep | lean  | planted   | build | sinks 0.20 m, chest 20 degrees forward, eyes on the enemy | HSR_Saber_LowReady 0.10-0.15
 A | -48>-32  | wait     | none   | none     | deep    | lean   | planted   | drift | the coiled pose, only 1 to 2 degrees of drift | same clip at speed 0.3
@@ -24,14 +24,14 @@ A | -26>-20  | vanish   | blade  | forward  | deep    | deep   | hidden    | eve
 A | -20>-10  | land     | blade  | forward  | deep    | lean   | slide     | brake | already in the end pose, slides the last 0.4 m, dust at the feet | HSR_Follow_LongLunge 1.80-1.90
 A | -10>22   | hold     | blade  | forward  | deep    | lean   | planted   | drift | long low lunge, sword arm straight ahead, back to the enemy, face calm | HSR_Follow_LongLunge at speed 0.3
 A | 22>52    | sheathe  | R_hand | back     | bent    | slight | planted   | ease  | rises, blade slides home; click on the last frame | HSR_Follow_LungeToStand, Mix_Sheathe
-A | 52>106   | home     | body   | back     | upright | none   | off_floor | ease  | hop home | C04_HopBack
+A | 52>106   | home     | body   | back     | upright | none   | off_floor | ease  | hop home |
 E | -84>-56 | stand    | in its idle
 E | -56>-26  | notice   | head turns to the hero, guard comes up 10 cm
 E | -26>0    | unaware  | frozen in the guard pose, looking at the empty spot
 E | 0>24     | jolt     | chest thrown back and to its right as the cut line opens
 E | 24>60    | stagger  | folds over the cut, one knee drops
 E | 60>106   | recover  | stands up, or dissolves if this kills
-C | 0 | blade | chest | hit | 0.00 | L3 | - | SLASH_ARC HEAVY, one straight line 2.4 m | quiet 8 frames, then cut + low boom
+C | 0 | blade | chest | hit | 0.00 | L3 | - | slash_arc (missing), one straight line 2.4 m | quiet 8 frames, then cut + low boom
 G | -84 | 0.0 | 6.3 | 0.0 | 0.0
 G | -32  | 0.0 | 6.3 | 0.0 | 0.0
 G | -26  | 0.5 | 6.3 | 0.0 | 0.0

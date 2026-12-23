@@ -271,7 +271,7 @@ def report(name, problems):
     return not fails
 
 
-def load_form(cid, name):
+def load_form(cid, name, search=False):
     """The form as (head, rows, lines of the check). name: a path or a move name."""
     path = name if name.endswith(".md") else os.path.join("pipeline", cid, "forms", name + ".form.md")
     path = path if os.path.isabs(path) or os.path.isfile(path) else os.path.join(ROOT, path)
@@ -280,9 +280,9 @@ def load_form(cid, name):
     blocks = check_form.forms(path)
     if len(blocks) != 1:
         raise Stop("%s must hold exactly one ```form block, it has %d." % (path, len(blocks)))
-    lines = check_form.check(blocks[0])
+    lines = check_form.check(blocks[0], search)
     head, rows = check_form.parse(blocks[0]) if not any(x.startswith("FAIL") for x in lines) else ({}, {})
-    if head and head["MOVE"] != form_name(path):
+    if head.get("MOVE") and head["MOVE"] != form_name(path):
         lines.insert(0, "FAIL MOVE is %s, but the file is called %s.form.md. Fix: give both the same name." % (head["MOVE"], form_name(path)))
     return head, rows, lines
 
@@ -297,7 +297,7 @@ def other_entries(cid, name):
 
 
 def do_form(cid, command, path, picks, force):
-    head, rows, lines = load_form(cid, path)
+    head, rows, lines = load_form(cid, path, command == "find")
     failed = any(x.startswith("FAIL") for x in lines)
     if command == "form" or failed:
         print("\n".join(lines))
@@ -306,7 +306,7 @@ def do_form(cid, command, path, picks, force):
         return 1 if failed else 0
     name = form_name(path)
     if command == "find":
-        print("\n".join(find_clip.say(rows, cid, head["WEAPON"], other_entries(cid, name))))
+        print("\n".join(find_clip.say(rows, cid, head.get("WEAPON") or "none", other_entries(cid, name))))
         return 0
     code, out = plan_move.plan(cid, name, head, rows, picks, force, other_entries(cid, name))
     print("\n".join(out))

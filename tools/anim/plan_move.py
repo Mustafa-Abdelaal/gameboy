@@ -493,11 +493,16 @@ OLD_WORDS = (("glitter", "embers"), ("projectile", "bolt_small"), ("charge_gathe
 def preset(text, thrown):
     """-> (shelf name of a V row or None, is it on disk)"""
     low = text.lower()
+    if low.startswith("missing:"):    # the form says there is no such effect yet
+        return None, False
     folder = os.path.join(fc.ROOT, "content/presentation/fx_presets")
     names = sorted(f[:-5] for f in os.listdir(folder) if f.endswith(".tres")) if os.path.isdir(folder) else []
     for name in names:
         if re.search(r"\b%s\b" % re.escape(name), low):
             return name, True
+    marked = re.match(r"(\w+).*\(missing\)", low)    # a shelf name whose file is not made yet
+    if marked:
+        return marked[1], False
     for word, name in OLD_WORDS:
         if word in low:
             name = "hit_burst" if name == "hit_blunt" and thrown else name

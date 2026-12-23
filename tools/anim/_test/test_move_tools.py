@@ -75,6 +75,31 @@ class Checks(unittest.TestCase):
         self.assertIn("beat wait 0>60", out[0][1])
 
 
+class Drafts(unittest.TestCase):
+    """find may run on a draft that has only A rows; form and plan may not."""
+    ROWS = "A | -15>-7 | gather | R_hand | up | upright | back | planted | build | hand up |\nA | -7>-3 | strike | R_hand | forward | upright | none | planted | burst | snaps |"
+
+    def fails(self, text, **how):
+        return [x for x in check_form.check(text, **how) if x.startswith("FAIL")]
+
+    def test_a_rows_are_enough_to_search_only(self):
+        self.assertEqual(self.fails(self.ROWS, search=True), [])
+        self.assertTrue(self.fails(self.ROWS))
+
+    def test_a_draft_row_is_still_checked(self):
+        self.assertIn("verb not in the list", self.fails(self.ROWS.replace("gather", "clap"), search=True)[0])
+
+    def test_a_form_with_other_rows_is_checked_whole(self):
+        self.assertTrue(self.fails(self.ROWS + "\nE | -13>-3 | stand | idle", search=True))
+
+
+class Effects(unittest.TestCase):
+    def test_marked_effects_are_never_swapped_for_another(self):
+        self.assertEqual(pm.preset("glint light S", False), ("glint", True))
+        self.assertEqual(pm.preset("no_such_effect fire M (missing)", False), ("no_such_effect", False))
+        self.assertEqual(pm.preset("missing: smoke and embers", False), (None, False))
+
+
 class Plan(unittest.TestCase):
     def parts(self, path, cid):
         head, rows = form(path)

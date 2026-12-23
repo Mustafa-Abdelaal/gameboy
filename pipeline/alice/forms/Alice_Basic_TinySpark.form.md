@@ -15,13 +15,13 @@ MUST_READ_AS: she makes no effort; one finger flick sends it; one clean pop on t
 MUST_NOT: a step forward; a big arm swing; a spell-chanting pose; smoke that hides the enemy
 WEAPON: none
 COLOUR: crimson and gold; white-gold only in the pop
-A | -42>-36 | ready   | none     | none    | upright | none   | planted | ease  | turned a little off the enemy, weight on the back hip, right hand near the waist | her idle
+A | -42>-36 | ready   | none     | none    | upright | none   | planted | ease  | turned a little off the enemy, weight on the back hip, right hand near the waist |
 A | -36>-23 | gather  | R_hand   | up      | upright | back   | planted | build | hand floats up in front of the collarbone, wrist turned out | recipe over idle
 A | -23>-17 | wait    | R_finger | none    | upright | back   | planted | drift | middle finger pressed on the thumb, spark glows there | recipe, held
 A | -17>-13 | strike  | R_finger | forward | upright | none   | planted | burst | fingers snap open, wrist tips forward 25 degrees, arm hardly moves | recipe
 A | -13>-5  | follow  | R_hand   | up      | upright | none   | planted | brake | hand drifts up and out, fingers spread | recipe
 A | -5>8    | hold    | R_hand   | none    | upright | none   | planted | drift | hand stays up, she watches the pop | recipe, held
-A | 8>54    | settle  | R_hand   | down    | upright | none   | planted | ease  | hand flutters down in two small waves, hips shift back | recipe into idle
+A | 8>54    | settle  | R_hand   | down    | upright | none   | planted | ease  | hand flutters down in two small waves, hips shift back |
 E | -42>0   | stand   | in its idle
 E | 0>10    | jolt    | chest snaps back 15 to 20 degrees, short squash
 E | 10>54   | recover | swings back to idle, no step
@@ -40,9 +40,9 @@ H | -17>54  | open    | relaxed
 P | -23>-14 | spark | appear | R_hand       | 0.03 > 0.12 m | folds itself like paper, spins slowly
 P | -14>0   | spark | fly    | low_arc      | 0.15 m        | rises 0.25 m, spins twice
 P | 0>4     | spark | burst  | on_target    | 0.15 > 0 m    | swallowed by the star
-V | -14>10  | PROJECTILE LIGHT, ember ribbon | BODY | behind the spark | 1.2 m long, each point lives 10
-V | 0>10    | BLUNT_HIT LIGHT, star and ring | CORE | target's chest   | 0.9 m, ring 1.0 m
-V | 1>30    | glitter puff                   | BODY | target's chest   | 14 bits, 0.03 m, they fall
+V | -14>10  | bolt_small fire M              | BODY | behind the spark | 1.2 m long, ember ribbon, each point lives 10
+V | 0>10    | hit_burst fire M               | CORE | target's chest   | 0.9 m, star and ring 1.0 m
+V | 1>30    | embers fire S                  | BODY | target's chest   | 14 bits, 0.03 m, they fall
 M | -42>-20 | hand    | push   | 10% closer, starts slowly         | three-quarter front, chest height
 M | -14>0   | target  | follow | pans with the spark, no cut       | both bodies in frame at contact
 M | 8>40    | neutral | return | smooth                            | battle view

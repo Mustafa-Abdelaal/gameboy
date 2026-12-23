@@ -34,7 +34,7 @@ A | 40>50     | air    | R_hand     | down_forward | air | lean   | off_floor | 
 A | 50>74     | fall   | body       | down     | air     | slight | off_floor | fall  | feet come under the body | recipe
 A | 74>82     | land   | both_hands | down     | kneel   | lean   | planted   | brake | lands low, one hand on the floor | recipe
 A | 82>112    | hold   | body       | none     | deep    | lean   | planted   | drift | crouched like a cat, watching the enemy land | recipe
-A | 112>166   | home   | body       | back     | upright | none   | off_floor | ease  | hop home | C04_HopBack
+A | 112>166   | home   | body       | back     | upright | none   | off_floor | ease  | hop home |
 E | -152>-84  | stand  | in its idle
 E | -84>-70   | notice | head turns, weight goes to the back foot
 E | -70>-52   | sway   | upper body leans back 25 degrees, feet stay
@@ -47,8 +47,8 @@ E | 65>85     | skid   | hits the floor on its back, slides, dust
 E | 85>166    | lie    | lies still, then dissolves or gets up off screen
 C | -63 | R_hand | head  | miss | 0.12 | none | - | thin arc, opacity 0.4 | light whoosh
 C | -43 | L_hand | head  | miss | 0.10 | none | - | thin arc, opacity 0.4 | light whoosh, higher
-C | 0   | R_foot | chin  | hit  | 0.00 | L2 | - | BLUNT_HIT HEAVY, spikes up | heavy whoosh, thud, enemy grunt
-C | 38  | R_hand | chest | hit  | 0.00 | L4 | - | BLUNT_HIT FINISHER, lines along the flight | 8 quiet frames, crack + boom
+C | 0   | R_foot | chin  | hit  | 0.00 | L2 | - | hit_blunt (missing), spikes up | heavy whoosh, thud, enemy grunt
+C | 38  | R_hand | chest | hit  | 0.00 | L4 | - | hit_blunt (missing), lines along the flight | 8 quiet frames, crack + boom
 G | -152 | 0.0 | 6.3 | 0.0 | 0.0
 G | -138 | 0.0 | 6.3 | 0.0 | 0.0
 G | -84  | 3.4 | 6.3 | 0.0 | 0.0
