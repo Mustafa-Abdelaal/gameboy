@@ -55,7 +55,7 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 | File | What it answers | Priority | Done |
 |---|---|---|---|
 | [`D01`](D01-hair-and-cloth-motion.md) | Hair, cloth and ribbons that help the motion | Medium | |
-| [`D02`](D02-faces-and-eyes.md) | Faces and eyes in combat | Medium | |
+| [`D02`](D02-faces-and-eyes.md) | Faces and eyes in combat | Medium | [done 2026-12-23](results/D02-faces-and-eyes.md) |
 | [`D03`](D03-hands-and-grip.md) | Hands, fingers and weapon grip | Medium | |
 | [`D04`](D04-feet-and-ground.md) | Feet, ground contact and hip movement | High | |
 | [`D05`](D05-trails-and-effects-with-motion.md) | Weapon trails and small effects that sell the motion | Medium | [done 2026-12-23](results/D05-trails-and-effects-with-motion.md) |

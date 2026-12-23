@@ -1,0 +1,30 @@
+fixed battle camera to party centre face: 10.9 m, fov 34.0, 162 px per metre
+    face 0.20 m (forehead to chin, guess): 32.3 px
+    eye width 35.6 mm (Welt, measured): 5.8 px
+    eye opening 11.2 mm (Welt lid bones): 1.8 px
+    mouth open 15 mm (Welt shout add): 2.4 px
+    brow move 2 mm (Welt focused, measured): 0.3 px
+fixed battle camera to enemy centre face: 21.3 m, fov 34.0, 83 px per metre
+    face 0.20 m (forehead to chin, guess): 16.6 px
+    eye width 35.6 mm (Welt, measured): 2.9 px
+    eye opening 11.2 mm (Welt lid bones): 0.9 px
+    mouth open 15 mm (Welt shout add): 1.2 px
+    brow move 2 mm (Welt focused, measured): 0.2 px
+enemy_turn shot: camera 9.5 m behind enemy to hero (about 9.5 + 11.5 m): 21.0 m, fov 38.0, 75 px per metre
+    face 0.20 m (forehead to chin, guess): 14.9 px
+    eye width 35.6 mm (Welt, measured): 2.7 px
+    eye opening 11.2 mm (Welt lid bones): 0.8 px
+    mouth open 15 mm (Welt shout add): 1.1 px
+    brow move 2 mm (Welt focused, measured): 0.1 px
+contact_punch shot: camera to struck enemy (rough 4.5 m): 4.5 m, fov 37.5, 354 px per metre
+    face 0.20 m (forehead to chin, guess): 70.7 px
+    eye width 35.6 mm (Welt, measured): 12.6 px
+    eye opening 11.2 mm (Welt lid bones): 4.0 px
+    mouth open 15 mm (Welt shout add): 5.3 px
+    brow move 2 mm (Welt focused, measured): 0.7 px
+idle_shoulder_b over the hero shoulder to enemy (rough 3.9 + 11.5 m): 15.4 m, fov 40.0, 96 px per metre
+    face 0.20 m (forehead to chin, guess): 19.3 px
+    eye width 35.6 mm (Welt, measured): 3.4 px
+    eye opening 11.2 mm (Welt lid bones): 1.1 px
+    mouth open 15 mm (Welt shout add): 1.4 px
+    brow move 2 mm (Welt focused, measured): 0.2 px
