@@ -1,0 +1,8 @@
+{"parts": [
+  {"clip": "imported/HSR_Idle_Welt", "to": 0.1, "blend": 0.2},
+  {"clip": "imported/HSR_Draw_Crouch", "from": 1.0, "to": 1.02, "hold": 0.4, "blend": 0.16, "swap": true},
+  {"clip": "imported/HSR_Follow_LongLunge", "from": 1.9, "to": 1.92, "hold": 0.2, "blend": 0.16},
+  {"clip": "imported/HSR_AfterCut", "to": 0.4, "blend": 0.3},
+  {"clip": "imported/Mix_Sheathe", "to": 1.45, "speed": 1.2, "blend": 0.45, "swap": true},
+  {"clip": "imported/HSR_Idle_Welt", "to": 0.2}
+]}

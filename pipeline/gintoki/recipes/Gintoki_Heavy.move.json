@@ -1,0 +1,6 @@
+{"parts": [
+  {"clip": "imported/HSR_Idle_Welt", "to": 0.1, "blend": 0.25, "swap": true},
+  {"clip": "imported/HSR_TwoSword_String", "speed": 1.2, "blend": 0.2},
+  {"clip": "imported/HSR_Return_TwoSword", "to": 0.5, "blend": 0.45, "swap": true},
+  {"clip": "imported/HSR_Idle_Welt", "to": 0.2}
+]}

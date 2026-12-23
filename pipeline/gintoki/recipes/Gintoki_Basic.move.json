@@ -1,0 +1,5 @@
+{"parts": [
+  {"clip": "imported/HSR_Idle_Welt", "to": 0.1, "blend": 0.45, "swap": true},
+  {"clip": "imported/HSR_Basic_KneelCut", "from": 0.3, "to": 1.6, "blend": 0.3, "swap": true},
+  {"clip": "imported/HSR_Idle_Welt", "to": 0.2}
+]}
