@@ -1,0 +1,38 @@
+char | cL s/a/r | cM s/a/r | cH s/a/r lv | auto2 s | auto3 s | fH s | OD s | cH total | cL total
+Lancelot | 5/2/7 | 6/1/14 | 7/9/18 5 | 9 | 12 | 12 | 26 | 33 | 13
+Avatar Belial | 5/3/6 | 6/3/12 | 8/6/18 5 | 9 | 9 | 9 | 26 | 31 | 13
+Djeeta | 5/3/6 | 6/3/12 | 8/4/18 5 | 9 | 12 | 10 | 26 | 29 | 13
+Gran | 5/3/6 | 6/3/12 | 8/4/18 5 | 9 | 12 | 10 | 26 | 29 | 13
+Seox | 5/3/6 | 6/3/12 | 8/6/18 5 | 9 | 12 | 8 | 26 | 31 | 13
+Yuel | 5/3/6 | 6/3/14 | 8/6/21 5 | 9 | 12 | 10 | 26 | 34 | 13
+Belial | 5/3/6 | 6/3/12 | 9/5/19 5 | 9 | 12 | 9 | 26 | 32 | 13
+Cagliostro | 5/3/6 | 6/3/15 | 9/6/20 5 | 9 | 12 | 9 | 26 | 34 | 13
+Charlotta | 5/3/6 | 6/3/16 | 9/6/15 5 | 9 | 12 | 24 | 26 | 29 | 13
+Eustace | 5/3/6 | 7/3/13 | 9/5/17 5 | 9 | 12 | 10 | 26 | 30 | 13
+Ferry | 6/3/8 | 7/6/9 | 9/4/12 5 | 9 | 12 | 14 | 26 | 24 | 16
+Katalina | 5/3/6 | 6/3/13 | 9/6/21 5 | 9 | 12 | 9 | 26 | 35 | 13
+Vira | 5/3/6 | 6/3/12 | 9/3/16 5 | 9 | 12 | 8 | 26 | 27 | 13
+Zeta | 5/3/6 | 6/3/15 | 9/6/17 5 | 9 | 12 | 9 | 26 | 31 | 13
+Zooey | 5/3/6 | 7/3/12 | 9/6/18 5 | 9 | 12 | 9 | 26 | 32 | 13
+Beelzebub | 5/3/6 | 7/3/12 | 10/6/19 5 | 9 | 12 | 10 | 26 | 34 | 13
+Lowain | 5/3/6 | 6/8/15 | 10/9/21 5 | 9 | 12 | 11 | 26 | 39 | 13
+Percival | 5/3/6 | 7/3/12 | 10/6/15 5 | 9 | 12 | 12 | 26 | 30 | 13
+Soriz | 5/3/6 | 6/5/10 | 10/6/12 5 | 9 | 12 | 11 | 26 | 27 | 13
+Metera | 6/3/8 | 7/3/12 | 11/6/21 5 | 9 | 12 | 15 | 26 | 37 | 16
+Uno | 6/3/6 | 7/3/15 | 11/6/15 5 | 9 | 12 | 21 | 26 | 31 | 14
+Ladiva | 6/3/6 | 7/1/14 | 12/6/15 5 | 9 | 12 | 6 | 26 | 32 | 14
+Vaseraga | 7/3/5 | 8/3/11 | 15/6/21 5 | 9 | 12 | 17 | 26 | 41 | 14
+Narmaya | - | - | - - | 9 | 12 | - | 26 | - | -
+Close Light startup med/min/max/n (5, 5, 7, 23) recovery (6, 5, 8, 23)
+Close Medium startup med/min/max/n (6, 6, 8, 23) recovery (12, 9, 16, 23)
+Close Heavy startup med/min/max/n (9, 7, 15, 23) recovery (18, 12, 21, 23)
+Auto Combo 2nd hit startup med/min/max/n (9.0, 9, 9, 24) recovery (15.0, 15, 16, 24)
+Auto Combo 3rd hit startup med/min/max/n (12.0, 9, 12, 24) recovery (18.0, 17, 18, 24)
+Far Heavy startup med/min/max/n (10, 6, 24, 23) recovery (21, 8, 44, 23)
+Crouch Heavy startup med/min/max/n (11.0, 10, 14, 22) recovery (24.0, 21, 26, 22)
+Overdrive startup med/min/max/n (26.0, 26, 26, 24) recovery (33.0, 33, 33, 24)
+Overhead startup med/min/max/n (26.0, 26, 26, 24) recovery (17, 15, 20, 23)
+cH/cL startup ratio median 1.8 range 1.4 2.14 n 23
+cH/cL recovery ratio median 3.0 n 23
+cH/cL total ratio median 2.38 n 23
+cH recovery/startup median 1.91

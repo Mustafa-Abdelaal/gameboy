@@ -32,7 +32,7 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 | [`B06`](B06-punishing-gray-raven.md) | Character animation in Punishing: Gray Raven | Medium | |
 | [`B07`](B07-naruto-storm.md) | Character animation in Naruto Ultimate Ninja Storm and other CyberConnect2 games | High | |
 | [`B08`](B08-arc-system-works.md) | Character animation in Guilty Gear Xrd and Strive, Dragon Ball FighterZ (Arc System Works) | High | |
-| [`B09`](B09-granblue.md) | Character animation in Granblue Fantasy Versus and Relink | Medium | |
+| [`B09`](B09-granblue.md) | Character animation in Granblue Fantasy Versus and Relink | Medium | [done 2026-12-23](results/B09-granblue.md) |
 | [`B10`](B10-persona-metaphor.md) | Character animation in Persona 5 and Metaphor: ReFantazio | Medium | |
 | [`B11`](B11-sakuga.md) | Hand-drawn anime action (sakuga) that 3D games copy | Medium | |
 | [`B12`](B12-action-game-benchmarks.md) | Action games known for great combat motion | Low | [done 2026-12-23](results/B12-action-game-benchmarks.md) |
