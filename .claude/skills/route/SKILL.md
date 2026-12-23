@@ -95,8 +95,9 @@ The owner set this on 2026-12-18, after a session sat idle for an hour waiting f
   small job yourself, and free memory in the meantime.
 - **When memory is short, find out why** before waiting: `free -m`, `ps -eo pid,rss,etimes,args --sort=-rss | head`,
   `du -sh /tmp/*` (`/tmp` is held in RAM), and `ListAgents` for what the other session is doing.
-- **Clear caches nobody is using.** The usual one is `/tmp/gameboy-capture-mirror` (1.5 GB or more, rebuilt in
-  about a minute): delete it when `pgrep -af "godot|blender|rsync"` shows nothing. Don't stop another
+- **Clear caches nobody is using.** `/tmp` is the place to look: study videos, Python tools, old captures.
+  Check `pgrep -af "godot|blender|rsync"` first. The capture copy moved to disk on 2026-12-23
+  (`~/.cache/gameboy-capture-mirror`) and no longer costs memory. Don't stop another
   session's processes; ask that session, or the owner.
 - WSL has 10 GB of RAM and 4 GB of swap in total (`.wslconfig`).
 

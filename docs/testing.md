@@ -65,7 +65,7 @@ window steals keyboard focus. Rendering is the normal Forward+ renderer on mesa'
   `mesa-vulkan-drivers` installed.
 - Speed: the project sits on the Windows drive, which reads about 10 MB/s cold; a battle loads
   600 MB, which was 50 s of the old 60 s. `tools/capture_mirror.sh` keeps a copy in RAM
-  (`/tmp/gameboy-capture-mirror`, refreshed with rsync on every capture, 4 s; `CAPTURE_MIRROR=keep` skips the
+  (`~/.cache/gameboy-capture-mirror`, refreshed with rsync on every capture, 4 s; `CAPTURE_MIRROR=keep` skips the
   refresh, `=off` uses the real folder). Captures read the copy, so edit the real files as usual.
 - Same picture every time: `--fixed-fps 30` (game time, not wall time), `--seed=1` seeds the random numbers.
   `effects_player.gd` takes its shader time and damage-number stagger from its own game-time counter, not the wall clock.
