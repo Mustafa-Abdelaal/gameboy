@@ -162,6 +162,26 @@ func test_attach_points_are_followed() -> void:
 	assert_int(_spawned().size()).is_equal(6)
 
 
+func test_a_charge_gathers_around_the_thing_in_the_hands_and_ends_where_it_was() -> void:
+	var held := {"at": null}
+	_fx.thing_held = func(_who: Node3D) -> Variant: return held.at
+	_fx.height_of = Callable()  # the stand-in battle has no body heights
+	var charge := FxScheduleEntry.new()
+	charge.preset = &"charge_gather"
+	charge.palette = &"crimson"
+	charge.size = &"L"
+	charge.bone = &"hand"
+	charge.at = "contact"
+	_fire([charge])
+	assert_array(_spawned()).contains_exactly([Vector3(-3, 1, 0)])  # empty hands: at the hand
+	held.at = Transform3D(Basis.from_scale(Vector3.ONE * 0.9), Vector3(-2.4, 1.2, 0.3))
+	_fx._process(STEP / 4.0)
+	assert_array(_spawned()).contains_exactly([Vector3(-2.4, 1.2, 0.3)])
+	held.at = null  # it flew off
+	_fx._process(STEP / 4.0)
+	assert_array(_spawned()).contains_exactly([Vector3(-2.4, 1.2, 0.3)])
+
+
 func test_skip_stops_it_and_shows_the_arena() -> void:
 	_battle._pace.begin("a", null, UltimateTakeover.new())
 	_fire([_entry(FxScheduleEntry.Attach.ACTOR, 0.0, 9.0), _entry(FxScheduleEntry.Attach.TARGET, 5.0)], true)

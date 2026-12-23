@@ -221,7 +221,7 @@ life = 0.78333
 size_start = 2
 size_end = 2
 strength_curve = ExtResource("grow_glow")
-lamp_energy = 2.2
+lamp_energy = 1.1
 additive = false
 
 [sub_resource type="Resource" id="the_look"]

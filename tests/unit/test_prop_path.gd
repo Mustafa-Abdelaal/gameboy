@@ -45,6 +45,16 @@ func test_a_last_flight_ends_on_the_blow_in_the_target() -> void:
 	assert_str(String(path.landing_of(1))).is_equal("on_target")
 
 
+func test_the_last_line_may_say_when_it_ends() -> void:
+	var path := PropPath.parse(PackedStringArray(["0 burst on_target 0.6 1.2", "8>30.5 fade on_target 0.6 0"]))
+	assert_array(Array(path.problems)).is_empty()
+	assert_array(Array(path.frames)).is_equal([0.0, 8.0])
+	assert_float(path.end_of(0, _config().last_frames)).is_equal(8.0)
+	assert_float(path.end_of(1, _config().last_frames)).is_equal(30.5)
+	var long := _cue(&"prop", 0, &"sigil", ["0>9000 fade on_target 0.6 0"])
+	assert_str("\n".join(_config().cue_problems(long))).contains("more than the")
+
+
 ## The lists of the move form and the game must not drift apart.
 func test_every_verb_and_place_of_the_move_forms_is_known() -> void:
 	var text := FileAccess.get_file_as_string(FORM_LISTS).replace("\n", " ")
@@ -69,6 +79,8 @@ func test_wrong_lines_are_named_in_plain_words() -> void:
 	for case: Array in [
 			["-3 appear R_hand", "must be: frame, verb, where, size"],
 			["soon appear R_hand 0.1", "must start with a frame number"],
+			["8> fade R_hand 0.1", "must start with a frame number"],
+			["8>8 fade R_hand 0.1", "must end later than it starts"],
 			["-3 throw R_hand 0.1", "unknown verb 'throw'"],
 			["-3 appear pocket 0.1", "unknown place 'pocket'"],
 			["-3 appear R_hand big", "'big' is not a size"],
@@ -77,6 +89,7 @@ func test_wrong_lines_are_named_in_plain_words() -> void:
 		assert_str("\n".join(PropPath.parse(PackedStringArray([case[0]])).problems)).contains(case[1])
 	assert_str(PropPath.parse(PackedStringArray(["-3 appear R_hand 0.1", "-3 held R_hand 0.1"])).problems[0]).contains("must be later")
 	assert_str(PropPath.parse(PackedStringArray(["-3 appear R_hand 0.1", "-2 fly on_target 0.1"])).problems[0]).contains("fly needs a way")
+	assert_str(PropPath.parse(PackedStringArray(["-3>-1 appear R_hand 0.1", "2 held R_hand 0.1"])).problems[0]).contains("only the last line")
 	assert_array(PropPath.parse(PackedStringArray()).problems).has_size(1)
 
 

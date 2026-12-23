@@ -55,6 +55,11 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
   around_target, on_target, floor, behind_hero.
 - **Shots**: neutral, hand, shoulder, low_wide, wide, target, face, behind, high.
   **Camera moves**: still, push, pull, follow, whip, orbit, cut, return, shake.
+  The first moving `M` row picks the whole camera move of a normal attack (table: `tools/anim/camera_moves.json`).
+  Thrown or cast: `hand` or `face` push = front three-quarter, then with the shot; `shoulder` = over the shoulder,
+  high arc, snap to the target; `low_wide` push = low front, wide for the blast. With a weapon or fist: the same
+  words film from the side. `neutral` or `behind` push = the old view from the back (hides hands and face).
+  A row nothing fits is printed by `plan` and `wire`: change its words, never leave it.
 - **Contact kinds**: `hit`, `miss`, `give` (a buff arrives), `release` (the thing leaves the hand).
   **Where**: head, chin, chest, waist, legs, floor, body.
 - **A `release` row**: "what touches" is the hand (the `strike` or `toss` row leads with it), "where" is the

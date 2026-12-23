@@ -61,9 +61,9 @@ missing or bent backwards, nothing flying off, no T-pose. Then `MUST_READ_AS`, o
 - "a lazy finger snap": I see it in picture 4 of the hand close-up.
 - "half smile": can't tell (note it, go on).
 
-**Step 7, keep and check.** `keep` prints one skin line; change only that line. The form has a `release` row
-at -14, so the planned time is (-14 + 42) / 60 = 0.47 s. `detect_hits.sh` says 0.48 s: good. If it prints
-nothing, write "not measured".
+**Step 7, keep and check.** `keep` prints one skin line: put it in the skin now, change only that line. The form has a
+`release` row at -14, so the planned time is (-14 + 42) / 60 = 0.47 s. A finger leads this strike, so skip
+`detect_hits.sh` and write "not measured".
 
 **Step 8, timeline.** `tools/anim/move.sh alice wire pipeline/alice/forms/Alice_Basic_TinySpark.form.md`
 printed one line per form row, among them:
@@ -73,15 +73,17 @@ printed one line per form row, among them:
 | `C` -14, the finger snap | WRITTEN: skin swing sound `swing` |
 | `C` 0, L1 | WRITTEN: the hit's cues, strength `light`; hit sound `welt_basic_hit` |
 | the three `V` rows | WRITTEN: `bolt_small`, `hit_burst`, `embers` in the effect schedule |
-| `M` -42 `hand push`, `M` 8 `return` | WRITTEN: camera `light_shot` at -21, back at 4 (timeline frames) |
-| `F`, `P`, `D` rows, and the `M` target row | NOT IN THE GAME YET: report |
+| `M` -42 `hand push`, `M` -14 `target follow`, `M` 8 `return` | WRITTEN: camera `cast_front_follow` at -21, back at 4 (timeline frames) |
+| any row with NOT IN THE GAME YET | report it |
 
-The content check ends without errors.
+The content check ends without errors. `watch` said "yes" 12 times and "no" once: the spark is in the
+picture for 62% of its flight, 80% is asked. Its `FOR THE FORM'S WRITER` line goes in the report; nothing is changed.
+Its picture: `docs/art/moves/alice_basic_battle.png`.
 
 **Step 9, report.**
 
 | Move | Moment and length | Clip or recipe per beat | Fix rounds | Result | Hit time: planned / measured | Rows that need game code | ANSWER lines, can't tell, WARN and LOOK left |
 |---|---|---|---|---|---|---|---|
-| Alice_Basic_TinySpark | basic, 1.6 s | ready, settle: HSR_Idle_HandOnHip; rest: Alice_Basic_TinySpark_hand | 1 | kept | release 0.47 / 0.48 s | half smile; the paper spark; sleeve and cape; camera follow to target | 6 yes; can't tell: half smile |
+| Alice_Basic_TinySpark | basic, 1.6 s | ready, settle: HSR_Idle_HandOnHip; rest: Alice_Basic_TinySpark_hand | 1 | kept | release 0.47 s / not measured | sleeve and cape | try 6 yes, watch 12 yes, 1 no (flight 62%); can't tell: half smile |
 
 Watch it with `tools/viewer.sh alice`, Animations tab.

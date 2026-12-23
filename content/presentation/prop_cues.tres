@@ -10,6 +10,7 @@ left_hand_bones = Array[StringName]([&"LeftHand", &"hand_l", &"mixamorig_LeftHan
 left_finger_bones = Array[StringName]([&"LeftMiddleProximal", &"middle_01_l", &"mixamorig_LeftHandMiddle1", &"mixamorig:LeftHandMiddle1"])
 hand_reach = 0.14
 hand_size_share = 0.4
+between_push = 0.3
 above_height = 0.55
 around_share = 0.55
 floor_height = 0.05
@@ -50,5 +51,7 @@ last_frames = Dictionary[StringName, int]({
 &"fade": 20
 })
 late_frames = 45
+fx_behind = 0.2
+fx_body_layers = Array[StringName]([&"head", &"muzzle"])
 max_size = 3.0
 max_frames = 300

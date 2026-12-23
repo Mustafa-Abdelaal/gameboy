@@ -334,14 +334,9 @@ def by_hand(g, weapon):
 
 
 def bring(cid, index_id):
-    hero, clip = index_id.split("/", 1)
     if not has_library(index_id):
         return ["NOT IN THE PROJECT: only its numbers are here. Take another one, or ask the main session to fetch the motion file"]
-    glb = "pipeline/%s/work/shared/%s__%s.glb" % (cid, hero, clip)
-    return ["needs bringing over first (ask the main session, two commands):",
-            "tools/godot.sh headless --script res://tools/anim/export_clip.gd -- --model=res://assets/characters/%s/%s_model.tscn --lib=res://assets/characters/%s/%s_imported.res --clip=%s --out=res://%s"
-            % (hero, hero, hero, hero, clip, glb),
-            "tools/anim/import_clip.sh %s %s --name %s --fit-body --fingers --source-profile %s" % (cid, glb, brought_name(index_id), hero)]
+    return ["this hero does not have it yet. To use it, first run: tools/anim/move.sh %s bring %s" % (cid, index_id)]
 
 
 def brought_name(index_id):

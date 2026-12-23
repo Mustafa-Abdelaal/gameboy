@@ -228,8 +228,17 @@ One cue per thing, one text line per moment: `"<frame> <verb> <where> <size from
 - The thing is the scene `content/presentation/props/<character>_<name>.tscn`, or `<name>.tscn` for everybody. Build
   it about 1 m big: the cue sets the size. Without a scene the validator notes it and the move plays on without it.
 - A hit-stop (the short freeze on a blow) also holds what is in a hand; a flying thing goes on.
-- Hand bones, arc heights, turning speeds and how long a last line lasts: `content/presentation/prop_cues.tres`.
+- The last line may say when it ends: `"8>30 fade on_target 0.6 0"`. Without that it lasts `last_frames` (per verb).
+- When the game stutters, a line that was due still shows its start for one picture; it is never left out.
+- Hand bones, arc heights, turning speeds and `last_frames`: `content/presentation/prop_cues.tres`.
 - A thing with its own shader fades only if that shader has `instance uniform float fade` (see `paper_prop.gdshader`).
+  It fades on its last line only, so a `burst` with a `fade` after it stays solid while it bursts.
+- Finished for Alice: `alice_spark`, `alice_orb` (opens into three hexagon frames), `alice_sigil` (the same frames as a
+  seal that locks round the waist and breaks), `alice_bomb` (swells, rattles, steams). Whole lives in pictures:
+  `docs/art/props/`. An animation in the scene named like a verb plays while that verb runs.
+- A scene can do two things itself with the script `game/battle/prop_fx/prop_scene.gd` on its root: `turns_itself` (the
+  cue doesn't turn it, its own rings do) and `keeps_size` (verbs during which its size stays, because its pieces fly).
+- Every scene in the props folder is drawn once at battle start, so a new one needs no extra step.
 - In an ultimate with a dash (`travel`), the `prop` and `face` cues of the opening must come before the dash.
 ```
 [sub_resource type="Resource" id="spark"]

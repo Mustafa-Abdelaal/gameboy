@@ -5,20 +5,25 @@ extends SceneTree
 ##   [--frames=8] [--views=front,side] [--from=0] [--to=<len>] [--zoom=1]
 ##   [--out2=<png> --from2= --to2= --frames2=]  a second sheet of the same clip in the same run (loading is the slow part)
 ##   [--out3=<png> --from3= --to3= --focus3=RightHand]  a close-up that follows one bone, 8 columns
-## Views: front, side (camera on the character's right), sideL (its left), back, three (3/4).
+## Views: front, side (camera on the character's right), sideL (its left), back, three (3/4), battle: what the
+## battle's camera sees (wired_camera.gd says with which args), the whole wide picture on top and, below it, the
+## hero from that same spot. --cam-out=<json> writes where that camera stands, 60 times a second.
 ## One row per view, one column per frame, all frames evenly spaced over the clip.
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
+const WiredCamera := preload("res://tools/anim/wired_camera.gd")
 const CELL := Vector2i(360, 520)
 const FOV := 28.0
 ## Camera distance per unit of character height so the whole body plus a lunge fits.
 const DIST_PER_HEIGHT := 2.9
 const CLOSE_UP := 4.5
+const WIDE := Vector2i(360, 202)    # the battle's 16:9 picture on top of a cell
 var zoom := 1.0
 var _focus := -1    # the bone the camera follows, -1 for none
 var _skel: Skeleton3D
 var center := Vector3(0, 1.0, 0)
 var dist0 := 4.8
+var _battle: Array[CameraPose] = []
 
 
 func _initialize() -> void:
@@ -116,6 +121,13 @@ func _run() -> void:
 	var height := maxf(head_y * 1.1, 0.5)
 	center = Vector3(0, height * 0.5, 0)
 	dist0 = height * DIST_PER_HEIGHT
+	if "battle" in views:
+		_battle = WiredCamera.poses(args, float(args.get("cam-height", height)), anim.length)
+		if _battle.is_empty():
+			quit(1)
+			return
+		if args.has("cam-out"):
+			_write_cameras(String(args["cam-out"]))
 
 	var cam := Camera3D.new()
 	cam.fov = FOV
@@ -158,17 +170,50 @@ func _sheet(ap: AnimationPlayer, play_name: String, anim: Animation, vp: SubView
 			await process_frame    # the bone has to be in its new place before the camera follows it
 			center = (_skel.global_transform * _skel.get_bone_global_pose(_focus)).origin
 		for v in views.size():
-			_place_cam(cam, views[v])
-			await process_frame
-			await RenderingServer.frame_post_draw
-			await RenderingServer.frame_post_draw
-			var img := vp.get_texture().get_image()
-			img.convert(Image.FORMAT_RGB8)
-			sheet.blit_rect(img, Rect2i(Vector2i.ZERO, CELL), Vector2i(f * CELL.x, v * CELL.y))
+			var at := Vector2i(f * CELL.x, v * CELL.y)
+			if views[v] != "battle":
+				_place_cam(cam, views[v])
+				await _shoot(vp, sheet, at, CELL)
+				continue
+			var pose := _battle[clampi(roundi(t * WiredCamera.RATE), 0, _battle.size() - 1)]
+			if _focus < 0:
+				cam.fov = pose.fov
+				cam.transform = BattleCamera.transform_for(pose.position, pose.look, pose.roll)
+				await _shoot(vp, sheet, at, WIDE)
+				at.y += WIDE.y
+			# the lens narrows or widens until the hero (or the bone) fills the cell, the camera stays where it is
+			var far := pose.position.distance_to(center)
+			cam.fov = clampf(rad_to_deg(2.0 * atan(tan(deg_to_rad(FOV) * 0.5) * dist0 / far / zoom)), 1.0, 120.0)
+			cam.transform = BattleCamera.transform_for(pose.position, center, 0.0)
+			await _shoot(vp, sheet, at, CELL if _focus >= 0 else CELL - Vector2i(0, WIDE.y))
+			cam.fov = FOV
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out.get_base_dir()))
 	var err := sheet.save_png(out)
 	print("sheet ", out, " err=", err, " len=", anim.length)
 	return err
+
+
+## Draws one picture of `size` and puts it at `at` on the sheet.
+func _shoot(vp: SubViewport, sheet: Image, at: Vector2i, size: Vector2i) -> void:
+	if vp.size != size:
+		vp.size = size
+	await process_frame
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var img := vp.get_texture().get_image()
+	img.convert(Image.FORMAT_RGB8)
+	sheet.blit_rect(img, Rect2i(Vector2i.ZERO, size), at)
+
+
+func _write_cameras(path: String) -> void:
+	var at := []
+	for pose in _battle:
+		at.append([snappedf(pose.position.x, 0.0001), snappedf(pose.position.y, 0.0001), snappedf(pose.position.z, 0.0001)])
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		printerr("sheet: cannot write ", path)
+		return
+	file.store_string(JSON.stringify({"fps": WiredCamera.RATE, "at": at}))
 
 
 var _skin_weapon: Node3D

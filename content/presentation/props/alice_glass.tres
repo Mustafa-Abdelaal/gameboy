@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://content/presentation/props/alice_ink.tres" id="1_ri0vr"]
+[ext_resource type="Shader" path="res://game/battle/prop_fx/prop_glass.gdshader" id="2_fj4y3"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="3_fabeg"]
+
+[resource]
+render_priority = 0
+next_pass = ExtResource("1_ri0vr")
+shader = ExtResource("2_fj4y3")
+shader_parameter/piece_reach = null
+shader_parameter/piece_rise = null
+shader_parameter/piece_turns = null
+shader_parameter/see_through = null
+shader_parameter/deep = null
+shader_parameter/body = null
+shader_parameter/warm = null
+shader_parameter/core = null
+shader_parameter/rim = Vector3(1.7, 0.12, 0.03)
+shader_parameter/gloss = null
+shader_parameter/light_from = null
+shader_parameter/body_until = null
+shader_parameter/warm_until = null
+shader_parameter/core_until = null
+shader_parameter/rim_from = 0.9
+shader_parameter/gloss_from = null
+shader_parameter/swirl = ExtResource("3_fabeg")
+shader_parameter/swirl_size = null
+shader_parameter/swirl_flow = null

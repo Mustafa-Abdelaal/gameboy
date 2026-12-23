@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://content/presentation/props/alice_ink.tres" id="1_l2wjm"]
+[ext_resource type="Shader" path="res://game/battle/prop_fx/prop_metal.gdshader" id="2_m4hvq"]
+
+[resource]
+render_priority = 0
+next_pass = ExtResource("1_l2wjm")
+shader = ExtResource("2_m4hvq")
+shader_parameter/piece_reach = null
+shader_parameter/piece_rise = null
+shader_parameter/piece_turns = null
+shader_parameter/see_through = null
+shader_parameter/shade = Vector3(0.24, 0.06, 0.012)
+shader_parameter/lit = Vector3(0.95, 0.4, 0.06)
+shader_parameter/bright = Vector3(1.9, 1.1, 0.28)
+shader_parameter/glint = null
+shader_parameter/rim = Vector3(1.5, 0.6, 0.1)
+shader_parameter/hot = null
+shader_parameter/light_from = null
+shader_parameter/shade_until = null
+shader_parameter/bright_from = null
+shader_parameter/glint_from = null
+shader_parameter/rim_from = 0.6

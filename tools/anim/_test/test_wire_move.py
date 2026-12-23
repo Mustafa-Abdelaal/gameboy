@@ -6,19 +6,21 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 sys.path.insert(0, os.path.join(REPO, "tools", "anim"))
 import wire_move as wm  # noqa: E402
 
 NEEDED = ["content/presentation/timelines", "content/presentation/fx_schedules", "content/presentation/fx_presets",
-          "content/presentation/fx_picks.tres", "content/presentation/body_cues.tres", "content/skins/alice_default.tres",
+          "content/presentation/fx_picks.tres", "content/presentation/body_cues.tres", "content/presentation/prop_cues.tres", "content/skins/alice_default.tres",
           "content/audio/audio.tres", "content/moves", "content/clip_marks/alice.tres", "game/content_types", "game/battle/cue_player.gd"]
 ALICE = sorted(glob.glob(os.path.join(REPO, "pipeline/alice/forms/*.form.md")))
 EXAMPLES = sorted(glob.glob(os.path.join(REPO, "docs/animation/examples/*.form.md")))
 BASIC, HEAVY, LIGHT = ALICE
 SKIN = "content/skins/alice_default.tres"
 TIMELINE = "content/presentation/timelines/alice_basic.tres"
+MARKS = "content/clip_marks/alice.tres"
 SCHEDULE = "content/presentation/fx_schedules/alice_basic.tres"
 
 
@@ -52,6 +54,11 @@ class Wire(unittest.TestCase):
         self.root = tempfile.mkdtemp()
         shutil.copytree(self.clean, self.root, dirs_exist_ok=True)
         wm.ROOT = self.root
+        skin = wm.read(SKIN)    # as after `keep`: the skin plays each form's own clip
+        for form in ALICE:
+            head = wm.check_form.parse(wm.check_form.forms(form)[0])[0]
+            skin = wm.dict_set(skin, "move_anims", "alice_" + head["KIND"], '[&"custom/%s"]' % head["MOVE"])
+        wm.put(SKIN, skin)
 
     def tearDown(self):
         wm.ROOT = REPO
@@ -82,37 +89,38 @@ class Wire(unittest.TestCase):
 
     def test_basic(self):
         moves = wm.read("content/moves/alice_basic.tres")
-        text = self.wire(BASIC)
+        self.wire(BASIC)
         found = dict((k, (f, s)) for k, f, s in self.cues(TIMELINE))
         self.assertEqual(found["number"], (0, 1))
         self.assertEqual(found["fx_schedule"], (-21, 0))
         self.assertEqual(found["camera_move"], (-21, 0))
         self.assertEqual(found["camera_shot"], (4, 2))
+        self.assertIn('name = &"cast_front_follow"\npath = PackedStringArray("release 14", "hit 21", "home 25")', wm.read(TIMELINE))
         self.assertNotIn("vfx", found)
         self.assertNotIn("tell", found)
         self.assertIn("contact_frame = 21\n", wm.read(TIMELINE))
         self.assertIn('preset = &"bolt_small"', wm.read(SCHEDULE))
         self.assertEqual(wm.dict_get(wm.read(SKIN), "move_swing_sounds", "alice_basic"), '&"swing"')
         self.assertEqual(wm.dict_get(wm.read(SKIN), "move_hit_sounds", "alice_basic"), '&"welt_basic_hit"')
-        self.assertIn("clip_marks", text)
         self.assertEqual(moves, wm.read("content/moves/alice_basic.tres"))
 
     def test_only_this_moves_skin_lines_change(self):
         before = wm.read(SKIN).splitlines()
-        self.wire(BASIC)
+        self.wire(LIGHT)  # a move that is not wired in the repo yet
         changed = set(wm.read(SKIN).splitlines()) ^ set(before)
         self.assertTrue(changed)
-        self.assertTrue(all("alice_basic" in line for line in changed), changed)
+        self.assertTrue(all("alice_light" in line for line in changed), changed)
 
     def test_twice_changes_nothing_and_unwire_puts_back(self):
         before = snapshot(self.root)
-        for form in ALICE:
-            self.wire(form)
+        # a move the repo already plays from its form has nothing to put back
+        fresh = [form for form in ALICE if "CHANGED: nothing" not in self.wire(form)]
+        self.assertTrue(fresh)
         once = snapshot(self.root)
         for form in ALICE:
             self.assertIn("CHANGED: nothing", self.wire(form))
         self.assertEqual(once, snapshot(self.root))
-        for form in ALICE:
+        for form in fresh:
             self.wire(form, undo=True)
         self.assertEqual(before, snapshot(self.root))
 
@@ -129,9 +137,10 @@ class Wire(unittest.TestCase):
         self.assertEqual(before, snapshot(self.root))
 
     def test_hit_count_warning_and_missing_names(self):
+        with mock.patch.object(wm.plan_move, "preset", lambda text, thrown: (text.split()[0], False)):
+            self.assertIn("Missing effects: blast, bolt_small", self.wire(HEAVY, dry=True))
         text = self.wire(HEAVY)
         self.assertIn("alice_heavy.tres has 3", text)
-        self.assertIn("Missing effects: blast, charge_gather, ground_slam", text)
         self.assertIn("bomb", text)
 
     def test_paths_end_at_home(self):
@@ -142,6 +151,49 @@ class Wire(unittest.TestCase):
         self.assertEqual(len(paths), 2)
         for path in paths:
             self.assertRegex(path.split(", ")[-1], r'^"\d+ home( \w+)?"$')
+
+    def test_a_props_last_line_ends_where_the_form_says_only_when_that_is_longer(self):
+        def last_line(form, row):
+            head, rows = wm.check_form.parse(wm.check_form.forms(form)[0])
+            rows["P"][-1] = row
+            plan = wm.build("alice", head["KIND"], head, rows, "")
+            return [c for c in plan["cues"] if c["kind"] == "prop"][-1]["path"][-1]
+        fade, burst = wm.prop_frames("fade"), wm.prop_frames("burst")
+        self.assertGreater(fade, burst)
+        row = lambda frames, verb: ["0>%d" % (frames * 2), "spark", verb, "on_target", "0.6 > 0 m", "-"]
+        self.assertEqual(last_line(BASIC, row(fade + 2, "fade")), "0>%d fade on_target 0.6 0" % (fade + 2))
+        self.assertEqual(last_line(BASIC, row(fade, "fade")), "0 fade on_target 0.6 0")
+        self.assertEqual(last_line(BASIC, row(burst - 2, "burst")), "0 burst on_target 0.6 0")
+        self.wire(LIGHT)
+        self.assertIn('"8>30 fade on_target 0.60 0"', wm.read(TIMELINE.replace("basic", "light")))
+
+    def test_a_heavy_hit_does_not_make_the_effects_bigger_than_the_form_says(self):
+        self.wire(HEAVY)
+        weights = re.findall(r'weight = &"(\w+)"', wm.read(SCHEDULE.replace("basic", "heavy")))
+        self.assertTrue(weights)
+        self.assertEqual(set(weights), {"light"})
+
+    def test_an_older_clips_saved_hit_times_never_win(self):
+        wm.put(SKIN, wm.dict_set(wm.read(SKIN), "move_anims", "alice_light", '[&"custom/AliceCastTwin"]'))
+        before = snapshot(self.root)
+        code, out = wm.wire("alice", LIGHT)
+        self.assertEqual(code, 1)
+        self.assertIn("NOT WRITTEN", out[-1])
+        self.assertIn("custom/AliceCastTwin", out[-1])
+        self.assertEqual(before, snapshot(self.root))
+        self.assertIn("NOT WRITTEN", self.wire(LIGHT, dry=True))
+
+    def test_saved_hit_times_of_the_forms_own_clip_are_taken_out_and_put_back(self):
+        marks = wm.read(MARKS)
+        last = re.search(r'\n("[^"]+": [^\n]*)\n\}', marks)[1]
+        for line in ('marks = {\n"custom/Alice_Light_PrototypeB": PackedFloat32Array(9.0),\n', None):    # the first line, then the last
+            wm.put(MARKS, marks.replace("marks = {\n", line) if line else marks.replace(last, last + ',\n"custom/Alice_Light_PrototypeB": PackedFloat32Array(9.0)'))
+            before = snapshot(self.root)
+            self.assertIn("are taken out", self.wire(LIGHT))
+            self.assertEqual(wm.read(MARKS), marks)
+            self.assertIn("CHANGED: nothing", self.wire(LIGHT))
+            self.wire(LIGHT, undo=True)
+            self.assertEqual(before, snapshot(self.root))
 
     def test_ultimate_writes_nothing(self):
         before = snapshot(self.root)

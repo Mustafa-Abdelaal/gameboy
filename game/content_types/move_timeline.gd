@@ -135,13 +135,18 @@ func _validate_bodies(out: PackedStringArray) -> void:
 		var where := "cue %s at frame %d" % [cue.kind, cue.frame]
 		if cue.who != TimelineCue.Who.TARGET and not TimelineCue.BODY_KINDS.has(cue.kind):
 			out.append("%s: 'who' belongs to %s cues" % [where, ", ".join(TimelineCue.BODY_KINDS)])
-		if not cue.path.is_empty() and not cue.kind in [&"path", &"prop"]:
-			out.append("%s: a path belongs to path and prop cues" % where)
+		if not cue.path.is_empty() and not cue.kind in [&"path", &"prop", &"camera_move"]:
+			out.append("%s: a path belongs to path, prop and camera_move cues" % where)
 		if cue.frames != 0 and cue.kind != &"speed":
 			out.append("%s: 'frames' belongs to speed cues" % where)
 		match cue.kind:
 			&"path":
 				for problem in BodyPath.parse(cue.path).problems:
+					out.append("%s: %s" % [where, problem])
+			&"camera_move":
+				var problems := PackedStringArray()
+				CameraMove.times_of(cue.path, problems)
+				for problem in problems:
 					out.append("%s: %s" % [where, problem])
 			&"speed":
 				if cue.frames <= 0:

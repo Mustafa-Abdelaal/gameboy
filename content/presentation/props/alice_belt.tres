@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://content/presentation/props/alice_belt_ink.tres" id="1_clknx"]
+[ext_resource type="Shader" path="res://game/battle/prop_fx/prop_metal.gdshader" id="2_m1f24"]
+
+[resource]
+render_priority = 0
+next_pass = ExtResource("1_clknx")
+shader = ExtResource("2_m1f24")
+shader_parameter/piece_reach = null
+shader_parameter/piece_rise = null
+shader_parameter/piece_turns = null
+shader_parameter/see_through = null
+shader_parameter/shade = Vector3(0.05, 0.012, 0.004)
+shader_parameter/lit = Vector3(0.24, 0.075, 0.008)
+shader_parameter/bright = Vector3(0.52, 0.22, 0.035)
+shader_parameter/glint = Vector3(1.3, 0.9, 0.4)
+shader_parameter/rim = Vector3(0.3, 0.08, 0.01)
+shader_parameter/hot = Vector3(0.9, 0.4, 0.06)
+shader_parameter/light_from = null
+shader_parameter/shade_until = null
+shader_parameter/bright_from = null
+shader_parameter/glint_from = null
+shader_parameter/rim_from = null

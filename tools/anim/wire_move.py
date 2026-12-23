@@ -15,6 +15,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import camera_pick  # noqa: E402
 import check_form  # noqa: E402
 import find_clip  # noqa: E402
 import plan_move  # noqa: E402
@@ -46,6 +47,13 @@ class Stop(Exception):
 def half(frame):
     """A form frame (60 a second) on the timeline (30 a second), halves rounded toward 0."""
     return int(frame / 2)
+
+
+def prop_frames(verb):
+    """Timeline frames the last line of a prop lasts when it has no end of its own (last_frames in prop_cues.tres)."""
+    block = re.search(r"^last_frames = .*?\{(.*?)\}", read("content/presentation/prop_cues.tres"), re.M | re.S)
+    found = block and re.search(r'&"%s": (\d+)' % verb, block[1])
+    return int(found[1]) if found else 1
 
 
 def num(value):
@@ -317,7 +325,7 @@ def build(cid, moment, head, rows, old_text):
 
     # effects
     missing = []
-    weight = plan_move.WEIGHT.get(main[5], "light")
+    weight = "light"  # x 1: the size and the frames of a V row are what the owner wants, the strength of the hit must not scale them again
     palettes = re.findall(r'&"(\w+)": ExtResource', read("content/presentation/fx_picks.tres").split("palettes = {")[1].split("}")[0])
     for i, v in enumerate(rows["V"]):
         f = span(v)[0]
@@ -347,14 +355,12 @@ def build(cid, moment, head, rows, old_text):
         cue(half(first), "fx_schedule", 0, name=move)
 
     # camera
-    moved = False
+    shot = camera_pick.pick(kind, thrown, rows)
+    if shot["name"] and not ally:
+        cue(shot["frame"], "camera_move", 0, name=shot["name"], path=shot["times"])
     for i, m in enumerate(rows["M"]):
         f, how = span(m)[0], m[2]
-        if how in ("push", "follow") and not moved and not ally and (kind, not thrown) in plan_move.CAMERA:
-            moved = True
-            name = plan_move.CAMERA[(kind, not thrown)]
-            table.add("M", i, WRITTEN, "timeline: %s %s" % (cue(half(f), "camera_move", 0, name=name), name))
-        elif how == "return":
+        if how == "return":
             table.add("M", i, WRITTEN, "timeline: %s idle, last hit" % cue(half(f), "camera_shot", 2, name="idle"))
         elif how == "shake" and any(c["kind"] == "shake" for c in cues):
             table.add("M", i, NOT_NEEDED, "the shake cue of the hit does it")
@@ -362,8 +368,10 @@ def build(cid, moment, head, rows, old_text):
             table.add("M", i, NOT_NEEDED, "the camera stands still by itself")
         elif ally and how in ("push", "follow"):
             table.add("M", i, NOT_NEEDED, "a buff on an ally gets no camera move")
+        elif i in shot["rows"] and shot["rows"][i] is None:
+            table.add("M", i, WRITTEN, "timeline: camera_move at %d, %s (%s)" % (shot["frame"], shot["name"], ", ".join(shot["times"])))
         else:
-            table.add("M", i, NOT_YET, "camera: %s %s (a normal move gets one camera move and no cuts)" % (m[1], how))
+            table.add("M", i, NOT_YET, "camera: %s" % shot["rows"].get(i, "%s %s (a normal move has no cuts)" % (m[1], how)))
 
     # face, hands, props, surroundings, time, loose parts
     for i, r in enumerate(rows["F"]):
@@ -381,6 +389,9 @@ def build(cid, moment, head, rows, old_text):
         for i, r in lines:
             sizes = re.findall(r"\d+(?:\.\d+)?", r[4])[:2]
             path.append(" ".join([num(span(r)[0] / 2), r[2], r[3]] + sizes))
+        begin, end = (f / 2 for f in span(lines[-1][1]))
+        if end - begin > prop_frames(lines[-1][1][2]):    # shorter than the game's own length: a burst of 1 frame cannot be seen
+            path[-1] = path[-1].replace(num(begin), "%s>%s" % (num(begin), num(end)), 1)
         if "prop" in kinds:
             cue(half(span(lines[0][1])[0]), "prop", 0, name=prop, path=path)
         for i, r in lines:
@@ -586,7 +597,23 @@ def unwire(cid, moment, dry=False):
     return 0, out
 
 
-def warnings(cid, moment, name, plan, skin_text):
+def old_hit_times(cid, move, name, skin_text):
+    """Hit times saved for a clip win over the form's. -> (the marks file, its text without the form's own clip,
+    [other clips the skin plays for this move that have saved times])"""
+    path = "content/clip_marks/%s.tres" % cid
+    if not exists(path):
+        return path, None, []
+    text, own = read(path), "custom/" + name
+    played = re.findall(r'"([^"]+)"', dict_get(skin_text, "move_anims", move) or "")
+    other = [clip for clip in played if clip != own and '"%s":' % clip in text]
+    block = re.search(r"^marks = \{\n(.*?)^\}", text, re.M | re.S)
+    if block and '"%s":' % own in block[1]:
+        lines = [x.rstrip(",") for x in block[1].splitlines() if '"%s":' % own not in x]
+        text = text[:block.start(1)] + "".join(x + ",\n" for x in lines[:-1]) + "".join(x + "\n" for x in lines[-1:]) + text[block.end(1):]
+    return path, text, other
+
+
+def warnings(cid, moment, plan):
     out = []
     move = "content/moves/%s_%s.tres" % (cid, moment)
     if not exists(move):
@@ -596,12 +623,6 @@ def warnings(cid, moment, name, plan, skin_text):
         hits = int(found[1]) if found else 1
         if hits != plan["form_hits"]:
             out.append("WARN  the form has %d hit(s), %s has %d. The move's numbers were not touched; tell the owner." % (plan["form_hits"], move, hits))
-    marks = "content/clip_marks/%s.tres" % cid
-    if exists(marks):
-        clips = ["custom/" + name] + re.findall(r'"([^"]+)"', dict_get(skin_text, "move_anims", "%s_%s" % (cid, moment)) or "")
-        for clip in clips:
-            if '"%s"' % clip in read(marks):
-                out.append("WARN  clip_marks: %s has saved hit times for %s. They win over contact_frame. Not edited." % (marks, clip))
     return out
 
 
@@ -631,6 +652,7 @@ def wire(cid, form, dry=False, undo=False):
     plan = build(cid, moment, head, rows, old_text)
     out = [x for x in checked if x.startswith("WARN")]
     skin_text = read(skin) if exists(skin) else ""
+    marks, marks_text, old_clips = old_hit_times(cid, move, name, skin_text)
     written, refused = [], ""
     if ultimate:
         refused = "an ultimate is another skill's work. Nothing was written; WRITTEN below means what a normal timeline would hold."
@@ -638,8 +660,14 @@ def wire(cid, form, dry=False, undo=False):
         refused = "%s is a hand-built timeline with hits_in_turn or fit_clip. It is not replaced." % timeline
     elif not skin_text:
         refused = "no %s." % skin
+    elif old_clips:
+        refused = ("the skin still plays %s for %s, and the hit times saved for it in %s would win over the form's. First put the lines "
+                   "`keep` printed (custom/%s) into %s, then wire again." % (", ".join(old_clips), move, marks, name, skin))
     if not refused:
         files = {timeline: timeline_text(move, plan, old_text)}
+        if marks_text is not None and marks_text != read(marks):
+            files[marks] = marks_text
+            plan["notes"].append("Hit times saved for custom/%s in %s are taken out: the form's own times count." % (name, marks))
         if plan["entries"]:
             files[schedule] = schedule_text(plan, read(schedule) if exists(schedule) else "")
         new_skin, values = skin_lines(skin_text, move, moment, timeline, plan["sounds"])
@@ -658,7 +686,7 @@ def wire(cid, form, dry=False, undo=False):
         out.append("Missing effects: %s" % ", ".join(sorted(set(plan["missing"]))))
     if plan["props"] and "prop" not in known_kinds():
         out.append("Props the game cannot show yet: %s" % ", ".join(plan["props"]))
-    out += ["NOTE  " + x for x in plan["notes"]] + warnings(cid, moment, name, plan, skin_text)
+    out += ["NOTE  " + x for x in plan["notes"]] + warnings(cid, moment, plan)
     if refused:
         out.append("NOT WRITTEN: " + refused)
         return (0 if dry or ultimate else 1), out

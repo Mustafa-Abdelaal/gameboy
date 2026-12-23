@@ -22,6 +22,8 @@ extends Node
 ##
 ## Pose-cover mode: `--cover=1 --scene=... --rehearse=<hero> --rehearse-move=<move>` runs PoseCoverProbe (B24); see tools/check_pose_cover.sh.
 ##
+## Watch mode: `--watch=<out.json> --scene=... --rehearse=<hero> --watch-move=<move>` runs MoveWatchProbe; see tools/anim/watch_move.py.
+##
 ## Pipeline mode: `--pipelines=<frames> [--scene=...]` counts shader pipeline compiles (the
 ## engine's five PIPELINE_COMPILATIONS monitors) every frame for that many frames after the scene
 ## is in, and prints each frame where a count rose, with the effect nodes that appeared that frame
@@ -33,12 +35,14 @@ const DEFAULT_FRAMES := 10
 
 func _ready() -> void:
 	var args := _parse_user_args()
-	if args.has("screenshot") or args.has("clip") or args.has("cover") or args.has("pipelines") or args.has("movie"):
+	if args.has("screenshot") or args.has("clip") or args.has("cover") or args.has("watch") or args.has("pipelines") or args.has("movie"):
 		seed(int(args.get("seed", 1)))  # same random numbers every run (particles, pitch, tilt): same picture
 	if args.has("movie"):
 		_run_movie.call_deferred(args)
 	elif args.has("cover"):
 		_run_cover.call_deferred(args)
+	elif args.has("watch"):
+		_run_watch.call_deferred(args)
 	elif args.has("pipelines"):
 		_run_pipelines.call_deferred(args)
 	elif args.has("clip"):
@@ -276,6 +280,13 @@ func _run_movie(args: Dictionary) -> void:
 ## Used by tools/check_pose_cover.sh (run with `--fixed-fps 30`).
 func _run_cover(args: Dictionary) -> void:
 	var code: int = await PoseCoverProbe.run(get_tree(), args)
+	get_tree().quit(code)
+
+
+# --- Watch mode --------------------------------------------------------------
+
+func _run_watch(args: Dictionary) -> void:
+	var code: int = await MoveWatchProbe.run(get_tree(), args)
 	get_tree().quit(code)
 
 

@@ -39,6 +39,11 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_ult_hole.tres" id="48"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_ult_slash.tres" id="49"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_ult_face.tres" id="50"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/cast_front_follow.tres" id="51"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/lob_shoulder_snap.tres" id="52"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/heavy_low_blast.tres" id="53"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/strike_side.tres" id="54"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/strike_side_heavy.tres" id="55"]
 
 [resource]
 script = ExtResource("1")
@@ -67,6 +72,11 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"welt_ult_slash": ExtResource("49"),
 &"welt_ult_face": ExtResource("50"),
 &"heavy_shot": ExtResource("24"),
+&"cast_front_follow": ExtResource("51"),
+&"lob_shoulder_snap": ExtResource("52"),
+&"heavy_low_blast": ExtResource("53"),
+&"strike_side": ExtResource("54"),
+&"strike_side_heavy": ExtResource("55"),
 &"welt_heavy_shot": ExtResource("45"),
 &"enemy_strike": ExtResource("25"),
 &"stagger_hit": ExtResource("30"),

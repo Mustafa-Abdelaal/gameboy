@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/battle/prop_fx/prop_ink.gdshader" id="1_nuttg"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_nuttg")
+shader_parameter/piece_reach = null
+shader_parameter/piece_rise = null
+shader_parameter/piece_turns = null
+shader_parameter/see_through = null
+shader_parameter/ink = null
+shader_parameter/hot_ink = Vector3(0.028, 0.006, 0.008)
+shader_parameter/pixels = 3.0
+shader_parameter/screen_height = null
+shader_parameter/most = null

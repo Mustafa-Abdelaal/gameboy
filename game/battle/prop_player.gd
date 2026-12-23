@@ -12,6 +12,7 @@ const TINY := 0.001  # tune-ok
 class Prop:
 	var id: int
 	var node: Node3D
+	var own: PropScene  # what the scene wants done differently, or null
 	var anim: AnimationPlayer
 	var meshes: Array[GeometryInstance3D] = []
 	var path: PropPath
@@ -24,6 +25,7 @@ class Prop:
 	var size := 0.0
 	var turned := 0.0  # radians
 	var from := Vector3.ZERO  # where the running flight began
+	var way := Vector3.ZERO  # of the running flight, right now
 
 ## Returns true once the player pressed skip: everything goes.
 var skipped := Callable()
@@ -52,6 +54,7 @@ func launch(scene: PackedScene, path: PropPath, config: PropCueConfig, clock: Ca
 	prop.node = Node3D.new()  # keeps the scene root's own transform
 	add_child(prop.node)
 	prop.node.add_child(scene.instantiate())
+	prop.own = prop.node.get_child(0) as PropScene
 	for mesh in prop.node.find_children("*", "GeometryInstance3D", true, false):
 		prop.meshes.append(mesh as GeometryInstance3D)
 	prop.anim = prop.node.find_child("AnimationPlayer", true, false) as AnimationPlayer
@@ -68,6 +71,16 @@ func launch(scene: PackedScene, path: PropPath, config: PropCueConfig, clock: Ca
 
 func is_running(id: int) -> bool:
 	return _live.any(func(p: Prop) -> bool: return p.id == id)
+
+
+## Where the thing is that flies from `actor` to `target` right now, its +Z along the flight, or null: a ready-made
+## projectile rides on it (FxSchedulePlayer).
+func flying(actor: Node3D, target: Node3D) -> Variant:
+	for prop in _live:
+		if prop.line >= 0 and prop.path.verbs[prop.line] == PropPath.FLY and prop.actor == actor and prop.target == target:
+			return prop.node.global_transform.orthonormalized() if prop.way.is_zero_approx() \
+					else Transform3D(Basis.looking_at(prop.way, Vector3.UP, true), prop.node.global_position)
+	return null
 
 
 func stop() -> void:
@@ -88,22 +101,26 @@ func _advance(prop: Prop, delta: float) -> void:
 		return
 	var path := prop.path
 	var frame: float = prop.clock.call()
-	var line := path.line_at(frame)
+	var line := mini(path.line_at(frame), prop.line + 1)  # one long frame may shorten a line, never jump over it
 	prop.node.visible = line >= 0
 	if line < 0:
 		return
 	if line == prop.line and path.in_hand(line) and prop.actor.time_factor() <= 0.0:
 		return  # a hit-stop holds the hand and what is in it
 	var end := path.end_of(line, prop.config.last_frames)
-	if frame >= end:  # only the last line can be over
+	if line == prop.line and frame >= end:  # only the last line can be over
 		_remove(prop)
 		return
+	if line != prop.line and frame >= end:
+		frame = path.frames[line]  # begun too late: its start still shows, for one picture
 	if line != prop.line and path.verbs[line] == PropPath.FLY:
 		prop.from = _spot(prop, path.places[line - 1], path.sizes_from[line])
 	prop.line = line
 	prop.share = clampf((frame - path.frames[line]) / (end - path.frames[line]), 0.0, 1.0)
-	prop.size = lerpf(path.sizes_from[line], path.sizes_to[line], ease(prop.share, prop.config.size_curve))
-	prop.turned += prop.config.spin_turns.get(path.verbs[line], 0.0) * TAU * delta
+	if prop.own == null or line == 0 or not path.verbs[line] in prop.own.keeps_size:
+		prop.size = lerpf(path.sizes_from[line], path.sizes_to[line], ease(prop.share, prop.config.size_curve))
+	if prop.own == null or not prop.own.turns_itself:
+		prop.turned += prop.config.spin_turns.get(path.verbs[line], 0.0) * TAU * delta
 	_place(prop)
 	_dress(prop, path.verbs[line])
 
@@ -119,7 +136,9 @@ func _where(prop: Prop) -> Vector3:
 	var verb := prop.path.verbs[prop.line]
 	if verb == PropPath.FLY:
 		var to := _spot(prop, prop.path.landing_of(prop.line), prop.size)  # the target may move meanwhile
-		return prop.from.lerp(to, prop.share) + Vector3.UP * config.arc_heights[prop.path.places[prop.line]] * sin(prop.share * PI)
+		var rise := Vector3.UP * config.arc_heights[prop.path.places[prop.line]]
+		prop.way = to - prop.from + rise * PI * cos(prop.share * PI)
+		return prop.from.lerp(to, prop.share) + rise * sin(prop.share * PI)
 	var spot := _spot(prop, prop.path.places[prop.line], prop.size)
 	if verb == &"rattle":
 		var beat: float = prop.clock.call() * config.rattle_rate
@@ -137,8 +156,9 @@ func _spot(prop: Prop, place: StringName, size: float) -> Vector3:
 		&"L_hand":
 			return _hand(prop, config.left_hand_bones, config.left_finger_bones, size)
 		&"between_hands":
+			var ahead := (prop.target.home_position - prop.actor.home_position).normalized()
 			return _hand(prop, config.right_hand_bones, config.right_finger_bones, 0.0).lerp(
-					_hand(prop, config.left_hand_bones, config.left_finger_bones, 0.0), 0.5)  # tune-ok
+					_hand(prop, config.left_hand_bones, config.left_finger_bones, 0.0), 0.5) + ahead * size * config.between_push  # tune-ok
 		&"above_target":
 			return target_feet + Vector3.UP * (_height(prop.target) + config.above_height)
 		&"around_target":
@@ -183,7 +203,9 @@ func _height(view: CombatantView) -> float:
 
 
 func _dress(prop: Prop, verb: StringName) -> void:
-	var gone := prop.share if verb in prop.config.fading_verbs else 0.0
+	# Only its last line makes a thing see-through: what bursts and then fades is still there in between.
+	var last := prop.line == prop.path.verbs.size() - 1
+	var gone := prop.share if last and verb in prop.config.fading_verbs else 0.0
 	for mesh in prop.meshes:
 		if mesh is MeshInstance3D and (mesh as MeshInstance3D).get_active_material(0) is ShaderMaterial:
 			mesh.set_instance_shader_parameter(&"fade", gone)  # our own shaders do it themselves

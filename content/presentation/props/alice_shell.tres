@@ -1,0 +1,36 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://content/presentation/props/alice_ink.tres" id="1_8gvfn"]
+[ext_resource type="Shader" path="res://game/battle/prop_fx/prop_shell.gdshader" id="2_xosc0"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="3_wlmwd"]
+
+[resource]
+render_priority = 0
+next_pass = ExtResource("1_8gvfn")
+shader = ExtResource("2_xosc0")
+shader_parameter/piece_reach = null
+shader_parameter/piece_rise = null
+shader_parameter/piece_turns = null
+shader_parameter/see_through = null
+shader_parameter/shade = null
+shader_parameter/lit = null
+shader_parameter/bright = null
+shader_parameter/gloss = null
+shader_parameter/rim = null
+shader_parameter/seam_cold = null
+shader_parameter/seam_warm = null
+shader_parameter/seam_hot = null
+shader_parameter/light_from = null
+shader_parameter/shade_until = null
+shader_parameter/bright_from = null
+shader_parameter/gloss_from = null
+shader_parameter/rim_from = null
+shader_parameter/seams_round = null
+shader_parameter/seams_level = null
+shader_parameter/seam_width = null
+shader_parameter/seam_opens = null
+shader_parameter/glow_reach = null
+shader_parameter/patches = ExtResource("3_wlmwd")
+shader_parameter/patch_repeat = null
+shader_parameter/patches_from = null
+shader_parameter/patch_flow = null

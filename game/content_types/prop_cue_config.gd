@@ -17,6 +17,8 @@ const SCENES := "res://content/presentation/props"
 ## How far from the hand bone, along the fingers, a held thing's middle is: metres, plus this share of its size.
 @export var hand_reach: float
 @export var hand_size_share: float
+## between_hands: this share of its size further toward the target, so a big thing does not hide the face.
+@export var between_push: float
 @export_group("Places")
 ## above_target: metres over the top of the target's head.
 @export var above_height: float
@@ -40,11 +42,16 @@ const SCENES := "res://content/presentation/props"
 @export var size_curve: float
 ## The verbs during which it also turns see-through.
 @export var fading_verbs: Array[StringName] = []
-## Verb -> how many frames it lasts when it is the last line.
+## Verb -> how many frames it lasts when it is the last line and has no end of its own ("8>30 fade ...").
 @export var last_frames: Dictionary[StringName, int] = {}
 ## An ultimate's dash may arrive later than planned: the thing waits this many frames for the blow, then goes on
 ## without it (a heal has no blow).
 @export var late_frames: int
+@export_group("With an effect")
+## A ready-made projectile whose flight overlaps the thing's flight rides on the thing: this many metres behind it.
+@export var fx_behind: float
+## The layers of such an effect that draw a body of its own: left out, because the thing is the body.
+@export var fx_body_layers: Array[StringName] = []
 @export_group("Limits")
 @export var max_size: float
 @export var max_frames: int
@@ -65,7 +72,7 @@ func validate() -> PackedStringArray:
 	for bones in [right_hand_bones, right_finger_bones, left_hand_bones, left_finger_bones]:
 		if bones.is_empty():
 			out.append("prop cues: each hand needs its hand bones and finger bones")
-	if hand_reach < 0.0 or hand_size_share < 0.0 or above_height < 0.0 or floor_height < 0.0 or behind_distance < 0.0 or behind_height < 0.0:
+	if hand_reach < 0.0 or hand_size_share < 0.0 or between_push < 0.0 or above_height < 0.0 or floor_height < 0.0 or behind_distance < 0.0 or behind_height < 0.0:
 		out.append("prop cues: the distances from hands, floor and bodies must not be negative")
 	if around_share <= 0.0 or around_share > 1.0:
 		out.append("prop cues: around_share must be above 0 and at most 1")
@@ -82,6 +89,8 @@ func validate() -> PackedStringArray:
 		out.append("prop cues: the rattle must not be negative, rattle_rate and size_curve must be above 0")
 	if late_frames < 0 or max_size <= 0.0 or max_frames <= 0:
 		out.append("prop cues: late_frames must not be negative, max_size and max_frames must be above 0")
+	if fx_behind < 0.0:
+		out.append("prop cues: fx_behind must not be negative")
 	return out
 
 

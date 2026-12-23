@@ -105,6 +105,37 @@ func test_a_thrown_thing_leaves_the_hand_and_lands_on_the_blow(timeout := 600000
 		battle.free()
 
 
+## One projectile, not two: the bolt of the move's effects starts with the star's flight and sits just behind it,
+## without a head of its own.
+func test_a_ready_made_projectile_rides_on_the_flying_thing(timeout := 600000) -> void:
+	var effects := _cue(&"fx_schedule", -14, TimelineCue.Scope.MOVE, &"alice_basic")
+	var battle := _battle("heavy", [effects, _prop(THROW)])
+	var over := _fire(battle, "heavy")
+	var config: PropCueConfig = battle.config.prop_cues
+	var seen := {"frames": 0, "far": 0.0, "early": false, "body": false}
+	var known := []
+	await _until(func() -> bool:
+		var bolts: Array = battle._cues.schedule_player._live.filter(func(i: Dictionary) -> bool: return i.has("flight"))
+		# In a late frame the cues make the bolt before the star flies, and this look comes before the players' own
+		# turn in that frame, which puts it on the star before anything is drawn. So a new bolt gets that turn first.
+		if not bolts.is_empty() and not known.has(bolts[0]["holder"]):
+			known.append(bolts[0]["holder"])
+			battle._cues.schedule_player._process(0.0)
+		for p: PropPlayer.Prop in _things(battle):
+			if p.line == 0 and not bolts.is_empty() and p.clock.call() < p.path.frames[1] - 2.0:
+				seen.early = true
+			if p.line == 1 and not bolts.is_empty():
+				seen.frames += 1
+				seen.far = maxf(seen.far, (bolts[0]["holder"] as Node3D).global_position.distance_to(p.node.global_position))
+				var fx := (bolts[0]["holder"] as Node3D).get_child(0) as SceneFx
+				seen.body = fx.look.layers.any(func(l: SceneFxLayer) -> bool: return l.name in config.fx_body_layers)
+		return not over.is_empty())
+	assert_int(seen.frames).is_greater(0)
+	assert_float(seen.far).is_less(config.fx_behind + SAME)
+	assert_bool(seen.early).is_false()
+	assert_bool(seen.body).is_false()
+
+
 ## The star, the small bolt and the hit burst meet in one spot, on a body of any height.
 func test_a_flight_ends_where_the_ready_made_effects_hit(timeout := 600000) -> void:
 	var battle := _battle("heavy", [])

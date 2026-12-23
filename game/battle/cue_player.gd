@@ -666,8 +666,35 @@ func _new_schedule_player() -> FxSchedulePlayer:
 	player.height_of = _height_of
 	player.flash_strength = func() -> float:
 		return 1.0 if SaveStore.flashes_on() else _b.fx._soft_strength()
+	player.thing_flights = _thing_flights
+	player.thing_spot = func(from: Node3D, to: Node3D) -> Variant: return prop_player.flying(from, to)
+	player.thing_held = _held_thing
 	add_child(player)
 	return player
+
+
+## Where the thing in `who`'s hands is, null = none.
+func _held_thing(who: Node3D) -> Variant:
+	for prop in prop_player._live:
+		if prop.actor == who and prop.line >= 0 and prop.path.in_hand(prop.line):
+			return prop.node.global_transform
+	return null
+
+
+## When the things of this move's `prop` cues fly: start and end in seconds from the blow.
+func _thing_flights() -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	var config: PropCueConfig = _b.config.prop_cues if _b.get("config") != null else null
+	if _tl == null or config == null:
+		return out
+	for cue in _tl.cues:
+		if cue.kind != &"prop":
+			continue
+		var path := PropPath.parse(cue.path)
+		for i in path.frames.size() if path.problems.is_empty() else 0:
+			if path.verbs[i] == PropPath.FLY:
+				out.append(Vector2(path.frames[i], path.end_of(i, config.last_frames)) / float(_tl.fps))
+	return out
 
 
 func _height_of(who: Node3D) -> float:
@@ -705,6 +732,7 @@ func _start_schedule(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, ta
 	if player.is_playing():  # another schedule of this move runs: this one gets its own player
 		player = _new_schedule_player()
 		_extra_schedule_players.append(player)
+	player.thing_config = _b.config.prop_cues if _b.get("config") != null else null
 	player.play(schedule, actor, target, _enemy_views(ev), _b._camera, arena, _contact_in(cue, ev))
 	if not player.is_playing():
 		return
@@ -797,7 +825,8 @@ func _clip_cue(cue: TimelineCue, ev: BattleEvent, actor: CombatantView) -> void:
 		_b._director.play_track(track, actor.model_frame(), actor.clip_position.bind(cue.name), actor.set_clip_offset)
 
 
-## Plays the rig's move `cue.name` on the camera, aimed like a camera_shot cue. An unknown name warns once and is
+## Plays the rig's move `cue.name` on the camera, aimed like a camera_shot cue and stretched to the times the cue
+## gives in `path` (CameraMove.timed). An unknown name warns once and is
 ## skipped. While a recorded camera plays the move waits for its end (the latest one wins), so a track that
 ## stops early (CameraTrack.end_frame) hands over to the timeline's own camera even when the clip runs late.
 func _camera_move(cue: TimelineCue, ev: BattleEvent) -> void:
@@ -814,7 +843,7 @@ func _camera_move(cue: TimelineCue, ev: BattleEvent) -> void:
 		return
 	if move.heroes_only and not ev.source.is_party():
 		return  # the camera stays on the enemy turn shot
-	_b._director.play_move(move, ev.source, _action, ev.target if ev.target != ev.source else null)
+	_b._director.play_move(move.timed(CameraMove.times_of(cue.path)), ev.source, _action, ev.target if ev.target != ev.source else null)
 
 
 ## The tier a hit-stop or shake cue uses: the cue's own, else the hit's.

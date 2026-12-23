@@ -21,12 +21,18 @@ enum Path { LINE, ORBIT }
 @export var look_height: float
 ## 0 = look at the anchor, 1 = look at the look_at point.
 @export var look_share: float
+## Metres (scaled like `back`) the look point stands further toward the look_at point. Unlike look_share it does
+## not change with the distance between the fighters, so a close view of the hero is framed alike in every slot.
+@export var look_ahead := 0.0
 ## Camera tilt in degrees (positive = clockwise on screen).
 @export var roll_degrees: float
 @export var fov: float
 @export var path: Path
 ## How the leg from the previous key to this one is eased.
 @export var ease: CameraShot.Ease
+## On: the leg into this key turns the view at an even pace. Off: the look point slides in a straight line,
+## which spins the picture whenever that line passes close to the camera.
+@export var even_turn := false
 ## Whose height scales back, side, height and look_height (CameraRig.size_scale).
 @export var size_from: CameraShot.SizeFrom = CameraShot.SizeFrom.NONE
 ## On: an ACTOR or TARGET anchor or look_at is that unit's head bone instead of its feet, followed
@@ -43,7 +49,9 @@ func pose_for(anchor_point: Vector3, look_point: Vector3, facing: Vector3, size 
 	if flat.length() <= 0.001:  # tune-ok
 		toward = anchor_point + facing
 	var pos := BattleCamera.camera_position(anchor_point, toward, back * size, side * size, height * size)
-	var look := anchor_point.lerp(look_point, look_share) + Vector3.UP * look_height * size
+	var ahead := toward - anchor_point
+	ahead.y = 0.0
+	var look := anchor_point.lerp(look_point, look_share) + ahead.normalized() * look_ahead * size + Vector3.UP * look_height * size
 	return CameraPose.make(pos, look, roll_degrees, fov)
 
 

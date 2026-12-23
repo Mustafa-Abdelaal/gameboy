@@ -2,8 +2,9 @@ class_name PropPath
 extends RefCounted
 ## What a `prop` cue's thing does (TimelineCue.path), read from its text lines. A line is one thing it does:
 ##   "<frame> <verb> <where> <size from> [<size to>]"      e.g. "-11.5 appear R_hand 0.03 0.12"
-## Frames count from the hit (0), 30 a second; halves are allowed. A line lasts until the next one begins; how
-## long the last one lasts is in PropCueConfig.last_frames. Sizes are the thing's width in metres.
+## Frames count from the hit (0), 30 a second; halves are allowed. A line lasts until the next one begins. The last
+## one may say when it ends ("8>30 fade on_target 0.6 0"), else it lasts PropCueConfig.last_frames. Sizes are the
+## thing's width in metres.
 ## `where` is a place, for `fly` a way through the air. A flight starts where the line before it left the thing
 ## and lands at the place of the line after it, or in the target's chest when it is the last.
 
@@ -18,6 +19,7 @@ const WAYS: Array[StringName] = [&"straight", &"low_arc", &"high_arc"]
 enum Word { FRAME, VERB, WHERE, FROM, TO, TOO_MANY }
 
 var frames := PackedFloat32Array()
+var last_end := INF  # the last line's own end, INF = it has none
 var verbs: Array[StringName] = []
 var places: Array[StringName] = []
 var sizes_from := PackedFloat32Array()
@@ -44,10 +46,12 @@ func line_at(frame: float) -> int:
 	return found
 
 
-## The frame line `i` ends at. A last flight before the hit ends on the hit.
+## The frame line `i` ends at. A last flight before the hit without an end of its own ends on the hit.
 func end_of(i: int, last_frames: Dictionary[StringName, int]) -> float:
 	if i + 1 < frames.size():
 		return frames[i + 1]
+	if last_end < INF:
+		return last_end
 	if verbs[i] == FLY and frames[i] < 0.0:
 		return 0.0
 	return frames[i] + last_frames.get(verbs[i], 1)
@@ -67,10 +71,17 @@ func _read(line: String) -> void:
 	if words.size() <= Word.FROM or words.size() > Word.TOO_MANY:
 		problems.append("prop line \"%s\" must be: frame, verb, where, size, and a second size if it changes, like \"-11 appear R_hand 0.03 0.12\"" % line)
 		return
-	if not words[Word.FRAME].is_valid_float():
+	var span := words[Word.FRAME].split(">")
+	if span.size() > 2 or not span[0].is_valid_float() or not span[-1].is_valid_float():  # start and end # tune-ok
 		problems.append("prop line \"%s\" must start with a frame number counted from the hit, like -11 or -11.5" % line)
 		return
-	var frame := words[Word.FRAME].to_float()
+	var frame := span[0].to_float()
+	if last_end < INF:
+		problems.append("prop line \"%s\": only the last line may have an end, the others last until the next one begins" % line)
+	if span.size() > 1:
+		last_end = span[1].to_float()
+		if last_end <= frame:
+			problems.append("prop line \"%s\" must end later than it starts" % line)
 	if not frames.is_empty() and frame <= frames[-1]:
 		problems.append("prop line \"%s\": its frame must be later than the %s of the line before" % [line, frames[-1]])
 	var verb := StringName(words[Word.VERB])

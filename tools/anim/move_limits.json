@@ -92,6 +92,22 @@
   "floor_m": 0.05,
   "torso_radius": 0.08, "inside_s": 0.2, "inside_fix_deg": 8
  },
+ "watch": {
+  "from": "watch_move.py: what the battle camera shows. Camera limits: F02-cinematic-camera.md, measured on Star Rail attacks and ultimates (their hero shots stand 0 to 71 degrees from the front). Pixels are for a picture 1080 high. Lengths are for a body 1.7 m tall",
+  "behind_deg": 110, "front_deg": 60, "seen_share": 0.6, "face_deg": 85, "face_share": 0.5,
+  "edge": 0.97, "hand_m": 0.18, "hand_px": 24, "head_m": 0.22, "head_px": 40, "enemy_px": 260, "tall": 1.7,
+  "torso_radius": 0.13, "head_radius": 0.14, "arm_radius": 0.05, "leg_radius": 0.08, "own_hand": 0.2, "cover_share": 0.34,
+  "speed_ms": 30, "turn_deg": 20, "fov_deg": 6, "roll_deg": 17, "flight_share": 0.8,
+  "home_m": 0.35, "home_deg": 4, "cells": 16,
+  "asks_from": "what the shot word of the first M row that moves the camera asks to be seen (see), and how tall the head must be when the face is asked for (head_px). face_words in that row also ask for the face. three_quarter: degrees from the hero's front, owner's order 2026-12-24",
+  "asks": {"hand": {"see": ["side", "hand"], "head_px": 170}, "face": {"see": ["side", "face", "mouth"], "head_px": 170},
+   "low_wide": {"see": ["side", "hand"], "head_px": 80}, "wide": {"see": ["side"], "head_px": 60}, "shoulder": {"see": ["hand"]},
+   "target": {"see": []}, "neutral": {"see": []}, "behind": {"see": []}, "high": {"see": []}},
+  "face_words": ["front", "face", "smile", "mouth"], "three_quarter": [35, 55],
+  "body_edge": 0.97, "skin_m": 0.05, "seen_part": 0.5, "mouth_out": 0.09, "mouth_up": 0.03, "mouth_m": 0.06, "mouth_frames": 1,
+  "after_from": "timeline frames shown after the hit when a move has no form: the slowest camera is home by then", "after": 45,
+  "calibrated": "asked without a form: 9 older hero moves (Welt, Saber, Archer, Mydei), all still on cameras from behind (153 to 167 degrees). Yes: front or side 0, hand 6, face 0, enemy large enough 2, enemy not covered 9, no jump 5 (the others 42 to 50 m/s), home 7 (the other 2 ended too early: see after)"
+ },
  "check": {
   "from": "body jumps, shaking, repeated pictures and foot rules: E04 quality_checks.py. Calibrated again with tools/anim/_test/calibrate_move_checks.py",
   "spike_sum_deg": 16, "spike_ratio": 8, "snap_deg": 8, "snap_ratio": 10, "calm_deg": 12, "calm_window": 6, "calm_share": 0.5,

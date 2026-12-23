@@ -16,6 +16,7 @@ var style_count := 0
 var status_count := 0
 var enemies: Array[StringName] = []
 var kept: Dictionary = {}  # Material -> true
+var props: Array[PackedScene] = []  # the things of prop cues: held, so the first throw does not read them from disk
 
 
 ## Headless draws nothing, so there is nothing to compile.
@@ -68,6 +69,7 @@ func run(battle: Node) -> void:
 		fx.warming = true
 		add_child(fx)
 		fx.global_position = chest
+	_draw_props(chest)
 
 	var hero := Node3D.new()
 	var boss := Node3D.new()
@@ -109,8 +111,23 @@ func run(battle: Node) -> void:
 	_keep(self)
 	for child in get_children():
 		child.queue_free()
-	print("shader warm-up: %d named effects, %d hit styles, %d status effects, later enemies %s, %d materials kept, %d frames" % [
-			named_effects.size(), style_count, status_count, enemies, kept.size(), frames])
+	print("shader warm-up: %d named effects, %d props, %d hit styles, %d status effects, later enemies %s, %d materials kept, %d frames" % [
+			named_effects.size(), props.size(), style_count, status_count, enemies, kept.size(), frames])
+
+
+## Every thing a prop cue can show, with all of its parts visible (some wait hidden for their verb).
+func _draw_props(at: Vector3) -> void:
+	props.clear()
+	for file in ResourceLoader.list_directory(PropCueConfig.SCENES):
+		if file.get_extension() != "tscn":
+			continue
+		var scene: PackedScene = load(PropCueConfig.SCENES.path_join(file))
+		props.append(scene)
+		var thing: Node3D = scene.instantiate()
+		for part: Node3D in thing.find_children("*", "Node3D", true, false):
+			part.visible = true
+		add_child(thing)
+		thing.global_position = at
 
 
 ## A view of every enemy that is not on screen yet (later waves, the boss, its summons); their skins'

@@ -7,12 +7,14 @@
                                               (--pick 2=3: for beat 2 use clip 3; --pick 2=recipe; --force: write over)
   move.sh <id> try <Name> --moment <moment>   check and picture it; writes only in pipeline/<id>/work/
   move.sh <id> keep <Name>                    put the tried clip into the character's library
+  move.sh <id> bring <hero>/<Clip>            copy another hero's clip onto this body, as `find` asks
   move.sh <id> reindex                        let `find` know the clips this character has kept
 
 <Name> is pipeline/<id>/recipes/<Name>.json (a recipe) or <Name>.move.json (parts joined together).
 Exit code: 0 PASS, 1 FAIL, 2 could not run.
 """
 import argparse
+import glob
 import hashlib
 import json
 import os
@@ -22,6 +24,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import camera_pick  # noqa: E402
 import check_form  # noqa: E402
 import find_clip  # noqa: E402
 import index_own  # noqa: E402
@@ -29,6 +32,7 @@ import lint_recipe  # noqa: E402
 import move_checks  # noqa: E402
 import move_look  # noqa: E402
 import plan_move  # noqa: E402
+import wire_move  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MIN_FREE_MB = 2000
@@ -239,23 +243,71 @@ def hand_span(recipes, spans, fastest):
     return None
 
 
-def pictures(cid, name, lib, work, fastest, length, hand=None):
+def body_height(cid):
+    """The hero's height in metres as the battle's camera uses it, or None."""
+    model = "res://assets/characters/%s/%s_model.tscn" % (cid, cid)
+    for path in glob.glob(os.path.join(ROOT, "content/body_profiles/*.tres")):
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        tall = re.search(r"^height = ([\d.]+)", text, re.M)
+        if tall and 'model_scene = "%s"' % model in text:
+            return float(tall[1])
+    return None
+
+
+def battle_camera(cid, name, where):
+    """-> (the sheet.gd args for what the battle's camera sees, words for it), or ([], None) for a move without a form.
+    A move the game already plays: the camera move in its timeline. Else the one `wire` would choose."""
+    if not os.path.isfile(os.path.join(ROOT, "pipeline", cid, "forms", name + ".form.md")):
+        return [], None
+    head, rows, _ = load_form(cid, name)
+    kind = "light" if head.get("KIND") == "followup" else head.get("KIND")
+    if not rows or kind not in ("basic", "light", "heavy"):
+        return [], None
+    slot = "%s_%s" % (cid, kind)
+    skin, timeline = "content/skins/%s_default.tres" % cid, "content/presentation/timelines/%s.tres" % slot
+    cues = []
+    if os.path.isfile(os.path.join(ROOT, timeline)) and os.path.isfile(os.path.join(ROOT, skin)):
+        cues = wire_move.old_cues(wire_move.read(timeline))
+        if "custom/%s\"" % name not in (wire_move.dict_get(wire_move.read(skin), "move_anims", slot) or ""):
+            cues = [c for c in cues if c["kind"] == '&"travel"']    # another clip plays there now; `wire` keeps its run to the enemy
+    wired = next((c for c in cues if c["kind"] == '&"camera_move"'), None)
+    if wired:
+        shot = dict(name=wired["name"].strip('&"'), frame=int(wired.get("frame", 0)), times=re.findall(r'"([^"]+)"', wired.get("path", "")))
+        words = "the camera move %s, as wired" % shot["name"]
+    else:
+        limbs = check_form.LIST["lead"]
+        shot = camera_pick.pick(kind, all(c[1] not in limbs for c in rows["C"] if c[3] in ("hit", "give")), rows)
+        words = "the camera move %s, which wire will choose" % shot["name"] if shot["name"] else "the resting view: no camera move fits the M rows"
+    sec = lambda frame: where.sec(frame * 2)    # timeline frames (30 a second, 0 = the hit) to seconds of the clip
+    out = ["--cam-move=" + (shot["name"] or ""), "--cam-times=" + ",".join(shot["times"]), "--cam-start=%.3f" % (sec(shot["frame"]) if shot["name"] else 0)]
+    run = next((c for c in cues if c["kind"] == '&"travel"'), None)
+    if run:
+        out.append("--cam-dash=%.3f,%.3f,%s" % (sec(int(run.get("frame", 0))), sec(0), run.get("distance", "0")))
+    tall = body_height(cid)
+    return out + (["--cam-height=%g" % tall] if tall else []), words
+
+
+def pictures(cid, name, lib, work, fastest, length, hand=None, camera=()):
+    """-> (whole move, fastest part, its start and end, the hand or None, where the battle's camera stands or None)"""
     full = os.path.join(work, name + "_full.png")
     zoom = os.path.join(work, name + "_fast.png")
     lo = max(0.0, min(fastest - 0.25, length - 0.4))
     close = os.path.join(work, name + "_hand.png")
     more = ["--out3=" + close, "--focus3=" + hand[0], "--from3=%.2f" % hand[1], "--to3=%.2f" % hand[2]] if hand else []
-    for path in (full, zoom, close):
+    stands = os.path.join(work, "camera.json")
+    more += [*camera, "--cam-out=" + stands] if camera else []
+    for path in (full, zoom, close, stands):
         if os.path.exists(path):
             os.remove(path)
     # both pictures in one Godot start: loading the hero is the slow part
     p = subprocess.run([os.path.join(ROOT, "tools/anim/sheet.sh"), "assets/characters/%s/%s_model.tscn" % (cid, cid),
-                        os.path.relpath(lib, ROOT), name, os.path.relpath(full, ROOT), str(12 if length > 2.0 else 8), "front,side,three",
+                        os.path.relpath(lib, ROOT), name, os.path.relpath(full, ROOT), str(12 if length > 2.0 else 8), "front,side," + ("battle" if camera else "three"),
                         "--out2=" + zoom, "--frames2=8", "--from2=%.2f" % lo, "--to2=%.2f" % min(length, lo + 0.4), *more],
                        cwd=ROOT, capture_output=True, text=True, errors="replace", timeout=600)
-    if not (os.path.exists(full) and os.path.exists(zoom) and (not hand or os.path.exists(close))):
+    if not (os.path.exists(full) and os.path.exists(zoom) and (not hand or os.path.exists(close)) and (not camera or os.path.exists(stands))):
         raise Stop("no picture was made: %s" % " | ".join((p.stdout + p.stderr).splitlines()[-4:]))
-    return full, zoom, lo, min(length, lo + 0.4), close if hand else None
+    return full, zoom, lo, min(length, lo + 0.4), close if hand else None, read_json(stands)["at"] if camera else None
 
 
 def report(name, problems):
@@ -312,6 +364,45 @@ def do_form(cid, command, path, picks, force):
     code, out = plan_move.plan(cid, name, head, rows, picks, force, other_entries(cid, name))
     print("\n".join(out))
     return code
+
+
+def bring_name(cid, clip):
+    """The name another hero's clip gets on this body. Stop when it cannot or need not be brought."""
+    if clip not in {e["id"] for e in find_clip.load_index()} or clip.split("/")[0] == cid:
+        raise Stop("%s is not a clip of another hero that `find` knows. Copy the name from `find`, like hero/Clip." % (clip or "(no name)"))
+    if not find_clip.has_library(clip):
+        raise Stop("%s is not in the project, only its numbers are." % clip)
+    name = find_clip.brought_name(clip)
+    path = os.path.join(ROOT, "pipeline", cid, "clips.json")
+    if os.path.isfile(path) and name in read_json(path)["clips"]:
+        raise Stop("imported/%s is already there. Use it." % name)
+    return name
+
+
+def do_bring(cid, clip):
+    name = bring_name(cid, clip)
+    hero, source = clip.split("/", 1)
+    folder = "res://assets/characters/%s/%s" % (hero, hero)
+    glb = "pipeline/%s/work/shared/%s__%s.glb" % (cid, hero, source)
+    full = os.path.join(ROOT, glb)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    if os.path.exists(full):
+        os.remove(full)
+    check_memory()
+    code, out = godot("export_clip.gd", "--model=%s_model.tscn" % folder, "--lib=%s_imported.res" % folder, "--clip=" + source, "--out=res://" + glb)
+    if code or not os.path.exists(full):
+        raise Stop("%s could not be written to a file: %s" % (clip, " | ".join(out.splitlines()[-3:])))
+    check_memory()
+    p = subprocess.run([os.path.join(ROOT, "tools/anim/import_clip.sh"), cid, glb, "--name", name, "--fit-body", "--fingers", "--source-profile", hero],
+                       cwd=ROOT, capture_output=True, text=True, errors="replace", timeout=600)
+    if p.returncode or name not in find_clip.own_clips(cid)[1]:
+        raise Stop("%s did not go onto this body: %s" % (clip, " | ".join((p.stdout + p.stderr).splitlines()[-3:])))
+    try:
+        do_reindex(cid)
+    except Stop as e:    # only the kept clips: `find` already knows the new one
+        print("NOTE  reindex: %s" % e)
+    print("BROUGHT imported/%s" % name)
+    return 0
 
 
 def do_reindex(cid):
@@ -378,13 +469,14 @@ def do_try(cid, name, moment, work):
     where, contacts = where_of(cid, name, spans)
     found, poses = move_checks.motion_checks(motion, moment, where, contacts, move["parts"])
     problems += found
+    hand = hand_span(recipes, spans, fastest)
+    camera, seen_by = battle_camera(cid, name, where)
+    full, zoom, lo, hi, close, stands = pictures(cid, name, lib, work, fastest, length, hand, camera)
     answered, found = move_look.answers(motion, moment, move_look.Files(
         move, "pipeline/%s/recipes/%s.move.json" % (cid, name), {k: (os.path.relpath(v, ROOT), read_json(v)) for k, v in recipes.items()}, where),
-        *idle_and_weapon(cid, name))
+        *idle_and_weapon(cid, name), cameras=stands)
     problems += found
     qa(cid, name, lib, spans, problems)
-    hand = hand_span(recipes, spans, fastest)
-    full, zoom, lo, hi, close = pictures(cid, name, lib, work, fastest, length, hand)
     ok = report(name, problems)
     print("\n".join(answered))
     if poses:
@@ -393,7 +485,10 @@ def do_try(cid, name, moment, work):
         planned = (where.beats[-1]["b"] - where.first) / 60.0
         if abs(length - planned) > planned * 0.1:
             print("  The form asks for %.2f s, this is %.2f s. Fix: change 'to' of the last part." % (planned, length))
-    print("Took %.0f s. Length %.2f s. Open ALL pictures with Read (rows: front, side, the battle's view):" % (time.time() - began, length))
+    print("Took %.0f s. Length %.2f s. Open ALL pictures with Read (rows: front, side, %s):" % (
+        time.time() - began, length, "what the player sees in the battle with the hero enlarged below it" if camera else "from the front and a little aside"))
+    if camera:
+        print("  third row: " + seen_by)
     print("  whole move:            " + full)
     print("  fastest part %.2f-%.2f: %s" % (lo, hi, zoom))
     if close:
@@ -447,7 +542,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="tools/anim/move.sh", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("id")
-    p.add_argument("command", choices=("form", "find", "plan", "try", "keep", "reindex"))
+    p.add_argument("command", choices=("form", "find", "plan", "try", "keep", "bring", "reindex"))
     p.add_argument("name", nargs="?", default="")
     p.add_argument("--moment", help=", ".join(lint_recipe.MOMENTS) + "; followup counts as light")
     p.add_argument("--pick", action="append", default=[], metavar="BEAT=CLIP")
@@ -463,10 +558,12 @@ def main(argv=None):
                 raise Stop("--pick is written like 2=3 (beat 2, clip 3 of find) or 2=recipe.")
             picks = {int(x.split("=")[0]): x.split("=")[1] if x.endswith("recipe") else int(x.split("=")[1]) for x in a.pick}
             return do_form(a.id, a.command, a.name, picks, a.force)
-        if a.command != "reindex" and not re.fullmatch(r"\w+", a.name):
+        if a.command not in ("bring", "reindex") and not re.fullmatch(r"\w+", a.name):
             raise Stop("Name is letters, numbers, _ (no .json).")
         if not os.path.isfile(os.path.join(ROOT, "assets/characters", a.id, a.id + "_model.tscn")):
             raise Stop("no assets/characters/%s/%s_model.tscn: the character has not been imported." % (a.id, a.id))
+        if a.command == "bring":
+            return do_bring(a.id, a.name)
         if a.command == "reindex":
             return do_reindex(a.id)
         work = os.path.join(ROOT, "pipeline", a.id, "work", "try", a.name)
@@ -478,7 +575,7 @@ def main(argv=None):
             raise Stop("try needs --moment, one of: %s" % ", ".join(lint_recipe.MOMENTS))
         return do_try(a.id, a.name, moment, work)
     except (Stop, subprocess.TimeoutExpired) as e:
-        print("FAIL  %s: %s" % (a.name or a.command, e))
+        print("FAILED %s" % e if a.command == "bring" else "FAIL  %s: %s" % (a.name or a.command, e))
         return 2
 
 

@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="CameraMove" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/camera_key.gd" id="2"]
+
+[sub_resource type="Resource" id="key_0"]
+script = ExtResource("2")
+frame = 12
+anchor = 0
+look_at = 1
+back = 0.6
+side = 2.45
+height = 1.45
+look_height = 1.25
+look_share = 0.07
+roll_degrees = 1.0
+fov = 44.0
+path = 1
+ease = 5
+even_turn = true
+size_from = 1
+
+[sub_resource type="Resource" id="key_1"]
+script = ExtResource("2")
+frame = 23
+anchor = 0
+look_at = 1
+back = 0.45
+side = 2.1
+height = 1.4
+look_height = 1.25
+look_share = 0.07
+roll_degrees = 1.0
+fov = 42.0
+path = 0
+ease = 5
+even_turn = true
+size_from = 1
+
+[sub_resource type="Resource" id="key_2"]
+script = ExtResource("2")
+frame = 29
+anchor = 0
+look_at = 1
+back = 1.6
+side = 2.3
+height = 1.35
+look_height = 1.75
+look_share = 0.4
+roll_degrees = 1.0
+fov = 36.0
+path = 0
+ease = 5
+even_turn = true
+size_from = 1
+
+[sub_resource type="Resource" id="key_3"]
+script = ExtResource("2")
+frame = 35
+anchor = 0
+look_at = 1
+back = 0.6
+side = 2.3
+height = 1.45
+look_height = 1.05
+look_share = 0.8
+roll_degrees = 1.0
+fov = 25.0
+path = 0
+ease = 2
+even_turn = true
+size_from = 1
+
+[sub_resource type="Resource" id="key_4"]
+script = ExtResource("2")
+frame = 43
+anchor = 0
+look_at = 1
+back = 0.5
+side = 2.3
+height = 1.45
+look_height = 1.05
+look_share = 0.8
+roll_degrees = 1.0
+fov = 24.5
+path = 0
+ease = 5
+even_turn = true
+size_from = 1
+
+[resource]
+script = ExtResource("1")
+fps = 30
+keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4")])
+marks = Dictionary[StringName, int]({
+&"release": 23,
+&"hit": 35,
+&"home": 43
+})
+return_shot = &""
+heroes_only = true

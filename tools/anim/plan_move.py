@@ -9,6 +9,7 @@ import math
 import os
 import re
 
+import camera_pick
 import find_clip as fc
 
 J = fc.LIMITS["join"]
@@ -483,10 +484,7 @@ def recipe_text(r):
 
 # --- frames for effects, sound and camera ---
 
-CAMERA = {("basic", True): "basic_strike", ("light", True): "light_strike", ("followup", True): "light_strike", ("heavy", True): "heavy_strike",
-          ("basic", False): "light_shot", ("light", False): "light_shot", ("followup", False): "light_shot", ("heavy", False): "heavy_shot"}
 LEVEL = {"L1": "light", "L2": "heavy", "L3": "ultimate", "L4": "ultimate"}
-WEIGHT = {"L1": "light", "L2": "heavy", "L3": "finisher", "L4": "finisher"}
 OLD_WORDS = (("glitter", "embers"), ("projectile", "bolt_small"), ("charge_gather", "charge_gather"), ("slash_arc", "slash_arc"), ("blunt_hit", "hit_blunt"))
 
 
@@ -539,25 +537,22 @@ def cues(head, rows):
         else:
             tier = LEVEL.get(c[5])
             out.append((f, "number, sfx" + (", flash, hitstop, shake" if c[3] == "hit" else ""), ('tier = &"%s". ' % tier if tier else "") + "Sound: " + c[8]))
-    level = next((c[5] for c in hits if int(c[0]) == 0), "L1")
     for v in rows["V"]:
         f = int(v[0].split(">")[0])
         name, there = preset(v[1], thrown)
         at = "contact" if f == 0 or name in ("bolt_small", "glint") else "contact%+d" % f
         if there:
-            out.append((f, "effect " + name, 'in the schedule file: at = "%s", weight = &"%s"  (%s)' % (at, WEIGHT.get(level, "light"), v[1])))
+            out.append((f, "effect " + name, 'in the schedule file: at = "%s", weight = &"light"  (%s)' % (at, v[1])))
         else:
             out.append((f, "effect missing", "%s  (%s)" % (name or "no shelf name for this row", v[1])))
-    moved = False
-    for m in rows["M"]:
-        f = int(m[0].split(">")[0])
-        if m[2] in ("push", "follow") and not moved and (kind, not thrown) in CAMERA:
-            moved = True
-            out.append((f, "camera_move", 'name = &"%s"' % CAMERA[(kind, not thrown)]))
-        elif m[2] == "return":
-            out.append((f, "camera_shot", 'name = &"idle", scope 2'))
-        else:
-            code.append("M %s: %s %s" % (m[0], m[1], m[2]))
+    shot = camera_pick.pick(kind, thrown, rows)
+    if shot["name"]:
+        out.append((2 * shot["frame"], "camera_move", 'name = &"%s", path = %s' % (shot["name"], json.dumps(shot["times"]))))
+    for i, m in enumerate(rows["M"]):
+        if m[2] == "return":
+            out.append((int(m[0].split(">")[0]), "camera_shot", 'name = &"idle", scope 2'))
+        elif shot["rows"].get(i, "") is not None:
+            code.append("M %s: %s" % (m[0], shot["rows"].get(i, "%s %s" % (m[1], m[2]))))
     for lane, what in (("F", "face"), ("P", "prop"), ("W", "surroundings"), ("T", "time"), ("D", "cloth and hair")):
         if rows[lane]:
             code.append("%s rows (%s): %s" % (lane, what, "; ".join(r[0] for r in rows[lane])))

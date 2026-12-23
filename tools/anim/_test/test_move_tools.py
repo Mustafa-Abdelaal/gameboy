@@ -1,13 +1,17 @@
 """Rules of form, find, plan and try that need no Godot. Run: python3 tools/anim/_test/test_move_tools.py"""
+import contextlib
+import io
 import math
 import os
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import check_form  # noqa: E402
 import find_clip as fc  # noqa: E402
 import lint_recipe  # noqa: E402
+import move  # noqa: E402
 import move_checks as mc  # noqa: E402
 import move_look as ml  # noqa: E402
 import plan_move as pm  # noqa: E402
@@ -252,6 +256,13 @@ class Look(unittest.TestCase):
         put(m, "RightLowerArm", (-0.35, 1.25, 0.2))
         self.assertEqual(ml.face_covered(m)[0], 0.0)
 
+    def test_the_battles_own_camera_counts_when_it_is_known(self):
+        m = stand()
+        put(m, "RightHand", (0, 1.55, 0.3))
+        self.assertEqual(ml.covers_face(m, 0, "battle", [[0, 1.6, 4]] * 60), "Right")
+        self.assertIsNone(ml.covers_face(m, 0, "battle", [[0, 1.6, -4]] * 60))
+        self.assertEqual(ml.covers_face(m, 0, "front", [[0, 1.6, -4]] * 60), "Right")    # the front view stays the front
+
     def test_finger_tips_are_used_when_the_model_has_them(self):
         m = stand()
         m["tips"] = {"Right": [[0, 1.57, 0.2]] * 60}
@@ -293,6 +304,75 @@ class Hands(unittest.TestCase):
     def test_named_hands(self):
         self.assertNotIn("hand_shape", self.lint("open"))
         self.assertIn("FAIL", self.lint("banana"))
+
+
+
+class BattleCamera(unittest.TestCase):
+    """Which camera the third row of the try pictures gets."""
+    def args(self, name, cid="alice"):
+        got, words = move.battle_camera(cid, name, move.where_of(cid, name, [])[0])
+        return dict(x[2:].split("=", 1) for x in got), words
+
+    def test_a_move_that_is_not_wired_gets_what_wire_would_choose(self):
+        got, words = self.args("Alice_Heavy_TooMuchPowder")
+        self.assertEqual((got["cam-move"], got["cam-times"]), ("heavy_low_blast", "release 26,hit 33,home 58"))
+        self.assertIn("wire will choose", words)
+        self.assertEqual(got["cam-height"], "1.956")
+
+    def test_a_wired_move_gets_the_camera_of_its_timeline(self):
+        got, words = self.args("Alice_Basic_TinySpark")
+        self.assertEqual((got["cam-move"], got["cam-start"]), ("cast_front_follow", "0.000"))
+        self.assertIn("as wired", words)
+
+    def test_a_move_without_a_form_keeps_the_old_view(self):
+        self.assertEqual(move.battle_camera("alice", "No_Such_Form", None), ([], None))
+
+
+class Bring(unittest.TestCase):
+    """move.sh <id> bring <hero>/<Clip>: what it refuses, before any Godot run."""
+
+    def setUp(self):
+        known = {e["id"] for e in fc.load_index()}
+        self.mine = fc.own_clips("alice")[1]
+        self.new = next(c for c in sorted(known) if c.split("/")[0] != "alice" and fc.has_library(c) and fc.brought_name(c) not in self.mine)
+        self.far = next(c for c in sorted(known) if not fc.has_library(c))
+
+    def refusal(self, clip):
+        with self.assertRaises(move.Stop) as e:
+            move.bring_name("alice", clip)
+        return str(e.exception)
+
+    def test_a_clip_of_another_hero_in_the_project_is_accepted(self):
+        self.assertEqual(move.bring_name("alice", self.new), "Shared_" + self.new.replace("/", "_"))
+
+    def test_unknown_missing_and_brought_clips_are_refused(self):
+        for clip in ("", "welt", "welt/No_Such_Clip", "../alice/x", "Shared_x --out=y"):
+            self.assertIn("`find` knows", self.refusal(clip), clip)
+        self.assertIn("not in the project", self.refusal(self.far))
+        self.assertIn("already there", self.refusal("flame_reaver/Ani_Skill05_Pre"))
+
+    def test_a_refusal_ends_with_one_line_and_starts_nothing(self):
+        out = io.StringIO()
+        with mock.patch.object(move.subprocess, "run") as run, contextlib.redirect_stdout(out):
+            self.assertEqual(move.main(["alice", "bring", "welt/No_Such_Clip"]), 2)
+        run.assert_not_called()
+        self.assertRegex(out.getvalue(), r"\AFAILED .+\n\Z")
+
+    def test_a_failed_import_says_failed_and_never_brought(self):
+        def run(cmd, **_):
+            for x in cmd:
+                if x.startswith("--out=res://"):
+                    open(os.path.join(ROOT, x[len("--out=res://"):]), "w").close()
+            return mock.Mock(returncode=1 if "import_clip.sh" in cmd[0] else 0, stdout="no bones\n", stderr="")
+        out = io.StringIO()
+        with mock.patch.object(move.subprocess, "run", side_effect=run), mock.patch.object(move, "check_memory"), contextlib.redirect_stdout(out):
+            self.assertEqual(move.main(["alice", "bring", self.new]), 2)
+        os.remove(os.path.join(ROOT, "pipeline/alice/work/shared", self.new.replace("/", "__") + ".glb"))
+        self.assertRegex(out.getvalue(), r"\AFAILED .*no bones\n\Z")
+
+    def test_find_prints_the_one_command(self):
+        self.assertIn("tools/anim/move.sh alice bring " + self.new, fc.bring("alice", self.new)[0])
+        self.assertIn("NOT IN THE PROJECT", fc.bring("alice", self.far)[0])
 
 
 if __name__ == "__main__":

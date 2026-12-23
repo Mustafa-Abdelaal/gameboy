@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/battle/prop_fx/prop_glow.gdshader" id="1_7pl6v"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7pl6v")
+shader_parameter/piece_reach = 0.7
+shader_parameter/piece_rise = 0.5
+shader_parameter/piece_turns = 0.2
+shader_parameter/see_through = 0.0
+shader_parameter/cold = null
+shader_parameter/hot = null

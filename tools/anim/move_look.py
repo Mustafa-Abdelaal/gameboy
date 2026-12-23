@@ -85,8 +85,9 @@ def arm_points(motion, side, i):
     return [along(a, b, u / 4) for a, b in ((arm, low), (low, hand), (hand, tip)) for u in range(1, 5)]
 
 
-def covers_face(motion, i, view):
-    """-> "Right", "Left" or None: the arm that stands between the camera and the face in picture i."""
+def covers_face(motion, i, view, cameras=None):
+    """-> "Right", "Left" or None: the arm that stands between the camera and the face in picture i.
+    cameras: where the battle's camera stands in every picture (sheet.gd --cam-out); without them the view is a fixed one."""
     d = L["views"][view]
     size = math.hypot(*d)
     d = [x / size for x in d]
@@ -95,6 +96,8 @@ def covers_face(motion, i, view):
     height = motion["bones"]["Head"]["pos"][0][1] * 1.1
     cam = [x * height * 2.9 for x in d]
     cam[1] += height * 0.5
+    if cameras and view == "battle":
+        cam = cameras[min(i, len(cameras) - 1)]
     way = sub(cam, face)
     far = math.hypot(*way)
     way = [x / far for x in way]
@@ -135,11 +138,11 @@ def longest(found):
     return (b - a + 1) / F, m, found[m]
 
 
-def face_covered(motion):
+def face_covered(motion, cameras=None):
     """-> (seconds, picture, arm, view) of the longest time the face is hidden, over both views"""
     out = (0.0, 0, None, "front")
     for view in L["views"]:
-        t, i, side = longest([covers_face(motion, i, view) for i in range(frames(motion))])
+        t, i, side = longest([covers_face(motion, i, view, cameras) for i in range(frames(motion))])
         if t > out[0]:
             out = (t, i, side, view)
     return out
@@ -207,8 +210,9 @@ def level(check):
     return "FAIL" if check in L["fail"] else "WARN"
 
 
-def answers(motion, moment, files, idle, weapon="none"):
-    """-> ([ANSWER lines], [(level, text)]). idle: the skin's idle clip as imported/<name>, or None."""
+def answers(motion, moment, files, idle, weapon="none", cameras=None):
+    """-> ([ANSWER lines], [(level, text)]). idle: the skin's idle clip as imported/<name>, or None.
+    cameras: where the battle's camera stands, 60 times a second (see covers_face)."""
     out, problems, where = [], [], files.where
     attack = moment in mc.C["strike_moments"]
 
@@ -249,7 +253,7 @@ def answers(motion, moment, files, idle, weapon="none"):
             % ("only a little: " if ok == "yes" and most < mc.C["body_change_warn"] else "", most * 100, mc.C["body_change_fail"] * 100))
         # the FIX or LOOK line for this one comes from move_checks.body_problems
 
-    t, i, side, view = face_covered(motion)
+    t, i, side, view = face_covered(motion, cameras)
     ok = t <= L["face_s"]
     name = {"front": "the front", "battle": "the battle's view"}[view]
     say(out, 4, "face clear of arms%s" % ("" if weapon == "none" else " (weapon not measured)"), "yes" if ok else "no",

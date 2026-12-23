@@ -5,6 +5,10 @@ extends Resource
 ## each key into a pose from the live unit positions, then samples this move every frame; shake,
 ## sway and field-of-view kick still add on top. The sampling maths is static so a test can run it.
 
+## The moments a move can mark, in the order they happen: the shot leaves the hand (or the dash starts), the
+## main hit lands, the camera is asked home.
+const MARKS: Array[StringName] = [&"release", &"hit", &"home"]
+
 ## Key frames per second (a move timeline's fps; 30 is the usual).
 @export var fps: int
 @export var keys: Array[CameraKey]
@@ -15,6 +19,9 @@ extends Resource
 @export var heroes_only := false
 ## On: camera_shot cues and turn shots wait until this move has run its keys (another move still replaces it).
 @export var holds_camera := false
+## The key frame each moment of MARKS falls on. A camera_move cue that says when they happen in its own move
+## (its `path`: "release 14", "hit 21") gets the keys stretched to fit, see `timed`. Empty = fixed times.
+@export var marks: Dictionary[StringName, int] = {}
 
 
 ## Seconds from the cue to the last key.
@@ -22,6 +29,64 @@ func duration() -> float:
 	if keys.is_empty() or keys[keys.size() - 1] == null:
 		return 0.0
 	return float(keys[keys.size() - 1].frame) / float(maxi(fps, 1))
+
+
+## Reads a cue's lines ("release 14" = 14 frames after the cue) -> {mark: frame}. Problems go into `problems`.
+static func times_of(lines: PackedStringArray, problems := PackedStringArray()) -> Dictionary[StringName, int]:
+	var out: Dictionary[StringName, int] = {}
+	for line in lines:
+		var words := line.split(" ", false)
+		if words.size() != 2 or not MARKS.has(StringName(words[0])) or not words[1].is_valid_int():  # tune-ok
+			problems.append("'%s' is not a camera time: use one of %s and a frame, like 'hit 21'" % [line, ", ".join(MARKS)])
+			continue
+		out[StringName(words[0])] = words[1].to_int()
+	problems.append_array(_order_problems(out))
+	return out
+
+
+static func _order_problems(times: Dictionary[StringName, int]) -> PackedStringArray:
+	var out := PackedStringArray()
+	var last := 0
+	for mark in MARKS:
+		if times.has(mark):
+			if times[mark] <= last:
+				out.append("%s at frame %d must come after frame %d" % [mark, times[mark], last])
+			last = maxi(last, times[mark])
+	return out
+
+
+## This move with its keys stretched so each marked moment falls on the frame `times` gives it. Between two
+## moments the keys keep their share of the way, after the last one they keep their distance in frames. Two keys
+## on one frame (a cut) stay together, all others stay apart. Without times or marks: this move, unchanged.
+func timed(times: Dictionary[StringName, int]) -> CameraMove:
+	var from: Array[int] = [0]
+	var to: Array[int] = [0]
+	for mark in MARKS:
+		if marks.has(mark) and times.has(mark) and marks[mark] > from.back() and times[mark] > to.back():
+			from.append(marks[mark])
+			to.append(times[mark])
+	if from.size() == 1:
+		return self
+	var out := duplicate() as CameraMove
+	out.marks = marks.duplicate()
+	var fitted: Array[CameraKey] = []
+	for i in keys.size():
+		var key := keys[i].duplicate() as CameraKey
+		var n := 1
+		while n < from.size() - 1 and key.frame > from[n]:
+			n += 1
+		if key.frame > from[n]:
+			key.frame += to[n] - from[n]
+		else:
+			key.frame = roundi(remap(key.frame, from[n - 1], from[n], to[n - 1], to[n]))
+		if i > 0:
+			var before := fitted[i - 1].frame
+			key.frame = before if keys[i].frame == keys[i - 1].frame else maxi(key.frame, before + 1)
+		fitted.append(key)
+	out.keys = fitted
+	for n in range(1, from.size()):
+		out.marks[marks.find_key(from[n])] = to[n]
+	return out
 
 
 ## The base pose `t` seconds after the move started. `poses[i]` is key i already resolved from the
@@ -39,19 +104,19 @@ static func sample(keys: Array[CameraKey], poses: Array[CameraPose], pivots: Arr
 			i = n
 	if i < 0:
 		var span := float(keys[0].frame)
-		return leg(start, poses[0], pivots[0], keys[0].path, keys[0].ease, f / span)
+		return leg(start, poses[0], pivots[0], keys[0].path, keys[0].ease, f / span, keys[0].even_turn)
 	if i >= keys.size() - 1:
 		return poses[i].copy()
 	var next := keys[i + 1]
 	var w := (f - float(keys[i].frame)) / float(next.frame - keys[i].frame)
-	return leg(poses[i], poses[i + 1], pivots[i + 1], next.path, next.ease, w)
+	return leg(poses[i], poses[i + 1], pivots[i + 1], next.path, next.ease, w, next.even_turn)
 
 
 ## One leg `w` (0..1, before easing) of the way from pose a to pose b. LINE lerps the position.
 ## ORBIT turns the camera around `pivot`: the angle (the short way round) and the flat distance
 ## are interpolated and the height is linear, so it stays on its circle. The look point, roll and
-## field of view lerp either way.
-static func leg(a: CameraPose, b: CameraPose, pivot: Vector3, path: CameraKey.Path, ease_kind: CameraShot.Ease, w: float) -> CameraPose:
+## field of view lerp either way; with `even_turn` the view's direction and reach turn evenly instead.
+static func leg(a: CameraPose, b: CameraPose, pivot: Vector3, path: CameraKey.Path, ease_kind: CameraShot.Ease, w: float, even_turn := false) -> CameraPose:
 	var k := CameraShot.ease_value(ease_kind, w)
 	var pos: Vector3
 	if path == CameraKey.Path.ORBIT:
@@ -62,7 +127,14 @@ static func leg(a: CameraPose, b: CameraPose, pivot: Vector3, path: CameraKey.Pa
 		pos = pivot + Vector3(sin(yaw) * r, lerpf(ra.y, rb.y, k), cos(yaw) * r)
 	else:
 		pos = a.position.lerp(b.position, k)
-	return CameraPose.make(pos, a.look.lerp(b.look, k), lerpf(a.roll, b.roll, k), lerpf(a.fov, b.fov, k))
+	var look := a.look.lerp(b.look, k)
+	if even_turn:
+		var va := a.look - a.position
+		var vb := b.look - b.position
+		var yaw_now := lerp_angle(atan2(va.x, va.z), atan2(vb.x, vb.z), k)
+		var pitch := lerpf(atan2(va.y, Vector2(va.x, va.z).length()), atan2(vb.y, Vector2(vb.x, vb.z).length()), k)
+		look = pos + Vector3(sin(yaw_now) * cos(pitch), sin(pitch), cos(yaw_now) * cos(pitch)) * lerpf(va.length(), vb.length(), k)
+	return CameraPose.make(pos, look, lerpf(a.roll, b.roll, k), lerpf(a.fov, b.fov, k))
 
 
 func validate() -> PackedStringArray:
@@ -83,4 +155,9 @@ func validate() -> PackedStringArray:
 		if key.frame < last:
 			out.append("camera move: key %d is on frame %d, before the key ahead of it (frame %d)" % [i, key.frame, last])
 		last = maxi(last, key.frame)
+	for mark: StringName in marks:
+		if not MARKS.has(mark):
+			out.append("camera move: unknown mark '%s' (known: %s)" % [mark, ", ".join(MARKS)])
+	for problem in _order_problems(marks):
+		out.append("camera move marks: %s" % problem)
 	return out

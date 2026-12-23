@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
 preset = &"bolt_small"
-palette = &"fire"
+palette = &"crimson"
 size = &"M"
 direction = &"auto"
 at = "contact"
@@ -15,7 +15,7 @@ weight = &"light"
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
 preset = &"hit_burst"
-palette = &"fire"
+palette = &"light"
 size = &"M"
 direction = &"auto"
 at = "contact"

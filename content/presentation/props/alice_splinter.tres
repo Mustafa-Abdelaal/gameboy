@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/battle/prop_fx/prop_metal.gdshader" id="1_ua4wm"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ua4wm")
+shader_parameter/piece_reach = 1.6
+shader_parameter/piece_rise = null
+shader_parameter/piece_turns = 0.8
+shader_parameter/see_through = 0.0
+shader_parameter/shade = Vector3(0.06, 0.002, 0.008)
+shader_parameter/lit = Vector3(0.5, 0.012, 0.035)
+shader_parameter/bright = Vector3(1.3, 0.12, 0.09)
+shader_parameter/glint = Vector3(4, 2.6, 2.2)
+shader_parameter/rim = Vector3(1.4, 0.2, 0.05)
+shader_parameter/hot = Vector3(7, 2.6, 0.5)
+shader_parameter/light_from = null
+shader_parameter/shade_until = null
+shader_parameter/bright_from = null
+shader_parameter/glint_from = 1.1
+shader_parameter/rim_from = null

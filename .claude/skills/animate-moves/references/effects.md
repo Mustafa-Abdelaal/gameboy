@@ -26,14 +26,15 @@ Copy these lines into the report too:
 - `Missing effects:` and `Props the game cannot show yet:`: names nobody has made yet.
 - `NOTE`: a sound that was only the nearest one, a colour that does not exist, old cues it removed.
 - `WARN`: the form's number of hits differs from the move's (`content/moves/` holds the game's numbers;
-  never change them), or old hit times are saved in `content/clip_marks/<id>.tres` and win over the form.
+  never change them).
 
 ## 2. When it stops
 
 | It says | What you do |
 |---|---|
 | `FAIL` | the form or a file is wrong. Change nothing, report the line |
-| `NOT WRITTEN` | an ultimate, or a timeline built by hand for it. Another skill's work: report it |
+| `NOT WRITTEN: the skin still plays ...` | put the lines `keep` printed in the skin (step 7), then `wire` again |
+| any other `NOT WRITTEN` | an ultimate, or a timeline built by hand for it. Another skill's work: report it |
 | the content check shows an error | run `unwire`, report the error |
 
 Never run `wire` and then fix its files by hand: the next run writes them again. A wrong result is a
@@ -46,13 +47,17 @@ For whoever writes a form. A ready-made effect is a file in `content/presentatio
 `V | frames | <name> <palette> <size> [direction] | colour role | place | metres and notes`
 
 - `V | 0>16 | hit_burst light M up | CORE | target's waist | 1.2 m, clean round burst`
-- **palette** (colours): `fire` (red, crimson, orange, gold) or `light` (white, pale gold, holy).
+- **palette** (colours): `fire` (red, orange, gold), `crimson` (deep red, gold edge, near-black shadow) or
+  `light` (white-gold, holy).
 - **size**: `S`, `M`, `L`, `XL`. Left out, the metres in the last field decide.
 - **direction**: `across_lr`, `across_rl`, `down_right`, `down_left`, `up_right`, `up`, `down`, or `auto`.
 - **Colour role**: the part that should stand out: `CORE` (hot centre), `BODY` (main colour), `DEEP`
   (dark edge), `SMOKE`, `ROCK`. A note for the reader; the effect already has its colours.
 - A name from this table with no file yet: end field two with `(missing)`. No name fits:
   `missing: <plain words>`. Never use another effect instead.
+
+Files that exist now: `glint`, `bolt_small`, `hit_burst`, `embers`, `dust_puff`, `blast`, `shock_floor`,
+`ground_slam`, `charge_gather`, `magic_circle`, `pillar`, `aftermath_smoke`. The other names still need `(missing)`.
 
 | When | Name |
 |---|---|
@@ -83,11 +88,14 @@ Never type a size in metres, a colour number or a strength into a game file.
 
 ## 4. Camera names for normal moves
 
-| KIND | The hero touches the enemy | Something is thrown or cast |
-|---|---|---|
-| basic | `basic_strike` | `light_shot` |
-| light, followup | `light_strike` | `light_shot` |
-| heavy | `heavy_strike` | `heavy_shot` |
+`wire` picks one from the `M` rows (words: [form-lists](form-lists.md)) and stretches it to the form's release, hit and return.
+
+| Camera move | What it shows |
+|---|---|
+| `cast_front_follow` | thrown: hand and face from the front quarter, then with the shot to the target |
+| `lob_shoulder_snap` | thrown high: over the shoulder, up with the arc, quick zoom on the target |
+| `heavy_low_blast` | heavy, thrown: low from the front, wide for the blast |
+| `strike_side`, `strike_side_heavy` | the hero hits by hand or weapon: from the front, then beside both |
 
 No cuts: one camera move and the way back. A buff on an ally gets no camera move.
 

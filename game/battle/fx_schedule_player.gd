@@ -14,6 +14,16 @@ var skipped := Callable()
 var height_of := Callable()
 ## How bright ready-made effects may flash right now (0 to 1; the player can switch flashes off). Unset = full.
 var flash_strength := Callable()
+## The flights of the move's own things (`prop` cues), as start and end in seconds from the blow: `func() -> Array[Vector2]`.
+## A ready-made projectile that would fly at the same time rides on the thing instead. Unset = none.
+var thing_flights := Callable()
+## Where the thing flying from the attacker to the target is now: `func(actor, target) -> Variant` (Transform3D, null = none).
+var thing_spot := Callable()
+## Where the thing in the attacker's hands is now: `func(actor) -> Variant` (Transform3D, null = none). What a ready-made
+## effect would do in the hand happens around the thing instead (a charge gathers in the bomb, not in the wrist). Unset = none.
+var thing_held := Callable()
+## How a projectile rides on a thing.
+var thing_config: PropCueConfig
 ## Ready-made effects look the same every time (the test bench).
 var repeatable := false
 
@@ -32,7 +42,7 @@ var _warned := {}
 
 
 func _init() -> void:
-	process_priority = 100  # after the camera and the fighters have moved this frame  # tune-ok
+	process_priority = 101  # after the camera, the fighters and the things (PropPlayer) have moved this frame  # tune-ok
 
 
 func is_playing() -> bool:
@@ -117,7 +127,7 @@ func _spawn(e: FxScheduleEntry) -> void:
 			anchor = _turned.bind(anchor, e.face_enemies)
 		var item := {"holder": holder, "anchor": anchor, "local": Transform3D(Basis.from_scale(Vector3.ONE * e.scale), e.offset), "end": e.start + e.seconds, "on_skeleton": e.attach == FxScheduleEntry.Attach.BONE or e.attach == FxScheduleEntry.Attach.WEAPON}
 		if not e.made.is_empty():
-			item["anchor"] = _toward_target.bind(anchor)
+			item["anchor"] = _toward_target.bind(_around_thing.bind(anchor, {}) if e.made.get("in_hand", false) else anchor)
 		if e.fly_seconds > 0.0 and is_instance_valid(_target):
 			_launch(item, e)
 		if e.stretch_to_target and is_instance_valid(_target):
@@ -144,9 +154,15 @@ func _resolve(e: FxScheduleEntry, contact_in: float) -> FxScheduleEntry:
 	var life := 1.0 if preset.keeps_time() else weight.y
 	out.start = maxf(contact_in + picks.offset_of(e.at, preset.lead_frames), 0.0)
 	var chest := Vector3.UP * tall * picks.chest_share
+	var rides := false
 	if preset.fly_frames > 0:
 		out.fly_seconds = preset.fly_frames / picks.fps
-		if e.at == "contact" and contact_in > 0.0:  # a short wind-up leaves less time to fly: it still lands on the blow
+		var ride := _ride(out.start - contact_in, out.fly_seconds)
+		rides = ride.y > ride.x
+		if rides:
+			out.start = maxf(contact_in + ride.x, 0.0)
+			out.fly_seconds = maxf(contact_in + ride.y - out.start, 1.0 / picks.fps)
+		elif e.at == "contact" and contact_in > 0.0:  # a short wind-up leaves less time to fly: it still lands on the blow
 			out.fly_seconds = minf(out.fly_seconds, contact_in - out.start)
 		life = out.fly_seconds * picks.fps / preset.fly_frames
 		out.fly_to = chest
@@ -161,6 +177,7 @@ func _resolve(e: FxScheduleEntry, contact_in: float) -> FxScheduleEntry:
 			out.attach = FxScheduleEntry.Attach.BONE
 			out.bone = e.bone if e.bone != &"" else _hand(picks)
 	out.made = {
+		"in_hand": preset.place == FxPreset.Place.ACTOR_HAND and preset.fly_frames == 0,
 		"look": preset.look,
 		"palette": picks.palettes[e.palette],
 		"size": picks.sizes[e.size] * weight.x * tall / picks.reference_height,
@@ -168,8 +185,27 @@ func _resolve(e: FxScheduleEntry, contact_in: float) -> FxScheduleEntry:
 		"count": weight.z,
 		"aim": NAN if e.direction == FxPicks.AUTO else float(picks.directions[e.direction]),
 	}
-	if preset.fly_bow != Vector2.ZERO:
+	if rides:
+		out.made["rides"] = true
+		out.made["look"] = _without_body(preset.look)
+	elif preset.fly_bow != Vector2.ZERO:
 		out.made["bow"] = preset.fly_bow
+	return out
+
+
+## The flight of the move's own thing that overlaps `seconds` from `start` on (both counted from the blow), zero = none.
+func _ride(start: float, seconds: float) -> Vector2:
+	if thing_flights.is_valid() and thing_config != null:
+		for flight: Vector2 in thing_flights.call():
+			if flight.x < start + seconds and flight.y > start:
+				return flight
+	return Vector2.ZERO
+
+
+## The thing is the body of the projectile: `look` without the layers that draw another one.
+func _without_body(look: SceneFxLook) -> SceneFxLook:
+	var out := look.duplicate() as SceneFxLook
+	out.layers = look.layers.filter(func(l: SceneFxLayer) -> bool: return not l.name in thing_config.fx_body_layers)
 	return out
 
 
@@ -189,6 +225,7 @@ func _hand(picks: FxPicks) -> StringName:
 
 func _effect(made: Dictionary) -> SceneFx:
 	var fx := SceneFx.new()
+	fx.process_priority = process_priority + 1  # after it was moved, or its trail ends a frame behind it  # tune-ok
 	fx.look = made["look"]
 	fx.palette = made["palette"]
 	fx.size_scale = made["size"]
@@ -201,6 +238,16 @@ func _effect(made: Dictionary) -> SceneFx:
 	if is_instance_valid(_target):
 		fx.floor_y = _target.global_position.y
 	return fx
+
+
+## The middle of the thing in the attacker's hands, or `hand` when they are empty. Null once the thing has left them:
+## the effect ends where the thing was, it does not jump back to the hand. `seen` is one effect's memory of that.
+func _around_thing(hand: Callable, seen: Dictionary) -> Variant:
+	var thing: Variant = thing_held.call(_actor) if thing_held.is_valid() else null
+	if thing != null:
+		seen["thing"] = true
+		return thing
+	return null if seen.has("thing") else hand.call()
 
 
 ## `anchor`'s point, upright, its +Z the way from the attacker to the target.
@@ -340,7 +387,7 @@ func _launch(item: Dictionary, e: FxScheduleEntry) -> void:
 	var to := _target.global_position + e.fly_to
 	if from.is_equal_approx(to):
 		return
-	item["flight"] = {"from": from, "to": to, "start": e.start, "seconds": e.fly_seconds}
+	item["flight"] = {"from": from, "to": to, "start": e.start, "seconds": e.fly_seconds, "rides": e.made.has("rides")}
 	if e.made.has("bow"):
 		var right := (to - from).cross(Vector3.UP).normalized()
 		item["flight"]["bow"] = right * e.made["bow"].x + Vector3.UP * e.made["bow"].y
@@ -357,6 +404,12 @@ func _place(item: Dictionary) -> void:
 			spot += flight["bow"] * sin(share * PI)
 			var ahead: Vector3 = (flight["to"] - flight["from"]) + flight["bow"] * PI * cos(share * PI)
 			item["basis"] = Basis.looking_at(ahead, Vector3.UP, true)
+		if flight.get("rides", false):
+			var thing: Variant = thing_spot.call(_actor, _target)
+			if thing != null:
+				var way := (thing as Transform3D).basis
+				item["basis"] = way.scaled(Vector3.ONE * (item["local"] as Transform3D).basis.get_scale().x)
+				spot = (thing as Transform3D).origin - way.z * thing_config.fx_behind
 		(item["holder"] as Node3D).global_transform = Transform3D(item["basis"], spot)
 		return
 	var at: Variant = (item["anchor"] as Callable).call()

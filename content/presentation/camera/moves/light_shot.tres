@@ -55,5 +55,8 @@ size_from = 1
 script = ExtResource("1")
 fps = 30
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2")])
+marks = Dictionary[StringName, int]({
+&"hit": 9
+})
 return_shot = &""
 heroes_only = true

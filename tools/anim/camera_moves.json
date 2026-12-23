@@ -1,0 +1,25 @@
+{
+ "about": "Which camera move of content/presentation/camera/moves a form's M rows get (camera_pick.py, used by plan, wire and try). The first M row that moves the camera is the opening. The first entry whose 'thrown' and 'opens' fit it, and none of whose 'never' words stand in that row, is taken. 'also' are the later rows (shot and move) the same camera move already contains. A row that nothing fits is reported.",
+ "moves": [
+  {"name": "cast_front_follow", "thrown": true, "opens": ["hand push", "face push"],
+   "also": ["hand push", "hand follow", "face push", "target follow", "target push", "wide follow"],
+   "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "over her shoulder", "over his shoulder", "from above"]},
+  {"name": "lob_shoulder_snap", "thrown": true, "opens": ["shoulder push", "shoulder follow"],
+   "also": ["shoulder push", "shoulder follow", "target push", "target follow"],
+   "never": ["from the front", "front view", "low angle", "from above"]},
+  {"name": "heavy_low_blast", "thrown": true, "opens": ["low_wide push"],
+   "also": ["low_wide push", "low_wide follow", "wide whip", "wide follow", "wide pull", "target follow"],
+   "never": ["from behind", "behind her", "behind him", "behind the hero", "from above"]},
+  {"name": "strike_side", "thrown": false, "opens": ["hand push", "face push", "wide push", "wide follow", "target follow"],
+   "also": ["hand push", "face push", "wide push", "wide follow", "target push", "target follow"],
+   "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
+  {"name": "strike_side_heavy", "thrown": false, "opens": ["low_wide push", "low_wide follow"],
+   "also": ["low_wide push", "low_wide follow", "wide push", "wide follow", "wide whip", "target push", "target follow"],
+   "never": ["from behind", "behind her", "behind him", "behind the hero", "from above"]},
+  {"name": "basic_strike", "thrown": false, "kinds": ["basic"], "opens": ["neutral push", "behind push", "behind follow"], "also": ["target push", "target follow"], "never": ["front"]},
+  {"name": "light_strike", "thrown": false, "kinds": ["light", "followup"], "opens": ["neutral push", "behind push", "behind follow"], "also": ["target push", "target follow"], "never": ["front"]},
+  {"name": "heavy_strike", "thrown": false, "kinds": ["heavy"], "opens": ["neutral push", "behind push", "behind follow"], "also": ["target push", "target follow"], "never": ["front"]},
+  {"name": "light_shot", "thrown": true, "kinds": ["basic", "light", "followup"], "opens": ["neutral push", "behind push", "behind follow"], "also": ["target push", "target follow"], "never": ["front"]},
+  {"name": "heavy_shot", "thrown": true, "kinds": ["heavy"], "opens": ["neutral push", "behind push", "behind follow"], "also": ["target push", "target follow"], "never": ["front"]}
+ ]
+}

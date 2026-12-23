@@ -65,7 +65,8 @@ script = ExtResource("3")
 frame = -21
 kind = &"camera_move"
 scope = 0
-name = &"light_shot"
+name = &"cast_front_follow"
+path = PackedStringArray("release 14", "hit 21", "home 25")
 
 [sub_resource type="Resource" id="cue_2"]
 script = ExtResource("3")

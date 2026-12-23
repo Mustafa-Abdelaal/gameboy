@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/battle/prop_fx/prop_steam.gdshader" id="1_bl6uf"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="2_0cn5g"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bl6uf")
+shader_parameter/piece_reach = null
+shader_parameter/piece_rise = null
+shader_parameter/piece_turns = null
+shader_parameter/see_through = null
+shader_parameter/lit = null
+shader_parameter/shade = null
+shader_parameter/light_from = null
+shader_parameter/shade_until = null
+shader_parameter/holes = ExtResource("2_0cn5g")
+shader_parameter/hole_repeat = null
+shader_parameter/holes_from = null
+shader_parameter/widens = null
