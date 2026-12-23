@@ -30,7 +30,7 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 | [`B04`](B04-zenless-zone-zero.md) | Character animation in Zenless Zone Zero | High | [done 2026-12-23](results/B04-zenless-zone-zero.md) |
 | [`B05`](B05-wuthering-waves.md) | Character animation in Wuthering Waves | Medium | [done 2026-12-23](results/B05-wuthering-waves.md) |
 | [`B06`](B06-punishing-gray-raven.md) | Character animation in Punishing: Gray Raven | Medium | [done 2026-12-23](results/B06-punishing-gray-raven.md) |
-| [`B07`](B07-naruto-storm.md) | Character animation in Naruto Ultimate Ninja Storm and other CyberConnect2 games | High | |
+| [`B07`](B07-naruto-storm.md) | Character animation in Naruto Ultimate Ninja Storm and other CyberConnect2 games | High | [done 2026-12-23](results/B07-naruto-storm.md) |
 | [`B08`](B08-arc-system-works.md) | Character animation in Guilty Gear Xrd and Strive, Dragon Ball FighterZ (Arc System Works) | High | [done 2026-12-23](results/B08-arc-system-works.md) |
 | [`B09`](B09-granblue.md) | Character animation in Granblue Fantasy Versus and Relink | Medium | [done 2026-12-23](results/B09-granblue.md) |
 | [`B10`](B10-persona-metaphor.md) | Character animation in Persona 5 and Metaphor: ReFantazio | Medium | |
