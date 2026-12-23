@@ -9,11 +9,11 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 
 | File | What it answers | Priority | Done |
 |---|---|---|---|
-| [`A01`](A01-stiff-and-janky.md) | Why animation looks stiff or janky | High | |
-| [`A02`](A02-twelve-principles.md) | The 12 animation principles for anime-style game combat | High | |
-| [`A03`](A03-timing-and-spacing.md) | Timing and spacing: frame counts and easing | High | |
-| [`A04`](A04-showing-speed.md) | Showing speed without a broken teleport | High | |
-| [`A05`](A05-posing.md) | Strong poses: line of action, silhouette, weight | High | |
+| [`A01`](A01-stiff-and-janky.md) | Why animation looks stiff or janky | High | [done 2026-12-23](results/A01-stiff-and-janky.md) |
+| [`A02`](A02-twelve-principles.md) | The 12 animation principles for anime-style game combat | High | [done 2026-12-23](results/A02-twelve-principles.md) |
+| [`A03`](A03-timing-and-spacing.md) | Timing and spacing: frame counts and easing | High | [done 2026-12-23](results/A03-timing-and-spacing.md) |
+| [`A04`](A04-showing-speed.md) | Showing speed without a broken teleport | High | [done 2026-12-23](results/A04-showing-speed.md) |
+| [`A05`](A05-posing.md) | Strong poses: line of action, silhouette, weight | High | [done 2026-12-23](results/A05-posing.md) |
 | [`A06`](A06-arcs-overlap-settle.md) | Arcs, overlap, follow-through, overshoot and settle | High | |
 | [`A07`](A07-frame-rate-style.md) | Smooth 60 frames a second or held anime frames | Medium | |
 | [`A08`](A08-impact-and-weight.md) | Selling weight and impact through the body | High | |
