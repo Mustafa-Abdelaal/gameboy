@@ -1,0 +1,24 @@
+{
+ "id": "example_sword_ult",
+ "note": "F02 worked example: a 6.0 s (360 frames at 60/s) sword ultimate in five shots, built from the Star Rail patterns. Contact (the blow) at frame 225.",
+ "fps": 60,
+ "hero_height": 1.7,
+ "return_shot": "idle",
+ "shots": [
+  {"name": "1 face, zoom out", "frames": 60, "anchor": "ACTOR", "look_at": "ACTOR", "from_head": true,
+   "size_start": 4.0, "size_end": 2.6, "fov_start": 14, "fov_end": 20, "angle": 25, "height": 0.02, "look_height": 0.0,
+   "roll": 0, "hold": 30, "ease": "SINE_IN_OUT"},
+  {"name": "2 low reveal, pull back", "frames": 80, "anchor": "ACTOR", "look_at": "ACTOR",
+   "size_start": 0.9, "size_end": 0.35, "fov_start": 50, "fov_end": 50, "angle": 30, "height": 0.35, "look_height": 1.1,
+   "roll": 0, "ease": "EXPO_OUT"},
+  {"name": "3 eyes, push in", "frames": 55, "anchor": "ACTOR", "look_at": "ACTOR", "from_head": true,
+   "size_start": 7.0, "size_end": 9.0, "fov_start": 13, "fov_end": 12, "angle": 0, "height": 0.03, "look_height": 0.03,
+   "roll": 0, "ease": "CUBIC_OUT"},
+  {"name": "4 strike, hero and target", "frames": 95, "anchor": "ACTOR", "look_at": "TARGETS_CENTRE", "look_share": 0.5,
+   "size_start": 0.6, "size_end": 0.45, "fov_start": 45, "fov_end": 45, "angle": 150, "angle_end": 120, "orbit": true,
+   "height": 1.6, "look_height": 1.0, "roll": 12, "roll_end": 8, "ease": "EXPO_OUT"},
+  {"name": "5 impact on the target", "frames": 70, "anchor": "TARGETS_CENTRE", "look_at": "TARGETS_CENTRE",
+   "size_start": 0.9, "size_end": 0.7, "fov_start": 34, "fov_end": 40, "angle": 160, "height": 1.3, "look_height": 1.0,
+   "roll": 6, "roll_end": 3, "ease": "CUBIC_OUT"}
+ ]
+}
