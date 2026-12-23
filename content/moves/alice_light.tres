@@ -15,7 +15,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"alice_light"
-display_name = "Twin Comets"
+display_name = "Field Test: Prototype B"
 description = "Throws a red comet from each hand: 2 hits, the second a bit harder."
 delivery = 1
 kind = 1

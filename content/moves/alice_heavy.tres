@@ -14,8 +14,8 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"alice_heavy"
-display_name = "Crimson Sigil"
-description = "Draws a magic circle under the target: 3 pillars of flame."
+display_name = "Oops, Too Much Powder"
+description = "Conjures a bomb with far too much powder and shoves it at one enemy: 3 hits."
 delivery = 1
 kind = 2
 skill_point_change = -1

@@ -14,7 +14,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"alice_ultimate"
-display_name = "Grimoire of Falling Stars"
+display_name = "Storybook Rewrite: Simulanka Finale"
 description = "Calls down stars on every enemy: 2 hits each."
 delivery = 1
 kind = 3

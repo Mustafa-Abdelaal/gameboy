@@ -25,7 +25,7 @@ skirt_physics = ExtResource("cloth")
 move_anims = {
 &"alice_basic": [&"custom/Alice_Basic_TinySpark"],
 &"alice_light": [&"custom/AliceCastTwin"],
-&"alice_heavy": [&"custom/AliceCastSigil"],
+&"alice_heavy": [&"custom/Alice_Heavy_TooMuchPowder"],
 &"alice_ultimate": [&"custom/AliceCastGrand", &"custom/AliceCastGrandPulse"]
 }
 move_effect_styles = {
@@ -42,13 +42,13 @@ timelines = {
 move_swing_sounds = {
 &"alice_basic": &"swing",
 &"alice_light": &"welt_skill_swing",
-&"alice_heavy": &"welt_maze_swing",
+&"alice_heavy": &"swing_heavy",
 &"alice_ultimate": &"welt_ult_cast"
 }
 move_hit_sounds = {
 &"alice_basic": &"welt_basic_hit",
 &"alice_light": &"welt_skill_hit",
-&"alice_heavy": &"welt_maze_hit",
+&"alice_heavy": &"hit_heavy",
 &"alice_ultimate": &"welt_maze_hit"
 }
 moments = {
