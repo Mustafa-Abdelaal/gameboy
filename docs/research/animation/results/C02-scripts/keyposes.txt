@@ -1,0 +1,169 @@
+== welt Ani_Skill01: 150 frames, peak hand/foot 9.6 m/s
+ frame  kind    body°/f  hipsY_cm  hipsFwd_cm  hipsTurn°  chestTurn°  R_hand_up_cm R_hand_fwd_cm  L_hand_up_cm L_hand_fwd_cm  fastest
+     0  pose        0.0       0.0         0.0        0.0         0.0         -60.1           0.4         -49.0           6.0  RightHand 0.0
+    33  pose       26.4      -0.5        31.3       69.3       107.1         -56.5          34.4         -48.1         -16.5  RightHand 4.8
+    36  STRIKE     61.6      -0.4        33.7       73.1       107.4         -33.0          37.9         -48.0         -17.0  RightHand 8.7
+    51  pose       10.1       0.4        40.8       78.6        81.3          10.7          35.1         -48.5         -17.7  RightHand 0.5
+    62  STRIKE    128.1       0.2        41.0       62.9        57.8         -26.8          33.4         -48.7         -15.3  RightHand 9.6
+    81  pose        1.1       0.1        40.7       62.5        53.5         -48.4          29.1         -48.9         -15.6  RightFoot 0.1
+    93  pose        2.1       0.1        40.7       62.3        50.7         -48.4          29.1         -49.0         -15.6  LeftFoot 0.0
+   112  pose       15.1      -1.3        31.2       34.6        35.7         -48.9          27.9         -50.1          -7.7  RightHand 0.6
+   125  pose       14.5      -1.7        13.0       10.1        29.4         -50.5          28.3         -49.8           1.3  RightHand 1.3
+   150  pose        1.9      -0.1        -0.4       -5.9        -2.3         -49.7           8.7         -48.8           7.8  RightFoot 0.0
+== welt Ani_Skill02: 206 frames, peak hand/foot 17.6 m/s
+ frame  kind    body°/f  hipsY_cm  hipsFwd_cm  hipsTurn°  chestTurn°  R_hand_up_cm R_hand_fwd_cm  L_hand_up_cm L_hand_fwd_cm  fastest
+     0  pose        0.0       0.0         0.0        0.0         0.0         -65.2         -18.7         -47.7           2.6  RightHand 0.0
+     6  STRIKE    125.7      -0.6        -3.1       58.2        64.4         -50.6          16.1         -45.2         -15.2  RightHand 6.7
+    15  STRIKE     55.1      -0.4        -1.8      102.2       131.1         -48.7          51.1         -54.7         -26.4  RightHand 8.8
+    19  pose       51.1      -0.2         0.2      106.7       151.4         -38.0          36.5         -57.2         -23.9  RightHand 6.4
+    42  pose        8.9       0.1         2.7      109.9       184.1          -2.1         -19.7         -64.3          -8.9  RightHand 0.6
+    64  STRIKE    176.6       0.8        10.4       22.9        41.6         -22.8          18.8         -63.9         -16.1  RightHand 17.6
+   115  pose        1.0       0.5         8.6       26.7        40.7         -24.5          12.9         -64.9         -18.0  LeftHand 0.0
+   136  pose        0.9       0.5         9.4       26.6        40.4         -24.2          13.1         -65.0         -18.8  RightHand 0.1
+   162  pose       19.1       0.1         8.1       32.9        38.4         -18.4          31.5         -53.1         -13.2  RightHand 1.0
+   174  pose       20.6      -0.1         4.1       25.0        47.3         -27.7          25.9         -43.4         -10.9  RightHand 1.2
+   206  pose        0.6      -0.1        -0.6       24.9        49.8         -49.3          24.6         -47.4          -4.9  RightHand 0.0
+== archer Ani_Skill01: 172 frames, peak hand/foot 32.7 m/s
+ frame  kind    body°/f  hipsY_cm  hipsFwd_cm  hipsTurn°  chestTurn°  R_hand_up_cm R_hand_fwd_cm  L_hand_up_cm L_hand_fwd_cm  fastest
+     0  pose        0.0       0.0         0.0        0.0         0.0          -0.2         -26.7         -39.8          64.7  RightHand 0.0
+    15  STRIKE    321.5       3.9         0.0       52.2        39.2         -16.6         -18.7          -8.3          16.7  RightHand 26.2
+    31  pose       42.4      20.6         0.0      114.2       236.6          36.0         -25.0           4.8          -4.4  RightHand 1.8
+    46  STRIKE    313.0       6.6         0.0       34.6        59.8          36.0           5.3         -12.5           6.5  RightHand 32.7
+    69  pose        5.3       7.4         0.0       22.2        47.3          38.2         -11.3           9.8           4.9  RightHand 0.1
+    96  STRIKE    353.8      21.3         0.0       -3.2        32.2          13.7         -24.7          -8.1          40.2  RightFoot 22.3
+   106  pose       52.9      71.8         0.0       11.7        60.6          47.5         -10.7          51.7           2.4  LeftFoot 3.0
+   114  STRIKE    104.4      59.6         0.0       18.6        63.6          48.7          17.1          53.4          -3.3  LeftFoot 12.7
+   172  pose        1.0      36.1         0.0       48.1       100.5          -2.6          16.1          -3.7         -24.7  LeftHand 0.1
+== archer Ani_Skill02: 268 frames, peak hand/foot 10.9 m/s
+ frame  kind    body°/f  hipsY_cm  hipsFwd_cm  hipsTurn°  chestTurn°  R_hand_up_cm R_hand_fwd_cm  L_hand_up_cm L_hand_fwd_cm  fastest
+     0  pose        0.0       0.0         0.0        0.0         0.0         -18.0          -0.0          -9.9          26.3  RightHand 0.0
+    48  pose        0.3      -0.0         0.4        0.2        -2.0         -18.3          -2.2          -9.8          26.0  LeftHand 0.0
+    65  pose        7.1       0.3        -0.7       -0.1        -0.2         -25.2          -7.9          -8.7          24.3  RightHand 0.3
+    76  STRIKE     90.5      -0.0        -0.5        0.5         1.9         -25.2         -10.0         -24.3           4.6  LeftHand 10.9
+    85  pose       26.2       1.7        -0.8      -13.2       -10.9         -15.4         -14.8         -22.4          13.8  LeftHand 1.7
+    93  pose       24.6       4.1        -1.0      -32.7       -27.1          -7.5         -26.4         -18.2          34.3  RightHand 1.6
+    97  STRIKE     80.3       4.3        -0.8      -34.3       -32.2         -29.0         -32.4         -26.9          39.6  RightHand 10.8
+   119  pose        4.7       4.1        -1.1      -42.3       -39.6         -49.3         -49.8         -46.0          34.8  LeftHand 0.1
+   131  pose        3.5       4.2        -0.7      -37.4       -41.1         -50.8         -48.2         -46.5          34.1  RightHand 0.2
+   159  pose        1.9       4.4        -0.4      -35.1       -36.8         -54.6         -42.8         -47.4          31.5  RightHand 0.1
+   210  pose        1.0       4.3        -0.3      -37.2       -35.4         -59.0         -38.2         -48.5          29.4  RightHand 0.1
+   268  pose        0.1       4.3        -0.0      -36.9       -36.4         -60.8         -34.6         -49.2          28.7  RightHand 0.0
+== saber Ani_Skill01: 163 frames, peak hand/foot 26.9 m/s
+ frame  kind    body°/f  hipsY_cm  hipsFwd_cm  hipsTurn°  chestTurn°  R_hand_up_cm R_hand_fwd_cm  L_hand_up_cm L_hand_fwd_cm  fastest
+     0  pose        0.0       0.0         0.0        0.0         0.0         -42.6          16.7         -42.8          18.7  RightHand 0.0
+     9  STRIKE    407.1     -27.6         0.0       77.6        79.4         -62.8          30.2         -62.7          27.9  LeftFoot 24.2
+    18  STRIKE    154.7     -41.4         0.0      105.6         1.0         -76.0          15.0         -81.3          15.5  RightFoot 16.6
+    22  pose      117.8     -39.5         0.0      120.0        -1.4         -75.4           9.5         -77.3          12.8  RightFoot 3.4
+    35  STRIKE    424.3      -5.0         0.0      205.8       258.5          13.6         -14.2          15.4         -10.8  RightHand 26.9
+    82  pose        4.2      -8.8         0.0      219.9       346.4         -32.4          30.7         -37.4          29.0  LeftHand 0.1
+    99  STRIKE    187.4      -9.9         0.0      118.1       152.5         -44.8         -10.0         -40.3          -7.1  RightFoot 10.8
+   116  pose       30.9      29.7         0.0      118.3       140.0          -7.6          -4.0          -2.3          -6.9  LeftFoot 1.2
+   163  pose        0.0      10.7         0.0       84.0       125.1         -11.4          24.1         -39.6         -26.3  LeftHand 0.0
+== saber Ani_Skill02: 225 frames, peak hand/foot 34.0 m/s
+ frame  kind    body°/f  hipsY_cm  hipsFwd_cm  hipsTurn°  chestTurn°  R_hand_up_cm R_hand_fwd_cm  L_hand_up_cm L_hand_fwd_cm  fastest
+     0  pose        0.0       0.0         0.0        0.0         0.0         -18.4          39.2         -25.8          32.6  RightHand 0.0
+    15  pose       63.2       2.9       -12.7      -19.2        11.5         -11.2          43.5         -20.0          35.5  LeftFoot 6.8
+    58  pose        7.9       2.3       -37.7      -29.6       -48.5           0.1          25.8          -8.7          27.6  RightFoot 0.3
+    79  STRIKE    459.2       3.3        -4.1       66.7        22.5           2.2          24.5         -14.3          24.8  RightFoot 34.0
+    88  STRIKE    509.3      -8.1        10.0       58.3        63.3         -13.3          29.9         -18.1          15.9  RightHand 15.4
+   109  pose       14.2     -10.2        18.1       80.4        72.4         -15.0          30.9         -16.6          22.4  RightHand 0.8
+   117  pose       20.1     -11.5        20.4       80.4        74.5         -15.2          30.7         -16.7          22.3  RightHand 0.3
+   125  STRIKE    498.9     -14.9        14.2       98.0        63.1         -23.8          29.2         -25.5          20.7  RightHand 17.6
+   188  pose        4.8     -10.6        -4.9       80.2        65.4         -17.8          33.3         -16.3          23.5  LeftFoot 0.3
+   203  pose        2.1     -10.4        -2.8       80.1        67.2         -17.4          32.6         -16.4          23.1  LeftFoot 0.2
+   225  pose        0.1     -10.2         0.0       80.0        69.5         -17.8          33.0         -16.4          22.7  LeftFoot 0.2
+== mydei Ani_Skill01: 117 frames, peak hand/foot 23.4 m/s
+ frame  kind    body°/f  hipsY_cm  hipsFwd_cm  hipsTurn°  chestTurn°  R_hand_up_cm R_hand_fwd_cm  L_hand_up_cm L_hand_fwd_cm  fastest
+     0  pose        0.0       0.0         0.0        0.0         0.0           1.2          22.3         -32.2          58.9  RightHand 0.0
+    11  pose       59.8      -6.8         0.0       53.8        58.7          18.3          13.3         -36.0          18.9  RightFoot 2.5
+    21  STRIKE    368.6      -8.1         0.0       79.7       130.9         -52.4          44.5         -19.0         -27.5  RightHand 23.4
+    54  pose        6.2       7.2         0.0      135.0       211.2          57.7         -15.3         -28.4           0.2  RightHand 0.3
+    81  STRIKE    225.3      24.7         0.0       94.6        76.9          17.6          33.3          11.7         -39.5  RightFoot 12.8
+    88  pose       19.6      40.5         0.0       82.9        52.7          19.2           0.2          37.6         -14.3  RightHand 1.7
+   103  STRIKE     44.8      19.4         0.0       19.0        37.9         -17.3          -6.0          25.4          -4.7  RightFoot 8.3
+   117  pose        2.1      21.4         0.0       19.4        40.1         -15.4          -6.5          27.5          -6.9  RightHand 0.0
+== mydei Ani_Skill02: 200 frames, peak hand/foot 38.2 m/s
+ frame  kind    body°/f  hipsY_cm  hipsFwd_cm  hipsTurn°  chestTurn°  R_hand_up_cm R_hand_fwd_cm  L_hand_up_cm L_hand_fwd_cm  fastest
+     0  pose        0.0       0.0         0.0        0.0         0.0         -58.8          -4.6         -17.4          16.5  RightHand 0.0
+    26  pose       81.4     -12.8         0.0     -165.1      -119.0         -53.1         -62.6         -18.2          26.9  RightFoot 10.8
+    33  STRIKE    177.0     -17.5         0.0     -205.1      -181.8         -76.3           5.0          -1.9           5.0  LeftFoot 38.2
+    40  STRIKE    228.7     -56.4         0.0     -304.2      -334.5         -66.0          40.7        -110.2         -13.3  LeftHand 25.0
+    69  pose        7.5     -50.3         0.0     -319.6      -337.6         -78.1          27.3        -148.6           3.0  RightHand 0.3
+   108  pose        9.9     -58.7         0.0     -327.7      -397.6         -43.2         -14.1        -146.8          -1.8  RightHand 0.4
+   126  STRIKE    161.6     -31.7         0.0     -271.9      -302.2         -57.7          25.2         -87.4         -37.3  LeftHand 14.0
+   137  pose       45.9       5.7         0.0     -213.7      -239.7         -43.8          41.2         -23.2         -42.0  LeftFoot 1.9
+   153  pose       17.4      -8.4         0.0     -204.4      -219.4         -59.5          26.4         -27.0         -43.0  LeftFoot 0.7
+   200  pose        0.5       0.4         0.0     -208.1      -217.4         -59.1          31.1         -15.5         -35.1  LeftHand 0.0
+== phainon Ani_Skill01: 135 frames, peak hand/foot 42.3 m/s
+ frame  kind    body°/f  hipsY_cm  hipsFwd_cm  hipsTurn°  chestTurn°  R_hand_up_cm R_hand_fwd_cm  L_hand_up_cm L_hand_fwd_cm  fastest
+     0  pose        0.0       0.0         0.0        0.0         0.0         -59.9          -4.6         -63.2          -6.9  RightHand 0.0
+     4  STRIKE    283.4     -20.6         0.0       44.7        11.7         -62.0          -1.7         -57.2          19.5  LeftFoot 16.0
+    17  pose      116.9     -25.5         0.0      115.8        88.6         -13.1          28.8         -61.3         -30.1  LeftHand 4.0
+    24  STRIKE    362.9     -22.6         0.0      154.9       199.0         -88.3         -24.4         -26.1          11.5  RightHand 42.3
+    58  pose       10.8     -26.3         0.0      215.5       256.4         -77.4         -37.0         -66.2          38.1  LeftHand 0.1
+    86  pose       64.2      23.5         0.0      146.5        97.8         -32.8          29.6         -19.6         -42.3  RightHand 2.4
+   101  pose       58.1       0.6         0.0      137.3       128.8           2.7          35.3         -62.3         -22.6  RightHand 2.0
+   135  pose        0.9       1.4         0.0      139.7       131.8         -16.3          40.0         -62.4         -17.3  LeftFoot 0.0
+== phainon Ani_Skill02: 230 frames, peak hand/foot 56.3 m/s
+ frame  kind    body°/f  hipsY_cm  hipsFwd_cm  hipsTurn°  chestTurn°  R_hand_up_cm R_hand_fwd_cm  L_hand_up_cm L_hand_fwd_cm  fastest
+     0  pose        0.0       0.0         0.0        0.0         0.0          42.2          -6.7         -40.7           7.7  RightHand 0.0
+    18  pose        4.2       0.0         0.0       -0.0        -2.1          42.2          -6.7         -48.1           1.6  LeftHand 0.5
+    27  pose        9.1      -6.9         0.0       -0.0         1.5          35.2          -4.1         -60.9          -3.2  LeftHand 1.1
+    48  pose        4.4      -7.8         0.0        1.6         7.0          33.8          -4.2         -68.5          -2.4  LeftFoot 0.1
+    81  pose       10.2      -9.1         0.0      -21.7        29.0         -40.9          50.0         -37.3           4.8  LeftFoot 0.8
+   104  pose        5.3      -6.2         0.0      -35.5        30.1         -33.6          46.0         -29.4           4.1  LeftFoot 0.2
+   117  STRIKE    388.8     -26.3         0.0      -40.4        -3.9         -57.8          27.3         -56.4          39.5  RightFoot 47.6
+   183  pose        1.6     -43.9         0.0      -88.6      -152.6         -30.0           9.3        -102.4          -8.4  LeftHand 0.1
+   215  pose        1.0     -43.1         0.0      -88.8      -148.8         -30.0           9.0        -100.4          -7.2  LeftHand 0.1
+   219  STRIKE    917.6     -15.0         0.0      -80.2      -113.7         -30.7         -32.4         -50.7          23.0  LeftFoot 56.3
+   223  pose       76.1      65.6         0.0      -86.0      -105.8          32.7         -39.9          30.1          54.0  LeftHand 7.2
+   230  pose       87.5      -6.2         0.0      -20.4       -22.4         -19.1         -28.2         -65.0           8.0  LeftFoot 3.5
+== gilgamesh Ani_Skill01: 130 frames, peak hand/foot 4.8 m/s
+ frame  kind    body°/f  hipsY_cm  hipsFwd_cm  hipsTurn°  chestTurn°  R_hand_up_cm R_hand_fwd_cm  L_hand_up_cm L_hand_fwd_cm  fastest
+     0  pose        0.0       0.0         0.0        0.0         0.0         -28.5           9.8         -20.1           9.2  RightHand 0.0
+    17  pose        9.4       0.4         2.1       -0.6        -4.6         -22.9          19.2         -27.2          10.5  RightHand 1.0
+    22  STRIKE     34.3       0.2         3.4       -1.3        -0.2         -22.1          25.2         -28.8          10.4  RightHand 4.8
+    49  pose        0.9      -0.3         3.5       -2.2         4.0         -23.3          19.1         -31.8          11.3  RightHand 0.0
+    83  pose        8.3      -0.3         3.7       -9.1        -1.8         -31.0          23.9         -31.4          15.3  RightHand 0.7
+   111  pose        7.4       0.7         0.3      -19.3        -7.4         -30.3          19.3         -25.9          14.8  RightHand 0.8
+   130  pose        3.0       0.7        -0.0      -19.8       -12.2         -28.1          12.6         -24.2          13.7  RightFoot 0.2
+== gilgamesh Ani_Skill02: 198 frames, peak hand/foot 24.6 m/s
+ frame  kind    body°/f  hipsY_cm  hipsFwd_cm  hipsTurn°  chestTurn°  R_hand_up_cm R_hand_fwd_cm  L_hand_up_cm L_hand_fwd_cm  fastest
+     0  pose        0.0       0.0         0.0        0.0         0.0         -18.1          11.5         -24.5           7.0  RightHand 0.0
+    24  pose        0.3       0.1        -0.9        0.0         0.1         -18.0          11.6         -24.3           7.1  LeftHand 0.0
+    46  pose        0.4       0.0        -1.8        0.1         0.1         -17.9          11.9         -24.3           7.4  LeftFoot 0.0
+    74  pose        0.3      -0.1        -2.8        0.1        -0.1         -18.0          11.9         -24.5           7.3  RightFoot 0.0
+    80  STRIKE    184.5      37.4       -11.4      -15.2         6.1          20.6          15.4          14.9           4.6  LeftHand 24.6
+   147  pose        1.6      47.5        -1.7      -15.3         4.2          21.3         -22.1          21.4          -1.6  LeftHand 0.1
+   176  pose        1.6      50.9        -2.9      -15.3         4.2          26.1         -19.7          25.8           1.2  RightHand 0.1
+   180  STRIKE    161.0      28.9         0.6      -15.2         5.1          -1.2         -17.6           3.7           2.4  RightHand 17.2
+   189  pose        1.1      28.9         0.3      -15.2         4.0           3.7         -19.0           3.8           2.4  RightHand 0.1
+   198  pose        7.7      31.1         0.0      -14.6         4.4           6.5         -20.5           7.6           1.4  LeftHand 0.5
+== saber Ani_Skill01_V2: 210 frames, peak hand/foot 36.1 m/s
+ frame  kind    body°/f  hipsY_cm  hipsFwd_cm  hipsTurn°  chestTurn°  R_hand_up_cm R_hand_fwd_cm  L_hand_up_cm L_hand_fwd_cm  fastest
+     0  pose        0.0       0.0         0.0        0.0         0.0         -20.9           7.2         -23.6          20.3  RightHand 0.0
+    20  pose       34.0     -20.4         0.0        2.6       -49.6         -25.3           8.8         -28.6          16.8  LeftFoot 0.7
+    23  STRIKE    676.4     -21.9         0.0       -0.2       -39.2         -26.7           2.7         -30.1           8.1  LeftFoot 27.2
+    29  pose       84.5     -21.4         0.0        4.6        34.4         -54.3          12.6         -55.5          23.2  RightHand 4.5
+    53  pose       38.0      11.4         0.0        6.6       258.0          18.1           4.5          18.0           9.5  RightHand 1.7
+    66  pose       21.8       8.6         0.0        7.3       269.0           6.5           5.7           2.9          13.2  LeftFoot 1.6
+    91  STRIKE    445.8     -11.0         0.0       11.3       477.2         -23.1          48.2         -18.8          42.4  RightFoot 36.1
+    96  pose      385.1     -10.9         0.0       61.5       453.6         -12.4          57.2          -9.9          56.3  LeftHand 5.8
+    99  STRIKE    952.6     -14.0         0.0       20.4       488.7         -13.3          30.1          -9.4          32.6  LeftHand 22.6
+   150  pose        3.7     -16.2         0.0       86.3       569.9         -25.9         -14.8         -21.5         -20.9  RightFoot 0.1
+   179  pose        0.9     -15.6         0.0       85.6       574.5         -25.6         -14.5         -21.2         -20.4  LeftFoot 0.1
+   210  pose        0.0     -15.8         0.0       85.9       572.6         -25.7         -14.6         -21.3         -20.6  RightHand 0.0
+== mydei Ani_Skill22: 207 frames, peak hand/foot 45.8 m/s
+ frame  kind    body°/f  hipsY_cm  hipsFwd_cm  hipsTurn°  chestTurn°  R_hand_up_cm R_hand_fwd_cm  L_hand_up_cm L_hand_fwd_cm  fastest
+     0  pose        0.0       0.0         0.0        0.0         0.0         -50.9          29.6         -24.5          15.4  RightHand 0.0
+     9  STRIKE    313.8      24.3         0.0      -72.7       -16.8          -4.4         -21.3          -0.5           0.3  LeftFoot 20.7
+    16  pose       30.8     117.9         0.0      -80.6       -36.1          88.0         -50.0          88.2          -9.5  LeftFoot 2.9
+    38  STRIKE    403.0      33.0         0.0     -151.6      -133.9         -27.1         -30.5          54.5           1.2  LeftFoot 30.0
+    46  STRIKE    408.5     -48.9         0.0     -252.4      -304.6         -56.6          16.3        -136.0         -36.9  LeftHand 29.6
+    72  pose        3.5     -37.6         0.0     -260.4      -293.4         -58.4          14.2        -133.8         -36.8  LeftHand 0.1
+    96  pose        2.3     -38.4         0.0     -261.8      -288.4         -57.6          14.2        -134.1         -36.9  RightHand 0.0
+   107  pose        2.7     -38.6         0.0     -262.1      -286.4         -57.0          14.1        -134.2         -36.9  RightHand 0.1
+   122  STRIKE    627.8     -33.0         0.0     -210.4      -239.7         -72.8          12.8         -33.9         -48.8  LeftHand 45.8
+   163  pose        7.2     -46.2         0.0     -266.3      -337.6         -28.6         -17.0        -132.3         -43.9  RightHand 0.3
+   194  pose       48.6      17.4         0.0     -156.1      -194.3         -28.1          -2.3          -8.6         -10.4  RightHand 2.1
+   207  pose       34.1       3.4         0.0     -146.9      -176.1         -37.5         -25.7         -12.9           1.2  RightFoot 1.4

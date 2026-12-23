@@ -1,0 +1,6 @@
+A03Heavy: 127 frames; upper arm top 51.5 deg/frame at frame 45; hips down 14 cm, back 9 cm, forward 15 cm (travel 24 cm); hips turn -22 to 20 (range 42); back twist -30 to 30
+C02SkillLunge: 127 frames; upper arm top 58.4 deg/frame at frame 45; hips down 22 cm, back 18 cm, forward 30 cm (travel 48 cm); hips turn -37 to 28 (range 65); back twist -34 to 32
+C02LightFlurry: 140 frames; upper arm top 58.4 deg/frame at frame 77; hips down 22 cm, back 13 cm, forward 28 cm (travel 41 cm); hips turn -37 to 28 (range 65); back twist -34 to 29
+C02SpinSweep: 127 frames; upper arm top 58.4 deg/frame at frame 45; hips down 24 cm, back 9 cm, forward 0 cm (travel 9 cm); hips turn -45 to 360 (range 405); back twist -34 to 32
+Slash: 54 frames; upper arm top 31.6 deg/frame at frame 21; hips down 10 cm, back 7 cm, forward 14 cm (travel 22 cm); hips turn -18 to 20 (range 38); back twist -25 to 26
+HeavySlash: 48 frames; upper arm top 29.5 deg/frame at frame 24; hips down 27 cm, back 12 cm, forward 23 cm (travel 35 cm); hips turn -25 to 24 (range 49); back twist -32 to 31

@@ -1,0 +1,15 @@
+(1) ready poses: mean and largest bone difference, hips height change, hand travel
+  welt Skill01_Ready_Loop vs StandBy: mean 17.5 deg, top [('RightHand', 77), ('LeftHand', 52), ('RightLowerArm', 35)], hips +0.1 cm, right hand 13 cm, left hand 10 cm
+  welt Skill02_Ready_Loop vs StandBy: mean 20.2 deg, top [('LeftHand', 54), ('RightLowerArm', 53), ('Head', 50)], hips +0.1 cm, right hand 46 cm, left hand 8 cm
+  welt Skill02_Ready_Loop vs Skill01_Ready_Loop: mean 16.2 deg, top [('RightHand', 36), ('Hips', 32), ('LeftHand', 32)], hips +0.0 cm, right hand 36 cm, left hand 5 cm
+  phainon Skill01_Ready_Loop vs StandBy: mean 29.4 deg, top [('Hips', 140), ('RightHand', 70), ('RightUpperArm', 54)], hips -1.4 cm, right hand 91 cm, left hand 51 cm
+  phainon Skill02_Ready_Loop vs StandBy: mean 19.9 deg, top [('RightUpperArm', 73), ('RightLowerArm', 35), ('LeftShoulder', 32)], hips -2.0 cm, right hand 70 cm, left hand 27 cm
+  phainon Skill02_Ready_Loop vs Skill01_Ready_Loop: mean 32.2 deg, top [('Hips', 153), ('RightLowerArm', 71), ('RightHand', 61)], hips -0.6 cm, right hand 51 cm, left hand 59 cm
+  gilgamesh Skill02_Ready_Loop vs StandBy: mean 18.7 deg, top [('LeftHand', 92), ('RightHand', 79), ('LeftUpperArm', 21)], hips -0.7 cm, right hand 10 cm, left hand 8 cm
+(2) largest main-bone difference from the idle first frame, at the clip start and end
+  welt: Skill01 start 77, end 38; Skill02 start 54, end 0; Skill02toSkill01 start 53, end 77
+  archer: Skill01 start 138, end 0; Skill02 start 118, end 127; Skill02toStandby start 115, end 12
+  saber: Skill01 start 168, end 29; Skill02 start 115, end 148; Skill02_End start 148, end 20
+  mydei: Skill01 start 89, end 7; Skill02 start 153, end 7
+  phainon: Skill01 start 140, end 5; Skill02 start 59, end 24; Skill02toSkill01 start 75, end 140
+  gilgamesh: Skill01 start 25, end 1; Skill02 start 92, end 102
