@@ -35,7 +35,7 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 | [`B09`](B09-granblue.md) | Character animation in Granblue Fantasy Versus and Relink | Medium | |
 | [`B10`](B10-persona-metaphor.md) | Character animation in Persona 5 and Metaphor: ReFantazio | Medium | |
 | [`B11`](B11-sakuga.md) | Hand-drawn anime action (sakuga) that 3D games copy | Medium | |
-| [`B12`](B12-action-game-benchmarks.md) | Action games known for great combat motion | Low | |
+| [`B12`](B12-action-game-benchmarks.md) | Action games known for great combat motion | Low | [done 2026-12-23](results/B12-action-game-benchmarks.md) |
 
 ## Each kind of move
 

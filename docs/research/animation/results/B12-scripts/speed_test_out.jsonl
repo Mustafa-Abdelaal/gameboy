@@ -1,0 +1,10 @@
+{"clip": "Stock_Standing_Melee_Attack_Horizontal", "parts": [[0, 2.4, 1, 0]], "frames_60": 144, "peak": 42.1, "peak_frame": 60, "rise": 15, "fall": 18, "body_hold_after": 1}
+{"clip": "Stock_Standing_Melee_Attack_Horizontal", "parts": [[0, 0.7, 1, 0], [0.7, 1.35, 2.5, 0.35], [1.35, 2.4, 1, 0]], "frames_60": 142, "peak": 67.2, "peak_frame": 50, "rise": 7, "fall": 7, "body_hold_after": 21}
+{"clip": "Stock_Standing_Melee_Attack_Horizontal", "parts": [[0, 0.7, 0.8, 0.15], [0.7, 1.35, 3, 0.4], [1.35, 2.4, 1, 0]], "frames_60": 161, "peak": 94.3, "peak_frame": 67, "rise": 5, "fall": 6, "body_hold_after": 24}
+{"clip": "Stock_Standing_Melee_Attack_Horizontal", "parts": [[0, 0.8, 0.8, 0.15], [0.8, 1.25, 3, 0.4], [1.25, 2.4, 1, 0]], "frames_60": 171, "peak": 94.3, "peak_frame": 73, "rise": 3, "fall": 5, "body_hold_after": 24}
+{"clip": "Stock_Standing_Melee_Attack_Horizontal", "parts": [[0, 0.7, 0.8, 0.15], [0.7, 1.35, 4, 0.4], [1.35, 2.4, 1, 0]], "frames_60": 158, "peak": 114.5, "peak_frame": 66, "rise": 4, "fall": 4, "body_hold_after": 24}
+{"clip": "Stock_Hook_Punch", "parts": [[0, 2.17, 1, 0]], "frames_60": 130, "peak": 25.2, "peak_frame": 59, "rise": 30, "fall": 11, "body_hold_after": 21}
+{"clip": "Stock_Hook_Punch", "parts": [[0, 0.55, 0.8, 0.15], [0.55, 1.2, 3, 0.4], [1.2, 2.17, 1, 0]], "frames_60": 145, "peak": 62.8, "peak_frame": 59, "rise": 8, "fall": 4, "body_hold_after": 24}
+{"clip": "Mix_HorizontalSlash", "parts": [[0, 2.4, 1, 0]], "frames_60": 144, "peak": 42.9, "peak_frame": 59, "rise": 14, "fall": 19, "body_hold_after": 1}
+{"clip": "Mix_HorizontalSlash", "parts": [[0.35, 0.8, 1, 0.12], [0.8, 1.25, 3, 0.4], [1.25, 1.5, 1, 0]], "frames_60": 82, "peak": 95.2, "peak_frame": 38, "rise": 3, "fall": 5, "body_hold_after": 24}
+{"clip": "Mix_HorizontalSlash", "parts": [[0.35, 0.8, 1, 0.12], [0.8, 1.25, 1, 0.4], [1.25, 1.5, 1, 0]], "frames_60": 100, "peak": 42.9, "peak_frame": 45, "rise": 10, "fall": 16, "body_hold_after": 24}
