@@ -11,6 +11,51 @@
   "shade": {"follow": [[-55, 54, -31], [-84, 33, 47], [-16, -12, -2]], "hands": ["flat", "flat"]},
   "point": {"wait": [[10, 25, 20], [-133, 56, 86], [8, 6, 0]], "hit": [[-50, 31, 41], [-22, 48, 3], [12, 9, -1]], "follow": [[-47, 25, 33], [-58, 61, 27], [10, 7, -9]], "hands": ["point", "point"]}
  },
+ "body": {
+  "from": "how far the body goes in a gesture. Measured on 19 standing Star Rail casts of 6 characters (welt, gilgamesh, archer, mydei, phainon, flame_reaver): calm = a quarter of them do less, playful = the middle one, forceful = a quarter do more. side, fwd, down in hip heights; the rest in degrees, from the wind-up to the follow-through. Their biggest turns come with a step, so planted_most caps a body whose feet stay",
+  "calm":     {"side": 0.04, "fwd": 0.04, "down": 0.015, "hips_turn": 26, "hips_tilt": 6, "chest_turn": 24, "chest_tilt": 5, "shoulder": 11, "free_arm": 0.36},
+  "playful":  {"side": 0.06, "fwd": 0.10, "down": 0.03, "hips_turn": 49, "hips_tilt": 8, "chest_turn": 49, "chest_tilt": 13, "shoulder": 19, "free_arm": 0.64},
+  "forceful": {"side": 0.10, "fwd": 0.23, "down": 0.06, "hips_turn": 91, "hips_tilt": 11, "chest_turn": 130, "chest_tilt": 21, "shoulder": 28, "free_arm": 1.0},
+  "planted_most": {"side": 0.12, "fwd": 0.14, "down": 0.08, "hips_turn": 30, "hips_tilt": 14, "chest_turn": 56, "chest_tilt": 24, "shoulder": 28, "free_arm": 1.0},
+  "words": {"forceful": "huge|power|forc|brutal|ang(ry|er)|furious|fierce|crush|strong|wild|violent|heavy", "calm": "calm|cool|cold|soft|gentle|lazy|serene|quiet|slow|bored|sleepy|solemn|tired",
+            "playful": "play|cheek|teas|whims|mischie|bounc|happy|cute|fun|crisp|proud|smug"},
+  "default": "playful",
+  "kind_scale": {"basic": 1.0, "light": 1.1, "followup": 1.1, "heavy": 1.3, "ultimate": 1.5},
+  "poses_about": "share of the numbers above in each key pose, for a right-handed gesture (left is the mirror image). side: minus = weight on the hip of the acting hand; turn: minus = that shoulder goes back; chest_tilt is against the hips, so the opposite sign makes the curve. lean: degrees when the form's lean is none",
+  "poses": {
+   "wind":    {"side": -0.6, "fwd": -0.45, "down": 0.6, "hips_turn": -0.5, "hips_tilt": -0.5, "chest_turn": -0.5, "chest_tilt": 0.6, "shoulder": 0.0, "lean": -4, "free": "wind"},
+   "through": {"side": 0.4, "fwd": 0.55, "down": 1.0, "hips_turn": 0.5, "hips_tilt": 0.7, "chest_turn": 0.5, "chest_tilt": -0.5, "shoulder": 1.0, "lean": 3, "free": "through"},
+   "hold":    {"side": 0.6, "fwd": 0.3, "down": 0.4, "hips_turn": 0.35, "hips_tilt": 0.9, "chest_turn": 0.35, "chest_tilt": -0.7, "shoulder": 0.5, "lean": -3, "free": "hold"},
+   "back":    {"side": -0.7, "fwd": -0.5, "down": 0.4, "hips_turn": -0.3, "hips_tilt": -0.7, "chest_turn": -0.2, "chest_tilt": 0.8, "shoulder": 0.6, "lean": -6, "free": "hold"},
+   "in":      {"side": 0.0, "fwd": -0.3, "down": 1.2, "hips_turn": 0.0, "hips_tilt": 0.0, "chest_turn": 0.0, "chest_tilt": 0.0, "shoulder": 0.3, "lean": 10, "free": "hold"},
+   "open":    {"side": 0.6, "fwd": 0.3, "down": 0.0, "hips_turn": 0.2, "hips_tilt": 0.6, "chest_turn": 0.2, "chest_tilt": -0.6, "shoulder": 0.5, "lean": -4, "free": "hold"}
+  },
+  "times_from": "frames. In the casts the hips and chest are fastest 4 frames before the hit, the hand 3; they pass their place once and creep back",
+  "times": {"hips_early": 4, "chest_late": 2, "arm_late": 3, "over_frames": 3, "over": 0.12, "wait_more": 0.15, "arrive": 12, "sway_every": 30},
+  "drift_from": "what still moves in a held pose: half of the calm Star Rail clips move more (hips 0.028 hip heights, chest 4.5 degrees)",
+  "drift": {"side": 0.02, "fwd": 0.015, "down": 0.006, "hips_turn": 2.5, "chest_turn": 4, "chest_tilt": 2, "shoulder": 2},
+  "arm_turn": {"from": "how far the chest was turned when the arm poses above were made; the arm keeps that aim", "wait": -8, "hit": 3},
+  "head": {"from": "the head goes with this share of the chest; the rest is taken back so she keeps looking", "goes_along": 0.2, "neck_share": 0.4, "prop_down": 14, "chin_up": -9, "chin_down": 8},
+  "knee_give": {"from": "digest motion-quality: the hips sink at least this much, or a straight leg snaps", "still": 0.02, "side": 0.5, "fwd": 0.8},
+  "recipe_hip_m": 1.1454,
+  "asks": {
+   "from": "words in a pose sentence of the form that change the body of that beat (before the strike: any beat before it)",
+   "back_hip": {"words": "weight( is| goes| stays)?( back)? on (the|one|her|his) (back |rear )?(hip|leg|foot)|hips? shifts? back", "side": 1.35, "fwd": 1.35, "hips_tilt": 1.35},
+   "turned":   {"words": "turned?( a little| slightly)? (off|away|aside)|shows? (her|his) shoulder", "hips_turn": 1.25, "chest_turn": 1.3},
+   "leans_in": {"words": "leans? in\\b|leans? into", "fwd": 1.4},
+   "bounce":   {"words": "bounces? back|small bounce|springs? back|recoils?", "over": 2.5}
+  },
+  "free_arm": {
+   "from": "the arm that does not act, right-hand numbers as in gestures. free_arm above = the share of the way from rest to these",
+   "rest":    [[-4, 0, 54], [-16, 0, 0], [0, 0, 0]],
+   "wind":    [[-24, 0, 44], [-42, 0, 14], [-8, 0, 0]],
+   "through": [[34, 0, 22], [-34, 0, 0], [-34, 0, 0]],
+   "hold":    [[16, 0, 34], [-34, 0, 0], [-22, 0, 0]]
+  },
+  "flow": {"from": "in a change between a gesture and the idle: which part starts first (0) and last (1). Real casts come to rest over about 20 frames, one part after the other", "spread": 0.35, "over": 0.1, "arrive": 0.65,
+           "order": {"Hips": 0, "Spine": 0.1, "Chest": 0.25, "UpperChest": 0.3, "Neck": 0.35, "Head": 0.4, "Shoulder": 0.45, "UpperArm": 0.5, "LowerArm": 0.75, "Hand": 1.0}},
+  "wave": {"words": "\\b(one|two|three)( small| soft| little| slow)* waves?\\b", "deg": 16, "count": {"one": 1, "two": 2, "three": 3}}
+ },
  "hands": {
   "from": "curl by job, digest weight-joins-idle-hands-feet. 0 = straight finger, 1 = fist. wrist = the Hand x angle that goes with it (minus = bent back)",
   "relaxed": {"Thumb": 0.15, "Index": 0.18, "Middle": 0.24, "Ring": 0.28, "Little": 0.32},
@@ -47,7 +92,9 @@
   "speed_low_fail": 0.5, "speed_high_fail": 1.6, "recorded_speed_high": 4.0,
   "same_clip_blend_s": 0.034, "hold_dead_s": 0.1,
   "foot_down_m": 0.03, "foot_slide_ms": 0.3, "foot_slide_m": 0.1,
-  "strike_low": 3.5, "wrong_limb_share": 0.33, "contact_off_frames": 3, "contact_off_fail_frames": 6
+  "strike_low": 3.5, "wrong_limb_share": 0.33, "contact_off_frames": 3, "contact_off_fail_frames": 6,
+  "body_change_from": "only the arm moves: 0 of 28 real attacks and 0 of 23 real casts are below the fail number (stillest 0.071 and 0.062); two moves the owner called stiff had 0.023 and 0.053",
+  "body_change_fail": 0.06, "body_change_warn": 0.10, "body_change_real": 0.07
  },
  "words": {
   "from": "E01 posewords.py. Metres are for a hero whose hips are 1 m up",

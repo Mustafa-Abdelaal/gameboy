@@ -12,7 +12,8 @@ Opened by step 4. The join file is `pipeline/<id>/recipes/<Name>.move.json`.
 | `blend` | seconds of smooth change into the NEXT part; 0.15 if left out |
 | `swap` | `true` when a sword is taken out or put away in that blend |
 | `hold` | freezes the last moment. Do not add it: use a slow part (below). `"drift": true` with it keeps the pose moving slowly |
-| `legs` | recipe parts only: the idle clip the legs copy, so the feet stay put. `plan` writes it |
+| `legs` | recipe parts only: the idle clip whose footprints she keeps; the knees bend when the hips move. `plan` writes it |
+| `wave` | the hand waves in the blend after this part. `plan` writes it |
 
 For the whole move: `"loop": true` (idles only), `"hold_end": true` (defeat only).
 

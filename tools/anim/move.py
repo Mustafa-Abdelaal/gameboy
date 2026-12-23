@@ -32,7 +32,7 @@ import plan_move  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MIN_FREE_MB = 2000
 MOVE_KEYS = {"parts", "blend", "loop", "hold_end"}
-PART_KEYS = {"clip", "from", "to", "speed", "hold", "blend", "swap", "drift", "legs"}
+PART_KEYS = {"clip", "from", "to", "speed", "hold", "blend", "swap", "drift", "legs", "wave"}
 LIBRARIES = {"imported": "_imported.res", "custom": "_anims.res"}    # what comes before the / in a part's clip
 # QA message -> what to do about it
 QA_FIXES = (
@@ -168,7 +168,7 @@ def build(cid, name, move, recipes, work, problems):
         if code != 0 or not os.path.exists(parts_lib):
             tail = [x for x in out.splitlines() if x.startswith(("build_library", "ERROR", "usage"))]
             raise Stop("the build failed: %s" % " | ".join(tail[:4] or out.splitlines()[-4:]))
-    spec = {"name": name, "loop": move.get("loop", False), "drift_speed": find_clip.LIMITS["join"]["drift_speed"], "parts": []}
+    spec = {"name": name, "loop": move.get("loop", False), "drift_speed": find_clip.LIMITS["join"]["drift_speed"], "flow": find_clip.LIMITS["body"]["flow"], "parts": []}
     if "blend" in move:
         spec["blend"] = move["blend"]
     for p in move["parts"]:
@@ -249,7 +249,7 @@ def pictures(cid, name, lib, work, fastest, length, hand=None):
             os.remove(path)
     # both pictures in one Godot start: loading the hero is the slow part
     p = subprocess.run([os.path.join(ROOT, "tools/anim/sheet.sh"), "assets/characters/%s/%s_model.tscn" % (cid, cid),
-                        os.path.relpath(lib, ROOT), name, os.path.relpath(full, ROOT), str(12 if length > 2.0 else 8), "front,side",
+                        os.path.relpath(lib, ROOT), name, os.path.relpath(full, ROOT), str(12 if length > 2.0 else 8), "front,side,three",
                         "--out2=" + zoom, "--frames2=8", "--from2=%.2f" % lo, "--to2=%.2f" % min(length, lo + 0.4), *more],
                        cwd=ROOT, capture_output=True, text=True, errors="replace", timeout=600)
     if not (os.path.exists(full) and os.path.exists(zoom) and (not hand or os.path.exists(close))):
@@ -378,7 +378,7 @@ def do_try(cid, name, moment, work):
         planned = (where.beats[-1]["b"] - where.first) / 60.0
         if abs(length - planned) > planned * 0.1:
             print("  The form asks for %.2f s, this is %.2f s. Fix: change 'to' of the last part." % (planned, length))
-    print("Took %.0f s. Length %.2f s. Open ALL pictures with Read (top row front, bottom row side):" % (time.time() - began, length))
+    print("Took %.0f s. Length %.2f s. Open ALL pictures with Read (rows: front, side, the battle's view):" % (time.time() - began, length))
     print("  whole move:            " + full)
     print("  fastest part %.2f-%.2f: %s" % (lo, hi, zoom))
     if close:

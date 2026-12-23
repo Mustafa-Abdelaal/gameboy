@@ -5,6 +5,7 @@ Each beat lasts N frames in the form. The blend into it takes B of them, so its 
 later and lasts N - B. That way the whole move is exactly as long as the form says.
 """
 import json
+import math
 import os
 import re
 
@@ -141,17 +142,26 @@ def mark_swaps(parts, table, weapon, beats):
             parts[i]["swap"] = True
 
 
+def mark_wave(parts, beats):
+    """"hand flutters down in two small waves": the acting hand waves on the way back to the idle."""
+    m = re.search(BODY["wave"]["words"], beats[-1]["pose"], re.I)
+    lead = [b["lead"][0] for b in beats if b["lead"][:2] in ("R_", "L_")]
+    if m and lead and len(parts) > 1 and parts[-2].get("legs"):
+        parts[-2]["wave"] = {"hand": lead[-1], "times": BODY["wave"]["count"][m.group(1).lower()], "deg": BODY["wave"]["deg"]}
+
+
 def move_text(parts):
     return '{"parts": [\n  %s\n]}\n' % ",\n  ".join(json.dumps(p) for p in parts)
 
 
 # --- the starter recipe for one hand (the finger flick of the animate-moves skill, references/gestures.md) ---
 
-POSES = fc.LIMITS["gestures"]
+POSES, BODY = fc.LIMITS["gestures"], fc.LIMITS["body"]
 GESTURES = (("palm", r"\bopen palm|\bpalm (push|thrust|out)|\bstop\b"), ("snap", r"\bsnaps? (her |his |the )?(two )?fingers\b(?! open)"),
             ("boop", r"\bboops?\b|\bpokes?\b|\bnudges?\b|\btaps?\b|\bgentle push"), ("point", r"\bpoints?\b"), ("flick", r"\bflicks?\b|fingers? (snap|spring)s? open"))
 SHADE = r"\bshad(e|es|ing)\b.*\beyes?\b"
 ARM = ("UpperArm", "LowerArm", "Hand")
+EASE_POWER = 3    # the same as in pose_lib.gd
 SHADE_FRAMES = 12    # raising the hand to the eyes
 
 
@@ -176,43 +186,194 @@ def arm_keys(steps):
     return {"R_" + bone: [[t] + pose[i] + ([ease] if ease else []) for t, pose, ease in steps] for i, bone in enumerate(ARM)}
 
 
-def lean_into(keys, beats, sec, end):
-    """The form's lean column as Spine and Chest x, half each. "none" keeps the gesture's own small turns."""
-    marks = []
-    for b in beats:
-        if b["verb"] in ("strike", "toss"):
-            t, ease = sec(b["b"]), "in"
-        else:
-            t, ease = sec(min(b["b"], b["a"] + POSES["lean_frames"])), "inout"
-        marks.append((max(0, sec(b["a"])), min(t, end), ease, POSES["lean"].get(b["lean"])))
-    if not any(m[3] for m in marks):
-        return
-    for bone in ("Spine", "Chest"):
-        old, line = keys[bone], []
-        for t0, t1, ease, lean in marks:
-            near = next((k for k in reversed(old) if k[0] <= t1), old[0])
-            x = lean / 2 if lean else near[1]
+# --- the body that goes with the hand ---
+# A body pose is a dict: side, fwd, down (hip heights), hips_turn, hips_tilt, chest_turn, chest_tilt, shoulder, lean (degrees).
+
+SIZES = ("side", "fwd", "down", "hips_turn", "hips_tilt", "chest_turn", "chest_tilt", "shoulder")
+
+
+def strength(head, planted=True):
+    """The named strength the FEEL words choose, made larger for a heavier KIND -> (name, {what: size})"""
+    found = sorted((m.start(), name) for name, words in BODY["words"].items() for m in [re.search(r"\b(%s)" % words, head.get("FEEL", ""), re.I)] if m)
+    name = found[0][1] if found else BODY["default"]
+    scale = BODY["kind_scale"].get(head.get("KIND", ""), 1.0)
+    return name, {k: min(v * scale, BODY["planted_most"][k]) if planted else v * scale for k, v in BODY[name].items()}
+
+
+def asked(text):
+    """What the words of a pose sentence change -> {what: factor}"""
+    out = {}
+    for name, ask in BODY["asks"].items():
+        if name != "from" and re.search(ask["words"], text, re.I):
+            out.update({k: v for k, v in ask.items() if k != "words"})
+    return out
+
+
+def pose_of(name, size, lean, asks):
+    share = BODY["poses"][name]
+    out = {k: share[k] * size[k] * asks.get(k, 1.0) for k in SIZES}
+    # "none" in the lean column still leans a little with the weight
+    out["lean"] = POSES["lean"].get(lean) or share["lean"]
+    return out
+
+
+def moved(pose, by=0.0, drift=0.0):
+    """The same pose, `by` further from standing and `drift` times the small wandering of a held pose."""
+    return {k: v if k == "lean" else v * (1 + by) + drift * BODY["drift"].get(k, 0) for k, v in pose.items()}
+
+
+def turn(x, y, z):
+    """Degrees -> turn matrix, in the order pose_lib.gd uses (z, then y, then x)."""
+    (a, b), (c, d), (e, f) = [(math.cos(math.radians(v)), math.sin(math.radians(v))) for v in (x, y, z)]
+    return [[c * e, -c * f, d], [a * f + b * d * e, a * e - b * d * f, -b * c], [b * f - a * d * e, b * e + a * d * f, a * c]]
+
+
+def times(*all_turns):
+    out = all_turns[0]
+    for m in all_turns[1:]:
+        out = [[sum(out[i][k] * m[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+    return out
+
+
+def back(m):
+    return [list(r) for r in zip(*m)]
+
+
+def degrees(m, near=(0, 0, 0)):
+    """Turn matrix -> [x, y, z] degrees, each as close to `near` as a full circle allows."""
+    v = [math.degrees(math.atan2(-m[1][2], m[2][2])), math.degrees(math.asin(max(-1, min(1, m[0][2])))), math.degrees(math.atan2(-m[0][1], m[0][0]))]
+    return [round(a + 360 * round((n - a) / 360), 1) for a, n in zip(v, near)]
+
+
+def bones_of(pose):
+    """A body pose as recipe values."""
+    y, z = pose["chest_turn"] - pose["hips_turn"], pose["chest_tilt"]
+    give = BODY["knee_give"]
+    down = max(pose["down"], 0) + give["still"] + give["side"] * pose["side"] ** 2 + give["fwd"] * pose["fwd"] ** 2
+    return {"Hips_pos": [round(v * BODY["recipe_hip_m"], 3) for v in (pose["side"], -down, pose["fwd"])], "Hips": [0, round(pose["hips_turn"], 1), round(pose["hips_tilt"], 1)],
+            "Spine": [pose["lean"] / 2] + [round(v * 0.4, 1) for v in (y, z)], "Chest": [pose["lean"] / 2] + [round(v * 0.6, 1) for v in (y, z)],
+            "R_Shoulder": [0, round(pose["chest_turn"] * 0.15, 1), round(5 - pose["shoulder"], 1)]}
+
+
+def ease(name, u):
+    return {"in": u ** EASE_POWER, "out": 1 - (1 - u) ** EASE_POWER}.get(name, u * u * (3 - 2 * u))
+
+
+def at_time(line, t):
+    """The value of a line of keys at a second, eased as pose_lib.gd does it."""
+    if t <= line[0][0]:
+        return line[0][1:4]
+    for a, b in zip(line, line[1:]):
+        if t <= b[0]:
+            u = ease(b[4] if len(b) > 4 else "inout", (t - a[0]) / (b[0] - a[0]))
+            return [p + (q - p) * u for p, q in zip(a[1:4], b[1:4])]
+    return line[-1][1:4]
+
+
+def chest_at(keys, t, shoulder=False):
+    return times(*[turn(*at_time(keys[k], t)) for k in ("Hips", "Spine", "Chest") + (("R_Shoulder",) if shoulder else ())])
+
+
+def body_keys(marks, end):
+    """marks: [(second it leaves the last pose, second it is there, body pose, ease)] -> keys. The chest follows the hips a little later."""
+    keys, late = {}, BODY["times"]["chest_late"] / F
+    for i, (go, there, pose, how) in enumerate(marks):
+        for bone, v in bones_of(pose).items():
+            lag = 0 if bone in ("Hips_pos", "Hips") or i == 0 else late
+            line = keys.setdefault(bone, [])
             if not line:
-                line.append([0, x] + near[2:4])
+                line.append([0] + v)
                 continue
-            if t0 > line[-1][0]:
-                line.append([t0] + line[-1][1:4] + ["inout"])
-            if t1 > line[-1][0]:
-                line.append([t1, x] + near[2:4] + [ease])
+            a, b = min(go + lag, end), min(there + lag, end)
+            if a > line[-1][0] + 0.5 / F:
+                line.append([round(a, 3)] + line[-1][1:4] + ["inout"])
+            if b > line[-1][0] + 0.5 / F:
+                line.append([round(b, 3)] + v + [how])
+    for line in keys.values():
         if line[-1][0] < end:
             line.append([end] + line[-1][1:4] + ["inout"])
-        keys[bone] = line
+    return keys
 
 
-def cast_recipe(name, g, rows, length):
+def look(rows, frame, beat_text=""):
+    """The F rows at a form frame -> (nod in degrees, tilt in degrees, plus = to the hero's right)"""
+    H, row = BODY["head"], next((r for r in rows["F"] if int(r[0].split(">")[0]) <= frame < int(r[0].split(">")[1])), None)
+    if not row:
+        return 0, 0
+    m = re.search(r"tilts? (\d+) degrees to (?:her|his|its|their) (left|right)", row[3], re.I)
+    tilt = (int(m.group(1)) * (1 if m.group(2).lower() == "right" else -1)) if m else 0
+    text = row[3] + " " + beat_text
+    nod = H["chin_up"] if re.search(r"chin up|looks up", text, re.I) else H["chin_down"] if re.search(r"chin down|looks down", text, re.I) and row[2] != "prop" else 0
+    return (H["prop_down"] if row[2] == "prop" else nod), tilt
+
+
+def head_keys(keys, beats, rows, sec, end, flip=1):
+    """The head keeps its look (the F rows) while the chest turns under it: a key at every key of the chest and at every change of look."""
+    H, spots, slow = BODY["head"], [], BODY["times"]["arrive"] / F
+    for f in sorted({b["a"] for b in beats} | {int(r[0].split(">")[0]) for r in rows["F"]}):
+        if beats[0]["a"] <= f and sec(f) < end:
+            nod, tilt = look(rows, f, next((b["pose"] for b in beats if b["a"] <= f < b["b"]), ""))
+            if not spots:
+                spots = [[0, nod, tilt * flip, 0]]
+            elif [nod, tilt * flip] != spots[-1][1:3]:
+                spots += [[max(sec(f), spots[-1][0])] + spots[-1][1:], [round(min(sec(f) + slow, end), 3), nod, tilt * flip, 0]]
+    out = {"Neck": [], "Head": []}
+    eases = {k[0]: k[4:] for k in keys["Chest"]}
+    for t in sorted(set(eases) | {k[0] for k in spots}):
+        nod, tilt, _ = at_time(spots, t)
+        chest = chest_at(keys, t)
+        x, y, z = [v * H["goes_along"] for v in degrees(chest)]
+        v = degrees(times(back(chest), turn(nod + x, y, tilt + z)))
+        for bone, part in (("Neck", H["neck_share"]), ("Head", 1 - H["neck_share"])):
+            out[bone].append([t] + [round(a * part, 1) for a in v] + (eases.get(t, ["inout"]) if t else []))
+    keys.update(out)
+
+
+def steady_arm(keys, steps):
+    """The arm keys, with the turn of the body taken out of the upper arm: the hand keeps the pose and aim it was made with."""
+    out, near = arm_keys([s[:3] for s in steps]), [0, 0, 0]
+    for line, (t, _, _, aim) in zip(out["R_UpperArm"], steps):
+        lean = at_time(keys["Spine"], t)[0]
+        was = times(turn(lean, aim / 2, 0), turn(lean, aim / 2, 0), turn(0, 0, 5))
+        near = degrees(times(back(chest_at(keys, t, True)), was, turn(*line[1:4])), near)
+        line[1:4] = near
+    return out
+
+
+def free_pose(name, size):
+    """Between the arm at rest and the drawn answer, as far as the strength says."""
+    A = BODY["free_arm"]
+    return [[round(r + (v - r) * size["free_arm"], 1) for r, v in zip(a, b)] for a, b in zip(A["rest"], A[name])]
+
+
+def held(marks, pose, t, until):
+    """A held pose keeps wandering: a slow sway to one side and back, until it is left."""
+    every, n, sign = BODY["times"]["sway_every"] / F, 0, 1
+    n = max(1, round((until - t) / every))
+    if until - t < 4 / F:
+        return
+    for i in range(n):
+        a, b = t + (until - t) * i / n, t + (until - t) * (i + 1) / n
+        marks.append((a, b, moved(pose, drift=sign), "inout"))
+        sign = 0 if sign else 1
+
+
+def cast_recipe(name, g, rows, length, head):
     """Hands meet at the chest, then are pushed apart while something grows between them."""
     b, end = g["main"], round(length, 3)
     start = g["beats"][-1]["b"] - round(length * F)
     grown = min(end, round((b["b"] - start) / F, 3))
     first, last = round(grown * 0.2, 3), POSES["cast"]["follow"]
     steps = [(0, POSES["cast"]["wait"], None), (first, POSES["cast"]["wait"], "inout"), (grown, last, "inout")] + ([(end, last, "inout")] if grown < end else [])
-    keys = {"Spine": [[0, -1, 0, 0], [grown, -3, 0, 0, "inout"]], "Chest": [[0, -1, 0, 0], [grown, -3, 0, 0, "inout"]], "Head": [[0, 10, 0, 0], [grown, 2, 0, 4, "inout"]]}
-    lean_into(keys, g["beats"], lambda f: round((f - start) / F, 3), end)
+    def sec(f):
+        return round((f - start) / F, 3)
+    size, asks = strength(head, b["feet"] == "planted")[1], asked(b["pose"])
+    opened = pose_of("open", size, b["lean"], asks)
+    marks = [(0, 0, pose_of("in", size, "none", asks), None), (first, grown, opened, "inout")]
+    held(marks, opened, grown, end)
+    keys = body_keys(marks, end)
+    keys.update(mirrored({"R_Shoulder": keys["R_Shoulder"]}))
+    head_keys(keys, g["beats"], rows, sec, end)
     right = arm_keys(steps)
     if not b["lead"].startswith("L_"):
         keys.update(right)
@@ -225,11 +386,13 @@ def cast_recipe(name, g, rows, length):
             "base": "stance_relaxed", "keys": keys}
 
 
-def hand_recipe(name, g, rows, sentence, length, after_cast=False):
-    """-> the recipe dict, or None when no gesture is known for it. after_cast: the other hand still holds what both hands made."""
+def hand_recipe(name, g, rows, sentence, length, after_cast=False, head=None):
+    """-> the recipe dict, or None when no gesture is known for it. after_cast: the other hand still holds what both hands made.
+    head: the first lines of the form; FEEL and KIND choose how far the body goes."""
+    head = head or {}
     kind = gesture(g, sentence)
     if kind == "cast":
-        return cast_recipe(name, g, rows, length)
+        return cast_recipe(name, g, rows, length, head)
     beats = g["beats"][1:] if g["beats"][0]["verb"] == "gather" and len(g["beats"]) > 1 else g["beats"]
     hits = [b for b in beats if b["verb"] in ("strike", "toss")]
     if not kind or len(hits) != 1 or hits[0] is beats[0]:
@@ -242,24 +405,43 @@ def hand_recipe(name, g, rows, sentence, length, after_cast=False):
     after = [b for b in beats if b["verb"] == "follow" and b["a"] >= hit["b"] and sec(b["b"]) < end]
     t3 = sec(after[0]["b"]) if after else round((t2 + end) / 2, 3)
     p = POSES[kind]
-    steps = [(0, p["wait"], None), (t1, p["wait"], "inout"), (t2, p["hit"], "in"), (t3, p["follow"], "out")]
+    aim = BODY["arm_turn"]
+    steps = [(0, p["wait"], None, aim["wait"]), (t1, p["wait"], "inout", aim["wait"]), (t2, p["hit"], "in", aim["hit"]), (t3, p["follow"], "out", aim["hit"])]
     shade = next((b for b in beats if b["verb"] == "gesture" and re.search(SHADE, b["pose"], re.I) and sec(b["a"]) >= t3), None)
     if shade:
         up = round(sec(shade["a"]) + SHADE_FRAMES / F, 3)
-        steps += [(sec(shade["a"]), p["follow"], "inout")] * (sec(shade["a"]) > t3) + [(up, POSES["shade"]["follow"], "inout")]
-    steps += [(end, steps[-1][1], "inout")] * (steps[-1][0] < end)
-    keys = {
-        "Hips_pos": [[0, -0.03, -0.02, -0.01], [t1, -0.03, -0.021, -0.01, "inout"], [t2, -0.03, -0.02, 0, "in"], [end, -0.03, -0.02, 0, "inout"]],
-        "Spine": [[0, -3, -4, 0], [t1, -3.5, -4, 0, "inout"], [t2, 0, 1, 0, "in"], [end, 1, 1, 0, "inout"]],
-        "Chest": [[0, -3, -4, 0], [t1, -3.5, -4, 0, "inout"], [t2, 0, 2, 0, "in"], [end, 1, 2, 0, "inout"]],
-        "Head": [[0, 2, 4, 12], [t1, 2, 4, 13, "inout"], [t2, 0, -2, 12, "in"], [end, 1, -2, 11, "inout"]],
-    }
-    lean_into(keys, beats, sec, end)
-    keys.update(arm_keys(steps))
-    if after_cast:    # it lets go after the strike and sinks to her side
-        both, rest = POSES["cast"]["follow"], [[-4, 0, 54], [-16, 0, 0], [0, 0, 0]]
-        keys.update({"L_" + k[2:]: v for k, v in mirrored(arm_keys([(0, both, None), (t2, both, "inout"), (max(t3, round(t2 + 0.35, 3)), rest, "inout")])).items()})
+        steps += [(sec(shade["a"]), p["follow"], "inout", aim["hit"])] * (sec(shade["a"]) > t3) + [(up, POSES["shade"]["follow"], "inout", aim["hit"])]
+    steps += [(end, steps[-1][1], "inout", aim["hit"])] * (steps[-1][0] < end)
+
+    T, size = BODY["times"], strength(head, all(b["feet"] == "planted" for b in beats))[1]
+    early = asked(" ".join(b["pose"] for b in fc.beats(rows) if b["a"] < hit["a"]))
+    late = asked(" ".join(b["pose"] for b in beats if b["a"] >= hit["a"] and b["verb"] in ("strike", "toss", "follow")))
+    go, top = round(max(t1 - T["hips_early"] / F, 0), 3), round(t2 + T["over_frames"] / F, 3)
+    wind, through, over = pose_of("wind", size, beats[0]["lean"], early), pose_of("through", size, hit["lean"], late), T["over"] * late.get("over", 1)
+    marks = [(0, 0, wind, None), (0, go, moved(wind, T["wait_more"]), "inout"), (go, t2, through, "inout"), (t2, top, moved(through, over), "out")]
+    clock = top
+    if "over" in late:    # a bounce: back past the place where it will rest
+        clock = round(top + T["arrive"] / F / 2, 3)
+        marks.append((top, clock, moved(pose_of("hold", size, hit["lean"], {}), -over), "inout"))
+    for b in [b for b in beats if b["a"] >= hit["b"]]:
+        pose, a, z = pose_of("back" if b is shade else "hold", size, b["lean"], asked(b["pose"])), max(sec(b["a"]), clock), min(sec(b["b"]), end)
+        there = min(z, a + T["arrive"] / F)
+        if z - a > 1 / F:
+            marks.append((a, there, pose, "inout"))
+            held(marks, pose, there, z)
+            clock = z
     left = hit["lead"].startswith("L_")
+    keys = body_keys(marks, end)
+    head_keys(keys, beats, rows, sec, end, -1 if left else 1)
+    keys.update(steady_arm(keys, steps))
+    lag, rest = T["arm_late"] / F, free_pose("hold", size)
+    if after_cast:    # it lets go after the strike and sinks to her side
+        both = POSES["cast"]["follow"]
+        other = [(0, both, None), (t2, both, "inout"), (max(t3, round(t2 + 0.35, 3)), rest, "inout")]
+    else:
+        other = [(0, free_pose("wind", size), None), (round(go + lag, 3), free_pose("wind", size), "inout"), (round(top + lag, 3), free_pose("through", size), "inout"),
+                 (round(max(t3, top) + 2 * lag + T["arrive"] / F, 3), rest, "inout")]
+    keys.update({"L_" + k[2:]: v for k, v in mirrored(arm_keys([x for x in other if x[0] < end] + [(end, rest, "inout")])).items()})
     if left:
         swap = mirrored({k: v for k, v in keys.items() if not k.startswith("L_")})
         swap.update({"R_" + k[2:]: v for k, v in mirrored({"R_" + k[2:]: v for k, v in keys.items() if k.startswith("L_")}).items()})
@@ -386,6 +568,7 @@ def plan(cid, name, head, rows, picks, force=False, entries=None):
     parts, table, more = join(segs)
     notes += more
     mark_swaps(parts, table, head["WEAPON"], fc.beats(rows))
+    mark_wave(parts, fc.beats(rows))
     folder = os.path.join(fc.ROOT, "pipeline", cid, "recipes")
     os.makedirs(folder, exist_ok=True)
     out, ok = [], True
@@ -393,7 +576,7 @@ def plan(cid, name, head, rows, picks, force=False, entries=None):
     for i, s in enumerate(recipes):
         path = os.path.join(folder, s["clip"] + ".json")
         r = hand_recipe(s["clip"], s["group"], rows, head["SENTENCE"], s["length"],
-                        i > 0 and recipes[i - 1]["group"]["main"]["verb"] == "cast" and recipes[i - 1]["group"]["main"]["lead"] == "both_hands")
+                        i > 0 and recipes[i - 1]["group"]["main"]["verb"] == "cast" and recipes[i - 1]["group"]["main"]["lead"] == "both_hands", head)
         if os.path.exists(path) and not force:
             out.append("KEPT   %s was already there; it must last %.3f s" % (path, s["length"]))
         elif r:

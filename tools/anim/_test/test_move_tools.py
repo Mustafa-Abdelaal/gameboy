@@ -130,6 +130,66 @@ class Gestures(unittest.TestCase):
         self.assertEqual(["legs" in p for p in self.parts], [False, True, True, False])
 
 
+class Body(unittest.TestCase):
+    """The whole body takes part in a gesture that plan writes."""
+    def recipe(self, feel="playful", lead="R", kind="basic"):
+        head, rows = form(BASIC)
+        head = dict(head, FEEL=feel, KIND=kind)
+        rows = dict(rows, A=[[c.replace("R_", lead + "_") if i == 2 else c for i, c in enumerate(r)] for r in rows["A"]])
+        segs = pm.segments(rows, "alice", {}, head["WEAPON"], "B", fc.load_index("alice"))[0]
+        pm.join(segs)    # it writes the lengths
+        seg = [s for s in segs if s["kind"] == "recipe"][0]
+        return pm.hand_recipe(seg["clip"], seg["group"], rows, head["SENTENCE"], seg["length"], False, head)["keys"]
+
+    def reach(self, line, axis):
+        return max(k[axis] for k in line) - min(k[axis] for k in line)
+
+    def test_hips_wind_up_against_the_hand_and_go_through(self):
+        k = self.recipe()
+        self.assertLess(k["Hips"][0][2], -10)
+        self.assertGreater(max(x[2] for x in k["Hips"]), 10)
+        self.assertLess(k["Hips_pos"][0][1], 0)
+        self.assertGreater(k["Hips_pos"][-1][1], 0)
+
+    def test_words_and_kind_choose_the_size(self):
+        calm, playful, forceful = [self.reach(self.recipe(f)["Hips_pos"], 3) for f in ("calm", "playful", "huge")]
+        self.assertLess(calm, playful)
+        self.assertLess(playful, forceful)
+        self.assertGreater(self.reach(self.recipe(kind="heavy")["Hips_pos"], 1), self.reach(self.recipe()["Hips_pos"], 1))
+
+    def test_a_left_hand_gets_the_mirror_image_but_the_head_tilts_to_the_same_side(self):
+        right, left = self.recipe(), self.recipe(lead="L")
+        self.assertEqual([[t, -x, y, z] for t, x, y, z, *_ in right["Hips_pos"]], [k[:4] for k in left["Hips_pos"]])
+        self.assertEqual([[t, x, -y, -z] for t, x, y, z, *_ in right["R_UpperArm"]], [k[:4] for k in left["L_UpperArm"]])
+        for k in (right, left):
+            tilt = sum(k[b][-1][3] for b in ("Hips", "Spine", "Chest", "Neck", "Head"))
+            self.assertGreater(tilt, 6)
+
+    def test_the_hold_keeps_moving_and_two_waves_are_written(self):
+        head, rows = form(HEAVY)
+        segs = pm.segments(rows, "alice", {}, head["WEAPON"], "H", fc.load_index("alice"))[0]
+        pm.join(segs)
+        s = [s for s in segs if s["kind"] == "recipe"][1]
+        hips = pm.hand_recipe(s["clip"], s["group"], rows, head["SENTENCE"], s["length"], True, head)["keys"]["Hips_pos"]
+        self.assertGreater(len({tuple(k[1:4]) for k in hips[-3:]}), 1)
+        head, rows = form(BASIC)
+        parts = pm.join(pm.segments(rows, "alice", {}, head["WEAPON"], "B", fc.load_index("alice"))[0])[0]
+        pm.mark_wave(parts, pm.fc.beats(rows))
+        self.assertEqual(parts[-2]["wave"]["times"], 2)
+        self.assertEqual(parts[-2]["wave"]["hand"], "R")
+
+    def test_only_the_arm_moves(self):
+        m = motion()
+        for i, p in enumerate(m["bones"]["RightHand"]["pos"]):
+            p[1] += i / 60
+        self.assertIn("only the arm moves", mc.body_problems(m, "basic", None)[0][1])
+        self.assertEqual(mc.body_problems(m, "idle", None), [])
+        for b in ("Hips", "Chest", "Neck", "Head", "LeftUpperArm", "RightUpperArm", "LeftUpperLeg", "RightUpperLeg"):
+            for i, p in enumerate(m["bones"][b]["pos"]):
+                p[2] += 0.2 * i / 60
+        self.assertEqual(mc.body_problems(m, "basic", None), [])
+
+
 class Hands(unittest.TestCase):
     def lint(self, shape):
         r = {"name": "H", "length": 1.0, "hold_end": True, "keys": {"R_hand_shape": [[0, "flick"], [0.5, shape]]}}

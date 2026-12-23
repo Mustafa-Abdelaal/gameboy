@@ -47,7 +47,7 @@ def spread(name, values):
 
 def main():
     hits, table, seen = marks(), collections.defaultdict(collections.Counter), set()
-    peaks, offs, slid, share, fails = [], [], [], [], []
+    peaks, offs, slid, share, fails, body = [], [], [], [], [], []
     for moment, cid, clip in cd.catalog():
         if (cid, clip) in seen or moment == "ultimate":
             continue
@@ -68,6 +68,7 @@ def main():
                 continue
             fails += [(cid, clip, moment, t[:110]) for x, t in lines if x == "FAIL"]
             if group == "attack":
+                body.append(mc.body_change(m)[0])
                 sp = mc.limb_speeds(m)
                 share.append(max(f for f, _, _ in mc.slides(m)))
                 for hit in hits.get((cid, clip), [])[:1]:
@@ -91,6 +92,7 @@ def main():
     spread("strike speed (hip heights/s)", peaks)
     spread("frames hit is off the swing", offs)
     spread("foot slide in attacks (hip heights)", share)
+    spread("body change (hip heights)", body)
     spread("foot slide in quiet clips", slid)
 
 

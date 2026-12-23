@@ -28,7 +28,8 @@ flick) and the join file:
 ```json
 {"parts": [
   {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.1, "blend": 0.217},
-  {"clip": "Alice_Basic_TinySpark_hand", "legs": "imported/HSR_Idle_HandOnHip", "blend": 0.6},
+  {"clip": "Alice_Basic_TinySpark_hand", "legs": "imported/HSR_Idle_HandOnHip", "blend": 0.6,
+   "wave": {"hand": "R", "times": 2, "deg": 16}},
   {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.17}
 ]}
 ```
@@ -37,12 +38,13 @@ Where each number comes from:
 
 - `"to": 0.1`: the ready row, 6 frames / 60.
 - `"blend": 0.217`: the gather row, 13 / 60. The blend raises her hand.
-- `"legs"`: every row says `planted`, so the legs copy the idle.
+- `"legs"`: every row says `planted`, so the feet stay where the idle has them.
+- `"wave"`: the settle row says "two small waves".
 - `"blend": 0.6` and `"to": 0.17`: the settle row, 46 frames = 0.77 s. A blend may be 0.6 at most, so the
   other 0.17 s is idle.
 - Length: 0.1 + 0.217 + 0.52 + 0.6 + 0.17 = 1.6 s. The form says 96 / 60 = 1.6 s.
 
-**Step 5, try.** `tools/anim/move.sh alice try Alice_Basic_TinySpark --moment basic`. It took 51 s and said `PASS`.
+**Step 5, try.** `tools/anim/move.sh alice try Alice_Basic_TinySpark --moment basic`. It took 63 s and said `PASS`.
 Suppose it had said:
 
 ```
@@ -56,11 +58,12 @@ number after the time) of every `R_UpperArm` key by 10. Try again: `PASS`. That 
 **Step 6, look.** One line per picture row, then the seven answers:
 
 - Whole, front: right hand leaves the hip, rises to the collarbone, opens, goes back to the hip.
-- Whole, side: body almost still, forearm folds up and tips forward once.
-- Fast, front and side: bent hand, then open hand; the feet do not move.
-- Hand, front and side: middle finger bent against the thumb, then all fingers spring open.
+- Whole, side: knees bend and hips go back, then hips and chest come forward with the hand.
+- Whole, battle view: right shoulder turns away, then toward the enemy; weight changes hip; free arm swings back.
+- Fast, all rows: bent hand, then open hand; the feet do not move.
+- Hand, all rows: middle finger bent against the thumb, then all fingers spring open.
 
-Question 3 is "no", but this is a gesture, so that is allowed.
+Question 3 is "yes": with the arms covered you still see her turn away, come through and rest on a hip.
 
 **Step 7, keep and check.** `keep` prints one skin line; change only that line. The form has a `release` row
 at -14, so the planned time is (-14 + 42) / 60 = 0.47 s. `detect_hits.sh` says 0.48 s: good. If it prints
@@ -86,6 +89,6 @@ The content check ends without errors.
 
 | Move | Moment and length | Clip or recipe per beat | Fix rounds | Result | Hit time: planned / measured | Rows that need game code | Picture lines, WARN and LOOK left |
 |---|---|---|---|---|---|---|---|
-| Alice_Basic_TinySpark | basic, 1.6 s | ready, settle: HSR_Idle_HandOnHip; rest: Alice_Basic_TinySpark_hand | 1 | kept | release 0.47 / 0.48 s | half smile; the paper spark; sleeve and cape; camera follow to target | the four lines above |
+| Alice_Basic_TinySpark | basic, 1.6 s | ready, settle: HSR_Idle_HandOnHip; rest: Alice_Basic_TinySpark_hand | 1 | kept | release 0.47 / 0.48 s | half smile; the paper spark; sleeve and cape; camera follow to target | the five lines above |
 
 Watch it with `tools/viewer.sh alice`, Animations tab.

@@ -2,11 +2,15 @@ extends SceneTree
 ## The Godot half of tools/anim/move.sh (don't run it by hand).
 ## --mode=make: builds one move clip from parts into a SCRATCH library and measures it.
 ##   --model=res://x.tscn --spec=res://<scratch>/spec.json --out=res://<scratch>/x.res
-##   spec: {"name", "loop"?, "blend", "parts": [{"clip", "lib", "from"?, "to"?, "speed"?, "hold"?, "blend"?, "swap"?, "drift"?, "real"?, "legs"?, "legs_lib"?}], "drift_speed"}
+##   spec: {"name", "loop"?, "blend", "parts": [{"clip", "lib", "from"?, "to"?, "speed"?, "hold"?, "blend"?, "swap"?, "drift"?, "real"?, "legs"?, "legs_lib"?, "wave"?}], "drift_speed", "flow"?}
 ##   One part with no from/to/speed/hold is copied as it is. Otherwise the parts are played one after
 ##   another, "blend" seconds of smooth cross-fade between them, sword states taken from every part.
 ##   drift: during "hold" the clip goes on very slowly instead of standing dead still.
-##   legs: hips, legs and feet of the part come from that clip (the idle), so a hand gesture keeps her own stance.
+##   legs: the part stands on the feet of that clip (the idle). The hips are that clip's hips plus the shift and turn the
+##   recipe gives them (Hips_pos, Hips); the knees bend so that both feet stay where they are.
+##   flow: {"order": {bone: 0 to 1}, "spread", "over", "arrive"}: in a change between two parts on the same feet the hips go first and the hand
+##   last, and in the change into the last part the body swings a little past its place and comes back.
+##   wave: {"hand": "R", "times": 2, "deg": 12}: the hand waves that often during the change after the part.
 ##   Prints "PROBLEM FAIL|WARN <text>", "FASTEST <seconds>" and "LENGTH <seconds>".
 ##   --dump=res://<scratch>/x.json: writes where every main bone is, 60 times a second, for move_checks.py.
 ## --mode=probe: --model= --lib=res://x.res --dump=res://<scratch>/x.json: the same numbers for every clip of a library.
@@ -182,13 +186,14 @@ func _make() -> int:
 				print("PROBLEM FAIL part '%s': there is no clip '%s' for \"legs\". Fix: write the idle clip there." % [p["clip"], p["legs"]])
 				return 1
 			_stand_like(anim, stance.get_animation(String(p["legs"])))
+		var stands := String(p.get("legs", p["clip"]))    # parts with the same name here share their footprints
 		WeaponTracks.add(anim, model_path)    # only adds the sword tracks a part does not have
 		var a := float(p.get("from", 0.0))
 		var b := minf(float(p.get("to", anim.length)), anim.length)
 		if a < 0.0 or b - a < STEP or float(p.get("speed", 1.0)) <= 0.0:
 			print("PROBLEM FAIL part '%s': from %.2f to %.2f is empty (the clip is %.2f s). Fix: from must be smaller than to, speed above 0." % [p["clip"], a, b, anim.length])
 			return 1
-		parts.append({"real": bool(p.get("real", false)), "anim": anim, "name": String(p["clip"]), "a": a, "b": b, "speed": float(p.get("speed", 1.0)),
+		parts.append({"stands": stands, "legs": p.has("legs"), "wave": p.get("wave", {}), "real": bool(p.get("real", false)), "anim": anim, "name": String(p["clip"]), "a": a, "b": b, "speed": float(p.get("speed", 1.0)),
 			"hold": float(p.get("hold", 0.0)), "blend": float(p.get("blend", spec.get("blend", 0.15))), "swap": bool(p.get("swap", false)),
 			"drift": float(spec.get("drift_speed", 0.0)) if bool(p.get("drift", false)) else 0.0})
 		if bool(p.get("drift", false)) and float(p.get("hold", 0.0)) > 0.0 and anim.length - b < STEP:
@@ -200,7 +205,7 @@ func _make() -> int:
 		out = parts[0]["anim"]
 		spans = [[0.0, out.length, out.length]]
 	else:
-		out = _join(parts, spans)
+		out = _join(parts, spans, spec.get("flow", {}))
 		if bool(spec.get("loop", false)):
 			out.loop_mode = Animation.LOOP_LINEAR
 	for pi in parts.size():
@@ -216,34 +221,162 @@ func _make() -> int:
 	return 0 if save == OK else 2
 
 
-## Hips, legs and feet as in `stance`; the spine is turned back by the same amount, so the upper body stays as the recipe made it.
+## The part stands on the feet of `stance`: hips = the stance's hips plus the recipe's own shift and turn, legs bent to reach the
+## stance's feet. The spine is turned back by the same amount, so the upper body stays as the recipe made it.
 func _stand_like(anim: Animation, stance: Animation) -> void:
-	var hip_path := NodePath("%%GeneralSkeleton:%s" % skel.get_bone_name(hips))
-	var spine_path := NodePath("%%GeneralSkeleton:%s" % skel.get_bone_name(dumped["Spine"]))
 	var rot := Animation.TYPE_ROTATION_3D
+	var spine_path := _path(dumped["Spine"])
+	var home := skel.get_bone_global_rest(hips)
+	var keys := {}    # humanoid name -> [turn per frame]
+	for h: String in ["Hips", "Spine", "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg", "LeftFoot", "RightFoot", "LeftToes", "RightToes"]:
+		if dumped.has(h):
+			keys[h] = []
+	var places: Array[Vector3] = []
+	var above := skel.get_bone_global_rest(skel.get_bone_parent(hips)) if skel.get_bone_parent(hips) >= 0 else Transform3D.IDENTITY
 	var steps := int(round(anim.length / STEP)) + 1
-	var spine: Array[Quaternion] = []
 	for f in steps:
 		var t := minf(f * STEP, anim.length)
-		var own: Quaternion = _value(anim, anim.find_track(hip_path, rot), rot, t, hip_path)
-		var other: Quaternion = _value(stance, stance.find_track(hip_path, rot), rot, fposmod(t, stance.length), hip_path)
-		spine.append((other.inverse() * own * (_value(anim, anim.find_track(spine_path, rot), rot, t, spine_path) as Quaternion)).normalized())
-	for h: String in dumped:
-		if h != "Hips" and h != "Spine" and not ["UpperLeg", "LowerLeg", "Foot", "Toes"].any(func(b: String) -> bool: return h.ends_with(b)):
+		var st := fposmod(t, stance.length)
+		var own := _global(anim, hips, t)
+		var at := _global(stance, hips, st)
+		var turn := (own.basis * home.basis.inverse()).get_rotation_quaternion()
+		var body_at := Transform3D(Basis(turn) * at.basis, at.origin + own.origin - home.origin)
+		var legs := {}
+		for side: String in ["Left", "Right"]:
+			legs[side] = _leg_of(stance, side, st)
+		body_at.origin.y -= _drop(body_at, legs)
+		places.append(above.affine_inverse() * body_at.origin)
+		keys["Hips"].append((above.basis.inverse() * body_at.basis).get_rotation_quaternion())
+		var spine: Quaternion = _value(anim, anim.find_track(spine_path, rot), rot, t, spine_path)
+		keys["Spine"].append((body_at.basis.get_rotation_quaternion().inverse() * own.basis.get_rotation_quaternion() * spine).normalized())
+		for side: String in legs:
+			var q := _reach(body_at, legs[side], Quaternion.IDENTITY.slerp(turn, 0.5))
+			for i in 3:
+				keys[side + ["UpperLeg", "LowerLeg", "Foot"][i]].append(q[i])
+			if keys.has(side + "Toes"):
+				var toes := _path(dumped[side + "Toes"])
+				keys[side + "Toes"].append(_value(stance, stance.find_track(toes, rot), rot, st, toes))
+	for h: String in keys:
+		var track := _fresh_track(anim, _path(dumped[h]), rot)
+		for f in steps:
+			_put(anim, track, rot, minf(f * STEP, anim.length), keys[h][f])
+	var moved := _fresh_track(anim, _path(hips), Animation.TYPE_POSITION_3D)
+	for f in steps:
+		_put(anim, moved, Animation.TYPE_POSITION_3D, minf(f * STEP, anim.length), places[f])
+
+
+func _path(bone: int) -> NodePath:
+	return NodePath("%%GeneralSkeleton:%s" % skel.get_bone_name(bone))
+
+
+func _fresh_track(anim: Animation, path: NodePath, type: int) -> int:
+	var old := anim.find_track(path, type)
+	if old >= 0:
+		anim.remove_track(old)
+	var track := anim.add_track(type)
+	anim.track_set_path(track, path)
+	return track
+
+
+## Where a bone is in the skeleton's own space at a time of a clip.
+func _global(anim: Animation, bone: int, time: float) -> Transform3D:
+	var at := Transform3D.IDENTITY
+	while bone >= 0:
+		var path := _path(bone)
+		var local := skel.get_bone_rest(bone)
+		var r := anim.find_track(path, Animation.TYPE_ROTATION_3D)
+		if r >= 0:
+			local.basis = Basis(anim.rotation_track_interpolate(r, time))
+		var p := anim.find_track(path, Animation.TYPE_POSITION_3D)
+		if p >= 0:
+			local.origin = anim.position_track_interpolate(p, time)
+		at = local * at
+		bone = skel.get_bone_parent(bone)
+	return at
+
+
+## One leg of a clip: thigh, shin and foot in skeleton space, and the thigh's place in the hips.
+func _leg_of(anim: Animation, side: String, time: float) -> Dictionary:
+	var up := _global(anim, dumped[side + "UpperLeg"], time)
+	return {"up": up, "low": _global(anim, dumped[side + "LowerLeg"], time), "foot": _global(anim, dumped[side + "Foot"], time),
+		"joint": _global(anim, hips, time).affine_inverse() * up.origin}
+
+
+## How far the hips must sink so that neither leg has to be straighter than it was.
+func _drop(body_at: Transform3D, legs: Dictionary) -> float:
+	var drop := 0.0
+	for side: String in legs:
+		var leg: Dictionary = legs[side]
+		var ankle: Vector3 = leg["ankle"] if leg.has("ankle") else leg["foot"].origin
+		var joint: Vector3 = body_at * (leg["joint"] as Vector3)
+		var far: float = leg.get("reach", leg["up"].origin.distance_to(leg["foot"].origin))
+		var flat := Vector2(joint.x - ankle.x, joint.z - ankle.z).length()
+		drop = maxf(drop, joint.y - ankle.y - sqrt(maxf(far * far - flat * flat, 0.0)))
+	return drop
+
+
+## Thigh, shin and foot turns that put the foot where the leg says ("ankle", "sole", or where it was), from the moved hips.
+func _reach(body_at: Transform3D, leg: Dictionary, knee_turn: Quaternion) -> Array[Quaternion]:
+	var up: Transform3D = leg["up"]
+	var low: Transform3D = leg["low"]
+	var foot: Transform3D = leg["foot"]
+	var l1 := up.origin.distance_to(low.origin)
+	var l2 := low.origin.distance_to(foot.origin)
+	var joint: Vector3 = body_at * (leg["joint"] as Vector3)
+	var to: Vector3 = (leg["ankle"] if leg.has("ankle") else foot.origin) - joint
+	var dist := minf(to.length(), (l1 + l2) * 0.9999)
+	var dir := to.normalized()
+	var old := (foot.origin - up.origin).normalized()
+	var knee := low.origin - up.origin
+	knee = knee_turn * (knee - old * old.dot(knee))    # the way the knee points
+	if knee.length() < 0.005:
+		knee = Vector3(0, 0, 1)
+	knee = (knee - dir * dir.dot(knee)).normalized()
+	var along := (l1 * l1 - l2 * l2 + dist * dist) / (2.0 * dist)
+	var bend := dir * along + knee * sqrt(maxf(l1 * l1 - along * along, 0.0))
+	var up_q := Quaternion((low.origin - up.origin).normalized(), bend.normalized()) * up.basis.get_rotation_quaternion()
+	var low_q := Quaternion((foot.origin - low.origin).normalized(), (dir * dist - bend).normalized()) * low.basis.get_rotation_quaternion()
+	var foot_q: Quaternion = leg["sole"] if leg.has("sole") else foot.basis.get_rotation_quaternion()
+	return [(body_at.basis.get_rotation_quaternion().inverse() * up_q).normalized(), (up_q.inverse() * low_q).normalized(), (low_q.inverse() * foot_q).normalized()]
+
+
+## In a change between two parts that stand on the same feet, the feet stay there while the hips go over.
+func _keep_feet(anim: Animation, span: Array) -> void:
+	var above := skel.get_bone_global_rest(skel.get_bone_parent(hips)) if skel.get_bone_parent(hips) >= 0 else Transform3D.IDENTITY
+	var place := anim.find_track(_path(hips), Animation.TYPE_POSITION_3D)
+	var ends := {}
+	for side: String in ["Left", "Right"]:
+		ends[side] = [_leg_of(anim, side, span[1]), _leg_of(anim, side, span[2])]
+	var todo: Array = []    # worked out first, written after, so no frame reads a changed one
+	for k in anim.track_get_key_count(place):
+		var time := anim.track_get_key_time(place, k)
+		if time <= span[1] + 0.0005 or time >= span[2] - 0.0005:
 			continue
-		var path := NodePath("%%GeneralSkeleton:%s" % skel.get_bone_name(dumped[h]))
-		for type: int in ([rot, Animation.TYPE_POSITION_3D] if h == "Hips" else [rot]):
-			var old := anim.find_track(path, type)
-			if old >= 0:
-				anim.remove_track(old)
-			var track := anim.add_track(type)
-			anim.track_set_path(track, path)
-			for f in steps:
-				var t := minf(f * STEP, anim.length)
-				_put(anim, track, type, t, spine[f] if h == "Spine" else _value(stance, stance.find_track(path, type), type, fposmod(t, stance.length), path))
+		var u := smoothstep(0.0, 1.0, (time - span[1]) / (span[2] - span[1]))
+		var legs := {}
+		for side: String in ends:
+			var a: Dictionary = ends[side][0]
+			var b: Dictionary = ends[side][1]
+			var leg := _leg_of(anim, side, time)
+			leg["ankle"] = (a["foot"].origin as Vector3).lerp(b["foot"].origin, u)
+			leg["sole"] = (a["foot"].basis.get_rotation_quaternion() as Quaternion).slerp(b["foot"].basis.get_rotation_quaternion(), u)
+			leg["reach"] = maxf(a["up"].origin.distance_to(a["foot"].origin), b["up"].origin.distance_to(b["foot"].origin))
+			legs[side] = leg
+		var body_at := _global(anim, hips, time)
+		body_at.origin.y -= _drop(body_at, legs)
+		var turns := {}
+		for side: String in legs:
+			turns[side] = _reach(body_at, legs[side], Quaternion.IDENTITY)
+		todo.append([k, time, above.affine_inverse() * body_at.origin, turns])
+	for x: Array in todo:
+		anim.track_set_key_value(place, x[0], x[2])
+		for side: String in x[3]:
+			for i in 3:
+				var track := anim.find_track(_path(dumped[side + ["UpperLeg", "LowerLeg", "Foot"][i]]), Animation.TYPE_ROTATION_3D)
+				_put(anim, track, Animation.TYPE_ROTATION_3D, x[1], x[3][side][i])
 
 
-func _join(parts: Array, spans: Array) -> Animation:
+func _join(parts: Array, spans: Array, flow: Dictionary) -> Animation:
 	var out := Animation.new()
 	var tracks := {}    # "path|type" -> [path, type, first source part, its track]
 	for p: Dictionary in parts:
@@ -290,13 +423,55 @@ func _join(parts: Array, spans: Array) -> Animation:
 			if pi < parts.size() - 1:
 				var next: Variant = _value(parts[pi + 1]["anim"], ids[pi + 1], type, parts[pi + 1]["a"], path)
 				time = span[1] + STEP
+				var flows: bool = not flow.is_empty() and _same_feet(parts, pi)
 				while time < span[2] - 0.0005:
 					var u := smoothstep(0.0, 1.0, (time - span[1]) / (span[2] - span[1]))
+					if flows:
+						u = _flow(flow, path, (time - span[1]) / (span[2] - span[1]), pi == parts.size() - 2)
 					var v: Variant = (last as Quaternion).slerp(next, u) if type == Animation.TYPE_ROTATION_3D else (last as Vector3).lerp(next, u)
+					if type == Animation.TYPE_ROTATION_3D and not (p["wave"] as Dictionary).is_empty():
+						v = _wave(p["wave"], path, (time - span[1]) / (span[2] - span[1])) * (v as Quaternion)
 					_put(out, t, type, time, v)
 					time += STEP
 	_plant(out, spans)
+	for pi in parts.size() - 1:
+		if _same_feet(parts, pi):
+			_keep_feet(out, spans[pi])
 	return out
+
+
+## True when this part and the next stand on the same footprints and at least one of them borrowed them ("legs").
+static func _same_feet(parts: Array, pi: int) -> bool:
+	return parts[pi]["stands"] == parts[pi + 1]["stands"] and (parts[pi]["legs"] or parts[pi + 1]["legs"])
+
+
+## How far a bone is on its way (0 to 1) at the share x of a change: the hips go first, the hand last.
+func _flow(flow: Dictionary, path: NodePath, x: float, last: bool) -> float:
+	var bone := String(path.get_concatenated_subnames())
+	var late := 0.5    # hair, cloth and fingers that are not in the list
+	var trunk := false
+	for h: String in dumped:
+		if skel.get_bone_name(dumped[h]) == bone:
+			var kind := h.trim_prefix("Left").trim_prefix("Right")
+			late = float(flow["order"].get(kind, 0.0))
+			trunk = kind in ["Hips", "Spine", "Chest", "UpperChest"]
+	var spread := float(flow["spread"])
+	var v := clampf((x - late * spread) / (1.0 - spread), 0.0, 1.0)
+	if not (last and trunk):
+		return smoothstep(0.0, 1.0, v)
+	# there after the share "arrive" of its time, then once past it and back
+	var there := float(flow["arrive"])
+	return smoothstep(0.0, there, v) + float(flow["over"]) * pow(sin(PI * clampf((v - 1.0 + there) / there, 0.0, 1.0)), 2.0)
+
+
+## The extra turn of a waving hand at the share x of a change.
+func _wave(wave: Dictionary, path: NodePath, x: float) -> Quaternion:
+	var side := "Right" if wave["hand"] == "R" else "Left"
+	if path != _path(dumped[side + "Hand"]):
+		return Quaternion.IDENTITY
+	var above := skel.get_bone_global_rest(skel.get_bone_parent(dumped[side + "Hand"])).basis.get_rotation_quaternion()
+	var deg: float = float(wave["deg"]) * sin(TAU * float(wave["times"]) * x) * sin(PI * x)
+	return above.inverse() * Quaternion(Vector3(1, 0, 0), deg_to_rad(deg)) * above
 
 
 ## Which second of its clip a part shows, `t` seconds after the part started. After 'to' it stands still, or drifts.
@@ -335,20 +510,7 @@ func _plant(anim: Animation, spans: Array) -> void:
 func _floor(anim: Animation, time: float) -> float:
 	var low := INF
 	for foot: int in feet:
-		var at := Transform3D.IDENTITY
-		var i := foot
-		while i >= 0:
-			var path := NodePath("%%GeneralSkeleton:%s" % skel.get_bone_name(i))
-			var local := skel.get_bone_rest(i)
-			var r := anim.find_track(path, Animation.TYPE_ROTATION_3D)
-			if r >= 0:
-				local.basis = Basis(anim.rotation_track_interpolate(r, time))
-			var p := anim.find_track(path, Animation.TYPE_POSITION_3D)
-			if p >= 0:
-				local.origin = anim.position_track_interpolate(p, time)
-			at = local * at
-			i = skel.get_bone_parent(i)
-		low = minf(low, at.origin.y)
+		low = minf(low, _global(anim, foot, time).origin.y)
 	return low
 
 

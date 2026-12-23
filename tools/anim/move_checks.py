@@ -406,6 +406,34 @@ def turns(motion):
     return {b: [angle(x, y) for x, y in zip(motion["bones"][b]["rot"], motion["bones"][b]["rot"][1:])] for b in MAIN if b in motion["bones"]}
 
 
+TRUNK = ("Hips", "Chest", "Neck", "Head", "LeftUpperArm", "RightUpperArm", "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg")
+
+
+def body_change(motion):
+    """-> (how far the body without arms and hands gets from one picture to the most different one, in hip heights; the two frames).
+    Hips, chest, head, shoulder and hip joints and knees, seen from the middle between the feet; walking does not count."""
+    B, hip = motion["bones"], motion["hip"]
+    names = [b for b in TRUNK if b in B]
+    L, R = B["LeftFoot"]["pos"], B["RightFoot"]["pos"]
+    shots = []
+    for i in range(0, len(L), 3):
+        mid = ((L[i][0] + R[i][0]) / 2, 0, (L[i][2] + R[i][2]) / 2)
+        shots.append((i, [[(B[b]["pos"][i][k] - mid[k]) / hip for k in range(3)] for b in names]))
+    return max(((sum(math.dist(x, y) for x, y in zip(p, q)) / len(names), i, j) for n, (i, p) in enumerate(shots) for j, q in shots[n + 1:]), default=(0.0, 0, 0))
+
+
+def body_problems(motion, moment, where):
+    if moment not in C["strike_moments"]:
+        return []
+    most, i, j = body_change(motion)
+    if most >= C["body_change_warn"]:
+        return []
+    fail = most < C["body_change_fail"]
+    return [("FAIL" if fail else "WARN", "%s: hips, chest and head get only %.3f hip heights away from one pose to another (most between %.2f s and %.2f s); the stillest real Star Rail attack does %.2f.  "
+             "Fix: a gesture: run plan again with --force, it writes the body. Own keys: shift Hips_pos, turn Hips and Chest."
+             % ("only the arm moves" if fail else "the body moves little", most, i / F, j / F, C["body_change_real"]))]
+
+
 def motion_checks(motion, moment, where, contacts=(), parts=()):
     """-> ([(level, text)], readback lines)"""
     steps = turns(motion)
@@ -415,6 +443,6 @@ def motion_checks(motion, moment, where, contacts=(), parts=()):
         if deg > C["quiet_warn_deg"]:
             out.append(("FAIL" if deg > C["quiet_fail_deg"] else "WARN", "%s turns %.1f degrees in one frame at %.2f s; a calm moment stays under %.1f.  Fix: smaller changes, or keys further apart."
                         % (bone, deg, (i + 1) / F, C["quiet_warn_deg"])))
-    out += foot_problems(motion, moment, where) + strike_problems(motion, where, contacts, parts)
+    out += body_problems(motion, moment, where) + foot_problems(motion, moment, where) + strike_problems(motion, where, contacts, parts)
     lines, more = readback(motion, where)
     return out + more, lines

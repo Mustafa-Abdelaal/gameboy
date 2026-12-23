@@ -91,7 +91,7 @@ New pick since? Copy the printed `parts` into the join file.
 Open the join file and check each part against this list. Change only what breaks a line:
 
 1. The first and last parts are the idle clip.
-2. `clip` is the one you picked in step 2. Recipe parts have no `speed`; keep their `"legs"`.
+2. `clip` is the one you picked in step 2. Recipe parts have no `speed`; keep `"legs"` and `"wave"`.
 3. `speed` is 0.85 to 1.3. Two exceptions: a `wait` or `hold` part is 0.3 to 0.4, and the strike part of
    a recorded free clip (`Stock_`, `Mix_`) is 3 (2.5 to 4 allowed, untested).
 4. No `hold` value: a frozen body looks dead. Use the slow part of line 3.
@@ -129,12 +129,12 @@ change `to` of the settle part, never the strike.
 
 ## Step 6. Look
 
-Open **all** pictures with Read, after every try. In each, the top row is the front, the bottom row the
-side. Write one line per row: where the hands are and what changes. Then answer yes or no:
+Open **all** pictures with Read, after every try. Rows: front, side, and the battle's view.
+Write one line per row: where hands and hips are, what changes. Then answer yes or no:
 
 1. Does it start and end standing like the idle?
 2. Does something pull back before the strike?
-3. Do the chest and hips change too, not only one arm? (A gesture may be arm only.)
+3. With the arms covered, do hips and chest still show wind-up, hit and hold?
 4. Is the face clear of arms and weapons?
 5. Are the feet on the floor when the form says `planted`?
 6. Are arms and weapons outside the body, and is the weapon in the hand?
