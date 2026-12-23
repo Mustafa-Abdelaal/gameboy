@@ -1,0 +1,55 @@
+hero  variant      k   feet-floor-change(cm)  foot-slide-on-planted(cm)  biggest-turn(x base)  elbow/knee past straight(frames, deg)
+welt      upper  1.15     0.0     0.0  1.15  RightLowerArm 2f -5
+welt      upper  1.25     0.0     0.0  1.24  RightLowerArm 6f -9
+welt      upper   1.5     0.0     0.0  1.48  RightLowerArm 11f -17
+welt      noelb  1.15     0.0     0.0  1.00  -
+welt      noelb  1.25     0.0     0.0  1.00  -
+welt      noelb   1.5     0.0     0.0  1.00  -
+welt      whole  1.15     0.1     4.9  1.15  RightLowerArm 2f -5
+welt      whole  1.25     0.1     8.3  1.24  RightLowerArm 6f -9
+welt      whole   1.5     0.0    16.8  1.48  RightLowerArm 11f -17; RightLowerLeg 25f -6
+mydei     upper  1.15     0.0     0.0  1.14  RightLowerArm 10f -13
+mydei     upper  1.25     0.0     0.0  1.24  RightLowerArm 15f -22
+mydei     upper   1.5     0.0     0.0  1.47  LeftLowerArm 2f -8; RightLowerArm 19f -44
+mydei     noelb  1.15     0.0     0.0  1.00  -
+mydei     noelb  1.25     0.0     0.0  1.00  -
+mydei     noelb   1.5     0.0     0.0  1.00  -
+mydei     whole  1.15    -0.9    32.6  1.14  RightLowerArm 10f -13; RightLowerLeg 19f -14
+mydei     whole  1.25    -3.7    54.7  1.24  RightLowerArm 15f -22; RightLowerLeg 31f -23
+mydei     whole   1.5   -11.0   105.3  1.47  LeftLowerArm 2f -8; RightLowerArm 19f -44; RightLowerLeg 52f -47
+phainon   upper  1.15     0.0     0.0  0.86  -
+phainon   upper  1.25     0.0     0.0  0.77  -
+phainon   upper   1.5     0.0     0.0  0.62  LeftLowerArm 1f -5; RightLowerArm 5f -175
+phainon   noelb  1.15     0.0     0.0  1.00  -
+phainon   noelb  1.25     0.0     0.0  1.00  -
+phainon   noelb   1.5     0.0     0.0  1.00  -
+phainon   whole  1.15    -0.3    26.1  0.86  -
+phainon   whole  1.25    -0.4    43.1  0.77  -
+phainon   whole   1.5    -0.2    81.1  1.00  LeftLowerArm 1f -5; RightLowerArm 5f -175; RightLowerLeg 4f -166
+saber     upper  1.15     0.0     0.0  1.15  -
+saber     upper  1.25     0.0     0.0  1.25  -
+saber     upper   1.5     0.0     0.0  1.60  LeftLowerArm 39f -6; RightLowerArm 4f -89
+saber     noelb  1.15     0.0     0.0  1.00  -
+saber     noelb  1.25     0.0     0.0  1.00  -
+saber     noelb   1.5     0.0     0.0  1.03  -
+saber     whole  1.15    -2.5    23.2  1.15  LeftLowerLeg 4f -10; RightLowerLeg 17f -7
+saber     whole  1.25    -5.9    38.6  1.25  LeftLowerLeg 29f -16; RightLowerLeg 18f -12
+saber     whole   1.5   -12.7    74.6  1.60  LeftLowerArm 39f -6; RightLowerArm 4f -89; LeftLowerLeg 37f -33; RightLowerLeg 25f -170
+archer    upper  1.15     0.0     0.0  1.12  LeftLowerArm 14f -9; RightLowerArm 2f -9
+archer    upper  1.25     0.0     0.0  1.19  LeftLowerArm 22f -15; RightLowerArm 37f -15
+archer    upper   1.5     0.0     0.0  1.35  LeftLowerArm 38f -30; RightLowerArm 43f -31
+archer    noelb  1.15     0.0     0.0  1.12  -
+archer    noelb  1.25     0.0     0.0  1.19  -
+archer    noelb   1.5     0.0     0.0  1.35  -
+archer    whole  1.15    -1.8    25.1  1.12  LeftLowerArm 14f -9; RightLowerArm 2f -9; RightLowerLeg 14f -20
+archer    whole  1.25    -3.0    43.0  1.19  LeftLowerArm 22f -15; RightLowerArm 37f -15; RightLowerLeg 19f -34
+archer    whole   1.5    -2.9    87.9  1.35  LeftLowerArm 38f -30; RightLowerArm 43f -31; RightLowerLeg 28f -68
+gilgamesh upper  1.15     0.0     0.0  1.15  -
+gilgamesh upper  1.25     0.0     0.0  1.25  -
+gilgamesh upper   1.5     0.0     0.0  1.49  RightLowerArm 53f -18
+gilgamesh noelb  1.15     0.0     0.0  1.06  -
+gilgamesh noelb  1.25     0.0     0.0  1.15  -
+gilgamesh noelb   1.5     0.0     0.0  1.38  -
+gilgamesh whole  1.15    -0.2     1.3  1.15  -
+gilgamesh whole  1.25    -0.3     2.1  1.25  -
+gilgamesh whole   1.5    -0.6     4.2  1.49  RightLowerArm 53f -18
