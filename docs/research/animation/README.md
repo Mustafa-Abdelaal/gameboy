@@ -41,7 +41,7 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 
 | File | What it answers | Priority | Done |
 |---|---|---|---|
-| [`C01`](C01-basic-attacks.md) | Basic attacks | High | |
+| [`C01`](C01-basic-attacks.md) | Basic attacks | High | [done 2026-12-23](results/C01-basic-attacks.md) |
 | [`C02`](C02-skills-and-heavy-attacks.md) | Skills and heavy attacks | High | [done 2026-12-23](results/C02-skills-and-heavy-attacks.md) |
 | [`C03`](C03-hits-stagger-death.md) | Hit reactions, stagger, knockdown and death | High | [done 2026-12-23](results/C03-hits-stagger-death.md) |
 | [`C04`](C04-moving-around.md) | Dashing to the target, returning, jumping, dodging | High | [done 2026-12-23](results/C04-moving-around.md) |
