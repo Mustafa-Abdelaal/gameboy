@@ -1,0 +1,149 @@
+Ev_Sfx_Eff_Avatar_Welt_00_Skill02_Ready_01.wav             len 1193.5f  start   0.0f  within6dB   1.2f  loudest 372.0f (-26.4 dB)  onsets 8 22 29 38 46 55 60 68 77 84
+Ev_sfx_avatar_atk_cast_hit_welt_01.wav                     len   46.7f  start   0.0f  within6dB   0.6f  loudest   0.6f ( -9.7 dB)  onsets 11
+Ev_sfx_avatar_atk_cast_hit_welt_02.wav                     len   47.7f  start   0.0f  within6dB   1.2f  loudest   6.0f (-10.1 dB)  onsets 3
+Ev_sfx_avatar_atk_cast_hit_welt_03.wav                     len   40.2f  start   0.0f  within6dB   0.0f  loudest   0.6f (-10.0 dB)  onsets 
+Ev_sfx_avatar_atk_cast_welt_01.wav                         len  120.2f  start   2.4f  within6dB  26.4f  loudest  33.6f (-12.6 dB)  onsets 4 10 34
+Ev_sfx_avatar_atk_cast_welt_02.wav                         len  162.7f  start   2.4f  within6dB  49.8f  loudest  70.8f (-12.4 dB)  onsets 12 19 50 69
+Ev_sfx_avatar_atk_maze_hit_welt_01.wav                     len   46.7f  start   0.0f  within6dB   0.6f  loudest   0.6f ( -9.7 dB)  onsets 11
+Ev_sfx_avatar_atk_maze_hit_welt_02.wav                     len   47.7f  start   0.0f  within6dB   1.2f  loudest   6.0f (-10.7 dB)  onsets 3
+Ev_sfx_avatar_atk_maze_hit_welt_03.wav                     len   40.2f  start   0.0f  within6dB   0.0f  loudest   0.6f (-10.0 dB)  onsets 
+Ev_sfx_avatar_atk_maze_welt_01.wav                         len  185.6f  start   1.8f  within6dB  21.0f  loudest  42.0f (-10.6 dB)  onsets 4 22 66
+Ev_sfx_avatar_atk_maze_welt_02.wav                         len  176.1f  start   1.2f  within6dB  18.0f  loudest  37.8f (-11.6 dB)  onsets 3 18 26 96
+Ev_sfx_avatar_atk_maze_welt_03.wav                         len  153.7f  start   1.2f  within6dB   4.8f  loudest  28.8f (-12.8 dB)  onsets 3 13
+Ev_sfx_avatar_common_weaponeffect_01.wav                   len  112.8f  start   0.6f  within6dB   7.2f  loudest  18.6f (-28.4 dB)  onsets 3
+Ev_sfx_avatar_common_weaponeffect_02.wav                   len  109.0f  start   0.6f  within6dB   7.2f  loudest  16.2f (-29.7 dB)  onsets 3
+Ev_sfx_avatar_common_weaponeffect_03.wav                   len  113.4f  start   1.2f  within6dB  10.2f  loudest  21.0f (-28.2 dB)  onsets 3
+Ev_sfx_avatar_die_welt_01.wav                              len   66.8f  start   0.6f  within6dB   6.6f  loudest  30.6f (-23.9 dB)  onsets 6 30
+Ev_sfx_avatar_die_welt_02.wav                              len  134.1f  start   1.8f  within6dB   7.8f  loudest  60.0f (-24.3 dB)  onsets 3 8 48 56
+Ev_sfx_avatar_skill_cast_hit_welt_01.wav                   len   38.6f  start   0.0f  within6dB   0.0f  loudest   1.2f ( -8.4 dB)  onsets 
+Ev_sfx_avatar_skill_cast_hit_welt_02.wav                   len   41.6f  start   0.0f  within6dB   0.0f  loudest   4.2f (-11.3 dB)  onsets 
+Ev_sfx_avatar_skill_cast_hit_welt_03.wav                   len   47.2f  start   0.0f  within6dB   0.6f  loudest   1.2f (-10.9 dB)  onsets 
+Ev_sfx_avatar_skill_cast_welt_01.wav                       len  262.9f  start   0.0f  within6dB   6.0f  loudest  23.4f ( -8.5 dB)  onsets 5
+Ev_sfx_avatar_skill_cast_welt_02.wav                       len  145.0f  start   0.0f  within6dB   3.6f  loudest  51.6f (-11.5 dB)  onsets 3
+Ev_sfx_avatar_skill_maze_loop_welt_01.wav                  len  356.1f  start   0.0f  within6dB   0.0f  loudest 346.8f (-26.5 dB)  onsets 
+Ev_sfx_avatar_skill_maze_welt_01.wav                       len  133.7f  start   9.6f  within6dB  13.2f  loudest  15.0f (-10.6 dB)  onsets 11 44
+Ev_sfx_avatar_ultra_skill_cast_welt_01.wav                 len  574.5f  start   3.0f  within6dB  13.2f  loudest  32.4f ( -7.0 dB)  onsets 10 221 289 339 376 407 480
+Ev_sfx_avatar_ultra_skill_cast_welt_02.wav                 len  339.3f  start   2.4f  within6dB   9.0f  loudest  16.8f ( -8.0 dB)  onsets 4 154 176
+Ev_sfx_avatar_ultra_skill_hit_welt_01.wav                  len   38.6f  start   0.0f  within6dB   0.0f  loudest   0.0f (-11.2 dB)  onsets 
+Ev_sfx_avatar_ultra_skill_hit_welt_02.wav                  len   43.1f  start   0.0f  within6dB   0.0f  loudest   7.2f (-11.0 dB)  onsets 7
+Ev_sfx_avatar_ultra_skill_hit_welt_03.wav                  len   44.9f  start   0.0f  within6dB   0.0f  loudest   3.0f (-10.9 dB)  onsets 
+Ev_sfx_avatar_ultra_skill_hit_welt_04.wav                  len   51.5f  start   1.8f  within6dB   3.6f  loudest   4.8f ( -9.1 dB)  onsets 3
+Ev_sfx_avatar_ultra_skill_hit_welt_05.wav                  len   49.0f  start   0.6f  within6dB   2.4f  loudest   3.0f ( -9.2 dB)  onsets 3 33
+Ev_sfx_avatar_ultra_skill_hit_welt_06.wav                  len   52.7f  start   0.0f  within6dB   2.4f  loudest   5.4f ( -8.5 dB)  onsets 3
+Ev_sfx_avatar_ultra_skill_hit_welt_07.wav                  len  106.4f  start   0.6f  within6dB   2.4f  loudest   3.0f ( -9.2 dB)  onsets 3 33 43
+Ev_sfx_avatar_ultra_skill_hit_welt_08.wav                  len  102.2f  start   0.0f  within6dB   2.4f  loudest   5.4f ( -8.5 dB)  onsets 3 35
+Ev_sfx_avatar_ultra_skill_hit_welt_09.wav                  len  100.9f  start   1.8f  within6dB   3.6f  loudest   4.8f ( -9.1 dB)  onsets 3
+Ev_sfx_avatar_ultra_skill_loop_welt_01.wav                 len 1166.5f  start   0.0f  within6dB   0.6f  loudest 469.2f (-29.1 dB)  onsets 
+Ev_sfx_welt_ult_demo_mix.wav                               len  636.7f  start   5.4f  within6dB  17.4f  loudest 584.4f (-10.1 dB)  onsets 8 16 45 110 124 160 379 407 439 508
+slash_a.wav                                                len   18.0f  start   0.0f  within6dB   4.2f  loudest   5.4f (-11.5 dB)  onsets 3
+slash_b.wav                                                len   19.2f  start   0.0f  within6dB   4.8f  loudest   6.6f (-12.7 dB)  onsets 3
+slash_c.wav                                                len   20.4f  start   0.0f  within6dB   5.4f  loudest   7.2f (-12.5 dB)  onsets 3
+swing_heavy_a.wav                                          len   25.2f  start   2.4f  within6dB   9.6f  loudest  13.8f (-10.3 dB)  onsets 4
+swing_heavy_b.wav                                          len   27.0f  start   2.4f  within6dB  10.2f  loudest  13.8f (-10.8 dB)  onsets 4
+swing_heavy_c.wav                                          len   28.8f  start   2.4f  within6dB  10.8f  loudest  15.6f (-10.6 dB)  onsets 5
+swing_light_a.wav                                          len   13.2f  start   0.6f  within6dB   3.6f  loudest   5.4f (-12.0 dB)  onsets 3
+swing_light_b.wav                                          len   14.1f  start   1.2f  within6dB   4.2f  loudest   6.0f (-11.7 dB)  onsets 3
+swing_light_c.wav                                          len   15.0f  start   1.2f  within6dB   4.2f  loudest   6.6f (-11.5 dB)  onsets 3
+swing.wav                                                  len   18.0f  start   1.2f  within6dB   5.4f  loudest   8.4f (-11.8 dB)  onsets 3
+slash.wav                                                  len   15.0f  start   0.0f  within6dB   0.0f  loudest   0.0f (-13.0 dB)  onsets 
+hit_light.wav                                              len    9.0f  start   0.0f  within6dB   0.0f  loudest   0.0f ( -9.2 dB)  onsets 
+hit_heavy.wav                                              len   24.0f  start   0.0f  within6dB   0.0f  loudest   0.0f ( -9.9 dB)  onsets 
+appear.wav                                                 len   75.0f  start   7.8f  within6dB  33.0f  loudest  45.0f ( -6.8 dB)  onsets 
+cast_rend.wav                                              len   51.0f  start   6.0f  within6dB  21.6f  loudest  33.6f ( -9.4 dB)  onsets 
+cast_slash.wav                                             len   33.0f  start   3.0f  within6dB  10.2f  loudest  16.2f (-12.3 dB)  onsets 5
+die.wav                                                    len   84.0f  start   0.0f  within6dB   0.0f  loudest   1.2f ( -6.9 dB)  onsets 
+hit_rend.wav                                               len   57.0f  start   0.0f  within6dB   0.0f  loudest   1.8f ( -5.1 dB)  onsets 
+hit_slash.wav                                              len   27.0f  start   0.0f  within6dB   0.0f  loudest   0.6f ( -8.3 dB)  onsets 
+Ev_sfx_monster_die_aml_minion02_01.wav                     len   91.3f  start   2.4f  within6dB   7.2f  loudest  16.2f (-10.4 dB)  onsets 4
+Ev_sfx_monster_die_aml_minion02_02.wav                     len  134.0f  start   2.4f  within6dB   7.2f  loudest  28.2f (-12.5 dB)  onsets 4 28
+Ev_sfx_monster_die_aml_minion03_01.wav                     len  156.9f  start   3.6f  within6dB   6.6f  loudest  76.2f ( -8.5 dB)  onsets 5
+Ev_sfx_monster_die_aml_minion03_02.wav                     len   98.6f  start   3.0f  within6dB   7.8f  loudest  24.0f ( -5.0 dB)  onsets 4 24 44 52
+Ev_sfx_monster_skill_01_aml_minion02_01.wav                len   41.0f  start   6.6f  within6dB  18.0f  loudest  21.0f (-11.7 dB)  onsets 8 16
+Ev_sfx_monster_skill_01_aml_minion02_02.wav                len   36.4f  start   6.0f  within6dB  12.6f  loudest  21.0f (-10.7 dB)  onsets 12
+Ev_sfx_monster_skill_01_aml_minion02_as_01.wav             len   63.0f  start   1.2f  within6dB   7.8f  loudest  24.6f (-14.6 dB)  onsets 3 45
+Ev_sfx_monster_skill_01_aml_minion02_as_02.wav             len   63.3f  start   0.6f  within6dB   6.6f  loudest  17.4f (-16.0 dB)  onsets 3 35
+Ev_sfx_monster_skill_01_aml_minion03_01.wav                len  102.3f  start   2.4f  within6dB  24.6f  loudest  26.4f ( -7.9 dB)  onsets 6 20 26 43
+Ev_sfx_monster_skill_01_aml_minion03_02.wav                len   96.2f  start   1.8f  within6dB  20.4f  loudest  26.4f ( -9.1 dB)  onsets 4 21 41
+Ev_sfx_monster_skill_01_hit_aml_minion02_01.wav            len   50.6f  start   0.0f  within6dB   0.6f  loudest   2.4f (-10.1 dB)  onsets 
+Ev_sfx_monster_skill_01_hit_aml_minion02_02.wav            len   42.1f  start   0.0f  within6dB   0.6f  loudest   4.2f (-10.8 dB)  onsets 
+Ev_sfx_monster_skill_01_hit_aml_minion03_01.wav            len   90.0f  start   0.0f  within6dB   0.6f  loudest   1.8f ( -9.1 dB)  onsets 
+Ev_sfx_monster_skill_01_hit_aml_minion03_02.wav            len   87.4f  start   0.0f  within6dB   0.6f  loudest   0.6f (-10.1 dB)  onsets 
+Ev_sfx_monster_skill_01_hit_aml_minion03_04.wav            len   21.3f  start   0.6f  within6dB   3.6f  loudest   6.6f ( -4.3 dB)  onsets 3
+Ev_sfx_monster_skill_02_aml_minion02_01.wav                len  179.6f  start   3.6f  within6dB  30.6f  loudest 138.6f ( -6.7 dB)  onsets 6 32 49 61 108 173
+Ev_sfx_monster_skill_02_aml_minion02_02.wav                len  159.1f  start   2.4f  within6dB  13.8f  loudest  36.0f ( -7.3 dB)  onsets 5 103 122
+Ev_sfx_monster_skill_02_aml_minion02_as_02.wav             len   84.4f  start   0.6f  within6dB   6.0f  loudest  12.0f (-11.8 dB)  onsets 3 12 29 43
+Ev_sfx_monster_skill_02_aml_minion03_04.wav                len  120.2f  start   7.8f  within6dB  13.8f  loudest  33.6f ( -6.4 dB)  onsets 9 14 32
+Ev_sfx_monster_skill_02_aml_minion03_05.wav                len  113.2f  start   3.0f  within6dB  29.4f  loudest  31.2f ( -7.5 dB)  onsets 6 29
+Ev_sfx_monster_skill_02_hit_aml_minion02_01.wav            len   34.5f  start   0.0f  within6dB   1.8f  loudest   2.4f (-11.0 dB)  onsets 
+Ev_sfx_monster_skill_02_hit_aml_minion02_02.wav            len   29.0f  start   0.0f  within6dB   0.0f  loudest   4.8f (-11.7 dB)  onsets 
+Ev_sfx_monster_skill_02_hit_hvy_aml_minion02_01.wav        len   68.8f  start   1.2f  within6dB   2.4f  loudest   4.8f ( -7.4 dB)  onsets 3 44
+Ev_vo_monster_aml_minion02_00_hit_heavy_01.wav             len   61.4f  start   2.4f  within6dB   6.0f  loudest  13.8f (-10.0 dB)  onsets 3
+Ev_vo_monster_aml_minion02_00_hit_heavy_02.wav             len   76.8f  start   2.4f  within6dB   6.0f  loudest   9.0f ( -9.3 dB)  onsets 3
+Ev_vo_monster_aml_minion02_00_hit_light_01.wav             len   56.3f  start   3.0f  within6dB   4.8f  loudest   5.4f ( -5.1 dB)  onsets 4
+Ev_vo_monster_aml_minion02_00_hit_light_02.wav             len   56.3f  start   2.4f  within6dB   5.4f  loudest   9.0f ( -9.8 dB)  onsets 3
+Ev_vo_monster_aml_minion02_00_skill01_01.wav               len   89.6f  start   2.4f  within6dB   7.2f  loudest  33.0f (-10.6 dB)  onsets 4
+Ev_vo_monster_aml_minion02_00_skill02_01.wav               len  103.7f  start   3.0f  within6dB  37.8f  loudest  44.4f ( -6.7 dB)  onsets 5 34
+Ev_vo_monster_aml_minion03_00_hit_heavy_01.wav             len   84.5f  start   2.4f  within6dB   3.6f  loudest   6.0f (-10.8 dB)  onsets 3
+Ev_vo_monster_aml_minion03_00_hit_heavy_02.wav             len   87.0f  start   2.4f  within6dB   4.2f  loudest  31.2f (-11.1 dB)  onsets 3
+Ev_vo_monster_aml_minion03_00_hit_light_01.wav             len   73.0f  start   2.4f  within6dB   3.6f  loudest   4.2f (-10.2 dB)  onsets 3
+Ev_vo_monster_aml_minion03_00_hit_light_02.wav             len   79.4f  start   1.8f  within6dB   3.6f  loudest   4.2f ( -9.4 dB)  onsets 3
+Ev_vo_monster_aml_minion03_00_skill01_01.wav               len  112.6f  start   2.4f  within6dB  27.0f  loudest  41.4f (-10.0 dB)  onsets 4
+Ev_vo_monster_aml_minion03_00_skill02_01.wav               len  121.6f  start   2.4f  within6dB   5.4f  loudest  37.8f (-10.0 dB)  onsets 3
+Ev_vo_avatar_atk_cast_archer_06.wav                        len   58.9f  start   6.0f  within6dB   7.2f  loudest  27.6f (-12.7 dB)  onsets 7 23
+Ev_vo_avatar_atk_cast_archer_07.wav                        len   64.0f  start   4.8f  within6dB   5.4f  loudest  27.0f (-11.2 dB)  onsets 5 21 26
+Ev_vo_avatar_atk_cast_archer_08.wav                        len   87.0f  start   1.2f  within6dB   1.8f  loudest  39.6f (-12.2 dB)  onsets 3 35
+Ev_vo_avatar_die_archer_03.wav                             len  139.5f  start   2.4f  within6dB   3.0f  loudest   4.2f ( -9.3 dB)  onsets 3 17 57 62 83 91
+Ev_vo_avatar_die_archer_04.wav                             len  117.8f  start   4.2f  within6dB   6.6f  loudest   8.4f ( -8.2 dB)  onsets 5 55 68 76
+Ev_vo_avatar_hit_heavy_archer_01.wav                       len   57.6f  start   4.2f  within6dB   6.6f  loudest   8.4f (-11.2 dB)  onsets 5
+Ev_vo_avatar_hit_heavy_archer_02.wav                       len  110.1f  start   3.6f  within6dB   4.8f  loudest  45.0f (-11.7 dB)  onsets 4 21
+Ev_vo_avatar_hit_heavy_archer_03.wav                       len   57.6f  start   3.6f  within6dB   7.2f  loudest   8.4f (-13.4 dB)  onsets 4
+Ev_vo_avatar_hit_light_archer_06.wav                       len   39.7f  start   3.0f  within6dB   3.6f  loudest   4.2f ( -8.6 dB)  onsets 3
+Ev_vo_avatar_hit_light_archer_07.wav                       len   87.0f  start   3.0f  within6dB   4.8f  loudest   9.0f (-11.1 dB)  onsets 3 27 46
+Ev_vo_avatar_hit_light_archer_09.wav                       len   41.0f  start   5.4f  within6dB   6.0f  loudest   6.6f ( -8.7 dB)  onsets 5
+Ev_vo_avatar_skill_cast01_archer_03.wav                    len  115.2f  start  27.0f  within6dB  39.0f  loudest  64.2f (-10.6 dB)  onsets 27 58
+Ev_vo_avatar_skill_cast01_archer_04.wav                    len   85.8f  start   0.6f  within6dB  21.0f  loudest  48.6f (-10.7 dB)  onsets 28 40
+Ev_vo_avatar_ultra_skill_cast_archer_01.wav                len  312.3f  start   3.0f  within6dB   7.8f  loudest 126.0f (-11.0 dB)  onsets 4 82
+Ev_vo_avatar_ultra_skill_cast_archer_02.wav                len  329.0f  start   1.8f  within6dB   8.4f  loudest  33.0f (-11.7 dB)  onsets 4 104 160
+Ev_vo_avatar_atk_cast_mydei_01.wav                         len   53.8f  start   6.0f  within6dB   8.4f  loudest   9.0f ( -5.7 dB)  onsets 7
+Ev_vo_avatar_atk_cast_mydei_02.wav                         len  119.0f  start   4.2f  within6dB   5.4f  loudest  17.4f (-11.4 dB)  onsets 4 52
+Ev_vo_avatar_atk_cast_mydei_03.wav                         len   74.2f  start  13.8f  within6dB  15.6f  loudest  16.8f ( -8.9 dB)  onsets 14
+Ev_vo_avatar_die_mydei_01.wav                              len  140.8f  start   6.0f  within6dB   7.2f  loudest  58.8f ( -8.8 dB)  onsets 7 21 56
+Ev_vo_avatar_die_mydei_02.wav                              len  131.8f  start   5.4f  within6dB   6.6f  loudest   9.0f ( -7.8 dB)  onsets 6 56
+Ev_vo_avatar_hit_heavy_mydei_01.wav                        len  108.8f  start   9.6f  within6dB  16.2f  loudest  25.2f (-10.1 dB)  onsets 12
+Ev_vo_avatar_hit_heavy_mydei_02.wav                        len   80.6f  start   5.4f  within6dB  15.0f  loudest  20.4f ( -9.5 dB)  onsets 
+Ev_vo_avatar_hit_heavy_mydei_03.wav                        len   83.2f  start   7.8f  within6dB  15.6f  loudest  16.8f ( -9.6 dB)  onsets 10 16
+Ev_vo_avatar_hit_light_mydei_02.wav                        len   65.3f  start   7.8f  within6dB   9.0f  loudest  10.2f (-10.9 dB)  onsets 8
+Ev_vo_avatar_hit_light_mydei_03.wav                        len   69.1f  start   6.0f  within6dB   7.2f  loudest  14.4f ( -8.8 dB)  onsets 7
+Ev_vo_avatar_skill_cast01_mydei_01.wav                     len   93.4f  start   8.4f  within6dB   9.6f  loudest  12.6f ( -7.1 dB)  onsets 9
+Ev_vo_avatar_skill_cast01_mydei_02.wav                     len  111.4f  start  13.8f  within6dB  18.6f  loudest  49.8f ( -9.7 dB)  onsets 16 43 70
+Ev_vo_avatar_skill_cast01_mydei_03.wav                     len   98.6f  start   6.0f  within6dB   7.8f  loudest   7.8f (-10.9 dB)  onsets 6 32
+Ev_vo_avatar_ultra_skill_cast_mydei_01.wav                 len  464.6f  start  10.2f  within6dB  11.4f  loudest 131.4f ( -8.6 dB)  onsets 10 94 116 225 253 274 302
+Ev_vo_avatar_ultra_skill_cast_mydei_02.wav                 len  345.6f  start   9.6f  within6dB  29.4f  loudest  51.0f ( -8.5 dB)  onsets 10 29 63 118 168
+Ev_vo_avatar_atk_cast_saber_01.wav                         len   48.6f  start  10.8f  within6dB  12.6f  loudest  13.8f (-12.4 dB)  onsets 11
+Ev_vo_avatar_atk_cast_saber_02.wav                         len   51.2f  start  10.2f  within6dB  13.8f  loudest  15.0f (-10.2 dB)  onsets 11
+Ev_vo_avatar_atk_cast_saber_03.wav                         len   88.3f  start   7.8f  within6dB  21.6f  loudest  25.8f (-11.8 dB)  onsets 8
+Ev_vo_avatar_die_saber_03.wav                              len  110.1f  start   3.6f  within6dB   4.8f  loudest  34.2f (-19.7 dB)  onsets 4 23 31 55
+Ev_vo_avatar_die_saber_04.wav                              len  171.5f  start   3.6f  within6dB  21.6f  loudest  24.6f (-12.1 dB)  onsets 4 101 120 130
+Ev_vo_avatar_hit_heavy_saber_06.wav                        len   70.4f  start   3.6f  within6dB   6.6f  loudest  18.0f (-12.4 dB)  onsets 4
+Ev_vo_avatar_hit_heavy_saber_07.wav                        len   74.2f  start   3.6f  within6dB   6.0f  loudest   8.4f (-13.9 dB)  onsets 4
+Ev_vo_avatar_hit_heavy_saber_08.wav                        len   69.1f  start   3.0f  within6dB   6.6f  loudest   9.6f (-14.7 dB)  onsets 5 27
+Ev_vo_avatar_hit_light_saber_02.wav                        len   66.6f  start   2.4f  within6dB   2.4f  loudest   7.8f (-11.6 dB)  onsets 3 16 28
+Ev_vo_avatar_hit_light_saber_03.wav                        len   53.8f  start   2.4f  within6dB   3.6f  loudest   4.2f (-14.0 dB)  onsets 3
+Ev_vo_avatar_skill_cast01_saber_05.wav                     len  122.9f  start   3.0f  within6dB   8.4f  loudest  82.8f (-10.7 dB)  onsets 3 8 25 58 75 83
+Ev_vo_avatar_skill_cast01_saber_06.wav                     len  112.6f  start   1.8f  within6dB  16.8f  loudest  18.0f (-11.6 dB)  onsets 3 14 24 36 64
+Ev_vo_avatar_skill_cast01_saber_07.wav                     len   79.4f  start   1.2f  within6dB  14.4f  loudest  39.0f (-12.7 dB)  onsets 3 12 31
+Ev_vo_avatar_ultra_skill_cast_saber_01.wav                 len  417.3f  start   8.4f  within6dB  27.0f  loudest 140.4f (-11.5 dB)  onsets 9 24 40 136 156
+Ev_vo_avatar_ultra_skill_cast_saber_02.wav                 len  335.4f  start   1.2f  within6dB  15.6f  loudest  81.0f (-12.3 dB)  onsets 4 14 25 64 70 79
+Ev_vo_avatar_atk_cast_welt_01.wav                          len   55.0f  start   2.4f  within6dB   7.2f  loudest   7.8f ( -6.6 dB)  onsets 5
+Ev_vo_avatar_atk_cast_welt_02.wav                          len   97.3f  start   1.8f  within6dB  12.6f  loudest  12.6f ( -7.8 dB)  onsets 3 13 35
+Ev_vo_avatar_atk_cast_welt_03.wav                          len   79.4f  start   3.0f  within6dB  12.6f  loudest  31.2f ( -9.6 dB)  onsets 4 13 31
+Ev_vo_avatar_hit_heavy_welt_02.wav                         len   51.2f  start   1.2f  within6dB   3.6f  loudest   5.4f ( -8.4 dB)  onsets 3
+Ev_vo_avatar_hit_heavy_welt_03.wav                         len   60.2f  start   2.4f  within6dB   4.8f  loudest   7.2f ( -9.2 dB)  onsets 3
+Ev_vo_avatar_hit_heavy_welt_04.wav                         len   49.9f  start   1.2f  within6dB   3.6f  loudest   5.4f ( -7.2 dB)  onsets 3
+Ev_vo_avatar_hit_light_welt_01.wav                         len   47.4f  start   1.8f  within6dB   3.0f  loudest   6.0f ( -6.7 dB)  onsets 3
+Ev_vo_avatar_hit_light_welt_02.wav                         len   48.6f  start   0.6f  within6dB   1.8f  loudest   4.2f ( -6.4 dB)  onsets 3
+Ev_vo_avatar_skill_cast_welt_01.wav                        len  120.3f  start   0.6f  within6dB   0.6f  loudest  22.2f (-10.7 dB)  onsets 31 43
+Ev_vo_avatar_skill_cast_welt_02.wav                        len  111.4f  start   0.6f  within6dB   1.8f  loudest  15.0f ( -7.8 dB)  onsets 4 27
+Ev_vo_avatar_skill_cast_welt_03.wav                        len   48.6f  start   3.0f  within6dB   5.4f  loudest   7.8f ( -8.0 dB)  onsets 4
+Ev_vo_avatar_ultra_skill_cast_welt_01.wav                  len  340.5f  start   1.8f  within6dB   9.0f  loudest  19.2f ( -7.9 dB)  onsets 3 19 53 62 73 109 128 159
+Ev_vo_avatar_ultra_skill_cast_welt_02.wav                  len  600.3f  start   2.4f  within6dB   7.2f  loudest   9.6f ( -6.5 dB)  onsets 3 9 18 32 49 245 260 286 292 300

@@ -1,0 +1,39 @@
+saber Ani_Skill01: 164 frames at 60/s, contact (hit mark) frame 40; RightHand fast part from 30, top speed at 35 (-5)
+  clip f  timeline f  sound                              why
+       1         -20  shout (attack voice)               with the move, clip frame 1; it peaks in the wind-up
+      29          -6  whoosh start                       its loudest point (6 f into the file, median of 3) lands on top hand speed, frame 35
+      30          -5  step RightFoot                     on the frame the foot lands, same frame as its dust
+      38          -1  step LeftFoot (skip)               within 3 frames of contact: the impact covers it
+      40          +0  impact + style sound               on contact; the transient is in the first frame of the file
+      40          +0  target hurt voice, heavy hit       on contact
+      46          +3  target hurt voice, light hit       6 frames after contact (Star Rail delays light-hit voice 0.1 s)
+
+saber Ani_Skill02: 226 frames at 60/s, contact (hit mark) frame 82; RightHand fast part from 76, top speed at 80 (-2)
+  clip f  timeline f  sound                              why
+       1         -41  shout (attack voice)               with the move, clip frame 1; it peaks in the wind-up
+      66          -8  whoosh start                       its loudest point (14 f into the file, median of 3) lands on top hand speed, frame 80
+      82          +0  impact + style sound               on contact; the transient is in the first frame of the file
+      82          +0  target hurt voice, heavy hit       on contact
+      88          +3  target hurt voice, light hit       6 frames after contact (Star Rail delays light-hit voice 0.1 s)
+      90          +4  step RightFoot                     on the frame the foot lands, same frame as its dust
+  NOTE: the whoosh starts more than 4 frames before the fast part; use a shorter whoosh file
+
+archer Ani_Skill01: 173 frames at 60/s, contact (hit mark) frame 47; RightHand fast part from 43, top speed at 46 (-1)
+  clip f  timeline f  sound                              why
+       1         -23  shout (attack voice)               with the move, clip frame 1; it peaks in the wind-up
+      19         -14  step LeftFoot                      on the frame the foot lands, same frame as its dust
+      40          -4  whoosh start                       its loudest point (6 f into the file, median of 3) lands on top hand speed, frame 46
+      47          +0  impact + style sound               on contact; the transient is in the first frame of the file
+      47          +0  target hurt voice, heavy hit       on contact
+      53          +3  step LeftFoot                      on the frame the foot lands, same frame as its dust
+      53          +3  step RightFoot                     on the frame the foot lands, same frame as its dust
+      53          +3  target hurt voice, light hit       6 frames after contact (Star Rail delays light-hit voice 0.1 s)
+
+welt Ani_Skill01: 151 frames at 60/s, contact (hit mark) frame 64; RightHand fast part from 61, top speed at 62 (-2)
+  clip f  timeline f  sound                              why
+       0         -32  whole-move sound (baked)           clip frame 0; its loudest point is 71 f in, so it lands at +7 from contact
+       1         -32  shout (attack voice)               with the move, clip frame 1; it peaks in the wind-up
+      64          +0  impact + style sound               on contact; the transient is in the first frame of the file
+      64          +0  target hurt voice, heavy hit       on contact
+      70          +3  target hurt voice, light hit       6 frames after contact (Star Rail delays light-hit voice 0.1 s)
+

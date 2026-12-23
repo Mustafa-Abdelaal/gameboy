@@ -1,0 +1,34 @@
+== Avatar:Avatar_Welt_00
+  Skill01 (150 f) damage at [79]: Ev_sfx_avatar_atk_cast_welt @0f (-79 to 1st hit); Ev_vo_avatar_atk_cast_welt @20f (-59 to 1st hit)
+  Skill02 (206 f) damage at [62, 67]: Ev_sfx_avatar_skill_cast_welt @0f (-62 to 1st hit); Ev_vo_avatar_skill_cast_welt @10f (-52 to 1st hit)
+  Hit_H (122 f) damage at []: Ev_vo_avatar_hit_heavy_welt @0f
+  Die (86 f) damage at []: Ev_sfx_avatar_die_welt @0f; Ev_vo_avatar_die_welt @0f
+  Skill01_Ready (90 f) damage at []: Ev_sfx_avatar_turn_begin_welt @0f
+== Avatar:Avatar_Saber_00
+  Skill01 (163 f) damage at [36]: Ev_sfx_avatar_Saber_Skill01 @0f (-36 to 1st hit); Ev_vo_avatar_atk_cast_saber @1f (-35 to 1st hit)
+  Skill02 (225 f) damage at [88, 102, 109, 120]: Ev_sfx_avatar_Saber_Skill02 @0f (-88 to 1st hit); Ev_vo_avatar_skill_cast01_saber @1f (-87 to 1st hit)
+  Hit_H (126 f) damage at []: Ev_vo_avatar_hit_heavy_saber @1f
+  Die (117 f) damage at []: Ev_sfx_avatar_Saber_Die @0f; Ev_vo_avatar_die_saber @1f
+  Skill01_Ready (80 f) damage at []: Ev_sfx_avatar_Saber_Skill01_Ready @0f
+== Avatar:Avatar_Archer_00
+  Skill01 (172 f) damage at [21, 48]: Ev_sfx_avatar_Archer_Skill01 @0f (-21 to 1st hit); Ev_vo_avatar_atk_cast_archer @1f (-20 to 1st hit)
+  Skill02 (268 f) damage at [111]: 
+  Hit_H (137 f) damage at []: Ev_vo_avatar_hit_heavy_archer @1f
+  Die (110 f) damage at []: Ev_sfx_avatar_Archer_Die @0f; Ev_vo_avatar_die_archer @0f
+  Skill01_Ready (80 f) damage at []: Ev_sfx_avatar_Archer_Skill01_Ready @0f
+== Avatar:Avatar_Mydeimos_00
+  Skill01 (117 f) damage at [33]: Ev_sfx_avatar_Mydeimos_Skill01 @0f (-33 to 1st hit); Ev_vo_avatar_atk_cast_mydei @0f (-33 to 1st hit)
+  Skill02 (200 f) damage at [84]: Ev_sfx_avatar_Mydeimos_Skill02 @0f (-84 to 1st hit); Ev_vo_avatar_skill_cast01_mydei @1f (-83 to 1st hit)
+  Hit_H (130 f) damage at []: Ev_vo_avatar_hit_heavy_mydei @1f
+  Die (117 f) damage at []: Ev_sfx_avatar_Mydeimos_Die @0f; Ev_vo_avatar_die_mydei @0f
+  Skill01_Ready (200 f) damage at []: Ev_sfx_avatar_Mydeimos_Skill01_Ready @0f
+== Avatar:Avatar_Phainon_00
+  Skill01 (135 f) damage at [23]: Ev_vo_avatar_atk_cast_phainon @1f (-22 to 1st hit); Ev_sfx_avatar_Phainon_Skill01 @2f (-21 to 1st hit)
+  Skill02 (230 f) damage at [127]: Ev_vo_avatar_skill_cast01_phainon @3f (-124 to 1st hit); Ev_sfx_avatar_Phainon_Skill02 @5f (-122 to 1st hit)
+  Hit_H (130 f) damage at []: Ev_vo_avatar_hit_heavy_phainon @0f
+  Die (117 f) damage at []: Ev_sfx_avatar_Phainon_Die @0f; Ev_vo_avatar_die_phainon @1f
+  Skill01_Ready (200 f) damage at []: Ev_sfx_avatar_Phainon_Skill01_Ready @7f
+== Monster:Monster_AML_Minion02_00
+  Skill01 (193 f) damage at [44, 48, 72]: Ev_sfx_monster_skill_01_aml_minion02 @0f (-44 to 1st hit); Ev_vo_monster_aml_minion02_00_skill01 @1f (-43 to 1st hit); Ev_sfx_monster_skill_01_aml_minion02_attack @35f (-9 to 1st hit); Ev_sfx_monster_skill_01_aml_minion02_as @118f (+74 to 1st hit)
+  Skill02 (237 f) damage at [93, 100, 105, 125]: Ev_sfx_monster_skill_02_aml_minion02 @0f (-93 to 1st hit); Ev_vo_monster_aml_minion02_00_skill02 @1f (-92 to 1st hit); Ev_sfx_monster_skill_02_aml_minion02_as @149f (+56 to 1st hit)
+  Die (122 f) damage at []: Ev_sfx_monster_die_aml_minion02 @0f

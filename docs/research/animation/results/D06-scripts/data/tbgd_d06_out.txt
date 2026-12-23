@@ -1,0 +1,21 @@
+== Attacks (Skill01 basic, Skill02 skill): where sounds sit against the damage steps
+  moves: 363
+  all sfx at start (one baked event): 304
+  sfx also later in clip: 50
+  no sound events in state: 7
+  sfx events placed later than the clip start, offset to the nearest damage step (normalized): 88
+    exact on a damage step (|off|<0.002): 0  before: 50  after: 38
+    median -0.09035  quartiles [-0.2485, -0.0903, 0.239]
+  voice events: 309  start time median 0.0056  quartiles [0.0037, 0.0056, 0.0367]
+  voice minus first damage step: median -0.2693  quartiles [-0.3816, -0.2693, -0.155]  voice after first hit: 1
+== Other states: first sound time (normalized), sfx and voice
+  Skill#_Ready: sfx n=148 median=0.001 max=0.245; vo n=1 median=0.01 max=0.01;
+  Skill#toSkill#: sfx n=212 median=0.001 max=0.4317; vo n=2 median=0.0053 max=0.0056;
+  Hit_H: sfx n=1 median=0.0033 max=0.0033; vo n=111 median=0.0077 max=0.0255;
+  Hit: sfx n=2 median=0.0055 max=0.01; vo n=10 median=0.005 max=0.01;
+  Stagger: sfx n=11 median=0.005 max=0.0117; vo n=14 median=0.0059 max=0.0117;
+  Stagger_Recover: sfx n=85 median=0.001 max=0.0633;
+  Die: sfx n=122 median=0.001 max=0.5833; vo n=110 median=0.0083 max=0.0383;
+  Die_Hit: sfx n=119 median=0.001 max=0.5833; vo n=111 median=0.0083 max=0.0383;
+  Revive: sfx n=22 median=0.0025 max=0.01;
+  Appear: sfx n=18 median=0.003 max=0.1417;
