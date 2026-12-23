@@ -72,7 +72,7 @@ The B01 research decoded Star Rail's ultimate timelines from the game files (`do
 
 - All clips run at time scale 1.0 and every time is in seconds from 0 (verified).
 - In Welt's, 5 of 18 start moments are shared by clips of two or more kinds, for example an effect and a post effect starting on the same frame (verified). That is what one clock makes easy.
-- **No sound track** is in any decoded timeline, and the damage is not on it either: Welt's notes say "the hit at 9.5 in the video is not on the timeline" (verified). The ability script starts the timeline, waits for it to end (`WaitTimelineFinish`) and deals the damage itself (verified in result 12, section 3). How Star Rail starts its sounds I could not find.
+- **No sound track** is in any decoded timeline, and the damage is not on it either: Welt's notes say "the hit at 9.5 in the video is not on the timeline" (verified). The ability script starts the timeline, waits for it to end (`WaitTimelineFinish`) and deals the damage itself (verified in result 12, section 3). The D06 research, finished the same day, found that Star Rail fires attack sounds from per-animation sound tables at a fraction of the clip's length (`*_Audio_AnimEvent.json`), so its sounds ride the body clip's clock, and the clip rides the timeline (reported here, verified in D06 for basics and skills). I did not check ultimates in those tables.
 
 So Star Rail splits the work in two: **one presentation timeline per ultimate** (body, camera, effects, screen effects) and the game rules outside it. Our `MoveTimeline` plus the battle sim is the same split. What we lack is the "one clock" part.
 
@@ -216,7 +216,7 @@ Godot's own `AnimationPlayer` could also be the one sheet (method, audio and ani
 ## 6. What is unknown or disputed
 
 - **Nothing here was watched in Godot.** The drift sizes come from code reading and a model of Godot's timer code. A run with `tools/measure_ultimate.gd` would confirm them.
-- **How Star Rail times its sounds** in ultimates: not on the decoded timelines, and I found no developer talk or document about it.
+- **How Star Rail times its ultimate sounds**: not on the decoded timelines. D06 shows attack sounds hang on the clip through sound tables; whether ultimates do the same I did not check.
 - **Whether Star Rail freezes bodies on ultimate blows** inside the cinematic. Not on the decoded timelines; would need frame-by-frame video.
 - **How long a multi-enemy round really freezes the attacker:** each blow restarts `freeze_body`, but I could not measure how long each blow's hit effect holds up the next (the `vfx` cue is awaited).
 - **The 1 frame aim (R5)** is my own, tighter than the broadcast limits.
@@ -250,6 +250,7 @@ Game data and this repo (verified):
 - Code: `game/battle/cue_player.gd`, `fx_schedule_player.gd`, `camera_director.gd`, `combatant_view.gd`, `battle_clock.gd`, `ultimate_pace.gd`, `game/audio/audio_hub.gd`, `game/content_types/move_timeline.gd`, `timeline_cue.gd`.
 - Data: `content/presentation/timelines/{welt,saber,archer,mydei}_ultimate.tres`, `content/presentation/fx_schedules/`, `content/presentation/feedback.tres`, `content/presentation/*ultimate_takeover.tres`, `content/audio/audio.tres`, `content/skins/*_default.tres`, `content/presentation/camera/tracks/`.
 - Plans: `docs/plans/welt-ultimate-demo-match.md`, `docs/plans/welt-ultimate-sound-cues.md`.
+- D06 research (Star Rail's animation sound tables): `docs/research/animation/results/D06-sound-and-voice-sync.md`.
 
 Scripts and outputs (`results/F05-scripts/`, all read-only, run from the repo root with `python3 -I`):
 
