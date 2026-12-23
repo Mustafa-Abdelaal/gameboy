@@ -18,12 +18,12 @@ display_name = "Alice (Default)"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/HSR_Idle_HandOnHip"
-anim_attack = &"custom/AliceCastSpark"
+anim_attack = &"custom/Alice_Basic_TinySpark"
 anim_hit = &"imported/Shared_welt_light_hit"
 anim_defeat = &"imported/Shared_welt_defeat"
 skirt_physics = ExtResource("cloth")
 move_anims = {
-&"alice_basic": [&"custom/AliceCastSpark"],
+&"alice_basic": [&"custom/Alice_Basic_TinySpark"],
 &"alice_light": [&"custom/AliceCastTwin"],
 &"alice_heavy": [&"custom/AliceCastSigil"],
 &"alice_ultimate": [&"custom/AliceCastGrand", &"custom/AliceCastGrandPulse"]
@@ -40,7 +40,7 @@ timelines = {
 &"alice_heavy": ExtResource("tl_heavy")
 }
 move_swing_sounds = {
-&"alice_basic": &"welt_basic_swing",
+&"alice_basic": &"swing",
 &"alice_light": &"welt_skill_swing",
 &"alice_heavy": &"welt_maze_swing",
 &"alice_ultimate": &"welt_ult_cast"
