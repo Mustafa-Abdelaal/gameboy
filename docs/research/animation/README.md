@@ -14,7 +14,7 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 | [`A03`](A03-timing-and-spacing.md) | Timing and spacing: frame counts and easing | High | [done 2026-12-23](results/A03-timing-and-spacing.md) |
 | [`A04`](A04-showing-speed.md) | Showing speed without a broken teleport | High | [done 2026-12-23](results/A04-showing-speed.md) |
 | [`A05`](A05-posing.md) | Strong poses: line of action, silhouette, weight | High | [done 2026-12-23](results/A05-posing.md) |
-| [`A06`](A06-arcs-overlap-settle.md) | Arcs, overlap, follow-through, overshoot and settle | High | |
+| [`A06`](A06-arcs-overlap-settle.md) | Arcs, overlap, follow-through, overshoot and settle | High | [done 2026-12-23](results/A06-arcs-overlap-settle.md) |
 | [`A07`](A07-frame-rate-style.md) | Smooth 60 frames a second or held anime frames | Medium | [done 2026-12-23](results/A07-frame-rate-style.md) |
 | [`A08`](A08-impact-and-weight.md) | Selling weight and impact through the body | High | [done 2026-12-23](results/A08-impact-and-weight.md) |
 | [`A09`](A09-transitions.md) | Joining clips so nothing pops | Medium | [done 2026-12-23](results/A09-transitions.md) |
