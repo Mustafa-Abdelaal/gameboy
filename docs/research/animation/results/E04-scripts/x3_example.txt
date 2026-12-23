@@ -1,0 +1,43 @@
+welt Ani_Skill01 (basic), 151 frames
+PASS  R4 shaking: 0.019 of turns reverse (limit 0.12)
+PASS  R5 repeated frames: 0.000 of moving frames repeat (limit 0.05)
+PASS  R6 body glides on flat feet: 0.00 m
+PASS  R10 strike timing: fast part frames 60 to 64 (4 frames), top hand speed 9.4 m/s at frame 61, 8.1 times its usual speed
+PASS  R13 ends where it started: hips end 0.01 m from the start
+
+welt Ani_Skill01 (basic), 151 frames, planted fault: pop Chest@101
+FAIL  R1 one-frame spike: Chest leaves its path by 30 deg and comes back at frame 101 (score 60); fastest other bone nearby 3 deg/frame
+PASS  R4 shaking: 0.020 of turns reverse (limit 0.12)
+PASS  R5 repeated frames: 0.000 of moving frames repeat (limit 0.05)
+PASS  R6 body glides on flat feet: 0.00 m
+PASS  R10 strike timing: fast part frames 60 to 64 (4 frames), top hand speed 9.4 m/s at frame 61, 8.1 times its usual speed
+PASS  R13 ends where it started: hips end 0.01 m from the start
+
+welt Ani_Skill01 (basic), 151 frames, planted fault: snap RightUpperArm@21
+PASS  R4 shaking: 0.020 of turns reverse (limit 0.12)
+PASS  R5 repeated frames: 0.000 of moving frames repeat (limit 0.05)
+PASS  R6 body glides on flat feet: 0.00 m
+PASS  R10 strike timing: fast part frames 60 to 64 (4 frames), top hand speed 9.1 m/s at frame 62, 8.7 times its usual speed
+PASS  R13 ends where it started: hips end 0.01 m from the start
+
+welt Ani_Skill01 (basic), 151 frames, planted fault: glide 70
+PASS  R4 shaking: 0.019 of turns reverse (limit 0.12)
+PASS  R5 repeated frames: 0.000 of moving frames repeat (limit 0.05)
+WARN  R6 body glides on flat feet: 0.25 m (frames 70 to 95)
+PASS  R10 strike timing: fast part frames 60 to 64 (4 frames), top hand speed 9.4 m/s at frame 61, 8.1 times its usual speed
+FAIL  R13 ends where it started: hips end 0.30 m from the start
+
+welt Ani_Skill01 (basic), 151 frames, planted fault: mushy 
+PASS  R4 shaking: 0.004 of turns reverse (limit 0.12)
+PASS  R5 repeated frames: 0.000 of moving frames repeat (limit 0.05)
+PASS  R6 body glides on flat feet: 0.00 m
+WARN  R10 strike timing: fast part frames 21 to 45 (24 frames), top hand speed 5.9 m/s at frame 34, 5.3 times its usual speed
+PASS  R13 ends where it started: hips end 0.01 m from the start
+
+RightHand peak 9.4 m/s at frame 61
+LeftHand peak 1.0 m/s at frame 19
+right hand speed (m/s) every 3 frames:
+0:0.0 3:0.9 6:1.6 9:2.0 12:0.8 15:1.1 18:1.2 21:1.2 24:2.7 27:4.5 30:4.8 33:5.8 36:8.2 39:3.4 42:2.8 45:0.9 48:0.5 51:0.5 54:0.8 57:1.3 60:5.4 63:4.0 66:0.1 69:0.0 72:0.0 75:0.0 78:0.0 81:0.0 84:0.0 87:0.0 90:0.0 93:0.0 96:0.0 99:0.1 102:0.4 105:0.1 108:0.1 111:0.1 114:0.2 117:0.5 120:0.5 123:0.5 126:0.6 129:1.0 132:1.2 135:1.4 138:0.5 141:0.6 144:0.3 147:0.0
+moving frames runs: [2, 64, 101, 103, 116, 145]
+hips height every 6 frames: 0:1.034 6:1.032 12:1.035 18:1.034 24:1.032 30:1.029 36:1.030 42:1.033 48:1.037 54:1.039 60:1.040 66:1.033 72:1.034 78:1.035 84:1.035 90:1.035 96:1.035 102:1.035 108:1.026 114:1.019 120:1.016 126:1.017 132:1.027 138:1.033 144:1.033 150:1.033
+hips forward (z) every 6 frames: 0:0.00 6:0.01 12:0.06 18:0.16 24:0.26 30:0.33 36:0.38 42:0.42 48:0.44 54:0.45 60:0.45 66:0.44 72:0.44 78:0.44 84:0.44 90:0.44 96:0.44 102:0.44 108:0.38 114:0.31 120:0.22 126:0.12 132:0.05 138:0.01 144:0.00 150:-0.00

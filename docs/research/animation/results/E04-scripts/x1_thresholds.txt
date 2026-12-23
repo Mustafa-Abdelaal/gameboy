@@ -1,0 +1,89 @@
+== moves (84 clips): share over the limit  clean (false alarm) / pop / snap / twos
+  spike_score  >   3: clean 0.36  pop 1.00  snap 0.36  twos 0.00
+  spike_score  >   5: clean 0.21  pop 1.00  snap 0.21  twos 0.00
+  spike_score  >   8: clean 0.08  pop 0.99  snap 0.08  twos 0.00
+  spike_score  >  10: clean 0.07  pop 0.96  snap 0.07  twos 0.00
+  spike_score  >  15: clean 0.05  pop 0.92  snap 0.05  twos 0.00
+  spike_score  >  20: clean 0.02  pop 0.82  snap 0.02  twos 0.00
+  spike_score  >  25: clean 0.02  pop 0.76  snap 0.02  twos 0.00
+  snap_score   >   3: clean 0.32  pop 0.32  snap 1.00  twos 0.99
+  snap_score   >   5: clean 0.21  pop 0.21  snap 0.98  twos 0.99
+  snap_score   >   8: clean 0.14  pop 0.14  snap 0.93  twos 0.99
+  snap_score   >  10: clean 0.12  pop 0.12  snap 0.90  twos 0.95
+  snap_score   >  15: clean 0.11  pop 0.11  snap 0.87  twos 0.85
+  snap_score   >  20: clean 0.06  pop 0.06  snap 0.76  twos 0.75
+  snap_score   >  25: clean 0.02  pop 0.02  snap 0.70  twos 0.71
+  pop_ratio    >   3: clean 0.52  pop 1.00  snap 1.00  twos 0.99
+  pop_ratio    >   5: clean 0.40  pop 1.00  snap 0.99  twos 0.99
+  pop_ratio    >   8: clean 0.27  pop 0.99  snap 0.98  twos 0.99
+  pop_ratio    >  10: clean 0.24  pop 0.98  snap 0.95  twos 0.95
+  pop_ratio    >  15: clean 0.19  pop 0.88  snap 0.90  twos 0.83
+  pop_ratio    >  20: clean 0.15  pop 0.81  snap 0.81  twos 0.75
+  pop_ratio    >  25: clean 0.11  pop 0.75  snap 0.76  twos 0.69
+  max_step60   >  30: clean 0.57  pop 0.98  snap 0.79
+  max_step60   >  41: clean 0.44  pop 0.44  snap 0.44
+  max_step60   >  60: clean 0.31  pop 0.31  snap 0.31
+  max_step30   >  60: clean 0.43  pop 0.43  snap 0.43
+  spike>10 or snap>10: clean 0.17 pop 0.96 snap 0.90
+  spike>15 or snap>15: clean 0.13 pop 0.93 snap 0.87
+  spike>8 or snap>20: clean 0.14 pop 0.99 snap 0.79
+  spike>20 or snap>25: clean 0.05 pop 0.82 snap 0.70
+  quiet-style limits: jitter reversal_frac>0.05 clean 0.04 jitter 1.00; repeat_frac>0.05 clean 0.00 twos 1.00
+  glide_m>0.05: clean 0.04 glide 0.44;  lone_slide_m>0.05: clean 0.46 jitter 0.87 glide 0.44
+== quiet (24 clips): share over the limit  clean (false alarm) / pop / snap / twos
+  spike_score  >   3: clean 0.00  pop 1.00  snap 0.00  twos 0.00
+  spike_score  >   5: clean 0.00  pop 1.00  snap 0.00  twos 0.00
+  spike_score  >   8: clean 0.00  pop 1.00  snap 0.00  twos 0.00
+  spike_score  >  10: clean 0.00  pop 1.00  snap 0.00  twos 0.00
+  spike_score  >  15: clean 0.00  pop 1.00  snap 0.00  twos 0.00
+  spike_score  >  20: clean 0.00  pop 1.00  snap 0.00  twos 0.00
+  spike_score  >  25: clean 0.00  pop 1.00  snap 0.00  twos 0.00
+  snap_score   >   3: clean 0.00  pop 0.00  snap 1.00  twos 0.00
+  snap_score   >   5: clean 0.00  pop 0.00  snap 1.00  twos 0.00
+  snap_score   >   8: clean 0.00  pop 0.00  snap 1.00  twos 0.00
+  snap_score   >  10: clean 0.00  pop 0.00  snap 1.00  twos 0.00
+  snap_score   >  15: clean 0.00  pop 0.00  snap 1.00  twos 0.00
+  snap_score   >  20: clean 0.00  pop 0.00  snap 1.00  twos 0.00
+  snap_score   >  25: clean 0.00  pop 0.00  snap 1.00  twos 0.00
+  pop_ratio    >   3: clean 0.00  pop 1.00  snap 1.00  twos 0.00
+  pop_ratio    >   5: clean 0.00  pop 1.00  snap 1.00  twos 0.00
+  pop_ratio    >   8: clean 0.00  pop 1.00  snap 1.00  twos 0.00
+  pop_ratio    >  10: clean 0.00  pop 1.00  snap 1.00  twos 0.00
+  pop_ratio    >  15: clean 0.00  pop 1.00  snap 1.00  twos 0.00
+  pop_ratio    >  20: clean 0.00  pop 1.00  snap 1.00  twos 0.00
+  pop_ratio    >  25: clean 0.00  pop 1.00  snap 1.00  twos 0.00
+  max_step60   >  30: clean 0.00  pop 0.92  snap 0.38
+  max_step60   >  41: clean 0.00  pop 0.00  snap 0.00
+  max_step60   >  60: clean 0.00  pop 0.00  snap 0.00
+  max_step30   >  60: clean 0.00  pop 0.00  snap 0.00
+  spike>10 or snap>10: clean 0.00 pop 1.00 snap 1.00
+  spike>15 or snap>15: clean 0.00 pop 1.00 snap 1.00
+  spike>8 or snap>20: clean 0.00 pop 1.00 snap 1.00
+  spike>20 or snap>25: clean 0.00 pop 1.00 snap 1.00
+  quiet-style limits: jitter reversal_frac>0.05 clean 0.00 jitter 1.00; repeat_frac>0.05 clean 0.00 twos 0.21
+  glide_m>0.05: clean 0.00 glide 0.96;  lone_slide_m>0.05: clean 0.00 jitter 1.00 glide 0.00
+
+== strikes (basic, light, heavy): 24 clips
+  peak_ratio < 6: clean 0.08  robotic 0.38  mushy 0.29  slow 0.12
+  peak_ratio < 8: clean 0.17  robotic 0.62  mushy 0.50  slow 0.25
+  peak_ratio < 10: clean 0.33  robotic 0.71  mushy 0.62  slow 0.29
+  burst_frames > 8: clean 0.33  robotic 1.00  mushy 0.92  slow 0.46
+  burst_frames > 10: clean 0.25  robotic 0.71  mushy 0.79  slow 0.42
+  burst_frames > 12: clean 0.17  robotic 0.62  mushy 0.67  slow 0.38
+  either peak_ratio<8 or burst>10: clean 0.33  robotic 0.79  mushy 0.88  slow 0.46
+
+== moves: jitter tests
+  reversal_frac clean max 0.067, jitter min 0.221 median 0.470
+  reversal_frac > 0.05: clean 0.04 jitter 1.00
+  reversal_frac > 0.07: clean 0.00 jitter 1.00
+  reversal_frac > 0.1: clean 0.00 jitter 1.00
+  repeat_frac clean max 0.022, twos min 0.500
+
+== paired timing check against the source clip (strikes and hit starts): 51 clips
+  robotic : burst longer by 3+ frames or top hand speed down 20%+: 49/49
+  mushy   : burst longer by 3+ frames or top hand speed down 20%+: 47/48
+  slow    : burst longer by 3+ frames or top hand speed down 20%+: 49/50
+  jitter  : burst longer by 3+ frames or top hand speed down 20%+: 5/50
+  pop     : burst longer by 3+ frames or top hand speed down 20%+: 1/50
+  snap    : burst longer by 3+ frames or top hand speed down 20%+: 0/50
+  twos    : burst longer by 3+ frames or top hand speed down 20%+: 3/50

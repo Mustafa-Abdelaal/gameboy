@@ -1,0 +1,20 @@
+moves clean    clips  80  with a FAIL   0  WARN only  21   
+moves glide    clips  80  with a FAIL  24  WARN only  30   R13=24
+moves jitter   clips  80  with a FAIL  80  WARN only   0   R4=80
+moves mushy    clips  80  with a FAIL   0  WARN only  23   
+moves pop      clips  80  with a FAIL  66  WARN only  10   R1=66
+moves robotic  clips  80  with a FAIL   3  WARN only  18   R1=4
+moves slow     clips  80  with a FAIL   0  WARN only  15   
+moves snap     clips  80  with a FAIL  58  WARN only  10   R2=58
+moves twos     clips  80  with a FAIL  80  WARN only   0   R2=162 R5=80
+quiet clean    clips  24  with a FAIL   0  WARN only   5   
+quiet glide    clips  24  with a FAIL  22  WARN only   0   R6=22
+quiet jitter   clips  24  with a FAIL  24  WARN only   0   R14=1 R15=36 R4=24 R7=24
+quiet mushy    clips  24  with a FAIL   3  WARN only   0   R15=3
+quiet pop      clips  24  with a FAIL  24  WARN only   0   R1=24 R14=24 R4=12
+quiet robotic  clips  24  with a FAIL   0  WARN only   4   
+quiet slow     clips  24  with a FAIL   0  WARN only   1   
+quiet snap     clips  24  with a FAIL  24  WARN only   0   R14=24 R15=18 R2=24
+quiet twos     clips  24  with a FAIL   8  WARN only   3   R15=8 R5=5 R7=1
+
+FAIL lines on clean Star Rail clips:
