@@ -1,0 +1,4 @@
+loop 144 frames, 1 breath(s): seam gap 0.0000 deg, seam speed jump 0.0005 deg/frame, A10 count: extremes within 3 frames of the busiest frame 21%, chest chain 1.2 deg, breath period 2.40 s, in-breath 60 frames
+   peak frames: {'Spine': 61, 'Chest': 64, 'UpperChest': 66, 'Neck': 68, 'Head': 71, 'L_Shoulder': 70, 'R_Shoulder': 73, 'L_UpperArm': 76, 'R_UpperArm': 80, 'L_LowerArm': 79, 'R_LowerArm': 83}
+loop 240 frames, 2 breath(s): seam gap 0.0000 deg, seam speed jump 0.0006 deg/frame, A10 count: extremes within 3 frames of the busiest frame 17%, chest chain 1.2 deg, breath period 2.00 s, in-breath 50 frames
+   peak frames: {'Spine': 50, 'Chest': 53, 'UpperChest': 55, 'Neck': 57, 'Head': 60, 'L_Shoulder': 59, 'R_Shoulder': 62, 'L_UpperArm': 65, 'R_UpperArm': 69, 'L_LowerArm': 68, 'R_LowerArm': 72}

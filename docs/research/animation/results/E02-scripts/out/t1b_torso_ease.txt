@@ -1,0 +1,6 @@
+slash          torso ease 'inout': hand 28.4 m/s, fast part 4 f, step ratio 1.9, hips/chest speed at contact 0.55/0.34, tip spike 1
+slash          torso ease 'in': hand 29.6 m/s, fast part 4 f, step ratio 2.0, hips/chest speed at contact 0.32/0.45, tip spike 3
+overhead_chop  torso ease 'inout': hand 17.7 m/s, fast part 7 f, step ratio 1.5, hips/chest speed at contact 0.41/0.25, tip spike 3
+overhead_chop  torso ease 'in': hand 21.2 m/s, fast part 5 f, step ratio 1.8, hips/chest speed at contact 0.26/0.88, tip spike 7
+punch          torso ease 'inout': hand 13.6 m/s, fast part 6 f, step ratio 2.2, hips/chest speed at contact 0.11/0.14, tip spike 11
+punch          torso ease 'in': hand 15.6 m/s, fast part 4 f, step ratio 1.7, hips/chest speed at contact 0.10/0.92, tip spike 18

@@ -1,0 +1,152 @@
+
+## slash: template: hand 38.2 m/s, fast part 3 f, jump 0.64 m, step ratio 2.9, tip fast-part spike 8, tip reversal 41.9 cm
+   part           move  over deg @frame  2nd swing  at rest (frames after contact)
+   Hips              42     0.0 @ +8     0.0     +4
+   Spine             22     0.0 @ +8     0.0     +4
+   Chest             22     0.0 @ +8     0.0     +4
+   UpperChest        19     0.0 @ +8     0.0     +4
+   Neck              47     0.0 @ +8     0.0     +4
+   Head              47     0.0 @ +8     0.0     +4
+   RightShoulder     17     0.0 @ +1     0.0     +1
+   RightUpperArm    161     0.0 @ +8     0.0     +4
+   RightLowerArm     51     5.6 @ +1     0.0     +3
+   RightHand         82     0.0 @ +8     0.0     +4
+
+## slash: relative stagger: hand 28.4 m/s, fast part 4 f, jump 0.47 m, step ratio 1.9, tip fast-part spike 1, tip reversal 2.2 cm
+   part           move  over deg @frame  2nd swing  at rest (frames after contact)
+   Hips              27     0.1 @+12     0.0     +6
+   Spine             21     0.3 @+11     0.0     +4
+   Chest             21     0.4 @+11     0.0     +4
+   UpperChest        19     0.0 @+35     0.0     +6
+   Neck              47     0.1 @+36     0.0     +6
+   Head              47     0.0 @+13     0.0     +7
+   RightShoulder     17     0.0 @+11     0.0     +1
+   RightUpperArm    161     0.0 @+35     0.0     +6
+   RightLowerArm     51     6.6 @ +1     0.0     +5
+   RightHand         82     0.0 @+11     0.0     +6
+
+## slash: stagger + settle keys: hand 30.8 m/s, fast part 5 f, jump 0.51 m, step ratio 2.0, tip fast-part spike 6, tip reversal 37.5 cm
+   part           move  over deg @frame  2nd swing  at rest (frames after contact)
+   Hips              27     1.5 @ +4     0.0     +7
+   Spine             21     1.0 @ +3     0.0     +1
+   Chest             21     1.0 @ +3     0.0     +1
+   UpperChest        19     0.6 @ +5     0.0     +3
+   Neck              47     1.5 @ +5     0.0     +3
+   Head              47     1.4 @ +5     0.0     +3
+   RightShoulder     17     0.0 @+14     0.0     +1
+   RightUpperArm    161     9.4 @ +4     0.0     +9
+   RightLowerArm     51     4.8 @ +1     1.2     +2
+   RightHand         82     0.0 @ +4     0.0     +2
+
+## slash: stagger + spring after contact: hand 28.2 m/s, fast part 5 f, jump 0.47 m, step ratio 1.9, tip fast-part spike 7, tip reversal 2.2 cm
+   part           move  over deg @frame  2nd swing  at rest (frames after contact)
+   Hips              27     0.6 @+13     0.0     +8
+   Spine             21     0.5 @+11     0.0     +5
+   Chest             21     0.5 @+11     0.0     +5
+   UpperChest        19     4.8 @ +6     0.3    +15
+   Neck              47    19.7 @ +7     2.7    +26
+   Head              47    25.2 @ +8     4.0    +31
+   RightShoulder     17    18.0 @ +5     1.8    +28
+   RightUpperArm    156    75.1 @+11     9.9    +32
+   RightLowerArm     47    95.0 @ +7     7.6    +35
+   RightHand         82    25.2 @ +7     2.6    +15
+
+## overhead_chop: template: hand 26.2 m/s, fast part 3 f, jump 0.44 m, step ratio 2.4, tip fast-part spike 1, tip reversal 0.0 cm
+   part           move  over deg @frame  2nd swing  at rest (frames after contact)
+   Hips              17     0.0 @ +7     0.0     +3
+   Spine             22     0.0 @+38     0.0     +4
+   Chest             22     0.0 @+38     0.0     +4
+   UpperChest        19     0.0 @+38     0.0     +4
+   Neck              22     0.0 @ +7     0.0     +3
+   Head              22     0.0 @ +7     0.0     +3
+   RightShoulder     10     0.0 @ +0     0.0     +0
+   RightUpperArm    111     0.0 @ +7     0.0     +3
+   RightLowerArm     56     3.3 @ +0     0.0     +1
+   RightHand         70     0.0 @ +7     0.0     +3
+
+## overhead_chop: relative stagger: hand 17.7 m/s, fast part 7 f, jump 0.29 m, step ratio 1.5, tip fast-part spike 3, tip reversal 0.7 cm
+   part           move  over deg @frame  2nd swing  at rest (frames after contact)
+   Hips               8     0.0 @+11     0.0     +3
+   Spine             17     0.3 @+40     0.0     +4
+   Chest             17     0.3 @+40     0.0     +4
+   UpperChest        19     0.0 @+42     0.0     +6
+   Neck              22     0.1 @+36     0.0     +6
+   Head              22     0.0 @+12     0.0     +6
+   RightShoulder     10     0.0 @+12     0.0     +0
+   RightUpperArm    111     0.0 @+43     0.0     +4
+   RightLowerArm     56     3.6 @ +0     0.0     +2
+   RightHand         70     0.0 @+10     0.0     +5
+
+## overhead_chop: stagger + settle keys: hand 19.0 m/s, fast part 8 f, jump 0.32 m, step ratio 1.5, tip fast-part spike 10, tip reversal 0.7 cm
+   part           move  over deg @frame  2nd swing  at rest (frames after contact)
+   Hips               8     0.4 @ +4     0.0     +0
+   Spine             17     0.3 @+40     0.0     +1
+   Chest             17     0.3 @+40     0.0     +1
+   UpperChest        19     0.0 @+42     0.0     +2
+   Neck              22     0.8 @ +5     0.0     +2
+   Head              22     0.8 @ +5     0.0     +3
+   RightShoulder     10     0.0 @ +1     0.0     +0
+   RightUpperArm    111     3.8 @ +4     0.0     +1
+   RightLowerArm     56     3.1 @ +0     0.6     +1
+   RightHand         70     0.0 @ +3     0.0     +2
+
+## overhead_chop: stagger + spring after contact: hand 17.5 m/s, fast part 11 f, jump 0.29 m, step ratio 1.5, tip fast-part spike 12, tip reversal 0.7 cm
+   part           move  over deg @frame  2nd swing  at rest (frames after contact)
+   Hips               8     0.2 @+12     0.0     +5
+   Spine             18     0.1 @+40     0.0     +6
+   Chest             18     0.1 @+40     0.0     +6
+   UpperChest        19     3.3 @ +6     0.6    +12
+   Neck              22     5.7 @ +7     0.8    +16
+   Head              23     7.6 @ +9     1.5    +31
+   RightShoulder     10     6.9 @ +5     0.7    +15
+   RightUpperArm    112    61.9 @ +7     9.3    +34
+   RightLowerArm     56    56.9 @ +6     7.4    +37
+   RightHand         70    21.4 @ +6     2.0    +15
+
+## punch: template: hand 23.5 m/s, fast part 2 f, jump 0.39 m, step ratio 3.6, tip fast-part spike 0, tip reversal 0.1 cm
+   part           move  over deg @frame  2nd swing  at rest (frames after contact)
+   Hips              47     0.0 @ +4     0.0     +1
+   Spine             18     0.0 @ +4     0.0     +1
+   Chest             18     0.0 @ +4     0.0     +1
+   UpperChest        16     0.0 @ +4     0.0     +1
+   Neck              46     0.0 @ +4     0.0     +1
+   Head              46     0.0 @ +4     0.0     +1
+   RightShoulder     14     0.0 @ +0     0.0     +0
+   RightUpperArm     82     2.8 @ +0     0.0     +1
+   RightLowerArm    122     0.0 @ +0     0.0     +0
+
+## punch: relative stagger: hand 13.6 m/s, fast part 6 f, jump 0.23 m, step ratio 2.2, tip fast-part spike 11, tip reversal 5.2 cm
+   part           move  over deg @frame  2nd swing  at rest (frames after contact)
+   Hips              29     0.1 @ +8     0.0     +1
+   Spine             18     0.4 @ +8     0.0     +0
+   Chest             18     0.4 @ +7     0.0     +0
+   UpperChest        16     0.0 @+26     0.0     +2
+   Neck              46     0.2 @+25     0.0     +2
+   Head              46     0.0 @ +9     0.0     +3
+   RightShoulder     14     0.1 @ +4     0.0     +0
+   RightUpperArm     82     3.4 @ +0     0.0     +2
+   RightLowerArm    122     0.0 @ +0     0.0     +0
+
+## punch: stagger + settle keys: hand 13.7 m/s, fast part 6 f, jump 0.23 m, step ratio 2.2, tip fast-part spike 12, tip reversal 6.6 cm
+   part           move  over deg @frame  2nd swing  at rest (frames after contact)
+   Hips              29     0.6 @ +4     0.0     +0
+   Spine             18     0.6 @ +3     0.0     +0
+   Chest             18     0.7 @ +3     0.0     +0
+   UpperChest        16     0.2 @ +5     0.0     +1
+   Neck              46     0.8 @ +5     0.0     +1
+   Head              46     0.6 @ +5     0.0     +2
+   RightShoulder     14     0.1 @+15     0.0     +0
+   RightUpperArm     82     2.7 @ +0     0.6     +1
+   RightLowerArm    122     0.0 @ +0     0.0     +0
+
+## punch: stagger + spring after contact: hand 14.7 m/s, fast part 11 f, jump 0.24 m, step ratio 2.2, tip fast-part spike 104, tip reversal 32.7 cm
+   part           move  over deg @frame  2nd swing  at rest (frames after contact)
+   Hips              29     0.6 @ +7     0.0     +1
+   Spine             18     0.8 @ +6     0.0     +0
+   Chest             18     0.8 @ +6     0.0     +0
+   UpperChest        16     6.6 @ +5     0.3    +14
+   Neck              45    29.5 @ +6     1.9    +17
+   Head              42    37.6 @ +7     1.2    +20
+   RightShoulder     14    15.8 @ +5     0.7    +17
+   RightUpperArm     68   131.5 @ +6     0.9    +23
+   RightLowerArm    100   174.4 @ +4   177.1    +25

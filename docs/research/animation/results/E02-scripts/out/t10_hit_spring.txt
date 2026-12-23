@@ -1,0 +1,5 @@
+light hit, head: f 2.2 Hz, z 0.6, kick 277 deg/s peak  10.0 deg at frame  5, swing back  0.9 deg, calm (within 0.5 deg or 5%) at frame 28
+heavy hit, head: f 1.2 Hz, z 0.6, kick 272 deg/s peak  18.0 deg at frame  9, swing back  1.7 deg, calm (within 0.5 deg or 5%) at frame 51
+light hit, chest (critical, no swing back): f 3.0 Hz, z 1.0, kick 205 deg/s peak   4.0 deg at frame  3, swing back  0.0 deg, calm (within 0.5 deg or 5%) at frame 15
+heavy hit, chest (critical): f 2.0 Hz, z 1.0, kick 274 deg/s peak   8.0 deg at frame  5, swing back  0.0 deg, calm (within 0.5 deg or 5%) at frame 27
+light hit, head, z 0.45 (too bouncy?): f 2.2 Hz, z 0.45, kick 242 deg/s peak  10.0 deg at frame  5, swing back  2.1 deg, calm (within 0.5 deg or 5%) at frame 29

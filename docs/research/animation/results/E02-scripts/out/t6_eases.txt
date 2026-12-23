@@ -1,0 +1,7 @@
+'over' (back, s=1.70158)     overshoot  10.0% at u=0.58; turning points (percent past/short of target): [np.float64(10.0)]; start slope 4.70
+Godot TRANS_SPRING out       overshoot   8.4% at u=0.58; turning points (percent past/short of target): [np.float64(8.4), np.float64(-2.8), np.float64(0.9)]; start slope 3.58
+overshoot    5%: back constant s = 1.1653 (peak at u = 0.64, start slope 4.17)
+overshoot   10%: back constant s = 1.7015 (peak at u = 0.58, start slope 4.70)
+overshoot   15%: back constant s = 2.1643 (peak at u = 0.54, start slope 5.16)
+overshoot   20%: back constant s = 2.5924 (peak at u = 0.52, start slope 5.59)
+overshoot   25%: back constant s = 3.0000 (peak at u = 0.50, start slope 6.00)

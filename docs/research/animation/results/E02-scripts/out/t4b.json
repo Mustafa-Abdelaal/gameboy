@@ -1,0 +1,2374 @@
+{
+ "slash: template": {
+  "m": {
+   "label": "slash: template",
+   "f0": 36,
+   "peak": 38.15288941243758,
+   "burst": 3,
+   "jump": 0.635881490207293,
+   "step_ratio": 2.9318478788585667,
+   "parts": {
+    "Hips": {
+     "start": -13,
+     "peak": 0,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Spine": {
+     "start": -11,
+     "peak": 0,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Chest": {
+     "start": -11,
+     "peak": 0,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "UpperChest": {
+     "start": -12,
+     "peak": 0,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Neck": {
+     "start": -7,
+     "peak": 0,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Head": {
+     "start": -7,
+     "peak": 0,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightShoulder": {
+     "start": -13,
+     "peak": 0,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightUpperArm": {
+     "start": -5,
+     "peak": 0,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightLowerArm": {
+     "start": -13,
+     "peak": 0,
+     "settle_end": 4,
+     "over": 5.322359396433465,
+     "over_pct": 11.847080402920367,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightHand": {
+     "start": -13,
+     "peak": 0,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    }
+   },
+   "arc_hand": {
+    "chord": 1.0315256307444387,
+    "length": 1.696017829958069,
+    "bow": 0.4213184524317157,
+    "bow_len": 0.25624776739501676,
+    "plan": 0.02768862864396742,
+    "turn_max": 67.92451011920332,
+    "turn_med": 45.92786704899907,
+    "turn_jump": 28.837766938429827,
+    "spike": 16.26425428141728,
+    "fast_spike": 0.0,
+    "fast_turn_max": 67.92451011920332,
+    "step_ratio": 7.433917856544486
+   },
+   "arc_tip": {
+    "chord": 1.8418719580123295,
+    "length": 3.857697704851652,
+    "bow": 0.6624816601210449,
+    "bow_len": 0.31630430526990466,
+    "plan": 0.03183638454860277,
+    "turn_max": 94.57792094889425,
+    "turn_med": 71.74802623565081,
+    "turn_jump": 48.34622921306931,
+    "spike": 18.45605268205695,
+    "fast_spike": 8.297685227669191,
+    "fast_turn_max": 94.57792094889425,
+    "step_ratio": 6.891625234123584,
+    "rev_cm": 41.871497729279895
+   }
+  },
+  "settle": {
+   "Hips": {
+    "travel": 42.28321460033951,
+    "over": 0.0,
+    "over_frame": 8,
+    "settle": 4,
+    "second": 0.0
+   },
+   "Spine": {
+    "travel": 22.208483429912867,
+    "over": 0.0,
+    "over_frame": 8,
+    "settle": 4,
+    "second": 0.0
+   },
+   "Chest": {
+    "travel": 22.208483429912935,
+    "over": 0.0,
+    "over_frame": 8,
+    "settle": 4,
+    "second": 0.0
+   },
+   "UpperChest": {
+    "travel": 19.052806811394184,
+    "over": 0.0,
+    "over_frame": 8,
+    "settle": 4,
+    "second": 0.0
+   },
+   "Neck": {
+    "travel": 46.97738426397079,
+    "over": 0.0,
+    "over_frame": 8,
+    "settle": 4,
+    "second": 0.0
+   },
+   "Head": {
+    "travel": 46.97738426397082,
+    "over": 0.0,
+    "over_frame": 8,
+    "settle": 4,
+    "second": 0.0
+   },
+   "RightShoulder": {
+    "travel": 17.19016318576291,
+    "over": 0.0,
+    "over_frame": 1,
+    "settle": 1,
+    "second": 0.0
+   },
+   "RightUpperArm": {
+    "travel": 160.52770442438518,
+    "over": 0.0,
+    "over_frame": 8,
+    "settle": 4,
+    "second": 0.0
+   },
+   "RightLowerArm": {
+    "travel": 51.00000000000003,
+    "over": 5.618655692729773,
+    "over_frame": 1,
+    "settle": 3,
+    "second": 0.0
+   },
+   "RightHand": {
+    "travel": 82.05292274003102,
+    "over": 0.0,
+    "over_frame": 8,
+    "settle": 4,
+    "second": 0.0
+   }
+  }
+ },
+ "slash: relative stagger": {
+  "m": {
+   "label": "slash: relative stagger",
+   "f0": 36,
+   "peak": 28.431266527014586,
+   "burst": 4,
+   "jump": 0.47385444211690975,
+   "step_ratio": 1.907657992916278,
+   "parts": {
+    "Hips": {
+     "start": -13,
+     "peak": -6,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.553868719602599
+    },
+    "Spine": {
+     "start": -9,
+     "peak": -3,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.34489011648020323
+    },
+    "Chest": {
+     "start": -9,
+     "peak": -3,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.34489011648020323
+    },
+    "UpperChest": {
+     "start": -9,
+     "peak": 0,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Neck": {
+     "start": -7,
+     "peak": 0,
+     "settle_end": 7,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Head": {
+     "start": -7,
+     "peak": 1,
+     "settle_end": 7,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.6591406673346091
+    },
+    "RightShoulder": {
+     "start": -13,
+     "peak": 0,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightUpperArm": {
+     "start": -5,
+     "peak": 0,
+     "settle_end": 7,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightLowerArm": {
+     "start": -13,
+     "peak": 0,
+     "settle_end": 5,
+     "over": 5.222333528118649,
+     "over_pct": 11.105851336178537,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightHand": {
+     "start": -13,
+     "peak": 0,
+     "settle_end": 7,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    }
+   },
+   "arc_hand": {
+    "chord": 0.9482291719650826,
+    "length": 1.4633271964724102,
+    "bow": 0.49408336136810777,
+    "bow_len": 0.3201637048509805,
+    "plan": 0.013780977446701965,
+    "turn_max": 51.063428774324485,
+    "turn_med": 25.363209317722472,
+    "turn_jump": 26.37049838611433,
+    "spike": 14.481494011886802,
+    "fast_spike": 14.481494011886802,
+    "fast_turn_max": 51.063428774324485,
+    "step_ratio": 1.845476790680054
+   },
+   "arc_tip": {
+    "chord": 1.8077486646491592,
+    "length": 3.1739909852915265,
+    "bow": 0.5160979246366469,
+    "bow_len": 0.2939439142749829,
+    "plan": 0.024346145093741056,
+    "turn_max": 163.48791677606891,
+    "turn_med": 59.26785858220369,
+    "turn_jump": 139.35539939744928,
+    "spike": 124.16216494212425,
+    "fast_spike": 1.2243685797390782,
+    "fast_turn_max": 86.82936480242837,
+    "step_ratio": 4.947875262359885,
+    "rev_cm": 2.2308792815525127
+   }
+  },
+  "settle": {
+   "Hips": {
+    "travel": 26.660819725622893,
+    "over": 0.09496663297049811,
+    "over_frame": 12,
+    "settle": 6,
+    "second": 0.0
+   },
+   "Spine": {
+    "travel": 21.1006443638202,
+    "over": 0.3475023164773848,
+    "over_frame": 11,
+    "settle": 4,
+    "second": 0.0
+   },
+   "Chest": {
+    "travel": 21.090273980793196,
+    "over": 0.3578807864388546,
+    "over_frame": 11,
+    "settle": 4,
+    "second": 0.0
+   },
+   "UpperChest": {
+    "travel": 19.002265224064626,
+    "over": 0.03944367467745958,
+    "over_frame": 35,
+    "settle": 6,
+    "second": 0.0
+   },
+   "Neck": {
+    "travel": 46.87926957816929,
+    "over": 0.12068871515764594,
+    "over_frame": 36,
+    "settle": 6,
+    "second": 0.0
+   },
+   "Head": {
+    "travel": 46.99373135151868,
+    "over": 0.0,
+    "over_frame": 13,
+    "settle": 7,
+    "second": 0.0
+   },
+   "RightShoulder": {
+    "travel": 17.1626839289712,
+    "over": 0.027433745146815354,
+    "over_frame": 11,
+    "settle": 1,
+    "second": 0.0
+   },
+   "RightUpperArm": {
+    "travel": 160.51905814020802,
+    "over": 9.555366068257917e-07,
+    "over_frame": 35,
+    "settle": 6,
+    "second": 0.0
+   },
+   "RightLowerArm": {
+    "travel": 50.99999999999999,
+    "over": 6.631827921084118,
+    "over_frame": 1,
+    "settle": 5,
+    "second": 0.0
+   },
+   "RightHand": {
+    "travel": 82.05292274003104,
+    "over": 0.0,
+    "over_frame": 11,
+    "settle": 6,
+    "second": 0.0
+   }
+  }
+ },
+ "slash: stagger + settle keys": {
+  "m": {
+   "label": "slash: stagger + settle keys",
+   "f0": 36,
+   "peak": 30.779872487402628,
+   "burst": 5,
+   "jump": 0.5129978747900438,
+   "step_ratio": 2.0430833237488963,
+   "parts": {
+    "Hips": {
+     "start": -2,
+     "peak": -1,
+     "settle_end": 3,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.8781166700218952
+    },
+    "Spine": {
+     "start": -9,
+     "peak": -3,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.9064232494990994
+    },
+    "Chest": {
+     "start": -9,
+     "peak": -3,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.9064232494990994
+    },
+    "UpperChest": {
+     "start": -9,
+     "peak": 0,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Neck": {
+     "start": -7,
+     "peak": 0,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Head": {
+     "start": -7,
+     "peak": 1,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.6591406673346166
+    },
+    "RightShoulder": {
+     "start": -13,
+     "peak": 0,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightUpperArm": {
+     "start": -5,
+     "peak": 0,
+     "settle_end": 9,
+     "over": 8.863464901775806,
+     "over_pct": 5.764803853376443,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightLowerArm": {
+     "start": -13,
+     "peak": 0,
+     "settle_end": 4,
+     "over": 5.535333333333323,
+     "over_pct": 12.337123426131942,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightHand": {
+     "start": -13,
+     "peak": 1,
+     "settle_end": 3,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.911296159374425
+    }
+   },
+   "arc_hand": {
+    "chord": 0.8078236738828747,
+    "length": 1.851382263295016,
+    "bow": 0.7151512829327004,
+    "bow_len": 0.31204584175531047,
+    "plan": 0.030519984266039742,
+    "turn_max": 67.93531518964029,
+    "turn_med": 26.577949803563246,
+    "turn_jump": 26.93843197041897,
+    "spike": 16.777133975781865,
+    "fast_spike": 16.777133975781865,
+    "fast_turn_max": 67.93531518964029,
+    "step_ratio": 2.018494994820417
+   },
+   "arc_tip": {
+    "chord": 1.649173358387775,
+    "length": 4.2378841028174055,
+    "bow": 0.7996472141485594,
+    "bow_len": 0.31118285674827206,
+    "plan": 0.022107627063043048,
+    "turn_max": 163.48791677606891,
+    "turn_med": 64.43494981248753,
+    "turn_jump": 139.35539939744928,
+    "spike": 121.96848409590372,
+    "fast_spike": 5.806016161422306,
+    "fast_turn_max": 90.36949939018606,
+    "step_ratio": 4.947875262359885,
+    "rev_cm": 37.49811930992595
+   }
+  },
+  "settle": {
+   "Hips": {
+    "travel": 26.660819725622893,
+    "over": 1.496812191428868,
+    "over_frame": 4,
+    "settle": 7,
+    "second": 0.0
+   },
+   "Spine": {
+    "travel": 21.1006443638202,
+    "over": 0.9867693825453822,
+    "over_frame": 3,
+    "settle": 1,
+    "second": 0.0
+   },
+   "Chest": {
+    "travel": 21.090273980793196,
+    "over": 0.9972487504923205,
+    "over_frame": 3,
+    "settle": 1,
+    "second": 0.0
+   },
+   "UpperChest": {
+    "travel": 19.002265224064626,
+    "over": 0.5877840498547254,
+    "over_frame": 5,
+    "settle": 3,
+    "second": 0.0
+   },
+   "Neck": {
+    "travel": 46.87926957816929,
+    "over": 1.519685616152381,
+    "over_frame": 5,
+    "settle": 3,
+    "second": 0.0
+   },
+   "Head": {
+    "travel": 46.99373135151868,
+    "over": 1.3979588204045097,
+    "over_frame": 5,
+    "settle": 3,
+    "second": 0.0
+   },
+   "RightShoulder": {
+    "travel": 17.1626839289712,
+    "over": 0.0274337451468227,
+    "over_frame": 14,
+    "settle": 1,
+    "second": 0.0
+   },
+   "RightUpperArm": {
+    "travel": 160.51905814020802,
+    "over": 9.368253596510606,
+    "over_frame": 4,
+    "settle": 9,
+    "second": 0.0
+   },
+   "RightLowerArm": {
+    "travel": 50.99999999999999,
+    "over": 4.788859259259244,
+    "over_frame": 1,
+    "settle": 2,
+    "second": 1.1996592592592727
+   },
+   "RightHand": {
+    "travel": 82.05292274003104,
+    "over": 0.0,
+    "over_frame": 4,
+    "settle": 2,
+    "second": 0.0
+   }
+  }
+ },
+ "slash: stagger + spring after contact": {
+  "m": {
+   "label": "slash: stagger + spring after contact",
+   "f0": 36,
+   "peak": 28.220655560460603,
+   "burst": 5,
+   "jump": 0.47034425934101004,
+   "step_ratio": 1.8637099244046038,
+   "parts": {
+    "Hips": {
+     "start": -13,
+     "peak": -6,
+     "settle_end": 8,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.29866223846926293
+    },
+    "Spine": {
+     "start": -9,
+     "peak": -3,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.3703825525944796
+    },
+    "Chest": {
+     "start": -9,
+     "peak": -3,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.3703825525944796
+    },
+    "UpperChest": {
+     "start": -9,
+     "peak": 0,
+     "settle_end": 13,
+     "over": 3.2692510345610244,
+     "over_pct": 16.539732431227897,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Neck": {
+     "start": -7,
+     "peak": 0,
+     "settle_end": 19,
+     "over": 21.635814618138962,
+     "over_pct": 51.59100232057997,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Head": {
+     "start": -7,
+     "peak": 1,
+     "settle_end": 22,
+     "over": 28.503196265288206,
+     "over_pct": 70.71466771540582,
+     "back": 0.0,
+     "spd_at_f0": 0.6591406673345902
+    },
+    "RightShoulder": {
+     "start": -13,
+     "peak": 0,
+     "settle_end": 19,
+     "over": 19.197663912317882,
+     "over_pct": 131.7239518591725,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightUpperArm": {
+     "start": -5,
+     "peak": 0,
+     "settle_end": null,
+     "over": null,
+     "over_pct": null,
+     "back": null,
+     "spd_at_f0": 1.0
+    },
+    "RightLowerArm": {
+     "start": -13,
+     "peak": 0,
+     "settle_end": 40,
+     "over": 91.29886162474168,
+     "over_pct": 200.4673791877843,
+     "back": 11.265323190662063,
+     "spd_at_f0": 1.0
+    },
+    "RightHand": {
+     "start": -13,
+     "peak": 0,
+     "settle_end": 18,
+     "over": 27.436032680578705,
+     "over_pct": 36.29001744141297,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    }
+   },
+   "arc_hand": {
+    "chord": 0.913762582900526,
+    "length": 1.7372233942663469,
+    "bow": 0.5359266981795674,
+    "bow_len": 0.2818922227217204,
+    "plan": 0.03629077379331377,
+    "turn_max": 73.76655601069304,
+    "turn_med": 50.98384561051163,
+    "turn_jump": 27.596893649865684,
+    "spike": 9.382717592234215,
+    "fast_spike": 9.382717592234215,
+    "fast_turn_max": 60.06406751962407,
+    "step_ratio": 1.8199514532083856
+   },
+   "arc_tip": {
+    "chord": 2.383062883660656,
+    "length": 5.813990518393846,
+    "bow": 0.6999509407216721,
+    "bow_len": 0.2868988351356962,
+    "plan": 0.058310785346535644,
+    "turn_max": 163.48791677606891,
+    "turn_med": 73.43082185702366,
+    "turn_jump": 139.35539939744928,
+    "spike": 125.04022205127198,
+    "fast_spike": 6.850903568804668,
+    "fast_turn_max": 78.25881923652976,
+    "step_ratio": 4.947875262359885,
+    "rev_cm": 2.2308792815525127
+   }
+  },
+  "settle": {
+   "Hips": {
+    "travel": 26.74559807299754,
+    "over": 0.5520148017613603,
+    "over_frame": 13,
+    "settle": 8,
+    "second": 0.01265211784155039
+   },
+   "Spine": {
+    "travel": 21.375318873661822,
+    "over": 0.520138491146291,
+    "over_frame": 11,
+    "settle": 5,
+    "second": 0.0
+   },
+   "Chest": {
+    "travel": 21.37315126280721,
+    "over": 0.522303446469106,
+    "over_frame": 11,
+    "settle": 5,
+    "second": 0.0
+   },
+   "UpperChest": {
+    "travel": 19.057694443344705,
+    "over": 4.823631780463959,
+    "over_frame": 6,
+    "settle": 15,
+    "second": 0.31828199901125853
+   },
+   "Neck": {
+    "travel": 47.246403985842406,
+    "over": 19.720082159497036,
+    "over_frame": 7,
+    "settle": 26,
+    "second": 2.6937443122319467
+   },
+   "Head": {
+    "travel": 46.97667120229084,
+    "over": 25.235257410833334,
+    "over_frame": 8,
+    "settle": 31,
+    "second": 4.007307701466449
+   },
+   "RightShoulder": {
+    "travel": 17.317530383271983,
+    "over": 18.01713918414561,
+    "over_frame": 5,
+    "settle": 28,
+    "second": 1.8087761221706917
+   },
+   "RightUpperArm": {
+    "travel": 156.3143360664811,
+    "over": 75.08199313370602,
+    "over_frame": 11,
+    "settle": 32,
+    "second": 9.858498173092476
+   },
+   "RightLowerArm": {
+    "travel": 47.26720478845244,
+    "over": 94.96089117363188,
+    "over_frame": 7,
+    "settle": 35,
+    "second": 7.603293641771843
+   },
+   "RightHand": {
+    "travel": 82.26935778789472,
+    "over": 25.240341424577704,
+    "over_frame": 7,
+    "settle": 15,
+    "second": 2.5957497667830385
+   }
+  }
+ },
+ "overhead_chop: template": {
+  "m": {
+   "label": "overhead_chop: template",
+   "f0": 50,
+   "peak": 26.24937824828963,
+   "burst": 3,
+   "jump": 0.43748963747149383,
+   "step_ratio": 2.430696635299848,
+   "parts": {
+    "Hips": {
+     "start": -30,
+     "peak": 1,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.9926854769306468
+    },
+    "Spine": {
+     "start": -21,
+     "peak": 1,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.9816529887042618
+    },
+    "Chest": {
+     "start": -30,
+     "peak": 1,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.9816529887042618
+    },
+    "UpperChest": {
+     "start": -30,
+     "peak": 1,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.9819623929198952
+    },
+    "Neck": {
+     "start": -21,
+     "peak": 1,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.8870017791145235
+    },
+    "Head": {
+     "start": -21,
+     "peak": 1,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.8870017791145235
+    },
+    "RightShoulder": {
+     "start": -21,
+     "peak": 0,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightUpperArm": {
+     "start": -9,
+     "peak": 1,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.983217685303591
+    },
+    "RightLowerArm": {
+     "start": -20,
+     "peak": 0,
+     "settle_end": 3,
+     "over": 2.8600050087653464,
+     "over_pct": 5.643373097820521,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightHand": {
+     "start": -30,
+     "peak": 1,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.8789327268341229
+    }
+   },
+   "arc_hand": {
+    "chord": 1.158659064428975,
+    "length": 1.486018672886133,
+    "bow": 0.3248933121347817,
+    "bow_len": 0.253321568527936,
+    "plan": 0.002577327482065348,
+    "turn_max": 47.205183943014305,
+    "turn_med": 34.2324389111572,
+    "turn_jump": 17.117895655734976,
+    "spike": 11.681126558216945,
+    "fast_spike": 0.0,
+    "fast_turn_max": 47.205183943014305,
+    "step_ratio": 5.2405531176494105
+   },
+   "arc_tip": {
+    "chord": 1.508087240087043,
+    "length": 3.369460087893155,
+    "bow": 0.6462583032234296,
+    "bow_len": 0.28924927895524083,
+    "plan": 0.00840177049100375,
+    "turn_max": 84.44419119546978,
+    "turn_med": 56.36918042822318,
+    "turn_jump": 30.19728331613066,
+    "spike": 16.73679071865611,
+    "fast_spike": 1.0611362744420276,
+    "fast_turn_max": 84.44419119546978,
+    "step_ratio": 5.143018269297433,
+    "rev_cm": 0.02562632811671163
+   }
+  },
+  "settle": {
+   "Hips": {
+    "travel": 17.081150622425113,
+    "over": 0.0,
+    "over_frame": 7,
+    "settle": 3,
+    "second": 0.0
+   },
+   "Spine": {
+    "travel": 22.072423157190396,
+    "over": 0.0,
+    "over_frame": 38,
+    "settle": 4,
+    "second": 0.0
+   },
+   "Chest": {
+    "travel": 22.072423157190396,
+    "over": 0.0,
+    "over_frame": 38,
+    "settle": 4,
+    "second": 0.0
+   },
+   "UpperChest": {
+    "travel": 18.958727330153355,
+    "over": 0.0,
+    "over_frame": 38,
+    "settle": 4,
+    "second": 0.0
+   },
+   "Neck": {
+    "travel": 22.35627248941627,
+    "over": 0.0,
+    "over_frame": 7,
+    "settle": 3,
+    "second": 0.0
+   },
+   "Head": {
+    "travel": 22.356272489416334,
+    "over": 0.0,
+    "over_frame": 7,
+    "settle": 3,
+    "second": 0.0
+   },
+   "RightShoulder": {
+    "travel": 9.997073759874047,
+    "over": 0.0,
+    "over_frame": 0,
+    "settle": 0,
+    "second": 0.0
+   },
+   "RightUpperArm": {
+    "travel": 111.1924576220224,
+    "over": 0.0,
+    "over_frame": 7,
+    "settle": 3,
+    "second": 0.0
+   },
+   "RightLowerArm": {
+    "travel": 56.000000000000014,
+    "over": 3.315913960542064,
+    "over_frame": 0,
+    "settle": 1,
+    "second": 0.0
+   },
+   "RightHand": {
+    "travel": 70.0,
+    "over": 0.0,
+    "over_frame": 7,
+    "settle": 3,
+    "second": 0.0
+   }
+  }
+ },
+ "overhead_chop: relative stagger": {
+  "m": {
+   "label": "overhead_chop: relative stagger",
+   "f0": 50,
+   "peak": 17.679781818559707,
+   "burst": 7,
+   "jump": 0.29466303030932844,
+   "step_ratio": 1.4770979065508303,
+   "parts": {
+    "Hips": {
+     "start": -30,
+     "peak": -6,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.4100569192477647
+    },
+    "Spine": {
+     "start": -21,
+     "peak": -3,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.2527497278126952
+    },
+    "Chest": {
+     "start": -30,
+     "peak": -3,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.2527497278131444
+    },
+    "UpperChest": {
+     "start": -30,
+     "peak": 0,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Neck": {
+     "start": -21,
+     "peak": 0,
+     "settle_end": 7,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Head": {
+     "start": -21,
+     "peak": 1,
+     "settle_end": 7,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.690491596662207
+    },
+    "RightShoulder": {
+     "start": -21,
+     "peak": 0,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightUpperArm": {
+     "start": -9,
+     "peak": 0,
+     "settle_end": 7,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightLowerArm": {
+     "start": -20,
+     "peak": 0,
+     "settle_end": 2,
+     "over": 2.073930101140953,
+     "over_pct": 4.072103668806811,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightHand": {
+     "start": -30,
+     "peak": 1,
+     "settle_end": 7,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.952951256589382
+    }
+   },
+   "arc_hand": {
+    "chord": 1.1044968214951734,
+    "length": 1.5305537584884192,
+    "bow": 0.41482431187661295,
+    "bow_len": 0.2993505660324758,
+    "plan": 0.0029681647094056776,
+    "turn_max": 38.353593843247545,
+    "turn_med": 11.586486345578331,
+    "turn_jump": 23.195059104846962,
+    "spike": 13.856655884796158,
+    "fast_spike": 3.4550028754997797,
+    "fast_turn_max": 38.353593843247545,
+    "step_ratio": 1.613907550868828
+   },
+   "arc_tip": {
+    "chord": 1.573054159572065,
+    "length": 3.7556201599549306,
+    "bow": 0.8435952337385991,
+    "bow_len": 0.3533427063730526,
+    "plan": 0.00889703301797234,
+    "turn_max": 65.3698962900838,
+    "turn_med": 22.4463372943789,
+    "turn_jump": 19.83547708349968,
+    "spike": 9.050392406847159,
+    "fast_spike": 2.7472300812892954,
+    "fast_turn_max": 65.3698962900838,
+    "step_ratio": 2.2591051341761244,
+    "rev_cm": 0.6799658429347487
+   }
+  },
+  "settle": {
+   "Hips": {
+    "travel": 7.709884990689722,
+    "over": 0.0434606895612309,
+    "over_frame": 11,
+    "settle": 3,
+    "second": 0.0
+   },
+   "Spine": {
+    "travel": 17.27407165771698,
+    "over": 0.3148469810978311,
+    "over_frame": 40,
+    "settle": 4,
+    "second": 0.0
+   },
+   "Chest": {
+    "travel": 17.247834512367508,
+    "over": 0.34108122361696164,
+    "over_frame": 40,
+    "settle": 4,
+    "second": 0.0
+   },
+   "UpperChest": {
+    "travel": 18.538056888123002,
+    "over": 0.03883460443269039,
+    "over_frame": 42,
+    "settle": 6,
+    "second": 0.0
+   },
+   "Neck": {
+    "travel": 22.18496423465156,
+    "over": 0.05508577494824317,
+    "over_frame": 36,
+    "settle": 6,
+    "second": 0.0
+   },
+   "Head": {
+    "travel": 22.353573344882,
+    "over": 0.0,
+    "over_frame": 12,
+    "settle": 6,
+    "second": 0.0
+   },
+   "RightShoulder": {
+    "travel": 9.98796088882756,
+    "over": 0.009084896050909449,
+    "over_frame": 12,
+    "settle": 0,
+    "second": 0.0
+   },
+   "RightUpperArm": {
+    "travel": 111.19291264977059,
+    "over": 0.0,
+    "over_frame": 43,
+    "settle": 4,
+    "second": 0.0
+   },
+   "RightLowerArm": {
+    "travel": 56.00000000000005,
+    "over": 3.63101336948652,
+    "over_frame": 0,
+    "settle": 2,
+    "second": 0.0
+   },
+   "RightHand": {
+    "travel": 70.00000000000003,
+    "over": 0.0,
+    "over_frame": 10,
+    "settle": 5,
+    "second": 0.0
+   }
+  }
+ },
+ "overhead_chop: stagger + settle keys": {
+  "m": {
+   "label": "overhead_chop: stagger + settle keys",
+   "f0": 50,
+   "peak": 19.016227105765232,
+   "burst": 8,
+   "jump": 0.3169371184294205,
+   "step_ratio": 1.502064641837108,
+   "parts": {
+    "Hips": {
+     "start": -30,
+     "peak": -6,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.796121489423433
+    },
+    "Spine": {
+     "start": -21,
+     "peak": -3,
+     "settle_end": 3,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.5208886995556261
+    },
+    "Chest": {
+     "start": -30,
+     "peak": -3,
+     "settle_end": 3,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.5208886995557959
+    },
+    "UpperChest": {
+     "start": -30,
+     "peak": 1,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.9966909109364175
+    },
+    "Neck": {
+     "start": -21,
+     "peak": 1,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.8332876227696129
+    },
+    "Head": {
+     "start": -21,
+     "peak": 2,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.5321753549639462
+    },
+    "RightShoulder": {
+     "start": -21,
+     "peak": 0,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightUpperArm": {
+     "start": -9,
+     "peak": 1,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.8951163365771176
+    },
+    "RightLowerArm": {
+     "start": -20,
+     "peak": 0,
+     "settle_end": 3,
+     "over": 3.365666666666639,
+     "over_pct": 6.848105921896961,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightHand": {
+     "start": -30,
+     "peak": 1,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.7162359789618983
+    }
+   },
+   "arc_hand": {
+    "chord": 1.0933401035736179,
+    "length": 1.7460424552395166,
+    "bow": 0.5219727898420552,
+    "bow_len": 0.32684988981567287,
+    "plan": 0.003605305983551014,
+    "turn_max": 43.8952879900597,
+    "turn_med": 13.58223304087951,
+    "turn_jump": 16.255438106204068,
+    "spike": 11.560053675359121,
+    "fast_spike": 11.560053675359121,
+    "fast_turn_max": 43.8952879900597,
+    "step_ratio": 1.613907550868828
+   },
+   "arc_tip": {
+    "chord": 1.2183028593837795,
+    "length": 4.131533073119562,
+    "bow": 1.0455585753272734,
+    "bow_len": 0.3083133983029319,
+    "plan": 0.00788479085297472,
+    "turn_max": 78.79051382369114,
+    "turn_med": 24.430077167929852,
+    "turn_jump": 52.37669678221034,
+    "spike": 28.015396470529666,
+    "fast_spike": 10.222255068297144,
+    "fast_turn_max": 78.79051382369114,
+    "step_ratio": 2.2591051341761244,
+    "rev_cm": 0.6799658429347487
+   }
+  },
+  "settle": {
+   "Hips": {
+    "travel": 7.709884990689722,
+    "over": 0.431220199404537,
+    "over_frame": 4,
+    "settle": 0,
+    "second": 0.0
+   },
+   "Spine": {
+    "travel": 17.27407165771698,
+    "over": 0.3148469810978311,
+    "over_frame": 40,
+    "settle": 1,
+    "second": 0.0
+   },
+   "Chest": {
+    "travel": 17.247834512367508,
+    "over": 0.34108122361696164,
+    "over_frame": 40,
+    "settle": 1,
+    "second": 0.0
+   },
+   "UpperChest": {
+    "travel": 18.538056888123002,
+    "over": 0.038834604432628574,
+    "over_frame": 42,
+    "settle": 2,
+    "second": 0.0
+   },
+   "Neck": {
+    "travel": 22.18496423465156,
+    "over": 0.8383161992992916,
+    "over_frame": 5,
+    "settle": 2,
+    "second": 0.0
+   },
+   "Head": {
+    "travel": 22.353573344882,
+    "over": 0.7847840973016333,
+    "over_frame": 5,
+    "settle": 3,
+    "second": 0.0
+   },
+   "RightShoulder": {
+    "travel": 9.98796088882756,
+    "over": 0.009084896050910308,
+    "over_frame": 1,
+    "settle": 0,
+    "second": 0.0
+   },
+   "RightUpperArm": {
+    "travel": 111.19291264977059,
+    "over": 3.8093945536658578,
+    "over_frame": 4,
+    "settle": 1,
+    "second": 3.22322568377486e-07
+   },
+   "RightLowerArm": {
+    "travel": 56.00000000000005,
+    "over": 3.139970370370359,
+    "over_frame": 0,
+    "settle": 1,
+    "second": 0.598558192666459
+   },
+   "RightHand": {
+    "travel": 70.00000000000003,
+    "over": 0.0,
+    "over_frame": 3,
+    "settle": 2,
+    "second": 0.0
+   }
+  }
+ },
+ "overhead_chop: stagger + spring after contact": {
+  "m": {
+   "label": "overhead_chop: stagger + spring after contact",
+   "f0": 50,
+   "peak": 17.50007554724017,
+   "burst": 11,
+   "jump": 0.29166792578733614,
+   "step_ratio": 1.4770979065508303,
+   "parts": {
+    "Hips": {
+     "start": -30,
+     "peak": -6,
+     "settle_end": -2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.24245111158010685
+    },
+    "Spine": {
+     "start": -21,
+     "peak": -3,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.2527497278131751
+    },
+    "Chest": {
+     "start": -30,
+     "peak": -3,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.2527497278131444
+    },
+    "UpperChest": {
+     "start": -30,
+     "peak": 0,
+     "settle_end": 5,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Neck": {
+     "start": -21,
+     "peak": 0,
+     "settle_end": 17,
+     "over": 4.713054696623078,
+     "over_pct": 21.65723587695046,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Head": {
+     "start": -21,
+     "peak": 1,
+     "settle_end": 21,
+     "over": 7.652922618915397,
+     "over_pct": 36.70721941042957,
+     "back": 0.0,
+     "spd_at_f0": 0.6904915966622021
+    },
+    "RightShoulder": {
+     "start": -21,
+     "peak": 0,
+     "settle_end": 16,
+     "over": 6.153340795815375,
+     "over_pct": 63.73755793193777,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightUpperArm": {
+     "start": -9,
+     "peak": 0,
+     "settle_end": 36,
+     "over": 63.86722767780072,
+     "over_pct": 62.77959893309865,
+     "back": 8.381094726568078,
+     "spd_at_f0": 1.0
+    },
+    "RightLowerArm": {
+     "start": -20,
+     "peak": 0,
+     "settle_end": 37,
+     "over": 58.301654112773974,
+     "over_pct": 120.87460159371737,
+     "back": 5.951270202970568,
+     "spd_at_f0": 1.0
+    },
+    "RightHand": {
+     "start": -30,
+     "peak": 1,
+     "settle_end": 18,
+     "over": 22.573898973052536,
+     "over_pct": 35.311014501471284,
+     "back": 0.0,
+     "spd_at_f0": 0.9529512565893767
+    }
+   },
+   "arc_hand": {
+    "chord": 0.7297453402122938,
+    "length": 2.0803359516503597,
+    "bow": 0.9617865163430734,
+    "bow_len": 0.33737782977964603,
+    "plan": 0.0014993977417715927,
+    "turn_max": 38.74099440814076,
+    "turn_med": 18.896031868576895,
+    "turn_jump": 11.552429058480982,
+    "spike": 3.6337952184705173,
+    "fast_spike": 3.6337952184705173,
+    "fast_turn_max": 38.74099440814076,
+    "step_ratio": 1.613907550868828
+   },
+   "arc_tip": {
+    "chord": 0.8414405037194184,
+    "length": 5.928171166101529,
+    "bow": 2.273541262252524,
+    "bow_len": 0.3227048699058907,
+    "plan": 0.03254048118715106,
+    "turn_max": 65.16325644460755,
+    "turn_med": 22.4463372943789,
+    "turn_jump": 19.80383209650834,
+    "spike": 12.143519883320103,
+    "fast_spike": 12.143519883320103,
+    "fast_turn_max": 65.16325644460755,
+    "step_ratio": 2.2591051341761244,
+    "rev_cm": 0.6799658429347487
+   }
+  },
+  "settle": {
+   "Hips": {
+    "travel": 7.749173583100593,
+    "over": 0.15909541051744824,
+    "over_frame": 12,
+    "settle": 5,
+    "second": 0.002352216795196212
+   },
+   "Spine": {
+    "travel": 17.526539409629056,
+    "over": 0.06706460393823062,
+    "over_frame": 40,
+    "settle": 6,
+    "second": 0.0
+   },
+   "Chest": {
+    "travel": 17.521058847476137,
+    "over": 0.07254504261228287,
+    "over_frame": 40,
+    "settle": 6,
+    "second": 0.0
+   },
+   "UpperChest": {
+    "travel": 18.586823328028395,
+    "over": 3.2677278464424404,
+    "over_frame": 6,
+    "settle": 12,
+    "second": 0.5621034124602377
+   },
+   "Neck": {
+    "travel": 22.30708070708731,
+    "over": 5.725037239067106,
+    "over_frame": 7,
+    "settle": 16,
+    "second": 0.7757518658133782
+   },
+   "Head": {
+    "travel": 22.554837208551792,
+    "over": 7.61996419018955,
+    "over_frame": 9,
+    "settle": 31,
+    "second": 1.4579039664012745
+   },
+   "RightShoulder": {
+    "travel": 10.037607533888808,
+    "over": 6.870031386850134,
+    "over_frame": 5,
+    "settle": 15,
+    "second": 0.6757291842648953
+   },
+   "RightUpperArm": {
+    "travel": 111.87498288510709,
+    "over": 61.86207131023843,
+    "over_frame": 7,
+    "settle": 34,
+    "second": 9.283424691684793
+   },
+   "RightLowerArm": {
+    "travel": 56.297918041286174,
+    "over": 56.863801871179845,
+    "over_frame": 6,
+    "settle": 37,
+    "second": 7.389122444564691
+   },
+   "RightHand": {
+    "travel": 70.04929452695784,
+    "over": 21.42354992347403,
+    "over_frame": 6,
+    "settle": 15,
+    "second": 1.9995881714006092
+   }
+  }
+ },
+ "punch: template": {
+  "m": {
+   "label": "punch: template",
+   "f0": 24,
+   "peak": 23.460873588508544,
+   "burst": 2,
+   "jump": 0.3910145598084757,
+   "step_ratio": 3.638091585773924,
+   "parts": {
+    "Hips": {
+     "start": -9,
+     "peak": 0,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Spine": {
+     "start": -5,
+     "peak": 0,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Chest": {
+     "start": -5,
+     "peak": 0,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "UpperChest": {
+     "start": -5,
+     "peak": 0,
+     "settle_end": 1,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Neck": {
+     "start": -9,
+     "peak": 0,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Head": {
+     "start": -9,
+     "peak": 0,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightShoulder": {
+     "start": -24,
+     "peak": 0,
+     "settle_end": 1,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightUpperArm": {
+     "start": -4,
+     "peak": 0,
+     "settle_end": 2,
+     "over": 2.429113156938747,
+     "over_pct": 3.268121671302483,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightLowerArm": {
+     "start": -9,
+     "peak": 0,
+     "settle_end": 1,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    }
+   },
+   "arc_hand": {
+    "chord": 0.8729363595357138,
+    "length": 0.992273053384569,
+    "bow": 0.23256197547614926,
+    "bow_len": 0.20459268096228722,
+    "plan": 0.007726504928695402,
+    "turn_max": 66.13741535504724,
+    "turn_med": 43.47668713242304,
+    "turn_jump": 22.6607282226242,
+    "spike": 0.0,
+    "fast_spike": 0.0,
+    "fast_turn_max": 43.47668713242304,
+    "step_ratio": 3.7880270504814764
+   },
+   "arc_tip": {
+    "chord": 2.7928234404161523,
+    "length": 3.9321847496262192,
+    "bow": 0.4349168163907311,
+    "bow_len": 0.30889847674696924,
+    "plan": 0.0037586485393716956,
+    "turn_max": 74.52391152954196,
+    "turn_med": 52.8519185992297,
+    "turn_jump": 40.928258743159375,
+    "spike": 21.671992930312264,
+    "fast_spike": 0.0,
+    "fast_turn_max": 74.52391152954196,
+    "step_ratio": 41.48354215489287,
+    "rev_cm": 0.0954312318759782
+   }
+  },
+  "settle": {
+   "Hips": {
+    "travel": 47.16028523718018,
+    "over": 0.0,
+    "over_frame": 4,
+    "settle": 1,
+    "second": 0.0
+   },
+   "Spine": {
+    "travel": 18.44667135497839,
+    "over": 0.0,
+    "over_frame": 4,
+    "settle": 1,
+    "second": 0.0
+   },
+   "Chest": {
+    "travel": 18.44667135497831,
+    "over": 0.0,
+    "over_frame": 4,
+    "settle": 1,
+    "second": 0.0
+   },
+   "UpperChest": {
+    "travel": 15.812063409931914,
+    "over": 0.0,
+    "over_frame": 4,
+    "settle": 1,
+    "second": 0.0
+   },
+   "Neck": {
+    "travel": 46.256267994372514,
+    "over": 0.0,
+    "over_frame": 4,
+    "settle": 1,
+    "second": 0.0
+   },
+   "Head": {
+    "travel": 46.256267994372486,
+    "over": 0.0,
+    "over_frame": 4,
+    "settle": 1,
+    "second": 0.0
+   },
+   "RightShoulder": {
+    "travel": 14.316255606019824,
+    "over": 0.0,
+    "over_frame": 0,
+    "settle": 0,
+    "second": 0.0
+   },
+   "RightUpperArm": {
+    "travel": 81.88612283325803,
+    "over": 2.7817736429819235,
+    "over_frame": 0,
+    "settle": 1,
+    "second": 0.0
+   },
+   "RightLowerArm": {
+    "travel": 122.00000000000001,
+    "over": 0.0,
+    "over_frame": 0,
+    "settle": 0,
+    "second": 0.0
+   }
+  }
+ },
+ "punch: relative stagger": {
+  "m": {
+   "label": "punch: relative stagger",
+   "f0": 24,
+   "peak": 13.608927545203764,
+   "burst": 6,
+   "jump": 0.2268154590867294,
+   "step_ratio": 2.189412724028237,
+   "parts": {
+    "Hips": {
+     "start": -9,
+     "peak": -5,
+     "settle_end": 1,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.1062321202456117
+    },
+    "Spine": {
+     "start": -7,
+     "peak": -3,
+     "settle_end": 0,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.1442518106308292
+    },
+    "Chest": {
+     "start": -7,
+     "peak": -3,
+     "settle_end": 0,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.1442518106308292
+    },
+    "UpperChest": {
+     "start": -6,
+     "peak": -1,
+     "settle_end": 1,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.8631962218423116
+    },
+    "Neck": {
+     "start": -9,
+     "peak": -1,
+     "settle_end": 3,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.9215890455593637
+    },
+    "Head": {
+     "start": -9,
+     "peak": 0,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightShoulder": {
+     "start": -24,
+     "peak": 0,
+     "settle_end": 1,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightUpperArm": {
+     "start": -4,
+     "peak": 0,
+     "settle_end": 3,
+     "over": 3.0053853985224808,
+     "over_pct": 4.045963026876527,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "RightLowerArm": {
+     "start": -9,
+     "peak": 0,
+     "settle_end": 1,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    }
+   },
+   "arc_hand": {
+    "chord": 0.8526607923549726,
+    "length": 0.9997238075185745,
+    "bow": 0.2343013827620189,
+    "bow_len": 0.19983479554378514,
+    "plan": 0.026756564902259826,
+    "turn_max": 111.39054488631334,
+    "turn_med": 16.78185336108199,
+    "turn_jump": 75.13742170265577,
+    "spike": 5.377831066885236,
+    "fast_spike": 5.377831066885236,
+    "fast_turn_max": 36.253123183657564,
+    "step_ratio": 2.108532573693161
+   },
+   "arc_tip": {
+    "chord": 2.7734174600599273,
+    "length": 4.337565259959658,
+    "bow": 0.5117555384688854,
+    "bow_len": 0.32721392315955083,
+    "plan": 0.00898936904300408,
+    "turn_max": 121.61382116284474,
+    "turn_med": 19.873740600412646,
+    "turn_jump": 79.56893089808004,
+    "spike": 11.109054359304174,
+    "fast_spike": 11.109054359304174,
+    "fast_turn_max": 43.73480483962491,
+    "step_ratio": 2.2427450972012117,
+    "rev_cm": 5.217155247692375
+   }
+  },
+  "settle": {
+   "Hips": {
+    "travel": 28.82301888486458,
+    "over": 0.13914820096620995,
+    "over_frame": 8,
+    "settle": 1,
+    "second": 0.0
+   },
+   "Spine": {
+    "travel": 17.801815918470055,
+    "over": 0.43175917255085844,
+    "over_frame": 8,
+    "settle": 0,
+    "second": 0.0
+   },
+   "Chest": {
+    "travel": 17.79446540458264,
+    "over": 0.43898807731233175,
+    "over_frame": 7,
+    "settle": 0,
+    "second": 0.0
+   },
+   "UpperChest": {
+    "travel": 15.831399170085461,
+    "over": 0.048538182581876664,
+    "over_frame": 26,
+    "settle": 2,
+    "second": 0.0
+   },
+   "Neck": {
+    "travel": 46.06963740859161,
+    "over": 0.1866261065027527,
+    "over_frame": 25,
+    "settle": 2,
+    "second": 0.0
+   },
+   "Head": {
+    "travel": 46.256267994372514,
+    "over": 0.0,
+    "over_frame": 9,
+    "settle": 3,
+    "second": 0.0
+   },
+   "RightShoulder": {
+    "travel": 14.259034823679707,
+    "over": 0.05722070762102949,
+    "over_frame": 4,
+    "settle": 0,
+    "second": 0.0
+   },
+   "RightUpperArm": {
+    "travel": 81.88612144443937,
+    "over": 3.3678697610925226,
+    "over_frame": 0,
+    "settle": 2,
+    "second": 0.0
+   },
+   "RightLowerArm": {
+    "travel": 122.0,
+    "over": 0.0,
+    "over_frame": 0,
+    "settle": 0,
+    "second": 0.0
+   }
+  }
+ },
+ "punch: stagger + settle keys": {
+  "m": {
+   "label": "punch: stagger + settle keys",
+   "f0": 23,
+   "peak": 13.709897534263122,
+   "burst": 6,
+   "jump": 0.2284982922377187,
+   "step_ratio": 2.2031235669522764,
+   "parts": {
+    "Hips": {
+     "start": -8,
+     "peak": -4,
+     "settle_end": 1,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.21040730831515272
+    },
+    "Spine": {
+     "start": -6,
+     "peak": -2,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.27685151153583004
+    },
+    "Chest": {
+     "start": -6,
+     "peak": -2,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.2768515115355929
+    },
+    "UpperChest": {
+     "start": -5,
+     "peak": 0,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Neck": {
+     "start": -8,
+     "peak": 0,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 1.0
+    },
+    "Head": {
+     "start": -8,
+     "peak": 1,
+     "settle_end": 4,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.5555698824209714
+    },
+    "RightShoulder": {
+     "start": -23,
+     "peak": 1,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.8409292982440931
+    },
+    "RightUpperArm": {
+     "start": -3,
+     "peak": 1,
+     "settle_end": 3,
+     "over": 2.8926162903160386,
+     "over_pct": 3.9261433803457133,
+     "back": 0.0,
+     "spd_at_f0": 0.8220585801410516
+    },
+    "RightLowerArm": {
+     "start": -8,
+     "peak": 1,
+     "settle_end": 2,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.840922890103224
+    }
+   },
+   "arc_hand": {
+    "chord": 0.8561260362059236,
+    "length": 1.0148793775033147,
+    "bow": 0.2329710865745873,
+    "bow_len": 0.19652839275378522,
+    "plan": 0.02535289051105564,
+    "turn_max": 125.17083711559863,
+    "turn_med": 17.1900760076342,
+    "turn_jump": 90.12835994756014,
+    "spike": 4.65682133209188,
+    "fast_spike": 4.65682133209188,
+    "fast_turn_max": 35.04247716803848,
+    "step_ratio": 2.1087145598752954
+   },
+   "arc_tip": {
+    "chord": 2.7856840901938593,
+    "length": 4.40844465629119,
+    "bow": 0.5080774536782008,
+    "bow_len": 0.3210527498122876,
+    "plan": 0.009135106017544,
+    "turn_max": 135.3476303613839,
+    "turn_med": 19.917208089548293,
+    "turn_jump": 92.8927116719776,
+    "spike": 11.560860016343433,
+    "fast_spike": 11.560860016343433,
+    "fast_turn_max": 44.43509219812061,
+    "step_ratio": 2.2448953434952346,
+    "rev_cm": 6.597215585238361
+   }
+  },
+  "settle": {
+   "Hips": {
+    "travel": 28.82301888486458,
+    "over": 0.6356771395374679,
+    "over_frame": 4,
+    "settle": 0,
+    "second": 0.0
+   },
+   "Spine": {
+    "travel": 17.801815918470055,
+    "over": 0.6494136214696883,
+    "over_frame": 3,
+    "settle": 0,
+    "second": 0.0
+   },
+   "Chest": {
+    "travel": 17.79446540458264,
+    "over": 0.6565776104468483,
+    "over_frame": 3,
+    "settle": 0,
+    "second": 0.0
+   },
+   "UpperChest": {
+    "travel": 15.831399170085461,
+    "over": 0.2356316800504357,
+    "over_frame": 5,
+    "settle": 1,
+    "second": 0.0
+   },
+   "Neck": {
+    "travel": 46.06963740859161,
+    "over": 0.7800742405546377,
+    "over_frame": 5,
+    "settle": 1,
+    "second": 0.0
+   },
+   "Head": {
+    "travel": 46.256267994372514,
+    "over": 0.5946616774475226,
+    "over_frame": 5,
+    "settle": 2,
+    "second": 0.0
+   },
+   "RightShoulder": {
+    "travel": 14.259034823679707,
+    "over": 0.057220707621022764,
+    "over_frame": 15,
+    "settle": 0,
+    "second": 0.0
+   },
+   "RightUpperArm": {
+    "travel": 81.88612144443937,
+    "over": 2.7269488978359284,
+    "over_frame": 0,
+    "settle": 1,
+    "second": 0.5928811358721506
+   },
+   "RightLowerArm": {
+    "travel": 122.0,
+    "over": 0.0,
+    "over_frame": 0,
+    "settle": 0,
+    "second": 0.0
+   }
+  }
+ },
+ "punch: stagger + spring after contact": {
+  "m": {
+   "label": "punch: stagger + spring after contact",
+   "f0": 25,
+   "peak": 14.655725198823921,
+   "burst": 11,
+   "jump": 0.24426208664706536,
+   "step_ratio": 2.1948985732318946,
+   "parts": {
+    "Hips": {
+     "start": -10,
+     "peak": -6,
+     "settle_end": 0,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.08868472584348534
+    },
+    "Spine": {
+     "start": -8,
+     "peak": -4,
+     "settle_end": 0,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.13933041487669676
+    },
+    "Chest": {
+     "start": -8,
+     "peak": -4,
+     "settle_end": 0,
+     "over": 0.0,
+     "over_pct": 0.0,
+     "back": 0.0,
+     "spd_at_f0": 0.13933041487716788
+    },
+    "UpperChest": {
+     "start": -7,
+     "peak": -2,
+     "settle_end": 12,
+     "over": 5.211255106350686,
+     "over_pct": 32.10089228460296,
+     "back": 0.0,
+     "spd_at_f0": 0.7453558279723481
+    },
+    "Neck": {
+     "start": -10,
+     "peak": -2,
+     "settle_end": 18,
+     "over": 31.08399544038662,
+     "over_pct": 80.3641504216777,
+     "back": 0.0,
+     "spd_at_f0": 0.8251450981178514
+    },
+    "Head": {
+     "start": -10,
+     "peak": -1,
+     "settle_end": 51,
+     "over": 61.27495125977565,
+     "over_pct": 469.9586110231233,
+     "back": 0.0,
+     "spd_at_f0": 0.9310683075611227
+    },
+    "RightShoulder": {
+     "start": -25,
+     "peak": -1,
+     "settle_end": 17,
+     "over": 15.744601163541462,
+     "over_pct": 128.1218673148342,
+     "back": 0.0,
+     "spd_at_f0": 0.8792314919760127
+    },
+    "RightUpperArm": {
+     "start": -5,
+     "peak": -1,
+     "settle_end": null,
+     "over": null,
+     "over_pct": null,
+     "back": null,
+     "spd_at_f0": 0.9407533667109687
+    },
+    "RightLowerArm": {
+     "start": -10,
+     "peak": -1,
+     "settle_end": 52,
+     "over": 179.55575870194983,
+     "over_pct": 184.93333482572757,
+     "back": 177.5330827143061,
+     "spd_at_f0": 0.9135704213339251
+    }
+   },
+   "arc_hand": {
+    "chord": 0.723965499693181,
+    "length": 1.7901142554978955,
+    "bow": 0.7572141161330893,
+    "bow_len": 0.30623570214994406,
+    "plan": 0.04319854152448825,
+    "turn_max": 49.1330285863105,
+    "turn_med": 20.437253320553825,
+    "turn_jump": 15.302227641842578,
+    "spike": 5.284595327779723,
+    "fast_spike": 5.284595327779723,
+    "fast_turn_max": 49.1330285863105,
+    "step_ratio": 2.1141686492401757
+   },
+   "arc_tip": {
+    "chord": 2.1379300693380903,
+    "length": 7.080441751921609,
+    "bow": 0.9617741410286903,
+    "bow_len": 0.2904064362169214,
+    "plan": 0.021624794704043677,
+    "turn_max": 143.9406072492472,
+    "turn_med": 23.206610695876766,
+    "turn_jump": 105.96737312472752,
+    "spike": 103.78051582092527,
+    "fast_spike": 103.78051582092527,
+    "fast_turn_max": 143.9406072492472,
+    "step_ratio": 2.2637473079716077,
+    "rev_cm": 32.70928460403562
+   }
+  },
+  "settle": {
+   "Hips": {
+    "travel": 28.943608066386723,
+    "over": 0.6396151458046072,
+    "over_frame": 7,
+    "settle": 1,
+    "second": 0.007619489971381115
+   },
+   "Spine": {
+    "travel": 18.13609556964855,
+    "over": 0.8440264862792841,
+    "over_frame": 6,
+    "settle": 0,
+    "second": 0.0
+   },
+   "Chest": {
+    "travel": 18.134535663785993,
+    "over": 0.8455844262261263,
+    "over_frame": 6,
+    "settle": 0,
+    "second": 0.0
+   },
+   "UpperChest": {
+    "travel": 15.767515574999015,
+    "over": 6.569178007563398,
+    "over_frame": 5,
+    "settle": 14,
+    "second": 0.3021006928729256
+   },
+   "Neck": {
+    "travel": 44.71327555847357,
+    "over": 29.492173467337622,
+    "over_frame": 6,
+    "settle": 17,
+    "second": 1.92608719641053
+   },
+   "Head": {
+    "travel": 42.04847567314219,
+    "over": 37.63713176504942,
+    "over_frame": 7,
+    "settle": 20,
+    "second": 1.1547580068346972
+   },
+   "RightShoulder": {
+    "travel": 13.644843419225491,
+    "over": 15.840989506927418,
+    "over_frame": 5,
+    "settle": 17,
+    "second": 0.7220997974603144
+   },
+   "RightUpperArm": {
+    "travel": 68.06633672859711,
+    "over": 131.49710455706636,
+    "over_frame": 6,
+    "settle": 23,
+    "second": 0.883326904345877
+   },
+   "RightLowerArm": {
+    "travel": 100.34034421547575,
+    "over": 174.39640676545739,
+    "over_frame": 4,
+    "settle": 25,
+    "second": 177.06861631186976
+   }
+  }
+ }
+}

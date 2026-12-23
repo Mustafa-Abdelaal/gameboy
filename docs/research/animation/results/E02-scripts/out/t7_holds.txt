@@ -1,0 +1,4 @@
+strike then 2-key hold (slash arm, y channel)    pose_lib cubic  hold drifts   9.2 deg (max +9.2, min +0.0); whole-curve overshoot past 108: +9.2
+strike then 2-key hold (slash arm, y channel)    makima          hold drifts   8.7 deg (max +8.7, min +0.0); whole-curve overshoot past 108: +8.7
+same with a 3rd equal key in the hold            pose_lib cubic  hold drifts   4.3 deg (max +4.3, min +0.0); whole-curve overshoot past 108: +4.3
+same with a 3rd equal key in the hold            makima          hold drifts   0.0 deg (max +0.0, min +0.0); whole-curve overshoot past 108: +0.0

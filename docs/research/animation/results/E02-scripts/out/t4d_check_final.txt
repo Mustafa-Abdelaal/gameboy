@@ -1,0 +1,6 @@
+slash          template  hand fastest frame 36, 38.2 m/s; tip fast-part bend spike 8; tip turn-backs over 90 deg while moving > 2 cm/frame (frame, cm): [(36, np.float64(41.9))]
+slash          polished  hand fastest frame 36, 28.4 m/s; tip fast-part bend spike 6; tip turn-backs over 90 deg while moving > 2 cm/frame (frame, cm): [(34, np.float64(2.2))]
+overhead_chop  template  hand fastest frame 50, 26.2 m/s; tip fast-part bend spike 1; tip turn-backs over 90 deg while moving > 2 cm/frame (frame, cm): []
+overhead_chop  polished  hand fastest frame 51, 17.8 m/s; tip fast-part bend spike 9; tip turn-backs over 90 deg while moving > 2 cm/frame (frame, cm): []
+punch          template  hand fastest frame 24, 23.5 m/s; tip fast-part bend spike 0; tip turn-backs over 90 deg while moving > 2 cm/frame (frame, cm): []
+punch          polished  hand fastest frame 23, 13.4 m/s; tip fast-part bend spike 12; tip turn-backs over 90 deg while moving > 2 cm/frame (frame, cm): [(16, np.float64(5.2)), (25, np.float64(7.2))]

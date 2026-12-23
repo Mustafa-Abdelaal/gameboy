@@ -66,7 +66,7 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 | File | What it answers | Priority | Done |
 |---|---|---|---|
 | [`E01`](E01-llm-writes-poses.md) | Getting an AI model to write good poses | High | |
-| [`E02`](E02-procedural-polish.md) | Code that polishes rough poses automatically | High | |
+| [`E02`](E02-procedural-polish.md) | Code that polishes rough poses automatically | High | [done 2026-12-23](results/E02-procedural-polish.md) |
 | [`E03`](E03-ai-motion-tools.md) | Text-to-motion and video-to-motion, what works now | Medium | [done 2026-12-23](results/E03-ai-motion-tools.md) |
 | [`E04`](E04-automatic-quality-checks.md) | Scoring animation quality with numbers | High | |
 | [`E05`](E05-reusing-clips.md) | Making new moves from existing clips | High | |

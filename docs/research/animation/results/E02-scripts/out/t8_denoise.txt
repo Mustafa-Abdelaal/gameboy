@@ -1,0 +1,19 @@
+clip Ani_Skill01, 164 frames
+clean                                        hand top  26.5 m/s, fast part  8 f, jitter while slow  0.32 cm/frame^2
+noisy (1.5 deg)                              hand top  29.0 m/s, fast part  9 f, jitter while slow  8.81 cm/frame^2
+Gaussian sigma 1.0 frames                    hand top  19.3 m/s, fast part 11 f, jitter while slow  1.52 cm/frame^2
+Gaussian sigma 2.0 frames                    hand top  14.9 m/s, fast part 13 f, jitter while slow  0.33 cm/frame^2
+Butterworth 4th order, 12 Hz, zero-phase     hand top  18.9 m/s, fast part 11 f, jitter while slow  1.60 cm/frame^2
+Butterworth 4th order, 8 Hz, zero-phase      hand top  16.3 m/s, fast part 13 f, jitter while slow  0.53 cm/frame^2
+Butterworth 4th order, 5 Hz, zero-phase      hand top  14.8 m/s, fast part 14 f, jitter while slow  0.35 cm/frame^2
+One Euro min 1.0 Hz, beta 0.5, zero-phase    hand top  12.4 m/s, fast part 17 f, jitter while slow  0.52 cm/frame^2
+One Euro min 1.0 Hz, beta 2.0, zero-phase    hand top  19.8 m/s, fast part 12 f, jitter while slow  0.65 cm/frame^2
+One Euro min 2.0 Hz, beta 1.0, zero-phase    hand top  17.3 m/s, fast part 13 f, jitter while slow  0.95 cm/frame^2
+One Euro min 1.0 Hz, beta 5.0, zero-phase    hand top  22.1 m/s, fast part 11 f, jitter while slow  0.90 cm/frame^2
+-- same filters on the clean clip --
+Butterworth 12 Hz                            hand top  19.7 m/s, fast part 11 f, jitter while slow  0.32
+Butterworth 8 Hz                             hand top  16.2 m/s, fast part 13 f, jitter while slow  0.30
+One Euro min 1 Hz, beta 5                    hand top  22.1 m/s, fast part 11 f, jitter while slow  0.16
+One Euro min 1 Hz, beta 20                   hand top  25.9 m/s, fast part  9 f, jitter while slow  0.19
+noisy: One Euro min 1 Hz, beta 20            hand top  26.4 m/s, fast part  8 f, jitter while slow  1.77
+noisy: One Euro min 0.5 Hz, beta 20          hand top  26.5 m/s, fast part  8 f, jitter while slow  1.64
