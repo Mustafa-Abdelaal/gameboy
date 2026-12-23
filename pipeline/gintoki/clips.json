@@ -46,6 +46,20 @@
       "source_animation": "Ani_MazeAttack01",
       "source_file": "pipeline/gintoki/work/sword_src/phainon/anim.glb"
     },
+    "HSR_Basic_LeapCut": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "anim": "Avatar_Mar_7th_10_Ani_MazeAttack01",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/mar_7th/anim.glb\" --name HSR_Basic_LeapCut --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --anim Avatar_Mar_7th_10_Ani_MazeAttack01 --fingers --fit-body",
+      "source_animation": "Avatar_Mar_7th_10_Ani_MazeAttack01",
+      "source_file": "pipeline/gintoki/work/sword_src/mar_7th/anim.glb"
+    },
     "HSR_Basic_StickThrust": {
       "imported": "2026-12-23",
       "library": "imported",
@@ -533,6 +547,21 @@
       "source_animation": "Avatar_Mar_7th_10_Ani_Skill11",
       "source_file": "pipeline/gintoki/work/sword_src/mar_7th/anim.glb"
     },
+    "HSR_Two_CrossCut": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "anim": "Avatar_Mar_7th_10_Ani_Skill03",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1",
+        "trim": "4.4,6.4"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/mar_7th/anim.glb\" --name HSR_Two_CrossCut --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --trim 4.4,6.4 --anim Avatar_Mar_7th_10_Ani_Skill03 --fingers --fit-body",
+      "source_animation": "Avatar_Mar_7th_10_Ani_Skill03",
+      "source_file": "pipeline/gintoki/work/sword_src/mar_7th/anim.glb"
+    },
     "HSR_Two_Guard": {
       "imported": "2026-12-23",
       "library": "imported",
@@ -586,6 +615,31 @@
       "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Withdrawing Sword.fbx\" --name Mix_Draw --in-place --fingers --fit-body",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Withdrawing Sword.fbx"
+    },
+    "Mix_HorizontalSlash": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Standing Melee Attack Horizontal.fbx\" --name Mix_HorizontalSlash --in-place --fingers --fit-body",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Standing Melee Attack Horizontal.fbx"
+    },
+    "Mix_Idle": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1",
+        "loop": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/stock/Idle.fbx\" --name Mix_Idle --loop --in-place --fingers --fit-body",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Idle.fbx"
     },
     "Mix_Sheathe": {
       "imported": "2026-12-23",

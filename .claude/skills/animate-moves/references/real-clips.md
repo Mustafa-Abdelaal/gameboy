@@ -18,17 +18,75 @@ Gintoki. **Pick real clips before hand-writing poses.** To use one as part of a 
 - **Standing** = he is upright at that end, so it joins well onto the idle.
 - The black trousers or legs sometimes poke through the white robe. That is the model.
 
-## Best picks
+## Proven formulas (the "Best picks")
 
-| Move | Use | Then |
-|---|---|---|
-| Idle | `HSR_Idle_Welt` (loop) | `HSR_Idle_HandOnHip` or `HSR_Idle_HeadScratch` now and then |
-| Basic (wooden sword) | `HSR_Basic_KneelCut` | `HSR_Basic_StickThrust` (no crouch) |
-| Light (quick-draw): stance | `HSR_Draw_Stand`, freeze 0.7 | `HSR_Draw_Crouch` for a lower body |
-| Light: after the pass | `HSR_Follow_LongLunge`, freeze 1.9 | `HSR_Follow_ArmBack` freeze 0.83; `HSR_AfterCut` |
-| Light: sheathe | `Mix_Sheathe` (slow it down) | `Mix_Draw` is the matching draw |
-| Heavy (two swords) | `HSR_TwoSword_String` | `HSR_Two_LungeCut`, `HSR_Two_SpinSpread` |
-| Back to standing | `HSR_Follow_LungeToStand` | `HSR_Return_TwoSword`, `HSR_Return_LowerSword` |
+Each of these was run with `move.sh try`, passed its checks and was looked at (2026-12-23). Copy
+the JSON, then change one number at a time. A **part** is one piece cut from one clip. `from`/`to`
+are seconds inside that clip, `speed` plays it faster or slower, `hold` freezes the last moment,
+`blend` is the time spent sliding into the **next** part, and `swap` lets a sword change hands.
+
+### Lazy idle. Looks good
+
+Relaxed stand, one lazy hand up to his face and brow, back down. The breathing is faint and the
+arms hang a little away from the body.
+
+```json
+{"parts": [
+  {"clip": "imported/Mix_Idle", "to": 3.0},
+  {"clip": "imported/HSR_Idle_HeadScratch", "from": 0.6, "to": 4.8, "blend": 0.5},
+  {"clip": "imported/Mix_Idle", "from": 6.0, "to": 8.33, "blend": 0.6}
+], "loop": true}
+```
+
+### One-handed wooden sword hit (basic). Fair
+
+Jumping crouch with the stick raised overhead, then the cut. The wind-up reads well. The cut itself
+is over in about a frame and he ends in a tame upright stand, so it lacks a strong held finish.
+
+```json
+{"parts": [
+  {"clip": "imported/Mix_Idle", "to": 0.1, "swap": true},
+  {"clip": "imported/HSR_Basic_LeapCut", "to": 0.12, "speed": 0.4, "hold": 0.1, "blend": 0.15, "swap": true},
+  {"clip": "imported/HSR_Basic_LeapCut", "from": 0.12, "to": 0.5, "hold": 0.3, "blend": 0.02, "swap": true},
+  {"clip": "imported/Mix_Idle", "to": 0.5, "blend": 0.4}
+]}
+```
+
+A sideways cut (`Mix_HorizontalSlash`) has a better low finish but did **not** pass: the hips snap
+round on the way back to the idle. It is not a formula.
+
+### Quick-draw and pass (light). Fair
+
+A side-on stance with both hands on the hilt for about 0.7 s, a step into a very deep lunge held
+for about 0.8 s, a short rise, a sheathe, back to the idle (3.5 s). The held lunge looks good.
+Weak points: the stance is not a low crouch, the draw cut itself is hardly visible (the blade is a
+thin line and his arms cover it in front view), and the sheathe is hurried.
+
+```json
+{"parts": [
+  {"clip": "imported/Mix_Idle", "to": 0.1, "swap": true},
+  {"clip": "imported/HSR_Draw_Stand", "from": 0.6, "to": 0.9, "hold": 0.4, "blend": 0.3, "swap": true},
+  {"clip": "imported/HSR_Follow_LongLunge", "from": 1.2, "to": 1.7, "hold": 0.35, "blend": 0.06},
+  {"clip": "imported/HSR_Follow_LungeToStand", "from": 1.0, "to": 1.6, "speed": 1.6, "blend": 0.1},
+  {"clip": "imported/Mix_Sheathe", "from": 0.9, "to": 1.4, "speed": 1.6, "blend": 0.25, "swap": true},
+  {"clip": "imported/Mix_Idle", "to": 0.3, "blend": 0.3}
+]}
+```
+
+### Two-sword string (heavy). Good, the best of the set
+
+Swings, low crouch, leap with the swords crossed overhead, tumble, deep lunge, back to the idle.
+The big X cut reads more as a crossed wind-up and a lunge than as a clear X. The rise from the
+lunge to the idle is quick.
+
+```json
+{"parts": [
+  {"clip": "imported/Mix_Idle", "to": 0.1, "swap": true},
+  {"clip": "imported/HSR_TwoSword_String", "to": 1.5, "speed": 1.3, "blend": 0.2, "swap": true},
+  {"clip": "imported/HSR_Two_CrossCut", "from": 0.1, "to": 1.6, "speed": 1.2, "hold": 0.25, "blend": 0.18, "swap": true},
+  {"clip": "imported/Mix_Idle", "to": 0.5, "blend": 0.4}
+]}
+```
 
 ## What does NOT exist
 
@@ -39,28 +97,37 @@ Gintoki. **Pick real clips before hand-writing poses.** To use one as part of a 
   in front of the chest, **not on the hilt**. For the anime pose, take `HSR_Draw_Crouch` for the
   legs and back, and place the right hand on the hilt with a hand-placing pose.
   `Mix_Draw` at 0.43 also has a hand on the hilt, but he is only slightly bent.
-- No relaxed idle with a long, visible breathing motion. These idles move very little.
+- No relaxed idle from Star Rail that really breathes. The other characters' stand-by clips
+  (archer, phainon, welt, mydei) are one frozen arms-out pose. `Mix_Idle` (Mixamo) is the one that
+  breathes, faintly.
+- **No clear one-handed cut with a long held finish**, and no big clear X cut with two swords.
 
 ## Idle
 
 All standing to standing, swords `hip`.
 
-- `HSR_Idle_Welt` (1.67) calm man standing, left hand resting on the sword hilts, right hand held
-  low in front. Barely moves.
+- `Mix_Idle` (8.33, Mixamo, loops) relaxed stand, arms down, swords at the hip, faint breathing and
+  weight shift. **The base idle.** Start and end attacks on it.
+- `HSR_Idle_Welt` (1.67) **do not use**: frozen, with the right arm held out sideways, palm open.
 - `HSR_Idle_HandOnHip` (4.43) right fist on his hip (0.6 to 2.8), then both arms hang slightly out.
   Freeze 1.6.
 - `HSR_Idle_HeadScratch` (11.0) arms relaxed, lifts the right hand to his face and over his brow
-  (1.4 to 7), reaches out, touches the swords (9.6), relaxes. A bored fidget.
+  (1.4 to 7), reaches out, touches the swords (9.6), relaxes. A bored fidget. The arm looks
+  stretched out around 7.2 to 8.4, so cut at 4.8.
 - `HSR_Idle_ChestHand` (6.75) right hand to chest, then chin, then holds it out to the front
   (about 4.5), back down by 6.
 - `HSR_Idle_OpenHand` (2.0) almost still, left hand raised open at chest height.
 
 ## Basic hit (one-handed, wooden sword)
 
-All `stick`, standing to standing. None shows the hand pulling the stick off the hip: the stick is
+All `stick`, standing to standing. No Star Rail one here shows the hand pulling the stick off the hip: the stick is
 already in his hand at time 0. Do the take-from-hip as a part before the clip.
 
-- `HSR_Basic_KneelCut` (2.40) drops low onto a knee with the stick held forward (0.3 to 0.9),
+- `HSR_Basic_LeapCut` (2.58, March 7th) jumping crouch, stick raised overhead (by 0.12), strikes
+  down very fast, stands with the stick low to the side. Best wind-up.
+- `Mix_HorizontalSlash` (2.40, Mixamo) clear sideways wind-up, wrapped low finish. Turns the hips a
+  lot, so joining back to the idle can snap.
+- `HSR_Basic_KneelCut` (2.40) **no readable hit**. Drops low onto a knee with the stick held forward (0.3 to 0.9),
   sweeps it up (1.2), rises to standing (1.8 on). Freeze 0.6.
 - `HSR_Basic_StickThrust` (2.50) stick swings back low, then straight out in front at arm's length
   (0.62), up over his head (0.94), held level at the waist, small twirl at the end. Stays upright.
@@ -70,9 +137,8 @@ already in his hand at time 0. Do the take-from-hip as a part before the clip.
 
 ## Stance (held ready poses)
 
-- `HSR_Draw_Stand` (1.33) `katana` sheathed with a finger of blade showing. Turns side-on (0 to
-  0.4), then holds: both hands at the left hip on the hilt, knees slightly bent. Starts wide,
-  ends in the stance. Freeze 0.7.
+- `HSR_Draw_Stand` (1.33) `katana` sheathed with a finger of blade showing. A calm side-on stance,
+  both hands at the left hip on the hilt, knees only slightly bent. **Not a low crouch.**
 - `HSR_Draw_Crouch` (1.30) `katana` sheathed with a finger of blade showing. From standing, one arm
   sweeps up, then a deep low crouch, hunched forward (0.5 to 1.3). Hands are not on the hilt.
   Ends crouched. Freeze 0.6.
@@ -106,7 +172,8 @@ already in his hand at time 0. Do the take-from-hip as a part before the clip.
 - `HSR_Cut_Crouch` (2.80) `katana`. Blade already out: very low hunched crouch (0.35 to 1.4), draws
   the sword across (1.75), stands relaxed (2.1 on). Freeze 0.7.
 - `HSR_Cut_KneelBack` (2.25) `katana`. Lunge with the sword high behind (0.3), kneels holding it
-  low behind (0.6 to 1.1), hop (1.4), stands with it raised. Freeze 0.85.
+  low behind (0.6 to 1.1), hop (1.4), stands with it raised. Freeze 0.85. His back is to us
+  there, so joining to a front-facing clip snaps the hips.
 - `HSR_Cut_SpinDraw` (2.83) `katana`. Back to us, turning cut with the arm high behind (0.7 to 1.1),
   knee up with the sword level in both hands (freeze 1.77), stands wide. Starts standing turned
   away, ends standing.
@@ -130,6 +197,8 @@ All `both`, standing to standing unless said.
 
 - `HSR_TwoSword_String` (1.90) swings, a turn, a low lunge that holds. **Ends low.** The katana
   hangs a bit low in that last lunge.
+- `HSR_Two_CrossCut` (2.00, March 7th) leap with both swords crossed overhead, tumble, deep lunge
+  with the katana forward and the stick raised.
 - `HSR_Two_LungeCut` (2.58) wide low lunge, katana cocked behind the head, stick pointing forward
   (0.3 to 0.95), low sweep (1.3), stands. Freeze 0.65. Very readable.
 - `HSR_Two_SpinSpread` (2.92) spins into a crouch (0.4 to 0.7), wide low stance with both swords

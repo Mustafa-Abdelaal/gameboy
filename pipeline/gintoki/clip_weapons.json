@@ -31,5 +31,8 @@
   "HSR_Cut_SpinDraw": {"katana": [[0, "right_hand"]]},
   "HSR_Cut_KneelBack": {"katana": [[0, "right_hand"]]},
   "Mix_Sheathe": {"katana": [[0,"right_hand"], [1.25,"hip",0.06], [1.45,"hip",0]]},
-  "Mix_Draw": {"katana": [[0,"hip",0.03], [0.56,"right_hand"]]}
+  "Mix_Draw": {"katana": [[0,"hip",0.03], [0.56,"right_hand"]]},
+  "Mix_HorizontalSlash": {"bokuto": [[0,"right_hand"]]},
+  "HSR_Basic_LeapCut": {"bokuto": [[0,"right_hand"]]},
+  "HSR_Two_CrossCut": {"katana": [[0,"right_hand"]], "bokuto": [[0,"left_hand"]]}
 }
