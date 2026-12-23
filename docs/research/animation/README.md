@@ -69,13 +69,8 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 | [`E02`](E02-procedural-polish.md) | Code that polishes rough poses automatically | High | [done 2026-12-23](results/E02-procedural-polish.md) |
 | [`E03`](E03-ai-motion-tools.md) | Text-to-motion and video-to-motion, what works now | Medium | [done 2026-12-23](results/E03-ai-motion-tools.md) |
 | [`E04`](E04-automatic-quality-checks.md) | Scoring animation quality with numbers | High | [done 2026-12-23](results/E04-automatic-quality-checks.md) |
-<<<<<<< Updated upstream
-| [`E05`](E05-reusing-clips.md) | Making new moves from existing clips | High | |
-| [`E06`](E06-blender-and-cascadeur-by-agent.md) | Driving Blender or Cascadeur from an AI agent | Medium | [done 2026-12-23](results/E06-blender-and-cascadeur-by-agent.md) |
-=======
 | [`E05`](E05-reusing-clips.md) | Making new moves from existing clips | High | [done 2026-12-23](results/E05-reusing-clips.md) |
-| [`E06`](E06-blender-and-cascadeur-by-agent.md) | Driving Blender or Cascadeur from an AI agent | Medium | |
->>>>>>> Stashed changes
+| [`E06`](E06-blender-and-cascadeur-by-agent.md) | Driving Blender or Cascadeur from an AI agent | Medium | [done 2026-12-23](results/E06-blender-and-cascadeur-by-agent.md) |
 
 ## Ultimates and cinematics (for the separate cinematic skill)
 
