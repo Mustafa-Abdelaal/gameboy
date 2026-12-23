@@ -14,18 +14,18 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 | [`A03`](A03-timing-and-spacing.md) | Timing and spacing: frame counts and easing | High | [done 2026-12-23](results/A03-timing-and-spacing.md) |
 | [`A04`](A04-showing-speed.md) | Showing speed without a broken teleport | High | [done 2026-12-23](results/A04-showing-speed.md) |
 | [`A05`](A05-posing.md) | Strong poses: line of action, silhouette, weight | High | [done 2026-12-23](results/A05-posing.md) |
-| [`A06`](A06-arcs-overlap-settle.md) | Arcs, overlap, follow-through, overshoot and settle | High | |
-| [`A07`](A07-frame-rate-style.md) | Smooth 60 frames a second or held anime frames | Medium | |
-| [`A08`](A08-impact-and-weight.md) | Selling weight and impact through the body | High | |
-| [`A09`](A09-transitions.md) | Joining clips so nothing pops | Medium | |
-| [`A10`](A10-idle-and-life.md) | Idle stances and looking alive | Medium | |
+| [`A06`](A06-arcs-overlap-settle.md) | Arcs, overlap, follow-through, overshoot and settle | High | [done 2026-12-23](results/A06-arcs-overlap-settle.md) |
+| [`A07`](A07-frame-rate-style.md) | Smooth 60 frames a second or held anime frames | Medium | [done 2026-12-23](results/A07-frame-rate-style.md) |
+| [`A08`](A08-impact-and-weight.md) | Selling weight and impact through the body | High | [done 2026-12-23](results/A08-impact-and-weight.md) |
+| [`A09`](A09-transitions.md) | Joining clips so nothing pops | Medium | [done 2026-12-23](results/A09-transitions.md) |
+| [`A10`](A10-idle-and-life.md) | Idle stances and looking alive | Medium | [done 2026-12-23](results/A10-idle-and-life.md) |
 
 ## How other games and studios do it
 
 | File | What it answers | Priority | Done |
 |---|---|---|---|
-| [`B01`](B01-honkai-star-rail.md) | Character animation in Honkai: Star Rail | High | |
-| [`B02`](B02-genshin-impact.md) | Character animation in Genshin Impact | Medium | |
+| [`B01`](B01-honkai-star-rail.md) | Character animation in Honkai: Star Rail | High | [done 2026-12-23](results/B01-honkai-star-rail.md) |
+| [`B02`](B02-genshin-impact.md) | Character animation in Genshin Impact | Medium | [done 2026-12-23](results/B02-genshin-impact.md) |
 | [`B03`](B03-honkai-impact-3rd.md) | Character animation in Honkai Impact 3rd | High | |
 | [`B04`](B04-zenless-zone-zero.md) | Character animation in Zenless Zone Zero | High | |
 | [`B05`](B05-wuthering-waves.md) | Character animation in Wuthering Waves | Medium | |
