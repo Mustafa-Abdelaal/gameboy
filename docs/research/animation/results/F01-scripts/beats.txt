@@ -1,0 +1,17 @@
+== archer (8.13 s, body cuts at [122])
+  shot   0- 52 ( 53 f): hold  74% slow   9% fast  17%  peak hand/foot   4.8 m/s at 49  peak body  17.8 deg/f  hips    0.0 to    0.0 cm
+  shot  53-121 ( 69 f): hold  70% slow  30% fast   0%  peak hand/foot   0.1 m/s at 53  peak body   1.4 deg/f  hips    0.0 to    0.0 cm
+  shot 122-287 (166 f): hold   0% slow  98% fast   1%  peak hand/foot   1.2 m/s at 282  peak body  10.3 deg/f  hips    0.0 to    0.1 cm
+  shot 288-488 (201 f): hold  64% slow  16% fast  20%  peak hand/foot  17.5 m/s at 311  peak body 110.9 deg/f  hips   -0.6 to    0.7 cm
+== saber (7.13 s, body cuts at [63, 138, 194, 195, 196])
+  shot   0- 62 ( 63 f): hold  13% slow  41% fast  46%  peak hand/foot   3.6 m/s at 62  peak body  98.2 deg/f  hips    0.0 to    0.0 cm
+  shot  63-137 ( 75 f): hold  91% slow   0% fast   8%  peak hand/foot   3.6 m/s at 64  peak body 101.0 deg/f  hips   -0.2 to    0.0 cm
+  shot 138-194 ( 57 f): hold   0% slow  63% fast  33%  peak hand/foot   3.2 m/s at 192  peak body 105.9 deg/f  hips   -0.9 to   -0.0 cm
+  shot 195-295 (101 f): hold  62% slow  16% fast  20%  peak hand/foot   1.9 m/s at 224  peak body  36.2 deg/f  hips   -9.2 to   -0.1 cm
+  shot 296-428 (133 f): hold 100% slow   0% fast   0%  peak hand/foot   0.0 m/s at 296  peak body   0.0 deg/f  hips   -9.2 to   -9.2 cm
+== mydei (8.03 s, body cuts at [28, 29, 30, 31, 361, 362, 363, 373])
+  shot   0-157 (158 f): hold   0% slow  30% fast  67%  peak hand/foot   9.1 m/s at 32  peak body  86.2 deg/f  hips  -59.1 to    0.4 cm
+  shot 158-228 ( 71 f): hold   3% slow  45% fast  52%  peak hand/foot   1.8 m/s at 196  peak body  27.6 deg/f  hips  -58.9 to  -58.9 cm
+  shot 229-327 ( 99 f): hold  22% slow  70% fast   8%  peak hand/foot   3.2 m/s at 323  peak body  44.2 deg/f  hips  -58.9 to  -58.9 cm
+  shot 328-361 ( 34 f): hold  50% slow  15% fast  32%  peak hand/foot   7.3 m/s at 360  peak body  82.9 deg/f  hips  -58.9 to  204.2 cm
+  shot 362-482 (121 f): hold  93% slow   0% fast   5%  peak hand/foot  10.6 m/s at 372  peak body  75.5 deg/f  hips  881.0 to 1082.0 cm

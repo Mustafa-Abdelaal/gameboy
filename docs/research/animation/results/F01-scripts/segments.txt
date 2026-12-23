@@ -1,0 +1,129 @@
+== welt Ani_Skill03_Ready: 100 frames (1.67 s); hold 100%, slow 0%, fast 0%, cuts 0
+     0- 100 ( 0.00- 1.67 s) hold  101 f  peak body    0.8 deg/f  peak hand/foot   0.0 m/s
+  fastest hand/foot: frame 2 (0.03 s) 0.0 m/s
+== welt Ani_Skill03_Full: 480 frames (8.00 s); hold 54%, slow 17%, fast 28%, cuts 2
+     0-  33 ( 0.00- 0.55 s) hold   34 f  peak body    0.8 deg/f  peak hand/foot   0.1 m/s
+    34-  37 ( 0.57- 0.62 s) slow    4 f  peak body    6.2 deg/f  peak hand/foot   0.2 m/s
+    41-  50 ( 0.68- 0.83 s) slow   10 f  peak body    6.3 deg/f  peak hand/foot   0.2 m/s
+    51-  58 ( 0.85- 0.97 s) hold    8 f  peak body    1.2 deg/f  peak hand/foot   0.1 m/s
+    59-  66 ( 0.98- 1.10 s) FAST    8 f  peak body   82.2 deg/f  peak hand/foot   5.9 m/s
+    70-  73 ( 1.17- 1.22 s) FAST    4 f  peak body   17.4 deg/f  peak hand/foot   0.6 m/s
+    76- 232 ( 1.27- 3.87 s) hold  157 f  peak body    0.5 deg/f  peak hand/foot   0.0 m/s
+   234- 234 ( 3.90- 3.90 s) CUT     1 f  peak body    0.0 deg/f  peak hand/foot   0.0 m/s
+   235- 250 ( 3.92- 4.17 s) FAST   16 f  peak body   64.3 deg/f  peak hand/foot   9.2 m/s
+   251- 289 ( 4.18- 4.82 s) slow   39 f  peak body    7.5 deg/f  peak hand/foot   0.9 m/s
+   290- 290 ( 4.83- 4.83 s) CUT     1 f  peak body    0.0 deg/f  peak hand/foot   0.0 m/s
+   292- 308 ( 4.87- 5.13 s) hold   17 f  peak body    1.1 deg/f  peak hand/foot   0.1 m/s
+   309- 315 ( 5.15- 5.25 s) slow    7 f  peak body    1.9 deg/f  peak hand/foot   0.1 m/s
+   316- 328 ( 5.27- 5.47 s) hold   13 f  peak body    0.9 deg/f  peak hand/foot   0.1 m/s
+   329- 335 ( 5.48- 5.58 s) slow    7 f  peak body    6.5 deg/f  peak hand/foot   0.7 m/s
+   336- 440 ( 5.60- 7.33 s) FAST  105 f  peak body  102.0 deg/f  peak hand/foot  11.7 m/s
+   441- 450 ( 7.35- 7.50 s) slow   10 f  peak body    8.0 deg/f  peak hand/foot   0.2 m/s
+   451- 480 ( 7.52- 8.00 s) hold   30 f  peak body    1.1 deg/f  peak hand/foot   0.1 m/s
+  fastest hand/foot: frame 429 (7.15 s) 11.7 m/s
+== welt Ani_Skill03: 90 frames (1.50 s); hold 38%, slow 43%, fast 18%, cuts 1
+     0-  34 ( 0.00- 0.57 s) hold   35 f  peak body    0.5 deg/f  peak hand/foot   0.0 m/s
+    36-  36 ( 0.60- 0.60 s) CUT     1 f  peak body    0.0 deg/f  peak hand/foot   0.0 m/s
+    37-  52 ( 0.62- 0.87 s) FAST   16 f  peak body   64.3 deg/f  peak hand/foot   9.2 m/s
+    53-  90 ( 0.88- 1.50 s) slow   38 f  peak body    7.5 deg/f  peak hand/foot   0.9 m/s
+  fastest hand/foot: frame 49 (0.82 s) 9.2 m/s
+== welt Ani_Skill03_Start: 195 frames (3.25 s); hold 83%, slow 10%, fast 8%, cuts 0
+     0-  30 ( 0.00- 0.50 s) hold   31 f  peak body    0.8 deg/f  peak hand/foot   0.1 m/s
+    31-  34 ( 0.52- 0.57 s) slow    4 f  peak body    6.2 deg/f  peak hand/foot   0.2 m/s
+    38-  47 ( 0.63- 0.78 s) slow   10 f  peak body    6.3 deg/f  peak hand/foot   0.2 m/s
+    48-  55 ( 0.80- 0.92 s) hold    8 f  peak body    1.2 deg/f  peak hand/foot   0.1 m/s
+    56-  63 ( 0.93- 1.05 s) FAST    8 f  peak body   82.2 deg/f  peak hand/foot   5.9 m/s
+    67-  70 ( 1.12- 1.17 s) FAST    4 f  peak body   17.4 deg/f  peak hand/foot   0.6 m/s
+    73- 195 ( 1.22- 3.25 s) hold  123 f  peak body    0.2 deg/f  peak hand/foot   0.0 m/s
+  fastest hand/foot: frame 59 (0.98 s) 5.9 m/s
+== welt Ani_Skill03_End: 190 frames (3.17 s); hold 34%, slow 12%, fast 54%, cuts 0
+     0-  17 ( 0.00- 0.28 s) hold   18 f  peak body    0.8 deg/f  peak hand/foot   0.1 m/s
+    18-  24 ( 0.30- 0.40 s) slow    7 f  peak body    1.7 deg/f  peak hand/foot   0.1 m/s
+    25-  38 ( 0.42- 0.63 s) hold   14 f  peak body    0.8 deg/f  peak hand/foot   0.1 m/s
+    39-  45 ( 0.65- 0.75 s) slow    7 f  peak body    7.0 deg/f  peak hand/foot   0.8 m/s
+    46- 149 ( 0.77- 2.48 s) FAST  104 f  peak body   84.6 deg/f  peak hand/foot   9.8 m/s
+   150- 157 ( 2.50- 2.62 s) slow    8 f  peak body    8.4 deg/f  peak hand/foot   0.2 m/s
+   158- 190 ( 2.63- 3.17 s) hold   33 f  peak body    1.1 deg/f  peak hand/foot   0.0 m/s
+  fastest hand/foot: frame 139 (2.32 s) 9.8 m/s
+== archer Ani_Skill03_Ready: 120 frames (2.00 s); hold 100%, slow 0%, fast 0%, cuts 0
+     0- 120 ( 0.00- 2.00 s) hold  121 f  peak body    0.7 deg/f  peak hand/foot   0.0 m/s
+  fastest hand/foot: frame 76 (1.27 s) 0.0 m/s
+== archer Ani_Skill03_Full: 488 frames (8.13 s); hold 44%, slow 45%, fast 10%, cuts 1
+     0-  38 ( 0.00- 0.63 s) hold   39 f  peak body    1.1 deg/f  peak hand/foot   0.0 m/s
+    42-  50 ( 0.70- 0.83 s) FAST    9 f  peak body   17.8 deg/f  peak hand/foot   4.8 m/s
+    54-  84 ( 0.90- 1.40 s) hold   31 f  peak body    1.2 deg/f  peak hand/foot   0.1 m/s
+    85- 104 ( 1.42- 1.73 s) slow   20 f  peak body    1.4 deg/f  peak hand/foot   0.1 m/s
+   105- 121 ( 1.75- 2.02 s) hold   17 f  peak body    1.1 deg/f  peak hand/foot   0.0 m/s
+   122- 122 ( 2.03- 2.03 s) CUT     1 f  peak body    0.0 deg/f  peak hand/foot   0.0 m/s
+   123- 285 ( 2.05- 4.75 s) slow  163 f  peak body   10.3 deg/f  peak hand/foot   1.3 m/s
+   286- 327 ( 4.77- 5.45 s) FAST   42 f  peak body  110.9 deg/f  peak hand/foot  17.5 m/s
+   328- 360 ( 5.47- 6.00 s) slow   33 f  peak body    6.6 deg/f  peak hand/foot   0.9 m/s
+   361- 488 ( 6.02- 8.13 s) hold  128 f  peak body    0.9 deg/f  peak hand/foot   0.1 m/s
+  fastest hand/foot: frame 311 (5.18 s) 17.5 m/s
+== archer Ani_Skill03: 192 frames (3.20 s); hold 19%, slow 60%, fast 22%, cuts 0
+     0-  81 ( 0.00- 1.35 s) slow   82 f  peak body   10.3 deg/f  peak hand/foot   1.3 m/s
+    82- 123 ( 1.37- 2.05 s) FAST   42 f  peak body  110.9 deg/f  peak hand/foot  17.5 m/s
+   124- 156 ( 2.07- 2.60 s) slow   33 f  peak body    6.6 deg/f  peak hand/foot   0.9 m/s
+   157- 192 ( 2.62- 3.20 s) hold   36 f  peak body    0.9 deg/f  peak hand/foot   0.1 m/s
+  fastest hand/foot: frame 107 (1.78 s) 17.5 m/s
+missing archer Ani_Skill03_Start
+missing archer Ani_Skill03_End
+== saber Ani_Skill03_Ready: 120 frames (2.00 s); hold 100%, slow 0%, fast 0%, cuts 0
+     0- 120 ( 0.00- 2.00 s) hold  121 f  peak body    0.8 deg/f  peak hand/foot   0.0 m/s
+  fastest hand/foot: frame 50 (0.83 s) 0.0 m/s
+== saber Ani_Skill03_Full: 428 frames (7.13 s); hold 63%, slow 18%, fast 17%, cuts 5
+     0-   7 ( 0.00- 0.12 s) hold    8 f  peak body    1.2 deg/f  peak hand/foot   0.0 m/s
+     8-  33 ( 0.13- 0.55 s) slow   26 f  peak body    7.4 deg/f  peak hand/foot   0.1 m/s
+    34-  62 ( 0.57- 1.03 s) FAST   29 f  peak body   98.1 deg/f  peak hand/foot   3.6 m/s
+    63-  63 ( 1.05- 1.05 s) CUT     1 f  peak body    0.0 deg/f  peak hand/foot   0.0 m/s
+    67- 134 ( 1.12- 2.23 s) hold   68 f  peak body    0.5 deg/f  peak hand/foot   0.0 m/s
+   138- 138 ( 2.30- 2.30 s) CUT     1 f  peak body    0.0 deg/f  peak hand/foot   0.0 m/s
+   139- 148 ( 2.32- 2.47 s) FAST   10 f  peak body  105.9 deg/f  peak hand/foot   3.1 m/s
+   154- 187 ( 2.57- 3.12 s) slow   34 f  peak body    8.6 deg/f  peak hand/foot   0.2 m/s
+   188- 193 ( 3.13- 3.22 s) FAST    6 f  peak body   52.8 deg/f  peak hand/foot   3.2 m/s
+   194- 196 ( 3.23- 3.27 s) CUT     3 f  peak body    0.0 deg/f  peak hand/foot   0.0 m/s
+   197- 209 ( 3.28- 3.48 s) slow   13 f  peak body    6.7 deg/f  peak hand/foot   0.5 m/s
+   210- 229 ( 3.50- 3.82 s) FAST   20 f  peak body   36.2 deg/f  peak hand/foot   1.9 m/s
+   233- 428 ( 3.88- 7.13 s) hold  196 f  peak body    0.1 deg/f  peak hand/foot   0.0 m/s
+  fastest hand/foot: frame 62 (1.03 s) 3.6 m/s
+== saber Ani_Skill03: 183 frames (3.05 s); hold 48%, slow 29%, fast 21%, cuts 2
+     0-  19 ( 0.00- 0.32 s) hold   20 f  peak body    0.8 deg/f  peak hand/foot   0.0 m/s
+    21-  21 ( 0.35- 0.35 s) CUT     1 f  peak body    0.0 deg/f  peak hand/foot   0.0 m/s
+    23-  31 ( 0.38- 0.52 s) FAST    9 f  peak body   12.4 deg/f  peak hand/foot   0.4 m/s
+    37-  71 ( 0.62- 1.18 s) slow   35 f  peak body    8.9 deg/f  peak hand/foot   0.3 m/s
+    72-  77 ( 1.20- 1.28 s) FAST    6 f  peak body   62.2 deg/f  peak hand/foot   3.5 m/s
+    78-  78 ( 1.30- 1.30 s) CUT     1 f  peak body    0.0 deg/f  peak hand/foot   0.0 m/s
+    80-  92 ( 1.33- 1.53 s) slow   13 f  peak body    6.9 deg/f  peak hand/foot   0.5 m/s
+    93- 112 ( 1.55- 1.87 s) FAST   20 f  peak body   40.2 deg/f  peak hand/foot   1.9 m/s
+   115- 183 ( 1.92- 3.05 s) hold   69 f  peak body    0.3 deg/f  peak hand/foot   0.0 m/s
+  fastest hand/foot: frame 75 (1.25 s) 3.5 m/s
+missing saber Ani_Skill03_Start
+missing saber Ani_Skill03_End
+== mydei Ani_Skill03_Ready: 100 frames (1.67 s); hold 100%, slow 0%, fast 0%, cuts 0
+     0- 100 ( 0.00- 1.67 s) hold  101 f  peak body    0.5 deg/f  peak hand/foot   0.0 m/s
+  fastest hand/foot: frame 84 (1.40 s) 0.0 m/s
+== mydei Ani_Skill03_Full: 482 frames (8.03 s); hold 32%, slow 32%, fast 35%, cuts 8
+     0-   3 ( 0.00- 0.05 s) slow    4 f  peak body    7.2 deg/f  peak hand/foot   0.3 m/s
+     4-  27 ( 0.07- 0.45 s) FAST   24 f  peak body   86.2 deg/f  peak hand/foot   5.4 m/s
+    28-  31 ( 0.47- 0.52 s) CUT     4 f  peak body    0.0 deg/f  peak hand/foot   0.0 m/s
+    32-  50 ( 0.53- 0.83 s) FAST   19 f  peak body   68.8 deg/f  peak hand/foot   9.1 m/s
+    51-  94 ( 0.85- 1.57 s) slow   44 f  peak body    7.1 deg/f  peak hand/foot   0.6 m/s
+    95- 162 ( 1.58- 2.70 s) FAST   68 f  peak body   64.2 deg/f  peak hand/foot   2.3 m/s
+   163- 189 ( 2.72- 3.15 s) slow   27 f  peak body    8.0 deg/f  peak hand/foot   0.7 m/s
+   192- 196 ( 3.20- 3.27 s) slow    5 f  peak body    9.4 deg/f  peak hand/foot   1.7 m/s
+   197- 229 ( 3.28- 3.82 s) FAST   33 f  peak body   27.6 deg/f  peak hand/foot   1.7 m/s
+   230- 291 ( 3.83- 4.85 s) slow   62 f  peak body    7.6 deg/f  peak hand/foot   0.4 m/s
+   292- 313 ( 4.87- 5.22 s) hold   22 f  peak body    1.0 deg/f  peak hand/foot   0.0 m/s
+   314- 318 ( 5.23- 5.30 s) slow    5 f  peak body    6.1 deg/f  peak hand/foot   0.3 m/s
+   319- 325 ( 5.32- 5.42 s) FAST    7 f  peak body   44.2 deg/f  peak hand/foot   3.2 m/s
+   326- 330 ( 5.43- 5.50 s) slow    5 f  peak body    6.9 deg/f  peak hand/foot   0.8 m/s
+   331- 347 ( 5.52- 5.78 s) hold   17 f  peak body    1.1 deg/f  peak hand/foot   0.1 m/s
+   350- 360 ( 5.83- 6.00 s) FAST   11 f  peak body   82.9 deg/f  peak hand/foot   7.3 m/s
+   361- 363 ( 6.02- 6.05 s) CUT     3 f  peak body    0.0 deg/f  peak hand/foot   0.0 m/s
+   364- 369 ( 6.07- 6.15 s) hold    6 f  peak body    0.0 deg/f  peak hand/foot   0.0 m/s
+   373- 373 ( 6.22- 6.22 s) CUT     1 f  peak body    0.0 deg/f  peak hand/foot   0.0 m/s
+   377- 482 ( 6.28- 8.03 s) hold  106 f  peak body    0.2 deg/f  peak hand/foot   0.0 m/s
+  fastest hand/foot: frame 372 (6.20 s) 10.6 m/s
+missing mydei Ani_Skill03
+missing mydei Ani_Skill03_Start
+missing mydei Ani_Skill03_End

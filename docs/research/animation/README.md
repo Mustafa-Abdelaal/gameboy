@@ -76,7 +76,7 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 
 | File | What it answers | Priority | Done |
 |---|---|---|---|
-| [`F01`](F01-ultimate-structure.md) | How anime game ultimates are built, beat by beat | High | |
+| [`F01`](F01-ultimate-structure.md) | How anime game ultimates are built, beat by beat | High | [done 2026-12-23](results/F01-ultimate-structure.md) |
 | [`F02`](F02-cinematic-camera.md) | Camera work in ultimates and finishers | High | |
 | [`F03`](F03-camera-cheats.md) | Cheating for the camera | Medium | |
 | [`F04`](F04-screen-effects.md) | Screen effects in cinematics | Medium | |
