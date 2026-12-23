@@ -1306,6 +1306,7 @@ func _play(events: Array[BattleEvent]) -> void:
 	await _drain_hits()
 	if gen != _generation:
 		return
+	_cues.settle_bodies()
 	await _finish_ultimate()
 	if gen != _generation:
 		return
@@ -1340,6 +1341,7 @@ func _finish_ultimate() -> void:
 	await _drain_hits()
 	if gen != _generation:
 		return
+	_cues.settle_bodies()
 	var view: CombatantView = views.get(_ult.source.key)
 	var clip := view.ultimate_clip() if view != null else &""  # a `clip` cue may have changed it
 	# Up to the clip's end in the skin (SkinData.clip_ends): the still tail of a Star Rail clip is skipped.
@@ -1884,6 +1886,10 @@ func _impact_frame(ev: BattleEvent) -> void:
 		return
 	var at := _camera.unproject_position((views[ev.target.key] as CombatantView).chest_position())
 	var finisher := _is_finisher(ev)
+	if finisher and _cues.finisher(ev) == &"white_gold":
+		fx.finisher_flash()
+		FlashLimiter.keep_room(false)
+		return
 	_impact.play(config.feedback, views.values(), at / get_viewport().get_visible_rect().size, finisher)
 	if finisher:
 		FlashLimiter.keep_room(false)
@@ -2162,7 +2168,11 @@ func _lunge(ev: BattleEvent) -> void:
 
 ## Walks the lunging actor back, then pauses briefly so the action can be read.
 func _return_lunger() -> void:
+	var move := _generation
 	await _drain_hits()
+	if move != _generation:
+		return
+	_cues.settle_bodies()  # the paths have ended by themselves; this is for a reaction left held
 	if _lunging == null:
 		return
 	var gen := _generation

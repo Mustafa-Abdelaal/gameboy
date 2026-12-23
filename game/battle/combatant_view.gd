@@ -82,6 +82,19 @@ var _shake_offset := Vector3.ZERO  # the jitter now, view space
 var _knock := Vector3.ZERO  # the push-back now, view space
 var _squash := 0.0  # the squash now (0 = none)
 var _react_tweens: Array[Tween] = []
+# What a timeline's path, hide and react cues do to the body. All of it is undone by end_body_cues().
+var _path: BodyPath  # the way the body is on, or null
+var _path_id := 0  # counts the paths, so whoever waits for one knows when another took over
+var _path_time := 0.0
+var _path_fps := 0
+var _path_from := Vector3.ZERO  # where the body was when the path began (path space, see BodyPath)
+var _path_toward := Vector3.FORWARD  # world direction to the other fighter, flat, unit length
+var _path_offset := Vector3.ZERO  # world metres the body is away from its place now
+var _hidden_parts: Array[Node3D] = []  # what a hide cue hid beside the body (shadow, trail, auras...)
+var _cue_hidden := false
+var _cue_held: StringName = &""  # launch or knockdown while that reaction is held
+var _cue_down: StringName = &""  # the loop a knockdown lies in (a real stagger has _stagger_loop)
+var _cue_clip := ""  # the clip of the last react cue
 
 ## Clip names tried after the skin's own and the config's, per kind.
 const SMOOTHING_PATH := "res://content/animation_map/motion_smoothing.tres"
@@ -394,6 +407,11 @@ func _setup_trail() -> void:
 func set_trail(on: bool) -> void:
 	if _trail != null:
 		_trail.set_emitting(on)
+
+
+## False for a capsule, which has no clips at all.
+func has_clips() -> bool:
+	return _anim != null
 
 
 func has_trail() -> bool:
@@ -874,9 +892,11 @@ func end_ready() -> void:
 		_play_idle()
 
 
-## The loop that other clips come back to: down (a stagger), else charging, else none (the idle).
+## The loop that other clips come back to: down (a stagger, then a knockdown cue), else charging, else none (the idle).
 func _held_loop() -> StringName:
-	return _stagger_loop if _stagger_loop != &"" else _charge_loop
+	if _stagger_loop != &"":
+		return _stagger_loop
+	return _cue_down if _cue_down != &"" else _charge_loop
 
 
 ## A boss's wind-up: charge_start once, then charge_loop held until end_charge() or an attack.
@@ -917,6 +937,7 @@ func begin_stagger() -> bool:
 	if loop != &"":
 		_anim.get_animation(loop).loop_mode = Animation.LOOP_LINEAR
 	_stagger_loop = loop
+	_drop_reaction()  # the real thing takes over from a knockdown cue
 	_release_look()
 	if start == &"":
 		if loop == &"":
@@ -952,6 +973,8 @@ func play_hit(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT,
 		look_toward(chest_position() - blow_dir)  # back along the blow: who is hitting
 	if _stagger_loop != &"" and _anim.current_animation == String(moment_clip(&"stagger_start")):
 		return  # still going down: the collapse plays out (the body still shakes and flashes)
+	if _reaction_holds():
+		return  # a react cue chose how the body takes this blow (it still shakes and flashes)
 	if _stagger_loop != &"":
 		tier = FeedbackLibrary.Tier.LIGHT  # a downed unit only flinches
 	elif _charge_loop != &"":
@@ -1038,6 +1061,7 @@ func tick(dt: float) -> void:
 			_end_freeze()
 		_update_face_shadow()
 		return  # the frame the count runs out is still held
+	_advance_path(dt)
 	var step := dt * _time_factor
 	if step <= 0.0 or _anim == null:
 		_update_face_shadow()
@@ -1175,7 +1199,7 @@ func _set_knock(value: Vector3) -> void:
 func _apply_reaction() -> void:
 	if _reaction == null:
 		return
-	_reaction.position = _knock + _shake_offset
+	_reaction.position = _knock + _shake_offset + _path_local()
 	_reaction.scale = Vector3(1.0 + _squash * 0.5, 1.0 - _squash, 1.0 + _squash * 0.5)  # tune-ok
 
 
@@ -1190,6 +1214,208 @@ func _reset_reaction() -> void:
 	_shake_peak = 0.0
 	_shake_offset = Vector3.ZERO
 	_apply_reaction()
+
+
+# --- Timeline cues on the body: path, hide and show, react ---------------------
+
+## Sends the body along `path` (frames at `fps`), away from and back to its own place. `toward` is the world
+## direction to the other fighter. Only the picture moves: `position`, and so every way home, stays as it is.
+## It starts from where the body is now, so a second path takes over in the air without a jump. A hit-stop
+## holds it; an ultimate's slow motion on its targets does not, so its frames stay the timeline's frames.
+## Returns the number to ask is_on_path() with.
+func follow_path(path: BodyPath, toward: Vector3, fps: int) -> int:
+	var flat := Vector3(toward.x, 0.0, toward.z)
+	_path_toward = flat.normalized() if not flat.is_zero_approx() else _facing()
+	_path = path
+	_path_id += 1
+	_path_time = 0.0
+	_path_fps = maxi(fps, 1)
+	_path_from = Vector3(_path_offset.dot(_path_right()), _path_offset.y, _path_offset.dot(_path_toward))
+	_show_path(0.0)
+	if not _path.at(0.0, _path_from).is_equal_approx(_path_from):
+		_forget_motion()  # its first point is at frame 0: a jump
+	return _path_id
+
+
+## True while the body is on the path follow_path() gave that number to.
+func is_on_path(id: int) -> bool:
+	return _path != null and _path_id == id
+
+
+## World metres the body is away from its place (a path cue), zero when it stands there.
+func path_offset() -> Vector3:
+	return _path_offset
+
+
+func _facing() -> Vector3:
+	var ahead := -global_transform.basis.z
+	return Vector3(ahead.x, 0.0, ahead.z).normalized()
+
+
+func _path_right() -> Vector3:
+	return _path_toward.cross(Vector3.UP)
+
+
+func _advance_path(dt: float) -> void:
+	if _path == null or _time_factor <= 0.0:
+		return
+	var before := _path_time * _path_fps
+	_path_time += dt
+	var now := _path_time * _path_fps
+	var jumped := _path.jumps_between(before, now)
+	_show_path(now)
+	if now >= _path.last_frame():
+		_path = null
+	if jumped:
+		_forget_motion()
+
+
+func _show_path(frame: float) -> void:
+	var spot := _path.at(frame, _path_from)
+	_set_path_offset(_path_right() * spot.x + Vector3.UP * spot.y + _path_toward * spot.z)
+
+
+## The body jumped: no ribbon from the old spot and no cloth flying after it.
+func _forget_motion() -> void:
+	if _trail != null:
+		_trail.clear()
+	if _cloth_sim != null:
+		_cloth_sim.reset()
+
+
+func _set_path_offset(offset: Vector3) -> void:
+	_path_offset = offset
+	_apply_reaction()
+	var local := _path_local()
+	var shadow := _blob_shadow()
+	for part: Node3D in [_ring, shadow, _floor_mark]:  # they go along, but stay on the floor
+		if part != null:
+			part.position = Vector3(local.x, part.position.y, local.z)
+	var limits: BodyCueConfig = _config.body_cues
+	if shadow != null and limits != null:
+		shadow.scale = Vector3.ONE * lerpf(1.0, limits.shadow_smallest, clampf(offset.y / limits.shadow_shrink_height, 0.0, 1.0))
+
+
+## The path's offset in this view's own space.
+func _path_local() -> Vector3:
+	return global_transform.basis.inverse() * _path_offset if not _path_offset.is_zero_approx() else Vector3.ZERO
+
+
+## Hides the body with its weapon, shadow, ring and everything else on it, or shows it again. Not the same
+## switch as `visible`, which belongs to the stage (only the acting hero is on it).
+func set_cue_hidden(on: bool) -> void:
+	if on == _cue_hidden:
+		return
+	_cue_hidden = on
+	if on:
+		for child in get_children():
+			if child is Node3D and child != _pick_area and (child as Node3D).visible:
+				_hidden_parts.append(child)
+				(child as Node3D).hide()
+	else:
+		for part in _hidden_parts:
+			if is_instance_valid(part):
+				part.show()
+		_hidden_parts.clear()
+		_ring.visible = _ring_material.albedo_color.a > 0  # the turn may have changed meanwhile
+	_forget_motion()
+
+
+func is_cue_hidden() -> bool:
+	return _cue_hidden
+
+
+## A react cue: the body takes the blow the way `reaction` says (BodyCueConfig.REACTIONS). A launch or a
+## knockdown is held, drifting on slowly, until get_up. In the air light and heavy kick the launch clip again.
+## A body in a real stagger only flinches, and a boss keeps its wind-up. Returns the skin moment that played:
+## not the first of its list = a stand-in, empty = the plain hit clip or nothing.
+func play_reaction(reaction: StringName) -> StringName:
+	var data := _config.body_cues
+	var getting_up := reaction == &"get_up"
+	if _anim == null or data == null:
+		if not getting_up:
+			play_hit()
+		return &""
+	if _defeated:
+		return _wanted_moment(reaction)
+	if _stagger_loop != &"" or _charge_loop != &"":
+		if not getting_up:
+			play_hit()
+		return _wanted_moment(reaction)
+	if _cue_held == &"launch" and reaction in [&"light", &"heavy"]:
+		reaction = &"launch"
+	var moment := _first_moment(data.reaction_moments.get(reaction, PackedStringArray()))
+	var loop := moment_clip(_first_moment(data.reaction_loops.get(reaction, PackedStringArray())))
+	var holds := reaction in [&"launch", &"knockdown"]
+	if holds or getting_up:
+		_drop_reaction()
+	if moment == &"":
+		_cue_clip = ""
+		if getting_up:
+			_play_idle()
+		else:
+			play_hit()
+		return &""
+	var clip := moment_clip(moment)
+	_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
+	if holds:
+		_cue_held = reaction
+		_release_look()
+	if loop != &"":
+		_anim.get_animation(loop).loop_mode = Animation.LOOP_LINEAR
+		_cue_down = loop
+	_play_clip(clip, &"hit")
+	_cue_clip = String(clip)
+	if holds and loop == &"":
+		var length := _anim.get_animation(clip).length
+		var kept := length * data.hold_share
+		warp_clip(clip, PackedVector2Array([Vector2.ZERO, Vector2(kept, kept), Vector2(kept + (length - kept) / data.hold_rate, length)]))
+	return moment
+
+
+## True while a launch or knockdown from a react cue is held.
+func is_reaction_held() -> bool:
+	return _cue_held != &""
+
+
+func _wanted_moment(reaction: StringName) -> StringName:
+	return StringName(_config.body_cues.reaction_moments[reaction][0])
+
+
+## The first of `moments` this skin has a clip for, or empty.
+func _first_moment(moments: PackedStringArray) -> StringName:
+	for moment in moments:
+		if moment_clip(StringName(moment)) != &"":
+			return StringName(moment)
+	return &""
+
+
+## True while a blow's own hit clip may not replace the clip of a react cue.
+func _reaction_holds() -> bool:
+	if _cue_held != &"":
+		return true
+	return not _cue_clip.is_empty() and _anim != null and _anim.current_animation == _cue_clip \
+			and _anim.current_animation_position < _config.body_cues.react_keep_seconds
+
+
+func _drop_reaction() -> void:
+	_cue_held = &""
+	_cue_down = &""
+
+
+## The move is over or broken off: the body is at its place, visible, and out of a held reaction. Does nothing
+## to a body no cue touched.
+func end_body_cues() -> void:
+	_path = null
+	if _path_offset != Vector3.ZERO:
+		_set_path_offset(Vector3.ZERO)
+		_forget_motion()
+	set_cue_hidden(false)
+	_cue_clip = ""
+	if _cue_held != &"":
+		_drop_reaction()
+		if _anim != null and not _defeated:
+			_play_idle()
 
 
 ## Remembers a movement tween so a hit-stop can hold it; a tween made during a freeze starts held.
@@ -1221,12 +1447,12 @@ func muzzle_position() -> Vector3:
 	var hidden := _skin != null and not _skin.weapon_shown_in.is_empty() and _muzzle != null and not _muzzle.is_visible_in_tree()
 	if _muzzle != null and is_instance_valid(_muzzle) and not hidden:
 		return _muzzle.global_position
-	return to_global(_config.fallback_muzzle * scale.y * _anchor_mult)
+	return to_global(_config.fallback_muzzle * scale.y * _anchor_mult) + _path_offset
 
 
 ## The middle of the body, where hits land and shots aim.
 func chest_position() -> Vector3:
-	return global_position + Vector3.UP * _config.chest_height * scale.y * _anchor_mult
+	return global_position + _path_offset + Vector3.UP * _config.chest_height * scale.y * _anchor_mult
 
 
 func _build_capsule() -> void:
@@ -1259,6 +1485,7 @@ func _build_capsule() -> void:
 func place(at: Vector3, look_target: Vector3) -> void:
 	home_position = at
 	position = at
+	end_body_cues()
 	_reset_reaction()
 	if _head_look != null:
 		_head_look.reset()
@@ -1279,6 +1506,7 @@ func set_size_factor(factor: float) -> void:
 ## becomes home. Position and size tween together.
 func relocate(at: Vector3, factor: float, duration: float) -> Tween:
 	home_position = at
+	end_body_cues()
 	var tween := _track_move(create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT))
 	tween.tween_property(self, "position", at, duration)
 	tween.tween_property(self, "scale", Vector3.ONE * factor, duration)
@@ -1287,18 +1515,18 @@ func relocate(at: Vector3, factor: float, duration: float) -> Tween:
 
 ## Colors the ring under the unit. Color.TRANSPARENT hides it.
 func set_ring(color: Color) -> void:
-	_ring.visible = color.a > 0
+	_ring.visible = color.a > 0 and not _cue_hidden
 	_ring_material.albedo_color = color
 
 
 ## World position where the name and HP bar are drawn.
 func status_anchor() -> Vector3:
-	return global_position + Vector3.UP * _config.status_height * scale.y * _anchor_mult
+	return global_position + _path_offset + Vector3.UP * _config.status_height * scale.y * _anchor_mult
 
 
 ## World position where damage numbers appear.
 func number_anchor() -> Vector3:
-	return global_position + Vector3.UP * _config.number_height * scale.y * _anchor_mult
+	return global_position + _path_offset + Vector3.UP * _config.number_height * scale.y * _anchor_mult
 
 
 ## Slides to `target`. Going out from home it first pulls back a little (anticipation) and
@@ -1462,11 +1690,12 @@ func wobble(degrees: float, swing_time: float, swings: int) -> void:
 ## hidden at the end. A hero just stays down until then. The tween runs on this fighter's clock, so a
 ## hit-stop holds it with the clip.
 func play_defeat(hit_info: Dictionary = {}) -> Tween:
+	_defeated = true  # first, so a held reaction goes straight into the death clip
+	end_body_cues()
 	_stagger_loop = &""
 	_charge_loop = &""
 	_set_floor_mark(Color.TRANSPARENT)
 	_release_look()
-	_defeated = true
 	if _aura != null:
 		_aura.stop()
 	if _face != null:
@@ -1544,6 +1773,7 @@ func restore_body() -> void:
 		_defeat_tween.kill()
 		_defeat_tween = null
 	_dissolve.restore()
+	end_body_cues()
 	_body.position.y = 0.0
 	_defeated = false
 	if _blob_shadow() != null:

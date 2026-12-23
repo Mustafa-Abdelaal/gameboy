@@ -119,9 +119,67 @@ func validate() -> PackedStringArray:
 			out.append("cue %s is part of an opening: it needs scope MOVE and a timeline with hits_in_turn" % cue.kind)
 	if not has_number:
 		out.append("has no number cue: the damage number and HP bars would never update")
+	_validate_bodies(out)
 	if hits_in_turn:
 		_validate_turns(out)
 	return out
+
+
+## The checks of the cues that move, hide or knock over a body, and of speed and finisher. The limits of
+## their numbers are in BodyCueConfig.cue_problems.
+func _validate_bodies(out: PackedStringArray) -> void:
+	var finishers := 0
+	for cue in cues:
+		if cue == null:
+			continue
+		var where := "cue %s at frame %d" % [cue.kind, cue.frame]
+		if cue.who != TimelineCue.Who.TARGET and not TimelineCue.BODY_KINDS.has(cue.kind):
+			out.append("%s: 'who' belongs to %s cues" % [where, ", ".join(TimelineCue.BODY_KINDS)])
+		if not cue.path.is_empty() and cue.kind != &"path":
+			out.append("%s: a path belongs to path cues" % where)
+		if cue.frames != 0 and cue.kind != &"speed":
+			out.append("%s: 'frames' belongs to speed cues" % where)
+		match cue.kind:
+			&"path":
+				for problem in BodyPath.parse(cue.path).problems:
+					out.append("%s: %s" % [where, problem])
+			&"speed":
+				if cue.frames <= 0:
+					out.append("%s needs 'frames' above 0: how long the speed lasts" % where)
+			&"hide":
+				if not cues.any(func(c: TimelineCue) -> bool: return _undoes(cue, c, [&"show"])):
+					out.append("%s: the body never comes back. Add a show cue at a later frame with the same 'who' and scope" % where)
+			&"show":
+				if not cues.any(func(c: TimelineCue) -> bool: return c != null and c.kind == &"hide" and _undoes(c, cue, [&"show"])):
+					out.append("%s: nothing was hidden before it with the same 'who'" % where)
+			&"react":
+				if not BodyCueConfig.REACTIONS.has(cue.name):
+					out.append("%s: unknown reaction '%s' (known: %s)" % [where, cue.name, ", ".join(BodyCueConfig.REACTIONS)])
+				elif cue.name in [&"launch", &"knockdown"] and not cues.any(func(c: TimelineCue) -> bool: return _undoes(cue, c, [&"react"]) and c.name == &"get_up"):
+					out.append("%s: after %s the target must get up. Add a react cue named get_up at a later frame with the same scope" % [where, cue.name])
+			&"finisher":
+				finishers += 1
+				if not TimelineCue.FINISHERS.has(cue.name):
+					out.append("%s: unknown finisher '%s' (known: %s)" % [where, cue.name, ", ".join(TimelineCue.FINISHERS)])
+				if cue.frame != 0 or cue.scope != TimelineCue.Scope.LAST_HIT or not hits_in_turn:
+					out.append("%s: a finisher is the last hit of a hero's ultimate: frame 0, scope LAST_HIT, in a timeline with hits_in_turn" % where)
+	if finishers > 1:
+		out.append("has %d finisher cues: only one can play" % finishers)
+
+
+## True when `later`, of one of `kinds`, comes after `first` for the same body. A MOVE or FIRST_HIT cue counts
+## from the first contact, which no other scope can come before.
+static func _undoes(first: TimelineCue, later: TimelineCue, kinds: Array) -> bool:
+	return later != null and kinds.has(later.kind) and later.who == first.who and later.frame > first.frame \
+			and (later.scope == first.scope or first.scope in [TimelineCue.Scope.MOVE, TimelineCue.Scope.FIRST_HIT])
+
+
+## The finisher this timeline chose for the last hit of an ultimate (TimelineCue.FINISHERS), empty = none.
+func finisher() -> StringName:
+	for cue in cues:
+		if cue != null and cue.kind == &"finisher":
+			return cue.name
+	return &""
 
 
 ## The checks of a timeline with `hits_in_turn`: nothing may fall outside the opening or before a blow, and

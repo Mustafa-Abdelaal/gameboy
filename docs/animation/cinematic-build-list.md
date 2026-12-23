@@ -2,7 +2,8 @@
 
 An **ultimate** is a hero's biggest move: 5 to 8 seconds, told in several camera shots. The recipe for building
 one is the skill `.claude/skills/animate-ultimate/`. This list holds what the recipe asks for and the game cannot
-do yet, best buys first. Nothing here is built yet. Numbers are (untested).
+do yet, best buys first. Rows marked **done** work: see "How to use the finished ones" at the
+end. Numbers are (untested).
 
 **Words.** *Cue*: a line in a move's timeline file that says "at this frame, do this". *Clip*: one saved body
 animation. *Prop*: a thing that is not the body, like a book. *Shader*: a small program that colours a surface.
@@ -26,10 +27,10 @@ Entries 1, 2 and 6, plus the owner's answer above, are enough for the grey versi
 
 | # | What | Why it matters | Files | Size | State |
 |---|---|---|---|---|---|
-| 1 | **Hero path cue**: the hero floats, sinks or glides along points given per frame. Plus Alice's floating clip | she hovers 2.6 m up for most of the move; today a cue can only slide a hero toward the target and back | `game/battle/cue_player.gd`, `game/battle/combatant_view.gd`, `game/content_types/timeline_cue.gd`; the clip is made beforehand by a stronger model with the skill `animate-moves` | medium | open |
-| 2 | **Speed cue**: the world at 0.2 speed for chosen frames | the held breath before the seal drops. `punch()` in `game/battle/battle_clock.gd` already slows the game; it only needs a cue | `cue_player.gd`, `timeline_cue.gd` | small | open |
-| 3 | **White-gold flash instead of the impact drawing** | the game always shows the hard black and white drawing on an ultimate's last hit; her text wants a flash. The flash must pass through `flash_limiter.gd`, which protects players with epilepsy and stays unchanged | `game/battle/battle.gd` (`_wants_impact`), `cue_player.gd` | small | open |
-| 4 | **Enemy path cue**: thrown back 3 m, skid, walk back | without it the biggest hit in the game moves nobody | same as 1, for the targets | medium | open |
+| 1 | **Hero path cue**: the hero floats, sinks or glides along points given per frame. Plus Alice's floating clip | she hovers 2.6 m up for most of the move; today a cue can only slide a hero toward the target and back | `game/battle/cue_player.gd`, `game/battle/combatant_view.gd`, `game/content_types/timeline_cue.gd`; the clip is made beforehand by a stronger model with the skill `animate-moves` | medium | **done** (the cue). Alice's floating clip is still open: it is an animation, made separately |
+| 2 | **Speed cue**: the world at 0.2 speed for chosen frames | the held breath before the seal drops. `punch()` in `game/battle/battle_clock.gd` already slows the game; it only needs a cue | `cue_player.gd`, `timeline_cue.gd` | small | **done** |
+| 3 | **White-gold flash instead of the impact drawing** | the game always shows the hard black and white drawing on an ultimate's last hit; her text wants a flash. The flash must pass through `flash_limiter.gd`, which protects players with epilepsy and stays unchanged | `game/battle/battle.gd` (`_wants_impact`), `cue_player.gd` | small | **done** |
+| 4 | **Enemy path cue**: thrown back 3 m, skid, walk back | without it the biggest hit in the game moves nobody | same as 1, for the targets | medium | **done** |
 | 5 | **Dark stage and hidden arena between two chosen frames** | the real arena must snap back at frame 68; today both last the whole move | `game/battle/takeover_stage.gd`, `game/content_types/ultimate_takeover.gd`, `game/battle/fx_schedule_player.gd` | medium | open |
 | 6 | **Her smile and narrowed eyes** | the first shot is nothing but her face. Her model has face sliders; the game's face player cannot move those | `game/battle/face_player.gd`, `content/presentation/face_expressions.tres` | medium | open |
 | 7 | **Storybook arena**: folding walls, book sky with stars and gold cracks, shatter | this is the idea of the move | `assets/effects/alice/ult_storybook.tscn` and its script | large | open |
@@ -70,4 +71,129 @@ the shots after the grey version, no art was wasted.
 
 ## How to use the finished ones
 
-Nothing yet.
+A timeline file is `content/presentation/timelines/<name>.tres`. Each block below is one cue. Paste it above
+`[resource]`, give it its own `id`, and add `SubResource("that id")` to the `cues` list at the bottom.
+
+**Rules for every block**
+- `ExtResource("3")` must be the id of `timeline_cue.gd` in that file. Look at its other cues.
+- `frame` counts from the hit, 30 frames a second. 0 is the hit, -10 is ten frames before it.
+- `scope`: 0 = once in the move, 1 = every hit, 2 = the last hit, 3 = the first hit.
+  A target that dies on an earlier hit gets no last hit, so it does not fly.
+- `who = 1` is the attacker. Leave `who` out for the target.
+- In an ultimate, a cue with `scope = 0` belongs to the opening, so its frame is below 0.
+- Check with `tools/verify.sh`, or only the data: `tools/godot.sh headless -s res://tools/validate_content.gd`.
+  It says in plain words what is wrong.
+- The highest, furthest and longest allowed values are in `content/presentation/body_cues.tres`.
+
+### Move a body: path
+
+One text line per point: `"<frame> <direction> <metres> ... <ease>"`.
+- The frame counts from the cue's own frame.
+- Directions: `up`, `down`, `toward` and `away` (from the other fighter), `left`, `right`.
+- Every point is measured from the body's own place, not from the point before. What you leave out is 0.
+- The last line must be `"<frame> home"`.
+- The **ease** is how the speed changes on the way to that point. `linear` steady (used when you write none),
+  `in` slow start, `out` slow end, `in_out` both, `rise` thrown up, `fall` dropping, `cut` waits and then jumps.
+- To hold a height, let the body drift a little (`up 2.6`, then `up 2.5`). A dead still body looks broken.
+- The move is over only when every body is home. If the enemy's way back is longer than the hero's clip, the hero
+  stands in the clip's last pose meanwhile. Then shorten the way back.
+
+The hero floats up, hovers and sinks (row 1):
+```
+[sub_resource type="Resource" id="hover"]
+script = ExtResource("3")
+frame = -60
+kind = &"path"
+scope = 0
+who = 1
+path = PackedStringArray("20 up 2.6 in_out", "40 up 2.5 in_out", "60 up 2.6 in_out", "80 home in_out")
+```
+
+The enemy is launched, thrown back 3 m, skids and walks back (row 4):
+```
+[sub_resource type="Resource" id="thrown"]
+script = ExtResource("3")
+frame = 0
+kind = &"path"
+scope = 2
+path = PackedStringArray("6 up 1.4 away 0.8 rise", "10 up 1.5 away 1.2 linear", "18 away 2.4 fall", "28 away 3 out", "40 away 3", "64 home in_out")
+```
+
+### Slow the world: speed
+
+`amount` is the speed (1 = normal, 0.2 = a fifth), `frames` how long. Frames are counted in slowed time: 6 frames
+at 0.2 last one real second. Sounds and effects stay on their frames, and sounds keep their pitch (row 2):
+```
+[sub_resource type="Resource" id="breath"]
+script = ExtResource("3")
+frame = -10
+kind = &"speed"
+scope = 0
+amount = 0.2
+frames = 6
+```
+
+### Blink: hide and show
+
+Hides the body with its weapon and shadow. Every hide needs a later show with the same `scope` and `who`. To
+appear elsewhere, add a path with `cut` while the body is hidden. Here the hero vanishes and stands 2 m closer:
+```
+[sub_resource type="Resource" id="gone"]
+script = ExtResource("3")
+frame = 4
+kind = &"hide"
+scope = 2
+who = 1
+
+[sub_resource type="Resource" id="elsewhere"]
+script = ExtResource("3")
+frame = 4
+kind = &"path"
+scope = 2
+who = 1
+path = PackedStringArray("2 toward 2 cut", "20 toward 2", "30 home in_out")
+
+[sub_resource type="Resource" id="back"]
+script = ExtResource("3")
+frame = 8
+kind = &"show"
+scope = 2
+who = 1
+```
+
+### How the target takes the blow: react
+
+`name` is `light`, `heavy`, `launch`, `knockdown` or `get_up`. `launch` (in the air) and `knockdown` (on the floor)
+are held, moving on slowly, until `get_up`, so they need one with the same `scope`. It only picks the body
+animation: add a path to move the body too.
+```
+[sub_resource type="Resource" id="up"]
+script = ExtResource("3")
+frame = 0
+kind = &"react"
+scope = 2
+name = &"launch"
+
+[sub_resource type="Resource" id="stand"]
+script = ExtResource("3")
+frame = 28
+kind = &"react"
+scope = 2
+name = &"get_up"
+```
+A skin without the clip plays the next best one and the log says so. No skin has its own launch clip yet, so a
+launch shows the heavy hit. To give a skin one, add `launch`, `knockdown`, `knockdown_loop` or `get_up` to its
+`moments`. A boss that is charging, or a broken enemy, only flinches.
+
+### White-gold flash on an ultimate's last hit: finisher
+
+Only in a hero's ultimate (`hits_in_turn = true`), once, always these values (row 3). Without it the black and
+white drawing shows as before. The epilepsy protection can still refuse the flash; then nothing flashes.
+```
+[sub_resource type="Resource" id="gold"]
+script = ExtResource("3")
+frame = 0
+kind = &"finisher"
+scope = 2
+name = &"white_gold"
+```

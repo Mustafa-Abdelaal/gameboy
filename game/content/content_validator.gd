@@ -24,6 +24,7 @@ static func validate(resources: Array) -> PackedStringArray:
 			picks = res
 	var problems := PackedStringArray()
 	var rig := _find_camera_rig(resources)
+	var body_cues := _find_body_cues(resources)
 	_check_duplicate_ids(resources, problems)
 	_check_presentation_sounds(resources, problems)
 	_check_subtitles(resources, problems)
@@ -88,6 +89,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			problems.append_array(res.validate())
 		elif res is FeedbackLibrary:
 			problems.append_array(res.validate())
+		elif res is BodyCueConfig:
+			problems.append_array(res.validate())
 		elif res is MoveTimeline:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
@@ -95,6 +98,7 @@ static func validate(resources: Array) -> PackedStringArray:
 			for cue in res.cues:
 				_check_camera_cue(res, cue, rig, problems)
 				_check_schedule_cue(res, cue, problems)
+				_check_body_cue(res, cue, body_cues, problems)
 			for w in res.warnings():
 				warnings.append("%s: %s" % [_label(res), w])
 		elif res is FxSchedule:
@@ -145,6 +149,23 @@ static func _find_camera_rig(resources: Array) -> CameraRig:
 		if res is BattlePresentationConfig and res.camera_rig != null:
 			return res.camera_rig
 	return null
+
+
+static func _find_body_cues(resources: Array) -> BodyCueConfig:
+	for res in resources:
+		if res is BodyCueConfig:
+			return res
+		if res is BattlePresentationConfig and res.body_cues != null:
+			return res.body_cues
+	return null
+
+
+## A path or speed cue must stay inside the limits of body_cues.tres.
+static func _check_body_cue(timeline: MoveTimeline, cue: TimelineCue, limits: BodyCueConfig, problems: PackedStringArray) -> void:
+	if cue == null or limits == null:
+		return
+	for problem in limits.cue_problems(cue):
+		problems.append("%s: %s" % [_label(timeline), problem])
 
 
 ## A camera_shot cue must name a shot of the rig, a camera_move cue a move of it.
@@ -1003,6 +1024,8 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		problems.append("%s: dissolve_edge_width must be above 0 and at most 1" % _label(p))
 	if p.feedback == null:
 		problems.append("%s: feedback (the hit-stop library) is missing" % _label(p))
+	if p.body_cues == null:
+		problems.append("%s: body_cues (limits of the path, speed, react and finisher cues) is missing" % _label(p))
 	if p.autoplay_time_scale < 1:
 		problems.append("%s: autoplay_time_scale must be at least 1" % _label(p))
 	if p.boss_bar_slide_delay < 0.0 or p.boss_bar_slide_time <= 0.0 or p.boss_bar_slide_distance < 0.0:

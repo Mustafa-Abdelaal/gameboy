@@ -235,6 +235,9 @@ extends Resource
 ## How hard hits feel per tier (hit-stop frames, later shake): content/presentation/feedback.tres.
 @export var feedback: FeedbackLibrary
 
+## Limits and looks of the timeline cues path, speed, react and finisher: content/presentation/body_cues.tres.
+@export var body_cues: BodyCueConfig
+
 ## The 2D HUD look (turn rail, cards, action bar, pips, target marks, banners): content/presentation/battle_hud.tres.
 @export var hud: HudConfig
 

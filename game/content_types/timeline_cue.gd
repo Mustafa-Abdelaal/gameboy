@@ -14,7 +14,8 @@ enum Scope {
 
 ## The kinds CuePlayer can run. Anything else is skipped with one warning (validator: a warning too).
 const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off", &"tell",
-		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip", &"fx_schedule"]
+		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip", &"fx_schedule",
+		&"path", &"speed", &"hide", &"show", &"react", &"finisher"]
 
 ## The kinds that make up an ultimate's opening. They need no target, and only the opening of a timeline
 ## with `hits_in_turn` plays them.
@@ -27,6 +28,15 @@ const PAIRS := {
 	&"hud": [&"hide", &"show"],
 	&"duck": [&"on", &"off"],
 }
+
+## The kinds that act on one body, chosen by `who`.
+const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show"]
+
+## What an ultimate's last hit flashes with: the black and white drawing, or a white-gold screen.
+const FINISHERS: Array[StringName] = [&"impact", &"white_gold"]
+
+## Whose body a path, hide or show cue acts on. TARGET = whoever this blow hits; with scope MOVE all enemies of the move.
+enum Who { TARGET, ACTOR }
 
 ## Where a named effect (vfx) plays: the target's chest, the attacker's feet, the floor in the middle of
 ## the move's enemies, or once at the feet of each of those enemies.
@@ -43,18 +53,25 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## Clip: the attacker's clip to play now (`library/clip`, e.g. the ultimate's wind-up, then its body clip); when
 ## the skin links a recorded camera to that clip (SkinData.clip_cameras) the camera follows it frame by frame and
 ## the camera_move cues wait until it is over.
+## React: how the target takes the blow, one of BodyCueConfig.REACTIONS. Finisher: one of FINISHERS.
 @export var name: StringName
 ## A feedback tier (light, heavy, crit, kill, ultimate) for hitstop and shake. Empty = the tier
 ## of the hit itself, so a crit hits harder than a plain blow.
 @export var tier: StringName
 ## Travel: fraction of the way to the target (0 = the effect style's own lunge fraction).
 @export var distance: float
-## Shake: multiplies the tier's strength (0 = 1).
+## Shake: multiplies the tier's strength (0 = 1). Speed: the world's speed (1 = normal, 0.2 = a fifth).
 @export var amount: float
 ## Vfx with a name: where the named effect plays.
 @export var place: Place = Place.TARGET
 ## Vfx: the effect style's own camera shake plays with it. For a timeline without a `shake` cue.
 @export var own_shake: bool
+## Path, hide, show: whose body.
+@export var who: Who = Who.TARGET
+## Path: the points, one line each, see BodyPath, e.g. "6 up 1.1 away 0.4 rise" and last "40 home".
+@export var path: PackedStringArray
+## Speed: how many frames it lasts.
+@export var frames: int
 
 
 func is_known_kind() -> bool:

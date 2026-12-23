@@ -36,6 +36,10 @@ var schedule_player: FxSchedulePlayer
 var _extra_schedule_players: Array[FxSchedulePlayer] = []
 ## Schedule cues this move has started: an area hit plays its LAST_HIT cues once per enemy.
 var _started_schedules: Dictionary[TimelineCue, bool] = {}
+## Speed cues and cues on the attacker's body this move has started, as [cue, hit index]: an area hit fires them
+## once per enemy, but there is one world and one attacker.
+var _started_once := {}
+var _speed_left := 0.0  # game seconds a speed cue still holds
 
 var _b  # the battle (Node3D); the player may use its members and its underscore helpers
 var _tl: MoveTimeline
@@ -215,6 +219,9 @@ func clear() -> void:
 			extra.stop()
 			extra.queue_free()
 	_extra_schedule_players.clear()
+	_started_once.clear()
+	_speed_left = 0.0
+	settle_bodies()
 	_tl = null
 	active = null
 	_action = null
@@ -246,6 +253,11 @@ func playhead_frame() -> float:
 
 func _process(delta: float) -> void:
 	_t += delta  # the engine already scales delta by the time scale
+	if _speed_left > 0.0:
+		_speed_left -= delta
+		if _ultimate_skipped():  # skipping is about speed: no slow motion in it
+			_speed_left = 0.0
+			_b._clock.end_punch()
 	for i in _stamps.size():
 		if _stamps[i] < 0.0 and _clock() >= _contacts[i]:
 			_stamps[i] = _t
@@ -389,8 +401,10 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 	var target = _b.views.get(aimed_at.key) if aimed_at != null else null
 	if actor == null or not is_instance_valid(actor):
 		return
-	if (target == null or not is_instance_valid(target)) and not cue.is_opening_kind() and cue.kind != &"fx_schedule":
-		return
+	if target == null or not is_instance_valid(target):
+		target = null
+		if not (cue.is_opening_kind() or cue.kind in [&"fx_schedule", &"speed"] or cue.who == TimelineCue.Who.ACTOR):
+			return
 	match cue.kind:
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover":
 			_open(cue, ev, actor)
@@ -427,10 +441,122 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			_clip_cue(cue, ev, actor)
 		&"fx_schedule":
 			_start_schedule(cue, ev, actor, target)  # not awaited: the timeline goes on beside it
+		&"path":
+			for body in _bodies(cue, ev, idx, actor, target):
+				_send_along(cue, body, _way_to_other(body, ev, actor, target))  # not awaited either
+		&"hide", &"show":
+			if cue.kind == &"show" or not _hurried():  # a show is never dropped
+				for body in _bodies(cue, ev, idx, actor, target):
+					body.set_cue_hidden(cue.kind == &"hide")
+		&"speed":
+			if not _hurried() and _first_time(cue, idx):
+				_speed_left = seconds(cue.frames, _tl.fps)
+				_b._clock.punch(cue.amount, _speed_left)
+		&"react":
+			for body in _bodies(cue, ev, idx, actor, target):
+				_react(cue, body)
+		&"finisher":
+			pass  # not a moment of its own: the battle asks finisher() when the last blow lands
 		_:
 			if not _warned.has(cue.kind):
 				_warned[cue.kind] = true
 				push_warning("move timeline: unknown cue kind '%s', skipped" % cue.kind)
+
+
+# --- Cues on a whole body -------------------------------------------------------
+
+## True while nobody is watching closely: autoplaying fast, or after the skip button. Paths, blinks, reactions
+## and speed changes are then left out, so there is nothing to put back.
+func _hurried() -> bool:
+	return _b.fx.fast or _ultimate_skipped()
+
+
+## True the first time `cue` fires for hit `idx` of this move.
+func _first_time(cue: TimelineCue, idx: int) -> bool:
+	var key := [cue, idx]
+	if _started_once.has(key):
+		return false
+	_started_once[key] = true
+	return true
+
+
+## Whose bodies a cue acts on: the attacker (once per hit, however many enemies it lands on), the blow's
+## target, or with scope MOVE every enemy of the move.
+func _bodies(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, target: CombatantView) -> Array[CombatantView]:
+	var out: Array[CombatantView] = []
+	if cue.who == TimelineCue.Who.ACTOR:
+		if _first_time(cue, idx):
+			out.append(actor)
+	elif cue.scope == TimelineCue.Scope.MOVE:
+		for view in _enemy_views(ev):
+			out.append(view as CombatantView)
+	elif target != null and target != actor:
+		out.append(target)
+	return out
+
+
+## The direction from a body's place to the other fighter's; zero (= where the body looks) when there is none.
+func _way_to_other(body: CombatantView, ev: BattleEvent, actor: CombatantView, target: CombatantView) -> Vector3:
+	if body != actor:
+		return actor.home_position - body.home_position
+	var aimed_at := _aimed_at(ev)
+	if target == null or target == actor or aimed_at.is_party() == ev.source.is_party():
+		return Vector3.ZERO
+	return target.home_position - actor.home_position
+
+
+## Moves one body along the cue's points. The move is not over before the body is home (`_drain_hits` waits),
+## unless another path took it over.
+func _send_along(cue: TimelineCue, body: CombatantView, toward: Vector3) -> void:
+	if _hurried():
+		return
+	var path := BodyPath.parse(cue.path)
+	if not path.problems.is_empty():
+		_warn_once("path %s" % "/".join(cue.path), "path cue skipped: %s" % path.problems[0])
+		return
+	var gen := _gen
+	var id := body.follow_path(path, toward, _tl.fps)
+	_b._pending_hits += 1
+	while gen == _b._generation and is_instance_valid(body) and body.is_inside_tree() and body.is_on_path(id):
+		await get_tree().process_frame
+	if gen == _b._generation:
+		_b._pending_hits -= 1
+
+
+## How one body takes the blow. A reaction that is already held also gets its get_up after a skip.
+func _react(cue: TimelineCue, body: CombatantView) -> void:
+	if _hurried() and not body.is_reaction_held():
+		return
+	var data: BodyCueConfig = _b.config.body_cues
+	if data == null or not data.reaction_moments.has(cue.name):
+		_warn_once("react %s" % cue.name, "react cue: unknown reaction '%s', skipped" % cue.name)
+		return
+	var again := body.is_reaction_held() and cue.name in [&"light", &"heavy"]  # in the air: the launch clip once more
+	var played := body.play_reaction(cue.name)
+	var wanted := StringName(data.reaction_moments[cue.name][0])
+	if played != wanted and not again and body.has_clips():
+		_warn_once("react %s %s" % [cue.name, body.holder_id()], "react cue: %s has no '%s' clip, plays %s instead. Its skin can name one under moments" % [
+				body.holder_id(), wanted, "'%s'" % played if played != &"" else "its plain hit or idle clip"])
+
+
+func _warn_once(key: String, text: String) -> void:
+	if not _warned.has(key):
+		_warned[key] = true
+		push_warning("move timeline: %s" % text)
+
+
+## Every body at its place, visible and out of a held reaction: the move is over or broken off.
+func settle_bodies() -> void:
+	if _b == null or _b.get("views") == null:
+		return
+	for view in _b.views.values():
+		if is_instance_valid(view) and view is CombatantView:
+			view.end_body_cues()
+
+
+## The finisher the playing timeline chose for the last hit of `ev`'s ultimate, empty = the usual impact frame.
+func finisher(ev: BattleEvent) -> StringName:
+	return _tl.finisher() if handles(ev) else &""
 
 
 func _new_schedule_player() -> FxSchedulePlayer:

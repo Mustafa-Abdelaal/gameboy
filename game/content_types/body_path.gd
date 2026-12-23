@@ -1,0 +1,119 @@
+class_name BodyPath
+extends RefCounted
+## The way a `path` cue moves one body (TimelineCue.path), read from its text lines. One line is one point:
+##   "<frame> <direction> <metres> [<direction> <metres> ...] [<ease>]"   or   "<frame> home [<ease>]"
+## e.g. "6 up 1.1 away 0.4 rise". Frames count from the cue's own frame. The metres are measured from the
+## body's own place, so every point stands alone: a direction that is left out is 0. The body starts from
+## where it is now. The last point must be home. The ease says how it gets to this point from the one before.
+
+## Direction words -> x = to the right of the way to the other fighter, y = up, z = toward the other fighter.
+const DIRECTIONS := {
+	&"right": Vector3.RIGHT,
+	&"left": Vector3.LEFT,
+	&"up": Vector3.UP,
+	&"down": Vector3.DOWN,
+	&"toward": Vector3.BACK,
+	&"away": Vector3.FORWARD,
+}
+const HOME := &"home"
+## linear: steady. in: starts slowly. out: ends slowly. in_out: both. rise: thrown up, the height slows down
+## like a ball, sideways stays steady. fall: the height speeds up, sideways stays steady. cut: waits, then
+## stands there at once on that frame (a blink).
+const EASES: Array[StringName] = [&"linear", &"in", &"out", &"in_out", &"rise", &"fall", &"cut"]
+
+var frames := PackedInt32Array()
+var points := PackedVector3Array()
+var eases: Array[StringName] = []
+## What is wrong with the lines, one plain sentence each. A path with problems is not played.
+var problems := PackedStringArray()
+
+
+static func parse(lines: PackedStringArray) -> BodyPath:
+	var path := BodyPath.new()
+	if lines.is_empty():
+		path.problems.append("the path has no points: write one line per point, like \"6 up 1.1 rise\" and last \"40 home\"")
+	for line in lines:
+		path._read(line)
+	if path.problems.is_empty() and path.points[-1] != Vector3.ZERO:
+		path.problems.append("the path does not end at home: the last line must be \"<frame> home\", not \"%s\"" % lines[-1])
+	return path
+
+
+func last_frame() -> int:
+	return frames[-1] if not frames.is_empty() else 0
+
+
+## Where the body is at `frame`, when it stood at `from` at frame 0 (x right, y up, z toward; metres).
+func at(frame: float, from: Vector3) -> Vector3:
+	var before := from
+	var before_frame := 0
+	for i in frames.size():
+		if frame < frames[i]:
+			var k := clampf((frame - before_frame) / float(frames[i] - before_frame), 0.0, 1.0)
+			return _between(before, points[i], k, eases[i])
+		before = points[i]
+		before_frame = frames[i]
+	return before
+
+
+## True when a `cut` point lies after `from_frame` and not after `to_frame`: the body jumped.
+func jumps_between(from_frame: float, to_frame: float) -> bool:
+	for i in frames.size():
+		if eases[i] == &"cut" and frames[i] > from_frame and frames[i] <= to_frame:
+			return true
+	return false
+
+
+static func _between(a: Vector3, b: Vector3, k: float, ease_name: StringName) -> Vector3:
+	var speeding := k * k
+	var slowing := 1.0 - (1.0 - k) * (1.0 - k)
+	match ease_name:
+		&"in":
+			return a.lerp(b, speeding)
+		&"out":
+			return a.lerp(b, slowing)
+		&"in_out":
+			return a.lerp(b, smoothstep(0.0, 1.0, k))
+		&"cut":
+			return a
+		&"rise", &"fall":
+			var out := a.lerp(b, k)
+			out.y = lerpf(a.y, b.y, slowing if ease_name == &"rise" else speeding)
+			return out
+	return a.lerp(b, k)
+
+
+func _read(line: String) -> void:
+	var words := line.strip_edges().split(" ", false)
+	if words.is_empty() or not words[0].is_valid_int():
+		problems.append("path line \"%s\" must start with a whole frame number, like \"6 up 1.1\"" % line)
+		return
+	var frame := words[0].to_int()
+	if frame < 0 or (not frames.is_empty() and frame <= frames[-1]):
+		problems.append("path line \"%s\": the frames must count upwards from 0" % line)
+	var ease_name := &"linear"
+	var last := words.size()
+	if EASES.has(StringName(words[-1])):
+		ease_name = StringName(words[-1])
+		last -= 1
+	var point := Vector3.ZERO
+	var i := 1
+	if last == 1:
+		problems.append("path line \"%s\" says no place: add \"home\" or a direction and metres" % line)
+	elif StringName(words[1]) == HOME:
+		i += 1
+		if i < last:
+			problems.append("path line \"%s\": after home only an ease may follow (%s)" % [line, ", ".join(EASES)])
+	else:
+		while i < last:
+			if not DIRECTIONS.has(StringName(words[i])):
+				problems.append("path line \"%s\": unknown word '%s' (directions: %s; eases, at the end of the line: %s)" % [line, words[i], ", ".join(DIRECTIONS.keys()), ", ".join(EASES)])
+				break
+			if i + 1 >= last or not words[i + 1].is_valid_float() or words[i + 1].to_float() < 0.0:
+				problems.append("path line \"%s\": '%s' needs a number of metres after it, 0 or more" % [line, words[i]])
+				break
+			point += DIRECTIONS[StringName(words[i])] * words[i + 1].to_float()
+			i += 1 + 1
+	frames.append(frame)
+	points.append(point)
+	eases.append(ease_name)

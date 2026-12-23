@@ -572,10 +572,11 @@ func _glob(style: EffectStyle, from: Vector3, to: Vector3) -> void:
 
 ## Asks FlashLimiter for a large flash that is on screen for `seconds` of game time. False: don't show it.
 ## Everything asked for in the same frame is one flash, and it ends with its longest layer.
-func _claim_flash(seconds: float) -> bool:
+## `finisher` = an ultimate's last hit, which may use the room FlashLimiter keeps for it.
+func _claim_flash(seconds: float, finisher := false) -> bool:
 	if _warming or _layers_off or not SaveStore.flashes_on():
 		return false
-	if not FlashLimiter.begin(self, _config.feedback.flash_min_gap if _config != null and _config.feedback != null else 0.0):
+	if not FlashLimiter.begin(self, _config.feedback.flash_min_gap if _config != null and _config.feedback != null else 0.0, finisher):
 		return false
 	_open_flashes += 1
 	create_tween().tween_callback(_flash_layer_over).set_delay(seconds)
@@ -603,6 +604,24 @@ func _flash_screen(color: Color, time: float) -> void:
 	_flash_rect.color = color
 	_flash_tween = create_tween()
 	_flash_tween.tween_property(_flash_rect, "color:a", 0.0, time)
+
+
+## The white-gold flash of an ultimate's last hit (a `finisher` cue), instead of the impact frame. Like every
+## large flash it asks FlashLimiter first; refused, or with flashes switched off, nothing is shown.
+func finisher_flash() -> void:
+	var look: BodyCueConfig = _config.body_cues if _config != null else null
+	if _flash_rect == null or look == null:
+		return
+	var hold := float(look.finisher_hold_frames) / FeedbackLibrary.FPS
+	var fade := float(look.finisher_fade_frames) / FeedbackLibrary.FPS
+	if not _claim_flash(hold + fade, true):
+		return
+	if _flash_tween != null:
+		_flash_tween.kill()
+	_flash_rect.color = look.finisher_white
+	_flash_tween = create_tween()
+	_flash_tween.tween_property(_flash_rect, "color", look.finisher_gold, hold)
+	_flash_tween.tween_property(_flash_rect, "color:a", 0.0, fade)
 
 
 ## An impact frame takes the whole screen: the dim and the speed lines hide until it ends.

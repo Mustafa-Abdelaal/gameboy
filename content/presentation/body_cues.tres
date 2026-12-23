@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BodyCueConfig" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_cue_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+path_max_height = 4.0
+path_max_sideways = 8.0
+path_max_frames = 240
+shadow_shrink_height = 3.0
+shadow_smallest = 0.45
+speed_min = 0.05
+speed_max = 2.0
+speed_max_frames = 60
+reaction_moments = Dictionary[StringName, PackedStringArray]({
+&"light": PackedStringArray("light_hit"),
+&"heavy": PackedStringArray("heavy_hit", "light_hit"),
+&"launch": PackedStringArray("launch", "heavy_hit", "light_hit"),
+&"knockdown": PackedStringArray("knockdown", "stagger_start", "heavy_hit"),
+&"get_up": PackedStringArray("get_up", "stagger_recover")
+})
+reaction_loops = Dictionary[StringName, PackedStringArray]({
+&"knockdown": PackedStringArray("knockdown_loop", "stagger_loop")
+})
+hold_share = 0.45
+hold_rate = 0.12
+react_keep_seconds = 0.25
+finisher_white = Color(1, 0.98, 0.9, 0.9)
+finisher_gold = Color(1, 0.8, 0.36, 0.75)
+finisher_hold_frames = 3
+finisher_fade_frames = 9

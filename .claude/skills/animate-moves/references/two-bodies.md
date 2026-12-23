@@ -4,9 +4,17 @@ For moves where the enemy does more than flinch, or the hero leaves the ground. 
 a **name** from these tables and writes it first in the row: `E | 0>12 | launch | H_LAUNCH_HIGH: ...`.
 In an `A` row the name starts the pose sentence.
 
-**Building it (animate-moves):** the game cannot yet move a body along a curve, or hide the hero. So
-every row with a name from this page is reported as `needs game code: <name>, frames <a>><b>`. Skip that
-only when a page in `docs/animation/` says that name works. Still animate the hero's own poses, in place.
+**Building it (animate-moves):** the game can now move either body along a curve, hide and show it, and
+pick the enemy's reaction. These are lines in the move's timeline: `path`, `hide`, `show` and `react`. Copy them
+from `docs/animation/cinematic-build-list.md`, "How to use the finished ones". Three things to convert:
+- Frames here are 60 a second, a timeline's are 30: halve them.
+- Heights and distances here are in BH: times 2 gives metres. A path takes metres.
+- Every path ends with `"<frame> home"`, also after `L_BOUNCE` or `lie`.
+
+Example, `H_LAUNCH_HIGH` on the enemy: `path = PackedStringArray("6 up 1.8 away 0.5 rise", "26 up 1.7 away 0.5",
+"32 away 0.5 fall", "56 home in_out")`, with `react` `launch` at frame 0 and `get_up` at frame 32.
+Still `needs game code`: a body that tips over (the "Body tips" column) without a clip that does it. No skin has a
+launch clip yet, so the enemy flies in its heavy-hit pose. Still animate the hero's own poses, in place.
 
 Nothing here was watched in our game. Numbers come from our Star Rail minion clips, except those marked
 (untested): guesses, or read by eye from anime. BH = the victim's standing height, about 2 m.
