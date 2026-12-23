@@ -33,6 +33,26 @@ character off screen or text overlapping. Visual changes need one visual-qa stil
 - Run one file: `tools/test.sh res://tests/unit/test_smoke.gd`.
 - Balance simulator (headless, not in verify.sh): `tools/balance_sim.sh --mode=endless|run --runs=N --seed=S [--difficulty=short] [--max-waves=30]` plays many bot battles and prints win/wave stats.
 
+## Running the tests in parts
+
+`tools/test.sh` with no argument runs the test files in up to 4 Godot processes at the same time
+(`tools/test_parallel.py`). With a folder or file it runs one process, as before. On this PC on 23 Dec
+2026 a full run took 7 to 9 minutes in 2 parts, against 14 in one process. After adding a new
+`class_name`, run `tools/godot.sh import` first (`tools/verify.sh` does).
+
+- **Number of parts:** as many as the free memory holds (WSL keeps 3000 MB, Windows 1500 MB),
+  at least 1. A split that needs no more memory than one process would is always allowed.
+  `TEST_PARTS=2 tools/test.sh` forces it. `tools/test_parallel.py --dry-run` shows
+  the parts without starting Godot.
+- **Kept apart:** each part has its own report folder and its own `user://` folder (the game's
+  private data folder; it starts as a copy of yours, so tests never write to your real saves).
+- **Run alone, after the parts:** the two files that rewrite a committed file while they run
+  (the `SOLO` list in the script). A new test that does this must be added there.
+- **Nothing goes missing:** the run fails if any test file or `test_*` function on disk has no
+  result, or if a part crashes or passes its time limit.
+- Times and the memory one part needs are measured on each run and saved in
+  `reports/parallel/timings.json`, next to each part's `godot.log`.
+
 ## Why GdUnit4 (and its version)
 GdUnit4 6.2.3, the newest release, officially lists Godot up to 4.7.1. It was tried on
 Godot 4.8-stable on 11 Dec 2026: tests ran headless, a failing test gave exit code 100 and

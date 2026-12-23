@@ -2,8 +2,9 @@
 # Runs the GdUnit4 test suite headless. Exits non-zero if any test fails.
 #
 # Usage:
-#   tools/test.sh                      run everything under res://tests
-#   tools/test.sh res://tests/unit     run one folder or one test file
+#   tools/test.sh                      run everything under res://tests, in a few Godot
+#                                      processes at once (tools/test_parallel.py)
+#   tools/test.sh res://tests/unit     run one folder or one test file, in one process
 #
 # GdUnit4 exit codes: 0 pass, 100 test failures, 101 warnings (orphan nodes
 # or flaky tests, counted as a failure here), 105 a test script has errors.
@@ -11,7 +12,8 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-TARGET="${1:-res://tests}"
+[[ $# -eq 0 ]] && exec python3 "$ROOT/tools/test_parallel.py"
+TARGET="$1"
 # Not using -d (debug): with a parse error it would drop into an interactive
 # `debug>` prompt and hang. Without it, GdUnit4 reports exit code 105 instead.
 # The full output goes to a log file. A passing run prints only the summary lines; a failing

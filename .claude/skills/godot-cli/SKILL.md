@@ -35,7 +35,8 @@ The script must `extends SceneTree`, do its work in `_initialize()`, and call `q
 - `tools/verify.sh`: import, load every script and scene, content validation, tests. Prints a
   PASS/FAIL line per step and `RESULT: PASSED` or `RESULT: FAILED` (exit 1). On failure it prints
   that step's full output. Each step has a 600 s time limit (`VERIFY_STEP_TIMEOUT` to change).
-- `tools/test.sh [res://tests/... ]`: GdUnit4 only. Exit codes: 0 pass, 100 test failures,
+- `tools/test.sh [res://tests/... ]`: GdUnit4 only. With no argument it runs the files in a few
+  Godot processes at once (docs/testing.md, "Running the tests in parts"). Exit codes: 0 pass, 100 test failures,
   101 warnings (orphan nodes or flaky tests), 105 a test script has errors. Reports go to
   `reports/` (git-ignored).
 

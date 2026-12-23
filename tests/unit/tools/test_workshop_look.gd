@@ -9,6 +9,12 @@ func _look() -> WorkshopLook:
 	return load(LOOK_PATH) as WorkshopLook
 
 
+## A copy a test may break. Deep, because a plain duplicate() shares the lists with the loaded file, and
+## every later test file in the same run would see the broken data.
+func _copy() -> WorkshopLook:
+	return _look().duplicate(true) as WorkshopLook
+
+
 func test_the_shipped_data_is_valid() -> void:
 	assert_array(_look().validate()).is_empty()
 
@@ -46,13 +52,13 @@ func test_source_parts_are_split_at_the_colon() -> void:
 
 
 func test_unequal_lists_are_reported() -> void:
-	var look := _look().duplicate() as WorkshopLook
+	var look := _copy()
 	look.moment_labels = PackedStringArray(["only one"])
 	assert_bool(look.validate().any(func(m: String) -> bool: return m.contains("same length"))).is_true()
 
 
 func test_a_bad_source_and_a_duplicate_moment_are_named() -> void:
-	var look := _look().duplicate() as WorkshopLook
+	var look := _copy()
 	look.moment_sources[0] = "skin:not_a_moment"
 	look.moment_sources[1] = "board:nothing"
 	look.moment_sources[2] = "elsewhere:idle"
@@ -65,7 +71,7 @@ func test_a_bad_source_and_a_duplicate_moment_are_named() -> void:
 
 
 func test_a_missing_mark_and_an_invisible_colour_are_named() -> void:
-	var look := _look().duplicate() as WorkshopLook
+	var look := _copy()
 	look.mark_ids.assign([&"own", &"borrowed", &"same", &"missing"])
 	look.mark_labels = PackedStringArray(["a", "b", "c", "d"])
 	look.mark_hints = PackedStringArray(["a", "b", "c", "d"])
@@ -76,6 +82,6 @@ func test_a_missing_mark_and_an_invisible_colour_are_named() -> void:
 
 
 func test_speed_range_mistakes_are_named() -> void:
-	var look := _look().duplicate() as WorkshopLook
+	var look := _copy()
 	look.speed_start = look.speed_max + 1.0
 	assert_bool(look.validate().any(func(m: String) -> bool: return m.contains("speed_start"))).is_true()
