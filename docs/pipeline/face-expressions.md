@@ -12,6 +12,9 @@ Welt's face moves (Alice's too, by face shapes, see below): a blink that runs by
   `blink`). Rebuild: `tools/anim/face_import.sh` (reads `pipeline/welt/face_clips.json`).
 - `content/presentation/face_expressions.tres` (`FaceExpressions`, one `FaceSet` per skin id): which expression plays on
   which moment, hold times, blink range. Classes in `game/content_types/`, checks in `FaceSet.validate()`.
+- A move can set a face itself with the `face` cue (how: `docs/animation/cinematic-build-list.md`). `words` in the same
+  file maps a word of the move forms to an expression of that character; `eyes_shut` lists the expressions during which
+  the blink rests, because the eyes are already closed.
 - `game/battle/face_player.gd` (`FacePlayer`): two manual AnimationPlayers beside the body one (expression layer, and
   a blink layer on the eyelid bones). The body clips also key face bones and rewrite them every frame, so the view
   must tick the face right after the body clip advanced.

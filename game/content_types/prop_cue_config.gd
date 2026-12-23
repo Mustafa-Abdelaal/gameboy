@@ -1,0 +1,103 @@
+class_name PropCueConfig
+extends Resource
+## How the thing of a `prop` cue (a spark, an orb, a bomb: TimelineCue, PropPath) is held, flies, turns and
+## vanishes, and the limits of its numbers: content/presentation/prop_cues.tres. Look and timing only, never rules.
+##
+## A thing is a scene in SCENES, 1 m wide around its own middle, its front to +Z (it faces the target). When it
+## has an AnimationPlayer with a clip named like a verb (`open`, `burst`), that clip plays, stretched over the line.
+
+const SCENES := "res://content/presentation/props"
+
+@export_group("Hands")
+## The bone of each hand, and the first bone of its middle finger: the first of the list the body has.
+@export var right_hand_bones: Array[StringName] = []
+@export var right_finger_bones: Array[StringName] = []
+@export var left_hand_bones: Array[StringName] = []
+@export var left_finger_bones: Array[StringName] = []
+## How far from the hand bone, along the fingers, a held thing's middle is: metres, plus this share of its size.
+@export var hand_reach: float
+@export var hand_size_share: float
+@export_group("Places")
+## above_target: metres over the top of the target's head.
+@export var above_height: float
+## around_target: this share of the target's height.
+@export var around_share: float
+## floor: metres above the ground.
+@export var floor_height: float
+## behind_hero: metres behind the attacker's back, and up.
+@export var behind_distance: float
+@export var behind_height: float
+@export_group("Moves")
+## Way of a flight -> how far it rises above the straight line, in metres.
+@export var arc_heights: Dictionary[StringName, float] = {}
+## Verb -> turns a second. A verb that is not listed does not turn.
+@export var spin_turns: Dictionary[StringName, float] = {}
+## rattle: how far it shakes at the start and at the end of the line (metres), and how many shakes a second.
+@export var rattle_from: float
+@export var rattle_to: float
+@export var rattle_rate: float
+## How a size changes over its line: 1 = steady, below 1 = quickly first.
+@export var size_curve: float
+## The verbs during which it also turns see-through.
+@export var fading_verbs: Array[StringName] = []
+## Verb -> how many frames it lasts when it is the last line.
+@export var last_frames: Dictionary[StringName, int] = {}
+## An ultimate's dash may arrive later than planned: the thing waits this many frames for the blow, then goes on
+## without it (a heal has no blow).
+@export var late_frames: int
+@export_group("Limits")
+@export var max_size: float
+@export var max_frames: int
+
+
+## The scene of thing `prop` in the hands of `owner` (a character's or enemy's id): its own, else the shared one,
+## empty when there is neither.
+static func scene_path(prop: StringName, owner: StringName, dir := SCENES) -> String:
+	for path: String in ["%s/%s_%s.tscn" % [dir, owner, prop], "%s/%s.tscn" % [dir, prop]]:
+		if ResourceLoader.exists(path):
+			return path
+	return ""
+
+
+## Errors, one sentence each.
+func validate() -> PackedStringArray:
+	var out := PackedStringArray()
+	for bones in [right_hand_bones, right_finger_bones, left_hand_bones, left_finger_bones]:
+		if bones.is_empty():
+			out.append("prop cues: each hand needs its hand bones and finger bones")
+	if hand_reach < 0.0 or hand_size_share < 0.0 or above_height < 0.0 or floor_height < 0.0 or behind_distance < 0.0 or behind_height < 0.0:
+		out.append("prop cues: the distances from hands, floor and bodies must not be negative")
+	if around_share <= 0.0 or around_share > 1.0:
+		out.append("prop cues: around_share must be above 0 and at most 1")
+	for way in PropPath.WAYS:
+		if arc_heights.get(way, -1.0) < 0.0:
+			out.append("prop cues: arc_heights needs a height of 0 or more for '%s'" % way)
+	for verb in PropPath.VERBS:
+		if last_frames.get(verb, 0) <= 0:
+			out.append("prop cues: last_frames needs a number above 0 for '%s'" % verb)
+	for verb: StringName in spin_turns.keys() + last_frames.keys() + fading_verbs:
+		if not verb in PropPath.VERBS:
+			out.append("prop cues: unknown verb '%s' (known: %s)" % [verb, ", ".join(PropPath.VERBS)])
+	if rattle_from < 0.0 or rattle_to < 0.0 or rattle_rate <= 0.0 or size_curve <= 0.0:
+		out.append("prop cues: the rattle must not be negative, rattle_rate and size_curve must be above 0")
+	if late_frames < 0 or max_size <= 0.0 or max_frames <= 0:
+		out.append("prop cues: late_frames must not be negative, max_size and max_frames must be above 0")
+	return out
+
+
+## What is wrong with one cue's numbers, plain sentences (its shape is MoveTimeline.validate's job).
+func cue_problems(cue: TimelineCue) -> PackedStringArray:
+	var out := PackedStringArray()
+	if cue.kind != &"prop":
+		return out
+	var path := PropPath.parse(cue.path)
+	if not path.problems.is_empty():
+		return out
+	var where := "cue prop %s at frame %d" % [cue.name, cue.frame]
+	for i in path.frames.size():
+		if maxf(path.sizes_from[i], path.sizes_to[i]) > max_size:
+			out.append("%s is too big in its line at frame %s: at most %s m" % [where, path.frames[i], max_size])
+	var length := path.end_of(path.frames.size() - 1, last_frames) - path.frames[0]
+	if length > max_frames:
+		out.append("%s lasts %s frames, more than the %d allowed" % [where, length, max_frames])
+	return out

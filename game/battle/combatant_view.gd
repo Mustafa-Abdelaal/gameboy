@@ -1325,6 +1325,17 @@ func is_cue_hidden() -> bool:
 	return _cue_hidden
 
 
+## A face cue: this expression stays until the next one, release_face(), a hit on this body or its defeat.
+## False when its face has none for the word; a body without a moving face just keeps the one it has.
+func hold_face(word: StringName) -> bool:
+	return _face == null or _face.hold(word)
+
+
+func release_face() -> void:
+	if _face != null:
+		_face.release()
+
+
 ## A react cue: the body takes the blow the way `reaction` says (BodyCueConfig.REACTIONS). A launch or a
 ## knockdown is held, drifting on slowly, until get_up. In the air light and heavy kick the launch clip again.
 ## A body in a real stagger only flinches, and a boss keeps its wind-up. Returns the skin moment that played:
@@ -1406,6 +1417,7 @@ func _drop_reaction() -> void:
 ## The move is over or broken off: the body is at its place, visible, and out of a held reaction. Does nothing
 ## to a body no cue touched.
 func end_body_cues() -> void:
+	release_face()
 	_path = null
 	if _path_offset != Vector3.ZERO:
 		_set_path_offset(Vector3.ZERO)

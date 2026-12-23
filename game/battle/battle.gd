@@ -430,6 +430,7 @@ func _process(_delta: float) -> void:
 			raise = config.back_tag_lift + (unit.slot % 2) * config.back_tag_stagger  # tune-ok
 		elif not unit.is_party():
 			raise = _hud.enemy_tag_lift
+		statuses[key].set_cue_hidden(views[key].is_cue_hidden())
 		statuses[key].follow(_camera.unproject_position(views[key].status_anchor()) - Vector2(0, raise))
 	_separate_tags()
 	_update_target_marks()
@@ -441,7 +442,7 @@ func _separate_tags() -> void:
 	var tags: Array[UnitStatus] = []
 	for key: String in statuses:
 		var tag: UnitStatus = statuses[key]
-		if tag.visible and tag.modulate.a > 0.01 and tag.get_combined_minimum_size().y > 1.0:  # tune-ok
+		if tag.visible and not tag.is_cue_hidden() and tag.modulate.a > 0.01 and tag.get_combined_minimum_size().y > 1.0:  # tune-ok
 			tags.append(tag)
 	tags.sort_custom(func(a: UnitStatus, b: UnitStatus) -> bool: return a.position.y + a.size.y > b.position.y + b.size.y)
 	var placed: Array[UnitStatus] = []

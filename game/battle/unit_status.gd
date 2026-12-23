@@ -102,6 +102,15 @@ func play_defeat() -> void:
 	create_tween().tween_property(self, "modulate:a", 0.0, _config.defeat_duration)
 
 
+## Hides the whole tag while a cue hides its body. Not `visible` or `modulate`: the stage and the fades own those.
+func set_cue_hidden(on: bool) -> void:
+	visibility_layer = 0 if on else 1
+
+
+func is_cue_hidden() -> bool:
+	return visibility_layer == 0
+
+
 ## Places the widget so its bottom middle sits on `screen_point`.
 func follow(screen_point: Vector2) -> void:
 	position = screen_point - Vector2(size.x / 2.0, size.y)  # tune-ok

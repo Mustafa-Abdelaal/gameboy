@@ -23,6 +23,7 @@ var _current: StringName = &""
 var _hold_left := -1.0   # seconds until the face returns to idle; below 0 = no limit
 var _blink_left := 0.0   # seconds until the next blink
 var _rng := RandomNumberGenerator.new()
+var _held := false  # a `face` cue chose the expression: it stays until the next cue, release(), a hit or a defeat
 
 
 ## Builds the face player for `skin_id` on `model` (the character scene the view added), or returns
@@ -71,10 +72,33 @@ func _make_player(player_name: String, body: AnimationPlayer) -> AnimationPlayer
 func on_moment(moment: StringName) -> void:
 	if _set == null:
 		return
+	if _held:
+		if moment != &"hit" and moment != &"defeat":
+			return
+		_held = false
 	if moment == &"idle":
 		set_expression(_set.idle)
 	elif _set.moments.has(moment):
 		set_expression(StringName(_set.moments[moment]))
+
+
+## A `face` cue: this expression (its own name or a word of FaceSet.words) from now on. False when the face
+## has none for it; then nothing changes.
+func hold(word: StringName) -> bool:
+	var id := _set.expression_for(word) if _set != null else &""
+	if id == &"":
+		return false
+	set_expression(id)
+	_held = true
+	return true
+
+
+## The battle's own faces take over again. Does nothing when no cue holds the face.
+func release() -> void:
+	if not _held:
+		return
+	_held = false
+	set_expression(_set.idle)
 
 
 ## Plays one expression now (`instant` skips the fade). It stays until the next moment, or for its
@@ -101,7 +125,7 @@ func current_expression() -> StringName:
 func tick(dt: float) -> void:
 	if _set == null or dt <= 0.0:
 		return
-	if _hold_left >= 0.0:
+	if _hold_left >= 0.0 and not _held:
 		_hold_left -= dt
 		if _hold_left < 0.0 and _current != _set.idle:
 			set_expression(_set.idle)
@@ -119,7 +143,8 @@ func _tick_blink(dt: float) -> void:
 	if _blink.is_playing():
 		_blink.advance(dt)
 		return
-	if not _set.blink_in.has(_current):
+	var may_blink := not _set.eyes_shut.has(_current) if _held else _set.blink_in.has(_current)
+	if not may_blink:
 		_blink_left = _next_blink_wait()
 		return
 	_blink_left -= dt

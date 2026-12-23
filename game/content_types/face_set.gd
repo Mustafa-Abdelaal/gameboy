@@ -25,6 +25,27 @@ extends Resource
 @export var blink_max_seconds: float = 5.0  # tune-ok
 ## The expressions the character blinks in (eyes shut or squeezed already: no blink).
 @export var blink_in: Array[StringName] = []
+## Words of the move forms -> the expression of this character that shows them (wide_smile -> big_grin). A `face`
+## cue takes these words and the expressions' own names. A word it has nothing for is left out: the validator says so.
+@export var words: Dictionary[StringName, StringName] = {}
+## Expressions with the eyes shut or squeezed. A `face` cue keeps the blink running in every other one.
+@export var eyes_shut: Array[StringName] = []
+
+
+## The expression that shows `word` (an expression's own name or one of `words`), empty when this face has none.
+func expression_for(word: StringName) -> StringName:
+	if library != null and library.has_animation(word) and word != blink_clip:
+		return word
+	return words.get(word, &"")
+
+
+## What a `face` cue may ask for, for a message.
+func known_words() -> String:
+	var own := PackedStringArray()
+	for id in library.get_animation_list():
+		if id != blink_clip:
+			own.append(id)
+	return ", ".join(own) + (" (also understood: %s)" % ", ".join(words.keys()) if not words.is_empty() else "")
 
 
 func validate() -> Array[String]:
@@ -57,4 +78,10 @@ func validate() -> Array[String]:
 	for id in blink_in:
 		if not library.has_animation(id):
 			out.append("%s: blink_in names '%s', which is not in the library" % [who, id])
+	for word in words:
+		if not library.has_animation(words[word]):
+			out.append("%s: the word '%s' shows '%s', which is not in the library" % [who, word, words[word]])
+	for id in eyes_shut:
+		if not library.has_animation(id):
+			out.append("%s: eyes_shut names '%s', which is not in the library" % [who, id])
 	return out

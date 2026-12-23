@@ -32,7 +32,7 @@ Entries 1, 2 and 6, plus the owner's answer above, are enough for the grey versi
 | 3 | **White-gold flash instead of the impact drawing** | the game always shows the hard black and white drawing on an ultimate's last hit; her text wants a flash. The flash must pass through `flash_limiter.gd`, which protects players with epilepsy and stays unchanged | `game/battle/battle.gd` (`_wants_impact`), `cue_player.gd` | small | **done** |
 | 4 | **Enemy path cue**: thrown back 3 m, skid, walk back | without it the biggest hit in the game moves nobody | same as 1, for the targets | medium | **done** |
 | 5 | **Dark stage and hidden arena between two chosen frames** | the real arena must snap back at frame 68; today both last the whole move | `game/battle/takeover_stage.gd`, `game/content_types/ultimate_takeover.gd`, `game/battle/fx_schedule_player.gd` | medium | open |
-| 6 | **Her smile and narrowed eyes** | the first shot is nothing but her face. Her model has face sliders; the game's face player cannot move those | `game/battle/face_player.gd`, `content/presentation/face_expressions.tres` | medium | open |
+| 6 | **Her smile and narrowed eyes** | the first shot is nothing but her face. Done with the `face` cue: any expression of her face library at any frame | `game/battle/face_player.gd`, `content/presentation/face_expressions.tres` | medium | **done** |
 | 7 | **Storybook arena**: folding walls, book sky with stars and gold cracks, shatter | this is the idea of the move | `assets/effects/alice/ult_storybook.tscn` and its script | large | open |
 | 8 | **Wax seal star** | the thing that hits | `assets/effects/alice/ult_seal.tscn` | small | open |
 | 9 | **Big grimoire and turning halo** | her outline in the first shot; the small book exists (`content/presentation/alice_grimoire_look.tres`) | `assets/effects/alice/ult_grimoire.tscn` | medium | open |
@@ -56,7 +56,7 @@ the shots after the grey version, no art was wasted.
 | 17 | **Camera follows a chosen body part or the enemy in flight** | today it can only follow the hero's head | `camera_director.gd` | medium | open |
 | 18 | **Impact drawing at a chosen frame** and for a chosen length | lets it sit before or after the hit | `game/battle/impact_frame.gd`, `cue_player.gd` | small | open |
 | 19 | **Finger curls**: pointing, open, fist as a layer over any clip | hands fill the picture in close shots | `combatant_view.gd` | medium | open |
-| 20 | **Prop cue with a path**: appear, float, fly, break | today every moving prop needs its own animated scene | new part beside `fx_schedule_player.gd` | medium | open |
+| 20 | **Prop cue with a path**: appear, float, fly, break | done with the `prop` cue: the scene is only the thing, its cue lines move it | `game/battle/prop_player.gd` | medium | **done** |
 | 21 | **Empty world**: any hero's fight in a coloured void with lines | a cheap version of Alice's own world | `takeover_stage.gd` | medium | open |
 | 22 | **Choose who is seen in each shot** | hides allies or enemies who stand in the way | `cue_player.gd`, `combatant_view.gd` | small | open |
 | 23 | **Camera ease that starts slowly and ends fast** | the crash toward a face; today a cut does that job | `camera_key.gd`, `camera_director.gd` | small | open |
@@ -83,7 +83,8 @@ A timeline file is `content/presentation/timelines/<name>.tres`. Each block belo
 - In an ultimate, a cue with `scope = 0` belongs to the opening, so its frame is below 0.
 - Check with `tools/verify.sh`, or only the data: `tools/godot.sh headless -s res://tools/validate_content.gd`.
   It says in plain words what is wrong.
-- The highest, furthest and longest allowed values are in `content/presentation/body_cues.tres`.
+- The highest, furthest and longest allowed values are in `content/presentation/body_cues.tres`, for `prop` in
+  `prop_cues.tres` beside it.
 
 ### Move a body: path
 
@@ -197,3 +198,46 @@ kind = &"finisher"
 scope = 2
 name = &"white_gold"
 ```
+
+### Her face: face
+
+The attacker shows the expression `name` until the next `face` cue. At the end of the move, on a skip or when she is
+hit, the normal battle faces take over again. She keeps blinking.
+- Names: the expressions of the character's face library, or a word of the move forms that `words` in
+  `content/presentation/face_expressions.tres` maps to one (`wide_smile` is Alice's `delighted`).
+- A wrong name: the validator lists the names that character has. In the game her face stays as it is.
+```
+[sub_resource type="Resource" id="smile"]
+script = ExtResource("3")
+frame = -14
+kind = &"face"
+scope = 0
+name = &"half_smile"
+```
+
+### A thing in her hand that flies: prop
+
+One cue per thing, one text line per moment: `"<frame> <verb> <where> <size from> [<size to>]"`.
+- **Here the frame counts from the hit**, like the cue's own `frame` (not from the cue, as in `path`), and `.5` is
+  allowed. The first line belongs to the cue's own frame. Sizes are metres.
+- Verbs: `appear`, `grow`, `rattle`, `spin`, `held`, `fly`, `open`, `hover`, `lock`, `burst`, `fade`.
+- Places: `R_hand`, `L_hand`, `between_hands`, `above_target`, `around_target`, `on_target`, `floor`, `behind_hero`.
+  `on_target` is the spot on the chest where the ready-made effects hit (`chest_share` in `fx_picks.tres`).
+- `fly` takes a way instead of a place: `low_arc`, `high_arc` or `straight`. It starts where the line before was and
+  lands where the next line is, on that line's frame. So a next line at frame 0 lands exactly on the blow.
+- The thing is the scene `content/presentation/props/<character>_<name>.tscn`, or `<name>.tscn` for everybody. Build
+  it about 1 m big: the cue sets the size. Without a scene the validator notes it and the move plays on without it.
+- A hit-stop (the short freeze on a blow) also holds what is in a hand; a flying thing goes on.
+- Hand bones, arc heights, turning speeds and how long a last line lasts: `content/presentation/prop_cues.tres`.
+- A thing with its own shader fades only if that shader has `instance uniform float fade` (see `paper_prop.gdshader`).
+- In an ultimate with a dash (`travel`), the `prop` and `face` cues of the opening must come before the dash.
+```
+[sub_resource type="Resource" id="spark"]
+script = ExtResource("3")
+frame = -11
+kind = &"prop"
+scope = 0
+name = &"spark"
+path = PackedStringArray("-11.5 appear R_hand 0.03 0.12", "-7 fly low_arc 0.15", "0 burst on_target 0.15 0")
+```
+Both blocks in Alice's basic attack: `docs/art/moves/alice_face_and_spark.png`.

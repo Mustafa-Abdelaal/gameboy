@@ -15,7 +15,8 @@ enum Scope {
 ## The kinds CuePlayer can run. Anything else is skipped with one warning (validator: a warning too).
 const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off", &"tell",
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip", &"fx_schedule",
-		&"path", &"speed", &"hide", &"show", &"react", &"finisher"]
+		&"path", &"speed", &"hide", &"show", &"react", &"finisher",
+		&"face", &"prop"]
 
 ## The kinds that make up an ultimate's opening. They need no target, and only the opening of a timeline
 ## with `hits_in_turn` plays them.
@@ -54,6 +55,8 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## the skin links a recorded camera to that clip (SkinData.clip_cameras) the camera follows it frame by frame and
 ## the camera_move cues wait until it is over.
 ## React: how the target takes the blow, one of BodyCueConfig.REACTIONS. Finisher: one of FINISHERS.
+## Face: the attacker's expression from now on, one of its own or a word of the move forms (FaceSet.words).
+## Prop: the thing to show, a scene in PropCueConfig.SCENES named <character>_<name>.tscn or <name>.tscn.
 @export var name: StringName
 ## A feedback tier (light, heavy, crit, kill, ultimate) for hitstop and shake. Empty = the tier
 ## of the hit itself, so a crit hits harder than a plain blow.
@@ -69,6 +72,7 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## Path, hide, show: whose body.
 @export var who: Who = Who.TARGET
 ## Path: the points, one line each, see BodyPath, e.g. "6 up 1.1 away 0.4 rise" and last "40 home".
+## Prop: what the thing does, one line each, see PropPath, e.g. "-11.5 appear R_hand 0.03 0.12". Its frames count from the hit.
 @export var path: PackedStringArray
 ## Speed: how many frames it lasts.
 @export var frames: int

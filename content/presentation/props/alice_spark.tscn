@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://game/battle/paper_prop.gdshader" id="1"]
+[ext_resource type="Shader" path="res://game/battle/paper_prop_edge.gdshader" id="2"]
+
+[sub_resource type="ShaderMaterial" id="edge"]
+shader = ExtResource("2")
+shader_parameter/edge_color = Color(1, 0.76, 0.28, 1)
+shader_parameter/glow = 2.2
+shader_parameter/width = 0.045
+
+[sub_resource type="ShaderMaterial" id="paper"]
+next_pass = SubResource("edge")
+shader = ExtResource("1")
+shader_parameter/lit_color = Color(0.86, 0.08, 0.16, 1)
+shader_parameter/shade_color = Color(0.42, 0.02, 0.1, 1)
+shader_parameter/light_from = Vector3(-0.6, 0.6, 0.5)
+shader_parameter/turn_point = 0.45
+
+[sub_resource type="CylinderMesh" id="arm"]
+material = SubResource("paper")
+top_radius = 0.0
+bottom_radius = 0.17
+height = 0.5
+radial_segments = 4
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.72, 0.3, 0.55, 1, 0.45, 0.2, 0.18, 1, 0.3, 0.15, 0)
+
+[sub_resource type="GradientTexture2D" id="disc"]
+gradient = SubResource("fade")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="halo_look"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_texture = SubResource("disc")
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="halo"]
+material = SubResource("halo_look")
+size = Vector2(1.9, 1.9)
+
+[node name="AliceSpark" type="Node3D"]
+
+[node name="Arm1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.55, 0, 0.25, 0)
+cast_shadow = 0
+mesh = SubResource("arm")
+
+[node name="Arm2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.30902, -0.95106, 0, 0.95106, 0.30902, 0, 0, 0, 0.55, -0.23776, 0.07725, 0)
+cast_shadow = 0
+mesh = SubResource("arm")
+
+[node name="Arm3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.80902, -0.58779, 0, 0.58779, -0.80902, 0, 0, 0, 0.55, -0.14695, -0.20225, 0)
+cast_shadow = 0
+mesh = SubResource("arm")
+
+[node name="Arm4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.80902, 0.58779, 0, -0.58779, -0.80902, 0, 0, 0, 0.55, 0.14695, -0.20225, 0)
+cast_shadow = 0
+mesh = SubResource("arm")
+
+[node name="Arm5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.30902, 0.95106, 0, -0.95106, 0.30902, 0, 0, 0, 0.55, 0.23776, 0.07725, 0)
+cast_shadow = 0
+mesh = SubResource("arm")
+
+[node name="Halo" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("halo")

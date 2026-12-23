@@ -26,6 +26,15 @@ blink_clip = &"blink"
 blink_min_seconds = 2.0
 blink_max_seconds = 5.0
 blink_in = Array[StringName]([&"focused", &"smile", &"neutral"])
+words = Dictionary[StringName, StringName]({
+&"angry": &"focused",
+&"cold": &"focused",
+&"grin": &"smile",
+&"half_smile": &"smile",
+&"pain": &"hurt",
+&"wide_smile": &"smile"
+})
+eyes_shut = Array[StringName]([&"hurt"])
 
 [sub_resource type="Resource" id="Resource_alice"]
 script = ExtResource("2")
@@ -49,6 +58,14 @@ blink_clip = &"blink"
 blink_min_seconds = 2.0
 blink_max_seconds = 5.0
 blink_in = Array[StringName]([&"neutral", &"half_smile"])
+words = Dictionary[StringName, StringName]({
+&"cold": &"smug",
+&"focused": &"neutral",
+&"grin": &"big_grin",
+&"pain": &"hurt",
+&"wide_smile": &"delighted"
+})
+eyes_shut = Array[StringName]([&"eyes_shut_happy", &"hurt"])
 
 [resource]
 script = ExtResource("1")

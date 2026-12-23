@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://content/presentation/feedback.tres" id="fb_1"]
 [ext_resource type="Resource" path="res://content/presentation/battle_hud.tres" id="hud_1"]
 [ext_resource type="Resource" path="res://content/presentation/body_cues.tres" id="body_cues_1"]
+[ext_resource type="Resource" path="res://content/presentation/prop_cues.tres" id="prop_cues_1"]
 [ext_resource type="Resource" path="res://content/presentation/camera/camera_rig.tres" id="rig_1"]
 [ext_resource type="Resource" path="res://content/lighting/plain.tres" id="light_plain"]
 
@@ -134,6 +135,7 @@ default_enemy_style = ExtResource("sty_e")
 vfx = ExtResource("vfx_1")
 feedback = ExtResource("fb_1")
 body_cues = ExtResource("body_cues_1")
+prop_cues = ExtResource("prop_cues_1")
 hud = ExtResource("hud_1")
 fallback_muzzle = Vector3(0.25, 1.25, -0.5)
 chest_height = 1.1

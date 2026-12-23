@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="PropCueConfig" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/prop_cue_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+right_hand_bones = Array[StringName]([&"RightHand", &"hand_r", &"mixamorig_RightHand", &"mixamorig:RightHand"])
+right_finger_bones = Array[StringName]([&"RightMiddleProximal", &"middle_01_r", &"mixamorig_RightHandMiddle1", &"mixamorig:RightHandMiddle1"])
+left_hand_bones = Array[StringName]([&"LeftHand", &"hand_l", &"mixamorig_LeftHand", &"mixamorig:LeftHand"])
+left_finger_bones = Array[StringName]([&"LeftMiddleProximal", &"middle_01_l", &"mixamorig_LeftHandMiddle1", &"mixamorig:LeftHandMiddle1"])
+hand_reach = 0.14
+hand_size_share = 0.4
+above_height = 0.55
+around_share = 0.55
+floor_height = 0.05
+behind_distance = 0.7
+behind_height = 1.2
+arc_heights = Dictionary[StringName, float]({
+&"straight": 0.0,
+&"low_arc": 0.25,
+&"high_arc": 1.0
+})
+spin_turns = Dictionary[StringName, float]({
+&"appear": 1.0,
+&"grow": 0.5,
+&"held": 0.5,
+&"spin": 3.0,
+&"fly": 4.0,
+&"open": 0.5,
+&"hover": 0.5,
+&"lock": 1.5,
+&"burst": 1.0
+})
+rattle_from = 0.01
+rattle_to = 0.04
+rattle_rate = 14.0
+size_curve = 0.6
+fading_verbs = Array[StringName]([&"burst", &"fade"])
+last_frames = Dictionary[StringName, int]({
+&"appear": 10,
+&"grow": 10,
+&"rattle": 10,
+&"spin": 10,
+&"held": 10,
+&"fly": 10,
+&"open": 6,
+&"hover": 10,
+&"lock": 6,
+&"burst": 4,
+&"fade": 20
+})
+late_frames = 45
+max_size = 3.0
+max_frames = 300

@@ -25,6 +25,7 @@ var _step_left := 0.0  # game seconds of an ongoing single-step
 var _punch := 1.0  # tune-ok
 var _cinematic := 1.0  # tune-ok
 var _punch_left := 0.0  # game seconds the punch still holds
+var _punch_number := 0  # counts the punches; the running one has this number
 var _last_real := 0.016  # tune-ok
 
 
@@ -98,12 +99,15 @@ func toggle_pause() -> void:
 
 ## Slow motion by `factor` (above 0) for `seconds` of game time, then back by itself. A second punch
 ## replaces the first; the debug slow, speed and pause factors stay as they are.
-func punch(factor: float, seconds: float) -> void:
+## Returns its number, so whoever started it can end that one only (`end_punch_of`); 0 = none started.
+func punch(factor: float, seconds: float) -> int:
 	if factor <= 0.0 or seconds <= 0.0:
-		return
+		return 0
 	_punch = factor
 	_punch_left = seconds
+	_punch_number += 1
 	_apply()
+	return _punch_number
 
 
 ## Drops a running punch (a new fight, a restart).
@@ -113,6 +117,12 @@ func end_punch() -> void:
 	_punch = 1.0
 	_punch_left = 0.0
 	_apply()
+
+
+## Drops the punch `number`, unless a newer one has replaced it.
+func end_punch_of(number: int) -> void:
+	if number == _punch_number:
+		end_punch()
 
 
 func is_punching() -> bool:

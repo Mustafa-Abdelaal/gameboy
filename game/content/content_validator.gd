@@ -25,6 +25,7 @@ static func validate(resources: Array) -> PackedStringArray:
 	var problems := PackedStringArray()
 	var rig := _find_camera_rig(resources)
 	var body_cues := _find_body_cues(resources)
+	var prop_cues := _find_prop_cues(resources)
 	_check_duplicate_ids(resources, problems)
 	_check_presentation_sounds(resources, problems)
 	_check_subtitles(resources, problems)
@@ -89,6 +90,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			problems.append_array(res.validate())
 		elif res is FeedbackLibrary:
 			problems.append_array(res.validate())
+		elif res is PropCueConfig:
+			problems.append_array(res.validate())
 		elif res is BodyCueConfig:
 			problems.append_array(res.validate())
 		elif res is MoveTimeline:
@@ -99,6 +102,7 @@ static func validate(resources: Array) -> PackedStringArray:
 				_check_camera_cue(res, cue, rig, problems)
 				_check_schedule_cue(res, cue, problems)
 				_check_body_cue(res, cue, body_cues, problems)
+				_check_prop_cue(res, cue, prop_cues, problems)
 			for w in res.warnings():
 				warnings.append("%s: %s" % [_label(res), w])
 		elif res is FxSchedule:
@@ -158,6 +162,23 @@ static func _find_body_cues(resources: Array) -> BodyCueConfig:
 		if res is BattlePresentationConfig and res.body_cues != null:
 			return res.body_cues
 	return null
+
+
+static func _find_prop_cues(resources: Array) -> PropCueConfig:
+	for res in resources:
+		if res is PropCueConfig:
+			return res
+		if res is BattlePresentationConfig and res.prop_cues != null:
+			return res.prop_cues
+	return null
+
+
+## A prop cue must stay inside the limits of prop_cues.tres.
+static func _check_prop_cue(timeline: MoveTimeline, cue: TimelineCue, limits: PropCueConfig, problems: PackedStringArray) -> void:
+	if cue == null or limits == null:
+		return
+	for problem in limits.cue_problems(cue):
+		problems.append("%s: %s" % [_label(timeline), problem])
 
 
 ## A path or speed cue must stay inside the limits of body_cues.tres.
@@ -1024,6 +1045,8 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		problems.append("%s: dissolve_edge_width must be above 0 and at most 1" % _label(p))
 	if p.feedback == null:
 		problems.append("%s: feedback (the hit-stop library) is missing" % _label(p))
+	if p.prop_cues == null:
+		problems.append("%s: prop_cues (how the things of prop cues are held and fly) is missing" % _label(p))
 	if p.body_cues == null:
 		problems.append("%s: body_cues (limits of the path, speed, react and finisher cues) is missing" % _label(p))
 	if p.autoplay_time_scale < 1:

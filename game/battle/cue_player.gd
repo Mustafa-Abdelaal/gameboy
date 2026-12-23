@@ -24,11 +24,17 @@ extends Node
 
 ## Shortest dash so a contact already close still shows some travel (seconds).
 const MIN_TRAVEL := 0.05  # tune-ok
+## The latest frame a thing in flight shows while its blow has not landed yet (a hair before 0).
+const JUST_BEFORE := -0.01  # tune-ok
 
 ## The timeline of the move that is playing (the rehearsal strip draws it), or null.
 var active: MoveTimeline
 ## Where the `fx_schedule` cue looks for its file (tests point it elsewhere).
 var schedule_dir := FxSchedule.DIR
+## Where the `prop` cue looks for its scene (tests point it elsewhere).
+var prop_dir := PropCueConfig.SCENES
+## Shows the things of `prop` cues.
+var prop_player: PropPlayer
 ## Plays the effect scenes of an `fx_schedule` cue.
 var schedule_player: FxSchedulePlayer
 ## More players, made while `schedule_player` is busy: several schedule cues start at the same moment
@@ -40,6 +46,9 @@ var _started_schedules: Dictionary[TimelineCue, bool] = {}
 ## once per enemy, but there is one world and one attacker.
 var _started_once := {}
 var _speed_left := 0.0  # game seconds a speed cue still holds
+var _speed_punch := 0  # the number of that slow motion on the battle's clock
+var _face_held_by: CombatantView  # whose face a face cue holds, null = nobody's
+var _first_blow := -1.0  # hits_in_turn: game time the first blow landed, -1 = not yet
 
 var _b  # the battle (Node3D); the player may use its members and its underscore helpers
 var _tl: MoveTimeline
@@ -62,6 +71,11 @@ func setup(battle) -> void:
 	_b = battle
 	schedule_player = _new_schedule_player()
 	schedule_player.name = "FxSchedule"
+	prop_player = PropPlayer.new()
+	prop_player.name = "Props"
+	prop_player.skipped = _ultimate_skipped
+	prop_player.height_of = _height_of
+	add_child(prop_player)
 
 
 # --- Timing maths (static, tested) --------------------------------------------
@@ -203,6 +217,10 @@ func opening() -> void:
 		await _fire(cue, _action, 0)
 		if gen != _b._generation:
 			return
+	# The blow comes when the opening is over: a thing in flight still needs its frames until then.
+	if at < _tl.contact_frame and not _hurried() and _tl.cues.any(func(c: TimelineCue) -> bool:
+			return c.kind == &"prop" and c.scope == TimelineCue.Scope.MOVE):
+		await get_tree().create_timer(seconds(_tl.contact_frame - at, _tl.fps), false).timeout
 
 
 ## The event of the move that is playing or played last (its attacker and move), or null after a restart.
@@ -220,7 +238,6 @@ func clear() -> void:
 			extra.queue_free()
 	_extra_schedule_players.clear()
 	_started_once.clear()
-	_speed_left = 0.0
 	settle_bodies()
 	_tl = null
 	active = null
@@ -229,6 +246,7 @@ func clear() -> void:
 	_stamps = PackedFloat32Array()
 	_started_move = false
 	_round = -1
+	_first_blow = -1.0
 
 
 ## True when this DAMAGE_DEALT event is one blow of the move that is being played from a timeline.
@@ -256,8 +274,9 @@ func _process(delta: float) -> void:
 	if _speed_left > 0.0:
 		_speed_left -= delta
 		if _ultimate_skipped():  # skipping is about speed: no slow motion in it
-			_speed_left = 0.0
-			_b._clock.end_punch()
+			_end_speed()
+	if _face_held_by != null and _ultimate_skipped():
+		_release_face()
 	for i in _stamps.size():
 		if _stamps[i] < 0.0 and _clock() >= _contacts[i]:
 			_stamps[i] = _t
@@ -320,6 +339,8 @@ func _blow(ev: BattleEvent) -> void:
 	var contact := _t
 	var landed := false
 	var has_number := false
+	if _first_blow < 0.0:
+		_first_blow = contact
 	_stamps[0] = contact  # the strip's playhead jumps back to the contact for every blow
 	for cue in MoveTimeline.in_order(cues_for_hit(_tl, idx, hits, true)):  # true: the opening played the MOVE cues
 		if together and cue.frame > 0:
@@ -403,7 +424,7 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 		return
 	if target == null or not is_instance_valid(target):
 		target = null
-		if not (cue.is_opening_kind() or cue.kind in [&"fx_schedule", &"speed"] or cue.who == TimelineCue.Who.ACTOR):
+		if not (cue.is_opening_kind() or cue.kind in [&"fx_schedule", &"speed", &"face"] or cue.who == TimelineCue.Who.ACTOR):
 			return
 	match cue.kind:
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover":
@@ -451,10 +472,14 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 		&"speed":
 			if not _hurried() and _first_time(cue, idx):
 				_speed_left = seconds(cue.frames, _tl.fps)
-				_b._clock.punch(cue.amount, _speed_left)
+				_speed_punch = _b._clock.punch(cue.amount, _speed_left)
 		&"react":
 			for body in _bodies(cue, ev, idx, actor, target):
 				_react(cue, body)
+		&"face":
+			_hold_face(cue, actor)
+		&"prop":
+			_show_prop(cue, ev, idx, actor, target)  # not awaited: the timeline goes on beside it
 		&"finisher":
 			pass  # not a moment of its own: the battle asks finisher() when the last blow lands
 		_:
@@ -545,8 +570,84 @@ func _warn_once(key: String, text: String) -> void:
 		push_warning("move timeline: %s" % text)
 
 
-## Every body at its place, visible and out of a held reaction: the move is over or broken off.
+## A face cue is always the attacker's.
+func _hold_face(cue: TimelineCue, actor: CombatantView) -> void:
+	if _hurried():
+		return
+	if actor.hold_face(cue.name):
+		_face_held_by = actor
+	else:
+		_warn_once("face %s %s" % [cue.name, actor.holder_id()], "face cue: %s has no expression '%s', the face stays as it is" % [actor.holder_id(), cue.name])
+
+
+func _release_face() -> void:
+	if is_instance_valid(_face_held_by):
+		_face_held_by.release_face()
+	_face_held_by = null
+
+
+## Puts a prop cue's thing on the stage. The move is not over before the thing is gone (`_drain_hits` waits).
+func _show_prop(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, target: CombatantView) -> void:
+	var config: PropCueConfig = _b.config.prop_cues
+	if _hurried() or config == null:
+		return
+	var path := PropPath.parse(cue.path)
+	if not path.problems.is_empty():
+		_warn_once("prop %s" % "/".join(cue.path), "prop cue '%s' skipped: %s" % [cue.name, path.problems[0]])
+		return
+	var file := PropCueConfig.scene_path(cue.name, actor.holder_id(), prop_dir)
+	if file.is_empty():
+		_warn_once("prop %s %s" % [cue.name, actor.holder_id()], "prop cue skipped: there is no scene %s/%s_%s.tscn or %s.tscn" % [prop_dir, actor.holder_id(), cue.name, cue.name])
+		return
+	var gen := _gen
+	var landed := [-1.0]
+	if _tl.hits_in_turn and cue.scope != TimelineCue.Scope.MOVE:
+		landed[0] = _stamps[0]  # played from its blow on
+	var ref := 0 if cue.scope == TimelineCue.Scope.MOVE else idx
+	var clock := _prop_frame.bind(cue, ref, _t, landed, config.late_frames)
+	var id := prop_player.launch(load(file), path, config, clock, actor, target)
+	_b._pending_hits += 1
+	while gen == _b._generation and prop_player.is_running(id):
+		await get_tree().process_frame
+	if gen == _b._generation:
+		_b._pending_hits -= 1
+
+
+## The frame it is now for a thing on the stage, counted from the contact of hit `ref`. Before the contact that is
+## the move's own clock (a hit-stop of an earlier hit holds it, as it holds the blow), after it game time. It never
+## reaches 0 before the blow has really landed. `landed` keeps the game time of that contact once it is known.
+func _prop_frame(cue: TimelineCue, ref: int, began: float, landed: Array, late_frames: int) -> float:
+	if _tl == null:
+		return INF
+	var fps := float(_tl.fps)
+	if landed[0] < 0.0:
+		var now := 0.0
+		if _tl.hits_in_turn:
+			now = cue.frame + (_t - began) * fps
+			landed[0] = _first_blow if _first_blow >= 0.0 or now < late_frames else _t
+		else:
+			now = (_clock() - _contacts[ref]) * fps
+			landed[0] = _stamps[ref]
+		if landed[0] < 0.0:
+			return minf(now, JUST_BEFORE)
+	return (_t - landed[0]) * fps
+
+
+## Ends the slow motion of a speed cue, never a newer one (a kill's).
+func _end_speed() -> void:
+	if _speed_left <= 0.0:
+		return
+	_speed_left = 0.0
+	_b._clock.end_punch_of(_speed_punch)
+
+
+## The move is over or broken off: every body at its place, visible, out of a held reaction and with its own face,
+## the things gone, the world at its own speed.
 func settle_bodies() -> void:
+	_end_speed()
+	_face_held_by = null  # end_body_cues lets go of the face
+	if prop_player != null:
+		prop_player.stop()
 	if _b == null or _b.get("views") == null:
 		return
 	for view in _b.views.values():
@@ -562,12 +663,15 @@ func finisher(ev: BattleEvent) -> StringName:
 func _new_schedule_player() -> FxSchedulePlayer:
 	var player := FxSchedulePlayer.new()
 	player.skipped = _ultimate_skipped
-	player.height_of = func(who: Node3D) -> float:
-		return BodyMeasure.height_of(who as CombatantView, _b.config, Content.registry) if who is CombatantView else 0.0
+	player.height_of = _height_of
 	player.flash_strength = func() -> float:
 		return 1.0 if SaveStore.flashes_on() else _b.fx._soft_strength()
 	add_child(player)
 	return player
+
+
+func _height_of(who: Node3D) -> float:
+	return BodyMeasure.height_of(who as CombatantView, _b.config, Content.registry) if who is CombatantView else 0.0
 
 
 ## Seconds from now until the blow `cue` is timed by (0 = now or past), for ready-made effects.

@@ -106,3 +106,38 @@ func test_two_faces_for_one_skin_are_named() -> void:
 	data.id = &"t"
 	data.sets = [a, a]
 	assert_str("".join(data.validate())).contains("two faces")
+
+
+# --- Words of the move forms ----------------------------------------------------
+
+const FORM_LISTS := "res://.claude/skills/animate-moves/references/form-lists.md"
+
+
+func test_alice_understands_every_face_word_of_the_move_forms() -> void:
+	var line := RegEx.create_from_string("\\*\\*Face\\*\\*: ([^.]+)\\.").search(FileAccess.get_file_as_string(FORM_LISTS))
+	assert_object(line).is_not_null()
+	var face := _data().set_for(ALICE_SKIN)
+	for word in line.get_string(1).replace("\n", " ").split(",", false):
+		assert_str(String(face.expression_for(StringName(word.strip_edges())))).override_failure_message("Alice has nothing for '%s'" % word).is_not_empty()
+
+
+func test_an_own_expression_wins_over_a_word() -> void:
+	var face := FaceSet.new()
+	face.library = _library([&"neutral", &"angry", &"blink"])
+	face.words = {&"angry": &"neutral", &"cold": &"angry"}
+	assert_str(String(face.expression_for(&"angry"))).is_equal("angry")
+	assert_str(String(face.expression_for(&"cold"))).is_equal("angry")
+	assert_str(String(face.expression_for(&"grin"))).is_empty()
+	assert_str(String(face.expression_for(&"blink"))).is_empty()  # the blink is not an expression
+
+
+func test_words_and_shut_eyes_must_name_real_expressions() -> void:
+	var face := FaceSet.new()
+	face.skin_id = &"someone"
+	face.library = _library([&"neutral", &"blink"])
+	assert_array(face.validate()).is_empty()
+	face.words = {&"grin": &"big_grin"}
+	face.eyes_shut = [&"asleep"]
+	assert_array(face.validate()).contains_exactly([
+		"face set someone: the word 'grin' shows 'big_grin', which is not in the library",
+		"face set someone: eyes_shut names 'asleep', which is not in the library"])

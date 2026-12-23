@@ -238,6 +238,9 @@ extends Resource
 ## Limits and looks of the timeline cues path, speed, react and finisher: content/presentation/body_cues.tres.
 @export var body_cues: BodyCueConfig
 
+## How the things of a prop cue are held, fly and vanish: content/presentation/prop_cues.tres.
+@export var prop_cues: PropCueConfig
+
 ## The 2D HUD look (turn rail, cards, action bar, pips, target marks, banners): content/presentation/battle_hud.tres.
 @export var hud: HudConfig
 

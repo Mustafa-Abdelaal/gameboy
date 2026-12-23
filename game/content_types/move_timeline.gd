@@ -135,8 +135,8 @@ func _validate_bodies(out: PackedStringArray) -> void:
 		var where := "cue %s at frame %d" % [cue.kind, cue.frame]
 		if cue.who != TimelineCue.Who.TARGET and not TimelineCue.BODY_KINDS.has(cue.kind):
 			out.append("%s: 'who' belongs to %s cues" % [where, ", ".join(TimelineCue.BODY_KINDS)])
-		if not cue.path.is_empty() and cue.kind != &"path":
-			out.append("%s: a path belongs to path cues" % where)
+		if not cue.path.is_empty() and not cue.kind in [&"path", &"prop"]:
+			out.append("%s: a path belongs to path and prop cues" % where)
 		if cue.frames != 0 and cue.kind != &"speed":
 			out.append("%s: 'frames' belongs to speed cues" % where)
 		match cue.kind:
@@ -157,6 +157,11 @@ func _validate_bodies(out: PackedStringArray) -> void:
 					out.append("%s: unknown reaction '%s' (known: %s)" % [where, cue.name, ", ".join(BodyCueConfig.REACTIONS)])
 				elif cue.name in [&"launch", &"knockdown"] and not cues.any(func(c: TimelineCue) -> bool: return _undoes(cue, c, [&"react"]) and c.name == &"get_up"):
 					out.append("%s: after %s the target must get up. Add a react cue named get_up at a later frame with the same scope" % [where, cue.name])
+			&"face":
+				if cue.name.is_empty():
+					out.append("%s: which expression? Give it a 'name', like half_smile" % where)
+			&"prop":
+				_validate_prop(cue, where, out)
 			&"finisher":
 				finishers += 1
 				if not TimelineCue.FINISHERS.has(cue.name):
@@ -165,6 +170,17 @@ func _validate_bodies(out: PackedStringArray) -> void:
 					out.append("%s: a finisher is the last hit of a hero's ultimate: frame 0, scope LAST_HIT, in a timeline with hits_in_turn" % where)
 	if finishers > 1:
 		out.append("has %d finisher cues: only one can play" % finishers)
+
+
+## The limits of a prop's numbers are in PropCueConfig.cue_problems.
+static func _validate_prop(cue: TimelineCue, where: String, out: PackedStringArray) -> void:
+	if cue.name.is_empty():
+		out.append("%s: which thing? Give it a 'name', like spark" % where)
+	var path := PropPath.parse(cue.path)
+	for problem in path.problems:
+		out.append("%s: %s" % [where, problem])
+	if path.problems.is_empty() and absf(path.frames[0] - cue.frame) >= 1.0:
+		out.append("%s: its first line starts at frame %s. Both count from the hit, so the cue's 'frame' must be that number too (without the half)" % [where, path.frames[0]])
 
 
 ## True when `later`, of one of `kinds`, comes after `first` for the same body. A MOVE or FIRST_HIT cue counts

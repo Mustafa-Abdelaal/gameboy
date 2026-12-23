@@ -1,0 +1,95 @@
+class_name PropPath
+extends RefCounted
+## What a `prop` cue's thing does (TimelineCue.path), read from its text lines. A line is one thing it does:
+##   "<frame> <verb> <where> <size from> [<size to>]"      e.g. "-11.5 appear R_hand 0.03 0.12"
+## Frames count from the hit (0), 30 a second; halves are allowed. A line lasts until the next one begins; how
+## long the last one lasts is in PropCueConfig.last_frames. Sizes are the thing's width in metres.
+## `where` is a place, for `fly` a way through the air. A flight starts where the line before it left the thing
+## and lands at the place of the line after it, or in the target's chest when it is the last.
+
+const VERBS: Array[StringName] = [&"appear", &"grow", &"rattle", &"spin", &"held", &"fly", &"open", &"hover", &"lock", &"burst", &"fade"]
+const FLY := &"fly"
+const HANDS: Array[StringName] = [&"R_hand", &"L_hand", &"between_hands"]
+const ON_TARGET := &"on_target"
+## around_target: a ring at the target's waist. floor: the ground at the target's feet.
+const PLACES: Array[StringName] = [&"R_hand", &"L_hand", &"between_hands", &"above_target", &"around_target", ON_TARGET, &"floor", &"behind_hero"]
+const WAYS: Array[StringName] = [&"straight", &"low_arc", &"high_arc"]
+## Where `_read` finds each word of a line.
+enum Word { FRAME, VERB, WHERE, FROM, TO, TOO_MANY }
+
+var frames := PackedFloat32Array()
+var verbs: Array[StringName] = []
+var places: Array[StringName] = []
+var sizes_from := PackedFloat32Array()
+var sizes_to := PackedFloat32Array()
+## What is wrong with the lines, one plain sentence each. Lines with problems are not played.
+var problems := PackedStringArray()
+
+
+static func parse(lines: PackedStringArray) -> PropPath:
+	var path := PropPath.new()
+	if lines.is_empty():
+		path.problems.append("the thing does nothing: write one line per thing it does in 'path', like \"-11 appear R_hand 0.03 0.12\"")
+	for line in lines:
+		path._read(line)
+	return path
+
+
+## The line that is running at `frame`, -1 before the first.
+func line_at(frame: float) -> int:
+	var found := -1
+	for i in frames.size():
+		if frame >= frames[i]:
+			found = i
+	return found
+
+
+## The frame line `i` ends at. A last flight before the hit ends on the hit.
+func end_of(i: int, last_frames: Dictionary[StringName, int]) -> float:
+	if i + 1 < frames.size():
+		return frames[i + 1]
+	if verbs[i] == FLY and frames[i] < 0.0:
+		return 0.0
+	return frames[i] + last_frames.get(verbs[i], 1)
+
+
+func in_hand(i: int) -> bool:
+	return places[i] in HANDS
+
+
+## Where the flight in line `i` lands.
+func landing_of(i: int) -> StringName:
+	return places[i + 1] if i + 1 < places.size() else ON_TARGET
+
+
+func _read(line: String) -> void:
+	var words := line.strip_edges().split(" ", false)
+	if words.size() <= Word.FROM or words.size() > Word.TOO_MANY:
+		problems.append("prop line \"%s\" must be: frame, verb, where, size, and a second size if it changes, like \"-11 appear R_hand 0.03 0.12\"" % line)
+		return
+	if not words[Word.FRAME].is_valid_float():
+		problems.append("prop line \"%s\" must start with a frame number counted from the hit, like -11 or -11.5" % line)
+		return
+	var frame := words[Word.FRAME].to_float()
+	if not frames.is_empty() and frame <= frames[-1]:
+		problems.append("prop line \"%s\": its frame must be later than the %s of the line before" % [line, frames[-1]])
+	var verb := StringName(words[Word.VERB])
+	var where := StringName(words[Word.WHERE])
+	if not verb in VERBS:
+		problems.append("prop line \"%s\": unknown verb '%s' (known: %s)" % [line, verb, ", ".join(VERBS)])
+	elif verb == FLY:
+		if not where in WAYS:
+			problems.append("prop line \"%s\": fly needs a way, not '%s' (known: %s). It lands at the place of the next line" % [line, where, ", ".join(WAYS)])
+		if verbs.is_empty() or verbs[-1] == FLY:
+			problems.append("prop line \"%s\": before a flight there must be a line that says where the thing is, like appear R_hand" % line)
+	elif not where in PLACES:
+		problems.append("prop line \"%s\": unknown place '%s' (known: %s)" % [line, where, ", ".join(PLACES)])
+	var sizes := words.slice(Word.FROM)
+	for size in sizes:
+		if not size.is_valid_float() or size.to_float() < 0.0:
+			problems.append("prop line \"%s\": '%s' is not a size in metres, 0 or more" % [line, size])
+	frames.append(frame)
+	verbs.append(verb)
+	places.append(where)
+	sizes_from.append(sizes[0].to_float())
+	sizes_to.append(sizes[-1].to_float())
