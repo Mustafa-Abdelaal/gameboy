@@ -1,0 +1,23 @@
+{
+ "name": "soma_kimodo",
+ "about": "NVIDIA Kimodo SOMA skeleton (somaskel77 BVH from kimodo_gen --bvh). Careful: SOMA's LeftLeg is the THIGH and LeftShin is the knee, unlike Mixamo where LeftLeg is the shin.",
+ "detect": "LeftShin",
+ "checked": true,
+ "map": {
+  "Hips": "Hips", "Spine": "Spine1", "Chest": "Spine2", "UpperChest": "Chest", "Neck": "Neck1", "Head": "Head",
+  "LeftShoulder": "LeftShoulder", "LeftUpperArm": "LeftArm", "LeftLowerArm": "LeftForeArm", "LeftHand": "LeftHand",
+  "LeftUpperLeg": "LeftLeg", "LeftLowerLeg": "LeftShin", "LeftFoot": "LeftFoot", "LeftToes": "LeftToeBase",
+  "LeftThumbMetacarpal": "LeftHandThumb1", "LeftThumbProximal": "LeftHandThumb2", "LeftThumbDistal": "LeftHandThumb3",
+  "LeftIndexProximal": "LeftHandIndex2", "LeftIndexIntermediate": "LeftHandIndex3", "LeftIndexDistal": "LeftHandIndex4",
+  "LeftMiddleProximal": "LeftHandMiddle2", "LeftMiddleIntermediate": "LeftHandMiddle3", "LeftMiddleDistal": "LeftHandMiddle4",
+  "LeftRingProximal": "LeftHandRing2", "LeftRingIntermediate": "LeftHandRing3", "LeftRingDistal": "LeftHandRing4",
+  "LeftLittleProximal": "LeftHandPinky2", "LeftLittleIntermediate": "LeftHandPinky3", "LeftLittleDistal": "LeftHandPinky4",
+  "RightShoulder": "RightShoulder", "RightUpperArm": "RightArm", "RightLowerArm": "RightForeArm", "RightHand": "RightHand",
+  "RightUpperLeg": "RightLeg", "RightLowerLeg": "RightShin", "RightFoot": "RightFoot", "RightToes": "RightToeBase",
+  "RightThumbMetacarpal": "RightHandThumb1", "RightThumbProximal": "RightHandThumb2", "RightThumbDistal": "RightHandThumb3",
+  "RightIndexProximal": "RightHandIndex2", "RightIndexIntermediate": "RightHandIndex3", "RightIndexDistal": "RightHandIndex4",
+  "RightMiddleProximal": "RightHandMiddle2", "RightMiddleIntermediate": "RightHandMiddle3", "RightMiddleDistal": "RightHandMiddle4",
+  "RightRingProximal": "RightHandRing2", "RightRingIntermediate": "RightHandRing3", "RightRingDistal": "RightHandRing4",
+  "RightLittleProximal": "RightHandPinky2", "RightLittleIntermediate": "RightHandPinky3", "RightLittleDistal": "RightHandPinky4"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "name": "mlib_100style",
+ "about": "ML Motion Inbetweener canonical 23-joint skeleton (100STYLE names) in its BVH export. Careful: here RightShoulder is the UPPER ARM and RightCollar is the shoulder (clavicle); RightWrist is the hand.",
+ "detect": "RightCollar",
+ "checked": true,
+ "map": {
+  "Hips": "Hips", "Spine": "Chest", "Chest": "Chest2", "UpperChest": "Chest4", "Neck": "Neck", "Head": "Head",
+  "LeftShoulder": "LeftCollar", "LeftUpperArm": "LeftShoulder", "LeftLowerArm": "LeftElbow", "LeftHand": "LeftWrist",
+  "LeftUpperLeg": "LeftHip", "LeftLowerLeg": "LeftKnee", "LeftFoot": "LeftAnkle", "LeftToes": "LeftToe",
+  "RightShoulder": "RightCollar", "RightUpperArm": "RightShoulder", "RightLowerArm": "RightElbow", "RightHand": "RightWrist",
+  "RightUpperLeg": "RightHip", "RightLowerLeg": "RightKnee", "RightFoot": "RightAnkle", "RightToes": "RightToe"
+ }
+}
