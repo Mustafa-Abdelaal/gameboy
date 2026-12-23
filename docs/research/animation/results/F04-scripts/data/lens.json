@@ -1,0 +1,70 @@
+{
+"welt": {
+"Ani_MazeSkill01": 4.817,
+"Ani_Skill01": 2.5,
+"Ani_Skill01_Ready": 1.5,
+"Ani_Skill01_Ready_Loop": 1.667,
+"Ani_Skill01toSkill02": 2.333,
+"Ani_Skill02": 3.433,
+"Ani_Skill02_Ready_Loop": 1.667,
+"Ani_Skill02toSkill01": 2.567,
+"Ani_Skill03": 1.5,
+"Ani_Skill03_End": 3.16,
+"Ani_Skill03_Full": 8.0,
+"Ani_Skill03_Ready": 1.667,
+"Ani_Skill03_Start": 3.25
+},
+"archer": {
+"Ani_MazeSkill01": 3.617,
+"Ani_Skill01": 2.867,
+"Ani_Skill01_Ready": 1.333,
+"Ani_Skill01_Ready_Loop": 2.0,
+"Ani_Skill02": 4.467,
+"Ani_Skill02toStandby": 1.4,
+"Ani_Skill03": 3.2,
+"Ani_Skill03_Full": 8.133,
+"Ani_Skill03_Ready": 2.0
+},
+"saber": {
+"Ani_MazeSkill01": 2.2,
+"Ani_Skill01": 2.71,
+"Ani_Skill01_Ready": 1.333,
+"Ani_Skill01_Ready_Loop": 2.0,
+"Ani_Skill01_V2": 3.5,
+"Ani_Skill02": 3.75,
+"Ani_Skill02_End": 2.5,
+"Ani_Skill03": 3.05,
+"Ani_Skill03_Full": 7.133,
+"Ani_Skill03_Ready": 2.0
+},
+"mydei": {
+"Ani_MazeSkill01": 3.833,
+"Ani_Skill01": 1.95,
+"Ani_Skill01_Ready": 3.333,
+"Ani_Skill01_Ready_Loop": 2.0,
+"Ani_Skill02": 3.333,
+"Ani_Skill03_Full": 8.033,
+"Ani_Skill03_Ready": 1.667
+},
+"phainon": {
+"Ani_MazeSkill01": 3.833,
+"Ani_Skill01": 2.25,
+"Ani_Skill01_Ready": 3.333,
+"Ani_Skill01_Ready_Loop": 2.0,
+"Ani_Skill01toSkill02": 3.333,
+"Ani_Skill02": 3.833,
+"Ani_Skill02_Ready_Loop": 2.0,
+"Ani_Skill02toSkill01": 2.95,
+"Ani_Skill03": 2.37,
+"Ani_Skill03_End": 3.333
+},
+"gilgamesh": {
+"Ani_MazeSkill01": 3.9,
+"Ani_Skill01": 2.167,
+"Ani_Skill02": 3.3,
+"Ani_Skill02_Ready": 1.583,
+"Ani_Skill02_Ready_Loop": 2.0,
+"Ani_Skill03": 3.0,
+"Ani_Skill03_Ready": 2.0
+}
+}

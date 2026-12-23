@@ -1,0 +1,28 @@
+=== lines
+big transitions (over 20 % of screen): []
+PASS (rough check) []
+=== ult_lines
+big transitions (over 20 % of screen): []
+PASS (rough check) []
+=== blur
+big transitions (over 20 % of screen): []
+PASS (rough check) []
+=== drain
+big transitions (over 20 % of screen): []
+PASS (rough check) []
+=== dim
+big transitions (over 20 % of screen): []
+PASS (rough check) []
+=== stack
+big transitions (over 20 % of screen): [(10, 'up'), (13, 'down')]
+PASS (rough check) []
+=== spam
+big transitions (over 20 % of screen): [(2, 'down'), (10, 'up'), (12, 'down'), (20, 'up'), (22, 'down'), (30, 'up'), (32, 'down'), (40, 'up')]
+FAIL [('more than 3 flashes in 1 s from frame', 2), ('more than 3 flashes in 1 s from frame', 10), ('flash leading edges only 10 frames apart', 10), ('flash leading edges only 10 frames apart', 20), ('flash leading edges only 10 frames apart', 30)]
+=== redhit
+big transitions (over 20 % of screen): [(10, 'up'), (13, 'down'), (22, 'up'), (25, 'down')]
+FAIL [('flash leading edges only 12 frames apart', 10)]
+=== stack test (pixel at centre, background 204,51,25)
+two (204, 51, 25)
+same (51, 204, 230)
+samecopy (204, 51, 25)

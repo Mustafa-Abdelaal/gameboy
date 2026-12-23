@@ -1,0 +1,51 @@
+== Character_Archer_00_Skill02_C01andC02_TimeLine
+  MainCameraRef                0-462
+== Character_Archer_00_Skill02_C02_TimeLine
+  MainCameraRef                0-462
+== Character_Archer_00_Skill03_TimeLine
+  EnviroSysAdjustLevel         0-58 58-487
+  EnviroSysTransition          0-487
+  GaussianBlur                 0-366
+  LightControl                 0-58 58-122 287-327
+  MainCameraRef                0-486
+  RadialBlur                   0-133 337-457
+  Vignette                     35-123 337-408
+  SpeedLine                    52-117
+  EffectLightControl           122-287 360-422 422-487
+  SceneLightControl            122-287
+  CameraShake                  335-343 335-394 422-457
+  ChromaticAberration          337-488
+== Character_Mydeimos_00_Skill03_TimeLine
+  EffectLightControl           0-482
+  EnviroSysAdjustLevel         0-228 228-328 328-482
+  EnviroSysTransition          0-482
+  LightControl                 0-228 228-328 328-482
+  MainCameraRef                0-482
+  Vignette                     0-482
+  SpeedLine                    182-482
+  RadialBlur                   188-228 352-392
+  CameraShake                  209-225
+  ChromaticAberration          352-390
+  ColorGrading                 357-398
+== Character_Saber_00_Skill03_TimeLine
+  ChromaticAberration          0-428
+  DOF                          0-200 200-400
+  EnviroSysAdjustLevel         0-360
+  EnviroSysFog                 0-428
+  LightControl                 0-256
+  MainCameraRef                0-428
+  RadialBlur                   0-428
+  SceneLightControl            0-428
+  Vignette                     0-428
+  SpeedLine                    60-420
+== Character_Welt_00_Skill03_TimeLine
+  ChromaticAberration          0-35 35-95 135-277
+  EnviroSysAdjustLevel         0-480
+  EnviroSysTransition          0-480
+  LensDistortion               0-479
+  LightControl                 0-259 290-479
+  MainCameraRef                0-480
+  ToneMapping                  0-480
+  RadialBlur                   30-59 59-92 95-292 428-459
+  ColorGrading                 72-222 222-259
+  Vignette                     156-479
