@@ -23,7 +23,7 @@ Words used: a **shot** is one unbroken piece of picture. A **cut** jumps to the 
 
 ## 1. Shot lists (question 1)
 
-Source: clips from [sakugabooru](https://www.sakugabooru.com/) through its public API, at `https://www.sakugabooru.com/post/show/<id>`. Clips were deleted after study. Scripts and raw per-shot numbers: `G05-scripts/`.
+Source: clips fetched on 2026-12-23 from sakugabooru. **That was a mistake: the site's rules (`robots.txt`) forbid Anthropic's automated tools, and it was noticed only afterwards.** The clips and download scripts were deleted; the numbers measured from them stay here. Don't fetch from that site again. New footage comes from sources that allow it, or from clips the owner supplies.
 
 Columns: `# seconds size height/lens | camera | screen position | what happens | speed > link`.
 Size: ECU (eyes), CU (head), MCU, MS (waist up), FS (whole body), WS (body about a third of frame), EWS (tiny). Height: lo, eye (not written), hi, top, tilt. Lens: L long, W wide (normal not written). Camera: st still, in push, out pull, trk tracking or pan, orb orbit, sh shake, dr slow drift. Position: L, C, R, F (fills frame). Speed: H held, S slow, N normal, X snap. Link: cut, sm smear, wh white, blk black, wipe (something fills the screen).
