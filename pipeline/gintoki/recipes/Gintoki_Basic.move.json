@@ -1,5 +1,6 @@
 {"parts": [
-  {"clip": "imported/HSR_Idle_Welt", "to": 0.1, "blend": 0.45, "swap": true},
-  {"clip": "imported/HSR_Basic_KneelCut", "from": 0.3, "to": 1.6, "blend": 0.3, "swap": true},
-  {"clip": "imported/HSR_Idle_Welt", "to": 0.2}
+  {"clip": "imported/Mix_Idle", "to": 0.1, "swap": true},
+  {"clip": "imported/HSR_Phainon_Basic", "to": 0.3, "speed": 0.5, "hold": 0.1, "blend": 0.12, "swap": true},
+  {"clip": "imported/HSR_Phainon_Basic", "from": 0.3, "to": 0.65, "speed": 1.2, "hold": 0.45, "blend": 0.3, "swap": true},
+  {"clip": "imported/Mix_Idle", "to": 0.5, "blend": 0.4}
 ]}

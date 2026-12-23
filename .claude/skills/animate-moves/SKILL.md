@@ -59,8 +59,11 @@ A hand-written pose moves a few joints and looks like a man standing still and w
 
 **If a "Proven formula" in real-clips.md fits the move, copy it exactly and try it first.** Then
 try its "Near misses" variant if there is one: they look better but failed a check by a little.
-Fix the `FIX` line (usually a slightly longer `blend` on the part it names, up to 0.4) and keep
-whichever picture is better. Change numbers one at a time.
+Fix the `FIX` line (usually a slightly longer `blend` on the part it names, up to 0.6; use the
+number the line asks for) and keep whichever picture is better. Change numbers one at a time.
+A proven formula may be longer than the length rule below: keep it and say so in the report. A FIX
+line that says "change to/from" means: move the `to` of the part before the pop by 0.1 to 0.2 s,
+earlier first.
 
 Write `pipeline/<id>/recipes/<Name>.move.json`. It plays parts one after another:
 
@@ -133,7 +136,7 @@ the hands and swords are and how the pose changes. Then check:
 - It shows what the description says; swords are in the right hand or sheath at each moment.
 
 **Common failures (any one means not good)**
-- A sword or an arm crosses the face.
+- A sword or an arm crosses the face, or he turns his back during a stance the viewer must see.
 - Both arms do the same thing (mirror images).
 - The pose barely changes from picture to picture (idles and frozen holds are the exception).
 - Only one arm moves while the legs and chest stay still. Swap that part for a real clip.

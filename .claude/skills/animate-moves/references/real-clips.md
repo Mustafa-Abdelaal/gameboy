@@ -53,12 +53,13 @@ with no rise of its own.
 ]}
 ```
 
-### Quick-draw and pass (light). Fair
+### Quick-draw and pass (light). Weak, improve before using
 
 A side-on stance with both hands on the hilt for about 0.7 s, a step into a very deep lunge held
 for about 0.8 s, a short rise, a sheathe, back to the idle (3.5 s). The held lunge looks good.
 Weak points: the stance is not a low crouch, the draw cut itself is hardly visible (the blade is a
-thin line and his arms cover it in front view), and the sheathe is hurried.
+thin line and his arms cover it in front view), and the sheathe is hurried. He also turns his back
+in the stance and his arm crosses his face during the draw.
 
 ```json
 {"parts": [
