@@ -163,7 +163,7 @@ T2 keyed only the right upper arm and forearm of Saber (frames at 60 per second)
 | 26 | Contact | Bezier out | Settled |
 | 48 | Back to idle | | Wrist at rest |
 
-The same move as a recipe is five keys per channel in model space with the `over` ease on the contact key. It runs through the lint, mirrors to the left hand, and works on every model with a bone map. The Blender script needed 70 lines for two bones and was tied to Saber.
+The same move as a recipe is five keys per channel in model space with the `over` ease on the contact key. It runs through the lint, mirrors to the left hand, and works on every model with a bone map. The Blender script needed 88 lines (pictures included) for two bones and was tied to Saber.
 
 ## 6. What is unknown or disputed
 
