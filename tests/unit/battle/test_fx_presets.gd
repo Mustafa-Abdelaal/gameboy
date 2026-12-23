@@ -3,6 +3,10 @@ extends GdUnitTestSuite
 ## are caught, each palette has its own materials, and time, place and landing follow from the picked words.
 
 const FRAME := 1.0 / 60.0
+const SHELF: Array[StringName] = [
+	&"glint", &"bolt_small", &"hit_burst", &"embers", &"dust_puff", &"blast", &"shock_floor", &"ground_slam",
+	&"charge_gather", &"magic_circle", &"pillar", &"aftermath_smoke",
+]
 
 var _actor: Node3D
 var _target: Node3D
@@ -79,12 +83,63 @@ func _material(fx: SceneFx) -> Material:
 	return null
 
 
+func _layer(look: SceneFxLook, id: StringName) -> SceneFxRampLayer:
+	for layer: SceneFxRampLayer in look.layers:
+		if layer.name == id:
+			return layer
+	return null
+
+
+func _ramp(fx: SceneFx, id: StringName) -> SceneFxRamp:
+	for ramp in fx._ramps:
+		if ramp.layer.name == id:
+			return ramp
+	return null
+
+
 func test_shipped_presets_and_words_are_sound() -> void:
 	var picks := _picks()
 	assert_array(picks.validate()).is_empty()
-	assert_array(picks.palettes.keys()).contains([&"light", &"fire"])
-	for id: StringName in [&"glint", &"bolt_small", &"hit_burst", &"embers", &"dust_puff"]:
-		assert_array(_preset(id).validate(picks)).is_empty()
+	assert_array(picks.palettes.keys()).contains([&"light", &"fire", &"crimson"])
+	for id: StringName in SHELF:
+		assert_array(_preset(id).validate(picks)).override_failure_message(str(id)).is_empty()
+
+
+func test_the_battle_start_warms_every_preset() -> void:
+	var registry := ContentRegistry.new()  # ShaderWarmup draws every FxPreset the registry holds
+	registry.load_all()
+	for id in SHELF:
+		assert_array(registry.ids_of(&"FxPreset")).contains([id])
+
+
+func test_the_blast_asks_before_it_flashes_and_stays_solid_when_refused() -> void:
+	var look := _preset(&"blast").look
+	assert_bool(look.flash_gated).is_true()
+	for id: StringName in [&"burst", &"cloud", &"dark_cloud"]:
+		assert_bool(_layer(look, id).dims_heat_only).override_failure_message(str(id)).is_true()
+		assert_int(_layer(look, id).draw_order).is_less(0)
+
+
+func test_the_holes_of_a_big_cloud_stay_where_they_opened() -> void:
+	var fx := _spawn(_preset(&"blast").look, _picks().palettes[&"crimson"])
+	var cloud := _ramp(fx, &"cloud")
+	var layer := cloud.layer
+	cloud.step(layer.delay + layer.life * 0.5)
+	var node := cloud.node as GeometryInstance3D
+	var holes: float = node.get_instance_shader_parameter(&"holes_at")
+	var outline: float = node.get_instance_shader_parameter(&"variant")
+	var cell: float = node.get_instance_shader_parameter(&"cell")
+	cloud.step(layer.delay + layer.life * 0.8)
+	assert_float(node.get_instance_shader_parameter(&"holes_at")).is_equal(holes)
+	assert_float(node.get_instance_shader_parameter(&"variant")).is_not_equal(outline)
+	assert_float(node.get_instance_shader_parameter(&"cell")).is_greater(cell)
+
+
+func test_gathered_bits_start_outside_and_fly_in() -> void:
+	var fx := _spawn(_preset(&"charge_gather").look, _picks().palettes[&"light"])
+	var bits := _ramp(fx, &"in_1").node as CPUParticles3D
+	assert_int(bits.emission_shape).is_equal(CPUParticles3D.EMISSION_SHAPE_SPHERE_SURFACE)
+	assert_float(bits.radial_accel_max).is_less(0.0)
 
 
 func test_validator_names_the_wrong_word() -> void:

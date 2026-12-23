@@ -43,7 +43,10 @@ func _init(fx: SceneFx, from: SceneFxRampLayer, rng: RandomNumberGenerator) -> v
 		node.top_level = true  # its points are places in the world
 		node.global_transform = Transform3D.IDENTITY
 	_tell(&"variant", _variant)
-	_tell(&"strength", fx.strength)
+	_tell(&"holes_at", _variant)
+	_tell(&"strength", 1.0 if layer.dims_heat_only else fx.strength)
+	if layer.dims_heat_only:
+		_tell(&"heat", fx.strength)
 
 
 ## Draws the layer at `t` seconds of the effect. False once it is over.
@@ -61,7 +64,7 @@ func step(t: float) -> bool:
 		_tell(&"floor_y", _fx.floor_height())
 		if layer.kind == SceneFxRampLayer.Kind.BITS:
 			(node as CPUParticles3D).emitting = true
-	var strength := _at(layer.strength_curve, f, 1.0) * _fx.strength
+	var strength := _at(layer.strength_curve, f, 1.0) * (1.0 if layer.dims_heat_only else _fx.strength)
 	match layer.kind:
 		SceneFxRampLayer.Kind.BITS:
 			return true
@@ -72,17 +75,24 @@ func step(t: float) -> bool:
 			_draw_trail(local)
 		_:
 			var size := size_at(f)
-			node.scale = Vector3(maxf(size * layer.stretch.x, TINY), maxf(size * layer.stretch.y, TINY), 1.0)
+			node.scale = Vector3(maxf(size * layer.stretch.x * _at(layer.width_curve, f, 1.0), TINY), maxf(size * layer.stretch.y, TINY), 1.0)
 			if layer.moves:
 				node.position = layer.offset.lerp(layer.offset_end, pow(minf(f / layer.move_share, 1.0), layer.move_power)) * _k
-	_tell(&"turn", _turn + deg_to_rad(layer.spin_degrees_per_second) * local + (_fx.aim_turn(node) if layer.follows_aim else 0.0))
+	var turned := deg_to_rad(layer.turn_degrees.z) * pow(minf(f / layer.move_share, 1.0), layer.move_power)
+	_tell(&"turn", _turn + turned + deg_to_rad(layer.spin_degrees_per_second) * local + (_fx.aim_turn(node) if layer.follows_aim else 0.0))
 	_tell(&"age", local)
 	_tell(&"reveal", _at(layer.reveal_curve, f, 1.0))
 	var gone := maxf(local - layer.life, 0.0) / layer.trail_seconds if layer.kind == SceneFxRampLayer.Kind.TRAIL else 0.0
 	_tell(&"erode", maxf(_at(layer.erode_curve, f, 0.0), gone))
-	_tell(&"heat", _at(layer.heat_curve, f, 1.0))
+	_tell(&"heat", _at(layer.heat_curve, f, 1.0) * (_fx.strength if layer.dims_heat_only else 1.0))
+	var cells := layer.flipbook.x * layer.flipbook.y
+	if cells > 1:
+		_tell(&"cell", mini(floori(f * cells), cells - 1))
 	if layer.redraw_seconds > 0.0:
-		_tell(&"variant", _variant + floorf(local / layer.redraw_seconds) * REDRAW_SLIDE)
+		var redrawn := _variant + floorf(local / layer.redraw_seconds) * REDRAW_SLIDE
+		_tell(&"variant", redrawn)
+		if not layer.holes_stay:
+			_tell(&"holes_at", redrawn)
 	_tell(&"strength", strength)
 	return true
 
@@ -158,6 +168,8 @@ func _bits(fixed_seed: int) -> CPUParticles3D:
 	if layer.spark_emit_radius > 0.0:
 		p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
 		p.emission_sphere_radius = layer.spark_emit_radius * _k
+	if layer.gathers:
+		_pull_in(p)
 	p.scale_amount_min = layer.bit_size_min
 	p.scale_amount_max = 1.0
 	p.scale_amount_curve = layer.size_curve
@@ -175,6 +187,19 @@ func _bits(fixed_seed: int) -> CPUParticles3D:
 	if layer.erode_curve != null:
 		p.color_ramp = _erosion_ramp()
 	return p
+
+
+## From rest on the ball's skin to its middle in one life: half the pull times the time squared is the radius.
+func _pull_in(p: CPUParticles3D) -> void:
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE_SURFACE
+	var pulled := -2.0 * p.emission_sphere_radius / (p.lifetime * p.lifetime)  # tune-ok
+	p.radial_accel_min = pulled
+	p.radial_accel_max = pulled
+	p.initial_velocity_min = 0.0
+	p.initial_velocity_max = 0.0
+	p.damping_min = 0.0
+	p.damping_max = 0.0
+	p.gravity = Vector3.ZERO
 
 
 ## The erosion curve as the alpha of a particle colour ramp (1 = whole): each bit breaks on its own clock.
@@ -219,6 +244,9 @@ func material() -> ShaderMaterial:
 	mat.set_shader_parameter("waver_speed", layer.waver_speed)
 	mat.set_shader_parameter("boil", layer.boil)
 	mat.set_shader_parameter("floor_fade", layer.floor_fade)
+	mat.set_shader_parameter("body_fade", layer.body_fade)
+	mat.set_shader_parameter("edge_soft", layer.edge_soft)
+	mat.set_shader_parameter("opacity", layer.opacity)
 	_fx.store_material(layer, mat)
 	return mat
 

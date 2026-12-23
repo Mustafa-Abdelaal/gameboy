@@ -1,0 +1,208 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/sigil_outer.png" id="sigil_outer"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/snap.tres" id="snap"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/draw_on.tres" id="draw_on"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_end.tres" id="erode_end"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/sigil_heat.tres" id="sigil_heat"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/sigil_middle.png" id="sigil_middle"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/clamp.tres" id="clamp"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/soft_glow.png" id="soft_glow"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/pop_hold.tres" id="pop_hold"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/quick.tres" id="quick"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/twinkle.tres" id="twinkle"]
+
+[sub_resource type="Resource" id="floor"]
+script = ExtResource("ramp")
+name = &"floor"
+kind = 1
+texture = ExtResource("sigil_outer")
+noise = ExtResource("chunky_noise")
+delay = 0
+life = 0.66667
+size_start = 0.8
+size_end = 2.3
+size_curve = ExtResource("snap")
+rotation_degrees = Vector3(-90, 0, 0)
+offset = Vector3(0, 0.03, 0)
+offset_end = Vector3(0, 0.03, 0)
+moves = true
+move_share = 0.3
+move_power = 0.5
+turn_degrees = Vector3(0, 0, 120)
+reveal_curve = ExtResource("draw_on")
+erode_curve = ExtResource("erode_end")
+erode_by_order = 0.25
+erode_rim = 0
+heat_curve = ExtResource("sigil_heat")
+draw_order = -2
+additive = false
+
+[sub_resource type="Resource" id="floor_in"]
+script = ExtResource("ramp")
+name = &"floor_in"
+kind = 1
+texture = ExtResource("sigil_middle")
+noise = ExtResource("chunky_noise")
+delay = 0.03333
+life = 0.6
+size_start = 0.6
+size_end = 1.5
+size_curve = ExtResource("snap")
+rotation_degrees = Vector3(-90, 0, 0)
+offset = Vector3(0, 0.04, 0)
+offset_end = Vector3(0, 0.04, 0)
+moves = true
+move_share = 0.3
+move_power = 0.5
+turn_degrees = Vector3(0, 0, -180)
+reveal_curve = ExtResource("draw_on")
+erode_curve = ExtResource("erode_end")
+erode_by_order = 0.25
+erode_rim = 0
+heat_curve = ExtResource("sigil_heat")
+draw_order = -2
+additive = false
+
+[sub_resource type="Resource" id="clamp"]
+script = ExtResource("ramp")
+name = &"clamp"
+kind = 1
+texture = ExtResource("sigil_outer")
+noise = ExtResource("chunky_noise")
+delay = 0.05
+life = 0.53333
+size_start = 2.9
+size_end = 1.45
+size_curve = ExtResource("clamp")
+rotation_degrees = Vector3(-90, 0, 0)
+offset = Vector3(0, 1.6, 0)
+offset_end = Vector3(0, 0.9, 0)
+moves = true
+move_share = 0.28
+move_power = 3
+turn_degrees = Vector3(0, 0, -60)
+reveal_curve = ExtResource("draw_on")
+erode_curve = ExtResource("erode_end")
+erode_by_order = 0.25
+erode_rim = 0
+heat_curve = ExtResource("sigil_heat")
+draw_order = 0
+additive = false
+
+[sub_resource type="Resource" id="crown"]
+script = ExtResource("ramp")
+name = &"crown"
+kind = 1
+texture = ExtResource("sigil_outer")
+noise = ExtResource("chunky_noise")
+delay = 0.06667
+life = 0.56667
+size_start = 0.5
+size_end = 1.4
+size_curve = ExtResource("snap")
+rotation_degrees = Vector3(-90, 0, 0)
+offset = Vector3(0, 2.7, 0)
+offset_end = Vector3(0, 2.1, 0)
+moves = true
+move_share = 0.3
+move_power = 0.5
+turn_degrees = Vector3(0, 0, 180)
+reveal_curve = ExtResource("draw_on")
+erode_curve = ExtResource("erode_end")
+erode_by_order = 0.25
+erode_rim = 0
+heat_curve = ExtResource("sigil_heat")
+draw_order = 1
+additive = false
+
+[sub_resource type="Resource" id="shine"]
+script = ExtResource("ramp")
+name = &"shine"
+kind = 1
+texture = ExtResource("soft_glow")
+delay = 0
+life = 0.56667
+additive = true
+soft = true
+size_start = 1.4
+size_end = 2.6
+strength_curve = ExtResource("pop_hold")
+rotation_degrees = Vector3(-90, 0, 0)
+offset = Vector3(0, 0.05, 0)
+tone_gain = Vector3(1, 0.16, 1)
+draw_order = -3
+
+[sub_resource type="Resource" id="lock"]
+script = ExtResource("ramp")
+name = &"lock"
+kind = 0
+texture = ExtResource("soft_glow")
+delay = 0.2
+life = 0.11667
+additive = true
+soft = true
+size_start = 1.4
+size_end = 2
+strength_curve = ExtResource("quick")
+offset = Vector3(0, 0.95, 0)
+tone_gain = Vector3(1, 0.3, 1)
+draw_order = -1
+
+[sub_resource type="Resource" id="motes"]
+script = ExtResource("ramp")
+name = &"motes"
+kind = 3
+texture = ExtResource("mote")
+delay = 0.16667
+life = 0.66667
+size_curve = ExtResource("twinkle")
+spark_count = 14
+spark_size = 0.055
+bit_size_min = 0.4
+spark_speed = 0.8
+spark_spread_degrees = 20
+bit_direction = Vector3(0, 1, 0)
+spark_gravity = -0.8
+spark_emit_radius = 0.6
+random_roll = true
+bit_tumble = 200
+bit_life_spread = 0.4
+offset = Vector3(0, 0.3, 0)
+draw_order = 2
+additive = false
+
+[sub_resource type="Resource" id="lamp"]
+script = ExtResource("ramp")
+name = &"lamp"
+kind = 5
+delay = 0
+life = 0.56667
+size_start = 2.2
+size_end = 2.2
+strength_curve = ExtResource("pop_hold")
+lamp_energy = 1.6
+offset = Vector3(0, 0.3, 0)
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"magic_circle"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("floor"), SubResource("floor_in"), SubResource("clamp"), SubResource("crown"), SubResource("shine"), SubResource("lock"), SubResource("motes"), SubResource("lamp")])
+
+[resource]
+script = ExtResource("preset")
+id = &"magic_circle"
+use_for = "A sigil of three hexagon frames that opens under the enemy, turns, locks on the contact and breaks."
+look = SubResource("the_look")
+place = 1
+lead_frames = 12
+fly_frames = 0

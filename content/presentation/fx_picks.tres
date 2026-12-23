@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/fx_picks.gd" id="1"]
 [ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="light"]
 [ext_resource type="Resource" path="res://content/presentation/fx_palettes/fire.tres" id="fire"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/crimson.tres" id="crimson"]
 
 [resource]
 script = ExtResource("1")
@@ -11,7 +12,8 @@ fps = 60.0
 roles = Array[StringName]([&"core", &"body", &"deep", &"smoke", &"rock"])
 palettes = {
 &"light": ExtResource("light"),
-&"fire": ExtResource("fire")
+&"fire": ExtResource("fire"),
+&"crimson": ExtResource("crimson")
 }
 sizes = {
 &"S": 0.6,

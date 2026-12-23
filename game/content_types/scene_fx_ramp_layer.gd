@@ -4,7 +4,8 @@ extends SceneFxLayer
 ## in which order it appears and dies; the colours are palette ROLES (core, body, deep...), so any palette fits.
 ## It dies by breaking apart (`erode_curve`) or shrinking, not by turning see-through.
 ## Used from the parent: name, texture, additive, delay, life, size_start, size_end, offset(s), moves, the
-## spark_* numbers and rotation_degrees. Sizes are metres at size M. Presentation only.
+## spark_* numbers, rotation_degrees and turn_degrees.z (a turn that ends: over `move_share` of the life, by
+## `move_power`). Sizes are metres at size M. Presentation only.
 
 ## CARD faces the camera. PLATE lies in the effect's own X-Y plane (its +Z is where the hit goes).
 ## NEEDLE keeps its long side (the picture's top) along the effect's +Z and turns around it to face the camera.
@@ -32,6 +33,8 @@ enum Kind { CARD, PLATE, NEEDLE, BITS, TRAIL, LAMP }
 @export var strength_curve: Curve
 ## Brightness of the hot tone alone: white for a few frames, then the palette's own colour. Empty = full.
 @export var heat_curve: Curve
+## Width alone, against the size: a column of light that thins away. Empty = steady.
+@export var width_curve: Curve
 @export_group("Breaking apart")
 @export var noise: Texture2D
 @export var noise_tiles: float = 1.0
@@ -39,6 +42,8 @@ enum Kind { CARD, PLATE, NEEDLE, BITS, TRAIL, LAMP }
 @export_range(0.0, 1.0) var erode_by_order: float = 0.3  # tune-ok
 ## Width of the hot rim around the holes (0 = none).
 @export_range(0.0, 0.5) var erode_rim: float = 0.06  # tune-ok
+## On: the holes stay where they opened and only grow (big clouds). Off: they jump with every redraw (small, flickering shapes).
+@export var holes_stay: bool = false
 @export_group("Drawing")
 ## The outline is redrawn every so many seconds (0 = never), like hand-drawn frames, and by how much
 ## (share of the picture). Needs `noise`.
@@ -59,9 +64,23 @@ enum Kind { CARD, PLATE, NEEDLE, BITS, TRAIL, LAMP }
 @export var waver_speed: float = 3.0  # tune-ok
 ## Metres above the floor over which the layer fades in (0 = off), so smoke has no hard line on the ground.
 @export var floor_fade: float = 0.0
-@export_group("Bits (particles)")
-## Little pictures in the texture, columns and rows, played once over each bit's life.
+## Metres in front of a body, a wall or the floor over which it fades in (0 = off), so nothing cuts it with a line.
+@export var body_fade: float = 0.0
+## How soft the outline is (0 = a clean cut). Needs a picture with a wide soft border. The slider ends at half
+## because the shader cuts a picture's 0 to 1 shape in the middle: there is nothing further out to soften.
+@export_range(0.0, 0.5) var edge_soft: float = 0.0  # tune-ok
+## How solid the whole layer is (1 = you can't see through it).
+@export_range(0.0, 1.0) var opacity: float = 1.0
+## With flashes switched off only the hot tone gets dimmer and the shape stays solid, instead of all of it
+## turning see-through. For big shapes.
+@export var dims_heat_only: bool = false
+@export_group("Little pictures")
+## Little pictures in the texture, columns and rows, played once over the life of the layer (or of each bit).
 @export var flipbook: Vector2i = Vector2i.ONE
+@export_group("Bits (particles)")
+## The bits start on a ball of `spark_emit_radius` and fly to its middle, arriving as they die (their speed
+## follows from that): power being drawn in. The spark speed, damping and gravity numbers are not used.
+@export var gathers: bool = false
 ## Bits point where they fly, this many times longer than wide (0 = round, facing the camera).
 @export var bit_stretch: float = 0.0
 ## Smallest bit against `spark_size`, and the share of the life by which some die earlier.
@@ -114,8 +133,14 @@ func validate() -> Array[String]:
 		out.append("layer %s: erode_curve, boil and waver need a noise texture" % name)
 	if kind != Kind.BITS and (size_start < 0.0 or size_end < 0.0 or maxf(size_start, size_end) <= 0.0):
 		out.append("layer %s: size_start and size_end must not be negative or both 0" % name)
-	if kind == Kind.BITS and (spark_count <= 0 or spark_size <= 0.0 or flipbook.x < 1 or flipbook.y < 1):
-		out.append("layer %s: spark_count, spark_size and flipbook must be above 0" % name)
+	if kind == Kind.BITS and (spark_count <= 0 or spark_size <= 0.0 ):
+		out.append("layer %s: spark_count and spark_size must be above 0" % name)
+	if flipbook.x < 1 or flipbook.y < 1:
+		out.append("layer %s: flipbook needs at least 1 column and 1 row" % name)
+	if gathers and (kind != Kind.BITS or spark_emit_radius <= 0.0):
+		out.append("layer %s: gathers needs bits and a spark_emit_radius" % name)
+	if edge_soft < 0.0 or body_fade < 0.0 or opacity <= 0.0:
+		out.append("layer %s: edge_soft and body_fade must not be negative, opacity must be above 0" % name)
 	if kind == Kind.TRAIL and trail_seconds <= 0.0:
 		out.append("layer %s: trail_seconds is 0 or less" % name)
 	if kind == Kind.LAMP and lamp_energy <= 0.0:

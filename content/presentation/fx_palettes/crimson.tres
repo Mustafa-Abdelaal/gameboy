@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SceneFxPalette" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_palette.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fx_crimson"
+colors = {
+&"core": Color(9.5, 4.1, 0.45, 1),
+&"body": Color(0.5, 0.004, 0.035, 1),
+&"deep": Color(0.03, 0.004, 0.008, 1),
+&"smoke": Color(0.17, 0.145, 0.15, 1),
+&"rock": Color(0.01, 0.0105, 0.0145, 1)
+}

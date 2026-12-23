@@ -4,12 +4,17 @@ extends Node3D
 ## Arguments after `--`: --bench=<preset,preset or all> --palette= --weight= --direction= --out=<folder> [--lamp-only]
 ## Per preset it writes out/<preset>/frames/*.png (every 2nd frame, the lamp off, for the score) and
 ## out/<preset>/sheet.png (12 moments with the lamp on). `basic` plays a whole light attack from these presets.
+## --size= overrides the size a preset is shown in (LARGE below, otherwise M); --wide shows any size from the
+## far camera, with the whole body in the picture.
 
 @export var stage: StageData
 @export var battle: BattlePresentationConfig
 ## Metres between the camera and the target, and the camera's view angle: a hit shot of the battle.
 @export var camera_distance := 6.5
 @export var camera_fov := 37.5
+## The same for the biggest effects (size XL), nearer to the battle's overview, and how far up the camera looks then.
+@export var wide_distance := 14.0
+@export var wide_look_up := 1.3
 @export var attacker_at := Vector3(-2.7, 0.0, -2.0)
 @export var target_at := Vector3(0.6, 0.0, -1.6)
 ## Frames between the start and the blow.
@@ -24,6 +29,9 @@ extends Node3D
 const SETTLE_FRAMES := 6
 const STILL_VISIBLE := 0.04  # share of the strongest picture
 const BASIC := [["glint", "S", "contact-24"], ["bolt_small", "M", "contact"], ["hit_burst", "M", "contact"], ["dust_puff", "S", "contact"], ["embers", "M", "contact+4"]]
+const ALL := ["glint", "bolt_small", "hit_burst", "embers", "dust_puff", "blast", "shock_floor", "ground_slam", "charge_gather", "magic_circle", "pillar", "aftermath_smoke", "basic"]
+## The size the larger presets are used in; their sheets show the whole picture, not only the target.
+const LARGE := {"blast": "XL", "ground_slam": "XL", "aftermath_smoke": "XL", "shock_floor": "L", "charge_gather": "L", "pillar": "M"}
 
 var _camera: Camera3D
 var _actor: Node3D
@@ -31,6 +39,8 @@ var _target: Node3D
 var _picks: FxPicks
 var _body: StandardMaterial3D
 var _args := {}
+var _cost := ""
+var _most_bits := 0
 
 
 func _ready() -> void:
@@ -64,12 +74,21 @@ func _build() -> void:
 	_camera = Camera3D.new()
 	_camera.fov = camera_fov
 	add_child(_camera)
+	_camera.make_current()
+	_aim("M")
+
+
+func _size_of(preset_name: String) -> String:
+	return _args.get("size", LARGE.get(preset_name, "M"))
+
+
+func _aim(size: String) -> void:
+	var wide := size == "XL" or _args.has("wide")
 	var chest := target_at + Vector3.UP * _picks.reference_height * _picks.chest_share
 	var back := (battle.camera_position - battle.camera_look_at).normalized()
-	var middle := chest + (attacker_at - target_at) * look_share
-	_camera.position = middle + back * camera_distance
+	var middle := chest + (attacker_at - target_at) * look_share + Vector3.UP * (wide_look_up if wide else 0.0)
+	_camera.position = middle + back * (wide_distance if wide else camera_distance)
 	_camera.look_at(middle)
-	_camera.make_current()
 
 
 func _run() -> void:
@@ -77,20 +96,22 @@ func _run() -> void:
 		await get_tree().process_frame
 	var out: String = _args.get("out", "user://fx_bench")
 	DirAccess.make_dir_recursive_absolute(out)
-	(await _grab()).save_png(out.path_join("plate.png"))
-	await _save_mask(out.path_join("mask.png"))
 	var names: PackedStringArray = _args.get("bench", "all").split(",")
 	if names[0] == "all":
-		names = PackedStringArray(["glint", "bolt_small", "hit_burst", "embers", "dust_puff", "basic"])
+		names = PackedStringArray(ALL)
 	for preset_name in names:
 		var folder := out.path_join(preset_name)
 		DirAccess.make_dir_recursive_absolute(folder.path_join("frames"))
+		_aim(_size_of(preset_name))
+		await _grab()
+		(await _grab()).save_png(folder.path_join("plate.png"))
+		await _save_mask(folder.path_join("mask.png"))
 		if preset_name != "basic" and not _args.has("lamp-only"):
 			var shots := await _play(preset_name, false)
 			for i in shots.size():
 				shots[i].save_png(folder.path_join("frames/%03d.png" % (i * step)))
 		_sheet(await _play(preset_name, true), preset_name).save_png(folder.path_join("sheet.png"))
-		print("fx_bench: %s done" % preset_name)
+		print("fx_bench: %s done, %s" % [preset_name, _cost])
 	print("fx_bench: RESULT ok")
 	get_tree().quit()
 
@@ -98,7 +119,7 @@ func _run() -> void:
 ## One play from start to gone: a picture every `step` frames.
 func _play(preset_name: String, with_lamp: bool) -> Array[Image]:
 	var schedule := FxSchedule.new()
-	for item in BASIC if preset_name == "basic" else [[preset_name, "M", "contact"]]:
+	for item in BASIC if preset_name == "basic" else [[preset_name, _size_of(preset_name), "contact"]]:
 		var e := FxScheduleEntry.new()
 		e.preset = item[0]
 		e.size = item[1]
@@ -115,10 +136,13 @@ func _play(preset_name: String, with_lamp: bool) -> Array[Image]:
 	player.play(schedule, _actor, _target, [_target] as Array[Node3D], _camera, [] as Array[Node], contact)
 	var shots: Array[Image] = []
 	var frame := 0
+	_cost = ""
+	_most_bits = 0
 	while player.is_playing():
 		if not with_lamp:
 			for lamp in player.find_children("*", "OmniLight3D", true, false):
 				(lamp as OmniLight3D).light_cull_mask = 0
+		_count(player)
 		if frame % step == 0:
 			shots.append(await _grab())
 		await get_tree().process_frame
@@ -127,6 +151,27 @@ func _play(preset_name: String, with_lamp: bool) -> Array[Image]:
 	player.queue_free()
 	await get_tree().process_frame
 	return shots
+
+
+## The most that is on screen in one frame: drawn layers, lamps and bits. (The invisible capture has no real
+## graphics card, so there is no honest time to print.)
+func _count(player: FxSchedulePlayer) -> void:
+	var draws := 0
+	var lamps := 0
+	var bits := 0
+	for node in player.find_children("*", "Node3D", true, false):
+		if not (node as Node3D).visible:
+			continue
+		if node is CPUParticles3D:
+			bits += (node as CPUParticles3D).amount
+			draws += 1
+		elif node is MeshInstance3D:
+			draws += 1
+		elif node is OmniLight3D:
+			lamps += 1
+	if bits + draws > _most_bits:
+		_most_bits = bits + draws
+		_cost = "at most %d draws, %d bits, %d lamps" % [draws, bits, lamps]
 
 
 func _grab() -> Image:
@@ -178,7 +223,7 @@ func _sheet(shots: Array[Image], preset_name: String) -> Image:
 	var full := shots[0].get_size()
 	var to_picture := Vector2(full) / get_viewport().get_visible_rect().size
 	var travels := preset_name in ["bolt_small", "basic"]
-	var cell := full if travels else full / 2
+	var cell := full if travels or preset_name in LARGE else full / 2
 	var centre := Vector2i(_camera.unproject_position(target_at + Vector3.UP * (0.3 if preset_name == "dust_puff" else 1.05)) * to_picture)
 	if preset_name == "glint":
 		centre = Vector2i(_camera.unproject_position(_hand()) * to_picture)

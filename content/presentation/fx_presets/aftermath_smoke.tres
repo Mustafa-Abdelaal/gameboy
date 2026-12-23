@@ -1,0 +1,156 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/smoke_sheet.png" id="smoke_sheet"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/smoke_life.tres" id="smoke_life"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/twinkle.tres" id="twinkle"]
+
+[sub_resource type="Resource" id="bank"]
+script = ExtResource("ramp")
+name = &"bank"
+kind = 3
+texture = ExtResource("smoke_sheet")
+delay = 0
+life = 1.46667
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+flipbook = Vector2i(4, 4)
+tone_gain = Vector3(0.36, 0.46, 0.58)
+size_curve = ExtResource("smoke_life")
+spark_count = 11
+spark_size = 0.8
+bit_size_min = 0.6
+bit_direction = Vector3(1, 0, 0)
+bit_flatness = 1
+spark_spread_degrees = 180
+spark_speed = 12
+spark_speed_min_share = 0.55
+spark_damping_min_share = 8
+spark_damping_max_share = 10
+bit_stretch = 1.8
+floor_fade = 0.06
+spark_gravity = -0.12
+bit_life_spread = 0.3
+edge_soft = 0.34
+opacity = 0.3
+body_fade = 0.6
+draw_order = -1
+offset = Vector3(0, 0.16, 0)
+spark_emit_radius = 0.8
+additive = false
+
+[sub_resource type="Resource" id="rise"]
+script = ExtResource("ramp")
+name = &"rise"
+kind = 3
+texture = ExtResource("smoke_sheet")
+delay = 0.13333
+life = 1.4
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+flipbook = Vector2i(4, 4)
+tone_gain = Vector3(0.28, 0.36, 0.46)
+size_curve = ExtResource("smoke_life")
+spark_count = 5
+spark_size = 1
+bit_size_min = 0.6
+bit_direction = Vector3(0, 1, 0)
+bit_flatness = 0
+spark_spread_degrees = 60
+spark_speed = 0.9
+spark_speed_min_share = 0.55
+spark_damping_min_share = 0.6
+spark_damping_max_share = 1.2
+bit_stretch = 0
+floor_fade = 0
+spark_gravity = -0.18
+bit_life_spread = 0.3
+edge_soft = 0.34
+opacity = 0.3
+body_fade = 0.6
+draw_order = -2
+offset = Vector3(0, 0.5, 0)
+spark_emit_radius = 0.8
+pull = -0.5
+additive = false
+
+[sub_resource type="Resource" id="wisps"]
+script = ExtResource("ramp")
+name = &"wisps"
+kind = 3
+texture = ExtResource("smoke_sheet")
+delay = 0.43333
+life = 1
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+flipbook = Vector2i(4, 4)
+tone_gain = Vector3(0.42, 0.62, 0.95)
+size_curve = ExtResource("smoke_life")
+spark_count = 5
+spark_size = 0.6
+bit_size_min = 0.6
+bit_direction = Vector3(0, 1, 0)
+bit_flatness = 0
+spark_spread_degrees = 180
+spark_speed = 0.6
+spark_speed_min_share = 0.55
+spark_damping_min_share = 0.6
+spark_damping_max_share = 1.2
+bit_stretch = 0
+floor_fade = 0
+spark_gravity = -0.12
+bit_life_spread = 0.3
+edge_soft = 0.34
+opacity = 0.35
+body_fade = 0.35
+draw_order = 0
+offset = Vector3(0, 0.5, 0)
+spark_emit_radius = 0.6
+additive = false
+
+[sub_resource type="Resource" id="embers"]
+script = ExtResource("ramp")
+name = &"embers"
+kind = 3
+texture = ExtResource("mote")
+delay = 0.06667
+life = 1.2
+size_curve = ExtResource("twinkle")
+spark_count = 12
+spark_size = 0.045
+bit_size_min = 0.4
+spark_speed = 0.7
+spark_spread_degrees = 70
+bit_direction = Vector3(0, 1, 0)
+spark_gravity = -0.2
+spark_emit_radius = 0.6
+random_roll = true
+bit_tumble = 240
+bit_life_spread = 0.5
+spark_explosiveness = 0.5
+offset = Vector3(0, 0.5, 0)
+draw_order = 2
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"aftermath_smoke"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("bank"), SubResource("rise"), SubResource("wisps"), SubResource("embers")])
+
+[resource]
+script = ExtResource("preset")
+id = &"aftermath_smoke"
+use_for = "Smoke left hanging after a big blast: low, thin and slow, with a few last sparks."
+look = SubResource("the_look")
+place = 1
+lead_frames = 0
+fly_frames = 0

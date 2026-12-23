@@ -1,0 +1,246 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/light_shaft.png" id="light_shaft"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/solid.tres" id="solid"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/reveal_fast.tres" id="reveal_fast"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/thin_away.tres" id="thin_away"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_late.tres" id="erode_late"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/shaft_heat.tres" id="shaft_heat"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/soft_glow.png" id="soft_glow"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/quick.tres" id="quick"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/floor_ring.png" id="floor_ring"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/snap.tres" id="snap"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_mid.tres" id="erode_mid"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/heat_flash.tres" id="heat_flash"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/streak.png" id="streak"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/twinkle.tres" id="twinkle"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/smoke_sheet.png" id="smoke_sheet"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/smoke_life.tres" id="smoke_life"]
+
+[sub_resource type="Resource" id="shaft_dark"]
+script = ExtResource("ramp")
+name = &"shaft_dark"
+kind = 0
+texture = ExtResource("light_shaft")
+noise = ExtResource("chunky_noise")
+delay = 0.01667
+life = 0.4
+size_start = 1.6
+size_end = 1.6
+offset = Vector3(0, 2.6, 0)
+size_curve = ExtResource("solid")
+stretch = Vector2(1, 3.2)
+reveal_curve = ExtResource("reveal_fast")
+width_curve = ExtResource("thin_away")
+tone_mid = &"deep"
+tone_high = &"body"
+erode_curve = ExtResource("erode_late")
+erode_by_order = 0.5
+erode_rim = 0
+redraw_seconds = 0.03333
+boil = 0.03
+draw_order = -3
+pull = -1
+opacity = 0.6
+additive = false
+holes_stay = true
+
+[sub_resource type="Resource" id="shaft"]
+script = ExtResource("ramp")
+name = &"shaft"
+kind = 0
+texture = ExtResource("light_shaft")
+noise = ExtResource("chunky_noise")
+delay = 0
+life = 0.36667
+size_start = 1.1
+size_end = 1.1
+offset = Vector3(0, 1.76, 0)
+size_curve = ExtResource("solid")
+stretch = Vector2(1, 3.2)
+reveal_curve = ExtResource("reveal_fast")
+width_curve = ExtResource("thin_away")
+erode_curve = ExtResource("erode_late")
+erode_by_order = 0.5
+erode_rim = 0
+heat_curve = ExtResource("shaft_heat")
+redraw_seconds = 0.03333
+boil = 0.03
+draw_order = -2
+pull = -0.9
+additive = true
+holes_stay = true
+
+[sub_resource type="Resource" id="halo"]
+script = ExtResource("ramp")
+name = &"halo"
+kind = 0
+texture = ExtResource("soft_glow")
+delay = 0.01667
+life = 0.3
+additive = true
+soft = true
+size_start = 2.2
+size_end = 2.8
+strength_curve = ExtResource("quick")
+offset = Vector3(0, 1.7, 0)
+stretch = Vector2(1, 2)
+tone_gain = Vector3(1, 0.3, 1)
+draw_order = -4
+pull = -1.2
+
+[sub_resource type="Resource" id="pool"]
+script = ExtResource("ramp")
+name = &"pool"
+kind = 1
+texture = ExtResource("soft_glow")
+delay = 0.05
+life = 0.4
+additive = true
+soft = true
+size_start = 0.9
+size_end = 2.2
+strength_curve = ExtResource("quick")
+rotation_degrees = Vector3(-90, 0, 0)
+offset = Vector3(0, 0.04, 0)
+tone_gain = Vector3(1, 1.6, 1)
+draw_order = -1
+
+[sub_resource type="Resource" id="ring"]
+script = ExtResource("ramp")
+name = &"ring"
+kind = 1
+texture = ExtResource("floor_ring")
+noise = ExtResource("chunky_noise")
+delay = 0.06667
+life = 0.3
+size_start = 0.4
+size_end = 2.1
+size_curve = ExtResource("snap")
+rotation_degrees = Vector3(-90, 0, 0)
+offset = Vector3(0, 0.03, 0)
+erode_curve = ExtResource("erode_mid")
+erode_by_order = 0.35
+erode_rim = 0
+heat_curve = ExtResource("heat_flash")
+random_roll = true
+draw_order = 0
+additive = false
+
+[sub_resource type="Resource" id="up"]
+script = ExtResource("ramp")
+name = &"up"
+kind = 3
+texture = ExtResource("streak")
+delay = 0.06667
+life = 0.5
+size_curve = ExtResource("hold_shrink")
+spark_count = 14
+spark_size = 0.04
+bit_stretch = 6
+spark_speed = 4
+spark_speed_min_share = 0.4
+spark_spread_degrees = 28
+bit_direction = Vector3(0, 1, 0)
+spark_gravity = 0
+spark_damping_min_share = 0.5
+spark_damping_max_share = 1.2
+spark_emit_radius = 0.45
+bit_life_spread = 0.4
+offset = Vector3(0, 0.2, 0)
+draw_order = 2
+additive = false
+
+[sub_resource type="Resource" id="motes"]
+script = ExtResource("ramp")
+name = &"motes"
+kind = 3
+texture = ExtResource("mote")
+delay = 0.1
+life = 0.73333
+size_curve = ExtResource("twinkle")
+spark_count = 12
+spark_size = 0.05
+bit_size_min = 0.4
+spark_speed = 1
+spark_spread_degrees = 40
+bit_direction = Vector3(0, 1, 0)
+spark_gravity = -0.4
+spark_emit_radius = 0.6
+random_roll = true
+bit_tumble = 250
+bit_life_spread = 0.4
+offset = Vector3(0, 0.5, 0)
+draw_order = 2
+additive = false
+
+[sub_resource type="Resource" id="dust"]
+script = ExtResource("ramp")
+name = &"dust"
+kind = 3
+texture = ExtResource("smoke_sheet")
+delay = 0.08333
+life = 0.5
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+flipbook = Vector2i(4, 4)
+tone_gain = Vector3(0.42, 0.62, 0.95)
+size_curve = ExtResource("smoke_life")
+spark_count = 9
+spark_size = 0.5
+bit_size_min = 0.6
+bit_direction = Vector3(1, 0, 0)
+bit_flatness = 1
+spark_spread_degrees = 180
+spark_speed = 9
+spark_speed_min_share = 0.55
+spark_damping_min_share = 8
+spark_damping_max_share = 10
+bit_stretch = 1.8
+floor_fade = 0.06
+spark_gravity = -0.12
+bit_life_spread = 0.3
+edge_soft = 0.12
+opacity = 0.5
+body_fade = 0.35
+draw_order = -1
+offset = Vector3(0, 0.08, 0)
+spark_emit_radius = 0.3
+additive = false
+
+[sub_resource type="Resource" id="lamp"]
+script = ExtResource("ramp")
+name = &"lamp"
+kind = 5
+delay = 0.01667
+life = 0.33333
+size_start = 2.8
+size_end = 2.8
+strength_curve = ExtResource("quick")
+lamp_energy = 4
+offset = Vector3(0, 1, 0.4)
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"pillar"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("shaft_dark"), SubResource("shaft"), SubResource("halo"), SubResource("pool"), SubResource("ring"), SubResource("up"), SubResource("motes"), SubResource("dust"), SubResource("lamp")])
+
+[resource]
+script = ExtResource("preset")
+id = &"pillar"
+use_for = "A column of light that comes down on the enemy from above."
+look = SubResource("the_look")
+place = 1
+lead_frames = 4
+fly_frames = 0

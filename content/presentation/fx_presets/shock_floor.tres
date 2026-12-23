@@ -1,0 +1,168 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/floor_ring.png" id="floor_ring"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/snap.tres" id="snap"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_mid.tres" id="erode_mid"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/heat_flash.tres" id="heat_flash"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/soft_glow.png" id="soft_glow"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/quick.tres" id="quick"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/streak.png" id="streak"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/smoke_sheet.png" id="smoke_sheet"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/smoke_life.tres" id="smoke_life"]
+
+[sub_resource type="Resource" id="ring"]
+script = ExtResource("ramp")
+name = &"ring"
+kind = 1
+texture = ExtResource("floor_ring")
+noise = ExtResource("chunky_noise")
+delay = 0
+life = 0.36667
+size_start = 0.5
+size_end = 2.6
+size_curve = ExtResource("snap")
+rotation_degrees = Vector3(-90, 0, 0)
+offset = Vector3(0, 0.03, 0)
+erode_curve = ExtResource("erode_mid")
+erode_by_order = 0.35
+erode_rim = 0
+heat_curve = ExtResource("heat_flash")
+redraw_seconds = 0.04167
+boil = 0.02
+random_roll = true
+draw_order = -1
+additive = false
+holes_stay = true
+
+[sub_resource type="Resource" id="second"]
+script = ExtResource("ramp")
+name = &"second"
+kind = 1
+texture = ExtResource("floor_ring")
+noise = ExtResource("chunky_noise")
+delay = 0.08333
+life = 0.4
+size_start = 0.4
+size_end = 2
+size_curve = ExtResource("snap")
+rotation_degrees = Vector3(-90, 0, 0)
+offset = Vector3(0, 0.02, 0)
+erode_curve = ExtResource("erode_mid")
+erode_by_order = 0.35
+erode_rim = 0
+tone_high = &"body"
+tone_mid = &"deep"
+random_roll = true
+draw_order = -2
+additive = false
+
+[sub_resource type="Resource" id="shine"]
+script = ExtResource("ramp")
+name = &"shine"
+kind = 1
+texture = ExtResource("soft_glow")
+delay = 0
+life = 0.13333
+additive = true
+soft = true
+size_start = 1
+size_end = 2.4
+strength_curve = ExtResource("quick")
+rotation_degrees = Vector3(-90, 0, 0)
+offset = Vector3(0, 0.04, 0)
+tone_gain = Vector3(1, 0.3, 1)
+draw_order = -1
+
+[sub_resource type="Resource" id="sparks"]
+script = ExtResource("ramp")
+name = &"sparks"
+kind = 3
+texture = ExtResource("streak")
+delay = 0.01667
+life = 0.36667
+size_curve = ExtResource("hold_shrink")
+spark_count = 14
+spark_size = 0.045
+bit_stretch = 6
+spark_speed = 6
+spark_speed_min_share = 0.5
+spark_spread_degrees = 180
+bit_direction = Vector3(1, 0.12, 0)
+bit_flatness = 0.9
+spark_gravity = 2
+spark_damping_min_share = 1.5
+spark_damping_max_share = 2.5
+bit_life_spread = 0.4
+offset = Vector3(0, 0.08, 0)
+draw_order = 1
+additive = false
+
+[sub_resource type="Resource" id="dust"]
+script = ExtResource("ramp")
+name = &"dust"
+kind = 3
+texture = ExtResource("smoke_sheet")
+delay = 0.03333
+life = 0.5
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+flipbook = Vector2i(4, 4)
+tone_gain = Vector3(0.42, 0.62, 0.95)
+size_curve = ExtResource("smoke_life")
+spark_count = 12
+spark_size = 0.5
+bit_size_min = 0.6
+bit_direction = Vector3(1, 0, 0)
+bit_flatness = 1
+spark_spread_degrees = 180
+spark_speed = 11
+spark_speed_min_share = 0.55
+spark_damping_min_share = 8
+spark_damping_max_share = 10
+bit_stretch = 1.8
+floor_fade = 0.06
+spark_gravity = -0.12
+bit_life_spread = 0.3
+edge_soft = 0.12
+opacity = 0.38
+body_fade = 0.35
+draw_order = -1
+offset = Vector3(0, 0.08, 0)
+spark_emit_radius = 0.6
+additive = false
+
+[sub_resource type="Resource" id="lamp"]
+script = ExtResource("ramp")
+name = &"lamp"
+kind = 5
+delay = 0
+life = 0.23333
+size_start = 2.4
+size_end = 2.4
+strength_curve = ExtResource("quick")
+lamp_energy = 2.5
+offset = Vector3(0, 0.25, 0)
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"shock_floor"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("ring"), SubResource("second"), SubResource("shine"), SubResource("sparks"), SubResource("dust"), SubResource("lamp")])
+
+[resource]
+script = ExtResource("preset")
+id = &"shock_floor"
+use_for = "A wave running out along the floor from the blow."
+look = SubResource("the_look")
+place = 1
+lead_frames = 0
+fly_frames = 0

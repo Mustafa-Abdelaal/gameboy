@@ -10,7 +10,7 @@ Every PNG is data, not a colour picture (import without sRGB). One channel layou
 Every shape keeps an empty margin, so no quad edge can show. Same input, same bytes out.
 """
 import math, os, random, struct, sys, zlib
-from multiprocessing import Pool
+from concurrent.futures import ProcessPoolExecutor
 
 
 def save_png(path, w, h, rows):
@@ -304,9 +304,273 @@ def puff(out):
     save_png(out, 1024, 1024, [sum((frames[(j // 256) * 4 + c][j % 256] for c in range(4)), []) for j in range(1024)])
 
 
+def _soft_cell(cell, fields, warp):
+    """Reads a picture drawn at twice the size (lists of rows) through `warp`, and shrinks it: soft borders, so the
+    shader can cut a clean edge at any size. fields: one buffer per channel; warp(x, y) -> x, y in -1..1."""
+    big, out = cell * 2, []
+    rows = []
+    for j in range(big):
+        row = []
+        for i in range(big):
+            x, y = warp((i + 0.5) / cell - 1, 1 - (j + 0.5) / cell)
+            a, b = int((x + 1) * cell), int((1 - y) * cell)
+            row.append(tuple(f[b][a] for f in fields) if 0 <= a < big and 0 <= b < big else (0.0,) * len(fields))
+        rows.append(row)
+    kernel = [(o, w) for o, w in zip(range(-2, 4), (0.08, 0.18, 0.24, 0.24, 0.18, 0.08))]
+    for c in range(len(fields)):
+        thin = [[sum(w * rows[j][min(big - 1, max(0, 2 * i + o))][c] for o, w in kernel) for i in range(cell)] for j in range(big)]
+        out.append([[sum(w * thin[min(big - 1, max(0, 2 * j + o))][i] for o, w in kernel) for i in range(cell)] for j in range(cell)])
+    return [[tuple(out[c][j][i] for c in range(len(fields))) for i in range(cell)] for j in range(cell)]
+
+
+def _flame_balls(t):
+    """The fire cloud at `t` (0..1) as balls: x, y, depth, radius. Few and uneven, so that it reads as one mass:
+    a cap that rolls outward over its top, a stem that thins, and a skirt that runs out over the floor."""
+    rng, out = random.Random(21), []
+    ease = 1 - (1 - t) ** 2.2
+    high, wide, thick = -0.02 + 0.40 * ease, 0.27 + 0.19 * ease, 0.20 + 0.04 * ease
+    for ring, count in ((0.1, 6), (1.7, 5), (3.3, 5), (4.8, 5)):
+        for k in range(count):
+            around = (k + rng.uniform(-0.3, 0.3) + ring) * math.tau / count
+            roll = ring + rng.uniform(-0.35, 0.35) - 1.8 * ease
+            far = wide + thick * math.cos(roll)
+            out.append((far * math.sin(around), high + thick * math.sin(roll) + rng.uniform(-0.04, 0.04),
+                        far * math.cos(around), rng.choice((0.14, 0.20, 0.27, 0.31)) * (1 - 0.10 * t)))
+    out.append((-0.05, high + 0.13, 0.0, 0.36))
+    for k in range(9):                                                      # the stem
+        up = (k / 9 + 0.35 * ease) % 1.0
+        out.append((rng.uniform(-0.09, 0.09) * (1 + 0.6 * (1 - up)), -0.84 + up * (high + 0.72), rng.uniform(-0.1, 0.1),
+                    (0.27 - 0.10 * math.sin(up * math.pi)) * (1 - 0.25 * ease)))
+    for k in range(12):                                                     # the skirt
+        around, far = (k + rng.uniform(-0.3, 0.3)) * math.tau / 12, 0.26 + 0.44 * ease
+        size = rng.choice((0.10, 0.15, 0.22)) * (1 - 0.15 * t)
+        out.append((far * math.sin(around), -0.90 + size * 0.6, far * math.cos(around) * 0.8, size))
+    return out
+
+
+def _flame_frame(f, count, cell):
+    """The cloud is lit from its own hot heart, low inside: what faces the heart is hot, the crust outside is dark."""
+    big, t = cell * 2, f / (count - 1.0)
+    balls = _flame_balls(t)
+    depth = [[-9.0] * big for _ in range(big)]
+    shape, heat, order = ([[0.0] * big for _ in range(big)] for _ in range(3))
+    heart = -0.52 + 0.34 * t                                                # height of the hot heart
+    crust = 0.02 - 0.16 * t                                                 # the dark takes over from outside
+    for n, (bx, by, bz, br) in enumerate(balls):
+        for j in range(max(0, int((1 - by - br) * cell)), min(big, int((1 - by + br) * cell) + 1)):
+            py = 1 - (j + 0.5) / cell
+            y = (py - by) / br
+            for i in range(max(0, int((bx - br + 1) * cell)), min(big, int((bx + br + 1) * cell) + 1)):
+                px = (i + 0.5) / cell - 1
+                x = (px - bx) / br
+                q = x * x + y * y
+                if q >= 1:
+                    continue
+                z = math.sqrt(1 - q)
+                if bz + z * br <= depth[j][i]:
+                    continue
+                depth[j][i] = bz + z * br
+                hx, hy, hz = -px, heart - py, 0.16
+                away = math.sqrt(hx * hx + hy * hy + hz * hz)
+                glow = 0.62 * (x * hx + y * hy + z * hz) / away + 0.66 - 0.60 * away
+                shape[j][i] = 1.0
+                heat[j][i] = 1.0 if glow > 0.52 + 0.30 * t else (0.0 if glow < 0.10 - crust else 0.5)
+                order[j][i] = max(0.0, min(1.0, 0.30 + 0.38 * (by + 0.9) + 0.20 * ((n * 7) % 5) / 4))
+
+    def warp(x, y):                                                         # pulls the round balls into licks
+        k = 0.040 + 0.030 * t
+        wx = noise(x * 5.5 + 9, y * 4.2 + 9 - t * 2.2, 31) - 0.5 + 0.5 * (noise(x * 13 + 9, y * 9 + 9 - t * 4, 32) - 0.5)
+        wy = noise(x * 6.5 + 9, y * 3.6 + 9 - t * 2.2, 33) - 0.5 + 0.6 * (noise(x * 15 + 9, y * 6 + 9 - t * 4, 34) - 0.5)
+        return x + wx * k * 1.9, y - 0.35 * k + wy * k * 2.2
+    return _soft_cell(cell, (shape, heat, order), warp)
+
+
+def flame_cloud(out):
+    """4x3 little pictures of a fire blast: a ball that opens into a mushroom, hot low inside, dark outside."""
+    cell, count = 384, 12
+    with ProcessPoolExecutor(4) as pool:
+        frames = list(pool.map(_flame_frame, range(count), [count] * count, [cell] * count))
+    save_png(out, cell * 4, cell * 3, [sum((frames[(j // cell) * 4 + c][j % cell] for c in range(4)), []) for j in range(cell * 3)])
+
+
+def _smoke_frame(f):
+    """Flat smoke: one torn sheet with drifting holes, no balls. Wide soft borders, two flat tones."""
+    cell, t = 256, f / 15.0
+
+    def value(x, y):
+        bx, by = noise(x * 2.1 + 9, y * 2.6 + 9 - t * 0.7, 41) - 0.5, noise(x * 2.1 + 30, y * 2.6 + 9 + t * 0.5, 42) - 0.5
+        X, Y = x + bx * 0.75, y + by * 0.60
+        n = 0.62 * noise(X * 2.3 + 9, Y * 3.4 + 9 - t * 0.9, 43) + 0.28 * noise(X * 5.2 + 9, Y * 7 + 9 - t * 1.6, 44) + 0.10 * noise(X * 12 + 9, Y * 15 + 9 - t * 2.2, 45)
+        away = (X / 0.86) ** 2 + ((Y + 0.06) / 0.66) ** 2
+        return n, 1.02 - 0.80 * away + (n - 0.5) * 1.9 - 0.95 * t ** 1.3
+
+    def px(x, y):
+        n, here = value(x, y)
+        margin = max(0.0, min(1.0, (0.97 - max(abs(x), abs(y))) / 0.14))
+        lit = here - value(x - 0.03, y + 0.13)[1]
+        return max(0.0, min(1.0, 0.5 + (here - 0.42) * 0.85)) * margin, max(0.0, min(1.0, 0.75 + lit * 1.1)), n
+    return draw(cell, cell, px)
+
+
+def smoke_sheet(out):
+    """4x4 little pictures of thin flat smoke that drifts, tears and goes."""
+    with ProcessPoolExecutor(4) as pool:
+        frames = list(pool.map(_smoke_frame, range(16)))
+    save_png(out, 1024, 1024, [sum((frames[(j // 256) * 4 + c][j % 256] for c in range(4)), []) for j in range(1024)])
+
+
+def _seg(x, y, x0, y0, x1, y1):
+    """Distance to a line piece, and how far along it (0..1)."""
+    vx, vy = x1 - x0, y1 - y0
+    t = max(0.0, min(1.0, ((x - x0) * vx + (y - y0) * vy) / (vx * vx + vy * vy or 1e-9)))
+    return math.hypot(x - x0 - vx * t, y - y0 - vy * t), t
+
+
+def floor_crack(out):
+    """Straight, angular cracks running out from the middle: a dark gap with a thin hot line at the bottom.
+    Order = the way travelled along the crack."""
+    rng, segs = random.Random(8), []
+
+    def walk(x, y, ang, width, far, left):
+        turn, last = rng.choice((-1, 1)), -1
+        while left > 0 and width > 0.005:
+            step, a = rng.uniform(0.20, 0.34), ang + turn * rng.uniform(0.10, 0.40)
+            nx, ny, thin = x + math.cos(a) * step, y + math.sin(a) * step, width * rng.uniform(0.58, 0.74)
+            if math.hypot(nx, ny) > 0.96:
+                break
+            last = len(segs)
+            segs.append((x, y, nx, ny, width, thin, far, far + step))
+            if rng.random() < 0.45 and left > 2:
+                walk(nx, ny, a - turn * rng.uniform(0.7, 1.15), thin * 0.8, far + step, left - 3)
+            x, y, width, far, left, turn = nx, ny, thin, far + step, left - 1, -turn
+        if last >= 0:
+            segs[last] = segs[last][:5] + (0.0,) + segs[last][6:]            # ends in a point
+    for i in range(7):
+        walk(0.0, 0.0, (i + rng.uniform(-0.28, 0.28)) * math.tau / 7, rng.uniform(0.060, 0.095), 0.0, 5)
+
+    def px(x, y):
+        best, order, share = -1.0, 1.0, 0.0
+        for x0, y0, x1, y1, w0, w1, f0, f1 in segs:
+            if min(x0, x1) - 0.09 < x < max(x0, x1) + 0.09 and min(y0, y1) - 0.09 < y < max(y0, y1) + 0.09:
+                d, t = _seg(x, y, x0, y0, x1, y1)
+                wide = w0 + (w1 - w0) * t
+                if wide - d > best:
+                    best, order, share = wide - d, f0 + (f1 - f0) * t, d / max(wide, 1e-4)
+        hot = 0.24 * max(0.0, 1 - math.hypot(x, y) / 0.80)                  # the line gets thinner outward and stops
+        return ramp(best, 0.008), tone((hot + 0.10 - share) * 0.05 if hot else -1.0, (hot - share) * 0.05, 0.004), min(1.0, order / 1.15)
+    save_png(out, 512, 512, draw(512, 512, px))
+
+
+def floor_ring(out):
+    """A wave running out over the floor: sharp hot front, torn tail behind it, different all the way round."""
+    def px(x, y):
+        r, a = math.hypot(x, y), math.atan2(y, x) / math.tau + 0.5
+        if r > 0.985 or r < 0.40:
+            return 0, 0, 0
+        slow, teeth = noise(a * 9, 0.5, 51, 9), noise(a * 46, r * 4, 52, 46)
+        front = 0.955 - 0.05 * noise(a * 14, 0.5, 53, 14)
+        wide = 0.06 + 0.16 * slow ** 1.5 + 0.30 * teeth ** 2 * (0.3 + slow)
+        d_out, d_in = front - r, r - (front - wide)
+        gap = noise(a * 23, r * 7, 54, 23) - 0.27 - max(0.0, 0.10 - d_in) * 1.2         # slits in the tail
+        d = min(d_out, d_in, gap * 0.12)
+        return ramp(d, 0.012), tone(min(d_out - 0.004, d_in - wide * 0.38), min(d_out - 0.007, wide * 0.30 - d_out), 0.010), 0.25 + 0.55 * max(0.0, min(1.0, 1 - d_out / 0.25)) * (0.6 + 0.4 * slow)
+    save_png(out, 512, 512, draw(512, 512, px))
+
+
+def slab(out):
+    """A flat broken plate of floor seen from the side: long and thin, sharp corners, a lit top, a dark broken side."""
+    whole = [(-0.94, 0.10), (-0.22, 0.44), (0.60, 0.36), (0.95, -0.04), (0.42, -0.42), (-0.10, -0.30), (-0.62, -0.36)]
+    face = [(-0.90, 0.11), (-0.20, 0.41), (0.58, 0.33), (0.88, 0.00), (0.26, -0.10), (-0.30, -0.06)]
+
+    def px(x, y):
+        d, f = poly_dist(x, y, whole), poly_dist(x, y, face)
+        return ramp(d, 0.03), tone(f, min(f, 0.055 - f, y - 0.12), 0.02), noise(x * 2 + 5, y * 2 + 5, 3)
+    save_png(out, 128, 128, draw(128, 128, px))
+
+
+def _hex(x, y, turn=0.0):
+    """Distance from the middle measured as a hexagon (1 = on the sides), and 0..1 from a corner to a side's middle."""
+    a = math.atan2(y, x) - turn
+    part = (a / (math.tau / 6)) % 1.0
+    return math.hypot(x, y) * math.cos((part - 0.5) * math.tau / 6), abs(part - 0.5) * 2
+
+
+def _sigil(out, lines):
+    """lines(x, y) -> how deep inside a line, and its place in the order (drawn from the corners inward)."""
+    def px(x, y):
+        d, order = lines(x, y)
+        return ramp(d, 0.008), tone(d - 0.008, d - 0.017, 0.006), order
+    save_png(out, 512, 512, draw(512, 512, px))
+
+
+def sigil_outer(out):
+    def lines(x, y):
+        h, side = _hex(x, y)
+        d = max(0.045 - abs(h - 0.79), 0.015 - abs(h - 0.685))
+        if side < 0.42:
+            d = max(d, min(0.050 - abs(h - 0.745), (0.09 - abs(side - 0.20)) if side < 0.32 else -1.0))   # plates on the sides
+        if side > 0.80:
+            d = max(d, 0.066 - abs(h - 0.79))                                                             # heavy corners
+        return d, 1 - side
+    _sigil(out, lines)
+
+
+def sigil_middle(out):
+    """The clockwork: a cog around the outside, three hexagons nested and turned against each other, rune marks."""
+    def lines(x, y):
+        r, a = math.hypot(x, y), (math.atan2(y, x) / math.tau) % 1.0
+        tooth = 0.085 if abs((a * 18) % 1.0 - 0.5) < 0.25 else 0.0
+        d = min(0.985 - 0.085 + tooth - r, r - 0.835)                       # the cog
+        for size, turn, half in ((0.70, 0.0, 0.026), (0.52, math.tau / 18, 0.021), (0.37, math.tau / 9, 0.026)):
+            d = max(d, half - abs(_hex(x, y, turn)[0] - size * math.cos(math.pi / 6)))
+        mark, n = (a * 12) % 1.0 - 0.5, int(a * 12)                         # short marks, long and doubled by turns
+        across = mark * math.tau * r / 12
+        if 0.725 < r < 0.800:
+            d = max(d, 0.013 - abs(abs(across) - (0.032 if n % 3 else 0.0)))
+        if r < 0.24:
+            d = max(d, 0.016 - abs(r - 0.17), 0.055 - r)                    # the axle
+        return d, abs(mark) * 2
+    _sigil(out, lines)
+
+
+def light_shaft(out):
+    """A column of light: strands that begin at different heights and stand on the floor. Order = from the top down."""
+    rng = random.Random(3)
+    strands = [(0.0, 0.50, 0.03)] + [(rng.uniform(-0.66, 0.66), rng.uniform(0.05, 0.20), rng.uniform(0.05, 0.42)) for _ in range(15)]
+
+    def px(x, y):
+        v = (1 - y) / 2                                                     # 0 top .. 1 floor
+        d, core = -1.0, -1.0
+        for i, (at, wide, top) in enumerate(strands):
+            if v < top or v > 0.985:
+                continue
+            t = min(1.0, (v - top) / (0.42 if i else 0.30))
+            foot = 1 + 0.35 * max(0.0, (v - 0.86) / 0.14) ** 2
+            half = wide * t ** 0.7 * foot * (0.90 + 0.20 * noise(v * 16 + i * 5, 0.5, 6))
+            X = abs(x - at * foot)
+            d = max(d, half - X)
+            core = max(core, half * (0.52 if i == 0 else 0.25) - X)
+        d = min(d, (0.985 - v) * 3)
+        return ramp(d, 0.02), tone(d - 0.055, core, 0.02), v
+    save_png(out, 256, 512, draw(256, 512, px))
+
+
+def core_orb(out):
+    """Gathered power: a hot ball in a ragged, turning skin."""
+    def px(x, y):
+        r, a = math.hypot(x, y), math.atan2(y, x)
+        swirl = a / math.tau + 0.5 + r * 0.55
+        skin = 0.60 + 0.30 * noise(swirl * 9, r * 2.0, 61, 9) ** 1.6
+        return ramp(skin - r, 0.02), tone(skin - 0.13 - r, 0.44 + 0.06 * noise(swirl * 9, 0.5, 62, 9) - r, 0.015), min(1.0, r)
+    save_png(out, 256, 256, draw(256, 256, px))
+
+
 ALL = {"impact_star": impact_star, "burst_dark": burst_dark, "glint_star": glint_star, "shock_ring": shock_ring,
        "burst_lines": burst_lines, "comet": comet, "ribbon": ribbon, "streak": streak, "pinwheel": pinwheel,
-       "mote": mote, "soft_glow": soft_glow, "chunky_noise": chunky_noise, "puff_4x4": puff}
+       "mote": mote, "soft_glow": soft_glow, "chunky_noise": chunky_noise, "puff_4x4": puff,
+       "flame_cloud": flame_cloud, "smoke_sheet": smoke_sheet,
+       "floor_crack": floor_crack, "floor_ring": floor_ring, "slab": slab, "sigil_outer": sigil_outer,
+       "sigil_middle": sigil_middle, "light_shaft": light_shaft, "core_orb": core_orb}
 
 
 def _run(job):
@@ -319,6 +583,6 @@ if __name__ == "__main__":
     if len(sys.argv) < 2 or any(n not in ALL for n in sys.argv[2:]):
         sys.exit(__doc__)
     os.makedirs(sys.argv[1], exist_ok=True)
-    with Pool(4) as pool:
-        for done in pool.imap_unordered(_run, [(n, sys.argv[1]) for n in sys.argv[2:] or ALL]):
+    with ProcessPoolExecutor(4) as pool:
+        for done in pool.map(_run, [(n, sys.argv[1]) for n in sys.argv[2:] or ALL]):
             print("wrote", done)
