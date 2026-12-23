@@ -21,7 +21,7 @@ import lint_recipe  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MIN_FREE_MB = 2000
 MOVE_KEYS = {"parts", "blend", "loop", "hold_end"}
-PART_KEYS = {"clip", "from", "to", "speed", "hold", "blend"}
+PART_KEYS = {"clip", "from", "to", "speed", "hold", "blend", "swap"}
 # QA message -> what to do about it
 QA_FIXES = (
     ("inside", "move that hand out (offset z +0.05; right hand x minus, left hand x plus) or turn that UpperArm out."),

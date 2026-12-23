@@ -2,7 +2,7 @@ extends SceneTree
 ## The Godot half of tools/anim/move.sh (don't run it by hand).
 ## --mode=make: builds one move clip from parts into a SCRATCH library and measures it.
 ##   --model=res://x.tscn --spec=res://<scratch>/spec.json --out=res://<scratch>/x.res
-##   spec: {"name", "loop"?, "blend", "parts": [{"clip", "lib", "from"?, "to"?, "speed"?, "hold"?, "blend"?}]}
+##   spec: {"name", "loop"?, "blend", "parts": [{"clip", "lib", "from"?, "to"?, "speed"?, "hold"?, "blend"?, "swap"?}]}
 ##   One part with no from/to/speed/hold is copied as it is. Otherwise the parts are played one after
 ##   another, "blend" seconds of smooth cross-fade between them, sword states taken from every part.
 ##   Prints "PROBLEM FAIL|WARN <text>", "FASTEST <seconds>" and "LENGTH <seconds>".
@@ -94,7 +94,7 @@ func _make() -> int:
 			print("PROBLEM FAIL part '%s': from %.2f to %.2f is empty (the clip is %.2f s). Fix: from must be smaller than to, speed above 0." % [p["clip"], a, b, anim.length])
 			return 1
 		parts.append({"real": String(p["lib"]).ends_with("_imported.res"), "anim": anim, "name": String(p["clip"]), "a": a, "b": b, "speed": float(p.get("speed", 1.0)),
-			"hold": float(p.get("hold", 0.0)), "blend": float(p.get("blend", spec.get("blend", 0.15)))})
+			"hold": float(p.get("hold", 0.0)), "blend": float(p.get("blend", spec.get("blend", 0.15))), "swap": bool(p.get("swap", false))})
 	var out: Animation
 	var spans: Array = []    # [start, end of the part, end of the blend after it] per part, seconds of the new clip
 	var plain: bool = parts.size() == 1 and not ["from", "to", "speed", "hold"].any(func(k: String) -> bool: return spec["parts"][0].has(k))
@@ -263,8 +263,12 @@ func _measure(anim: Animation, parts: Array, spans: Array) -> void:
 				m[0 if was else 1] = bits[0]
 				moved[bits[1]] = m
 		for sword in moved:
-			print("PROBLEM FAIL the %s jumps from %s to %s between part %d (%s) and part %d (%s). Fix: change 'to' of part %d or 'from' of part %d so both hold the sword in the same place, or edit the recipe's \"weapons\"." % [
-				sword, moved[sword][0], moved[sword][1], pi + 1, parts[pi]["name"], pi + 2, parts[pi + 1]["name"], pi + 1, pi + 2])
+			if parts[pi]["swap"]:    # the part says the swords are put away (or taken out) during this blend
+				print("PROBLEM WARN the %s changes from %s to %s after part %d (%s), as \"swap\" asks. Look: it must not pop far from the hand." % [
+					sword, moved[sword][0], moved[sword][1], pi + 1, parts[pi]["name"]])
+				continue
+			print("PROBLEM FAIL the %s jumps from %s to %s between part %d (%s) and part %d (%s). Fix: change 'to' of part %d or 'from' of part %d so both hold the sword in the same place, or set \"swap\": true on part %d if he is putting it away." % [
+				sword, moved[sword][0], moved[sword][1], pi + 1, parts[pi]["name"], pi + 2, parts[pi + 1]["name"], pi + 1, pi + 2, pi + 1])
 	var tracks: Array = range(anim.get_track_count()).filter(func(i: int) -> bool:
 		return anim.track_get_type(i) == Animation.TYPE_ROTATION_3D and body.has(String(anim.track_get_path(i).get_concatenated_subnames())))
 	var worst := {}    # where (part number or seam) -> [degrees, bone, time]

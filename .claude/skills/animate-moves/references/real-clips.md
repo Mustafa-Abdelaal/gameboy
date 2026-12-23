@@ -1,26 +1,166 @@
-# Real Star Rail sword clips already on Gintoki
+# Catalogue of real Star Rail clips on Gintoki
 
-These are real game movements moved onto Gintoki. Play one as `imported/<name>`.
-`bokuto` is the wooden sword, `katana` is the steel one.
+A clip is a ready-made piece of movement. These were made by the game's animators and moved onto
+Gintoki. **Pick real clips before hand-writing poses.** To use one as part of a move, write
+`{"clip": "imported/<name>"}` in a `.move.json` (SKILL.md).
 
-## The clips
+## Read this first
 
-| Clip | What you see | Seconds | Use it for | How good |
-|---|---|---|---|---|
-| `HSR_TwoSword_String` | Two swords (katana right, bokuto left): swings, a turn, a low lunge that holds | 1.90 | Heavy attack hits | Good. In the last lunge the katana hangs a bit lower than the original |
-| `HSR_Sword_RaiseWide` | Stands on one leg, both swords spread wide, held still | 1.00 | Heavy attack wind-up hold | Good |
-| `HSR_AfterCut` | Sword comes down, he stands half turned away, blade low | 1.60 | Pose after the cut (light attack) | Good |
+- **Travel:** no `imported/` clip moves him across the floor. He only goes up and down (crouch,
+  jump). If he must get from here to there, the move or the battle code does that.
+- **Times** are seconds inside the clip. "Freeze" is a good single moment to hold as a pose.
+  They were read from 9 pictures per clip, so check them on your own strip.
+- **Swords:** `bokuto` is the wooden sword, `katana` the steel one.
+  - `hip` = both swords at the hip, hands empty
+  - `katana` = steel sword in the right hand, wooden one at the hip
+  - `stick` = wooden sword in the right hand, katana sheathed at the hip
+  - `both` = katana right hand, bokuto left hand
+- **Standing** = he is upright at that end, so it joins well onto the idle.
+- The black trousers or legs sometimes poke through the white robe. That is the model.
+
+## Best picks
+
+| Move | Use | Then |
+|---|---|---|
+| Idle | `HSR_Idle_Welt` (loop) | `HSR_Idle_HandOnHip` or `HSR_Idle_HeadScratch` now and then |
+| Basic (wooden sword) | `HSR_Basic_KneelCut` | `HSR_Basic_StickThrust` (no crouch) |
+| Light (quick-draw): stance | `HSR_Draw_Stand`, freeze 0.7 | `HSR_Draw_Crouch` for a lower body |
+| Light: after the pass | `HSR_Follow_LongLunge`, freeze 1.9 | `HSR_Follow_ArmBack` freeze 0.83; `HSR_AfterCut` |
+| Light: sheathe | `Mix_Sheathe` (slow it down) | `Mix_Draw` is the matching draw |
+| Heavy (two swords) | `HSR_TwoSword_String` | `HSR_Two_LungeCut`, `HSR_Two_SpinSpread` |
+| Back to standing | `HSR_Follow_LungeToStand` | `HSR_Return_TwoSword`, `HSR_Return_LowerSword` |
+
+## What does NOT exist
+
+- **No sheathing clip from Star Rail.** The only one is `Mix_Sheathe`, from Mixamo (a free animation
+  library).
+- **No true low quick-draw.** `HSR_Draw_Stand` has the hands on the hilt with a finger of blade
+  showing, but he is only slightly bent. `HSR_Draw_Crouch` is properly low, but the hands are held
+  in front of the chest, **not on the hilt**. For the anime pose, take `HSR_Draw_Crouch` for the
+  legs and back, and place the right hand on the hilt with a hand-placing pose.
+  `Mix_Draw` at 0.43 also has a hand on the hilt, but he is only slightly bent.
+- No relaxed idle with a long, visible breathing motion. These idles move very little.
+
+## Idle
+
+All standing to standing, swords `hip`.
+
+- `HSR_Idle_Welt` (1.67) calm man standing, left hand resting on the sword hilts, right hand held
+  low in front. Barely moves.
+- `HSR_Idle_HandOnHip` (4.43) right fist on his hip (0.6 to 2.8), then both arms hang slightly out.
+  Freeze 1.6.
+- `HSR_Idle_HeadScratch` (11.0) arms relaxed, lifts the right hand to his face and over his brow
+  (1.4 to 7), reaches out, touches the swords (9.6), relaxes. A bored fidget.
+- `HSR_Idle_ChestHand` (6.75) right hand to chest, then chin, then holds it out to the front
+  (about 4.5), back down by 6.
+- `HSR_Idle_OpenHand` (2.0) almost still, left hand raised open at chest height.
+
+## Basic hit (one-handed, wooden sword)
+
+All `stick`, standing to standing. None shows the hand pulling the stick off the hip: the stick is
+already in his hand at time 0. Do the take-from-hip as a part before the clip.
+
+- `HSR_Basic_KneelCut` (2.40) drops low onto a knee with the stick held forward (0.3 to 0.9),
+  sweeps it up (1.2), rises to standing (1.8 on). Freeze 0.6.
+- `HSR_Basic_StickThrust` (2.50) stick swings back low, then straight out in front at arm's length
+  (0.62), up over his head (0.94), held level at the waist, small twirl at the end. Stays upright.
+  Freeze 0.62.
+- `HSR_Basic_StickTwirl` (3.62) stick raised beside the head, then held level and twirled, ends
+  standing still (1.8 on). Casual, not really a hit.
+
+## Stance (held ready poses)
+
+- `HSR_Draw_Stand` (1.33) `katana` sheathed with a finger of blade showing. Turns side-on (0 to
+  0.4), then holds: both hands at the left hip on the hilt, knees slightly bent. Starts wide,
+  ends in the stance. Freeze 0.7.
+- `HSR_Draw_Crouch` (1.30) `katana` sheathed with a finger of blade showing. From standing, one arm
+  sweeps up, then a deep low crouch, hunched forward (0.5 to 1.3). Hands are not on the hilt.
+  Ends crouched. Freeze 0.6.
+- `HSR_Stance_TwoSword` (2.33) `both`. Stands still, katana low on the right, stick held level on
+  the left. Standing.
+- `HSR_Stance_TwoHandGuard` (2.00) `katana`. Side-on, wide feet, sword held across the chest with
+  the right hand; the left hand does not grip it. Still pose.
+- `HSR_Stance_OneSword` (2.00) `katana`. Katana held straight up at shoulder height. Still pose.
+- `HSR_Stance_FightOpenHand` (2.33) `hip`. Wide leaning brawler stance, left hand up like a claw.
+  Still pose.
+- `HSR_Stance_Kneel` (2.50) `both`. Starts crouched, kneels on one knee with the swords crossed
+  and raised (freeze 1.4), stands by 1.9.
+- `HSR_Sword_RaiseWide` (1.00) `both`. On one leg, both swords spread wide, held. Heavy wind-up.
+
+## Follow-through (the end of a cut)
+
+- `HSR_Follow_LongLunge` (3.75) `katana`. Low crouch, sword wound up by the head (0.5 to 0.9), then
+  a very deep long lunge, both arms stretched forward, held 1.4 to 3.75. **Ends in the lunge.**
+  Freeze 1.9.
+- `HSR_Follow_LungeToStand` (2.50) `katana`. Starts in that same lunge (0 to 0.9), rises (1.25),
+  stands with the sword held level near his chest (1.6 on). Join straight after `LongLunge`.
+- `HSR_Follow_ArmBack` (0.95) `katana`. Wide stance, small hop with a knee up (0.4), lands wide
+  with the sword arm straight out behind him and the other hand by his face. **Ends low.**
+  Freeze 0.83.
+- `HSR_Follow_DeepLunge` (0.60) `katana`. Wide stance, then a very low lunge with the hilt by his
+  face (0.22 to 0.45), turns and crouches. Ends low. Freeze 0.3.
+- `HSR_Follow_WideToStand` (4.67) `katana`. Deep lunge with the sword arm back and up (0.6),
+  crouch (1.2), stands with the sword raised over his head (1.8 to 2.9), turns away and lowers it.
+  Ends standing, turned partly away.
+- `HSR_AfterCut` (1.60) `katana`. Sword comes down, he stands half turned away, blade low.
+- `HSR_Cut_Crouch` (2.80) `katana`. Blade already out: very low hunched crouch (0.35 to 1.4), draws
+  the sword across (1.75), stands relaxed (2.1 on). Freeze 0.7.
+- `HSR_Cut_KneelBack` (2.25) `katana`. Lunge with the sword high behind (0.3), kneels holding it
+  low behind (0.6 to 1.1), hop (1.4), stands with it raised. Freeze 0.85.
+- `HSR_Cut_SpinDraw` (2.83) `katana`. Back to us, turning cut with the arm high behind (0.7 to 1.1),
+  knee up with the sword level in both hands (freeze 1.77), stands wide. Starts standing turned
+  away, ends standing.
+
+## Sheathe and draw
+
+These two are Mixamo clips, not Star Rail. Both are `katana`, in a wide bent-knee stance, upright.
+
+- `Mix_Sheathe` (1.67) sword held low on the right (0 to 0.3), lifted high (0.5), brought across with
+  the blade angled to the left hip (0.7 to 1.2), in the sheath by 1.45, arms down. Freeze 1.2 for
+  "almost sheathed", 1.67 for done. For the slow anime re-sheathe, play it at half speed or slower.
+- `Mix_Draw` (1.50) stands with both swords at the hip, right hand reaches to the hilt (0.43), pulls
+  the blade out over his head (0.86), ends with it held out on the right (1.07 on). Freeze 0.43 for
+  "hand on hilt".
+- `HSR_Show_BladeLevel` (4.50) `katana`. Rises from a crouch and holds the sword level in front of
+  his chest with both hands (0.6 to 1.7), then lowers it. Not a sheathe, but a quiet "after" pose.
+
+## Two swords (heavy attack)
+
+All `both`, standing to standing unless said.
+
+- `HSR_TwoSword_String` (1.90) swings, a turn, a low lunge that holds. **Ends low.** The katana
+  hangs a bit low in that last lunge.
+- `HSR_Two_LungeCut` (2.58) wide low lunge, katana cocked behind the head, stick pointing forward
+  (0.3 to 0.95), low sweep (1.3), stands. Freeze 0.65. Very readable.
+- `HSR_Two_SpinSpread` (2.92) spins into a crouch (0.4 to 0.7), wide low stance with both swords
+  spread (1.1 to 1.45), jumps (1.8), lands with swords crossed (2.2), stands. Freeze 1.3.
+- `HSR_Two_CockedLunge` (3.67) starts back to us, turns, deep lunge with the katana over his head
+  (0.9 to 1.4), knee up (1.8), stands. Freeze 1.1.
+- `HSR_Two_AirSpin` (2.50) leaps and spins through the air (0.6 to 2.2), lands. Very showy, he
+  leaves the ground.
+- `HSR_Two_Guard` (2.17) stick up over his head like a block (freeze 0.27), then held slanted
+  behind the shoulder, quick katana flick (1.4), stands.
+
+## Return to standing
+
+- `HSR_Return_TwoSword` (1.40) `both`. From swords raised, settles into a relaxed stand by 0.5.
+- `HSR_Return_LowerSword` (3.33) `katana`. From a crouch with the sword raised, stands (0.4), slowly
+  lowers the blade, relaxed stand from 1.7.
+- `HSR_Follow_LungeToStand` (see Follow-through) is the way out of the long lunge.
+- `HSR_Return_KneelSalute` (2.53) `katana`. On one leg with the sword upright in front of his face
+  (0 to 0.6), then lowers it to point sideways. **Ends on a bent leg, not a plain stand.**
+
+## Other
+
+- `HSR_Hit_Light` (1.67) `hip`. Takes a hit: leans back and twists, recovers. Standing to standing.
+- `HSR_Hit_Heavy` (2.33) `hip`. Bent over, staggers a step, recovers. Standing to standing.
 
 ## Do NOT use these (the name is wrong)
 
-They are in `gintoki_imported.res`, but do not show what they are called. Make the beat with a recipe.
+They are in `gintoki_imported.res`, but do not show what they are called.
 
-- `HSR_Resheath`: no sheathing happens. He only stands with the katana held out to the side.
+- `HSR_Resheath`: no sheathing. He only stands with the katana held out to the side.
 - `HSR_Guard_Push`: no guard push. His right hand goes to his chest and never reaches the sword.
-
-To use a clip as one part of a move, write `{"clip": "imported/<name>"}` in a `.move.json` (SKILL.md).
-
-The black trousers sometimes poke through the white robe. That is the model, not the clip.
 
 ## Import a new one
 
@@ -41,8 +181,8 @@ The black trousers sometimes poke through the white robe. That is the model, not
      --bonemap tools/anim/bonemaps/hsr_unity.json --in-place --fingers --fit-body
    ```
 
-   Acheron's file is `pipeline/gintoki/work/sword_src/acheron/anim.glb` (animation names like
-   `Ani_Skill03_End`). Leave `--bonemap` out and the import fails.
+   The other folders in `sword_src/` are `acheron`, `archer`, `mydei`, `phainon`, `saber`, `welt`.
+   Animation names look like `Ani_Skill03_End`. Leave `--bonemap` out and the import fails.
 
 3. Look at it before using it:
 

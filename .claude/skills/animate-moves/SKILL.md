@@ -50,41 +50,64 @@ A move may have several beats (draw, strike, sheathe). Vanishing, dashing, movin
 sound and hit timing are **battle code, not yours**: list them in the report, animate only the body
 and weapons standing in place.
 
-### 2. Pick a source for each part (first that works)
+### 2. Build from real clips (this is the normal way)
 
-1. **Real clip** (taken from a finished game): [real-clips](references/real-clips.md), including its
-   "Do NOT use" list. To see shared clips:
-   `tools/anim/apply_move_set.sh --list --moment <moment>`; take one only if the name clearly matches
-   (same action, same weapon); `<id> <moment>=<move id> --write` adds it to `<id>_imported.res`.
-2. **Template**, when no hand has to be at a particular spot. Copy it to
-   `pipeline/<id>/recipes/<Name>.json`, set `"name"`, change only the knobs in `templates/README.md`.
-   stands or breathes: `idle`; swing or slash: `slash`; chop down: `overhead_chop`; punch or stab:
-   `punch`; cast or point: `cast`; flinch: `hit_light`; staggers back: `hit_heavy`; cheer: `victory`.
-3. **By hand**, when a hand grabs, holds or aims (draw, sheathe, two swords). Copy blocks from
-   [hands-and-weapons](references/hands-and-weapons.md). Place hands with `R_HandPos` / `L_HandPos`
-   and swords with `R_Blade` / `L_Blade`; **never guess arm angles for this**. Swords need a
-   `"weapons"` block. Seconds are in [timing](references/timing.md), words to numbers in
-   [posing](references/posing.md).
-4. Else write `missing` and why (spin, flip, jump, run, grabbing someone, face or finger acting,
-   moving camera). Still do the other parts.
+A **real clip** was made by professional animators for a finished game. It moves the whole body.
+A hand-written pose moves a few joints and looks like a man standing still and waving one arm.
+**So build every move from real clips.** Open [real-clips](references/real-clips.md): start with its
+"Best picks", then its groups; never use its "Do NOT use" list.
 
-### 3. Join parts (only if there is more than one, or you cut or re-time a real clip)
-
-Write `pipeline/<id>/recipes/<Name>.move.json`. Do not give it the same name as a recipe.
+Write `pipeline/<id>/recipes/<Name>.move.json`. It plays parts one after another:
 
 ```json
 {"parts": [
-  {"clip": "Gintoki_Heavy_Draw", "to": 0.9},
-  {"clip": "imported/HSR_TwoSword_String"},
-  {"clip": "Gintoki_Heavy_Finish", "blend": 0.2}
+  {"clip": "imported/<idle>",   "to": 0.1, "blend": 0.25, "swap": true},
+  {"clip": "imported/<action>", "speed": 1.2, "blend": 0.45, "swap": true},
+  {"clip": "imported/<idle>",   "to": 0.2}
 ]}
 ```
 
-`clip` is a recipe name, or `imported/<clip>`. Optional per part: `from`, `to` (seconds of that
-clip), `speed` (2 = twice as fast), `hold` (seconds frozen on its last pose), `blend` (seconds into
-the next part, normally 0.15). Parts before the last need **not** return to standing: end them in the
-pose the next part starts from (cut a recipe with `to` before it walks home). Swords stay where each
-part puts them. For the whole move, `"hold_end": true` or `"loop": true` if needed.
+| Per part | What it does |
+|---|---|
+| `clip` | `imported/<clip name>`, or the name of one of your recipes |
+| `from`, `to` | play only this piece of it, in seconds of that clip |
+| `speed` | 2 = twice as fast, 0.5 = half speed |
+| `hold` | freeze this many seconds on the piece's last moment |
+| `blend` | seconds of smooth change into the NEXT part (0.15 if left out) |
+| `swap` | `true` when swords are taken out or put away during that change |
+
+For the whole move: `"loop": true` (idles only) or `"hold_end": true` (defeat only).
+
+**Rules for every move**
+
+1. **Attacks start and end on the idle clip**, the same one the idle move uses, as in the example.
+   Then no move pops when it starts or ends.
+2. **Freeze a pose:** `"from": 1.9, "to": 1.92, "hold": 0.7`. That shows the moment at 1.9 s,
+   held still for 0.7 s.
+3. **Snap** (a sudden change, for a vanish or a lightning cut): `"blend": 0.05`. **Settle**
+   (coming back to standing): `"blend": 0.45`. Between two attacks: 0.15 to 0.25.
+4. **Total length** (the sum of all pieces, holds and blends): basic 1.2 to 2.0 s, light 2.0 to
+   3.5 s, heavy 2.0 to 3.0 s. Too long: raise `speed` (up to 1.6) or cut with `from`/`to`.
+5. A clip that begins or ends low is fine in the middle. The settle back to idle fixes the end.
+
+**Patterns**
+
+| The description says | Parts |
+|---|---|
+| stands, waits, breathes | one idle clip, `"loop": true` |
+| hits with a weapon | idle, one hit clip, idle |
+| draws, waits, passes the enemy, sheathes | idle, stance clip FROZEN 0.5 to 0.8 s with `"blend": 0.05`, follow-through clip FROZEN 0.5 to 1 s, sheathe clip at speed 0.6, idle |
+| string of hits with two weapons | idle, one or two two-sword clips, idle |
+
+### 3. Only if no real clip fits a beat
+
+Take a near one and freeze or cut it. Still nothing: write a small recipe for **that beat only**
+(copy blocks from [hands-and-weapons](references/hands-and-weapons.md); place hands with
+`R_HandPos` / `L_HandPos`, swords with `R_Blade` / `L_Blade`, never guessed arm angles) and put it
+in the join file as one part. Seconds are in [timing](references/timing.md), words to numbers in
+[posing](references/posing.md), ready poses in `templates/`. A spin, flip, run or face acting that
+no clip has: write `missing` and why. Vanishing, dashing, hit effects, sound and hit timing are
+battle code: list them in the report.
 
 ### 4. Try
 
@@ -107,7 +130,8 @@ the hands and swords are and how the pose changes. Then check:
 **Common failures (any one means not good)**
 - A sword or an arm crosses the face.
 - Both arms do the same thing (mirror images).
-- The pose barely changes from picture to picture.
+- The pose barely changes from picture to picture (idles and frozen holds are the exception).
+- Only one arm moves while the legs and chest stay still. Swap that part for a real clip.
 - Arm or weapon inside the body or floor; elbow or knee bent backwards.
 - A sword jumps, or floats away from the hand (fingers not closing round the grip is a known limit).
 - Strike keys closer than 0.08 s apart: it flickers. Spread them.
@@ -124,9 +148,10 @@ it; get the new times for the report:
 
 ## Finish
 
-After all moves run `tools/verify.sh`. Report one table, then stop:
+After all moves run `tools/verify.sh` with `run_in_background: true` (it takes over 10 minutes) and
+wait for the notice. Report one table, then stop:
 
-| Move | Moment | Parts and source (real / template / by hand / missing) | Fix rounds | Result (pass / needs owner / missing) | Battle work needed | Picture lines and LOOKs left |
+| Move | Moment | Parts used (clip names, or by hand / missing) | Fix rounds | Result (pass / needs owner / missing) | Battle work needed | Picture lines and LOOKs left |
 |---|---|---|---|---|---|---|
 
 End with: the owner judges how it feels by playing, or in `tools/viewer.sh <id>` (Animations tab).
