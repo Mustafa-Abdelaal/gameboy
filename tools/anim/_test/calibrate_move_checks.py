@@ -16,17 +16,20 @@ sys.path[:0] = [os.path.join(HERE, ".."), os.path.join(REPO, "docs/research/anim
 import numpy as np  # noqa: E402
 import clipdata as cd  # noqa: E402
 import move_checks as mc  # noqa: E402
+import move_look as ml  # noqa: E402
 
 BONES = [b for b in cd.MAIN]
+FINGERS = [s + p for s in ("Left", "Right") for p in ("MiddleIntermediate", "MiddleDistal")]
 
 
 def motion_of(cid, rot, pos, n):
-    _, P = cd.fk_fast(cid, rot, pos, n, BONES)
+    _, P = cd.fk_fast(cid, rot, pos, n, BONES + [b for b in FINGERS if b in cd.char(cid).order])
     ch = cd.char(cid)
     ident = np.array([0, 0, 0, 1.0])
     rest = {b: np.tile(ch.rest_rot.get(b, ident), (1, 1)) for b in ch.order}
     _, R = cd.fk_fast(cid, rest, {}, 1, BONES)
     return {"fps": 60, "hip": float(R["Hips"][0][1]), "toe": float(min(R["LeftToes"][0][1], R["RightToes"][0][1])),
+            "tips": {s: (2 * P[s + "MiddleDistal"] - P[s + "MiddleIntermediate"]).tolist() for s in ("Left", "Right") if s + "MiddleDistal" in P},
             "bones": {b: {"pos": P[b].tolist(), "rot": (rot[b] if b in rot else np.tile(ch.rest_rot.get(b, ident), (n, 1))).tolist()}
                       for b in BONES if b in P}}
 
@@ -43,6 +46,29 @@ def marks():
 def spread(name, values):
     if values:
         print("%-34s n %3d  10%% %.2f  25%% %.2f  half %.2f  75%% %.2f  90%% %.2f" % ((name, len(values)) + tuple(np.percentile(values, (10, 25, 50, 75, 90)))))
+
+
+def look():
+    """The look questions (move_look.py) on real attacks: how many each one would wrongly answer "no". A check may be in
+    move_limits.json "look" / "fail" only when that is at most 1 in 20."""
+    import json
+    index = json.load(open(os.path.join(REPO, "tools/anim/index/star_rail_in_game.json"), encoding="utf-8"))
+    kinds = r"/Ani_(Skill0[124]|Skill2[12]|MazeAttack01|MazeSkill01|Strike|Skill01toSkill02|Skill02toSkill01|Skill01_V2)$"
+    clips = [(c, k) for m, c, k in cd.catalog() if m in ("basic", "light", "heavy", "followup")]
+    clips += [tuple(x["id"].split("/")) for x in index if x["blows"] and re.search(kinds, x["id"])]
+    hits = marks()
+    hits.update({tuple(x["id"].split("/")): [x["blows"][0]["contact"]] for x in index if x["blows"] and tuple(x["id"].split("/")) not in hits})
+    wrong, n_clips = collections.Counter(), 0
+    for cid, clip in dict.fromkeys(clips):
+        rot, pos, n = cd.sample(cid, clip)
+        m = motion_of(cid, rot, pos, n)
+        n_clips += 1
+        wrong["first is not last"] += ml.ends_apart(m) > ml.L["ends_apart"]
+        wrong["no pull back"] += bool(hits.get((cid, clip))) and not ml.pulled(ml.pull_back(m, round(hits[cid, clip][0] * 60)))
+        wrong["face hidden"] += ml.face_covered(m)[0] > ml.L["face_s"]
+        wrong["foot off the floor"] += abs(ml.off_floor(m, [(0, n)])[0]) > ml.L["floor_m"]
+        wrong["arm inside"] += ml.longest([ml.in_body(m, i) for i in range(n)])[0] > ml.L["inside_s"]
+    print("look questions, wrongly \"no\" on %d real attacks:" % n_clips, dict(wrong))
 
 
 def main():
@@ -98,3 +124,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    look()

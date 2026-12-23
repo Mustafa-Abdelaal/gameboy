@@ -206,6 +206,11 @@ func _parse_vec(text: String) -> Vector3:
 
 func _place_cam(cam: Camera3D, view: String) -> void:
 	var dist := dist0 / zoom
+	if _focus >= 0:
+		# the close-up narrows the lens and stays at the full picture's distance: a camera moved in close would draw a
+		# hand beside the face as if it were in front of it
+		dist = dist0
+		cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(FOV) * 0.5) / zoom))
 	var dir := Vector3(0, 0, 1)
 	match view:
 		"front": dir = Vector3(0, 0, 1)

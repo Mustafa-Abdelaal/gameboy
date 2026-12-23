@@ -5,7 +5,7 @@ description: Build a character's move from a filled-in move form (pipeline/<id>/
 
 # animate-moves
 
-You turn one **move form** into an animation. The form holds every decision. Do the steps in order. **Never invent a number**: copy it from the form, a command or the file a step names.
+Turn one **move form** into an animation. The form holds every decision. Do the steps in order. **Never invent a number**: copy it from the form, a command or the file a step names.
 
 ## Words
 
@@ -18,7 +18,7 @@ You turn one **move form** into an animation. The form holds every decision. Do 
 - `<id>` is the character's folder name. `<Name>` is the form's `MOVE:` line. `<moment>` is its `KIND:` line
   (`followup` becomes `light`).
 
-No form, but an idle or a victory pose: open [idle](references/idle.md) instead of these steps.
+An idle or victory pose without a form: follow [idle](references/idle.md) instead.
 
 ## Never
 
@@ -82,7 +82,7 @@ A weapon in the hand: also [weapons](references/weapons.md).
 tools/anim/move.sh <id> plan pipeline/<id>/forms/<Name>.form.md
 ```
 
-It takes clip 1 of `find` for each beat. You picked another: add `--pick 2=3` (beat 2 of `find`, its
+It takes clip 1 of `find` for each beat. Another: add `--pick 2=3` (beat 2 of `find`, its
 clip 3), once per beat. `--pick 2=recipe` makes a recipe.
 
 It writes the join file and recipes, and prints the effect and sound frames. **Keep that printout for
@@ -100,7 +100,7 @@ Open the join file and check each part against this list. Change only what break
 
 A Gintoki formula replaces the whole `parts` list and keeps its own numbers.
 
-An error not named on this page: report its last 5 lines and stop.
+Any other error: report its last 5 lines and stop.
 
 ## Step 5. Try
 
@@ -108,12 +108,12 @@ An error not named on this page: report its last 5 lines and stop.
 tools/anim/move.sh <id> try <Name> --moment <moment>
 ```
 
-It takes about 1 minute: use a Bash timeout of 600000. It prints `PASS` or `FAIL`, `FIX` lines (must fix),
-`LOOK` lines (check in the pictures), the length, the pose at the
+About 1 minute: Bash timeout 600000. It prints `PASS` or `FAIL`, `FIX` lines (must fix),
+`LOOK` lines (measured doubts), `ANSWER` lines, the length, the pose at the
 end of each beat, and two or three picture paths.
 
 After a `FAIL`, fix **the first `FIX` line only**, then try again. That is one **fix round**. You have 3.
-Keep a copy of the join file before each round; go back to it if the round makes things worse.
+Copy the join file and recipes before each round; go back to it if the round makes things worse.
 
 | The `FIX` line is about | Do this |
 |---|---|
@@ -129,23 +129,22 @@ change `to` of the settle part, never the strike.
 
 ## Step 6. Look
 
-Open **all** pictures with Read, after every try. Rows: front, side, and the battle's view.
-Write one line per row: where hands and hips are, what changes. Then answer yes or no:
+`try` prints `ANSWER` lines. Copy them into the report. They are measured: do not judge them again.
+Then open **all** pictures with Read, after every try. Rows: front, side, battle view. Look only for:
 
-1. Does it start and end standing like the idle?
-2. Does something pull back before the strike?
-3. With the arms covered, do hips and chest still show wind-up, hit and hold?
-4. Is the face clear of arms and weapons?
-5. Are the feet on the floor when the form says `planted`?
-6. Are arms and weapons outside the body, and is the weapon in the hand?
-7. Can you see each `MUST_READ_AS` point the body can show? And no `MUST_NOT`?
+1. A body part missing, bent backwards or stuck in another one.
+2. Hair, cloth or a prop flying off.
+3. A T-pose (arms straight out).
+4. Each `MUST_READ_AS` and `MUST_NOT` point, one by one: "I see it in picture N" or "can't tell".
 
-Any "no": find it in [symptoms](references/symptoms.md) and use one fix round. After round 3 with a
-"no" or a `FAIL` left: do not keep it. Report "needs the owner". Never judge how it *feels*.
+**"can't tell" never stops the work**: note it in the report and go on. Only a clear "no" (an `ANSWER`
+"no", or something you plainly see) uses a fix round. Do what its `FIX` or `LOOK` line says; no line:
+[symptoms](references/symptoms.md). After round 3, go back to the best version that said `PASS`, keep it
+and list what is left. Stop without keeping only when no version said `PASS`. Never judge how it *feels*.
 
 ## Step 7. Keep it, then check the hit
 
-After `PASS` and seven good answers:
+After `PASS` and step 6:
 
 ```
 tools/anim/move.sh <id> keep <Name>
@@ -157,7 +156,7 @@ stops, in seconds. The planned time: (frame of the `C` row minus first `A` frame
 Use the `C` row with kind `release` if there is one, else `hit`.
 
 - Within 0.03 s: good. If not: change `to` of the gather part by the difference, then steps 5 to 7 again.
-  That is a fix round.
+  That is a fix round; none left: report both times.
 - A small finger or wrist move may print nothing. Write "not measured" in the report.
 - Never add `--write`.
 
@@ -165,20 +164,20 @@ Then `tools/anim/move.sh <id> reindex`: `find` can then offer `custom/<Name>`.
 
 ## Step 8. Effects, sound, camera, face, props
 
-Open [effects](references/effects.md) and follow it, with the frames `plan` printed. "Needs game code" rows go in the report. Then run:
-
 ```
+tools/anim/move.sh <id> wire pipeline/<id>/forms/<Name>.form.md
 tools/godot.sh headless --script res://tools/validate_content.gd
 ```
 
-It must end without errors. An error names your file: correct it.
+Never edit its files. Report `NOT IN THE GAME YET` rows as "needs game code"; read
+[effects](references/effects.md) for the rest.
 
 ## Step 9. Report, then stop
 
-| Move | Moment and length | Clip or recipe per beat | Fix rounds | Result | Hit time: planned / measured | Rows that need game code | Picture lines, WARN and LOOK left |
+| Move | Moment and length | Clip or recipe per beat | Fix rounds | Result | Hit time: planned / measured | Rows that need game code | ANSWER lines, can't tell, WARN and LOOK left |
 |---|---|---|---|---|---|---|---|
 
-**Result** is one of: `kept`, `needs the owner`, `no clip fits`, `form has a FAIL`.
+**Result** is one of: `kept`, `no PASS`, `no clip fits`, `form has a FAIL`.
 End with: "Watch it with `tools/viewer.sh <id>`, Animations tab." The main session runs
 `tools/verify.sh`, not you.
 

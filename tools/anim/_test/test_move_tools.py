@@ -9,6 +9,7 @@ import check_form  # noqa: E402
 import find_clip as fc  # noqa: E402
 import lint_recipe  # noqa: E402
 import move_checks as mc  # noqa: E402
+import move_look as ml  # noqa: E402
 import plan_move as pm  # noqa: E402
 
 ROOT = fc.ROOT
@@ -213,6 +214,75 @@ class Body(unittest.TestCase):
             for i, p in enumerate(m["bones"][b]["pos"]):
                 p[2] += 0.2 * i / 60
         self.assertEqual(mc.body_problems(m, "basic", None), [])
+
+
+def stand(n=60):
+    """A body that stands still, with arms down: face clear, hands outside the body, feet on the floor."""
+    at = {"Hips": (0, 1.0, 0), "Spine": (0, 1.1, 0), "Chest": (0, 1.25, 0), "UpperChest": (0, 1.3, 0),
+          "Neck": (0, 1.42, 0), "Head": (0, 1.5, 0)}
+    for side, x in (("Left", 1), ("Right", -1)):
+        for bone, p in (("Shoulder", (0.05, 1.38, 0)), ("UpperArm", (0.15, 1.36, 0)), ("LowerArm", (0.22, 1.1, 0)),
+                        ("Hand", (0.25, 0.85, 0)), ("UpperLeg", (0.1, 0.95, 0)), ("LowerLeg", (0.1, 0.5, 0)),
+                        ("Foot", (0.1, 0.08, 0)), ("Toes", (0.1, 0.0, 0.1))):
+            at[side + bone] = (p[0] * x, p[1], p[2])
+    ident = [0, 0, 0, 1]
+    return {"fps": 60, "hip": 1.0, "toe": 0.0, "bones": {b: {"pos": [list(at[b]) for _ in range(n)], "rot": [ident] * n} for b in mc.MAIN}}
+
+
+def put(m, bone, at, a=0, b=60):
+    for i in range(a, b):
+        m["bones"][bone]["pos"][i] = list(at)
+
+
+class Look(unittest.TestCase):
+    def test_a_still_body_is_fine(self):
+        m = stand()
+        self.assertEqual(ml.face_covered(m)[0], 0.0)
+        self.assertEqual(ml.longest([ml.in_body(m, i) for i in range(60)])[0], 0.0)
+        self.assertEqual(ml.ends_apart(m), 0.0)
+        self.assertEqual(ml.off_floor(m, [(0, 60)])[0], 0.0)
+        self.assertEqual(ml.pulled(ml.pull_back(m, 30)), [])
+
+    def test_a_hand_before_the_face_hides_it_and_one_beside_it_does_not(self):
+        m = stand()
+        put(m, "RightHand", (0, 1.55, 0.3))
+        t, _, side, view = ml.face_covered(m)
+        self.assertEqual((round(t, 1), side), (1.0, "Right"))
+        put(m, "RightHand", (-0.35, 1.55, 0.3))
+        put(m, "RightLowerArm", (-0.35, 1.25, 0.2))
+        self.assertEqual(ml.face_covered(m)[0], 0.0)
+
+    def test_finger_tips_are_used_when_the_model_has_them(self):
+        m = stand()
+        m["tips"] = {"Right": [[0, 1.57, 0.2]] * 60}
+        self.assertGreater(ml.face_covered(m)[0], 0.9)
+
+    def test_pull_back_feet_and_body(self):
+        m = stand()
+        put(m, "Hips", (0, 1.0, -0.1), 10, 30)
+        put(m, "Hips", (0, 1.0, 0.1), 30, 60)
+        self.assertEqual(ml.pulled(ml.pull_back(m, 30)), ["hips", "hand"])    # the hand is measured from the hips
+        put(m, "LeftFoot", (0.1, 0.28, 0))
+        put(m, "LeftToes", (0.1, 0.2, 0.1))
+        put(m, "LeftFoot", (0.1, 0.08, 0), 0, 1)
+        put(m, "LeftToes", (0.1, 0.0, 0.1), 0, 1)
+        far, foot, _ = ml.off_floor(m, [(0, 60)])
+        self.assertEqual((round(far, 2), foot), (0.2, "Left"))
+        put(m, "RightHand", (0, 1.15, 0))
+        self.assertEqual(ml.in_body(m, 5), "Right")
+
+    def test_every_question_gets_a_line_and_a_no_says_what_to_change(self):
+        m = stand()
+        put(m, "RightHand", (0, 1.55, 0.3))
+        move = {"parts": [{"clip": "custom/H"}]}
+        keys = {"R_UpperArm": [[0, [-30, 0, 0]], [0.5, [-40, 0, 0]], [1.0, [-40, 0, 0]]]}
+        w = where(False, "custom/H", 60, [{"verb": "strike", "a": 0.4, "b": 0.5, "feet": "planted"}])
+        files = ml.Files(move, "H.move.json", {"custom/H": ("H_hand.json", {"keys": keys})}, w)
+        out, problems = ml.answers(m, "basic", files, None)
+        self.assertEqual([x.split()[1] for x in out], ["1", "2", "3", "4", "5", "6"])
+        face = [text for level, text in problems if "face" in text]
+        self.assertIn("add 20 on x of R_UpperArm", face[0])
+        self.assertEqual({level for level, text in problems if "face" in text}, {"WARN"})
 
 
 class Hands(unittest.TestCase):

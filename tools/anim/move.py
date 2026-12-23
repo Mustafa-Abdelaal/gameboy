@@ -27,6 +27,7 @@ import find_clip  # noqa: E402
 import index_own  # noqa: E402
 import lint_recipe  # noqa: E402
 import move_checks  # noqa: E402
+import move_look  # noqa: E402
 import plan_move  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -335,6 +336,15 @@ def do_reindex(cid):
     return 0
 
 
+def idle_and_weapon(cid, name):
+    """-> (the hero's idle clip, the form's WEAPON line or "none")"""
+    head = {}
+    if os.path.isfile(os.path.join(ROOT, "pipeline", cid, "forms", name + ".form.md")):
+        head = load_form(cid, name)[0]
+    weapon = head.get("WEAPON") or "none"
+    return find_clip.idle_clip(cid), "none" if weapon.startswith("none") else weapon
+
+
 def where_of(cid, name, spans):
     """-> (what turns seconds into beats and parts, form frames of the hits)"""
     if not os.path.isfile(os.path.join(ROOT, "pipeline", cid, "forms", name + ".form.md")):
@@ -368,10 +378,15 @@ def do_try(cid, name, moment, work):
     where, contacts = where_of(cid, name, spans)
     found, poses = move_checks.motion_checks(motion, moment, where, contacts, move["parts"])
     problems += found
+    answered, found = move_look.answers(motion, moment, move_look.Files(
+        move, "pipeline/%s/recipes/%s.move.json" % (cid, name), {k: (os.path.relpath(v, ROOT), read_json(v)) for k, v in recipes.items()}, where),
+        *idle_and_weapon(cid, name))
+    problems += found
     qa(cid, name, lib, spans, problems)
     hand = hand_span(recipes, spans, fastest)
     full, zoom, lo, hi, close = pictures(cid, name, lib, work, fastest, length, hand)
     ok = report(name, problems)
+    print("\n".join(answered))
     if poses:
         print("What the body does at the end of each beat (compare with the form):")
         print("\n".join("  " + x for x in poses))

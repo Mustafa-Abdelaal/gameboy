@@ -55,40 +55,33 @@ FAIL  Alice_Basic_TinySpark: 1 problem(s) to fix, 0 thing(s) to look at
 [Symptoms](symptoms.md) says: move that upper arm's `z` 10 toward 0. In the recipe, lower the `z` (the third
 number after the time) of every `R_UpperArm` key by 10. Try again: `PASS`. That was 1 fix round.
 
-**Step 6, look.** One line per picture row, then the seven answers:
+**Step 6, look.** `try` printed six `ANSWER` lines, all "yes": copy them. Then the pictures: no body part
+missing or bent backwards, nothing flying off, no T-pose. Then `MUST_READ_AS`, one by one, for example:
 
-- Whole, front: right hand leaves the hip, rises to the collarbone, opens, goes back to the hip.
-- Whole, side: knees bend and hips go back, then hips and chest come forward with the hand.
-- Whole, battle view: right shoulder turns away, then toward the enemy; weight changes hip; free arm swings back.
-- Fast, all rows: bent hand, then open hand; the feet do not move.
-- Hand, all rows: middle finger bent against the thumb, then all fingers spring open.
-
-Question 3 is "yes": with the arms covered you still see her turn away, come through and rest on a hip.
+- "a lazy finger snap": I see it in picture 4 of the hand close-up.
+- "half smile": can't tell (note it, go on).
 
 **Step 7, keep and check.** `keep` prints one skin line; change only that line. The form has a `release` row
 at -14, so the planned time is (-14 + 42) / 60 = 0.47 s. `detect_hits.sh` says 0.48 s: good. If it prints
 nothing, write "not measured".
 
-**Step 8, timeline.** In `content/presentation/timelines/alice_basic.tres`:
+**Step 8, timeline.** `tools/anim/move.sh alice wire pipeline/alice/forms/Alice_Basic_TinySpark.form.md`
+printed one line per form row, among them:
 
-| Form row | Change |
+| Form row | What it said |
 |---|---|
-| first `A` frame -42 | `contact_frame = 21` |
-| `C` 0, L1 | `tier = &"light"` on `hitstop` and `shake`, frame 0 |
-| `V` -14, `PROJECTILE LIGHT` | `bolt_small`, on disk: `at = "contact"`, palette `fire`, size `M` |
-| `V` 0, `BLUNT_HIT LIGHT` from a spark, 0.9 m | `hit_burst`, on disk: `at = "contact"`, `fire`, `M` |
-| `V` 1, glitter puff | `embers`, on disk: `at = "contact+1"`, `fire`, `M` |
-| those three | in the new file `fx_schedules/alice_basic.tres`; a cue `fx_schedule` at frame -21; the old `vfx` and `tell` cues deleted |
-| `M` -42, `hand push` | `camera_move` `light_shot` at frame -21 (basic, thrown) |
-| `M` 8, `return` | `camera_shot` `idle` at frame 4 |
-| `F`, `P`, `D` rows, and the `M` target row | needs game code: report |
+| `C` -14, the finger snap | WRITTEN: skin swing sound `swing` |
+| `C` 0, L1 | WRITTEN: the hit's cues, strength `light`; hit sound `welt_basic_hit` |
+| the three `V` rows | WRITTEN: `bolt_small`, `hit_burst`, `embers` in the effect schedule |
+| `M` -42 `hand push`, `M` 8 `return` | WRITTEN: camera `light_shot` at -21, back at 4 (timeline frames) |
+| `F`, `P`, `D` rows, and the `M` target row | NOT IN THE GAME YET: report |
 
 The content check ends without errors.
 
 **Step 9, report.**
 
-| Move | Moment and length | Clip or recipe per beat | Fix rounds | Result | Hit time: planned / measured | Rows that need game code | Picture lines, WARN and LOOK left |
+| Move | Moment and length | Clip or recipe per beat | Fix rounds | Result | Hit time: planned / measured | Rows that need game code | ANSWER lines, can't tell, WARN and LOOK left |
 |---|---|---|---|---|---|---|---|
-| Alice_Basic_TinySpark | basic, 1.6 s | ready, settle: HSR_Idle_HandOnHip; rest: Alice_Basic_TinySpark_hand | 1 | kept | release 0.47 / 0.48 s | half smile; the paper spark; sleeve and cape; camera follow to target | the five lines above |
+| Alice_Basic_TinySpark | basic, 1.6 s | ready, settle: HSR_Idle_HandOnHip; rest: Alice_Basic_TinySpark_hand | 1 | kept | release 0.47 / 0.48 s | half smile; the paper spark; sleeve and cape; camera follow to target | 6 yes; can't tell: half smile |
 
 Watch it with `tools/viewer.sh alice`, Animations tab.

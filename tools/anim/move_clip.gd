@@ -31,6 +31,7 @@ var feet: Array = []    # foot bone indexes
 var hips := -1
 var skel: Skeleton3D
 var dumped := {}    # humanoid name -> bone index
+var tips := {}    # "Left"/"Right" -> [middle finger middle bone, its end bone], for the finger tips
 
 
 func _initialize() -> void:
@@ -105,6 +106,11 @@ func _motion(anim: Animation) -> Dictionary:
 		while i >= 0:
 			need[i] = true
 			i = skel.get_bone_parent(i)
+	for side: String in tips:
+		var i: int = tips[side][1]
+		while i >= 0:
+			need[i] = true
+			i = skel.get_bone_parent(i)
 	var order: Array = need.keys()
 	order.sort()    # a parent always has the lower number
 	var turns := {}
@@ -116,6 +122,9 @@ func _motion(anim: Animation) -> Dictionary:
 	var bones := {}
 	for h in dumped:
 		bones[h] = {"pos": [], "rot": []}
+	var ends := {}
+	for side: String in tips:
+		ends[side] = []
 	var n := int(round(anim.length / STEP)) + 1
 	for f in n:
 		var t := minf(f * STEP, anim.length)
@@ -135,11 +144,15 @@ func _motion(anim: Animation) -> Dictionary:
 			var q: Quaternion = own[dumped[h]]
 			bones[h]["pos"].append([snappedf(o.x, 0.00001), snappedf(o.y, 0.00001), snappedf(o.z, 0.00001)])
 			bones[h]["rot"].append([q.x, q.y, q.z, q.w])
+		for side: String in tips:
+			# one finger bone length past the end bone's start: about where the nail is
+			var e: Vector3 = at[tips[side][1]].origin * 2.0 - at[tips[side][0]].origin
+			ends[side].append([snappedf(e.x, 0.00001), snappedf(e.y, 0.00001), snappedf(e.z, 0.00001)])
 	var toe := INF
 	for h in ["LeftToes", "RightToes", "LeftFoot", "RightFoot"]:
 		if dumped.has(h):
 			toe = minf(toe, skel.get_bone_global_rest(dumped[h]).origin.y)
-	return {"fps": 60, "hip": skel.get_bone_global_rest(hips).origin.y, "toe": toe, "bones": bones}
+	return {"fps": 60, "hip": skel.get_bone_global_rest(hips).origin.y, "toe": toe, "bones": bones, "tips": ends}
 
 
 ## Loads the model and notes its bones. Null when the skeleton is no use.
@@ -156,6 +169,9 @@ func _rig(model_path: String) -> Node:
 		rest[skel.get_bone_name(i)] = skel.get_bone_rest(i)
 	feet = [rig.hmap["LeftFoot"], rig.hmap["RightFoot"]]
 	hips = rig.hmap["Hips"]
+	for side in ["Left", "Right"]:
+		if rig.hmap.has(side + "MiddleIntermediate") and rig.hmap.has(side + "MiddleDistal"):
+			tips[side] = [rig.hmap[side + "MiddleIntermediate"], rig.hmap[side + "MiddleDistal"]]
 	for h in rig.hmap:
 		for b in BODY:
 			if String(h).ends_with(b):

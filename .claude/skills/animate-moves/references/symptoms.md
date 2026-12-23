@@ -38,7 +38,7 @@ Opened by steps 5 and 6. Apply **one** fix, then try again. First ask: is that b
 | elbow bends the wrong way | `LowerArm` x must be minus |
 | wrist or neck past its limit | lower to the limit in [posing](posing.md) |
 | arm goes the long way round | a key halfway |
-| hand covers the face | that `UpperArm` x 10 nearer to 0 |
+| hand covers the face | that `UpperArm` x 20 nearer to 0 |
 | knee straight or bent backward | hips 0.03 m lower |
 | foot slides; "foot slide" | same `FootPos` numbers in every key while it is down ([hands-and-feet](hands-and-feet.md)) |
 | "foot sink", feet under the floor | `FootPos` y 0; toe or heel turned: the table in [hands-and-feet](hands-and-feet.md) |
@@ -49,4 +49,5 @@ Opened by steps 5 and 6. Apply **one** fix, then try again. First ask: is that b
 
 Standing arm angles for comparison: right `UpperArm` z is 54, left is -54.
 
-Not in this list, or no better after 3 rounds: stop, and report what you see.
+Not in this list, or no better after 3 rounds: do not stop. If a version said `PASS`, keep the best one
+and report what you see. Stop only when no version said `PASS`.

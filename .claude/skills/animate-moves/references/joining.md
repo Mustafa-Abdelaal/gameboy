@@ -28,6 +28,7 @@ Move length = all parts + all blends except the last part's.
 | next piece of the **same** clip | 0 (up to 0.034 is fine if `plan` wrote it) |
 | one attack into another attack | 0.08 to 0.15; start with 0.12 |
 | last beat back to idle | 0.25 to 0.45; start with 0.4 |
+| a gesture recipe back to idle | 0.6: `plan` writes it, leave it |
 | a snap on purpose (lightning cut) | 0.05 |
 | idle into a gesture recipe | the length of the gather beat |
 
