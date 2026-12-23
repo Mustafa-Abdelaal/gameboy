@@ -1,0 +1,760 @@
+{
+ "aml_minion02": {
+  "Ani_Appear": {
+   "frames": 92,
+   "samples": 93
+  },
+  "Ani_Break_Loop": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_Break_Occur": {
+   "frames": 71,
+   "samples": 72
+  },
+  "Ani_Break_Recover": {
+   "frames": 64,
+   "samples": 66
+  },
+  "Ani_Die": {
+   "frames": 122,
+   "samples": 124
+  },
+  "Ani_Die_Fly": {
+   "frames": 84,
+   "samples": 85
+  },
+  "Ani_Hit_Break": {
+   "frames": 64,
+   "samples": 66
+  },
+  "Ani_Hit_HB": {
+   "frames": 112,
+   "samples": 114
+  },
+  "Ani_Hit_HF": {
+   "frames": 118,
+   "samples": 120
+  },
+  "Ani_Hit_HL": {
+   "frames": 110,
+   "samples": 111
+  },
+  "Ani_Hit_HR": {
+   "frames": 115,
+   "samples": 117
+  },
+  "Ani_Skill01": {
+   "frames": 193,
+   "samples": 195
+  },
+  "Ani_Skill02": {
+   "frames": 237,
+   "samples": 239
+  },
+  "Ani_Skill03": {
+   "frames": 243,
+   "samples": 244
+  },
+  "Ani_Skill03_Fly": {
+   "frames": 177,
+   "samples": 178
+  },
+  "Ani_StandBy": {
+   "frames": 120,
+   "samples": 121
+  }
+ },
+ "aml_minion03": {
+  "Ani_Appear": {
+   "frames": 210,
+   "samples": 211
+  },
+  "Ani_Break_Loop": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_Break_Occur": {
+   "frames": 70,
+   "samples": 72
+  },
+  "Ani_Break_Recover": {
+   "frames": 70,
+   "samples": 72
+  },
+  "Ani_Die": {
+   "frames": 126,
+   "samples": 128
+  },
+  "Ani_Die_Fly": {
+   "frames": 129,
+   "samples": 131
+  },
+  "Ani_Hit_Break": {
+   "frames": 60,
+   "samples": 61
+  },
+  "Ani_Hit_HB": {
+   "frames": 77,
+   "samples": 78
+  },
+  "Ani_Hit_HF": {
+   "frames": 77,
+   "samples": 78
+  },
+  "Ani_Hit_HL": {
+   "frames": 80,
+   "samples": 81
+  },
+  "Ani_Hit_HR": {
+   "frames": 80,
+   "samples": 81
+  },
+  "Ani_Skill01": {
+   "frames": 172,
+   "samples": 174
+  },
+  "Ani_Skill02": {
+   "frames": 220,
+   "samples": 222
+  },
+  "Ani_Skill03": {
+   "frames": 230,
+   "samples": 232
+  },
+  "Ani_Skill04": {
+   "frames": 195,
+   "samples": 196
+  },
+  "Ani_Skill05": {
+   "frames": 127,
+   "samples": 129
+  },
+  "Ani_StandBy": {
+   "frames": 240,
+   "samples": 241
+  }
+ },
+ "archer": {
+  "Ani_Die": {
+   "frames": 110,
+   "samples": 111
+  },
+  "Ani_Hit_H": {
+   "frames": 137,
+   "samples": 138
+  },
+  "Ani_Hit_L": {
+   "frames": 97,
+   "samples": 99
+  },
+  "Ani_Hit_Stun": {
+   "frames": 80,
+   "samples": 81
+  },
+  "Ani_MazeAttack01": {
+   "frames": 152,
+   "samples": 153
+  },
+  "Ani_MazeSkill01": {
+   "frames": 217,
+   "samples": 219
+  },
+  "Ani_Revive": {
+   "frames": 90,
+   "samples": 91
+  },
+  "Ani_Skill01": {
+   "frames": 172,
+   "samples": 174
+  },
+  "Ani_Skill01_Ready": {
+   "frames": 80,
+   "samples": 81
+  },
+  "Ani_Skill01_Ready_Loop": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_Skill02": {
+   "frames": 268,
+   "samples": 270
+  },
+  "Ani_Skill02toStandby": {
+   "frames": 84,
+   "samples": 85
+  },
+  "Ani_Skill03": {
+   "frames": 192,
+   "samples": 193
+  },
+  "Ani_Skill03_Full": {
+   "frames": 488,
+   "samples": 489
+  },
+  "Ani_Skill03_Ready": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_StandBy": {
+   "frames": 140,
+   "samples": 142
+  },
+  "Ani_State_Stun": {
+   "frames": 110,
+   "samples": 111
+  },
+  "Ani_State_Stun_Loop": {
+   "frames": 150,
+   "samples": 151
+  },
+  "Ani_State_Stun_Recover": {
+   "frames": 100,
+   "samples": 102
+  },
+  "Ani_TeamStandBy": {
+   "frames": 140,
+   "samples": 142
+  }
+ },
+ "flame_reaver": {
+  "Ani_Appear": {
+   "frames": 153,
+   "samples": 154
+  },
+  "Ani_Break_Loop": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_Break_Occur": {
+   "frames": 145,
+   "samples": 147
+  },
+  "Ani_Break_Recover": {
+   "frames": 90,
+   "samples": 91
+  },
+  "Ani_ChangePhase": {
+   "frames": 266,
+   "samples": 267
+  },
+  "Ani_Die": {
+   "frames": 96,
+   "samples": 97
+  },
+  "Ani_Hit_Break": {
+   "frames": 90,
+   "samples": 91
+  },
+  "Ani_Hit_HB": {
+   "frames": 87,
+   "samples": 88
+  },
+  "Ani_Hit_HF": {
+   "frames": 247,
+   "samples": 249
+  },
+  "Ani_Hit_HL": {
+   "frames": 130,
+   "samples": 132
+  },
+  "Ani_Hit_HR": {
+   "frames": 130,
+   "samples": 132
+  },
+  "Ani_Skill01": {
+   "frames": 221,
+   "samples": 223
+  },
+  "Ani_Skill02": {
+   "frames": 254,
+   "samples": 256
+  },
+  "Ani_Skill03": {
+   "frames": 220,
+   "samples": 222
+  },
+  "Ani_Skill04": {
+   "frames": 235,
+   "samples": 237
+  },
+  "Ani_Skill04_Loop": {
+   "frames": 160,
+   "samples": 162
+  },
+  "Ani_Skill05_Attack": {
+   "frames": 202,
+   "samples": 204
+  },
+  "Ani_Skill05_Pre": {
+   "frames": 70,
+   "samples": 72
+  },
+  "Ani_Skill08": {
+   "frames": 322,
+   "samples": 324
+  },
+  "Ani_StandBy": {
+   "frames": 120,
+   "samples": 121
+  }
+ },
+ "gilgamesh": {
+  "Ani_Die": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_Die_Loop": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_Hit_H": {
+   "frames": 130,
+   "samples": 132
+  },
+  "Ani_Hit_L": {
+   "frames": 95,
+   "samples": 96
+  },
+  "Ani_Hit_Stun": {
+   "frames": 80,
+   "samples": 81
+  },
+  "Ani_MazeAttack01": {
+   "frames": 210,
+   "samples": 211
+  },
+  "Ani_MazeSkill01": {
+   "frames": 234,
+   "samples": 236
+  },
+  "Ani_PassiveSkill_Combo": {
+   "frames": 309,
+   "samples": 311
+  },
+  "Ani_Revive": {
+   "frames": 90,
+   "samples": 91
+  },
+  "Ani_Skill01": {
+   "frames": 130,
+   "samples": 132
+  },
+  "Ani_Skill02": {
+   "frames": 198,
+   "samples": 199
+  },
+  "Ani_Skill02_Ready": {
+   "frames": 95,
+   "samples": 96
+  },
+  "Ani_Skill02_Ready_Loop": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_Skill03": {
+   "frames": 180,
+   "samples": 181
+  },
+  "Ani_Skill03_Ready": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_StandBy": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_State_Stun": {
+   "frames": 110,
+   "samples": 111
+  },
+  "Ani_State_Stun_Loop": {
+   "frames": 150,
+   "samples": 151
+  },
+  "Ani_State_Stun_Recover": {
+   "frames": 100,
+   "samples": 102
+  },
+  "Ani_TeamStandBy": {
+   "frames": 120,
+   "samples": 121
+  }
+ },
+ "mydei": {
+  "Ani_Die": {
+   "frames": 117,
+   "samples": 118
+  },
+  "Ani_Hit_H": {
+   "frames": 130,
+   "samples": 132
+  },
+  "Ani_Hit_L": {
+   "frames": 91,
+   "samples": 93
+  },
+  "Ani_Hit_Stun": {
+   "frames": 80,
+   "samples": 81
+  },
+  "Ani_MazeAttack01": {
+   "frames": 171,
+   "samples": 172
+  },
+  "Ani_MazeSkill01": {
+   "frames": 230,
+   "samples": 232
+  },
+  "Ani_Passive": {
+   "frames": 164,
+   "samples": 165
+  },
+  "Ani_Revive": {
+   "frames": 90,
+   "samples": 91
+  },
+  "Ani_Skill01": {
+   "frames": 117,
+   "samples": 118
+  },
+  "Ani_Skill01_Ready": {
+   "frames": 200,
+   "samples": 202
+  },
+  "Ani_Skill01_Ready_Loop": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_Skill02": {
+   "frames": 200,
+   "samples": 202
+  },
+  "Ani_Skill03_Full": {
+   "frames": 482,
+   "samples": 484
+  },
+  "Ani_Skill03_Ready": {
+   "frames": 100,
+   "samples": 102
+  },
+  "Ani_Skill21": {
+   "frames": 250,
+   "samples": 252
+  },
+  "Ani_Skill22": {
+   "frames": 207,
+   "samples": 208
+  },
+  "Ani_StandBy": {
+   "frames": 140,
+   "samples": 142
+  },
+  "Ani_State_Stun": {
+   "frames": 110,
+   "samples": 111
+  },
+  "Ani_State_Stun_Loop": {
+   "frames": 150,
+   "samples": 151
+  },
+  "Ani_State_Stun_Recover": {
+   "frames": 100,
+   "samples": 102
+  },
+  "Ani_Strike": {
+   "frames": 180,
+   "samples": 166
+  },
+  "Ani_TeamStandBy": {
+   "frames": 140,
+   "samples": 142
+  }
+ },
+ "phainon": {
+  "Ani_Die": {
+   "frames": 117,
+   "samples": 118
+  },
+  "Ani_Die_Loop": {
+   "frames": 130,
+   "samples": 132
+  },
+  "Ani_Hit_H": {
+   "frames": 130,
+   "samples": 132
+  },
+  "Ani_Hit_L": {
+   "frames": 95,
+   "samples": 96
+  },
+  "Ani_Hit_Stun": {
+   "frames": 80,
+   "samples": 81
+  },
+  "Ani_MazeAttack01": {
+   "frames": 197,
+   "samples": 198
+  },
+  "Ani_MazeSkill01": {
+   "frames": 230,
+   "samples": 232
+  },
+  "Ani_Revive": {
+   "frames": 90,
+   "samples": 91
+  },
+  "Ani_Skill01": {
+   "frames": 135,
+   "samples": 136
+  },
+  "Ani_Skill01_Ready": {
+   "frames": 200,
+   "samples": 202
+  },
+  "Ani_Skill01_Ready_Loop": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_Skill01toSkill02": {
+   "frames": 200,
+   "samples": 202
+  },
+  "Ani_Skill02": {
+   "frames": 230,
+   "samples": 232
+  },
+  "Ani_Skill02_Ready_Loop": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_Skill02toSkill01": {
+   "frames": 177,
+   "samples": 178
+  },
+  "Ani_Skill03": {
+   "frames": 142,
+   "samples": 144
+  },
+  "Ani_Skill03_End": {
+   "frames": 200,
+   "samples": 202
+  },
+  "Ani_StandBy": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_State_Stun": {
+   "frames": 107,
+   "samples": 108
+  },
+  "Ani_State_Stun_Loop": {
+   "frames": 150,
+   "samples": 151
+  },
+  "Ani_State_Stun_Recover": {
+   "frames": 130,
+   "samples": 132
+  },
+  "Ani_TeamStandBy": {
+   "frames": 120,
+   "samples": 121
+  }
+ },
+ "saber": {
+  "Ani_Die": {
+   "frames": 117,
+   "samples": 118
+  },
+  "Ani_Hit_H": {
+   "frames": 126,
+   "samples": 127
+  },
+  "Ani_Hit_L": {
+   "frames": 92,
+   "samples": 93
+  },
+  "Ani_Hit_Stun": {
+   "frames": 80,
+   "samples": 81
+  },
+  "Ani_MazeAttack01": {
+   "frames": 129,
+   "samples": 131
+  },
+  "Ani_MazeSkill01": {
+   "frames": 132,
+   "samples": 133
+  },
+  "Ani_PassiveSkill_Combo": {
+   "frames": 309,
+   "samples": 311
+  },
+  "Ani_Revive": {
+   "frames": 90,
+   "samples": 91
+  },
+  "Ani_Skill01": {
+   "frames": 163,
+   "samples": 164
+  },
+  "Ani_Skill01_Ready": {
+   "frames": 80,
+   "samples": 81
+  },
+  "Ani_Skill01_Ready_Loop": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_Skill01_V2": {
+   "frames": 210,
+   "samples": 211
+  },
+  "Ani_Skill02": {
+   "frames": 225,
+   "samples": 226
+  },
+  "Ani_Skill02_End": {
+   "frames": 150,
+   "samples": 151
+  },
+  "Ani_Skill03": {
+   "frames": 183,
+   "samples": 184
+  },
+  "Ani_Skill03_Full": {
+   "frames": 428,
+   "samples": 430
+  },
+  "Ani_Skill03_Ready": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_StandBy": {
+   "frames": 120,
+   "samples": 121
+  },
+  "Ani_State_Stun": {
+   "frames": 99,
+   "samples": 100
+  },
+  "Ani_State_Stun_Loop": {
+   "frames": 130,
+   "samples": 132
+  },
+  "Ani_State_Stun_Recover": {
+   "frames": 100,
+   "samples": 102
+  },
+  "Ani_TeamStandBy": {
+   "frames": 120,
+   "samples": 121
+  }
+ },
+ "welt": {
+  "Ani_Die": {
+   "frames": 86,
+   "samples": 87
+  },
+  "Ani_Die_Loop": {
+   "frames": 135,
+   "samples": 136
+  },
+  "Ani_Hit_H": {
+   "frames": 122,
+   "samples": 123
+  },
+  "Ani_Hit_L": {
+   "frames": 62,
+   "samples": 63
+  },
+  "Ani_Hit_Stun": {
+   "frames": 87,
+   "samples": 89
+  },
+  "Ani_MazeAttack01": {
+   "frames": 217,
+   "samples": 219
+  },
+  "Ani_MazeSkill01": {
+   "frames": 289,
+   "samples": 291
+  },
+  "Ani_Revive": {
+   "frames": 90,
+   "samples": 91
+  },
+  "Ani_Skill01": {
+   "frames": 150,
+   "samples": 151
+  },
+  "Ani_Skill01_Ready": {
+   "frames": 90,
+   "samples": 91
+  },
+  "Ani_Skill01_Ready_Loop": {
+   "frames": 100,
+   "samples": 102
+  },
+  "Ani_Skill01toSkill02": {
+   "frames": 140,
+   "samples": 142
+  },
+  "Ani_Skill02": {
+   "frames": 206,
+   "samples": 207
+  },
+  "Ani_Skill02_Ready_Loop": {
+   "frames": 100,
+   "samples": 102
+  },
+  "Ani_Skill02toSkill01": {
+   "frames": 154,
+   "samples": 156
+  },
+  "Ani_Skill03": {
+   "frames": 90,
+   "samples": 91
+  },
+  "Ani_Skill03_End": {
+   "frames": 190,
+   "samples": 191
+  },
+  "Ani_Skill03_Full": {
+   "frames": 480,
+   "samples": 481
+  },
+  "Ani_Skill03_Ready": {
+   "frames": 100,
+   "samples": 102
+  },
+  "Ani_Skill03_Start": {
+   "frames": 195,
+   "samples": 196
+  },
+  "Ani_StandBy": {
+   "frames": 100,
+   "samples": 102
+  },
+  "Ani_State_Stun": {
+   "frames": 107,
+   "samples": 108
+  },
+  "Ani_State_Stun_Loop": {
+   "frames": 150,
+   "samples": 151
+  },
+  "Ani_State_Stun_Recover": {
+   "frames": 100,
+   "samples": 102
+  },
+  "Ani_TeamStandBy": {
+   "frames": 100,
+   "samples": 102
+  },
+  "Ani_Ultimate": {
+   "frames": 204,
+   "samples": 195
+  }
+ }
+}

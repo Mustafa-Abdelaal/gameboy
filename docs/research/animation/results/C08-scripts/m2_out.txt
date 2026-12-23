@@ -1,0 +1,17 @@
+archer     basic  173f peak@ 15 idle-> 43.5  skill  269f peak@ 56 idle-> 33.3 | basic-vs-skill all  56.1 arms  68.4 torso  58.5 legs  37.2 | hip travel b 0.73 s 0.05
+gilgamesh  basic  131f peak@ 22 idle-> 16.6  skill  198f peak@ 81 idle-> 19.9 | basic-vs-skill all  22.4 arms  39.7 torso  11.3 legs  10.4 | hip travel b 0.07 s 0.52
+mydei      basic  117f peak@ 21 idle-> 39.2  skill  201f peak@ 38 idle-> 49.2 | basic-vs-skill all  54.3 arms  45.2 torso  68.2 legs  52.6 | hip travel b 0.40 s 0.67
+phainon    basic  135f peak@  4 idle-> 50.6  skill  231f peak@118 idle-> 37.8 | basic-vs-skill all  37.4 arms  46.2 torso  24.5 legs  38.6 | hip travel b 0.31 s 0.66
+saber      basic  163f peak@ 10 idle-> 57.0  skill  225f peak@ 79 idle-> 53.3 | basic-vs-skill all  50.6 arms  48.7 torso  50.1 legs  53.7 | hip travel b 0.41 s 0.77
+welt       basic  150f peak@ 63 idle-> 15.5  skill  206f peak@  5 idle-> 23.0 | basic-vs-skill all  21.1 arms  29.2 torso  10.1 legs  21.4 | hip travel b 0.45 s 0.33
+
+all basic vs skill median 44.0 range 21.1 56.1
+arms basic vs skill median 45.7 range 29.2 68.4
+torso basic vs skill median 37.3 range 10.1 68.2
+legs basic vs skill median 37.9 range 10.4 53.7
+archer hitL 98 hitH 137 L-vs-H pose 26.1 idle->L 32.4 idle->H 36.4
+gilgamesh hitL 95 hitH 131 L-vs-H pose 32.6 idle->L 15.6 idle->H 33.7
+mydei hitL 92 hitH 131 L-vs-H pose 35.9 idle->L 22.6 idle->H 39.2
+phainon hitL 95 hitH 131 L-vs-H pose 29.1 idle->L 24.6 idle->H 27.3
+saber hitL 92 hitH 126 L-vs-H pose 28.2 idle->L 28.1 idle->H 37.2
+welt hitL 62 hitH 122 L-vs-H pose 33.4 idle->L 16.1 idle->H 31.3

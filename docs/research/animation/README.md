@@ -48,7 +48,7 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 | [`C05`](C05-entrance-victory-showcase.md) | Entrance, victory, defeat and showcase poses | Low | [done 2026-12-23](results/C05-entrance-victory-showcase.md) |
 | [`C06`](C06-melee-weapons.md) | Moving with melee weapons | High | |
 | [`C07`](C07-ranged-and-magic.md) | Moving with guns, bows, thrown things and magic | High | [done 2026-12-23](results/C07-ranged-and-magic.md) |
-| [`C08`](C08-moveset-design.md) | Designing a full moveset for one character | High | |
+| [`C08`](C08-moveset-design.md) | Designing a full moveset for one character | High | [done 2026-12-23](results/C08-moveset-design.md) |
 
 ## Body parts and extras
 
