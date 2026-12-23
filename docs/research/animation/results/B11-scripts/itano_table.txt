@@ -1,0 +1,10 @@
+start-target distance 11.23 m; camera at [-5.06  3.4   4.94]
+variant                  n stepMd stepMx first5  last3 turnMd minDep arrive   off
+A_straight_even          1   16.9   53.2   44.0    8.5    0.0   5.91  30-30     0  cover 0.29 x 0.29
+B_straight_ease_in       1   22.9   28.4    8.9   17.3    0.0   5.91  30-30     0  cover 0.29 x 0.29
+G_enemy_to_hero_even     1   16.9   53.2    8.9   48.2    0.0   5.91  30-30     0  cover 0.29 x 0.29
+H_enemy_to_hero_ease_out     1   22.9   28.4   18.1    5.5    0.0   5.91  30-30     0  cover 0.29 x 0.29
+C_itano_full             8    7.2  234.3  108.5    6.4    2.0   5.50  36-49     4  cover 0.35 x 0.53
+D_itano_near_only        8   11.6  137.5   88.8   11.5    1.8   5.50  36-49     9  cover 0.35 x 0.54
+E_curves_even            8   10.8   78.9   63.8   12.8    2.7   5.44  36-47     0  cover 0.33 x 0.44
+F_curves_ease_in         8   21.5   52.2    6.6   21.5    3.0   5.50  36-49     9  cover 0.35 x 0.53

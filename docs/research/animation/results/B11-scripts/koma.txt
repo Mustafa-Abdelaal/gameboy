@@ -1,0 +1,18 @@
+anime holds (koma) -> game frames, and the pattern that keeps the beat over 12 poses
+  on 1s: 2.5 frames each; poses per second 24; rounded holds [2, 3, 3, 2, 2, 3, 3, 2, 2, 3, 3, 2]
+  on 2s: 5.0 frames each; poses per second 12; rounded holds [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+  on 3s: 7.5 frames each; poses per second 8; rounded holds [8, 7, 7, 8, 8, 7, 7, 8, 8, 7, 7, 8]
+  on 4s: 10.0 frames each; poses per second 6; rounded holds [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+  on 6s: 15.0 frames each; poses per second 4; rounded holds [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15]
+single events
+  1 koma = 2.5 frames at 60
+  2 koma = 5.0 frames at 60
+  3 koma = 7.5 frames at 60
+  game impact frame: 2 frames at 30 = 4 frames at 60 = 1.6 koma
+lens: vertical field of view -> focal length on 35 mm film (24 mm tall picture)
+  main battle camera 34.0 deg -> 39 mm
+  actor idle shot    44.0 deg -> 30 mm
+  attack track shot  45.5 deg -> 29 mm
+  28 mm lens -> 46.4 deg vertical
+  35 mm lens -> 37.8 deg vertical
+  50 mm lens -> 27.0 deg vertical
