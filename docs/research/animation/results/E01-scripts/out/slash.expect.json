@@ -1,0 +1,104 @@
+{
+ "0.38": {
+  "R_hand": [
+   "above shoulder",
+   "behind chest",
+   "its right side"
+  ],
+  "L_hand": [
+   "below shoulder",
+   "in front",
+   "its right side"
+  ],
+  "R_elbow": "straight",
+  "L_elbow": "straight",
+  "hands": "hands wide",
+  "chest": "turned right",
+  "lean": "upright"
+ },
+ "0.55": {
+  "R_hand": [
+   "above shoulder",
+   "behind chest",
+   "middle"
+  ],
+  "L_hand": [
+   "below shoulder",
+   "in front",
+   "its right side"
+  ],
+  "R_elbow": "straight",
+  "L_elbow": "straight",
+  "hands": "hands wide",
+  "chest": "turned right",
+  "lean": "upright"
+ },
+ "0.62": {
+  "R_hand": [
+   "shoulder height",
+   "in front",
+   "middle"
+  ],
+  "L_hand": [
+   "below shoulder",
+   "beside chest",
+   "its left side"
+  ],
+  "R_elbow": "straight",
+  "L_elbow": "straight",
+  "hands": "hands wide",
+  "chest": "ahead",
+  "lean": "upright"
+ },
+ "0.74": {
+  "R_hand": [
+   "below shoulder",
+   "beside chest",
+   "middle"
+  ],
+  "L_hand": [
+   "below shoulder",
+   "behind chest",
+   "middle"
+  ],
+  "R_elbow": "straight",
+  "L_elbow": "straight",
+  "hands": "hands apart",
+  "chest": "turned left",
+  "lean": "leaning forward"
+ },
+ "1.15": {
+  "R_hand": [
+   "below shoulder",
+   "beside chest",
+   "middle"
+  ],
+  "L_hand": [
+   "below shoulder",
+   "behind chest",
+   "middle"
+  ],
+  "R_elbow": "straight",
+  "L_elbow": "straight",
+  "hands": "hands apart",
+  "chest": "turned left",
+  "lean": "leaning forward"
+ },
+ "1.70": {
+  "R_hand": [
+   "below shoulder",
+   "beside chest",
+   "middle"
+  ],
+  "L_hand": [
+   "below shoulder",
+   "beside chest",
+   "middle"
+  ],
+  "R_elbow": "straight",
+  "L_elbow": "straight",
+  "hands": "hands close",
+  "chest": "ahead",
+  "lean": "upright"
+ }
+}

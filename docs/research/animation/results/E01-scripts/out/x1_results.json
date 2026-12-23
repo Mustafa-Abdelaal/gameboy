@@ -1,0 +1,5535 @@
+{
+ "rows": [
+  {
+   "template": "cast",
+   "plant": "M1x sign of x flipped on the main swing key",
+   "words": [],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 7.0,
+   "lint_first": []
+  },
+  {
+   "template": "cast",
+   "plant": "M1z sign of z flipped on the main swing key",
+   "words": [
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 81.2,
+   "lint_first": []
+  },
+  {
+   "template": "cast",
+   "plant": "M4 radians written for degrees on the swinging upper arm",
+   "words": [
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 64.4,
+   "lint_first": []
+  },
+  {
+   "template": "cast",
+   "plant": "M2 left and right swapped without flipping signs",
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 87.6,
+   "lint_first": []
+  },
+  {
+   "template": "cast",
+   "plant": "M3 chest twist turned the wrong way",
+   "words": [
+    "R_hand_forward",
+    "chest_turn"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 19.9,
+   "lint_first": []
+  },
+  {
+   "template": "cast",
+   "plant": "M7 lean forward and back swapped",
+   "words": [
+    "L_hand_height",
+    "lean"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 29.9,
+   "lint_first": []
+  },
+  {
+   "template": "cast",
+   "plant": "M5 both arms the same (mirror image)",
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 84.4,
+   "lint_first": []
+  },
+  {
+   "template": "cast",
+   "plant": "M6 arm only: no hips, back, neck or head keys",
+   "words": [
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 33.0,
+   "lint_first": []
+  },
+  {
+   "template": "hit_heavy",
+   "plant": "M1x sign of x flipped on the main swing key",
+   "words": [],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 7.0,
+   "lint_first": []
+  },
+  {
+   "template": "hit_heavy",
+   "plant": "M1z sign of z flipped on the main swing key",
+   "words": [
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 81.2,
+   "lint_first": []
+  },
+  {
+   "template": "hit_heavy",
+   "plant": "M4 radians written for degrees on the swinging upper arm",
+   "words": [
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 44.8,
+   "lint_first": []
+  },
+  {
+   "template": "hit_heavy",
+   "plant": "M2 left and right swapped without flipping signs",
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 81.2,
+   "lint_first": []
+  },
+  {
+   "template": "hit_heavy",
+   "plant": "M3 chest twist turned the wrong way",
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "chest_turn"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 29.2,
+   "lint_first": []
+  },
+  {
+   "template": "hit_heavy",
+   "plant": "M7 lean forward and back swapped",
+   "words": [
+    "L_hand_height",
+    "R_hand_height",
+    "lean"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 1,
+   "cm": 25.0,
+   "lint_first": [
+    "WARN  back lean back over 25 degrees (Spine + Chest + UpperChest added up) (got 28.0).  Fix: lower those numbers; put big turns in Hips."
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "plant": "M6 arm only: no hips, back, neck or head keys",
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "R_hand_height",
+    "chest_turn",
+    "lean"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 62.1,
+   "lint_first": []
+  },
+  {
+   "template": "hit_light",
+   "plant": "M1x sign of x flipped on the main swing key",
+   "words": [
+    "R_hand_forward"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 32.3,
+   "lint_first": []
+  },
+  {
+   "template": "hit_light",
+   "plant": "M1z sign of z flipped on the main swing key",
+   "words": [
+    "R_hand_height",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 60.0,
+   "lint_first": []
+  },
+  {
+   "template": "hit_light",
+   "plant": "M4 radians written for degrees on the swinging upper arm",
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 44.8,
+   "lint_first": []
+  },
+  {
+   "template": "hit_light",
+   "plant": "M2 left and right swapped without flipping signs",
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 81.2,
+   "lint_first": []
+  },
+  {
+   "template": "hit_light",
+   "plant": "M3 chest twist turned the wrong way",
+   "words": [
+    "chest_turn"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 11.9,
+   "lint_first": []
+  },
+  {
+   "template": "hit_light",
+   "plant": "M7 lean forward and back swapped",
+   "words": [
+    "L_hand_forward",
+    "lean"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 17.2,
+   "lint_first": []
+  },
+  {
+   "template": "hit_light",
+   "plant": "M6 arm only: no hips, back, neck or head keys",
+   "words": [
+    "chest_turn",
+    "lean"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 12.1,
+   "lint_first": []
+  },
+  {
+   "template": "idle",
+   "plant": "M1x sign of x flipped on the main swing key",
+   "words": [],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 26.5,
+   "lint_first": []
+  },
+  {
+   "template": "idle",
+   "plant": "M1z sign of z flipped on the main swing key",
+   "words": [
+    "R_hand_height",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 1,
+   "cm": 69.6,
+   "lint_first": [
+    "WARN  arms turn 2.2 degrees a frame; standing still should be 1 or less.  Fix: make the breathing changes 1 to 3 degrees."
+   ]
+  },
+  {
+   "template": "idle",
+   "plant": "M4 radians written for degrees on the swinging upper arm",
+   "words": [
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 39.5,
+   "lint_first": []
+  },
+  {
+   "template": "idle",
+   "plant": "M2 left and right swapped without flipping signs",
+   "words": [
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_height",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 82.3,
+   "lint_first": []
+  },
+  {
+   "template": "idle",
+   "plant": "M3 chest twist turned the wrong way",
+   "words": [],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 3.7,
+   "lint_first": []
+  },
+  {
+   "template": "idle",
+   "plant": "M7 lean forward and back swapped",
+   "words": [],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 2.8,
+   "lint_first": []
+  },
+  {
+   "template": "idle",
+   "plant": "M6 arm only: no hips, back, neck or head keys",
+   "words": [],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 8.0,
+   "lint_first": []
+  },
+  {
+   "template": "overhead_chop",
+   "plant": "M1x sign of x flipped on the main swing key",
+   "words": [],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 7.0,
+   "lint_first": []
+  },
+  {
+   "template": "overhead_chop",
+   "plant": "M1z sign of z flipped on the main swing key",
+   "words": [
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 81.2,
+   "lint_first": []
+  },
+  {
+   "template": "overhead_chop",
+   "plant": "M4 radians written for degrees on the swinging upper arm",
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 76.9,
+   "lint_first": []
+  },
+  {
+   "template": "overhead_chop",
+   "plant": "M2 left and right swapped without flipping signs",
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 87.6,
+   "lint_first": []
+  },
+  {
+   "template": "overhead_chop",
+   "plant": "M3 chest twist turned the wrong way",
+   "words": [],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 2.2,
+   "lint_first": []
+  },
+  {
+   "template": "overhead_chop",
+   "plant": "M7 lean forward and back swapped",
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "R_hand_forward",
+    "R_hand_height",
+    "lean"
+   ],
+   "lint_fail": 2,
+   "lint_warn": 0,
+   "cm": 54.7,
+   "lint_first": [
+    "FAIL  back lean back over 25 degrees (Spine + Chest + UpperChest added up) (got 40.0).  Fix: lower those numbers; put big turns in Hips."
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "plant": "M5 both arms the same (mirror image)",
+   "words": [],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 6.1,
+   "lint_first": []
+  },
+  {
+   "template": "overhead_chop",
+   "plant": "M6 arm only: no hips, back, neck or head keys",
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "lean"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 48.3,
+   "lint_first": []
+  },
+  {
+   "template": "punch",
+   "plant": "M1x sign of x flipped on the main swing key",
+   "words": [],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 7.0,
+   "lint_first": []
+  },
+  {
+   "template": "punch",
+   "plant": "M1z sign of z flipped on the main swing key",
+   "words": [
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 81.2,
+   "lint_first": []
+  },
+  {
+   "template": "punch",
+   "plant": "M4 radians written for degrees on the swinging upper arm",
+   "words": [
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 48.1,
+   "lint_first": []
+  },
+  {
+   "template": "punch",
+   "plant": "M2 left and right swapped without flipping signs",
+   "words": [
+    "L_elbow",
+    "L_hand_height",
+    "L_hand_side",
+    "R_elbow",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 87.6,
+   "lint_first": []
+  },
+  {
+   "template": "punch",
+   "plant": "M3 chest twist turned the wrong way",
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 53.4,
+   "lint_first": []
+  },
+  {
+   "template": "punch",
+   "plant": "M7 lean forward and back swapped",
+   "words": [
+    "R_hand_height",
+    "lean"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 25.2,
+   "lint_first": []
+  },
+  {
+   "template": "punch",
+   "plant": "M5 both arms the same (mirror image)",
+   "words": [
+    "L_elbow",
+    "L_hand_forward",
+    "L_hand_side"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 59.8,
+   "lint_first": []
+  },
+  {
+   "template": "punch",
+   "plant": "M6 arm only: no hips, back, neck or head keys",
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 59.8,
+   "lint_first": []
+  },
+  {
+   "template": "slash",
+   "plant": "M1x sign of x flipped on the main swing key",
+   "words": [],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 7.0,
+   "lint_first": []
+  },
+  {
+   "template": "slash",
+   "plant": "M1z sign of z flipped on the main swing key",
+   "words": [
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 81.2,
+   "lint_first": []
+  },
+  {
+   "template": "slash",
+   "plant": "M4 radians written for degrees on the swinging upper arm",
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 59.6,
+   "lint_first": []
+  },
+  {
+   "template": "slash",
+   "plant": "M2 left and right swapped without flipping signs",
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 2,
+   "lint_warn": 1,
+   "cm": 87.6,
+   "lint_first": [
+    "FAIL  L_UpperArm points too far behind the back (got 75.02).  Fix: lower the backward swing to 50 and turn the Hips and Spine instead."
+   ]
+  },
+  {
+   "template": "slash",
+   "plant": "M3 chest twist turned the wrong way",
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 38.6,
+   "lint_first": []
+  },
+  {
+   "template": "slash",
+   "plant": "M7 lean forward and back swapped",
+   "words": [
+    "R_hand_side",
+    "lean"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 16.0,
+   "lint_first": []
+  },
+  {
+   "template": "slash",
+   "plant": "M5 both arms the same (mirror image)",
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "L_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 1,
+   "cm": 86.3,
+   "lint_first": [
+    "WARN  L_Hand wrist angle over 60 (got 80.0).  Fix: keep each Hand number within 60."
+   ]
+  },
+  {
+   "template": "slash",
+   "plant": "M6 arm only: no hips, back, neck or head keys",
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 51.5,
+   "lint_first": []
+  },
+  {
+   "template": "victory",
+   "plant": "M1x sign of x flipped on the main swing key",
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side"
+   ],
+   "lint_fail": 2,
+   "lint_warn": 0,
+   "cm": 95.9,
+   "lint_first": [
+    "FAIL  R_UpperArm turns 180 degrees or more between two keys (may spin the wrong way) (got 210.0).  Fix: add a key halfway between them."
+   ]
+  },
+  {
+   "template": "victory",
+   "plant": "M1y sign of y flipped on the main swing key",
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 76.7,
+   "lint_first": []
+  },
+  {
+   "template": "victory",
+   "plant": "M4 radians written for degrees on the swinging upper arm",
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 82.5,
+   "lint_first": []
+  },
+  {
+   "template": "victory",
+   "plant": "M2 left and right swapped without flipping signs",
+   "words": [
+    "L_elbow",
+    "L_hand_forward",
+    "L_hand_height",
+    "R_elbow",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 81.0,
+   "lint_first": []
+  },
+  {
+   "template": "victory",
+   "plant": "M3 chest twist turned the wrong way",
+   "words": [],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 15.6,
+   "lint_first": []
+  },
+  {
+   "template": "victory",
+   "plant": "M7 lean forward and back swapped",
+   "words": [
+    "R_hand_forward",
+    "lean"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 24.8,
+   "lint_first": []
+  },
+  {
+   "template": "victory",
+   "plant": "M5 both arms the same (mirror image)",
+   "words": [
+    "L_elbow",
+    "L_hand_forward",
+    "L_hand_height",
+    "hands_apart"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 100.6,
+   "lint_first": []
+  },
+  {
+   "template": "victory",
+   "plant": "M6 arm only: no hips, back, neck or head keys",
+   "words": [
+    "lean"
+   ],
+   "lint_fail": 0,
+   "lint_warn": 0,
+   "cm": 17.4,
+   "lint_first": []
+  }
+ ],
+ "noise": [
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 0,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 1,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 2,
+   "words": []
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 3,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 4,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 5,
+   "words": []
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 6,
+   "words": []
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 7,
+   "words": [
+    "L_hand_forward",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 8,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 9,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 10,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 11,
+   "words": [
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 12,
+   "words": []
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 13,
+   "words": []
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 14,
+   "words": []
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 15,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 16,
+   "words": [
+    "L_hand_forward",
+    "R_hand_height"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 17,
+   "words": []
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 18,
+   "words": []
+  },
+  {
+   "template": "cast",
+   "amp": 5,
+   "seed": 19,
+   "words": [
+    "R_hand_height"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 0,
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 1,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 2,
+   "words": [
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 3,
+   "words": [
+    "R_hand_height",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 4,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 5,
+   "words": [
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 6,
+   "words": [
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 7,
+   "words": [
+    "L_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 8,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 9,
+   "words": [
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 10,
+   "words": [
+    "L_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 11,
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 12,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 13,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 14,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 15,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 16,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_height",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 17,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 18,
+   "words": [
+    "R_hand_side",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 10,
+   "seed": 19,
+   "words": [
+    "L_hand_forward",
+    "R_hand_height",
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 0,
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 1,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 2,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_height",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 3,
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 4,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 5,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 6,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 7,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 8,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 9,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 10,
+   "words": [
+    "L_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 11,
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 12,
+   "words": [
+    "L_hand_height",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 13,
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "R_hand_forward",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 14,
+   "words": [
+    "L_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 15,
+   "words": [
+    "L_hand_side",
+    "R_hand_height",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 16,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 17,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 18,
+   "words": [
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "cast",
+   "amp": 15,
+   "seed": 19,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 0,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 1,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 2,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 3,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 4,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 5,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 6,
+   "words": [
+    "R_hand_forward"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 7,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 8,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 9,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 10,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 11,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 12,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 13,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 14,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 15,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 16,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 17,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 18,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 5,
+   "seed": 19,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 0,
+   "words": [
+    "L_hand_height",
+    "R_hand_forward"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 1,
+   "words": [
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 2,
+   "words": [
+    "R_hand_forward",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 3,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 4,
+   "words": [
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 5,
+   "words": [
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 6,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 7,
+   "words": [
+    "R_elbow",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 8,
+   "words": [
+    "R_hand_forward"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 9,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 10,
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 11,
+   "words": [
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 12,
+   "words": [
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 13,
+   "words": [
+    "R_hand_forward"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 14,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 15,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 16,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 17,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 18,
+   "words": []
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 10,
+   "seed": 19,
+   "words": [
+    "L_hand_height",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 0,
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "R_hand_forward",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 1,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 2,
+   "words": [
+    "L_hand_height",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 3,
+   "words": [
+    "R_elbow",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 4,
+   "words": [
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 5,
+   "words": [
+    "R_elbow",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 6,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 7,
+   "words": [
+    "R_elbow",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 8,
+   "words": [
+    "R_hand_forward",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 9,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 10,
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "R_elbow",
+    "R_hand_forward",
+    "R_hand_height",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 11,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_height",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 12,
+   "words": [
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 13,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 14,
+   "words": [
+    "L_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 15,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 16,
+   "words": [
+    "L_hand_forward",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 17,
+   "words": [
+    "L_hand_forward",
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 18,
+   "words": [
+    "L_hand_height",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_heavy",
+   "amp": 15,
+   "seed": 19,
+   "words": [
+    "L_hand_height",
+    "R_hand_forward",
+    "R_hand_height",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 0,
+   "words": [
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 1,
+   "words": []
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 2,
+   "words": []
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 3,
+   "words": [
+    "R_hand_side",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 4,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 5,
+   "words": []
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 6,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 7,
+   "words": []
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 8,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 9,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 10,
+   "words": []
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 11,
+   "words": []
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 12,
+   "words": []
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 13,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 14,
+   "words": []
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 15,
+   "words": [
+    "R_hand_side",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 16,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 17,
+   "words": []
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 18,
+   "words": []
+  },
+  {
+   "template": "hit_light",
+   "amp": 5,
+   "seed": 19,
+   "words": []
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 0,
+   "words": [
+    "L_hand_forward",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 1,
+   "words": [
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 2,
+   "words": [
+    "L_hand_forward"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 3,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 4,
+   "words": [
+    "L_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 5,
+   "words": [
+    "L_hand_forward",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 6,
+   "words": [
+    "R_hand_side",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 7,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 8,
+   "words": [
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 9,
+   "words": [
+    "L_hand_side",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 10,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 11,
+   "words": [
+    "R_hand_side",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 12,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 13,
+   "words": [
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 14,
+   "words": [
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 15,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 16,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 17,
+   "words": [
+    "L_hand_side"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 18,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 10,
+   "seed": 19,
+   "words": [
+    "R_hand_forward"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 0,
+   "words": [
+    "L_hand_forward",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 1,
+   "words": [
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 2,
+   "words": [
+    "L_hand_forward",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 3,
+   "words": [
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 4,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 5,
+   "words": [
+    "L_hand_forward",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 6,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 7,
+   "words": [
+    "L_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 8,
+   "words": [
+    "L_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 9,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 10,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 11,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 12,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 13,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 14,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 15,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 16,
+   "words": [
+    "L_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 17,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 18,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "hit_light",
+   "amp": 15,
+   "seed": 19,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 0,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 1,
+   "words": []
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 2,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 3,
+   "words": []
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 4,
+   "words": [
+    "L_hand_forward",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 5,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 6,
+   "words": []
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 7,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 8,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 9,
+   "words": [
+    "L_hand_side",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 10,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 11,
+   "words": [
+    "L_hand_forward"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 12,
+   "words": [
+    "L_hand_side"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 13,
+   "words": []
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 14,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 15,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 16,
+   "words": [
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 17,
+   "words": [
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 18,
+   "words": []
+  },
+  {
+   "template": "idle",
+   "amp": 5,
+   "seed": 19,
+   "words": []
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 0,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 1,
+   "words": [
+    "L_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 2,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 3,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 4,
+   "words": [
+    "L_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 5,
+   "words": [
+    "L_hand_side",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 6,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 7,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 8,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 9,
+   "words": [
+    "L_hand_side",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 10,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 11,
+   "words": [
+    "L_hand_forward",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 12,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 13,
+   "words": [
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 14,
+   "words": [
+    "R_hand_forward",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 15,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 16,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 17,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 18,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 10,
+   "seed": 19,
+   "words": [
+    "L_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 0,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 1,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 2,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 3,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 4,
+   "words": [
+    "L_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 5,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 6,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 7,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 8,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 9,
+   "words": [
+    "L_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 10,
+   "words": [
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 11,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 12,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 13,
+   "words": [
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 14,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 15,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 16,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 17,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 18,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "idle",
+   "amp": 15,
+   "seed": 19,
+   "words": [
+    "L_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 0,
+   "words": [
+    "R_hand_forward",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 1,
+   "words": []
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 2,
+   "words": [
+    "R_hand_forward",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 3,
+   "words": [
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 4,
+   "words": [
+    "R_hand_forward"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 5,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_side",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 6,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 7,
+   "words": []
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 8,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 9,
+   "words": [
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 10,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 11,
+   "words": [
+    "R_hand_forward"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 12,
+   "words": [
+    "L_hand_side"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 13,
+   "words": [
+    "L_hand_forward",
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 14,
+   "words": []
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 15,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 16,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 17,
+   "words": [
+    "L_hand_forward",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 18,
+   "words": [
+    "L_hand_forward",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 5,
+   "seed": 19,
+   "words": []
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 0,
+   "words": [
+    "R_hand_forward",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 1,
+   "words": [
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 2,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 3,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 4,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 5,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 6,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 7,
+   "words": [
+    "L_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 8,
+   "words": [
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 9,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 10,
+   "words": [
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 11,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 12,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 13,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 14,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 15,
+   "words": [
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 16,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 17,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 18,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 10,
+   "seed": 19,
+   "words": [
+    "L_hand_forward",
+    "R_elbow",
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 0,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 1,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 2,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 3,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_elbow",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 4,
+   "words": [
+    "L_elbow",
+    "L_hand_forward",
+    "L_hand_side",
+    "R_elbow",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 5,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 6,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 7,
+   "words": [
+    "L_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 8,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 9,
+   "words": [
+    "L_elbow",
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 10,
+   "words": [
+    "L_hand_forward",
+    "R_elbow",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 11,
+   "words": [
+    "L_elbow",
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 12,
+   "words": [
+    "L_elbow",
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 13,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 14,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 15,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 16,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 17,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 18,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_elbow",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "overhead_chop",
+   "amp": 15,
+   "seed": 19,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_elbow",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 0,
+   "words": []
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 1,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 2,
+   "words": [
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 3,
+   "words": []
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 4,
+   "words": [
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 5,
+   "words": [
+    "R_hand_forward",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 6,
+   "words": [
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 7,
+   "words": [
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 8,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 9,
+   "words": [
+    "L_hand_side",
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 10,
+   "words": [
+    "L_hand_side",
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 11,
+   "words": [
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 12,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 13,
+   "words": [
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 14,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 15,
+   "words": [
+    "L_hand_side"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 16,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 17,
+   "words": []
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 18,
+   "words": []
+  },
+  {
+   "template": "punch",
+   "amp": 5,
+   "seed": 19,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 0,
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 1,
+   "words": [
+    "L_hand_height",
+    "R_hand_forward",
+    "R_hand_height",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 2,
+   "words": [
+    "L_hand_height",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 3,
+   "words": [
+    "R_hand_forward",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 4,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 5,
+   "words": [
+    "L_hand_height",
+    "R_hand_forward",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 6,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 7,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 8,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 9,
+   "words": [
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 10,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 11,
+   "words": [
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 12,
+   "words": [
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 13,
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 14,
+   "words": [
+    "R_hand_height",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 15,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 16,
+   "words": [
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 17,
+   "words": [
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_height",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 18,
+   "words": [
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 10,
+   "seed": 19,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 0,
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 1,
+   "words": [
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 2,
+   "words": [
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 3,
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 4,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 5,
+   "words": [
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 6,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 7,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 8,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 9,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 10,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 11,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 12,
+   "words": [
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 13,
+   "words": [
+    "L_hand_height",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 14,
+   "words": [
+    "R_hand_height",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 15,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 16,
+   "words": [
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_forward",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 17,
+   "words": [
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 18,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "punch",
+   "amp": 15,
+   "seed": 19,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 0,
+   "words": [
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 1,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 2,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 3,
+   "words": []
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 4,
+   "words": [
+    "R_hand_height",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 5,
+   "words": [
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 6,
+   "words": []
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 7,
+   "words": [
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 8,
+   "words": [
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 9,
+   "words": [
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 10,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 11,
+   "words": []
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 12,
+   "words": [
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 13,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 14,
+   "words": []
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 15,
+   "words": [
+    "L_hand_side"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 16,
+   "words": []
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 17,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 18,
+   "words": [
+    "L_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 5,
+   "seed": 19,
+   "words": []
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 0,
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 1,
+   "words": [
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 2,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 3,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "hands_apart"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 4,
+   "words": [
+    "R_hand_height",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 5,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 6,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 7,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 8,
+   "words": [
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 9,
+   "words": [
+    "R_hand_height",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 10,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 11,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 12,
+   "words": [
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 13,
+   "words": [
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 14,
+   "words": [
+    "R_hand_height",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 15,
+   "words": [
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 16,
+   "words": [
+    "R_hand_forward",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 17,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 18,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 10,
+   "seed": 19,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 0,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 1,
+   "words": [
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 2,
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 3,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 4,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 5,
+   "words": [
+    "L_hand_forward",
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 6,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 7,
+   "words": [
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 8,
+   "words": [
+    "L_hand_side",
+    "R_hand_height",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 9,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 10,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 11,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 12,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 13,
+   "words": [
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 14,
+   "words": [
+    "R_hand_forward",
+    "R_hand_height",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 15,
+   "words": [
+    "L_hand_side",
+    "R_elbow",
+    "R_hand_forward",
+    "R_hand_height",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 16,
+   "words": [
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_forward",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 17,
+   "words": [
+    "L_hand_height",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 18,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "slash",
+   "amp": 15,
+   "seed": 19,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 0,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 1,
+   "words": []
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 2,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 3,
+   "words": [
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 4,
+   "words": [
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 5,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 6,
+   "words": [
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 7,
+   "words": [
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 8,
+   "words": []
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 9,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 10,
+   "words": [
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 11,
+   "words": []
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 12,
+   "words": []
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 13,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 14,
+   "words": []
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 15,
+   "words": [
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 16,
+   "words": []
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 17,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 18,
+   "words": []
+  },
+  {
+   "template": "victory",
+   "amp": 5,
+   "seed": 19,
+   "words": []
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 0,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 1,
+   "words": [
+    "L_hand_side"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 2,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 3,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 4,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 5,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 6,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 7,
+   "words": [
+    "R_hand_forward",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 8,
+   "words": []
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 9,
+   "words": [
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 10,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 11,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 12,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 13,
+   "words": [
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 14,
+   "words": [
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 15,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 16,
+   "words": [
+    "L_hand_side",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 17,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 18,
+   "words": [
+    "R_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 10,
+   "seed": 19,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 0,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 1,
+   "words": [
+    "L_hand_side"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 2,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 3,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 4,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 5,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 6,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 7,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "chest_turn"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 8,
+   "words": [
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 9,
+   "words": [
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 10,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 11,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 12,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 13,
+   "words": [
+    "L_hand_side",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 14,
+   "words": [
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 15,
+   "words": [
+    "L_hand_forward",
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "hands_apart",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 16,
+   "words": [
+    "L_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 17,
+   "words": [
+    "R_hand_forward",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 18,
+   "words": [
+    "L_hand_forward",
+    "L_hand_side",
+    "R_hand_side",
+    "chest_turn",
+    "lean"
+   ]
+  },
+  {
+   "template": "victory",
+   "amp": 15,
+   "seed": 19,
+   "words": [
+    "L_hand_side",
+    "R_hand_forward",
+    "R_hand_side"
+   ]
+  }
+ ]
+}

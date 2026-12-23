@@ -1,0 +1,92 @@
+plant | n | caught by pose words | caught by lint FAIL | lint FAIL or WARN | median hand move cm
+M1x sign of x flipped on the main swing key | 8 | 2 | 1 | 1 | 7
+M1y sign of y flipped on the main swing key | 1 | 1 | 0 | 0 | 77
+M1z sign of z flipped on the main swing key | 7 | 7 | 0 | 1 | 81
+M2 left and right swapped without flipping signs | 8 | 8 | 1 | 1 | 85
+M3 chest twist turned the wrong way | 8 | 5 | 0 | 0 | 18
+M4 radians written for degrees on the swinging upper arm | 8 | 8 | 0 | 0 | 54
+M5 both arms the same (mirror image) | 5 | 4 | 0 | 1 | 84
+M6 arm only: no hips, back, neck or head keys | 8 | 7 | 0 | 0 | 41
+M7 lean forward and back swapped | 8 | 7 | 1 | 2 | 25
+noise ±5°: 94 of 160 flagged by pose words
+noise ±10°: 157 of 160 flagged by pose words
+noise ±15°: 160 of 160 flagged by pose words
+cast | M1x | - | 7.0 | lint 0 0 []
+cast | M1z | R_hand_height,R_hand_side,hands_apart | 81.2 | lint 0 0 []
+cast | M4  | R_hand_height,R_hand_side,hands_apart | 64.4 | lint 0 0 []
+cast | M2  | L_hand_forward,L_hand_height,L_hand_side,R_hand_forward,R_hand_height,R_hand_side,hands_apart | 87.6 | lint 0 0 []
+cast | M3  | R_hand_forward,chest_turn | 19.9 | lint 0 0 []
+cast | M7  | L_hand_height,lean | 29.9 | lint 0 0 []
+cast | M5  | L_hand_forward,L_hand_height,hands_apart | 84.4 | lint 0 0 []
+cast | M6  | R_hand_forward,chest_turn,lean | 33.0 | lint 0 0 []
+hit_heavy | M1x | - | 7.0 | lint 0 0 []
+hit_heavy | M1z | R_hand_height,R_hand_side,hands_apart | 81.2 | lint 0 0 []
+hit_heavy | M4  | R_hand_side,hands_apart | 44.8 | lint 0 0 []
+hit_heavy | M2  | L_hand_forward,L_hand_height,L_hand_side,R_hand_height,R_hand_side,hands_apart | 81.2 | lint 0 0 []
+hit_heavy | M3  | L_hand_forward,R_hand_forward,chest_turn | 29.2 | lint 0 0 []
+hit_heavy | M7  | L_hand_height,R_hand_height,lean | 25.0 | lint 0 1 ['WARN  back lean back over 25 degrees (Spine + Chest + UpperChest added up) (got 28.0).  Fix: lower those numbers; put big turns in Hips.']
+hit_heavy | M6  | L_hand_forward,L_hand_height,R_hand_height,chest_turn,lean | 62.1 | lint 0 0 []
+hit_light | M1x | R_hand_forward | 32.3 | lint 0 0 []
+hit_light | M1z | R_hand_height,hands_apart | 60.0 | lint 0 0 []
+hit_light | M4  | R_hand_forward,R_hand_side,hands_apart | 44.8 | lint 0 0 []
+hit_light | M2  | L_hand_forward,L_hand_height,L_hand_side,R_hand_height,R_hand_side,hands_apart | 81.2 | lint 0 0 []
+hit_light | M3  | chest_turn | 11.9 | lint 0 0 []
+hit_light | M7  | L_hand_forward,lean | 17.2 | lint 0 0 []
+hit_light | M6  | chest_turn,lean | 12.1 | lint 0 0 []
+idle | M1x | - | 26.5 | lint 0 0 []
+idle | M1z | R_hand_height,hands_apart | 69.6 | lint 0 1 ['WARN  arms turn 2.2 degrees a frame; standing still should be 1 or less.  Fix: make the breathing changes 1 to 3 degrees.']
+idle | M4  | hands_apart | 39.5 | lint 0 0 []
+idle | M2  | L_hand_height,L_hand_side,R_hand_height,hands_apart | 82.3 | lint 0 0 []
+idle | M3  | - | 3.7 | lint 0 0 []
+idle | M7  | - | 2.8 | lint 0 0 []
+idle | M6  | - | 8.0 | lint 0 0 []
+overhead_chop | M1x | - | 7.0 | lint 0 0 []
+overhead_chop | M1z | R_hand_height,R_hand_side,hands_apart | 81.2 | lint 0 0 []
+overhead_chop | M4  | R_hand_forward,R_hand_height,R_hand_side,hands_apart | 76.9 | lint 0 0 []
+overhead_chop | M2  | L_hand_forward,L_hand_height,L_hand_side,R_hand_forward,R_hand_height,R_hand_side,hands_apart | 87.6 | lint 0 0 []
+overhead_chop | M3  | - | 2.2 | lint 0 0 []
+overhead_chop | M7  | L_hand_forward,L_hand_height,R_hand_forward,R_hand_height,lean | 54.7 | lint 2 0 ['FAIL  back lean back over 25 degrees (Spine + Chest + UpperChest added up) (got 40.0).  Fix: lower those numbers; put big turns in Hips.']
+overhead_chop | M5  | - | 6.1 | lint 0 0 []
+overhead_chop | M6  | L_hand_forward,R_hand_forward,lean | 48.3 | lint 0 0 []
+punch | M1x | - | 7.0 | lint 0 0 []
+punch | M1z | R_hand_height,R_hand_side,hands_apart | 81.2 | lint 0 0 []
+punch | M4  | R_hand_side,hands_apart | 48.1 | lint 0 0 []
+punch | M2  | L_elbow,L_hand_height,L_hand_side,R_elbow,R_hand_height,R_hand_side,hands_apart | 87.6 | lint 0 0 []
+punch | M3  | L_hand_forward,L_hand_side,R_hand_forward,R_hand_side,chest_turn | 53.4 | lint 0 0 []
+punch | M7  | R_hand_height,lean | 25.2 | lint 0 0 []
+punch | M5  | L_elbow,L_hand_forward,L_hand_side | 59.8 | lint 0 0 []
+punch | M6  | L_hand_forward,L_hand_side,R_hand_forward,R_hand_height,R_hand_side,chest_turn,lean | 59.8 | lint 0 0 []
+slash | M1x | - | 7.0 | lint 0 0 []
+slash | M1z | R_hand_height,R_hand_side,hands_apart | 81.2 | lint 0 0 []
+slash | M4  | R_hand_forward,R_hand_height,R_hand_side,hands_apart | 59.6 | lint 0 0 []
+slash | M2  | L_hand_forward,L_hand_height,L_hand_side,R_hand_forward,R_hand_height,R_hand_side,hands_apart | 87.6 | lint 2 1 ['FAIL  L_UpperArm points too far behind the back (got 75.02).  Fix: lower the backward swing to 50 and turn the Hips and Spine instead.']
+slash | M3  | L_hand_side,R_hand_forward,R_hand_side,chest_turn | 38.6 | lint 0 0 []
+slash | M7  | R_hand_side,lean | 16.0 | lint 0 0 []
+slash | M5  | L_hand_forward,L_hand_height,L_hand_side,hands_apart | 86.3 | lint 0 1 ['WARN  L_Hand wrist angle over 60 (got 80.0).  Fix: keep each Hand number within 60.']
+slash | M6  | L_hand_side,R_hand_forward,R_hand_side,chest_turn,lean | 51.5 | lint 0 0 []
+victory | M1x | R_hand_forward,R_hand_height,R_hand_side | 95.9 | lint 2 0 ['FAIL  R_UpperArm turns 180 degrees or more between two keys (may spin the wrong way) (got 210.0).  Fix: add a key halfway between them.']
+victory | M1y | R_hand_forward,R_hand_height,R_hand_side | 76.7 | lint 0 0 []
+victory | M4  | R_hand_forward,R_hand_height,R_hand_side,hands_apart | 82.5 | lint 0 0 []
+victory | M2  | L_elbow,L_hand_forward,L_hand_height,R_elbow,R_hand_forward,R_hand_height,R_hand_side,hands_apart | 81.0 | lint 0 0 []
+victory | M3  | - | 15.6 | lint 0 0 []
+victory | M7  | R_hand_forward,lean | 24.8 | lint 0 0 []
+victory | M5  | L_elbow,L_hand_forward,L_hand_height,hands_apart | 100.6 | lint 0 0 []
+victory | M6  | lean | 17.4 | lint 0 0 []
+caught 46 median cm 61.05 min 12.1
+missed 15 median cm 7.0
+('cast', 'M1x', 7.0)
+('hit_heavy', 'M1x', 7.0)
+('hit_light', 'M3 ', 11.9)
+('idle', 'M1x', 26.5)
+('idle', 'M3 ', 3.7)
+('idle', 'M7 ', 2.8)
+('idle', 'M6 ', 8.0)
+('overhead_chop', 'M1x', 7.0)
+('overhead_chop', 'M3 ', 2.2)
+('overhead_chop', 'M5 ', 6.1)
+('punch', 'M1x', 7.0)
+('slash', 'M1x', 7.0)
+('slash', 'M7 ', 16.0)
+('victory', 'M3 ', 15.6)
+('victory', 'M6 ', 17.4)
+caught with hand move >= 30 cm: 38 of 38
