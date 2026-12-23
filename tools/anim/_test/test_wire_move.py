@@ -32,15 +32,25 @@ def snapshot(root):
 
 
 class Wire(unittest.TestCase):
-    def setUp(self):
-        self.root = tempfile.mkdtemp()
+    @classmethod
+    def setUpClass(cls):
+        """One copy of the repo files for all tests: reading them from the Windows disk is the slow part."""
+        cls.clean = tempfile.mkdtemp()
         for path in NEEDED:
-            source, target = os.path.join(REPO, path), os.path.join(self.root, path)
+            source, target = os.path.join(REPO, path), os.path.join(cls.clean, path)
             if os.path.isdir(source):
                 shutil.copytree(source, target)
             elif os.path.isfile(source):
                 os.makedirs(os.path.dirname(target), exist_ok=True)
                 shutil.copy(source, target)
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.clean)
+
+    def setUp(self):
+        self.root = tempfile.mkdtemp()
+        shutil.copytree(self.clean, self.root, dirs_exist_ok=True)
         wm.ROOT = self.root
 
     def tearDown(self):
@@ -126,7 +136,9 @@ class Wire(unittest.TestCase):
 
     def test_paths_end_at_home(self):
         self.wire(LIGHT)
-        paths = re.findall(r"^path = PackedStringArray\((.*)\)$", wm.read(TIMELINE.replace("basic", "light")), re.M)
+        text = wm.read(TIMELINE.replace("basic", "light"))
+        fighters = [cue for cue in text.split("[sub_resource") if 'kind = &"path"' in cue]  # props have paths too
+        paths = [re.search(r"^path = PackedStringArray\((.*)\)$", cue, re.M).group(1) for cue in fighters]
         self.assertEqual(len(paths), 2)
         for path in paths:
             self.assertRegex(path.split(", ")[-1], r'^"\d+ home( \w+)?"$')
