@@ -26,7 +26,7 @@ Earlier research already covers where to get clips (`../results/14-…`), blendi
 |---|---|---|---|
 | [`B01`](B01-honkai-star-rail.md) | Character animation in Honkai: Star Rail | High | [done 2026-12-23](results/B01-honkai-star-rail.md) |
 | [`B02`](B02-genshin-impact.md) | Character animation in Genshin Impact | Medium | [done 2026-12-23](results/B02-genshin-impact.md) |
-| [`B03`](B03-honkai-impact-3rd.md) | Character animation in Honkai Impact 3rd | High | |
+| [`B03`](B03-honkai-impact-3rd.md) | Character animation in Honkai Impact 3rd | High | [done 2026-12-23](results/B03-honkai-impact-3rd.md) |
 | [`B04`](B04-zenless-zone-zero.md) | Character animation in Zenless Zone Zero | High | [done 2026-12-23](results/B04-zenless-zone-zero.md) |
 | [`B05`](B05-wuthering-waves.md) | Character animation in Wuthering Waves | Medium | |
 | [`B06`](B06-punishing-gray-raven.md) | Character animation in Punishing: Gray Raven | Medium | |
