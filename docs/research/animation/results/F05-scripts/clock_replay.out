@@ -1,0 +1,30 @@
+Full, 60 Hz display, steady frames
+   sheet late at contact (game ms)                      33.3
+   sound vs sheet at hit 2 (ms, + = sound late)        -33.3
+   fx vs sheet at hit 2 (ms, + = fx late)              -33.3
+   body vs sheet after hit 1 (ms, body late)           266.7
+Full, 60 Hz display, +-10% frame jitter
+   sheet late at contact (game ms)                      42.8
+   sound vs sheet at hit 2 (ms, + = sound late)        -30.5
+   fx vs sheet at hit 2 (ms, + = fx late)              -42.8
+   body vs sheet after hit 1 (ms, body late)           266.7
+Full, 144 Hz display
+   sheet late at contact (game ms)                      15.3
+   sound vs sheet at hit 2 (ms, + = sound late)        -11.1
+   fx vs sheet at hit 2 (ms, + = fx late)              -15.3
+   body vs sheet after hit 1 (ms, body late)           266.7
+Full, 30 Hz (a slow PC)
+   sheet late at contact (game ms)                      83.3
+   sound vs sheet at hit 2 (ms, + = sound late)        -66.7
+   fx vs sheet at hit 2 (ms, + = fx late)              -83.3
+   body vs sheet after hit 1 (ms, body late)           266.7
+Short replay (second ultimate in a battle), time_scale 5.83, 60 Hz
+   sheet late at contact (game ms)                     210.0
+   sound vs sheet at hit 2 (ms, + = sound late)       8085.6
+   fx vs sheet at hit 2 (ms, + = fx late)              -36.1
+   body vs sheet after hit 1 (ms, body late)            45.8
+Skip pressed at once, time_scale 12, 60 Hz
+   sheet late at contact (game ms)                     550.0
+   sound vs sheet at hit 2 (ms, + = sound late)       8950.0
+   fx vs sheet at hit 2 (ms, + = fx late)              -45.8
+   body vs sheet after hit 1 (ms, body late)            22.2

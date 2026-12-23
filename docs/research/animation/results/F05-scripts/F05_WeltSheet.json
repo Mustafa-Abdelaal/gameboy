@@ -1,0 +1,193 @@
+{
+ "fps": 60,
+ "about": "Welt's ultimate as one sheet. Beats and their starts are welt_ultimate.tres's own beats (60 fps from the first frame). Every item names a beat; no item carries a raw time.",
+ "beats": [
+  [
+   "windup",
+   0
+  ],
+  [
+   "card",
+   60
+  ],
+  [
+   "gather",
+   117
+  ],
+  [
+   "surge",
+   200
+  ],
+  [
+   "hole",
+   267
+  ],
+  [
+   "slash",
+   436
+  ],
+  [
+   "vision",
+   486
+  ],
+  [
+   "scar",
+   519
+  ],
+  [
+   "release",
+   621
+  ],
+  [
+   "impact",
+   639
+  ],
+  [
+   "return",
+   684
+  ],
+  [
+   "end",
+   699
+  ]
+ ],
+ "sounds": {
+  "welt_ult_demo": 10.61
+ },
+ "tracks": {
+  "ui": [
+   {
+    "at": "windup",
+    "do": "takeover on"
+   },
+   {
+    "at": "card",
+    "do": "banner in"
+   },
+   {
+    "at": "card",
+    "do": "overlay in"
+   },
+   {
+    "at": "gather",
+    "do": "banner out"
+   },
+   {
+    "at": "gather",
+    "do": "overlay out"
+   },
+   {
+    "at": "return",
+    "do": "takeover off"
+   }
+  ],
+  "body": [
+   {
+    "at": "windup",
+    "do": "clip Ani_Skill03_Ready"
+   },
+   {
+    "at": "card",
+    "do": "clip Ani_Skill03_Full"
+   },
+   {
+    "at": "return",
+    "do": "clip idle"
+   }
+  ],
+  "camera": [
+   {
+    "at": "card",
+    "do": "track welt_ultimate (card push-in)"
+   },
+   {
+    "at": "gather",
+    "do": "move welt_ult_wide"
+   },
+   {
+    "at": "surge",
+    "do": "move welt_ult_low"
+   },
+   {
+    "at": "hole",
+    "do": "move welt_ult_hole"
+   },
+   {
+    "at": "slash",
+    "do": "move welt_ult_slash"
+   },
+   {
+    "at": "vision",
+    "do": "move welt_ult_face"
+   },
+   {
+    "at": "return",
+    "do": "shot idle"
+   }
+  ],
+  "fx": [
+   {
+    "at": "windup",
+    "do": "welt_ultimate (charge glow)"
+   },
+   {
+    "at": "gather",
+    "do": "welt_ultimate_cane"
+   },
+   {
+    "at": "gather+4",
+    "do": "welt_ultimate_smear"
+   },
+   {
+    "at": "surge",
+    "do": "welt_ultimate_void"
+   },
+   {
+    "at": "hole",
+    "do": "welt_ultimate_hole"
+   },
+   {
+    "at": "hole+78",
+    "do": "welt_ultimate_dive"
+   },
+   {
+    "at": "slash",
+    "do": "welt_ultimate_slash (slash part)"
+   },
+   {
+    "at": "impact",
+    "do": "welt_ultimate_slash (final burst part)"
+   }
+  ],
+  "sound": [
+   {
+    "at": "card-9",
+    "do": "welt_ult_demo (baked mix, file 0 s = video 0 s)"
+   }
+  ],
+  "hits": [
+   {
+    "at": "hole",
+    "do": "blow 1: number, flash, hit effect (no body freeze)"
+   },
+   {
+    "at": "impact",
+    "do": "blow 2: number, flash, hit effect (no body freeze)"
+   }
+  ]
+ },
+ "pairs": [
+  [
+   "takeover on",
+   "takeover off"
+  ],
+  [
+   "banner in",
+   "banner out"
+  ],
+  [
+   "overlay in",
+   "overlay out"
+  ]
+ ]
+}

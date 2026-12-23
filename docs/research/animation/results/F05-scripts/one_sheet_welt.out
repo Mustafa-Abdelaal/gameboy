@@ -1,0 +1,58 @@
+frame60  sec    beat(+offset)        track    what
+     0   0.00  windup+0             cue      charge 
+     0   0.00  windup+0             cue      clip imported/Ani_Skill03_Ready
+     0   0.00  windup+0             cue      fx_schedule welt_ultimate
+     0   0.00  windup+0             cue      fx_schedule welt_ultimate_cane
+     0   0.00  windup+0             cue      fx_schedule welt_ultimate_dive
+     0   0.00  windup+0             cue      fx_schedule welt_ultimate_hole
+     0   0.00  windup+0             cue      fx_schedule welt_ultimate_slash
+     0   0.00  windup+0             cue      takeover 
+     0   0.00  windup+0             fx       welt_ultimate entry, 1.95 s long
+    51   0.85  windup+51            cue      sfx welt_ult_demo
+    60   1.00  windup+60            cue      banner in
+    60   1.00  windup+60            cue      burst 
+    60   1.00  windup+60            cue      clip imported/Ani_Skill03_Full
+    60   1.00  windup+60            cue      overlay in
+   117   1.95  card+57              cue      banner out
+   117   1.95  card+57              cue      camera_move welt_ult_wide
+   117   1.95  card+57              cue      overlay out
+   117   1.95  card+57              fx       welt_ultimate_cane entry, 1.40 s long
+   121   2.02  gather+4             cue      fx_schedule welt_ultimate_smear
+   121   2.02  gather+4             fx       welt_ultimate_smear entry, 1.28 s long
+   200   3.33  gather+83            cue      camera_move welt_ult_low
+   200   3.33  gather+83            cue      fx_schedule welt_ultimate_void
+   200   3.33  gather+83            cue      swing 
+   200   3.33  gather+83            fx       welt_ultimate_void entry, 1.12 s long
+   200   3.33  gather+83            fx       welt_ultimate_void entry, 1.12 s long
+   200   3.33  gather+83            fx       welt_ultimate_void entry, 1.12 s long
+   200   3.33  gather+83            fx       welt_ultimate_void entry, 5.50 s long
+   203   3.38  surge+3              fx       welt_ultimate_void entry, 1.07 s long
+   252   4.20  surge+52             fx       welt_ultimate_cane entry, 0.25 s long
+   261   4.35  surge+61             fx       welt_ultimate_cane entry, 0.30 s long
+   267   4.45  surge+67             cue      camera_move welt_ult_hole
+   267   4.45  surge+67             fx       welt_ultimate_hole entry, 1.50 s long
+   267   4.45  surge+67             hit cue  flash  (blow at 267)
+   267   4.45  surge+67             hit cue  hitstop  (blow at 267)
+   267   4.45  surge+67             hit cue  number  (blow at 267)
+   267   4.45  surge+67             hit cue  vfx  (blow at 267)
+   345   5.75  hole+78              fx       welt_ultimate_dive entry, 1.05 s long
+   345   5.75  hole+78              fx       welt_ultimate_dive entry, 1.40 s long
+   399   6.65  hole+132             fx       welt_ultimate_dive entry, 0.50 s long
+   425   7.08  hole+158             fx       welt_ultimate_dive entry, 0.20 s long
+   436   7.27  hole+169             fx       welt_ultimate_slash entry, 0.84 s long
+   436   7.27  hole+169             hit cue  camera_move welt_ult_slash (blow at 267)
+   486   8.10  slash+50             fx       welt_ultimate_slash entry, 0.95 s long
+   486   8.10  slash+50             fx       welt_ultimate_slash entry, 1.15 s long
+   486   8.10  slash+50             hit cue  camera_move welt_ult_face (blow at 267)
+   487   8.12  vision+1             fx       welt_ultimate_slash entry, 1.00 s long
+   522   8.70  scar+3               fx       welt_ultimate_slash entry, 0.25 s long
+   536   8.93  scar+17              fx       welt_ultimate_slash entry, 1.72 s long
+   620  10.33  scar+101             fx       welt_ultimate_slash entry, 0.32 s long
+   639  10.65  release+18           fx       welt_ultimate_slash entry, 1.00 s long
+   639  10.65  release+18           hit cue  flash  (blow at 639)
+   639  10.65  release+18           hit cue  hitstop  (blow at 639)
+   639  10.65  release+18           hit cue  number  (blow at 639)
+   639  10.65  release+18           hit cue  vfx  (blow at 639)
+   667  11.12  impact+28            fx       welt_ultimate_slash entry, 0.78 s long
+   684  11.40  impact+45            hit cue  camera_shot idle (blow at 639)
+   684  11.40  impact+45            hit cue  return  (blow at 639)

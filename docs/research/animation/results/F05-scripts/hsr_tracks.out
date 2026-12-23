@@ -1,0 +1,18 @@
+Character_Archer_00_Skill02_C01andC02_TimeLine: 1 clips, 7.70 s, time scales [1.0], audio tracks none
+   tracks: MainCameraRef x1
+   instants (at 60 fps) where clips of 2+ track kinds start together: 0 of 1
+Character_Archer_00_Skill02_C02_TimeLine: 1 clips, 7.70 s, time scales [1.0], audio tracks none
+   tracks: MainCameraRef x1
+   instants (at 60 fps) where clips of 2+ track kinds start together: 0 of 1
+Character_Archer_00_Skill03_TimeLine: 21 clips, 8.13 s, time scales [1.0], audio tracks none
+   tracks: LightControlTrack x3, EffectLightControlTrack x3, CameraShakeTrack x3, EnviroSysAdjustLevelTrack x2, RadialBlurTimelineTrack x2, VignetteTimelineTrack x2, EnviroSysTransitionTrack x1, GaussianBlurTimelineTrack x1, MainCameraRef x1, SpeedLineTimelineTrack x1, SceneLightControlTrack x1, ChromaticAberrationTimelineTrack x1
+   instants (at 60 fps) where clips of 2+ track kinds start together: 5 of 10
+Character_Mydeimos_00_Skill03_TimeLine: 16 clips, 8.03 s, time scales [1.0], audio tracks none
+   tracks: EnviroSysAdjustLevelTrack x3, LightControlTrack x3, RadialBlurTimelineTrack x2, EffectLightControlTrack x1, EnviroSysTransitionTrack x1, MainCameraRef x1, VignetteTimelineTrack x1, SpeedLineTimelineTrack x1, CameraShakeTrack x1, ChromaticAberrationTimelineTrack x1, ColorGradingTimelineTrack x1
+   instants (at 60 fps) where clips of 2+ track kinds start together: 4 of 8
+Character_Saber_00_Skill03_TimeLine: 11 clips, 7.13 s, time scales [1.0], audio tracks none
+   tracks: DOFTimelineTrack x2, ChromaticAberrationTimelineTrack x1, EnviroSysAdjustLevelTrack x1, EnviroSysFogTrack x1, LightControlTrack x1, MainCameraRef x1, RadialBlurTimelineTrack x1, SceneLightControlTrack x1, VignetteTimelineTrack x1, SpeedLineTimelineTrack x1
+   instants (at 60 fps) where clips of 2+ track kinds start together: 1 of 3
+Character_Welt_00_Skill03_TimeLine: 37 clips, 8.00 s, time scales [1.0], audio tracks none
+   tracks: ControlTrack x17, RadialBlurTimelineTrack x4, AnimationTrack x3, ChromaticAberrationTimelineTrack x3, LightControlTrack x2, ColorGradingTimelineTrack x2, EnviroSysAdjustLevelTrack x1, EnviroSysTransitionTrack x1, LensDistortionTimelineTrack x1, MainCameraRef x1, ToneMappingTimelineTrack x1, VignetteTimelineTrack x1
+   instants (at 60 fps) where clips of 2+ track kinds start together: 5 of 18

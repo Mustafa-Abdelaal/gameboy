@@ -1,0 +1,50 @@
+==============================================================================
+welt_ultimate: 60 fps, contact 267 (4.45 s), move 11.65 s, round gap 6.20 s
+  sheet clock: 6 chained timer steps before the first blow; each can fire up to one display frame late -> up to 100 ms late at 60 Hz, 200 ms at 30 Hz
+  - effect in schedule 'welt_ultimate_hole' starts at 4.45 s, the planned moment of a blow, but on its own clock: it lands early by however late the blow is
+  - effect in schedule 'welt_ultimate_slash' starts at 10.65 s, the planned moment of a blow, but on its own clock: it lands early by however late the blow is
+  - sound 'welt_ult_demo' 10.61 s long, plays 0.85-11.46 s (sound clock); long enough to drift from the picture in a short replay or a skip
+  - clip 'imported/Ani_Skill03_Full' (from 1.00 s, cut at 7.35 s) is playing at the blow: the 267 ms hit-stop holds it while effects, sound and camera moves go on
+  - clip 'imported/Ani_Skill03_Full' drives a recorded camera until 1.95 s, before the first blow (the camera follows the clip's position, so a hit-stop would hold it too)
+==============================================================================
+saber_ultimate: 60 fps, contact 257 (4.28 s), move 5.78 s, round gap 0.42 s
+  sheet clock: 7 chained timer steps before the first blow; each can fire up to one display frame late -> up to 117 ms late at 60 Hz, 233 ms at 30 Hz
+  - effect in schedule 'saber_ultimate' starts at 4.28 s, the planned moment of a blow, but on its own clock: it lands early by however late the blow is
+  - effect in schedule 'saber_ultimate' starts at 4.28 s, the planned moment of a blow, but on its own clock: it lands early by however late the blow is
+  - effect in schedule 'saber_ultimate' starts at 4.28 s, the planned moment of a blow, but on its own clock: it lands early by however late the blow is
+  - sound 'saber_ult_gather' 0.21 s long, plays 0.00-0.21 s (sound clock)
+  - sound 'saber_layer_gather_tone' 0.87 s long, plays 0.55-1.42 s (sound clock); its 0.55 s delay counts game time but the sound itself does not
+  - clip 'imported/Ani_Skill03_Full' (from 1.00 s, cut at 4.90 s) is playing at the blow: the 267 ms hit-stop holds it while effects, sound and camera moves go on
+  - clip 'imported/Ani_Skill03_Full' drives a recorded camera until 4.10 s, before the first blow (the camera follows the clip's position, so a hit-stop would hold it too)
+  - sound 'saber_ult_crescents' 0.30 s long, plays 2.63-2.93 s (sound clock)
+  - sound 'saber_layer_cres_b' 0.32 s long, plays 3.03-3.35 s (sound clock); its 0.40 s delay counts game time but the sound itself does not
+  - sound 'saber_layer_cres_c' 0.34 s long, plays 3.43-3.77 s (sound clock); its 0.80 s delay counts game time but the sound itself does not
+  - sound 'saber_ult_eye' 0.55 s long, plays 3.83-4.38 s (sound clock)
+  - sound 'saber_ult_scatter' 0.12 s long, plays 4.28-4.40 s (sound clock)
+  - sound 'saber_layer_scatter_blast' 1.20 s long, plays 4.28-5.48 s (sound clock); long enough to drift from the picture in a short replay or a skip
+==============================================================================
+archer_ultimate: 60 fps, contact 349 (5.82 s), move 7.98 s, round gap 0.42 s
+  sheet clock: 7 chained timer steps before the first blow; each can fire up to one display frame late -> up to 117 ms late at 60 Hz, 233 ms at 30 Hz
+  - effect in schedule 'archer_ultimate' starts at 6.23 s, the planned moment of a blow, but on its own clock: it lands early by however late the blow is
+  - sound 'archer_ult_mark' 0.02 s long, plays 0.00-0.02 s (sound clock)
+  - sound 'archer_layer_mark_glass' 0.28 s long, plays 0.40-0.68 s (sound clock); its 0.40 s delay counts game time but the sound itself does not
+  - clip 'imported/Ani_Skill03_Full' (from 1.00 s, cut at 6.60 s) is playing at the blow: the 267 ms hit-stop holds it while effects, sound and camera moves go on
+  - clip 'imported/Ani_Skill03_Full' drives a recorded camera until 3.02 s, before the first blow (the camera follows the clip's position, so a hit-stop would hold it too)
+  - sound 'archer_ult_draw' 0.42 s long, plays 4.17-4.58 s (sound clock)
+  - sound 'archer_ult_converge' 1.20 s long, plays 5.27-6.47 s (sound clock); long enough to drift from the picture in a short replay or a skip
+  - sound 'archer_ult_pierce' 0.17 s long, plays 5.82-5.98 s (sound clock)
+  - sound 'archer_layer_pierce' 0.12 s long, plays 5.90-6.01 s (sound clock); its 0.08 s delay counts game time but the sound itself does not
+==============================================================================
+mydei_ultimate: 60 fps, contact 424 (7.07 s), move 8.68 s, round gap 0.18 s
+  sheet clock: 7 chained timer steps before the first blow; each can fire up to one display frame late -> up to 117 ms late at 60 Hz, 233 ms at 30 Hz
+  - effect in schedule 'mydei_ultimate' starts at 7.07 s, the planned moment of a blow, but on its own clock: it lands early by however late the blow is
+  - sound 'mydei_ult_heat' 0.78 s long, plays 0.00-0.78 s (sound clock)
+  - sound 'mydei_layer_heat_rise' 1.15 s long, plays 0.55-1.70 s (sound clock); its 0.55 s delay counts game time but the sound itself does not; long enough to drift from the picture in a short replay or a skip
+  - clip 'imported/Ani_Skill03_Full' drives a recorded camera until 6.33 s, before the first blow (the camera follows the clip's position, so a hit-stop would hold it too)
+  - sound 'mydei_ult_plates' 0.49 s long, plays 5.58-6.07 s (sound clock)
+  - sound 'mydei_layer_plate_b' 0.35 s long, plays 5.78-6.14 s (sound clock); its 0.20 s delay counts game time but the sound itself does not
+  - sound 'mydei_layer_plate_c' 0.49 s long, plays 5.98-6.48 s (sound clock); its 0.40 s delay counts game time but the sound itself does not
+  - sound 'mydei_ult_press' 0.31 s long, plays 6.72-7.03 s (sound clock)
+  - sound 'mydei_ult_quake' 0.94 s long, plays 7.07-8.00 s (sound clock)
+  - sound 'enemy_stomp' 0.31 s long, plays 7.07-7.38 s (sound clock)
+  - sound 'mydei_layer_quake_blast' 1.20 s long, plays 7.07-8.27 s (sound clock); long enough to drift from the picture in a short replay or a skip

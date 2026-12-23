@@ -1,0 +1,30 @@
+frame  sec    track   at                what
+    0   0.00  body    windup            clip Ani_Skill03_Ready
+    0   0.00  fx      windup            welt_ultimate (charge glow)
+    0   0.00  ui      windup            takeover on
+   51   0.85  sound   card-9            welt_ult_demo (baked mix, file 0 s = video 0 s)
+   60   1.00  body    card              clip Ani_Skill03_Full
+   60   1.00  camera  card              track welt_ultimate (card push-in)
+   60   1.00  ui      card              banner in
+   60   1.00  ui      card              overlay in
+  117   1.95  camera  gather            move welt_ult_wide
+  117   1.95  fx      gather            welt_ultimate_cane
+  117   1.95  ui      gather            banner out
+  117   1.95  ui      gather            overlay out
+  121   2.02  fx      gather+4          welt_ultimate_smear
+  200   3.33  camera  surge             move welt_ult_low
+  200   3.33  fx      surge             welt_ultimate_void
+  267   4.45  camera  hole              move welt_ult_hole
+  267   4.45  fx      hole              welt_ultimate_hole
+  267   4.45  hits    hole              blow 1: number, flash, hit effect (no body freeze)
+  345   5.75  fx      hole+78           welt_ultimate_dive
+  436   7.27  camera  slash             move welt_ult_slash
+  436   7.27  fx      slash             welt_ultimate_slash (slash part)
+  486   8.10  camera  vision            move welt_ult_face
+  639  10.65  fx      impact            welt_ultimate_slash (final burst part)
+  639  10.65  hits    impact            blow 2: number, flash, hit effect (no body freeze)
+  684  11.40  body    return            clip idle
+  684  11.40  camera  return            shot idle
+  684  11.40  ui      return            takeover off
+27 items, sheet 699 frames (11.65 s)
+no errors
