@@ -38,22 +38,20 @@ arms hang a little away from the body.
 ], "loop": true}
 ```
 
-### One-handed wooden sword hit (basic). Fair
+### One-handed wooden sword hit (basic). Good
 
-Jumping crouch with the stick raised overhead, then the cut. The wind-up reads well. The cut itself
-is over in about a frame and he ends in a tame upright stand, so it lacks a strong held finish.
+Crouch, stick raised high overhead, a big chop down into a deep lunge held about 0.5 s, back to the
+idle (2.6 s). Passed with no problems. Weak point: after the hold he goes straight back to the idle
+with no rise of its own.
 
 ```json
 {"parts": [
   {"clip": "imported/Mix_Idle", "to": 0.1, "swap": true},
-  {"clip": "imported/HSR_Basic_LeapCut", "to": 0.12, "speed": 0.4, "hold": 0.1, "blend": 0.15, "swap": true},
-  {"clip": "imported/HSR_Basic_LeapCut", "from": 0.12, "to": 0.5, "hold": 0.3, "blend": 0.02, "swap": true},
+  {"clip": "imported/HSR_Phainon_Basic", "to": 0.3, "speed": 0.5, "hold": 0.1, "blend": 0.12, "swap": true},
+  {"clip": "imported/HSR_Phainon_Basic", "from": 0.3, "to": 0.65, "speed": 1.2, "hold": 0.45, "blend": 0.3, "swap": true},
   {"clip": "imported/Mix_Idle", "to": 0.5, "blend": 0.4}
 ]}
 ```
-
-A sideways cut (`Mix_HorizontalSlash`) has a better low finish but did **not** pass: the hips snap
-round on the way back to the idle. It is not a formula.
 
 ### Quick-draw and pass (light). Fair
 
@@ -88,19 +86,32 @@ lunge to the idle is quick.
 ]}
 ```
 
+### Near misses (look better in one place, but failed a check, so not formulas)
+
+- **Lower quick-draw stance:** in the light formula, replace the `HSR_Draw_Stand` part with
+  `{"clip": "imported/HSR_Saber_LowReady", "from": 0.1, "to": 0.15, "hold": 0.8, "blend": 0.22, "swap": true}`,
+  give the first idle part `"blend": 0.25`, and use follow-through `"hold": 0.5`. The crouch is
+  far better, but the left hand turns 61 degrees in one frame going into it (limit 60).
+- **Spread-swords finisher:** in the heavy formula, replace the `HSR_Two_CrossCut` part with
+  `{"clip": "imported/HSR_Archer_Basic", "from": 0.3, "to": 1.35, "hold": 0.3, "blend": 0.3, "swap": true}`.
+  The held wide pose facing us is the best finisher seen, but the right elbow bends backwards in
+  the join from the string (17 to 18 degrees).
+- `HSR_March_Enhanced` from 0 to 1.45 (speed 1.1, hold 0.3) in the same place **passes**: overhead
+  wind-up, knee, held deep lunge. Not clearly better than the current cross cut, so not swapped in.
+
 ## What does NOT exist
 
 - **No sheathing clip from Star Rail.** The only one is `Mix_Sheathe`, from Mixamo (a free animation
   library).
-- **No true low quick-draw.** `HSR_Draw_Stand` has the hands on the hilt with a finger of blade
-  showing, but he is only slightly bent. `HSR_Draw_Crouch` is properly low, but the hands are held
-  in front of the chest, **not on the hilt**. For the anime pose, take `HSR_Draw_Crouch` for the
-  legs and back, and place the right hand on the hilt with a hand-placing pose.
+- **No true low quick-draw with a clear grip.** `HSR_Saber_LowReady` is properly low with the
+  hands near the waist, but the grip on the hilt is not clearly visible. `HSR_Draw_Stand` has the
+  hands on the hilt, but he is only slightly bent. `HSR_Draw_Crouch` is low with the hands in front
+  of the chest.
   `Mix_Draw` at 0.43 also has a hand on the hilt, but he is only slightly bent.
 - No relaxed idle from Star Rail that really breathes. The other characters' stand-by clips
   (archer, phainon, welt, mydei) are one frozen arms-out pose. `Mix_Idle` (Mixamo) is the one that
   breathes, faintly.
-- **No clear one-handed cut with a long held finish**, and no big clear X cut with two swords.
+- No big clear X cut with two swords.
 
 ## Idle
 
@@ -117,6 +128,31 @@ All standing to standing, swords `hip`.
 - `HSR_Idle_ChestHand` (6.75) right hand to chest, then chin, then holds it out to the front
   (about 4.5), back down by 6.
 - `HSR_Idle_OpenHand` (2.0) almost still, left hand raised open at chest height.
+
+## Basic attacks (`Skill01`)
+
+In Star Rail `Ani_Skill01` **is** the basic attack and `Ani_Skill01_Ready` its ready stance
+(`Skill02` is the skill, `Skill11` March 7th's enhanced attack, `Maze*` the overworld). All end
+standing.
+
+- `HSR_Phainon_Basic` (2.25) `stick`. Crouch, sword raised high overhead (0.3), chops down into a
+  deep lunge held 0.6 to 1.05, small hop (1.3), stands with the sword upright (1.7 on). **Best
+  one-handed hit.**
+- `HSR_Saber_Basic` (2.77) `katana`. Very low crouched slide (0.2 to 0.4), rises into a wide stance
+  held 0.75 to 1.5, hop (1.9), lands with the sword held level.
+- `HSR_Saber_LowReady` (0.35, the crouch cut from Saber's basic) katana **at the hip**. Very low,
+  hunched, hands low by the waist (not clearly gripping the hilt). **The quick-draw stance.**
+- `HSR_Acheron_Basic` (2.83) `katana`. Back to us, low twisting step (0.4 to 0.6), wide stance with
+  the sword arm high behind (0.75 to 1.3), knee up, relaxed stand from 2.3.
+- `HSR_March_Basic` (2.50) `both`. Swords raised, crouch, big flying spin (0.7 to 1.1), crossing
+  steps, second jump (2.0). Showy, leaves the ground twice.
+- `HSR_March_Enhanced` (3.67, `Skill11`) `both`. Swords wound up overhead, drop to a knee (0.7),
+  deep lunge held 1.0 to 1.6, hop (2.0), stands.
+- `HSR_Archer_Basic` (2.92) `both`. Crouch, turning cuts (0.4 to 0.6), low gather, then a wide
+  stance facing us with both swords spread high and out (1.0 to 1.5), jump, stands. **Best
+  two-sword finisher.**
+- `HSR_Saber_BasicReady`, `HSR_Acheron_BasicReady` `katana`, `HSR_Phainon_BasicReady` `stick`: all
+  settle within 0.4 s into a calm upright side-on stand. None is a low stance.
 
 ## Basic hit (one-handed, wooden sword)
 

@@ -55,7 +55,12 @@ and weapons standing in place.
 A **real clip** was made by professional animators for a finished game. It moves the whole body.
 A hand-written pose moves a few joints and looks like a man standing still and waving one arm.
 **So build every move from real clips.** Open [real-clips](references/real-clips.md): start with its
-"Best picks", then its groups; never use its "Do NOT use" list.
+"Proven formulas", then its groups; never use its "Do NOT use" list.
+
+**If a "Proven formula" in real-clips.md fits the move, copy it exactly and try it first.** Then
+try its "Near misses" variant if there is one: they look better but failed a check by a little.
+Fix the `FIX` line (usually a slightly longer `blend` on the part it names, up to 0.4) and keep
+whichever picture is better. Change numbers one at a time.
 
 Write `pipeline/<id>/recipes/<Name>.move.json`. It plays parts one after another:
 

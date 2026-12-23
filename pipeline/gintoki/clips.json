@@ -16,6 +16,34 @@
       "source_animation": "shared clip",
       "source_file": "assets/animations/shared/sente_mais_2.json"
     },
+    "HSR_Acheron_Basic": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/acheron/anim.glb\" --name HSR_Acheron_Basic --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --anim Ani_Skill01 --fingers --fit-body",
+      "source_animation": "Ani_Skill01",
+      "source_file": "pipeline/gintoki/work/sword_src/acheron/anim.glb"
+    },
+    "HSR_Acheron_BasicReady": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01_Ready",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/acheron/anim.glb\" --name HSR_Acheron_BasicReady --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --anim Ani_Skill01_Ready --fingers --fit-body",
+      "source_animation": "Ani_Skill01_Ready",
+      "source_file": "pipeline/gintoki/work/sword_src/acheron/anim.glb"
+    },
     "HSR_AfterCut": {
       "imported": "2026-12-22",
       "library": "imported",
@@ -30,6 +58,20 @@
       "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/acheron/anim.glb\" --name HSR_AfterCut --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --segments 2.9-4.2+0.3 --anim Ani_Skill03_End --fingers --fit-body",
       "source_animation": "Ani_Skill03_End",
       "source_file": "pipeline/gintoki/work/sword_src/acheron/anim.glb"
+    },
+    "HSR_Archer_Basic": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/archer/anim.glb\" --name HSR_Archer_Basic --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --anim Ani_Skill01 --fingers --fit-body",
+      "source_animation": "Ani_Skill01",
+      "source_file": "pipeline/gintoki/work/sword_src/archer/anim.glb"
     },
     "HSR_Basic_KneelCut": {
       "imported": "2026-12-23",
@@ -345,6 +387,62 @@
       "source_animation": "Ani_StandBy",
       "source_file": "pipeline/gintoki/work/sword_src/welt/anim.glb"
     },
+    "HSR_March_Basic": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "anim": "Avatar_Mar_7th_10_Ani_Skill01",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/mar_7th/anim.glb\" --name HSR_March_Basic --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --anim Avatar_Mar_7th_10_Ani_Skill01 --fingers --fit-body",
+      "source_animation": "Avatar_Mar_7th_10_Ani_Skill01",
+      "source_file": "pipeline/gintoki/work/sword_src/mar_7th/anim.glb"
+    },
+    "HSR_March_Enhanced": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "anim": "Avatar_Mar_7th_10_Ani_Skill11",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/mar_7th/anim.glb\" --name HSR_March_Enhanced --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --anim Avatar_Mar_7th_10_Ani_Skill11 --fingers --fit-body",
+      "source_animation": "Avatar_Mar_7th_10_Ani_Skill11",
+      "source_file": "pipeline/gintoki/work/sword_src/mar_7th/anim.glb"
+    },
+    "HSR_Phainon_Basic": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/phainon/anim.glb\" --name HSR_Phainon_Basic --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --anim Ani_Skill01 --fingers --fit-body",
+      "source_animation": "Ani_Skill01",
+      "source_file": "pipeline/gintoki/work/sword_src/phainon/anim.glb"
+    },
+    "HSR_Phainon_BasicReady": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01_Ready",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/phainon/anim.glb\" --name HSR_Phainon_BasicReady --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --anim Ani_Skill01_Ready --fingers --fit-body",
+      "source_animation": "Ani_Skill01_Ready",
+      "source_file": "pipeline/gintoki/work/sword_src/phainon/anim.glb"
+    },
     "HSR_Resheath": {
       "imported": "2026-12-22",
       "library": "imported",
@@ -403,6 +501,49 @@
       "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/archer/anim.glb\" --name HSR_Return_TwoSword --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --anim Ani_Skill02toStandby --fingers --fit-body",
       "source_animation": "Ani_Skill02toStandby",
       "source_file": "pipeline/gintoki/work/sword_src/archer/anim.glb"
+    },
+    "HSR_Saber_Basic": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/saber/anim.glb\" --name HSR_Saber_Basic --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --anim Ani_Skill01 --fingers --fit-body",
+      "source_animation": "Ani_Skill01",
+      "source_file": "pipeline/gintoki/work/sword_src/saber/anim.glb"
+    },
+    "HSR_Saber_BasicReady": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01_Ready",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/saber/anim.glb\" --name HSR_Saber_BasicReady --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --anim Ani_Skill01_Ready --fingers --fit-body",
+      "source_animation": "Ani_Skill01_Ready",
+      "source_file": "pipeline/gintoki/work/sword_src/saber/anim.glb"
+    },
+    "HSR_Saber_LowReady": {
+      "imported": "2026-12-23",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "in-place": "1",
+        "trim": "0.1,0.45"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/sword_src/saber/anim.glb\" --name HSR_Saber_LowReady --in-place --bonemap res://tools/anim/bonemaps/hsr_unity.json --trim 0.1,0.45 --anim Ani_Skill01 --fingers --fit-body",
+      "source_animation": "Ani_Skill01",
+      "source_file": "pipeline/gintoki/work/sword_src/saber/anim.glb"
     },
     "HSR_Show_BladeLevel": {
       "imported": "2026-12-23",

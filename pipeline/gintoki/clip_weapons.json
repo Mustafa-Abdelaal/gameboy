@@ -34,5 +34,15 @@
   "Mix_Draw": {"katana": [[0,"hip",0.03], [0.56,"right_hand"]]},
   "Mix_HorizontalSlash": {"bokuto": [[0,"right_hand"]]},
   "HSR_Basic_LeapCut": {"bokuto": [[0,"right_hand"]]},
-  "HSR_Two_CrossCut": {"katana": [[0,"right_hand"]], "bokuto": [[0,"left_hand"]]}
+  "HSR_Two_CrossCut": {"katana": [[0,"right_hand"]], "bokuto": [[0,"left_hand"]]},
+  "HSR_Saber_Basic": {"katana": [[0, "right_hand"]]},
+  "HSR_Saber_BasicReady": {"katana": [[0, "right_hand"]]},
+  "HSR_Acheron_Basic": {"katana": [[0, "right_hand"]]},
+  "HSR_Acheron_BasicReady": {"katana": [[0, "right_hand"]]},
+  "HSR_Phainon_Basic": {"bokuto": [[0, "right_hand"]]},
+  "HSR_Phainon_BasicReady": {"bokuto": [[0, "right_hand"]]},
+  "HSR_March_Basic": {"katana": [[0, "right_hand"]], "bokuto": [[0, "left_hand"]]},
+  "HSR_March_Enhanced": {"katana": [[0, "right_hand"]], "bokuto": [[0, "left_hand"]]},
+  "HSR_Archer_Basic": {"katana": [[0, "right_hand"]], "bokuto": [[0, "left_hand"]]},
+  "HSR_Saber_LowReady": {"katana": [[0, "hip", 0.03]]}
 }
