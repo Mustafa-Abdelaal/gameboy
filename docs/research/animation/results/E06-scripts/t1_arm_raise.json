@@ -1,0 +1,272 @@
+{
+ "saber.glb": {
+  "RightUpperArm": {
+   "bone": "Shoulder_R",
+   "euler_xyz_deg": [
+    55.9,
+    -25.4,
+    57.2
+   ],
+   "bone_y_axis_world": [
+    -0.07,
+    -1.0,
+    0.02
+   ]
+  },
+  "RightLowerArm": {
+   "bone": "Elbow_R",
+   "euler_xyz_deg": [
+    55.1,
+    -27.9,
+    56.1
+   ],
+   "bone_y_axis_world": [
+    -0.03,
+    -1.0,
+    0.06
+   ]
+  },
+  "Spine": {
+   "bone": "Spine1_M",
+   "euler_xyz_deg": [
+    -0.0,
+    -0.0,
+    -90.0
+   ],
+   "bone_y_axis_world": [
+    -0.0,
+    -1.0,
+    -0.03
+   ]
+  },
+  "Head": {
+   "bone": "Head_M",
+   "euler_xyz_deg": [
+    -0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_y_axis_world": [
+    -0.0,
+    -1.0,
+    -0.0
+   ]
+  }
+ },
+ "welt.glb": {
+  "RightUpperArm": {
+   "bone": "Shoulder_R",
+   "euler_xyz_deg": [
+    44.2,
+    -25.9,
+    66.8
+   ],
+   "bone_y_axis_world": [
+    -0.04,
+    -1.0,
+    0.01
+   ]
+  },
+  "RightLowerArm": {
+   "bone": "Elbow_R",
+   "euler_xyz_deg": [
+    42.7,
+    -28.8,
+    66.1
+   ],
+   "bone_y_axis_world": [
+    0.0,
+    -1.0,
+    0.07
+   ]
+  },
+  "Spine": {
+   "bone": "Spine1_M",
+   "euler_xyz_deg": [
+    -0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_y_axis_world": [
+    -0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  "Head": {
+   "bone": "Head_M",
+   "euler_xyz_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_y_axis_world": [
+    -0.0,
+    -1.0,
+    0.01
+   ]
+  }
+ },
+ "kiana_rigged.glb": {
+  "RightUpperArm": {
+   "bone": "mixamorig:RightArm",
+   "euler_xyz_deg": [
+    -42.7,
+    61.4,
+    -87.5
+   ],
+   "bone_y_axis_world": [
+    -0.79,
+    0.08,
+    -0.61
+   ]
+  },
+  "RightLowerArm": {
+   "bone": "mixamorig:RightForeArm",
+   "euler_xyz_deg": [
+    -55.5,
+    56.7,
+    -90.0
+   ],
+   "bone_y_axis_world": [
+    -0.83,
+    -0.08,
+    -0.55
+   ]
+  },
+  "Spine": {
+   "bone": "mixamorig:Spine",
+   "euler_xyz_deg": [
+    -90.0,
+    -0.0,
+    -0.0
+   ],
+   "bone_y_axis_world": [
+    -0.0,
+    0.1,
+    0.99
+   ]
+  },
+  "Head": {
+   "bone": "mixamorig:Head",
+   "euler_xyz_deg": [
+    -90.0,
+    -0.0,
+    -0.0
+   ],
+   "bone_y_axis_world": [
+    0.0,
+    -0.0,
+    1.0
+   ]
+  }
+ },
+ "gintoki.glb": {
+  "RightUpperArm": {
+   "bone": "SHOULDER_R",
+   "euler_xyz_deg": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "bone_y_axis_world": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  "RightLowerArm": {
+   "bone": "ELBOW_R",
+   "euler_xyz_deg": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "bone_y_axis_world": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  "Spine": {
+   "bone": "SPINE1",
+   "euler_xyz_deg": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "bone_y_axis_world": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  "Head": {
+   "bone": "HEAD",
+   "euler_xyz_deg": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "bone_y_axis_world": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  }
+ },
+ "raiden_shogun.glb": {
+  "RightUpperArm": {
+   "bone": "Bip001 R UpperArm",
+   "euler_xyz_deg": [
+    64.5,
+    -37.1,
+    -84.7
+   ],
+   "bone_y_axis_world": [
+    0.76,
+    0.64,
+    -0.1
+   ]
+  },
+  "RightLowerArm": {
+   "bone": "Bip001 R Forearm",
+   "euler_xyz_deg": [
+    45.7,
+    21.4,
+    -68.7
+   ],
+   "bone_y_axis_world": [
+    0.1,
+    0.99,
+    -0.12
+   ]
+  },
+  "Spine": {
+   "bone": "Bip001 Spine",
+   "euler_xyz_deg": [
+    -0.0,
+    -0.0,
+    -90.0
+   ],
+   "bone_y_axis_world": [
+    -0.0,
+    -0.99,
+    -0.1
+   ]
+  },
+  "Head": {
+   "bone": "Bip001 Head",
+   "euler_xyz_deg": [
+    -0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_y_axis_world": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  }
+ }
+}
