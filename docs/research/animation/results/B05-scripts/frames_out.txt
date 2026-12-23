@@ -1,0 +1,537 @@
+
+### Sword
+  basic_first            n=13
+     first      11 (10-13) n=13
+     nxt        18 (18-20) n=13
+     end        36 (34-41) n=13
+     idle       186 (153-225) n=12
+     seq        226 (182-252) n=13
+     hs         3 (2-3) n=13
+     freeze     -
+     absfreeze  -
+  basic_mid              n=26
+     first      13 (10-14) n=26
+     nxt        36 (29-42) n=26
+     end        59 (54-72) n=26
+     idle       205 (158-255) n=21
+     seq        250 (204-360) n=26
+     hs         3 (1-5) n=26
+     freeze     -
+     absfreeze  -
+  basic_last             n=13
+     first      14 (8-20) n=13
+     nxt        52 (39-60) n=10
+     end        66 (55-80) n=13
+     idle       251 (205-311) n=9
+     seq        304 (263-371) n=13
+     hs         6 (5-9) n=13
+     freeze     -
+     absfreeze  -
+  skill                  n=8
+     first      14 (9-18) n=8
+     nxt        36 (36-44) n=6
+     end        61 (44-66) n=7
+     idle       225 (205-258) n=5
+     seq        242 (220-458) n=8
+     hs         4 (0-8) n=8
+     freeze     -
+     absfreeze  -
+  heavy                  n=10
+     first      14 (10-27) n=10
+     nxt        40 (33-50) n=9
+     end        58 (52-69) n=10
+     idle       184 (169-200) n=6
+     seq        235 (220-310) n=10
+     hs         3 (0-9) n=10
+     freeze     -
+     absfreeze  -
+  basic_dodge_counter    n=12
+     first      13 (12-18) n=12
+     nxt        39 (29-54) n=12
+     end        64 (51-78) n=12
+     idle       230 (170-333) n=9
+     seq        284 (192-364) n=12
+     hs         5 (3-7) n=12
+     freeze     -
+     absfreeze  -
+  intro                  n=12
+     first      40 (37-54) n=12
+     nxt        60 (54-72) n=12
+     end        91 (72-106) n=12
+     idle       214 (175-252) n=2
+     seq        237 (120-418) n=12
+     hs         0 (0-6) n=12
+     freeze     -
+     absfreeze  38 (36-52) n=11
+  liberation             n=11
+     first      140 (72-176) n=11
+     nxt        211 (191-236) n=4
+     end        224 (133-244) n=11
+     idle       240 (238-293) n=5
+     seq        434 (270-552) n=11
+     hs         0 (0-0) n=11
+     freeze     209 (133-236) n=11
+     absfreeze  211 (133-236) n=11
+  __tunebreak__          n=17
+     first      -
+     nxt        90 (89-90) n=17
+     end        90 (90-91) n=17
+     idle       -
+     seq        224 (224-224) n=17
+     hs         -
+     freeze     91 (90-91) n=17
+     absfreeze  -
+
+### Broadblade
+  basic_first            n=8
+     first      11 (10-13) n=8
+     nxt        23 (22-28) n=8
+     end        39 (34-61) n=8
+     idle       239 (152-558) n=8
+     seq        308 (240-586) n=8
+     hs         4 (4-6) n=8
+     freeze     -
+     absfreeze  -
+  basic_mid              n=14
+     first      14 (14-20) n=14
+     nxt        41 (32-55) n=14
+     end        72 (66-80) n=14
+     idle       258 (192-392) n=9
+     seq        310 (250-618) n=14
+     hs         5 (4-7) n=14
+     freeze     -
+     absfreeze  -
+  basic_last             n=8
+     first      25 (20-37) n=8
+     nxt        68 (59-96) n=7
+     end        87 (80-142) n=8
+     idle       326 (274-746) n=4
+     seq        383 (330-570) n=8
+     hs         8 (6-10) n=8
+     freeze     -
+     absfreeze  -
+  basic_dodge_counter    n=8
+     first      14 (11-15) n=8
+     nxt        45 (40-54) n=8
+     end        71 (70-80) n=8
+     idle       262 (227-274) n=5
+     seq        326 (300-508) n=8
+     hs         8 (6-11) n=8
+     freeze     -
+     absfreeze  -
+  __tunebreak__          n=10
+     first      -
+     nxt        94 (94-94) n=10
+     end        94 (94-94) n=10
+     idle       -
+     seq        210 (210-210) n=10
+     hs         -
+     freeze     94 (94-94) n=10
+     absfreeze  -
+  heavy                  n=6
+     first      17 (14-31) n=6
+     nxt        62 (58-87) n=5
+     end        100 (76-101) n=5
+     idle       158 (143-174) n=2
+     seq        201 (112-480) n=6
+     hs         8 (6-12) n=6
+     freeze     -
+     absfreeze  -
+  intro                  n=9
+     first      46 (44-49) n=9
+     nxt        60 (56-68) n=7
+     end        84 (78-102) n=9
+     idle       227 (220-550) n=4
+     seq        320 (258-576) n=9
+     hs         0 (0-5) n=9
+     freeze     -
+     absfreeze  46 (39-60) n=9
+  liberation             n=6
+     first      125 (100-160) n=6
+     nxt        220 (220-220) n=1
+     end        206 (140-254) n=6
+     idle       310 (276-552) n=4
+     seq        362 (300-572) n=6
+     hs         0 (0-0) n=6
+     freeze     177 (145-220) n=6
+     absfreeze  177 (145-220) n=6
+  skill                  n=4
+     first      21 (18-32) n=4
+     nxt        37 (32-52) n=3
+     end        58 (49-74) n=4
+     idle       239 (219-334) n=3
+     seq        257 (232-430) n=4
+     hs         10 (8-12) n=4
+     freeze     -
+     absfreeze  -
+
+### Pistols
+  skill                  n=4
+     first      14 (12-21) n=4
+     nxt        36 (32-46) n=3
+     end        71 (70-100) n=4
+     idle       259 (259-259) n=1
+     seq        322 (304-400) n=4
+     hs         0 (0-11) n=4
+     freeze     -
+     absfreeze  -
+  heavy                  n=3
+     first      15 (15-15) n=1
+     nxt        47 (40-54) n=2
+     end        80 (80-80) n=2
+     idle       275 (240-309) n=2
+     seq        250 (110-340) n=3
+     hs         0 (0-0) n=1
+     freeze     -
+     absfreeze  -
+  basic_dodge_counter    n=8
+     first      14 (12-31) n=7
+     nxt        44 (40-49) n=5
+     end        66 (53-80) n=8
+     idle       374 (317-480) n=6
+     seq        351 (268-504) n=8
+     hs         0 (0-3) n=7
+     freeze     -
+     absfreeze  -
+  intro                  n=5
+     first      44 (40-44) n=5
+     nxt        66 (54-84) n=3
+     end        90 (80-103) n=5
+     idle       200 (120-274) n=3
+     seq        262 (257-302) n=5
+     hs         0 (0-0) n=5
+     freeze     -
+     absfreeze  45 (40-52) n=5
+  liberation             n=3
+     first      105 (74-130) n=3
+     nxt        182 (182-182) n=1
+     end        212 (90-234) n=3
+     idle       -
+     seq        426 (240-434) n=3
+     hs         0 (0-0) n=3
+     freeze     210 (79-234) n=3
+     absfreeze  212 (79-234) n=3
+  __tunebreak__          n=10
+     first      -
+     nxt        96 (96-96) n=10
+     end        96 (96-96) n=10
+     idle       -
+     seq        234 (234-234) n=10
+     hs         -
+     freeze     96 (96-96) n=10
+     absfreeze  -
+  basic_first            n=8
+     first      12 (11-16) n=7
+     nxt        19 (18-24) n=8
+     end        40 (32-48) n=8
+     idle       263 (139-481) n=8
+     seq        295 (180-502) n=8
+     hs         0 (0-0) n=7
+     freeze     -
+     absfreeze  -
+  basic_mid              n=16
+     first      13 (10-16) n=13
+     nxt        41 (35-48) n=16
+     end        69 (60-88) n=16
+     idle       370 (288-520) n=9
+     seq        336 (280-560) n=16
+     hs         0 (0-2) n=13
+     freeze     -
+     absfreeze  -
+  basic_last             n=8
+     first      26 (12-28) n=7
+     nxt        63 (54-72) n=4
+     end        74 (68-91) n=8
+     idle       408 (401-434) n=5
+     seq        422 (340-626) n=8
+     hs         0 (0-5) n=7
+     freeze     -
+     absfreeze  -
+
+### Gauntlets
+  basic_first            n=9
+     first      12 (10-14) n=9
+     nxt        20 (19-22) n=9
+     end        50 (43-60) n=9
+     idle       190 (154-260) n=8
+     seq        264 (240-270) n=9
+     hs         2 (2-4) n=9
+     freeze     -
+     absfreeze  -
+  basic_mid              n=21
+     first      12 (10-16) n=21
+     nxt        40 (38-48) n=21
+     end        67 (60-90) n=21
+     idle       188 (144-290) n=14
+     seq        320 (214-360) n=21
+     hs         4 (2-7) n=20
+     freeze     -
+     absfreeze  -
+  basic_last             n=9
+     first      23 (21-26) n=8
+     nxt        67 (48-78) n=6
+     end        80 (54-88) n=9
+     idle       425 (151-450) n=3
+     seq        380 (302-469) n=9
+     hs         6 (4-11) n=8
+     freeze     -
+     absfreeze  -
+  heavy                  n=7
+     first      20 (12-24) n=7
+     nxt        43 (34-58) n=6
+     end        50 (45-62) n=5
+     idle       384 (320-448) n=2
+     seq        240 (96-367) n=7
+     hs         2 (0-8) n=7
+     freeze     -
+     absfreeze  -
+  basic_dodge_counter    n=8
+     first      13 (11-14) n=8
+     nxt        40 (40-42) n=8
+     end        60 (58-114) n=8
+     idle       157 (118-280) n=5
+     seq        321 (312-520) n=8
+     hs         8 (0-9) n=7
+     freeze     -
+     absfreeze  -
+  intro                  n=10
+     first      47 (26-52) n=10
+     nxt        82 (60-86) n=7
+     end        98 (90-110) n=9
+     idle       219 (157-468) n=4
+     seq        345 (220-456) n=10
+     hs         2 (0-8) n=10
+     freeze     -
+     absfreeze  48 (40-58) n=10
+  liberation             n=7
+     first      164 (116-196) n=7
+     nxt        205 (182-228) n=2
+     end        234 (200-251) n=7
+     idle       601 (261-942) n=2
+     seq        400 (340-554) n=7
+     hs         0 (0-0) n=7
+     freeze     228 (200-247) n=7
+     absfreeze  228 (200-247) n=7
+  __tunebreak__          n=10
+     first      -
+     nxt        94 (92-94) n=10
+     end        94 (93-94) n=9
+     idle       -
+     seq        222 (222-222) n=10
+     hs         -
+     freeze     94 (94-94) n=10
+     absfreeze  -
+  skill                  n=4
+     first      23 (15-30) n=3
+     nxt        30 (24-94) n=3
+     end        55 (50-195) n=4
+     idle       210 (140-280) n=2
+     seq        254 (196-540) n=4
+     hs         0 (0-9) n=3
+     freeze     -
+     absfreeze  -
+
+### Rectifier
+  basic_first            n=11
+     first      14 (12-15) n=11
+     nxt        25 (24-30) n=11
+     end        53 (40-58) n=11
+     idle       144 (107-213) n=11
+     seq        218 (158-248) n=11
+     hs         0 (0-4) n=11
+     freeze     -
+     absfreeze  -
+  basic_mid              n=17
+     first      16 (5-20) n=17
+     nxt        39 (32-44) n=17
+     end        58 (53-64) n=17
+     idle       136 (93-245) n=13
+     seq        232 (172-336) n=17
+     hs         0 (0-4) n=16
+     freeze     -
+     absfreeze  -
+  basic_last             n=11
+     first      23 (10-36) n=11
+     nxt        45 (36-57) n=8
+     end        68 (56-78) n=11
+     idle       236 (123-598) n=8
+     seq        360 (166-400) n=11
+     hs         3 (0-6) n=11
+     freeze     -
+     absfreeze  -
+  skill                  n=4
+     first      26 (24-53) n=3
+     nxt        54 (32-60) n=3
+     end        72 (64-80) n=4
+     idle       122 (103-231) n=3
+     seq        264 (252-340) n=4
+     hs         4 (0-11) n=3
+     freeze     -
+     absfreeze  -
+  heavy                  n=8
+     first      9 (6-26) n=8
+     nxt        40 (9-47) n=5
+     end        58 (55-70) n=6
+     idle       177 (128-281) n=3
+     seq        259 (154-480) n=8
+     hs         0 (0-3) n=8
+     freeze     -
+     absfreeze  -
+  basic_dodge_counter    n=11
+     first      14 (8-18) n=11
+     nxt        34 (29-44) n=9
+     end        60 (48-70) n=11
+     idle       177 (132-340) n=8
+     seq        260 (176-502) n=11
+     hs         0 (0-3) n=10
+     freeze     -
+     absfreeze  -
+  intro                  n=7
+     first      46 (8-60) n=7
+     nxt        72 (71-76) n=5
+     end        95 (83-102) n=7
+     idle       154 (128-189) n=5
+     seq        286 (240-608) n=7
+     hs         2 (0-5) n=6
+     freeze     -
+     absfreeze  54 (46-60) n=6
+  __tunebreak__          n=14
+     first      -
+     nxt        90 (90-90) n=14
+     end        90 (90-90) n=14
+     idle       -
+     seq        220 (220-220) n=14
+     hs         -
+     freeze     90 (90-90) n=14
+     absfreeze  -
+  liberation             n=3
+     first      106 (58-186) n=3
+     nxt        -
+     end        192 (150-218) n=3
+     idle       258 (175-269) n=3
+     seq        320 (226-342) n=3
+     hs         0 (0-0) n=3
+     freeze     192 (106-220) n=3
+     absfreeze  192 (106-220) n=3
+
+### ALL
+  basic_first            n=49
+     first      12 (10-14) n=48
+     nxt        21 (18-24) n=49
+     end        41 (34-50) n=49
+     idle       189 (137-255) n=47
+     seq        242 (182-312) n=49
+     hs         2 (0-4) n=48
+     freeze     -
+     absfreeze  -
+  basic_mid              n=94
+     first      14 (10-18) n=91
+     nxt        39 (32-46) n=94
+     end        64 (55-76) n=94
+     idle       204 (144-316) n=66
+     seq        294 (210-406) n=94
+     hs         3 (0-5) n=89
+     freeze     -
+     absfreeze  -
+  basic_last             n=49
+     first      21 (11-26) n=47
+     nxt        57 (44-69) n=35
+     end        70 (60-91) n=49
+     idle       311 (205-408) n=29
+     seq        360 (280-446) n=49
+     hs         5 (2-9) n=47
+     freeze     -
+     absfreeze  -
+  skill                  n=24
+     first      17 (12-24) n=22
+     nxt        36 (32-52) n=18
+     end        64 (49-74) n=23
+     idle       228 (160-259) n=14
+     seq        279 (220-340) n=24
+     hs         4 (0-9) n=22
+     freeze     -
+     absfreeze  -
+  heavy                  n=34
+     first      15 (10-26) n=32
+     nxt        44 (34-58) n=27
+     end        61 (55-87) n=28
+     idle       199 (169-281) n=15
+     seq        240 (160-340) n=34
+     hs         2 (0-8) n=32
+     freeze     -
+     absfreeze  -
+  basic_dodge_counter    n=47
+     first      14 (11-16) n=46
+     nxt        40 (30-49) n=42
+     end        65 (53-76) n=47
+     idle       246 (164-340) n=33
+     seq        322 (204-416) n=47
+     hs         4 (0-8) n=44
+     freeze     -
+     absfreeze  -
+  intro                  n=43
+     first      45 (38-52) n=43
+     nxt        67 (57-80) n=34
+     end        92 (78-103) n=42
+     idle       195 (154-252) n=18
+     seq        286 (190-456) n=43
+     hs         0 (0-5) n=42
+     freeze     -
+     absfreeze  46 (38-54) n=41
+  liberation             n=30
+     first      128 (84-176) n=30
+     nxt        206 (182-230) n=8
+     end        215 (140-244) n=30
+     idle       265 (238-344) n=14
+     seq        384 (300-540) n=30
+     hs         0 (0-0) n=30
+     freeze     210 (135-234) n=30
+     absfreeze  210 (135-234) n=30
+  __tunebreak__          n=61
+     first      -
+     nxt        91 (90-94) n=61
+     end        93 (90-94) n=60
+     idle       -
+     seq        222 (220-224) n=61
+     hs         -
+     freeze     92 (90-94) n=61
+     absfreeze  -
+
+chain length median 4 Counter({4: 29, 5: 9, 3: 9, 2: 2})
+last/first hit-frame ratio 1.62 n 47
+last/first (skillEnd - hit) ratio 1.76 n 47
+skillEnd -> FightStand (frames) 145 (91-242) n=236
+FightStand -> montage end (frames) 30 (20-52) n=236
+basic steps with hit stop > 0: 129 of 184
+
+Sanhua (Sword)
+  basic 1 {'first': 12.6, 'last': 12.6, 'nxt': 20.0, 'end': 40.6, 'idle': 121.8, 'seq': 175.8, 'hs': 3.4, 'hits': 1, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'FemaleM/Sanhua/CommonAnim/AM_Attack01.uasset', 'interrupt': 2}
+  basic 2 {'first': 24.1, 'last': 24.1, 'nxt': 30.0, 'end': 63.2, 'idle': 141.3, 'seq': 160.0, 'hs': 3.4, 'hits': 1, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'FemaleM/Sanhua/CommonAnim/AM_Attack02.uasset', 'interrupt': 2}
+  basic 3 {'first': 17.9, 'last': 17.9, 'nxt': 36.0, 'end': 72.0, 'idle': 144.4, 'seq': 186.0, 'hs': 0.0, 'hits': 1, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'FemaleM/Sanhua/CommonAnim/AM_Attack03.uasset', 'interrupt': 2}
+  basic 4 {'first': 12.0, 'last': 24.0, 'nxt': 32.2, 'end': 81.0, 'idle': None, 'seq': 250.0, 'hs': 3.4, 'hits': 2, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'FemaleM/Sanhua/CommonAnim/AM_Attack04.uasset', 'interrupt': 2}
+  basic 5 {'first': 32.0, 'last': 32.0, 'nxt': None, 'end': 100.2, 'idle': 224.7, 'seq': 284.0, 'hs': 9.5, 'hits': 1, 'rule': 'skillEnd', 'freeze': None, 'absfreeze': None, 'montage': 'FemaleM/Sanhua/CommonAnim/AM_Attack05.uasset', 'interrupt': 2}
+
+Jiyan (Broadblade)
+  basic 1 {'first': 12.6, 'last': 12.6, 'nxt': 22.1, 'end': 42.8, 'idle': 329.6, 'seq': 373.8, 'hs': 1.5, 'hits': 1, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'MaleXL/Jiyan/CommonAnim/AM_attack1.uasset', 'interrupt': 2}
+  basic 2 {'first': 5.3, 'last': 5.3, 'nxt': 13.2, 'end': 33.1, 'idle': 214.8, 'seq': 244.0, 'hs': 3.6, 'hits': 1, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'MaleXL/Jiyan/CommonAnim/AM_attack2.uasset', 'interrupt': 2}
+  basic 3 {'first': 14.6, 'last': 32.6, 'nxt': 54.9, 'end': 75.6, 'idle': 275.2, 'seq': 284.0, 'hs': 0.0, 'hits': 2, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'MaleXL/Jiyan/CommonAnim/AM_attack3.uasset', 'interrupt': 2}
+  basic 4 {'first': 14.0, 'last': 29.9, 'nxt': 39.9, 'end': 73.2, 'idle': 258.5, 'seq': 284.0, 'hs': 4.9, 'hits': 2, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'MaleXL/Jiyan/CommonAnim/AM_attack4.uasset', 'interrupt': 2}
+  basic 5 {'first': 20.1, 'last': 80.1, 'nxt': 96.2, 'end': 142.5, 'idle': None, 'seq': 550.0, 'hs': 10.2, 'hits': 5, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'MaleXL/Jiyan/CommonAnim/AM_attack5.uasset', 'interrupt': 2}
+
+Encore (Rectifier)
+  basic 1 {'first': 0.6, 'last': 0.6, 'nxt': 16.8, 'end': 27.2, 'idle': 137.0, 'seq': 158.0, 'hs': 0.0, 'hits': 1, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'FemaleS/Anke/CommonAnim/AM_Attack01.uasset', 'interrupt': 2}
+  basic 2 {'first': 1.8, 'last': 1.8, 'nxt': 20.0, 'end': 40.5, 'idle': 201.7, 'seq': 226.0, 'hs': 0.0, 'hits': 1, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'FemaleS/Anke/CommonAnim/AM_Attack02.uasset', 'interrupt': 2}
+  basic 3 {'first': 5.4, 'last': 5.4, 'nxt': 40.0, 'end': 53.4, 'idle': 132.0, 'seq': 172.0, 'hs': 0.0, 'hits': 1, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'FemaleS/Anke/CommonAnim/AM_Attack03.uasset', 'interrupt': 2}
+  basic 4 {'first': 6.0, 'last': 6.0, 'nxt': 46.2, 'end': 60.0, 'idle': 144.0, 'seq': 166.0, 'hs': 0.0, 'hits': 1, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'FemaleS/Anke/CommonAnim/AM_Attack04.uasset', 'interrupt': 2}
+
+Calcharo (Broadblade)
+  basic 1 {'first': 10.2, 'last': 19.8, 'nxt': 27.6, 'end': 44.1, 'idle': 151.8, 'seq': 240.0, 'hs': 0.0, 'hits': 2, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'MaleXL/Kakaluo/CommonAnim/AM_Attack01_New.uasset', 'interrupt': 2}
+  basic 2 {'first': 25.8, 'last': 25.8, 'nxt': 30.0, 'end': 44.3, 'idle': 180.4, 'seq': 230.0, 'hs': 1.6, 'hits': 1, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'MaleXL/Kakaluo/CommonAnim/AM_Attack02_New.uasset', 'interrupt': 2}
+  basic 3 {'first': 33.0, 'last': 48.6, 'nxt': 64.3, 'end': 75.4, 'idle': 192.0, 'seq': 250.0, 'hs': 5.8, 'hits': 2, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'MaleXL/Kakaluo/CommonAnim/AM_Attack03_New.uasset', 'interrupt': 2}
+  basic 4 {'first': 24.0, 'last': 60.0, 'nxt': 80.0, 'end': 91.3, 'idle': None, 'seq': 300.0, 'hs': 6.0, 'hits': 3, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'MaleXL/Kakaluo/CommonAnim/AM_Attack04_New.uasset', 'interrupt': 2}
+
+Yangyang (Sword)
+  basic 1 {'first': 9.6, 'last': 9.6, 'nxt': 18.0, 'end': 40.0, 'idle': 207.9, 'seq': 246.0, 'hs': 3.4, 'hits': 1, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'FemaleM/Yangyang/CommonAnim/AM_Attack01.uasset', 'interrupt': 2}
+  basic 2 {'first': 12.6, 'last': 12.6, 'nxt': 24.0, 'end': 42.0, 'idle': 255.4, 'seq': 280.0, 'hs': 3.4, 'hits': 1, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'FemaleM/Yangyang/CommonAnim/AM_Attack02.uasset', 'interrupt': 2}
+  basic 3 {'first': 12.6, 'last': 26.0, 'nxt': 37.7, 'end': 56.8, 'idle': 258.9, 'seq': 294.0, 'hs': 5.1, 'hits': 2, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'FemaleM/Yangyang/CommonAnim/AM_Attack03.uasset', 'interrupt': 2}
+  basic 4 {'first': 5.3, 'last': 45.7, 'nxt': 66.9, 'end': 79.6, 'idle': 272.2, 'seq': 304.0, 'hs': 2.1, 'hits': 3, 'rule': 'nextAtt', 'freeze': None, 'absfreeze': None, 'montage': 'FemaleM/Yangyang/CommonAnim/AM_Attack04.uasset', 'interrupt': 2}
