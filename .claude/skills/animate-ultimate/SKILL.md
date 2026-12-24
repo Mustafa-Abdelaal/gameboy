@@ -1,6 +1,6 @@
 ---
 name: animate-ultimate
-description: Build a character's cinematic ultimate (5 to 8 seconds, one big hit) from a filled shot card with five commands - check the card, make the body clip, wire everything into the game, film it in the real battle, fix what the film test says no to. Written for a small model. Use for "build Alice's ultimate", "animate this ultimate", "make the ultimate cinematic". No filled card yet - a stronger model fills one with the owner first (references/card.md). Basic, light and heavy moves use animate-moves.
+description: Build a character's cinematic ultimate (5 to 8 seconds, up to 11 if the owner says so, one big hit) from a filled shot card with five commands - check the card, make the body clip, wire everything into the game, film it in the real battle, fix what the film test says no to. Written for a small model. Use for "build Alice's ultimate", "animate this ultimate", "make the ultimate cinematic". No filled card yet - a stronger model fills one with the owner first (references/card.md). Basic, light and heavy moves use animate-moves.
 ---
 
 # animate-ultimate
@@ -24,7 +24,7 @@ Run everything from the repo root, one step at a time.
 | `tools/ult/ult.sh <id> card` | checks every row. Each `FAIL` line says how to fix it |
 | `tools/ult/ult.sh <id> camera` | shows the camera the `S` rows make (`wire` does this too) |
 | `tools/ult/ult.sh <id> wire` | writes camera, timeline, effects, sounds, light and the skin's lines. Safe to run again |
-| `tools/ult/ult.sh <id> watch` | plays it in the real battle, unseen, answers yes or no, and saves pictures. Takes about 6 to 10 minutes |
+| `tools/ult/ult.sh <id> watch` | plays it in the real battle, unseen, answers yes or no, and saves pictures. About 5 minutes; `--shots=3,4` films only those shots, in about half the time |
 | `tools/ult/ult.sh <id> unwire` | puts everything back as it was before the first `wire` |
 
 ## Never
@@ -56,6 +56,8 @@ No `WARN body clip` line: the clip is saved. Go to step 3.
 Otherwise `card` has just written a second card for the body, and its last lines name that file. Give **that file** to
 steps 2 to 7 of `.claude/skills/animate-moves/SKILL.md`, with `--moment ultimate`. Its line "KIND is ultimate: stop"
 does not count here. The slow part is already worked in: don't slow the clip down yourself.
+
+`pipeline/<id>/recipes/<Name>.move.json` is there already (a stronger model wrote it): go straight to `try` with it.
 
 A hero who floats: read [floating](references/floating.md) first.
 
@@ -94,7 +96,8 @@ Too small to judge: `tools/ult/ult.sh <id> watch --frames=-142,-30,2` saves thos
 ## Step 5. Fix, then film again
 
 A `no`, or a wrong picture: find it in [failures](references/failures.md). Change the card row it names (or the clip), run
-`card`, `wire`, `watch`. Fix everything you saw in one round before you film again: the film is slow.
+`card`, `wire`, `watch`. Fix everything you saw in one round before you film again.
+While you fix, film only the shots you changed: `watch --shots=3,4`. The last film must be a whole one, without `--shots`.
 At most **four rounds**. Still wrong: stop and report the picture and the row.
 A round made it worse: undo your last change to the card.
 

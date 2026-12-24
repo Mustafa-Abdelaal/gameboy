@@ -18,7 +18,7 @@ preset = &"magic_circle"
 palette = &"light"
 size = &"M"
 direction = &"auto"
-at = "contact-12"
+at = "contact-34"
 weight = &"light"
 
 [sub_resource type="Resource" id="e2"]

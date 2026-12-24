@@ -1,7 +1,7 @@
 class_name StageCueConfig
 extends Resource
 ## Limits and looks of the timeline cues that act on the stage around the fighters: impact (the black and white
-## drawing on a normal move), light, dim and gust (TimelineCue): content/presentation/stage_cues.tres.
+## drawing on a normal move), light, dim, gust and jolt (TimelineCue): content/presentation/stage_cues.tres.
 ## Look only, never rules. Frames are the timeline's own.
 
 ## The words of a light or dim cue's lines: how many frames it takes to come, stays, and takes to go.
@@ -41,6 +41,20 @@ const TIMES: Array[StringName] = [&"in", &"hold", &"out"]
 @export var gust_rise_share: float
 @export var gust_max_strength: float
 @export var gust_max_frames: int
+@export_group("Jolt")
+## How hard the arena shakes over the time of a jolt: left = the blast, right = the end, 1 = full. A second bump in it
+## is a second kick.
+@export var jolt_curve: Curve
+## At strength 1: how far the floor drops and slides (metres), how high the lamps and blocks around it jump at most
+## (metres), how far they lean (degrees), and how many times a second.
+@export var jolt_floor_metres: float
+@export var jolt_prop_metres: float
+@export var jolt_prop_degrees: float
+@export var jolt_per_second: float
+## The camera shake at strength 1, as trauma (CameraRig: 1 = the most there is).
+@export var jolt_camera: float
+@export var jolt_max_strength: float
+@export var jolt_max_frames: int
 
 
 ## The lines of a light or dim cue as frames: x = in, y = hold, z = out.
@@ -75,6 +89,10 @@ func validate() -> PackedStringArray:
 		out.append("stage cues: dim_max_share must be between 0 and 1: the arena never goes black")
 	if gust_force <= 0.0 or gust_lift < 0.0 or gust_max_strength <= 0.0 or gust_rise_share <= 0.0 or gust_rise_share >= 1.0:
 		out.append("stage cues: gust_force and gust_max_strength must be above 0, gust_lift not below it, gust_rise_share between 0 and 1")
+	if jolt_curve == null or jolt_max_frames <= 0 or jolt_max_strength <= 0.0 or jolt_per_second <= 0.0:
+		out.append("stage cues: a jolt needs jolt_curve, and jolt_max_frames, jolt_max_strength and jolt_per_second above 0")
+	if minf(minf(jolt_floor_metres, jolt_prop_metres), minf(jolt_prop_degrees, jolt_camera)) < 0.0:
+		out.append("stage cues: the metres, degrees and camera shake of a jolt must not be negative")
 	return out
 
 
@@ -88,6 +106,9 @@ func cue_problems(cue: TimelineCue) -> PackedStringArray:
 		&"gust":
 			_check_max(out, where, "lasts %s frames", cue.frames, gust_max_frames)
 			_check_max(out, where, "has strength %s", cue.amount, gust_max_strength)
+		&"jolt":
+			_check_max(out, where, "lasts %s frames", cue.frames, jolt_max_frames)
+			_check_max(out, where, "has strength %s", cue.amount, jolt_max_strength)
 		&"light", &"dim":
 			var times := times_of(cue.path)
 			_check_max(out, where, "lasts %s frames", times.x + times.y + times.z, light_max_frames if cue.kind == &"light" else dim_max_frames)

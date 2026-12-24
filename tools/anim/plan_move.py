@@ -476,6 +476,28 @@ def cast_recipe(name, g, rows, length, head, body=None):
             "base": "stance_relaxed", "keys": keys}
 
 
+def lean_recipe(name, g, rows, length, head):
+    """Only the body acts: it leans while both arms hang (a blast, a gust, a fright), and the held pose keeps wandering."""
+    b, end = g["main"], round(length, 3)
+    start = g["beats"][-1]["b"] - round(length * F)
+
+    def sec(f):
+        return round((f - start) / F, 3)
+    size, there = strength(head, b["feet"] == "planted")[1], round(min(BODY["times"]["arrive"] / F, end / 2), 3)
+    pose = pose_of("hold", size, b["lean"], asked(b["pose"]))
+    marks = [(0, 0, pose_of("hold", size, "none", {}), None), (0, there, pose, "out")]
+    held(marks, pose, there, end)
+    keys = body_keys(marks, end)
+    keys.update(mirrored({"R_Shoulder": keys["R_Shoulder"]}))
+    head_keys(keys, g["beats"], rows, sec, end)
+    arms = arm_keys([(0, free_pose("hold", size), None), (end, free_pose("hold", size), "inout")])
+    keys.update(arms)
+    keys.update(mirrored(arms))
+    for col, side in ((1, "R"), (2, "L")):
+        keys[side + "_hand_shape"] = shapes(rows["H"], col, start, 0, 0, end, b, ("relaxed", "relaxed"))
+    return {"name": name, "gesture": "lean", "length": end, "loop": False, "hold_end": True, "interp": "eased", "side": "right", "base": "stance_relaxed", "keys": keys}
+
+
 def hand_recipe(name, g, rows, sentence, length, after_cast=False, head=None, body=None):
     """-> the recipe dict, or None when no gesture is known for it. after_cast: the other hand still holds what both hands made.
     head: the first lines of the form; FEEL and KIND choose how far the body goes. body: the measured hero (gesture_fit.load), or None."""
@@ -483,6 +505,8 @@ def hand_recipe(name, g, rows, sentence, length, after_cast=False, head=None, bo
     acts = [gesture_words.acts(b, sentence) for b in g["beats"]]
     if any(level == "FAIL" for level, _ in gesture_words.tell(g, sentence)):
         return None
+    if g["main"]["verb"] == "hold" and len(g["beats"]) == 1 and g["main"]["lean"] in ("back", "forward") and set(acts[0].values()) == {"rest"}:
+        return lean_recipe(name, g, rows, length, head)
     if gesture_chain.needed(g, acts):
         return gesture_chain.recipe(name, g, acts, rows, length, after_cast, head, body)
     if g["main"]["verb"] == "cast":
@@ -644,6 +668,8 @@ def cues(head, rows):
     shot = camera_pick.pick(kind, thrown, rows)
     if shot["name"]:
         out.append((2 * shot["frame"], "camera_move", 'name = &"%s", path = %s' % (shot["name"], json.dumps(shot["times"]))))
+    for s in shot["shots"]:
+        out.append((2 * s["frame"], "camera_move", 'name = &"%s", path = %s' % (s["name"], json.dumps(s["times"]))))
     for i, m in enumerate(rows["M"]):
         if m[2] == "return":
             out.append((int(m[0].split(">")[0]), "camera_shot", 'name = &"idle", scope 3'))

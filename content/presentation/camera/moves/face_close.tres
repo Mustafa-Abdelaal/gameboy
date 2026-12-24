@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="CameraMove" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/camera_key.gd" id="2"]
+
+[sub_resource type="Resource" id="key_0"]
+script = ExtResource("2")
+frame = 8
+anchor = 0
+look_at = 0
+look_share = 0.0
+roll_degrees = 0.0
+path = 0
+ease = 5
+even_turn = true
+size_from = 1
+back = -0.72
+side = 0.5
+height = -0.02
+look_height = 0.12
+fov = 43.0
+from_head = true
+
+[sub_resource type="Resource" id="key_1"]
+script = ExtResource("2")
+frame = 80
+anchor = 0
+look_at = 0
+look_share = 0.0
+roll_degrees = 0.0
+path = 0
+ease = 5
+even_turn = true
+size_from = 1
+back = -0.66
+side = 0.44
+height = -0.02
+look_height = 0.12
+fov = 42.0
+from_head = true
+
+[resource]
+script = ExtResource("1")
+fps = 30
+keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1")])
+marks = Dictionary[StringName, int]({
+&"there": 8
+})
+return_shot = &""
+heroes_only = true

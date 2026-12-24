@@ -11,7 +11,7 @@ BLOW = ("strike", "toss")
 DEEDS = {"cast": "gesture", "gesture": "gesture", "draw": "gesture", "sheathe": "gesture", "walk": "run", "run": "run"}
 PROP = {"appear": "appear", "grow": "change", "open": "change", "spin": "gesture", "fly": "flight"}
 ANSWER = ("notice", "brace")
-HAND = ("R_hand", "L_hand", "between_hands", "behind_hero")
+HAND = ("R_hand", "L_hand", "between_hands", "behind_hero", "beside_hero")
 FAST = re.compile(r"\b(quick\w*|fast|snap\w*|whips?)\b", re.I)
 NOT_FAST = re.compile(r"\b(no|not|never|without)( a| any)? (quick\w*|fast|snap\w*|whips?)\b", re.I)
 
@@ -70,20 +70,23 @@ def hero_things(rows, hits):
 
 
 def prop_things(rows):
-    out = []
+    out, grown = [], None
     for r in rows["P"]:
         (a, b), what = span(r), r[2]
         place = "hero" if r[3] in HAND else "enemy" if r[3] in ("above_target", "around_target", "on_target") else "between"
         if what in PROP:
-            out.append(thing("P %s %s %s" % (r[0], r[1], what), "%s: %s" % (r[1], few(r[5]) or what), PROP[what], a, b if what in ("fly", "spin") else None, place))
+            out.append(thing("P %s %s %s" % (r[0], r[1], what), "%s: %s" % (r[1], few(r[5]) or what), "again" if what == "grow" and grown == r[1] else PROP[what], a, b if what in ("fly", "spin") else None, place))
         elif what == "lock":        # it closes on the enemy: that is the blow, fast on purpose
             out.append(thing("P %s %s lock" % (r[0], r[1]), "%s: %s" % (r[1], few(r[5])), "blow", a, b, place, 0))
+        grown = r[1] if what == "grow" else grown if what == "rattle" else None
     return out
 
 
 def face_things(rows):
     out, before = [], None
     for r in rows["F"]:
+        if r[1] == "blink":     # over in a moment, and the face under it stays
+            continue
         if before and r[1] not in (before, "neutral"):
             out.append(thing("F %s %s" % (r[0], r[1]), "face: %s" % r[1].replace("_", " "), "face", *span(r)))
         before = r[1]
@@ -139,8 +142,11 @@ def fast_rows(rows):
     out = []
     for m in rows["M"]:
         a, b = span(m)
+        if m[2] == "cut":       # over at once: fine together with the new thing it shows, not in the middle of one
+            out.append((a, a, m))
+            continue
         said = FAST.search(NOT_FAST.sub("", " ".join(m[3:])))
-        if m[2] in ("whip", "cut") or m[2] not in ("still", "shake") and (said or b - a < R["slow_camera"]):
+        if m[2] == "whip" or m[2] not in ("still", "shake") and (said or b - a < R["slow_camera"]):
             out.append((a, b, m))
     return out
 

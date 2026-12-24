@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="BodyCueConfig" format=3]
 
 [ext_resource type="Script" path="res://game/content_types/body_cue_config.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/soot_smudges.png" id="2"]
 
 [resource]
 script = ExtResource("1")
-path_max_height = 4.0
-path_max_sideways = 8.0
-path_max_frames = 240
+path_max_height = 7.0
+path_max_sideways = 9.0
+path_max_frames = 330
 shadow_shrink_height = 3.0
 shadow_smallest = 0.45
 speed_min = 0.05
@@ -31,6 +32,16 @@ brace_sink = 0.05
 brace_in_seconds = 0.16
 brace_hold_seconds = 0.35
 brace_out_seconds = 0.3
+soot_picture = ExtResource("2")
+soot_color = Color(0.2, 0.17, 0.18, 1)
+soot_meshes = Array[StringName]([&"Face", &"Face_Eye", &"[l0]face_ken"])
+hat_bones = Array[StringName]([&"Bone_Hat01_M", &"Bone_HatA01_R", &"Bone_HatB01_R", &"Bone_HatC01_R"])
+hat_tilt_degrees = 19.0
+hat_back_degrees = 7.0
+hat_shift = Vector3(-0.02, -0.012, 0)
+worn_fade_min_frames = 2
+worn_max_frames = 150
+worn_leave_seconds = 0.25
 finisher_white = Color(1, 0.98, 0.9, 0.9)
 finisher_gold = Color(1, 0.8, 0.36, 0.75)
 finisher_hold_frames = 3

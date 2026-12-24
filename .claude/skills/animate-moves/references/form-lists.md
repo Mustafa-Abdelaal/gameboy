@@ -47,18 +47,23 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
   none. Left and right are always the **character's own**.
 - **Stance**: upright, bent, deep, kneel, air, lying. **Lean**: back, none, slight, lean, deep, flat.
 - **Feet**: planted, step_L, step_R, run, slide, off_floor, hidden.
-- **Face**: neutral, half_smile, wide_smile, grin, focused, cold, angry, pain, surprised.
+- **Face**: neutral, half_smile, wide_smile, grin, focused, cold, angry, pain, surprised, innocent. Also allowed in an F row: `blink`. (`surprised` is the "oh"; `innocent` is a big smile with eyes shut; `blink` is one slow blink.)
   **Eyes on**: target, hand, prop, ally, up, down, camera, closed.
 - **Hands**: relaxed, open, claw, fist, grip, point, flick, pinch, cup, flat.
 - **Prop states**: appear, grow, rattle, spin, held, fly, open, hover, lock, burst, fade.
-  **Places and paths**: R_hand, L_hand, between_hands, straight, low_arc, high_arc, above_target,
-  around_target, on_target, floor, behind_hero.
+  **Places and paths**: R_hand, L_hand, between_hands, straight, low_arc, high_arc, drift_off,
+  above_target, around_target, on_target, floor, behind_hero, beside_hero.
+  `drift_off` leaves slowly and arrives fast. `beside_hero` floats next to her, on the side away from the camera:
+  for a thing too big to hold (a `grow` there glides over from the hands).
 - **Shots**: neutral, hand, shoulder, low_wide, wide, target, face, behind, high.
   **Camera moves**: still, push, pull, follow, whip, orbit, cut, return, shake.
   The first moving `M` row picks the whole camera move of a normal attack (table: `tools/anim/camera_moves.json`).
   Thrown or cast: `hand` or `face` push = front three-quarter, then with the shot; `shoulder` = over the shoulder,
   high arc, snap to the target; `low_wide` push = low front, wide for the blast. With a weapon or fist: the same
   words film from the side. `neutral` or `behind` push = the old view from the back (hides hands and face).
+  **Reaction shots** (a face that carries the idea), any kind of move, before or after the hit: `face`, with "close-up" =
+  her face alone, else waist to hat, both from the front; `low_wide` with "front" = her and something big beside her;
+  `wide` `cut` = the blast from far away. Gaze `camera` in the `F` row turns the head to the player, in a `face` shot only. `cut` jumps there; `push` or `pull` glides. `watch` measures if the face reads.
   A row nothing fits is printed by `plan` and `wire`: change its words, never leave it.
 - **Contact kinds**: `hit`, `miss`, `give` (a buff arrives), `release` (the thing leaves the hand).
   **Where**: head, chin, chest, waist, legs, floor, body.
@@ -100,6 +105,10 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
 | `D` | "swing", "settle", "sway" | one soft swing |
 | `D` | "lift", "float", "updraft" | wind from below |
 | `D` | "trails", "follows" | nothing to write: the springs do it |
+| `D` | part `soot` | comic smudges on her face, gone at the row's last frame |
+| `D` | part `hat`, "crooked" | her hat sits askew, straight again at the row's last frame |
+| `W` | `jolt` ("strong", "weak") | the arena itself jumps, twice, and rolls out; its lamps swing |
+| `E` | `notice` | the enemy's head follows the thing the sentence names (the hero if none) |
 | `E` | `brace` | leans away before the hit and flows into the hit |
 
 "weak", "soft" or "strong", "bright" in a `W` or `D` row changes how much. At least 4 frames of light, 8 in the form.

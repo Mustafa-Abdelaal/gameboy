@@ -100,6 +100,11 @@ class Watch(unittest.TestCase):
         self.assertFalse(self.ask(data(rows), "flight")["ok"])
         self.assertFalse([x for x in wm.answers(calm(FRONT), 0.0, 6, None) if x["key"] == "flight"])
 
+    def test_a_shot_of_her_face_need_not_show_what_flies(self):
+        rows = [row(i, HOME, **({"verb": "fly", "thing": [0, 9, 1]} if 6 <= i <= 10 else {})) for i in range(30)]
+        self.assertFalse(self.ask(data(rows), "flight")["ok"])
+        self.assertFalse([x for x in wm.answers(data(rows), 0.0, 6, "RightHand", away=[(5, 11)]) if x["key"] == "flight" and x["ok"] is False])
+
     def test_the_release_counts_when_its_frame_is_a_hair_late(self):
         d = calm(FRONT)
         d["rows"][6].update(frame=6.0000003, camera=BEHIND)    # as the game writes it
@@ -206,6 +211,28 @@ class Watch(unittest.TestCase):
         self.assertEqual(len(got), 16)
         self.assertTrue({14, 21} <= set(got))
         self.assertEqual(got, sorted(got))
+
+
+class Reactions(unittest.TestCase):
+    """The shots of a face after (or before) the blow."""
+    CLOSE = camera((0.3, 1.55, 1.0), (0, 1.55, 0), 30)
+
+    def ask(self, cam, face="surprised", burnt=0.0, frames=30):
+        rows = [row(f, cam, expression=face, burnt=burnt) for f in range(20, 20 + frames)]
+        return {a["key"]: a["ok"] for a in wm.reactions(data(rows), [dict(row="M 3", a=20, b=20 + frames, faces=["surprised"])])}
+
+    def test_a_close_face_reads(self):
+        got = self.ask(self.CLOSE)
+        self.assertEqual(set(got), {"shot_eyes", "shot_mouth", "shot_size", "shot_light", "shot_face"})
+        self.assertTrue(all(got.values()), got)
+
+    def test_what_is_wrong_is_named(self):
+        self.assertFalse(self.ask(BEHIND)["shot_eyes"])
+        self.assertFalse(self.ask(HOME)["shot_size"])
+        self.assertFalse(self.ask(self.CLOSE, burnt=0.9)["shot_light"])
+        self.assertFalse(self.ask(self.CLOSE, face="neutral")["shot_face"])
+        self.assertFalse(self.ask(self.CLOSE, frames=8)["shot_face"])
+        self.assertFalse(wm.reactions(data([row(1, self.CLOSE)]), [dict(row="M 3", a=20, b=40, faces=[])])[0]["ok"])
 
 
 if __name__ == "__main__":

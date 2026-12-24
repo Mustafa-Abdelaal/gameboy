@@ -136,8 +136,8 @@ func _validate_bodies(out: PackedStringArray) -> void:
 		var where := "cue %s at frame %d" % [cue.kind, cue.frame]
 		if cue.who != TimelineCue.Who.TARGET and not TimelineCue.BODY_KINDS.has(cue.kind):
 			out.append("%s: 'who' belongs to %s cues" % [where, ", ".join(TimelineCue.BODY_KINDS)])
-		if not cue.path.is_empty() and not cue.kind in [&"path", &"prop", &"camera_move", &"light", &"dim", &"set"]:
-			out.append("%s: a path belongs to path, prop, camera_move, light, dim and set cues" % where)
+		if not cue.path.is_empty() and not cue.kind in [&"path", &"prop", &"camera_move", &"light", &"dim", &"set", &"wear"]:
+			out.append("%s: a path belongs to path, prop, camera_move, light, dim, set and wear cues" % where)
 		if cue.frames != 0 and not cue.kind in TimelineCue.LASTING_KINDS:
 			out.append("%s: 'frames' belongs to %s cues" % [where, ", ".join(TimelineCue.LASTING_KINDS)])
 		if cue.frames < 0:
@@ -191,6 +191,19 @@ func _validate_bodies(out: PackedStringArray) -> void:
 			&"gust":
 				if not TimelineCue.GUSTS.has(cue.name) or cue.amount <= 0.0 or cue.frames <= 0:
 					out.append("%s needs a 'name' (%s), and 'amount' and 'frames' above 0" % [where, " or ".join(TimelineCue.GUSTS)])
+			&"wear":
+				var problems := PackedStringArray()
+				StageCueConfig.times_of(cue.path, problems)
+				for problem in problems:
+					out.append("%s: %s" % [where, problem])
+				if not TimelineCue.WORN.has(cue.name):
+					out.append("%s: unknown thing to wear '%s' (known: %s)" % [where, cue.name, ", ".join(TimelineCue.WORN)])
+			&"look":
+				if cue.frames <= 0:
+					out.append("%s needs 'frames' above 0: how long the head stays turned" % where)
+			&"jolt":
+				if cue.amount <= 0.0 or cue.frames <= 0:
+					out.append("%s needs 'amount' and 'frames' above 0: how hard and how long the arena shakes" % where)
 			&"finisher":
 				finishers += 1
 				if not TimelineCue.FINISHERS.has(cue.name):

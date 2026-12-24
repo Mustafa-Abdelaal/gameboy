@@ -21,25 +21,25 @@ A | -92>-78   | toss   | L_hand | forward | upright | none | planted | ease  | t
 A | -78>-62   | follow | L_hand | down    | upright | none | planted | brake | left hand stays open where the orb left it; right hand on her hip | recipe
 A | -62>-18   | hold   | none   | none    | upright | none | planted | drift | left hand sinks slowly and hangs loose by her side, her head goes along with the orb; right hand on her hip | recipe
 A | -18>30    | hold   | none   | none    | upright | none | planted | drift | stands easy and watches the sigil do the work; left hand loose by her side; right hand on her hip | recipe
-A | 30>68     | settle | body   | none    | upright | none | planted | ease  | her weight sinks into the other hip, right hand still on her hip, small pleased smile |
+A | 30>90     | settle | body   | none    | upright | none | planted | ease  | her weight sinks into the other hip, right hand still on her hip, small pleased smile |
 E | -152>-28 | stand   | in its idle
 E | -28>0    | notice  | tips its head back and looks up at the sigil turning above it
 E | 0>24     | skid    | reels back from the middle, chest bent, stumbles one step with the feet scraping dust
-E | 24>68    | recover | straightens and returns to its place
+E | 24>90    | recover | straightens and returns to its place
 C | -80 | L_hand | orb   | release | 0.00 | none | 0 | the orb rolls off the open palm | light whoosh
 C | 0   | sigil  | waist | hit     | 0.00 | L1   | 6 | ice-white and gold flash, burst, rune shards and ember streaks | sharp burst with a chime tail
 G | -152 | 0.0 | 6.3  | 0.0 | 0.0
 G | 0    | 0.0 | 6.3  | 0.0 | 0.0
 G | 24   | 0.0 | 6.65 | 0.0 | 0.0
-G | 68   | 0.0 | 6.3  | 0.0 | 0.0
+G | 90   | 0.0 | 6.3  | 0.0 | 0.0
 F | -152>-122 | neutral    | prop   | level, eyelids a little low
 F | -122>-80  | half_smile | prop   | tilts 10 degrees to her left, toward the orb
 F | -80>-28   | half_smile | prop   | chin up a little, follows the orb
 F | -28>30    | half_smile | target | level
-F | 30>68     | half_smile | target | tilts 6 degrees to her right
+F | 30>90     | half_smile | camera | tilts 6 degrees to her right
 H | -152>-92 | relaxed | cup
 H | -92>-62  | relaxed | open
-H | -62>68   | relaxed | relaxed
+H | -62>90   | relaxed | relaxed
 P | -152>-136 | orb   | appear | L_hand        | 0.02 > 0.18 m | clockwork ball inside thin gold rings, glowing
 P | -136>-80  | orb   | held   | L_hand        | 0.18 m        | floats just over the palm, rings turning slowly
 P | -80>-42   | orb   | fly    | high_arc      | 0.18 > 0.28 m | drifts in a lazy high curve to the point above the enemy
@@ -56,8 +56,8 @@ V | 2>40     | embers fire M           | BODY  | around the target              
 V | 4>24     | dust_puff fire S        | SMOKE | under the target's feet             | 0.5 m
 M | -152>-92 | hand    | push   | slowly a little closer            | three-quarter front, from her hips to her hat, the orb and her face together
 M | -80>-42  | target  | follow | goes along with the orb           | orb, then sigil and whole enemy
-M | 30>54    | face    | push   | back to her, slowly, then still   | three-quarter front, chest to hat, her small smile
-M | 54>68    | neutral | return | smooth                            | battle view
+M | 30>70    | face    | cut    | back to her, then still           | from the front, waist to hat, her small smile
+M | 70>90    | neutral | return | smooth                            | battle view
 D | -78>-50 | left sleeve         | trails the wrist by 6 frames
-D | 30>68   | hair and coat tails | one soft swing with the hips, then still
+D | 30>90   | hair and coat tails | one soft swing with the hips, then still
 ```

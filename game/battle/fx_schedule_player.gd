@@ -188,6 +188,8 @@ func _resolve(e: FxScheduleEntry, contact_in: float) -> FxScheduleEntry:
 		life = out.fly_seconds * picks.fps / preset.fly_frames
 		out.fly_to = chest
 	out.seconds = preset.seconds() * life
+	if e.most_frames > 0:
+		out.seconds = minf(out.seconds, e.most_frames / picks.fps)
 	match preset.place:
 		FxPreset.Place.TARGET_CHEST, FxPreset.Place.TARGET_FEET:
 			out.attach = FxScheduleEntry.Attach.EACH_ENEMY if e.attach == FxScheduleEntry.Attach.EACH_ENEMY else FxScheduleEntry.Attach.TARGET

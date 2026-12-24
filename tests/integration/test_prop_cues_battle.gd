@@ -274,6 +274,55 @@ func test_every_verb_and_place_can_be_shown(timeout := 600000) -> void:
 	_check_no_things(battle)
 
 
+## A thing too big to hold: it grows out of the hands to the far side of the hero, and leaves slowly, then fast.
+func test_a_big_thing_floats_beside_the_hero_and_drifts_off(timeout := 600000) -> void:
+	var battle := _battle("heavy", [])
+	var player: PropPlayer = battle._cues.prop_player
+	var path := PropPath.parse(PackedStringArray(["-60 appear between_hands 0.1", "-50 grow beside_hero 0.1 2", "-30 fly drift_off 2", "0 burst on_target 2 0"]))
+	assert_array(path.problems).is_empty()
+	player.launch(load(PropCueConfig.scene_path(SPARK, &"")), path, battle.config.prop_cues, func() -> float: return 0.0, _hero(battle), _foe(battle))
+	var prop: PropPlayer.Prop = _things(battle).back()
+	var at := func(line: int, share: float) -> Vector3:
+		prop.line = line
+		prop.share = share
+		return player._where(prop)
+	prop.size = 2.0
+	prop.from = player._spot(prop, &"between_hands", 0.1)
+	assert_vector(at.call(1, 0.0)).is_equal_approx(prop.from, Vector3.ONE * SAME)
+	var beside: Vector3 = at.call(1, 1.0)
+	var home := _hero(battle).home_position
+	var ahead := (_foe(battle).home_position - home).normalized()
+	assert_float(absf((beside - home).dot(ahead))).is_less(NEAR)
+	assert_float((beside - home).dot(ahead.cross(Vector3.UP))).is_less(-1.0)  # the attack cameras stand on the other side
+	assert_float(beside.y - home.y).is_greater(1.0)
+	prop.from = beside
+	var way := _chest(battle, _foe(battle)).distance_to(beside)
+	assert_float((at.call(2, 0.5) as Vector3).distance_to(beside)).is_less(way * 0.3)
+	assert_vector(at.call(2, 1.0)).is_equal_approx(_chest(battle, _foe(battle)), Vector3.ONE * NEAR)
+	player.stop()
+	_check_no_things(battle)
+
+
+## The look cue: the hero's head follows the camera or a thing, and nothing is left of it after the move or a skip.
+func test_a_look_cue_finds_the_camera_and_lets_go(timeout := 600000) -> void:
+	for skip: bool in [false, true]:
+		var look := _cue(&"look", 0, LAST, TimelineCue.LOOK_AT_CAMERA, ACTOR)
+		look.frames = 20
+		var battle := _battle("heavy", [look])
+		var head := _hero(battle)._head_look
+		var over := _fire(battle)
+		assert_bool(await _until(func() -> bool: return head.is_following())).is_true()
+		assert_vector(battle._cues._seen_by(TimelineCue.LOOK_AT_CAMERA, null)).is_equal(battle.get_viewport().get_camera_3d().global_position)
+		assert_that(battle._cues._seen_by(&"no_such_thing", null)).is_null()
+		if skip:
+			battle._pace.skip()
+		assert_bool(await _is_over(over)).is_true()
+		assert_bool(head.is_following()).is_false()
+		_check_settled(battle)
+		_skin.timelines = _kept
+		battle.free()
+
+
 ## Alice's own face library, on her own body, in the battle.
 func test_a_face_cue_holds_through_the_move_and_a_skip_or_the_end_lets_go(timeout := 600000) -> void:
 	for skip: bool in [false, true]:

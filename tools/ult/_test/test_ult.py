@@ -49,34 +49,52 @@ class CardCheck(unittest.TestCase):
         self.assertEqual(faults(ult.Card("alice", CARD)), [])
 
     def test_a_gap_between_shots_is_a_fault(self):
-        self.assertTrue(faults(swap("S | -128>-92", "S | -120>-92")))
+        self.assertTrue(faults(swap("S | -288>-232", "S | -280>-232")))
 
     def test_unknown_names_are_faults(self):
-        for old, new in (("| CRANE@", "| SKYCAM@"), ("EXPO_OUT", "BOUNCY"), ("set storybook", "set storibook"), ("| welt_lattice_break", "| no_such_sound")):
+        for old, new in (("| LOW_BEHIND@25", "| SKYCAM@25"), ("SET:whole", "SET:nowhere"), ("set storybook", "set storibook"), ("| welt_lattice_break", "| no_such_sound")):
             found = faults(swap(old, new))
             self.assertTrue(found, new)
-            self.assertTrue(any(new.split("@")[0].split()[-1] in x for x in found), found)
+            self.assertTrue(any(re.split("[@:]", new)[new.startswith("SET")].split()[-1] in x for x in found), found)
 
     def test_a_new_thing_that_flashes_by_is_a_fault(self):
         for old, new, says in (
-                ("P | -24>0 | seal | fly", "P | -10>0 | seal | fly", "falls too fast"),
-                ("unfold -208>-168, idle -168>-30", "unfold -208>-60, idle -60>-30", "finished world"),
-                ("shatter 2>72", "shatter 2>30", "breaks too fast"),
-                ("P | -332>-312 | grimoire_grand", "P | -290>-270 | grimoire_grand", "last look"),
-                ("V | -208>-184", "V | -230>-206", "hand is up"),
-                ("P | -88>-54 | seal | grow", "P | -88>-80 | seal | grow", "forms in her hands")):
+                ("held -48>-24, fall -24>0", "held -48>-10, fall -10>0", "falls too fast"),
+                ("held -48>-24, fall -24>0", "held -48>-40, fall -40>0", "silence"),
+                ("charge -150>-48, held -48>-24", "charge -90>-48, held -48>-24", "charge is too short"),
+                ("tear 8>28, blast 28>106", "tear 8>28, blast 28>60", "breaks too fast"),
+                ("P | -506>-486 | grimoire_grand", "P | -470>-450 | grimoire_grand", "last look"),
+                ("V | -396>-380", "V | -426>-410", "hand is up"),
+                ("P | -128>-98 | seal | grow", "P | -128>-120 | seal | grow", "forms in her hands"),
+                ("SET:whole | travel, stand=44", "SET:whole | travel, stand=20", "whole world")):
             found = faults(swap(old, new))
             self.assertTrue(any(says in x and "time to see" in x for x in found), (says, found))
 
     def test_a_hero_who_would_be_a_speck_is_a_fault(self):
-        found = faults(ult.Card("alice", CARD, re.sub(r"PAST_ENEMIES@167 \| still", "PAST_ENEMIES@167 | still, size=0.2", TEXT)))
+        found = faults(swap("LOW_BEHIND@25 | still, size=0.3", "LOW_BEHIND@25 | still, size=0.05"))
         self.assertTrue(any("speck" in x for x in found), found)
 
     def test_every_fault_says_how_to_fix_it(self):
         with contextlib.redirect_stdout(io.StringIO()) as said:
-            for x in ult.check(swap("| CRANE@", "| SKYCAM@")):
+            for x in ult.check(swap("| FACE@160", "| SKYCAM@160")):
                 print(x)
-        self.assertIn("CRANE", said.getvalue())
+        self.assertIn("LOW_BEHIND", said.getvalue())
+
+    def test_a_detail_of_the_world_needs_time(self):
+        card = swap("S | -344>-288", "S | -344>-320")
+        card = ult.Card("alice", CARD, card.text.replace("S | -288>-232", "S | -320>-232"))
+        self.assertTrue(any("being built is seen too short" in x for x in faults(card)))
+
+    def test_she_smiles_after_the_name_card(self):
+        self.assertTrue(any("name card" in x for x in faults(swap("F | -510>-474 | half_smile", "F | -510>-474 | grin"))))
+
+    def test_after_a_charge_comes_silence_and_then_force_in_steps(self):
+        self.assertTrue(any("no silence" in x for x in faults(swap("charge -150>-48, held -48>-24", "charge -150>-24"))))
+        self.assertTrue(any("in the silence" in x for x in faults(swap("N | -62 |", "N | -40 |"))))
+        self.assertTrue(any("steps" in x for x in faults(swap("press 0>8, tear 8>28, blast 28>106", "press 0>8, blast 8>106"))))
+
+    def test_a_part_of_the_set_can_be_the_thing_that_hits(self):
+        self.assertTrue(any("no P row brings" in x for x in faults(swap("held -48>-24, fall -24>0", "held -48>0"))))
 
 
 class Clock(unittest.TestCase):
@@ -106,6 +124,21 @@ class Camera(unittest.TestCase):
         self.assertEqual(frames, sorted(frames))
         twice = sum(frames.count(f) == 2 for f in set(frames))
         self.assertEqual(twice, sum(s["start"] == "cut" for s in self.shots[1:] if not s["game"]))
+
+    def test_a_view_of_the_set_has_a_from_and_a_to_and_can_stand(self):
+        shot = next(s for s in self.shots if s["view"] == "castle")
+        self.assertEqual(ult.standing(shot), 14)
+        text = ult.camera_text(self.keys, "")
+        self.assertIn('set_view = &"castle_from"', text)
+        self.assertIn('set_view = &"castle_to"', text)
+
+    def test_a_push_can_say_how_big_and_how_high_it_ends(self):
+        shot = ult.read_shot(["0>40", "cut", "HALF@160", "push, size=0.5 height=1.6 look_height=1.4 end=1.3 end_height=1.2", "0", "middle", "not seen", "-"])
+        a, b = ult.camera_key(shot, False), ult.camera_key(shot, True)
+        far = lambda k: (k["back"] ** 2 + k["side"] ** 2) ** 0.5
+        self.assertGreater(far(a), 2 * far(b))
+        self.assertAlmostEqual(b["height"], 1.2)
+        self.assertAlmostEqual(a["height"] - a["look_height"], b["height"] - b["look_height"], 3)
 
     def test_yaw_180_stands_in_front_of_the_face(self):
         shot = dict(self.shots[0], yaw=180)
@@ -176,6 +209,18 @@ class Wire(unittest.TestCase):
         self.assertNotIn("alice", made[look])
         self.assertEqual(ult.takeover_files("alice")[1], {})
 
+    def test_effects_start_at_their_frame_and_end_behind_a_cut(self):
+        quiet(ult.do_wire, ult.Card("alice", CARD), False)
+        with open(os.path.join(self.root, "content/presentation/fx_schedules/alice_ultimate.tres"), encoding="utf-8") as f:
+            blast = f.read().split('preset = &"mega_blast"')[1].split("[")[0]
+        self.assertIn('at = "contact+28"', blast)
+        self.assertIn("most_frames = 60", blast)
+
+    def test_looks_at_one_thing_become_one_long_look(self):
+        quiet(ult.do_wire, ult.Card("alice", CARD), False)
+        with open(os.path.join(self.root, "content/presentation/timelines/alice_ultimate.tres"), encoding="utf-8") as f:
+            self.assertEqual(f.read().count('name = &"Seal"'), 1)
+
     def test_dry_run_writes_nothing(self):
         before = snapshot(self.root)
         self.assertIn("WOULD CHANGE", quiet(ult.do_wire, ult.Card("alice", CARD), True)[1])
@@ -183,7 +228,7 @@ class Wire(unittest.TestCase):
 
     def test_a_card_with_faults_is_not_wired(self):
         with self.assertRaises(ult.Stop):
-            quiet(ult.do_wire, swap("| CRANE@", "| SKYCAM@"), False)
+            quiet(ult.do_wire, swap("| FACE@160", "| SKYCAM@160"), False)
 
     def test_the_moves_numbers_are_not_touched(self):
         path = "content/moves/alice_ultimate.tres"
@@ -242,8 +287,7 @@ class Seen(unittest.TestCase):
 
     def test_the_card_says_what_must_be_seen(self):
         asked = [x[0] for x in watch_ult.shown(ult.Card("alice", CARD))]
-        self.assertIn("the seal (hover)", asked)
-        self.assertIn("her hands (toss)", asked)
+        self.assertTrue([x for x in asked if x.startswith("the seal")], asked)
         self.assertFalse([x for x in asked if "grimoire" in x])
 
 

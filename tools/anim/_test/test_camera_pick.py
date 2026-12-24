@@ -25,8 +25,8 @@ class Pick(unittest.TestCase):
         return check_form.parse(check_form.forms(path)[0])[1]
 
     def test_alices_three_moves(self):
-        for name, kind, move, frame, times in (("Basic", "basic", "cast_front_follow", -45, ["release 33", "hit 45", "home 52"]),
-                                               ("Light", "light", "cast_front_follow", -76, ["release 36", "hit 76", "home 103"]),
+        for name, kind, move, frame, times in (("Basic", "basic", "cast_front_follow", -45, ["release 33", "hit 45", "home 74"]),
+                                               ("Light", "light", "cast_front_follow", -76, ["release 36", "hit 76", "home 111"]),
                                                ("Heavy", "heavy", "heavy_low_blast", -71, ["release 59", "hit 71", "home 89"])):
             got = camera_pick.pick(kind, True, self.form(name))
             self.assertEqual((got["name"], got["frame"], got["times"]), (move, frame, times))
@@ -68,6 +68,30 @@ class Pick(unittest.TestCase):
             for shot in m["opens"] + m["also"]:
                 self.assertIn(shot.split()[0], shots)
                 self.assertIn(shot.split()[1], how)
+
+    def test_every_reaction_shot_exists_and_has_form_words(self):
+        with open(camera_pick.TABLE, encoding="utf-8") as f:
+            shots = json.load(f)["shots"]
+        with open(os.path.join(REPO, "content/presentation/camera/camera_rig.tres"), encoding="utf-8") as f:
+            rig = f.read()
+        names, how = [set(check_form.LANE["M"][1][n]) for n in (1, 2)]
+        for s in shots:
+            self.assertRegex(rig, r'&"%s": ExtResource' % s["name"])
+            for shot in s["opens"]:
+                self.assertIn(shot.split()[0], names)
+                self.assertIn(shot.split()[1], how)
+
+    def test_a_face_after_the_hit_gets_a_shot_of_its_own(self):
+        got = camera_pick.pick("light", True, rows(["-42>-20 | hand | push | slow | three-quarter front", "-14>0 | target | follow | - | -",
+                                                    "30>54 | face | push | slowly | her smile", "60>90 | neutral | return | - | -"]))
+        self.assertEqual(got["name"], "cast_front_follow")
+        self.assertEqual([(s["name"], s["frame"], s["times"]) for s in got["shots"]], [("face_front", 15, ["there 12"])])
+        self.assertEqual([w for w in got["rows"].values() if w], [])
+
+    def test_a_cut_jumps_and_close_up_is_her_face_alone(self):
+        got = camera_pick.pick("heavy", True, rows(["-100>-60 | low_wide | push | slow | low, blast to come", "0>60 | wide | cut | - | the whole arena",
+                                                    "60>140 | face | cut | - | close-up, soot and all"]))
+        self.assertEqual([(s["name"], s["frame"], s["times"]) for s in got["shots"]], [("blast_wide", 0, ["there 0"]), ("face_close", 30, ["there 0"])])
 
 
 if __name__ == "__main__":

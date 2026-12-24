@@ -5,9 +5,9 @@ extends Resource
 ## each key into a pose from the live unit positions, then samples this move every frame; shake,
 ## sway and field-of-view kick still add on top. The sampling maths is static so a test can run it.
 
-## The moments a move can mark, in the order they happen: the shot leaves the hand (or the dash starts), the
+## The moments a move can mark, in the order they happen: the camera has arrived (0 = a cut), the shot leaves the hand (or the dash starts), the
 ## main hit lands, the camera is asked home.
-const MARKS: Array[StringName] = [&"release", &"hit", &"home"]
+const MARKS: Array[StringName] = [&"there", &"release", &"hit", &"home"]
 
 ## Key frames per second (a move timeline's fps; 30 is the usual).
 @export var fps: int
@@ -49,7 +49,7 @@ static func _order_problems(times: Dictionary[StringName, int]) -> PackedStringA
 	var last := 0
 	for mark in MARKS:
 		if times.has(mark):
-			if times[mark] <= last:
+			if times[mark] <= last and not (mark == &"there" and times[mark] == 0):
 				out.append("%s at frame %d must come after frame %d" % [mark, times[mark], last])
 			last = maxi(last, times[mark])
 	return out
@@ -57,12 +57,13 @@ static func _order_problems(times: Dictionary[StringName, int]) -> PackedStringA
 
 ## This move with its keys stretched so each marked moment falls on the frame `times` gives it. Between two
 ## moments the keys keep their share of the way, after the last one they keep their distance in frames. Two keys
-## on one frame (a cut) stay together, all others stay apart. Without times or marks: this move, unchanged.
+## on one frame (a cut) stay together, all others stay apart. "there 0" drops the way in, so the first
+## key is a cut. Without times or marks: this move, unchanged.
 func timed(times: Dictionary[StringName, int]) -> CameraMove:
 	var from: Array[int] = [0]
 	var to: Array[int] = [0]
 	for mark in MARKS:
-		if marks.has(mark) and times.has(mark) and marks[mark] > from.back() and times[mark] > to.back():
+		if marks.has(mark) and times.has(mark) and marks[mark] > from.back() and (times[mark] > to.back() or mark == &"there"):
 			from.append(marks[mark])
 			to.append(times[mark])
 	if from.size() == 1:

@@ -237,10 +237,10 @@ func test_the_arena_is_back_from_the_state_the_set_names() -> void:
 	now[0] = -5.0
 	player._advance(player._live[0], 0.0)
 	assert_bool(arena.visible).is_false()
-	for frame: float in [1.0, 20.0]:
+	for frame: float in [1.0, 20.0]:  # a pit glows where the floor was, until half the shatter is over
 		now[0] = frame
 		player._advance(player._live[0], 0.0)
-		assert_bool(arena.visible).is_true()
+		assert_bool(arena.visible).is_equal(frame > 15.0)
 		assert_bool(player.is_running(id)).is_true()
 	now[0] = 31.0
 	player._advance(player._live[0], 0.0)

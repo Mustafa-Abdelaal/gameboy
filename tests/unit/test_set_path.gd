@@ -52,7 +52,7 @@ func test_the_timeline_checks_a_set_cue() -> void:
 
 
 func test_the_scenes_have_their_states_and_every_clip_finds_its_parts() -> void:
-	var wanted := {"storybook": ["unfold", "idle", "cracks", "shatter"], "pages": ["burst", "snow"]}
+	var wanted := {"storybook": ["unfold", "idle", "cracks", "shatter", "open", "castle", "works", "whole", "charge", "held", "fall", "press", "tear", "blast"], "pages": ["burst", "snow"]}
 	for file: String in wanted:
 		var thing: StageSet = auto_free((load(SCENES + file + ".tscn") as PackedScene).instantiate())
 		assert_array(Array(thing.states())).contains_exactly_in_any_order(wanted[file])
@@ -64,6 +64,28 @@ func test_the_scenes_have_their_states_and_every_clip_finds_its_parts() -> void:
 				assert_object(thing.get_node_and_resource(path)[0]).override_failure_message("%s, clip %s: nothing at %s" % [file, clip, path]).is_not_null()
 		if "idle" in thing.states():  # keeps its own speed, for as long as the line lasts
 			assert_int(thing.player().get_animation(&"idle").loop_mode).is_not_equal(Animation.LOOP_NONE)
+
+
+## A camera key asks the set for its view; the set turns and stands where the fight is, and its cameras with it.
+func test_a_set_brings_its_cameras_and_says_where_its_parts_are() -> void:
+	var player: StageSetPlayer = auto_free(StageSetPlayer.new())
+	add_child(player)
+	assert_object(player.view(&"castle_from")).is_null()
+	var now := [-30.0]
+	var path := SetPath.parse(PackedStringArray(["-30>-10 charge", "-10>0 fall", "0>20 blast"]))
+	player.launch(load(SCENES + "storybook.tscn"), path, func() -> float: return now[0], Vector3(5, 0, 0), Vector3(-3, 0, 0), 4.0, [] as Array[Node])
+	for which: String in ["castle", "works", "whole", "charge", "held", "blast"]:
+		for end: String in ["from", "to"]:
+			assert_object(player.view(StringName("%s_%s" % [which, end]))).override_failure_message(which).is_not_null()
+	assert_object(player.view(&"nowhere_from")).is_null()
+	var node := player._live[0].node
+	var marker: Marker3D = node.get_node("whole_to")
+	assert_vector(player.view(&"whole_to").position).is_equal_approx(marker.global_position, Vector3.ONE * 0.001)
+	assert_that(player.spot_of(&"Seal")).is_null()  # the seal is not there yet: nobody looks up
+	now[0] = -11.0
+	player._advance(player._live[0], 0.0)
+	assert_float((player.spot_of(&"Seal") as Vector3).y).is_greater(8.0)
+	assert_that(player.spot_of(&"Nothing")).is_null()
 
 
 func test_the_validator_knows_missing_scenes_and_wrong_states() -> void:

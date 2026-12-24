@@ -47,6 +47,24 @@ func is_running(id: int) -> bool:
 	return _live.any(func(s: Show) -> bool: return s.id == id)
 
 
+## The camera view `view_name` of a set that stands now, else null (StageSet.view).
+func view(view_name: StringName) -> CameraPose:
+	for show in _live:
+		var found := show.node.view(view_name)
+		if found != null:
+			return found
+	return null
+
+
+## Where the part `part_name` of a set that stands now is, else null: for a head or a camera that follows it.
+func spot_of(part_name: StringName) -> Variant:
+	for show in _live:
+		var part := show.node.get_node_or_null(NodePath(part_name)) as Node3D
+		if part != null and part.is_visible_in_tree():
+			return part.global_position
+	return null
+
+
 func stop() -> void:
 	for show in _live.duplicate():
 		_remove(show)
@@ -81,7 +99,7 @@ func _advance(show: Show, delta: float) -> void:
 		show.anim.advance(delta)
 	if show.given_back:
 		return
-	if state == show.node.gives_arena_back_in:
+	if state in show.node.gives_arena_back_in and share >= show.node.gives_arena_back_from:
 		show.given_back = true
 		_give_back(show)
 	elif show.node.hides_arena_from >= 0.0 and show.hidden.is_empty() and (line > 0 or share >= show.node.hides_arena_from):

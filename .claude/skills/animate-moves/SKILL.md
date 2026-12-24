@@ -165,9 +165,9 @@ tools/anim/move.sh <id> watch pipeline/<id>/forms/<Name>.form.md
 ```
 
 Never edit what `wire` wrote. `NOT IN THE GAME YET` rows "need game code". `WARN  the sound ...`: that sound does
-not exist, report it. The rest: [effects](references/effects.md).
+not exist, report it. Reaction shots, soot, a crooked hat, the arena's jolt: all from form words. The rest: [effects](references/effects.md).
 
-`watch` plays the move in the real battle, no window. Open its picture, copy its `ANSWER` lines.
+`watch` plays the move in the real battle, no window. It also measures if the face of a reaction shot reads. Open its picture, copy its `ANSWER` lines.
 A "no" changes nothing: never the form, never a camera. Copy the `ANSWER` lines and each
 `FOR THE FORM'S WRITER` line (row, measured value, suggestion) into the report and go on.
 

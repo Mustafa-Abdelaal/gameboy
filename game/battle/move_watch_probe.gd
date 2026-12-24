@@ -7,6 +7,7 @@ extends RefCounted
 ## reads it), and puts the frames asked for into one picture.
 ##   --watch=<out.json> [--watch-strip=<out.png> --watch-frames=0,2.5,...] (timeline frames, 0 = the move's start)
 ##   [--watch-beats=<from>:<to>:<name>|...] (form frames, 0 = the hit) [--watch-cols=4]
+##   [--watch-faces=<timeline frame>]: what covers the eyes and the mouth is measured until then, not only until the hit
 
 const BONES: Array[StringName] = [&"Hips", &"Spine", &"Chest", &"Neck", &"Head", &"LeftUpperArm", &"LeftLowerArm", &"LeftHand",
 		&"RightUpperArm", &"RightLowerArm", &"RightHand", &"LeftUpperLeg", &"LeftLowerLeg", &"LeftFoot",
@@ -24,6 +25,9 @@ const SPOTS: Array[Vector2] = [Vector2.ZERO, Vector2(-0.014, 0), Vector2(0.014, 
 		Vector2(-0.008, -0.005), Vector2(0.008, -0.005), Vector2(-0.008, 0.005), Vector2(0.008, 0.005)]  # tune-ok
 ## How far around the head bone the hat and the hair on the head reach, in metres.
 const HEAD_REACH := 0.42  # tune-ok
+const HEAD_SIZE := 0.22  # tune-ok
+## A picture point this bright in all three colours is burnt out.
+const WHITE := 0.985  # tune-ok
 ## How far below the eyes the mouth is, in metres.
 const MOUTH_DROP := 0.042  # tune-ok
 
@@ -64,8 +68,10 @@ static func run(tree: SceneTree, args: Dictionary) -> int:
 	var stills: Array[Dictionary] = []
 	var rows: Array[Dictionary] = []
 	var rest := 0
+	var faces_until := float(args.get("watch-faces", "0"))
 	while rows.size() < MAX_FRAMES and scene._cues.action() == action:
 		var now: float = scene._cues.playhead_frame()
+		var burnt := -1.0
 		var grab := stills.size() < frames.size() and now >= frames[stills.size()]
 		if grab:
 			_draw(tree, true)
@@ -75,11 +81,16 @@ static func run(tree: SceneTree, args: Dictionary) -> int:
 			var image := tree.root.get_texture().get_image()
 			image.convert(Image.FORMAT_RGB8)
 			stills.append({"image": image, "frame": now})
+			burnt = _burnt(image, scene._camera, hero)
 			while stills.size() < frames.size() and now >= frames[stills.size()]:
 				frames.remove_at(stills.size())  # two frames asked for fell on one game frame
 		rows.append(_row(scene, now, hero, enemy))
-		if now <= timeline.contact_frame:
+		if burnt >= 0.0:
+			rows[-1]["burnt"] = burnt
+		if now <= maxf(timeline.contact_frame, faces_until):
 			rows[-1]["head"] = _head(hero, scene._camera.global_position)
+		if hero._face != null:
+			rows[-1]["expression"] = String(hero._face.current_expression())
 		var over := now > timeline.contact_frame
 		var still_moving: bool = scene._director.is_moving() or scene._director.is_blending() or scene._director.is_tracking()
 		rest = rest + 1 if over and not still_moving and stills.size() == frames.size() else 0
@@ -91,6 +102,8 @@ static func run(tree: SceneTree, args: Dictionary) -> int:
 	var data := {"contact": timeline.contact_frame, "fps": timeline.fps, "aspect": size.x / size.y, "home": home, "rows": rows,
 			"hero_height": scene._cues._height_of(hero), "enemy_height": scene._cues._height_of(enemy),
 			"facing": _numbers(enemy.home_position - hero.home_position)}
+	if hero._face != null:
+		data["words"] = hero._face.words()
 	var file := FileAccess.open(args["watch"], FileAccess.WRITE)
 	if file == null:
 		printerr("watch: could not write %s" % args["watch"])
@@ -107,6 +120,29 @@ static func run(tree: SceneTree, args: Dictionary) -> int:
 static func _draw(tree: SceneTree, on: bool) -> void:
 	RenderingServer.viewport_set_update_mode(tree.root.get_viewport_rid(),
 			RenderingServer.VIEWPORT_UPDATE_ALWAYS if on else RenderingServer.VIEWPORT_UPDATE_DISABLED)
+
+
+## The share of the picture of the head that is burnt out to plain white. -1 = the head is not in the picture.
+static func _burnt(image: Image, camera: Camera3D, hero: CombatantView) -> float:
+	var bone := hero._skeleton.find_bone(&"Head") if hero._skeleton != null else -1
+	if bone < 0:
+		return -1.0
+	var middle := (hero._skeleton.global_transform * hero._skeleton.get_bone_global_pose(bone)).origin + Vector3.UP * HEAD_SIZE / 2.0  # tune-ok
+	if camera.is_position_behind(middle):
+		return -1.0
+	var scale := image.get_size().y / camera.get_viewport().get_visible_rect().size.y
+	var centre := camera.unproject_position(middle) * scale
+	var half := (camera.unproject_position(middle + camera.global_basis.y * HEAD_SIZE / 2.0) * scale - centre).length()  # tune-ok
+	var box := Rect2i(Rect2(centre - Vector2.ONE * half, Vector2.ONE * half * 2.0)).intersection(Rect2i(Vector2i.ZERO, image.get_size()))  # tune-ok
+	if not box.has_area():
+		return -1.0
+	var white := 0
+	for y in range(box.position.y, box.end.y):
+		for x in range(box.position.x, box.end.x):
+			var color := image.get_pixel(x, y)
+			if minf(color.r, minf(color.g, color.b)) >= WHITE:
+				white += 1
+	return snappedf(white / float(box.get_area()), 0.001)  # tune-ok
 
 
 static func _enemy_of(scene: Node, action: BattleEvent) -> CombatantView:

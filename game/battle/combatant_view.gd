@@ -54,6 +54,7 @@ var _defeat_tween: Tween
 var _wobble: Tween
 var _smooth: MotionSmoothing  # blend times, interpolation, easing, hit-stop (content/animation_map/motion_smoothing.tres)
 var _inertia: PoseInertializer  # the clip switch fade (bone helper), or null when off or no skeleton
+var _worn_look: WornLook  # soot, a crooked hat (bone helper), made by the first wear cue
 var _head_look: HeadLook  # turns the head to the other fighter (bone helper), or null without a head bone
 var _ultimate_clip := ""  # the ultimate's clip from play_attack(): no head turn while it plays
 var _clip_offset := Vector3.ZERO  # where a recorded camera's body offset has put the model (set_clip_offset)
@@ -106,7 +107,7 @@ const HEAD_LOOK_PATH := "res://content/presentation/head_look.tres"
 ## Bone helpers (skeleton modifiers) run in child order under the skeleton. Every helper goes
 ## through `_add_bone_helper()`, which keeps this order: the clip switch fade (inertialization), look-at, squash,
 ## and the cloth springs last (so cloth reacts to the final body pose).
-const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"squash", &"cloth"]
+const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"squash", &"worn", &"cloth"]
 const BONE_HELPER_META := &"bone_helper"
 ## A hit-stop count at or below this many seconds is done (float rounding, not a feel number).
 const FREEZE_DONE_SECONDS := 0.000001  # tune-ok
@@ -351,6 +352,26 @@ func look_toward(point: Vector3) -> void:
 	if _ultimate_clip != "" and _anim.current_animation == _ultimate_clip:
 		return
 	_head_look.look(point)
+
+
+## A `look` cue: the head follows what `thing` gives (a world point or null) for `seconds`. Same exceptions.
+func notice(thing: Callable, seconds: float) -> void:
+	if _head_look != null and not _defeated and _held_loop() == &"":
+		_head_look.follow(thing, seconds)
+
+
+## A `wear` cue: soot on the face or a crooked hat (TimelineCue.WORN). `times`: seconds to come, to stay, to go.
+## A body without a head bone has nowhere to wear it.
+func wear(look: StringName, times: Vector3) -> void:
+	if _head_look == null or _defeated or _config == null or _config.body_cues == null:
+		return
+	if _worn_look == null:
+		_worn_look = WornLook.new()
+		_worn_look.name = "WornLook"
+		_worn_look.settings = _config.body_cues
+		_worn_look.head = _head_look.bone
+		_add_bone_helper(_skeleton, _worn_look, &"worn")
+	_worn_look.wear(look, times)
 
 
 func _release_look() -> void:
@@ -1526,6 +1547,10 @@ func _drop_reaction() -> void:
 ## to a body no cue touched.
 func end_body_cues() -> void:
 	release_face()
+	if _head_look != null and _head_look.is_following():
+		_head_look.release()
+	if _worn_look != null:
+		_worn_look.leave(_config.body_cues.worn_leave_seconds)
 	_end_gusts()
 	_end_brace()
 	_path = null
@@ -1611,6 +1636,8 @@ func place(at: Vector3, look_target: Vector3) -> void:
 	_reset_reaction()
 	if _head_look != null:
 		_head_look.reset()
+	if _worn_look != null:
+		_worn_look.reset()
 	if _trail != null:
 		_trail.clear()  # a teleport: no ribbon from the old spot
 		_trail.set_emitting(false)

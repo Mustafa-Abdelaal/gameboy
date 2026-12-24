@@ -6,6 +6,7 @@ extends RefCounted
 ## picture (for the flash test); tools/ult/watch_ult.py reads that. It also puts the pictures asked for on one sheet.
 ##   --watch=<out.json> --watch-strip=<out.png> --watch-frames=2,30,... (pictures since the start)
 ##   --watch-heads=9,20,... (pictures on which the slow eye test runs)
+##   --watch-only=70:140,... (pictures since the start: nothing is drawn outside them, and the film ends with the last)
 ##   --watch-first=<card frame of the start> --watch-labels=<text>|<text>|... [--watch-cols=3]
 
 const SMALL := Vector2i(16, 9)  # tune-ok
@@ -52,10 +53,12 @@ static func run(tree: SceneTree, args: Dictionary) -> int:
 			enemies.append(scene.views[key])
 	var frames := (args.get("watch-frames", "") as String).split_floats(",", false)
 	var heads := (args.get("watch-heads", "") as String).split(",", false)
+	var only := (args.get("watch-only", "") as String).split(",", false)
 	var stills: Array[Dictionary] = []
 	var rows: Array[Dictionary] = []
 	var rest := 0
-	while rows.size() < MAX_FRAMES and rest < REST_FRAMES:
+	while rows.size() < MAX_FRAMES and rest < REST_FRAMES and (only.is_empty() or rows.size() < int(only[-1].get_slice(":", 1))):
+		tree.root.disable_3d = not (only.is_empty() or _in_spans(rows.size(), only))
 		await RenderingServer.frame_post_draw
 		var image := tree.root.get_texture().get_image()
 		image.convert(Image.FORMAT_RGB8)
@@ -66,6 +69,7 @@ static func run(tree: SceneTree, args: Dictionary) -> int:
 		var row := {"camera": MoveWatchProbe._camera(scene._camera), "hero": MoveWatchProbe._body(hero), "enemies": [],
 				"things": _things(scene), "sets": _sets(scene), "hud": scene.hud.visible, "dark": scene._takeover.is_on(),
 				"hit": scene._cues._first_blow >= 0.0, "speed": Engine.time_scale, "on": scene._cues.action() == action,
+				"draws": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 				"small": Marshalls.raw_to_base64(image.get_data())}
 		if not face.is_empty():
 			row["skin"] = face
@@ -95,6 +99,13 @@ static func run(tree: SceneTree, args: Dictionary) -> int:
 		return 1
 	print("watch: %d frames measured, %d pictures" % [rows.size(), stills.size()])
 	return 0
+
+
+static func _in_spans(frame: int, spans: PackedStringArray) -> bool:
+	for span in spans:
+		if frame >= int(span.get_slice(":", 0)) and frame < int(span.get_slice(":", 1)):
+			return true
+	return false
 
 
 ## A tiny copy of the picture where her face is ("" = not in the picture, turned away or too small), for the test whether

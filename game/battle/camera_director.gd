@@ -84,6 +84,8 @@ var _move_facing := Vector3.RIGHT
 var _waiting := Callable()
 ## (name) -> Vector3 of the thing a `prop` cue shows, or null when it is not on the stage. Set by the CuePlayer.
 var thing_spot := Callable()
+## Set by the CuePlayer: a camera view of the set that stands now (StageSetPlayer.view), or null.
+var set_view := Callable()
 var _followed := {}  # the last place of each thing a key of this move followed
 # A recorded camera track playing (play_track): the camera follows a clip frame by frame.
 var _track: CameraTrack
@@ -288,6 +290,12 @@ func add_trauma(amount: float, direction := Vector2.ZERO) -> void:
 		_nudge_age = 0.0
 
 
+## A shake that lasts (a `jolt` cue): the trauma does not drop below `least` this frame. Does nothing in fast mode.
+func keep_trauma(least: float) -> void:
+	if not fast and rig != null:
+		_trauma = maxf(_trauma, minf(least, rig.trauma_max))
+
+
 ## The trauma now (0..rig.trauma_max).
 func trauma() -> float:
 	return _trauma
@@ -428,7 +436,7 @@ func _advance_move(delta: float) -> void:
 	var was := _move_age
 	_move_age += delta
 	for i in _move.keys.size():
-		if _move.keys[i].from_head or _move.keys[i].follow != &"":
+		if _move.keys[i].from_head or _move.keys[i].follow != &"" or _move.keys[i].set_view != &"":
 			_resolve_key(_move.keys[i], i)
 	var before := _base
 	_base = CameraMove.sample(_move.keys, _move_poses, _move_pivots, _move_start, _move_age, _move.fps)
@@ -732,6 +740,15 @@ func play_move(move: CameraMove, actor: Combatant, action: BattleEvent = null, f
 
 ## Turns key `i` of a move into its pose and pivot from where the units are now.
 func _resolve_key(key: CameraKey, i: int) -> void:
+	if key.set_view != &"":
+		var seen: CameraPose = set_view.call(key.set_view) if set_view.is_valid() else null
+		if seen != null:
+			_followed[key.set_view] = seen
+		if _followed.get(key.set_view) is CameraPose:  # a set that is gone leaves the camera where it was
+			_move_poses[i] = _followed[key.set_view].copy()
+			_move_poses[i].roll = key.roll_degrees
+			_move_pivots[i] = _move_poses[i].look
+			return
 	var size := _size_of(key.size_from, _move_actor, _move_action, _move_focus)
 	var anchor_point := _anchor_point(key.anchor, _move_actor, _move_action, _move_focus)
 	var look_point := _anchor_point(key.look_at, _move_actor, _move_action, _move_focus)

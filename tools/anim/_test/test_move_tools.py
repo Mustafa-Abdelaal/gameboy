@@ -189,13 +189,13 @@ def beat(verb, lead, pose, a=0, b=30, feet="planted", hint="recipe"):
             "speed": "ease", "pose": pose, "hint": hint, "label": "%s %d>%d" % (verb, a, b)}
 
 
-def made(lines, sentence="", head=None, body=None):
+def made(lines, sentence="", head=None, body=None, lean="none"):
     """The recipes plan writes for a list of A rows (verb, lead, pose, frames[, feet, clip])."""
     _, rows = form(BASIC)
     at, a_rows = -30, []
     for verb, lead, pose, n, *more in lines:
         feet, hint = (more + ["planted", "recipe"][len(more):]) if more else ("planted", "recipe")
-        a_rows.append(["%d>%d" % (at, at + n), verb, lead, "none", "upright", "none", feet, "ease", pose, hint])
+        a_rows.append(["%d>%d" % (at, at + n), verb, lead, "none", "upright", lean, feet, "ease", pose, hint])
         at += n
     rows = dict(rows, A=a_rows, H=[])
     segs = pm.segments(rows, "alice", {}, "none", "T", fc.load_index("alice"))[0]
@@ -254,6 +254,13 @@ class GestureLibrary(unittest.TestCase):
                 right, left = [[k[1], -k[2], -k[3]] for k in keys["R"]["R_UpperArm"]], [k[1:4] for k in keys["L"]["L_UpperArm"]]
                 self.assertEqual(right[:2], left[:2], name)
                 self.assertLess(max(abs(x - y) for r, l in zip(right, left) for x, y in zip(r, l)), 20, name)
+
+    def test_a_hold_that_only_leans_is_a_recipe(self):
+        hang = "leans back in the blast wind; right hand hangs loose by her side; left hand hangs loose by her side"
+        _, (r,) = made([("ready", "none", "stands", 10), ("hold", "none", hang, 40), ("settle", "none", "", 40)], hang, lean="back")
+        self.assertEqual(r["gesture"], "lean")
+        self.assertLess(r["keys"]["Spine"][-1][1], r["keys"]["Spine"][0][1], "the back goes back")
+        self.assertEqual([x for x in lint_recipe.lint(r, "light", part=True).lines if x.startswith("FAIL")], [])
 
     def test_several_gestures_flow_in_one_recipe(self):
         parts, recipes = made([("gather", "L_hand", "lifts the left hand", 10), ("wait", "L_hand", "", 6), ("strike", "L_finger", "snaps the left fingers", 4),
@@ -540,7 +547,7 @@ class BattleCamera(unittest.TestCase):
     def test_a_move_that_is_not_wired_gets_what_wire_would_choose(self):
         with mock.patch.object(move.wire_move, "dict_get", return_value=""):    # as if the skin does not play it yet
             got, words = self.args("Alice_Light_PrototypeB")
-        self.assertEqual((got["cam-move"], got["cam-times"]), ("cast_front_follow", "release 36,hit 76,home 103"))
+        self.assertEqual((got["cam-move"], got["cam-times"]), ("cast_front_follow", "release 36,hit 76,home 111"))
         self.assertIn("wire will choose", words)
         self.assertEqual(got["cam-height"], "1.956")
 
@@ -817,7 +824,7 @@ class Reading(unittest.TestCase):
 
     def test_the_line_lists_each_thing_with_its_seconds(self):
         line = next(x for x in self.check(BASIC) if x.startswith("What the viewer"))
-        for part in ("half smile 0.50 s > spark: folds itself like paper 0.50 s > [fingers snap open] > spark: rises 0.25 m 0.40 s > THE HIT", "After the last hit: 1.02 s"):
+        for part in ("half smile 0.50 s > spark: folds itself like paper 0.50 s > [fingers snap open] > spark: rises 0.25 m 0.40 s > THE HIT", "After the last hit: 1.33 s"):
             self.assertIn(part, line)
 
     def test_a_prop_that_appears_too_late_says_how_far_to_move(self):
@@ -868,6 +875,16 @@ class Reading(unittest.TestCase):
         self.assertIn("Join or drop one", out[-1][1])
         with open(os.path.join(ROOT, ".claude/skills/describe-move/SKILL.md"), encoding="utf-8") as f:
             self.assertIn("The idea is too big", f.read())
+
+    def test_a_blink_is_no_new_face_and_a_second_jump_reads_faster(self):
+        rows = dict(P=[["-90>-80", "bomb", "grow", "L_hand", "1", ""], ["-80>-60", "bomb", "rattle", "L_hand", "1", ""], ["-60>-50", "bomb", "grow", "beside_hero", "2", ""]],
+                    F=[["-90>-40", "half_smile"], ["-70>-60", "blink"], ["-40>0", "surprised"]])
+        self.assertEqual([(t["kind"], t["need"], t["place"]) for t in reading.prop_things(rows)], [("change", 30, "hero"), ("again", 20, "hero")])
+        self.assertEqual([t["name"] for t in reading.face_things(rows)], ["face: surprised"])
+
+    def test_a_camera_cut_is_one_instant(self):
+        rows = dict(M=[["0>60", "wide", "cut", "", ""], ["-60>-50", "face", "push", "", ""]])
+        self.assertEqual([(a, b) for a, b, _ in reading.fast_rows(rows)], [(0, 0), (-60, -50)])
 
     def test_the_blow_stays_fast(self):
         self.assertEqual(check_form.VERB["strike"], (3, 8))

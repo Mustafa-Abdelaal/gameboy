@@ -1,5 +1,19 @@
 # Worked example: Alice's "Storybook Rewrite"
 
+**The card is now the second version (2026-12-24, 11 s).** The owner missed the arena being built and wanted a charge and more force:
+
+| His words | Rows |
+|---|---|
+| "2 closeups on a part being built" | `SET:castle` -344>-288 and `SET:works` -288>-232, both `travel, stand=14`; set states `castle` and `works` on the same frames |
+| "before zooming out to see the full arena" | `SET:whole` -232>-150, `runs on`, `travel, stand=44` |
+| "some breif charging time to sell how big it is" | `HALF@150` -150>-98 (a spark in her hands), `SET:charge` -98>-58, `SET:held` -58>-20; set states `charge`, `held` |
+| "the same over the top power ... instead of just bonking the enemy" | the set's own seal, as wide as the stage: `fall press tear blast` in one shot `SET:blast`; `mega_blast` at 28, a second ring at 52 |
+| "Up to about 11 seconds" | the X row `total length` |
+
+Learned: his smile shot stays away from the name card; a detail of a world needs its own camera and thickness, seen from
+45 degrees; she needs a lamp of her own in the dark set, or the silent shot shows a black shape; hot pieces of wax look like cardboard, so
+they start dark red. The rest of this page is the **first** version; what it says about words and rows still holds.
+
 The finished card is `pipeline/alice/forms/Alice_Ultimate_StorybookRewrite.form.md`. Read it next to
 [card](card.md). It comes from the owner's text in `pipeline/alice/moves-owner.md`. His frames: 30 a
 second, hit at 123, end at 186. Card frame = (his - 123) x 2 gives -246 to 126, 6.2 s. He then found her other moves too fast to

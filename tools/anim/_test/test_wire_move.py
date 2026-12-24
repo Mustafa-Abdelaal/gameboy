@@ -94,9 +94,9 @@ class Wire(unittest.TestCase):
         found = dict((k, (f, s)) for k, f, s in self.cues(TIMELINE))
         self.assertEqual(found["number"], (0, 1))
         self.assertEqual(found["fx_schedule"], (-46, 0))
-        self.assertEqual(found["camera_move"], (-45, 0))
-        self.assertEqual(found["camera_shot"], (7, 3))  # from the form's contact, also when the move has more hits
-        self.assertIn('name = &"cast_front_follow"\npath = PackedStringArray("release 33", "hit 45", "home 52")', wm.read(TIMELINE))
+        self.assertEqual([f for k, f, _ in self.cues(TIMELINE) if k == "camera_move"], [-45, 15])    # the throw, then her face
+        self.assertEqual(found["camera_shot"], (29, 3))  # from the form's contact, also when the move has more hits
+        self.assertIn('name = &"cast_front_follow"\npath = PackedStringArray("release 33", "hit 45", "home 74")', wm.read(TIMELINE))
         self.assertNotIn("vfx", found)
         self.assertNotIn("tell", found)
         self.assertIn("contact_frame = 46\n", wm.read(TIMELINE))
@@ -116,7 +116,7 @@ class Wire(unittest.TestCase):
     def test_heavy_writes_the_stage_cues(self):
         text = self.wire(HEAVY)
         missing = [x for x in text.splitlines() if "NOT IN THE GAME YET" in x]
-        self.assertEqual([x.split()[2] for x in missing], ["notice"])    # the enemy that looks up at the bomb: the game cannot show it yet
+        self.assertEqual(missing, [])
         cues = {}
         for c in wm.old_cues(wm.read("content/presentation/timelines/alice_heavy.tres")):
             cues.setdefault(c["kind"][2:-1], []).append(c)
@@ -141,6 +141,37 @@ class Wire(unittest.TestCase):
         with open(path, "w") as handle:
             handle.writelines(lines)
         self.assertNotIn("frames = 0", self.wire(path) and wm.read(TIMELINE))
+
+    def test_notice_looks_at_the_thing_the_row_names(self):
+        props = [["-90>-20", "alice_bomb", "appear", "hand", "0.2"], ["-60>0", "alice_card", "fly", "enemy", "1"]]
+        self.assertEqual(wm.noticed(["-60>0", "notice", "looks up at the bomb"], props), "alice_bomb")
+        self.assertEqual(wm.noticed(["-60>0", "notice", "looks up"], props), "")    # two things and no name: the hero
+        self.assertEqual(wm.noticed(["-60>0", "notice", "looks up"], props[:1]), "alice_bomb")
+        self.assertEqual(wm.noticed(["-60>0", "notice", "looks at the hero"], props[:1]), "")
+
+    def test_soot_and_hat_are_gone_at_the_end_of_their_row(self):
+        for part, what, name in (("soot", "on her cheeks", "soot"), ("hat", "sits crooked", "crooked_hat")):
+            self.assertEqual(wm.worn_by(["40>160", part, what]), (name, ["in 2", "hold 46", "out 12"]))
+        self.assertIsNone(wm.worn_by(["40>160", "hat brim, hair", "pushed back"]))
+
+    def test_the_head_turns_to_the_player_only_in_a_face_shot(self):
+        rows = {"M": [["0>46", "wide", "cut", "", ""], ["46>164", "face", "cut", "", "from the front"], ["164>192", "neutral", "return", "", ""]],
+                "F": [["-20>76", "surprised", "target", ""], ["76>110", "neutral", "camera", ""], ["110>192", "innocent", "camera", ""]]}
+        shots = [{"row": 0}, {"row": 1}]
+        self.assertEqual(wm.looks_at_camera(rows, shots), [(76, 164)])
+        rows["F"] = [["0>40", "half_smile", "camera", ""]]
+        self.assertEqual(wm.looks_at_camera(rows, shots), [])
+
+    def test_a_cut_on_the_hit_comes_a_frame_before_the_number(self):
+        self.wire(os.path.join(REPO, "pipeline/alice/forms/Alice_Heavy_TooMuchPowder.form.md"))
+        text = wm.read(TIMELINE.replace("basic", "heavy"))
+        frames = {c.get("name", ""): int(c.get("frame", 0)) for c in wm.old_cues(text) if "camera_move" in c["kind"]}
+        self.assertEqual(frames['&"blast_wide"'], -1)
+        self.assertIn(("number", 0, 1), self.cues(TIMELINE.replace("basic", "heavy")))
+
+    def test_a_jolt_row_shakes_the_arena(self):
+        more, _ = wm.surroundings(["0>90", "jolt", "strong", ""], ["fire"], 6)
+        self.assertEqual((more["what"], more["frame"], more["frames"], more["amount"]), ("jolt", 0, 39, 1.4))
 
     def not_wired_yet(self):
         """Alice's light as before its first wire: another swing sound, another camera at the end."""

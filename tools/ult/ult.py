@@ -134,8 +134,21 @@ def body_card(card):
     """The card as tools/anim/move.sh reads it: normal rows only, on the game's clock."""
     head = "\n".join("%s: %s" % kv for kv in card.head.items())
     rows = on_game_clock(card)
-    lines = [" | ".join([lane] + r) for lane in "AECGFHPVWTD" for r in for_form_check(lane, rows[lane])]
+    lines = form_lines(rows)
     return "Written by tools/ult/ult.sh from %s. Do not edit.\n\n```form\n%s\n%s\n```\n" % (os.path.basename(card.path), head, "\n".join(lines))
+
+
+def form_lines(rows):
+    return [" | ".join([lane] + r) for lane in "AECGFHPVWTD" for r in for_form_check(lane, rows[lane]) + (falls_of_set(rows) if lane == "P" else [])]
+
+
+def falls_of_set(rows):
+    """A part of the set can be the thing that hits (a seal as wide as the stage): its state `fall` that ends on the hit counts as the flight check_form.py asks for."""
+    out = []
+    for w in rows["W"]:
+        for state, a, b in (set_states(w) or (None, []))[1]:
+            out += [["%d>%d" % (a, b), c[1], "fly", "above_target", "0.0 m", "a part of the set"] for c in rows["C"] if state == "fall" and b is not None and c[0] == str(b)]
+    return out
 
 
 def for_form_check(lane, lines):
@@ -169,8 +182,12 @@ def read_shot(r):
     if out["game"]:
         return out
     name, _, yaw = r[2].partition("@")
+    name, _, view = name.partition(":")
     if name not in SHOTS:
         return "unknown shot '%s'. Use one of: %s" % (name, " ".join(SHOTS))
+    if (name == "SET") != bool(re.fullmatch(r"\w+", view)) or view and yaw:
+        return "a view of a set is written SET:<view>, like SET:castle, without a yaw"
+    out["view"] = view
     out.update(shot=name, yaw=float(yaw) if re.fullmatch(r"\d+(\.\d+)?", yaw) else SHOTS[name]["yaw"])
     if yaw and not re.fullmatch(r"\d+(\.\d+)?", yaw):
         return "yaw '%s' is not a number from 0 (behind the hero) to 180 (in front)" % yaw
@@ -189,10 +206,12 @@ def read_shot(r):
             out["flags"].add(w)
         elif field in ("follow", "look") and eq and re.fullmatch(r"\w+", value):
             out[field] = value
-        elif field in ("height", "look_height", "size", "fov", "yaw", "hold", "turn", "tilt") and re.fullmatch(r"-?\d+(\.\d+)?", value):
+        elif field in ("height", "look_height", "size", "fov", "yaw", "hold", "stand", "turn", "tilt", "end", "end_height") and re.fullmatch(r"-?\d+(\.\d+)?", value):
             out["more"][field] = float(value)
         else:
-            return "unknown word '%s' after the move. Use an ease (%s), from_head, follow, follow=<body, R_hand, L_hand, hips or a prop>, look=<same>, or height= look_height= size= fov= yaw= hold= turn= tilt=" % (w, " ".join(EASES))
+            return "unknown word '%s' after the move. Use an ease (%s), from_head, follow, follow=<body, R_hand, L_hand, hips or a prop>, look=<same>, or height= look_height= size= fov= yaw= hold= stand= turn= tilt=" % (w, " ".join(EASES))
+    if view and out["move"] not in ("still", "travel"):
+        return "SET:%s knows only `still` and `travel` (from the view's first place to its second)" % view
     if "follow" in out["flags"]:
         out.setdefault("follow", "body")
     return out
@@ -200,6 +219,8 @@ def read_shot(r):
 
 def screen_place(shot):
     """Off-centre by the word the card gives the one the camera is aimed at."""
+    if shot["view"]:
+        return (0.0, 0.0)       # the set's own camera decides
     words = shot["hero"] if SHOTS[shot["shot"]]["anchor"] == "ACTOR" else shot["enemies"]
     if "not_seen" in words:
         return (0.0, 0.0)
@@ -211,19 +232,23 @@ def camera_key(shot, end):
     base, move, more = SHOTS[shot["shot"]], MOVES[shot["move"]], shot["more"]
     get = lambda k: more.get(k, base.get(k, 0.0))
     size, yaw, height, tilt = get("size"), more.get("yaw", shot["yaw"]), get("height"), shot["tilt"]
+    look = get("look_height")
     if end:
-        size *= move.get("size_x", 1.0)
-        height += move.get("up", 0.0)
+        size = more.get("end", size * move.get("size_x", 1.0))
+        raised = more["end_height"] - height if "end_height" in more else 0.0       # camera and the point it looks at, together
+        height, look = height + move.get("up", 0.0) + raised, look + raised
         tilt = more.get("tilt", tilt)
         if "turn" in move:
             yaw -= more.get("turn", move["turn"] if yaw - move["turn"] >= 0 else -move["turn"])
     d = TABLE["hero_height"] / (2 * math.tan(math.radians(get("fov")) / 2) * size)
-    rise = height - get("look_height")
+    rise = height - look
     flat = math.sqrt(max(d * d - rise * rise, 0.01))
     angle = math.radians(180 - yaw)
     out = dict(anchor=ANCHORS[base["anchor"]], look_at=ANCHORS[base["anchor"]], back=round(-flat * math.cos(angle), 3), side=round(flat * math.sin(angle), 3),
-               height=round(height, 3), look_height=round(get("look_height"), 3), look_share=0.0, roll_degrees=round(tilt, 2), fov=round(get("fov"), 2),
+               height=round(height, 3), look_height=round(look, 3), look_share=0.0, roll_degrees=round(tilt, 2), fov=round(get("fov"), 2),
                path=0, ease=0, size_from=1 if base["anchor"] == "ACTOR" else 2)
+    if shot["view"]:
+        out["set_view"] = '&"%s_%s"' % (shot["view"], "to" if end or shot["move"] == "still" else "from")
     place = screen_place(shot)
     if any(place):
         out["screen_place"] = "Vector2(%s, %s)" % tuple(wm.num(p) for p in place)
@@ -248,12 +273,15 @@ def camera_keys(shots, g):
         start = dict(before) if runs else camera_key(s, False)
         end = camera_key(s, True)
         end["ease"] = EASES[s["ease"] or MOVES[s["move"]].get("ease", "LINEAR")]
-        end["path"] = 1 if s["move"] in ("orbit", "travel") else 0
+        end["path"] = 1 if s["move"] in ("orbit", "travel") and not s["view"] else 0
         start.update(ease=0, path=0)
         if not runs:
             keys.append(dict(start, frame=a))
         if s["more"].get("hold"):
             keys.append(dict(start, frame=a + round(s["more"]["hold"])))
+        if s["more"].get("stand"):
+            keys.append(dict(end, frame=round(g(s["b"] - s["more"]["stand"]) - first)))
+            end = dict(end, ease=0, path=0)
         keys.append(dict(end, frame=b))
         before = end
     return keys
@@ -284,6 +312,17 @@ def set_states(r):
     return m[1], [(s, int(a), int(b) if b else None) for s, a, b in re.findall(r"(\w+) (-?\d+)(?:>(-?\d+))?", " ".join(r[2:]))]
 
 
+def standing(s):
+    """Frames of a shot in which the camera stands."""
+    return s["b"] - s["a"] if s["move"] == "still" else min(s["more"].get("hold", 0) + s["more"].get("stand", 0), s["b"] - s["a"])
+
+
+def views_of(scene):
+    """The cameras a set brings: two markers each, <view>_from and <view>_to."""
+    found = re.findall(r'\[node name="(\w+)_(from|to)" type="Marker3D"', wm.read(scene))
+    return sorted({v for v, _ in found if (v, "from") in found and (v, "to") in found})
+
+
 def is_dark(r):
     return set_states(r) is None and re.search(r"\b(stage|arena) dark\b", r[1])
 
@@ -307,6 +346,11 @@ def time_to_see(card, shots):
         if SHOTS[s["shot"]]["whole"] == "eyes" and "not_seen" not in s["hero"] and s["b"] - s["a"] > LIM["insert"][1]:
             busy = [span(r)[1] for r in rows["P"] if r[2] == "appear"] + [span(r)[0] for r in rows["F"]] + [b for _, states in sets for _, _, b in states[:1]]
             need("S %d>%d" % (s["a"], s["b"]), s["b"] - max([s["a"]] + [f for f in busy if s["a"] < f < s["b"]]), "face", "her last look, after everything new has appeared, is too short to read")
+        if s["view"] and s["b"] <= 0:
+            if "not_seen" in s["hero"] and "not_seen" in s["enemies"]:
+                need("S %d>%d" % (s["a"], s["b"]), s["b"] - s["a"], "detail", "a part of the world that is being built is seen too short")
+            elif s["move"] == "travel" and s["start"] == "runs on":
+                need("S %d>%d" % (s["a"], s["b"]), standing(s), "whole", "the camera does not stand long enough on the whole world")
     for r in rows["A"]:
         if r[1] == "cast" and r[2].endswith(("_hand", "_hands")):
             a, b = span(r)
@@ -326,9 +370,14 @@ def time_to_see(card, shots):
             new.append((states[0][1], "W %s" % r[0]))
             if len(states) > 1:
                 need("W %s" % r[0], states[1][2] - states[1][1], "world", "the finished world is seen too short")
-            for state, a, b in states[1:]:
-                if 0 <= a < 10:
-                    need("W %s %s" % (r[0], state), b - a, "shatter", "it breaks too fast to see")
+            state, a, b = states[-1]
+            if a >= 0:
+                need("W %s %s" % (r[0], state), b - a, "shatter", "it breaks too fast to see")
+            for state, a, b in states:
+                if state in ("charge", "held"):
+                    need("W %s %s" % (r[0], state), b - a, state, "the charge is too short to feel how big it gets" if state == "charge" else "the silence before the blow is too short to feel")
+                if state == "fall":
+                    need("W %s %s" % (r[0], state), b - a, "fall", "it falls too fast to see")
     new = sorted(x for x in new if x[0] < 0)
     for (a, _), (b, what) in zip(new, new[1:]):
         need(what, b - a, "apart", "it starts together with another new thing: one at a time")
@@ -346,7 +395,7 @@ def check(card):
 
     if os.path.basename(card.path) != card.name + ".form.md":
         bad("MOVE", "'%s', but the file is %s" % (card.name, os.path.basename(card.path)), "give both the same name")
-    plain = "\n".join(["%s: %s" % kv for kv in card.head.items()] + [" | ".join([k] + r) for k in "AECGFHPVWTD" for r in for_form_check(k, rows[k])])
+    plain = "\n".join(["%s: %s" % kv for kv in card.head.items()] + form_lines(rows))
     for line in check_form.check(plain):
         if line.startswith("FAIL"):
             out.append("FAIL  " + line[5:])
@@ -394,14 +443,19 @@ def check(card):
         least = SHOTS[s["shot"]].get("tall")
         if least and "not_seen" not in s["hero"] and s["more"].get("size", least) < least:
             bad(at, "size=%g: she would be a speck, %s needs %g of the picture's height" % (s["more"]["size"], s["shot"], least), "leave size= out, or size=%g or more" % least, "hero size")
+        if s["view"]:
+            here = [set_states(w)[0] for w in rows["W"] if set_states(w) and ends(w[0]) and ends(w[0])[0] < s["b"] and ends(w[0])[1] > s["a"]]
+            known = [v for n in here for v in views_of(exists_any(SETS, card.cid, n) or "") ] if all(exists_any(SETS, card.cid, n) for n in here) else [s["view"]]
+            if s["view"] not in known:
+                bad(at, "no set that stands then has a view '%s'" % s["view"], "one of: %s" % (", ".join(known) or "none, put a `set` row with that time on the card"))
         for what in ("follow", "look"):
             thing = s.get(what)
             if thing and thing not in ("body", "R_hand", "L_hand", "hips") and thing not in {p[1] for p in rows["P"]}:
                 bad(at, "%s=%s is no body part and no P row" % (what, thing), "use body, R_hand, L_hand, hips or the name of a P row")
         if i > 1:
             was = shots[i - 2]
-            same = was["shot"] == s["shot"] and was["yaw"] == s["yaw"]
-            if s["start"] == "cut" and not same and abs(SHOTS[was["shot"]]["step"] - SHOTS[s["shot"]]["step"]) < L["cut_steps"] and abs(was["yaw"] - s["yaw"]) < 30:
+            same = (was["shot"], was["yaw"], was["view"]) == (s["shot"], s["yaw"], s["view"])
+            if s["start"] == "cut" and not same and not (s["view"] and was["view"]) and abs(SHOTS[was["shot"]]["step"] - SHOTS[s["shot"]]["step"]) < L["cut_steps"] and abs(was["yaw"] - s["yaw"]) < 30:
                 bad(at, "cuts from %s to %s, nearly the same picture" % (was["shot"], s["shot"]), "two steps closer or wider on the ladder in references/shots.md, 30 degrees round, or `runs on`", "cut size")
             if s["start"] == "runs on" and s["move"] == "still" and not same:
                 bad(at, "runs on from %s@%g to %s@%g without moving" % (was["shot"], was["yaw"], s["shot"], s["yaw"]), "move `travel`, or `cut`")
@@ -412,14 +466,14 @@ def check(card):
         bad("S rows", "%d shots" % len(mine), "%d to %d before `game idle`" % tuple(L["shots"]), "number of shots")
     if not L["total"][0] <= last - first <= L["total"][1]:
         bad("length", "%d frames" % (last - first), "%d to %d, 60 a second" % tuple(L["total"]), "total length")
-    still = sum(s["b"] - s["a"] for s in shots if s["move"] == "still") / max(last - first, 1)
+    still = sum(standing(s) for s in shots if not s["game"]) / max(last - first, 1)
     if still < L["still_share"]:
-        bad("S rows", "the camera stands still %.0f%% of the time" % (still * 100), "%.0f%% or more: end a move earlier and let the rest of it stand" % (L["still_share"] * 100), "camera still")
+        bad("S rows", "the camera stands still %.0f%% of the time" % (still * 100), "%.0f%% or more: end a move earlier with stand=<frames>" % (L["still_share"] * 100), "camera still")
     run = 0
     for s in shots:
-        run = run + 1 if s["move"] != "still" else 0
+        run = run + 1 if standing(s) < L["rest_share"] * (s["b"] - s["a"]) else 0
         if run == L["moving_in_a_row"] + 1:
-            bad("S row at %d" % s["a"], "the third moving shot in a row", "make one of them still", "moving shots")
+            bad("S row at %d" % s["a"], "the third moving shot in a row", "make one of them still, or let one stand at its end (stand=<frames>, a third of it)", "moving shots")
     cuts = [s["a"] for s in shots[1:] if s["start"] == "cut"]
     before, after = max([c for c in cuts if c <= 0] + [first]), min([c for c in cuts if c > 0] + [last])
     if after - before < L["unbroken"] or before == 0 != first:
@@ -437,6 +491,25 @@ def check(card):
 
     for where, long, least, what in time_to_see(card, mine):
         bad(where, "%s, %d frames" % (what, long), "%d frames or more: move the rows before it earlier, the hit stays at 0" % least, "time to see")
+
+    # her smile waits for the name card
+    smile = next((ends(r[0])[0] for r in rows["F"] if r[1] in ("wide_smile", "grin")), None)
+    if smile is not None and smile < first + L["name_card"]:
+        bad("F %d" % smile, "she smiles while the name card still lies over the picture", "start it at %d or later" % (first + L["name_card"]), "name card")
+    # a charge promises a force that comes in steps, after a silence
+    for name, states in (set_states(r) for r in rows["W"] if set_states(r)):
+        if not any(s == "charge" for s, _, _ in states) or any(b is None for s, _, b in states[-1:]):
+            continue
+        steps = [(s, a) for s, a, _ in states if a >= 0]
+        if len(steps) < L["force_steps"] or steps[0][1] != 0:
+            bad("W set %s" % name, "after the charge the blow has %d steps" % len(steps), "%d or more states from frame 0 on, like `press 0>8, tear 8>28, blast 28>104`" % L["force_steps"], "force in steps")
+        quiet = next(((a, states[i + 1][1]) for i, (s, a, b) in enumerate(states[:-1]) if s == "held"), None)
+        if quiet is None:
+            bad("W set %s" % name, "no silence between the charge and the fall", "a state `held` of %d frames or more" % TABLE["see"]["held"], "silence")
+        else:
+            for r in rows["N"]:
+                if re.fullmatch(r"-?\d+", r[0]) and quiet[0] <= int(r[0]) < quiet[1]:
+                    bad("N %s" % r[0], "a sound starts in the silence %d>%d" % quiet, "before or after it", "silence")
 
     # things, sets, effects, sounds
     for r in rows["P"]:
@@ -561,14 +634,25 @@ def build(card):
             cue(frame, "path", who=who, path=path)
         else:
             notes.append("No path for the %s: %s" % ("hero" if who else "enemies", note))
-    down = None
+    down, looks = None, []
     for r in rows["E"]:
+        if r[1] == "notice":      # they look at a thing of the card, or at a part of a set: look=Seal
+            a, b = (wm.half(x) for x in wm.span(r))
+            named = re.search(r"\blook=(\w+)", " ".join(r[2:]))
+            thing = named[1] if named else wm.noticed(r, rows["P"])
+            if looks and looks[-1][2] == thing and looks[-1][1] == a:       # rows one after the other are one long look
+                looks[-1][1] = b
+            else:
+                looks.append([a, b, thing])
+            continue
         react = wm.REACTIONS.get(r[1])
         if react == "get_up" and not down or react in ("launch", "knockdown") and down:
             continue
         if react:
             cue(wm.half(wm.span(r)[0]), "react", name=react)
             down = react if react in ("launch", "knockdown") else None if react == "get_up" else down
+    for a, b, thing in looks:
+        cue(a, "look", who=0, name=thing, frames=max(b - a, 1))
     if down:
         cue(max(t(last), 1), "react", name="get_up")
 
@@ -614,10 +698,12 @@ def build(card):
     for r in rows["V"]:
         words = re.split(r"[,\s]+", r[1])
         name, _ = plan_move.preset(r[1], True)
-        f = wm.half(wm.span(r)[0])
+        f = wm.span(r)[0]       # the schedule counts 60 frames a second, like the card
         entries.append(dict(preset=name, palette=next((w for w in words if w in palettes), "light"), size=next((w for w in words if re.fullmatch("S|M|L|XL", w)), "M"),
                             direction=next((w for w in words if re.fullmatch("across_lr|across_rl|down_right|down_left|up_right|up|down", w)), "auto"),
                             at="contact" if f == 0 else "contact%+d" % f, weight="light"))
+        if any(s["start"] == "cut" and s["a"] == wm.span(r)[1] for s in shots):      # its row ends on a cut: the effect is gone behind it
+            entries[-1]["most_frames"] = wm.span(r)[1] - f
     if entries:
         cue(start, "fx_schedule", name=cid + "_ultimate")
 
@@ -721,6 +807,13 @@ def do_camera(card, dry):
     return 0
 
 
+def with_ends(text, entries):
+    for i, e in enumerate(entries):
+        if "most_frames" in e:
+            text = re.sub(r'(id="e%d"\][^\[]*?weight = &"\w+")' % i, r"\1\nmost_frames = %d" % e["most_frames"], text, count=1)
+    return text
+
+
 def do_wire(card, dry):
     stop_on_faults(card)
     cid, plan = card.cid, build(card)
@@ -730,7 +823,7 @@ def do_wire(card, dry):
     text = wm.timeline_text(move, plan, old(timeline)).replace("\nbeats = Array", "\nhits_in_turn = true\nhits_in_rounds = true\nbeats = Array", 1)
     files = {timeline: text}
     if plan["entries"]:
-        files[schedule] = wm.schedule_text(plan, old(schedule))
+        files[schedule] = with_ends(wm.schedule_text(plan, old(schedule)), plan["entries"])
     now = wm.read(skin)
     new, values = wm.skin_lines(now, move, "ultimate", timeline, plan["sounds"])
     if clip_ready(card):
@@ -782,6 +875,7 @@ def main(argv=None):
     p.add_argument("command", choices=("card", "camera", "wire", "watch", "unwire"))
     p.add_argument("--card", help="the card, when the hero has more than one")
     p.add_argument("--dry-run", action="store_true", help="camera, wire, unwire: say what would change")
+    p.add_argument("--shots", help="watch: only these shots, like 3,4: much faster, and only their questions are asked")
     p.add_argument("--frames", help="watch: only a large picture of these card frames, like -142,0,12")
     a = p.parse_args(argv)
     try:
@@ -792,7 +886,7 @@ def main(argv=None):
         card = find_card(a.id, a.card)
         if a.command == "watch":
             import watch_ult
-            return watch_ult.watch(card, a.frames)
+            return watch_ult.watch(card, a.frames, a.shots)
         return do_card(card) if a.command == "card" else do_camera(card, a.dry_run) if a.command == "camera" else do_wire(card, a.dry_run)
     except (Stop, OSError) as e:
         print("FAIL  %s: %s" % (a.command, e))

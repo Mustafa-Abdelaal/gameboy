@@ -143,6 +143,17 @@ func test_entries_start_and_end_at_their_seconds() -> void:
 	assert_int(_battle._pending_hits).is_equal(0)
 
 
+func test_a_ready_made_effect_can_end_early_behind_a_cut() -> void:
+	var e := FxScheduleEntry.new()
+	e.preset = &"mega_blast"
+	var whole := _fx._resolve(e, 0.0).seconds
+	assert_float(whole).is_greater(2.0)
+	e.most_frames = 60  # 60 frames a second
+	assert_float(_fx._resolve(e, 0.0).seconds).is_equal_approx(1.0, 0.001)
+	e.most_frames = 6000
+	assert_float(_fx._resolve(e, 0.0).seconds).is_equal_approx(whole, 0.001)
+
+
 func test_attach_points_are_followed() -> void:
 	var up := Vector3(0, 0.5, 0)
 	_fire([

@@ -4,18 +4,19 @@ extends RefCounted
 ##   "<frame> <verb> <where> <size from> [<size to>]"      e.g. "-11.5 appear R_hand 0.03 0.12"
 ## Frames count from the hit (0), 30 a second; halves are allowed. A line lasts until the next one begins. The last
 ## one may say when it ends ("8>30 fade on_target 0.6 0"), else it lasts PropCueConfig.last_frames. Sizes are the
-## thing's width in metres.
+## thing's width in metres. A `grow` at another place than the line before glides there.
 ## `where` is a place, for `fly` a way through the air. A flight starts where the line before it left the thing
-## and lands at the place of the line after it, or in the target's chest when it is the last.
+## (drift_off: slowly at first, then faster and faster) and lands at the place of the line after it, or in the target's chest when it is the last.
 
 const VERBS: Array[StringName] = [&"appear", &"grow", &"rattle", &"spin", &"held", &"fly", &"open", &"hover", &"lock", &"burst", &"fade"]
 const FLY := &"fly"
 const HANDS: Array[StringName] = [&"R_hand", &"L_hand", &"between_hands"]
 const ON_TARGET := &"on_target"
 ## around_target: a ring at the target's waist. floor: the ground at the target's feet.
+## beside_hero: in the air next to the attacker, on the side the cameras do not stand, further out the bigger it is.
 ## between_enemies: the ground in the middle of all the move's enemies.
-const PLACES: Array[StringName] = [&"R_hand", &"L_hand", &"between_hands", &"above_target", &"around_target", ON_TARGET, &"floor", &"between_enemies", &"above_enemies", &"behind_hero"]
-const WAYS: Array[StringName] = [&"straight", &"low_arc", &"high_arc"]
+const PLACES: Array[StringName] = [&"R_hand", &"L_hand", &"between_hands", &"above_target", &"around_target", ON_TARGET, &"floor", &"between_enemies", &"above_enemies", &"behind_hero", &"beside_hero"]
+const WAYS: Array[StringName] = [&"straight", &"low_arc", &"high_arc", &"drift_off"]
 ## Where `_read` finds each word of a line.
 enum Word { FRAME, VERB, WHERE, FROM, TO, TOO_MANY }
 

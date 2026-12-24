@@ -9,10 +9,13 @@ ones with a rule name in the last column.
 |---|---|---|
 | the normal rows | the checks of `tools/anim/check_form.py` | - |
 | S rows without a hole | each starts where the one before ends; first and last = the A rows'; last is `game idle` | - |
-| total length | 300 to 480 frames | total length |
+| total length | 300 to 480 frames; up to 660 with the owner's words | total length |
 | number of shots | 4 to 8 before `game idle` | number of shots |
 | shot length | 36 to 200 frames; a short insert of 5 to 21 only within 21 frames of the hit | shot length |
 | time to see | every new thing has the time of the table in [speed](speed.md) | time to see |
+| name card | no `wide_smile` or `grin` before the hero's name has left the picture | name card |
+| a charge needs silence | after a set state `charge` comes `held`, and no N row starts in it | silence |
+| a charge needs force in steps | 3 or more states of the set from frame 0 on | force in steps |
 | hero big enough | `size=` not below "hero at least" in [shots](shots.md) | hero size |
 | yaw | 0 to 180 | yaw |
 | tilt | 17 degrees; 40 with the owner's words | tilt |
@@ -30,6 +33,7 @@ ones with a rule name in the last column.
 
 ## `ult.sh <id> watch`
 
+`--shots=2,9` films and asks only those shots; the questions about the whole move need the whole film.
 It plays the real battle at 60 pictures a second, unseen, and measures every picture.
 
 | Question | Yes means |
@@ -62,3 +66,5 @@ It cannot see: a stiff or ugly pose, a plain back of a wall, a wrong colour, a p
 | the body clip | `tools/anim/move.sh <id> try ...` |
 | the commands themselves | `python3 -I tools/ult/_test/test_ult.py` (only after changing them) |
 | whole project | `tools/verify.sh`: 11 to 14 minutes. The coordinator runs it, not you |
+
+The line `COST` under the answers is not a question: it names the frame with the most draw calls (things the graphics card draws one after another). Alice's finale has 156 at its heaviest, when the real arena is back while the pieces still fall.

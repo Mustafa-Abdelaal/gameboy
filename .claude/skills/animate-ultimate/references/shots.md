@@ -6,6 +6,13 @@ flat calm face; big = wide lens, deep dramatic space. **BH** = body heights (1.7
 
 Measured on Star Rail and films. Seen in our game so far: FACE, CRANE, PAST_ENEMIES, FAR_SIDE, T_WIDE.
 
+## Cameras the set brings
+
+`SET:<view>` instead of a shot name and yaw: `S | -344>-288 | cut | SET:castle | travel, stand=14 | ...`. A set can hold its own cameras:
+two markers in its scene, `<view>_from` and `<view>_to`. `still` stands at the second, `travel` goes from the first to the second. Use it
+for details of a world and for the picture of the whole world. A wrong name: `card` lists the views there are. The storybook has
+`castle works whole charge held blast`. The hero does not need a size there; say where she stands in the picture.
+
 ## The angle rule
 
 **Yaw** says where the camera stands around the fighter: 0 = behind the hero, 90 = at the side,
@@ -92,6 +99,8 @@ Words that may follow, in any order:
 | `slow_end` | rushes off, then glides: reveals, pull-backs |
 | `smooth`, `even` | soft at both ends, steady |
 | `hold=20` | stands 20 frames before it moves |
+| `stand=14` | arrives early and stands the last 14 frames: the small finish of a detail, the look at a whole world |
+| `end=1.6 end_height=1.4` | with `push` or `pull`: the size and the camera's height at the end of the shot |
 | `height= look_height= size= fov= yaw= tilt=` | another number than the table's. Only the card's writer uses these |
 
 **Tilt** (fifth field): 0 for FACE and EYES. Up to 17 degrees anywhere else. 30 to 40 (with LENS_THRUST:

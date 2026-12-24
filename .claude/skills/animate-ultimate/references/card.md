@@ -37,10 +37,15 @@ An ultimate has no `M` rows. The allowed words stand at the top of `tools/anim/c
 **P**: states `appear grow rattle spin held fly open hover lock burst fade`. Places `R_hand L_hand between_hands
 behind_hero above_target around_target on_target above_enemies between_enemies floor`. Size in metres; `0.3 > 2 m` grows.
 In the hands 0.6 m at most (0.3 when seen from below), or it hides her. Give one row for every change, without holes, and end with `burst` or `fade`.
+**E**: `notice` = they look up at the hero, `notice | look=<prop or part of the set>` = at that thing, like `look=Seal`. Rows for the same thing
+that follow each other are one long look. `fly`, `skid`, `recover` after the hit.
 
 **W**: two kinds. `W | -246>68 | stage dark, obsidian and slate | rim light` darkens the arena and hides the bars; at its end the
 real arena snaps back. `W | -142>68 | set storybook | unfold -142>-100, idle -100>-26, shatter 2>68` plays a set: name, then its
-states with frames. `card` lists the sets and states that exist.
+states with frames. `card` lists the sets and states that exist. The set can also bring the thing that hits (a seal as wide as the
+stage): its state `fall` must end on frame 0. `W | 0>24 | jolt | the stamp` makes the whole arena jump; add `strong` for the big one.
+
+**V**: a row that ends on a cut ends there for good: its smoke is gone behind the cut and the move does not wait for it.
 
 ## Rows only an ultimate has
 
@@ -56,7 +61,7 @@ states with frames. `card` lists the sets and states that exist.
 - **On screen**: `left middle right`, `top bottom`, `silhouette`, or `not seen` (then `wire` hides that body for the shot).
   The camera is aimed so that its subject lands there.
 - An `X` row is the only way past a limit, only with the owner's words. Rules: shot length, yaw, tilt, cut size, number of shots,
-  total length, camera still, moving shots, time to see, hero size, unbroken picture, after the hit, main hit, slow motion, flash or drawing, prop size.
+  total length, camera still, moving shots, name card, silence, force in steps, time to see, hero size, unbroken picture, after the hit, main hit, slow motion, flash or drawing, prop size.
 
 ## How the stronger model fills it
 

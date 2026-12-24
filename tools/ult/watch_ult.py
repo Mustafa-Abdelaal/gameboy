@@ -16,13 +16,13 @@ W = ult.TABLE["watch"]
 WHOLE = {"hands": ("LeftHand", "RightHand"), "body": ("Head", "LeftHand", "RightHand", "LeftFoot", "RightFoot"), "head": ("Head",)}
 
 
-def capture(cid, data, strip, frames, labels, first, cols, heads):
+def capture(cid, data, strip, frames, labels, first, cols, heads, only=()):
     for path in (data, strip):
         if os.path.exists(path):
             os.remove(path)
     args = ["--watch=" + data, "--scene=res://game/battle/battle.tscn", "--rehearse=" + cid, "--watch-move=ultimate", "--watch-strip=" + strip,
             "--watch-frames=" + ",".join(map(str, frames)), "--watch-first=%d" % first, "--watch-labels=" + "|".join(labels), "--watch-cols=%d" % cols,
-            "--watch-heads=" + ",".join(map(str, heads))]
+            "--watch-heads=" + ",".join(map(str, heads))] + (["--watch-only=" + ",".join("%d:%d" % x for x in only)] if only else [])
     script = 'source tools/lib_capture.sh; capture_run "$(tools/capture_mirror.sh)" "--fixed-fps 60" -- "$@"'
     try:
         p = subprocess.run(["bash", "-c", script, "_"] + args, cwd=ult.ROOT, capture_output=True, text=True, errors="replace", timeout=W["timeout_s"],
@@ -281,7 +281,15 @@ def heads(shots, first):
     return out
 
 
-def watch(card, only=None):
+def chosen(card, data, numbers):
+    """The answers for some shots only: the film drew nothing outside them."""
+    shots = [ult.read_shot(r) for r in card.rows["S"]]
+    marks = ["%d>%d " % (shots[n - 1]["a"], shots[n - 1]["b"]) for n in numbers]
+    general = ("safe for eyes", "no errors")
+    return [x for x in answers(card, data) if x[0].startswith(general) or any(x[0].startswith("shot %d (" % n) and m in x[0] for n, m in zip(numbers, marks))]
+
+
+def watch(card, only=None, some=None):
     timeline = "content/presentation/timelines/%s_ultimate.tres" % card.cid
     if not ult.wm.exists(timeline) or timeline not in ult.wm.read(ult.skin_path(card.cid)):
         raise ult.Stop("the game does not play this card yet. Fix: tools/ult/ult.sh %s wire" % card.cid)
@@ -290,19 +298,34 @@ def watch(card, only=None):
     first = shots[0]["a"]
     work = os.path.join(ult.ROOT, "pipeline", card.cid, "work", "watch")
     os.makedirs(work, exist_ok=True)
-    picked = [(int(f) - first, "") for f in sorted(only.split(","), key=int)] if only else stills(shots, first)
-    name = card.name + ("_frames" if only else "")
+    frames = sorted(int(f) - first for f in only.split(",")) if only else []
+    numbers = sorted({int(n) for n in some.split(",")}) if some else []
+    if any(not 1 <= n <= len(shots) for n in numbers):
+        raise ult.Stop("--shots: the card has shots 1 to %d" % len(shots))
+    picked = [(f, "") for f in frames] if only else stills(shots, first)
+    drawn = []
+    for n, s in enumerate(shots, 1):    # an effect that began earlier is only whole when its shot is drawn too
+        a, b = s["a"] - first, s["b"] - first
+        if n in numbers or any(a <= f < b for f in frames):
+            drawn.append((max(a - W["run_up"], 0), b))
+    if numbers:
+        picked = [p for n in numbers for p in picked[(n - 1) * W["stills"]:n * W["stills"]]]
+    name = card.name + ("_frames" if only else "_shots" if some else "")
     strip = os.path.join(work, name + ".png")
-    data = capture(card.cid, os.path.join(work, name + ".json"), strip, [p[0] for p in picked], [p[1] for p in picked], first, 2 if only else W["stills"], [] if only else heads(shots, first))
+    data = capture(card.cid, os.path.join(work, name + ".json"), strip, [p[0] for p in picked], [p[1] for p in picked], first, W["stills"] if not only else 3 if len(frames) > 4 else 2,
+                   [] if only else heads(shots, first), drawn)
     if only:
         print("PICTURE %s" % strip)
         return 0
-    found = answers(card, data)
+    found = chosen(card, data, numbers) if some else answers(card, data)
     for question, ok, why, fix in found:
         print("ANSWER  %s  %s (%s)" % ("yes" if ok else "NO ", question, why))
     for question, ok, why, fix in found:
         if not ok:
             print("  FIX  %s: %s" % (question, fix or "read the numbers above"))
+    if data["rows"]:
+        most = max(range(len(data["rows"])), key=lambda n: data["rows"][n].get("draws", 0))
+        print("COST  most work for the graphics card on frame %d: %d draw calls (things drawn one after another)" % (most + first, data["rows"][most].get("draws", 0)))
     print("PICTURE %s  (hold every picture against the last field of its S row)" % strip)
     bad = sum(not x[1] for x in found)
     print("PASS  every answer is yes" if not bad else "FAIL  %d answers are no" % bad)

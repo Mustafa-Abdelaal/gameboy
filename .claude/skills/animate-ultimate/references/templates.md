@@ -1,4 +1,4 @@
-# Ten ready sequences
+# Ten ready sequences, and three patterns
 
 For filling the card (Haiku does not choose). Each is a famous anime way to show one big hit, trimmed to
 5 to 8 s and to our cut rule. All pass the script behind the research report's sequence rules, plus "two
@@ -77,9 +77,39 @@ the world breaks, the arena is back
 HALF@60 release, recoil | 36 SIDE_WIDE@90 shot in flight | 48 T_FACE@40 x0.25 light grows on the face | 15
 *insert* **HIT** impact drawing | 114 FAR_SIDE@90 smoke column
 
+## Three patterns for a long ultimate
+
+Seen once at normal speed, from Star Rail and Alice's second version. They fit any hero with a set; needs the owner's yes for the length.
+Copy the rows from Alice's card and change names, words and views.
+
+**BUILD A WORLD: two details, then the whole (3 to 4 s before the charge)**
+1. 40 to 48 frames, wide and still: the hero's sign (snap, stamp) and the first wave over the floor. `W set open`.
+2. 48 to 60 frames, `SET:<detail one> | travel, stand=14`, hero and enemies `not seen`: low and near, tall things rise past the camera, one after the other.
+3. 48 to 60 frames, `SET:<detail two> | travel, stand=14`: another scale and another direction (things drop, turn, lock).
+   Both: the last piece clicks in during `stand`, with its own N row.
+4. 80 frames, `runs on`, `SET:<whole> | travel, stand=44`: back and up to everything with everybody in it. The picture people remember.
+
+**CHARGE (1.5 to 2 s)**
+1. 50 frames, `HALF@150 | still, from_head`: she hardly moves; the small thing appears between her hands. H and A: one quiet gesture.
+2. 40 to 50 frames, `SET:<charge> | travel`: the same thing grows to the size of the stage. The world feeds it: lights go out, pieces lift
+   (D rows: hair and cloth up), the enemies look up (`notice | look=`). Sounds climb.
+3. 24 to 38 frames, `SET:<held>`: silence. She is small before it. One palm goes down. No N row, no V row starts here.
+
+**FORCE IN STEPS (the first 1.5 s after the hit, one camera, far away)**
+| Frames | Step | Rows |
+|---|---|---|
+| -24>0 | it falls, slowly first | set `fall`, E `brace` |
+| 0>8 | press: the thing sinks in, everything holds its breath | set `press`, `jolt`, `shock_floor` |
+| 8>28 | cracks run to the horizon, a thin pillar of light | set `tear`, N crack |
+| 28 | burst: walls go, enemies fly | set `blast`, `mega_blast`, `jolt strong` |
+| 52 | second, bigger burst: the sky goes | `shock_floor XL`, N quake |
+| from 88 | cut: the real arena, ash, the hero lands and smiles | set `pages snow`, `HALF@160 push end=` |
+
+Size comes from the people: hero and enemies stay under a fifth of the picture's height in all of it.
+
 ## Rules every sequence keeps (after swapping blocks, check again)
 
-- 5 to 8 s; 5 to 8 camera shots; each 36 to 200 frames; inserts of 5 to 21 frames only at the hit.
+- 5 to 8 s (11 with the three patterns and the owner's yes); 5 to 8 camera shots (11 likewise); each 36 to 200 frames; inserts of 5 to 21 frames only at the hit.
 - An *insert* far from the hit is too short to be noticed: leave it out, or ask the owner (an `X` row, shot length).
 - At least 48 frames (0.8 s) of unbroken picture from the hit. An insert may lie on top.
 - 90 frames or more after the hit; the last shot is still.

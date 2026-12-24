@@ -23,6 +23,8 @@ extends Resource
 @export var blink_clip: StringName = &"blink"
 @export var blink_min_seconds: float = 2.0  # tune-ok
 @export var blink_max_seconds: float = 5.0  # tune-ok
+## How long the one slow blink of a `face` cue named `blink` takes, in seconds: long enough to be a joke of its own.
+@export var slow_blink_seconds: float = 0.3  # tune-ok
 ## The expressions the character blinks in (eyes shut or squeezed already: no blink).
 @export var blink_in: Array[StringName] = []
 ## Words of the move forms -> the expression of this character that shows them (wide_smile -> big_grin). A `face`
@@ -37,6 +39,11 @@ func expression_for(word: StringName) -> StringName:
 	if library != null and library.has_animation(word) and word != blink_clip:
 		return word
 	return words.get(word, &"")
+
+
+## Can a `face` cue ask for `word`? An expression, or one slow blink.
+func can_show(word: StringName) -> bool:
+	return not expression_for(word).is_empty() or word == &"blink" and blink_clip != &""
 
 
 ## What a `face` cue may ask for, for a message.
@@ -75,6 +82,8 @@ func validate() -> Array[String]:
 			out.append("%s: blink clip '%s' is not in the library" % [who, blink_clip])
 		if blink_min_seconds <= 0.0 or blink_max_seconds < blink_min_seconds:
 			out.append("%s: blink seconds need 0 < min <= max" % who)
+		if slow_blink_seconds <= 0.0:
+			out.append("%s: slow_blink_seconds must be above 0" % who)
 	for id in blink_in:
 		if not library.has_animation(id):
 			out.append("%s: blink_in names '%s', which is not in the library" % [who, id])

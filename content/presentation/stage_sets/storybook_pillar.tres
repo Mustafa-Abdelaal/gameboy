@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/battle/stage_sets/storybook_pillar.gdshader" id="1_a7pa2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_a7pa2")
+shader_parameter/core = Vector3(2.4, 1.15, 0.24)
+shader_parameter/body = Vector3(0.36, 0.02, 0.03)
+shader_parameter/edge = Vector3(0.09, 0.002, 0.01)
+shader_parameter/strips = 44.0
+shader_parameter/rush = null
+shader_parameter/ragged = 0.4
+shader_parameter/core_share = 0.34

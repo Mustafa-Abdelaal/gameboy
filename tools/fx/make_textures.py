@@ -738,6 +738,25 @@ def core_orb(out):
     save_png(out, 256, 256, draw(256, 256, px))
 
 
+def soot_smudges(out):
+    """Comic soot on a face seen from the front (WornLook): wiped smudges on both cheeks, the nose, the chin, one brow."""
+    # middle, half length, half width, angle, seed; the face is a square, y up, the eyes at -0.14
+    marks = ((-0.37, -0.47, 0.24, 0.13, 22, 71), (-0.30, -0.67, 0.15, 0.06, 18, 72), (0.40, -0.52, 0.19, 0.11, -28, 73),
+             (0.02, -0.50, 0.085, 0.065, -8, 74), (0.13, -0.87, 0.12, 0.055, 10, 75), (0.30, 0.20, 0.18, 0.065, -14, 76))
+
+    def px(x, y):
+        d = -1.0
+        for mx, my, long, wide, angle, seed in marks:
+            a = math.radians(angle)
+            u = ((x - mx) * math.cos(a) + (y - my) * math.sin(a)) / long
+            v = (-(x - mx) * math.sin(a) + (y - my) * math.cos(a)) / wide
+            wiped = 0.36 * (noise(v * 2.2, u * 0.6 + 5, seed) - 0.5) + 0.22 * (noise(u * 3, v * 3, seed + 9) - 0.5)
+            d = max(d, (1.0 - math.hypot(u, v) + wiped) * wide)
+        shape = ramp(d - 0.012, 0.022) * (0.72 + 0.28 * noise(x * 18, y * 18, 77))
+        return shape, 0.5, 0.0
+    save_png(out, 256, 256, draw(256, 256, px))
+
+
 ALL = {"impact_star": impact_star, "burst_dark": burst_dark, "glint_star": glint_star, "shock_ring": shock_ring,
        "burst_lines": burst_lines, "comet": comet, "ribbon": ribbon, "streak": streak, "pinwheel": pinwheel,
        "mote": mote, "soft_glow": soft_glow, "chunky_noise": chunky_noise, "puff_4x4": puff,
@@ -745,7 +764,8 @@ ALL = {"impact_star": impact_star, "burst_dark": burst_dark, "glint_star": glint
        "floor_crack": floor_crack, "floor_ring": floor_ring, "slab": slab, "sigil_outer": sigil_outer,
        "sigil_middle": sigil_middle, "light_shaft": light_shaft, "core_orb": core_orb,
        "slash_crescent": slash_crescent, "slash_edge": slash_edge, "slash_brush": slash_brush, "slash_flecks": slash_flecks,
-       "blunt_star": blunt_star, "blunt_wedges": blunt_wedges, "ink_sliver": ink_sliver, "wisps": wisps, "aura_ring": aura_ring}
+       "blunt_star": blunt_star, "blunt_wedges": blunt_wedges, "ink_sliver": ink_sliver, "wisps": wisps, "aura_ring": aura_ring,
+       "soot_smudges": soot_smudges}
 
 
 def _run(job):

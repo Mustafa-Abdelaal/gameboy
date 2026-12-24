@@ -32,7 +32,7 @@ func test_golden_warm_up_covers_vfx_and_wave_two_and_changes_nothing() -> void:
 	assert_int(warm.kept.size()).is_greater(0)
 	var held := warm.props.map(func(scene: PackedScene) -> String: return scene.resource_path.get_file())
 	assert_array(held).contains(["alice_spark.tscn", "alice_orb.tscn", "alice_sigil.tscn", "alice_bomb.tscn", "alice_seal.tscn", "alice_grimoire_grand.tscn", "storybook.tscn", "pages.tscn"])
-	for material: String in ["storybook_floor", "storybook_walls", "storybook_sky", "pages_burst", "pages_snow"]:
+	for material: String in ["storybook_floor", "storybook_walls", "storybook_sky", "storybook_streams", "storybook_pillar", "pages_burst", "pages_snow"]:
 		assert_bool(warm.kept.has(load("res://content/presentation/stage_sets/%s.tres" % material))).override_failure_message(material).is_true()
 	assert_bool(warm.kept.has(load("res://content/presentation/props/alice_shell.tres"))).is_true()
 	assert_object(battle.sim).is_same(sim)

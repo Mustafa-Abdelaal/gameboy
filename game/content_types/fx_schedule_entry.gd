@@ -45,6 +45,9 @@ enum Attach { ACTOR, TARGET, EACH_ENEMY, STAGE_CENTRE, BONE, CAMERA, ENEMY_CENTR
 ## `contact` (a wind-up or flight starts early enough by itself), or the start in frames: `contact-24`, `contact+6`.
 @export var at: String = "contact"
 @export var weight: StringName = &"light"
+## Above 0: the effect is taken away after this many frames, however long it could go on. For an effect whose shot ends
+## with a cut: nobody sees it go, and the move does not wait for its last smoke.
+@export var most_frames: int
 
 ## Set by FxSchedulePlayer on its own copy of a preset entry (never saved): the effect to build.
 var made: Dictionary = {}

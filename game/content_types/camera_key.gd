@@ -48,6 +48,9 @@ enum Path { LINE, ORBIT }
 @export var follow: StringName
 ## On: only the look point follows; the camera itself keeps its place.
 @export var follow_look_only := false
+## A camera view of the scenery that stands now: the name of a Marker3D of the `set` cue's scene, which gives the place,
+## the look and the fov. The other fields are what the camera does while no such set stands. Empty = no view.
+@export var set_view: StringName
 
 ## The body parts `follow` knows.
 const FOLLOW_PARTS: Array[StringName] = [&"body", &"R_hand", &"L_hand", &"hips"]

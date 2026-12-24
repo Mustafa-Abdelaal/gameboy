@@ -29,7 +29,7 @@ Welt's face moves (Alice's too, by face shapes, see below): a blink that runs by
 
 A face shape (blend shape) is a stored change of the mesh, such as "left eye shut", mixed in from 0 to 1.
 - `pipeline/alice/face_shapes.json` says which shapes make each named expression: `neutral`, `blink`, `half_smile`,
-  `big_grin`, `delighted`, `smug`, `surprised`, `eyes_shut_happy`, `angry`, `hurt`. Edit it, then rebuild
+  `big_grin`, `innocent_smile` (big smile, eyes shut), `delighted`, `smug`, `surprised`, `eyes_shut_happy`, `angry`, `hurt`. Edit it, then rebuild
   `assets/characters/alice/alice_face.res` with `tools/anim/face_shapes.sh alice`.
 - Every expression also sets the shapes it does not use to 0, so nothing of the last one stays. `blink` moves only the eyes.
 - Her real eyes sit behind a hole in the face skin. A shut eye must close that hole: list `eye_shut_l` / `eye_shut_r`

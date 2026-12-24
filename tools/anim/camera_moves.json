@@ -1,5 +1,5 @@
 {
- "about": "Which camera move of content/presentation/camera/moves a form's M rows get (camera_pick.py, used by plan, wire and try). The first M row that moves the camera is the opening. The first entry whose 'thrown' and 'opens' fit it, and none of whose 'never' words stand in that row, is taken. 'also' are the later rows (shot and move) the same camera move already contains. A row that nothing fits is reported.",
+ "about": "Which camera move of content/presentation/camera/moves a form's M rows get (camera_pick.py, used by plan, wire and try). The first M row that moves the camera is the opening. The first entry whose 'thrown' and 'opens' fit it, and none of whose 'never' words stand in that row, is taken. 'also' are the later rows (shot and move) the same camera move already contains. A later row that is a cut, a face after the hit, or not in 'also' gets a shot of its own from 'shots': the first entry whose 'opens' fit, with one of its 'needs' words and none of its 'never' words in the row; it arrives over the row's length, a cut at once, and stays until the next row. A row that nothing fits is reported.",
  "moves": [
   {"name": "cast_front_follow", "thrown": true, "opens": ["hand push", "face push"],
    "also": ["hand push", "hand follow", "face push", "target follow", "target push", "wide follow"],
@@ -21,5 +21,11 @@
   {"name": "heavy_strike", "thrown": false, "kinds": ["heavy"], "opens": ["neutral push", "behind push", "behind follow"], "also": ["target push", "target follow"], "never": ["front"]},
   {"name": "light_shot", "thrown": true, "kinds": ["basic", "light", "followup"], "opens": ["neutral push", "behind push", "behind follow"], "also": ["target push", "target follow"], "never": ["front"]},
   {"name": "heavy_shot", "thrown": true, "kinds": ["heavy"], "opens": ["neutral push", "behind push", "behind follow"], "also": ["target push", "target follow"], "never": ["front"]}
+ ],
+ "shots": [
+  {"name": "face_close", "opens": ["face cut", "face push"], "needs": ["close-up", "close up", "closeup"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
+  {"name": "face_front", "opens": ["face cut", "face push", "face pull"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
+  {"name": "front_wide", "opens": ["low_wide pull", "low_wide push", "low_wide cut"], "needs": ["front"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
+  {"name": "blast_wide", "opens": ["wide cut", "low_wide cut", "wide pull", "wide push"], "never": ["from the front", "in front of her", "in front of him", "from above"]}
  ]
 }

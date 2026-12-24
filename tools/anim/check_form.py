@@ -20,9 +20,9 @@ LIST = dict(lead='R_hand L_hand both_hands R_finger L_finger R_foot L_foot blade
             speed='build even burst brake drift ease rise fall freeze'.split())
 SPEED_OK = dict(strike=('burst',), wait=('drift',), hold=('drift',), vanish=('even',), pounce=('even',), rise=('rise',), fall=('fall',), follow=('brake',), home=('ease',), walk=('even',), run=('even',), gather=('build', 'ease'), settle=('ease',), hover=('drift', 'ease'), toss=('burst', 'ease'))
 # Optional lanes: letter -> (number of fields, {field number: allowed words}). The first field is always start>end.
-LANE = dict(F=(4, {1: 'neutral half_smile grin wide_smile focused cold angry pain surprised'.split(), 2: 'target hand prop ally up down camera closed'.split()}),
+LANE = dict(F=(4, {1: 'neutral half_smile grin wide_smile focused cold angry pain surprised innocent blink'.split(), 2: 'target hand prop ally up down camera closed'.split()}),
             H=(3, {1: 'relaxed open claw fist point flick pinch cup flat grip'.split(), 2: 'relaxed open claw fist point flick pinch cup flat grip'.split()}),
-            P=(6, {2: 'appear grow rattle spin held fly open hover lock burst fade'.split(), 3: 'R_hand L_hand between_hands straight low_arc high_arc above_target around_target on_target floor behind_hero'.split()}),
+            P=(6, {2: 'appear grow rattle spin held fly open hover lock burst fade'.split(), 3: 'R_hand L_hand between_hands straight low_arc high_arc drift_off above_target around_target on_target floor behind_hero beside_hero'.split()}),
             V=(5, {}), M=(5, {1: 'neutral hand shoulder low_wide wide target face behind high'.split(), 2: 'still push pull follow whip orbit cut return shake'.split()}),
             W=(3, {}), T=(3, {}), D=(3, {}))
 HEAD = 'MOVE HERO KIND TARGET SENTENCE FEEL REFERENCE MUST_READ_AS MUST_NOT WEAPON COLOUR'.split()

@@ -58,7 +58,7 @@ For whoever writes a form. A ready-made effect is a file in `content/presentatio
 
 Files that exist now: `glint`, `bolt_small`, `hit_burst`, `embers`, `dust_puff`, `blast`, `shock_floor`,
 `ground_slam`, `charge_gather`, `magic_circle`, `pillar`, `aftermath_smoke`, and for fighters `slash_arc`, `blade_trail`,
-`hit_blunt`, `dash_lines`, `vanish_mark`, `appear_mark`, `aura`, `launch_streak`. The other names still need `(missing)`.
+`hit_blunt`, `dash_lines`, `vanish_mark`, `appear_mark`, `aura`, `launch_streak`, and for a joke of a blast `mega_blast`, `soot_cloud`. The other names still need `(missing)`.
 Pictures of each: `docs/art/fx/<name>.png`.
 
 | When | Name |
@@ -84,6 +84,8 @@ Pictures of each: `docs/art/fx/<name>.png`.
 | circle under a spell | `magic_circle` |
 | column of light | `pillar` |
 | big final blast (heavy, ultimate) | `blast` |
+| a blast that is far too big: it swallows the arena, one move of a hero at most | `mega_blast` XL, one frame after the freeze, with a `W` row `jolt` strong |
+| its smoke rushes over the hero and drifts off the face | `soot_cloud`, about 40 frames after the hit, place "the hero" |
 | glow of a buff | `aura`, about 50 frames, around the one the move is aimed at |
 | smoke after a blast (heavy) | `aftermath_smoke` |
 | ultimates only | `beam`, `star_fall`, `screen_ripple` |
@@ -101,7 +103,12 @@ Never type a size in metres, a colour number or a strength into a game file.
 | `heavy_low_blast` | heavy, thrown: low from the front, wide for the blast |
 | `strike_side`, `strike_side_heavy` | the hero hits by hand or weapon: from the front, then beside both |
 
-No cuts: one camera move and the way back. A buff on an ally gets no camera move; its `aura` row must name the ally.
+| `face_front`, `face_close` | reaction shot from the front: waist to hat, or the face alone ("close-up") |
+| `front_wide` | hero and something big beside the hero, from the front |
+| `blast_wide` | the whole arena, for a very big blast |
+
+One camera move and the way back; no cuts. The exception is a **reaction shot**: a `face` or `wide` row may `cut`, because the
+face or the blast is the point. A cut on frame 0 is written one frame early, so the damage number lands on the enemy. A buff on an ally gets no camera move; its `aura` row must name the ally.
 
 ## 5. When things normally start (form frames, 60 a second)
 

@@ -5,49 +5,22 @@
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
-preset = &"charge_gather"
-palette = &"crimson"
-size = &"L"
+preset = &"mega_blast"
+palette = &"fire"
+size = &"XL"
 direction = &"auto"
-at = "contact-58"
+at = "contact"
 weight = &"light"
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
-preset = &"bolt_small"
-palette = &"crimson"
-size = &"L"
-direction = &"auto"
-at = "contact"
-weight = &"light"
-
-[sub_resource type="Resource" id="e2"]
-script = ExtResource("entry")
-preset = &"blast"
-palette = &"crimson"
-size = &"XL"
-direction = &"auto"
-at = "contact"
-weight = &"light"
-
-[sub_resource type="Resource" id="e3"]
-script = ExtResource("entry")
-preset = &"shock_floor"
-palette = &"light"
-size = &"XL"
-direction = &"auto"
-at = "contact+2"
-weight = &"light"
-
-[sub_resource type="Resource" id="e4"]
-script = ExtResource("entry")
-preset = &"embers"
+preset = &"soot_cloud"
 palette = &"fire"
-size = &"XL"
+size = &"M"
 direction = &"auto"
-at = "contact+6"
+at = "contact+42"
 weight = &"light"
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1")])

@@ -33,9 +33,14 @@ const SCENES := "res://content/presentation/props"
 ## behind_hero: metres behind the attacker's back, and up.
 @export var behind_distance: float
 @export var behind_height: float
+## beside_hero: metres between the attacker's middle and the thing's near side, and between the floor and its underside.
+@export var beside_gap: float
+@export var beside_height: float
 @export_group("Moves")
 ## Way of a flight -> how far it rises above the straight line, in metres.
 @export var arc_heights: Dictionary[StringName, float] = {}
+## Way of a flight -> how it speeds up: 1 = steady (also when it is not listed), above 1 = slowly at first.
+@export var flight_curves: Dictionary[StringName, float] = {}
 ## Verb -> turns a second. A verb that is not listed does not turn.
 @export var spin_turns: Dictionary[StringName, float] = {}
 ## rattle: how far it shakes at the start and at the end of the line (metres), and how many shakes a second.
@@ -78,13 +83,16 @@ func validate() -> PackedStringArray:
 	for bones in [right_hand_bones, right_finger_bones, left_hand_bones, left_finger_bones, hip_bones]:
 		if bones.is_empty():
 			out.append("prop cues: each hand needs its hand bones and finger bones, and hip_bones a name")
-	if hand_reach < 0.0 or hand_size_share < 0.0 or between_push < 0.0 or above_height < 0.0 or floor_height < 0.0 or behind_distance < 0.0 or behind_height < 0.0 or above_enemies_height < 0.0:
+	if hand_reach < 0.0 or hand_size_share < 0.0 or between_push < 0.0 or above_height < 0.0 or floor_height < 0.0 or behind_distance < 0.0 or behind_height < 0.0 or beside_gap < 0.0 or beside_height < 0.0 or above_enemies_height < 0.0:
 		out.append("prop cues: the distances from hands, floor and bodies must not be negative")
 	if around_share <= 0.0 or around_share > 1.0:
 		out.append("prop cues: around_share must be above 0 and at most 1")
 	for way in PropPath.WAYS:
 		if arc_heights.get(way, -1.0) < 0.0:
 			out.append("prop cues: arc_heights needs a height of 0 or more for '%s'" % way)
+	for way in flight_curves:
+		if not way in PropPath.WAYS or flight_curves[way] <= 0.0:
+			out.append("prop cues: flight_curves needs a known way and a number above 0, not '%s'" % way)
 	for verb in PropPath.VERBS:
 		if last_frames.get(verb, 0) <= 0:
 			out.append("prop cues: last_frames needs a number above 0 for '%s'" % verb)

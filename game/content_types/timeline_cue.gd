@@ -16,7 +16,7 @@ enum Scope {
 const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off", &"tell",
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip", &"fx_schedule",
 		&"path", &"speed", &"hide", &"show", &"react", &"finisher",
-		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up"]
+		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up", &"look", &"jolt", &"wear"]
 
 ## The kinds that make up an ultimate's opening. They need no target, and only the opening of a timeline
 ## with `hits_in_turn` plays them.
@@ -30,11 +30,17 @@ const PAIRS := {
 	&"duck": [&"on", &"off"],
 }
 
+## The name of a look cue whose head turns to the player: to the camera, wherever it stands.
+const LOOK_AT_CAMERA: StringName = &"camera"
+
 ## The kinds that act on one body, chosen by `who`.
-const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show", &"gust"]
+const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show", &"gust", &"look", &"wear"]
+
+## What a wear cue can put on a fighter for a moment (WornLook).
+const WORN: Array[StringName] = [&"soot", &"crooked_hat"]
 
 ## The kinds that read `frames`.
-const LASTING_KINDS: Array[StringName] = [&"speed", &"gust", &"impact", &"hitstop"]
+const LASTING_KINDS: Array[StringName] = [&"speed", &"gust", &"impact", &"hitstop", &"look", &"jolt"]
 
 ## What an ultimate's last hit flashes with: the black and white drawing, or a white-gold screen.
 const FINISHERS: Array[StringName] = [&"impact", &"white_gold"]
@@ -67,6 +73,8 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## Lights_up takes no name: the dark of the `takeover` cue ends here instead of when the move is over; the bars stay
 ## hidden until then. Scope MOVE or FIRST_HIT.
 ## Light: the colour, a palette of FxPicks (crimson, fire, light...). Gust: one of GUSTS.
+## Look: what the head turns to and keeps following: a thing of a `prop` cue, or LOOK_AT_CAMERA. Empty = the other fighter.
+## Wear: what the fighter has on for a moment, one of WORN.
 @export var name: StringName
 ## A feedback tier (light, heavy, crit, kill, ultimate) for hitstop and shake. Empty = the tier
 ## of the hit itself, so a crit hits harder than a plain blow.
@@ -75,20 +83,21 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 @export var distance: float
 ## Shake: multiplies the tier's strength (0 = 1). Speed: the world's speed (1 = normal, 0.2 = a fifth).
 ## Light: how strong (1 = StageCueConfig's own). Dim: the share of the arena's light it takes away. Gust: how strong (1 = StageCueConfig's own).
+## Jolt: how hard the arena and the camera shake (1 = StageCueConfig's own).
 @export var amount: float
 ## Vfx with a name: where the named effect plays. Light: where the light stands.
 @export var place: Place = Place.TARGET
 ## Vfx: the effect style's own camera shake plays with it. For a timeline without a `shake` cue.
 @export var own_shake: bool
-## Path, hide, show, gust: whose body.
+## Path, hide, show, gust, look, wear: whose body.
 @export var who: Who = Who.TARGET
 ## Path: the points, one line each, see BodyPath, e.g. "6 up 1.1 away 0.4 rise" and last "40 home".
 ## Prop: what the thing does, one line each, see PropPath, e.g. "-11.5 appear R_hand 0.03 0.12". Its frames count from the hit.
 ## Set: its states, one line each, see SetPath, e.g. "-71>-50 unfold". Its frames count from the hit too.
 ## Camera_move: when the move's marked moments happen, in frames after this cue, e.g. "release 14", "hit 21", see CameraMove.timed.
-## Light, dim: how many frames it takes to come, stays and takes to go: "in 1", "hold 3", "out 12", see StageCueConfig.times_of.
+## Light, dim, wear: how many frames it takes to come, stays and takes to go: "in 1", "hold 3", "out 12", see StageCueConfig.times_of.
 @export var path: PackedStringArray
-## Speed, gust, impact (the black and white drawing on a normal move's main hit): how many frames it lasts.
+## Speed, gust, look, jolt, impact (the black and white drawing on a normal move's main hit): how many frames it lasts.
 ## Hitstop: how many frames instead of the tier's own (0 = the tier's).
 @export var frames: int
 

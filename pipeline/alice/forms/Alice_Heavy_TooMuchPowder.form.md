@@ -1,66 +1,82 @@
 # Move form: Alice_Heavy_TooMuchPowder
 
-Frames are 60 a second and frame 0 is the main hit. The words allowed in each row are in `tools/anim/check_form.py`; the rows are explained in
-`docs/research/animation/results/G08-description-to-animation.md`, section 6.
+Rewritten on 2026-12-24 after the owner's words (`pipeline/alice/moves-owner.md`, under the heavy): the camera shows her
+face, the pause is the joke, the blast is far too big, and she ends with soot on her face, a crooked hat and a big smile.
+Longer than the 4 seconds of a normal heavy, on purpose: the joke needs its beats.
+
+Frames are 60 a second and frame 0 is the main hit. Rows and words: `.claude/skills/animate-moves/references/form-lists.md`.
 
 ```form
 MOVE: Alice_Heavy_TooMuchPowder
 HERO: alice (no weapon)
 KIND: heavy
 TARGET: enemy line (main target in the middle; the others copy the E rows 2 to 6 frames later)
-SENTENCE: She grows a huge rattling bomb between her hands, boops it with one finger, and it flies down the lane and explodes far bigger than she planned.
-FEEL: playful, growing danger, then huge
-REFERENCE: Klee's Jumpy Dumpty, Guinaifen and Hook blasts (Star Rail), Naruto Storm impact frames; clips for the body: Stock_Magic_Spell_Casting, Shared_stock_spell_cast
-MUST_READ_AS: the bomb is far too big and unstable; one finger sends it; silence, then a huge blast she enjoys
-MUST_NOT: effort or strain in her body; a throw; the blast starting during the freeze; the blast hiding her final pose
+SENTENCE: She lets a little red dot swell into a bomb bigger than herself, boops it away with one finger, and only when it lands does she see how much powder that was.
+FEEL: relaxed, pleased with herself, then "oh"
+REFERENCE: Klee's Jumpy Dumpty, Guinaifen and Hook blasts (Star Rail), Naruto Storm impact frames; the soot gag of any cartoon bomb
+MUST_READ_AS: the bomb is far too big and one finger sends it; one silent "oh" before the blast; soot, crooked hat and an innocent smile
+MUST_NOT: effort or waving arms; her face hidden from the camera; a white fog instead of a blast; smoke over the last smile
 WEAPON: none
-COLOUR: crimson and gold; white and black only in the impact frame; dark slate smoke
-A | -142>-134 | ready   | none       | none    | upright | none   | planted | ease  | faces the enemy, hands loose |
-A | -134>-58  | cast    | both_hands | up      | upright | back   | planted | ease  | hands meet at the chest, elbows up, then are pushed apart as the bomb grows | Stock_Magic_Spell_Casting, arms from a recipe
-A | -58>-42   | gather  | R_finger   | back    | upright | slight | planted | build | left hand steadies the bomb, right hand draws back, one finger out | recipe
-A | -42>-27   | wait    | R_finger   | none    | upright | slight | planted | drift | finger hangs in the air, bomb wobbles | recipe, held
-A | -27>-23   | strike  | R_finger   | forward | upright | lean   | planted | burst | leans in and boops it, only the wrist and elbow move | recipe
-A | -23>-13   | follow  | R_hand     | up      | upright | slight | planted | brake | finger stays out, then points up | recipe
-A | -13>30    | hold    | none       | none    | upright | none   | planted | drift | still and pleased; the blast wind hits her at 6 | recipe, held
-A | 30>62     | gesture | R_hand     | up      | upright | back   | planted | ease  | back of the right hand shades her eyes, chin up | recipe
-A | 62>88     | settle  | R_hand     | down    | upright | none   | planted | ease  | hand comes down, weight back on one hip |
-E | -142>-84 | stand   | in its idle
-E | -84>-56 | notice  | looks up at the bomb as it swells
-E | -56>-46 | stand   | half a step of weight goes back
-E | -46>0   | brace   | arms up, leans away from the bomb
-E | 0>30    | skid    | folds deeply at the waist, thrown back, feet scrape the floor
-E | 30>62   | stagger | drops into a low recoil pose, one hand near the floor
-E | 62>88   | recover | stands up and returns to its place
-C | -24 | R_finger | bomb | release | 0.00 | none | 0 | small gold ring at the fingertip, 8 frames | tiny boop, then a hiss and deep whoosh
-C | 0 | bomb | body | hit | 0.00 | L3 | 10 | IMPACT_DRAWING for the whole freeze, speed lines inward; blast starts on the first frame after it | silence in the freeze, then crack + deep boom + long tail
-G | -142 | 0.0 | 6.3 | 0.0 | 0.0
-G | 0   | 0.0 | 6.3 | 0.0 | 0.0
-G | 30  | 0.0 | 8.8 | 0.0 | 0.0
-G | 62  | 0.0 | 8.9 | 0.0 | 0.0
-G | 88  | 0.0 | 6.3 | 0.0 | 0.0
-F | -142>-98 | half_smile | prop   | looks down at the spark
-F | -98>-24  | wide_smile | prop   | chin follows the bomb as it grows
-F | -24>30   | wide_smile | target | level
-F | 30>88    | grin       | target | tilts 8 degrees to her left
-H | -142>-134 | relaxed | relaxed
-H | -134>-58  | cup     | cup
-H | -58>0     | point   | open
-H | 0>88      | flat    | relaxed
-P | -130>-98 | bomb | appear | between_hands | 0.05 > 0.10 m | crimson dot, light curls into it
-P | -98>-58  | bomb | grow   | between_hands | 0.10 > 0.90 m | in 3 jumps, not evenly; gold belts, rings turn
-P | -58>-24  | bomb | rattle | between_hands | 0.90 m        | shakes 0.01 > 0.04 m, floats free of her hands
-P | -24>0    | bomb | fly    | low_arc       | 0.90 m        | rises 0.4 m, rolls once, squashed along the path
-P | 0>2      | bomb | burst  | on_target     | 0.90 > 0 m    | gone behind the first flash
-V | -130>-24 | charge_gather crimson L | BODY  | the bomb           | plus white steam jets every 8 frames, orange sparks
-V | -24>20   | bolt_small crimson L            | DEEP  | behind the bomb    | 2.0 m long, scorched wind, ash and cinders on the floor
-V | 0>48     | blast crimson XL     | BODY  | under the target   | 3.6 m wide, ball shape, mushroom in 3 layers, rises to 4.5 m
-V | 2>30     | shock_floor light XL  | CORE  | floor at the target | 3 hex rings, start 6 frames apart, up to 6 m
-V | 6>80     | embers fire XL                 | SMOKE | blast centre       | smoke too, thins from 40, clear of her face
-M | -142>-44 | low_wide | push   | slow, camera rolls to 3 degrees | she is in front, enemies behind
-M | -24>-12  | wide     | whip   | 12 frames, roll back to 0       | whole impact zone in frame
-M | 0>24     | wide     | shake  | kill strength, dies out in 24   | starts after the freeze
-M | 36>76    | neutral  | return | smooth pull back                | battle view, she is clear of smoke
-W | 0>30 | bomb light | crimson light on floor and bodies, fades out
-D | 6>40  | hat brim, hair, coat | pushed back by the blast, then two swings
-D | 62>86 | sleeves, coat | one soft swing
+COLOUR: crimson and gold; white and black only in the impact drawing; dark slate smoke
+A | -208>-178 | gather | L_hand   | up      | upright | back  | planted | ease  | left palm turns up beside her waist, a red dot floats over it; right hand hangs loose by her side | recipe
+A | -178>-118 | hold   | none     | none    | upright | back  | planted | drift | the left palm stays open while she looks up at the thing it has become; right hand loose by her side | recipe
+A | -118>-88  | wait   | L_finger | none    | upright | none  | planted | drift | one left finger comes up in front of the bomb; right hand loose by her side | recipe
+A | -88>-84   | strike | L_finger | forward | upright | none  | planted | burst | the left finger pokes the bomb, the arm hardly moves; right hand loose by her side | recipe
+A | -84>-72   | follow | L_hand   | down    | upright | none  | planted | brake | the finger stays out where the bomb was; right hand loose by her side | recipe
+A | -72>-12   | settle | body     | none    | upright | none  | planted | ease  | her hand goes back to her hip, she looks after the bomb |
+A | -12>40    | ready  | none     | none    | upright | none  | planted | drift | hand on her hip, waits for it to land, stands and stares |
+A | 40>80     | hold   | none     | none    | upright | back  | planted | drift | leans back in the blast wind; right hand hangs loose by her side; left hand hangs loose by her side | recipe
+A | 80>132    | settle | body     | none    | upright | none  | planted | ease  | hand on her hip again, as if nothing had happened |
+A | 132>192   | ready  | none     | none    | upright | none  | planted | drift | stands there and smiles |
+E | -208>-48 | stand   | in its idle
+E | -48>-18  | notice  | looks up at the bomb that comes closer
+E | -18>0    | stand   | stares at it, does not move
+E | 0>20     | launch  | torn off the floor by the blast
+E | 20>50    | fly     | thrown far back, turning over
+E | 50>164   | lie     | flat on its back, smoking, still down when the view comes back
+E | 164>192  | recover | gets up, shaken
+C | -84 | L_finger | bomb | release | 0.00 | none | 0  | nothing: the tiniest touch | tiny boop, almost no sound
+C | 0   | bomb     | body | hit     | 0.00 | L3   | 10 | IMPACT_DRAWING for the whole freeze; the blast starts on the first frame after it | silent in the freeze, then crack, deep boom, long tail
+G | -206 | 0.0 | 6.3  | 0.0 | 0.0
+G | 0    | 0.0 | 6.3  | 0.0 | 0.0
+G | 20   | 0.0 | 11.5 | 6.2 | 0.0
+G | 50   | 0.0 | 14.5 | 0.0 | 0.0
+G | 90   | 0.0 | 14.5 | 0.0 | 0.0
+G | 150  | 0.0 | 6.8  | 0.0 | 0.0
+G | 192  | 0.0 | 6.3  | 0.0 | 0.0
+F | -208>-126 | half_smile | prop   | looks down at the dot, then chin follows the bomb
+F | -126>-60  | wide_smile | prop   | chin follows the bomb as it swells
+F | -60>-30   | half_smile | target | small and proud, tilts 6 degrees to her right
+F | -30>46    | surprised  | target | level
+F | 46>76     | pain       | target | level, one eye shut in the wind
+F | 76>110    | neutral    | camera | level
+F | 78>92     | blink      | camera | level
+F | 94>108    | blink      | camera | level
+F | 110>192   | innocent   | camera | tilts 8 degrees to her left
+H | -208>-178 | relaxed | cup
+H | -178>-118 | relaxed | open
+H | -118>-72  | relaxed | point
+H | -72>192   | relaxed | relaxed
+P | -206>-188 | bomb | appear | L_hand      | 0.05 > 0.14 m | a red dot, light curls into it
+P | -176>-168 | bomb | grow   | L_hand      | 0.14 > 0.32 m | first jump
+P | -168>-146 | bomb | rattle | L_hand      | 0.32 m        | a moment of calm
+P | -146>-138 | bomb | grow   | beside_hero | 0.32 > 1.20 m | second jump, out of her hand
+P | -138>-124 | bomb | rattle | beside_hero | 1.20 m        | belts strain
+P | -124>-116 | bomb | grow   | beside_hero | 1.20 > 2.30 m | third jump, taller than she is
+P | -116>-84  | bomb | rattle | beside_hero | 2.30 m        | shakes, steams, far too big
+P | -84>0     | bomb | fly    | drift_off   | 2.30 m        | hardly moves at first, then faster and faster
+P | 0>2       | bomb | burst  | on_target   | 2.30 > 0 m    | gone behind the first flash
+V | 0>160     | mega_blast fire XL     | BODY  | under the target | swallows the arena, mushroom, rings, wave of dust, burning rain
+V | 42>100    | soot_cloud fire M      | SMOKE | the hero         | the smoke of the blast rushes over her and drifts off her face before the smile
+M | -208>-160 | face     | cut  | she and the dot            | from the front, slightly low, waist to hat
+M | -160>-128 | low_wide | pull | steps back in front of her | her and the bomb beside her, all of it
+M | -60>0     | face     | cut  | still                      | close-up from the front, her face
+M | 0>46      | wide     | cut  | shakes with the blast      | the whole arena, the blast and her small in front of it
+M | 46>164    | face     | cut  | close-up, creeps closer    | her face alone, soot and hat
+M | 164>192   | neutral  | return | smooth                   | battle view
+W | 0>60  | bomb light | strong crimson light on floor and bodies, fades out
+W | 0>110 | jolt       | strong: floor and lamps jump, and once more
+D | 44>68 | hair, hat brim, coat, sleeves | blown flat by the blast wave
+D | 40>192 | soot | on cheeks, nose and forehead
+D | 42>192 | hat | sits crooked
 ```

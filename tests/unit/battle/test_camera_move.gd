@@ -464,3 +464,15 @@ func test_the_ultimate_zoom_waits_while_a_move_has_the_camera() -> void:
 	assert_float(dir.final_pose().fov).is_less(dir.base_pose().fov)
 	dir.play_move(dir.rig.move(&"ult_face"), made[2], null, made[3])
 	assert_float(dir.final_pose().fov).is_equal_approx(dir.base_pose().fov, 0.001)
+
+
+## A reaction shot: "there 0" cuts to its first key, "there 12" glides there in 12 frames.
+func test_there_says_how_long_the_way_in_takes() -> void:
+	var m := CameraMove.new()
+	m.fps = FPS
+	m.keys.assign([_key(10, -1.0, 0.5), _key(30, -0.9, 0.5)])
+	m.marks = {&"there": 10}
+	var problems := PackedStringArray()
+	assert_int(m.timed(CameraMove.times_of(PackedStringArray(["there 0"]), problems)).keys[0].frame).is_equal(0)
+	assert_int(m.timed(CameraMove.times_of(PackedStringArray(["there 12"]), problems)).keys[0].frame).is_equal(12)
+	assert_array(Array(problems)).is_empty()

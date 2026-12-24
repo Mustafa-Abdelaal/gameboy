@@ -95,7 +95,7 @@ static func skin_cue_problems(skins: Array, faces: Array, owners: Dictionary, pr
 				var where := "skin %s: timeline %s, frame %d" % [skin.id, timeline.id, cue.frame]
 				if cue.kind == &"face" and (face == null or face.library == null):
 					noted["skin %s: timeline %s has face cues, but this character's face cannot move, so they do nothing" % [skin.id, timeline.id]] = true
-				elif cue.kind == &"face" and face.expression_for(cue.name) == &"":
+				elif cue.kind == &"face" and not face.can_show(cue.name):
 					out.append("%s: this face has no expression '%s'. It has: %s" % [where, cue.name, face.known_words()])
 				elif cue.kind == &"prop":
 					for owner: StringName in owners.get(skin.id, []):

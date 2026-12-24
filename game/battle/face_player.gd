@@ -14,6 +14,7 @@ extends Node
 
 const DATA_PATH := "res://content/presentation/face_expressions.tres"
 const EXPRESSION_PLAYER := "FaceExpressionPlayer"
+const BLINK := &"blink"
 const BLINK_PLAYER := "FaceBlinkPlayer"
 
 var _set: FaceSet
@@ -83,13 +84,26 @@ func on_moment(moment: StringName) -> void:
 
 
 ## A `face` cue: this expression (its own name or a word of FaceSet.words) from now on. False when the face
-## has none for it; then nothing changes.
+## has none for it; then nothing changes. BLINK is one slow blink, now, on top of the face that is there.
 func hold(word: StringName) -> bool:
+	if word == BLINK:
+		return _blink_slowly()
 	var id := _set.expression_for(word) if _set != null else &""
 	if id == &"":
 		return false
 	set_expression(id)
 	_held = true
+	_blink_left = maxf(_blink_left, _set.blink_min_seconds)  # no chance blink into the first moment of a chosen face
+	return true
+
+
+func _blink_slowly() -> bool:
+	if _set == null or _set.blink_clip == &"":
+		return false
+	_blink.stop()
+	_blink.play(_set.blink_clip, -1, _set.library.get_animation(_set.blink_clip).length / _set.slow_blink_seconds)
+	_blink.advance(0.0)
+	_blink_left = maxf(_next_blink_wait(), _set.blink_min_seconds)
 	return true
 
 
@@ -113,6 +127,11 @@ func set_expression(id: StringName, instant := false) -> void:
 	_expression.playback_default_blend_time = 0.0 if instant else _set.blend_seconds
 	_expression.play(id)
 	_hold_left = float(_set.hold_seconds.get(id, -1.0))
+
+
+## Word of a move form -> the expression that shows it on this face, for tools/anim/watch_move.py.
+func words() -> Dictionary[StringName, StringName]:
+	return _set.words
 
 
 ## The expression playing now.

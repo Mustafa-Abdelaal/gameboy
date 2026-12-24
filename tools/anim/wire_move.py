@@ -38,8 +38,13 @@ BEAT_COLOURS = ("0.35, 0.5, 0.9", "0.2, 0.75, 0.85", "1, 0.95, 0.5", "0.95, 0.6,
 # Words of a W row: a colour of fx_picks.tres plus "light", or these for a dimming -> share of the arena's light taken away.
 DIMS = ((r"\b(very dark|black|night)\b", 0.65), (r"\b(dim|dims|dimmed|dimming|dark|darker|darkens)\b", 0.45))
 STRENGTHS = ((r"\b(weak|soft|faint|slight)\b", 0.6), (r"\b(strong|hard|bright|big)\b", 1.4))
+# Words of a W row that shakes the whole arena, and the camera with it: "0>50 | jolt | strong, the second kick after 0.4 s"
+JOLT = re.compile(r"\bjolts?\b", re.I)
 # Words of a D row -> wind on the hero's cloth: (words, name, strength, most timeline frames). The springs do the swinging after it.
 GUSTS = ((r"pushed back|blown|blast|gust|pressed", "away", 1.0, 12), (r"swing|settle|sway", "toward", 0.35, 8), (r"lift|rise|float|updraft", "up", 0.8, 14))
+# Words of a D row -> what the hero wears for the time of the row (TimelineCue.WORN)
+WORN = ((r"\bsoot|\bsooty|\bsmudge", "soot"), (r"\bcrooked|\baskew", "crooked_hat"))
+WORN_IN, WORN_OUT = 2, 12    # timeline frames it takes to come, and at most to go
 LIGHT_IN = 2        # frames a light or a dimming takes to come (stage_cues.tres fade_min_frames)
 
 # The reaction an E row asks for, by its verb. Verbs not here are the game's own hit reaction or nothing.
@@ -140,6 +145,17 @@ def strength(words, usual):
     return next((usual * share for pattern, share in STRENGTHS if re.search(pattern, words, re.I)), usual)
 
 
+def worn_by(row):
+    """What the hero wears while a D row lasts: (name, cue lines), gone at its last frame, or None."""
+    name = next((name for pattern, name in WORN if re.search(pattern, " ".join(row[1:3]), re.I)), None)
+    if not name:
+        return None
+    a, b = span(row)
+    long = half(b) - half(a)
+    out = max(min(long // 3, WORN_OUT), WORN_IN)
+    return name, ["in %d" % WORN_IN, "hold %d" % max(long - WORN_IN - out, 0), "out %d" % out]
+
+
 def surroundings(row, palettes, after):
     """A W row -> (cue fields or None, what it does). `after` = the timeline frame the impact drawing ends."""
     a, b = span(row)
@@ -149,6 +165,8 @@ def surroundings(row, palettes, after):
     colour = next((p for text in (asked, words) for p in palettes if re.search(r"\b%s\b[\w -]*\b(light|glow)" % p, text, re.I)), None)
     share = next((s for pattern, s in DIMS if re.search(pattern, words, re.I)), None)
     long = half(b) - max(half(a), after if a >= 0 else half(a))
+    if JOLT.search(words) and a >= 0:    # it waits for the impact drawing itself
+        return dict(frame=half(a), what="jolt", amount=strength(words, 1.0), frames=max(long, 1)), "the arena and the camera shake for %d frames" % max(long, 1)
     if (not colour and not share) or long < 2 * LIGHT_IN:
         return None, "surroundings: %s" % row[1]
     more = dict(frame=half(a), what="light" if colour else "dim", path=["in %d" % LIGHT_IN])
@@ -161,6 +179,33 @@ def surroundings(row, palettes, after):
         more.update(amount=strength(asked, share))
         more["path"] += ["hold %d" % (long - LIGHT_IN - back), "out %d" % back]
     return more, "%s (%s)" % ("%s light" % colour if colour else "dim", ", ".join(more["path"]))
+
+
+def looks_at_camera(rows, shots):
+    """When the hero turns the head to the player: the F rows with gaze `camera`, inside the form's own face shots (from
+    camera_pick). A head that turns to a camera behind the back would only look broken. -> [(first, last form frame)]"""
+    out = []
+    moving = [m for m in rows["M"] if m[2] not in ("shake", "still")]
+    for s in shots:
+        m = rows["M"][s["row"]]
+        if m[1] != "face":
+            continue
+        a, b = span(m)
+        b = next((span(n)[0] for n in moving if span(n)[0] > a), b)
+        seen = [span(r) for r in rows["F"] if r[2] == "camera" and span(r)[0] < b and span(r)[1] > a]
+        if seen:
+            out.append((max(a, min(x for x, _ in seen)), min(b, max(y for _, y in seen))))
+    return out
+
+
+def noticed(row, props):
+    """What an E row `notice` looks at: the prop it names, else the only prop in the picture then, else nothing (= the hero)."""
+    a, b = span(row)
+    words = " ".join(row[2:]).lower()
+    names = {p[1] for p in props}
+    named = [n for n in names if re.search(r"\b%s\b" % re.escape(n.lower().split("_")[-1]), words)]
+    there = {p[1] for p in props if span(p)[0] < b}
+    return named[0] if len(named) == 1 else there.pop() if len(there) == 1 and not re.search(r"\bhero\b", words) else ""
 
 
 def body_path(G, column, height, sign_words, least, hidden, lim, lane_end):
@@ -344,7 +389,11 @@ def build(cid, moment, head, rows, old_text):
             table.add("E", i, WRITTEN, "timeline: the enemy's path at %d" % foe_frame)
         if verb in ("sway", "duck", "hop_back"):
             table.add("E", i, NOT_YET, "the dodge pose%s" % (" (%s)" % named[1] if named else ""))
-        elif verb in ("notice", "unaware", "receive", "power_up"):
+        elif verb == "notice":
+            seen = noticed(r, rows["P"])
+            table.add("E", i, WRITTEN, "timeline: %s, the enemy looks at %s" % (
+                cue(half(a), "look", 0 if a < 0 else 3, name=seen, frames=max(half(b) - half(a), 1)), seen or "the hero"))
+        elif verb in ("unaware", "receive", "power_up"):
             table.add("E", i, NOT_YET, "the game has no cue for this acting (%s)" % verb)
         elif not react and not moving:
             if named:
@@ -407,6 +456,10 @@ def build(cid, moment, head, rows, old_text):
     shot = camera_pick.pick(kind, thrown, rows)
     if shot["name"] and not ally:
         cue(shot["frame"], "camera_move", 0, name=shot["name"], path=shot["times"])
+    own = {} if ally else {s["row"]: s for s in shot["shots"]}
+    for s in own.values():
+        # a cut on the hit comes one frame early, so the damage number is placed for the new view
+        cue(s["frame"] - (s["frame"] == 0 and rows["M"][s["row"]][2] == "cut"), "camera_move", 0, name=s["name"], path=s["times"])
     for i, m in enumerate(rows["M"]):
         f, how = span(m)[0], m[2]
         if how == "return":
@@ -417,10 +470,12 @@ def build(cid, moment, head, rows, old_text):
             table.add("M", i, NOT_NEEDED, "the camera stands still by itself")
         elif ally and how in ("push", "follow"):
             table.add("M", i, NOT_NEEDED, "a buff on an ally gets no camera move")
+        elif i in own:
+            table.add("M", i, WRITTEN, "timeline: camera_move at %d, %s (%s)" % (own[i]["frame"], own[i]["name"], "a cut" if how == "cut" else own[i]["times"][0]))
         elif i in shot["rows"] and shot["rows"][i] is None:
             table.add("M", i, WRITTEN, "timeline: camera_move at %d, %s (%s)" % (shot["frame"], shot["name"], ", ".join(shot["times"])))
         else:
-            table.add("M", i, NOT_YET, "camera: %s" % shot["rows"].get(i, "%s %s (a normal move has no cuts)" % (m[1], how)))
+            table.add("M", i, NOT_YET, "camera: %s" % shot["rows"].get(i, "%s %s" % (m[1], how)))
 
     # face, hands, props, surroundings, time, loose parts
     for i, r in enumerate(rows["F"]):
@@ -428,6 +483,8 @@ def build(cid, moment, head, rows, old_text):
             table.add("F", i, WRITTEN, "timeline: %s %s" % (cue(half(span(r)[0]), "face", 0, name=r[1]), r[1]))
         else:
             table.add("F", i, NOT_YET, "face %s" % r[1])
+    for a, b in looks_at_camera(rows, own.values()):
+        cue(half(a), "look", 0 if a < 0 else 3, name="camera", who=1, frames=max(half(b) - half(a), 1))
     for i, _ in enumerate(rows["H"]):
         table.add("H", i, NOT_NEEDED, "hand shapes belong to the animation (plan puts them in a recipe), not the timeline")
     props = {}
@@ -461,6 +518,10 @@ def build(cid, moment, head, rows, old_text):
             table.add("T", i, NOT_YET, "speed '%s' for %d frames: not a number inside the limits of body_cues.tres" % (r[1], frames))
     for i, r in enumerate(rows["D"]):
         a, b = span(r)
+        worn = worn_by(r)
+        if worn:
+            table.add("D", i, WRITTEN, "timeline: %s, %s (%s)" % (cue(half(a), "wear", 0 if a < 0 else 3, name=worn[0], path=worn[1], who=1), worn[0], ", ".join(worn[1])))
+            continue
         wind = next((g for g in GUSTS if re.search(g[0], r[2], re.I)), None)
         if wind:
             at = max(half(a), after) if a >= 0 else half(a)

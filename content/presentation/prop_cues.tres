@@ -18,10 +18,16 @@ around_share = 0.55
 floor_height = 0.05
 behind_distance = 0.7
 behind_height = 1.2
+beside_gap = 0.35
+beside_height = 0.2
 arc_heights = Dictionary[StringName, float]({
 &"straight": 0.0,
 &"low_arc": 0.25,
-&"high_arc": 1.0
+&"high_arc": 1.0,
+&"drift_off": 0.35
+})
+flight_curves = Dictionary[StringName, float]({
+&"drift_off": 3.0
 })
 spin_turns = Dictionary[StringName, float]({
 &"appear": 1.0,

@@ -637,6 +637,7 @@ func begin_takeover(hero: CombatantView, skin: SkinData = null) -> void:
 		return
 	var data := takeover_data(skin)
 	_taken_over = true
+	_hide_banner(true)  # the hero's own name card says it; the small label would lie over the picture
 	hide_hud()
 	_hub.set_ducked(true)
 	_takeover.enter(hero, data, lighting)

@@ -31,6 +31,7 @@ words = Dictionary[StringName, StringName]({
 &"cold": &"focused",
 &"grin": &"smile",
 &"half_smile": &"smile",
+&"innocent": &"smile",
 &"pain": &"hurt",
 &"wide_smile": &"smile"
 })
@@ -57,15 +58,17 @@ blend_seconds = 0.08
 blink_clip = &"blink"
 blink_min_seconds = 2.0
 blink_max_seconds = 5.0
+slow_blink_seconds = 0.26
 blink_in = Array[StringName]([&"neutral", &"half_smile"])
 words = Dictionary[StringName, StringName]({
 &"cold": &"smug",
 &"focused": &"neutral",
 &"grin": &"big_grin",
+&"innocent": &"innocent_smile",
 &"pain": &"hurt",
 &"wide_smile": &"delighted"
 })
-eyes_shut = Array[StringName]([&"eyes_shut_happy", &"hurt"])
+eyes_shut = Array[StringName]([&"eyes_shut_happy", &"innocent_smile", &"hurt"])
 
 [resource]
 script = ExtResource("1")

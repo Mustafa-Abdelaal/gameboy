@@ -3,6 +3,9 @@ extends SceneTree
 ## The scene that uses them, with colours and movement: content/presentation/stage_sets/storybook.tscn.
 ## Run after a change of shape: tools/godot.sh headless -s res://tools/fx/make_storybook_meshes.gd
 ##
+## It is built in parts by one number, `unfold` (0 to 1): 0 to 0.45 the castle, to 0.76 the clockwork, the border pages
+## and the figures in the sky, to 1 the rest. A close-up can so be made of one part while the others are not there yet.
+##
 ## The arena stands around the enemies: its middle is between them, +Z points to the hero, metres. Everything is a flat
 ## card: an outline, a tone (a number in the material's list) and a depth before its panel. Every card is cut along
 ## the same cracks, so the arena can break into pieces. What each vertex carries is written in the shader
@@ -13,6 +16,11 @@ enum { CREAM, CREAM_DARK, CRIMSON, CRIMSON_DARK, GOLD, GOLD_DARK, SILVER, SLATE,
 const DOME := 17.0          # metres from the middle to the sky
 const DOME_AT := Vector3(0, 0, 2.5)
 const NEVER := 1.5          # a crack that only shows when everything breaks
+const HERO_AT := 11.5       # metres from the middle to the hero: the floor turns over from her feet on
+# How a part comes, written into `_fold` as -(way * 100 + metres).
+const RISES := 0.0          # slides up out of the page, so many metres
+const DROPS := 100.0        # falls into its place from so many metres above
+const OPENS := 200.0        # grows out of the point `_anchor`
 
 var _rng := RandomNumberGenerator.new()
 var _v := PackedVector3Array()
@@ -26,7 +34,8 @@ var _fold := 0.0
 var _high := 1.0
 var _cells: Array[Dictionary] = []  # {shape: PackedVector2Array, middle: Vector2, number: float}
 var _gear := Vector3.ZERO       # middle and speed of the gear being drawn
-var _count := 0
+var _anchor := Vector3.ZERO     # the point a part opens from, on the panel
+var _order := 0.0               # when a glowing line lights up after its panel stands, 0 first, 1 last
 
 
 func _initialize() -> void:
@@ -38,6 +47,8 @@ func _initialize() -> void:
 	_save("storybook_walls")
 	_sky()
 	_save("storybook_sky")
+	_streams()
+	_tube("storybook_tube")
 	print("make_storybook_meshes: RESULT ok")
 	quit()
 
@@ -51,7 +62,7 @@ func _floor() -> void:
 	var table := _circle(DOME + 0.5, 40)
 	_cut(Rect2(-18, -18, 36, 36), 100)
 	for cell in _cells:
-		cell["delay"] = clampf(cell["middle"].length() / DOME, 0.0, 1.0) * 0.55
+		cell["delay"] = clampf(cell["middle"].distance_to(Vector2(0, -HERO_AT)) / (DOME + HERO_AT), 0.0, 1.0) * 0.8
 	_card(table, NAVY, 0.0)
 	for r: float in [16.2, 15.6]:
 		_hoop(Vector2.ZERO, r, 0.05, GOLD_DARK, 0.004, 48)
@@ -103,36 +114,36 @@ func _floor() -> void:
 # --- The walls ----------------------------------------------------------------------------------
 
 func _walls() -> void:
-	# Low in front, the great border planes behind them, the castle and the far hills over everything.
-	for side: float in [-1.0, 1.0]:
-		_panel(30.0 * side, 14.0, 0.5, 2.2, 0.0, 4.0)
-		_clouds(2.9, 0.9, 2)
-		_panel(58.0 * side, 9.2, 0.42, 5.4, 2.6, 5.0)
-		_plane(3.4, 5.4, 0 if side < 0.0 else 1)
-		_panel(92.0 * side, 8.0, 0.36, 6.2, 3.0, 6.0)
-		_plane(3.7, 6.2, 2 if side < 0.0 else 3)
-		_panel(127.0 * side, 8.4, 0.3, 7.0, 3.4, 6.0)
-		_plane(3.9, 7.0, 4 if side < 0.0 else 5)
-		_panel(74.0 * side, 7.4, 0.2, 2.9, 0.0, 3.0)
-		_trees(3 if side < 0.0 else 2, side)
-		_panel(110.0 * side, 7.0, 0.16, 3.4, 0.0, 3.0)
-		if side < 0.0:
-			_clockwork()
-		else:
-			_trees(3, side)
-		_panel(143.0 * side, 7.3, 0.12, 3.0, 0.0, 3.0)
-		_clouds(2.4, 0.9, 1)
-		_panel(108.0 * side, 11.8, 0.5, 8.6, 4.0, 6.0)
-		_hills(7.0, 8.6, side)
-		_panel(68.0 * side, 12.4, 0.52, 7.0, 0.0, 6.0)
-		_hills(7.0, 7.0, -side)
-	_panel(180.0, 6.9, 0.1, 3.6, 0.0, 5.0)
+	# First the castle, tower after tower.
+	_panel(180.0, 6.9, 0.0, 3.6, 0.0, 5.0)
 	_gatehouse()
-	_panel(180.0, 8.8, 0.28, 8.8, 4.2, 9.0)
+	_panel(180.0, 8.8, 0.05, 8.8, 0.0, 9.0)
 	_castle()
-	_panel(180.0, 11.0, 0.46, 11.2, 5.2, 8.0)
+	_panel(180.0, 11.0, 0.3, 11.2, 0.0, 8.0)
 	_spires()
-	_panel(180.0, 13.0, 0.54, 7.0, 0.0, 6.0)
+	# Then the clockwork, and the great border pages that unfold behind it.
+	_panel(-108.0, 6.7, 0.46, 5.4, 0.0, 5.0)
+	_clockwork()
+	for page: Array in [[-127.0, 8.4, 0.55, 7.0, 3.4, 3.9, 4], [-101.0, 8.6, 0.5, 6.2, 3.0, 3.7, 2], [-76.0, 9.0, 0.6, 5.4, 2.6, 3.4, 0],
+			[127.0, 8.4, 0.52, 7.0, 3.4, 3.9, 5], [101.0, 8.3, 0.57, 6.2, 3.0, 3.7, 3], [76.0, 9.0, 0.62, 5.4, 2.6, 3.4, 1]]:
+		_panel(page[0], page[1], page[2], page[3], page[4], 6.0)
+		_plane(page[5], page[3], page[6])
+	# The rest: low things in front, the far hills over everything.
+	for side: float in [-1.0, 1.0]:
+		_panel(30.0 * side, 14.0, 0.89, 2.2, 0.0, 4.0)
+		_clouds(2.9, 0.9, 2)
+		_panel(66.0 * side, 7.6, 0.84, 2.9, 0.0, 3.0)
+		_trees(3 if side < 0.0 else 2, side)
+		if side > 0.0:
+			_panel(110.0, 7.0, 0.8, 3.4, 0.0, 3.0)
+			_trees(3, side)
+		_panel(143.0 * side, 7.3, 0.77, 3.0, 0.0, 3.0)
+		_clouds(2.4, 0.9, 1)
+		_panel(108.0 * side, 11.8, 0.82, 8.6, 4.0, 6.0)
+		_hills(7.0, 8.6, side)
+		_panel(68.0 * side, 12.4, 0.86, 7.0, 0.0, 6.0)
+		_hills(7.0, 7.0, -side)
+	_panel(180.0, 13.0, 0.78, 7.0, 0.0, 6.0)
 	_hills(10.0, 7.0, 1.0)
 
 
@@ -140,7 +151,8 @@ func _walls() -> void:
 func _plane(wide: float, high: float, which: int) -> void:
 	var shape := PackedVector2Array([Vector2(-wide / 2, 0), Vector2(wide / 2, 0), Vector2(wide / 2, high * 0.8), Vector2(wide * 0.3, high * 0.92),
 			Vector2(0, high), Vector2(-wide * 0.3, high * 0.92), Vector2(-wide / 2, high * 0.8)])
-	_card(_moved(shape, Vector2(0.14, -0.1)), INK, -0.05)
+	_card(_moved(shape, Vector2(0.14, -0.1)), INK, -0.2)
+	_rim(shape, -0.18, 0.0, GOLD_DARK)
 	_card(shape, GOLD, 0.0)
 	_card(_inset(shape, 0.11), SLATE_DARK, 0.02)
 	_card(_inset(shape, 0.17), SILVER, 0.03)
@@ -162,20 +174,24 @@ func _plane(wide: float, high: float, which: int) -> void:
 				_path(_moved(_turned(_rect(-r * 0.42, -r * 0.42, r * 0.84, r * 0.84), i * PI / 6.0), at), 0.045, ETCH, 0.08)
 		2:
 			for i in 8:
+				_order = i / 8.0
 				var way := Vector2.from_angle(TAU * i / 8.0)
 				_line(at + way * r * 0.25, at + way * r * (0.78 if i % 2 == 0 else 0.55), 0.055, ETCH, 0.08)
 			_hoop(at, r * 0.25, 0.05, ETCH, 0.08, 16)
 	for i in 12:
+		_order = i / 12.0
 		var way := Vector2.from_angle(TAU * i / 12.0)
 		_line(at + way * r * 1.08, at + way * r * (1.2 if i % 3 else 1.32), 0.05, ETCH, 0.08)
 	# The constellation: stars joined by lines, below the seal.
 	var last := Vector2.INF
 	for i in 5:
+		_order = 0.4 + 0.15 * i
 		var star := Vector2(lerpf(-0.36, 0.36, i / 4.0) * wide, high * (0.13 + 0.12 * absf(sin(i * 2.1 + which))))
 		if last != Vector2.INF:
 			_line(last, star, 0.03, ETCH, 0.08)
 		_card(_moved(_star(0.2 if i % 2 else 0.14, 0.07, 5), star), STAR, 0.09)
 		last = star
+	_order = 0.0
 	_cracks(shape, 0.02, 0.1)
 
 
@@ -185,62 +201,109 @@ func _castle() -> void:
 		var x := 4.4 - i * 0.98
 		wall.append_array([Vector2(x, 3.8), Vector2(x - 0.5, 3.8), Vector2(x - 0.5, 3.3), Vector2(x - 0.98, 3.3)])
 	wall.append(Vector2(-4.4, 3.3))
+	_fold = -(RISES + 4.2)
+	_rim(wall, -0.5, 0.0, GOLD_DARK)
 	_paper(wall, CREAM, GOLD, 0.0)
 	_card(_rect(-4.25, 0, 8.5, 1.0), CREAM_DARK, 0.05)
 	_line(Vector2(-4.25, 1.0), Vector2(4.25, 1.0), 0.06, GOLD, 0.06)
 	for x: float in [-3.2, -1.9, 1.9, 3.2]:
 		_window(Vector2(x, 1.9), 0.4, 0.8, 0.06)
-	for tower: Array in [[-3.6, 1.7, 5.0, 2.1, 0.12], [3.6, 1.7, 5.4, 2.1, 0.12], [-1.55, 1.3, 5.9, 1.9, 0.2], [1.6, 1.3, 5.5, 1.9, 0.2]]:
+	# One tower after the other, the great one with the clock last.
+	for tower: Array in [[-3.6, 1.7, 5.0, 2.1, 0.7, 0.09], [3.6, 1.7, 5.4, 2.1, 0.7, 0.13], [-1.75, 1.3, 5.9, 1.9, 0.45, 0.17], [1.75, 1.3, 5.5, 1.9, 0.45, 0.21]]:
+		_delay = tower[5]
 		_tower(tower[0], tower[1], tower[2], tower[3], tower[4])
-	# The clock over the gate: a gear that turns.
-	_tower(0.0, 2.3, 5.6, 2.9, 0.3)
+	_delay = 0.27
+	_tower(0.0, 2.3, 5.6, 2.9, 0.95)
 	var at := Vector2(0, 4.5)
-	_card(_moved(_circle(0.98, 28), at), GOLD, 0.42)
-	_card(_moved(_circle(0.86, 28), at), CREAM, 0.44)
-	_wheel(at, 0.66, 10, CRIMSON, 0.05, 0.46)
-	_hoop(at, 0.78, 0.03, ETCH, 0.48, 28)
-	_cracks(_rect(-4.3, 0, 8.6, 8.4), 0.018, 0.52)
-	_card(_moved(_star(0.4, 0.17, 5), at), GOLD, 0.5)
+	_open_at(at.x, at.y, 1.0, 0.35)
+	_rim(_moved(_circle(0.98, 28), at), 0.95, 1.12, GOLD_DARK)
+	_card(_moved(_circle(0.98, 28), at), GOLD, 1.12)
+	_card(_moved(_circle(0.86, 28), at), CREAM, 1.14)
+	_wheel(at, 0.66, 10, CRIMSON, 0.05, 1.16)
+	_hoop(at, 0.78, 0.03, ETCH, 1.18, 28)
+	_card(_moved(_star(0.4, 0.17, 5), at), GOLD, 1.3)
+	_delay = 0.05
+	_fold = -(RISES + 4.2)
+	_cracks(wall, 0.018, 0.1)
 
 
 func _gatehouse() -> void:
 	for x: float in [-3.9, 3.9]:
 		var fence := PackedVector2Array([Vector2(x - 1.5, 0), Vector2(x + 1.5, 0), Vector2(x + 1.5, 1.1), Vector2(x + 0.75, 1.5), Vector2(x, 1.1), Vector2(x - 0.75, 1.5), Vector2(x - 1.5, 1.1)])
+		_rim(fence, -0.12, 0.0, SLATE_DARK)
 		_paper(fence, SLATE, SILVER, 0.0)
 		_line(Vector2(x - 1.3, 0.55), Vector2(x + 1.3, 0.55), 0.05, ETCH, 0.06)
-	for x: float in [-1.95, 1.95]:
-		_tower(x, 1.05, 2.2, 1.35, 0.1)
 	var arch := PackedVector2Array([Vector2(-1.5, 0), Vector2(-1.0, 0)])
 	for i in 9:
 		arch.append(Vector2.from_angle(PI - PI * i / 8.0) * 1.0 + Vector2(0, 1.1))
 	arch.append_array([Vector2(1.0, 0), Vector2(1.5, 0), Vector2(1.5, 2.5), Vector2(0, 3.0), Vector2(-1.5, 2.5)])
+	_rim(arch, -0.4, 0.0, CRIMSON_DARK)
 	_paper(arch, CRIMSON, GOLD, 0.0)
 	_card(_moved(_star(0.26, 0.11, 5), Vector2(0, 2.5)), STAR, 0.08)
+	for x: float in [-1.95, 1.95]:
+		_delay = 0.02 if x < 0.0 else 0.05
+		_tower(x, 1.05, 2.2, 1.35, 0.35)
 
 
 func _spires() -> void:
+	var delays := [0.34, 0.3, 0.32, 0.27, 0.29]
 	for spire: Array in [[0.0, 1.7, 8.3, 2.9, 0.3], [-2.6, 1.3, 6.6, 2.4, 0.2], [2.7, 1.3, 7.2, 2.4, 0.2], [-4.6, 1.1, 5.2, 2.0, 0.1], [4.7, 1.1, 4.9, 2.0, 0.1]]:
 		var x: float = spire[0]
 		var w: float = spire[1]
+		_delay = delays.pop_front()
+		_fold = -(RISES + spire[2] + 0.5)
 		var body := _rect(x - w / 2, 0, w, spire[2])
+		_rim(body, spire[4] - w * 0.5, spire[4], SLATE_DARK)
 		_paper(body, SLATE, SILVER, spire[4])
 		_card(_rect(x + w * 0.1, 0.05, w * 0.34, spire[2] - 0.1), SLATE_DARK, spire[4] + 0.05)
-		_roof(x, w, spire[2], spire[3], CRIMSON_DARK, CRIMSON, spire[4] + 0.06)
 		_window(Vector2(x - w * 0.12, spire[2] - 1.1), 0.26, 0.6, spire[4] + 0.07)
+		_roof(x, w, spire[2], spire[3], CRIMSON_DARK, CRIMSON, spire[4] + 0.06, w * 0.7)
 
 
+## A tower like a folded paper box: it slides up out of the page, then its roof opens. Its front is at `depth`.
 func _tower(x: float, w: float, h: float, roof: float, depth: float) -> void:
+	var deep := w * 0.8
+	_fold = -(RISES + h + 0.5)
+	_rim(_rect(x - w / 2, 0, w, h), depth - deep, depth, CREAM_DARK)
 	_paper(_rect(x - w / 2, 0, w, h), CREAM, GOLD, depth)
 	_card(_rect(x + w * 0.12, 0.05, w * 0.33, h - 0.1), CREAM_DARK, depth + 0.04)
-	_paper(_rect(x - w * 0.6, h - 0.4, w * 1.2, 0.4), CRIMSON, GOLD, depth + 0.05)
-	_roof(x, w, h, roof, CRIMSON, ROSE, depth + 0.07)
+	var belt := _rect(x - w * 0.6, h - 0.4, w * 1.2, 0.4)
+	_rim(belt, depth - deep - w * 0.1, depth + 0.1, CRIMSON_DARK)
+	_paper(belt, CRIMSON, GOLD, depth + 0.1)
 	_window(Vector2(x - w * 0.1, h - 1.25), w * 0.24, w * 0.5, depth + 0.06)
+	_roof(x, w, h, roof, CRIMSON, ROSE, depth + 0.12, deep * 1.3)
 
 
-func _roof(x: float, w: float, h: float, roof: float, dark: int, lit: int, depth: float) -> void:
-	_paper(PackedVector2Array([Vector2(x - w * 0.68, h), Vector2(x + w * 0.68, h), Vector2(x, h + roof)]), dark, GOLD, depth)
-	_card(PackedVector2Array([Vector2(x - w * 0.5, h + 0.12), Vector2(x - w * 0.05, h + 0.12), Vector2(x - 0.02, h + roof * 0.84)]), lit, depth + 0.04)
-	_card(PackedVector2Array([Vector2(x, h + roof - 0.1), Vector2(x, h + roof + 0.75), Vector2(x + 0.6, h + roof + 0.52), Vector2(x + 0.05, h + roof + 0.32)]), GOLD, depth + 0.03)
+## A pointed roof with four sides, that opens on top of its tower just after that has come up.
+func _roof(x: float, w: float, h: float, roof: float, dark: int, lit: int, depth: float, deep: float) -> void:
+	var began := _delay
+	_open_at(x, h, depth - deep / 2.0, _delay + 0.055)
+	var half := w * 0.68
+	var tip := Vector3(x, h + roof, depth - deep / 2.0)
+	var corners := [Vector3(x - half, h, depth), Vector3(x + half, h, depth), Vector3(x + half, h, depth - deep), Vector3(x - half, h, depth - deep)]
+	var middle := Vector3(x, h, depth - deep / 2.0)
+	for i in 4:
+		var a: Vector3 = corners[i]
+		var b: Vector3 = corners[(i + 1) % 4]
+		var out := (a + b) / 2.0 - middle
+		_slab([a, b, tip], out, GOLD)
+		var c := (a + b + tip) / 3.0 + out.normalized() * 0.02
+		_slab([a.lerp(c, 0.1) + out * 0.02, b.lerp(c, 0.1) + out * 0.02, tip.lerp(c, 0.1) + out * 0.02], out, dark if i % 2 == 0 else CRIMSON_DARK)
+		if i == 0:  # the lit half of the front
+			var foot := a.lerp(b, 0.5)
+			_slab([a.lerp(c, 0.22) + out * 0.04, foot.lerp(c, 0.22) + out * 0.04, tip.lerp(c, 0.22) + out * 0.04], out, lit)
+	_slab([corners[0], corners[1], corners[2], corners[3]], Vector3.DOWN, INK)
+	var pole := depth - deep / 2.0
+	_card(PackedVector2Array([Vector2(x, h + roof - 0.1), Vector2(x, h + roof + 0.75), Vector2(x + 0.6, h + roof + 0.52), Vector2(x + 0.05, h + roof + 0.32)]), GOLD, pole)
+	_delay = began
+	_fold = 0.0
+
+
+## The next cards open from one point of the panel, from `delay` on.
+func _open_at(x: float, y: float, depth: float, delay: float) -> void:
+	_anchor = Vector3(x, y, depth)
+	_fold = -OPENS
+	_delay = delay
 
 
 ## A lit window with a round top and a cross of gold.
@@ -275,15 +338,19 @@ func _trees(count: int, side: float) -> void:
 				_card(PackedVector2Array([Vector2(x - w * 0.72, low + 0.08), Vector2(x - w * 0.12, low + 0.08), Vector2(x - 0.02, top - 0.16)]), SILVER, depth + 0.06 + k * 0.05)
 
 
+## Three big gears that fall into each other's teeth, one after the other, before the border pages.
 func _clockwork() -> void:
-	_card(_rect(-1.9, 0, 3.8, 0.35), GOLD_DARK, 0.0)
-	_wheel(Vector2(-0.75, 1.35), 1.2, 14, GOLD, 0.06, 0.05)
-	_wheel(Vector2(1.0, 0.95), 0.8, 10, CRIMSON, -0.084, 0.12)
-	_wheel(Vector2(0.62, 2.45), 0.72, 9, SILVER, -0.093, 0.18)
+	var foot := _rect(-2.6, 0, 5.4, 0.4)
+	_rim(foot, -0.3, 0.6, GOLD_DARK)
+	_card(foot, GOLD, 0.6)
+	for wheel: Array in [[Vector2(-1.0, 2.25), 2.0, 18, GOLD, 0.05, 0.0, 0.45], [Vector2(1.85, 3.3), 1.3, 12, CRIMSON, -0.075, 0.1, 0.5], [Vector2(1.6, 1.15), 0.95, 9, SILVER, -0.1, 0.25, 0.55]]:
+		_delay = wheel[6]
+		_fold = -(DROPS + 7.0)
+		_wheel(wheel[0], wheel[1], wheel[2], wheel[3], wheel[4], wheel[5], 0.3)
 
 
 ## One gear: teeth, a rim and spokes, turning `speed` times a second.
-func _wheel(at: Vector2, r: float, teeth: int, tone: int, speed: float, depth: float) -> void:
+func _wheel(at: Vector2, r: float, teeth: int, tone: int, speed: float, depth: float, thick := 0.0) -> void:
 	_gear = Vector3(at.x, at.y, speed)
 	var cells := _cells
 	_cells = []
@@ -296,12 +363,15 @@ func _wheel(at: Vector2, r: float, teeth: int, tone: int, speed: float, depth: f
 	for i in teeth:
 		for step: Array in [[-0.28, 0.84], [-0.18, 1.0], [0.18, 1.0], [0.28, 0.84]]:
 			shape.append(at + Vector2.from_angle(TAU * (i + step[0]) / teeth) * r * step[1])
+	if thick > 0.0:
+		_rim(shape, depth - thick, depth, GOLD_DARK if tone == GOLD else (CRIMSON_DARK if tone == CRIMSON else SLATE))
+		_rim(_moved(_circle(r * 0.22, 16), at), depth, depth + 0.16, GOLD_DARK)
 	_card(shape, INK if tone != GOLD else GOLD_DARK, depth)
 	_card(_inset(shape, 0.05), tone, depth + 0.015)
 	_card(_moved(_circle(r * 0.62, 24), at), SLATE_DARK, depth + 0.03)
 	for i in 5:
 		_line(at, at + Vector2.from_angle(TAU * i / 5.0) * r * 0.66, r * 0.13, tone, depth + 0.04)
-	_card(_moved(_circle(r * 0.22, 16), at), GOLD_DARK if tone == GOLD else GOLD, depth + 0.05)
+	_card(_moved(_circle(r * 0.22, 16), at), GOLD_DARK if tone == GOLD else GOLD, depth + (0.16 if thick > 0.0 else 0.05))
 	_gear = Vector3.ZERO
 	_cells = cells
 
@@ -328,6 +398,7 @@ func _hills(half: float, high: float, way: float) -> void:
 			var x := lerpf(half, -half, i / 28.0)
 			shape.append(Vector2(x, top * (0.42 + 0.58 * absf(sin(i * 0.29 * way + layer * 1.3 + 0.6)) * (0.7 + 0.3 * sin(i * 0.4)))))
 		shape.append(Vector2(-half, 0))
+		_rim(shape, layer * 0.12 - 0.1, layer * 0.12, INK)
 		_paper(shape, NAVY if layer == 0 else SLATE_DARK, GOLD_DARK if layer == 0 else SILVER, layer * 0.12, 0.05)
 
 
@@ -374,7 +445,7 @@ func _sky() -> void:
 		var middle := Vector2.ZERO
 		for p in face:
 			middle += p / face.size()
-		_delay = 0.3 + 0.38 * clampf(_at.origin.y / DOME, 0.0, 1.0)
+		_delay = 0.02 + 0.28 * clampf(_at.origin.y / DOME, 0.0, 1.0)  # the night closes from the floor up
 		var number := _rng.randf()
 		_cells = []
 		_splinter(face, middle)
@@ -400,26 +471,31 @@ func _heaven() -> void:
 		[[-32, 24], [-41, 35], [-37, 48], [-52, 54], [-60, 42], [-41, 35]],
 		[[-10, 62], [8, 68], [22, 60], [30, 72]],
 		[[100, 25], [112, 38], [126, 33], [138, 46], [124, 55]],
-		[[-95, 22], [-108, 36], [-120, 30], [-133, 44], [-118, 56], [-108, 36]],
+		[[-88, 34], [-101, 44], [-114, 38], [-128, 50], [-112, 60], [-101, 44]],
 		[[165, 40], [178, 52], [-168, 46], [-158, 58]],
 	]
-	for figure: Array in figures:
+	for number in figures.size():
+		var figure: Array = figures[number]
+		# They draw themselves, star by star. The one over the clockwork goes first: it is in that close-up.
+		var from := 0.48 if number == 4 else 0.5 + 0.06 * number
 		var last := Vector3.INF
 		for i in figure.size():
 			var p := _on_sky(figure[i][0], figure[i][1])
 			if last != Vector3.INF:
-				_hang((last + p) / 2.0, 0.0)
+				_hang((last + p) / 2.0, 0.0, from + i * 0.045 - 0.03)
 				var along := _at.basis.inverse() * (p - last)
-				_line(Vector2(-along.x, -along.y) / 2.0 * 0.95, Vector2(along.x, along.y) / 2.0 * 0.95, 0.045, ETCH, 0.0)
+				var foot := Vector2(-along.x, -along.y) / 2.0 * 0.95
+				_cells[0]["middle"] = foot  # it grows from the last star to the next
+				_line(foot, -foot, 0.06, ETCH, 0.0)
 			last = p
 			if i < 5:
-				_hang(p, 0.1)
-				_card(_star(0.52 if i % 2 == 0 else 0.34, 0.15, 5), STAR, 0.1)
+				_hang(p, 0.1, from + i * 0.045)
+				_card(_star(0.6 if i % 2 == 0 else 0.4, 0.17, 5), STAR, 0.1)
 	for i in 34:
-		_hang(_on_sky(_rng.randf_range(-180, 180), _rng.randf_range(14, 80)), 0.05)
+		_hang(_on_sky(_rng.randf_range(-180, 180), _rng.randf_range(14, 80)), 0.05, _rng.randf_range(0.48, 0.88))
 		_card(_star(_rng.randf_range(0.1, 0.24), 0.05, 4), STAR, 0.0)
 	# The moon is a clock face, high behind the hero as seen from between the enemies.
-	_hang(_on_sky(0, 36), 0.0)
+	_hang(_on_sky(0, 36), 0.0, 0.35)
 	var parts: Array[Dictionary] = []
 	for i in 6:
 		var part := PackedVector2Array([Vector2.ZERO])
@@ -447,7 +523,7 @@ func _heaven() -> void:
 			from = to
 	for i in 3:
 		var hang := _on_sky([-27, 29, 13][i], [24, 30, 58][i])
-		_hang(hang, 0.0)
+		_hang(hang, 0.0, 0.76 + 0.05 * i)
 		_wheel(Vector2.ZERO, [1.5, 1.2, 0.8][i], [12, 10, 8][i], [GOLD, SILVER, GOLD][i], [0.05, -0.06, 0.08][i], 0.3)
 
 
@@ -458,11 +534,11 @@ func _on_sky(turn: float, up: float) -> Vector3:
 
 
 ## A thing in the sky that faces the middle, one loose piece.
-func _hang(at: Vector3, depth: float) -> void:
+func _hang(at: Vector3, depth: float, delay: float) -> void:
 	var front := (DOME_AT + Vector3.UP * 2.0 - at).normalized()
 	var side := Vector3.UP.cross(front).normalized()
 	_at = Transform3D(Basis(side, front.cross(side), front), at + front * depth)
-	_delay = _rng.randf_range(0.5, 0.7)
+	_delay = delay
 	_cells = [{"shape": _rect(-20, -20, 40, 40), "middle": Vector2.ZERO, "number": _rng.randf()}]
 
 
@@ -550,12 +626,68 @@ func _jag(k: int, steps: int, a: Vector3, b: Vector3) -> float:
 	return sin(sum + k * 2.4) * 0.32
 
 
+# --- What the seal draws up, and the tube of light --------------------------------------------------
+
+## Ribbons and scraps of paper that wind up to the seal. The shader (storybook_stream.gdshader) works out the way.
+func _streams() -> void:
+	const RIBBONS := 34
+	const SCRAPS := 130
+	const STEPS := 22
+	var points := PackedVector3Array()
+	var starts := PackedFloat32Array()
+	for i in RIBBONS + SCRAPS:
+		var ribbon := i < RIBBONS
+		var start := [_rng.randf() * TAU, _rng.randf_range(2.5, 10.5) if ribbon else _rng.randf_range(1.5, 13.0), _rng.randf(),
+				_rng.randf_range(0.05, 0.16) if ribbon else _rng.randf_range(0.09, 0.26)]
+		var corners: Array[Vector3] = []
+		if ribbon:
+			for k in STEPS:
+				var a := float(k) / STEPS
+				var b := float(k + 1) / STEPS
+				corners.append_array([Vector3(a, -1, 0), Vector3(b, -1, 0), Vector3(b, 1, 0), Vector3(a, -1, 0), Vector3(b, 1, 0), Vector3(a, 1, 0)])
+		else:
+			corners = [Vector3(-1, -0.7, 1), Vector3(1, -0.7, 1), Vector3(0.8, 0.7, 1), Vector3(-1, -0.7, 1), Vector3(0.8, 0.7, 1), Vector3(-1, 0.7, 1)]
+		for p in corners:
+			points.append(p)
+			starts.append_array(start)
+	var data := []
+	data.resize(Mesh.ARRAY_MAX)
+	data[Mesh.ARRAY_VERTEX] = points
+	data[Mesh.ARRAY_CUSTOM0] = starts
+	_store(data, Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT, "storybook_streams")
+
+
+## A tube of radius 1 and height 1 that stands on the floor, a little wider at the foot.
+func _tube(mesh_name: String) -> void:
+	const ROUND := 40
+	const LEVELS: Array = [[0.0, 1.25], [0.04, 1.04], [0.12, 0.94], [1.0, 1.0]]
+	var points := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	for i in ROUND:
+		for k in LEVELS.size() - 1:
+			for corner: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 1)]:
+				var turn := TAU * (i + corner.x) / ROUND
+				var level: Array = LEVELS[k + corner.y]
+				var out := Vector3(sin(turn), 0, cos(turn))
+				points.append(out * level[1] + Vector3.UP * level[0])
+				normals.append(out)
+				uvs.append(Vector2(float(i + corner.x) / ROUND, level[0]))
+	var data := []
+	data.resize(Mesh.ARRAY_MAX)
+	data[Mesh.ARRAY_VERTEX] = points
+	data[Mesh.ARRAY_NORMAL] = normals
+	data[Mesh.ARRAY_TEX_UV] = uvs
+	_store(data, 0, mesh_name)
+
+
 # --- Panels and cards ---------------------------------------------------------------------------
 
 ## Starts a panel standing `out` metres from the middle at `turn` degrees (0 = the hero's side), facing the middle.
 func _panel(turn: float, out: float, delay: float, high: float, fold: float, wide: float) -> void:
 	var dir := Vector3(sin(deg_to_rad(turn)), 0, cos(deg_to_rad(turn)))
 	_at = Transform3D(Basis(Vector3.UP.cross(-dir), Vector3.UP, -dir), dir * out)
+	_order = 0.0
 	_delay = delay
 	_fold = fold
 	_high = high
@@ -627,7 +759,9 @@ func _path(shape: PackedVector2Array, wide: float, tone: int, depth: float) -> v
 		var a := shape[i]
 		var b := shape[(i + 1) % shape.size()]
 		var on := (b - a).normalized() * wide * 0.4
+		_order = float(i) / shape.size()
 		_line(a - on, b + on, wide, tone, depth)
+	_order = 0.0
 
 
 func _frame(shape: PackedVector2Array, wide: float, tone: int, depth: float) -> void:
@@ -636,9 +770,11 @@ func _frame(shape: PackedVector2Array, wide: float, tone: int, depth: float) -> 
 
 func _hoop(at: Vector2, r: float, wide: float, tone: int, depth: float, steps: int) -> void:
 	for i in steps:
+		_order = float(i) / steps
 		var a := Vector2.from_angle(TAU * i / steps)
 		var b := Vector2.from_angle(TAU * (i + 1) / steps)
 		_card(PackedVector2Array([at + a * (r - wide / 2), at + a * (r + wide / 2), at + b * (r + wide / 2), at + b * (r - wide / 2)]), tone, depth)
+	_order = 0.0
 
 
 ## Cracks along the borders of the pieces, inside `shape`. Some show before it breaks, the others as it breaks.
@@ -663,23 +799,56 @@ func _cracks(shape: PackedVector2Array, half: float, depth: float) -> void:
 
 func _polygon(shape: PackedVector2Array, tone: int, depth: float, cell: Dictionary, orders: Array = []) -> void:
 	var corners := Geometry2D.triangulate_polygon(shape)
-	var middle: Vector2 = cell["middle"]
-	var piece := _at * Vector3(middle.x, middle.y, 0)
-	var gear := _at * Vector3(_gear.x, _gear.y, 0)
-	var hinge := _at.origin
-	var glow := 1.0 if tone in [ETCH, ETCH_RED, STAR, WINDOW] and orders.is_empty() else 0.0
 	for t in range(0, corners.size(), 3):
 		var three := [corners[t], corners[t + 1], corners[t + 2]]
 		if (shape[three[1]] - shape[three[0]]).cross(shape[three[2]] - shape[three[0]]) > 0.0:
 			three = [three[0], three[2], three[1]]  # Godot draws the side whose corners run clockwise
 		for i: int in three:
-			_v.append(_at * Vector3(shape[i].x, shape[i].y, depth))
-			_n.append(_at.basis.z)
-			_uv.append(Vector2(0.0 if orders.is_empty() else 1.0, glow))
-			_custom[0].append_array([hinge.x, hinge.y, hinge.z, cell.get("delay", _delay)])
-			_custom[1].append_array([piece.x, piece.y, piece.z, cell["number"]])
-			_custom[2].append_array([gear.x, gear.y, gear.z, _gear.z])
-			_custom[3].append_array([_fold, 0.0 if orders.is_empty() else orders[i], tone, _high])
+			_corner_of(Vector3(shape[i].x, shape[i].y, depth), tone, cell, INF if orders.is_empty() else orders[i])
+
+
+## The edge of a thick card: a band along the outline `shape`, from depth `back` to depth `front`.
+func _rim(shape: PackedVector2Array, back: float, front: float, tone: int) -> void:
+	var turn := 1.0 if Geometry2D.is_polygon_clockwise(shape) else -1.0
+	for i in shape.size():
+		var a := shape[i]
+		var b := shape[(i + 1) % shape.size()]
+		var out := (b - a).orthogonal() * -turn
+		var parts := maxi(1, ceili(a.distance_to(b) / 2.0))  # so that it breaks into pieces too
+		for k in parts:
+			var p := a.lerp(b, float(k) / parts)
+			var q := a.lerp(b, float(k + 1) / parts)
+			_slab([Vector3(p.x, p.y, back), Vector3(q.x, q.y, back), Vector3(q.x, q.y, front), Vector3(p.x, p.y, front)], Vector3(out.x, out.y, 0), tone)
+
+
+## A flat face anywhere on the panel (x, y, depth), its corners in a row, seen from the side `out` points to.
+func _slab(points: Array, out: Vector3, tone: int) -> void:
+	var middle := Vector3.ZERO
+	for p: Vector3 in points:
+		middle += p / points.size()
+	var cell := _nearest(Vector2(middle.x, middle.y))
+	for t in range(1, points.size() - 1):
+		var three := [points[0], points[t], points[t + 1]]
+		if (three[1] - three[0]).cross(three[2] - three[0]).dot(out) > 0.0:
+			three = [three[0], three[2], three[1]]
+		for p: Vector3 in three:
+			_corner_of(p, tone, cell, INF)
+
+
+## One corner of a triangle. `order` = when a crack reaches it; INF: it is no crack.
+func _corner_of(p: Vector3, tone: int, cell: Dictionary, order: float) -> void:
+	var middle: Vector2 = cell["middle"]
+	var piece := _at * Vector3(middle.x, middle.y, 0)
+	var own := _at * (Vector3(_gear.x, _gear.y, 0) if _gear.z != 0.0 else _anchor)
+	var hinge := _at.origin
+	var glow := 1.0 if tone in [ETCH, ETCH_RED, STAR, WINDOW] and order == INF else 0.0
+	_v.append(_at * p)
+	_n.append(_at.basis.z)
+	_uv.append(Vector2(0.0 if order == INF else 1.0, glow))
+	_custom[0].append_array([hinge.x, hinge.y, hinge.z, cell.get("delay", _delay)])
+	_custom[1].append_array([piece.x, piece.y, piece.z, cell["number"]])
+	_custom[2].append_array([own.x, own.y, own.z, _gear.z])
+	_custom[3].append_array([_fold, _order if order == INF else order, tone, _high])
 
 
 # --- Shapes -------------------------------------------------------------------------------------
@@ -739,13 +908,17 @@ func _save(mesh_name: String) -> void:
 	for i in 4:
 		data[Mesh.ARRAY_CUSTOM0 + i] = _custom[i]
 		format |= Mesh.ARRAY_CUSTOM_RGBA_FLOAT << (Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT + i * Mesh.ARRAY_FORMAT_CUSTOM_BITS)
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data, [], {}, format)
-	mesh.custom_aabb = AABB(Vector3(-40, -5, -40), Vector3(80, 45, 80))  # pieces fly far beyond the standing arena
-	var error := ResourceSaver.save(mesh, "%s/%s.res" % [OUT, mesh_name], ResourceSaver.FLAG_COMPRESS)
-	print("%s: %d triangles, %s" % [mesh_name, _v.size() / 3, error_string(error)])
+	_store(data, format, mesh_name)
 	_v.clear()
 	_n.clear()
 	_uv.clear()
 	for list in _custom:
 		list.clear()
+
+
+func _store(data: Array, format: int, mesh_name: String) -> void:
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data, [], {}, format)
+	mesh.custom_aabb = AABB(Vector3(-40, -5, -40), Vector3(80, 45, 80))  # pieces fly far beyond the standing arena
+	var error := ResourceSaver.save(mesh, "%s/%s.res" % [OUT, mesh_name], ResourceSaver.FLAG_COMPRESS)
+	print("%s: %d triangles, %s" % [mesh_name, (data[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() / 3, error_string(error)])

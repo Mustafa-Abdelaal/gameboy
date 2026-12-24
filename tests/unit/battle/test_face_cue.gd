@@ -106,3 +106,19 @@ func test_a_body_without_a_moving_face_takes_the_cue_quietly() -> void:
 	assert_object(view._face).is_null()
 	assert_bool(view.hold_face(&"grin")).is_true()
 	view.end_body_cues()
+
+
+## The `blink` of a face cue: one slow one, now, on top of the face that is there.
+func test_a_slow_blink_leaves_the_chosen_face() -> void:
+	var view := _view("alice")
+	view.hold_face(&"half_smile")
+	_tick(view, 0.5)
+	var open := _shapes(view)
+	assert_bool(view.hold_face(&"blink")).is_true()
+	assert_str(_now(view)).is_equal("half_smile")
+	_tick(view, view._face._set.slow_blink_seconds * 0.5)
+	assert_array(_shapes(view)).is_not_equal(open)
+	_tick(view, view._face._set.slow_blink_seconds * 0.5 + 0.2)
+	var after := _shapes(view)
+	for i in open.size():
+		assert_float(after[i]).is_equal_approx(open[i], 0.01)

@@ -125,7 +125,7 @@ func _advance(prop: Prop, delta: float) -> void:
 		return
 	if line != prop.line and frame >= end:
 		frame = path.frames[line]  # begun too late: its start still shows, for one picture
-	if line != prop.line and path.verbs[line] == PropPath.FLY:
+	if line != prop.line and (path.verbs[line] == PropPath.FLY or _glides(path, line)):
 		prop.from = _spot(prop, path.places[line - 1], path.sizes_from[line])
 	prop.line = line
 	prop.share = clampf((frame - path.frames[line]) / (end - path.frames[line]), 0.0, 1.0)
@@ -135,6 +135,11 @@ func _advance(prop: Prop, delta: float) -> void:
 		prop.turned += prop.config.spin_turns.get(path.verbs[line], 0.0) * TAU * delta
 	_place(prop)
 	_dress(prop, path.verbs[line])
+
+
+## A thing that grows at another place than it was before glides there.
+func _glides(path: PropPath, line: int) -> bool:
+	return line > 0 and path.verbs[line] == &"grow" and path.verbs[line - 1] != PropPath.FLY and path.places[line] != path.places[line - 1]
 
 
 func _place(prop: Prop) -> void:
@@ -149,9 +154,12 @@ func _where(prop: Prop) -> Vector3:
 	if verb == PropPath.FLY:
 		var to := _spot(prop, prop.path.landing_of(prop.line), prop.size)  # the target may move meanwhile
 		var rise := Vector3.UP * config.arc_heights[prop.path.places[prop.line]]
-		prop.way = to - prop.from + rise * PI * cos(prop.share * PI)
-		return prop.from.lerp(to, prop.share) + rise * sin(prop.share * PI)
+		var share := ease(prop.share, config.flight_curves.get(prop.path.places[prop.line], 1.0))
+		prop.way = to - prop.from + rise * PI * cos(share * PI)
+		return prop.from.lerp(to, share) + rise * sin(share * PI)
 	var spot := _spot(prop, prop.path.places[prop.line], prop.size)
+	if _glides(prop.path, prop.line):
+		spot = prop.from.lerp(spot, smoothstep(0.0, 1.0, prop.share))
 	if verb == &"rattle":
 		var beat: float = prop.clock.call() * config.rattle_rate
 		# Three speeds that never meet, so it shakes instead of circling.
@@ -181,6 +189,11 @@ func _spot(prop: Prop, place: StringName, size: float) -> Vector3:
 			return (prop.middle if prop.middle.is_finite() else prop.target.global_position) + Vector3.UP * config.floor_height
 		&"above_enemies":
 			return (prop.middle if prop.middle.is_finite() else prop.target.global_position) + Vector3.UP * config.above_enemies_height
+		&"beside_hero":
+			var side := Vector3.UP.cross(prop.target.home_position - prop.actor.home_position).normalized()  # the cameras of an attack stand on the other one
+			var half := size * 0.5  # from its edge to its middle  # tune-ok
+			return prop.actor.global_position + prop.actor.path_offset() + side * (config.beside_gap + half) \
+					+ Vector3.UP * (config.beside_height + half)
 		&"behind_hero":
 			var back := (prop.actor.home_position - prop.target.home_position).normalized()
 			return prop.actor.global_position + prop.actor.path_offset() + back * config.behind_distance + Vector3.UP * config.behind_height

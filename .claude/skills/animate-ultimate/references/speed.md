@@ -22,7 +22,7 @@ For filling `T` rows: `T | -26>-2 | 0.2 | what slows down`. **Slow motion** = th
 ## Time to see
 
 The owner sees the move once, at normal speed: "way too quickly to appreciate". Impacts stay fast; everything new gets
-time. 7 to 8 seconds in all is right. `card` checks these, least frames on the screen (rule name `time to see`):
+time. 7 to 8 seconds in all is right; an ultimate that builds a world and charges may take 11, with the owner's yes. `card` checks these, least frames on the screen (rule name `time to see`):
 
 | New thing | Frames | Where it is in the card |
 |---|---|---|
@@ -32,6 +32,11 @@ time. 7 to 8 seconds in all is right. `card` checks these, least frames on the s
 | a thing forming in the hands | 36 | P `appear` and `grow` together |
 | the big thing falling | 24 | the last P `fly` before 0; a slow part counts as long as it is on the screen |
 | the shatter, still camera | 48 | the set's `shatter` |
+| a detail of a world being built (hero and enemies `not seen`) | 48 | the S row with `SET:` |
+| the whole world, camera standing | 42 | `stand=` of the S row after the details |
+| the charge | 72, best 90 to 108 | the set's `charge` |
+| the silence before the blow | 18 to 30 | the set's `held` |
+| the smile | after the name card | F row |
 | between two new things | 12 | first rows of props and sets, before the hit |
 
 Too little time: make the whole card longer (move all earlier rows by the same number), not the neighbour shorter.

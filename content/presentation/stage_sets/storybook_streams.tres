@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/battle/stage_sets/storybook_stream.gdshader" id="1_hjjks"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_hjjks")
+shader_parameter/colours = PackedVector3Array(2.6, 1.25, 0.24, 1.1, 0.05, 0.04, 0.012, 0.004, 0.02, 0.75, 0.6, 0.42)
+shader_parameter/top = null
+shader_parameter/top_radius = null
+shader_parameter/winds = null
+shader_parameter/speed = null
+shader_parameter/long_part = null
+shader_parameter/climbs = null

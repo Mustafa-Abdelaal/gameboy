@@ -122,6 +122,25 @@
 				}
 			}
 		},
+		"innocent_smile": {
+			"shapes": {
+				"Face": {
+					"Mouth_Smile02": 1
+				},
+				"Face_Eye": {
+					"Eye_WinkA_L": 1,
+					"Eye_WinkA_R": 1,
+					"eye_shut_l": 1,
+					"eye_shut_r": 1
+				},
+				"Brow": {
+					"Brow_Smily_L": 1,
+					"Brow_Smily_R": 1,
+					"Brow_Up_L": 0.4,
+					"Brow_Up_R": 0.4
+				}
+			}
+		},
 		"angry": {
 			"shapes": {
 				"Face": {

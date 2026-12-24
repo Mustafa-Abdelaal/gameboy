@@ -55,6 +55,8 @@ a second; C = the hit. All (untested) in our game. "Cost" = work to build: low, 
 | the colours of that dark | made once from Alice's; then by hand in `content/lighting/<id>_ultimate.tres` (only with the owner's or the card's colours) |
 | the hero readable in that dark | a white lamp in front of her that follows her, and a warm bright line round hair and outline. Already set in the copied files; numbers to turn: [failures](failures.md), "Light on her" |
 | folding walls, another world, falling pages | `W | -142>68 | set storybook | unfold -142>-100, idle -100>-26, shatter 2>68`. Sets: `content/presentation/stage_sets/` |
+| a world that is built piece by piece, charges and is stamped shut | `set storybook` with the states `open castle works whole idle charge held fall press tear blast`, and its cameras (`SET:` in [shots](shots.md)) |
+| the whole arena jumps | `W | 28>110 | jolt | strong` |
 | a thing that appears, floats, flies, breaks | P rows. Things: `content/presentation/props/` |
 | coloured light on the bodies | a W row with `light` and a colour word of `content/presentation/fx_picks.tres` |
 | wind on hair and cloth | D rows |

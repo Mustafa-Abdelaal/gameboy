@@ -1,7 +1,7 @@
 class_name BodyCueConfig
 extends Resource
 ## Limits and looks of the timeline cues that act on a whole body or on the whole picture: path, speed, react
-## and finisher (TimelineCue): content/presentation/body_cues.tres. Look and timing only, never rules.
+## finisher and wear (TimelineCue): content/presentation/body_cues.tres. Look and timing only, never rules.
 
 ## The words a `react` cue takes.
 const REACTIONS: Array[StringName] = [&"brace", &"light", &"heavy", &"launch", &"knockdown", &"get_up"]
@@ -42,6 +42,22 @@ const REACTIONS: Array[StringName] = [&"brace", &"light", &"heavy", &"launch", &
 @export var brace_in_seconds: float
 @export var brace_hold_seconds: float
 @export var brace_out_seconds: float
+@export_group("Worn")
+## The smudges of a `wear` cue `soot` (red = where they are, seen from the front, as high as the face), what colour the
+## skin is multiplied with there, and the names of the meshes that are the skin of a face.
+@export var soot_picture: Texture2D
+@export var soot_color: Color
+@export var soot_meshes: Array[StringName] = []
+## `crooked_hat`: the bones of a hat (they turn together around the first), how far it leans to the side and back
+## (degrees), and where it slides (metres: to the body's left, up, forward).
+@export var hat_bones: Array[StringName] = []
+@export var hat_tilt_degrees: float
+@export var hat_back_degrees: float
+@export var hat_shift: Vector3
+## The fewest frames it takes to come and to go, the most it lasts, and the seconds in which it goes when the move ends early.
+@export var worn_fade_min_frames: int
+@export var worn_max_frames: int
+@export var worn_leave_seconds: float
 @export_group("White-gold finisher")
 ## The flash starts in the first colour, turns into the second during the hold, then fades (frames at 30 per second).
 @export var finisher_white: Color
@@ -75,6 +91,10 @@ func validate() -> PackedStringArray:
 		out.append("body cues: brace_in_seconds and brace_out_seconds must be above 0, the other brace numbers not negative, brace_sink below 1")
 	if react_keep_seconds < 0.0:
 		out.append("body cues: react_keep_seconds must not be negative")
+	if soot_picture == null or soot_meshes.is_empty() or hat_bones.is_empty():
+		out.append("body cues: a wear cue needs soot_picture, soot_meshes and hat_bones")
+	if worn_fade_min_frames <= 0 or worn_max_frames <= 0 or worn_leave_seconds <= 0.0:
+		out.append("body cues: worn_fade_min_frames, worn_max_frames and worn_leave_seconds must be above 0")
 	if finisher_hold_frames < 0 or finisher_fade_frames <= 0:
 		out.append("body cues: finisher_hold_frames must not be negative, finisher_fade_frames must be above 0")
 	return out
@@ -88,6 +108,12 @@ func cue_problems(cue: TimelineCue) -> PackedStringArray:
 			out.append("cue speed at frame %d: amount %s is out of range: 1 is normal speed, allowed is %s to %s" % [cue.frame, cue.amount, speed_min, speed_max])
 		if cue.frames > speed_max_frames:
 			out.append("cue speed at frame %d lasts %d frames, more than the %d allowed" % [cue.frame, cue.frames, speed_max_frames])
+	elif cue.kind == &"wear":
+		var times := StageCueConfig.times_of(cue.path)
+		if times.x + times.y + times.z > worn_max_frames:
+			out.append("cue wear at frame %d lasts %d frames, more than the %d allowed" % [cue.frame, times.x + times.y + times.z, worn_max_frames])
+		if mini(times.x, times.z) < worn_fade_min_frames:
+			out.append("cue wear at frame %d: 'in' and 'out' need at least %d frames each" % [cue.frame, worn_fade_min_frames])
 	elif cue.kind == &"path":
 		var path := BodyPath.parse(cue.path)
 		if path.last_frame() > path_max_frames:

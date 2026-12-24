@@ -10,6 +10,8 @@ func _cfg() -> HeadLookConfig:
 	cfg.weight = 1.0
 	cfg.max_yaw_degrees = 30.0
 	cfg.max_pitch_degrees = 10.0
+	cfg.notice_yaw_degrees = 50.0
+	cfg.notice_pitch_degrees = 40.0
 	cfg.give_up_degrees = 120.0
 	cfg.blend_in = 0.2
 	cfg.hold = 0.5
@@ -51,3 +53,27 @@ func test_a_skeleton_without_a_head_bone_is_skipped() -> void:
 	var skeleton: Skeleton3D = auto_free(Skeleton3D.new())
 	skeleton.add_bone("Root")
 	assert_int(HeadLook.head_bone_in(skeleton, _cfg())).is_equal(-1)
+
+
+func test_a_noticed_thing_may_turn_the_head_farther_up_than_a_passing_look() -> void:
+	var up := HeadLook.wanted_angles(Vector3.FORWARD, Vector3(0, 5, -2), _cfg(), true)
+	assert_float(rad_to_deg(up.y)).is_equal_approx(40.0, 0.001)
+
+
+## A look cue (follow): the head waits while the thing is not there, turns when it comes, and lets go at the end.
+func test_a_followed_thing_turns_the_head_only_while_it_is_there() -> void:
+	var head: HeadLook = auto_free(HeadLook.new())
+	head.settings = _cfg()
+	var there := [null]
+	head.follow(func() -> Variant: return there[0], 1.0)
+	head._see()
+	head.advance(0.3, Vector2(0.4, 0.0))
+	assert_float(head.angles().x).is_equal(0.0)
+	there[0] = Vector3.ONE
+	head._see()
+	head.advance(0.2, Vector2(0.4, 0.0))
+	assert_float(head.angles().x).is_equal_approx(0.4, 0.001)
+	head.advance(0.6, Vector2(0.4, 0.0))
+	assert_bool(head.is_following()).is_false()
+	head.advance(0.5, Vector2(0.4, 0.0))
+	assert_float(head.angles().x).is_equal(0.0)

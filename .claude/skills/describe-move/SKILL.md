@@ -118,6 +118,21 @@ most one after. No snap, clap, toss from hand to hand or small waves to fill tim
 head (a tilt, a bored glance), the eyes, a slow shift of weight, hips, cloth, and the smile. Wild heroes may use both arms.
 Limits per temper: [timing](../animate-moves/references/timing.md), "Calm body". `form` prints the `Arms:` line and says what to drop.
 
+### Comic timing
+
+A joke is four beats, and the pause sells it. Alice's heavy (`Alice_Heavy_TooMuchPowder.form.md`) is the example; copy its rows.
+
+| Beat | Frames | What to write |
+|---|---|---|
+| set-up | 90 to 120 | one thing goes too far in two or three uneven jumps (12 to 22 still frames between); the hero stays calm |
+| pause | 30 to 60 | nothing moves, no sound; the face alone, `face` `cut` "close-up": first pleased, then `surprised` for 24 to 36 before the hit |
+| pay-off | 30 to 46 | the hit in a `wide` `cut`: `mega_blast`, `jolt` strong |
+| reaction | 70 to 120 | back to the face: `soot`, `hat` crooked, `blink`, `blink`, then a smile held 45 or more, gaze `camera` |
+
+Any move whose idea is a face gets a **reaction shot**: `face` `cut`, about 30 frames after the hit, held 24 or more, then
+`return`. The face is in an `F` row that covers the shot. Words: form-lists, "Reaction shots".
+A joke may pass the usual length; write the owner's words for it above the form.
+
 ### Patterns, in frames per beat (untested in our game)
 
 | Pattern | Beats |

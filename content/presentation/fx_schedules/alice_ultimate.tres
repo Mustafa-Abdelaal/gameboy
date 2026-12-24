@@ -5,20 +5,20 @@
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
-preset = &"shock_floor"
+preset = &"glint"
 palette = &"light"
-size = &"L"
+size = &"S"
 direction = &"auto"
-at = "contact-93"
+at = "contact-396"
 weight = &"light"
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
-preset = &"hit_burst"
+preset = &"shock_floor"
 palette = &"light"
-size = &"L"
+size = &"XL"
 direction = &"auto"
-at = "contact"
+at = "contact-388"
 weight = &"light"
 
 [sub_resource type="Resource" id="e2"]
@@ -27,27 +27,37 @@ preset = &"shock_floor"
 palette = &"crimson"
 size = &"L"
 direction = &"auto"
-at = "contact+1"
+at = "contact"
 weight = &"light"
 
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")
-preset = &"aftermath_smoke"
-palette = &"light"
-size = &"S"
+preset = &"mega_blast"
+palette = &"crimson"
+size = &"XL"
 direction = &"auto"
-at = "contact+22"
+at = "contact+28"
 weight = &"light"
+most_frames = 60
 
 [sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+preset = &"shock_floor"
+palette = &"light"
+size = &"XL"
+direction = &"auto"
+at = "contact+52"
+weight = &"light"
+
+[sub_resource type="Resource" id="e5"]
 script = ExtResource("entry")
 preset = &"embers"
 palette = &"light"
 size = &"L"
 direction = &"auto"
-at = "contact+6"
+at = "contact+60"
 weight = &"light"
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5")])

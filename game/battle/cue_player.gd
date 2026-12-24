@@ -47,6 +47,7 @@ var set_player: StageSetPlayer
 var schedule_player: FxSchedulePlayer
 ## Lights and dims the stage for `light` and `dim` cues.
 var stage_player: StageCuePlayer
+var arena_jolt: ArenaJolt
 ## More players, made while `schedule_player` is busy: several schedule cues start at the same moment
 ## (one player holds one schedule), and each plays beside the others.
 var _extra_schedule_players: Array[FxSchedulePlayer] = []
@@ -94,10 +95,16 @@ func setup(battle) -> void:
 	stage_player.name = "StageCues"
 	stage_player.skipped = _ultimate_skipped
 	add_child(stage_player)
+	arena_jolt = ArenaJolt.new()
+	arena_jolt.name = "ArenaJolt"
+	arena_jolt.skipped = _ultimate_skipped
+	add_child(arena_jolt)
 	set_player = StageSetPlayer.new()
 	set_player.name = "StageSets"
 	set_player.skipped = _ultimate_skipped
 	add_child(set_player)
+	if _b.get("_director") != null:
+		_b._director.set_view = set_player.view
 
 
 # --- Timing maths (static, tested) --------------------------------------------
@@ -518,6 +525,17 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 		&"gust":
 			for body in _bodies(cue, ev, idx, actor, target):
 				_blow_on(cue, body, _way_to_other(body, ev, actor, target))
+		&"look":
+			for body in _bodies(cue, ev, idx, actor, target):
+				if not _hurried():
+					body.notice(_seen_by.bind(cue.name, target if body == actor else actor), seconds(cue.frames, _tl.fps))
+		&"wear":
+			for body in _bodies(cue, ev, idx, actor, target):
+				if not _hurried():
+					var times := StageCueConfig.times_of(cue.path)
+					body.wear(cue.name, Vector3(times) * seconds(1, _tl.fps))
+		&"jolt":
+			_jolt_arena(cue, idx)  # not awaited: the timeline goes on beside it
 		&"face":
 			_hold_face(cue, actor)
 		&"prop":
@@ -653,6 +671,41 @@ func _light_stage(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantV
 		_b._pending_hits -= 1
 
 
+## What a look cue's head follows: the camera, the thing called `thing`, or the other fighter's chest without a name.
+func _seen_by(thing: StringName, other: CombatantView) -> Variant:
+	if thing == TimelineCue.LOOK_AT_CAMERA:
+		var camera := get_viewport().get_camera_3d()
+		return camera.global_position if camera != null else null
+	if not thing.is_empty():
+		return thing_spot(thing)
+	return other.chest_position() if is_instance_valid(other) else null
+
+
+## The arena and the camera shake, from the moment the impact drawing is over. The move is not over before the arena
+## stands still (`_drain_hits` waits).
+func _jolt_arena(cue: TimelineCue, idx: int) -> void:
+	var data: StageCueConfig = _b.config.stage_cues
+	if _hurried() or data == null or not _first_time(cue, idx):
+		return
+	var gen := _gen
+	var length := seconds(cue.frames, _tl.fps)
+	_b._pending_hits += 1
+	while gen == _b._generation and _drawing_holds():
+		await get_tree().process_frame
+	if gen == _b._generation and not _hurried():
+		var floors: Array[Node3D] = []
+		var things: Array[Node3D] = []
+		for node: Node in [_b.get_node_or_null("Floor")] + (_b._stage_root.get_children() if _b._stage_root != null else []):
+			if node is MeshInstance3D:
+				(floors if node.name == &"Floor" else things).append(node)
+		arena_jolt.shake_camera = _b._director.keep_trauma
+		arena_jolt.start(data, cue.amount, length, floors, things)
+		while gen == _b._generation and arena_jolt.is_running():
+			await get_tree().process_frame
+	if gen == _b._generation:
+		_b._pending_hits -= 1
+
+
 ## The points on the floor a cue's `place` means.
 func _spots(place: TimelineCue.Place, ev: BattleEvent, actor: CombatantView, target: CombatantView) -> Array[Vector3]:
 	var out: Array[Vector3] = []
@@ -717,9 +770,12 @@ func _show_prop(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantVie
 		_b._pending_hits -= 1
 
 
-## Where the thing `prop_name` of this move is now, for a camera that follows it; null when it is not to be seen.
+## Where the thing `prop_name` of this move is now, for a camera or a head that follows it: a prop, else a part of the
+## set that stands now. Null when it is not to be seen.
 func thing_spot(prop_name: StringName) -> Variant:
-	return prop_player.spot_of(_things[prop_name]) if prop_player != null and _things.has(prop_name) else null
+	if prop_player != null and _things.has(prop_name):
+		return prop_player.spot_of(_things[prop_name])
+	return set_player.spot_of(prop_name) if set_player != null else null
 
 
 ## Stands a set cue's scenery around the enemies. The move is not over before it is gone (`_drain_hits` waits).
@@ -794,6 +850,8 @@ func settle_bodies() -> void:
 		prop_player.stop()
 	if stage_player != null:
 		stage_player.stop()
+	if arena_jolt != null:
+		arena_jolt.stop()
 	if set_player != null:
 		set_player.stop()
 	if _b == null or _b.get("views") == null:
