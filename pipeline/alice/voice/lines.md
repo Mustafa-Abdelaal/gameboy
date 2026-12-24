@@ -28,7 +28,7 @@ K | alice_vo_heavy_pinch | form Alice_Heavy_TooMuchPowder | -1 | 1 | 2 | 0
 K | alice_vo_heavy_oh | form Alice_Heavy_TooMuchPowder | -2 | 1 | 2 | 0
 K | alice_vo_heavy_oops | form Alice_Heavy_TooMuchPowder | 0 | 1 | 2 | 0
 K | alice_vo_ult_once | ultimate | 0 | 1 | 3 | 0
-K | alice_vo_ult_end | ultimate | -1 | 1 | 3 | 0
+K | alice_vo_ult_end | ultimate | 2.5 | 1 | 3 | 0
 K | alice_vo_hurt | hurt_sound | -4 | 0.7 | 0 | 1
 K | alice_vo_hurt_heavy | hurt_heavy_sound | -3 | 1 | 1 | 0.5
 K | alice_vo_die | defeat_sound | -2 | 1 | 3 | 0

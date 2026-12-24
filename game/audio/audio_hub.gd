@@ -45,6 +45,7 @@ var _last_variant := {}  # key -> index of the last variant picked
 var _duck_until := 0
 var _duck_now := 0.0  # dB the music is turned down at this moment (fades toward the target)
 var _duck_ticks := 0
+var _fades := {}  # player -> the Tween fading it out
 
 
 ## The hub for this tree, created on first use. Safe to call from any _ready.
@@ -215,6 +216,9 @@ func _start(entry: AudioEntry, stream: AudioStream) -> bool:
 		player = _voice
 	else:
 		player = _free_player()
+	if _fades.has(player):
+		(_fades[player] as Tween).kill()  # the player starts something new at its own level
+		_fades.erase(player)
 	player.stream = stream
 	player.bus = entry.bus
 	player.volume_db = entry.volume_db - randf() * entry.volume_random_db
@@ -340,6 +344,26 @@ func stop_sfx(key: StringName) -> void:
 	for p in _pool:
 		if p.stream == stream:
 			p.stop()
+
+
+## Fades out every player still playing `key` or one of its layers, if that sound is a long one
+## (AudioMap.cut_sound_seconds). Voice lines are left alone.
+func fade_out_long(key: StringName) -> void:
+	var entry := map.entry(key) if map != null else null
+	if entry == null:
+		return
+	var keys: Array[StringName] = [key]
+	keys.append_array(entry.layers)
+	for k in keys:
+		var stream := _stream_for(map.entry(k))
+		if stream == null or stream.get_length() <= map.cut_sound_seconds:
+			continue
+		for p in _pool:
+			if p.stream == stream and p.playing and not _fades.has(p):
+				var tween := create_tween().set_ignore_time_scale(true)
+				tween.tween_property(p, "volume_db", -60.0, map.cut_sound_fade)  # tune-ok
+				tween.tween_callback(p.stop)
+				_fades[p] = tween
 
 
 func _loop_again(player: AudioStreamPlayer) -> void:

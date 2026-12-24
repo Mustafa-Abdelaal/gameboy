@@ -70,8 +70,7 @@ let Haiku build that plan in the real project.
   `/mnt/f/Projects/gameboy-build-copy`. Refreshing throws away everything changed in the copy.
 - Inside the copy, remove a finished move so it can be built again: `python3 tools/anim/_test/take_out.py <id> <Name>`
   (`<Name>` is the move's name in its form). It refuses to run in the real project.
-- Two copies are still on disk: `/mnt/f/Projects/gameboy-build-copy` and `/mnt/f/Projects/gameboy-alice-copy`. Both can be
-  deleted at any time.
+- The two old copies (`gameboy-build-copy` and `gameboy-alice-copy`) were deleted on 2026-12-24. The command above makes a new one.
 
 ## Known open points
 

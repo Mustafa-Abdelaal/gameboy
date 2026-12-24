@@ -124,11 +124,11 @@ N | -510 | welt_lattice_rise | the light goes out, the book opens
 N | -476 | alice_vo_ult_once | "Once upon a time...", close on her face; over before the snap
 N | -396 | archer_layer_mark_glass | her fingers snap
 N | -392 | saber_ult_scatter | the page runs out over the floor
+N | -390 | alice_ult_swell | the swell starts with the first page and peaks as the whole book stands
 N | -340 | layer_lattice_ring_a | towers shoot up
 N | -304 | layer_lattice_thud | the last tower clicks in
 N | -286 | mydei_ult_plates | the gears drop and lock
 N | -248 | layer_lattice_bell_a | the last star line is drawn
-N | -230 | saber_ult_cast | back and up
 N | -192 | layer_lattice_chime | the whole book stands
 N | -146 | layer_lattice_hum | the spark
 N | -138 | ultimate_charge | it climbs

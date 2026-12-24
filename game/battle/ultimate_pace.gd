@@ -12,6 +12,8 @@ var _button: Button
 var _data: UltimateTakeover
 var _source := ""  # key of the hero whose ultimate is playing, "" = none
 var _skipped := false
+var _hurried := false  # a short repeat: its sounds still play at normal speed
+var _timeline: MoveTimeline
 var _seen := {}  # hero keys whose ultimate played in this battle
 var _slowed: Array[CombatantView] = []
 
@@ -83,7 +85,10 @@ func begin(key: String, timeline: MoveTimeline, data: UltimateTakeover) -> void:
 	_data = data
 	_source = key
 	_skipped = false
+	_timeline = timeline
+	_hurried = false
 	if _seen.has(key) and timeline != null:
+		_hurried = true
 		_clock.set_cinematic(short_rate(float(timeline.total_frames()) / float(maxi(timeline.fps, 1)), data.short_seconds))
 	_seen[key] = true
 	_button.disabled = false
@@ -113,8 +118,20 @@ func end() -> void:
 		return
 	_source = ""
 	_release()
+	if _hurried or _skipped:
+		_cut_long_sounds()
 	_clock.set_cinematic(1.0)
 	_button.visible = false
+
+
+## The move ran faster than its sounds: the long ones its own timeline started must not ring into later turns.
+func _cut_long_sounds() -> void:
+	var hub := AudioHub.existing()
+	if hub == null or _timeline == null:
+		return
+	for cue in _timeline.cues:
+		if cue.kind == &"sfx" and cue.name != &"":
+			hub.fade_out_long(cue.name)
 
 
 func _release() -> void:

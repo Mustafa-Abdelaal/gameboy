@@ -74,3 +74,20 @@ func test_the_duck_fades_down_and_back() -> void:
 	hub._fade_duck(_map.duck_release * 0.5)
 	assert_float(AudioServer.get_bus_volume_db(bus)).is_equal_approx(loud + _map.duck_db * 0.5, 0.01)
 	hub.queue_free()
+
+
+func test_fading_long_sounds_stops_the_swell_and_leaves_short_ones() -> void:
+	var hub := AudioHub.new()
+	add_child(hub)
+	hub.map = _map
+	hub.play_sfx(&"alice_ult_swell")
+	hub.play_sfx(&"ui_click")
+	var swell := hub._pool[0]
+	var click := hub._pool[1]
+	hub.fade_out_long(&"ui_click")
+	hub.fade_out_long(&"alice_ult_swell")
+	assert_bool(hub._fades.has(click)).is_false()
+	assert_bool(hub._fades.has(swell)).is_true()
+	await get_tree().create_timer(_map.cut_sound_fade + 0.2).timeout
+	assert_bool(swell.playing).is_false()
+	hub.queue_free()

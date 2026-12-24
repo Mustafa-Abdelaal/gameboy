@@ -34,6 +34,10 @@ extends Resource
 @export var voice_duck_min_priority: int = 1  # tune-ok
 ## How fast (seconds) the music comes back after a duck.
 @export var duck_release: float = 0.6  # tune-ok
+## A hurried or skipped ultimate ends before its sounds do: those of its timeline longer than this many seconds
+## fade out, over `cut_sound_fade` seconds.
+@export var cut_sound_seconds: float = 3.0  # tune-ok
+@export var cut_sound_fade: float = 0.25  # tune-ok
 ## Safety limiter on the Master bus: no sample leaves above this level, so loud pile-ups cannot clip.
 @export var limiter_ceiling_db: float = -1.0  # tune-ok
 ## Seconds the limiter takes to let go after a loud moment.
