@@ -468,6 +468,11 @@ class Seen(unittest.TestCase):
 
     def test_a_white_face_is_burnt_and_an_orange_one_lost_its_colour(self):
         skin, white, orange = (.9, .75, .7), (1, 1, .97), (.9, .6, .3)
+        turned = lambda way: watch_ult.faces_us([dict(self.row(2), hero=dict(self.row(2)["hero"], face=way, feet=[0, 0, 0]))], {"aspect": 16 / 9, "hero_height": 1.7})
+        eye = self.row(2)["camera"]["at"]
+        self.assertEqual(turned([eye[0], 0, eye[2]])[0], 1)
+        self.assertEqual(turned([-eye[0], 0, -eye[2]])[0], 0)
+        self.assertIsNone(watch_ult.faces_us([self.row(2)], {"aspect": 16 / 9, "hero_height": 1.7}))
         self.assertIsNone(watch_ult.burnt([self.row(2)]))
         limits = watch_ult.W
         good = watch_ult.burnt([self.row(2, skin=picture(skin, skin))])

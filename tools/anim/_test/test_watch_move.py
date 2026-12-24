@@ -287,6 +287,48 @@ class Reactions(unittest.TestCase):
         self.assertFalse(wm.reactions(data([row(1, self.CLOSE)]), [dict(row="M 3", a=20, b=40, faces=[])])[0]["ok"])
 
 
+class Poses(unittest.TestCase):
+    """The shots of the whole pose before the blow. Gintoki's light passed with his back to the camera, cut at the bottom and small."""
+
+    def ask(self, cam, turned=False, frames=20, **shot):
+        rows = [row(f, cam) for f in range(10, 10 + frames)]
+        if turned:    # his back to the front
+            for r in rows:
+                r["hero"]["bones"] = {k: [-v[0], v[1], -v[2]] for k, v in BODY.items()}
+        return {a["key"]: a for a in wm.poses(data(rows), [dict(row="M 1", a=10, b=10 + frames, **shot)])}
+
+    def test_a_whole_hero_from_the_front_is_a_yes(self):
+        got = self.ask(camera((-1.8, 1.2, 3.0), (0, 0.9, 0), 45))
+        self.assertEqual(set(got), {"shot_turned", "shot_pose"})
+        self.assertTrue(all(a["ok"] for a in got.values()), got)
+
+    def test_his_back_is_a_no_whatever_the_row_says(self):
+        got = self.ask(camera((-1.8, 1.2, 3.0), (0, 0.9, 0), 45), turned=True)
+        self.assertFalse(got["shot_turned"]["ok"])
+        self.assertIn("degrees away", got["shot_turned"]["why"])
+
+    def test_small_and_cut_at_the_bottom_is_a_no_but_close_and_cut_is_not(self):
+        got = self.ask(camera((-1.8, 1.2, 3.0), (0, 2.25, 0), 45))
+        self.assertIn("cut at the bottom and still fills only", got["shot_pose"]["why"])
+        self.assertFalse(got["shot_pose"]["ok"])
+        self.assertTrue(self.ask(camera((-1.0, 1.3, 1.9), (0, 1.2, 0), 45))["shot_pose"]["ok"])
+        self.assertFalse(self.ask(camera((-6, 1.2, 14), (0, 0.9, 0), 45))["shot_pose"]["ok"])    # whole, but far away
+
+    def test_a_no_forbids_the_pass(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(wm.say(list(self.ask(BEHIND).values())), sum(not a["ok"] for a in self.ask(BEHIND).values()))
+            self.assertGreater(wm.say(list(self.ask(BEHIND).values())), 0)
+
+    def test_which_rows_are_asked(self):
+        low = ["-86>-44", "low_wide", "cut", "still", "from the front, low"]
+        pick = lambda M, blow=-52: [(a, b) for _, a, b in wm.pose_rows(M, blow)]
+        self.assertEqual(pick([low, ["-44>34", "target", "cut", "still", "facing us"]]), [(-86, -52)])
+        self.assertEqual(pick([["-122>-60", "low_wide", "push", "slow", "from his right side"], low]), [(-98, -86), (-86, -52)])
+        for other in (["-86>-44", "face", "cut", "still", "from the front"], ["-86>-44", "low_wide", "follow", "stays low", "both"],
+                      ["-86>-44", "wide", "cut", "still", "she stands small, seen from behind"], ["0>40", "wide", "cut", "still", "the blast"]):
+            self.assertEqual(pick([other]), [], other)
+
+
 class Fight(unittest.TestCase):
     """A hero who hits by himself: he runs to an enemy 8 m away, stands 1.2 m before it, hits at frame 10 and is home at frame 20."""
 

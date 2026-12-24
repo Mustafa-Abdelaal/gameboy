@@ -83,6 +83,11 @@ class Pick(unittest.TestCase):
         moving = rows(["-90>-20 | target | follow | - | -"], PUNCH)
         self.assertEqual(camera_pick.pick("light", False, dict(moving, G=behind))["name"], "strike_side")    # nobody runs along past the enemy
 
+    def test_a_pose_from_his_right_side_has_a_shot_of_its_own(self):
+        for M, name in ((["-122>-44 | low_wide | cut | still | from his right side, low"], "side_low"), (["-122>-44 | low_wide | cut | still | from the front, low"], "front_wide"),
+                        (["-122>-86 | face | cut | still | from the front", "-86>-44 | low_wide | cut | still | from her right side, low"], "side_low")):
+            self.assertEqual(camera_pick.pick("light", False, rows(M, PUNCH))["shots"][-1]["name"], name)
+
     def test_no_camera_rows_no_camera_move(self):
         self.assertIsNone(camera_pick.pick("basic", True, rows(["8>40 | neutral | return | - | -"]))["name"])
 

@@ -129,6 +129,13 @@ def size_seen(row, at, metres):
     return metres / max(2 * dot(sub(at, camera["at"]), [-x for x in camera["back"]]) * math.tan(math.radians(camera["fov"] / 2)), 1e-6)
 
 
+def faces_us(rows, data):
+    """-> (share of the pictures in which the face is turned to the camera, degrees in the middle one), or None: not measured. The yaw of the
+    card only says where the camera stands; a clip can turn the head away from it."""
+    turned = [seen.face_at(r, data)[1] for r in rows if r["hero"].get("face") and not r["hero"]["hidden"]]
+    return (sum(t <= seen.L["face_deg"] for t in turned) / len(turned), sorted(turned)[len(turned) // 2]) if turned else None
+
+
 def burnt(rows):
     """The pictures of her face -> (share of nearly white points, blue as a share of red), or None without a face"""
     dots = [p for r in rows if r.get("skin") for p in pixels({"small": r["skin"]})]
@@ -216,6 +223,9 @@ def answers(card, data):
             worst = max(cut, key=cut.get)
             say("%s: %s not cut" % (name, " and ".join(need)), cut[worst] <= 1 - W["seen_share"], "%s out of the picture %.0f%% of the time" % (worst, cut[worst] * 100), "a smaller size= or a wider shot")
         if info["whole"] in ("eyes", "head") and s["yaw"] > 60:
+            faces = faces_us(part, data)
+            if faces:
+                say("%s: her face is turned to us" % name, faces[0] >= W["seen_share"], "%.0f%% of the time, %.0f degrees away in the middle of the shot" % (faces[0] * 100, faces[1]), "another yaw, or another clip in the B row that runs then")
             eyes = [r["head"]["eyes"] for r in part if "eyes" in r.get("head", {})]
             if eyes:
                 say("%s: her eyes free" % name, sum(eyes) / len(eyes) >= W["eyes_share"], "%.0f%% of the nearer eye seen" % (100 * sum(eyes) / len(eyes)), "another yaw, or a hand gesture lower than the face")

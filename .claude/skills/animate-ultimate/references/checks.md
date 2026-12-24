@@ -42,6 +42,7 @@ It plays the real battle at 60 pictures a second, unseen, and measures every pic
 | hero, enemies at ... | in that part of the picture 80% of the shot (a moving camera: of its second half) |
 | not seen | in the picture 20% of the shot at most |
 | eyes / hands / body not cut | those bones inside the picture 80% of the shot |
+| her face is turned to us | the real direction of the head bone, not where the camera stands (EYES, FACE, UPPER, HALF from the front) |
 | her eyes free | half or more of the nearer eye is not behind a hand, hair or sleeve |
 | nothing between the camera and her face | no prop in the way 80% of the shot |
 | she is big enough | feet to head fill the share in "hero at least" of [shots](shots.md) (the middle picture of the shot) |

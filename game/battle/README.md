@@ -156,6 +156,7 @@ A move can play from a timeline: a short list of named phases (beats) and cues t
   | `lob_shoulder_snap` | Beside the shoulder with the hand in view, up with a high arc, then a short snap-zoom on the target |
   | `heavy_low_blast` | Low front three-quarter with a small tilt, pushing in, then a wide view of the blast |
   | `face_front`, `face_close`, `front_wide`, `blast_wide` | Reaction shots, entered with a cut or a glide: the attacker from the front (waist to hat, or the face alone), the attacker with something big beside, the whole arena |
+  | `side_low` | The attacker alone from his right side; hangs on the hips, so a low crouch stays in the picture. A cut |
   | `face_beside`, `flight_follow` | The attacker from the front with what floats over the palm; then behind the thing that flies, until the whole enemy stands in the picture. The second starts with a cut |
   | `strike_side`, `strike_side_heavy` | A melee wind-up from the front quarter (heavy: low and tilted), then both bodies from the side at the blow |
 

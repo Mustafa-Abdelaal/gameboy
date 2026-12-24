@@ -122,7 +122,7 @@ static func _face_picture(hero: CombatantView, tall: float, camera: Camera3D, im
 	if not at.is_finite():
 		return ""
 	at += Vector3.UP * tall * FACE_HALF
-	if hero.is_cue_hidden() or camera.is_position_behind(at) or (camera.global_position - at).dot(-hero.global_basis.z) <= 0.0:
+	if hero.is_cue_hidden() or camera.is_position_behind(at) or (camera.global_position - at).dot(MoveWatchProbe.face_way(hero)) <= 0.0:
 		return ""
 	var seen := Vector2(image.get_size()) / camera.get_viewport().get_visible_rect().size
 	var middle := camera.unproject_position(at) * seen

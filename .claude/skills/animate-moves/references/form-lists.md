@@ -63,7 +63,8 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
   high arc, snap to the target; `low_wide` push = low front, wide for the blast. With a weapon or fist: the same
   words film from the side. `neutral` or `behind` push = the old view from the back (hides hands and face).
   **Reaction shots** (a face that carries the idea), any kind of move, before or after the hit: `face`, with "close-up" =
-  her face alone, else waist to hat, both from the front; `low_wide` with "front" = her and something big beside her;
+  her face alone, else waist to hat, both from the front; `low_wide` with "front" = her and something big beside her,
+  with "from his right side" = his pose, crown to hands (a clip that turns his chest to that side: `watch` says so);
   `wide` `cut` = the blast from far away; `target` `follow` with "cuts behind the orb, goes with it" = with the thing that flies, up to the enemy. Gaze `camera` in the `F` row turns the head to the player, in a `face` shot only. `cut` jumps there; `push` or `pull` glides. `watch` measures if the face reads.
   A row nothing fits is printed by `plan` and `wire`: change its words, never leave it.
 - **Several hits** (every light, 2 to 5): one `C` row each, the first at 0, the same even gap (10 to 24), the last the

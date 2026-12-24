@@ -288,6 +288,10 @@ def form_frames(data):
 CUT_SHOWS = 2.01     # timeline frames after its cue a cut is on the screen
 
 
+TURN_FACE = ("in the F row that runs then write `camera` as the place to look at; does it say `camera` already, the clip turns the body away: "
+             "take other seconds or another clip in the A row that runs then, or film from the side the body turns to (M row `low_wide | cut | still | from his right side`)")
+
+
 def reactions(data, shots):
     """The shots of her or his face that the form adds: is there really a face to read? shots: [dict(row, a, b, faces)], a to b the
     timeline frames the camera stands there, faces = the words of the F rows shown in it; front: the row says `from the front`; thing: the
@@ -305,14 +309,15 @@ def reactions(data, shots):
         found = [face_at(r, data) for r in rows]
         bad = [(form(r["frame"]), f[2]) for r, f in zip(rows, found) if f[2]]
         add("shot_eyes", "the eyes can be seen", len(bad) <= len(rows) * (1 - L["shot_share"]),
-            "%s, frames %d to %d" % (bad[0][1], bad[0][0], bad[-1][0]) if bad else "on all its frames", "in the F row that runs then write `camera` as the place she looks at; is an arm in front, write `beside the waist` in the A row that runs then")
+            "%s, frames %d to %d" % (bad[0][1], bad[0][0], bad[-1][0]) if bad else "on all its frames",
+            TURN_FACE + "; is an arm in front, write `beside the waist` in the A row that runs then")
         hidden = [(form(r["frame"]), before_mouth(r, data, "")) for r in rows]
         hidden = [h for h in hidden if h[1]]
         add("shot_mouth", "nothing is in front of the mouth", len(hidden) <= len(rows) * (1 - L["shot_share"]),
             "%s, frames %d to %d" % (hidden[0][1], hidden[0][0], hidden[-1][0]) if hidden else "free on all its frames", "write `beside the waist` for that hand in the A row that runs then")
         if s.get("front"):
             turned = sorted(f[1] for f in found)[len(found) // 2]
-            add("shot_front", "the face looks to the camera", turned <= L["front_face_deg"], "turned %.0f degrees away, at most %d" % (turned, L["front_face_deg"]), "in the F row that runs then write `camera` as the place she looks at")
+            add("shot_front", "the face looks to the camera", turned <= L["front_face_deg"], "turned %.0f degrees away, at most %d" % (turned, L["front_face_deg"]), TURN_FACE)
         if s.get("thing"):
             held = [r for r in rows if r.get("thing") and r.get("verb") not in (None, "fly", "fade", "burst")]
             shown = sum(inside(on_screen(r["camera"], r["thing"], data["aspect"])) for r in held) / max(1, len(held))
@@ -331,6 +336,68 @@ def reactions(data, shots):
             id_ = data.get("words", {}).get(word, word)
             seen = sum(r.get("expression") == id_ and not f[2] for r, f in zip(rows, found)) * 60 / data["fps"]
             add("shot_face", "'%s' can be read" % word, seen >= L["read_face"], "shown for %d frames of 60 a second, at least %d" % (seen, L["read_face"]), "let the F row and the M row overlap longer")
+    return out
+
+
+def turned_from(row):
+    """Degrees his chest is turned away from the camera, seen from above (0 = frontal, 180 = his back), or None: no shoulders measured."""
+    bones = row["hero"]["bones"]
+    if not {"LeftUpperArm", "RightUpperArm", "Chest"} <= set(bones):
+        return None
+    across, eye = sub(bones["LeftUpperArm"], bones["RightUpperArm"]), sub(row["camera"]["at"], bones["Chest"])
+    return degrees_between([-across[2], 0, across[0]], [eye[0], 0, eye[2]])
+
+
+def fills(row, data):
+    """The share of the picture's height the part of him that is in the picture takes."""
+    spots = [on_screen(row["camera"], p, data["aspect"]) for p in row["hero"].get("all") or row["hero"]["bones"].values()]
+    ys = [max(-1.0, min(1.0, s[1])) for s in spots if s]
+    return (max(ys) - min(ys)) / 2 if ys else 0.0
+
+
+def pose_rows(M, blow):
+    """The M rows that show the hero himself before the blow sets off, so his pose must be read -> [(row, from, to)] in form frames.
+    Not a shot of his face (reactions asks those), of the enemy, from the back, or one that runs along with him (hero_in and run_in ask those)."""
+    out, camera = [], [m for m in M if m[2] not in ("shake", "still")]
+    for m, after in zip(camera, camera[1:] + [None]):
+        a = camera_pick.start(m)
+        end = min(blow, camera_pick.start(after)) if after else blow
+        if m[1] in L["pose_shots"] and m[2] in ("cut", "push", "pull") and not re.search(r"\bbehind (him|her)\b|from behind|from the back", " ".join(m[3:]).lower()):
+            a = a if m[2] == "cut" else a + L["pose_there"] if m is camera[0] else int(m[0].split(">")[1])
+            out += [(m, a, end)] if a < end else []
+    return out
+
+
+def poses(data, shots):
+    """The shots of his whole pose before the blow: is it seen? shots: [dict(row, a, b)], a to b in timeline frames. -> like reactions()"""
+    out, form = [], form_frames(data)
+    for s in shots:
+        rows = [r for r in data["rows"] if s["a"] + CUT_SHOWS <= r["frame"] <= s["b"] - 0.01 and not r["hero"]["hidden"]]
+        if not rows:
+            continue
+        where = "pose shot %d to %d" % (form(s["a"]), form(s["b"]))
+
+        def add(key, question, bad, fix):
+            """bad: [(form frame, what is wrong)]"""
+            out.append(dict(key=key, question="%s: %s" % (where, question), ok=len(bad) <= len(rows) * (1 - L["shot_share"]), fix=fix, row=s["row"],
+                            why="%s, frames %d to %d" % (bad[len(bad) // 2][1], bad[0][0], bad[-1][0]) if bad else "on all its frames"))
+        bad = []
+        for r in rows:
+            chest = turned_from(r)
+            if chest is None or chest > L["behind_deg"]:
+                bad.append((form(r["frame"]), "his chest could not be measured" if chest is None else "his chest is turned %.0f degrees away, at most %d" % (chest, L["behind_deg"])))
+        add("shot_turned", "his body is seen from the front or the side", bad, "the clip turns him away from this camera: film him from the side he turns to, M row "
+            "`low_wide | cut | still | from his right side` (every camera at the hero stands on his right); still a no: take other seconds or another clip in the A row that runs then")
+        bad = []
+        for r in rows:
+            bones, share, cut, head = r["hero"]["bones"], fills(r, data), cut_at(r, "hero", data), face_at(r, data)[0]
+            lost = [n for n in ("Head", "Chest", "Hips", "RightHand", "LeftHand") if n in bones and not inside(on_screen(r["camera"], bones[n], data["aspect"]))]
+            least = L["pose_head_px"]
+            why = "the %s is outside the picture" % " and the ".join(lost) if lost else "he %s and still fills only %.0f%% of its height, at least %.0f%%" % (cut, share * 100, L["pose_share"] * 100) if cut and share < L["pose_share"] \
+                else "his head is %.0f pixels tall, at least %d" % (head, least) if head < least else ""
+            bad += [(form(r["frame"]), why)] if why else []
+        add("shot_pose", "head, chest, hips and hands are in the picture, large enough", bad,
+            "write the M row as `low_wide | cut | still | from his right side`: that camera follows his hips, the others aim where he stood upright")
     return out
 
 
@@ -836,7 +903,7 @@ def watch(cid, what, out=None, picks=None):
     """picks: the clips `build` chose per beat; a FIX is tried with them before it is printed."""
     LAST.clear()
     start, release, hand, beats, name, ask, there = 0.0, None, None, [], "%s_%s" % (cid, what), None, None
-    until, cuts, shots, thing = None, [], [], "thrown thing"
+    until, cuts, shots, stands, thing = None, [], [], [], "thrown thing"
     kind, clock, form_rows = what, None, None
     if what not in KINDS:
         head, rows, lines = move.load_form(cid, what)
@@ -890,6 +957,9 @@ def watch(cid, what, out=None, picks=None):
     first, last = (on(beats[0][0]), on(max(b[1] for b in beats))) if beats else (0.0, contact + L["after"])
     must = ([on(release)] if release is not None else []) + [contact]
     shots = [dict(s, a=on(s["a"]), b=on(s["b"]), hand=None if s["hand"] is None else (hand, on(s["hand"]))) for s in shots]
+    if form_rows:    # up to the blow: the start of the last strike, the release or the first hit
+        ends = [x for x in (camera_pick.strike_start(form_rows), release, min((int(c[0]) for c in form_rows["C"]), default=None)) if x is not None]
+        stands = [dict(row="M | " + " | ".join(m), a=on(a), b=on(b)) for m, a, b in pose_rows(form_rows["M"], min(ends, default=0))]
     must += [on(int(f[0].split(">")[0]) + L["read_face"]) for f in (rows["F"] if shots else []) if any(s["a"] <= on(int(f[0].split(">")[0])) < s["b"] for s in shots)]
     move.check_memory()
     work = os.path.join(ROOT, "pipeline", cid, "work", "watch")
@@ -914,7 +984,7 @@ def watch(cid, what, out=None, picks=None):
         return tried[key]
     LAST.extend(fight(data, fights, planted, [on(c) for c in cuts], away, on_foot, form_rows, accepts, lambda clip: corrections.clip_length(cid, clip), kind))
     stops = say(LAST + answers(data, max(0.0, on(start)) if beats else 0.0, on(release) if release is not None else None, hand,
-                     ask, None if there is None else on(there), None if until is None else on(until), [on(c) for c in cuts], away, thing) + reactions(data, shots), ask is not None)
+                     ask, None if there is None else on(there), None if until is None else on(until), [on(c) for c in cuts], away, thing) + poses(data, stands) + reactions(data, shots), ask is not None)
     print("PICTURE %s  (look: is the gesture, the face, the flight and the hit clear, as one calm move?)" % strip)
     if stops:
         print("FAIL  NOT PASSED %s: %d answers say the idea of the move is not seen. Do the first FIX line above: change only the row it names. For an M or F row then run form, wire, watch; for any other row form, plan, try, keep, wire, watch. A NOTE is no reason to change anything." % (name, stops))

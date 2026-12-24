@@ -155,6 +155,7 @@ different KINDS of bits, not because of more of one kind.
 | `face_beside` | the same, with what floats over her palm in the picture |
 | `flight_follow` | cuts in behind the thing that flies and goes with it, until the whole enemy stands in the picture |
 | `front_wide` | hero and something big beside the hero, from the front |
+| `side_low` | the hero alone from the right side, crown to hands, also when he sinks low ("from his right side") |
 | `blast_wide` | the whole arena, for a very big blast |
 
 One camera move and the way back; no cuts. Two exceptions. A **reaction shot**: a `face` or `wide` row may `cut`, because the

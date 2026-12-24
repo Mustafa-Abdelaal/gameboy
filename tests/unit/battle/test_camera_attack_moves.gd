@@ -19,6 +19,7 @@ const FOE_CHEST := 1.2
 const FOE_TOP := 1.8
 const BLAST_HERO_MOST := 0.4  # share of the picture height: she is small against the fire
 const FACE_FRONT := 25.0  # degrees away from the front, at most
+const SIDE_HEAD := 0.1  # share of the picture height the head takes in the side shot, at least
 const PARTY := 4
 const FOES := 3
 
@@ -154,6 +155,31 @@ func test_the_shot_of_a_face_beside_its_prop_sees_the_face_from_the_front() -> v
 			var seen := rad_to_deg(Vector2(foe.x - hero.x, foe.z - hero.z).angle_to(Vector2(pose.position.x - hero.x, pose.position.z - hero.z)))
 			if not _inside(spot) or absf(seen) > FACE_FRONT:
 				bad.append("%s frame %d: the head is at %s, seen from %d degrees" % [label, frame, spot, seen]))
+	assert_str("\n".join(bad)).is_empty()
+
+
+## A hero who grips his sword and sinks low, his body turned to his right: from the crown to the hands, standing and
+## crouching, a head tall enough to read. The camera hangs on his hips, so the points are counted from there.
+func test_the_side_shot_holds_a_hero_who_stands_and_who_sinks_low() -> void:
+	var bad := PackedStringArray()
+	_each_place([&"side_low"], func(label: String, move: CameraMove, hero: Vector3, foe: Vector3, size: float) -> void:
+		var way := (foe - hero).normalized()
+		for key in move.keys:
+			if key.follow != &"hips":
+				bad.append("%s: it does not follow the hips" % label)
+			for hips: float in [0.95, 0.45]:
+				var up := Vector3.UP * hips * size
+				var pose := key.pose_for(hero + up, foe + up, way, size)
+				var crown := hero + Vector3.UP * (TOP if hips > 0.9 else 0.95) * size
+				for point: Vector3 in [crown, hero + up, hero + up + way * 0.5 * size, hero + up - way * 0.5 * size]:
+					if not _inside(_on_screen(pose, point)):
+						bad.append("%s hips at %.2f: %s is at %s" % [label, hips, point - hero, _on_screen(pose, point)])
+				var tall := absf(_on_screen(pose, crown).y - _on_screen(pose, crown - Vector3.UP * 0.22 * size).y)
+				if tall < SIDE_HEAD:
+					bad.append("%s hips at %.2f: the head is %.2f of the picture" % [label, hips, tall])
+				var seen := rad_to_deg(Vector2(way.x, way.z).angle_to(Vector2(pose.position.x - hero.x, pose.position.z - hero.z)))
+				if absf(seen) > FRONT[&"strike_side"]:
+					bad.append("%s: seen from %d degrees" % [label, seen]))
 	assert_str("\n".join(bad)).is_empty()
 
 

@@ -9,6 +9,7 @@ For the builder:
 - In `HSR_Saber_LowReady` the right foot steps out until 0.27 s. So the step is in the gather row, and the wait row holds one moment after it: a longer piece lets that foot slide back.
 - The stop of the lunge is a `hold` row with only 0.07 s of the clip. A longer piece swings the sword on.
 - The game still plays an older clip for this light (`custom/Gintoki_Light`). `build` puts the new one into the skin by itself.
+- Both the draw and the coil turn his chest and face to his right. So one camera stands on his right side for both; from the front you see his back.
 - Look at `HSR_Draw_Stand 0.40-0.90` in the first pictures: the right hand must be at the grip and only a finger of blade may show.
 
 He no longer puts the sword away in the picture: that alone takes half a second, and a light has to be over quickly. The sword is back in its sheath when he shows up in his place.
@@ -26,7 +27,7 @@ MUST_NOT: a full draw before he vanishes; a visible run; the hero turning to loo
 WEAPON: katana: sheathed at hip > finger out (-86) > drawn (-52) > sheathed at hip (34); bokuto stays at the hip
 COLOUR: white-blue, one colour
 A | -122>-116 | ready   | none   | none         | upright | none   | planted | ease  | stands side-on, left hand on the sheath, right hand hangs loose | Mix_Idle 0.00-0.10
-A | -116>-86  | draw    | R_hand | forward      | bent    | slight | planted | ease  | left thumb and right hand push the hilt out 0.06 m, only a finger of blade shows | HSR_Draw_Stand 0.40-0.90
+A | -116>-86  | draw    | R_hand | forward      | bent    | slight | step_L  | ease  | turns side-on, left foot steps out, left thumb and right hand push the hilt out 0.06 m, only a finger of blade shows | HSR_Draw_Stand 0.40-0.90
 A | -86>-70   | gather  | body   | down_forward | deep    | lean   | step_R  | build | sinks low, right foot steps out in front, chest forward, eyes on the enemy, right hand by the waist, left hand on the sheath | HSR_Saber_LowReady 0.00-0.27
 A | -70>-52   | wait    | none   | none         | deep    | lean   | planted | drift | perfectly still in the coiled pose, right hand by the waist, left hand on the sheath | HSR_Saber_LowReady 0.28-0.30
 A | -52>-44   | strike  | body   | forward      | deep    | deep   | step_R  | burst | front knee drives, body tips far forward as the blade starts out | HSR_Follow_LongLunge 1.30-1.44
@@ -54,7 +55,7 @@ G | 22   | 13.4 | 11.5 | 0.0 | 0.0
 G | 34   | 13.4 | 11.8 | 0.0 | 0.0
 G | 38   | 0.0  | 11.8 | 0.0 | 0.0
 G | 50   | 0.0  | 11.5 | 0.0 | 0.0
-F | -122>-86 | neutral | camera | chin down a little, as if somebody woke him
+F | -122>-86 | neutral | target | chin down a little, as if somebody woke him
 F | -86>-44  | focused | target | chin down
 F | -38>34   | cold    | down   | back to the enemy, level
 F | 38>50    | neutral | target | relaxed
@@ -66,8 +67,7 @@ V | 0>11    | slash_arc steel S down_right  | CORE  | target's shoulder         
 V | 11>22   | slash_arc steel S up_right    | CORE  | target's waist                      | 1.2 m, thin
 V | 22>40   | slash_arc steel L across_rl   | CORE  | target's chest                      | 2.6 m, one long flat line
 V | 22>38   | hit_burst steel M across_rl   | CORE  | target's chest                      | 1.2 m, clean
-M | -122>-86 | face     | cut    | still  | from the front, waist to hair: his bored face, the finger of blade at the lower edge
-M | -86>-44  | low_wide | cut    | still  | from the front, low: he sinks into the stance
+M | -122>-44 | low_wide | cut    | still  | from his right side, low: his bored face over the finger of blade, then he sinks into the stance
 M | -44>34   | target   | cut    | still  | he kneels in front, sword out, facing us; the enemy stands frozen beyond him
 M | 34>50    | neutral  | return | smooth | battle view
 N | -50 | swing_heavy             | he leaves, a rush of air

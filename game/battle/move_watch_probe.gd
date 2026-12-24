@@ -183,7 +183,7 @@ static func _camera(camera: Camera3D) -> Dictionary:
 
 
 static func _body(view: CombatantView) -> Dictionary:
-	var out := {"feet": _numbers(view.global_position + view.path_offset()), "face": _numbers(view.head_forward()),
+	var out := {"feet": _numbers(view.global_position + view.path_offset()), "face": _numbers(face_way(view)),
 			"hidden": view.is_cue_hidden() or not view.is_visible_in_tree(), "bones": {}, "all": []}
 	var skeleton := view._skeleton
 	if skeleton != null:
@@ -194,6 +194,25 @@ static func _body(view: CombatantView) -> Dictionary:
 			if index >= 0:
 				out["bones"][bone] = _numbers((skeleton.global_transform * skeleton.get_bone_global_pose(index)).origin)
 	return out
+
+
+## The way the face looks (world), for every hero. CombatantView.head_forward() is no answer here: for a skin without a toon preset it
+## gives the way the whole model stands, so a hero who turns his back still "looks" at the camera.
+static func face_way(view: CombatantView) -> Vector3:
+	var front := (view._model if view._model != null else view).global_transform.basis.orthonormalized().z
+	var bone := view._skeleton.find_bone(&"Head") if view._skeleton != null else -1
+	if bone < 0:
+		return front
+	var turn := view._head_look.world_turn() if view._head_look != null else Basis.IDENTITY  # the pose read here is without it
+	return turn * head_way(view._skeleton, bone, front)
+
+
+## Where the head bone looks now, whatever its own axes are: in the rest pose the face looks where the model does (`front`, world),
+## and it turns with the bone from there.
+static func head_way(skeleton: Skeleton3D, bone: int, front: Vector3) -> Vector3:
+	var space := skeleton.global_transform.basis.orthonormalized()
+	var turned := skeleton.get_bone_global_pose(bone).basis.orthonormalized() * skeleton.get_bone_global_rest(bone).basis.orthonormalized().inverse()
+	return (space * turned * space.inverse() * front).normalized()
 
 
 ## Where the weapon in each hand is from grip to tip, or the hand or foot itself ("bare").
