@@ -103,7 +103,7 @@ func _build(layer: SceneFxLayer) -> void:
 	node.visible = false
 	if node is GeometryInstance3D and _is_shader(layer):
 		(node as GeometryInstance3D).set_instance_shader_parameter("strength", strength)
-	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	var cam := camera_of(self)
 	var off := layer.offset * look.scale * size_scale
 	if layer.offset_in_view and cam != null:
 		off = cam.global_transform.basis * off  # the camera's own axes; the node itself is not rotated
@@ -310,6 +310,12 @@ func debris_of(layer_name: StringName) -> FxDebris:
 	return null
 
 
+## The camera that sees `node`, or null. A node taken out of the tree (the battle closes, an effect ends) has no
+## viewport, but signals and waits can still call it before it is freed.
+static func camera_of(node: Node) -> Camera3D:
+	return node.get_viewport().get_camera_3d() if node.is_inside_tree() else null
+
+
 ## The light of the place the effect plays in, or null (a scene without any).
 func surroundings() -> Environment:
 	return get_viewport().find_world_3d().environment
@@ -323,7 +329,7 @@ func floor_height() -> float:
 func aim_turn(at: Node3D) -> float:
 	if not is_nan(aim_degrees):
 		return deg_to_rad(aim_degrees)
-	var camera := get_viewport().get_camera_3d()
+	var camera := camera_of(self)
 	if camera == null:
 		return 0.0
 	var seen := camera.global_basis.inverse() * global_basis.z
@@ -333,7 +339,7 @@ func aim_turn(at: Node3D) -> float:
 ## 1, or -1 when a picture turned by `turn` radians has to be mirrored to bulge away from the attacker (the way the
 ## effect's own +Z points on the screen).
 func bulge_side(turn: float) -> float:
-	var camera := get_viewport().get_camera_3d()
+	var camera := camera_of(self)
 	if camera == null:
 		return 1.0
 	var seen := camera.global_basis.inverse() * global_basis.z

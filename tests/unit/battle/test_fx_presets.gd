@@ -247,3 +247,24 @@ func test_flashes_off_reaches_the_effect() -> void:
 	_player._process(FRAME)
 	var fx := _player.get_child(0).get_child(0) as SceneFx
 	assert_float(fx.strength).is_equal_approx(0.3, 0.0001)
+
+
+## A closing battle takes effects out of the tree while the skeleton still calls them: no camera, no error.
+func test_an_effect_out_of_the_tree_asks_for_no_camera() -> void:
+	var skeleton := _actor.get_child(0) as Skeleton3D
+	var fx := SceneFx.new()
+	fx.look = _preset(&"blade_trail").look
+	fx.palette = _picks().palettes[&"steel"]
+	fx.blade = BladeHold.find(_actor, [&"hand"] as Array[StringName])
+	add_child(fx)
+	auto_free(fx)
+	for i in 3:
+		skeleton.set_bone_pose_rotation(0, Quaternion(Vector3.BACK, i * 0.4))
+		fx._process(FRAME)
+	remove_child(fx)
+	await assert_error(func() -> void: skeleton.skeleton_updated.emit()).is_success()
+	await assert_error(func() -> void: fx.aim_turn(fx)).is_success()
+	await assert_error(func() -> void: fx.bulge_side(0.0)).is_success()
+	var cues := CuePlayer.new()  # never added: a look cue's head still asks it where the camera is
+	auto_free(cues)
+	await assert_error(func() -> void: cues._seen_by(TimelineCue.LOOK_AT_CAMERA, null)).is_success()

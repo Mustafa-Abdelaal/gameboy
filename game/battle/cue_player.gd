@@ -768,7 +768,7 @@ func _light_stage(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantV
 ## What a look cue's head follows: the camera, the thing called `thing`, or the other fighter's chest without a name.
 func _seen_by(thing: StringName, other: CombatantView) -> Variant:
 	if thing == TimelineCue.LOOK_AT_CAMERA:
-		var camera := get_viewport().get_camera_3d()
+		var camera := SceneFx.camera_of(self)
 		return camera.global_position if camera != null else null
 	if not thing.is_empty():
 		return thing_spot(thing)

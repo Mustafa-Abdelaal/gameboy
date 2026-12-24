@@ -196,7 +196,7 @@ func settle_blade() -> void:
 
 
 func redraw_blade() -> void:
-	var camera := _fx.get_viewport().get_camera_3d()
+	var camera := SceneFx.camera_of(_fx)
 	if camera != null:
 		_ribbon.draw((node as MeshInstance3D).mesh as ImmediateMesh, camera.global_position)
 
@@ -407,7 +407,7 @@ func _draw_trail(local: float) -> void:
 		_spot_times.remove_at(0)
 	var mesh := (node as MeshInstance3D).mesh as ImmediateMesh
 	mesh.clear_surfaces()
-	var camera := _fx.get_viewport().get_camera_3d()
+	var camera := SceneFx.camera_of(_fx)
 	if _spots.size() < 2 or camera == null:  # tune-ok
 		return
 	var half := layer.size_start * _k * layer.stretch.x * 0.5  # tune-ok
