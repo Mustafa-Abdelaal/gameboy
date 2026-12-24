@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1_ebfln"]
+
+[resource]
+script = ExtResource("1_ebfln")
+id = &"madara"
+character_id = &"madara"
+marks = {
+"imported/Shared_mydei_basic": PackedFloat32Array(0.467),
+"imported/Shared_mydei_heavy": PackedFloat32Array(0.7, 1.417, 2.183),
+"imported/Shared_mydei_light": PackedFloat32Array(0.133, 0.3),
+"imported/Shared_mydei_ultimate": PackedFloat32Array(6.067, 6.267)
+}
+extra_hit_gap = 0.12

@@ -6,8 +6,8 @@
  "interp": "eased",
  "base": "stance_relaxed",
  "keys": {
-  "R_UpperArm": [[0, 2, -70, 42], [0.5, 2, -70, 42, "inout"]],
-  "R_LowerArm": [[0, -24, -40, 0], [0.5, -24, -40, 0, "inout"]],
-  "R_Hand": [[0, 0, 0, 0], [0.5, 0, 0, 0, "inout"]],
+  "R_UpperArm": [[0, 24, -40, 68], [0.5, 24, -40, 68, "inout"]],
+  "R_LowerArm": [[0, -60, -22, -4], [0.5, -60, -22, -4, "inout"]],
+  "R_Hand": [[0, -1, -18, -7], [0.5, -1, -18, -7, "inout"]],
   "R_hand_shape": [[0, "grip"], [0.5, "grip"]]
  }}

@@ -1,0 +1,77 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-24 22:52:56",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/madara/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-24 22:53:00",
+      "seconds": 4.3,
+      "outputs": [
+        "pipeline/madara/work/inspect.json",
+        "pipeline/madara/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-24 23:01:51",
+      "seconds": 0.6,
+      "outputs": [
+        "pipeline/madara/work/madara_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-24 23:01:51",
+      "seconds": 0.6,
+      "outputs": [
+        "pipeline/madara/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-24 23:02:49",
+      "seconds": 57.1,
+      "outputs": [
+        "assets/characters/madara/madara.glb",
+        "assets/characters/madara/madara.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-24 23:02:49",
+      "seconds": 57.9,
+      "outputs": [
+        "assets/characters/madara/madara_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-24 23:26:33",
+      "seconds": 10.7,
+      "outputs": [
+        "assets/characters/madara/madara_anims.res",
+        "assets/characters/madara/madara_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-24 23:26:43",
+      "seconds": 20.6,
+      "outputs": [
+        "pipeline/madara/work/logs/qa.log"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-24 23:26:51",
+      "seconds": 28.9,
+      "outputs": [
+        "content/skins/madara_default.tres"
+      ]
+    },
+    "stock": {
+      "done_at": "2026-12-24 23:32:16",
+      "seconds": 353.8,
+      "outputs": [
+        "assets/characters/madara/madara_stock.res"
+      ]
+    }
+  }
+}

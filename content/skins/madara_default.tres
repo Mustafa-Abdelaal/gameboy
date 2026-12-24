@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/madara/madara_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/madara_cloth.tres" id="cloth"]
+
+[resource]
+script = ExtResource("script")
+id = &"madara_default"
+display_name = "Madara (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Shared_mydei_idle"
+anim_attack = &"custom/Slash"
+anim_hit = &"imported/Shared_mydei_light_hit"
+anim_defeat = &"imported/Shared_mydei_defeat"
+skirt_physics = ExtResource("cloth")
+move_anims = {
+&"madara_basic": [&"imported/Shared_mydei_basic"],
+&"madara_light": [&"imported/Shared_mydei_light"],
+&"madara_heavy": [&"imported/Shared_mydei_heavy"],
+&"madara_ultimate": [&"imported/Shared_mydei_ultimate"]
+}
+moments = {
+&"heavy_hit": &"imported/Shared_mydei_heavy_hit",
+&"stagger_start": &"imported/Shared_mydei_stagger_start",
+&"stagger_loop": &"imported/Shared_mydei_stagger_loop",
+&"stagger_recover": &"imported/Shared_mydei_stagger_recover",
+&"victory": &"imported/Shared_mydei_victory"
+}

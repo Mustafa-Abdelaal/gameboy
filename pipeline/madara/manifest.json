@@ -1,0 +1,67 @@
+{
+  "id": "madara",
+  "display_name": "Madara",
+  "source": "inbox/madara/madara.glb",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "turn_y_degrees": 0,
+  "decided_by": {
+    "turn_y_degrees": "auto: inspect.json says: unknown, assumed -Y",
+    "character.bonemap": "owner 2026-12-24",
+    "character.weapon": "owner 2026-12-24"
+  },
+  "character": {
+    "drop": "none",
+    "bonemap": "yes",
+    "weapon": "none"
+  },
+  "exclude_bones": [
+    "L_frontcape_bone1",
+    "L_frontcape_bone2",
+    "L_frontcape_bone3",
+    "L_frontcape_bone4",
+    "L_sidecape_bone1",
+    "L_sidecape_bone2",
+    "L_backcape_bone1",
+    "L_backcape_bone2",
+    "R_frontcape_bone1",
+    "R_frontcape_bone2",
+    "R_frontcape_bone3",
+    "R_sidecape_bone1",
+    "R_sidecape_bone2",
+    "R_backcape_bone1",
+    "R_backcape_bone2"
+  ]
+}
