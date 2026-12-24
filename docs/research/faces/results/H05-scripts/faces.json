@@ -1,0 +1,3 @@
+{"alice": {"note": "right brow shows, left brow is behind the fringe"},
+ "raiden_shogun": {"note": "right brow shows; a negative Eye_Tired opens a grey band above the iris, so it is held at 0", "limits": {"Eye_Tired": [0, 9], "Eye_Ha": [-9, 1.3]}},
+ "lasignora": {"note": "a mask covers her right eye and brow, so one-sided beats use the left", "mirror": ["wink", "smug_short", "smug_long"]}}

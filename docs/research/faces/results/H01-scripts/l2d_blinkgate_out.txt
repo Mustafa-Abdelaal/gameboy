@@ -1,0 +1,22 @@
+changes 25 with a shut eye 19 expected by chance 12.4
+shut middle minus change start, frames n= 19 median  18.0  middle half  13.8.. 28.0  range -10.0..62.0
+as a share of the change n= 19 median   0.6  middle half   0.5..  0.9  range -0.4..1.0
+Haru haru_g_m04.motion3.json 24 59 36 47
+Haru haru_g_m10.motion3.json 21 40 40 40
+Haru haru_g_m10.motion3.json 216 280 227 270
+Haru haru_g_m12.motion3.json 153 224 175 206
+Haru haru_g_m14.motion3.json 32 82 41 56
+Haru haru_g_m16.motion3.json 63 125 125 125
+Haru haru_g_m25.motion3.json 45 58 48 51
+Haru haru_g_m25.motion3.json 105 136 112 132
+Haru haru_g_m26.motion3.json 62 75 66 70
+Haru haru_g_m26.motion3.json 183 250 200 244
+Hiyori Hiyori_m02.motion3.json 259 286 247 251
+Hiyori Hiyori_m06.motion3.json 244 257 257 257
+Hiyori Hiyori_m07.motion3.json 26 37 26 31
+Hiyori Hiyori_m09.motion3.json 14 31 26 31
+Mao special_02.motion3.json 347 372 358 372
+Mao special_02.motion3.json 464 494 485 494
+Ren mtn_02.motion3.json 3 36 31 36
+Ren mtn_02.motion3.json 184 215 202 206
+Ren mtn_03.motion3.json 72 98 89 92

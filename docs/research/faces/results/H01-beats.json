@@ -1,0 +1,1110 @@
+{
+ "about": "H01 face timing. 60 frames a second. Weights 0 to 1 (a few go past 1, as in face_shapes.json).",
+ "beats": [
+  {
+   "beat": "smile",
+   "length": 116,
+   "hold": [
+    27,
+    84
+   ],
+   "use": "sudden joy, a win",
+   "ends_on": "neutral",
+   "gaze": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "head": [
+    [
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     32,
+     -3,
+     0,
+     3
+    ],
+    [
+     84,
+     -2,
+     0,
+     4
+    ],
+    [
+     116,
+     0,
+     0,
+     0
+    ]
+   ],
+   "blink_at": [
+    58
+   ],
+   "drift": {
+    "shapes": [
+     "Mouth_Smile02"
+    ],
+    "amount": 0.06,
+    "every": 77
+   },
+   "parts": [
+    {
+     "part": "lids",
+     "shape": "Eye_Lowereyelid",
+     "keys": [
+      [
+       0,
+       "now"
+      ],
+      [
+       18,
+       0.8
+      ],
+      [
+       84,
+       0.8
+      ],
+      [
+       110,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "brows",
+     "shape": "Brow_Smily_L",
+     "keys": [
+      [
+       2,
+       "now"
+      ],
+      [
+       20,
+       1
+      ],
+      [
+       84,
+       1
+      ],
+      [
+       112,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "brows",
+     "shape": "Brow_Smily_R",
+     "keys": [
+      [
+       2,
+       "now"
+      ],
+      [
+       20,
+       1
+      ],
+      [
+       84,
+       1
+      ],
+      [
+       112,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "mouth",
+     "shape": "Mouth_Smile02",
+     "keys": [
+      [
+       3,
+       "now"
+      ],
+      [
+       27,
+       0.9
+      ],
+      [
+       86,
+       0.9
+      ],
+      [
+       116,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    }
+   ]
+  },
+  {
+   "beat": "surprise",
+   "length": 62,
+   "hold": [
+    9,
+    42
+   ],
+   "family": "surprise",
+   "use": "something she did not expect",
+   "ends_on": "neutral (or straight into the next feeling at 42)",
+   "gaze": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "head": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     15,
+     -5,
+     0,
+     0
+    ],
+    [
+     42,
+     -4,
+     0,
+     0
+    ],
+    [
+     62,
+     0,
+     0,
+     0
+    ]
+   ],
+   "parts": [
+    {
+     "part": "lids",
+     "shape": "Eye_Ha",
+     "keys": [
+      [
+       0,
+       "now"
+      ],
+      [
+       7,
+       1.5
+      ],
+      [
+       42,
+       1.4
+      ],
+      [
+       58,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "lids",
+     "shape": "Eye_Tired",
+     "keys": [
+      [
+       0,
+       "now"
+      ],
+      [
+       7,
+       -1
+      ],
+      [
+       42,
+       -1
+      ],
+      [
+       58,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "brows",
+     "shape": "Brow_Up_L",
+     "keys": [
+      [
+       0,
+       "now"
+      ],
+      [
+       8,
+       1.4
+      ],
+      [
+       42,
+       1.3
+      ],
+      [
+       62,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "brows",
+     "shape": "Brow_Up_R",
+     "keys": [
+      [
+       0,
+       "now"
+      ],
+      [
+       8,
+       1.4
+      ],
+      [
+       42,
+       1.3
+      ],
+      [
+       62,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "mouth",
+     "shape": "Mouth_A01",
+     "keys": [
+      [
+       1,
+       "now"
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       42,
+       0.9
+      ],
+      [
+       60,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "mouth",
+     "shape": "Mouth_Line01",
+     "keys": [
+      [
+       1,
+       "now"
+      ],
+      [
+       9,
+       -0.8
+      ],
+      [
+       42,
+       -0.8
+      ],
+      [
+       60,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    }
+   ]
+  },
+  {
+   "beat": "anger",
+   "length": 112,
+   "hold": [
+    23,
+    84
+   ],
+   "use": "a threat, a hard look",
+   "ends_on": "neutral",
+   "gaze": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "head": [
+    [
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     34,
+     5,
+     0,
+     0
+    ],
+    [
+     84,
+     6,
+     0,
+     0
+    ],
+    [
+     112,
+     0,
+     0,
+     0
+    ]
+   ],
+   "parts": [
+    {
+     "part": "brows",
+     "shape": "Brow_Angry_L",
+     "keys": [
+      [
+       0,
+       "now"
+      ],
+      [
+       16,
+       1
+      ],
+      [
+       84,
+       1
+      ],
+      [
+       110,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "brows",
+     "shape": "Brow_Angry_R",
+     "keys": [
+      [
+       0,
+       "now"
+      ],
+      [
+       16,
+       1
+      ],
+      [
+       84,
+       1
+      ],
+      [
+       110,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "lids",
+     "shape": "Eye_Hostility",
+     "keys": [
+      [
+       1,
+       "now"
+      ],
+      [
+       17,
+       0.9
+      ],
+      [
+       84,
+       0.9
+      ],
+      [
+       106,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "mouth",
+     "shape": "Mouth_Angry02",
+     "keys": [
+      [
+       3,
+       "now"
+      ],
+      [
+       23,
+       0.8
+      ],
+      [
+       84,
+       0.8
+      ],
+      [
+       112,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    }
+   ]
+  },
+  {
+   "beat": "pain",
+   "length": 56,
+   "hold": [
+    0,
+    14
+   ],
+   "snap": true,
+   "use": "a blow lands on frame 0",
+   "ends_on": "neutral",
+   "gaze": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "head": [
+    [
+     0,
+     -5,
+     4,
+     3
+    ],
+    [
+     10,
+     6,
+     3,
+     4
+    ],
+    [
+     56,
+     0,
+     0,
+     0
+    ]
+   ],
+   "parts": [
+    {
+     "part": "lids",
+     "shape": "Eye_WinkC_R",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       14,
+       1
+      ],
+      [
+       46,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "lids",
+     "shape": "Eye_WinkC_L",
+     "keys": [
+      [
+       0,
+       0.35
+      ],
+      [
+       14,
+       0.35
+      ],
+      [
+       46,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "brows",
+     "shape": "Brow_Trouble_L",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       16,
+       1
+      ],
+      [
+       56,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "brows",
+     "shape": "Brow_Trouble_R",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       16,
+       1
+      ],
+      [
+       56,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "mouth",
+     "shape": "Mouth_Angry03",
+     "keys": [
+      [
+       0,
+       0.7
+      ],
+      [
+       14,
+       0.7
+      ],
+      [
+       50,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    }
+   ]
+  },
+  {
+   "beat": "smug",
+   "length": 128,
+   "hold": [
+    30,
+    98
+   ],
+   "use": "sure of herself",
+   "ends_on": "neutral",
+   "gaze": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     14,
+     -3,
+     -2
+    ],
+    [
+     98,
+     -3,
+     -2
+    ],
+    [
+     110,
+     0,
+     0
+    ]
+   ],
+   "head": [
+    [
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     36,
+     -3,
+     2,
+     5
+    ],
+    [
+     98,
+     -3,
+     2,
+     6
+    ],
+    [
+     128,
+     0,
+     0,
+     0
+    ]
+   ],
+   "blink_at": [
+    64
+   ],
+   "parts": [
+    {
+     "part": "lids",
+     "shape": "Eye_Jito",
+     "keys": [
+      [
+       0,
+       "now"
+      ],
+      [
+       16,
+       0.55
+      ],
+      [
+       98,
+       0.55
+      ],
+      [
+       122,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "brows",
+     "shape": "Brow_Up_L",
+     "keys": [
+      [
+       3,
+       "now"
+      ],
+      [
+       21,
+       0.8
+      ],
+      [
+       98,
+       0.8
+      ],
+      [
+       124,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "brows",
+     "shape": "Brow_Down_R",
+     "keys": [
+      [
+       3,
+       "now"
+      ],
+      [
+       21,
+       0.5
+      ],
+      [
+       98,
+       0.5
+      ],
+      [
+       124,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "mouth",
+     "shape": "Mouth_Doya02",
+     "keys": [
+      [
+       8,
+       "now"
+      ],
+      [
+       30,
+       0.8
+      ],
+      [
+       98,
+       0.8
+      ],
+      [
+       128,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    }
+   ]
+  },
+  {
+   "beat": "effort",
+   "length": 54,
+   "hold": [
+    9,
+    39
+   ],
+   "use": "strain up to the blow: frame 39 is the contact",
+   "ends_on": "neutral",
+   "gaze": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "head": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     24,
+     5,
+     0,
+     0
+    ],
+    [
+     39,
+     6,
+     0,
+     0
+    ],
+    [
+     54,
+     0,
+     0,
+     0
+    ]
+   ],
+   "drift": {
+    "shapes": [
+     "Brow_Angry_L",
+     "Brow_Angry_R"
+    ],
+    "amount": 0.05,
+    "every": 60
+   },
+   "parts": [
+    {
+     "part": "brows",
+     "shape": "Brow_Angry_L",
+     "keys": [
+      [
+       0,
+       "now"
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       39,
+       1.2
+      ],
+      [
+       54,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "brows",
+     "shape": "Brow_Angry_R",
+     "keys": [
+      [
+       0,
+       "now"
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       39,
+       1.2
+      ],
+      [
+       54,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "lids",
+     "shape": "Eye_Hostility",
+     "keys": [
+      [
+       0,
+       "now"
+      ],
+      [
+       7,
+       0.8
+      ],
+      [
+       39,
+       1
+      ],
+      [
+       53,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "mouth",
+     "shape": "Mouth_Angry03",
+     "keys": [
+      [
+       2,
+       "now"
+      ],
+      [
+       9,
+       0.7
+      ],
+      [
+       39,
+       0.9
+      ],
+      [
+       54,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    }
+   ]
+  },
+  {
+   "beat": "relief",
+   "length": 132,
+   "hold": [
+    58,
+    104
+   ],
+   "slow": true,
+   "use": "it is over",
+   "ends_on": "neutral",
+   "gaze": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "head": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     24,
+     -3,
+     0,
+     0
+    ],
+    [
+     56,
+     4,
+     0,
+     2
+    ],
+    [
+     104,
+     2,
+     0,
+     3
+    ],
+    [
+     132,
+     0,
+     0,
+     0
+    ]
+   ],
+   "drift": {
+    "shapes": [
+     "Mouth_Smile01"
+    ],
+    "amount": 0.05,
+    "every": 77
+   },
+   "parts": [
+    {
+     "part": "lids",
+     "shape": "Eye_WinkB_L",
+     "keys": [
+      [
+       0,
+       "now"
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       26,
+       1
+      ],
+      [
+       46,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "lids",
+     "shape": "Eye_WinkB_R",
+     "keys": [
+      [
+       0,
+       "now"
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       26,
+       1
+      ],
+      [
+       46,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "brows",
+     "shape": "Brow_Trouble_L",
+     "keys": [
+      [
+       2,
+       "now"
+      ],
+      [
+       16,
+       0.6
+      ],
+      [
+       28,
+       0.6
+      ],
+      [
+       50,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "brows",
+     "shape": "Brow_Trouble_R",
+     "keys": [
+      [
+       2,
+       "now"
+      ],
+      [
+       16,
+       0.6
+      ],
+      [
+       28,
+       0.6
+      ],
+      [
+       50,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "mouth",
+     "shape": "Mouth_A01",
+     "keys": [
+      [
+       4,
+       "now"
+      ],
+      [
+       18,
+       0.4
+      ],
+      [
+       26,
+       0.4
+      ],
+      [
+       42,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    },
+    {
+     "part": "mouth",
+     "shape": "Mouth_Smile01",
+     "keys": [
+      [
+       34,
+       "now"
+      ],
+      [
+       58,
+       0.7
+      ],
+      [
+       104,
+       0.7
+      ],
+      [
+       132,
+       0
+      ]
+     ],
+     "ease": "in_out"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{ "about": "Beat library for Alice. A beat is one named face. The small model may only use these names. Weights measured 2026-12-24 on her own shapes.",
+  "sided": "names ending _L or _R",
+  "lid_close": {"Eye_WinkA": 1.41, "Eye_WinkB": 1.41, "Eye_WinkC": 1.35, "Eye_Jito": 0.39, "Eye_Wail": 0.45, "Eye_Hostility": 0.45, "Eye_Tired": 0.56, "Eye_WDown": 0.26, "Eye_Lowereyelid": 0.16, "Eye_Ha": -0.35, "Eye_WUp": -0.10},
+  "looks": {"camera": [0, 0], "target": [14, 0], "prop": [-10, -8], "away": [-16, 3], "down": [0, -12], "keep": null},
+  "beats": {
+    "neutral":  {"speed": "normal", "lead": "eyes",  "mouth": {}, "lids": {}, "brow": {}},
+    "half_smile": {"speed": "slow", "lead": "eyes", "mouth": {"Mouth_Doya01": 0.9}, "lids": {"Eye_Lowereyelid": 0.5}, "brow": {"Brow_Up_L": 0.35, "Brow_Smily_R": 0.6}},
+    "smug":     {"speed": "slow",   "lead": "eyes",  "mouth": {"Mouth_Doya02": 0.8}, "lids": {"Eye_Jito": 0.55}, "brow": {"Brow_Up_L": 0.8, "Brow_Down_R": 0.5}, "one_sided": true, "head": {"tilt": 5, "nod": 2}},
+    "grin":     {"speed": "normal", "lead": "mouth", "mouth": {"Mouth_Smile02": 0.9}, "lids": {"Eye_Lowereyelid": 0.8}, "brow": {"Brow_Smily_L": 1, "Brow_Smily_R": 1}},
+    "delighted": {"speed": "normal", "lead": "eyes", "mouth": {"Mouth_Smile02": 0.65}, "lids": {"Eye_Jito": 0.4, "Eye_Lowereyelid": 1}, "brow": {"Brow_Up_L": 0.5, "Brow_Up_R": 0.5}},
+    "oh":       {"speed": "snap",   "lead": "eyes",  "mouth": {"Mouth_A01": 1, "Mouth_Line01": -0.8}, "lids": {"Eye_Ha": 1}, "brow": {"Brow_Up_L": 1, "Brow_Up_R": 1}, "head": {"nod": -3}},
+    "innocent_smile": {"speed": "normal", "lead": "mouth", "mouth": {"Mouth_Smile02": 1}, "lids": {"Eye_WinkA_L": 1, "Eye_WinkA_R": 1}, "brow": {"Brow_Smily_L": 1, "Brow_Smily_R": 1, "Brow_Up_L": 0.4, "Brow_Up_R": 0.4}, "head": {"tilt": 6}},
+    "happy_shut": {"speed": "normal", "lead": "mouth", "mouth": {"Mouth_Smile01": 1}, "lids": {"Eye_WinkA_L": 1, "Eye_WinkA_R": 1}, "brow": {"Brow_Smily_L": 1, "Brow_Smily_R": 1}},
+    "wink":     {"speed": "snap",   "lead": "eyes",  "mouth": {"Mouth_Doya01": 0.9}, "lids": {"Eye_WinkA_R": 1}, "brow": {"Brow_Up_L": 0.6, "Brow_Smily_R": 1}, "one_sided": true},
+    "angry":    {"speed": "normal", "lead": "brow",  "mouth": {"Mouth_Angry02": 0.8}, "lids": {"Eye_Hostility": 0.9}, "brow": {"Brow_Angry_L": 1, "Brow_Angry_R": 1}},
+    "hurt":     {"speed": "snap",   "lead": "eyes",  "mouth": {"Mouth_Angry03": 0.7}, "lids": {"Eye_WinkC_L": 0.35, "Eye_WinkC_R": 1}, "brow": {"Brow_Trouble_L": 1, "Brow_Trouble_R": 1}, "one_sided": true}
+  } }

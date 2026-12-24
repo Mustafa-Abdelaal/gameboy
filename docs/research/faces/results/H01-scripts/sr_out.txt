@@ -1,0 +1,176 @@
+== welt Ani_Hit_Stun 87f
+   gaze 0-58 ob10/48; lids 7-54; lids 58-66; mouth 58-62
+== welt Ani_MazeAttack01 217f
+   lids 1-30; mouth 1-19; brows 20-30; gaze 21-64; lids 83-116 ob20/13; brows 83-114; mouth 84-112; gaze 98-115 ob10/7
+== welt Ani_MazeSkill01 289f
+   gaze 0-46; lids 0-41 ob21/20; brows 0-21 ob12/9; lids 83-106; gaze 99-146; lids 143-167
+== welt Ani_State_Stun 107f
+   lids 17-53; mouth 19-51
+== welt Ani_State_Stun_Recover 100f
+   lids 12-56
+== saber Ani_Die 117f
+   lids 0-1; gaze 54-116; lids 57-113
+== saber Ani_Hit_H 126f
+   lids 0-38; brows 0-72 ob6/66; mouth 2-14 ob6/6; jaw 2-14 ob6/6; gaze 41-110; lids 46-73 ob13/14
+== saber Ani_MazeAttack01 129f
+   brows 23-46; lids 64-130 ob12/54; brows 77-108
+== saber Ani_MazeSkill01 132f
+   gaze 0-41 ob32/9; lids 12-51; brows 14-35 ob15/6
+== saber Ani_PassiveSkill_Combo 309f
+   gaze 0-29; lids 0-29 ob16/13; brows 6-14; mouth 6-9; brows 17-29; mouth 21-29; gaze 52-74 ob6/16; lids 52-145 ob58/35; mouth 52-96; brows 57-104; jaw 57-84; mouth 107-131; jaw 107-130 ov0.44/11; brows 111-118; brows 121-145; gaze 122-145 ob9/14; mouth 143-145; brows 199-240; gaze 216-250 ob15/19; mouth 216-232; lids 217-242
+== saber Ani_Revive 90f
+   gaze 0-11; lids 11-55 ob25/19; gaze 31-54
+== saber Ani_Skill01 163f
+   gaze 0-8; lids 0-8; brows 0-8; mouth 0-8; gaze 35-51; gaze 100-122
+== saber Ani_Skill01_Ready 80f
+   gaze 1-27; lids 1-29; brows 2-28; mouth 2-29
+== saber Ani_Skill01_V2 210f
+   gaze 36-103 ob33/34; lids 45-66; brows 45-59; mouth 45-58; mouth 69-93 ob14/10; lids 76-93; brows 76-93; lids 96-103; brows 96-103; mouth 96-103; gaze 136-184; mouth 147-179
+== saber Ani_Skill02 225f
+   gaze 0-42 ob32/10; lids 0-42 ob29/13; brows 0-41; jaw 29-35; mouth 35-42; brows 51-69; gaze 62-83; lids 62-70; jaw 62-70; mouth 64-70; mouth 73-83; jaw 73-83; lids 74-77; lids 83-87; brows 83-88; mouth 87-88; jaw 87-88; gaze 88-98; mouth 101-136; jaw 101-136; gaze 102-134
+== saber Ani_Skill02_End 150f
+   gaze 42-50; brows 42-50; mouth 42-50
+== saber Ani_Skill03 183f
+   gaze 20-21; lids 20-43; brows 20-21; gaze 25-38; mouth 25-52; jaw 25-46; lids 86-89; jaw 86-89; gaze 88-89; brows 88-89; mouth 88-89
+== saber Ani_Skill03_Full 428f
+   gaze 17-64; gaze 137-139; lids 137-161; brows 137-139; gaze 142-156; mouth 142-168; jaw 142-164; gaze 205-207; lids 205-207; brows 205-207; mouth 205-207; jaw 205-207
+== saber Ani_Skill03_Ready 120f
+   lids 4-81
+== saber Ani_State_Stun 99f
+   gaze 0-1; lids 0-1
+== saber Ani_State_Stun_Recover 100f
+   gaze 6-29; lids 7-29
+== archer Ani_MazeAttack01 152f
+   gaze 0-20; mouth 0-5; brows 67-117; mouth 69-118; lids 84-112 ob20/8; gaze 90-124
+== archer Ani_MazeSkill01 217f
+   gaze 0-14; mouth 0-14; lids 1-18; gaze 77-84; lids 77-91 ob6/8; brows 78-90
+== archer Ani_Skill03 192f
+   jaw 0-40; gaze 85-106
+== archer Ani_Skill03_Full 488f
+   mouth 0-50 ov0.13/33; jaw 0-43; gaze 8-35; lids 10-34; jaw 103-244; gaze 289-310
+== mydei Ani_Die 117f
+   lids 11-23; mouth 11-23
+== mydei Ani_MazeAttack01 171f
+   gaze 5-13; gaze 16-32; lids 52-87; gaze 53-87; lids 117-138; brows 139-169
+== mydei Ani_MazeSkill01 230f
+   gaze 1-39; brows 28-40; lids 83-110 ob12/15; gaze 84-109; brows 85-109
+== mydei Ani_Passive 164f
+   gaze 0-107 ob33/74; lids 0-37; brows 0-45; lids 40-80; mouth 86-105; lids 95-97; brows 95-97
+== mydei Ani_Revive 90f
+   lids 0-1; gaze 25-88; brows 38-71
+== mydei Ani_Skill01 117f
+   gaze 108-117; brows 109-116
+== mydei Ani_Skill02 200f
+   gaze 0-24 ov0.03/9; lids 0-17; mouth 0-16; brows 1-15; gaze 29-94; gaze 113-128; gaze 145-167
+== mydei Ani_Skill03_Full 482f
+   brows 0-25; mouth 1-26; gaze 3-89 ov0.04/41; lids 6-46; lids 83-127; gaze 131-165; gaze 180-276 ov0.13/30; lids 187-226; mouth 234-274; lids 244-279; mouth 361-363
+== mydei Ani_Skill21 250f
+   mouth 2-69; gaze 8-64 ob27/29; lids 31-95 ov0.08/33; brows 73-95 ob16/6; mouth 73-90; gaze 81-100 ob13/6; gaze 174-177; lids 174-177; mouth 174-177
+== mydei Ani_Skill22 207f
+   gaze 0-17 ov0.17/8; lids 0-14; brows 0-12; mouth 0-13; gaze 30-78; gaze 110-152 ob2/40; gaze 170-184; gaze 191-207
+== phainon Ani_Die 117f
+   lids 0-108 ov0.03/51; jaw 0-5
+== phainon Ani_MazeAttack01 197f
+   lids 0-15; lids 63-88; gaze 65-87
+== phainon Ani_MazeSkill01 230f
+   gaze 48-54; lids 48-54; brows 48-53; gaze 128-158; lids 129-158
+== phainon Ani_Skill02 230f
+   gaze 55-61; mouth 62-71; mouth 76-117 ob32/9; gaze 116-119; mouth 134-206
+== phainon Ani_Skill03 142f
+   mouth 0-67; brows 16-45; lids 25-60; gaze 39-56
+== phainon Ani_Skill03_End 200f
+   lids 61-92; gaze 62-91; brows 64-90
+== phainon Ani_State_Stun_Recover 130f
+   gaze 44-92 ob12/36; lids 44-55
+== gilgamesh Ani_MazeAttack01 210f
+   gaze 0-1; lids 0-1; brows 0-1; mouth 0-1; gaze 42-84; gaze 90-114; lids 90-117 ob8/19; mouth 91-116; brows 93-114
+== gilgamesh Ani_MazeSkill01 234f
+   gaze 69-118; lids 100-117 ob4/13; brows 100-108; mouth 103-118
+== gilgamesh Ani_Revive 90f
+   lids 0-36; gaze 1-42; brows 1-36 ov0.04/16; jaw 7-35
+== gilgamesh Ani_Skill01 130f
+   gaze 48-61; lids 49-60
+== gilgamesh Ani_Skill02 198f
+   gaze 80-111; lids 80-112; mouth 80-112; jaw 81-111; brows 82-111
+== gilgamesh Ani_Skill03 180f
+   lids 3-60; brows 3-60 ob56/1; gaze 4-89 ov0.20/5; mouth 7-49; mouth 60-79; jaw 67-78; lids 102-154
+== gilgamesh Ani_State_Stun_Recover 100f
+   brows 1-32; lids 2-33
+
+CLIPS 49
+gaze whole n=67 median 22.0 (middle half 11.0 to 38.0) | 5-95% n=67 median 15.6 (middle half 7.3 to 26.8) | halfway n=67 median 0.5 (middle half 0.5 to 0.5)
+   overshoot >3 %: 5 of 67 ('n=5 median 0.1 (middle half 0.0 to 0.2)', 'settle', 'n=5 median 9.0 (middle half 6.5 to 35.5)') | wind-up >3 %: 4 | 1-frame pops: 4 | out-and-back 13 ('n=13 median 13.0 (middle half 9.5 to 32.0)', 'n=13 median 19.0 (middle half 9.5 to 38.0)')
+lids whole n=59 median 24.0 (middle half 8.0 to 37.0) | 5-95% n=59 median 14.2 (middle half 4.7 to 23.9) | halfway n=59 median 0.5 (middle half 0.5 to 0.5)
+   overshoot >3 %: 2 of 59 ('n=2 median 0.1 (middle half 0.0 to 0.1)', 'settle', 'n=2 median 42.0 (middle half 28.5 to 55.5)') | wind-up >3 %: 2 | 1-frame pops: 6 | out-and-back 13 ('n=13 median 16.0 (middle half 10.0 to 23.0)', 'n=13 median 14.0 (middle half 13.0 to 19.5)')
+brows whole n=44 median 15.5 (middle half 7.2 to 29.8) | 5-95% n=44 median 11.5 (middle half 5.3 to 21.8) | halfway n=44 median 0.5 (middle half 0.5 to 0.5)
+   overshoot >3 %: 1 of 44 ('n=1 median 0.0 (middle half 0.0 to 0.0)', 'settle', 'n=1 median 16.0 (middle half 16.0 to 16.0)') | wind-up >3 %: 3 | 1-frame pops: 3 | out-and-back 5 ('n=5 median 15.0 (middle half 9.0 to 36.0)', 'n=5 median 6.0 (middle half 3.5 to 37.5)')
+mouth whole n=48 median 16.0 (middle half 7.0 to 31.0) | 5-95% n=48 median 11.0 (middle half 5.0 to 23.4) | halfway n=48 median 0.5 (middle half 0.5 to 0.5)
+   overshoot >3 %: 1 of 48 ('n=1 median 0.1 (middle half 0.1 to 0.1)', 'settle', 'n=1 median 33.0 (middle half 33.0 to 33.0)') | wind-up >3 %: 0 | 1-frame pops: 3 | out-and-back 3 ('n=3 median 14.0 (middle half 6.0 to 32.0)', 'n=3 median 9.0 (middle half 6.0 to 10.0)')
+jaw whole n=18 median 21.5 (middle half 5.8 to 31.2) | 5-95% n=18 median 11.3 (middle half 4.8 to 26.3) | halfway n=18 median 0.5 (middle half 0.4 to 0.5)
+   overshoot >3 %: 1 of 18 ('n=1 median 0.4 (middle half 0.4 to 0.4)', 'settle', 'n=1 median 11.0 (middle half 11.0 to 11.0)') | wind-up >3 %: 0 | 1-frame pops: 2 | out-and-back 1 ('n=1 median 6.0 (middle half 6.0 to 6.0)', 'n=1 median 6.0 (middle half 6.0 to 6.0)')
+head whole n=50 median 66.0 (middle half 33.5 to 96.2) | 5-95% n=50 median 32.7 (middle half 14.2 to 56.8) | halfway n=50 median 0.5 (middle half 0.3 to 0.6)
+   overshoot >3 %: 16 of 50 ('n=16 median 0.1 (middle half 0.1 to 0.3)', 'settle', 'n=16 median 30.5 (middle half 21.2 to 60.0)') | wind-up >3 %: 12 | 1-frame pops: 2 | out-and-back 18 ('n=18 median 33.0 (middle half 13.5 to 67.0)', 'n=18 median 87.0 (middle half 47.2 to 118.0)')
+curve gaze [('in_out (smoothstep)', 27), ('in (quad)', 8), ('out (quad)', 7), ('in_out strong (smootherstep)', 7), ('linear', 3), ('in (cubic)', 2), ('out (cubic)', 2)]
+curve lids [('in_out (smoothstep)', 29), ('linear', 4), ('out (cubic)', 3), ('in_out strong (smootherstep)', 3), ('in (quad)', 3), ('in (cubic)', 1), ('out (quad)', 1)]
+curve brows [('in_out (smoothstep)', 18), ('linear', 6), ('in_out strong (smootherstep)', 4), ('in (cubic)', 2), ('out (cubic)', 2), ('out (quad)', 1), ('in (quad)', 1)]
+curve mouth [('in_out (smoothstep)', 17), ('linear', 6), ('out (cubic)', 5), ('in (quad)', 3), ('out (quad)', 2), ('in (cubic)', 2), ('in_out strong (smootherstep)', 1)]
+curve jaw [('out (quad)', 5), ('in_out strong (smootherstep)', 3), ('in_out (smoothstep)', 3), ('linear', 3)]
+curve head [('linear', 9), ('out (cubic)', 9), ('out (quad)', 7), ('in_out (smoothstep)', 6), ('in (cubic)', 6), ('in (quad)', 6), ('in_out strong (smootherstep)', 4)]
+
+CHANGES with 2+ parts 47
+lids start minus brows n=24 median -0.0 (middle half -0.3 to 0.5) same(+-1) 16 later 5 earlier 3
+mouth start minus brows n=26 median 0.0 (middle half -0.9 to 2.2) same(+-1) 13 later 8 earlier 5
+jaw start minus brows n=11 median 0.0 (middle half -3.9 to 7.0) same(+-1) 2 later 5 earlier 4
+mouth minus lids n=27 median -0.0 (middle half -3.0 to 0.3)
+spread of starts n=47 median 1.4 (middle half 0.1 to 5.4) | all parts n=47 median 15.5 (middle half 6.7 to 25.9)
+gaze start minus face start n=33 median -1.0 (middle half -2.9 to -0.0)
+changes with an eye open-close beside them 7
+LEFT/RIGHT 113 other side has no move 4 same frame 70 within 2 90 size differs >20 % 22
+    ('lids', 'welt', 'Ani_MazeAttack01', 0, 1, 7.4, 7.4)
+    ('lids', 'welt', 'Ani_MazeSkill01', 82, 1, 16.2, 16.3)
+    ('lids', 'welt', 'Ani_State_Stun_Recover', 12, 3, 5.1, 4.6)
+    ('lids', 'saber', 'Ani_Die', 58, -1, 13.5, 15.7)
+    ('lids', 'saber', 'Ani_Hit_H', 46, 1, 15.0, 15.0)
+    ('lids', 'saber', 'Ani_MazeAttack01', 64, -3, 26.4, 26.7)
+    ('brows', 'saber', 'Ani_MazeSkill01', 13, 1, 6.1, 6.9)
+    ('lids', 'saber', 'Ani_PassiveSkill_Combo', 21, -21, 8.9, 26.6)
+    ('lids', 'saber', 'Ani_PassiveSkill_Combo', 52, 0, 20.1, 15.9)
+    ('brows', 'saber', 'Ani_PassiveSkill_Combo', 21, -15, 9.1, 14.9)
+    ('brows', 'saber', 'Ani_PassiveSkill_Combo', 110, 10, 8.8, 20.4)
+    ('brows', 'saber', 'Ani_PassiveSkill_Combo', 124, -4, 16.9, 20.4)
+    ('lids', 'saber', 'Ani_Revive', 12, -1, 11.8, 11.7)
+    ('lids', 'saber', 'Ani_Skill01_V2', 76, 0, 13.9, 18.5)
+    ('lids', 'saber', 'Ani_Skill01_V2', 147, -51, 4.6, 8.9)
+    ('brows', 'saber', 'Ani_Skill01_V2', 45, 0, 15.2, 7.5)
+    ('brows', 'saber', 'Ani_Skill01_V2', 76, 0, 19.1, 5.7)
+    ('brows', 'saber', 'Ani_Skill01_V2', 96, 0, 6.7, 10.3)
+    ('lids', 'saber', 'Ani_Skill02', 0, 6, 32.7, 32.6)
+    ('lids', 'saber', 'Ani_Skill02', 74, 10, 5.4, 5.9)
+    ('lids', 'saber', 'Ani_Skill02', 83, 1, 7.1, 5.9)
+    ('brows', 'saber', 'Ani_Skill02', 52, -1, 3.7, 4.2)
+    ('lids', 'saber', 'Ani_Skill03', 27, -7, 6.6, 38.2)
+    ('lids', 'saber', 'Ani_Skill03', 86, 2, 13.7, 13.5)
+    ('brows', 'saber', 'Ani_Skill03', 26, -6, 3.0, 12.5)
+    ('brows', 'saber', 'Ani_Skill03', 88, 0, 10.9, 3.7)
+    ('lids', 'saber', 'Ani_Skill03_Full', 144, -7, 6.7, 38.2)
+    ('brows', 'saber', 'Ani_Skill03_Full', 205, 0, 10.9, 3.7)
+    ('lids', 'saber', 'Ani_State_Stun_Recover', 6, -2, 30.3, 30.6)
+    ('lids', 'archer', 'Ani_MazeAttack01', 99, -2, 20.2, 20.2)
+    ('lids', 'archer', 'Ani_MazeSkill01', 1, -1, 5.1, 5.2)
+    ('lids', 'archer', 'Ani_Skill03_Full', 10, -1, 15.5, 15.7)
+    ('lids', 'mydei', 'Ani_Passive', 40, -40, 4.2, 21.4)
+    ('lids', 'mydei', 'Ani_Skill03_Full', 5, 21, 8.0, 7.9)
+    ('lids', 'mydei', 'Ani_Skill03_Full', 84, 2, 11.1, 7.2)
+    ('lids', 'mydei', 'Ani_Skill03_Full', 244, 2, 7.1, 6.2)
+    ('lids', 'mydei', 'Ani_Skill21', 31, 1, 10.8, 11.9)
+    ('brows', 'mydei', 'Ani_Skill21', 72, 9, 8.2, 11.8)
+    ('lids', 'phainon', 'Ani_MazeSkill01', 48, 0, 4.2, 5.7)
+    ('lids', 'phainon', 'Ani_Skill03', 6, 24, 21.9, 21.3)
+    ('brows', 'phainon', 'Ani_Skill03', 3, 23, 13.5, 14.7)
+    ('lids', 'gilgamesh', 'Ani_MazeAttack01', 0, 0, 9.8, 5.2)
+    ('brows', 'gilgamesh', 'Ani_MazeAttack01', 93, -1, 5.0, 5.9)
+    ('lids', 'gilgamesh', 'Ani_Revive', 1, -1, 18.2, 18.5)
+    ('lids', 'gilgamesh', 'Ani_Skill03', 4, -1, 6.5, 14.5)
+    ('lids', 'gilgamesh', 'Ani_Skill03', 94, -91, 10.6, 14.5)
+    ('brows', 'gilgamesh', 'Ani_Skill03', 2, 5, 6.5, 10.3)
+    ('lids', 'gilgamesh', 'Ani_State_Stun_Recover', 5, -2, 18.9, 19.2)

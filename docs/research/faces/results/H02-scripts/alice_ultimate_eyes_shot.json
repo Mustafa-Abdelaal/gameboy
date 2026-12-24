@@ -1,0 +1,8 @@
+{"what": "Alice, Storybook Rewrite ultimate, first shot -510>-430 (80 frames). Frame 0 here is the cut (clip frame -510).",
+ "shot": [0, 80],
+ "start": {"Face": {"Mouth_Doya01": 0.9}, "Face_Eye": {"Eye_Lowereyelid": 0.5}, "Brow": {"Brow_Up_L": 0.35, "Brow_Smily_R": 0.6}},
+ "moves": [
+  {"part": "brows", "mesh": "Brow", "from": 30, "to": 46, "ease": "in_out", "set": {"Brow_Up_L": 0.5, "Brow_Up_R": 0.5, "Brow_Smily_R": 0}},
+  {"part": "lids",  "mesh": "Face_Eye", "from": 28, "to": 46, "ease": "in_out", "set": {"Eye_Jito": 0.65, "Eye_Lowereyelid": 1}},
+  {"part": "mouth", "mesh": "Face", "from": 38, "to": 58, "ease": "in_out", "set": {"Mouth_Doya01": 0, "Mouth_Smile02": 0.65}}],
+ "for_later": "gaze: eye bones aim 8 degrees low and to the side until 26, then to the lens by 32 (H03). Eye light: the star brightens 58>64 and stays."}

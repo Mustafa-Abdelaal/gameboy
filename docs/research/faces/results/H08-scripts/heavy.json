@@ -1,0 +1,4 @@
+{ "move": "heavy", "beats": [
+  { "at": -208, "beat": "smug", "strength": 0.8, "look": "prop" },
+  { "at": -30, "beat": "oh", "strength": 1.0, "look": "target" },
+  { "at": 110, "beat": "innocent_smile", "look": "camera", "head_tilt": 8 } ] }

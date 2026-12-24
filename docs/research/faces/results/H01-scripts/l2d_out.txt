@@ -1,0 +1,123 @@
+== single moves: frames from 5 % to 95 % of the way, key to key, and where the fastest frame sits (0 start, 1 end)
+lids   5-95: n=181 median  13.2  middle half   7.4.. 17.6  range 1.8..53.6
+       key to key: n=181 median  18.0  middle half  10.0.. 27.0  range 2.0..70.0
+       half-way place in time: n=181 median  50.0  middle half  50.0.. 50.1  range 2.7..93.2 (50 = even, under 50 = fast start)
+brows  5-95: n=278 median  14.6  middle half  10.3.. 24.4  range 3.4..106.9
+       key to key: n=278 median  20.0  middle half  14.0.. 34.8  range 4.0..130.0
+       half-way place in time: n=278 median  50.0  middle half  49.9.. 50.0  range 17.8..85.9 (50 = even, under 50 = fast start)
+mouth  5-95: n= 31 median  17.6  middle half  12.5.. 30.6  range 5.9..86.5
+       key to key: n= 31 median  24.0  middle half  17.0.. 41.0  range 8.0..112.0
+       half-way place in time: n= 31 median  50.0  middle half  50.0.. 50.1  range 26.0..67.1 (50 = even, under 50 = fast start)
+jaw    5-95: n= 36 median  10.5  middle half   7.4.. 15.0  range 1.8..30.5
+       key to key: n= 36 median  15.0  middle half  10.0.. 22.0  range 2.0..40.0
+       half-way place in time: n= 36 median  50.0  middle half  49.9.. 50.0  range 20.0..66.1 (50 = even, under 50 = fast start)
+gaze   5-95: n=160 median  20.2  middle half  11.7.. 32.8  range 3.3..94.5
+       key to key: n=160 median  27.5  middle half  16.0.. 44.5  range 4.0..121.0
+       half-way place in time: n=160 median  50.0  middle half  50.0.. 50.0  range 23.8..89.9 (50 = even, under 50 = fast start)
+head   5-95: n=524 median  21.9  middle half  14.6.. 30.7  range 4.6..114.2
+       key to key: n=524 median  30.0  middle half  20.0.. 44.0  range 6.0..142.0
+       half-way place in time: n=524 median  50.0  middle half  50.0.. 50.0  range 16.1..84.3 (50 = even, under 50 = fast start)
+== opening against closing, brows and mouth: away from 0 (onset) against back toward 0 (fade), key to key
+lids onset n= 22 median  16.0  middle half  10.0.. 44.0  range 2.0..58.0
+lids fade  n=  9 median  22.0  middle half  12.0.. 40.0  range 2.0..70.0
+brows onset n=172 median  18.0  middle half  14.0.. 30.0  range 4.0..92.0
+brows fade  n=103 median  26.0  middle half  16.0.. 47.0  range 7.0..130.0
+mouth onset n= 17 median  24.0  middle half  22.0.. 40.0  range 8.0..92.0
+mouth fade  n= 10 median  28.0  middle half  19.0.. 41.8  range 8.0..112.0
+jaw onset n= 20 median  15.0  middle half  10.0.. 22.0  range 2.0..32.0
+jaw fade  n= 16 median  16.0  middle half  10.8.. 23.0  range 8.0..40.0
+== expression changes 59
+head start after gaze: n= 24 median  -1.2  middle half -18.4..  2.9  range -47.2..39.2; same frame (within 1) 4, head later 8, gaze later 12
+lids start after gaze: n= 19 median  14.6  middle half   0.0.. 27.1  range -15.4..44.6; same frame (within 1) 3, lids later 12, gaze later 4
+brows start after gaze: n= 24 median  11.4  middle half   0.0.. 25.9  range -14.8..45.5; same frame (within 1) 5, brows later 16, gaze later 3
+mouth start after gaze: n=  9 median   0.0  middle half  -7.3.. 27.5  range -20.4..31.4; same frame (within 1) 1, mouth later 4, gaze later 4
+jaw start after gaze: n= 14 median  12.2  middle half  -5.4.. 20.1  range -18.4..27.8; same frame (within 1) 2, jaw later 8, gaze later 4
+lids start after head: n= 39 median  13.3  middle half   0.0.. 26.3  range -16.6..50.3; same frame (within 1) 5, lids later 27, head later 7
+brows start after head: n= 49 median   7.6  middle half   0.0.. 23.9  range -21.9..46.4; same frame (within 1) 8, brows later 30, head later 11
+mouth start after head: n= 23 median   3.5  middle half  -2.6.. 14.1  range -17.8..23.4; same frame (within 1) 2, mouth later 13, head later 8
+jaw start after head: n= 23 median   3.5  middle half   0.3.. 17.0  range -14.9..28.8; same frame (within 1) 3, jaw later 15, head later 5
+brows start after lids: n= 36 median   0.0  middle half  -3.5..  0.0  range -24.0..20.1; same frame (within 1) 19, brows later 5, lids later 12
+mouth start after lids: n= 13 median   0.1  middle half  -2.6..  1.7  range -17.1..9.3; same frame (within 1) 2, mouth later 6, lids later 5
+jaw start after lids: n= 15 median  -1.6  middle half  -9.3..  0.0  range -18.6..5.2; same frame (within 1) 3, jaw later 2, lids later 10
+mouth start after brows: n= 22 median   0.0  middle half   0.0..  2.1  range -18.0..12.6; same frame (within 1) 9, mouth later 9, brows later 4
+jaw start after brows: n= 23 median   0.0  middle half  -5.9..  1.8  range -22.1..14.9; same frame (within 1) 8, jaw later 7, brows later 8
+jaw start after mouth: n= 10 median   0.0  middle half  -0.0..  0.0  range -14.2..19.0; same frame (within 1) 7, jaw later 1, mouth later 2
+spread between the first and last part start: n= 59 median   3.8  middle half   0.0..  9.7  range 0.0..24.0
+first start to last arrival: n= 59 median  25.2  middle half  13.9.. 39.0  range 5.9..106.9
+changes with a blink starting between 12 before and the arrival: 13 of 59
+blink start minus change start: n= 13 median   5.0  middle half  -2.4.. 12.9  range -6.1..23.5
+== blinks 71
+close n= 71 median   6.0  middle half   6.0..  8.0  range 4.0..17.0
+shut n= 71 median   4.0  middle half   2.0..  6.0  range 0.0..18.0
+open n= 71 median   9.0  middle half   6.0.. 11.0  range 4.0..16.0
+whole n= 71 median  22.0  middle half  14.0.. 24.0  range 10.0..36.0
+== left against right: start difference (frames) n=219 median   0.0  middle half   0.0..  0.0  range 0.0..15.0 ; same frame 211
+end value difference n=219 median   0.0  middle half   0.0..  0.0  range 0.0..0.6 ; over 0.05: 10
+== holds of 60 frames or more 80 length n= 80 median 109.0  middle half  75.5..209.5  range 60.0..624.0
+gaze movement in the hold n= 80 median   0.0  middle half   0.0..  0.5  range 0.0..2.0 ; still (under 0.02, head under 0.5): 44
+head movement in the hold n= 80 median  13.8  middle half   6.3.. 28.7  range 0.0..60.0 ; still (under 0.02, head under 0.5): 6
+lids movement in the hold n= 80 median   0.0  middle half   0.0..  0.0  range 0.0..0.0 ; still (under 0.02, head under 0.5): 79
+brows movement in the hold n= 80 median   0.0  middle half   0.0..  0.0  range 0.0..0.3 ; still (under 0.02, head under 0.5): 71
+mouth movement in the hold n= 80 median   0.0  middle half   0.0..  0.0  range 0.0..0.1 ; still (under 0.02, head under 0.5): 79
+jaw movement in the hold n= 80 median   0.0  middle half   0.0..  0.0  range 0.0..0.1 ; still (under 0.02, head under 0.5): 79
+holds with at least one blink: 28
+== list of changes
+haru_g_m03 t0=57 {'brows': 0.0, 'mouth': 0.0} end 19 blink [] | BrowLForm:-0.3>-0.7@57-76 MouthForm:0.0>-1.0@57-76
+haru_g_m03 t0=173 {'head': -22.0, 'lids': 2.6, 'mouth': 0.0} end 87 blink [] | MouthForm:-1.0>-0.0@173-259 EyeLOpen:1.0>0.0@175-183
+haru_g_m04 t0=25 {'brows': 0.0, 'mouth': 4.7} end 35 blink [5] | BrowLAngle:-0.0>-0.4@25-59 BrowLForm:-0.0>-0.3@25-59 MouthForm:0.0>-1.0@29-37
+haru_g_m04 t0=74 {'brows': 0.0, 'jaw': 11.6} end 41 blink [] | BrowLAngle:-0.4>0.1@74-114 BrowLY:0.0>0.5@74-114 BrowLForm:-0.3>-0.0@74-114 MouthOpenY:0.0>0.6@85-103
+haru_g_m04 t0=116 {'gaze': -16.4, 'brows': 7.5, 'jaw': 0.0} end 37 blink [6] | MouthOpenY:0.6>0.0@116-130 BrowLY:0.5>-0.3@123-131 BrowLX:0.2>-0.3@127-153 BrowLAngle:0.1>-0.4@127-153 BrowLForm:-0.0>-0.4@127-153
+haru_g_m04 t0=184 {'head': -20.8, 'lids': 3.8, 'brows': 0.0} end 107 blink [] | BrowLAngle:-0.4>-0.0@184-290 BrowLForm:-0.4>-0.0@184-290 EyeLOpen:1.0>0.0@187-195
+haru_g_m05 t0=72 {'gaze': -28.6, 'head': -29.5, 'lids': 0.0, 'brows': 0.0} end 10 blink [] | EyeLOpen:0.0>2.0@72-82 BrowLY:0.7>1.0@72-82
+haru_g_m08 t0=57 {'head': -25.8, 'lids': 0.0, 'brows': 0.0} end 6 blink [] | EyeLOpen:1.0>0.0@57-63 BrowLY:-0.0>-1.0@57-63
+haru_g_m08 t0=98 {'head': -0.3, 'lids': 0.0, 'brows': 0.0} end 23 blink [] | EyeLOpen:0.0>1.0@98-122 BrowLY:-1.0>-0.0@98-122
+haru_g_m09 t0=72 {'head': -20.5, 'lids': 0.0, 'brows': 0.1} end 23 blink [] | EyeLOpen:1.1>0.0@72-96 BrowLY:0.1>-0.3@72-96
+haru_g_m09 t0=136 {'head': 17.6, 'lids': 7.6, 'brows': 0.0} end 25 blink [] | BrowLY:-0.3>0.1@136-160 EyeLOpen:0.0>1.1@144-162
+haru_g_m10 t0=22 {'head': 4.0, 'lids': 0.0, 'brows': 0.0, 'mouth': 1.4, 'jaw': 0.0} end 19 blink [] | BrowLForm:0.0>0.4@22-30 EyeLOpen:1.0>2.0@22-30 BrowLX:0.0>0.4@22-30 BrowLY:0.0>0.7@22-30 BrowLAngle:0.0>0.5@22-30 MouthOpenY:0.0>0.3@22-30 EyeLSmile:0.0>1.0@22-30 MouthForm:1.0>-0.6@23-39 EyeLOpen:2.0>0.0@33-41 BrowLY:0.7>-0.6@33-41 BrowLX:0.4>-0.4@33-41 BrowLAngle:0.5>-0.4@33-41 BrowLForm:0.4>-0.8@33-41 MouthOpenY:0.3>0.0@33-41
+haru_g_m10 t0=121 {'head': 1.6, 'lids': 0.0, 'brows': 0.0} end 6 blink [] | EyeLOpen:0.0>1.5@121-127 BrowLY:-0.7>0.7@121-127 BrowLX:-0.4>0.4@121-127 BrowLAngle:-0.4>0.4@121-127 BrowLForm:-0.8>0.4@121-127
+haru_g_m10 t0=216 {'head': 0.0, 'lids': 0.0, 'brows': 0.0, 'mouth': 1.7} end 64 blink [] | EyeLOpen:1.4>0.0@216-230 BrowLY:0.7>-0.5@216-230 BrowLX:0.4>-0.4@216-230 BrowLAngle:0.4>0.0@216-230 BrowLForm:0.4>-0.3@216-230 MouthForm:-0.6>1.0@218-267 BrowLY:-0.5>-0.0@240-280 BrowLX:-0.4>-0.0@240-280
+haru_g_m12 t0=21 {'gaze': -0.0, 'head': -0.0, 'lids': 0.0, 'brows': 0.0, 'jaw': 0.0} end 15 blink [] | EyeLOpen:2.0>1.0@21-35 BrowLY:0.9>-0.3@21-35 BrowLX:0.8>-0.3@21-35 BrowLForm:0.6>-0.5@21-35 MouthOpenY:0.0>0.5@21-35
+haru_g_m12 t0=152 {'gaze': 9.0, 'head': 16.6, 'lids': 0.0, 'brows': 1.8, 'mouth': 1.7, 'jaw': 1.8} end 71 blink [] | EyeLOpen:1.0>0.0@152-184 MouthForm:-0.6>1.0@154-184 BrowLY:-0.3>0.3@154-184 BrowLX:-0.3>0.3@154-184 MouthOpenY:0.5>0.0@154-184 BrowLForm:-0.5>0.2@154-184 BrowLAngle:0.4>0.0@161-223
+haru_g_m14 t0=32 {'head': 4.8, 'lids': 0.0, 'brows': 9.5, 'mouth': 0.0} end 50 blink [] | EyeLOpen:1.0>0.0@32-44 MouthForm:1.0>-0.5@32-44 BrowLForm:0.0>0.4@42-82 EyeLOpen:0.0>2.0@55-76 BrowLY:-0.1>0.8@55-79
+haru_g_m16 t0=63 {'head': -13.3, 'lids': 0.0, 'brows': 0.0, 'mouth': 0.1, 'jaw': 0.0} end 62 blink [] | EyeLOpen:1.0>1.6@63-81 BrowLY:0.0>0.7@63-81 BrowLAngle:0.0>0.7@63-81 MouthOpenY:0.0>0.4@63-81 MouthForm:1.0>-0.4@63-81 BrowLForm:0.0>-0.9@65-91 EyeForm:0.0>0.6@84-125
+haru_g_m16 t0=103 {'head': -27.6, 'lids': 9.8, 'brows': 0.0, 'jaw': 0.6} end 25 blink [] | BrowLY:0.7>-0.8@103-126 BrowLX:0.1>-0.4@103-126 MouthOpenY:0.4>0.0@103-126 BrowLAngle:0.4>0.8@107-127 EyeLOpen:1.8>0.0@113-127
+haru_g_m18 t0=61 {'head': -1.4, 'lids': 13.8, 'brows': 0.0} end 31 blink [] | BrowLForm:-1.0>-0.0@61-91 EyeLOpen:0.0>1.2@75-93 BrowLY:-1.0>0.2@75-93
+haru_g_m20 t0=168 {'gaze': -2.5, 'head': -18.5, 'brows': 0.0, 'mouth': 0.0} end 71 blink [] | BrowLY:-0.0>-0.7@168-238 MouthForm:-0.0>-1.0@168-238 BrowLAngle:0.0>0.5@168-238 BrowLX:-0.0>-0.4@168-238
+haru_g_m21 t0=158 {'head': -11.2, 'lids': 0.0, 'brows': 0.0} end 20 blink [] | BrowLY:0.0>-0.5@158-178 BrowLX:0.0>-0.4@158-178 EyeLOpen:1.0>0.0@158-178
+haru_g_m21 t0=190 {'head': -24.6, 'lids': 24.0, 'brows': 0.0} end 44 blink [] | BrowLX:-0.4>-0.0@190-230 EyeLOpen:0.0>1.0@214-234
+haru_g_m22 t0=89 {'gaze': -26.4, 'head': -29.5, 'lids': 0.0, 'brows': 6.5} end 17 blink [] | EyeLOpen:1.9>0.0@89-105 BrowLY:0.2>-0.2@96-106
+haru_g_m23 t0=64 {'gaze': 0.0, 'head': 0.0, 'lids': 0.0, 'brows': 0.0} end 20 blink [] | EyeLOpen:1.0>1.9@64-84 BrowLY:0.0>0.4@64-84 BrowLX:0.0>0.7@64-84 BrowLAngle:0.0>0.7@64-84 BrowLForm:0.0>0.6@64-84
+haru_g_m24 t0=62 {'head': 4.3, 'lids': 0.0, 'brows': 0.0, 'mouth': 1.7} end 49 blink [] | EyeLOpen:1.0>1.9@62-76 BrowLY:0.0>0.3@62-76 BrowLX:0.0>0.3@62-76 BrowLAngle:0.0>0.3@62-76 MouthForm:1.0>-1.0@64-112
+haru_g_m24 t0=87 {'gaze': 14.8, 'head': -20.7, 'lids': 11.2, 'brows': 0.0} end 26 blink [] | BrowLForm:0.2>-0.8@87-112 BrowLAngle:0.3>-0.8@97-114 BrowLX:0.3>-0.8@97-114 BrowLY:0.3>-0.7@98-114 EyeLOpen:1.9>0.8@99-114
+haru_g_m25 t0=46 {'head': -13.0, 'brows': 0.0, 'mouth': 0.0} end 12 blink [-4] | BrowLAngle:0.0>0.4@46-56 BrowLForm:0.0>0.4@46-56 MouthForm:1.0>-1.0@46-56 BrowLY:-0.2>0.6@51-58
+haru_g_m25 t0=105 {'head': -2.9, 'brows': 0.0, 'mouth': 4.0} end 31 blink [-1] | BrowLY:0.6>-0.1@105-113 MouthForm:-1.0>1.0@109-137
+haru_g_m26 t0=62 {'head': 0.0, 'brows': 0.0, 'mouth': 0.0} end 13 blink [-2] | BrowLY:0.0>0.8@62-76 BrowLX:0.0>0.5@62-76 BrowLAngle:0.0>0.4@62-76 BrowLForm:0.0>-0.6@62-76 MouthForm:1.0>-0.6@62-76
+haru_g_m26 t0=183 {'head': 0.0, 'lids': 0.0, 'brows': 0.0, 'mouth': 7.7} end 67 blink [] | BrowLX:0.5>-0.4@183-202 BrowLY:0.8>-0.5@183-202 EyeLOpen:1.7>0.0@183-202 BrowLAngle:0.4>0.0@183-202 BrowLForm:-0.6>-0.0@186-240 MouthForm:-0.6>1.0@191-251
+haru_g_m26 t0=214 {'head': -26.3, 'lids': 24.0, 'brows': 0.0} end 44 blink [] | BrowLX:-0.4>-0.0@214-254 EyeLOpen:0.0>1.0@238-258
+Hiyori_m02 t0=260 {'gaze': -27.5, 'head': -22.4, 'lids': 17.1, 'brows': 18.0, 'mouth': 0.0, 'jaw': 0.0} end 27 blink [] | MouthForm:-1.0>1.0@260-268 MouthOpenY:1.0>0.0@260-268 EyeLOpen:1.0>0.0@277-281 BrowLY:0.0>0.4@278-286
+Hiyori_m04 t0=83 {'gaze': 10.1, 'head': -22.7, 'lids': 0.0, 'brows': 20.1} end 49 blink [] | EyeLOpen:0.0>1.0@83-91 BrowLY:1.0>0.0@103-133
+Hiyori_m05 t0=47 {'gaze': -6.2, 'head': -7.6, 'lids': 3.4, 'brows': 0.0, 'jaw': 1.8} end 8 blink [] | BrowLY:0.0>0.7@47-55 MouthOpenY:0.0>1.0@49-55 EyeLOpen:1.0>0.0@51-55
+Hiyori_m05 t0=92 {'head': -3.4, 'lids': 18.6, 'brows': 20.5, 'jaw': 0.0} end 52 blink [] | MouthOpenY:1.0>0.0@92-111 EyeLOpen:0.0>1.0@110-122 BrowLY:0.7>0.0@112-144
+Hiyori_m05 t0=388 {'gaze': 15.8, 'head': -22.9, 'mouth': 0.0, 'jaw': 0.0} end 13 blink [4] | MouthForm:0.0>1.0@388-402 MouthOpenY:1.0>0.0@388-402
+Hiyori_m06 t0=244 {'gaze': -18.3, 'head': -23.8, 'lids': 4.3, 'brows': 0.0, 'jaw': 2.7} end 13 blink [] | BrowLY:0.0>0.5@244-258 BrowLX:-0.0>-0.5@244-258 MouthOpenY:0.0>1.0@247-253 EyeLSmile:0.0>0.8@249-253 EyeLOpen:1.0>0.0@254-258
+Hiyori_m07 t0=26 {'head': -3.5, 'brows': 0.0, 'mouth': 0.0, 'jaw': 0.0} end 12 blink [-6] | BrowLForm:0.0>0.3@26-38 MouthForm:1.0>-2.0@26-38 MouthOpenY:0.0>0.7@26-38
+Hiyori_m08 t0=23 {'head': -1.9, 'lids': 0.0, 'jaw': 5.2} end 17 blink [] | EyeLSmile:0.0>1.0@23-39 EyeLOpen:1.0>0.0@23-39 MouthOpenY:0.0>1.0@28-40
+Hiyori_m09 t0=15 {'head': -0.8, 'brows': 0.0, 'mouth': 0.0, 'jaw': 0.0} end 16 blink [5] | BrowLY:0.0>1.0@15-31 BrowLAngle:0.0>-1.0@15-31 BrowLForm:0.0>-1.0@15-31 MouthForm:1.0>-2.0@15-31 MouthOpenY:0.0>1.0@15-31
+Hiyori_m09 t0=61 {'head': -3.5, 'brows': 4.2, 'jaw': 0.0} end 12 blink [] | MouthOpenY:1.0>0.0@61-67 BrowLY:1.0>-0.4@65-73
+Hiyori_m10 t0=14 {'gaze': 0.0, 'head': 1.6, 'lids': 10.4, 'brows': 0.0, 'mouth': 0.0, 'jaw': 0.0} end 27 blink [] | BrowLAngle:0.0>1.0@14-24 MouthForm:1.0>-1.0@14-24 MouthOpenY:0.0>1.0@14-24 BrowLX:0.0>-0.5@14-24 BrowLForm:0.0>-0.8@14-24 EyeLOpen:1.0>0.0@24-40
+special_01 t0=232 {'gaze': 18.4, 'head': -28.8, 'brows': 17.5, 'jaw': 0.0} end 28 blink [-4] | A:0.0>1.0@232-256 BrowLY:0.0>0.6@250-260
+special_02 t0=347 {'gaze': 20.4, 'head': -4.9, 'lids': 5.0, 'mouth': 0.0} end 19 blink [] | MouthUp:1.0>0.0@347-353 EyeLSmile:0.0>1.0@352-367 MouthDown:0.0>1.0@353-359 EyeLOpen:1.0>0.0@355-359
+special_02 t0=394 {'gaze': -26.1, 'lids': 3.1, 'brows': 0.0, 'jaw': 1.8} end 9 blink [] | BrowLAngle:-0.0>-0.4@394-402 BrowLForm:0.0>0.6@394-402 A:0.0>1.0@395-403 EyeLOpen:0.0>1.2@397-401
+special_02 t0=463 {'gaze': -17.3, 'head': -0.6, 'lids': 4.9, 'brows': 1.6, 'mouth': 14.2, 'jaw': 0.0} end 32 blink [] | A:1.0>0.0@463-469 BrowLAngle:-0.4>0.4@465-489 BrowLForm:0.6>-0.6@465-489 EyeLOpen:1.2>0.0@468-486 MouthAngry:0.0>1.0@477-495 BrowLY:-0.0>-0.4@479-493
+special_03 t0=166 {'gaze': -27.0, 'head': 12.2, 'lids': 0.8, 'brows': 0.0} end 10 blink [] | BrowLY:0.0>0.6@166-176 EyeLOpen:0.0>1.0@167-171
+special_03 t0=292 {'gaze': -14.3, 'head': -15.3, 'lids': 0.2, 'brows': 0.0} end 13 blink [] | BrowLY:0.6>0.0@292-304 EyeLOpen:1.0>0.0@292-306
+special_03 t0=417 {'head': -11.4, 'lids': 1.8, 'jaw': 0.0} end 8 blink [] | A:1.0>0.0@417-425 EyeLOpen:0.0>1.0@419-425
+mtn_02 t0=3 {'head': 7.3, 'brows': 0.0, 'mouth': 2.3} end 33 blink [24] | BrowLY:0.0>0.4@3-22 MouthForm:-0.0>-0.4@6-36
+mtn_02 t0=185 {'gaze': 10.3, 'head': 12.5, 'brows': 0.0, 'mouth': 7.3} end 31 blink [13] | BrowLY:0.0>0.7@185-208 MouthForm:1.0>-0.3@192-216 BrowLForm:0.0>0.5@200-209
+mtn_02 t0=263 {'gaze': 16.3, 'head': 7.3, 'brows': 22.1, 'jaw': 0.0} end 31 blink [23] | MouthOpenY:0.9>0.0@263-272 BrowLY:0.7>0.0@286-294 BrowLForm:0.5>0.0@286-294
+mtn_02 t0=321 {'gaze': -28.5, 'head': -23.4, 'lids': 2.6, 'brows': 2.6, 'mouth': 0.0} end 14 blink [] | MouthForm:-0.2>0.7@321-335 EyeLSmile:0.0>1.0@323-335 BrowLY:0.0>-1.0@323-335 BrowLAngle:0.0>0.3@323-335
+mtn_03 t0=73 {'head': 17.8, 'brows': 13.6, 'mouth': 0.0, 'jaw': 19.0} end 26 blink [13] | MouthForm:-0.0>-1.0@73-98 BrowLY:-0.0>-0.5@86-90 BrowLForm:-0.0>-0.5@86-90 BrowLX:0.0>0.7@87-96 BrowLY:-0.5>1.0@91-96 BrowLForm:-0.5>0.4@91-96 MouthOpenY:0.0>1.0@92-96
+mtn_03 t0=138 {'head': 21.9, 'brows': 0.0, 'jaw': 7.0} end 60 blink [] | BrowLY:1.0>-0.8@139-197 BrowLX:0.7>0.0@141-179 BrowLForm:0.4>-0.8@144-198 MouthOpenY:1.0>0.0@145-155
+mtn_03 t0=179 {'gaze': -16.5, 'head': -18.8, 'lids': 9.4, 'brows': 9.4, 'jaw': 0.0} end 20 blink [] | MouthOpenY:0.7>0.0@179-192 EyeLOpen:1.0>0.0@188-198 BrowLAngle:-0.0>-0.7@188-198
+mtn_03 t0=256 {'gaze': -0.3, 'head': -26.5, 'lids': 0.0, 'brows': 0.0} end 13 blink [] | EyeLOpen:0.0>1.0@256-270 BrowLY:-0.8>0.0@256-270 BrowLAngle:-0.7>-0.3@256-270 BrowLForm:-0.8>-0.5@256-270
+mtn_03 t0=368 {'gaze': -12.9, 'head': -0.2, 'brows': 0.0, 'jaw': 14.9} end 25 blink [] | BrowLAngle:-0.2>0.6@368-386 BrowLY:-0.0>-0.4@377-386 BrowLForm:0.5>-1.0@377-386 MouthOpenY:0.0>0.6@383-393

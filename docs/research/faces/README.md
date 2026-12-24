@@ -3,21 +3,21 @@
 > **Read this first**
 > 1. Faces look stiff because every change moves the whole face at once in 5 frames and then nothing moves for 1 to 2 seconds.
 > 2. Each file below is one complete task for an outside research agent, which sees only that file.
-> 3. Run H01, H05 and H02 first, and save each answer in [`results/`](results/) under the same file name.
+> 3. The answers are in [`results/`](results/) (since 2026-12-24). What we build from them: [living faces](../../plans/living-faces.md). H07 (mouth sync) came back as a script only, without a report.
 
 ## The topics
 
 | File | What it answers | Priority | Done |
 |---|---|---|---|
-| [H01-living-face-timing.md](H01-living-face-timing.md) | Speed, order and curves of face changes, and what a held face does | High | [ ] |
-| [H02-how-anime-games-do-faces.md](H02-how-anime-games-do-faces.md) | What Star Rail, Genshin and others really do, against real micro-expressions | High | [ ] |
-| [H03-eyes.md](H03-eyes.md) | Gaze jumps, blinks, lids, pupils and eye light | High | [ ] |
-| [H04-face-at-rest.md](H04-face-at-rest.md) | Idle, watching, being hit and low health | Medium | [ ] |
-| [H05-acted-beats.md](H05-acted-beats.md) | Frame-by-frame recipes for smug, "oh", innocent smile and more | High | [ ] |
-| [H06-adding-missing-shapes.md](H06-adding-missing-shapes.md) | Making missing shapes by script, texture swaps, copying between models | Medium | [ ] |
+| [H01-living-face-timing.md](H01-living-face-timing.md) | Speed, order and curves of face changes, and what a held face does | High | [x] |
+| [H02-how-anime-games-do-faces.md](H02-how-anime-games-do-faces.md) | What Star Rail, Genshin and others really do, against real micro-expressions | High | [x] |
+| [H03-eyes.md](H03-eyes.md) | Gaze jumps, blinks, lids, pupils and eye light | High | [x] |
+| [H04-face-at-rest.md](H04-face-at-rest.md) | Idle, watching, being hit and low health | Medium | [x] |
+| [H05-acted-beats.md](H05-acted-beats.md) | Frame-by-frame recipes for smug, "oh", innocent smile and more | High | [x] |
+| [H06-adding-missing-shapes.md](H06-adding-missing-shapes.md) | Making missing shapes by script, texture swaps, copying between models | Medium | [x] |
 | [H07-mouth-sync.md](H07-mouth-sync.md) | Lip movement from a voice file in English, Japanese, Chinese | High | [ ] |
-| [H08-ai-written-face-tracks.md](H08-ai-written-face-tracks.md) | A file format a small AI can write, with automatic checks | Medium | [ ] |
-| [H09-close-ups-that-read.md](H09-close-ups-that-read.md) | Camera, light and shading that let a face read | Medium | [ ] |
+| [H08-ai-written-face-tracks.md](H08-ai-written-face-tracks.md) | A file format a small AI can write, with automatic checks | Medium | [x] |
+| [H09-close-ups-that-read.md](H09-close-ups-that-read.md) | Camera, light and shading that let a face read | Medium | [x] |
 
 ## Which to run first
 

@@ -1,0 +1,17 @@
+== saber
+  shot 0-62 FACE from above: gaze moves 18-62 (41 f), net 10.8 deg
+  shot 63-137 body from above: gaze moves 63-64 (2 f), net 2.3 deg, jumps {63: 12.8}
+  shot 138-194 EYES: gaze moves 138-155 (15 f), net 11.8 deg, jumps {138: 10.7, 139: 5.1}; lids moves 138-164 (27 f), net 21.7 deg, jumps {138: 43.7, 139: 20.7}; brows moves 138-194 (29 f), net 11.5 deg, jumps {138: 19.5, 139: 9.2}; mouth moves 138-170 (30 f), net 30.1 deg; jaw moves 138-168 (23 f), net 41.8 deg, jumps {148: 3.2, 149: 3.6, 150: 3.8, 151: 3.7, 152: 3.5, 153: 3.3}
+  shot 195-295 far: gaze moves 206-207 (2 f), net 9.6 deg, jumps {206: 5.1, 207: 4.7}; lids moves 195-207 (3 f), net 27.5 deg, jumps {206: 14.3, 207: 13.2}; brows moves 195-207 (4 f), net 18.2 deg, jumps {206: 9.8, 207: 9.0}; mouth moves 195-207 (4 f), net 17.6 deg, jumps {206: 9.3, 207: 8.6}; jaw moves 206-207 (2 f), net 13.4 deg, jumps {206: 7.1, 207: 6.5}
+  shot 296-428 very far: face still
+== mydei
+  shot 0-157 FACE, pulls out to wide: gaze moves 4-157 (77 f), net 38.1 deg, jumps {29: 3.8, 30: 3.7, 31: 3.1}; lids moves 6-128 (87 f), net 9.7 deg, jumps {28: 3.1, 29: 4.1, 30: 4.3, 31: 3.3}; brows moves 1-25 (25 f), net 35.1 deg; mouth moves 2-26 (25 f), net 16.1 deg
+  shot 158-228 scenery, hero not shown: gaze moves 159-228 (46 f), net 22.7 deg, jumps {197: 3.0}; lids moves 195-214 (3 f), net 7.5 deg; mouth moves 175-217 (36 f), net 13.5 deg
+  shot 229-327 FACE: gaze moves 229-274 (29 f), net 9.7 deg; lids moves 231-327 (50 f), net 12.2 deg; mouth moves 233-275 (43 f), net 23.3 deg
+  shot 328-361 wide, away: lids moves 328-331 (4 f), net 2.9 deg
+  shot 362-482 wide: mouth moves 362-363 (2 f), net 8.2 deg, jumps {363: 8.2}
+== archer
+  shot 0-52 FACE: gaze moves 9-34 (25 f), net 11.4 deg; lids moves 11-34 (24 f), net 25.7 deg; brows moves 1-14 (7 f), net 1.9 deg; mouth moves 1-50 (46 f), net 9.5 deg; jaw moves 1-43 (40 f), net 14.4 deg
+  shot 53-121 body from the floor: mouth moves 85-85 (1 f), net 2.1 deg
+  shot 122-287 bird's eye, hero hidden: jaw moves 136-196 (24 f), net 11.0 deg
+  shot 288-486 full body, whip pan: gaze moves 293-310 (18 f), net 8.5 deg

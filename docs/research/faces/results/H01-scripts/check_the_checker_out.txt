@@ -1,0 +1,8 @@
+caught: today, 5 frames, all together: today, 5 frames, all together: lids changes in 5 frames: under 6 reads as a cut
+caught: straight line: straight line: Eye_Lowereyelid uses an unknown ease (a straight line is not allowed)
+caught: held too short: held too short: held 8 frames: nobody can read it (12 is the floor)
+caught: dead hold: dead hold: nothing moves in a hold of a second or more
+caught: mouth 20 frames late: mouth 20 frames late: parts start more than 12 frames apart: reads as two faces
+
+Cut off at every frame and sent to every other beat: biggest one-frame step on any shape (weight), first 3 frames
+(0.293002915451895, 'Eye_Ha', 'smile', 0, 'surprise', 3)

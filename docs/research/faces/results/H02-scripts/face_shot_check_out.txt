@@ -1,0 +1,22 @@
+
+== TODAY: whole face, linear, 5 frames, cue at 36
+  brows  travels  5.4 mm, frames 36-41, busiest frame 1.07 mm = 20 % of the travel
+  lids   travels  4.8 mm, frames 36-41, busiest frame 0.96 mm = 20 % of the travel
+  mouth  travels 10.4 mm, frames 36-41, busiest frame 2.08 mm = 20 % of the travel
+  ok   R1 a snap sits on the cut
+  FAIL R2 inside a shot the parts do not all start on one frame (starts [36, 36, 36])
+  FAIL R3 busiest frame carries 20 % of the change (at most 12)
+  ok   R4 last change ends 39 frames before the cut (at least 22)
+  ok   R5 3 part moves in this shot (at most 4)
+  face moving on 5 of 80 frames; longest still stretch 39
+
+== PROPOSED: alice_ultimate_eyes_shot.json
+  brows  travels  5.4 mm, frames 30-46, busiest frame 0.50 mm = 9 % of the travel
+  lids   travels  4.8 mm, frames 28-46, busiest frame 0.40 mm = 8 % of the travel
+  mouth  travels 10.4 mm, frames 38-58, busiest frame 0.78 mm = 7 % of the travel
+  ok   R1 a snap sits on the cut
+  ok   R2 inside a shot the parts do not all start on one frame (starts [30, 28, 38])
+  ok   R3 busiest frame carries 6 % of the change (at most 12)
+  ok   R4 last change ends 22 frames before the cut (at least 22)
+  ok   R5 3 part moves in this shot (at most 4)
+  face moving on 30 of 80 frames; longest still stretch 29

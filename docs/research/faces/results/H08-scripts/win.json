@@ -1,0 +1,4 @@
+{ "move": "win_pose", "beats": [
+  { "at": 0,   "beat": "half_smile", "strength": 0.8, "look": "away" },
+  { "at": 70,  "beat": "grin", "strength": 0.9, "look": "camera" },
+  { "at": 150, "beat": "wink", "look": "camera", "head_tilt": 6 } ] }

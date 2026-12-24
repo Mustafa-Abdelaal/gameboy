@@ -1,0 +1,7 @@
+34 clips {('WARN', 'STRAIGHT'): 1, ('WARN', 'BUSY'): 8, ('FAIL', 'SHORT_HOLD'): 3, ('WARN', 'STILL'): 5, ('WARN', 'SHORT_HOLD'): 2}
+haru_g_m23.motion3.json SHORT_HOLD the mouth holds for only 2 frames before it changes again (warn 30, fail 12)
+mtn_02.motion3.json SHORT_HOLD the mouth holds for only 5 frames before it changes again (warn 30, fail 12)
+mtn_02.motion3.json SHORT_HOLD the mouth holds for only 6 frames before it changes again (warn 30, fail 12)
+mtn_03.motion3.json SHORT_HOLD the mouth holds for only 3 frames before it changes again (warn 30, fail 12)
+mtn_03.motion3.json SHORT_HOLD the mouth holds for only 11 frames before it changes again (warn 30, fail 12)
+largest one-frame step brow/mouth pct 50/75/90/100 [0.041 0.081 0.127 0.159]

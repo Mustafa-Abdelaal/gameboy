@@ -1,0 +1,19 @@
+{
+  "id": "thinks_then_sees",
+  "about": "Close-up. She looks at the enemy, works something out, gets it, and shares it with the player. 60 frames a second. yaw + = her own left, pitch + = up, degrees from straight ahead of the FACE.",
+  "length": 240,
+  "stage": { "target": [20, 0], "camera": [-10, 2] },
+  "head": [[0, 0, 0], [5, 0, 0], [20, 17, 0], [120, 17, 0], [156, 17, 0], [171, -7, 0]],
+  "gaze": [
+    { "at": 0,   "look": "target", "frames": 4 },
+    { "at": 44,  "yaw": 9, "pitch": 4, "frames": 8, "blink": "normal" },
+    { "at": 84,  "yaw": 5, "pitch": 4, "frames": 3 },
+    { "at": 112, "look": "target", "frames": 4 },
+    { "at": 150, "look": "camera", "frames": 6, "blink": "normal" }
+  ],
+  "blinks": [ { "at": 206, "kind": "slow" } ],
+  "steady": [[116, 146]],
+  "pupil_scale":     [[0, 1.0], [112, 1.0], [120, 0.85], [130, 0.85], [166, 1.0]],
+  "highlight_scale": [[0, 1.0], [112, 1.0], [120, 1.2], [200, 1.2], [240, 1.0]],
+  "lid_shapes": { "Eye_Ha": [[112, 0], [120, 0.3], [150, 0.1], [240, 0.1]] }
+}

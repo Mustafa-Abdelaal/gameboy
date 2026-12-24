@@ -1,0 +1,34 @@
+good tracks 200 messages on them {('WARN', 'BUSY'): 5, ('WARN', 'SHORT_HOLD'): 1}
+unknown_beat              60 of  60  {'BEATS': 60}
+beats_too_close           60 of  60  {'BEATS': 60}
+strength_wrong            60 of  60  {'BEATS': 60}
+beat_in_fast_part         60 of  60  {'BEATS': 60}
+beat_repeated             60 of  60  {'BEATS': 60}
+invented_field            60 of  60  {'BEATS': 60}
+beat_too_late             60 of  60  {'BEATS': 60}
+all_parts_same_frame      60 of  60  {'TOGETHER': 60, 'LIDS': 45, 'SHUT_SWITCH': 43, 'STILL': 18}
+frozen_130_frames         60 of  60  {'STILL': 60, 'POP': 57, 'WRONG_FACE': 33, 'FAST_PART': 7}
+second_mouth_shape        60 of  60  {'MOUTH': 60, 'WRONG_FACE': 60}
+weight_1_4                60 of  60  {'WEIGHT': 60, 'WRONG_FACE': 60, 'MOUTH': 23}
+lid_added_on_top          60 of  60  {'LIDS': 60, 'POP': 57, 'WRONG_FACE': 22}
+shut_paint_missing        60 of  60  {'SHUT_SWITCH': 60}
+lid_stuck_at_0_7          60 of  60  {'HALF_SHUT': 48, 'SHUT_SWITCH': 20, 'LIDS': 14, 'WRONG_FACE': 11}
+one_frame_jump            60 of  60  {'POP': 60, 'MOUTH': 21, 'FAST_PART': 2, 'SHORT_HOLD': 1}
+flutter                   60 of  60  {'MOUTH': 60, 'POP': 60, 'WRONG_FACE': 59, 'FAST_PART': 38}
+no_blinks                 15 of  15  {'NO_BLINK': 15, 'WRONG_FACE': 10, 'TOO_EVEN': 2}
+change_in_fast_part       45 of  45  {'WRONG_FACE': 45, 'FAST_PART': 20, 'SHORT_HOLD': 5}
+last_beat_missing         60 of  60  {'WRONG_FACE': 60, 'TOO_EVEN': 4}
+left_right_swapped        44 of  44  {'WRONG_FACE': 44, 'SHUT_SWITCH': 24}
+one_sided_made_even       11 of  11  {'WRONG_FACE': 11, 'TOO_EVEN': 8}
+shape_left_on             44 of  44  {'WRONG_FACE': 44, 'MOUTH': 38}
+mouth_flicker             60 of  60  {'SHORT_HOLD': 60, 'FAST_PART': 7}
+all 1239 of 1239
+--- today's heavy attack
+FAIL WEIGHT -25 Brow_Up_L reaches 1.40; the largest allowed is 1.0
+FAIL WEIGHT -25 Brow_Up_R reaches 1.40; the largest allowed is 1.0
+FAIL WEIGHT -25 Eye_Ha reaches 1.50; the largest allowed is 1.0
+FAIL WEIGHT -25 Eye_Tired goes to -1.00; only Mouth_Line01 may go below 0, to -0.8
+FAIL TOGETHER -208 5 of 5 face changes start and arrive with all parts on the same frame; one is fine, most of them looks like a switch
+WARN STILL -24 nothing on the face, eyes or head moves for 101 frames (warn 72, fail 110)
+WARN SHORT_HOLD 81 the mouth holds for only 29 frames before it changes again (warn 30, fail 12)
+WARN STRAIGHT -208 22 of 22 moves run in a straight line; ease in and out

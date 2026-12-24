@@ -1,0 +1,40 @@
+curve nearest to each move
+  head 525 [('in_out (smoothstep)', 429), ('in_out strong', 42), ('in (quad)', 19), ('out (quad)', 17), ('out (cubic)', 10), ('in (cubic)', 6), ('linear', 2)]
+  gaze 148 [('in_out (smoothstep)', 129), ('in_out strong', 7), ('in (quad)', 4), ('out (quad)', 3), ('out (cubic)', 3), ('in (cubic)', 2)]
+  brows 274 [('in_out (smoothstep)', 237), ('in_out strong', 16), ('in (quad)', 14), ('out (quad)', 4), ('in (cubic)', 3)]
+  mouth 31 [('in_out (smoothstep)', 23), ('in_out strong', 3), ('out (cubic)', 2), ('linear', 1), ('out (quad)', 1), ('in (quad)', 1)]
+  jaw 34 [('in_out (smoothstep)', 31), ('in (quad)', 1), ('in_out strong', 1), ('out (cubic)', 1)]
+  lids 24 [('in_out (smoothstep)', 17), ('in (quad)', 5), ('in (cubic)', 1), ('out (cubic)', 1)]
+overshoot: a move back of 3 to 40 % of its size straight after
+  head 97 of 527 size % n= 97 median  17.2  middle half   8.7.. 30.0  range 3.2..40.0 frames n= 97 median  34.0  middle half  22.0.. 46.0  range 4.0..157.0
+  gaze 8 of 162 size % n=  8 median  32.3  middle half  22.9.. 35.1  range 9.1..37.4 frames n=  8 median  36.0  middle half  30.5.. 45.0  range 16.0..48.0
+  brows 12 of 278 size % n= 12 median  28.5  middle half  25.0.. 33.2  range 11.1..38.5 frames n= 12 median  36.0  middle half  36.0.. 46.0  range 26.0..56.0
+  mouth 3 of 31 size % n=  3 median  17.9  middle half  16.6.. 23.7  range 15.3..29.6 frames n=  3 median  15.0  middle half  11.5.. 18.5  range 8.0..22.0
+  jaw 0 of 36 size % n=0 frames n=0
+  lids 0 of 31 size % n=0 frames n=0
+wind-up: a move the other way of 3 to 40 % straight before
+  head 73 of 527 n= 73 median  19.8  middle half  11.4.. 31.7  range 3.4..40.0 n= 73 median  22.0  middle half  16.0.. 38.0  range 4.0..86.0
+  gaze 12 of 162 n= 12 median  23.3  middle half   9.2.. 35.9  range 3.5..37.0 n= 12 median  45.0  middle half  19.5.. 51.5  range 5.0..67.0
+  brows 28 of 278 n= 28 median  26.1  middle half  20.2.. 30.0  range 9.7..40.0 n= 28 median  21.0  middle half  12.0.. 26.0  range 4.0..56.0
+  mouth 3 of 31 n=  3 median  22.6  middle half  17.0.. 28.8  range 11.4..34.9 n=  3 median  17.0  middle half  12.5.. 19.5  range 8.0..22.0
+  jaw 0 of 36 n=0 n=0
+  lids 0 of 31 n=0 n=0
+changes that pass through shut eyes (12 frames before to the arrival): 19 of 25
+from one change arriving to the next starting: n=  6 median 106.5  middle half  95.2..138.0  range 47.0..176.0
+frown (mouth corners down)
+    brows n= 16 median  30.5  middle half  20.2.. 49.2  range 12.0..98.0
+    mouth n= 16 median  24.0  middle half  16.0.. 44.5  range 10.0..98.0
+    lids n=  2 median  40.5  middle half  26.2.. 54.8  range 12.0..69.0
+smile (mouth corners up)
+    brows n=  6 median  62.0  middle half  24.5.. 80.0  range 12.0..88.0
+    mouth n=  6 median  41.0  middle half  27.2.. 66.0  range 12.0..82.0
+    lids n=  1 median  16.0  middle half  16.0.. 16.0  range 16.0..16.0
+brows up
+    lids n=  1 median   6.0  middle half   6.0..  6.0  range 6.0..6.0
+    brows n=  1 median  18.0  middle half  18.0.. 18.0  range 18.0..18.0
+other
+    lids n=  1 median  65.0  middle half  65.0.. 65.0  range 65.0..65.0
+    mouth n=  1 median   8.0  middle half   8.0..  8.0  range 8.0..8.0
+brows down
+    brows n=  1 median  36.0  middle half  36.0.. 36.0  range 36.0..36.0
+    mouth n=  1 median  24.0  middle half  24.0.. 24.0  range 24.0..24.0
