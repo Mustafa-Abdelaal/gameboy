@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/battle/prop_fx/prop_metal.gdshader" id="1_bkk2l"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bkk2l")
+shader_parameter/piece_reach = 2.4
+shader_parameter/piece_rise = 0.3
+shader_parameter/piece_turns = 1.0
+shader_parameter/see_through = 0.0
+shader_parameter/shade = null
+shader_parameter/lit = null
+shader_parameter/bright = null
+shader_parameter/glint = null
+shader_parameter/rim = null
+shader_parameter/hot = null
+shader_parameter/light_from = null
+shader_parameter/shade_until = null
+shader_parameter/bright_from = null
+shader_parameter/glint_from = null
+shader_parameter/rim_from = null

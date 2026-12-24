@@ -33,11 +33,11 @@ Entries 1, 2 and 6, plus the owner's answer above, are enough for the grey versi
 | 4 | **Enemy path cue**: thrown back 3 m, skid, walk back | without it the biggest hit in the game moves nobody | same as 1, for the targets | medium | **done** |
 | 5 | **Dark stage and hidden arena between two chosen frames** | the real arena must snap back at frame 68; today both last the whole move | `game/battle/takeover_stage.gd`, `game/content_types/ultimate_takeover.gd`, `game/battle/fx_schedule_player.gd` | medium | open |
 | 6 | **Her smile and narrowed eyes** | the first shot is nothing but her face. Done with the `face` cue: any expression of her face library at any frame | `game/battle/face_player.gd`, `content/presentation/face_expressions.tres` | medium | **done** |
-| 7 | **Storybook arena**: folding walls, book sky with stars and gold cracks, shatter | this is the idea of the move | `assets/effects/alice/ult_storybook.tscn` and its script | large | open |
-| 8 | **Wax seal star** | the thing that hits | `assets/effects/alice/ult_seal.tscn` | small | open |
-| 9 | **Big grimoire and turning halo** | her outline in the first shot; the small book exists (`content/presentation/alice_grimoire_look.tres`) | `assets/effects/alice/ult_grimoire.tscn` | medium | open |
+| 7 | **Storybook arena**: folding walls, book sky with stars and gold cracks, shatter | this is the idea of the move | `content/presentation/stage_sets/storybook.tscn`, `game/battle/stage_set_player.gd` | large | **done** (the `set` cue) |
+| 8 | **Wax seal star** | the thing that hits | `content/presentation/props/alice_seal.tscn` | small | **done** (prop `seal`) |
+| 9 | **Big grimoire and turning halo** | her outline in the first shot; the small book exists (`content/presentation/alice_grimoire_look.tres`) | `content/presentation/props/alice_grimoire_grand.tscn` | medium | **done** (prop `grimoire_grand`) |
 | 10 | **Three ready-made effects** (floor ring, big blast, smoke afterwards) **and a crimson colour set** | useful for every hero, not only Alice. Another session is adding ready-made effects now: check first | `content/presentation/fx_presets/shock_floor.tres`, `blast.tres`, `aftermath_smoke.tres`; `fx_palettes/crimson.tres`; names in `fx_picks.tres` | medium | open |
-| 11 | **Paper pages and petals** | says "book" during the explosion | `assets/effects/alice/ult_pages.tscn` | small | open |
+| 11 | **Paper pages and petals** | says "book" during the explosion | `content/presentation/stage_sets/pages.tscn` | small | **done** (the `set` cue `pages`) |
 | 12 | **Four sounds**: snap, unfolding paper, stamp with glass, falling shards | half of the weight of a hit is sound | `content/audio/audio.tres`, a row each in `docs/assets.md` | small | open |
 
 How to make 7 to 12 for free: `.claude/skills/animate-ultimate/references/worked-example-alice-build.md`.
@@ -274,7 +274,8 @@ One cue per thing, one text line per moment: `"<frame> <verb> <where> <size from
 - **Here the frame counts from the hit**, like the cue's own `frame` (not from the cue, as in `path`), and `.5` is
   allowed. The first line belongs to the cue's own frame. Sizes are metres.
 - Verbs: `appear`, `grow`, `rattle`, `spin`, `held`, `fly`, `open`, `hover`, `lock`, `burst`, `fade`.
-- Places: `R_hand`, `L_hand`, `between_hands`, `above_target`, `around_target`, `on_target`, `floor`, `behind_hero`.
+- Places: `R_hand`, `L_hand`, `between_hands`, `above_target`, `around_target`, `on_target`, `floor`, `behind_hero`,
+  `between_enemies` (the floor in the middle of all the move's enemies; only for ultimates, it is not in the move form).
   `on_target` is the spot on the chest where the ready-made effects hit (`chest_share` in `fx_picks.tres`).
 - `fly` takes a way instead of a place: `low_arc`, `high_arc` or `straight`. It starts where the line before was and
   lands where the next line is, on that line's frame. So a next line at frame 0 lands exactly on the blow.
@@ -303,3 +304,62 @@ name = &"spark"
 path = PackedStringArray("-11.5 appear R_hand 0.03 0.12", "-7 fly low_arc 0.15", "0 burst on_target 0.15 0")
 ```
 Both blocks in Alice's basic attack: `docs/art/moves/alice_face_and_spark.png`.
+
+### Scenery around the enemies: set
+
+Scenery stands round the enemies, its front to the hero. One text line per state: `"<frame>[>end] <state>"`.
+- The frames count from the hit, 30 a second, like those of a `prop`. The cue's own `frame` is that of the first line.
+- A state is stretched over its line, so you choose its length. `idle` repeats at its own speed. Without an end a line
+  lasts until the next one. The last line needs an end: then the scenery is gone.
+- The scene is `content/presentation/stage_sets/<character>_<name>.tscn`, or `<name>.tscn` for everybody. Its root has
+  the script `stage_set.gd`; its states are the clips of its AnimationPlayer. `hides_arena_from` says when the real
+  arena is hidden (below 0: never). It comes back exactly as it was at the end, on a skip and on a restart.
+- `storybook`: `unfold` (21 frames look right), `idle`, `cracks`, `shatter` (33). 3 draw calls (jobs for the graphics
+  card), no particles. The real arena is hidden from 45 % of `unfold` until the last frame, so the stage is dark while
+  the pieces fly.
+- `pages`: `burst` (33) throws paper pages, petals, coloured glass and gold confetti; `snow` (30) is the quiet fall
+  afterwards. 2 draw calls, no particles. It hides nothing, so both sets can run at once.
+- Pictures: `docs/art/ult/storybook.png`, `pages.png`.
+```
+[sub_resource type="Resource" id="storybook"]
+script = ExtResource("3")
+frame = -71
+kind = &"set"
+scope = 0
+name = &"storybook"
+path = PackedStringArray("-71 unfold", "-50 idle", "-13 cracks", "1>34 shatter")
+
+[sub_resource type="Resource" id="pages"]
+script = ExtResource("3")
+frame = 0
+kind = &"set"
+scope = 0
+name = &"pages"
+path = PackedStringArray("0 burst", "33>63 snow")
+```
+
+### Alice's wax seal and grand grimoire: prop
+
+- `seal`: a crimson wax star with five points. It forms between her palms, grows, drops face down in the middle of the
+  enemies, presses and breaks. While it is 1.4 m big it covers part of her body from the side: use the front or low shot.
+- `grimoire_grand`: the open book with the turning halo. It stands behind her, so it frames her head. Its two lamps
+  (warm gold and crimson, on her hair) are in the scene and go away with it. Don't add a `light` cue here: it washes her
+  face pink.
+- Pictures: `docs/art/ult/seal.png`, `grimoire.png`.
+```
+[sub_resource type="Resource" id="grimoire"]
+script = ExtResource("3")
+frame = -121
+kind = &"prop"
+scope = 0
+name = &"grimoire_grand"
+path = PackedStringArray("-121 appear behind_hero 1.2", "-109 hover behind_hero 1.2", "-60>-50 fade behind_hero 1.2")
+
+[sub_resource type="Resource" id="seal"]
+script = ExtResource("3")
+frame = -38
+kind = &"prop"
+scope = 0
+name = &"seal"
+path = PackedStringArray("-38 appear between_hands 0.05 0.3", "-28 grow between_hands 0.3 1.4", "-15 held between_hands 1.4", "-5 fly straight 1.4 4", "0 lock between_enemies 4", "4 burst between_enemies 4", "16>34 fade between_enemies 4")
+```

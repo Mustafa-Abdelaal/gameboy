@@ -79,9 +79,9 @@ static func cue_name_problems(timelines: Array, vfx_configs: Array, sound_keys: 
 
 
 ## A skin's own timelines against what its character has. Problems: a `face` cue asks for an expression the face
-## lacks. Notes (the move plays on without it): the character has no moving face, or a `prop` cue finds no scene.
+## lacks. Notes (the move plays on without it): the character has no moving face, or a `prop` or `set` cue finds no scene.
 ## `owners`: skin id -> the ids of the characters and enemies that wear it.
-static func skin_cue_problems(skins: Array, faces: Array, owners: Dictionary, prop_dir := PropCueConfig.SCENES) -> Array[String]:
+static func skin_cue_problems(skins: Array, faces: Array, owners: Dictionary, prop_dir := PropCueConfig.SCENES, set_dir := StageSet.SCENES) -> Array[String]:
 	var out: Array[String] = []
 	for skin: SkinData in skins:
 		var face: FaceSet = null
@@ -101,6 +101,14 @@ static func skin_cue_problems(skins: Array, faces: Array, owners: Dictionary, pr
 					for owner: StringName in owners.get(skin.id, []):
 						if PropCueConfig.scene_path(cue.name, owner, prop_dir).is_empty():
 							noted["%s: the prop '%s' has no scene yet, so nothing shows. Make %s/%s_%s.tscn, or %s.tscn for everybody" % [where, cue.name, prop_dir, owner, cue.name, cue.name]] = true
+				elif cue.kind == &"set":
+					for owner: StringName in owners.get(skin.id, []):
+						var file := StageSet.scene_path(cue.name, owner, set_dir)
+						if file.is_empty():
+							noted["%s: the set '%s' has no scene yet, so nothing shows. Make %s/%s_%s.tscn, or %s.tscn for everybody" % [where, cue.name, set_dir, owner, cue.name, cue.name]] = true
+							continue
+						for problem in StageSet.problems_of(load(file), SetPath.parse(cue.path)):
+							out.append("%s: the set '%s' cannot play: %s" % [where, cue.name, problem])
 		ContentValidator.warnings.append_array(PackedStringArray(noted.keys()))
 	return out
 

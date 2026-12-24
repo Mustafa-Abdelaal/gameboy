@@ -35,8 +35,12 @@ var active: MoveTimeline
 var schedule_dir := FxSchedule.DIR
 ## Where the `prop` cue looks for its scene (tests point it elsewhere).
 var prop_dir := PropCueConfig.SCENES
+## Where the `set` cue looks for its scene (tests point it elsewhere).
+var set_dir := StageSet.SCENES
 ## Shows the things of `prop` cues.
 var prop_player: PropPlayer
+## Stands the scenery of `set` cues around the enemies.
+var set_player: StageSetPlayer
 ## Plays the effect scenes of an `fx_schedule` cue.
 var schedule_player: FxSchedulePlayer
 ## Lights and dims the stage for `light` and `dim` cues.
@@ -85,6 +89,10 @@ func setup(battle) -> void:
 	stage_player.name = "StageCues"
 	stage_player.skipped = _ultimate_skipped
 	add_child(stage_player)
+	set_player = StageSetPlayer.new()
+	set_player.name = "StageSets"
+	set_player.skipped = _ultimate_skipped
+	add_child(set_player)
 
 
 # --- Timing maths (static, tested) --------------------------------------------
@@ -229,7 +237,7 @@ func opening() -> void:
 			return
 	# The blow comes when the opening is over: a thing in flight still needs its frames until then.
 	if at < _tl.contact_frame and not _hurried() and _tl.cues.any(func(c: TimelineCue) -> bool:
-			return c.kind == &"prop" and c.scope == TimelineCue.Scope.MOVE):
+			return c.kind in [&"prop", &"set"] and c.scope == TimelineCue.Scope.MOVE):
 		await get_tree().create_timer(seconds(_tl.contact_frame - at, _tl.fps), false).timeout
 
 
@@ -501,6 +509,8 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			_hold_face(cue, actor)
 		&"prop":
 			_show_prop(cue, ev, idx, actor, target)  # not awaited: the timeline goes on beside it
+		&"set":
+			_show_set(cue, ev, idx, actor, target)  # not awaited: the timeline goes on beside it
 		&"finisher":
 			pass  # not a moment of its own: the battle asks finisher() when the last blow lands
 		_:
@@ -681,9 +691,45 @@ func _show_prop(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantVie
 		landed[0] = _stamps[0]  # played from its blow on
 	var ref := 0 if cue.scope == TimelineCue.Scope.MOVE else idx
 	var clock := _prop_frame.bind(cue, ref, _t, landed, config.late_frames)
-	var id := prop_player.launch(load(file), path, config, clock, actor, target)
+	var middle := _spots(TimelineCue.Place.ENEMY_CENTRE, ev, actor, target)
+	var id := prop_player.launch(load(file), path, config, clock, actor, target, target.global_position if middle.is_empty() else middle[0])
 	_b._pending_hits += 1
 	while gen == _b._generation and prop_player.is_running(id):
+		await get_tree().process_frame
+	if gen == _b._generation:
+		_b._pending_hits -= 1
+
+
+## Stands a set cue's scenery around the enemies. The move is not over before it is gone (`_drain_hits` waits).
+func _show_set(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, target: CombatantView) -> void:
+	if _hurried() or not _first_time(cue, idx):
+		return
+	var file := StageSet.scene_path(cue.name, actor.holder_id(), set_dir)
+	if file.is_empty():
+		_warn_once("set %s %s" % [cue.name, actor.holder_id()], "set cue skipped: there is no scene %s/%s_%s.tscn or %s.tscn" % [set_dir, actor.holder_id(), cue.name, cue.name])
+		return
+	var scene: PackedScene = load(file)
+	var path := SetPath.parse(cue.path)
+	var problems := path.problems + StageSet.problems_of(scene, path)
+	if not problems.is_empty():
+		_warn_once("set %s" % "/".join(cue.path), "set cue '%s' skipped: %s" % [cue.name, problems[0]])
+		return
+	var spots := _spots(TimelineCue.Place.EACH_ENEMY, ev, actor, target)
+	if spots.is_empty():
+		return
+	var gen := _gen
+	var landed := [-1.0]
+	if _tl.hits_in_turn and cue.scope != TimelineCue.Scope.MOVE:
+		landed[0] = _stamps[0]  # played from its blow on
+	var ref := 0 if cue.scope == TimelineCue.Scope.MOVE else idx
+	var middle: Vector3 = _spots(TimelineCue.Place.ENEMY_CENTRE, ev, actor, target)[0]
+	var wide := 0.0
+	for spot in spots:
+		wide = maxf(wide, spot.distance_to(middle))
+	var id := set_player.launch(scene, path, _prop_frame.bind(cue, ref, _t, landed, _b.config.prop_cues.late_frames),
+			middle, actor.home_position, wide, [_b._stage_root, _b.get_node_or_null("Floor")] as Array[Node])
+	_b._pending_hits += 1
+	while gen == _b._generation and set_player.is_running(id):
 		await get_tree().process_frame
 	if gen == _b._generation:
 		_b._pending_hits -= 1
@@ -726,6 +772,8 @@ func settle_bodies() -> void:
 		prop_player.stop()
 	if stage_player != null:
 		stage_player.stop()
+	if set_player != null:
+		set_player.stop()
 	if _b == null or _b.get("views") == null:
 		return
 	for view in _b.views.values():

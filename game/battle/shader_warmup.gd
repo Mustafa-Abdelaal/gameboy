@@ -116,12 +116,16 @@ func run(battle: Node) -> void:
 
 
 ## Every thing a prop cue can show, with all of its parts visible (some wait hidden for their verb).
+## The scenery of a set cue is still folded away here: it is drawn, but nothing of it can be seen.
 func _draw_props(at: Vector3) -> void:
 	props.clear()
-	for file in ResourceLoader.list_directory(PropCueConfig.SCENES):
-		if file.get_extension() != "tscn":
-			continue
-		var scene: PackedScene = load(PropCueConfig.SCENES.path_join(file))
+	var files: Array[String] = []
+	for dir: String in [PropCueConfig.SCENES, StageSet.SCENES]:
+		for file in ResourceLoader.list_directory(dir):
+			if file.get_extension() == "tscn":
+				files.append(dir.path_join(file))
+	for file in files:
+		var scene: PackedScene = load(file)
 		props.append(scene)
 		var thing: Node3D = scene.instantiate()
 		for part: Node3D in thing.find_children("*", "Node3D", true, false):

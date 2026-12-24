@@ -109,6 +109,17 @@ func test_a_last_line_with_its_own_end_lasts_until_then() -> void:
 	assert_array(_player._live).is_empty()
 
 
+## The big seal lands on the floor in the middle of the enemies; when nobody says where that is, under the target.
+func test_between_enemies_is_the_floor_in_their_middle() -> void:
+	var lines := ["0 lock between_enemies 4", "4>10 fade between_enemies 4"]
+	var up := (load(CONFIG) as PropCueConfig).floor_height
+	assert_vector(_launch(&"seal", Array(lines, TYPE_STRING, &"", null)).node.global_position).is_equal_approx(_views[1].global_position + Vector3.UP * up, Vector3.ONE * 0.001)
+	_player.stop()
+	var middle := Vector3(1.0, 0.0, 3.0)
+	_player.launch(load(PropCueConfig.scene_path(&"seal", &"alice")), PropPath.parse(PackedStringArray(lines)), load(CONFIG), func() -> float: return _frame, _views[0], _views[1], middle)
+	assert_vector(_player._live[0].node.global_position).is_equal_approx(middle + Vector3.UP * up, Vector3.ONE * 0.001)
+
+
 func test_every_clip_of_every_thing_finds_its_parts() -> void:
 	for file in ResourceLoader.list_directory(PropCueConfig.SCENES):
 		if file.get_extension() != "tscn":

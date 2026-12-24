@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/battle/prop_fx/prop_metal.gdshader" id="1_qvgub"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qvgub")
+shader_parameter/piece_reach = null
+shader_parameter/piece_rise = null
+shader_parameter/piece_turns = null
+shader_parameter/see_through = null
+shader_parameter/shade = Vector3(0.012, 0.008, 0.02)
+shader_parameter/lit = Vector3(0.022, 0.014, 0.034)
+shader_parameter/bright = Vector3(0.045, 0.022, 0.05)
+shader_parameter/glint = null
+shader_parameter/rim = null
+shader_parameter/hot = Vector3(1.2, 0.35, 0.1)
+shader_parameter/light_from = null
+shader_parameter/shade_until = null
+shader_parameter/bright_from = null
+shader_parameter/glint_from = 1.1
+shader_parameter/rim_from = 1.1

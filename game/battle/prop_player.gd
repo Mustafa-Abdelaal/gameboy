@@ -20,6 +20,7 @@ class Prop:
 	var clock: Callable  # the frame it is now, counted from the hit
 	var actor: CombatantView
 	var target: CombatantView
+	var middle := Vector3.INF  # of the move's enemies, on the floor; INF = not told
 	var line := -1
 	var share := 0.0  # of the line that has passed
 	var size := 0.0
@@ -41,8 +42,10 @@ func _init() -> void:
 	process_priority = 100  # after the camera and the fighters have moved this frame  # tune-ok
 
 
-## Shows `scene` doing `path`. `clock` returns the frame it is now, counted from the hit. Returns its number.
-func launch(scene: PackedScene, path: PropPath, config: PropCueConfig, clock: Callable, actor: CombatantView, target: CombatantView) -> int:
+## Shows `scene` doing `path`. `clock` returns the frame it is now, counted from the hit. `middle` is the floor in the
+## middle of the move's enemies (without it, `between_enemies` is the target's place). Returns its number.
+func launch(scene: PackedScene, path: PropPath, config: PropCueConfig, clock: Callable, actor: CombatantView, target: CombatantView,
+		middle := Vector3.INF) -> int:
 	var prop := Prop.new()
 	_last_id += 1
 	prop.id = _last_id
@@ -51,6 +54,7 @@ func launch(scene: PackedScene, path: PropPath, config: PropCueConfig, clock: Ca
 	prop.clock = clock
 	prop.actor = actor
 	prop.target = target
+	prop.middle = middle
 	prop.node = Node3D.new()  # keeps the scene root's own transform
 	add_child(prop.node)
 	prop.node.add_child(scene.instantiate())
@@ -165,6 +169,8 @@ func _spot(prop: Prop, place: StringName, size: float) -> Vector3:
 			return target_feet + Vector3.UP * _height(prop.target) * config.around_share
 		&"floor":
 			return prop.target.global_position + Vector3.UP * config.floor_height
+		&"between_enemies":
+			return (prop.middle if prop.middle.is_finite() else prop.target.global_position) + Vector3.UP * config.floor_height
 		&"behind_hero":
 			var back := (prop.actor.home_position - prop.target.home_position).normalized()
 			return prop.actor.global_position + prop.actor.path_offset() + back * config.behind_distance + Vector3.UP * config.behind_height
