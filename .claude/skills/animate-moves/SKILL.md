@@ -37,7 +37,7 @@ No `assets/characters/<id>/<id>_model.tscn`: stop and report. Else run:
 tools/anim/move.sh <id> form pipeline/<id>/forms/<Name>.form.md
 ```
 
-- No `FAIL` line: go on. `WARN` lines go in the report. `GESTURE` lines say what a recipe beat becomes.
+- No `FAIL` line: go on. `WARN` lines and `What the viewer sees` go in the report. `GESTURE` lines say what a recipe beat becomes.
 - Any `FAIL` line: stop and report it. The form's writer fixes it.
 - `KIND` is `ultimate`: stop. Another skill does those.
 

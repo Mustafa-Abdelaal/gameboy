@@ -25,9 +25,9 @@ class Pick(unittest.TestCase):
         return check_form.parse(check_form.forms(path)[0])[1]
 
     def test_alices_three_moves(self):
-        for name, kind, move, frame, times in (("Basic", "basic", "cast_front_follow", -21, ["release 14", "hit 21", "home 25"]),
-                                               ("Light", "light", "lob_shoulder_snap", -35, ["release 23", "hit 35", "home 44"]),
-                                               ("Heavy", "heavy", "heavy_low_blast", -33, ["release 26", "hit 33", "home 58"])):
+        for name, kind, move, frame, times in (("Basic", "basic", "cast_front_follow", -45, ["release 33", "hit 45", "home 52"]),
+                                               ("Light", "light", "lob_shoulder_snap", -79, ["release 49", "hit 79", "home 85"]),
+                                               ("Heavy", "heavy", "heavy_low_blast", -71, ["release 59", "hit 71", "home 89"])):
             got = camera_pick.pick(kind, True, self.form(name))
             self.assertEqual((got["name"], got["frame"], got["times"]), (move, frame, times))
             self.assertEqual([w for i, w in got["rows"].items() if w], [], name)

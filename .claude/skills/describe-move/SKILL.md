@@ -14,11 +14,11 @@ Shared files, read when you need them. Never copy their lists into this skill or
 - [form-lists](../animate-moves/references/form-lists.md): the rows and every allowed word. Always read this.
 - [dictionary](../animate-moves/references/dictionary.md): what the owner's words mean in form words.
 - [styles](../animate-moves/references/styles.md): how each game or show moves.
-- [timing](../animate-moves/references/timing.md): lengths per kind of move.
+- [timing](../animate-moves/references/timing.md): how long the viewer needs for each new thing, lengths per kind of move. Always read this.
 - [two-bodies](../animate-moves/references/two-bodies.md): dodge, launch, fly, land, go home.
 - [effects](../animate-moves/references/effects.md), section 3: effect names. Section 4: camera names.
 
-Filled forms to start from: `pipeline/alice/forms/`, `docs/animation/examples/`.
+Filled forms to start from: `pipeline/*/forms/`. (`docs/animation/examples/` is older and too quick: copy no frames from it.)
 
 ## 1. Normal move or ultimate?
 
@@ -26,9 +26,16 @@ It is an **ultimate** if it needs 5 seconds or more, camera cuts, a changed aren
 That is another skill: say so and stop. A normal move has small camera moves and no cuts; a heavy may have one
 stronger camera moment. It may also help an ally instead of hitting.
 
-The idea is too big for a normal move? Offer the cut version. Cut in this order: go home with a blink
-(`X_BLINK`), end while the enemy is still down, drop a missed swing. One main hit; a heavy may be a string of
-up to four beats.
+**The idea is too big** when its new things don't fit in the length, each with its own time (section 4, "One new
+thing at a time"). Then, in this order:
+
+1. **Join** things that happen in one place: the snap makes the orb, the smile comes with the hand.
+2. **Move** a thing to a quieter moment: the grin after the blast, not during the flight.
+3. **Drop:** go home with a blink (`X_BLINK`), end while the enemy is still down, a missed swing, the extra gesture
+   after the hit. Never what the owner named as the point of the move.
+
+Tell the owner what you joined, moved or dropped. His words win over the clock: he wants all of it? Then the move
+is longer, and you say so. One main hit; a heavy may be a string of up to four beats.
 
 ## 2. Ask little
 
@@ -62,8 +69,8 @@ Save it as `pipeline/<id>/forms/<Name>.form.md`, with the name `<Hero>_<Kind>_<S
 
 1. **`MUST_READ_AS` first**, at most three points, then `MUST_NOT`. Feelings go there and in `FEEL`; every
    other row is something you can see.
-2. **Frames.** Frame 0 is the hit, 60 frames a second. Start from the nearest pattern below. A throw, cast or shot:
-   [timing](../animate-moves/references/timing.md), "Casting, throwing, shooting".
+2. **Frames.** Frame 0 is the hit, 60 frames a second. Start from the nearest pattern below. List the new things in
+   order first, then give each its time.
 3. **Hero.** One leading limb per beat; say what the other hand does. Always a `wait` between `gather` and
    `strike`. Left and right are the character's own. The right
    hand acts unless the owner says otherwise. Look at the hero's idle first (Alice rests her right hand on
@@ -81,18 +88,25 @@ Save it as `pipeline/<id>/forms/<Name>.form.md`, with the name `<Hero>_<Kind>_<S
 
 He gives frames at 30 a second? form-lists says how to convert them.
 
+### One new thing at a time
+
+The player sees the move once, small and at normal speed. A new thing (a prop, a gesture, a pose before the blow, a
+change, a new face, the hit) needs **30 frames** alone; a flight 24; an enemy's look or brace 20. The blow stays 3 to 8.
+No fast camera meanwhile. Give spare time to what shows the character, and say what still moves in every hold.
+All numbers: [timing](../animate-moves/references/timing.md), first section. `form` checks them.
+
 ### Patterns, in frames per beat (untested in our game)
 
 | Pattern | Beats |
 |---|---|
-| step and hit | gather 16, wait 6, strike 4, follow 7, hold 15, settle 26 |
-| leap and hit | gather 8, pounce 16, land 3, gather 20, wait 14, strike 5, follow 9, hold 28, home 54 |
-| flick or small cast | gather 13, wait 6, strike 4, follow 8, hold 13, settle 46 |
-| grow and send | cast 26, gather 9, wait 6, strike 4, follow 10, hold 37, gesture 38, settle 32 |
-| miss, miss, hit | strike 6, follow 14, gather 8, strike 6, follow 14, gather 12, wait 8, strike 8 (misses 28 or more apart) |
-| launch and chase | strike 8, follow 8, gather 8, rise 16, strike 6, air 10, fall 24, land 8, hold 30 |
-| vanish cut | draw 14, gather 12, wait 16, strike 6, vanish 6, land 10, hold 32, sheathe 30, home 54 |
-| help an ally | gather 16, wait 8, strike 6 (contact `release`), hold 24, settle 30; the ally: receive 12, power_up 40 (contact `give`) |
+| step and hit | step 16, gather 16, wait 15, strike 4, follow 8, hold 24, settle 30 |
+| leap and hit | gather 12, pounce 18, land 4, gather 20, wait 16, strike 5, follow 10, hold 34, home 44 |
+| flick or small cast | gather 30, wait 30 (the prop appears), strike 4, follow 10, hold 29, settle 41; flight 24 |
+| grow and send | cast 76 (appears, then grows), gather 16, wait 15, strike 4, follow 10, hold 43, gesture 32, settle 26; flight 24 |
+| miss, miss, hit | strike 6, gather 12, wait 8, strike 6, follow 8, gather 8, wait 6, strike 6 (misses 28 or more apart) |
+| launch and chase | strike 6, follow 6, gather 8, rise 8, strike 8, air 10, fall 12, land 6, hold 10 (hits 30 or more apart) |
+| vanish cut | draw 30, gather 12, wait 18, strike 8, vanish 6, land 8, hold 44, sheathe 30, vanish 6, settle 22; the hit shows 30 after he is back |
+| help an ally | gather 24, wait 16, strike 6 (contact `release`), follow 14, hold 54, settle 30; flight 34; the ally: receive 12, power_up 54 (contact `give`) |
 
 "Miss, miss, hit" and "launch and chase" are middles: add the approach before and the way home after.
 
@@ -142,6 +156,7 @@ tools/anim/move.sh <id> find pipeline/<id>/forms/<Name>.form.md
   and run `find`. They still touch end to start and use allowed words. `form` and `plan` need the whole form.
 - Read the `GESTURE` lines: is that what you meant for each hand? `FAIL gesture missing` names the two nearest: use
   their words, or ask the main session for a new pose. Never pass such a form on.
+- Read `What the viewer sees` aloud at its seconds. Lost anywhere? So is the player.
 - Fix until there is no `FAIL`. Each `WARN`: fix it, or know why you keep it.
 - `find` says `NOTHING FITS` for a beat: first try a neighbour verb, way or height that still reads the
   same, at most two such changes per beat. Then a recipe if it is a hand gesture. Else tell the owner that
@@ -150,8 +165,8 @@ tools/anim/move.sh <id> find pipeline/<id>/forms/<Name>.form.md
 
 ## 6. Show the owner
 
-Plain words, no frame lists: the move in three or four sentences, its length, what you chose for him, what
-is missing or needs game code. After his yes: "Use the animate-moves skill on `<form path>`."
+Plain words, no frame lists: the move in three or four sentences, its length, the new things in order with their
+seconds, what you joined or dropped, what you chose for him, what is missing or needs game code. After his yes: "Use the animate-moves skill on `<form path>`."
 
 After the build, compare the pictures with `MUST_READ_AS`. Something missing: change the form, not the build.
 You check that it reads; only the owner judges how it feels.

@@ -1,7 +1,7 @@
 {"parts": [
   {"clip": "imported/Mix_Idle", "to": 0.13, "blend": 0.1, "weapons": {"bokuto": "hip", "katana": "hip"}},
   {"clip": "imported/HSR_Follow_DeepLunge", "from": 0.567, "to": 0.6, "at_home": true, "arms": "Arms_Back", "blend": 0.15, "weapons": {"bokuto": "hip", "katana": "hip"}},
-  {"clip": "imported/Shared_hsr_male_FastRun", "from": 0.02, "to": 0.626, "speed": 1.17, "arms": "Arms_Back", "blend": 0.133, "weapons": {"bokuto": "hip", "katana": "hip"}},
+  {"clip": "imported/Shared_hsr_male_FastRun", "from": 0.02, "to": 0.626, "speed": 1.17, "arms": "Arms_Back", "blend": 0.333, "weapons": {"bokuto": "hip", "katana": "hip"}},
   {"clip": "Gintoki_Heavy_KickAndSend_hand", "blend": 0.1},
   {"clip": "imported/Shared_aml_minion02_Ani_Skill03", "from": 2.232, "to": 2.265, "at_home": true, "blend": 0, "weapons": {"bokuto": "hip", "katana": "hip"}},
   {"clip": "imported/Shared_aml_minion02_Ani_Skill03", "from": 2.271, "to": 2.3, "speed": 0.35, "at_home": true, "blend": 0, "weapons": {"bokuto": "hip", "katana": "hip"}},

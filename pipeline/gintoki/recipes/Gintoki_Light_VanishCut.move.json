@@ -1,11 +1,11 @@
 {"parts": [
-  {"clip": "imported/Mix_Idle", "to": 0.17, "blend": 0.15, "swap": true, "weapons": {"bokuto": "hip"}},
-  {"clip": "imported/HSR_Draw_Stand", "from": 0.793, "to": 0.9, "speed": 1.29, "blend": 0.117, "swap": true, "weapons": {"bokuto": "hip"}},
+  {"clip": "imported/Mix_Idle", "to": 0.13, "blend": 0.2, "swap": true, "weapons": {"bokuto": "hip"}},
+  {"clip": "imported/HSR_Draw_Stand", "from": 0.6, "to": 0.9, "blend": 0.117, "swap": true, "weapons": {"bokuto": "hip"}},
   {"clip": "imported/HSR_Saber_LowReady", "from": 0.105, "to": 0.18, "speed": 0.9, "blend": 0, "weapons": {"bokuto": "hip"}},
   {"clip": "imported/HSR_Saber_LowReady", "from": 0.186, "to": 0.285, "speed": 0.35, "blend": 0.05, "swap": true, "weapons": {"bokuto": "hip"}},
   {"clip": "imported/HSR_Follow_LongLunge", "from": 1.353, "to": 1.44, "speed": 1.05, "at_home": true, "blend": 0.1, "swap": true, "weapons": {"bokuto": "hip"}},
   {"clip": "imported/HSR_Follow_LongLunge", "from": 1.77, "to": 1.9, "speed": 0.97, "at_home": true, "blend": 0, "weapons": {"bokuto": "hip"}},
   {"clip": "imported/HSR_Follow_LongLunge", "from": 1.906, "to": 2.157, "speed": 0.35, "at_home": true, "blend": 0.117, "swap": true, "weapons": {"bokuto": "hip"}},
-  {"clip": "imported/Mix_Sheathe", "from": 1.038, "to": 1.45, "speed": 1.18, "blend": 0.1, "swap": true, "weapons": {"bokuto": "hip"}},
+  {"clip": "imported/Mix_Sheathe", "from": 1.028, "to": 1.45, "speed": 1.1, "blend": 0.1, "swap": true, "weapons": {"bokuto": "hip"}},
   {"clip": "imported/Mix_Idle", "to": 0.37, "weapons": {"bokuto": "hip"}}
 ]}

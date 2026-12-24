@@ -4,6 +4,7 @@ import io
 import json
 import math
 import os
+import re
 import sys
 import unittest
 from unittest import mock
@@ -20,13 +21,15 @@ import move  # noqa: E402
 import move_checks as mc  # noqa: E402
 import move_look as ml  # noqa: E402
 import plan_move as pm  # noqa: E402
+import reading  # noqa: E402
 import travel  # noqa: E402
 
 ROOT = fc.ROOT
 BASIC = os.path.join(ROOT, "pipeline/alice/forms/Alice_Basic_TinySpark.form.md")
 HEAVY = os.path.join(ROOT, "pipeline/alice/forms/Alice_Heavy_TooMuchPowder.form.md")
-CUT = os.path.join(ROOT, "docs/animation/examples/Unsheathe_Vanish_Cut.form.md")
+CUT = os.path.join(ROOT, "pipeline/gintoki/forms/Gintoki_Light_VanishCut.form.md")
 KICK = os.path.join(ROOT, "pipeline/gintoki/forms/Gintoki_Heavy_KickAndSend.form.md")
+LIGHT = os.path.join(ROOT, "pipeline/alice/forms/Alice_Light_PrototypeB.form.md")
 BUFF = os.path.join(ROOT, "pipeline/alice/forms/Alice_Buff_StandTall.form.md")
 
 
@@ -364,7 +367,7 @@ class Step(unittest.TestCase):
 class HitTime(unittest.TestCase):
     def test_a_recipe_takes_the_hit_time_of_the_form(self):
         text = "\n".join(move.hit_note("alice", "Alice_Basic_TinySpark"))
-        self.assertIn("from the form, 0.47 s", text)
+        self.assertIn("from the form, 1.15 s", text)
         self.assertEqual(move.hit_note("alice", "No_Such_Form"), [])
 
     def test_a_clip_is_measured_and_only_the_nearest_stop_counts(self):
@@ -373,9 +376,9 @@ class HitTime(unittest.TestCase):
         rows = dict(rows, A=[[c.replace("R_finger", "R_hand") for c in r] for r in rows["A"]])
         with mock.patch.object(move, "load_move", return_value=(plain, [], {})), mock.patch.object(move, "load_form", return_value=({}, rows, [])):
             text = "\n".join(move.hit_note("alice", "Alice_Basic_TinySpark"))
-        self.assertIn("planned 0.47 s", text)
+        self.assertIn("planned 1.15 s", text)
         self.assertIn("detect_hits.sh", text)
-        self.assertIn("nearest to 0.47 s", text)
+        self.assertIn("nearest to 1.15 s", text)
 
 
 class Body(unittest.TestCase):
@@ -534,13 +537,14 @@ class BattleCamera(unittest.TestCase):
     def test_a_move_that_is_not_wired_gets_what_wire_would_choose(self):
         with mock.patch.object(move.wire_move, "dict_get", return_value=""):    # as if the skin does not play it yet
             got, words = self.args("Alice_Heavy_TooMuchPowder")
-        self.assertEqual((got["cam-move"], got["cam-times"]), ("heavy_low_blast", "release 26,hit 33,home 58"))
+        self.assertEqual((got["cam-move"], got["cam-times"]), ("heavy_low_blast", "release 59,hit 71,home 89"))
         self.assertIn("wire will choose", words)
         self.assertEqual(got["cam-height"], "1.956")
 
     def test_a_wired_move_gets_the_camera_of_its_timeline(self):
         got, words = self.args("Alice_Basic_TinySpark")
-        self.assertEqual((got["cam-move"], got["cam-start"]), ("cast_front_follow", "0.000"))
+        self.assertEqual(got["cam-move"], "cast_front_follow")
+        self.assertGreaterEqual(float(got["cam-start"]), 0)    # later than 0 while the form is longer than the timeline it was wired to
         self.assertIn("as wired", words)
 
     def test_a_move_without_a_form_keeps_the_old_view(self):
@@ -784,6 +788,104 @@ class ArmsAndPlace(unittest.TestCase):
     def test_a_clip_that_walks_off_is_kept_at_home(self):
         self.assertTrue(pm.leaves({"travel": 1.4, "air": []}) and pm.leaves({"travel": 0.0, "air": [{"t0": 0, "t1": 1}]}))
         self.assertFalse(pm.leaves({"travel": 0.1, "air": []}))
+
+
+
+class Reading(unittest.TestCase):
+    """The reading time: whoever sees a move once, at normal speed, can take in every new thing."""
+    FORMS = [BASIC, LIGHT, HEAVY, BUFF, KICK, CUT] + [os.path.join(ROOT, "pipeline", p) for p in
+             ("gintoki/forms/Gintoki_Basic_OneCut.form.md", "phainon/forms/Phainon_Heavy_Skyfall.form.md")]
+
+    def check(self, path, *swaps):
+        text = check_form.forms(path)[0]
+        for a, b in swaps:
+            self.assertRegex(text, a)
+            text = re.sub(a, b, text)
+        return check_form.check(text)
+
+    def fails(self, path, *swaps):
+        return [x for x in self.check(path, *swaps) if x.startswith("FAIL")]
+
+    def test_our_moves_can_be_read_and_say_what_the_viewer_sees(self):
+        for path in self.FORMS:
+            out = self.check(path)
+            self.assertEqual([x for x in out if x.startswith("FAIL")], [], path)
+            self.assertEqual(sum(x.startswith("What the viewer sees: ") for x in out), 1, path)
+
+    def test_the_line_lists_each_thing_with_its_seconds(self):
+        line = next(x for x in self.check(BASIC) if x.startswith("What the viewer"))
+        for part in ("half smile 0.50 s > spark: folds itself like paper 0.50 s > [fingers snap open] > spark: rises 0.25 m 0.40 s > THE HIT", "After the last hit: 1.02 s"):
+            self.assertIn(part, line)
+
+    def test_a_prop_that_appears_too_late_says_how_far_to_move(self):
+        out = self.fails(BASIC, (r"P \| -57>-39 \| spark \| appear", "P | -45>-39 | spark | appear"))
+        self.assertEqual(len(out), 1)
+        self.assertIn("P -45>-39 spark appear", out[0])
+        self.assertIn("start this at -57; everything before it moves 12 earlier", out[0])
+
+    def test_a_flight_that_is_too_quick(self):
+        _, rows = check_form.parse(check_form.forms(BASIC)[0])
+        rows["P"][2][0] = "-16>0"
+        out = [x[1] for x in reading.problems("basic", rows, {0: 4}, 180)]
+        self.assertTrue(any("P -16>0 spark fly" in x and "start at -24" in x for x in out), out)
+
+    def test_a_pose_before_the_blow_must_stand(self):
+        out = self.fails(BASIC, (r"-87>-57 \| gather", "-87>-47 | gather"), (r"-57>-27 \| wait", "-47>-27 | wait"))
+        self.assertEqual(out, [])
+        out = self.fails(BASIC, (r"-87>-57 \| gather", "-87>-47 | gather"), (r"-57>-27 \| wait", "-47>-37 | wait"), (r"A \| -27>-23 \| strike", "A | -37>-33 | strike"), (r"A \| -23>-13", "A | -33>-23"),
+                         (r"A \| -13>16", "A | -23>16"), (r"C \| -24 ", "C | -34 "), (r"-39>-24 ", "-39>-34 "), (r"P \| -24>0", "P | -34>0"))
+        self.assertTrue(any("the pose before the blow stands 0.17 s" in x and "start at -52" in x for x in out), out)
+
+    def test_no_fast_camera_while_something_must_be_read(self):
+        for row, word in ((r"push   \| 10% closer, starts slowly", "push | quick, 10% closer"), (r"M \| -90>-42", "M | -85>-70")):
+            out = self.fails(BASIC, (row, word))
+            self.assertTrue(out and all("a fast camera move while" in x for x in out), out)
+        self.assertEqual(self.fails(BASIC, (r"10% closer, starts slowly", "10% closer, never quick")), [])
+
+    def test_a_whip_during_a_flight_is_over_before_the_blast(self):
+        self.assertEqual(self.fails(HEAVY), [])
+        out = self.fails(HEAVY, (r"M \| -24>-12", "M | -14>-2"))
+        self.assertTrue(any("a fast camera move" in x for x in out), out)
+
+    def test_the_enemy_answers_after_the_thing_and_long_enough(self):
+        self.assertIn("two new things in two places. Fix: start it at -24", self.fails(LIGHT, (r"-158>-24 \| stand", "-158>-30 | stand"), (r"-24>0   \| notice", "-30>0 | notice"))[0])
+        self.assertIn("start at -20", self.fails(LIGHT, (r"-158>-24 \| stand", "-158>-12 | stand"), (r"-24>0   \| notice", "-12>0 | notice"))[0])
+
+    def test_the_move_is_not_over_right_after_the_hit(self):
+        kind, rows = check_form.parse(check_form.forms(HEAVY)[0])
+        self.assertEqual(reading.problems("heavy", rows, {0: 10}, 240), [])
+        rows["A"][-1][0] = "62>70"
+        self.assertIn("after the last hit; a heavy needs 1.40 s. Fix: let it end at 74.", reading.problems("heavy", rows, {0: 10}, 240)[0][1])
+
+    def test_a_form_with_too_many_ideas_is_told_so(self):
+        _, rows = check_form.parse(check_form.forms(HEAVY)[0])
+        rows["P"][1][0] = "-120>-58"
+        out = reading.problems("heavy", rows, {0: 10}, 240)
+        self.assertEqual([x[0] for x in out], ["FAIL", "FAIL", "WARN"])
+        self.assertIn("Join or drop one", out[-1][1])
+        with open(os.path.join(ROOT, ".claude/skills/describe-move/SKILL.md"), encoding="utf-8") as f:
+            self.assertIn("The idea is too big", f.read())
+
+    def test_the_blow_stays_fast(self):
+        self.assertEqual(check_form.VERB["strike"], (3, 8))
+        found, _, _ = reading.all_things(check_form.parse(check_form.forms(LIGHT)[0])[1], {})
+        self.assertEqual({t["need"] for t in found if t["kind"] == "blow"}, {0})
+
+    def test_a_cinematic_has_its_own_rules(self):
+        self.assertFalse(any(x.startswith("What the viewer") for x in self.check(HEAVY, (r"KIND: heavy", "KIND: ultimate"))))
+
+    def test_the_page_has_the_numbers_of_the_checker(self):
+        with open(os.path.join(ROOT, ".claude/skills/animate-moves/references/timing.md"), encoding="utf-8") as f:
+            text = f.read()
+        rows = dict((a.strip(), b.strip()) for a, b in re.findall(r"^\|([^|]+)\|([^|]+)\|[^|]+\|$", text, re.M))
+        need = reading.NEED
+        for start, value in (("getting ready", need["windup"]), ("the same, straight", need["chain"]), ("the still pose", reading.R["still_before_blow"]), ("a gesture", need["gesture"]), ("a prop that appears", need["appear"]),
+                             ("a prop that grows", need["change"]), ("a prop in flight", need["flight"]), ("the run in", need["run"]), ("the hero is gone", need["elsewhere"]), ("a new face", need["face"]),
+                             ("the hit and", need["hit"]), ("the enemy looks", need["answer"])):
+            self.assertEqual([v for k, v in rows.items() if k.startswith(start)], [str(value)], start)
+        after = next(v for k, v in rows.items() if k.startswith("from the last hit"))
+        for kind, value in reading.R["after_hit"].items():
+            self.assertIn("%s %d" % (kind.replace("followup", "follow-up"), value), after)
 
 
 if __name__ == "__main__":

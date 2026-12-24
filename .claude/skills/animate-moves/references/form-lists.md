@@ -108,11 +108,11 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
 
 | Verb | Frames | Speed | Verb | Frames | Speed |
 |---|---|---|---|---|---|
-| ready | 6-60 | any | hold | 10-60 | drift |
-| draw | 6-30 | any | gesture | 12-60 | any |
+| ready | 6-60 | any | hold | 10-90 | drift |
+| draw | 6-60 | any | gesture | 12-60 | any |
 | gather | 8-40 | build or ease | rise | 8-30 | rise |
 | wait | 6-30 | drift | air | 4-60 | any |
-| cast | 12-60 | any | hover | 12-200 | drift or ease |
+| cast | 12-90 | any | hover | 12-200 | drift or ease |
 | walk, run | 20-90, 16-90 | even | fall | 8-40 | fall |
 | step | 10-24 | any | land | 3-12 | any |
 | pounce | 6-20 | even | sheathe | 16-60 | any |
@@ -124,7 +124,7 @@ All speed words: build, burst, brake, drift, ease, even, rise, fall, freeze.
 
 ## Other body: allowed frames
 
-- **Enemy**: stand 1-400, unaware 6-60, notice 6-30, brace 6-40, sway 8-24, duck 8-24, hop_back 11-24,
+- **Enemy**: stand 1-400, unaware 6-60, notice 6-30, brace 6-60, sway 8-24, duck 8-24, hop_back 11-24,
   jolt 4-30, stagger 30-90, skid 8-30, launch 12-32, hang 4-24, fly 14-40, tumble 10-40, lie 10-400,
   recover 16-70, dissolve 20-60.
 - **Ally**: stand, notice, receive 8-40, power_up 20-80.
@@ -141,3 +141,6 @@ All speed words: build, burst, brake, drift, ease, even, rise, fall, freeze.
 7. The lead of the strike row is the thing that touches in the `C` row.
 8. Hero and enemy travel at most 0.30 m a frame, and 0.45 in `launch`, `fly` and `tumble` rows. The hero never travels on `planted` feet.
 9. No `wait` between `gather` and `strike`: a warning. Add one.
+10. **Reading time** (not for `ultimate`): every new thing stays long enough to be seen, one after the other, with no fast
+    camera meanwhile. Table: [timing](timing.md), first section. The `FAIL` line says which row to move to which frame;
+    all rows on that side of it move along. `form` then prints `What the viewer sees`, with seconds: read it as the player would.

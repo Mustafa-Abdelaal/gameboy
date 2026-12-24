@@ -1,10 +1,10 @@
 {"parts": [
-  {"clip": "imported/Mix_Idle", "to": 0.17, "blend": 0.05, "swap": true, "weapons": {"bokuto": "hip", "katana": "hip"}},
+  {"clip": "imported/Mix_Idle", "to": 0.1, "blend": 0.05, "swap": true, "weapons": {"bokuto": "hip", "katana": "hip"}},
   {"clip": "imported/Shared_hsr_male_Run", "from": 0.017, "to": 0.756, "speed": 1.03, "blend": 0.117, "weapons": {"bokuto": "right_hand", "katana": "hip"}},
   {"clip": "imported/Mix_HorizontalSlash", "from": 0.105, "to": 0.3, "speed": 0.9, "floor": true, "blend": 0.1, "weapons": {"bokuto": "right_hand", "katana": "hip"}},
   {"clip": "imported/Mix_HorizontalSlash", "from": 0.6, "to": 0.65, "speed": 1.5, "blend": 0, "weapons": {"bokuto": "right_hand", "katana": "hip"}},
-  {"clip": "imported/Mix_HorizontalSlash", "from": 0.656, "to": 0.685, "speed": 0.35, "blend": 0, "weapons": {"bokuto": "right_hand", "katana": "hip"}},
-  {"clip": "imported/Mix_HorizontalSlash", "from": 0.725, "to": 0.925, "speed": 2.4, "blend": 0, "weapons": {"bokuto": "right_hand", "katana": "hip"}},
+  {"clip": "imported/Mix_HorizontalSlash", "from": 0.656, "to": 0.738, "speed": 0.35, "blend": 0, "weapons": {"bokuto": "right_hand", "katana": "hip"}},
+  {"clip": "imported/Mix_HorizontalSlash", "from": 0.778, "to": 0.978, "speed": 2.4, "blend": 0, "weapons": {"bokuto": "right_hand", "katana": "hip"}},
   {"clip": "imported/Mix_HorizontalSlash", "from": 1.003, "to": 1.21, "speed": 1.38, "blend": 0, "weapons": {"bokuto": "right_hand", "katana": "hip"}},
   {"clip": "imported/Mix_HorizontalSlash", "from": 1.256, "to": 1.39, "speed": 0.35, "blend": 0.4, "swap": true, "weapons": {"bokuto": "right_hand", "katana": "hip"}},
   {"clip": "imported/Mix_Idle", "to": 0.2, "weapons": {"bokuto": "hip", "katana": "hip"}}

@@ -23,9 +23,9 @@ A | -4>2    | strike | blade      | down_forward | deep    | deep   | planted | 
 A | 2>14    | follow | blade      | down         | kneel   | deep   | planted | brake | the blade bites the floor, he sinks behind it |
 A | 14>44   | hold   | none       | none         | kneel   | deep   | planted | drift | stays down, both hands on the grip, breathing |
 A | 44>88   | home   | body       | back         | upright | none   | off_floor | ease | heaves the sword up and hops back to his place |
-E | -132>-58 | stand  | in its idle
-E | -58>-30 | notice | looks up at him
-E | -30>0   | brace  | arms up against the coming blow
+E | -132>-64 | stand  | in its idle
+E | -64>-44 | notice | looks up at him
+E | -44>0   | brace  | arms up against the coming blow
 E | 0>12    | launch | H_LAUNCH_LOW: thrown up and a little back by the blow
 E | 12>36   | hang   | barely moves in the air
 E | 36>48   | tumble | L_BOUNCE: drops to the floor
@@ -41,8 +41,8 @@ G | 36  | 4.8 | 6.7 | 0.7 | 0.0
 G | 44  | 4.8 | 6.8 | 0.2 | 0.0
 G | 48  | 4.4 | 6.8 | 0.0 | 0.0
 G | 88  | 0.0 | 6.3 | 0.0 | 0.0
-F | -132>-24 | focused | target | chin down
-F | -24>14  | angry   | target | follows the blade down
+F | -132>-34 | focused | target | chin down
+F | -34>14  | angry   | target | follows the blade down
 F | 14>88   | cold    | target | level
 V | -58>-6  | charge_gather light L | BODY | round the raised blade | 1.4 m
 V | 0>20    | ground_slam light L | CORE | floor where the blade lands | 3 m

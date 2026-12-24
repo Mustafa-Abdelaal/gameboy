@@ -3,36 +3,79 @@
 Opened by `describe-move` to fill the frames of the `A` and `E` rows. animate-moves copies the form and
 does not need this page. Frames are 60 a second.
 
-## Attacks (from Star Rail clips; the way they are split into beats is our choice)
+## Reading time: how long the viewer needs (do this first)
 
-| Move | wind-up | wait | strike | contact at | hold | way home | whole move |
+The player sees a move once, at normal speed, from far away. Our first moves were pretty in slow motion and
+too quick to follow in the game: six new things in one second. So every new thing gets its own time.
+`form` checks this table and prints `What the viewer sees`, each thing with its seconds.
+
+| New thing | At least, frames | Seconds |
+|---|---|---|
+| getting ready for a blow (`gather`, `wait`, `step`...) | 30 | 0.50 |
+| the same, straight out of a run or after another blow | 20 | 0.33 |
+| the still pose just before the blow (`wait`), part of the 30 | 15 | 0.25 |
+| the blow itself | 3 to 8, always fast | 0.05 to 0.13 |
+| a gesture, a cast, drawing or putting back a weapon | 30 | 0.50 |
+| a prop that appears | 30 | 0.50 |
+| a prop that grows or opens into something else | 30 | 0.50 |
+| a prop in flight | 24 | 0.40 |
+| the run in | 30 | 0.50 |
+| the hero is gone and stands somewhere else | 30 | 0.50 |
+| a new face | 30 | 0.50 |
+| the hit and the enemy's first reaction (the freeze counts) | 30 | 0.50 |
+| the enemy looks up or braces before the hit | 20 | 0.33 |
+| from the last hit to the end (the freeze counts) | basic 54, buff 60, light 72, follow-up 72, heavy 84 | 0.9 to 1.4 |
+
+1. **One new thing at a time.** The next one starts when the time of the last one is up.
+2. **Things that belong together count as one:** same body, starting at most 12 frames apart. The finger snap and
+   the orb it makes. The hand and the smile.
+3. **An enemy's answer starts 12 frames or more after** the thing it answers, never together with it.
+4. **The camera is still or slow while something new must be read.** Fast is: `whip`, `cut`, "quick" or "snap" in
+   the row, or a moving row under 30 frames. It may be fast during a blow, and during a flight when it follows the
+   thing that flies, or when it is over before the flight ends (12 frames before, if the flight ends in the hit).
+5. **Slow build-up, fast blow.** That contrast gives the weight. Never slow the blow down.
+6. **Extra time goes to the moments that show who she is:** the smirk before the flick, the orb turning over her
+   palm. Such a hold stays alive: say what still moves (breath, hair, a tapping finger, a spinning prop).
+7. **More ideas than time?** Join or drop: describe-move, "The idea is too big". Tell the owner which.
+
+Where the numbers come from. **Measured:** a second new thing 0.2 to 0.5 s after the first is often missed
+(studies of attention); the eyes need 0.2 s to jump to a new place; a hold under 0.25 s does not read, and 0.5 s is just
+enough for a face (animator's notes, research C05 and D02); an enemy's signal reads from 0.34 s (research A03). Star
+Rail: basics last 2.6 s with 0.7 s before the main blow and 1.9 s after; skills 3.8 s, 1.35 s and 2.2 s (the middle
+of 20 clips); its first hit comes after 33 frames. **Our choice:** each number in the table, rounded from those. Time after the
+hit is shorter than in Star Rail, because the owner's moves are shorter. They live in
+`tools/anim/move_limits.json`, "reading".
+
+## Attacks (usual frames; our choice, to fit the table above)
+
+| Move | getting ready | wait | strike | follow | hold | way home | whole move |
 |---|---|---|---|---|---|---|---|
-| basic, light | 16 | 6 | 4 | 26 | 15 | 26 | 80, plus any step in |
-| heavy | 26 | 14 | 5 | 45 | 28 | 39 | 127 |
-| finisher, last of a string | 34 | 21 | 5 | 60 | 36 to 40 | 40 | 158 |
+| basic | 16 to 30 | 15 to 30 | 4 | 8 to 10 | 24 to 30 | 30 to 40 | 120 to 155 |
+| light | 16 to 30 | 15 to 20 | 4 | 8 to 12 | 24 to 70 | 20 to 40 | 180 to 240 |
+| heavy | 16 to 36 | 15 to 24 | 5 | 9 to 12 | 30 to 45 | 26 to 45 | 200 to 240 |
 
-- After the strike comes a `follow` of 7 (light), 9 (heavy) or 12 (finisher).
-- In Star Rail basics the first hit lands 24 to 40 frames after the move starts.
 - Stronger move = longer wait, longer hold, longer way home. **Never a slower strike.**
 - The owner's lengths win: basic 1.5 to 3 s, light, heavy and follow-up 2 to 4 s. A character may break
-  them on purpose.
+  them on purpose. Use the room: near 2.5 s for a basic, 3.8 to 4 s for light and heavy with a prop.
 - Vary the beats: the longest is at least 4 times the shortest.
 
 ## A string of blows (heavy, up to about four beats)
 
 - Gaps of 12 to 24 frames between blows that land, never under 8. Misses: 28 or more apart, passing 0.08 to
   0.25 m away, so the dodge can finish.
-- The last gap is 1.5 to 2 times the others, and the last blow is the biggest.
+- The last gap is 1.5 to 2 times the others, and the last blow is the biggest: 30 frames or more after the hit
+  before it, so that hit can be seen.
+- Getting ready for the next blow of a string takes 20 frames from blow to blow, not 30: the eyes are there already.
 - One main hit: put it at frame 0. The others are smaller.
 
 ## Casting, throwing, shooting
 
 | Move | Beats |
 |---|---|
-| small spell or throw | gather 12 to 24, wait 10 to 15, release 3 to 9, flight 9 to 12, hold 25 to 44, home 30 |
-| big spell | the same with a wait of 30 to 80 |
-| gun | raise until 26 to 29, shot at 30, kick for 2 |
-| buff on an ally | gather 18 to 20, release at 28 to 38, hold to 75 to 90, end 110 to 125 (untested) |
+| small spell or throw | gather 16 to 30, wait 15 to 30, release 4 to 12, flight 24 to 36, hold 25 to 44, home 30 to 40 |
+| big spell | the same with a wait or a growing prop of 30 to 80 |
+| gun | raise and aim 30 or more, shot, kick for 2; a bullet is part of the blow, write no flight |
+| buff on an ally | gather 24, wait 16, release, flight 34, hold 54, end at 156 (untested) |
 
 ## Hit reactions
 

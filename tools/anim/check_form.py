@@ -4,13 +4,14 @@ import json
 import os
 import re
 
+import reading
 import travel
 
 CONTACT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "move_limits.json"), encoding="utf-8"))["contact"]
-VERB = dict(ready=(6, 60), gather=(8, 40), wait=(6, 30), walk=(20, 90), run=(16, 90), pounce=(6, 20), vanish=(2, 10), strike=(3, 8), follow=(6, 16), hold=(10, 60), rise=(8, 30),
-            air=(4, 60), fall=(8, 40), land=(3, 12), home=(20, 60), draw=(6, 30), sheathe=(16, 60), cast=(12, 60),
+VERB = dict(ready=(6, 60), gather=(8, 40), wait=(6, 30), walk=(20, 90), run=(16, 90), pounce=(6, 20), vanish=(2, 10), strike=(3, 8), follow=(6, 16), hold=(10, 90), rise=(8, 30),
+            air=(4, 60), fall=(8, 40), land=(3, 12), home=(20, 60), draw=(6, 60), sheathe=(16, 60), cast=(12, 90),
             gesture=(12, 60), toss=(6, 14), step=(10, 24), hover=(12, 200), settle=(20, 60))
-FOE = dict(stand=(1, 400), notice=(6, 30), sway=(8, 24), duck=(8, 24), hop_back=(11, 24), brace=(6, 40), unaware=(6, 60), jolt=(4, 30), launch=(12, 32), hang=(4, 24), fly=(14, 40), tumble=(10, 40),
+FOE = dict(stand=(1, 400), notice=(6, 30), sway=(8, 24), duck=(8, 24), hop_back=(11, 24), brace=(6, 60), unaware=(6, 60), jolt=(4, 30), launch=(12, 32), hang=(4, 24), fly=(14, 40), tumble=(10, 40),
            skid=(8, 30), lie=(10, 400), stagger=(30, 90), recover=(16, 70), dissolve=(20, 60),
            receive=(8, 40), power_up=(20, 80))          # the last two are for an ally
 EVADE = ('sway', 'duck', 'hop_back')
@@ -171,6 +172,10 @@ def check(text, search=False):
     if head.get('KIND') in KIND and not KIND[head['KIND']][0] <= total <= KIND[head['KIND']][1]: warn(f'{total / 60:.1f} s is outside the usual {KIND[head["KIND"]][0] / 60:.1f} to {KIND[head["KIND"]][1] / 60:.1f} s for {head["KIND"]}')
     for a, b in zip(A, A[1:]):
         if a[1] == 'gather' and b[1] == 'strike': warn(f'A {b[0]}: no wait between gather and strike')
+    if head['KIND'] in reading.R['after_hit'] and not any(x.startswith('FAIL') for x in out):      # a cinematic has its own shots and its own rules
+        froze = {int(c[0]): int(c[6]) if c[6] != '-' else (0, 6, 12, 20, 16)[LEVEL.index(c[5])] for c in rows['C']}
+        for level, text in reading.problems(head['KIND'], rows, froze, KIND[head['KIND']][1]): out.append(level + ' ' + text)
+        out.append(reading.pace(rows, froze))
     if len(head.get('MUST_READ_AS', '').split(';')) > 3: bad('MUST_READ_AS: 3 things at most')
     out.append(f'{total} frames = {total / 60:.2f} s with {freeze} frozen, {len(A)} hero beats, {len(E)} enemy beats, {len(hitf)} hits')
     return out
