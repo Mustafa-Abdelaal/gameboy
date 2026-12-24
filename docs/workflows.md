@@ -72,6 +72,10 @@ Tell the session what looks wrong in plain words ("her left arm twists in the hi
 
 ## Make a new move
 
+**Want to work the idea out in a chat first?** Paste [`docs/animation/move-brief.md`](animation/move-brief.md) into any chat with
+your idea under it. The chat gives back a filled brief. Save it as `pipeline/<character>/briefs/<Move name>.md` and
+start step 1 with that path: `/describe-move pipeline/saber/briefs/Wind_Pillar.md`.
+
 For a basic, light or heavy attack, a follow-up (an extra hit that triggers by itself) or a buff (a move that helps an ally). The character must already be ready. Use a session on Opus or Sonnet (type `/model` to pick).
 
 1. **Describe it in words.** Type:
