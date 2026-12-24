@@ -42,6 +42,11 @@ subagents build). Owner step-by-step: `docs/workflows.md`.
   tweaks). Ask only when a choice changes the game's identity or art direction, costs money,
   deletes the owner's assets, changes core combat rules, or throws away a lot of work. Batch
   those questions for the end.
+- **Asking about a model? Show it first (owner rule, 2026-12-24).** Any question about a model,
+  its bones, pieces, outfit or look comes with something the owner can see: a picture saved in a
+  folder Windows can open (give the full `F:\Projects\gameboy\...` path and say what to look
+  for in it), or numbered steps to open the file in Blender or Godot. Never ask from names alone.
+  The owner opens it; you never open a window for them.
 - **visual-qa checks BROKEN things only** (stills, one pass: T-pose, missing material, overlap,
   cut-off text, nothing on screen). **The owner judges FEEL by playing.** Never open a Godot
   window on the owner's desktop; use the invisible capture route in `docs/testing.md`.

@@ -19,6 +19,10 @@ HeavySlash, HeavyHeadshot, Victory, Block), checked, with a skin file. One comma
    run the step ONCE more. A first Godot run after new files can fail with exit code 5: that is normal, just run again.
    Still failing: STOP and report (step name, last 20 log lines, what you tried). Do not guess further.
 5. Only the owner may: do the Mixamo clicks, confirm a bone map, choose junk pieces to drop. Stop and ask for those.
+   **Every question about the model comes with something to see** (owner rule): a picture in
+   `inbox/<id>/previews/` (start with copies of `pipeline/<id>/work/inspect_renders/front.png` and
+   `side.png`) with its full `F:\Projects\gameboy\...` path and what to look for in it, or numbered
+   steps to open the file in Blender (File, Import, glTF 2.0). Never ask from bone or piece names alone.
 
 ## Steps
 1. `<id>` = short lowercase name (the owner's, or the file name). Run `tools/pipeline.sh status <id>`.
