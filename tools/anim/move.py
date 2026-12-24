@@ -324,6 +324,18 @@ def battle_camera(cid, name, where):
     return out + (["--cam-height=%g" % tall] if tall else []), words
 
 
+def skin_weapon(cid, name):
+    """The sheet.gd args that put the skin's weapon in the hand, as the battle does. A weapon that is part of the model needs none.
+    A skin with weapon_shown_in shows it only in those kinds of move (the numbers of MoveData.Kind)."""
+    skin = "content/skins/%s_default.tres" % cid
+    text = wire_move.read(skin) if wire_move.exists(skin) else ""
+    if not re.search(r"^weapon_scene = ", text, re.M):
+        return []
+    only = re.search(r"^weapon_shown_in = Array\[int\]\(\[(.*?)\]\)", text, re.M)
+    kind = {"basic": "0", "light": "1", "followup": "1", "heavy": "2", "ultimate": "3"}.get(form_kind(cid, name))
+    return ["--skin=res://" + skin] if not only or kind in re.findall(r"\d+", only[1]) else []
+
+
 def pictures(cid, name, lib, work, fastest, length, hand=None, camera=()):
     """-> (whole move, fastest part, its start and end, the hand or None, where the battle's camera stands or None)"""
     full = os.path.join(work, name + "_full.png")
@@ -333,6 +345,7 @@ def pictures(cid, name, lib, work, fastest, length, hand=None, camera=()):
     more = ["--out3=" + close, "--focus3=" + hand[0], "--from3=%.2f" % hand[1], "--to3=%.2f" % hand[2]] if hand else []
     stands = os.path.join(work, "camera.json")
     more += [*camera, "--cam-out=" + stands] if camera else []
+    more += skin_weapon(cid, name)
     for path in (full, zoom, close, stands):
         if os.path.exists(path):
             os.remove(path)

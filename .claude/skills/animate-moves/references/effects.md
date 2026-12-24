@@ -1,6 +1,6 @@
 # Effects, sound, camera and timing: one command
 
-Opened by step 8. **You do not edit game files by hand.** One command reads the form and writes the
+**You do not edit game files by hand.** One command reads the form and writes the
 **timeline** (the file that says at which frame each effect, sound and camera move happens), the
 **effect schedule** (the list of the move's effects) and this move's lines in the skin.
 
@@ -33,7 +33,7 @@ Copy these lines into the report too:
 | It says | What you do |
 |---|---|
 | `FAIL` | the form or a file is wrong. Change nothing, report the line |
-| `NOT WRITTEN: the skin still plays ...` | put the lines `keep` printed in the skin (step 7), then `wire` again |
+| `NOT WRITTEN: the skin still plays ...` | run `build` again (by hand: put the lines `keep` printed in the skin, then `wire`) |
 | any other `NOT WRITTEN` | an ultimate, or a timeline built by hand for it. Another skill's work: report it |
 | the content check shows an error | run `unwire`, report the error |
 

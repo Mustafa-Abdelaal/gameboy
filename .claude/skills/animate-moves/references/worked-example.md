@@ -1,75 +1,46 @@
-# Worked example: Gintoki's basic, from form to report
+# Worked example: Alice's basic, from form to report
 
-The form is `pipeline/gintoki/forms/Gintoki_Basic_OneCut.form.md`: he jogs over, cuts once, is back.
-The lines below are real output.
+The form is `pipeline/alice/forms/Alice_Basic_TinySpark.form.md`: she holds up a hand, a paper spark appears, she flicks
+it at the enemy. The lines below are real output, some left out.
 
-**Step 1, form.** `tools/anim/move.sh gintoki form pipeline/gintoki/forms/Gintoki_Basic_OneCut.form.md`. No `FAIL`.
-`KIND` is `basic`, so `<moment>` is `basic`.
+**Step 1, ready.** `tools/anim/ready_check.sh alice --moves` ends with `custom moves alice: READY`.
 
-```
-What the viewer sees: an even run 1.30 s (...) > ... > THE HIT: chest twists toward its right side as... 0.70 s.
-Arms: 1 action (relaxed hero, at most 3), left hand hangs loose 100%
-167 frames = 2.78 s with 6 frozen, 9 hero beats, 5 enemy beats, 1 hits
-```
-
-**Step 2, a clip per beat.** `find` printed, among other lines:
+**Step 2, build.** `tools/anim/move.sh alice build pipeline/alice/forms/Alice_Basic_TinySpark.form.md`, about 2 to 4 minutes:
 
 ```
-2. BEAT run -119>-41
-   1) imported/Shared_hsr_male_FastRun: the form names it
-3. BEAT step -41>-29
-   1) imported/Mix_HorizontalSlash: the form names it
-4. BEATS gather -29>-19, wait -19>-4, strike -4>2, hold 2>18
-   1) imported/Mix_HorizontalSlash: the form names it
-5. BEAT vanish 18>22
-   no clip: the battle hides the hero, `wire` writes it
+PASS  form: no FAIL line
+PASS  find: a clip or a recipe for every beat
+PASS  plan: the join file and its recipes are there
+... try (usually up to 110 s)
+PASS  try: 2.08 s long, imported/HSR_Idle_HandOnHip, Alice_Basic_TinySpark_hand
+    ANSWER 4 face clear of arms: yes (never hidden)
+PASS  keep: custom/Alice_Basic_TinySpark is in the hero's own clips
+PASS  skin: content/skins/alice_default.tres (as it was: pipeline/alice/work/build/...)
+PASS  hit: hit time from the form, 1.15 s (Alice_Basic_TinySpark_hand is a recipe)
+PASS  reindex: `find` knows custom/Alice_Basic_TinySpark now
+PASS  wire: Rows: 19 written, 18 not needed, 0 not in the game yet (37 in all)
+PASS  validate: no problem in alice's files
+PASS  watch: Alice_Basic_TinySpark in the battle
+REPORT Alice_Basic_TinySpark; basic; 2.08 s long, ...; fix rounds 0; kept; hit time from the form, 1.15 s ...
+PICTURE .../Alice_Basic_TinySpark_full.png      (and three more)
+PASS  build Alice_Basic_TinySpark: alice_basic plays custom/Alice_Basic_TinySpark. Next: open every PICTURE above ...
 ```
 
-Every `ready` beat is the idle clip. The other beats use the clip their row names. Nothing to bring.
-
-**Step 4, plan.** No `--pick`. The join file has nine parts; three of them:
+**When it stops.** Another move, Gintoki's basic, once ended with:
 
 ```
-  {"clip": "imported/Mix_Idle", "to": 0.1, "blend": 0.2, "swap": true, "weapons": {...}},
-  {"clip": "imported/Mix_HorizontalSlash", "from": 0.656, "to": 0.74, "speed": 0.36, "blend": 0, ...},
-  {"clip": "imported/Mix_HorizontalSlash", "from": 0.78, "to": 0.98, "speed": 2.4, "blend": 0, ...},
+STOP hit: planned 2.08 s, measured 2.15 s, 0.07 s too late. In pipeline/gintoki/recipes/Gintoki_Basic_OneCut.move.json,
+part 5 (imported/Mix_HorizontalSlash): "to": 0.626 instead of 0.71. Next: do that one change, then run the same command again.
+It is fix round 3 of 3.
 ```
 
-The slow part is the wait and the fast one the strike. Both stay as written.
+So: open that file, change `to` of the fifth part to 0.626, nothing else, and run the same `build` line. It said
+`SKIP` for what was done, then `PASS  hit: hit time planned 2.08 s, measured 2.08 s: good`.
 
-**Step 5, try.** `tools/anim/move.sh gintoki try Gintoki_Basic_OneCut --moment basic` took 90 s:
+**Step 3, look.** Open all four pictures. No broken body part, no flying hair, no T-pose. Then each `MUST_READ_AS` and
+`MUST_NOT` point of the form: "I see it in picture N" or "can't tell".
 
-```
-PASS  Gintoki_Basic_OneCut: 0 problem(s) to fix, 7 thing(s) to look at
-  LOOK beat strike -4>2: the form says lean "lean", the body leans back (-9 degrees).  Fix: only if ...
-PASS  length: the built clip is 2.65 s, the form's A rows (first to last frame, divided by 60) are 2.68 s; ...
-ANSWER 1 starts and ends like the idle: yes (the last picture is 0 cm from the first, up to 10 is fine)
-```
+**Step 4, report.** Alice_Basic_TinySpark; basic; 2.08 s; idle and one recipe; 0 fix rounds; `kept`; hit time from the
+form; rows that need game code: none; all `ANSWER` lines yes; nothing changed by hand.
 
-All six `ANSWER` lines say yes. No `FIX` line, so no fix round. The `LOOK` lines go in the report.
-
-**Step 6, look.** Open both pictures. Then each `MUST_READ_AS` point, for example "one flat cut from his right to
-his left": "I see it in picture N" or "can't tell".
-
-**Step 7, keep.** `keep` prints the skin lines. Put them in `content/skins/gintoki_default.tres`, do what its
-`HIT TIME` line says, then `reindex`.
-
-**Step 8.** `wire` printed one line per form row and ended:
-
-```
-Rows: 23 written, 14 not needed, 0 not in the game yet (37 in all)
-NOTE  Swing sound: nearest swing, the form wishes "nothing said"
-```
-
-The content check has no errors. `watch`:
-
-```
-ANSWER 2 the blade touches the enemy at the hit at frame 0: yes (0.08 m away, at most 0.3)
-ANSWER 5 planted feet stand still: yes (a foot slides 0.06 m, at most 0.1)
-PASS  Gintoki_Basic_OneCut in the battle
-```
-
-**Step 9, report.** Gintoki_Basic_OneCut; basic; 2.65 s; idle and the named clips; 0 fix rounds; `kept`; rows that
-need game code: none; try 6 yes, watch 14 yes; the `NOTE` and `LOOK` lines.
-
-Watch it with `tools/viewer.sh gintoki`, Animations tab.
+Watch it with `tools/viewer.sh alice`, Animations tab.

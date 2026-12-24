@@ -1,6 +1,6 @@
 # Joining pieces of clips
 
-Opened by step 4. The join file is `pipeline/<id>/recipes/<Name>.move.json`.
+The join file is `pipeline/<id>/recipes/<Name>.move.json`.
 
 ## What a part can hold
 

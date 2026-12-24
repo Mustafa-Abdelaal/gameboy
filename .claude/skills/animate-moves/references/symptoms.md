@@ -1,8 +1,8 @@
 # Symptoms: what you see, why, and the fix
 
-Opened by steps 5 and 6. Apply **one** fix, then try again. First ask: is that beat a **clip** or a
+Apply **one** fix, then run `build` again. First ask: is that beat a **clip** or a
 **recipe**? A clip is changed in the join file only. A recipe is changed in the **form** only: never
-edit the recipe file. After a form change: `form`, `plan` (all `--pick`s), `try`.
+edit the recipe file. `build` sees what changed and does those steps again.
 
 ## The beat is a clip
 
@@ -19,7 +19,7 @@ edit the recipe file. After a form change: `form`, `plan` (all `--pick`s), `try`
 | sword jumps to the other hand | `"swap": true` on the part before; its blend 0.12 or more |
 | arm or weapon across the face, back to the camera, feet slide | the next clip `find` gave |
 | looks like two different people | take both beats from one clip |
-| hit lands at the wrong moment | step 7 |
+| hit lands at the wrong moment | do what `STOP hit` says; no such line: report it |
 
 ## The beat is a recipe
 

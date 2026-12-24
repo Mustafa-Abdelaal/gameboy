@@ -1,6 +1,6 @@
 # Gestures by hand
 
-Opened by step 3, only for beats done with the hands while the feet stay put. A whole attack is never
+Only for beats done with the hands while the feet stay put. A whole attack is never
 made this way.
 
 **You do not write the recipe. `plan` does**, from the form. You never edit it: a wrong picture is fixed

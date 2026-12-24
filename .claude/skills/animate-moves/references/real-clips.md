@@ -1,6 +1,6 @@
 # Catalogue of real clips on Gintoki
 
-Opened by step 2, when the character is Gintoki. (Other characters: only what `find` prints.) To use a
+For when the character is Gintoki. (Other characters: only what `find` prints.) To use a
 clip write `{"clip": "imported/<name>"}`. Ready-made moves are in [gintoki-formulas](gintoki-formulas.md).
 
 - **Travel:** no clip here moves him across the floor. The battle does that.

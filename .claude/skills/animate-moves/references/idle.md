@@ -33,6 +33,6 @@ Only a change to how it breathes needs a recipe. Start from `templates/idle.json
 
 ## Build and check
 
-There is no form, so skip steps 1, 4 and 8 of the skill. Write the recipe with `"loop": true`, then
+There is no form, so `build` cannot do it: use [step-by-step](step-by-step.md) without steps 1, 4 and 8. Write the recipe with `"loop": true`, then
 `try <Name> --moment idle` (or `victory`), look, and `keep`. In the picture only small changes may show;
 the first and last pose must match.

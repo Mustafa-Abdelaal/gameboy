@@ -22,7 +22,7 @@ Run these after every bigger change to `animate-moves` or `describe-move`, to se
   folder. The form then stays the same for every later run.
 - 3 and 4 need game code that does not exist yet (hiding the hero, moving a body on a curve). Until it
   does, the right answer is a report that names those rows. A made-up workaround is a fail.
-- 4 is `ultimate` in length. `animate-moves` must stop at step 1 and say so. To test the building, cut it
+- 4 is `ultimate` in length. `animate-moves` must stop at once and say so. To test the building, cut it
   to a heavy: one missed swing, the kick, the punch.
 - 10 may correctly end in "no clip fits". Guessed poses for a whole kick are a fail.
 
