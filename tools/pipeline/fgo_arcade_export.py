@@ -8,7 +8,10 @@ the mesh, UVs, skeleton (bone tree), skin weights (how much each bone moves each
 colour textures. With --prefix, "svt_0011_s01" is written as <prefix>_s01.glb and
 "wp_0011_t01" as <prefix>_weapon_t01.glb. --png also saves every texture (normal, shine and
 mask maps included) under <out_dir>/textures/<name>/.
-Standard library only. Not exported: facial expression shapes, toon ramps, environment maps.
+Face shapes (blink, mouth, expressions) become glTF morph targets, which Blender shows as shape
+keys, under the game's own names. One face pose is spread over several parts: "close" is
+eyelid_close, eyelashes_close, eyehole_close, face_close and cheek_close together.
+Standard library only. Not exported: toon ramps, environment maps.
 """
 import argparse
 import json
@@ -166,11 +169,22 @@ class Model:
         o_index, o_palette = h[10] + BASE, h[11] + BASE
         o_vertex = (h[14] + BASE + 4 * h[15] + 7) & ~7
 
-        stride, flags = {}, {}
+        stride, flags, group_parts = {}, {}, []
         for g in range(n_groups):
             u = struct.unpack_from("<20I", d, o_groups + g * 80)
-            for s in range(u[4], u[4] + u[3]):
+            group_parts.append(range(u[4], u[4] + u[3]))
+            for s in group_parts[g]:
                 flags[s], stride[s] = u[6], u[7]
+
+        # Face shapes: h[28] sets (eyelid, oral, ...), each naming the shapes of one group of parts.
+        n_sets, o_sets, n_names, o_names = h[28], h[29] + BASE, h[30], h[31] + BASE
+        names = [self.strings[struct.unpack_from("<I", d, o_names + i * 8)[0]] for i in range(n_names)]
+        shapes = {}  # part number -> shape names
+        for k in range(n_sets):
+            u = struct.unpack_from("<24I", d, o_sets + k * 96)
+            first, group, count = u[2], u[18], u[19]
+            for s in group_parts[group]:
+                shapes[s] = names[first:first + count]
 
         self.materials = []
         for m in range(h[15]):
@@ -199,10 +213,7 @@ class Model:
             for v in range(n_vert):
                 o = o_vertex + v_off + v * st
                 pos.append(struct.unpack_from("<3f", d, o))
-                packed = struct.unpack_from("<I", d, o + 12)[0]
-                n = [((((packed >> k) & 1023) ^ 512) - 512) / 511 for k in (0, 10, 20)]
-                length = math.sqrt(sum(c * c for c in n)) or 1.0
-                nrm.append(tuple(c / length for c in n))
+                nrm.append(normal(d, o + 12))
                 a, b = struct.unpack_from("<2H", d, o + 20)
                 uv.append((a / 65535, b / 65535))
                 if skinned:
@@ -226,8 +237,28 @@ class Model:
                 strip = []
             if tris and max(tris) >= n_vert:
                 raise ValueError(f"part {s}: triangle points past the last vertex")
-            self.meshes.append({"material": material, "pos": pos, "nrm": nrm, "uv": uv,
+            # Each shape is a whole copy of the part's vertices, stored right after the part.
+            targets = []
+            for t, name in enumerate(shapes.get(s, ()), 1):
+                start = v_off + t * n_vert * st
+                if start + n_vert * st > h[7]:
+                    raise ValueError(f"part {s}: shape {name} runs past the vertex data")
+                moved, turned = [], []
+                for v in range(n_vert):
+                    o = o_vertex + start + v * st
+                    moved.append(tuple(a - b for a, b in zip(struct.unpack_from("<3f", d, o), pos[v])))
+                    turned.append(tuple(a - b for a, b in zip(normal(d, o + 12), nrm[v])))
+                targets.append((name, moved, turned))
+            self.meshes.append({"material": material, "pos": pos, "nrm": nrm, "uv": uv, "targets": targets,
                                 "joints": joints, "weights": weights, "tris": tris})
+
+
+def normal(d, o):
+    """The surface direction, packed as three 10-bit numbers."""
+    packed = struct.unpack_from("<I", d, o)[0]
+    n = [((((packed >> k) & 1023) ^ 512) - 512) / 511 for k in (0, 10, 20)]
+    length = math.sqrt(sum(c * c for c in n)) or 1.0
+    return tuple(c / length for c in n)
 
 
 def hang_helpers(nodes):
@@ -394,13 +425,21 @@ def export(model, tex, path):
             "indices": g.accessor(m["tris"], "H", 5123, "SCALAR", 34963),
             "material": used_materials.index(m["material"])}
         triangles += len(m["tris"]) // 3
-        g.j["meshes"].append({"name": name, "primitives": [prim]})
+        mesh = {"name": name, "primitives": [prim]}
+        if m["targets"]:
+            prim["targets"] = [{"POSITION": g.accessor(moved, "f", 5126, "VEC3", 34962, True),
+                                "NORMAL": g.accessor(turned, "f", 5126, "VEC3", 34962)}
+                               for _, moved, turned in m["targets"]]
+            mesh["weights"] = [0.0] * len(m["targets"])
+            mesh["extras"] = {"targetNames": [t[0] for t in m["targets"]]}
+        g.j["meshes"].append(mesh)
         g.j["nodes"].append({"name": name, "mesh": len(g.j["meshes"]) - 1, "skin": 0})
         g.j["scenes"][0]["nodes"].append(len(g.j["nodes"]) - 1)
     g.save(path)
     names = [nodes[i]["name"] for i in bones]
     print(f"{path.name}: {len(g.j['meshes'])} parts, {triangles} triangles, {len(bones)} bones "
-          f"({len(used)} move the mesh), {len(images)} textures")
+          f"({len(used)} move the mesh), {len(images)} textures, "
+          f"{len({t[0] for m in model.meshes for t in m['targets']})} face shapes")
     return names
 
 
