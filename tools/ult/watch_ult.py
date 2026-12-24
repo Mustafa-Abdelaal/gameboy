@@ -335,6 +335,42 @@ def heads(shots, first):
 FLASHES, RED = "safe for eyes: flashes", "safe for eyes: strong red"
 
 
+def look_for(card, shots, i):
+    """What shot i should show, from the card alone: its S row's last field, the light and the sets of its frames."""
+    s = shots[i - 1]
+    a, b = s["a"], s["b"]
+    dark = [(x, y) for x, y in (ult.ends(w[0]) for w in card.rows["W"] if ult.is_dark(w)) if x < b and y > a]
+    light = "normal"
+    if dark:
+        x, y = min(d[0] for d in dark), max(d[1] for d in dark)
+        light = "dark" if x <= a and y >= b else "dark from %d to %d, else normal" % (max(x, a), min(y, b))
+    sets = []
+    for w in card.rows["W"]:
+        name, states = ult.set_states(w) or (None, [])
+        there = [state for state, x, y in states if x < b and (y is None or y > a)]
+        if there:
+            sets.append("%s (%s)" % (name, ", ".join(there)))
+    return "LOOK FOR shot %d (%d>%d): %s; light: %s; set: %s" % (i, a, b, s["says"], light, "; ".join(sets) or "none")
+
+
+def report(card, found, numbers=()):
+    """The answers as printed lines: each shot's, then what to look for in its pictures; the rest after them."""
+    shots, out, rest = [ult.read_shot(r) for r in card.rows["S"]], [], list(found)
+    line = lambda x: "ANSWER  %s  %s (%s)" % ("yes" if x[1] else "NO ", x[0], x[2])
+    for i in numbers or range(1, len(shots) + 1):
+        mine = [x for x in rest if x[0].startswith("shot %d (" % i)]
+        rest = [x for x in rest if x not in mine]
+        out += [line(x) for x in mine] + [look_for(card, shots, i)]
+    return out + [line(x) for x in rest]
+
+
+def with_blow(picked, shots, first, numbers=()):
+    """The pictures plus one row of the blow itself, unless only shots without frame 0 are filmed."""
+    if numbers and not any(shots[n - 1]["a"] <= 0 < shots[n - 1]["b"] for n in numbers):
+        return picked
+    return picked + [(at - first, "the blow") for at in W["blow"]]
+
+
 def chosen(card, data, numbers):
     """The answers for some shots only: the film drew nothing outside them."""
     shots = [ult.read_shot(r) for r in card.rows["S"]]
@@ -366,6 +402,8 @@ def watch(card, only=None, some=None):
             drawn.append((max(a - W["run_up"], 0), b))
     if numbers:
         picked = [p for n in numbers for p in picked[(n - 1) * W["stills"]:n * W["stills"]]]
+    if not only:    # the film takes its pictures in the order of time
+        picked = sorted(with_blow(picked, shots, first, numbers))
     name = card.name + ("_frames" if only else "_shots" if some else "")
     strip = os.path.join(work, name + ".png")
     data = capture(card.cid, os.path.join(work, name + ".json"), strip, [p[0] for p in picked], [p[1] for p in picked], first, W["stills"] if not only else 3 if len(frames) > 4 else 2,
@@ -374,8 +412,7 @@ def watch(card, only=None, some=None):
         print("PICTURE %s" % strip)
         return 0
     found = chosen(card, data, numbers) if some else answers(card, data)
-    for question, ok, why, fix in found:
-        print("ANSWER  %s  %s (%s)" % ("yes" if ok else "NO ", question, why))
+    print("\n".join(report(card, found, numbers)))
     if some:
         for question in (FLASHES, RED):
             if question not in [x[0] for x in found]:
@@ -386,7 +423,7 @@ def watch(card, only=None, some=None):
     if data["rows"]:
         most = max(range(len(data["rows"])), key=lambda n: data["rows"][n].get("draws", 0))
         print("COST  most work for the graphics card on frame %d: %d draw calls (things drawn one after another)" % (most + first, data["rows"][most].get("draws", 0)))
-    print("PICTURE %s  (hold every picture against the last field of its S row)" % strip)
+    print("PICTURE %s  (hold every picture against the LOOK FOR line of its shot; `the blow` against the C row of frame 0)" % strip)
     bad = sum(not x[1] for x in found)
     passed = "PASS for shots %s only, film everything once at the end" % ",".join(map(str, numbers)) if some else "PASS  every answer is yes"
     print(passed if not bad else "FAIL  %d answers are no" % bad)

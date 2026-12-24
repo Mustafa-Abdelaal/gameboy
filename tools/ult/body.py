@@ -21,6 +21,7 @@ F = 60.0
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "body.json"), encoding="utf-8") as _f:
     FLOAT = json.load(_f)
 LEAST = 0.02    # seconds: a shorter wait is no wait
+HINTS = 5       # LOOK lines after a PASS
 
 
 class Decide(Exception):
@@ -275,6 +276,25 @@ def said_by(work, *args):
     return code, [x for x in lines if not re.match(r"If the pictures look right|Saved in|To let `find`|STOP|HIT TIME|  It prints several|It prints several|  inside m|  anim_|Next:", x)]
 
 
+def after_pass(lines):
+    """The check's lines after a PASS: nothing that reads like work to do. Advice is cut off, at most HINTS LOOK lines stay,
+    an ANSWER that is not `yes` becomes one of them, and the rest of the ANSWER lines go."""
+    out, looks = [], 0
+    for line in lines:
+        line = re.split(r"\s*\bFIX\b|\s*\bFix:", line)[0].rstrip()
+        answer = re.match(r"ANSWER \d+ (.*?): (?!yes\b|not asked\b)(.*)", line)
+        if answer:
+            line = "  LOOK %s: %s" % (answer[1], answer[2])
+        if not line or line.startswith("ANSWER") or "LOOK lines not shown" in line:
+            continue
+        if line.lstrip().startswith("LOOK "):
+            looks += 1
+            if looks > HINTS:
+                continue
+        out.append(re.sub(r"(problem|thing)\(s\) to (fix|look at).*", r"\1s to \2", line) if line.startswith("PASS") else line)
+    return out
+
+
 def in_skin(card):
     """Writes the clip into the hero's skin. `unwire` takes it out again. -> True when something changed"""
     skin, slot, value = "content/skins/%s_default.tres" % card.cid, card.cid + "_ultimate", '[&"custom/%s"]' % card.name
@@ -286,6 +306,17 @@ def in_skin(card):
 
 
 def body(card, card_text, dry=False, fresh=False, ready=lambda: False):
+    """make(), and a STOP after an earlier save says that the saved clip is still there."""
+    try:
+        return make(card, card_text, dry, fresh, ready)
+    except (Decide, move.Stop) as e:
+        if dry or isinstance(e, move.WaitMemory) or not ready():
+            raise
+        raise Decide("%s. The clip saved before is still in the game, nothing is lost. `tools/ult/ult.sh %s body --fresh` throws the hand changes "
+                     "of the join file away and plans again from the card" % (str(e).rstrip("."), card.cid))
+
+
+def make(card, card_text, dry, fresh, ready):
     """card_text: the card on the game's clock. ready: is the clip saved in the hero's library? -> exit code"""
     cid, name = card.cid, card.name
     form = "pipeline/%s/work/ult/%s.form.md" % (cid, name)
@@ -324,7 +355,7 @@ def body(card, card_text, dry=False, fresh=False, ready=lambda: False):
         print("\n".join(said))
     with forms_from(card, os.path.join(ROOT, form)):
         code, said = said_by(move.do_try, cid, name, "ultimate", work)
-        print("\n".join(said))
+        print("\n".join(said if code else after_pass(said)))
         if code:
             raise Decide("the body did not pass its check. Fix: do each FIX line above as it is written, then run this again (part numbers count in pipeline/%s/recipes/%s.move.json). "
                          "A FIX line that does not say what to change: report it" % (cid, name))
@@ -335,7 +366,7 @@ def body(card, card_text, dry=False, fresh=False, ready=lambda: False):
     with open(kept, "w", encoding="utf-8") as f:
         json.dump(recipes_mark(move.load_move(cid, name)[1]), f)
     print("SKIN  content/skins/%s_default.tres %s" % (cid, "plays custom/" + name if in_skin(card) else "plays it already"))
-    print("PASS  the body is saved and in the skin. Next: Read the pictures named above, then tools/ult/ult.sh %s wire" % cid)
+    print("PASS  the clip is finished, saved and in the skin. LOOK lines are no work: change no file for them. Next: Read the pictures named above, then tools/ult/ult.sh %s wire" % cid)
     return 0
 
 

@@ -180,8 +180,11 @@ static func _sheet(tree: SceneTree, stills: Array[Dictionary], args: Dictionary)
 	page.size = Vector2i(step.x * cols, step.y * ceili(stills.size() / float(cols)))
 	page.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	tree.root.add_child(page)
-	for i in stills.size():
-		var at := Vector2(step.x * (i % cols), step.y * (i / cols))
+	var order := range(stills.size()).filter(func(n: int) -> bool: return n >= labels.size() or labels[n] != "the blow")
+	order.append_array(range(stills.size()).filter(func(n: int) -> bool: return n not in order))    # the blow gets the last row
+	for place in order.size():
+		var i: int = order[place]
+		var at := Vector2(step.x * (place % cols), step.y * (place / cols))
 		var picture := TextureRect.new()
 		picture.texture = ImageTexture.create_from_image(stills[i]["image"])
 		picture.position = at + Vector2(0, MoveWatchProbe.LABEL_HEIGHT)

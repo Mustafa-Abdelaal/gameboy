@@ -156,5 +156,57 @@ class Command(unittest.TestCase):
         self.assertEqual((code, said), (1, "STOP  body: this. Fix: that.\n"))
 
 
+CHECKED = [
+    "PASS  X: 0 problem(s) to fix, 9 thing(s) to look at",
+    *["  LOOK part %d looks like slow motion.  Fix: \"speed\": 0.85" % i for i in range(8)],
+    "  (1 more LOOK lines not shown)",
+    "ANSWER 1 starts and ends like the idle: yes (0 cm)",
+    "ANSWER 5 feet on the floor when planted: no (14 cm up) FIX: in the join file, \"to\" -0.1",
+    "  whole move:            /a/b_full.png",
+]
+
+
+class AfterAPass(unittest.TestCase):
+    def test_nothing_looks_like_work(self):
+        out = body.after_pass(CHECKED)
+        self.assertNotRegex("\n".join(out), r"FIX|Fix:|ANSWER")
+        self.assertEqual(sum(x.lstrip().startswith("LOOK ") for x in out), 5)
+        self.assertEqual((out[0], out[-1]), ("PASS  X: 0 problems to fix", "  whole move:            /a/b_full.png"))
+
+    def test_an_answer_that_is_no_is_a_look_line(self):
+        self.assertEqual(body.after_pass(CHECKED[-2:-1]), ["  LOOK feet on the floor when planted: no (14 cm up)"])
+
+    def test_the_last_line_says_that_the_clip_is_finished(self):
+        card = ult.Card("gintoki", GINTOKI)
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(body, "ROOT", folder), \
+                mock.patch.object(body.wm, "put"), mock.patch.object(move, "load_form", return_value=({}, {}, [])), \
+                mock.patch.object(body, "planned", return_value=({}, [], [])), mock.patch.object(body, "to_fetch", return_value=[]), \
+                mock.patch.object(body, "store", return_value=[]), mock.patch.object(body, "in_skin"), mock.patch.object(body, "recipes_mark", return_value="x"), \
+                mock.patch.object(move, "load_move", return_value=(None, [], {})), mock.patch.object(move, "do_keep", return_value=0), \
+                mock.patch.object(move, "do_try", lambda *a: print("\n".join(CHECKED)) or 0):
+            os.makedirs(os.path.join(folder, "pipeline/gintoki/work/try", card.name))
+            ready = iter([False])
+            code, said = quiet(body.body, card, "", ready=lambda: next(ready, True))
+        self.assertEqual(code, 0)
+        self.assertNotIn("Fix:", said)
+        self.assertRegex(said.splitlines()[-1], r"^PASS  the clip is finished.*Next: .* wire$")
+
+
+class LaterStop(unittest.TestCase):
+    def stop(self, saved):
+        with mock.patch.object(body, "make", side_effect=body.Decide("the body did not pass its check")):
+            with self.assertRaises(body.Decide) as got:
+                body.body(ult.Card("gintoki", GINTOKI), "", ready=lambda: saved)
+        return str(got.exception)
+
+    def test_after_an_earlier_save_the_stop_names_the_way_back(self):
+        said = self.stop(True)
+        self.assertIn("still in the game", said)
+        self.assertIn("body --fresh", said)
+
+    def test_without_one_it_does_not(self):
+        self.assertNotIn("--fresh", self.stop(False))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -33,6 +33,7 @@ Run everything from the repo root, one step at a time.
 - Never edit a file `wire` writes: the next `wire` overwrites it. Change the card, then run `wire`. The one exception: `content/lighting/<id>_ultimate.tres`.
 - Never change a combat number in `content/moves/`, another hero's files, or `game/battle/flash_limiter.gd`
   (it protects players with epilepsy).
+- Never edit the join file `pipeline/<id>/recipes/<Name>.move.json`, unless the `FIX` of a `STOP` or `FAIL` names it.
 - Never write game code and never build a missing prop, set or effect. Report it.
 - Never swap something missing for something similar.
 - Never run two Godot commands at once. `watch`: start it in the background and wait for the notice.
@@ -60,12 +61,13 @@ tools/ult/ult.sh <id> body
 
 It reads the A rows, fetches the clips they name, joins them, checks the result, saves it and writes the line into the skin.
 About 2 minutes. `body --dry-run` only shows the plan and writes nothing into the game.
+`body --fresh` throws your changes of the join file away and plans again from the card.
 
-- `PASS`: open the pictures it names with Read. Does he do what the pose sentences of the A rows say? Then step 3.
+- `PASS`: **the clip is finished.** Open the pictures it names with Read, then step 3. Report only something plainly broken
+  in a picture: a body part missing or bent backwards, a T-pose, a prop flying off. Change nothing for `LOOK` lines or your own taste.
 - `STOP`: the line names the next action. Do that one thing, then run `body` again.
 - `WAIT memory` (exit code 3): the computer is short of memory. Wait a minute, run it again. Never close other programs.
-- `LOOK` lines are hints for your eyes. The pictures are fine: leave them alone.
-- A picture is wrong: report the A row and what you see. Never pick another clip: the card's writer does that.
+- A picture is broken: report the A row and what you see. Never pick another clip: the card's writer does that.
 
 At most three tries. Still `STOP`: report it. `wire` still works, with the hero's old clip (grey version).
 A hero who floats: the same command. [floating](references/floating.md) says which rows it knows.
@@ -89,9 +91,11 @@ It prints one line per question, for each shot: is the hero where the card says,
 and feet in the picture, is anything in front of the face, does the camera jump. Then for the whole move: hit on
 time, bars hidden and back, flashes safe for the eyes, arena the same as before.
 
-Then open the picture sheet it names with Read and answer for every shot, in one line each:
+Then open the picture sheet it names with Read. Compare each shot's pictures with its `LOOK FOR shot` line only
+(what the viewer sees, light, set), not with other rows of the card. The last row, `the blow`, shows the hit itself,
+such as a black-and-white drawing. Answer for every shot, in one line each:
 
-1. What do I see? Is it what the last field of the `S` row says?
+1. What do I see? Is it what the `LOOK FOR` line says?
 2. Does the hero stand or float like a living person: no arms straight out, no stiff standing pose in the air?
 3. Is every prop, set and effect of the card there, the right way round, in the right place?
 4. Can I read each `MUST_READ_AS` point? Is any `MUST_NOT` there?
@@ -108,6 +112,17 @@ At most **four rounds**. Still wrong: stop and report the picture and the row.
 A round made it worse: undo your last change to the card.
 
 ## Step 6. Report, then stop
+
+First line, `Result:` and one of these words, never your own:
+
+| Result | When |
+|---|---|
+| `built` | the last whole film ended with `PASS` |
+| `built, watch NOT PASSED` | it is wired, and a `no` or a wrong picture is left |
+| `grey version` | wired, but the body clip, a prop, a set or an effect is missing |
+| `card has a FAIL` | `card` fails and the fix is not yours: nothing was built |
+
+Then:
 
 | Step | Result (pass, fail, not done) | Proof (printed line or picture path) | Rounds |
 |---|---|---|---|

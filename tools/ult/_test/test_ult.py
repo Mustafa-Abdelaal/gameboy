@@ -461,5 +461,31 @@ class Seen(unittest.TestCase):
         self.assertFalse([x for x in asked if "grimoire" in x])
 
 
+GINTOKI = os.path.join(REPO, "pipeline/gintoki/forms/Gintoki_Ultimate_WhiteDemon.form.md")
+
+
+class FilmForTheReader(unittest.TestCase):
+    def setUp(self):
+        self.card = ult.Card("gintoki", GINTOKI)
+        self.shots = [ult.read_shot(r) for r in self.card.rows["S"]]
+
+    def test_every_shot_says_what_to_look_for(self):
+        found = [("shot 1 (-308>-238 HALF): x", True, "", ""), ("shot 2 (-238>-186 FACE): y", False, "", ""), ("the hit", True, "", "")]
+        out = watch_ult.report(self.card, found)
+        self.assertTrue(out[1].startswith("LOOK FOR shot 1 (-308>-238): bored"), out[1])
+        self.assertTrue(out[1].endswith("light: normal; set: none"), out[1])
+        self.assertIn("light: dark; set: none", out[3])
+        self.assertIn("set: pages_plain (burst, snow)", "\n".join(out))
+        self.assertIn("the hit", out[-1])
+        self.assertEqual(len([x for x in watch_ult.report(self.card, [], [3]) if x.startswith("LOOK FOR")]), 1)
+
+    def test_the_sheet_shows_the_blow(self):
+        first = self.shots[0]["a"]
+        with_it = watch_ult.with_blow([], self.shots, first)
+        self.assertEqual([x[1] for x in with_it], ["the blow"] * 3)
+        self.assertEqual(watch_ult.with_blow([], self.shots, first, [6]), with_it)
+        self.assertEqual(watch_ult.with_blow([], self.shots, first, [3, 4]), [])
+
+
 if __name__ == "__main__":
     unittest.main()
