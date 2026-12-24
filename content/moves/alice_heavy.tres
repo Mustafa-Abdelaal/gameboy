@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
 multiplier = 1.68
-hits = 3
+hits = 1
 target = 0
 timing = 0
 
@@ -15,7 +15,7 @@ timing = 0
 script = ExtResource("move_data")
 id = &"alice_heavy"
 display_name = "Oops, Too Much Powder"
-description = "Conjures a bomb with far too much powder and shoves it at one enemy: 3 hits."
+description = "Conjures a bomb with far too much powder and boops it at one enemy. Oops."
 delivery = 1
 kind = 2
 skill_point_change = -1

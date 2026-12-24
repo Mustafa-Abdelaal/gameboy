@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
 multiplier = 2.11
-hits = 2
+hits = 1
 target = 1
 timing = 0
 
@@ -15,7 +15,7 @@ timing = 0
 script = ExtResource("move_data")
 id = &"alice_ultimate"
 display_name = "Storybook Rewrite: Simulanka Finale"
-description = "Calls down stars on every enemy: 2 hits each."
+description = "Folds the battlefield into a storybook and stamps it shut with a giant wax seal, hitting every enemy."
 delivery = 1
 kind = 3
 skill_point_change = 0

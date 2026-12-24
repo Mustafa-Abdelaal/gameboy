@@ -16,7 +16,8 @@ NEEDED = ["content/presentation/timelines", "content/presentation/fx_schedules",
           "content/presentation/fx_picks.tres", "content/presentation/body_cues.tres", "content/presentation/prop_cues.tres", "content/skins/alice_default.tres",
           "content/audio/audio.tres", "content/moves", "content/clip_marks/alice.tres", "game/content_types", "game/battle/cue_player.gd"]
 ALICE = [os.path.join(REPO, "pipeline/alice/forms", n + ".form.md") for n in ("Alice_Basic_TinySpark", "Alice_Heavy_TooMuchPowder", "Alice_Light_PrototypeB")]
-EXAMPLES = sorted(glob.glob(os.path.join(REPO, "docs/animation/examples/*.form.md")))
+EXAMPLES = [os.path.join(REPO, "docs/animation/examples/Pounce_Swipes_Launch_Punch.form.md")] + sorted(
+    f for hero in ("gintoki", "phainon") for f in glob.glob(os.path.join(REPO, "pipeline", hero, "forms", "*.form.md")))
 BASIC, HEAVY, LIGHT = ALICE
 SKIN = "content/skins/alice_default.tres"
 TIMELINE = "content/presentation/timelines/alice_basic.tres"
@@ -92,13 +93,13 @@ class Wire(unittest.TestCase):
         self.wire(BASIC)
         found = dict((k, (f, s)) for k, f, s in self.cues(TIMELINE))
         self.assertEqual(found["number"], (0, 1))
-        self.assertEqual(found["fx_schedule"], (-21, 0))
-        self.assertEqual(found["camera_move"], (-21, 0))
-        self.assertEqual(found["camera_shot"], (4, 3))  # from the form's contact, also when the move has more hits
-        self.assertIn('name = &"cast_front_follow"\npath = PackedStringArray("release 14", "hit 21", "home 25")', wm.read(TIMELINE))
+        self.assertEqual(found["fx_schedule"], (-46, 0))
+        self.assertEqual(found["camera_move"], (-45, 0))
+        self.assertEqual(found["camera_shot"], (7, 3))  # from the form's contact, also when the move has more hits
+        self.assertIn('name = &"cast_front_follow"\npath = PackedStringArray("release 33", "hit 45", "home 52")', wm.read(TIMELINE))
         self.assertNotIn("vfx", found)
         self.assertNotIn("tell", found)
-        self.assertIn("contact_frame = 21\n", wm.read(TIMELINE))
+        self.assertIn("contact_frame = 46\n", wm.read(TIMELINE))
         self.assertIn('preset = &"bolt_small"', wm.read(SCHEDULE))
         self.assertEqual(wm.dict_get(wm.read(SKIN), "move_swing_sounds", "alice_basic"), '&"swing"')
         self.assertEqual(wm.dict_get(wm.read(SKIN), "move_hit_sounds", "alice_basic"), '&"welt_basic_hit"')
@@ -114,7 +115,8 @@ class Wire(unittest.TestCase):
 
     def test_heavy_writes_the_stage_cues(self):
         text = self.wire(HEAVY)
-        self.assertNotIn("NOT IN THE GAME YET", text)
+        missing = [x for x in text.splitlines() if "NOT IN THE GAME YET" in x]
+        self.assertEqual([x.split()[2] for x in missing], ["notice"])    # the enemy that looks up at the bomb: the game cannot show it yet
         cues = {}
         for c in wm.old_cues(wm.read("content/presentation/timelines/alice_heavy.tres")):
             cues.setdefault(c["kind"][2:-1], []).append(c)
@@ -127,7 +129,7 @@ class Wire(unittest.TestCase):
         self.assertEqual((light["name"], light["path"]), ('&"crimson"', 'PackedStringArray("in 2", "hold 2", "out 6")'))
         self.assertEqual([c["name"] for c in cues["gust"]], ['&"away"', '&"toward"'])
         braces = [c for c in cues["react"] if c["name"] == '&"brace"']
-        self.assertEqual((len(braces), int(braces[0]["frame"])), (1, -7))
+        self.assertEqual((len(braces), int(braces[0]["frame"])), (1, -23))
         self.assertEqual(cues["path"][0]["scope"], first)
 
     def test_a_freeze_without_a_number_is_no_freeze(self):
@@ -183,6 +185,8 @@ class Wire(unittest.TestCase):
     def test_hit_count_warning_and_missing_names(self):
         with mock.patch.object(wm.plan_move, "preset", lambda text, thrown: (text.split()[0], False)):
             self.assertIn("Missing effects: blast, bolt_small", self.wire(HEAVY, dry=True))
+        move = "content/moves/alice_heavy.tres"
+        wm.put(move, re.sub(r"(?m)^hits = \d+", "hits = 3", wm.read(move)))
         text = self.wire(HEAVY)
         self.assertIn("alice_heavy.tres has 3", text)
         self.assertIn("bomb", text)
@@ -247,8 +251,8 @@ class Wire(unittest.TestCase):
 
     def test_vanish_hides_and_shows(self):
         self.wire([f for f in EXAMPLES if "Vanish" in f][0])
-        kinds = [k for k, _, _ in self.cues(TIMELINE.replace("basic", "heavy"))]
-        self.assertEqual((kinds.count("hide"), kinds.count("show"), kinds.count("path")), (1, 1, 1))
+        kinds = [k for k, _, _ in self.cues(TIMELINE.replace("basic", "light"))]
+        self.assertEqual((kinds.count("hide"), kinds.count("show"), kinds.count("path")), (2, 2, 1))
 
     def test_face_and_props_once_the_game_knows_them(self):
         with open(os.path.join(self.root, "game/content_types/timeline_cue.gd"), "a") as f:
@@ -256,7 +260,7 @@ class Wire(unittest.TestCase):
         self.wire(BASIC)
         text = wm.read(TIMELINE)
         self.assertIn('name = &"half_smile"', text)
-        self.assertIn('name = &"spark"\npath = PackedStringArray("-11.5 appear ', text)
+        self.assertIn('name = &"spark"\npath = PackedStringArray("-28.5 appear ', text)
 
 
 if __name__ == "__main__":
