@@ -1,8 +1,7 @@
 # Handoff: voice, effects, dirt arena and sword fighters (2026-12-24)
 
-> **Read this first.** Alice's four moves are in the game, and the owner is impressed by them. The route for sword and fist fighters
-> works: Gintoki's basic and heavy, built by Opus, pass the film check in the battle. Haiku has not proven it yet.
-> Next step: tasks 1 to 4 of [audit-tasks.md](audit-tasks.md), then let Haiku build the other test moves ("What to do", below).
+> **Read this first.** This handoff is finished; keep it only as history.
+> To give characters their moves now, read `docs/handoffs/2026-12-24-build-new-characters/README.md`.
 
 This replaces `docs/handoffs/2026-12-24-alice-moves/README.md`. Its tool table and its list of traps are still right.
 

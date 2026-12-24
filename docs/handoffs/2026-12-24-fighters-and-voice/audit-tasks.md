@@ -23,12 +23,16 @@
 
 ### 1. Fence the old skill that can wipe finished moves
 
+**Done:** commits `5abf82f0` ("Move tools say exactly what to do next") and `b463a253` ("A check says what a hero still needs"). The old skill was kept for single clips, and rebuilding now keeps finished moves.
+
 - What: `.claude/skills/animate-character/SKILL.md` (used by the `animator` agent, `.claude/agents/animator.md`) tells the reader to rebuild `assets/characters/<id>/<id>_anims.res` from pose files (lines 17 and 35).
 - Why it matters: that is the file where `keep` stores the finished moves (`custom/Alice_*`). `tools/anim/build_library.gd` starts from an empty clip library (lines 77 to 80), so the rebuild drops them.
 - Do: retire the skill and the agent, or make its first step refuse any hero whose skin plays a `custom/<Hero>_*` move clip. Point `character-pipeline` (lines 96 to 97) at the move skills instead.
 - Done when: no skill or agent can run `build_library.gd` on a hero with kept moves.
 
 ### 2. Make the tools' words and the skills agree
+
+**Done:** commit `5abf82f0` ("Move tools say exactly what to do next"), and `27692c13` (the one build command) hides most of the unexplained words. The `FOR THE FORM'S WRITER` words were removed later, with the handoff of 2026-12-24 about building new characters.
 
 A small model does exactly what it reads, and each row is a place where that goes wrong today. Prefer fixing what the tool prints over adding a sentence to a skill: `animate-moves/SKILL.md` is 10,786 bytes against its own limit of 9,500.
 
@@ -51,12 +55,16 @@ A small model does exactly what it reads, and each row is a place where that goe
 
 ### 3. One `build` command for the happy path
 
+**Done:** commit `27692c13` ("One command builds a whole move from its form").
+
 - What: today Haiku runs eight commands in order, pastes the lines `keep` prints into the skin file by hand, and does the hit-time sums itself (step 7).
 - Do: add `tools/anim/move.sh <id> build <form>`. It runs check, clip search, plan, try, keep, the skin lines, the hit-time check, the index update, wire, the content check and the film, and stops at the first line that needs a decision. Each stop prints the one next action.
 - Why: every step that needs no judgement is safer as code than as a sentence Haiku has to follow. The skill then shrinks to "run `build`; when it stops, do what the line says".
 - Done when: Alice's basic builds from its form with one command and no hand edits.
 
 ### 4. Close the ultimate skill's gaps before Haiku builds Gintoki's
+
+**Done:** commit `c5ff304a` ("Ultimates: one command makes the hero's body clip from the card"). Haiku then built Gintoki's ultimate, commit `da480b94`.
 
 Haiku's dry run of `animate-ultimate` on `pipeline/gintoki/forms/Gintoki_Ultimate_WhiteDemon.form.md` ended with "probably not".
 
@@ -69,12 +77,16 @@ Haiku's dry run of `animate-ultimate` on `pipeline/gintoki/forms/Gintoki_Ultimat
 
 ### 5. The proof: Haiku rebuilds Alice from her plans
 
+**Done in a copy, so there is no commit for it:** Haiku rebuilt all four of Alice's moves, first try each, with files the same or nearly the same. The copy is `/mnt/f/Projects/gameboy-alice-copy`.
+
 - What: in a copy of the repo, remove Alice's four kept clips and written timelines. One fresh Haiku agent per move rebuilds them with today's skills, from the forms and the shot card only.
 - Compare: the new film strips beside today's, and the data files.
 - Why: it tests the owner's goal directly, results as good as Alice from Haiku alone. Whatever differs is hand-work that still has to move into a tool.
 - Expect: basic, light and heavy should match. The ultimate will not until task 4 is done.
 
 ### 6. A "ready for moves" check and one settings file per hero
+
+**Done:** commit `b463a253` ("A check says what a hero still needs before custom moves"). Five older heroes still have no usable idle: La Signora, Sonic, Kenshiro, Raiden Shogun, Raiden Mei.
 
 The road from a new model to its first custom move is not written down.
 
@@ -86,6 +98,8 @@ The road from a new model to its first custom move is not written down.
 - Also: `references/weapons.md` assumes a right-handed sword on the left hip, and `describe-move` offers only male run clips although female ones are in `tools/anim/clip_sources.json`.
 
 ### 7. Alice: small repairs and a new film
+
+**Partly done:** commit `42a44fcd` ("Alice's small repairs": the blast, the boop, the chime, the stamp, the sparks). Nobody did these: the light is still 40 frames (of 60 a second) from last hit to idle with the freeze counted; the short reading times (stamps, bomb jumps, the enemy looking up) were not looked at again, and the check's own numbers allow them; the heavy's tilted camera is still missing; the saved films of the light and basic in `docs/art/moves/` were not renewed; old pictures still lie in `pipeline/alice/work/`. Open from the heavy against several enemies: some health bars float at the picture's edge.
 
 - The light is back in idle 40 frames after its last hit once the impact freeze is counted. The limit is 36. The check in `form` does not count the freeze.
 - Several new things get less than the half second the reading rule asks for, and `form` stayed silent: the sigil's stamps (0.2 s), the bomb's second and third jump (0.33 and 0.37 s), the enemy looking up (0.33 s). Decide whether these are meant to be exempt; if not, the check has a hole.

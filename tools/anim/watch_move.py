@@ -798,7 +798,7 @@ def fight(data, hits, planted=(), cuts=(), away=(), on_foot=(), form=None, accep
         fix, auto = (GO_ALONG, []) if good >= L["run_share"] else whole(hits[0], "on his way " + next(w for w in whys if w))
         add("run_in", question, good >= L["run_share"], "on %.0f%% of the %d frames, at least %.0f%%%s" % (good * 100, len(run), L["run_share"] * 100, "" if good == 1 else ", else he " + next(w for w in whys if w)), fix, auto=auto)
     else:
-        add("run_in", question, None, "he goes only %.1f m over the floor in view" % way, skip="NOT ASKED")
+        add("run_in", question, None, "he runs only %.1f m in view; a slow walk is not counted" % way, skip="NOT ASKED")
 
     question = "planted feet stand still"
     found = []

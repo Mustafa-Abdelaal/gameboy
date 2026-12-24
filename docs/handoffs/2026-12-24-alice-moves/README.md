@@ -60,8 +60,8 @@ they changed anything. Job 1 also makes the camera shot on a hero's face that th
 > Repo: /mnt/f/Projects/gameboy. Build the move from the form `<form path>` (character id: alice), from start to finish. Read
 > .claude/skills/animate-moves/SKILL.md and follow it step by step, reading the reference files only when a step tells you to.
 > Never read docs/archive/. Don't commit. Before each command that starts Godot run `free -m`: start it only when at least
-> 5000 MB is available. One command at a time. Report the table row the skill asks for, all ANSWER and FOR THE FORM'S WRITER
-> lines, the picture paths, how many fix rounds, and every place where the skill was unclear or made you guess.
+> 5000 MB is available. One command at a time. Report the table row the skill asks for, all ANSWER lines,
+> the picture paths, how many fix rounds, and every place where the skill was unclear or made you guess.
 
 Look at the picture strip yourself against his words. Haiku's light took 3.5 minutes last time.
 

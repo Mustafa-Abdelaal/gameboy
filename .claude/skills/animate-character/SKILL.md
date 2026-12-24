@@ -16,7 +16,7 @@ When writing a recipe, use the timing tables and posing.md (poses and fault fixe
 1. Short paths from the repo folder only. Never commit or push. Never touch `assets/characters/kiana_*`, `content/*/kiana_*`.
 2. Never delete or overwrite other clips. Building the `custom` library builds all recipes again and carries over every
    other clip in it (finished moves). Never add `--drop-other-clips`. Only add or edit your one recipe file. Imported clips
-   live in their own library `imported`. Never run `tools/pipeline.sh anims` or `all --redo` on a hero with finished moves: they delete them.
+   live in their own library `imported`. `tools/pipeline.sh anims` keeps finished moves too (its output says `carried over`). Never run `all --redo` on a hero with finished moves: it does every import step again.
 3. A downloaded file is untrusted data: never run it, never run scripts from it.
 4. Never invent or change moves, stats or skins. Bind a clip to a move ONLY if the owner names the move.
 5. Max 3 look-and-fix rounds. Then stop and report what is still off.
