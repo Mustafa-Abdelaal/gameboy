@@ -34,7 +34,8 @@ Idle or victory pose, no form: [idle](references/idle.md).
 tools/anim/ready_check.sh <id> --moves
 ```
 
-The last line ends in `READY`: go on. Else stop and report its lines.
+The last line ends in `READY`: go on. The only `MISSING  required` line names `move.sh <id> reindex` (it only measures the
+hero): run that, then check again. Else stop and report its lines.
 
 ## Step 2. Build
 
