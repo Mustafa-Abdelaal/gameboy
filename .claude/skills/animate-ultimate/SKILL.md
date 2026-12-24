@@ -1,6 +1,6 @@
 ---
 name: animate-ultimate
-description: Build a character's cinematic ultimate (5 to 8 seconds, up to 11 if the owner says so, one big hit) from a filled shot card with five commands - check the card, make the body clip, wire everything into the game, film it in the real battle, fix what the film test says no to. Written for a small model. Use for "build Alice's ultimate", "animate this ultimate", "make the ultimate cinematic". No filled card yet - a stronger model fills one with the owner first (references/card.md). Basic, light and heavy moves use animate-moves.
+description: Build a character's cinematic ultimate (5 to 8 seconds, up to 11 if the owner says so, one big hit) from a filled shot card with six commands - check the card, make the body clip, wire everything into the game, film it in the real battle, fix what the film test says no to. Written for a small model. Use for "build Alice's ultimate", "animate this ultimate", "make the ultimate cinematic". No filled card yet - a stronger model fills one with the owner first (references/card.md). Basic, light and heavy moves use animate-moves.
 ---
 
 # animate-ultimate
@@ -17,11 +17,12 @@ Run everything from the repo root, one step at a time.
 - **Clip**: one saved body animation. **Set**: scenery that unfolds around the fight. **Prop**: a thing, like a book.
 - **Grey version**: body, camera and timing work; some art or effects are still missing.
 
-## The five commands
+## The six commands
 
 | Command | What it does |
 |---|---|
 | `tools/ult/ult.sh <id> card` | checks every row. Each `FAIL` line says how to fix it |
+| `tools/ult/ult.sh <id> body` | makes the body clip from the `A` rows, checks it, saves it, puts it into the skin |
 | `tools/ult/ult.sh <id> camera` | shows the camera the `S` rows make (`wire` does this too) |
 | `tools/ult/ult.sh <id> wire` | writes camera, timeline, effects, sounds, light and the skin's lines. Safe to run again |
 | `tools/ult/ult.sh <id> watch` | plays it in the real battle, unseen, answers yes or no, and saves pictures. About 5 minutes; `--shots=3,4` films only those shots, in about half the time |
@@ -29,7 +30,7 @@ Run everything from the repo root, one step at a time.
 
 ## Never
 
-- Never edit a file `wire` writes: the next `wire` overwrites it. Change the card, then run `wire`.
+- Never edit a file `wire` writes: the next `wire` overwrites it. Change the card, then run `wire`. The one exception: `content/lighting/<id>_ultimate.tres`.
 - Never change a combat number in `content/moves/`, another hero's files, or `game/battle/flash_limiter.gd`
   (it protects players with epilepsy).
 - Never write game code and never build a missing prop, set or effect. Report it.
@@ -43,28 +44,31 @@ Run everything from the repo root, one step at a time.
 tools/ult/ult.sh <id> card
 ```
 
-- `ls content/characters/<id>.tres content/moves/<id>_*.tres` finds no files: do only `card` and the body clip, then report "<id> is not playable yet".
-- `PASS`: go on. Read the `WARN` lines: they name what does not exist yet. Leave both `WARN body clip` lines to step 2.
+- `ls content/characters/<id>.tres content/moves/<id>_*.tres` finds no files: do only `card` and `body`, then report "<id> is not playable yet".
+- `PASS`: go on. Read the `WARN` lines: they name what does not exist yet. `WARN` lines with `body clip` go away in step 2.
 - `FAIL`: the line names the row and the fix. A wrong word, a hole between two rows, a missing end: fix it.
   A fix that changes **what the viewer sees** (another shot, another order, a longer move): stop and report.
 - A missing prop, set or effect: go on only if your brief says "grey version". Otherwise stop and report.
+- **A `FIX` that says what to change: do it as written. A `FAIL`, `STOP` or `no` without one: stop and report it.** This holds in every step.
 - Never write an `X` row (an exception to a limit). Only the owner's words allow one.
 
 ## Step 2. Make the body clip
 
-No `WARN body clip` line: the clip is saved. Go to step 3.
+```
+tools/ult/ult.sh <id> body
+```
 
-Otherwise `card` has just written a second card for the body, and its last lines name that file. Give **that file** to
-steps 2 to 7 of `.claude/skills/animate-moves/SKILL.md`, with `--moment ultimate`. Its line "KIND is ultimate: stop"
-does not count here. The slow part is already worked in: don't slow the clip down yourself.
+It reads the A rows, fetches the clips they name, joins them, checks the result, saves it and writes the line into the skin.
+About 2 minutes. `body --dry-run` only shows the plan and writes nothing into the game.
 
-`pipeline/<id>/recipes/<Name>.move.json` is there already (a stronger model wrote it): go straight to `try` with it.
+- `PASS`: open the pictures it names with Read. Does he do what the pose sentences of the A rows say? Then step 3.
+- `STOP`: the line names the next action. Do that one thing, then run `body` again.
+- `WAIT memory` (exit code 3): the computer is short of memory. Wait a minute, run it again. Never close other programs.
+- `LOOK` lines are hints for your eyes. The pictures are fine: leave them alone.
+- A picture is wrong: report the A row and what you see. Never pick another clip: the card's writer does that.
 
-A hero who floats: read [floating](references/floating.md) first.
-
-Pass: `tools/anim/move.sh <id> try ...` prints `PASS`, then `keep` saves the clip. `keep` comes before `wire`: without
-it the film shows the old clip. Forgot? Run `keep`, then `wire` again.
-No `PASS` after three tries: stop and report. The grey version can still be wired with the old clip.
+At most three tries. Still `STOP`: report it. `wire` still works, with the hero's old clip (grey version).
+A hero who floats: the same command. [floating](references/floating.md) says which rows it knows.
 
 ## Step 3. Wire it
 
@@ -85,7 +89,7 @@ It prints one line per question, for each shot: is the hero where the card says,
 and feet in the picture, is anything in front of the face, does the camera jump. Then for the whole move: hit on
 time, bars hidden and back, flashes safe for the eyes, arena the same as before.
 
-Every `no` line ends with a fix. Then open the picture sheet it names with Read and answer for every shot, in one line each:
+Then open the picture sheet it names with Read and answer for every shot, in one line each:
 
 1. What do I see? Is it what the last field of the `S` row says?
 2. Does the hero stand or float like a living person: no arms straight out, no stiff standing pose in the air?
@@ -97,8 +101,8 @@ Too small to judge: `tools/ult/ult.sh <id> watch --frames=-142,-30,2` saves thos
 
 ## Step 5. Fix, then film again
 
-A `no`, or a wrong picture: find it in [failures](references/failures.md). Change the card row it names (or the clip), run
-`card`, `wire`, `watch`. Fix everything you saw in one round before you film again.
+A `no`, or a wrong picture: do what its fix line says; no fix line: look in [failures](references/failures.md).
+Change the card row, run `card`, `body` (only if an A row changed), `wire`, `watch`. Fix everything you saw in one round before you film again.
 While you fix, film only the shots you changed: `watch --shots=3,4`. The last film must be a whole one, without `--shots`.
 At most **four rounds**. Still wrong: stop and report the picture and the row.
 A round made it worse: undo your last change to the card.

@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""tools/ult/ult.sh <id> card|camera|wire|watch|unwire [--card <file>] [--dry-run]
+"""tools/ult/ult.sh <id> card|body|camera|wire|watch|unwire [<card>] [--dry-run]
 
 One ultimate, from its shot card (pipeline/<id>/forms/<Name>.form.md, KIND: ultimate) to the real battle. How to fill
 a card: .claude/skills/animate-ultimate/references/card.md. Every number behind a word of the card is in shots.json.
 
   card    checks all rows; every FAIL line says how to fix it. Also writes the card for the body clip
-          (pipeline/<id>/work/ult/<Name>.form.md, slow motion taken out) that tools/anim/move.sh reads
+          (pipeline/<id>/work/ult/<Name>.form.md, slow motion taken out)
+  body    makes the body clip from the A rows: plans it, builds and checks it, saves it, names it in the skin.
+          Stops at the first thing that needs a decision, with one STOP line. Running it again goes on from there
   camera  writes content/presentation/camera/moves/<id>_ult.tres and names it in camera_rig.tres
   wire    camera + timeline + effect schedule + skin lines. Running it twice changes nothing
   unwire  puts back what was there before the first wire
   watch   plays it in an invisible battle at 60 pictures a second, prints ANSWER lines, writes the picture strip
-Exit code: 0 done, 1 a FAIL or a no, 2 could not run.
+Exit code: 0 done, 1 a FAIL, a STOP or a no, 2 could not run, 3 WAIT memory (body: wait a minute, same command again).
 """
 import argparse
 import glob
@@ -18,18 +20,22 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "anim"))
+import body  # noqa: E402
 import check_form  # noqa: E402
+import move  # noqa: E402
 import plan_move  # noqa: E402
 import wire_move as wm  # noqa: E402
 
 ROOT = wm.ROOT
 with open(os.path.join(HERE, "shots.json"), encoding="utf-8") as f:
     TABLE = json.load(f)
+RIMS = {"orange": "1, 0.55, 0.22", "white": "0.85, 0.92, 1", "blue": "0.4, 0.65, 1", "red": "1, 0.25, 0.2"}    # W `stage dark, rim=white`
 SHOTS, MOVES, EASES, PLACES, LIM = (TABLE[k] for k in ("shots", "moves", "eases", "places", "limits"))
 ANCHORS = {"ACTOR": 0, "TARGET": 1, "TARGETS_CENTRE": 2, "ENEMIES_CENTRE": 3, "PARTY_CENTRE": 4}
 OWN = "SBXN"           # rows only an ultimate has
@@ -132,8 +138,11 @@ def on_game_clock(card):
 
 def body_card(card):
     """The card as tools/anim/move.sh reads it: normal rows only, on the game's clock."""
-    head = "\n".join("%s: %s" % kv for kv in card.head.items())
+    clock = game_clock(card.rows)
+    head = "\n".join("%s: %s" % (k, re.sub(r"\((-?\d+)\)", lambda m: "(%d)" % round(clock(int(m[1]))), v) if k == "WEAPON" else v) for k, v in card.head.items())
     rows = on_game_clock(card)
+    for r in rows["A"]:     # frames named in the text of a pose: "snaps at -396"
+        r[4:] = [re.sub(r"\b(at|on|by) (-?\d+)\b(?! ?(?:degrees|cm|m\b|%))", lambda m: "%s %d" % (m[1], round(clock(int(m[2])))), x) for x in r[4:]]
     lines = form_lines(rows)
     return "Written by tools/ult/ult.sh from %s. Do not edit.\n\n```form\n%s\n%s\n```\n" % (os.path.basename(card.path), head, "\n".join(lines))
 
@@ -431,6 +440,12 @@ def check(card):
     for line in check_form.check(plain):
         if line.startswith("FAIL"):
             out.append("FAIL  " + line[5:])
+    if not out:     # slow motion takes frames away from a walk: the same metres are faster on the game's clock
+        back = {round(game_clock(rows)(int(r[0]))): r[0] for r in rows["G"]}
+        for line in check_form.check(body_card(card)):
+            if line.startswith("FAIL G "):
+                out.append("FAIL  %s Fix: fewer metres between these two G rows, or more time." % re.sub(
+                    r"G (-?\d+)>(-?\d+):", lambda m: "G %s>%s, without the slow motion:" % (back.get(int(m[1]), m[1]), back.get(int(m[2]), m[2])), line[5:]))
     if card.head.get("KIND") != "ultimate":
         bad("KIND", "is not ultimate", "write `KIND: ultimate`")
     if rows["M"]:
@@ -472,6 +487,9 @@ def check(card):
         most = L["tilt_asked"] if card.excused("tilt") else L["tilt"]
         if abs(s["tilt"]) > most:
             bad(at, "tilt %g" % s["tilt"], "at most %g degrees" % most, "tilt")
+        if "from_head" in s["flags"] and not SHOTS[s["shot"]].get("from_head") and not {"height", "look_height"} <= set(s["more"]):
+            bad(at, "from_head counts the camera's height from the head, and %s counts it from the floor: the picture would be above the head" % s["shot"],
+                "take from_head out, or write height= and look_height= too, counted from the head (-0.3 is the chest)")
         least = SHOTS[s["shot"]].get("tall")
         if least and "not_seen" not in s["hero"] and s["more"].get("size", least) < least:
             bad(at, "size=%g: she would be a speck, %s needs %g of the picture's height" % (s["more"]["size"], s["shot"], least), "leave size= out, or size=%g or more" % least, "hero size")
@@ -518,6 +536,9 @@ def check(card):
     slow = [r for r in rows["T"] if ends(r[0]) and ends(r[0])[0] < 0 and re.match(r"0?\.\d", r[1])]
     if len(slow) > L["slow_parts"]:
         bad("T rows", "%d slow parts before the hit" % len(slow), "one", "slow motion")
+    if big and big[0][6].isdigit() and int(big[0][6]) and any(c > 0 for c in cuts):
+        bad("C 0", "a freeze of %s frames holds the bodies, not the camera: after the cut at %d the hero is still where he struck" % (big[0][6], min(c for c in cuts if c > 0)),
+            "write freeze 0; the slow part before the hit does its work, and the game shows its drawing all the same")
     if big and re.search("IMPACT_DRAWING", big[0][7]) and re.search(r"\bflash\b", big[0][7]):
         bad("C 0", "a flash and an impact drawing", "one of the two", "flash or drawing")
 
@@ -569,6 +590,9 @@ def check(card):
         elif r[3] == "between_hands" and max(sizes) > L["in_hands_m"]:
             bad(where, "%g m between the hands hides her body and face" % max(sizes), "at most %g m; let it grow after it has flown to above_enemies" % L["in_hands_m"], "prop size")
     for r in rows["W"]:
+        rim = re.search(r"\brim=(\S+)", r[1]) if is_dark(r) else None
+        if rim and rim[1].strip(",") not in RIMS:
+            bad("W %s" % r[0], "there is no edge light '%s'" % rim[1], "one of: %s" % ", ".join(RIMS))
         found = set_states(r)
         if not found:
             continue
@@ -610,7 +634,7 @@ def check(card):
         elif "/" not in path:
             out.append("WARN  B %s: names no file, so nobody can check it" % r[0])
     if not clip_ready(card):
-        out.append("WARN  body clip: custom/%s is not saved yet. Until then the hero plays the old clip (grey version). Make it with tools/anim/move.sh and the file named below" % card.name)
+        out.append("WARN  body clip: custom/%s is not saved yet. Until then the hero plays the old clip (grey version). Make it: tools/ult/ult.sh %s body" % (card.name, card.cid))
     if not any(x.startswith("FAIL") for x in out):       # the game's own limits for a body's path; the whole way, forward and aside together
         far = wm.limits()
         for line in (x for c in build(card)["cues"] if c["kind"] == "path" for x in c["path"]):
@@ -643,7 +667,12 @@ def build(card):
 
     # the dark, the camera, the clip
     dark = next((r for r in raw["W"] if is_dark(r)), None)
+    late = dark is not None and ends(dark[0])[0] > first     # it begins in daylight: the bars hide all the same
+    if late:
+        cue(start, "hud", name="hide")
     if dark:
+        if late:        # hands the bars to the takeover: shown and hidden again within one picture, and back when the move is over
+            cue(t(ends(dark[0])[0]), "hud", name="show")
         cue(t(ends(dark[0])[0]), "takeover")
         cue(t(ends(dark[0])[1]), "lights_up")
     else:
@@ -818,15 +847,25 @@ def rig_without(text, name, path):
     return drop_line(text, path)
 
 
-def takeover_files(cid):
-    """The hero's own dark, made once from Alice's (skin keeps its colour, warm edge from behind); after that they belong
-    to whoever tunes the look."""
+def dark_look(words, text):
+    """`stage dark, brightness=2 rim=white` -> the text of the light file: how much of the arena is left to see, the colour of the edge light"""
+    bright, rim = re.search(r"\bbrightness=(\d+(?:\.\d+)?)", words), re.search(r"\brim=(\w+)", words)
+    if bright:
+        text = re.sub(r"^((?:ambient|sky|key)_energy) = (\S+)", lambda m: "%s = %s" % (m[1], wm.num(round(float(m[2]) * float(bright[1]), 3))), text, flags=re.M)
+    if rim:
+        text = re.sub(r"^rim_color = .*", "rim_color = Color(%s, 1)" % RIMS[rim[1]], text, flags=re.M)
+    return text
+
+
+def takeover_files(cid, words=""):
+    """The hero's own dark, made once from Alice's (skin keeps its colour, warm edge from behind) with the words of the `stage dark`
+    row; after that they belong to whoever tunes the look."""
     look, light = "content/presentation/%s_ultimate_takeover.tres" % cid, "content/lighting/%s_ultimate.tres" % cid
     made = {}
     for path, source in ((light, "content/lighting/alice_ultimate.tres"), (look, "content/presentation/alice_ultimate_takeover.tres")):
         if not wm.exists(path):
             text = re.sub(r' uid="[^"]+"', "", wm.read(source)).replace("alice_ultimate", cid + "_ultimate")
-            made[path] = re.sub(r"^face_cutin = .*\n", "", text, flags=re.M)
+            made[path] = re.sub(r"^face_cutin = .*\n", "", dark_look(words, text) if path == light else text, flags=re.M)
     return look, made
 
 
@@ -865,9 +904,18 @@ def do_card(card):
         return 1
     path = "pipeline/%s/work/ult/%s.form.md" % (card.cid, card.name)
     wm.put(path, body_card(card))
-    print("BODY  for the clip: tools/anim/move.sh %s find %s" % (card.cid, path))
-    print("PASS  the card is ready. Next: tools/ult/ult.sh %s wire" % card.cid)
+    print("PASS  the card is ready. Next: tools/ult/ult.sh %s %s" % (card.cid, "wire" if clip_ready(card) else "body"))
     return 0
+
+
+def do_body(card, dry, fresh):
+    faults = [x for x in check(card) if x.startswith("FAIL")]
+    if faults:
+        print("\n".join(faults))
+        raise body.Decide("the card has %d faults. Fix: follow the Fix of each line above, then run `card` until it says PASS" % len(faults))
+    if not os.path.isfile(os.path.join(ROOT, "assets/characters", card.cid, card.cid + "_model.tscn")):
+        raise body.Decide("%s has no model in the game. Next: stop and report \"needs import\"" % card.cid)
+    return body.body(card, body_card(card), dry, fresh, lambda: clip_ready(card))
 
 
 def do_camera(card, dry):
@@ -901,7 +949,7 @@ def do_wire(card, dry):
         new = wm.dict_set(new, "move_anims", move, values["move_anims"])
     extra = camera_files(card)
     if any(c["kind"] == "takeover" for c in plan["cues"]):
-        look, made = takeover_files(cid)
+        look, made = takeover_files(cid, next((r[1] for r in card.rows["W"] if is_dark(r)), ""))
         extra.update(made)
         if not re.search(r"^ultimate_takeover = ", new, re.M):
             new, ident = add_line(new, look, "ult_takeover")
@@ -942,9 +990,11 @@ def do_unwire(cid, dry):
 def main(argv=None):
     p = argparse.ArgumentParser(prog="tools/ult/ult.sh", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("id")
-    p.add_argument("command", choices=("card", "camera", "wire", "watch", "unwire"))
-    p.add_argument("--card", help="the card, when the hero has more than one")
-    p.add_argument("--dry-run", action="store_true", help="camera, wire, unwire: say what would change")
+    p.add_argument("command", choices=("card", "body", "camera", "wire", "watch", "unwire"))
+    p.add_argument("path", nargs="?", help="the card, when the hero has more than one")
+    p.add_argument("--card", help="the same, written as an option")
+    p.add_argument("--fresh", action="store_true", help="body: plan again over files changed by hand (a copy of the old ones is kept)")
+    p.add_argument("--dry-run", action="store_true", help="body, camera, wire, unwire: say what would change, write nothing into the game")
     p.add_argument("--shots", help="watch: only these shots, like 3,4: much faster, and only their questions are asked")
     p.add_argument("--frames", help="watch: only a large picture of these card frames, like -142,0,12")
     a = p.parse_args(argv)
@@ -953,11 +1003,19 @@ def main(argv=None):
             raise Stop("no hero '%s': there is no %s" % (a.id, skin_path(a.id)))
         if a.command == "unwire":
             return do_unwire(a.id, a.dry_run)
-        card = find_card(a.id, a.card)
+        card = find_card(a.id, a.card or a.path)
         if a.command == "watch":
             import watch_ult
             return watch_ult.watch(card, a.frames, a.shots)
+        if a.command == "body":
+            return do_body(card, a.dry_run, a.fresh)
         return do_card(card) if a.command == "card" else do_camera(card, a.dry_run) if a.command == "camera" else do_wire(card, a.dry_run)
+    except body.Decide as e:
+        print("STOP  %s: %s." % (a.command, str(e).rstrip(".")))
+        return 1
+    except (move.Stop, subprocess.TimeoutExpired) as e:
+        print(move.stop_line(a.command, e))
+        return 3 if isinstance(e, move.WaitMemory) else 2
     except (Stop, OSError) as e:
         print("FAIL  %s: %s" % (a.command, e))
         return 2

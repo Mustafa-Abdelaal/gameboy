@@ -20,9 +20,9 @@ the hit until every new thing has its [time to be seen](speed.md). Keep his orde
 
 | Row | Fields | What `wire` makes of it |
 |---|---|---|
-| A, hero's body | frames, verb, leading part, way, stance, lean, feet, speed, pose sentence, source clip | checked against the clip |
+| A, hero's body | frames, verb, leading part, way, stance, lean, feet, speed, pose sentence, source clip | `body` makes the clip from it |
 | E, enemy's body | frames, verb, sentence | brace, look up, knocked down, get up |
-| C, contact | frame, what touches, where, hit, gap, level, freeze, effect, sound | hit, shake, freeze, flash |
+| C, contact | frame, what touches, where, hit, gap, level, freeze, effect, sound | hit, shake, freeze, flash. Level `L1` (tap) to `L4` (the one biggest hit, at frame 0) |
 | G, places in metres | frame, hero forward, enemy forward, enemy height, hero height | both paths |
 | F, face | frames, expression, eyes on, head | her face |
 | H, hands | frames, right, left | nothing: the clip does it |
@@ -41,15 +41,19 @@ In the hands 0.6 m at most (0.3 when seen from below), or it hides her. Give one
 **E**: `crushed` = pressed under the thing that lands on them, gone until the next row, which must throw them. `fly | ... 9 m left, tumbling 2 turns` = they
 turn over in the air and go to that side of the picture (seen from behind the hero). `notice` = they look up at the hero, `notice | look=<prop or part of the set>` = at that thing, like `look=Seal`. Rows for the same thing
 that follow each other are one long look. `fly`, `skid`, `recover` after the hit.
+`tumble` = they come down, hit the floor and bounce. `lie` = they lie still on the floor. `recover` = they get up; it is the last row.
 
-**W**: two kinds. `W | -246>68 | stage dark, obsidian and slate | rim light` darkens the arena and hides the bars; at its end the
-real arena snaps back. `W | -142>68 | set storybook | unfold -142>-100, idle -100>-26, shatter 2>68` plays a set: name, then its
+**W**: two kinds. `W | -246>68 | stage dark, obsidian and slate | rim light` darkens the arena and hides the bars (from the first frame of the card, also when the dark starts later); at its end the
+real arena snaps back. Two words may follow: `brightness=2.5` (how much of the arena stays visible, 1 = Alice's) and `rim=orange`, `white`, `blue` or `red` (the light on the hero's edge).
+They count when `wire` makes the light file the first time; after that change the numbers in that file. `W | -142>68 | set storybook | unfold -142>-100, idle -100>-26, shatter 2>68` plays a set: name, then its
 states with frames. `card` lists the sets and states that exist. The set can also bring the thing that hits (a seal as wide as the
-stage): its state `fall` must end on frame 0. `W | 0>24 | jolt | the stamp` makes the whole arena jump; add `strong` for the big one.
+stage): its state `fall` must end on frame 0. `W | 0>24 | jolt | the stamp` makes the whole arena jump; a note that begins with `strong` (`strong: the whole floor jumps`) is the big one.
 
 **A**: a shot longer than the longest verb is split: `gesture` (60 at most), then `hold` with the next seconds of the same clip.
+The last field is the clip and its seconds, `ual2/Sword_Regular_Combo 1.48-1.60`: that clip plays, no other. Look at its pictures before you name it; a name or number tells you nothing:
+`tools/anim/sheet.sh assets/characters/<id>/<id>_model.tscn assets/characters/<id>/<id>_imported.res <Clip> <out.png> 8 side,three --from=1.4 --to=2.0`
 
-**T**: a fall belongs in the slow part; a slow part ending at -2 leaves the hero at most 0.5 m up. Run `find` on the copy `card` writes too: both must pass.
+**T**: a fall belongs in the slow part; a slow part ending at -2 leaves the hero at most 0.5 m up. `body --dry-run` must pass too.
 
 **V**: a row that ends on a cut ends there for good: its smoke is gone behind the cut and the move does not wait for it.
 
@@ -59,7 +63,7 @@ stage): its state `fall` must end on frame 0. `W | 0>24 | jolt | the stamp` make
 |---|---|
 | S, one shot | frames, `cut` or `runs on`, shot name `@` yaw, camera move and words, tilt, hero on screen, enemies on screen, what the viewer sees |
 | N, one sound | frame, sound name, what it is |
-| B, something needed | name, needed by (`grey`, `impact`, `effects`, `surroundings`, `sound`), path of the file |
+| B, something needed | name, needed by (`clip` = the body clip, `body` makes it; or `grey`, `impact`, `effects`, `surroundings`, `sound`), path of the file |
 | X, an exception | rule, the owner's words |
 
 - S rows cover the whole move without a hole. The last one is `game idle`: the game's own camera takes over.

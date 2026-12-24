@@ -1,0 +1,45 @@
+{
+ "_about": "How tools/ult/body.py builds the body of a hero who floats: pieces of one real floating clip, and the arm poses that lie over it. Measured on Alice's finished ultimate. Seconds are the clip's own; `blend` is the change into the piece.",
+ "source": "flame_reaver/Ani_Skill08",
+ "blend_out": 0.15,
+ "idle_from": 0.1,
+ "phases": {
+  "snap":    {"from": 0.9,   "to": 1.85, "speed": 1.0,  "blend": 0.3,  "arms": "snap",  "act": 1.637},
+  "lift":    {"from": 1.62,  "to": 2.5,  "speed": 0.85, "blend": 0.25},
+  "gather":  {"from": 0.75,  "to": 1.22, "speed": 0.85, "blend": 0.4,  "arms": "palms", "early": 0.1},
+  "press":   {"from": 1.22,  "to": 1.56, "speed": 0.85, "blend": 0.4,  "arms": "palms", "after_gather": 0},
+  "descend": {"from": 1.574, "to": 2.5,  "speed": 0.85, "blend": 0.45, "arms": "loose"}
+ },
+ "arms": {
+  "snap": {"length": 2.2, "loop": false, "hold_end": true, "interp": "eased", "side": "right", "base": "stance_relaxed",
+   "keys": {
+    "R_UpperArm": [[0, -36, -1, 30], [1.56, -36, -1, 30, "inout"], [1.637, -50, 0, 29, "in"], [1.95, -55, -5, 27, "out"], [2.2, -55, -5, 27, "inout"]],
+    "L_UpperArm": [[0, -6, 0, -14], [1.56, -6, 0, -14, "inout"], [1.95, -4, 0, 2, "inout"], [2.2, -4, 0, 2, "inout"]],
+    "R_LowerArm": [[0, -105, 17, 67], [1.56, -105, 17, 67, "inout"], [1.637, -87, 26, 50, "in"], [1.95, -91, 21, 53, "out"], [2.2, -91, 21, 53, "inout"]],
+    "L_LowerArm": [[0, -24, 0, 0], [1.56, -24, 0, 0, "inout"], [1.95, -18, 0, 0, "inout"], [2.2, -18, 0, 0, "inout"]],
+    "R_Hand": [[0, -22, -12, 29], [1.56, -22, -12, 29, "inout"], [1.637, -20, -6, 16, "in"], [1.95, -22, -10, 17, "out"], [2.2, -22, -10, 17, "inout"]],
+    "L_Hand": [[0, -8, 0, 0], [1.56, -8, 0, 0, "inout"], [1.95, -14, 0, 0, "inout"], [2.2, -14, 0, 0, "inout"]],
+    "R_hand_shape": [[0, "pinch"], [1.56, "pinch"], [1.637, "fist"], [2.2, "relaxed"]],
+    "L_hand_shape": [[0, "relaxed"], [2.2, "open"]]}},
+  "palms": {"length": 1.8, "loop": false, "hold_end": true, "interp": "eased", "side": "right", "base": "stance_relaxed",
+   "keys": {
+    "R_UpperArm": [[0, -21, 43, 31], [0.72, -21, 43, 31, "inout"], [0.98, -10, 47, 21, "inout"], [1.22, -21, 46, 27, "inout"], [1.4, 14, 66, 1, "in"], [1.75, 19, 67, -1, "out"]],
+    "L_UpperArm": [[0, -21, -50, -41], [0.72, -21, -50, -41, "inout"], [0.98, -10, -50, -26, "inout"], [1.22, -21, -49, -32, "inout"], [1.4, -21, -49, -32, "in"], [1.75, -21, -49, -32, "out"]],
+    "R_LowerArm": [[0, -30, 0, 4], [0.72, -30, 0, 4, "inout"], [0.98, -36, 3, 7, "inout"], [1.22, -30, 10, 7, "inout"], [1.4, -8, 50, -6, "in"], [1.75, -6, 49, -7, "out"]],
+    "L_LowerArm": [[0, -30, 0, -4], [0.72, -30, 0, -4, "inout"], [0.98, -36, -3, -7, "inout"], [1.22, -30, -10, -7, "inout"], [1.4, -30, -10, -7, "in"], [1.75, -30, -10, -7, "out"]],
+    "R_Hand": [[0, -19, -14, -12], [0.72, -19, -14, -12, "inout"], [0.98, -21, -15, -13, "inout"], [1.22, -13, -10, -11, "inout"], [1.4, 19, 14, -47, "in"], [1.75, 19, 14, -47, "out"]],
+    "L_Hand": [[0, -19, 14, 12], [0.72, -19, 14, 12, "inout"], [0.98, -21, 15, 13, "inout"], [1.22, -13, 10, 11, "inout"], [1.4, -13, 10, 11, "in"], [1.75, -13, 10, 11, "out"]],
+    "R_hand_shape": [[0, "cup"], [1.22, "cup"], [1.4, "flat"]],
+    "L_hand_shape": [[0, "cup"], [1.4, "cup"]]}},
+  "loose": {"length": 2.0, "loop": false, "hold_end": true, "interp": "eased", "side": "right", "base": "stance_relaxed",
+   "keys": {
+    "R_UpperArm": [[0, -10, 0, 34], [1.0, -6, 0, 46, "inout"], [2.0, -4, 0, 50, "inout"]],
+    "L_UpperArm": [[0, -6, 0, -30], [1.0, -4, 0, -42, "inout"], [2.0, -4, 0, -48, "inout"]],
+    "R_LowerArm": [[0, -26, 0, 0], [1.0, -18, 0, 0, "inout"], [2.0, -14, 0, 0, "inout"]],
+    "L_LowerArm": [[0, -20, 0, 0], [1.0, -14, 0, 0, "inout"], [2.0, -12, 0, 0, "inout"]],
+    "R_Hand": [[0, -10, 0, 0], [2.0, -6, 0, 0, "inout"]],
+    "L_Hand": [[0, -8, 0, 0], [2.0, -6, 0, 0, "inout"]],
+    "R_hand_shape": [[0, "relaxed"]],
+    "L_hand_shape": [[0, "relaxed"]]}}
+ }
+}

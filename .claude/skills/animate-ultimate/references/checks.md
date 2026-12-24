@@ -68,8 +68,8 @@ It cannot see: a stiff or ugly pose, a plain back of a wall, a wrong colour, a p
 | Check | Command |
 |---|---|
 | all game data | `tools/godot.sh headless --script res://tools/validate_content.gd` |
-| the body clip | `tools/anim/move.sh <id> try ...` |
-| the commands themselves | `python3 -I tools/ult/_test/test_ult.py` (only after changing them) |
+| the body clip | `tools/ult/ult.sh <id> body` |
+| the commands themselves | `python3 -I tools/ult/_test/test_ult.py` and `test_body.py` (only after changing them) |
 | whole project | `tools/verify.sh`: 11 to 14 minutes. The coordinator runs it, not you |
 
 The line `COST` under the answers is not a question: it names the frame with the most draw calls (things the graphics card draws one after another). Alice's finale has 163 at its heaviest, when the real arena is back while the pieces still fall.

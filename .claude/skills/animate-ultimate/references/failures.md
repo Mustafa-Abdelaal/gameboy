@@ -1,6 +1,7 @@
 # What goes wrong, and the fix
 
-Opened by step 5. Change the **card** (or the clip), then `card`, `wire`, `watch`. No row fits: stop and report.
+Opened by step 5. A fix line that says what to change comes first: do it as written. No fix line and no row here: stop and report.
+Change the **card**, then `card`, `body` (only if an A row changed), `wire`, `watch`.
 "Report" = the card's writer or a stronger model must decide.
 
 ## The commands
@@ -9,7 +10,7 @@ Opened by step 5. Change the **card** (or the clip), then `card`, `wire`, `watch
 |---|---|
 | `there is no card` | the file is not in `pipeline/<id>/forms/`, or has no `KIND: ultimate` line |
 | `card` prints FAIL | the line itself says the fix |
-| `NOTE GREY VERSION` | the clip is not saved: step 2, then `wire` again |
+| `NOTE GREY VERSION` | the clip is not saved: `body`, then `wire` again |
 | `watch` was too slow and gave up | another heavy program was running; wait for it, try once more, then report |
 | Godot crashes at the start | run the same command once more |
 
@@ -20,7 +21,7 @@ Opened by step 5. Change the **card** (or the clip), then `card`, `wire`, `watch
 | hero or enemies not where the card says | is the place in the S row right? Then `size=` smaller (camera further away), or another yaw: report which |
 | "she is big enough" says no | `size=` as the fix line says. PAST_ENEMIES: also her place in the `G` rows (7 m forward, 3.4 m high) |
 | hands or feet cut off | `size=` 15% smaller |
-| hero leaves the picture while rising | add `from_head` or `follow` after the camera move |
+| hero leaves the picture while rising | add `follow` after the camera move |
 | hero and enemies on the wrong sides | yaw must be 0 to 180 |
 | a jump inside a shot | that shot says `runs on` with `still`: needs `travel`, or it must be a `cut` |
 | cut looks like a hiccup | the two shots are too alike: report |
@@ -32,10 +33,10 @@ Opened by step 5. Change the **card** (or the clip), then `card`, `wire`, `watch
 | You see | Fix |
 |---|---|
 | a standing pose hanging in the air | [floating](floating.md) |
-| hand or sleeve before the face | lower the upper arms in the hand recipe, `try` and `keep` again |
-| pop when the clip changes | the join list in `.claude/skills/animate-moves/references/joining.md` |
+| hand or sleeve before the face | report the A row and the picture |
+| pop when the clip changes | report the two A rows |
 | she just appears on the floor | let the shot before end later, so the last 20 frames of the fall are seen |
-| clip and card drift apart | the clip is not as long as the BODY card says: `try` prints both lengths |
+| clip and card drift apart | run `body` again (its line `PASS  length` names both), then `wire` |
 
 ## Light on her
 

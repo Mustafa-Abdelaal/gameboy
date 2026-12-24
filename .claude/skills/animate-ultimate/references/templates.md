@@ -90,7 +90,7 @@ Copy the rows from Alice's card and change names, words and views.
 4. 80 frames, `runs on`, `SET:<whole> | travel, stand=44`: back and up to everything with everybody in it. The picture people remember.
 
 **CHARGE (1.5 to 2 s)**
-1. 50 frames, `HALF@150 | still, from_head`: she hardly moves; the small thing appears between her hands. H and A: one quiet gesture.
+1. 50 frames, `HALF@150 | still`: she hardly moves; the small thing appears between her hands. H and A: one quiet gesture.
 2. 40 to 50 frames, `SET:<charge> | travel`: the same thing grows to the size of the stage. The world feeds it: lights go out, pieces lift
    (D rows: hair and cloth up), the enemies look up (`notice | look=`). Sounds climb.
 3. 24 to 38 frames, `SET:<held>`: silence. She is small before it. One palm goes down. No N row, no V row starts here.

@@ -323,6 +323,52 @@ class Sizes(unittest.TestCase):
         self.assertIn("up_left", [e["direction"] for e in ult.build(self.card("up_left"))["entries"]])
 
 
+class DarkThatStartsLater(unittest.TestCase):
+    """Gintoki's light goes out in the second shot"""
+    def setUp(self):
+        self.path = os.path.join(REPO, "pipeline/gintoki/forms/Gintoki_Ultimate_WhiteDemon.form.md")
+        with open(self.path, encoding="utf-8") as f:
+            self.text = f.read()
+
+    def card(self, old="", new=""):
+        self.assertIn(old, self.text)
+        return ult.Card("gintoki", self.path, self.text.replace(old, new, 1) if old else self.text)
+
+    def test_the_bars_are_gone_from_the_first_frame_until_the_dark_takes_over(self):
+        cues = ult.build(self.card())["cues"]
+        bars = [c for c in cues if c["kind"] in ("hud", "takeover")]
+        self.assertEqual([c.get("name", c["kind"]) for c in bars], ["hide", "show", "takeover"])
+        self.assertEqual(bars[0]["frame"], cues[0]["frame"])
+        self.assertEqual(bars[1]["frame"], bars[2]["frame"])
+        # the opening plays all of these before the blow: one behind frame 0 would hold the blow back
+        self.assertTrue(all(c["scope"] == ult.MOVE and c["frame"] < 0 for c in bars))
+
+    def test_a_dark_from_the_first_frame_needs_no_extra_cue(self):
+        self.assertEqual([c for c in ult.build(swap("", ""))["cues"] if c["kind"] == "hud"], [])
+
+    def test_an_edge_light_nobody_knows(self):
+        self.assertEqual(faults(self.card()), [])
+        self.assertTrue(any("no edge light 'pink'" in x for x in faults(self.card("rim=white", "rim=pink"))))
+
+    def test_from_head_over_a_height_counted_from_the_floor(self):
+        self.assertTrue(any("above the head" in x for x in faults(self.card("HALF@150 | still", "HALF@150 | still, from_head"))))
+
+    def test_a_freeze_would_leave_the_hero_behind_at_the_next_cut(self):
+        said = faults(self.card("| L4 | 0 |", "| L4 | 16 |"))
+        self.assertEqual(len(said), 1)
+        self.assertIn("write freeze 0", said[0])
+
+    def test_a_fall_too_fast_without_the_slow_motion(self):
+        said = faults(self.card("G | -38  | 10.0 | 11.5 | 0.0 | 2.8", "G | -38  | 10.0 | 11.5 | 0.0 | 3.2"))
+        self.assertEqual(len(said), 1)
+        self.assertIn("G -38>-4, without the slow motion", said[0])
+
+    def test_the_words_change_the_light_and_nothing_else(self):
+        light = "sky_energy = 0.1\nrim_color = Color(1, 0.5, 0.2, 1)\nrim_energy = 3.0\n"
+        self.assertEqual(ult.dark_look("stage dark", light), light)
+        self.assertEqual(ult.dark_look("stage dark, brightness=2 rim=blue", light), "sky_energy = 0.2\nrim_color = Color(0.4, 0.65, 1, 1)\nrim_energy = 3.0\n")
+
+
 class PartOfTheFilm(unittest.TestCase):
     def test_crushed_and_left_lying_asks_no_question_about_a_throw(self):
         card = ult.Card("alice", CARD, re.sub(r"(?m)^(E \|[^|]*\| )(fly|launch|tumble) ", r"\1lie ", TEXT))

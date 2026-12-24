@@ -16,7 +16,7 @@ For looking things up. `tools/ult/ult.sh <id> wire` writes all of it; nobody edi
   a colour or strength of light may be changed by hand, if the card or the owner gives it.
 - The numbers behind the words (shot sizes, eases, limits) stand in `tools/ult/shots.json`.
 - The first `wire` keeps the old state in `pipeline/<id>/work/before_wire/ultimate/`. `unwire` needs that folder.
-- Until the clip `custom/<Name>` is saved, the hero plays her old clips. Run `wire` again after `move.sh keep`.
+- Until the clip `custom/<Name>` is saved, the hero plays her old clips. Run `wire` again after `body`.
 - Cue frames are 30 a second and count the game's own time; the card (and `contact+28` of an effect) counts 60 a second. The command converts.
 - More than one hit in `content/moves/<id>_ultimate.tres`: everything is timed from the first one, the later numbers pop up right
   after it, and the flash belongs to the last.

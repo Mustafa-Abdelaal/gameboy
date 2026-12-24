@@ -21,7 +21,8 @@ on the right in every shot ("the line" between them is never crossed).
 
 ## The shots
 
-Before `FACE`, `EYES` or `HALF`, look at one picture of the hero's head: helmet, mask, goggles or hair over the eyes? Report it, build no face shot.
+Before `FACE`, `EYES` or `HALF`, look at one picture of the hero's head. Helmet, mask, goggles or hair over the eyes: no such shot, report it.
+Free eyes but **a face that cannot move**: allowed when something else in the shot changes (the light, a hand, where he looks), `FACE` and `EYES` for 54 frames at most, `HALF` for 90. F rows only `neutral` and `cold`.
 The card names a shot and a yaw, like `FACE@160`; the commands know the rest (`tools/ult/shots.json` holds the numbers below).
 `size` = how many screen heights a body fills. **hero at least** = the share of the picture's height she must fill: `card` and
 `watch` check it. `yaw` is the usual one; without `@` it is taken.
@@ -92,7 +93,7 @@ Words that may follow, in any order:
 
 | Word | Meaning |
 |---|---|
-| `from_head` | height counts from her head and the camera rises with her |
+| `from_head` | height counts from her head and the camera rises with her. On a shot whose row in the table above does not say from_head, write `height=` and `look_height=` too, counted from the head (-0.3 = chest) |
 | `follow` | keeps up with her body wherever it goes |
 | `follow=R_hand` (or `L_hand hips body`, or a prop of the card like `follow=seal`) | keeps up with that part or thing |
 | `look=seal` | the camera stays where it is and only turns to watch it |
