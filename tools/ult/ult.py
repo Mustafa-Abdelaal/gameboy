@@ -539,7 +539,7 @@ def check(card):
         bad("T rows", "%d slow parts before the hit" % len(slow), "one", "slow motion")
     if big and big[0][6].isdigit() and int(big[0][6]) and any(c > 0 for c in cuts):
         bad("C 0", "a freeze of %s frames holds the bodies, not the camera: after the cut at %d the hero is still where he struck" % (big[0][6], min(c for c in cuts if c > 0)),
-            "write freeze 0; the slow part before the hit does its work, and the game shows its drawing all the same")
+            "write freeze 0; the slow part before the hit does its work, and a drawing still shows if the row says IMPACT_DRAWING")
     if big and re.search("IMPACT_DRAWING", big[0][7]) and re.search(r"\bflash\b", big[0][7]):
         bad("C 0", "a flash and an impact drawing", "one of the two", "flash or drawing")
 
@@ -717,6 +717,9 @@ def build(card):
     cue(0, "shake", FIRST, tier=hit["shake"])
     if re.search(r"\bflash\b", main[7]):
         cue(0, "finisher", LAST, name=hit["finisher"])
+    no_drawing = "IMPACT_DRAWING" not in main[7]
+    if no_drawing:
+        notes.append("No IMPACT_DRAWING on the main hit: the game shows no drawing")
     sounds["move_hit_sounds"], said = wm.pick_sound(wm.HIT_SOUNDS, main[8], "hit_heavy")
     for r in raw["N"]:
         f = t(int(r[0]))
@@ -813,7 +816,7 @@ def build(card):
     beats = [(r[1], wm.half(wm.span(r)[0]) - start, wm.half(wm.span(r)[1]) - start) for r in rows["A"]]
     beats = [(n, max(a, 0), b) for n, a, b in beats if b > max(a, 0)]
     order = sorted(range(len(cues)), key=lambda n: (cues[n]["frame"], n))
-    return dict(cues=[cues[n] for n in order], entries=entries, contact=-start, gap=hit["gap"], beats=beats, sounds=sounds, notes=notes)
+    return dict(cues=[cues[n] for n in order], entries=entries, contact=-start, gap=hit["gap"], beats=beats, sounds=sounds, notes=notes, no_drawing=no_drawing)
 
 
 def cue_frame(line):
@@ -940,7 +943,8 @@ def do_wire(card, dry):
     move, skin = cid + "_ultimate", skin_path(cid)
     timeline, schedule = "content/presentation/timelines/%s.tres" % move, "content/presentation/fx_schedules/%s.tres" % move
     old = lambda p: wm.read(p) if wm.exists(p) else ""
-    text = wm.timeline_text(move, plan, old(timeline)).replace("\nbeats = Array", "\nhits_in_turn = true\nhits_in_rounds = true\nbeats = Array", 1)
+    ways = "\nhits_in_turn = true\nhits_in_rounds = true" + ("\nno_impact_drawing = true" if plan["no_drawing"] else "")
+    text = wm.timeline_text(move, plan, old(timeline)).replace("\nbeats = Array", ways + "\nbeats = Array", 1)
     files = {timeline: text}
     if plan["entries"]:
         files[schedule] = with_ends(wm.schedule_text(plan, old(schedule)), plan["entries"])

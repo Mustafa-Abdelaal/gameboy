@@ -13,7 +13,7 @@ SENTENCE: She snaps her fingers and a pop-up storybook builds itself around ever
 FEEL: whimsical, effortless overkill; calm hands, delighted face
 REFERENCE: the owner's text and his note of 2026-12-24; patterns "build a world", "charge", "force in steps"
 MUST_READ_AS: she builds a world; the world feeds one giant seal; one calm palm stamps it all shut
-MUST_NOT: strain; waving arms; a thing that bonks one head; impact drawing; lasting crater
+MUST_NOT: strain; waving arms; a thing that bonks one head; white-gold flash on the hit; lasting crater
 WEAPON: none
 COLOUR: crimson and gold on obsidian and slate; white-gold only at the snap and in the pillar
 S | -510>-430 | cut | FACE@160 | still, size=6.5 height=0.02 look_height=0.02 | 0 | middle | not seen | the name card goes first; then nothing new but her narrow eyes and the delighted grin before the book and its halo
@@ -54,7 +54,7 @@ E | 28>68 | fly | thrown high and straight at the camera by the burst, 8.7 m lef
 E | 68>82 | tumble | past the lens and down
 E | 82>98 | skid | scrape over the dark floor
 E | 98>150 | recover | back to their places, behind the camera
-C | 0 | seal | body | hit | 0.00 | L4 | 0 | the stamp: dark and heavy, no white-out | stamp, long low tail
+C | 0 | seal | body | hit | 0.00 | L4 | 0 | IMPACT_DRAWING for a moment, then the stamp: dark and heavy | stamp, long low tail
 G | -510 | 0.0 | 6.3 | 0.0 | 0.0
 G | -392 | 0.0 | 6.3 | 0.0 | 0.0
 G | -340 | 0.0 | 6.3 | 0.0 | 1.5

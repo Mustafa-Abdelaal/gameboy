@@ -23,7 +23,7 @@ pieces that tilt up. Frames are 60 a second after contact. H = body height. Stre
 | -20 to 0 | dark swell behind the hero; the light is low | the W row `stage dark` |
 | -6 | music and room sound drop | comes with `stage dark` |
 | 0 | shake, sound, damage number | the C row with level L4 |
-| 0 | **impact drawing or one white-gold flash, never both** | the word `flash` in the C row's effect field; without it the game shows the drawing |
+| 0 | **impact drawing or one white-gold flash, never both** | the C row's effect field: `IMPACT_DRAWING` = the drawing, `flash` = the flash, neither = neither |
 | 0 to 16 | both bodies frozen, **effects keep moving**; only when no cut follows the hit | the C row's freeze field |
 | 0 | blast | V row `blast, <palette>, XL` |
 | 2, 6, 10 | rings, thin, thinning as they grow | V row `shock_floor` |
@@ -35,7 +35,7 @@ pieces that tilt up. Frames are 60 a second after contact. H = body height. Stre
 | 30 on | embers ride the air, the last thing to go | V row `ember_drift`; behind the last cut `lens_cinders` |
 | 60 to 70 | the real arena snaps back | the end of the `stage dark` row |
 
-A freeze holds the bodies, not the camera. When a cut follows the hit, write freeze 0 (`card` asks for it) and let the enemies fly at 0: the slow motion before the hit does its work, and the game shows its drawing all the same.
+A freeze holds the bodies, not the camera. When a cut follows the hit, write freeze 0 (`card` asks for it) and let the enemies fly at 0: the slow motion before the hit does its work, and the drawing shows too if the row asks for it.
 
 **The flash** is one fixed, soft, white-gold flash. The flash limiter (it protects players with epilepsy) has the last word
 and stays as it is; if it refuses the flash, report it. Never change its file.

@@ -25,6 +25,9 @@ extends Resource
 ## together, `fallback_hit_gap_frames` after the round before, instead of one after the other. The attack
 ## clip is not played again for a later round, and a hit's cues do not hold up the next target.
 @export var hits_in_rounds: bool
+## No hit of this move gets the black and white impact drawing, not on its crit, kill or last hit of an ultimate
+## (a `white_gold` finisher still flashes). tools/ult/ult.py writes it when the card's main hit does not ask.
+@export var no_impact_drawing: bool
 ## Enemy turns: the attacker's clip is warped so its hit marks land on this sheet's frames (contact_frame,
 ## then every fallback_hit_gap_frames), however long the clip is. See CuePlayer.fit_keys.
 @export var fit_clip: bool
@@ -216,6 +219,8 @@ func _validate_bodies(out: PackedStringArray) -> void:
 					out.append("%s: unknown finisher '%s' (known: %s)" % [where, cue.name, ", ".join(TimelineCue.FINISHERS)])
 				if cue.frame != 0 or cue.scope != TimelineCue.Scope.LAST_HIT or not hits_in_turn:
 					out.append("%s: a finisher is the last hit of a hero's ultimate: frame 0, scope LAST_HIT, in a timeline with hits_in_turn" % where)
+	if no_impact_drawing and (drawings > 0 or cues.any(func(c: TimelineCue) -> bool: return c != null and c.kind == &"finisher" and c.name == &"impact")):
+		out.append("no_impact_drawing is on, but a cue asks for the drawing (impact, or finisher impact): keep one of the two")
 	if drawings > 1:
 		out.append("has %d impact cues: a move shows one drawing" % drawings)
 	if finishers > 1:

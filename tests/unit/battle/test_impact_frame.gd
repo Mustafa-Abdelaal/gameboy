@@ -143,6 +143,31 @@ func test_the_battle_shows_it_for_the_right_events() -> void:
 	assert_bool(battle._impact.is_showing()).override_failure_message("fast autoplay").is_false()
 
 
+## A timeline with `no_impact_drawing` shows none, even on a crit that kills.
+func test_a_timeline_can_say_no_drawing() -> void:
+	var battle := _battle()
+	var ev := _hit(battle, MoveData.Kind.HEAVY, 0, true, 0)
+	var tl := MoveTimeline.new()
+	tl.no_impact_drawing = true
+	battle._cues._tl = tl
+	battle._cues._gen = battle._generation
+	battle._cues._action = BattleEvent.new(BattleEvent.Type.DAMAGE_DEALT)
+	battle._cues._action.source = ev.source
+	battle._cues._action.move = ev.move
+	assert_bool(battle._cues.handles(ev)).is_true()
+	battle._impact_frame(ev)
+	assert_bool(battle._impact.is_showing()).is_false()
+	assert_bool(battle._wants_impact(ev)).override_failure_message("no screen flash in its place").is_true()
+	tl.no_impact_drawing = false
+	battle._impact_frame(ev)
+	assert_bool(battle._impact.is_showing()).is_true()
+	var cue := TimelineCue.new()
+	cue.kind = &"impact"
+	tl.cues = [cue]
+	tl.no_impact_drawing = true
+	assert_str(", ".join(tl.validate())).contains("no_impact_drawing")
+
+
 ## The path of a hit without a move timeline (enemies, ultimates, supporters).
 func test_a_hit_without_a_timeline_shows_it() -> void:
 	var battle := _battle()

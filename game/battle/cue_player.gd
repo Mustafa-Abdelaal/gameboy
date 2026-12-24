@@ -960,6 +960,11 @@ func finisher(ev: BattleEvent) -> StringName:
 	return _tl.finisher() if handles(ev) else &""
 
 
+## True when the move `ev` belongs to says it has no impact drawing.
+func no_drawing(ev: BattleEvent) -> bool:
+	return handles(ev) and _tl.no_impact_drawing
+
+
 ## True when the move `ev` belongs to has its impact drawing in an `impact` cue.
 func has_impact_cue(ev: BattleEvent) -> bool:
 	return handles(ev) and _has_impact()

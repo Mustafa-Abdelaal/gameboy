@@ -1955,7 +1955,8 @@ func _impact_frame(ev: BattleEvent) -> void:
 		fx.finisher_flash()
 		FlashLimiter.keep_room(false)
 		return
-	_impact.play(config.feedback, views.values(), at / get_viewport().get_visible_rect().size, finisher)
+	if not _cues.no_drawing(ev):  # the hit still counts as one that wants it: no screen flash in its place
+		_impact.play(config.feedback, views.values(), at / get_viewport().get_visible_rect().size, finisher)
 	if finisher:
 		FlashLimiter.keep_room(false)
 

@@ -22,7 +22,7 @@ the hit until every new thing has its [time to be seen](speed.md). Keep his orde
 |---|---|---|
 | A, hero's body | frames, verb, leading part, way, stance, lean, feet, speed, pose sentence, source clip | `body` makes the clip from it |
 | E, enemy's body | frames, verb, sentence | brace, look up, knocked down, get up |
-| C, contact | frame, what touches, where, hit, gap, level, freeze, effect, sound | hit, shake, freeze, flash. Level `L1` (tap) to `L4` (the one biggest hit, at frame 0) |
+| C, contact | frame, what touches, where, hit, gap, level, freeze, effect, sound | hit, shake, freeze, flash, impact drawing (only if the effect field says `IMPACT_DRAWING`). Level `L1` (tap) to `L4` (the one biggest hit, at frame 0) |
 | G, places in metres | frame, hero forward, enemy forward, enemy height, hero height | both paths |
 | F, face | frames, expression, eyes on, head | her face |
 | H, hands | frames, right, left | nothing: the clip does it |

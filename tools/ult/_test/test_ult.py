@@ -246,6 +246,13 @@ class Wire(unittest.TestCase):
             blast = f.read().split('preset = &"mega_blast"')[1].split("[")[0]
         self.assertIn('on = &"hero"\noffset = Vector3(1, 0.5, -2)', blast)
 
+    def test_the_drawing_is_off_unless_the_main_hit_asks_for_it(self):
+        path = os.path.join(self.root, "content/presentation/timelines/alice_ultimate.tres")
+        for card, off in ((ult.Card("alice", CARD), 0), (swap("IMPACT_DRAWING for a moment, then ", ""), 1)):
+            quiet(ult.do_wire, card, False)
+            with open(path, encoding="utf-8") as f:
+                self.assertEqual(f.read().count("\nno_impact_drawing = true\n"), off)
+
     def test_looks_at_one_thing_become_one_long_look(self):
         quiet(ult.do_wire, ult.Card("alice", CARD), False)
         with open(os.path.join(self.root, "content/presentation/timelines/alice_ultimate.tres"), encoding="utf-8") as f:
