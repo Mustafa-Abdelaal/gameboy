@@ -1,0 +1,11 @@
+{"parts": [
+  {"clip": "imported/Ani_StandBy", "to": 0.13, "blend": 0.2},
+  {"clip": "imported/Shared_hsr_male_Run", "from": 0.193, "to": 0.77, "speed": 0.96, "blend": 0.117},
+  {"clip": "imported/Shared_hsr_male_RunStop_R", "from": 0.117, "to": 0.3, "floor": true, "blend": 0.25},
+  {"clip": "imported/Ani_Skill01", "from": 0.099, "to": 0.297, "speed": 0.85, "at_home": true, "blend": 0.1},
+  {"clip": "imported/Ani_Skill01", "from": 0.299, "to": 0.41, "speed": 0.35, "at_home": true, "blend": 0},
+  {"clip": "imported/Ani_Skill01", "from": 0.427, "to": 0.51, "at_home": true, "blend": 0},
+  {"clip": "imported/Ani_Skill01", "from": 0.527, "to": 0.71, "at_home": true, "blend": 0},
+  {"clip": "imported/Ani_Skill01", "from": 0.716, "to": 0.885, "speed": 0.35, "at_home": true, "blend": 0.4},
+  {"clip": "imported/Ani_StandBy", "to": 0.33}
+]}

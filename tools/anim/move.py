@@ -7,7 +7,7 @@
                                               (--pick 2=3: for beat 2 use clip 3; --pick 2=recipe; --force: write over)
   move.sh <id> try <Name> --moment <moment>   check and picture it; writes only in pipeline/<id>/work/
   move.sh <id> keep <Name>                    put the tried clip into the character's library
-  move.sh <id> bring <hero>/<Clip>            copy another hero's clip onto this body, as `find` asks
+  move.sh <id> bring <hero>/<Clip> [more]     copy other heroes' clips onto this body, as `find` asks (all in one command)
   move.sh <id> reindex                        let `find` know the clips this character has kept
 
 <Name> is pipeline/<id>/recipes/<Name>.json (a recipe) or <Name>.move.json (parts joined together).
@@ -26,6 +26,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import camera_pick  # noqa: E402
 import check_form  # noqa: E402
+import clip_tags  # noqa: E402
 import find_clip  # noqa: E402
 import index_own  # noqa: E402
 import lint_recipe  # noqa: E402
@@ -34,10 +35,11 @@ import move_look  # noqa: E402
 import plan_move  # noqa: E402
 import wire_move  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
 MIN_FREE_MB = 2000
 MOVE_KEYS = {"parts", "blend", "loop", "hold_end"}
-PART_KEYS = {"clip", "from", "to", "speed", "hold", "blend", "swap", "drift", "legs", "wave", "floor"}
+PART_KEYS = {"clip", "from", "to", "speed", "hold", "blend", "swap", "drift", "legs", "arms", "wave", "floor", "weapons", "at_home"}
 LIBRARIES = {"imported": "_imported.res", "custom": "_anims.res"}    # what comes before the / in a part's clip
 # QA message -> what to do about it
 QA_FIXES = (
@@ -125,6 +127,10 @@ def load_move(cid, name):
             recipes[p["clip"]] = path
         if "legs" in p and (p["clip"] not in recipes or p["legs"].split("/")[0] not in LIBRARIES):
             raise Stop('"legs" on part %r. Fix: only a recipe part takes "legs", and it is written imported/<idle clip>.' % p["clip"])
+        if "arms" in p:
+            if p["clip"] in recipes or not recipe_path(cid, p["arms"]):
+                raise Stop('"arms" on part %r. Fix: only a real clip takes "arms", and it names a recipe such as Arms_Back.' % p["clip"])
+            recipes[p["arms"]] = recipe_path(cid, p["arms"])
     files += sorted(recipes.values())
     for kind, end in LIBRARIES.items():
         if any(c.startswith(kind + "/") for p in parts for c in (p["clip"], p.get("legs", ""))):
@@ -173,7 +179,7 @@ def build(cid, name, move, recipes, work, problems):
         if code != 0 or not os.path.exists(parts_lib):
             tail = [x for x in out.splitlines() if x.startswith(("build_library", "ERROR", "usage"))]
             raise Stop("the build failed: %s" % " | ".join(tail[:4] or out.splitlines()[-4:]))
-    spec = {"name": name, "loop": move.get("loop", False), "drift_speed": find_clip.LIMITS["join"]["drift_speed"], "flow": find_clip.LIMITS["body"]["flow"], "parts": []}
+    spec = {"name": name, "loop": move.get("loop", False), "drift_speed": find_clip.LIMITS["join"]["drift_speed"], "flow": find_clip.LIMITS["body"]["flow"], "home_most": find_clip.LIMITS["travel"]["home_most_m"], "home_lift": find_clip.LIMITS["travel"]["home_from_m"], "parts": []}
     if "blend" in move:
         spec["blend"] = move["blend"]
     for p in move["parts"]:
@@ -184,6 +190,8 @@ def build(cid, name, move, recipes, work, problems):
         if "legs" in p:
             kind, part["legs"] = p["legs"].split("/", 1)
             part["legs_lib"] = "res://assets/characters/%s/%s%s" % (cid, cid, LIBRARIES[kind])
+        if "arms" in p:
+            part.update(arms_lib=res(parts_lib), arms_sway=find_clip.LIMITS["travel"]["arms"]["sway"])
         spec["parts"].append(part)
     spec_file = os.path.join(work, "spec.json")
     with open(spec_file, "w") as f:
@@ -284,6 +292,10 @@ def battle_camera(cid, name, where):
     run = next((c for c in cues if c["kind"] == '&"travel"'), None)
     if run:
         out.append("--cam-dash=%.3f,%.3f,%s" % (sec(int(run.get("frame", 0))), sec(0), run.get("distance", "0")))
+    elif rows["G"]:    # frame, hero x, enemy x, enemy height, hero height
+        out.append("--cam-path=" + ";".join("%.3f,%g,%g" % (where.sec(int(g[0])), float(g[1]), float(g[4]) if len(g) > 4 else 0) for g in rows["G"]))
+        if any(float(g[1]) for g in rows["G"]):    # a hero who goes to the enemy: the two stand as far apart as the form says
+            out.append("--cam-enemy=%g" % float(rows["G"][0][2]))
     tall = body_height(cid)
     return out + (["--cam-height=%g" % tall] if tall else []), words
 
@@ -372,9 +384,10 @@ def do_form(cid, command, path, picks, force):
 
 def bring_name(cid, clip):
     """The name another hero's clip gets on this body. Stop when it cannot or need not be brought."""
-    if clip not in {e["id"] for e in find_clip.load_index()} or clip.split("/")[0] == cid:
+    e = next((e for e in find_clip.load_index() if e["id"] == clip), None)
+    if e is None or clip.split("/")[0] == cid and not clip_tags.raw(e):
         raise Stop("%s is not a clip of another hero that `find` knows. Copy the name from `find`, like hero/Clip." % (clip or "(no name)"))
-    if not find_clip.has_library(clip):
+    if not clip_tags.can_fetch(e):
         raise Stop("%s is not in the project, only its numbers are." % clip)
     name = find_clip.brought_name(clip)
     path = os.path.join(ROOT, "pipeline", cid, "clips.json")
@@ -383,29 +396,87 @@ def bring_name(cid, clip):
     return name
 
 
-def do_bring(cid, clip):
-    name = bring_name(cid, clip)
-    hero, source = clip.split("/", 1)
-    folder = "res://assets/characters/%s/%s" % (hero, hero)
-    glb = "pipeline/%s/work/shared/%s__%s.glb" % (cid, hero, source)
-    full = os.path.join(ROOT, glb)
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-    if os.path.exists(full):
-        os.remove(full)
+def fetch_jobs(cid, names):
+    """names: {hero/Clip: its new name}. -> (clips Godot must first write out of a library, the import jobs): one import job for every source file.
+    A Star Rail export is turned into one .glb per hero here, without Godot."""
+    entries = {e["id"]: e for e in find_clip.load_index()}
+    exports, jobs, raws = [], [], {}
+    shared = "pipeline/%s/work/shared" % cid
+    os.makedirs(os.path.join(ROOT, shared), exist_ok=True)
+    for clip, name in names.items():
+        hero, source = clip.split("/", 1)
+        src = clip_tags.source(clip) if clip_tags.raw(entries[clip]) else {}
+        if src.get("kind") in ("unity", "glb"):
+            raws.setdefault(hero, []).append((source, name, bool(entries[clip].get("cycle"))))
+            continue
+        body = src.get("hero", hero)    # whose body the clip is on
+        glb = "%s/%s__%s.glb" % (shared, hero, re.sub(r"\W+", "_", source))
+        model = "res://assets/characters/%s/%s" % (body, body)
+        exports.append({"model": model + "_model.tscn", "lib": "res://" + src["library"] if src else model + "_imported.res", "clip": source, "out": "res://" + glb})
+        jobs.append({"character": cid, "file": "res://" + glb, "source_label": glb, "source_profile": body, "clips": [{"anim": source, "name": name}]})
+    for hero, clips in raws.items():
+        src = clip_tags.SOURCES["sources"][hero]
+        glb, files = src["rig"], {}
+        for path in clip_tags.raw_files(src):
+            files.setdefault(clip_tags.name_of(path, src), path)
+        if src["kind"] == "unity":
+            glb = "%s/%s__%s.glb" % (shared, hero, "_".join(re.sub(r"\W+", "_", c[0]) for c in clips)[:80])
+            lost = [c[0] for c in clips if c[0] not in files]
+            if lost:
+                raise Stop("%s: the export has no %s any more." % (hero, ", ".join(lost)))
+            p = subprocess.run([sys.executable, "-I", os.path.join(HERE, "unity_anim_to_glb.py"), os.path.join(ROOT, src["rig"]), os.path.join(ROOT, glb),
+                                *[files[c[0]] for c in clips], "--fps", "60", "--strip-prefix", src.get("strip", clip_tags.PREFIX)], capture_output=True, text=True)
+            if p.returncode or not os.path.isfile(os.path.join(ROOT, glb)):
+                raise Stop("%s: the export could not be read: %s" % (hero, " | ".join((p.stdout + p.stderr).splitlines()[-3:])))
+        profile = src.get("profile", hero)
+        jobs.append(dict({"character": cid, "file": "res://" + glb, "source_label": glb, "bonemap": "res://" + src["bonemap"],
+                          "clips": [dict({"anim": full_name(src, c[0]), "name": c[1]}, **({"loop": True, "no_root_motion": True} if c[2] else {})) for c in clips]},
+                         **({"source_profile": profile} if os.path.isfile(os.path.join(ROOT, "content/body_profiles", profile + ".tres")) else {})))
+    return exports, [dict(j, fit_body=True, fingers=True, library="imported") for j in jobs]
+
+
+def full_name(src, clip):
+    """The clip's name inside its own file. Only a .glb still has the hero's prefix on it."""
+    if src["kind"] == "unity" or "strip" not in src:
+        return clip
+    with open(os.path.join(ROOT, src["rig"]), "rb") as f:
+        size = int.from_bytes(f.read(16)[12:16], "little")
+        f.read(4)
+        inside = [a.get("name", "") for a in json.loads(f.read(size))["animations"]]
+    return next((n for n in inside if re.sub(src["strip"], "", n) == clip), clip)
+
+
+def do_bring(cid, clips):
+    names = {c: bring_name(cid, c) for c in clips or [""]}
+    exports, jobs = fetch_jobs(cid, names)
+    work = os.path.join(ROOT, "pipeline", cid, "work", "shared")
+    lists = {k: os.path.join(work, k + ".json") for k in ("exports", "imports", "report")}
+    for path in [lists["report"]] + [os.path.join(ROOT, e["out"][6:]) for e in exports]:
+        if os.path.exists(path):
+            os.remove(path)
+    for key, rows in (("exports", exports), ("imports", {"jobs": jobs})):
+        with open(lists[key], "w") as f:
+            json.dump(rows, f)
+    out = ""
+    if exports:
+        check_memory()
+        _, out = godot("export_clip.gd", "--jobs=" + res(lists["exports"]))
+        lost = [e["clip"] for e in exports if not os.path.exists(os.path.join(ROOT, e["out"][6:]))]
+        if lost:
+            raise Stop("%s could not be written to a file: %s" % (", ".join(lost), " | ".join(out.splitlines()[-3:])))
     check_memory()
-    code, out = godot("export_clip.gd", "--model=%s_model.tscn" % folder, "--lib=%s_imported.res" % folder, "--clip=" + source, "--out=res://" + glb)
-    if code or not os.path.exists(full):
-        raise Stop("%s could not be written to a file: %s" % (clip, " | ".join(out.splitlines()[-3:])))
-    check_memory()
-    p = subprocess.run([os.path.join(ROOT, "tools/anim/import_clip.sh"), cid, glb, "--name", name, "--fit-body", "--fingers", "--source-profile", hero],
-                       cwd=ROOT, capture_output=True, text=True, errors="replace", timeout=600)
-    if p.returncode or name not in find_clip.own_clips(cid)[1]:
-        raise Stop("%s did not go onto this body: %s" % (clip, " | ".join((p.stdout + p.stderr).splitlines()[-3:])))
-    try:
-        do_reindex(cid)
-    except Stop as e:    # only the kept clips: `find` already knows the new one
-        print("NOTE  reindex: %s" % e)
-    print("BROUGHT imported/%s" % name)
+    _, out = godot("import_clips_batch.gd", "--spec=" + res(lists["imports"]), "--report=" + res(lists["report"]))
+    done = {r["name"] for r in read_json(lists["report"])["results"] if r["ok"]} if os.path.isfile(lists["report"]) else set()
+    done &= find_clip.own_clips(cid)[1]
+    for clip, name in names.items():
+        if name in done:
+            print("BROUGHT imported/%s" % name)
+    lost = [clip for clip, name in names.items() if name not in done]
+    if lost:
+        said = [x for x in out.splitlines() if x.startswith("import_clip")] or out.splitlines()
+        raise Stop("%s did not go onto this body: %s" % (", ".join(lost), " | ".join(said[-3:])))
+    if not os.path.isfile(os.path.join(ROOT, "tools/anim/bodies/%s.json" % cid)):
+        do_measure(cid)
     return 0
 
 
@@ -421,8 +492,10 @@ def do_measure(cid):
 
 def do_reindex(cid):
     lib = os.path.join(ROOT, "assets/characters", cid, cid + "_anims.res")
-    if not os.path.isfile(lib):
-        raise Stop("%s has no kept clips yet." % cid)
+    if not os.path.isfile(lib):    # nothing kept yet, but `plan` still needs the body
+        do_measure(cid)
+        print("%s has no kept clips yet. Its body is measured, so `plan` can fit gestures to it." % cid)
+        return 0
     check_memory()
     work = os.path.join(ROOT, "pipeline", cid, "work")
     os.makedirs(work, exist_ok=True)
@@ -461,8 +534,10 @@ def where_of(cid, name, spans):
     return move_checks.Where(spans, find_clip.beats(rows)), [int(c[0]) for c in rows["C"]]
 
 
-def do_try(cid, name, moment, work):
+def do_try(cid, name, moment, work, said=None):
     began = time.time()
+    if form_kind(cid, name) == "buff":    # whatever was typed: a buff must never end up in the slot of the hero's light
+        said = "buff"
     stamp = os.path.join(work, "passed.json")
     if os.path.exists(stamp):
         os.remove(stamp)
@@ -510,9 +585,16 @@ def do_try(cid, name, moment, work):
         print("  the hand    %.2f-%.2f: %s" % (hand[1], hand[2], close))
     if ok:
         with open(stamp, "w") as f:
-            json.dump({"moment": moment, "files": files, "mark": mark, "lib": fingerprint([lib])}, f)
+            json.dump({"moment": "buff" if said == "buff" else moment, "files": files, "mark": mark, "lib": fingerprint([lib])}, f)
         print("If the pictures look right: tools/anim/move.sh %s keep %s" % (cid, name))
     return 0 if ok else 1
+
+
+def form_kind(cid, name):
+    """The KIND of the move's form, or None for a move without one."""
+    if not os.path.isfile(os.path.join(ROOT, "pipeline", cid, "forms", name + ".form.md")):
+        return None
+    return load_form(cid, name)[0].get("KIND")
 
 
 def hit_note(cid, name):
@@ -562,6 +644,9 @@ def do_keep(cid, name, work):
     print("To let `find` offer it for later moves: tools/anim/move.sh %s reindex" % cid)
     clip = '&"custom/%s"' % name
     moment = lint_recipe.ALIASES.get(s["moment"], s["moment"])
+    if moment == "buff" or form_kind(cid, name) == "buff":
+        print("Saved in %s. The game has no slot for a buff on an ally yet. Change NOTHING in content/skins: %s_light stays as it is." % (into, cid))
+        return 0
     print("Saved in %s. To make the game play it, edit content/skins/%s_default.tres (change only these lines):" % (into, cid))
     if moment in ("basic", "light", "heavy", "ultimate"):
         print('  inside move_anims = { ... }:  &"%s_%s": [%s]   (add the line if it is not there)' % (cid, moment, clip))
@@ -584,13 +669,16 @@ def main(argv=None):
     p.add_argument("id")
     p.add_argument("command", choices=("form", "find", "plan", "try", "keep", "bring", "reindex"))
     p.add_argument("name", nargs="?", default="")
-    p.add_argument("--moment", help=", ".join(lint_recipe.MOMENTS) + "; followup counts as light")
+    p.add_argument("more", nargs="*", default=[], help="bring: more clips")
+    p.add_argument("--moment", help=", ".join(lint_recipe.MOMENTS) + "; followup counts as light, buff (on an ally) is checked like light")
     p.add_argument("--pick", action="append", default=[], metavar="BEAT=CLIP")
     p.add_argument("--force", action="store_true")
     a = p.parse_args(argv)
     try:
         if not re.fullmatch(r"[a-z0-9_]+", a.id):
             raise Stop("id is lower case letters, numbers, _.")
+        if a.more and a.command != "bring":
+            raise Stop("%s takes one name." % a.command)
         if a.command in ("form", "find", "plan"):
             if not a.name:
                 raise Stop("%s needs the form: pipeline/%s/forms/<Name>.form.md" % (a.command, a.id))
@@ -603,17 +691,17 @@ def main(argv=None):
         if not os.path.isfile(os.path.join(ROOT, "assets/characters", a.id, a.id + "_model.tscn")):
             raise Stop("no assets/characters/%s/%s_model.tscn: the character has not been imported." % (a.id, a.id))
         if a.command == "bring":
-            return do_bring(a.id, a.name)
+            return do_bring(a.id, [x for x in [a.name] + a.more if x])
         if a.command == "reindex":
             return do_reindex(a.id)
         work = os.path.join(ROOT, "pipeline", a.id, "work", "try", a.name)
         os.makedirs(work, exist_ok=True)
         if a.command == "keep":
             return do_keep(a.id, a.name, work)
-        moment = "light" if a.moment == "followup" else lint_recipe.ALIASES.get(a.moment, a.moment)
+        moment = "light" if a.moment in ("followup", "buff") else lint_recipe.ALIASES.get(a.moment, a.moment)
         if moment not in lint_recipe.MOMENTS:
-            raise Stop("try needs --moment, one of: %s" % ", ".join(lint_recipe.MOMENTS))
-        return do_try(a.id, a.name, moment, work)
+            raise Stop("try needs --moment, one of: %s, buff" % ", ".join(lint_recipe.MOMENTS))
+        return do_try(a.id, a.name, moment, work, a.moment)
     except (Stop, subprocess.TimeoutExpired) as e:
         print("FAILED %s" % e if a.command == "bring" else "FAIL  %s: %s" % (a.name or a.command, e))
         return 2

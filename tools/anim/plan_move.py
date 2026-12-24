@@ -12,6 +12,7 @@ import re
 import camera_pick
 import find_clip as fc
 import gesture_words
+import travel
 
 J = fc.LIMITS["join"]
 F = 60.0
@@ -21,11 +22,67 @@ class CannotPlan(Exception):
     pass
 
 
+def arms_of(beat):
+    """The recipe that holds the arms while the legs run or crouch, when the words ask for it ("both arms straight back"), or None."""
+    if beat["verb"] in travel.ON_FOOT or beat["verb"] in ("gather", "wait"):
+        return next((name for name, words in travel.LIMITS["arms"].items() if name != "sway" and re.search(words, beat["pose"], re.I)), None)
+
+
+def leaves(e):
+    """True for a clip that walks or flies away from its own spot; the form's path says where the hero goes, not the clip."""
+    return bool(e) and (abs(e["travel"]) > travel.LIMITS["home_from_m"] or bool(e["air"]))
+
+
+PLACES = (("right_hand", r"\b(in|to) the right hand|\bboth hands"), ("left_hand", r"\b(in|to) the left hand"), ("hip", r"\b(at|on|to) the hip\b|\bhip\b"))
+
+
+def weapon_places(cid, weapon):
+    """The form's WEAPON line -> {weapon: [(frame or None, place)]} for the weapons that lie in one place; one that is drawn from its
+    sheath is left to the clips. "none" keeps every weapon at its own place."""
+    path = os.path.join(fc.ROOT, "pipeline", cid, "weapons.json")
+    if not os.path.exists(path):
+        return {}
+    cfg = json.load(open(path, encoding="utf-8"))
+    if re.match(r"\s*none\b", weapon, re.I):
+        return {w: [(None, cfg["default"])] for w in cfg["weapons"]}
+    out = {}
+    for text in weapon.split(";"):
+        w = next((w for w in cfg["weapons"] if re.search(r"\b%s\b" % w, text, re.I)), None)
+        if not w or re.search(r"\b(drawn|draws?|finger|sheathed|sheathes)\b", text, re.I):
+            continue
+        keys = []
+        for step in text.split(">"):
+            place = next((p for p, words in PLACES if p in cfg["places"] and re.search(words, step, re.I)), None)
+            at = re.search(r"\((-?\+?\d+)\)", step)
+            if place and (at or not keys):
+                if at and not keys:
+                    keys.append((None, cfg["default"]))    # before the first change it is where it always is
+                keys.append((int(at.group(1)) if at else None, place))
+        if keys:
+            out[w] = keys
+    return out
+
+
+def mark_weapons(parts, table, places, beats):
+    """"weapons": where each weapon is during a part. Every change after the first needs its frame in the WEAPON line."""
+    first = beats[0]["a"]
+    for part, row in zip(parts, table):
+        if "legs" in part or not part["clip"].startswith(("imported/", "custom/")):
+            continue
+        now, where = first + (row[1] + row[2] / 2) * F, {}
+        for w, keys in places.items():
+            for f, place in keys:
+                if f is None or now >= f:
+                    where[w] = place
+        if where:
+            part["weapons"] = where
+
+
 def segments(rows, cid, picks, weapon, name, entries=None):
     """The form as a list of pieces to play -> (segments, notes). picks: {group number: candidate number or "recipe"}"""
     idle, segs, notes, stops = fc.idle_clip(cid), [], [], []
     hidden, recipes = 0, 0
-    found = fc.answers(rows, cid, entries)
+    found = fc.answers(rows, cid, entries, weapon)
     if set(picks) - set(range(1, len(found) + 1)):
         raise CannotPlan("--pick names beat number %s; the form has 1 to %d (see find)" % (max(picks), len(found)))
     for n, g in enumerate(found, 1):
@@ -61,8 +118,8 @@ def segments(rows, cid, picks, weapon, name, entries=None):
             clip = c["clip"] or "imported/" + fc.brought_name(c["source"])
             if not c["clip"]:
                 notes.append("%s plays %s, which this hero does not have yet. BEFORE try:\n    %s" % (label, c["id"], "\n    ".join(fc.bring(cid, c["source"]))))
-            new = [{"clip": clip, "from": p["from"], "to": p["to"], "speed": p["speed"], "n": p["beat"]["n"], "kind": p["beat"]["verb"],
-                    "label": p["beat"]["label"], "short": max(0, p["short"])} for p in c["pieces"]]
+            new = [{"clip": clip, "from": p["from"], "to": p["to"], "speed": p["speed"], "n": p.get("n", p["beat"]["n"]), "kind": p["beat"]["verb"],
+                    "label": p["beat"]["label"], "short": max(0, p["short"]), "wrap": p.get("wrap", False), "arms": arms_of(p["beat"]), "home": "steps" not in p and p["beat"]["verb"] != "step" and leaves(c["entry"])} for p in c["pieces"]]
         new[0]["hidden"] = hidden
         hidden = 0
         segs += new
@@ -82,6 +139,8 @@ def blend_frames(prev, seg):
     n = seg["n"]
     if seg.get("hidden"):
         return seg["hidden"]
+    if seg.get("wrap"):    # the loop starts again: its last picture is its first
+        return J["same_clip_frames"]
     if seg["from"] is not None and prev["clip"] == seg["clip"] and prev.get("to") is not None and abs(prev["to"] - seg["from"]) < 0.002:
         return J["same_clip_frames"]
     if seg.get("landing"):
@@ -110,8 +169,12 @@ def join(segs):
             b["borrowed"] = max(0, min(J["cold_borrow"], a["n"] - J["cold_keep"]))
             a["n"] -= b["borrowed"]
             b["n"] += b["borrowed"]
+    for a, b in zip(segs, segs[1:]):    # the next beat goes on in the same clip a moment before or after: play straight on, a change would freeze the body
+        if a.get("to") is not None and b["from"] is not None and a["clip"] == b["clip"] and not b.get("hidden") and not b.get("wrap") and 0.002 <= abs(b["from"] - a["to"]) <= J["same_clip_gap_s"]:
+            b["to"] += max(0, a["to"] - b["from"])
+            b["from"] = a["to"]
     clock, carry, last = 0, 0, None    # clock and carry in frames
-    for s in segs:
+    for i, s in enumerate(segs):
         hidden = s.get("hidden", 0)
         n = s["n"] + hidden + carry
         b = blend_frames(last, s) if last else 0
@@ -122,6 +185,10 @@ def join(segs):
             gap = min(s["short"], max(0, J["stretch_blend_frames"] - b))
             b += gap
         play = n - b - (s["short"] - gap)
+        after = segs[i + 1] if i + 1 < len(segs) else {}
+        if play < J["loop_piece_least"] and after.get("wrap") and not s.get("wrap") and s["n"] > 1:    # the tail of a loop is over before the change into it: change into its start
+            carry, after["wrap"], after["landing"] = n, False, 1
+            continue
         if play < 1:    # nothing left to show: the change into the next beat takes its time
             carry = n
             notes.append("%s: its clip has nothing to show here, so the next change covers it. Look at it, or pick another clip." % s["label"])
@@ -143,6 +210,10 @@ def join(segs):
                 part["speed"] = round(s["speed"], 2)
             if s["kind"] == "step":
                 part["floor"] = True
+            if s.get("home"):
+                part["at_home"] = True
+            if s.get("arms"):
+                part["arms"] = s["arms"]
             recorded = s["clip"].split("/")[1].startswith(fc.RECORDED)
             if not J["speed_low"] - 0.01 <= s["speed"] <= J["speed_high"] + 0.01 and s["kind"] not in fc.SLOW and not (s["kind"] == "strike" and recorded):
                 notes.append("%s: speed %.2f, outside %.2f to %.2f. Pick a longer or shorter piece if it looks odd." % (s["label"], s["speed"], J["speed_low"], J["speed_high"]))
@@ -257,7 +328,10 @@ def degrees(m, near=(0, 0, 0)):
 
 
 def bones_of(pose):
-    """A body pose as recipe values."""
+    """A body pose as recipe values. The back twists no further than a real one, and the chest turns no further than the neck can look back over."""
+    most = BODY["most"]
+    chest = max(-most["chest_turn"], min(most["chest_turn"], pose["chest_turn"]))
+    pose = dict(pose, chest_turn=chest, hips_turn=max(chest - most["twist"], min(chest + most["twist"], pose["hips_turn"])))
     y, z = pose["chest_turn"] - pose["hips_turn"], pose["chest_tilt"]
     give = BODY["knee_give"]
     down = max(pose["down"], 0) + give["still"] + give["side"] * pose["side"] ** 2 + give["fwd"] * pose["fwd"] ** 2
@@ -626,13 +700,18 @@ def plan(cid, name, head, rows, picks, force=False, entries=None):
     notes += more
     mark_swaps(parts, table, head["WEAPON"], fc.beats(rows))
     mark_wave(parts, fc.beats(rows))
+    mark_weapons(parts, table, weapon_places(cid, head["WEAPON"]), fc.beats(rows))
     folder = os.path.join(fc.ROOT, "pipeline", cid, "recipes")
-    os.makedirs(folder, exist_ok=True)
-    out, ok = [], True
+    out = []
     body = gesture_fit.load(cid)
     if not body:
         notes.append("%s is not measured, so hands may miss what they touch.  Fix: tools/anim/move.sh %s reindex" % (cid, cid))
     recipes, seen = recipes_of(segs, rows, head, body), []
+    missing = [(s, os.path.join(folder, s["clip"] + ".json")) for s, r in recipes if not r and not os.path.exists(os.path.join(folder, s["clip"] + ".json"))]
+    if missing:
+        return 1, ["FAIL  plan %s. Nothing was written." % name] + ["MISSING %s: gesture missing for %s. The recipe would last %.3f s." % (p, s["label"], s["length"]) for s, p in missing] + [
+            "Next: write that row with a gesture `form` knows, give it a clip instead (--pick <beat>=<clip number of find>), or stop and report it. Do not write the poses yourself."]
+    os.makedirs(folder, exist_ok=True)
     for s, r in recipes:
         path = os.path.join(folder, s["clip"] + ".json")
         if os.path.exists(path) and not force:
@@ -642,9 +721,7 @@ def plan(cid, name, head, rows, picks, force=False, entries=None):
             seen += face_lines(body, [(s, r)])
             out.append("WROTE  %s  (poses from the gesture library)" % path)
         else:
-            ok = ok and os.path.exists(path)
-            out.append("%s %s: gesture missing for %s. It must last %.3f s, start already in the gathered pose and have \"hold_end\": true"
-                       % ("KEPT  " if os.path.exists(path) else "MISSING", path, s["label"], s["length"]))
+            out.append("KEPT   %s: no gesture is known for %s, so the file that is there stays. It must last %.3f s" % (path, s["label"], s["length"]))
     path, text = os.path.join(folder, name + ".move.json"), move_text(parts)
     if os.path.exists(path) and not force and open(path, encoding="utf-8").read() != text:
         out += ["KEPT   %s was already there. The new plan is below, NOT written (the main session can replace the old one with --force)." % path, text.rstrip()]
@@ -663,8 +740,8 @@ def plan(cid, name, head, rows, picks, force=False, entries=None):
     if code:
         out.append("Needs game code, write these in the report:")
         out += ["  " + c for c in code]
-    out.append("Next: tools/anim/move.sh %s try %s --moment %s" % (cid, name, {"followup": "light"}.get(head["KIND"], head["KIND"])) if ok else "Next: stop and report the lines with MISSING (\"gesture missing\"). Do not write the poses yourself: the form needs other words, or the main session adds the pose.")
-    return 0 if ok else 1, out
+    out.append("Next: tools/anim/move.sh %s try %s --moment %s" % (cid, name, {"followup": "light"}.get(head["KIND"], head["KIND"])))
+    return 0, out
 
 
 import gesture_chain  # noqa: E402  (at the end: they use the pose tools above)

@@ -16,7 +16,7 @@ Do the steps in order. **Never invent a number**: copy it.
 - **Timeline**: the file that fires effects, sound and camera. **Skin**: `content/skins/<id>_default.tres`.
 - **Needs game code**: the game cannot do it yet. Report, go on.
 - `<id>` is the character's folder name. `<Name>` is the form's `MOVE:` line. `<moment>` is its `KIND:` line
-  (`followup` becomes `light`).
+  (`followup` becomes `light`; `buff` stays `buff`).
 
 An idle or victory pose without a form: follow [idle](references/idle.md) instead.
 
@@ -52,7 +52,7 @@ For each `A` row, use the **first** line of this table that is true:
 | The beat | Use |
 |---|---|
 | it is `ready`, `settle` or `home` | the skin's idle clip (`anim_idle` in the skin) |
-| it is `vanish` | no clip. Needs game code: report it |
+| it is `vanish` | no clip: `wire` hides the hero |
 | `find` says "a recipe" (last field has the word recipe, also next to a clip name) | step 3. No `--pick` needed |
 | it is `wait` or `hold` | the clip of the beat before it, played slowly (step 4) |
 | its last field names a clip | that clip |
@@ -62,12 +62,11 @@ For each `A` row, use the **first** line of this table that is true:
 | `NOTHING FITS`, and the lead is a hand or finger, or the verb is `cast`, and `WEAPON` is none | a recipe: step 3 |
 | `NOTHING FITS`, anything else | stop. Report the row and "no clip fits" |
 
-`find` prints `bring <clip>` under a clip this hero lacks. To use it, run that line once; it ends with `BROUGHT` or
-`FAILED`. `FAILED`, or a clip not found later: take the next one. None left: stop, report "needs import: <clip>".
+`find` prints `bring <clip>` under a clip this hero lacks. Bring all you need in **one** line:
+`tools/anim/move.sh <id> bring <clip> <clip> <clip>`. Each ends with `BROUGHT` or `FAILED`. `FAILED`: take the next
+one of `find`. None left: stop, report "needs import: <clip>".
 
-**A body that dodges, flies, falls, is launched or hides** (a name such as `H_LAUNCH_HIGH`, or feet
-`off_floor` or `hidden`): animate the hero's poses in place and report "needs game code: <name>", unless a
-page in `docs/animation/` says that name works. Names: [two-bodies](references/two-bodies.md).
+Clips only move the body. Where hero and enemy run, fly and hide comes from the form, and `wire` does it.
 
 ## Step 3. Only if a beat needs a recipe
 
@@ -88,7 +87,8 @@ New pick since? Copy the printed `parts` into the join file.
 Check each part of it. Change only what breaks a line:
 
 1. The first and last parts are the idle clip.
-2. `clip` is the one you picked in step 2. Recipe parts have no `speed`; keep `"legs"` and `"wave"`.
+2. `clip` is the one you picked in step 2. Recipe parts have no `speed`. Leave every other key `plan` wrote
+   (`legs`, `arms`, `weapons`, `at_home`...). A run is one clip twice: leave it.
 3. `speed` is 0.85 to 1.3. Two exceptions: a `wait` or `hold` part is 0.3 to 0.4, and the strike part of
    a recorded free clip (`Stock_`, `Mix_`) is 3 (2.5 to 4 allowed, untested).
 4. No `hold` value: a frozen body looks dead. Use the slow part of line 3.
@@ -145,7 +145,7 @@ tools/anim/move.sh <id> keep <Name>
 ```
 
 `keep` prints lines for the skin. **Put them in the skin now**, nothing else: without them
-the game never plays the clip.
+the game never plays the clip. A `buff` has no lines: leave the skin alone, skip `wire` and `watch`, report "buff: no slot yet".
 
 Then do what its `HIT TIME` line says:
 

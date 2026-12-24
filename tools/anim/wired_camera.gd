@@ -5,6 +5,8 @@ extends RefCounted
 ## Args: --cam-move=<name in the rig, empty = the resting view> --cam-times="release 14,hit 21,home 25"
 ##   --cam-start=<second of the clip in which the move starts>
 ##   --cam-dash=<from second>,<to second>,<share of the way, 0 = the battle's own>  a hero who runs to the enemy
+##   --cam-path="<second>,<metres to the enemy>,<metres up>;..."  a hero who goes the way of the form's G rows
+##   --cam-enemy=<metres>  how far the form puts the enemy (empty = as in the battle's data)
 
 const PRESENTATION := "res://content/presentation/battle_presentation.tres"
 const RATE := 60
@@ -18,7 +20,7 @@ static func poses(args: Dictionary, height: float, length: float) -> Array[Camer
 	var rig := config.camera_rig
 	var between := config.enemy_center - config.party_center
 	between.y = 0.0
-	var enemy := Vector3(0, 0, between.length())
+	var enemy := Vector3(0, 0, float(args.get("cam-enemy", between.length())))
 	var size := rig.size_scale(height)
 	var rest := rig.shot(CameraRig.IDLE_NAME)
 	var ctx := CameraDirector.Context.make(Vector3.ZERO, enemy)
@@ -45,6 +47,10 @@ static func poses(args: Dictionary, height: float, length: float) -> Array[Camer
 	if move != null:
 		back = start + (float(times[&"home"]) / move.fps if times.has(&"home") else move.duration())
 	var dash := String(args.get("cam-dash", "")).split_floats(",", false)
+	var path: Array[Vector3] = []  # second, metres to the enemy, metres up
+	for spot in String(args.get("cam-path", "")).split(";", false):
+		var v := spot.split_floats(",")
+		path.append(Vector3(v[0], v[1], v[2]))
 	var pose := home.copy()
 	var speed := CameraPose.make(Vector3.ZERO, Vector3.ZERO, 0.0, 0.0)
 	var from := home.copy()
@@ -71,8 +77,23 @@ static func poses(args: Dictionary, height: float, length: float) -> Array[Camer
 				gone = 1.0 - clampf((t - back) / maxf(config.lunge_return_duration, step), 0.0, 1.0)
 			seen.position -= enemy * share * gone
 			seen.look -= enemy * share * gone
+		elif not path.is_empty():
+			var at := _on_path(path, t)
+			seen.position -= at
+			seen.look -= at
 		out.append(seen)
 	return out
+
+
+## Where the hero is at a second: straight lines between the spots of the path.
+static func _on_path(path: Array[Vector3], t: float) -> Vector3:
+	var at := path[0]
+	for spot in path:
+		if spot.x > t:
+			at = at.lerp(spot, inverse_lerp(at.x, spot.x, t)) if spot.x > at.x else spot
+			break
+		at = spot
+	return Vector3(0.0, at.z, at.y)
 
 
 static func _point(kind: CameraKey.Anchor, enemy: Vector3) -> Vector3:

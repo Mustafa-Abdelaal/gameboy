@@ -395,7 +395,7 @@ def watch(cid, what, out=None):
             return 1
         name, kind = head["MOVE"], "light" if head["KIND"] == "followup" else head["KIND"]
         if kind not in KINDS:
-            raise move.Stop("watch is for basic, light, heavy and followup; an ultimate has its own camera.")
+            raise move.Stop("watch is for basic, light, heavy and followup; an ultimate has its own camera, and the game cannot play a buff on an ally yet.")
         code, wired = wire_move.wire(cid, what if what.endswith(".md") else "pipeline/%s/forms/%s.form.md" % (cid, what), dry=True)
         stale = lambda x: x.startswith("NOT WRITTEN") or x.startswith("DRY RUN, would change") and re.search("presentation/timelines|clip_marks", x)
         if code or any(stale(x) for x in wired):

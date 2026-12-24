@@ -389,6 +389,47 @@
       "redo": "tools/anim/import_clip.sh phainon \"reports/port_pack/phainon/anim_converted.glb\" --name Ani_TeamStandBy --library imported --loop --no-root-motion --bonemap res://reports/port_pack/phainon/Anim_converted_bonemap.json --anim Ani_TeamStandBy --fingers --fps 60.0 --no-clearance --exclude-bones skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_a_05_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_a_05_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,SkirtFL_a_00_JNT,SkirtFL_a_01_JNT,SkirtFL_b_00_JNT,SkirtFL_b_01_JNT,SkirtFR_a_00_JNT,SkirtFR_a_01_JNT,SkirtFR_b_00_JNT,SkirtFR_b_01_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtL_05_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,skirtR_05_JNT,RibbonL_a_00_JNT,RibbonL_a_01_JNT,RibbonL_a_02_JNT,RibbonL_a_03_JNT,RibbonL_b_00_JNT,RibbonL_b_01_JNT,RibbonL_b_02_JNT,RibbonL_b_03_JNT,RibbonL_c_00_JNT,RibbonL_c_01_JNT,RibbonR_a_00_JNT,RibbonR_a_01_JNT,RibbonR_a_02_JNT,RibbonR_a_03_JNT,RibbonR_a_04_JNT,RibbonR_a_05_JNT,RibbonR_b_00_JNT,RibbonR_b_01_JNT,RibbonR_b_02_JNT,RibbonR_b_03_JNT,RibbonR_c_00_JNT,RibbonR_c_01_JNT,RibbonBL_c_00_JNT,RibbonBL_c_01_JNT,RibbonBL_c_02_JNT,RibbonBL_a_00_JNT,RibbonBL_a_01_JNT,RibbonBL_a_02_JNT,RibbonBL_a_03_JNT,RibbonBL_a_04_JNT,RibbonBL_a_05_JNT,RibbonBL_d_01_JNT,RibbonBL_d_02_JNT,RibbonBL_d_03_JNT,RibbonBL_d_04_JNT,RibbonBL_d_05_JNT,RibbonBL_b_00_JNT,RibbonBL_b_01_JNT,RibbonBL_b_02_JNT,RibbonBL_b_03_JNT,RibbonBL_b_04_JNT,HairFM_00_JNT,HairFM_01_JNT,HairFM_02_JNT,HairFL_a_00_JNT,HairFL_a_01_JNT,HairFL_b_00_JNT,HairFL_b_01_JNT,HairL_a_00_JNT,HairL_a_01_JNT,HairL_a_02_JNT,HairBL_00a_00_JNT,HairBL_00a_01_JNT,HairL_b_00_JNT,HairL_b_01_JNT,HairL_b_02_JNT,HairR_a_00_JNT,HairR_a_01_JNT,HairR_a_02_JNT,HairBR_00a_00_JNT,HairBR_00a_01_JNT,HairBR_00b_00_JNT,HairBR_00b_01_JNT,HairR_b_00_JNT,HairR_b_01_JNT,HairR_b_02_JNT,HairU_a_00_JNT,HairU_a_01_JNT,HairU_a_02_JNT,HairU_a_03_JNT,HairU_b_00_JNT,HairU_b_01_JNT,HairU_b_02_JNT",
       "source_animation": "Ani_TeamStandBy",
       "source_file": "reports/port_pack/phainon/anim_converted.glb"
+    },
+    "Shared_aml_minion02_Ani_Appear": {
+      "imported": "2026-12-24",
+      "library": "imported",
+      "options": {
+        "fingers": "1",
+        "fit-body": "1"
+      },
+      "redo": "tools/anim/import_clip.sh phainon \"pipeline/phainon/work/shared/aml_minion02__Ani_Appear.glb\" --name Shared_aml_minion02_Ani_Appear --fingers --fit-body",
+      "source_animation": "Ani_Appear",
+      "source_file": "pipeline/phainon/work/shared/aml_minion02__Ani_Appear.glb"
+    },
+    "Shared_hsr_male_Run": {
+      "imported": "2026-12-24",
+      "library": "imported",
+      "options": {
+        "anim": "Run",
+        "bonemap": "res://pipeline/welt/bonemap.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported",
+        "loop": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh phainon \"pipeline/phainon/work/shared/hsr_male__Run_RunStop_R.glb\" --name Shared_hsr_male_Run --library imported --loop --no-root-motion --bonemap res://pipeline/welt/bonemap.json --anim Run --fingers --fit-body",
+      "source_animation": "Run",
+      "source_file": "pipeline/phainon/work/shared/hsr_male__Run_RunStop_R.glb"
+    },
+    "Shared_hsr_male_RunStop_R": {
+      "imported": "2026-12-24",
+      "library": "imported",
+      "options": {
+        "anim": "RunStop_R",
+        "bonemap": "res://pipeline/welt/bonemap.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh phainon \"pipeline/phainon/work/shared/hsr_male__Run_RunStop_R.glb\" --name Shared_hsr_male_RunStop_R --library imported --bonemap res://pipeline/welt/bonemap.json --anim RunStop_R --fingers --fit-body",
+      "source_animation": "RunStop_R",
+      "source_file": "pipeline/phainon/work/shared/hsr_male__Run_RunStop_R.glb"
     }
   }
 }

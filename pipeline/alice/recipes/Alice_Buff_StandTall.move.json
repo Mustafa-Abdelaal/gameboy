@@ -1,0 +1,5 @@
+{"parts": [
+  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.2, "blend": 0.267},
+  {"clip": "Alice_Buff_StandTall_hand", "legs": "imported/HSR_Idle_HandOnHip", "blend": 0.467},
+  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.03}
+]}

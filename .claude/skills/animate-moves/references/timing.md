@@ -20,7 +20,8 @@ does not need this page. Frames are 60 a second.
 
 ## A string of blows (heavy, up to about four beats)
 
-- Gaps of 12 to 24 frames between blows, never under 8.
+- Gaps of 12 to 24 frames between blows that land, never under 8. Misses: 28 or more apart, passing 0.08 to
+  0.25 m away, so the dodge can finish.
 - The last gap is 1.5 to 2 times the others, and the last blow is the biggest.
 - One main hit: put it at frame 0. The others are smaller.
 

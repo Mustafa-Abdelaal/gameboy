@@ -71,7 +71,8 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
 ## Source clip (last field of an `A` row)
 
 - `ready`, `settle`, `home`: leave it empty. `plan` always plays the hero's idle and ignores the field.
-- `vanish`: empty. Hiding the hero is game code.
+- `vanish`: empty. `wire` hides the hero. The hit may show late, up to 60 frames after he is back behind the enemy
+  (the late wound), as long as he still stands there.
 - Other verbs: a clip name, or `recipe` (poses from the gesture library), or empty so `find` chooses. A field with
   the word `recipe` in it is a recipe, also when it names a clip. "her idle" means nothing.
 - A recipe beat needs a gesture word in its pose sentence, for each hand that acts: [gestures](gestures.md).
@@ -112,7 +113,7 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
 | gather | 8-40 | build or ease | rise | 8-30 | rise |
 | wait | 6-30 | drift | air | 4-60 | any |
 | cast | 12-60 | any | hover | 12-200 | drift or ease |
-| run | 16-90 | even | fall | 8-40 | fall |
+| walk, run | 20-90, 16-90 | even | fall | 8-40 | fall |
 | step | 10-24 | any | land | 3-12 | any |
 | pounce | 6-20 | even | sheathe | 16-60 | any |
 | vanish | 2-10 | even | settle | 20-60 | ease |

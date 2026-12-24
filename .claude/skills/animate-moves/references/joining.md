@@ -15,6 +15,11 @@ Opened by step 4. The join file is `pipeline/<id>/recipes/<Name>.move.json`.
 | `legs` | recipe parts only: the idle clip whose footprints she keeps; the knees bend when the hips move. `plan` writes it |
 | `floor` | the clip is a step: the lower foot stays on the floor, so she steps and does not hop. `plan` writes it |
 | `wave` | the hand waves in the blend after this part. `plan` writes it |
+| `arms` | a recipe such as `Arms_Back` holds the arms while the clip moves the legs. `plan` writes it |
+| `weapons` | where each weapon is in this part. `plan` writes it from the `WEAPON` line |
+| `at_home` | the clip walks or jumps away by itself; it is kept over the hero's spot, because the form's path moves him. `plan` writes it |
+
+A run is a loop: `plan` cuts it to whole steps, so the same clip may stand there twice. Leave its `speed`.
 
 For the whole move: `"loop": true` (idles only), `"hold_end": true` (defeat only).
 
@@ -85,5 +90,5 @@ Next `from` = last `to` + `speed` / 60, using the next part's speed. That skips 
 
 ## Vanishing
 
-Hold the take-off pose for 6 frames or more, hide for 3 to 6, then show the end pose. Hiding needs game
-code: animate the two poses, join them with `"blend": 0.05`, and report the `vanish` row.
+Hold the take-off pose for 6 frames or more, hide for 3 to 6, then show the end pose. `wire` hides
+him: animate the two poses and join them with `"blend": 0.05`.

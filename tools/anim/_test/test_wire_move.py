@@ -15,7 +15,7 @@ import wire_move as wm  # noqa: E402
 NEEDED = ["content/presentation/timelines", "content/presentation/fx_schedules", "content/presentation/fx_presets",
           "content/presentation/fx_picks.tres", "content/presentation/body_cues.tres", "content/presentation/prop_cues.tres", "content/skins/alice_default.tres",
           "content/audio/audio.tres", "content/moves", "content/clip_marks/alice.tres", "game/content_types", "game/battle/cue_player.gd"]
-ALICE = sorted(glob.glob(os.path.join(REPO, "pipeline/alice/forms/*.form.md")))
+ALICE = [os.path.join(REPO, "pipeline/alice/forms", n + ".form.md") for n in ("Alice_Basic_TinySpark", "Alice_Heavy_TooMuchPowder", "Alice_Light_PrototypeB")]
 EXAMPLES = sorted(glob.glob(os.path.join(REPO, "docs/animation/examples/*.form.md")))
 BASIC, HEAVY, LIGHT = ALICE
 SKIN = "content/skins/alice_default.tres"

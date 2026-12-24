@@ -2,13 +2,17 @@ extends SceneTree
 ## The Godot half of tools/anim/move.sh (don't run it by hand).
 ## --mode=make: builds one move clip from parts into a SCRATCH library and measures it.
 ##   --model=res://x.tscn --spec=res://<scratch>/spec.json --out=res://<scratch>/x.res
-##   spec: {"name", "loop"?, "blend", "parts": [{"clip", "lib", "from"?, "to"?, "speed"?, "hold"?, "blend"?, "swap"?, "drift"?, "real"?, "legs"?, "legs_lib"?, "wave"?}], "drift_speed", "flow"?}
+##   spec: {"name", "loop"?, "blend", "parts": [{"clip", "lib", "from"?, "to"?, "speed"?, "hold"?, "blend"?, "swap"?, "drift"?, "real"?, "legs"?, "legs_lib"?, "arms"?, "arms_lib"?, "arms_sway"?, "wave"?, "weapons"?, "at_home"?}], "drift_speed", "flow"?}
 ##   One part with no from/to/speed/hold is copied as it is. Otherwise the parts are played one after
 ##   another, "blend" seconds of smooth cross-fade between them, sword states taken from every part.
 ##   drift: during "hold" the clip goes on very slowly instead of standing dead still.
 ##   legs: the part stands on the feet of that clip (the idle). The hips are that clip's hips plus the shift and turn the
 ##   recipe gives them (Hips_pos, Hips); the knees bend so that both feet stay where they are.
+##   arms: the arms and hands are held as in that recipe (a run with both arms streaming back); arms_sway = how much of the clip's own swing stays.
 ##   floor: true = the lower foot stays on the floor (a step that is cut from a jump).
+##   weapons: {"katana": "hip"}: that weapon is there for the whole part, whatever the clip says.
+##   at_home: true = a clip that walks or flies away is brought back: the part starts over the hero's own spot with its lowest foot on the floor,
+##   and more than "home_most" metres of travel is taken out; if it climbs more than "home_lift" metres the lower foot stays on the floor. How far and how high the hero goes in the fight comes from his path.
 ##   flow: {"order": {bone: 0 to 1}, "spread", "over", "arrive"}: in a change between two parts on the same feet the hips go first and the hand
 ##   last, and in the change into the last part the body swings a little past its place and comes back.
 ##   wave: {"hand": "R", "times": 2, "deg": 12}: the hand waves that often during the change after the part.
@@ -203,15 +207,21 @@ func _make() -> int:
 				print("PROBLEM FAIL part '%s': there is no clip '%s' for \"legs\". Fix: write the idle clip there." % [p["clip"], p["legs"]])
 				return 1
 			_stand_like(anim, stance.get_animation(String(p["legs"])))
+		if p.has("arms"):
+			_arms_of(anim, (load(String(p["arms_lib"])) as AnimationLibrary).get_animation(String(p["arms"])), float(p.get("arms_sway", 0.0)))
 		if bool(p.get("floor", false)):
 			_ground(anim)
 		var stands := String(p.get("legs", p["clip"]))    # parts with the same name here share their footprints
+		_hold_weapons(anim, model_path, p.get("weapons", {}))
 		WeaponTracks.add(anim, model_path)    # only adds the sword tracks a part does not have
 		var a := float(p.get("from", 0.0))
 		var b := minf(float(p.get("to", anim.length)), anim.length)
 		if a < 0.0 or b - a < STEP or float(p.get("speed", 1.0)) <= 0.0:
 			print("PROBLEM FAIL part '%s': from %.2f to %.2f is empty (the clip is %.2f s). Fix: from must be smaller than to, speed above 0." % [p["clip"], a, b, anim.length])
 			return 1
+		if bool(p.get("at_home", false)):
+			var piece := _same_piece(spec["parts"], parts.size(), anim.length)
+			_come_home(anim, piece[0], piece[1], float(spec.get("home_most", INF)), float(spec.get("home_lift", INF)))
 		parts.append({"stands": stands, "legs": p.has("legs"), "wave": p.get("wave", {}), "real": bool(p.get("real", false)), "anim": anim, "name": String(p["clip"]), "a": a, "b": b, "speed": float(p.get("speed", 1.0)),
 			"hold": float(p.get("hold", 0.0)), "blend": float(p.get("blend", spec.get("blend", 0.15))), "swap": bool(p.get("swap", false)),
 			"drift": float(spec.get("drift_speed", 0.0)) if bool(p.get("drift", false)) else 0.0})
@@ -238,6 +248,29 @@ func _make() -> int:
 	print("LENGTH %.3f" % out.length)
 	model.free()
 	return 0 if save == OK else 2
+
+
+## The arms and fingers of `pose` on the body of `anim`, with `sway` (0 to 1) of the swing the clip gave them.
+func _arms_of(anim: Animation, pose: Animation, sway: float) -> void:
+	var rot := Animation.TYPE_ROTATION_3D
+	var steps := int(round(anim.length / STEP)) + 1
+	for i in skel.get_bone_count():
+		var above := i
+		while above >= 0 and above != dumped["LeftUpperArm"] and above != dumped["RightUpperArm"]:
+			above = skel.get_bone_parent(above)
+		var path := _path(i)
+		var track := pose.find_track(path, rot)
+		if above < 0 or track < 0:
+			continue
+		var own := anim.find_track(path, rot)
+		var turns: Array[Quaternion] = []
+		for f in steps:
+			var t := minf(f * STEP, anim.length)
+			var q := pose.rotation_track_interpolate(track, minf(t, pose.length))
+			turns.append(q.slerp(anim.rotation_track_interpolate(own, t), sway) if own >= 0 else q)
+		var fresh := _fresh_track(anim, path, rot)
+		for f in steps:
+			_put(anim, fresh, rot, minf(f * STEP, anim.length), turns[f])
 
 
 ## The part stands on the feet of `stance`: hips = the stance's hips plus the recipe's own shift and turn, legs bent to reach the
@@ -529,6 +562,68 @@ func _to_hips_parent() -> Basis:
 		up = up * skel.get_bone_rest(parent).basis.inverse()
 		parent = skel.get_bone_parent(parent)
 	return up
+
+
+## Brings the body back over its own spot. a to b = the whole piece of this clip that the move uses, also when several parts share it,
+## so that every part of it gets the same shift and nothing jumps between them.
+func _come_home(anim: Animation, a: float, b: float, most: float, lift: float) -> void:
+	var track := anim.find_track(_path(hips), Animation.TYPE_POSITION_3D)
+	if track < 0:
+		return
+	var stands := INF
+	for foot: int in feet:
+		stands = minf(stands, skel.get_bone_global_rest(foot).origin.y)
+	var low := INF
+	var high := -INF
+	for f in int(round((b - a) / STEP)) + 1:
+		var floor_at := _floor(anim, minf(a + f * STEP, b))
+		low = minf(low, floor_at)
+		high = maxf(high, floor_at)
+	if high - low > lift:
+		_ground(anim)
+		low = stands
+	var home := skel.get_bone_global_rest(hips).origin
+	var from := _global(anim, hips, a).origin
+	var gone := _global(anim, hips, b).origin - from
+	gone.y = 0.0
+	if gone.length() <= most:
+		gone = Vector3.ZERO
+	var first := Vector3(home.x - from.x, stands - low, home.z - from.z)
+	var up := _to_hips_parent()
+	for k in anim.track_get_key_count(track):
+		var u := clampf((anim.track_get_key_time(track, k) - a) / (b - a), 0.0, 1.0)
+		anim.track_set_key_value(track, k, (anim.track_get_key_value(track, k) as Vector3) + up * (first - gone * u))
+
+
+## The piece of one clip that part i belongs to: the parts before and after it that go on in the same clip count too. -> [from, to]
+static func _same_piece(parts: Array, i: int, length: float) -> Array[float]:
+	var a := func(k: int) -> float: return float(parts[k].get("from", 0.0))
+	var b := func(k: int) -> float: return minf(float(parts[k].get("to", length)), length)
+	var goes_on := func(k: int) -> bool:    # part k + 1 goes on where part k stops
+		return parts[k]["clip"] == parts[k + 1]["clip"] and bool(parts[k].get("at_home", false)) and bool(parts[k + 1].get("at_home", false)) and absf(b.call(k) - a.call(k + 1)) < 0.05
+	var first := i
+	while first > 0 and goes_on.call(first - 1):
+		first -= 1
+	var last := i
+	while last < parts.size() - 1 and goes_on.call(last):
+		last += 1
+	return [a.call(first), b.call(last)]
+
+
+## Takes out what the clip says about these weapons and keeps each in its one place.
+func _hold_weapons(anim: Animation, model_path: String, places: Dictionary) -> void:
+	if places.is_empty():
+		return
+	for i in range(anim.get_track_count() - 1, -1, -1):
+		var node := String(anim.track_get_path(i).get_concatenated_names())
+		if places.keys().any(func(w: String) -> bool: return "/%s" % WeaponTracks.NODE_PREFIX in node and "/%s/" % w in node):
+			anim.remove_track(i)
+	var spec := {}
+	for w: String in places:
+		spec[w] = [[0.0, places[w]]]
+	var wrong := WeaponTracks.add(anim, model_path, spec)
+	if wrong != "":
+		print("PROBLEM FAIL \"weapons\" of a part: %s" % wrong)
 
 
 ## A step is not a jump: the whole body is moved up or down so that the lower foot always stands on the floor.

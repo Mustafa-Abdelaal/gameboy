@@ -97,7 +97,7 @@ Never type a size in metres, a colour number or a strength into a game file.
 | `heavy_low_blast` | heavy, thrown: low from the front, wide for the blast |
 | `strike_side`, `strike_side_heavy` | the hero hits by hand or weapon: from the front, then beside both |
 
-No cuts: one camera move and the way back. A buff on an ally gets no camera move.
+No cuts: one camera move and the way back. A buff on an ally gets no camera move; its `aura` row must name the ally.
 
 ## 5. When things normally start (form frames, 60 a second)
 

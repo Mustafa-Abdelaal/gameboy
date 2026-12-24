@@ -51,7 +51,7 @@
   "words": {"forceful": "huge|power|forc|brutal|ang(ry|er)|furious|fierce|crush|strong|wild|violent|heavy", "calm": "calm|cool|cold|soft|gentle|lazy|serene|quiet|slow|bored|sleepy|solemn|tired",
             "playful": "play|cheek|teas|whims|mischie|bounc|happy|cute|fun|crisp|proud|smug"},
   "default": "playful",
-  "kind_scale": {"basic": 1.0, "light": 1.1, "followup": 1.1, "heavy": 1.3, "ultimate": 1.5},
+  "most": {"from": "degrees: the back may twist 35 (lint_recipe.py), the neck turns back 80 percent of the chest and may turn 75", "twist": 31, "chest_turn": 65}, "kind_scale": {"basic": 1.0, "light": 1.1, "buff": 1.0, "followup": 1.1, "heavy": 1.3, "ultimate": 1.5},
   "poses_about": "share of the numbers above in each key pose, for a right-handed gesture (left is the mirror image). side: minus = weight on the hip of the acting hand; turn: minus = that shoulder goes back; chest_tilt is against the hips, so the opposite sign makes the curve. lean: degrees when the form's lean is none",
   "poses": {
    "wind":    {"side": -0.6, "fwd": -0.45, "down": 0.6, "hips_turn": -0.5, "hips_tilt": -0.5, "chest_turn": -0.5, "chest_tilt": 0.6, "shoulder": 0.0, "lean": -4, "free": "wind"},
@@ -113,16 +113,29 @@
  "join": {
   "cold_about": "a gesture that starts on the strike, right after a clip: the arm is brought back during the last frames of that clip (at most cold_borrow, the clip keeps cold_keep) and cold_share of the strike", "cold_borrow": 6, "cold_keep": 6, "cold_share": 0.4,
   "from": "joining table, digest weight-joins-idle-hands-feet and .claude/skills/animate-moves/references/joining.md",
-  "idle_in_frames": 12, "attack_frames": 7, "idle_out_frames": 24, "same_clip_frames": 1, "strike_in_frames": 3, "snap_frames": 3, "step_land_frames": 5, "step_up_frames": 5,
+  "idle_in_frames": 12, "attack_frames": 7, "idle_out_frames": 24, "same_clip_frames": 1, "same_clip_gap_s": 0.1, "loop_piece_least": 4, "strike_in_frames": 3, "snap_frames": 3, "step_land_frames": 5, "step_up_frames": 5,
   "recipe_blend_max_s": 0.6, "drift_speed": 0.3, "slow_speed": 0.35, "speed_low": 0.85, "speed_high": 1.3, "recorded_strike_speed": 3.0, "idle_tail_min_frames": 2, "stretch_blend_frames": 15, "swap_near_s": 0.1
  },
+ "travel": {
+  "from": "measured on the Star Rail files 2026-12-23: the RootT curves of Welt, Mydei, Archer and Saber (walk, run, fast run, their starts and stops) and research G06 (off the floor)",
+  "about": "speed = metres a second the way of moving covers without sliding feet: [slowest, as recorded, fastest]. step_m = one step of a grown man. most_m and frames of step: one step from standing. off_floor_m = most metres a frame while the feet are off the floor or hidden. Under least_m nothing needs to walk",
+  "least_m": 0.4,
+  "step": {"most_m": 1.3, "frames": [10, 33]},
+  "walk": {"speed": [0.8, 1.1, 1.7], "step_m": 0.75},
+  "run": {"speed": [3.6, 5.1, 6.4], "step_m": 1.87},
+  "dash": {"speed": [6.4, 7.5, 9.4], "step_m": 2.25},
+  "off_floor_m": 0.3,
+  "home_about": "a clip that goes more than home_from_m from its start, or is ever in the air, is brought back over the hero's own spot (part key at_home); above home_most_m the travel inside the part is taken out too", "home_from_m": 0.3, "home_most_m": 1.0,
+  "arms": {"sway": 0.15, "Arms_Back": "arms?\\b[^,;]*\\b(back|behind)"}
+ },
+ "contact": {"from": "G08 section 2 (gap and dodge of a miss), G06 (a dodge must finish before the next one), A04 2.9 and G05 T1 (the wound opens after he stands behind the enemy)", "miss_gap": [0.08, 0.25], "evade_lead": [3, 14], "misses_apart": 28, "vanish_late": 60},
  "find": {
   "from": "G08 section 2.2: below this share of the points nothing fits",
-  "fits_share": 0.66, "least_points": 3, "not_here_penalty": 1.5, "own_bonus": 0.5, "same_as_before_bonus": 0.5
+  "fits_share": 0.66, "least_points": 3, "wrong_weapon_penalty": 2, "other_source_penalty": 0.5, "lean_apart_deg": 30, "pace_penalty": 2, "own_bonus": 0.5, "same_as_before_bonus": 0.5
  },
  "cues": {
   "from": "D05 fx_timing (trail, dust) and D06 sound_cues (whoosh)",
-  "trail_before_fast": 1, "trail_after": 2, "trail_after_max": 8, "whoosh_lead": {"basic": 8, "light": 8, "followup": 8, "heavy": 15, "ultimate": 15}, "timeline_fps": 30
+  "trail_before_fast": 1, "trail_after": 2, "trail_after_max": 8, "whoosh_lead": {"basic": 8, "light": 8, "buff": 8, "followup": 8, "heavy": 15, "ultimate": 15}, "timeline_fps": 30
  },
  "look": {
   "from": "the look questions of try (tools/anim/move_look.py). Calibrated on real Star Rail attacks and casts with tools/anim/_test/calibrate_move_checks.py. Lengths are hip heights",

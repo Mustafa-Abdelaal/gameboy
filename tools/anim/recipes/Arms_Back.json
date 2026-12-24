@@ -1,0 +1,17 @@
+{"name": "Arms_Back",
+ "about": "Both arms stream back behind a running body (the ninja run). Only for \"arms\" in a join file.",
+ "length": 0.5,
+ "loop": false,
+ "hold_end": true,
+ "interp": "eased",
+ "base": "stance_relaxed",
+ "keys": {
+  "R_UpperArm": [[0, 50, 0, 46], [0.5, 50, 0, 46, "inout"]],
+  "R_LowerArm": [[0, -8, 0, 0], [0.5, -8, 0, 0, "inout"]],
+  "R_Hand": [[0, 0, 0, 0], [0.5, 0, 0, 0, "inout"]],
+  "R_hand_shape": [[0, "relaxed"], [0.5, "relaxed"]],
+  "L_UpperArm": [[0, 50, 0, -46], [0.5, 50, 0, -46, "inout"]],
+  "L_LowerArm": [[0, -8, 0, 0], [0.5, -8, 0, 0, "inout"]],
+  "L_Hand": [[0, 0, 0, 0], [0.5, 0, 0, 0, "inout"]],
+  "L_hand_shape": [[0, "relaxed"], [0.5, "relaxed"]]
+ }}

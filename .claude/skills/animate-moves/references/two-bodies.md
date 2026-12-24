@@ -53,8 +53,8 @@ rise of 12 frames, but `settle` needs 20.
 | `V_HOPBACK` | a big swing, a lunge | -10 | hop_back 24, recover 16 | back 0.5 BH, up 0.12 BH; sizes (untested) |
 | `V_SIDE` | a straight thrust | -10 | hop_back 24, recover 16 | sideways 0.4 BH, up 0.08 BH (untested) |
 
-The study starts the last three at -12; the form checker allows -10 at most. Misses are at least 28
-frames apart. After `V_HOPBACK` or `V_SIDE` the hero must step to the new spot before the next swing.
+One rule here, in [timing](timing.md) and in `form`: the dodge starts 3 to 14 frames before the miss, the hand passes
+0.08 to 0.25 m away, misses are at least 28 frames apart. After `V_HOPBACK` or `V_SIDE` the hero must step to the new spot before the next swing.
 
 ## The blow lands
 

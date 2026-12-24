@@ -1,6 +1,7 @@
 """Rules of form, find, plan and try that need no Godot. Run: python3 tools/anim/_test/test_move_tools.py"""
 import contextlib
 import io
+import json
 import math
 import os
 import sys
@@ -9,6 +10,7 @@ from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import check_form  # noqa: E402
+import clip_tags as ct  # noqa: E402
 import find_clip as fc  # noqa: E402
 import gesture_chain as gc  # noqa: E402
 import gesture_fit as gf  # noqa: E402
@@ -18,11 +20,14 @@ import move  # noqa: E402
 import move_checks as mc  # noqa: E402
 import move_look as ml  # noqa: E402
 import plan_move as pm  # noqa: E402
+import travel  # noqa: E402
 
 ROOT = fc.ROOT
 BASIC = os.path.join(ROOT, "pipeline/alice/forms/Alice_Basic_TinySpark.form.md")
 HEAVY = os.path.join(ROOT, "pipeline/alice/forms/Alice_Heavy_TooMuchPowder.form.md")
 CUT = os.path.join(ROOT, "docs/animation/examples/Unsheathe_Vanish_Cut.form.md")
+KICK = os.path.join(ROOT, "pipeline/gintoki/forms/Gintoki_Heavy_KickAndSend.form.md")
+BUFF = os.path.join(ROOT, "pipeline/alice/forms/Alice_Buff_StandTall.form.md")
 
 
 def motion(n=60, jump=None, slide=0.0):
@@ -546,10 +551,10 @@ class Bring(unittest.TestCase):
     """move.sh <id> bring <hero>/<Clip>: what it refuses, before any Godot run."""
 
     def setUp(self):
-        known = {e["id"] for e in fc.load_index()}
+        known = fc_by = {e["id"]: e for e in fc.load_index()}
         self.mine = fc.own_clips("alice")[1]
-        self.new = next(c for c in sorted(known) if c.split("/")[0] != "alice" and fc.has_library(c) and fc.brought_name(c) not in self.mine)
-        self.far = next(c for c in sorted(known) if not fc.has_library(c))
+        self.new = next(c for c in sorted(known) if c.split("/")[0] != "alice" and not ct.raw(fc_by[c]) and fc.fetchable(c) and fc.brought_name(c) not in self.mine)
+        self.far = next(c for c in sorted(known) if c.startswith("accad/"))
 
     def refusal(self, clip):
         with self.assertRaises(move.Stop) as e:
@@ -572,21 +577,213 @@ class Bring(unittest.TestCase):
         run.assert_not_called()
         self.assertRegex(out.getvalue(), r"\AFAILED .+\n\Z")
 
+    def run_bring(self, cid, clips, ok):
+        """do_bring with Godot played by the test. -> (what it printed, exit code, the Godot calls)"""
+        calls = []
+
+        def godot(script, *args):
+            calls.append(script)
+            jobs = json.load(open(os.path.join(ROOT, args[0].split("=res://")[1])))
+            if script == "export_clip.gd":
+                for e in jobs:
+                    open(os.path.join(ROOT, e["out"][6:]), "w").close()
+            else:
+                rows = [{"name": c["name"], "ok": ok} for j in jobs["jobs"] for c in j["clips"]]
+                json.dump({"results": rows}, open(os.path.join(ROOT, args[1].split("=res://")[1]), "w"))
+                self.jobs = jobs["jobs"]
+            return 0 if ok else 1, "import_clip: no bones"
+        out, names = io.StringIO(), {fc.brought_name(c) for c in clips} | self.mine
+        with mock.patch.object(move, "godot", side_effect=godot), mock.patch.object(move, "check_memory"), contextlib.redirect_stdout(out), \
+                mock.patch.object(fc, "own_clips", return_value=({}, names)), mock.patch.object(move, "do_measure"):
+            code = move.main([cid, "bring", *clips])
+        return out.getvalue(), code, calls
+
+    def tearDown(self):    # the played Godot leaves empty files
+        shared = os.path.join(ROOT, "pipeline/alice/work/shared")
+        for f in os.listdir(shared) if os.path.isdir(shared) else []:
+            if os.path.isfile(os.path.join(shared, f)) and not os.path.getsize(os.path.join(shared, f)):
+                os.remove(os.path.join(shared, f))
+
     def test_a_failed_import_says_failed_and_never_brought(self):
-        def run(cmd, **_):
-            for x in cmd:
-                if x.startswith("--out=res://"):
-                    open(os.path.join(ROOT, x[len("--out=res://"):]), "w").close()
-            return mock.Mock(returncode=1 if "import_clip.sh" in cmd[0] else 0, stdout="no bones\n", stderr="")
-        out = io.StringIO()
-        with mock.patch.object(move.subprocess, "run", side_effect=run), mock.patch.object(move, "check_memory"), contextlib.redirect_stdout(out):
-            self.assertEqual(move.main(["alice", "bring", self.new]), 2)
-        os.remove(os.path.join(ROOT, "pipeline/alice/work/shared", self.new.replace("/", "__") + ".glb"))
-        self.assertRegex(out.getvalue(), r"\AFAILED .*no bones\n\Z")
+        said, code, _ = self.run_bring("alice", [self.new], False)
+        self.assertEqual(code, 2)
+        self.assertRegex(said, r"\AFAILED .*no bones\n\Z")
+
+    def test_many_clips_take_one_export_and_one_import(self):
+        clips = ["saber/Adv_Ani_DrawWeapon01AS", "saber/Adv_Ani_DrawWeapon01BS", "ual1/Sprint_Loop", "stock/Stock_Flying_Kick", "welt/Ani_Skill01"]
+        said, code, calls = self.run_bring("alice", clips, True)
+        self.assertEqual((code, calls), (0, ["export_clip.gd", "import_clips_batch.gd"]), said)
+        self.assertEqual(said.count("BROUGHT imported/Shared_"), 5)
+        by = {j["clips"][0]["anim"]: j for j in self.jobs}
+        self.assertEqual(len(by["Adv_Ani_DrawWeapon01AS"]["clips"]), 2)    # one file for one hero
+        self.assertEqual((by["Adv_Ani_DrawWeapon01AS"]["source_profile"], by["Stock_Flying_Kick"]["source_profile"]), ("saber", "gintoki"))
+        self.assertTrue(by["Sprint_Loop"]["clips"][0]["loop"] and by["Sprint_Loop"]["clips"][0]["no_root_motion"])
+        self.assertTrue(all(j["fit_body"] for j in self.jobs))
 
     def test_find_prints_the_one_command(self):
         self.assertIn("tools/anim/move.sh alice bring " + self.new, fc.bring("alice", self.new)[0])
         self.assertIn("NOT IN THE PROJECT", fc.bring("alice", self.far)[0])
+
+
+class Travel(unittest.TestCase):
+    """A beat that covers ground: the way of moving must fit the metres and the frames."""
+
+    def test_distance_and_time_name_the_way_of_moving(self):
+        for m, n, way in ((1.0, 20, "step"), (1.5, 80, "walk"), (3.0, 35, "run"), (5.0, 59, "run"), (5.0, 40, "dash"), (6.0, 48, "dash"), (3.0, 12, "leap")):
+            self.assertEqual(travel.way(m, n), way, (m, n))
+        self.assertIsNone(travel.way(3.0, 80))
+
+    def test_the_table_of_the_skill_is_true(self):
+        self.assertEqual([travel.frames_for(w, m) for m in (3, 5, 6) for w in ("run", "dash")], [(29, 49), (20, 28), (47, 83), (32, 46), (57, 99), (39, 56)])
+
+    def test_a_wrong_way_fails_and_names_the_right_one(self):
+        def said(m, n, verb):
+            rows = {"G": [["-%d" % n, "0.0"], ["0", str(m)]]}
+            return travel.problems(rows, [(-n, 0, verb, "stepping")])
+        self.assertEqual(said(5.0, 59, "run") + said(5.0, 40, "run") + said(1.0, 20, "step"), [])
+        for m, n, verb, word in ((5.0, 20, "step", "leap"), (5.0, 59, "step", "a run"), (0.0, 40, "run", "on the spot"), (3.0, 80, "run", "no way of moving")):
+            (level, text), = said(m, n, verb)
+            self.assertEqual(level, "FAIL")
+            self.assertIn(word, text)
+
+    def test_a_loop_covers_the_distance_and_ends_on_its_last_foot(self):
+        e = {"length": 0.7, "cycle": {"speed": 5.0, "step": 1.8}}
+        speed, pieces, steps = travel.cycle_pieces(e, 5.4, 60, 1.0)
+        self.assertAlmostEqual(speed, 5.4 / 5.0)
+        self.assertAlmostEqual(sum(b - a for a, b in pieces) / speed, 1.0, delta=2 / 60)
+        self.assertEqual(pieces[-1][1], 0.7)
+        self.assertAlmostEqual(steps, 3.0)
+
+
+class Contacts(unittest.TestCase):
+    """The rules of `form` for misses, late wounds and buffs."""
+
+    def fails(self, path, *swaps, level="FAIL"):
+        text = check_form.forms(path)[0]
+        for a, b in swaps:
+            self.assertIn(a, text)
+            text = text.replace(a, b)
+        return [x for x in check_form.check(text) if x.startswith(level)]
+
+    def test_the_limits_are_those_of_the_reference_pages(self):
+        c = check_form.CONTACT
+        self.assertEqual((c["miss_gap"], c["evade_lead"], c["misses_apart"]), ([0.08, 0.25], [3, 14], 28))
+        for page in ("two-bodies.md", "timing.md"):
+            text = open(os.path.join(ROOT, ".claude/skills/animate-moves/references", page), encoding="utf-8").read().replace("\n", " ")
+            self.assertRegex(text, r"0\.08 to\s+0\.25 m", page)
+            self.assertRegex(text, r"28 ", page)
+
+    def test_the_heavy_with_two_misses_and_the_late_cut_pass(self):
+        self.assertEqual(self.fails(KICK) + self.fails(CUT), [])
+
+    def test_a_buff_needs_its_ally(self):
+        self.assertEqual(self.fails(BUFF), [])
+        self.assertTrue(any("power_up" in x for x in self.fails(BUFF, ("power_up", "receive"))))
+
+
+class Buff(unittest.TestCase):
+    def test_try_and_keep_never_take_the_slot_of_the_light(self):
+        self.assertEqual(move.form_kind("alice", "Alice_Buff_StandTall"), "buff")
+        self.assertEqual(move.form_kind("alice", "Alice_Light_PrototypeB"), "light")
+
+    def test_wire_writes_nothing(self):
+        import wire_move
+        skin = os.path.join(ROOT, "content/skins/alice_default.tres")
+        before = open(skin, "rb").read()
+        with mock.patch.object(wire_move, "save", side_effect=AssertionError("a buff was saved")):
+            said = wire_move.wire("alice", BUFF)[1]
+        self.assertEqual(open(skin, "rb").read(), before)
+        self.assertIn("no slot for a buff", " ".join(said))
+
+
+class Weapons(unittest.TestCase):
+    def test_the_form_line_names_the_kind(self):
+        for line, kind in (("none; hands open", "bare"), ("great sword in the right hand, both hands on it", "big"), ("katana: sheathed", "one_hand"), ("a staff", "caster")):
+            self.assertEqual(ct.wanted(line), kind)
+
+    def test_a_clip_of_another_weapon_fits_worst(self):
+        self.assertEqual([ct.fits(a, b) for a, b in (("bare", "bare"), ("any", "bare"), ("one_hand", "bare"), ("bare", "big"), ("two_hand", "big"))], [1, .5, 0, 0, .5])
+
+    def test_where_each_weapon_is(self):
+        line = "bokuto: in the right hand from the run (-84) > hip on the hop home (36); katana stays at the hip"
+        places = pm.weapon_places("gintoki", line)
+        self.assertEqual(places["bokuto"], [(None, "hip"), (-84, "right_hand"), (36, "hip")])
+        self.assertEqual(pm.weapon_places("gintoki", "none")["katana"], [(None, "hip")])
+        parts = [{"clip": "imported/A"}, {"clip": "imported/B"}, {"clip": "imported/C"}]
+        table = [("a", 0.0, 0.2, 0, None), ("b", 0.3, 1.0, 0, None), ("c", 2.2, 0.5, 0, None)]
+        pm.mark_weapons(parts, table, places, [{"a": -96}])
+        self.assertEqual([p["weapons"]["bokuto"] for p in parts], ["hip", "right_hand", "hip"])
+
+    def test_drawing_and_putting_back_have_clips(self):
+        known = fc.load_index("gintoki")
+        for tag in ("draw", "sheathe"):
+            self.assertTrue(any(tag in ct.tags(e) and ct.can_fetch(e) for e in known), tag)
+
+
+class Offers(unittest.TestCase):
+    """What find and plan may name."""
+
+    def groups(self, path, cid):
+        head, rows = form(path)
+        return fc.answers(rows, cid, weapon=head["WEAPON"]), rows
+
+    def test_only_clips_that_bring_can_fetch(self):
+        known = {e["id"]: e for e in fc.load_index("gintoki")}
+        found = [c["source"] for g in self.groups(KICK, "gintoki")[0] for c in g["found"]]
+        self.assertTrue(found)
+        for clip in found:
+            self.assertTrue(clip not in known or ct.can_fetch(known[clip]), clip)
+            self.assertFalse(clip.startswith(("accad/", "cmu/")), clip)
+
+    def test_a_travelling_beat_gets_a_run(self):
+        groups, _ = self.groups(KICK, "gintoki")
+        known = {e["id"]: e for e in fc.load_index("gintoki")}
+        run = next(g for g in groups if g["main"]["verb"] == "run")
+        self.assertTrue({"run", "dash"} & set(ct.tags(known[run["found"][0]["source"]])), run["found"][0]["source"])
+
+    def test_every_named_span_is_kept(self):    # the change into the first piece plays over its start; every end is exact
+        head, rows = form(KICK)
+        segs, _ = pm.segments(rows, "gintoki", {}, head["WEAPON"], head["MOVE"], fc.load_index("gintoki"))
+        spans = [(p.get("from"), p.get("to")) for p in pm.join(segs)[0] if "Melee_Hook" in p["clip"]]
+        self.assertEqual([b for _, b in spans], [0.17, 0.31, 0.47])
+        self.assertGreaterEqual(spans[0][0], 0.04)
+
+    def test_a_man_is_never_offered_a_womans_run(self):
+        known = [e for e in fc.load_index() if e["id"].startswith(("hsr_male/", "hsr_maid/"))]
+        for hero, own in (("gintoki", "hsr_male"), ("alice", "hsr_maid")):
+            self.assertEqual({e["id"].split("/")[0] for e in known if ct.suits(e, hero)}, {own})
+
+
+class FailedPlan(unittest.TestCase):
+    def test_it_writes_nothing(self):
+        head, rows = form(KICK)
+        with mock.patch.object(pm, "write") as write, mock.patch.object(pm, "recipes_of", side_effect=lambda segs, *_: [(dict(segs[1], clip="No_Such_Gesture", length=0.5), None)]):
+            code, said = pm.plan("gintoki", head["MOVE"], head, rows, {})
+        write.assert_not_called()
+        self.assertEqual(code, 1)
+        self.assertIn("Nothing was written", said[0])
+        with mock.patch.object(pm, "write") as write, mock.patch.object(pm, "segments", side_effect=pm.CannotPlan("no clip")):
+            self.assertEqual(pm.plan("gintoki", head["MOVE"], head, rows, {})[0], 1)
+        write.assert_not_called()
+
+
+class Reindex(unittest.TestCase):
+    def test_a_hero_without_kept_clips_is_still_measured(self):
+        with mock.patch.object(move.os.path, "isfile", return_value=False), mock.patch.object(move, "do_measure") as measure, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(move.do_reindex("phainon"), 0)
+        measure.assert_called_once_with("phainon")
+
+
+class ArmsAndPlace(unittest.TestCase):
+    def test_words_ask_for_arms_held_back(self):
+        beat = {"verb": "run", "pose": "low run, both arms straight back"}
+        self.assertEqual(pm.arms_of(beat), "Arms_Back")
+        self.assertIsNone(pm.arms_of(dict(beat, pose="runs, fists pumping")))
+        self.assertIsNone(pm.arms_of(dict(beat, verb="strike")))
+
+    def test_a_clip_that_walks_off_is_kept_at_home(self):
+        self.assertTrue(pm.leaves({"travel": 1.4, "air": []}) and pm.leaves({"travel": 0.0, "air": [{"t0": 0, "t1": 1}]}))
+        self.assertFalse(pm.leaves({"travel": 0.1, "air": []}))
 
 
 if __name__ == "__main__":

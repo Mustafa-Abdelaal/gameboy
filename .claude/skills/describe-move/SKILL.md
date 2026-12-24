@@ -71,7 +71,7 @@ Save it as `pipeline/<id>/forms/<Name>.form.md`, with the name `<Hero>_<Kind>_<S
 4. **Other body.** As carefully as the hero. Default: heavy hits launch high, light hits launch low, or not at
    all for a small tap.
 5. **Contacts, places,** then the prop, effects, camera and loose parts. The enemy stands 6.3 m away: `G`
-   rows start and end with hero x 0.0, enemy x 6.3. Effects are names from the shelf, never numbers of your
+   rows start and end with hero x 0.0, enemy x 6.3. Getting there: "Covering ground" below. Effects are names from the shelf, never numbers of your
    own. No file in `content/presentation/fx_presets/`: mark it `(missing)`.
 6. **Source clip**, the last field of each `A` row: empty for `ready`, `settle`, `home` and `vanish`. Else a
    clip name, "recipe" (only for a hand gesture), or empty when `find` should choose.
@@ -89,12 +89,39 @@ He gives frames at 30 a second? form-lists says how to convert them.
 | leap and hit | gather 8, pounce 16, land 3, gather 20, wait 14, strike 5, follow 9, hold 28, home 54 |
 | flick or small cast | gather 13, wait 6, strike 4, follow 8, hold 13, settle 46 |
 | grow and send | cast 26, gather 9, wait 6, strike 4, follow 10, hold 37, gesture 38, settle 32 |
-| miss, miss, hit | strike 6, follow 14, strike 6, follow 14, gather 12, wait 8, strike 8 |
+| miss, miss, hit | strike 6, follow 14, gather 8, strike 6, follow 14, gather 12, wait 8, strike 8 (misses 28 or more apart) |
 | launch and chase | strike 8, follow 8, gather 8, rise 16, strike 6, air 10, fall 24, land 8, hold 30 |
 | vanish cut | draw 14, gather 12, wait 16, strike 6, vanish 6, land 10, hold 32, sheathe 30, home 54 |
 | help an ally | gather 16, wait 8, strike 6 (contact `release`), hold 24, settle 30; the ally: receive 12, power_up 40 (contact `give`) |
 
 "Miss, miss, hit" and "launch and chase" are middles: add the approach before and the way home after.
+
+### Covering ground
+
+He hits from about 0.9 m, so a fist or sword must cover about 5.4 m. Frames for the row, natural speed in brackets:
+
+| Way | 1 m | 3 m | 5 m | 6 m |
+|---|---|---|---|---|
+| `step` | 10-24 | no | no | no |
+| `run`, "runs" | no | 29-49 (35) | 47-83 (59) | 57-90 (71) |
+| `run`, "sprints, dashes" | no | 20-28 (24) | 32-46 (40) | 39-56 (48) |
+| `pounce` (a leap, `off_floor`) | 6-20 | 10-20 | 17-20 | 20 |
+| `vanish` | 2-10 | 2-10 | 2-10 | 2-10 |
+
+`walk` is 1.1 m a second: 2 m at most. After a run write a `step` or `gather` to stop on. Mix them for long ways:
+run 3 m, leap 2.4 m. `form` names the way that fits when yours does not.
+
+### A buff on an ally
+
+`KIND: buff`. The ally takes the enemy's place: lane `E`, x 2.0 in every `G` row, turned to the hero. A `give` at
+frame 0, `power_up` on that frame (chest out, stands taller), a `V` row `aura` that names the ally. No hit, no
+camera row. The game has no slot for it yet: say so to the owner.
+
+### Weapons
+
+`WEAPON`: `none`, or where each one is (names: `pipeline/<id>/weapons.json`), with the frame of every change in brackets: "bokuto at the hip > in
+the right hand (-60) > at the hip (70)". `none` keeps weapons put away, and `find` then offers bare-hand clips.
+Drawing and putting back are own beats: `draw`, `sheathe`.
 
 ### What a form cannot say
 
@@ -118,7 +145,7 @@ tools/anim/move.sh <id> find pipeline/<id>/forms/<Name>.form.md
 - Fix until there is no `FAIL`. Each `WARN`: fix it, or know why you keep it.
 - `find` says `NOTHING FITS` for a beat: first try a neighbour verb, way or height that still reads the
   same, at most two such changes per beat. Then a recipe if it is a hand gesture. Else tell the owner that
-  motion is missing. Known gaps: open-hand swipes while running, a launch with a punch in the air.
+  motion is missing. Known gap: open-hand swipes while running (stop first, then swipe).
 - Read the pose sentences alone, as a stranger. Can you act it out without guessing? If not, rewrite.
 
 ## 6. Show the owner

@@ -6,10 +6,13 @@ every answer that matches. Under 2 of 3 points nothing fits, and the tool says s
 """
 import glob
 import json
+import math
 import os
 import re
 
+import clip_tags
 import gesture_words
+import travel
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -22,6 +25,7 @@ LEAN = {"back": -15, "slight": 10, "lean": 20, "deep": 35, "flat": 45}
 HIGH = (("overhead", r"overhead|above (his|her|the) head|over (his|her|the) head"), ("head", r"\bchin\b|\bface\b|head height|\bear\b"),
         ("chest", r"chest|shoulder|collarbone"), ("waist", r"waist|\bhip\b|belt"), ("knee", r"\bknees?\b"))
 SLOW = ("wait", "hold")
+HIP = 0.95    # metres: a grown Star Rail hero, for one who is not measured yet
 F = 60.0
 
 
@@ -51,6 +55,12 @@ def says_recipe(b):
     return b["hint"].lower().startswith("recipe") or (b["feet"] == "planted" and re.search(r"\brecipe\b", b["hint"], re.I) is not None)
 
 
+def named_clip(b):
+    """The clip a row names together with a piece of it ("HSR_Draw_Stand 0.60-0.90"), or None"""
+    m = re.search(r"([A-Za-z]\w*(?:/\w+)?)\s+\d+\.\d+-\d+\.\d+", b["hint"])
+    return m[1] if m else None
+
+
 def groups(all_beats):
     """Beats that must come from one clip: a strike takes the wind-up and wait before it and the follow and hold after.
     A cast is a recipe of its own, with the follow and hold after it. use: idle | battle | recipe | clip"""
@@ -72,6 +82,14 @@ def groups(all_beats):
                     j += 1
             while j < len(all_beats) and use[j] == "clip" and all_beats[j]["verb"] in SLOW:
                 j += 1
+        if use[i] == "clip":    # rows that name different clips cannot come from one
+            said = named_clip(all_beats[i])
+            for k in range(i + 1, j):
+                now = named_clip(all_beats[k])
+                if now and said and now != said:
+                    j = k
+                    break
+                said = said or now
         out.append({"use": use[i], "beats": all_beats[i:j]})
         i = j
     for g in out:
@@ -99,8 +117,19 @@ def question(g):
         q["low"] = True
     if b["lean"] in LEAN:
         q["lean"] = LEAN[b["lean"]]
-    if b["verb"] in ("run", "step"):
-        q["travel"] = True
+    way = b.get("travels") or b["verb"]
+    if b["verb"] == "step" and b.get("brakes"):
+        q["kinds"] = ["walk_stop" if b["brakes"] == "walk" else "stop"]    # the last step of a run is the start of that run's own stop
+        q.pop("lean", None)
+    elif b["verb"] == "step" and way == "step":
+        q["travel"] = True    # one step: any clip whose body moves, not a piece of a walk
+    elif b["verb"] in travel.ON_FOOT:
+        q["kinds"] = {"walk": ["walk"], "run": ["run", "dash"], "dash": ["dash", "run"]}.get(way, ["run", "dash"])
+        lean = q.pop("lean", None)    # a run leans as fast as it goes: the lean only decides between two that fit
+        q["pace"] = b["metres"] / b["n"] * F / b["hip"] if b.get("metres") else 0
+        return q if lean is None else dict(q, leans=lean)
+    if b["verb"] in ("draw", "sheathe"):
+        return {"blow": False, "kinds": [b["verb"]]}
     if q["blow"] and any(x["verb"] == "hold" for x in g["beats"]):
         q["held"] = True
     return q
@@ -124,12 +153,21 @@ def score(e, b, q):
     add("air" in q and (pose["height"] == "in the air" if b else bool(e["air"])), 3, "in the air")
     add("low" in q and pose["drop"] > .25, 3, "hips low (%s)" % pose["height"])
     add("lean" in q and abs(pose["lean"] - q["lean"]) <= 10, 2, "body leans %d degrees" % pose["lean"])
-    add("travel" in q and e["travel"] > .8, 2, "covers ground")
+    add("travel" in q and e["travel"] > .8 and not is_loop(e), 2, "covers ground")
+    if "kinds" in q:
+        is_a = clip_tags.tags(e)
+        kind = next((k for k in q["kinds"] if k in is_a and (k not in travel.CYCLES or "cycle" in e)), None)
+        add(kind is not None, 3 if kind == q["kinds"][0] else 2, "a %s" % kind)
     return points, why
 
 
+def is_loop(e):
+    """A walk or run made to go round and round: no use for one step."""
+    return "cycle" in e or bool(e.get("loop"))
+
+
 def full(q):
-    return ("limb" in q) + 3 * ("way" in q) + 2 * ("high" in q) + ("held" in q) + 3 * ("air" in q) + 3 * ("low" in q) + 2 * ("lean" in q) + 2 * ("travel" in q)
+    return ("limb" in q) + 3 * ("way" in q) + 2 * ("high" in q) + ("held" in q) + 3 * ("air" in q) + 3 * ("low" in q) + 2 * ("lean" in q) + 2 * ("travel" in q) + 3 * ("kinds" in q)
 
 
 def load_index(cid=None, folder=None):
@@ -192,7 +230,8 @@ def named(g, entries, names, made):
     by_id = {e["id"] for e in entries}
     own = src = None
     spans = {}
-    for b in [g["main"]] + g["beats"]:
+    said = [named_clip(b) for b in g["beats"] if named_clip(b)]
+    for b in [dict(g["main"], hint=said[0])] if said and (said[0] in names or said[0] in by_id) else [g["main"]] + g["beats"]:
         for word in re.findall(r"[A-Za-z0-9_]+(?:/[A-Za-z0-9_]+)?", b["hint"]):
             if own or src:
                 break
@@ -205,13 +244,24 @@ def named(g, entries, names, made):
     if not own and not src:
         return None
     for i, b in enumerate(g["beats"]):
-        m = re.search(r"%s\D{0,3}(\d+\.\d+)-(\d+\.\d+)" % re.escape(own or src), b["hint"])
-        if m:
-            spans[i] = (float(m[1]), float(m[2]))
+        names_it = "|".join(re.escape(x) for x in (own, src) if x)
+        m = re.search(r"(%s)\D{0,3}(\d+\.\d+)-(\d+\.\d+)" % names_it, b["hint"])
+        if m:    # seconds of the source clip: a cut-down own copy starts later
+            cut = made.get(tuple(src.split("/", 1)), (None, 0.0))[1] if src and own and m[1] == src else 0.0
+            spans[i] = (float(m[2]) - cut, float(m[3]) - cut)
     return own, src, spans
 
 
-def search(g, entries, cid, before=None, count=3):
+def needs(g, weapon):
+    """What the hands of this beat hold, or None when it does not matter: kicks, steps and jumps fit every weapon."""
+    b = g["main"]
+    if b["lead"] == "blade" or b["verb"] in ("draw", "sheathe"):
+        held = clip_tags.wanted(weapon)
+        return "one_hand" if held == "bare" else held
+    return "bare" if b["verb"] in ("strike", "toss") and b["lead"] in ("R_hand", "L_hand", "both_hands") else None
+
+
+def search(g, entries, cid, before=None, count=3, weapon=None, used=None):
     """-> up to `count` candidates [{clip or None, id, why, points, full, entry, blow, offset, end, bring}], best first"""
     made, names = own_clips(cid)
     out, seen = [], set()
@@ -221,14 +271,15 @@ def search(g, entries, cid, before=None, count=3):
         e = next((e for e in entries if e["id"] == src), None)
         cut = next((v for v in made.values() if v[0] == own), (own, 0.0, None))
         out.append({"clip": "imported/" + own if own else None, "id": own or src, "source": src, "why": ["the form names it"], "points": 0, "full": 0, "entry": e,
-                    "blow": _best_blow(e, question(g)) if e else None, "offset": cut[1], "end": cut[2], "spans": spans, "there": bool(own) or has_library(src)})
+                    "blow": _best_blow(e, question(g), (used or {}).get(src)) if e else None, "offset": cut[1], "end": cut[2], "spans": spans, "there": bool(own) or (e is not None and clip_tags.can_fetch(e))})
         seen.add(own or src)
     q = question(g)
     most = full(q)
-    rows = []
+    rows, hold = [], needs(g, weapon)
     for e in entries if most >= LIMITS["find"]["least_points"] else []:
-        if REACTION.search(e["id"]):
+        if REACTION.search(e["id"]) or not clip_tags.can_fetch(e) or not clip_tags.suits(e, cid):
             continue
+        fit = clip_tags.fits(clip_tags.weapon(e), hold)
         for b in (e["blows"] if q["blow"] else [None]):
             if b and "kind" in q and b["kind"] != q["kind"]:
                 continue
@@ -236,14 +287,23 @@ def search(g, entries, cid, before=None, count=3):
             if points < LIMITS["find"]["fits_share"] * most:
                 continue
             hero, clip = e["id"].split("/", 1)
-            own = (clip, 0.0, None) if hero == cid else made.get((hero, clip))
+            if b and (used or {}).get(e["id"]) is not None and b["contact"] <= used[e["id"]] < e["blows"][-1]["contact"]:
+                continue    # an earlier strike of this move plays that blow: this one gets the next
+            own = owned(e, cid, made, names)
             if own and own[2] is not None and b and not own[1] <= b["contact"] <= own[2]:
                 own = None    # the cut-down copy does not hold this moment
             rank = points + (LIMITS["find"]["own_bonus"] if own else 0) + (LIMITS["find"]["same_as_before_bonus"] if own and as_part(own[0]) == before else 0)
-            there = bool(own) or has_library(e["id"])
-            rank -= 0 if there else LIMITS["find"]["not_here_penalty"]
+            rank -= LIMITS["find"]["other_source_penalty"] if clip_tags.source(e["id"]).get("index") == "packs.json" else 0    # Star Rail first
+            rank -= LIMITS["find"]["pace_penalty"] * abs(math.log2(q["pace"] / e["cycle"]["speed"])) if q.get("pace") and "cycle" in e else 0
+            rank += LIMITS["find"]["same_as_before_bonus"] if "stop" in q.get("kinds", ()) and e["id"].endswith("Stop_R") else 0    # the Star Rail loops end where the _R stop starts
+            rank -= abs(e["start"].get("lean", 0) - q["leans"]) / LIMITS["find"]["lean_apart_deg"] if "leans" in q else 0
+            if hold:
+                rank += {1: LIMITS["find"]["own_bonus"], 0: -LIMITS["find"]["wrong_weapon_penalty"]}.get(fit, 0)
+                why = why + ["made for %s" % clip_tags.weapon(e).replace("_", " ")]
             rows.append({"clip": as_part(own[0]) if own else None, "id": own[0] if own else e["id"], "source": e["id"], "why": why, "points": points, "full": most,
-                         "entry": e, "blow": b, "offset": own[1] if own else 0.0, "end": own[2] if own else None, "spans": {}, "rank": rank, "there": there})
+                         "entry": e, "blow": b, "offset": own[1] if own else 0.0, "end": own[2] if own else None, "spans": {}, "rank": rank, "there": True, "fit": fit})
+    if any(r["fit"] for r in rows):    # a clip made for another weapon only when there is nothing else
+        rows = [r for r in rows if r["fit"]]
     for r in sorted(rows, key=lambda r: (-r["rank"], r["entry"]["length"], r["id"])):
         if r["id"] not in seen:
             seen.add(r["id"])
@@ -251,13 +311,19 @@ def search(g, entries, cid, before=None, count=3):
     return out[:count]
 
 
-def has_library(index_id):
-    hero = index_id.split("/", 1)[0]
-    return os.path.isfile(os.path.join(ROOT, "assets/characters", hero, hero + "_imported.res"))
+def owned(e, cid, made, names):
+    """The hero's own copy of an index entry as (clip name, seconds cut off its start, last second or None), or None."""
+    hero, clip = e["id"].split("/", 1)
+    src = clip_tags.source(e["id"]) if clip_tags.raw(e) else {}
+    if hero == cid and not src or src.get("hero") == cid and clip in names:
+        return (clip, 0.0, None)
+    return made.get((hero, clip)) or ((brought_name(e["id"]), 0.0, None) if brought_name(e["id"]) in names else None)
 
 
-def _best_blow(e, q):
-    return max(e["blows"], key=lambda b: (score(e, b, q)[0], b["speed"])) if e["blows"] else None
+def _best_blow(e, q, after=None):
+    """The blow that fits best; after: the contact second an earlier strike of this move took from the same clip."""
+    blows = [b for b in e["blows"] if after is None or b["contact"] > after] or e["blows"]
+    return max(blows, key=lambda b: (score(e, b, q)[0], b["speed"])) if blows else None
 
 
 def trims(g, c, contact):
@@ -270,11 +336,19 @@ def trims(g, c, contact):
     main = g["main"]
     at = g["beats"].index(main)
     fast = J["recorded_strike_speed"] if c["id"].startswith(RECORDED) else 1.0
-    if c["spans"]:
-        at = at if at in c["spans"] else min(c["spans"], key=lambda i: abs(i - at))
-        a, b = c["spans"][at]
+    if c["spans"]:    # every row that names a piece plays exactly that piece; the rows between take what is left
+        for i, (a, b) in c["spans"].items():
+            out[i] = {"from": a, "to": b, "speed": (b - a) * F / g["beats"][i]["n"], "short": 0}
+        at = min(c["spans"])
         low, high = 0.0, end if end is not None else 1e9
-        out[at] = {"from": a, "to": b, "speed": max(0.2, min(4.0, (b - a) * F / g["beats"][at]["n"])), "short": 0}
+    elif e and "cycle" in e and main["verb"] in travel.ON_FOOT and main.get("metres"):
+        speed, pieces, steps = travel.cycle_pieces(e, main["metres"], main["n"], c["hip"])
+        left, all_pieces = main["n"], []
+        for a, b in pieces:
+            n = left if (a, b) == pieces[-1] and len(all_pieces) == len(pieces) - 1 else round((b - a) / speed * F)
+            all_pieces.append({"from": a - c["offset"], "to": b - c["offset"], "speed": speed, "short": 0, "beat": main, "n": n, "wrap": bool(all_pieces), "steps": steps})
+            left -= n
+        return all_pieces
     elif blow and main["verb"] in ("strike", "toss"):
         hit = blow["contact"] - c["offset"]
         f = contact if contact is not None and main["a"] <= contact <= main["b"] else main["b"]
@@ -300,9 +374,13 @@ def trims(g, c, contact):
         src -= size
     src = out[at]["to"]
     for i in range(at + 1, len(g["beats"])):
+        if i in out:
+            src = out[i]["to"]
+            continue
+        top = min([out[k]["from"] for k in out if k > i and out[k]["from"] >= src] + [high])
         d, slow = g["beats"][i]["n"] / F, g["beats"][i]["verb"] in SLOW
         sp = J["slow_speed"] if slow else 1.0
-        room = max(0.0, high - src)
+        room = max(0.0, top - src)
         if room < d * sp:
             sp = max(0.2 if slow else J["speed_low"], room / d)
         size = min(room, d * sp)
@@ -347,13 +425,17 @@ def by_hand(g, weapon):
 
 
 def bring(cid, index_id):
-    if not has_library(index_id):
-        return ["NOT IN THE PROJECT: only its numbers are here. Take another one, or ask the main session to fetch the motion file"]
+    if not fetchable(index_id):
+        return ["NOT IN THE PROJECT: only its numbers are here. Take another one of the list"]
     return ["this hero does not have it yet. To use it, first run: tools/anim/move.sh %s bring %s" % (cid, index_id)]
 
 
+def fetchable(index_id):
+    return any(e["id"] == index_id and clip_tags.can_fetch(e) for e in load_index())
+
+
 def brought_name(index_id):
-    return "Shared_" + index_id.replace("/", "_")
+    return "Shared_" + re.sub(r"\W+", "_", index_id)
 
 
 def contact_in(rows, g):
@@ -365,18 +447,37 @@ def contact_in(rows, g):
     return None
 
 
-def answers(rows, cid, entries=None):
+def answers(rows, cid, entries=None, weapon=None):
     """-> the groups, each with `found` (candidates with `pieces`)"""
     entries = load_index(cid) if entries is None else entries
-    out, before = groups(beats(rows)), None
+    all_beats = beats(rows)
+    hip = hip_height(cid)
+    for last, b in zip([None] + all_beats, all_beats):
+        if b["verb"] in travel.ON_FOOT:
+            b["hip"], b["brakes"] = hip, last["verb"] if last and last["verb"] in ("walk", "run") else None
+            b["metres"] = travel.metres(rows, b["a"], b["b"])
+            b["travels"] = travel.way(b["metres"], b["n"]) if b["metres"] else None
+    out, before, used, hip = groups(all_beats), None, {}, hip
     for g in out:
         g["found"] = []
         if g["use"] == "clip" and not hand_move(g):
-            g["found"] = search(g, entries, cid, before)
+            g["found"] = search(g, entries, cid, before, weapon=weapon, used=used)
+            if g["found"] and g["found"][0]["blow"] and not g["found"][0]["spans"]:
+                used[g["found"][0]["source"]] = g["found"][0]["blow"]["contact"]
             for c in g["found"]:
+                c["hip"] = hip
                 c["pieces"] = trims(g, c, contact_in(rows, g))
             before = next((c["clip"] for c in g["found"][:1]), before)
     return out
+
+
+def hip_height(cid):
+    """How high this hero's hips stand, in metres (the measured body), or a grown hero's."""
+    path = os.path.join(HERE, "bodies", cid + ".json")
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            return float(json.load(f).get("hip") or HIP)
+    return HIP
 
 
 def by_recipe(g, weapon):
@@ -386,14 +487,14 @@ def by_recipe(g, weapon):
 
 def gestures(rows, cid, sentence, weapon="none", entries=None):
     """What `form` prints about gestures: every beat that becomes a recipe, and which known gesture it is."""
-    return ["%-7s %s" % line for g in answers(rows, cid, entries) if by_recipe(g, weapon) for line in gesture_words.tell(g, sentence)]
+    return ["%-7s %s" % line for g in answers(rows, cid, entries, weapon) if by_recipe(g, weapon) for line in gesture_words.tell(g, sentence)]
 
 
 def say(rows, cid, weapon="none", entries=None, sentence=""):
     """The printout of `find`."""
     out = []
     idle = idle_clip(cid)
-    for n, g in enumerate(answers(rows, cid, entries), 1):
+    for n, g in enumerate(answers(rows, cid, entries, weapon), 1):
         title = "BEATS " if len(g["beats"]) > 1 else "BEAT "
         out.append("%d. %s%s" % (n, title, ", ".join(b["label"] for b in g["beats"])))
         if g["use"] == "idle":
@@ -413,6 +514,10 @@ def say(rows, cid, weapon="none", entries=None, sentence=""):
         for k, c in enumerate(g["found"], 1):
             score_text = "" if not c["full"] else "  (%d of %d points)" % (c["points"], c["full"])
             out.append("   %d) %s%s: %s" % (k, c["clip"] or c["id"], score_text, ", ".join(c["why"])))
+            if c["pieces"] and "steps" in c["pieces"][0]:
+                b = g["main"]
+                out.append("        %s: %.1f m in %d frames = %.1f steps, the loop plays at speed %.2f" % (b["label"], b["metres"], b["n"], c["pieces"][0]["steps"], c["pieces"][0]["speed"]))
+                c = dict(c, pieces=[])
             for p in c["pieces"]:
                 note = "; the clip is %d frames too short here" % p["short"] if p["short"] > 1 else ""
                 out.append("        %-18s from %.2f to %.2f, speed %.2f%s" % (p["beat"]["label"], p["from"], p["to"], p["speed"], note))

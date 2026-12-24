@@ -1,7 +1,13 @@
 """Check a filled move form before anything is built (tools/anim/move.sh <id> form <Name>).
 Reads every ```form block. Frames are 60 a second; frame 0 is the main contact. Prints FAIL (must fix) and WARN (look again)."""
+import json
+import os
 import re
-VERB = dict(ready=(6, 60), gather=(8, 40), wait=(6, 30), run=(16, 90), pounce=(6, 20), vanish=(2, 10), strike=(3, 8), follow=(6, 16), hold=(10, 60), rise=(8, 30),
+
+import travel
+
+CONTACT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "move_limits.json"), encoding="utf-8"))["contact"]
+VERB = dict(ready=(6, 60), gather=(8, 40), wait=(6, 30), walk=(20, 90), run=(16, 90), pounce=(6, 20), vanish=(2, 10), strike=(3, 8), follow=(6, 16), hold=(10, 60), rise=(8, 30),
             air=(4, 60), fall=(8, 40), land=(3, 12), home=(20, 60), draw=(6, 30), sheathe=(16, 60), cast=(12, 60),
             gesture=(12, 60), toss=(6, 14), step=(10, 24), hover=(12, 200), settle=(20, 60))
 FOE = dict(stand=(1, 400), notice=(6, 30), sway=(8, 24), duck=(8, 24), hop_back=(11, 24), brace=(6, 40), unaware=(6, 60), jolt=(4, 30), launch=(12, 32), hang=(4, 24), fly=(14, 40), tumble=(10, 40),
@@ -11,7 +17,7 @@ EVADE = ('sway', 'duck', 'hop_back')
 LIST = dict(lead='R_hand L_hand both_hands R_finger L_finger R_foot L_foot blade body head none'.split(), way='forward back up down left right up_forward down_forward left_forward right_forward none'.split(),
             stance='upright bent deep kneel air lying'.split(), lean='back none slight lean deep flat'.split(), feet='planted step_L step_R run off_floor hidden slide'.split(),
             speed='build even burst brake drift ease rise fall freeze'.split())
-SPEED_OK = dict(strike=('burst',), wait=('drift',), hold=('drift',), vanish=('even',), pounce=('even',), rise=('rise',), fall=('fall',), follow=('brake',), home=('ease',), run=('even',), gather=('build', 'ease'), settle=('ease',), hover=('drift', 'ease'), toss=('burst', 'ease'))
+SPEED_OK = dict(strike=('burst',), wait=('drift',), hold=('drift',), vanish=('even',), pounce=('even',), rise=('rise',), fall=('fall',), follow=('brake',), home=('ease',), walk=('even',), run=('even',), gather=('build', 'ease'), settle=('ease',), hover=('drift', 'ease'), toss=('burst', 'ease'))
 # Optional lanes: letter -> (number of fields, {field number: allowed words}). The first field is always start>end.
 LANE = dict(F=(4, {1: 'neutral half_smile grin wide_smile focused cold angry pain surprised'.split(), 2: 'target hand prop ally up down camera closed'.split()}),
             H=(3, {1: 'relaxed open claw fist point flick pinch cup flat grip'.split(), 2: 'relaxed open claw fist point flick pinch cup flat grip'.split()}),
@@ -19,7 +25,7 @@ LANE = dict(F=(4, {1: 'neutral half_smile grin wide_smile focused cold angry pai
             V=(5, {}), M=(5, {1: 'neutral hand shoulder low_wide wide target face behind high'.split(), 2: 'still push pull follow whip orbit cut return shake'.split()}),
             W=(3, {}), T=(3, {}), D=(3, {}))
 HEAD = 'MOVE HERO KIND TARGET SENTENCE FEEL REFERENCE MUST_READ_AS MUST_NOT WEAPON COLOUR'.split()
-KIND = dict(basic=(90, 180), light=(120, 240), heavy=(120, 240), followup=(120, 240), ultimate=(300, 480))      # owner's guideline; a character may break it
+KIND = dict(basic=(90, 180), light=(120, 240), heavy=(120, 240), followup=(120, 240), buff=(120, 240), ultimate=(300, 480))      # owner's guideline; a character may break it
 LEVEL = 'none L1 L2 L3 L4'.split()
 
 FRAMES = re.compile(r'-?\d+>-?\d+$')
@@ -57,6 +63,15 @@ def shape(rows):
             elif not FRAMES.match(r[0]): bad.append(where + 'frames are written start>end, like -42>-36')
             elif int(r[0].split('>')[0]) >= int(r[0].split('>')[1]): bad.append(where + 'the end must be later than the start')
     return bad
+
+
+def unseen(A, frame, span):
+    """The hit shows during a vanish, or while he still stands where he came back (the late wound): no way home or second vanish yet."""
+    for i, r in enumerate(A):
+        if r[1] == 'vanish' and span(r)[0] <= frame <= span(r)[1] + CONTACT['vanish_late']:
+            after = [x[1] for x in A[i + 1:] if span(x)[0] < frame]
+            if not {'vanish', 'home', 'settle', 'ready', 'run', 'walk', 'step'} & set(after): return True
+    return False
 
 
 def check(text, search=False):
@@ -99,7 +114,7 @@ def check(text, search=False):
         prop = c[1] not in LIST['lead']
         if prop and not flown: bad(f'C {f}: no P row brings "{c[1]}" to the target on this frame')
         if kind == 'release' and not any(len(r) > 2 and r[1] == c[2] and r[2] == 'fly' and span(r)[0] == f for r in rows['P']): bad(f'C {f}: no P row starts to fly on this frame')
-        if not prop and not any(a <= f <= b for a, b in strikes) and not any(r[1] == 'vanish' and span(r)[0] <= f <= span(r)[1] + 24 for r in A): bad(f'C {f}: no strike or vanish row covers this frame')
+        if not prop and not any(a <= f <= b for a, b in strikes) and not unseen(A, f, span): bad(f'C {f}: no strike row covers this frame, and he is not standing behind the enemy after a vanish (at most {CONTACT["vanish_late"]} frames)')
         lead = [r[2] for r in A if r[1] in ('strike', 'toss') and span(r)[0] <= f <= span(r)[1] and len(r) > 2]
         if lead and not prop and lead[0] != c[1]: bad(f'C {f}: touches with {c[1]}, but the strike row leads with {lead[0]}')
         if lv not in LEVEL: bad(f'C {f}: level must be one of {" ".join(LEVEL)}')
@@ -110,9 +125,17 @@ def check(text, search=False):
         elif kind == 'give':
             if not any(span(r)[0] == f and r[1] in ('receive', 'power_up') for r in E): bad(f'C {f}: the ally needs a receive or power_up row that starts on this frame')
         elif kind == 'miss':
-            if not .08 <= gap <= .25: bad(f'C {f}: a miss needs a gap of 0.08 to 0.25 m')
-            if not now or now[0][1] not in EVADE or not 3 <= f - span(now[0])[0] <= 14: bad(f'C {f}: the enemy must start an evade 3 to 14 frames before a miss')
+            if not CONTACT['miss_gap'][0] <= gap <= CONTACT['miss_gap'][1]: bad(f'C {f}: a miss needs a gap of {CONTACT["miss_gap"][0]} to {CONTACT["miss_gap"][1]} m')
+            if not now or now[0][1] not in EVADE or not CONTACT['evade_lead'][0] <= f - span(now[0])[0] <= CONTACT['evade_lead'][1]: bad(f'C {f}: the enemy must start an evade {CONTACT["evade_lead"][0]} to {CONTACT["evade_lead"][1]} frames before a miss')
             if lv != 'none': bad(f'C {f}: a miss has level none')
+    misses = sorted(int(c[0]) for c in rows['C'] if len(c) == 9 and c[3] == 'miss')
+    for f0, f1 in zip(misses, misses[1:]):
+        if f1 - f0 < CONTACT['misses_apart']: warn(f'C {f1}: {f1 - f0} frames after the last miss. Misses are at least {CONTACT["misses_apart"]} frames apart, else the first dodge cannot finish')
+    if head['KIND'] == 'buff':
+        if 'hit' in seen or 'give' not in seen: bad('KIND buff needs a C row of kind give and no hit')
+        if not any(r[1] == 'power_up' for r in E): bad('KIND buff: the ally needs a power_up row (stands taller, glows)')
+        if not any(re.search(r'\bally\b', ' '.join(r[3:]), re.I) for r in rows['V']): bad('KIND buff: no V row puts an effect on the ally (aura light M)')
+    elif 'give' in seen: warn('a give without KIND buff: `wire` would put this move in the place of an attack')
     if not {'hit', 'give'} & set(seen): bad('no hit or give in the C rows')
     hitf = [int(c[0]) for c in rows['C'] if c[3] in ('hit', 'give')]
     if 0 not in hitf: bad('the main hit must be frame 0')
@@ -134,6 +157,7 @@ def check(text, search=False):
             for r in A:
                 a, b = span(r)
                 if len(r) > 6 and a < f1 and b > f0 and r[6] == 'planted': bad(f'G {f0}>{f1}: the hero travels while "{r[1]}" has planted feet')
+    for level, text in travel.problems(rows, [(*span(r), r[1], r[6]) for r in A if len(r) == 10]): out.append(level + ' ' + text)
     a0, z0 = span(A[0])[0], span(A[-1])[1]
     for k, (n, words) in LANE.items():
         for r in rows[k]:

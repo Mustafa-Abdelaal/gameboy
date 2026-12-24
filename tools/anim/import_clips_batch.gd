@@ -9,6 +9,8 @@ extends "res://tools/anim/import_clip.gd"
 ##                          "clips":[{"anim":"Ani_Hit","name":"Hit","loop":true,"no_root_motion":true,
 ##                                    "in_place":false,"trim":"0.5,2.0","turn_y":180}, ...]}
 ##   --report=res://y.json   written at the end: {"results":[{"name","anim","ok","error","length","loop"}...]}
+##   a spec may also hold "fit_body" and "source_profile" (import_clip.gd's --fit-body and --source-profile), and
+##   {"jobs": [spec, spec, ...]} does clips from several files in the same Godot run.
 ## Exit code 0 when every clip imported, 1 when at least one failed.
 
 var _cur_args := {}
@@ -49,9 +51,19 @@ func _batch() -> void:
 		printerr("import_clips_batch: cannot read --spec")
 		quit(2)
 		return
+	var results := []
+	for job in spec.get("jobs", [spec]):
+		results.append_array(_one_file(job))
+		if _cached_src != null:
+			_cached_src.free()
+			_cached_src = null
+	_finish(spec["jobs"][0] if spec.has("jobs") else spec, results, cmd)
+
+
+## Every clip of one source file -> [{"name", "anim", "ok", "loop", "code"}]
+func _one_file(spec: Dictionary) -> Array:
 	var base_children := root.get_children()
 	var results := []
-	var failed := 0
 	for c in spec["clips"]:
 		_cur_args = {"character": spec["character"], "file": spec["file"], "name": c["name"],
 			"anim": c["anim"], "library": spec.get("library", "imported"),
@@ -67,6 +79,10 @@ func _batch() -> void:
 			_cur_args["source-turn-y"] = str(c["turn_y"])
 		if spec.get("fingers", false):
 			_cur_args["fingers"] = "1"
+		if spec.get("fit_body", false):
+			_cur_args["fit-body"] = "1"
+		if String(spec.get("source_profile", "")) != "":
+			_cur_args["source-profile"] = spec["source_profile"]
 		if spec.has("fps"):
 			_cur_args["fps"] = str(spec["fps"])
 		if spec.has("exclude_bones"):
@@ -83,12 +99,13 @@ func _batch() -> void:
 				root.remove_child(n)
 				n.free()
 		results.append({"name": c["name"], "anim": c["anim"], "ok": code == 0, "loop": bool(c.get("loop", false)), "code": code})
-		if code != 0:
-			failed += 1
-	# lengths from the saved library
+	return results
+
+
+## Lengths from the saved library, the report and the exit code.
+func _finish(spec: Dictionary, results: Array, cmd: Dictionary) -> void:
+	var failed := results.filter(func(r: Dictionary) -> bool: return not r["ok"]).size()
 	var lib_path := ""
-	for r in results:
-		pass
 	var cid := String(spec["character"])
 	var model_path := _find_model(cid)
 	LIB_NAME = String(spec.get("library", "imported"))

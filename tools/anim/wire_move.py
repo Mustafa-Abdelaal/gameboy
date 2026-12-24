@@ -721,6 +721,8 @@ def wire(cid, form, dry=False, undo=False):
     written, refused = [], ""
     if ultimate:
         refused = "an ultimate is another skill's work. Nothing was written; WRITTEN below means what a normal timeline would hold."
+    elif kind == "buff":
+        refused = "the game has no slot for a buff on an ally yet, and the hero's light stays as it is. WRITTEN below means what a timeline would hold."
     elif re.search(r"^(hits_in_turn|fit_clip) = true", old_text, re.M):
         refused = "%s is a hand-built timeline with hits_in_turn or fit_clip. It is not replaced." % timeline
     elif not skin_text:

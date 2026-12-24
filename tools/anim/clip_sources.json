@@ -1,0 +1,33 @@
+{
+  "about": "Where the clips come from that are not in the game yet, and what each hero holds. index_export.py measures them, find offers them, bring fetches them. kind: unity = Star Rail .anim text files on a rigged .glb, glb = clips inside one .glb, stock = Mixamo clips measured on a hero's stock library. Paths are from the repo root.",
+  "sources": {
+    "saber": {"kind": "unity", "index": "star_rail_export.json", "rig": "pipeline/saber/work/saber_rigged.glb", "bonemap": "pipeline/saber/bonemap.json", "files": ["inbox/saber/hsr_export/**/anim/*.anim"], "skip": "Empty|Camera"},
+    "mydei": {"kind": "unity", "index": "star_rail_export.json", "rig": "pipeline/mydei/work/mydei_rigged.glb", "bonemap": "pipeline/mydei/bonemap.json", "files": ["inbox/mydei/hsr_export/**/anim/*.anim"], "skip": "Empty|Camera"},
+    "archer": {"kind": "unity", "index": "star_rail_export.json", "rig": "pipeline/archer/work/archer_rigged.glb", "bonemap": "pipeline/archer/bonemap.json", "files": ["inbox/archer/hsr_export/**/anim/*.anim"], "skip": "Empty|Camera"},
+    "welt": {"kind": "unity", "index": "star_rail_export.json", "rig": "pipeline/welt/work/welt_rigged.glb", "bonemap": "pipeline/welt/bonemap.json", "files": ["inbox/welt/hsr_export/**/anim/*.anim"], "skip": "Empty|Camera"},
+    "phainon": {"kind": "unity", "index": "star_rail_export.json", "rig": "pipeline/phainon/work/phainon_rigged.glb", "bonemap": "pipeline/phainon/bonemap.json", "files": ["inbox/phainon/hsr_export/**/anim/*.anim"], "skip": "Empty|Camera"},
+    "gilgamesh": {"kind": "unity", "index": "star_rail_export.json", "rig": "pipeline/gilgamesh/work/gilgamesh_rigged.glb", "bonemap": "pipeline/gilgamesh/bonemap.json", "files": ["inbox/gilgamesh/hsr_export/**/anim/*.anim"], "skip": "Empty|Camera"},
+    "flame_reaver": {"kind": "unity", "index": "star_rail_export.json", "rig": "pipeline/flame_reaver/work/flame_reaver_rigged.glb", "bonemap": "pipeline/flame_reaver/bonemap.json", "files": ["inbox/flame_reaver/hsr_export/**/anim/*.anim"], "skip": "Empty|Camera"},
+    "aml_minion02": {"kind": "unity", "index": "star_rail_export.json", "rig": "pipeline/aml_minion02/work/aml_minion02_rigged.glb", "bonemap": "pipeline/aml_minion02/bonemap.json", "files": ["inbox/aml_minion02/hsr_export/**/anim/*.anim"], "skip": "Empty|Camera|^maze$|Detect"},
+    "aml_minion03": {"kind": "unity", "index": "star_rail_export.json", "rig": "pipeline/aml_minion03/work/aml_minion03_rigged.glb", "bonemap": "pipeline/aml_minion03/bonemap.json", "files": ["inbox/aml_minion03/hsr_export/**/anim/*.anim"], "skip": "Empty|Camera"},
+    "hsr_male": {"kind": "unity", "index": "star_rail_export.json", "rig": "pipeline/welt/work/welt_rigged.glb", "bonemap": "pipeline/welt/bonemap.json", "profile": "welt", "body": "man", "files": ["inbox/hsr_common/hsr_export/all/Avatar_Male_*.anim"], "strip": "^Avatar_Male_Adv_Ani_", "skip": "StandBy|Alert|(Up|Down)30|Stairs"},
+    "hsr_maid": {"kind": "unity", "index": "star_rail_export.json", "rig": "pipeline/saber/work/saber_rigged.glb", "bonemap": "pipeline/saber/bonemap.json", "profile": "saber", "body": "woman", "files": ["inbox/hsr_common/hsr_export/all/Avatar_Maid_*.anim"], "strip": "^Avatar_Maid_Adv_Ani_", "skip": "StandBy|Alert|(Up|Down)30|Stairs"},
+    "acheron": {"kind": "glb", "index": "star_rail_export.json", "rig": "pipeline/gintoki/work/sword_src/acheron/anim.glb", "bonemap": "tools/anim/bonemaps/hsr_unity.json"},
+    "mar_7th": {"kind": "glb", "index": "star_rail_export.json", "rig": "pipeline/gintoki/work/sword_src/mar_7th/anim.glb", "bonemap": "tools/anim/bonemaps/hsr_unity.json", "strip": "^Avatar_Mar_7th_10_"},
+    "ual1": {"kind": "glb", "index": "packs.json", "rig": "assets/animations/ual1/UAL1_Standard.glb", "bonemap": "tools/anim/bonemaps/ue_mannequin.json", "skip": "TPose|Dance|Driving|Fixing|Interact|PickUp|Pistol|Push|Sitting|Swim|Talking|Torch"},
+    "ual2": {"kind": "glb", "index": "packs.json", "rig": "assets/animations/ual2/UAL2_Standard.glb", "bonemap": "tools/anim/bonemaps/ue_mannequin.json", "skip": "TPose|Chest_Open|Climb|Consume|Farm|FoldArms|Lantern|_No_|Rail|Phone|Tree|Carry|Yes|Zombie_(Idle|Walk)"},
+    "stock": {"kind": "stock", "index": "packs.json", "hero": "gintoki", "library": "assets/characters/gintoki/gintoki_stock.res", "skip": "Hip_?Hop|Female"},
+    "mix": {"kind": "stock", "index": "packs.json", "hero": "gintoki", "library": "assets/characters/gintoki/gintoki_imported.res", "skip": "^(?!Mix_)"}
+  },
+  "women": ["alice", "saber", "kiana", "raiden_shogun", "raiden_mei", "lasignora"],
+  "two_hand_gap": 0.22,
+  "weapons": {
+    "saber": {"is": "two_hand"}, "phainon": {"is": "big"}, "flame_reaver": {"is": "big"}, "acheron": {"is": "one_hand"}, "mar_7th": {"is": "one_hand"},
+    "archer": {"is": "one_hand", "clips": {"Skill02(?!to)|PassiveSkill": "bow"}}, "welt": {"is": "caster"}, "gilgamesh": {"is": "caster"}, "mydei": {"is": "bare"},
+    "aml_minion02": {"is": "bare"}, "aml_minion03": {"is": "bare"}, "hsr_male": {"is": "any"}, "hsr_maid": {"is": "any"},
+    "ual1": {"is": "bare", "clips": {"^Sword": "one_hand", "Spell": "caster"}}, "ual2": {"is": "bare", "clips": {"^Sword": "one_hand", "Shield": "one_hand"}},
+    "stock": {"is": "bare", "clips": {"Shield|Stable_?Sword|Sheathing|Withdrawing|Sword_?Fight": "one_hand", "Melee_?Attack": "two_hand", "Magic": "caster", "Arrow": "bow"}},
+    "mix": {"is": "two_hand", "clips": {"Idle": "any", "Draw|Sheathe": "one_hand"}},
+    "gintoki": {"is": "one_hand", "clips": {"Mix_Horizontal": "two_hand", "Hit|Defeat": "any"}}, "alice": {"is": "caster"}
+  }
+}
