@@ -8,14 +8,16 @@ Repaired on 2026-12-24. What was wrong in the first version, and why:
 - **The distance was 6.3 m.** In battle the enemy stands 11.5 m away, so the run now ends in one long low leap.
 
 Changed again on 2026-12-24: **one big hit**. The two small bursts out of the floor are gone (the owner's rule: a heavy is one big hit, and his words here ask for one slam). The move is now 4 s. `debris_rocks` is gone too: its stones roll for 2.4 s and kept the hero waiting.
-The blow is 0.04 s later in the clip than before (0.39-0.52): at the clip's own hit second the hand is fastest, the blade gets there a little after. The stop after the slam is one `hold` row with 0.07 s of clip, so the sword stays where it landed.
+The blow is 0.04 s later in the clip than before (0.38-0.51, which plays on from the pause at 0.33): the third film showed the blade on the floor 2 frames before frame 0, not on it. Not filmed since. The stop after the slam is one `hold` row with 0.07 s of clip, so the sword stays where it landed.
 
 For the builder:
 - `content/moves/phainon_heavy.tres` says 1 hit since 2026-12-24 (it was 3), with the same total damage. Change nothing there.
 - His sword **is** attached: `content/skins/phainon_default.tres` puts it in his right hand, and the battle and `watch` show it. The `try` pictures show empty hands, because `try` does not load the skin. Attach nothing. Judge the sword only in `watch`.
 - `sword held low` in the run row makes `plan` hold the sword arm down with the recipe `Arms_SwordLow`. It was made for a lighter sword: check in `watch` that the blade does not go through the floor or his legs.
 - Check in `watch`: both feet stay down from -72 to 40, and the blade touches the floor on frame 0. If it says earlier or later, write the clip seconds it prints.
-- He has no face shapes, so the face never changes; the shot before the slam shows him and the raised sword.
+- He has no face shapes, so the face never changes.
+- One camera from the run to the last picture of the slam. The two cuts were taken out: their cameras stand at the hero's home place and look at empty arena once he has run.
+- The gather, wait, strike, ready and land rows say `step_R`: his feet move in those clips (up to 0.53 m).
 
 ```form
 MOVE: Phainon_Heavy_Skyfall
@@ -29,14 +31,14 @@ MUST_READ_AS: a heavy weapon carried low, then hauled overhead; one huge slam in
 MUST_NOT: a light quick swing; a sideways slash; a spin; a foot that lifts while the sword goes up
 WEAPON: great sword in the right hand, both hands on it from the lift
 COLOUR: white-gold, dark dust
-A | -154>-148 | ready  | none  | none         | upright | none | planted   | ease  | stands with the sword low in his right hand, left hand hangs loose | Ani_StandBy 0.00-0.10
+A | -154>-148 | ready  | none  | none         | upright | none | step_R    | ease  | stands with the sword low in his right hand, left hand hangs loose | Ani_StandBy 0.00-0.10
 A | -148>-98  | run    | body  | forward      | bent    | lean | run       | even  | a heavy run at the enemy, the sword held low at his side in his right hand | Shared_hsr_male_Run
 A | -98>-80   | pounce | body  | forward      | air     | lean | off_floor | even  | one long low leap over the last metres, the sword still held low at his side | Shared_hsr_male_Run
-A | -80>-72   | land   | body  | down         | bent    | lean | planted   | brake | both feet slam down, wide apart, the sword tip low behind him | Ani_Skill01toSkill02 0.08-0.20
-A | -72>-36   | gather | blade | up           | upright | back | planted   | build | both hands haul the sword from the floor up over his head, back arched, both feet flat on the floor | Ani_Skill01toSkill02 0.20-0.60
-A | -36>-6    | wait   | blade | none         | upright | back | planted   | drift | the sword hangs high above his head, nothing else moves | Ani_Skill01 0.30-0.36
-A | -6>2      | strike | blade | down_forward | deep    | deep | planted   | burst | slams the sword straight down into the floor, hips dropping | Ani_Skill01 0.39-0.52
-A | 2>40      | hold   | none  | none         | deep    | deep | planted   | drift | the blade has stopped on the floor, he stays down behind it, both hands on the grip | Ani_Skill01 0.52-0.59
+A | -80>-72   | land   | body  | down         | bent    | lean | step_R    | brake | both feet slam down, wide apart, the sword tip low behind him | Ani_Skill01toSkill02 0.08-0.20
+A | -72>-36   | gather | blade | up           | upright | back | step_R    | build | both hands haul the sword from the floor up over his head, back arched, both feet flat on the floor | Ani_Skill01toSkill02 0.20-0.60
+A | -36>-6    | wait   | blade | none         | upright | back | step_R    | drift | the sword hangs high above his head, nothing else moves | Ani_Skill01 0.30-0.33
+A | -6>2      | strike | blade | down_forward | deep    | deep | step_R    | burst | slams the sword straight down into the floor, hips dropping | Ani_Skill01 0.38-0.51
+A | 2>40      | hold   | none  | none         | deep    | deep | planted   | drift | the blade has stopped on the floor, he stays down behind it, both hands on the grip | Ani_Skill01 0.51-0.58
 A | 40>42     | vanish | body  | back         | upright | none | hidden    | even  | not seen |
 A | 42>70     | ready  | none  | none         | upright | none | planted   | ease  | stands at his place, sword low, left hand hangs loose | Ani_StandBy 0.10-0.40
 E | -154>-120 | stand  | in its idle
@@ -51,11 +53,11 @@ C | 0 | blade | floor | hit | 0.00 | L3 | 16 | ground_slam; the floor bursts und
 G | -154 | 0.0  | 11.5 | 0.0 | 0.0
 G | -148 | 0.0  | 11.5 | 0.0 | 0.0
 G | -98  | 5.2  | 11.5 | 0.0 | 0.0
-G | -80  | 10.0 | 11.5 | 0.0 | 0.0
-G | 0    | 10.0 | 11.5 | 0.0 | 0.0
-G | 12   | 10.0 | 12.0 | 1.6 | 0.0
-G | 32   | 10.0 | 12.2 | 1.4 | 0.0
-G | 40   | 10.0 | 12.4 | 0.5 | 0.0
+G | -80  | 10.5 | 11.5 | 0.0 | 0.0
+G | 0    | 10.5 | 11.5 | 0.0 | 0.0
+G | 12   | 10.5 | 12.0 | 1.6 | 0.0
+G | 32   | 10.5 | 12.2 | 1.4 | 0.0
+G | 40   | 10.5 | 12.4 | 0.5 | 0.0
 G | 42   | 0.0  | 12.4 | 0.3 | 0.0
 G | 48   | 0.0  | 12.5 | 0.0 | 0.0
 G | 70   | 0.0  | 12.5 | 0.0 | 0.0
@@ -69,9 +71,7 @@ V | 0>24    | shock_floor light L    | CORE  | floor, spreading under the enemy 
 V | 0>18    | hit_blunt light L up   | CORE  | target's chest                       | 1.4 m, spikes up
 V | 0>30    | launch_streak light M up | CORE | target, straight up                 | 2 m
 V | 2>42    | dust_puff fire L       | SMOKE | round the blade                      | 1.6 m
-M | -148>-40 | low_wide | follow | small, stays low             | hero and enemy
-M | -36>-4   | low_wide | cut    | still                       | from the front, low: him and the sword high over his head
-M | -4>40    | wide     | cut    | shakes hard at the hit, then still | the floor, the sword and the enemy in the air
+M | -148>40 | target | follow | goes in with him, stops with him | both fighters
 M | 40>70    | neutral  | return | smooth                       | battle view
 N | -80 | layer_hit_heavy         | both feet land
 N | -36 | saber_layer_gather_tone | the sword hangs, a rising tone

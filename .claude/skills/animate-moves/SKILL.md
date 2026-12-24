@@ -5,14 +5,13 @@ description: Build a character's move from a filled-in move form (pipeline/<id>/
 
 # animate-moves
 
-One command does all the building: `build`. You check the hero, run it, do what its last line says, look at the
-pictures, report. **Never invent a number.**
+One command does all the building: `build`. Check the hero, run it, do what its last line says, look, report. **Never invent a number.**
 
 ## Words
 
 - **Clip**: one saved animation. **Beat**: one `A` row of the form (gather, wait, strike...).
-- **Join file**: `pipeline/<id>/recipes/<Name>.move.json`, pieces of clips in a row. **Part**: one piece in it.
-  **Blend**: the smooth change into the next part.
+- **Join file**: `pipeline/<id>/recipes/<Name>.move.json`, pieces of clips in a row. **Part**: one piece in it,
+  counted from 1 at the top. **Blend**: the smooth change into the next part.
 - **Recipe**: a file of poses, `pipeline/<id>/recipes/<Name>_hand.json`. `build` writes it, never you.
 - **Skin**: `content/skins/<id>_default.tres`, which clip, effects and sounds each move uses.
 - `<id>` is the character's folder name. `<Name>` is the form's `MOVE:` line.
@@ -21,7 +20,8 @@ Idle or victory pose, no form: [idle](references/idle.md).
 
 ## Never
 
-- Never build or save except with `tools/anim/move.sh`. `join_clips.gd` and `tools/pipeline.sh` delete clips.
+- Never build or save except with `tools/anim/move.sh`. `join_clips.gd` deletes clips.
+  A command that a `Next:` line tells you to run is allowed, also when this list names it.
 - Never run two `move.sh` or Godot commands at once. One moves to the background: wait for its notice.
 - Never touch anything named `kiana`, a template, `tools/anim/recipes/` or another character's files.
   Never commit or push. Never edit a recipe, the skin or what `build` wrote for effects.
@@ -54,6 +54,7 @@ sounds, and films the real battle (no window opens). Read its **last line**:
 - `WAIT ...`: run the same command again. `WAIT memory` three times in a row: stop and report.
 
 **Fix rounds: at most 3 per form.** One round is one change and its new run. `build` counts them and refuses a fourth.
+`--from` is no fix round.
 
 Another clip for a beat (only when symptoms.md or a `Next:` says so): `tools/anim/move.sh <id> find <form>` lists them with
 numbers; then `build` with `--pick 2=3` (beat 2, its clip 3). It remembers this.
@@ -61,15 +62,16 @@ numbers; then `build` with `--pick 2=3` (beat 2, its clip 3). It remembers this.
 ## Step 3. Look
 
 Open **every** `PICTURE` it lists with Read. Rows of the try pictures: front, side, what the player sees. The film strip
-shows the real battle. `WEAPON` in the form names a weapon and no picture shows it: stop and report. Look only for:
+shows the real battle. A form `WEAPON` that no picture shows: stop and report. Look only for:
 
-1. A body part missing, bent backwards or stuck in another one.
+1. A body part missing, bent backwards or stuck in another one. A foot is wrong only when it clearly hangs in the air
+   while he stands.
 2. Hair, cloth or a prop flying off.
 3. A T-pose (arms straight out).
 4. Each `MUST_READ_AS` and `MUST_NOT` point, one by one: "I see it in picture N" or "can't tell".
 
-**"can't tell" never stops the work**: note it, go on. Only a clear "no" (an `ANSWER` "no", or something you plainly see)
-uses a fix round: do what its `FIX` or `LOOK` line says; none: [symptoms](references/symptoms.md). Then `build` again.
+**The tool decides.** After a `PASS` only something plainly broken in the picture (points 1 to 3) uses a fix round: see
+[symptoms](references/symptoms.md), then `build` again. An `ANSWER` "no", a `NOTE` or a `LOOK` line only goes in the report.
 Rounds used up: list what is left. Never judge how it *feels*: the owner does that by playing.
 
 ## Step 4. Report, then stop

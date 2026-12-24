@@ -204,7 +204,7 @@ class Watch(unittest.TestCase):
         self.assertEqual(len(lines), out.getvalue().count(": no ("))
         self.assertEqual(good, sum(x.startswith("  FIX ") for x in lines))
         for x in lines:
-            self.assertRegex(x, r"(FIX   answer \d+, M \| .*: measured .+\. Do this|NOTE  answer \d+, M \| .*: measured .+\. Suggestion): .+\.$")
+            self.assertRegex(x, r"(FIX   answer \d+, M \| .*: measured .+\. Do this: .+|NOTE \(nothing to do\): answer \d+, M \| .*: measured .+)\.$")
         self.assertNotIn("not asked", out.getvalue())
 
     def test_only_what_carries_the_idea_forbids_a_pass(self):

@@ -287,6 +287,8 @@ class Build:
         return True
 
     def tell(self, word, step, words, lines=()):
+        if word in ("PASS", "SKIP"):
+            lines = [move.no_task(x) for x in lines]
         self.words[step] = words
         print("%s  %s: %s" % (word, step, words))
         for x in lines:
@@ -359,6 +361,10 @@ class Build:
             lines += fc.gestures(self.rows, self.cid, self.head["SENTENCE"], weapon, entries)
             fails = [x for x in lines if x.startswith("FAIL")]
         self.log("form", "\n".join(lines))
+        if not fails:
+            entries = move.other_entries(self.cid, self.name)
+            lost = [(b["label"], fc.unknown_clip({"beats": [b]}, self.cid, entries)) for b in fc.beats(self.rows)]
+            fails = ["FAIL  %s: %s" % x for x in lost if x[1]]
         if fails:
             print("\n".join("    " + x for x in fails))
             raise halt("form", fails[0], "report the FAIL lines; the form's writer fixes the form")
@@ -430,8 +436,22 @@ class Build:
             pm.refresh = real
         return code, lines, files
 
+    def rows_mark(self):
+        return sha(json.dumps(self.rows.get("A", []), sort_keys=True))
+
+    def stale(self):
+        """Why the join file must be planned again: the A rows changed since it was planned, or nobody noted which form it came from. Else None.
+        A ready-made join that was copied by hand has no plan to follow."""
+        if not os.path.isfile(self.join_file()) or self.kind in READY_MADE.get(self.cid, ()) and not any(fc.named_clip(b) for b in fc.beats(self.rows)):
+            return None
+        was = self.data.get("form_rows")
+        if was == self.rows_mark():
+            return None
+        return "the form's A rows changed since it was planned" if was else "there is no record of which form it came from"
+
     def do_plan(self):
-        if self.exists_plan() and self.skip("plan", self.plan_mark):
+        why = self.stale()
+        if not why and self.exists_plan() and self.skip("plan", self.plan_mark):
             return
         if not hasattr(self, "numbers"):    # find was skipped
             self.numbers = choose(self.find_groups(), self.cid, self.data["picks"], self.data["failed"])[0]
@@ -442,15 +462,17 @@ class Build:
             raise halt("plan", re.sub(r"^STOP\s+plan \w+: ", "", lines[0]))
         new = {os.path.relpath(p, ROOT): sha(t) for p, t in files.items()}
         differs = [p for p, t in files.items() if os.path.isfile(p) and wm.read(p) != t]
-        by_hand = bool(differs) and self.start not in STEPS[:3]
-        if by_hand and (new == self.data["planned"] or not self.data["planned"]):    # same plan as last time, or a move from before `build`
+        by_hand = bool(differs) and not why and self.start not in STEPS[:3]
+        if by_hand and (new == self.data["planned"] or not self.data["planned"]):    # same form and same plan as last time
             said = ["KEPT   %s: it differs from the plan (changed by hand, or older than the plan). `--from plan` writes the plan's version." % os.path.relpath(p, ROOT) for p in differs]
             for p, t in files.items():
                 if not os.path.isfile(p):
                     said.append(pm.refresh(self.cid, p, t))
         else:
             said = [pm.refresh(self.cid, p, t) for p, t in files.items()]
-        self.data["planned"] = new
+        self.data["planned"], self.data["form_rows"] = new, self.rows_mark()
+        if why and differs:
+            said.append("NOTE  planned again because %s. Planning again is no fix round." % why)
         notes = [x for x in lines if x.startswith(("NOTE", "WARN", "KEPT")) or x.startswith("  length")]
         self.done("plan", self.plan_mark, "the join file and its recipes are there", [x for x in said if not x.startswith("SAME")] + notes)
 
@@ -499,7 +521,7 @@ class Build:
         if code:
             print("\n".join("    " + x for x in lines))
             raise halt("keep", next((x for x in lines if x.startswith("STOP")), "the clip was not saved"))
-        self.done("keep", self.mark, "custom/%s is in the hero's own clips" % self.name)
+        self.done("keep", self.mark, "custom/%s is in the hero's own clips" % self.name, [x for x in lines if x.startswith("MADE")])
 
     def do_skin(self):
         path, clip = "content/skins/%s_default.tres" % self.cid, "custom/" + self.name
@@ -538,7 +560,8 @@ class Build:
         if change:
             at, old, new = change
             self.log("hit", words)
-            raise self.fix_stop("hit", "%s. In %s, part %d (%s): \"to\": %g instead of %g" % (words, os.path.relpath(self.join_file(), ROOT), at + 1, parts["parts"][at]["clip"], new, old))
+            part = move.name_parts("part %d" % (at + 1), parts["parts"], move_checks.Where(spans, fc.beats(self.rows)))
+            raise self.fix_stop("hit", "%s. In %s, %s: \"to\": %g instead of %g" % (words, os.path.relpath(self.join_file(), ROOT), part, new, old))
         self.done("hit", self.mark, "hit time " + words)
 
     def detect(self):
@@ -621,6 +644,8 @@ class Build:
         self.take_picks()
         if not os.path.isfile(os.path.join(ROOT, "assets/characters", self.cid, self.cid + "_model.tscn")):
             raise halt("form", "no assets/characters/%s/%s_model.tscn: the hero is not in the game yet" % (self.cid, self.cid), "stop and report this line")
+        if os.path.isfile(self.join_file()) and "form_rows" not in self.data:    # nothing to compare with: not a change of this run
+            self.data["seen"] = None
         if self.state.count(self.inputs()):
             print("Something was changed since the last run: this is fix round %d of %d." % (self.data["rounds"], ROUNDS))
         elif self.data["rounds"]:

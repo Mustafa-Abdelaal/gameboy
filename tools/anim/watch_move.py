@@ -226,6 +226,7 @@ def cut_at(row, who, data):
         points = [[row[who]["feet"][0], row[who]["feet"][1] + data[who + "_height"] * h, row[who]["feet"][2]] for h in (0, 0.5, 1)]
     out = set()
     for p in points:
+        p = [p[0], max(p[1], 0.0), p[2]]    # the floor hides what hangs below it: that is not cut by the edge
         spot = on_screen(row["camera"], p, data["aspect"])
         if spot is None:
             return "is behind the camera"
@@ -523,6 +524,14 @@ def swing(rows, at, data, lead):
     return best
 
 
+def floor_frames(rows, at, lead, near_m):
+    """Form frames after the hit (below 0: before it) of the picture nearest to it in which the blade or limb is on the floor. 0 = none."""
+    y = rows[0]["enemy"]["feet"][1]
+    down = [round(r["frame"] - at) for r in rows if abs(r["frame"] - at) <= 16 and not r["hero"]["hidden"]
+            and any(min(p[1], q[1]) - y <= near_m for p, q in weapon_lines(r, lead))]
+    return min(down, key=abs) if down else 0
+
+
 def sooner(rows, at, frames):
     """In words: which clip seconds the A rows need so that the blow lands `frames` form frames earlier in the move. "" = the row names none."""
     A = rows["A"] if rows else []
@@ -607,6 +616,10 @@ def fight(data, hits, planted=(), cuts=(), away=(), on_foot=(), form=None):
             fix = "let the hero stand %.1f m closer in the G row of the hit (and in the G rows beside it with the same place)" % min(far)
             best = None if floor or min(far) <= L["touch_m"] else swing(rows, h["at"], data, h["lead"])
             why = "%.2f m away, at most %.1f" % (min(far), L["touch_m"])
+            if floor and min(far) > L["touch_m"]:               # a height over the floor: where he stands changes nothing
+                fix, down = "in the strike row write other clip seconds from `find`: the clip's blow must be on the hit", floor_frames(rows, h["at"], h["lead"], L["touch_m"])
+                if down:
+                    best = (down, 0.0)
             if best and best[0] and best[1] <= L["touch_m"]:    # the way is long enough, only the moment is wrong
                 why += "; %s gets there %d frames %s" % (what, abs(best[0]), "later" if best[0] > 0 else "earlier")
                 fix = "the place is right, the moment is wrong: " + (sooner(form, h["frame"], best[0]) or "in the strike row write the clip and its seconds from `find`, both %+.2f s times the speed `find` prints" % (best[0] / 60))
@@ -719,7 +732,7 @@ def cells(first, last, must, n):
 
 
 def say(found, form=True):
-    """Prints the answers that are asked, then a FIX line for every no that hides the idea of the move and a NOTE for every other no.
+    """Prints the answers that are asked, then a FIX line for every no that hides the idea of the move and a NOTE (nothing to do) for every other no.
     form: there is a form, so there is an idea to judge. -> how many answers forbid a PASS"""
     stops = 0
     for x in found:
@@ -735,7 +748,8 @@ def say(found, form=True):
             continue
         must = form and (x["key"] in CARRY or x["key"].startswith("shot"))
         stops += must
-        print("  %s  answer %d%s: measured %s. %s: %s." % ("FIX " if must else "NOTE", n, ", " + x["row"] if x["row"] else "", x["why"], "Do this" if must else "Suggestion", x["fix"]))
+        row = ", " + x["row"] if x["row"] else ""
+        print("  FIX   answer %d%s: measured %s. Do this: %s." % (n, row, x["why"], x["fix"]) if must else "  NOTE (nothing to do): answer %d%s: measured %s." % (n, row, x["why"]))
     return stops
 
 
@@ -816,7 +830,7 @@ def watch(cid, what, out=None):
     if stops:
         print("FAIL  NOT PASSED %s: %d answers say the idea of the move is not seen. Do the first FIX line above: change only the row it names. For an M or F row then run form, wire, watch; for any other row form, plan, try, keep, wire, watch. A NOTE is no reason to change anything." % (name, stops))
         return 1
-    print("PASS  %s in the battle" % name if ask is not None else "WATCHED  %s: it has no form, so nobody can say what must be seen" % name)
+    print("PASS  %s in the battle. Next: open the picture above; no line here asks for a change" % name if ask is not None else "WATCHED  %s: it has no form, so nobody can say what must be seen" % name)
     return 0
 
 

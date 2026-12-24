@@ -84,6 +84,10 @@ def move_checks(cid, info, rehearsal=True):
         hero = json.loads(read(path) or "{}")
     except ValueError:
         hero = {}
+    scene = read("assets", "characters", cid, cid + "_model.tscn")
+    own = cid + "_anims.res" in scene
+    add(own or "libraries/custom" not in scene, True, "own clips", "library `custom`" if own else "none yet: `keep` makes it",
+        "%s_model.tscn loads another library as `custom`: stop and report" % cid)
     add(hero, True, "settings file", path, "tools/pipeline.sh hero %s  (writes %s)" % (cid, path))
     libs = {ln: {c["name"] for c in v["clips"]} for ln, v in info["libs"].items()}
     try:

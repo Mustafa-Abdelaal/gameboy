@@ -536,7 +536,7 @@ class Look(unittest.TestCase):
         w = where(False, "custom/H", 60, [{"verb": "strike", "a": 0.4, "b": 0.5, "feet": "planted", "lead": "R_hand", "pose": "slaps forward"}])
         files = ml.Files(move, "H.move.json", {"custom/H": ("H_hand.json", {"keys": keys})}, w)
         out, problems = ml.answers(m, "basic", files, None)
-        self.assertEqual([x.split()[1] for x in out], ["1", "2", "3", "4", "5", "6"])
+        self.assertEqual([x.partition("ANSWER ")[2][0] for x in out], ["1", "2", "3", "4", "5", "6"])
         face = [text for level, text in problems if "face" in text]
         self.assertIn("add 20 on x of R_UpperArm", face[0])
         self.assertEqual({level for level, text in problems if "face" in text}, {"WARN"})
@@ -907,7 +907,7 @@ class LetsGo(unittest.TestCase):
             slow = [text for _, text in mc.strike_problems(stand(), w, [], [{"clip": "custom/H"}]) if "strike too slow" in text]
             self.assertEqual(bool(slow), asked, pose)
             files = ml.Files({"parts": [{"clip": "custom/H"}]}, "H.move.json", {"custom/H": ("H_hand.json", {"keys": {}})}, w)
-            line = next(x for x in ml.answers(stand(), "basic", files, None)[0] if x.startswith("ANSWER 2"))
+            line = next(x for x in ml.answers(stand(), "basic", files, None)[0] if "ANSWER 2" in x)
             self.assertEqual("not asked" in line, not asked, line)
 
     def test_a_resting_hand_may_touch_but_never_sink_in(self):

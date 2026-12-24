@@ -40,7 +40,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MIN_FREE_MB = 2000
 MOVE_KEYS = {"parts", "blend", "loop", "hold_end"}
-PART_KEYS = {"clip", "from", "to", "speed", "hold", "blend", "swap", "drift", "legs", "arms", "wave", "floor", "weapons", "at_home"}
+PART_KEYS = {"clip", "from", "to", "speed", "hold", "blend", "swap", "drift", "legs", "arms", "wave", "floor", "weapons", "at_home", "planned_speed"}
 LIBRARIES = {"imported": "_imported.res", "custom": "_anims.res"}    # what comes before the / in a part's clip
 # QA message -> what to do about it
 QA_FIXES = (
@@ -256,8 +256,8 @@ def qa(cid, name, lib, spans, problems, resting=()):
                     level, fix = "WARN", ("it is inside the real clip %s as made; only if the pictures look wrong, "
                                           "cut it with 'from'/'to'." % clip)
                 elif b < t < c:
-                    fix = ("it is in the blend between part %d and %d: change 'to' / 'from' there so the two poses "
-                           "are closer, or raise \"blend\"." % (i + 1, i + 2))
+                    fix = ("it is in the blend between part %d and %d: \"blend\": %.2f on part %d (now %.2f)."
+                           % (i + 1, i + 2, c - b + 0.1, i + 1, c - b))
             problems.append((level, text + "  Fix: " + fix))
 
 
@@ -359,17 +359,40 @@ def pictures(cid, name, lib, work, fastest, length, hand=None, camera=()):
     return full, zoom, lo, min(length, lo + 0.4), close if hand else None, read_json(stands)["at"] if camera else None
 
 
-def report(name, problems):
+def name_parts(text, parts, where=None):
+    """Every "part N" (counted from 1) gets its rows of the form, their frames and its clip."""
+    def full(m):
+        i = int(m[1]) - 1
+        if not 0 <= i < len(parts):
+            return m[0]
+        rows = []
+        if where and where.spans and i < len(where.spans) and where.beats:
+            a, b = where.spans[i][0], where.spans[i][1]
+            rows = [x["label"] for x in where.beats if where.sec(x["a"]) < b - 0.04 and where.sec(x["b"]) > a + 0.04] or [where.beat((a + b) / 2)["label"]]
+        clip = parts[i]["clip"]
+        more = m[2] if m[2] and m[2] != "(%s)" % clip else ""
+        return "part %d (%s)%s" % (i + 1, ", ".join(rows + [clip]), " " + more if more else "")
+    return re.sub(r"\bpart (\d+)\b(?: (\([^()]*\)))?", full, text)
+
+
+def no_task(line):
+    """A line with nothing to repair must not read like one: what to change is cut off."""
+    return re.sub(r"\s*\b(?:Fix|FIX):.*$", "", line)
+
+
+def report(name, problems, parts=(), where=None):
+    problems = [(level, name_parts(t, parts, where)) for level, t in problems]
     seen = list(dict.fromkeys(problems))
     fails = [t for level, t in seen if level == "FAIL"]
     warns = [t for level, t in seen if level == "WARN"]
-    print("%s  %s: %d problem(s) to fix, %d thing(s) to look at" % ("FAIL" if fails else "PASS", name, len(fails), len(warns)))
+    print("%s  %s: %d problem(s) to fix, %d thing(s) to look at%s" % ("FAIL" if fails else "PASS", name, len(fails), len(warns),
+                                                                    "" if fails else ". Next: open the pictures; no line here asks for a change"))
     for t in fails:
         print("  FIX  " + t)
-    for t in warns[:8]:
-        print("  LOOK " + t)
-    if len(warns) > 8:
-        print("  (%d more LOOK lines not shown)" % (len(warns) - 8))
+    for t in warns[:5]:
+        print("  LOOK " + no_task(t))
+    if len(warns) > 5:
+        print("  (%d more LOOK lines not shown)" % (len(warns) - 5))
     return not fails
 
 
@@ -598,14 +621,14 @@ def do_try(cid, name, moment, work, said=None):
     spans = move_checks.rough_spans(move["parts"], {clip: float(read_json(path).get("length", 0)) for clip, path in recipes.items()}, move.get("blend", 0.15))
     problems += move_checks.join_checks(move, where_of(cid, name, spans)[0] if spans else None)
     if any(level == "FAIL" for level, _ in problems):
-        report(name, problems)
+        report(name, problems, move["parts"], where_of(cid, name, spans)[0] if spans else None)
         print("Nothing was built. Fix the FIX lines and run try again.")
         return 1
     check_memory()
     mark = fingerprint(files)
     built = build(cid, name, move, recipes, work, problems)
     if built is None:
-        report(name, problems)
+        report(name, problems, move["parts"], where_of(cid, name, spans)[0] if spans else None)
         return 1
     lib, fastest, length, spans, motion = built
     where, contacts = where_of(cid, name, spans)
@@ -622,7 +645,8 @@ def do_try(cid, name, moment, work, said=None):
     said_length = length_line(where, length, len(move["parts"]))
     if said_length and said_length[0] == "FAIL":
         problems.append(said_length)
-    ok = report(name, problems)
+    ok = report(name, problems, move["parts"], where)
+    answered = [name_parts(x, move["parts"], where) for x in answered]
     if said_length and said_length[0] == "PASS":
         print("PASS  " + said_length[1])
     print("\n".join(answered))
@@ -675,6 +699,22 @@ def hit_note(cid, name):
             "  It prints several stops. Compare only the one nearest to %.2f s: within 0.03 s is good." % planned]
 
 
+def with_custom(text, cid):
+    """The model scene's text with the hero's own clip library loaded under the name `custom`: two lines more, nothing else."""
+    path = 'res://assets/characters/%s/%s_anims.res' % (cid, cid)
+    lines = text.split("\n")
+    ext = [i for i, x in enumerate(lines) if x.startswith("[ext_resource ")]
+    player = [i for i, x in enumerate(lines) if x.startswith('[node name="AnimationPlayer" type="AnimationPlayer"')]
+    if not ext or len(player) != 1 or "libraries/custom" in text:
+        raise Stop("%s_model.tscn cannot take the library by itself. Next: stop and report this line." % cid)
+    at = player[0] + 1
+    while at < len(lines) and lines[at] and not lines[at].startswith(("[", "libraries/imported", "libraries/stock")):
+        at += 1
+    lines.insert(at, 'libraries/custom = ExtResource("custom_lib")')
+    lines.insert(ext[-1] + 1, '[ext_resource type="AnimationLibrary" path="%s" id="custom_lib"]' % path)
+    return "\n".join(lines)
+
+
 def do_keep(cid, name, work):
     stamp = os.path.join(work, "passed.json")
     lib = os.path.join(work, name + ".res")
@@ -686,16 +726,20 @@ def do_keep(cid, name, work):
         raise Stop("something changed since the last try. Fix: run try again.")
     check_memory()
     into = "assets/characters/%s/%s_anims.res" % (cid, cid)
-    with open(os.path.join(ROOT, "assets/characters", cid, cid + "_model.tscn")) as f:
-        if into not in f.read():
-            raise Stop("the model does not load %s yet. Fix: if that file does not exist yet, run "
-                       "tools/pipeline.sh anims %s once; if it exists, stop and report this line." % (into, cid))
+    scene = os.path.join(ROOT, "assets/characters", cid, cid + "_model.tscn")
+    with open(scene, encoding="utf-8", newline="") as f:
+        text = f.read()
+    wired = None if into in text else with_custom(text, cid)    # stops here when the scene cannot take it, before anything is written
     code, out = godot("move_clip.gd", "--mode=keep", "--from=" + res(lib), "--into=res://" + into, "--clip=" + name)
     kept = [x for x in out.splitlines() if x.startswith(("KEPT ", "move_clip:"))]
     print("\n".join(kept) or "\n".join(out.splitlines()[-5:]))
     if code != 0:
         print("STOP  keep %s: the clip was not saved. Next: stop and report the lines above." % name)
         return 1
+    if wired:    # the library was just made (`keep` starts an empty one when there is none)
+        with open(scene, "w", encoding="utf-8", newline="") as f:
+            f.write(wired)
+        print("MADE  %s's own clip library %s and loaded it in %s_model.tscn as `custom`." % (cid, into, cid))
     print("To let `find` offer it for later moves: tools/anim/move.sh %s reindex" % cid)
     clip = '&"custom/%s"' % name
     moment = lint_recipe.ALIASES.get(s["moment"], s["moment"])

@@ -180,6 +180,7 @@
  "look": {
   "from": "the look questions of try (tools/anim/move_look.py). Calibrated on real Star Rail attacks and casts with tools/anim/_test/calibrate_move_checks.py. Lengths are hip heights",
   "views": {"front": [0, 0, 1], "battle": [0.6, 0.1, 0.8]},
+  "floor_change_frames": 4,
   "fail": ["inside"], "calibrated": "calibrate_move_checks.py, wrongly no on 38 real attacks: arm inside 0 (so FIX), face 13, pull back 14, feet 23, first is not last 27 (all LOOK)",
   "ends_apart": 0.1, "ends_elsewhere": ["defeat", "revive"],
   "back_hips": 0.03, "back_chest": 8, "back_hand": 0.08,

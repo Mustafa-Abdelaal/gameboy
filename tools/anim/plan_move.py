@@ -97,8 +97,9 @@ def segments(rows, cid, picks, weapon, name, entries=None):
             hidden += size
             notes.append("%s: the battle hides the hero, `wire` writes it." % label)
             continue
-        if pick is None and use not in ("idle", "recipe") and fc.several(g, cid, entries):
-            stops.append("%s: %s" % (label, fc.several(g, cid, entries)))
+        lost = fc.unknown_clip(g, cid, entries) if pick is None else None    # never another clip in place of a named one
+        if lost:
+            stops.append("%s: %s" % (label, lost))
             continue
         if use == "idle":
             if not idle:
@@ -113,8 +114,7 @@ def segments(rows, cid, picks, weapon, name, entries=None):
                     "cold": 0 if lead_in or g["beats"][0]["verb"] not in ("strike", "toss") else g["beats"][0]["n"],
                     "legs": idle if all(b["feet"] == "planted" for b in g["beats"]) else None}]
         elif not g["found"]:
-            lost = fc.unknown_clip(g, cid, entries)
-            stops.append("%s: %s" % (label, lost if lost else "NOTHING FITS. Stop and report this beat; do not take the nearest clip"))
+            stops.append("%s: NOTHING FITS. Stop and report this beat; do not take the nearest clip" % label)
             continue
         else:
             if pick and pick > len(g["found"]):
@@ -219,6 +219,8 @@ def join(segs):
             part["from"], part["to"] = round(a, 3), round(a + play / F * s["speed"], 3)
             if abs(s["speed"] - 1) > 0.005:
                 part["speed"] = round(s["speed"], 2)
+                if part["speed"] < fc.LIMITS["check"]["speed_low_fail"]:    # so the check never fails what was planned here
+                    part["planned_speed"] = part["speed"]
             if s["kind"] == "step":
                 part["floor"] = True
             if s.get("home"):

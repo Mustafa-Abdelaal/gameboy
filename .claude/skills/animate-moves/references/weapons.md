@@ -1,6 +1,6 @@
 # Weapons: put the hand at a spot, point the blade
 
-Opened by step 3 when the character holds a weapon in a beat that needs a recipe. First choice is always a
+Opened when a `FIX` line or [symptoms](symptoms.md) sends you to a recipe of a character who holds a weapon. First choice is always a
 real clip. Never guess arm angles for a grip, a sheath or a guard: place the hand by position.
 
 ## Words

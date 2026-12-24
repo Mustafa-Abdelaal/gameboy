@@ -71,6 +71,14 @@ def rough_spans(parts, lengths, blend=0.15):
     return out
 
 
+def same_length(p, speed, i):
+    """The change to another speed that keeps the part as long as it is."""
+    if "to" not in p:
+        return "\"speed\": %.2f on part %d, and the last part's \"to\" changed so the move stays as long" % (speed, i + 1)
+    a = float(p.get("from", 0))
+    return "\"speed\": %.2f and \"to\": %.3f on part %d" % (speed, a + (float(p["to"]) - a) * speed / float(p.get("speed", 1)), i + 1)
+
+
 def join_checks(move, where):
     """Faults that can be read from the join file alone. -> [(level, text with its fix)]"""
     out, parts = [], move["parts"]
@@ -81,23 +89,22 @@ def join_checks(move, where):
             return "beat %s: part %d (%s)" % (where.beat((a + b) / 2)["label"], i + 1, parts[i]["clip"])
         return "part %d (%s)" % (i + 1, parts[i]["clip"])
 
-    def verb(i):
-        b = where.beat((where.spans[i][0] + where.spans[i][1]) / 2) if where and where.beats else None
-        return b["verb"] if b else ""
+    def slow(i):
+        """The part plays a wait or hold row, for a tenth of a second at least: a longer blend moves it a little, never off the row."""
+        if not (where and where.beats):
+            return float(parts[i].get("hold", 0)) > 0
+        a, z = where.spans[i][0], where.spans[i][1]
+        return any(b["verb"] in fc.SLOW and min(z, where.sec(b["b"])) - max(a, where.sec(b["a"])) > 0.099 for b in where.beats)
     for i, p in enumerate(parts):
         speed, recorded = float(p.get("speed", 1)), p["clip"].split("/")[-1].startswith(fc.RECORDED)
-        low, high = J["speed_low"], J["speed_high"]
-        slow_beat = verb(i) in fc.SLOW or (not verb(i) and float(p.get("hold", 0)) > 0)
-        if speed < low - .001 and not slow_beat:
-            out.append(("FAIL" if speed < C["speed_low_fail"] else "WARN", "%s plays at speed %.2f and looks like slow motion.  Fix: \"speed\": %.2f on part %d, "
-                        "and a longer piece of the clip ('from' earlier or 'to' later) if it gets too short." % (label(i), speed, low, i + 1)))
-        elif speed > high + .001:
-            top = C["recorded_speed_high"] if recorded else C["speed_high_fail"]
-            if speed > top + .001:
-                out.append(("FAIL", "%s plays at speed %.2f, faster than the body can look real.  Fix: \"speed\": %.2f on part %d and a shorter piece "
-                            "('from' later or 'to' earlier)." % (label(i), speed, top if recorded else high, i + 1)))
-            elif not recorded:
-                out.append(("WARN", "%s plays at speed %.2f, over the usual %.2f.  Fix: only if it looks hectic, a shorter piece at \"speed\": %.2f." % (label(i), speed, high, high)))
+        high = J["speed_high"]
+        slow_beat = slow(i) or speed >= float(p.get("planned_speed", 9)) - .001
+        # a speed line only when it fails; its fix changes the piece of the clip too, so the beat stays as long as it is
+        top = C["recorded_speed_high"] if recorded else C["speed_high_fail"]
+        if speed < C["speed_low_fail"] - .001 and not slow_beat:
+            out.append(("FAIL", "%s plays at speed %.2f and looks like slow motion.  Fix: %s." % (label(i), speed, same_length(p, C["speed_low_fail"], i))))
+        elif speed > top + .001:
+            out.append(("FAIL", "%s plays at speed %.2f, faster than the body can look real.  Fix: %s." % (label(i), speed, same_length(p, top if recorded else high, i))))
         hold = float(p.get("hold", 0))
         if hold > C["hold_dead_s"] and not p.get("drift"):
             out.append(("WARN", "%s stands dead still for %.2f s (\"hold\").  Fix: add \"drift\": true to part %d, so the pose keeps moving slowly." % (label(i), hold, i + 1)))
@@ -298,7 +305,7 @@ def strike_problems(motion, where, contacts, parts):
         clip, real = where.spans[i][4], where.spans[i][3]
         speed = float(parts[i].get("speed", 1)) if i < len(parts) else 1.0
         if best < C["strike_low"]:
-            fix = ("\"speed\": %.2f on part %d." % (speed + (.5 if clip.split("/")[-1].startswith(fc.RECORDED) else .2), i + 1) if real
+            fix = (same_length(parts[i] if i < len(parts) else {}, speed + (.5 if clip.split("/")[-1].startswith(fc.RECORDED) else .2), i) + "." if real
                    else "bring the two strike keys of %s closer in time (3 to 5 frames) or further apart in degrees." % clip)
             out.append(("FAIL", "beat %s: strike too slow: the %s reaches %.1f hip heights a second, the slowest real strikes %.1f.  Fix: %s" % (b["label"], b["lead"], best, C["strike_low"], fix)))
         elif others and best < max(others.values()) * C["wrong_limb_share"]:

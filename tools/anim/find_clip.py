@@ -4,6 +4,7 @@ The index (tools/anim/index/*.json) describes every clip in numbers: which limb 
 go, when the feet leave the floor. Each beat of the form (an A row) becomes a question; a clip gets points for
 every answer that matches. Under 2 of 3 points nothing fits, and the tool says so instead of guessing.
 """
+import difflib
 import glob
 import json
 import math
@@ -52,7 +53,7 @@ def beats(rows):
 def says_recipe(b):
     """The last field asks for a recipe: "recipe", "recipe, held", or "<clip>, arms from a recipe" on planted feet (a recipe
     makes the whole body, so that clip is not used). With moving feet the legs need the clip: that stays a search."""
-    return b["hint"].lower().startswith("recipe") or (b["feet"] == "planted" and re.search(r"\brecipe\b", b["hint"], re.I) is not None)
+    return b["hint"].lower().startswith("recipe") or (b.get("feet") == "planted" and re.search(r"\brecipe\b", b["hint"], re.I) is not None)
 
 
 def named_clip(b):
@@ -66,6 +67,9 @@ def resolve(word, ids, names):
     Also -> the ids to choose from, when several fit."""
     if word in names or word in ids:
         return word, []
+    if word.startswith("Shared_"):    # the name a fetched clip gets: the hero who has not fetched it yet
+        hits = sorted(i for i in ids if brought_name(i) == word)
+        return (hits[0], []) if len(hits) == 1 else (word, hits)
     folder, _, bare = word.rpartition("/")
     if folder == "imported" and bare in names:
         return bare, []
@@ -75,18 +79,30 @@ def resolve(word, ids, names):
     return (hits[0], []) if len(hits) == 1 else (word, hits)
 
 
+def clip_words(b):
+    """The words of a row's last field that name a clip: one with seconds, a folder/Name, or a name like Ani_..., Shared_..."""
+    found = [named_clip(b)] if named_clip(b) else []
+    return list(dict.fromkeys(found + re.findall(r"\b(?:Shared|Ani|HSR|Stock|Mix|Avatar)_\w+|\b[a-z0-9_]+/(?=\w*[A-Z])\w+", b["hint"])))
+
+
 def unknown_clip(g, cid, entries):
-    """The reason when a row names a clip with seconds that no list knows, with the full names that look like it; else None."""
+    """The reason when a row names a clip that no list knows, with the closest names; else None. A row that asks for a recipe
+    uses no clip."""
     made, names = own_clips(cid)
     ids = [e["id"] for e in (load_index(cid) if entries is None else entries)]
     for b in g["beats"]:
-        said = named_clip(b)
-        said, choices = resolve(said, ids, names) if said else (None, [])
-        if choices:
-            return 'the form names "%s", which fits several clips.  Fix: in the form, write one of %s' % (said, ", ".join(choices))
-        if said and said not in names and said not in ids:
-            like = [i for i in ids if i.split("/")[-1].lower() == said.split("/")[-1].lower()]
-            return 'the form names "%s", which no list knows.  Fix: in the form, write %s' % (said, "its full name " + " or ".join(like[:3]) if like
+        for typed in [] if says_recipe(b) else clip_words(b):
+            said, choices = resolve(typed, ids, names)
+            if choices:
+                return 'the form names "%s", which fits several clips.  Fix: in the form, write one of %s' % (said, ", ".join(choices))
+            if said in names or said in ids or said.startswith("imported/") and said[9:] in names:
+                continue
+            bare = {}
+            for full in sorted(names) + ids:
+                for key in (full.split("/")[-1], brought_name(full) if "/" in full else full):
+                    bare.setdefault(key.lower(), []).append(full)
+            like = list(dict.fromkeys(x for k in difflib.get_close_matches(said.split("/")[-1].lower(), bare, n=3, cutoff=0.6) for x in bare[k]))[:3]
+            return 'the form names "%s", which no list knows.  Fix: in the form, write %s' % (said, "one of these, the closest names: " + ", ".join(like) if like
                     else "a clip from this list, with its folder (stock/Stock_Slash)")
     return None
 

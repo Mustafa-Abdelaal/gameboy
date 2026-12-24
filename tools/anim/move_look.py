@@ -1,5 +1,5 @@
 """The look questions of the animate-moves skill, measured on the built motion (same `motion` as move_checks.py).
-`answers` prints one ANSWER line per question and turns a "no" into a FIX or LOOK line that says what to change.
+`answers` gives one ANSWER line per question. A "no" that fails the run says FIX and what to change; any other is a NOTE.
 Limits: move_limits.json ("look"), calibrated on real Star Rail attacks with tools/anim/_test/calibrate_move_checks.py.
 """
 import math
@@ -151,6 +151,23 @@ def face_covered(motion, cameras=None):
 
 # ---------------------------------------------------------------- 5 feet on the floor
 
+def planted_pieces(where, kicking):
+    """[(first picture, end, kicking foot)] of the planted rows. The change out of a row where the feet are up (a run, a leap)
+    into a planted one, and into such a row again, is not counted."""
+    out, grace = [], L["floor_change_frames"]
+    for i, b in enumerate(where.beats):
+        if b["feet"] != "planted":
+            continue
+        a, z = round(where.sec(b["a"]) * F), round(where.sec(b["b"]) * F)
+        if i and where.beats[i - 1]["feet"] != "planted":
+            part, change = where.part(where.sec(b["a"])) if where.spans else (0, False)
+            a = max(a + grace, round(where.spans[part][2] * F) if change else 0)
+        if i + 1 < len(where.beats) and where.beats[i + 1]["feet"] != "planted":
+            z -= grace
+        out.append((a, z, kicking.get(b.get("lead"))))
+    return out
+
+
 def off_floor(motion, pieces):
     """pieces: [(first picture, end)] or [(first, end, kicking foot "Left"|"Right"|None)] where the feet are planted. -> (metres up or minus metres down, foot, picture):
     the worst a whole foot (heel and toe) leaves the floor it stood on in picture 0."""
@@ -213,6 +230,14 @@ def level(check):
     return "FAIL" if check in L["fail"] else "WARN"
 
 
+def settle(out, check, fix):
+    """A "no": a fault that fails the run says what to change; any other is told as a note, never as a task."""
+    if level(check) == "FAIL":
+        out[-1] += " FIX: " + fix
+    else:
+        out[-1] = "NOTE (nothing to do): " + out[-1]
+
+
 def answers(motion, moment, files, idle, weapon="none", cameras=None):
     """-> ([ANSWER lines], [(level, text)]). idle: the skin's idle clip as imported/<name>, or None.
     cameras: where the battle's camera stands, 60 times a second (see covers_face)."""
@@ -229,6 +254,8 @@ def answers(motion, moment, files, idle, weapon="none", cameras=None):
     elif not ok:
         problems.append((level("idle"), "the last picture is not the first one again.  Fix: in %s, \"blend\": %.2f on part %d."
                          % (files.move_file, float(files.parts[-2].get("blend", 0.15)) + 0.1 if len(files.parts) > 1 else 0.3, max(len(files.parts) - 1, 1))))
+    if not ok:
+        settle(out, "idle", problems[-1][1].partition("Fix: ")[2])
 
     strikes = [b for b in where.beats if b["verb"] in ("strike", "toss")]
     if not (attack and strikes) or gw.gentle(strikes[0]):
@@ -246,6 +273,7 @@ def answers(motion, moment, files, idle, weapon="none", cameras=None):
             fix = ("in %s, subtract 0.04 from the third number (z) of Hips_pos on the keys at %s s." % (recipe[0], " and ".join("%g" % k[0] for k in keys[:2])) if keys
                    else files.cut(i, "from", -0.1))
             problems.append((level("back"), "nothing pulls back before the strike.  Fix: " + fix))
+            settle(out, "back", fix)
 
     if not attack:
         say(out, 3, "hips and chest show wind-up, hit and hold", "not asked", "no strike in this move")
@@ -254,7 +282,8 @@ def answers(motion, moment, files, idle, weapon="none", cameras=None):
         ok = "no" if most < mc.C["body_change_fail"] else "yes"
         say(out, 3, "hips and chest show wind-up, hit and hold", ok, "%s%.0f cm between the two most different poses, needs %.0f"
             % ("only a little: " if ok == "yes" and most < mc.C["body_change_warn"] else "", most * 100, mc.C["body_change_fail"] * 100))
-        # the FIX or LOOK line for this one comes from move_checks.body_problems
+        if ok == "no":    # the FIX line for this one comes from move_checks.body_problems too
+            out[-1] += " FIX: a gesture: run plan again, it writes the body. Own keys: shift Hips_pos, turn Hips and Chest."
 
     t, i, side, view = face_covered(motion, cameras)
     ok = t <= L["face_s"]
@@ -263,9 +292,10 @@ def answers(motion, moment, files, idle, weapon="none", cameras=None):
         "never hidden" if not t else "the %s arm hides it for %.2f s at %.2f s from %s, up to %.2f is fine" % (side.lower(), t, i / F, name, L["face_s"]))
     if not ok:
         problems.append((level("face"), "the %s arm is in front of the face at %.2f s.  Fix: %s" % (side.lower(), i / F, files.arm(i / F, side, "x", L["face_fix_deg"]))))
+        settle(out, "face", problems[-1][1].partition("Fix: ")[2])
 
     kicking = {"L_foot": "Left", "R_foot": "Right"}
-    pieces = [(round(where.sec(b["a"]) * F), round(where.sec(b["b"]) * F), kicking.get(b.get("lead"))) for b in where.beats if b["feet"] == "planted"]
+    pieces = planted_pieces(where, kicking)
     if not pieces:
         say(out, 5, "feet on the floor when planted", "not asked", "no planted beat")
     else:
@@ -282,7 +312,9 @@ def answers(motion, moment, files, idle, weapon="none", cameras=None):
                 fix = "in %s, set the second number (y) of %s_FootPos to 0 on every key." % (recipe[0], foot[0])
             else:
                 fix = files.cut(n, "to", -0.1)
-            problems.append((level("floor"), "the %s foot leaves the floor or goes under it at %.2f s.  Fix: %s" % (foot.lower(), i / F, fix)))
+            row = where.beat(i / F)
+            problems.append((level("floor"), "%sthe %s foot leaves the floor or goes under it at %.2f s.  Fix: %s" % ("beat %s: " % row["label"] if row else "", foot.lower(), i / F, fix)))
+            settle(out, "floor", fix)
 
     t, i, side = longest([in_body(motion, i) for i in range(frames(motion))])
     ok = t <= L["inside_s"]
@@ -291,4 +323,5 @@ def answers(motion, moment, files, idle, weapon="none", cameras=None):
     if not ok:
         by = -L["inside_fix_deg"] if side == "Right" else L["inside_fix_deg"]
         problems.append((level("inside"), "the %s hand or forearm is inside the body at %.2f s.  Fix: %s" % (side.lower(), i / F, files.arm(i / F, side, "z", by))))
+        settle(out, "inside", problems[-1][1].partition("Fix: ")[2])
     return out, problems
