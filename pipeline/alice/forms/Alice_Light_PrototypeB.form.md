@@ -37,6 +37,7 @@ G | 28   | 0.0 | 6.3 | 0.0 | 0.0
 G | 44   | 0.0 | 6.5 | 0.0 | 0.0
 G | 60   | 0.0 | 6.3 | 0.0 | 0.0
 N | -112 | alice_vo_light | "Prototype B. Off you go.", over just before the first hit
+N | -14 | alice_lockon | the chime as the three frames lock on over the enemy
 
 F | -118>-108 | neutral    | prop   | level, eyelids a little low
 F | -108>-64  | half_smile | prop   | tilts 10 degrees to her left, toward the orb

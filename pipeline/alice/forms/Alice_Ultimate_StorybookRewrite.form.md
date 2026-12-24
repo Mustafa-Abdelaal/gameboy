@@ -84,8 +84,8 @@ P | -398>-388 | grimoire_grand | fade | behind_hero | 1.2 m | with the snap it i
 P | -148>-128 | seal | appear | between_hands | 0.05 > 0.14 m | a spark of crimson wax
 P | -128>-98 | seal | grow | between_hands | 0.14 > 0.34 m | a small seal, never over her face
 P | -98>-94 | seal | fade | between_hands | 0.34 m | the set's own seal takes over
-V | -396>-380 | glint, light, S | CORE | her fingers | the spark of the snap
-V | -395>-388 | spark_shower, light, S, up_left, on hand | CORE | her fingers | hard sparks fly off the snap
+V | -396>-380 | glint_snap, light, S | CORE | her fingers | the spark of the snap
+V | -395>-388 | spark_shower_snap, light, S, up_left, on hand | CORE | her fingers | hard sparks fly off the snap
 V | -388>-360 | shock_floor, light, XL | CORE | floor under her | the ring of the snap runs out
 V | -386>-344 | paper_dust, light, XXL, on hero | SMOKE | floor under her | scraps lifted where the floor turns into a page
 V | -336>-288 | paper_dust, light, XL, at 0,0,6 | SMOKE | the gate | the page puffs where the gate shoots up
@@ -136,7 +136,7 @@ N | -98 | welt_lattice_gather | the world feeds it
 N | -62 | layer_lattice_suck | the last breath in
 N | -56 | alice_vo_ult_end | "...The end.", in the silence, as her palm goes down
 N | -22 | mydei_layer_heat_rise | the fall
-N | 0 | mydei_ult_press | the stamp
+N | 0 | alice_stamp | the stamp
 N | 8 | welt_lattice_break | cracks to the horizon
 N | 28 | ultimate_blast | the burst
 N | 30 | layer_ultimate_blast | under it

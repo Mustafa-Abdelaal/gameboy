@@ -106,7 +106,7 @@ name = &"half_smile"
 
 [sub_resource type="Resource" id="cue_7"]
 script = ExtResource("3")
-frame = -11
+frame = -6
 kind = &"camera_move"
 scope = 0
 name = &"flight_follow"

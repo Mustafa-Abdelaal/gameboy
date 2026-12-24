@@ -153,7 +153,7 @@ class Wire(unittest.TestCase):
         found = dict((k, (f, s)) for k, f, s in self.cues(TIMELINE))
         self.assertEqual(found["number"], (0, 1))
         self.assertEqual(found["fx_schedule"], (-46, 0))
-        self.assertEqual([f for k, f, _ in self.cues(TIMELINE) if k == "camera_move"], [-46, -11])    # her face, then behind the spark; no face after the hit
+        self.assertEqual([f for k, f, _ in self.cues(TIMELINE) if k == "camera_move"], [-46, -6])    # her face, then behind the spark; no face after the hit
         self.assertEqual(found["camera_shot"], (6, 3))  # from the form's contact, also when the move has more hits
         self.assertIn('name = &"flight_follow"\npath = PackedStringArray("there 0")', wm.read(TIMELINE))
         self.assertNotIn("vfx", found)

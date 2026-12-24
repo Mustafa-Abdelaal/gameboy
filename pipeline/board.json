@@ -19,30 +19,29 @@
       "kind": "hero",
       "moments": {
         "idle": {
-          "clip": "imported/Shared_welt_idle",
+          "clip": "imported/HSR_Idle_HandOnHip",
           "via": "anim_idle",
           "status": "unknown"
         },
         "basic": {
-          "clip": "imported/Shared_welt_basic",
+          "clip": "custom/Alice_Basic_TinySpark",
           "via": "move alice_basic",
-          "status": "unknown"
+          "status": "own"
         },
         "light": {
-          "clip": "imported/Shared_welt_light",
+          "clip": "custom/Alice_Light_PrototypeB",
           "via": "move alice_light",
-          "status": "unknown"
+          "status": "own"
         },
         "heavy": {
-          "clip": "imported/Shared_stock_spell_cast",
+          "clip": "custom/Alice_Heavy_TooMuchPowder",
           "via": "move alice_heavy",
-          "status": "borrowed",
-          "from": "stock library"
+          "status": "own"
         },
         "ultimate": {
-          "clip": "imported/Shared_welt_ultimate",
+          "clip": "custom/Alice_Ultimate_StorybookRewrite",
           "via": "move alice_ultimate",
-          "status": "unknown"
+          "status": "own"
         },
         "hit": {
           "clip": "imported/Shared_welt_light_hit",
@@ -63,7 +62,7 @@
           "clip": "",
           "via": "",
           "status": "missing",
-          "note": "no slot, no clip"
+          "note": "no slot plays it; library has imported/Shared_gilgamesh_Ani_Skill03_Ready"
         },
         "death": {
           "clip": "imported/Shared_welt_defeat",
@@ -73,10 +72,21 @@
       },
       "shared_clips": {},
       "other_moves": {},
-      "library_clips": 52,
+      "library_clips": 59,
       "unused_clips": [
         "imported/Dance_SenteMais_1",
         "imported/Dance_SenteMais_2",
+        "imported/Shared_flame_reaver_Ani_Skill04_Loop",
+        "imported/Shared_flame_reaver_Ani_Skill05_Pre",
+        "imported/Shared_flame_reaver_Ani_Skill08",
+        "imported/Shared_flame_reaver_Ani_StandBy",
+        "imported/Shared_gilgamesh_Ani_Skill03",
+        "imported/Shared_gilgamesh_Ani_Skill03_Ready",
+        "imported/Shared_stock_spell_cast",
+        "imported/Shared_welt_basic",
+        "imported/Shared_welt_idle",
+        "imported/Shared_welt_light",
+        "imported/Shared_welt_ultimate",
         "stock/Stock_Block",
         "stock/Stock_Brutal_Assassination",
         "stock/Stock_Butterfly_Twirl",
@@ -116,7 +126,12 @@
         "stock/Stock_Victory_Idle_2",
         "stock/Stock_Withdrawing_Sword"
       ],
-      "clips_without_hit_marks": [],
+      "clips_without_hit_marks": [
+        "custom/Alice_Basic_TinySpark",
+        "custom/Alice_Heavy_TooMuchPowder",
+        "custom/Alice_Light_PrototypeB",
+        "custom/Alice_Ultimate_StorybookRewrite"
+      ],
       "toon": {
         "present": false
       },
@@ -124,19 +139,19 @@
       "cloth": true,
       "weapon": false,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "present": true,
+        "swing": 3,
+        "hit": 4,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
-        "present": false,
+        "present": true,
         "default_style": false,
-        "move_styles": 0
+        "move_styles": 4
       },
       "problems": [
-        "40 unused clip(s)"
+        "51 unused clip(s)"
       ]
     },
     {

@@ -1,0 +1,114 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/soft_glow.png" id="soft_glow"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/pop_shrink.tres" id="pop_shrink"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/glint_star.png" id="glint_star"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/shock_ring.png" id="shock_ring"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/snap.tres" id="snap"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_mid.tres" id="erode_mid"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/twinkle.tres" id="twinkle"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/solid.tres" id="solid"]
+
+[sub_resource type="Resource" id="halo"]
+script = ExtResource("ramp")
+name = &"halo"
+kind = 0
+texture = ExtResource("soft_glow")
+additive = true
+soft = true
+delay = 0
+life = 0.18333
+size_start = 0.05
+size_end = 0.28
+size_curve = ExtResource("pop_shrink")
+tone_mid = &"body"
+tone_gain = Vector3(0.4, 0.18, 0.3)
+draw_order = -1
+pull = 0.25
+
+[sub_resource type="Resource" id="star"]
+script = ExtResource("ramp")
+name = &"star"
+kind = 0
+texture = ExtResource("glint_star")
+delay = 0
+life = 0.25
+stretch = Vector2(1, 1.25)
+size_start = 0.0
+size_end = 0.6
+size_curve = ExtResource("pop_shrink")
+spin_degrees_per_second = 70.0
+draw_order = 1
+pull = 0.3
+additive = false
+
+[sub_resource type="Resource" id="ring"]
+script = ExtResource("ramp")
+name = &"ring"
+kind = 0
+texture = ExtResource("shock_ring")
+noise = ExtResource("chunky_noise")
+delay = 0.03333
+life = 0.18333
+size_start = 0.12
+size_end = 0.3
+size_curve = ExtResource("snap")
+erode_curve = ExtResource("erode_mid")
+erode_by_order = 0.8
+erode_rim = 0.0
+tone_gain = Vector3(1, 1, 0.22)
+random_roll = true
+draw_order = 0
+pull = 0.28
+additive = false
+
+[sub_resource type="Resource" id="twinkles"]
+script = ExtResource("ramp")
+name = &"twinkles"
+kind = 3
+texture = ExtResource("glint_star")
+delay = 0.08333
+life = 0.43333
+size_curve = ExtResource("twinkle")
+spark_count = 8
+spark_size = 0.12
+spark_speed = 0.7
+spark_spread_degrees = 180.0
+spark_emit_radius = 0.06
+bit_life_spread = 0.4
+draw_order = 2
+pull = 0.3
+additive = false
+
+[sub_resource type="Resource" id="lamp"]
+script = ExtResource("ramp")
+name = &"lamp"
+kind = 5
+delay = 0
+life = 0.16667
+size_start = 1.6
+size_end = 1.6
+strength_curve = ExtResource("solid")
+lamp_energy = 0.8
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"glint_snap"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("halo"), SubResource("star"), SubResource("ring"), SubResource("twinkles"), SubResource("lamp")])
+
+[resource]
+script = ExtResource("preset")
+id = &"glint_snap"
+use_for = "The same small star at under half the size, for a hand held close to the face in a close shot."
+look = SubResource("the_look")
+place = 3
+lead_frames = 24
+fly_frames = 0

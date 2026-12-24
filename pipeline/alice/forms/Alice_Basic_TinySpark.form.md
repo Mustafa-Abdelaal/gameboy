@@ -48,8 +48,8 @@ V | -24>10  | bolt_small crimson M           | BODY | behind the spark | 1.2 m l
 V | 0>10    | hit_burst light M              | CORE | target's chest   | 0.9 m, star and ring 1.0 m
 V | 0>60    | spark_shower light S           | CORE | target's chest   | a handful of sparks that hop on the floor
 V | 1>28    | embers fire S                  | BODY | target's chest   | 14 bits, 0.03 m, they fall
-M | -93>-22 | face    | cut    | still                             | from the front, waist to hat, her face and the spark beside it
-M | -22>12  | target  | cut    | still                             | a standing shot: the spark flies in and pops on the whole enemy
+M | -93>-12 | face    | cut    | still                             | from the front, waist to hat, her face and the spark beside it
+M | -12>12  | target  | cut    | still                             | a standing shot: the spark flies in and pops on the whole enemy
 M | 12>32   | neutral | return | smooth                            | battle view
 D | -23>8   | right sleeve                | trails the wrist by 6 frames
 D | 8>32    | cape, hair, left sleeve     | one soft swing, then still

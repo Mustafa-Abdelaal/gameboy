@@ -5,7 +5,7 @@
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
-preset = &"glint"
+preset = &"glint_snap"
 palette = &"light"
 size = &"S"
 direction = &"auto"
@@ -14,7 +14,7 @@ weight = &"light"
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
-preset = &"spark_shower"
+preset = &"spark_shower_snap"
 palette = &"light"
 size = &"S"
 direction = &"up_left"

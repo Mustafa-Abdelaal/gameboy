@@ -5,7 +5,7 @@
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
-preset = &"mega_blast"
+preset = &"mega_blast_powder"
 palette = &"fire"
 size = &"XXL"
 direction = &"auto"

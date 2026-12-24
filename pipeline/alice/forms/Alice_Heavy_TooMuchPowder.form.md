@@ -46,6 +46,7 @@ G | 150  | 0.0 | 3.0  | 4.0 | 0.0
 G | 164  | 0.0 | 6.8  | 0.0 | 0.0
 G | 192  | 0.0 | 6.3  | 0.0 | 0.0
 N | -200 | alice_vo_heavy_pinch | "Just a pinch more...", while the bomb swells
+N | -68 | alice_boop | the small "boop" as her finger touches the bomb
 N | -30 | alice_vo_heavy_oh | "...Oh.", small and dry; nothing else sounds here
 N | 114 | alice_vo_heavy_oops | "Hehe... oops!", soot on her face, with the innocent smile
 
@@ -69,7 +70,7 @@ P | -126>-118 | bomb | grow   | beside_hero | 1.20 > 2.30 m | third jump, taller
 P | -118>-68  | bomb | rattle | beside_hero | 2.30 m        | shakes, steams, far too big
 P | -68>0     | bomb | fly    | drift_off   | 2.30 m        | hardly moves at first, then faster and faster
 P | 0>2       | bomb | burst  | on_target   | 2.30 > 0 m    | gone behind the first flash
-V | 0>160     | mega_blast fire XXL    | BODY  | under the target | swallows the arena, mushroom, rings, wave of dust, burning rain
+V | 0>160     | mega_blast_powder fire XXL    | BODY  | under the target | swallows the arena, mushroom, rings, wave of dust, burning rain
 V | 1>192     | ground_crack fire XL    | ROCK  | under the target | a scorched crater: plates of earth stand up in a ring and stay to the end
 V | 2>150     | debris_rocks fire XL    | ROCK  | under the target | earth thrown up, clods and stones that fall, bounce and roll out
 V | 3>160     | lump_burst fire XL      | CORE  | target's chest   | burning pieces with smoke behind them, they bounce and go cold

@@ -997,7 +997,7 @@ class Reading(unittest.TestCase):
         self.assertTrue(any("the pose before the blow stands 0.17 s" in x and "start at -52" in x for x in out), out)
 
     def test_no_fast_camera_while_something_must_be_read(self):
-        for row, word in ((r"face    \| cut    \| still   ", "hand | push | quick, 10% closer"), (r"M \| -93>-22 \| face    \| cut ", "M | -85>-70 | hand | push ")):
+        for row, word in ((r"face    \| cut    \| still   ", "hand | push | quick, 10% closer"), (r"M \| -93>-12 \| face    \| cut ", "M | -85>-70 | hand | push ")):
             out = self.fails(BASIC, (row, word))
             self.assertTrue(out and all("a fast camera move while" in x for x in out), out)
         self.assertEqual(self.fails(BASIC, (r"face    \| cut    \| still   ", "hand | push | 10% closer, never quick")), [])

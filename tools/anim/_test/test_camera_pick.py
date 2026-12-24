@@ -27,7 +27,7 @@ class Pick(unittest.TestCase):
     def test_alices_three_moves(self):
         got = camera_pick.pick("heavy", True, self.form("Heavy"))
         self.assertEqual((got["name"], got["frame"], got["times"]), ("heavy_low_blast", -71, ["release 59", "hit 71", "home 89"]))
-        for name, shots in (("Basic", [("face_front", -46, "there 0"), ("flight_follow", -11, "there 0")]),
+        for name, shots in (("Basic", [("face_front", -46, "there 0"), ("flight_follow", -6, "there 0")]),
                             ("Light", [("face_front", -59, "there 0"), ("flight_follow", -30, "there 12")])):
             got = camera_pick.pick(name.lower(), True, self.form(name))    # her face, then behind the thing that flies; no face after the hit
             self.assertIsNone(got["name"])
