@@ -51,6 +51,10 @@ class Pick(unittest.TestCase):
         self.assertIsNone(got["rows"][0])
         self.assertIn("high orbit", got["rows"][1])
 
+    def test_a_hero_who_walks_up_is_seen_from_the_side(self):
+        got = camera_pick.pick("basic", False, rows(["-148>18 | target | cut | still | both fighters from the side, head to knees", "18>36 | neutral | return | smooth | battle view"], PUNCH))
+        self.assertEqual([(s["name"], s["frame"]) for s in got["shots"]], [("walk_side", -74)])
+
     def test_a_punch_swings_to_the_side_when_the_strike_starts(self):
         got = camera_pick.pick("light", False, rows(["-30>-8 | hand | push | - | -", "20>40 | neutral | return | - | -"], PUNCH,
                                                     [["-30>-12", "windup"], ["-12>0", "strike"], ["0>20", "home"]]))

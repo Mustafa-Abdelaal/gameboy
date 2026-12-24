@@ -678,6 +678,13 @@ def in_front(rows, hit, facing):
     return (min(at_hit)[1], sum(good) / max(1, len(good))) if at_hit else None
 
 
+def changes_clip(form, name):
+    """Does the row after the A row with this name ("-68>-38 | gesture") play another clip? A row without a clip: not known, so no."""
+    beats = (form or {}).get("A", [])
+    clip = lambda a: a[9].split()[0] if len(a) > 9 and a[9].split() else ""
+    return any("%s | %s" % (a[0], a[1]) == name and clip(a) and clip(b) and clip(a) != clip(b) for a, b in zip(beats, beats[1:]))
+
+
 def fight(data, hits, planted=(), cuts=(), away=(), on_foot=(), form=None, accepts=None, length=lambda clip: None, kind="basic"):
     """What a hero who hits by himself must show. hits: blows(). planted: [(name, from, to)] of the A rows with planted feet, timeline
     frames. accepts: corrections -> True when the tools take the form with them; length: clip word -> its seconds.
@@ -797,7 +804,8 @@ def fight(data, hits, planted=(), cuts=(), away=(), on_foot=(), form=None, accep
     found = []
     unseen = 0
     for name, a, b in planted:    # picture b is the first one of the next row, which may drop into another stance
-        full = [r for r in rows if a + 1 <= r["frame"] < b - 0.01 and not r["hero"]["hidden"]]
+        end = b - 0.01 - (1 if changes_clip(form, name) and b - a > 4 else 0)    # another clip comes next: the picture before b shows the start of that change already
+        full = [r for r in rows if a + 1 <= r["frame"] < end and not r["hero"]["hidden"]]
         span = [r for r in full if not any(x - 0.01 <= r["frame"] < y + CUT_SHOWS for x, y in away)]    # a face shot does not show his feet
         unseen += len(full) > 1 >= len(span)
         if len(span) > 1:
@@ -839,8 +847,11 @@ def fight(data, hits, planted=(), cuts=(), away=(), on_foot=(), form=None, accep
     else:
         faults = ["he is %.2f m from his place" % end["off"]] if end["off"] > L["end_off_m"] else []
         faults += ["he is still hidden"] if end["hidden"] else []
-        faults += ["the clip `%s` plays, not his idle" % end["clip"]] if not end["idle"] else []
-        add("back", question, not faults, " and ".join(faults) or "at his place, idle plays", "let the last G row say hero 0.0, and the last A row be `ready`")
+        faults += ["the clip `%s` plays, not his idle or his ready stance" % end["clip"]] if not end["idle"] else []
+        missing = [] if form and form.get("G") and float(form["G"][-1][1]) == 0 else ["let the last G row say hero 0.0"]
+        missing += [] if form and form["A"][-1][1] == "ready" else ["let the last A row be `ready`"]
+        add("back", question, not faults, " and ".join(faults) or "at his place, idle plays",
+            ", and ".join(missing) or "stop and report this line: the form's last G and A rows are right already, so the fault is not in the form")
     return out
 
 
@@ -915,7 +926,7 @@ def watch(cid, what, out=None, picks=None):
         if kind not in KINDS:
             raise move.Stop("watch is for basic, light, heavy and followup; an ultimate has its own camera, and the game cannot play a buff on an ally yet.")
         code, wired = wire_move.wire(cid, what if what.endswith(".md") else "pipeline/%s/forms/%s.form.md" % (cid, what), dry=True)
-        stale = lambda x: x.startswith("STOP  NOT WRITTEN") or x.startswith("DRY RUN, would change") and re.search("presentation/timelines|clip_marks", x)
+        stale = lambda x: x.startswith(("STOP  NOT WRITTEN", "NOTE  DRY RUN")) or x.startswith("DRY RUN, would change") and re.search("presentation/timelines|clip_marks", x)
         if code or any(stale(x) for x in wired):
             raise move.Stop("the game does not play this form yet. Next: run wire first.")
         old = next((x for x in wired if x.startswith("WARN  the game still plays")), None)

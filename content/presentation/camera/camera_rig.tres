@@ -56,6 +56,7 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/run_side_low.tres" id="run_side_low"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/run_side_launch.tres" id="run_side_launch"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/past_foe.tres" id="past_foe"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/walk_side.tres" id="walk_side"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/gintoki_ult.tres" id="gintoki_ult"]
 
 [resource]
@@ -99,6 +100,7 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"run_side_low": ExtResource("run_side_low"),
 &"run_side_launch": ExtResource("run_side_launch"),
 &"past_foe": ExtResource("past_foe"),
+&"walk_side": ExtResource("walk_side"),
 &"strike_side": ExtResource("54"),
 &"strike_side_heavy": ExtResource("55"),
 &"welt_heavy_shot": ExtResource("45"),

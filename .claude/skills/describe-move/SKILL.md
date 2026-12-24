@@ -54,7 +54,9 @@ is longer, and you say so.
 
 ## 2. Ask little
 
-Read `pipeline/<id>/hero.json` first: the choices already made (no file: `tools/pipeline.sh hero <id>`).
+First make the hero ready: `tools/anim/ready_check.sh <id> --moves`. It names what is missing and the command for it; body or clip list
+missing: `tools/anim/move.sh <id> reindex`. Then read `pipeline/<id>/hero.json`, the choices already made. "Default, please check"
+behind one means nobody looked yet: look, correct it, and take its name out of `_defaults`.
 
 | Key | Use it as |
 |---|---|
@@ -62,7 +64,7 @@ Read `pipeline/<id>/hero.json` first: the choices already made (no file: `tools/
 | `acting_hand` | the hand that acts, unless the owner says otherwise |
 | `face_can_show` | `false`: no face shot. `null`: look at the head, then write `true` or `false` there |
 | `run_clips` | `male`: `Shared_hsr_male_Run`, `_FastRun`. `female`: `Shared_hsr_maid_Run`, `_FastRun` |
-| `sword_side` | the hip a sword hangs at |
+| `sword_side` | the hip a sword hangs at; not there: no sword was found (he has one? write it) |
 
 Decide the routine things yourself. Ask only what changes the move, at most three questions, in one message,
 each with your pick. Usually these are the ones worth asking:
@@ -192,7 +194,11 @@ He hits from about 0.9 m, so a fist or sword must cover about 10.6 m. Frames for
 The 10.6 m way in, either:
 
 - `run` 70 frames 9.0 m (source `Shared_hsr_male_FastRun`, or `Shared_hsr_maid_FastRun` by `run_clips`; sentence "dashes"), then `step` 1.2 m;
-- `run` 32 frames 5.0 m or 50 frames 5.2 m, then `pounce` 18 frames (5 m at most), then `land` or `gather`.
+- `run` 32 frames 5.0 m or 50 frames 5.2 m, then `pounce` 18 frames (5 m at most), then `land` or `gather`;
+- **calm, "walks up without hurry"**: walking it all takes 9 seconds, so he is gone and strolls only the last steps: `ready` 6,
+  `vanish` 4 (`G` 0.0 to 9.1), `walk` 80 (`G` to 10.6; source `ual1/Walk_Formal_Loop`), then his `gesture` or `gather`. No still
+  row after the vanish: a slow walk lets the viewer find him, a run does not. Camera: `M`, from the vanish's last frame until he goes
+  home, `target`, `cut`, `still`, "both fighters from the side, head to knees".
 
 No `FastRun` for this hero (`find` says)? His family's `Run`, 6.4 m a second at most.
 
@@ -200,7 +206,8 @@ No `FastRun` for this hero (`find` says)? His family's `Run`, 6.4 m a second at 
 in front of the enemy gets `run_side` if the first moving `M` row is `wide` `push` or `follow`, or `target`
 `follow`; `run_side_low` if it is `low_wide` `push` or `follow`. A `cut` there, or "from behind", "over the
 shoulder" or "from above", loses it. Standing 0.5 m or more behind the enemy: `target` `cut` "facing us" gets
-`past_foe`.
+`past_foe`. A `vanish` that takes him more than 3 m further must not lie inside a moving row: the camera would race after him. Start the row, a
+`cut`, on the vanish's last frame.
 
 ### A buff on an ally
 
@@ -231,6 +238,7 @@ tools/anim/move.sh <id> find pipeline/<id>/forms/<Name>.form.md
 
 - To search before the rest is filled: put only `A` rows in the ```` ```form ```` block (no `E` or `C` rows)
   and run `find`. They still touch end to start and use allowed words. `form` and `plan` need the whole form.
+- Not sure a clip fits? `tools/anim/move.sh <id> show <clip>` makes a picture of it on this hero and leaves nothing behind.
 - Read the `GESTURE` lines: is that what you meant for each hand? `FAIL gesture missing` names the two nearest: use
   their words, or ask the main session for a new pose. Never pass such a form on.
 - Read `What the viewer sees` aloud at its seconds. Lost anywhere? So is the player.

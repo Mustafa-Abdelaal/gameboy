@@ -349,6 +349,14 @@ class Wire(unittest.TestCase):
         self.assertTrue(weights)
         self.assertEqual(set(weights), {"light"})
 
+    def test_no_swing_sound_and_an_n_row_swing(self):
+        rows = {"C": [["0", "", "", "hit", "", "", "", "", "dull thud"]], "N": [["-7", "swing_heavy", "cuts the air"]]}
+        name, said = wm.pick_swing(rows, "", "basic")
+        self.assertEqual(name, "swing")
+        self.assertIn("the N row plays swing_heavy at -7 as well", said)
+        rows["C"][0][8] += "; no swing sound"
+        self.assertIsNone(wm.pick_swing(rows, "", "basic")[0])
+
     def test_an_older_clips_saved_hit_times_never_win(self):
         wm.put(SKIN, wm.dict_set(wm.read(SKIN), "move_anims", "alice_light", '[&"custom/AliceCastTwin"]'))
         before = snapshot(self.root)
@@ -357,7 +365,10 @@ class Wire(unittest.TestCase):
         self.assertIn("NOT WRITTEN", out[-1])
         self.assertIn("custom/AliceCastTwin", out[-1])
         self.assertEqual(before, snapshot(self.root))
-        self.assertIn("NOT WRITTEN", self.wire(LIGHT, dry=True))
+        dry = self.wire(LIGHT, dry=True)    # before the first build this is normal, so no STOP and no WARN about it
+        self.assertIn("DRY RUN: normal before the first", dry)
+        for word in ("STOP", "NOT WRITTEN", "the game still plays"):
+            self.assertNotIn(word, dry)
 
     def test_saved_hit_times_of_the_forms_own_clip_are_taken_out_and_put_back(self):
         marks = wm.read(MARKS)

@@ -24,6 +24,7 @@ ORDER = ["anim_idle", "anim_attack", "anim_hit", "anim_defeat", "anim_victory", 
 ATTACK_SLOTS = ("anim_attack", "anim_ultimate")
 TEMPERS = ("", "relaxed", "cool", "playful", "fierce", "frantic")    # "" = from the form's FEEL word
 MIN_FREE_MB = 5000
+LOW_MEMORY = "not enough memory now, try again: under %d MB free" % MIN_FREE_MB
 
 
 def godot(args):
@@ -100,17 +101,24 @@ def move_checks(cid, info, rehearsal=True):
         add(idle and name in libs.get(lib, ()), True, "idle", idle,
             "no idle the move tools accept (an imported/ clip). Run: tools/pipeline.sh idle %s" % cid)
     temper = hero.get("temper")
+    say = lambda key: "%s%s" % (hero.get(key), " (default, please check: %s)" % path if key in hero.get("_defaults", ()) else "")
     add(temper in TEMPERS, True, "temper", temper or "from the form's FEEL word", 'set "temper" in %s to "" or one of %s' % (path, ", ".join(TEMPERS[1:])))
-    add(hero.get("acting_hand") in ("right", "left"), True, "acting hand", hero.get("acting_hand"), 'set "acting_hand" in %s to right or left' % path)
+    add(hero.get("acting_hand") in ("right", "left"), True, "acting hand", say("acting_hand"), 'set "acting_hand" in %s to right or left' % path)
     add(hero.get("face_can_show") in (True, False), False, "face can be shown", "yes" if hero.get("face_can_show") else "no: build no face shot",
         'look at the head (pipeline/%s/work/inspect_renders/front.png or tools/viewer.sh %s), then set "face_can_show" in %s to true or false' % (cid, cid, path))
     family = hero.get("run_clips")
     women = json.loads(read("tools", "anim", "clip_sources.json") or "{}").get("women", [])
-    add(family == ("female" if cid in women else "male"), True, "run clips", family,
+    add(family == ("female" if cid in women else "male"), True, "run clips", say("run_clips"),
         'set "run_clips" in %s to male or female; a female hero also goes in "women" in tools/anim/clip_sources.json' % path)
+    if hero.get("sword_side"):
+        add(hero["sword_side"] in ("right", "left"), False, "sword side", say("sword_side"), 'set "sword_side" in %s to right or left, or take it out: he has no sword' % path)
     add(read("tools", "anim", "bodies", cid + ".json"), True, "body measured", "tools/anim/bodies/%s.json" % cid, "tools/anim/move.sh %s reindex" % cid)
     kept = sorted(n for n in libs.get("custom", ()) if n.lower().startswith(cid.lower() + "_") and not n.endswith("Idle"))
-    add(not kept or read("tools", "anim", "index", "own_%s.json" % cid), False, "clip index", "%d kept move clip(s)" % len(kept),
+    try:
+        listed = len(json.loads(read("tools", "anim", "index", "own_%s.json" % cid) or "[]"))
+    except ValueError:
+        listed = 0
+    add(listed or not kept, False, "clip index", "%d of his own clips measured, %d of them kept moves" % (listed, len(kept)) if listed else "none yet, and no kept move to measure",
         "tools/anim/move.sh %s reindex" % cid)
     has_weapon = "weapon_scene" in skin or os.path.isfile(os.path.join(ROOT, "pipeline", cid, "clip_weapons.json"))
     weapons = os.path.isfile(os.path.join(ROOT, "pipeline", cid, "weapons.json"))
@@ -124,7 +132,7 @@ def move_checks(cid, info, rehearsal=True):
     if not read("content", "characters", cid + ".tres"):
         add(False, True, "rehearsal", "", "no content/characters/%s.tres: the owner designs stats and moves, then tools/pipeline.sh wire %s" % (cid, cid))
     elif not rehearsal or free_mb() < MIN_FREE_MB:
-        rows.append(("SKIP", True, "rehearsal", "not run (%s)" % ("--no-rehearsal" if not rehearsal else "under %d MB free" % MIN_FREE_MB)))
+        rows.append(("SKIP", True, "rehearsal", "not run (%s)" % ("--no-rehearsal" if not rehearsal else LOW_MEMORY)))
     else:
         said = rehearse(cid)
         add(not said, True, "rehearsal", "--rehearse=%s plays in the real battle" % cid, said)
@@ -138,7 +146,9 @@ def print_moves(cid, rows):
         print("  %-7s  %-8s  %-18s %s" % (state, "required" if required else "optional", name, detail))
     missing = sum(1 for r in rows if r[0] == "MISSING" and r[1])
     skipped = sum(1 for r in rows if r[0] == "SKIP" and r[1])
+    low = skipped == 1 and any(r[0] == "SKIP" and LOW_MEMORY in r[3] for r in rows)
     print("custom moves %s: %s" % (cid, "NOT READY (%d required MISSING)" % missing if missing else
+                                  "NOT PROVEN: not enough memory now, try again (nothing is wrong with the hero)" if low else
                                   "NOT PROVEN (%d required check(s) skipped)" % skipped if skipped else "READY"))
     return missing
 

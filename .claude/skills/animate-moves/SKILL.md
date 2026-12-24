@@ -5,7 +5,7 @@ description: Build a character's move from a filled-in move form (pipeline/<id>/
 
 # animate-moves
 
-One command does all the building: `build`. Check the hero, run it, do what its last line says, look, report. **Never invent a number.**
+One command does the building: `build`. **Never invent a number.**
 
 ## Words
 
@@ -62,7 +62,7 @@ numbers; then `build` with `--pick 2=3` (beat 2, its clip 3). It remembers this.
 ## Step 3. Look
 
 Open **every** `PICTURE` it lists with Read. Rows of the try pictures: front, side, what the player sees. The film strip
-shows the real battle. A form `WEAPON` that no picture shows: stop and report. Look only for:
+shows the real battle. A form `WEAPON` that no picture shows: stop and report. Look for:
 
 1. A body part missing, bent backwards or stuck in another one. A foot is wrong only when it clearly hangs in the air
    while he stands.
@@ -71,12 +71,13 @@ shows the real battle. A form `WEAPON` that no picture shows: stop and report. L
 4. Each `MUST_READ_AS` and `MUST_NOT` point, one by one: "I see it in picture N" or "can't tell".
 
 **The tool decides.** After a `PASS` only something plainly broken in the picture (points 1 to 3) uses a fix round: see
-[symptoms](references/symptoms.md), then `build` again. An `ANSWER` "no", a `NOTE` or a `LOOK` line only goes in the report.
+[symptoms](references/symptoms.md), then `build` again. An `ANSWER` "no", a `NOTE` or a `LOOK` line goes in the report and
+never uses a round; the result stays `kept`. A buff has no film and no hit time.
 Rounds used up: list what is left. Never judge how it *feels*: the owner does that by playing.
 
 ## Step 4. Report, then stop
 
-Start from the `REPORT` line `build` printed. One table row: move; kind; length; clip or recipe per beat; fix rounds;
+Start from the `REPORT` line `build` printed (after a `STOP` there is none: report that line and the steps that passed). One table row: move; kind; length; clip or recipe per beat; fix rounds;
 result; hit time; rows needing game code; `ANSWER` "no", FIX, NOTE, AUTO, CANNOT SAY, WARN, LOOK and can't tell left; what you changed.
 
 **Result** is one of: `kept`, `kept, buff: no slot yet`, `kept, not playable yet`, `kept, watch NOT PASSED`, `no PASS`,

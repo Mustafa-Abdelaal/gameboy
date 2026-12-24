@@ -249,6 +249,22 @@ func test_a_launched_enemy_and_the_hero_below_him_are_whole() -> void:
 	assert_str("\n".join(bad)).is_empty()
 
 
+## A calm hero walks the last steps: from the first step to the blow both are seen from the side, head to knees.
+func test_a_hero_who_walks_up_and_his_enemy_are_seen_from_head_to_knees() -> void:
+	var bad := PackedStringArray()
+	assert_array(_rig.moves[&"walk_side"].validate()).is_empty()
+	_each_place([&"walk_side"], func(label: String, move: CameraMove, home: Vector3, foe: Vector3, size: float) -> void:
+		var way := (foe - home).normalized()
+		var key := move.keys[0]
+		for gap: float in [2.4, 1.6, 0.9]:
+			var hero := foe - way * gap
+			var pose := key.pose_for(hero, foe, way, size)
+			for point: Vector3 in [hero + Vector3.UP * 0.5 * size, hero + Vector3.UP * TOP * size, foe + Vector3.UP * 0.5, foe + Vector3.UP * FOE_TOP]:
+				if not _inside(_on_screen(pose, point)):
+					bad.append("%s, %.1f m apart: %s is at %s" % [label, gap, point - foe, _on_screen(pose, point)]))
+	assert_str("\n".join(bad)).is_empty()
+
+
 func test_a_hero_behind_the_enemy_stands_whole_in_front_of_him() -> void:
 	var bad := PackedStringArray()
 	_each_place([&"past_foe"], func(label: String, move: CameraMove, hero: Vector3, foe: Vector3, size: float) -> void:

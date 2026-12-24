@@ -853,5 +853,6 @@ import gesture_fit  # noqa: E402
 
 
 def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)    # a hero without an earlier move has no recipes folder
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)

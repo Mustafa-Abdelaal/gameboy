@@ -35,7 +35,7 @@ E | 0>20     | launch  | torn off the floor and flung out of the fire, high over
 E | 20>50    | fly     | over her head and out of the picture, turning over
 E | 50>164   | lie     | flat on its back, smoking, still down when the view comes back
 E | 164>192  | recover | gets up, shaken
-C | -68 | L_finger | bomb | release | 0.00 | none | 0  | nothing: the tiniest touch | tiny boop, almost no sound
+C | -68 | L_finger | bomb | release | 0.00 | none | 0  | nothing: the tiniest touch | tiny boop, almost no sound; no swing sound
 C | 0   | bomb     | body | hit     | 0.00 | L3   | 10 | IMPACT_DRAWING for the whole freeze; the blast starts on the first frame after it | silent in the freeze, then crack, deep boom, long tail
 G | -206 | 0.0 | 6.3  | 0.0 | 0.0
 G | 0    | 0.0 | 6.3  | 0.0 | 0.0

@@ -50,6 +50,17 @@ class HeroFile(unittest.TestCase):
                 write(d, "mira/hero.json", '{"temper": "cool"}')
                 self.assertEqual(pipeline.ensure_hero_json("mira"), {"temper": "cool"})
 
+    def test_defaults_ask_to_be_checked_and_only_a_sword_has_a_side(self):
+        with tempfile.TemporaryDirectory() as d:
+            said = []
+            with mock.patch.multiple(pipeline, pdir=lambda c: os.path.join(d, c), women=lambda: [], say=said.append):
+                hero = pipeline.ensure_hero_json("nobody")
+                self.assertNotIn("sword_side", hero)
+                self.assertEqual(hero["_defaults"], ["acting_hand", "run_clips"])
+                self.assertIn("please check them", said[0])
+                write(d, "knight/weapons.json", '{"iron_sword": {}}')
+                self.assertEqual(pipeline.ensure_hero_json("knight")["sword_side"], "left")
+
     def test_its_temper_wins_and_empty_falls_back(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(calm.fc, "ROOT", d):
             head = {"HERO": "alice", "FEEL": "-", "KIND": "light"}
@@ -86,6 +97,20 @@ class Moves(unittest.TestCase):
                 ready_check.print_moves("mira", list(rows.values()))
             self.assertNotRegex(out.getvalue(), r"(?m)^(PASS|WARN|FAIL)")
             self.assertIn("NOT PROVEN", out.getvalue())
+
+    def test_low_memory_says_try_again(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            ready_check.print_moves("mira", [("OK", True, "idle", "x"), ("SKIP", True, "rehearsal", "not run (%s)" % ready_check.LOW_MEMORY)])
+        self.assertIn("not enough memory now, try again (nothing is wrong with the hero)", out.getvalue())
+
+    def test_defaults_and_measured_clips_are_shown(self):
+        with tempfile.TemporaryDirectory() as d:
+            write(d, "pipeline/mira/hero.json", json.dumps({"acting_hand": "right", "run_clips": "male", "_defaults": ["acting_hand"]}))
+            write(d, "tools/anim/index/own_mira.json", "[{}, {}]")
+            rows = self.rows(d, None)
+            self.assertIn("default, please check", rows["acting hand"][3])
+            self.assertIn("2 of his own clips measured, 0 of them kept moves", rows["clip index"][3])
 
 
 if __name__ == "__main__":

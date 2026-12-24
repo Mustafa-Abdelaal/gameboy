@@ -32,6 +32,7 @@
   {"name": "front_wide", "opens": ["low_wide pull", "low_wide push", "low_wide cut"], "needs": ["front"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
   {"name": "side_low", "opens": ["low_wide cut", "low_wide push", "hand cut", "hand push"], "needs": ["right side"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
   {"name": "past_foe", "past_m": 0.5, "opens": ["target cut"], "needs": ["facing us", "facing the camera", "facing the player"], "never": ["from behind", "from above"]},
+  {"name": "walk_side", "opens": ["target cut"], "needs": ["both fighters"], "never": ["from behind", "from above", "flies", "flight"]},
   {"name": "flight_follow", "opens": ["target follow", "target cut", "target push"], "never": ["from behind", "from above"]},
   {"name": "blast_wide", "opens": ["wide cut", "low_wide cut", "wide pull", "wide push"], "never": ["from the front", "in front of her", "in front of him", "from above"]}
  ]

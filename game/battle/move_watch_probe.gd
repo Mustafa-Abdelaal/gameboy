@@ -227,10 +227,12 @@ static func _holds(view: CombatantView) -> Dictionary:
 	return out
 
 
-## How the hero stands after the move: metres from his place, hidden or not, and whether his idle plays.
+## How the hero stands after the move: metres from his place, hidden or not, and whether his idle plays
+## (his ready stance counts too: with a skin that names one he waits in it as soon as it is his turn again).
 static func _end(view: CombatantView) -> Dictionary:
 	var clip := String(view._anim.current_animation) if view._anim != null else ""
-	var idles := [String(view._clips.get(&"idle", &"")), String(view._held_loop())]
+	var idles := [String(view._clips.get(&"idle", &"")), String(view._held_loop()),
+			String(view.moment_clip(&"ready")), String(view.moment_clip(&"ready_loop"))]
 	return {"off": snappedf(view.path_offset().length(), 0.001), "hidden": view.is_cue_hidden() or not view.is_visible_in_tree(),  # tune-ok
 			"clip": clip, "idle": clip != "" and clip in idles}
 

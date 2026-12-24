@@ -2,7 +2,7 @@
 
 Shared by `describe-move` (fills the form) and `animate-moves` (builds from it). The checker,
 `tools/anim/check_form.py`, is the judge: if it and this page disagree, the checker is right.
-Real filled forms: `pipeline/alice/forms/` and `docs/animation/examples/`.
+Real filled forms: `pipeline/*/forms/`.
 
 ## Reading the numbers
 
@@ -26,12 +26,13 @@ points, split by `;`.
 | `C` contact | frame, what touches, where, kind, gap in metres, level, freeze (`-` = the level's own), effect, sound | always |
 | `G` places | frame, hero x, enemy x, enemy height, hero height, in metres | always |
 | `F` face | frames, expression, eyes on, head | if a face is seen |
-| `H` hands | frames, right, left | bare hands, casters |
+| `H` hands | frames, right, left. Shapes only the hands of a `recipe` beat: a clip keeps its own fingers (`form` warns) | bare hands, casters |
 | `P` prop | frames, name, state, place or path, size, note | if there is one |
 | `V` effect | frames, shelf name and picks, colour role, place, size ([effects](effects.md) 3) | one or more |
 | `M` camera | frames, shot, move, amount, what must be in frame | at most 4 |
 | `W` surroundings | frames, what changes, note | rare |
 | `T` time | frames, speed, note | slow motion only |
+| `N` sound | frame, sound of audio.tres, what it is | a spoken line, or a sound on its own frame |
 | `D` loose parts | frames, part (hair, coat), what it does | one or more |
 | `X` exception | `hits` or `end`, the reason | only when the owner wants a light with one hit, or a basic or light that ends slowly |
 
@@ -41,7 +42,7 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
 
 ## Lists
 
-- **KIND**, whole length: `basic` 1.5 to 3 s; `light`, `heavy`, `followup` 2 to 4 s; `ultimate` 5 to 8 s
+- **KIND**, whole length: `basic` 1.5 to 3 s; `light`, `heavy`, `followup`, `buff` 2 to 4 s; `ultimate` 5 to 8 s
   (not for animate-moves). Guidelines: the checker only warns.
 - **Lead**: R_hand, L_hand, both_hands, R_finger, L_finger, R_foot, L_foot, blade, body, head, none.
 - **Way**: forward, back, up, down, left, right, up_forward, down_forward, left_forward, right_forward,
@@ -122,13 +123,16 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
 | `D` | part `hat`, "crooked" | her hat sits askew, straight again at the row's last frame |
 | `W` | `jolt` ("strong", "weak") | the arena itself jumps, twice, and rolls out; its lamps swing |
 | `N` | a frame, a sound of audio.tres, what it is | a spoken line or a sound on its own frame, for example frame -30, `alice_vo_heavy_oh`, "...Oh." (the names: `voice-lines` skill) |
-
-Sounds for a hero with none of his own, from `content/audio/audio.tres`: blade `swing`, `slash`, `saber_light_hit`; wood or fist
-`hit_heavy_body`, `mydei_light_hit`, `mydei_heavy_hit`; ground `mydei_ult_quake`, `mydei_layer_heavy_stone`; magic
-`layer_lattice_ring_a`, `layer_lattice_chime`, `buff_up`. A voice line not recorded gets no `N` row: write it above the form.
-
 | `E` | `notice` | the enemy's head follows the thing the sentence names (the hero if none) |
 | `E` | `brace` | leans away before the hit and flows into the hit |
+
+Sounds for a hero with none of his own, from `content/audio/audio.tres`: blade `swing`, `slash`, `saber_light_hit`; wood or fist
+`hit_heavy_body`, `mydei_light_hit`, `mydei_heavy_hit`, `knuckle_crack`; ground `mydei_ult_quake`, `mydei_layer_heavy_stone`; magic
+`layer_lattice_ring_a`, `layer_lattice_chime`, `buff_up`. A voice line not recorded gets no `N` row: write it above the form.
+
+**The swing sound** plays when the move starts. `wire` reads it from the last field of the `C` row `release`; else the move gets the
+usual `swing` (a heavy `swing_heavy`). An `N` row comes on top of it. None wanted, or an `N` row does it: write "no swing sound" in
+the last field of a `C` row.
 
 "weak", "soft" or "strong", "bright" in a `W` or `D` row changes how much. At least 4 frames of light, 8 in the form.
 

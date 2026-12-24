@@ -234,6 +234,22 @@ func timeline_for(ev: BattleEvent) -> MoveTimeline:
 	return Content.registry.timeline_for(ev.source.skin, ev.move, not ev.source.is_party())
 
 
+## True when the move's own schedule has ready-made effects (`move.sh wire`): its hit effect is then in there,
+## and the shared element spark would only lie on top of it.
+func brings_own_hit(ev: BattleEvent) -> bool:
+	var timeline := timeline_for(ev)
+	if timeline == null:
+		return false
+	for cue in timeline.cues:
+		if cue == null or cue.kind != &"fx_schedule":
+			continue
+		var path := FxSchedule.path_for(cue.name, schedule_dir)
+		var schedule := load(path) as FxSchedule if ResourceLoader.exists(path) else null
+		if schedule != null and schedule.has_presets():
+			return true
+	return false
+
+
 ## The events the battle is about to play: they say which hit of each move is really the last.
 func expect(events: Array[BattleEvent]) -> void:
 	_expected = events

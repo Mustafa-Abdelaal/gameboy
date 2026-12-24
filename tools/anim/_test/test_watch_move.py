@@ -482,11 +482,31 @@ class Fight(unittest.TestCase):
         self.assertTrue(self.ask(d, "slide")["ok"])    # the row ends at picture 11
         self.assertFalse(self.ask(d, "slide", planted=(("-4>4 | strike", 8, 12),))["ok"])
 
+    def test_the_change_into_another_clip_is_no_slide_but_one_inside_the_row_is(self):
+        beat = lambda at, verb, clip: [at, verb, "body", "none", "upright", "none", "planted", "ease", "stands", clip]
+        other = {"A": [beat("-4>6", "gesture", "recipe"), beat("6>9", "gather", "stock/Punch 0.4-0.7")], "G": self.ROWS["G"]}
+        same = {"A": [beat("-4>6", "gesture", "stock/Punch 0.1-0.4"), other["A"][1]], "G": self.ROWS["G"]}
+        for at, form, still in ((12, other, True), (12, same, False), (11, other, False)):
+            d = self.film()
+            for foot in ("LeftFoot", "RightFoot"):
+                d["rows"][at]["hero"]["bones"][foot][2] += 0.4
+            hits = wm.blows(self.ROWS, lambda f: f / 2 + 10)
+            got = next(x for x in wm.fight(d, hits, (("-4>6 | gesture", 8, 13),), form=form) if x["key"] == "slide")
+            self.assertEqual(got["ok"], still, (at, got["why"]))
+
     def test_not_home_hidden_or_still_in_the_blow_is_a_no(self):
         for change in ({"off": 1.0}, {"hidden": True}, {"idle": False}):
             d = self.film()
             d["end"].update(change)
             self.assertFalse(self.ask(d, "back")["ok"], change)
+
+    def test_the_fix_never_asks_for_rows_that_are_there(self):
+        d = self.film()
+        d["end"]["idle"] = False
+        right = {"G": self.ROWS["G"], "A": [["12>20", "ready"]]}
+        self.assertIn("stop and report this line", self.ask(d, "back", more_form=right)["fix"])
+        wrong = {"G": self.ROWS["G"], "A": [["12>20", "hold"]]}
+        self.assertEqual(self.ask(d, "back", more_form=wrong)["fix"], "let the last A row be `ready`")
 
     def test_the_frames_of_the_form_are_counted_from_its_main_hit(self):
         d = dict(self.film(), form=lambda f: round((f - 20) * 2), main=20)

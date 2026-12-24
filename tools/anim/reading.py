@@ -60,7 +60,7 @@ def hero_things(rows, hits):
                 out.append(thing("A %s %s" % (r[0], verb), few(r[8]), "blow", a, b, need=0))
             last_blow = (b, throws)
         elif verb in DEEDS:
-            out.append(thing(tag, few(r[8]), DEEDS[verb], span(lead)[0], b))
+            out.append(thing(tag, few(r[8]), DEEDS[verb], span(lead)[0], b, slow=verb == "walk"))
         elif verb == "vanish" and any(h >= b for h in hits):
             out.append(thing("A %s vanish" % r[0], "gone, and somewhere else", "elsewhere", b))
         if verb not in ("follow", "land", "air", "fall") + BLOW:
@@ -103,6 +103,7 @@ def joined(found):
         if mate:
             mate["need"] = max(mate["need"], t["start"] + t["need"] - mate["start"])
             mate["name"] += " + " + t["name"]
+            mate["slow"] = False
             mate["end"] = max(mate["end"], t["end"]) if None not in (mate["end"], t["end"]) else None
         else:
             out.append(dict(t))
@@ -128,7 +129,8 @@ def all_things(rows, freezes):
     found.sort(key=lambda t: (t["start"], t["kind"] != "blow"))
     end = span(rows["A"][-1])[1]
     for i, t in enumerate(found):
-        t["next"] = next((n for n in found[i + 1:] if not n.get("chain") and (n["kind"], n["start"]) != ("blow", t["end"])
+        # a slow walk right after he is back shows where he is now, so its frames count; a run does not
+        t["next"] = next((n for n in found[i + 1:] if not n.get("chain") and not (t["kind"] == "elsewhere" and n.get("slow")) and (n["kind"], n["start"]) != ("blow", t["end"])
                           and (t["kind"] != "blow" or n["start"] > t["start"])), None)
         stop = min([end] + [x for x in (t["end"], t["next"] and t["next"]["start"]) if x is not None])
         t["have"] = max(0, stop - t["start"]) + (freezes.get(t["start"], 0) if t["kind"] in ("hit", "stamp") else 0)
@@ -191,6 +193,9 @@ def problems(kind, rows, freezes, longest=None):
             missing += lack
             fix = "start %s at %d; everything after it moves %d later" % (n["row"], n["start"] + lack, lack) if t["start"] >= 0 else \
                 "start this at %d; everything before it moves %d earlier" % (t["start"] - lack, lack)
+            if t["kind"] == "elsewhere":      # the row's own first frame is not the frame the time counts from
+                a = t["start"] - span([t["row"].split()[1]])[0]
+                fix = "the time counts from the end of the vanish. " + (fix if t["start"] >= 0 else "Write this row as %d>%d; everything before it moves %d earlier" % (t["start"] - lack - a, t["start"] - lack, lack))
             fail(t["row"], '"%s" has %s before the next new thing, "%s" (%s), and needs %s (%d frames). Fix: %s.' % (t["name"], seconds(t["have"]), n["name"], n["row"], seconds(t["need"]), t["need"], fix))
     for t in single:
         if t.get("still"):

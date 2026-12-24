@@ -250,7 +250,7 @@ func _save_clip(cid: String, model_path: String, file: String, clip_name: String
 		var note := _attach_to_scene(model_path, lib_path)
 		if note != "":
 			print(note)
-	if not _flag("no-record"):
+	if not args.has("out-lib") and not _flag("no-record"):    # a library of its own is a trial, not a clip of the hero
 		_record(cid, clip_name, file, picked, t0, t1)
 	print("IMPORTED OK: use it as '%s/%s' (viewer: tools/viewer.sh %s)" % [LIB_NAME, clip_name, cid])
 	return 0

@@ -25,6 +25,7 @@ The poses are read from real Star Rail clips. The pose sentence of the `A` row p
 | **Both hands, a strike** | |
 | cast | the verb `cast`, no weapon: hands meet at the chest, then apart |
 | clap, spread | claps, hands together; spreads her arms, arms wide |
+| knuckles | cracks his knuckles; presses the right fist into the left palm |
 | overhead, slam | hands above the head, then down; slams, smashes, fists down |
 | **Holds and endings** | |
 | hand_on_hip, chin | hand on her hip; hand to her chin, thinks |

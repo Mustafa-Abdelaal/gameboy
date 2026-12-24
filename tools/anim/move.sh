@@ -5,6 +5,7 @@
 #   tools/anim/move.sh <id> try <Name> --moment <moment>
 #   tools/anim/move.sh <id> keep <Name>
 #   tools/anim/move.sh <id> bring <hero>/<Clip>          (the clip as `find` names it)
+#   tools/anim/move.sh <id> show <hero>/<Clip>           (a picture of the clip on this hero; imports nothing)
 #   tools/anim/move.sh <id> reindex
 #   tools/anim/move.sh <id> wire|unwire pipeline/<id>/forms/<Name>.form.md [--dry-run]   (wire_move.py)
 #   tools/anim/move.sh <id> watch pipeline/<id>/forms/<Name>.form.md|basic|light|heavy        (watch_move.py)

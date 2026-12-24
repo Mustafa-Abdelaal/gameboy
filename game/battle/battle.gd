@@ -2029,6 +2029,8 @@ func _element_spark(ev: BattleEvent, palette: SceneFxPalette) -> void:
 		return
 	if ev.source != null and not _style_for(ev.source, ev.move).element_spark:
 		return
+	if _cues.brings_own_hit(ev):
+		return
 	var size := look.size_light
 	if ev.is_crit or ev.value <= 0:
 		size = look.size_crit

@@ -923,7 +923,9 @@ def cmd_wire(cid, args):
 
 HERO_ABOUT = ('Choices for custom moves; describe-move reads them. temper: "" (from the form FEEL word), relaxed, cool, playful, fierce or frantic. '
               'acting_hand: right or left. face_can_show: true, false, or null (nobody looked yet); false when a helmet, mask or hair hides it. '
-              'run_clips: male or female. sword_side: the hip a sword hangs at.')
+              'run_clips: male or female. sword_side: the hip a sword hangs at, only for a hero with a sword. '
+              '_defaults: choices nobody looked at yet; take a name out of the list once you checked it.')
+SWORD = re.compile(r"sword|blade|katana|bokuto|sabre|saber", re.I)
 IDLE_CLIP = "Mix_Idle"    # the move tools accept an imported/ clip whose name ends in Idle (tools/anim/find_clip.py idle_clip)
 
 
@@ -931,13 +933,22 @@ def women():
     return (read_json(os.path.join("tools", "anim", "clip_sources.json"), {}) or {}).get("women", [])
 
 
+def has_sword(cid):
+    """Does the skin or the weapon list name a sword? Words only: a hero made without a weapon yet has none."""
+    skin, weapons = os.path.join("content", "skins", cid + "_default.tres"), os.path.join(pdir(cid), "weapons.json")
+    text = "".join(re.findall(r'^\[ext_resource[^\n]*path="[^"]*weapons?/([^"]*)"', open(skin).read(), re.M)) if os.path.exists(skin) else ""
+    return bool(SWORD.search(text + (open(weapons).read() if os.path.exists(weapons) else "")))
+
+
 def ensure_hero_json(cid):
     """pipeline/<id>/hero.json with the defaults; a file that is there is the hero's own and stays."""
     path = os.path.join(pdir(cid), "hero.json")
     if not os.path.exists(path):
-        write_json(path, {"_about": HERO_ABOUT, "temper": "", "acting_hand": "right", "face_can_show": None,
-                          "run_clips": "female" if cid in women() else "male", "sword_side": "left"})
-        say("Wrote %s (the choices for custom moves; check them)." % path)
+        hero = {"_about": HERO_ABOUT, "temper": "", "acting_hand": "right", "face_can_show": None, "run_clips": "female" if cid in women() else "male"}
+        hero.update({"sword_side": "left"} if has_sword(cid) else {})
+        hero["_defaults"] = [k for k in ("acting_hand", "run_clips", "sword_side") if k in hero]
+        write_json(path, hero)
+        say("Wrote %s. These are only defaults, please check them: %s." % (path, ", ".join("%s %s" % (k, hero[k]) for k in hero["_defaults"])))
     return read_json(path)
 
 

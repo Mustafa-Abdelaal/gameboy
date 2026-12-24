@@ -35,6 +35,7 @@ CUT = os.path.join(ROOT, "pipeline/gintoki/forms/Gintoki_Light_VanishCut.form.md
 KICK = os.path.join(ROOT, "pipeline/gintoki/forms/Gintoki_Heavy_KickAndSend.form.md")
 LIGHT = os.path.join(ROOT, "pipeline/alice/forms/Alice_Light_PrototypeB.form.md")
 BUFF = os.path.join(ROOT, "pipeline/alice/forms/Alice_Buff_StandTall.form.md")
+CALM = os.path.join(ROOT, "tools/anim/_test/forms/calm_walk_up.form.md")    # a calm hero with bare fists: appears, walks up, cracks his knuckles, one punch
 
 
 def motion(n=60, jump=None, slide=0.0):
@@ -194,7 +195,7 @@ SAID = {
     "tap_across": "taps it up", "clap": "claps once", "spread": "spreads her arms wide", "overhead": "hands above the head, then down", "slam": "slams both fists down",
     "hand_on_hip": "hand on her hip", "chin": "hand to her chin", "hold_up": "holds it up on the raised palm", "receive": "catches it in the open palm",
     "hat_nudge": "tips her hat", "shade": "shades her eyes", "wave": "waves", "finger_wag": "wags a finger", "salute": "salutes",
-    "shrug": "shrugs", "bow": "bows", "arms_crossed": "crosses her arms"}
+    "shrug": "shrugs", "bow": "bows", "arms_crossed": "crosses her arms", "knuckles": "cracks his knuckles"}
 
 
 def beat(verb, lead, pose, a=0, b=30, feet="planted", hint="recipe"):
@@ -229,6 +230,13 @@ class GestureLibrary(unittest.TestCase):
         self.assertEqual(got, {"R": "receive", "L": "tap_across"})
         self.assertEqual(gw.acts(beat("gesture", "L_hand", "taps it off the left fingertips into the open right palm"))["R"], "receive")
         self.assertEqual(gw.acts(beat("toss", "R_hand", "lobs it underhand; left arm loose"))["L"], "rest")
+
+    def test_both_hands_need_a_gesture_each(self):
+        fist = beat("gesture", "both_hands", "presses his right fist into the open left palm")
+        self.assertEqual(gw.acts(fist), {"R": "knuckles", "L": "knuckles"})
+        one = gw.tell({"beats": [beat("gesture", "both_hands", "the left hand catches it in the open palm, the right hand juggles")]}, "")
+        self.assertEqual([x[0] for x in one if x[0] == "FAIL"], ["FAIL"], one)
+        self.assertIn("leads with both_hands, but only the left hand gets a gesture", " ".join(x[1] for x in one))
 
     def test_an_unknown_gesture_fails_with_the_two_nearest(self):
         level, text = gw.tell({"beats": [beat("strike", "R_hand", "juggles three knives")]}, "")[0]
@@ -676,7 +684,7 @@ class Bring(unittest.TestCase):
             return 0 if ok else 1, "import_clip: no bones"
         out, names = io.StringIO(), {fc.brought_name(c) for c in clips} | self.mine
         with mock.patch.object(move, "godot", side_effect=godot), mock.patch.object(move, "check_memory"), contextlib.redirect_stdout(out), \
-                mock.patch.object(fc, "own_clips", return_value=({}, names)), mock.patch.object(move, "do_measure"):
+                mock.patch.object(fc, "own_clips", side_effect=lambda *a: ({}, names if "import_clips_batch.gd" in calls else self.mine)), mock.patch.object(move, "do_measure"):
             code = move.main([cid, "bring", *clips])
         return out.getvalue(), code, calls
 
@@ -698,9 +706,27 @@ class Bring(unittest.TestCase):
         self.assertEqual(said.count("BROUGHT imported/Shared_"), 5)
         by = {j["clips"][0]["anim"]: j for j in self.jobs}
         self.assertEqual(len(by["Adv_Ani_DrawWeapon01AS"]["clips"]), 2)    # one file for one hero
-        self.assertEqual((by["Adv_Ani_DrawWeapon01AS"]["source_profile"], by["Stock_Flying_Kick"]["source_profile"]), ("saber", "gintoki"))
+        self.assertEqual(by["Adv_Ani_DrawWeapon01AS"]["source_profile"], "saber")
+        stock = by["mixamo_com"]    # from its own file: the library it is measured from has no fingers, a fist would arrive open
+        self.assertRegex(stock["file"], r"^res://assets/animations/stock/.+\.fbx$")
+        self.assertTrue(stock["fingers"])
+        self.assertNotIn("source_profile", stock)
         self.assertTrue(by["Sprint_Loop"]["clips"][0]["loop"] and by["Sprint_Loop"]["clips"][0]["no_root_motion"])
         self.assertTrue(all(j["fit_body"] for j in self.jobs))
+
+    def test_a_clip_that_is_there_is_named_and_not_brought_again(self):
+        out, hook = io.StringIO(), "stock/Stock_Hook_Punch"
+        with mock.patch.object(fc, "own_clips", return_value=({("stock", "Stock_Hook_Punch"): ("Mix_Hook", 0.0, None)}, {"Mix_Hook"})), \
+                mock.patch.object(move, "godot") as godot, contextlib.redirect_stdout(out):
+            self.assertIn("ALREADY THERE as imported/Mix_Hook", fc.bring("mydei", hook)[0])
+            self.assertEqual(move.main(["mydei", "bring", hook]), 0)
+        godot.assert_not_called()
+        self.assertIn("ALREADY THERE  imported/Mix_Hook", out.getvalue())
+        self.assertNotIn("STOP", out.getvalue())
+
+    def test_a_clip_cut_out_of_the_whole_is_not_the_whole_clip(self):
+        with mock.patch.object(fc, "own_clips", return_value=({("stock", "Stock_Hook_Punch"): ("Mix_Hook", 0.4, 1.0)}, {"Mix_Hook"})):
+            self.assertIsNone(fc.on_hero("mydei", "stock/Stock_Hook_Punch"))
 
     def test_find_prints_the_one_command(self):
         self.assertIn("tools/anim/move.sh alice bring " + self.new, fc.bring("alice", self.new)[0])
@@ -714,6 +740,13 @@ class Travel(unittest.TestCase):
         for m, n, way in ((1.0, 20, "step"), (1.5, 80, "walk"), (3.0, 35, "run"), (5.0, 59, "run"), (5.0, 40, "dash"), (6.0, 48, "dash"), (3.0, 12, "leap")):
             self.assertEqual(travel.way(m, n), way, (m, n))
         self.assertIsNone(travel.way(3.0, 80))
+
+    def test_a_walk_is_two_metres_at_most(self):
+        said = lambda m, n: travel.problems({"G": [["-%d" % n, "0.0"], ["0", str(m)]]}, [(-n, 0, "walk", "strolls")])
+        self.assertEqual(said(1.5, 80), [])
+        (level, text), = said(2.6, 130)
+        self.assertEqual(level, "WARN")
+        self.assertIn("A walk is 2 m at most", text)
 
     def test_the_table_of_the_skill_is_true(self):
         self.assertEqual([travel.frames_for(w, m) for m in (3, 5, 6) for w in ("run", "dash")], [(29, 49), (20, 28), (47, 83), (32, 46), (57, 99), (39, 56)])
@@ -863,6 +896,23 @@ class Refresh(unittest.TestCase):
                 self.assertEqual((new.read(), old.read()), ("two", "one"))
 
 
+class BareHero(unittest.TestCase):
+    """A hero without any earlier move: no recipes, no work folder, no clip list of his own, no measured body."""
+
+    def test_the_first_plan_makes_its_own_folders(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(fc, "ROOT", root):
+            for path in ("recipes/Punch_hand.json", "recipes/Punch.move.json"):
+                self.assertTrue(pm.refresh("nobody", os.path.join(root, "pipeline", "nobody", path), "{}").startswith("WROTE"))
+
+    def test_a_form_is_checked_and_planned(self):
+        head, rows = form(CALM)
+        self.assertEqual([x for x in check_form.check(check_form.forms(CALM)[0]) if x.startswith("FAIL")], [])
+        segs = pm.segments(rows, "mydei", {}, "none", "T", fc.load_index("nobody"))[0]    # only his idle is known
+        clips = [p["clip"] for p in pm.join(segs)[0]]
+        self.assertIn("imported/Shared_stock_Stock_Hook_Punch", clips)
+        self.assertIn("imported/Shared_ual1_Walk_Formal_Loop", clips)
+
+
 class Backups(unittest.TestCase):
     def test_a_second_new_plan_does_not_lose_the_first_old_file(self):
         with tempfile.TemporaryDirectory() as root, mock.patch.object(fc, "ROOT", root):
@@ -976,6 +1026,15 @@ class Reading(unittest.TestCase):
         line = next(x for x in self.check(BASIC) if x.startswith("What the viewer"))
         for part in ("half smile 0.50 s > spark: folds itself like paper 0.50 s > [fingers flick open beside her shoulder] > spark: rises 0.25 m 0.40 s > THE HIT", "After the last hit: 0.60 s"):
             self.assertIn(part, line)
+
+    def test_a_slow_walk_right_after_the_vanish_is_time_to_see_him(self):
+        self.assertEqual(self.fails(CALM), [])
+        _, rows = form(CALM)
+        self.assertEqual(reading.problems("basic", rows, {0: 12}), [])
+        next(r for r in rows["A"] if r[1] == "walk")[1] = "run"    # a run does not count
+        (level, text), = reading.problems("basic", rows, {0: 12})
+        self.assertEqual(level, "FAIL")
+        self.assertIn("the time counts from the end of the vanish. Write this row as -182>-178; everything before it moves 30 earlier", text)
 
     def test_a_prop_that_appears_too_late_says_how_far_to_move(self):
         out = self.fails(BASIC, (r"P \| -57>-39 \| spark \| appear", "P | -45>-39 | spark | appear"))
@@ -1217,6 +1276,22 @@ class FaceFreeAndFollow(unittest.TestCase):
     def test_a_long_enough_follow_or_a_cut_passes(self):
         self.assertEqual(check_form.follow_reach(self.rows("x", seen="-24>0"), self.SPAN), [])
         self.assertEqual(check_form.follow_reach(self.rows("x", camera=("target", "cut")), self.SPAN), [])
+
+    def test_a_moving_camera_across_a_far_vanish_is_warned_about(self):
+        rows = {"A": [["-152>-148", "vanish", *[""] * 8]], "G": [["-152", "0.0", "11.5"], ["-148", "9.1", "11.5"]]}
+        said = lambda *m: check_form.follow_vanish(dict(rows, M=[list(m)]), self.SPAN)
+        (level, text), = said("-158>18", "target", "follow", "smooth", "both")
+        self.assertEqual(level, "WARN")
+        self.assertIn('FIX: start the row when he is back, with a cut: "M | -148>18 | target | cut', text)
+        self.assertEqual(said("-148>18", "target", "follow", "smooth", "both") + said("-158>18", "target", "cut", "still", "both"), [])
+        rows["G"][1][1] = "2.0"    # a short way: the camera keeps up
+        self.assertEqual(said("-158>18", "target", "follow", "smooth", "both"), [])
+
+    def test_an_H_row_on_a_clip_is_warned_about(self):
+        _, rows = form(CALM)
+        on_clip, on_recipe = (dict(rows, H=[[f, "R_hand", "fist"]]) for f in ("-23>1", "-60>-45"))
+        self.assertIn("no effect where a clip plays", " ".join(fc.hand_rows(on_clip, "alice")))
+        self.assertEqual(fc.hand_rows(on_recipe, "alice"), [])
 
 
 if __name__ == "__main__":

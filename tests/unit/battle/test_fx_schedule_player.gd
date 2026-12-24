@@ -250,3 +250,12 @@ func test_validator_rejects_bad_schedules_and_cues() -> void:
 	var problems := "\n".join(ContentValidator.validate([schedule, timeline]))
 	assert_str(problems).contains("has no scene").contains("seconds and scale above 0") \
 			.contains("names no schedule file").contains("restart at every hit")
+
+
+func test_a_move_with_ready_made_effects_brings_its_own_hit() -> void:
+	var schedule := FxSchedule.new()
+	var entry := FxScheduleEntry.new()
+	schedule.entries = [entry]
+	assert_bool(schedule.has_presets()).is_false()
+	entry.preset = &"hit_blunt"
+	assert_bool(schedule.has_presets()).is_true()

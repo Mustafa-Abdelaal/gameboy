@@ -16,7 +16,7 @@
     "mar_7th": {"kind": "glb", "index": "star_rail_export.json", "rig": "pipeline/gintoki/work/sword_src/mar_7th/anim.glb", "bonemap": "tools/anim/bonemaps/hsr_unity.json", "strip": "^Avatar_Mar_7th_10_"},
     "ual1": {"kind": "glb", "index": "packs.json", "rig": "assets/animations/ual1/UAL1_Standard.glb", "bonemap": "tools/anim/bonemaps/ue_mannequin.json", "skip": "TPose|Dance|Driving|Fixing|Interact|PickUp|Pistol|Push|Sitting|Swim|Talking|Torch"},
     "ual2": {"kind": "glb", "index": "packs.json", "rig": "assets/animations/ual2/UAL2_Standard.glb", "bonemap": "tools/anim/bonemaps/ue_mannequin.json", "skip": "TPose|Chest_Open|Climb|Consume|Farm|FoldArms|Lantern|_No_|Rail|Phone|Tree|Carry|Yes|Zombie_(Idle|Walk)"},
-    "stock": {"kind": "stock", "index": "packs.json", "hero": "gintoki", "library": "assets/characters/gintoki/gintoki_stock.res", "skip": "Hip_?Hop|Female"},
+    "stock": {"kind": "stock", "index": "packs.json", "hero": "gintoki", "library": "assets/characters/gintoki/gintoki_stock.res", "catalog": "content/animation_catalog/stock_clips.json", "folder": "assets/animations/stock", "skip": "Hip_?Hop|Female"},
     "mix": {"kind": "stock", "index": "packs.json", "hero": "gintoki", "library": "assets/characters/gintoki/gintoki_imported.res", "skip": "^(?!Mix_)"}
   },
   "women": ["alice", "saber", "kiana", "raiden_shogun", "raiden_mei", "lasignora"],

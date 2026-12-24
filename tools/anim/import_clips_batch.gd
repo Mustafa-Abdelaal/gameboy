@@ -89,6 +89,9 @@ func _one_file(spec: Dictionary) -> Array:
 			_cur_args["exclude-bones"] = ",".join(PackedStringArray(spec["exclude_bones"]))
 		if spec.get("no_clearance", false):
 			_cur_args["no-clearance"] = "1"
+		if String(spec.get("out_lib", "")) != "":    # a trial (move.sh show): the hero's own files stay as they are
+			_cur_args["out-lib"] = spec["out_lib"]
+			_cur_args["no-record"] = "1"
 		print("--- clip ", c["name"], " (", c["anim"], ")")
 		var code := _run()
 		# forget this clip's scenes so the next one starts clean

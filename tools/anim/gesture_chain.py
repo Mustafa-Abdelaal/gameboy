@@ -111,7 +111,8 @@ class Arm:
             fit = ["wrist", "itself", [0, round(up, 3), 0]] if up else None
         self.add(t, pose_in(g, moment, self.side), how, "chest" if touches(g, moment) else ("hit" if moment != "wait" else "wait"), fit, g.get("whip", 0) if moment != "wait" else 0)
         self.names.append((self.steps[-1][0], name, moment))
-        self.shapes.append((self.steps[-1][0], g["hands"][0 if moment == "wait" else 1]))
+        shapes = g.get("other_hands", g["hands"]) if self.side == "L" else g["hands"]
+        self.shapes.append((self.steps[-1][0], shapes[0 if moment == "wait" else 1]))
 
     @property
     def pose(self):
@@ -144,7 +145,8 @@ def pose_in(g, moment, side="R"):
 def touch(g, moment, side):
     """Where the hand touches in this pose (`fit`), or None"""
     fit = g.get("fit", {})
-    at = side == "L" and fit.get("other") or fit.get(moment)
+    other = fit.get("other")
+    at = side == "L" and (other.get(moment) if isinstance(other, dict) else other) or fit.get(moment)
     return fit[at] if isinstance(at, str) else at
 
 

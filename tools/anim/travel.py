@@ -74,7 +74,7 @@ def choices(m):
     """What to write in the row instead, in words."""
     if m <= LIMITS["step"]["most_m"]:
         return "`step` in %d to %d frames" % tuple(LIMITS["step"]["frames"])
-    out = [] if m > 3 else ["`walk` in %d to %d frames" % frames_for("walk", m)]
+    out = [] if m > LIMITS["walk"]["most_m"] else ["`walk` in %d to %d frames" % frames_for("walk", m)]
     out += ["`run` in %d to %d frames" % (frames_for("dash", m)[0], frames_for("run", m)[1])]
     return ", or ".join(out + ["a leap (`pounce`, off_floor) in %d frames or more" % -int(-m / LIMITS["off_floor_m"] // 1), "`vanish`"])
 
@@ -92,6 +92,8 @@ def problems(rows, beats):
                 out.append(("FAIL", "%s. The G rows do not move him, so he would run on the spot. Fix: give the distance in G." % tag))
             continue
         name = way(m, b - a)
+        if name == "walk" and m > LIMITS["walk"]["most_m"] + 0.05:
+            out.append(("WARN", "%s. A walk is %g m at most, or the player waits. Fix: `vanish` first and walk the last metre, or %s." % (tag, LIMITS["walk"]["most_m"], choices(m))))
         if name == verb or (verb == "run" and name == "dash"):
             continue
         speed = m / (b - a) * F

@@ -29,6 +29,7 @@ WRITTEN, NOT_NEEDED, NOT_YET = "WRITTEN", "NOT NEEDED", "NOT IN THE GAME YET"
 # Words of a form's sound field -> sound name in content/audio/audio.tres. The first line that matches wins.
 HIT_SOUNDS = ((r"crack|boom|thud|crash|heavy|blast", "hit_heavy"), (r"pop|sparkle|chime|magic|spark|burst", "welt_basic_hit"),
               (r"light|tap|slap|cut", "hit_light"))
+NO_SWING = re.compile(r"\bno swing sound\b", re.I)    # in the sound field of any C row
 SWING_SOUNDS = ((r"deep|heavy|big|roar", "swing_heavy"), (r"whoosh|swing|snap|hiss|swish", "swing"))
 
 # How far (metres) a body must leave its place before it gets a path; a smaller move is left to the hit reaction and the clip.
@@ -150,6 +151,17 @@ def pick_sound(table, words, fallback):
         if name in keys and re.search(r"\b(%s)" % pattern, words, re.I):
             return name, '%s for "%s"' % (name, words)
     return fallback, 'nearest %s, the form wishes "%s"' % (fallback, words or "nothing said")
+
+
+def pick_swing(rows, words, kind):
+    """The sound the skin plays when the move starts -> (sound name or None, the sentence that says how it was picked)"""
+    if any(NO_SWING.search(c[8]) for c in rows["C"]):
+        return None, 'none, the form says "no swing sound"'
+    usual = "swing_heavy" if kind == "heavy" else "swing"
+    own = ["%s at %s" % (r[1], r[0]) for r in rows["N"] if r[1].startswith("swing")]
+    if words or not own:
+        return pick_sound(SWING_SOUNDS, words, usual)
+    return usual, '%s, the usual one of a %s, when the move starts; the N row plays %s as well. Too much? Write "no swing sound" in the last field of a C row' % (usual, kind, ", ".join(own))
 
 
 # --- body paths from the G rows --------------------------------------------------
@@ -338,8 +350,8 @@ def build(cid, moment, head, rows, old_text):
     for i, c in enumerate(rows["C"]):
         f, what = int(c[0]), c[3]
         if what == "release":
-            sounds["move_swing_sounds"], said = pick_sound(SWING_SOUNDS, c[8], "swing_heavy" if kind == "heavy" else "swing")
-            table.add("C", i, WRITTEN, "skin swing sound: %s. It plays when the move starts" % said)
+            sounds["move_swing_sounds"], said = pick_swing(rows, c[8], kind)
+            table.add("C", i, WRITTEN, "skin swing sound: %s%s" % (said, "" if sounds["move_swing_sounds"] is None else ". It plays when the move starts"))
         elif what == "miss":
             table.add("C", i, NOT_YET, "a miss has no cue of its own")
         else:
@@ -380,7 +392,7 @@ def build(cid, moment, head, rows, old_text):
                 else:
                     table.add("C", i, NOT_YET, "the impact drawing lasts as long as the freeze, and this row has no freeze")
     if release is None and any(r[1] in ("strike", "toss") and r[2] not in ("body", "head", "none") for r in rows["A"]):
-        sounds["move_swing_sounds"], said = pick_sound(SWING_SOUNDS, "", "swing_heavy" if kind == "heavy" else "swing")
+        sounds["move_swing_sounds"], said = pick_swing(rows, "", kind)
         notes.append("Swing sound: %s" % said)
 
     # the hero
@@ -728,7 +740,7 @@ def skin_lines(text, move, moment, timeline, sounds):
         last = list(re.finditer(r"^\[ext_resource .*\n", text, re.M))[-1]
         text = text[:last.end()] + '[ext_resource type="Resource" path="%s" id="%s"]\n' % (res, ident) + text[last.end():]
     values = {"timelines": 'ExtResource("%s")' % ident}
-    values.update({k: '&"%s"' % v for k, v in sounds.items()})
+    values.update({k: v and '&"%s"' % v for k, v in sounds.items()})    # None: the skin has no line for it
     for name, value in values.items():
         text = dict_set(text, name, move, value)
     return text, values
@@ -823,7 +835,7 @@ def unwire(cid, moment, dry=False):
     skin = "content/skins/%s_default.tres" % cid
     out, text = [], read(skin)
     for name, kept in manifest["skin"].items():
-        ident = re.match(r'ExtResource\("(.*)"\)', kept["wrote"])
+        ident = re.match(r'ExtResource\("(.*)"\)', kept["wrote"] or "")
         text = dict_set(text, name, move, kept["before"])
         if ident and kept["before"] != kept["wrote"] and text.count('ExtResource("%s")' % ident[1]) == 0:
             text = re.sub(r'^\[ext_resource [^\n]* id="%s"\]\n' % ident[1], "", text, flags=re.M)
@@ -868,7 +880,7 @@ def preset_place(name):
 def warnings(cid, moment, name, plan, skin_text=""):
     keys = known_sounds()
     out = ["WARN  the sound %s (skin, %s) is not in content/audio/audio.tres: the game would play nothing. Report it." % (name, where)
-           for where, name in sorted(plan["sounds"].items()) if name not in keys]
+           for where, name in sorted(plan["sounds"].items()) if name and name not in keys]
     out += ["WARN  the sound %s (N row) is not in content/audio/audio.tres: the game would play nothing." % c["name"]
             for c in plan["cues"] if c["kind"] == "sfx" and c.get("name") and c["name"] not in keys]
     played = re.findall(r'"([^"]+)"', dict_get(skin_text, "move_anims", "%s_%s" % (cid, moment)) or "") if skin_text else []
@@ -942,7 +954,7 @@ def wire(cid, form, dry=False, undo=False):
         for sound, value in values.items():
             was = dict_get(skin_text, sound, move)
             if sound != "timelines" and was and was != value:
-                plan["notes"].append("Skin %s was %s, now %s." % (sound, was, value))
+                plan["notes"].append("Skin %s was %s, now %s." % (sound, was, value or "no line"))
         if dry:
             written = [p for p, t in files.items() if not exists(p) or read(p) != t] + ([skin] if new_skin != skin_text else [])
         else:
@@ -954,7 +966,12 @@ def wire(cid, form, dry=False, undo=False):
         out.append("Missing effects: %s  (the game has none of these yet; put this line in the report)" % ", ".join(sorted(set(plan["missing"]))))
     if plan["props"] and "prop" not in known_kinds():
         out.append("Props the game cannot show yet: %s" % ", ".join(plan["props"]))
-    out += [x if x.startswith("WARN") else "NOTE  " + x for x in plan["notes"]] + warnings(cid, moment, name, plan, skin_text)
+    first_time = refused and old_clips and dry
+    out += [x if x.startswith("WARN") else "NOTE  " + x for x in plan["notes"]]
+    out += [x for x in warnings(cid, moment, name, plan, skin_text) if not (first_time and "the game still plays" in x)]
+    if first_time:
+        out.append("NOTE  DRY RUN: normal before the first `build`: the skin still plays %s for %s. `build` puts custom/%s into the skin first, then it wires. Nothing to do." % (", ".join(old_clips), move, name))
+        return 0, out
     if refused:
         then = ("use the skill animate-ultimate" if ultimate else 'skip watch and report "buff: no slot yet"' if kind == "buff"
                 else "put keep's lines into the skin, then run wire again" if old_clips else "stop and report this line")

@@ -235,6 +235,7 @@ def own_clips(cid):
     with open(path, encoding="utf-8") as f:
         clips = json.load(f)["clips"]
     made, names = {}, set()
+    stock = {path: tuple(i.split("/", 1)) for i, (_, path) in clip_tags.stock_files().items()}
     for name, c in clips.items():
         opt = c.get("options") or {}
         if c.get("library") != "imported":
@@ -246,7 +247,7 @@ def own_clips(cid):
         if "segments" in opt:
             continue
         cut = [float(x) for x in str(opt["trim"]).split(",")] if "trim" in opt else [0.0, None]
-        key = (hero, c.get("source_animation"))
+        key = stock.get(src) or (hero, c.get("source_animation"))
         if key not in made or (made[key][1:] != (0.0, None) and cut == [0.0, None]):
             made[key] = (name, cut[0], cut[1])
     return made, names
@@ -478,7 +479,16 @@ def by_hand(g, weapon):
     return hand_move(g) or (b["lead"].endswith("hand") and b["verb"] in ("gather", "strike", "toss", "follow", "gesture") and weapon.lower().startswith("none"))
 
 
+def on_hero(cid, index_id):
+    """The hero's own name for this clip of the index when the whole clip is already on him, else None."""
+    made, names = own_clips(cid)
+    name, start, end = made.get(tuple(index_id.split("/", 1)), (None, 0.0, None))
+    return name if name and not start and end is None else brought_name(index_id) if brought_name(index_id) in names else None
+
+
 def bring(cid, index_id):
+    if on_hero(cid, index_id):
+        return ["ALREADY THERE as imported/%s: write that name in the form" % on_hero(cid, index_id)]
     if not fetchable(index_id):
         return ["NOT IN THE PROJECT: only its numbers are here. Take another one of the list"]
     return ["this hero does not have it yet. To use it, first run: tools/anim/move.sh %s bring %s" % (cid, index_id)]
@@ -542,6 +552,18 @@ def by_recipe(g, weapon):
 def gestures(rows, cid, sentence, weapon="none", entries=None):
     """What `form` prints about gestures: every beat that becomes a recipe, and which known gesture it is."""
     return ["%-7s %s" % line for g in answers(rows, cid, entries, weapon) if by_recipe(g, weapon) for line in gesture_words.tell(g, sentence)]
+
+
+def hand_rows(rows, cid, weapon="none", entries=None):
+    """A WARN when H rows lie on clips: the fingers come from the clip there."""
+    clips = [b for g in answers(rows, cid, entries, weapon) if g["use"] not in ("idle", "battle") and not by_recipe(g, weapon) for b in g["beats"]]
+    out = []
+    for r in rows["H"]:
+        a, b = frames(r)
+        under = [c["label"] for c in clips if min(b, c["b"]) > max(a, c["a"])]
+        if under:
+            out.append("%s (on %s)" % (r[0], under[0] if len(under) == 1 else "%d beats" % len(under)))
+    return ["WARN    H rows %s: no effect where a clip plays, its own fingers stay. An H row only shapes the hands of a recipe" % ", ".join(out)] if out else []
 
 
 def say(rows, cid, weapon="none", entries=None, sentence=""):

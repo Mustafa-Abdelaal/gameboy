@@ -148,6 +148,21 @@ def follow_reach(rows, span):
     return out
 
 
+def follow_vanish(rows, span):
+    """A camera that goes along with a hero who vanishes and appears far away races after him. -> [(WARN, text)]"""
+    most, out = LIMITS["follow"]["vanish_m"], []
+    gone = [(*span(r), travel.metres(rows, *span(r))) for r in rows["A"] if len(r) == 10 and r[1] == "vanish"]
+    for m in rows["M"]:
+        if len(m) != 5 or m[2] not in ("follow", "push", "pull", "whip", "orbit"): continue
+        a, b = span(m)
+        for v0, v1, metres in gone:
+            if metres > most and a < v1 and b > v0:
+                out.append(("WARN", f'M {m[0]} {m[1]} {m[2]}: he vanishes in this row ({v0}>{v1}) and appears {metres:.1f} m further on; the camera would race after him. '
+                                    f'FIX: start the row when he is back, with a cut: "M | {v1}>{max(b, v1 + 2)} | target | cut | still | both fighters from the side, head to knees"'))
+                break
+    return out
+
+
 def check(text, search=False, path=None):
     """search: a draft with only A rows is enough for `find`; only those rows are checked.
     path: the form's file. A hero's own form (pipeline/<id>/forms) is played in the battle, so its distance must be the battle's."""
@@ -253,7 +268,7 @@ def check(text, search=False, path=None):
     for a, b in zip(A, A[1:]):
         if a[1] == 'gather' and b[1] == 'strike': warn(f'A {b[0]}: no wait between gather and strike')
     if hitf and 'hit' in seen: out += [level + ' ' + text for level, text in quick(head, rows, sorted(hitf), span)]
-    if head['KIND'] in reading.R['after_hit']: out += [level + ' ' + text for level, text in face_free(rows, span) + follow_reach(rows, span)]
+    if head['KIND'] in reading.R['after_hit']: out += [level + ' ' + text for level, text in face_free(rows, span) + follow_reach(rows, span) + follow_vanish(rows, span)]
     if head['KIND'] in reading.R['after_hit'] and not any(x.startswith('FAIL') for x in out):      # a cinematic has its own shots and its own rules
         froze = {int(c[0]): int(c[6]) if c[6] != '-' else (0, 6, 12, 20, 16)[LEVEL.index(c[5])] for c in rows['C']}
         for level, text in reading.problems(head['KIND'], rows, froze, KIND[head['KIND']][1]): out.append(level + ' ' + text)

@@ -119,6 +119,9 @@ def acts(b, sentence=""):
     ends = [n for n in one if KNOWN[n]["role"] == "end"]
     busy = b["verb"] in BLOWS + ("gesture",)
     if lead == "RL" or (not lead and b["verb"] in ("gesture", "hold")):
+        across = match([b["pose"]], [n for n in two if busy and KNOWN[n].get("across")])    # one hand on the other: the sentence is not cut into two sides
+        if across:
+            return {"R": across, "L": across}
         shared = [p for s in ("R", "L", "") for p in text[s]]
         both = [n for n in two if busy or KNOWN[n]["role"] == "end"] + ["cast"] * (b["verb"] == "cast")
         got = match(shared, both + (one if busy else ends))
@@ -154,6 +157,11 @@ def tell(group, sentence, clip_known=False):
             near = nearest(b["pose"], [n for n in KNOWN if n != "cast"])
             out.append(("FAIL", 'gesture missing: %s, no known gesture in "%s". Nearest: %s. Fix: say it with words of %s, or ask the main session for a new pose'
                         % (b["label"], b["pose"], " or ".join("%s (%s)" % (n, ", ".join(KNOWN[n]["words"][:3])) for n in near), "one of them")))
+            continue
+        if len(lead) == 2 and len(gone) == 1 and got[gone[0]] is None:
+            has = next(s for s in lead if s != gone[0])
+            out.append(("FAIL", 'gesture missing: %s leads with both_hands, but only the %s gets a gesture (%s). Fix: say with known words what the %s does (or that it hangs loose), use words '
+                        'for both hands together, or let the row lead with %s_hand' % (b["label"], SIDE[has], got[has], SIDE[gone[0]], has)))
             continue
         said = [(s, v) for s, v in got.items() if v and v != "rest"]
         if said:

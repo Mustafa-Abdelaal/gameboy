@@ -23,6 +23,11 @@ func length() -> float:
 	return out
 
 
+## True when an entry is a ready-made effect (`preset`), so the move was made with a move form.
+func has_presets() -> bool:
+	return entries.any(func(e: FxScheduleEntry) -> bool: return e != null and e.preset != &"")
+
+
 func validate() -> PackedStringArray:
 	var out := PackedStringArray()
 	if entries.is_empty():

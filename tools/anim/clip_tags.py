@@ -85,6 +85,20 @@ def raw(e):
     return "loop" in e
 
 
+def stock_files(_seen={}):
+    """{clip of stock/: (its row in the catalog, its file)}. The files have finger bones; the library the clips are measured from was made without."""
+    if not _seen:
+        for hero, src in SOURCES["sources"].items():
+            if "catalog" in src and os.path.isfile(os.path.join(ROOT, src["catalog"])):
+                with open(os.path.join(ROOT, src["catalog"]), encoding="utf-8") as f:
+                    rows = json.load(f)["clips"]
+                for row in rows:
+                    path = "%s/%s" % (src["folder"], row["file"])
+                    if os.path.isfile(os.path.join(ROOT, path)):
+                        _seen["%s/%s" % (hero, row["id"])] = (row, path)
+    return _seen
+
+
 def can_fetch(e, _seen={}):
     """Can `bring` put this clip on a hero? Only then may find and plan name it."""
     hero = e["id"].split("/", 1)[0]
