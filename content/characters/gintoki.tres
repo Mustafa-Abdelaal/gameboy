@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
+[ext_resource type="Resource" path="res://content/skins/gintoki_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/moves/gintoki_basic.tres" id="basic"]
+[ext_resource type="Resource" path="res://content/moves/gintoki_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/moves/gintoki_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/gintoki_ultimate.tres" id="ultimate"]
+
+[resource]
+script = ExtResource("script")
+id = &"gintoki"
+weapon_class = &"sword"
+display_name = "Gintoki"
+description = "A lazy samurai with a wooden sword and a sweet tooth, until he decides to be serious."
+max_hp = 900
+attack = 150
+defense = 55
+speed = 100
+pending_roster = true
+max_energy = 120
+basic = ExtResource("basic")
+light = ExtResource("light")
+heavy = ExtResource("heavy")
+ultimate = ExtResource("ultimate")
+default_skin = ExtResource("skin")
+skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

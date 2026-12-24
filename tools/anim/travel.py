@@ -1,9 +1,13 @@
 """How a hero covers ground (numbers: move_limits.json, "travel"). `form` uses it to say which way of moving a row needs, `find` to look
 for the right clip, `plan` to make its steps fit the path so that no foot slides."""
 import json
+import math
 import os
+import re
 
-LIMITS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "move_limits.json"), encoding="utf-8"))["travel"]
+HERE = os.path.dirname(os.path.abspath(__file__))
+BATTLE = os.path.join(os.path.dirname(os.path.dirname(HERE)), "content", "presentation", "battle_presentation.tres")
+LIMITS = json.load(open(os.path.join(HERE, "move_limits.json"), encoding="utf-8"))["travel"]
 F = 60.0
 CYCLES = ("walk", "run", "dash")      # one step after the other; the clip is a loop
 ON_FOOT = ("step", "walk", "run")      # the verbs that carry a hero over the floor
@@ -20,6 +24,29 @@ def x_at(rows, frame):
         if frame <= b:
             return x + (y - x) * (frame - a) / max(1, b - a)
     return marks[-1][1]
+
+
+def battle_gap(path=BATTLE):
+    """Metres over the floor between the middle of the heroes and the middle of the enemies in the battle."""
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    a, b = ([float(x) for x in re.search(r"^%s = Vector3\(([^)]*)\)" % name, text, re.M)[1].split(",")] for name in ("party_center", "enemy_center"))
+    return math.hypot(a[0] - b[0], a[2] - b[2])
+
+
+def gap_problems(rows, limbs):
+    """[(FAIL, text)]: a hero who goes to the enemy and touches it himself must plan the way he has in the battle.
+    A thing that is thrown finds the enemy by itself, and a gift for a friend has another distance."""
+    hits = [c for c in rows["C"] if c[3] == "hit"]
+    if not rows["G"] or not any(c[1] in limbs for c in hits):
+        return []
+    first = rows["G"][0]
+    planned, real = float(first[2]) - float(first[1]), round(battle_gap(), 1)
+    if abs(planned - real) <= LIMITS["gap_off_m"]:
+        return []
+    at_hit = x_at(rows, min(int(c[0]) for c in hits if c[1] in limbs)) - float(first[1]) + real - planned
+    return [("FAIL", "G %s: the enemy stands %.1f m away, in the battle it is %.1f m. Fix: add %.1f to the enemy's place in every G row, and let the hero run to about %.1f, "
+                     "so that he stands as close at the hit as now." % (first[0], planned, real, real - planned, at_hit))]
 
 
 def metres(rows, a, b):

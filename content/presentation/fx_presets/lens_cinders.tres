@@ -1,0 +1,129 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/core_orb.png" id="core_orb"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/twinkle.tres" id="twinkle"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+
+[sub_resource type="Resource" id="near_left"]
+script = ExtResource("ramp")
+name = &"near_left"
+kind = 3
+texture = ExtResource("core_orb")
+soft = true
+rides_along = true
+delay = 0
+life = 0.85
+spark_count = 5
+spark_size = 0.13
+bit_size_min = 0.35
+offset = Vector3(-0.62, -0.12, -1.3)
+spark_emit_radius = 0.22
+spark_speed = 0.14
+spark_spread_degrees = 50
+spark_explosiveness = 0.85
+spark_damping_min_share = 0.1
+spark_damping_max_share = 0.4
+sway = 0.1
+twinkles = 1
+bit_life_spread = 0.4
+size_curve = ExtResource("twinkle")
+opacity = 0.35
+draw_order = 6
+additive = false
+
+[sub_resource type="Resource" id="near_right"]
+script = ExtResource("ramp")
+name = &"near_right"
+kind = 3
+texture = ExtResource("core_orb")
+soft = true
+rides_along = true
+delay = 0.05
+life = 0.8
+spark_count = 5
+spark_size = 0.15
+bit_size_min = 0.35
+offset = Vector3(0.64, 0.02, -1.3)
+spark_emit_radius = 0.22
+spark_speed = 0.14
+spark_spread_degrees = 50
+spark_explosiveness = 0.85
+spark_damping_min_share = 0.1
+spark_damping_max_share = 0.4
+sway = 0.1
+twinkles = 1
+bit_life_spread = 0.4
+size_curve = ExtResource("twinkle")
+opacity = 0.35
+draw_order = 6
+additive = false
+
+[sub_resource type="Resource" id="left"]
+script = ExtResource("ramp")
+name = &"left"
+kind = 3
+texture = ExtResource("mote")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 6
+bit_size_min = 0.35
+rides_along = true
+offset = Vector3(-0.55, -0.05, -1.5)
+spark_emit_radius = 0.3
+spark_spread_degrees = 60
+spark_explosiveness = 0.85
+spark_damping_min_share = 0.1
+spark_damping_max_share = 0.4
+sway = 0.12
+delay = 0.03
+life = 0.78
+spark_count = 12
+spark_size = 0.02
+spark_speed = 0.35
+additive = false
+
+[sub_resource type="Resource" id="right"]
+script = ExtResource("ramp")
+name = &"right"
+kind = 3
+texture = ExtResource("mote")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 6
+bit_size_min = 0.35
+rides_along = true
+offset = Vector3(0.55, -0.05, -1.5)
+spark_emit_radius = 0.3
+spark_spread_degrees = 60
+spark_explosiveness = 0.85
+spark_damping_min_share = 0.1
+spark_damping_max_share = 0.4
+sway = 0.12
+delay = 0
+life = 0.8
+spark_count = 12
+spark_size = 0.022
+spark_speed = 0.35
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"lens_cinders"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("near_left"), SubResource("near_right"), SubResource("left"), SubResource("right")])
+
+[resource]
+script = ExtResource("preset")
+id = &"lens_cinders"
+use_for = "Cinders right in front of the camera, large and out of focus at the edges of the picture, small ones between: depth for a last picture. Leaves the middle free. Not in a face shot."
+look = SubResource("the_look")
+place = 7
+lead_frames = 0
+fly_frames = 0
+stays = false

@@ -112,6 +112,46 @@ func test_a_wrong_path_line_is_told_in_plain_words() -> void:
 		assert_str(_said([_path(cases[problem])])).contains(problem)
 
 
+func test_a_path_is_fitted_to_the_real_distance() -> void:
+	var path := BodyPath.parse(PackedStringArray(["for 11.5", "6 toward 5 left 1", "10 toward 10 up 0.5", "20 toward 13.5 cut", "40 home"]))
+	assert_array(Array(path.problems)).is_empty()
+	for gap: float in [9.4, 11.5, 15.7]:
+		var fitted := path.fitted(gap)
+		assert_bool(fitted.faces_other).is_true()
+		assert_vector(fitted.at(10.0, Vector3.ZERO)).is_equal_approx(Vector3(0, 0.5, gap - 1.5), Vector3.ONE * CLOSE)  # in front of the enemy
+		assert_vector(fitted.at(20.0, Vector3.ZERO)).is_equal_approx(Vector3(0, 0, gap + 2.0), Vector3.ONE * CLOSE)  # behind it
+		assert_vector(fitted.at(6.0, Vector3.ZERO)).is_equal_approx(Vector3(-1, 0, (gap - 1.5) / 2.0), Vector3.ONE * CLOSE)
+		assert_vector(fitted.at(40.0, Vector3.ZERO)).is_equal(Vector3.ZERO)
+	assert_float(path.points[1].z).is_equal(10.0)  # the path itself stays as written
+
+
+func test_a_path_without_a_for_line_is_not_fitted() -> void:
+	var path := BodyPath.parse(PackedStringArray(["10 toward 10", "40 home"]))
+	assert_object(path.fitted(15.7)).is_same(path)
+	assert_bool(path.faces_other).is_false()
+
+
+func test_a_wrong_for_line_is_reported() -> void:
+	for lines: Array in [["for", "8 home"], ["for 0", "8 home"], ["for far", "8 home"], ["for 9 10", "8 home"], ["6 up 1", "for 9", "8 home"], ["for 9", "for 9", "8 home"]]:
+		assert_str(_said([_path(lines)])).contains("only the first line may be \"for <metres>\"")
+	assert_str(_said([_path(["for 9"])])).contains("no points")
+	assert_str(_said([_path(["for 9", "6 toward 1", "8 home"])])).contains("belongs to the attacker's own path")
+	var own := _path(["for 9", "6 toward 1", "8 home"])
+	own.who = TimelineCue.Who.ACTOR
+	assert_str(_said([own])).is_empty()
+
+
+func test_an_impact_drawing_may_come_with_the_first_or_the_last_hit() -> void:
+	for scope: TimelineCue.Scope in [TimelineCue.Scope.FIRST_HIT, TimelineCue.Scope.LAST_HIT, TimelineCue.Scope.EACH_HIT, TimelineCue.Scope.MOVE]:
+		var cue := _cue(&"impact", 0, scope)
+		cue.frames = 4
+		var said := _said([cue])
+		if scope in [TimelineCue.Scope.FIRST_HIT, TimelineCue.Scope.LAST_HIT]:
+			assert_str(said).is_empty()
+		else:
+			assert_str(said).contains("impact")
+
+
 func test_a_path_outside_the_limits_is_reported() -> void:
 	assert_str(_said([_path(["6 up 50", "8 home"])])).contains("goes too far")
 	assert_str(_said([_path(["6 away 50", "8 home"])])).contains("goes too far")

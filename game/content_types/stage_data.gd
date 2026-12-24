@@ -35,6 +35,8 @@ extends Resource
 @export var floor_pattern_size: float = 2.0  # tune-ok
 ## Optional floor material (a ShaderMaterial such as game/battle/arena_floor.gdshader). Empty keeps the plain or checker floor.
 @export var floor_material: Material
+## Optional ground with shape (hills, far cliffs) in place of the flat plane. Flat and at height 0 where fighters stand.
+@export var floor_mesh: Mesh
 ## Height of the ground plane. Below 0 only for a raised platform prop that carries the units.
 @export var ground_height: float = 0.0
 
@@ -54,5 +56,11 @@ extends Resource
 @export_group("Surroundings")
 ## Rings of shapes around the arena (edge ring, pylons, far prisms, floating rings). Empty = none.
 @export var rings: Array[StageRing] = []
-## Clear circle around the arena centre where fighters stand. Nothing in `rings` may reach into it.
+## Clear circle around the arena centre where fighters stand. Nothing in `rings` or `props` may reach into it.
 @export var battle_radius: float = 0.0
+## More clear circles, each (x, z, radius): room for the bodies that fly around the enemies. No prop may stand in them.
+@export var clear_circles: Array[Vector3] = []
+## Small things strewn over the ground (stones, grass), each kind drawn in one go. Empty = none.
+@export var scatter: Array[StageScatter] = []
+## The tallest a strewn thing may be inside the battle circle, meters: feet and thrown bodies pass over it.
+@export var scatter_low_height: float = 0.3  # tune-ok

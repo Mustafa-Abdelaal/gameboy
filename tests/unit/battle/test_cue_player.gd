@@ -87,6 +87,92 @@ func test_the_move_cue_does_not_start_again_on_a_later_hit() -> void:
 	assert_bool(cues.any(func(c: TimelineCue) -> bool: return c.kind == &"return")).is_false()
 
 
+# --- A kill that ends a move early ---------------------------------------------
+
+func _fighter(slot: int) -> Combatant:
+	return auto_free(Combatant.from_character(load("res://content/characters/welt.tres"), slot))
+
+
+func _event(type: BattleEvent.Type, source: Combatant, move: MoveData, target: Combatant = null, hit := 0) -> BattleEvent:
+	var ev := BattleEvent.new(type)
+	ev.source = source
+	ev.move = move
+	ev.target = target
+	ev.hit_index = hit
+	return ev
+
+
+## The move `move` with these blows ([target, hit index] each), and then a next move that must not count.
+func _events(source: Combatant, move: MoveData, blows: Array) -> Array[BattleEvent]:
+	var out: Array[BattleEvent] = [_event(BattleEvent.Type.ACTION_USED, source, move)]
+	for blow: Array in blows:
+		out.append(_event(BattleEvent.Type.DAMAGE_DEALT, source, move, blow[0], blow[1]))
+	out.append(_event(BattleEvent.Type.ACTION_USED, source, move))
+	out.append(_event(BattleEvent.Type.DAMAGE_DEALT, source, move, blows[0][0], 9))
+	return out
+
+
+## The kinds of the LAST_HIT cues that fire at hit `hit` on `target`: a freeze (the blow), a flash of the stage (the
+## stage) and the way home (the move).
+func _ends(last_on: Dictionary, target: Combatant, hit: int) -> Array:
+	var tl := MoveTimeline.new()
+	for kind: StringName in [&"hitstop", &"impact", &"return"]:
+		tl.cues.append(_cue(kind, 0, TimelineCue.Scope.LAST_HIT))
+	var last: int = last_on.values().max()
+	return CuePlayer.cues_for_blow(tl, hit, hit >= last_on[target], hit >= last, true).map(func(c: TimelineCue) -> StringName: return c.kind)
+
+
+func test_a_kill_on_the_first_of_three_hits_ends_the_move_there() -> void:
+	var hero := _fighter(0)
+	var foe := _fighter(1)
+	var events := _events(hero, MoveData.new(), [[foe, 0]])
+	var last_on := CuePlayer.last_hits(events, events[0])
+	assert_dict(last_on).is_equal({foe: 0})
+	assert_array(_ends(last_on, foe, 0)).is_equal([&"hitstop", &"impact", &"return"])
+	# The blow and the stage at that hit, the way home at the planned third one.
+	assert_int(CuePlayer.timed_by(_cue(&"hitstop", 0, TimelineCue.Scope.LAST_HIT), 0, 3)).is_equal(0)
+	assert_int(CuePlayer.timed_by(_cue(&"impact", 0, TimelineCue.Scope.LAST_HIT), 0, 3)).is_equal(0)
+	assert_int(CuePlayer.timed_by(_cue(&"return", 0, TimelineCue.Scope.LAST_HIT), 0, 3)).is_equal(2)
+	var path := _cue(&"path", 0, TimelineCue.Scope.LAST_HIT)
+	assert_int(CuePlayer.timed_by(path, 0, 3)).is_equal(0)
+	path.who = TimelineCue.Who.ACTOR
+	assert_int(CuePlayer.timed_by(path, 0, 3)).is_equal(2)
+
+
+func test_one_death_in_an_area_move_ends_only_that_target_early() -> void:
+	var hero := _fighter(0)
+	var dies := _fighter(1)
+	var lives := _fighter(2)
+	var events := _events(hero, MoveData.new(), [[dies, 0], [lives, 0], [lives, 1], [lives, 2]])
+	var last_on := CuePlayer.last_hits(events, events[0])
+	assert_dict(last_on).is_equal({dies: 0, lives: 2})
+	assert_array(_ends(last_on, dies, 0)).is_equal([&"hitstop"])
+	assert_array(_ends(last_on, lives, 0)).is_empty()
+	assert_array(_ends(last_on, lives, 2)).is_equal([&"hitstop", &"impact", &"return"])
+
+
+func test_hits_that_go_on_to_another_enemy_end_on_both() -> void:
+	var hero := _fighter(0)
+	var first := _fighter(1)
+	var second := _fighter(2)
+	var events := _events(hero, MoveData.new(), [[first, 0], [second, 1], [second, 2]])
+	var last_on := CuePlayer.last_hits(events, events[0])
+	assert_array(_ends(last_on, first, 0)).is_equal([&"hitstop"])
+	assert_array(_ends(last_on, second, 1)).is_empty()
+	assert_array(_ends(last_on, second, 2)).is_equal([&"hitstop", &"impact", &"return"])
+
+
+func test_without_a_death_the_last_hit_is_the_planned_one() -> void:
+	var hero := _fighter(0)
+	var foe := _fighter(1)
+	var events := _events(hero, MoveData.new(), [[foe, 0], [foe, 1], [foe, 2]])
+	var last_on := CuePlayer.last_hits(events, events[0])
+	for hit in 3:
+		assert_array(_ends(last_on, foe, hit)).is_equal([&"hitstop", &"impact", &"return"] if hit == 2 else [])
+		assert_array(CuePlayer.cues_for_hit(_timeline(), hit, 3, true)).is_equal(CuePlayer.cues_for_blow(_timeline(), hit, hit == 2, hit == 2, true))
+	assert_dict(CuePlayer.last_hits(events, _event(BattleEvent.Type.ACTION_USED, hero, MoveData.new()))).is_empty()
+
+
 func test_the_shipped_basic_melee_timeline_is_valid() -> void:
 	var tl := load("res://content/presentation/timelines/basic_melee.tres") as MoveTimeline
 	assert_array(Array(tl.validate())).is_empty()

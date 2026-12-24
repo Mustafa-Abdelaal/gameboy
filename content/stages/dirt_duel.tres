@@ -1,0 +1,369 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/stage_data.gd" id="s_data"]
+[ext_resource type="Script" path="res://game/content_types/stage_prop.gd" id="s_prop"]
+[ext_resource type="Script" path="res://game/content_types/stage_scatter.gd" id="s_scatter"]
+[ext_resource type="Resource" path="res://content/lighting/dirt_duel.tres" id="light"]
+[ext_resource type="Shader" path="res://game/battle/stage_ground.gdshader" id="sh_ground"]
+[ext_resource type="Shader" path="res://game/battle/stage_stone.gdshader" id="sh_stone"]
+[ext_resource type="Shader" path="res://game/battle/sky_painted.gdshader" id="sh_sky"]
+[ext_resource type="Texture2D" path="res://assets/stages/dirt_duel/sky.png" id="t_sky"]
+[ext_resource type="Texture2D" path="res://assets/stages/dirt_duel/ground_map.png" id="t_ground_map"]
+[ext_resource type="Texture2D" path="res://assets/stages/dirt_duel/ground_detail.png" id="t_ground_detail"]
+[ext_resource type="Texture2D" path="res://assets/stages/dirt_duel/stone_detail.png" id="t_stone_detail"]
+[ext_resource type="ArrayMesh" path="res://assets/stages/dirt_duel/ground.res" id="m_ground"]
+[ext_resource type="ArrayMesh" path="res://assets/stages/dirt_duel/pillar_tall.res" id="m_pillar_tall"]
+[ext_resource type="ArrayMesh" path="res://assets/stages/dirt_duel/pillar_stub.res" id="m_pillar_stub"]
+[ext_resource type="ArrayMesh" path="res://assets/stages/dirt_duel/pillar_fallen.res" id="m_pillar_fallen"]
+[ext_resource type="ArrayMesh" path="res://assets/stages/dirt_duel/gate.res" id="m_gate"]
+[ext_resource type="ArrayMesh" path="res://assets/stages/dirt_duel/wall_long.res" id="m_wall_long"]
+[ext_resource type="ArrayMesh" path="res://assets/stages/dirt_duel/wall_short.res" id="m_wall_short"]
+[ext_resource type="ArrayMesh" path="res://assets/stages/dirt_duel/rocks.res" id="m_rocks"]
+[ext_resource type="ArrayMesh" path="res://assets/stages/dirt_duel/pebble.res" id="m_pebble"]
+[ext_resource type="ArrayMesh" path="res://assets/stages/dirt_duel/grass.res" id="m_grass"]
+[ext_resource type="ArrayMesh" path="res://assets/stages/dirt_duel/banner.res" id="m_banner"]
+
+[sub_resource type="ShaderMaterial" id="ground_mat"]
+shader = ExtResource("sh_ground")
+shader_parameter/ground_map = ExtResource("t_ground_map")
+shader_parameter/detail_map = ExtResource("t_ground_detail")
+shader_parameter/stone_map = ExtResource("t_stone_detail")
+shader_parameter/map_metres = 48.0
+shader_parameter/detail_metres = 5.0
+shader_parameter/detail_hard = 1.0
+shader_parameter/detail_loose = 0.6
+shader_parameter/tint = Color(0.78, 0.83, 0.93, 1)
+shader_parameter/haze_color = Color(0.5, 0.53, 0.64, 1)
+shader_parameter/shade_color = Color(0.4, 0.36, 0.55, 1)
+
+[sub_resource type="ShaderMaterial" id="stone_mat"]
+shader = ExtResource("sh_stone")
+shader_parameter/stone_map = ExtResource("t_stone_detail")
+shader_parameter/stone_metres = 3.5
+shader_parameter/stone_strength = 0.8
+shader_parameter/tint = Color(0.93, 0.92, 0.95, 1)
+shader_parameter/shade_color = Color(0.42, 0.38, 0.58, 1)
+
+[sub_resource type="ShaderMaterial" id="cloth_mat"]
+shader = ExtResource("sh_stone")
+shader_parameter/stone_map = ExtResource("t_stone_detail")
+shader_parameter/stone_strength = 0.15
+shader_parameter/shade_color = Color(0.5, 0.46, 0.66, 1)
+
+[sub_resource type="StandardMaterial3D" id="grass_mat"]
+cull_mode = 2
+diffuse_mode = 1
+specular_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(1, 0.96, 0.85, 1)
+
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("sh_sky")
+shader_parameter/picture = ExtResource("t_sky")
+shader_parameter/below_color = Color(0.56, 0.55, 0.6, 1)
+shader_parameter/turn_degrees = 0.0
+shader_parameter/energy = 1.0
+
+[sub_resource type="Resource" id="prop_1"]
+script = ExtResource("s_prop")
+position = Vector3(21.41, 0, -28.35)
+size = Vector3(1.15, 1.15, 1.15)
+rotation_degrees = Vector3(0, -43, 0)
+mesh = ExtResource("m_gate")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_2"]
+script = ExtResource("s_prop")
+position = Vector3(28.08, 0, -15.40)
+size = Vector3(1.1, 1.1, 1.1)
+rotation_degrees = Vector3(0, -27, 0)
+mesh = ExtResource("m_pillar_tall")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_3"]
+script = ExtResource("s_prop")
+position = Vector3(7.40, 0, -33.03)
+size = Vector3(0.95, 0.95, 0.95)
+rotation_degrees = Vector3(0, 3, 0)
+mesh = ExtResource("m_pillar_tall")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_4"]
+script = ExtResource("s_prop")
+position = Vector3(36.26, 0, -5.24)
+size = Vector3(1.2, 1.2, 1.2)
+rotation_degrees = Vector3(0, -37, 0)
+mesh = ExtResource("m_pillar_tall")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_5"]
+script = ExtResource("s_prop")
+position = Vector3(28.16, 0, -6.55)
+size = Vector3(1.0, 1.0, 1.0)
+rotation_degrees = Vector3(0, -47, 0)
+mesh = ExtResource("m_pillar_stub")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_6"]
+script = ExtResource("s_prop")
+position = Vector3(22.15, 0, -18.06)
+size = Vector3(1.0, 1.0, 1.0)
+rotation_degrees = Vector3(0, -22, 0)
+mesh = ExtResource("m_pillar_fallen")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_7"]
+script = ExtResource("s_prop")
+position = Vector3(8.29, 0, -27.70)
+size = Vector3(1.1, 1.1, 1.1)
+rotation_degrees = Vector3(0, -61, 0)
+mesh = ExtResource("m_wall_long")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_8"]
+script = ExtResource("s_prop")
+position = Vector3(33.65, 0, -12.40)
+size = Vector3(1.1, 1.1, 1.1)
+rotation_degrees = Vector3(0, 143, 0)
+mesh = ExtResource("m_wall_long")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_9"]
+script = ExtResource("s_prop")
+position = Vector3(27.64, 0, -1.26)
+size = Vector3(1.1, 1.1, 1.1)
+rotation_degrees = Vector3(0, -17, 0)
+mesh = ExtResource("m_wall_short")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_10"]
+script = ExtResource("s_prop")
+position = Vector3(13.88, 0, -25.40)
+size = Vector3(1.0, 1.0, 1.0)
+rotation_degrees = Vector3(0, -39, 0)
+mesh = ExtResource("m_banner")
+material = SubResource("cloth_mat")
+
+[sub_resource type="Resource" id="prop_11"]
+script = ExtResource("s_prop")
+position = Vector3(24.33, 0, -13.26)
+size = Vector3(1.05, 1.05, 1.05)
+rotation_degrees = Vector3(0, -53, 0)
+mesh = ExtResource("m_banner")
+material = SubResource("cloth_mat")
+
+[sub_resource type="Resource" id="prop_12"]
+script = ExtResource("s_prop")
+position = Vector3(-11.29, 0, -23.70)
+size = Vector3(1.1, 1.1, 1.1)
+rotation_degrees = Vector3(0, 23, 0)
+mesh = ExtResource("m_pillar_tall")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_13"]
+script = ExtResource("s_prop")
+position = Vector3(-5.21, 0, -25.99)
+size = Vector3(1.0, 1.0, 1.0)
+rotation_degrees = Vector3(0, -109, 0)
+mesh = ExtResource("m_wall_long")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_14"]
+script = ExtResource("s_prop")
+position = Vector3(-0.58, 0, -26.91)
+size = Vector3(1.2, 1.2, 1.2)
+rotation_degrees = Vector3(0, -47, 0)
+mesh = ExtResource("m_rocks")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_15"]
+script = ExtResource("s_prop")
+position = Vector3(-13.66, 0, -15.99)
+size = Vector3(1.0, 1.0, 1.0)
+rotation_degrees = Vector3(0, -17, 0)
+mesh = ExtResource("m_pillar_stub")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_16"]
+script = ExtResource("s_prop")
+position = Vector3(23.69, 0, 12.06)
+size = Vector3(1.1, 1.1, 1.1)
+rotation_degrees = Vector3(0, -107, 0)
+mesh = ExtResource("m_pillar_tall")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_17"]
+script = ExtResource("s_prop")
+position = Vector3(15.84, 0, 13.94)
+size = Vector3(1.0, 1.0, 1.0)
+rotation_degrees = Vector3(0, 49, 0)
+mesh = ExtResource("m_wall_long")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_18"]
+script = ExtResource("s_prop")
+position = Vector3(25.64, 0, 6.11)
+size = Vector3(1.0, 1.0, 1.0)
+rotation_degrees = Vector3(0, 63, 0)
+mesh = ExtResource("m_pillar_fallen")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_19"]
+script = ExtResource("s_prop")
+position = Vector3(24.60, 0, -5.96)
+size = Vector3(1.0, 1.0, 1.0)
+rotation_degrees = Vector3(0, -7, 0)
+mesh = ExtResource("m_rocks")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_20"]
+script = ExtResource("s_prop")
+position = Vector3(-20.95, 0, -9.14)
+size = Vector3(1.0, 1.0, 1.0)
+rotation_degrees = Vector3(0, -47, 0)
+mesh = ExtResource("m_pillar_tall")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_21"]
+script = ExtResource("s_prop")
+position = Vector3(-21.39, 0, 5.00)
+size = Vector3(1.0, 1.0, 1.0)
+rotation_degrees = Vector3(0, 168, 0)
+mesh = ExtResource("m_wall_long")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_22"]
+script = ExtResource("s_prop")
+position = Vector3(-16.90, 0, 20.00)
+size = Vector3(1.0, 1.0, 1.0)
+rotation_degrees = Vector3(0, 136, 0)
+mesh = ExtResource("m_gate")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_23"]
+script = ExtResource("s_prop")
+position = Vector3(-7.66, 0, 18.87)
+size = Vector3(1.1, 1.1, 1.1)
+rotation_degrees = Vector3(0, -47, 0)
+mesh = ExtResource("m_pillar_stub")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_24"]
+script = ExtResource("s_prop")
+position = Vector3(1.40, 0, 23.40)
+size = Vector3(1.1, 1.1, 1.1)
+rotation_degrees = Vector3(0, -47, 0)
+mesh = ExtResource("m_pillar_tall")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_25"]
+script = ExtResource("s_prop")
+position = Vector3(-16.61, 0, 10.81)
+size = Vector3(1.0, 1.0, 1.0)
+rotation_degrees = Vector3(0, 138, 0)
+mesh = ExtResource("m_banner")
+material = SubResource("cloth_mat")
+
+[sub_resource type="Resource" id="prop_26"]
+script = ExtResource("s_prop")
+position = Vector3(4.01, 0, 18.88)
+size = Vector3(1.1, 1.1, 1.1)
+rotation_degrees = Vector3(0, 43, 0)
+mesh = ExtResource("m_rocks")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_27"]
+script = ExtResource("s_prop")
+position = Vector3(11.44, 0, -26.54)
+size = Vector3(0.9, 0.9, 0.9)
+rotation_degrees = Vector3(0, 153, 0)
+mesh = ExtResource("m_rocks")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="prop_28"]
+script = ExtResource("s_prop")
+position = Vector3(-17.46, 0, -7.62)
+size = Vector3(1.0, 1.0, 1.0)
+rotation_degrees = Vector3(0, 153, 0)
+mesh = ExtResource("m_wall_short")
+material = SubResource("stone_mat")
+
+[sub_resource type="Resource" id="pebbles"]
+script = ExtResource("s_scatter")
+mesh = ExtResource("m_pebble")
+material = SubResource("stone_mat")
+count = 170
+radius_min = 5.0
+radius_max = 27.0
+clumps = 34
+clump_radius = 2.2
+scale_min = 0.35
+scale_max = 1.15
+shade_spread = 0.25
+random_seed = 3
+
+[sub_resource type="Resource" id="stones"]
+script = ExtResource("s_scatter")
+mesh = ExtResource("m_pebble")
+material = SubResource("stone_mat")
+count = 70
+radius_min = 17.0
+radius_max = 34.0
+clumps = 16
+clump_radius = 2.6
+scale_min = 1.8
+scale_max = 5.0
+shade_spread = 0.2
+random_seed = 4
+
+[sub_resource type="Resource" id="low_grass"]
+script = ExtResource("s_scatter")
+mesh = ExtResource("m_grass")
+material = SubResource("grass_mat")
+count = 70
+radius_min = 9.5
+radius_max = 16.5
+clumps = 14
+clump_radius = 1.1
+scale_min = 0.6
+scale_max = 1.1
+shade_spread = 0.15
+random_seed = 5
+
+[sub_resource type="Resource" id="high_grass"]
+script = ExtResource("s_scatter")
+mesh = ExtResource("m_grass")
+material = SubResource("grass_mat")
+count = 230
+radius_min = 17.0
+radius_max = 38.0
+clumps = 40
+clump_radius = 1.5
+scale_min = 1.4
+scale_max = 2.8
+shade_spread = 0.2
+random_seed = 6
+
+[resource]
+script = ExtResource("s_data")
+id = &"dirt_duel"
+display_name = "Dirt Duel"
+sky_top_color = Color(0.15, 0.23, 0.4, 1)
+sky_horizon_color = Color(0.62, 0.56, 0.57, 1)
+sky_material = SubResource("sky_mat")
+lighting = ExtResource("light")
+floor_color = Color(0.4, 0.28, 0.23, 1)
+floor_material = SubResource("ground_mat")
+floor_mesh = ExtResource("m_ground")
+battle_radius = 16.0
+clear_circles = Array[Vector3]([Vector3(6.6, -6.2, 16)])
+props = Array[ExtResource("s_prop")]([SubResource("prop_1"), SubResource("prop_2"), SubResource("prop_3"), SubResource("prop_4"), SubResource("prop_5"), SubResource("prop_6"), SubResource("prop_7"), SubResource("prop_8"), SubResource("prop_9"), SubResource("prop_10"), SubResource("prop_11"), SubResource("prop_12"), SubResource("prop_13"), SubResource("prop_14"), SubResource("prop_15"), SubResource("prop_16"), SubResource("prop_17"), SubResource("prop_18"), SubResource("prop_19"), SubResource("prop_20"), SubResource("prop_21"), SubResource("prop_22"), SubResource("prop_23"), SubResource("prop_24"), SubResource("prop_25"), SubResource("prop_26"), SubResource("prop_27"), SubResource("prop_28")])
+scatter = Array[ExtResource("s_scatter")]([SubResource("pebbles"), SubResource("stones"), SubResource("low_grass"), SubResource("high_grass")])
+particle_amount = 40
+particle_color = Color(0.85, 0.7, 0.5, 0.5)
+particle_speed = 0.25
+particle_size = 0.012
+particle_area = Vector3(24, 5, 24)
+particle_center = Vector3(2, 2.5, -3)
+particle_lifetime = 9.0

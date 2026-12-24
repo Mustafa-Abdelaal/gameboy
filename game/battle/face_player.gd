@@ -11,6 +11,9 @@ extends Node
 ##   blink layer: only the eyelid bones; runs on top of the expression while a blink plays
 ## Both players are advanced by hand with the fighter's own step, so a hit-stop or slow-mo holds the
 ## face too. A fighter whose skin has no FaceSet gets no FacePlayer (create() returns null).
+##
+## Speaking (FaceSet.mouth): while one of the hero's own voice files plays, the mouth opening is laid over the
+## expression. It follows the sound's clock, not the fighter's, because a line runs on through a hit-stop.
 
 const DATA_PATH := "res://content/presentation/face_expressions.tres"
 const EXPRESSION_PLAYER := "FaceExpressionPlayer"
@@ -24,6 +27,12 @@ var _current: StringName = &""
 var _hold_left := -1.0   # seconds until the face returns to idle; below 0 = no limit
 var _blink_left := 0.0   # seconds until the next blink
 var _rng := RandomNumberGenerator.new()
+## Who speaks now: a function that returns [voice file, seconds into it]. The tests put their own here.
+var voice_now := _hub_voice
+var _open := 0.0  # how far the mouth is open for the line, 0 to 1
+var _speaks := 0.0  # 1 while a line of hers sounds: the expression's own mouth steps back, so the words can be seen
+var _mouth_shapes: Array[Array] = []  # [mesh, shape index, strength at fully open]
+var _expression_values := PackedFloat32Array()  # what the expression alone gives those shapes, from the last tick()
 var _held := false  # a `face` cue chose the expression: it stays until the next cue, release(), a hit or a defeat
 
 
@@ -55,6 +64,7 @@ func _setup(face: FaceSet, body: AnimationPlayer) -> void:
 	_current = &""
 	set_expression(_set.idle, true)
 	_blink_left = _next_blink_wait()
+	_find_mouth_shapes(body.get_node(body.root_node))
 
 
 ## A manual AnimationPlayer next to the body one, with the same root, holding the face library.
@@ -154,6 +164,56 @@ func tick(dt: float) -> void:
 		_expression.seek(_set.library.get_animation(_current).length, true)
 		_expression.advance(0.0)
 	_tick_blink(dt)
+	for i in _mouth_shapes.size():
+		_expression_values[i] = (_mouth_shapes[i][0] as MeshInstance3D).get_blend_shape_value(_mouth_shapes[i][1])
+	_show_mouth()
+
+
+## The shapes that speaking touches: the ones that open the mouth, and the expression's own that step back for them.
+func _find_mouth_shapes(root: Node) -> void:
+	set_process(false)
+	if _set.mouth == null or _set.mouth.timings == null:
+		return
+	for mesh: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		for i in mesh.get_blend_shape_count():
+			var shape := StringName(mesh.mesh.get_blend_shape_name(i))
+			var strength: float = _set.mouth.open_shapes.get(shape, 0.0)
+			if strength > 0.0 or shape.begins_with(_set.mouth.mouth_prefix):
+				_mouth_shapes.append([mesh, i, strength])
+	_expression_values.resize(_mouth_shapes.size())
+	process_mode = Node.PROCESS_MODE_ALWAYS  # the sound does not stop in a pause either
+	set_process(not _mouth_shapes.is_empty())
+
+
+func _process(delta: float) -> void:
+	speak(delta)
+
+
+## Moves the mouth to where the voice line is now. A line that ended or was cut off closes it.
+func speak(delta: float) -> void:
+	var line: Array = voice_now.call()
+	var before := [_open, _speaks]
+	var step := delta / _set.mouth.close_seconds
+	if _set.mouth.timings.sounds_at(line[0], line[1]):
+		_open = _set.mouth.timings.open_at(line[0], line[1])
+		_speaks = move_toward(_speaks, 1.0, step)
+	else:
+		_open = move_toward(_open, 0.0, step)
+		_speaks = move_toward(_speaks, 0.0, step)
+	if before != [_open, _speaks]:
+		_show_mouth()
+
+
+func _show_mouth() -> void:
+	var share := lerpf(1.0, _set.mouth.keep_expression, _speaks) if _set.mouth != null else 1.0
+	for i in _mouth_shapes.size():
+		var value := _expression_values[i] * share + float(_mouth_shapes[i][2]) * _open  # tune-ok
+		(_mouth_shapes[i][0] as MeshInstance3D).set_blend_shape_value(_mouth_shapes[i][1], clampf(value, -1.0, 1.0))
+
+
+static func _hub_voice() -> Array:
+	var hub := AudioHub.existing()
+	return [hub.voice_path(), hub.voice_seconds()] if hub != null else ["", 0.0]
 
 
 func _tick_blink(dt: float) -> void:

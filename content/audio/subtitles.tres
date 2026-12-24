@@ -306,7 +306,99 @@ lines = {
 "Ev_vo_avatar_die_mydei_02": "Ugh. Ugh."
 }
 
+[sub_resource type="Resource" id="vo_alice_vo_basic"]
+script = ExtResource("2_ent")
+key = &"alice_vo_basic"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_pop": "Pop!",
+"alice_boop": "Boop."
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_light"]
+script = ExtResource("2_ent")
+key = &"alice_vo_light"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_off_you_go": "Prototype B. Off you go."
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_heavy_pinch"]
+script = ExtResource("2_ent")
+key = &"alice_vo_heavy_pinch"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_pinch": "Just a pinch more..."
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_heavy_oh"]
+script = ExtResource("2_ent")
+key = &"alice_vo_heavy_oh"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_oh": "...Oh."
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_heavy_oops"]
+script = ExtResource("2_ent")
+key = &"alice_vo_heavy_oops"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_oops": "Hehe... oops!"
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_ult_once"]
+script = ExtResource("2_ent")
+key = &"alice_vo_ult_once"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_once": "Once upon a time..."
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_ult_end"]
+script = ExtResource("2_ent")
+key = &"alice_vo_ult_end"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_the_end": "...The end."
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"alice_vo_hurt"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_hey": "Hey!",
+"alice_rude": "How rude!"
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"alice_vo_hurt_heavy"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_ow": "Ow!"
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_die"]
+script = ExtResource("2_ent")
+key = &"alice_vo_die"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_noted": "Well... noted."
+}
+
 [resource]
 script = ExtResource("1_map")
 id = &"subtitles"
-entries = Array[ExtResource("2_ent")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22")])
+entries = Array[ExtResource("2_ent")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die")])

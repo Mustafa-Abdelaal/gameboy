@@ -23,7 +23,7 @@ Filled forms to start from: `pipeline/*/forms/`. (`docs/animation/examples/` is 
 ## 1. Normal move or ultimate?
 
 It is an **ultimate** if it needs 5 seconds or more, camera cuts, a changed arena, or the screen to itself.
-That is another skill: say so and stop. A normal move has small camera moves and no cuts; a heavy may have one
+That is another skill: say so and stop. A normal move has small camera moves and no cuts, except to a `face` or `wide` reaction shot and `target follow`; a heavy may have one
 stronger camera moment. It may also help an ally instead of hitting.
 
 **The idea is too big** when its new things don't fit in the length, each with its own time (section 4, "One new
@@ -42,9 +42,13 @@ is longer, and you say so.
 - **Basic:** one hit. **Light:** 2 to 5 quick hits, the last one biggest. **Heavy:** one big hit, unless the owner or the original wants more.
   The light must not feel like a small heavy. The hero need not act more: a sigil can stamp three times. How: form-lists, "Several hits".
 - **Basics and lights are used all the time.** They are over within half a second (36 frames) after the last hit, back in idle, without a
-  look at the face. Put her charm at the start: a head tilt in a `face` shot. `settle` starts on the last hit, `neutral` `return` 12 frames after it.
+  look at the face. Put her charm at the start: a head tilt in a `face` shot. The way home: `vanish` 2 to 4 frames, `G` back to 0.0 on its last
+  frame, then `ready` 6 or more; `neutral` `return` 12 frames after the last hit.
 - Face shots after the hit belong to heavies and ultimates.
-- `form` checks this. The owner wants it otherwise? `X | hits | his reason` or `X | end | his reason`. Heroes finished before keep theirs.
+- `form` checks this on every new or changed form, of finished heroes too; only `Gintoki_Light_VanishCut` is excused.
+  The owner wants it otherwise? `X | hits | his reason` or `X | end | his reason`.
+- The game spaces a move's hits evenly and adds no freeze wait to the later ones: use one gap. `wire` warns if
+  the freezes make it uneven.
 - The number of hits also stands in `content/moves/<id>_light.tres` (`hits`). The multiplier is the total and stays. Tell the owner that
   each hit takes one shield layer.
 
@@ -103,8 +107,9 @@ Save it as `pipeline/<id>/forms/<Name>.form.md`, with the name `<Hero>_<Kind>_<S
    her hip): the `ready` row describes it.
 4. **Other body.** As carefully as the hero. Default: heavy hits launch high, light hits launch low, or not at
    all for a small tap.
-5. **Contacts, places,** then the prop, effects, camera and loose parts. The enemy stands 6.3 m away: `G`
-   rows start and end with hero x 0.0, enemy x 6.3. Getting there: "Covering ground" below. Effects are names from the shelf, never numbers of your
+5. **Contacts, places,** then the prop, effects, camera and loose parts. The enemy stands 11.5 m away in battle: `G`
+   rows start and end with hero x 0.0, enemy x 11.5 (older forms say 6.3: copy their timing only). `wire` writes
+   `for 11.5` in the timeline itself; never type it. Getting there: "Covering ground" below. Effects are names from the shelf, never numbers of your
    own. No file in `content/presentation/fx_presets/`: mark it `(missing)`.
 6. **Source clip**, the last field of each `A` row: empty for `ready`, `settle`, `home` and `vanish`. Else a
    clip name, "recipe" (only for a hand gesture), or empty when `find` should choose.
@@ -142,6 +147,8 @@ A joke is four beats, and the pause sells it. Alice's heavy (`Alice_Heavy_TooMuc
 
 A heavy whose idea is a face gets a **reaction shot**: `face` `cut`, about 30 frames after the hit, held 24 or more, then
 `return`. The face is in an `F` row that covers the shot. Words: form-lists, "Reaction shots".
+Before any `face` shot look at one picture of the hero's head: helmet, mask, goggles or hair over the eyes? Report it, build no face shot.
+No face shapes? Still write `F` rows (gaze, head), and never make `surprised` or `wide_smile` the point: use stillness, pause, sound, the other body.
 A joke may pass the usual length; write the owner's words for it above the form.
 
 ### Patterns, in frames per beat (untested in our game)
@@ -154,7 +161,7 @@ A joke may pass the usual length; write the owner's words for it above the form.
 | grow and send | cast 76 (appears, then grows), gather 16, wait 15, strike 4, follow 10, hold 43, gesture 32, settle 26; flight 24 |
 | miss, miss, hit | strike 6, gather 12, wait 8, strike 6, follow 8, gather 8, wait 6, strike 6 (misses 28 or more apart) |
 | launch and chase | strike 6, follow 6, gather 8, rise 8, strike 8, air 10, fall 12, land 6, hold 10 (hits 30 or more apart) |
-| vanish cut | draw 30, gather 12, wait 18, strike 8, vanish 6, land 8, hold 44, sheathe 30, vanish 6, settle 22; the hit shows 30 after he is back |
+| vanish cut | draw 30, gather 12, wait 18, strike 8, vanish 6, land 8, hold until the hits, 30 to 44 after the vanish; no `sheathe`, `ready`, `run` or second `vanish` before frame 0 (a light has no sheathing) |
 | help an ally | gather 24, wait 16, strike 6 (contact `release`), follow 14, hold 54, settle 30; flight 34; the ally: receive 12, power_up 54 (contact `give`) |
 
 "Miss, miss, hit" and "launch and chase" are middles: add the approach before and the way home after. For a basic or light, cut what
@@ -162,7 +169,7 @@ comes after the last hit to 36 frames.
 
 ### Covering ground
 
-He hits from about 0.9 m, so a fist or sword must cover about 5.4 m. Frames for the row, natural speed in brackets:
+He hits from about 0.9 m, so a fist or sword must cover about 10.6 m. Frames for the row, natural speed in brackets:
 
 | Way | 1 m | 3 m | 5 m | 6 m |
 |---|---|---|---|---|
@@ -172,8 +179,19 @@ He hits from about 0.9 m, so a fist or sword must cover about 5.4 m. Frames for 
 | `pounce` (a leap, `off_floor`) | 6-20 | 10-20 | 17-20 | 20 |
 | `vanish` | 2-10 | 2-10 | 2-10 | 2-10 |
 
-`walk` is 1.1 m a second: 2 m at most. After a run write a `step` or `gather` to stop on. Mix them for long ways:
-run 3 m, leap 2.4 m. `form` names the way that fits when yours does not.
+`walk` is 1.1 m a second: 2 m at most. After a run write a `step` or `gather` to stop on. `form` names the way that fits when yours does not.
+The 10.6 m way in, either:
+
+- `run` 70 frames 9.0 m (source `Shared_hsr_male_FastRun`, sentence "dashes"), then `step` 1.2 m;
+- `run` 32 frames 5.0 m or 50 frames 5.2 m, then `pounce` 18 frames (5 m at most), then `land` or `gather`.
+
+No `FastRun` for this hero (`find` says)? `Shared_hsr_male_Run`, 6.4 m a second at most.
+
+**Cameras for a run.** You write words, never camera names. A hero who hits by himself, runs 3 m or more and stays
+in front of the enemy gets `run_side` if the first moving `M` row is `wide` `push` or `follow`, or `target`
+`follow`; `run_side_low` if it is `low_wide` `push` or `follow`. A `cut` there, or "from behind", "over the
+shoulder" or "from above", loses it. Standing 0.5 m or more behind the enemy: `target` `cut` "facing us" gets
+`past_foe`.
 
 ### A buff on an ally
 

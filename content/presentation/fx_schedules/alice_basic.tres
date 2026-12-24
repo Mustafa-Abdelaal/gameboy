@@ -23,6 +23,15 @@ weight = &"light"
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
+preset = &"spark_shower"
+palette = &"light"
+size = &"S"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
 preset = &"embers"
 palette = &"fire"
 size = &"S"
@@ -32,4 +41,4 @@ weight = &"light"
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3")])

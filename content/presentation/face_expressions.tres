@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://game/content_types/face_set.gd" id="2"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/welt/welt_face.res" id="3"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/alice/alice_face.res" id="4"]
+[ext_resource type="Script" path="res://game/content_types/face_mouth.gd" id="mouth"]
+[ext_resource type="Resource" path="res://content/audio/mouth/alice.tres" id="mouth_alice"]
 
 [sub_resource type="Resource" id="Resource_welt"]
 script = ExtResource("2")
@@ -37,6 +39,16 @@ words = Dictionary[StringName, StringName]({
 })
 eyes_shut = Array[StringName]([&"hurt"])
 
+[sub_resource type="Resource" id="Mouth_alice"]
+script = ExtResource("mouth")
+open_shapes = Dictionary[StringName, float]({
+&"Mouth_A01": 0.7
+})
+mouth_prefix = "Mouth_"
+keep_expression = 0.3
+close_seconds = 0.08
+timings = ExtResource("mouth_alice")
+
 [sub_resource type="Resource" id="Resource_alice"]
 script = ExtResource("2")
 skin_id = &"alice_default"
@@ -69,6 +81,7 @@ words = Dictionary[StringName, StringName]({
 &"wide_smile": &"delighted"
 })
 eyes_shut = Array[StringName]([&"eyes_shut_happy", &"innocent_smile", &"hurt"])
+mouth = SubResource("Mouth_alice")
 
 [resource]
 script = ExtResource("1")

@@ -44,7 +44,7 @@ def forms(path):
 
 def parse(text):
     """-> (top lines {name: text}, rows {lane letter: [[field, ...], ...]})"""
-    head, rows = {}, {k: [] for k in 'AECGFHPVMWTDX'}
+    head, rows = {}, {k: [] for k in 'AECGFHPVMWTDNX'}
     for line in text.splitlines():
         m = re.match(r'([A-Z_]+):\s*(.*)', line)
         if m: head[m[1]] = m[2]; continue
@@ -62,6 +62,9 @@ def shape(rows):
                 if r[0] not in EXCEPT or len(r) != 2 or len(r[1].split()) < 3: bad.append(f'FAIL X {r[0]}: write "X | {" or ".join(EXCEPT)} | the reason in a few words"')
                 continue
             where = f'FAIL {k} {r[0]}: '
+            if k == 'N':
+                if not WHOLE.match(r[0]) or len(r) != 3 or not re.match(r'\w+$', r[1]): bad.append(where + 'write "N | frame | sound name | what it is", like "N | -30 | alice_vo_heavy_oh | ...Oh."')
+                continue
             if k in 'CG':
                 if not WHOLE.match(r[0]): bad.append(where + 'the first field is one whole frame number, like -14')
                 if k == 'G' and (len(r) != 5 or not all(NUMBER.match(x) for x in r[1:])): bad.append(where + 'needs 4 numbers: hero x, enemy x, enemy height, hero height')
@@ -82,10 +85,10 @@ def unseen(A, frame, span):
 
 def quick(head, rows, hits, span):
     """The owner's rule for new moves: a light hits several times, a heavy once, and a basic or light is over right after the last hit. -> [(FAIL or WARN, text)]"""
-    kind, hero = head['KIND'], (re.findall(r'[a-z]+', head.get('HERO', '').lower()) or [''])[0]
+    kind = head['KIND']
     let = {r[0] for r in rows.get('X', [])}
     out, last, end = [], max(hits), span(rows['A'][-1])[1]
-    if hero in QUICK['finished']: return out
+    if head.get('MOVE') in QUICK['finished']: return out
     lo, hi = QUICK['hits']
     if kind == 'heavy' and len(hits) > 1: out.append(('WARN', f'{len(hits)} hits: a heavy is one big hit, unless the owner or the original wants more'))
     if kind == 'light' and 'hits' not in let:
@@ -104,8 +107,50 @@ def quick(head, rows, hits, span):
     return out
 
 
-def check(text, search=False):
-    """search: a draft with only A rows is enough for `find`; only those rows are checked."""
+def face_free(rows, span):
+    """A thing in the hand must not cover the face while an M row shows it. -> [(FAIL, text)]"""
+    F, out = LIMITS["face_free"], []
+    for hand, side, word in (("R_", "R", "right"), ("L_", "L", "left")):
+        front, places = None, []      # places: (first, last, the A row that brought the hand in front of the face)
+        for r in rows["A"]:
+            if len(r) != 10: continue
+            if r[2].startswith(hand) or r[2] == "both_hands" or re.search(r"\b(%s|both)( \w+)? (hand|arm|palm|fingers?)" % word, r[8], re.I):
+                if re.search(F["words"], r[8], re.I): front = r
+                elif r[1] not in F["stays"]: front = None
+            if front: places.append((*span(r), front))
+        for p in rows["P"]:
+            if len(p) != 6 or p[2] not in F["holds"] or p[3] not in (side + "_hand", "between_hands"): continue
+            for m in rows["M"]:
+                if len(m) != 5 or m[1] != "face": continue
+                for a, b, row in places:
+                    first, last = max(a, span(p)[0], span(m)[0]), min(b, span(p)[1], span(m)[1])
+                    text = (f'A {row[0]} {row[1]}: brings the {word} hand in front of the face, and from {first} on it holds the {p[1]} there (P {p[0]}) while M {m[0]} shows the face, '
+                            f'so the {p[1]} hides it. FIX: in that A row and in the strike row put the hand out to the side, "beside her shoulder" (a flick: "fingers flick open beside her shoulder")')
+                    if first < last and not any(row[0] in t for _, t in out): out.append(("FAIL", text))
+    return out
+
+
+def follow_reach(rows, span):
+    """An M row that follows a flying thing needs time for the distance. -> [(FAIL, text)]"""
+    most, out = LIMITS["follow"]["mean_ms"], []
+    if not rows["G"]: return out
+    for m in rows["M"]:
+        if len(m) != 5 or m[1] != "target" or m[2] != "follow": continue
+        a, b = span(m)
+        for p in rows["P"]:
+            if len(p) != 6 or p[2] != "fly" or not (span(p)[0] < b and span(p)[1] > a): continue
+            metres = abs(float(min(rows["G"], key=lambda g: abs(int(g[0]) - span(p)[1]))[2]) - travel.x_at(rows, span(p)[0]))
+            need = -int(-metres * 60 // most)
+            if b - a < need:
+                out.append(("FAIL", f'M {m[0]} target follow: the {p[1]} flies {metres:.1f} m and the camera has {b - a} frames to go with it, too fast to see; it needs {need}. '
+                                    f'FIX: cut to a standing shot instead, "M | {a}>{b} | wide | cut | still | the {p[1]} flies in and hits the whole enemy", or give the row and the flight {need} frames'))
+                break
+    return out
+
+
+def check(text, search=False, path=None):
+    """search: a draft with only A rows is enough for `find`; only those rows are checked.
+    path: the form's file. A hero's own form (pipeline/<id>/forms) is played in the battle, so its distance must be the battle's."""
     head, rows = parse(text)
     draft = search and bool(rows['A']) and not rows['E'] and not rows['C']
     out = shape(rows)
@@ -158,6 +203,8 @@ def check(text, search=False):
             if not CONTACT['miss_gap'][0] <= gap <= CONTACT['miss_gap'][1]: bad(f'C {f}: a miss needs a gap of {CONTACT["miss_gap"][0]} to {CONTACT["miss_gap"][1]} m')
             if not now or now[0][1] not in EVADE or not CONTACT['evade_lead'][0] <= f - span(now[0])[0] <= CONTACT['evade_lead'][1]: bad(f'C {f}: the enemy must start an evade {CONTACT["evade_lead"][0]} to {CONTACT["evade_lead"][1]} frames before a miss')
             if lv != 'none': bad(f'C {f}: a miss has level none')
+    if re.search(r'\bblue\b|\bsteel\b', head.get('COLOUR', '').split(';')[0], re.I) and any(len(r) == 5 and r[2] == 'CORE' and re.search(r'\blight\b', r[1]) for r in rows['V']) and not any(re.search(r'\bsteel\b', r[1]) for r in rows['V']):
+        warn('V: COLOUR says blue, but the palette `light` is white-gold. Fix: write `steel` instead of `light` in every CORE row (a blade, a fist, plain speed)')
     misses = sorted(int(c[0]) for c in rows['C'] if len(c) == 9 and c[3] == 'miss')
     for f0, f1 in zip(misses, misses[1:]):
         if f1 - f0 < CONTACT['misses_apart']: warn(f'C {f1}: {f1 - f0} frames after the last miss. Misses are at least {CONTACT["misses_apart"]} frames apart, else the first dodge cannot finish')
@@ -187,6 +234,8 @@ def check(text, search=False):
             for r in A:
                 a, b = span(r)
                 if len(r) > 6 and a < f1 and b > f0 and r[6] == 'planted': bad(f'G {f0}>{f1}: the hero travels while "{r[1]}" has planted feet')
+    if path and re.search(r'(^|/)pipeline/[^/]+/forms/[^/]+$', os.path.abspath(path).replace(os.sep, '/')):
+        for level, text in travel.gap_problems(rows, LIST['lead']): out.append(level + ' ' + text)
     for level, text in travel.problems(rows, [(*span(r), r[1], r[6]) for r in A if len(r) == 10]): out.append(level + ' ' + text)
     a0, z0 = span(A[0])[0], span(A[-1])[1]
     for k, (n, words) in LANE.items():
@@ -195,6 +244,8 @@ def check(text, search=False):
             for i, ok in words.items():
                 if r[i] not in ok: bad(f'{k} {r[0]}: "{r[i]}" not in the list. Use one of: {" ".join(ok)}')
             if span(r)[0] < a0 or span(r)[0] > z0: bad(f'{k} {r[0]}: starts outside the move')
+    for r in rows['N']:
+        if not a0 <= int(r[0]) <= z0: bad(f'N {r[0]}: starts outside the move')
     if head['KIND'] in ('basic', 'light', 'heavy', 'followup') and len(rows['M']) > 4: warn('more than 4 camera rows; normal moves use little camera work')
     freeze = sum(int(c[6]) if c[6] != '-' else (0, 6, 12, 20, 16)[LEVEL.index(c[5])] for c in rows['C'] if len(c) == 9 and c[5] in LEVEL)
     total = z0 - a0 + freeze
@@ -202,6 +253,7 @@ def check(text, search=False):
     for a, b in zip(A, A[1:]):
         if a[1] == 'gather' and b[1] == 'strike': warn(f'A {b[0]}: no wait between gather and strike')
     if hitf and 'hit' in seen: out += [level + ' ' + text for level, text in quick(head, rows, sorted(hitf), span)]
+    if head['KIND'] in reading.R['after_hit']: out += [level + ' ' + text for level, text in face_free(rows, span) + follow_reach(rows, span)]
     if head['KIND'] in reading.R['after_hit'] and not any(x.startswith('FAIL') for x in out):      # a cinematic has its own shots and its own rules
         froze = {int(c[0]): int(c[6]) if c[6] != '-' else (0, 6, 12, 20, 16)[LEVEL.index(c[5])] for c in rows['C']}
         for level, text in reading.problems(head['KIND'], rows, froze, KIND[head['KIND']][1]): out.append(level + ' ' + text)

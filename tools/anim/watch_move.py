@@ -8,7 +8,9 @@ Plays the wired move in an invisible battle (game/battle/move_watch_probe.gd), w
 moments (each with its frame, 60 a second and 0 = the hit, and the beat it is in) and prints ANSWER lines measured
 from where the camera, the hero and the enemy were on every frame. Limits: move_limits.json ("watch").
 A form is judged on what its M rows ask for: a view over the shoulder is not failed for a hidden face. A value nobody
-asked for is printed as "not asked". Every "no" names its M row and one suggestion for the person who wrote the form;
+asked for is printed as "not asked". A hero who hits with a blade, a fist or a foot is also asked whether he reaches
+and touches the enemy, stays in the picture, keeps planted feet still and comes home; what could not be measured is
+printed as "CANNOT SAY" and is never a PASS. Every "no" names its M row and one suggestion for the person who wrote the form;
 the form itself is never changed here. A move without a form is judged on everything but the framing.
 Exit code: 0 no answer is no, 1 at least one no, 2 could not run.
 """
@@ -24,7 +26,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import camera_pick  # noqa: E402
 import check_form  # noqa: E402
 import find_clip as fc  # noqa: E402
+import hit_clock  # noqa: E402
 import move  # noqa: E402
+import travel  # noqa: E402
 import wire_move  # noqa: E402
 
 L = fc.LIMITS["watch"]
@@ -240,10 +244,11 @@ def head_cut(row, data):
     return max((9.0 if s is None else max(abs(s[0]), abs(s[1])) for s in spots), default=0.0)
 
 
-def meant_cuts(camera, own):
-    """The frames where the picture jumps on purpose: a `cut` row, the way back after a shot of its own, and a shot whose move says "cuts"."""
+def meant_cuts(camera, own, gone=()):
+    """The frames where the picture jumps on purpose: a `cut` row, the way back after a shot of its own or while the hero is not seen
+    (gone: his `vanish` rows as (from, to)), and a shot whose move says "cuts"."""
     return [int(m[0].split(">")[0]) for m, before in zip(camera, [None] + camera)
-            if m[2] == "cut" or m[2] == "return" and before in own or m in own and re.search(r"\bcuts?\b", m[3])]
+            if m[2] == "cut" or m[2] == "return" and (before in own or any(a <= int(m[0].split(">")[0]) <= b for a, b in gone)) or m in own and re.search(r"\bcuts?\b", m[3])]
 
 
 def asked(form_rows):
@@ -273,6 +278,11 @@ def asked(form_rows):
     return out
 
 
+def form_frames(data):
+    """-> what turns a timeline frame into the frame the form counts (60 a second, 0 = the main hit)."""
+    return data.get("form") or (lambda f: round((f - data["contact"]) * 60 / data["fps"]))
+
+
 CUT_SHOWS = 2.01     # timeline frames after its cue a cut is on the screen
 
 
@@ -280,7 +290,7 @@ def reactions(data, shots):
     """The shots of her or his face that the form adds: is there really a face to read? shots: [dict(row, a, b, faces)], a to b the
     timeline frames the camera stands there, faces = the words of the F rows shown in it; front: the row says `from the front`; thing: the
     prop the row names; hand: (bone, timeline frame) of a release inside the shot. -> answers like those of answers()"""
-    out, form = [], lambda f: round((f - data["contact"]) * 60 / data["fps"])
+    out, form = [], form_frames(data)
     for s in shots:
         rows = [r for r in data["rows"] if s["a"] + CUT_SHOWS <= r["frame"] <= s["b"] - 0.01]
         where = "face shot %d to %d" % (form(s["a"]), form(s["b"]))
@@ -322,7 +332,8 @@ def reactions(data, shots):
     return out
 
 
-CARRY = ("hand", "face", "size", "mouth", "enemy", "covered", "middle", "flight", "opens")    # with every answer about a face shot: a no here and the idea is not seen, so no PASS
+CARRY = ("hand", "face", "size", "mouth", "enemy", "covered", "middle", "flight", "opens",
+         "reach", "touch", "hero_in", "run_in", "slide", "glide", "back")    # with every answer about a face shot: a no here and the idea is not seen, so no PASS
 FREE = ("side", "hand", "face", "enemy", "covered", "flight", "jump", "home")    # what a move without a form is judged on
 
 
@@ -331,14 +342,15 @@ def answers(data, start=0.0, release=None, hand=None, ask=None, there=None, unti
     there: the frame the opening shot is complete; until: the frame another shot takes over; cuts: the frames of the cuts; away: (from, to) of the shots of her face, which show nothing that flies. -> [dict: key, question, ok (None = not asked), why, fix, row]"""
     rows, contact = data["rows"], data["contact"]
     ask = dict.fromkeys(FREE, "") if ask is None else ask
-    act = contact if release is None else release
-    form = lambda f: round((f - contact) * 60 / data["fps"])
+    main = data.get("main", contact)    # the hit the form counts from; contact is the first one
+    act = main if release is None else release
+    form = form_frames(data)
     span = [r for r in rows if start - 0.01 <= r["frame"] <= act + 0.01 and not r["hero"]["hidden"]] or [nearest(rows, act)]
     shot = [r for r in span if r["frame"] >= min(act, start if there is None else there) - 0.01] or span[-1:]
     shot = [r for r in shot if until is None or r["frame"] < until] or shot[:1]
-    at, hit = nearest(rows, act), nearest(rows, contact)
-    if any(abs(c - contact) < CUT_SHOWS for c in cuts):    # the shot that shows the hit begins with it
-        hit = nearest(rows, contact + CUT_SHOWS)
+    at, hit = nearest(rows, act), nearest(rows, main)
+    if any(abs(c - main) < CUT_SHOWS for c in cuts):    # the shot that shows the hit begins with it
+        hit = nearest(rows, main + CUT_SHOWS)
     moment = "release" if release is not None else "hit"
     out = []
 
@@ -385,6 +397,8 @@ def answers(data, start=0.0, release=None, hand=None, ask=None, there=None, unti
     flying = [form(r["frame"]) for r in rows if r.get("verb") == "fly"]
     follow_row = "write the last M row before the hit as `%d>%d | target | follow | cuts behind the %s, goes with it | the %s, then the whole enemy`, without `from behind` or `from above`" % (
         *((flying[0] + 4, flying[-1] + 2) if len(flying) > 4 else (-30, 0)), thing, thing)
+    if data.get("own_hit"):    # nothing flies: he hits by himself
+        follow_row = GO_ALONG
     add("enemy", "the enemy is in the picture and large enough at the hit", inside_ and tall >= ask.get("enemy_px", L["enemy_px"]),
         "%.0f pixels tall%s, at least %d" % (tall, "" if inside_ else ", partly outside", ask.get("enemy_px", L["enemy_px"])),
         follow_row)
@@ -418,13 +432,265 @@ def answers(data, start=0.0, release=None, hand=None, ask=None, there=None, unti
     return out
 
 
+def rows_near(rows, frame):
+    """The rows of the hit and of the picture before and after it: a blade can pass the body between two pictures."""
+    return [r for r in rows if abs(r["frame"] - frame) <= 1.01]
+
+
+def to_body(row, data, p, q):
+    """Metres from the line p-q to the skin of the enemy, 0 = it touches; None = the enemy has no bones to measure to."""
+    bones, scale, found = row["enemy"]["bones"], data["enemy_height"] / L["tall"], []
+    for radius, chain in CHAINS:
+        here = [bones[b] for b in chain if b in bones]
+        found += [gap(p, q, a, b) - L[radius] * scale for a, b in zip(here, here[1:])]
+    found = found or [gap(p, q, a, a) for a in row["enemy"].get("all", [])]
+    return max(0.0, min(found)) if found else None
+
+
+def weapon_lines(row, lead):
+    """What the C row hits with, as lines [(from, to)]; [] = it is not on this hero."""
+    holds, bones = row["hero"].get("holds", {}), row["hero"]["bones"]
+    side = [s for s, word in (("Right", "R_"), ("Left", "L_")) if lead.startswith(word)] or ["Right", "Left"]
+    if lead == "blade":
+        return [(h["grip"], h["tip"]) for h in holds.values() if not h["bare"]]
+    if lead in ("body", "head"):
+        a, b = ("Hips", "Chest") if lead == "body" else ("Neck", "Head")
+        return [(bones[a], bones[b])] if a in bones and b in bones else []
+    if lead == "none":
+        return []
+    found = [holds[s + ("Foot" if "foot" in lead else "Hand")] for s in side if s + ("Foot" if "foot" in lead else "Hand") in holds]
+    return [(h["grip"], h["tip"] if h["bare"] else h["grip"]) for h in found]
+
+
+def apart(row, facing):
+    """Metres over the floor from the hero to the enemy; below 0 = he stands behind it."""
+    d = sub(row["enemy"]["feet"], row["hero"]["feet"])
+    return math.copysign(math.hypot(d[0], d[2]), d[0] * facing[0] + d[2] * facing[2])
+
+
+def slide(rows, scale):
+    """The longest way one foot slides while it is flat on the floor in these rows. None = no feet to measure."""
+    out = []
+    for foot in ("LeftFoot", "RightFoot"):
+        at = [r["hero"]["bones"].get(foot) for r in rows]
+        if None in at:
+            return None
+        low, far = min(p[1] for p in at), 0.0
+        for p, q in zip(at, at[1:]):
+            step = math.hypot(q[0] - p[0], q[2] - p[2]) / scale
+            if max(p[1], q[1]) - low < L["foot_down_m"] * scale and step * 30 > L["foot_slide_ms"]:
+                far += step
+        out.append(far)
+    return max(out)
+
+
+def glide(rows, scale, low):
+    """The way he goes over the floor while both feet are down and moving: nobody walks like that. low: {foot: its height on the floor}"""
+    far = 0.0
+    for a, b in zip(rows, rows[1:]):
+        p, q = a["hero"]["bones"], b["hero"]["bones"]
+        if b["frame"] - a["frame"] < 1.01 and all(max(p[f][1], q[f][1]) - low[f] < L["glide_low_m"] * scale and math.hypot(q[f][0] - p[f][0], q[f][2] - p[f][2]) / scale * 30 > L["glide_ms"] for f in low):
+            far += math.dist(a["hero"]["feet"], b["hero"]["feet"]) / scale
+    return far
+
+
+def swing(rows, at, data, lead):
+    """How many form frames (60 a second) after the hit the blade or limb is nearest the enemy: below 0 = it was there before.
+    The way between two pictures is filled in as a turn around the hero. -> (frames, metres then) or None when it was not filmed.
+    Pictures in which the body stands still at the hit (the freeze) count as one."""
+    around = [r for r in rows if abs(r["frame"] - at) <= 8 and not r["hero"]["hidden"] and weapon_lines(r, lead)]
+    path = []
+    for r in around:
+        line, feet = weapon_lines(r, lead)[0], r["hero"]["feet"]
+        here = [(math.hypot(p[0] - feet[0], p[2] - feet[2]), math.atan2(p[0] - feet[0], p[2] - feet[2]), p[1]) for p in line]
+        if not path or max(math.dist(a, b) for a, b in zip(here, path[-1][1])) > 1e-3:
+            path.append(([], here))
+        path[-1][0].append(r["frame"])
+    if not path:
+        return None
+    hit = min(range(len(path)), key=lambda i: min(abs(f - at) for f in path[i][0]))
+    target, feet, best = nearest(rows, at), nearest(rows, at)["hero"]["feet"], None
+    for i, ((_, a), (_, b)) in enumerate(zip(path, path[1:])):
+        for part in (0.0, 0.5, 1.0):
+            line = []
+            for (r0, w0, y0), (r1, w1, y1) in zip(a, b):
+                turn = (w1 - w0 + math.pi) % math.tau - math.pi
+                r, w = r0 + (r1 - r0) * part, w0 + turn * part
+                line.append((feet[0] + r * math.sin(w), y0 + (y1 - y0) * part, feet[2] + r * math.cos(w)))
+            far, frames = to_body(target, data, *line), round((i + part - hit) * 2)
+            if far is not None and (best is None or (round(far, 2), abs(frames)) < (round(best[1], 2), abs(best[0]))):
+                best = (frames, far)
+    return best
+
+
+def sooner(rows, at, frames):
+    """In words: which clip seconds the A rows need so that the blow lands `frames` form frames earlier in the move. "" = the row names none."""
+    A = rows["A"] if rows else []
+    i = next((i for i, a in enumerate(A) if int(a[0].split(">")[0]) <= at <= int(a[0].split(">")[1]) and a[1] in ("strike", "toss", "cast")), None)
+    piece = re.search(r"^(\S+) ([\d.]+)-([\d.]+)$", A[i][-1].strip()) if i is not None else None
+    if not piece:
+        return ""
+    a, b = float(piece[2]), float(piece[3])
+    n = (lambda x, y: y - x)(*map(int, A[i][0].split(">")))
+    move_by = frames / n * (b - a)
+    out = "in the row A | %s | strike write `%s %.2f-%.2f`" % (A[i][0], piece[1], a + move_by, b + move_by)
+    for k, end in ((i - 1, True), (i + 1, False)):
+        near = re.search(r"^(\S+) ([\d.]+)-([\d.]+)$", A[k][-1].strip()) if 0 <= k < len(A) else None
+        if near and near[1] == piece[1]:
+            x, y = float(near[2]), float(near[3])
+            x, y = (x, y + move_by) if end else (x + move_by, y + move_by)
+            out += ", in the row %s it %s `%s %.2f-%.2f`" % ("before" if end else "after", A[k][1], piece[1], x, y)
+    return out
+
+
+def blows(rows, on):
+    """The hits a form gives with a limb or a blade. planned: metres to the enemy then, from the G rows (None = no G rows)."""
+    marks = [[g[0], g[2]] for g in rows["G"]]
+    out = []
+    for c in rows["C"]:
+        if c[3] == "hit" and c[1] in check_form.LIST["lead"]:
+            f = int(c[0])
+            out.append(dict(row="C | " + " | ".join(c[:4]), frame=f, at=on(f), lead=c[1], target=c[2],
+                            planned=travel.x_at({"G": marks}, f) - travel.x_at(rows, f) if marks else None))
+    return out
+
+
+GO_ALONG = ("write the M row that runs at the hit as `target | follow | goes in with him, stops with him | both fighters`; does he stand behind the enemy then, "
+            "as `target | cut | still | he stands in front, facing us; the enemy beyond him`")
+
+
+def fight(data, hits, planted=(), cuts=(), away=(), on_foot=(), form=None):
+    """What a hero who hits by himself must show. hits: blows(). planted: [(name, from, to)] of the A rows with planted feet, timeline
+    frames. away: (from, to) of the shots of his face. on_foot: like planted, the A rows step, walk and run. form: the form's rows. -> answers like those of answers(); a question that has no answer has `skip`:
+    "NOT ASKED" = the form does not mean it, "CANNOT SAY" = it could not be measured, and that is never a PASS."""
+    out, rows, facing = [], data["rows"], data["facing"]
+
+    def add(key, question, ok, why, fix="", row="", skip=None):
+        out.append(dict(key=key, question=question, ok=None if skip else bool(ok), why=why, fix=fix, row=row, skip=skip))
+    if not hits:
+        return out
+    filmed = [h for h in hits if rows_near(rows, h["at"])]
+    lost = [h for h in hits if h not in filmed]
+    cut_off = "the film has no picture of the hit at frame %d" % lost[0]["frame"] if lost else ""
+
+    question = "the hero reaches the enemy"
+    known = [(h, apart(nearest(rows, h["at"]), facing)) for h in filmed if h["planned"] is not None]
+    wrong = [(h, d) for h, d in known if abs(d - h["planned"]) > L["reach_off_m"]]
+    words = lambda d: "%.1f m %s" % (abs(d), "before the enemy" if d >= 0 else "behind the enemy")
+    if wrong:
+        h, d = wrong[0]
+        add("reach", question, False, "at the hit at frame %d he stands %s, the G rows say %s" % (h["frame"], words(d), words(h["planned"])),
+            "run wire again; still a no: let the first G row say hero 0.0 and enemy %.1f" % travel.battle_gap(), h["row"])
+    elif lost or len(known) < len(filmed):
+        add("reach", question, None, cut_off or "the form has no G rows, so nobody knows where he should stand", "write G rows with the place of the hero and of the enemy", skip="CANNOT SAY")
+    else:
+        add("reach", question, True, ", ".join("frame %d: %s" % (h["frame"], words(d)) for h, d in known))
+
+    for h in hits:
+        what = {"blade": "the blade", "R_hand": "the right hand", "L_hand": "the left hand", "R_foot": "the right foot", "L_foot": "the left foot"}.get(h["lead"], "the " + h["lead"].replace("_", " "))
+        floor = h["target"] == "floor"
+        question = "%s touches the %s at the hit at frame %d" % (what, "floor" if floor else "enemy", h["frame"])
+        if h["planned"] is not None and h["planned"] < 0 and not floor:
+            add("touch", question, None, "the form lets him stand behind the enemy then, so the cut is an effect", row=h["row"], skip="NOT ASKED")
+            continue
+        near = rows_near(rows, h["at"])
+        far, hidden = [], [r for r in near if r["hero"]["hidden"]]
+        for r in near:
+            for p, q in weapon_lines(r, h["lead"]):
+                far.append(max(0.0, min(p[1], q[1]) - rows[0]["enemy"]["feet"][1]) if floor else to_body(r, data, p, q))
+        if near and len(hidden) == len(near):
+            add("touch", question, False, "the hero is hidden then", "end the `vanish` row before the hit", h["row"])
+        elif not far or None in far:
+            add("touch", question, None, cut_off if not near else "this hero has no %s that can be measured" % h["lead"] if not far else "this enemy has no bones that can be measured",
+                "look at the picture of the hit; is there no blade in his hand, name the hand or foot he hits with in the C row" if near and not far else "look at the picture of the hit", h["row"], "CANNOT SAY")
+        else:
+            fix = "let the hero stand %.1f m closer in the G row of the hit (and in the G rows beside it with the same place)" % min(far)
+            best = None if floor or min(far) <= L["touch_m"] else swing(rows, h["at"], data, h["lead"])
+            why = "%.2f m away, at most %.1f" % (min(far), L["touch_m"])
+            if best and best[0] and best[1] <= L["touch_m"]:    # the way is long enough, only the moment is wrong
+                why += "; %s gets there %d frames %s" % (what, abs(best[0]), "later" if best[0] > 0 else "earlier")
+                fix = "the place is right, the moment is wrong: " + (sooner(form, h["frame"], best[0]) or "in the strike row write the clip and its seconds from `find`, both %+.2f s times the speed `find` prints" % (best[0] / 60))
+            add("touch", question, min(far) <= L["touch_m"], why, fix, h["row"])
+
+    question = "the whole hero is in the picture at the hit"
+    bad, asked_ = [], 0
+    for h in filmed:
+        t = h["at"] + (CUT_SHOWS if any(abs(c - h["at"]) < CUT_SHOWS for c in cuts) else 0)
+        if any(a - 0.01 <= h["at"] < b for a, b in away):
+            continue
+        r = nearest(rows, t)
+        why = "is hidden" if r["hero"]["hidden"] else cut_at(r, "hero", data)
+        asked_ += 1
+        bad += [(h, why)] if why else []
+    if bad:
+        add("hero_in", question, False, "at frame %d he %s" % (bad[0][0]["frame"], bad[0][1]), GO_ALONG, bad[0][0]["row"])
+    elif lost:
+        add("hero_in", question, None, cut_off, "look at the picture of the hit", skip="CANNOT SAY")
+    elif not asked_:
+        add("hero_in", question, None, "the form shows only his face then", skip="NOT ASKED")
+    else:
+        add("hero_in", question, True, "at %s" % ("all %d hits" % asked_ if asked_ > 1 else "the hit"))
+
+    flat = lambda a, b: math.hypot(b["hero"]["feet"][0] - a["hero"]["feet"][0], b["hero"]["feet"][2] - a["hero"]["feet"][2])
+    run = [b for a, b in zip(rows, rows[1:]) if b["frame"] < hits[0]["at"] and not a["hero"]["hidden"] and not b["hero"]["hidden"]
+           and flat(a, b) * 30 > L["run_ms"] and not any(x - 0.01 <= b["frame"] < y + CUT_SHOWS for x, y in away)]
+    question = "the whole hero is in the picture while he goes to the enemy"
+    way = sum(flat(a, b) for a, b in zip(rows, rows[1:]) if any(b is r for r in run))
+    if way >= L["run_m"]:
+        whys = [cut_at(r, "hero", data) for r in run]
+        good = whys.count("") / len(run)
+        add("run_in", question, good >= L["run_share"], "on %.0f%% of the %d frames, at least %.0f%%%s" % (good * 100, len(run), L["run_share"] * 100, "" if good == 1 else ", else he " + next(w for w in whys if w)), GO_ALONG)
+    else:
+        add("run_in", question, None, "he goes only %.1f m over the floor in view" % way, skip="NOT ASKED")
+
+    question = "planted feet stand still"
+    found = []
+    for name, a, b in planted:
+        span = [r for r in rows if a + 1 <= r["frame"] <= b + 0.01 and not r["hero"]["hidden"]]
+        if len(span) > 1:
+            found.append((slide(span, data["hero_height"] / L["tall"]), name))
+    if not planted:
+        add("slide", question, None, "no A row has planted feet", skip="NOT ASKED")
+    elif not found or any(f is None for f, _ in found):
+        add("slide", question, None, "his feet could not be measured" if found else "the film has no picture of a row with planted feet", "look at his feet in the picture", skip="CANNOT SAY")
+    else:
+        far, name = max(found)
+        add("slide", question, far <= L["slide_m"], "a foot slides %.2f m, at most %.1f" % (far, L["slide_m"]),
+            "keep the hero's place the same in the G rows of that A row, or write `step_R` or `step_L` as its feet", "A | " + name)
+
+    question = "he goes on his feet and does not glide"
+    seen = [r for r in rows if not r["hero"]["hidden"] and all(f in r["hero"]["bones"] for f in ("LeftFoot", "RightFoot"))]
+    low = {f: min(r["hero"]["bones"][f][1] for r in seen) for f in ("LeftFoot", "RightFoot")} if seen else {}
+    found = [(glide([r for r in seen if a - 0.01 <= r["frame"] <= b + 1.01], data["hero_height"] / L["tall"], low), name) for name, a, b in on_foot]
+    if not found:
+        add("glide", question, None, "no A row walks, runs or steps", skip="NOT ASKED")
+    elif not seen:
+        add("glide", question, None, "his feet could not be measured", "look at his feet in the picture", skip="CANNOT SAY")
+    else:
+        far, name = max(found)
+        add("glide", question, far <= L["glide_m"], "%.2f m on two flat feet, at most %.2f" % (far, L["glide_m"]),
+            "let the run row go on until 0.6 m before his place at the hit (its G row), then one `step` row of 10 to 12 frames for those 0.6 m; as its clip write the clip of the row after it, with the seconds just before that row's", "A | " + name)
+
+    question, end = "the hero is home and in his idle at the end", data.get("end")
+    if not end:
+        add("back", question, None, "the film did not write how he stands at the end", "run watch again", skip="CANNOT SAY")
+    else:
+        faults = ["he is %.2f m from his place" % end["off"]] if end["off"] > L["end_off_m"] else []
+        faults += ["he is still hidden"] if end["hidden"] else []
+        faults += ["the clip `%s` plays, not his idle" % end["clip"]] if not end["idle"] else []
+        add("back", question, not faults, " and ".join(faults) or "at his place, idle plays", "let the last G row say hero 0.0, and the last A row be `ready`")
+    return out
+
+
 # ---------------------------------------------------------------- running it
 
-def capture(cid, kind, data, strip=None, frames=(), beats=(), faces_until=0):
+def capture(cid, kind, data, strip=None, frames=(), beats=(), faces_until=0, zero=0):
     for path in (data, strip):
         if path and os.path.exists(path):
             os.remove(path)
     args = ["--watch=" + data, "--scene=res://game/battle/battle.tscn", "--rehearse=" + cid, "--watch-move=" + kind, "--watch-faces=%g" % faces_until]
+    if zero:
+        args.append("--watch-zero=%d" % zero)
     if strip:
         args += ["--watch-strip=" + strip, "--watch-frames=" + ",".join("%.2f" % f for f in frames), "--watch-beats=" + "|".join("%d:%d:%s" % b for b in beats)]
     script = 'source tools/lib_capture.sh; capture_run "$(tools/capture_mirror.sh)" "--fixed-fps 30" -- "$@"'
@@ -449,7 +715,13 @@ def cells(first, last, must, n):
 def say(found, form=True):
     """Prints the answers that are asked, then a FIX line for every no that hides the idea of the move and a NOTE for every other no.
     form: there is a form, so there is an idea to judge. -> how many answers forbid a PASS"""
-    found, stops = [x for x in found if x["ok"] is not None], 0
+    stops = 0
+    for x in found:
+        if x.get("skip"):
+            must = form and x["skip"] == "CANNOT SAY"
+            stops += must
+            print("%s  %s: %s.%s" % (x["skip"], x["question"], x["why"], " That is no PASS. Do this: %s." % x["fix"] if must else ""))
+    found = [x for x in found if x["ok"] is not None]
     for n, x in enumerate(found, 1):
         print("ANSWER %d %s: %s (%s)" % (n, x["question"], "yes" if x["ok"] else "no", x["why"]))
     for n, x in enumerate(found, 1):
@@ -464,7 +736,7 @@ def say(found, form=True):
 def watch(cid, what, out=None):
     start, release, hand, beats, name, ask, there = 0.0, None, None, [], "%s_%s" % (cid, what), None, None
     until, cuts, shots, thing = None, [], [], "thrown thing"
-    kind = what
+    kind, clock, form_rows = what, None, None
     if what not in KINDS:
         head, rows, lines = move.load_form(cid, what)
         if not head:
@@ -477,6 +749,9 @@ def watch(cid, what, out=None):
         stale = lambda x: x.startswith("NOT WRITTEN") or x.startswith("DRY RUN, would change") and re.search("presentation/timelines|clip_marks", x)
         if code or any(stale(x) for x in wired):
             raise move.Stop("the game does not play this form yet. Run wire first.")
+        old = next((x for x in wired if x.startswith("WARN  the game still plays")), None)
+        if old:    # the film would show another body than the form's: every answer about blade and feet would mislead
+            raise move.Stop(old[6:])
         beats = [(*map(int, a[0].split(">")), a[1]) for a in rows["A"]]
         beats += [(int(c[0]),) * 2 + ("RELEASE" if c[3] == "release" else "HIT",) for c in rows["C"]]
         beats += [(*map(int, p[0].split(">")), p[1] + " " + p[2]) for p in rows["P"]]
@@ -485,10 +760,11 @@ def watch(cid, what, out=None):
         release = next((int(c[0]) for c in rows["C"] if c[3] == "release"), None)
         start = next((b[0] for b in beats if b[2] not in ("ready", "stand")), beats[0][0])
         thing = next((p[1] for p in rows["P"] if p[2] == "fly"), thing)
-        ask = asked(rows)
+        ask, form_rows, clock = asked(rows), rows, hit_clock.Clock(rows, check_form.LIST["lead"])
+        thrown = not any(c[1] in check_form.LIST["lead"] for c in rows["C"] if c[3] in ("hit", "give"))
         camera = [m for m in rows["M"] if m[2] not in ("shake", "still")]
-        own = [rows["M"][s["row"]] for s in camera_pick.pick(kind, True, rows)["shots"]]
-        cuts = meant_cuts(camera, own)
+        own = [rows["M"][s["row"]] for s in camera_pick.pick(kind, thrown, rows)["shots"]]
+        cuts = meant_cuts(camera, own, [b[:2] for b in beats if b[2] == "vanish"])
         until = next((int(m[0].split(">")[0]) for m in camera[1:]), None)
         for m in own:
             if m[1] == "face":
@@ -506,7 +782,9 @@ def watch(cid, what, out=None):
     if not timeline or not os.path.exists(os.path.join(ROOT, path)):
         raise move.Stop("%s_%s has no timeline of its own." % (cid, kind))
     contact = int((re.search(r"^contact_frame = (\d+)", wire_move.read(path), re.M) or [0, 0])[1])
-    on = lambda f: f / 2 + contact
+    # the timeline's contact is the first hit; what comes after a freeze of the body waits for it, as in the game
+    first_hit = clock.first if clock else 0
+    on = lambda f: (f - first_hit) / 2 + contact + (clock.body_late(hit_clock.half(f - first_hit)) if clock else 0)
     first, last = (on(beats[0][0]), on(max(b[1] for b in beats))) if beats else (0.0, contact + L["after"])
     must = ([on(release)] if release is not None else []) + [contact]
     shots = [dict(s, a=on(s["a"]), b=on(s["b"]), hand=None if s["hand"] is None else (hand, on(s["hand"]))) for s in shots]
@@ -515,12 +793,21 @@ def watch(cid, what, out=None):
     work = os.path.join(ROOT, "pipeline", cid, "work", "watch")
     os.makedirs(work, exist_ok=True)
     strip = os.path.abspath(out) if out else os.path.join(work, name + ".png")
-    data = capture(cid, kind, os.path.join(work, name + ".json"), strip, cells(max(0.0, first), last, must, L["cells"] + 2 * len(shots)), beats, max((s["b"] for s in shots), default=0))
-    stops = say(answers(data, max(0.0, on(start)) if beats else 0.0, on(release) if release is not None else None, hand,
-                     ask, None if there is None else on(there), None if until is None else on(until), [on(c) for c in cuts], [(s["a"], s["b"]) for s in shots], thing) + reactions(data, shots), ask is not None)
+    data = capture(cid, kind, os.path.join(work, name + ".json"), strip, cells(max(0.0, first), last, must, L["cells"] + 2 * len(shots)), beats, max((s["b"] for s in shots), default=0), first_hit)
+    fights = blows(form_rows, on) if form_rows else []
+    data["own_hit"] = bool(fights)
+    if first_hit or clock and clock.by_body:
+        data.update(main=on(0), form=lambda t: min(range(beats[0][0] - 240, beats[-1][1] + 480), key=lambda f: abs(on(f) - t)))
+    away = [(s["a"], s["b"]) for s in shots]
+    spans = lambda want: [("%s | %s" % (a[0], a[1]), *(on(int(x)) for x in a[0].split(">"))) for a in form_rows["A"] if want(a)] if fights else []
+    planted, on_foot = spans(lambda a: a[6] == "planted"), spans(lambda a: a[1] in travel.ON_FOOT)
+    if fights:    # whether his hand or blade is where it should be, `fight` measures; these come first, a hero who hits air makes the rest worthless
+        ask.pop("hand", None)
+    stops = say(fight(data, fights, planted, [on(c) for c in cuts], away, on_foot, form_rows) + answers(data, max(0.0, on(start)) if beats else 0.0, on(release) if release is not None else None, hand,
+                     ask, None if there is None else on(there), None if until is None else on(until), [on(c) for c in cuts], away, thing) + reactions(data, shots), ask is not None)
     print("PICTURE %s  (look: is the gesture, the face, the flight and the hit clear, as one calm move?)" % strip)
     if stops:
-        print("NOT PASSED  %s: %d answers say the idea of the move is not seen. Do the FIX lines above in the form, then form, plan, try, keep, wire and watch again. A NOTE is no reason to change anything." % (name, stops))
+        print("NOT PASSED  %s: %d answers say the idea of the move is not seen. Do the first FIX line above: change only the row it names. For an M or F row then run form, wire, watch; for any other row form, plan, try, keep, wire, watch. A NOTE is no reason to change anything." % (name, stops))
         return 1
     print("PASS  %s in the battle" % name if ask is not None else "WATCHED  %s: it has no form, so nobody can say what must be seen" % name)
     return 0

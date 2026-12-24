@@ -57,6 +57,10 @@ Re-run with `python3 -I tools/make_placeholder_sounds.py` from the repo root. So
 
 Same export and file rules as Welt's below. In `<hero>/voice/`, named `Ev_vo_avatar_<event>_<hero>_NN.wav`: `atk_cast` (basic attack), `skill_cast01` (light and heavy move), `ultra_skill_cast` (ultimate), `hit_light` and `hit_heavy` (being hit), `die` (defeat). Half of each event's sounds in the pack are silent; only the audible ones are kept.
 
+## Alice's voice (spoken by a voice model on this PC, made 2026-12-24)
+
+NOT from the game: a free voice model listened to clips of her Genshin Impact voice and spoke our own lines with it. In `alice/voice/`, one file per line, mono 16-bit WAV. The list of lines, the mood of each and where it plays: `pipeline/alice/voice/lines.md`. Make them again, or add one: `tools/voice/voice.sh`, skill `voice-lines`. How far her mouth opens during each file: `content/audio/mouth/alice.tres`.
+
 ## Welt voice and enemy sounds (from Honkai: Star Rail, exported 2026-12-18; wired through content/audio/audio.tres and the skins)
 
 All mono 16-bit WAV, named `<Wwise event name>_NN.wav` (the numbers are the resolver's, so there are gaps). Event names and when each animation fires them come from TurnBasedGameData commit `957e082a`, files `Config/ConfigAnimEvents/.../*_Audio_AnimEvent.json` and `Config/ConfigAbility/Monster/*_Ability.json`.

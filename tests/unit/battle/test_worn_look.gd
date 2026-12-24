@@ -93,6 +93,33 @@ func test_soot_and_hat_are_on_alice_and_off_again() -> void:
 	assert_float(await _askew(alice)).is_equal_approx(straight, 1.0)
 
 
+func test_a_hero_whose_skin_names_nothing_wears_nothing() -> void:
+	var welt: CombatantView = VIEW_SCENE.instantiate()
+	welt.auto_tick = false
+	add_child(welt)
+	auto_free(welt)
+	welt.setup(Combatant.from_character(load("res://content/characters/welt.tres"), 0), load(CONFIG_PATH))
+	for look: StringName in [&"soot", &"crooked_hat"]:
+		assert_bool(welt.wear(look, TIMES)).is_false()
+	await _run(welt, STEP * 2)
+	assert_array(_sooty(welt)).is_empty()
+	welt.end_body_cues()
+
+
+func test_the_names_come_from_the_skin() -> void:
+	var alice := _alice()
+	var skin: SkinData = alice._skin
+	assert_array(skin.soot_meshes).contains([&"Face"])
+	assert_bool(alice.wear(&"soot", TIMES)).is_true()
+	assert_bool(alice.wear(&"crooked_hat", TIMES)).is_true()
+	alice._skin = skin.duplicate()
+	alice._skin.soot_meshes = [] as Array[StringName]
+	alice._skin.hat_bones = [] as Array[StringName]
+	assert_bool(alice.wear(&"soot", TIMES)).is_false()
+	assert_bool(alice.wear(&"crooked_hat", TIMES)).is_false()
+	alice._skin = skin
+
+
 func test_nothing_stays_after_the_move_or_a_new_place() -> void:
 	var long := Vector3(TIMES.x, 60.0, TIMES.z)
 	for ends: String in ["the move ends", "a new place"]:

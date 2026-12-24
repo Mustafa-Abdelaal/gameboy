@@ -12,6 +12,9 @@ extends Resource
 @export var contact_frame: int
 ## Frames between two hits when the clip has no hit marks.
 @export var fallback_hit_gap_frames: int
+## One clip holds the whole move: a later hit does not start it again. Without it a clip that has no hit marks
+## plays again for every hit (a gun's next shot). tools/anim/wire_move.py writes it.
+@export var one_clip: bool
 ## A party ultimate's way to play: first the opening (every MOVE cue, at its frame before the contact),
 ## then each damage event from start to end before the next one begins. A blow lands when the dash or the
 ## blow before it is over, so the clip's hit marks and `fallback_hit_gap_frames` are not used, and
@@ -144,8 +147,11 @@ func _validate_bodies(out: PackedStringArray) -> void:
 			out.append("%s: 'frames' must not be negative" % where)
 		match cue.kind:
 			&"path":
-				for problem in BodyPath.parse(cue.path).problems:
+				var way := BodyPath.parse(cue.path)
+				for problem in way.problems:
 					out.append("%s: %s" % [where, problem])
+				if way.planned_gap > 0.0 and cue.who != TimelineCue.Who.ACTOR:
+					out.append("%s: a 'for' line belongs to the attacker's own path (who = ACTOR)" % where)
 			&"camera_move":
 				var problems := PackedStringArray()
 				CameraMove.times_of(cue.path, problems)
@@ -174,8 +180,8 @@ func _validate_bodies(out: PackedStringArray) -> void:
 				_validate_set(cue, where, out)
 			&"impact":
 				drawings += 1
-				if cue.frame != 0 or cue.scope != TimelineCue.Scope.FIRST_HIT or hits_in_turn or cue.frames <= 0:
-					out.append("%s: the impact drawing is a normal move's first hit: frame 0, scope FIRST_HIT, 'frames' above 0, not in a timeline with hits_in_turn (an ultimate uses finisher)" % where)
+				if cue.frame != 0 or not cue.scope in [TimelineCue.Scope.FIRST_HIT, TimelineCue.Scope.LAST_HIT] or hits_in_turn or cue.frames <= 0:
+					out.append("%s: the impact drawing is a normal move's first or last hit: frame 0, scope FIRST_HIT or LAST_HIT, 'frames' above 0, not in a timeline with hits_in_turn (an ultimate uses finisher)" % where)
 			&"light", &"dim":
 				var problems := PackedStringArray()
 				StageCueConfig.times_of(cue.path, problems)

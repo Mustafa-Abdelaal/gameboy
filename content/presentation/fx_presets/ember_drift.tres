@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/paper_bit.png" id="paper_bit"]
+
+[sub_resource type="Resource" id="embers"]
+script = ExtResource("ramp")
+name = &"embers"
+kind = 3
+texture = ExtResource("mote")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 2
+bit_size_min = 0.3
+delay = 0.08
+life = 1.55
+spark_count = 72
+spark_size = 0.115
+spark_speed = 1.6
+spark_speed_min_share = 0.3
+spark_spread_degrees = 70
+spark_emit_radius = 1.3
+spark_gravity = -0.5
+spark_damping_min_share = 0.3
+spark_damping_max_share = 0.7
+sway = 0.55
+sway_turns = 1.4
+twinkles = 3
+spark_explosiveness = 0.8
+random_roll = true
+bit_tumble = 200
+offset = Vector3(0, 0.5, 0)
+additive = false
+
+[sub_resource type="Resource" id="flakes"]
+script = ExtResource("ramp")
+name = &"flakes"
+kind = 3
+texture = ExtResource("mote")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 2
+bit_size_min = 0.35
+delay = 0
+life = 1.3
+spark_count = 16
+spark_size = 0.2
+spark_speed = 2.4
+spark_spread_degrees = 50
+spark_emit_radius = 0.9
+spark_gravity = -0.3
+spark_damping_min_share = 0.4
+spark_damping_max_share = 0.8
+sway = 0.4
+spark_explosiveness = 0.8
+random_roll = true
+bit_tumble = 260
+offset = Vector3(0, 0.4, 0)
+additive = false
+
+[sub_resource type="Resource" id="ash"]
+script = ExtResource("ramp")
+name = &"ash"
+kind = 3
+texture = ExtResource("paper_bit")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 1
+bit_size_min = 0.35
+delay = 0.15
+life = 1.35
+spark_count = 18
+spark_size = 0.09
+spark_speed = 1.5
+spark_spread_degrees = 80
+spark_emit_radius = 1.4
+spark_gravity = -0.2
+spark_damping_min_share = 0.3
+spark_damping_max_share = 0.7
+sway = 0.7
+spark_explosiveness = 0.75
+random_roll = true
+bit_tumble = 320
+offset = Vector3(0, 0.7, 0)
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+tone_gain = Vector3(0.05, 0.12, 0.2)
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"ember_drift"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("embers"), SubResource("flakes"), SubResource("ash")])
+
+[resource]
+script = ExtResource("preset")
+id = &"ember_drift"
+use_for = "Embers that ride the hot air: small ones wander and flicker, a few big flakes glow, dark ash between them. The last thing to die after a fire or a blast."
+look = SubResource("the_look")
+place = 1
+lead_frames = 0
+fly_frames = 0
+stays = true

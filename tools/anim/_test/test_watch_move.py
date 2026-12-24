@@ -210,7 +210,8 @@ class Watch(unittest.TestCase):
     def test_only_what_carries_the_idea_forbids_a_pass(self):
         no = lambda key: dict(key=key, question="q", ok=False, why="w", fix="f", row="")
         with contextlib.redirect_stdout(io.StringIO()):
-            for key in ("face", "size", "mouth", "hand", "flight", "opens", "enemy", "middle", "shot_front", "shot_thing"):
+            for key in ("face", "size", "mouth", "hand", "flight", "opens", "enemy", "middle", "shot_front", "shot_thing",
+                        "reach", "touch", "hero_in", "run_in", "slide", "back"):
                 self.assertEqual(wm.say([no(key)]), 1, key)
             for key in ("side", "jump", "home", "hero_cut", "head_cut"):
                 self.assertEqual(wm.say([no(key)]), 0, key)
@@ -222,6 +223,7 @@ class Watch(unittest.TestCase):
         self.assertEqual(wm.meant_cuts([face, follow, back], [face, follow]), [-90, -20, 30])
         follow[3] = "pans with the orb"
         self.assertEqual(wm.meant_cuts([face, follow, back], [face]), [-90])
+        self.assertEqual(wm.meant_cuts([face, follow, back], [face], [(28, 34)]), [-90, 30])    # nobody sees him go home
 
     def test_an_enemy_at_the_edge_is_a_no(self):
         side = camera((-6, 1.2, 8), (0, 1.0, 8), 40)
@@ -283,6 +285,161 @@ class Reactions(unittest.TestCase):
         self.assertFalse(self.ask(self.CLOSE, face="neutral")["shot_face"])
         self.assertFalse(self.ask(self.CLOSE, frames=8)["shot_face"])
         self.assertFalse(wm.reactions(data([row(1, self.CLOSE)]), [dict(row="M 3", a=20, b=40, faces=[])])[0]["ok"])
+
+
+class Fight(unittest.TestCase):
+    """A hero who hits by himself: he runs to an enemy 8 m away, stands 1.2 m before it, hits at frame 10 and is home at frame 20."""
+
+    ROWS = {"C": [["0", "blade", "chest", "hit"]], "G": [["-20", "0.0", "8.0"], ["-6", "6.8", "8.0"], ["12", "6.8", "8.0"], ["20", "0.0", "8.0"]]}
+
+    def film(self, stand=6.8, tip=8.0, lead="RightHand", bare=False):
+        rows = []
+        for i in range(30):
+            at = stand * min(1, i / 7) if i < 16 else 0.0
+            r = row(i, camera((-7, 1.2, 4), (0, 1.0, 4), 70))
+            r["hero"]["feet"] = [0, 0, at]
+            feet = {"LeftFoot": (0.1, 0.1, 0), "RightFoot": (-0.1, 0.1, 0)}
+            r["hero"]["bones"] = {k: [v[0], v[1], v[2] + at] for k, v in dict(BODY, **feet).items()}
+            r["enemy"]["bones"] = {k: [v[0], v[1], 8 - v[2]] for k, v in BODY.items() if "Arm" not in k and "Hand" not in k}
+            r["hero"]["holds"] = {lead: {"grip": [0, 1.2, at + 0.5], "tip": [0, 1.2, tip if i == 10 else at + 0.6], "bare": bare}}
+            rows.append(r)
+        return dict(data(rows), end={"off": 0.0, "hidden": False, "clip": "Idle", "idle": True})
+
+    def ask(self, d, key, form=None, planted=(("-4>2 | strike", 8, 11),), more_form=None, **more):
+        hits = wm.blows(form or self.ROWS, lambda f: f / 2 + 10)
+        return next(x for x in wm.fight(d, hits, planted, form=more_form, **more) if x["key"] == key)
+
+    def test_a_good_blow_is_a_yes_everywhere(self):
+        found = wm.fight(self.film(), wm.blows(self.ROWS, lambda f: f / 2 + 10), [("-4>2 | strike", 8, 11)])
+        self.assertEqual([x["key"] for x in found if x["ok"]], ["reach", "touch", "hero_in", "run_in", "slide", "back"], found)
+
+    def test_a_thrown_thing_is_not_asked_any_of_this(self):
+        self.assertEqual(wm.blows({"C": [["0", "orb", "chest", "hit"], ["-4", "blade", "chest", "miss"]], "G": []}, float), [])
+        self.assertEqual(wm.fight(self.film(), []), [])
+
+    def test_a_blade_that_stops_short_is_a_no_with_its_metres(self):
+        got = self.ask(self.film(tip=7.3), "touch")
+        self.assertFalse(got["ok"])
+        self.assertIn("0.46 m away", got["why"])
+        self.assertTrue(self.ask(self.film(tip=7.7), "touch")["ok"])
+
+    A = [["-29>-4", "wait", "Slash 0.65-0.78"], ["-4>2", "strike", "Slash 0.78-1.02"], ["2>18", "hold", "Slash 1.02-1.09"]]
+
+    def sweeping(self, late):
+        """The blade turns 36 degrees a form frame from his right to his left and points at the enemy `late` form frames after the hit."""
+        d = self.film()
+        for r in d["rows"]:
+            at = r["hero"]["feet"][2]
+            w = math.radians(min(90, max(-90, ((r["frame"] - 10) * 2 - late) * 36)))
+            r["hero"]["holds"]["RightHand"] = {"bare": False, "grip": [0.5 * math.sin(w), 1.2, at + 0.5 * math.cos(w)], "tip": [1.2 * math.sin(w), 1.2, at + 1.2 * math.cos(w)]}
+        return d
+
+    def test_a_blade_that_comes_too_late_says_which_seconds_of_the_clip_to_write(self):
+        self.assertTrue(self.ask(self.sweeping(0), "touch", form={"A": self.A} | self.ROWS)["ok"])
+        # the pictures beside the hit count too, so only a blow that is later than one picture is a no
+        got = self.ask(self.sweeping(4), "touch", more_form={"A": self.A})
+        self.assertFalse(got["ok"])
+        self.assertIn("gets there 4 frames later", got["why"])
+        self.assertIn("A | -4>2 | strike write `Slash 0.94-1.18`", got["fix"])
+        self.assertIn("before it wait `Slash 0.65-0.94`", got["fix"])
+        self.assertIn("after it hold `Slash 1.18-1.25`", got["fix"])
+
+    def test_a_blade_that_is_too_far_at_every_moment_asks_for_the_place(self):
+        d = self.sweeping(0)
+        for r in d["rows"]:
+            r["enemy"]["bones"] = {k: [v[0], v[1], v[2] + 1] for k, v in r["enemy"]["bones"].items()}
+        self.assertIn("m closer in the G row", self.ask(d, "touch")["fix"])
+
+    def test_two_flat_feet_that_move_are_a_glide(self):
+        run = (("-20>-6 | run", 0, 7),)
+        got = self.ask(self.film(), "glide", on_foot=run)
+        self.assertFalse(got["ok"])
+        self.assertIn("run row go on", got["fix"])
+        stepping = self.film()
+        for r in stepping["rows"]:    # one foot is always up
+            r["hero"]["bones"]["LeftFoot" if r["frame"] % 2 else "RightFoot"][1] += 0.3
+        self.assertTrue(self.ask(stepping, "glide", on_foot=run)["ok"])
+        self.assertEqual(self.ask(self.film(), "glide")["skip"], "NOT ASKED")
+
+    def test_the_picture_beside_the_hit_counts_but_no_other(self):
+        d = self.film()
+        for h, good in ((9.0, True), (12.0, False)):
+            d["contact"] = h
+            hits = [dict(row="", frame=0, at=h, lead="blade", target="chest", planned=1.2)]
+            self.assertEqual(next(x for x in wm.fight(d, hits) if x["key"] == "touch")["ok"], good, h)
+
+    def test_a_hero_who_stands_too_far_does_not_reach(self):
+        got = self.ask(self.film(stand=5.0), "reach")
+        self.assertFalse(got["ok"])
+        self.assertIn("3.0 m before the enemy", got["why"])
+
+    def test_what_cannot_be_measured_is_never_a_pass(self):
+        cases = {"no blade in his hand": (self.film(bare=True), "touch"), "no end": (dict(self.film(), end=None), "back")}
+        film = self.film()
+        film["rows"] = film["rows"][:7]
+        cases["the film stopped early"] = (film, "reach")
+        boneless = self.film()
+        for r in boneless["rows"]:
+            r["enemy"]["bones"] = {}
+        cases["an enemy without bones"] = (boneless, "touch")
+        for name, (d, key) in cases.items():
+            got = self.ask(d, key)
+            self.assertIsNone(got["ok"], name)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(wm.say([got]), 1, name)
+            self.assertIn("CANNOT SAY", out.getvalue())
+            self.assertIn("Do this", out.getvalue())
+
+    def test_a_cut_from_behind_the_enemy_is_not_asked_to_touch(self):
+        form = dict(self.ROWS, G=[["-20", "0.0", "8.0"], ["-6", "10.0", "8.0"], ["12", "10.0", "8.0"]])
+        got = self.ask(self.film(stand=10.0), "touch", form)
+        self.assertEqual(got["skip"], "NOT ASKED")
+        self.assertTrue(self.ask(self.film(stand=10.0), "reach", form)["ok"])
+        self.assertFalse(self.ask(self.film(stand=6.0), "reach", form)["ok"])
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(wm.say([got]), 0)
+
+    def test_a_kick_and_a_punch_are_measured_on_their_own_limb(self):
+        for lead, limb in (("R_foot", "RightFoot"), ("L_hand", "LeftHand")):
+            form = dict(self.ROWS, C=[["0", lead, "chest", "hit"]])
+            self.assertTrue(self.ask(self.film(lead=limb, bare=True), "touch", form)["ok"], lead)
+            self.assertIsNone(self.ask(self.film(lead="Tail", bare=True), "touch", form)["ok"], lead)
+
+    def test_a_blow_on_the_floor_is_measured_to_the_floor(self):
+        form = dict(self.ROWS, C=[["0", "blade", "floor", "hit"]])
+        d = self.film()
+        self.assertFalse(self.ask(d, "touch", form)["ok"])
+        d["rows"][10]["hero"]["holds"]["RightHand"]["tip"] = [0, 0.1, 7.5]
+        self.assertTrue(self.ask(d, "touch", form)["ok"])
+
+    def test_a_hero_outside_the_picture_is_a_no(self):
+        d = self.film()
+        for r in d["rows"][:12]:
+            r["camera"] = camera((-7, 1.2, 14), (0, 1.0, 14), 40)
+        self.assertFalse(self.ask(d, "hero_in")["ok"])
+        self.assertFalse(self.ask(d, "run_in")["ok"])
+        self.assertEqual(self.ask(d, "hero_in", away=[(8, 12)])["skip"], "NOT ASKED")
+
+    def test_sliding_feet_are_a_no(self):
+        d = self.film()
+        for i in (9, 10, 11):
+            for foot in ("LeftFoot", "RightFoot"):
+                d["rows"][i]["hero"]["bones"][foot][2] += 0.1 * (i - 8)
+        got = self.ask(d, "slide")
+        self.assertFalse(got["ok"], got)
+        self.assertIn("-4>2 | strike", got["row"])
+
+    def test_not_home_hidden_or_still_in_the_blow_is_a_no(self):
+        for change in ({"off": 1.0}, {"hidden": True}, {"idle": False}):
+            d = self.film()
+            d["end"].update(change)
+            self.assertFalse(self.ask(d, "back")["ok"], change)
+
+    def test_the_frames_of_the_form_are_counted_from_its_main_hit(self):
+        d = dict(self.film(), form=lambda f: round((f - 20) * 2), main=20)
+        self.assertEqual(wm.form_frames(d)(20), 0)
+        self.assertEqual(wm.form_frames(self.film())(20), 20)
 
 
 if __name__ == "__main__":

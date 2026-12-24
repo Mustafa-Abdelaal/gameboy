@@ -2,7 +2,7 @@ extends SceneTree
 ## The Godot half of tools/anim/move.sh (don't run it by hand).
 ## --mode=make: builds one move clip from parts into a SCRATCH library and measures it.
 ##   --model=res://x.tscn --spec=res://<scratch>/spec.json --out=res://<scratch>/x.res
-##   spec: {"name", "loop"?, "blend", "parts": [{"clip", "lib", "from"?, "to"?, "speed"?, "hold"?, "blend"?, "swap"?, "drift"?, "real"?, "legs"?, "legs_lib"?, "arms"?, "arms_lib"?, "arms_sway"?, "wave"?, "weapons"?, "at_home"?}], "drift_speed", "flow"?}
+##   spec: {"name", "loop"?, "blend", "parts": [{"clip", "lib", "from"?, "to"?, "speed"?, "hold"?, "blend"?, "swap"?, "drift"?, "real"?, "legs"?, "legs_lib"?, "arms"?, "arms_lib"?, "arms_sway"?, "arms_keys"?, "wave"?, "weapons"?, "at_home"?}], "drift_speed", "flow"?}
 ##   One part with no from/to/speed/hold is copied as it is. Otherwise the parts are played one after
 ##   another, "blend" seconds of smooth cross-fade between them, sword states taken from every part.
 ##   drift: during "hold" the clip goes on very slowly instead of standing dead still.
@@ -208,7 +208,7 @@ func _make() -> int:
 				return 1
 			_stand_like(anim, stance.get_animation(String(p["legs"])))
 		if p.has("arms"):
-			_arms_of(anim, (load(String(p["arms_lib"])) as AnimationLibrary).get_animation(String(p["arms"])), float(p.get("arms_sway", 0.0)))
+			_arms_of(anim, (load(String(p["arms_lib"])) as AnimationLibrary).get_animation(String(p["arms"])), float(p.get("arms_sway", 0.0)), p.get("arms_keys", []))
 		if bool(p.get("floor", false)):
 			_ground(anim)
 		var stands := String(p.get("legs", p["clip"]))    # parts with the same name here share their footprints
@@ -250,8 +250,9 @@ func _make() -> int:
 	return 0 if save == OK else 2
 
 
-## The arms and fingers of `pose` on the body of `anim`, with `sway` (0 to 1) of the swing the clip gave them.
-func _arms_of(anim: Animation, pose: Animation, sway: float) -> void:
+## The arms and fingers of `pose` on the body of `anim`, with `sway` (0 to 1) of the swing the clip gave them. `keys`: what the recipe
+## writes ("R_UpperArm", "R_hand_shape"); an arm or a hand it does not write goes on as the clip moves it.
+func _arms_of(anim: Animation, pose: Animation, sway: float, keys: Array) -> void:
 	var rot := Animation.TYPE_ROTATION_3D
 	var steps := int(round(anim.length / STEP)) + 1
 	for i in skel.get_bone_count():
@@ -261,6 +262,13 @@ func _arms_of(anim: Animation, pose: Animation, sway: float) -> void:
 		var path := _path(i)
 		var track := pose.find_track(path, rot)
 		if above < 0 or track < 0:
+			continue
+		var side := "R" if above == dumped["RightUpperArm"] else "L"
+		var hand: int = dumped["RightHand" if side == "R" else "LeftHand"]
+		var finger := skel.get_bone_parent(i)
+		while finger >= 0 and finger != hand:
+			finger = skel.get_bone_parent(finger)
+		if not keys.has(side + ("_hand_shape" if finger >= 0 else "_UpperArm")):
 			continue
 		var own := anim.find_track(path, rot)
 		var turns: Array[Quaternion] = []

@@ -8,6 +8,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 sys.path[:0] = [os.path.join(REPO, "tools", "ult"), os.path.join(REPO, "tools", "anim")]
@@ -94,6 +95,7 @@ class CardCheck(unittest.TestCase):
     def test_after_a_charge_comes_silence_and_then_force_in_steps(self):
         self.assertTrue(any("no silence" in x for x in faults(swap("charge -150>-58, held -58>-40", "charge -150>-40"))))
         self.assertTrue(any("in the silence" in x for x in faults(swap("N | -62 |", "N | -50 |"))))
+        self.assertFalse(any("in the silence" in x for x in faults(swap("N | -62 | layer_lattice_suck", "N | -50 | saber_vo_attack"))))    # one spoken word may stand there
         self.assertTrue(any("steps" in x for x in faults(swap("press 0>8, tear 8>28, blast 28>106", "press 0>8, blast 8>106"))))
 
     def test_a_part_of_the_set_can_be_the_thing_that_hits(self):
@@ -237,6 +239,13 @@ class Wire(unittest.TestCase):
         self.assertIn('at = "contact+28"', blast)
         self.assertIn("most_frames = 60", blast)
 
+    def test_an_effect_can_be_put_somewhere_else(self):
+        row = "V | 28>88 | mega_blast, crimson, XXL |"
+        quiet(ult.do_wire, swap(row, "V | 28>88 | mega_blast, crimson, XXL, on hero at 1,0.5,-2 |"), False)
+        with open(os.path.join(self.root, "content/presentation/fx_schedules/alice_ultimate.tres"), encoding="utf-8") as f:
+            blast = f.read().split('preset = &"mega_blast"')[1].split("[")[0]
+        self.assertIn('on = &"hero"\noffset = Vector3(1, 0.5, -2)', blast)
+
     def test_looks_at_one_thing_become_one_long_look(self):
         quiet(ult.do_wire, ult.Card("alice", CARD), False)
         with open(os.path.join(self.root, "content/presentation/timelines/alice_ultimate.tres"), encoding="utf-8") as f:
@@ -288,6 +297,61 @@ class Blow(unittest.TestCase):
         said = {x[0].split("(")[1].split(">")[0]: x[1] for x in watch_ult.clear_pictures(card, shots, [[.06] * 144] * 660, -510)}
         self.assertFalse(said["-232"])   # the whole book
         self.assertTrue(said["-58"])     # the silence before the fall
+
+
+class Sizes(unittest.TestCase):
+    def card(self, word):
+        row = next(x for x in TEXT.splitlines() if re.match(r"V \|", x))
+        fields = row.split(" | ")
+        words = [w for w in fields[2].split() if not re.fullmatch(r"X*[SML]", w)]
+        fields[2] = " ".join(words + [word])
+        return swap(row, " | ".join(fields))
+
+    def test_the_biggest_size_is_not_made_medium(self):
+        self.assertIn("XXL", [e["size"] for e in ult.build(self.card("XXL"))["entries"]])
+
+    def test_an_unknown_size_is_a_fault_that_names_the_sizes(self):
+        for word in ("XXXL", "XS", "xl"):
+            found = [x for x in faults(self.card(word)) if "no size '%s'" % word in x]
+            self.assertTrue(found and "XXL" in found[0], word)
+
+    def test_an_unknown_palette_is_a_fault_that_names_the_palettes(self):
+        found = [x for x in faults(self.card("purple")) if "no palette 'purple'" in x]
+        self.assertTrue(found and "crimson" in found[0])
+
+    def test_a_direction_up_left_is_kept(self):
+        self.assertIn("up_left", [e["direction"] for e in ult.build(self.card("up_left"))["entries"]])
+
+
+class PartOfTheFilm(unittest.TestCase):
+    def test_crushed_and_left_lying_asks_no_question_about_a_throw(self):
+        card = ult.Card("alice", CARD, re.sub(r"(?m)^(E \|[^|]*\| )(fly|launch|tumble) ", r"\1lie ", TEXT))
+        self.assertTrue([r for r in card.rows["E"] if r[1] == "crushed"])
+        said = [x[0] for x in watch_ult.after_the_hit(card, Blow().rows(hidden=True), [[.1] * 144] * 73, 5, 1.95, 16 / 9)]
+        self.assertNotIn("the throw can be seen", said)
+
+    def watched(self, some, red_ok=True):
+        card = ult.Card("alice", CARD)
+        said = [("safe for eyes: flashes", True, "", ""), ("safe for eyes: strong red", red_ok, "", ""), ("no errors in the game", True, "", "")]
+        with mock.patch.object(watch_ult, "answers", return_value=said), mock.patch.object(watch_ult, "capture", return_value={"rows": []}), \
+                mock.patch.object(watch_ult.move, "check_memory"):
+            return quiet(watch_ult.watch, card, None, some)
+
+    def test_some_shots_say_so_and_answer_nothing_about_flashes(self):
+        code, said = self.watched("4,3")
+        self.assertEqual(code, 0)
+        self.assertIn("PASS for shots 3,4 only, film everything once at the end", said)
+        self.assertNotIn("every answer", said)
+        self.assertNotIn("yes  safe for eyes", said)
+        self.assertIn("safe for eyes: flashes (not asked: only a whole film can tell)", said)
+
+    def test_red_that_was_seen_in_some_shots_is_still_told(self):
+        self.assertEqual(self.watched("3", red_ok=False)[0], 1)
+
+    def test_a_whole_film_answers_everything(self):
+        said = self.watched(None)[1]
+        self.assertIn("yes  safe for eyes: flashes", said)
+        self.assertIn("PASS  every answer is yes", said)
 
 
 class Flashes(unittest.TestCase):

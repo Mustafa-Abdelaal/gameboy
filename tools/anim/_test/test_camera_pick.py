@@ -27,7 +27,7 @@ class Pick(unittest.TestCase):
     def test_alices_three_moves(self):
         got = camera_pick.pick("heavy", True, self.form("Heavy"))
         self.assertEqual((got["name"], got["frame"], got["times"]), ("heavy_low_blast", -71, ["release 59", "hit 71", "home 89"]))
-        for name, shots in (("Basic", [("face_front", -46, "there 0"), ("flight_follow", -11, "there 9")]),
+        for name, shots in (("Basic", [("face_front", -46, "there 0"), ("flight_follow", -11, "there 0")]),
                             ("Light", [("face_front", -59, "there 0"), ("flight_follow", -30, "there 12")])):
             got = camera_pick.pick(name.lower(), True, self.form(name))    # her face, then behind the thing that flies; no face after the hit
             self.assertIsNone(got["name"])
@@ -55,6 +55,27 @@ class Pick(unittest.TestCase):
         got = camera_pick.pick("light", False, rows(["-30>-8 | hand | push | - | -", "20>40 | neutral | return | - | -"], PUNCH,
                                                     [["-30>-12", "windup"], ["-12>0", "strike"], ["0>20", "home"]]))
         self.assertEqual((got["name"], got["frame"], got["times"]), ("strike_side", -15, ["release 9", "hit 15", "home 25"]))
+
+    RUN = [["-100", "0", "11.5"], ["-40", "10.2", "11.5"], ["0", "10.2", "11.5"], ["20", "0", "11.5"]]
+
+    def test_a_hero_who_runs_to_the_enemy_has_the_camera_beside_him(self):
+        for shot, name in (("target | follow", "run_side"), ("low_wide | follow", "run_side_low")):
+            r = rows(["-90>-20 | %s | - | -" % shot, "20>40 | neutral | return | - | -"], PUNCH, [["-12>0", "strike"]])
+            self.assertTrue(camera_pick.pick("heavy", False, r)["name"].startswith("strike_side"))    # he stands: the old view
+            got = camera_pick.pick("heavy", False, dict(r, G=self.RUN))
+            self.assertEqual((got["name"], got["frame"], got["times"]), (name, -45, ["there 15", "release 39", "hit 45", "home 55"]))
+        near = [["-100", "9", "11.5"], ["-40", "10.2", "11.5"]]
+        self.assertEqual(camera_pick.pick("heavy", False, dict(r, G=near))["name"], "strike_side_heavy")
+        short = rows(["-10>0 | target | follow | - | -"], PUNCH)
+        self.assertEqual(camera_pick.pick("heavy", False, dict(short, G=self.RUN))["times"], ["there 2", "hit 5"])
+
+    def test_a_hero_behind_the_enemy_is_seen_from_there(self):
+        r = rows(["-44>34 | target | cut | still | he kneels in front, facing us"], PUNCH)
+        behind = [["-60", "0", "11.5"], ["-50", "13.4", "11.5"]]
+        self.assertEqual([s["name"] for s in camera_pick.pick("light", False, dict(r, G=behind))["shots"]], ["past_foe"])
+        self.assertEqual([s["name"] for s in camera_pick.pick("light", False, dict(r, G=self.RUN))["shots"]], ["flight_follow"])
+        moving = rows(["-90>-20 | target | follow | - | -"], PUNCH)
+        self.assertEqual(camera_pick.pick("light", False, dict(moving, G=behind))["name"], "strike_side")    # nobody runs along past the enemy
 
     def test_no_camera_rows_no_camera_move(self):
         self.assertIsNone(camera_pick.pick("basic", True, rows(["8>40 | neutral | return | - | -"]))["name"])

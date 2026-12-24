@@ -1,55 +1,70 @@
 # Move form: Gintoki_Light_VanishCut
 
-Frames are 60 a second and frame 0 is the main hit. Words from the owner: "a sword hero vanishes and appears behind the enemy, already cut". Started from `docs/animation/examples/Unsheathe_Vanish_Cut.form.md`.
+Frames are 60 a second and frame 0 is the first cut. Words from the owner: "a sword hero vanishes and appears behind the enemy, already cut".
+Brought to today's rules on 2026-12-24: three cuts instead of one (they open one after the other while he stands still, the last one biggest), the real distance in battle (11.5 m), his face at the start, idle again half a second after the last cut.
+He no longer puts the sword away in the picture: that alone takes half a second, and a light has to be over quickly. The sword is back in its sheath when he shows up in his place.
 
 ```form
 MOVE: Gintoki_Light_VanishCut
 HERO: gintoki (steel sword and its sheath at the left hip)
 KIND: light
 TARGET: one enemy
-SENTENCE: He pushes out a finger of blade and tips forward; the next moment he stands behind the enemy with the sword out, the enemy is cut, he sheathes and blinks home.
+SENTENCE: He pushes a finger of blade out with a bored face, sinks low and is gone; now he is behind the enemy in a long low lunge, sword out, back to it, and for half a second nothing happens; then three cuts open on the enemy, one after the other.
 FEEL: calm, then sharp
-REFERENCE: samurai quick-draw duel, one cut, a pause before the wound shows; the earlier example form
-MUST_READ_AS: a finger of blade shows before he goes; he was in front, now he is behind, sword out; the enemy is cut without seeing it happen
-MUST_NOT: a full draw before he vanishes; a visible run; the hero turning to look back
-WEAPON: katana: sheathed at hip > finger out (-74) > drawn (-38) > sheathed (+52); bokuto stays at the hip
+REFERENCE: samurai quick-draw duel: a pause before the wound shows; from memory
+MUST_READ_AS: a finger of blade shows and he sinks low, then he is gone; he is behind the enemy, sword out, back to it, and nothing happens for half a second; three cuts open by themselves, the last one biggest
+MUST_NOT: a full draw before he vanishes; a visible run; the hero turning to look back; a face shot after the cuts
+WEAPON: katana: sheathed at hip > finger out (-86) > drawn (-44) > sheathed at hip (34); bokuto stays at the hip
 COLOUR: white-blue, one colour
-A | -112>-104 | ready   | none   | none    | upright | none   | planted | ease  | stands side-on, left hand on the sheath |
-A | -104>-74 | draw    | R_hand | forward | bent    | slight | planted | ease  | left thumb and right hand push the hilt out 0.06 m, only a finger of blade shows | HSR_Draw_Stand 0.40-0.90
-A | -74>-62 | gather  | body   | down_forward | deep | lean  | planted | build | sinks low, chest forward, eyes on the enemy, right hand on the grip | HSR_Saber_LowReady 0.00-0.18
-A | -62>-44 | wait    | none   | none    | deep    | lean   | planted | drift | perfectly still in the coiled pose |
-A | -44>-36 | strike  | body   | forward | deep    | deep   | step_R  | burst | front knee drives, body tips far forward as the blade starts out | HSR_Follow_LongLunge 1.30-1.44
-A | -36>-30 | vanish  | blade  | forward | deep    | deep   | hidden  | even  | not seen |
-A | -30>-22  | land    | blade  | forward | deep    | lean   | slide   | brake | behind the enemy, back to it, already in the end pose, slides the last 0.4 m | HSR_Follow_LongLunge 1.77-1.90
-A | -22>22   | hold    | blade  | forward | deep    | lean   | planted | drift | long low lunge, sword arm straight, back to the enemy, face calm; for half a second nothing happens, then the cut opens |
-A | 22>52   | sheathe | R_hand | back    | bent    | slight | planted | ease  | rises and slides the blade slowly home, the click on the last frame | Mix_Sheathe 0.90-1.45
-A | 52>58   | vanish  | body   | back    | upright | none   | hidden  | even  | not seen |
-A | 58>80   | settle  | body   | none    | upright | none   | planted | ease  | stands at his place, hands loose |
-E | -112>-60 | stand   | in its idle
-E | -60>-40  | notice  | head turns to him, guard comes up a little
-E | -40>0    | unaware | frozen in the guard pose, looking at the empty spot
-E | 0>24    | jolt    | chest thrown back as the cut opens
-E | 24>62   | stagger | folds over the cut, one knee drops
-E | 62>80   | recover | stands up
-C | 0 | blade | chest | hit | 0.00 | L2 | - | slash_arc (missing), one straight line 2.4 m through the enemy | quiet, then a cut and a low boom
-G | -112 | 0.0 | 6.3 | 0.0 | 0.0
-G | -44 | 0.0 | 6.3 | 0.0 | 0.0
-G | -36 | 0.5 | 6.3 | 0.0 | 0.0
-G | -30 | 7.6 | 6.3 | 0.0 | 0.0
-G | -22  | 8.0 | 6.3 | 0.0 | 0.0
-G | 0   | 8.0 | 6.3 | 0.0 | 0.0
-G | 24  | 8.0 | 6.5 | 0.0 | 0.0
-G | 52  | 8.0 | 6.5 | 0.0 | 0.0
-G | 58  | 0.0 | 6.5 | 0.0 | 0.0
-G | 80  | 0.0 | 6.3 | 0.0 | 0.0
-F | -112>-44 | neutral | target | chin down
-F | -30>52  | cold    | down   | back to the enemy, level
-F | 58>80   | neutral | target | relaxed
-V | -88>-74 | glint light S | CORE | the finger of blade at the hip | 0.2 m
-V | -38>-26 | dash_lines light L (missing) | CORE | a straight line through the enemy | 2.5 m
-V | -30>-14   | dust_puff light S | SMOKE | at his sliding feet | 0.6 m
-V | 0>16    | hit_burst light M across_rl | CORE | target's chest | 1.2 m, one clean line
-M | -104>-66 | hand | push   | slow onto the hilt | his hands and the finger of blade
-M | 24>72   | neutral | return | smooth       | battle view
-D | -30>-4  | coat and hair | trails him, then one swing
+A | -122>-116 | ready   | none   | none         | upright | none   | planted | ease  | stands side-on, left hand on the sheath, right hand hangs loose | Mix_Idle 0.00-0.10
+A | -116>-86  | draw    | R_hand | forward      | bent    | slight | planted | ease  | left thumb and right hand push the hilt out 0.06 m, only a finger of blade shows | HSR_Draw_Stand 0.40-0.90
+A | -86>-70   | gather  | body   | down_forward | deep    | lean   | planted | build | sinks low, chest forward, eyes on the enemy, right hand on the grip, left hand on the sheath | HSR_Saber_LowReady 0.00-0.18
+A | -70>-52   | wait    | none   | none         | deep    | lean   | planted | drift | perfectly still in the coiled pose, right hand on the grip, left hand on the sheath | HSR_Saber_LowReady 0.18-0.28
+A | -52>-44   | strike  | body   | forward      | deep    | deep   | step_R  | burst | front knee drives, body tips far forward as the blade starts out | HSR_Follow_LongLunge 1.30-1.44
+A | -44>-38   | vanish  | blade  | forward      | deep    | deep   | hidden  | even  | not seen |
+A | -38>-30  | land    | blade  | forward      | deep    | lean   | slide   | brake | behind the enemy, back to it, already in the end pose, slides the last 0.4 m, left hand on the sheath | HSR_Follow_LongLunge 1.77-1.90
+A | -30>34   | hold    | blade  | forward      | deep    | lean   | planted | drift | long low lunge, sword arm straight, back to the enemy, face calm, he doesn't look round; left hand on the sheath | HSR_Follow_LongLunge 1.90-2.28
+A | 34>38     | vanish  | body   | back         | upright | none   | hidden  | even  | not seen |
+A | 38>54     | ready   | none   | none         | upright | none   | planted | ease  | stands in his place, both hands hang loose | Mix_Idle 0.10-0.36
+E | -122>-68 | stand   | in its idle
+E | -68>-38  | notice  | head turns to him, guard comes up a little
+E | -38>0    | unaware | frozen in the guard pose, looking at the empty spot in front of it
+E | 0>11     | jolt    | shoulder jerks back as the first cut opens
+E | 11>22    | jolt    | twists the other way as the second cut opens
+E | 22>38    | skid    | chest thrown back by the big cut, feet scrape over the floor
+E | 38>54    | recover | straightens and returns to its place
+C | 0  | blade | shoulder | hit | 0.00 | L1 | 4 | one thin line, down to the right | a dry cut
+C | 11 | blade | waist    | hit | 0.00 | L1 | 4 | one thin line, up to the right   | a dry cut, higher than the first
+C | 22 | blade | chest    | hit | 0.00 | L2 | 8 | one long flat line and a burst of sparks | a deep cut with a low boom
+G | -122 | 0.0  | 11.5 | 0.0 | 0.0
+G | -52  | 0.0  | 11.5 | 0.0 | 0.0
+G | -44  | 0.6  | 11.5 | 0.0 | 0.0
+G | -38  | 13.0 | 11.5 | 0.0 | 0.0
+G | -30  | 13.4 | 11.5 | 0.0 | 0.0
+G | 22   | 13.4 | 11.5 | 0.0 | 0.0
+G | 34   | 13.4 | 11.8 | 0.0 | 0.0
+G | 38   | 0.0  | 11.8 | 0.0 | 0.0
+G | 54   | 0.0  | 11.5 | 0.0 | 0.0
+F | -122>-86 | neutral | camera | chin down a little, as if somebody woke him
+F | -86>-44  | focused | target | chin down
+F | -38>34   | cold    | down   | back to the enemy, level
+F | 38>54    | neutral | target | relaxed
+V | -98>-86 | glint light S                 | CORE  | the finger of blade at the hip      | 0.2 m
+V | -48>-28 | dash_lines light L            | CORE  | a straight line through the enemy   | 2.5 m
+V | -44>-30 | vanish_mark light M           | SMOKE | where he stood                      | 0.8 m
+V | -39>-26 | appear_mark light M           | SMOKE | at his sliding feet                | 0.6 m
+V | 0>11    | slash_arc light S down_right  | CORE  | target's shoulder                   | 1.2 m, thin
+V | 11>22   | slash_arc light S up_right    | CORE  | target's waist                      | 1.2 m, thin
+V | 22>40   | slash_arc light L across_rl   | CORE  | target's chest                      | 2.6 m, one long flat line
+V | 22>38   | hit_burst light M across_rl   | CORE  | target's chest                      | 1.2 m, clean
+M | -122>-86 | face     | cut    | still  | from the front, waist to hair: his bored face, the finger of blade at the lower edge
+M | -86>-44  | low_wide | cut    | still  | from the front, low: he sinks into the stance
+M | -44>34   | target   | cut    | still  | he kneels in front, sword out, facing us; the enemy stands frozen beyond him
+M | 34>54    | neutral  | return | smooth | battle view
+N | -50 | swing_heavy             | he leaves, a rush of air
+N | 0   | saber_layer_light_slash | the first cut
+N | 11  | saber_layer_light_slash | the second cut
+N | 22  | saber_light_hit         | the big cut
+D | -38>-14  | coat and hair | trails him, then one swing
+D | 22>38    | coat and hair | moved once by the last cut
 ```

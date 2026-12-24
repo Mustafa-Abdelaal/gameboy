@@ -1,0 +1,121 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/smoke_sheet.png" id="smoke_sheet"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/smoke_life.tres" id="smoke_life"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/streak.png" id="streak"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/flame_cloud.png" id="flame_cloud"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/pop_shrink.tres" id="pop_shrink"]
+
+[sub_resource type="Resource" id="smoke"]
+script = ExtResource("ramp")
+name = &"smoke"
+kind = 3
+texture = ExtResource("smoke_sheet")
+flipbook = Vector2i(4, 4)
+delay = 0
+life = 0.75
+spark_count = 26
+spark_size = 0.8
+bit_size_min = 0.5
+spark_speed = 0.35
+spark_spread_degrees = 180
+spark_emit_radius = 0.14
+spark_gravity = -0.3
+spark_explosiveness = 0
+size_curve = ExtResource("smoke_life")
+edge_soft = 0.1
+opacity = 0.9
+body_fade = 0.25
+bit_life_spread = 0.3
+draw_order = -3
+pull = -0.4
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+tone_gain = Vector3(0.08, 0.2, 0.4)
+additive = false
+
+[sub_resource type="Resource" id="embers"]
+script = ExtResource("ramp")
+name = &"embers"
+kind = 3
+texture = ExtResource("mote")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 2
+bit_size_min = 0.35
+delay = 0.0167
+life = 0.7
+spark_count = 34
+spark_size = 0.14
+spark_speed = 1.1
+spark_spread_degrees = 180
+spark_emit_radius = 0.25
+spark_gravity = 1.2
+sway = 0.2
+spark_explosiveness = 0
+additive = false
+
+[sub_resource type="Resource" id="lines"]
+script = ExtResource("ramp")
+name = &"lines"
+kind = 3
+texture = ExtResource("streak")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 2
+bit_size_min = 0.35
+delay = 0.0333
+life = 0.35
+spark_count = 12
+spark_size = 0.08
+bit_stretch = 7
+spark_speed = 1.6
+spark_spread_degrees = 60
+spark_emit_radius = 0.3
+spark_explosiveness = 0
+additive = false
+
+[sub_resource type="Resource" id="fire"]
+script = ExtResource("ramp")
+name = &"fire"
+kind = 3
+texture = ExtResource("flame_cloud")
+flipbook = Vector2i(4, 3)
+size_curve = ExtResource("pop_shrink")
+delay = 0
+life = 0.3
+bit_life_spread = 0.3
+spark_count = 26
+spark_size = 0.55
+bit_size_min = 0.4
+spark_speed = 0.3
+spark_spread_degrees = 180
+spark_emit_radius = 0.1
+spark_gravity = -0.3
+draw_order = -1
+spark_explosiveness = 0
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"body_trail"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("smoke"), SubResource("fire"), SubResource("embers"), SubResource("lines")])
+
+[resource]
+script = ExtResource("preset")
+id = &"body_trail"
+use_for = "What a thrown body leaves behind in the air: smoke, sparks and embers along its way. It lasts just over one second."
+look = SubResource("the_look")
+place = 4
+lead_frames = 0
+fly_frames = 0
+stays = false

@@ -35,6 +35,10 @@ A face shape (blend shape) is a stored change of the mesh, such as "left eye shu
 - Her real eyes sit behind a hole in the face skin. A shut eye must close that hole: list `eye_shut_l` / `eye_shut_r`
   (1 = shut) under `Face_Eye` next to the lid shapes, or the eyeball shows through the lid.
 
+## Speaking (since 2026-12-24)
+
+While one of the hero's own voice files plays, `FacePlayer` lays the mouth opening over the expression of the moment. Data: `FaceSet.mouth` (`FaceMouth`: which shape opens and how far, how much of the smile stays) and `content/audio/mouth/<hero>.tres` (`MouthTimings`: how open, 30 numbers a second per sound file, made from the loudness of the voice). It follows the position of the sound that is playing, so it slows down, stops and is cut off with it. Without that data the mouth stays as before. How to make it: skill `voice-lines`.
+
 ## Limits
 
 - The game has no open-mouth clip. `shout`, `hurt` and `smile` add a lower-lip drop (metres, in the json `add` lists)

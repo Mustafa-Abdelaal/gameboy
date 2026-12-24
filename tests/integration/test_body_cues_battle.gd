@@ -38,7 +38,32 @@ func test_two_moves_back_to_back_both_start_and_end_at_home(timeout := 600000) -
 		_check_settled(battle)
 
 
-## The first blow kills, so a cue on the last hit would never come: FIRST_HIT.
+## The first of two blows is the only one that comes (it killed the last enemy): the target's flight belongs to it, and
+## the hero still blinks out and in at the planned second one and comes home.
+func test_a_move_that_ends_early_still_ends_strongly_and_at_home(timeout := 600000) -> void:
+	var battle := _battle("heavy", _everything())
+	var move := _move(battle, "heavy")
+	assert_int(move.hit_count()).is_greater(1)
+	var foe := _foe(battle)
+	var events: Array[BattleEvent] = battle.sim.perform(move, battle.sim.enemies[0]).filter(func(ev: BattleEvent) -> bool:
+		return ev.type != BattleEvent.Type.DAMAGE_DEALT or ev.hit_index == 0)
+	var over := []
+	var run := func() -> void:
+		await battle._play(events)
+		over.append(true)
+	run.call()
+	var seen := {"high": 0.0, "hidden": false}
+	await _until(func() -> bool:
+		seen.high = maxf(seen.high, foe.path_offset().y)
+		seen.hidden = seen.hidden or _hero(battle).is_cue_hidden()
+		return not over.is_empty())
+	assert_bool(over.is_empty()).is_false()
+	assert_float(seen.high).is_greater(HIGH)
+	assert_bool(seen.hidden).is_true()
+	_check_settled(battle)
+
+
+## The first blow kills, and the drawn body still lands before it falls.
 func test_a_target_that_dies_lands_first(timeout := 600000) -> void:
 	var first := TimelineCue.Scope.FIRST_HIT
 	var battle := _battle("heavy", [_path(FLIGHT, 0, first), _cue(&"react", 0, first, &"launch"), _cue(&"react", 36, first, &"get_up")])
@@ -285,3 +310,126 @@ func test_the_player_can_switch_the_white_gold_flash_off() -> void:
 	battle._impact_frame(_last_blow(battle))
 	assert_bool(_is_white(battle)).is_false()
 	SaveStore.save_flashes(true)
+
+
+# --- One clip for the whole move, and a kill in the middle of it ------------------
+
+## Alice's light (one enemy, 3 hits, one clip without saved hit times), her timeline changed by `change`.
+func _alices_light(change: Callable, foes := 1) -> Node3D:
+	var room := Content.registry.encounter(&"rehearsal")
+	var before := room.enemies.duplicate()
+	_undo.append(func() -> void: room.enemies = before)
+	for i in foes - 1:
+		room.enemies.append(before[0])
+	RunSetup.rehearse_hero = &"alice"
+	var battle: Node3D = auto_free(load(BATTLE_SCENE).instantiate())
+	add_child(battle)
+	_skin = battle.sim.party[0].skin
+	_kept = _skin.timelines
+	var tl: MoveTimeline = _skin.timeline_for(&"alice_light").duplicate(true)
+	change.call(tl)
+	assert_array(Array(tl.validate())).is_empty()
+	_skin.timelines = _kept.duplicate()
+	_skin.timelines[&"alice_light"] = tl
+	Engine.time_scale = SPEED
+	return battle
+
+
+func _fire_light(battle: Node3D, events: Array[BattleEvent]) -> Array:
+	var over := []
+	var run := func() -> void:
+		await battle._play(events)
+		over.append(true)
+	run.call()
+	return over
+
+
+func _light_events(battle: Node3D) -> Array[BattleEvent]:
+	return battle.sim.perform(battle.sim.party[0].move_of_kind(MoveData.Kind.LIGHT), battle.sim.enemies[0])
+
+
+## How often the hero's own light clip jumped back while the move played.
+func _jumps_back(battle: Node3D) -> int:
+	var hero := _hero(battle)
+	var clip := _skin.move_clip(&"alice_light", 0)
+	var seen := {"last": 0.0, "back": 0, "played": false}
+	var over := _fire_light(battle, _light_events(battle))
+	await _until(func() -> bool:
+		var now := hero.clip_position(clip)
+		if not is_inf(now):
+			seen.played = true
+			if now < seen.last:
+				seen.back += 1
+			seen.last = now
+		return not over.is_empty())
+	assert_bool(over.is_empty()).is_false()
+	assert_bool(seen.played).is_true()
+	return seen.back
+
+
+## The timeline as it is shipped: hits 2 and 3 land while the one clip plays on.
+func test_later_hits_do_not_restart_a_clip_that_holds_the_whole_move(timeout := 600000) -> void:
+	var battle := _alices_light(func(_tl: MoveTimeline) -> void: pass)
+	assert_bool(Content.registry.clip_marks(&"alice", _skin.move_clip(&"alice_light", 0)).is_empty()).is_true()
+	assert_int(await _jumps_back(battle)).is_equal(0)
+
+
+func test_without_the_flag_every_later_hit_starts_the_clip_again(timeout := 600000) -> void:
+	var battle := _alices_light(func(tl: MoveTimeline) -> void: tl.one_clip = false)
+	assert_int(await _jumps_back(battle)).is_equal(2)
+
+
+## Hit 1 of 3 kills the first of two enemies while the hero is with it. The cuts that are left show on the other enemy,
+## on time, while the hero is still out there; the first one falls meanwhile; the answer to the kill waits for the end.
+func test_a_kill_in_the_middle_does_not_send_the_hero_home_first(timeout := 600000) -> void:
+	var out: Array[String] = ["10 toward 3", "60 toward 3", "80 home"]
+	var battle := _alices_light(func(tl: MoveTimeline) -> void: tl.cues.append(_path(out, -10, TimelineCue.Scope.MOVE, ACTOR)), 2)
+	var answer := KillCallback.new()
+	answer.killer = &"alice"
+	answer.clip = _skin.move_clip(&"alice_basic", 0)
+	var known := Content.registry.animation_interactions()
+	known.kill_callbacks.append(answer)
+	_undo.append(func() -> void: known.kill_callbacks.erase(answer))
+	battle.sim.enemies[0].hp = 1
+	var hero := _hero(battle)
+	var events := _light_events(battle)
+	var blows := events.filter(func(ev: BattleEvent) -> bool: return ev.type == BattleEvent.Type.DAMAGE_DEALT)
+	assert_array(blows.map(func(ev: BattleEvent) -> int: return battle.sim.enemies.find(ev.target))).is_equal([0, 1, 1])
+	var total := 0
+	for ev: BattleEvent in blows:
+		total += ev.amount
+	var seen := {"first": -1.0, "last": -1.0, "away": 0.0, "fell_away": 0.0, "answer_away": -1.0}
+	var over := _fire_light(battle, events)
+	await _until(func() -> bool:
+		var away := hero.path_offset().length()
+		if seen.first < 0.0 and battle._move_total > 0:
+			seen.first = battle._cues._t
+		if seen.last < 0.0 and battle._move_total == total:
+			seen.last = battle._cues._t
+			seen.away = away
+		if seen.fell_away == 0.0 and _foe(battle).is_defeated():
+			seen.fell_away = away
+		if seen.answer_away < 0.0 and not is_inf(hero.clip_position(answer.clip)):
+			seen.answer_away = away
+		return not over.is_empty())
+	assert_bool(over.is_empty()).is_false()
+	assert_float(seen.away).override_failure_message("the hero had left before the last number").is_greater(2.5)
+	assert_float(seen.last - seen.first).is_less(1.0)  # two gaps of 7 frames, and the hit-stops
+	assert_float(seen.fell_away).override_failure_message("the first enemy waited for the hero's way home").is_greater(2.5)
+	assert_float(seen.answer_away).override_failure_message("the answer to the kill came in the middle of the move").is_equal(0.0)
+	assert_bool(_foe(battle, 1).is_defeated()).is_false()
+	assert_array(battle._late_kills).is_empty()
+	_check_settled(battle)
+
+
+func test_a_restart_after_a_kill_in_the_middle_leaves_nothing_behind(timeout := 600000) -> void:
+	var out: Array[String] = ["10 toward 3", "60 toward 3", "80 home"]
+	var battle := _alices_light(func(tl: MoveTimeline) -> void: tl.cues.append(_path(out, -10, TimelineCue.Scope.MOVE, ACTOR)), 2)
+	battle.sim.enemies[0].hp = 1
+	_fire_light(battle, _light_events(battle))
+	assert_bool(await _until(func() -> bool: return _foe(battle).is_defeated())).is_true()
+	battle.restart()
+	for i in 5:
+		await get_tree().process_frame
+	assert_array(battle._late_kills).is_empty()
+	_check_settled(battle)

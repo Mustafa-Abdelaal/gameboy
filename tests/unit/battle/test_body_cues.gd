@@ -119,6 +119,48 @@ func test_dying_placing_or_ending_in_the_air_puts_the_body_home() -> void:
 		assert_bool(_view.is_cue_hidden()).is_false()
 
 
+func test_ending_a_tumble_on_its_own_place_stands_the_body_up() -> void:
+	_fly(["10 spin 0.5 up 0", "30 home"])
+	_tick(20)
+	assert_vector(_view.path_offset()).is_equal(Vector3.ZERO)
+	assert_vector(_view._reaction.transform.basis.y.normalized()).is_equal_approx(Vector3.DOWN, Vector3.ONE * 0.01)
+	_view.end_body_cues()
+	_tick(1)
+	assert_vector(_view._reaction.transform.basis.y.normalized()).is_equal_approx(Vector3.UP, Vector3.ONE * NEAR)
+
+
+## Where the drawn body looks, flat.
+func _looks() -> Vector3:
+	return -_view._reaction.global_transform.basis.z.normalized()
+
+
+func test_a_fitted_path_turns_the_body_to_the_other_fighter_and_back() -> void:
+	var ahead := _view._facing()
+	var toward := ahead.rotated(Vector3.UP, 0.6)
+	var lines := PackedStringArray(["for 5", "10 toward 4", "20 toward 6", "40 home"])
+	var turn_frames: int = (load(CONFIG_PATH) as BattlePresentationConfig).body_cues.path_turn_frames
+	_view.follow_path(BodyPath.parse(lines).fitted(7.0), toward, FPS)
+	_tick(turn_frames)  # half of the turn
+	assert_float(ahead.angle_to(_looks())).is_equal_approx(0.3, 0.05)
+	_tick(20 - turn_frames)
+	assert_vector(_looks()).is_equal_approx(toward, Vector3.ONE * 0.01)
+	assert_vector(_view.path_offset()).is_equal_approx(toward * 6.0, Vector3.ONE * 0.01)
+	_tick(20)  # behind the other fighter he still looks the same way
+	assert_vector(_looks()).is_equal_approx(toward, Vector3.ONE * 0.01)
+	_tick(41)
+	assert_bool(_is_home()).is_true()
+	assert_vector(_looks()).is_equal_approx(ahead, Vector3.ONE * NEAR)
+	_view.follow_path(BodyPath.parse(lines).fitted(7.0), toward, FPS)
+	_tick(20)
+	_view.end_body_cues()
+	_tick(1)
+	assert_bool(_is_home()).is_true()
+	assert_vector(_looks()).is_equal_approx(ahead, Vector3.ONE * NEAR)
+	_view.follow_path(BodyPath.parse(lines.slice(1)), toward, FPS)  # without the `for` line nothing turns
+	_tick(20)
+	assert_vector(_looks()).is_equal_approx(ahead, Vector3.ONE * NEAR)
+
+
 func test_hide_takes_everything_away_and_show_brings_back_only_that() -> void:
 	var seen := func() -> Array:
 		return _view.find_children("*", "VisualInstance3D", true, false).filter(func(n: VisualInstance3D) -> bool: return n.is_visible_in_tree())

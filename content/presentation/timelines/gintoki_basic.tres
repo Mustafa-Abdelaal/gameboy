@@ -1,0 +1,214 @@
+[gd_resource type="Resource" script_class="MoveTimeline" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/move_timeline.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/timeline_beat.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/timeline_cue.gd" id="3"]
+
+[sub_resource type="Resource" id="beat_0"]
+script = ExtResource("2")
+name = &"ready"
+start_frame = 0
+end_frame = 3
+color = Color(0.35, 0.5, 0.9, 1)
+
+[sub_resource type="Resource" id="beat_1"]
+script = ExtResource("2")
+name = &"run"
+start_frame = 3
+end_frame = 42
+color = Color(0.2, 0.75, 0.85, 1)
+
+[sub_resource type="Resource" id="beat_2"]
+script = ExtResource("2")
+name = &"step"
+start_frame = 42
+end_frame = 48
+color = Color(1, 0.95, 0.5, 1)
+
+[sub_resource type="Resource" id="beat_3"]
+script = ExtResource("2")
+name = &"gather"
+start_frame = 48
+end_frame = 53
+color = Color(0.95, 0.6, 0.2, 1)
+
+[sub_resource type="Resource" id="beat_4"]
+script = ExtResource("2")
+name = &"wait"
+start_frame = 53
+end_frame = 60
+color = Color(0.85, 0.3, 0.3, 1)
+
+[sub_resource type="Resource" id="beat_5"]
+script = ExtResource("2")
+name = &"strike"
+start_frame = 60
+end_frame = 63
+color = Color(0.35, 0.75, 0.4, 1)
+
+[sub_resource type="Resource" id="beat_6"]
+script = ExtResource("2")
+name = &"hold"
+start_frame = 63
+end_frame = 71
+color = Color(0.35, 0.5, 0.9, 1)
+
+[sub_resource type="Resource" id="beat_7"]
+script = ExtResource("2")
+name = &"vanish"
+start_frame = 71
+end_frame = 73
+color = Color(0.2, 0.75, 0.85, 1)
+
+[sub_resource type="Resource" id="beat_8"]
+script = ExtResource("2")
+name = &"ready"
+start_frame = 73
+end_frame = 80
+color = Color(1, 0.95, 0.5, 1)
+
+[sub_resource type="Resource" id="cue_0"]
+script = ExtResource("3")
+frame = -62
+kind = &"fx_schedule"
+scope = 0
+name = &"gintoki_basic"
+
+[sub_resource type="Resource" id="cue_1"]
+script = ExtResource("3")
+frame = -62
+kind = &"face"
+scope = 0
+name = &"neutral"
+
+[sub_resource type="Resource" id="cue_2"]
+script = ExtResource("3")
+frame = -59
+kind = &"path"
+scope = 0
+who = 1
+path = PackedStringArray("for 11.5", "39 toward 9.6", "45 toward 10.2", "59 toward 10.2", "67 toward 10.2", "68 toward 10.2", "70 home cut")
+
+[sub_resource type="Resource" id="cue_3"]
+script = ExtResource("3")
+frame = -59
+kind = &"camera_move"
+scope = 0
+name = &"run_side"
+path = PackedStringArray("there 15", "release 57", "hit 59", "home 71")
+
+[sub_resource type="Resource" id="cue_4"]
+script = ExtResource("3")
+frame = -29
+kind = &"look"
+scope = 0
+name = &""
+frames = 15
+
+[sub_resource type="Resource" id="cue_5"]
+script = ExtResource("3")
+frame = -20
+kind = &"face"
+scope = 0
+name = &"focused"
+
+[sub_resource type="Resource" id="cue_6"]
+script = ExtResource("3")
+frame = -14
+kind = &"react"
+scope = 3
+name = &"brace"
+
+[sub_resource type="Resource" id="cue_7"]
+script = ExtResource("3")
+frame = -4
+kind = &"sfx"
+scope = 0
+name = &"swing"
+
+[sub_resource type="Resource" id="cue_8"]
+script = ExtResource("3")
+frame = 0
+kind = &"number"
+scope = 1
+
+[sub_resource type="Resource" id="cue_9"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 1
+
+[sub_resource type="Resource" id="cue_10"]
+script = ExtResource("3")
+frame = 0
+kind = &"flash"
+scope = 1
+
+[sub_resource type="Resource" id="cue_11"]
+script = ExtResource("3")
+frame = 0
+kind = &"hitstop"
+scope = 3
+tier = &"light"
+
+[sub_resource type="Resource" id="cue_12"]
+script = ExtResource("3")
+frame = 0
+kind = &"shake"
+scope = 3
+tier = &"light"
+
+[sub_resource type="Resource" id="cue_13"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 0
+name = &"mydei_light_hit"
+
+[sub_resource type="Resource" id="cue_14"]
+script = ExtResource("3")
+frame = 1
+kind = &"gust"
+scope = 3
+name = &"toward"
+amount = 0.35
+who = 1
+frames = 8
+
+[sub_resource type="Resource" id="cue_15"]
+script = ExtResource("3")
+frame = 12
+kind = &"hide"
+scope = 2
+who = 1
+
+[sub_resource type="Resource" id="cue_16"]
+script = ExtResource("3")
+frame = 12
+kind = &"camera_shot"
+scope = 3
+name = &"idle"
+
+[sub_resource type="Resource" id="cue_17"]
+script = ExtResource("3")
+frame = 12
+kind = &"face"
+scope = 0
+name = &"neutral"
+
+[sub_resource type="Resource" id="cue_18"]
+script = ExtResource("3")
+frame = 14
+kind = &"show"
+scope = 2
+who = 1
+
+[resource]
+script = ExtResource("1")
+id = &"gintoki_basic"
+fps = 30
+contact_frame = 62
+fallback_hit_gap_frames = 9
+one_clip = true
+beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5"), SubResource("beat_6"), SubResource("beat_7"), SubResource("beat_8")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18")])

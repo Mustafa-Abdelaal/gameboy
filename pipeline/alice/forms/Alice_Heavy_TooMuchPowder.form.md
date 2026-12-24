@@ -45,6 +45,10 @@ G | 100  | 0.0 | -9.5 | 6.5 | 0.0
 G | 150  | 0.0 | 3.0  | 4.0 | 0.0
 G | 164  | 0.0 | 6.8  | 0.0 | 0.0
 G | 192  | 0.0 | 6.3  | 0.0 | 0.0
+N | -200 | alice_vo_heavy_pinch | "Just a pinch more...", while the bomb swells
+N | -30 | alice_vo_heavy_oh | "...Oh.", small and dry; nothing else sounds here
+N | 114 | alice_vo_heavy_oops | "Hehe... oops!", soot on her face, with the innocent smile
+
 F | -208>-104 | half_smile | prop   | looks down at the dot, then chin follows the bomb
 F | -104>-30  | wide_smile | prop   | proud of the giant bomb beside her, then her eyes follow it
 F | -30>76    | surprised  | target | level
@@ -66,6 +70,10 @@ P | -118>-68  | bomb | rattle | beside_hero | 2.30 m        | shakes, steams, fa
 P | -68>0     | bomb | fly    | drift_off   | 2.30 m        | hardly moves at first, then faster and faster
 P | 0>2       | bomb | burst  | on_target   | 2.30 > 0 m    | gone behind the first flash
 V | 0>160     | mega_blast fire XXL    | BODY  | under the target | swallows the arena, mushroom, rings, wave of dust, burning rain
+V | 1>192     | ground_crack fire XL    | ROCK  | under the target | a scorched crater: plates of earth stand up in a ring and stay to the end
+V | 2>150     | debris_rocks fire XL    | ROCK  | under the target | earth thrown up, clods and stones that fall, bounce and roll out
+V | 3>160     | lump_burst fire XL      | CORE  | target's chest   | burning pieces with smoke behind them, they bounce and go cold
+V | 26>164    | ember_drift fire XL     | BODY  | under the target | embers on the hot air, the last thing to die
 V | 60>104    | soot_cloud fire M      | SMOKE | the hero         | the smoke of the blast still hangs round her head and drifts off her face before the smile
 M | -208>-160 | face     | cut  | she and the dot            | from the front, slightly low, waist to hat
 M | -160>-128 | low_wide | pull | steps back in front of her | her and the bomb beside her, all of it

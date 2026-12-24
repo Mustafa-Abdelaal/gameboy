@@ -14,6 +14,17 @@ weight = &"light"
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
+preset = &"spark_shower"
+palette = &"light"
+size = &"S"
+direction = &"up_left"
+at = "contact-395"
+weight = &"light"
+most_frames = 7
+on = &"hand"
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
 preset = &"shock_floor"
 palette = &"light"
 size = &"XL"
@@ -21,7 +32,172 @@ direction = &"auto"
 at = "contact-388"
 weight = &"light"
 
-[sub_resource type="Resource" id="e2"]
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+preset = &"paper_dust"
+palette = &"light"
+size = &"XXL"
+direction = &"auto"
+at = "contact-386"
+weight = &"light"
+most_frames = 42
+on = &"hero"
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+preset = &"paper_dust"
+palette = &"light"
+size = &"XL"
+direction = &"auto"
+at = "contact-336"
+weight = &"light"
+most_frames = 48
+offset = Vector3(0, 0, 6)
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+preset = &"paper_dust"
+palette = &"light"
+size = &"L"
+direction = &"auto"
+at = "contact-329"
+weight = &"light"
+most_frames = 41
+on = &"floor"
+offset = Vector3(1.75, 2.7, 6.3)
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("entry")
+preset = &"paper_dust"
+palette = &"light"
+size = &"L"
+direction = &"auto"
+at = "contact-326"
+weight = &"light"
+most_frames = 38
+on = &"floor"
+offset = Vector3(-1.75, 2.7, 6.3)
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("entry")
+preset = &"paper_dust"
+palette = &"light"
+size = &"L"
+direction = &"auto"
+at = "contact-314"
+weight = &"light"
+most_frames = 26
+on = &"floor"
+offset = Vector3(-3.6, 4.8, 7)
+
+[sub_resource type="Resource" id="e8"]
+script = ExtResource("entry")
+preset = &"spark_shower"
+palette = &"light"
+size = &"XL"
+direction = &"auto"
+at = "contact-304"
+weight = &"light"
+most_frames = 16
+offset = Vector3(0, 4, 7)
+
+[sub_resource type="Resource" id="e9"]
+script = ExtResource("entry")
+preset = &"paper_dust"
+palette = &"light"
+size = &"XL"
+direction = &"auto"
+at = "contact-272"
+weight = &"light"
+offset = Vector3(5.8, 0, 1.4)
+
+[sub_resource type="Resource" id="e10"]
+script = ExtResource("entry")
+preset = &"spark_shower"
+palette = &"light"
+size = &"L"
+direction = &"auto"
+at = "contact-270"
+weight = &"light"
+on = &"floor"
+offset = Vector3(5.7, 2.9, 2.7)
+
+[sub_resource type="Resource" id="e11"]
+script = ExtResource("entry")
+preset = &"spark_shower"
+palette = &"light"
+size = &"L"
+direction = &"auto"
+at = "contact-262"
+weight = &"light"
+on = &"floor"
+offset = Vector3(5.7, 1.6, 2.6)
+
+[sub_resource type="Resource" id="e12"]
+script = ExtResource("entry")
+preset = &"mote_gather"
+palette = &"light"
+size = &"XL"
+direction = &"auto"
+at = "contact-98"
+weight = &"light"
+most_frames = 40
+on = &"floor"
+offset = Vector3(0, 8.6, 0)
+
+[sub_resource type="Resource" id="e13"]
+script = ExtResource("entry")
+preset = &"mote_gather"
+palette = &"light"
+size = &"XL"
+direction = &"auto"
+at = "contact-84"
+weight = &"light"
+most_frames = 26
+on = &"floor"
+offset = Vector3(0, 8.6, 0)
+
+[sub_resource type="Resource" id="e14"]
+script = ExtResource("entry")
+preset = &"drips"
+palette = &"crimson"
+size = &"XXL"
+direction = &"auto"
+at = "contact-54"
+weight = &"light"
+most_frames = 34
+on = &"floor"
+offset = Vector3(0, 11, 0)
+
+[sub_resource type="Resource" id="e15"]
+script = ExtResource("entry")
+preset = &"air_streaks"
+palette = &"light"
+size = &"XXL"
+direction = &"auto"
+at = "contact-34"
+weight = &"light"
+most_frames = 14
+
+[sub_resource type="Resource" id="e16"]
+script = ExtResource("entry")
+preset = &"air_streaks"
+palette = &"light"
+size = &"XXL"
+direction = &"auto"
+at = "contact-19"
+weight = &"light"
+
+[sub_resource type="Resource" id="e17"]
+script = ExtResource("entry")
+preset = &"air_streaks"
+palette = &"light"
+size = &"XXL"
+direction = &"auto"
+at = "contact-9"
+weight = &"light"
+
+[sub_resource type="Resource" id="e18"]
 script = ExtResource("entry")
 preset = &"shock_floor"
 palette = &"crimson"
@@ -30,9 +206,76 @@ direction = &"auto"
 at = "contact"
 weight = &"light"
 
-[sub_resource type="Resource" id="e3"]
+[sub_resource type="Resource" id="e19"]
+script = ExtResource("entry")
+preset = &"stamp_rim"
+palette = &"crimson"
+size = &"XXL"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+most_frames = 88
+
+[sub_resource type="Resource" id="e20"]
+script = ExtResource("entry")
+preset = &"paper_dust"
+palette = &"light"
+size = &"XL"
+direction = &"auto"
+at = "contact+1"
+weight = &"light"
+most_frames = 87
+
+[sub_resource type="Resource" id="e21"]
 script = ExtResource("entry")
 preset = &"mega_blast"
+palette = &"crimson"
+size = &"XXL"
+direction = &"auto"
+at = "contact+28"
+weight = &"light"
+most_frames = 60
+
+[sub_resource type="Resource" id="e22"]
+script = ExtResource("entry")
+preset = &"ground_crack"
+palette = &"crimson"
+size = &"XL"
+direction = &"auto"
+at = "contact+28"
+weight = &"light"
+
+[sub_resource type="Resource" id="e23"]
+script = ExtResource("entry")
+preset = &"debris_rocks"
+palette = &"crimson"
+size = &"XXL"
+direction = &"auto"
+at = "contact+29"
+weight = &"light"
+most_frames = 59
+
+[sub_resource type="Resource" id="e24"]
+script = ExtResource("entry")
+preset = &"lump_burst"
+palette = &"crimson"
+size = &"XXL"
+direction = &"auto"
+at = "contact+30"
+weight = &"light"
+
+[sub_resource type="Resource" id="e25"]
+script = ExtResource("entry")
+preset = &"lens_lumps"
+palette = &"crimson"
+size = &"M"
+direction = &"auto"
+at = "contact+32"
+weight = &"light"
+
+[sub_resource type="Resource" id="e26"]
+script = ExtResource("entry")
+preset = &"body_trail"
 palette = &"crimson"
 size = &"XL"
 direction = &"auto"
@@ -40,7 +283,7 @@ at = "contact+28"
 weight = &"light"
 most_frames = 60
 
-[sub_resource type="Resource" id="e4"]
+[sub_resource type="Resource" id="e27"]
 script = ExtResource("entry")
 preset = &"shock_floor"
 palette = &"light"
@@ -49,15 +292,24 @@ direction = &"auto"
 at = "contact+52"
 weight = &"light"
 
-[sub_resource type="Resource" id="e5"]
+[sub_resource type="Resource" id="e28"]
 script = ExtResource("entry")
-preset = &"embers"
-palette = &"light"
-size = &"L"
+preset = &"ember_drift"
+palette = &"crimson"
+size = &"XL"
 direction = &"auto"
-at = "contact+60"
+at = "contact+30"
+weight = &"light"
+
+[sub_resource type="Resource" id="e29"]
+script = ExtResource("entry")
+preset = &"lens_cinders"
+palette = &"crimson"
+size = &"M"
+direction = &"auto"
+at = "contact+90"
 weight = &"light"
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29")])

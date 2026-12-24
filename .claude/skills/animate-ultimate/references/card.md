@@ -36,6 +36,7 @@ An ultimate has no `M` rows. The allowed words stand at the top of `tools/anim/c
 
 **P**: states `appear grow rattle spin held fly open hover lock burst fade`. Places `R_hand L_hand between_hands
 behind_hero above_target around_target on_target above_enemies between_enemies floor`. Size in metres; `0.3 > 2 m` grows.
+No `content/presentation/props/<id>_*.tscn` for your hero: no `P` rows, write the wish at the top of the card; never use another hero's prop.
 In the hands 0.6 m at most (0.3 when seen from below), or it hides her. Give one row for every change, without holes, and end with `burst` or `fade`.
 **E**: `crushed` = pressed under the thing that lands on them, gone until the next row, which must throw them. `fly | ... 9 m left, tumbling 2 turns` = they
 turn over in the air and go to that side of the picture (seen from behind the hero). `notice` = they look up at the hero, `notice | look=<prop or part of the set>` = at that thing, like `look=Seal`. Rows for the same thing
@@ -45,6 +46,10 @@ that follow each other are one long look. `fly`, `skid`, `recover` after the hit
 real arena snaps back. `W | -142>68 | set storybook | unfold -142>-100, idle -100>-26, shatter 2>68` plays a set: name, then its
 states with frames. `card` lists the sets and states that exist. The set can also bring the thing that hits (a seal as wide as the
 stage): its state `fall` must end on frame 0. `W | 0>24 | jolt | the stamp` makes the whole arena jump; add `strong` for the big one.
+
+**A**: a shot longer than the longest verb is split: `gesture` (60 at most), then `hold` with the next seconds of the same clip.
+
+**T**: a fall belongs in the slow part; a slow part ending at -2 leaves the hero at most 0.5 m up. Run `find` on the copy `card` writes too: both must pass.
 
 **V**: a row that ends on a cut ends there for good: its smoke is gone behind the cut and the move does not wait for it.
 

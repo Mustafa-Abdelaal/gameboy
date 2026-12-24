@@ -72,6 +72,7 @@ var _cur_source: Combatant
 var _mark_times := PackedFloat32Array()
 var _mark_clip: StringName
 var _pending_hits := 0  # marked hits and timeline cues whose feedback is still playing
+var _late_kills: Array[BattleEvent] = []  # defeats in the middle of a move whose kill callback waits for its end
 var _cues: CuePlayer  # plays moves that have a MoveTimeline (spec 07 job 3)
 var _strip: TimelineStrip  # rehearsal mode: the timeline bar at the bottom
 var _tuning: TuningPanel  # rehearsal + developer mode: sliders for the numbers being tuned (F10)
@@ -146,6 +147,7 @@ const ACTION_KINDS := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.H
 
 
 func _ready() -> void:
+	process_priority = 102  # the name tags are placed after the camera and the fighters have moved this frame  # tune-ok
 	get_viewport().physics_object_picking = true
 	fx = EffectsPlayer.new()
 	fx.name = "Effects"
@@ -431,7 +433,7 @@ func _process(_delta: float) -> void:
 			raise = config.back_tag_lift + (unit.slot % 2) * config.back_tag_stagger  # tune-ok
 		elif not unit.is_party():
 			raise = _hud.enemy_tag_lift
-		statuses[key].set_cue_hidden(views[key].is_cue_hidden())
+		statuses[key].set_cue_hidden(views[key].is_cue_hidden() or _director.hides_tags())
 		statuses[key].follow(_camera.unproject_position(views[key].status_anchor()) - Vector2(0, raise))
 	_separate_tags()
 	_update_target_marks()
@@ -839,6 +841,7 @@ func _stop_move() -> void:
 		_opening.kill()
 	_clock.end_punch()
 	_cues.clear()
+	_cues.sweep_floor()
 	_takeover.stop()
 	_taken_over = false
 	_pace.end()
@@ -874,6 +877,7 @@ func _start_wave() -> void:
 	_hide_replacement_prompt()
 	_lunging = null
 	_pending_hits = 0  # feedback of the old battle never finishes counting
+	_late_kills.clear()
 	_selected_skill = null
 	_selected_target = null
 	_set_fast(false)
@@ -1307,6 +1311,7 @@ func _play(events: Array[BattleEvent]) -> void:
 	# The sim has already moved on to the next actor; rings come back on its TURN_STARTED.
 	_clear_rings()
 	_wave_ender = _wave_ending_defeat(events)
+	_cues.expect(events)
 	for ev in events:
 		if _ult != null:
 			if UltimatePace.plays_after(ev):
@@ -1316,10 +1321,20 @@ func _play(events: Array[BattleEvent]) -> void:
 				await _finish_ultimate()
 				if gen != _generation:
 					return
+		if not _late_kills.is_empty() and UltimatePace.closes(ev):
+			await _finish_late_kills()
+			if gen != _generation:
+				return
+		if ev.type == BattleEvent.Type.UNIT_DEFEATED and _cues.blows_left(ev):
+			_fall_beside_the_move(ev)  # not awaited: the attacker's next blows come on time
+			continue
 		await _present(ev)
 		if gen != _generation:
 			return
 	await _drain_hits()
+	if gen != _generation:
+		return
+	await _finish_late_kills()
 	if gen != _generation:
 		return
 	_cues.settle_bodies()
@@ -1647,23 +1662,7 @@ func _present(ev: BattleEvent) -> void:
 			await _drain_hits()
 			if gen != _generation:
 				return
-			_stage_reveal(ev.target)
-			if ev.target.skin != null and not ev.target.skin.defeat_sound.is_empty():
-				_sfx(ev.target.skin.defeat_sound)
-			else:
-				_sfx(&"hero_defeat" if ev.target.is_party() else &"enemy_defeat")
-			fx.clear_auras(ev.target.key)
-			fx.defeat(views[ev.target.key].global_position, views[ev.target.key].chest_position(), _style_for(ev.target, null).color if _style_for(ev.target, null) != null else config.crit_color)
-			if _is_boss(ev.target):
-				_clear_telegraph()
-				_boss_hud.set_hp(0, ev.target.max_hp)
-			statuses[ev.target.key].chips.clear_all()
-			hud.clear_card_status(ev.target)
-			statuses[ev.target.key].play_defeat()
-			_card_hp(ev.target, 0)
-			_refresh_pair_idles()
-			_frame_defeat(ev)
-			await views[ev.target.key].play_defeat(AnimationResolver.event_context(ev)).finished
+			await _present_fall(ev)
 			if gen != _generation:
 				return
 			await _play_kill_callback(ev)
@@ -1718,6 +1717,56 @@ func _present(ev: BattleEvent) -> void:
 			if gen != _generation:
 				return
 			_show_end(ev.outcome)
+
+
+## One unit falls, from the sound to the end of its death clip.
+func _present_fall(ev: BattleEvent) -> void:
+	_stage_reveal(ev.target)
+	if ev.target.skin != null and not ev.target.skin.defeat_sound.is_empty():
+		_sfx(ev.target.skin.defeat_sound)
+	else:
+		_sfx(&"hero_defeat" if ev.target.is_party() else &"enemy_defeat")
+	fx.clear_auras(ev.target.key)
+	fx.defeat(views[ev.target.key].global_position, views[ev.target.key].chest_position(), _style_for(ev.target, null).color if _style_for(ev.target, null) != null else config.crit_color)
+	if _is_boss(ev.target):
+		_clear_telegraph()
+		_boss_hud.set_hp(0, ev.target.max_hp)
+	statuses[ev.target.key].chips.clear_all()
+	hud.clear_card_status(ev.target)
+	statuses[ev.target.key].play_defeat()
+	_card_hp(ev.target, 0)
+	_refresh_pair_idles()
+	_frame_defeat(ev)
+	await views[ev.target.key].play_defeat(AnimationResolver.event_context(ev)).finished
+
+
+## A defeat while the same move still has blows to land on others: the body falls as soon as the move is done with it,
+## beside the attacker's clip and path. What the killer does after a kill waits for the end of the move.
+func _fall_beside_the_move(ev: BattleEvent) -> void:
+	var gen := _generation
+	_late_kills.append(ev)
+	_pending_hits += 1
+	await _cues.let_body_finish(ev.target)
+	if gen == _generation:
+		await _present_fall(ev)
+	if gen == _generation:
+		_pending_hits -= 1
+
+
+## The move is over: its early kills have fallen, and now the killer answers them.
+func _finish_late_kills() -> void:
+	if _late_kills.is_empty():
+		return
+	var gen := _generation
+	await _drain_hits()
+	if gen != _generation:
+		return
+	var kills := _late_kills.duplicate()
+	_late_kills.clear()
+	for ev: BattleEvent in kills:
+		await _play_kill_callback(ev)
+		if gen != _generation:
+			return
 
 
 ## Pair idles (spec 06): every unit with a view that is alive counts as present, front row,
@@ -1937,7 +1986,7 @@ func _wants_impact(ev: BattleEvent) -> bool:
 
 
 func _is_finisher(ev: BattleEvent) -> bool:
-	return ev.move != null and ev.move.kind == MoveData.Kind.ULTIMATE and ev.hit_index >= ev.move.hit_count() - 1
+	return ev.move != null and ev.move.kind == MoveData.Kind.ULTIMATE and _cues.is_last_blow(ev)
 
 
 ## The ultimate `ev` starts hitting: the flash limiter keeps room for the impact frame of its last hit.

@@ -43,7 +43,8 @@ Run everything from the repo root, one step at a time.
 tools/ult/ult.sh <id> card
 ```
 
-- `PASS`: go on. Read the `WARN` lines: they name what does not exist yet.
+- `ls content/characters/<id>.tres content/moves/<id>_*.tres` finds no files: do only `card` and the body clip, then report "<id> is not playable yet".
+- `PASS`: go on. Read the `WARN` lines: they name what does not exist yet. Leave both `WARN body clip` lines to step 2.
 - `FAIL`: the line names the row and the fix. A wrong word, a hole between two rows, a missing end: fix it.
   A fix that changes **what the viewer sees** (another shot, another order, a longer move): stop and report.
 - A missing prop, set or effect: go on only if your brief says "grey version". Otherwise stop and report.
@@ -61,7 +62,8 @@ does not count here. The slow part is already worked in: don't slow the clip dow
 
 A hero who floats: read [floating](references/floating.md) first.
 
-Pass: `tools/anim/move.sh <id> try ...` prints `PASS`, then `keep` saves the clip.
+Pass: `tools/anim/move.sh <id> try ...` prints `PASS`, then `keep` saves the clip. `keep` comes before `wire`: without
+it the film shows the old clip. Forgot? Run `keep`, then `wire` again.
 No `PASS` after three tries: stop and report. The grey version can still be wired with the old clip.
 
 ## Step 3. Wire it

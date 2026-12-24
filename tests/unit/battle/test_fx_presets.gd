@@ -7,6 +7,7 @@ const SHELF: Array[StringName] = [
 	&"glint", &"bolt_small", &"hit_burst", &"embers", &"dust_puff", &"blast", &"shock_floor", &"ground_slam",
 	&"charge_gather", &"magic_circle", &"pillar", &"aftermath_smoke",
 	&"slash_arc", &"blade_trail", &"hit_blunt", &"dash_lines", &"vanish_mark", &"appear_mark", &"aura", &"launch_streak", &"mega_blast", &"soot_cloud",
+	&"debris_rocks", &"ground_crack", &"lump_burst", &"spark_shower", &"glitter", &"ember_drift", &"mote_gather", &"drops", &"air_streaks", &"lens_cinders", &"afterglow", &"paper_dust", &"body_trail", &"splinters", &"stamp_rim", &"drips", &"lens_lumps",
 ]
 
 var _actor: Node3D
@@ -199,6 +200,31 @@ func test_it_stays_until_its_last_piece_is_gone() -> void:
 	assert_bool(_player.is_playing()).is_true()
 	_step(0.3)
 	assert_bool(_player.is_playing()).is_false()
+
+
+func test_a_crater_lies_on_after_the_move_and_then_goes() -> void:
+	var preset := _preset(&"ground_crack")
+	assert_float(preset.after_seconds).is_greater(0.0)
+	_play([_entry(&"ground_crack")], 0.0)
+	_step(preset.seconds() - preset.after_seconds + 0.05)
+	assert_bool(_player.is_playing()).is_false()  # the move does not wait for it
+	assert_int(_player.get_child_count()).is_equal(1)
+	_play([_entry(&"hit_burst")], 0.0)  # the next move does not take it away
+	assert_int(_player.get_child_count()).is_equal(2)
+	_step(preset.after_seconds)
+	assert_int(_player.get_child_count()).is_equal(0)
+
+
+func test_a_restart_and_a_skip_take_the_crater_away() -> void:
+	_play([_entry(&"ground_crack")], 0.0)
+	_step(0.5)
+	_player.stop()  # broken off in the middle: nothing stays
+	assert_int(_player.get_child_count()).is_equal(0)
+	var preset := _preset(&"ground_crack")
+	_play([_entry(&"ground_crack")], 0.0)
+	_step(preset.seconds() - preset.after_seconds + 0.05)
+	_player.sweep()
+	assert_int(_player.get_child_count()).is_equal(0)
 
 
 func test_a_bolt_leaves_the_hand_and_lands_on_the_blow() -> void:

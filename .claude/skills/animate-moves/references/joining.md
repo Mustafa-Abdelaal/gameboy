@@ -15,7 +15,7 @@ Opened by step 4. The join file is `pipeline/<id>/recipes/<Name>.move.json`.
 | `legs` | recipe parts only: the idle clip whose footprints she keeps; the knees bend when the hips move. `plan` writes it |
 | `floor` | the clip is a step: the lower foot stays on the floor, so she steps and does not hop. `plan` writes it |
 | `wave` | the hand waves in the blend after this part. `plan` writes it |
-| `arms` | a recipe such as `Arms_Back` holds the arms while the clip moves the legs. `plan` writes it |
+| `arms` | a recipe such as `Arms_Back` holds the arms while the clip moves the legs. `plan` writes it. "arms back" in a leap row takes `Arms_Back`, "sword low" in a `run` or `step` row takes `Arms_SwordLow` (only the sword arm) |
 | `weapons` | where each weapon is in this part. `plan` writes it from the `WEAPON` line |
 | `at_home` | the clip walks or jumps away by itself; it is kept over the hero's spot, because the form's path moves him. `plan` writes it |
 

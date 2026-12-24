@@ -97,6 +97,10 @@ extends Resource
 @export var timelines: Dictionary = {}
 ## Optional spring-bone physics for a skirt or cape (built by the battle view when set).
 @export var skirt_physics: SkirtPhysicsData
+## For `wear` cues: the names of the meshes that are the skin of the face (`soot`), and the bones of the hat, which turn
+## together around the first (`crooked_hat`). Empty = this body can't wear it: the battle says so once and goes on.
+@export var soot_meshes: Array[StringName] = []
+@export var hat_bones: Array[StringName] = []
 ## HSR-style toon shading for the model's meshes (build item B15). Null = the imported materials, as before.
 @export var toon_preset: ToonPreset
 ## Fire the unit carries at every moment until it falls (AuraFx on its skeleton). Null = none.

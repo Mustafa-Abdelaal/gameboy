@@ -11,7 +11,12 @@ extends SceneFxLayer
 ## NEEDLE keeps its long side (the picture's top) along the effect's +Z and turns around it to face the camera.
 ## BITS are particles. TRAIL is a ribbon through the places the effect has been. LAMP is a short light.
 ## BLADE is the ribbon the fighter's real weapon leaves from grip to tip (FxPreset.Place.ACTOR_BLADE).
-enum Kind { CARD, PLATE, NEEDLE, BITS, TRAIL, LAMP, BLADE }
+## DEBRIS are thick pieces with weight (FxDebris): thrown, they bounce on the floor, roll out, lie there and sink; with
+## `heaves` they are the plates of a crater's rim. WAKE are the puffs the pieces of the DEBRIS layer `wake_of` leave.
+enum Kind { CARD, PLATE, NEEDLE, BITS, TRAIL, LAMP, BLADE, DEBRIS, WAKE }
+
+## What the pieces of a DEBRIS layer are. SPARK is a streak of light and DROP a wet drop that ends as a flat spot.
+enum Chunk { ROCK, PLATE, SPLINTER, SPARK, DROP }
 
 @export var kind: Kind = Kind.CARD
 @export_group("Colour roles")
@@ -23,6 +28,8 @@ enum Kind { CARD, PLATE, NEEDLE, BITS, TRAIL, LAMP, BLADE }
 @export var tone_gain: Vector3 = Vector3.ONE
 ## The picture is a soft glow: drawn see-through by its shape, in the middle tone, never cut or eroded.
 @export var soft: bool = false
+## The ground's own colours instead of the roles above (thrown earth, dust). Empty = the move's palette.
+@export var matter: FxMatter
 @export_group("Over its life (x = share of the life)")
 ## 0 = size_start, 1 = size_end. Empty = steady.
 @export var size_curve: Curve
@@ -77,6 +84,18 @@ enum Kind { CARD, PLATE, NEEDLE, BITS, TRAIL, LAMP, BLADE }
 ## With flashes switched off only the hot tone gets dimmer and the shape stays solid, instead of all of it
 ## turning see-through. For big shapes.
 @export var dims_heat_only: bool = false
+@export_group("Living fire")
+## CARD and PLATE: noise climbs and curls through the picture and moves its heat about, so one cloud holds a bright core,
+## orange, the body tone, the dark tone and smoke. 0 = off (the picture's own flat tones), 1 = strong. Needs `noise`.
+@export_range(0.0, 2.0) var churn: float = 0.0  # tune-ok
+## Pictures of noise across the card, how many climb past in a second, and how far they curl.
+@export var churn_tiles: float = 1.0
+@export var churn_speed: float = 0.3  # tune-ok
+@export var churn_curl: float = 0.2  # tune-ok
+## How far it has burnt out over its life: 0 = as hot as painted, 1 = all smoke, in the role `tone_ash`.
+@export var cooling_curve: Curve
+@export var tone_ash: StringName = &"smoke"
+@export var ash_gain: float = 0.2  # tune-ok
 @export_group("Little pictures")
 ## Little pictures in the texture, columns and rows, played once over the life of the layer (or of each bit).
 @export var flipbook: Vector2i = Vector2i.ONE
@@ -94,6 +113,63 @@ enum Kind { CARD, PLATE, NEEDLE, BITS, TRAIL, LAMP, BLADE }
 @export_range(0.0, 1.0) var bit_flatness: float = 0.0
 ## How fast they tumble, degrees per second (either way).
 @export var bit_tumble: float = 0.0
+## They go along with the place the effect sits on (a hand, the lens) instead of staying where they were born.
+@export var rides_along: bool = false
+## How far the air carries each bit from side to side by the end of its life, in metres, and how often.
+@export var sway: float = 0.0
+@export var sway_turns: float = 1.5  # tune-ok
+## How often a bit flashes up and nearly vanishes over its life (0 = it shines steadily).
+@export var twinkles: float = 0.0
+@export_group("Debris")
+## Thrown pieces use the spark_* numbers: count, speed, biggest size, spread (0 = a jet along `bit_direction`), gravity,
+## the disc they start on (`spark_emit_radius`), with `bit_size_min`, `bit_tumble` and `bit_life_spread`.
+@export var chunk: Chunk = Chunk.ROCK
+## 0 = the pieces start anywhere within spark_emit_radius, 1 = only on its edge (they shoot out from under the rim of
+## something heavy that lies on the middle).
+@export_range(0.0, 1.0) var emit_ring: float = 0.0
+## How many small ones for each big one (1 = evenly mixed), and how uneven a piece is (0 = as wide as high).
+@export var size_bias: float = 1.6  # tune-ok
+@export_range(0.0, 0.9) var uneven: float = 0.4  # tune-ok
+@export_range(0, 4) var bounces: int = 2  # tune-ok
+## What a bounce leaves of the speed up and of the speed along the floor. Slower than `bounce_least` m/s: no more bounce.
+@export_range(0.0, 0.9) var bounce_height: float = 0.35  # tune-ok
+@export_range(0.0, 1.0) var bounce_speed: float = 0.55  # tune-ok
+@export var bounce_least: float = 0.6  # tune-ok
+## The last roll, in seconds.
+@export var roll_seconds: float = 0.4  # tune-ok
+## Nothing is thrown towards the attacker within this many degrees to either side (those pieces fly the other way), so
+## no lump lands on the hero or in front of a face shot. 0 = all around.
+@export_range(0.0, 90.0) var hero_gap_degrees: float = 0.0  # tune-ok
+## How deep it lies: 1 = on the floor, less = pressed into it.
+@export_range(0.0, 1.0) var lies_at: float = 0.8  # tune-ok
+## The last share of its life, in which it sinks into the ground.
+@export_range(0.01, 1.0) var leave_share: float = 0.25  # tune-ok
+## Seconds until its glowing edges are cold (0 = never hot), how wide they are, and how much the whole piece glows at first.
+@export var hot_seconds: float = 0.0
+@export_range(0.0, 1.0) var hot_edge: float = 0.22  # tune-ok
+@export var glow_through: float = 0.0
+## Wax and ink: a hard bright spot. A DROP on the floor is this many times wider than in the air.
+@export var gloss: float = 0.0
+@export var splat: float = 2.5  # tune-ok
+@export var casts_shadow: bool = false
+@export_subgroup("Heaved plates")
+## On: the pieces are plates on a ring of `spark_emit_radius` that are pushed out of the ground, or anywhere inside it.
+@export var heaves: bool = false
+@export var heave_loose: bool = false
+## Degrees they tip (least, most), metres they come up at most, in how many seconds, and how far they shoot past it first.
+@export var heave_tilt: Vector2 = Vector2(25, 50)  # tune-ok
+@export var heave_height: float = 0.2  # tune-ok
+@export var heave_seconds: float = 0.12  # tune-ok
+@export var heave_past: float = 1.7  # tune-ok
+@export_subgroup("Wake")
+## The DEBRIS layer (above this one, same `delay`) whose pieces leave these puffs, only its biggest so many (0 = all),
+## during the first `wake_seconds`. Each puff lives `life`, drifts `spark_speed` and rises.
+@export var wake_of: StringName
+@export var wake_chunks: int = 0
+@export var wake_seconds: float = 0.8  # tune-ok
+## The share of the puffs that is kicked up where a piece first hits the floor.
+@export_range(0.0, 1.0) var wake_landing: float = 0.0
+@export var wake_rise: float = 0.3  # tune-ok
 @export_group("Trail and lamp")
 ## TRAIL: seconds a spot of the ribbon stays.
 @export var trail_seconds: float = 0.2  # tune-ok
@@ -138,12 +214,16 @@ func end_time() -> float:
 			return delay + life + trail_seconds
 		Kind.BLADE:
 			return delay + life + trail_seconds + blade_hold
+		Kind.WAKE:
+			return delay + life + wake_seconds
 	return delay + life
 
 
 func palette_names() -> Array[StringName]:
 	if kind == Kind.LAMP or soft:
 		return [tone_mid]
+	if churn > 0.0:
+		return [tone_low, tone_mid, tone_high, tone_ash]
 	return [tone_low, tone_mid, tone_high]
 
 
@@ -153,14 +233,26 @@ func validate() -> Array[String]:
 		out.append("layer %s: life must be above 0 and delay not negative" % name)
 	if kind == Kind.BLADE and (noise == null or blade_min_speed <= 0.0 or blade_hold < 0.0 or limb_width <= 0.0):
 		out.append("layer %s: a blade needs a noise texture, blade_min_speed and limb_width above 0" % name)
-	if kind != Kind.LAMP and kind != Kind.BLADE and texture == null:
+	var is_solid := kind == Kind.DEBRIS and chunk != Chunk.SPARK
+	if kind != Kind.LAMP and kind != Kind.BLADE and not is_solid and texture == null:
 		out.append("layer %s: no texture" % name)
-	if (erode_curve != null or boil > 0.0 or waver > 0.0) and noise == null:
-		out.append("layer %s: erode_curve, boil and waver need a noise texture" % name)
-	if kind != Kind.BITS and kind != Kind.BLADE and (size_start < 0.0 or size_end < 0.0 or maxf(size_start, size_end) <= 0.0):
+	if (erode_curve != null or boil > 0.0 or waver > 0.0 or churn > 0.0) and noise == null:
+		out.append("layer %s: erode_curve, boil, waver and churn need a noise texture" % name)
+	if churn > 0.0 and kind != Kind.CARD and kind != Kind.PLATE:
+		out.append("layer %s: churn needs a CARD or a PLATE" % name)
+	var counted := kind == Kind.BITS or kind == Kind.DEBRIS or kind == Kind.WAKE
+	if not counted and kind != Kind.BLADE and (size_start < 0.0 or size_end < 0.0 or maxf(size_start, size_end) <= 0.0):
 		out.append("layer %s: size_start and size_end must not be negative or both 0" % name)
-	if kind == Kind.BITS and (spark_count <= 0 or spark_size <= 0.0 ):
+	if counted and (spark_count <= 0 or spark_size <= 0.0):
 		out.append("layer %s: spark_count and spark_size must be above 0" % name)
+	if kind == Kind.DEBRIS and not heaves and (spark_gravity <= 0.0 or spark_speed <= 0.0):
+		out.append("layer %s: thrown debris needs spark_gravity and spark_speed above 0, or it never lands" % name)
+	if kind == Kind.DEBRIS and heaves and heave_seconds <= 0.0:
+		out.append("layer %s: heave_seconds must be above 0" % name)
+	if kind == Kind.WAKE and (wake_of == &"" or wake_seconds <= 0.0):
+		out.append("layer %s: a wake needs wake_of and wake_seconds above 0" % name)
+	if matter != null:
+		out.append_array(matter.validate())
 	if flipbook.x < 1 or flipbook.y < 1:
 		out.append("layer %s: flipbook needs at least 1 column and 1 row" % name)
 	if bulges_away and (kind != Kind.CARD or not follows_aim):

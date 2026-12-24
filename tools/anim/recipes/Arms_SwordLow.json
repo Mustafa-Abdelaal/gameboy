@@ -1,0 +1,13 @@
+{"name": "Arms_SwordLow",
+ "about": "The right arm carries a sword low behind him while he runs; the left arm keeps the swing of the clip. Only for \"arms\" in a join file.",
+ "length": 0.5,
+ "loop": false,
+ "hold_end": true,
+ "interp": "eased",
+ "base": "stance_relaxed",
+ "keys": {
+  "R_UpperArm": [[0, 2, -70, 42], [0.5, 2, -70, 42, "inout"]],
+  "R_LowerArm": [[0, -24, -40, 0], [0.5, -24, -40, 0, "inout"]],
+  "R_Hand": [[0, 0, 0, 0], [0.5, 0, 0, 0, "inout"]],
+  "R_hand_shape": [[0, "grip"], [0.5, "grip"]]
+ }}

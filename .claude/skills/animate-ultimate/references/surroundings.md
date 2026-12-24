@@ -52,9 +52,9 @@ a second; C = the hit. All (untested) in our game. "Cost" = work to build: low, 
 | Wanted | Row on the card |
 |---|---|
 | dark stage, bars hidden, music low, real arena back at a chosen frame | `W | -246>68 | stage dark, obsidian and slate | rim light` |
-| the colours of that dark | made once from Alice's; then by hand in `content/lighting/<id>_ultimate.tres` (only with the owner's or the card's colours) |
+| the colours of that dark | made once from Alice's; then by hand in `content/lighting/<id>_ultimate.tres` (only with the owner's or the card's colours). File not there yet? Write no `B` row for it: `wire` makes it |
 | the hero readable in that dark | a white lamp in front of her that follows her, and a warm bright line round hair and outline. Already set in the copied files; numbers to turn: [failures](failures.md), "Light on her" |
-| folding walls, another world, falling pages | `W | -142>68 | set storybook | unfold -142>-100, idle -100>-26, shatter 2>68`. Sets: `content/presentation/stage_sets/` |
+| folding walls, another world, falling pages | `W | -142>68 | set storybook | unfold -142>-100, idle -100>-26, shatter 2>68`. Sets: `content/presentation/stage_sets/`. `pages` is Alice's paper (cream sheets, rose petals): a stand-in for others, say so in the report |
 | a world that is built piece by piece, charges and is stamped shut | `set storybook` with the states `open castle works whole idle charge held fall press tear blast`, and its cameras (`SET:` in [shots](shots.md)) |
 | the whole arena jumps | `W | 28>110 | jolt | strong` |
 | a thing that appears, floats, flies, breaks | P rows. Things: `content/presentation/props/` |

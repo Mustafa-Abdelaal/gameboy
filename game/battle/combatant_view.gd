@@ -93,6 +93,9 @@ var _path_id := 0  # counts the paths, so whoever waits for one knows when anoth
 var _path_time := 0.0
 var _path_fps := 0
 var _path_spin := 0.0  # turns the body has tumbled on its path
+var _path_turn := 0.0  # radians the body is turned to the other fighter on its path
+var _path_turn_from := 0.0  # the same when the path began
+var _path_turn_to := 0.0  # and what it turns to
 var _path_from := Vector3.ZERO  # where the body was when the path began (path space, see BodyPath)
 var _path_toward := Vector3.FORWARD  # world direction to the other fighter, flat, unit length
 var _path_offset := Vector3.ZERO  # world metres the body is away from its place now
@@ -362,17 +365,24 @@ func notice(thing: Callable, seconds: float) -> void:
 
 
 ## A `wear` cue: soot on the face or a crooked hat (TimelineCue.WORN). `times`: seconds to come, to stay, to go.
-## A body without a head bone has nowhere to wear it.
-func wear(look: StringName, times: Vector3) -> void:
-	if _head_look == null or _defeated or _config == null or _config.body_cues == null:
-		return
+## False when this body has nothing to wear it on: no head bone, or its skin names no such meshes or bones.
+func wear(look: StringName, times: Vector3) -> bool:
+	if _defeated or _config == null or _config.body_cues == null:
+		return true
+	if _head_look == null or _skin == null:
+		return false
 	if _worn_look == null:
 		_worn_look = WornLook.new()
 		_worn_look.name = "WornLook"
 		_worn_look.settings = _config.body_cues
 		_worn_look.head = _head_look.bone
 		_add_bone_helper(_skeleton, _worn_look, &"worn")
+	_worn_look.soot_meshes = _skin.soot_meshes
+	_worn_look.hat_bones = _skin.hat_bones
+	if not _worn_look.can_wear(look):
+		return false
 	_worn_look.wear(look, times)
+	return true
 
 
 func _release_look() -> void:
@@ -1290,6 +1300,8 @@ func _apply_reaction() -> void:
 		var middle := Vector3.UP * _config.body_cues.spin_height
 		var over := Basis(global_transform.basis.inverse() * _path_right(), -_path_spin * TAU)
 		tumble = Transform3D(over, middle - over * middle)
+	if _path_turn != 0.0:
+		form *= Basis(Vector3.UP, _path_turn)
 	_reaction.transform = Transform3D(Basis.IDENTITY, _knock + _shake_offset + _path_local()) * tumble * Transform3D(form, Vector3.ZERO)
 
 
@@ -1324,6 +1336,8 @@ func follow_path(path: BodyPath, toward: Vector3, fps: int) -> int:
 	_path_time = 0.0
 	_path_fps = maxi(fps, 1)
 	_path_from = Vector3(_path_offset.dot(_path_right()), _path_offset.y, _path_offset.dot(_path_toward))
+	_path_turn_from = _path_turn
+	_path_turn_to = _facing().signed_angle_to(_path_toward, Vector3.UP) if path.faces_other else 0.0
 	_show_path(0.0)
 	if not _path.at(0.0, _path_from).is_equal_approx(_path_from):
 		_forget_motion()  # its first point is at frame 0: a jump
@@ -1333,6 +1347,15 @@ func follow_path(path: BodyPath, toward: Vector3, fps: int) -> int:
 ## True while the body is on the path follow_path() gave that number to.
 func is_on_path(id: int) -> bool:
 	return _path != null and _path_id == id
+
+
+func is_on_any_path() -> bool:
+	return _path != null
+
+
+## True from the start of its fall on.
+func is_defeated() -> bool:
+	return _defeated
 
 
 ## World metres the body is away from its place (a path cue), zero when it stands there.
@@ -1366,7 +1389,18 @@ func _advance_path(dt: float) -> void:
 func _show_path(frame: float) -> void:
 	var spot := _path.at(frame, _path_from)
 	_path_spin = 0.0 if frame >= _path.last_frame() else _path.spin_at(frame)
+	_path_turn = _turn_at(frame)
 	_set_path_offset(_path_right() * spot.x + Vector3.UP * spot.y + _path_toward * spot.z)
+
+
+## How far the body is turned at `frame` of its path: soon to the other fighter, and straight again when it is home.
+func _turn_at(frame: float) -> float:
+	var last := float(_path.last_frame())
+	if frame >= last or (_path_turn_from == 0.0 and _path_turn_to == 0.0):
+		return 0.0
+	var turn_frames := float(_config.body_cues.path_turn_frames)
+	var there := lerpf(_path_turn_from, _path_turn_to, smoothstep(0.0, turn_frames, frame))
+	return there * (1.0 - smoothstep(last - turn_frames, last, frame))
 
 
 ## The body jumped: no ribbon from the old spot and no cloth flying after it.
@@ -1561,7 +1595,10 @@ func end_body_cues() -> void:
 	_end_gusts()
 	_end_brace()
 	_path = null
-	if _path_offset != Vector3.ZERO:
+	var moved := _path_offset != Vector3.ZERO or _path_spin != 0.0 or _path_turn != 0.0
+	_path_spin = 0.0
+	_path_turn = 0.0
+	if moved:
 		_set_path_offset(Vector3.ZERO)
 		_forget_motion()
 	set_cue_hidden(false)

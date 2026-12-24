@@ -35,7 +35,8 @@ var _t := 0.0
 var _length := 0.0
 var _contact := 0.0  # the second of the blow
 var _waiting: Array[FxScheduleEntry] = []
-var _live: Array[Dictionary] = []  # {holder, anchor, local, end, on_skeleton, flight?}
+var _live: Array[Dictionary] = []  # {holder, anchor, local, end, on_skeleton, flight?, lies?}
+var _lying: Array[Dictionary] = []  # {holder, left}: what the last move left on the floor (FxPreset.after_seconds)
 var _skeletons: Array[Skeleton3D] = []  # their poses move what BONE and WEAPON entries follow
 var _actor: Node3D
 var _target: Node3D
@@ -80,6 +81,7 @@ func play(schedule: FxSchedule, actor: Node3D, target: Node3D, enemies: Array[No
 	_advance()
 
 
+## What the move before left on the floor stays (it fades by itself); `sweep` takes that away.
 func stop() -> void:
 	if _schedule == null:
 		return
@@ -99,7 +101,28 @@ func stop() -> void:
 	finished.emit()
 
 
+## Clears the floor of what an earlier move left there (a restart, the next wave, an arena that hides).
+func sweep() -> void:
+	for item in _lying:
+		_remove(item["holder"])
+	_lying.clear()
+
+
+## The move is over, but this does not go with it: it lies on, fades by its own curves and is then taken away.
+func _leave_lying() -> void:
+	for i in range(_live.size() - 1, -1, -1):
+		var left: float = _live[i].get("lies", 0.0) - _t
+		if left > 0.0:
+			_lying.append({"holder": _live[i]["holder"], "left": left})
+			_live.remove_at(i)
+
+
 func _process(delta: float) -> void:
+	for i in range(_lying.size() - 1, -1, -1):
+		_lying[i]["left"] -= delta
+		if _lying[i]["left"] <= 0.0:
+			_remove(_lying[i]["holder"])
+			_lying.remove_at(i)
 	if _schedule == null:
 		return
 	if skipped.is_valid() and skipped.call():
@@ -121,7 +144,7 @@ func _is_held() -> bool:
 
 func _advance() -> void:
 	for i in range(_live.size() - 1, -1, -1):
-		if _t >= _live[i]["end"]:
+		if _t >= maxf(_live[i]["end"], _live[i].get("lies", 0.0)):
 			_remove(_live[i]["holder"])
 			_live.remove_at(i)
 		else:
@@ -131,6 +154,7 @@ func _advance() -> void:
 			_waiting.erase(e)
 			_spawn(e)
 	if _t >= _length:
+		_leave_lying()
 		stop()
 
 
@@ -141,7 +165,7 @@ func _spawn(e: FxScheduleEntry) -> void:
 		if e.upright or e.face_enemies:
 			anchor = _turned.bind(anchor, e.face_enemies)
 		var item := {"holder": holder, "anchor": anchor, "local": Transform3D(Basis.from_scale(Vector3.ONE * e.scale), e.offset), "end": e.start + e.seconds, "on_skeleton": e.attach == FxScheduleEntry.Attach.BONE or e.attach == FxScheduleEntry.Attach.WEAPON}
-		if not e.made.is_empty():
+		if not e.made.is_empty() and e.attach != FxScheduleEntry.Attach.CAMERA:
 			item["in_hand"] = e.made.get("in_hand", false)
 			item["anchor"] = _toward_target.bind(_around_thing.bind(anchor, {}) if e.made.get("in_hand", false) else anchor)
 		if e.made.has("on_body"):
@@ -151,6 +175,8 @@ func _spawn(e: FxScheduleEntry) -> void:
 		if e.stretch_to_target and is_instance_valid(_target):
 			item["beam_to"] = _target.global_position + e.fly_to
 		_place(item)
+		if e.made.has("lies"):
+			item["lies"] = e.start + e.made["lies"]
 		if e.made.has("stays"):
 			item["anchor"] = _still.bind(holder.global_transform)
 			item["local"] = Transform3D.IDENTITY
@@ -175,6 +201,7 @@ func _resolve(e: FxScheduleEntry, contact_in: float) -> FxScheduleEntry:
 	var life := 1.0 if preset.keeps_time() else weight.y
 	out.start = maxf(contact_in + picks.offset_of(e.at, preset.lead_frames), 0.0)
 	var chest := Vector3.UP * tall * picks.chest_share
+	var place: FxPreset.Place = FxPreset.PLACES.get(e.on, preset.place)
 	var rides := false
 	if preset.fly_frames > 0:
 		out.fly_seconds = preset.fly_frames / picks.fps
@@ -187,13 +214,13 @@ func _resolve(e: FxScheduleEntry, contact_in: float) -> FxScheduleEntry:
 			out.fly_seconds = minf(out.fly_seconds, contact_in - out.start)
 		life = out.fly_seconds * picks.fps / preset.fly_frames
 		out.fly_to = chest
-	out.seconds = preset.seconds() * life
+	out.seconds = (preset.seconds() - preset.after_seconds) * life
 	if e.most_frames > 0:
 		out.seconds = minf(out.seconds, e.most_frames / picks.fps)
-	match preset.place:
+	match place:
 		FxPreset.Place.TARGET_CHEST, FxPreset.Place.TARGET_FEET:
 			out.attach = FxScheduleEntry.Attach.EACH_ENEMY if e.attach == FxScheduleEntry.Attach.EACH_ENEMY else FxScheduleEntry.Attach.TARGET
-			out.offset = chest if preset.place == FxPreset.Place.TARGET_CHEST else Vector3.ZERO
+			out.offset = chest if place == FxPreset.Place.TARGET_CHEST else Vector3.ZERO
 		FxPreset.Place.ACTOR_FEET:
 			out.attach = FxScheduleEntry.Attach.ACTOR
 		FxPreset.Place.ACTOR_HAND:
@@ -203,8 +230,11 @@ func _resolve(e: FxScheduleEntry, contact_in: float) -> FxScheduleEntry:
 			out.attach = FxScheduleEntry.Attach.EACH_ENEMY if e.attach == FxScheduleEntry.Attach.EACH_ENEMY else FxScheduleEntry.Attach.TARGET
 		FxPreset.Place.ACTOR_GROUND, FxPreset.Place.ACTOR_BLADE:
 			out.attach = FxScheduleEntry.Attach.ACTOR
+		FxPreset.Place.LENS:
+			out.attach = FxScheduleEntry.Attach.CAMERA
+	out.offset += e.offset
 	out.made = {
-		"in_hand": preset.place == FxPreset.Place.ACTOR_HAND and preset.fly_frames == 0,
+		"in_hand": place == FxPreset.Place.ACTOR_HAND and preset.fly_frames == 0,
 		"look": preset.look,
 		"palette": picks.palettes[e.palette],
 		"size": picks.sizes[e.size] * weight.x * tall / picks.reference_height,
@@ -214,12 +244,14 @@ func _resolve(e: FxScheduleEntry, contact_in: float) -> FxScheduleEntry:
 	}
 	if preset.stays:
 		out.made["stays"] = true
-	if preset.place == FxPreset.Place.TARGET_BODY:
+	if preset.after_seconds > 0.0:
+		out.made["lies"] = preset.seconds() * life
+	if place == FxPreset.Place.TARGET_BODY:
 		out.made["on_body"] = picks.chest_bones
 		out.made["above_floor"] = chest
-	elif preset.place == FxPreset.Place.ACTOR_GROUND:
+	elif place == FxPreset.Place.ACTOR_GROUND:
 		out.made["on_body"] = picks.hip_bones
-	elif preset.place == FxPreset.Place.ACTOR_BLADE:
+	elif place == FxPreset.Place.ACTOR_BLADE:
 		out.made["blade"] = [e.bone] as Array[StringName] if e.bone != &"" else picks.blade_bones
 	if preset.fly_frames == 0 and picks.offset_of(e.at, preset.lead_frames) >= 0.0:
 		out.made["on_blow"] = true
@@ -277,6 +309,8 @@ func _effect(made: Dictionary) -> SceneFx:
 		fx.strength = flash_strength.call()
 	if is_instance_valid(_target):
 		fx.floor_y = _target.global_position.y
+	if is_instance_valid(_actor):
+		fx.hero_at = _actor.global_position
 	return fx
 
 
@@ -524,6 +558,7 @@ func _remove(holder: Node3D) -> void:
 
 
 func _hide(arena: Array[Node]) -> void:
+	sweep()
 	for root in arena:
 		if not is_instance_valid(root):
 			continue

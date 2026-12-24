@@ -60,6 +60,7 @@ the shots after the grey version, no art was wasted.
 | 22 | **Choose who is seen in each shot** | hides allies or enemies who stand in the way | `cue_player.gd`, `combatant_view.gd` | small | **done** (`hide` and `show`; `ult.sh` writes them from "not seen") |
 | 23 | **Camera ease that starts slowly and ends fast** | the crash toward a face; today a cut does that job | `camera_key.gd`, `camera_director.gd` | small | **done** (ease 7) |
 | 24 | **Blur that streaks out from the hit** | adds speed for a few frames; the last polish | a shader and a cue | small | open |
+| 27 | **Destruction that fits the arena's ground** | today every arena throws up earth, which only looks right on `dirt_duel`. The neon arena should break into metal plates, sparks and cables, and a snow arena should throw snow with dirt under it. The idea: one word for the ground's material in the stage's data (earth, metal, snow), which the effects read | `game/content_types/stage_data.gd`, `content/presentation/fx_presets/`, `game/battle/effects_player.gd` | large | open |
 
 ## Part 3. Tools for checking
 
@@ -77,7 +78,8 @@ A timeline file is `content/presentation/timelines/<name>.tres`. Each block belo
 - `ExtResource("3")` must be the id of `timeline_cue.gd` in that file. Look at its other cues.
 - `frame` counts from the hit, 30 frames a second. 0 is the hit, -10 is ten frames before it.
 - `scope`: 0 = once in the move, 1 = every hit, 2 = the last hit, 3 = the first hit.
-  A target that dies on an earlier hit gets no last hit, so it does not fly.
+  If a target dies earlier, its last hit is the one that kills it: the number, freeze, shake, sound, flash, effect,
+  reaction and flight of `scope = 2` come there. The attacker's own things and the camera keep the planned last hit.
 - `who = 1` is the attacker. Leave `who` out for the target.
 - In an ultimate, a cue with `scope = 0` belongs to the opening, so its frame is below 0.
 - Check with `tools/verify.sh`, or only the data: `tools/godot.sh headless -s res://tools/validate_content.gd`.

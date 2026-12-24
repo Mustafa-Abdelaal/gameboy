@@ -242,6 +242,23 @@ func test_shake_and_fov_kick_still_layer_on_top_of_a_move() -> void:
 	assert_float(fov_gap).is_greater(1.0)
 
 
+func test_face_moves_hide_the_name_tags_until_the_next_view() -> void:
+	var made := _director()
+	var dir: CameraDirector = made[0]
+	var rig := dir.rig
+	for name: StringName in [&"face_front", &"face_close", &"face_beside"]:
+		var face := load("res://content/presentation/camera/moves/%s.tres" % name) as CameraMove
+		assert_bool(dir.hides_tags()).is_false()
+		dir.play_move(face, made[2], null, made[3])
+		dir.advance(2.0)  # long past its last key: the camera still holds the face
+		assert_bool(dir.hides_tags()).override_failure_message(name).is_true()
+		dir.play_move(_orbit_move(), made[2], null, made[3])
+		assert_bool(dir.hides_tags()).is_false()
+		dir.play_move(face, made[2], null, made[3])
+		dir.blend_to(rig.shot(&"overview"), CameraDirector.Context.make(Vector3.ZERO, Vector3(8, 0, 0)))
+		assert_bool(dir.hides_tags()).is_false()
+
+
 func test_a_new_shot_cancels_a_running_move() -> void:
 	var made := _director()
 	var dir: CameraDirector = made[0]

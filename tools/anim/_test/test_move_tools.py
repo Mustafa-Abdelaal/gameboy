@@ -119,6 +119,17 @@ class Effects(unittest.TestCase):
         self.assertEqual(pm.preset("no_such_effect fire M (missing)", False), ("no_such_effect", False))
         self.assertEqual(pm.preset("missing: smoke and embers", False), (None, False))
 
+    def test_a_v_row_can_say_where(self):
+        self.assertEqual(pm.place("glint light S"), {})
+        found = pm.place("drops, light, S, on hand at 0.2,-1,0.5")
+        self.assertEqual(found, {"on": "hand", "offset": (0.2, -1.0, 0.5)})
+        self.assertEqual(pm.place_lines(found), '\non = &"hand"\noffset = Vector3(0.2, -1, 0.5)')
+        self.assertEqual(pm.place_lines({}), "")
+
+    def test_a_v_row_can_name_a_foot_or_a_hand(self):
+        self.assertEqual(pm.place_lines(pm.place("blade_trail light M on R_foot")), '\nbone = &"RightFoot"')
+        self.assertEqual(pm.place("dust_puff light S on L_hand"), {"on": "hand", "bone": "LeftHand"})
+
 
 class Plan(unittest.TestCase):
     def parts(self, path, cid):
@@ -177,7 +188,7 @@ class Gestures(unittest.TestCase):
 
 # every gesture, said the way references/gestures.md of the skill says it
 SAID = {
-    "flick": "fingers spring open", "snap": "snaps her fingers", "boop": "pokes it", "palm": "open palm toward the enemy", "point": "points at the enemy",
+    "flick": "fingers spring open", "flick_beside": "fingers flick open beside her shoulder", "snap": "snaps her fingers", "boop": "pokes it", "palm": "open palm toward the enemy", "point": "points at the enemy",
     "lob": "lobs it underhand", "tip_off": "tips it off the open palm", "throw": "hurls it overarm", "sweep": "sweeps the arm across", "chop": "chops with the edge of the hand",
     "raise": "raises the hand to the sky", "press_down": "presses down", "pull": "yanks it back", "beckon": "beckons her closer", "blow_kiss": "blows a kiss",
     "tap_across": "taps it up", "clap": "claps once", "spread": "spreads her arms wide", "overhead": "hands above the head, then down", "slam": "slams both fists down",
@@ -555,7 +566,7 @@ class BattleCamera(unittest.TestCase):
 
     def test_a_wired_move_gets_the_camera_of_its_timeline(self):
         got, words = self.args("Alice_Basic_TinySpark")
-        self.assertEqual(got["cam-move"], "cast_front_follow")
+        self.assertEqual(got["cam-move"], "face_front")
         self.assertGreaterEqual(float(got["cam-start"]), 0)    # later than 0 while the form is longer than the timeline it was wired to
         self.assertIn("as wired", words)
 
@@ -797,6 +808,33 @@ class Refresh(unittest.TestCase):
                 self.assertEqual((new.read(), old.read()), ("two", "one"))
 
 
+class Backups(unittest.TestCase):
+    def test_a_second_new_plan_does_not_lose_the_first_old_file(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(fc, "ROOT", root):
+            path = os.path.join(root, "Kick.move.json")
+            for text in ("tuned by hand", "two", "three"):
+                pm.refresh("alice", path, text)
+            pm.write(path, "two")
+            said = pm.refresh("alice", path, "four")    # the same text as the newest copy: no new one
+            folder = os.path.join(root, "pipeline", "alice", "work", "before_plan")
+            self.assertEqual(sorted(os.listdir(folder)), ["Kick.move.json", "Kick.move.json.2"])
+            self.assertIn("Kick.move.json.2", said)
+            with open(os.path.join(folder, "Kick.move.json")) as f:
+                self.assertEqual(f.read(), "tuned by hand")
+
+    def test_wiring_again_keeps_the_copy_from_before_the_first_wire(self):
+        import io
+        import contextlib
+        import wire_move as wm
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(wm, "ROOT", root), contextlib.redirect_stdout(io.StringIO()):
+            wm.put("skin.tres", "x")
+            wm.put("a/move.tres", "original")
+            wm.save("alice", "basic", {"a/move.tres": "wired"}, "skin.tres", "x", {})
+            wm.put("a/move.tres", "tuned by hand")
+            wm.save("alice", "basic", {"a/move.tres": "wired again"}, "skin.tres", "x", {})
+            self.assertEqual(wm.read("pipeline/alice/work/before_wire_older/basic/a__move.tres"), "original")
+
+
 class LetsGo(unittest.TestCase):
     """A hand that only lets something go is no blow; a hand that rests on the hip is no arm inside the body."""
     TIP, SLAP = "tips her palm, the orb rolls off her fingertips", "slaps the orb forward"
@@ -839,6 +877,19 @@ class ArmsAndPlace(unittest.TestCase):
         self.assertIsNone(pm.arms_of(dict(beat, pose="runs, fists pumping")))
         self.assertIsNone(pm.arms_of(dict(beat, verb="strike")))
 
+    def test_a_sword_carried_low_holds_only_a_running_arm(self):
+        beat = {"verb": "run", "pose": "an even run, sword low at his side; left arm swings loose"}
+        self.assertEqual(pm.arms_of(beat), "Arms_SwordLow")
+        self.assertIsNone(pm.arms_of(dict(beat, verb="wait")))
+        keys = json.load(open(os.path.join(ROOT, "tools/anim/recipes/Arms_SwordLow.json"), encoding="utf-8"))["keys"]
+        self.assertFalse([k for k in keys if k.startswith("L_")], "the left arm keeps the swing of the clip")
+
+    def test_the_last_stride_of_a_run_is_the_whole_change_into_a_standing_clip(self):
+        run = {"clip": "imported/Run", "kind": "run", "n": 40, "to": 0.6, "from": 0.0}
+        step = {"clip": "imported/Slash", "kind": "step", "n": 12, "from": 0.28, "to": 0.45, "last_stride": True}
+        self.assertEqual(pm.blend_frames(run, step), 10)
+        self.assertLess(pm.blend_frames(run, dict(step, last_stride=False)), 10)
+
     def test_a_clip_that_walks_off_is_kept_at_home(self):
         self.assertTrue(pm.leaves({"travel": 1.4, "air": []}) and pm.leaves({"travel": 0.0, "air": [{"t0": 0, "t1": 1}]}))
         self.assertFalse(pm.leaves({"travel": 0.1, "air": []}))
@@ -868,7 +919,7 @@ class Reading(unittest.TestCase):
 
     def test_the_line_lists_each_thing_with_its_seconds(self):
         line = next(x for x in self.check(BASIC) if x.startswith("What the viewer"))
-        for part in ("half smile 0.50 s > spark: folds itself like paper 0.50 s > [fingers snap open] > spark: rises 0.25 m 0.40 s > THE HIT", "After the last hit: 0.60 s"):
+        for part in ("half smile 0.50 s > spark: folds itself like paper 0.50 s > [fingers flick open beside her shoulder] > spark: rises 0.25 m 0.40 s > THE HIT", "After the last hit: 0.60 s"):
             self.assertIn(part, line)
 
     def test_a_prop_that_appears_too_late_says_how_far_to_move(self):
@@ -999,9 +1050,30 @@ class Quick(unittest.TestCase):
         self.assertEqual(self.rule([0], 120, "heavy", M=[["40>100", "face"]]), [])
 
     def test_nothing_changes_for_finished_heroes(self):
-        for hero in check_form.QUICK["finished"]:
-            self.assertEqual(self.rule([0], 90, hero=hero, M=[["40>80", "face"]]), [])
-            self.assertTrue(glob.glob(os.path.join(ROOT, "content/skins", hero + "*")), hero)
+        """Single old forms are let through by name; the next form of the same hero is checked."""
+        for path in glob.glob(os.path.join(ROOT, "pipeline/*/forms/*.form.md")):
+            head, rows = check_form.parse(check_form.forms(path)[0])
+            if head["MOVE"] in check_form.QUICK["finished"]:
+                self.assertEqual([x for x in check_form.check(check_form.forms(path)[0], path=path) if x.startswith("FAIL")], [], path)
+                new = check_form.forms(path)[0].replace(head["MOVE"], "Gintoki_Light_Next")
+                self.assertTrue(any("FIX: put them at" in x for x in check_form.check(new, path=path)))
+                break
+        else:
+            self.fail("no form of the list was found")
+        self.assertEqual(self.rule([0], 30, hero="gintoki")[0][0], "FAIL")
+
+    def test_a_heros_form_plans_the_battles_own_distance(self):
+        path = os.path.join(ROOT, "pipeline/gintoki/forms/Gintoki_Heavy_KickAndSend.form.md")
+        text = check_form.forms(path)[0]
+        said = lambda t, p: [x for x in check_form.check(t, path=p) if "in the battle it is" in x]
+        self.assertEqual(said(text, path), [])
+        near = re.sub(r"(?m)^(G \|[^|]*\|[^|]*\|)([^|]*)\|", lambda m: "%s %.2f |" % (m[1], float(m[2]) - 5.2), text)
+        self.assertNotEqual(near, text)
+        (line,) = said(near, path)
+        self.assertRegex(line, r"^FAIL G .*stands 6\.3 m away, in the battle it is 11\.5 m\. Fix: add 5\.2 to the enemy's place in every G row")
+        self.assertEqual(said(near, os.path.join(ROOT, "docs/animation/examples/x.form.md")), [])    # an example may say what it likes
+        alice = os.path.join(ROOT, "pipeline/alice/forms/Alice_Basic_TinySpark.form.md")
+        self.assertEqual(said(check_form.forms(alice)[0], alice), [])                                 # a thrown thing finds the enemy itself
 
     def test_the_stamps_of_a_string_read_faster_than_a_first_hit(self):
         found, _, _ = reading.all_things(check_form.parse(check_form.forms(LIGHT)[0])[1], {})
@@ -1061,6 +1133,35 @@ class CalmBody(unittest.TestCase):
             rows = {x[0].strip(): [y.strip() for y in x[1:]] for x in (line.strip("|\n").split("|") for line in f if line.startswith("|"))}
         for name, t in calm.C["tempers"].items():
             self.assertEqual(rows[name][:3], [str(t["actions"]), "%d%%" % round(100 * t["rest"]), "%g" % t["path"]], name)
+
+
+class FaceFreeAndFollow(unittest.TestCase):
+    """A thing held in front of a face that is shown, and a camera that cannot keep up with a flight."""
+    SPAN = staticmethod(lambda r: tuple(map(int, r[0].split(">"))))
+
+    def rows(self, gather, camera=("target", "follow"), seen="-22>-4"):
+        arm = lambda f, verb, lead, pose: [f, verb, lead, "up", "upright", "none", "planted", "drift", pose, "recipe"]
+        return {"A": [arm("-87>-57", "gather", "R_hand", gather), arm("-57>-27", "wait", "R_finger", "she smirks")],
+                "P": [["-57>-27", "spark", "held", "R_hand", "0.1 m", "turns"], ["-24>0", "spark", "fly", "low_arc", "0.15 m", "spins"]],
+                "M": [["-93>-30", "face", "cut", "still", "her face"], [seen, *camera, "smooth", "the spark"]],
+                "G": [["0", "0", "6.3", "1.8"]]}
+
+    def test_a_thing_held_in_front_of_the_face_fails_with_a_fix(self):
+        found = check_form.face_free(self.rows("hand floats up in front of the collarbone"), self.SPAN)
+        self.assertEqual([x[0] for x in found], ["FAIL"])
+        self.assertIn("FIX:", found[0][1])
+
+    def test_a_hand_beside_the_shoulder_is_free(self):
+        self.assertEqual(check_form.face_free(self.rows("hand floats up beside her shoulder"), self.SPAN), [])
+
+    def test_a_follow_row_too_short_for_the_flight_fails(self):
+        found = check_form.follow_reach(self.rows("x"), self.SPAN)
+        self.assertEqual([x[0] for x in found], ["FAIL"])
+        self.assertIn("needs 24", found[0][1])
+
+    def test_a_long_enough_follow_or_a_cut_passes(self):
+        self.assertEqual(check_form.follow_reach(self.rows("x", seen="-24>0"), self.SPAN), [])
+        self.assertEqual(check_form.follow_reach(self.rows("x", camera=("target", "cut")), self.SPAN), [])
 
 
 if __name__ == "__main__":

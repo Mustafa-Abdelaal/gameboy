@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/streak.png" id="streak"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+
+[sub_resource type="Resource" id="long"]
+script = ExtResource("ramp")
+name = &"long"
+kind = 3
+texture = ExtResource("streak")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 1
+bit_size_min = 0.35
+delay = 0
+life = 0.3
+spark_count = 34
+spark_size = 0.075
+bit_stretch = 26
+spark_speed = 15
+spark_speed_min_share = 0.7
+spark_spread_degrees = 3
+spark_emit_radius = 2.1
+spark_explosiveness = 0
+spark_damping_min_share = 0
+spark_damping_max_share = 0.2
+offset = Vector3(0, 1.4, 0)
+tone_low = &"body"
+tone_high = &"body"
+additive = false
+
+[sub_resource type="Resource" id="short"]
+script = ExtResource("ramp")
+name = &"short"
+kind = 3
+texture = ExtResource("streak")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 1
+bit_size_min = 0.35
+delay = 0.0333
+life = 0.24
+spark_count = 36
+spark_size = 0.05
+bit_stretch = 15
+spark_speed = 19
+spark_speed_min_share = 0.6
+spark_spread_degrees = 5
+spark_emit_radius = 1.5
+spark_explosiveness = 0
+spark_damping_min_share = 0
+spark_damping_max_share = 0.2
+offset = Vector3(0, 1, 0)
+additive = false
+
+[sub_resource type="Resource" id="specks"]
+script = ExtResource("ramp")
+name = &"specks"
+kind = 3
+texture = ExtResource("mote")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 1
+bit_size_min = 0.35
+delay = 0.0667
+life = 0.5
+spark_count = 16
+spark_size = 0.05
+spark_speed = 6
+spark_spread_degrees = 12
+spark_emit_radius = 1.8
+spark_explosiveness = 0
+sway = 0.15
+offset = Vector3(0, 0.6, 0)
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"air_streaks"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("long"), SubResource("short"), SubResource("specks")])
+
+[resource]
+script = ExtResource("preset")
+id = &"air_streaks"
+use_for = "Thin lines of air that rush up past something that falls (or past a leap down). It lasts one second."
+look = SubResource("the_look")
+place = 1
+lead_frames = 0
+fly_frames = 0
+stays = true

@@ -247,6 +247,11 @@ func base_pose() -> CameraPose:
 	return _base
 
 
+## True while the camera is on a move that wants the name tags out of the picture (CameraMove.hides_tags).
+func hides_tags() -> bool:
+	return _move != null and _move.hides_tags
+
+
 func is_blending() -> bool:
 	return _blend_age < _blend_time
 

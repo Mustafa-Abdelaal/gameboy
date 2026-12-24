@@ -30,6 +30,7 @@ var _pool: Array[AudioStreamPlayer] = []
 var _voice: AudioStreamPlayer
 var _voice_priority := 0
 var _voice_key := &""
+var _voice_latency := 0.0  # seconds between the mix and the speakers, read when a line starts
 var _music: Array[AudioStreamPlayer] = []  # two players for crossfading
 var _active_music := 0
 var _music_key := &""
@@ -210,6 +211,7 @@ func _start(entry: AudioEntry, stream: AudioStream) -> bool:
 			return false
 		_voice_priority = entry.priority
 		_voice_key = entry.key
+		_voice_latency = AudioServer.get_output_latency()
 		player = _voice
 	else:
 		player = _free_player()
@@ -239,6 +241,21 @@ func voice_path() -> String:
 	if _voice == null or not _voice.playing or _voice.stream == null:
 		return ""
 	return _voice.stream.resource_path
+
+
+## How many seconds of that line have been heard. It is the sound's own clock: the line runs on through a
+## hit-stop, slow motion and a pause, and so does whatever follows this number (the mouth, FacePlayer).
+func voice_seconds() -> float:
+	if voice_path().is_empty():
+		return 0.0
+	# The clamp is for films and captures: they draw a frame far slower than the sound is mixed for it.
+	var since_mix := minf(AudioServer.get_time_since_last_mix(), 0.05)  # tune-ok
+	return maxf(_voice.get_playback_position() + since_mix - _voice_latency, 0.0)
+
+
+## The hub if there is one yet; unlike get_hub it makes none.
+static func existing() -> AudioHub:
+	return _hub if is_instance_valid(_hub) else null
 
 
 ## The sound key of that line.

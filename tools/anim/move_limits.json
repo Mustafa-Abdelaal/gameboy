@@ -8,6 +8,7 @@
   "fit_about": "fit = where the hand touches in each pose: [part of the hand, place on the body, how far from it (hip heights: to her left, up, forward)]. A name instead of a list = the same as in that pose. Places: middle (in front of the breastbone; up counts from the neck joint), crown (head joint), chin, brow (brim or fringe), hip, arm (the other upper arm, from its shoulder). any_height = goes to the height its row names (level_y: from the neck or the hips). gesture_fit.py bends the arm so that the hand gets there on every body",
   "fit_rule": {"near": 0.01, "arm_drop_deg": 37.4, "palm_share": 0.8, "palm_thick": 0.018, "tip_share": 1.15, "straight": 0.985, "elbow_most": 145, "wrist_most": 60, "long_shapes": ["open", "flat", "point"], "curled": 0.7, "level_near": 0.05, "level_y": {"overhead": ["neck", 0.35], "head": ["neck", 0.04], "chest": ["neck", -0.14], "waist": ["hips", 0.08], "knee": ["hips", -0.4]}},
   "chain": {"from": "a gesture beat holds the whole gesture: shares of the beat for wait, hit, follow. Smaller body in short beats: all of it from full_body_frames on", "wait": 0.35, "hit": 0.65, "follow": 0.9, "arrive": 0.55, "slow_arrive": 0.8, "arrive_least": 10, "arrive_most": 20, "swing_frames": 9, "full_body_frames": 24, "rush": 0.4, "bend_deg": 15, "dodge": 0.04, "dodge_most": 0.2},
+  "flick_beside": {"wait": [[-23, -21, 16], [-127, 64, 61], [-5, 18, -2]], "hit": [[-24, -21, 15], [-127, 71, 63], [3, 12, 19]], "follow": [[-39, -26, 8], [-125, 86, 71], [-11, 0, 9]], "hands": ["flick", "open"], "role": "strike", "words": ["flick beside/by shoulder/face/cheek", "snap/spring beside shoulder/face/cheek"], "from": "worked out on alice (gesture_fit) 2026-12-24: elbow bent, hand at shoulder height about 0.3 m beside the face, so the face and the thing in the hand are both seen"},
   "flick": {"wait": [[-14, 15, 34], [-115, 24, 74], [-20, -14, 17]], "hit": [[-27, 12, 34], [-92, 27, 54], [-20, -15, -18]], "follow": [[-37, 8, 32], [-95, 26, 57], [-22, -16, -11]], "hands": ["flick", "open"], "role": "strike", "words": ["flick", "finger/fingers snap/spring open", "snap/spring finger/fingers open"]},
   "snap": {"wait": [[-12, -1, 30], [-105, 17, 67], [-22, -12, 29]], "hit": [[-24, 0, 29], [-87, 26, 50], [-20, -6, 16]], "follow": [[-31, -5, 27], [-91, 21, 53], [-22, -10, 17]], "hands": ["pinch", "relaxed"], "role": "strike", "words": ["snap finger/fingers", "finger/fingers snap"], "any_height": true},
   "boop": {"wait": [[10, 25, 20], [-133, 56, 86], [8, 6, 0]], "hit": [[-30, 31, 41], [-22, 48, 3], [12, 9, -1]], "follow": [[-27, 25, 33], [-58, 61, 27], [10, 7, -9]], "hands": ["point", "point"], "role": "strike", "words": ["boop", "poke", "nudge", "tap", "gentle push", "bump"]},
@@ -121,22 +122,24 @@
   "from": "measured on the Star Rail files 2026-12-23: the RootT curves of Welt, Mydei, Archer and Saber (walk, run, fast run, their starts and stops) and research G06 (off the floor)",
   "about": "speed = metres a second the way of moving covers without sliding feet: [slowest, as recorded, fastest]. step_m = one step of a grown man. most_m and frames of step: one step from standing. off_floor_m = most metres a frame while the feet are off the floor or hidden. Under least_m nothing needs to walk",
   "least_m": 0.4,
+  "gap_off_about": "a hero's form (pipeline/*/forms) that walks up to the enemy must plan the battle's own distance between the two; so many metres off is fine (content/presentation/battle_presentation.tres)", "gap_off_m": 0.3,
   "step": {"most_m": 1.3, "frames": [10, 33]},
   "walk": {"speed": [0.8, 1.1, 1.7], "step_m": 0.75},
   "run": {"speed": [3.6, 5.1, 6.4], "step_m": 1.87},
   "dash": {"speed": [6.4, 7.5, 9.4], "step_m": 2.25},
   "off_floor_m": 0.3,
   "home_about": "a clip that goes more than home_from_m from its start, or is ever in the air, is brought back over the hero's own spot (part key at_home); above home_most_m the travel inside the part is taken out too", "home_from_m": 0.3, "home_most_m": 1.0,
-  "arms": {"sway": 0.15, "Arms_Back": "arms?\\b[^,;]*\\b(back|behind)"}
+  "arms": {"sway": 0.15, "Arms_Back": "arms?\\b[^,;]*\\b(back|behind)"},
+  "arms_on_foot": {"Arms_SwordLow": "\\b(sword|blade|bokuto|katana)\\b[^,;]*\\blow\\b"}
  },
  "contact": {"from": "G08 section 2 (gap and dodge of a miss), G06 (a dodge must finish before the next one), A04 2.9 and G05 T1 (the wound opens after he stands behind the enemy)", "miss_gap": [0.08, 0.25], "evade_lead": [3, 14], "misses_apart": 28, "vanish_late": 60},
  "quick": {
   "from": "Owner, 2026-12-24: a move that is used all the time must be quick, \"she just hit the enemy and it ends (she's back at idle)\", without a look at the camera at the end; and a light must be \"multi-hit to make it different from the heavy attack\". The gap and the half second are CHOSEN from his words",
-  "about": "Rules for new moves. hits = how many hits a light has; gap = frames between two of them, the same each time because the timeline has one gap; end = most frames from the last hit to the end of a basic or light. finished = heroes whose moves were done before this rule: nothing changes for them. An X row with a reason lets one move break one rule",
+  "about": "Rules for new moves. hits = how many hits a light has; gap = frames between two of them, the same each time because the timeline has one gap; end = most frames from the last hit to the end of a basic or light. finished = names of single forms (MOVE) that were done before this rule: nothing changes for them. Every other form is checked, also a new form of a finished hero. An X row with a reason lets one move break one rule",
   "hits": [2, 5],
   "gap": [10, 24],
   "end": {"basic": 36, "light": 36},
-  "finished": ["archer", "gilgamesh", "gintoki", "kenshiro", "kiana", "mydei", "phainon", "raiden", "saber", "sonic", "welt"]
+  "finished": ["Gintoki_Light_VanishCut"]
  },
  "reading": {
   "from": "MEASURED: 0.5 s between two new things (attentional blink: a second thing 0.2 to 0.5 s after the first is often missed); 0.2 s before the eyes jump to a new thing, 0.09 to 0.15 s before they follow a moving one (saccade and smooth pursuit studies); 0.25 s is the shortest hold that reads and 0.5 s just lets a face register (Lemay's timing notes, research C05 F6 and D02); an enemy's signal reads from 0.34 s (research A03); Star Rail's shortest camera shot is 34 frames (F02), its first hit comes after 33 frames (C01), its basics give 1.9 s and its skills 2.2 s after the main blow (tools/anim/index, 20 clips). CHOSEN from those: every number below, rounded; after_hit is lower than Star Rail because the owner's moves are shorter",
@@ -184,6 +187,8 @@
   "floor_m": 0.05,
   "torso_radius": 0.08, "inside_s": 0.2, "inside_fix_deg": 8
  },
+ "face_free": {"from": "form: while an M row shows the face, a hand that holds a P row thing must not be in front of it (Alice's basic, 2026-12-24: the spark sat over her mouth). words = an A row that puts the hand there; a wait or hold row does not move the hand", "words": "\\b(in front of|before|to|at|under|against|over|across) (the |her |his |its |their )?(own )?(face|mouth|nose|lips?|chin|eyes?|collar ?bone)\\b", "holds": ["appear", "grow", "rattle", "spin", "held", "open", "hover"], "stays": ["wait", "hold"]},
+ "follow": {"from": "form: an M row `target follow` over a flying thing. The camera covers the distance in the frames of that row; its fastest picture is about twice the mean, and watch allows 30 m/s (Alice 2026-12-24: 21 m/s mean measured 41, 16 passed)", "mean_ms": 16},
  "watch": {
   "from": "watch_move.py: what the battle camera shows. Camera limits: F02-cinematic-camera.md, measured on Star Rail attacks and ultimates (their hero shots stand 0 to 71 degrees from the front). Pixels are for a picture 1080 high. Lengths are for a body 1.7 m tall",
   "behind_deg": 110, "front_deg": 60, "seen_share": 0.6, "face_deg": 85, "face_share": 0.5,
@@ -201,6 +206,8 @@
    "target": {"see": []}, "neutral": {"see": []}, "behind": {"see": []}, "high": {"see": []}},
   "face_words": ["front", "face", "smile", "mouth"], "three_quarter": [35, 55],
   "body_edge": 0.97, "skin_m": 0.05, "seen_part": 0.5, "mouth_out": 0.09, "mouth_up": 0.03, "mouth_m": 0.06, "mouth_frames": 1,
+  "fight_from": "what a hero who hits with a blade, a fist or a foot must show. touch_m: how far it may be from the enemy's body at the hit (CHOSEN 2026-12-24, plan for the fighters). reach_off_m: how far his distance to the enemy may differ from the G rows. run_share: on this share of the frames of the run the whole hero is in the picture. run_ms: metres a second from which it counts as running. run_m: with less way than this in view (a step, then he vanishes) it is not asked. slide_m: how far a planted foot may slide; glide_m: how far he may go in the rows on foot while both feet are lower than glide_low_m and faster than glide_ms (MEASURED 2026-12-24: the clean Star Rail run 0.0, a visible glide 0.95). foot_slide_ms 0.3 fits: a standing foot of that clean run moves 0.14 to 0.28; foot_down_m and foot_slide_ms as in `checks`. end_off_m: how far from his place he may stand at the end",
+  "touch_m": 0.3, "reach_off_m": 0.3, "run_share": 0.8, "run_ms": 1.5, "run_m": 2.0, "slide_m": 0.1, "glide_m": 0.25, "glide_low_m": 0.06, "glide_ms": 1.0, "foot_down_m": 0.03, "foot_slide_ms": 0.3, "end_off_m": 0.05,
   "after_from": "timeline frames shown after the hit when a move has no form: the slowest camera is home by then", "after": 45,
   "calibrated": "asked without a form: 9 older hero moves (Welt, Saber, Archer, Mydei), all still on cameras from behind (153 to 167 degrees). Yes: front or side 0, hand 6, face 0, enemy large enough 2, enemy not covered 9, no jump 5 (the others 42 to 50 m/s), home 7 (the other 2 ended too early: see after)"
  },

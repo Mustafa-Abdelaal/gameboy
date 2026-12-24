@@ -130,6 +130,35 @@ func test_the_light_waits_for_the_drawing(timeout := 600000) -> void:
 	_check_calm(battle)
 
 
+## With the drawing on the last hit: the first hit's light comes at once, the last hit's light after the drawing.
+func test_a_drawing_on_the_last_hit_holds_back_only_that_hit(timeout := 600000) -> void:
+	for on_last: bool in [false, true]:
+		var drawing := _impact_cue()
+		drawing.scope = LAST
+		var light := _light_cue(&"light", 1.0)
+		light.scope = LAST if on_last else FIRST
+		var battle := _calm_battle("heavy", [drawing, light])
+		var over := _fire(battle)
+		var seen := {"drawings": 0, "showing": false, "lit_first": false, "both": false}
+		await _until(func() -> bool:
+			var showing: bool = battle._impact.is_showing()
+			var lit := _lamps(battle) > 0.0
+			seen.drawings += 1 if showing and not seen.showing else 0
+			seen.showing = showing
+			seen.lit_first = seen.lit_first or (lit and seen.drawings == 0)
+			seen.both = seen.both or (lit and showing)
+			return not over.is_empty())
+		assert_bool(over.is_empty()).is_false()
+		assert_int(seen.drawings).is_equal(1)
+		assert_bool(seen.lit_first).is_equal(not on_last)
+		if on_last:
+			assert_bool(seen.both).is_false()
+		_check_calm(battle)
+		_skin.timelines = _kept
+		battle.queue_free()
+		await get_tree().process_frame
+
+
 func test_light_dim_gust_and_brace_play_and_go(timeout := 600000) -> void:
 	var battle := _calm_battle("heavy", _stage())
 	var over := _fire(battle)
@@ -238,4 +267,4 @@ func test_wrong_stage_cues_are_reported() -> void:
 	var bad := MoveTimeline.new()
 	bad.cues = [_impact_cue(), late, nowhere, colourless]
 	var said := "\n".join(bad.validate())
-	assert_str(said).contains("normal move's first hit").contains("2 impact cues").contains("away or toward or up").contains("the colour")
+	assert_str(said).contains("normal move's first or last hit").contains("2 impact cues").contains("away or toward or up").contains("the colour")

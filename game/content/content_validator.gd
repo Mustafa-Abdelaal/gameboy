@@ -30,6 +30,7 @@ static func validate(resources: Array) -> PackedStringArray:
 	_check_duplicate_ids(resources, problems)
 	_check_presentation_sounds(resources, problems)
 	_check_subtitles(resources, problems)
+	_check_mouths(resources, problems)
 	var checked_skills := {}
 	for res in resources:
 		if res is MoveData:
@@ -136,6 +137,9 @@ static func validate(resources: Array) -> PackedStringArray:
 			problems.append_array(res.validate())
 		elif res is PoseCoverConfig:
 			problems.append_array(res.validate())
+		elif res is MouthTimings:
+			for p in res.validate():
+				problems.append("%s: %s" % [_label(res), p])
 		elif res is FaceExpressions:
 			problems.append_array(res.validate())
 		elif res is WeaponLookConfig:
@@ -337,6 +341,36 @@ static func _check_stage(c: StageData, problems: PackedStringArray) -> void:
 		if prop == null or prop.size.x <= 0.0 or prop.size.y <= 0.0:
 			problems.append("%s: a prop is missing or has a size of 0" % label)
 			break
+	_check_stage_room(c, label, problems)
+
+
+## Room to fight: props stay out of the clear circles, strewn things inside the battle circle stay low.
+static func _check_stage_room(c: StageData, label: String, problems: PackedStringArray) -> void:
+	var circles := c.clear_circles.duplicate()
+	if c.battle_radius > 0.0:
+		circles.append(Vector3(0, 0, c.battle_radius))
+	for circle in circles:
+		if circle.z <= 0.0:
+			problems.append("%s: a clear circle needs a radius above 0 (x, z, radius)" % label)
+			continue
+		for i in c.props.size():
+			var prop := c.props[i]
+			if prop == null:
+				continue
+			var reach := StageBuilder.prop_reach(prop, Vector2(circle.x, circle.y))
+			if reach < circle.z:
+				problems.append("%s: prop %d reaches %.1f m from (%.1f, %.1f), inside the clear circle of %.1f m" % [label, i, reach, circle.x, circle.y, circle.z])
+	for i in c.scatter.size():
+		var s := c.scatter[i]
+		if s == null or s.mesh == null:
+			problems.append("%s: scatter %d is empty or has no mesh" % [label, i])
+			continue
+		if s.count < 0 or s.clumps < 0 or s.clump_radius < 0.0 or s.scale_min <= 0.0 or s.scale_max < s.scale_min \
+				or s.radius_min < 0.0 or s.radius_max < s.radius_min:
+			problems.append("%s: scatter %d has a negative count, a scale of 0, or a min above its max" % [label, i])
+		var height := s.mesh.get_aabb().end.y * s.scale_max
+		if s.radius_min < c.battle_radius and height > c.scatter_low_height:
+			problems.append("%s: scatter %d stands %.2f m tall inside the battle circle (scatter_low_height is %.2f m)" % [label, i, height, c.scatter_low_height])
 
 
 ## Light numbers: no negative energy, strength or time, and a name.
@@ -545,6 +579,23 @@ static func _check_subtitles(resources: Array, problems: PackedStringArray) -> v
 			for path: String in [e.path] + Array(e.variants):
 				if not sub.lines.has(path.get_file().get_basename()):
 					problems.append("subtitles: %s: no line for %s" % [e.key, path.get_file()])
+
+
+## A hero whose mouth follows the voice needs a list for every voice file in that folder: without one the mouth
+## stays shut while the hero speaks.
+static func _check_mouths(resources: Array, problems: PackedStringArray) -> void:
+	var files := {}
+	for res in resources:
+		if res is AudioMap:
+			for e in (res as AudioMap).sounds:
+				if e != null and e.bus == AudioHub.VOICE_BUS:
+					for path: String in [e.path] + Array(e.variants):
+						files[path] = true
+	for res in resources:
+		if res is MouthTimings:
+			for path: String in files:
+				if path.begins_with(res.folder) and not res.has_file(path):
+					problems.append("%s: no mouth timings for %s; run tools/voice/voice.sh <hero> mouth" % [_label(res), path.get_file()])
 
 
 static func _check_audio(map: AudioMap, problems: PackedStringArray) -> void:

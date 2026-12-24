@@ -1,8 +1,8 @@
 # Gintoki: four moves that already work
 
 Opened by step 2. Each passed the checks and was looked at on 2026-12-23. Copy the JSON into the join file
-as it is, then change one number at a time. They freeze their held poses with `hold` and one goes to speed
-1.6. That is older than today's rules, but it was seen and passed: leave it. If the owner says "it looks
+as it is, then change one number at a time. The form wins over a formula: use one only for clip names and
+seconds, not its `hold` values or speed 1.6 (older than today's rules). If the owner says "it looks
 frozen", replace a `hold` with a slow part, see [joining](joining.md) (untested here).
 
 ## Lazy idle. Looks good

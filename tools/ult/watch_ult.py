@@ -281,8 +281,9 @@ def after_the_hit(card, rows, lit, hit, tall, aspect):
     moved = [99.0 if b["hidden"] else dot(sub(head(b), head(a)), sub(head(b), head(a))) ** 0.5 for a, b in zip(before, now)]
     out = [("the blow reaches the enemies", not moved or min(moved) >= W["touched_m"], "buried" if moved and min(moved) == 99.0 else "a head moved %.2f m by %d, at least %.2f" % (min(moved or [0]), n - hit, W["touched_m"]),
             "they stand unharmed: E row `crushed` under a big thing until the burst, or `fly` from the end of the freeze")]
-    if any(e[1] == "crushed" for e in card.rows["E"]):
-        a, b = next(ult.wm.span(e) for e in card.rows["E"] if e[1] in ("fly", "launch", "tumble") and ult.wm.span(e)[0] >= 0)
+    throw = next((ult.wm.span(e) for e in card.rows["E"] if e[1] in ("fly", "launch", "tumble") and ult.wm.span(e)[0] >= 0), None)
+    if throw and any(e[1] == "crushed" for e in card.rows["E"]):    # `crushed` then only `lie`: there is no throw to ask about
+        a, b = throw
         air = [(r, middle(e)) for r in rows[hit + a:hit + b] for e in r["enemies"][:1] if not e["hidden"]]
         seen_at = [size_seen(r, at, tall) for r, at in air if inside(on_screen(r["camera"], at, aspect))]
         out.append(("the throw can be seen", len(seen_at) >= W["throw_frames"] and max(seen_at) >= W["throw_tall"],
@@ -331,12 +332,17 @@ def heads(shots, first):
     return out
 
 
+FLASHES, RED = "safe for eyes: flashes", "safe for eyes: strong red"
+
+
 def chosen(card, data, numbers):
     """The answers for some shots only: the film drew nothing outside them."""
     shots = [ult.read_shot(r) for r in card.rows["S"]]
     marks = ["%d>%d " % (shots[n - 1]["a"], shots[n - 1]["b"]) for n in numbers]
     general = ("safe for eyes", "no errors")
-    return [x for x in answers(card, data) if x[0].startswith(general) or any(x[0].startswith("shot %d (" % n) and m in x[0] for n, m in zip(numbers, marks))]
+    found = [x for x in answers(card, data) if x[0].startswith(general) or any(x[0].startswith("shot %d (" % n) and m in x[0] for n, m in zip(numbers, marks))]
+    # frames that were not drawn can't say yes about the eyes; red that was seen is still told
+    return [x for x in found if x[0] != FLASHES and not (x[0] == RED and x[1])]
 
 
 def watch(card, only=None, some=None):
@@ -370,6 +376,10 @@ def watch(card, only=None, some=None):
     found = chosen(card, data, numbers) if some else answers(card, data)
     for question, ok, why, fix in found:
         print("ANSWER  %s  %s (%s)" % ("yes" if ok else "NO ", question, why))
+    if some:
+        for question in (FLASHES, RED):
+            if question not in [x[0] for x in found]:
+                print("ANSWER  --   %s (not asked: only a whole film can tell)" % question)
     for question, ok, why, fix in found:
         if not ok:
             print("  FIX  %s: %s" % (question, fix or "read the numbers above"))
@@ -378,5 +388,6 @@ def watch(card, only=None, some=None):
         print("COST  most work for the graphics card on frame %d: %d draw calls (things drawn one after another)" % (most + first, data["rows"][most].get("draws", 0)))
     print("PICTURE %s  (hold every picture against the last field of its S row)" % strip)
     bad = sum(not x[1] for x in found)
-    print("PASS  every answer is yes" if not bad else "FAIL  %d answers are no" % bad)
+    passed = "PASS for shots %s only, film everything once at the end" % ",".join(map(str, numbers)) if some else "PASS  every answer is yes"
+    print(passed if not bad else "FAIL  %d answers are no" % bad)
     return 1 if bad else 0

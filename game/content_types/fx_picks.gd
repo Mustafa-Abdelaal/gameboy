@@ -88,6 +88,8 @@ func problems_of(e: FxScheduleEntry) -> Array[String]:
 			out.append("%s '%s' is not on the list %s" % [pair[0], pair[1], (pair[2] as Dictionary).keys()])  # tune-ok
 	if e.direction != AUTO and not directions.has(e.direction):
 		out.append("direction '%s' is not on the list %s" % [e.direction, directions.keys()])
+	if e.on != &"" and not FxPreset.PLACES.has(e.on):
+		out.append("on '%s' is not on the list %s" % [e.on, FxPreset.PLACES.keys()])
 	if not is_moment(e.at):
 		out.append("at '%s' must be contact, contact-N or contact+N" % e.at)
 	return out

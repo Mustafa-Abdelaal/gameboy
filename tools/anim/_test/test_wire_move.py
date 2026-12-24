@@ -1,5 +1,8 @@
 """tools/anim/wire_move.py. Run: python3 -I tools/anim/_test/test_wire_move.py"""
 import glob
+import contextlib
+import io
+import json
 import os
 import re
 import shutil
@@ -13,7 +16,7 @@ sys.path.insert(0, os.path.join(REPO, "tools", "anim"))
 import wire_move as wm  # noqa: E402
 
 NEEDED = ["content/presentation/timelines", "content/presentation/fx_schedules", "content/presentation/fx_presets",
-          "content/presentation/fx_picks.tres", "content/presentation/body_cues.tres", "content/presentation/prop_cues.tres", "content/skins/alice_default.tres",
+          "content/presentation/fx_picks.tres", "content/presentation/body_cues.tres", "content/presentation/prop_cues.tres", "content/skins/alice_default.tres", "content/presentation/feedback.tres",
           "content/audio/audio.tres", "content/moves", "content/clip_marks/alice.tres", "game/content_types", "game/battle/cue_player.gd"]
 ALICE = [os.path.join(REPO, n + ".form.md") for n in ("pipeline/alice/forms/Alice_Basic_TinySpark", "tools/anim/_test/forms/bomb_heavy", "pipeline/alice/forms/Alice_Light_PrototypeB")]    # the heavy is a fixed copy
 EXAMPLES = [os.path.join(REPO, "docs/animation/examples/Pounce_Swipes_Launch_Punch.form.md")] + sorted(
@@ -77,9 +80,65 @@ class Wire(unittest.TestCase):
         for form in ALICE + EXAMPLES:
             text = self.wire(form, dry=True)
             _, rows = wm.check_form.parse(wm.check_form.forms(form)[0])
-            total = sum(len(rows[lane]) for lane in "AECGFHPVMWTD")
+            total = sum(len(rows[lane]) for lane in "AECGFHPVMWTDN")
             self.assertIn("(%d in all)" % total, text, form)
             self.assertNotIn("no rule reads", text, form)
+
+    def form_with_v(self, effect):
+        """The basic's form with the effect field of its first V row written anew."""
+        with open(BASIC, encoding="utf-8") as f:
+            text = f.read()
+        row = next(x for x in text.splitlines() if x.startswith("V |"))
+        fields = row.split("|")
+        fields[2] = " %s " % effect
+        path = os.path.join(self.root, os.path.basename(BASIC))
+        wm.put(path, text.replace(row, "|".join(fields), 1))
+        return path
+
+    def test_an_unknown_size_is_not_guessed(self):
+        for word in ("XXXL", "huge"):
+            path = self.form_with_v("hit_burst light " + word)
+            code, out = wm.wire("alice", path, dry=True)
+            self.assertEqual(code, 1, word)
+            self.assertIn("there is no size '%s'. Fix: one of: S, M, L, XL, XXL." % word, "\n".join(out))
+            import move
+            self.assertTrue(any("no size '%s'" % word in x for x in move.load_form("alice", path)[2]), word)
+
+    def test_no_size_word_is_guessed_and_told(self):
+        self.assertIn("size not given", self.wire(self.form_with_v("hit_burst light"), dry=True))
+
+    def test_a_hand_edited_skin_line_is_what_unwire_brings_back(self):
+        wm.put("skin.tres", 'sounds = {\n&"alice_basic": "first"\n}\n')
+        save = lambda value: wm.save("alice", "basic", {}, "skin.tres", wm.dict_set(wm.read("skin.tres"), "sounds", "alice_basic", value), {"sounds": value})
+        save('"wired"')
+        wm.put("skin.tres", wm.read("skin.tres").replace('"wired"', '"by hand"'))
+        with contextlib.redirect_stdout(io.StringIO()):
+            save('"wired again"')
+            save('"wired a third time"')    # nobody touched it since: the hand's line stays the one to bring back
+        kept = json.loads(wm.read(wm.backup_dir("alice", "basic") + "/manifest.json"))["skin"]["sounds"]
+        self.assertEqual(kept, {"before": '"by hand"', "older": ['"first"'], "wrote": '"wired a third time"'})
+
+    def test_unwire_brings_a_hand_edited_timeline_line_back(self):
+        self.not_wired_yet()
+        wm.put(SKIN, wm.dict_set(wm.read(SKIN), "timelines", "alice_basic", 'ExtResource("tl_heavy")'))
+        self.wire(BASIC)
+        by_hand = 'ExtResource("tl_light")'
+        wm.put(SKIN, wm.dict_set(wm.read(SKIN), "timelines", "alice_basic", by_hand))
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            self.wire(BASIC)
+        self.assertIn(by_hand, said.getvalue())
+        self.assertNotEqual(wm.dict_get(wm.read(SKIN), "timelines", "alice_basic"), by_hand)
+        self.wire(BASIC, undo=True)
+        self.assertEqual(wm.dict_get(wm.read(SKIN), "timelines", "alice_basic"), by_hand)
+
+    def test_a_wired_move_plays_its_one_clip_once(self):
+        for form, move in zip(ALICE, ("basic", "heavy", "light")):
+            self.wire(form)
+            path = "content/presentation/timelines/alice_%s.tres" % move
+            with open(os.path.join(REPO, path), encoding="utf-8") as f:
+                shipped = f.read()
+            for text in (wm.read(path), shipped):
+                self.assertEqual(len(re.findall(r"^one_clip = true$", text, re.M)), 1, move)
 
     def test_dry_run_changes_nothing(self):
         before = snapshot(self.root)
@@ -96,7 +155,7 @@ class Wire(unittest.TestCase):
         self.assertEqual(found["fx_schedule"], (-46, 0))
         self.assertEqual([f for k, f, _ in self.cues(TIMELINE) if k == "camera_move"], [-46, -11])    # her face, then behind the spark; no face after the hit
         self.assertEqual(found["camera_shot"], (6, 3))  # from the form's contact, also when the move has more hits
-        self.assertIn('name = &"flight_follow"\npath = PackedStringArray("there 9")', wm.read(TIMELINE))
+        self.assertIn('name = &"flight_follow"\npath = PackedStringArray("there 0")', wm.read(TIMELINE))
         self.assertNotIn("vfx", found)
         self.assertNotIn("tell", found)
         self.assertIn("contact_frame = 46\n", wm.read(TIMELINE))
@@ -104,6 +163,20 @@ class Wire(unittest.TestCase):
         self.assertEqual(wm.dict_get(wm.read(SKIN), "move_swing_sounds", "alice_basic"), '&"swing"')
         self.assertEqual(wm.dict_get(wm.read(SKIN), "move_hit_sounds", "alice_basic"), '&"welt_basic_hit"')
         self.assertEqual(moves, wm.read("content/moves/alice_basic.tres"))
+
+    def test_a_spoken_line_in_an_n_row_is_in_the_timeline_after_every_wire(self):
+        form = os.path.join(self.root, "spoken.form.md")
+        with open(LIGHT, encoding="utf-8") as f:
+            text = re.sub(r"^N \|.*\n", "", f.read(), flags=re.M)
+        with open(form, "w", encoding="utf-8") as f:
+            f.write(text.replace("\nF |", "\nN | -112 | saber_vo_attack | two words\nF |", 1))
+        path = "content/presentation/timelines/alice_light.tres"
+        for _ in range(2):
+            self.wire(form)
+            spoken = [c for c in wm.old_cues(wm.read(path)) if "saber_vo_attack" in c.get("name", "")]
+            self.assertEqual([(int(c["frame"]), int(c.get("scope", 0))) for c in spoken], [(-56, 0)])    # 30 a second, once a move
+        self.assertIn("saber_vo_attack", wm.voice_sounds())
+        self.assertNotIn("hit_heavy", wm.voice_sounds())
 
     def test_a_sound_that_is_not_in_the_library_is_reported(self):
         self.assertNotIn("WARN  the sound", self.wire(BASIC, dry=True))
@@ -141,6 +214,10 @@ class Wire(unittest.TestCase):
         with open(path, "w") as handle:
             handle.writelines(lines)
         self.assertNotIn("frames = 0", self.wire(path) and wm.read(TIMELINE))
+
+    def test_the_body_stands_when_the_last_foot_of_the_run_is_down(self):
+        A = [{"verb": v, "a": a, "b": b} for v, a, b in (("run", -119, -41), ("step", -41, -29), ("gather", -29, -19), ("step", -19, -7))]
+        self.assertEqual(wm.foot_lands(A), {-29: -35})    # a step from standing keeps its row
 
     def test_notice_looks_at_the_thing_the_row_names(self):
         props = [["-90>-20", "alice_bomb", "appear", "hand", "0.2"], ["-60>0", "alice_card", "fly", "enemy", "1"]]
@@ -303,7 +380,58 @@ class Wire(unittest.TestCase):
     def test_vanish_hides_and_shows(self):
         self.wire([f for f in EXAMPLES if "Vanish" in f][0])
         kinds = [k for k, _, _ in self.cues(TIMELINE.replace("basic", "light"))]
-        self.assertEqual((kinds.count("hide"), kinds.count("show"), kinds.count("path")), (2, 2, 1))
+        self.assertEqual((kinds.count("hide"), kinds.count("show"), kinds.count("path")), (2, 2, 2))    # one way for the hero, one for the enemy who is pushed
+
+    def entries(self, moment):
+        return [(re.search(r'preset = &"(\w+)"', e)[1], (re.search(r'^at = "([^"]+)"', e, re.M) or [0, "contact"])[1], (re.search(r'^bone = &"(\w+)"', e, re.M) or [0, ""])[1])
+                for e in wm.read(SCHEDULE.replace("basic", moment)).split("[sub_resource")[1:] if "preset =" in e]
+
+    def test_two_hits_are_timed_from_the_first_and_wait_for_its_freeze(self):
+        """Gintoki's kick is at -30 and his punch at 0. The game counts from the kick, and the kick's freeze of 2 comes in between."""
+        self.wire([f for f in EXAMPLES if "KickAndSend" in f][0])
+        path = TIMELINE.replace("basic", "heavy")
+        text, cues = wm.read(path), self.cues(path)
+        self.assertIn('name = &"run_side_low"', text)
+        self.assertIn("contact_frame = 61", text)
+        self.assertIn('"there 15", "release 72", "hit 74", "home 112"', text)     # the camera arrives at the punch: 57 before the kick + 15 + 2, and goes home when the punch's freeze of 7 is over
+        self.assertIn('PackedStringArray("for 11.5"', text)
+        self.assertIn("fallback_hit_gap_frames = 17\n", text)      # the game does not wait by itself: seen in a film of the light attack
+        for cue in (("sfx", 0, 0), ("sfx", 17, 0), ("impact", 0, 2), ("hitstop", 0, 2), ("hitstop", 0, 3), ("path", 0, 3), ("react", 0, 3)):
+            self.assertIn(cue, cues)
+        fx = self.entries("heavy")
+        for entry in (("hit_blunt", "contact", ""), ("hit_blunt", "contact+34", ""), ("hit_burst", "contact+34", ""), ("blade_trail", "contact-2", "RightFoot")):
+            self.assertIn(entry, fx)
+
+    def test_a_hit_in_the_middle_waits_only_for_the_hits_before_it(self):
+        self.wire([f for f in EXAMPLES if "VanishCut" in f and "Gintoki" in f][0])
+        self.assertEqual([at for name, at, _ in self.entries("light") if name == "slash_arc"], ["contact", "contact+15", "contact+30"])
+        self.assertIn(("glint", "contact-98", ""), self.entries("light"))    # flashes where the form says, not just before the hit
+        self.assertIn("fallback_hit_gap_frames = 8\n", wm.read(TIMELINE.replace("basic", "light")))    # 0, 5+2, 11+2+2: the last hit never before the body
+        out = self.wire([f for f in EXAMPLES if "Skyfall" in f][0])
+        self.assertRegex(out, r"WARN  the game spaces all hits of a move evenly: the number and flash of the hit at frame 12 come 8 frames before")
+        fx = self.entries("heavy")
+        for entry in (("ground_slam", "contact", ""), ("hit_blunt", "contact+28", ""), ("hit_burst", "contact+40", "")):
+            self.assertIn(entry, fx)
+
+    def test_a_first_hit_that_is_the_only_one_has_no_wait(self):
+        clock = wm.hit_clock.Clock(wm.check_form.parse(wm.check_form.forms(BASIC)[0])[1], wm.check_form.LIST["lead"])
+        self.assertEqual([clock.contact(f) for f in (-20, 0, 12)], ["contact-20", "contact", "contact+12"])
+
+    def test_a_film_shows_the_body_late_by_every_freeze_also_the_last(self):
+        path = [f for f in EXAMPLES if "VanishCut" in f and "Gintoki" in f][0]
+        clock = wm.hit_clock.Clock(wm.check_form.parse(wm.check_form.forms(path)[0])[1], wm.check_form.LIST["lead"])
+        self.assertEqual([clock.body_late(f) for f in (0, 1, 5, 6, 11, 12, 19)], [0, 2, 2, 4, 4, 8, 8])
+
+    def test_a_place_nobody_knows_is_not_guessed(self):
+        path = self.form_with_v("hit_burst light M on nose")
+        code, out = wm.wire("alice", path, dry=True)
+        self.assertEqual(code, 1)
+        self.assertRegex("\n".join(out), r"there is no place 'nose'\. Fix: write `on` and one of: chest, .*R_foot")
+
+    def test_warnings_say_what_the_skin_and_the_row_lack(self):
+        wm.put(SKIN, re.sub(r"(?m)^(soot_meshes|hat_bones) = .*\n", "", wm.read(SKIN)))
+        self.assertIn("soot_meshes", self.wire(glob.glob(os.path.join(REPO, "pipeline/alice/forms/Alice_Heavy_*.form.md"))[0], dry=True))
+        self.assertIn("write `on hero` behind the size", self.wire([f for f in EXAMPLES if "WhiteDemon" in f][0], dry=True))
 
     def test_face_and_props_once_the_game_knows_them(self):
         with open(os.path.join(self.root, "game/content_types/timeline_cue.gd"), "a") as f:

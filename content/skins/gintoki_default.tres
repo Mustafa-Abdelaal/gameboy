@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/gintoki/gintoki_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/gintoki_basic.tres" id="tl_basic"]
 
 [resource]
 script = ExtResource("script")
@@ -9,10 +10,27 @@ id = &"gintoki_default"
 display_name = "Gintoki (Default)"
 model_scene = ExtResource("m")
 tint_model = false
-anim_idle = &"custom/Idle"
-anim_attack = &"custom/Slash"
-anim_hit = &"custom/Hit"
+anim_idle = &"custom/Gintoki_Idle"
+anim_attack = &"custom/Gintoki_Basic_OneCut"
+anim_hit = &"imported/HSR_Hit_Light"
+anim_ultimate = &"imported/HSR_Two_CrossCut"
 anim_defeat = &"custom/Defeat"
+moments = {
+&"light_hit": &"imported/HSR_Hit_Light",
+&"heavy_hit": &"imported/HSR_Hit_Heavy",
+&"victory": &"custom/Victory"
+}
 move_anims = {
-&"gintoki_basic": [&"imported/Shared_saber_basic"]
+&"gintoki_basic": [&"custom/Gintoki_Basic_OneCut"],
+&"gintoki_light": [&"custom/Gintoki_Light"],
+&"gintoki_heavy": [&"custom/Gintoki_Heavy"]
+}
+timelines = {
+&"gintoki_basic": ExtResource("tl_basic")
+}
+move_hit_sounds = {
+&"gintoki_basic": &"hit_heavy"
+}
+move_swing_sounds = {
+&"gintoki_basic": &"swing"
 }

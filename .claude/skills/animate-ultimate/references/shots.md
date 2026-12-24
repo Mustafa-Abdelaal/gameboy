@@ -21,6 +21,7 @@ on the right in every shot ("the line" between them is never crossed).
 
 ## The shots
 
+Before `FACE`, `EYES` or `HALF`, look at one picture of the hero's head: helmet, mask, goggles or hair over the eyes? Report it, build no face shot.
 The card names a shot and a yaw, like `FACE@160`; the commands know the rest (`tools/ult/shots.json` holds the numbers below).
 `size` = how many screen heights a body fills. **hero at least** = the share of the picture's height she must fill: `card` and
 `watch` check it. `yaw` is the usual one; without `@` it is taken.

@@ -48,3 +48,4 @@ marks = Dictionary[StringName, int]({
 })
 return_shot = &""
 heroes_only = true
+hides_tags = true

@@ -553,8 +553,9 @@ def check(card):
         if quiet is None:
             bad("W set %s" % name, "no silence between the charge and the fall", "a state `held` of %d frames or more" % TABLE["see"]["held"], "silence")
         else:
+            spoken = wm.voice_sounds()    # one quiet word may be the joke of the silence
             for r in rows["N"]:
-                if re.fullmatch(r"-?\d+", r[0]) and quiet[0] <= int(r[0]) < quiet[1]:
+                if r[1] not in spoken and re.fullmatch(r"-?\d+", r[0]) and quiet[0] <= int(r[0]) < quiet[1]:
                     bad("N %s" % r[0], "a sound starts in the silence %d>%d" % quiet, "before or after it", "silence")
 
     # things, sets, effects, sounds
@@ -586,6 +587,16 @@ def check(card):
         name, there = plan_move.preset(r[1], True)
         if not there:
             bad("V %s" % r[0], "there is no effect '%s' in content/presentation/fx_presets" % (name or r[1]), "take one of the shelf: %s" % ", ".join(sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, "content/presentation/fx_presets/*.tres")))))
+    out += wm.size_faults(rows)
+    palettes = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, "content/presentation/fx_palettes/*.tres")))
+    known = set(palettes) | set(wm.fx_sizes()) | {"auto", "across_lr", "across_rl", "down_right", "down_left", "up_right", "up_left", "up", "down"}
+    for r in rows["V"]:
+        if not plan_move.preset(r[1], True)[1]:
+            continue
+        said = re.sub(r"\(missing\)|\bon \w+|\bat -?[\d.]+, ?-?[\d.]+, ?-?[\d.]+", " ", r[1])      # what is left names a look
+        for word in re.split(r"[,\s]+", said.strip())[1:]:
+            if word and word not in known and not re.fullmatch(wm.SIZE_LIKE, word):
+                bad("V %s" % r[0], "there is no palette '%s'" % word, "one of: %s" % ", ".join(palettes))
     sounds = wm.known_sounds()
     for r in rows["N"]:
         if len(r) < 2 or not re.fullmatch(r"-?\d+", r[0]):
@@ -753,13 +764,14 @@ def build(card):
             cue(a, "gust", name=wind[1], who=1, frames=max(1, min(b - a, wind[3])), amount=round(wm.strength(r[2], wind[2]), 2) if wind[1] != "toward" else wind[2])
 
     # effects
+    sizes = wm.fx_sizes()
     for r in rows["V"]:
         words = re.split(r"[,\s]+", r[1])
         name, _ = plan_move.preset(r[1], True)
         f = wm.span(r)[0]       # the schedule counts 60 frames a second, like the card
-        entries.append(dict(preset=name, palette=next((w for w in words if w in palettes), "light"), size=next((w for w in words if re.fullmatch("S|M|L|XL", w)), "M"),
-                            direction=next((w for w in words if re.fullmatch("across_lr|across_rl|down_right|down_left|up_right|up|down", w)), "auto"),
-                            at="contact" if f == 0 else "contact%+d" % f, weight="light"))
+        entries.append(dict(preset=name, palette=next((w for w in words if w in palettes), "light"), size=next((w for w in words if w in sizes), "M"),
+                            direction=next((w for w in words if re.fullmatch("across_lr|across_rl|down_right|down_left|up_right|up_left|up|down", w)), "auto"),
+                            at="contact" if f == 0 else "contact%+d" % f, weight="light", **plan_move.place(r[1])))
         if any(s["start"] == "cut" and s["a"] == wm.span(r)[1] for s in shots):      # its row ends on a cut: the effect is gone behind it
             entries[-1]["most_frames"] = wm.span(r)[1] - f
     if entries:

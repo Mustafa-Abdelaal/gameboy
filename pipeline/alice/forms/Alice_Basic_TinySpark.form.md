@@ -16,10 +16,10 @@ MUST_NOT: a step forward; a big arm swing; a spell-chanting pose; smoke that hid
 WEAPON: none
 COLOUR: crimson and gold; white-gold only in the pop
 A | -93>-87 | ready   | none     | none    | upright | none   | planted | ease  | turned a little off the enemy, weight on the back hip, right hand near the waist |
-A | -87>-57 | gather  | R_hand   | up      | upright | back   | planted | build | hand floats up in front of the collarbone, wrist turned out | recipe over idle
-A | -57>-27 | wait    | R_finger | none    | upright | back   | planted | drift | middle finger pressed on the thumb while the spark folds itself there; she smirks, then looks over at the enemy | recipe, held
-A | -27>-23 | strike  | R_finger | forward | upright | none   | planted | burst | fingers snap open, wrist tips forward 25 degrees, arm hardly moves | recipe
-A | -23>-13 | follow  | R_hand   | up      | upright | none   | planted | brake | hand drifts up and out, fingers spread | recipe
+A | -87>-57 | gather  | R_hand   | up      | upright | back   | planted | build | hand floats up beside her shoulder, elbow bent and easy | recipe over idle
+A | -57>-27 | wait    | R_finger | none    | upright | back   | planted | drift | middle finger pressed on the thumb while the spark folds itself there, hand still beside her shoulder; she smirks, then looks over at the enemy | recipe, held
+A | -27>-23 | strike  | R_finger | forward | upright | none   | planted | burst | fingers flick open beside her shoulder, wrist tips forward 25 degrees, arm hardly moves | recipe
+A | -23>-13 | follow  | R_hand   | up      | upright | none   | planted | brake | hand drifts a little up and out, fingers spread | recipe
 A | -13>8   | hold    | R_hand   | none    | upright | none   | planted | drift | hand stays up, she watches the spark fly and pop | recipe, held
 A | 8>32    | settle  | R_hand   | down    | upright | none   | planted | ease  | hand sinks to her side, hips shift back, she is in her idle again |
 E | -93>0   | stand   | in its idle
@@ -31,6 +31,8 @@ G | -93 | 0.0 | 6.3  | 0.0 | 0.0
 G | 0   | 0.0 | 6.3  | 0.0 | 0.0
 G | 12  | 0.0 | 6.45 | 0.0 | 0.0
 G | 32  | 0.0 | 6.3  | 0.0 | 0.0
+N | -50 | alice_vo_basic | "Pop!" or "Boop.", said as the snap comes
+
 F | -93>-87 | neutral    | target | level
 F | -87>-42 | half_smile | hand   | tilts 12 degrees to her right
 F | -42>8   | half_smile | target | still tilts 12 degrees to her right
@@ -44,9 +46,10 @@ P | -24>0   | spark | fly    | low_arc      | 0.15 m        | rises 0.25 m, spin
 P | 0>4     | spark | burst  | on_target    | 0.15 > 0 m    | swallowed by the star
 V | -24>10  | bolt_small crimson M           | BODY | behind the spark | 1.2 m long, ember ribbon, each point lives 10
 V | 0>10    | hit_burst light M              | CORE | target's chest   | 0.9 m, star and ring 1.0 m
+V | 0>60    | spark_shower light S           | CORE | target's chest   | a handful of sparks that hop on the floor
 V | 1>28    | embers fire S                  | BODY | target's chest   | 14 bits, 0.03 m, they fall
-M | -93>-22 | face    | cut    | still                             | from the front, waist to hat, her face and the spark at her fingers
-M | -22>-4  | target  | follow | cuts behind the spark, goes with it | the spark, then the whole enemy
+M | -93>-22 | face    | cut    | still                             | from the front, waist to hat, her face and the spark beside it
+M | -22>12  | target  | cut    | still                             | a standing shot: the spark flies in and pops on the whole enemy
 M | 12>32   | neutral | return | smooth                            | battle view
 D | -23>8   | right sleeve                | trails the wrist by 6 frames
 D | 8>32    | cape, hair, left sleeve     | one soft swing, then still

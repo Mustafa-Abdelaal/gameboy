@@ -7,6 +7,8 @@ extends RefCounted
 ## where it is now. The last point must be home. The ease says how it gets to this point from the one before.
 ## `spin <turns>` on a point lets the body tumble backwards over its own middle: the turns it has made by then since the
 ## path began, e.g. "9 up 5 away 3 spin 1 rise". A point without it keeps the turns; home ends on whole turns.
+## The first line may be `for <metres>`, e.g. "for 11.5": the distance between the two fighters' places the path was
+## planned for. A hero's path is then fitted to the real distance (`fitted`), and he turns to the other fighter on it.
 
 ## Direction words -> x = to the right of the way to the other fighter, y = up, z = toward the other fighter.
 const DIRECTIONS := {
@@ -19,6 +21,7 @@ const DIRECTIONS := {
 }
 const HOME := &"home"
 const SPIN := &"spin"
+const FOR := &"for"
 ## linear: steady. in: starts slowly. out: ends slowly. in_out: both. rise: thrown up, the height slows down
 ## like a ball, sideways stays steady. fall: the height speeds up, sideways stays steady. cut: waits, then
 ## stands there at once on that frame (a blink).
@@ -28,19 +31,47 @@ var frames := PackedInt32Array()
 var points := PackedVector3Array()
 var eases: Array[StringName] = []
 var spins := PackedFloat32Array()
+## The metres of the `for` line, 0 = none.
+var planned_gap := 0.0
+## True for a path made by `fitted`: the body turns to the other fighter while it is on it.
+var faces_other := false
 ## What is wrong with the lines, one plain sentence each. A path with problems is not played.
 var problems := PackedStringArray()
 
 
 static func parse(lines: PackedStringArray) -> BodyPath:
 	var path := BodyPath.new()
-	if lines.is_empty():
-		path.problems.append("the path has no points: write one line per point, like \"6 up 1.1 rise\" and last \"40 home\"")
 	for line in lines:
 		path._read(line)
+	if path.frames.is_empty() and path.problems.is_empty():
+		path.problems.append("the path has no points: write one line per point, like \"6 up 1.1 rise\" and last \"40 home\"")
 	if path.problems.is_empty() and path.points[-1] != Vector3.ZERO:
 		path.problems.append("the path does not end at home: the last line must be \"<frame> home\", not \"%s\"" % lines[-1])
 	return path
+
+
+## This path for two fighters who stand `real_gap` metres apart (flat). The points up to the other fighter are
+## stretched or squeezed so that the nearest one keeps its planned distance to it; a point behind it keeps its distance
+## too. Sideways and up stay as written. A path without a `for` line comes back as it is.
+func fitted(real_gap: float) -> BodyPath:
+	if planned_gap <= 0.0 or real_gap <= 0.0:
+		return self
+	var out := BodyPath.new()
+	out.frames = frames
+	out.points = points.duplicate()
+	out.eases = eases
+	out.spins = spins
+	out.planned_gap = real_gap
+	out.faces_other = true
+	var more := real_gap - planned_gap
+	var nearest := 0.0
+	for point in points:
+		if point.z <= planned_gap:
+			nearest = maxf(nearest, point.z)
+	var stretch := maxf(nearest + more, 0.0) / nearest if nearest > 0.0 else 1.0
+	for i in points.size():
+		out.points[i].z = points[i].z + more if points[i].z > planned_gap else points[i].z * stretch
+	return out
 
 
 func last_frame() -> int:
@@ -101,6 +132,12 @@ static func _between(a: Vector3, b: Vector3, k: float, ease_name: StringName) ->
 
 func _read(line: String) -> void:
 	var words := line.strip_edges().split(" ", false)
+	if not words.is_empty() and StringName(words[0]) == FOR:
+		if frames.is_empty() and planned_gap == 0.0 and words.size() == 2 and words[1].is_valid_float() and words[1].to_float() > 0.0:  # two words  # tune-ok
+			planned_gap = words[1].to_float()
+		else:
+			problems.append("path line \"%s\": only the first line may be \"for <metres>\", the distance between the fighters the path was planned for, above 0" % line)
+		return
 	if words.is_empty() or not words[0].is_valid_int():
 		problems.append("path line \"%s\" must start with a whole frame number, like \"6 up 1.1\"" % line)
 		return

@@ -7,6 +7,7 @@ extends RefCounted
 ## reads it), and puts the frames asked for into one picture.
 ##   --watch=<out.json> [--watch-strip=<out.png> --watch-frames=0,2.5,...] (timeline frames, 0 = the move's start)
 ##   [--watch-beats=<from>:<to>:<name>|...] (form frames, 0 = the hit) [--watch-cols=4]
+##   [--watch-zero=<form frame of the first hit>] (a form counts from its main hit, which need not be the first)
 ##   [--watch-faces=<timeline frame>]: what covers the eyes and the mouth is measured until then, not only until the hit
 
 const BONES: Array[StringName] = [&"Hips", &"Spine", &"Chest", &"Neck", &"Head", &"LeftUpperArm", &"LeftLowerArm", &"LeftHand",
@@ -18,6 +19,10 @@ const MAX_FRAMES := 420  # tune-ok
 ## Frames recorded after the camera has come to rest.
 const REST_FRAMES := 6  # tune-ok
 const LABEL_HEIGHT := 34  # tune-ok
+## So long after the film the hero may take to be home and in his idle.
+const END_FRAMES := 90  # tune-ok
+## What a hero hits with.
+const LIMBS: Array[StringName] = [&"RightHand", &"LeftHand", &"RightFoot", &"LeftFoot"]
 ## The eye and mouth test: lines from the camera to points on the nearer eye and on the mouth. Meshes with one of these words in their
 ## name are the face itself and hide nothing (`turned away` is judged from the head's direction).
 const FACE_PARTS: Array[String] = ["face", "eye", "brow", "pupil", "mouth", "teeth", "tongue"]
@@ -97,9 +102,15 @@ static func run(tree: SceneTree, args: Dictionary) -> int:
 		if rest > REST_FRAMES:
 			break
 		await tree.process_frame
+	var end := _end(hero)
+	for i in END_FRAMES:
+		if end["off"] == 0.0 and not end["hidden"] and end["idle"]:
+			break
+		await tree.process_frame
+		end = _end(hero)
 	_draw(tree, true)
 	var size := tree.root.get_visible_rect().size
-	var data := {"contact": timeline.contact_frame, "fps": timeline.fps, "aspect": size.x / size.y, "home": home, "rows": rows,
+	var data := {"contact": timeline.contact_frame, "fps": timeline.fps, "aspect": size.x / size.y, "home": home, "rows": rows, "end": end,
 			"hero_height": scene._cues._height_of(hero), "enemy_height": scene._cues._height_of(enemy),
 			"facing": _numbers(enemy.home_position - hero.home_position)}
 	if hero._face != null:
@@ -156,6 +167,7 @@ static func _enemy_of(scene: Node, action: BattleEvent) -> CombatantView:
 
 static func _row(scene: Node, now: float, hero: CombatantView, enemy: CombatantView) -> Dictionary:
 	var row := {"frame": now, "camera": _camera(scene._camera), "hero": _body(hero), "enemy": _body(enemy)}
+	row["hero"]["holds"] = _holds(hero)
 	for prop in scene._cues.prop_player._live:
 		if prop.line >= 0 and prop.node.visible:
 			row["thing"] = _numbers(prop.node.global_position)
@@ -182,6 +194,26 @@ static func _body(view: CombatantView) -> Dictionary:
 			if index >= 0:
 				out["bones"][bone] = _numbers((skeleton.global_transform * skeleton.get_bone_global_pose(index)).origin)
 	return out
+
+
+## Where the weapon in each hand is from grip to tip, or the hand or foot itself ("bare").
+static func _holds(view: CombatantView) -> Dictionary:
+	var out := {}
+	for limb in LIMBS:
+		var where: Array[StringName] = [limb]
+		var hold := BladeHold.find(view, where)
+		if hold != null:
+			var pose := hold.now()
+			out[limb] = {"grip": _numbers(pose * hold.grip), "tip": _numbers(pose * hold.tip), "bare": hold.bare}
+	return out
+
+
+## How the hero stands after the move: metres from his place, hidden or not, and whether his idle plays.
+static func _end(view: CombatantView) -> Dictionary:
+	var clip := String(view._anim.current_animation) if view._anim != null else ""
+	var idles := [String(view._clips.get(&"idle", &"")), String(view._held_loop())]
+	return {"off": snappedf(view.path_offset().length(), 0.001), "hidden": view.is_cue_hidden() or not view.is_visible_in_tree(),  # tune-ok
+			"clip": clip, "idle": clip != "" and clip in idles}
 
 
 ## What the skinned meshes themselves show, which bones cannot: "eyes" and "mouth" the share of the nearer eye and of
@@ -278,7 +310,7 @@ static func _strip(tree: SceneTree, stills: Array[Dictionary], timeline: MoveTim
 		picture.position = at + Vector2(0, LABEL_HEIGHT)
 		page.add_child(picture)
 		var label := Label.new()
-		var frame := roundi((stills[i]["frame"] - timeline.contact_frame) * 60.0 / timeline.fps)  # tune-ok
+		var frame := roundi((stills[i]["frame"] - timeline.contact_frame) * 60.0 / timeline.fps) + int(args.get("watch-zero", "0"))  # tune-ok
 		label.text = "%d  %s" % [frame, _beats_at(args.get("watch-beats", ""), frame)]
 		label.position = at + Vector2(8, 2)  # tune-ok
 		label.add_theme_font_size_override("font_size", 22)  # tune-ok

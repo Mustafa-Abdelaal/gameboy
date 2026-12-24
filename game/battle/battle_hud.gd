@@ -273,6 +273,11 @@ func hide_action_bar() -> void:
 	_action_row.modulate.a = 0.0
 
 
+## Are the action buttons on screen? (The subtitle goes lower when they are not.)
+func action_bar_up() -> bool:
+	return _action_row.is_visible_in_tree() and _action_row.modulate.a > 0.0
+
+
 ## Shows the action bar for `actor` (null: nobody can act, the bar fades out). `skills[i]` is the
 ## actor's move of kind `ACTION_KINDS[i]` (or null), `usable[i]` whether it can be used now.
 func show_buttons(actor: Combatant, points: int, skills: Array, usable: Array, selected: MoveData, swap_mode: bool, back_row_exists: bool, can_swap: bool) -> void:

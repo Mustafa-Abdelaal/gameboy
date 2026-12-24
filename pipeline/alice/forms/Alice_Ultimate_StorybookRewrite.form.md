@@ -85,11 +85,35 @@ P | -148>-128 | seal | appear | between_hands | 0.05 > 0.14 m | a spark of crims
 P | -128>-98 | seal | grow | between_hands | 0.14 > 0.34 m | a small seal, never over her face
 P | -98>-94 | seal | fade | between_hands | 0.34 m | the set's own seal takes over
 V | -396>-380 | glint, light, S | CORE | her fingers | the spark of the snap
+V | -395>-388 | spark_shower, light, S, up_left, on hand | CORE | her fingers | hard sparks fly off the snap
 V | -388>-360 | shock_floor, light, XL | CORE | floor under her | the ring of the snap runs out
+V | -386>-344 | paper_dust, light, XXL, on hero | SMOKE | floor under her | scraps lifted where the floor turns into a page
+V | -336>-288 | paper_dust, light, XL, at 0,0,6 | SMOKE | the gate | the page puffs where the gate shoots up
+V | -329>-288 | paper_dust, light, L, on floor at 1.75,2.7,6.3 | SMOKE | first roof | scraps puff out where the roof drops on
+V | -326>-288 | paper_dust, light, L, on floor at -1.75,2.7,6.3 | SMOKE | second roof | the same
+V | -314>-288 | paper_dust, light, L, on floor at -3.6,4.8,7 | SMOKE | the tall tower's roof | the same
+V | -304>-288 | spark_shower, light, XL, at 0,4,7 | CORE | the clock tower | the last tower clicks in
+V | -272>-232 | paper_dust, light, XL, at 5.8,0,1.4 | SMOKE | foot of the gears | the big gear lands
+V | -270>-232 | spark_shower, light, L, on floor at 5.7,2.9,2.7 | CORE | where the teeth meet | the teeth catch
+V | -262>-232 | spark_shower, light, L, on floor at 5.7,1.6,2.6 | CORE | where the teeth meet | and the small gear
+V | -98>-58 | mote_gather, light, XL, on floor at 0,8.6,0 | CORE | the seal | motes and threads of light run into it with the ribbons
+V | -84>-58 | mote_gather, light, XL, on floor at 0,8.6,0 | CORE | the seal | more of them
+V | -54>-20 | drips, crimson, XXL, on floor at 0,11,0 | BODY | under the seal | wax lets go of its underside, drop by drop, into the silence
+V | -34>-20 | air_streaks, light, XXL | BODY | under the falling seal | the air tears past it
+V | -19>0 | air_streaks, light, XXL | BODY | under the falling seal | the same in the wide shot
+V | -9>0 | air_streaks, light, XXL | BODY | under the falling seal | and once more, just before it lands
 V | 0>40 | shock_floor, crimson, L | BODY | floor under the enemies | the stamp pushes the air out
-V | 28>88 | mega_blast, crimson, XL | CORE | enemies' centre | first burst
+V | 0>88 | stamp_rim, crimson, XXL | BODY | rim of the seal | splinters, lumps and two layers of dust shoot out from under the rim
+V | 1>88 | paper_dust, light, XL | SMOKE | rim of the seal | the page's dust rolls out
+V | 28>88 | mega_blast, crimson, XXL | CORE | enemies' centre | first burst
+V | 28>150 | ground_crack, crimson, XL | ROCK | enemies' centre | plates of the arena's ground heave up; the crater stays, and sinks after the move
+V | 29>88 | debris_rocks, crimson, XXL | ROCK | enemies' centre | earth and stones fly, fall and bounce
+V | 30>150 | lump_burst, crimson, XXL | CORE | enemies' centre | thick lumps of wax with glowing edges, smoke behind them; they bounce and lie there
+V | 32>74 | lens_lumps, crimson, M | CORE | the camera | burning lumps of wax fly past the camera on both sides
+V | 28>88 | body_trail, crimson, XL | SMOKE | the thrown enemy | smoke and embers along its way
 V | 52>90 | shock_floor, light, XL | CORE | enemies' centre | the second, bigger ring
-V | 60>150 | embers, light, L | BODY | enemies' centre | ash and sparks
+V | 30>150 | ember_drift, crimson, XL | BODY | enemies' centre | cinders ride the hot air, ash between them
+V | 90>150 | lens_cinders, crimson, M | BODY | edges of the picture | cinders close to the camera, never over her face
 W | -510>136 | stage dark, obsidian and slate | warm rim light on her hair
 W | -394>106 | set storybook | open -394>-344, castle -344>-288, works -288>-232, whole -232>-186, idle -186>-150, charge -150>-58, held -58>-40, fall -40>0, press 0>8, tear 8>28, blast 28>106
 W | -98>-20 | crimson light | soft, over the enemies and the floor
@@ -97,6 +121,7 @@ W | 0>24 | jolt | strong: the floor gives way under it
 W | 28>110 | jolt | strong, two kicks
 W | 28>150 | set pages | burst 28>98, snow 98>150
 N | -510 | welt_lattice_rise | the light goes out, the book opens
+N | -476 | alice_vo_ult_once | "Once upon a time...", close on her face; over before the snap
 N | -396 | archer_layer_mark_glass | her fingers snap
 N | -392 | saber_ult_scatter | the page runs out over the floor
 N | -340 | layer_lattice_ring_a | towers shoot up
@@ -109,7 +134,8 @@ N | -146 | layer_lattice_hum | the spark
 N | -138 | ultimate_charge | it climbs
 N | -98 | welt_lattice_gather | the world feeds it
 N | -62 | layer_lattice_suck | the last breath in
-N | -38 | mydei_layer_heat_rise | the fall
+N | -56 | alice_vo_ult_end | "...The end.", in the silence, as her palm goes down
+N | -22 | mydei_layer_heat_rise | the fall
 N | 0 | mydei_ult_press | the stamp
 N | 8 | welt_lattice_break | cracks to the horizon
 N | 28 | ultimate_blast | the burst

@@ -29,6 +29,15 @@ visible = false
 [node name="|model|arm_S_SKIN_012" parent="Wrap/Rig/NULL_2/GeneralSkeleton"]
 visible = false
 
+[node name="|model|arm_S_SKIN_013" parent="Wrap/Rig/NULL_2/GeneralSkeleton"]
+visible = false
+
+[node name="|model|arm_S_SKIN_014" parent="Wrap/Rig/NULL_2/GeneralSkeleton"]
+visible = false
+
+[node name="|model|arm_S_SKIN_016" parent="Wrap/Rig/NULL_2/GeneralSkeleton"]
+visible = false
+
 [node name="|model|arm_S_SKIN_028" parent="Wrap/Rig/NULL_2/GeneralSkeleton"]
 visible = false
 

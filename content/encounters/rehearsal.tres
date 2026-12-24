@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1"]
 [ext_resource type="Resource" path="res://content/enemies/training_dummy.tres" id="2"]
 [ext_resource type="Script" path="res://game/content_types/encounter_data.gd" id="3"]
-[ext_resource type="Resource" path="res://content/stages/obsidian_duel.tres" id="4"]
+[ext_resource type="Resource" path="res://content/stages/dirt_duel.tres" id="4"]
 
 [resource]
 script = ExtResource("3")

@@ -18,6 +18,7 @@ const SPEED := 2.0
 
 var _skin: SkinData
 var _kept: Dictionary
+var _undo: Array[Callable] = []  # puts back what a test changed in the loaded content
 
 
 func before_test() -> void:
@@ -30,6 +31,9 @@ func after_test() -> void:
 	if _skin != null:
 		_skin.timelines = _kept
 		_skin = null
+	for put_back in _undo:
+		put_back.call()
+	_undo.clear()
 	RunSetup.rehearse_hero = &""
 	RunSetup.fixed_encounter = &""
 	FlashLimiter.reset_for_test()

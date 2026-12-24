@@ -66,7 +66,7 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
   her face alone, else waist to hat, both from the front; `low_wide` with "front" = her and something big beside her;
   `wide` `cut` = the blast from far away; `target` `follow` with "cuts behind the orb, goes with it" = with the thing that flies, up to the enemy. Gaze `camera` in the `F` row turns the head to the player, in a `face` shot only. `cut` jumps there; `push` or `pull` glides. `watch` measures if the face reads.
   A row nothing fits is printed by `plan` and `wire`: change its words, never leave it.
-- **Several hits** (every new light, 2 to 5): one `C` row each, the first at 0, the same even gap (10 to 24), the last the
+- **Several hits** (every light, 2 to 5): one `C` row each, the first at 0, the same even gap (10 to 24), the last the
   strongest. Each has its own level, freeze and sound words, an `E` row that starts on it, and `V` rows. A prop needs a `P` row
   `lock` that ends on each hit, with `hover` between. Example: `Alice_Light_PrototypeB`. `hits` in `content/moves` must say the same number.
 - **Contact kinds**: `hit`, `miss`, `give` (a buff arrives), `release` (the thing leaves the hand).
@@ -84,6 +84,10 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
   (the late wound), as long as he still stands there.
 - Other verbs: a clip name, or `recipe` (poses from the gesture library), or empty so `find` chooses. A field with
   the word `recipe` in it is a recipe, also when it names a clip. "her idle" means nothing.
+- A strike row's clip seconds must put the clip's own hit on frame 0. Its hit time is `contact` under `blows` in the clip's json in
+  `tools/anim/index/`: start second + (frames before 0) / 60 x speed = contact. Contact 0.45, strike `-6>2`, clip 0.35-0.48, speed 0.98:
+  0.35 + 6/60 x 0.98 = 0.45. The `wait` row ends before the clip starts moving down.
+- Feet `planted` but `find` says the piece is "in the air" (the clip hops): take another clip.
 - A recipe beat needs a gesture word in its pose sentence, for each hand that acts: [gestures](gestures.md).
   `form` prints which one it read, or `FAIL` with the two nearest.
 
@@ -112,6 +116,12 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
 | `D` | part `soot` | comic smudges on her face, gone at the row's last frame |
 | `D` | part `hat`, "crooked" | her hat sits askew, straight again at the row's last frame |
 | `W` | `jolt` ("strong", "weak") | the arena itself jumps, twice, and rolls out; its lamps swing |
+| `N` | a frame, a sound of audio.tres, what it is | a spoken line or a sound on its own frame, for example frame -30, `alice_vo_heavy_oh`, "...Oh." (the names: `voice-lines` skill) |
+
+Sounds for a hero with none of his own, from `content/audio/audio.tres`: blade `swing`, `slash`, `saber_light_hit`; wood or fist
+`hit_heavy_body`, `mydei_light_hit`, `mydei_heavy_hit`; ground `mydei_ult_quake`, `mydei_layer_heavy_stone`; magic
+`layer_lattice_ring_a`, `layer_lattice_chime`, `buff_up`. A voice line not recorded gets no `N` row: write it above the form.
+
 | `E` | `notice` | the enemy's head follows the thing the sentence names (the hero if none) |
 | `E` | `brace` | leans away before the hit and flows into the hit |
 

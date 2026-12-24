@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/streak.png" id="streak"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/glint_star.png" id="glint_star"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/twinkle.tres" id="twinkle"]
+
+[sub_resource type="Resource" id="long"]
+script = ExtResource("ramp")
+name = &"long"
+kind = 7
+chunk = 3
+texture = ExtResource("streak")
+delay = 0
+life = 1
+spark_count = 22
+spark_size = 0.075
+bit_size_min = 0.5
+bit_stretch = 8
+spark_speed = 8.4
+spark_speed_min_share = 0.35
+spark_spread_degrees = 85
+spark_gravity = 12
+spark_emit_radius = 0.06
+bounces = 2
+bounce_height = 0.45
+bounce_speed = 0.7
+bit_life_spread = 0.5
+size_curve = ExtResource("hold_shrink")
+uneven = 0
+draw_order = 2
+additive = false
+
+[sub_resource type="Resource" id="fine"]
+script = ExtResource("ramp")
+name = &"fine"
+kind = 7
+chunk = 3
+texture = ExtResource("streak")
+delay = 0.0167
+life = 0.7
+spark_count = 34
+spark_size = 0.04
+bit_size_min = 0.5
+bit_stretch = 9
+spark_speed = 11
+spark_speed_min_share = 0.25
+spark_spread_degrees = 120
+spark_gravity = 12
+spark_emit_radius = 0.05
+bounces = 1
+bounce_height = 0.4
+bit_life_spread = 0.6
+size_curve = ExtResource("hold_shrink")
+uneven = 0
+draw_order = 2
+tone_low = &"body"
+tone_mid = &"core"
+additive = false
+
+[sub_resource type="Resource" id="pops"]
+script = ExtResource("ramp")
+name = &"pops"
+kind = 3
+texture = ExtResource("glint_star")
+size_curve = ExtResource("twinkle")
+bit_life_spread = 0.45
+draw_order = 2
+bit_size_min = 0.35
+delay = 0.0333
+life = 0.4
+spark_count = 7
+spark_size = 0.28
+spark_speed = 3
+spark_spread_degrees = 180
+spark_emit_radius = 0.35
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"spark_shower"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("long"), SubResource("fine"), SubResource("pops")])
+
+[resource]
+script = ExtResource("preset")
+id = &"spark_shower"
+use_for = "Hard bright sparks that stretch with their speed, fall and hop on the floor. Metal on something hard, a snap of the fingers, a lock that catches. Size S for a snap."
+look = SubResource("the_look")
+place = 0
+lead_frames = 0
+fly_frames = 0
+stays = true

@@ -4,6 +4,8 @@ extends Node3D
 ## Arguments after `--`: --bench=<preset,preset or all> --palette= --weight= --direction= --out=<folder> [--lamp-only]
 ## Per preset it writes out/<preset>/frames/*.png (every 2nd frame, the lamp off, for the score) and
 ## out/<preset>/sheet.png (12 moments with the lamp on). `basic` plays a whole light attack from these presets.
+## --stage=<name in content/stages> = another arena.
+## --battle = at the strength it has in a battle whose impact drawing or ultimate already used the one big flash.
 ## --size= overrides the size a preset is shown in (LARGE below, otherwise M); --wide shows any size from the
 ## far camera, with the whole body in the picture.
 
@@ -29,9 +31,10 @@ extends Node3D
 const SETTLE_FRAMES := 6
 const STILL_VISIBLE := 0.04  # share of the strongest picture
 const BASIC := [["glint", "S", "contact-24"], ["bolt_small", "M", "contact"], ["hit_burst", "M", "contact"], ["dust_puff", "S", "contact"], ["embers", "M", "contact+4"]]
-const ALL := ["glint", "bolt_small", "hit_burst", "embers", "dust_puff", "blast", "shock_floor", "ground_slam", "charge_gather", "magic_circle", "pillar", "aftermath_smoke", "mega_blast", "soot_cloud", "basic"]
+const ALL := ["glint", "bolt_small", "hit_burst", "embers", "dust_puff", "blast", "shock_floor", "ground_slam", "charge_gather", "magic_circle", "pillar", "aftermath_smoke", "mega_blast", "soot_cloud",
+	"debris_rocks", "ground_crack", "lump_burst", "spark_shower", "glitter", "ember_drift", "mote_gather", "drops", "air_streaks", "lens_cinders", "afterglow", "paper_dust", "body_trail", "splinters", "stamp_rim", "drips", "lens_lumps", "basic"]
 ## The size the larger presets are used in; their sheets show the whole picture, not only the target.
-const LARGE := {"blast": "XL", "mega_blast": "XXL", "soot_cloud": "M", "ground_slam": "XL", "aftermath_smoke": "XL", "shock_floor": "L", "charge_gather": "L", "pillar": "M"}
+const LARGE := {"blast": "XL", "mega_blast": "XXL", "soot_cloud": "M", "ground_slam": "XL", "aftermath_smoke": "XL", "shock_floor": "L", "charge_gather": "L", "pillar": "M", "debris_rocks": "L", "ground_crack": "L", "lump_burst": "L"}
 
 var _camera: Camera3D
 var _actor: Node3D
@@ -48,6 +51,9 @@ func _ready() -> void:
 		var parts := a.trim_prefix("--").split("=")
 		_args[parts[0]] = parts[1] if parts.size() > 1 else "1"
 	_picks = load(FxPicks.PATH)
+	if _args.has("stage"):
+		stage = load("res://content/stages/%s.tres" % _args["stage"])
+	FlashLimiter.keep_room(_args.has("battle"))  # the same refusal the battle gives
 	_build()
 	_run()
 
@@ -164,6 +170,9 @@ func _count(player: FxSchedulePlayer) -> void:
 			continue
 		if node is CPUParticles3D:
 			bits += (node as CPUParticles3D).amount
+			draws += 1
+		elif node is MultiMeshInstance3D:
+			bits += (node as MultiMeshInstance3D).multimesh.instance_count
 			draws += 1
 		elif node is MeshInstance3D:
 			draws += 1

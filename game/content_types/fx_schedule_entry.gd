@@ -45,6 +45,9 @@ enum Attach { ACTOR, TARGET, EACH_ENEMY, STAGE_CENTRE, BONE, CAMERA, ENEMY_CENTR
 ## `contact` (a wind-up or flight starts early enough by itself), or the start in frames: `contact-24`, `contact+6`.
 @export var at: String = "contact"
 @export var weight: StringName = &"light"
+## Another place than the preset's own: a word of FxPreset.PLACES (empty = its own). `offset` moves it from there, in
+## metres: x to the side, y up, z on along the hit.
+@export var on: StringName
 ## Above 0: the effect is taken away after this many frames, however long it could go on. For an effect whose shot ends
 ## with a cut: nobody sees it go, and the move does not wait for its last smoke.
 @export var most_frames: int

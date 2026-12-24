@@ -5,9 +5,11 @@ extends RefCounted
 const MIX_SHADER := preload("res://game/battle/scene_fx_ramp.gdshader")
 const ADD_SHADER := preload("res://game/battle/scene_fx_ramp_add.gdshader")
 const BLADE_SHADER := preload("res://game/battle/blade_ribbon.gdshader")
+const CHUNK_SHADER := preload("res://game/battle/fx_chunk.gdshader")
 const EROSION_STOPS := 9  # samples of the erosion curve on the particles' colour ramp  # tune-ok
 const REDRAW_SLIDE := 0.37  # how far the noise jumps per redraw; any uneven number does  # tune-ok
 const TINY := 0.001  # never a zero scale  # tune-ok
+const FAR := 30.0  # metres around itself in which a wake is never culled  # tune-ok
 
 var layer: SceneFxRampLayer
 var node: Node3D
@@ -19,6 +21,9 @@ var _k := 1.0
 var _spots: Array[Vector3] = []  # TRAIL: x, y, z of each place, newest last
 var _spot_times := PackedFloat32Array()
 var _ribbon: BladeRibbon  # BLADE
+var debris: FxDebris  # DEBRIS
+var _wake: FxWake  # WAKE
+var _rng := RandomNumberGenerator.new()
 
 
 func _init(fx: SceneFx, from: SceneFxRampLayer, rng: RandomNumberGenerator) -> void:
@@ -33,6 +38,9 @@ func _init(fx: SceneFx, from: SceneFxRampLayer, rng: RandomNumberGenerator) -> v
 			node = _lamp()
 		SceneFxRampLayer.Kind.BITS:
 			node = _bits(rng.randi())
+		SceneFxRampLayer.Kind.DEBRIS, SceneFxRampLayer.Kind.WAKE:
+			_rng.seed = rng.randi()
+			node = _many()
 		_:
 			node = _card()
 	node.visible = false
@@ -68,6 +76,10 @@ func step(t: float) -> bool:
 		_tell(&"floor_y", _fx.floor_height())
 		if layer.kind == SceneFxRampLayer.Kind.BITS:
 			(node as CPUParticles3D).emitting = true
+		elif node is MultiMeshInstance3D:
+			_throw()
+	if layer.matter != null:
+		_tell(&"dim", layer.matter.light_share(_fx.surroundings()))
 	var strength := _at(layer.strength_curve, f, 1.0) * (1.0 if layer.dims_heat_only else _fx.strength)
 	match layer.kind:
 		SceneFxRampLayer.Kind.BLADE:
@@ -77,6 +89,14 @@ func step(t: float) -> bool:
 				redraw_blade()
 			return lives
 		SceneFxRampLayer.Kind.BITS:
+			return true
+		SceneFxRampLayer.Kind.DEBRIS:
+			(node as MultiMeshInstance3D).multimesh.buffer = debris.buffer(local, deg_to_rad(layer.bit_tumble))
+			_tell(&"heat", _fx.strength)
+			return true
+		SceneFxRampLayer.Kind.WAKE:
+			if _wake != null:
+				(node as MultiMeshInstance3D).multimesh.buffer = _wake.buffer(local)
 			return true
 		SceneFxRampLayer.Kind.LAMP:
 			(node as OmniLight3D).light_energy = layer.lamp_energy * strength
@@ -98,6 +118,8 @@ func step(t: float) -> bool:
 	var gone := maxf(local - layer.life, 0.0) / layer.trail_seconds if layer.kind == SceneFxRampLayer.Kind.TRAIL else 0.0
 	_tell(&"erode", maxf(_at(layer.erode_curve, f, 0.0), gone))
 	_tell(&"heat", _at(layer.heat_curve, f, 1.0) * (_fx.strength if layer.dims_heat_only else 1.0))
+	if layer.churn > 0.0:
+		_tell(&"cooling", _at(layer.cooling_curve, f, 0.0))
 	var cells := layer.flipbook.x * layer.flipbook.y
 	if cells > 1:
 		_tell(&"cell", mini(floori(f * cells), cells - 1))
@@ -121,8 +143,45 @@ func warm() -> void:
 		(node as CPUParticles3D).emitting = true
 	elif layer.kind == SceneFxRampLayer.Kind.BLADE:
 		BladeRibbon.draw_tiny((node as MeshInstance3D).mesh as ImmediateMesh, _fx.global_position)
+	elif node is MultiMeshInstance3D:
+		var mm := (node as MultiMeshInstance3D).multimesh
+		for i in mm.instance_count:
+			mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * SceneFx.WARM_SCALE), Vector3.ZERO))
+			mm.set_instance_color(i, Color.WHITE)  # tune-ok
 	elif node is MeshInstance3D and layer.kind != SceneFxRampLayer.Kind.TRAIL:
 		node.scale = Vector3.ONE * SceneFx.WARM_SCALE
+
+
+## The node of the thrown pieces, or of the puffs behind them.
+func _many() -> MultiMeshInstance3D:
+	var mi := MultiMeshInstance3D.new()
+	if layer.runtime_mesh == null:
+		layer.runtime_mesh = FxDebris.mesh_of(layer.chunk) if layer.kind == SceneFxRampLayer.Kind.DEBRIS else QuadMesh.new()
+	mi.multimesh = FxDebris.many(layer.runtime_mesh, maxi(roundi(layer.spark_count * _fx.count_scale), 1))
+	mi.material_override = material()
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if layer.casts_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
+
+
+## The pieces fly now. From here on they are on their own in the world, whatever the effect's place does.
+func _throw() -> void:
+	node.top_level = true
+	node.global_transform = Transform3D(_fx.global_basis.orthonormalized() * Basis.from_scale(Vector3.ONE * _k), _fx.to_global(layer.offset * _k))
+	var mi := node as MultiMeshInstance3D
+	var many := mi.multimesh
+	if layer.kind == SceneFxRampLayer.Kind.DEBRIS:
+		var to_hero := node.global_basis.inverse() * (_fx.hero_at - node.global_position) if _fx.hero_at.is_finite() else Vector3.ZERO
+		to_hero.y = 0.0
+		debris = FxDebris.new(layer, many.instance_count, (_fx.floor_height() - node.global_position.y) / _k, _rng, to_hero)
+		many.buffer = debris.buffer(0.0, 0.0)
+	else:
+		var source := _fx.debris_of(layer.wake_of)
+		if source == null:
+			return
+		_wake = FxWake.new(layer, many.instance_count, source, _rng)
+		many.buffer = _wake.buffer(0.0)
+	var reach := layer.spark_emit_radius + layer.spark_speed * layer.end_time() + layer.spark_size  # it can't get farther
+	mi.custom_aabb = AABB(-Vector3.ONE * reach, Vector3.ONE * 2.0 * reach) if layer.kind == SceneFxRampLayer.Kind.DEBRIS else AABB(-Vector3.ONE * FAR, Vector3.ONE * 2.0 * FAR)  # tune-ok
 
 
 func _is_ribbon() -> bool:
@@ -185,6 +244,7 @@ func _bits(fixed_seed: int) -> CPUParticles3D:
 	if _fx.repeatable:
 		p.seed = fixed_seed
 	p.explosiveness = layer.spark_explosiveness
+	p.local_coords = layer.rides_along
 	p.amount = maxi(roundi(layer.spark_count * _fx.count_scale), 1)
 	p.lifetime = layer.life * _fx.life_scale
 	p.lifetime_randomness = layer.bit_life_spread
@@ -259,18 +319,23 @@ func material() -> ShaderMaterial:
 		_set_blade(mat)
 		_fx.store_material(layer, mat)
 		return mat
+	if layer.kind == SceneFxRampLayer.Kind.DEBRIS and layer.chunk != SceneFxRampLayer.Chunk.SPARK:
+		_set_chunk(mat)
+		_fx.store_material(layer, mat)
+		return mat
 	mat.shader = ADD_SHADER if layer.additive else MIX_SHADER
 	mat.render_priority = layer.draw_order
 	mat.set_shader_parameter("shape_tex", layer.texture)
 	mat.set_shader_parameter("noise_tex", layer.noise)
-	mat.set_shader_parameter("low", _light(layer.tone_low, layer.tone_gain.x))
-	mat.set_shader_parameter("mid", _light(layer.tone_mid, layer.tone_gain.y))
-	mat.set_shader_parameter("high", _light(layer.tone_high, layer.tone_gain.z))
+	_set_tones(mat)
 	mat.set_shader_parameter("soft", layer.soft)
-	var pointed := layer.kind == SceneFxRampLayer.Kind.NEEDLE or (layer.kind == SceneFxRampLayer.Kind.BITS and layer.bit_stretch > 0.0)
+	var pointed := layer.kind == SceneFxRampLayer.Kind.NEEDLE or layer.kind == SceneFxRampLayer.Kind.DEBRIS or (layer.kind == SceneFxRampLayer.Kind.BITS and layer.bit_stretch > 0.0)
 	var placed := layer.kind == SceneFxRampLayer.Kind.PLATE or layer.kind == SceneFxRampLayer.Kind.TRAIL
 	mat.set_shader_parameter("facing", 2 if pointed else (0 if placed else 1))  # tune-ok
-	mat.set_shader_parameter("bits", layer.kind == SceneFxRampLayer.Kind.BITS)
+	mat.set_shader_parameter("bits", layer.kind == SceneFxRampLayer.Kind.BITS or layer.kind == SceneFxRampLayer.Kind.DEBRIS or layer.kind == SceneFxRampLayer.Kind.WAKE)
+	mat.set_shader_parameter("sway", layer.sway * _k)
+	mat.set_shader_parameter("sway_turns", layer.sway_turns)
+	mat.set_shader_parameter("twinkles", layer.twinkles)
 	mat.set_shader_parameter("flipbook", Vector2(layer.flipbook))
 	mat.set_shader_parameter("pull", layer.pull)
 	mat.set_shader_parameter("noise_tiles", layer.noise_tiles)
@@ -279,6 +344,12 @@ func material() -> ShaderMaterial:
 	mat.set_shader_parameter("waver", layer.waver)
 	mat.set_shader_parameter("waver_speed", layer.waver_speed)
 	mat.set_shader_parameter("boil", layer.boil)
+	if layer.churn > 0.0:
+		mat.set_shader_parameter("churn", layer.churn)
+		mat.set_shader_parameter("churn_tiles", layer.churn_tiles)
+		mat.set_shader_parameter("churn_speed", layer.churn_speed)
+		mat.set_shader_parameter("curl", layer.churn_curl)
+		mat.set_shader_parameter("ash", _light(layer.tone_ash, layer.ash_gain))
 	mat.set_shader_parameter("floor_fade", layer.floor_fade)
 	mat.set_shader_parameter("body_fade", layer.body_fade)
 	mat.set_shader_parameter("edge_soft", layer.edge_soft)
@@ -287,13 +358,30 @@ func material() -> ShaderMaterial:
 	return mat
 
 
+## The three tones: the palette's roles, or the colours of the ground the layer is made of.
+func _set_tones(mat: ShaderMaterial) -> void:
+	var roles := [layer.tone_low, layer.tone_mid, layer.tone_high]
+	for i in roles.size():
+		var tone := _light(roles[i], layer.tone_gain[i])
+		if layer.matter != null:
+			var c := layer.matter.tone(i, layer.kind == SceneFxRampLayer.Kind.DEBRIS)
+			tone = Vector3(c.r, c.g, c.b) * layer.tone_gain[i]
+		mat.set_shader_parameter(["low", "mid", "high"][i], tone)
+
+
+func _set_chunk(mat: ShaderMaterial) -> void:
+	mat.shader = CHUNK_SHADER
+	_set_tones(mat)
+	mat.set_shader_parameter("edge", layer.hot_edge)
+	mat.set_shader_parameter("gloss", layer.gloss)
+	mat.set_shader_parameter("glow_through", layer.glow_through)
+
+
 func _set_blade(mat: ShaderMaterial) -> void:
 	mat.shader = BLADE_SHADER
 	mat.render_priority = layer.draw_order
 	mat.set_shader_parameter("noise_tex", layer.noise)
-	mat.set_shader_parameter("low", _light(layer.tone_low, layer.tone_gain.x))
-	mat.set_shader_parameter("mid", _light(layer.tone_mid, layer.tone_gain.y))
-	mat.set_shader_parameter("high", _light(layer.tone_high, layer.tone_gain.z))
+	_set_tones(mat)
 	mat.set_shader_parameter("threads", layer.blade_threads)
 	mat.set_shader_parameter("edge", layer.blade_edge)
 	mat.set_shader_parameter("lead", layer.blade_lead)

@@ -1,0 +1,103 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+
+[sub_resource type="Resource" id="big"]
+script = ExtResource("ramp")
+name = &"big"
+kind = 7
+chunk = 4
+delay = 0
+life = 2
+spark_count = 12
+spark_size = 0.24
+bit_size_min = 0.45
+spark_speed = 0.3
+spark_speed_min_share = 0.3
+spark_spread_degrees = 60
+spark_gravity = 2.6
+spark_emit_radius = 1.7
+spark_explosiveness = 0.82
+uneven = 0.2
+bit_stretch = 0.35
+splat = 2.6
+gloss = 1.4
+bit_life_spread = 0.3
+leave_share = 0.3
+tone_low = &"deep"
+tone_mid = &"body"
+tone_high = &"core"
+additive = false
+
+[sub_resource type="Resource" id="small"]
+script = ExtResource("ramp")
+name = &"small"
+kind = 7
+chunk = 4
+delay = 0.0333
+life = 2
+spark_count = 30
+spark_size = 0.1
+bit_size_min = 0.4
+spark_speed = 0.3
+spark_speed_min_share = 0.25
+spark_spread_degrees = 60
+spark_gravity = 2.6
+spark_emit_radius = 1.7
+spark_explosiveness = 0.72
+uneven = 0.2
+bit_stretch = 0.45
+splat = 2.4
+gloss = 1.4
+bit_life_spread = 0.4
+leave_share = 0.3
+tone_low = &"deep"
+tone_mid = &"body"
+tone_high = &"core"
+additive = false
+
+[sub_resource type="Resource" id="late"]
+script = ExtResource("ramp")
+name = &"late"
+kind = 7
+chunk = 4
+delay = 0.0833
+life = 2
+spark_count = 8
+spark_size = 0.17
+bit_size_min = 0.5
+spark_speed = 0.3
+spark_speed_min_share = 0.3
+spark_spread_degrees = 60
+spark_gravity = 2.6
+spark_emit_radius = 1.7
+spark_explosiveness = 0.6
+uneven = 0.2
+bit_stretch = 0.4
+splat = 2.4
+gloss = 1.4
+leave_share = 0.3
+tone_low = &"deep"
+tone_mid = &"body"
+tone_high = &"core"
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"drips"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("big"), SubResource("small"), SubResource("late")])
+
+[resource]
+script = ExtResource("preset")
+id = &"drips"
+use_for = "Heavy drops let go of something wide that hangs overhead, one after the other, stretch into threads as they fall and burst on the floor (size XXL = 14 m wide). Palette = the liquid. Put it `on floor at 0,<height>,0`."
+look = SubResource("the_look")
+place = 0
+lead_frames = 0
+fly_frames = 0
+stays = true

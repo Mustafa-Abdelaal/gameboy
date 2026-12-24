@@ -7,6 +7,10 @@ const RIG_PATH := "res://content/presentation/camera/camera_rig.tres"
 const CONFIG_PATH := "res://content/presentation/battle_presentation.tres"
 const THROWN: Array[StringName] = [&"cast_front_follow", &"lob_shoulder_snap", &"heavy_low_blast"]
 const MELEE: Array[StringName] = [&"strike_side", &"strike_side_heavy"]
+## The camera runs along with the hero.
+const RUNS: Array[StringName] = [&"run_side", &"run_side_low"]
+const RUN_FRONT := 105.0  # degrees away from the hero's front, at most: beside him, never behind
+const TOP := 1.7  # the top of a hero of size 1
 const HERO_SIZES := [0.88, 1.0, 1.1]
 const FRONT := {&"cast_front_follow": 56.0, &"lob_shoulder_snap": 125.0, &"heavy_low_blast": 75.0,
 		&"strike_side": 75.0, &"strike_side_heavy": 75.0}  # degrees away from the hero's front, at most, until the release
@@ -150,6 +154,70 @@ func test_the_shot_of_a_face_beside_its_prop_sees_the_face_from_the_front() -> v
 			var seen := rad_to_deg(Vector2(foe.x - hero.x, foe.z - hero.z).angle_to(Vector2(pose.position.x - hero.x, pose.position.z - hero.z)))
 			if not _inside(spot) or absf(seen) > FACE_FRONT:
 				bad.append("%s frame %d: the head is at %s, seen from %d degrees" % [label, frame, spot, seen]))
+	assert_str("\n".join(bad)).is_empty()
+
+
+# --- A hero who runs to the enemy, or stands behind him -------------------------------------------------------------
+
+## `check(label, pose, hero now, foe now, frame, move, size)` on every frame from the mark `there` to the hit, for a slow and a
+## quick run, on the floor and with both fighters lifted into the air before the last blow.
+func _each_run(check: Callable) -> void:
+	_each_place(RUNS, func(label: String, move: CameraMove, hero: Vector3, foe: Vector3, size: float) -> void:
+		for plan: Array in [[59, 45, 1.3, 0.0], [30, 24, 1.3, 0.0], [74, 30, 0.8, 1.5]]:  # hit, arrives, metres before the enemy, lifted
+			var timed := move.timed({&"there": 12, &"hit": plan[0]} as Dictionary[StringName, int])
+			var way := (foe - hero).normalized() * ((foe - hero).length() - float(plan[2]))
+			for frame in range(12, int(plan[0]) + 1):
+				var up := Vector3.UP * float(plan[3]) * clampf(inverse_lerp(plan[1], plan[0], frame), 0.0, 1.0)
+				var now := hero + way * minf(frame / float(plan[1]), 1.0) + up
+				check.call("%s hit %d frame %d" % [label, plan[0], frame], _pose(timed, frame, now, foe + up, size), now, foe + up, frame == plan[0], size))
+
+
+func test_a_running_hero_is_whole_in_the_picture_all_the_way() -> void:
+	var bad := PackedStringArray()
+	_each_run(func(label: String, pose: CameraPose, hero: Vector3, foe: Vector3, hit: bool, size: float) -> void:
+		for point: Vector3 in [hero, hero + Vector3.UP * TOP * size]:
+			if not _inside(_on_screen(pose, point)):
+				bad.append("%s: %.1f m of the hero is at %s" % [label, point.y, _on_screen(pose, point)])
+		if hit and not (_inside(_on_screen(pose, foe)) and _inside(_on_screen(pose, foe + Vector3.UP * FOE_TOP))):
+			bad.append("%s: the enemy is cut at the hit" % label))
+	assert_str("\n".join(bad)).is_empty()
+
+
+func test_the_running_camera_stays_beside_the_hero_and_out_of_the_bodies() -> void:
+	var bad := PackedStringArray()
+	_each_run(func(label: String, pose: CameraPose, hero: Vector3, foe: Vector3, _hit: bool, size: float) -> void:
+		var way := Vector2(foe.x - hero.x, foe.z - hero.z)
+		var to_camera := Vector2(pose.position.x - hero.x, pose.position.z - hero.z)
+		if absf(rad_to_deg(way.angle_to(to_camera))) > RUN_FRONT or way.angle_to(to_camera) < 0.0:
+			bad.append("%s: %d degrees from his front" % [label, rad_to_deg(way.angle_to(to_camera))])
+		if pose.position.y < 0.3 or minf(to_camera.length(), Vector2(pose.position.x - foe.x, pose.position.z - foe.z).length()) < 1.2 * size:
+			bad.append("%s: in the floor or in a body" % label))
+	assert_str("\n".join(bad)).is_empty()
+
+
+func test_the_run_moves_are_in_the_rig_and_run_along() -> void:
+	for id in RUNS:
+		var move: CameraMove = _rig.moves[id]
+		assert_array(move.validate()).is_empty()
+		assert_array(move.marks.keys()).contains_exactly([&"there", &"hit"])
+		assert_bool(move.keys.all(func(key: CameraKey) -> bool: return key.follow == &"body")).is_true()
+	assert_array(_rig.moves[&"past_foe"].validate()).is_empty()
+
+
+func test_a_hero_behind_the_enemy_stands_whole_in_front_of_him() -> void:
+	var bad := PackedStringArray()
+	_each_place([&"past_foe"], func(label: String, move: CameraMove, hero: Vector3, foe: Vector3, size: float) -> void:
+		var way := (foe - hero).normalized()
+		var points := {CameraKey.Anchor.TARGET: foe}
+		var key := move.keys[0]
+		var pose := key.pose_for(points[key.anchor], points[key.look_at], way, size)
+		for past: float in [1.2, 1.9, 2.4]:
+			var now := foe + way * past
+			for point: Vector3 in [now, now + Vector3.UP * TOP * size, foe, foe + Vector3.UP * FOE_TOP]:
+				if not _inside(_on_screen(pose, point)):
+					bad.append("%s: %s is off the screen" % [label, point])
+			if (pose.position - now).length() >= (pose.position - foe).length():
+				bad.append("%s: the enemy is nearer than the hero" % label))
 	assert_str("\n".join(bad)).is_empty()
 
 

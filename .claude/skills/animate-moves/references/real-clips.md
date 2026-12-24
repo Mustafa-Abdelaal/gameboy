@@ -99,6 +99,5 @@ guard push), `HSR_Idle_Welt` (frozen, arm held out).
 
 ## A clip that is not in his library
 
-Importing is not part of this skill. Report "needs import: <clip>". The tool is
-`tools/anim/import_clip.sh`; the command used for every clip here is in `pipeline/gintoki/clips.json`, and
-which sword is in which hand is in `pipeline/gintoki/clip_weapons.json`.
+`bring` for a clip of the index is allowed. Adding new files to the index is not: report "needs import: <clip>".
+The import commands used so far are in `pipeline/gintoki/clips.json`, sword hands in `clip_weapons.json` beside it.

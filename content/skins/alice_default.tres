@@ -24,6 +24,8 @@ anim_attack = &"custom/Alice_Basic_TinySpark"
 anim_hit = &"imported/Shared_welt_light_hit"
 anim_defeat = &"imported/Shared_welt_defeat"
 skirt_physics = ExtResource("cloth")
+soot_meshes = Array[StringName]([&"Face", &"Face_Eye", &"[l0]face_ken"])
+hat_bones = Array[StringName]([&"Bone_Hat01_M", &"Bone_HatA01_R", &"Bone_HatB01_R", &"Bone_HatC01_R"])
 move_anims = {
 &"alice_basic": [&"custom/Alice_Basic_TinySpark"],
 &"alice_light": [&"custom/Alice_Light_PrototypeB"],
@@ -62,3 +64,6 @@ moments = {
 &"victory": &"imported/Shared_stock_victory"
 }
 ultimate_takeover = ExtResource("ult_takeover")
+hurt_sound = &"alice_vo_hurt"
+hurt_heavy_sound = &"alice_vo_hurt_heavy"
+defeat_sound = &"alice_vo_die"

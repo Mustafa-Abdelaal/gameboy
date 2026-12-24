@@ -8,7 +8,7 @@ extends Resource
 enum Scope {
 	MOVE,      ## once per move, timed from the first hit's contact
 	EACH_HIT,  ## at every hit's contact
-	LAST_HIT,  ## only at the final hit's contact
+	LAST_HIT,  ## what the blow itself does (BLOW_KINDS): at the last hit that really lands on that target; the rest: once, at the move's planned final contact
 	FIRST_HIT, ## only at the first hit's contact (a `hits_in_turn` move's cues between its two rounds of blows)
 }
 
@@ -38,6 +38,13 @@ const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show", &"gust", &"loo
 
 ## What a wear cue can put on a fighter for a moment (WornLook).
 const WORN: Array[StringName] = [&"soot", &"crooked_hat"]
+
+## With scope LAST_HIT: what belongs to the blow, and so to the last one that really lands on each target. A body cue
+## (BODY_KINDS) counts as one when `who` is TARGET.
+const BLOW_KINDS: Array[StringName] = [&"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"react"]
+
+## With scope LAST_HIT: there is one stage and one screen, so these belong to the last blow of the move that really lands.
+const STAGE_KINDS: Array[StringName] = [&"impact", &"finisher", &"speed", &"jolt", &"light", &"dim", &"fx_schedule"]
 
 ## The kinds that read `frames`.
 const LASTING_KINDS: Array[StringName] = [&"speed", &"gust", &"impact", &"hitstop", &"look", &"jolt"]
@@ -91,7 +98,8 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 @export var own_shake: bool
 ## Path, hide, show, gust, look, wear: whose body.
 @export var who: Who = Who.TARGET
-## Path: the points, one line each, see BodyPath, e.g. "6 up 1.1 away 0.4 rise" and last "40 home".
+## Path: the points, one line each, see BodyPath, e.g. "6 up 1.1 away 0.4 rise" and last "40 home". An attacker's path may
+## begin with "for 11.5", the distance it was planned for; the battle then fits it to the real distance.
 ## Prop: what the thing does, one line each, see PropPath, e.g. "-11.5 appear R_hand 0.03 0.12". Its frames count from the hit.
 ## Set: its states, one line each, see SetPath, e.g. "-71>-50 unfold". Its frames count from the hit too.
 ## Camera_move: when the move's marked moments happen, in frames after this cue, e.g. "release 14", "hit 21", see CameraMove.timed.
@@ -100,6 +108,11 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## Speed, gust, look, jolt, impact (the black and white drawing on a normal move's main hit): how many frames it lasts.
 ## Hitstop: how many frames instead of the tier's own (0 = the tier's).
 @export var frames: int
+
+
+## True when a LAST_HIT cue belongs to the last blow on each target (see BLOW_KINDS).
+func is_of_the_blow() -> bool:
+	return BLOW_KINDS.has(kind) or (BODY_KINDS.has(kind) and who == Who.TARGET)
 
 
 func is_known_kind() -> bool:

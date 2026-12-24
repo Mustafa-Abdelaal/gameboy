@@ -1,0 +1,166 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/streak.png" id="streak"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+[ext_resource type="Resource" path="res://content/presentation/fx_matters/paper.tres" id="m_paper"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/smoke_sheet.png" id="smoke_sheet"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/smoke_life.tres" id="smoke_life"]
+
+[sub_resource type="Resource" id="long"]
+script = ExtResource("ramp")
+name = &"long"
+kind = 7
+chunk = 2
+delay = 0
+life = 1.5
+spark_count = 26
+spark_size = 0.4
+bit_size_min = 0.35
+spark_speed = 3.6
+spark_speed_min_share = 0.45
+spark_spread_degrees = 72
+spark_gravity = 5.5
+spark_emit_radius = 2.4
+bounces = 2
+bounce_height = 0.3
+bit_tumble = 800
+bit_life_spread = 0.3
+hot_seconds = 0.35
+hot_edge = 0.1
+casts_shadow = true
+tone_low = &"deep"
+tone_mid = &"body"
+tone_high = &"core"
+tone_gain = Vector3(1, 0.7, 0.7)
+additive = false
+emit_ring = 1
+
+[sub_resource type="Resource" id="bits"]
+script = ExtResource("ramp")
+name = &"bits"
+kind = 7
+chunk = 2
+delay = 0.0167
+life = 1.2
+spark_count = 44
+spark_size = 0.16
+bit_size_min = 0.4
+spark_speed = 4.4
+spark_speed_min_share = 0.3
+spark_spread_degrees = 80
+spark_gravity = 5.5
+spark_emit_radius = 2.4
+bounces = 2
+bounce_height = 0.35
+bit_tumble = 1000
+bit_life_spread = 0.4
+hot_seconds = 0.5
+hot_edge = 0.3
+glow_through = 0.5
+tone_low = &"deep"
+tone_mid = &"body"
+tone_high = &"core"
+additive = false
+emit_ring = 1
+
+[sub_resource type="Resource" id="lumps"]
+script = ExtResource("ramp")
+name = &"lumps"
+kind = 7
+chunk = 0
+delay = 0.0333
+life = 1.5
+spark_count = 14
+spark_size = 0.34
+bit_size_min = 0.4
+spark_speed = 3
+spark_speed_min_share = 0.4
+spark_spread_degrees = 66
+bounces = 2
+bounce_height = 0.3
+bit_tumble = 420
+bit_life_spread = 0.25
+gloss = 0.4
+hot_seconds = 0.5
+hot_edge = 0.1
+casts_shadow = true
+tone_low = &"deep"
+tone_mid = &"body"
+tone_high = &"core"
+tone_gain = Vector3(0.6, 0.5, 0.7)
+spark_emit_radius = 2.4
+emit_ring = 1
+spark_gravity = 5.5
+additive = false
+
+[sub_resource type="Resource" id="dust"]
+script = ExtResource("ramp")
+name = &"dust"
+kind = 8
+wake_of = &"bits"
+matter = ExtResource("m_paper")
+delay = 0.0167
+life = 1.15
+wake_seconds = 0.22
+spark_count = 70
+spark_size = 0.62
+bit_size_min = 0.45
+spark_speed = 0.9
+wake_rise = 0.3
+opacity = 0.8
+draw_order = -3
+texture = ExtResource("smoke_sheet")
+flipbook = Vector2i(4, 4)
+size_curve = ExtResource("smoke_life")
+spark_speed_min_share = 0.8
+floor_fade = 0.06
+edge_soft = 0.26
+additive = false
+
+[sub_resource type="Resource" id="shade"]
+script = ExtResource("ramp")
+name = &"shade"
+kind = 8
+wake_of = &"long"
+delay = 0
+life = 1.35
+wake_seconds = 0.3
+spark_count = 46
+spark_size = 0.8
+bit_size_min = 0.5
+spark_speed = 0.6
+wake_rise = 0.2
+opacity = 0.75
+draw_order = -4
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+tone_gain = Vector3(0.1, 0.2, 0.34)
+texture = ExtResource("smoke_sheet")
+flipbook = Vector2i(4, 4)
+size_curve = ExtResource("smoke_life")
+spark_speed_min_share = 0.8
+floor_fade = 0.06
+edge_soft = 0.26
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"stamp_rim"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("long"), SubResource("bits"), SubResource("lumps"), SubResource("dust"), SubResource("shade")])
+
+[resource]
+script = ExtResource("preset")
+id = &"stamp_rim"
+use_for = "Something huge and heavy stamps down: long splinters, lumps and two layers of dust shoot out from under its RIM (size XXL = a rim of 10 m, L = 4 m). Palette = what is crushed. No flash and no light: it leaves the blow itself quiet."
+look = SubResource("the_look")
+place = 1
+lead_frames = 0
+fly_frames = 0
+stays = true

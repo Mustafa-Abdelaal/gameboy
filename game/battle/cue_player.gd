@@ -11,8 +11,11 @@ extends Node
 ## A cue at a frame <= 0 fires when the clip is that far from the contact (so a dash can start
 ## before the blow). A cue at a positive frame starts counting game time from the moment contact
 ## was seen, so a hit-stop at frame 0 delays nothing else.
-## Scopes: MOVE cues fire once, from the first hit; EACH_HIT cues at every hit; LAST_HIT cues
-## only at the final hit; FIRST_HIT cues only at the first hit. The cue actions only call code the battle already has; the timing
+## Scopes: MOVE cues fire once, from the first hit; EACH_HIT cues at every hit; FIRST_HIT cues only at the first hit.
+## LAST_HIT: a kill can end a move early, so the battle tells which events come (`expect`). What the blow itself does
+## (TimelineCue.BLOW_KINDS) then fires at the last hit that really lands on each target, what the one stage does
+## (STAGE_KINDS) at the last hit that lands at all, and the rest (the way home, the camera...) at the planned final
+## contact, so the attacker always finishes his move. The cue actions only call code the battle already has; the timing
 ## maths is in the static functions at the top (tests/unit/battle/test_cue_player.gd).
 ##
 ## A timeline with `hits_in_turn` (a party ultimate) plays one thing after another instead: first its
@@ -73,6 +76,10 @@ var _stamps := PackedFloat32Array()  # game time each contact was seen at, -1 = 
 var _t := 0.0  # game seconds since this node started (frozen in pause, scaled in slow motion)
 var _t0 := 0.0
 var _gen := 0
+var _expected: Array[BattleEvent] = []  # the events the battle is playing
+var _last_on := {}  # Combatant -> the last hit index of this move that lands on it; empty = the events are not known
+var _last_landing := 0  # the last hit index of this move that lands at all
+var _on_body := []  # the cues at work on a target's body, as [its Combatant, cue, hit index]
 var _started_move := false
 var _round := -1  # hits_in_rounds: the hit index of the round in play, -1 = none yet
 var _round_at := 0.0  # game time that round began
@@ -130,6 +137,13 @@ static func contact_times(timeline: MoveTimeline, hits: int, marks: PackedFloat3
 ## The cues that start with hit `hit_index` of `hit_count`. `move_started` = an earlier hit already
 ## started the move's own (MOVE scope) cues.
 static func cues_for_hit(timeline: MoveTimeline, hit_index: int, hit_count: int, move_started: bool) -> Array[TimelineCue]:
+	var last := hit_index == hit_count - 1
+	return cues_for_blow(timeline, hit_index, last, last, move_started)
+
+
+## The same for a move that may end early. `last_on_target` = no later hit lands on this target, `last_of_move` = no
+## later hit lands at all.
+static func cues_for_blow(timeline: MoveTimeline, hit_index: int, last_on_target: bool, last_of_move: bool, move_started: bool) -> Array[TimelineCue]:
 	var out: Array[TimelineCue] = []
 	for cue in timeline.cues:
 		if cue == null:
@@ -141,12 +155,35 @@ static func cues_for_hit(timeline: MoveTimeline, hit_index: int, hit_count: int,
 			TimelineCue.Scope.EACH_HIT:
 				out.append(cue)
 			TimelineCue.Scope.LAST_HIT:
-				if hit_index == hit_count - 1:
+				if last_on_target if cue.is_of_the_blow() else last_of_move:
 					out.append(cue)
 			TimelineCue.Scope.FIRST_HIT:
 				if hit_index == 0:
 					out.append(cue)
 	return out
+
+
+## The last hit index of the move `action` starts that lands on each target (Combatant -> int), read from the events
+## that follow it. Empty when `action` is not among `events` or its move does no damage.
+static func last_hits(events: Array[BattleEvent], action: BattleEvent) -> Dictionary:
+	var out := {}
+	var at := events.find(action)
+	if at < 0:
+		return out
+	for ev in events.slice(at + 1):
+		if ev.type == BattleEvent.Type.ACTION_USED:
+			break
+		if ev.type == BattleEvent.Type.DAMAGE_DEALT and ev.source == action.source and ev.move == action.move and ev.target != null:
+			out[ev.target] = maxi(out.get(ev.target, 0), ev.hit_index)
+	return out
+
+
+## The hit whose contact times `cue` when it starts with hit `hit_index` of `hit_count`: the planned final one for a
+## LAST_HIT cue that is about neither the blow nor the stage, else the hit itself.
+static func timed_by(cue: TimelineCue, hit_index: int, hit_count: int) -> int:
+	if cue.scope == TimelineCue.Scope.LAST_HIT and not cue.is_of_the_blow() and not TimelineCue.STAGE_KINDS.has(cue.kind):
+		return hit_count - 1
+	return hit_index
 
 
 ## Every cue firing of a whole move as {cue, hit, at} (seconds on the move clock), earliest first.
@@ -197,6 +234,11 @@ func timeline_for(ev: BattleEvent) -> MoveTimeline:
 	return Content.registry.timeline_for(ev.source.skin, ev.move, not ev.source.is_party())
 
 
+## The events the battle is about to play: they say which hit of each move is really the last.
+func expect(events: Array[BattleEvent]) -> void:
+	_expected = events
+
+
 ## Starts a move: the clip `clip` of the attacker has just started playing.
 func begin(ev: BattleEvent, timeline: MoveTimeline, clip: StringName) -> void:
 	_started_schedules.clear()
@@ -222,6 +264,8 @@ func begin(ev: BattleEvent, timeline: MoveTimeline, clip: StringName) -> void:
 	_stamps = PackedFloat32Array()
 	_stamps.resize(_contacts.size())
 	_stamps.fill(-1.0)
+	_last_on = last_hits(_expected, ev)
+	_last_landing = _contacts.size() - 1 if _last_on.is_empty() else mini(_last_on.values().max(), _contacts.size() - 1)
 	_t0 = _t
 	_drawing_due = _has_impact() and not _hurried()
 
@@ -265,6 +309,12 @@ func action() -> BattleEvent:
 	return _action
 
 
+## Takes away what an earlier move left lying on the floor (a crater): a restart and the next wave start clean.
+func sweep_floor() -> void:
+	if schedule_player != null:
+		schedule_player.sweep()
+
+
 ## Forgets the move (a restart, or a move without a timeline): the strip hides.
 func clear() -> void:
 	if schedule_player != null:
@@ -280,6 +330,8 @@ func clear() -> void:
 	_tl = null
 	active = null
 	_action = null
+	_last_on = {}
+	_on_body = []
 	_contacts = PackedFloat32Array()
 	_stamps = PackedFloat32Array()
 	_drawing_due = false
@@ -293,6 +345,39 @@ func handles(ev: BattleEvent) -> bool:
 	return _tl != null and _gen == _b._generation and ev.source != null and ev.target != null \
 			and ev.source == _action.source and ev.move == _action.move \
 			and _b.views.has(ev.source.key) and _b.views.has(ev.target.key)
+
+
+## True when no later hit of this blow's move lands on anyone.
+func is_last_blow(ev: BattleEvent) -> bool:
+	return ev.hit_index >= (_last_landing if handles(ev) else ev.move.hit_count() - 1)
+
+
+## True while the playing move still has damage to show, in `ev` or in an event after it. A `hits_in_turn` move plays
+## one thing after another, so there nothing is ever left over.
+func blows_left(ev: BattleEvent) -> bool:
+	if _tl == null or _gen != _b._generation or _tl.hits_in_turn:
+		return false
+	var at := _expected.find(ev)
+	for next in _expected.slice(at) if at >= 0 else []:
+		if next.type == BattleEvent.Type.ACTION_USED:
+			return false
+		if next.type == BattleEvent.Type.DAMAGE_DEALT and next.source == _action.source and next.move == _action.move:
+			return true
+	return false
+
+
+## Waits until this move has done everything it does to `unit`'s own body: the cues of its blows, and its path home.
+func let_body_finish(unit: Combatant) -> void:
+	var gen := _gen
+	var body = _b.views.get(unit.key)
+	while gen == _b._generation and is_instance_valid(body) and body.is_inside_tree() \
+			and (body.is_on_any_path() or _on_body.any(func(work: Array) -> bool: return work[0] == unit)):
+		await get_tree().process_frame
+
+
+## The cues that start with this blow, hit `idx` of the move.
+func _cues_of(ev: BattleEvent, idx: int, move_started: bool) -> Array[TimelineCue]:
+	return cues_for_blow(_tl, idx, idx >= _last_on.get(ev.target, _last_landing), idx >= _last_landing, move_started)
 
 
 ## Where the strip's playhead is, in beat-sheet frames (-1 when no move is playing).
@@ -342,18 +427,18 @@ func hit(ev: BattleEvent) -> void:
 		return
 	var gen := _gen
 	var idx := clampi(ev.hit_index, 0, _contacts.size() - 1)
-	var cues := cues_for_hit(_tl, idx, _contacts.size(), _started_move)
+	var cues := _cues_of(ev, idx, _started_move)
 	_started_move = true
 	var has_number := false
 	for cue in cues:
 		has_number = has_number or cue.kind == &"number"
-		_run_cue(cue, ev, idx)
+		_run_cue(cue, ev, timed_by(cue, idx, _contacts.size()))
 	while _stamps[idx] < 0.0:
 		await get_tree().process_frame
 		if gen != _b._generation or _tl == null:
 			return
 	_b._impact_frame(ev)
-	if not _use_clip and idx > 0:
+	if not _use_clip and idx > 0 and not _tl.one_clip:
 		var actor: CombatantView = _b.views[ev.source.key]
 		actor.play_attack(false, ev.move.id, idx, ev.move)  # the next shot of a multi-hit move without marks
 	if not has_number:
@@ -381,7 +466,7 @@ func _blow(ev: BattleEvent) -> void:
 	if _first_blow < 0.0:
 		_first_blow = contact
 	_stamps[0] = contact  # the strip's playhead jumps back to the contact for every blow
-	for cue in MoveTimeline.in_order(cues_for_hit(_tl, idx, hits, true)):  # true: the opening played the MOVE cues
+	for cue in MoveTimeline.in_order(_cues_of(ev, idx, true)):  # true: the opening played the MOVE cues
 		if together and cue.frame > 0:
 			_fire_later(cue, ev, idx)  # it must not hold up the next target's blow
 			continue
@@ -422,12 +507,13 @@ func _fire_later(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 		_b._pending_hits -= 1
 
 
-## Right before a blow's effects: a later hit plays the attack again, and a gun's first one waits
-## until the aim pose has shown.
+## Right before a blow's effects: a later hit plays the attack again (not with `one_clip`), and a gun's first one
+## waits until the aim pose has shown.
 func _shoot(ev: BattleEvent) -> void:
 	var style: EffectStyle = _b._style_for(ev.source, ev.move)
 	if ev.hit_index > 0:
-		_b.views[ev.source.key].play_attack(ev.move.kind == MoveData.Kind.ULTIMATE, ev.move.id, ev.hit_index, ev.move)
+		if not _tl.one_clip:
+			_b.views[ev.source.key].play_attack(ev.move.kind == MoveData.Kind.ULTIMATE, ev.move.id, ev.hit_index, ev.move)
 	elif style != null and style.kind == EffectStyle.Kind.GUN:
 		await _b._wait(_b.config.shot_windup)
 
@@ -435,9 +521,13 @@ func _shoot(ev: BattleEvent) -> void:
 func _run_cue(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 	var gen := _gen
 	var ref := 0 if cue.scope == TimelineCue.Scope.MOVE else idx
+	var work := [ev.target, cue, idx]
+	if cue.is_of_the_blow() and cue.who == TimelineCue.Who.TARGET:
+		_on_body.append(work)
 	_b._pending_hits += 1
 	if await _wait_for(ref, seconds(cue.frame, _tl.fps)):
 		await _fire(cue, ev, idx)
+	_on_body.erase(work)
 	if gen == _b._generation:
 		_b._pending_hits -= 1
 
@@ -508,7 +598,7 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			_start_schedule(cue, ev, actor, target)  # not awaited: the timeline goes on beside it
 		&"path":
 			for body in _bodies(cue, ev, idx, actor, target):
-				_send_along(cue, body, _way_to_other(body, ev, actor, target))  # not awaited either
+				_send_along(cue, body, _way_to_other(body, ev, actor, target), body == actor and ev.source.is_party())  # not awaited either
 		&"hide", &"show":
 			if cue.kind == &"show" or not _hurried():  # a show is never dropped
 				for body in _bodies(cue, ev, idx, actor, target):
@@ -533,7 +623,8 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			for body in _bodies(cue, ev, idx, actor, target):
 				if not _hurried():
 					var times := StageCueConfig.times_of(cue.path)
-					body.wear(cue.name, Vector3(times) * seconds(1, _tl.fps))
+					if not body.wear(cue.name, Vector3(times) * seconds(1, _tl.fps)):
+						_warn_once("wear %s %s" % [cue.name, body.holder_id()], "wear cue: %s has nothing to wear '%s' on, skipped. Its skin names the parts in soot_meshes and hat_bones" % [body.holder_id(), cue.name])
 		&"jolt":
 			_jolt_arena(cue, idx)  # not awaited: the timeline goes on beside it
 		&"face":
@@ -579,7 +670,8 @@ func _bodies(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, 
 			out.append(actor)
 	elif cue.scope == TimelineCue.Scope.MOVE:
 		for view in _enemy_views(ev):
-			out.append(view as CombatantView)
+			if not (view as CombatantView).is_defeated():  # one of them may have fallen in the middle of the move
+				out.append(view as CombatantView)
 	elif target != null and target != actor:
 		out.append(target)
 	return out
@@ -596,14 +688,16 @@ func _way_to_other(body: CombatantView, ev: BattleEvent, actor: CombatantView, t
 
 
 ## Moves one body along the cue's points. The move is not over before the body is home (`_drain_hits` waits),
-## unless another path took it over.
-func _send_along(cue: TimelineCue, body: CombatantView, toward: Vector3) -> void:
+## unless another path took it over. A hero's own path with a `for` line is fitted to the real distance (`toward`).
+func _send_along(cue: TimelineCue, body: CombatantView, toward: Vector3, own_hero: bool) -> void:
 	if _hurried():
 		return
 	var path := BodyPath.parse(cue.path)
 	if not path.problems.is_empty():
 		_warn_once("path %s" % "/".join(cue.path), "path cue skipped: %s" % path.problems[0])
 		return
+	if own_hero:
+		path = path.fitted(Vector2(toward.x, toward.z).length())
 	var gen := _gen
 	var id := body.follow_path(path, toward, _tl.fps)
 	_b._pending_hits += 1
@@ -872,14 +966,28 @@ func has_impact_cue(ev: BattleEvent) -> bool:
 
 
 func _has_impact() -> bool:
-	return _tl != null and _tl.cues.any(func(c: TimelineCue) -> bool: return c != null and c.kind == &"impact")
+	return _impact_hit() >= 0
+
+
+## The hit the `impact` cue of the playing move belongs to, -1 = it has none.
+func _impact_hit() -> int:
+	for cue in _tl.cues if _tl != null else []:
+		if cue != null and cue.kind == &"impact":
+			return _last_landing if cue.scope == TimelineCue.Scope.LAST_HIT else 0
+	return -1
 
 
 ## True while the effects of the blow wait for the impact drawing of an `impact` cue: until it is over, or refused.
+## A drawing on a later hit holds nothing back before that hit.
 func _drawing_holds() -> bool:
-	if not _has_impact():
+	var hit := _impact_hit()
+	if hit < 0:
 		return false
-	var due := _drawing_due and (_stamps[0] < 0.0 or _t < _stamps[0] + DRAWING_LATE)
+	var due := _drawing_due
+	if due and _stamps[hit] >= 0.0:
+		due = _t < _stamps[hit] + DRAWING_LATE
+	elif due and hit > 0:
+		due = _clock() >= _contacts[hit] - LATE_BY
 	return due or _b.is_impact_showing()
 
 
@@ -1128,7 +1236,7 @@ func _vfx(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, target: Comba
 		weight = EffectsPlayer.Weight.ULTIMATE
 	elif ev.move != null and ev.move.kind == MoveData.Kind.HEAVY:
 		weight = EffectsPlayer.Weight.HEAVY
-	await _b.fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0), cue.own_shake, not (_b._wants_impact(ev) or (ev.hit_index == 0 and has_impact_cue(ev))), _b._hit_size(ev.target))
+	await _b.fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0), cue.own_shake, not (_b._wants_impact(ev) or (has_impact_cue(ev) and ev.hit_index == _impact_hit())), _b._hit_size(ev.target))
 
 
 ## Where a named effect plays (TimelineCue.Place). The move's enemies are those of its ACTION_USED event.

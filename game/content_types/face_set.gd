@@ -32,6 +32,8 @@ extends Resource
 @export var words: Dictionary[StringName, StringName] = {}
 ## Expressions with the eyes shut or squeezed. A `face` cue keeps the blink running in every other one.
 @export var eyes_shut: Array[StringName] = []
+## How this face speaks its voice lines. Empty: the mouth stays as the expression has it.
+@export var mouth: FaceMouth
 
 
 ## The expression that shows `word` (an expression's own name or one of `words`), empty when this face has none.
@@ -90,6 +92,9 @@ func validate() -> Array[String]:
 	for word in words:
 		if not library.has_animation(words[word]):
 			out.append("%s: the word '%s' shows '%s', which is not in the library" % [who, word, words[word]])
+	if mouth != null:
+		for p in mouth.validate(library):
+			out.append("%s: %s" % [who, p])
 	for id in eyes_shut:
 		if not library.has_animation(id):
 			out.append("%s: eyes_shut names '%s', which is not in the library" % [who, id])

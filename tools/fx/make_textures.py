@@ -757,6 +757,52 @@ def soot_smudges(out):
     save_png(out, 256, 256, draw(256, 256, px))
 
 
+def scorch(out):
+    """Burnt ground seen from above: a black middle, tongues of soot shot outward, paler ash between them."""
+    def px(x, y):
+        r, a = math.hypot(x, y), math.atan2(y, x) / math.tau + 0.5
+        tongues = 0.50 + 0.30 * noise(a * 17, 0.5, 91, 17) ** 1.4 + 0.16 * noise(a * 47, r * 2, 92, 47)
+        spots = noise(x * 9 + 9, y * 9 + 9, 93) - 0.5
+        n = noise(x * 5 + 20, y * 5 + 20, 94)
+        return max(0.0, min(1.0, 0.5 + (tongues - r + spots * 0.16) * 1.6)) * min(1.0, (1.0 - r) / 0.06 if r < 1 else 0.0), max(0.0, min(1.0, r * 0.75 + (n - 0.5) * 0.7 - 0.08)), min(1.0, 1 - r)
+    save_png(out, 512, 512, draw(512, 512, px))
+
+
+def soil_spray(out):
+    """A sheet of soil thrown up, seen from the side: ragged fingers and loose clods, lit on top. It stands on the
+    MIDDLE of the picture (the lower half is empty), so a card that grows stays on the floor. Order = the tips die first."""
+    rng = random.Random(23)
+    clods = [(rng.uniform(-0.85, 0.85), rng.uniform(0.35, 0.95), rng.uniform(0.008, 0.024)) for _ in range(30)]
+
+    def body(x, y):
+        lean = x / (0.34 + 0.62 * y)                                        # the fan: narrow at the foot, wide on top
+        fingers = 0.42 + 0.50 * noise(lean * 5.5 + 9, 0.7, 95) ** 1.3 + 0.14 * noise(lean * 17 + 9, y * 1.5, 96)
+        tall = fingers * (1.0 - 0.55 * lean * lean)
+        holes = noise(lean * 9 + 9, y * 5 + 9, 97)
+        return min(tall - y, (1.0 - abs(lean)) * 0.4, (holes - 0.20 - 0.22 * y) * 0.4)
+
+    def px(x, y):
+        if y < 0.0:
+            return 0, 0, 0
+        d = body(x, y)
+        for cx, cy, r in clods:
+            d = max(d, r * (0.55 + 0.9 * noise(math.atan2(y - cy, x - cx) * 1.6 + cx * 40, r * 90, 88)) - math.hypot(x - cx, y - cy))
+        up = d - max(body(x + 0.03, y + 0.05), -0.1)
+        n = noise(x * 13 + 9, y * 9 + 9, 98)
+        return ramp(d, 0.010), max(0.0, min(1.0, 0.30 + up * 7 + (n - 0.5) * 0.55 + 0.25 * y)), min(1.0, y)
+    save_png(out, 512, 512, draw(512, 512, px))
+
+
+def paper_bit(out):
+    """A torn scrap of paper with one fold: one half lit, the other in shade."""
+    whole = [(-0.70, 0.62), (0.28, 0.80), (0.78, 0.30), (0.60, -0.55), (-0.05, -0.78), (-0.82, -0.38)]
+
+    def px(x, y):
+        torn = 0.10 * (noise(x * 7 + 9, y * 7 + 9, 99) - 0.5)
+        return ramp(poly_dist(x, y, whole) + torn, 0.03), 0.95 if y > 0.55 * x - 0.1 else 0.45, 0.5
+    save_png(out, 128, 128, draw(128, 128, px))
+
+
 ALL = {"impact_star": impact_star, "burst_dark": burst_dark, "glint_star": glint_star, "shock_ring": shock_ring,
        "burst_lines": burst_lines, "comet": comet, "ribbon": ribbon, "streak": streak, "pinwheel": pinwheel,
        "mote": mote, "soft_glow": soft_glow, "chunky_noise": chunky_noise, "puff_4x4": puff,
@@ -765,7 +811,8 @@ ALL = {"impact_star": impact_star, "burst_dark": burst_dark, "glint_star": glint
        "sigil_middle": sigil_middle, "light_shaft": light_shaft, "core_orb": core_orb,
        "slash_crescent": slash_crescent, "slash_edge": slash_edge, "slash_brush": slash_brush, "slash_flecks": slash_flecks,
        "blunt_star": blunt_star, "blunt_wedges": blunt_wedges, "ink_sliver": ink_sliver, "wisps": wisps, "aura_ring": aura_ring,
-       "soot_smudges": soot_smudges}
+       "soot_smudges": soot_smudges,
+       "scorch": scorch, "soil_spray": soil_spray, "paper_bit": paper_bit}
 
 
 def _run(job):

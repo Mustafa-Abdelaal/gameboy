@@ -1,0 +1,103 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+
+[sub_resource type="Resource" id="big"]
+script = ExtResource("ramp")
+name = &"big"
+kind = 7
+chunk = 4
+delay = 0
+life = 2
+spark_count = 10
+spark_size = 0.15
+bit_size_min = 0.45
+spark_speed = 4.6
+spark_speed_min_share = 0.3
+spark_spread_degrees = 70
+spark_gravity = 11
+spark_emit_radius = 0.12
+spark_explosiveness = 0.9
+uneven = 0.2
+bit_stretch = 1.1
+splat = 2.6
+gloss = 1.4
+bit_life_spread = 0.3
+leave_share = 0.3
+tone_low = &"deep"
+tone_mid = &"body"
+tone_high = &"core"
+additive = false
+
+[sub_resource type="Resource" id="small"]
+script = ExtResource("ramp")
+name = &"small"
+kind = 7
+chunk = 4
+delay = 0.0333
+life = 1.5
+spark_count = 26
+spark_size = 0.065
+bit_size_min = 0.4
+spark_speed = 6.4
+spark_speed_min_share = 0.25
+spark_spread_degrees = 100
+spark_gravity = 11
+spark_emit_radius = 0.12
+spark_explosiveness = 0.92
+uneven = 0.2
+bit_stretch = 1.4
+splat = 2.4
+gloss = 1.4
+bit_life_spread = 0.4
+leave_share = 0.3
+tone_low = &"deep"
+tone_mid = &"body"
+tone_high = &"core"
+additive = false
+
+[sub_resource type="Resource" id="late"]
+script = ExtResource("ramp")
+name = &"late"
+kind = 7
+chunk = 4
+delay = 0.0833
+life = 1.6
+spark_count = 7
+spark_size = 0.09
+bit_size_min = 0.5
+spark_speed = 1.6
+spark_speed_min_share = 0.3
+spark_spread_degrees = 60
+spark_gravity = 11
+spark_emit_radius = 0.15
+spark_explosiveness = 0.6
+uneven = 0.2
+bit_stretch = 1.2
+splat = 2.4
+gloss = 1.4
+leave_share = 0.3
+tone_low = &"deep"
+tone_mid = &"body"
+tone_high = &"core"
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"drops"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("big"), SubResource("small"), SubResource("late")])
+
+[resource]
+script = ExtResource("preset")
+id = &"drops"
+use_for = "Thick wet drops that fly in a bow, stretch as they fall and burst into flat spots on the floor. Palette = the liquid: crimson for sealing wax, light for gold ink. A pen, a seal, something that drips (use `on hand`)."
+look = SubResource("the_look")
+place = 0
+lead_frames = 0
+fly_frames = 0
+stays = true

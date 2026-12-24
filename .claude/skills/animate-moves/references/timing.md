@@ -24,12 +24,13 @@ too quick to follow in the game: six new things in one second. So every new thin
 | a new face | 30 | 0.50 |
 | the hit and the enemy's first reaction (the freeze counts) | 30 | 0.50 |
 | the enemy looks up or braces before the hit | 20 | 0.33 |
-| from the last hit to the end (the freeze counts) | basic 24, light 24 (a new one: 36 at most, without the freeze), buff 60, follow-up 72, heavy 84 | 0.4 to 1.4 |
+| from the last hit to the end (the freeze counts) | basic 24, light 24 (`form` allows 36 at most, without the freeze), buff 60, follow-up 72, heavy 84 | 0.4 to 1.4 |
 
 1. **One new thing at a time.** The next one starts when the time of the last one is up.
-2. **Things that belong together count as one:** same body, starting at most 12 frames apart. The finger snap and
-   the orb it makes. The hand and the smile.
-3. **An enemy's answer starts 12 frames or more after** the thing it answers, never together with it.
+2. **Things that belong together count as one:** same body, starting at most 12 frames apart, across different lanes
+   (hero and prop, prop and sound): the finger snap and the orb. Two `A` rows are always two things.
+3. **An enemy's answer starts 12 frames or more after** the thing it answers, never together with it. A new face comes first, the enemy's `brace` 12 frames
+   or more later and 20 or more before the hit.
 4. **The camera is still or slow while something new must be read.** Fast is: `whip`, `cut`, "quick" or "snap" in
    the row, or a moving row under 30 frames. It may be fast during a blow, and during a flight when it follows the
    thing that flies, or when it is over before the flight ends (12 frames before, if the flight ends in the hit).

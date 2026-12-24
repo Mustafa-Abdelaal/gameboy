@@ -36,6 +36,8 @@ G | -118 | 0.0 | 6.3 | 0.0 | 0.0
 G | 28   | 0.0 | 6.3 | 0.0 | 0.0
 G | 44   | 0.0 | 6.5 | 0.0 | 0.0
 G | 60   | 0.0 | 6.3 | 0.0 | 0.0
+N | -112 | alice_vo_light | "Prototype B. Off you go.", over just before the first hit
+
 F | -118>-108 | neutral    | prop   | level, eyelids a little low
 F | -108>-64  | half_smile | prop   | tilts 10 degrees to her left, toward the orb
 F | -64>-36   | half_smile | prop   | chin up a little, follows the orb
@@ -61,6 +63,8 @@ V | 0>10      | hit_burst light S up   | CORE  | target's waist                 
 V | 14>24     | hit_burst light M up   | CORE  | target's waist                      | 0.9 m
 V | 24>34     | pillar light M         | BODY  | from the sigil down onto the target | 1.2 m
 V | 28>44     | hit_burst light L up   | CORE  | target's waist                      | 1.8 m, clean round burst
+V | 28>88     | spark_shower light L   | CORE  | target's waist                      | thrown out by the last hit, they hop on the floor
+V | 28>100    | glitter light L        | CORE  | target's chest                      | fine gold dust, thin: the enemy stays visible
 V | 30>58     | embers fire M          | BODY  | around the target                   | small, they drift down
 V | 30>50     | dust_puff fire S       | SMOKE | under the target's feet             | 0.5 m
 M | -118>-60 | face    | cut    | still                             | from the front, waist to hat, her bored glance and the orb over her palm

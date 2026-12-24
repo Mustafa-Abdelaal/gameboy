@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FxMatter" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_matter.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"earth"
+low = Color(0.075, 0.036, 0.022, 1)
+mid = Color(0.23, 0.112, 0.062, 1)
+hot = Color(6, 1.9, 0.25, 1)
+dust_low = Color(0.15, 0.066, 0.038, 1)
+dust_mid = Color(0.27, 0.122, 0.068, 1)
+dust_high = Color(0.4, 0.2, 0.115, 1)
+full_light = 0.1
+least_light = 0.22

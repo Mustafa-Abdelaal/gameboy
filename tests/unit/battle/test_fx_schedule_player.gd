@@ -173,6 +173,27 @@ func test_attach_points_are_followed() -> void:
 	assert_int(_spawned().size()).is_equal(6)
 
 
+## The words of a row can put an effect elsewhere than its own place, and metres away from there.
+func test_a_picked_place_and_offset_win_over_the_effects_own() -> void:
+	_fx.height_of = Callable()
+	var entries: Array[FxScheduleEntry] = []
+	for pick: Array in [[&"hero", Vector3(0, 1, 0)], [&"floor", Vector3.ZERO], [&"lens", Vector3.ZERO], [&"hand", Vector3.ZERO]]:
+		var e := FxScheduleEntry.new()
+		e.preset = &"spark_shower"
+		e.palette = &"light"
+		e.size = &"S"
+		e.at = "contact"
+		e.bone = &"hand"
+		e.on = pick[0]
+		e.offset = pick[1]
+		entries.append(e)
+	_fire(entries)
+	assert_array(_spawned()).contains_exactly([Vector3(-3, 1, 0), Vector3(3, 0, 0), Vector3(0, 3, 9), Vector3(-3, 1, 0)])
+	entries[0].on = &"roof"
+	var picks: FxPicks = load(FxPicks.PATH)
+	assert_str("\n".join(picks.problems_of(entries[0]))).contains("roof")
+
+
 func test_a_charge_gathers_around_the_thing_in_the_hands_and_ends_where_it_was() -> void:
 	var held := {"at": null}
 	_fx.thing_held = func(_who: Node3D) -> Variant: return held.at

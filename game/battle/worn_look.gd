@@ -25,12 +25,19 @@ class Worn:
 
 var settings: BodyCueConfig
 var head := -1  # the head bone
+var soot_meshes: Array[StringName] = []  # this body's own, see SkinData
+var hat_bones: Array[StringName] = []
 
 var _worn: Dictionary[StringName, Worn] = {}
 var _meshes: Array[MeshInstance3D] = []  # what the soot is on
 var _was: Array[Material] = []  # the overlay each of them had
 var _soot: ShaderMaterial
 var _face := Transform3D.IDENTITY  # the square of the smudges on the skeleton at rest, 1 = its side
+
+
+## True when this body has what `look` is worn on: the meshes of a face, or the bones of a hat.
+func can_wear(look: StringName) -> bool:
+	return not (_face_meshes() if look == SOOT else _hat()).is_empty()
 
 
 ## Shows `look` (SOOT or CROOKED_HAT). `times`: seconds to come, to stay and to go.
@@ -89,11 +96,7 @@ func _process_modification_with_delta(delta: float) -> void:
 
 ## Turns the hat's bones together around the first of them, to the side and back, and lets it sink a little.
 func _tilt_hat(sk: Skeleton3D, turned: Basis, amount: float) -> void:
-	var bones: Array[int] = []
-	for bone_name in settings.hat_bones:
-		var bone := sk.find_bone(bone_name)
-		if bone >= 0:
-			bones.append(bone)
+	var bones := _hat()
 	if bones.is_empty():
 		return
 	var pivot := sk.get_bone_global_pose(bones[0]).origin
@@ -105,16 +108,37 @@ func _tilt_hat(sk: Skeleton3D, turned: Basis, amount: float) -> void:
 		sk.set_bone_global_pose(bone, Transform3D(tilt * pose.basis, pivot + tilt * (pose.origin - pivot) + sunk))
 
 
+func _hat() -> Array[int]:
+	var bones: Array[int] = []
+	var sk := get_skeleton()
+	if sk == null:
+		return bones
+	for bone_name in hat_bones:
+		var bone := sk.find_bone(bone_name)
+		if bone >= 0:
+			bones.append(bone)
+	return bones
+
+
+func _face_meshes() -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	var sk := get_skeleton()
+	if sk == null:
+		return out
+	for node: Node in sk.find_children("*", "MeshInstance3D", true, false) + sk.get_parent().find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		if mesh.mesh != null and not out.has(mesh) and StringName(mesh.name) in soot_meshes:
+			out.append(mesh)
+	return out
+
+
 func _put_soot_on() -> void:
 	_take_soot_off()
 	var sk := get_skeleton()
 	if sk == null:
 		return
 	var box := AABB()
-	for node: Node in sk.find_children("*", "MeshInstance3D", true, false) + sk.get_parent().find_children("*", "MeshInstance3D", true, false):
-		var mesh := node as MeshInstance3D
-		if mesh.mesh == null or _meshes.has(mesh) or not StringName(mesh.name) in settings.soot_meshes:
-			continue
+	for mesh in _face_meshes():
 		var own := sk.global_transform.affine_inverse() * mesh.global_transform * mesh.get_aabb()
 		box = own if _meshes.is_empty() else box.merge(own)
 		_meshes.append(mesh)

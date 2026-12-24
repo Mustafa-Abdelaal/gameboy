@@ -1,0 +1,198 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Resource" path="res://content/presentation/fx_matters/earth.tres" id="m_earth"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/scorch.png" id="scorch"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/snap.tres" id="snap"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_end.tres" id="erode_end"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/floor_crack.png" id="floor_crack"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/crack_heal.tres" id="crack_heal"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/cool.tres" id="cool"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/smoke_sheet.png" id="smoke_sheet"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/smoke_life.tres" id="smoke_life"]
+
+[sub_resource type="Resource" id="burnt"]
+script = ExtResource("ramp")
+name = &"burnt"
+kind = 1
+matter = ExtResource("m_earth")
+texture = ExtResource("scorch")
+noise = ExtResource("chunky_noise")
+delay = 0
+life = 5
+size_start = 4.2
+size_end = 4.4
+size_curve = ExtResource("snap")
+rotation_degrees = Vector3(-90, 0, 0)
+offset = Vector3(0, 0.008, 0)
+tone_gain = Vector3(0.12, 0.2, 0.45)
+edge_soft = 0.45
+opacity = 0.9
+erode_curve = ExtResource("erode_end")
+erode_by_order = 0.2
+erode_rim = 0
+random_roll = true
+draw_order = -7
+additive = false
+
+[sub_resource type="Resource" id="crack"]
+script = ExtResource("ramp")
+name = &"crack"
+kind = 1
+texture = ExtResource("floor_crack")
+delay = 0.0167
+life = 4.95
+size_start = 4.4
+size_end = 4.4
+rotation_degrees = Vector3(-90, 0, 0)
+offset = Vector3(0, 0.014, 0)
+reveal_curve = ExtResource("crack_heal")
+heat_curve = ExtResource("cool")
+tone_low = &"rock"
+tone_mid = &"deep"
+tone_gain = Vector3(1, 0.7, 1)
+random_roll = true
+draw_order = -6
+additive = false
+
+[sub_resource type="Resource" id="rim"]
+script = ExtResource("ramp")
+name = &"rim"
+kind = 7
+matter = ExtResource("m_earth")
+chunk = 1
+heaves = true
+delay = 0.0167
+life = 4.95
+spark_count = 11
+spark_size = 0.86
+bit_size_min = 0.6
+uneven = 0.35
+spark_emit_radius = 1
+heave_tilt = Vector2(24, 52)
+heave_height = 0.2
+heave_seconds = 0.13
+leave_share = 0.16
+hot_seconds = 0.8
+hot_edge = 0.12
+casts_shadow = true
+additive = false
+
+[sub_resource type="Resource" id="inside"]
+script = ExtResource("ramp")
+name = &"inside"
+kind = 7
+matter = ExtResource("m_earth")
+chunk = 1
+heaves = true
+heave_loose = true
+delay = 0
+life = 4.75
+spark_count = 9
+spark_size = 0.46
+bit_size_min = 0.5
+spark_emit_radius = 0.85
+heave_tilt = Vector2(5, 24)
+heave_height = 0.05
+heave_seconds = 0.1
+leave_share = 0.16
+hot_seconds = 1.2
+hot_edge = 0.2
+casts_shadow = true
+additive = false
+
+[sub_resource type="Resource" id="outer"]
+script = ExtResource("ramp")
+name = &"outer"
+kind = 7
+matter = ExtResource("m_earth")
+chunk = 1
+heaves = true
+delay = 0.0667
+life = 4.85
+spark_count = 13
+spark_size = 0.55
+bit_size_min = 0.5
+uneven = 0.45
+spark_emit_radius = 1.6
+heave_tilt = Vector2(8, 26)
+heave_height = 0.05
+heave_seconds = 0.14
+leave_share = 0.16
+casts_shadow = true
+additive = false
+
+[sub_resource type="Resource" id="pop"]
+script = ExtResource("ramp")
+name = &"pop"
+kind = 7
+matter = ExtResource("m_earth")
+chunk = 0
+delay = 0.0333
+life = 2.2
+spark_count = 22
+spark_size = 0.13
+bit_size_min = 0.3
+spark_speed = 4.6
+spark_speed_min_share = 0.4
+spark_spread_degrees = 40
+spark_gravity = 13
+spark_emit_radius = 1.2
+bounces = 1
+bit_tumble = 600
+bit_life_spread = 0.3
+casts_shadow = true
+additive = false
+
+[sub_resource type="Resource" id="skirt"]
+script = ExtResource("ramp")
+name = &"skirt"
+kind = 3
+texture = ExtResource("smoke_sheet")
+flipbook = Vector2i(4, 4)
+size_curve = ExtResource("smoke_life")
+bit_size_min = 0.55
+spark_speed_min_share = 0.7
+spark_damping_min_share = 1.4
+spark_damping_max_share = 2.2
+floor_fade = 0.06
+bit_life_spread = 0.35
+edge_soft = 0.26
+opacity = 0.85
+body_fade = 0.3
+draw_order = -3
+spark_gravity = -0.1
+matter = ExtResource("m_earth")
+delay = 0.05
+life = 1.3
+spark_count = 28
+spark_size = 0.95
+spark_speed = 4.2
+spark_emit_radius = 0.9
+offset = Vector3(0, 0.12, 0)
+bit_direction = Vector3(1, 0, 0)
+bit_flatness = 1
+spark_spread_degrees = 180
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"ground_crack"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("burnt"), SubResource("crack"), SubResource("rim"), SubResource("inside"), SubResource("outer"), SubResource("pop"), SubResource("skirt")])
+
+[resource]
+script = ExtResource("preset")
+id = &"ground_crack"
+use_for = "The floor itself breaks: plates of earth are pushed up in a ring and stay tipped, a burnt patch and glowing cracks between them that go cold, a skirt of dust. It stays to the end. Under a blow that comes from above, a blast or a crushing weight."
+look = SubResource("the_look")
+place = 1
+lead_frames = 0
+fly_frames = 0
+stays = true
+after_seconds = 3.0

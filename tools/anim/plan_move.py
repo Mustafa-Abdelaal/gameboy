@@ -12,6 +12,7 @@ import re
 import camera_pick
 import find_clip as fc
 import gesture_words
+import hit_clock
 import reading
 import travel
 
@@ -24,9 +25,12 @@ class CannotPlan(Exception):
 
 
 def arms_of(beat):
-    """The recipe that holds the arms while the legs run or crouch, when the words ask for it ("both arms straight back"), or None."""
-    if beat["verb"] in travel.ON_FOOT or beat["verb"] in ("gather", "wait"):
-        return next((name for name, words in travel.LIMITS["arms"].items() if name != "sway" and re.search(words, beat["pose"], re.I)), None)
+    """The recipe that holds the arms while the legs run or crouch, when the words ask for it ("both arms straight back"), or None.
+    A run with "sword low" holds only the arm with the sword; its words mean nothing else while he stands."""
+    words = dict(travel.LIMITS["arms_on_foot"]) if beat["verb"] in travel.ON_FOOT else {}
+    if words or beat["verb"] in ("gather", "wait"):
+        words.update((k, v) for k, v in travel.LIMITS["arms"].items() if k != "sway")
+        return next((name for name, say in words.items() if re.search(say, beat["pose"], re.I)), None)
 
 
 def leaves(e):
@@ -120,7 +124,7 @@ def segments(rows, cid, picks, weapon, name, entries=None):
             if not c["clip"]:
                 notes.append("%s plays %s, which this hero does not have yet. BEFORE try:\n    %s" % (label, c["id"], "\n    ".join(fc.bring(cid, c["source"]))))
             new = [{"clip": clip, "from": p["from"], "to": p["to"], "speed": p["speed"], "n": p.get("n", p["beat"]["n"]), "kind": p["beat"]["verb"],
-                    "label": p["beat"]["label"], "short": max(0, p["short"]), "wrap": p.get("wrap", False), "arms": arms_of(p["beat"]), "home": "steps" not in p and p["beat"]["verb"] != "step" and leaves(c["entry"])} for p in c["pieces"]]
+                    "label": p["beat"]["label"], "short": max(0, p["short"]), "wrap": p.get("wrap", False), "last_stride": bool(p["beat"].get("brakes")) and p["beat"]["verb"] == "step" and not leaves(c["entry"]), "arms": arms_of(p["beat"]), "home": "steps" not in p and p["beat"]["verb"] != "step" and leaves(c["entry"])} for p in c["pieces"]]
         new[0]["hidden"] = hidden
         hidden = 0
         segs += new
@@ -140,6 +144,8 @@ def blend_frames(prev, seg):
     n = seg["n"]
     if seg.get("hidden"):
         return seg["hidden"]
+    if seg.get("last_stride"):    # out of a run into a clip that stands: the change is the stride, else he glides on two flat feet
+        return max(1, n - 2)    # two frames of the clip itself: a shorter piece counts as empty
     if seg.get("wrap"):    # the loop starts again: its last picture is its first
         return J["same_clip_frames"]
     if seg["from"] is not None and prev["clip"] == seg["clip"] and prev.get("to") is not None and abs(prev["to"] - seg["from"]) < 0.002:
@@ -604,7 +610,8 @@ def recipe_text(r):
 
 # --- frames for effects, sound and camera ---
 
-LEVEL = {"L1": "light", "L2": "heavy", "L3": "ultimate", "L4": "ultimate"}
+LEVEL = hit_clock.LEVEL
+LIMB_BONES = {"R_hand": "RightHand", "L_hand": "LeftHand", "R_foot": "RightFoot", "L_foot": "LeftFoot"}
 OLD_WORDS = (("glitter", "embers"), ("projectile", "bolt_small"), ("charge_gather", "charge_gather"), ("slash_arc", "slash_arc"), ("blunt_hit", "hit_blunt"))
 
 
@@ -628,6 +635,30 @@ def preset(text, thrown):
     return None, False
 
 
+def place(text):
+    """Where a V row puts its effect, when that is not the effect's own place: `on hand`, and `at 1.2,0,-0.5` metres from
+    there (to the side, up, on along the hit). The words are FxPreset.PLACES; the content check names a wrong one.
+    `on R_foot` (L_foot, R_hand, L_hand) puts it on that limb: a blade trail then follows the foot instead of the weapon.
+    -> the entry's extra fields"""
+    out = {}
+    on = re.search(r"\bon (\w+)", text)
+    if on and on[1] in LIMB_BONES:
+        out["bone"] = LIMB_BONES[on[1]]
+        if not re.match(r"\s*blade_trail\b", text):
+            out["on"] = "hand"    # the game's word for "on a bone of the hero"
+    elif on:
+        out["on"] = on[1]
+    at = re.search(r"\bat (-?[\d.]+), ?(-?[\d.]+), ?(-?[\d.]+)", text)
+    if at:
+        out["offset"] = tuple(float(x) for x in at.groups())
+    return out
+
+
+def place_lines(entry):
+    """The same as lines of the schedule file."""
+    return ('\non = &"%s"' % entry["on"] if "on" in entry else "") + ('\nbone = &"%s"' % entry["bone"] if "bone" in entry else "") + ("\noffset = Vector3(%g, %g, %g)" % entry["offset"] if "offset" in entry else "")
+
+
 def cues(head, rows):
     """-> [(form frame, what, detail)], [rows only game code can do], contact_frame"""
     C = fc.LIMITS["cues"]
@@ -637,6 +668,7 @@ def cues(head, rows):
     hits = [c for c in rows["C"] if c[3] in ("hit", "give")]
     limbs = ("R_hand", "L_hand", "both_hands", "R_foot", "L_foot", "blade", "body", "head", "R_finger", "L_finger")
     thrown = all(c[1] not in limbs for c in hits)
+    clock = hit_clock.Clock(rows, limbs)
     for b in beats:
         if b["verb"] in ("strike", "toss") and b["lead"] not in ("body", "head", "none") and not b["lead"].endswith("finger"):
             c = next((int(c[0]) for c in rows["C"] if b["a"] <= int(c[0]) <= b["b"]), b["b"])
@@ -660,7 +692,7 @@ def cues(head, rows):
     for v in rows["V"]:
         f = int(v[0].split(">")[0])
         name, there = preset(v[1], thrown)
-        at = "contact" if f == 0 or name in ("bolt_small", "glint") else "contact%+d" % f
+        at = "contact" if name == "bolt_small" or name == "glint" and thrown else clock.contact(f)
         if there:
             out.append((f, "effect " + name, 'in the schedule file: at = "%s", weight = &"light"  (%s)' % (at, v[1])))
         else:
@@ -727,6 +759,22 @@ def look_ahead(cid, name, head, rows, picks, entries=None):
     return face_lines(body, recipes) + arm_lines(body, recipes, head)[1:] if body else []
 
 
+def keep_old(folder, name, text):
+    """A copy of an old file that never overwrites another one: name, name.2, name.3 ... The newest one is used again when
+    it holds the same text. -> its path"""
+    path, newest, n = os.path.join(folder, name), None, 1
+    while os.path.exists(path):
+        newest, n = path, n + 1
+        path = os.path.join(folder, "%s.%d" % (name, n))
+    if newest:
+        with open(newest, encoding="utf-8") as f:
+            if f.read() == text:
+                return newest
+    os.makedirs(folder, exist_ok=True)
+    write(path, text)
+    return path
+
+
 def refresh(cid, path, text):
     """Writes the new plan over the file that is there; a different old one is copied to work/before_plan/ first. -> the line to print"""
     if not os.path.exists(path):
@@ -737,9 +785,7 @@ def refresh(cid, path, text):
     if old == text:
         return "SAME   %s: the file that is there already fits this plan" % path
     folder = os.path.join(fc.ROOT, "pipeline", cid, "work", "before_plan")
-    os.makedirs(folder, exist_ok=True)
-    backup = os.path.join(folder, os.path.basename(path))
-    write(backup, old)
+    backup = keep_old(folder, os.path.basename(path), old)
     write(path, text)
     return "REPLACED %s: it follows the form again. The old one (with anything changed in it by hand) is %s" % (path, backup)
 

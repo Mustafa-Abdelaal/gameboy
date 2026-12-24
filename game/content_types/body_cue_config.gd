@@ -12,6 +12,8 @@ const REACTIONS: Array[StringName] = [&"brace", &"light", &"heavy", &"launch", &
 @export var path_max_sideways: float
 ## The longest path, in frames of its timeline.
 @export var path_max_frames: int
+## A hero on a path with a `for` line turns to the other fighter in this many frames, and back in the last ones.
+@export var path_turn_frames: int
 ## A tumbling body (`spin` on a path) turns round a point this high up in it, in metres.
 @export var spin_height: float
 ## The round shadow shrinks as the body rises: this high up (metres) it has its smallest size ...
@@ -45,14 +47,12 @@ const REACTIONS: Array[StringName] = [&"brace", &"light", &"heavy", &"launch", &
 @export var brace_hold_seconds: float
 @export var brace_out_seconds: float
 @export_group("Worn")
-## The smudges of a `wear` cue `soot` (red = where they are, seen from the front, as high as the face), what colour the
-## skin is multiplied with there, and the names of the meshes that are the skin of a face.
+## The smudges of a `wear` cue `soot` (red = where they are, seen from the front, as high as the face) and what colour the
+## skin is multiplied with there. The meshes of a hero's face and the bones of its hat are in SkinData.
 @export var soot_picture: Texture2D
 @export var soot_color: Color
-@export var soot_meshes: Array[StringName] = []
-## `crooked_hat`: the bones of a hat (they turn together around the first), how far it leans to the side and back
-## (degrees), and where it slides (metres: to the body's left, up, forward).
-@export var hat_bones: Array[StringName] = []
+## `crooked_hat`: how far it leans to the side and back (degrees), and where it slides (metres: to the body's left, up,
+## forward).
 @export var hat_tilt_degrees: float
 @export var hat_back_degrees: float
 @export var hat_shift: Vector3
@@ -73,6 +73,8 @@ func validate() -> PackedStringArray:
 	var out := PackedStringArray()
 	if path_max_height <= 0.0 or path_max_sideways <= 0.0 or path_max_frames <= 0:
 		out.append("body cues: the path limits must be above 0")
+	if path_turn_frames <= 0:
+		out.append("body cues: path_turn_frames must be above 0")
 	if shadow_shrink_height <= 0.0 or shadow_smallest <= 0.0 or shadow_smallest > 1.0:
 		out.append("body cues: shadow_shrink_height must be above 0, shadow_smallest above 0 and at most 1")
 	if speed_min <= 0.0 or speed_max < speed_min or speed_max_frames <= 0:
@@ -93,8 +95,8 @@ func validate() -> PackedStringArray:
 		out.append("body cues: brace_in_seconds and brace_out_seconds must be above 0, the other brace numbers not negative, brace_sink below 1")
 	if react_keep_seconds < 0.0:
 		out.append("body cues: react_keep_seconds must not be negative")
-	if soot_picture == null or soot_meshes.is_empty() or hat_bones.is_empty():
-		out.append("body cues: a wear cue needs soot_picture, soot_meshes and hat_bones")
+	if soot_picture == null:
+		out.append("body cues: a wear cue needs soot_picture")
 	if worn_fade_min_frames <= 0 or worn_max_frames <= 0 or worn_leave_seconds <= 0.0:
 		out.append("body cues: worn_fade_min_frames, worn_max_frames and worn_leave_seconds must be above 0")
 	if finisher_hold_frames < 0 or finisher_fade_frames <= 0:

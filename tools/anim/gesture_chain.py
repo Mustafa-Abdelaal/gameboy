@@ -14,7 +14,7 @@ import plan_move as pm
 F, LIB, BODY = pm.F, fc.LIMITS["gestures"], fc.LIMITS["body"]
 C, TIMES = LIB["chain"], BODY["times"]
 FLIPS = ("side", "hips_turn", "hips_tilt", "chest_turn", "chest_tilt")
-LEFT_ALONE = ("flick", "snap", "boop", "palm", "point")    # one hit by one of these is written by plan_move.hand_recipe
+LEFT_ALONE = ("flick", "flick_beside", "snap", "boop", "palm", "point")    # one hit by one of these is written by plan_move.hand_recipe
 
 
 def known(name):

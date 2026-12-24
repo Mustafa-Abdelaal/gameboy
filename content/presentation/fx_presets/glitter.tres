@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/glint_star.png" id="glint_star"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/twinkle.tres" id="twinkle"]
+
+[sub_resource type="Resource" id="stars"]
+script = ExtResource("ramp")
+name = &"stars"
+kind = 3
+texture = ExtResource("glint_star")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 2
+bit_size_min = 0.35
+delay = 0.05
+life = 0.95
+spark_count = 26
+spark_size = 0.3
+spark_speed = 1.1
+spark_spread_degrees = 180
+spark_emit_radius = 0.8
+spark_damping_min_share = 0.6
+spark_damping_max_share = 1
+spark_gravity = 0.25
+sway = 0.22
+twinkles = 3
+spark_explosiveness = 0.8
+additive = false
+
+[sub_resource type="Resource" id="dust"]
+script = ExtResource("ramp")
+name = &"dust"
+kind = 3
+texture = ExtResource("mote")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 2
+bit_size_min = 0.35
+delay = 0
+life = 1.05
+spark_count = 80
+spark_size = 0.085
+spark_speed = 1.8
+spark_speed_min_share = 0.2
+spark_spread_degrees = 180
+spark_emit_radius = 0.7
+spark_damping_min_share = 0.6
+spark_damping_max_share = 1.1
+spark_gravity = 0.3
+sway = 0.35
+twinkles = 4
+spark_explosiveness = 0.85
+random_roll = true
+additive = false
+
+[sub_resource type="Resource" id="flashes"]
+script = ExtResource("ramp")
+name = &"flashes"
+kind = 3
+texture = ExtResource("glint_star")
+size_curve = ExtResource("twinkle")
+bit_life_spread = 0.45
+draw_order = 2
+bit_size_min = 0.6
+delay = 0.15
+life = 0.4
+spark_count = 6
+spark_size = 0.7
+spark_speed = 0.1
+spark_spread_degrees = 180
+spark_emit_radius = 0.75
+spark_explosiveness = 0.3
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"glitter"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("stars"), SubResource("dust"), SubResource("flashes")])
+
+[resource]
+script = ExtResource("preset")
+id = &"glitter"
+use_for = "Fine magic dust that hangs in the air and twinkles, with a few larger stars that flash up one by one. After a spell, around something precious, on a finish. Never on a face shot."
+look = SubResource("the_look")
+place = 0
+lead_frames = 0
+fly_frames = 0
+stays = true

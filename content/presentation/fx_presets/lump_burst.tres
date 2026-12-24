@@ -1,0 +1,164 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/smoke_sheet.png" id="smoke_sheet"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/smoke_life.tres" id="smoke_life"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/flame_cloud.png" id="flame_cloud"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/pop_shrink.tres" id="pop_shrink"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+
+[sub_resource type="Resource" id="lumps"]
+script = ExtResource("ramp")
+name = &"lumps"
+kind = 7
+chunk = 0
+delay = 0
+life = 2.6
+spark_count = 12
+spark_size = 0.5
+bit_size_min = 0.5
+spark_speed = 7.6
+hero_gap_degrees = 50.0
+spark_speed_min_share = 0.55
+spark_spread_degrees = 78
+spark_gravity = 11
+spark_emit_radius = 0.3
+bounces = 2
+bounce_height = 0.36
+bit_tumble = 520
+bit_life_spread = 0.2
+hot_seconds = 1.3
+hot_edge = 0.18
+glow_through = 0.14
+gloss = 0.4
+casts_shadow = true
+tone_low = &"deep"
+tone_mid = &"body"
+tone_high = &"core"
+tone_gain = Vector3(0.6, 0.55, 1.1)
+additive = false
+size_bias = 1.1
+
+[sub_resource type="Resource" id="chips"]
+script = ExtResource("ramp")
+name = &"chips"
+kind = 7
+chunk = 2
+delay = 0.0167
+life = 1.9
+spark_count = 26
+spark_size = 0.26
+bit_size_min = 0.35
+spark_speed = 9.5
+hero_gap_degrees = 50.0
+spark_speed_min_share = 0.35
+spark_spread_degrees = 95
+spark_gravity = 11
+spark_emit_radius = 0.3
+bounces = 2
+bounce_height = 0.42
+bit_tumble = 900
+bit_life_spread = 0.35
+hot_seconds = 0.9
+hot_edge = 0.26
+glow_through = 0.35
+gloss = 0.4
+tone_low = &"deep"
+tone_mid = &"body"
+tone_high = &"core"
+tone_gain = Vector3(0.6, 0.45, 0.8)
+additive = false
+
+[sub_resource type="Resource" id="smoke"]
+script = ExtResource("ramp")
+name = &"smoke"
+kind = 8
+wake_of = &"lumps"
+texture = ExtResource("smoke_sheet")
+flipbook = Vector2i(4, 4)
+size_curve = ExtResource("smoke_life")
+bit_size_min = 0.5
+spark_speed_min_share = 0.4
+floor_fade = 0.05
+edge_soft = 0.24
+opacity = 0.85
+draw_order = -2
+delay = 0
+life = 0.95
+wake_seconds = 0.95
+spark_count = 130
+spark_size = 0.72
+spark_speed = 0.2
+wake_rise = 0.3
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+tone_gain = Vector3(0.05, 0.13, 0.27)
+additive = false
+
+[sub_resource type="Resource" id="fire"]
+script = ExtResource("ramp")
+name = &"fire"
+kind = 8
+wake_of = &"lumps"
+texture = ExtResource("flame_cloud")
+flipbook = Vector2i(4, 3)
+size_curve = ExtResource("pop_shrink")
+bit_size_min = 0.5
+spark_speed_min_share = 0.4
+floor_fade = 0.05
+edge_soft = 0
+opacity = 1
+draw_order = -1
+delay = 0
+life = 0.36
+wake_seconds = 0.8
+spark_count = 120
+spark_size = 0.44
+spark_speed = 0.15
+wake_rise = 0.2
+additive = false
+
+[sub_resource type="Resource" id="grains"]
+script = ExtResource("ramp")
+name = &"grains"
+kind = 3
+texture = ExtResource("mote")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 2
+bit_size_min = 0.35
+delay = 0.0333
+life = 0.9
+spark_count = 40
+spark_size = 0.1
+spark_speed = 9
+spark_speed_min_share = 0.2
+spark_spread_degrees = 180
+spark_gravity = 6
+spark_damping_min_share = 0.6
+spark_damping_max_share = 1.4
+spark_emit_radius = 0.3
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"lump_burst"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("lumps"), SubResource("chips"), SubResource("smoke"), SubResource("fire"), SubResource("grains")])
+
+[resource]
+script = ExtResource("preset")
+id = &"lump_burst"
+use_for = "Thick lumps torn out of something and thrown: their edges glow and go cold, smoke trails behind the big ones, they hit the floor, bounce and lie there. Palette = what burst: crimson for sealing wax, fire for burning pieces. The big hit of an ultimate, the blast of a heavy."
+look = SubResource("the_look")
+place = 0
+lead_frames = 0
+fly_frames = 0
+stays = true
+after_seconds = 0.6

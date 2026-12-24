@@ -6,9 +6,9 @@
 script = ExtResource("1")
 id = &"fx_light"
 colors = {
-&"core": Color(7.0, 5.7, 2.3, 1),
-&"body": Color(1.5, 0.93, 0.27, 1),
-&"deep": Color(0.48, 0.21, 0.035, 1),
+&"core": Color(7.2, 4.9, 1.35, 1),
+&"body": Color(1.6, 0.74, 0.11, 1),
+&"deep": Color(0.2, 0.05, 0.008, 1),
 &"smoke": Color(0.3, 0.25, 0.215, 1),
 &"rock": Color(0.01, 0.0105, 0.0145, 1)
 }

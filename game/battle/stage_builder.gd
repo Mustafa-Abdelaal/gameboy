@@ -23,6 +23,9 @@ static func build(data: StageData, root: Node3D, world_env: WorldEnvironment, su
 		if ring != null:
 			for item in ring_items(ring):
 				root.add_child(_ring_node(ring, item))
+	for scatter in data.scatter:
+		if scatter != null and scatter.mesh != null and scatter.count > 0:
+			root.add_child(_scatter(scatter))
 	if data.particle_amount > 0:
 		root.add_child(_particles(data))
 
@@ -75,11 +78,21 @@ static func _floor(data: StageData) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	node.name = "Floor"
 	node.mesh = mesh
+	if data.floor_mesh != null:
+		node.mesh = data.floor_mesh
+		node.material_override = mesh.material
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # the ground only receives
 	node.position.y = data.ground_height
 	return node
 
 
 static func _prop(prop: StageProp) -> MeshInstance3D:
+	if prop.mesh != null:
+		var made := MeshInstance3D.new()
+		made.mesh = prop.mesh
+		made.material_override = prop.material
+		made.transform = prop_transform(prop)
+		return made
 	var mesh: Mesh
 	match prop.shape:
 		StageProp.Shape.BOX:
@@ -115,6 +128,65 @@ static func _prop(prop: StageProp) -> MeshInstance3D:
 	node.mesh = mesh
 	node.position = prop.position
 	node.rotation_degrees = prop.rotation_degrees
+	return node
+
+
+static func prop_transform(prop: StageProp) -> Transform3D:
+	var turn := Basis.from_euler(prop.rotation_degrees * (PI / 180.0))  # tune-ok
+	return Transform3D(turn.scaled_local(prop.size if prop.mesh != null else Vector3.ONE), prop.position)
+
+
+## The nearest a prop comes to `at` (x, z) on the ground, from the box around it. 0 = it stands on it.
+static func prop_reach(prop: StageProp, at: Vector2) -> float:
+	var box := prop.mesh.get_aabb() if prop.mesh != null else AABB(prop.size * -0.5, prop.size)  # tune-ok
+	var local := prop_transform(prop).affine_inverse() * Vector3(at.x, prop.position.y, at.y)
+	var near := local.clamp(box.position, box.end)
+	var gap := prop_transform(prop) * near - Vector3(at.x, prop.position.y, at.y)
+	return Vector2(gap.x, gap.z).length()
+
+
+## Where each copy of `scatter` lies. Same seed, same result.
+static func scatter_items(scatter: StageScatter) -> Array[Transform3D]:
+	var items: Array[Transform3D] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = scatter.random_seed
+	var middles: Array[Vector2] = []
+	for i in scatter.clumps:
+		middles.append(_scatter_spot(scatter, rng))
+	for i in scatter.count:
+		var at := _scatter_spot(scatter, rng)
+		if not middles.is_empty():
+			at = middles[i % middles.size()] + Vector2.from_angle(rng.randf() * TAU) * scatter.clump_radius * rng.randf()
+			at = at.normalized() * clampf(at.length(), scatter.radius_min, scatter.radius_max)
+		var turn := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(scatter.scale_min, scatter.scale_max))
+		items.append(Transform3D(turn, Vector3(at.x, 0, at.y)))
+	return items
+
+
+## A place in the scatter's ring, as likely near as far for the same patch of ground.
+static func _scatter_spot(scatter: StageScatter, rng: RandomNumberGenerator) -> Vector2:
+	var share := rng.randf()
+	var dist := sqrt(lerpf(scatter.radius_min * scatter.radius_min, scatter.radius_max * scatter.radius_max, share))
+	return Vector2.from_angle(rng.randf() * TAU) * dist
+
+
+static func _scatter(scatter: StageScatter) -> MultiMeshInstance3D:
+	var items := scatter_items(scatter)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = scatter.random_seed
+	var many := MultiMesh.new()
+	many.transform_format = MultiMesh.TRANSFORM_3D
+	many.use_colors = true
+	many.mesh = scatter.mesh
+	many.instance_count = items.size()
+	for i in items.size():
+		many.set_instance_transform(i, items[i])
+		var shade := 1.0 + rng.randf_range(-scatter.shade_spread, scatter.shade_spread)
+		many.set_instance_color(i, Color(shade, shade, shade))
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = many
+	node.material_override = scatter.material
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return node
 
 

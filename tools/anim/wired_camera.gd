@@ -35,13 +35,6 @@ static func poses(args: Dictionary, height: float, length: float) -> Array[Camer
 			printerr("wired_camera: the rig has no camera move '", move_name, "'")
 			return out
 		move = move.timed(times)
-	var key_poses: Array[CameraPose] = []
-	var pivots: Array[Vector3] = []
-	for key: CameraKey in (move.keys if move != null else ([] as Array[CameraKey])):
-		var anchor := _point(key.anchor, enemy)
-		var facing := Vector3.BACK  # +Z
-		key_poses.append(key.pose_for(anchor, _point(key.look_at, enemy), facing, 1.0 if key.size_from == CameraShot.SizeFrom.NONE else size))
-		pivots.append(anchor)
 	var start := float(args.get("cam-start", 0.0))
 	var back := INF
 	if move != null:
@@ -57,8 +50,25 @@ static func poses(args: Dictionary, height: float, length: float) -> Array[Camer
 	var step := 1.0 / RATE
 	for i in ceili(length * RATE) + 1:
 		var t := i * step
+		var hero := Vector3.ZERO  # where his run has taken him
+		if dash.size() == 3:
+			var share := dash[2] if dash[2] > 0.0 else config.lunge_fraction
+			var gone := clampf(inverse_lerp(dash[0], maxf(dash[1], dash[0] + step), t), 0.0, 1.0)
+			if t > back:
+				gone = 1.0 - clampf((t - back) / maxf(config.lunge_return_duration, step), 0.0, 1.0)
+			hero = enemy * share * gone
+		elif not path.is_empty():
+			hero = _on_path(path, t)
 		if move != null and t >= start and t < back:
 			var before := pose
+			var key_poses: Array[CameraPose] = []
+			var pivots: Array[Vector3] = []
+			for key in move.keys:
+				var runs := key.follow == &"body" and not key.follow_look_only  # a key that runs along with him
+				var anchor := _point(key.anchor, enemy, hero if runs else Vector3.ZERO)
+				key_poses.append(key.pose_for(anchor, _point(key.look_at, enemy, hero if runs else Vector3.ZERO), Vector3.BACK,  # +Z
+						1.0 if key.size_from == CameraShot.SizeFrom.NONE else size))
+				pivots.append(anchor)
 			pose = CameraMove.sample(move.keys, key_poses, pivots, home, t - start, move.fps)
 			speed = CameraPose.make((pose.position - before.position) / step, (pose.look - before.look) / step,
 					(pose.roll - before.roll) / step, (pose.fov - before.fov) / step)
@@ -70,17 +80,8 @@ static func poses(args: Dictionary, height: float, length: float) -> Array[Camer
 			else:
 				pose = CameraDirector.blended(from, home, rest, t - back, rest.blend_time)
 		var seen := pose.copy()
-		if dash.size() == 3:
-			var share := dash[2] if dash[2] > 0.0 else config.lunge_fraction
-			var gone := clampf(inverse_lerp(dash[0], maxf(dash[1], dash[0] + step), t), 0.0, 1.0)
-			if t > back:
-				gone = 1.0 - clampf((t - back) / maxf(config.lunge_return_duration, step), 0.0, 1.0)
-			seen.position -= enemy * share * gone
-			seen.look -= enemy * share * gone
-		elif not path.is_empty():
-			var at := _on_path(path, t)
-			seen.position -= at
-			seen.look -= at
+		seen.position -= hero
+		seen.look -= hero
 		out.append(seen)
 	return out
 
@@ -96,5 +97,5 @@ static func _on_path(path: Array[Vector3], t: float) -> Vector3:
 	return Vector3(0.0, at.z, at.y)
 
 
-static func _point(kind: CameraKey.Anchor, enemy: Vector3) -> Vector3:
-	return Vector3.ZERO if kind == CameraKey.Anchor.ACTOR or kind == CameraKey.Anchor.PARTY_CENTRE else enemy
+static func _point(kind: CameraKey.Anchor, enemy: Vector3, hero: Vector3) -> Vector3:
+	return hero if kind == CameraKey.Anchor.ACTOR or kind == CameraKey.Anchor.PARTY_CENTRE else enemy

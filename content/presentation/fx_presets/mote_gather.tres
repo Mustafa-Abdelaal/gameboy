@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/pop_hold.tres" id="pop_hold"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/streak.png" id="streak"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/glint_star.png" id="glint_star"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/twinkle.tres" id="twinkle"]
+
+[sub_resource type="Resource" id="motes"]
+script = ExtResource("ramp")
+name = &"motes"
+kind = 3
+texture = ExtResource("mote")
+size_curve = ExtResource("pop_hold")
+bit_life_spread = 0.45
+draw_order = 2
+bit_size_min = 0.35
+delay = 0
+life = 0.5
+spark_count = 84
+spark_size = 0.095
+gathers = true
+spark_emit_radius = 1.25
+spark_explosiveness = 0.15
+rides_along = true
+twinkles = 2
+additive = false
+
+[sub_resource type="Resource" id="streaks"]
+script = ExtResource("ramp")
+name = &"streaks"
+kind = 3
+texture = ExtResource("streak")
+size_curve = ExtResource("pop_hold")
+bit_life_spread = 0.3
+draw_order = 2
+bit_size_min = 0.35
+delay = 0.05
+life = 0.34
+spark_count = 36
+spark_size = 0.05
+bit_stretch = 10
+gathers = true
+spark_emit_radius = 1.7
+spark_explosiveness = 0.1
+rides_along = true
+additive = false
+
+[sub_resource type="Resource" id="sparkle"]
+script = ExtResource("ramp")
+name = &"sparkle"
+kind = 3
+texture = ExtResource("glint_star")
+size_curve = ExtResource("twinkle")
+bit_life_spread = 0.45
+draw_order = 2
+bit_size_min = 0.35
+delay = 0.1
+life = 0.4
+spark_count = 10
+spark_size = 0.22
+spark_speed = 0.2
+spark_spread_degrees = 180
+spark_emit_radius = 0.22
+spark_explosiveness = 0
+rides_along = true
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"mote_gather"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("motes"), SubResource("streaks"), SubResource("sparkle")])
+
+[resource]
+script = ExtResource("preset")
+id = &"mote_gather"
+use_for = "Fine motes and thin streaks drawn into the hand from all around, faster and faster: power being gathered. Ends on the contact; it lasts one second, so a long charge takes several rows."
+look = SubResource("the_look")
+place = 3
+lead_frames = 60
+fly_frames = 0
+stays = false

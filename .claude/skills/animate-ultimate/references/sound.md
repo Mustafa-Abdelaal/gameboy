@@ -25,6 +25,7 @@ For filling `N` rows: `N | -142 | sound name | what it is`. Frames are 60 a seco
 1. Names the game knows are in `content/audio/audio.tres`. Only those work in `name`:
    `grep -o '&"[a-z0-9_]*"' content/audio/audio.tres | sort -u`
 2. The name is not in that list: `card` says FAIL. Report the wish; never put in another sound.
+   A hero with no sounds of his own: the general names in [form-lists](../../animate-moves/references/form-lists.md), under `N`.
 3. How long is the quiet start of a file? From the repo root:
    `python3 -I docs/research/animation/results/D06-scripts/sound_shape.py <file.wav>`. Start the N row that much earlier.
 

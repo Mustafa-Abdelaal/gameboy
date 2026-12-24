@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/smoke_sheet.png" id="smoke_sheet"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/smoke_life.tres" id="smoke_life"]
+[ext_resource type="Resource" path="res://content/presentation/fx_matters/paper.tres" id="m_paper"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/paper_bit.png" id="paper_bit"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+
+[sub_resource type="Resource" id="ring"]
+script = ExtResource("ramp")
+name = &"ring"
+kind = 3
+texture = ExtResource("smoke_sheet")
+flipbook = Vector2i(4, 4)
+size_curve = ExtResource("smoke_life")
+bit_size_min = 0.55
+spark_speed_min_share = 0.6
+spark_damping_min_share = 1.4
+spark_damping_max_share = 2.2
+floor_fade = 0.06
+bit_life_spread = 0.35
+edge_soft = 0.26
+opacity = 0.85
+body_fade = 0.3
+draw_order = -3
+spark_gravity = -0.1
+matter = ExtResource("m_paper")
+delay = 0
+life = 0.75
+spark_count = 14
+spark_size = 0.42
+spark_speed = 4.4
+spark_emit_radius = 0.3
+offset = Vector3(0, 0.1, 0)
+bit_direction = Vector3(1, 0, 0)
+bit_flatness = 1
+spark_spread_degrees = 180
+additive = false
+
+[sub_resource type="Resource" id="scraps"]
+script = ExtResource("ramp")
+name = &"scraps"
+kind = 3
+texture = ExtResource("paper_bit")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 1
+bit_size_min = 0.4
+matter = ExtResource("m_paper")
+delay = 0.0333
+life = 1.5
+spark_count = 14
+spark_size = 0.13
+spark_speed = 3.4
+spark_speed_min_share = 0.35
+spark_spread_degrees = 60
+bit_direction = Vector3(0, 1, 0)
+spark_emit_radius = 0.3
+spark_gravity = 1.6
+spark_damping_min_share = 1.2
+spark_damping_max_share = 2
+sway = 0.4
+bit_tumble = 380
+random_roll = true
+offset = Vector3(0, 0.1, 0)
+additive = false
+
+[sub_resource type="Resource" id="fibres"]
+script = ExtResource("ramp")
+name = &"fibres"
+kind = 3
+texture = ExtResource("mote")
+size_curve = ExtResource("hold_shrink")
+bit_life_spread = 0.45
+draw_order = 1
+bit_size_min = 0.35
+matter = ExtResource("m_paper")
+delay = 0.0167
+life = 1.1
+spark_count = 22
+spark_size = 0.035
+spark_speed = 3.2
+spark_speed_min_share = 0.2
+spark_spread_degrees = 80
+spark_emit_radius = 0.35
+spark_gravity = 0.8
+spark_damping_min_share = 1
+spark_damping_max_share = 2
+sway = 0.2
+offset = Vector3(0, 0.1, 0)
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"paper_dust"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("ring"), SubResource("scraps"), SubResource("fibres")])
+
+[resource]
+script = ExtResource("preset")
+id = &"paper_dust"
+use_for = "A thing of paper or card lands: a flat ring of dust, torn scraps that flutter down, fine fibres. For set pieces: castle walls, gears, pages."
+look = SubResource("the_look")
+place = 1
+lead_frames = 0
+fly_frames = 0
+stays = true

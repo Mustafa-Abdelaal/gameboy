@@ -1,0 +1,180 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/smoke_sheet.png" id="smoke_sheet"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/smoke_life.tres" id="smoke_life"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/flame_cloud.png" id="flame_cloud"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/pop_shrink.tres" id="pop_shrink"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+
+[sub_resource type="Resource" id="lumps"]
+script = ExtResource("ramp")
+name = &"lumps"
+kind = 7
+chunk = 0
+delay = 0
+life = 0.85
+spark_count = 7
+spark_size = 0.95
+bit_size_min = 0.45
+spark_speed = 25
+spark_speed_min_share = 0.72
+spark_spread_degrees = 19
+spark_gravity = 6
+spark_emit_radius = 1.2
+bounces = 0
+bounce_height = 0.36
+bit_tumble = 520
+bit_life_spread = 0.2
+hot_seconds = 1.6
+hot_edge = 0.18
+glow_through = 0.14
+gloss = 0.4
+tone_low = &"deep"
+tone_mid = &"body"
+tone_high = &"core"
+tone_gain = Vector3(0.6, 0.55, 1.1)
+additive = false
+size_bias = 1.1
+offset = Vector3(0.4, -1.4, -16)
+bit_direction = Vector3(0, 0.12, 1)
+leave_share = 0.05
+
+[sub_resource type="Resource" id="chips"]
+script = ExtResource("ramp")
+name = &"chips"
+kind = 7
+chunk = 0
+delay = 0.0167
+life = 0.8
+spark_count = 8
+spark_size = 0.38
+bit_size_min = 0.45
+spark_speed = 25
+spark_speed_min_share = 0.72
+spark_spread_degrees = 19
+spark_gravity = 6
+spark_emit_radius = 1.2
+bounces = 0
+bounce_height = 0.36
+bit_tumble = 520
+bit_life_spread = 0.2
+hot_seconds = 1.6
+hot_edge = 0.18
+glow_through = 0.14
+gloss = 0.4
+tone_low = &"deep"
+tone_mid = &"body"
+tone_high = &"core"
+tone_gain = Vector3(0.6, 0.55, 1.1)
+additive = false
+size_bias = 1.1
+offset = Vector3(0.4, -1.4, -16)
+bit_direction = Vector3(0, 0.12, 1)
+leave_share = 0.05
+
+[sub_resource type="Resource" id="crumbs"]
+script = ExtResource("ramp")
+name = &"crumbs"
+kind = 7
+chunk = 0
+delay = 0.0333
+life = 0.75
+spark_count = 14
+spark_size = 0.19
+bit_size_min = 0.45
+spark_speed = 25
+spark_speed_min_share = 0.72
+spark_spread_degrees = 19
+spark_gravity = 6
+spark_emit_radius = 1.2
+bounces = 0
+bounce_height = 0.36
+bit_tumble = 520
+bit_life_spread = 0.2
+hot_seconds = 1.6
+hot_edge = 0.18
+glow_through = 0.14
+gloss = 0.4
+tone_low = &"deep"
+tone_mid = &"body"
+tone_high = &"core"
+tone_gain = Vector3(0.6, 0.55, 1.1)
+additive = false
+size_bias = 1.1
+offset = Vector3(0.4, -1.4, -16)
+bit_direction = Vector3(0, 0.12, 1)
+leave_share = 0.05
+
+[sub_resource type="Resource" id="smoke"]
+script = ExtResource("ramp")
+name = &"smoke"
+kind = 8
+wake_of = &"lumps"
+texture = ExtResource("smoke_sheet")
+flipbook = Vector2i(4, 4)
+size_curve = ExtResource("smoke_life")
+bit_size_min = 0.5
+spark_speed_min_share = 0.4
+floor_fade = 0
+edge_soft = 0.24
+opacity = 0.85
+draw_order = -2
+delay = 0
+life = 0.5
+wake_seconds = 0.75
+spark_count = 84
+spark_size = 1.1
+spark_speed = 0.2
+wake_rise = 0.3
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+tone_gain = Vector3(0.05, 0.13, 0.27)
+additive = false
+offset = Vector3(0.4, -1.4, -16)
+
+[sub_resource type="Resource" id="fire"]
+script = ExtResource("ramp")
+name = &"fire"
+kind = 8
+wake_of = &"lumps"
+texture = ExtResource("flame_cloud")
+flipbook = Vector2i(4, 3)
+size_curve = ExtResource("pop_shrink")
+bit_size_min = 0.5
+spark_speed_min_share = 0.4
+floor_fade = 0
+edge_soft = 0
+opacity = 1
+draw_order = -1
+delay = 0
+life = 0.22
+wake_seconds = 0.7
+spark_count = 84
+spark_size = 0.62
+spark_speed = 0.15
+wake_rise = 0.2
+additive = false
+offset = Vector3(0.4, -1.4, -16)
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"lens_lumps"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("lumps"), SubResource("chips"), SubResource("crumbs"), SubResource("smoke"), SubResource("fire")])
+
+[resource]
+script = ExtResource("preset")
+id = &"lens_lumps"
+use_for = "A few lumps with burning edges come straight at the camera and pass it on both sides, smoke and fire behind them (size M; about half a second). For the wide shot of a burst, never for a face shot."
+look = SubResource("the_look")
+place = 7
+lead_frames = 0
+fly_frames = 0
+stays = true

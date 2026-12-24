@@ -72,6 +72,7 @@ func _process(delta: float) -> void:
 	var wanted := 1.0 if not path.is_empty() and not _line.text.is_empty() else 0.0
 	var time := _config.subtitle_fade_in if wanted > 0.0 else _config.subtitle_fade_out
 	_box.modulate.a = move_toward(_box.modulate.a, wanted, delta / maxf(time, 0.001))  # tune-ok
-	var bottom := _config.subtitle_bottom if _hud != null and _hud.visible else _config.subtitle_bottom_hud_hidden
+	var bar := (_hud as BattleHud).action_bar_up() if _hud is BattleHud else _hud != null and _hud.visible
+	var bottom := _config.subtitle_bottom if bar else _config.subtitle_bottom_hud_hidden  # low during a move: it must not lie over a face
 	_box.offset_bottom = -bottom
 	_box.offset_top = -bottom

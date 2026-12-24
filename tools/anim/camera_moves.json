@@ -1,5 +1,5 @@
 {
- "about": "Which camera move of content/presentation/camera/moves a form's M rows get (camera_pick.py, used by plan, wire and try). The first M row that moves the camera is the opening. The first entry whose 'thrown' and 'opens' fit it, and none of whose 'never' words stand in that row, is taken. 'also' are the later rows (shot and move) the same camera move already contains. A later row that is a cut, a face after the hit, or not in 'also' gets a shot of its own from 'shots': the first entry whose 'opens' fit, with one of its 'needs' words and none of its 'never' words in the row; it arrives over the row's length, a cut at once, and stays until the next row. A row that nothing fits is reported.",
+ "about": "Which camera move of content/presentation/camera/moves a form's M rows get (camera_pick.py, used by plan, wire and try). The first M row that moves the camera is the opening. The first entry whose 'thrown' and 'opens' fit it, and none of whose 'never' words stand in that row, is taken. 'also' are the later rows (shot and move) the same camera move already contains. A later row that is a cut, a face after the hit, or not in 'also' gets a shot of its own from 'shots': the first entry whose 'opens' fit, with one of its 'needs' words and none of its 'never' words in the row; it arrives over the row's length, a cut at once, and stays until the next row. A row that nothing fits is reported. 'run_m': only when the hero himself covers at least so many metres (G rows) before the first hit, and stays on his side of the enemy; 'there': the frames (30 a second) the camera takes to get beside him, after which it runs along. 'past_m': only while the hero stands at least so many metres behind the enemy.",
  "moves": [
   {"name": "cast_front_follow", "thrown": true, "opens": ["hand push", "face push"],
    "also": ["hand push", "hand follow", "face push", "target follow", "target push", "wide follow"],
@@ -10,6 +10,8 @@
   {"name": "heavy_low_blast", "thrown": true, "opens": ["low_wide push"],
    "also": ["low_wide push", "low_wide follow", "wide whip", "wide follow", "wide pull", "target follow"],
    "never": ["from behind", "behind her", "behind him", "behind the hero", "from above"]},
+  {"name": "run_side", "thrown": false, "run_m": 3, "there": 15, "opens": ["wide push", "wide follow", "target follow"], "also": ["wide push", "wide follow", "target push", "target follow"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
+  {"name": "run_side_low", "thrown": false, "run_m": 3, "there": 15, "opens": ["low_wide push", "low_wide follow"], "also": ["low_wide push", "low_wide follow", "wide push", "wide follow", "wide whip", "target push", "target follow"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
   {"name": "strike_side", "thrown": false, "opens": ["hand push", "face push", "wide push", "wide follow", "target follow"],
    "also": ["hand push", "face push", "wide push", "wide follow", "target push", "target follow"],
    "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
@@ -27,6 +29,7 @@
   {"name": "face_beside", "opens": ["face push", "face cut"], "needs": ["beside her", "beside him"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
   {"name": "face_front", "opens": ["face cut", "face push", "face pull"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
   {"name": "front_wide", "opens": ["low_wide pull", "low_wide push", "low_wide cut"], "needs": ["front"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
+  {"name": "past_foe", "past_m": 0.5, "opens": ["target cut"], "needs": ["facing us", "facing the camera", "facing the player"], "never": ["from behind", "from above"]},
   {"name": "flight_follow", "opens": ["target follow", "target cut", "target push"], "never": ["from behind", "from above"]},
   {"name": "blast_wide", "opens": ["wide cut", "low_wide cut", "wide pull", "wide push"], "never": ["from the front", "in front of her", "in front of him", "from above"]}
  ]

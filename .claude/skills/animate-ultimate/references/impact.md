@@ -27,10 +27,12 @@ pieces that tilt up. Frames are 60 a second after contact. H = body height. Stre
 | 0 to 16 | both bodies frozen, **effects keep moving** | the C row's freeze field |
 | 0 | blast | V row `blast, <palette>, XL` |
 | 2, 6, 10 | rings, thin, thinning as they grow | V row `shock_floor` |
-| 4 to 6 | floor breaks, rocks fly in 3 sizes | V row `ground_slam`, only for "ground" heroes |
+| 1 to 4 | floor breaks, rocks fly in 3 sizes and bounce | V rows `ground_crack` and `debris_rocks`, XL (a giant or a blast), or `ground_slam` |
+| 2 | pieces of the thing itself, glowing, with smoke | V row `lump_burst` (XXL in a wide shot) in its colours, `lens_lumps` past the camera; under a stamp `stamp_rim` |
 | 8 | dust or smoke, lives 100 | V row `aftermath_smoke` |
 | 0 to 30 | the enemies fly off | E row `fly` (or `fall`), G rows for how far |
 | 16 to 76 | enemies at 0.2 speed | T row after the hit |
+| 30 on | embers ride the air, the last thing to go | V row `ember_drift`; behind the last cut `lens_cinders` |
 | 60 to 70 | the real arena snaps back | the end of the `stage dark` row |
 
 If the slow motion before the hit does the freeze's job, write freeze 0 and let the enemies fly at 0.
@@ -47,8 +49,19 @@ and stays as it is; if it refuses the flash, report it. Never change its file.
 - Frames 0 to 24 are part of the blow. The floor sinks, cracks run, dust shoots out, the arena jolts, all at once from 0.
 - Dark before bright: show the place clear and warm first, or nobody feels it getting dark.
 
+## Particles in the other shots
+
+The names, their lengths and "how much of what": `animate-moves/references/effects.md`, section 3b. One or two small ones per shot:
+
+- **a snap, a stroke of the pen**: `spark_shower` S and `drops` S, both `on hand`.
+- **a set piece lands**: `paper_dust` on that frame, `at x,0,z` where it stands. **Gears or locks catch**: `spark_shower` M there.
+- **the charge**: `mote_gather` XL, `on floor at 0,<height>,0` for something that hangs in the air. One lasts a second.
+- **the fall**: `air_streaks` XXL and `drips` XXL from the thing (from a wide shot anything smaller is lost). Silent beat before the hit: nothing.
+- **the throw**: `body_trail` XL. **The ending**: not over the face.
+- A row whose last frame is a camera cut is cleared at the cut. Anywhere else it would pop off: leave it its full length.
+
 ## Cracks and craters
 
-- Hero marked "ground" in `FEEL` or `MUST_READ_AS`: tilted slabs that stay until the camera goes home.
+- Hero marked "ground" in `FEEL` or `MUST_READ_AS`, a blast or a giant weight: tilted slabs (`ground_crack`) that stay until the camera goes home.
 - Everybody else: thin cracks only. 6 to 9 lines, 1.5 to 2.5 H long, start at 2, grown by 6, stay 90,
   gone in 20. The floor is clean when the move ends.

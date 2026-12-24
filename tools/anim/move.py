@@ -191,7 +191,7 @@ def build(cid, name, move, recipes, work, problems):
             kind, part["legs"] = p["legs"].split("/", 1)
             part["legs_lib"] = "res://assets/characters/%s/%s%s" % (cid, cid, LIBRARIES[kind])
         if "arms" in p:
-            part.update(arms_lib=res(parts_lib), arms_sway=find_clip.LIMITS["travel"]["arms"]["sway"])
+            part.update(arms_lib=res(parts_lib), arms_sway=find_clip.LIMITS["travel"]["arms"]["sway"], arms_keys=sorted(read_json(recipes[p["arms"]])["keys"]))
         spec["parts"].append(part)
     spec_file = os.path.join(work, "spec.json")
     with open(spec_file, "w") as f:
@@ -356,10 +356,11 @@ def load_form(cid, name, search=False):
     blocks = check_form.forms(path)
     if len(blocks) != 1:
         raise Stop("%s must hold exactly one ```form block, it has %d." % (path, len(blocks)))
-    lines = check_form.check(blocks[0], search)
+    lines = check_form.check(blocks[0], search, path)
     head, rows = check_form.parse(blocks[0]) if not any(x.startswith("FAIL") for x in lines) else ({}, {})
     if head.get("MOVE") and head["MOVE"] != form_name(path):
         lines.insert(0, "FAIL MOVE is %s, but the file is called %s.form.md. Fix: give both the same name." % (head["MOVE"], form_name(path)))
+    lines += wire_move.size_faults(rows)
     return head, rows, lines
 
 

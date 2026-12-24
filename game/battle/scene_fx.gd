@@ -31,6 +31,8 @@ var count_scale := 1.0
 var aim_degrees := NAN
 ## Height of the floor under the effect, for smoke. NAN = where the effect stands.
 var floor_y := NAN
+## Where the attacker stands; debris may keep clear of it (SceneFxRampLayer.hero_gap_degrees). INF = nobody.
+var hero_at := Vector3.INF
 ## The weapon a BLADE layer draws its ribbon behind. Set before the node enters the tree; null = no ribbon.
 var blade: BladeHold
 ## Two plays look exactly the same (the test bench).
@@ -298,6 +300,19 @@ func store_material(layer: SceneFxLayer, made: Material) -> void:
 		layer.runtime_material = made
 	else:
 		layer.runtime_by_palette[palette] = made
+
+
+## The pieces of the DEBRIS layer called `layer_name`, once they fly (null before that).
+func debris_of(layer_name: StringName) -> FxDebris:
+	for ramp in _ramps:
+		if ramp.layer.name == layer_name:
+			return ramp.debris
+	return null
+
+
+## The light of the place the effect plays in, or null (a scene without any).
+func surroundings() -> Environment:
+	return get_viewport().find_world_3d().environment
 
 
 func floor_height() -> float:

@@ -1,6 +1,6 @@
 {
   "_about": "Weapons built into the model, turned into props. Build: tools/anim/weapons.sh gintoki (docs/pipeline/authoring-animations.md). Metres; pos is measured from the bone's rest position in the character's own directions (x = its left, y = up, z = forward); tip and edge are directions in the same axes, with the arms in the model's rest pose (straight out).",
-  "hide": ["|model|arm_S_SKIN_009", "|model|arm_S_SKIN_011", "|model|arm_S_SKIN_012", "|model|arm_S_SKIN_028", "|model|arm_S_SKIN_029", "|model|arm_S_SKIN_030", "|model|arm_S_SKIN_031"],
+  "hide": ["|model|arm_S_SKIN_009", "|model|arm_S_SKIN_011", "|model|arm_S_SKIN_012", "|model|arm_S_SKIN_013", "|model|arm_S_SKIN_014", "|model|arm_S_SKIN_016", "|model|arm_S_SKIN_028", "|model|arm_S_SKIN_029", "|model|arm_S_SKIN_030", "|model|arm_S_SKIN_031"],
   "places": {"hip": "Hips", "right_hand": "RightHand", "left_hand": "LeftHand"},
   "default": "hip",
   "weapons": {

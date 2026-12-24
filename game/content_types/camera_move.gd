@@ -17,6 +17,9 @@ const MARKS: Array[StringName] = [&"there", &"release", &"hit", &"home"]
 ## On: a camera_move cue skips this move when an enemy attacks (the timelines are shared by both
 ## sides, and a hero's framing from the far side would swap left and right).
 @export var heroes_only := false
+## On: the name tags and health bars over the fighters are hidden while this move has the camera (a close-up
+## of a face, where the enemy's tag would float beside the head). They come back with the next view.
+@export var hides_tags := false
 ## On: camera_shot cues and turn shots wait until this move has run its keys (another move still replaces it).
 @export var holds_camera := false
 ## The key frame each moment of MARKS falls on. A camera_move cue that says when they happen in its own move
