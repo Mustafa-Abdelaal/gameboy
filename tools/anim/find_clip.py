@@ -9,6 +9,8 @@ import json
 import os
 import re
 
+import gesture_words
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 KEPT = "custom/"    # an index id "<id>/custom/<clip>" is a clip this hero already keeps (move.sh reindex)
@@ -38,16 +40,22 @@ def beats(rows):
     return out
 
 
+def says_recipe(b):
+    """The last field asks for a recipe: "recipe", "recipe, held", or "<clip>, arms from a recipe" on planted feet (a recipe
+    makes the whole body, so that clip is not used). With moving feet the legs need the clip: that stays a search."""
+    return b["hint"].lower().startswith("recipe") or (b["feet"] == "planted" and re.search(r"\brecipe\b", b["hint"], re.I) is not None)
+
+
 def groups(all_beats):
     """Beats that must come from one clip: a strike takes the wind-up and wait before it and the follow and hold after.
-    use: idle | battle | recipe | clip"""
-    use = ["battle" if b["verb"] == "vanish" else "idle" if b["verb"] in ("ready", "settle", "home") else "recipe" if b["hint"].lower().startswith("recipe")
+    A cast is a recipe of its own, with the follow and hold after it. use: idle | battle | recipe | clip"""
+    use = ["battle" if b["verb"] == "vanish" else "idle" if b["verb"] in ("ready", "settle", "home") else "recipe" if says_recipe(b)
            else "clip" for b in all_beats]
     out, i = [], 0
     while i < len(all_beats):
         j = i + 1
         if use[i] == "recipe":
-            while j < len(all_beats) and use[j] == "recipe":
+            while j < len(all_beats) and use[j] == "recipe" and (all_beats[i]["verb"] != "cast" or all_beats[j]["verb"] in ("follow", "hold")):
                 j += 1
         elif use[i] == "clip":
             k = i
@@ -366,7 +374,17 @@ def answers(rows, cid, entries=None):
     return out
 
 
-def say(rows, cid, weapon="none", entries=None):
+def by_recipe(g, weapon):
+    """Will `plan` write a recipe for this group without being asked with --pick?"""
+    return g["use"] == "recipe" or (g["use"] == "clip" and not g["found"] and by_hand(g, weapon))
+
+
+def gestures(rows, cid, sentence, weapon="none", entries=None):
+    """What `form` prints about gestures: every beat that becomes a recipe, and which known gesture it is."""
+    return ["%-7s %s" % line for g in answers(rows, cid, entries) if by_recipe(g, weapon) for line in gesture_words.tell(g, sentence)]
+
+
+def say(rows, cid, weapon="none", entries=None, sentence=""):
     """The printout of `find`."""
     out = []
     idle = idle_clip(cid)
@@ -380,9 +398,13 @@ def say(rows, cid, weapon="none", entries=None):
         elif g["use"] == "battle":
             out.append("   no clip: hiding her is battle work. Write it in the report")
         elif g["use"] == "recipe":
-            out.append("   a recipe: the form says so" + ("; the index knows nothing about single fingers" if hand_move(g) else ""))
+            other = next((b["hint"] for b in g["beats"] if not b["hint"].lower().startswith("recipe")), None)
+            out.append("   a recipe: the form says so" + ("; the index knows nothing about single fingers" if hand_move(g) else "")
+                       + ('. The recipe makes the whole body, so the clip in "%s" is not used' % other if other else ""))
         elif not g["found"]:
             out.append("   NOTHING FITS. " + ("`plan` makes a small recipe for it" if by_hand(g, weapon) else "Stop and report this beat; do not take the nearest one"))
+        if by_recipe(g, weapon):
+            out += ["   %-7s %s" % line for line in gesture_words.tell(g, sentence)]
         for k, c in enumerate(g["found"], 1):
             score_text = "" if not c["full"] else "  (%d of %d points)" % (c["points"], c["full"])
             out.append("   %d) %s%s: %s" % (k, c["clip"] or c["id"], score_text, ", ".join(c["why"])))

@@ -61,9 +61,9 @@ missing or bent backwards, nothing flying off, no T-pose. Then `MUST_READ_AS`, o
 - "a lazy finger snap": I see it in picture 4 of the hand close-up.
 - "half smile": can't tell (note it, go on).
 
-**Step 7, keep and check.** `keep` prints one skin line: put it in the skin now, change only that line. The form has a
-`release` row at -14, so the planned time is (-14 + 42) / 60 = 0.47 s. A finger leads this strike, so skip
-`detect_hits.sh` and write "not measured".
+**Step 7, keep and check.** `keep` prints one skin line: put it in the skin now, change only that line. It also
+prints `HIT TIME  from the form, 0.47 s`, because a recipe makes this strike: measure nothing, write "hit time from the
+form".
 
 **Step 8, timeline.** `tools/anim/move.sh alice wire pipeline/alice/forms/Alice_Basic_TinySpark.form.md`
 printed one line per form row, among them:
@@ -84,6 +84,6 @@ Its picture: `docs/art/moves/alice_basic_battle.png`.
 
 | Move | Moment and length | Clip or recipe per beat | Fix rounds | Result | Hit time: planned / measured | Rows that need game code | ANSWER lines, can't tell, WARN and LOOK left |
 |---|---|---|---|---|---|---|---|
-| Alice_Basic_TinySpark | basic, 1.6 s | ready, settle: HSR_Idle_HandOnHip; rest: Alice_Basic_TinySpark_hand | 1 | kept | release 0.47 s / not measured | sleeve and cape | try 6 yes, watch 12 yes, 1 no (flight 62%); can't tell: half smile |
+| Alice_Basic_TinySpark | basic, 1.6 s | ready, settle: HSR_Idle_HandOnHip; rest: Alice_Basic_TinySpark_hand | 1 | kept | release 0.47 s / from the form | sleeve and cape | try 6 yes, watch 12 yes, 1 no (flight 62%); can't tell: half smile |
 
 Watch it with `tools/viewer.sh alice`, Animations tab.

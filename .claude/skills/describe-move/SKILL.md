@@ -74,7 +74,10 @@ Save it as `pipeline/<id>/forms/<Name>.form.md`, with the name `<Hero>_<Kind>_<S
    rows start and end with hero x 0.0, enemy x 6.3. Effects are names from the shelf, never numbers of your
    own. No file in `content/presentation/fx_presets/`: mark it `(missing)`.
 6. **Source clip**, the last field of each `A` row: empty for `ready`, `settle`, `home` and `vanish`. Else a
-   clip name, "recipe" (hand-written poses, only for a hand gesture), or empty when `find` should choose.
+   clip name, "recipe" (only for a hand gesture), or empty when `find` should choose.
+7. **Gestures.** A recipe beat needs a gesture word from [gestures](../animate-moves/references/gestures.md) in its
+   pose sentence ("lobs", "claps once", "tips her hat"). Name the side when both hands act: "taps it off the left
+   fingertips into the open right palm".
 
 He gives frames at 30 a second? form-lists says how to convert them.
 
@@ -110,6 +113,8 @@ tools/anim/move.sh <id> find pipeline/<id>/forms/<Name>.form.md
 
 - To search before the rest is filled: put only `A` rows in the ```` ```form ```` block (no `E` or `C` rows)
   and run `find`. They still touch end to start and use allowed words. `form` and `plan` need the whole form.
+- Read the `GESTURE` lines: is that what you meant for each hand? `FAIL gesture missing` names the two nearest: use
+  their words, or ask the main session for a new pose. Never pass such a form on.
 - Fix until there is no `FAIL`. Each `WARN`: fix it, or know why you keep it.
 - `find` says `NOTHING FITS` for a beat: first try a neighbour verb, way or height that still reads the
   same, at most two such changes per beat. Then a recipe if it is a hand gesture. Else tell the owner that

@@ -11,6 +11,7 @@ import re
 
 import camera_pick
 import find_clip as fc
+import gesture_words
 
 J = fc.LIMITS["join"]
 F = 60.0
@@ -44,6 +45,7 @@ def segments(rows, cid, picks, weapon, name, entries=None):
             hand = name + "_hand" + (str(recipes) if recipes > 1 else "")
             lead_in = g["beats"][0]["n"] if g["beats"][0]["verb"] == "gather" and len(g["beats"]) > 1 else 0
             new = [{"clip": hand, "from": None, "speed": 1.0, "n": size, "kind": "recipe", "label": label, "short": 0, "lead_in": lead_in, "group": g,
+                    "cold": 0 if lead_in or g["beats"][0]["verb"] not in ("strike", "toss") else g["beats"][0]["n"],
                     "legs": idle if all(b["feet"] == "planted" for b in g["beats"]) else None}]
         elif not g["found"]:
             stops.append("%s: NOTHING FITS. Stop and report this beat; do not take the nearest clip" % label)
@@ -66,6 +68,12 @@ def segments(rows, cid, picks, weapon, name, entries=None):
         segs += new
     if stops:
         raise CannotPlan("\n  ".join(stops))
+    if idle and segs[0]["kind"] == "recipe" and not segs[0]["cold"] and not segs[0].get("hidden"):
+        # no `ready` row: a recipe starts with the hand already up, so the way there needs a moment of idle to come from
+        n = J["idle_tail_min_frames"]
+        segs[0]["n"] -= n
+        segs[0]["lead_in"] = max(0, segs[0]["lead_in"] - n)
+        segs.insert(0, {"clip": idle, "from": None, "speed": 1.0, "n": n, "kind": "idle", "label": "the idle she starts from", "short": 0})
     return segs, notes
 
 
@@ -80,6 +88,8 @@ def blend_frames(prev, seg):
         return min(J["strike_in_frames"], n - 1)
     if seg["kind"] == "recipe" and seg["lead_in"]:
         return seg["lead_in"]
+    if seg["kind"] == "recipe" and seg.get("cold"):
+        return seg.get("borrowed", 0) + max(1, round(J["cold_share"] * seg["cold"]))
     if seg["kind"] == "idle":
         return max(1, min(round(J["recipe_blend_max_s"] * F) if prev["kind"] == "recipe" else J["idle_out_frames"], n - J["idle_tail_min_frames"]))
     want = J["idle_in_frames"] if prev["kind"] == "idle" else J["attack_frames"]
@@ -89,6 +99,11 @@ def blend_frames(prev, seg):
 def join(segs):
     """-> (parts for the join file, table [(label, first second, seconds, frames of change before it, part)], notes)"""
     parts, table, notes = [], [], []
+    for a, b in zip(segs, segs[1:]):    # a gesture that starts on its strike: the arm goes back during the end of the clip before it
+        if b.get("cold") and "borrowed" not in b and a["kind"] != "recipe" and not b.get("hidden"):
+            b["borrowed"] = max(0, min(J["cold_borrow"], a["n"] - J["cold_keep"]))
+            a["n"] -= b["borrowed"]
+            b["n"] += b["borrowed"]
     clock, carry, last = 0, 0, None    # clock and carry in frames
     for s in segs:
         hidden = s.get("hidden", 0)
@@ -158,22 +173,9 @@ def move_text(parts):
 # --- the starter recipe for one hand (the finger flick of the animate-moves skill, references/gestures.md) ---
 
 POSES, BODY = fc.LIMITS["gestures"], fc.LIMITS["body"]
-GESTURES = (("palm", r"\bopen palm|\bpalm (push|thrust|out)|\bstop\b"), ("snap", r"\bsnaps? (her |his |the )?(two )?fingers\b(?! open)"),
-            ("boop", r"\bboops?\b|\bpokes?\b|\bnudges?\b|\btaps?\b|\bgentle push"), ("point", r"\bpoints?\b"), ("flick", r"\bflicks?\b|fingers? (snap|spring)s? open"))
-SHADE = r"\bshad(e|es|ing)\b.*\beyes?\b"
 ARM = ("UpperArm", "LowerArm", "Hand")
 EASE_POWER = 3    # the same as in pose_lib.gd
 SHADE_FRAMES = 12    # raising the hand to the eyes
-
-
-def gesture(g, sentence):
-    if g["main"]["verb"] == "cast":
-        return "cast"
-    for words in (" ".join(b["pose"] for b in g["beats"]), sentence):
-        for name, pattern in GESTURES:
-            if re.search(pattern, words, re.I):
-                return name
-    return "flick" if fc.hand_move(g) else None
 
 
 def mirrored(keys):
@@ -253,7 +255,8 @@ def bones_of(pose):
     down = max(pose["down"], 0) + give["still"] + give["side"] * pose["side"] ** 2 + give["fwd"] * pose["fwd"] ** 2
     return {"Hips_pos": [round(v * BODY["recipe_hip_m"], 3) for v in (pose["side"], -down, pose["fwd"])], "Hips": [0, round(pose["hips_turn"], 1), round(pose["hips_tilt"], 1)],
             "Spine": [pose["lean"] / 2] + [round(v * 0.4, 1) for v in (y, z)], "Chest": [pose["lean"] / 2] + [round(v * 0.6, 1) for v in (y, z)],
-            "R_Shoulder": [0, round(pose["chest_turn"] * 0.15, 1), round(5 - pose["shoulder"], 1)]}
+            "R_Shoulder": [0, round(pose["chest_turn"] * 0.15, 1), round(5 - pose["shoulder"], 1)],
+            **({"L_Shoulder": [0, round(pose["chest_turn"] * 0.15, 1), round(pose["shoulder_l"] - 5, 1)]} if "shoulder_l" in pose else {})}
 
 
 def ease(name, u):
@@ -304,7 +307,7 @@ def look(rows, frame, beat_text=""):
     m = re.search(r"tilts? (\d+) degrees to (?:her|his|its|their) (left|right)", row[3], re.I)
     tilt = (int(m.group(1)) * (1 if m.group(2).lower() == "right" else -1)) if m else 0
     text = row[3] + " " + beat_text
-    nod = H["chin_up"] if re.search(r"chin up|looks up", text, re.I) else H["chin_down"] if re.search(r"chin down|looks down", text, re.I) and row[2] != "prop" else 0
+    nod = H["chin_up"] if re.search(r"chin (tipped |lifted )?up|looks up", text, re.I) else H["chin_down"] if re.search(r"chin down|looks down", text, re.I) and row[2] != "prop" else 0
     return (H["prop_down"] if row[2] == "prop" else nod), tilt
 
 
@@ -391,14 +394,21 @@ def hand_recipe(name, g, rows, sentence, length, after_cast=False, head=None):
     """-> the recipe dict, or None when no gesture is known for it. after_cast: the other hand still holds what both hands made.
     head: the first lines of the form; FEEL and KIND choose how far the body goes."""
     head = head or {}
-    kind = gesture(g, sentence)
-    if kind == "cast":
+    acts = [gesture_words.acts(b, sentence) for b in g["beats"]]
+    if any(level == "FAIL" for level, _ in gesture_words.tell(g, sentence)):
+        return None
+    if gesture_chain.needed(g, acts):
+        return gesture_chain.recipe(name, g, acts, rows, length, after_cast, head)
+    if g["main"]["verb"] == "cast":
         return cast_recipe(name, g, rows, length, head)
     beats = g["beats"][1:] if g["beats"][0]["verb"] == "gather" and len(g["beats"]) > 1 else g["beats"]
     hits = [b for b in beats if b["verb"] in ("strike", "toss")]
-    if not kind or len(hits) != 1 or hits[0] is beats[0]:
+    if len(hits) != 1 or hits[0] is beats[0]:
         return None
     hit, start, end = hits[0], beats[0]["a"], round(length, 3)
+    kind = acts[g["beats"].index(hit)][gesture_words.leads(hit) or "R"]
+    if not gesture_words.KNOWN.get(kind):
+        return None
 
     def sec(f):
         return round((f - start) / F, 3)
@@ -408,7 +418,7 @@ def hand_recipe(name, g, rows, sentence, length, after_cast=False, head=None):
     p = POSES[kind]
     aim = BODY["arm_turn"]
     steps = [(0, p["wait"], None, aim["wait"]), (t1, p["wait"], "inout", aim["wait"]), (t2, p["hit"], "in", aim["hit"]), (t3, p["follow"], "out", aim["hit"])]
-    shade = next((b for b in beats if b["verb"] == "gesture" and re.search(SHADE, b["pose"], re.I) and sec(b["a"]) >= t3), None)
+    shade = next((b for b in beats if b["verb"] == "gesture" and "shade" in gesture_words.acts(b).values() and sec(b["a"]) >= t3), None)
     if shade:
         up = round(sec(shade["a"]) + SHADE_FRAMES / F, 3)
         steps += [(sec(shade["a"]), p["follow"], "inout", aim["hit"])] * (sec(shade["a"]) > t3) + [(up, POSES["shade"]["follow"], "inout", aim["hit"])]
@@ -581,7 +591,7 @@ def plan(cid, name, head, rows, picks, force=False, entries=None):
             out.append("KEPT   %s was already there; it must last %.3f s" % (path, s["length"]))
         elif r:
             write(path, recipe_text(r))
-            out.append("WROTE  %s  (the hand, from the starter gesture)" % path)
+            out.append("WROTE  %s  (poses from the gesture library)" % path)
         else:
             ok = ok and os.path.exists(path)
             out.append("%s %s: gesture missing for %s. It must last %.3f s, start already in the gathered pose and have \"hold_end\": true"
@@ -597,13 +607,18 @@ def plan(cid, name, head, rows, picks, force=False, entries=None):
     out.append("  length %.2f s" % (table[-1][1] + table[-1][2]))
     out += ["NOTE  " + n for n in notes]
     todo, code, contact = cues(head, rows)
+    todo += [(f, "gesture", "the hit of " + text) for s in recipes for f, text in gesture_chain.peaks(s["group"], [gesture_words.acts(b, head["SENTENCE"]) for b in s["group"]["beats"]])]
+    todo.sort(key=lambda x: x[0])
     out.append("Effects, sound and camera. contact_frame = %d. The first number is the form's frame (60 a second); the second is the timeline's, ALREADY HALVED (30 a second): use that one." % contact)
     out += ["  form %4d  timeline %4d  %s: %s" % (f, int(f / 2), what, detail) for f, what, detail in todo]
     if code:
         out.append("Needs game code, write these in the report:")
         out += ["  " + c for c in code]
-    out.append("Next: tools/anim/move.sh %s try %s --moment %s" % (cid, name, {"followup": "light"}.get(head["KIND"], head["KIND"])) if ok else "Next: write the missing recipe, then try.")
+    out.append("Next: tools/anim/move.sh %s try %s --moment %s" % (cid, name, {"followup": "light"}.get(head["KIND"], head["KIND"])) if ok else "Next: stop and report the lines with MISSING (\"gesture missing\"). Do not write the poses yourself: the form needs other words, or the main session adds the pose.")
     return 0 if ok else 1, out
+
+
+import gesture_chain  # noqa: E402  (at the end: it uses the pose tools above)
 
 
 def write(path, text):

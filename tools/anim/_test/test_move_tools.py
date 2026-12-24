@@ -10,6 +10,7 @@ from unittest import mock
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import check_form  # noqa: E402
 import find_clip as fc  # noqa: E402
+import gesture_words as gw  # noqa: E402
 import lint_recipe  # noqa: E402
 import move  # noqa: E402
 import move_checks as mc  # noqa: E402
@@ -158,6 +159,126 @@ class Gestures(unittest.TestCase):
 
     def test_planted_feet_come_from_the_idle(self):
         self.assertEqual(["legs" in p for p in self.parts], [False, True, True, False])
+
+
+# every gesture, said the way references/gestures.md of the skill says it
+SAID = {
+    "flick": "fingers spring open", "snap": "snaps her fingers", "boop": "pokes it", "palm": "open palm toward the enemy", "point": "points at the enemy",
+    "lob": "lobs it underhand", "throw": "hurls it overarm", "sweep": "sweeps the arm across", "chop": "chops with the edge of the hand",
+    "raise": "raises the hand to the sky", "press_down": "presses down", "pull": "yanks it back", "beckon": "beckons her closer", "blow_kiss": "blows a kiss",
+    "tap_across": "taps it up", "clap": "claps once", "spread": "spreads her arms wide", "overhead": "hands above the head, then down", "slam": "slams both fists down",
+    "hand_on_hip": "hand on her hip", "chin": "hand to her chin", "hold_up": "holds it up on the raised palm", "receive": "catches it in the open palm",
+    "hat_nudge": "tips her hat", "shade": "shades her eyes", "wave": "waves", "finger_wag": "wags a finger", "salute": "salutes",
+    "shrug": "shrugs", "bow": "bows", "arms_crossed": "crosses her arms"}
+
+
+def beat(verb, lead, pose, a=0, b=30, feet="planted", hint="recipe"):
+    return {"a": a, "b": b, "n": b - a, "verb": verb, "lead": lead, "way": "none", "stance": "upright", "lean": "none", "feet": feet,
+            "speed": "ease", "pose": pose, "hint": hint, "label": "%s %d>%d" % (verb, a, b)}
+
+
+def made(lines, sentence="", head=None):
+    """The recipes plan writes for a list of A rows (verb, lead, pose, frames[, feet, clip])."""
+    _, rows = form(BASIC)
+    at, a_rows = -30, []
+    for verb, lead, pose, n, *more in lines:
+        feet, hint = (more + ["planted", "recipe"][len(more):]) if more else ("planted", "recipe")
+        a_rows.append(["%d>%d" % (at, at + n), verb, lead, "none", "upright", "none", feet, "ease", pose, hint])
+        at += n
+    rows = dict(rows, A=a_rows, H=[])
+    segs = pm.segments(rows, "alice", {}, "none", "T", fc.load_index("alice"))[0]
+    parts = pm.join(segs)[0]
+    head = head or {"FEEL": "playful", "KIND": "light", "SENTENCE": sentence}
+    return parts, [pm.hand_recipe(s["clip"], s["group"], rows, sentence, s["length"], False, head) for s in segs if s["kind"] == "recipe"]
+
+
+class GestureLibrary(unittest.TestCase):
+    def test_the_words_of_the_skill_page_find_every_gesture(self):
+        self.assertEqual(set(SAID) | {"cast"}, set(gw.KNOWN))
+        for name, words in SAID.items():
+            lead = "both_hands" if gw.KNOWN[name].get("both") else "R_hand"
+            self.assertEqual(gw.acts(beat("gesture", lead, words))["R"], name, words)
+
+    def test_each_hand_does_its_own_part(self):
+        got = gw.acts(beat("gesture", "L_hand", "taps the orb up once off the left fingertips so it drops into the open right palm at her waist"))
+        self.assertEqual(got, {"R": "receive", "L": "tap_across"})
+        self.assertEqual(gw.acts(beat("gesture", "L_hand", "taps it off the left fingertips into the open right palm"))["R"], "receive")
+        self.assertEqual(gw.acts(beat("toss", "R_hand", "lobs it underhand; left arm loose"))["L"], "rest")
+
+    def test_an_unknown_gesture_fails_with_the_two_nearest(self):
+        level, text = gw.tell({"beats": [beat("strike", "R_hand", "juggles three knives")]}, "")[0]
+        self.assertEqual(level, "FAIL")
+        near = text.split("Nearest: ")[1].split(". Fix")[0]
+        self.assertEqual(near.count("("), 2)
+        self.assertIn("gesture missing", text)
+        self.assertEqual(gw.tell({"beats": [beat("strike", "R_hand", "lobs it")]}, ""), [("GESTURE", "strike 0>30: right hand: lob")])
+
+    def test_a_clip_name_with_the_word_recipe_is_a_recipe(self):
+        self.assertTrue(fc.says_recipe(beat("cast", "both_hands", "", hint="Stock_Magic_Spell_Casting, arms from a recipe")))
+        self.assertTrue(fc.says_recipe(beat("cast", "both_hands", "", hint="recipe, held")))
+        self.assertFalse(fc.says_recipe(beat("cast", "both_hands", "", hint="Stock_Magic_Spell_Casting")))
+        self.assertFalse(fc.says_recipe(beat("run", "body", "", feet="run", hint="Some_Run, arms from a recipe")))
+
+    def test_every_gesture_makes_a_sound_recipe_on_both_sides(self):
+        for name, words in SAID.items():
+            both = gw.KNOWN[name].get("both")
+            strike = gw.KNOWN[name]["role"] == "strike"
+            keys = {}
+            for side in "RL":
+                lead = "both_hands" if both else side + "_hand"
+                rows = [("ready", "none", "stands", 10)]
+                rows += [("gather", lead, "", 14), ("wait", lead, "", 8), ("strike", lead, words, 5), ("follow", lead, "", 10), ("hold", "none", "", 20)] if strike else \
+                    [("gesture", lead, words, 40)]
+                _, (r,) = made(rows + [("settle", "none", "", 40)], words)
+                self.assertIsNotNone(r, name)
+                for bone, line in r["keys"].items():
+                    self.assertEqual([k[0] for k in line], sorted({k[0] for k in line}), "%s %s" % (name, bone))
+                    self.assertLessEqual(line[-1][0], r["length"] + 0.001)
+                bad = [x for x in lint_recipe.lint(r, "light", part=True).lines if x.startswith("FAIL")]
+                with self.subTest(name + side):
+                    self.assertEqual(bad, [])
+                keys[side] = r["keys"]
+            if not both:    # the mirror image; only the slow sway of a held pose goes the same way for both hands
+                right, left = [[k[1], -k[2], -k[3]] for k in keys["R"]["R_UpperArm"]], [k[1:4] for k in keys["L"]["L_UpperArm"]]
+                self.assertEqual(right[:2], left[:2], name)
+                self.assertLess(max(abs(x - y) for r, l in zip(right, left) for x, y in zip(r, l)), 20, name)
+
+    def test_several_gestures_flow_in_one_recipe(self):
+        parts, recipes = made([("gather", "L_hand", "lifts the left hand", 10), ("wait", "L_hand", "", 6), ("strike", "L_finger", "snaps the left fingers", 4),
+                               ("gesture", "L_hand", "taps it across off the left fingertips into the open right palm", 14),
+                               ("gesture", "both_hands", "claps once", 20), ("settle", "none", "", 40)])
+        self.assertEqual([r["gesture"] for r in recipes], ["snap receive tap_across clap"])
+        for side in "RL":
+            line = recipes[0]["keys"][side + "_UpperArm"]
+            self.assertGreater(len({tuple(k[1:4]) for k in line}), 3)
+        # no `ready` row: a moment of the idle comes first, and the move is as long as the rows
+        self.assertIn("Idle", parts[0]["clip"])
+        self.assertTrue(recipes[0]["hold_end"])
+
+    def test_a_blow_right_after_a_clip_gets_its_wind_up_from_the_clip(self):
+        rows = [("ready", "none", "", 10), ("step", "L_foot", "steps", 16, "step_L", "Shared_flame_reaver_Ani_Skill05_Pre"), ("toss", "R_hand", "lobs it", 8), ("follow", "R_hand", "", 10), ("settle", "none", "", 40)]
+        parts, (r,) = made(rows)
+        self.assertGreater(parts[-3]["blend"], 1.5 / 60)
+        self.assertGreater(r["length"], 10 / 60)
+        first, last = r["keys"]["R_UpperArm"][0], r["keys"]["R_UpperArm"][-1]
+        self.assertGreater(abs(first[1] - last[1]), 40)
+
+
+class HitTime(unittest.TestCase):
+    def test_a_recipe_takes_the_hit_time_of_the_form(self):
+        text = "\n".join(move.hit_note("alice", "Alice_Basic_TinySpark"))
+        self.assertIn("from the form, 0.47 s", text)
+        self.assertEqual(move.hit_note("alice", "No_Such_Form"), [])
+
+    def test_a_clip_is_measured_and_only_the_nearest_stop_counts(self):
+        plain = {"parts": [{"clip": "imported/HSR_Idle", "to": 0.1}, {"clip": "imported/X", "to": 1.0}]}
+        _, rows, _ = move.load_form("alice", "Alice_Basic_TinySpark")
+        rows = dict(rows, A=[[c.replace("R_finger", "R_hand") for c in r] for r in rows["A"]])
+        with mock.patch.object(move, "load_move", return_value=(plain, [], {})), mock.patch.object(move, "load_form", return_value=({}, rows, [])):
+            text = "\n".join(move.hit_note("alice", "Alice_Basic_TinySpark"))
+        self.assertIn("planned 0.47 s", text)
+        self.assertIn("detect_hits.sh", text)
+        self.assertIn("nearest to 0.47 s", text)
 
 
 class Body(unittest.TestCase):
@@ -314,7 +435,8 @@ class BattleCamera(unittest.TestCase):
         return dict(x[2:].split("=", 1) for x in got), words
 
     def test_a_move_that_is_not_wired_gets_what_wire_would_choose(self):
-        got, words = self.args("Alice_Heavy_TooMuchPowder")
+        with mock.patch.object(move.wire_move, "dict_get", return_value=""):    # as if the skin does not play it yet
+            got, words = self.args("Alice_Heavy_TooMuchPowder")
         self.assertEqual((got["cam-move"], got["cam-times"]), ("heavy_low_blast", "release 26,hit 33,home 58"))
         self.assertIn("wire will choose", words)
         self.assertEqual(got["cam-height"], "1.956")

@@ -352,6 +352,10 @@ def other_entries(cid, name):
 def do_form(cid, command, path, picks, force):
     head, rows, lines = load_form(cid, path, command == "find")
     failed = any(x.startswith("FAIL") for x in lines)
+    if command == "form" and not failed:
+        said = find_clip.gestures(rows, cid, head["SENTENCE"], head.get("WEAPON") or "none", other_entries(cid, form_name(path)))
+        failed = any(x.startswith("FAIL") for x in said)
+        lines += said
     if command == "form" or failed:
         print("\n".join(lines))
         if command != "form":
@@ -359,7 +363,7 @@ def do_form(cid, command, path, picks, force):
         return 1 if failed else 0
     name = form_name(path)
     if command == "find":
-        print("\n".join(find_clip.say(rows, cid, head.get("WEAPON") or "none", other_entries(cid, name))))
+        print("\n".join(find_clip.say(rows, cid, head.get("WEAPON") or "none", other_entries(cid, name), head["SENTENCE"])))
         return 0
     code, out = plan_move.plan(cid, name, head, rows, picks, force, other_entries(cid, name))
     print("\n".join(out))
@@ -500,6 +504,30 @@ def do_try(cid, name, moment, work):
     return 0 if ok else 1
 
 
+def hit_note(cid, name):
+    """What to do about the hit time of a kept move, as printed lines. A hand-made gesture has the form's own time, and
+    detect_hits only finds the stop of an arm, never the flick of a finger."""
+    if not os.path.isfile(os.path.join(ROOT, "pipeline", cid, "forms", name + ".form.md")):
+        return []
+    _, rows, _ = load_form(cid, name)
+    contacts = [c for kind in ("release", "hit", "give") for c in (rows or {}).get("C", []) if c[3] == kind]
+    if not contacts:
+        return []
+    beats, frame = find_clip.beats(rows), int(contacts[0][0])
+    planned = (frame - beats[0]["a"]) / 60.0
+    move, _, recipes = load_move(cid, name)
+    spans = move_checks.rough_spans(move["parts"], {c: float(read_json(p).get("length", 0)) for c, p in recipes.items()}, move.get("blend", 0.15)) or []
+    # the part that plays at that time; a change into the next part (the third number) still belongs to the part before it
+    clip = next((s[4] for s in spans if planned <= s[1] + 0.001), spans[-1][4] if spans else "")
+    lead = next((b["lead"] for b in beats if b["a"] < frame <= b["b"]), "")
+    if clip in recipes or "finger" in lead:
+        why = "%s is a recipe" % clip if clip in recipes else "a finger leads it"
+        return ["HIT TIME  from the form, %.2f s (%s). Do not run detect_hits.sh. Write \"hit time from the form\" in the report." % (planned, why)]
+    return ["HIT TIME  planned %.2f s. Measure it: tools/anim/detect_hits.sh assets/characters/%s/%s_model.tscn custom/%s --lib=assets/characters/%s/%s_anims.res"
+            % (planned, cid, cid, name, cid, cid),
+            "  It prints several stops. Compare only the one nearest to %.2f s: within 0.03 s is good." % planned]
+
+
 def do_keep(cid, name, work):
     stamp = os.path.join(work, "passed.json")
     lib = os.path.join(work, name + ".res")
@@ -535,6 +563,7 @@ def do_keep(cid, name, work):
         print('  inside moments = { ... }:  &"%s": %s   (add `moments = {...}` if it is not there)' % (moment, clip))
         if moment == "light_hit":
             print("  anim_hit = %s" % clip)
+    print("\n".join(hit_note(cid, name)))
     return 0
 
 

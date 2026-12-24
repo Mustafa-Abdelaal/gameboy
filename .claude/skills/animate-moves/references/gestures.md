@@ -1,4 +1,4 @@
-# Gestures by hand: flick, boop, point, snap, palm, cast
+# Gestures by hand
 
 Opened by step 3, only for beats done with the hands while the feet stay put. A whole attack is never
 made this way.
@@ -8,22 +8,40 @@ pictures ask for it.
 
 ## What `plan` can write
 
-| The form's pose sentence or `SENTENCE` line says | Gesture |
+The poses are read from real Star Rail clips. The pose sentence of the `A` row picks the gesture:
+
+| Gesture | Words that ask for it |
 |---|---|
-| flick, fingers snap open, fingers spring open | finger flick |
-| boop, poke, nudge, tap, gentle push | one finger pushes |
-| point | one finger points |
-| snaps her (his, two) fingers | finger snap |
-| open palm, palm push, stop | the palm pushes |
-| the verb `cast`, no weapon | hands meet at the chest, then are pushed apart |
-| shades her eyes (a `gesture` row after the strike) | the hand goes to the forehead |
+| **One hand, a strike** | |
+| flick, snap, boop | fingers spring open; snaps her fingers; pokes, taps, nudges |
+| palm, point | open palm, pushes; points |
+| lob, throw | lobs, tosses, underhand; throws, hurls, overarm |
+| sweep, chop | sweeps, swipes, brushes aside; chops, edge of the hand |
+| raise, press_down | raises the hand high, to the sky; presses down, palm down |
+| pull, beckon, blow_kiss | grabs, yanks, pulls; beckons, come here; blows a kiss |
+| tap_across | taps it up, across, over (to the other hand) |
+| **Both hands, a strike** | |
+| cast | the verb `cast`, no weapon: hands meet at the chest, then apart |
+| clap, spread | claps, hands together; spreads her arms, arms wide |
+| overhead, slam | hands above the head, then down; slams, smashes, fists down |
+| **Holds and endings** | |
+| hand_on_hip, chin | hand on her hip; hand to her chin, thinks |
+| hold_up, receive | holds it up, on the raised palm; catches, into the open palm |
+| hat_nudge, shade | nudges, tips her hat; shades her eyes |
+| wave, finger_wag, salute | waves; wags a finger, tuts; salutes |
+| shrug, bow, arms_crossed | shrugs, palms up; bows, curtsies; crosses her arms |
 
-A strike led by `L_hand` or `L_finger` is made with the left hand.
-A cast followed by another gesture gives two recipes, `<Name>_hand` and `<Name>_hand2`. Copy the names
-from the printout.
+- Endings such as `s`, `ed`, `ing` do not matter. The longest phrase wins: "tap" is a boop, "taps up" is tap_across.
+- **Each hand gets its own.** "Taps the orb off the left fingertips into the open right palm" gives left
+  tap_across, right receive. A piece that names no side is about the hand that leads the row. "Loose" or "by the
+  hip" means that arm rests.
+- One-hand gestures exist for the left and the right hand.
+- Several gestures in a row (snap, then tap across) become one recipe that flows from one to the next. A step or a
+  cast between them starts a new one: `<Name>_hand`, `<Name>_hand2`. Copy the names from the printout.
 
-`plan` prints `MISSING ... gesture missing`: there is no pose for it (a wave, a salute). Stop and report
-"gesture missing: <words>". The main session adds poses in `tools/anim/move_limits.json`, not you.
+`form` and `find` print a `GESTURE` line for each recipe beat. No gesture fits: `form` prints `FAIL gesture missing`
+with the two nearest, and `plan` prints `MISSING`. Stop and report the line. The form's writer picks other words, or
+the main session adds a pose (`gestures` in `tools/anim/move_limits.json`). You never do.
 
 ## The body comes with it
 

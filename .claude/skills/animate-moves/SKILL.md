@@ -37,7 +37,7 @@ No `assets/characters/<id>/<id>_model.tscn`: stop and report. Else run:
 tools/anim/move.sh <id> form pipeline/<id>/forms/<Name>.form.md
 ```
 
-- No `FAIL` line: go on. `WARN` lines go in the report.
+- No `FAIL` line: go on. `WARN` lines go in the report. `GESTURE` lines say what a recipe beat becomes.
 - Any `FAIL` line: stop and report it. The form's writer fixes it.
 - `KIND` is `ultimate`: stop. Another skill does those.
 
@@ -53,7 +53,7 @@ For each `A` row, use the **first** line of this table that is true:
 |---|---|
 | it is `ready`, `settle` or `home` | the skin's idle clip (`anim_idle` in the skin) |
 | it is `vanish` | no clip. Needs game code: report it |
-| its last field names a recipe ("recipe", "recipe, held") | a recipe: step 3 |
+| `find` says "a recipe" (last field has the word recipe, also next to a clip name) | step 3. No `--pick` needed |
 | it is `wait` or `hold` | the clip of the beat before it, played slowly (step 4) |
 | its last field names a clip | that clip |
 | the character is Gintoki and [gintoki-formulas](references/gintoki-formulas.md) has this move | that formula |
@@ -71,7 +71,7 @@ page in `docs/animation/` says that name works. Names: [two-bodies](references/t
 
 ## Step 3. Only if a beat needs a recipe
 
-`plan` writes it, named `<Name>_hand`. [gestures](references/gestures.md) lists what it knows.
+`plan` writes it, named `<Name>_hand`; you never write poses. What it knows: [gestures](references/gestures.md).
 A weapon in the hand: also [weapons](references/weapons.md).
 
 ## Step 4. Plan
@@ -83,7 +83,7 @@ tools/anim/move.sh <id> plan pipeline/<id>/forms/<Name>.form.md
 It takes clip 1 of `find` for each beat. Another: add `--pick 2=3` (beat 2 of `find`, its
 clip 3), once per beat. `--pick 2=recipe` makes a recipe.
 
-It writes the join file and recipes. `MISSING`: stop, report "gesture missing". `KEPT`: an older file stayed.
+It writes the join file and recipes. `MISSING`: stop, report that line. `KEPT`: an older file stayed.
 New pick since? Copy the printed `parts` into the join file.
 Check each part of it. Change only what breaks a line:
 
@@ -142,19 +142,17 @@ list what is left. Stop without keeping only when no version said `PASS`. Never 
 
 ```
 tools/anim/move.sh <id> keep <Name>
-tools/anim/detect_hits.sh assets/characters/<id>/<id>_model.tscn custom/<Name> --lib=assets/characters/<id>/<id>_anims.res
 ```
 
 `keep` prints lines for the skin. **Put them in the skin now**, nothing else: without them
 the game never plays the clip.
 
-A finger or wrist leads the strike: skip `detect_hits.sh` (it finds the arm's stop, not the flick),
-write "not measured". Else it prints when the limb stops, in seconds.
-The planned time: (frame of the `C` row minus first `A` frame) / 60, `C` row `release` if there is one, else `hit`.
+Then do what its `HIT TIME` line says:
 
-- Within 0.03 s: good. If not: change `to` of the gather part by the difference (none: report both
-  times), then steps 5 to 7 again. A fix round.
-- Never add `--write`.
+- **"from the form"** (a recipe or a finger strikes): measure nothing, change nothing. Report "hit time from the form".
+- **"planned N s"**: run the `detect_hits.sh` line it printed. It lists several stops of the limb: compare only the
+  one nearest to N. Within 0.03 s: good. If not: change `to` of the gather part by the difference (no gather
+  part: report both times), then steps 5 to 7 again. A fix round. Never add `--write`.
 
 Then `tools/anim/move.sh <id> reindex`, so `find` knows `custom/<Name>`.
 
@@ -166,7 +164,8 @@ tools/godot.sh headless --script res://tools/validate_content.gd
 tools/anim/move.sh <id> watch pipeline/<id>/forms/<Name>.form.md
 ```
 
-Never edit what `wire` wrote. `NOT IN THE GAME YET` rows "need game code"; the rest: [effects](references/effects.md).
+Never edit what `wire` wrote. `NOT IN THE GAME YET` rows "need game code". `WARN  the sound ...`: that sound does
+not exist, report it. The rest: [effects](references/effects.md).
 
 `watch` plays the move in the real battle, no window. Open its picture, copy its `ANSWER` lines.
 A "no" changes nothing: never the form, never a camera. Copy the `ANSWER` lines and each
