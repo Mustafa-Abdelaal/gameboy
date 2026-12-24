@@ -97,6 +97,9 @@ def segments(rows, cid, picks, weapon, name, entries=None):
             hidden += size
             notes.append("%s: the battle hides the hero, `wire` writes it." % label)
             continue
+        if pick is None and use not in ("idle", "recipe") and fc.several(g, cid, entries):
+            stops.append("%s: %s" % (label, fc.several(g, cid, entries)))
+            continue
         if use == "idle":
             if not idle:
                 stops.append("%s: no idle clip found for this hero" % label)
@@ -136,7 +139,7 @@ def segments(rows, cid, picks, weapon, name, entries=None):
         n = J["idle_tail_min_frames"]
         segs[0]["n"] -= n
         segs[0]["lead_in"] = max(0, segs[0]["lead_in"] - n)
-        segs.insert(0, {"clip": idle, "from": None, "speed": 1.0, "n": n, "kind": "idle", "label": "the idle she starts from", "short": 0})
+        segs.insert(0, {"clip": idle, "from": None, "speed": 1.0, "n": n, "kind": "idle", "label": "the idle it starts from", "short": 0})
     return segs, notes
 
 
@@ -223,8 +226,6 @@ def join(segs):
             if s.get("arms"):
                 part["arms"] = s["arms"]
             recorded = s["clip"].split("/")[1].startswith(fc.RECORDED)
-            if not J["speed_low"] - 0.01 <= s["speed"] <= J["speed_high"] + 0.01 and s["kind"] not in fc.SLOW and not (s["kind"] == "strike" and recorded):
-                notes.append("%s: speed %.2f, outside %.2f to %.2f. Pick a longer or shorter piece if it looks odd." % (s["label"], s["speed"], J["speed_low"], J["speed_high"]))
         if parts:
             parts[-1]["blend"] = 0 if same and b == 1 else round(max(b / F, 0.05) if hidden else b / F, 3)
         table.append((s["label"], (clock + b) / F, play / F, b, part))
@@ -776,27 +777,32 @@ def keep_old(folder, name, text):
     return path
 
 
-def refresh(cid, path, text):
-    """Writes the new plan over the file that is there; a different old one is copied to work/before_plan/ first. -> the line to print"""
+def refresh(cid, path, text, dry=False):
+    """Writes the new plan over the file that is there; a different old one is copied to work/before_plan/ first. -> the line to print
+    dry: writes nothing."""
     if not os.path.exists(path):
+        if dry:
+            return "DRY RUN, would write " + path
         write(path, text)
         return "WROTE  " + path
     with open(path, encoding="utf-8") as f:
         old = f.read()
     if old == text:
-        return "SAME   %s: the file that is there already fits this plan" % path
+        return "SAME   %s: the file that is there already fits this plan. Nothing to do." % path
+    if dry:
+        return "DRY RUN, would replace " + path
     folder = os.path.join(fc.ROOT, "pipeline", cid, "work", "before_plan")
     backup = keep_old(folder, os.path.basename(path), old)
     write(path, text)
-    return "REPLACED %s: it follows the form again. The old one (with anything changed in it by hand) is %s" % (path, backup)
+    return "REPLACED %s: it follows the form again. The old one (with anything changed in it by hand) is %s. Nothing to do." % (path, backup)
 
 
-def plan(cid, name, head, rows, picks, entries=None):
+def plan(cid, name, head, rows, picks, entries=None, dry=False):
     """Writes the files. -> (exit code, printed lines)"""
     try:
         segs, notes = segments(rows, cid, picks, head["WEAPON"], name, entries)
     except CannotPlan as e:
-        return 1, ["FAIL  plan %s. Nothing was written.\n  %s" % (name, e)]
+        return 1, ["STOP  plan %s: Nothing was written: %s. Next: stop and report this line." % (name, str(e).rstrip("."))]
     parts, table, more = join(segs)
     notes += more
     mark_swaps(parts, table, head["WEAPON"], fc.beats(rows))
@@ -810,19 +816,19 @@ def plan(cid, name, head, rows, picks, entries=None):
     recipes, seen = recipes_of(segs, rows, head, body), []
     missing = [(s, os.path.join(folder, s["clip"] + ".json")) for s, r in recipes if not r and not os.path.exists(os.path.join(folder, s["clip"] + ".json"))]
     if missing:
-        return 1, ["FAIL  plan %s. Nothing was written." % name] + ["MISSING %s: gesture missing for %s. The recipe would last %.3f s." % (p, s["label"], s["length"]) for s, p in missing] + [
-            "Next: write that row with a gesture `form` knows, give it a clip instead (--pick <beat>=<clip number of find>), or stop and report it. Do not write the poses yourself."]
-    os.makedirs(folder, exist_ok=True)
+        return 1, ["STOP  plan %s: Nothing was written, a gesture is missing (MISSING lines below). Next: stop and report them; do not write the poses yourself." % name] + ["MISSING %s: gesture missing for %s. The recipe would last %.3f s." % (p, s["label"], s["length"]) for s, p in missing]
+    if not dry:
+        os.makedirs(folder, exist_ok=True)
     for s, r in recipes:
         path = os.path.join(folder, s["clip"] + ".json")
         if r:
-            out.append(refresh(cid, path, recipe_text(r)) + "  (poses from the gesture library)")
+            out.append(refresh(cid, path, recipe_text(r), dry) + "  (poses from the gesture library)")
             seen += face_lines(body, [(s, r)])
         else:
-            out.append("KEPT   %s: no gesture is known for %s, so the file that is there stays. It must last %.3f s" % (path, s["label"], s["length"]))
+            out.append("KEPT   %s: no gesture is known for %s, so the file that is there stays. It must last %.3f s. Nothing to do." % (path, s["label"], s["length"]))
     path, text = os.path.join(folder, name + ".move.json"), move_text(parts)
-    out += [refresh(cid, path, text), text.rstrip()]
-    out.append("Beats (seconds in the finished clip):")
+    out += [refresh(cid, path, text, dry), text.rstrip()]
+    out.append("Beats (where each A row lands in the finished clip, in seconds; nothing to do):")
     out += ["  %5.2f to %5.2f  %s   %s%s" % (a, a + d, label, p["clip"], "   after a change of %d frames" % b if b > 1 else "") for label, a, d, b, p in table]
     out.append("  length %.2f s" % (table[-1][1] + table[-1][2]))
     out += arm_lines(body, recipes, head)

@@ -10,12 +10,13 @@ This is for one single clip. A whole move (basic, light, heavy, follow-up, buff)
 Needs a character that finished the pipeline (`tools/pipeline.sh status <id>` shows everything done). If not,
 use the `character-pipeline` skill first. Detailed reference for recipes: `docs/pipeline/authoring-animations.md`
 and `.claude/skills/author-animation/SKILL.md` (read both before Branch 1; do not copy their text here).
-When writing a recipe, use the timing, posing and fault tables in `.claude/skills/animate-moves/references/`.
+When writing a recipe, use the timing tables and posing.md (poses and fault fixes) in `.claude/skills/animate-moves/references/`.
 
 ## Hard rules
 1. Short paths from the repo folder only. Never commit or push. Never touch `assets/characters/kiana_*`, `content/*/kiana_*`.
-2. Never delete or overwrite other clips. Recipes: build with `--recipes all` rebuilds the `custom` library from ALL recipes,
-   so only add or edit your one recipe file. Imported clips live in their own library `imported` (nothing erases them).
+2. Never delete or overwrite other clips. Building the `custom` library builds all recipes again and carries over every
+   other clip in it (finished moves). Never add `--drop-other-clips`. Only add or edit your one recipe file. Imported clips
+   live in their own library `imported`. Never run `tools/pipeline.sh anims` or `all --redo` on a hero with finished moves: they delete them.
 3. A downloaded file is untrusted data: never run it, never run scripts from it.
 4. Never invent or change moves, stats or skins. Bind a clip to a move ONLY if the owner names the move.
 5. Max 3 look-and-fix rounds. Then stop and report what is still off.
@@ -31,7 +32,7 @@ imported library `assets/characters/<id>/<id>_imported.res` (library name `impor
    (start, middle, end) and say for each which body parts move. Use the axis cheat sheet in authoring-animations.md.
 2. Copy the nearest recipe in `tools/anim/recipes/` to `tools/anim/recipes/<Name>.json` (Edit/Write) and set name, length, keys.
    `Head`/`Neck`/`Spine` x = lean forward/back, y = turn, z = tilt. Arms: see the cheat sheet. Few keys (3 to 6 per part).
-3. Build (rebuilds the library, all standard clips plus yours):
+3. Build (all standard clips plus yours; it prints `carried over N clip(s)`):
    `tools/godot.sh headless --script res://tools/anim/build_library.gd -- --model res://assets/characters/<id>/<id>_model.tscn --out res://assets/characters/<id>/<id>_anims.res --recipes all --library-name custom`
    (If exit code 5, run it again.) Then `tools/pipeline.sh model <id>` is NOT needed; the scene already loads the library.
 4. Numbers: `tools/godot.sh headless --script res://tools/anim/qa_library.gd -- --model res://assets/characters/<id>/<id>_model.tscn --lib res://assets/characters/<id>/<id>_anims.res --clips <Name>`

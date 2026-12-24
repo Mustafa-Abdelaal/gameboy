@@ -7,15 +7,15 @@
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
 multiplier = 1.68
-hits = 3
+hits = 1
 target = 0
 timing = 0
 
 [resource]
 script = ExtResource("move_data")
 id = &"phainon_heavy"
-display_name = "Triple Smash"
-description = "3 solid hits."
+display_name = "Skyfall"
+description = "Hauls the great sword overhead and slams it into the floor, once."
 kind = 2
 skill_point_change = -1
 energy_gain = 29

@@ -1,6 +1,6 @@
 # Hands and feet
 
-Opened from [symptoms](symptoms.md), or when a recipe moves a foot or closes a hand. Frames are 60 a
+Opened from [posing](posing.md), or when a recipe moves a foot or closes a hand. Frames are 60 a
 second. Channel names (`R_curl`, `L_FootPos`) are lines under `"keys"` in a recipe.
 
 ## How far closed is the hand

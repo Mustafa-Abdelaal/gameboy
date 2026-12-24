@@ -408,7 +408,7 @@ class Wire(unittest.TestCase):
         self.assertEqual([at for name, at, _ in self.entries("light") if name == "slash_arc"], ["contact", "contact+15", "contact+30"])
         self.assertIn(("glint", "contact-98", ""), self.entries("light"))    # flashes where the form says, not just before the hit
         self.assertIn("fallback_hit_gap_frames = 8\n", wm.read(TIMELINE.replace("basic", "light")))    # 0, 5+2, 11+2+2: the last hit never before the body
-        out = self.wire([f for f in EXAMPLES if "Skyfall" in f][0])
+        out = self.wire(os.path.join(REPO, "tools/anim/_test/three_hits.form.md"))    # a heavy with 3 hits; the real one has 1 now
         self.assertRegex(out, r"WARN  the game spaces all hits of a move evenly: the number and flash of the hit at frame 12 come 8 frames before")
         fx = self.entries("heavy")
         for entry in (("ground_slam", "contact", ""), ("hit_blunt", "contact+28", ""), ("hit_burst", "contact+40", "")):

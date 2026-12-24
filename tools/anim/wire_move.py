@@ -902,7 +902,7 @@ def wire(cid, form, dry=False, undo=False):
     if not fails:
         fails = size_faults(rows)
     if fails and not (undo and head.get("KIND")):
-        return 1, fails + ["Nothing was written. The form's writer fixes the form."]
+        return 1, fails + ["STOP  nothing was written. Next: report the FAIL lines; the form's writer fixes the form."]
     name, kind = head["MOVE"], head["KIND"]
     moment = "light" if kind == "followup" else kind
     move = "%s_%s" % (cid, moment)
@@ -949,14 +949,16 @@ def wire(cid, form, dry=False, undo=False):
     n = plan["table"].count()
     out.append("Rows: %d written, %d not needed, %d not in the game yet (%d in all)" % (n[WRITTEN], n[NOT_NEEDED], n[NOT_YET], sum(n.values())))
     if plan["missing"]:
-        out.append("Missing effects: %s" % ", ".join(sorted(set(plan["missing"]))))
+        out.append("Missing effects: %s  (the game has none of these yet; put this line in the report)" % ", ".join(sorted(set(plan["missing"]))))
     if plan["props"] and "prop" not in known_kinds():
         out.append("Props the game cannot show yet: %s" % ", ".join(plan["props"]))
     out += [x if x.startswith("WARN") else "NOTE  " + x for x in plan["notes"]] + warnings(cid, moment, name, plan, skin_text)
     if refused:
-        out.append("NOT WRITTEN: " + refused)
+        then = ("use the skill animate-ultimate" if ultimate else 'skip watch and report "buff: no slot yet"' if kind == "buff"
+                else "put keep's lines into the skin, then run wire again" if old_clips else "stop and report this line")
+        out.append("STOP  NOT WRITTEN: %s Next: %s." % (refused, then))
         return (0 if dry or ultimate else 1), out
-    out.append("%s: %s" % ("DRY RUN, would change" if dry else "CHANGED", ", ".join(written) or "nothing"))
+    out.append("%s: %s" % ("DRY RUN, would change" if dry else "CHANGED", ", ".join(written) or "nothing"))    # the files wire wrote
     if not dry:
         out.append("Put it back with: tools/anim/move.sh %s unwire %s" % (cid, form))
     return 0, out
@@ -974,7 +976,7 @@ def main(argv=None):
             raise Stop("id is lower case letters, numbers, _.")
         code, out = wire(a.id, a.form, a.dry_run, a.command == "unwire")
     except (Stop, OSError, KeyError, IndexError, ValueError) as e:
-        print("FAIL  %s: %s: %s" % (a.command, type(e).__name__, e))
+        print("STOP  %s: %s: %s%s" % (a.command, type(e).__name__, e, "" if "Fix:" in str(e) else " Next: stop and report this line."))
         return 2
     print("\n".join(out))
     return code

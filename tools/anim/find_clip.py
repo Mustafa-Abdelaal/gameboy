@@ -61,12 +61,29 @@ def named_clip(b):
     return m[1] if m else None
 
 
+def resolve(word, ids, names):
+    """A clip name with or without its folder -> the hero's own name or the index id it means, or the word as it was.
+    Also -> the ids to choose from, when several fit."""
+    if word in names or word in ids:
+        return word, []
+    folder, _, bare = word.rpartition("/")
+    if folder == "imported" and bare in names:
+        return bare, []
+    if folder not in ("", "imported", "custom") or not (folder or "_" in bare):    # a plain word of the sentence is no clip
+        return word, []
+    hits = sorted(i for i in ids if i.split("/")[-1] == bare and (folder != "custom" or "/custom/" in i))
+    return (hits[0], []) if len(hits) == 1 else (word, hits)
+
+
 def unknown_clip(g, cid, entries):
     """The reason when a row names a clip with seconds that no list knows, with the full names that look like it; else None."""
     made, names = own_clips(cid)
     ids = [e["id"] for e in (load_index(cid) if entries is None else entries)]
     for b in g["beats"]:
         said = named_clip(b)
+        said, choices = resolve(said, ids, names) if said else (None, [])
+        if choices:
+            return 'the form names "%s", which fits several clips.  Fix: in the form, write one of %s' % (said, ", ".join(choices))
         if said and said not in names and said not in ids:
             like = [i for i in ids if i.split("/")[-1].lower() == said.split("/")[-1].lower()]
             return 'the form names "%s", which no list knows.  Fix: in the form, write %s' % (said, "its full name " + " or ".join(like[:3]) if like
@@ -237,17 +254,24 @@ def as_part(name):
     return name if name.startswith(KEPT) else "imported/" + name
 
 
+def several(g, cid, entries):
+    """unknown_clip's words when the name a row writes fits several clips, else None"""
+    said = unknown_clip(g, cid, entries)
+    return said if said and "fits several" in said else None
+
+
 def named(g, entries, names, made):
     """The clip the form names itself in the last field ("HSR_Draw_Stand 0.10-0.15"):
     -> (own clip or None, index id or None, {beat number: (from, to)}) or None"""
     by_id = {e["id"] for e in entries}
     own = src = None
     spans = {}
-    said = [named_clip(b) for b in g["beats"] if named_clip(b)]
+    said = [resolve(named_clip(b), by_id, names)[0] for b in g["beats"] if named_clip(b)]
     for b in [dict(g["main"], hint=said[0])] if said and (said[0] in names or said[0] in by_id) else [g["main"]] + g["beats"]:
-        for word in re.findall(r"[A-Za-z0-9_]+(?:/[A-Za-z0-9_]+)?", b["hint"]):
+        for typed in re.findall(r"[A-Za-z0-9_]+(?:/[A-Za-z0-9_]+)?", b["hint"]):
             if own or src:
                 break
+            word = resolve(typed, by_id, names)[0]
             if "/" in word:
                 src = word if word in by_id else None
                 own = made.get(tuple(word.split("/", 1)), [None])[0]
@@ -257,7 +281,8 @@ def named(g, entries, names, made):
     if not own and not src:
         return None
     for i, b in enumerate(g["beats"]):
-        names_it = "|".join(re.escape(x) for x in (own, src) if x)
+        typed = [t for row in g["beats"] for t in re.findall(r"[A-Za-z0-9_]+(?:/[A-Za-z0-9_]+)?", row["hint"]) if resolve(t, by_id, names)[0] in (own, src)]
+        names_it = "|".join(re.escape(x) for x in [own, src] + typed if x)
         m = re.search(r"(%s)\D{0,3}(\d+\.\d+)-(\d+\.\d+)" % names_it, b["hint"])
         if m:    # seconds of the source clip: a cut-down own copy starts later
             cut = made.get(tuple(src.split("/", 1)), (None, 0.0))[1] if src and own and m[1] == src else 0.0
@@ -523,11 +548,12 @@ def say(rows, cid, weapon="none", entries=None, sentence=""):
         elif not g["found"]:
             lost = unknown_clip(g, cid, entries)
             out.append("   NOTHING FITS. " + (lost + ". " if lost else "") + ("`plan` makes a small recipe for it" if by_hand(g, weapon) else "Stop and report this beat; do not take the nearest one"))
+        if g["found"] and several(g, cid, entries):
+            out.append("   FIX " + several(g, cid, entries))
         if by_recipe(g, weapon):
             out += ["   %-7s %s" % line for line in gesture_words.tell(g, sentence)]
         for k, c in enumerate(g["found"], 1):
-            score_text = "" if not c["full"] else "  (%d of %d points)" % (c["points"], c["full"])
-            out.append("   %d) %s%s: %s" % (k, c["clip"] or c["id"], score_text, ", ".join(c["why"])))
+            out.append("   %d) %s: %s" % (k, c["clip"] or c["id"], ", ".join(c["why"])))
             if c["pieces"] and "steps" in c["pieces"][0]:
                 b = g["main"]
                 out.append("        %s: %.1f m in %d frames = %.1f steps, the loop plays at speed %.2f" % (b["label"], b["metres"], b["n"], c["pieces"][0]["steps"], c["pieces"][0]["speed"]))

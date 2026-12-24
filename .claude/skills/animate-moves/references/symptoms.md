@@ -1,7 +1,8 @@
 # Symptoms: what you see, why, and the fix
 
 Opened by steps 5 and 6. Apply **one** fix, then try again. First ask: is that beat a **clip** or a
-**recipe**? A clip is changed in the join file only. Key, ease: see [posing](posing.md).
+**recipe**? A clip is changed in the join file only. A recipe is changed in the **form** only: never
+edit the recipe file. After a form change: `form`, `plan` (all `--pick`s), `try`.
 
 ## The beat is a clip
 
@@ -22,32 +23,20 @@ Opened by steps 5 and 6. Apply **one** fix, then try again. First ask: is that b
 
 ## The beat is a recipe
 
-| What you see, or the message | Fix in the recipe |
+In the form, find the `A` row of that beat. To make a row longer, move its boundary and the next or
+previous row's by the same frames, so the rows still touch.
+
+| What you see, or the message | Change in the form |
 |---|---|
-| weak hit; "strike too slow" | strike key 0.07 to 0.08 s after the wait key, ease `in`; move later keys earlier by the same amount |
-| arm jumps; "a pop"; "strike too fast" | 0.03 s more in that gap |
-| "no wind-up" (a `NOTE` needs nothing) | no gather part here, the recipe is the whole gesture: before the strike, a key that moves the arm 15 degrees the other way, ease `out` |
-| frozen in the hold; "no held pose" | a key 0.2 s later with the numbers 1 to 2 degrees different, ease `inout` |
-| robot, one speed | no `linear`; short gap at the strike, long ones elsewhere; `"interp": "eased"` |
-| doll, all parts move at once | `Hips` keys of the strike 0.03 s earlier, `Chest` 0.02 s earlier |
-| "only the arm moves", in a gesture | run `plan` again: it writes the body. Still there: stop, report it |
-| "only the arm moves", in other recipes | copy `Hips`, `Spine`, `Chest` lines from `templates/punch.json`, with your times |
-| both arms the same | one arm 10 to 20 degrees different |
-| "R hand inside body" or "R arm" | `R_UpperArm` z 10 lower in every key, or its `HandPos` 0.05 more outward (x minus) |
-| "L hand inside body" or "L arm" | `L_UpperArm` z 10 higher in every key, or `HandPos` x 0.05 more plus |
-| elbow bends the wrong way | `LowerArm` x must be minus |
-| wrist or neck past its limit | lower to the limit in [posing](posing.md) |
-| arm goes the long way round | a key halfway |
-| hand covers the face | that `UpperArm` x 20 nearer to 0 |
-| knee straight or bent backward | hips 0.03 m lower |
-| foot slides; "foot slide" | same `FootPos` numbers in every key while it is down ([hands-and-feet](hands-and-feet.md)) |
-| "foot sink", feet under the floor | `FootPos` y 0; toe or heel turned: the table in [hands-and-feet](hands-and-feet.md) |
-| "do not return" (not with `hold_end`) | last key 0.4 s after the hold, standing pose |
-| "loop jumps" (idle) | copy the first key to the last second |
-| idle looks dead / too busy | chest 1 to 2 degrees more / less than 3 in all |
-| reaction feels late | jolt key at 0.07 s |
+| weak hit; "strike too slow" | strike row 2 frames shorter; `wait` row before it 2 frames longer |
+| arm jumps; "a pop"; "strike too fast" | that row 2 frames longer, taken from the row before it |
+| "no wind-up" (a `NOTE` needs nothing) | `gather` row 6 frames longer; no `gather` row: stop, report |
+| frozen in the hold; "no held pose" | speed of the `hold` row `drift` |
+| both arms the same | in the pose sentence: "left hand hangs loose" or "hand on her hip" (the arm that does not act) |
+| arm in the body, arm or hand over the face | in the pose sentence a height ("at her waist", "chest high", "at head height") or "flicks beside her shoulder" |
+| robot, doll, only the arm moves, elbow, wrist, neck, knee or foot faults, idle or reaction faults | stop and report the line |
 
-Standing arm angles for comparison: right `UpperArm` z is 54, left is -54.
+A `FAIL` from `form` after your change: undo it, stop and report.
 
-Not in this list, or no better after 3 rounds: do not stop. If a version said `PASS`, keep the best one
+Not in this list, or no rounds left: do not stop. If a version said `PASS`, keep the best one
 and report what you see. Stop only when no version said `PASS`.

@@ -543,17 +543,56 @@ class Look(unittest.TestCase):
 
 
 class UnknownClip(unittest.TestCase):
-    """A form that forgets the folder of a clip gets the full name back, not "nothing fits"."""
+    """A form may leave out the folder of a clip; when several clips fit, the choices are printed."""
 
     def test_it_says_the_full_name(self):
         entries = [{"id": "stock/Stock_Martelo_2"}, {"id": "saber/Attack01"}]
         said = lambda hint: fc.unknown_clip({"beats": [{"hint": hint}]}, "nobody", entries)
         with mock.patch.object(fc, "own_clips", return_value=({}, {"Mix_Mine"})):
-            self.assertIn("stock/Stock_Martelo_2", said("Stock_Martelo_2 0.22-0.28"))
+            self.assertIsNone(said("Stock_Martelo_2 0.22-0.28"))
+            self.assertIsNone(said("imported/Mix_Mine 0.22-0.28"))
+            twice = fc.unknown_clip({"beats": [{"hint": "Ani_Run 0.10-0.20"}]}, "nobody", [{"id": "saber/Ani_Run"}, {"id": "welt/Ani_Run"}])
+            self.assertIn("write one of saber/Ani_Run, welt/Ani_Run", twice)
             self.assertIn("with its folder", said("Stock_Nothing 0.22-0.28"))
             self.assertIsNone(said("stock/Stock_Martelo_2 0.22-0.28"))
             self.assertIsNone(said("Mix_Mine 0.22-0.28"))
             self.assertIsNone(said("raises the hand slowly"))
+
+
+class StopLines(unittest.TestCase):
+    """Every stop is one line that starts with STOP; only memory gets WAIT and its own exit code."""
+
+    def run_main(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = move.main(list(args))
+        return code, out.getvalue()
+
+    def test_a_stop_names_the_next_action(self):
+        code, said = self.run_main("alice", "form", "pipeline/alice/forms/No_Such.form.md")
+        self.assertEqual(code, 2)
+        self.assertRegex(said, r"\ASTOP  .*Fix: .*\n\Z")
+
+    def test_no_memory_is_its_own_code_and_word(self):
+        with mock.patch("builtins.open", mock.mock_open(read_data="MemAvailable:  1024000 kB\n")):
+            with self.assertRaises(move.WaitMemory) as raised:
+                move.check_memory()
+        with mock.patch.object(move, "do_reindex", side_effect=raised.exception):
+            code, said = self.run_main("alice", "reindex")
+        self.assertEqual(code, 3)
+        self.assertRegex(said, r"\AWAIT memory: .*Next: .*\n\Z")
+
+    def test_a_misspelled_command_stops(self):
+        out = io.StringIO()
+        with contextlib.redirect_stderr(out), self.assertRaises(SystemExit) as gone:
+            move.main(["alice", "kepp"])
+        self.assertEqual(gone.exception.code, 2)
+        self.assertRegex(out.getvalue(), r"\ASTOP  ")
+
+    def test_a_length_far_from_the_form_fails(self):
+        where = mc.Where([(0.0, 2.0, 2.0, True, "imported/X")], [{"a": 0, "b": 120, "label": "x", "verb": "idle"}])
+        self.assertEqual(move.length_line(where, 2.1, 3)[0], "PASS")
+        self.assertIn('lower "to" of part 3', move.length_line(where, 2.5, 3)[1])
 
 
 class Hands(unittest.TestCase):
@@ -618,7 +657,7 @@ class Bring(unittest.TestCase):
         with mock.patch.object(move.subprocess, "run") as run, contextlib.redirect_stdout(out):
             self.assertEqual(move.main(["alice", "bring", "welt/No_Such_Clip"]), 2)
         run.assert_not_called()
-        self.assertRegex(out.getvalue(), r"\AFAILED .+\n\Z")
+        self.assertRegex(out.getvalue(), r"\ASTOP  FAILED: .+\n\Z")
 
     def run_bring(self, cid, clips, ok):
         """do_bring with Godot played by the test. -> (what it printed, exit code, the Godot calls)"""
@@ -650,7 +689,7 @@ class Bring(unittest.TestCase):
     def test_a_failed_import_says_failed_and_never_brought(self):
         said, code, _ = self.run_bring("alice", [self.new], False)
         self.assertEqual(code, 2)
-        self.assertRegex(said, r"\AFAILED .*no bones\n\Z")
+        self.assertRegex(said, r"\ASTOP  FAILED: .*no bones .*\n\Z")
 
     def test_many_clips_take_one_export_and_one_import(self):
         clips = ["saber/Adv_Ani_DrawWeapon01AS", "saber/Adv_Ani_DrawWeapon01BS", "ual1/Sprint_Loop", "stock/Stock_Flying_Kick", "welt/Ani_Skill01"]

@@ -385,7 +385,7 @@ def readback(motion, where):
             continue
         low, high = [W[x] if isinstance(x, str) else x for x in LEAN_RANGE.get(b["lean"], (None, None))]
         if (low is not None and p["lean"] < low - W["slack_lean"]) or (high is not None and p["lean"] > high + W["slack_lean"]):
-            out.append(("WARN", "beat %s: the form says lean \"%s\", the body %s (%.0f degrees).  Fix: only if the picture agrees, a piece of the clip where the body does, or Spine and Chest x in the recipe."
+            out.append(("WARN", "beat %s: the form says lean \"%s\", the body %s (%.0f degrees).  Fix: only if the picture agrees, a piece of the clip where the body does."
                         % (b["label"], b["lean"], lean_word(p["lean"]), p["lean"])))
         if b["stance"] in ("deep", "kneel") and p["drop"] < W["drop_bent"] - W["slack"] + .1:
             out.append(("WARN", "beat %s: the form says \"%s\", but the %s.  Fix: a piece of the clip where the hips are low." % (b["label"], b["stance"], drop_word(p["drop"]))))
@@ -397,7 +397,7 @@ def readback(motion, where):
             want = next((name for name, words in fc.HIGH if fc.re.search(words, b["pose"])), None)
             got = p[b["lead"][0]]["level"]
             if want and abs(LEVELS.index(want) - LEVELS.index(got)) > 1:
-                out.append(("WARN", "beat %s: the form puts the %s %s high, here it is %s high.  Fix: another 'to' for that part, or the UpperArm in the recipe." % (b["label"], b["lead"], want, got)))
+                out.append(("WARN", "beat %s: the form puts the %s %s high, here it is %s high.  Fix: another 'to' for that part." % (b["label"], b["lead"], want, got)))
     return lines, out
 
 

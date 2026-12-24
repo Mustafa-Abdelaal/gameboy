@@ -7,6 +7,8 @@ extends SceneTree
 ##     [--skeleton-path <path>] [--bonemap res://tools/anim/bonemaps/x.json] [--no-clearance]
 ## Body clearance (body_clearance.gd) pushes arms out of the body and dress in every clip;
 ## --no-clearance turns it off.
+## Clips already in --out that this run does not build from a recipe (the finished moves `move.sh keep` stored there) are
+## carried over unchanged. --drop-other-clips turns that off and deletes them.
 ## --mirror-variants also saves "<Name>_Mirror" (left/right swapped) for every recipe.
 ## Track paths: "%Name" if the skeleton has a unique name, else its path from the model root;
 ## --skeleton-path overrides. Attach the library to an AnimationPlayer (child of the model root,
@@ -116,6 +118,19 @@ func _initialize() -> void:
 		model.free()
 		quit(1)
 		return
+	if not args.has("drop-other-clips") and FileAccess.file_exists(String(args["out"])):
+		var old := ResourceLoader.load(String(args["out"]), "AnimationLibrary", ResourceLoader.CACHE_MODE_IGNORE) as AnimationLibrary
+		if old == null:
+			printerr("build_library: cannot read the library already at ", args["out"], ", so nothing was saved")
+			model.free()
+			quit(1)
+			return
+		var carried: Array[String] = []
+		for nm in old.get_animation_list():
+			if not lib.has_animation(nm):
+				lib.add_animation(nm, old.get_animation(nm))
+				carried.append(String(nm))
+		print("carried over %d clip(s) that no recipe of this run builds: %s" % [carried.size(), ", ".join(carried)])
 	var save_err := ResourceSaver.save(lib, String(args["out"]))
 	print("saved ", args["out"], " (", lib.get_animation_list().size(), " clips; attach as library '", lib_name, "', track paths '", skel_path, ":Bone') err=", save_err)
 	model.free()

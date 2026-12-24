@@ -11,7 +11,8 @@
   move.sh <id> reindex                        let `find` know the clips this character has kept
 
 <Name> is pipeline/<id>/recipes/<Name>.json (a recipe) or <Name>.move.json (parts joined together).
-Exit code: 0 PASS, 1 FAIL, 2 could not run.
+Exit code: 0 PASS, 1 FAIL, 2 could not run (a STOP line says what next), 3 not enough memory (a WAIT memory line).
+Lines that start with PASS, FAIL, FIX, WARN, STOP or WAIT are the ones to act on.
 """
 import argparse
 import glob
@@ -55,6 +56,18 @@ QA_FIXES = (
 
 class Stop(Exception):
     pass
+
+
+class WaitMemory(Stop):
+    pass
+
+
+def stop_line(what, e):
+    """-> the one line a stopped command prints: STOP and the next action, or WAIT memory"""
+    if isinstance(e, WaitMemory):
+        return "WAIT memory: %s Next: wait a minute, then run the same command again." % e
+    said = "STOP  %s: %s" % (what, " ".join(str(e).split("\n")))
+    return said if "Fix:" in said or "Next:" in said else said + " Next: stop and report this line."
 
 
 def res(path):
@@ -158,8 +171,8 @@ def check_memory():
     with open("/proc/meminfo") as f:
         for line in f:
             if line.startswith("MemAvailable:") and int(line.split()[1]) // 1024 < MIN_FREE_MB:
-                raise Stop("not enough free memory to start Godot (%d MB free). Wait, then run this again."
-                           % (int(line.split()[1]) // 1024))
+                raise WaitMemory("not enough free memory to start Godot (%d MB free, %d needed)."
+                                 % (int(line.split()[1]) // 1024, MIN_FREE_MB))
 
 
 def build(cid, name, move, recipes, work, problems):
@@ -373,7 +386,7 @@ def other_entries(cid, name):
     return [e for e in find_clip.load_index(cid) if e["id"] != "%s/custom/%s" % (cid, name)]
 
 
-def do_form(cid, command, path, picks):
+def do_form(cid, command, path, picks, dry=False):
     head, rows, lines = load_form(cid, path, command == "find")
     failed = any(x.startswith("FAIL") for x in lines)
     if command == "form" and not failed:
@@ -382,14 +395,14 @@ def do_form(cid, command, path, picks):
         lines += said + ([] if failed else plan_move.look_ahead(cid, form_name(path), head, rows, picks, other_entries(cid, form_name(path))))
     if command == "form" or failed:
         print("\n".join(lines))
-        if command != "form":
-            print("The form has a fault, so nothing was done. Fix the FAIL lines first.")
+        if failed:
+            print("STOP  the form has a FAIL line, so nothing was done. Next: report the FAIL lines; the form's writer fixes the form.")
         return 1 if failed else 0
     name = form_name(path)
     if command == "find":
         print("\n".join(find_clip.say(rows, cid, head.get("WEAPON") or "none", other_entries(cid, name), head["SENTENCE"])))
         return 0
-    code, out = plan_move.plan(cid, name, head, rows, picks, other_entries(cid, name))
+    code, out = plan_move.plan(cid, name, head, rows, picks, other_entries(cid, name), dry)
     print("\n".join(out))
     return code
 
@@ -546,6 +559,20 @@ def where_of(cid, name, spans):
     return move_checks.Where(spans, find_clip.beats(rows)), [int(c[0]) for c in rows["C"]]
 
 
+def length_line(where, length, parts):
+    """-> ("PASS" or "FAIL", words) comparing the built clip with the form's A rows, or None without a form"""
+    if not where.beats:
+        return None
+    planned = (where.beats[-1]["b"] - where.first) / 60.0
+    off = length - planned
+    ok = abs(off) <= planned * 0.1
+    words = ("length: the built clip is %.2f s, the form's A rows (first to last frame, divided by 60) are %.2f s; at most 10%% apart "
+             "(impact freeze frames are in neither number)." % (length, planned))
+    if not ok:
+        words += "  Fix: %s \"to\" of part %d (the last part) by %.2f s; never change the strike." % ("lower" if off > 0 else "raise", parts, abs(off))
+    return "PASS" if ok else "FAIL", words
+
+
 def do_try(cid, name, moment, work, said=None):
     began = time.time()
     if form_kind(cid, name) == "buff":    # whatever was typed: a buff must never end up in the slot of the hero's light
@@ -579,14 +606,16 @@ def do_try(cid, name, moment, work, said=None):
         *idle_and_weapon(cid, name), cameras=stands)
     problems += found
     qa(cid, name, lib, spans, problems, {{"R": "Right", "L": "Left"}[s] for path in recipes.values() for s in read_json(path).get("touch", {})})
+    said_length = length_line(where, length, len(move["parts"]))
+    if said_length and said_length[0] == "FAIL":
+        problems.append(said_length)
     ok = report(name, problems)
+    if said_length and said_length[0] == "PASS":
+        print("PASS  " + said_length[1])
     print("\n".join(answered))
     if poses:
         print("What the body does at the end of each beat (compare with the form):")
         print("\n".join("  " + x for x in poses))
-        planned = (where.beats[-1]["b"] - where.first) / 60.0
-        if abs(length - planned) > planned * 0.1:
-            print("  The form asks for %.2f s, this is %.2f s. Fix: change 'to' of the last part." % (planned, length))
     print("Took %.0f s. Length %.2f s. Open ALL pictures with Read (rows: front, side, %s):" % (
         time.time() - began, length, "what the player sees in the battle with the hero enlarged below it" if camera else "from the front and a little aside"))
     if camera:
@@ -646,12 +675,13 @@ def do_keep(cid, name, work):
     into = "assets/characters/%s/%s_anims.res" % (cid, cid)
     with open(os.path.join(ROOT, "assets/characters", cid, cid + "_model.tscn")) as f:
         if into not in f.read():
-            raise Stop("the model does not load %s yet. Fix: run tools/pipeline.sh anims %s ONCE (only for a "
-                       "character without this file), then keep again." % (into, cid))
+            raise Stop("the model does not load %s yet. Fix: if that file does not exist yet, run "
+                       "tools/pipeline.sh anims %s once; if it exists, stop and report this line." % (into, cid))
     code, out = godot("move_clip.gd", "--mode=keep", "--from=" + res(lib), "--into=res://" + into, "--clip=" + name)
     kept = [x for x in out.splitlines() if x.startswith(("KEPT ", "move_clip:"))]
     print("\n".join(kept) or "\n".join(out.splitlines()[-5:]))
     if code != 0:
+        print("STOP  keep %s: the clip was not saved. Next: stop and report the lines above." % name)
         return 1
     print("To let `find` offer it for later moves: tools/anim/move.sh %s reindex" % cid)
     clip = '&"custom/%s"' % name
@@ -685,6 +715,8 @@ def main(argv=None):
     p.add_argument("--moment", help=", ".join(lint_recipe.MOMENTS) + "; followup counts as light, buff (on an ally) is checked like light")
     p.add_argument("--pick", action="append", default=[], metavar="BEAT=CLIP")
     p.add_argument("--force", action="store_true", help="not needed any more: plan always refreshes its files")
+    p.add_argument("--dry-run", action="store_true", help="plan: print the plan, write nothing")
+    p.error = lambda message: p.exit(2, "STOP  %s. Next: check the command's spelling (tools/anim/move.sh --help).\n" % message)
     a = p.parse_args(argv)
     try:
         if not re.fullmatch(r"[a-z0-9_]+", a.id):
@@ -697,7 +729,7 @@ def main(argv=None):
             if not all(re.fullmatch(r"\d+=(\d+|recipe)", x) for x in a.pick):
                 raise Stop("--pick is written like 2=3 (beat 2, clip 3 of find) or 2=recipe.")
             picks = {int(x.split("=")[0]): x.split("=")[1] if x.endswith("recipe") else int(x.split("=")[1]) for x in a.pick}
-            return do_form(a.id, a.command, a.name, picks)
+            return do_form(a.id, a.command, a.name, picks, a.dry_run)
         if a.command not in ("bring", "reindex") and not re.fullmatch(r"\w+", a.name):
             raise Stop("Name is letters, numbers, _ (no .json).")
         if not os.path.isfile(os.path.join(ROOT, "assets/characters", a.id, a.id + "_model.tscn")):
@@ -715,8 +747,11 @@ def main(argv=None):
             raise Stop("try needs --moment, one of: %s, buff" % ", ".join(lint_recipe.MOMENTS))
         return do_try(a.id, a.name, moment, work, a.moment)
     except (Stop, subprocess.TimeoutExpired) as e:
-        print("FAILED %s" % e if a.command == "bring" else "FAIL  %s: %s" % (a.name or a.command, e))
-        return 2
+        if a.command == "bring" and not isinstance(e, WaitMemory):
+            print("STOP  FAILED: %s Next: take the next clip `find` gave for that beat; none left: report \"needs import\"." % " ".join(str(e).split("\n")))
+        else:
+            print(stop_line(a.name or a.command, e))
+        return 3 if isinstance(e, WaitMemory) else 2
 
 
 if __name__ == "__main__":

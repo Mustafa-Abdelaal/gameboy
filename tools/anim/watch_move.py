@@ -747,14 +747,15 @@ def watch(cid, what, out=None):
         head, rows, lines = move.load_form(cid, what)
         if not head:
             print("\n".join(x for x in lines if x.startswith("FAIL")))
+            print("STOP  the form has a FAIL line, so there is no film. Next: report the FAIL lines; the form's writer fixes the form.")
             return 1
         name, kind = head["MOVE"], "light" if head["KIND"] == "followup" else head["KIND"]
         if kind not in KINDS:
             raise move.Stop("watch is for basic, light, heavy and followup; an ultimate has its own camera, and the game cannot play a buff on an ally yet.")
         code, wired = wire_move.wire(cid, what if what.endswith(".md") else "pipeline/%s/forms/%s.form.md" % (cid, what), dry=True)
-        stale = lambda x: x.startswith("NOT WRITTEN") or x.startswith("DRY RUN, would change") and re.search("presentation/timelines|clip_marks", x)
+        stale = lambda x: x.startswith("STOP  NOT WRITTEN") or x.startswith("DRY RUN, would change") and re.search("presentation/timelines|clip_marks", x)
         if code or any(stale(x) for x in wired):
-            raise move.Stop("the game does not play this form yet. Run wire first.")
+            raise move.Stop("the game does not play this form yet. Next: run wire first.")
         old = next((x for x in wired if x.startswith("WARN  the game still plays")), None)
         if old:    # the film would show another body than the form's: every answer about blade and feet would mislead
             raise move.Stop(old[6:])
@@ -813,7 +814,7 @@ def watch(cid, what, out=None):
                      ask, None if there is None else on(there), None if until is None else on(until), [on(c) for c in cuts], away, thing) + reactions(data, shots), ask is not None)
     print("PICTURE %s  (look: is the gesture, the face, the flight and the hit clear, as one calm move?)" % strip)
     if stops:
-        print("NOT PASSED  %s: %d answers say the idea of the move is not seen. Do the first FIX line above: change only the row it names. For an M or F row then run form, wire, watch; for any other row form, plan, try, keep, wire, watch. A NOTE is no reason to change anything." % (name, stops))
+        print("FAIL  NOT PASSED %s: %d answers say the idea of the move is not seen. Do the first FIX line above: change only the row it names. For an M or F row then run form, wire, watch; for any other row form, plan, try, keep, wire, watch. A NOTE is no reason to change anything." % (name, stops))
         return 1
     print("PASS  %s in the battle" % name if ask is not None else "WATCHED  %s: it has no form, so nobody can say what must be seen" % name)
     return 0
@@ -831,8 +832,8 @@ def main(argv=None):
             raise move.Stop("id is lower case letters, numbers, _.")
         return watch(a.id, a.what, a.out)
     except (move.Stop, wire_move.Stop, subprocess.TimeoutExpired, OSError) as e:
-        print("FAIL  watch: %s" % e)
-        return 2
+        print(move.stop_line("watch", e))
+        return 3 if isinstance(e, move.WaitMemory) else 2
 
 
 if __name__ == "__main__":

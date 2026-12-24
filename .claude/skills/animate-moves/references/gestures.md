@@ -3,8 +3,8 @@
 Opened by step 3, only for beats done with the hands while the feet stay put. A whole attack is never
 made this way.
 
-**You do not write the recipe. `plan` does**, from the form. You check it, and change one number if the
-pictures ask for it.
+**You do not write the recipe. `plan` does**, from the form. You never edit it: a wrong picture is fixed
+in the form, as [symptoms](symptoms.md) says.
 
 ## What `plan` can write
 
@@ -104,15 +104,5 @@ In the join file, a recipe part has `"legs": "imported/<the idle clip>"` when al
 
 ## If a picture is wrong
 
-Change one thing in every key of that pose, then try again.
-
-| You see | Change |
-|---|---|
-| the hand bends too far toward the palm | `R_Hand` z 10 lower |
-| the hand bends too far back | `R_Hand` z 10 higher |
-| left hand | the same on `L_Hand`, with higher and lower swapped |
-| the arm is in the way, or in the body | [symptoms](symptoms.md), "The beat is a recipe" |
-
-The wrist bend is `z`. The `x` of a hand turns the forearm; leave it.
-
-To bring a hand to a spot (a sword grip, a sheath) use `HandPos`, not angles: [weapons](weapons.md).
+[Symptoms](symptoms.md), "The beat is a recipe". A sword grip or a sheath is brought to a spot by
+`HandPos`: [weapons](weapons.md).

@@ -4,8 +4,7 @@ Opened when the task is an idle or a victory pose. These have no form. First loo
 the best idle is a real one that breathes.
 
 - Gintoki: `imported/Mix_Idle`, or the lazy idle in [gintoki-formulas](gintoki-formulas.md).
-- Alice: she borrows `imported/Shared_welt_idle`. `Stock_Female_Idle` in her library is a candidate of her
-  own (untested; the owner picks).
+- Alice: `imported/HSR_Idle_HandOnHip`.
 - Anyone else: the clip named by `anim_idle` in the skin.
 
 Only a change to how it breathes needs a recipe. Start from `templates/idle.json`.
