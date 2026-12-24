@@ -1,0 +1,7 @@
+{"parts": [
+  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.03, "blend": 0.1},
+  {"clip": "Alice_Light_PrototypeB_hand", "legs": "imported/HSR_Idle_HandOnHip", "blend": 0.05},
+  {"clip": "imported/Shared_flame_reaver_Ani_Skill05_Pre", "from": 0.05, "to": 0.083, "floor": true, "blend": 0.083},
+  {"clip": "Alice_Light_PrototypeB_hand2", "legs": "imported/HSR_Idle_HandOnHip", "blend": 0.433},
+  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.03}
+]}

@@ -571,7 +571,7 @@ def cues(head, rows):
         out.append((2 * shot["frame"], "camera_move", 'name = &"%s", path = %s' % (shot["name"], json.dumps(shot["times"]))))
     for i, m in enumerate(rows["M"]):
         if m[2] == "return":
-            out.append((int(m[0].split(">")[0]), "camera_shot", 'name = &"idle", scope 2'))
+            out.append((int(m[0].split(">")[0]), "camera_shot", 'name = &"idle", scope 3'))
         elif shot["rows"].get(i, "") is not None:
             code.append("M %s: %s" % (m[0], shot["rows"].get(i, "%s %s" % (m[1], m[2]))))
     for lane, what in (("F", "face"), ("P", "prop"), ("W", "surroundings"), ("T", "time"), ("D", "cloth and hair")):

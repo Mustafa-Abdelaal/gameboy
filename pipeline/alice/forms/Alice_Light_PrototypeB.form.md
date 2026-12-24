@@ -21,12 +21,12 @@ A | -52>-40 | gesture | L_hand     | right   | upright | none   | planted | ease
 A | -40>-30 | step    | L_foot     | forward | upright | slight | step_L  | ease  | takes one bouncy step onto the left foot, right hand swinging back and low with the orb, left arm loose |
 A | -30>-22 | toss    | R_hand     | up_forward | upright | none | planted | ease | swings the right hand underhand from hip to chest height and opens it, letting the orb sail high; left arm loose | recipe
 A | -22>-14 | follow  | R_hand     | up      | upright | back   | planted | brake | right hand floats on up, open, chin tipped up to watch the orb; left hand by the waist | recipe
-A | -14>18  | hold    | none       | none    | upright | back   | planted | drift | stands easy with her weight on the front foot, right hand still half raised, watching the sigil do the work | recipe
-A | 18>36   | gesture | both_hands | forward | upright | none   | planted | ease  | brings both hands together at her chest and claps once, lightly, then leaves them touching | recipe
-A | 36>74   | home    | body       | back    | upright | none   | step_R  | ease  | steps back to her place, hands dropping to her sides, weight settling on the back hip |
+A | -14>34  | hold    | none       | none    | upright | back   | planted | drift | stands easy with her weight on the front foot, right hand still half raised, watching the sigil do the work | recipe
+A | 34>52   | gesture | both_hands | forward | upright | none   | planted | ease  | brings both hands together at her chest and claps once, lightly, then leaves them touching | recipe
+A | 52>80   | home    | body       | back    | upright | none   | step_R  | ease  | steps back to her place, hands dropping to her sides, weight settling on the back hip |
 E | -70>0   | stand   | in its idle
 E | 0>24    | skid    | reels back from the middle, chest bent, stumbles one step with the feet scraping dust
-E | 24>74   | recover | straightens and returns to its place
+E | 24>80   | recover | straightens and returns to its place
 C | -24 | R_hand | orb   | release | 0.00 | none | 0 | the orb leaves the open palm | light whoosh
 C | 0   | sigil  | waist | hit     | 0.00 | L1   | 6 | ice-white and gold flash, burst, rune shards and ember streaks | sharp burst with a chime tail
 G | -70 | 0.0  | 6.3  | 0.0 | 0.0
@@ -34,20 +34,20 @@ G | -40 | 0.0  | 6.3  | 0.0 | 0.0
 G | -30 | 0.25 | 6.3  | 0.0 | 0.0
 G | 0   | 0.25 | 6.3  | 0.0 | 0.0
 G | 24  | 0.25 | 6.65 | 0.0 | 0.0
-G | 36  | 0.25 | 6.65 | 0.0 | 0.0
-G | 74  | 0.0  | 6.3  | 0.0 | 0.0
+G | 52  | 0.25 | 6.65 | 0.0 | 0.0
+G | 80  | 0.0  | 6.3  | 0.0 | 0.0
 F | -70>-52 | half_smile | hand   | turned slightly away from the enemy
 F | -52>-24 | half_smile | prop   | follows the orb down to her right hand
-F | -24>18  | half_smile | target | chin tipped up
-F | 18>74   | wide_smile | target | tilts 8 degrees to her right
+F | -24>30  | half_smile | target | chin tipped up
+F | 30>80   | wide_smile | target | tilts 8 degrees to her right
 H | -70>-62 | relaxed | relaxed
 H | -62>-56 | relaxed | pinch
 H | -56>-52 | relaxed | flick
 H | -52>-40 | cup     | open
 H | -40>-24 | cup     | relaxed
-H | -24>18  | open    | relaxed
-H | 18>36   | flat    | flat
-H | 36>74   | relaxed | relaxed
+H | -24>34  | open    | relaxed
+H | 34>52   | flat    | flat
+H | 52>80   | relaxed | relaxed
 P | -54>-50 | orb   | appear | L_hand        | 0.02 > 0.18 m | clockwork ball inside thin gold rings, glowing
 P | -50>-40 | orb   | spin   | L_hand        | 0.18 m        | hops once off the fingertips, spinning, and drops to the right palm
 P | -40>-24 | orb   | held   | R_hand        | 0.18 m        | rings keep turning
@@ -66,7 +66,7 @@ V | 4>24    | dust_puff fire S        | SMOKE | under the target's feet     | 0.
 M | -70>-32 | shoulder | push   | eases tighter, slowly            | behind and beside her shoulder, left wrist and orb, enemy lane
 M | -24>-14 | shoulder | follow | follows the orb's arc            | orb and enemy
 M | -14>16  | target   | push   | quick short snap-zoom, then still | sigil and whole enemy
-M | 18>74   | neutral  | return | smooth                           | battle view
+M | 18>80   | neutral  | return | smooth                           | battle view, she is in the picture before she claps
 D | -30>-10 | right sleeve       | trails the toss by 6 frames
-D | 36>74   | hair and coat tails | one soft swing, then still
+D | 52>80   | hair and coat tails | one soft swing, then still
 ```

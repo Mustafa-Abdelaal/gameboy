@@ -127,7 +127,7 @@ tier = &"light"
 script = ExtResource("3")
 frame = 4
 kind = &"camera_shot"
-scope = 2
+scope = 3
 name = &"idle"
 
 [sub_resource type="Resource" id="cue_11"]

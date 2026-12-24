@@ -94,7 +94,7 @@ class Wire(unittest.TestCase):
         self.assertEqual(found["number"], (0, 1))
         self.assertEqual(found["fx_schedule"], (-21, 0))
         self.assertEqual(found["camera_move"], (-21, 0))
-        self.assertEqual(found["camera_shot"], (4, 2))
+        self.assertEqual(found["camera_shot"], (4, 3))  # from the form's contact, also when the move has more hits
         self.assertIn('name = &"cast_front_follow"\npath = PackedStringArray("release 14", "hit 21", "home 25")', wm.read(TIMELINE))
         self.assertNotIn("vfx", found)
         self.assertNotIn("tell", found)
@@ -140,14 +140,22 @@ class Wire(unittest.TestCase):
             handle.writelines(lines)
         self.assertNotIn("frames = 0", self.wire(path) and wm.read(TIMELINE))
 
+    def not_wired_yet(self):
+        """Alice's light as before its first wire: another swing sound, another camera at the end."""
+        wm.put(SKIN, re.sub(r'(&"alice_light": &)"swing"', r'\1"welt_skill_swing"', wm.read(SKIN)))
+        light = TIMELINE.replace("basic", "light")
+        wm.put(light, wm.read(light).replace('name = &"idle"', 'name = &"attack_track"'))
+
     def test_only_this_moves_skin_lines_change(self):
+        self.not_wired_yet()
         before = wm.read(SKIN).splitlines()
-        self.wire(LIGHT)  # a move that is not wired in the repo yet
+        self.wire(LIGHT)
         changed = set(wm.read(SKIN).splitlines()) ^ set(before)
         self.assertTrue(changed)
         self.assertTrue(all("alice_light" in line for line in changed), changed)
 
     def test_twice_changes_nothing_and_unwire_puts_back(self):
+        self.not_wired_yet()
         before = snapshot(self.root)
         # a move the repo already plays from its form has nothing to put back
         fresh = [form for form in ALICE if "CHANGED: nothing" not in self.wire(form)]

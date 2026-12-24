@@ -410,7 +410,7 @@ def build(cid, moment, head, rows, old_text):
     for i, m in enumerate(rows["M"]):
         f, how = span(m)[0], m[2]
         if how == "return":
-            table.add("M", i, WRITTEN, "timeline: %s idle, last hit" % cue(half(f), "camera_shot", 2, name="idle"))
+            table.add("M", i, WRITTEN, "timeline: %s idle, first hit" % cue(half(f), "camera_shot", 3, name="idle"))
         elif how == "shake" and any(c["kind"] == "shake" for c in cues):
             table.add("M", i, NOT_NEEDED, "the shake cue of the hit does it")
         elif how == "still":
