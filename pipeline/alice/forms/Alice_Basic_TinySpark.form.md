@@ -21,7 +21,7 @@ A | -57>-27 | wait    | R_finger | none    | upright | back   | planted | drift 
 A | -27>-23 | strike  | R_finger | forward | upright | none   | planted | burst | fingers snap open, wrist tips forward 25 degrees, arm hardly moves | recipe
 A | -23>-13 | follow  | R_hand   | up      | upright | none   | planted | brake | hand drifts up and out, fingers spread | recipe
 A | -13>16  | hold    | R_hand   | none    | upright | none   | planted | drift | hand stays up, she watches the spark fly and pop | recipe, held
-A | 16>57   | settle  | R_hand   | down    | upright | none   | planted | ease  | hand flutters down in two small waves, hips shift back |
+A | 16>57   | settle  | R_hand   | down    | upright | none   | planted | ease  | hand sinks slowly to her side, hips shift back |
 E | -93>0   | stand   | in its idle
 E | 0>12    | jolt    | chest snaps back 15 to 20 degrees, short squash
 E | 12>57   | recover | swings back to idle, no step

@@ -10,6 +10,7 @@ import unittest
 from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import calm  # noqa: E402
 import check_form  # noqa: E402
 import clip_tags as ct  # noqa: E402
 import find_clip as fc  # noqa: E402
@@ -26,7 +27,8 @@ import travel  # noqa: E402
 
 ROOT = fc.ROOT
 BASIC = os.path.join(ROOT, "pipeline/alice/forms/Alice_Basic_TinySpark.form.md")
-HEAVY = os.path.join(ROOT, "pipeline/alice/forms/Alice_Heavy_TooMuchPowder.form.md")
+HEAVY = os.path.join(ROOT, "tools/anim/_test/forms/bomb_heavy.form.md")    # fixed copies: her real moves may change
+NERVOUS = os.path.join(ROOT, "tools/anim/_test/forms/nervous_light.form.md")
 CUT = os.path.join(ROOT, "pipeline/gintoki/forms/Gintoki_Light_VanishCut.form.md")
 KICK = os.path.join(ROOT, "pipeline/gintoki/forms/Gintoki_Heavy_KickAndSend.form.md")
 LIGHT = os.path.join(ROOT, "pipeline/alice/forms/Alice_Light_PrototypeB.form.md")
@@ -174,7 +176,7 @@ class Gestures(unittest.TestCase):
 # every gesture, said the way references/gestures.md of the skill says it
 SAID = {
     "flick": "fingers spring open", "snap": "snaps her fingers", "boop": "pokes it", "palm": "open palm toward the enemy", "point": "points at the enemy",
-    "lob": "lobs it underhand", "throw": "hurls it overarm", "sweep": "sweeps the arm across", "chop": "chops with the edge of the hand",
+    "lob": "lobs it underhand", "tip_off": "tips it off the open palm", "throw": "hurls it overarm", "sweep": "sweeps the arm across", "chop": "chops with the edge of the hand",
     "raise": "raises the hand to the sky", "press_down": "presses down", "pull": "yanks it back", "beckon": "beckons her closer", "blow_kiss": "blows a kiss",
     "tap_across": "taps it up", "clap": "claps once", "spread": "spreads her arms wide", "overhead": "hands above the head, then down", "slam": "slams both fists down",
     "hand_on_hip": "hand on her hip", "chin": "hand to her chin", "hold_up": "holds it up on the raised palm", "receive": "catches it in the open palm",
@@ -424,6 +426,7 @@ class Body(unittest.TestCase):
         hips = pm.hand_recipe(s["clip"], s["group"], rows, head["SENTENCE"], s["length"], True, head)["keys"]["Hips_pos"]
         self.assertGreater(len({tuple(k[1:4]) for k in hips[-3:]}), 1)
         head, rows = form(BASIC)
+        rows["A"][-1][8] = "hand flutters down in two small waves, hips shift back"
         parts = pm.join(pm.segments(rows, "alice", {}, head["WEAPON"], "B", fc.load_index("alice"))[0])[0]
         pm.mark_wave(parts, pm.fc.beats(rows))
         self.assertEqual(parts[-2]["wave"]["times"], 2)
@@ -536,8 +539,8 @@ class BattleCamera(unittest.TestCase):
 
     def test_a_move_that_is_not_wired_gets_what_wire_would_choose(self):
         with mock.patch.object(move.wire_move, "dict_get", return_value=""):    # as if the skin does not play it yet
-            got, words = self.args("Alice_Heavy_TooMuchPowder")
-        self.assertEqual((got["cam-move"], got["cam-times"]), ("heavy_low_blast", "release 59,hit 71,home 89"))
+            got, words = self.args("Alice_Light_PrototypeB")
+        self.assertEqual((got["cam-move"], got["cam-times"]), ("cast_front_follow", "release 36,hit 76,home 103"))
         self.assertIn("wire will choose", words)
         self.assertEqual(got["cam-height"], "1.956")
 
@@ -848,8 +851,8 @@ class Reading(unittest.TestCase):
         self.assertTrue(any("a fast camera move" in x for x in out), out)
 
     def test_the_enemy_answers_after_the_thing_and_long_enough(self):
-        self.assertIn("two new things in two places. Fix: start it at -24", self.fails(LIGHT, (r"-158>-24 \| stand", "-158>-30 | stand"), (r"-24>0   \| notice", "-30>0 | notice"))[0])
-        self.assertIn("start at -20", self.fails(LIGHT, (r"-158>-24 \| stand", "-158>-12 | stand"), (r"-24>0   \| notice", "-12>0 | notice"))[0])
+        self.assertIn("two new things in two places. Fix: start it at -30", self.fails(LIGHT, (r"-152>-28 \| stand", "-152>-36 | stand"), (r"-28>0    \| notice", "-36>0 | brace"))[0])
+        self.assertIn("start at -20", self.fails(LIGHT, (r"-152>-28 \| stand", "-152>-12 | stand"), (r"-28>0    \| notice", "-12>0 | notice"))[0])
 
     def test_the_move_is_not_over_right_after_the_hit(self):
         kind, rows = check_form.parse(check_form.forms(HEAVY)[0])
@@ -886,6 +889,62 @@ class Reading(unittest.TestCase):
         after = next(v for k, v in rows.items() if k.startswith("from the last hit"))
         for kind, value in reading.R["after_hit"].items():
             self.assertIn("%s %d" % (kind.replace("followup", "follow-up"), value), after)
+
+
+
+class CalmBody(unittest.TestCase):
+    """A relaxed hero uses one arm and rests the other; the form says so and the recipe does it."""
+    def arms(self, path, *swaps):
+        text = check_form.forms(path)[0]
+        for a, b in swaps:
+            self.assertIn(a, text)
+            text = text.replace(a, b)
+        return [x for x in check_form.check(text) if "Arms: " in x]
+
+    def test_the_nervous_light_fails_and_hears_what_to_drop(self):
+        out = "\n".join(self.arms(NERVOUS))
+        for part in ("FAIL Arms: 5 separate arm actions; a relaxed hero makes at most 3", "gestures before the blow", "both hands are busy", "Fix: drop", "brings both hands together"):
+            self.assertIn(part, out)
+
+    def test_the_new_light_is_one_hand_and_a_hand_on_the_hip(self):
+        self.assertEqual(self.arms(LIGHT), ["Arms: 1 action (relaxed hero, at most 3), right hand rests on the hip 100%"])
+
+    def test_temper_comes_from_the_hero_then_from_feel(self):
+        self.assertEqual(calm.temper({"HERO": "alice (no weapon)", "FEEL": "wild", "KIND": "light"})[0], "relaxed")
+        self.assertEqual(calm.temper({"HERO": "saber", "FEEL": "wild, sharp", "KIND": "light"})[0], "fierce")
+        self.assertEqual(calm.temper({"HERO": "saber", "FEEL": "-", "KIND": "light"})[0], "cool")
+        self.assertEqual(calm.temper({"HERO": "alice", "FEEL": "-", "KIND": "heavy"})[1]["actions"], calm.C["tempers"]["relaxed"]["actions"] + 1)
+
+    def test_small_waves_and_a_busy_second_hand_fail(self):
+        self.assertIn("repeats a small hand movement", self.arms(BASIC, ("hand sinks slowly to her side", "hand flutters down in two small waves"))[0])
+        out = self.arms(LIGHT, ("stands easy and watches the sigil do the work; left hand loose by her side; right hand on her hip", "claps once"), ("-18>30    | hold   | none  ", "-18>30    | gesture | both_hands"))
+        self.assertTrue(any("both hands are busy" in x for x in out), out)
+
+    def test_the_resting_hand_does_not_leave_the_hip(self):
+        head, rows = form(LIGHT)
+        body = gf.load("alice")
+        segs = pm.segments(rows, "alice", {}, head["WEAPON"], head["MOVE"], fc.load_index("alice"))[0]
+        pm.join(segs)
+        (r,) = [pm.hand_recipe(s["clip"], s["group"], rows, head["SENTENCE"], s["length"], True, head, body) for s in segs if s["kind"] == "recipe"]
+        m = gf.motion(body, r)
+        right, left = [calm.path(calm.from_shoulder(m["bones"], m["hip"], s)) for s in ("Right", "Left")]
+        self.assertEqual((right["strokes"], left["turns"]), (0, 0))
+        self.assertLess(right["path"], 0.15)
+        self.assertLess(left["path"], 1.0)
+        self.assertEqual(r["touch"]["R"], [[0, r["length"]]])
+
+    def test_a_waving_hand_is_counted(self):
+        wave = [[0.3 * math.sin(i / 60 * math.tau), 0, 0] for i in range(121)]
+        got = calm.path(wave)
+        self.assertGreaterEqual(got["turns"], 3)
+        self.assertGreater(got["path"], 1.5)
+        self.assertEqual(calm.path([[0, 0, 0]] * 60)["still"], 1.0)
+
+    def test_the_page_has_the_numbers_of_the_rule(self):
+        with open(os.path.join(ROOT, ".claude/skills/animate-moves/references/timing.md"), encoding="utf-8") as f:
+            rows = {x[0].strip(): [y.strip() for y in x[1:]] for x in (line.strip("|\n").split("|") for line in f if line.startswith("|"))}
+        for name, t in calm.C["tempers"].items():
+            self.assertEqual(rows[name][:3], [str(t["actions"]), "%d%%" % round(100 * t["rest"]), "%g" % t["path"]], name)
 
 
 if __name__ == "__main__":

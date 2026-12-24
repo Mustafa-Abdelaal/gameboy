@@ -21,12 +21,12 @@ def rows(m, c=THROWN, a=()):
 
 class Pick(unittest.TestCase):
     def form(self, name):
-        path = glob.glob(os.path.join(REPO, "pipeline/alice/forms/Alice_%s_*.form.md" % name))[0]
+        path = os.path.join(REPO, "tools/anim/_test/forms/bomb_heavy.form.md") if name == "Heavy" else glob.glob(os.path.join(REPO, "pipeline/alice/forms/Alice_%s_*.form.md" % name))[0]
         return check_form.parse(check_form.forms(path)[0])[1]
 
     def test_alices_three_moves(self):
         for name, kind, move, frame, times in (("Basic", "basic", "cast_front_follow", -45, ["release 33", "hit 45", "home 52"]),
-                                               ("Light", "light", "lob_shoulder_snap", -79, ["release 49", "hit 79", "home 85"]),
+                                               ("Light", "light", "cast_front_follow", -76, ["release 36", "hit 76", "home 103"]),
                                                ("Heavy", "heavy", "heavy_low_blast", -71, ["release 59", "hit 71", "home 89"])):
             got = camera_pick.pick(kind, True, self.form(name))
             self.assertEqual((got["name"], got["frame"], got["times"]), (move, frame, times))

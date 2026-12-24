@@ -12,6 +12,7 @@ import re
 import camera_pick
 import find_clip as fc
 import gesture_words
+import reading
 import travel
 
 J = fc.LIMITS["join"]
@@ -679,6 +680,15 @@ def face_lines(body, recipes):
     return out
 
 
+def arm_lines(body, recipes, head):
+    """What the hands do in the recipes, in numbers, then a WARN for a hand that travels too much for the hero's temper (calm.py)"""
+    motions = [gesture_fit.motion(body, r) for _, r in recipes if body and r]
+    if not motions or head.get("KIND") not in reading.R["after_hit"]:
+        return []
+    said, warns = calm.recipe_lines(head, motions)
+    return [said] + warns
+
+
 def look_ahead(cid, name, head, rows, picks, entries=None):
     """The WARN lines of `form`: the gestures are worked out, nothing is written."""
     try:
@@ -687,7 +697,8 @@ def look_ahead(cid, name, head, rows, picks, entries=None):
         return []
     join(segs)
     body = gesture_fit.load(cid)
-    return face_lines(body, recipes_of(segs, rows, head, body)) if body else []
+    recipes = recipes_of(segs, rows, head, body)
+    return face_lines(body, recipes) + arm_lines(body, recipes, head)[1:] if body else []
 
 
 def plan(cid, name, head, rows, picks, force=False, entries=None):
@@ -731,6 +742,7 @@ def plan(cid, name, head, rows, picks, force=False, entries=None):
     out.append("Beats (seconds in the finished clip):")
     out += ["  %5.2f to %5.2f  %s   %s%s" % (a, a + d, label, p["clip"], "   after a change of %d frames" % b if b > 1 else "") for label, a, d, b, p in table]
     out.append("  length %.2f s" % (table[-1][1] + table[-1][2]))
+    out += arm_lines(body, recipes, head)
     out += seen + ["NOTE  " + n for n in notes]
     todo, code, contact = cues(head, rows)
     todo += [(f, "gesture", "the hit of " + text) for s, _ in recipes for f, text in gesture_chain.peaks(s["group"], [gesture_words.acts(b, head["SENTENCE"]) for b in s["group"]["beats"]])]
@@ -744,7 +756,8 @@ def plan(cid, name, head, rows, picks, force=False, entries=None):
     return 0, out
 
 
-import gesture_chain  # noqa: E402  (at the end: they use the pose tools above)
+import calm  # noqa: E402  (at the end: they use the pose tools above)
+import gesture_chain  # noqa: E402
 import gesture_fit  # noqa: E402
 
 

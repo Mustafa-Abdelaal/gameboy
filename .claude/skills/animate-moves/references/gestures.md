@@ -16,6 +16,7 @@ The poses are read from real Star Rail clips. The pose sentence of the `A` row p
 | flick, snap, boop | fingers spring open; snaps her fingers; pokes, taps, nudges |
 | palm, point | open palm, pushes; points |
 | lob, throw | lobs, tosses, underhand; throws, hurls, overarm |
+| tip_off | tips, rolls it off the open palm: the wrist does it, the arm hardly moves |
 | sweep, chop | sweeps, swipes, brushes aside; chops, edge of the hand |
 | raise, press_down | raises the hand high, to the sky; presses down, palm down |
 | pull, beckon, blow_kiss | grabs, yanks, pulls; beckons, come here; blows a kiss |

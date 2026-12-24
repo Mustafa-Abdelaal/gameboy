@@ -144,3 +144,6 @@ All speed words: build, burst, brake, drift, ease, even, rise, fall, freeze.
 10. **Reading time** (not for `ultimate`): every new thing stays long enough to be seen, one after the other, with no fast
     camera meanwhile. Table: [timing](timing.md), first section. The `FAIL` line says which row to move to which frame;
     all rows on that side of it move along. `form` then prints `What the viewer sees`, with seconds: read it as the player would.
+11. **Calm body** (not for `ultimate`): at most so many arm actions, and one arm that rests, by the hero's temper. Table:
+    [timing](timing.md), "Calm body". Say in every pose sentence where the resting hand is: "right hand on her hip", "left
+    hand loose by her side", "left hand on the sheath". The `FAIL` line says what to drop; the `Arms:` line counts.

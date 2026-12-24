@@ -395,7 +395,7 @@ def build(cid, moment, head, rows, old_text):
             metres = re.search(r"([\d.]+) m\b", v[4])
             m = float(metres[1]) if metres else None
             size = "M" if m is None else "S" if m < 0.7 else "M" if m <= 1.3 else "L" if m <= 2 else "XL"
-        direction = next((w for w in words if re.fullmatch(r"across_lr|across_rl|down_right|down_left|up_right|up|down", w)), "auto")
+        direction = next((w for w in words if re.fullmatch(r"across_lr|across_rl|down_right|down_left|up_right|up_left|up|down", w)), "auto")
         at = "contact" if f == 0 or name in ("bolt_small", "glint") else "contact%+d" % f
         entries.append(dict(preset=name, palette=palette, size=size, direction=direction, at=at, weight=weight))
         table.add("V", i, WRITTEN, "schedule: %s %s %s %s, %s" % (name, palette, size, direction, at))

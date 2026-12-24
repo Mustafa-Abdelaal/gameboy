@@ -47,17 +47,19 @@ For whoever writes a form. A ready-made effect is a file in `content/presentatio
 `V | frames | <name> <palette> <size> [direction] | colour role | place | metres and notes`
 
 - `V | 0>16 | hit_burst light M up | CORE | target's waist | 1.2 m, clean round burst`
-- **palette** (colours): `fire` (red, orange, gold), `crimson` (deep red, gold edge, near-black shadow) or
-  `light` (white-gold, holy).
+- **palette** (colours): `fire` (red, orange, gold), `crimson` (deep red, gold edge, near-black shadow),
+  `light` (white-gold, holy) or `steel` (cold white-blue: blades, fists, plain speed).
 - **size**: `S`, `M`, `L`, `XL`. Left out, the metres in the last field decide.
-- **direction**: `across_lr`, `across_rl`, `down_right`, `down_left`, `up_right`, `up`, `down`, or `auto`.
+- **direction**: `across_lr`, `across_rl`, `down_right`, `down_left`, `up_right`, `up_left`, `up`, `down`, or `auto`.
 - **Colour role**: the part that should stand out: `CORE` (hot centre), `BODY` (main colour), `DEEP`
   (dark edge), `SMOKE`, `ROCK`. A note for the reader; the effect already has its colours.
 - A name from this table with no file yet: end field two with `(missing)`. No name fits:
   `missing: <plain words>`. Never use another effect instead.
 
 Files that exist now: `glint`, `bolt_small`, `hit_burst`, `embers`, `dust_puff`, `blast`, `shock_floor`,
-`ground_slam`, `charge_gather`, `magic_circle`, `pillar`, `aftermath_smoke`. The other names still need `(missing)`.
+`ground_slam`, `charge_gather`, `magic_circle`, `pillar`, `aftermath_smoke`, and for fighters `slash_arc`, `blade_trail`,
+`hit_blunt`, `dash_lines`, `vanish_mark`, `appear_mark`, `aura`, `launch_streak`. The other names still need `(missing)`.
+Pictures of each: `docs/art/fx/<name>.png`.
 
 | When | Name |
 |---|---|
@@ -66,13 +68,15 @@ Files that exist now: `glint`, `bolt_small`, `hit_burst`, `embers`, `dust_puff`,
 | magic or blast lands | `hit_burst` |
 | sparks left after a hit | `embers` |
 | push-off, landing, floor hit | `dust_puff` |
-| weapon or limb swings | `blade_trail` |
+| weapon or hand swings | `blade_trail`, from 2 frames before the fast part; it finds the weapon that shows, else the bare right hand |
 | a cut that comes from magic or a still pose | `slash_arc` |
 | blade lands | `hit_slash` |
 | fist, kick or hammer lands | `hit_blunt` |
 | stab, lance or straight shot | `thrust_line` |
 | a point goes through | `hit_pierce` |
-| fast step or vanish | `dash_lines` |
+| run or dash | `dash_lines`, from the first frame of the run |
+| hero disappears / comes back | `vanish_mark` on the first hidden frame / `appear_mark` one frame before he shows |
+| body thrown up or far | `launch_streak`, from the frame it leaves the floor |
 | heavy blow meets the floor | `ground_crack`, `debris_rocks` |
 | ring along the floor | `shock_floor` |
 | heavy landing | `ground_slam` |
@@ -80,7 +84,7 @@ Files that exist now: `glint`, `bolt_small`, `hit_burst`, `embers`, `dust_puff`,
 | circle under a spell | `magic_circle` |
 | column of light | `pillar` |
 | big final blast (heavy, ultimate) | `blast` |
-| glow of a buff | `aura` |
+| glow of a buff | `aura`, about 50 frames, around the one the move is aimed at |
 | smoke after a blast (heavy) | `aftermath_smoke` |
 | ultimates only | `beam`, `star_fall`, `screen_ripple` |
 

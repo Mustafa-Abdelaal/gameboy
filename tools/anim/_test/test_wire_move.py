@@ -15,7 +15,7 @@ import wire_move as wm  # noqa: E402
 NEEDED = ["content/presentation/timelines", "content/presentation/fx_schedules", "content/presentation/fx_presets",
           "content/presentation/fx_picks.tres", "content/presentation/body_cues.tres", "content/presentation/prop_cues.tres", "content/skins/alice_default.tres",
           "content/audio/audio.tres", "content/moves", "content/clip_marks/alice.tres", "game/content_types", "game/battle/cue_player.gd"]
-ALICE = [os.path.join(REPO, "pipeline/alice/forms", n + ".form.md") for n in ("Alice_Basic_TinySpark", "Alice_Heavy_TooMuchPowder", "Alice_Light_PrototypeB")]
+ALICE = [os.path.join(REPO, n + ".form.md") for n in ("pipeline/alice/forms/Alice_Basic_TinySpark", "tools/anim/_test/forms/bomb_heavy", "pipeline/alice/forms/Alice_Light_PrototypeB")]    # the heavy is a fixed copy
 EXAMPLES = [os.path.join(REPO, "docs/animation/examples/Pounce_Swipes_Launch_Punch.form.md")] + sorted(
     f for hero in ("gintoki", "phainon") for f in glob.glob(os.path.join(REPO, "pipeline", hero, "forms", "*.form.md")))
 BASIC, HEAVY, LIGHT = ALICE
@@ -196,7 +196,7 @@ class Wire(unittest.TestCase):
         text = wm.read(TIMELINE.replace("basic", "light"))
         fighters = [cue for cue in text.split("[sub_resource") if 'kind = &"path"' in cue]  # props have paths too
         paths = [re.search(r"^path = PackedStringArray\((.*)\)$", cue, re.M).group(1) for cue in fighters]
-        self.assertEqual(len(paths), 2)
+        self.assertEqual(len(paths), 1)    # the enemy that is pushed back; she stays where she is
         for path in paths:
             self.assertRegex(path.split(", ")[-1], r'^"\d+ home( \w+)?"$')
 

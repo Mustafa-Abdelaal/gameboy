@@ -1,6 +1,6 @@
 ---
 name: describe-move
-description: Turn the owner's words about a move ("she flicks a spark and it pops", "like Acheron's skill") into a filled-in move form that animate-moves can build. For a strong model (Opus or Sonnet), not Haiku. Use when the owner describes a basic, light, heavy, follow-up or ally buff, names a scene or game to copy, or asks for ideas for a character's moves.
+description: Turn the owner's words about a move ("she flicks a spark and it pops", "like Acheron's skill"), or a filled move brief (`pipeline/<id>/briefs/<Move name>.md`), into a filled-in move form that animate-moves can build. For a strong model (Opus or Sonnet), not Haiku. Use when the owner describes a basic, light, heavy, follow-up or ally buff, names a scene or game to copy, or asks for ideas for a character's moves.
 ---
 
 # describe-move
@@ -53,6 +53,21 @@ play enemy reactions. It still lacks: props and effects with no file yet, extra 
 form is written, `tools/anim/move.sh <id> wire <form> --dry-run` lists every row it lacks. Offer a version without it. A face is only 15 to 70 pixels tall in battle, so a move must
 read from the body.
 
+### He hands you a filled brief
+
+`pipeline/<id>/briefs/<Move name>.md`, made in a chat from `docs/animation/move-brief.md`. Read it instead of asking. Its words
+are the owner's: change none of the idea.
+
+- **Frames:** (second minus the second of `THE HIT`) x 60. Hit at 2.2: second 1.1 is frame -66.
+- **Table C, row by row:** hero > `A` (and `H`), face > `F`, objects > `P` and `V`, enemy or ally > `E`, camera > `M`. Split a row
+  that holds two beats; add the `wait` it forgot.
+- **The rest:** A > `FEEL`, `COLOUR`, `WEAPON`; B > the lines at the top; D > `C`, `G`, `W` (strength 1 to 4 is L1, 5 to 7 L2, 8
+  up L3); E > sizes in metres, measured against the hero, and notes; F > the sounds in `C`. H says what to drop first.
+- Too quick for the reading time, or too many arm actions? Move or join as in section 1. **End by saying what you could
+  not keep**, in his words, and why.
+- **An ultimate** (section G is filled): no form. It becomes a shot card, by
+  [card](../animate-ultimate/references/card.md).
+
 ## 3. Study what he named
 
 - **A Star Rail character:** real motion we can measure. Look for the clip with `find` (section 5), or bring it
@@ -94,6 +109,14 @@ The player sees the move once, small and at normal speed. A new thing (a prop, a
 change, a new face, the hit) needs **30 frames** alone; a flight 24; an enemy's look or brace 20. The blow stays 3 to 8.
 No fast camera meanwhile. Give spare time to what shows the character, and say what still moves in every hold.
 All numbers: [timing](../animate-moves/references/timing.md), first section. `form` checks them.
+
+### Temper without waving
+
+Arms that keep moving look nervous, whatever `FEEL` says. A relaxed or cool hero: **one hand acts, the other rests** on the
+hip, a book or the weapon, and every pose sentence says where ("right hand on her hip"). One gesture before the blow, at
+most one after. No snap, clap, toss from hand to hand or small waves to fill time. The mood comes from the
+head (a tilt, a bored glance), the eyes, a slow shift of weight, hips, cloth, and the smile. Wild heroes may use both arms.
+Limits per temper: [timing](../animate-moves/references/timing.md), "Calm body". `form` prints the `Arms:` line and says what to drop.
 
 ### Patterns, in frames per beat (untested in our game)
 

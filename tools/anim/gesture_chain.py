@@ -172,6 +172,9 @@ def arm(side, beats, all_acts, sec, end, size, after_cast, body=None, lower=None
     if first is not None and strikes(own[first]) and all(b["verb"] in ("gather", "wait") for b in beats[:first] if sec(b["b"]) > 0):
         out.reach(0, own[first], "wait")
         free = False
+    elif first == 0 and touches(known(own[0]), "follow") and side not in gw.leads(beats[0]) and beats[0]["verb"] != "gesture":
+        out.reach(0, own[0], "follow")    # the hand that only rests (on the hip) is there from the first picture
+        free = False
     elif after_cast:
         out.add(0, LIB["cast"]["follow"], None, "hit")
     else:
@@ -212,9 +215,10 @@ def arm(side, beats, all_acts, sec, end, size, after_cast, body=None, lower=None
                 t += C["swing_frames"] / F
             free, floats = False, None
         elif name == "rest" and not free and not (b["verb"] in ("gather", "wait") and any(known(x) for x in own[i + 1:i + 2])):
+            down = max(arrive, C["slow_arrive"] * (z - a)) if "slow" in b["pose"].lower() else arrive
             out.wait_until(a)
-            out.add(a + arrive, hold, "inout", "free")
-            out.shapes.append((a + arrive, "relaxed"))
+            out.add(a + down, hold, "inout", "free")
+            out.shapes.append((a + down, "relaxed"))
             free, floats = True, None
         elif b["verb"] in ("gather", "wait") and any(strikes(n) for n in own[i + 1:i + 3]):
             following = next(n for n in own[i + 1:] if known(n))

@@ -176,6 +176,8 @@ def check(text, search=False):
         froze = {int(c[0]): int(c[6]) if c[6] != '-' else (0, 6, 12, 20, 16)[LEVEL.index(c[5])] for c in rows['C']}
         for level, text in reading.problems(head['KIND'], rows, froze, KIND[head['KIND']][1]): out.append(level + ' ' + text)
         out.append(reading.pace(rows, froze))
+        import calm      # here, not at the top: calm needs find_clip, which reads the gestures
+        out += [(level + ' ' + text).strip() for level, text in calm.problems(head, rows)]
     if len(head.get('MUST_READ_AS', '').split(';')) > 3: bad('MUST_READ_AS: 3 things at most')
     out.append(f'{total} frames = {total / 60:.2f} s with {freeze} frozen, {len(A)} hero beats, {len(E)} enemy beats, {len(hitf)} hits')
     return out

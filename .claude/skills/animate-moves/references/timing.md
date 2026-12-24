@@ -46,6 +46,27 @@ of 20 clips); its first hit comes after 33 frames. **Our choice:** each number i
 hit is shorter than in Star Rail, because the owner's moves are shorter. They live in
 `tools/anim/move_limits.json`, "reading".
 
+## Calm body: how much the arms may do
+
+Arms that never rest look nervous. `form` counts them and prints `Arms: 1 action (relaxed hero, at most 3), right
+hand rests on the hip 100%`. One action is getting ready, the blow and its follow-through together.
+
+| Temper | Arm actions, at most | One arm rests, at least | One hand travels, at most (hip heights) | Also |
+|---|---|---|---|---|
+| relaxed | 3 | 90% | 2.5 | one hand acts, the other only rests; one gesture before the blow, one after; no small waves |
+| cool | 3 | 50% | 3.5 | no small waves |
+| playful | 4 | 40% | 4.5 | |
+| fierce | 6 | 0% | 5 | |
+| frantic | 9 | 0% | 7 | |
+
+- The most, not the goal: one action is best for a relaxed hero. A heavy gets 1 action, 1 use of both hands and 1 hip
+  height more, and 50% less rest.
+- The temper: the hero's own (`heroes` in the numbers file, Alice is relaxed), else the first that fits `FEEL`.
+- An arm rests on the hip, a book, a weapon, or hangs loose. Say it in the pose sentence.
+- **Measured** on 28 Star Rail clips: calm casters move one hand 1.2 to 2.1 hip heights in 1 to 3 strokes and keep the other still
+  80% of the time; a playful one up to 6.2, fierce ones up to 5.0. **Our choice:** the table, rounded from those;
+  frantic is a guess. Numbers: `tools/anim/move_limits.json`, "calm".
+
 ## Attacks (usual frames; our choice, to fit the table above)
 
 | Move | getting ready | wait | strike | follow | hold | way home | whole move |
