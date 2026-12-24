@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="UltimateTakeover" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/ultimate_takeover.gd" id="1_ut"]
+[ext_resource type="Resource" path="res://content/lighting/gintoki_ultimate.tres" id="2_dark"]
+
+[resource]
+script = ExtResource("1_ut")
+id = &"gintoki_ultimate_takeover"
+lighting = ExtResource("2_dark")
+spot_color = Color(1, 0.96, 0.92, 1)
+spot_energy = 0.0
+spot_height = 4.5
+spot_radius = 1.1
+beam_color = Color(1, 0.6, 0.2, 0)
+beam_top_radius = 0.25
+pool_color = Color(0.8, 0.1, 0.08, 0)
+pool_soft_start = 0.45
+beam_top_strength = 0.35
+land_delay = 0.18
+land_seconds = 0.16
+fade_seconds = 0.35
+front_light_color = Color(1, 0.97, 0.94, 1)
+front_light_energy = 2.7
+front_light_at = Vector3(0.4, 1.8, 2.8)
+back_light_color = Color(1, 0.5, 0.2, 1)
+back_light_energy = 0.0
+back_light_at = Vector3(-1, 2.6, -1.8)
+lamps_aim_height = 1.4
+wipe_color = Color(0.02, 0.02, 0.035, 1)
+wipe_edge_color = Color(1, 0.72, 0.28, 1)
+wipe_seconds = 0.38
+wipe_width = 0.9
+wipe_edge_width = 0.025
+wipe_slant = 0.3
+short_seconds = 2.0
+skip_rate = 12.0
+target_slow_factor = 1.0

@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" path="res://assets/characters/gintoki/gintoki_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/gintoki_basic.tres" id="tl_basic"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/gintoki_heavy.tres" id="tl_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/gintoki_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Resource" path="res://content/presentation/gintoki_ultimate_takeover.tres" id="ult_takeover"]
 
 [resource]
 script = ExtResource("script")
@@ -24,17 +26,21 @@ moments = {
 move_anims = {
 &"gintoki_basic": [&"custom/Gintoki_Basic_OneCut"],
 &"gintoki_light": [&"custom/Gintoki_Light"],
-&"gintoki_heavy": [&"custom/Gintoki_Heavy_KickAndSend"]
+&"gintoki_heavy": [&"custom/Gintoki_Heavy_KickAndSend"],
+&"gintoki_ultimate": [&"custom/Gintoki_Ultimate_WhiteDemon"]
 }
 timelines = {
 &"gintoki_basic": ExtResource("tl_basic"),
-&"gintoki_heavy": ExtResource("tl_heavy")
+&"gintoki_heavy": ExtResource("tl_heavy"),
+&"gintoki_ultimate": ExtResource("tl_ultimate")
 }
 move_hit_sounds = {
 &"gintoki_basic": &"hit_heavy",
-&"gintoki_heavy": &"hit_heavy"
+&"gintoki_heavy": &"hit_heavy",
+&"gintoki_ultimate": &"mydei_ult_quake"
 }
 move_swing_sounds = {
 &"gintoki_basic": &"swing",
 &"gintoki_heavy": &"swing_heavy"
 }
+ultimate_takeover = ExtResource("ult_takeover")

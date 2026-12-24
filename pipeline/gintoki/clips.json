@@ -907,6 +907,19 @@
       "source_animation": "Ani_Skill01",
       "source_file": "pipeline/gintoki/work/shared/aml_minion02__Ani_Skill01.glb"
     },
+    "Shared_aml_minion02_Ani_Skill02": {
+      "imported": "2026-12-24",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill02",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/shared/aml_minion02__Ani_Skill02.glb\" --name Shared_aml_minion02_Ani_Skill02 --library imported --anim Ani_Skill02 --fingers --fit-body",
+      "source_animation": "Ani_Skill02",
+      "source_file": "pipeline/gintoki/work/shared/aml_minion02__Ani_Skill02.glb"
+    },
     "Shared_aml_minion02_Ani_Skill03": {
       "imported": "2026-12-24",
       "library": "imported",
@@ -1023,6 +1036,20 @@
       },
       "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/ual2/UAL2_Standard.glb\" --name Shared_ual2_Melee_Hook --library imported --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Melee_Hook --fingers --fit-body",
       "source_animation": "Melee_Hook",
+      "source_file": "assets/animations/ual2/UAL2_Standard.glb"
+    },
+    "Shared_ual2_Sword_Regular_Combo": {
+      "imported": "2026-12-24",
+      "library": "imported",
+      "options": {
+        "anim": "Sword_Regular_Combo",
+        "bonemap": "res://tools/anim/bonemaps/ue_mannequin.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"assets/animations/ual2/UAL2_Standard.glb\" --name Shared_ual2_Sword_Regular_Combo --library imported --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Sword_Regular_Combo --fingers --fit-body",
+      "source_animation": "Sword_Regular_Combo",
       "source_file": "assets/animations/ual2/UAL2_Standard.glb"
     },
     "Stock_Block": {
