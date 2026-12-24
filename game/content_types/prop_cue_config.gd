@@ -50,6 +50,8 @@ const SCENES := "res://content/presentation/props"
 @export_group("With an effect")
 ## A ready-made projectile whose flight overlaps the thing's flight rides on the thing: this many metres behind it.
 @export var fx_behind: float
+## What gathered around a thing in the hands shrinks away within these seconds once the thing leaves them.
+@export var fx_leave_seconds: float
 ## The layers of such an effect that draw a body of its own: left out, because the thing is the body.
 @export var fx_body_layers: Array[StringName] = []
 @export_group("Limits")
@@ -89,6 +91,8 @@ func validate() -> PackedStringArray:
 		out.append("prop cues: the rattle must not be negative, rattle_rate and size_curve must be above 0")
 	if late_frames < 0 or max_size <= 0.0 or max_frames <= 0:
 		out.append("prop cues: late_frames must not be negative, max_size and max_frames must be above 0")
+	if fx_leave_seconds < 0.0:
+		out.append("prop cues: fx_leave_seconds must not be negative")
 	if fx_behind < 0.0:
 		out.append("prop cues: fx_behind must not be negative")
 	return out

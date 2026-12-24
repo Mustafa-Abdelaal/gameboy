@@ -26,6 +26,7 @@ static func validate(resources: Array) -> PackedStringArray:
 	var rig := _find_camera_rig(resources)
 	var body_cues := _find_body_cues(resources)
 	var prop_cues := _find_prop_cues(resources)
+	var stage_cues := _find_stage_cues(resources)
 	_check_duplicate_ids(resources, problems)
 	_check_presentation_sounds(resources, problems)
 	_check_subtitles(resources, problems)
@@ -94,6 +95,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			problems.append_array(res.validate())
 		elif res is BodyCueConfig:
 			problems.append_array(res.validate())
+		elif res is StageCueConfig:
+			problems.append_array(res.validate())
 		elif res is MoveTimeline:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
@@ -103,6 +106,7 @@ static func validate(resources: Array) -> PackedStringArray:
 				_check_schedule_cue(res, cue, problems)
 				_check_body_cue(res, cue, body_cues, problems)
 				_check_prop_cue(res, cue, prop_cues, problems)
+				_check_stage_cue(res, cue, stage_cues, problems)
 			for w in res.warnings():
 				warnings.append("%s: %s" % [_label(res), w])
 		elif res is FxSchedule:
@@ -171,6 +175,23 @@ static func _find_prop_cues(resources: Array) -> PropCueConfig:
 		if res is BattlePresentationConfig and res.prop_cues != null:
 			return res.prop_cues
 	return null
+
+
+static func _find_stage_cues(resources: Array) -> StageCueConfig:
+	for res in resources:
+		if res is StageCueConfig:
+			return res
+		if res is BattlePresentationConfig and res.stage_cues != null:
+			return res.stage_cues
+	return null
+
+
+## An impact, light, dim or gust cue must stay inside the limits of stage_cues.tres.
+static func _check_stage_cue(timeline: MoveTimeline, cue: TimelineCue, limits: StageCueConfig, problems: PackedStringArray) -> void:
+	if limits == null or cue == null:
+		return
+	for problem in limits.cue_problems(cue):
+		problems.append("%s: %s" % [_label(timeline), problem])
 
 
 ## A prop cue must stay inside the limits of prop_cues.tres.
@@ -1047,6 +1068,8 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		problems.append("%s: feedback (the hit-stop library) is missing" % _label(p))
 	if p.prop_cues == null:
 		problems.append("%s: prop_cues (how the things of prop cues are held and fly) is missing" % _label(p))
+	if p.stage_cues == null:
+		problems.append("%s: stage_cues (limits and looks of the impact, light, dim and gust cues) is missing" % _label(p))
 	if p.body_cues == null:
 		problems.append("%s: body_cues (limits of the path, speed, react and finisher cues) is missing" % _label(p))
 	if p.autoplay_time_scale < 1:

@@ -12,8 +12,27 @@
   },
   "groups": [
     {
+      "name": "back skirt",
+      "roots": "^Bone_SkirtC01_[LR]$",
+      "stiffness": 0.6,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.026,
+      "length": 0.13,
+      "direction": "+x"
+    },
+    {
+      "name": "front panel",
+      "roots": "^Bone_SkirtA01_[LR]$",
+      "stiffness": 2.5,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.026,
+      "length": 0.18
+    },
+    {
       "name": "skirt",
-      "roots": "^(Bone_SkirtD01_L|Bone_SkirtD01_R|Bone_SkirtA01_L|Bone_SkirtA01_R|Bone_SkirtB01_L|Bone_SkirtB01_R|Bone_RibbonB01_L|Bone_RibbonB01_R)$",
+      "roots": "^(Bone_SkirtD01_L|Bone_SkirtD01_R|Bone_SkirtB01_L|Bone_SkirtB01_R|Bone_RibbonB01_L|Bone_RibbonB01_R)$",
       "stiffness": 0.6,
       "drag": 0.4,
       "gravity": 0.3,
@@ -34,6 +53,36 @@
       "drag": 0.4,
       "gravity": 0.3,
       "radius": 0.0136
+    },
+    {
+      "name": "sleeves",
+      "roots": "^Bone_Sleeve(Back|Dn|Front|Up)01_[LR]$",
+      "stiffness": 0.8,
+      "drag": 0.4,
+      "gravity": 0.25,
+      "radius": 0.012,
+      "length": 0.18,
+      "direction": "+x"
+    },
+    {
+      "name": "hat ears",
+      "roots": "^Bone_HatA01_R$",
+      "stiffness": 1.6,
+      "drag": 0.4,
+      "gravity": 0,
+      "radius": 0.01,
+      "length": 0.12,
+      "direction": "+x"
+    },
+    {
+      "name": "hat charm",
+      "roots": "^Bone_HatDecor01_R$",
+      "stiffness": 0.6,
+      "drag": 0.3,
+      "gravity": 0.4,
+      "radius": 0.01,
+      "length": 0.1,
+      "direction": "+x"
     }
   ],
   "colliders": [
@@ -45,6 +94,16 @@
         0.0,
         0.0655,
         0.0
+      ]
+    },
+    {
+      "bone": "Hips",
+      "radius": 0.0926,
+      "height": 0.37,
+      "offset": [
+        0.0,
+        0.0655,
+        0.028
       ]
     },
     {
@@ -105,6 +164,26 @@
         0.0,
         0.132,
         0.0395
+      ]
+    },
+    {
+      "bone": "LeftLowerArm",
+      "radius": 0.035,
+      "height": 0.25,
+      "offset": [
+        0.0,
+        0.12,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightLowerArm",
+      "radius": 0.035,
+      "height": 0.25,
+      "offset": [
+        0.0,
+        0.12,
+        0.0
       ]
     }
   ]

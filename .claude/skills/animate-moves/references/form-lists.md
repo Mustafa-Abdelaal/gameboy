@@ -72,7 +72,10 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
 
 - `ready`, `settle`, `home`: leave it empty. `plan` always plays the hero's idle and ignores the field.
 - `vanish`: empty. Hiding the hero is game code.
-- Other verbs: a clip name, or `recipe` (hand-written poses), or empty so `find` chooses. "her idle" means nothing.
+- Other verbs: a clip name, or `recipe` (poses from the gesture library), or empty so `find` chooses. A field with
+  the word `recipe` in it is a recipe, also when it names a clip. "her idle" means nothing.
+- A recipe beat needs a gesture word in its pose sentence, for each hand that acts: [gestures](gestures.md).
+  `form` prints which one it read, or `FAIL` with the two nearest.
 
 ## Words with no form word
 
@@ -81,8 +84,24 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
 | bounce | "a small bounce back" in the `strike` or `follow` pose sentence | yes, the body |
 | turns away | "turned a little away" in the pose sentence | yes, a small turn only; no back to the enemy |
 | snaps fingers | "snaps her fingers"; `H` rows `pinch`, then `flick` (there is no `snap` hand) | yes |
-| claps | a `gesture` row with `both_hands` | no: tell the owner a clap pose is missing |
+| claps, waves, shrugs, bows... | a `gesture` row with that word ([gestures](gestures.md) has all) | yes |
 | spins it on a finger | `P` state `spin` on `R_hand`, `H` shape `point` | no: the spinning is game code |
+
+**Words `wire` turns into battle cues** (it prints what it wrote, and `NOT IN THE GAME YET` for a row it cannot):
+
+| Row | Write | The battle shows |
+|---|---|---|
+| `C` effect | `IMPACT_DRAWING`, with a freeze above 0 | the black and white drawing for the whole freeze, on the main hit only; blast, shake and light wait for it |
+| `C` sound | "silent", with a drawing | the boom comes after the freeze |
+| `W` | a colour of the effects + "light" or "glow" | that light on the floor and the bodies around the enemy ("her hand": around the hero), fading out |
+| `W` | "dim", "darker", or "night", "black" for more | the arena goes darker, and comes back by the last frame |
+| `D` | "pushed back", "blown", "blast", "gust" | wind on hair and cloth, away from the enemy |
+| `D` | "swing", "settle", "sway" | one soft swing |
+| `D` | "lift", "float", "updraft" | wind from below |
+| `D` | "trails", "follows" | nothing to write: the springs do it |
+| `E` | `brace` | leans away before the hit and flows into the hit |
+
+"weak", "soft" or "strong", "bright" in a `W` or `D` row changes how much. At least 4 frames of light, 8 in the form.
 
 ## Hero verbs: allowed frames and the speed word each needs
 

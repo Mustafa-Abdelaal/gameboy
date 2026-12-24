@@ -1896,12 +1896,24 @@ func _impact_frame(ev: BattleEvent) -> void:
 		FlashLimiter.keep_room(false)
 
 
+## The impact frame an `impact` cue asks for: `seconds` long, on a normal move's main hit. False when it may not show.
+func show_impact_cue(ev: BattleEvent, seconds: float) -> bool:
+	if fx.fast or config.feedback == null or not views.has(ev.target.key):
+		return false
+	var at := _camera.unproject_position((views[ev.target.key] as CombatantView).chest_position())
+	return _impact.play(config.feedback, views.values(), at / get_viewport().get_visible_rect().size, false, seconds)
+
+
+func is_impact_showing() -> bool:
+	return _impact.is_showing()
+
+
 ## True when this landed hit asks for an impact frame: a crit, a kill or the last hit of an ultimate
 ## (FeedbackLibrary.wants_impact). Inside an ultimate only its last hit asks, so an early crit or kill can't
 ## take the moment from it. Never while autoplaying fast. Such a hit has no screen flash of its own, not even
-## when the impact frame is refused.
+## when the impact frame is refused. A move with an `impact` cue has its one drawing there, so no hit of it asks.
 func _wants_impact(ev: BattleEvent) -> bool:
-	if fx.fast or config.feedback == null or not views.has(ev.target.key):
+	if fx.fast or config.feedback == null or not views.has(ev.target.key) or _cues.has_impact_cue(ev):
 		return false
 	var finisher := _is_finisher(ev)
 	if not finisher and ev.move != null and ev.move.kind == MoveData.Kind.ULTIMATE:
@@ -2064,13 +2076,14 @@ func _hit_effects(ev: BattleEvent, marked := false) -> void:
 
 ## Hit-stop: holds the attacker's and the target's bodies for the length of this hit's tier
 ## (FeedbackLibrary has the tiers and frames). Skipped while autoplaying fast.
-## `forced_tier` (a FeedbackLibrary.Tier, -1 = none) is a timeline cue's own tier instead of the hit's.
-func _hit_stop(ev: BattleEvent, move: MoveData, forced_tier := -1) -> void:
+## `forced_tier` (a FeedbackLibrary.Tier, -1 = none) is a timeline cue's own tier instead of the hit's,
+## `forced_seconds` (0 = none) its own length instead of the tier's.
+func _hit_stop(ev: BattleEvent, move: MoveData, forced_tier := -1, forced_seconds := 0.0) -> void:
 	if fx.fast or config.feedback == null:
 		return
 	var lib := config.feedback
 	var tier: FeedbackLibrary.Tier = _hit_tier(ev, move) if forced_tier < 0 else forced_tier
-	var seconds := lib.hitstop_seconds(tier)
+	var seconds := forced_seconds if forced_seconds > 0.0 else lib.hitstop_seconds(tier)
 	views[ev.source.key].freeze_body(seconds)
 	var target_view: CombatantView = views[ev.target.key]
 	target_view.freeze_body(seconds)

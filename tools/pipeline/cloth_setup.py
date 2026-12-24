@@ -10,6 +10,8 @@ first bone, shared settings, body colliders) and the bone names of assets/charac
   2. Puts "exclude_prefixes" into pipeline/<id>/manifest.json as exclude_bones, so the clips stop keying
      those bones (baked physics pops live in the keys). Re-import the clips afterwards: it prints the command.
   3. Links the resource as skirt_physics in content/skins/<id>_default.tres (skipped with --no-skin or if set).
+A group with its own "length" (metres, how far the cloth reaches past the last bone) and "direction" (the way it hangs
+from that bone: from_parent, +x, -x, ...) may hold single loose bones too, like the panels of a sleeve.
 A chain is the first bone plus its children named with the next number (_00_ -> _01_ -> ...). Safe to re-run.
 Stdlib only.
 """
@@ -77,8 +79,9 @@ def write_tres(path, shared, chains, colliders):
              "[resource]", 'script = ExtResource("s")']
     rows = []
     for c in chains:
-        rows.append('{\n"drag": %g, "end": &"%s", "gravity": %g, "radius": %g, "root": &"%s", "stiffness": %g\n}'
-                    % (c["drag"], c["end"], c["gravity"], c["radius"], c["root"], c["stiffness"]))
+        own = ('"direction": &"%s", ' % c["direction"] if c.get("direction") else "", '"length": %g, ' % c["length"] if c.get("length") else "")
+        rows.append('{\n%s"drag": %g, "end": &"%s", "gravity": %g, %s"radius": %g, "root": &"%s", "stiffness": %g\n}'
+                    % (own[0], c["drag"], c["end"], c["gravity"], own[1], c["radius"], c["root"], c["stiffness"]))
     lines.append("chains = Array[Dictionary]([%s])" % ", ".join(rows))
     lines.append("gravity_direction = " + vec(shared.get("gravity_direction", [0, -1, 0])))
     lines.append("end_bone_length = %g" % shared.get("end_bone_length", 0.0))
@@ -126,12 +129,13 @@ def main():
             if not rx.match(n) or n in seen:
                 continue
             chain = follow(n, nameset, parents)
-            if len(chain) < 2:
-                print("cloth_setup: skipped %s (a chain needs two or more bones)" % n)
+            if len(chain) < 2 and not g.get("length"):
+                print("cloth_setup: skipped %s (a chain needs two or more bones, or a 'length' in its group)" % n)
                 continue
             seen.update(chain)
             chains.append({"root": chain[0], "end": chain[-1], "stiffness": g["stiffness"], "drag": g["drag"],
-                           "gravity": g["gravity"], "radius": g["radius"], "bones": chain})
+                           "gravity": g["gravity"], "radius": g["radius"], "bones": chain,
+                           "length": g.get("length"), "direction": g.get("direction")})
             found += 1
         print("cloth_setup: group %s: %d chains" % (g["name"], found))
         if found == 0:

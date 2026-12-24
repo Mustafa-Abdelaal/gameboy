@@ -67,6 +67,7 @@ impact_line_start_spread = 0.3
 impact_line_width = 0.06
 impact_line_width_spread = 0.55
 impact_line_fade = 0.08
+impact_line_travel = 0.7
 flash_min_gap = 0.34
 flash_repeat_strength = 0.3
 flash_off_strength = 0.2

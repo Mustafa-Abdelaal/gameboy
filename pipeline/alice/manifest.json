@@ -133,6 +133,8 @@
   "drop_nodes": [],
   "turn_y_degrees": 0,
   "exclude_bones": [
+    "Bone_SkirtC01_L",
+    "Bone_SkirtC01_R",
     "Bone_SkirtD01_L",
     "Bone_SkirtD02_L",
     "Bone_SkirtD03_L",
@@ -193,7 +195,19 @@
     "Bone_HairJ06_L",
     "Bone_HairL01_L",
     "Bone_HairL02_L",
-    "Bone_HairL03_L"
+    "Bone_HairL03_L",
+    "Bone_SleeveBack01_L",
+    "Bone_SleeveDn01_L",
+    "Bone_SleeveFront01_L",
+    "Bone_SleeveUp01_L",
+    "Bone_SleeveBack01_R",
+    "Bone_SleeveDn01_R",
+    "Bone_SleeveFront01_R",
+    "Bone_SleeveUp01_R",
+    "Bone_HatA01_R",
+    "Bone_HatA02_R",
+    "Bone_HatDecor01_R",
+    "Bone_HatDecor02_R"
   ],
   "genshin_toon": {
     "prefix": "Avatar_Lady_Undefined_Alice_Tex_",

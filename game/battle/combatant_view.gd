@@ -82,6 +82,10 @@ var _shake_offset := Vector3.ZERO  # the jitter now, view space
 var _knock := Vector3.ZERO  # the push-back now, view space
 var _squash := 0.0  # the squash now (0 = none)
 var _react_tweens: Array[Tween] = []
+var _gusts: Array[Dictionary] = []  # wind of gust cues on the cloth: {force, seconds, rise, t}
+var _brace := 0.0  # how far the body leans away from a coming blow, 0 to 1
+var _brace_axis := Vector3.RIGHT
+var _brace_tween: Tween
 # What a timeline's path, hide and react cues do to the body. All of it is undone by end_body_cues().
 var _path: BodyPath  # the way the body is on, or null
 var _path_id := 0  # counts the paths, so whoever waits for one knows when another took over
@@ -275,16 +279,16 @@ func _add_skirt_physics(model: Node3D) -> void:
 			continue
 		sim.set_root_bone_name(i, c["root"])
 		sim.set_end_bone_name(i, c["end"])
-		sim.set_extend_end_bone(i, data.end_bone_length > 0.0)
-		if data.end_bone_length > 0.0:
-			sim.set_end_bone_length(i, data.end_bone_length)
+		sim.set_extend_end_bone(i, data.tip_length(c) > 0.0)
+		if data.tip_length(c) > 0.0:
+			sim.set_end_bone_length(i, data.tip_length(c))
 		sim.set_radius(i, c["radius"])
 		sim.set_stiffness(i, c["stiffness"])
 		sim.set_drag(i, c["drag"])
 		sim.set_gravity(i, c["gravity"])
 		sim.set_gravity_direction(i, data.gravity_direction)
-		if data.end_bone_length > 0.0:
-			sim.set_end_bone_direction(i, SkirtPhysicsData.DIRECTIONS.get(data.end_bone_direction, SpringBoneSimulator3D.BONE_DIRECTION_FROM_PARENT))
+		if data.tip_length(c) > 0.0:
+			sim.set_end_bone_direction(i, SkirtPhysicsData.DIRECTIONS.get(data.tip_direction(c), SpringBoneSimulator3D.BONE_DIRECTION_FROM_PARENT))
 		if data.center == &"character":
 			# Swing relative to the model, so a dash of the whole body does not whip the cloth.
 			sim.set_center_from(i, SpringBoneSimulator3D.CENTER_FROM_NODE)
@@ -1097,9 +1101,40 @@ func _advance_wind(step: float) -> void:
 	if _cloth_sim == null or _skin == null or _skin.skirt_physics == null:
 		return
 	var data := _skin.skirt_physics
+	if data.wind_sway_hz <= 0.0 and _gusts.is_empty():
+		return
+	var wind := data.wind
 	if data.wind_sway_hz > 0.0:
 		_cloth_time += step
-		_cloth_sim.external_force = data.wind * sin(TAU * data.wind_sway_hz * _cloth_time)
+		wind *= sin(TAU * data.wind_sway_hz * _cloth_time)
+	var to_cloth := (_cloth_sim.get_parent() as Node3D).global_basis.orthonormalized().inverse()  # the springs read a push in the skeleton's space
+	for gust_now in _gusts:
+		gust_now["t"] += step / gust_now["seconds"]
+		wind += to_cloth * gust_now["force"] * gust_share(gust_now["t"], gust_now["rise"])
+	_gusts = _gusts.filter(func(g: Dictionary) -> bool: return g["t"] < 1.0)
+	_cloth_sim.external_force = wind
+
+
+## A gust cue: `force` (world direction and strength) pushes the cloth and hair for `seconds`, on this fighter's own
+## clock. It swells over the share `rise` of its time and then calms down; the springs do the swinging after it.
+func gust(force: Vector3, seconds: float, rise: float) -> void:
+	if _cloth_sim != null and seconds > 0.0:
+		_gusts.append({"force": force, "seconds": seconds, "rise": rise, "t": 0.0})
+
+
+## How strong a gust blows at the share `t` of its time.
+static func gust_share(t: float, rise: float) -> float:
+	if t >= 1.0:
+		return 0.0
+	return smoothstep(0.0, rise, t) if t < rise else 1.0 - smoothstep(rise, 1.0, t)
+
+
+func _end_gusts() -> void:
+	if _gusts.is_empty():
+		return
+	_gusts.clear()
+	if _cloth_sim != null and _skin.skirt_physics.wind_sway_hz <= 0.0:
+		_cloth_sim.external_force = _skin.skirt_physics.wind
 
 
 ## This fighter's own time factor: 1 normal, 0.2 slowed (a later slow cue), 0 stopped. It slows
@@ -1144,6 +1179,7 @@ func _end_freeze() -> void:
 func react(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, freeze_seconds: float) -> void:
 	if lib == null or not is_inside_tree():
 		return
+	_end_brace()
 	var flat := Vector3(blow_dir.x, 0.0, blow_dir.z)
 	if flat.length_squared() < 0.000001:  # tune-ok
 		flat = global_transform.basis.x
@@ -1195,12 +1231,16 @@ func _set_knock(value: Vector3) -> void:
 	_apply_reaction()
 
 
-## Writes the reaction node: position = push-back + jitter, scale = squash with the volume roughly held.
+## Writes the reaction node: position = push-back + jitter, scale = squash with the volume roughly held, turned
+## around the feet while the body braces.
 func _apply_reaction() -> void:
 	if _reaction == null:
 		return
-	_reaction.position = _knock + _shake_offset + _path_local()
-	_reaction.scale = Vector3(1.0 + _squash * 0.5, 1.0 - _squash, 1.0 + _squash * 0.5)  # tune-ok
+	var squash := _squash + _brace * _config.body_cues.brace_sink if _brace > 0.0 else _squash
+	var form := Basis.from_scale(Vector3(1.0 + squash * 0.5, 1.0 - squash, 1.0 + squash * 0.5))  # tune-ok
+	if _brace > 0.0:
+		form = Basis(_brace_axis, _brace * deg_to_rad(_config.body_cues.brace_lean_degrees)) * form
+	_reaction.transform = Transform3D(form, _knock + _shake_offset + _path_local())
 
 
 ## Drops any reaction at once (a teleport or a new battle position).
@@ -1209,6 +1249,9 @@ func _reset_reaction() -> void:
 		if t.is_valid():
 			t.kill()
 	_react_tweens.clear()
+	if _brace_tween != null:
+		_brace_tween.kill()
+	_brace = 0.0
 	_knock = Vector3.ZERO
 	_squash = 0.0
 	_shake_peak = 0.0
@@ -1340,8 +1383,11 @@ func release_face() -> void:
 ## knockdown is held, drifting on slowly, until get_up. In the air light and heavy kick the launch clip again.
 ## A body in a real stagger only flinches, and a boss keeps its wind-up. Returns the skin moment that played:
 ## not the first of its list = a stand-in, empty = the plain hit clip or nothing.
-func play_reaction(reaction: StringName) -> StringName:
+## `from` is the world direction the blow comes from (zero = the front), for `brace`.
+func play_reaction(reaction: StringName, from := Vector3.ZERO) -> StringName:
 	var data := _config.body_cues
+	if reaction == &"brace":
+		return _start_brace(from)
 	var getting_up := reaction == &"get_up"
 	if _anim == null or data == null:
 		if not getting_up:
@@ -1384,6 +1430,45 @@ func play_reaction(reaction: StringName) -> StringName:
 	return moment
 
 
+## Just before a blow: the skin's own clip for it, or without one the body leans away and sinks into its knees. The
+## blow (react) lets go of the lean, so it flows into the hit; when none comes it straightens up by itself. A body
+## that is down, staggered or winding up does not brace.
+func _start_brace(from: Vector3) -> StringName:
+	var data := _config.body_cues
+	if data == null or _defeated or _stagger_loop != &"" or _charge_loop != &"" or _cue_held != &"" or not is_inside_tree():
+		return &"brace"
+	var clip := moment_clip(&"brace")
+	if clip != &"" and _anim != null:
+		_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
+		_play_clip(clip, &"hit")
+		return &"brace"
+	var toward := Vector3(from.x, 0.0, from.z)
+	if toward.is_zero_approx():
+		toward = _facing()
+	_brace_axis = (global_transform.basis.inverse() * Vector3.UP.cross(-toward.normalized())).normalized()
+	_tween_brace(1.0, data.brace_in_seconds)
+	_brace_tween.tween_interval(data.brace_hold_seconds)
+	_brace_tween.tween_method(_set_brace, 1.0, 0.0, data.brace_out_seconds)
+	return &"brace"
+
+
+func _end_brace() -> void:
+	if _brace > 0.0 or (_brace_tween != null and _brace_tween.is_valid()):
+		_tween_brace(0.0, _config.body_cues.brace_out_seconds)
+
+
+func _tween_brace(to: float, seconds: float) -> void:
+	if _brace_tween != null:
+		_brace_tween.kill()
+	_brace_tween = _track_move(create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT))
+	_brace_tween.tween_method(_set_brace, _brace, to, seconds)
+
+
+func _set_brace(value: float) -> void:
+	_brace = value
+	_apply_reaction()
+
+
 ## True while a launch or knockdown from a react cue is held.
 func is_reaction_held() -> bool:
 	return _cue_held != &""
@@ -1418,6 +1503,8 @@ func _drop_reaction() -> void:
 ## to a body no cue touched.
 func end_body_cues() -> void:
 	release_face()
+	_end_gusts()
+	_end_brace()
 	_path = null
 	if _path_offset != Vector3.ZERO:
 		_set_path_offset(Vector3.ZERO)

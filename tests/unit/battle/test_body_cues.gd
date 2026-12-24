@@ -176,3 +176,69 @@ func test_a_real_stagger_is_left_alone() -> void:
 	assert_bool(_view.is_reaction_held()).is_false()
 	_view.end_body_cues()
 	assert_str(String(_view._held_loop())).is_equal(String(down))
+
+
+# --- The brace and the gust ------------------------------------------------------
+
+func _lean() -> Vector3:
+	return _view._reaction.global_transform.basis.y.normalized()
+
+
+## The lean runs in a tween on the scene's time: this moves it on by hand.
+func _brace_for(seconds: float) -> void:
+	_view._brace_tween.custom_step(seconds)
+
+
+func test_a_brace_leans_away_from_the_blow_and_the_hit_lets_go_of_it() -> void:
+	_view.play_reaction(&"brace", Vector3.LEFT)
+	_brace_for(0.25)
+	assert_float(_lean().x).is_greater(0.1)  # the blow comes from the left: the head goes right
+	assert_float(absf(_lean().z)).is_less(0.01)
+	var before := _lean().x
+	_view.react((load(CONFIG_PATH) as BattlePresentationConfig).feedback, 0, Vector3.RIGHT, 0.0)
+	_brace_for(STEP)
+	assert_float(absf(_lean().x - before)).is_less(0.05)  # it flows, no jump
+	_brace_for(1.0)
+	assert_vector(_lean()).is_equal_approx(Vector3.UP, Vector3.ONE * NEAR)
+
+
+func test_a_brace_nobody_hits_straightens_up_by_itself() -> void:
+	_view.play_reaction(&"brace", Vector3.LEFT)
+	_brace_for(3.0)
+	assert_vector(_lean()).is_equal_approx(Vector3.UP, Vector3.ONE * NEAR)
+	_view.play_reaction(&"brace", Vector3.LEFT)
+	_brace_for(0.25)
+	_view.end_body_cues()
+	_brace_for(1.0)
+	assert_vector(_lean()).is_equal_approx(Vector3.UP, Vector3.ONE * NEAR)
+
+
+## The push on the cloth as the world sees it (the springs read it in the skeleton's space).
+func _wind() -> Vector3:
+	return (_view._cloth_sim.get_parent() as Node3D).global_basis.orthonormalized() * _view._cloth_sim.external_force
+
+
+func test_a_gust_swells_calms_down_and_leaves_the_wind_as_it_was() -> void:
+	assert_object(_view._cloth_sim).is_not_null()
+	var calm := _wind()
+	_view.gust(Vector3.RIGHT * 5.0, 0.5, 0.2)
+	var most := 0.0
+	var last := calm.x
+	for i in 40:
+		_tick(1)
+		var now := _wind().x
+		assert_float(absf(now - last)).is_less(2.5)  # never a jump
+		last = now
+		most = maxf(most, now - calm.x)
+	assert_float(most).is_greater(4.0)
+	assert_array(_view._gusts).is_empty()
+	assert_vector(_wind()).is_equal_approx(calm, Vector3.ONE * NEAR)
+
+
+func test_a_hit_stop_holds_the_gust() -> void:
+	_view.gust(Vector3.RIGHT * 5.0, 0.5, 0.2)
+	_tick(3)
+	var there: Vector3 = _view._cloth_sim.external_force
+	_view.freeze_body(10.0)
+	_tick(20)
+	assert_vector(_view._cloth_sim.external_force).is_equal(there)

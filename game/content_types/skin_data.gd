@@ -115,14 +115,14 @@ extends Resource
 ## hit_right replace them (any tier) when the blow comes from that side of the unit. entrance,
 ## revive and victory can be looked up with moment_clip() but nothing plays them yet.
 ## defeat_heavy is the death clip when a heavy hit or an ultimate kills.
-## launch, knockdown, knockdown_loop and get_up are played by a timeline's `react` cues; body_cues.tres says which
+## brace, launch, knockdown, knockdown_loop and get_up are played by a timeline's `react` cues; body_cues.tres says which
 ## other moment stands in when a skin has none.
 const MOMENTS: Array[StringName] = [
 	&"entrance", &"ready", &"ready_loop", &"light_hit", &"heavy_hit",
 	&"hit_back", &"hit_left", &"hit_right",
 	&"stagger_start", &"stagger_loop", &"stagger_recover", &"revive", &"victory", &"defeat_heavy",
 	&"charge_start", &"charge_loop", &"phase_change",
-	&"launch", &"knockdown", &"knockdown_loop", &"get_up",
+	&"brace", &"launch", &"knockdown", &"knockdown_loop", &"get_up",
 ]
 
 

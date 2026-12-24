@@ -4,7 +4,9 @@ extends Resource
 ## pushed away from the legs by capsule colliders. Pure looks; used by SkinData.skirt_physics.
 
 ## One entry per chain, a Dictionary with keys: root (bone name), end (bone name),
-## stiffness, drag, gravity (floats), radius (joint size, meters).
+## stiffness, drag, gravity (floats), radius (joint size, meters). Optional: direction and length,
+## this chain's own end_bone_direction and end_bone_length. A single loose bone is a chain too (root = end),
+## and needs both: its direction is the way the cloth hangs from it.
 @export var chains: Array[Dictionary] = []
 ## Direction gravity pulls the skirt (in the bone's model space).
 @export var gravity_direction: Vector3 = Vector3(0, -1, 0)
@@ -49,6 +51,10 @@ func validate() -> Array[String]:
 				out.append("skirt physics: a chain has no '%s'" % key)
 		if c.get("stiffness", 0.0) < 0.0 or c.get("drag", 0.0) < 0.0 or c.get("drag", 0.0) > 1.0 or c.get("radius", 0.0) < 0.0:
 			out.append("skirt physics: chain %s has a stiffness, drag (0..1) or radius out of range" % c.get("root", "?"))
+		if not DIRECTIONS.has(c.get("direction", &"from_parent")) or tip_length(c) < 0.0:
+			out.append("skirt physics: chain %s has an unknown direction or a negative length" % c.get("root", "?"))
+		if c.get("root", "") == c.get("end", "") and tip_length(c) <= 0.0:
+			out.append("skirt physics: chain %s is one bone, so it needs a length above 0" % c.get("root", "?"))
 	if not DIRECTIONS.has(end_bone_direction):
 		out.append("skirt physics: end_bone_direction '%s' is not one of %s" % [end_bone_direction, DIRECTIONS.keys()])
 	if not CENTERS.has(center):
@@ -62,6 +68,14 @@ func validate() -> Array[String]:
 		if c.get("radius", 0.0) <= 0.0 or c.get("height", 0.0) <= 0.0:
 			out.append("skirt physics: collider %s needs a radius and height above 0" % c.get("bone", "?"))
 	return out
+
+
+func tip_direction(chain: Dictionary) -> StringName:
+	return chain.get("direction", end_bone_direction)
+
+
+func tip_length(chain: Dictionary) -> float:
+	return chain.get("length", end_bone_length)
 
 
 ## Bone names this data uses that `skeleton` does not have (empty = all there).

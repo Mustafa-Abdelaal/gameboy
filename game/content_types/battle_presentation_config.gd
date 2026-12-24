@@ -241,6 +241,9 @@ extends Resource
 ## How the things of a prop cue are held, fly and vanish: content/presentation/prop_cues.tres.
 @export var prop_cues: PropCueConfig
 
+## Limits and looks of the timeline cues impact, light, dim and gust: content/presentation/stage_cues.tres.
+@export var stage_cues: StageCueConfig
+
 ## The 2D HUD look (turn rail, cards, action bar, pips, target marks, banners): content/presentation/battle_hud.tres.
 @export var hud: HudConfig
 

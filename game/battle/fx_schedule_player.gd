@@ -22,6 +22,9 @@ var thing_spot := Callable()
 ## Where the thing in the attacker's hands is now: `func(actor) -> Variant` (Transform3D, null = none). What a ready-made
 ## effect would do in the hand happens around the thing instead (a charge gathers in the bomb, not in the wrist). Unset = none.
 var thing_held := Callable()
+## True while the ready-made effects of the blow have to wait (the impact drawing shows): `func() -> bool`. They then come
+## as much later. What starts before the blow, or flies to it, never waits. Unset = never.
+var held := Callable()
 ## How a projectile rides on a thing.
 var thing_config: PropCueConfig
 ## Ready-made effects look the same every time (the test bench).
@@ -30,6 +33,7 @@ var repeatable := false
 var _schedule: FxSchedule
 var _t := 0.0
 var _length := 0.0
+var _contact := 0.0  # the second of the blow
 var _waiting: Array[FxScheduleEntry] = []
 var _live: Array[Dictionary] = []  # {holder, anchor, local, end, on_skeleton, flight?}
 var _skeletons: Array[Skeleton3D] = []  # their poses move what BONE and WEAPON entries follow
@@ -61,6 +65,7 @@ func play(schedule: FxSchedule, actor: Node3D, target: Node3D, enemies: Array[No
 	_enemies = enemies.duplicate()
 	_camera = camera
 	_length = 0.0
+	_contact = contact_in
 	for e in schedule.entries:
 		if e != null and e.preset != &"":
 			e = _resolve(e, contact_in)
@@ -101,7 +106,17 @@ func _process(delta: float) -> void:
 		stop()
 		return
 	_t += delta
+	if _t > _contact and _is_held():
+		var waited := minf(delta, _t - _contact)
+		for e in _waiting:
+			if e.made.has("on_blow"):
+				e.start += waited
+		_length += waited
 	_advance()
+
+
+func _is_held() -> bool:
+	return held.is_valid() and held.call()
 
 
 func _advance() -> void:
@@ -112,7 +127,7 @@ func _advance() -> void:
 		else:
 			_place(_live[i])
 	for e: FxScheduleEntry in _waiting.duplicate():
-		if _t >= e.start:
+		if _t >= e.start and not (e.made.has("on_blow") and _is_held()):
 			_waiting.erase(e)
 			_spawn(e)
 	if _t >= _length:
@@ -127,6 +142,7 @@ func _spawn(e: FxScheduleEntry) -> void:
 			anchor = _turned.bind(anchor, e.face_enemies)
 		var item := {"holder": holder, "anchor": anchor, "local": Transform3D(Basis.from_scale(Vector3.ONE * e.scale), e.offset), "end": e.start + e.seconds, "on_skeleton": e.attach == FxScheduleEntry.Attach.BONE or e.attach == FxScheduleEntry.Attach.WEAPON}
 		if not e.made.is_empty():
+			item["in_hand"] = e.made.get("in_hand", false)
 			item["anchor"] = _toward_target.bind(_around_thing.bind(anchor, {}) if e.made.get("in_hand", false) else anchor)
 		if e.fly_seconds > 0.0 and is_instance_valid(_target):
 			_launch(item, e)
@@ -185,6 +201,8 @@ func _resolve(e: FxScheduleEntry, contact_in: float) -> FxScheduleEntry:
 		"count": weight.z,
 		"aim": NAN if e.direction == FxPicks.AUTO else float(picks.directions[e.direction]),
 	}
+	if preset.fly_frames == 0 and picks.offset_of(e.at, preset.lead_frames) >= 0.0:
+		out.made["on_blow"] = true
 	if rides:
 		out.made["rides"] = true
 		out.made["look"] = _without_body(preset.look)
@@ -414,11 +432,25 @@ func _place(item: Dictionary) -> void:
 		return
 	var at: Variant = (item["anchor"] as Callable).call()
 	if at == null:  # a gone anchor leaves the scene where it was
+		if item.get("in_hand", false):
+			_fade_in_place(item)
 		return
 	var placed := (at as Transform3D) * (item["local"] as Transform3D)
 	if item.has("beam_to"):
 		placed = _beam(placed.origin, item["beam_to"], (item["local"] as Transform3D).basis.get_scale().x)
 	(item["holder"] as Node3D).global_transform = placed
+
+
+## What gathered around a thing in the hands shrinks away once the thing has left them.
+func _fade_in_place(item: Dictionary) -> void:
+	var holder: Node3D = item["holder"]
+	var fade := thing_config.fx_leave_seconds if thing_config != null else 0.0
+	if not item.has("left_at"):
+		item["left_at"] = _t
+		item["left_size"] = holder.scale
+		item["end"] = minf(item["end"], _t + fade)
+	if fade > 0.0:
+		holder.scale = (item["left_size"] as Vector3) * maxf(1.0 - (_t - item["left_at"]) / fade, 0.01)  # not 0: a flat scale has no inverse  # tune-ok
 
 
 ## A beam's transform: it stands at `from`, its +Z turned to `to` and stretched to the distance.

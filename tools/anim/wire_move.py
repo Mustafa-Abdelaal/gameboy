@@ -35,8 +35,15 @@ HOME_FRAMES = 23    # timeline frames for the way back when the form leaves a bo
 HIT_GAP = 9         # frames between hits when the form has one hit and the old timeline says nothing
 BEAT_COLOURS = ("0.35, 0.5, 0.9", "0.2, 0.75, 0.85", "1, 0.95, 0.5", "0.95, 0.6, 0.2", "0.85, 0.3, 0.3", "0.35, 0.75, 0.4")
 
+# Words of a W row: a colour of fx_picks.tres plus "light", or these for a dimming -> share of the arena's light taken away.
+DIMS = ((r"\b(very dark|black|night)\b", 0.65), (r"\b(dim|dims|dimmed|dimming|dark|darker|darkens)\b", 0.45))
+STRENGTHS = ((r"\b(weak|soft|faint|slight)\b", 0.6), (r"\b(strong|hard|bright|big)\b", 1.4))
+# Words of a D row -> wind on the hero's cloth: (words, name, strength, most timeline frames). The springs do the swinging after it.
+GUSTS = ((r"pushed back|blown|blast|gust|pressed", "away", 1.0, 12), (r"swing|settle|sway", "toward", 0.35, 8), (r"lift|rise|float|updraft", "up", 0.8, 14))
+LIGHT_IN = 2        # frames a light or a dimming takes to come (stage_cues.tres fade_min_frames)
+
 # The reaction an E row asks for, by its verb. Verbs not here are the game's own hit reaction or nothing.
-REACTIONS = {"launch": "launch", "fly": "launch", "lie": "knockdown", "recover": "get_up"}
+REACTIONS = {"brace": "brace", "launch": "launch", "fly": "launch", "lie": "knockdown", "recover": "get_up"}
 NAMED = re.compile(r"\b([EAXVHL]_[A-Z_]+)\b")
 
 
@@ -113,9 +120,14 @@ def limits():
     return {k: float(v) for k, v in re.findall(r"^(path_max_\w+|speed_\w+) = ([\d.]+)", text, re.M)}
 
 
+def known_sounds():
+    """The names in the game's sound library."""
+    return set(re.findall(r'^key = &"(\w+)"', read("content/audio/audio.tres"), re.M))
+
+
 def pick_sound(table, words, fallback):
     """-> (sound name, the sentence that says how it was picked)"""
-    keys = set(re.findall(r'^key = &"(\w+)"', read("content/audio/audio.tres"), re.M))
+    keys = known_sounds()
     for pattern, name in table:
         if name in keys and re.search(r"\b(%s)" % pattern, words, re.I):
             return name, '%s for "%s"' % (name, words)
@@ -123,6 +135,33 @@ def pick_sound(table, words, fallback):
 
 
 # --- body paths from the G rows --------------------------------------------------
+
+def strength(words, usual):
+    return next((usual * share for pattern, share in STRENGTHS if re.search(pattern, words, re.I)), usual)
+
+
+def surroundings(row, palettes, after):
+    """A W row -> (cue fields or None, what it does). `after` = the timeline frame the impact drawing ends."""
+    a, b = span(row)
+    words = " ".join(row[1:])
+    asked = row[2].lower() if len(row) > 2 else words.lower()
+    # what the row asks for comes before what it is called: "bomb light | crimson light on the floor" is crimson
+    colour = next((p for text in (asked, words) for p in palettes if re.search(r"\b%s\b[\w -]*\b(light|glow)" % p, text, re.I)), None)
+    share = next((s for pattern, s in DIMS if re.search(pattern, words, re.I)), None)
+    long = half(b) - max(half(a), after if a >= 0 else half(a))
+    if (not colour and not share) or long < 2 * LIGHT_IN:
+        return None, "surroundings: %s" % row[1]
+    more = dict(frame=half(a), what="light" if colour else "dim", path=["in %d" % LIGHT_IN])
+    if colour:    # a light swells at once and fades out over the rest
+        more.update(name=colour, amount=strength(asked, 1.0), place=1 if re.search(r"\b(her|his|hands?|hero)\b", words) else 2)
+        hold = long // 5
+        more["path"] += ["hold %d" % hold, "out %d" % (long - LIGHT_IN - hold)]
+    else:         # a dimming stays, and comes back in the last third
+        back = max(long // 3, LIGHT_IN)
+        more.update(amount=strength(asked, share))
+        more["path"] += ["hold %d" % (long - LIGHT_IN - back), "out %d" % back]
+    return more, "%s (%s)" % ("%s light" % colour if colour else "dim", ", ".join(more["path"]))
+
 
 def body_path(G, column, height, sign_words, least, hidden, lim, lane_end):
     """G rows -> (cue frame, path lines, note) for one body, (None, None, why) without one.
@@ -195,6 +234,10 @@ def build(cid, moment, head, rows, old_text):
     thrown = all(c[1] not in limbs for _, _, c in hits)
     contact = half(hits[0][0] - first)
 
+    drawn = next((c for _, _, c in hits if "IMPACT_DRAWING" in c[7] and c[3] == "hit"), None)
+    freeze = half(int(main[6])) if main[6].isdigit() else 0
+    after = freeze if drawn else 0    # what the freeze holds back starts here
+
     def cue(frame, what, scope=0, **more):
         new = dict(frame=frame, kind=what, scope=scope, **more)
         if new not in cues:
@@ -215,20 +258,26 @@ def build(cid, moment, head, rows, old_text):
             tier = {"tier": plan_move.LEVEL[level]} if level in plan_move.LEVEL else {}
             names = ["number", "sfx"]
             cue(0, "number", 1)
-            cue(0, "sfx", 1)
+            silent = after and re.search(r"silen", main[8], re.I)
+            cue(after if silent else 0, "sfx", 3 if silent else 1)
             if what == "hit":
+                # the form's one contact freezes and shakes once, however many hits the numbers count
+                once = 3 if len(hits) == 1 else 1
                 cue(0, "flash", 1)
-                cue(0, "hitstop", 1, **tier)
-                cue(0, "shake", 1, **tier)
+                cue(0, "hitstop", once, **tier, **({"frames": freeze} if freeze > 0 else {}))
+                cue(after, "shake", once, **tier)
                 names += ["flash", "hitstop", "shake"]
-            table.add("C", i, WRITTEN, "timeline: %s at 0, every hit%s" % (", ".join(names), ", tier %s" % tier["tier"] if tier and what == "hit" else ""))
+            table.add("C", i, WRITTEN, "timeline: %s from 0%s" % (", ".join(names), ", tier %s" % tier["tier"] if tier and what == "hit" else ""))
             if c is main:
                 sounds["move_hit_sounds"], said = pick_sound(HIT_SOUNDS, c[8], "hit_heavy" if level in ("L2", "L3", "L4") else "hit_light")
                 table.add("C", i, WRITTEN, "skin hit sound: %s" % said)
             if f != 0:
                 table.add("C", i, NOT_NEEDED, "its own frame is not used: the cues fire at every hit the clip marks")
             if "IMPACT_DRAWING" in c[7]:
-                table.add("C", i, NOT_YET, "the black and white impact drawing is for ultimates only")
+                if after > 0:
+                    table.add("C", i, WRITTEN, "timeline: %s for %d frames, the blast after it" % (cue(0, "impact", 3, frames=after), after))
+                else:
+                    table.add("C", i, NOT_YET, "the impact drawing lasts as long as the freeze, and this row has no freeze")
     if release is None and any(r[1] in ("strike", "toss") and r[2] not in ("body", "head", "none") for r in rows["A"]):
         sounds["move_swing_sounds"], said = pick_sound(SWING_SOUNDS, "", "swing_heavy" if kind == "heavy" else "swing")
         notes.append("Swing sound: %s" % said)
@@ -274,7 +323,7 @@ def build(cid, moment, head, rows, old_text):
     E = rows["E"]
     foe_frame, foe_path, foe_note = body_path(rows["G"], 2, 3, ("away", "toward"), ENEMY_MOVES, [], lim, span(E[-1])[1])
     if foe_path:
-        cue(foe_frame, "path", 3 if foe_frame < 0 else 2, path=foe_path)
+        cue(foe_frame, "path", 3, path=foe_path)    # from the form's contact, not from the last number
     down = None
     for i, r in enumerate(E):
         a, b = span(r)
@@ -288,14 +337,14 @@ def build(cid, moment, head, rows, old_text):
         moving = foe_path and any(float(x[2]) != float(y[2]) or float(x[3]) != float(y[3])
                                   for x, y in zip(rows["G"], rows["G"][1:]) if int(x[0]) < b and int(y[0]) > a)
         if react:
-            table.add("E", i, WRITTEN, "timeline: react %s at %d, last hit" % (react, half(a)))
-            cue(half(a), "react", 2, name=react)
-            down = None if react == "get_up" else react
+            table.add("E", i, WRITTEN, "timeline: react %s at %d" % (react, half(a)))
+            cue(half(a), "react", 3, name=react)
+            down = react if react in ("launch", "knockdown") else None if react == "get_up" else down
         if moving:
             table.add("E", i, WRITTEN, "timeline: the enemy's path at %d" % foe_frame)
         if verb in ("sway", "duck", "hop_back"):
             table.add("E", i, NOT_YET, "the dodge pose%s" % (" (%s)" % named[1] if named else ""))
-        elif verb in ("notice", "brace", "unaware", "receive", "power_up"):
+        elif verb in ("notice", "unaware", "receive", "power_up"):
             table.add("E", i, NOT_YET, "the game has no cue for this acting (%s)" % verb)
         elif not react and not moving:
             if named:
@@ -304,7 +353,7 @@ def build(cid, moment, head, rows, old_text):
                 table.add("E", i, NOT_NEEDED, "the game plays the enemy's own reaction or idle")
     if down:    # the game wants every launch and knockdown followed by get_up
         at = max(half(span(E[-1])[1]), max(c["frame"] for c in cues if c["kind"] == "react") + 1)
-        cue(at, "react", 2, name="get_up")
+        cue(at, "react", 3, name="get_up")
         notes.append("The form leaves the enemy down: react get_up was added at %d." % at)
 
     # places
@@ -397,7 +446,11 @@ def build(cid, moment, head, rows, old_text):
         for i, r in lines:
             table.add("P", i, WRITTEN if "prop" in kinds else NOT_YET, ("timeline: prop %s, %s" if "prop" in kinds else "prop %s: %s") % (prop, r[2]))
     for i, r in enumerate(rows["W"]):
-        table.add("W", i, NOT_YET, "surroundings: %s" % r[1])
+        more, said = surroundings(r, palettes, after)
+        if more:
+            table.add("W", i, WRITTEN, "timeline: %s, %s" % (cue(more.pop("frame"), more.pop("what"), 3, **more), said))
+        else:
+            table.add("W", i, NOT_YET, said)
     for i, r in enumerate(rows["T"]):
         a, b = span(r)
         speed = re.search(r"\d*\.?\d+", r[1])
@@ -407,7 +460,17 @@ def build(cid, moment, head, rows, old_text):
         else:
             table.add("T", i, NOT_YET, "speed '%s' for %d frames: not a number inside the limits of body_cues.tres" % (r[1], frames))
     for i, r in enumerate(rows["D"]):
-        table.add("D", i, NOT_YET, "loose parts: %s" % r[1])
+        a, b = span(r)
+        wind = next((g for g in GUSTS if re.search(g[0], r[2], re.I)), None)
+        if wind:
+            at = max(half(a), after) if a >= 0 else half(a)
+            frames = max(min(half(b) - at, wind[3]), 1)
+            table.add("D", i, WRITTEN, "timeline: %s, %s for %d frames; the springs swing on by themselves" % (
+                cue(at, "gust", 3, name=wind[1], amount=round(strength(r[2], wind[2]), 2) if wind[1] != "toward" else wind[2], frames=frames, who=1), wind[1], frames))
+        elif re.search(r"trail|drag|follow|still", r[2], re.I):
+            table.add("D", i, NOT_NEEDED, "the springs of %s trail by themselves" % r[1])
+        else:
+            table.add("D", i, NOT_YET, "loose parts: %s" % r[1])
 
     # what stays from the old file when the form gives no effect
     if not entries:
@@ -450,7 +513,7 @@ def timeline_text(move, plan, old_text):
             lines.append('name = &"%s"' % c["name"])
         if "tier" in c:
             lines.append('tier = &"%s"' % c["tier"])
-        for key in ("amount", "who", "frames"):
+        for key in ("amount", "place", "who", "frames"):
             if key in c:
                 lines.append("%s = %s" % (key, num(c[key])))
         if "path" in c:
@@ -614,7 +677,9 @@ def old_hit_times(cid, move, name, skin_text):
 
 
 def warnings(cid, moment, plan):
-    out = []
+    keys = known_sounds()
+    out = ["WARN  the sound %s (skin, %s) is not in content/audio/audio.tres: the game would play nothing. Report it." % (name, where)
+           for where, name in sorted(plan["sounds"].items()) if name not in keys]
     move = "content/moves/%s_%s.tres" % (cid, moment)
     if not exists(move):
         out.append("WARN  no %s: the move's number of hits could not be compared." % move)

@@ -50,11 +50,11 @@ the shots after the grey version, no art was wasted.
 | # | What | Why it matters | Files | Size | State |
 |---|---|---|---|---|---|
 | 13 | **Card checker and builder**: checks the shot rows, then writes the camera and timeline files | today a small model copies these by hand, the most likely place for a mistake. Biggest saving here | `tools/anim/check_form.py`, a new script in `tools/anim/` | medium | open |
-| 14 | **Effects light up bodies** | a blast that leaves the hero grey looks pasted on | `game/battle/fx_schedule_player.gd`, `game/content_types/fx_schedule_entry.gd` | medium | open |
+| 14 | **Effects light up bodies** | a blast that leaves the hero grey looks pasted on | `game/battle/stage_cue_player.gd` | medium | **done** as a cue (`light`) |
 | 15 | **Hero off-centre** in the picture | today the camera always looks straight at its subject, so most shots put the hero in the middle | `game/content_types/camera_key.gd`, `game/battle/camera_director.gd` | small | open |
 | 16 | **Effects break apart at their end** | our own scenes vanish in one frame | `fx_schedule_player.gd` and each scene | medium | open |
 | 17 | **Camera follows a chosen body part or the enemy in flight** | today it can only follow the hero's head | `camera_director.gd` | medium | open |
-| 18 | **Impact drawing at a chosen frame** and for a chosen length | lets it sit before or after the hit | `game/battle/impact_frame.gd`, `cue_player.gd` | small | open |
+| 18 | **Impact drawing at a chosen frame** and for a chosen length | lets it sit before or after the hit | `game/battle/impact_frame.gd`, `cue_player.gd` | small | chosen length on a normal move's main hit: **done** (`impact`). Before or after the hit: open |
 | 19 | **Finger curls**: pointing, open, fist as a layer over any clip | hands fill the picture in close shots | `combatant_view.gd` | medium | open |
 | 20 | **Prop cue with a path**: appear, float, fly, break | done with the `prop` cue: the scene is only the thing, its cue lines move it | `game/battle/prop_player.gd` | medium | **done** |
 | 21 | **Empty world**: any hero's fight in a coloured void with lines | a cheap version of Alice's own world | `takeover_stage.gd` | medium | open |
@@ -198,6 +198,59 @@ kind = &"finisher"
 scope = 2
 name = &"white_gold"
 ```
+
+### The black and white drawing on a normal move: impact
+
+For the move's main hit, once, with `scope = 3`. `frames` is how long it stays; put the blast, the shake and the light
+on the frame after it. A later crit or kill in the same move then shows no second drawing. The epilepsy protection
+can refuse it: then the plain hit shows and nothing waits.
+```
+[sub_resource type="Resource" id="drawing"]
+script = ExtResource("3")
+frame = 0
+kind = &"impact"
+scope = 3
+frames = 5
+```
+
+### Coloured light or a darker arena: light, dim
+
+`path` has the times in frames: `in`, `hold`, `out`. `light` needs a colour name from `fx_picks.tres` and a
+`place` (0 = the target, 1 = the attacker, 2 = the middle of the enemies, 3 = every enemy); `amount` is its strength,
+1 is normal. `dim` has only an `amount`: the share of the arena's light taken away. Fighters keep their own colours,
+and the light always comes back. Numbers: `content/presentation/stage_cues.tres`.
+```
+[sub_resource type="Resource" id="blast_light"]
+script = ExtResource("3")
+frame = 0
+kind = &"light"
+scope = 3
+name = &"crimson"
+amount = 1.0
+place = 2
+path = PackedStringArray("in 2", "hold 2", "out 6")
+```
+
+### Wind on cloth and hair: gust
+
+`name` is `away` (from the other fighter), `toward` or `up`; `amount` the strength, `frames` how long. It pushes the
+springs of the character's cloth data; they swing out by themselves. A character without springs shows nothing.
+```
+[sub_resource type="Resource" id="blast_wind"]
+script = ExtResource("3")
+frame = 5
+kind = &"gust"
+scope = 3
+who = 1
+name = &"away"
+amount = 1.0
+frames = 12
+```
+
+### The target sees it coming: react brace
+
+`name = &"brace"` in a `react` cue, with a frame below 0. It plays the skin's `brace` moment; without one the body
+leans away and sinks a little. The hit takes over from there. Numbers: `content/presentation/body_cues.tres`.
 
 ### Her face: face
 

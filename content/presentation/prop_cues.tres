@@ -52,6 +52,7 @@ last_frames = Dictionary[StringName, int]({
 })
 late_frames = 45
 fx_behind = 0.2
+fx_leave_seconds = 0.05
 fx_body_layers = Array[StringName]([&"head", &"muzzle"])
 max_size = 3.0
 max_frames = 300

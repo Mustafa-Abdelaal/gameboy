@@ -16,7 +16,7 @@ enum Scope {
 const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off", &"tell",
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip", &"fx_schedule",
 		&"path", &"speed", &"hide", &"show", &"react", &"finisher",
-		&"face", &"prop"]
+		&"face", &"prop", &"impact", &"light", &"dim", &"gust"]
 
 ## The kinds that make up an ultimate's opening. They need no target, and only the opening of a timeline
 ## with `hits_in_turn` plays them.
@@ -31,12 +31,18 @@ const PAIRS := {
 }
 
 ## The kinds that act on one body, chosen by `who`.
-const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show"]
+const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show", &"gust"]
+
+## The kinds that read `frames`.
+const LASTING_KINDS: Array[StringName] = [&"speed", &"gust", &"impact", &"hitstop"]
 
 ## What an ultimate's last hit flashes with: the black and white drawing, or a white-gold screen.
 const FINISHERS: Array[StringName] = [&"impact", &"white_gold"]
 
-## Whose body a path, hide or show cue acts on. TARGET = whoever this blow hits; with scope MOVE all enemies of the move.
+## Where the wind of a gust cue blows, seen from the body: away from the other fighter, toward it, or up.
+const GUSTS: Array[StringName] = [&"away", &"toward", &"up"]
+
+## Whose body a path, hide, show or gust cue acts on. TARGET = whoever this blow hits; with scope MOVE all enemies of the move.
 enum Who { TARGET, ACTOR }
 
 ## Where a named effect (vfx) plays: the target's chest, the attacker's feet, the floor in the middle of
@@ -57,6 +63,7 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## React: how the target takes the blow, one of BodyCueConfig.REACTIONS. Finisher: one of FINISHERS.
 ## Face: the attacker's expression from now on, one of its own or a word of the move forms (FaceSet.words).
 ## Prop: the thing to show, a scene in PropCueConfig.SCENES named <character>_<name>.tscn or <name>.tscn.
+## Light: the colour, a palette of FxPicks (crimson, fire, light...). Gust: one of GUSTS.
 @export var name: StringName
 ## A feedback tier (light, heavy, crit, kill, ultimate) for hitstop and shake. Empty = the tier
 ## of the hit itself, so a crit hits harder than a plain blow.
@@ -64,18 +71,21 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## Travel: fraction of the way to the target (0 = the effect style's own lunge fraction).
 @export var distance: float
 ## Shake: multiplies the tier's strength (0 = 1). Speed: the world's speed (1 = normal, 0.2 = a fifth).
+## Light: how strong (1 = StageCueConfig's own). Dim: the share of the arena's light it takes away. Gust: how strong (1 = StageCueConfig's own).
 @export var amount: float
-## Vfx with a name: where the named effect plays.
+## Vfx with a name: where the named effect plays. Light: where the light stands.
 @export var place: Place = Place.TARGET
 ## Vfx: the effect style's own camera shake plays with it. For a timeline without a `shake` cue.
 @export var own_shake: bool
-## Path, hide, show: whose body.
+## Path, hide, show, gust: whose body.
 @export var who: Who = Who.TARGET
 ## Path: the points, one line each, see BodyPath, e.g. "6 up 1.1 away 0.4 rise" and last "40 home".
 ## Prop: what the thing does, one line each, see PropPath, e.g. "-11.5 appear R_hand 0.03 0.12". Its frames count from the hit.
 ## Camera_move: when the move's marked moments happen, in frames after this cue, e.g. "release 14", "hit 21", see CameraMove.timed.
+## Light, dim: how many frames it takes to come, stays and takes to go: "in 1", "hold 3", "out 12", see StageCueConfig.times_of.
 @export var path: PackedStringArray
-## Speed: how many frames it lasts.
+## Speed, gust, impact (the black and white drawing on a normal move's main hit): how many frames it lasts.
+## Hitstop: how many frames instead of the tier's own (0 = the tier's).
 @export var frames: int
 
 

@@ -4,7 +4,7 @@ extends Resource
 ## and finisher (TimelineCue): content/presentation/body_cues.tres. Look and timing only, never rules.
 
 ## The words a `react` cue takes.
-const REACTIONS: Array[StringName] = [&"light", &"heavy", &"launch", &"knockdown", &"get_up"]
+const REACTIONS: Array[StringName] = [&"brace", &"light", &"heavy", &"launch", &"knockdown", &"get_up"]
 
 @export_group("Path")
 ## The furthest a path may put a body from its place, in metres.
@@ -34,6 +34,14 @@ const REACTIONS: Array[StringName] = [&"light", &"heavy", &"launch", &"knockdown
 @export var hold_rate: float
 ## Seconds into a reaction's clip during which the blow's own hit clip may not replace it.
 @export var react_keep_seconds: float
+## Bracing just before a blow, for a body without a clip for it: it leans this far away from the blow (degrees) and
+## sinks into its knees by this share of its height ...
+@export var brace_lean_degrees: float
+@export var brace_sink: float
+## ... within these seconds, waits this long at most for the blow, and straightens up again in these, also after the blow.
+@export var brace_in_seconds: float
+@export var brace_hold_seconds: float
+@export var brace_out_seconds: float
 @export_group("White-gold finisher")
 ## The flash starts in the first colour, turns into the second during the hold, then fades (frames at 30 per second).
 @export var finisher_white: Color
@@ -63,6 +71,8 @@ func validate() -> PackedStringArray:
 					out.append("body cues: reaction '%s' names an unknown moment '%s'" % [reaction, moment])
 	if hold_share <= 0.0 or hold_share >= 1.0 or hold_rate <= 0.0 or hold_rate > 1.0:
 		out.append("body cues: hold_share must be between 0 and 1, hold_rate above 0 (a held pose must keep drifting) and at most 1")
+	if brace_lean_degrees < 0.0 or brace_sink < 0.0 or brace_sink >= 1.0 or brace_in_seconds <= 0.0 or brace_hold_seconds < 0.0 or brace_out_seconds <= 0.0:
+		out.append("body cues: brace_in_seconds and brace_out_seconds must be above 0, the other brace numbers not negative, brace_sink below 1")
 	if react_keep_seconds < 0.0:
 		out.append("body cues: react_keep_seconds must not be negative")
 	if finisher_hold_frames < 0 or finisher_fade_frames <= 0:

@@ -11,6 +11,7 @@ uniform vec2 center = vec2(0.5, 0.5);
 uniform float line_count = 110.0;
 uniform float line_inner = 0.14;
 uniform float line_start_spread = 0.3;
+uniform float line_run = 0.0; // how much farther out every line starts right now
 uniform float line_width = 0.06;
 uniform float line_width_spread = 0.55;
 uniform float line_fade = 0.08;
@@ -29,7 +30,7 @@ void fragment() {
 	float turn = (atan(d.y, d.x) / TAU + 0.5) * line_count;
 	float id = floor(turn);
 	float width = line_width + line_width_spread * hash(id);
-	float start = line_inner + line_start_spread * hash(id * 3.1);
+	float start = line_inner + line_start_spread * hash(id * 3.1) + line_run;
 	float line = step(abs(fract(turn) - 0.5), width * 0.5) * smoothstep(start, start + line_fade, length(d));
 	ALBEDO = mix(paper.rgb, ink.rgb, line);
 	ALPHA = paper.a;

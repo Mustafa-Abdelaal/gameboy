@@ -22,6 +22,8 @@ extends Node
 ## and tweens instead of looking once a frame, so a step never starts a frame late. With `hits_in_rounds`
 ## the blows of one round land together (on every target) and each round waits the sheet's gap.
 
+## How long after the first contact an `impact` cue that never fired still holds the explosion back (seconds).
+const DRAWING_LATE := 0.1  # tune-ok
 ## Shortest dash so a contact already close still shows some travel (seconds).
 const MIN_TRAVEL := 0.05  # tune-ok
 ## The latest frame a thing in flight shows while its blow has not landed yet (a hair before 0).
@@ -37,6 +39,8 @@ var prop_dir := PropCueConfig.SCENES
 var prop_player: PropPlayer
 ## Plays the effect scenes of an `fx_schedule` cue.
 var schedule_player: FxSchedulePlayer
+## Lights and dims the stage for `light` and `dim` cues.
+var stage_player: StageCuePlayer
 ## More players, made while `schedule_player` is busy: several schedule cues start at the same moment
 ## (one player holds one schedule), and each plays beside the others.
 var _extra_schedule_players: Array[FxSchedulePlayer] = []
@@ -48,6 +52,7 @@ var _started_once := {}
 var _speed_left := 0.0  # game seconds a speed cue still holds
 var _speed_punch := 0  # the number of that slow motion on the battle's clock
 var _face_held_by: CombatantView  # whose face a face cue holds, null = nobody's
+var _drawing_due := false  # an `impact` cue of this move has not fired yet
 var _first_blow := -1.0  # hits_in_turn: game time the first blow landed, -1 = not yet
 
 var _b  # the battle (Node3D); the player may use its members and its underscore helpers
@@ -76,6 +81,10 @@ func setup(battle) -> void:
 	prop_player.skipped = _ultimate_skipped
 	prop_player.height_of = _height_of
 	add_child(prop_player)
+	stage_player = StageCuePlayer.new()
+	stage_player.name = "StageCues"
+	stage_player.skipped = _ultimate_skipped
+	add_child(stage_player)
 
 
 # --- Timing maths (static, tested) --------------------------------------------
@@ -194,6 +203,7 @@ func begin(ev: BattleEvent, timeline: MoveTimeline, clip: StringName) -> void:
 	_stamps.resize(_contacts.size())
 	_stamps.fill(-1.0)
 	_t0 = _t
+	_drawing_due = _has_impact() and not _hurried()
 
 
 ## Plays the opening of a `hits_in_turn` move and returns when it is over: every MOVE cue at its frame,
@@ -244,6 +254,7 @@ func clear() -> void:
 	_action = null
 	_contacts = PackedFloat32Array()
 	_stamps = PackedFloat32Array()
+	_drawing_due = false
 	_started_move = false
 	_round = -1
 	_first_blow = -1.0
@@ -417,6 +428,8 @@ func _wait_for(ref: int, offset: float) -> bool:
 
 
 func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
+	if cue.kind == &"impact":
+		_drawing_due = false  # shown or not, nothing waits for it any more
 	var actor = _b.views.get(ev.source.key)
 	var aimed_at := _aimed_at(ev)
 	var target = _b.views.get(aimed_at.key) if aimed_at != null else null
@@ -436,7 +449,10 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 		&"return":
 			await _return(actor)
 		&"hitstop":
-			_b._hit_stop(ev, ev.move, _tier(cue, ev))
+			_b._hit_stop(ev, ev.move, _tier(cue, ev), seconds(cue.frames, _tl.fps))
+		&"impact":
+			if not _hurried() and _first_time(cue, idx):
+				_b.show_impact_cue(ev, seconds(cue.frames, _tl.fps))
 		&"shake":
 			_shake(cue, ev, target.global_position - actor.global_position)
 		&"vfx":
@@ -475,7 +491,12 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 				_speed_punch = _b._clock.punch(cue.amount, _speed_left)
 		&"react":
 			for body in _bodies(cue, ev, idx, actor, target):
-				_react(cue, body)
+				_react(cue, body, _way_to_other(body, ev, actor, target))
+		&"light", &"dim":
+			_light_stage(cue, ev, idx, actor, target)  # not awaited: the timeline goes on beside it
+		&"gust":
+			for body in _bodies(cue, ev, idx, actor, target):
+				_blow_on(cue, body, _way_to_other(body, ev, actor, target))
 		&"face":
 			_hold_face(cue, actor)
 		&"prop":
@@ -549,7 +570,7 @@ func _send_along(cue: TimelineCue, body: CombatantView, toward: Vector3) -> void
 
 
 ## How one body takes the blow. A reaction that is already held also gets its get_up after a skip.
-func _react(cue: TimelineCue, body: CombatantView) -> void:
+func _react(cue: TimelineCue, body: CombatantView, toward: Vector3) -> void:
 	if _hurried() and not body.is_reaction_held():
 		return
 	var data: BodyCueConfig = _b.config.body_cues
@@ -557,7 +578,7 @@ func _react(cue: TimelineCue, body: CombatantView) -> void:
 		_warn_once("react %s" % cue.name, "react cue: unknown reaction '%s', skipped" % cue.name)
 		return
 	var again := body.is_reaction_held() and cue.name in [&"light", &"heavy"]  # in the air: the launch clip once more
-	var played := body.play_reaction(cue.name)
+	var played := body.play_reaction(cue.name, toward)
 	var wanted := StringName(data.reaction_moments[cue.name][0])
 	if played != wanted and not again and body.has_clips():
 		_warn_once("react %s %s" % [cue.name, body.holder_id()], "react cue: %s has no '%s' clip, plays %s instead. Its skin can name one under moments" % [
@@ -568,6 +589,61 @@ func _warn_once(key: String, text: String) -> void:
 	if not _warned.has(key):
 		_warned[key] = true
 		push_warning("move timeline: %s" % text)
+
+
+## The wind of a gust cue on one body's cloth and hair. `toward` = the way to the other fighter.
+func _blow_on(cue: TimelineCue, body: CombatantView, toward: Vector3) -> void:
+	var data: StageCueConfig = _b.config.stage_cues
+	if _hurried() or data == null:
+		return
+	var way := Vector3(toward.x, 0.0, toward.z).normalized() * (-1.0 if cue.name == &"away" else 1.0)
+	way = Vector3.UP if cue.name == &"up" else way + Vector3.UP * data.gust_lift
+	body.gust(way * data.gust_force * cue.amount, seconds(cue.frames, _tl.fps), data.gust_rise_share)
+
+
+## A light or dim cue. A light of the blow waits until the impact drawing is over, like the blow's effects. The move is
+## not over before the stage is back to normal (`_drain_hits` waits).
+func _light_stage(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, target: CombatantView) -> void:
+	var data: StageCueConfig = _b.config.stage_cues
+	if _hurried() or data == null or not _first_time(cue, idx):
+		return
+	var gen := _gen
+	var spots := _spots(cue.place, ev, actor, target)
+	var times := Vector3(StageCueConfig.times_of(cue.path)) / float(_tl.fps)
+	_b._pending_hits += 1
+	while gen == _b._generation and _drawing_holds():
+		await get_tree().process_frame
+	if gen == _b._generation and not _hurried():
+		var id := 0
+		if cue.kind == &"dim":
+			stage_player.lighting = _b.lighting
+			id = stage_player.dim(data, cue.amount, times)
+		else:
+			var strength: float = 1.0 if SaveStore.flashes_on() else _b.fx._soft_strength()
+			id = stage_player.light(data, StageCueConfig.light_color(cue.name), cue.amount * strength, spots, times, _b.views.values())
+		while gen == _b._generation and stage_player.is_running(id):
+			await get_tree().process_frame
+	if gen == _b._generation:
+		_b._pending_hits -= 1
+
+
+## The points on the floor a cue's `place` means.
+func _spots(place: TimelineCue.Place, ev: BattleEvent, actor: CombatantView, target: CombatantView) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	match place:
+		TimelineCue.Place.ACTOR:
+			out.append(actor.global_position)
+		TimelineCue.Place.TARGET:
+			out.append(target.global_position)
+		_:
+			for view in _enemy_views(ev):
+				out.append(view.global_position)
+			if place == TimelineCue.Place.ENEMY_CENTRE and not out.is_empty():
+				var middle := Vector3.ZERO
+				for spot in out:
+					middle += spot / out.size()
+				out = [middle]
+	return out
 
 
 ## A face cue is always the attacker's.
@@ -648,6 +724,8 @@ func settle_bodies() -> void:
 	_face_held_by = null  # end_body_cues lets go of the face
 	if prop_player != null:
 		prop_player.stop()
+	if stage_player != null:
+		stage_player.stop()
 	if _b == null or _b.get("views") == null:
 		return
 	for view in _b.views.values():
@@ -660,6 +738,23 @@ func finisher(ev: BattleEvent) -> StringName:
 	return _tl.finisher() if handles(ev) else &""
 
 
+## True when the move `ev` belongs to has its impact drawing in an `impact` cue.
+func has_impact_cue(ev: BattleEvent) -> bool:
+	return handles(ev) and _has_impact()
+
+
+func _has_impact() -> bool:
+	return _tl != null and _tl.cues.any(func(c: TimelineCue) -> bool: return c != null and c.kind == &"impact")
+
+
+## True while the effects of the blow wait for the impact drawing of an `impact` cue: until it is over, or refused.
+func _drawing_holds() -> bool:
+	if not _has_impact():
+		return false
+	var due := _drawing_due and (_stamps[0] < 0.0 or _t < _stamps[0] + DRAWING_LATE)
+	return due or _b.is_impact_showing()
+
+
 func _new_schedule_player() -> FxSchedulePlayer:
 	var player := FxSchedulePlayer.new()
 	player.skipped = _ultimate_skipped
@@ -669,6 +764,7 @@ func _new_schedule_player() -> FxSchedulePlayer:
 	player.thing_flights = _thing_flights
 	player.thing_spot = func(from: Node3D, to: Node3D) -> Variant: return prop_player.flying(from, to)
 	player.thing_held = _held_thing
+	player.held = _drawing_holds
 	add_child(player)
 	return player
 
@@ -904,7 +1000,7 @@ func _vfx(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, target: Comba
 		weight = EffectsPlayer.Weight.ULTIMATE
 	elif ev.move != null and ev.move.kind == MoveData.Kind.HEAVY:
 		weight = EffectsPlayer.Weight.HEAVY
-	await _b.fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0), cue.own_shake, not _b._wants_impact(ev), _b._hit_size(ev.target))
+	await _b.fx.hit(style, actor.muzzle_position(), target.chest_position(), target.global_position, weight, ev.is_crit, float(ev.amount) / maxf(float(ev.target.max_hp), 1.0), cue.own_shake, not (_b._wants_impact(ev) or (ev.hit_index == 0 and has_impact_cue(ev))), _b._hit_size(ev.target))
 
 
 ## Where a named effect plays (TimelineCue.Place). The move's enemies are those of its ACTION_USED event.

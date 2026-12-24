@@ -13,6 +13,7 @@ speed_min = 0.05
 speed_max = 2.0
 speed_max_frames = 60
 reaction_moments = Dictionary[StringName, PackedStringArray]({
+&"brace": PackedStringArray("brace"),
 &"light": PackedStringArray("light_hit"),
 &"heavy": PackedStringArray("heavy_hit", "light_hit"),
 &"launch": PackedStringArray("launch", "heavy_hit", "light_hit"),
@@ -25,6 +26,11 @@ reaction_loops = Dictionary[StringName, PackedStringArray]({
 hold_share = 0.45
 hold_rate = 0.12
 react_keep_seconds = 0.25
+brace_lean_degrees = 13.0
+brace_sink = 0.05
+brace_in_seconds = 0.16
+brace_hold_seconds = 0.35
+brace_out_seconds = 0.3
 finisher_white = Color(1, 0.98, 0.9, 0.9)
 finisher_gold = Color(1, 0.8, 0.36, 0.75)
 finisher_hold_frames = 3

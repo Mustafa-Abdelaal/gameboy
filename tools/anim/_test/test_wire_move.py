@@ -104,6 +104,42 @@ class Wire(unittest.TestCase):
         self.assertEqual(wm.dict_get(wm.read(SKIN), "move_hit_sounds", "alice_basic"), '&"welt_basic_hit"')
         self.assertEqual(moves, wm.read("content/moves/alice_basic.tres"))
 
+    def test_a_sound_that_is_not_in_the_library_is_reported(self):
+        self.assertNotIn("WARN  the sound", self.wire(BASIC, dry=True))
+        path = "content/audio/audio.tres"
+        wm.put(path, wm.read(path).replace('key = &"swing"', 'key = &"swing_old"').replace('key = &"welt_basic_hit"', 'key = &"gone"').replace('key = &"hit_light"', 'key = &"gone_too"'))
+        said = self.wire(BASIC, dry=True)
+        self.assertIn("WARN  the sound swing (skin, move_swing_sounds)", said)
+        self.assertIn("WARN  the sound hit_light (skin, move_hit_sounds)", said)
+
+    def test_heavy_writes_the_stage_cues(self):
+        text = self.wire(HEAVY)
+        self.assertNotIn("NOT IN THE GAME YET", text)
+        cues = {}
+        for c in wm.old_cues(wm.read("content/presentation/timelines/alice_heavy.tres")):
+            cues.setdefault(c["kind"][2:-1], []).append(c)
+        first = str(3)
+        drawing = cues["impact"][0]
+        self.assertEqual((len(cues["impact"]), int(drawing["frame"]), drawing["scope"], drawing["frames"]), (1, 0, first, "5"))
+        self.assertEqual((cues["hitstop"][0]["scope"], cues["hitstop"][0]["frames"]), (first, "5"))
+        self.assertEqual([int(cues[k][0]["frame"]) for k in ("sfx", "shake")], [5, 5])    # after the drawing
+        light = cues["light"][0]
+        self.assertEqual((light["name"], light["path"]), ('&"crimson"', 'PackedStringArray("in 2", "hold 2", "out 6")'))
+        self.assertEqual([c["name"] for c in cues["gust"]], ['&"away"', '&"toward"'])
+        braces = [c for c in cues["react"] if c["name"] == '&"brace"']
+        self.assertEqual((len(braces), int(braces[0]["frame"])), (1, -7))
+        self.assertEqual(cues["path"][0]["scope"], first)
+
+    def test_a_freeze_without_a_number_is_no_freeze(self):
+        text = self.wire(BASIC)
+        self.assertNotIn("impact at", text)
+        path = os.path.join(self.root, "dash.form.md")
+        with open(BASIC) as handle:
+            lines = [re.sub(r"\| L1 \| 4 \|", "| L1 | - |", line) for line in handle]
+        with open(path, "w") as handle:
+            handle.writelines(lines)
+        self.assertNotIn("frames = 0", self.wire(path) and wm.read(TIMELINE))
+
     def test_only_this_moves_skin_lines_change(self):
         before = wm.read(SKIN).splitlines()
         self.wire(LIGHT)  # a move that is not wired in the repo yet

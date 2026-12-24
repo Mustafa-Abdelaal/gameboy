@@ -113,8 +113,8 @@ func validate() -> PackedStringArray:
 			out.append("cue %s needs the name %s, not '%s'" % [cue.kind, " or ".join(TimelineCue.PAIRS[cue.kind]), cue.name])
 		if cue.own_shake and cue.kind != &"vfx":
 			out.append("cue %s: own_shake belongs to vfx cues" % cue.kind)
-		if cue.place != TimelineCue.Place.TARGET and (cue.kind != &"vfx" or cue.name.is_empty()):
-			out.append("cue %s: a place belongs to vfx cues with a named effect" % cue.kind)
+		if cue.place != TimelineCue.Place.TARGET and cue.kind != &"light" and (cue.kind != &"vfx" or cue.name.is_empty()):
+			out.append("cue %s: a place belongs to light cues and vfx cues with a named effect" % cue.kind)
 		if cue.is_opening_kind() and not (hits_in_turn and cue.scope == TimelineCue.Scope.MOVE):
 			out.append("cue %s is part of an opening: it needs scope MOVE and a timeline with hits_in_turn" % cue.kind)
 	if not has_number:
@@ -129,16 +129,19 @@ func validate() -> PackedStringArray:
 ## their numbers are in BodyCueConfig.cue_problems.
 func _validate_bodies(out: PackedStringArray) -> void:
 	var finishers := 0
+	var drawings := 0
 	for cue in cues:
 		if cue == null:
 			continue
 		var where := "cue %s at frame %d" % [cue.kind, cue.frame]
 		if cue.who != TimelineCue.Who.TARGET and not TimelineCue.BODY_KINDS.has(cue.kind):
 			out.append("%s: 'who' belongs to %s cues" % [where, ", ".join(TimelineCue.BODY_KINDS)])
-		if not cue.path.is_empty() and not cue.kind in [&"path", &"prop", &"camera_move"]:
-			out.append("%s: a path belongs to path, prop and camera_move cues" % where)
-		if cue.frames != 0 and cue.kind != &"speed":
-			out.append("%s: 'frames' belongs to speed cues" % where)
+		if not cue.path.is_empty() and not cue.kind in [&"path", &"prop", &"camera_move", &"light", &"dim"]:
+			out.append("%s: a path belongs to path, prop, camera_move, light and dim cues" % where)
+		if cue.frames != 0 and not cue.kind in TimelineCue.LASTING_KINDS:
+			out.append("%s: 'frames' belongs to %s cues" % [where, ", ".join(TimelineCue.LASTING_KINDS)])
+		if cue.frames < 0:
+			out.append("%s: 'frames' must not be negative" % where)
 		match cue.kind:
 			&"path":
 				for problem in BodyPath.parse(cue.path).problems:
@@ -167,12 +170,28 @@ func _validate_bodies(out: PackedStringArray) -> void:
 					out.append("%s: which expression? Give it a 'name', like half_smile" % where)
 			&"prop":
 				_validate_prop(cue, where, out)
+			&"impact":
+				drawings += 1
+				if cue.frame != 0 or cue.scope != TimelineCue.Scope.FIRST_HIT or hits_in_turn or cue.frames <= 0:
+					out.append("%s: the impact drawing is a normal move's first hit: frame 0, scope FIRST_HIT, 'frames' above 0, not in a timeline with hits_in_turn (an ultimate uses finisher)" % where)
+			&"light", &"dim":
+				var problems := PackedStringArray()
+				StageCueConfig.times_of(cue.path, problems)
+				for problem in problems:
+					out.append("%s: %s" % [where, problem])
+				if cue.amount <= 0.0 or (cue.kind == &"light" and cue.name.is_empty()):
+					out.append("%s needs an 'amount' above 0%s" % [where, " and a 'name', the colour" if cue.kind == &"light" else ""])
+			&"gust":
+				if not TimelineCue.GUSTS.has(cue.name) or cue.amount <= 0.0 or cue.frames <= 0:
+					out.append("%s needs a 'name' (%s), and 'amount' and 'frames' above 0" % [where, " or ".join(TimelineCue.GUSTS)])
 			&"finisher":
 				finishers += 1
 				if not TimelineCue.FINISHERS.has(cue.name):
 					out.append("%s: unknown finisher '%s' (known: %s)" % [where, cue.name, ", ".join(TimelineCue.FINISHERS)])
 				if cue.frame != 0 or cue.scope != TimelineCue.Scope.LAST_HIT or not hits_in_turn:
 					out.append("%s: a finisher is the last hit of a hero's ultimate: frame 0, scope LAST_HIT, in a timeline with hits_in_turn" % where)
+	if drawings > 1:
+		out.append("has %d impact cues: a move shows one drawing" % drawings)
 	if finishers > 1:
 		out.append("has %d finisher cues: only one can play" % finishers)
 

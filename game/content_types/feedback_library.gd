@@ -131,6 +131,10 @@ const FPS := 30  # tune-ok
 ## The length over which a line's inner end fades in.
 @export_range(0.01, 1.0) var impact_line_fade: float = 0.08  # tune-ok
 
+## An `impact` cue only (a move that has the drawing on its main hit): how much farther out the lines begin.
+## They run in to their places while the drawing shows.
+@export_range(0.0, 2.0) var impact_line_travel: float  # tune-ok
+
 ## Photosensitivity limits. FlashLimiter holds them to a safe range in code as well.
 @export_group("Flash safety")
 ## Real seconds from the end of one large flash (impact frame, full-screen flash, big burst) to the start of the next.
@@ -376,7 +380,7 @@ func validate() -> PackedStringArray:
 		out.append("feedback: impact_ink and impact_paper must be opaque")
 	if impact_ink.get_luminance() >= impact_paper.get_luminance():
 		out.append("feedback: impact_ink must be darker than impact_paper")
-	if impact_line_count < 0 or impact_line_inner < 0.0 or impact_line_start_spread < 0.0 or impact_line_width < 0.0 or impact_line_width_spread < 0.0:
+	if impact_line_count < 0 or impact_line_inner < 0.0 or impact_line_start_spread < 0.0 or impact_line_width < 0.0 or impact_line_width_spread < 0.0 or impact_line_travel < 0.0:
 		out.append("feedback: the impact_line numbers must not be negative")
 	if impact_line_fade <= 0.0:
 		out.append("feedback: impact_line_fade must be above 0")

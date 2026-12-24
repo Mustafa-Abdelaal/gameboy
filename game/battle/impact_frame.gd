@@ -23,6 +23,8 @@ var _paper := ShaderMaterial.new()
 var _worn: Array[Dictionary] = []  # {mesh, was}: the meshes wearing the ink and the overlay each had before
 var _showing := false
 var _left := 0.0  # game seconds still to show
+var _whole := 0.0  # game seconds it shows in all
+var _run := 0.0  # how far out the lines begin; they run in to their places while it shows (0 = they stand still)
 var _shown_on := NEVER  # the process frame it started in, which doesn't count down
 var _warm_left := 0  # frames of the invisible warm-up draw still to go
 var _fx: EffectsPlayer
@@ -57,17 +59,21 @@ func is_showing() -> bool:
 
 ## Shows one impact frame over `views` (CombatantView), the lines running toward `center` (0..1 on screen).
 ## False when the player switched flashes off or FlashLimiter refuses it. `finisher` = the last hit of an ultimate.
-func play(lib: FeedbackLibrary, views: Array, center: Vector2, finisher := false) -> bool:
+## `seconds` above 0 (an `impact` cue) = this long instead of `impact_frames`, with the lines running inward.
+func play(lib: FeedbackLibrary, views: Array, center: Vector2, finisher := false, seconds := 0.0) -> bool:
 	if _showing or not SaveStore.flashes_on() or not FlashLimiter.begin(self, lib.flash_min_gap, finisher):
 		return false
 	_take_off()  # a warm-up may still be drawing
 	_showing = true
-	_left = lib.impact_seconds()
+	_whole = seconds if seconds > 0.0 else lib.impact_seconds()
+	_left = _whole
+	_run = lib.impact_line_travel if seconds > 0.0 else 0.0
 	_shown_on = Engine.get_process_frames()
 	_ink.set_shader_parameter("ink", lib.impact_ink)
 	_paper.set_shader_parameter("ink", lib.impact_ink)
 	_paper.set_shader_parameter("paper", lib.impact_paper)
 	_paper.set_shader_parameter("center", center)
+	_paper.set_shader_parameter("line_run", _run)
 	_paper.set_shader_parameter("line_count", float(lib.impact_line_count))
 	_paper.set_shader_parameter("line_inner", lib.impact_line_inner)
 	_paper.set_shader_parameter("line_start_spread", lib.impact_line_start_spread)
@@ -113,6 +119,8 @@ func _process(delta: float) -> void:
 		_left -= delta  # game time: slow motion stretches it, like the hit-stop
 		if _left <= 0.0001:  # float rounding  # tune-ok
 			stop()
+		elif _run > 0.0:
+			_paper.set_shader_parameter("line_run", _run * _left / _whole)
 	elif _warm_left > 0:
 		_warm_left -= 1
 		if _warm_left == 0:

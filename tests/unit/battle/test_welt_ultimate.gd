@@ -39,7 +39,7 @@ func test_a_place_needs_a_named_effect_and_rounds_need_a_gap() -> void:
 	timeline.cues.append(cue)
 	timeline.fallback_hit_gap_frames = 0
 	var problems := "\n".join(timeline.validate())
-	assert_str(problems).contains("a place belongs to vfx cues")
+	assert_str(problems).contains("cue sfx: a place belongs to light cues and vfx cues with a named effect")
 	assert_str(problems).contains("hits_in_rounds needs")
 
 

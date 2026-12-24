@@ -24,6 +24,8 @@ var _to: LightingPreset
 var _seconds := 0.0
 var _elapsed := 0.0
 var _blending := false
+var _dim_arena := 0.0  # the share of the arena's light a dim cue takes away right now
+var _dim_bodies := 0.0  # the same for the lights that shape the fighters
 var _special: LightingPreset  # the last look blended to, whose blend_out_seconds the way back uses
 
 
@@ -53,6 +55,8 @@ func set_base(preset: LightingPreset) -> void:
 	_base = preset
 	_special = null
 	_blending = false
+	_dim_arena = 0.0
+	_dim_bodies = 0.0
 	_show(preset)
 
 
@@ -93,6 +97,16 @@ func refresh() -> void:
 		_show(_special if _special != null else _base)
 
 
+## Darkens whatever look is on, blend or not: takes the share `arena` of the ambient light, the sky and the floor's
+## glow away, and `bodies` of the sun and the rim light. 0, 0 = as the look says. `current` stays the undimmed look.
+func set_dim(arena: float, bodies: float) -> void:
+	if is_equal_approx(arena, _dim_arena) and is_equal_approx(bodies, _dim_bodies):
+		return
+	_dim_arena = arena
+	_dim_bodies = bodies
+	_write()
+
+
 func _start(target: LightingPreset, seconds: float) -> void:
 	if seconds <= 0.0:
 		_blending = false
@@ -118,9 +132,21 @@ func _process(delta: float) -> void:
 	_show(LightingPreset.mix(_from, _to, smoothstep(0.0, 1.0, _elapsed / _seconds)))
 
 
-## Writes a preset to the screen. The only place lighting numbers are written.
 func _show(p: LightingPreset) -> void:
 	_live.copy_from(p)
+	_write()
+
+
+## Writes the look to the screen. The only place lighting numbers are written.
+func _write() -> void:
+	var p := _live
+	if _dim_arena > 0.0 or _dim_bodies > 0.0:
+		p = current()
+		p.ambient_energy *= 1.0 - _dim_arena
+		p.sky_energy *= 1.0 - _dim_arena
+		p.floor_glow *= 1.0 - _dim_arena
+		p.key_energy *= 1.0 - _dim_bodies
+		p.rim_energy *= 1.0 - _dim_bodies
 	if _env != null:
 		_env.ambient_light_color = p.ambient_color
 		_env.ambient_light_energy = p.ambient_energy

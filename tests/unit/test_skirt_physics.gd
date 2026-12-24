@@ -93,3 +93,30 @@ func test_every_cloth_chain_ends_inside_its_root_subtree() -> void:
 	bad.chains = [{"root": &"skirtL_b_01_JNT", "end": &"skirtL_b_02_JNT"}]  # siblings, not a chain
 	assert_int(bad.chains_outside_root(sk).size()).is_equal(1)
 	mydei.free()
+
+
+## Alice's sleeves, hat and the root of her back skirt are chains of one bone: each has its own length and direction.
+func test_alice_cloth_data_loads_and_bones_exist() -> void:
+	var data := load("res://content/presentation/alice_cloth.tres") as SkirtPhysicsData
+	assert_array(data.validate()).is_empty()
+	var skin := load("res://content/skins/alice_default.tres") as SkinData
+	assert_object(skin.skirt_physics).is_same(data)
+	var roots := data.chains.map(func(c: Dictionary) -> String: return String(c["root"]))
+	for root: String in ["Bone_SkirtC01_L", "Bone_SkirtC01_R", "Bone_SleeveBack01_L", "Bone_SleeveBack01_R", "Bone_HatA01_R"]:
+		assert_array(roots).contains([root])
+	var model: Node = (load("res://assets/characters/alice/alice_model.tscn") as PackedScene).instantiate()
+	var skeleton := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	assert_array(data.missing_bones(skeleton)).is_empty()
+	model.free()
+
+
+func test_a_chain_of_one_bone_needs_a_length() -> void:
+	var data := load("res://content/presentation/saber_cloth.tres").duplicate() as SkirtPhysicsData
+	var one := {"root": &"SkirtF_00_JNT", "end": &"SkirtF_00_JNT", "stiffness": 0.5, "drag": 0.3, "gravity": 0.3, "radius": 0.02}
+	data.end_bone_length = 0.0  # Saber's own length for every chain would hide the missing one
+	data.chains = [one]
+	assert_int(data.validate().size()).is_equal(1)
+	one["length"] = 0.1
+	assert_array(data.validate()).is_empty()
+	one["direction"] = &"sideways"
+	assert_int(data.validate().size()).is_equal(1)
