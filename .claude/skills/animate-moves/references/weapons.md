@@ -23,8 +23,13 @@ real clip. Never guess arm angles for a grip, a sheath or a guard: place the han
 
 ## Rules
 
-- The blocks are for a right-handed sword at the left hip (Gintoki: `bokuto` wooden, `katana` steel). Names
-  and places come from `pipeline/<id>/weapons.json`. No such file: leave out `"weapons"`.
+- Read `sword_side` (the hip) and `acting_hand` in `pipeline/<id>/hero.json`. The blocks are for a right-handed
+  sword at the left hip (Gintoki: `bokuto` wooden, `katana` steel). Names and places come from
+  `pipeline/<id>/weapons.json`. No such file: leave out `"weapons"`.
+- Left hand, sword at the right hip: mirror a block. Swap `R_` and `L_`, `hip_l` and `hip_r`,
+  `over_r_shoulder` and `over_l_shoulder`, `right_hand` and `left_hand`. Turn the sign of every offset x, blade x,
+  and `Spine` and shoulder second and third number. No mirrored block was tested: look at the picture.
+- Any other pair (a sword on the back, right hand with the right hip): no block fits. Stop and report.
 - Shift a block in time: add the same number to every time in it, weapons too. Two blocks with the same
   channel: join the lists, times going up.
 - An arm with `HandPos` has no `UpperArm`, `LowerArm` or `Hand` lines.

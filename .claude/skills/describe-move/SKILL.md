@@ -54,6 +54,16 @@ is longer, and you say so.
 
 ## 2. Ask little
 
+Read `pipeline/<id>/hero.json` first: the choices already made (no file: `tools/pipeline.sh hero <id>`).
+
+| Key | Use it as |
+|---|---|
+| `temper` | the hero's arm limits ("Temper without waving"); empty: from `FEEL` |
+| `acting_hand` | the hand that acts, unless the owner says otherwise |
+| `face_can_show` | `false`: no face shot. `null`: look at the head, then write `true` or `false` there |
+| `run_clips` | `male`: `Shared_hsr_male_Run`, `_FastRun`. `female`: `Shared_hsr_maid_Run`, `_FastRun` |
+| `sword_side` | the hip a sword hangs at |
+
 Decide the routine things yourself. Ask only what changes the move, at most three questions, in one message,
 each with your pick. Usually these are the ones worth asking:
 
@@ -64,8 +74,8 @@ each with your pick. Usually these are the ones worth asking:
 He offers a choice himself ("a vial, or a spellbook")? Pick one, and tell him which.
 
 **Say before he agrees** what the game cannot do yet. It can hide a fighter, move one along a path, slow time and
-play enemy reactions. It still lacks: props and effects with no file yet, extra camera moves, cloth on cue. When the
-form is written, `tools/anim/move.sh <id> wire <form> --dry-run` lists every row it lacks. Offer a version without it. A face is only 15 to 70 pixels tall in battle, so a move must
+play enemy reactions. It still lacks: props and effects with no file yet, extra camera moves, cloth on cue (section 6,
+"Build what is missing"). Offer a version without it. A face is only 15 to 70 pixels tall in battle, so a move must
 read from the body.
 
 ### He hands you a filled brief
@@ -102,8 +112,7 @@ Save it as `pipeline/<id>/forms/<Name>.form.md`, with the name `<Hero>_<Kind>_<S
 2. **Frames.** Frame 0 is the hit, 60 frames a second. Start from the nearest pattern below. List the new things in
    order first, then give each its time.
 3. **Hero.** One leading limb per beat; say what the other hand does. Always a `wait` between `gather` and
-   `strike`. Left and right are the character's own. The right
-   hand acts unless the owner says otherwise. Look at the hero's idle first (Alice rests her right hand on
+   `strike`. Left and right are the character's own. The `acting_hand` acts. Look at the hero's idle first (Alice rests her right hand on
    her hip): the `ready` row describes it.
 4. **Other body.** As carefully as the hero. Default: heavy hits launch high, light hits launch low, or not at
    all for a small tap.
@@ -147,7 +156,7 @@ A joke is four beats, and the pause sells it. Alice's heavy (`Alice_Heavy_TooMuc
 
 A heavy whose idea is a face gets a **reaction shot**: `face` `cut`, about 30 frames after the hit, held 24 or more, then
 `return`. The face is in an `F` row that covers the shot. Words: form-lists, "Reaction shots".
-Before any `face` shot look at one picture of the hero's head: helmet, mask, goggles or hair over the eyes? Report it, build no face shot.
+No `face` shot when `face_can_show` is `false`: a helmet, mask, goggles or hair hides the face.
 No face shapes? Still write `F` rows (gaze, head), and never make `surprised` or `wide_smile` the point: use stillness, pause, sound, the other body.
 A joke may pass the usual length; write the owner's words for it above the form.
 
@@ -182,10 +191,10 @@ He hits from about 0.9 m, so a fist or sword must cover about 10.6 m. Frames for
 `walk` is 1.1 m a second: 2 m at most. After a run write a `step` or `gather` to stop on. `form` names the way that fits when yours does not.
 The 10.6 m way in, either:
 
-- `run` 70 frames 9.0 m (source `Shared_hsr_male_FastRun`, sentence "dashes"), then `step` 1.2 m;
+- `run` 70 frames 9.0 m (source `Shared_hsr_male_FastRun`, or `Shared_hsr_maid_FastRun` by `run_clips`; sentence "dashes"), then `step` 1.2 m;
 - `run` 32 frames 5.0 m or 50 frames 5.2 m, then `pounce` 18 frames (5 m at most), then `land` or `gather`.
 
-No `FastRun` for this hero (`find` says)? `Shared_hsr_male_Run`, 6.4 m a second at most.
+No `FastRun` for this hero (`find` says)? His family's `Run`, 6.4 m a second at most.
 
 **Cameras for a run.** You write words, never camera names. A hero who hits by himself, runs 3 m or more and stays
 in front of the enemy gets `run_side` if the first moving `M` row is `wide` `push` or `follow`, or `target`
@@ -231,7 +240,13 @@ tools/anim/move.sh <id> find pipeline/<id>/forms/<Name>.form.md
   motion is missing. Known gap: open-hand swipes while running (stop first, then swipe).
 - Read the pose sentences alone, as a stranger. Can you act it out without guessing? If not, rewrite.
 
-## 6. Show the owner
+## 6. Build what is missing
+
+After the form passes, run `tools/anim/move.sh <id> wire <form> --dry-run`. It lists the props, effects and camera
+words the game does not have. Nothing missing: go on. Else give that list and the form to a strong model (an Opus
+agent) to build them: game code and art. Only then may a small model build the move.
+
+## 7. Show the owner
 
 Plain words, no frame lists: the move in three or four sentences, its length, the new things in order with their
 seconds, what you joined or dropped, what you chose for him, what is missing or needs game code. After his yes: "Use the animate-moves skill on `<form path>`."

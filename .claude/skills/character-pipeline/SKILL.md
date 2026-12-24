@@ -90,8 +90,18 @@ Steps, questions, timing and the known gaps (no toon look, no cloth for numbered
 ## Done means
 `status` shows every step `[done]` or `[skip]`, sheets looked at, `verify.sh` says PASSED, report written.
 
+## Next: his own moves
+
+For a finished model (also a Star Rail one), in this order:
+
+1. `tools/anim/ready_check.sh <id> --moves`. Every `MISSING required` line prints its own fix. Set the choices in
+   `pipeline/<id>/hero.json` (look at the head before `face_can_show`).
+2. The skills `describe-move` (strong model), `animate-moves`, `animate-ultimate`, then `voice-lines`.
+
 ## Escalate (return a short report asking for Sonnet) when
 the bone map looks wrong and you cannot tell why, the same step fails twice, `qa` has FAIL lines that remain after the facing check (step 3) and the skinning check (step 7), or the sheets still show a broken body after those fixes.
 
 ## Not this skill
-Making a NEW animation, or using one the owner found online: use the `animate-character` skill.
+A character's move (basic, light, heavy, ultimate, follow-up, buff): `describe-move`, then `animate-moves`
+(`animate-ultimate` for an ultimate). A single clip that is not a move, or one the owner found online:
+`animate-character`. A rebuild (`tools/pipeline.sh anims`) keeps finished moves: its output says `carried over`.

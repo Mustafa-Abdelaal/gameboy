@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Can this character go into the game? Run it through tools/anim/ready_check.sh.
 
-    tools/anim/ready_check.sh <id> [--no-overview] [--out-dir DIR]
+    tools/anim/ready_check.sh <id> [--moves] [--no-overview] [--no-rehearsal] [--out-dir DIR]
 
+--moves prints only the "custom moves" section (can this hero get his own moves?); exit code 1 when a required line
+there is MISSING. Without it the section comes after the game checks and does not change the exit code.
 Checks, each printed as PASS / WARN / FAIL: the model scene loads and has an AnimationPlayer; the skin
 content/skins/<id>_default.tres exists; every clip the skin names (anim_idle, anim_attack, anim_hit, anim_defeat,
 anim_ultimate, every move_anims entry ...) exists in the model's libraries; qa_library.gd passes on those clips; every
@@ -16,9 +18,12 @@ import re
 import subprocess
 import sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 ORDER = ["anim_idle", "anim_attack", "anim_hit", "anim_defeat", "anim_victory", "anim_ultimate"]
 ATTACK_SLOTS = ("anim_attack", "anim_ultimate")
+TEMPERS = ("", "relaxed", "cool", "playful", "fierce", "frantic")    # "" = from the form's FEEL word
+MIN_FREE_MB = 5000
 
 
 def godot(args):
@@ -35,6 +40,103 @@ def parse_marks(path):
     for m in re.finditer(r'"([^"]+)"\s*:\s*PackedFloat32Array\(([^)]*)\)', text):
         out[m.group(1)] = len([x for x in m.group(2).split(",") if x.strip()])
     return out
+
+
+def read(*parts):
+    path = os.path.join(ROOT, *parts)
+    if not os.path.isfile(path):
+        return ""
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def free_mb():
+    m = re.search(r"^MemAvailable:\s+(\d+)", open("/proc/meminfo").read(), re.M)
+    return int(m[1]) // 1024 if m else 0
+
+
+def rehearse(cid):
+    """-> "" when the hero practises alone in the real battle (headless) without trouble, else what went wrong."""
+    r = subprocess.run([os.path.join(ROOT, "tools", "godot.sh"), "headless", "--quit-after", "300", "res://game/battle/battle.tscn", "--",
+                        "--rehearse=" + cid, "--rehearse-move=basic"], capture_output=True, text=True, errors="replace", cwd=ROOT, timeout=240)
+    out = (r.stdout + r.stderr).replace("\r", "")
+    bad = [l for l in out.splitlines() if "rehearsal:" in l or "SCRIPT ERROR" in l]
+    return bad[0].strip() if bad else ("Godot exit code %d" % r.returncode if r.returncode else "")
+
+
+def idle_rule(cid):
+    """The idle the move tools would use (find_clip.idle_clip, their own rule)."""
+    if HERE not in sys.path:    # python3 -I leaves the script's folder out
+        sys.path.insert(0, HERE)
+    import find_clip
+    return find_clip.idle_clip(cid)
+
+
+def move_checks(cid, info, rehearsal=True):
+    """-> [(state, required, name, detail)]; state is PASS, MISSING or SKIP. detail of MISSING = what fixes it."""
+    rows = []
+
+    def add(ok, required, name, good, fix):
+        rows.append(("PASS" if ok else "MISSING", required, name, good if ok else fix))
+    skin = read("content", "skins", cid + "_default.tres")
+    path = "pipeline/%s/hero.json" % cid
+    try:
+        hero = json.loads(read(path) or "{}")
+    except ValueError:
+        hero = {}
+    add(hero, True, "settings file", path, "tools/pipeline.sh hero %s  (writes %s)" % (cid, path))
+    libs = {ln: {c["name"] for c in v["clips"]} for ln, v in info["libs"].items()}
+    try:
+        idle = idle_rule(cid)
+    except Exception as e:    # the move tools are broken, not the hero
+        idle = None
+        rows.append(("SKIP", True, "idle", "tools/anim/find_clip.py could not be asked: %s" % e))
+    else:
+        lib, _, name = (idle or "").rpartition("/")
+        add(idle and name in libs.get(lib, ()), True, "idle", idle,
+            "no idle the move tools accept (an imported/ clip). Run: tools/pipeline.sh idle %s" % cid)
+    temper = hero.get("temper")
+    add(temper in TEMPERS, True, "temper", temper or "from the form's FEEL word", 'set "temper" in %s to "" or one of %s' % (path, ", ".join(TEMPERS[1:])))
+    add(hero.get("acting_hand") in ("right", "left"), True, "acting hand", hero.get("acting_hand"), 'set "acting_hand" in %s to right or left' % path)
+    add(hero.get("face_can_show") in (True, False), False, "face can be shown", "yes" if hero.get("face_can_show") else "no: build no face shot",
+        'look at the head (pipeline/%s/work/inspect_renders/front.png or tools/viewer.sh %s), then set "face_can_show" in %s to true or false' % (cid, cid, path))
+    family = hero.get("run_clips")
+    women = json.loads(read("tools", "anim", "clip_sources.json") or "{}").get("women", [])
+    add(family == ("female" if cid in women else "male"), True, "run clips", family,
+        'set "run_clips" in %s to male or female; a female hero also goes in "women" in tools/anim/clip_sources.json' % path)
+    add(read("tools", "anim", "bodies", cid + ".json"), True, "body measured", "tools/anim/bodies/%s.json" % cid, "tools/anim/move.sh %s reindex" % cid)
+    kept = sorted(n for n in libs.get("custom", ()) if n.lower().startswith(cid.lower() + "_") and not n.endswith("Idle"))
+    add(not kept or read("tools", "anim", "index", "own_%s.json" % cid), False, "clip index", "%d kept move clip(s)" % len(kept),
+        "tools/anim/move.sh %s reindex" % cid)
+    has_weapon = "weapon_scene" in skin or os.path.isfile(os.path.join(ROOT, "pipeline", cid, "clip_weapons.json"))
+    weapons = os.path.isfile(os.path.join(ROOT, "pipeline", cid, "weapons.json"))
+    add(weapons or not has_weapon, False, "weapon places", "pipeline/%s/weapons.json" % cid if weapons else "no weapon to move",
+        "write pipeline/%s/weapons.json (copy pipeline/gintoki/weapons.json), then tools/anim/weapons.sh %s" % (cid, cid))
+    add(os.path.isfile(os.path.join(ROOT, "assets", "characters", cid, cid + "_face.res")), False, "face shapes", "%s_face.res" % cid,
+        "write pipeline/%s/face_shapes.json, then tools/anim/face_shapes.sh %s (docs/pipeline/face-expressions.md)" % (cid, cid))
+    for field, what in (("soot_meshes", "soot"), ("hat_bones", "crooked hat")):
+        add(re.search(r"^%s = " % field, skin, re.M), False, what, field + " in the skin",
+            "only for a hero who gets this joke: name %s in content/skins/%s_default.tres (see alice_default.tres)" % (field, cid))
+    if not read("content", "characters", cid + ".tres"):
+        add(False, True, "rehearsal", "", "no content/characters/%s.tres: the owner designs stats and moves, then tools/pipeline.sh wire %s" % (cid, cid))
+    elif not rehearsal or free_mb() < MIN_FREE_MB:
+        rows.append(("SKIP", True, "rehearsal", "not run (%s)" % ("--no-rehearsal" if not rehearsal else "under %d MB free" % MIN_FREE_MB)))
+    else:
+        said = rehearse(cid)
+        add(not said, True, "rehearsal", "--rehearse=%s plays in the real battle" % cid, said)
+    return rows
+
+
+def print_moves(cid, rows):
+    """Indented, so the tools that read this output's PASS/WARN/FAIL lines do not count them. -> required lines MISSING"""
+    print("custom moves:")
+    for state, required, name, detail in rows:
+        print("  %-7s  %-8s  %-18s %s" % (state, "required" if required else "optional", name, detail))
+    missing = sum(1 for r in rows if r[0] == "MISSING" and r[1])
+    skipped = sum(1 for r in rows if r[0] == "SKIP" and r[1])
+    print("custom moves %s: %s" % (cid, "NOT READY (%d required MISSING)" % missing if missing else
+                                  "NOT PROVEN (%d required check(s) skipped)" % skipped if skipped else "READY"))
+    return missing
 
 
 def main(argv):
@@ -63,6 +165,8 @@ def main(argv):
     if info is None:
         res("FAIL", "godot facts", "ready_check.gd printed nothing; run `tools/godot.sh headless --script res://tools/anim/ready_check.gd -- --id=%s` and read the errors" % cid)
         return 1
+    if "--moves" in argv:
+        return 1 if print_moves(cid, move_checks(cid, info, "--no-rehearsal" not in argv)) else 0
     # 1. model
     if not info["model_path"]:
         res("FAIL", "model scene", "assets/characters/%s/%s_model.tscn not found. Run: tools/pipeline.sh model %s" % (cid, cid, cid))
@@ -184,6 +288,7 @@ def main(argv):
             print("OVERVIEW " + im)
         if not imgs:
             res("WARN", "overview picture", "could not be made: " + (r.stdout + r.stderr)[-300:])
+    print_moves(cid, move_checks(cid, info, "--no-rehearsal" not in argv))
     fails = sum(1 for r in results if r[0] == "FAIL")
     warns = sum(1 for r in results if r[0] == "WARN")
     print("%s: %s  (%d FAIL, %d WARN)" % (cid, "NOT READY" if fails else ("READY (with warnings)" if warns else "READY"), fails, warns))

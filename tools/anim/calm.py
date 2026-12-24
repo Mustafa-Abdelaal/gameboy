@@ -19,10 +19,16 @@ HOLDS = re.compile(r"\bon (?:the|his|her) (grip|hilt|sheath|scabbard|sword|staff
 
 
 def temper(head):
-    """-> (name, limits). The hero's own temper wins over FEEL; a heavy may do a little more."""
+    """-> (name, limits). The hero's own temper wins over FEEL; a heavy may do a little more.
+    His own is "temper" in pipeline/<id>/hero.json, else "heroes" in move_limits.json."""
     hero = (head.get("HERO") or " ").split()[0].lower()
     feel = head.get("FEEL", "")
-    name = C["heroes"].get(hero) or next((k for k, words in C["words"].items() if re.search(r"\b(%s)" % words, feel, re.I)), C["else"])
+    path = os.path.join(fc.ROOT, "pipeline", hero, "hero.json")
+    own = None
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            own = json.load(f).get("temper")
+    name = own or C["heroes"].get(hero) or next((k for k, words in C["words"].items() if re.search(r"\b(%s)" % words, feel, re.I)), C["else"])
     more = C["heavy_more"] if head.get("KIND") == "heavy" else {}
     return name, {k: v if v is None else v + more.get(k, 0) for k, v in C["tempers"][name].items()}
 

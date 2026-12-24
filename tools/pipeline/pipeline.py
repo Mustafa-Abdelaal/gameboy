@@ -663,6 +663,7 @@ def cmd_import(cid, args):
                                 "--scene=" + res(glb)], "check_import", retry=True)
     say(tail(work(cid, "logs", "check_import.log"), 3))
     mark_done(cid, "import", [glb, glb + ".import"], time.time() - t0)
+    ensure_hero_json(cid)
     say("Next:  tools/pipeline.sh model %s" % cid)
 
 
@@ -762,9 +763,7 @@ def cmd_anims(cid, args):
     need(model, "The model scene", "Run: tools/pipeline.sh model %s" % cid)
     lib = adir(cid, cid + "_anims.res")
     t0 = time.time()
-    # build against a model without the library (it may be stale), then add the new library to the scene
-    if os.path.exists(lib):
-        os.remove(lib)
+    # never delete the library: it holds the finished moves (custom/<Hero>_*); build_library.gd carries over what it does not build
     write_model_scene(cid, m)
     run_or_fail("anims", cid, [GODOT, "headless", "--script", "res://tools/anim/build_library.gd", "--",
                                "--model", res(model), "--out", res(lib), "--recipes", "all",
@@ -872,7 +871,8 @@ def cmd_wire(cid, args):
     # Keep what is already in the skin: hand-set clips (anim_*), the per-move clips (move_anims) and the weapon
     # (weapon_*). Without this, running wire again would replace a hand-tuned character (Welt) with generic custom/* clips.
     path = os.path.join("content", "skins", cid + "_default.tres")
-    if os.path.exists(path):
+    new_skin = not os.path.exists(path)
+    if not new_skin:
         old = open(path).read()
         kept = dict(re.findall(r"^(anim_\w+) = (.+)$", old, re.M))
         if kept:
@@ -906,6 +906,9 @@ def cmd_wire(cid, args):
     with open(path, "w") as f:
         f.write("\n".join(out) + "\n")
     say("Wrote %s." % path)
+    ensure_hero_json(cid)
+    if new_skin:    # an existing skin keeps its idle; `idle <id>` changes it on request
+        cmd_idle(cid, [])
     if moves is None:
         say("There is no content/characters/%s.tres yet, so the skin has no per-move clips. You still need to design" % cid)
         say("this character's stats and moves (that is your design, nothing is invented), then run wire again.")
@@ -914,6 +917,54 @@ def cmd_wire(cid, args):
         say("Make sure content/characters/%s.tres uses this skin (default_skin)." % cid)
     mark_done(cid, "wire", [path], 0)
     say("Done. Run tools/verify.sh before you commit.")
+
+
+# ---------- the per-hero choices for custom moves, and the idle the move tools need ----------
+
+HERO_ABOUT = ('Choices for custom moves; describe-move reads them. temper: "" (from the form FEEL word), relaxed, cool, playful, fierce or frantic. '
+              'acting_hand: right or left. face_can_show: true, false, or null (nobody looked yet); false when a helmet, mask or hair hides it. '
+              'run_clips: male or female. sword_side: the hip a sword hangs at.')
+IDLE_CLIP = "Mix_Idle"    # the move tools accept an imported/ clip whose name ends in Idle (tools/anim/find_clip.py idle_clip)
+
+
+def women():
+    return (read_json(os.path.join("tools", "anim", "clip_sources.json"), {}) or {}).get("women", [])
+
+
+def ensure_hero_json(cid):
+    """pipeline/<id>/hero.json with the defaults; a file that is there is the hero's own and stays."""
+    path = os.path.join(pdir(cid), "hero.json")
+    if not os.path.exists(path):
+        write_json(path, {"_about": HERO_ABOUT, "temper": "", "acting_hand": "right", "face_can_show": None,
+                          "run_clips": "female" if cid in women() else "male", "sword_side": "left"})
+        say("Wrote %s (the choices for custom moves; check them)." % path)
+    return read_json(path)
+
+
+def cmd_hero(cid, args):
+    say(json.dumps(ensure_hero_json(cid), indent=1))
+
+
+def cmd_idle(cid, args):
+    """Puts the standard idle into the 'imported' library and makes the skin stand in it. -> it worked"""
+    m = load_manifest(cid)
+    skin = os.path.join("content", "skins", cid + "_default.tres")
+    need(skin, "The skin", "Run: tools/pipeline.sh wire %s" % cid)
+    female = ensure_hero_json(cid).get("run_clips") == "female"
+    src = "assets/animations/stock/%sIdle.fbx" % ("female/" if female else "")
+    log = work(cid, "logs", "idle.log")
+    code = run(["tools/anim/import_clip.sh", cid, src, "--name", IDLE_CLIP, "--loop", "--in-place", "--fingers", "--fit-body"], log)
+    if code != 0:
+        say(tail(log))
+        say("The idle was NOT added (exit code %d), the skin is unchanged. Custom moves need it: tools/pipeline.sh idle %s" % (code, cid))
+        return False
+    write_model_scene(cid, m)    # so the model scene loads the 'imported' library
+    text = open(skin).read()
+    text = re.sub(r"^anim_idle = .*$", 'anim_idle = &"imported/%s"' % IDLE_CLIP, text, flags=re.M)
+    with open(skin, "w") as f:
+        f.write(text)
+    say("%s now stands in imported/%s (%s)." % (skin, IDLE_CLIP, src))
+    return True
 
 
 # ---------- extra looks (skins) of one character ----------
@@ -1369,6 +1420,7 @@ COMMANDS = {
     "mixamo": cmd_mixamo, "mixamo-done": cmd_mixamo_done, "attach": cmd_attach, "convert": cmd_convert, "bonemap": cmd_bonemap, "import": cmd_import,
     "model": cmd_model, "anims": cmd_anims, "qa": cmd_qa, "sheets": cmd_sheets, "wire": cmd_wire,
     "shared": cmd_shared, "stock": cmd_stock, "add-skin": cmd_add_skin, "finish": cmd_finish,
+    "hero": cmd_hero, "idle": cmd_idle,
     "all": cmd_all, "board": None, "motion": cmd_motion, "hsr": None, "character": None,
 }
 
