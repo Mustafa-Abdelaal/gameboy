@@ -15,34 +15,34 @@ color = Color(0.35, 0.5, 0.9, 1)
 script = ExtResource("2")
 name = &"hold"
 start_frame = 15
-end_frame = 45
+end_frame = 53
 color = Color(0.2, 0.75, 0.85, 1)
 
 [sub_resource type="Resource" id="beat_2"]
 script = ExtResource("2")
 name = &"wait"
-start_frame = 45
-end_frame = 60
+start_frame = 53
+end_frame = 68
 color = Color(1, 0.95, 0.5, 1)
 
 [sub_resource type="Resource" id="beat_3"]
 script = ExtResource("2")
 name = &"strike"
-start_frame = 60
-end_frame = 62
+start_frame = 68
+end_frame = 70
 color = Color(0.95, 0.6, 0.2, 1)
 
 [sub_resource type="Resource" id="beat_4"]
 script = ExtResource("2")
 name = &"follow"
-start_frame = 62
-end_frame = 68
+start_frame = 70
+end_frame = 76
 color = Color(0.85, 0.3, 0.3, 1)
 
 [sub_resource type="Resource" id="beat_5"]
 script = ExtResource("2")
 name = &"settle"
-start_frame = 68
+start_frame = 76
 end_frame = 98
 color = Color(0.35, 0.75, 0.4, 1)
 
@@ -50,13 +50,13 @@ color = Color(0.35, 0.75, 0.4, 1)
 script = ExtResource("2")
 name = &"ready"
 start_frame = 98
-end_frame = 124
+end_frame = 111
 color = Color(0.35, 0.5, 0.9, 1)
 
 [sub_resource type="Resource" id="beat_7"]
 script = ExtResource("2")
 name = &"hold"
-start_frame = 124
+start_frame = 111
 end_frame = 144
 color = Color(0.2, 0.75, 0.85, 1)
 
@@ -102,7 +102,7 @@ frame = -103
 kind = &"prop"
 scope = 0
 name = &"bomb"
-path = PackedStringArray("-103 appear L_hand 0.05 0.14", "-88 grow L_hand 0.14 0.32", "-84 rattle L_hand 0.32", "-73 grow beside_hero 0.32 1.20", "-69 rattle beside_hero 1.20", "-62 grow beside_hero 1.20 2.30", "-58 rattle beside_hero 2.30", "-42 fly drift_off 2.30", "0 burst on_target 2.30 0")
+path = PackedStringArray("-103 appear L_hand 0.05 0.14", "-88 grow L_hand 0.14 0.24", "-84 rattle L_hand 0.24", "-73 grow beside_hero 0.24 1.20", "-69 rattle beside_hero 1.20", "-63 grow beside_hero 1.20 2.30", "-59 rattle beside_hero 2.30", "-34 fly drift_off 2.30", "0 burst on_target 2.30 0")
 
 [sub_resource type="Resource" id="cue_4"]
 script = ExtResource("3")
@@ -114,33 +114,34 @@ path = PackedStringArray("there 16")
 
 [sub_resource type="Resource" id="cue_5"]
 script = ExtResource("3")
-frame = -63
+frame = -53
+kind = &"camera_move"
+scope = 0
+name = &"face_beside"
+path = PackedStringArray("there 0")
+
+[sub_resource type="Resource" id="cue_6"]
+script = ExtResource("3")
+frame = -52
 kind = &"face"
 scope = 0
 name = &"wide_smile"
 
-[sub_resource type="Resource" id="cue_6"]
+[sub_resource type="Resource" id="cue_7"]
 script = ExtResource("3")
-frame = -30
+frame = -23
 kind = &"camera_move"
 scope = 0
 name = &"face_close"
 path = PackedStringArray("there 0")
 
-[sub_resource type="Resource" id="cue_7"]
-script = ExtResource("3")
-frame = -30
-kind = &"face"
-scope = 0
-name = &"half_smile"
-
 [sub_resource type="Resource" id="cue_8"]
 script = ExtResource("3")
-frame = -24
+frame = -22
 kind = &"look"
 scope = 0
 name = &"bomb"
-frames = 15
+frames = 13
 
 [sub_resource type="Resource" id="cue_9"]
 script = ExtResource("3")
@@ -189,7 +190,7 @@ script = ExtResource("3")
 frame = 0
 kind = &"path"
 scope = 3
-path = PackedStringArray("10 up 6.2 away 5.2 rise", "25 away 8.2 fall", "45 away 8.2", "75 away 0.5", "96 home in_out")
+path = PackedStringArray("10 up 4.4 toward 5.8 rise", "25 up 6.5 toward 15.8 rise", "50 up 6.5 toward 15.8", "75 up 4 toward 3.3 fall", "82 away 0.5 fall", "96 home in_out")
 
 [sub_resource type="Resource" id="cue_16"]
 script = ExtResource("3")
@@ -231,25 +232,7 @@ tier = &"ultimate"
 
 [sub_resource type="Resource" id="cue_21"]
 script = ExtResource("3")
-frame = 20
-kind = &"wear"
-scope = 3
-name = &"soot"
-who = 1
-path = PackedStringArray("in 2", "hold 62", "out 12")
-
-[sub_resource type="Resource" id="cue_22"]
-script = ExtResource("3")
-frame = 21
-kind = &"wear"
-scope = 3
-name = &"crooked_hat"
-who = 1
-path = PackedStringArray("in 2", "hold 61", "out 12")
-
-[sub_resource type="Resource" id="cue_23"]
-script = ExtResource("3")
-frame = 22
+frame = 7
 kind = &"gust"
 scope = 3
 name = &"away"
@@ -257,9 +240,27 @@ amount = 1
 who = 1
 frames = 12
 
+[sub_resource type="Resource" id="cue_22"]
+script = ExtResource("3")
+frame = 28
+kind = &"wear"
+scope = 3
+name = &"soot"
+who = 1
+path = PackedStringArray("in 2", "hold 54", "out 12")
+
+[sub_resource type="Resource" id="cue_23"]
+script = ExtResource("3")
+frame = 29
+kind = &"wear"
+scope = 3
+name = &"crooked_hat"
+who = 1
+path = PackedStringArray("in 2", "hold 53", "out 12")
+
 [sub_resource type="Resource" id="cue_24"]
 script = ExtResource("3")
-frame = 23
+frame = 30
 kind = &"camera_move"
 scope = 0
 name = &"face_close"
@@ -267,19 +268,12 @@ path = PackedStringArray("there 0")
 
 [sub_resource type="Resource" id="cue_25"]
 script = ExtResource("3")
-frame = 23
-kind = &"face"
-scope = 0
-name = &"pain"
-
-[sub_resource type="Resource" id="cue_26"]
-script = ExtResource("3")
 frame = 38
 kind = &"face"
 scope = 0
 name = &"neutral"
 
-[sub_resource type="Resource" id="cue_27"]
+[sub_resource type="Resource" id="cue_26"]
 script = ExtResource("3")
 frame = 38
 kind = &"look"
@@ -288,35 +282,35 @@ name = &"camera"
 who = 1
 frames = 44
 
-[sub_resource type="Resource" id="cue_28"]
+[sub_resource type="Resource" id="cue_27"]
 script = ExtResource("3")
 frame = 39
 kind = &"face"
 scope = 0
 name = &"blink"
 
-[sub_resource type="Resource" id="cue_29"]
+[sub_resource type="Resource" id="cue_28"]
 script = ExtResource("3")
 frame = 47
 kind = &"face"
 scope = 0
 name = &"blink"
 
-[sub_resource type="Resource" id="cue_30"]
+[sub_resource type="Resource" id="cue_29"]
 script = ExtResource("3")
 frame = 55
 kind = &"face"
 scope = 0
 name = &"innocent"
 
-[sub_resource type="Resource" id="cue_31"]
+[sub_resource type="Resource" id="cue_30"]
 script = ExtResource("3")
 frame = 82
 kind = &"react"
 scope = 3
 name = &"get_up"
 
-[sub_resource type="Resource" id="cue_32"]
+[sub_resource type="Resource" id="cue_31"]
 script = ExtResource("3")
 frame = 82
 kind = &"camera_shot"
@@ -330,4 +324,4 @@ fps = 30
 contact_frame = 104
 fallback_hit_gap_frames = 9
 beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5"), SubResource("beat_6"), SubResource("beat_7"), SubResource("beat_8"), SubResource("beat_9")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27"), SubResource("cue_28"), SubResource("cue_29"), SubResource("cue_30"), SubResource("cue_31"), SubResource("cue_32")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27"), SubResource("cue_28"), SubResource("cue_29"), SubResource("cue_30"), SubResource("cue_31")])

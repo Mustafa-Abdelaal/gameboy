@@ -7,6 +7,7 @@ pos is in the character's own space (x = its left, y = up, z = forward), rot is 
 import math
 
 import find_clip as fc
+import gesture_words as gw
 
 C = fc.LIMITS["check"]
 W = fc.LIMITS["words"]
@@ -287,7 +288,7 @@ def limb_speeds(motion):
 def strike_problems(motion, where, contacts, parts):
     out, speeds, others = [], limb_speeds(motion), None
     for b in where.beats:
-        if b["verb"] not in ("strike", "toss") or b["lead"] not in LIMBS:
+        if b["verb"] not in ("strike", "toss") or b["lead"] not in LIMBS or gw.gentle(b):
             continue
         a, z = max(0, round(where.sec(b["a"]) * F) - 4), round(where.sec(b["b"]) * F) + 4
         window = {k: s[a:z] for k, s in speeds.items()}
@@ -430,7 +431,7 @@ def body_problems(motion, moment, where):
         return []
     fail = most < C["body_change_fail"]
     return [("FAIL" if fail else "WARN", "%s: hips, chest and head get only %.3f hip heights away from one pose to another (most between %.2f s and %.2f s); the stillest real Star Rail attack does %.2f.  "
-             "Fix: a gesture: run plan again with --force, it writes the body. Own keys: shift Hips_pos, turn Hips and Chest."
+             "Fix: a gesture: run plan again, it writes the body. Own keys: shift Hips_pos, turn Hips and Chest."
              % ("only the arm moves" if fail else "the body moves little", most, i / F, j / F, C["body_change_real"]))]
 
 

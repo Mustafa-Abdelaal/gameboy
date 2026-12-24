@@ -18,16 +18,16 @@ preset = &"magic_circle"
 palette = &"light"
 size = &"M"
 direction = &"auto"
-at = "contact-34"
+at = "contact-24"
 weight = &"light"
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
-preset = &"pillar"
+preset = &"hit_burst"
 palette = &"light"
-size = &"M"
-direction = &"auto"
-at = "contact-4"
+size = &"S"
+direction = &"up"
+at = "contact"
 weight = &"light"
 
 [sub_resource type="Resource" id="e3"]
@@ -36,27 +36,45 @@ preset = &"hit_burst"
 palette = &"light"
 size = &"M"
 direction = &"up"
-at = "contact"
+at = "contact+14"
 weight = &"light"
 
 [sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+preset = &"pillar"
+palette = &"light"
+size = &"M"
+direction = &"auto"
+at = "contact+24"
+weight = &"light"
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+preset = &"hit_burst"
+palette = &"light"
+size = &"L"
+direction = &"up"
+at = "contact+28"
+weight = &"light"
+
+[sub_resource type="Resource" id="e6"]
 script = ExtResource("entry")
 preset = &"embers"
 palette = &"fire"
 size = &"M"
 direction = &"auto"
-at = "contact+2"
+at = "contact+30"
 weight = &"light"
 
-[sub_resource type="Resource" id="e5"]
+[sub_resource type="Resource" id="e7"]
 script = ExtResource("entry")
 preset = &"dust_puff"
 palette = &"fire"
 size = &"S"
 direction = &"auto"
-at = "contact+4"
+at = "contact+30"
 weight = &"light"
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7")])

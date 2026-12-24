@@ -25,11 +25,13 @@ class Pick(unittest.TestCase):
         return check_form.parse(check_form.forms(path)[0])[1]
 
     def test_alices_three_moves(self):
-        for name, kind, move, frame, times in (("Basic", "basic", "cast_front_follow", -45, ["release 33", "hit 45", "home 74"]),
-                                               ("Light", "light", "cast_front_follow", -76, ["release 36", "hit 76", "home 111"]),
-                                               ("Heavy", "heavy", "heavy_low_blast", -71, ["release 59", "hit 71", "home 89"])):
-            got = camera_pick.pick(kind, True, self.form(name))
-            self.assertEqual((got["name"], got["frame"], got["times"]), (move, frame, times))
+        got = camera_pick.pick("heavy", True, self.form("Heavy"))
+        self.assertEqual((got["name"], got["frame"], got["times"]), ("heavy_low_blast", -71, ["release 59", "hit 71", "home 89"]))
+        for name, shots in (("Basic", [("face_front", -46, "there 0"), ("flight_follow", -11, "there 9")]),
+                            ("Light", [("face_front", -59, "there 0"), ("flight_follow", -30, "there 12")])):
+            got = camera_pick.pick(name.lower(), True, self.form(name))    # her face, then behind the thing that flies; no face after the hit
+            self.assertIsNone(got["name"])
+            self.assertEqual([(s["name"], s["frame"], " ".join(s["times"])) for s in got["shots"]], shots)
             self.assertEqual([w for i, w in got["rows"].items() if w], [], name)
 
     def test_the_framing_words_count(self):

@@ -51,6 +51,9 @@ class CardCheck(unittest.TestCase):
     def test_a_gap_between_shots_is_a_fault(self):
         self.assertTrue(faults(swap("S | -288>-232", "S | -280>-232")))
 
+    def test_a_throw_farther_than_the_game_allows_is_a_fault(self):
+        self.assertTrue(any("along the floor" in x for x in faults(swap("8.7 m left", "14 m left"))))
+
     def test_unknown_names_are_faults(self):
         for old, new in (("| LOW_BEHIND@25", "| SKYCAM@25"), ("SET:whole", "SET:nowhere"), ("set storybook", "set storibook"), ("| welt_lattice_break", "| no_such_sound")):
             found = faults(swap(old, new))
@@ -59,9 +62,9 @@ class CardCheck(unittest.TestCase):
 
     def test_a_new_thing_that_flashes_by_is_a_fault(self):
         for old, new, says in (
-                ("held -48>-24, fall -24>0", "held -48>-10, fall -10>0", "falls too fast"),
-                ("held -48>-24, fall -24>0", "held -48>-40, fall -40>0", "silence"),
-                ("charge -150>-48, held -48>-24", "charge -90>-48, held -48>-24", "charge is too short"),
+                ("held -58>-40, fall -40>0", "held -58>-10, fall -10>0", "falls too fast"),
+                ("held -58>-40, fall -40>0", "held -58>-50, fall -50>0", "silence"),
+                ("charge -150>-58, held -58>-40", "charge -90>-58, held -58>-40", "charge is too short"),
                 ("tear 8>28, blast 28>106", "tear 8>28, blast 28>60", "breaks too fast"),
                 ("P | -506>-486 | grimoire_grand", "P | -470>-450 | grimoire_grand", "last look"),
                 ("V | -396>-380", "V | -426>-410", "hand is up"),
@@ -89,12 +92,30 @@ class CardCheck(unittest.TestCase):
         self.assertTrue(any("name card" in x for x in faults(swap("F | -510>-474 | half_smile", "F | -510>-474 | grin"))))
 
     def test_after_a_charge_comes_silence_and_then_force_in_steps(self):
-        self.assertTrue(any("no silence" in x for x in faults(swap("charge -150>-48, held -48>-24", "charge -150>-24"))))
-        self.assertTrue(any("in the silence" in x for x in faults(swap("N | -62 |", "N | -40 |"))))
+        self.assertTrue(any("no silence" in x for x in faults(swap("charge -150>-58, held -58>-40", "charge -150>-40"))))
+        self.assertTrue(any("in the silence" in x for x in faults(swap("N | -62 |", "N | -50 |"))))
         self.assertTrue(any("steps" in x for x in faults(swap("press 0>8, tear 8>28, blast 28>106", "press 0>8, blast 8>106"))))
 
     def test_a_part_of_the_set_can_be_the_thing_that_hits(self):
-        self.assertTrue(any("no P row brings" in x for x in faults(swap("held -48>-24, fall -24>0", "held -48>0"))))
+        self.assertTrue(any("no P row brings" in x for x in faults(swap("held -58>-40, fall -40>0", "held -58>0"))))
+
+    def test_enemies_do_not_stand_on_the_thing_that_fell_on_them(self):
+        found = faults(swap("E | 0>28 | crushed", "E | 0>28 | jolt"))
+        self.assertTrue(any("stand unharmed" in x for x in found), found)
+        found = faults(swap("E | 28>68 | fly", "E | 28>68 | stand"))
+        self.assertTrue(any("just stand there again" in x for x in found), found)
+        found = faults(swap("E | 0>28 | crushed", "E | -40>28 | crushed"))
+        self.assertTrue(any("nothing hits them" in x for x in found), found)
+
+
+class Crushed(unittest.TestCase):
+    def test_they_are_gone_under_it_and_come_out_flying_and_tumbling(self):
+        plan = ult.build(ult.Card("alice", CARD))
+        away = [(c["frame"], c["kind"]) for c in plan["cues"] if c.get("who") == 0 and c["kind"] in ("hide", "show") and 0 <= c["frame"] <= 20]
+        self.assertEqual(away, [(ult.TABLE["hit"]["covered"] // 2, "hide"), (14, "show")])
+        path = next(c["path"] for c in plan["cues"] if c["kind"] == "path" and c["who"] == 0)
+        self.assertIn("right 8.7 spin 2 fall", " ".join(path))     # they face the hero: their right is the picture's left
+        self.assertNotIn("spin", path[-1])
 
 
 class Clock(unittest.TestCase):
@@ -235,6 +256,38 @@ class Wire(unittest.TestCase):
         before = snapshot(self.root)[path]
         quiet(ult.do_wire, ult.Card("alice", CARD), False)
         self.assertEqual(before, snapshot(self.root)[path])
+
+
+class Blow(unittest.TestCase):
+    def rows(self, moved=0.0, hidden=False, far=4.0):
+        camera = {"at": [0, 1.6, 0], "right": [1, 0, 0], "up": [0, 1, 0], "back": [0, 0, 1], "fov": 64.0}
+        row = lambda y, gone: dict(camera=camera, enemies=[{"hidden": gone, "bones": {"Head": [0, y, -far], "Hips": [0, y, -far]}}])
+        return [row(1.6, False)] * 5 + [row(1.6 - moved, hidden)] * 28 + [row(1.6, False)] * 40
+
+    def ask(self, lit, **more):
+        return {x[0]: x[1] for x in watch_ult.after_the_hit(ult.Card("alice", CARD), self.rows(**more), lit, 5, 1.95, 16 / 9)}
+
+    def test_an_enemy_left_standing_and_a_calm_picture_are_told(self):
+        said = self.ask([[.1] * 144] * 45)
+        self.assertFalse(said["the blow reaches the enemies"] or said["the picture answers the blow"])
+
+    def test_buried_or_moved_enemies_and_a_moving_picture_are_right(self):
+        lit = [[.1] * 144] * 15 + [[.1] * 60 + [.3] * 84] * 30
+        self.assertTrue(all(self.ask(lit, hidden=True).values()))
+        self.assertTrue(all(self.ask(lit, moved=.5).values()))
+
+    def test_a_thrown_enemy_that_is_a_speck_is_told(self):
+        lit = [[.1] * 144] * 73
+        self.assertTrue(self.ask(lit, hidden=True)["the throw can be seen"])
+        self.assertFalse(self.ask(lit, hidden=True, far=9.0)["the throw can be seen"])
+        self.assertFalse(self.ask(lit, hidden=True, far=-4.0)["the throw can be seen"])     # behind the camera
+
+    def test_a_dark_wide_picture_is_told_and_a_charge_may_be_darker(self):
+        card = ult.Card("alice", CARD)
+        shots = [ult.read_shot(r) for r in card.rows["S"]]
+        said = {x[0].split("(")[1].split(">")[0]: x[1] for x in watch_ult.clear_pictures(card, shots, [[.06] * 144] * 660, -510)}
+        self.assertFalse(said["-232"])   # the whole book
+        self.assertTrue(said["-58"])     # the silence before the fall
 
 
 class Flashes(unittest.TestCase):

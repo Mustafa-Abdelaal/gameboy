@@ -190,7 +190,7 @@ def arm(side, beats, all_acts, sec, end, size, after_cast, body=None, lower=None
             if out.pose != pose_in(known(name), "wait", side):
                 out.wait_until(a)
                 out.reach(a + C["rush"] * (z - a), name, "wait")
-            out.wait_until(a)
+            out.wait_until(max(a, z - TIMES["blow_most"] / F))    # a long beat waits longer; the blow itself stays quick
             out.reach(z, name, "hit", "in")
             free, floats = False, name
         elif strikes(name):

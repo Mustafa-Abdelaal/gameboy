@@ -6,7 +6,7 @@
 #   preset    a name from content/presentation/fx_presets/; `basic` = a whole light attack made of them
 #   palette, weight, direction   words from content/presentation/fx_picks.tres (default: light light auto)
 # A palette other than `light` or a weight other than `light` is added to the sheet's file name.
-# Big effects are shown in the size they are made for (LARGE in game/dev/fx_bench.gd). FX_BENCH_SIZE = S, M, L or XL.
+# Big effects are shown in the size they are made for (LARGE in game/dev/fx_bench.gd). FX_BENCH_SIZE = S, M, L, XL or XXL.
 # FX_BENCH_WIDE=1 = from the battle's distance, whole body in the picture (added to the file name).
 # New pictures or scripts must be imported first: tools/godot.sh import
 # FX_BENCH_OUT = folder for the single frames (default ~/.cache/gameboy-fx-bench); FX_BENCH_SHEETS = folder for

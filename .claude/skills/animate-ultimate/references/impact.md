@@ -38,6 +38,15 @@ If the slow motion before the hit does the freeze's job, write freeze 0 and let 
 **The flash** is one fixed, soft, white-gold flash. The flash limiter (it protects players with epilepsy) has the last word
 and stays as it is; if it refuses the flash, report it. Never change its file.
 
+## A giant thing that falls on them
+
+- It is about as wide as the stage. Its shadow swallows everybody first, and it takes about 40 frames to come down.
+- `E | 0>28 | crushed` = pressed under it and out of sight. Then `E | 28>68 | fly | ..., tumbling 2 turns` = the burst throws
+  them, turning over. G rows: 6 to 8 m up. Bring them straight at the camera and past the lens (Alice: `8.7 m left`, G 6.2 m
+  up on the last `fly` frame, then a `tumble` row down): beside or behind the blast they are a speck nobody sees.
+- Frames 0 to 24 are part of the blow. The floor sinks, cracks run, dust shoots out, the arena jolts, all at once from 0.
+- Dark before bright: show the place clear and warm first, or nobody feels it getting dark.
+
 ## Cracks and craters
 
 - Hero marked "ground" in `FEEL` or `MUST_READ_AS`: tilted slabs that stay until the camera goes home.

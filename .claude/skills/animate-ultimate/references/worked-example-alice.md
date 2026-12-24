@@ -10,6 +10,9 @@
 | "the same over the top power ... instead of just bonking the enemy" | the set's own seal, as wide as the stage: `fall press tear blast` in one shot `SET:blast`; `mega_blast` at 28, a second ring at 52 |
 | "Up to about 11 seconds" | the X row `total length` |
 
+After the second film the hit was still a bonk: the enemy stood unharmed on the fallen seal, the seal covered only the ring, and nothing
+moved for 24 frames. Now: `E | 0>28 | crushed`, a seal as wide as the book, and floor, cracks, dust and jolt from frame 0.
+
 Learned: his smile shot stays away from the name card; a detail of a world needs its own camera and thickness, seen from
 45 degrees; she needs a lamp of her own in the dark set, or the silent shot shows a black shape; hot pieces of wax look like cardboard, so
 they start dark red. The rest of this page is the **first** version; what it says about words and rows still holds.

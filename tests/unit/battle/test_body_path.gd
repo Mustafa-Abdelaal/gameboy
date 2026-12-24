@@ -85,6 +85,17 @@ func test_only_a_cut_is_a_jump() -> void:
 	assert_bool(path.jumps_between(8.0, 12.0)).is_false()
 
 
+func test_a_thrown_body_tumbles_and_ends_upright() -> void:
+	var path := BodyPath.parse(PackedStringArray(["10 up 4 away 2 spin 1 rise", "20 away 4 spin 1.75 fall", "30 away 5", "40 home"]))
+	assert_array(Array(path.problems)).is_empty()
+	assert_vector(path.at(10.0, Vector3.ZERO)).is_equal_approx(Vector3(0, 4, -2), Vector3.ONE * CLOSE)
+	assert_float(path.spin_at(5.0)).is_equal_approx(0.5, CLOSE)
+	assert_float(path.spin_at(20.0)).is_equal_approx(1.75, CLOSE)
+	assert_float(path.spin_at(25.0)).is_equal_approx(1.75, CLOSE)  # no word: it keeps its turns
+	assert_float(path.spin_at(40.0)).is_equal_approx(2.0, CLOSE)
+	assert_str(_said([_path(["6 up 1 spin", "8 home"])])).contains("needs a number of turns")
+
+
 func test_a_wrong_path_line_is_told_in_plain_words() -> void:
 	var cases := {
 		"no points": [],

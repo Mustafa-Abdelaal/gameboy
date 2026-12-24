@@ -7,85 +7,84 @@
 [ext_resource type="ArrayMesh" path="res://assets/props/storybook/storybook_walls.res" id="5_p84jt"]
 [ext_resource type="Material" path="res://content/presentation/stage_sets/storybook_sky.tres" id="6_tha0u"]
 [ext_resource type="ArrayMesh" path="res://assets/props/storybook/storybook_sky.res" id="7_n3mrn"]
-[ext_resource type="ArrayMesh" path="res://assets/props/alice/finale_seal_wax.res" id="8_riwrv"]
-[ext_resource type="Material" path="res://content/presentation/props/alice_wax.tres" id="9_h4wvh"]
-[ext_resource type="Material" path="res://content/presentation/props/alice_wax_field.tres" id="10_1a8s2"]
-[ext_resource type="Material" path="res://content/presentation/props/alice_gold.tres" id="11_do2i6"]
-[ext_resource type="ArrayMesh" path="res://assets/props/alice/finale_seal_gold.res" id="12_ttvhk"]
+[ext_resource type="Material" path="res://content/presentation/stage_sets/storybook_wax.tres" id="8_c5xlg"]
+[ext_resource type="ArrayMesh" path="res://assets/props/storybook/storybook_seal.res" id="9_8sbjb"]
+[ext_resource type="Material" path="res://content/presentation/stage_sets/storybook_dust.tres" id="12_riwrv"]
 [ext_resource type="Material" path="res://content/presentation/props/alice_wax_splinter.tres" id="13_8bakb"]
+[ext_resource type="ArrayMesh" path="res://assets/props/storybook/storybook_dust.res" id="13_h4wvh"]
 [ext_resource type="ArrayMesh" path="res://assets/props/alice/finale_seal_shards.res" id="14_a3jpv"]
 [ext_resource type="Material" path="res://content/presentation/stage_sets/storybook_streams.tres" id="15_bt0gr"]
 [ext_resource type="ArrayMesh" path="res://assets/props/storybook/storybook_streams.res" id="16_nnc4k"]
 [ext_resource type="Material" path="res://content/presentation/stage_sets/storybook_pillar.tres" id="17_4w1kj"]
 [ext_resource type="ArrayMesh" path="res://assets/props/storybook/storybook_tube.res" id="18_fpcqp"]
 
-[sub_resource type="Gradient" id="Gradient_8sbjb"]
+[sub_resource type="Gradient" id="Gradient_c5xlg"]
 interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.13, 0.24, 0.4, 0.62)
 colors = PackedColorArray(1, 0.72, 0.3, 1, 0.8, 0.22, 0.06, 1, 0.42, 0.03, 0.05, 1, 0.15, 0.01, 0.03, 1, 0.02, 0.005, 0.015, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_riwrv"]
-gradient = SubResource("Gradient_8sbjb")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8sbjb"]
+gradient = SubResource("Gradient_c5xlg")
 width = 512
 height = 512
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4wvh"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_riwrv"]
 shading_mode = 0
-albedo_texture = SubResource("GradientTexture2D_riwrv")
+albedo_texture = SubResource("GradientTexture2D_8sbjb")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_1a8s2"]
-material = SubResource("StandardMaterial3D_h4wvh")
+[sub_resource type="PlaneMesh" id="PlaneMesh_h4wvh"]
+material = SubResource("StandardMaterial3D_riwrv")
 size = Vector2(44, 44)
 
-[sub_resource type="Animation" id="Animation_do2i6"]
+[sub_resource type="Animation" id="Animation_1a8s2"]
 length = 1.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Lamp:light_energy")
+tracks/0/path = NodePath("Day:light_energy")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.52),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [2.6, 0.0]
+"values": [0.95, 0.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Floor:instance_shader_parameters/burst")
+tracks/1/path = NodePath("Lamp:light_energy")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.52),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [3.2, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Floor:instance_shader_parameters/burst")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.65),
 "transitions": PackedFloat32Array(0.8, 1),
 "update": 0,
 "values": [0.0, 1.0]
 }
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Walls:instance_shader_parameters/burst")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.104, 0.91),
-"transitions": PackedFloat32Array(1, 0.8, 1),
-"update": 0,
-"values": [0.0, 0.0, 1.0]
-}
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sky:instance_shader_parameters/burst")
+tracks/3/path = NodePath("Walls:instance_shader_parameters/burst")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.52, 1.3),
+"times": PackedFloat32Array(0, 0.104, 0.91),
 "transitions": PackedFloat32Array(1, 0.8, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
@@ -93,101 +92,125 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Seal:visible")
+tracks/4/path = NodePath("Sky:instance_shader_parameters/burst")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"times": PackedFloat32Array(0, 0.52, 1.3),
+"transitions": PackedFloat32Array(1, 0.8, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Splinters:visible")
+tracks/5/path = NodePath("Seal:visible")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Splinters:instance_shader_parameters/burst")
+tracks/6/path = NodePath("Splinters:visible")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Splinters:instance_shader_parameters/burst")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
 "times": PackedFloat32Array(0, 0.91),
 "transitions": PackedFloat32Array(0.5, 1),
 "update": 0,
 "values": [0.0, 1.0]
 }
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Splinters:instance_shader_parameters/drift")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Splinters:instance_shader_parameters/drift")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
 "times": PackedFloat32Array(0, 0.39, 0.91),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
 }
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("Splinters:instance_shader_parameters/heat")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Splinters:instance_shader_parameters/heat")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
 "times": PackedFloat32Array(0, 1.3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.12, 0.0]
 }
-tracks/9/type = "value"
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/path = NodePath("Pit:visible")
-tracks/9/interp = 1
-tracks/9/loop_wrap = true
-tracks/9/keys = {
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Pit:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
 "times": PackedFloat32Array(0, 0.585),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
 }
-tracks/10/type = "value"
-tracks/10/imported = false
-tracks/10/enabled = true
-tracks/10/path = NodePath("Pillar:scale")
-tracks/10/interp = 1
-tracks/10/loop_wrap = true
-tracks/10/keys = {
-"times": PackedFloat32Array(0, 0.325, 0.468, 0.715, 1.3),
-"transitions": PackedFloat32Array(0.4, 1, 0.3, 1, 1),
-"update": 0,
-"values": [Vector3(1.1, 30, 1.1), Vector3(2.2, 32, 2.2), Vector3(1.8, 32, 1.8), Vector3(3.6, 36, 3.6), Vector3(4.2, 36, 4.2)]
-}
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Pillar:instance_shader_parameters/gone")
+tracks/11/path = NodePath("Jets:instance_shader_parameters/share")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0, 0.715, 1.235),
+"times": PackedFloat32Array(0, 0.78),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.5, 1.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Pillar:scale")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.156, 0.364, 0.546, 1.3),
+"transitions": PackedFloat32Array(0.35, 1, 0.3, 1, 1),
+"update": 0,
+"values": [Vector3(2.4, 34, 2.4), Vector3(4.2, 34, 4.2), Vector3(3.4, 34, 3.4), Vector3(7, 36, 7), Vector3(7.6, 36, 7.6)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Pillar:instance_shader_parameters/gone")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.65, 1.235),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
 }
 
-[sub_resource type="Animation" id="Animation_ttvhk"]
+[sub_resource type="Animation" id="Animation_do2i6"]
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -224,37 +247,85 @@ tracks/2/keys = {
 "update": 0,
 "values": [0.42, 0.47]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Floor:instance_shader_parameters/lamplit")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.35]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Walls:instance_shader_parameters/lamplit")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.35]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sky:instance_shader_parameters/lamplit")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.35]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Day:light_energy")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.9]
+}
 
-[sub_resource type="Animation" id="Animation_8bakb"]
+[sub_resource type="Animation" id="Animation_ttvhk"]
 length = 1.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Lamp:light_energy")
+tracks/0/path = NodePath("Day:light_energy")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.6),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.8, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, 2.6]
+"values": [3.8, 1.71, 0.95]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Floor:instance_shader_parameters/charge")
+tracks/1/path = NodePath("Lamp:light_energy")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 1.6),
-"transitions": PackedFloat32Array(1.4, 1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 1.0]
+"values": [0.0, 3.2]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Walls:instance_shader_parameters/charge")
+tracks/2/path = NodePath("Floor:instance_shader_parameters/charge")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -266,7 +337,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sky:instance_shader_parameters/charge")
+tracks/3/path = NodePath("Walls:instance_shader_parameters/charge")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -278,101 +349,125 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Streams:instance_shader_parameters/flow")
+tracks/4/path = NodePath("Sky:instance_shader_parameters/charge")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1.4, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Streams:instance_shader_parameters/flow")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.05, 1.0]
 }
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Streams:instance_shader_parameters/gone")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Streams:instance_shader_parameters/gone")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.0]
 }
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Seal:visible")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Seal:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
 "times": PackedFloat32Array(0, 0.768),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
 }
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Seal:position")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.768, 1.6),
-"transitions": PackedFloat32Array(1, 0.6, 1),
-"update": 0,
-"values": [Vector3(0, 6.6, 0), Vector3(0, 6.6, 0), Vector3(0, 9.6, 0)]
-}
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Seal:scale")
+tracks/8/path = NodePath("Seal:position")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
 "times": PackedFloat32Array(0, 0.768, 1.6),
-"transitions": PackedFloat32Array(1, 1.5, 1),
+"transitions": PackedFloat32Array(1, 0.6, 1),
 "update": 0,
-"values": [Vector3(1, 1, 1), Vector3(1.6, 1.6, 1.6), Vector3(15, 15, 15)]
+"values": [Vector3(0, 6.6, 0), Vector3(0, 6.6, 0), Vector3(0, 12.6, -0.6)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Seal:rotation")
+tracks/9/path = NodePath("Seal:scale")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
 "times": PackedFloat32Array(0, 0.768, 1.6),
-"transitions": PackedFloat32Array(1, 0.6, 1),
+"transitions": PackedFloat32Array(1, 1.6, 1),
 "update": 0,
-"values": [Vector3(0, -7, 0), Vector3(0, -7, 0), Vector3(0, 0, 0)]
+"values": [Vector3(1, 1, 1), Vector3(0.5, 0.5, 0.5), Vector3(10, 10, 10)]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Seal/Wax:instance_shader_parameters/heat")
+tracks/10/path = NodePath("Seal:rotation")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0, 0.768, 1.2, 1.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.768, 1.6),
+"transitions": PackedFloat32Array(1, 0.6, 1),
 "update": 0,
-"values": [1.0, 0.8, 0.25, 0.06]
+"values": [Vector3(0, -7, 0), Vector3(0, -7, 0), Vector3(-0.2617994, 0, 0)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Seal/Gold:instance_shader_parameters/heat")
+tracks/11/path = NodePath("Seal/Wax:instance_shader_parameters/heat")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
 "times": PackedFloat32Array(0, 0.768, 1.2, 1.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [1.0, 0.8, 0.25, 0.06]
+"values": [1.0, 0.9, 0.3, 0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Seal/Wax:instance_shader_parameters/below")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Seal/Wax:instance_shader_parameters/crack")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
 }
 
-[sub_resource type="Animation" id="Animation_a3jpv"]
+[sub_resource type="Animation" id="Animation_8bakb"]
 length = 0.467
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -447,145 +542,97 @@ tracks/5/keys = {
 "values": [0.0, 1.0]
 }
 
-[sub_resource type="Animation" id="Animation_bt0gr"]
-length = 0.35
+[sub_resource type="Animation" id="Animation_a3jpv"]
+length = 0.75
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Lamp:light_energy")
+tracks/0/path = NodePath("Streams:instance_shader_parameters/gone")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [2.6]
+"values": [1.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Streams:instance_shader_parameters/gone")
+tracks/1/path = NodePath("Seal:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(2.3, 1),
 "update": 0,
-"values": [1.0]
+"values": [Vector3(0, 12.950001, -0.6), Vector3(0, 2.9, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Seal:position")
+tracks/2/path = NodePath("Seal:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.35),
-"transitions": PackedFloat32Array(2.6, 1),
+"times": PackedFloat32Array(0, 0.3375, 0.75),
+"transitions": PackedFloat32Array(1, 1.8, 1),
 "update": 0,
-"values": [Vector3(0, 9.75, 0), Vector3(0, 0.9, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_nnc4k"]
-length = 0.4
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Lamp:light_energy")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [2.6]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Floor:instance_shader_parameters/charge")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Walls:instance_shader_parameters/charge")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
+"values": [Vector3(-0.2617994, 0, 0), Vector3(-0.2617994, 0, 0), Vector3(-0.034906585, 0, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sky:instance_shader_parameters/charge")
+tracks/3/path = NodePath("Walls:instance_shader_parameters/press")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.375, 0.75),
+"transitions": PackedFloat32Array(1, 1.5, 1),
 "update": 0,
-"values": [1.0]
+"values": [0.0, 0.0, 0.8]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Streams:instance_shader_parameters/gone")
+tracks/4/path = NodePath("Seal/Wax:instance_shader_parameters/below")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.55]
+}
+
+[sub_resource type="Animation" id="Animation_bt0gr"]
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Streams:instance_shader_parameters/gone")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 1.0]
 }
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Seal:position")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Seal:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
+"transitions": PackedFloat32Array(0.5, 1),
 "update": 0,
-"values": [Vector3(0, 9.6, 0), Vector3(0, 9.75, 0)]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Seal/Wax:instance_shader_parameters/heat")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.1, 0.0]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Seal/Gold:instance_shader_parameters/heat")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.1, 0.0]
+"values": [Vector3(0, 12.6, -0.6), Vector3(0, 12.950001, -0.6)]
 }
 
-[sub_resource type="Animation" id="Animation_4w1kj"]
+[sub_resource type="Animation" id="Animation_nnc4k"]
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -623,8 +670,56 @@ tracks/2/keys = {
 "update": 0,
 "values": [1.1]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Floor:instance_shader_parameters/lamplit")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Walls:instance_shader_parameters/lamplit")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sky:instance_shader_parameters/lamplit")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Day:light_energy")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.8]
+}
 
-[sub_resource type="Animation" id="Animation_fpcqp"]
+[sub_resource type="Animation" id="Animation_4w1kj"]
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -649,8 +744,56 @@ tracks/1/keys = {
 "update": 0,
 "values": [0.0, 0.0, 0.42]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Floor:instance_shader_parameters/lamplit")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.2, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Walls:instance_shader_parameters/lamplit")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.2, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sky:instance_shader_parameters/lamplit")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.2, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Day:light_energy")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 3.8]
+}
 
-[sub_resource type="Animation" id="Animation_mq3j5"]
+[sub_resource type="Animation" id="Animation_fpcqp"]
 length = 0.15
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -662,29 +805,29 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.15),
 "transitions": PackedFloat32Array(0.4, 1),
 "update": 0,
-"values": [Vector3(0, 0.9, 0), Vector3(0, -0.3, 0)]
+"values": [Vector3(0, 2.9, 0), Vector3(0, -0.55, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Floor:instance_shader_parameters/press")
+tracks/1/path = NodePath("Seal:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.15),
 "transitions": PackedFloat32Array(0.4, 1),
 "update": 0,
-"values": [0.0, 1.0]
+"values": [Vector3(-0.034906585, 0, 0), Vector3(0, 0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Walls:instance_shader_parameters/press")
+tracks/2/path = NodePath("Floor:instance_shader_parameters/press")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.15),
-"transitions": PackedFloat32Array(0.4, 1),
+"transitions": PackedFloat32Array(0.35, 1),
 "update": 0,
 "values": [0.0, 1.0]
 }
@@ -696,48 +839,108 @@ tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.15),
-"transitions": PackedFloat32Array(0.4, 1),
+"transitions": PackedFloat32Array(0.35, 1),
 "update": 0,
 "values": [0.0, 1.0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Floor:instance_shader_parameters/crack")
+tracks/4/path = NodePath("Walls:instance_shader_parameters/press")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.15),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 0.3]
+"values": [0.8, 1.0]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Walls:instance_shader_parameters/crack")
+tracks/5/path = NodePath("Floor:instance_shader_parameters/crack")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.15),
-"transitions": PackedFloat32Array(1, 1),
+"transitions": PackedFloat32Array(0.6, 1),
 "update": 0,
-"values": [0.0, 0.3]
+"values": [0.0, 0.75]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Pit:visible")
+tracks/6/path = NodePath("Walls:instance_shader_parameters/crack")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(0.6, 1),
+"update": 0,
+"values": [0.0, 0.75]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Pit:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Jets:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Jets:instance_shader_parameters/share")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.17]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Floor:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(0.4, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.6, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Walls:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(0.4, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.6, 0)]
+}
 
-[sub_resource type="Animation" id="Animation_hkenb"]
+[sub_resource type="Animation" id="Animation_mq3j5"]
 length = 1.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -824,7 +1027,7 @@ tracks/6/keys = {
 "values": [false]
 }
 
-[sub_resource type="Animation" id="Animation_85yqv"]
+[sub_resource type="Animation" id="Animation_hkenb"]
 length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -833,10 +1036,10 @@ tracks/0/path = NodePath("Floor:instance_shader_parameters/crack")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.4),
+"times": PackedFloat32Array(0, 0.24),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.3, 1.0]
+"values": [0.75, 1.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -845,10 +1048,10 @@ tracks/1/path = NodePath("Walls:instance_shader_parameters/crack")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.4),
+"times": PackedFloat32Array(0, 0.24),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.3, 1.0]
+"values": [0.75, 1.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -857,121 +1060,169 @@ tracks/2/path = NodePath("Sky:instance_shader_parameters/crack")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.08, 0.4),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.12),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 0.0, 1.0]
+"values": [0.0, 1.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Seal:position")
+tracks/3/path = NodePath("Jets:instance_shader_parameters/share")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, -0.3, 0), Vector3(0, -0.6, 0)]
+"values": [0.17, 0.5]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Seal/Wax:instance_shader_parameters/heat")
+tracks/4/path = NodePath("Floor:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.12, 0.24, 0.4),
+"transitions": PackedFloat32Array(0.5, 0.6, 1, 1),
 "update": 0,
-"values": [0.0, 0.3]
+"values": [Vector3(0, -0.6, 0), Vector3(0, 0.3, 0), Vector3(0, -0.15, 0), Vector3(0, 0.1, 0)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Seal/Gold:instance_shader_parameters/heat")
+tracks/5/path = NodePath("Walls:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.12, 0.24, 0.4),
+"transitions": PackedFloat32Array(0.5, 0.6, 1, 1),
 "update": 0,
-"values": [0.0, 0.3]
+"values": [Vector3(0, -0.6, 0), Vector3(0, 0.3, 0), Vector3(0, -0.15, 0), Vector3(0, 0.1, 0)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Floor:instance_shader_parameters/charge")
+tracks/6/path = NodePath("Seal:position")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.12, 0.24, 0.4),
+"transitions": PackedFloat32Array(0.5, 1, 1, 1),
 "update": 0,
-"values": [1.0, 0.55]
+"values": [Vector3(0, -0.55, 0), Vector3(0, -0.15, 0), Vector3(0, -0.6, 0), Vector3(0, -0.2, 0)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Walls:instance_shader_parameters/charge")
+tracks/7/path = NodePath("Seal/Wax:instance_shader_parameters/crack")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.06, 0.2, 0.28, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [1.0, 0.55]
+"values": [0.0, 0.3, 0.45, 0.8, 1.0]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Sky:instance_shader_parameters/charge")
+tracks/8/path = NodePath("Seal/Wax:instance_shader_parameters/heat")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
 "times": PackedFloat32Array(0, 0.4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [1.0, 0.55]
+"values": [0.0, 0.15]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Pillar:visible")
+tracks/9/path = NodePath("Floor:instance_shader_parameters/charge")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.7]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Pillar:scale")
+tracks/10/path = NodePath("Walls:instance_shader_parameters/charge")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
 "times": PackedFloat32Array(0, 0.4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0.5, 30, 0.5), Vector3(1.1, 30, 1.1)]
+"values": [1.0, 0.7]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Pillar:instance_shader_parameters/grown")
+tracks/11/path = NodePath("Sky:instance_shader_parameters/charge")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0, 0.14, 0.4),
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.7]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Pillar:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Pillar:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 34, 1), Vector3(1.3, 34, 1.3), Vector3(2.4, 34, 2.4)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Pillar:instance_shader_parameters/grown")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.32),
 "transitions": PackedFloat32Array(1, 0.5, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
 }
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Pillar:instance_shader_parameters/gone")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
-[sub_resource type="Animation" id="Animation_06htd"]
+[sub_resource type="Animation" id="Animation_85yqv"]
 length = 0.7
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1010,7 +1261,7 @@ tracks/2/keys = {
 "values": [0.0, 1.0]
 }
 
-[sub_resource type="Animation" id="Animation_t6sxo"]
+[sub_resource type="Animation" id="Animation_06htd"]
 length = 0.9
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1036,8 +1287,56 @@ tracks/1/keys = {
 "update": 0,
 "values": [0.76, 1.1]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Floor:instance_shader_parameters/lamplit")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.5, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Walls:instance_shader_parameters/lamplit")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.5, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sky:instance_shader_parameters/lamplit")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.5, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Day:light_energy")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.9, 3.8]
+}
 
-[sub_resource type="Animation" id="Animation_snxpj"]
+[sub_resource type="Animation" id="Animation_t6sxo"]
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1062,23 +1361,59 @@ tracks/1/keys = {
 "update": 0,
 "values": [0.47, 0.76]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Floor:instance_shader_parameters/lamplit")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.35]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Walls:instance_shader_parameters/lamplit")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.35]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sky:instance_shader_parameters/lamplit")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.35]
+}
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_h68s0"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_snxpj"]
 _data = {
-&"blast": SubResource("Animation_do2i6"),
-&"castle": SubResource("Animation_ttvhk"),
-&"charge": SubResource("Animation_8bakb"),
-&"cracks": SubResource("Animation_a3jpv"),
-&"fall": SubResource("Animation_bt0gr"),
-&"held": SubResource("Animation_nnc4k"),
-&"idle": SubResource("Animation_4w1kj"),
-&"open": SubResource("Animation_fpcqp"),
-&"press": SubResource("Animation_mq3j5"),
-&"shatter": SubResource("Animation_hkenb"),
-&"tear": SubResource("Animation_85yqv"),
-&"unfold": SubResource("Animation_06htd"),
-&"whole": SubResource("Animation_t6sxo"),
-&"works": SubResource("Animation_snxpj")
+&"blast": SubResource("Animation_1a8s2"),
+&"castle": SubResource("Animation_do2i6"),
+&"charge": SubResource("Animation_ttvhk"),
+&"cracks": SubResource("Animation_8bakb"),
+&"fall": SubResource("Animation_a3jpv"),
+&"held": SubResource("Animation_bt0gr"),
+&"idle": SubResource("Animation_nnc4k"),
+&"open": SubResource("Animation_4w1kj"),
+&"press": SubResource("Animation_fpcqp"),
+&"shatter": SubResource("Animation_mq3j5"),
+&"tear": SubResource("Animation_hkenb"),
+&"unfold": SubResource("Animation_85yqv"),
+&"whole": SubResource("Animation_06htd"),
+&"works": SubResource("Animation_t6sxo")
 }
 
 [node name="Storybook" type="Node3D" unique_id=599967762]
@@ -1104,112 +1439,119 @@ material_override = ExtResource("6_tha0u")
 cast_shadow = 0
 mesh = ExtResource("7_n3mrn")
 
-[node name="Seal" type="Node3D" parent="." unique_id=2029338760]
+[node name="Seal" type="Node3D" parent="." unique_id=613233540]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.6, 0)
 visible = false
 
-[node name="Wax" type="MeshInstance3D" parent="Seal" unique_id=2113026474]
+[node name="Wax" type="MeshInstance3D" parent="Seal" unique_id=1454171052]
+material_override = ExtResource("8_c5xlg")
 cast_shadow = 0
-mesh = ExtResource("8_riwrv")
-surface_material_override/0 = ExtResource("9_h4wvh")
-surface_material_override/1 = ExtResource("10_1a8s2")
+mesh = ExtResource("9_8sbjb")
 
-[node name="Gold" type="MeshInstance3D" parent="Seal" unique_id=706910201]
-material_override = ExtResource("11_do2i6")
-cast_shadow = 0
-mesh = ExtResource("12_ttvhk")
-
-[node name="Splinters" type="MeshInstance3D" parent="." unique_id=1385837826]
-transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 0.6, 0)
+[node name="Splinters" type="MeshInstance3D" parent="." unique_id=1251935851]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0.6, 0)
 visible = false
 material_override = ExtResource("13_8bakb")
 cast_shadow = 0
 mesh = ExtResource("14_a3jpv")
 
-[node name="Streams" type="MeshInstance3D" parent="." unique_id=1825169842]
+[node name="Jets" type="MeshInstance3D" parent="." unique_id=162352682]
+visible = false
+material_override = ExtResource("12_riwrv")
+cast_shadow = 0
+mesh = ExtResource("13_h4wvh")
+
+[node name="Streams" type="MeshInstance3D" parent="." unique_id=155594950]
 material_override = ExtResource("15_bt0gr")
 cast_shadow = 0
 mesh = ExtResource("16_nnc4k")
 
-[node name="Pillar" type="MeshInstance3D" parent="." unique_id=404749684]
+[node name="Pillar" type="MeshInstance3D" parent="." unique_id=1932228033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 visible = false
 material_override = ExtResource("17_4w1kj")
 cast_shadow = 0
 mesh = ExtResource("18_fpcqp")
 
-[node name="Pit" type="MeshInstance3D" parent="." unique_id=327809657]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4, 0)
+[node name="Pit" type="MeshInstance3D" parent="." unique_id=624405386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.6, 0)
 visible = false
 cast_shadow = 0
-mesh = SubResource("PlaneMesh_1a8s2")
+mesh = SubResource("PlaneMesh_h4wvh")
 
-[node name="Lamp" type="OmniLight3D" parent="." unique_id=467373997]
+[node name="Lamp" type="OmniLight3D" parent="." unique_id=2066485393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.6, 13.4)
 light_color = Color(1, 0.72, 0.42, 1)
 light_energy = 0.0
 omni_range = 4.5
 omni_attenuation = 0.6
 
-[node name="castle_from" type="Marker3D" parent="." unique_id=1058889265]
+[node name="Day" type="OmniLight3D" parent="." unique_id=1355866172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 9, 9)
+light_color = Color(1, 0.8, 0.55, 1)
+light_energy = 0.0
+omni_range = 26.0
+omni_attenuation = 0.5
+
+[node name="castle_from" type="Marker3D" parent="." unique_id=475171083]
 transform = Transform3D(0.9058095, 0.12427196, 0.40505004, 0, 0.9560167, -0.2933121, -0.42368507, 0.2656849, 0.8659691, 2.6, 0.5, -2.6)
 gizmo_extents = 0.5
 metadata/fov = 58.0
 
-[node name="castle_to" type="Marker3D" parent="." unique_id=220441585]
+[node name="castle_to" type="Marker3D" parent="." unique_id=2078179744]
 transform = Transform3D(0.9125093, 0.266264, 0.31053218, 0, 0.7591436, -0.6509232, -0.40905592, 0.59397346, 0.6927256, 2.2, 0.75, -3)
 gizmo_extents = 0.5
 metadata/fov = 58.0
 
-[node name="works_from" type="Marker3D" parent="." unique_id=1392816486]
+[node name="works_from" type="Marker3D" parent="." unique_id=1059736915]
 transform = Transform3D(0.8192319, 0.3143439, 0.47963205, 0, 0.8363794, -0.54815096, -0.5734623, 0.44906276, 0.6851887, -3.7, 0.6, 2.4)
 gizmo_extents = 0.5
 metadata/fov = 62.0
 
-[node name="works_to" type="Marker3D" parent="." unique_id=719627268]
+[node name="works_to" type="Marker3D" parent="." unique_id=341014982]
 transform = Transform3D(0.8106792, 0.18361828, 0.5559528, 0, 0.9495504, -0.3136144, -0.5854906, 0.25424066, 0.76978076, -3, 1.2, 2.8)
 gizmo_extents = 0.5
 metadata/fov = 62.0
 
-[node name="whole_from" type="Marker3D" parent="." unique_id=1568133904]
+[node name="whole_from" type="Marker3D" parent="." unique_id=520213175]
 transform = Transform3D(0.99751794, 0.0065817176, 0.07010474, 0, 0.9956218, -0.09347302, -0.07041302, 0.09324101, 0.9931506, -4, 2.6, 4.5)
 gizmo_extents = 0.5
 metadata/fov = 52.0
 
-[node name="whole_to" type="Marker3D" parent="." unique_id=396461230]
+[node name="whole_to" type="Marker3D" parent="." unique_id=1092418134]
 transform = Transform3D(0.98158777, 0.05350975, -0.18336348, 0, 0.9599596, 0.28013864, 0.19101167, -0.27498066, 0.9422846, -3.6, 8.2, 18.5)
 gizmo_extents = 0.5
 metadata/fov = 52.0
 
-[node name="charge_from" type="Marker3D" parent="." unique_id=824628074]
-transform = Transform3D(0.78260106, 0.2132516, 0.5848584, 0, 0.93949604, -0.3425599, -0.62252355, 0.26808774, 0.7352506, 6.4, 0.5, 6.8)
+[node name="charge_from" type="Marker3D" parent="." unique_id=1016462523]
+transform = Transform3D(0.8226274, 0.17653775, 0.5404799, 0, 0.95057714, -0.31048843, -0.56858075, 0.2554163, 0.78197086, 8.6, 0.6, 12.6)
 gizmo_extents = 0.5
-metadata/fov = 68.0
+metadata/fov = 70.0
 
-[node name="charge_to" type="Marker3D" parent="." unique_id=1018510288]
-transform = Transform3D(0.7735905, 0.23906864, 0.5868594, 0, 0.92610466, -0.3772668, -0.6336859, 0.29185, 0.7164257, 6.9, 0.45, 7.4)
+[node name="charge_to" type="Marker3D" parent="." unique_id=635939843]
+transform = Transform3D(0.81975913, 0.19098838, 0.5399244, 0, 0.9427561, -0.33348274, -0.5727084, 0.2733755, 0.772833, 9.4, 0.5, 13.6)
 gizmo_extents = 0.5
-metadata/fov = 68.0
+metadata/fov = 70.0
 
-[node name="held_from" type="Marker3D" parent="." unique_id=532374116]
-transform = Transform3D(0.993653, 0.026958792, 0.10921083, 0, 0.9708577, -0.2396571, -0.112489015, 0.238136, 0.96469563, 2.5, 1.45, 15.9)
+[node name="held_from" type="Marker3D" parent="." unique_id=1018922352]
+transform = Transform3D(0.979305, 0.08008981, 0.18586884, 0, 0.9183709, -0.39572072, -0.20238972, 0.38753128, 0.8993653, 2.9, 1, 15)
 gizmo_extents = 0.5
-metadata/fov = 60.0
+metadata/fov = 64.0
 
-[node name="held_to" type="Marker3D" parent="." unique_id=1817544052]
-transform = Transform3D(0.99457645, 0.028300812, 0.1000836, 0, 0.9622683, -0.2721023, -0.10400799, 0.27062654, 0.9570494, 2.3, 1.45, 15.3)
+[node name="held_to" type="Marker3D" parent="." unique_id=141245837]
+transform = Transform3D(0.9794571, 0.090776704, 0.18006524, 0, 0.8929464, -0.4501631, -0.20165293, 0.44091544, 0.8746026, 2.4, 1, 13.6)
 gizmo_extents = 0.5
-metadata/fov = 60.0
+metadata/fov = 64.0
 
-[node name="blast_from" type="Marker3D" parent="." unique_id=279748097]
-transform = Transform3D(0.89898986, 0.0050474876, -0.43794033, 0, 0.9999336, 0.011524749, 0.43796942, -0.010360632, 0.8989302, -7.6, 4, 14.6)
+[node name="blast_from" type="Marker3D" parent="." unique_id=489481070]
+transform = Transform3D(0.90028435, 0.06389846, -0.4305869, 0, 0.9891675, 0.146791, 0.4353023, -0.13215363, 0.8905321, -8.6, 6.6, 17.2)
 gizmo_extents = 0.5
-metadata/fov = 66.0
+metadata/fov = 64.0
 
-[node name="blast_to" type="Marker3D" parent="." unique_id=2099263327]
-transform = Transform3D(0.8752416, 0.027805403, -0.48288622, 0, 0.9983463, 0.05748646, 0.48368612, -0.05031454, 0.87379414, -8.4, 6.2, 15.2)
+[node name="blast_to" type="Marker3D" parent="." unique_id=1471326843]
+transform = Transform3D(0.86881745, 0.10401453, -0.48408386, 0, 0.97768545, 0.21007413, 0.4951325, -0.18251607, 0.8494302, -10.4, 9.2, 18.6)
 gizmo_extents = 0.5
-metadata/fov = 66.0
+metadata/fov = 64.0
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=248045510]
-libraries/ = SubResource("AnimationLibrary_h68s0")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=313049690]
+libraries/ = SubResource("AnimationLibrary_snxpj")

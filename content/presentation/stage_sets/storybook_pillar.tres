@@ -5,10 +5,10 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_a7pa2")
-shader_parameter/core = Vector3(2.4, 1.15, 0.24)
-shader_parameter/body = Vector3(0.36, 0.02, 0.03)
-shader_parameter/edge = Vector3(0.09, 0.002, 0.01)
-shader_parameter/strips = 44.0
+shader_parameter/core = null
+shader_parameter/body = null
+shader_parameter/edge = null
+shader_parameter/widths = null
 shader_parameter/rush = null
-shader_parameter/ragged = 0.4
-shader_parameter/core_share = 0.34
+shader_parameter/tongue = null
+shader_parameter/bends = null

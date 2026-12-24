@@ -522,7 +522,7 @@ def hand_recipe(name, g, rows, sentence, length, after_cast=False, head=None, bo
 
     def sec(f):
         return round((f - start) / F, 3)
-    t1, t2 = sec(hit["a"]), sec(hit["b"])
+    t1, t2 = max(sec(hit["a"]), round(sec(hit["b"]) - BODY["times"]["blow_most"] / F, 3)), sec(hit["b"])
     after = [b for b in beats if b["verb"] == "follow" and b["a"] >= hit["b"] and sec(b["b"]) < end]
     t3 = sec(after[0]["b"]) if after else round((t2 + end) / 2, 3)
     p = POSES[kind]
@@ -727,7 +727,24 @@ def look_ahead(cid, name, head, rows, picks, entries=None):
     return face_lines(body, recipes) + arm_lines(body, recipes, head)[1:] if body else []
 
 
-def plan(cid, name, head, rows, picks, force=False, entries=None):
+def refresh(cid, path, text):
+    """Writes the new plan over the file that is there; a different old one is copied to work/before_plan/ first. -> the line to print"""
+    if not os.path.exists(path):
+        write(path, text)
+        return "WROTE  " + path
+    with open(path, encoding="utf-8") as f:
+        old = f.read()
+    if old == text:
+        return "SAME   %s: the file that is there already fits this plan" % path
+    folder = os.path.join(fc.ROOT, "pipeline", cid, "work", "before_plan")
+    os.makedirs(folder, exist_ok=True)
+    backup = os.path.join(folder, os.path.basename(path))
+    write(backup, old)
+    write(path, text)
+    return "REPLACED %s: it follows the form again. The old one (with anything changed in it by hand) is %s" % (path, backup)
+
+
+def plan(cid, name, head, rows, picks, entries=None):
     """Writes the files. -> (exit code, printed lines)"""
     try:
         segs, notes = segments(rows, cid, picks, head["WEAPON"], name, entries)
@@ -751,20 +768,13 @@ def plan(cid, name, head, rows, picks, force=False, entries=None):
     os.makedirs(folder, exist_ok=True)
     for s, r in recipes:
         path = os.path.join(folder, s["clip"] + ".json")
-        if os.path.exists(path) and not force:
-            out.append("KEPT   %s was already there; it must last %.3f s" % (path, s["length"]))
-        elif r:
-            write(path, recipe_text(r))
+        if r:
+            out.append(refresh(cid, path, recipe_text(r)) + "  (poses from the gesture library)")
             seen += face_lines(body, [(s, r)])
-            out.append("WROTE  %s  (poses from the gesture library)" % path)
         else:
             out.append("KEPT   %s: no gesture is known for %s, so the file that is there stays. It must last %.3f s" % (path, s["label"], s["length"]))
     path, text = os.path.join(folder, name + ".move.json"), move_text(parts)
-    if os.path.exists(path) and not force and open(path, encoding="utf-8").read() != text:
-        out += ["KEPT   %s was already there. The new plan is below, NOT written (the main session can replace the old one with --force)." % path, text.rstrip()]
-    else:
-        write(path, text)
-        out += ["WROTE  " + path, text.rstrip()]
+    out += [refresh(cid, path, text), text.rstrip()]
     out.append("Beats (seconds in the finished clip):")
     out += ["  %5.2f to %5.2f  %s   %s%s" % (a, a + d, label, p["clip"], "   after a change of %d frames" % b if b > 1 else "") for label, a, d, b, p in table]
     out.append("  length %.2f s" % (table[-1][1] + table[-1][2]))

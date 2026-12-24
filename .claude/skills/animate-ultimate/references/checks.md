@@ -25,6 +25,7 @@ ones with a rule name in the last column.
 | unbroken picture | 48 frames or more around frame 0 | unbroken picture |
 | after the hit | 90 frames or more | after the hit |
 | main hit | exactly one L4, at frame 0 | main hit |
+| crushed enemy | a set state `fall` lands on them: their E row on that frame is `crushed` (or `fly`, `launch`, `tumble`, `lie`), and after `crushed` comes a row that throws them | crushed enemy |
 | slow motion | one stretch before the hit | slow motion |
 | flash or drawing | one of them, once | flash or drawing |
 | prop in the hands | 0.6 m at most | prop size |
@@ -50,6 +51,10 @@ It plays the real battle at 60 pictures a second, unseen, and measures every pic
 | her hands (cast, gather, toss) can be seen | the hand of the A row is inside the picture in its second half, at least 2% of its height |
 | no jump inside | the camera never leaps inside a shot (the shake after the hit does not count) |
 | the hit is on frame 0 | within 4 frames |
+| the blow reaches the enemies | 12 frames after the freeze every head has moved 25 cm or more, or is buried |
+| the picture answers the blow | a third of the picture changes in the first 24 frames after the freeze: floor, cracks, dust, shake |
+| the throw can be seen | after `crushed`: 20 frames in the picture, and at its nearest a quarter of the picture's height |
+| clear enough to read | in a wide shot a quarter of the picture is lighter than 0.08 (0 black, 1 white); 0.045 while the set charges, holds and falls. Excused by `X | dark picture | ...` with the owner's words |
 | bars hidden, bars back, length | hidden from the first frame to the last, then back; within 45 frames of the card |
 | flashes | 3 or fewer big changes of brightness in the worst second; the usual safety limit for epilepsy |
 | strong red | never on a quarter of the screen |
@@ -67,4 +72,4 @@ It cannot see: a stiff or ugly pose, a plain back of a wall, a wrong colour, a p
 | the commands themselves | `python3 -I tools/ult/_test/test_ult.py` (only after changing them) |
 | whole project | `tools/verify.sh`: 11 to 14 minutes. The coordinator runs it, not you |
 
-The line `COST` under the answers is not a question: it names the frame with the most draw calls (things the graphics card draws one after another). Alice's finale has 156 at its heaviest, when the real arena is back while the pieces still fall.
+The line `COST` under the answers is not a question: it names the frame with the most draw calls (things the graphics card draws one after another). Alice's finale has 163 at its heaviest, when the real arena is back while the pieces still fall.

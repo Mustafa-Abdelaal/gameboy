@@ -25,8 +25,8 @@ S | -232>-150 | runs on | SET:whole | travel, stand=44 | 0 | right, bottom | mid
 S | -150>-98 | cut | HALF@150 | still, from_head, size=1.05 height=-0.55 look_height=-0.3 | 0 | middle | not seen | palms apart, a spark becomes a small seal between them; hair and cloth are pulled upward
 S | -98>-58 | cut | SET:charge | travel | 0 | not seen | middle, bottom | the world feeds it: ribbons of ink and light, stars go out, the seal swells above the tiny enemies who look up
 S | -58>-20 | cut | SET:held | travel | 0 | left | middle, bottom | silence: she is small before a seal as wide as the stage, and presses one palm down
-S | -20>88 | cut | SET:blast | travel, hold=44 | 0 | right, bottom | middle, bottom | it falls and stamps the floor: press, cracks and pillar, burst, the bigger burst; the book is torn away
-S | 88>136 | cut | HALF@160 | push, size=0.5 height=1.6 look_height=1.6 end=1.65 end_height=1.38 | 0 | middle, bottom | not seen | the real arena is back, ash falls, she lands on her toes with a small content smile
+S | -20>88 | cut | SET:blast | travel, hold=44 | 0 | right, bottom | middle | it falls and stamps the floor: press, cracks and pillar, burst, the bigger burst; the book is torn away
+S | 88>136 | cut | HALF@168 | push, from_head, size=1.1 height=-0.3 look_height=-0.3 end=4.0 end_height=0.08 | 0 | middle | not seen | from the front: pages, petals and ash fall round her, she lands on her toes, a small content smile
 S | 136>150 | runs on | game idle | - | 0 | left | right | the normal view
 A | -510>-492 | ready | none | none | upright | none | planted | ease | faces the enemies, one hand on her hip | idle
 A | -492>-430 | hold | head | down | upright | none | planted | drift | chin sinks a little, eyes up | idle, slow
@@ -47,21 +47,23 @@ E | -394>-364 | notice | look at the hero
 E | -364>-102 | stand | small in the open book
 E | -102>-76 | notice | look=Seal, heads go up to the seal above them
 E | -76>-50 | notice | look=Seal, and stay there while it grows
-E | -50>-24 | notice | look=Seal, the last of the light goes
-E | -24>0 | brace | arms up under the falling shadow
-E | 0>28 | jolt | pressed under the stamp
-E | 28>68 | fly | thrown far and high by the burst
-E | 68>98 | skid | scrape over the dark floor
+E | -50>-40 | notice | look=Seal, the last of the light goes
+E | -40>0 | brace | arms up under the falling shadow
+E | 0>28 | crushed | pressed into the floor, gone under the wax
+E | 28>68 | fly | thrown high and straight at the camera by the burst, 8.7 m left, tumbling 2 turns
+E | 68>82 | tumble | past the lens and down
+E | 82>98 | skid | scrape over the dark floor
 E | 98>150 | recover | back to their places, behind the camera
 C | 0 | seal | body | hit | 0.00 | L4 | 0 | the stamp: dark and heavy, no white-out | stamp, long low tail
 G | -510 | 0.0 | 6.3 | 0.0 | 0.0
 G | -392 | 0.0 | 6.3 | 0.0 | 0.0
 G | -340 | 0.0 | 6.3 | 0.0 | 1.5
 G | 28 | 0.0 | 6.3 | 0.0 | 1.5
-G | 46 | 0.0 | 10.0 | 3.4 | 1.6
-G | 68 | 0.0 | 13.6 | 0.0 | 1.6
-G | 84 | 0.0 | 13.8 | 0.0 | 1.1
-G | 112 | 0.0 | 13.8 | 0.0 | 0.0
+G | 44 | 0.0 | 0.0 | 7.0 | 1.6
+G | 68 | 0.0 | -7.0 | 6.2 | 1.6
+G | 82 | 0.0 | -7.0 | 0.0 | 1.6
+G | 88 | 0.0 | -6.6 | 0.0 | 1.1
+G | 112 | 0.0 | -5.0 | 0.0 | 0.0
 G | 150 | 0.0 | 6.3 | 0.0 | 0.0
 F | -510>-474 | half_smile | camera | level
 F | -474>-430 | wide_smile | camera | eyes narrow
@@ -88,10 +90,10 @@ V | 0>40 | shock_floor, crimson, L | BODY | floor under the enemies | the stamp 
 V | 28>88 | mega_blast, crimson, XL | CORE | enemies' centre | first burst
 V | 52>90 | shock_floor, light, XL | CORE | enemies' centre | the second, bigger ring
 V | 60>150 | embers, light, L | BODY | enemies' centre | ash and sparks
-W | -510>88 | stage dark, obsidian and slate | warm rim light on her hair
-W | -394>106 | set storybook | open -394>-344, castle -344>-288, works -288>-232, whole -232>-186, idle -186>-150, charge -150>-48, held -48>-24, fall -24>0, press 0>8, tear 8>28, blast 28>106
+W | -510>136 | stage dark, obsidian and slate | warm rim light on her hair
+W | -394>106 | set storybook | open -394>-344, castle -344>-288, works -288>-232, whole -232>-186, idle -186>-150, charge -150>-58, held -58>-40, fall -40>0, press 0>8, tear 8>28, blast 28>106
 W | -98>-20 | crimson light | soft, over the enemies and the floor
-W | 0>24 | jolt | the stamp
+W | 0>24 | jolt | strong: the floor gives way under it
 W | 28>110 | jolt | strong, two kicks
 W | 28>150 | set pages | burst 28>98, snow 98>150
 N | -510 | welt_lattice_rise | the light goes out, the book opens
@@ -107,7 +109,7 @@ N | -146 | layer_lattice_hum | the spark
 N | -138 | ultimate_charge | it climbs
 N | -98 | welt_lattice_gather | the world feeds it
 N | -62 | layer_lattice_suck | the last breath in
-N | -22 | mydei_layer_heat_rise | the fall
+N | -38 | mydei_layer_heat_rise | the fall
 N | 0 | mydei_ult_press | the stamp
 N | 8 | welt_lattice_break | cracks to the horizon
 N | 28 | ultimate_blast | the burst

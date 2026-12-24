@@ -146,13 +146,13 @@ func test_gathered_bits_start_outside_and_fly_in() -> void:
 func test_validator_names_the_wrong_word() -> void:
 	var e := _entry(&"no_such_preset", "contact*3")
 	e.palette = &"pink"
-	e.size = &"XXL"
+	e.size = &"XXXL"
 	e.weight = &"huge"
 	e.direction = &"sideways"
 	var schedule := FxSchedule.new()
 	schedule.entries = [e]
 	var problems := "\n".join(ContentValidator.validate([_picks(), schedule]))
-	for word: String in ["no_such_preset", "pink", "XXL", "huge", "sideways", "contact*3"]:
+	for word: String in ["no_such_preset", "pink", "XXXL", "huge", "sideways", "contact*3"]:
 		assert_str(problems).contains(word)
 
 

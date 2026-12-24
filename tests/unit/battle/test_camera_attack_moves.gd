@@ -12,6 +12,9 @@ const FRONT := {&"cast_front_follow": 56.0, &"lob_shoulder_snap": 125.0, &"heavy
 		&"strike_side": 75.0, &"strike_side_heavy": 75.0}  # degrees away from the hero's front, at most, until the release
 const HEAD := 1.5  # metres above the feet of a hero of size 1
 const FOE_CHEST := 1.2
+const FOE_TOP := 1.8
+const BLAST_HERO_MOST := 0.4  # share of the picture height: she is small against the fire
+const FACE_FRONT := 25.0  # degrees away from the front, at most
 const PARTY := 4
 const FOES := 3
 
@@ -107,6 +110,46 @@ func test_the_enemy_is_in_the_picture_at_the_hit() -> void:
 		var spot := _on_screen(_pose(move, move.marks[&"hit"], hero, foe, size), foe + Vector3.UP * FOE_CHEST)
 		if not _inside(spot):
 			bad.append("%s: the enemy is at %s" % [label, spot]))
+	assert_str("\n".join(bad)).is_empty()
+
+
+# --- Shots for one moment: the thing that flies, a big blast, a face beside its prop -----------------------------------------
+
+func test_the_shot_behind_a_flying_thing_shows_the_whole_enemy_from_its_mark_on() -> void:
+	var bad := PackedStringArray()
+	_each_place([&"flight_follow"], func(label: String, move: CameraMove, hero: Vector3, foe: Vector3, size: float) -> void:
+		for frame in range(move.marks[&"there"], move.keys[-1].frame + 1):
+			var pose := _pose(move, frame, hero, foe, size)
+			for height in [0.1, FOE_TOP]:
+				var spot := _on_screen(pose, foe + Vector3.UP * height)
+				if not _inside(spot):
+					bad.append("%s frame %d: %.1f m of the enemy is at %s" % [label, frame, height, spot]))
+	assert_str("\n".join(bad)).is_empty()
+
+
+func test_the_shot_of_a_big_blast_has_a_small_hero_and_room_for_the_fire() -> void:
+	var bad := PackedStringArray()
+	_each_place([&"blast_wide"], func(label: String, move: CameraMove, hero: Vector3, foe: Vector3, size: float) -> void:
+		for frame in range(move.keys[0].frame, move.keys[-1].frame + 1):
+			var pose := _pose(move, frame, hero, foe, size)
+			var feet := _on_screen(pose, hero)
+			var head := _on_screen(pose, hero + Vector3.UP * HEAD * size)
+			if not _inside(feet) or not _inside(head) or not _inside(_on_screen(pose, foe + Vector3.UP * FOE_CHEST)):
+				bad.append("%s frame %d: hero or enemy is out of the picture" % [label, frame])
+			if feet.y - head.y > BLAST_HERO_MOST:
+				bad.append("%s frame %d: the hero takes %.2f of the height" % [label, frame, feet.y - head.y]))
+	assert_str("\n".join(bad)).is_empty()
+
+
+func test_the_shot_of_a_face_beside_its_prop_sees_the_face_from_the_front() -> void:
+	var bad := PackedStringArray()
+	_each_place([&"face_beside"], func(label: String, move: CameraMove, hero: Vector3, foe: Vector3, size: float) -> void:
+		for frame in range(move.keys[0].frame, move.keys[-1].frame + 1):
+			var pose := _pose(move, frame, hero, foe, size)
+			var spot := _on_screen(pose, hero + Vector3.UP * HEAD * size)
+			var seen := rad_to_deg(Vector2(foe.x - hero.x, foe.z - hero.z).angle_to(Vector2(pose.position.x - hero.x, pose.position.z - hero.z)))
+			if not _inside(spot) or absf(seen) > FACE_FRONT:
+				bad.append("%s frame %d: the head is at %s, seen from %d degrees" % [label, frame, spot, seen]))
 	assert_str("\n".join(bad)).is_empty()
 
 

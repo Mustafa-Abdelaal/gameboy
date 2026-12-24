@@ -221,7 +221,7 @@ func test_alices_heavy_throws_the_enemy_far_and_home(timeout := 600000) -> void:
 	assert_int(await _drawings(battle, over)).is_equal(1)
 	assert_bool(await _is_over(over)).is_true()
 	get_tree().process_frame.disconnect(watch)
-	assert_float(seen.far).is_between(7.5, 9.0)
+	assert_float(seen.far).is_between(15.0, 19.0)
 	_check_calm(battle)
 
 

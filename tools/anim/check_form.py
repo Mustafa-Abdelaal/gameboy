@@ -7,7 +7,9 @@ import re
 import reading
 import travel
 
-CONTACT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "move_limits.json"), encoding="utf-8"))["contact"]
+LIMITS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "move_limits.json"), encoding="utf-8"))
+CONTACT, QUICK = LIMITS["contact"], LIMITS["quick"]
+EXCEPT = ("hits", "end")      # what an X row may let through
 VERB = dict(ready=(6, 60), gather=(8, 40), wait=(6, 30), walk=(20, 90), run=(16, 90), pounce=(6, 20), vanish=(2, 10), strike=(3, 8), follow=(6, 16), hold=(10, 90), rise=(8, 30),
             air=(4, 60), fall=(8, 40), land=(3, 12), home=(20, 60), draw=(6, 60), sheathe=(16, 60), cast=(12, 90),
             gesture=(12, 60), toss=(6, 14), step=(10, 24), hover=(12, 200), settle=(20, 60))
@@ -42,7 +44,7 @@ def forms(path):
 
 def parse(text):
     """-> (top lines {name: text}, rows {lane letter: [[field, ...], ...]})"""
-    head, rows = {}, {k: [] for k in 'AECGFHPVMWTD'}
+    head, rows = {}, {k: [] for k in 'AECGFHPVMWTDX'}
     for line in text.splitlines():
         m = re.match(r'([A-Z_]+):\s*(.*)', line)
         if m: head[m[1]] = m[2]; continue
@@ -56,6 +58,9 @@ def shape(rows):
     bad = []
     for k, lines in rows.items():
         for r in lines:
+            if k == 'X':
+                if r[0] not in EXCEPT or len(r) != 2 or len(r[1].split()) < 3: bad.append(f'FAIL X {r[0]}: write "X | {" or ".join(EXCEPT)} | the reason in a few words"')
+                continue
             where = f'FAIL {k} {r[0]}: '
             if k in 'CG':
                 if not WHOLE.match(r[0]): bad.append(where + 'the first field is one whole frame number, like -14')
@@ -73,6 +78,30 @@ def unseen(A, frame, span):
             after = [x[1] for x in A[i + 1:] if span(x)[0] < frame]
             if not {'vanish', 'home', 'settle', 'ready', 'run', 'walk', 'step'} & set(after): return True
     return False
+
+
+def quick(head, rows, hits, span):
+    """The owner's rule for new moves: a light hits several times, a heavy once, and a basic or light is over right after the last hit. -> [(FAIL or WARN, text)]"""
+    kind, hero = head['KIND'], (re.findall(r'[a-z]+', head.get('HERO', '').lower()) or [''])[0]
+    let = {r[0] for r in rows.get('X', [])}
+    out, last, end = [], max(hits), span(rows['A'][-1])[1]
+    if hero in QUICK['finished']: return out
+    lo, hi = QUICK['hits']
+    if kind == 'heavy' and len(hits) > 1: out.append(('WARN', f'{len(hits)} hits: a heavy is one big hit, unless the owner or the original wants more'))
+    if kind == 'light' and 'hits' not in let:
+        gaps = sorted({b - a for a, b in zip(hits, hits[1:])})
+        if not lo <= len(hits) <= hi:
+            out.append(('FAIL', f'C: a light has {lo} to {hi} hits, this one has {len(hits)}. FIX: write one C row per hit, at 0, 14 and 28, the last one the strongest; per hit an E row that starts on its frame (jolt, jolt, skid) and, for a prop, a P row "lock" that ends on it. Only the owner may want it otherwise: "X | hits | his reason"'))
+        elif hits[0] != 0: out.append(('FAIL', f'C {hits[0]}: the first of several hits is frame 0. FIX: move every row {-hits[0]:+d}'))
+        elif len(gaps) > 1 or not QUICK['gap'][0] <= gaps[0] <= QUICK['gap'][1] or gaps[0] % 2:
+            step = min(max(gaps[0] + gaps[0] % 2, QUICK['gap'][0]), QUICK['gap'][1])
+            out.append(('FAIL', f'C: the hits are {" and ".join(map(str, gaps))} frames apart; they need the same even number, {QUICK["gap"][0]} to {QUICK["gap"][1]}. FIX: put them at {", ".join(str(i * step) for i in range(len(hits)))}'))
+    if kind in QUICK['end'] and 'end' not in let:
+        most = QUICK['end'][kind]
+        for m in rows['M']:
+            if m[1] == 'face' and span(m)[1] > last: out.append(('FAIL', f'M {m[0]} face: a {kind} is used all the time and ends without a look at the face. FIX: delete this row and let "neutral | return" start at {last + 12}'))
+        if end - last > most: out.append(('FAIL', f'A {rows["A"][-1][0]} {rows["A"][-1][1]}: {end - last} frames from the last hit to the end, a {kind} has {most} at most. FIX: let every lane end at {last + most} or earlier; "settle" may start on the last hit'))
+    return out
 
 
 def check(text, search=False):
@@ -172,6 +201,7 @@ def check(text, search=False):
     if head.get('KIND') in KIND and not KIND[head['KIND']][0] <= total <= KIND[head['KIND']][1]: warn(f'{total / 60:.1f} s is outside the usual {KIND[head["KIND"]][0] / 60:.1f} to {KIND[head["KIND"]][1] / 60:.1f} s for {head["KIND"]}')
     for a, b in zip(A, A[1:]):
         if a[1] == 'gather' and b[1] == 'strike': warn(f'A {b[0]}: no wait between gather and strike')
+    if hitf and 'hit' in seen: out += [level + ' ' + text for level, text in quick(head, rows, sorted(hitf), span)]
     if head['KIND'] in reading.R['after_hit'] and not any(x.startswith('FAIL') for x in out):      # a cinematic has its own shots and its own rules
         froze = {int(c[0]): int(c[6]) if c[6] != '-' else (0, 6, 12, 20, 16)[LEVEL.index(c[5])] for c in rows['C']}
         for level, text in reading.problems(head['KIND'], rows, froze, KIND[head['KIND']][1]): out.append(level + ' ' + text)

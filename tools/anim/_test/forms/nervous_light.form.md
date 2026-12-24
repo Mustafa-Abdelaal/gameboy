@@ -71,4 +71,6 @@ M | -44>-36  | target   | push   | quick short snap-zoom that is over when the o
 M | 12>54    | neutral  | return | smooth                           | battle view, she is in the picture before she claps
 D | -70>-48 | right sleeve       | trails the toss by 6 frames
 D | 54>74   | hair and coat tails | one soft swing, then still
+X | hits | a copy from before the rule about several hits
+X | end | a copy from before the rule about quick endings
 ```

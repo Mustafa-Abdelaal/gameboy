@@ -1,5 +1,5 @@
 {"parts": [
-  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.03, "blend": 0.467},
-  {"clip": "Alice_Light_PrototypeB_hand", "legs": "imported/HSR_Idle_HandOnHip", "blend": 0.6},
-  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.4}
+  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.03, "blend": 0.333},
+  {"clip": "Alice_Light_PrototypeB_hand", "legs": "imported/HSR_Idle_HandOnHip", "blend": 0.5},
+  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.03}
 ]}

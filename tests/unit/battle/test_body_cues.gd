@@ -47,6 +47,17 @@ func test_the_body_flies_away_from_the_other_fighter_and_comes_home() -> void:
 	assert_bool(_is_home()).is_true()
 
 
+func test_a_tumbling_body_turns_over_its_middle_and_stands_again() -> void:
+	_fly(["10 up 3 away 2 spin 0.5", "20 up 1 away 3 spin 1", "30 home"])
+	_tick(20)  # half a turn: head down, the middle where it would be without the turn
+	var middle := Vector3.UP * (load(CONFIG_PATH) as BattlePresentationConfig).body_cues.spin_height
+	assert_vector(_view._reaction.transform.basis.y.normalized()).is_equal_approx(Vector3.DOWN, Vector3.ONE * 0.01)
+	assert_vector(_view._reaction.global_transform * middle - _view.position).is_equal_approx(Vector3(2, 3, 0) + middle, Vector3.ONE * 0.05)
+	_tick(41)
+	assert_bool(_is_home()).is_true()
+	assert_vector(_view._reaction.transform.basis.y.normalized()).is_equal_approx(Vector3.UP, Vector3.ONE * NEAR)
+
+
 func test_the_model_itself_moves_whatever_way_the_body_faces() -> void:
 	_view.rotation.y = 1.2
 	var before := _view._reaction.global_position

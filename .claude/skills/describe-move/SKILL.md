@@ -35,7 +35,18 @@ thing at a time"). Then, in this order:
    after the hit. Never what the owner named as the point of the move.
 
 Tell the owner what you joined, moved or dropped. His words win over the clock: he wants all of it? Then the move
-is longer, and you say so. One main hit; a heavy may be a string of up to four beats.
+is longer, and you say so.
+
+### Hits and endings (owner's rule for every hero, 2026-12-24)
+
+- **Basic:** one hit. **Light:** 2 to 5 quick hits, the last one biggest. **Heavy:** one big hit, unless the owner or the original wants more.
+  The light must not feel like a small heavy. The hero need not act more: a sigil can stamp three times. How: form-lists, "Several hits".
+- **Basics and lights are used all the time.** They are over within half a second (36 frames) after the last hit, back in idle, without a
+  look at the face. Put her charm at the start: a head tilt in a `face` shot. `settle` starts on the last hit, `neutral` `return` 12 frames after it.
+- Face shots after the hit belong to heavies and ultimates.
+- `form` checks this. The owner wants it otherwise? `X | hits | his reason` or `X | end | his reason`. Heroes finished before keep theirs.
+- The number of hits also stands in `content/moves/<id>_light.tres` (`hits`). The multiplier is the total and stays. Tell the owner that
+  each hit takes one shield layer.
 
 ## 2. Ask little
 
@@ -129,7 +140,7 @@ A joke is four beats, and the pause sells it. Alice's heavy (`Alice_Heavy_TooMuc
 | pay-off | 30 to 46 | the hit in a `wide` `cut`: `mega_blast`, `jolt` strong |
 | reaction | 70 to 120 | back to the face: `soot`, `hat` crooked, `blink`, `blink`, then a smile held 45 or more, gaze `camera` |
 
-Any move whose idea is a face gets a **reaction shot**: `face` `cut`, about 30 frames after the hit, held 24 or more, then
+A heavy whose idea is a face gets a **reaction shot**: `face` `cut`, about 30 frames after the hit, held 24 or more, then
 `return`. The face is in an `F` row that covers the shot. Words: form-lists, "Reaction shots".
 A joke may pass the usual length; write the owner's words for it above the form.
 
@@ -146,7 +157,8 @@ A joke may pass the usual length; write the owner's words for it above the form.
 | vanish cut | draw 30, gather 12, wait 18, strike 8, vanish 6, land 8, hold 44, sheathe 30, vanish 6, settle 22; the hit shows 30 after he is back |
 | help an ally | gather 24, wait 16, strike 6 (contact `release`), follow 14, hold 54, settle 30; flight 34; the ally: receive 12, power_up 54 (contact `give`) |
 
-"Miss, miss, hit" and "launch and chase" are middles: add the approach before and the way home after.
+"Miss, miss, hit" and "launch and chase" are middles: add the approach before and the way home after. For a basic or light, cut what
+comes after the last hit to 36 frames.
 
 ### Covering ground
 

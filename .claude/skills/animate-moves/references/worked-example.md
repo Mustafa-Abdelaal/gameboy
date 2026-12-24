@@ -79,7 +79,7 @@ printed one line per form row, among them:
 | any row with NOT IN THE GAME YET | report it |
 
 The content check ends without errors. `watch` said "yes" 12 times and "no" once: the spark is in the
-picture for 62% of its flight, 80% is asked. Its `FOR THE FORM'S WRITER` line goes in the report; nothing is changed.
+picture for 62% of its flight, 80% is asked. Today that is a `FIX` line for one `M` row (step 8).
 Its picture: `docs/art/moves/alice_basic_battle.png`.
 
 **Step 9, report.**

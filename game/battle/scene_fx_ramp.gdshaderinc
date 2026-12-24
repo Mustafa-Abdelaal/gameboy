@@ -119,7 +119,8 @@ void fragment() {
 		ALPHA = a * strength;
 	}
 	if (floor_fade > 0.0) {
-		ALPHA *= smoothstep(0.0, floor_fade, v_height);
+		float uneven = floor_fade * 0.7 * texture(noise_tex, UV * 1.3 + v_holes).r; // a card has no straight foot
+		ALPHA *= smoothstep(uneven, uneven + floor_fade, v_height);
 	}
 	if (body_fade > 0.0) {
 		vec4 solid = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(depth_tex, SCREEN_UV).r, 1.0);

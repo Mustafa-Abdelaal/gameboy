@@ -5,14 +5,14 @@ description: Build a character's move from a filled-in move form (pipeline/<id>/
 
 # animate-moves
 
-Do the steps in order. **Never invent a number**: copy it.
+Do the steps in order. **Never invent a number.**
 
 ## Words
 
 - **Clip**: one saved animation. **Beat**: one `A` row of the form (gather, wait, strike...).
 - **Join file**: `pipeline/<id>/recipes/<Name>.move.json`, which plays pieces of clips in a row.
 - **Part**: one piece in it. **Blend**: the smooth change into the next part. **Pop**: a visible jump.
-- **Recipe**: a small file of poses, `pipeline/<id>/recipes/<Name>_hand.json`.
+- **Recipe**: a file of poses, `pipeline/<id>/recipes/<Name>_hand.json`.
 - **Timeline**: the file that fires effects, sound and camera. **Skin**: `content/skins/<id>_default.tres`.
 - **Needs game code**: the game cannot do it yet. Report, go on.
 - `<id>` is the character's folder name. `<Name>` is the form's `MOVE:` line. `<moment>` is its `KIND:` line
@@ -26,12 +26,12 @@ An idle or victory pose without a form: follow [idle](references/idle.md) instea
   `tools/pipeline.sh` delete clips.
 - Never run two `move.sh` or Godot commands at once. One moves to the background: wait for its notice.
 - Never touch anything named `kiana`, a template, `tools/anim/recipes/` or another character's files.
-  Never commit or push. Never change the form.
+  Never commit or push. Never change the form (one exception: a `FIX` line in step 8).
 - Never type an effect size, colour or strength. Never decide left or right from a picture.
 
 ## Step 1. Check the form
 
-No `assets/characters/<id>/<id>_model.tscn`: stop and report. Else run:
+No `assets/characters/<id>/<id>_model.tscn`: stop, report. Else:
 
 ```
 tools/anim/move.sh <id> form pipeline/<id>/forms/<Name>.form.md
@@ -66,7 +66,7 @@ For each `A` row, use the **first** line of this table that is true:
 `tools/anim/move.sh <id> bring <clip> <clip> <clip>`. Each ends with `BROUGHT` or `FAILED`. `FAILED`: take the next
 one of `find`. None left: stop, report "needs import: <clip>".
 
-Clips only move the body. Where hero and enemy run, fly and hide comes from the form, and `wire` does it.
+Clips only move the body. `wire` makes hero and enemy run, fly and hide.
 
 ## Step 3. Only if a beat needs a recipe
 
@@ -82,8 +82,8 @@ tools/anim/move.sh <id> plan pipeline/<id>/forms/<Name>.form.md
 It takes clip 1 of `find` for each beat. Another: add `--pick 2=3` (beat 2 of `find`, its
 clip 3), once per beat. `--pick 2=recipe` makes a recipe.
 
-It writes the join file and recipes. `MISSING`: stop, report that line. `KEPT`: an older file stayed.
-New pick since? Copy the printed `parts` into the join file.
+It writes the join file and recipes. `MISSING`: stop, report that line.
+New pick, or the form changed: run `plan` again with **all** your `--pick`s. It replaces old files (`REPLACED` says where the copy is).
 Check each part of it. Change only what breaks a line:
 
 1. The first and last parts are the idle clip.
@@ -97,8 +97,6 @@ Check each part of it. Change only what breaks a line:
 
 A Gintoki formula replaces the whole `parts` list and keeps its own numbers.
 
-Any other error: report it and stop.
-
 ## Step 5. Try
 
 ```
@@ -108,13 +106,13 @@ tools/anim/move.sh <id> try <Name> --moment <moment>
 About 1 minute: Bash timeout 600000. It prints `PASS` or `FAIL`, `FIX` lines (must fix), `LOOK`
 lines (doubts), `ANSWER` lines, the length and picture paths.
 
-After a `FAIL`, fix **the first `FIX` line only**, then try again: one **fix round**. You have 3.
+After a `FAIL`, fix **the first `FIX` line only**, try again: one **fix round**. You have 3.
 Copy the join file and recipes before each round; go back if it gets worse.
 
 | The `FIX` line is about | Do this |
 |---|---|
 | a pop, "change to/from" | move `to` of the part before it 0.1 s earlier; second time, `blend` +0.1 (at most 0.6) |
-| "strike too slow" | strike part `speed` +0.2 for a game clip (at most 1.3), +0.5 for a recorded one (at most 4) |
+| "strike too slow" | strike part `speed` +0.2 for a game clip (at most 1.3), +0.5 for a recorded one (at most 4). A recipe has no `speed`: [symptoms](references/symptoms.md) |
 | "no wind-up" | start the gather part 0.1 s earlier. One recipe for the whole gesture has none: [symptoms](references/symptoms.md) |
 | "not a recipe", clip not found | spelling; if right, use the next clip `find` gave for that beat |
 | memory, or exit code 2 | wait for other work to end, run it once more, then report |
@@ -165,16 +163,18 @@ tools/anim/move.sh <id> watch pipeline/<id>/forms/<Name>.form.md
 ```
 
 Never edit what `wire` wrote. `NOT IN THE GAME YET` rows "need game code". `WARN  the sound ...`: that sound does
-not exist, report it. Reaction shots, soot, a crooked hat, the arena's jolt: all from form words. The rest: [effects](references/effects.md).
+not exist, report it. Reaction shots, soot, several hits, the arena's jolt: all from the form. The rest: [effects](references/effects.md).
 
-`watch` plays the move in the real battle, no window. It also measures if the face of a reaction shot reads. Open its picture, copy its `ANSWER` lines.
-A "no" changes nothing: never the form, never a camera. Copy the `ANSWER` lines and each
-`FOR THE FORM'S WRITER` line (row, measured value, suggestion) into the report and go on.
+`watch` plays the move in the real battle, no window. Open its picture, copy its `ANSWER` lines.
+
+- `PASS`: go on. `NOTE` lines go in the report, nothing else.
+- `NOT PASSED`: do the **first `FIX` line**. It names one `M` row and what to write there: change only that row,
+  run `form`, `wire` and `watch` again. At most 3 rounds, then report the `FIX` lines left.
 
 ## Step 9. Report, then stop
 
 One table row: move; moment and length; clip or recipe per beat; fix rounds; result; hit time planned /
-measured; rows that need game code; ANSWER and WRITER lines, can't tell, WARN and LOOK left.
+measured; rows that need game code; ANSWER, FIX and NOTE lines, `M` rows changed, can't tell, WARN and LOOK left.
 
 **Result** is one of: `kept`, `no PASS`, `no clip fits`, `form has a FAIL`.
 End with: "Watch it with `tools/viewer.sh <id>`, Animations tab." Do not run `tools/verify.sh`.

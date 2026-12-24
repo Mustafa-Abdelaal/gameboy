@@ -7,7 +7,7 @@
 script = ExtResource("entry")
 preset = &"mega_blast"
 palette = &"fire"
-size = &"XL"
+size = &"XXL"
 direction = &"auto"
 at = "contact"
 weight = &"light"
@@ -18,7 +18,7 @@ preset = &"soot_cloud"
 palette = &"fire"
 size = &"M"
 direction = &"auto"
-at = "contact+42"
+at = "contact+60"
 weight = &"light"
 
 [resource]

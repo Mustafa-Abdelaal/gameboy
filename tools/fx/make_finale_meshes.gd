@@ -365,14 +365,20 @@ func _pages() -> void:
 	_save_loose("finale_pages_burst")
 	# The quiet snowfall: `way` is where a piece is half way through its fall.
 	_begin()
-	for i in 260:
+	for i in 480:
 		var a := TAU * i * 0.381966
-		var out := 11.0 * sqrt((i + 0.5) / 260.0)
+		var out := 11.0 * sqrt((i + 0.5) / 480.0)
 		var from := _rng.randf_range(0.0, 0.45)
 		_scrap(LEAF, Vector3(cos(a) * out, _rng.randf_range(0.4, 4.6), sin(a) * out + 1.5), _rng.randf_range(0.5, 1.6), from, minf(from + _rng.randf_range(0.45, 0.6), 1.0))
 		if i % 4 == 0:
 			var s := _rng.randf_range(0.025, 0.05)
 			_flat([PackedVector2Array([Vector2(-s, -s * 0.3), Vector2(s * 0.2, -s), Vector2(s, s * 0.2), Vector2(-s * 0.1, s)])], ASH, 0.0)
+		elif i % 4 == 1:
+			var s: float = [0.15, 0.115, 0.085][i % 3]
+			_flat(_petal(s), PETAL, 0.0)
+		elif i % 12 == 2:
+			var s := _rng.randf_range(0.11, 0.17)
+			_flat(_grid_page(s, s * 1.35), PAPER, 0.0)
 		else:
 			var s: float = [0.075, 0.055, 0.04][i % 3]
 			_flat([PackedVector2Array([Vector2(-s, -s * 0.55), Vector2(s, -s * 0.55), Vector2(s, s * 0.55), Vector2(-s, s * 0.55)])], CONFETTI if i % 3 else CONFETTI_PALE, 0.0)

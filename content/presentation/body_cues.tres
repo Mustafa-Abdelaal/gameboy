@@ -5,9 +5,10 @@
 
 [resource]
 script = ExtResource("1")
-path_max_height = 7.0
-path_max_sideways = 9.0
+path_max_height = 11.0
+path_max_sideways = 16.0
 path_max_frames = 330
+spin_height = 0.9
 shadow_shrink_height = 3.0
 shadow_smallest = 0.45
 speed_min = 0.05

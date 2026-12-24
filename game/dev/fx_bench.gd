@@ -31,7 +31,7 @@ const STILL_VISIBLE := 0.04  # share of the strongest picture
 const BASIC := [["glint", "S", "contact-24"], ["bolt_small", "M", "contact"], ["hit_burst", "M", "contact"], ["dust_puff", "S", "contact"], ["embers", "M", "contact+4"]]
 const ALL := ["glint", "bolt_small", "hit_burst", "embers", "dust_puff", "blast", "shock_floor", "ground_slam", "charge_gather", "magic_circle", "pillar", "aftermath_smoke", "mega_blast", "soot_cloud", "basic"]
 ## The size the larger presets are used in; their sheets show the whole picture, not only the target.
-const LARGE := {"blast": "XL", "mega_blast": "XL", "soot_cloud": "M", "ground_slam": "XL", "aftermath_smoke": "XL", "shock_floor": "L", "charge_gather": "L", "pillar": "M"}
+const LARGE := {"blast": "XL", "mega_blast": "XXL", "soot_cloud": "M", "ground_slam": "XL", "aftermath_smoke": "XL", "shock_floor": "L", "charge_gather": "L", "pillar": "M"}
 
 var _camera: Camera3D
 var _actor: Node3D
@@ -83,11 +83,11 @@ func _size_of(preset_name: String) -> String:
 
 
 func _aim(size: String) -> void:
-	var wide := size == "XL" or _args.has("wide")
+	var wide := size in ["XL", "XXL"] or _args.has("wide")
 	var chest := target_at + Vector3.UP * _picks.reference_height * _picks.chest_share
 	var back := (battle.camera_position - battle.camera_look_at).normalized()
 	var middle := chest + (attacker_at - target_at) * look_share + Vector3.UP * (wide_look_up if wide else 0.0)
-	_camera.position = middle + back * (wide_distance if wide else camera_distance)
+	_camera.position = middle + back * (wide_distance * (1.8 if size == "XXL" else 1.0) if wide else camera_distance)  # tune-ok
 	_camera.look_at(middle)
 
 

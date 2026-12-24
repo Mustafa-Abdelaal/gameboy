@@ -49,6 +49,7 @@ offset = Vector3(0, 1.54, 0)
 tone_gain = Vector3(1, 0.9, 1)
 draw_order = 1
 pull = -0.6
+floor_fade = 2.2
 
 [sub_resource type="Resource" id="burst"]
 script = ExtResource("ramp")
@@ -72,6 +73,7 @@ draw_order = -1
 pull = -0.6
 dims_heat_only = true
 additive = false
+floor_fade = 1.2
 
 [sub_resource type="Resource" id="dark_cloud"]
 script = ExtResource("ramp")
@@ -103,6 +105,7 @@ boil = 0.04
 draw_order = -4
 pull = -2.2
 additive = false
+floor_fade = 1.6
 holes_stay = true
 
 [sub_resource type="Resource" id="cloud"]
@@ -132,6 +135,7 @@ boil = 0.03
 draw_order = -2
 pull = -1.4
 additive = false
+floor_fade = 1.6
 holes_stay = true
 
 [sub_resource type="Resource" id="fire_left"]
@@ -161,6 +165,7 @@ boil = 0.045
 draw_order = -2
 pull = -1.0
 additive = false
+floor_fade = 1.0
 holes_stay = true
 
 [sub_resource type="Resource" id="fire_right"]
@@ -190,6 +195,7 @@ boil = 0.045
 draw_order = -2
 pull = -1.0
 additive = false
+floor_fade = 1.0
 holes_stay = true
 
 [sub_resource type="Resource" id="fire_near"]
@@ -203,8 +209,8 @@ life = 0.9
 size_start = 1.96
 size_end = 2.254
 size_curve = ExtResource("snap")
-offset = Vector3(2.1, 1.078, -0.56)
-offset_end = Vector3(2.52, 1.414, -0.672)
+offset = Vector3(1.5, 1.078, -0.9)
+offset_end = Vector3(1.75, 1.414, -1.05)
 moves = true
 move_power = 0.5
 flipbook = Vector2i(4, 3)
@@ -219,6 +225,7 @@ boil = 0.045
 draw_order = -2
 pull = -1.0
 additive = false
+floor_fade = 1.0
 holes_stay = true
 
 [sub_resource type="Resource" id="tongues"]
@@ -316,33 +323,68 @@ name = &"wave"
 kind = 3
 texture = ExtResource("smoke_sheet")
 delay = 0.1
-life = 1.3
+life = 1.15
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+flipbook = Vector2i(4, 4)
+tone_gain = Vector3(0.5, 0.74, 1)
+size_curve = ExtResource("smoke_life")
+spark_count = 54
+spark_size = 1.5
+bit_size_min = 0.6
+bit_direction = Vector3(1, 0, 0)
+bit_flatness = 1
+spark_spread_degrees = 180
+spark_speed = 40
+spark_speed_min_share = 0.75
+spark_damping_min_share = 2.6
+spark_damping_max_share = 3.4
+bit_stretch = 0
+floor_fade = 0.06
+spark_gravity = -0.12
+bit_life_spread = 0.3
+edge_soft = 0.12
+opacity = 0.92
+body_fade = 0.35
+draw_order = -3
+offset = Vector3(0, 0.3, 0)
+spark_emit_radius = 1.0
+additive = false
+
+[sub_resource type="Resource" id="collar"]
+script = ExtResource("ramp")
+name = &"collar"
+kind = 3
+texture = ExtResource("smoke_sheet")
+delay = 0.05
+life = 1.8
 tone_low = &"smoke"
 tone_mid = &"smoke"
 tone_high = &"smoke"
 flipbook = Vector2i(4, 4)
 tone_gain = Vector3(0.2, 0.34, 0.52)
 size_curve = ExtResource("smoke_life")
-spark_count = 26
-spark_size = 1.25
+spark_count = 24
+spark_size = 1.0
 bit_size_min = 0.6
 bit_direction = Vector3(1, 0, 0)
 bit_flatness = 1
 spark_spread_degrees = 180
-spark_speed = 21
+spark_speed = 8
 spark_speed_min_share = 0.75
-spark_damping_min_share = 2.6
-spark_damping_max_share = 3.4
-bit_stretch = 1.4
+spark_damping_min_share = 1.2
+spark_damping_max_share = 1.8
+bit_stretch = 0
 floor_fade = 0.06
 spark_gravity = -0.12
 bit_life_spread = 0.3
 edge_soft = 0.12
-opacity = 0.85
+opacity = 0.95
 body_fade = 0.35
-draw_order = -3
-offset = Vector3(0, 0.3, 0)
-spark_emit_radius = 1.0
+draw_order = -1
+offset = Vector3(0, 0.1, 0)
+spark_emit_radius = 0.45
 additive = false
 
 [sub_resource type="Resource" id="wave_fire"]
@@ -553,7 +595,7 @@ additive = false
 script = ExtResource("look")
 id = &"mega_blast"
 palette = ExtResource("palette")
-layers = Array[ExtResource("layer")]([SubResource("flash"), SubResource("burst"), SubResource("dark_cloud"), SubResource("cloud"), SubResource("fire_left"), SubResource("fire_right"), SubResource("fire_near"), SubResource("tongues"), SubResource("ring"), SubResource("second"), SubResource("lines"), SubResource("wave"), SubResource("wave_fire"), SubResource("slabs"), SubResource("rain"), SubResource("sparks"), SubResource("embers"), SubResource("smoke"), SubResource("crack"), SubResource("lamp")])
+layers = Array[ExtResource("layer")]([SubResource("flash"), SubResource("burst"), SubResource("dark_cloud"), SubResource("cloud"), SubResource("fire_left"), SubResource("fire_right"), SubResource("fire_near"), SubResource("tongues"), SubResource("ring"), SubResource("second"), SubResource("lines"), SubResource("collar"), SubResource("wave"), SubResource("wave_fire"), SubResource("slabs"), SubResource("rain"), SubResource("sparks"), SubResource("embers"), SubResource("smoke"), SubResource("crack"), SubResource("lamp")])
 flash_gated = true
 flash_seconds = 0.09
 flash_min_gap = 0.34
@@ -562,7 +604,7 @@ flash_off_strength = 0.3
 [resource]
 script = ExtResource("preset")
 id = &"mega_blast"
-use_for = "A blast that is far too big: it swallows the arena. A mushroom several times the enemy's height, rings and a wave of dust over the whole floor, burning pieces raining, a crack that stays. One per move at most, size XL."
+use_for = "A blast that is far too big: it swallows the arena. A mushroom several times the enemy's height, rings and a wave of dust over the whole floor, burning pieces raining, a crack that stays. One per move at most, size XL (XXL for a normal move whose whole joke is the blast)."
 look = SubResource("the_look")
 place = 1
 lead_frames = 0

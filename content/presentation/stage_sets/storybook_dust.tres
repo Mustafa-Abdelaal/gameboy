@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/battle/stage_sets/storybook_dust.gdshader" id="1_lyh0g"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_lyh0g")
+shader_parameter/bright = null
+shader_parameter/middle = null
+shader_parameter/dark = null
+shader_parameter/drawn_out = null
+shader_parameter/from = null
+shader_parameter/reach = null
+shader_parameter/rises = null
+shader_parameter/size = null
+shader_parameter/life = null
+shader_parameter/late = null
+shader_parameter/keep_free = null

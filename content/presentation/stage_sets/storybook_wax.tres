@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/battle/stage_sets/storybook_wax.gdshader" id="1_wwamh"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wwamh")
+shader_parameter/wax = Vector3(0.47, 0.055, 0.052)
+shader_parameter/deep = Vector3(0.11, 0.014, 0.018)
+shader_parameter/gold = null
+shader_parameter/gold_deep = null
+shader_parameter/sheen = null
+shader_parameter/book_light = null
+shader_parameter/molten = null
+shader_parameter/split_light = null
+shader_parameter/lamp_from = null
+shader_parameter/star_size = null
+shader_parameter/star_waist = null
+shader_parameter/star_high = null
+shader_parameter/ring_at = null

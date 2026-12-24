@@ -94,9 +94,9 @@ class Wire(unittest.TestCase):
         found = dict((k, (f, s)) for k, f, s in self.cues(TIMELINE))
         self.assertEqual(found["number"], (0, 1))
         self.assertEqual(found["fx_schedule"], (-46, 0))
-        self.assertEqual([f for k, f, _ in self.cues(TIMELINE) if k == "camera_move"], [-45, 15])    # the throw, then her face
-        self.assertEqual(found["camera_shot"], (29, 3))  # from the form's contact, also when the move has more hits
-        self.assertIn('name = &"cast_front_follow"\npath = PackedStringArray("release 33", "hit 45", "home 74")', wm.read(TIMELINE))
+        self.assertEqual([f for k, f, _ in self.cues(TIMELINE) if k == "camera_move"], [-46, -11])    # her face, then behind the spark; no face after the hit
+        self.assertEqual(found["camera_shot"], (6, 3))  # from the form's contact, also when the move has more hits
+        self.assertIn('name = &"flight_follow"\npath = PackedStringArray("there 9")', wm.read(TIMELINE))
         self.assertNotIn("vfx", found)
         self.assertNotIn("tell", found)
         self.assertIn("contact_frame = 46\n", wm.read(TIMELINE))
@@ -223,13 +223,33 @@ class Wire(unittest.TestCase):
         self.assertIn("bomb", text)
 
     def test_paths_end_at_home(self):
-        self.wire(LIGHT)
-        text = wm.read(TIMELINE.replace("basic", "light"))
+        self.wire(HEAVY)
+        text = wm.read(TIMELINE.replace("basic", "heavy"))
         fighters = [cue for cue in text.split("[sub_resource") if 'kind = &"path"' in cue]  # props have paths too
         paths = [re.search(r"^path = PackedStringArray\((.*)\)$", cue, re.M).group(1) for cue in fighters]
-        self.assertEqual(len(paths), 1)    # the enemy that is pushed back; she stays where she is
+        self.assertTrue(paths)
         for path in paths:
             self.assertRegex(path.split(", ")[-1], r'^"\d+ home( \w+)?"$')
+
+    def test_a_light_with_three_hits_has_three_strengths_and_three_sounds(self):
+        text = self.wire(LIGHT)
+        self.assertNotIn("alice_light.tres has", text)    # as many hits as the move
+        timeline = TIMELINE.replace("basic", "light")
+        self.assertIn("fallback_hit_gap_frames = 7\n", wm.read(timeline))
+        cues = {}
+        for c in wm.old_cues(wm.read(timeline)):
+            cues.setdefault(c["kind"][2:-1], []).append(c)
+        each, last, first = "1", "2", "3"
+        for kind in ("hitstop", "shake"):
+            self.assertEqual([(c["scope"], c["tier"]) for c in cues[kind]], [(each, '&"light"'), (last, '&"heavy"')], kind)
+        self.assertEqual([c["frames"] for c in cues["hitstop"]], ["2", "4"])
+        self.assertEqual([c["scope"] for c in cues["number"]], [each])
+        hits = [c for c in cues["sfx"] if c["scope"] in (last, first) and int(c["frame"]) >= 0]
+        self.assertEqual(sorted((int(c["frame"]), c["scope"], "name" in c) for c in hits), [(0, last, False), (0, first, True), (7, first, True)])
+        self.assertEqual(len({c["name"] for c in hits if "name" in c}), 2)    # each hit sounds different
+        schedule = wm.read(SCHEDULE.replace("basic", "light"))
+        for at in ("contact", "contact+14", "contact+28"):
+            self.assertRegex(schedule, r'preset = &"hit_burst"\n(?:.*\n){3}at = "%s"\n' % re.escape(at))
 
     def test_a_props_last_line_ends_where_the_form_says_only_when_that_is_longer(self):
         def last_line(form, row):
@@ -244,7 +264,7 @@ class Wire(unittest.TestCase):
         self.assertEqual(last_line(BASIC, row(fade, "fade")), "0 fade on_target 0.6 0")
         self.assertEqual(last_line(BASIC, row(burst - 2, "burst")), "0 burst on_target 0.6 0")
         self.wire(LIGHT)
-        self.assertIn('"8>30 fade on_target 0.60 0"', wm.read(TIMELINE.replace("basic", "light")))
+        self.assertIn('"19 fade on_target 0.60 0"', wm.read(TIMELINE.replace("basic", "light")))
 
     def test_a_heavy_hit_does_not_make_the_effects_bigger_than_the_form_says(self):
         self.wire(HEAVY)

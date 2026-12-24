@@ -43,6 +43,7 @@
   },
   {
    "clip": "imported/Shared_flame_reaver_Ani_Skill08",
+   "arms": "Alice_Ultimate_StorybookRewrite_arms3",
    "from": 1.574,
    "to": 2.5,
    "speed": 0.85,

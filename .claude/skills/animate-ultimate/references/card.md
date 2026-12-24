@@ -37,7 +37,8 @@ An ultimate has no `M` rows. The allowed words stand at the top of `tools/anim/c
 **P**: states `appear grow rattle spin held fly open hover lock burst fade`. Places `R_hand L_hand between_hands
 behind_hero above_target around_target on_target above_enemies between_enemies floor`. Size in metres; `0.3 > 2 m` grows.
 In the hands 0.6 m at most (0.3 when seen from below), or it hides her. Give one row for every change, without holes, and end with `burst` or `fade`.
-**E**: `notice` = they look up at the hero, `notice | look=<prop or part of the set>` = at that thing, like `look=Seal`. Rows for the same thing
+**E**: `crushed` = pressed under the thing that lands on them, gone until the next row, which must throw them. `fly | ... 9 m left, tumbling 2 turns` = they
+turn over in the air and go to that side of the picture (seen from behind the hero). `notice` = they look up at the hero, `notice | look=<prop or part of the set>` = at that thing, like `look=Seal`. Rows for the same thing
 that follow each other are one long look. `fly`, `skid`, `recover` after the hit.
 
 **W**: two kinds. `W | -246>68 | stage dark, obsidian and slate | rim light` darkens the arena and hides the bars; at its end the

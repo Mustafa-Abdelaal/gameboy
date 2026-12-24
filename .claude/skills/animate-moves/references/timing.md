@@ -24,7 +24,7 @@ too quick to follow in the game: six new things in one second. So every new thin
 | a new face | 30 | 0.50 |
 | the hit and the enemy's first reaction (the freeze counts) | 30 | 0.50 |
 | the enemy looks up or braces before the hit | 20 | 0.33 |
-| from the last hit to the end (the freeze counts) | basic 54, buff 60, light 72, follow-up 72, heavy 84 | 0.9 to 1.4 |
+| from the last hit to the end (the freeze counts) | basic 24, light 24 (a new one: 36 at most, without the freeze), buff 60, follow-up 72, heavy 84 | 0.4 to 1.4 |
 
 1. **One new thing at a time.** The next one starts when the time of the last one is up.
 2. **Things that belong together count as one:** same body, starting at most 12 frames apart. The finger snap and

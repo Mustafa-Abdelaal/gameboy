@@ -5,6 +5,8 @@ extends RefCounted
 ## e.g. "6 up 1.1 away 0.4 rise". Frames count from the cue's own frame. The metres are measured from the
 ## body's own place, so every point stands alone: a direction that is left out is 0. The body starts from
 ## where it is now. The last point must be home. The ease says how it gets to this point from the one before.
+## `spin <turns>` on a point lets the body tumble backwards over its own middle: the turns it has made by then since the
+## path began, e.g. "9 up 5 away 3 spin 1 rise". A point without it keeps the turns; home ends on whole turns.
 
 ## Direction words -> x = to the right of the way to the other fighter, y = up, z = toward the other fighter.
 const DIRECTIONS := {
@@ -16,6 +18,7 @@ const DIRECTIONS := {
 	&"away": Vector3.FORWARD,
 }
 const HOME := &"home"
+const SPIN := &"spin"
 ## linear: steady. in: starts slowly. out: ends slowly. in_out: both. rise: thrown up, the height slows down
 ## like a ball, sideways stays steady. fall: the height speeds up, sideways stays steady. cut: waits, then
 ## stands there at once on that frame (a blink).
@@ -24,6 +27,7 @@ const EASES: Array[StringName] = [&"linear", &"in", &"out", &"in_out", &"rise", 
 var frames := PackedInt32Array()
 var points := PackedVector3Array()
 var eases: Array[StringName] = []
+var spins := PackedFloat32Array()
 ## What is wrong with the lines, one plain sentence each. A path with problems is not played.
 var problems := PackedStringArray()
 
@@ -52,6 +56,18 @@ func at(frame: float, from: Vector3) -> Vector3:
 			var k := clampf((frame - before_frame) / float(frames[i] - before_frame), 0.0, 1.0)
 			return _between(before, points[i], k, eases[i])
 		before = points[i]
+		before_frame = frames[i]
+	return before
+
+
+## The turns the body has tumbled at `frame`, steady between two points.
+func spin_at(frame: float) -> float:
+	var before := 0.0
+	var before_frame := 0
+	for i in frames.size():
+		if frame < frames[i]:
+			return lerpf(before, spins[i], clampf((frame - before_frame) / float(frames[i] - before_frame), 0.0, 1.0))
+		before = spins[i]
 		before_frame = frames[i]
 	return before
 
@@ -98,22 +114,29 @@ func _read(line: String) -> void:
 		last -= 1
 	var point := Vector3.ZERO
 	var i := 1
+	var turns := spins[-1] if not spins.is_empty() else 0.0
 	if last == 1:
 		problems.append("path line \"%s\" says no place: add \"home\" or a direction and metres" % line)
 	elif StringName(words[1]) == HOME:
 		i += 1
+		turns = roundf(turns)
 		if i < last:
 			problems.append("path line \"%s\": after home only an ease may follow (%s)" % [line, ", ".join(EASES)])
 	else:
 		while i < last:
-			if not DIRECTIONS.has(StringName(words[i])):
-				problems.append("path line \"%s\": unknown word '%s' (directions: %s; eases, at the end of the line: %s)" % [line, words[i], ", ".join(DIRECTIONS.keys()), ", ".join(EASES)])
+			var spins_here := StringName(words[i]) == SPIN
+			if not spins_here and not DIRECTIONS.has(StringName(words[i])):
+				problems.append("path line \"%s\": unknown word '%s' (directions: %s; spin; eases, at the end of the line: %s)" % [line, words[i], ", ".join(DIRECTIONS.keys()), ", ".join(EASES)])
 				break
 			if i + 1 >= last or not words[i + 1].is_valid_float() or words[i + 1].to_float() < 0.0:
-				problems.append("path line \"%s\": '%s' needs a number of metres after it, 0 or more" % [line, words[i]])
+				problems.append("path line \"%s\": '%s' needs a number of %s after it, 0 or more" % [line, words[i], "turns" if spins_here else "metres"])
 				break
-			point += DIRECTIONS[StringName(words[i])] * words[i + 1].to_float()
+			if spins_here:
+				turns = words[i + 1].to_float()
+			else:
+				point += DIRECTIONS[StringName(words[i])] * words[i + 1].to_float()
 			i += 1 + 1
 	frames.append(frame)
 	points.append(point)
 	eases.append(ease_name)
+	spins.append(turns)

@@ -21,7 +21,8 @@ sizes = {
 &"S": 0.6,
 &"M": 1.0,
 &"L": 1.6,
-&"XL": 2.4
+&"XL": 2.4,
+&"XXL": 4.2
 }
 reference_height = 1.7
 chest_share = 0.72

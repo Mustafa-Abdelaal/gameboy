@@ -12,6 +12,8 @@ const REACTIONS: Array[StringName] = [&"brace", &"light", &"heavy", &"launch", &
 @export var path_max_sideways: float
 ## The longest path, in frames of its timeline.
 @export var path_max_frames: int
+## A tumbling body (`spin` on a path) turns round a point this high up in it, in metres.
+@export var spin_height: float
 ## The round shadow shrinks as the body rises: this high up (metres) it has its smallest size ...
 @export var shadow_shrink_height: float
 ## ... which is this share of its normal size.

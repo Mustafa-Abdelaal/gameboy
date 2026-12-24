@@ -4,7 +4,7 @@
   move.sh <id> form <form>                    check the form; <form> is pipeline/<id>/forms/<Name>.form.md
   move.sh <id> find <form>                    up to three clips for every beat, or NOTHING FITS
   move.sh <id> plan <form>                    write the join file, print the frames for effects and sound
-                                              (--pick 2=3: for beat 2 use clip 3; --pick 2=recipe; --force: write over)
+                                              (--pick 2=3: for beat 2 use clip 3; --pick 2=recipe)
   move.sh <id> try <Name> --moment <moment>   check and picture it; writes only in pipeline/<id>/work/
   move.sh <id> keep <Name>                    put the tried clip into the character's library
   move.sh <id> bring <hero>/<Clip> [more]     copy other heroes' clips onto this body, as `find` asks (all in one command)
@@ -218,7 +218,13 @@ def build(cid, name, move, recipes, work, problems):
     return out_lib, fastest or 0.0, length, spans, read_json(dump)
 
 
-def qa(cid, name, lib, spans, problems):
+def only_rests(text, resting):
+    """Is this "arm inside body" just a hand that a gesture rests on the body on purpose (on the hip)? resting: {"Right", "Left"}"""
+    m = re.match(r"arm inside body: .* up to (\d+\.\d+) m \((.*)\)", text)
+    return bool(m) and float(m[1]) <= move_checks.C["rest_in_m"] and all(p.split(" ")[0] in resting and p.split(" ")[1] == "hand" for p in m[2].split(", "))
+
+
+def qa(cid, name, lib, spans, problems, resting=()):
     _, out = godot("qa_library.gd", "--model", "res://assets/characters/%s/%s_model.tscn" % (cid, cid),
                    "--lib", res(lib), "--clips", name)
     if "SUMMARY:" not in out:
@@ -227,6 +233,8 @@ def qa(cid, name, lib, spans, problems):
         m = re.match(r"(FAIL|WARN)\s+%s\s+(.*)" % re.escape(name), line)
         if m and not m.group(2).startswith(("pop:", "very fast move:")):    # move_checks.py looks for jumps
             level, text = m.group(1), m.group(2)
+            if only_rests(text, resting):
+                continue
             fix = next((f for key, f in QA_FIXES if key in text), "look at that moment in the pictures.")
             when = re.search(r"at (\d+\.\d+)s\)", text)
             for i, (a, b, c, real, clip) in enumerate(spans if when else []):
@@ -287,6 +295,9 @@ def battle_camera(cid, name, where):
         limbs = check_form.LIST["lead"]
         shot = camera_pick.pick(kind, all(c[1] not in limbs for c in rows["C"] if c[3] in ("hit", "give")), rows)
         words = "the camera move %s, which wire will choose" % shot["name"] if shot["name"] else "the resting view: no camera move fits the M rows"
+        if not shot["name"] and shot["shots"]:    # every row its own shot; one picture row shows one of them: the last before the hit
+            shot = max((s for s in shot["shots"] if s["frame"] <= 0), key=lambda s: s["frame"], default=shot["shots"][0])
+            words = "the shot %s, one of those which wire will choose; `watch` shows them all" % shot["name"]
     sec = lambda frame: where.sec(frame * 2)    # timeline frames (30 a second, 0 = the hit) to seconds of the clip
     out = ["--cam-move=" + (shot["name"] or ""), "--cam-times=" + ",".join(shot["times"]), "--cam-start=%.3f" % (sec(shot["frame"]) if shot["name"] else 0)]
     run = next((c for c in cues if c["kind"] == '&"travel"'), None)
@@ -361,7 +372,7 @@ def other_entries(cid, name):
     return [e for e in find_clip.load_index(cid) if e["id"] != "%s/custom/%s" % (cid, name)]
 
 
-def do_form(cid, command, path, picks, force):
+def do_form(cid, command, path, picks):
     head, rows, lines = load_form(cid, path, command == "find")
     failed = any(x.startswith("FAIL") for x in lines)
     if command == "form" and not failed:
@@ -377,7 +388,7 @@ def do_form(cid, command, path, picks, force):
     if command == "find":
         print("\n".join(find_clip.say(rows, cid, head.get("WEAPON") or "none", other_entries(cid, name), head["SENTENCE"])))
         return 0
-    code, out = plan_move.plan(cid, name, head, rows, picks, force, other_entries(cid, name))
+    code, out = plan_move.plan(cid, name, head, rows, picks, other_entries(cid, name))
     print("\n".join(out))
     return code
 
@@ -566,7 +577,7 @@ def do_try(cid, name, moment, work, said=None):
         move, "pipeline/%s/recipes/%s.move.json" % (cid, name), {k: (os.path.relpath(v, ROOT), read_json(v)) for k, v in recipes.items()}, where),
         *idle_and_weapon(cid, name), cameras=stands)
     problems += found
-    qa(cid, name, lib, spans, problems)
+    qa(cid, name, lib, spans, problems, {{"R": "Right", "L": "Left"}[s] for path in recipes.values() for s in read_json(path).get("touch", {})})
     ok = report(name, problems)
     print("\n".join(answered))
     if poses:
@@ -672,7 +683,7 @@ def main(argv=None):
     p.add_argument("more", nargs="*", default=[], help="bring: more clips")
     p.add_argument("--moment", help=", ".join(lint_recipe.MOMENTS) + "; followup counts as light, buff (on an ally) is checked like light")
     p.add_argument("--pick", action="append", default=[], metavar="BEAT=CLIP")
-    p.add_argument("--force", action="store_true")
+    p.add_argument("--force", action="store_true", help="not needed any more: plan always refreshes its files")
     a = p.parse_args(argv)
     try:
         if not re.fullmatch(r"[a-z0-9_]+", a.id):
@@ -685,7 +696,7 @@ def main(argv=None):
             if not all(re.fullmatch(r"\d+=(\d+|recipe)", x) for x in a.pick):
                 raise Stop("--pick is written like 2=3 (beat 2, clip 3 of find) or 2=recipe.")
             picks = {int(x.split("=")[0]): x.split("=")[1] if x.endswith("recipe") else int(x.split("=")[1]) for x in a.pick}
-            return do_form(a.id, a.command, a.name, picks, a.force)
+            return do_form(a.id, a.command, a.name, picks)
         if a.command not in ("bring", "reindex") and not re.fullmatch(r"\w+", a.name):
             raise Stop("Name is letters, numbers, _ (no .json).")
         if not os.path.isfile(os.path.join(ROOT, "assets/characters", a.id, a.id + "_model.tscn")):

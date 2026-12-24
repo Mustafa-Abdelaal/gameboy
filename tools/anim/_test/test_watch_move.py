@@ -199,12 +199,49 @@ class Watch(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             good = wm.say(wm.answers(calm(BEHIND), 0.0, 6, "RightHand", wm.asked({"M": [HAND, FOLLOW, RETURN]})))
-        self.assertFalse(good)
-        lines = [x for x in out.getvalue().splitlines() if "FOR THE FORM'S WRITER" in x]
-        self.assertTrue(lines)
+        self.assertGreater(good, 0)
+        lines = [x for x in out.getvalue().splitlines() if x.startswith("  ")]
         self.assertEqual(len(lines), out.getvalue().count(": no ("))
+        self.assertEqual(good, sum(x.startswith("  FIX ") for x in lines))
         for x in lines:
-            self.assertRegex(x, r"answer \d+, M \| .*: measured .+\. Suggestion: .+\.$")
+            self.assertRegex(x, r"(FIX   answer \d+, M \| .*: measured .+\. Do this|NOTE  answer \d+, M \| .*: measured .+\. Suggestion): .+\.$")
+        self.assertNotIn("not asked", out.getvalue())
+
+    def test_only_what_carries_the_idea_forbids_a_pass(self):
+        no = lambda key: dict(key=key, question="q", ok=False, why="w", fix="f", row="")
+        with contextlib.redirect_stdout(io.StringIO()):
+            for key in ("face", "size", "mouth", "hand", "flight", "opens", "enemy", "middle", "shot_front", "shot_thing"):
+                self.assertEqual(wm.say([no(key)]), 1, key)
+            for key in ("side", "jump", "home", "hero_cut", "head_cut"):
+                self.assertEqual(wm.say([no(key)]), 0, key)
+            self.assertEqual(wm.say([no("face")], form=False), 0)
+            self.assertEqual(wm.say([dict(no("face"), ok=None)]), 0)
+
+    def test_a_cut_that_the_form_asks_for_is_no_jump(self):
+        face, follow, back = ["-90>-20", "face", "cut", "still", ""], ["-20>0", "target", "follow", "cuts behind the orb, goes with it", ""], ["30>50", "neutral", "return", "smooth", ""]
+        self.assertEqual(wm.meant_cuts([face, follow, back], [face, follow]), [-90, -20, 30])
+        follow[3] = "pans with the orb"
+        self.assertEqual(wm.meant_cuts([face, follow, back], [face]), [-90])
+
+    def test_an_enemy_at_the_edge_is_a_no(self):
+        side = camera((-6, 1.2, 8), (0, 1.0, 8), 40)
+        self.assertTrue(self.ask(data([row(i, side) for i in range(30)]), "middle", ask={"middle": "row"})["ok"])
+        away = camera((-6, 1.2, 8), (0, 1.0, 11), 40)
+        got = self.ask(data([row(i, away) for i in range(30)]), "middle", ask={"middle": "row"})
+        self.assertFalse(got["ok"], got)
+
+    def test_what_opens_must_be_seen_with_the_enemy(self):
+        side = camera((-6, 1.2, 8), (0, 1.3, 8), 50)
+        rows = [row(i, side, **({"verb": "open", "thing": [0, 2.4, 8]} if 4 <= i < 10 else {})) for i in range(30)]
+        self.assertTrue(self.ask(data(rows), "opens", ask={"opens": "row"})["ok"])
+        for r in rows[4:10]:
+            r["camera"] = FRONT
+        got = self.ask(data(rows), "opens", ask={"opens": "row"})
+        self.assertFalse(got["ok"], got)
+        self.assertIn("target | follow", got["fix"])
+        for r in rows:
+            r["thing"] = [0, 1.2, 0.5]    # it grows in her hand: nothing to see at the enemy
+        self.assertFalse([x for x in wm.answers(data(rows), 0.0, 6, "RightHand") if x["key"] == "opens"])
 
     def test_the_cells_hold_the_release_and_the_hit(self):
         got = wm.cells(0, 48, [14, 21], 16)
@@ -225,6 +262,19 @@ class Reactions(unittest.TestCase):
         got = self.ask(self.CLOSE)
         self.assertEqual(set(got), {"shot_eyes", "shot_mouth", "shot_size", "shot_light", "shot_face"})
         self.assertTrue(all(got.values()), got)
+
+    def test_the_shot_asks_for_what_its_row_names(self):
+        def ask(cam, **more):
+            rows = [row(f, cam, expression="surprised", burnt=0.0, verb="held", thing=[0.1, 1.5, 0.2]) for f in range(20, 50)]
+            return {a["key"]: a["ok"] for a in wm.reactions(data(rows), [dict(row="M 3", a=20, b=50, faces=[], **more)])}
+        aside = camera((1.0, 1.55, 0.4), (0, 1.55, 0), 30)
+        self.assertTrue(ask(self.CLOSE, front=True)["shot_front"])
+        self.assertFalse(ask(aside, front=True)["shot_front"])
+        self.assertNotIn("shot_front", ask(aside))
+        self.assertTrue(ask(self.CLOSE, thing="orb")["shot_thing"])
+        self.assertFalse(ask(camera((0.3, 1.55, 1.0), (0, 2.5, 0), 30), thing="orb")["shot_thing"])
+        self.assertTrue(ask(camera((-1.6, 1.4, 1.6), (0, 1.3, 0.2)), hand=("RightHand", 24))["shot_hand"])
+        self.assertFalse(ask(BEHIND, hand=("RightHand", 24))["shot_hand"])
 
     def test_what_is_wrong_is_named(self):
         self.assertFalse(self.ask(BEHIND)["shot_eyes"])

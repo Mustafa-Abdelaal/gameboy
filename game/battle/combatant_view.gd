@@ -92,6 +92,7 @@ var _path: BodyPath  # the way the body is on, or null
 var _path_id := 0  # counts the paths, so whoever waits for one knows when another took over
 var _path_time := 0.0
 var _path_fps := 0
+var _path_spin := 0.0  # turns the body has tumbled on its path
 var _path_from := Vector3.ZERO  # where the body was when the path began (path space, see BodyPath)
 var _path_toward := Vector3.FORWARD  # world direction to the other fighter, flat, unit length
 var _path_offset := Vector3.ZERO  # world metres the body is away from its place now
@@ -1284,7 +1285,12 @@ func _apply_reaction() -> void:
 	var form := Basis.from_scale(Vector3(1.0 + squash * 0.5, 1.0 - squash, 1.0 + squash * 0.5))  # tune-ok
 	if _brace > 0.0:
 		form = Basis(_brace_axis, _brace * deg_to_rad(_config.body_cues.brace_lean_degrees)) * form
-	_reaction.transform = Transform3D(form, _knock + _shake_offset + _path_local())
+	var tumble := Transform3D.IDENTITY
+	if _path_spin != 0.0:
+		var middle := Vector3.UP * _config.body_cues.spin_height
+		var over := Basis(global_transform.basis.inverse() * _path_right(), -_path_spin * TAU)
+		tumble = Transform3D(over, middle - over * middle)
+	_reaction.transform = Transform3D(Basis.IDENTITY, _knock + _shake_offset + _path_local()) * tumble * Transform3D(form, Vector3.ZERO)
 
 
 ## Drops any reaction at once (a teleport or a new battle position).
@@ -1359,6 +1365,7 @@ func _advance_path(dt: float) -> void:
 
 func _show_path(frame: float) -> void:
 	var spot := _path.at(frame, _path_from)
+	_path_spin = 0.0 if frame >= _path.last_frame() else _path.spin_at(frame)
 	_set_path_offset(_path_right() * spot.x + Vector3.UP * spot.y + _path_toward * spot.z)
 
 

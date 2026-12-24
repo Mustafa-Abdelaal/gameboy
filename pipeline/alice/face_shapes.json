@@ -94,14 +94,16 @@
 		"surprised": {
 			"shapes": {
 				"Face": {
-					"Mouth_A01": 0.7
+					"Mouth_A01": 1,
+					"Mouth_Line01": -0.8
 				},
 				"Face_Eye": {
-					"Eye_Ha": 1
+					"Eye_Ha": 1.5,
+					"Eye_Tired": -1
 				},
 				"Brow": {
-					"Brow_Up_L": 1,
-					"Brow_Up_R": 1
+					"Brow_Up_L": 1.4,
+					"Brow_Up_R": 1.4
 				}
 			}
 		},

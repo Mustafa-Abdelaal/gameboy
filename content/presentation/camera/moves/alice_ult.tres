@@ -399,34 +399,34 @@ script = ExtResource("2")
 frame = 598
 anchor = 0
 look_at = 0
-back = -5.067
-side = 1.844
-height = 1.6
-look_height = 1.6
+back = -2.397
+side = 0.51
+height = -0.3
+look_height = -0.3
 look_share = 0.0
 roll_degrees = 0.0
 fov = 35.0
 path = 0
 ease = 0
 size_from = 1
-screen_place = Vector2(0, -0.36)
+from_head = true
 
 [sub_resource type="Resource" id="key_24"]
 script = ExtResource("2")
 frame = 646
 anchor = 0
 look_at = 0
-back = -1.535
-side = 0.559
-height = 1.38
-look_height = 1.38
+back = -0.659
+side = 0.14
+height = 0.08
+look_height = 0.08
 look_share = 0.0
 roll_degrees = 0.0
 fov = 35.0
 path = 0
 ease = 5
 size_from = 1
-screen_place = Vector2(0, -0.36)
+from_head = true
 
 [resource]
 script = ExtResource("1")

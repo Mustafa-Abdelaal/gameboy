@@ -50,7 +50,7 @@ move_swing_sounds = {
 }
 move_hit_sounds = {
 &"alice_basic": &"welt_basic_hit",
-&"alice_light": &"welt_basic_hit",
+&"alice_light": &"hit_heavy",
 &"alice_heavy": &"hit_heavy",
 &"alice_ultimate": &"mydei_ult_press"
 }

@@ -44,6 +44,7 @@ Opened by step 5. Change the **card** (or the clip), then `card`, `wire`, `watch
 | face burnt out, smile and eyes can't be read | `front_light_energy` lower in `content/presentation/<id>_ultimate_takeover.tres` |
 | face too dark | the same number higher |
 | skin or hair turns orange or red | in `content/lighting/<id>_ultimate.tres`: `rim_on_surfaces = 0` and `key_color` nearly white; `back_light_energy = 0` in the takeover file |
+| "clear enough to read" says no | the set needs its own light in that state: report. Never brighten the whole move for one shot |
 | no bright edge on hair and outline | `rim_energy` higher in `content/lighting/<id>_ultimate.tres` |
 
 ## Impact
@@ -52,7 +53,10 @@ Opened by step 5. Change the **card** (or the clip), then `card`, `wire`, `watch
 |---|---|
 | no flash | the C row's effect field needs the word `flash`. It is there: the eye safety refused it. Report |
 | drawing and flash together | the C row names both: one of them |
-| enemies do not react | the E row at frame 0 needs `fly`, `fall`, `stagger` or `brace` |
+| enemies do not react | the E row at frame 0 needs `fly`, `fall`, `stagger` or `brace`; under a big falling thing `crushed` |
+| enemies stand unharmed on the thing that hit them | E row `crushed` from the hit to the burst, then `fly ... tumbling 2 turns` |
+| "the throw can be seen" says no | they fly as a speck beside the blast. G rows: 7 m up in 16 frames, then straight at the camera, still 6 m up when they pass the lens; a second E row `tumble` for the way down |
+| "the picture answers the blow" says no | from frame 0: a set state that breaks the floor, `jolt | strong`, a V row `shock_floor`. Nothing may wait for the burst |
 | enemies lie there at the end | the last E row must be `recover` |
 | too many flashes | fewer or smaller V rows within one second |
 
@@ -68,7 +72,7 @@ Opened by step 5. Change the **card** (or the clip), then `card`, `wire`, `watch
 | smoke hides the hit or the shatter | `aftermath_smoke` starts at 40 or later, size `S`, palette `light` |
 | thrown enemies not seen | the wide shot after the hit must start while they fly: frame 14 or so |
 | it was there, but too fast to notice | more frames for it: "Time to see" in [speed](speed.md) |
-| strong red | a red thing fills the screen: a wider shot for it (FAR_SIDE), or a smaller P row |
+| strong red | a red thing fills the screen: a wider shot for it (FAR_SIDE), or a smaller P row. In a set: warm the red up (more green in `seal_light` and `wax`), which also makes the dark state lighter |
 | "can be seen" says no | too small: a closer shot at that time. Outside: another place in the P row, or `size=` smaller |
 | effect hides the hero for over 6 frames | one size smaller (`XL L M S`), or a later start |
 | white mush | one size smaller; still white: report. Never change colours |

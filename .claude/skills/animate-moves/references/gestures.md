@@ -48,7 +48,7 @@ the main session adds a pose (`gestures` in `tools/anim/move_limits.json`). You 
 
 - **Fit**: where a hand touches something (the other hand, hip, chin, hat, upper arm), `plan` bends the arm so that it
   gets there on this hero. It uses the hero's own arm lengths, in `tools/anim/bodies/<id>.json`.
-  `NOTE ... not measured`: run `move.sh <id> reindex` once, then `plan --force`.
+  `NOTE ... not measured`: run `move.sh <id> reindex` once, then `plan`.
 - `"touch"` in the recipe: the seconds in which the hand rests there. The step that pushes arms out of clothes leaves
   that arm alone then. Keep that line.
 - The height in the pose sentence counts: "at her waist", "chest high", "at head height".

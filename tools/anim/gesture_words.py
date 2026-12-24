@@ -160,3 +160,8 @@ def tell(group, sentence, clip_known=False):
             same = len(said) == 2 and said[0][1] == said[1][1]
             out.append(("GESTURE", "%s: %s" % (b["label"], "both hands: " + said[0][1] if same else ", ".join("%s: %s" % (SIDE[s], v) for s, v in said))))
     return out
+
+
+def gentle(b):
+    """Does this strike or toss only let something go (`gentle` of a gesture)? Then it is no blow: nobody asks for speed or a pull-back."""
+    return any(KNOWN.get(name, {}).get("gentle") for name in acts(b).values() if name)

@@ -16,7 +16,8 @@ instance uniform float unfold : instance_index(0) = 0.0;  // 0 nothing there yet
 instance uniform float crack : instance_index(1) = 0.0;   // 0 whole, 1 cracks all over
 instance uniform float burst : instance_index(2) = 0.0;   // 0 whole, 1 every piece is gone
 instance uniform float charge : instance_index(3) = 0.0;  // 1: the stars are out, the gears race, red light from the seal
-instance uniform float press : instance_index(4) = 0.0;   // 1: the floor has given way under the seal, the walls lean back
+instance uniform float press : instance_index(4) = 0.0;   // 1: the floor has given way under the seal, the walls lie flat
+instance uniform float lamplit : instance_index(5) = 0.0; // 1: warm, clear storybook light over everything
 
 uniform vec3 tones[20];
 uniform vec3 glass[5];                  // what the pieces turn into when it breaks: stained glass
@@ -54,6 +55,10 @@ uniform float gears_race = 3.0;         // seconds of turning the charge adds
 uniform float tremble = 0.03;           // metres
 uniform float sinks = 0.9;              // metres
 uniform float leans = 0.16;
+uniform vec2 hero_at = vec2(0.0, 11.5);  // x, z: the floor under her feet doesn't bulge
+uniform float hero_free = 4.0;          // metres
+uniform vec3 lamplight = vec3(1.0, 0.62, 0.3);   // how much brighter the lamplight makes the colours
+uniform float lamp_reach = 26.0;        // metres
 
 varying flat float number;
 varying flat float tone_id;
@@ -162,6 +167,7 @@ void vertex() {
 		v.y += sin(TIME * 47.0 + number * 60.0) * tremble * charge * step(0.001, 1.0 - burst);
 		float under = 1.0 - smoothstep(seal_radius * 0.9, seal_radius * 1.05, out_there);
 		float ring = smoothstep(seal_radius, seal_radius * 1.1, out_there) * (1.0 - smoothstep(seal_radius * 1.15, seal_radius * 1.7, out_there));
+		ring *= smoothstep(hero_free * 0.6, hero_free, distance(VERTEX.xz, hero_at));
 		v.y += press * sinks * (ring * (0.5 + number) - under * (0.7 + 0.5 * number));
 	} else {
 		vec3 own = CUSTOM1.xyz;
@@ -207,6 +213,7 @@ void fragment() {
 		if (gold && since > 0.0 && comes_as == 0) {
 			paper = mix(paper, edge_flash, 1.0 - smoothstep(0.05, 0.12, abs(level + 0.05 - since * 16.0)));
 		}
+		paper *= 1.0 + lamplight * lamplit * (1.0 - charge) * (1.0 - smoothstep(0.2, 1.0, length(at) / lamp_reach));
 		// The seal over the book takes the light away and gives its own.
 		float from_middle = length(at.xz);
 		vec3 red = seal_light * (0.12 + dot(paper, vec3(0.4))) * (1.0 - smoothstep(0.35, 1.0, length(at) / seal_reach));

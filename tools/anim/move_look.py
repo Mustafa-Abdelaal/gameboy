@@ -5,6 +5,7 @@ Limits: move_limits.json ("look"), calibrated on real Star Rail attacks with too
 import math
 
 import find_clip as fc
+import gesture_words as gw
 import move_checks as mc
 
 L = fc.LIMITS["look"]
@@ -228,8 +229,8 @@ def answers(motion, moment, files, idle, weapon="none", cameras=None):
                          % (files.move_file, float(files.parts[-2].get("blend", 0.15)) + 0.1 if len(files.parts) > 1 else 0.3, max(len(files.parts) - 1, 1))))
 
     strikes = [b for b in where.beats if b["verb"] in ("strike", "toss")]
-    if not (attack and strikes):
-        say(out, 2, "pulls back before the strike", "not asked", "no strike in this move")
+    if not (attack and strikes) or gw.gentle(strikes[0]):
+        say(out, 2, "pulls back before the strike", "not asked", "the hand only lets something go" if attack and strikes else "no strike in this move")
     else:
         hit = round(where.sec(strikes[0]["b"]) * F)
         back = pull_back(motion, hit)

@@ -4,7 +4,8 @@ import json
 import os
 import re
 
-R = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "move_limits.json"), encoding="utf-8"))["reading"]
+LIMITS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "move_limits.json"), encoding="utf-8"))
+R, QUICK = LIMITS["reading"], LIMITS["quick"]
 NEED = R["need"]
 READY = ("gather", "wait", "rise", "step", "pounce")      # rows that lead into the next thing and count as its wind-up
 BLOW = ("strike", "toss")
@@ -97,7 +98,7 @@ def joined(found):
     """Things of the same body that start together are one thing to the eye: the snap and the orb it makes, the hand and the smile."""
     out = []
     for t in sorted(found, key=lambda t: (t["start"], t["kind"] == "face")):
-        mate = next((m for m in out if m["place"] == t["place"] and t["kind"] != "blow" and m["kind"] not in ("blow", "hit") and t["start"] - m["start"] <= R["together"]
+        mate = next((m for m in out if m["place"] == t["place"] and t["kind"] != "blow" and m["kind"] not in ("blow", "hit", "stamp") and t["start"] - m["start"] <= R["together"]
                      and not (t.get("chain") or t["row"].split()[0] == "A" and m["row"].split()[0] == "A")), None)
         if mate:
             mate["need"] = max(mate["need"], t["start"] + t["need"] - mate["start"])
@@ -117,10 +118,11 @@ def all_things(rows, freezes):
     found = joined(single)
     for f, c in hits:
         does = next((few(r[2]) for r in rows["E"] if span(r)[0] == f), "")
-        found.append(thing("C %d" % f, ("THE HIT" if f == 0 else "hit") + (": " + does if does else ""), "hit", f, None, "enemy"))
+        more = any(0 < g - f < NEED["hit"] for g, _ in hits)      # one of several quick hits: only the last one must be read
+        found.append(thing("C %d" % f, ("THE HIT" if f == 0 else "hit") + (": " + does if does else ""), "stamp" if more else "hit", f, None, "enemy"))
     known = [t["start"] for t in found] + [span(r)[0] for r in rows["A"]]
     for r in rows["V"]:
-        a, size = span(r)[0], [w for w in r[1].split() if w in ("M", "L", "XL")]
+        a, size = span(r)[0], [w for w in r[1].split() if w in ("M", "L", "XL", "XXL")]
         if size and not any(abs(a - k) <= R["together"] for k in known) and not any(h <= a < h + NEED["hit"] for h, _ in hits):
             found.append(thing("V %s" % r[0], "effect: %s on %s" % (r[1].split()[0], few(r[3])), "change", a, None, "effect"))
     found.sort(key=lambda t: (t["start"], t["kind"] != "blow"))
@@ -129,7 +131,7 @@ def all_things(rows, freezes):
         t["next"] = next((n for n in found[i + 1:] if not n.get("chain") and (n["kind"], n["start"]) != ("blow", t["end"])
                           and (t["kind"] != "blow" or n["start"] > t["start"])), None)
         stop = min([end] + [x for x in (t["end"], t["next"] and t["next"]["start"]) if x is not None])
-        t["have"] = max(0, stop - t["start"]) + (freezes.get(t["start"], 0) if t["kind"] == "hit" else 0)
+        t["have"] = max(0, stop - t["start"]) + (freezes.get(t["start"], 0) if t["kind"] in ("hit", "stamp") else 0)
     answers = [thing("E %s %s" % (r[0], r[1]), "enemy: %s" % few(r[2]), "answer", *span(r), place="enemy") for r in rows["E"] if r[1] in ANSWER and span(r)[0] < 0]
     return found, answers, single
 
@@ -200,10 +202,12 @@ def problems(kind, rows, freezes, longest=None):
         if x["end"] - x["start"] < x["need"]:
             fail(x["row"], "lasts %s; an enemy's reaction needs %s (%d frames). Fix: let it start at %d." % (seconds(x["end"] - x["start"]), seconds(x["need"]), x["need"], x["end"] - x["need"]))
         for t in found:
-            if t["kind"] not in ("blow", "hit") and not t.get("chain") and 0 <= x["start"] - t["start"] < R["answer_after"]:
+            if t["kind"] not in ("blow", "hit", "stamp") and not t.get("chain") and 0 <= x["start"] - t["start"] < R["answer_after"]:
                 fail(x["row"], 'starts together with "%s" (%s): two new things in two places. Fix: start it at %d or later.' % (t["name"], t["row"], t["start"] + R["answer_after"]))
                 break
     for a, b, m in fast_rows(rows):
+        if kind in QUICK["end"] and m[2] == "return" and a >= max(hits) + R["camera_rests"]:
+            continue      # a basic or light goes home while the last hit rings out: owner, 2026-12-24
         for t in found + answers:
             end = t["start"] + min(t["need"], t.get("have", t["need"]))      # a thing that is cut short was named above already
             if t["kind"] == "blow" or not (a < end and b > t["start"]):

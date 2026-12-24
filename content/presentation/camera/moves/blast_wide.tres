@@ -8,34 +8,34 @@ script = ExtResource("2")
 frame = 8
 anchor = 0
 look_at = 1
-look_share = 0.55
+look_share = 0.62
 roll_degrees = 0.0
 path = 0
 ease = 5
 even_turn = true
 size_from = 1
-back = 3.6
-side = 3.4
-height = 0.75
-look_height = 1.7
-fov = 58.0
+back = 4.6
+side = 3.6
+height = 0.65
+look_height = 3.0
+fov = 50.0
 
 [sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
 frame = 38
 anchor = 0
 look_at = 1
-look_share = 0.55
+look_share = 0.62
 roll_degrees = 0.0
 path = 0
 ease = 5
 even_turn = true
 size_from = 1
-back = 4.1
-side = 3.8
-height = 0.85
-look_height = 1.9
-fov = 60.0
+back = 5.9
+side = 4.4
+height = 0.75
+look_height = 3.2
+fov = 52.0
 
 [resource]
 script = ExtResource("1")

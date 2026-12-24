@@ -1,11 +1,13 @@
 """Rules of form, find, plan and try that need no Godot. Run: python3 tools/anim/_test/test_move_tools.py"""
 import contextlib
+import glob
 import io
 import json
 import math
 import os
 import re
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
@@ -518,7 +520,7 @@ class Look(unittest.TestCase):
         put(m, "RightHand", (0, 1.55, 0.3))
         move = {"parts": [{"clip": "custom/H"}]}
         keys = {"R_UpperArm": [[0, [-30, 0, 0]], [0.5, [-40, 0, 0]], [1.0, [-40, 0, 0]]]}
-        w = where(False, "custom/H", 60, [{"verb": "strike", "a": 0.4, "b": 0.5, "feet": "planted"}])
+        w = where(False, "custom/H", 60, [{"verb": "strike", "a": 0.4, "b": 0.5, "feet": "planted", "lead": "R_hand", "pose": "slaps forward"}])
         files = ml.Files(move, "H.move.json", {"custom/H": ("H_hand.json", {"keys": keys})}, w)
         out, problems = ml.answers(m, "basic", files, None)
         self.assertEqual([x.split()[1] for x in out], ["1", "2", "3", "4", "5", "6"])
@@ -547,7 +549,7 @@ class BattleCamera(unittest.TestCase):
     def test_a_move_that_is_not_wired_gets_what_wire_would_choose(self):
         with mock.patch.object(move.wire_move, "dict_get", return_value=""):    # as if the skin does not play it yet
             got, words = self.args("Alice_Light_PrototypeB")
-        self.assertEqual((got["cam-move"], got["cam-times"]), ("cast_front_follow", "release 36,hit 76,home 111"))
+        self.assertEqual((got["cam-move"], got["cam-times"]), ("flight_follow", "there 12"))    # of two shots the last before the hit
         self.assertIn("wire will choose", words)
         self.assertEqual(got["cam-height"], "1.956")
 
@@ -781,6 +783,48 @@ class FailedPlan(unittest.TestCase):
         write.assert_not_called()
 
 
+class Refresh(unittest.TestCase):
+    def test_a_new_plan_replaces_the_old_file_and_keeps_a_copy(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(fc, "ROOT", root):
+            path = os.path.join(root, "Kick.move.json")
+            self.assertTrue(pm.refresh("alice", path, "one").startswith("WROTE"))
+            self.assertTrue(pm.refresh("alice", path, "one").startswith("SAME"))
+            said = pm.refresh("alice", path, "two")
+            self.assertTrue(said.startswith("REPLACED"))
+            backup = os.path.join(root, "pipeline", "alice", "work", "before_plan", "Kick.move.json")
+            self.assertIn(backup, said)
+            with open(path) as new, open(backup) as old:
+                self.assertEqual((new.read(), old.read()), ("two", "one"))
+
+
+class LetsGo(unittest.TestCase):
+    """A hand that only lets something go is no blow; a hand that rests on the hip is no arm inside the body."""
+    TIP, SLAP = "tips her palm, the orb rolls off her fingertips", "slaps the orb forward"
+
+    def beat(self, pose):
+        return dict(verb="strike", a=0.4, b=0.5, feet="planted", lead="R_hand", pose=pose, label="A 0>6")
+
+    def test_only_a_gentle_gesture_is_gentle(self):
+        self.assertTrue(gw.gentle(self.beat(self.TIP)))
+        self.assertFalse(gw.gentle(self.beat(self.SLAP)))
+
+    def test_nobody_asks_it_for_speed_or_a_pull_back(self):
+        for pose, asked in ((self.TIP, False), (self.SLAP, True)):
+            w = where(False, "custom/H", 60, [self.beat(pose)])
+            slow = [text for _, text in mc.strike_problems(stand(), w, [], [{"clip": "custom/H"}]) if "strike too slow" in text]
+            self.assertEqual(bool(slow), asked, pose)
+            files = ml.Files({"parts": [{"clip": "custom/H"}]}, "H.move.json", {"custom/H": ("H_hand.json", {"keys": {}})}, w)
+            line = next(x for x in ml.answers(stand(), "basic", files, None)[0] if x.startswith("ANSWER 2"))
+            self.assertEqual("not asked" in line, not asked, line)
+
+    def test_a_resting_hand_may_touch_but_never_sink_in(self):
+        text = "arm inside body: 93 of 122 frames, up to %s m (%s)"
+        self.assertTrue(move.only_rests(text % ("0.04", "Right hand 93"), {"Right"}))
+        self.assertFalse(move.only_rests(text % ("0.09", "Right hand 93"), {"Right"}))    # too deep
+        self.assertFalse(move.only_rests(text % ("0.04", "Right hand 93, Right forearm 5"), {"Right"}))    # more than the hand
+        self.assertFalse(move.only_rests(text % ("0.04", "Left hand 93"), {"Right"}))    # that hand rests nowhere
+
+
 class Reindex(unittest.TestCase):
     def test_a_hero_without_kept_clips_is_still_measured(self):
         with mock.patch.object(move.os.path, "isfile", return_value=False), mock.patch.object(move, "do_measure") as measure, contextlib.redirect_stdout(io.StringIO()):
@@ -824,7 +868,7 @@ class Reading(unittest.TestCase):
 
     def test_the_line_lists_each_thing_with_its_seconds(self):
         line = next(x for x in self.check(BASIC) if x.startswith("What the viewer"))
-        for part in ("half smile 0.50 s > spark: folds itself like paper 0.50 s > [fingers snap open] > spark: rises 0.25 m 0.40 s > THE HIT", "After the last hit: 1.33 s"):
+        for part in ("half smile 0.50 s > spark: folds itself like paper 0.50 s > [fingers snap open] > spark: rises 0.25 m 0.40 s > THE HIT", "After the last hit: 0.60 s"):
             self.assertIn(part, line)
 
     def test_a_prop_that_appears_too_late_says_how_far_to_move(self):
@@ -843,14 +887,14 @@ class Reading(unittest.TestCase):
         out = self.fails(BASIC, (r"-87>-57 \| gather", "-87>-47 | gather"), (r"-57>-27 \| wait", "-47>-27 | wait"))
         self.assertEqual(out, [])
         out = self.fails(BASIC, (r"-87>-57 \| gather", "-87>-47 | gather"), (r"-57>-27 \| wait", "-47>-37 | wait"), (r"A \| -27>-23 \| strike", "A | -37>-33 | strike"), (r"A \| -23>-13", "A | -33>-23"),
-                         (r"A \| -13>16", "A | -23>16"), (r"C \| -24 ", "C | -34 "), (r"-39>-24 ", "-39>-34 "), (r"P \| -24>0", "P | -34>0"))
+                         (r"A \| -13>8 ", "A | -23>8 "), (r"C \| -24 ", "C | -34 "), (r"-39>-24 ", "-39>-34 "), (r"P \| -24>0", "P | -34>0"))
         self.assertTrue(any("the pose before the blow stands 0.17 s" in x and "start at -52" in x for x in out), out)
 
     def test_no_fast_camera_while_something_must_be_read(self):
-        for row, word in ((r"push   \| 10% closer, starts slowly", "push | quick, 10% closer"), (r"M \| -90>-42", "M | -85>-70")):
+        for row, word in ((r"face    \| cut    \| still   ", "hand | push | quick, 10% closer"), (r"M \| -93>-22 \| face    \| cut ", "M | -85>-70 | hand | push ")):
             out = self.fails(BASIC, (row, word))
             self.assertTrue(out and all("a fast camera move while" in x for x in out), out)
-        self.assertEqual(self.fails(BASIC, (r"10% closer, starts slowly", "10% closer, never quick")), [])
+        self.assertEqual(self.fails(BASIC, (r"face    \| cut    \| still   ", "hand | push | 10% closer, never quick")), [])
 
     def test_a_whip_during_a_flight_is_over_before_the_blast(self):
         self.assertEqual(self.fails(HEAVY), [])
@@ -858,8 +902,8 @@ class Reading(unittest.TestCase):
         self.assertTrue(any("a fast camera move" in x for x in out), out)
 
     def test_the_enemy_answers_after_the_thing_and_long_enough(self):
-        self.assertIn("two new things in two places. Fix: start it at -30", self.fails(LIGHT, (r"-152>-28 \| stand", "-152>-36 | stand"), (r"-28>0    \| notice", "-36>0 | brace"))[0])
-        self.assertIn("start at -20", self.fails(LIGHT, (r"-152>-28 \| stand", "-152>-12 | stand"), (r"-28>0    \| notice", "-12>0 | notice"))[0])
+        self.assertIn("two new things in two places. Fix: start it at -24", self.fails(LIGHT, (r"-118>-20 \| stand", "-118>-34 | stand"), (r"-20>0    \| notice", "-34>0 | brace"))[0])
+        self.assertIn("start at -20", self.fails(LIGHT, (r"-118>-20 \| stand", "-118>-12 | stand"), (r"-20>0    \| notice", "-12>0 | notice"))[0])
 
     def test_the_move_is_not_over_right_after_the_hit(self):
         kind, rows = check_form.parse(check_form.forms(HEAVY)[0])
@@ -908,6 +952,61 @@ class Reading(unittest.TestCase):
             self.assertIn("%s %d" % (kind.replace("followup", "follow-up"), value), after)
 
 
+class Quick(unittest.TestCase):
+    """The owner's rule for new moves: a light hits several times, and a basic or light is over right after its last hit."""
+    def said(self, path, *swaps):
+        text = check_form.forms(path)[0]
+        for a, b in swaps:
+            self.assertRegex(text, a)
+            text = re.sub(a, b, text)
+        return check_form.check(text)
+
+    def rule(self, hits, end, kind="light", hero="alice", M=(), X=()):
+        rows = {"A": [["%d>%d" % (hits[-1], end), "settle"]], "M": [list(m) for m in M], "X": [list(x) for x in X]}
+        return check_form.quick({"KIND": kind, "HERO": hero}, rows, list(hits), lambda r: tuple(map(int, r[0].split(">"))))
+
+    def test_a_new_light_with_one_hit_is_refused_and_hears_how_to_get_more(self):
+        ((level, text),) = self.rule([0], 30)
+        self.assertEqual(level, "FAIL")
+        for part in ("a light has 2 to 5 hits, this one has 1", "FIX: write one C row per hit, at 0, 14 and 28"):
+            self.assertIn(part, text)
+        self.assertEqual(self.rule([0, 14, 28], 60), [])
+        self.assertEqual(self.rule([0, 14, 28, 42, 56, 70], 100)[0][0], "FAIL")
+
+    def test_a_reason_in_an_x_row_lets_it_through(self):
+        self.assertEqual(self.rule([0], 30, X=[["hits", "the owner wants one cut"]]), [])
+        self.assertEqual([x for x in self.said(NERVOUS) if "a light has" in x], [])
+        self.assertTrue(any("a light has 2 to 5 hits" in x for x in self.said(NERVOUS, (r"X \| hits[^\n]*\n", ""))))
+        for row in ("X | hits | because", "X | shots | the owner wants it so"):
+            self.assertTrue(any(x.startswith("FAIL X ") for x in self.said(NERVOUS, (r"X \| hits[^\n]*", row))), row)
+
+    def test_the_hits_keep_one_even_beat(self):
+        self.assertIn("FIX: put them at 0, 14, 28", self.rule([0, 14, 30], 60)[0][1])
+        self.assertIn("FIX: put them at 0, 14, 28", self.rule([0, 13, 26], 60)[0][1])
+        self.assertIn("FIX: put them at 0, 10", self.rule([0, 6], 30)[0][1])
+        self.assertIn("FIX: move every row +14", self.rule([-14, 0], 30)[0][1])
+
+    def test_a_basic_and_a_light_end_quickly_without_a_look_at_the_face(self):
+        for kind, hits in (("basic", [0]), ("light", [0, 14, 28])):
+            last = hits[-1]
+            self.assertEqual(self.rule(hits, last + 36, kind), [])
+            self.assertIn("FIX: let every lane end at %d or earlier" % (last + 36), self.rule(hits, last + 40, kind)[0][1])
+            self.assertIn("ends without a look at the face", self.rule(hits, last + 30, kind, M=[["%d>%d" % (last + 6, last + 30), "face"]])[0][1])
+            self.assertEqual(self.rule(hits, last + 30, kind, M=[["-60>-20", "face"]]), [])
+
+    def test_a_heavy_with_more_hits_is_only_a_hint(self):
+        self.assertEqual([x[0] for x in self.rule([0, 14], 120, "heavy", M=[["40>100", "face"]])], ["WARN"])
+        self.assertEqual(self.rule([0], 120, "heavy", M=[["40>100", "face"]]), [])
+
+    def test_nothing_changes_for_finished_heroes(self):
+        for hero in check_form.QUICK["finished"]:
+            self.assertEqual(self.rule([0], 90, hero=hero, M=[["40>80", "face"]]), [])
+            self.assertTrue(glob.glob(os.path.join(ROOT, "content/skins", hero + "*")), hero)
+
+    def test_the_stamps_of_a_string_read_faster_than_a_first_hit(self):
+        found, _, _ = reading.all_things(check_form.parse(check_form.forms(LIGHT)[0])[1], {})
+        self.assertEqual([t["need"] for t in found if t["kind"] == "stamp"], [reading.NEED["stamp"]] * 2)
+
 
 class CalmBody(unittest.TestCase):
     """A relaxed hero uses one arm and rests the other; the form says so and the recipe does it."""
@@ -933,8 +1032,8 @@ class CalmBody(unittest.TestCase):
         self.assertEqual(calm.temper({"HERO": "alice", "FEEL": "-", "KIND": "heavy"})[1]["actions"], calm.C["tempers"]["relaxed"]["actions"] + 1)
 
     def test_small_waves_and_a_busy_second_hand_fail(self):
-        self.assertIn("repeats a small hand movement", self.arms(BASIC, ("hand sinks slowly to her side", "hand flutters down in two small waves"))[0])
-        out = self.arms(LIGHT, ("stands easy and watches the sigil do the work; left hand loose by her side; right hand on her hip", "claps once"), ("-18>30    | hold   | none  ", "-18>30    | gesture | both_hands"))
+        self.assertIn("repeats a small hand movement", self.arms(BASIC, ("hand sinks to her side", "hand flutters down in two small waves"))[0])
+        out = self.arms(LIGHT, ("A | -46>28   | hold ", "A | -46>0 | gesture | both_hands | none | upright | none | planted | drift | claps once | recipe\nA | 0>28 | hold "))
         self.assertTrue(any("both hands are busy" in x for x in out), out)
 
     def test_the_resting_hand_does_not_leave_the_hip(self):

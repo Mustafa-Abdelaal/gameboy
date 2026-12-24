@@ -156,6 +156,7 @@ def answers(card, data):
     see = lambda row, at: on_screen(row["camera"], at, aspect)
     hit = next((n for n, r in enumerate(rows) if r["hit"]), None)
     blow = None if hit is None else hit + first
+    pressed = next((ult.wm.span(e)[0] for e in card.rows["E"] if e[1] == "crushed"), None)      # from here they are gone, then thrown
 
     for i, s in enumerate(shots, 1):
         part = rows[max(s["a"] - first, 0) + W["skip"]:max(s["b"] - first - W["skip"], 0)]
@@ -183,12 +184,17 @@ def answers(card, data):
                 if info["whole"] == "eyes" and word == "hero":
                     spot = (see(r, seen.head_of(r["hero"], data["hero_height"])) or bodies[0])[:2]
                     return inside(spot) and where_ok(words, (spot[0], 0.0))    # a face fills the picture from top to bottom
+                if word == "hero" and s["move"] == "push" and not inside(spot):      # pushed in to her face: the head is what's left of her
+                    spot = see(r, seen.head_of(r["hero"], data["hero_height"])) or spot
                 return inside(spot) and where_ok(words, spot)
             part_there = part[len(part) * 3 // 4:] if s["move"] != "still" else part    # a moving camera is judged where it arrives
+            if word == "enemies" and pressed is not None and s["a"] + W["skip"] < pressed < s["b"]:
+                part_there = part[:pressed - s["a"] - W["skip"]]     # `the throw can be seen` judges the rest
             there = share(part_there, placed)
             at = [see(part_there[-1], point(b)) for b in get(part_there[-1])]
             say("%s: %s at %s" % (name, word, " ".join(sorted(words))), there >= W["seen_share"], "%.0f%% of the time, at the end %s" % (there * 100, " ".join("%.1f,%.1f" % a[:2] if a else "behind" for a in at)),
                 "say in the S row where they are, or change size=, yaw or the move")
+        part_there = part[len(part) * 3 // 4:] if s["move"] != "still" else part
         if "not_seen" in s["hero"]:
             continue
         if info.get("tall"):
@@ -241,6 +247,9 @@ def answers(card, data):
         say("it lasts as long as the card says", abs(on[-1] + first - last) <= W["length_off"], "to %d, card %d" % (on[-1] + first, last), "the clip is longer than the A rows: shorten it")
     small = [pixels(r) for r in rows]
     lit = [[light(p) for p in s] for s in small]
+    if hit is not None:
+        out.extend(after_the_hit(card, rows, lit, hit, data["hero_height"], aspect))
+    out.extend(clear_pictures(card, shots, lit, first))
     marks = flashes(lit)
     pairs = most_in(marks, W["flash_window"]) // 2
     say("safe for eyes: flashes", pairs <= W["flashes"], "%d in the worst second, bright changes at %s" % (pairs, ", ".join(str(m + first) for m in marks) or "none"), "fewer or smaller bright effects within one second")
@@ -259,6 +268,47 @@ def answers(card, data):
             wrong.append("%s not back in place" % k)
     say("the arena is the same as before", not wrong, "; ".join(wrong) or "things, light, bodies, speed", "end every set, light and dim in the card")
     say("no errors in the game", not data["errors"], (data["errors"] or ["none"])[0][:160], "")
+    return out
+
+
+def after_the_hit(card, rows, lit, hit, tall, aspect):
+    """Does the blow do something at once: to the enemies, and to the picture?"""
+    blow = next(c for c in card.rows["C"] if c[0] == "0")
+    frozen = int(blow[6]) if blow[6].isdigit() else 0
+    n = min(hit + frozen + W["touched_by"], len(rows) - 1)
+    before, now = rows[max(hit - 1, 0)]["enemies"], rows[n]["enemies"]
+    head = lambda b: b["bones"].get("Head") or middle(b)
+    moved = [99.0 if b["hidden"] else dot(sub(head(b), head(a)), sub(head(b), head(a))) ** 0.5 for a, b in zip(before, now)]
+    out = [("the blow reaches the enemies", not moved or min(moved) >= W["touched_m"], "buried" if moved and min(moved) == 99.0 else "a head moved %.2f m by %d, at least %.2f" % (min(moved or [0]), n - hit, W["touched_m"]),
+            "they stand unharmed: E row `crushed` under a big thing until the burst, or `fly` from the end of the freeze")]
+    if any(e[1] == "crushed" for e in card.rows["E"]):
+        a, b = next(ult.wm.span(e) for e in card.rows["E"] if e[1] in ("fly", "launch", "tumble") and ult.wm.span(e)[0] >= 0)
+        air = [(r, middle(e)) for r in rows[hit + a:hit + b] for e in r["enemies"][:1] if not e["hidden"]]
+        seen_at = [size_seen(r, at, tall) for r, at in air if inside(on_screen(r["camera"], at, aspect))]
+        out.append(("the throw can be seen", len(seen_at) >= W["throw_frames"] and max(seen_at) >= W["throw_tall"],
+                    "in the picture for %d frames, at most %.0f%% of its height, at least %d and %.0f%%" % (len(seen_at), max(seen_at or [0]) * 100, W["throw_frames"], W["throw_tall"] * 100),
+                    "a speck beside a blast: G rows that bring them at the camera, 5 to 7 m high and past the lens, in front of something bright"))
+    a, b = min(hit + frozen + W["skip"], len(lit) - 1), min(hit + frozen + W["answers_by"], len(lit) - 1)
+    changed = sum(abs(x - y) > W["answers_light"] for x, y in zip(lit[a], lit[b])) / len(lit[a])
+    out.append(("the picture answers the blow", changed >= W["answers_share"], "%.0f%% of it changes by frame %d, at least %.0f%%" % (changed * 100, b - hit, W["answers_share"] * 100),
+                "nothing gives way: the floor sinks, cracks run, dust shoots out, a `jolt` row, all from frame 0"))
+    return out
+
+
+def clear_pictures(card, shots, lit, first):
+    """A wide picture shows a place: a quarter of it must be light enough to read. A charge may be darker, not black."""
+    dark = [(a, b) for w in card.rows["W"] for state, a, b in (ult.set_states(w) or (None, []))[1] if state in ("charge", "held", "fall") and b is not None]
+    out = []
+    for i, s in enumerate(shots, 1):
+        if s["game"] or ult.SHOTS[s["shot"]]["step"] < 5 or card.excused("dark picture"):
+            continue
+        end = min(s["b"], 0) if s["a"] < 0 else s["b"]     # what the blow itself lights up doesn't count
+        n = s["a"] + (end - s["a"]) * 3 // 4
+        if not 0 <= n - first < len(lit):
+            continue
+        clear = sorted(lit[n - first])[len(lit[n - first]) * 3 // 4]
+        least = W["clear_charge"] if any(a <= n < b for a, b in dark) else W["clear"]
+        out.append(("shot %d (%d>%d %s): clear enough to read" % (i, s["a"], s["b"], s["shot"]), clear >= least, "light %.3f, at least %.3f" % (clear, least), "more light in the set's own state or in content/lighting/%s_ultimate.tres; dark before bright only works after a clear picture" % card.cid))
     return out
 
 

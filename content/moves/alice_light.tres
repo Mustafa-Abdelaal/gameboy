@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
 multiplier = 1.68
-hits = 1
+hits = 3
 target = 0
 timing = 0
 
@@ -15,7 +15,7 @@ timing = 0
 script = ExtResource("move_data")
 id = &"alice_light"
 display_name = "Field Test: Prototype B"
-description = "Tips a gold orb off her hand. It opens into a sigil above one enemy and bursts."
+description = "Tips a gold orb off her hand. It opens into a sigil above one enemy and stamps three times."
 delivery = 1
 kind = 1
 skill_point_change = -1

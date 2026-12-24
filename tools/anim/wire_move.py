@@ -274,7 +274,8 @@ def build(cid, moment, head, rows, old_text):
     first = int(rows["A"][0][0].split(">")[0])
     limbs = check_form.LIST["lead"]
     hits = sorted((int(c[0]), i, c) for i, c in enumerate(rows["C"]) if c[3] in ("hit", "give"))
-    main = next((c for f, _, c in hits if f == 0), hits[0][2])
+    string = len(hits) > 1 and hits[0][0] == 0      # several quick hits that begin at frame 0: each has its own strength and sound, the last is the big one
+    main = hits[-1][2] if string else next((c for f, _, c in hits if f == 0), hits[0][2])
     ally = all(c[3] == "give" for _, _, c in hits)
     thrown = all(c[1] not in limbs for _, _, c in hits)
     contact = half(hits[0][0] - first)
@@ -299,24 +300,33 @@ def build(cid, moment, head, rows, old_text):
         elif what == "miss":
             table.add("C", i, NOT_YET, "a miss has no cue of its own")
         else:
-            level = main[5]
+            level = c[5] if string else main[5]
             tier = {"tier": plan_move.LEVEL[level]} if level in plan_move.LEVEL else {}
             names = ["number", "sfx"]
             cue(0, "number", 1)
             silent = after and re.search(r"silen", main[8], re.I)
-            cue(after if silent else 0, "sfx", 3 if silent else 1)
+            if not string:
+                cue(after if silent else 0, "sfx", 3 if silent else 1)
+            elif c is main:
+                cue(0, "sfx", 2)
+            else:       # its own sound, so the row of hits climbs up to the last one
+                cue(half(f), "sfx", 3, name=pick_sound(HIT_SOUNDS, c[8], "hit_light")[0])
             if what == "hit":
                 # the form's one contact freezes and shakes once, however many hits the numbers count
                 once = 3 if len(hits) == 1 else 1
+                stop = freeze
+                if string:      # every hit has the strength of the first, the last one its own on top of it
+                    once, stop = 2 if c is main else 1, half(int(c[6])) if c[6].isdigit() else 0
                 cue(0, "flash", 1)
-                cue(0, "hitstop", once, **tier, **({"frames": freeze} if freeze > 0 else {}))
-                cue(after, "shake", once, **tier)
+                if not string or c is main or c is hits[0][2]:
+                    cue(0, "hitstop", once, **tier, **({"frames": stop} if stop > 0 else {}))
+                    cue(after, "shake", once, **tier)
                 names += ["flash", "hitstop", "shake"]
-            table.add("C", i, WRITTEN, "timeline: %s from 0%s" % (", ".join(names), ", tier %s" % tier["tier"] if tier and what == "hit" else ""))
+            table.add("C", i, WRITTEN, "timeline: %s from %d%s" % (", ".join(names), half(f) if string else 0, ", tier %s" % tier["tier"] if tier and what == "hit" else ""))
             if c is main:
                 sounds["move_hit_sounds"], said = pick_sound(HIT_SOUNDS, c[8], "hit_heavy" if level in ("L2", "L3", "L4") else "hit_light")
                 table.add("C", i, WRITTEN, "skin hit sound: %s" % said)
-            if f != 0:
+            if f != 0 and not string:
                 table.add("C", i, NOT_NEEDED, "its own frame is not used: the cues fire at every hit the clip marks")
             if "IMPACT_DRAWING" in c[7]:
                 if after > 0:
@@ -437,9 +447,9 @@ def build(cid, moment, head, rows, old_text):
         palette = next((w for w in words if w in palettes), None)
         if not palette:
             palette = "light"
-            asked = next((w for w in words if not re.fullmatch(r"S|M|L|XL", w)), "none given")
+            asked = next((w for w in words if not re.fullmatch(r"S|M|L|XL|XXL", w)), "none given")
             notes.append("palette missing: %s (V %s uses light)" % (asked, v[0]))
-        size = next((w for w in words if re.fullmatch(r"S|M|L|XL", w)), None)
+        size = next((w for w in words if re.fullmatch(r"S|M|L|XL|XXL", w)), None)
         if not size:
             metres = re.search(r"([\d.]+) m\b", v[4])
             m = float(metres[1]) if metres else None

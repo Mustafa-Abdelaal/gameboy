@@ -49,7 +49,7 @@ For whoever writes a form. A ready-made effect is a file in `content/presentatio
 - `V | 0>16 | hit_burst light M up | CORE | target's waist | 1.2 m, clean round burst`
 - **palette** (colours): `fire` (red, orange, gold), `crimson` (deep red, gold edge, near-black shadow),
   `light` (white-gold, holy) or `steel` (cold white-blue: blades, fists, plain speed).
-- **size**: `S`, `M`, `L`, `XL`. Left out, the metres in the last field decide.
+- **size**: `S`, `M`, `L`, `XL`, and `XXL` for `mega_blast` alone. Left out, the metres in the last field decide.
 - **direction**: `across_lr`, `across_rl`, `down_right`, `down_left`, `up_right`, `up_left`, `up`, `down`, or `auto`.
 - **Colour role**: the part that should stand out: `CORE` (hot centre), `BODY` (main colour), `DEEP`
   (dark edge), `SMOKE`, `ROCK`. A note for the reader; the effect already has its colours.
@@ -84,7 +84,7 @@ Pictures of each: `docs/art/fx/<name>.png`.
 | circle under a spell | `magic_circle` |
 | column of light | `pillar` |
 | big final blast (heavy, ultimate) | `blast` |
-| a blast that is far too big: it swallows the arena, one move of a hero at most | `mega_blast` XL, one frame after the freeze, with a `W` row `jolt` strong |
+| a blast that is far too big: it swallows the arena, one move of a hero at most | `mega_blast` XXL, one frame after the freeze, with a `W` row `jolt` strong |
 | its smoke rushes over the hero and drifts off the face | `soot_cloud`, about 40 frames after the hit, place "the hero" |
 | glow of a buff | `aura`, about 50 frames, around the one the move is aimed at |
 | smoke after a blast (heavy) | `aftermath_smoke` |
@@ -102,13 +102,14 @@ Never type a size in metres, a colour number or a strength into a game file.
 | `lob_shoulder_snap` | thrown high: over the shoulder, up with the arc, quick zoom on the target |
 | `heavy_low_blast` | heavy, thrown: low from the front, wide for the blast |
 | `strike_side`, `strike_side_heavy` | the hero hits by hand or weapon: from the front, then beside both |
-
 | `face_front`, `face_close` | reaction shot from the front: waist to hat, or the face alone ("close-up") |
+| `face_beside` | the same, with what floats over her palm in the picture |
+| `flight_follow` | cuts in behind the thing that flies and goes with it, until the whole enemy stands in the picture |
 | `front_wide` | hero and something big beside the hero, from the front |
 | `blast_wide` | the whole arena, for a very big blast |
 
-One camera move and the way back; no cuts. The exception is a **reaction shot**: a `face` or `wide` row may `cut`, because the
-face or the blast is the point. A cut on frame 0 is written one frame early, so the damage number lands on the enemy. A buff on an ally gets no camera move; its `aura` row must name the ally.
+One camera move and the way back; no cuts. Two exceptions. A **reaction shot**: a `face` or `wide` row may `cut`, because the
+face or the blast is the point. And `target follow` "cuts behind the orb, goes with it", after a `face` shot. A basic or light ends without a face shot. A cut on frame 0 is written one frame early, so the damage number lands on the enemy. A buff on an ally gets no camera move; its `aura` row must name the ally.
 
 ## 5. When things normally start (form frames, 60 a second)
 

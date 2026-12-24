@@ -46,9 +46,11 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/strike_side_heavy.tres" id="55"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/alice_ult.tres" id="alice_ult"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/face_front.tres" id="face_front"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/face_beside.tres" id="face_beside"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/face_close.tres" id="face_close"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/front_wide.tres" id="front_wide"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/blast_wide.tres" id="blast_wide"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/flight_follow.tres" id="flight_follow"]
 
 [resource]
 script = ExtResource("1")
@@ -81,9 +83,11 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"lob_shoulder_snap": ExtResource("52"),
 &"heavy_low_blast": ExtResource("53"),
 &"face_front": ExtResource("face_front"),
+&"face_beside": ExtResource("face_beside"),
 &"face_close": ExtResource("face_close"),
 &"front_wide": ExtResource("front_wide"),
 &"blast_wide": ExtResource("blast_wide"),
+&"flight_follow": ExtResource("flight_follow"),
 &"strike_side": ExtResource("54"),
 &"strike_side_heavy": ExtResource("55"),
 &"welt_heavy_shot": ExtResource("45"),

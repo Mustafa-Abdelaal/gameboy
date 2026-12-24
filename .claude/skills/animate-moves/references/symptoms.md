@@ -30,7 +30,7 @@ Opened by steps 5 and 6. Apply **one** fix, then try again. First ask: is that b
 | frozen in the hold; "no held pose" | a key 0.2 s later with the numbers 1 to 2 degrees different, ease `inout` |
 | robot, one speed | no `linear`; short gap at the strike, long ones elsewhere; `"interp": "eased"` |
 | doll, all parts move at once | `Hips` keys of the strike 0.03 s earlier, `Chest` 0.02 s earlier |
-| "only the arm moves", in a gesture | run `plan` again with `--force`: it writes the body. Still there: stop, report it |
+| "only the arm moves", in a gesture | run `plan` again: it writes the body. Still there: stop, report it |
 | "only the arm moves", in other recipes | copy `Hips`, `Spine`, `Chest` lines from `templates/punch.json`, with your times |
 | both arms the same | one arm 10 to 20 degrees different |
 | "R hand inside body" or "R arm" | `R_UpperArm` z 10 lower in every key, or its `HandPos` 0.05 more outward (x minus) |

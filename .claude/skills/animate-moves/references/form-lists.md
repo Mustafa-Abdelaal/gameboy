@@ -33,6 +33,7 @@ points, split by `;`.
 | `W` surroundings | frames, what changes, note | rare |
 | `T` time | frames, speed, note | slow motion only |
 | `D` loose parts | frames, part (hair, coat), what it does | one or more |
+| `X` exception | `hits` or `end`, the reason | only when the owner wants a light with one hit, or a basic or light that ends slowly |
 
 Effect names, colour roles and how to mark a missing one: [effects](effects.md), section 3. **An enemy that dodges, flies, falls or gets
 launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H_LAUNCH_HIGH` from
@@ -63,8 +64,11 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
   words film from the side. `neutral` or `behind` push = the old view from the back (hides hands and face).
   **Reaction shots** (a face that carries the idea), any kind of move, before or after the hit: `face`, with "close-up" =
   her face alone, else waist to hat, both from the front; `low_wide` with "front" = her and something big beside her;
-  `wide` `cut` = the blast from far away. Gaze `camera` in the `F` row turns the head to the player, in a `face` shot only. `cut` jumps there; `push` or `pull` glides. `watch` measures if the face reads.
+  `wide` `cut` = the blast from far away; `target` `follow` with "cuts behind the orb, goes with it" = with the thing that flies, up to the enemy. Gaze `camera` in the `F` row turns the head to the player, in a `face` shot only. `cut` jumps there; `push` or `pull` glides. `watch` measures if the face reads.
   A row nothing fits is printed by `plan` and `wire`: change its words, never leave it.
+- **Several hits** (every new light, 2 to 5): one `C` row each, the first at 0, the same even gap (10 to 24), the last the
+  strongest. Each has its own level, freeze and sound words, an `E` row that starts on it, and `V` rows. A prop needs a `P` row
+  `lock` that ends on each hit, with `hover` between. Example: `Alice_Light_PrototypeB`. `hits` in `content/moves` must say the same number.
 - **Contact kinds**: `hit`, `miss`, `give` (a buff arrives), `release` (the thing leaves the hand).
   **Where**: head, chin, chest, waist, legs, floor, body.
 - **A `release` row**: "what touches" is the hand (the `strike` or `toss` row leads with it), "where" is the

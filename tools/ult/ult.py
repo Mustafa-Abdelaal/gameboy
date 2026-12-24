@@ -157,8 +157,40 @@ def for_form_check(lane, lines):
     for r in lines:
         if lane == "P" and len(r) > 3:
             r = r[:3] + [re.sub(r"above_enemies|between_enemies", "above_target", r[3])] + r[4:]
+        elif lane == "E" and len(r) > 1 and r[1] == "crushed":
+            r = [r[0], "jolt"] + r[2:]
         out.append(r)
     return out
+
+
+def crushed(rows):
+    """[(start, end)] of the E rows in which the enemies lie under the thing that hit them."""
+    return [ends(r[0]) for r in rows["E"] if len(r) > 1 and r[1] == "crushed" and ends(r[0])]
+
+
+def with_tumble(card_rows, frame, path):
+    """The enemies' path, tumbling where an E row `fly`, `launch` or `tumble` says `tumbling <n> turns`, and off to one
+    side of the picture where it says `<n> m left` or `<n> m right` (as seen from behind the hero)."""
+    for r in card_rows["E"]:
+        words = " ".join(r[2:])
+        said = re.search(r"\btumbling (\d+(?:\.\d+)?) turns?\b", words)
+        aside = re.search(r"\b(\d+(?:\.\d+)?) m (left|right)\b", words)
+        if not (said or aside) or r[1] not in ("fly", "launch", "tumble"):
+            continue
+        a, b = (wm.half(x) - frame for x in wm.span(r))
+        out = []
+        for line in path:
+            at, words = int(line.split()[0]), line.split()
+            if at > a and words[1] != "home":
+                place = len(words) - 1 if words[-1] in ("rise", "fall", "cut", "in_out") else len(words)
+                share = min((at - a) / max(b - a, 1), 1)
+                if said:
+                    words.insert(place, "spin %s" % wm.num(round(float(said[1]) * share, 2)))
+                if aside:       # the body faces the hero: its right is the picture's left
+                    words[place:place] = [{"left": "right", "right": "left"}[aside[2]], wm.num(round(float(aside[1]) * share, 2))]
+            out.append(" ".join(words))
+        path = out
+    return path
 
 
 # ---------------------------------------------------------------- shots
@@ -489,6 +521,20 @@ def check(card):
     if big and re.search("IMPACT_DRAWING", big[0][7]) and re.search(r"\bflash\b", big[0][7]):
         bad("C 0", "a flash and an impact drawing", "one of the two", "flash or drawing")
 
+    # what comes down on them either throws them at once or buries them
+    for c in big:
+        above = any(state == "fall" and b == int(c[0]) for w in rows["W"] for state, _, b in (set_states(w) or (None, []))[1])
+        now = next((r for r in rows["E"] if ends(r[0]) and ends(r[0])[0] <= int(c[0]) < ends(r[0])[1]), None)
+        if above and now and now[1] not in ("crushed", "launch", "fly", "tumble", "lie"):
+            bad("E %s" % now[0], "a part of the set falls on the enemies and they only `%s`: they would stand unharmed on top of it" % now[1], "`crushed` from %s until the burst, then `fly`" % c[0], "crushed enemy")
+    for a, b in crushed(rows):
+        if str(a) not in [c[0] for c in rows["C"]]:
+            bad("E %d" % a, "crushed, but nothing hits them on that frame", "start it on the frame of a C row")
+        if not any(ends(r[0]) and ends(r[0])[0] == b and r[1] in ("fly", "launch", "tumble", "lie") for r in rows["E"]):
+            bad("E %d" % a, "after `crushed` they just stand there again", "the next E row starts at %d with `fly`, `launch`, `tumble` or `lie`" % b)
+        if b - a <= TABLE["hit"]["covered"]:
+            bad("E %d" % a, "crushed for %d frames" % (b - a), "more than %d" % TABLE["hit"]["covered"])
+
     for where, long, least, what in time_to_see(card, mine):
         bad(where, "%s, %d frames" % (what, long), "%d frames or more: move the rows before it earlier, the hit stays at 0" % least, "time to see")
 
@@ -554,6 +600,14 @@ def check(card):
             out.append("WARN  B %s: names no file, so nobody can check it" % r[0])
     if not clip_ready(card):
         out.append("WARN  body clip: custom/%s is not saved yet. Until then the hero plays the old clip (grey version). Make it with tools/anim/move.sh and the file named below" % card.name)
+    if not any(x.startswith("FAIL") for x in out):       # the game's own limits for a body's path; the whole way, forward and aside together
+        far = wm.limits()
+        for line in (x for c in build(card)["cues"] if c["kind"] == "path" for x in c["path"]):
+            go = {k: float(v) for k, v in re.findall(r"\b(up|toward|away|left|right) ([\d.]+)", line)}
+            level = math.hypot(go.get("toward", 0) - go.get("away", 0), go.get("left", 0) - go.get("right", 0))
+            if level > far["path_max_sideways"] or go.get("up", 0) > far["path_max_height"]:
+                bad("G", "a body goes %.1f m along the floor and %.1f m up, the game allows %g and %g" % (level, go.get("up", 0), far["path_max_sideways"], far["path_max_height"]), "less distance in the G rows, or fewer `m left` or `m right` in the E row")
+                break
     return out
 
 
@@ -609,6 +663,10 @@ def build(card):
             cue(t(a), "hide", who=number)
             cue(t(b), "show", who=number)
 
+    for a, b in crushed(raw):       # under the thing that hit them; the drawing or the thing itself hides the moment they go
+        cue(t(a + hit["covered"]), "hide", who=0)
+        cue(t(b), "show", who=0)
+
     # the hit
     main = next(c for c in raw["C"] if c[0] == "0")
     cue(0, "number", EACH)
@@ -631,7 +689,7 @@ def build(card):
     for who, column, height, words, least, end in ((1, 1, 4, ("toward", "away"), wm.HERO_MOVES, rows["A"]), (0, 2, 3, ("away", "toward"), wm.ENEMY_MOVES, rows["E"])):
         frame, path, note = wm.body_path(rows["G"], column, height, words, least, [], lim, wm.span(end[-1])[1])
         if path:
-            cue(frame, "path", who=who, path=path)
+            cue(frame, "path", who=who, path=path if who else with_tumble(rows, frame, path))
         else:
             notes.append("No path for the %s: %s" % ("hero" if who else "enemies", note))
     down, looks = None, []

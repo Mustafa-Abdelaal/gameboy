@@ -24,8 +24,10 @@
  ],
  "shots": [
   {"name": "face_close", "opens": ["face cut", "face push"], "needs": ["close-up", "close up", "closeup"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
+  {"name": "face_beside", "opens": ["face push", "face cut"], "needs": ["beside her", "beside him"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
   {"name": "face_front", "opens": ["face cut", "face push", "face pull"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
   {"name": "front_wide", "opens": ["low_wide pull", "low_wide push", "low_wide cut"], "needs": ["front"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
+  {"name": "flight_follow", "opens": ["target follow", "target cut", "target push"], "never": ["from behind", "from above"]},
   {"name": "blast_wide", "opens": ["wide cut", "low_wide cut", "wide pull", "wide push"], "never": ["from the front", "in front of her", "in front of him", "from above"]}
  ]
 }
