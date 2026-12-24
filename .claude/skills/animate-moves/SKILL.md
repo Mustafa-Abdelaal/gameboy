@@ -43,18 +43,18 @@ tools/anim/move.sh <id> build pipeline/<id>/forms/<Name>.form.md
 ```
 
 Bash timeout 600000. It checks the form, picks and fetches clips, builds, checks, saves, writes the skin, effects and
-sounds, and films the real battle (no window opens). Read its **last line**:
+sounds, and films the real battle (no window opens). An `AUTO` line is a sum it corrected by itself (time, distance,
+foot, camera): the form stays as it is, it costs no fix round, you do nothing. Read its **last line**:
 
 - `PASS  build ...`: go to step 3.
 - `STOP <step>: ... Next: ...`: do the one thing after `Next:`, nothing more. Then run **the same command** again. It
   skips what is done (`SKIP`).
   - `Next: stop and report` means just that.
   - It names a change in a recipe (keys, `Hips`, `LowerArm`...), or gives no clear change: [symptoms](references/symptoms.md).
-  - `STOP watch` with more than one way: [watch-fixes](references/watch-fixes.md). It only says look at a picture: report it, stop.
+  - `STOP watch`: [watch-fixes](references/watch-fixes.md). It only says look at a picture: report it, stop.
 - `WAIT ...`: run the same command again. `WAIT memory` three times in a row: stop and report.
 
 **Fix rounds: at most 3 per form.** One round is one change and its new run. `build` counts them and refuses a fourth.
-`--from` is no fix round.
 
 Another clip for a beat (only when symptoms.md or a `Next:` says so): `tools/anim/move.sh <id> find <form>` lists them with
 numbers; then `build` with `--pick 2=3` (beat 2, its clip 3). It remembers this.
@@ -77,7 +77,7 @@ Rounds used up: list what is left. Never judge how it *feels*: the owner does th
 ## Step 4. Report, then stop
 
 Start from the `REPORT` line `build` printed. One table row: move; kind; length; clip or recipe per beat; fix rounds;
-result; hit time; rows needing game code; `ANSWER` "no", FIX, NOTE, CANNOT SAY, WARN, LOOK and can't tell left; what you changed.
+result; hit time; rows needing game code; `ANSWER` "no", FIX, NOTE, AUTO, CANNOT SAY, WARN, LOOK and can't tell left; what you changed.
 
 **Result** is one of: `kept`, `kept, buff: no slot yet`, `kept, not playable yet`, `kept, watch NOT PASSED`, `no PASS`,
 `no clip fits`, `form has a FAIL`; any other stop: its `STOP` line.

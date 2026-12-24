@@ -2,43 +2,39 @@
 
 Frames are 60 a second and frame 0 is the main hit. Words from the owner's test list: "a heavy hero drags a big weapon overhead and slams the floor".
 
-Repaired on 2026-12-24. What was wrong in the first version, and why:
-- **The blow landed early.** In his clip `Ani_Skill01` the sword reaches the floor at 0.45 s. The old plan started the strike at 0.41, so 0.45 fell before frame 0, and the pause before it (0.29-0.41) already showed the sword coming down. Now the strike is 0.35-0.48, which puts 0.45 on frame 0, and the pause stops at 0.33.
-- **A foot lifted while he heaved the sword up.** The start of `Ani_Skill01` (0.12-0.20) is a small hop. Now the heave comes from another of his own clips, `Ani_Skill01toSkill02` 0.20-0.60, where both feet stay on the floor. The hold ends at 1.05, because the clip hops again at 1.32.
-- **The distance was 6.3 m.** In battle the enemy stands 11.5 m away, so the run now ends in one long low leap.
+The blow comes from his own clip `Ani_MazeAttack01` since 2026-12-24. There the sword stands straight up over his head at 0.12-0.133 s, in a deep lunge, and its tip hits the floor **in front of him** at 0.183 s. After 0.19 s the clip swings the sword on behind him, so the hold row stops there and plays only 0.007 s of the clip: the sword stays where it landed. The clip before this one (`Ani_Skill01` 0.38-0.58) ended with the blade on the floor behind his back.
 
-Changed again on 2026-12-24: **one big hit**. The two small bursts out of the floor are gone (the owner's rule: a heavy is one big hit, and his words here ask for one slam). The move is now 4 s. `debris_rocks` is gone too: its stones roll for 2.4 s and kept the hero waiting.
-The blow is 0.04 s later in the clip than before (0.38-0.51, which plays on from the pause at 0.33): the third film showed the blade on the floor 2 frames before frame 0, not on it. Not filmed since. The stop after the slam is one `hold` row with 0.07 s of clip, so the sword stays where it landed.
+The rules behind this form:
+- **One big hit** (the owner: a heavy is one big hit, and his words ask for one slam). `content/moves/phainon_heavy.tres` says 1 hit too. Change nothing there.
+- **The sword hangs overhead for half a second** (the wait row, 30 frames), so everybody sees what comes.
+- **One camera** from the run to the last picture of the slam.
 
 For the builder:
-- `content/moves/phainon_heavy.tres` says 1 hit since 2026-12-24 (it was 3), with the same total damage. Change nothing there.
-- His sword **is** attached: `content/skins/phainon_default.tres` puts it in his right hand, and the battle and `watch` show it. The `try` pictures show empty hands, because `try` does not load the skin. Attach nothing. Judge the sword only in `watch`.
-- `sword held low` in the run row makes `plan` hold the sword arm down with the recipe `Arms_SwordLow`. It was made for a lighter sword: check in `watch` that the blade does not go through the floor or his legs.
-- Check in `watch`: both feet stay down from -72 to 40, and the blade touches the floor on frame 0. If it says earlier or later, write the clip seconds it prints.
+- His sword **is** attached: `content/skins/phainon_default.tres` puts it in his right hand. The `try` pictures show empty hands, because `try` does not load the skin. Judge the sword only in the film of `watch`.
+- `sword held low` in the run row makes `plan` hold the sword arm down with the recipe `Arms_SwordLow`.
 - He has no face shapes, so the face never changes.
-- One camera from the run to the last picture of the slam. The two cuts were taken out: their cameras stand at the hero's home place and look at empty arena once he has run.
-- The gather, wait, strike, ready and land rows say `step_R`: his feet move in those clips (up to 0.53 m).
+- Rows that say `step_R`: his right foot moves in those clips.
 
 ```form
 MOVE: Phainon_Heavy_Skyfall
 HERO: phainon (great sword)
 KIND: heavy
 TARGET: one enemy
-SENTENCE: He charges with the great sword held low, leaps the last metres, plants both feet, hauls the sword up over his head, hangs there with cold eyes, and slams it into the floor so hard that the enemy is thrown into the air.
+SENTENCE: He charges with the great sword held low, leaps the last metres, plants both feet, hauls the sword up over his head, drops into a deep lunge and holds it there with cold eyes, and slams it into the floor in front of him so hard that the enemy is thrown into the air.
 FEEL: heavy, power
 REFERENCE: Star Rail heavy sword blows, from memory; the owner's words
 MUST_READ_AS: a heavy weapon carried low, then hauled overhead; one huge slam into the floor; the floor blow throws the enemy
-MUST_NOT: a light quick swing; a sideways slash; a spin; a foot that lifts while the sword goes up
+MUST_NOT: a light quick swing; a sideways slash; a spin; the blade on the floor behind him
 WEAPON: great sword in the right hand, both hands on it from the lift
 COLOUR: white-gold, dark dust
 A | -154>-148 | ready  | none  | none         | upright | none | step_R    | ease  | stands with the sword low in his right hand, left hand hangs loose | Ani_StandBy 0.00-0.10
 A | -148>-98  | run    | body  | forward      | bent    | lean | run       | even  | a heavy run at the enemy, the sword held low at his side in his right hand | Shared_hsr_male_Run
 A | -98>-80   | pounce | body  | forward      | air     | lean | off_floor | even  | one long low leap over the last metres, the sword still held low at his side | Shared_hsr_male_Run
 A | -80>-72   | land   | body  | down         | bent    | lean | step_R    | brake | both feet slam down, wide apart, the sword tip low behind him | Ani_Skill01toSkill02 0.08-0.20
-A | -72>-36   | gather | blade | up           | upright | back | step_R    | build | both hands haul the sword from the floor up over his head, back arched, both feet flat on the floor | Ani_Skill01toSkill02 0.20-0.60
-A | -36>-6    | wait   | blade | none         | upright | back | step_R    | drift | the sword hangs high above his head, nothing else moves | Ani_Skill01 0.30-0.33
-A | -6>2      | strike | blade | down_forward | deep    | deep | step_R    | burst | slams the sword straight down into the floor, hips dropping | Ani_Skill01 0.38-0.51
-A | 2>40      | hold   | none  | none         | deep    | deep | planted   | drift | the blade has stopped on the floor, he stays down behind it, both hands on the grip | Ani_Skill01 0.51-0.58
+A | -72>-34   | gather | blade | up           | upright | back | step_R    | build | both hands haul the sword from the floor up over his head, back arched | Ani_Skill01toSkill02 0.20-0.45
+A | -34>-4    | wait   | blade | none         | deep    | lean | step_R    | drift | a deep lunge, the sword stands straight up over his head in both hands, nothing else moves | Ani_MazeAttack01 0.12-0.133
+A | -4>0      | strike | blade | down_forward | deep    | lean | step_R    | burst | slams the sword straight down into the floor in front of him, at the enemy | Ani_MazeAttack01 0.133-0.183
+A | 0>40      | hold   | none  | none         | deep    | lean | planted   | drift | the blade lies on the floor in front of him, he stays down over it, both hands on the grip | Ani_MazeAttack01 0.183-0.190
 A | 40>42     | vanish | body  | back         | upright | none | hidden    | even  | not seen |
 A | 42>70     | ready  | none  | none         | upright | none | planted   | ease  | stands at his place, sword low, left hand hangs loose | Ani_StandBy 0.10-0.40
 E | -154>-120 | stand  | in its idle
@@ -78,7 +74,7 @@ N | -36 | saber_layer_gather_tone | the sword hangs, a rising tone
 N | -8  | swing_heavy             | the sword comes down
 N | 0   | mydei_ult_quake         | the floor breaks
 N | 3   | mydei_layer_heavy_stone | stones and dust
-W | -36>-6 | dim | the stage goes quiet while the sword hangs
+W | -34>-4 | dim | the stage goes quiet while the sword hangs
 W | 0>30   | light glow, strong | on the enemy, fades out
 W | 0>18   | jolt | the arena jumps once
 D | -148>-80 | cape and hair | trails behind the run

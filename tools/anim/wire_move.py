@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import camera_pick  # noqa: E402
 import check_form  # noqa: E402
+import corrections  # noqa: E402
 import find_clip  # noqa: E402
 import hit_clock  # noqa: E402
 import plan_move  # noqa: E402
@@ -896,6 +897,7 @@ def wire(cid, form, dry=False, undo=False):
     blocks = check_form.forms(path)
     if len(blocks) != 1:
         raise Stop("%s must hold exactly one ```form block, it has %d." % (form, len(blocks)))
+    blocks[0] = corrections.corrected(cid, re.sub(r"(\.form)?\.md$", "", os.path.basename(path)), blocks[0])
     checked = check_form.check(blocks[0], path=path)
     fails = [x for x in checked if x.startswith("FAIL")]
     head, rows = check_form.parse(blocks[0])

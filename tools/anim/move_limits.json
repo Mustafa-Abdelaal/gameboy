@@ -115,7 +115,7 @@
  "join": {
   "cold_about": "a gesture that starts on the strike, right after a clip: the arm is brought back during the last frames of that clip (at most cold_borrow, the clip keeps cold_keep) and cold_share of the strike", "cold_borrow": 6, "cold_keep": 6, "cold_share": 0.4,
   "from": "joining table, digest weight-joins-idle-hands-feet and .claude/skills/animate-moves/references/joining.md",
-  "idle_in_frames": 12, "attack_frames": 7, "idle_out_frames": 24, "same_clip_frames": 1, "same_clip_gap_s": 0.1, "loop_piece_least": 4, "strike_in_frames": 3, "snap_frames": 3, "step_land_frames": 5, "step_up_frames": 5,
+  "idle_in_frames": 12, "attack_frames": 7, "idle_out_frames": 24, "same_clip_frames": 1, "same_clip_gap_s": 0.1, "piece_least_s": 0.02, "loop_piece_least": 4, "strike_in_frames": 3, "snap_frames": 3, "step_land_frames": 5, "step_up_frames": 5,
   "recipe_blend_max_s": 0.6, "drift_speed": 0.3, "slow_speed": 0.35, "speed_low": 0.85, "speed_high": 1.3, "recorded_strike_speed": 3.0, "idle_tail_min_frames": 2, "stretch_blend_frames": 15, "swap_near_s": 0.1
  },
  "travel": {
@@ -208,6 +208,7 @@
   "face_words": ["front", "face", "smile", "mouth"], "three_quarter": [35, 55],
   "body_edge": 0.97, "skin_m": 0.05, "seen_part": 0.5, "mouth_out": 0.09, "mouth_up": 0.03, "mouth_m": 0.06, "mouth_frames": 1,
   "fight_from": "what a hero who hits with a blade, a fist or a foot must show. touch_m: how far it may be from the enemy's body at the hit (CHOSEN 2026-12-24, plan for the fighters). reach_off_m: how far his distance to the enemy may differ from the G rows. run_share: on this share of the frames of the run the whole hero is in the picture. run_ms: metres a second from which it counts as running. run_m: with less way than this in view (a step, then he vanishes) it is not asked. slide_m: how far a planted foot may slide; glide_m: how far he may go in the rows on foot while both feet are lower than glide_low_m and faster than glide_ms (MEASURED 2026-12-24: the clean Star Rail run 0.0, a visible glide 0.95). foot_slide_ms 0.3 fits: a standing foot of that clean run moves 0.14 to 0.28; foot_down_m and foot_slide_ms as in `checks`. end_off_m: how far from his place he may stand at the end",
+  "front_from2": "a blow into the floor: the tip must lie at least so far in front of him (toward the enemy) at the hit and on so much of the hold after it. CHOSEN 2026-12-24: Phainon's blade was on the floor behind his back and everything else said yes", "front_m": 0.2, "front_share": 0.75,
   "touch_m": 0.3, "reach_off_m": 0.3, "run_share": 0.8, "run_ms": 1.5, "run_m": 2.0, "slide_m": 0.1, "glide_m": 0.25, "glide_low_m": 0.06, "glide_ms": 1.0, "foot_down_m": 0.03, "foot_slide_ms": 0.3, "end_off_m": 0.05,
   "after_from": "timeline frames shown after the hit when a move has no form: the slowest camera is home by then", "after": 45,
   "calibrated": "asked without a form: 9 older hero moves (Welt, Saber, Archer, Mydei), all still on cameras from behind (153 to 167 degrees). Yes: front or side 0, hand 6, face 0, enemy large enough 2, enemy not covered 9, no jump 5 (the others 42 to 50 m/s), home 7 (the other 2 ended too early: see after)"

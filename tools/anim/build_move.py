@@ -5,6 +5,7 @@
 
 The steps: form, find, plan, try, keep, skin, hit, reindex, wire, validate, watch. It stops at the first line that needs you and
 ends with one line: PASS, or `STOP <step>: ... Next: ...`, or WAIT. Do that one thing and run the same command again.
+What is only a sum it corrects by itself (a line AUTO); the form stays as you wrote it, the numbers are in pipeline/<id>/recipes/<Name>.auto.json.
 A step whose input did not change is skipped (SKIP), with what it said last time.
 
   --from STEP     do this step and all after it again. `--from plan` also writes the plan's files again (a hand-changed one is kept in work/before_plan).
@@ -24,8 +25,10 @@ import shutil
 import subprocess
 import sys
 import time
+import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import corrections  # noqa: E402
 import find_clip as fc  # noqa: E402
 import move  # noqa: E402
 import move_checks  # noqa: E402
@@ -36,6 +39,7 @@ import wire_move as wm  # noqa: E402
 ROOT = move.ROOT
 STEPS = ("form", "find", "plan", "try", "keep", "skin", "hit", "reindex", "wire", "validate", "watch")
 ROUNDS = 3                  # fix rounds per form
+AUTO = {"try": 3, "hit": 2, "watch": 3}    # how often it may correct sums by itself after this step; each time after `watch` is one more film
 LIMIT_S = 480               # no new step starts when it would end later than this: whoever runs it has 10 minutes per command
 PATIENCE_S, LOOK_S = 240, 15    # how long to wait for free memory, and how often to look
 USUAL_S = {"find": 90, "try": 110, "keep": 25, "hit": 25, "reindex": 45, "validate": 45, "watch": 120}    # the steps that start Godot
@@ -53,6 +57,14 @@ class Halt(Exception):
     def __init__(self, line, code=1):
         super().__init__(line)
         self.line, self.code = line, code
+
+
+class Again(Exception):
+    """A step found faults that are only sums. rows, parts: the corrections (corrections.py); the run goes on from `find` with them."""
+
+    def __init__(self, step, rows=(), parts=(), moment=""):
+        super().__init__(step)
+        self.step, self.rows, self.parts, self.moment = step, list(rows), list(parts), moment
 
 
 def halt(step, said, then=None, code=1):
@@ -127,18 +139,25 @@ def hit_sums(planned, stops, parts, spans, all_beats, contact):
     if abs(late) <= HIT_NEAR_S + 1e-6:
         return words + ": good", None
     words += ", %.2f s too %s" % (abs(late), "late" if late > 0 else "early")
+    change, why = gather_change(late, parts, spans, all_beats, contact)
+    return words + why, change
+
+
+def gather_change(late, parts, spans, all_beats, contact):
+    """The part of the `gather` row before the hit gets so much shorter that the blow comes `late` seconds sooner.
+    -> (None or (part number from 0, its old "to", its new "to"), why not)"""
     before = [b for b in all_beats if b["verb"] == "gather" and b["b"] <= contact]
     if not before:
-        return words + "; no gather row, so nothing to change: report both times", None
+        return None, "; no gather row, so nothing to change: report both times"
     end = (before[-1]["b"] - all_beats[0]["a"]) / 60.0
     at = next((i for i, s in enumerate(spans) if end <= s[2] + 0.001), None)
     if at is None or "to" not in parts[at]:
-        return words + "; the gather part has no \"to\" to change: report both times", None
+        return None, "; the gather part has no \"to\" to change: report both times"
     old = float(parts[at]["to"])
     new = round(old - late * float(parts[at].get("speed", 1)), 3)
     if new <= float(parts[at].get("from", 0)):
-        return words + "; the gather part is too short to change: report both times", None
-    return words, (at, old, new)
+        return None, "; the gather part is too short to change: report both times"
+    return (at, old, new), ""
 
 
 # ---------------------------------------------------------------- the clips
@@ -193,7 +212,7 @@ class State:
 
     def __init__(self, folder):
         self.path = os.path.join(folder, "state.json")
-        self.data = {"done": {}, "said": {}, "picks": {}, "failed": [], "rounds": 0, "seen": None, "planned": {}, "root": ROOT}
+        self.data = {"done": {}, "said": {}, "picks": {}, "failed": [], "rounds": 0, "seen": None, "planned": {}, "auto": {}, "root": ROOT}
         if os.path.isfile(self.path):
             self.data.update(move.read_json(self.path))
         if self.data["root"] != ROOT:    # a copy of the project: the pictures of the old steps are not here
@@ -215,7 +234,7 @@ class State:
             raise halt("rounds", "all %d fix rounds of this form are used and something was changed again; nothing was built" % ROUNDS,
                        "stop and report what the last run printed" + ("; the last version that was kept is still in the game" if self.data["done"].get("keep") else ""))
         self.data["rounds"] += 1
-        self.data["seen"] = now
+        self.data.update(seen=now, auto={})
         return True
 
 
@@ -229,8 +248,9 @@ class Build:
         self.data = self.state.data
         self.began, self.start, self.new_picks = time.time(), start, picks or {}
         self.pictures, self.words, self.head, self.rows = [], {}, {}, {}
+        self.step, self.record, self.block = "form", {"rows": [], "parts": [], "moment": ""}, ""
         if new_version:
-            self.data.update(rounds=0, seen=None)
+            self.data.update(rounds=0, seen=None, auto={})
         for step in STEPS[STEPS.index(start):] if start else ():
             self.data["done"].pop(step, None)
         if start in ("form", "find"):
@@ -285,6 +305,44 @@ class Build:
         self.pictures += [p for p in said["pictures"] if p not in self.pictures]
         self.tell("SKIP", step, "nothing changed since it passed. " + said["words"], [x for x in said["lines"] if not x.startswith(("WROTE", "REPLACED"))])
         return True
+
+    def refit(self):
+        """The corrections of earlier runs that still fit the form are kept; the writer's new word wins over the others."""
+        self.record = corrections.load(self.cid, self.name)
+        fits = corrections.apply(self.block, self.record["rows"])[1]
+        if len(fits) < len(self.record["rows"]):
+            self.record["rows"] = fits
+            corrections.save(self.cid, self.name, self.record)
+
+    def auto(self):
+        """The mark of the corrections; "" while there are none."""
+        return json.dumps([self.record["rows"], self.record["parts"]], sort_keys=True) if self.record["rows"] or self.record["parts"] else ""
+
+    def may(self, step):
+        """May this step's sums be corrected without the reader once more?"""
+        return self.data["auto"].get(step, 0) < AUTO[step]
+
+    def correct(self, again):
+        """Writes the corrections down and prints them. The form and the count of fix rounds stay as they are."""
+        self.data["auto"][again.step] = self.data["auto"].get(again.step, 0) + 1
+        said = corrections.lines(again.rows + again.parts)
+        print("\n".join("    " + x for x in said), flush=True)
+        self.log(again.step, "\n".join(said))
+        self.record["rows"] = corrections.add_rows(self.record["rows"], again.rows)
+        self.record["moment"] = again.moment or self.record["moment"]
+        join, by_plan = os.path.relpath(self.join_file(), ROOT), False
+        if again.parts:
+            text = wm.read(join)
+            by_plan = sha(text) == self.data["planned"].get(join)
+            if by_plan:
+                self.record["parts"] = corrections.add_parts(self.record["parts"], again.parts)
+            else:        # somebody changed the join by hand: that one stays, only these numbers change
+                wm.put(join, pm.move_text(corrections.apply_parts(json.loads(text), again.parts)[0]["parts"]))
+        corrections.save(self.cid, self.name, self.record)
+        self.data["seen"], self.pictures = self.inputs(), []
+        if hasattr(self, "numbers"):
+            del self.numbers
+        self.state.save()
 
     def tell(self, word, step, words, lines=()):
         if word in ("PASS", "SKIP"):
@@ -355,6 +413,8 @@ class Build:
         self.head, self.rows, lines = move.load_form(self.cid, self.path)
         with open(self.path, encoding="utf-8") as f:
             self.text = f.read()
+        self.block = move.check_form.forms(self.path)[0]
+        self.refit()
         fails = [x for x in lines if x.startswith("FAIL")]
         if not fails:
             weapon, entries = self.head.get("WEAPON") or "none", move.other_entries(self.cid, self.name)
@@ -389,8 +449,11 @@ class Build:
                 raise halt("find", "--pick %s=%s names a beat or a clip that is not in the list" % (n, k), "run tools/anim/move.sh %s find %s and take the numbers from there" % (self.cid, self.path))
             self.data["picks"][label(found[n - 1])] = k if k == "recipe" else found[n - 1]["found"][k - 1]["id"]
 
+    def find_mark(self):
+        return sha(self.text + self.auto(), json.dumps([self.data["picks"], self.data["failed"]], sort_keys=True))
+
     def do_find(self):
-        self.plan_mark = sha(self.text, json.dumps([self.data["picks"], self.data["failed"]], sort_keys=True))
+        self.plan_mark = self.find_mark()
         if self.exists_plan() and self.skip("find", self.plan_mark):
             return
         if self.kind in READY_MADE.get(self.cid, ()) and not self.exists_plan() and not any(fc.named_clip(b) for b in fc.beats(self.rows)):
@@ -405,7 +468,7 @@ class Build:
         else:
             raise halt("find", "clips are still missing after six tries: " + ", ".join(fetch), "stop and report this line")
         lines += ["could not be fetched, so not used: " + x for x in self.data["failed"]]
-        self.plan_mark = sha(self.text, json.dumps([self.data["picks"], self.data["failed"]], sort_keys=True))
+        self.plan_mark = self.find_mark()
         self.done("find", self.plan_mark, "a clip or a recipe for every beat", lines)
 
     def bring(self, ids):
@@ -434,6 +497,12 @@ class Build:
             code, lines = pm.plan(self.cid, self.name, self.head, self.rows, numbers, move.other_entries(self.cid, self.name), True)
         finally:
             pm.refresh = real
+        if self.record["parts"] and self.join_file() in files:
+            joined, fits = corrections.apply_parts(json.loads(files[self.join_file()]), self.record["parts"])
+            if len(fits) < len(self.record["parts"]):    # the plan is another one now
+                self.record["parts"] = fits
+                corrections.save(self.cid, self.name, self.record)
+            files[self.join_file()] = pm.move_text(joined["parts"])
         return code, lines, files
 
     def rows_mark(self):
@@ -502,9 +571,19 @@ class Build:
             fix = next((x.strip() for x in said if x.strip().startswith("FIX")), None)
             if not fix:
                 raise halt("try", next((x for x in said if x.startswith("FAIL")), "it failed without a FIX line"), "stop and report the lines above")
+            if self.may("try"):
+                joined = move.load_move(self.cid, self.name)[0]["parts"]
+                sums = [c for x in said if x.strip().startswith("FIX") for c in corrections.part_changes(x, joined, self.why(x))]
+                once = {(c["part"], c["key"]): c for c in reversed(sums)}    # two lines about one number: the first counts, the next try tells the rest
+                if once and corrections.apply_parts({"parts": joined}, list(once.values()))[1]:
+                    raise Again("try", parts=[once[k] for k in sorted(once)])
             raise self.fix_stop("try", fix)
         length = next((re.search(r"Length (\S+) s", x)[1] for x in lines if re.search(r"Length \S+ s", x)), "?")
         self.done("try", self.mark, "%s s long, %s" % (length, self.beats_play()), said)
+
+    def why(self, line):
+        """The fault of a FIX line, without what to do about it"""
+        return re.sub(r"^FIX\s+", "", line.strip()).partition("Fix:")[0].strip(" .")
 
     def do_keep(self):
         if self.kept() and self.skip("keep", self.mark):
@@ -555,14 +634,43 @@ class Build:
         spans = move_checks.rough_spans(parts["parts"], {c: float(move.read_json(p).get("length", 0)) for c, p in recipes.items()}, parts.get("blend", 0.15)) or []
         contact = next(int(c[0]) for kind in ("release", "hit", "give") for c in self.rows["C"] if c[3] == kind)
         words, change = hit_sums(planned, stops, parts["parts"], spans, fc.beats(self.rows), contact)
-        if change and self.data["rounds"] >= ROUNDS:
-            words, change = words + "; no fix round left: report both times", None
+        if change and self.film_measures(contact):
+            words, change = words + "; the film measures when the blow arrives", None
+        if change and not self.may("hit"):
+            words, change = words + "; corrected %d times, no more: report both times" % AUTO["hit"], None
         if change:
-            at, old, new = change
             self.log("hit", words)
-            part = move.name_parts("part %d" % (at + 1), parts["parts"], move_checks.Where(spans, fc.beats(self.rows)))
-            raise self.fix_stop("hit", "%s. In %s, %s: \"to\": %g instead of %g" % (words, os.path.relpath(self.join_file(), ROOT), part, new, old))
+            raise Again("hit", parts=[self.gather_part(change, "hit time " + words)])
         self.done("hit", self.mark, "hit time " + words)
+
+    def gather_part(self, change, why):
+        at, old, new = change
+        return {"part": at + 1, "clip": move.load_move(self.cid, self.name)[0]["parts"][at]["clip"], "key": "to", "old": old, "new": new, "why": why}
+
+    def film_measures(self, contact):
+        """Does `watch` see when this blow arrives, better than a stop of a limb says it? Yes when it already set the moment, or when the strike row
+        names its seconds of the clip (then they lie exactly on the row) and he hits with a blade or a limb from the front."""
+        if self.record["moment"] == "film":
+            return True
+        hit = next((h for h in watch_move.blows(self.rows, float) if h["frame"] == contact), None)
+        strike = next((a for a in self.rows["A"] if a[1] == "strike" and int(a[0].split(">")[0]) <= contact <= int(a[0].split(">")[1])), None)
+        return bool(hit and (hit["planned"] is None or hit["planned"] >= 0) and strike and corrections.PIECE.match(strike[-1].strip()))
+
+    def sums_of_the_film(self):
+        """-> Again with every fault of the last film that is only a sum, or None"""
+        rows, parts = [], []
+        for x in watch_move.LAST:
+            if x["ok"] is not False:
+                continue
+            rows += [c for c in x.get("auto", ()) if not any(c["row"] == r["row"] and c["cell"] == r["cell"] for r in rows)]
+            if x.get("late") and not x.get("auto") and not parts:    # the row names no seconds, so the part before the blow gets longer or shorter
+                move_, _, recipes = move.load_move(self.cid, self.name)
+                spans = move_checks.rough_spans(move_["parts"], {c: float(move.read_json(p).get("length", 0)) for c, p in recipes.items()}, move_.get("blend", 0.15)) or []
+                change = gather_change(x["late"] / 60, move_["parts"], spans, fc.beats(self.rows), int(x["row"].split("|")[1]))[0]
+                parts = [self.gather_part(change, "the film shows the blow %d frames too %s" % (abs(x["late"]), "late" if x["late"] > 0 else "early"))] if change else []
+        if len(rows) > 1 and corrections.refused(self.cid, self.name, corrections.block(self.cid, self.path), rows, getattr(self, "numbers", None), self.path):
+            rows = next(x["auto"] for x in watch_move.LAST if x["ok"] is False and x.get("auto"))    # not all at once: the first alone was tried
+        return Again("watch", rows, parts, "film" if parts else "") if rows or parts else None
 
     def detect(self):
         hero = "assets/characters/%s/%s" % (self.cid, self.cid)
@@ -622,11 +730,13 @@ class Build:
         return p.returncode
 
     def do_watch(self):
-        mark = sha(self.text, self.mark, *self.wired())
+        mark = sha(self.text + self.auto(), self.mark, *self.wired())
         if self.skip("watch", mark):
             return
         before = len(self.pictures)
-        code, lines = self.heavy("watch", watch_move.watch, self.cid, self.path)
+        if not hasattr(self, "numbers"):
+            self.numbers = choose(self.find_groups(), self.cid, self.data["picks"], self.data["failed"])[0]
+        code, lines = self.heavy("watch", watch_move.watch, self.cid, self.path, None, self.numbers)
         said = self.look(lines)
         if code:
             print("\n".join("    " + x for x in said))
@@ -635,11 +745,27 @@ class Build:
             fix = next((x.strip() for x in said if x.strip().startswith("FIX")), next((x for x in said if x.startswith("CANNOT SAY")), None))
             if not fix:
                 raise halt("watch", next((x for x in said if x.startswith("FAIL")), "no film"), "stop and report the lines above")
+            sums = self.sums_of_the_film()
+            if sums and self.may("watch"):
+                raise sums
+            if sums:
+                raise halt("watch", "%d corrections after a film did not cure it, the last film still says: %s" % (AUTO["watch"], fix), "stop and report this line")
+            if "stop and report this line" in fix:
+                raise halt("watch", fix.replace(" Do this: stop and report this line: ", " "), "stop and report this line")
             raise self.fix_stop("watch", fix, "(more than one way: .claude/skills/animate-moves/references/watch-fixes.md) ")
         self.done("watch", mark, "%s in the battle" % self.name, said)
 
     # ---- all of them
     def run(self):
+        self.begin()
+        while True:
+            try:
+                return self.steps()
+            except Again as e:
+                self.correct(e)
+                self.do_form()
+
+    def begin(self):
         self.do_form()
         self.take_picks()
         if not os.path.isfile(os.path.join(ROOT, "assets/characters", self.cid, self.cid + "_model.tscn")):
@@ -651,21 +777,30 @@ class Build:
         elif self.data["rounds"]:
             print("Fix rounds used so far: %d of %d." % (self.data["rounds"], ROUNDS))
         self.state.save()
-        self.do_find()
-        self.do_plan()
-        self.do_try()
-        self.do_keep()
+
+    def now(self, step):
+        self.step = step
+        return getattr(self, "do_" + step)
+
+    def steps(self):
+        """All steps after the form; Again = a sum was wrong and they start over with the right one."""
+        self.now("find")()
+        self.now("plan")()
+        self.now("try")()
+        self.now("keep")()
         if self.kind == "buff":
             return self.end("buff: no slot yet. The clip is kept; the skin was not touched")
         if not self.playable:
             return self.end("%s is not playable yet (no files in content/characters or content/moves). The clip is kept" % self.cid)
         for step in ("skin", "hit", "reindex", "wire", "validate", "watch"):
-            getattr(self, "do_" + step)()
+            self.now(step)()
+        self.data["auto"] = {}
+        self.state.save()
         return self.end("%s_%s plays custom/%s" % (self.cid, self.moment, self.name))
 
     def end(self, words):
-        print("REPORT %s; %s; %s; fix rounds %d; kept; %s; needs game code: %s" % (
-            self.name, self.kind, self.words["try"].replace("nothing changed since it passed. ", ""), self.data["rounds"],
+        print("REPORT %s; %s; %s; fix rounds %d; sums corrected by itself %d; kept; %s; needs game code: %s" % (
+            self.name, self.kind, self.words["try"].replace("nothing changed since it passed. ", ""), self.data["rounds"], len(self.record["rows"]) + len(self.record["parts"]),
             self.words.get("hit", "no hit time").replace("nothing changed since it passed. ", ""), "; ".join(x.split("|")[0].strip() for x in getattr(self, "no_code", [])) or "none"))
         for p in dict.fromkeys(self.pictures):
             print("PICTURE " + p)
@@ -682,7 +817,7 @@ def main(argv=None):
     p.add_argument("--pick", action="append", default=[], metavar="BEAT=CLIP")
     p.add_argument("--new-version", action="store_true")
     p.error = lambda message: p.exit(2, "STOP build: %s. Next: check the command's spelling (tools/anim/move.sh <id> build --help).\n" % message)
-    a = p.parse_args(argv)
+    a, job = p.parse_args(argv), None
     try:
         if not re.fullmatch(r"[a-z0-9_]+", a.id):
             raise halt("build", "id is lower case letters, numbers, _", "check the command's spelling", 2)
@@ -692,13 +827,19 @@ def main(argv=None):
         if not os.path.isfile(path) or path != os.path.join(ROOT, "pipeline", a.id, "forms", move.form_name(path) + ".form.md"):
             raise halt("build", "there is no form pipeline/%s/forms/%s.form.md" % (a.id, move.form_name(path)), "check the spelling", 2)
         picks = {int(x.split("=")[0]): "recipe" if x.endswith("recipe") else int(x.split("=")[1]) for x in a.pick}
-        return Build(a.id, path, a.start, picks, a.new_version).run()
+        job = Build(a.id, path, a.start, picks, a.new_version)
+        return job.run()
     except Halt as e:
         print(e.line)
         return e.code
     except (move.Stop, wm.Stop, subprocess.TimeoutExpired, OSError) as e:
         print(move.stop_line("build", e) if isinstance(e, move.WaitMemory) else halt("build", str(e)).line)
         return 3 if isinstance(e, move.WaitMemory) else 2
+    except Exception as e:    # never a page of code for the reader
+        if job:
+            job.log("the tool itself failed", traceback.format_exc())
+        print("STOP %s: the tool itself failed (%s). Next: stop and report this line." % (job.step if job else "build", " ".join(("%s: %s" % (type(e).__name__, e)).split())[:200]))
+        return 2
 
 
 if __name__ == "__main__":

@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import camera_pick  # noqa: E402
 import check_form  # noqa: E402
 import clip_tags  # noqa: E402
+import corrections  # noqa: E402
 import find_clip  # noqa: E402
 import index_own  # noqa: E402
 import lint_recipe  # noqa: E402
@@ -252,7 +253,7 @@ def qa(cid, name, lib, spans, problems, resting=()):
             when = re.search(r"at (\d+\.\d+)s\)", text)
             for i, (a, b, c, real, clip) in enumerate(spans if when else []):
                 t = float(when.group(1))
-                if a <= t <= b and real:
+                if a - 0.005 <= t <= b + 1 / move_checks.F and real:    # one frame after its end is still the clip's own pose; the check names the last bad frame
                     level, fix = "WARN", ("it is inside the real clip %s as made; only if the pictures look wrong, "
                                           "cut it with 'from'/'to'." % clip)
                 elif b < t < c:
@@ -405,11 +406,12 @@ def load_form(cid, name, search=False):
     blocks = check_form.forms(path)
     if len(blocks) != 1:
         raise Stop("%s must hold exactly one ```form block, it has %d." % (path, len(blocks)))
+    blocks[0] = corrections.corrected(cid, form_name(path), blocks[0])    # the sums `build` corrected by itself
     lines = check_form.check(blocks[0], search, path)
     head, rows = check_form.parse(blocks[0]) if not any(x.startswith("FAIL") for x in lines) else ({}, {})
     if head.get("MOVE") and head["MOVE"] != form_name(path):
         lines.insert(0, "FAIL MOVE is %s, but the file is called %s.form.md. Fix: give both the same name." % (head["MOVE"], form_name(path)))
-    lines += wire_move.size_faults(rows)
+    lines += wire_move.size_faults(rows) + corrections.piece_faults(rows)
     return head, rows, lines
 
 

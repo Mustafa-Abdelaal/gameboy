@@ -64,7 +64,7 @@ def rough_spans(parts, lengths, blend=0.15):
         end = p.get("to", lengths.get(p["clip"]))
         if end is None:
             return None
-        stop = at + (float(end) - float(p.get("from", 0))) / float(p.get("speed", 1)) + float(p.get("hold", 0))
+        stop = at + (float(end) - float(p.get("from", 0))) / max(1e-4, float(p.get("speed", 1))) + float(p.get("hold", 0))
         nxt = stop + (max(float(p.get("blend", blend)), 1 / F) if i < len(parts) - 1 else 0)
         out.append((at, stop, nxt, not p["clip"] in lengths, p["clip"]))
         at = nxt
@@ -76,7 +76,7 @@ def same_length(p, speed, i):
     if "to" not in p:
         return "\"speed\": %.2f on part %d, and the last part's \"to\" changed so the move stays as long" % (speed, i + 1)
     a = float(p.get("from", 0))
-    return "\"speed\": %.2f and \"to\": %.3f on part %d" % (speed, a + (float(p["to"]) - a) * speed / float(p.get("speed", 1)), i + 1)
+    return "\"speed\": %.2f and \"to\": %.3f on part %d" % (speed, a + (float(p["to"]) - a) * speed / max(1e-4, float(p.get("speed", 1))), i + 1)
 
 
 def join_checks(move, where):

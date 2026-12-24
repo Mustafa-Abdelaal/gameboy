@@ -425,13 +425,20 @@ class Fight(unittest.TestCase):
         d = self.film()
         for i in (9, 10, 11):
             for foot in ("LeftFoot", "RightFoot"):
-                d["rows"][i]["hero"]["bones"][foot][2] += 0.1 * (i - 8)
+                d["rows"][i]["hero"]["bones"][foot][2] += 0.15 * (i - 8)
         got = self.ask(d, "slide")
         self.assertFalse(got["ok"], got)
         self.assertIn("-4>2 | strike", got["row"])
         both = self.ask(d, "slide", planted=(("-4>2 | strike", 8, 11), ("2>4 | hold", 9, 12)))
         self.assertIn("Also too far", both["fix"])    # every row in one go, not one film for each
         self.assertEqual(self.ask(d, "slide", away=[(8, 13)])["skip"], "NOT ASKED")    # only his face is in the picture then
+
+    def test_the_first_picture_of_the_next_row_is_no_slide(self):
+        d = self.film()
+        for foot in ("LeftFoot", "RightFoot"):
+            d["rows"][11]["hero"]["bones"][foot][2] += 0.4
+        self.assertTrue(self.ask(d, "slide")["ok"])    # the row ends at picture 11
+        self.assertFalse(self.ask(d, "slide", planted=(("-4>4 | strike", 8, 12),))["ok"])
 
     def test_not_home_hidden_or_still_in_the_blow_is_a_no(self):
         for change in ({"off": 1.0}, {"hidden": True}, {"idle": False}):

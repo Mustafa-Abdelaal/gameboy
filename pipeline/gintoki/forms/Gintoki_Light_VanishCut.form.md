@@ -6,8 +6,9 @@ The move ends at frame 50: 28 frames after the last cut, plus its 8 frames of fr
 
 For the builder:
 - The three cuts come from no blade: he stands behind the enemy, so `watch` says NOT ASKED for "the blade touches". Never move him closer to fix that.
+- In `HSR_Saber_LowReady` the right foot steps out until 0.27 s. So the step is in the gather row, and the wait row holds one moment after it: a longer piece lets that foot slide back.
 - The stop of the lunge is a `hold` row with only 0.07 s of the clip. A longer piece swings the sword on.
-- The game already plays an older clip for this light (`custom/Gintoki_Light`). After `keep`, put the line it prints into `content/skins/gintoki_default.tres`.
+- The game still plays an older clip for this light (`custom/Gintoki_Light`). `build` puts the new one into the skin by itself.
 - Look at `HSR_Draw_Stand 0.40-0.90` in the first pictures: the right hand must be at the grip and only a finger of blade may show.
 
 He no longer puts the sword away in the picture: that alone takes half a second, and a light has to be over quickly. The sword is back in its sheath when he shows up in his place.
@@ -26,8 +27,8 @@ WEAPON: katana: sheathed at hip > finger out (-86) > drawn (-52) > sheathed at h
 COLOUR: white-blue, one colour
 A | -122>-116 | ready   | none   | none         | upright | none   | planted | ease  | stands side-on, left hand on the sheath, right hand hangs loose | Mix_Idle 0.00-0.10
 A | -116>-86  | draw    | R_hand | forward      | bent    | slight | planted | ease  | left thumb and right hand push the hilt out 0.06 m, only a finger of blade shows | HSR_Draw_Stand 0.40-0.90
-A | -86>-70   | gather  | body   | down_forward | deep    | lean   | planted | build | sinks low, chest forward, eyes on the enemy, right hand on the grip, left hand on the sheath | HSR_Saber_LowReady 0.00-0.18
-A | -70>-52   | wait    | none   | none         | deep    | lean   | planted | drift | perfectly still in the coiled pose, right hand on the grip, left hand on the sheath | HSR_Saber_LowReady 0.18-0.28
+A | -86>-70   | gather  | body   | down_forward | deep    | lean   | step_R  | build | sinks low, right foot steps out in front, chest forward, eyes on the enemy, right hand by the waist, left hand on the sheath | HSR_Saber_LowReady 0.00-0.27
+A | -70>-52   | wait    | none   | none         | deep    | lean   | planted | drift | perfectly still in the coiled pose, right hand by the waist, left hand on the sheath | HSR_Saber_LowReady 0.28-0.30
 A | -52>-44   | strike  | body   | forward      | deep    | deep   | step_R  | burst | front knee drives, body tips far forward as the blade starts out | HSR_Follow_LongLunge 1.30-1.44
 A | -44>-38   | vanish  | blade  | forward      | deep    | deep   | hidden  | even  | not seen |
 A | -38>-30  | land    | blade  | forward      | deep    | lean   | slide   | brake | behind the enemy, back to it, already in the end pose, slides the last 0.4 m, left hand on the sheath | HSR_Follow_LongLunge 1.77-1.90

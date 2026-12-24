@@ -216,7 +216,8 @@ func _make() -> int:
 		WeaponTracks.add(anim, model_path)    # only adds the sword tracks a part does not have
 		var a := float(p.get("from", 0.0))
 		var b := minf(float(p.get("to", anim.length)), anim.length)
-		if a < 0.0 or b - a < STEP or float(p.get("speed", 1.0)) <= 0.0:
+		var pace := float(p.get("speed", 1.0))
+		if a < 0.0 or pace <= 0.0 or b - a < 0.001 or b - a < STEP and (b - a) / pace < STEP:    # a pose that is held plays a very short piece very slowly
 			print("PROBLEM FAIL part '%s': from %.2f to %.2f is empty (the clip is %.2f s). Fix: from must be smaller than to, speed above 0." % [p["clip"], a, b, anim.length])
 			return 1
 		if bool(p.get("at_home", false)):

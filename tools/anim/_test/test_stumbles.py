@@ -114,6 +114,14 @@ class TheToolDecides(unittest.TestCase):
             move.qa("x", "m", "lib", [(0.0, 0.5, 0.6, False, "a"), (0.6, 1.0, 1.0, False, "b")], problems)
         self.assertIn('"blend": 0.20 on part 1 (now 0.10)', problems[0][1])
 
+    def test_the_last_frame_of_a_real_clip_is_the_clips_own_pose(self):
+        for at, level in ((0.51, "WARN"), (0.55, "FAIL")):
+            problems = []
+            out = "FAIL  m  Head bend 90 deg (111 deg at %.2fs)\nSUMMARY: 1" % at
+            with mock.patch.object(move, "godot", lambda *a: (0, out)), mock.patch.object(move, "res", str):
+                move.qa("x", "m", "lib", [(0.0, 0.5, 0.6, True, "a"), (0.6, 1.0, 1.0, True, "b")], problems)
+            self.assertEqual(problems[0][0], level)
+
 
 class PlannedSlow(unittest.TestCase):
     def test_a_longer_blend_does_not_fail_what_plan_wrote(self):

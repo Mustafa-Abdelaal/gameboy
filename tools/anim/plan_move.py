@@ -218,7 +218,7 @@ def join(segs):
             a = s["from"] + max(0, b - hidden - gap - (n - s["n"] - hidden)) / F * s["speed"]
             part["from"], part["to"] = round(a, 3), round(a + play / F * s["speed"], 3)
             if abs(s["speed"] - 1) > 0.005:
-                part["speed"] = round(s["speed"], 2)
+                part["speed"] = round(s["speed"], 2 if s["speed"] >= 0.1 else 4)    # a nearly still piece: two digits would play another length
                 if part["speed"] < fc.LIMITS["check"]["speed_low_fail"]:    # so the check never fails what was planned here
                     part["planned_speed"] = part["speed"]
             if s["kind"] == "step":
