@@ -7,6 +7,7 @@ and floats on in the next one, and a held pose keeps swaying. No part of the bod
 import math
 
 import find_clip as fc
+import gesture_fit as gf
 import gesture_words as gw
 import plan_move as pm
 
@@ -86,28 +87,47 @@ def straight(line):
 # --- the arms ---
 
 class Arm:
-    """The key poses of one arm: (second, [upper arm, lower arm, hand], ease, how it hangs on the body)."""
-    def __init__(self, end):
-        self.end, self.steps, self.shapes = end, [], []
+    """The key poses of one arm: (second, [upper arm, lower arm, hand], ease, how it hangs on the body, where the hand touches, frames the wrist comes later)."""
+    def __init__(self, end, side="R", body=None, heights=None, lower=None):
+        self.end, self.side, self.body, self.heights, self.lower = end, side, body, heights or {}, lower or {}
+        self.steps, self.shapes, self.names = [], [], []
 
-    def add(self, t, pose, how, hang):
+    def add(self, t, pose, how, hang, fit=None, whip=0):
         t = round(min(max(t, 0), self.end), 3)
         if self.steps and t <= self.steps[-1][0] + 0.5 / F:
             t = self.steps.pop()[0]
-        self.steps.append((t, pose, how if t else None, hang))
+        self.steps.append((t, pose, how if t else None, hang, fit, whip))
 
     def wait_until(self, t):
         if self.steps and t > self.steps[-1][0] + 0.5 / F:
-            self.add(t, self.steps[-1][1], "inout", self.steps[-1][3])
+            _, pose, _, hang, fit, _ = self.steps[-1]
+            self.add(t, pose, "inout", hang, fit)
 
     def reach(self, t, name, moment, how="inout"):
         g = known(name)
-        self.add(t, pose_in(g, moment), how, "chest" if touches(g, moment) else ("hit" if moment != "wait" else "wait"))
+        fit = touch(g, moment, self.side)
+        if self.body and not fit and not touches(g, moment):
+            up = (gf.lifted(self.body, g, self.heights.get(name)) if g.get("any_height") else 0) - self.lower.get((self.side, name), 0)
+            fit = ["wrist", "itself", [0, round(up, 3), 0]] if up else None
+        self.add(t, pose_in(g, moment, self.side), how, "chest" if touches(g, moment) else ("hit" if moment != "wait" else "wait"), fit, g.get("whip", 0) if moment != "wait" else 0)
+        self.names.append((self.steps[-1][0], name, moment))
         self.shapes.append((self.steps[-1][0], g["hands"][0 if moment == "wait" else 1]))
 
     @property
     def pose(self):
         return self.steps[-1][1]
+
+    def touching(self):
+        """[[from, to]] in seconds: while the hand is at a place on the body (build_library.gd leaves the arm alone there)"""
+        out, before = [], False
+        for t, _, _, _, fit, _ in self.steps if self.body else []:
+            now = bool(fit) and fit[1] != "itself"
+            if now and before:
+                out[-1][1] = t
+            elif now:
+                out.append([t, t])
+            before = now
+        return out
 
 
 def touches(g, moment):
@@ -116,16 +136,34 @@ def touches(g, moment):
     return moment in at if isinstance(at, list) else at
 
 
-def pose_in(g, moment):
-    return g.get(moment) or g["follow"]
+def pose_in(g, moment, side="R"):
+    """`other` is the left arm where the two arms differ."""
+    return side == "L" and moment != "wait" and g.get("other") or g.get(moment) or g["follow"]
+
+
+def touch(g, moment, side):
+    """Where the hand touches in this pose (`fit`), or None"""
+    fit = g.get("fit", {})
+    at = side == "L" and fit.get("other") or fit.get(moment)
+    return fit[at] if isinstance(at, str) else at
 
 
 def reps_of(b):
     return next((n for word, n in (("twice", 2), ("two times", 2), ("three times", 3)) if word in b["pose"].lower()), 1)
 
 
-def arm(side, beats, all_acts, sec, end, size, after_cast):
-    out, own = Arm(end), [a[side] for a in all_acts]
+def named_heights(beats, own, side):
+    """{gesture: the height its beat names for the leading hand}: the same words the check of the finished clip looks for"""
+    out = {}
+    for b, name in zip(beats, own):
+        if known(name) and (gw.leads(b) or side) == side:
+            out[name] = out.get(name) or fc.height(b["pose"])
+    return out
+
+
+def arm(side, beats, all_acts, sec, end, size, after_cast, body=None, lower=None):
+    own = [a[side] for a in all_acts]
+    out = Arm(end, side, body, named_heights(beats, own, side), lower)
     other = [a["L" if side == "R" else "R"] for a in all_acts]
     first = next((i for i, n in enumerate(own) if known(n)), None)
     hold, late = pm.free_pose("hold", size), TIMES["arm_late"] / F
@@ -146,7 +184,7 @@ def arm(side, beats, all_acts, sec, end, size, after_cast):
         if z <= 0:
             continue
         if strikes(name) and b["verb"] in ("strike", "toss"):
-            if out.pose != pose_in(known(name), "wait"):
+            if out.pose != pose_in(known(name), "wait", side):
                 out.wait_until(a)
                 out.reach(a + C["rush"] * (z - a), name, "wait")
             out.wait_until(a)
@@ -157,7 +195,7 @@ def arm(side, beats, all_acts, sec, end, size, after_cast):
             for n in range(reps_of(b)):
                 begin = a + n * part
                 out.wait_until(begin)
-                if out.pose != pose_in(known(name), "wait"):
+                if out.pose != pose_in(known(name), "wait", side):
                     out.reach(begin + C["wait"] * part, name, "wait")
                 out.reach(begin + C["hit"] * part, name, "hit", "in")
                 out.reach(begin + C["follow"] * part, name, "follow", "out")
@@ -180,7 +218,7 @@ def arm(side, beats, all_acts, sec, end, size, after_cast):
             free, floats = True, None
         elif b["verb"] in ("gather", "wait") and any(strikes(n) for n in own[i + 1:i + 3]):
             following = next(n for n in own[i + 1:] if known(n))
-            if out.pose != pose_in(known(following), "wait"):
+            if out.pose != pose_in(known(following), "wait", side):
                 out.wait_until(a)
                 out.reach(z if b["verb"] == "gather" else min(z, a + arrive), following, "wait")
             free, floats = False, None
@@ -201,23 +239,35 @@ def arm(side, beats, all_acts, sec, end, size, after_cast):
     return out
 
 
-def on_the_body(keys, line, side):
+def on_the_body(keys, line, side, body=None):
     """The arm keys of a right arm. The turn of the body is taken out of the upper arm, so the hand goes where the pose was
-    made to go; an arm that touches the body ("chest") goes along with it."""
+    made to go; an arm that touches the body ("chest") goes along with it. With a measured body the hand also gets to the
+    place it touches, however long the arm is (gesture_fit.py)."""
     bones, near = [[], [], []], [[-4, 0, 54], [-16, 0, 0], [0, 0, 0]]
-    for t, pose, how, hang in line:
-        first = pm.turn(*pose[0])
+    for n, (t, pose, how, hang, fit, whip) in enumerate(line):
+        first, low, hand = [pm.turn(*v) for v in pose]
         if hang != "free":
             shoulder = pm.turn(*pm.at_time(keys["R_Shoulder"], t))
             if hang == "chest":
-                first = pm.times(pm.back(shoulder), pm.turn(0, 0, 5), first)
+                first, steady = pm.times(pm.back(shoulder), pm.turn(0, 0, 5), first), pm.chest_at(keys, t)
             else:
                 lean, aim = pm.at_time(keys["Spine"], t)[0], BODY["arm_turn"][hang]
                 was = pm.times(pm.turn(lean, aim / 2, 0), pm.turn(lean, aim / 2, 0), pm.turn(0, 0, 5))
-                first = pm.times(pm.back(pm.chest_at(keys, t, True)), was, first)
-        for i, m in enumerate((first, pm.turn(*pose[1]), pm.turn(*pose[2]))):
+                first, steady = pm.times(pm.back(pm.chest_at(keys, t, True)), was, first), pm.turn(lean, 0, 0)
+            if fit and body:
+                here = pm.chest_at(keys, t, True)
+                to = gf.fitted(body, fit, keys, t, pm.times(here, first), (low, hand), steady)
+                if to:
+                    first, low = pm.times(pm.back(here), to[0]), to[1]
+                    most = gf.FIT["wrist_most"]    # an arm that is moved far would ask too much of the wrist
+                    hand = pm.turn(*[max(-most, min(most, v)) for v in closest(to[2], near[2])])
+        for i, m in enumerate((first, low, hand)):
             near[i] = closest(m, near[i])
-            bones[i].append([t] + near[i] + ([how] if how else []))
+            # the wrist comes last where the gesture whips, but never after the next pose of the arm
+            at = min(round(t + whip / F, 3), line[n + 1][0] if n + 1 < len(line) else t) if i == 2 else t
+            if bones[i] and at <= bones[i][-1][0] + 0.5 / F:
+                bones[i].pop()
+            bones[i].append([at] + near[i] + ([how] if how else []))
     return {side + "_" + bone: straight(k) for bone, k in zip(pm.ARM, bones)}
 
 
@@ -326,8 +376,29 @@ def finger_shapes(rows, col, start, end, hits, own):
     return keys
 
 
-def recipe(name, g, all_acts, rows, length, after_cast, head):
-    """-> the recipe dict"""
+def recipe(name, g, all_acts, rows, length, after_cast, head, body=None):
+    """-> the recipe dict. body: the measured hero (gesture_fit.load), or None. A hand that would hide the face for too long
+    is held lower, step by step, unless it touches something."""
+    lower, most = {}, fc.LIMITS["look"]["face_s"]
+    out, arms = written(name, g, all_acts, rows, length, after_cast, head, body, lower)
+    while body:
+        seconds, t, side, _ = gf.hidden(body, out)
+        if seconds <= most:
+            break
+        names = arms[side[0]].names
+        if not names:
+            break
+        _, who, moment = next((x for x in names if x[0] >= t), names[-1])
+        down = lower.get((side[0], who), 0) + C["dodge"]
+        if down > C["dodge_most"] + 0.001 or touch(known(who), moment, side[0]) or touches(known(who), moment):
+            break
+        lower[(side[0], who)] = down
+        out, arms = written(name, g, all_acts, rows, length, after_cast, head, body, lower)
+    return out
+
+
+def written(name, g, all_acts, rows, length, after_cast, head, body, lower):
+    """-> (the recipe dict, the arms). lower: {(side, gesture): how much lower its hand is held}"""
     beats, end = g["beats"], round(length, 3)
     start = beats[-1]["b"] - round(length * F)
 
@@ -336,19 +407,21 @@ def recipe(name, g, all_acts, rows, length, after_cast, head):
     size = pm.strength(head, all(b["feet"] == "planted" for b in beats))[1]
     keys = pm.body_keys(body_marks(beats, all_acts, sec, end, size), end)
     pm.head_keys(keys, beats, rows, sec, end)
-    arms = {s: arm(s, beats, all_acts, sec, end, size, after_cast) for s in "RL"}
-    keys.update(on_the_body(keys, arms["R"].steps, "R"))
+    arms = {s: arm(s, beats, all_acts, sec, end, size, after_cast, body, lower) for s in "RL"}
+    keys.update(on_the_body(keys, arms["R"].steps, "R", body))
     # the left arm is worked out as the right arm of the mirror image
-    mirror = {k: pm.mirrored({k: keys[k]})[k] for k in ("Hips", "Spine", "Chest")}
+    mirror = {k: pm.mirrored({k: keys[k]})[k] for k in ("Hips", "Spine", "Chest", "Neck", "Head")}
     mirror["R_Shoulder"] = pm.mirrored({"R_Shoulder": keys["L_Shoulder"]})["L_Shoulder"]
-    keys.update(pm.mirrored(on_the_body(mirror, arms["L"].steps, "R")))
+    keys.update(pm.mirrored(on_the_body(mirror, arms["L"].steps, "R", body)))
     for col, side in ((1, "R"), (2, "L")):
         hits = [(b["a"], b["b"]) for b, a in zip(beats, all_acts) if strikes(a[side]) and b["verb"] in ("strike", "toss")]
         keys[side + "_hand_shape"] = finger_shapes(rows, col, start, end, hits, arms[side].shapes)
     names = [n for a in all_acts for n in (a["R"], a["L"]) if known(n)]
     lead = next((gw.leads(b) for b, a in zip(beats, all_acts) if any(known(n) for n in a.values())), "R")
-    return {"name": name, "gesture": " ".join(dict.fromkeys(names)), "length": end, "loop": False, "hold_end": True, "interp": "eased",
-            "side": "left" if lead == "L" else "right", "base": "stance_relaxed", "keys": keys}
+    out = {"name": name, "gesture": " ".join(dict.fromkeys(names)), "length": end, "loop": False, "hold_end": True, "interp": "eased",
+           "side": "left" if lead == "L" else "right", "base": "stance_relaxed", "keys": keys}
+    spans = {s: a.touching() for s, a in arms.items() if a.touching()}
+    return dict(out, touch=spans) if spans else out, arms
 
 
 def peaks(g, all_acts):

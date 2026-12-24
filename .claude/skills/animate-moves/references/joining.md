@@ -13,6 +13,7 @@ Opened by step 4. The join file is `pipeline/<id>/recipes/<Name>.move.json`.
 | `swap` | `true` when a sword is taken out or put away in that blend |
 | `hold` | freezes the last moment. Do not add it: use a slow part (below). `"drift": true` with it keeps the pose moving slowly |
 | `legs` | recipe parts only: the idle clip whose footprints she keeps; the knees bend when the hips move. `plan` writes it |
+| `floor` | the clip is a step: the lower foot stays on the floor, so she steps and does not hop. `plan` writes it |
 | `wave` | the hand waves in the blend after this part. `plan` writes it |
 
 For the whole move: `"loop": true` (idles only), `"hold_end": true` (defeat only).
@@ -29,6 +30,7 @@ Move length = all parts + all blends except the last part's.
 | one attack into another attack | 0.08 to 0.15; start with 0.12 |
 | last beat back to idle | 0.25 to 0.45; start with 0.4 |
 | a gesture recipe back to idle | 0.6, or the whole settle row less 0.03 if that is shorter (32 frames: 0.5). `plan` writes it, leave it |
+| a step into a gesture recipe | about 0.08, taken out of the step row, so the foot is down when that row ends. `plan` writes it |
 | a snap on purpose (lightning cut) | 0.05 |
 | idle into a gesture recipe | the length of the gather beat (0.03 less if the form has no `ready` row) |
 

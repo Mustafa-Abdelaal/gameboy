@@ -37,7 +37,7 @@ import wire_move  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MIN_FREE_MB = 2000
 MOVE_KEYS = {"parts", "blend", "loop", "hold_end"}
-PART_KEYS = {"clip", "from", "to", "speed", "hold", "blend", "swap", "drift", "legs", "wave"}
+PART_KEYS = {"clip", "from", "to", "speed", "hold", "blend", "swap", "drift", "legs", "wave", "floor"}
 LIBRARIES = {"imported": "_imported.res", "custom": "_anims.res"}    # what comes before the / in a part's clip
 # QA message -> what to do about it
 QA_FIXES = (
@@ -355,7 +355,7 @@ def do_form(cid, command, path, picks, force):
     if command == "form" and not failed:
         said = find_clip.gestures(rows, cid, head["SENTENCE"], head.get("WEAPON") or "none", other_entries(cid, form_name(path)))
         failed = any(x.startswith("FAIL") for x in said)
-        lines += said
+        lines += said + ([] if failed else plan_move.look_ahead(cid, form_name(path), head, rows, picks, other_entries(cid, form_name(path))))
     if command == "form" or failed:
         print("\n".join(lines))
         if command != "form":
@@ -409,6 +409,16 @@ def do_bring(cid, clip):
     return 0
 
 
+def do_measure(cid):
+    """The hero's arms, face and trunk, so that `plan` can fit the hand gestures (gesture_fit.py)."""
+    check_memory()
+    path = "tools/anim/bodies/%s.json" % cid
+    os.makedirs(os.path.join(ROOT, "tools/anim/bodies"), exist_ok=True)
+    code, out = godot("measure_reach.gd", "--model=res://assets/characters/%s/%s_model.tscn" % (cid, cid), "--out=res://" + path)
+    if code or "REACH" not in out:
+        raise Stop("the body could not be measured: %s" % " | ".join(out.splitlines()[-3:]))
+
+
 def do_reindex(cid):
     lib = os.path.join(ROOT, "assets/characters", cid, cid + "_anims.res")
     if not os.path.isfile(lib):
@@ -427,6 +437,7 @@ def do_reindex(cid):
     with open(path, "w", encoding="utf-8") as f:
         f.write("[\n" + ",\n".join(json.dumps(e) for e in entries) + "\n]\n")
     os.remove(dump)
+    do_measure(cid)
     print("Indexed %d kept clips in %s. `find` offers them as custom/<name>." % (len(entries), path))
     return 0
 

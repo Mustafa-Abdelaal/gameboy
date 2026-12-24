@@ -84,6 +84,8 @@ def blend_frames(prev, seg):
         return seg["hidden"]
     if seg["from"] is not None and prev["clip"] == seg["clip"] and prev.get("to") is not None and abs(prev["to"] - seg["from"]) < 0.002:
         return J["same_clip_frames"]
+    if seg.get("landing"):
+        return seg["landing"]
     if seg["kind"] == "strike":
         return min(J["strike_in_frames"], n - 1)
     if seg["kind"] == "recipe" and seg["lead_in"]:
@@ -100,7 +102,11 @@ def join(segs):
     """-> (parts for the join file, table [(label, first second, seconds, frames of change before it, part)], notes)"""
     parts, table, notes = [], [], []
     for a, b in zip(segs, segs[1:]):    # a gesture that starts on its strike: the arm goes back during the end of the clip before it
-        if b.get("cold") and "borrowed" not in b and a["kind"] != "recipe" and not b.get("hidden"):
+        if a["kind"] == "step" and b.get("legs") and "borrowed" not in b and not b.get("hidden"):    # the foot is down when the step beat ends
+            b["borrowed"] = b["landing"] = max(1, min(J["step_land_frames"], a["n"] - J["step_up_frames"]))
+            a["n"] -= b["landing"]
+            b["n"] += b["landing"]
+        elif b.get("cold") and "borrowed" not in b and a["kind"] != "recipe" and not b.get("hidden"):
             b["borrowed"] = max(0, min(J["cold_borrow"], a["n"] - J["cold_keep"]))
             a["n"] -= b["borrowed"]
             b["n"] += b["borrowed"]
@@ -135,6 +141,8 @@ def join(segs):
             part["from"], part["to"] = round(a, 3), round(a + play / F * s["speed"], 3)
             if abs(s["speed"] - 1) > 0.005:
                 part["speed"] = round(s["speed"], 2)
+            if s["kind"] == "step":
+                part["floor"] = True
             recorded = s["clip"].split("/")[1].startswith(fc.RECORDED)
             if not J["speed_low"] - 0.01 <= s["speed"] <= J["speed_high"] + 0.01 and s["kind"] not in fc.SLOW and not (s["kind"] == "strike" and recorded):
                 notes.append("%s: speed %.2f, outside %.2f to %.2f. Pick a longer or shorter piece if it looks odd." % (s["label"], s["speed"], J["speed_low"], J["speed_high"]))
@@ -362,7 +370,7 @@ def held(marks, pose, t, until):
         sign = 0 if sign else 1
 
 
-def cast_recipe(name, g, rows, length, head):
+def cast_recipe(name, g, rows, length, head, body=None):
     """Hands meet at the chest, then are pushed apart while something grows between them."""
     b, end = g["main"], round(length, 3)
     start = g["beats"][-1]["b"] - round(length * F)
@@ -378,6 +386,9 @@ def cast_recipe(name, g, rows, length, head):
     keys = body_keys(marks, end)
     keys.update(mirrored({"R_Shoulder": keys["R_Shoulder"]}))
     head_keys(keys, g["beats"], rows, sec, end)
+    if body:    # the hands meet on arms of any length
+        touch = gesture_chain.touch(POSES["cast"], "wait", "R")
+        steps = [(t, gesture_fit.pose(body, touch, keys, t, p) if p is POSES["cast"]["wait"] else p, how) for t, p, how in steps]
     right = arm_keys(steps)
     if not b["lead"].startswith("L_"):
         keys.update(right)
@@ -390,17 +401,17 @@ def cast_recipe(name, g, rows, length, head):
             "base": "stance_relaxed", "keys": keys}
 
 
-def hand_recipe(name, g, rows, sentence, length, after_cast=False, head=None):
+def hand_recipe(name, g, rows, sentence, length, after_cast=False, head=None, body=None):
     """-> the recipe dict, or None when no gesture is known for it. after_cast: the other hand still holds what both hands made.
-    head: the first lines of the form; FEEL and KIND choose how far the body goes."""
+    head: the first lines of the form; FEEL and KIND choose how far the body goes. body: the measured hero (gesture_fit.load), or None."""
     head = head or {}
     acts = [gesture_words.acts(b, sentence) for b in g["beats"]]
     if any(level == "FAIL" for level, _ in gesture_words.tell(g, sentence)):
         return None
     if gesture_chain.needed(g, acts):
-        return gesture_chain.recipe(name, g, acts, rows, length, after_cast, head)
+        return gesture_chain.recipe(name, g, acts, rows, length, after_cast, head, body)
     if g["main"]["verb"] == "cast":
-        return cast_recipe(name, g, rows, length, head)
+        return cast_recipe(name, g, rows, length, head, body)
     beats = g["beats"][1:] if g["beats"][0]["verb"] == "gather" and len(g["beats"]) > 1 else g["beats"]
     hits = [b for b in beats if b["verb"] in ("strike", "toss")]
     if len(hits) != 1 or hits[0] is beats[0]:
@@ -569,6 +580,42 @@ def cues(head, rows):
     return sorted(out, key=lambda x: x[0]), code, int(-first / 2)
 
 
+def recipes_of(segs, rows, head, body):
+    """[(piece of the move, its recipe or None)]"""
+    parts, out = [s for s in segs if s.get("length")], []
+    for i, s in enumerate(parts):
+        main = parts[i - 1]["group"]["main"] if i else None
+        out.append((s, hand_recipe(s["clip"], s["group"], rows, head["SENTENCE"], s["length"], bool(main) and main["verb"] == "cast" and main["lead"] == "both_hands", head, body)))
+    return out
+
+
+def face_lines(body, recipes):
+    """A WARN for every recipe whose hand or arm hides the face for too long, before any picture is made"""
+    out, most = [], fc.LIMITS["look"]["face_s"]
+    for s, r in recipes:
+        if not body or not r:
+            continue
+        seconds, t, side, view = gesture_fit.hidden(body, r)
+        if seconds > most:
+            beats = s["group"]["beats"]
+            f = beats[-1]["b"] - round(s["length"] * F) + t * F
+            b = next((b for b in beats if b["a"] <= f < b["b"]), beats[-1])
+            out.append("WARN  beat %s: the %s arm of \"%s\" hides the face for %.2f s, seen from the %s (at most %.2f s).  Fix: another height or side for the hand in that row, or another gesture."
+                       % (b["label"], side.lower(), r["gesture"], seconds, view, most))
+    return out
+
+
+def look_ahead(cid, name, head, rows, picks, entries=None):
+    """The WARN lines of `form`: the gestures are worked out, nothing is written."""
+    try:
+        segs = segments(rows, cid, picks, head["WEAPON"], name, entries)[0]
+    except CannotPlan:    # `plan` says why
+        return []
+    join(segs)
+    body = gesture_fit.load(cid)
+    return face_lines(body, recipes_of(segs, rows, head, body)) if body else []
+
+
 def plan(cid, name, head, rows, picks, force=False, entries=None):
     """Writes the files. -> (exit code, printed lines)"""
     try:
@@ -582,15 +629,17 @@ def plan(cid, name, head, rows, picks, force=False, entries=None):
     folder = os.path.join(fc.ROOT, "pipeline", cid, "recipes")
     os.makedirs(folder, exist_ok=True)
     out, ok = [], True
-    recipes = [s for s in segs if s.get("length")]
-    for i, s in enumerate(recipes):
+    body = gesture_fit.load(cid)
+    if not body:
+        notes.append("%s is not measured, so hands may miss what they touch.  Fix: tools/anim/move.sh %s reindex" % (cid, cid))
+    recipes, seen = recipes_of(segs, rows, head, body), []
+    for s, r in recipes:
         path = os.path.join(folder, s["clip"] + ".json")
-        r = hand_recipe(s["clip"], s["group"], rows, head["SENTENCE"], s["length"],
-                        i > 0 and recipes[i - 1]["group"]["main"]["verb"] == "cast" and recipes[i - 1]["group"]["main"]["lead"] == "both_hands", head)
         if os.path.exists(path) and not force:
             out.append("KEPT   %s was already there; it must last %.3f s" % (path, s["length"]))
         elif r:
             write(path, recipe_text(r))
+            seen += face_lines(body, [(s, r)])
             out.append("WROTE  %s  (poses from the gesture library)" % path)
         else:
             ok = ok and os.path.exists(path)
@@ -605,9 +654,9 @@ def plan(cid, name, head, rows, picks, force=False, entries=None):
     out.append("Beats (seconds in the finished clip):")
     out += ["  %5.2f to %5.2f  %s   %s%s" % (a, a + d, label, p["clip"], "   after a change of %d frames" % b if b > 1 else "") for label, a, d, b, p in table]
     out.append("  length %.2f s" % (table[-1][1] + table[-1][2]))
-    out += ["NOTE  " + n for n in notes]
+    out += seen + ["NOTE  " + n for n in notes]
     todo, code, contact = cues(head, rows)
-    todo += [(f, "gesture", "the hit of " + text) for s in recipes for f, text in gesture_chain.peaks(s["group"], [gesture_words.acts(b, head["SENTENCE"]) for b in s["group"]["beats"]])]
+    todo += [(f, "gesture", "the hit of " + text) for s, _ in recipes for f, text in gesture_chain.peaks(s["group"], [gesture_words.acts(b, head["SENTENCE"]) for b in s["group"]["beats"]])]
     todo.sort(key=lambda x: x[0])
     out.append("Effects, sound and camera. contact_frame = %d. The first number is the form's frame (60 a second); the second is the timeline's, ALREADY HALVED (30 a second): use that one." % contact)
     out += ["  form %4d  timeline %4d  %s: %s" % (f, int(f / 2), what, detail) for f, what, detail in todo]
@@ -618,7 +667,8 @@ def plan(cid, name, head, rows, picks, force=False, entries=None):
     return 0 if ok else 1, out
 
 
-import gesture_chain  # noqa: E402  (at the end: it uses the pose tools above)
+import gesture_chain  # noqa: E402  (at the end: they use the pose tools above)
+import gesture_fit  # noqa: E402
 
 
 def write(path, text):

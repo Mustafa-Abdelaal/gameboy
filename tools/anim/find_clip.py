@@ -25,6 +25,11 @@ SLOW = ("wait", "hold")
 F = 60.0
 
 
+def height(text):
+    """The height a pose sentence names first, or None"""
+    return next((name for name, words in HIGH if re.search(words, text)), None)
+
+
 def frames(row):
     a, b = row[0].split(">")
     return int(a), int(b)

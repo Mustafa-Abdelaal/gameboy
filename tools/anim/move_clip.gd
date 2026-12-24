@@ -8,6 +8,7 @@ extends SceneTree
 ##   drift: during "hold" the clip goes on very slowly instead of standing dead still.
 ##   legs: the part stands on the feet of that clip (the idle). The hips are that clip's hips plus the shift and turn the
 ##   recipe gives them (Hips_pos, Hips); the knees bend so that both feet stay where they are.
+##   floor: true = the lower foot stays on the floor (a step that is cut from a jump).
 ##   flow: {"order": {bone: 0 to 1}, "spread", "over", "arrive"}: in a change between two parts on the same feet the hips go first and the hand
 ##   last, and in the change into the last part the body swings a little past its place and comes back.
 ##   wave: {"hand": "R", "times": 2, "deg": 12}: the hand waves that often during the change after the part.
@@ -202,6 +203,8 @@ func _make() -> int:
 				print("PROBLEM FAIL part '%s': there is no clip '%s' for \"legs\". Fix: write the idle clip there." % [p["clip"], p["legs"]])
 				return 1
 			_stand_like(anim, stance.get_animation(String(p["legs"])))
+		if bool(p.get("floor", false)):
+			_ground(anim)
 		var stands := String(p.get("legs", p["clip"]))    # parts with the same name here share their footprints
 		WeaponTracks.add(anim, model_path)    # only adds the sword tracks a part does not have
 		var a := float(p.get("from", 0.0))
@@ -503,11 +506,7 @@ func _plant(anim: Animation, spans: Array) -> void:
 	var track := anim.find_track(NodePath("%%GeneralSkeleton:%s" % skel.get_bone_name(hips)), Animation.TYPE_POSITION_3D)
 	if track < 0:
 		return
-	var up := Basis.IDENTITY    # skeleton space -> the hips' parent space
-	var parent := skel.get_bone_parent(hips)
-	while parent >= 0:
-		up = up * skel.get_bone_rest(parent).basis.inverse()
-		parent = skel.get_bone_parent(parent)
+	var up := _to_hips_parent()
 	for span: Array in spans:
 		if span[2] <= span[1]:
 			continue
@@ -520,6 +519,32 @@ func _plant(anim: Animation, spans: Array) -> void:
 			var low := lerpf(from, to, smoothstep(0.0, 1.0, (time - span[1]) / (span[2] - span[1]))) - _floor(anim, time)
 			if low > 0.0:
 				anim.track_set_key_value(track, k, (anim.track_get_key_value(track, k) as Vector3) + up * Vector3(0, low, 0))
+
+
+## Skeleton space -> the hips' parent space.
+func _to_hips_parent() -> Basis:
+	var up := Basis.IDENTITY
+	var parent := skel.get_bone_parent(hips)
+	while parent >= 0:
+		up = up * skel.get_bone_rest(parent).basis.inverse()
+		parent = skel.get_bone_parent(parent)
+	return up
+
+
+## A step is not a jump: the whole body is moved up or down so that the lower foot always stands on the floor.
+func _ground(anim: Animation) -> void:
+	var track := anim.find_track(_path(hips), Animation.TYPE_POSITION_3D)
+	if track < 0:
+		return
+	var stands := INF
+	for foot: int in feet:
+		stands = minf(stands, skel.get_bone_global_rest(foot).origin.y)
+	var up := _to_hips_parent()
+	var off: Array[float] = []    # worked out first, written after, so no frame reads a changed one
+	for k in anim.track_get_key_count(track):
+		off.append(stands - _floor(anim, anim.track_get_key_time(track, k)))
+	for k in off.size():
+		anim.track_set_key_value(track, k, (anim.track_get_key_value(track, k) as Vector3) + up * Vector3(0, off[k], 0))
 
 
 ## Height of the lowest foot at a time of the new clip.

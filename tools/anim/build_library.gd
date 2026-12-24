@@ -100,6 +100,7 @@ func _initialize() -> void:
 				var placed := anim.duplicate(true) as Animation
 				print(clearance.fix_note(v[0], anim))
 				_keep_arms(anim, placed, rig, res["hand_sides"])
+				_keep_touch(anim, placed, rig, recipes[nm].get("touch", {}), v[1] != bool(recipes[nm].get("mirror", false)))
 				if not res["hand_sides"].is_empty():
 					print("note %s: %s arm(s) placed by hand channels are not moved by clearance; look at the strip" % [
 						v[0], " and ".join(res["hand_sides"])])
@@ -131,3 +132,27 @@ func _keep_arms(anim: Animation, placed: Animation, rig: PoseLib, sides: Array) 
 				if path.get_concatenated_subnames() == bone_name:
 					anim.remove_track(anim.find_track(path, placed.track_get_type(i)))
 					placed.copy_track(i, anim)
+
+
+## Seconds before and after a touch in which clearance takes over again.
+const TOUCH_FADE := 0.1
+
+## While a hand touches the hero's own body ("touch" of a recipe, written by gesture_chain.py) clearance must not push
+## that arm away: there the arm stays where the recipe put it, and fades back to the cleared one outside.
+func _keep_touch(anim: Animation, placed: Animation, rig: PoseLib, touch: Dictionary, mirror: bool) -> void:
+	for hand: String in touch:
+		var side := "Right" if (hand == "R") != mirror else "Left"
+		for bone in ["UpperArm", "LowerArm", "Hand"]:
+			var bone_name: String = rig.names[rig.hmap[side + bone]]
+			for i in placed.get_track_count():
+				var path := placed.track_get_path(i)
+				if path.get_concatenated_subnames() != bone_name or placed.track_get_type(i) != Animation.TYPE_ROTATION_3D:
+					continue
+				var j := anim.find_track(path, Animation.TYPE_ROTATION_3D)
+				for k in anim.track_get_key_count(j):
+					var t := anim.track_get_key_time(j, k)
+					var share := 0.0
+					for span: Array in touch[hand]:
+						share = maxf(share, 1.0 - clampf(maxf(float(span[0]) - t, t - float(span[1])) / TOUCH_FADE, 0.0, 1.0))
+					var was := (anim.track_get_key_value(j, k) as Quaternion).normalized()
+					anim.track_set_key_value(j, k, was.slerp(placed.rotation_track_interpolate(i, t).normalized(), smoothstep(0.0, 1.0, share)))

@@ -43,6 +43,18 @@ The poses are read from real Star Rail clips. The pose sentence of the `A` row p
 with the two nearest, and `plan` prints `MISSING`. Stop and report the line. The form's writer picks other words, or
 the main session adds a pose (`gestures` in `tools/anim/move_limits.json`). You never do.
 
+## Made to measure for each hero
+
+- **Fit**: where a hand touches something (the other hand, hip, chin, hat, upper arm), `plan` bends the arm so that it
+  gets there on this hero. It uses the hero's own arm lengths, in `tools/anim/bodies/<id>.json`.
+  `NOTE ... not measured`: run `move.sh <id> reindex` once, then `plan --force`.
+- `"touch"` in the recipe: the seconds in which the hand rests there. The step that pushes arms out of clothes leaves
+  that arm alone then. Keep that line.
+- The height in the pose sentence counts: "at her waist", "chest high", "at head height".
+- **The face**: `form` and `plan` print `WARN ... hides the face` before any picture is made. The fight camera stands on
+  the hero's left, so a left hand at the head is the usual cause. The form's writer picks the other hand or a lower
+  height. You report it.
+
 ## The body comes with it
 
 `plan` moves the whole body too, with sizes measured on real Star Rail casters. You write nothing for it:

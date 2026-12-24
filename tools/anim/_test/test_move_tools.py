@@ -10,6 +10,8 @@ from unittest import mock
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import check_form  # noqa: E402
 import find_clip as fc  # noqa: E402
+import gesture_chain as gc  # noqa: E402
+import gesture_fit as gf  # noqa: E402
 import gesture_words as gw  # noqa: E402
 import lint_recipe  # noqa: E402
 import move  # noqa: E402
@@ -177,7 +179,7 @@ def beat(verb, lead, pose, a=0, b=30, feet="planted", hint="recipe"):
             "speed": "ease", "pose": pose, "hint": hint, "label": "%s %d>%d" % (verb, a, b)}
 
 
-def made(lines, sentence="", head=None):
+def made(lines, sentence="", head=None, body=None):
     """The recipes plan writes for a list of A rows (verb, lead, pose, frames[, feet, clip])."""
     _, rows = form(BASIC)
     at, a_rows = -30, []
@@ -189,7 +191,7 @@ def made(lines, sentence="", head=None):
     segs = pm.segments(rows, "alice", {}, "none", "T", fc.load_index("alice"))[0]
     parts = pm.join(segs)[0]
     head = head or {"FEEL": "playful", "KIND": "light", "SENTENCE": sentence}
-    return parts, [pm.hand_recipe(s["clip"], s["group"], rows, sentence, s["length"], False, head) for s in segs if s["kind"] == "recipe"]
+    return parts, [pm.hand_recipe(s["clip"], s["group"], rows, sentence, s["length"], False, head, body) for s in segs if s["kind"] == "recipe"]
 
 
 class GestureLibrary(unittest.TestCase):
@@ -262,6 +264,96 @@ class GestureLibrary(unittest.TestCase):
         self.assertGreater(r["length"], 10 / 60)
         first, last = r["keys"]["R_UpperArm"][0], r["keys"]["R_UpperArm"][-1]
         self.assertGreater(abs(first[1] - last[1]), 40)
+
+
+class FittedToTheBody(unittest.TestCase):
+    """The hands get to the same place on every measured hero."""
+    HEROES = ("alice", "gintoki")
+
+    def one(self, name, side, hero, words=None):
+        """-> (the recipe of one gesture, its motion, the picture of its hit or of its held pose)"""
+        g, body = gw.KNOWN[name], gf.load(hero)
+        lead = "both_hands" if g.get("both") else side + "_hand"
+        if g["role"] == "strike":
+            rows = [("ready", "none", "", 10), ("gather", lead, "", 20), ("strike", lead, words or SAID[name], 8), ("follow", lead, "", 12), ("settle", "none", "", 40)]
+        else:
+            rows = [("ready", "none", "", 10), ("gesture", lead, words or SAID[name], 40), ("settle", "none", "", 40)]
+        r = made(rows, SAID[name], body=body)[1][0]
+        m = gf.motion(body, r)
+        return r, m, (8 if g["role"] == "strike" else len(m["bones"]["Neck"]["pos"]) - 1)
+
+    def at(self, m, bone, i):
+        return m["bones"][bone]["pos"][i]
+
+    def test_the_palms_meet_on_every_body(self):
+        for hero in self.HEROES:
+            r, m, i = self.one("clap", "R", hero)
+            right, left = self.at(m, "RightHand", i), self.at(m, "LeftHand", i)
+            self.assertLess(math.dist(right, left), 0.06, hero)
+            self.assertLess(abs(right[0] + left[0]) / 2, 0.06, hero)    # in the middle of the body
+            for side in "RL":    # the clip builder must not push these arms apart again
+                self.assertTrue(any(a <= i / 60 <= b for a, b in r["touch"][side]), hero)
+
+    def test_a_hand_at_the_face_stays_beside_or_below_it(self):
+        for hero in self.HEROES:
+            for name in ("chin", "hat_nudge", "salute"):
+                seconds, *_ = gf.hidden(gf.load(hero), self.one(name, "R", hero)[0])
+                self.assertLessEqual(seconds, fc.LIMITS["look"]["face_s"], "%s %s" % (hero, name))
+
+    def test_the_sweep_stays_below_the_chin_and_the_throw_ends_across_the_body(self):
+        for hero in self.HEROES:
+            _, m, i = self.one("sweep", "R", hero)
+            chin = [h[1] + gf.load(hero).data["chin"][1] for h in m["bones"]["Head"]["pos"]]
+            self.assertTrue(all(p[1] < c for p, c in zip(m["bones"]["RightHand"]["pos"][:i + 12], chin)), hero)
+            _, m, i = self.one("throw", "R", hero)
+            ends = [self.at(m, "RightHand", k)[0] for k in range(i, i + 13)]
+            self.assertGreater(max(ends), 0, hero)    # past the middle, on the other side
+
+    def test_a_gesture_goes_to_the_height_its_row_names(self):
+        words = "rolls it across the hand %s"
+        high, low = [self.one("tap_across", "L", "alice", words % at) for at in ("at head height", "at her waist")]
+        self.assertGreater(self.at(high[1], "LeftHand", high[2])[1], self.at(low[1], "LeftHand", low[2])[1] + 0.2)
+
+    def test_the_wrist_stays_within_its_limit(self):
+        most = gf.FIT["wrist_most"]
+        for hero in self.HEROES:
+            r = self.one("tap_across", "L", hero, "rolls it across the hand at her waist")[0]
+            self.assertLessEqual(max(abs(v) for k in r["keys"]["L_Hand"] for v in k[1:4]), most + 1, hero)
+
+    def test_a_hero_without_measurements_keeps_the_poses(self):
+        self.assertIsNone(gf.load("nobody"))
+        r = made([("ready", "none", "", 10), ("gesture", "both_hands", "claps once", 40), ("settle", "none", "", 40)])[1][0]
+        self.assertNotIn("touch", r)
+
+    def test_a_hidden_face_is_told_before_any_picture(self):
+        body = gf.load("gintoki")
+        r = self.one("chin", "L", "gintoki")[0]
+        seg = {"length": r["length"], "group": {"beats": [beat("gesture", "L_hand", "", 0, 40)]}}
+        lines = pm.face_lines(body, [(seg, r)])
+        self.assertEqual(len(lines), 1)
+        self.assertRegex(lines[0], r"^WARN  beat gesture 0>40: the left arm .*hides the face.*Fix: ")
+        self.assertEqual(pm.face_lines(body, [(seg, self.one("clap", "R", "gintoki")[0])]), [])
+
+    def test_a_hand_before_the_face_is_held_lower(self):
+        clear = self.one("palm", "R", "alice")
+        with mock.patch.object(gf, "hidden", return_value=(9.0, 0.2, "Right", "front")):
+            lower = self.one("palm", "R", "alice")
+        self.assertLess(self.at(lower[1], "RightHand", 8)[1], self.at(clear[1], "RightHand", 8)[1] - 0.1)
+
+
+class Step(unittest.TestCase):
+    ROWS = [("ready", "none", "", 10), ("step", "L_foot", "steps", 10, "step_L", "Shared_flame_reaver_Ani_Skill05_Pre"), ("toss", "R_hand", "lobs it", 8), ("settle", "none", "", 40)]
+
+    def test_the_foot_is_down_when_the_step_beat_ends(self):
+        parts, (r,) = made(self.ROWS)
+        step = next(p for p in parts if p.get("floor"))
+        begin = sum((p.get("to", 0) - p.get("from", 0)) / p.get("speed", 1) + p.get("blend", 0) for p in parts[:parts.index(step)])
+        end = begin + (step["to"] - step["from"]) / step.get("speed", 1) + step["blend"]
+        self.assertAlmostEqual(end, 20 / 60, delta=0.02)
+        self.assertAlmostEqual(r["length"], 8 / 60, delta=0.02)    # the toss keeps all its frames
+
+    def test_only_a_step_is_kept_on_the_floor(self):
+        self.assertEqual([p["clip"].split("/")[-1] for p in made(self.ROWS)[0] if "floor" in p], ["Shared_flame_reaver_Ani_Skill05_Pre"])
 
 
 class HitTime(unittest.TestCase):
