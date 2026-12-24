@@ -61,6 +61,19 @@ def named_clip(b):
     return m[1] if m else None
 
 
+def unknown_clip(g, cid, entries):
+    """The reason when a row names a clip with seconds that no list knows, with the full names that look like it; else None."""
+    made, names = own_clips(cid)
+    ids = [e["id"] for e in (load_index(cid) if entries is None else entries)]
+    for b in g["beats"]:
+        said = named_clip(b)
+        if said and said not in names and said not in ids:
+            like = [i for i in ids if i.split("/")[-1].lower() == said.split("/")[-1].lower()]
+            return 'the form names "%s", which no list knows.  Fix: in the form, write %s' % (said, "its full name " + " or ".join(like[:3]) if like
+                    else "a clip from this list, with its folder (stock/Stock_Slash)")
+    return None
+
+
 def groups(all_beats):
     """Beats that must come from one clip: a strike takes the wind-up and wait before it and the follow and hold after.
     A cast is a recipe of its own, with the follow and hold after it. use: idle | battle | recipe | clip"""
@@ -502,13 +515,14 @@ def say(rows, cid, weapon="none", entries=None, sentence=""):
             if g["main"]["verb"] == "home":
                 out.append("   getting back across the floor is the game's work, not the clip's")
         elif g["use"] == "battle":
-            out.append("   no clip: hiding her is battle work. Write it in the report")
+            out.append("   no clip: the battle hides the hero, `wire` writes it")
         elif g["use"] == "recipe":
             other = next((b["hint"] for b in g["beats"] if not b["hint"].lower().startswith("recipe")), None)
             out.append("   a recipe: the form says so" + ("; the index knows nothing about single fingers" if hand_move(g) else "")
                        + ('. The recipe makes the whole body, so the clip in "%s" is not used' % other if other else ""))
         elif not g["found"]:
-            out.append("   NOTHING FITS. " + ("`plan` makes a small recipe for it" if by_hand(g, weapon) else "Stop and report this beat; do not take the nearest one"))
+            lost = unknown_clip(g, cid, entries)
+            out.append("   NOTHING FITS. " + (lost + ". " if lost else "") + ("`plan` makes a small recipe for it" if by_hand(g, weapon) else "Stop and report this beat; do not take the nearest one"))
         if by_recipe(g, weapon):
             out += ["   %-7s %s" % line for line in gesture_words.tell(g, sentence)]
         for k, c in enumerate(g["found"], 1):

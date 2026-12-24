@@ -391,15 +391,16 @@ class Wire(unittest.TestCase):
         self.wire([f for f in EXAMPLES if "KickAndSend" in f][0])
         path = TIMELINE.replace("basic", "heavy")
         text, cues = wm.read(path), self.cues(path)
-        self.assertIn('name = &"run_side_low"', text)
-        self.assertIn("contact_frame = 61", text)
-        self.assertIn('"there 15", "release 72", "hit 74", "home 112"', text)     # the camera arrives at the punch: 57 before the kick + 15 + 2, and goes home when the punch's freeze of 7 is over
+        self.assertIn('name = &"run_side_launch"', text)    # the enemy is kicked up: a picture that holds both
+        self.assertRegex(text, r'"15 up 1.8 away 0.1", "16 up 1.8 away 0.1"')    # he leaves when the freeze already holds him
+        self.assertIn("contact_frame = 63", text)
+        self.assertIn('"there 15", "release 78", "hit 80", "home 118"', text)     # the camera arrives at the punch: 63 before the kick + 15 + 2, and goes home when the punch's freeze of 7 is over
         self.assertIn('PackedStringArray("for 11.5"', text)
         self.assertIn("fallback_hit_gap_frames = 17\n", text)      # the game does not wait by itself: seen in a film of the light attack
         for cue in (("sfx", 0, 0), ("sfx", 17, 0), ("impact", 0, 2), ("hitstop", 0, 2), ("hitstop", 0, 3), ("path", 0, 3), ("react", 0, 3)):
             self.assertIn(cue, cues)
         fx = self.entries("heavy")
-        for entry in (("hit_blunt", "contact", ""), ("hit_blunt", "contact+34", ""), ("hit_burst", "contact+34", ""), ("blade_trail", "contact-2", "RightFoot")):
+        for entry in (("hit_blunt", "contact", ""), ("hit_blunt", "contact+34", ""), ("hit_burst", "contact+34", ""), ("blade_trail", "contact-6", "LeftFoot")):
             self.assertIn(entry, fx)
 
     def test_a_hit_in_the_middle_waits_only_for_the_hits_before_it(self):

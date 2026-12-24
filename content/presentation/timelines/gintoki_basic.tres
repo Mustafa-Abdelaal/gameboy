@@ -87,7 +87,7 @@ frame = -59
 kind = &"path"
 scope = 0
 who = 1
-path = PackedStringArray("for 11.5", "39 toward 9.6", "45 toward 10.2", "59 toward 10.2", "67 toward 10.2", "68 toward 10.2", "70 home cut")
+path = PackedStringArray("for 11.5", "39 toward 9.6", "42 toward 10.2", "59 toward 10.2", "67 toward 10.2", "68 toward 10.2", "70 home cut")
 
 [sub_resource type="Resource" id="cue_3"]
 script = ExtResource("3")

@@ -95,7 +95,7 @@ def segments(rows, cid, picks, weapon, name, entries=None):
         use, pick = g["use"], picks.get(n)
         if use == "battle":
             hidden += size
-            notes.append("%s: hiding the hero is battle work. Write it in the report." % label)
+            notes.append("%s: the battle hides the hero, `wire` writes it." % label)
             continue
         if use == "idle":
             if not idle:
@@ -110,7 +110,8 @@ def segments(rows, cid, picks, weapon, name, entries=None):
                     "cold": 0 if lead_in or g["beats"][0]["verb"] not in ("strike", "toss") else g["beats"][0]["n"],
                     "legs": idle if all(b["feet"] == "planted" for b in g["beats"]) else None}]
         elif not g["found"]:
-            stops.append("%s: NOTHING FITS. Stop and report this beat; do not take the nearest clip" % label)
+            lost = fc.unknown_clip(g, cid, entries)
+            stops.append("%s: %s" % (label, lost if lost else "NOTHING FITS. Stop and report this beat; do not take the nearest clip"))
             continue
         else:
             if pick and pick > len(g["found"]):
@@ -832,7 +833,7 @@ def plan(cid, name, head, rows, picks, entries=None):
     out.append("Effects, sound and camera. contact_frame = %d. The first number is the form's frame (60 a second); the second is the timeline's, ALREADY HALVED (30 a second): use that one." % contact)
     out += ["  form %4d  timeline %4d  %s: %s" % (f, int(f / 2), what, detail) for f, what, detail in todo]
     if code:
-        out.append("Needs game code, write these in the report:")
+        out.append("Not in this clip. `wire` writes what the battle can do and lists the rest as NOT IN THE GAME YET; only those go in the report:")
         out += ["  " + c for c in code]
     out.append("Next: tools/anim/move.sh %s try %s --moment %s" % (cid, name, {"followup": "light"}.get(head["KIND"], head["KIND"])))
     return 0, out

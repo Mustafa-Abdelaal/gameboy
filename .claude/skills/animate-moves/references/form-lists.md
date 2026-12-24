@@ -88,6 +88,10 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
   `tools/anim/index/`: start second + (frames before 0) / 60 x speed = contact. Contact 0.45, strike `-6>2`, clip 0.35-0.48, speed 0.98:
   0.35 + 6/60 x 0.98 = 0.45. The `wait` row ends before the clip starts moving down.
 - Feet `planted` but `find` says the piece is "in the air" (the clip hops): take another clip.
+- Write a clip with its folder and seconds: `stock/Stock_Martelo_2 0.28-0.54`. Only the hero's own clips (`HSR_...`, `Mix_...`, `Shared_...`) have no folder.
+- The stop after a cut is a `hold` row with about 0.07 s of the clip, not a slow `follow` (`try` refuses slow motion).
+- Palette in `V` rows: `steel` is cold white-blue (blades, fists, speed), `light` is white-gold.
+- After a kick, stay in the kick's own clip until the leg is down, or the standing foot jumps.
 - A recipe beat needs a gesture word in its pose sentence, for each hand that acts: [gestures](gestures.md).
   `form` prints which one it read, or `FAIL` with the two nearest.
 

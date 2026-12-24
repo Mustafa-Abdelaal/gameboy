@@ -10,6 +10,7 @@
   {"name": "heavy_low_blast", "thrown": true, "opens": ["low_wide push"],
    "also": ["low_wide push", "low_wide follow", "wide whip", "wide follow", "wide pull", "target follow"],
    "never": ["from behind", "behind her", "behind him", "behind the hero", "from above"]},
+  {"name": "run_side_launch", "thrown": false, "run_m": 3, "foe_up_m": 1.0, "there": 15, "opens": ["low_wide push", "low_wide follow", "wide push", "wide follow", "target follow"], "also": ["low_wide push", "low_wide follow", "wide push", "wide follow", "wide whip", "target push", "target follow"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
   {"name": "run_side", "thrown": false, "run_m": 3, "there": 15, "opens": ["wide push", "wide follow", "target follow"], "also": ["wide push", "wide follow", "target push", "target follow"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
   {"name": "run_side_low", "thrown": false, "run_m": 3, "there": 15, "opens": ["low_wide push", "low_wide follow"], "also": ["low_wide push", "low_wide follow", "wide push", "wide follow", "wide whip", "target push", "target follow"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
   {"name": "strike_side", "thrown": false, "opens": ["hand push", "face push", "wide push", "wide follow", "target follow"],

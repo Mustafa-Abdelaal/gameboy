@@ -16,3 +16,18 @@ Each trap, and what fixed it. "film" = the pictures and numbers of `tools/anim/m
 6. The run camera flew 34 m a second at the start (limit 30). It now takes 15 timeline frames instead of 12.
 7. Foot-slide limit: a standing foot of the clean Star Rail run clip moves 0.14 to 0.28 m a second, so the limit 0.3 is right.
    Saber and Mydei cannot be filmed with `watch`: they have no timeline of their own (`FAIL ... has no timeline`).
+8. The body still moved forward after the last foot of the run was down. Fix: `wire` lets the way end half way through the `step`
+   row (`foot_lands` in tools/anim/wire_move.py).
+9. The form named a clip whose "kick" only reaches the knee. `find` said just "the form names it"; only `try` noticed. Fix in the
+   form: stock/Stock_Martelo_2 (left foot, high). Look at a named clip with tools/anim/sheet.sh before believing the form.
+10. A clip name without its folder (Stock_Martelo_2) gave "NOTHING FITS". `find` and `plan` now say the full name to write.
+11. `find` offers a kick only for the foot the form asks for. If nothing good comes, ask for the other foot in the form.
+12. `try` counted the kicking foot as a planted foot. Fixed in tools/anim/move_look.py (`off_floor`).
+13. After the kick another clip made the standing foot jump half a metre. Fix in the form: stay in the kick's own clip while the
+    leg comes down (0.54-0.78).
+14. An enemy kicked into the air took the camera up with him and the hero fell out of the picture. New camera move
+    `run_side_launch`, chosen by itself when the G rows lift the enemy 1 m or more.
+15. At the second blow the enemy flew off one frame before the freeze, so he hung 0.6 m from the fist for the whole freeze.
+    Fix: `wire` lets him leave one frame later (`held_at_hits`).
+16. `watch` named one row with sliding feet per film. It now names all of them, and skips frames that only show his face.
+17. Still open: dodges (sway, duck) and misses have no cue in the game, so the enemy stands still during the two swipes.

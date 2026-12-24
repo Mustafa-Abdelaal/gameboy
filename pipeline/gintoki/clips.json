@@ -894,6 +894,19 @@
       "source_animation": "Yes",
       "source_file": "assets/animations/ual2/UAL2_Standard.glb"
     },
+    "Shared_aml_minion02_Ani_Skill01": {
+      "imported": "2026-12-24",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/shared/aml_minion02__Ani_Skill01.glb\" --name Shared_aml_minion02_Ani_Skill01 --library imported --anim Ani_Skill01 --fingers --fit-body",
+      "source_animation": "Ani_Skill01",
+      "source_file": "pipeline/gintoki/work/shared/aml_minion02__Ani_Skill01.glb"
+    },
     "Shared_aml_minion02_Ani_Skill03": {
       "imported": "2026-12-24",
       "library": "imported",
@@ -971,6 +984,32 @@
       "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/shared/saber__Ani_Skill01.glb\" --name Shared_saber_basic --no-root-motion --in-place --fingers --fit-body",
       "source_animation": "Ani_Skill01",
       "source_file": "pipeline/gintoki/work/shared/saber__Ani_Skill01.glb"
+    },
+    "Shared_stock_Stock_Flip_Kick": {
+      "imported": "2026-12-24",
+      "library": "imported",
+      "options": {
+        "anim": "Stock_Flip_Kick",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/shared/stock__Stock_Flip_Kick.glb\" --name Shared_stock_Stock_Flip_Kick --library imported --anim Stock_Flip_Kick --fingers --fit-body",
+      "source_animation": "Stock_Flip_Kick",
+      "source_file": "pipeline/gintoki/work/shared/stock__Stock_Flip_Kick.glb"
+    },
+    "Shared_stock_Stock_Martelo_2": {
+      "imported": "2026-12-24",
+      "library": "imported",
+      "options": {
+        "anim": "Stock_Martelo_2",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh gintoki \"pipeline/gintoki/work/shared/stock__Stock_Martelo_2.glb\" --name Shared_stock_Stock_Martelo_2 --library imported --anim Stock_Martelo_2 --fingers --fit-body",
+      "source_animation": "Stock_Martelo_2",
+      "source_file": "pipeline/gintoki/work/shared/stock__Stock_Martelo_2.glb"
     },
     "Shared_ual2_Melee_Hook": {
       "imported": "2026-12-24",

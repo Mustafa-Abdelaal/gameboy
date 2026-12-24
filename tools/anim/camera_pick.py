@@ -41,6 +41,11 @@ def past(rows, frame):
     return travel.x_at(rows, frame) - float(G[0][2]) if G else 0.0
 
 
+def foe_up(rows):
+    """The highest the G rows lift the enemy, in metres: a launched enemy needs a picture that holds him and the hero below him."""
+    return max((float(g[3]) for g in rows.get("G", []) if len(g) > 3), default=0.0)
+
+
 def own_shot(i, row, table, shots, at=half, rows=None):
     """Adds the camera shot row i asks for to `shots`. -> None, or why there is none."""
     shot, words = "%s %s" % (row[1], row[2]), " ".join(row[3:]).lower()
@@ -72,7 +77,8 @@ def pick(kind, thrown, rows, path=TABLE, at=half):
         return out
     opening = moving[0][1]
     shot, words = "%s %s" % (opening[1], opening[2]), " ".join(opening[3:]).lower()
-    fits = [m for m in moves if m["thrown"] == thrown and kind in m.get("kinds", [kind]) and shot in m["opens"] and run(rows) >= m.get("run_m", 0)]
+    fits = [m for m in moves if m["thrown"] == thrown and kind in m.get("kinds", [kind]) and shot in m["opens"] and run(rows) >= m.get("run_m", 0)
+            and foe_up(rows) >= m.get("foe_up_m", 0)]
     move = next((m for m in fits if not any(w in words for w in m["never"])), None)
     if move is None:
         why = "no camera move opens with '%s' for a %s" % (shot, "thrown move" if thrown else "melee move")

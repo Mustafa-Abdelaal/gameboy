@@ -1,21 +1,22 @@
 # Handoff: voice, effects, dirt arena and sword fighters (2026-12-24)
 
 > **Read this first.** Alice's four moves are in the game, and the owner is impressed by them. The route for sword and fist fighters
-> is built, but no fighter's move has passed the film check yet.
-> Next step: finish Gintoki's basic and heavy, then let Haiku build the other test moves ("What to do", below).
+> works: Gintoki's basic and heavy, built by Opus, pass the film check in the battle. Haiku has not proven it yet.
+> Next step: tasks 1 to 4 of [audit-tasks.md](audit-tasks.md), then let Haiku build the other test moves ("What to do", below).
 
 This replaces `docs/handoffs/2026-12-24-alice-moves/README.md`. Its tool table and its list of traps are still right.
 
 ## State at the end of the session
 
-_Written at 14:45. Gintoki's job was still running; the session updates this part when it ends._
+_Written at 15:20. Nothing is running any more and everything is committed and pushed._
 
 | Work | State |
 |---|---|
-| Alice: basic, three-hit light, heavy, second ultimate, voice with moving mouth, richer effects | committed; the full `tools/verify.sh` passed |
-| Dirt arena, code and cameras for running heroes, Gintoki's data, skill updates | committed; the full `tools/verify.sh` passed |
-| Gintoki's basic | playable, first version; its agent was still polishing it |
-| Gintoki's heavy | plan only |
+| Alice: basic, three-hit light, heavy, second ultimate, voice with moving mouth, richer effects | in the game |
+| Dirt arena, code and cameras for running heroes, skill updates | in the game |
+| Gintoki's basic and heavy | in the game, both pass `watch`. Play them with `tools/godot.sh run -- --rehearse=gintoki` |
+| Gintoki's light | his old animation still plays; the new plan is ready |
+| Gintoki's ultimate, Phainon's heavy, Alice's buff | plans only |
 
 ## What the owner wants in the end
 
@@ -42,9 +43,8 @@ list of what changed in skills and docs. Don't say it before Haiku has built the
 2. **Small leftovers in Alice's effects,** cheap, when somebody works there anyway: in the heavy a flat red-orange patch at the bottom
    left (frames 36 to 60) and a flat orange star (frame 12); in the ultimate the landing of the seal is still quiet, and sparks touch
    her face for three frames when she snaps her fingers.
-3. **Finish Gintoki's basic and heavy** if the film check still says no. An Opus agent (`implementer-hard`) does this, because the
-   tools may still have faults. Its notes about traps: `first-sword-notes.md` in this folder, if it was copied, otherwise
-   `~/.cache/gameboy-study-scratch/plans/first-sword-notes.md`.
+3. **Do tasks 1 to 4 of [audit-tasks.md](audit-tasks.md)** (see "Added by the audit session" below). Also bring the lessons of
+   [first-sword-notes.md](first-sword-notes.md) into the plans of step 4, because they were written before those lessons.
 4. **Haiku builds the other test moves,** one fresh `implementer` agent on model `haiku` for each. The brief is in the older handoff,
    under "What to do", step 2. The plans:
    - `pipeline/gintoki/forms/Gintoki_Light_VanishCut.form.md`: he vanishes, stands behind the enemy, three cuts open
@@ -54,6 +54,21 @@ list of what changed in skills and docs. Don't say it before Haiku has built the
 5. **Haiku builds Gintoki's ultimate alone** from `pipeline/gintoki/forms/Gintoki_Ultimate_WhiteDemon.form.md`, with the skill
    `animate-ultimate`. This proves the setup.
 6. **Tell the owner the setup is ready,** in the sentence above.
+
+## Added by the audit session (2026-12-24): seven more tasks
+
+A second session audited the move skills, their tools and Alice's moves without changing anything. Its tasks, with the
+evidence for each, are in [audit-tasks.md](audit-tasks.md). In short, and where they go in the order above:
+
+- **Now:** fence the old skill `animate-character`. It rebuilds the file that holds a hero's finished moves and would wipe Alice's.
+- **After step 1, before step 4:** make the tools' printed words and the skills agree (a table of 14 places where Haiku would go
+  wrong), add one `build` command for the whole route, and close the gaps in the ultimate skill. Haiku's dry run of Gintoki's
+  ultimate ended with "probably not", so step 5 will fail as things stand.
+- **Before step 6:** let Haiku rebuild Alice's four moves from their plans in a copy and compare the films, to show the setup can repeat her.
+- **Any time:** a "ready for moves" check for new heroes, and small repairs to Alice with new films.
+
+The same file records four new wishes of the owner (style fit for imported models, skins as colour swaps, summoners, big
+creatures). They are not part of this handoff.
 
 ## How the new parts work
 
@@ -77,6 +92,8 @@ The real battle keeps its dark arena. Only the rehearsal uses the dirt.
 
 ## Known gaps
 
+- Gintoki's heavy: the enemy stands still during his two missed swipes, because the game has no cue for dodging or missing. His face
+  is dark in the close-up. It is 4.1 seconds long; the usual maximum is 4.0.
 - With more enemies or heroes the run gets up to 1.7 times longer, so feet will slide on the far places.
 - Gintoki has no movable face, so his face shots stay stiff.
 - Older effects appear where the enemy stood, not where it was thrown (`_standing()` in `game/battle/fx_schedule_player.gd`). This waited

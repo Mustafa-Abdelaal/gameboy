@@ -53,6 +53,7 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/flight_follow.tres" id="flight_follow"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/run_side.tres" id="run_side"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/run_side_low.tres" id="run_side_low"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/run_side_launch.tres" id="run_side_launch"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/past_foe.tres" id="past_foe"]
 
 [resource]
@@ -93,6 +94,7 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"flight_follow": ExtResource("flight_follow"),
 &"run_side": ExtResource("run_side"),
 &"run_side_low": ExtResource("run_side_low"),
+&"run_side_launch": ExtResource("run_side_launch"),
 &"past_foe": ExtResource("past_foe"),
 &"strike_side": ExtResource("54"),
 &"strike_side_heavy": ExtResource("55"),

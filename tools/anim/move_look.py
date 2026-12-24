@@ -152,13 +152,15 @@ def face_covered(motion, cameras=None):
 # ---------------------------------------------------------------- 5 feet on the floor
 
 def off_floor(motion, pieces):
-    """pieces: [(first picture, end)] where the feet are planted. -> (metres up or minus metres down, foot, picture):
+    """pieces: [(first picture, end)] or [(first, end, kicking foot "Left"|"Right"|None)] where the feet are planted. -> (metres up or minus metres down, foot, picture):
     the worst a whole foot (heel and toe) leaves the floor it stood on in picture 0."""
     worst, scale = (0.0, "Right", 0), 1 / motion["hip"]
     for side in ("Left", "Right"):
         ankle = motion["bones"][side + "Foot"]["pos"]
         toe = motion["bones"].get(side + "Toes", motion["bones"][side + "Foot"])["pos"]
-        for a, b in pieces:
+        for a, b, *kicks in pieces:
+            if side in kicks:
+                continue    # the foot that kicks is in the air on purpose: only the other one must stand
             for i in range(max(a, 0), min(len(toe), b)):
                 up, down = min(ankle[i][1] - ankle[0][1], toe[i][1] - toe[0][1]), toe[i][1] - toe[0][1]
                 far = up if up > -down else min(down, 0.0)
@@ -262,7 +264,8 @@ def answers(motion, moment, files, idle, weapon="none", cameras=None):
     if not ok:
         problems.append((level("face"), "the %s arm is in front of the face at %.2f s.  Fix: %s" % (side.lower(), i / F, files.arm(i / F, side, "x", L["face_fix_deg"]))))
 
-    pieces = [(round(where.sec(b["a"]) * F), round(where.sec(b["b"]) * F)) for b in where.beats if b["feet"] == "planted"]
+    kicking = {"L_foot": "Left", "R_foot": "Right"}
+    pieces = [(round(where.sec(b["a"]) * F), round(where.sec(b["b"]) * F), kicking.get(b.get("lead"))) for b in where.beats if b["feet"] == "planted"]
     if not pieces:
         say(out, 5, "feet on the floor when planted", "not asked", "no planted beat")
     else:

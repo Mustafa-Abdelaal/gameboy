@@ -645,18 +645,24 @@ def fight(data, hits, planted=(), cuts=(), away=(), on_foot=(), form=None):
 
     question = "planted feet stand still"
     found = []
+    unseen = 0
     for name, a, b in planted:
-        span = [r for r in rows if a + 1 <= r["frame"] <= b + 0.01 and not r["hero"]["hidden"]]
+        full = [r for r in rows if a + 1 <= r["frame"] <= b + 0.01 and not r["hero"]["hidden"]]
+        span = [r for r in full if not any(x - 0.01 <= r["frame"] < y + CUT_SHOWS for x, y in away)]    # a face shot does not show his feet
+        unseen += len(full) > 1 >= len(span)
         if len(span) > 1:
             found.append((slide(span, data["hero_height"] / L["tall"]), name))
-    if not planted:
-        add("slide", question, None, "no A row has planted feet", skip="NOT ASKED")
+    if not planted or not found and unseen:
+        add("slide", question, None, "only a face shot shows him then" if planted else "no A row has planted feet", skip="NOT ASKED")
     elif not found or any(f is None for f, _ in found):
         add("slide", question, None, "his feet could not be measured" if found else "the film has no picture of a row with planted feet", "look at his feet in the picture", skip="CANNOT SAY")
     else:
         far, name = max(found)
         add("slide", question, far <= L["slide_m"], "a foot slides %.2f m, at most %.1f" % (far, L["slide_m"]),
-            "keep the hero's place the same in the G rows of that A row, or write `step_R` or `step_L` as its feet", "A | " + name)
+            "does that foot really take a step in the picture (he turns, or drops into another stance)? Then write `step_R` or `step_L` as the feet of the row, "
+            "else keep the hero's place the same in the G rows of that A row, or take a clip that goes on in the same stance"
+            + ("".join(". Also too far, do these at once: %s (%.2f m)" % (n, f) if i == 0 else ", %s (%.2f m)" % (n, f)
+                       for i, (f, n) in enumerate(x for x in sorted(found, reverse=True) if x[1] != name and x[0] > L["slide_m"]))), "A | " + name)
 
     question = "he goes on his feet and does not glide"
     seen = [r for r in rows if not r["hero"]["hidden"] and all(f in r["hero"]["bones"] for f in ("LeftFoot", "RightFoot"))]

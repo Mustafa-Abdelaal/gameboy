@@ -429,6 +429,9 @@ class Fight(unittest.TestCase):
         got = self.ask(d, "slide")
         self.assertFalse(got["ok"], got)
         self.assertIn("-4>2 | strike", got["row"])
+        both = self.ask(d, "slide", planted=(("-4>2 | strike", 8, 11), ("2>4 | hold", 9, 12)))
+        self.assertIn("Also too far", both["fix"])    # every row in one go, not one film for each
+        self.assertEqual(self.ask(d, "slide", away=[(8, 13)])["skip"], "NOT ASKED")    # only his face is in the picture then
 
     def test_not_home_hidden_or_still_in_the_blow_is_a_no(self):
         for change in ({"off": 1.0}, {"hidden": True}, {"idle": False}):

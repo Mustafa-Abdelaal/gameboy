@@ -523,6 +523,8 @@ class Look(unittest.TestCase):
         put(m, "LeftToes", (0.1, 0.0, 0.1), 0, 1)
         far, foot, _ = ml.off_floor(m, [(0, 60)])
         self.assertEqual((round(far, 2), foot), (0.2, "Left"))
+        self.assertEqual(ml.off_floor(m, [(0, 60, "Left")])[0], 0.0)    # the foot that kicks may leave the floor
+        self.assertEqual(ml.off_floor(m, [(0, 60, "Right")])[1], "Left")    # the foot he stands on may not
         put(m, "RightHand", (0, 1.15, 0))
         self.assertEqual(ml.in_body(m, 5), "Right")
 
@@ -538,6 +540,20 @@ class Look(unittest.TestCase):
         face = [text for level, text in problems if "face" in text]
         self.assertIn("add 20 on x of R_UpperArm", face[0])
         self.assertEqual({level for level, text in problems if "face" in text}, {"WARN"})
+
+
+class UnknownClip(unittest.TestCase):
+    """A form that forgets the folder of a clip gets the full name back, not "nothing fits"."""
+
+    def test_it_says_the_full_name(self):
+        entries = [{"id": "stock/Stock_Martelo_2"}, {"id": "saber/Attack01"}]
+        said = lambda hint: fc.unknown_clip({"beats": [{"hint": hint}]}, "nobody", entries)
+        with mock.patch.object(fc, "own_clips", return_value=({}, {"Mix_Mine"})):
+            self.assertIn("stock/Stock_Martelo_2", said("Stock_Martelo_2 0.22-0.28"))
+            self.assertIn("with its folder", said("Stock_Nothing 0.22-0.28"))
+            self.assertIsNone(said("stock/Stock_Martelo_2 0.22-0.28"))
+            self.assertIsNone(said("Mix_Mine 0.22-0.28"))
+            self.assertIsNone(said("raises the hand slowly"))
 
 
 class Hands(unittest.TestCase):

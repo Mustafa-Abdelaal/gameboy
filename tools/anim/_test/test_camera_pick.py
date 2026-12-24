@@ -69,6 +69,12 @@ class Pick(unittest.TestCase):
         short = rows(["-10>0 | target | follow | - | -"], PUNCH)
         self.assertEqual(camera_pick.pick("heavy", False, dict(short, G=self.RUN))["times"], ["there 2", "hit 5"])
 
+    def test_an_enemy_kicked_into_the_air_gets_the_picture_that_holds_both(self):
+        up = [g + [h, "0"] for g, h in zip(self.RUN, ("0", "0", "1.8", "0"))]
+        for shot in ("target | follow", "low_wide | follow"):
+            r = rows(["-90>-20 | %s | - | -" % shot], PUNCH, [["-12>0", "strike"]])
+            self.assertEqual(camera_pick.pick("heavy", False, dict(r, G=up))["name"], "run_side_launch")
+
     def test_a_hero_behind_the_enemy_is_seen_from_there(self):
         r = rows(["-44>34 | target | cut | still | he kneels in front, facing us"], PUNCH)
         behind = [["-60", "0", "11.5"], ["-50", "13.4", "11.5"]]

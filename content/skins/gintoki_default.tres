@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/gintoki/gintoki_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/gintoki_basic.tres" id="tl_basic"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/gintoki_heavy.tres" id="tl_heavy"]
 
 [resource]
 script = ExtResource("script")
@@ -23,14 +24,17 @@ moments = {
 move_anims = {
 &"gintoki_basic": [&"custom/Gintoki_Basic_OneCut"],
 &"gintoki_light": [&"custom/Gintoki_Light"],
-&"gintoki_heavy": [&"custom/Gintoki_Heavy"]
+&"gintoki_heavy": [&"custom/Gintoki_Heavy_KickAndSend"]
 }
 timelines = {
-&"gintoki_basic": ExtResource("tl_basic")
+&"gintoki_basic": ExtResource("tl_basic"),
+&"gintoki_heavy": ExtResource("tl_heavy")
 }
 move_hit_sounds = {
-&"gintoki_basic": &"hit_heavy"
+&"gintoki_basic": &"hit_heavy",
+&"gintoki_heavy": &"hit_heavy"
 }
 move_swing_sounds = {
-&"gintoki_basic": &"swing"
+&"gintoki_basic": &"swing",
+&"gintoki_heavy": &"swing_heavy"
 }

@@ -204,6 +204,25 @@ func test_the_run_moves_are_in_the_rig_and_run_along() -> void:
 	assert_array(_rig.moves[&"past_foe"].validate()).is_empty()
 
 
+## An enemy kicked into the air: from just before the punch up there both are whole in the picture, whether the hero
+## still stands on the floor or has already jumped.
+func test_a_launched_enemy_and_the_hero_below_him_are_whole() -> void:
+	var bad := PackedStringArray()
+	var move: CameraMove = _rig.moves[&"run_side_launch"]
+	assert_array(move.validate()).is_empty()
+	assert_array(move.marks.keys()).contains_exactly([&"there", &"hit"])
+	_each_place([&"run_side_launch"], func(label: String, _m: CameraMove, home: Vector3, foe: Vector3, size: float) -> void:
+		var way := (foe - home).normalized()
+		var key := move.keys[-1]
+		for lifted: float in [0.0, 1.5]:
+			var hero := foe - way * 0.9 + Vector3.UP * lifted
+			var pose := key.pose_for(foe, foe, way, size)
+			for point: Vector3 in [hero, hero + Vector3.UP * TOP * size, foe + Vector3.UP * 1.8, foe + Vector3.UP * (1.8 + FOE_TOP)]:
+				if not _inside(_on_screen(pose, point)):
+					bad.append("%s, hero %.1f m up: %s is at %s" % [label, lifted, point - foe, _on_screen(pose, point)]))
+	assert_str("\n".join(bad)).is_empty()
+
+
 func test_a_hero_behind_the_enemy_stands_whole_in_front_of_him() -> void:
 	var bad := PackedStringArray()
 	_each_place([&"past_foe"], func(label: String, move: CameraMove, hero: Vector3, foe: Vector3, size: float) -> void:

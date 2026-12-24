@@ -227,6 +227,20 @@ def foot_lands(A):
     return {b["b"]: b["a"] + round((b["b"] - b["a"]) * LANDS_AT) for a, b in zip(A, A[1:]) if a["verb"] in ("run", "walk") and b["verb"] == "step"}
 
 
+def held_at_hits(places, clock):
+    """The enemy's way, one timeline frame later after each later blow of the body: the freeze starts on the frame of the hit, and a
+    body that already leaves on that frame hangs half a metre away from the fist during the whole freeze."""
+    if not clock.by_body:
+        return places
+    out = []
+    later = {f - clock.first for f, c in clock.hits if f != clock.first}
+    for g, after in zip(places, places[1:] + [None]):
+        out.append(g)
+        if int(g[0]) in later and after and int(after[0]) > int(g[0]) + 2 and g[2:4] != after[2:4]:
+            out.append([str(int(g[0]) + 2)] + list(g[1:]))
+    return out
+
+
 def body_path(G, column, height, sign_words, least, hidden, lim, lane_end):
     """G rows -> (cue frame, path lines, note) for one body, (None, None, why) without one.
     column / height: the G fields of the body's place and height. sign_words: (farther x, nearer x)."""
@@ -420,7 +434,7 @@ def build(cid, moment, head, rows, old_text):
 
     # the enemy
     E = rows["E"]
-    foe_frame, foe_path, foe_note = body_path(places, 2, 3, ("away", "toward"), ENEMY_MOVES, [], lim, span(E[-1])[1] - clock.first)
+    foe_frame, foe_path, foe_note = body_path(held_at_hits(places, clock), 2, 3, ("away", "toward"), ENEMY_MOVES, [], lim, span(E[-1])[1] - clock.first)
     if foe_path:
         foe_frame += clock.body_waits(foe_frame)
         cue(foe_frame, "path", 3, path=foe_path)    # from the form's contact, not from the last number
