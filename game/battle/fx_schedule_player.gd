@@ -144,11 +144,16 @@ func _spawn(e: FxScheduleEntry) -> void:
 		if not e.made.is_empty():
 			item["in_hand"] = e.made.get("in_hand", false)
 			item["anchor"] = _toward_target.bind(_around_thing.bind(anchor, {}) if e.made.get("in_hand", false) else anchor)
+		if e.made.has("on_body"):
+			item["on_skeleton"] = true
 		if e.fly_seconds > 0.0 and is_instance_valid(_target):
 			_launch(item, e)
 		if e.stretch_to_target and is_instance_valid(_target):
 			item["beam_to"] = _target.global_position + e.fly_to
 		_place(item)
+		if e.made.has("stays"):
+			item["anchor"] = _still.bind(holder.global_transform)
+			item["local"] = Transform3D.IDENTITY
 		holder.add_child(e.scene.instantiate() if e.made.is_empty() else _effect(e.made))
 		_live.append(item)
 
@@ -192,6 +197,10 @@ func _resolve(e: FxScheduleEntry, contact_in: float) -> FxScheduleEntry:
 		FxPreset.Place.ACTOR_HAND:
 			out.attach = FxScheduleEntry.Attach.BONE
 			out.bone = e.bone if e.bone != &"" else _hand(picks)
+		FxPreset.Place.TARGET_BODY:
+			out.attach = FxScheduleEntry.Attach.EACH_ENEMY if e.attach == FxScheduleEntry.Attach.EACH_ENEMY else FxScheduleEntry.Attach.TARGET
+		FxPreset.Place.ACTOR_GROUND, FxPreset.Place.ACTOR_BLADE:
+			out.attach = FxScheduleEntry.Attach.ACTOR
 	out.made = {
 		"in_hand": preset.place == FxPreset.Place.ACTOR_HAND and preset.fly_frames == 0,
 		"look": preset.look,
@@ -201,6 +210,15 @@ func _resolve(e: FxScheduleEntry, contact_in: float) -> FxScheduleEntry:
 		"count": weight.z,
 		"aim": NAN if e.direction == FxPicks.AUTO else float(picks.directions[e.direction]),
 	}
+	if preset.stays:
+		out.made["stays"] = true
+	if preset.place == FxPreset.Place.TARGET_BODY:
+		out.made["on_body"] = picks.chest_bones
+		out.made["above_floor"] = chest
+	elif preset.place == FxPreset.Place.ACTOR_GROUND:
+		out.made["on_body"] = picks.hip_bones
+	elif preset.place == FxPreset.Place.ACTOR_BLADE:
+		out.made["blade"] = [e.bone] as Array[StringName] if e.bone != &"" else picks.blade_bones
 	if preset.fly_frames == 0 and picks.offset_of(e.at, preset.lead_frames) >= 0.0:
 		out.made["on_blow"] = true
 	if rides:
@@ -251,6 +269,8 @@ func _effect(made: Dictionary) -> SceneFx:
 	fx.count_scale = made["count"]
 	fx.aim_degrees = made["aim"]
 	fx.repeatable = repeatable
+	if made.has("blade") and is_instance_valid(_actor):
+		fx.blade = BladeHold.find(_actor, made["blade"])
 	if flash_strength.is_valid():
 		fx.strength = flash_strength.call()
 	if is_instance_valid(_target):
@@ -287,14 +307,14 @@ func _anchors(e: FxScheduleEntry) -> Array[Callable]:
 	match e.attach:
 		FxScheduleEntry.Attach.ACTOR:
 			if is_instance_valid(_actor):
-				out.append(_feet.bind(_actor))
+				out.append(_standing(e, _actor))
 		FxScheduleEntry.Attach.TARGET:
 			if is_instance_valid(_target):
-				out.append(_feet.bind(_target))
+				out.append(_standing(e, _target))
 		FxScheduleEntry.Attach.EACH_ENEMY:
 			for enemy in _enemies:
 				if is_instance_valid(enemy):
-					out.append(_feet.bind(enemy))
+					out.append(_standing(e, enemy))
 		FxScheduleEntry.Attach.ENEMY_CENTRE:
 			if _enemies.any(is_instance_valid):
 				out.append(_middle.bind(_enemies))
@@ -370,6 +390,41 @@ func _turned(anchor: Callable, to_enemies: bool) -> Variant:
 # The anchors take untyped arguments: a freed node cannot be passed as a typed one.
 func _feet(node) -> Variant:
 	return Transform3D(Basis.IDENTITY, node.global_position) if is_instance_valid(node) else null
+
+
+## Where `who` stands, or for a preset that wants it (`on_body`) where the body really is now.
+func _standing(e: FxScheduleEntry, who: Node3D) -> Callable:
+	if not e.made.has("on_body"):
+		return _feet.bind(who)
+	var on_floor: bool = not e.made.has("above_floor")
+	for skeleton: Skeleton3D in who.find_children("*", "Skeleton3D", true, false):
+		for bone: StringName in e.made["on_body"]:
+			var index := skeleton.find_bone(bone)
+			if index >= 0:
+				_follow(skeleton)
+				return _body_at.bind(who, skeleton, index, on_floor)
+	return _moved_feet.bind(who, e.made.get("above_floor", Vector3.ZERO))
+
+
+func _body_at(who, skeleton, index: int, on_floor: bool) -> Variant:
+	if not is_instance_valid(who) or not is_instance_valid(skeleton):
+		return null
+	var at: Vector3 = (skeleton.global_transform * skeleton.get_bone_global_pose(index)).origin
+	if on_floor:
+		at.y = who.global_position.y
+	return Transform3D(Basis.IDENTITY, at)
+
+
+## A body without the bones: its place, moved along with what a path does to the picture (CombatantView.path_offset).
+func _moved_feet(who, above: Vector3) -> Variant:
+	if not is_instance_valid(who):
+		return null
+	var moved: Vector3 = who.path_offset() if who.has_method("path_offset") else Vector3.ZERO
+	return Transform3D(Basis.IDENTITY, who.global_position + moved + above)
+
+
+func _still(at: Transform3D) -> Variant:
+	return at
 
 
 func _middle(nodes: Array) -> Variant:

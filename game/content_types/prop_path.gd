@@ -14,7 +14,7 @@ const HANDS: Array[StringName] = [&"R_hand", &"L_hand", &"between_hands"]
 const ON_TARGET := &"on_target"
 ## around_target: a ring at the target's waist. floor: the ground at the target's feet.
 ## between_enemies: the ground in the middle of all the move's enemies.
-const PLACES: Array[StringName] = [&"R_hand", &"L_hand", &"between_hands", &"above_target", &"around_target", ON_TARGET, &"floor", &"between_enemies", &"behind_hero"]
+const PLACES: Array[StringName] = [&"R_hand", &"L_hand", &"between_hands", &"above_target", &"around_target", ON_TARGET, &"floor", &"between_enemies", &"above_enemies", &"behind_hero"]
 const WAYS: Array[StringName] = [&"straight", &"low_arc", &"high_arc"]
 ## Where `_read` finds each word of a line.
 enum Word { FRAME, VERB, WHERE, FROM, TO, TOO_MANY }

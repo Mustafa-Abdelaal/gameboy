@@ -8,8 +8,8 @@ extends Resource
 
 ## How a blend into this shot is eased.
 ## SPRING: the director glides there as a critically damped spring that keeps the camera's speed
-## (`blend_time` = the time it takes to all but arrive).
-enum Ease { LINEAR, QUAD_IN_OUT, CUBIC_OUT, EXPO_OUT, BACK_OUT, SINE_IN_OUT, SPRING }
+## (`blend_time` = the time it takes to all but arrive). CUBIC_IN: starts slowly and ends fast, into a cut or a blow.
+enum Ease { LINEAR, QUAD_IN_OUT, CUBIC_OUT, EXPO_OUT, BACK_OUT, SINE_IN_OUT, SPRING, CUBIC_IN }
 ## Whose body height scales a framing: nobody, the actor, the target in view, or the tallest of them.
 enum SizeFrom { NONE, ACTOR, FOCUS, TALLEST }
 
@@ -66,6 +66,8 @@ static func ease_value(kind: Ease, t: float) -> float:
 		Ease.SPRING:  # the spring's curve from rest, stretched to end exactly on 1
 			var left := (1.0 + SPRING_SETTLE * t) * exp(-SPRING_SETTLE * t)
 			return (1.0 - left) / (1.0 - (1.0 + SPRING_SETTLE) * exp(-SPRING_SETTLE))
+		Ease.CUBIC_IN:
+			return t * t * t
 	return t
 
 

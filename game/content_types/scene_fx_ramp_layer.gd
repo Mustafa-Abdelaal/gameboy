@@ -10,7 +10,8 @@ extends SceneFxLayer
 ## CARD faces the camera. PLATE lies in the effect's own X-Y plane (its +Z is where the hit goes).
 ## NEEDLE keeps its long side (the picture's top) along the effect's +Z and turns around it to face the camera.
 ## BITS are particles. TRAIL is a ribbon through the places the effect has been. LAMP is a short light.
-enum Kind { CARD, PLATE, NEEDLE, BITS, TRAIL, LAMP }
+## BLADE is the ribbon the fighter's real weapon leaves from grip to tip (FxPreset.Place.ACTOR_BLADE).
+enum Kind { CARD, PLATE, NEEDLE, BITS, TRAIL, LAMP, BLADE }
 
 @export var kind: Kind = Kind.CARD
 @export_group("Colour roles")
@@ -57,6 +58,8 @@ enum Kind { CARD, PLATE, NEEDLE, BITS, TRAIL, LAMP }
 @export var stretch: Vector2 = Vector2.ONE
 ## CARD: turned so the picture's right side points along the hit (or the picked direction).
 @export var follows_aim: bool = false
+## CARD with follows_aim: the picture bulges up, and is mirrored where needed so that it bulges away from the attacker.
+@export var bulges_away: bool = false
 ## CARD and PLATE: a random turn per spawn.
 @export var random_roll: bool = false
 ## The picture wavers like a flame toward its bottom: how far (share of the width) and how fast.
@@ -95,6 +98,25 @@ enum Kind { CARD, PLATE, NEEDLE, BITS, TRAIL, LAMP }
 ## TRAIL: seconds a spot of the ribbon stays.
 @export var trail_seconds: float = 0.2  # tune-ok
 @export var lamp_energy: float = 2.0  # tune-ok
+@export_group("Blade")
+## The ribbon begins this far from the hand (share of the blade). `trail_seconds` is how long a slice stays,
+## `erode_curve` and `width_curve` run over that time (width: how much of the blade's length still shows).
+@export_range(0.0, 0.9) var blade_from: float = 0.15  # tune-ok
+## The brush threads: pictures of noise per metre travelled, and across the blade.
+@export var blade_threads: Vector2 = Vector2(0.35, 2.5)  # tune-ok
+## Width of the razor edge along the tip, share of the blade, and how many metres behind the blade are bright while it is fast.
+@export_range(0.0, 0.5) var blade_edge: float = 0.04  # tune-ok
+@export var blade_lead: float = 0.2  # tune-ok
+## Metres the tip travels before the ribbon is whole: its first end is torn, not cut off.
+@export var blade_run_in: float = 0.8  # tune-ok
+## Where the dark inside turns into the body colour (0 = at the hand side, 1 = at the tip).
+@export_range(0.0, 1.0) var blade_body: float = 0.5  # tune-ok
+## Metres a second the tip needs for a full ribbon; at half of it there is none.
+@export var blade_min_speed: float = 4.0  # tune-ok
+## Seconds the ribbon waits at most while the blade is frozen on a hit.
+@export var blade_hold: float = 0.1  # tune-ok
+## Width in metres when there is no weapon (a bare hand or foot).
+@export var limb_width: float = 0.16  # tune-ok
 
 ## Extra time a particle burst needs before its last bit is surely gone.
 const BITS_GRACE := 0.05  # tune-ok
@@ -114,6 +136,8 @@ func end_time() -> float:
 			return delay + life * (2.0 - spark_explosiveness) + BITS_GRACE  # tune-ok
 		Kind.TRAIL:
 			return delay + life + trail_seconds
+		Kind.BLADE:
+			return delay + life + trail_seconds + blade_hold
 	return delay + life
 
 
@@ -127,21 +151,25 @@ func validate() -> Array[String]:
 	var out: Array[String] = []
 	if life <= 0.0 or delay < 0.0:
 		out.append("layer %s: life must be above 0 and delay not negative" % name)
-	if kind != Kind.LAMP and texture == null:
+	if kind == Kind.BLADE and (noise == null or blade_min_speed <= 0.0 or blade_hold < 0.0 or limb_width <= 0.0):
+		out.append("layer %s: a blade needs a noise texture, blade_min_speed and limb_width above 0" % name)
+	if kind != Kind.LAMP and kind != Kind.BLADE and texture == null:
 		out.append("layer %s: no texture" % name)
 	if (erode_curve != null or boil > 0.0 or waver > 0.0) and noise == null:
 		out.append("layer %s: erode_curve, boil and waver need a noise texture" % name)
-	if kind != Kind.BITS and (size_start < 0.0 or size_end < 0.0 or maxf(size_start, size_end) <= 0.0):
+	if kind != Kind.BITS and kind != Kind.BLADE and (size_start < 0.0 or size_end < 0.0 or maxf(size_start, size_end) <= 0.0):
 		out.append("layer %s: size_start and size_end must not be negative or both 0" % name)
 	if kind == Kind.BITS and (spark_count <= 0 or spark_size <= 0.0 ):
 		out.append("layer %s: spark_count and spark_size must be above 0" % name)
 	if flipbook.x < 1 or flipbook.y < 1:
 		out.append("layer %s: flipbook needs at least 1 column and 1 row" % name)
+	if bulges_away and (kind != Kind.CARD or not follows_aim):
+		out.append("layer %s: bulges_away needs a CARD with follows_aim" % name)
 	if gathers and (kind != Kind.BITS or spark_emit_radius <= 0.0):
 		out.append("layer %s: gathers needs bits and a spark_emit_radius" % name)
 	if edge_soft < 0.0 or body_fade < 0.0 or opacity <= 0.0:
 		out.append("layer %s: edge_soft and body_fade must not be negative, opacity must be above 0" % name)
-	if kind == Kind.TRAIL and trail_seconds <= 0.0:
+	if (kind == Kind.TRAIL or kind == Kind.BLADE) and trail_seconds <= 0.0:
 		out.append("layer %s: trail_seconds is 0 or less" % name)
 	if kind == Kind.LAMP and lamp_energy <= 0.0:
 		out.append("layer %s: lamp_energy is 0 or less" % name)

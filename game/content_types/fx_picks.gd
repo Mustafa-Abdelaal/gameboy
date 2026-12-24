@@ -25,6 +25,11 @@ const AUTO := &"auto"
 @export var weights: Dictionary = {}
 ## Hand bones tried for effects that start in the attacker's hand when the move names no bone.
 @export var hand_bones: Array[StringName] = []
+## Bones tried for the ribbon behind a blade: the first one with a visible weapon wins, else the first bare limb.
+@export var blade_bones: Array[StringName] = []
+## Bones that say where the chest and the hips really are, for effects that go with a moving or thrown body.
+@export var chest_bones: Array[StringName] = []
+@export var hip_bones: Array[StringName] = []
 ## A preset's layers must start and end at this many different times at least, or it pops like one flat card.
 @export var min_layer_starts: int = 3  # tune-ok
 @export var min_layer_ends: int = 3  # tune-ok
@@ -51,6 +56,8 @@ func validate() -> Array[String]:
 		out.append("fx picks: fps and reference_height must be above 0")
 	if roles.is_empty() or hand_bones.is_empty():
 		out.append("fx picks: roles and hand_bones must not be empty")
+	if blade_bones.is_empty() or chest_bones.is_empty() or hip_bones.is_empty():
+		out.append("fx picks: blade_bones, chest_bones and hip_bones must not be empty")
 	for word in palettes:
 		var palette := palettes[word] as SceneFxPalette
 		if palette == null:

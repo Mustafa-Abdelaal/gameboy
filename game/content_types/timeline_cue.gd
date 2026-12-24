@@ -16,7 +16,7 @@ enum Scope {
 const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off", &"tell",
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip", &"fx_schedule",
 		&"path", &"speed", &"hide", &"show", &"react", &"finisher",
-		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set"]
+		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up"]
 
 ## The kinds that make up an ultimate's opening. They need no target, and only the opening of a timeline
 ## with `hits_in_turn` plays them.
@@ -64,6 +64,8 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## Face: the attacker's expression from now on, one of its own or a word of the move forms (FaceSet.words).
 ## Prop: the thing to show, a scene in PropCueConfig.SCENES named <character>_<name>.tscn or <name>.tscn.
 ## Set: the scenery that stands around the enemies, a scene in StageSet.SCENES named the same way.
+## Lights_up takes no name: the dark of the `takeover` cue ends here instead of when the move is over; the bars stay
+## hidden until then. Scope MOVE or FIRST_HIT.
 ## Light: the colour, a palette of FxPicks (crimson, fire, light...). Gust: one of GUSTS.
 @export var name: StringName
 ## A feedback tier (light, heavy, crit, kill, ultimate) for hitstop and shake. Empty = the tier

@@ -1,0 +1,156 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/pop_hold.tres" id="pop_hold"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/cut_on.tres" id="cut_on"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/slash_brush.png" id="slash_brush"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/cut_tear.tres" id="cut_tear"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/slash_crescent.png" id="slash_crescent"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/heat_flash.tres" id="heat_flash"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/slash_edge.png" id="slash_edge"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_mid.tres" id="erode_mid"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/snap.tres" id="snap"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/slash_flecks.png" id="slash_flecks"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/quick.tres" id="quick"]
+
+[sub_resource type="Resource" id="back"]
+script = ExtResource("ramp")
+kind = 0
+stretch = Vector2(1.05, 0.74)
+follows_aim = true
+bulges_away = true
+size_curve = ExtResource("pop_hold")
+reveal_curve = ExtResource("cut_on")
+move_share = 0.7
+move_power = 0.5
+noise = ExtResource("chunky_noise")
+name = &"back"
+texture = ExtResource("slash_brush")
+delay = 0.01667
+life = 0.2
+size_start = 2.7
+size_end = 2.85
+erode_curve = ExtResource("cut_tear")
+erode_by_order = 0.92
+erode_rim = 0
+turn_degrees = Vector3(0, 0, -9)
+tone_low = &"deep"
+tone_mid = &"deep"
+tone_high = &"body"
+tone_gain = Vector3(0.3, 0.7, 0.55)
+draw_order = -1
+pull = 0.35
+additive = false
+
+[sub_resource type="Resource" id="arc"]
+script = ExtResource("ramp")
+kind = 0
+stretch = Vector2(1.05, 0.74)
+follows_aim = true
+bulges_away = true
+size_curve = ExtResource("pop_hold")
+reveal_curve = ExtResource("cut_on")
+move_share = 0.7
+move_power = 0.5
+noise = ExtResource("chunky_noise")
+name = &"arc"
+texture = ExtResource("slash_crescent")
+delay = 0
+life = 0.16667
+tone_gain = Vector3(1, 0.72, 1)
+size_start = 2.6
+size_end = 2.72
+erode_curve = ExtResource("cut_tear")
+erode_by_order = 0.9
+erode_rim = 0
+heat_curve = ExtResource("heat_flash")
+turn_degrees = Vector3(0, 0, -7)
+draw_order = 0
+pull = 0.8
+additive = false
+
+[sub_resource type="Resource" id="edge"]
+script = ExtResource("ramp")
+kind = 0
+stretch = Vector2(1.05, 0.74)
+follows_aim = true
+bulges_away = true
+size_curve = ExtResource("pop_hold")
+reveal_curve = ExtResource("cut_on")
+move_share = 0.7
+move_power = 0.5
+noise = ExtResource("chunky_noise")
+name = &"edge"
+texture = ExtResource("slash_edge")
+delay = 0
+life = 0.1
+size_start = 2.6
+size_end = 2.72
+erode_curve = ExtResource("erode_mid")
+erode_by_order = 0.9
+erode_rim = 0
+turn_degrees = Vector3(0, 0, -7)
+tone_low = &"core"
+tone_mid = &"core"
+draw_order = 1
+pull = 0.82
+additive = false
+
+[sub_resource type="Resource" id="flecks"]
+script = ExtResource("ramp")
+kind = 0
+stretch = Vector2(1.05, 0.74)
+follows_aim = true
+bulges_away = true
+size_curve = ExtResource("snap")
+reveal_curve = ExtResource("cut_on")
+move_share = 0.7
+move_power = 0.5
+noise = ExtResource("chunky_noise")
+name = &"flecks"
+texture = ExtResource("slash_flecks")
+delay = 0.03333
+life = 0.15
+size_start = 2.6
+size_end = 3
+erode_curve = ExtResource("erode_mid")
+erode_by_order = 0.7
+erode_rim = 0
+heat_curve = ExtResource("heat_flash")
+turn_degrees = Vector3(0, 0, -12)
+draw_order = 1
+pull = 0.82
+additive = false
+
+[sub_resource type="Resource" id="lamp"]
+script = ExtResource("ramp")
+name = &"lamp"
+kind = 5
+delay = 0
+life = 0.1
+size_start = 3
+size_end = 3
+strength_curve = ExtResource("quick")
+lamp_energy = 2
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"slash_arc"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("back"), SubResource("arc"), SubResource("edge"), SubResource("flecks"), SubResource("lamp")])
+
+[resource]
+script = ExtResource("preset")
+id = &"slash_arc"
+use_for = "A clean cut: one crescent through the body, thin hot edge, brushed tail. Blades and fast hands."
+look = SubResource("the_look")
+place = 4
+lead_frames = 0
+fly_frames = 0
+stays = true

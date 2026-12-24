@@ -10,6 +10,8 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/alice_basic.tres" id="tl_basic"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/alice_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/alice_heavy.tres" id="tl_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/alice_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Resource" path="res://content/presentation/alice_ultimate_takeover.tres" id="ult_takeover"]
 
 [resource]
 script = ExtResource("script")
@@ -26,7 +28,7 @@ move_anims = {
 &"alice_basic": [&"custom/Alice_Basic_TinySpark"],
 &"alice_light": [&"custom/Alice_Light_PrototypeB"],
 &"alice_heavy": [&"custom/Alice_Heavy_TooMuchPowder"],
-&"alice_ultimate": [&"custom/AliceCastGrand", &"custom/AliceCastGrandPulse"]
+&"alice_ultimate": [&"custom/Alice_Ultimate_StorybookRewrite"]
 }
 move_effect_styles = {
 &"alice_basic": ExtResource("st_basic"),
@@ -37,7 +39,8 @@ move_effect_styles = {
 timelines = {
 &"alice_basic": ExtResource("tl_basic"),
 &"alice_light": ExtResource("tl_light"),
-&"alice_heavy": ExtResource("tl_heavy")
+&"alice_heavy": ExtResource("tl_heavy"),
+&"alice_ultimate": ExtResource("tl_ultimate")
 }
 move_swing_sounds = {
 &"alice_basic": &"swing",
@@ -49,7 +52,7 @@ move_hit_sounds = {
 &"alice_basic": &"welt_basic_hit",
 &"alice_light": &"welt_basic_hit",
 &"alice_heavy": &"hit_heavy",
-&"alice_ultimate": &"welt_maze_hit"
+&"alice_ultimate": &"mydei_ult_press"
 }
 moments = {
 &"heavy_hit": &"imported/Shared_welt_heavy_hit",
@@ -58,3 +61,4 @@ moments = {
 &"stagger_recover": &"imported/Shared_welt_stagger_recover",
 &"victory": &"imported/Shared_stock_victory"
 }
+ultimate_takeover = ExtResource("ult_takeover")

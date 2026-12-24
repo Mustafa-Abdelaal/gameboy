@@ -4,6 +4,7 @@ extends RefCounted
 
 const MIX_SHADER := preload("res://game/battle/scene_fx_ramp.gdshader")
 const ADD_SHADER := preload("res://game/battle/scene_fx_ramp_add.gdshader")
+const BLADE_SHADER := preload("res://game/battle/blade_ribbon.gdshader")
 const EROSION_STOPS := 9  # samples of the erosion curve on the particles' colour ramp  # tune-ok
 const REDRAW_SLIDE := 0.37  # how far the noise jumps per redraw; any uneven number does  # tune-ok
 const TINY := 0.001  # never a zero scale  # tune-ok
@@ -17,6 +18,7 @@ var _started := false
 var _k := 1.0
 var _spots: Array[Vector3] = []  # TRAIL: x, y, z of each place, newest last
 var _spot_times := PackedFloat32Array()
+var _ribbon: BladeRibbon  # BLADE
 
 
 func _init(fx: SceneFx, from: SceneFxRampLayer, rng: RandomNumberGenerator) -> void:
@@ -39,7 +41,9 @@ func _init(fx: SceneFx, from: SceneFxRampLayer, rng: RandomNumberGenerator) -> v
 	if layer.kind == SceneFxRampLayer.Kind.NEEDLE:
 		node.rotation = Vector3(PI / 2.0, 0.0, 0.0)  # its long side lies along +Z  # tune-ok
 	fx.add_child(node)
-	if layer.kind == SceneFxRampLayer.Kind.TRAIL:
+	if layer.kind == SceneFxRampLayer.Kind.BLADE:
+		_ribbon = BladeRibbon.new(layer, fx.blade, _k)
+	if _is_ribbon():
 		node.top_level = true  # its points are places in the world
 		node.global_transform = Transform3D.IDENTITY
 	_tell(&"variant", _variant)
@@ -66,6 +70,12 @@ func step(t: float) -> bool:
 			(node as CPUParticles3D).emitting = true
 	var strength := _at(layer.strength_curve, f, 1.0) * (1.0 if layer.dims_heat_only else _fx.strength)
 	match layer.kind:
+		SceneFxRampLayer.Kind.BLADE:
+			var lives := _ribbon.advance(local)
+			node.visible = lives
+			if lives:
+				redraw_blade()
+			return lives
 		SceneFxRampLayer.Kind.BITS:
 			return true
 		SceneFxRampLayer.Kind.LAMP:
@@ -79,7 +89,10 @@ func step(t: float) -> bool:
 			if layer.moves:
 				node.position = layer.offset.lerp(layer.offset_end, pow(minf(f / layer.move_share, 1.0), layer.move_power)) * _k
 	var turned := deg_to_rad(layer.turn_degrees.z) * pow(minf(f / layer.move_share, 1.0), layer.move_power)
-	_tell(&"turn", _turn + turned + deg_to_rad(layer.spin_degrees_per_second) * local + (_fx.aim_turn(node) if layer.follows_aim else 0.0))
+	var aim := _fx.aim_turn(node) if layer.follows_aim else 0.0
+	var flip := _fx.bulge_side(aim) if layer.bulges_away else 1.0
+	_tell(&"flip", flip)
+	_tell(&"turn", _turn + turned * flip + deg_to_rad(layer.spin_degrees_per_second) * local + aim)
 	_tell(&"age", local)
 	_tell(&"reveal", _at(layer.reveal_curve, f, 1.0))
 	var gone := maxf(local - layer.life, 0.0) / layer.trail_seconds if layer.kind == SceneFxRampLayer.Kind.TRAIL else 0.0
@@ -106,8 +119,27 @@ func warm() -> void:
 	node.visible = true
 	if node is CPUParticles3D:
 		(node as CPUParticles3D).emitting = true
+	elif layer.kind == SceneFxRampLayer.Kind.BLADE:
+		BladeRibbon.draw_tiny((node as MeshInstance3D).mesh as ImmediateMesh, _fx.global_position)
 	elif node is MeshInstance3D and layer.kind != SceneFxRampLayer.Kind.TRAIL:
 		node.scale = Vector3.ONE * SceneFx.WARM_SCALE
+
+
+func _is_ribbon() -> bool:
+	return layer.kind == SceneFxRampLayer.Kind.TRAIL or layer.kind == SceneFxRampLayer.Kind.BLADE
+
+
+## The skeleton has its final pose of this frame: the ribbon's newest slice follows it.
+func settle_blade() -> void:
+	if _ribbon != null and _started and node.visible:
+		_ribbon.settle()
+		redraw_blade()
+
+
+func redraw_blade() -> void:
+	var camera := _fx.get_viewport().get_camera_3d()
+	if camera != null:
+		_ribbon.draw((node as MeshInstance3D).mesh as ImmediateMesh, camera.global_position)
 
 
 static func _at(curve: Curve, f: float, otherwise: float) -> float:
@@ -121,7 +153,7 @@ func _tell(what: StringName, value: float) -> void:
 
 func _card() -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
-	if layer.kind == SceneFxRampLayer.Kind.TRAIL:
+	if _is_ribbon():
 		mi.mesh = ImmediateMesh.new()
 	else:
 		if layer.runtime_mesh == null:
@@ -223,6 +255,10 @@ func material() -> ShaderMaterial:
 	if made != null:
 		return made
 	var mat := ShaderMaterial.new()
+	if layer.kind == SceneFxRampLayer.Kind.BLADE:
+		_set_blade(mat)
+		_fx.store_material(layer, mat)
+		return mat
 	mat.shader = ADD_SHADER if layer.additive else MIX_SHADER
 	mat.render_priority = layer.draw_order
 	mat.set_shader_parameter("shape_tex", layer.texture)
@@ -249,6 +285,23 @@ func material() -> ShaderMaterial:
 	mat.set_shader_parameter("opacity", layer.opacity)
 	_fx.store_material(layer, mat)
 	return mat
+
+
+func _set_blade(mat: ShaderMaterial) -> void:
+	mat.shader = BLADE_SHADER
+	mat.render_priority = layer.draw_order
+	mat.set_shader_parameter("noise_tex", layer.noise)
+	mat.set_shader_parameter("low", _light(layer.tone_low, layer.tone_gain.x))
+	mat.set_shader_parameter("mid", _light(layer.tone_mid, layer.tone_gain.y))
+	mat.set_shader_parameter("high", _light(layer.tone_high, layer.tone_gain.z))
+	mat.set_shader_parameter("threads", layer.blade_threads)
+	mat.set_shader_parameter("edge", layer.blade_edge)
+	mat.set_shader_parameter("lead", layer.blade_lead)
+	mat.set_shader_parameter("run_in", layer.blade_run_in)
+	mat.set_shader_parameter("body", layer.blade_body)
+	mat.set_shader_parameter("by_order", layer.erode_by_order)
+	mat.set_shader_parameter("opacity", layer.opacity)
+	mat.set_shader_parameter("pull", layer.pull)
 
 
 func _light(role_name: StringName, gain: float) -> Vector3:

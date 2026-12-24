@@ -34,6 +34,7 @@ var autoplay_time_scale := 0.0
 var sim: BattleSim
 var _stage_root: Node3D
 var _default_env: Environment
+var _taken_over := false  # a takeover hid the bars and the end of the move brings them back
 var _takeover: TakeoverStage  # the dark, spotlight and wipe of a hero's ultimate
 var _pace: UltimatePace  # short repeats, target slow motion and skip of a hero's ultimate
 ## The one owner of the battle's light: blends presets (game/battle/lighting_director.gd).
@@ -634,16 +635,28 @@ func show_hud() -> void:
 func begin_takeover(hero: CombatantView, skin: SkinData = null) -> void:
 	if fx.fast or config.ultimate_takeover == null:
 		return
-	var data := skin.ultimate_takeover if skin != null and skin.ultimate_takeover != null else config.ultimate_takeover
+	var data := takeover_data(skin)
+	_taken_over = true
 	hide_hud()
 	_hub.set_ducked(true)
 	_takeover.enter(hero, data, lighting)
 
 
+## The takeover this skin's ultimate uses: its own, else everyone's.
+func takeover_data(skin: SkinData) -> UltimateTakeover:
+	return skin.ultimate_takeover if skin != null and skin.ultimate_takeover != null else config.ultimate_takeover
+
+
+## The `lights_up` cue: the stage's own light returns in the middle of the move, the bars and the music wait for its end.
+func end_takeover_dark() -> void:
+	_takeover.leave()
+
+
 func end_takeover() -> void:
 	_pace.end()  # also when there was no takeover
-	if not _takeover.is_on():
+	if not _taken_over:
 		return
+	_taken_over = false
 	_takeover.leave()
 	var total_shown := _move_total_label.visible  # the move's total came up while the HUD was hidden
 	show_hud()
@@ -826,6 +839,7 @@ func _stop_move() -> void:
 	_clock.end_punch()
 	_cues.clear()
 	_takeover.stop()
+	_taken_over = false
 	_pace.end()
 	_ult = null
 	_after_ult.clear()
@@ -1483,7 +1497,7 @@ func _present(ev: BattleEvent) -> void:
 			if is_ult and ev.source.is_party():
 				_ult = ev
 			if is_ult and ev.source.is_party() and not fx.fast:
-				_pace.begin(ev.source.key, timeline, config.ultimate_takeover)
+				_pace.begin(ev.source.key, timeline, takeover_data(ev.source.skin))
 			if timeline != null:
 				_cues.begin(ev, timeline, played)
 				await _cues.opening()  # a hero's ultimate: its hits and heals wait until this is over

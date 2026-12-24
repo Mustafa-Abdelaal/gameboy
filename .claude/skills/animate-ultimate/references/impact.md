@@ -1,6 +1,6 @@
 # The impact ladder
 
-Opened by step 7. **Hit-stop** or **freeze**: both bodies stand still for a few frames so the blow feels
+For filling the `C` row and the `V` rows around it. **Hit-stop** or **freeze**: both bodies stand still for a few frames so the blow feels
 heavy. **Impact drawing**: a frame or two of hard black and white shapes. **Crater / slabs**: broken floor
 pieces that tilt up. Frames are 60 a second after contact. H = body height. Strengths are (untested) as a set.
 
@@ -18,38 +18,25 @@ pieces that tilt up. Frames are 60 a second after contact. H = body height. Stre
 
 ## The finisher, layer by layer
 
-| Frame | What | Today in the game |
+| Frame | What | On the card |
 |---|---|---|
-| -20 to 0 | dark swell behind the hero; the light dims to 0.3 | dimming: the `takeover` cue, whole move only |
-| -6 | music and room sound drop | already low during the takeover |
-| 0 | spark at full size, shake, sound, damage number | `vfx`, `shake`, `sfx`, `number` cues |
-| 0 | **impact drawing or one white flash, never both** | the game always plays the impact drawing on an ultimate's last hit |
-| 0 to 16 | both bodies frozen, **effects keep moving** | `hitstop` cue, already works like that |
-| 2, 6, 10 | three rings, thin, thinning as they grow | effects step |
-| 4 to 6 | floor breaks, rocks fly in 3 sizes | effects step; slabs only for "ground" heroes |
-| 8 | dust bank, lives 100 | effects step |
-| 16 | spark **shatters** into pieces, the enemy flies off | effects step |
-| 16 to 76 | enemies at 0.2 speed | needs the speed cue |
-| 64 to 124 | light comes back | end of the takeover |
+| -20 to 0 | dark swell behind the hero; the light is low | the W row `stage dark` |
+| -6 | music and room sound drop | comes with `stage dark` |
+| 0 | shake, sound, damage number | the C row with level L4 |
+| 0 | **impact drawing or one white-gold flash, never both** | the word `flash` in the C row's effect field; without it the game shows the drawing |
+| 0 to 16 | both bodies frozen, **effects keep moving** | the C row's freeze field |
+| 0 | blast | V row `blast, <palette>, XL` |
+| 2, 6, 10 | rings, thin, thinning as they grow | V row `shock_floor` |
+| 4 to 6 | floor breaks, rocks fly in 3 sizes | V row `ground_slam`, only for "ground" heroes |
+| 8 | dust or smoke, lives 100 | V row `aftermath_smoke` |
+| 0 to 30 | the enemies fly off | E row `fly` (or `fall`), G rows for how far |
+| 16 to 76 | enemies at 0.2 speed | T row after the hit |
+| 60 to 70 | the real arena snaps back | the end of the `stage dark` row |
 
-If the card's `C` row has freeze 0 (its slow motion does that job), leave out `hitstop` and start the
-enemy's flight at 0.
+If the slow motion before the hit does the freeze's job, write freeze 0 and let the enemies fly at 0.
 
-**A white flash instead of the drawing:** at most 1 in the move, 6 to 10 frames, soft (at most half
-see-through), white-gold, never full-screen red. The flash limiter (it protects players with epilepsy)
-stays as it is; if it refuses a flash, report it. Never change its file.
-
-## Cues to write, L4
-
-| kind | frame | scope | Field |
-|---|---|---|---|
-| `number` | 0 | 1 | - |
-| `hitstop` | 0 | 1 | `tier = &"ultimate"` (16 frames); leave out if the card says freeze 0 |
-| `shake` | 0 | 1 | `tier = &"kill"` (0.75; the `ultimate` one is only 0.4) |
-| `sfx` | 0 | 1 | step 10 adds the name, see [sound](sound.md) |
-| `flash` | - | - | none: it only whitens the enemy and doubles with the impact drawing |
-
-Scope 1 = at every hit. The shake dies out by itself. L1 uses tier `light`, L2 `heavy`, L3 `crit`.
+**The flash** is one fixed, soft, white-gold flash. The flash limiter (it protects players with epilepsy) has the last word
+and stays as it is; if it refuses the flash, report it. Never change its file.
 
 ## Cracks and craters
 

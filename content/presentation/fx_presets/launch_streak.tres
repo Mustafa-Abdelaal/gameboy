@@ -1,0 +1,162 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/ribbon.png" id="ribbon"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_late.tres" id="erode_late"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/heat_flash.tres" id="heat_flash"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/streak.png" id="streak"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+
+[sub_resource type="Resource" id="back"]
+script = ExtResource("ramp")
+kind = 4
+noise = ExtResource("chunky_noise")
+name = &"back"
+texture = ExtResource("ribbon")
+delay = 0
+life = 0.33333
+trail_seconds = 0.33333
+offset = Vector3(0, -0.2, 0)
+size_start = 1.15
+size_end = 1.15
+erode_curve = ExtResource("erode_late")
+erode_rim = 0
+tone_low = &"deep"
+tone_mid = &"deep"
+tone_high = &"body"
+tone_gain = Vector3(0.3, 0.7, 0.7)
+draw_order = -2
+pull = -0.45
+additive = false
+
+[sub_resource type="Resource" id="ribbon"]
+script = ExtResource("ramp")
+kind = 4
+noise = ExtResource("chunky_noise")
+name = &"ribbon"
+texture = ExtResource("ribbon")
+delay = 0.01667
+life = 0.3
+trail_seconds = 0.23333
+offset = Vector3(0, -0.35, 0)
+size_start = 0.6
+size_end = 0.6
+erode_curve = ExtResource("erode_late")
+erode_rim = 0
+heat_curve = ExtResource("heat_flash")
+draw_order = -1
+pull = -0.3
+additive = false
+
+[sub_resource type="Resource" id="side_a"]
+script = ExtResource("ramp")
+kind = 4
+noise = ExtResource("chunky_noise")
+name = &"side_a"
+texture = ExtResource("streak")
+delay = 0
+life = 0.28333
+trail_seconds = 0.33333
+offset = Vector3(0.5, -0.5, 0.1)
+size_start = 0.09
+size_end = 0.09
+erode_curve = ExtResource("erode_late")
+erode_rim = 0
+draw_order = 0
+additive = false
+
+[sub_resource type="Resource" id="side_b"]
+script = ExtResource("ramp")
+kind = 4
+noise = ExtResource("chunky_noise")
+name = &"side_b"
+texture = ExtResource("streak")
+delay = 0.01667
+life = 0.3
+trail_seconds = 0.26667
+offset = Vector3(-0.46, -0.5, -0.12)
+size_start = 0.07
+size_end = 0.07
+erode_curve = ExtResource("erode_late")
+erode_rim = 0
+tone_high = &"body"
+draw_order = 0
+additive = false
+
+[sub_resource type="Resource" id="side_c"]
+script = ExtResource("ramp")
+kind = 4
+noise = ExtResource("chunky_noise")
+name = &"side_c"
+texture = ExtResource("streak")
+delay = 0.03333
+life = 0.23333
+trail_seconds = 0.23333
+offset = Vector3(0.12, -0.85, -0.46)
+size_start = 0.08
+size_end = 0.08
+erode_curve = ExtResource("erode_late")
+erode_rim = 0
+tone_high = &"body"
+draw_order = 0
+additive = false
+
+[sub_resource type="Resource" id="side_d"]
+script = ExtResource("ramp")
+kind = 4
+noise = ExtResource("chunky_noise")
+name = &"side_d"
+texture = ExtResource("streak")
+delay = 0.01667
+life = 0.25
+trail_seconds = 0.3
+offset = Vector3(0.2, -0.2, 0.5)
+size_start = 0.06
+size_end = 0.06
+erode_curve = ExtResource("erode_late")
+erode_rim = 0
+tone_high = &"body"
+draw_order = 0
+additive = false
+
+[sub_resource type="Resource" id="slivers"]
+script = ExtResource("ramp")
+name = &"slivers"
+kind = 3
+texture = ExtResource("streak")
+delay = 0
+life = 0.26667
+size_curve = ExtResource("hold_shrink")
+spark_count = 10
+spark_size = 0.035
+bit_size_min = 0.5
+bit_stretch = 9
+spark_speed = 1.6
+spark_spread_degrees = 14
+spark_gravity = 0
+spark_explosiveness = 0.2
+spark_emit_radius = 0.6
+bit_direction = Vector3(0, -1, 0)
+bit_life_spread = 0.4
+draw_order = 0
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"launch_streak"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("back"), SubResource("ribbon"), SubResource("side_a"), SubResource("side_b"), SubResource("side_c"), SubResource("side_d"), SubResource("slivers")])
+
+[resource]
+script = ExtResource("preset")
+id = &"launch_streak"
+use_for = "Follows a body that is thrown up or far away: a torn ribbon behind it, long thin lines beside it, slivers in the air."
+look = SubResource("the_look")
+place = 4
+lead_frames = 0
+fly_frames = 0

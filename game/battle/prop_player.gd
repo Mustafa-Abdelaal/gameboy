@@ -77,6 +77,14 @@ func is_running(id: int) -> bool:
 	return _live.any(func(p: Prop) -> bool: return p.id == id)
 
 
+## Where thing `id` is now, null while it is not to be seen.
+func spot_of(id: int) -> Variant:
+	for prop in _live:
+		if prop.id == id and prop.line >= 0:
+			return prop.node.global_position
+	return null
+
+
 ## Where the thing is that flies from `actor` to `target` right now, its +Z along the flight, or null: a ready-made
 ## projectile rides on it (FxSchedulePlayer).
 func flying(actor: Node3D, target: Node3D) -> Variant:
@@ -171,6 +179,8 @@ func _spot(prop: Prop, place: StringName, size: float) -> Vector3:
 			return prop.target.global_position + Vector3.UP * config.floor_height
 		&"between_enemies":
 			return (prop.middle if prop.middle.is_finite() else prop.target.global_position) + Vector3.UP * config.floor_height
+		&"above_enemies":
+			return (prop.middle if prop.middle.is_finite() else prop.target.global_position) + Vector3.UP * config.above_enemies_height
 		&"behind_hero":
 			var back := (prop.actor.home_position - prop.target.home_position).normalized()
 			return prop.actor.global_position + prop.actor.path_offset() + back * config.behind_distance + Vector3.UP * config.behind_height

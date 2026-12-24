@@ -41,6 +41,7 @@ varying flat float tone_id;
 varying flat float is_crack;
 varying flat float glows;
 varying flat float stands;
+varying flat float opened;    // 1: the panel has finished unfolding
 varying float order;
 
 vec3 turned(vec3 v, vec3 axis, float angle) {
@@ -64,6 +65,7 @@ void vertex() {
 	glows = UV.y;
 	float t = clamp((unfold - CUSTOM0.w) / comes_in, 0.0, 1.0);
 	stands = t;
+	opened = step(0.999, t);
 	vec3 v = VERTEX;
 
 	if (CUSTOM2.w != 0.0) {
@@ -127,7 +129,8 @@ void vertex() {
 }
 
 void fragment() {
-	if ((one_sided && !FRONT_FACING && burst <= 0.0) || burst >= 1.0) {
+	// A standing panel seen from behind isn't drawn, so a camera outside the arena looks in like into a doll's house.
+	if (((one_sided || opened > 0.5) && !FRONT_FACING && burst <= 0.0) || burst >= 1.0) {
 		discard;
 	}
 	vec3 paper = tones[int(tone_id + 0.5)];

@@ -1,0 +1,186 @@
+[gd_resource type="Resource" script_class="CameraMove" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/camera_key.gd" id="2"]
+
+[sub_resource type="Resource" id="key_0"]
+script = ExtResource("2")
+frame = 0
+anchor = 0
+look_at = 0
+back = -1.001
+side = 0.364
+height = 0.02
+look_height = 0.02
+look_share = 0.0
+roll_degrees = 0.0
+fov = 14.0
+path = 0
+ease = 0
+size_from = 1
+from_head = true
+
+[sub_resource type="Resource" id="key_1"]
+script = ExtResource("2")
+frame = 80
+anchor = 0
+look_at = 0
+back = -1.001
+side = 0.364
+height = 0.02
+look_height = 0.02
+look_share = 0.0
+roll_degrees = 0.0
+fov = 14.0
+path = 0
+ease = 0
+size_from = 1
+from_head = true
+
+[sub_resource type="Resource" id="key_2"]
+script = ExtResource("2")
+frame = 136
+anchor = 0
+look_at = 0
+back = -1.717
+side = 2.046
+height = 0.8
+look_height = -0.5
+look_share = 0.0
+roll_degrees = 0.0
+fov = 51.0
+path = 1
+ease = 3
+size_from = 1
+screen_place = Vector2(-0.36, 0)
+from_head = true
+
+[sub_resource type="Resource" id="key_3"]
+script = ExtResource("2")
+frame = 208
+anchor = 0
+look_at = 0
+back = 0.299
+side = 3.415
+height = 2.6
+look_height = -0.6
+look_share = 0.0
+roll_degrees = 0.0
+fov = 51.0
+path = 1
+ease = 3
+size_from = 1
+screen_place = Vector2(-0.36, 0.36)
+from_head = true
+
+[sub_resource type="Resource" id="key_4"]
+script = ExtResource("2")
+frame = 244
+anchor = 0
+look_at = 0
+back = -6.723
+side = 1.552
+height = -4.3
+look_height = -0.35
+look_share = 0.0
+roll_degrees = 0.0
+fov = 22.0
+path = 1
+ease = 5
+size_from = 1
+screen_place = Vector2(-0.36, 0)
+from_head = true
+
+[sub_resource type="Resource" id="key_5"]
+script = ExtResource("2")
+frame = 294
+anchor = 0
+look_at = 0
+back = -6.723
+side = 1.552
+height = -4.3
+look_height = -0.35
+look_share = 0.0
+roll_degrees = 0.0
+fov = 22.0
+path = 0
+ease = 0
+size_from = 1
+screen_place = Vector2(-0.36, 0)
+from_head = true
+
+[sub_resource type="Resource" id="key_6"]
+script = ExtResource("2")
+frame = 294
+anchor = 3
+look_at = 3
+back = 2.953
+side = 8.114
+height = 4.8
+look_height = 2.6
+look_share = 0.0
+roll_degrees = 0.0
+fov = 51.0
+path = 0
+ease = 0
+size_from = 2
+screen_place = Vector2(0.36, 0)
+
+[sub_resource type="Resource" id="key_7"]
+script = ExtResource("2")
+frame = 386
+anchor = 3
+look_at = 3
+back = 2.953
+side = 8.114
+height = 4.8
+look_height = 2.6
+look_share = 0.0
+roll_degrees = 0.0
+fov = 51.0
+path = 0
+ease = 0
+size_from = 2
+screen_place = Vector2(0.36, 0)
+
+[sub_resource type="Resource" id="key_8"]
+script = ExtResource("2")
+frame = 386
+anchor = 3
+look_at = 3
+back = 1.764
+side = 3.056
+height = 1.7
+look_height = 1.2
+look_share = 0.0
+roll_degrees = 0.0
+fov = 51.0
+path = 0
+ease = 0
+size_from = 2
+follow = &"body"
+
+[sub_resource type="Resource" id="key_9"]
+script = ExtResource("2")
+frame = 424
+anchor = 3
+look_at = 3
+back = 1.764
+side = 3.056
+height = 1.7
+look_height = 1.2
+look_share = 0.0
+roll_degrees = 0.0
+fov = 51.0
+path = 0
+ease = 0
+size_from = 2
+follow = &"body"
+
+[resource]
+script = ExtResource("1")
+fps = 60
+keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4"), SubResource("key_5"), SubResource("key_6"), SubResource("key_7"), SubResource("key_8"), SubResource("key_9")])
+return_shot = &"idle"
+holds_camera = true
+heroes_only = true

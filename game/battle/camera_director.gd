@@ -82,6 +82,9 @@ var _move_focus: Combatant
 var _move_facing := Vector3.RIGHT
 ## The shot asked for while a holds_camera move was running (empty = none); the latest one wins.
 var _waiting := Callable()
+## (name) -> Vector3 of the thing a `prop` cue shows, or null when it is not on the stage. Set by the CuePlayer.
+var thing_spot := Callable()
+var _followed := {}  # the last place of each thing a key of this move followed
 # A recorded camera track playing (play_track): the camera follows a clip frame by frame.
 var _track: CameraTrack
 var _track_frame := Transform3D.IDENTITY  # the hero model's transform when the track began
@@ -425,7 +428,7 @@ func _advance_move(delta: float) -> void:
 	var was := _move_age
 	_move_age += delta
 	for i in _move.keys.size():
-		if _move.keys[i].from_head:
+		if _move.keys[i].from_head or _move.keys[i].follow != &"":
 			_resolve_key(_move.keys[i], i)
 	var before := _base
 	_base = CameraMove.sample(_move.keys, _move_poses, _move_pivots, _move_start, _move_age, _move.fps)
@@ -712,6 +715,7 @@ func play_move(move: CameraMove, actor: Combatant, action: BattleEvent = null, f
 		pivots.append(Vector3.ZERO)
 	_move_poses = poses
 	_move_pivots = pivots
+	_followed.clear()
 	for i in move.keys.size():
 		_resolve_key(move.keys[i], i)
 	_move_start = _base.copy()
@@ -738,8 +742,39 @@ func _resolve_key(key: CameraKey, i: int) -> void:
 	if key.from_head:
 		anchor_point = _head_point(key.anchor, anchor_point, size)
 		look_point = _head_point(key.look_at, look_point, size)
+	elif key.follow != &"" and not key.follow_look_only:
+		look_point = _followed_point(key.follow, key.look_at, look_point)
+		anchor_point = _followed_point(key.follow, key.anchor, anchor_point)
 	_move_poses[i] = key.pose_for(anchor_point, look_point, key_facing, size)
+	if key.follow_look_only:  # the camera keeps its place and only turns
+		var aim := _followed_point(key.follow, key.look_at, look_point) + Vector3.UP * key.look_height * size
+		_move_poses[i].look = CameraKey.placed(_move_poses[i].position, aim, key.screen_place, key.fov)
 	_move_pivots[i] = anchor_point
+
+
+## Where what a key follows is now: a body, a part of it, or a thing of a `prop` cue. A thing that is not on the
+## stage yet leaves `point` as it is, one that is gone stays where it was last, so the picture never jumps back.
+func _followed_point(what: StringName, kind: CameraKey.Anchor, point: Vector3) -> Vector3:
+	if not CameraKey.FOLLOW_PARTS.has(what):
+		var spot: Variant = thing_spot.call(what) if thing_spot.is_valid() else null
+		if spot != null:
+			_followed[what] = spot
+		return _followed.get(what, point)
+	var units: Array[Combatant] = []
+	match kind:
+		CameraKey.Anchor.ACTOR:
+			units = [_move_actor]
+		CameraKey.Anchor.TARGET:
+			units = [_move_focus if _move_focus != null or _move_action == null or _move_action.targets.is_empty() else _move_action.targets[0]]
+		CameraKey.Anchor.TARGETS_CENTRE, CameraKey.Anchor.ENEMIES_CENTRE:
+			units.assign(_move_action.targets if _move_action != null else [])
+	units = units.filter(func(unit: Combatant) -> bool: return unit != null and views.has(unit.key) and views[unit.key].has_method("follow_point"))
+	if units.is_empty():
+		return point
+	var sum := Vector3.ZERO
+	for unit in units:
+		sum += views[unit.key].follow_point(what) / units.size()
+	return sum
 
 
 ## The head of the unit an ACTOR or TARGET anchor names; other anchors keep `point`.

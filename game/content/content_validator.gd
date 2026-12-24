@@ -344,7 +344,7 @@ static func _check_lighting(c: LightingPreset, problems: PackedStringArray) -> v
 	var label := _label(c)
 	if c.id.is_empty():
 		problems.append("%s: needs an id" % label)
-	for field in [&"ambient_energy", &"sky_energy", &"key_energy", &"rim_energy", &"rim_specular", &"exposure",
+	for field in [&"ambient_energy", &"sky_energy", &"key_energy", &"rim_energy", &"rim_specular", &"rim_on_surfaces", &"exposure",
 			&"saturation", &"glow_intensity", &"glow_strength", &"glow_bloom", &"glow_hdr_threshold", &"floor_glow",
 			&"blend_in_seconds", &"blend_out_seconds"]:
 		var value: float = c.get(field)
@@ -366,6 +366,13 @@ static func _check_takeover(c: UltimateTakeover, problems: PackedStringArray) ->
 	for field in [&"spot_energy", &"beam_top_radius", &"land_delay", &"wipe_edge_width"]:
 		if not c.get(field) >= 0.0:
 			problems.append("%s: %s must be 0 or more" % [label, field])
+	for lamp in ["front_light", "back_light"]:
+		var energy: float = c.get(lamp + "_energy")
+		if not energy >= 0.0:
+			problems.append("%s: %s_energy must be 0 or more" % [label, lamp])
+		var at: Vector3 = c.get(lamp + "_at")
+		if energy > 0.0 and Vector2(at.x, at.z).is_zero_approx():
+			problems.append("%s: %s_at must stand in front of, behind or beside her" % [label, lamp])
 	if not (c.pool_soft_start >= 0.0 and c.pool_soft_start < 1.0):
 		problems.append("%s: pool_soft_start must be 0 or more and below 1" % label)
 	if not (c.beam_top_strength >= 0.0 and c.beam_top_strength <= 1.0):

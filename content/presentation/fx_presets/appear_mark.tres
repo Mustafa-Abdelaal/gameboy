@@ -1,0 +1,136 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/ink_sliver.png" id="ink_sliver"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/pop_hold.tres" id="pop_hold"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/open_up.tres" id="open_up"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_mid.tres" id="erode_mid"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/heat_flash.tres" id="heat_flash"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/streak.png" id="streak"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/thin_away.tres" id="thin_away"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/puff_4x4.png" id="puff_4x4"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/smoke_life.tres" id="smoke_life"]
+
+[sub_resource type="Resource" id="ink"]
+script = ExtResource("ramp")
+kind = 0
+noise = ExtResource("chunky_noise")
+name = &"ink"
+texture = ExtResource("ink_sliver")
+delay = 0
+life = 0.16667
+offset = Vector3(0, 0.92, 0)
+size_start = 1.85
+size_end = 2
+size_curve = ExtResource("pop_hold")
+stretch = Vector2(0.75, 1)
+width_curve = ExtResource("open_up")
+erode_curve = ExtResource("erode_mid")
+erode_by_order = 0.9
+erode_rim = 0
+heat_curve = ExtResource("heat_flash")
+tone_mid = &"deep"
+tone_gain = Vector3(0.3, 1, 1)
+draw_order = -1
+pull = -0.25
+additive = false
+
+[sub_resource type="Resource" id="skid"]
+script = ExtResource("ramp")
+name = &"skid"
+kind = 1
+texture = ExtResource("streak")
+delay = 0.01667
+life = 0.16667
+offset = Vector3(0, 0.03, -0.6)
+rotation_degrees = Vector3(90, 0, 0)
+size_start = 1.9
+size_end = 1.2
+stretch = Vector2(0.07, 1)
+width_curve = ExtResource("thin_away")
+tone_low = &"body"
+draw_order = 0
+additive = false
+
+[sub_resource type="Resource" id="shreds"]
+script = ExtResource("ramp")
+name = &"shreds"
+kind = 3
+texture = ExtResource("streak")
+delay = 0
+life = 0.18333
+offset = Vector3(0, 0.9, -0.2)
+size_curve = ExtResource("hold_shrink")
+spark_count = 8
+spark_size = 0.035
+bit_size_min = 0.5
+bit_stretch = 9
+spark_speed = 3.4
+spark_speed_min_share = 0.3
+spark_spread_degrees = 9
+spark_gravity = 0
+spark_damping_min_share = 1.5
+spark_damping_max_share = 2.5
+spark_emit_radius = 0.6
+bit_direction = Vector3(0, 0, 1)
+tone_low = &"deep"
+tone_high = &"body"
+draw_order = 1
+additive = false
+
+[sub_resource type="Resource" id="kick"]
+script = ExtResource("ramp")
+name = &"kick"
+kind = 3
+texture = ExtResource("puff_4x4")
+noise = ExtResource("chunky_noise")
+flipbook = Vector2i(4, 4)
+delay = 0.03333
+life = 0.3
+offset = Vector3(0, 0.1, 0.15)
+size_curve = ExtResource("smoke_life")
+spark_count = 6
+spark_size = 0.24
+bit_size_min = 0.45
+spark_speed = 2.6
+spark_speed_min_share = 0.25
+spark_emit_radius = 0.28
+spark_spread_degrees = 75
+spark_gravity = -0.3
+spark_damping_min_share = 1.6
+spark_damping_max_share = 2.6
+bit_direction = Vector3(0, 0.3, 1)
+random_roll = true
+bit_life_spread = 0.3
+tone_low = &"rock"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+tone_gain = Vector3(3, 0.6, 1)
+erode_curve = ExtResource("erode_mid")
+erode_rim = 0
+floor_fade = 0.1
+draw_order = -1
+pull = 0.05
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"appear_mark"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("ink"), SubResource("skid"), SubResource("shreds"), SubResource("kick")])
+
+[resource]
+script = ExtResource("preset")
+id = &"appear_mark"
+use_for = "The spot a hero comes back at: the same stroke of ink bursts open, a line on the floor, a kick of dust."
+look = SubResource("the_look")
+place = 5
+lead_frames = 0
+fly_frames = 0
+stays = true

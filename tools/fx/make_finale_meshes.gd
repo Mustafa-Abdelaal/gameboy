@@ -348,9 +348,7 @@ func _pages() -> void:
 		var a := TAU * i * 0.381966 + 0.7
 		_scrap(LEAF, Vector3(cos(a), 0, sin(a)) * _rng.randf_range(1.5, 8.0) + UP * _rng.randf_range(0.6, 6.0), _rng.randf_range(0.8, 2.2), _rng.randf_range(0.0, 0.05), _rng.randf_range(0.6, 0.98))
 		var s: float = [0.17, 0.11, 0.075][i % 3]
-		_flat([PackedVector2Array([Vector2(0, -s), Vector2(s * 0.42, -s * 0.25), Vector2(s * 0.34, s * 0.5), Vector2(0, s), Vector2(-s * 0.34, s * 0.5), Vector2(-s * 0.42, -s * 0.25)])], PETAL, 0.0)
-		for side: float in [-0.003, 0.003]:
-			_flat([PackedVector2Array([Vector2(0, -s * 0.8), Vector2(s * 0.1, 0.0), Vector2(0, s * 0.7), Vector2(-s * 0.1, 0.0)])], PETAL_CORE, side)
+		_flat(_petal(s), PETAL, 0.0)
 	for i in 72:
 		var a := TAU * i * 0.381966 + 1.9
 		_scrap(SHARD, Vector3(cos(a), 0, sin(a)) * _rng.randf_range(4.0, 11.0) + UP * _rng.randf_range(0.3, 4.5), _rng.randf_range(1.0, 3.0), 0.0, _rng.randf_range(0.35, 0.7))
@@ -379,6 +377,19 @@ func _pages() -> void:
 			var s: float = [0.075, 0.055, 0.04][i % 3]
 			_flat([PackedVector2Array([Vector2(-s, -s * 0.55), Vector2(s, -s * 0.55), Vector2(s, s * 0.55), Vector2(-s, s * 0.55)])], CONFETTI if i % 3 else CONFETTI_PALE, 0.0)
 	_save_loose("finale_pages_snow")
+
+
+## One petal of a blossom: a narrow foot, wide near the top, one notch between two round lobes. In strips from foot to
+## top, so the shader can curl it.
+func _petal(s: float) -> Array:
+	var out := []
+	var ys: Array[float] = [-1.0, -0.7, -0.3, 0.15, 0.5, 0.72]
+	var wide: Array[float] = [0.05, 0.24, 0.48, 0.64, 0.66, 0.58]
+	for i in ys.size() - 1:
+		out.append(PackedVector2Array([Vector2(-wide[i], ys[i]) * s, Vector2(wide[i], ys[i]) * s, Vector2(wide[i + 1], ys[i + 1]) * s, Vector2(-wide[i + 1], ys[i + 1]) * s]))
+	for side: float in [-1.0, 1.0]:
+		out.append(PackedVector2Array([Vector2(0, 0.72) * s, Vector2(side * 0.58, 0.72) * s, Vector2(side * 0.45, 0.92) * s, Vector2(side * 0.27, 1.0) * s, Vector2(side * 0.1, 0.92) * s]))
+	return out
 
 
 ## A page as strips, so the shader can bend it.

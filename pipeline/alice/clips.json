@@ -35,6 +35,19 @@
       "source_animation": "Adv_Ani_Idle_Show_01",
       "source_file": "pipeline/gintoki/work/sword_src/saber/anim.glb"
     },
+    "Shared_flame_reaver_Ani_Skill04_Loop": {
+      "imported": "2026-12-24",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill04_Loop",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/flame_reaver__Ani_Skill04_Loop.glb\" --name Shared_flame_reaver_Ani_Skill04_Loop --library imported --anim Ani_Skill04_Loop --fingers --fit-body",
+      "source_animation": "Ani_Skill04_Loop",
+      "source_file": "pipeline/alice/work/shared/flame_reaver__Ani_Skill04_Loop.glb"
+    },
     "Shared_flame_reaver_Ani_Skill05_Pre": {
       "imported": "2026-12-24",
       "library": "imported",
@@ -45,6 +58,58 @@
       "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/flame_reaver__Ani_Skill05_Pre.glb\" --name Shared_flame_reaver_Ani_Skill05_Pre --fingers --fit-body",
       "source_animation": "Ani_Skill05_Pre",
       "source_file": "pipeline/alice/work/shared/flame_reaver__Ani_Skill05_Pre.glb"
+    },
+    "Shared_flame_reaver_Ani_Skill08": {
+      "imported": "2026-12-24",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill08",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/flame_reaver__Ani_Skill08.glb\" --name Shared_flame_reaver_Ani_Skill08 --library imported --anim Ani_Skill08 --fingers --fit-body",
+      "source_animation": "Ani_Skill08",
+      "source_file": "pipeline/alice/work/shared/flame_reaver__Ani_Skill08.glb"
+    },
+    "Shared_flame_reaver_Ani_StandBy": {
+      "imported": "2026-12-24",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_StandBy",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/flame_reaver__Ani_StandBy.glb\" --name Shared_flame_reaver_Ani_StandBy --library imported --anim Ani_StandBy --fingers --fit-body",
+      "source_animation": "Ani_StandBy",
+      "source_file": "pipeline/alice/work/shared/flame_reaver__Ani_StandBy.glb"
+    },
+    "Shared_gilgamesh_Ani_Skill03": {
+      "imported": "2026-12-24",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill03",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/gilgamesh__Ani_Skill03.glb\" --name Shared_gilgamesh_Ani_Skill03 --library imported --anim Ani_Skill03 --fingers --fit-body",
+      "source_animation": "Ani_Skill03",
+      "source_file": "pipeline/alice/work/shared/gilgamesh__Ani_Skill03.glb"
+    },
+    "Shared_gilgamesh_Ani_Skill03_Ready": {
+      "imported": "2026-12-24",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill03_Ready",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh alice \"pipeline/alice/work/shared/gilgamesh__Ani_Skill03_Ready.glb\" --name Shared_gilgamesh_Ani_Skill03_Ready --library imported --anim Ani_Skill03_Ready --fingers --fit-body",
+      "source_animation": "Ani_Skill03_Ready",
+      "source_file": "pipeline/alice/work/shared/gilgamesh__Ani_Skill03_Ready.glb"
     },
     "Shared_stock_spell_cast": {
       "imported": "2026-12-18",

@@ -1,59 +1,83 @@
 # What goes wrong, and the fix
 
-Opened when a check fails or a picture looks broken. One fix per try. No row fits: stop and report.
+Opened by step 5. Change the **card** (or the clip), then `card`, `wire`, `watch`. No row fits: stop and report.
+"Report" = the card's writer or a stronger model must decide.
 
-## Camera and timing
+## The commands
 
 | You see | Fix |
 |---|---|
-| face shot shows the chest or the air | FACE and EYES need `from_head: true`, height 0, look_height 0 |
-| hero leaves the picture while rising | that shot has no `from_head`; if the card says he floats, report it |
-| hero seen from behind when the card says front | `angle` = 180 - yaw was not done |
-| hero right, enemies left | angle below 0 or above 180: correct it |
-| camera under the floor | `height` below 0.1 without `from_head`; copy it from the shot list |
-| a jump where the card says `runs on` | start values must equal the end values of the shot before |
-| cut looks like a hiccup | the two shots are less than two sizes apart: report, the card must change |
-| camera and body both rush | report it; the card's writer decides |
-| old camera still plays | the skin's `timelines` line or the rig's `moves` line is missing |
-| warning "unknown cue" | spelling of `kind` in the timeline |
-| hit lands late or early | `contact_frame` must be the first card frame without its minus |
-| pop at a clip change | the join list in `.claude/skills/animate-moves/references/joining.md` |
+| `there is no card` | the file is not in `pipeline/<id>/forms/`, or has no `KIND: ultimate` line |
+| `card` prints FAIL | the line itself says the fix |
+| `NOTE GREY VERSION` | the clip is not saved: step 2, then `wire` again |
+| `watch` was too slow and gave up | another heavy program was running; wait for it, try once more, then report |
+| Godot crashes at the start | run the same command once more |
+
+## Camera
+
+| You see | Fix |
+|---|---|
+| hero or enemies not where the card says | is the place in the S row right? Then `size=` smaller (camera further away), or another yaw: report which |
+| "she is big enough" says no | `size=` as the fix line says. PAST_ENEMIES: also her place in the `G` rows (7 m forward, 3.4 m high) |
+| hands or feet cut off | `size=` 15% smaller |
+| hero leaves the picture while rising | add `from_head` or `follow` after the camera move |
+| hero and enemies on the wrong sides | yaw must be 0 to 180 |
+| a jump inside a shot | that shot says `runs on` with `still`: needs `travel`, or it must be a `cut` |
+| cut looks like a hiccup | the two shots are too alike: report |
+| camera and body both rush | report |
+| old camera still plays | `wire` was not run, or it printed FAIL |
+
+## Body and face
+
+| You see | Fix |
+|---|---|
+| a standing pose hanging in the air | [floating](floating.md) |
+| hand or sleeve before the face | lower the upper arms in the hand recipe, `try` and `keep` again |
+| pop when the clip changes | the join list in `.claude/skills/animate-moves/references/joining.md` |
+| she just appears on the floor | let the shot before end later, so the last 20 frames of the fall are seen |
+| clip and card drift apart | the clip is not as long as the BODY card says: `try` prints both lengths |
+
+## Light on her
+
+| You see | Fix |
+|---|---|
+| face burnt out, smile and eyes can't be read | `front_light_energy` lower in `content/presentation/<id>_ultimate_takeover.tres` |
+| face too dark | the same number higher |
+| skin or hair turns orange or red | in `content/lighting/<id>_ultimate.tres`: `rim_on_surfaces = 0` and `key_color` nearly white; `back_light_energy = 0` in the takeover file |
+| no bright edge on hair and outline | `rim_energy` higher in `content/lighting/<id>_ultimate.tres` |
 
 ## Impact
 
 | You see | Fix |
 |---|---|
-| no weight | `hitstop` cue missing, or the card's freeze is 0 on purpose |
-| effects stand still in the freeze | report it: effects must run on their own clock |
-| same shake as a normal hit | tier `kill` on the `shake` cue |
-| shake keeps going into the calm shot | more than one `shake` cue: keep the one at 0 |
-| drawing and white flash together | remove the flash; the card may have only one |
-| enemy does not react within 4 frames | the `number` cue must be at 0, scope 1 |
+| no flash | the C row's effect field needs the word `flash`. It is there: the eye safety refused it. Report |
+| drawing and flash together | the C row names both: one of them |
+| enemies do not react | the E row at frame 0 needs `fly`, `fall`, `stagger` or `brace` |
+| enemies lie there at the end | the last E row must be `recover` |
+| too many flashes | fewer or smaller V rows within one second |
 
-## Effects
-
-| You see | Fix |
-|---|---|
-| grows in slowly | shelf effects start full size; an own scene must start at 70% or more |
-| only fades away | it must break into pieces: report the scene's name |
-| white mush | one shelf `size` smaller; still white: report. Never change colours |
-| hides the hero for over 6 frames | one `size` smaller, or `at` later |
-| square edges | report the effect's name |
-| everything starts together | the layers need 3 start times: 0, 2 to 4, 6 or later. Use the card's frames |
-| everything ends together | 3 end times: lines first, then dust, then embers |
-| more than two colours | wrong `palette`: use the card's |
-| ring is a thick disc, smoke is soft and round | report the effect's name |
-| effect hangs in the air | `attach` 2 or 6 for floor effects, height offset 0 |
-| pieces vanish in one frame | `seconds` too short: use the card's |
-
-## Surroundings and sound
+## Props, sets, effects
 
 | You see | Fix |
 |---|---|
-| arena still there behind the new world | `hide_arena = true` |
-| arena never comes back | an own scene lasts longer than the card says |
-| damage gone in the next shot | smoke and cracks must live until `game idle` starts |
-| arena cracked after the move | only "ground" heroes keep damage, and only until the camera goes home |
-| bars and buttons over the picture | `takeover` cue missing |
-| sound early or late | subtract the file's quiet lead-in from the cue's frame |
-| echo | two cues for one sound |
+| prop hides her | smaller while in her hands; let it grow after it flew off (`fly`, then `hover above_enemies`) |
+| prop jumps between two rows | the size at the end of one row must be the size at the start of the next |
+| prop or set stays behind | its last row needs an end: `fade`, `burst`, or the last state with `a>b` |
+| real arena seen behind the set, or missing at the end | the `stage dark` row must end on the frame the arena is back |
+| plain back of a wall, wrong side of a thing | report the picture |
+| smoke hides the hit or the shatter | `aftermath_smoke` starts at 40 or later, size `S`, palette `light` |
+| thrown enemies not seen | the wide shot after the hit must start while they fly: frame 14 or so |
+| it was there, but too fast to notice | more frames for it: "Time to see" in [speed](speed.md) |
+| strong red | a red thing fills the screen: a wider shot for it (FAR_SIDE), or a smaller P row |
+| "can be seen" says no | too small: a closer shot at that time. Outside: another place in the P row, or `size=` smaller |
+| effect hides the hero for over 6 frames | one size smaller (`XL L M S`), or a later start |
+| white mush | one size smaller; still white: report. Never change colours |
+| everything starts together | three start times: 0, 2 to 4, 6 or later |
+| more than two colours | another palette word in the V row; `card` accepts `light`, `fire`, `crimson` and more |
+
+## Sound
+
+| You see | Fix |
+|---|---|
+| early or late | move the N row; a file with a quiet start must start earlier ([sound](sound.md)) |
+| echo | two N rows for one moment, or an N row at 0 next to a sound in the C row |

@@ -14,6 +14,8 @@ const SCENES := "res://content/presentation/props"
 @export var right_finger_bones: Array[StringName] = []
 @export var left_hand_bones: Array[StringName] = []
 @export var left_finger_bones: Array[StringName] = []
+## The bone of the hips, for a camera that follows them (CameraKey.follow).
+@export var hip_bones: Array[StringName] = []
 ## How far from the hand bone, along the fingers, a held thing's middle is: metres, plus this share of its size.
 @export var hand_reach: float
 @export var hand_size_share: float
@@ -22,6 +24,8 @@ const SCENES := "res://content/presentation/props"
 @export_group("Places")
 ## above_target: metres over the top of the target's head.
 @export var above_height: float
+## above_enemies: metres over the floor in the middle of all the enemies of the move.
+@export var above_enemies_height: float
 ## around_target: this share of the target's height.
 @export var around_share: float
 ## floor: metres above the ground.
@@ -71,10 +75,10 @@ static func scene_path(prop: StringName, owner: StringName, dir := SCENES) -> St
 ## Errors, one sentence each.
 func validate() -> PackedStringArray:
 	var out := PackedStringArray()
-	for bones in [right_hand_bones, right_finger_bones, left_hand_bones, left_finger_bones]:
+	for bones in [right_hand_bones, right_finger_bones, left_hand_bones, left_finger_bones, hip_bones]:
 		if bones.is_empty():
-			out.append("prop cues: each hand needs its hand bones and finger bones")
-	if hand_reach < 0.0 or hand_size_share < 0.0 or between_push < 0.0 or above_height < 0.0 or floor_height < 0.0 or behind_distance < 0.0 or behind_height < 0.0:
+			out.append("prop cues: each hand needs its hand bones and finger bones, and hip_bones a name")
+	if hand_reach < 0.0 or hand_size_share < 0.0 or between_push < 0.0 or above_height < 0.0 or floor_height < 0.0 or behind_distance < 0.0 or behind_height < 0.0 or above_enemies_height < 0.0:
 		out.append("prop cues: the distances from hands, floor and bodies must not be negative")
 	if around_share <= 0.0 or around_share > 1.0:
 		out.append("prop cues: around_share must be above 0 and at most 1")

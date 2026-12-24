@@ -1,23 +1,22 @@
 # Sound and silence
 
-Opened by step 10. Frames are 60 a second; 0 = the hit.
+For filling `N` rows: `N | -142 | sound name | what it is`. Frames are 60 a second; 0 = the hit.
 
-| Sound | Start | Cue |
+| Sound | Start | On the card |
 |---|---|---|
-| world goes quiet as the stage darkens | first frame | nothing to write: the `takeover` cue lowers the music. No takeover: `duck`, `name = &"on"` |
-| short hum or shimmer | with the light change | `sfx` |
-| shout or line | first 3 frames of the big body move, never after the hit | `sfx` |
-| finger snap, stamp, click | on that exact frame | `sfx` |
-| rising sound | ends 8 before 0 | `sfx` |
+| world goes quiet as the stage darkens | first frame | nothing to write: it comes with `stage dark` |
+| short hum or shimmer | with the light change | N row |
+| shout or line | first 3 frames of the big body move, never after the hit | N row |
+| finger snap, stamp, click | on that exact frame | N row |
+| rising sound | ends 8 before 0 | N row |
 | **silence** | -8 to 0: nothing new starts | - |
-| swing or fall | its loudest point lands at the fastest moment: start 5 to 7 before it (light), 14 to 16 (heavy) | `sfx` |
-| **impact** | 0; loudest in the first frame, no quiet lead-in | `sfx` |
-| rubble, glass, paper | 6 to 10 | `sfx` |
+| swing or fall | its loudest point lands at the fastest moment: start 5 to 7 before it (light), 14 to 16 (heavy) | N row |
+| **impact** | 0; loudest in the first frame, no quiet lead-in | N row |
+| rubble, glass, paper | 6 to 10 | N row |
 | long tail | from the impact file, 60 or more | - |
-| world comes back | with the light | by itself after a takeover; else `duck`, `name = &"off"` |
+| world comes back | with the light | by itself |
 
 - Allowed error: 2 frames early, 7 frames late. The player hears early sound sooner than late sound.
-- Every `duck` `on` has an `off`.
 - One impact sound at 0, not three that start together. Layers belong inside one mixed file.
 - Slow motion never slows sound.
 
@@ -25,19 +24,9 @@ Opened by step 10. Frames are 60 a second; 0 = the hit.
 
 1. Names the game knows are in `content/audio/audio.tres`. Only those work in `name`:
    `grep -o '&"[a-z0-9_]*"' content/audio/audio.tres | sort -u`
-2. The sound on the card has a B row with the name. The name is not in that list: stop, report the wish.
-3. How long is the lead-in of a file? From the repo root:
-   `python3 -I docs/research/animation/results/D06-scripts/sound_shape.py <file.wav>`
-4. After wiring: `python3 -I docs/research/animation/results/F05-scripts/sync_check.py <id>_ultimate`
+2. The name is not in that list: `card` says FAIL. Report the wish; never put in another sound.
+3. How long is the quiet start of a file? From the repo root:
+   `python3 -I docs/research/animation/results/D06-scripts/sound_shape.py <file.wav>`. Start the N row that much earlier.
 
-A cue looks like this (see [wiring](wiring.md) for the rest):
-
-```
-kind = &"sfx"
-frame = 0
-scope = 1
-name = &"ult_hit"
-```
-
-Without a `name`, `sfx` plays the skin's `move_hit_sounds` line, and a `swing` cue plays `move_swing_sounds`.
-Write only one of the two for the same moment: two copies sound like an echo.
+The N row at frame 0 is the hit sound. Without one the words in the C row's sound field choose it.
+Two N rows for the same moment sound like an echo, unless they are meant as layers (a stamp, and glass 6 frames later).

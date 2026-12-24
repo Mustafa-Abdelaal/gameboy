@@ -25,6 +25,9 @@ extends Resource
 @export var rim_color: Color = Color(0.5, 0.8, 0.9)  # tune-ok
 @export_range(0.0, 4.0, 0.01) var rim_energy: float = 0.0  # tune-ok
 @export var rim_angle_degrees: Vector2 = Vector2(-25, 160)  # tune-ok
+## How much of the rim light also falls on whole surfaces (bodies, floor). 1 = all of it. 0 = it only draws the bright
+## edge line round the fighters, so a coloured rim never stains the skin.
+@export_range(0.0, 1.0, 0.01) var rim_on_surfaces: float = 1.0  # tune-ok
 ## Shine of the rim light. 0 = none, so the floor gets no white streak.
 @export_range(0.0, 1.0, 0.01) var rim_specular: float = 0.0  # tune-ok
 
@@ -58,7 +61,7 @@ extends Resource
 ## The fields that blend: name and kind. Everything but `id` and the two blend times.
 const BLENDED: Array[StringName] = [
 	&"ambient_color", &"ambient_energy", &"sky_energy", &"key_color", &"key_energy", &"key_angle_degrees",
-	&"rim_color", &"rim_energy", &"rim_angle_degrees", &"rim_specular", &"exposure", &"agx_white",
+	&"rim_color", &"rim_energy", &"rim_angle_degrees", &"rim_specular", &"rim_on_surfaces", &"exposure", &"agx_white",
 	&"agx_contrast", &"saturation", &"glow_intensity", &"glow_strength", &"glow_bloom",
 	&"glow_hdr_threshold", &"floor_glow",
 ]

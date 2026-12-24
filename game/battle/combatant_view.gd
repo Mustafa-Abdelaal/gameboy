@@ -997,9 +997,32 @@ func _process(delta: float) -> void:
 
 ## Where the head bone is now (world), or `fallback` when there is none.
 func head_position(fallback: Vector3) -> Vector3:
-	if _skeleton == null or _head_bone < 0 or not _skeleton.is_inside_tree():
-		return fallback
-	return _skeleton.global_transform * _skeleton.get_bone_global_pose(_head_bone).origin
+	var bone := _head_bone if _head_bone >= 0 or _head_look == null else _head_look.bone  # a skin without a toon preset
+	if _skeleton == null or bone < 0 or not _skeleton.is_inside_tree():
+		return fallback + _path_offset
+	return _skeleton.global_transform * _skeleton.get_bone_global_pose(bone).origin
+
+
+## Where a camera key that follows this body looks (CameraKey.FOLLOW_PARTS): "body" = its feet, wherever a path has
+## taken it, or one of its bones. A model without that bone gives the feet.
+func follow_point(part: StringName) -> Vector3:
+	var feet := global_position + _path_offset
+	var bones: Array[StringName] = []
+	if _config != null and _config.prop_cues != null:
+		match part:
+			&"R_hand":
+				bones = _config.prop_cues.right_hand_bones
+			&"L_hand":
+				bones = _config.prop_cues.left_hand_bones
+			&"hips":
+				bones = _config.prop_cues.hip_bones
+	if _skeleton == null or not _skeleton.is_inside_tree():
+		return feet
+	for bone in bones:
+		var index := _skeleton.find_bone(bone)
+		if index >= 0:
+			return _skeleton.global_transform * _skeleton.get_bone_global_pose(index).origin
+	return feet
 
 
 ## The way the face looks (world): the head bone's forward, else the model's.

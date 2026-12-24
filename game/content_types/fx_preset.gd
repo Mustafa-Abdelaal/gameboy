@@ -6,14 +6,18 @@ extends Resource
 
 const DIR := "res://content/presentation/fx_presets"
 
-## TARGET_CHEST and TARGET_FEET are on the enemy hit, ACTOR_FEET and ACTOR_HAND on the attacker.
-enum Place { TARGET_CHEST, TARGET_FEET, ACTOR_FEET, ACTOR_HAND }
+## TARGET_CHEST and TARGET_FEET are on the enemy hit, ACTOR_FEET and ACTOR_HAND on the attacker. The feet and the chest are
+## where the fighter STANDS; the next three are where the body really is (it may run, fly or lie): TARGET_BODY its chest,
+## ACTOR_GROUND the floor under the attacker's hips, ACTOR_BLADE the weapon in the attacker's hand (for BLADE layers).
+enum Place { TARGET_CHEST, TARGET_FEET, ACTOR_FEET, ACTOR_HAND, TARGET_BODY, ACTOR_GROUND, ACTOR_BLADE }
 
 @export var id: StringName
 ## What it is for, in one line (whoever picks reads only this).
 @export var use_for: String
 @export var look: SceneFxLook
 @export var place: Place = Place.TARGET_CHEST
+## On: it stays where it appeared and does not follow the body (a cut hangs in the air where it was drawn).
+@export var stays: bool = false
 ## Frames (FxPicks.fps) before the contact that it starts when the move just says `contact`.
 @export var lead_frames: int = 0
 ## Above 0: it flies from its place to the target's chest in this many frames.

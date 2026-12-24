@@ -44,6 +44,7 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/heavy_low_blast.tres" id="53"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/strike_side.tres" id="54"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/strike_side_heavy.tres" id="55"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/alice_ult.tres" id="alice_ult"]
 
 [resource]
 script = ExtResource("1")
@@ -90,7 +91,8 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"archer_ult_draw": ExtResource("40"),
 &"archer_ult_target": ExtResource("41"),
 &"boss_arrival": ExtResource("37"),
-&"opening": ExtResource("38")
+&"opening": ExtResource("38"),
+&"alice_ult": ExtResource("alice_ult")
 })
 idle_shot = &"idle_shoulder_a"
 glide_max_metres = 11.0

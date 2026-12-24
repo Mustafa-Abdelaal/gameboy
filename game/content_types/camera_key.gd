@@ -38,6 +38,20 @@ enum Path { LINE, ORBIT }
 ## On: an ACTOR or TARGET anchor or look_at is that unit's head bone instead of its feet, followed
 ## every frame, so height and look_height are offsets from the head (a face close-up).
 @export var from_head := false
+## Where on the screen the look point stands: x -1 = left edge, 0 = middle, 1 = right edge; y -1 = bottom, 1 = top.
+## The camera stays where it is and only turns, so a hero at x -0.4 leaves the right side free for the enemies.
+@export var screen_place := Vector2.ZERO
+## What an ACTOR, TARGET or ENEMIES_CENTRE point follows every frame instead of its place on the floor. Empty = nothing.
+## "body": where that body is now (lifted, thrown back). A part of FOLLOW_PARTS, such as "R_hand". Any other word:
+## the thing a `prop` cue shows under that name, as long as it is on the stage.
+## Height and look_height are then counted from that point ("body": from its feet).
+@export var follow: StringName
+## On: only the look point follows; the camera itself keeps its place.
+@export var follow_look_only := false
+
+## The body parts `follow` knows.
+const FOLLOW_PARTS: Array[StringName] = [&"body", &"R_hand", &"L_hand", &"hips"]
+const SCREEN_SHAPE := 16.0 / 9.0  # the game's picture  # tune-ok
 
 
 ## The camera pose this key gives for live positions. `facing` is the direction the actor faces
@@ -52,7 +66,18 @@ func pose_for(anchor_point: Vector3, look_point: Vector3, facing: Vector3, size 
 	var ahead := toward - anchor_point
 	ahead.y = 0.0
 	var look := anchor_point.lerp(look_point, look_share) + ahead.normalized() * look_ahead * size + Vector3.UP * look_height * size
-	return CameraPose.make(pos, look, roll_degrees, fov)
+	return CameraPose.make(pos, placed(pos, look, screen_place, fov), roll_degrees, fov)
+
+
+## The look point that puts `subject` at `place` on the screen of a camera at `pos`.
+static func placed(pos: Vector3, subject: Vector3, place: Vector2, field_of_view: float) -> Vector3:
+	var view := subject - pos
+	var right := view.cross(Vector3.UP)
+	if place.is_zero_approx() or right.is_zero_approx():
+		return subject
+	right = right.normalized()
+	var half_high := view.length() * tan(deg_to_rad(field_of_view) * 0.5)  # tune-ok
+	return subject - right * place.x * half_high * SCREEN_SHAPE - right.cross(view).normalized() * place.y * half_high
 
 
 func validate() -> PackedStringArray:
@@ -65,4 +90,10 @@ func validate() -> PackedStringArray:
 		out.append("camera key: look_share must be between 0 and 1")
 	if absf(roll_degrees) > 45.0:  # tune-ok
 		out.append("camera key: roll_degrees beyond 45 is not a camera tilt")
+	if absf(screen_place.x) >= 1.0 or absf(screen_place.y) >= 1.0:
+		out.append("camera key: screen_place must stay inside the picture, between -1 and 1")
+	if follow != &"" and from_head:
+		out.append("camera key: from_head already follows the head, leave follow empty")
+	if follow == &"" and follow_look_only:
+		out.append("camera key: follow_look_only needs something to follow")
 	return out

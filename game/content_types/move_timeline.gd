@@ -183,6 +183,11 @@ func _validate_bodies(out: PackedStringArray) -> void:
 					out.append("%s: %s" % [where, problem])
 				if cue.amount <= 0.0 or (cue.kind == &"light" and cue.name.is_empty()):
 					out.append("%s needs an 'amount' above 0%s" % [where, " and a 'name', the colour" if cue.kind == &"light" else ""])
+			&"lights_up":
+				if not cue.scope in [TimelineCue.Scope.MOVE, TimelineCue.Scope.FIRST_HIT]:
+					out.append("%s: the lights come back once, scope MOVE or FIRST_HIT" % where)
+				if not cues.any(func(c: TimelineCue) -> bool: return c != null and c.kind == &"takeover"):
+					out.append("%s: nothing made the stage dark. It needs a takeover cue earlier" % where)
 			&"gust":
 				if not TimelineCue.GUSTS.has(cue.name) or cue.amount <= 0.0 or cue.frames <= 0:
 					out.append("%s needs a 'name' (%s), and 'amount' and 'frames' above 0" % [where, " or ".join(TimelineCue.GUSTS)])

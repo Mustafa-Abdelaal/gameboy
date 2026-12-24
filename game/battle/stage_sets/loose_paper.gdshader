@@ -14,6 +14,7 @@ uniform vec4 falls = vec4(2.2, 1.8, 3.0, -0.6);     // metres at the end: page, 
 uniform vec4 sways = vec4(0.35, 0.3, 0.0, 0.15);    // metres to each side
 uniform float snow_fall = 2.2;
 uniform float bend = 1.1;               // how much a page curls
+uniform float petal_curl = 3.0;         // how much a petal curls from foot to top
 uniform vec3 light_from = vec3(-0.4, 0.8, 0.45);    // in the world
 uniform float dark_side = 0.42;
 uniform float glint = 2.6;              // glass and gold that turn past the light
@@ -62,6 +63,10 @@ void vertex() {
 		float curl = bend * sin(swing + own * 20.0);
 		v.z += curl * v.y * v.y;
 		n = normalize(vec3(0.0, -2.0 * curl * v.y, 1.0));
+	}
+	if (which == 3) {  // a petal: one soft curl that stays
+		v.z += petal_curl * v.y * v.y;
+		n = normalize(vec3(0.0, -2.0 * petal_curl * v.y, 1.0));
 	}
 	float turns = length(CUSTOM1.xyz);
 	float spun = thrown > 0.5 ? (1.0 - exp(-2.5 * t)) : t;

@@ -1,6 +1,6 @@
 # Surroundings and displays of power
 
-For filling `W` and `V` rows, and opened by step 9. Two to five displays per move, not more. Frames are 60
+For filling `W` and `V` rows. Two to five displays per move, not more. Frames are 60
 a second; C = the hit. All (untested) in our game. "Cost" = work to build: low, mid.
 
 ## Ready sets, by kind of power
@@ -49,17 +49,18 @@ a second; C = the hit. All (untested) in our game. "Cost" = work to build: low, 
 
 ## What the game can do today
 
-| Wanted | How | If not |
-|---|---|---|
-| darker stage for the whole move | `takeover` cue at the first frame; the hero's own colours: a file like `content/presentation/welt_ultimate_takeover.tres`, named in the skin as `ultimate_takeover` | copy that file only if the card gives the colours |
-| end the dark early, at a chosen frame | - | to build |
-| hide the arena | `hide_arena = true` in the effect schedule, whole move | - |
-| another arena or folding walls | a scene placed by the schedule with `attach = 3` (stage centre) | the scene must exist: B row |
-| a prop that moves | a scene with its own animation, placed by the schedule | the scene must exist: B row |
-| light from an effect on bodies | - | to build |
+| Wanted | Row on the card |
+|---|---|
+| dark stage, bars hidden, music low, real arena back at a chosen frame | `W | -246>68 | stage dark, obsidian and slate | rim light` |
+| the colours of that dark | made once from Alice's; then by hand in `content/lighting/<id>_ultimate.tres` (only with the owner's or the card's colours) |
+| the hero readable in that dark | a white lamp in front of her that follows her, and a warm bright line round hair and outline. Already set in the copied files; numbers to turn: [failures](failures.md), "Light on her" |
+| folding walls, another world, falling pages | `W | -142>68 | set storybook | unfold -142>-100, idle -100>-26, shatter 2>68`. Sets: `content/presentation/stage_sets/` |
+| a thing that appears, floats, flies, breaks | P rows. Things: `content/presentation/props/` |
+| coloured light on the bodies | a W row with `light` and a colour word of `content/presentation/fx_picks.tres` |
+| wind on hair and cloth | D rows |
+| rings, blasts, smoke, embers | V rows. Shelf: `content/presentation/fx_presets/` |
 
-An **effect schedule** is a file that says which effect scene starts when and where:
-`content/presentation/fx_schedules/<id>_ultimate.tres`. How to write it: [wiring](wiring.md).
+What none of these can show stands in `docs/animation/cinematic-build-list.md`, or belongs there.
 
 ## Order after the hit
 

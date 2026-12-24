@@ -1,0 +1,53 @@
+{
+ "parts": [
+  {
+   "clip": "imported/HSR_Idle_HandOnHip",
+   "to": 1.3,
+   "blend": 0.4
+  },
+  {
+   "clip": "imported/Shared_flame_reaver_Ani_Skill08",
+   "arms": "Alice_Ultimate_StorybookRewrite_arms",
+   "from": 1.204,
+   "to": 1.85,
+   "blend": 0.25
+  },
+  {
+   "clip": "imported/Shared_flame_reaver_Ani_Skill08",
+   "from": 1.62,
+   "to": 2.5,
+   "speed": 0.85,
+   "blend": 0.4
+  },
+  {
+   "clip": "imported/Shared_flame_reaver_Ani_Skill08",
+   "arms": "Alice_Ultimate_StorybookRewrite_arms2",
+   "from": 0.75,
+   "to": 1.4,
+   "blend": 0,
+   "speed": 0.85
+  },
+  {
+   "clip": "imported/Shared_flame_reaver_Ani_Skill08",
+   "arms": "Alice_Ultimate_StorybookRewrite_arms2",
+   "from": 1.4,
+   "to": 1.56,
+   "speed": 0.85,
+   "blend": 0.1,
+   "hold": 0.57,
+   "drift": true
+  },
+  {
+   "clip": "imported/Shared_flame_reaver_Ani_Skill08",
+   "from": 1.6,
+   "to": 2.5,
+   "speed": 0.85,
+   "blend": 0.45
+  },
+  {
+   "clip": "imported/HSR_Idle_HandOnHip",
+   "from": 0.1,
+   "to": 0.4
+  }
+ ]
+}

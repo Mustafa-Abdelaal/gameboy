@@ -61,7 +61,7 @@ func test_every_verb_and_place_of_the_move_forms_is_known() -> void:
 	var verbs := _words(text, "Prop states")
 	var places := _words(text, "Places and paths")
 	assert_int(verbs.size()).is_equal(PropPath.VERBS.size())
-	assert_int(places.size() + 1).is_equal(PropPath.PLACES.size() + PropPath.WAYS.size())  # + between_enemies: only ultimates use it
+	assert_int(places.size() + 2).is_equal(PropPath.PLACES.size() + PropPath.WAYS.size())  # + between_enemies and above_enemies: only ultimates use them
 	for verb in verbs:
 		assert_bool(StringName(verb) in PropPath.VERBS).override_failure_message("verb %s" % verb).is_true()
 	for place in places:

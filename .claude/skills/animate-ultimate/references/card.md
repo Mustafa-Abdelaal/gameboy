@@ -1,62 +1,71 @@
 # The shot card
 
-The stronger model fills it with the owner. Haiku only reads it. It is the **same move form** every other
-move uses, in `pipeline/<id>/forms/<Name>.form.md`, inside a fenced block that starts with three backticks and `form`. `KIND: ultimate`.
-A filled one: [worked-example-alice](worked-example-alice.md).
+A stronger model fills it with the owner; the commands read it. It is the move form every other move uses,
+in `pipeline/<id>/forms/<Name>.form.md`, inside a block that starts with three backticks and `form`, plus four
+kinds of row only an ultimate has. A filled one: [worked example](worked-example-alice.md).
 
 ## The clock
 
-60 frames a second. Frame 0 = the main hit. Before it is negative. `-48>-36` = from -48 to -36.
-Frozen frames are not counted; the freeze stands in the `C` row and is added on top.
-The owner writes 30 frames a second from the start of the move. To convert:
-**card frame = (his frame - his hit frame) x 2**. After the hit, also subtract the freeze.
+60 frames a second, **as the viewer sees them**. Frame 0 = the main hit, before it is negative. `-48>-36` = from -48 to -36.
+A slow part counts as long as it is on the screen; `ult.sh` works out how little the bodies move in it.
+The owner writes 30 frames a second from the start: **card frame = (his frame - his hit frame) x 2**, then stretch the parts before
+the hit until every new thing has its [time to be seen](speed.md). Keep his order and proportions.
 
-## Rows of the normal form (separator `|`)
+## Head lines
+
+`MOVE` (same as the file name), `HERO`, `KIND: ultimate`, `TARGET`, `SENTENCE`, `FEEL`, `REFERENCE`, `MUST_READ_AS`
+(three things at most), `MUST_NOT`, `WEAPON`, `COLOUR`.
+
+## Rows every form has (fields separated by `|`)
+
+| Row | Fields | What `wire` makes of it |
+|---|---|---|
+| A, hero's body | frames, verb, leading part, way, stance, lean, feet, speed, pose sentence, source clip | checked against the clip |
+| E, enemy's body | frames, verb, sentence | brace, look up, knocked down, get up |
+| C, contact | frame, what touches, where, hit, gap, level, freeze, effect, sound | hit, shake, freeze, flash |
+| G, places in metres | frame, hero forward, enemy forward, enemy height, hero height | both paths |
+| F, face | frames, expression, eyes on, head | her face |
+| H, hands | frames, right, left | nothing: the clip does it |
+| P, props | frames, name, state, place, size, note | the thing's path |
+| V, effects | frames, shelf name and picks, colour role, place, size | effect schedule |
+| W, surroundings | frames, what changes, note | dark stage, sets |
+| T, speed | frames, speed, note | slow motion |
+| D, cloth and hair | frames, part, what it does | gust of wind |
+
+An ultimate has no `M` rows. The allowed words stand at the top of `tools/anim/check_form.py`.
+
+**P**: states `appear grow rattle spin held fly open hover lock burst fade`. Places `R_hand L_hand between_hands
+behind_hero above_target around_target on_target above_enemies between_enemies floor`. Size in metres; `0.3 > 2 m` grows.
+In the hands 0.6 m at most (0.3 when seen from below), or it hides her. Give one row for every change, without holes, and end with `burst` or `fade`.
+
+**W**: two kinds. `W | -246>68 | stage dark, obsidian and slate | rim light` darkens the arena and hides the bars; at its end the
+real arena snaps back. `W | -142>68 | set storybook | unfold -142>-100, idle -100>-26, shatter 2>68` plays a set: name, then its
+states with frames. `card` lists the sets and states that exist.
+
+## Rows only an ultimate has
 
 | Row | Fields |
 |---|---|
-| A, hero's body | frames, verb, leading part, way, stance, lean, feet, speed, pose sentence, source clip |
-| E, enemy's body | frames, verb, sentence |
-| C, contact | frame, what touches, where, hit, gap in metres, level, freeze, effect, sound |
-| G, places in metres | frame, hero forward, enemy forward, enemy height, hero height |
-| F, face | frames, expression, eyes on, head |
-| H, hands | frames, right, left |
-| P, props | frames, name, state, place, size, note |
-| V, effects | frames, shelf name and picks, colour role, place, size |
-| W, surroundings | frames, what changes, note |
-| T, speed | frames, speed, note |
-| D, cloth and hair | frames, part, what it does |
+| S, one shot | frames, `cut` or `runs on`, shot name `@` yaw, camera move and words, tilt, hero on screen, enemies on screen, what the viewer sees |
+| N, one sound | frame, sound name, what it is |
+| B, something needed | name, needed by (`grey`, `impact`, `effects`, `surroundings`, `sound`), path of the file |
+| X, an exception | rule, the owner's words |
 
-The allowed words sit at the top of `tools/anim/check_form.py`. An ultimate has **no M rows**; it has S rows.
-
-## Three rows only an ultimate has
-
-The form checker skips them today, so nobody but you catches a mistake here.
-
-| Row | Fields |
-|---|---|
-| S, one shot | frames, how it starts (`cut` or `runs on`), shot name `@` yaw, camera move, tilt, hero on screen, enemies on screen, what the viewer sees |
-| B, something needed | name, needed by (`grey`, `impact`, `effects`, `surroundings`, `sound`), the file that proves it exists |
-| X, an exception | rule, what the owner said instead |
-
-- The S rows cover the whole move without a hole: each starts where the one before ends.
-- Shot names are in [shots](shots.md). A row may add `field=value` after the move, for a height or ease.
-- The last S row is `game idle`: the game's own camera takes over.
-- **Hero / enemies on screen**: left, middle, right, or `not seen`; plus top, bottom or `silhouette`.
-- An `X` row is the only way past a limit in [checks](checks.md), and only with the owner's words in it.
+- S rows cover the whole move without a hole. The last one is `game idle`: the game's own camera takes over.
+- Shot names, moves and words after the move: [shots](shots.md).
+- **On screen**: `left middle right`, `top bottom`, `silhouette`, or `not seen` (then `wire` hides that body for the shot).
+  The camera is aimed so that its subject lands there.
+- An `X` row is the only way past a limit, only with the owner's words. Rules: shot length, yaw, tilt, cut size, number of shots,
+  total length, camera still, moving shots, time to see, hero size, unbroken picture, after the hit, main hit, slow motion, flash or drawing, prop size.
 
 ## How the stronger model fills it
 
-1. Take the owner's text word for word. Put his frames on the clock. His text wins over every list here.
-2. No shots in his text: pick from [templates](templates.md). Show him the shot list in plain words
-   **before** building. An earlier ultimate cost almost 8 hours of rebuilding because this was skipped.
-3. S rows first, then A, E and C, then P, V and W, then T, F, H, D and G.
-4. Pick power displays in [surroundings](surroundings.md), the hit in [impact](impact.md), slow parts in
-   [speed](speed.md), sounds in [sound](sound.md).
-5. One B row for **every** prop, arena, clip, effect, sound and game feature the card needs. Compare with
-   `docs/animation/cinematic-build-list.md` to see what the game cannot do.
-6. One moving thing at a time: when the camera travels, the body holds or drifts. If the owner wants
-   both, end the camera's travel before the body's key moment and write an X row.
-7. `MUST_READ_AS`: at most three things a viewer must understand.
-8. Set `hits` in `content/moves/<id>_ultimate.tres` with the owner: it is a combat number, and the card
-   has one main hit. Haiku never changes it.
+1. Take the owner's text word for word and put his frames on the clock. His text wins over every list here.
+2. No shots in his text: pick from [templates](templates.md). Show him the shot list in plain words **before**
+   building. An earlier ultimate cost almost 8 hours of rebuilding because this was skipped.
+3. S rows first, then A, E and C, then P, V, W and N, then T, F, H, D and G. Run `ult.sh <id> card` after each group.
+4. Displays of power: [surroundings](surroundings.md). The hit: [impact](impact.md). Slow parts: [speed](speed.md). Sounds: [sound](sound.md).
+5. One new thing at a time, and time to see it: the table in [speed](speed.md). While the camera travels, the body holds or drifts.
+6. She floats down while the camera looks elsewhere: let the last 20 frames of the fall be seen, or she just appears on the floor.
+7. A prop, set or effect the card needs and the game lacks: a B row, and an entry in `docs/animation/cinematic-build-list.md`.
+8. `hits` in `content/moves/<id>_ultimate.tres` is a combat number: only with the owner's yes.

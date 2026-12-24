@@ -6,6 +6,7 @@ const FRAME := 1.0 / 60.0
 const SHELF: Array[StringName] = [
 	&"glint", &"bolt_small", &"hit_burst", &"embers", &"dust_puff", &"blast", &"shock_floor", &"ground_slam",
 	&"charge_gather", &"magic_circle", &"pillar", &"aftermath_smoke",
+	&"slash_arc", &"blade_trail", &"hit_blunt", &"dash_lines", &"vanish_mark", &"appear_mark", &"aura", &"launch_streak",
 ]
 
 var _actor: Node3D
@@ -100,7 +101,7 @@ func _ramp(fx: SceneFx, id: StringName) -> SceneFxRamp:
 func test_shipped_presets_and_words_are_sound() -> void:
 	var picks := _picks()
 	assert_array(picks.validate()).is_empty()
-	assert_array(picks.palettes.keys()).contains([&"light", &"fire", &"crimson"])
+	assert_array(picks.palettes.keys()).contains([&"light", &"fire", &"crimson", &"steel"])
 	for id: StringName in SHELF:
 		assert_array(_preset(id).validate(picks)).override_failure_message(str(id)).is_empty()
 

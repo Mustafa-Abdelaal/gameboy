@@ -1,0 +1,167 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/burst_dark.png" id="burst_dark"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/snap.tres" id="snap"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_mid.tres" id="erode_mid"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/blunt_star.png" id="blunt_star"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/blow.tres" id="blow"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_end.tres" id="erode_end"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/heat_hold.tres" id="heat_hold"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/blunt_wedges.png" id="blunt_wedges"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/reveal_fast.tres" id="reveal_fast"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/shock_ring.png" id="shock_ring"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/slab.png" id="slab"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/quick.tres" id="quick"]
+
+[sub_resource type="Resource" id="dark_burst"]
+script = ExtResource("ramp")
+kind = 0
+noise = ExtResource("chunky_noise")
+name = &"dark_burst"
+texture = ExtResource("burst_dark")
+delay = 0
+life = 0.13333
+size_start = 0.5
+size_end = 1.15
+size_curve = ExtResource("snap")
+erode_curve = ExtResource("erode_mid")
+erode_by_order = 0.35
+erode_rim = 0
+redraw_seconds = 0.04167
+boil = 0.06
+random_roll = true
+draw_order = -2
+pull = 0.3
+tone_low = &"deep"
+tone_mid = &"deep"
+tone_high = &"deep"
+tone_gain = Vector3(0.3, 0.5, 0.8)
+additive = false
+
+[sub_resource type="Resource" id="star"]
+script = ExtResource("ramp")
+kind = 0
+noise = ExtResource("chunky_noise")
+name = &"star"
+texture = ExtResource("blunt_star")
+delay = 0
+life = 0.13333
+size_start = 0
+size_end = 1.1
+size_curve = ExtResource("blow")
+erode_curve = ExtResource("erode_end")
+erode_by_order = 0.1
+erode_rim = 0
+heat_curve = ExtResource("heat_hold")
+redraw_seconds = 0.04167
+boil = 0.04
+follows_aim = true
+draw_order = 1
+pull = 0.5
+additive = false
+
+[sub_resource type="Resource" id="wedges"]
+script = ExtResource("ramp")
+kind = 0
+noise = ExtResource("chunky_noise")
+name = &"wedges"
+texture = ExtResource("blunt_wedges")
+delay = 0.01667
+life = 0.13333
+size_start = 1
+size_end = 1.95
+size_curve = ExtResource("snap")
+reveal_curve = ExtResource("reveal_fast")
+erode_curve = ExtResource("erode_mid")
+erode_by_order = 0.95
+erode_rim = 0
+heat_curve = ExtResource("heat_hold")
+follows_aim = true
+draw_order = 1
+pull = 0.5
+additive = false
+
+[sub_resource type="Resource" id="ring"]
+script = ExtResource("ramp")
+name = &"ring"
+kind = 1
+noise = ExtResource("chunky_noise")
+texture = ExtResource("shock_ring")
+delay = 0.03333
+life = 0.13333
+size_start = 0.4
+size_end = 0.88
+size_curve = ExtResource("snap")
+erode_curve = ExtResource("erode_mid")
+erode_by_order = 0.35
+erode_rim = 0
+heat_curve = ExtResource("heat_hold")
+redraw_seconds = 0.04167
+boil = 0.02
+random_roll = true
+draw_order = 0
+pull = 0.4
+additive = false
+
+[sub_resource type="Resource" id="chips"]
+script = ExtResource("ramp")
+name = &"chips"
+kind = 3
+texture = ExtResource("slab")
+delay = 0.03333
+life = 0.43333
+size_curve = ExtResource("hold_shrink")
+spark_count = 6
+spark_size = 0.12
+bit_size_min = 0.45
+spark_speed = 4.4
+spark_speed_min_share = 0.5
+spark_spread_degrees = 60
+spark_gravity = 9
+spark_emit_radius = 0.35
+bit_direction = Vector3(0, 0.8, 0.7)
+random_roll = true
+bit_tumble = 500
+bit_life_spread = 0.3
+tone_low = &"smoke"
+tone_mid = &"body"
+tone_high = &"core"
+tone_gain = Vector3(0.6, 0.8, 0.4)
+draw_order = 2
+pull = 0.4
+additive = false
+
+[sub_resource type="Resource" id="lamp"]
+script = ExtResource("ramp")
+name = &"lamp"
+kind = 5
+delay = 0
+life = 0.08333
+size_start = 2.4
+size_end = 2.4
+strength_curve = ExtResource("quick")
+lamp_energy = 2.5
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"hit_blunt"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("dark_burst"), SubResource("star"), SubResource("wedges"), SubResource("ring"), SubResource("chips"), SubResource("lamp")])
+
+[resource]
+script = ExtResource("preset")
+id = &"hit_blunt"
+use_for = "A fist, a foot or a hammer lands: a short solid star, stubby spikes, one ring, a few chips. No glitter."
+look = SubResource("the_look")
+place = 4
+lead_frames = 0
+fly_frames = 0
+stays = true

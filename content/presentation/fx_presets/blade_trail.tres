@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/blade_tear.tres" id="blade_tear"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/blade_close.tres" id="blade_close"]
+
+[sub_resource type="Resource" id="back"]
+script = ExtResource("ramp")
+kind = 6
+noise = ExtResource("chunky_noise")
+name = &"back"
+delay = 0
+life = 0.15
+trail_seconds = 0.15
+erode_curve = ExtResource("blade_tear")
+width_curve = ExtResource("blade_close")
+erode_by_order = 0.5
+tone_low = &"deep"
+tone_mid = &"deep"
+tone_high = &"body"
+tone_gain = Vector3(0.35, 0.8, 0.6)
+blade_from = 0.4
+blade_edge = 0
+blade_lead = 0
+blade_body = 0.6
+blade_min_speed = 8
+draw_order = -1
+additive = false
+
+[sub_resource type="Resource" id="body"]
+script = ExtResource("ramp")
+kind = 6
+noise = ExtResource("chunky_noise")
+name = &"body"
+delay = 0.01667
+life = 0.13333
+trail_seconds = 0.11667
+erode_curve = ExtResource("blade_tear")
+width_curve = ExtResource("blade_close")
+erode_by_order = 0.5
+blade_from = 0.5
+blade_edge = 0.05
+blade_lead = 0.24
+blade_body = 0.6
+blade_threads = Vector2(0.3, 4)
+blade_min_speed = 8
+draw_order = 0
+pull = 0.02
+additive = false
+
+[sub_resource type="Resource" id="edge"]
+script = ExtResource("ramp")
+kind = 6
+noise = ExtResource("chunky_noise")
+name = &"edge"
+delay = 0.03333
+life = 0.11667
+trail_seconds = 0.06667
+erode_curve = ExtResource("blade_tear")
+width_curve = ExtResource("blade_close")
+erode_by_order = 0.8
+blade_from = 0.9
+blade_edge = 0.45
+blade_lead = 0.45
+blade_body = 0.3
+blade_min_speed = 8
+tone_low = &"body"
+draw_order = 1
+pull = 0.04
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"blade_trail"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("back"), SubResource("body"), SubResource("edge")])
+
+[resource]
+script = ExtResource("preset")
+id = &"blade_trail"
+use_for = "The ribbon behind the real blade while it swings, from the hilt to the tip. Weapons, bare hands and feet."
+look = SubResource("the_look")
+place = 6
+lead_frames = 5
+fly_frames = 0

@@ -286,7 +286,8 @@ func _run_cover(args: Dictionary) -> void:
 # --- Watch mode --------------------------------------------------------------
 
 func _run_watch(args: Dictionary) -> void:
-	var code: int = await MoveWatchProbe.run(get_tree(), args)
+	var ultimate: bool = args.get("watch-move", "") == "ultimate"
+	var code: int = await UltWatchProbe.run(get_tree(), args) if ultimate else await MoveWatchProbe.run(get_tree(), args)
 	get_tree().quit(code)
 
 

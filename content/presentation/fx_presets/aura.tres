@@ -1,0 +1,188 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/soft_glow.png" id="soft_glow"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/glow_calm.tres" id="glow_calm"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/aura_ring.png" id="aura_ring"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/snap.tres" id="snap"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/draw_on.tres" id="draw_on"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_end.tres" id="erode_end"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_mid.tres" id="erode_mid"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/heat_flash.tres" id="heat_flash"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/wisps.png" id="wisps"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/rise_up.tres" id="rise_up"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/twinkle.tres" id="twinkle"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/glint_star.png" id="glint_star"]
+
+[sub_resource type="Resource" id="floor_glow"]
+script = ExtResource("ramp")
+kind = 1
+rotation_degrees = Vector3(-90, 0, 0)
+noise = ExtResource("chunky_noise")
+name = &"floor_glow"
+texture = ExtResource("soft_glow")
+additive = true
+soft = true
+delay = 0
+life = 0.86667
+offset = Vector3(0, 0.03, 0)
+size_start = 1.5
+size_end = 1.9
+strength_curve = ExtResource("glow_calm")
+tone_low = &"deep"
+tone_mid = &"deep"
+tone_high = &"deep"
+tone_gain = Vector3(0.1, 0.14, 0.2)
+draw_order = -2
+
+[sub_resource type="Resource" id="ring"]
+script = ExtResource("ramp")
+kind = 1
+rotation_degrees = Vector3(-90, 0, 0)
+noise = ExtResource("chunky_noise")
+name = &"ring"
+texture = ExtResource("aura_ring")
+delay = 0
+life = 0.8
+offset = Vector3(0, 0.04, 0)
+size_start = 1
+size_end = 1.5
+size_curve = ExtResource("snap")
+reveal_curve = ExtResource("draw_on")
+erode_curve = ExtResource("erode_end")
+erode_by_order = 0.4
+erode_rim = 0
+tone_high = &"body"
+tone_gain = Vector3(1, 0.62, 1.1)
+turn_degrees = Vector3(0, 0, 60)
+move_share = 1
+move_power = 0.6
+draw_order = -1
+additive = false
+
+[sub_resource type="Resource" id="wave"]
+script = ExtResource("ramp")
+kind = 1
+rotation_degrees = Vector3(-90, 0, 0)
+noise = ExtResource("chunky_noise")
+name = &"wave"
+texture = ExtResource("aura_ring")
+delay = 0.01667
+life = 0.23333
+offset = Vector3(0, 0.05, 0)
+size_start = 0.6
+size_end = 2.2
+size_curve = ExtResource("snap")
+erode_curve = ExtResource("erode_mid")
+erode_by_order = 0.5
+erode_rim = 0
+heat_curve = ExtResource("heat_flash")
+draw_order = -1
+additive = false
+
+[sub_resource type="Resource" id="wisps"]
+script = ExtResource("ramp")
+kind = 0
+noise = ExtResource("chunky_noise")
+name = &"wisps"
+texture = ExtResource("wisps")
+delay = 0.06667
+life = 0.73333
+offset = Vector3(0, 0.9, 0)
+offset_end = Vector3(0, 1.15, 0)
+moves = true
+move_share = 1
+move_power = 0.8
+size_start = 1.9
+size_end = 2
+stretch = Vector2(0.72, 1)
+reveal_curve = ExtResource("rise_up")
+erode_curve = ExtResource("erode_end")
+erode_by_order = 0.95
+erode_rim = 0
+tone_high = &"body"
+tone_gain = Vector3(1, 0.62, 1.1)
+waver = 0.05
+waver_speed = 0.6
+draw_order = -2
+pull = -0.45
+additive = false
+
+[sub_resource type="Resource" id="motes"]
+script = ExtResource("ramp")
+name = &"motes"
+kind = 3
+texture = ExtResource("mote")
+delay = 0.1
+life = 0.56667
+offset = Vector3(0, 0.45, 0)
+size_curve = ExtResource("twinkle")
+spark_count = 12
+spark_size = 0.075
+bit_size_min = 0.4
+spark_speed = 0.9
+spark_speed_min_share = 0.4
+spark_spread_degrees = 8
+spark_gravity = -0.35
+spark_damping_min_share = 0
+spark_damping_max_share = 0
+spark_explosiveness = 0.45
+spark_emit_radius = 0.6
+bit_life_spread = 0.4
+draw_order = 1
+additive = false
+
+[sub_resource type="Resource" id="glints"]
+script = ExtResource("ramp")
+name = &"glints"
+kind = 3
+texture = ExtResource("glint_star")
+delay = 0.15
+life = 0.26667
+offset = Vector3(0, 1.05, 0)
+size_curve = ExtResource("twinkle")
+spark_count = 4
+spark_size = 0.24
+bit_size_min = 0.5
+spark_speed = 0.15
+spark_spread_degrees = 20
+spark_gravity = 0
+spark_explosiveness = 0
+spark_emit_radius = 0.68
+draw_order = 2
+pull = 0.3
+additive = false
+
+[sub_resource type="Resource" id="lamp"]
+script = ExtResource("ramp")
+name = &"lamp"
+kind = 5
+delay = 0
+life = 0.66667
+offset = Vector3(0, 0.6, 0.3)
+size_start = 2.4
+size_end = 2.4
+strength_curve = ExtResource("glow_calm")
+lamp_energy = 1.1
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"aura"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("floor_glow"), SubResource("ring"), SubResource("wave"), SubResource("wisps"), SubResource("motes"), SubResource("glints"), SubResource("lamp")])
+
+[resource]
+script = ExtResource("preset")
+id = &"aura"
+use_for = "A friend is blessed or strengthened: a ring at the feet, threads of light rising behind the body, a few glints. Calm."
+look = SubResource("the_look")
+place = 1
+lead_frames = 0
+fly_frames = 0

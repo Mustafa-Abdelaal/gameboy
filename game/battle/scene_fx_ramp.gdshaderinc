@@ -11,6 +11,7 @@ instance uniform float variant = 0.0; // slides the noise, so two hits break dif
 instance uniform float holes_at = 0.0; // where the noise for the holes is read; stays put when the layer says so
 instance uniform float floor_y = 0.0;
 instance uniform float heat = 1.0;    // the hot tone against its full brightness
+instance uniform float flip = 1.0;    // -1 draws a card upside down (before it is turned)
 instance uniform float cell = 0.0;    // which little picture of the flipbook shows (bits pick their own by age)
 
 uniform sampler2D shape_tex : filter_linear_mipmap, repeat_disable;
@@ -64,7 +65,7 @@ void vertex() {
 	vec3 to_camera = CAMERA_POSITION_WORLD - origin;
 	vec3 world;
 	if (facing == 1) {
-		vec2 p = VERTEX.xy * vec2(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz));
+		vec2 p = VERTEX.xy * vec2(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz) * flip);
 		p = vec2(p.x * cos(roll) - p.y * sin(roll), p.x * sin(roll) + p.y * cos(roll));
 		world = origin + INV_VIEW_MATRIX[0].xyz * p.x + INV_VIEW_MATRIX[1].xyz * p.y;
 	} else if (facing == 2) {

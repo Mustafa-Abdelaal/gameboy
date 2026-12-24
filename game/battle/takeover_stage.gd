@@ -13,6 +13,7 @@ var _data: UltimateTakeover
 var _lighting: LightingDirector
 var _hero: Node3D
 var _rig: Node3D  # the lamp, cone and pool of this takeover
+var _lamps: Node3D  # the two lamps that follow her body, a child of the rig
 var _wipe: CanvasLayer
 var _face: FaceCutinPanel
 var _tween: Tween
@@ -71,6 +72,7 @@ func stop_nodes() -> void:
 		if is_instance_valid(node):
 			node.queue_free()
 	_rig = null
+	_lamps = null
 	_wipe = null
 	_face = null
 
@@ -78,6 +80,15 @@ func stop_nodes() -> void:
 func _process(_delta: float) -> void:
 	if is_instance_valid(_rig) and is_instance_valid(_hero):
 		_rig.global_position = _hero.global_position
+		_place_lamps()
+
+
+## The lamps go where the body is: a path cue moves the body away from the hero's own place.
+func _place_lamps() -> void:
+	if not is_instance_valid(_lamps):
+		return
+	var body := (_hero as CombatantView).path_offset() if _hero is CombatantView else Vector3.ZERO
+	_lamps.global_transform = Transform3D(_hero.global_basis.orthonormalized(), _hero.global_position + body)
 
 
 func _start_wipe() -> void:
@@ -146,6 +157,31 @@ func _start_spotlight() -> void:
 	_tween.tween_property(pivot, "scale:y", 1.0, _data.land_seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_tween.tween_property(pool.material_override, "shader_parameter/strength", 1.0, _data.land_seconds)
 	_tween.parallel().tween_property(lamp, "light_energy", _data.spot_energy, _data.land_seconds)
+	_start_lamps()
+
+
+func _start_lamps() -> void:
+	_lamps = Node3D.new()
+	_rig.add_child(_lamps)
+	_add_lamp(_data.front_light_color, _data.front_light_energy, _data.front_light_at)
+	_add_lamp(_data.back_light_color, _data.back_light_energy, _data.back_light_at)
+	_place_lamps()
+
+
+func _add_lamp(color: Color, energy: float, at: Vector3) -> void:
+	if energy <= 0.0:
+		return
+	var lamp := SpotLight3D.new()
+	lamp.light_color = color
+	lamp.light_energy = 0.0
+	lamp.light_specular = 0.0
+	_lamps.add_child(lamp)
+	var aim := Vector3.UP * _data.lamps_aim_height
+	lamp.position = Vector3(at.x, at.y, -at.z)  # a hero looks down -Z
+	lamp.basis = Basis.looking_at(aim - lamp.position)
+	lamp.spot_range = (aim - lamp.position).length() * 2.0  # past her, not as far as the enemies  # tune-ok
+	lamp.spot_angle = 45.0  # her whole body, feet to hat  # tune-ok
+	lamp.create_tween().tween_property(lamp, "light_energy", energy, _data.lighting.blend_in_seconds)
 
 
 func _light_mesh(mesh: PrimitiveMesh, color: Color, pool: bool) -> MeshInstance3D:

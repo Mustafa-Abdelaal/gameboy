@@ -12,8 +12,9 @@ animation. *Prop*: a thing that is not the body, like a book. *Shader*: a small 
 **Sizes.** Small: one or two files, a few lines each. Medium: one new part plus its test. Large: several parts
 that must work together.
 
-**When an entry is finished**, whoever built it writes **done** in its row and adds the exact line to put in the timeline
-or schedule under "How to use the finished ones" at the bottom. The skill stops until it finds that word.
+**When an entry is finished**, whoever built it writes **done** in its row and adds the exact line under "How to use the
+finished ones" at the bottom. For an ultimate nobody types those lines: `tools/ult/ult.sh <id> wire` writes them from the shot
+card. A new ability must be added there too (`tools/ult/ult.py`).
 
 ## Decide first (owner)
 
@@ -27,20 +28,18 @@ Entries 1, 2 and 6, plus the owner's answer above, are enough for the grey versi
 
 | # | What | Why it matters | Files | Size | State |
 |---|---|---|---|---|---|
-| 1 | **Hero path cue**: the hero floats, sinks or glides along points given per frame. Plus Alice's floating clip | she hovers 2.6 m up for most of the move; today a cue can only slide a hero toward the target and back | `game/battle/cue_player.gd`, `game/battle/combatant_view.gd`, `game/content_types/timeline_cue.gd`; the clip is made beforehand by a stronger model with the skill `animate-moves` | medium | **done** (the cue). Alice's floating clip is still open: it is an animation, made separately |
+| 1 | **Hero path cue**: the hero floats, sinks or glides along points given per frame. Plus Alice's floating clip | she hovers 2.6 m up for most of the move; today a cue can only slide a hero toward the target and back | `game/battle/cue_player.gd`, `game/battle/combatant_view.gd`, `game/content_types/timeline_cue.gd`; the clip is made beforehand by a stronger model with the skill `animate-moves` | medium | **done** (the cue). Alice's floating clip is `custom/Alice_Ultimate_StorybookRewrite` |
 | 2 | **Speed cue**: the world at 0.2 speed for chosen frames | the held breath before the seal drops. `punch()` in `game/battle/battle_clock.gd` already slows the game; it only needs a cue | `cue_player.gd`, `timeline_cue.gd` | small | **done** |
 | 3 | **White-gold flash instead of the impact drawing** | the game always shows the hard black and white drawing on an ultimate's last hit; her text wants a flash. The flash must pass through `flash_limiter.gd`, which protects players with epilepsy and stays unchanged | `game/battle/battle.gd` (`_wants_impact`), `cue_player.gd` | small | **done** |
 | 4 | **Enemy path cue**: thrown back 3 m, skid, walk back | without it the biggest hit in the game moves nobody | same as 1, for the targets | medium | **done** |
-| 5 | **Dark stage and hidden arena between two chosen frames** | the real arena must snap back at frame 68; today both last the whole move | `game/battle/takeover_stage.gd`, `game/content_types/ultimate_takeover.gd`, `game/battle/fx_schedule_player.gd` | medium | open |
+| 5 | **Dark stage and hidden arena between two chosen frames** | the real arena must snap back at frame 68; today both last the whole move | `game/battle/takeover_stage.gd`, `game/content_types/ultimate_takeover.gd`, `game/battle/fx_schedule_player.gd` | medium | **done** (`takeover` and `lights_up`; a set hides the arena by itself) |
 | 6 | **Her smile and narrowed eyes** | the first shot is nothing but her face. Done with the `face` cue: any expression of her face library at any frame | `game/battle/face_player.gd`, `content/presentation/face_expressions.tres` | medium | **done** |
 | 7 | **Storybook arena**: folding walls, book sky with stars and gold cracks, shatter | this is the idea of the move | `content/presentation/stage_sets/storybook.tscn`, `game/battle/stage_set_player.gd` | large | **done** (the `set` cue) |
 | 8 | **Wax seal star** | the thing that hits | `content/presentation/props/alice_seal.tscn` | small | **done** (prop `seal`) |
 | 9 | **Big grimoire and turning halo** | her outline in the first shot; the small book exists (`content/presentation/alice_grimoire_look.tres`) | `content/presentation/props/alice_grimoire_grand.tscn` | medium | **done** (prop `grimoire_grand`) |
-| 10 | **Three ready-made effects** (floor ring, big blast, smoke afterwards) **and a crimson colour set** | useful for every hero, not only Alice. Another session is adding ready-made effects now: check first | `content/presentation/fx_presets/shock_floor.tres`, `blast.tres`, `aftermath_smoke.tres`; `fx_palettes/crimson.tres`; names in `fx_picks.tres` | medium | open |
+| 10 | **Three ready-made effects** (floor ring, big blast, smoke afterwards) **and a crimson colour set** | useful for every hero, not only Alice. Another session is adding ready-made effects now: check first | `content/presentation/fx_presets/shock_floor.tres`, `blast.tres`, `aftermath_smoke.tres`; `fx_palettes/crimson.tres`; names in `fx_picks.tres` | medium | **done** |
 | 11 | **Paper pages and petals** | says "book" during the explosion | `content/presentation/stage_sets/pages.tscn` | small | **done** (the `set` cue `pages`) |
-| 12 | **Four sounds**: snap, unfolding paper, stamp with glass, falling shards | half of the weight of a hit is sound | `content/audio/audio.tres`, a row each in `docs/assets.md` | small | open |
-
-How to make 7 to 12 for free: `.claude/skills/animate-ultimate/references/worked-example-alice-build.md`.
+| 12 | **Four sounds**: snap, unfolding paper, stamp with glass, falling shards | half of the weight of a hit is sound | `content/audio/audio.tres`, a row each in `docs/assets.md` | small | **done**, with sounds the project had: `archer_layer_mark_glass` (snap), `saber_ult_scatter` (paper), `mydei_ult_press` and `welt_lattice_break` (stamp and glass), `layer_lattice_glass_b` (shards) |
 
 Order: 1, 2 and 6; grey version; owner looks; 3, 4 and 5; 10; then 7, 8, 9, 11 and 12. If the owner changes
 the shots after the grey version, no art was wasted.
@@ -49,24 +48,24 @@ the shots after the grey version, no art was wasted.
 
 | # | What | Why it matters | Files | Size | State |
 |---|---|---|---|---|---|
-| 13 | **Card checker and builder**: checks the shot rows, then writes the camera and timeline files | today a small model copies these by hand, the most likely place for a mistake. Biggest saving here | `tools/anim/check_form.py`, a new script in `tools/anim/` | medium | open |
+| 13 | **Card checker and builder**: checks the shot rows, then writes the camera and timeline files | today a small model copies these by hand, the most likely place for a mistake. Biggest saving here | `tools/anim/check_form.py`, a new script in `tools/anim/` | medium | **done**: `tools/ult/ult.sh <id> card` and `wire` |
 | 14 | **Effects light up bodies** | a blast that leaves the hero grey looks pasted on | `game/battle/stage_cue_player.gd` | medium | **done** as a cue (`light`) |
-| 15 | **Hero off-centre** in the picture | today the camera always looks straight at its subject, so most shots put the hero in the middle | `game/content_types/camera_key.gd`, `game/battle/camera_director.gd` | small | open |
+| 15 | **Hero off-centre** in the picture | today the camera always looks straight at its subject, so most shots put the hero in the middle | `game/content_types/camera_key.gd`, `game/battle/camera_director.gd` | small | **done** (`screen_place`) |
 | 16 | **Effects break apart at their end** | our own scenes vanish in one frame | `fx_schedule_player.gd` and each scene | medium | open |
-| 17 | **Camera follows a chosen body part or the enemy in flight** | today it can only follow the hero's head | `camera_director.gd` | medium | open |
+| 17 | **Camera follows a chosen body part or the enemy in flight** | today it can only follow the hero's head | `camera_director.gd` | medium | **done** (`follow`) |
 | 18 | **Impact drawing at a chosen frame** and for a chosen length | lets it sit before or after the hit | `game/battle/impact_frame.gd`, `cue_player.gd` | small | chosen length on a normal move's main hit: **done** (`impact`). Before or after the hit: open |
 | 19 | **Finger curls**: pointing, open, fist as a layer over any clip | hands fill the picture in close shots | `combatant_view.gd` | medium | open |
 | 20 | **Prop cue with a path**: appear, float, fly, break | done with the `prop` cue: the scene is only the thing, its cue lines move it | `game/battle/prop_player.gd` | medium | **done** |
 | 21 | **Empty world**: any hero's fight in a coloured void with lines | a cheap version of Alice's own world | `takeover_stage.gd` | medium | open |
-| 22 | **Choose who is seen in each shot** | hides allies or enemies who stand in the way | `cue_player.gd`, `combatant_view.gd` | small | open |
-| 23 | **Camera ease that starts slowly and ends fast** | the crash toward a face; today a cut does that job | `camera_key.gd`, `camera_director.gd` | small | open |
+| 22 | **Choose who is seen in each shot** | hides allies or enemies who stand in the way | `cue_player.gd`, `combatant_view.gd` | small | **done** (`hide` and `show`; `ult.sh` writes them from "not seen") |
+| 23 | **Camera ease that starts slowly and ends fast** | the crash toward a face; today a cut does that job | `camera_key.gd`, `camera_director.gd` | small | **done** (ease 7) |
 | 24 | **Blur that streaks out from the hit** | adds speed for a few frames; the last polish | a shader and a cue | small | open |
 
 ## Part 3. Tools for checking
 
 | # | What | Why it matters | Files | Size | State |
 |---|---|---|---|---|---|
-| 25 | **Capture at 60 pictures a second** | ours makes 30, so the flash check for epilepsy safety cannot be trusted yet. Do this before the first flashy ultimate is called finished | `tools/capture_clip.sh`, `tools/move_frames.sh` | small | open |
+| 25 | **Capture at 60 pictures a second** | ours makes 30, so the flash check for epilepsy safety cannot be trusted yet. Do this before the first flashy ultimate is called finished | `tools/capture_clip.sh`, `tools/move_frames.sh` | small | **done** for ultimates: `tools/ult/ult.sh <id> watch` |
 | 26 | **Capture with one effect switched off** | the effect checker needs a picture without it to measure one effect alone | same | small | open |
 
 ## How to use the finished ones
@@ -363,3 +362,43 @@ scope = 0
 name = &"seal"
 path = PackedStringArray("-38 appear between_hands 0.05 0.3", "-28 grow between_hands 0.3 1.4", "-15 held between_hands 1.4", "-5 fly straight 1.4 4", "0 lock between_enemies 4", "4 burst between_enemies 4", "16>34 fade between_enemies 4")
 ```
+
+### The dark ends before the move does: takeover, lights_up
+
+`takeover` darkens the arena, hides the bars and lowers the music. `lights_up` brings the real light back at a chosen frame
+while the bars stay hidden until the move is over. Only together with `takeover`, and after it.
+```
+[sub_resource type="Resource" id="dark"]
+script = ExtResource("3")
+frame = -123
+kind = &"takeover"
+scope = 0
+
+[sub_resource type="Resource" id="light_back"]
+script = ExtResource("3")
+frame = 34
+kind = &"lights_up"
+scope = 3
+```
+
+### Hero off-centre, camera that follows, slow start: camera keys
+
+These are fields of one key (one point of the camera's path) in a file under `content/presentation/camera/moves/`.
+- `screen_place`: where the thing the camera looks at sits. -1 is the left or lower edge, 1 the right or upper edge, 0 the middle.
+- `follow`: the camera keeps up with this: `body`, `hips`, `R_hand`, `L_hand`, or a prop's name. With
+  `follow_look_only = true` it stays in its place and only turns.
+- `ease = 7`: starts slowly and ends fast.
+```
+[sub_resource type="Resource" id="key_1"]
+script = ExtResource("2")
+frame = 40
+ease = 7
+screen_place = Vector2(-0.36, 0)
+follow = &"seal"
+follow_look_only = true
+```
+
+### A film at 60 pictures a second, with answers: watch
+
+`tools/ult/ult.sh <id> watch` plays the ultimate in the real battle, unseen, counts the flashes for epilepsy safety from
+every picture, and saves labelled pictures in `pipeline/<id>/work/watch/`. For ultimates with a shot card only.

@@ -13,6 +13,7 @@ class Show:
 	var arena: Array[Node] = []
 	var line := -1
 	var hidden: Array[GeometryInstance3D] = []  # what this set hid of the arena
+	var given_back := false
 
 ## Returns true once the player pressed skip: everything goes.
 var skipped := Callable()
@@ -78,7 +79,12 @@ func _advance(show: Show, delta: float) -> void:
 		show.anim.seek(share * clip.length, true)
 	else:
 		show.anim.advance(delta)
-	if show.node.hides_arena_from >= 0.0 and show.hidden.is_empty() and (line > 0 or share >= show.node.hides_arena_from):
+	if show.given_back:
+		return
+	if state == show.node.gives_arena_back_in:
+		show.given_back = true
+		_give_back(show)
+	elif show.node.hides_arena_from >= 0.0 and show.hidden.is_empty() and (line > 0 or share >= show.node.hides_arena_from):
 		_hide(show)
 
 
@@ -95,9 +101,13 @@ func _hide(show: Show) -> void:
 
 func _remove(show: Show) -> void:
 	_live.erase(show)
+	_give_back(show)
+	remove_child(show.node)
+	show.node.queue_free()
+
+
+func _give_back(show: Show) -> void:
 	for mesh in show.hidden:
 		if is_instance_valid(mesh):
 			mesh.visible = true
 	show.hidden.clear()
-	remove_child(show.node)
-	show.node.queue_free()

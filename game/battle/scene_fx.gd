@@ -31,6 +31,8 @@ var count_scale := 1.0
 var aim_degrees := NAN
 ## Height of the floor under the effect, for smoke. NAN = where the effect stands.
 var floor_y := NAN
+## The weapon a BLADE layer draws its ribbon behind. Set before the node enters the tree; null = no ribbon.
+var blade: BladeHold
 ## Two plays look exactly the same (the test bench).
 var repeatable := false
 
@@ -49,6 +51,8 @@ func _ready() -> void:
 	var rng := RandomNumberGenerator.new()
 	if repeatable:
 		rng.seed = hash(look.id)
+	if blade != null and not blade.is_gone():
+		blade.skeleton.skeleton_updated.connect(_settle_blade)  # goes with this node
 	for layer in look.layers:
 		if layer is SceneFxRampLayer:
 			_ramps.append(SceneFxRamp.new(self, layer as SceneFxRampLayer, rng))
@@ -309,6 +313,21 @@ func aim_turn(at: Node3D) -> float:
 		return 0.0
 	var seen := camera.global_basis.inverse() * global_basis.z
 	return atan2(seen.y, seen.x) if Vector2(seen.x, seen.y).length() > 0.01 else at.rotation.z  # tune-ok
+
+
+## 1, or -1 when a picture turned by `turn` radians has to be mirrored to bulge away from the attacker (the way the
+## effect's own +Z points on the screen).
+func bulge_side(turn: float) -> float:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return 1.0
+	var seen := camera.global_basis.inverse() * global_basis.z
+	return -1.0 if Vector2(-sin(turn), cos(turn)).dot(Vector2(seen.x, seen.y)) < -0.01 else 1.0  # tune-ok
+
+
+func _settle_blade() -> void:
+	for ramp in _ramps:
+		ramp.settle_blade()
 
 
 ## Warm-up mode: every layer is drawn at once (and the sparks emit) so each pipeline compiles; the

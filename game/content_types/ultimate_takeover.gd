@@ -32,6 +32,20 @@ extends Resource
 @export var land_seconds: float
 @export var fade_seconds: float
 
+@export_group("Lamps that follow the hero")
+## Two lamps that stay with her body wherever a path takes it, aimed at her chest. The front one keeps the
+## face readable (skin keeps its own colour when the lamp is nearly white), the back one draws a coloured
+## edge on hair and outline. Energy 0 = no lamp. `at`: metres to her right, up from her feet, and forward.
+## The stage's own rim light can't do this: the toon skin takes a coloured sun on every side of the body.
+@export var front_light_color := Color.WHITE
+@export var front_light_energy: float
+@export var front_light_at: Vector3
+@export var back_light_color := Color.WHITE
+@export var back_light_energy: float
+@export var back_light_at: Vector3
+## Height of the point both lamps aim at, in metres over her feet.
+@export var lamps_aim_height: float
+
 @export_group("Wipe")
 @export var wipe_color: Color
 @export var wipe_edge_color: Color

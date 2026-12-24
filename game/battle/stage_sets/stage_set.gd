@@ -8,6 +8,8 @@ const SCENES := "res://content/presentation/stage_sets"
 
 ## The real arena is hidden from this share of the first line until the set is gone. Below 0 it stays in view.
 @export var hides_arena_from := -1.0
+## The real arena is back from the start of this state on, seen through what is left of the set. Empty: when it is gone.
+@export var gives_arena_back_in: StringName
 ## The middle it keeps free for the fighters, in metres. When the enemies stand wider it grows, at most this much.
 @export var free_radius := 0.0
 @export var most_grown := 1.0
@@ -29,6 +31,9 @@ static func problems_of(scene: PackedScene, path: SetPath) -> PackedStringArray:
 		for state in path.states:
 			if not state in known:
 				out.append("it has no state '%s' (it has: %s)" % [state, ", ".join(known)])
+		var back := (root as StageSet).gives_arena_back_in
+		if back != &"" and not back in known:
+			out.append("it gives the arena back in '%s', which is no state of it" % back)
 	root.free()
 	return out
 

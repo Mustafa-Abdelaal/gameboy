@@ -463,6 +463,7 @@ _data = {
 [node name="Storybook" type="Node3D" unique_id=599967762]
 script = ExtResource("1_s0w4l")
 hides_arena_from = 0.45
+gives_arena_back_in = &"shatter"
 free_radius = 5.4
 most_grown = 1.3
 

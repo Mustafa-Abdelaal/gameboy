@@ -4,6 +4,7 @@
 [ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="light"]
 [ext_resource type="Resource" path="res://content/presentation/fx_palettes/fire.tres" id="fire"]
 [ext_resource type="Resource" path="res://content/presentation/fx_palettes/crimson.tres" id="crimson"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/steel.tres" id="steel"]
 
 [resource]
 script = ExtResource("1")
@@ -13,7 +14,8 @@ roles = Array[StringName]([&"core", &"body", &"deep", &"smoke", &"rock"])
 palettes = {
 &"light": ExtResource("light"),
 &"fire": ExtResource("fire"),
-&"crimson": ExtResource("crimson")
+&"crimson": ExtResource("crimson"),
+&"steel": ExtResource("steel")
 }
 sizes = {
 &"S": 0.6,
@@ -29,6 +31,7 @@ directions = {
 &"up": 90.0,
 &"down": -90.0,
 &"up_right": 45.0,
+&"up_left": 135.0,
 &"down_right": -45.0,
 &"down_left": -135.0
 }
@@ -38,5 +41,8 @@ weights = {
 &"finisher": Vector3(2.2, 1.5, 2)
 }
 hand_bones = Array[StringName]([&"hand_r", &"mixamorig_RightHand", &"mixamorig:RightHand", &"RightHand"])
+blade_bones = Array[StringName]([&"hand_r", &"mixamorig_RightHand", &"mixamorig:RightHand", &"RightHand", &"hand_l", &"mixamorig_LeftHand", &"mixamorig:LeftHand", &"LeftHand"])
+chest_bones = Array[StringName]([&"Chest", &"spine_02", &"mixamorig_Spine1", &"mixamorig:Spine1", &"Spine"])
+hip_bones = Array[StringName]([&"Hips", &"pelvis", &"mixamorig_Hips", &"mixamorig:Hips"])
 min_layer_starts = 3
 min_layer_ends = 3

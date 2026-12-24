@@ -166,9 +166,9 @@ func _write() -> void:
 		_sun.light_energy = p.key_energy
 		_sun.rotation_degrees = Vector3(p.key_angle_degrees.x, p.key_angle_degrees.y, 0.0)
 	if is_instance_valid(_rim):
-		_rim.visible = p.rim_energy > 0.0
+		_rim.visible = p.rim_energy * p.rim_on_surfaces > 0.0
 		_rim.light_color = p.rim_color
-		_rim.light_energy = p.rim_energy
+		_rim.light_energy = p.rim_energy * p.rim_on_surfaces
 		_rim.light_specular = p.rim_specular
 		_rim.rotation_degrees = Vector3(p.rim_angle_degrees.x, p.rim_angle_degrees.y, 0.0)
 	if _floor_material != null:

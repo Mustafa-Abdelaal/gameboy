@@ -176,6 +176,179 @@ def burst_lines(out):
     save_png(out, 512, 512, draw(512, 512, px))
 
 
+def _arc(x, y, span=68.0):
+    """Where (x, y) is on the cut: how far along (0 tail .. 1 head) and how deep inside its outer line. The arc is a
+    circle seen a little from the side; it runs from left to right and bulges up."""
+    up = (y - 0.15) / 0.8 + 0.99
+    return (math.degrees(math.atan2(x, up)) / span + 1) / 2, 0.99 - math.hypot(x, up)
+
+
+def _swell(t, a, b):
+    """0 at both ends, 1 where it is fattest (at a / (a + b))."""
+    if not 0 < t < 1:
+        return 0.0
+    m = a / (a + b)
+    return t ** a * (1 - t) ** b / (m ** a * (1 - m) ** b)
+
+
+def slash_crescent(out):
+    """The body of a cut: a razor edge outside, flat colour behind it, brushed to threads on the inside and at the tail."""
+    def px(x, y):
+        t, d = _arc(x, y)
+        full = 0.34 * _swell(t, 0.95, 0.5)
+        if full <= 0 or d < -0.03 or d > 0.4:
+            return 0, 0, max(0.0, min(1.0, t))
+        thread = 0.65 * noise(t * 2.2 + 3, d * 30 + 2, 3) + 0.35 * noise(t * 5, d * 70, 4)   # long thin lines along the cut
+        wide = full * (1.0 - (0.30 + 0.45 * (1 - t)) * thread)
+        cover = min(d, wide - d)
+        if d > 0.25 * full:                                       # slits open toward the tail and the inside
+            cover = min(cover, (thread - 0.30 - 0.32 * (1 - t) * (d / full)) * 0.12)
+        rim = 0.045 * _swell(t, 1.1, 0.45)
+        body = full * (0.42 + 0.30 * (thread - 0.5)) - d
+        return ramp(cover, 0.005), tone(body, rim - d, 0.005), min(1.0, max(0.0, 0.42 * t + 0.45 * (2.4 * thread - 0.7) + 0.13 * (1 - d / full)))
+    save_png(out, 768, 768, draw(768, 768, px))
+
+
+def slash_edge(out):
+    """The razor line alone, longer than the body and needle-thin at both ends."""
+    def px(x, y):
+        t, d = _arc(x, y, 76.0)
+        half = 0.019 * _swell(t, 1.3, 0.6)
+        side = half - abs(d - 0.008)
+        return ramp(side, 0.004) if half > 0.001 else 0, tone(side - 0.002, side - 0.004, 0.003), max(0.0, min(1.0, t))
+    save_png(out, 768, 768, draw(768, 768, px))
+
+
+def slash_brush(out):
+    """The dark stroke under a cut: a dry brush pulled along it, wider than the cut on both sides."""
+    def px(x, y):
+        t, d = _arc(x, y, 72.0)
+        d += 0.035 * _swell(t, 0.8, 0.8)
+        full = 0.38 * _swell(t, 0.8, 0.7)
+        if full <= 0 or d < -0.03 or d > 0.6:
+            return 0, 0, max(0.0, min(1.0, t))
+        hair = 0.7 * noise(t * 1.8 + 9, d * 34, 12) + 0.3 * noise(t * 4, d * 80, 13)
+        cover = min(d, full * (1 - 0.35 * hair) - d, 1.0 if d < full * 0.35 else (hair - 0.36 - 0.22 * abs(t - 0.6)) * 0.14)
+        return ramp(cover, 0.006), 0.5, min(1.0, max(0.0, 0.30 * t + 0.70 * (2.4 * hair - 0.7)))
+    save_png(out, 768, 768, draw(768, 768, px))
+
+
+def slash_flecks(out):
+    """Slivers thrown off the outer line of a cut, each pointing the way the blade went."""
+    rng, bits = random.Random(8), []
+    for i in range(15):
+        t = 0.30 + 0.66 * (i + rng.random()) / 15
+        a = math.radians((2 * t - 1) * 70)
+        r = 0.99 + rng.uniform(-0.05, 0.10) * t
+        lean = -a * 0.85 + rng.uniform(0.05, 0.30)
+        bits.append((r * math.sin(a), 0.15 + (r * math.cos(a) - 0.99) * 0.8, lean, rng.uniform(0.03, 0.10), rng.uniform(0.005, 0.012), t))
+
+    def px(x, y):
+        best = (0.0, 0.0, 1.0)
+        for cx, cy, lean, long, wide, t in bits:
+            c, s = math.cos(lean), math.sin(lean)
+            along, side = ((x - cx) * c + (y - cy) * s) / long, abs(-(x - cx) * s + (y - cy) * c)
+            if abs(along) < 1:
+                d = wide * (1 - abs(along)) ** 0.8 - side
+                if ramp(d, 0.003) > best[0]:
+                    best = (ramp(d, 0.003), tone(d - 0.001, d - wide * 0.35, 0.002), t)
+        return best
+    save_png(out, 512, 512, draw(512, 512, px))
+
+
+def blunt_star(out):
+    """A fist or a hammer: a fat, lopsided star of few short wedges round a solid middle. No needles, no ring of rays."""
+    long = [0.95, 0.50, 0.66, 0.46, 0.74, 0.52, 0.60]
+    turn = [0.0, 0.92, 1.72, 2.70, 3.48, 4.44, 5.36]
+    outer = spiky(list(zip(turn, long)), 0.37, 0.18)
+    body = spiky([(a, l * 0.80) for a, l in zip(turn, long)], 0.30, 0.18)
+    core = spiky([(a, l * 0.38) for a, l in zip(turn, long)], 0.145, 0.18)
+
+    def px(x, y):
+        return ramp(poly_dist(x, y, outer), 0.008), tone(poly_dist(x, y, body), poly_dist(x, y, core), 0.007), min(1.0, math.hypot(x, y))
+    save_png(out, 512, 512, draw(512, 512, px))
+
+
+def blunt_wedges(out):
+    """Short fat speed wedges round a blow, broad end outside: the air is pushed away, not cut."""
+    rng, wedges = random.Random(21), []
+    for i in range(8):
+        a = (i + rng.uniform(-0.25, 0.25)) * math.tau / 8
+        near = rng.uniform(0.40, 0.50)
+        wedges.append((a, near, near + rng.uniform(0.26, 0.50), rng.uniform(0.028, 0.055), rng.uniform(0, 0.25)))
+
+    def px(x, y):
+        best = (0.0, 0.0, 1.0)
+        for a, r0, r1, wide, late in wedges:
+            c, s = math.cos(a), math.sin(a)
+            along = (x * c + y * s - r0) / (r1 - r0)
+            if 0 < along < 1:
+                d = wide * min(along / 0.75, (1 - along) / 0.25) - abs(-x * s + y * c)
+                if ramp(d, 0.004) > best[0]:
+                    best = (ramp(d, 0.004), tone(d - 0.004, d - wide * 0.45, 0.004), min(1.0, late + 0.75 * along))
+        return best
+    save_png(out, 512, 512, draw(512, 512, px))
+
+
+def ink_sliver(out):
+    """Where a hero was a moment ago: thin upright strokes of ink side by side, torn at their edges, one bright thread."""
+    #          x, y of the middle, half height, half width, lean, when it goes (0 first)
+    strokes = [(0.00, 0.00, 0.97, 0.115, 0.03, 0.75), (-0.27, 0.20, 0.58, 0.085, 0.05, 0.45), (0.25, -0.24, 0.62, 0.095, 0.02, 0.50),
+               (-0.50, -0.18, 0.40, 0.055, 0.06, 0.20), (0.49, 0.22, 0.36, 0.050, 0.04, 0.25), (-0.13, -0.62, 0.32, 0.050, 0.02, 0.35),
+               (0.14, 0.64, 0.28, 0.045, 0.04, 0.35), (0.70, -0.34, 0.22, 0.026, 0.05, 0.05), (-0.72, 0.30, 0.20, 0.026, 0.05, 0.05)]
+
+    def px(x, y):
+        best = (-1.0, -1.0, -1.0, 1.0)
+        for i, (x0, y0, tall, wide, lean, goes) in enumerate(strokes):
+            t = (y - y0) / tall
+            if abs(t) >= 1:
+                continue
+            side = x - x0 - lean * t
+            torn = 0.55 + 0.75 * noise(y * 11 + i * 7, 0.5 if side > 0 else 3.5, 31)
+            half = wide * (1 - abs(t) ** 1.6) * torn
+            if half - abs(side) > best[0]:
+                best = (half - abs(side), half * 0.55 - abs(side), 0.020 * (1 - t * t) - abs(side) if i == 0 else -1.0, goes)
+        d, body, core, goes = best
+        return ramp(d, 0.010), tone(body, core, 0.008), min(1.0, max(0.0, goes + 0.45 * (noise(x * 34, y * 2.2, 33) - 0.5)))
+    save_png(out, 512, 512, draw(512, 512, px))
+
+
+def wisps(out):
+    """Thin threads of light rising side by side, no two alike, each to a point; they appear and die from the bottom up."""
+    rng, threads = random.Random(41), []
+    for i in range(10):
+        near = i % 3 == 0                                      # every third one is thick and tall, the others are hairs
+        threads.append((-0.86 + 1.72 * (i + rng.uniform(-0.3, 0.3)) / 9, rng.uniform(-0.98, -0.55), rng.uniform(0.45, 0.97) if near else rng.uniform(-0.1, 0.7),
+                        rng.uniform(0.026, 0.038) if near else rng.uniform(0.009, 0.016), rng.uniform(0, 6)))
+
+    def px(x, y):
+        best = (0.0, 0.0, 1.0)
+        for x0, low, high, wide, phase in threads:
+            t = (y - low) / (high - low)
+            if 0 < t < 1:
+                d = wide * (math.sin(math.pi * t ** 0.6) ** 1.5) - abs(x - x0 - 0.06 * math.sin(phase + 4.2 * t) * t)
+                if ramp(d, 0.004) > best[0]:
+                    best = (ramp(d, 0.004), tone(d - 0.002, d - wide * (0.72 + 0.4 * t), 0.004), min(1.0, max(0.0, t)))
+        return best
+    save_png(out, 512, 512, draw(512, 512, px))
+
+
+def aura_ring(out):
+    """The calm ring under a blessed friend: a thin line that swells and thins, a broken line inside, small lozenges between."""
+    def px(x, y):
+        r, a = math.hypot(x, y), math.atan2(y, x) / math.tau + 0.5
+        line = 0.010 + 0.016 * (0.5 + 0.5 * math.sin(a * math.tau * 3 + 0.6))
+        outer = line - abs(r - 0.93)
+        dash = (a * 12) % 1.0
+        inner = min(0.009 - abs(r - 0.74), (0.36 - abs(dash - 0.5)) * 0.35)
+        step = ((a * 12 + 0.5) % 1.0 - 0.5) * math.tau * 0.83 / 12
+        gem = 0.042 - abs(r - 0.835) - abs(step) * 1.9
+        d = max(outer, inner, gem)
+        hot = max(outer - line * 0.6, gem - 0.018)
+        return ramp(d, 0.005), tone(1.0, hot, 0.005), (a * 3 + 0.1 * r) % 1.0
+    save_png(out, 512, 512, draw(512, 512, px))
+
+
 def comet(out):
     """A flame drop flying up: the head is at the top, the licks trail below."""
     def px(x, y):
@@ -570,7 +743,9 @@ ALL = {"impact_star": impact_star, "burst_dark": burst_dark, "glint_star": glint
        "mote": mote, "soft_glow": soft_glow, "chunky_noise": chunky_noise, "puff_4x4": puff,
        "flame_cloud": flame_cloud, "smoke_sheet": smoke_sheet,
        "floor_crack": floor_crack, "floor_ring": floor_ring, "slab": slab, "sigil_outer": sigil_outer,
-       "sigil_middle": sigil_middle, "light_shaft": light_shaft, "core_orb": core_orb}
+       "sigil_middle": sigil_middle, "light_shaft": light_shaft, "core_orb": core_orb,
+       "slash_crescent": slash_crescent, "slash_edge": slash_edge, "slash_brush": slash_brush, "slash_flecks": slash_flecks,
+       "blunt_star": blunt_star, "blunt_wedges": blunt_wedges, "ink_sliver": ink_sliver, "wisps": wisps, "aura_ring": aura_ring}
 
 
 def _run(job):

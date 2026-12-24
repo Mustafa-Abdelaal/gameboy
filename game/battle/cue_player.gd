@@ -26,6 +26,8 @@ extends Node
 const DRAWING_LATE := 0.1  # tune-ok
 ## Shortest dash so a contact already close still shows some travel (seconds).
 const MIN_TRAVEL := 0.05  # tune-ok
+## A cue fires on the picture nearest to its frame: half a picture early at 60 a second is on time.
+const LATE_BY := 1.0 / 120.0  # tune-ok
 ## The latest frame a thing in flight shows while its blow has not landed yet (a hair before 0).
 const JUST_BEFORE := -0.01  # tune-ok
 
@@ -73,6 +75,7 @@ var _gen := 0
 var _started_move := false
 var _round := -1  # hits_in_rounds: the hit index of the round in play, -1 = none yet
 var _round_at := 0.0  # game time that round began
+var _things := {}  # the name of each thing a prop cue showed in this move -> its id
 var _warned := {}
 
 
@@ -84,6 +87,8 @@ func setup(battle) -> void:
 	prop_player.name = "Props"
 	prop_player.skipped = _ultimate_skipped
 	prop_player.height_of = _height_of
+	if _b.get("_director") != null:
+		_b._director.thing_spot = thing_spot
 	add_child(prop_player)
 	stage_player = StageCuePlayer.new()
 	stage_player.name = "StageCues"
@@ -222,23 +227,30 @@ func opening() -> void:
 	if _tl == null or not _tl.hits_in_turn:
 		return
 	var gen := _gen
-	var at := 0
 	for cue in MoveTimeline.in_order(_tl.cues):
 		if cue.scope != TimelineCue.Scope.MOVE:
 			continue
-		var frame := _tl.contact_frame + cue.frame
-		if frame > at and not _b.fx.fast:
-			await get_tree().create_timer(seconds(frame - at, _tl.fps), false).timeout
-			if gen != _b._generation:
-				return
-		at = maxi(at, frame)
+		if not _b.fx.fast and not await _until(_tl.contact_frame + cue.frame):
+			return
 		await _fire(cue, _action, 0)
 		if gen != _b._generation:
 			return
 	# The blow comes when the opening is over: a thing in flight still needs its frames until then.
-	if at < _tl.contact_frame and not _hurried() and _tl.cues.any(func(c: TimelineCue) -> bool:
+	if not _hurried() and _tl.cues.any(func(c: TimelineCue) -> bool:
 			return c.kind in [&"prop", &"set"] and c.scope == TimelineCue.Scope.MOVE):
-		await get_tree().create_timer(seconds(_tl.contact_frame - at, _tl.fps), false).timeout
+		await _until(_tl.contact_frame)
+
+
+## Waits for frame `frame` of the opening, counted from its start. Always from the start: waits that follow one
+## another would each end a little late, and an opening of 40 cues would drift away from its clip and its camera.
+## False when the battle restarted.
+func _until(frame: int) -> bool:
+	var gen := _gen
+	while _clock() + LATE_BY < seconds(frame, _tl.fps):
+		await get_tree().process_frame
+		if gen != _b._generation or _tl == null:
+			return false
+	return true
 
 
 ## The event of the move that is playing or played last (its attacker and move), or null after a restart.
@@ -256,6 +268,7 @@ func clear() -> void:
 			extra.queue_free()
 	_extra_schedule_players.clear()
 	_started_once.clear()
+	_things.clear()
 	settle_bodies()
 	_tl = null
 	active = null
@@ -511,6 +524,9 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			_show_prop(cue, ev, idx, actor, target)  # not awaited: the timeline goes on beside it
 		&"set":
 			_show_set(cue, ev, idx, actor, target)  # not awaited: the timeline goes on beside it
+		&"lights_up":
+			if _first_time(cue, 0):
+				_b.end_takeover_dark()
 		&"finisher":
 			pass  # not a moment of its own: the battle asks finisher() when the last blow lands
 		_:
@@ -693,11 +709,17 @@ func _show_prop(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantVie
 	var clock := _prop_frame.bind(cue, ref, _t, landed, config.late_frames)
 	var middle := _spots(TimelineCue.Place.ENEMY_CENTRE, ev, actor, target)
 	var id := prop_player.launch(load(file), path, config, clock, actor, target, target.global_position if middle.is_empty() else middle[0])
+	_things[cue.name] = id
 	_b._pending_hits += 1
 	while gen == _b._generation and prop_player.is_running(id):
 		await get_tree().process_frame
 	if gen == _b._generation:
 		_b._pending_hits -= 1
+
+
+## Where the thing `prop_name` of this move is now, for a camera that follows it; null when it is not to be seen.
+func thing_spot(prop_name: StringName) -> Variant:
+	return prop_player.spot_of(_things[prop_name]) if prop_player != null and _things.has(prop_name) else null
 
 
 ## Stands a set cue's scenery around the enemies. The move is not over before it is gone (`_drain_hits` waits).

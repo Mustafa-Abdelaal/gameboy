@@ -1,0 +1,309 @@
+"""The film test of an ultimate: plays it in the invisible battle at 60 pictures a second and answers yes or no.
+Used by ult.py. The measuring is game/battle/ult_watch_probe.gd; the limits are in shots.json under "watch"."""
+import base64
+import json
+import math
+import os
+import re
+import subprocess
+
+import move
+import ult
+import watch_move as seen
+from watch_move import dot, on_screen, sub
+
+W = ult.TABLE["watch"]
+WHOLE = {"hands": ("LeftHand", "RightHand"), "body": ("Head", "LeftHand", "RightHand", "LeftFoot", "RightFoot"), "head": ("Head",)}
+
+
+def capture(cid, data, strip, frames, labels, first, cols, heads):
+    for path in (data, strip):
+        if os.path.exists(path):
+            os.remove(path)
+    args = ["--watch=" + data, "--scene=res://game/battle/battle.tscn", "--rehearse=" + cid, "--watch-move=ultimate", "--watch-strip=" + strip,
+            "--watch-frames=" + ",".join(map(str, frames)), "--watch-first=%d" % first, "--watch-labels=" + "|".join(labels), "--watch-cols=%d" % cols,
+            "--watch-heads=" + ",".join(map(str, heads))]
+    script = 'source tools/lib_capture.sh; capture_run "$(tools/capture_mirror.sh)" "--fixed-fps 60" -- "$@"'
+    try:
+        p = subprocess.run(["bash", "-c", script, "_"] + args, cwd=ult.ROOT, capture_output=True, text=True, errors="replace", timeout=W["timeout_s"],
+                           env=dict(os.environ, CAPTURE_RES=os.environ.get("CAPTURE_RES", "640x360")))
+    except subprocess.TimeoutExpired:
+        raise ult.Stop("the film took more than %d minutes. Fix: run it again when no other Godot runs (the drawing is done by the processor)" % (W["timeout_s"] // 60))
+    said = [x for x in (p.stdout + p.stderr).splitlines() if re.search("watch:|ERROR", x)]
+    if not os.path.exists(data):
+        raise ult.Stop("the battle did not run: %s" % " | ".join(said)[:900])
+    found = move.read_json(data)
+    found["errors"] = [x for x in said if "SCRIPT ERROR" in x or "SHADER ERROR" in x]
+    return found
+
+
+def pixels(row):
+    raw = base64.b64decode(row["small"])
+    return [(raw[i] / 255, raw[i + 1] / 255, raw[i + 2] / 255) for i in range(0, len(raw), 3)]
+
+
+def light(rgb):
+    """Relative luminance, 0 black to 1 white."""
+    r, g, b = ((c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4) for c in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def flashes(pictures):
+    """The usual rule for safe flashing: a flash is a pair of opposite changes of 10% or more of full light, the darker
+    side under 80%, on a quarter of the screen at once. -> frames on which such a change was complete"""
+    n = len(pictures[0])
+    edge, way = [p for p in pictures[0]], [0] * n
+    out, wave = [], 0
+    for f in range(1, len(pictures)):
+        up = down = 0
+        for i, now in enumerate(pictures[f]):
+            step = now - edge[i]
+            if (way[i] >= 0 and now > edge[i]) or (way[i] <= 0 and now < edge[i]):
+                if way[i] and abs(step) > 0:
+                    edge[i] = now       # still going the same way
+                    continue
+            if abs(step) >= W["flash_step"] and min(now, edge[i]) < W["flash_dark"]:
+                way[i] = 1 if step > 0 else -1
+                edge[i] = now
+                up += step > 0
+                down += step < 0
+        for count, sign in ((up, 1), (down, -1)):
+            if count >= n * W["flash_area"] and wave != sign:
+                out.append(f)
+                wave = sign
+    return out
+
+
+def most_in(frames, window):
+    return max([sum(a <= f < a + window for f in frames) for a in frames] + [0])
+
+
+def where_ok(words, spot):
+    """Is a point of the screen (-1..1 both ways) where the card's words say?"""
+    if spot is None:
+        return False
+    x, y = spot[0], spot[1]
+    return not ("left" in words and x > -W["side"] or "right" in words and x < W["side"] or "top" in words and y < W["high"] or "bottom" in words and y > -W["high"]
+                or "middle" in words and (abs(x) > W["middle"] or not words & {"top", "bottom"} and abs(y) > 2 * W["middle"]))
+
+
+def inside(spot):
+    return spot is not None and abs(spot[0]) <= W["edge"] and abs(spot[1]) <= W["edge"]
+
+
+def share(rows, test):
+    found = [test(r) for r in rows]
+    found = [x for x in found if x is not None]
+    return sum(found) / len(found) if found else None
+
+
+def middle(body):
+    b = body["bones"]
+    return b.get("Chest") or b.get("Hips") or body["feet"]
+
+
+def near_line(eye, at, thing, size):
+    """Does a ball of this size stand between two points?"""
+    way = sub(at, eye)
+    along = dot(sub(thing, eye), way) / max(dot(way, way), 1e-6)
+    if not 0.02 < along < 0.95:
+        return False
+    foot = [e + w * along for e, w in zip(eye, way)]
+    return dot(sub(thing, foot), sub(thing, foot)) ** 0.5 < size / 2
+
+
+def body_share(row, see):
+    """How much of the picture's height her body fills, feet to head."""
+    ys = [spot[1] for spot in (see(row, p) for p in row["hero"].get("all") or row["hero"]["bones"].values()) if spot]
+    return (max(ys) - min(ys)) / 2 if ys else 0.0
+
+
+def size_seen(row, at, metres):
+    """How much of the picture's height a thing of this many metres fills at that place."""
+    camera = row["camera"]
+    return metres / max(2 * dot(sub(at, camera["at"]), [-x for x in camera["back"]]) * math.tan(math.radians(camera["fov"] / 2)), 1e-6)
+
+
+def burnt(rows):
+    """The pictures of her face -> (share of nearly white points, blue as a share of red), or None without a face"""
+    dots = [p for r in rows if r.get("skin") for p in pixels({"small": r["skin"]})]
+    if not dots:
+        return None
+    return sum(min(p) >= W["burnt"] for p in dots) / len(dots), sum(p[2] for p in dots) / max(sum(p[0] for p in dots), 1e-6)
+
+
+def shown(card):
+    """What the card's own rows say one must see -> [(words, a, b, where(row) -> [(point, metres)], least share of the height)]"""
+    out = []
+    for r in card.rows["P"]:
+        a, b = ult.ends(r[0])
+        if r[2] in ("grow", "hover", "fly", "lock") and r[3] != "behind_hero" and b - a >= 6:
+            out.append(("the %s (%s)" % (r[1], r[2]), a, b, lambda row: [(t["at"], t["size"]) for t in row["things"] if t["place"] != "behind_hero"], W["thing_tall"]))
+    for r in card.rows["A"]:
+        a, b = ult.ends(r[0])
+        hands = {"R_hand": ["RightHand"], "L_hand": ["LeftHand"], "both_hands": ["LeftHand", "RightHand"]}.get(r[2])
+        if hands and r[1] in ("cast", "gather", "toss"):
+            out.append(("her hand%s (%s)" % ("s" if len(hands) > 1 else "", r[1]), (a + b) // 2, b, lambda row, hands=hands: [(row["hero"]["bones"][h], W["hand_m"]) for h in hands if h in row["hero"]["bones"]], W["hand_tall"]))
+    return out
+
+
+def answers(card, data):
+    """-> [(question, ok, why, fix)]"""
+    rows, out, aspect = data["rows"], [], data["aspect"]
+    shots = [ult.read_shot(r) for r in card.rows["S"]]
+    first, last = shots[0]["a"], shots[-1]["b"]
+    say = lambda *x: out.append(x)
+    see = lambda row, at: on_screen(row["camera"], at, aspect)
+    hit = next((n for n, r in enumerate(rows) if r["hit"]), None)
+    blow = None if hit is None else hit + first
+
+    for i, s in enumerate(shots, 1):
+        part = rows[max(s["a"] - first, 0) + W["skip"]:max(s["b"] - first - W["skip"], 0)]
+        name = "shot %d (%d>%d %s)" % (i, s["a"], s["b"], s.get("shot", "game idle"))
+        if not part or s["game"]:
+            continue
+        info = ult.SHOTS[s["shot"]]
+        who = [("hero", lambda r: [r["hero"]]), ("enemies", lambda r: r["enemies"])]
+        for word, get in who:
+            words = s[word] - {"silhouette"}
+            if "not_seen" in words:
+                there = share(part, lambda r: any(not b["hidden"] and inside(see(r, middle(b))) for b in get(r)))
+                say("%s: %s not seen" % (name, word), there <= 1 - W["seen_share"], "in the picture %.0f%% of the time" % (there * 100), "the S row hides them; is it wired? Run wire")
+                continue
+
+            # only the head and shoulders of a dark shape in front stand in the picture
+            point = (lambda b: b["bones"].get("Head") or middle(b)) if "silhouette" in s[word] else middle
+
+            def placed(r):
+                bodies = [see(r, point(b)) for b in get(r) if not b["hidden"]]
+                bodies = [b for b in bodies if b]
+                if not bodies:
+                    return False
+                spot = [sum(b[k] for b in bodies) / len(bodies) for k in (0, 1)]
+                if info["whole"] == "eyes" and word == "hero":
+                    spot = (see(r, seen.head_of(r["hero"], data["hero_height"])) or bodies[0])[:2]
+                    return inside(spot) and where_ok(words, (spot[0], 0.0))    # a face fills the picture from top to bottom
+                return inside(spot) and where_ok(words, spot)
+            part_there = part[len(part) * 3 // 4:] if s["move"] != "still" else part    # a moving camera is judged where it arrives
+            there = share(part_there, placed)
+            at = [see(part_there[-1], point(b)) for b in get(part_there[-1])]
+            say("%s: %s at %s" % (name, word, " ".join(sorted(words))), there >= W["seen_share"], "%.0f%% of the time, at the end %s" % (there * 100, " ".join("%.1f,%.1f" % a[:2] if a else "behind" for a in at)),
+                "say in the S row where they are, or change size=, yaw or the move")
+        if "not_seen" in s["hero"]:
+            continue
+        if info.get("tall"):
+            tall = sorted(body_share(r, see) for r in part_there)[len(part_there) // 2]
+            say("%s: she is big enough" % name, tall >= info["tall"], "%.0f%% of the picture's height, at least %.0f%%" % (tall * 100, info["tall"] * 100),
+                "size= bigger in the S row: %.2f" % (s["more"].get("size", info["size"]) * info["tall"] / max(tall, 0.01) * 1.05))
+        face = burnt(part)
+        if face:
+            say("%s: her face is not burnt out" % name, face[0] <= W["burnt_share"], "%.0f%% nearly white, at most %.0f%%" % (face[0] * 100, W["burnt_share"] * 100), "front_light_energy lower in the takeover file, see references/surroundings.md")
+            say("%s: her skin keeps its colour" % name, face[1] >= W["own_colour"], "blue is %.0f%% of red, at least %.0f%%" % (face[1] * 100, W["own_colour"] * 100), "rim_energy lower and key_color nearly white in content/lighting/%s_ultimate.tres" % card.cid)
+        need = WHOLE.get(info["whole"])
+        if need:
+            cut = {b: 1 - share(part, lambda r, b=b: inside(see(r, r["hero"]["bones"][b])) if b in r["hero"]["bones"] else None) for b in need}
+            worst = max(cut, key=cut.get)
+            say("%s: %s not cut" % (name, " and ".join(need)), cut[worst] <= 1 - W["seen_share"], "%s out of the picture %.0f%% of the time" % (worst, cut[worst] * 100), "a smaller size= or a wider shot")
+        if info["whole"] in ("eyes", "head") and s["yaw"] > 60:
+            eyes = [r["head"]["eyes"] for r in part if "eyes" in r.get("head", {})]
+            if eyes:
+                say("%s: her eyes free" % name, sum(eyes) / len(eyes) >= W["eyes_share"], "%.0f%% of the nearer eye seen" % (100 * sum(eyes) / len(eyes)), "another yaw, or a hand gesture lower than the face")
+        free = share(part, lambda r: not any(near_line(r["camera"]["at"], seen.head_of(r["hero"], data["hero_height"]), t["at"], t["size"]) for t in r["things"] if t["place"] != "behind_hero"))
+        say("%s: nothing between the camera and her face" % name, free >= W["seen_share"], "free %.0f%% of the time" % (free * 100), "a smaller P row, or another place for it")
+        jumps = []
+        for n in range(max(s["a"] - first, 0) + 2, min(s["b"] - first - W["skip"], len(rows) - 1)):    # the game may start the next shot 2 frames early
+            if blow is not None and 0 <= n - hit < W["shake_frames"]:
+                continue
+            old, a, b = rows[n - 2]["camera"], rows[n - 1]["camera"], rows[n]["camera"]
+            far = max(dot(sub(b["at"], middle(rows[n]["hero"])), sub(b["at"], middle(rows[n]["hero"]))) ** 0.5, 0.5)
+            step = [y - x for x, y in zip(a["at"], b["at"])]
+            was = [y - x for x, y in zip(old["at"], a["at"])]
+            change = dot(sub(step, was), sub(step, was)) ** 0.5 / far
+            turn = seen.degrees_between(a["back"], b["back"]) - seen.degrees_between(old["back"], a["back"])
+            if change > W["step_share"] or turn > W["turn_deg"]:
+                jumps.append(n + first)
+        say("%s: no jump inside" % name, not jumps, "at %s" % ", ".join(map(str, jumps[:4])) if jumps else "steady", "the S rows there: use `runs on` with travel, or a real cut")
+
+    for words, a, b, spots, least in shown(card):
+        part = [r for r in rows[max(a - first, 0):max(b - first, 0)] if not r["hero"]["hidden"]]
+        if not part:
+            continue
+        good = share(part, lambda r: any(inside(see(r, at)) and size_seen(r, at, m) >= least for at, m in spots(r)))
+        big = max([size_seen(r, at, m) for r in part for at, m in spots(r) if see(r, at)] + [0])
+        say("%d>%d: %s can be seen" % (a, b, words), good >= W["seen_share"], "in the picture %.0f%% of the time, at most %.0f%% of its height" % (good * 100, big * 100),
+            "in the S row of that time: size= bigger when it is too small; when it is outside, size= smaller or another place for it in the P row")
+    say("the hit is on frame 0", hit is not None and abs(blow) <= W["hit_off"], "at %s" % blow, "a T row or the length of the first A rows")
+    on = [n for n, r in enumerate(rows) if not r["hud"]]
+    say("bars hidden from the start to the end", bool(on) and on[0] <= W["skip"] and len(on) >= (last - first) * 0.8, "hidden %s" % ("%d>%d" % (on[0] + first, on[-1] + first) if on else "never"), "a W row `stage dark`")
+    over = len(rows) - 1 + first
+    say("bars back and the battle goes on", data["ended"] and rows[-1]["hud"], "after %d" % (on[-1] + first if on else over), "")
+    if on:
+        say("it lasts as long as the card says", abs(on[-1] + first - last) <= W["length_off"], "to %d, card %d" % (on[-1] + first, last), "the clip is longer than the A rows: shorten it")
+    small = [pixels(r) for r in rows]
+    lit = [[light(p) for p in s] for s in small]
+    marks = flashes(lit)
+    pairs = most_in(marks, W["flash_window"]) // 2
+    say("safe for eyes: flashes", pairs <= W["flashes"], "%d in the worst second, bright changes at %s" % (pairs, ", ".join(str(m + first) for m in marks) or "none"), "fewer or smaller bright effects within one second")
+    red = [n for n, s in enumerate(small) if sum(p[0] > 0.3 and p[0] / max(sum(p), 1e-6) >= W["red"] for p in s) >= W["red_area"] * len(s)]
+    say("safe for eyes: strong red", not red, "a quarter of the screen %s" % (", ".join(str(n + first) for n in red[:4]) if red else "never"), "a red thing fills the screen: a wider shot for it (FAR_SIDE), or a smaller P row")
+    b, a = data["before"], data["after"]
+    wrong = []
+    if set(b["meshes"]) - set(a["meshes"]):
+        wrong.append("gone: %s" % ", ".join(sorted(set(b["meshes"]) - set(a["meshes"]))[:3]))
+    wrong += ["%s %s, was %s" % (k, a[k], b[k]) for k in ("ambient", "exposure") if abs(a[k] - b[k]) > W["same_light"]]
+    wrong += ["%s %s, was %s" % (k, a[k], b[k]) for k in ("hud", "speed", "sets") if a[k] != b[k]]
+    wrong += ["light %s" % k for k in b["lights"] if abs(a["lights"].get(k, 0) - b["lights"][k]) > W["same_light"]]
+    for k, body in b["bodies"].items():
+        now = a["bodies"].get(k, body)
+        if now["hidden"] != body["hidden"] or now["alive"] and dot(sub(now["at"], body["at"]), sub(now["at"], body["at"])) ** 0.5 > W["same_m"]:
+            wrong.append("%s not back in place" % k)
+    say("the arena is the same as before", not wrong, "; ".join(wrong) or "things, light, bodies, speed", "end every set, light and dim in the card")
+    say("no errors in the game", not data["errors"], (data["errors"] or ["none"])[0][:160], "")
+    return out
+
+
+def stills(shots, first):
+    """Pictures of the film to keep: near the start, in the middle and near the end of every shot."""
+    out = []
+    for i, s in enumerate(shots, 1):
+        for n in range(W["stills"]):
+            at = s["a"] + 2 + round((s["b"] - s["a"] - 4) * n / (W["stills"] - 1))
+            out.append((at - first, "shot %d %s %s" % (i, s.get("shot", "game idle"), "" if s["game"] else s["move"])))
+    return out
+
+
+def heads(shots, first):
+    """The pictures on which the slow eye test runs: a few of every shot that shows the face."""
+    out = []
+    for s in shots:
+        if not s["game"] and ult.SHOTS[s["shot"]]["whole"] in ("eyes", "head") and s["yaw"] > 60:
+            out += [s["a"] - first + W["skip"] + round((s["b"] - s["a"] - 2 * W["skip"]) * (n + 0.5) / W["heads"]) for n in range(W["heads"])]
+    return out
+
+
+def watch(card, only=None):
+    timeline = "content/presentation/timelines/%s_ultimate.tres" % card.cid
+    if not ult.wm.exists(timeline) or timeline not in ult.wm.read(ult.skin_path(card.cid)):
+        raise ult.Stop("the game does not play this card yet. Fix: tools/ult/ult.sh %s wire" % card.cid)
+    move.check_memory()
+    shots = [ult.read_shot(r) for r in card.rows["S"]]
+    first = shots[0]["a"]
+    work = os.path.join(ult.ROOT, "pipeline", card.cid, "work", "watch")
+    os.makedirs(work, exist_ok=True)
+    picked = [(int(f) - first, "") for f in sorted(only.split(","), key=int)] if only else stills(shots, first)
+    name = card.name + ("_frames" if only else "")
+    strip = os.path.join(work, name + ".png")
+    data = capture(card.cid, os.path.join(work, name + ".json"), strip, [p[0] for p in picked], [p[1] for p in picked], first, 2 if only else W["stills"], [] if only else heads(shots, first))
+    if only:
+        print("PICTURE %s" % strip)
+        return 0
+    found = answers(card, data)
+    for question, ok, why, fix in found:
+        print("ANSWER  %s  %s (%s)" % ("yes" if ok else "NO ", question, why))
+    for question, ok, why, fix in found:
+        if not ok:
+            print("  FIX  %s: %s" % (question, fix or "read the numbers above"))
+    print("PICTURE %s  (hold every picture against the last field of its S row)" % strip)
+    bad = sum(not x[1] for x in found)
+    print("PASS  every answer is yes" if not bad else "FAIL  %d answers are no" % bad)
+    return 1 if bad else 0
