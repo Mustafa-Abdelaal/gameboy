@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/battle/stage_sets/stage_set.gd" id="1_3pre2"]
+[ext_resource type="ArrayMesh" path="res://assets/props/shared/pages_plain_burst.res" id="2_ise1r"]
+[ext_resource type="Material" path="res://content/presentation/stage_sets/pages_plain_burst.tres" id="3_2tafl"]
+[ext_resource type="ArrayMesh" path="res://assets/props/shared/pages_plain_snow.res" id="4_ntagf"]
+[ext_resource type="Material" path="res://content/presentation/stage_sets/pages_plain_snow.tres" id="5_pheuw"]
+
+[sub_resource type="Animation" id="Animation_danmx"]
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Burst:instance_shader_parameters/share")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.62]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Snow:instance_shader_parameters/share")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.33, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.35]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SnowNear:instance_shader_parameters/share")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.3]
+}
+
+[sub_resource type="Animation" id="Animation_k3t2h"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Burst:instance_shader_parameters/share")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.62, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Snow:instance_shader_parameters/share")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.35, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SnowNear:instance_shader_parameters/share")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.3, 0.75]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j4scl"]
+_data = {
+&"burst": SubResource("Animation_danmx"),
+&"snow": SubResource("Animation_k3t2h")
+}
+
+[node name="PagesPlain" type="Node3D"]
+script = ExtResource("1_3pre2")
+
+[node name="Burst" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("2_ise1r")
+surface_material_override/0 = ExtResource("3_2tafl")
+
+[node name="Snow" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("4_ntagf")
+surface_material_override/0 = ExtResource("5_pheuw")
+
+[node name="SnowNear" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7660444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.7660444, 0, -0.4, 8.5)
+cast_shadow = 0
+mesh = ExtResource("4_ntagf")
+surface_material_override/0 = ExtResource("5_pheuw")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_j4scl")

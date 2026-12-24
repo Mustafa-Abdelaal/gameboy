@@ -346,6 +346,13 @@ class DarkThatStartsLater(unittest.TestCase):
     def test_a_dark_from_the_first_frame_needs_no_extra_cue(self):
         self.assertEqual([c for c in ult.build(swap("", ""))["cues"] if c["kind"] == "hud"], [])
 
+    def test_without_a_dark_the_takeover_brings_the_bars_back(self):
+        card = ult.Card("alice", CARD, "\n".join(x for x in TEXT.splitlines() if not (x.startswith("W |") and "stage dark" in x)))
+        cues = ult.build(card)["cues"]
+        self.assertEqual([c for c in cues if c["kind"] in ("hud", "duck")], [])
+        opening = [c for c in cues if c["kind"] in ("takeover", "lights_up")]
+        self.assertEqual([(c["kind"], c["scope"], c["frame"]) for c in opening], [(k, ult.MOVE, cues[0]["frame"]) for k in ("takeover", "lights_up")])
+
     def test_an_edge_light_nobody_knows(self):
         self.assertEqual(faults(self.card()), [])
         self.assertTrue(any("no edge light 'pink'" in x for x in faults(self.card("rim=white", "rim=pink"))))

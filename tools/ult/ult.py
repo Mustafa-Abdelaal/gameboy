@@ -675,9 +675,9 @@ def build(card):
             cue(t(ends(dark[0])[0]), "hud", name="show")
         cue(t(ends(dark[0])[0]), "takeover")
         cue(t(ends(dark[0])[1]), "lights_up")
-    else:
-        cue(start, "hud", name="hide")
-        cue(start, "duck", name="on")
+    else:       # only the takeover gives the bars back after the blow (a `hud show` there is refused); its dark ends in the same picture
+        cue(start, "takeover")
+        cue(start, "lights_up")
         notes.append("No W row `stage dark`: the arena keeps its light, only the bars hide")
     cue(start, "camera_move", name=cid + "_ult")
     for kind in ("overlay", "banner"):  # every hero's ultimate opens with a short dim and the hero's name
@@ -809,9 +809,6 @@ def build(card):
     # the way back
     back = next(s for s in shots if s["game"])
     cue(t(back["a"]), "camera_shot", name="idle")
-    if not dark:
-        cue(t(back["a"]), "hud", name="show")
-        cue(t(back["a"]), "duck", name="off")
     beats = [(r[1], wm.half(wm.span(r)[0]) - start, wm.half(wm.span(r)[1]) - start) for r in rows["A"]]
     beats = [(n, max(a, 0), b) for n, a, b in beats if b > max(a, 0)]
     order = sorted(range(len(cues)), key=lambda n: (cues[n]["frame"], n))

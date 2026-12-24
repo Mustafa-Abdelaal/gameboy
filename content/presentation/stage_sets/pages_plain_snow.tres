@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/battle/stage_sets/loose_paper.gdshader" id="1_paper"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_paper")
+shader_parameter/tones = PackedVector3Array(0.76, 0.74, 0.69, 0.3, 0.29, 0.28, 0.025, 0.025, 0.03, 0.76, 0.74, 0.69, 0.76, 0.74, 0.69, 0.76, 0.74, 0.69, 0.76, 0.74, 0.69, 0.76, 0.74, 0.69, 0.76, 0.74, 0.69, 0.76, 0.74, 0.69, 0.76, 0.74, 0.69, 0.36, 0.36, 0.37)
+shader_parameter/thrown = 0.0
+shader_parameter/drag = null
+shader_parameter/from_height = null
+shader_parameter/falls = null
+shader_parameter/sways = Vector4(0.3, 0.45, 0, 0)
+shader_parameter/snow_fall = null
+shader_parameter/bend = null
+shader_parameter/light_from = null
+shader_parameter/dark_side = null
+shader_parameter/glint = null
+shader_parameter/glint_from = null
+shader_parameter/near_gone = null
+shader_parameter/near_full = null
