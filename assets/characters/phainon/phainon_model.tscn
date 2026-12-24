@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://assets/characters/phainon/phainon.glb" id="1_glb"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/phainon/phainon_imported.res" id="9_imported"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/phainon/phainon_reset.res" id="9_reset"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/phainon/phainon_anims.res" id="custom_lib"]
 
 [node name="PhainonModel" type="Node3D"]
 
@@ -14,4 +15,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Wrap/Rig"]
 libraries/ = ExtResource("9_reset")
 deterministic = true
+libraries/custom = ExtResource("custom_lib")
 libraries/imported = ExtResource("9_imported")

@@ -1,11 +1,12 @@
 {"parts": [
-  {"clip": "imported/Ani_StandBy", "to": 0.13, "blend": 0.2},
-  {"clip": "imported/Shared_hsr_male_Run", "from": 0.193, "to": 0.77, "speed": 0.96, "blend": 0.117},
-  {"clip": "imported/Shared_hsr_male_RunStop_R", "from": 0.117, "to": 0.3, "floor": true, "blend": 0.25},
-  {"clip": "imported/Ani_Skill01", "from": 0.099, "to": 0.297, "speed": 0.85, "at_home": true, "blend": 0.1},
-  {"clip": "imported/Ani_Skill01", "from": 0.299, "to": 0.41, "speed": 0.35, "at_home": true, "blend": 0},
-  {"clip": "imported/Ani_Skill01", "from": 0.427, "to": 0.51, "at_home": true, "blend": 0},
-  {"clip": "imported/Ani_Skill01", "from": 0.527, "to": 0.71, "at_home": true, "blend": 0},
-  {"clip": "imported/Ani_Skill01", "from": 0.716, "to": 0.885, "speed": 0.35, "at_home": true, "blend": 0.4},
-  {"clip": "imported/Ani_StandBy", "to": 0.33}
+  {"clip": "imported/Ani_StandBy", "to": 0.1, "blend": 0.15},
+  {"clip": "imported/Shared_hsr_male_Run", "from": 0.658, "to": 0.74, "speed": 1.23, "arms": "Arms_SwordLow", "blend": 0},
+  {"clip": "imported/Shared_hsr_male_Run", "from": 0.021, "to": 0.76, "speed": 1.23, "arms": "Arms_SwordLow", "blend": 0.117},
+  {"clip": "imported/Shared_hsr_male_Run", "from": 0.349, "to": 0.505, "speed": 0.85, "at_home": true, "blend": 0.1},
+  {"clip": "imported/Ani_Skill01toSkill02", "from": 0.17, "to": 0.2, "speed": 0.9, "blend": 0},
+  {"clip": "imported/Ani_Skill01toSkill02", "from": 0.207, "to": 0.45, "speed": 0.39, "planned_speed": 0.39, "blend": 0.117},
+  {"clip": "imported/Ani_MazeAttack01", "from": 0.123, "to": 0.133, "speed": 0.026, "planned_speed": 0.026, "blend": 0},
+  {"clip": "imported/Ani_MazeAttack01", "from": 0.145, "to": 0.183, "speed": 0.75, "blend": 0},
+  {"clip": "imported/Ani_MazeAttack01", "from": 0.183, "to": 0.19, "speed": 0.0105, "planned_speed": 0.0105, "blend": 0.05},
+  {"clip": "imported/Ani_StandBy", "to": 0.47}
 ]}

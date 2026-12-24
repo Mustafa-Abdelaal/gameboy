@@ -5,7 +5,7 @@ Frames are 60 a second and frame 0 is the blessing reaching the ally. Words from
 Brought to today's rules on 2026-12-24: sound rows, the new effects, and light with a colour the game knows. No camera row: a move for an ally gets no camera move of its own, so `wire` would drop a face shot.
 Two things the game cannot do yet: there is no buff slot in battle, and an ally has no "receives it" or "stands taller" animation. Until then the glow, the updraft and the sound have to carry the second half.
 
-For the builder: run `form`, `find`, `plan`, `try`, `keep`, then stop and report "buff: no slot yet". Do not run `watch`, and change nothing in `content/`. `wire --dry-run` lists `receive` and `power_up` as not in the game: that is expected.
+For the builder: run `build` like for every form. For a buff it ends after `keep`, without a film, and the result is "kept, buff: no slot yet". Change nothing in `content/`.
 
 ```form
 MOVE: Alice_Buff_StandTall

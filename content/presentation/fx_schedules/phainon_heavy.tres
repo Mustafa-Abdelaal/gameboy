@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+preset = &"dash_lines"
+palette = &"light"
+size = &"M"
+direction = &"auto"
+at = "contact-98"
+weight = &"light"
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+preset = &"dust_puff"
+palette = &"fire"
+size = &"M"
+direction = &"auto"
+at = "contact-80"
+weight = &"light"
+on = &"hero"
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+preset = &"charge_gather"
+palette = &"light"
+size = &"L"
+direction = &"auto"
+at = "contact-70"
+weight = &"light"
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+preset = &"ground_slam"
+palette = &"light"
+size = &"L"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+preset = &"shock_floor"
+palette = &"light"
+size = &"L"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+preset = &"hit_blunt"
+palette = &"light"
+size = &"L"
+direction = &"up"
+at = "contact"
+weight = &"light"
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("entry")
+preset = &"launch_streak"
+palette = &"light"
+size = &"M"
+direction = &"up"
+at = "contact"
+weight = &"light"
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("entry")
+preset = &"dust_puff"
+palette = &"fire"
+size = &"L"
+direction = &"auto"
+at = "contact+2"
+weight = &"light"
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7")])

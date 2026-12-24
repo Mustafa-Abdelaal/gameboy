@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://content/presentation/phainon_cloth.tres" id="cloth"]
 [ext_resource type="PackedScene" path="res://assets/weapons/phainon_weapon/phainon_weapon.tscn" id="w_weapon"]
 [ext_resource type="Resource" path="res://content/presentation/toon/phainon_toon.tres" id="toon"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/phainon_heavy.tres" id="tl_heavy"]
 
 [resource]
 script = ExtResource("script")
@@ -31,7 +32,7 @@ moments = {
 move_anims = {
 &"phainon_basic": [&"imported/Ani_Skill01"],
 &"phainon_light": [&"imported/Ani_MazeAttack01"],
-&"phainon_heavy": [&"imported/Ani_Skill02"],
+&"phainon_heavy": [&"custom/Phainon_Heavy_Skyfall"],
 &"phainon_ultimate": [&"imported/Ani_Skill03"],
 &"phainon_assist": [&"imported/Ani_MazeSkill01"],
 &"phainon_signature": [&"imported/Ani_Skill02"],
@@ -42,3 +43,12 @@ weapon_scene = ExtResource("w_weapon")
 weapon_offset = Vector3(-0.0006, 0.0235, 0.09)
 weapon_rotation_degrees = Vector3(2.3625, 2.4652, 92.4387)
 toon_preset = ExtResource("toon")
+timelines = {
+&"phainon_heavy": ExtResource("tl_heavy")
+}
+move_hit_sounds = {
+&"phainon_heavy": &"hit_heavy"
+}
+move_swing_sounds = {
+&"phainon_heavy": &"swing_heavy"
+}
