@@ -6,10 +6,10 @@
 script = ExtResource("1_lp")
 id = &"gintoki_ultimate"
 ambient_color = Color(0.16, 0.19, 0.29, 1)
-ambient_energy = 0.84
-sky_energy = 0.5
-key_color = Color(1, 0.97, 0.94, 1)
-key_energy = 0.98
+ambient_energy = 0.96
+sky_energy = 0.18
+key_color = Color(0.6, 0.74, 1, 1)
+key_energy = 1.12
 key_angle_degrees = Vector2(-30, -60)
 rim_color = Color(0.85, 0.92, 1, 1)
 rim_energy = 2.6

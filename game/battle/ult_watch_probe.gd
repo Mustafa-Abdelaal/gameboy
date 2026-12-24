@@ -8,8 +8,11 @@ extends RefCounted
 ##   --watch-heads=9,20,... (pictures on which the slow eye test runs)
 ##   --watch-only=70:140,... (pictures since the start: nothing is drawn outside them, and the film ends with the last)
 ##   --watch-first=<card frame of the start> --watch-labels=<text>|<text>|... [--watch-cols=3]
+##   --watch-pages=<pages.json> small picture files beside the sheet: [{out, head: [lines], stills: [numbers]}]
 
 const SMALL := Vector2i(16, 9)  # tune-ok
+const PAGE_WIDE := 1500  # tune-ok
+const PAGE_LINE := 34  # tune-ok
 const MAX_FRAMES := 900  # tune-ok
 const REST_FRAMES := 20  # tune-ok
 const FACE_EVERY := 6  # tune-ok
@@ -97,6 +100,10 @@ static func run(tree: SceneTree, args: Dictionary) -> int:
 	file.close()
 	if args.has("watch-strip") and not stills.is_empty() and not await _sheet(tree, stills, args):
 		return 1
+	if args.has("watch-pages"):
+		for page: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(args["watch-pages"])):
+			if not await _page(tree, stills, page, int(args.get("watch-first", "0"))):
+				return 1
 	print("watch: %d frames measured, %d pictures" % [rows.size(), stills.size()])
 	return 0
 
@@ -194,10 +201,48 @@ static func _sheet(tree: SceneTree, stills: Array[Dictionary], args: Dictionary)
 		label.position = at + Vector2(8, 4)  # tune-ok
 		label.add_theme_font_size_override("font_size", 18)  # tune-ok
 		page.add_child(label)
+	return await _save(tree, page, args["watch-strip"])
+
+
+## One small file: the words above, then this shot's pictures side by side, each with its card frame.
+static func _page(tree: SceneTree, stills: Array[Dictionary], wanted: Dictionary, first: int) -> bool:
+	var mine := (wanted["stills"] as Array).filter(func(n: float) -> bool: return int(n) < stills.size())
+	if mine.is_empty():
+		return true
+	var size: Vector2i = stills[0]["image"].get_size()
+	var wide := PAGE_WIDE / mine.size()
+	var cell := Vector2i(wide, wide * size.y / size.x)
+	var top := PAGE_LINE * (wanted["head"] as Array).size()
+	var page := SubViewport.new()
+	page.size = Vector2i(PAGE_WIDE, top + MoveWatchProbe.LABEL_HEIGHT + cell.y)
+	page.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	tree.root.add_child(page)
+	_write(page, "\n".join(PackedStringArray(wanted["head"])), Vector2(8, 4), 22)  # tune-ok
+	for place in mine.size():
+		var still: Dictionary = stills[int(mine[place])]
+		var image: Image = still["image"].duplicate()
+		image.resize(cell.x, cell.y, Image.INTERPOLATE_LANCZOS)
+		var picture := TextureRect.new()
+		picture.texture = ImageTexture.create_from_image(image)
+		picture.position = Vector2(cell.x * place, top + MoveWatchProbe.LABEL_HEIGHT)
+		page.add_child(picture)
+		_write(page, "frame %d" % (int(still["frame"]) + first), Vector2(cell.x * place + 8, top + 4), 18)  # tune-ok
+	return await _save(tree, page, wanted["out"])
+
+
+static func _write(page: SubViewport, text: String, at: Vector2, size: int) -> void:
+	var label := Label.new()
+	label.text = text
+	label.position = at
+	label.add_theme_font_size_override("font_size", size)
+	page.add_child(label)
+
+
+static func _save(tree: SceneTree, page: SubViewport, path: String) -> bool:
 	for i in 3:  # tune-ok
 		await RenderingServer.frame_post_draw
-	var error := page.get_texture().get_image().save_png(args["watch-strip"])
+	var error := page.get_texture().get_image().save_png(path)
 	page.queue_free()
 	if error != OK:
-		printerr("watch: could not save %s" % args["watch-strip"])
+		printerr("watch: could not save %s" % path)
 	return error == OK

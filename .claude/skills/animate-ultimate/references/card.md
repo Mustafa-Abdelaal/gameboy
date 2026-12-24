@@ -44,7 +44,7 @@ that follow each other are one long look. `fly`, `skid`, `recover` after the hit
 `tumble` = they come down, hit the floor and bounce. `lie` = they lie still on the floor. `recover` = they get up; it is the last row.
 
 **W**: two kinds. `W | -246>68 | stage dark, obsidian and slate | rim light` darkens the arena and hides the bars (from the first frame of the card, also when the dark starts later); at its end the
-real arena snaps back. Two words may follow: `brightness=2.5` (how much of the arena stays visible, 1 = Alice's) and `rim=orange`, `white`, `blue` or `red` (the light on the hero's edge).
+real arena snaps back. Two words may follow: `brightness=3.2` (how much of the arena stays visible, 1 = Alice's; the sky stays dark whatever it says; with `cold blue` about 3 still reads as dark and passes `clear enough to read`). `cold blue` turns what is left blue. All of it only counts when the hero's `content/lighting/<id>_ultimate.tres` is first made and `rim=orange`, `white`, `blue` or `red` (the light on the hero's edge).
 They count when `wire` makes the light file the first time; after that change the numbers in that file. `W | -142>68 | set storybook | unfold -142>-100, idle -100>-26, shatter 2>68` plays a set: name, then its
 states with frames. `card` lists the sets and states that exist. The set can also bring the thing that hits (a seal as wide as the
 stage): its state `fall` must end on frame 0. `W | 0>24 | jolt | the stamp` makes the whole arena jump; a note that begins with `strong` (`strong: the whole floor jumps`) is the big one.

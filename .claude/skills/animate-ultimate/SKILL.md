@@ -91,34 +91,32 @@ It prints one line per question, for each shot: is the hero where the card says,
 and feet in the picture, is anything in front of the face, does the camera jump. Then for the whole move: hit on
 time, bars hidden and back, flashes safe for the eyes, arena the same as before.
 
-Then open the picture sheet it names with Read. Compare each shot's pictures with its `LOOK FOR shot` line only
-(what the viewer sees, light, set), not with other rows of the card. The last row, `the blow`, shows the hit itself,
-such as a black-and-white drawing. Answer for every shot, in one line each:
-
-1. What do I see? Is it what the `LOOK FOR` line says?
-2. Does the hero stand or float like a living person: no arms straight out, no stiff standing pose in the air?
-3. Is every prop, set and effect of the card there, the right way round, in the right place?
-4. Can I read each `MUST_READ_AS` point? Is any `MUST_NOT` there?
-5. After the last shot: does it look like a normal battle again?
+At the end it prints one `PICTURE shot N: <path> LOOK FOR: ...` line per shot and one `PICTURE blow:` line.
+Open those files **one by one** with Read. Each shows one shot (start, middle, end) under its own `LOOK FOR` sentence.
+Compare it with that sentence only. Write one line per file: `shot N: I see ..., as LOOK FOR says` or `shot N: doubt: ...`.
+A doubt is anything odd: not what the sentence says, a stiff pose, arms straight out, a prop missing or upside down.
+After all files, write one line for each `MUST_READ_AS` point and each `MUST_NOT` of the card.
+**Doubts go into the report. They never change the result word and never start a fix round.**
+`SHEET` is the same pictures on one page, for people: skip it.
 
 Too small to judge: `tools/ult/ult.sh <id> watch --frames=-142,-30,2` saves those card frames bigger.
 
-## Step 5. Fix, then film again
+## Step 5. Fix, then film again (only after a `no`)
 
-A `no`, or a wrong picture: do what its fix line says; no fix line: look in [failures](references/failures.md).
-Change the card row, run `card`, `body` (only if an A row changed), `wire`, `watch`. Fix everything you saw in one round before you film again.
+Do what its `FIX` line says; no fix there: look in [failures](references/failures.md).
+Change the card row, run `card`, `body` (only if an A row changed), `wire`, `watch`. Fix every `no` in one round before you film again.
 While you fix, film only the shots you changed: `watch --shots=3,4`. The last film must be a whole one, without `--shots`.
-At most **four rounds**. Still wrong: stop and report the picture and the row.
+At most **four rounds**. Still a `no`: stop and report it with the row.
 A round made it worse: undo your last change to the card.
 
 ## Step 6. Report, then stop
 
-First line, `Result:` and one of these words, never your own:
+First line, `Result:` and one of these words, never your own. The last whole film prints it on its `RESULT` line.
 
 | Result | When |
 |---|---|
-| `built` | the last whole film ended with `PASS` |
-| `built, watch NOT PASSED` | it is wired, and a `no` or a wrong picture is left |
+| `built` | the last whole film printed `PASS`. Doubts do not change this |
+| `built, watch NOT PASSED` | it is wired, and the last whole film still has a `no` |
 | `grey version` | wired, but the body clip, a prop, a set or an effect is missing |
 | `card has a FAIL` | `card` fails and the fix is not yours: nothing was built |
 
@@ -128,7 +126,7 @@ Then:
 |---|---|---|---|
 
 Under it:
-- your one line per shot from step 4;
+- "Doubts": your lines from step 4;
 - every card row you changed, old and new;
 - everything missing, every `WARN`, every `no` that is left;
 - "The owner still has to judge the feel."

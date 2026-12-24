@@ -90,7 +90,7 @@ V | 0>40      | shock_floor steel XL              | CORE  | enemies' centre     
 V | 1>54      | debris_rocks steel XL             | ROCK  | enemies' centre                | stones fly and fall
 V | 16>54     | mega_blast steel XL               | CORE  | enemies' centre                | the blast after the frozen picture
 V | 18>54     | ember_drift steel XL              | BODY  | enemies' centre                | sparks ride the hot air
-W | -238>38 | stage dark, black and cold blue, brightness=2.8 rim=white | white rim light on hair and shoulders
+W | -238>38 | stage dark, black and cold blue, brightness=3.2 rim=white | white rim light on hair and shoulders
 W | 0>40    | jolt | strong: the whole floor jumps
 W | 18>142  | set pages_plain | burst 18>82, snow 82>142
 N | -238 | layer_lattice_suck      | the light goes out, all sound with it

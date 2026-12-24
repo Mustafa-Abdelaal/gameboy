@@ -54,14 +54,14 @@ It plays the real battle at 60 pictures a second, unseen, and measures every pic
 | the blow reaches the enemies | 12 frames after the freeze every head has moved 25 cm or more, or is buried |
 | the picture answers the blow | a third of the picture changes in the first 24 frames after the freeze: floor, cracks, dust, shake |
 | the throw can be seen | after `crushed`: 20 frames in the picture, and at its nearest a quarter of the picture's height |
-| clear enough to read | in a wide shot a quarter of the picture is lighter than 0.08 (0 black, 1 white); 0.045 while the set charges, holds and falls. Excused by `X | dark picture | ...` with the owner's words |
+| clear enough to read | in a wide shot a quarter of the picture is lighter than 0.08 (0 black, 1 white); 0.045 while the set charges, holds and falls, and in `stage dark, cold blue`. Excused by `X | dark picture | ...` with the owner's words |
 | bars hidden, bars back, length | hidden from the first frame to the last, then back; within 45 frames of the card |
 | flashes | 3 or fewer big changes of brightness in the worst second; the usual safety limit for epilepsy |
 | strong red | never on a quarter of the screen |
 | the arena is the same as before | same things, light, bodies and speed as before the move |
 | no errors in the game | none printed |
 
-It cannot see: a stiff or ugly pose, a plain back of a wall, a wrong colour, a prop upside down. That is what the picture sheet is for.
+It cannot see: a stiff or ugly pose, a plain back of a wall, a wrong colour, a prop upside down. That is what the `PICTURE` files are for.
 
 ## Around it
 

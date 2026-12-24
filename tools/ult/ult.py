@@ -36,6 +36,7 @@ ROOT = wm.ROOT
 with open(os.path.join(HERE, "shots.json"), encoding="utf-8") as f:
     TABLE = json.load(f)
 RIMS = {"orange": "1, 0.55, 0.22", "white": "0.85, 0.92, 1", "blue": "0.4, 0.65, 1", "red": "1, 0.25, 0.2"}    # W `stage dark, rim=white`
+COLD_KEY = "0.6, 0.74, 1"      # W `stage dark, cold blue`: what is left of the light on the arena
 SHOTS, MOVES, EASES, PLACES, LIM = (TABLE[k] for k in ("shots", "moves", "eases", "places", "limits"))
 ANCHORS = {"ACTOR": 0, "TARGET": 1, "TARGETS_CENTRE": 2, "ENEMIES_CENTRE": 3, "PARTY_CENTRE": 4}
 OWN = "SBXN"           # rows only an ultimate has
@@ -845,10 +846,14 @@ def rig_without(text, name, path):
 
 
 def dark_look(words, text):
-    """`stage dark, brightness=2 rim=white` -> the text of the light file: how much of the arena is left to see, the colour of the edge light"""
+    """`stage dark, cold blue, brightness=2 rim=white` -> the text of the light file: how much of the arena is left to see, the colour of the
+    moonlight left on it, the colour of the edge light. The sky keeps the dark's own low value whatever `brightness` says: a sky
+    turned up with the arena stays blue, and then the light has not gone out."""
     bright, rim = re.search(r"\bbrightness=(\d+(?:\.\d+)?)", words), re.search(r"\brim=(\w+)", words)
     if bright:
-        text = re.sub(r"^((?:ambient|sky|key)_energy) = (\S+)", lambda m: "%s = %s" % (m[1], wm.num(round(float(m[2]) * float(bright[1]), 3))), text, flags=re.M)
+        text = re.sub(r"^((?:ambient|key)_energy) = (\S+)", lambda m: "%s = %s" % (m[1], wm.num(round(float(m[2]) * float(bright[1]), 3))), text, flags=re.M)
+    if "cold blue" in words:
+        text = re.sub(r"^key_color = .*", "key_color = Color(%s, 1)" % COLD_KEY, text, flags=re.M)
     if rim:
         text = re.sub(r"^rim_color = .*", "rim_color = Color(%s, 1)" % RIMS[rim[1]], text, flags=re.M)
     return text

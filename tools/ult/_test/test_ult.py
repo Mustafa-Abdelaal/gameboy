@@ -299,6 +299,18 @@ class Blow(unittest.TestCase):
         self.assertTrue(said["-58"])     # the silence before the fall
 
 
+class DarkStage(unittest.TestCase):
+    def test_a_wide_shot_under_stage_dark_may_be_darker_not_black(self):
+        card = ult.Card("gintoki", GINTOKI)
+        shots = [ult.read_shot(r) for r in card.rows["S"]]
+        ok = lambda light: {x[0].split(" (")[0]: x[1] for x in watch_ult.clear_pictures(card, shots, [[light] * 144] * 470, shots[0]["a"])}
+        self.assertEqual(sorted(ok(0.06)), ["shot 4", "shot 6"])
+        self.assertTrue(ok(0.06)["shot 6"])       # the card's `stage dark, black and cold blue`
+        self.assertFalse(ok(0.02)["shot 6"])
+        card.rows["W"] = [[w[0], w[1].replace("cold blue", "slate")] for w in card.rows["W"]]
+        self.assertFalse(ok(0.06)["shot 6"])      # any other dark keeps the higher limit
+
+
 class Sizes(unittest.TestCase):
     def card(self, word):
         row = next(x for x in TEXT.splitlines() if re.match(r"V \|", x))
@@ -371,9 +383,10 @@ class DarkThatStartsLater(unittest.TestCase):
         self.assertIn("G -38>-4, without the slow motion", said[0])
 
     def test_the_words_change_the_light_and_nothing_else(self):
-        light = "sky_energy = 0.1\nrim_color = Color(1, 0.5, 0.2, 1)\nrim_energy = 3.0\n"
+        light = "key_color = Color(1, 1, 1, 1)\nkey_energy = 0.1\nsky_energy = 0.1\nrim_color = Color(1, 0.5, 0.2, 1)\nrim_energy = 3.0\n"
         self.assertEqual(ult.dark_look("stage dark", light), light)
-        self.assertEqual(ult.dark_look("stage dark, brightness=2 rim=blue", light), "sky_energy = 0.2\nrim_color = Color(0.4, 0.65, 1, 1)\nrim_energy = 3.0\n")
+        self.assertEqual(ult.dark_look("stage dark, brightness=2 rim=blue", light), "key_color = Color(1, 1, 1, 1)\nkey_energy = 0.2\nsky_energy = 0.1\nrim_color = Color(0.4, 0.65, 1, 1)\nrim_energy = 3.0\n")
+        self.assertIn("key_color = Color(%s, 1)\nkey_energy = 0.1\n" % ult.COLD_KEY, ult.dark_look("stage dark, black and cold blue", light))
 
 
 class PartOfTheFilm(unittest.TestCase):
@@ -472,12 +485,38 @@ class FilmForTheReader(unittest.TestCase):
     def test_every_shot_says_what_to_look_for(self):
         found = [("shot 1 (-308>-238 HALF): x", True, "", ""), ("shot 2 (-238>-186 FACE): y", False, "", ""), ("the hit", True, "", "")]
         out = watch_ult.report(self.card, found)
-        self.assertTrue(out[1].startswith("LOOK FOR shot 1 (-308>-238): bored"), out[1])
-        self.assertTrue(out[1].endswith("light: normal; set: none"), out[1])
-        self.assertIn("light: dark; set: none", out[3])
-        self.assertIn("set: pages_plain (burst, snow)", "\n".join(out))
+        self.assertEqual(len(out), 3)
         self.assertIn("the hit", out[-1])
-        self.assertEqual(len([x for x in watch_ult.report(self.card, [], [3]) if x.startswith("LOOK FOR")]), 1)
+        said = [watch_ult.look_for(self.card, self.shots, i) for i in range(1, len(self.shots) + 1)]
+        self.assertTrue(said[0].startswith("bored"), said[0])
+        self.assertTrue(said[0].endswith("light: normal; set: none"), said[0])
+        self.assertIn("light: dark; set: none", said[1])
+        self.assertIn("light: normal", said[6])
+        self.assertIn("set: pages_plain (burst, snow)", "\n".join(said))
+
+    def test_every_shot_and_the_blow_get_a_picture_of_their_own(self):
+        first = self.shots[0]["a"]
+        picked = sorted(watch_ult.with_blow(watch_ult.stills(self.shots, first), self.shots, first))
+        out = watch_ult.pages(self.card, self.shots, [x[1] for x in picked], "w/Card")
+        self.assertEqual([x["out"] for x in out], ["w/Card_shot%d.png" % i for i in range(1, 9)] + ["w/Card_blow.png"])
+        for x in out:
+            self.assertEqual(len(x["stills"]), 3, x["name"])
+            self.assertTrue(x["head"][1].startswith("LOOK FOR: "), x["head"])
+        self.assertEqual([picked[n][1] for n in out[-1]["stills"]], ["the blow"] * 3)
+        self.assertIn("black-and-white drawing", out[-1]["about"])
+
+    def test_the_tool_names_the_result_of_a_whole_film_only(self):
+        for ok, some, word in ((True, None, "RESULT  built\n"), (False, None, "RESULT  built, watch NOT PASSED\n"), (True, "3", None)):
+            found = [("no errors in the game", ok, "", "")]
+            with mock.patch.object(watch_ult, "answers", return_value=found), mock.patch.object(watch_ult, "capture", return_value={"rows": [], "errors": []}), \
+                    mock.patch.object(watch_ult.move, "check_memory"), mock.patch.object(watch_ult.ult.wm, "exists", return_value=True), \
+                    mock.patch.object(watch_ult.ult.wm, "read", return_value="content/presentation/timelines/gintoki_ultimate.tres"):
+                said = quiet(watch_ult.watch, self.card, None, some)[1] + "\n"
+            self.assertIn("PICTURE shot 3: ", said)
+            if word:
+                self.assertIn(word, said)
+            else:
+                self.assertNotIn("RESULT", said)
 
     def test_the_sheet_shows_the_blow(self):
         first = self.shots[0]["a"]

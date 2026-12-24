@@ -6,6 +6,7 @@ import math
 import os
 import re
 import subprocess
+import textwrap
 
 import move
 import ult
@@ -16,13 +17,17 @@ W = ult.TABLE["watch"]
 WHOLE = {"hands": ("LeftHand", "RightHand"), "body": ("Head", "LeftHand", "RightHand", "LeftFoot", "RightFoot"), "head": ("Head",)}
 
 
-def capture(cid, data, strip, frames, labels, first, cols, heads, only=()):
-    for path in (data, strip):
+def capture(cid, data, strip, frames, labels, first, cols, heads, only=(), pages=()):
+    listed = data[:-len(".json")] + "_pages.json"
+    if pages:
+        with open(listed, "w") as f:
+            json.dump(pages, f)
+    for path in (data, strip, *(x["out"] for x in pages)):
         if os.path.exists(path):
             os.remove(path)
     args = ["--watch=" + data, "--scene=res://game/battle/battle.tscn", "--rehearse=" + cid, "--watch-move=ultimate", "--watch-strip=" + strip,
             "--watch-frames=" + ",".join(map(str, frames)), "--watch-first=%d" % first, "--watch-labels=" + "|".join(labels), "--watch-cols=%d" % cols,
-            "--watch-heads=" + ",".join(map(str, heads))] + (["--watch-only=" + ",".join("%d:%d" % x for x in only)] if only else [])
+            "--watch-heads=" + ",".join(map(str, heads))] + (["--watch-only=" + ",".join("%d:%d" % x for x in only)] if only else []) + (["--watch-pages=" + listed] if pages else [])
     script = 'source tools/lib_capture.sh; capture_run "$(tools/capture_mirror.sh)" "--fixed-fps 60" -- "$@"'
     try:
         p = subprocess.run(["bash", "-c", script, "_"] + args, cwd=ult.ROOT, capture_output=True, text=True, errors="replace", timeout=W["timeout_s"],
@@ -297,8 +302,10 @@ def after_the_hit(card, rows, lit, hit, tall, aspect):
 
 
 def clear_pictures(card, shots, lit, first):
-    """A wide picture shows a place: a quarter of it must be light enough to read. A charge may be darker, not black."""
+    """A wide picture shows a place: a quarter of it must be light enough to read. A charge, and a `stage dark, cold blue`
+    (the light goes out), may be darker, not black."""
     dark = [(a, b) for w in card.rows["W"] for state, a, b in (ult.set_states(w) or (None, []))[1] if state in ("charge", "held", "fall") and b is not None]
+    dark += [ult.ends(w[0]) for w in card.rows["W"] if ult.is_dark(w) and "cold blue" in w[1]]
     out = []
     for i, s in enumerate(shots, 1):
         if s["game"] or ult.SHOTS[s["shot"]]["step"] < 5 or card.excused("dark picture"):
@@ -336,7 +343,8 @@ FLASHES, RED = "safe for eyes: flashes", "safe for eyes: strong red"
 
 
 def look_for(card, shots, i):
-    """What shot i should show, from the card alone: its S row's last field, the light and the sets of its frames."""
+    """What shot i should show, from the card alone: its S row's last field, the light and the sets of its frames.
+    The light is `dark` only where a W row `stage dark` covers the shot."""
     s = shots[i - 1]
     a, b = s["a"], s["b"]
     dark = [(x, y) for x, y in (ult.ends(w[0]) for w in card.rows["W"] if ult.is_dark(w)) if x < b and y > a]
@@ -350,18 +358,36 @@ def look_for(card, shots, i):
         there = [state for state, x, y in states if x < b and (y is None or y > a)]
         if there:
             sets.append("%s (%s)" % (name, ", ".join(there)))
-    return "LOOK FOR shot %d (%d>%d): %s; light: %s; set: %s" % (i, a, b, s["says"], light, "; ".join(sets) or "none")
+    return "%s; light: %s; set: %s" % (s["says"], light, "; ".join(sets) or "none")
 
 
 def report(card, found, numbers=()):
-    """The answers as printed lines: each shot's, then what to look for in its pictures; the rest after them."""
-    shots, out, rest = [ult.read_shot(r) for r in card.rows["S"]], [], list(found)
+    """The answers as printed lines: each shot's, the rest after them."""
+    out, rest = [], list(found)
     line = lambda x: "ANSWER  %s  %s (%s)" % ("yes" if x[1] else "NO ", x[0], x[2])
-    for i in numbers or range(1, len(shots) + 1):
+    for i in numbers or range(1, len(card.rows["S"]) + 1):
         mine = [x for x in rest if x[0].startswith("shot %d (" % i)]
         rest = [x for x in rest if x not in mine]
-        out += [line(x) for x in mine] + [look_for(card, shots, i)]
+        out += [line(x) for x in mine]
     return out + [line(x) for x in rest]
+
+
+def pages(card, shots, labels, stem):
+    """One small picture file per shot and one for the blow, so no reader has to find the row on the big sheet.
+    labels: those of the film's pictures, in their order. -> what the probe draws and what is printed about it"""
+    out = []
+
+    def page(name, path, mine, about, says):
+        if mine:
+            out.append({"name": name, "out": "%s_%s.png" % (stem, path), "stills": mine, "about": says,
+                        "head": ["%s, %s" % (name.upper(), about)] + textwrap.wrap("LOOK FOR: " + says, W["head_letters"])})
+    for i, s in enumerate(shots, 1):
+        page("shot %d" % i, "shot%d" % i, [n for n, x in enumerate(labels) if x.startswith("shot %d " % i)],
+             "frames %d to %d (left to right: start, middle, end)" % (s["a"], s["b"]), look_for(card, shots, i))
+    blow = next((c for c in card.rows["C"] if c[0] == "0"), None)
+    page("blow", "blow", [n for n, x in enumerate(labels) if x == "the blow"], "the hit itself (frames %s)" % ", ".join(map(str, W["blow"])),
+         blow[7].replace("IMPACT_DRAWING", "a black-and-white drawing of the blow") if blow else "the hit")
+    return out
 
 
 def with_blow(picked, shots, first, numbers=()):
@@ -406,8 +432,9 @@ def watch(card, only=None, some=None):
         picked = sorted(with_blow(picked, shots, first, numbers))
     name = card.name + ("_frames" if only else "_shots" if some else "")
     strip = os.path.join(work, name + ".png")
+    small = [] if only else pages(card, shots, [p[1] for p in picked], os.path.join(work, card.name))
     data = capture(card.cid, os.path.join(work, name + ".json"), strip, [p[0] for p in picked], [p[1] for p in picked], first, W["stills"] if not only else 3 if len(frames) > 4 else 2,
-                   [] if only else heads(shots, first), drawn)
+                   [] if only else heads(shots, first), drawn, small)
     if only:
         print("PICTURE %s" % strip)
         return 0
@@ -423,8 +450,12 @@ def watch(card, only=None, some=None):
     if data["rows"]:
         most = max(range(len(data["rows"])), key=lambda n: data["rows"][n].get("draws", 0))
         print("COST  most work for the graphics card on frame %d: %d draw calls (things drawn one after another)" % (most + first, data["rows"][most].get("draws", 0)))
-    print("PICTURE %s  (hold every picture against the LOOK FOR line of its shot; `the blow` against the C row of frame 0)" % strip)
+    for x in small:
+        print("PICTURE %s: %s LOOK FOR: %s" % (x["name"], x["out"], x["about"]))
+    print("SHEET  %s  (every picture on one page, for people)" % strip)
     bad = sum(not x[1] for x in found)
     passed = "PASS for shots %s only, film everything once at the end" % ",".join(map(str, numbers)) if some else "PASS  every answer is yes"
     print(passed if not bad else "FAIL  %d answers are no" % bad)
+    if not some:    # the word of the report is decided here, not by whoever looks at the pictures
+        print("RESULT  %s" % ("built, watch NOT PASSED" if bad else "built"))
     return 1 if bad else 0
