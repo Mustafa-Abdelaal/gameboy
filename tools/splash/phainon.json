@@ -1,0 +1,40 @@
+{
+ "shots": [
+  {
+   "clip": "imported/Ani_Skill03",
+   "t": 1.3,
+   "yaw": 20,
+   "pitch": -9,
+   "roll": -7,
+   "zoom": 0.66,
+   "size": 2048,
+   "key": [
+    "#fff4ee",
+    0.65,
+    -18,
+    18
+   ],
+   "fill": [
+    "#8fa8ff",
+    0.15,
+    -5,
+    -60
+   ],
+   "ambient": 0.14,
+   "bones": {
+    "Head": [
+     16,
+     0,
+     0
+    ]
+   },
+   "rim": [
+    "#ffd070",
+    0.4,
+    -12,
+    148
+   ],
+   "out": "/mnt/f/Projects/gameboy/reports/polish_1225/cards_ag/phainon_full.png"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "shots": [
+  {
+   "clip": "imported/Ani_StandBy",
+   "t": 0.5,
+   "yaw": 14,
+   "pitch": -15,
+   "roll": -5,
+   "zoom": 0.66,
+   "size": 2048,
+   "hide": ["GilgameshWeapon"],
+   "key": ["#fff0d8", 0.42, -30, 35],
+   "fill": ["#ff9a7a", 0.15, -5, -60],
+   "ambient": 0.18,
+   "rim": ["#ffd070", 1.5, -12, 148],
+   "out": "/mnt/f/Projects/gameboy/reports/polish_1225/cards_pg/gilgamesh_full.png"
+  }
+ ]
+}

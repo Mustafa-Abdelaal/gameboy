@@ -5,6 +5,8 @@
 [ext_resource type="Resource" path="res://content/presentation/gilgamesh_cloth.tres" id="cloth"]
 [ext_resource type="PackedScene" path="res://assets/weapons/gilgamesh_weapon/gilgamesh_weapon.tscn" id="w_weapon"]
 [ext_resource type="Resource" path="res://content/presentation/toon/gilgamesh_toon.tres" id="toon"]
+[ext_resource type="Resource" path="res://content/presentation/splash_ultimate_takeover.tres" id="takeover"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/gilgamesh_ultimate.tres" id="tl_ult"]
 
 [resource]
 script = ExtResource("script")
@@ -40,3 +42,7 @@ weapon_offset = Vector3(1.2166, 0.0935, 0.0572)
 weapon_rotation_degrees = Vector3(-2.437, 92.365, -2.539)
 weapon_shown_in = Array[int]([3])
 toon_preset = ExtResource("toon")
+timelines = {
+&"gilgamesh_ultimate": ExtResource("tl_ult")
+}
+ultimate_takeover = ExtResource("takeover")
