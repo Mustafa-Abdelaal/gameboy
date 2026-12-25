@@ -16,6 +16,12 @@ extends Resource
 @export var through_uv: Array[Rect2] = []
 ## Texture pixels darker than this (linear brightness) show through: lashes and the eye line. 0 = none.
 @export_range(0.0, 1.0) var dark_below := 0.0
+## The shown-through pixels are multiplied by this colour (white = as painted). Darken pale brows that would
+## vanish against pale hair, as Honkai: Star Rail does.
+@export var through_tint := Color.WHITE
+## Above 0: the `through_meshes` are drawn through the fringe a second time this many metres higher, so a
+## hair-thin brow mesh still reads at battle distance.
+@export_range(0.0, 0.01) var through_thicken := 0.0  # tune-ok
 
 
 func validate() -> PackedStringArray:
@@ -28,4 +34,8 @@ func validate() -> PackedStringArray:
 		out.append("close-up face %s: dark_below must be 0 to 1" % skin_id)
 	if (not through_meshes.is_empty() or not marked_meshes.is_empty()) and fringe_meshes.is_empty():
 		out.append("close-up face %s: meshes show through, but no fringe_meshes" % skin_id)
+	if maxf(through_tint.r, maxf(through_tint.g, through_tint.b)) <= 0.0 or through_tint.r > 1.0 or through_tint.g > 1.0 or through_tint.b > 1.0:
+		out.append("close-up face %s: through_tint must be a colour from 0 to 1, not black" % skin_id)
+	if through_thicken < 0.0 or (through_thicken > 0.0 and through_meshes.is_empty()):
+		out.append("close-up face %s: through_thicken must not be negative, and needs through_meshes" % skin_id)
 	return out

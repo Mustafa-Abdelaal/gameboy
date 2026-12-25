@@ -36,6 +36,11 @@ enum Kind { BODY, HAIR, FACE }
 @export_range(0.0, 0.2) var face_shadow_softness := 0.01  # tune-ok
 ## Mirror U for the face map lookup (a mesh built mirrored, like Welt's Face_Mask).
 @export var face_map_flip_u := false
+## An area of the face map (UV) whose painted shadow is faded: a nose patch that reads as a flat triangle.
+## Empty = none.
+@export var face_nose_area := Rect2()
+## How much of the painted shadow stays inside `face_nose_area` (1 = as painted, 0 = gone).
+@export_range(0.0, 1.0) var face_nose_strength := 1.0  # tune-ok
 
 @export_group("Specular per material ID")
 ## Eight entries each, one per material ID 0 to 7. Highlight where pow(N.H, shininess) passes the
@@ -109,6 +114,8 @@ func validate(label: String) -> PackedStringArray:
 		out.append("%s: base texture is missing" % label)
 	if kind == Kind.FACE and face_map == null:
 		out.append("%s: a FACE surface needs a face_map" % label)
+	if face_nose_strength < 0.0 or face_nose_strength > 1.0:
+		out.append("%s: face_nose_strength must be 0 to 1" % label)
 	if face_shadow_softness < 0.0:
 		out.append("%s: face_shadow_softness cannot be negative" % label)
 	if ramp_warm == null or ramp_cool == null:

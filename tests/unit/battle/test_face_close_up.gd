@@ -102,6 +102,54 @@ func test_brows_show_through_the_fringe() -> void:
 	assert_float(close.through_fade(Vector3.FORWARD, Vector3.BACK, Vector3.UP)).is_equal(0.0)
 
 
+func test_no_hero_shows_the_face_through_the_hair_from_behind() -> void:
+	for id in ["alice", "welt", "saber", "phainon"]:
+		var view := _view("res://content/characters/%s.tres" % id)
+		var close := _close_of(view)
+		assert_array(close.through).is_not_empty()
+		var camera := _camera(view, NEAR)
+		close.update(camera)
+		var front: float = close.through[0].get_instance_shader_parameter("through_fade")
+		assert_float(front).override_failure_message("%s from in front" % id).is_greater(0.0)
+		var head := view.head_position(Vector3(0, 1.5, 0))
+		camera.look_at_from_position(head - view.head_forward() * NEAR, head)
+		close.update(camera)
+		for mesh in close.through:
+			var behind: float = mesh.get_instance_shader_parameter("through_fade")
+			assert_float(behind).override_failure_message("%s from behind" % id).is_equal(0.0)
+
+
+func test_pale_brows_are_darkened_and_thickened_behind_the_fringe() -> void:
+	var close := _close_of(_view("res://content/characters/alice.tres"))
+	var entry := close.data.face_for(&"alice_default")
+	var brow := close.model.find_child("Brow", true, false) as MeshInstance3D
+	var first := (brow.get_surface_override_material(0) as ShaderMaterial).next_pass as ShaderMaterial
+	assert_that(first.get_shader_parameter("tint")).is_equal(entry.through_tint)
+	var higher := first.next_pass as ShaderMaterial
+	assert_object(higher.shader).is_equal(FaceCloseUp.THROUGH_SHADER)
+	assert_float(higher.get_shader_parameter("lift")).is_equal_approx(entry.through_thicken, 0.00001)
+	var bad := entry.duplicate() as CloseUpFace
+	bad.through_tint = Color.BLACK
+	bad.through_thicken = -1.0
+	assert_int(bad.validate().size()).is_equal(2)
+
+
+func test_the_nose_patch_is_faded_for_welt_only() -> void:
+	var view := _view("res://content/characters/welt.tres")
+	var face := view.find_child("Face", true, false) as MeshInstance3D
+	var material := face.get_active_material(0) as ShaderMaterial
+	assert_float(material.get_shader_parameter("nose_strength")).is_less(1.0)
+	# The faded area must sit on the painted patch: the face map is black there (always in shadow).
+	var area := material.get_shader_parameter("nose_area") as Vector4
+	var map := (material.get_shader_parameter("face_map") as Texture2D).get_image()
+	map.decompress()
+	var middle := Vector2(area.x + area.z, area.y + area.w) * 0.5 * Vector2(map.get_size())
+	assert_float(map.get_pixelv(Vector2i(middle)).a).is_less(0.1)
+	var other := _view("res://content/characters/saber.tres")
+	var plain := (other.find_child("Face", true, false) as MeshInstance3D).get_active_material(0) as ShaderMaterial
+	assert_that(plain.get_shader_parameter("nose_area")).is_equal(Vector4.ZERO)
+
+
 func test_hero_without_face_data_gets_nothing() -> void:
 	var view := _view("res://content/characters/kiana.tres")
 	assert_object(_close_of(view)).is_null()

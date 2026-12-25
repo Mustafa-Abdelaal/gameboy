@@ -220,6 +220,9 @@ static func _build_face(preset: ToonPreset, s: ToonSurface) -> ShaderMaterial:
 	m.set_shader_parameter("shadow_color", s.face_shadow_color)
 	m.set_shader_parameter("softness", s.face_shadow_softness)
 	m.set_shader_parameter("flip_u", s.face_map_flip_u)
+	var nose := s.face_nose_area
+	m.set_shader_parameter("nose_area", Vector4(nose.position.x, nose.position.y, nose.end.x, nose.end.y))
+	m.set_shader_parameter("nose_strength", s.face_nose_strength)
 	m.set_shader_parameter("shadow_receive", preset.shadow_receive)
 	m.set_shader_parameter("ambient_strength", preset.ambient_strength)
 	m.set_shader_parameter("rim_width", preset.rim_width)

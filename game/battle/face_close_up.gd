@@ -76,8 +76,13 @@ func _show_through(entry: CloseUpFace) -> void:
 		var source := mesh.get_active_material(0) as ShaderMaterial
 		if source == null:
 			continue
-		var pass_material := _through_material(source, entry, entry.through_meshes.has(StringName(mesh.name)))
+		var whole := entry.through_meshes.has(StringName(mesh.name))
+		var pass_material := _through_material(source, entry, whole)
 		pass_material.next_pass = source.next_pass  # the ink outline stays
+		if whole and entry.through_thicken > 0.0:
+			var higher := pass_material.duplicate() as ShaderMaterial
+			higher.set_shader_parameter("lift", entry.through_thicken)
+			pass_material.next_pass = higher
 		var own := source.duplicate() as ShaderMaterial
 		own.next_pass = pass_material
 		mesh.set_surface_override_material(0, own)
@@ -98,6 +103,7 @@ func _through_material(source: ShaderMaterial, entry: CloseUpFace, whole: bool) 
 		areas[i] = Vector4(r.position.x, r.position.y, r.end.x, r.end.y)
 	m.set_shader_parameter("areas", areas)
 	m.set_shader_parameter("dark_below", entry.dark_below)
+	m.set_shader_parameter("tint", entry.through_tint)
 	m.set_shader_parameter("reach", data.through_reach)
 	m.set_shader_parameter("shade", data.through_shade)
 	return m
