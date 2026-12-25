@@ -21,6 +21,7 @@ here="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 line="$*"; pool=both; mb=2000; alone=1; full=0; film=0
 case "$line" in
   *verify.sh*) pool=win; mb=7000; full=1 ;;
+  *test.sh*test_battle_scene*) pool=win; mb=5200 ;;
   *test.sh*res://*) pool=win; mb=2500 ;;
   *test.sh*) pool=win; mb=7000; full=1 ;;
   *face_sheet*) pool=wsl; mb=2700; alone=0 ;;   # only reads the project: may run beside a test run or import of the same folder
@@ -37,7 +38,8 @@ case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; al
 # What the Linux Godots that already run still have to grow (each one is counted as FULL_MB when loaded), whoever started them.
 # Without this, films that were still loading looked small, too many were let in, and WSL died twice on 25 Dec 2026.
 FULL_MB=2700
-wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB '$2 ~ /^Godot_v4/ && /linux/ {g=full-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
+BATTLE_TEST_MB=5200   # tests/integration/test_battle_scene.gd alone, measured 5052 MB on 25 Dec 2026
+wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_MB '$2 ~ /^Godot_v4/ && /linux/ {g=(/test_battle_scene/ ? big : full)-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
 wsl_free() { echo $(( $(free -m | awk '/^Mem:/{print $7}') - $(wsl_growing) )); }   # may go below zero
 win_free() { powershell.exe -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" 2>/dev/null </dev/null | tr -dc '0-9'; }
 if [ $plan = 1 ]; then echo "pool=$pool needs=${mb}+1000 MB alone_in_folder=$alone full_test_run=$full; free now (minus what running Godots still grow): WSL $(wsl_free) MB, Windows $(win_free) MB"; exit 0; fi
