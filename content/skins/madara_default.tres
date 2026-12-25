@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://content/presentation/madara_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/madara_toon.tres" id="style_toon"]
 [ext_resource type="PackedScene" path="res://assets/weapons/madara_gunbai/madara_gunbai.tscn" id="w_weapon"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/madara_basic.tres" id="tl_basic"]
 
 [resource]
 script = ExtResource("script")
@@ -16,12 +17,12 @@ weapon_scene = ExtResource("w_weapon")
 weapon_offset = Vector3(-0.02, 0.005, 0.09)
 weapon_rotation_degrees = Vector3(-63.6, -168.0, 50.3)
 anim_idle = &"imported/Shared_mydei_idle"
-anim_attack = &"custom/Slash"
+anim_attack = &"custom/Madara_Basic_GunbaiStrike"
 anim_hit = &"imported/Shared_mydei_light_hit"
 anim_defeat = &"imported/Shared_mydei_defeat"
 skirt_physics = ExtResource("cloth")
 move_anims = {
-&"madara_basic": [&"imported/Shared_mydei_basic"],
+&"madara_basic": [&"custom/Madara_Basic_GunbaiStrike"],
 &"madara_light": [&"imported/Shared_mydei_light"],
 &"madara_heavy": [&"imported/Shared_mydei_heavy"],
 &"madara_ultimate": [&"imported/Shared_mydei_ultimate"]
@@ -34,3 +35,12 @@ moments = {
 &"victory": &"imported/Shared_mydei_victory"
 }
 toon_preset = ExtResource("style_toon")
+timelines = {
+&"madara_basic": ExtResource("tl_basic")
+}
+move_hit_sounds = {
+&"madara_basic": &"hit_heavy"
+}
+move_swing_sounds = {
+&"madara_basic": &"swing"
+}

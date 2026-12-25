@@ -6,3 +6,5 @@ Tools that run inside Godot and are not part of the game.
   pictures of them. Start it with `tools/fx_bench.sh <preset>`; it never opens a window.
 - `fighter_fx_bench.tscn`: the same for the effects of a fighter (cuts, blade trails, blows, dashes): two real heroes,
   a real clip, and a sheet of consecutive frames. Start it with `tools/fighter_fx_bench.sh <out.png> --move=<clip> --fx=<entry>`.
+- `fire_bench.tscn`: the effects a hero breathes out (the fire stream and the fire wall) in a real battle, from the turn
+  camera, the side and the hero's head. `tools/screenshot.sh <folder>/last.png res://game/dev/fire_bench.tscn 100000 --out=<folder>`.

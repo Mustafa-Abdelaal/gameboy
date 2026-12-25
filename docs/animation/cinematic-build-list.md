@@ -61,6 +61,9 @@ the shots after the grey version, no art was wasted.
 | 23 | **Camera ease that starts slowly and ends fast** | the crash toward a face; today a cut does that job | `camera_key.gd`, `camera_director.gd` | small | **done** (ease 7) |
 | 24 | **Blur that streaks out from the hit** | adds speed for a few frames; the last polish | a shader and a cue | small | open |
 | 27 | **Destruction that fits the arena's ground** | today every arena throws up earth, which only looks right on `dirt_duel`. The neon arena should break into metal plates, sparks and cables, and a snow arena should throw snow with dirt under it. The idea: one word for the ground's material in the stage's data (earth, metal, snow), which the effects read | `game/content_types/stage_data.gd`, `content/presentation/fx_presets/`, `game/battle/effects_player.gd` | large | open |
+| 28 | **Camera shake before the main hit** | a `jolt` row with a frame below 0 is dropped by `wire` (the first of Madara's two meteors shakes only because his set moves its own camera) | `tools/ult/ult.py` (the hit frame given to `surroundings`) | small | open |
+| 29 | **Music that drops out and comes back on the hit**, and a muffled version of an impact | Madara's ultimate asks for silence at the meteor reveal and a dull first impact; today the music only goes quiet with `stage dark` | a music cue in `game/battle/cue_player.gd` | medium | open |
+| 30 | **A reflection in the eyes** | Madara's last close-up should show the orange blast in his eyes | the eye material of the hero, a cue | medium | open |
 
 ## Part 3. Tools for checking
 
