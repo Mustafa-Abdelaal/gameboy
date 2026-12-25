@@ -10,6 +10,7 @@ const TIMEOUT_MS := 60000  # tune-ok
 func after_test() -> void:
 	Engine.time_scale = 1.0
 	RunSetup.fixed_encounter = &""
+	RunSession.state = null
 
 
 func _wait_until(condition: Callable) -> bool:
@@ -128,3 +129,18 @@ func test_retry_gives_a_fresh_battle(timeout := 36000000) -> void:  # tune-ok
 	assert_bool(playing).is_true()
 	assert_bool(battle.is_end_screen_visible()).is_false()
 	assert_int(battle.sim.outcome).is_equal(BattleSim.Outcome.ONGOING)
+
+
+## The node-map run keeps its gold line and its two buttons.
+func test_a_run_fight_keeps_the_gold_and_offers_continue() -> void:
+	RunSession.start_demo(5)  # tune-ok
+	RunSession.state.choose_node(RunSession.state.available_nodes()[0].id)
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	add_child(battle)
+	auto_free(battle)
+	var look := ResultPanel.look()
+	battle._show_run_end(BattleSim.Outcome.VICTORY)
+
+	assert_str((battle.get_node("%StatsLabel") as Label).text).contains("Gold won:")
+	assert_array(_shown_buttons(battle)).is_equal([look.continue_text, look.main_menu_text])
+	assert_bool(_button(battle, "RestartButton").has_focus()).is_true()
