@@ -31,6 +31,8 @@ case "$line" in
 esac
 # a command that also builds or imports is not a plain capture
 case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; alone=1; film=0; [ $mb -lt 2700 ] || { linux_mb=$mb; mb=2700; }; } ;; esac
+# With the Linux Godot (every worktree of tools/worktree.sh uses it) tests, checks and imports use WSL memory. Blender stays a Windows program.
+case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) ;; *) [ $pool = wsl ] || { pool=wsl; mb=${linux_mb:-$mb}; linux_mb=""; } ;; esac ;; esac
 [ -n "${HEAVY_POOL:-}" ] && pool=$HEAVY_POOL
 [ -n "${HEAVY_MB:-}" ] && { mb=$HEAVY_MB; linux_mb=""; }
 # HEAVY_ALONE=0: for a command that only READS the project (one test file, a check script): it may run beside
@@ -39,6 +41,7 @@ case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; al
 # What the Linux Godots that already run still have to grow (each one is counted as FULL_MB when loaded), whoever started them.
 # Without this, films that were still loading looked small, too many were let in, and WSL died twice on 25 Dec 2026.
 FULL_MB=4200   # a film: 2.7 GB of its own plus 1.4 GB shared, measured 4204 MB on 25 Dec 2026
+HOST_MB=500     # Windows must have this much free when a Linux job starts (WSL lives in Windows memory)
 CHECK_MB=1500  # a --headless check or test file, measured 1.3 GB
 BATTLE_TEST_MB=6000   # tests/integration/test_battle_scene.gd alone, measured up to 5883 MB on 25 Dec 2026
 REGISTRY_TEST_MB=7000   # tests/integration/test_content_registry.gd alone, measured up to 6860 MB on 25 Dec 2026
@@ -88,6 +91,8 @@ while :; do
   press=$(awk '/^some/{sub("avg10=","",$2); print int($2)}' /proc/pressure/memory 2>/dev/null); press=${press:-0}
   [ -z "$why" ] && [ "$press" -gt 10 ] && why="the machine is short of memory right now (pressure $press)"
   if [ -z "$why" ] && [ $pool != win ]; then f=$(wsl_free); n=${linux_mb:-$mb}; [ "$f" -lt $((n + 1000)) ] && why="WSL has $f MB free, this needs $n + 1000"; fi
+  # WSL itself lives in Windows memory: a Linux job must leave Windows HOST_MB, or the whole of WSL (and every session) can go down
+  if [ -z "$why" ] && [ $pool = wsl ]; then f=$(win_free); [ -n "$f" ] && [ "$f" -lt $HOST_MB ] && why="Windows itself has only $f MB free, it needs $HOST_MB"; fi
   if [ -z "$why" ] && [ $pool != wsl ]; then
     f=$(win_free)
     if [ -z "$f" ]; then why="Windows does not say how much memory is free"
@@ -96,7 +101,8 @@ while :; do
     fi
   fi
   if [ -z "$why" ]; then
-    "$@" 8>&- 9>&- &
+    # oom_score_adj: if Linux ever runs out of memory, it stops this job first and never a Claude session
+    ( echo 900 > /proc/self/oom_score_adj 2>/dev/null; exec "$@" ) 8>&- 9>&- &
     pid=$!
     trap 'kill $pid 2>/dev/null' INT TERM
     # nobody else starts for a minute, or until this one ends: it has to reach its full size first
