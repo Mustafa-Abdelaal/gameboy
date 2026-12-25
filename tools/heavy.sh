@@ -2,8 +2,8 @@
 # heavy.sh <command...>: runs one heavy command (Godot, Blender, captures) when it fits in memory. Shared by several sessions.
 # Follows "Memory on the owner's Windows PC" in ~/.claude/CLAUDE.md: two pools, what the command needs plus 1000 MB free,
 # starts about a minute apart, nothing new while the machine struggles, one full test run always allowed.
-#   captures that film a copy of the project (screenshot, capture_clip, watch, ...)  WSL pool, 2700 MB; may run beside a test run of the same folder
-#   face_sheet, style_compare (Linux Godot in the folder itself)                     WSL pool, 2700 MB; alone in the folder
+#   captures that film a copy of the project (screenshot, capture_clip, watch, ...)  WSL pool, 4200 MB; may run beside a test run of the same folder
+#   face_sheet, style_compare (Linux Godot in the folder itself)                     WSL pool, 4200 MB; alone in the folder
 #   verify.sh, test.sh without a path                                               Windows pool, 7000 MB; alone in the folder
 #   anything else                                                                    both pools, 2000 MB; alone in the folder
 # HEAVY_POOL=wsl|win|both, HEAVY_MB=<n> override the guess; HEAVY_ALONE=0 for read-only commands; HEAVY_WAIT=<seconds>. Waits up to 9 minutes; exit 75 = still busy, try later.
@@ -18,28 +18,29 @@ running() { pgrep -af 'Godot_v4|blender\.exe' | grep -v 'heavy\.sh' | grep -vE '
 [ "$1" = --who ] && { running | cut -c1-200; exit 0; }
 plan=0; [ "$1" = --plan ] && { plan=1; shift; }
 here="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
-line="$*"; pool=both; mb=2000; alone=1; full=0; film=0
+line="$*"; pool=both; mb=2000; linux_mb=""; alone=1; full=0; film=0
 case "$line" in
   *verify.sh*) pool=win; mb=7000; full=1 ;;
   *test.sh*test_battle_scene*) pool=win; mb=5700 ;;
   *test.sh*res://*) pool=win; mb=2500 ;;
   *test.sh*) pool=win; mb=7000; full=1 ;;
-  *face_sheet*) pool=wsl; mb=2700; alone=0 ;;   # only reads the project: may run beside a test run or import of the same folder
-  *style_compare*) pool=wsl; mb=2700 ;;
-  *capture_clip*|*screenshot.sh*|*move_strip*|*move_frames*|*move_video*|*pipeline_probe*|*check_pose_cover*|*"move.sh "*" watch"*) pool=wsl; mb=2700; alone=0; film=1 ;;
+  *face_sheet*) pool=wsl; mb=4200; alone=0 ;;   # only reads the project: may run beside a test run or import of the same folder
+  *style_compare*) pool=wsl; mb=4200 ;;
+  *capture_clip*|*screenshot.sh*|*move_strip*|*move_frames*|*move_video*|*pipeline_probe*|*check_pose_cover*|*"move.sh "*" watch"*) pool=wsl; mb=4200; alone=0; film=1 ;;
 esac
 # a command that also builds or imports is not a plain capture
-case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; alone=1; film=0; [ $mb -lt 2700 ] || mb=2700; } ;; esac
+case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; alone=1; film=0; [ $mb -lt 2700 ] || { linux_mb=$mb; mb=2700; }; } ;; esac
 [ -n "${HEAVY_POOL:-}" ] && pool=$HEAVY_POOL
-[ -n "${HEAVY_MB:-}" ] && mb=$HEAVY_MB
+[ -n "${HEAVY_MB:-}" ] && { mb=$HEAVY_MB; linux_mb=""; }
 # HEAVY_ALONE=0: for a command that only READS the project (one test file, a check script): it may run beside
 # another job of the same folder. Never for import, verify, pipeline or anything that writes.
 [ -n "${HEAVY_ALONE:-}" ] && alone=$HEAVY_ALONE
 # What the Linux Godots that already run still have to grow (each one is counted as FULL_MB when loaded), whoever started them.
 # Without this, films that were still loading looked small, too many were let in, and WSL died twice on 25 Dec 2026.
-FULL_MB=2700
+FULL_MB=4200   # a film: 2.7 GB of its own plus 1.4 GB shared, measured 4204 MB on 25 Dec 2026
+CHECK_MB=1500  # a --headless check or test file, measured 1.3 GB
 BATTLE_TEST_MB=5700   # tests/integration/test_battle_scene.gd alone, measured up to 5555 MB on 25 Dec 2026
-wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_MB '$2 ~ /^Godot_v4/ && /linux/ {g=(/test_battle_scene/ ? big : full)-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
+wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_MB -v small=$CHECK_MB '$2 ~ /^Godot_v4/ && /linux/ {g=(/test_battle_scene/ ? big : / --headless/ ? small : full)-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
 wsl_free() { echo $(( $(free -m | awk '/^Mem:/{print $7}') - $(wsl_growing) )); }   # may go below zero
 win_free() { powershell.exe -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" 2>/dev/null </dev/null | tr -dc '0-9'; }
 if [ $plan = 1 ]; then echo "pool=$pool needs=${mb}+1000 MB alone_in_folder=$alone full_test_run=$full; free now (minus what running Godots still grow): WSL $(wsl_free) MB, Windows $(win_free) MB"; exit 0; fi
@@ -84,7 +85,7 @@ while :; do
   if [ $alone = 1 ] && running | sed 's/$/ /' | grep -F -e "$here " -e "$win " >/dev/null; then why="Godot already runs in $here"; fi
   press=$(awk '/^some/{sub("avg10=","",$2); print int($2)}' /proc/pressure/memory 2>/dev/null); press=${press:-0}
   [ -z "$why" ] && [ "$press" -gt 10 ] && why="the machine is short of memory right now (pressure $press)"
-  if [ -z "$why" ] && [ $pool != win ]; then f=$(wsl_free); [ "$f" -lt $((mb + 1000)) ] && why="WSL has $f MB free, this needs $mb + 1000"; fi
+  if [ -z "$why" ] && [ $pool != win ]; then f=$(wsl_free); n=${linux_mb:-$mb}; [ "$f" -lt $((n + 1000)) ] && why="WSL has $f MB free, this needs $n + 1000"; fi
   if [ -z "$why" ] && [ $pool != wsl ]; then
     f=$(win_free)
     if [ -z "$f" ]; then why="Windows does not say how much memory is free"
