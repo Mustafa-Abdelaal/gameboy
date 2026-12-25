@@ -53,6 +53,10 @@ extends Resource
 @export var particle_center: Vector3 = Vector3(0, 2, -1)  # tune-ok
 @export var particle_lifetime: float = 6.0  # tune-ok
 
+@export_group("Ambience")
+## What moves in the background: drifting motes, passing clouds, light shafts. Empty = the arena stands still.
+@export var ambience: StageAmbience
+
 @export_group("Surroundings")
 ## Rings of shapes around the arena (edge ring, pylons, far prisms, floating rings). Empty = none.
 @export var rings: Array[StageRing] = []

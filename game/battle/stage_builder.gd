@@ -28,6 +28,11 @@ static func build(data: StageData, root: Node3D, world_env: WorldEnvironment, su
 			root.add_child(_scatter(scatter))
 	if data.particle_amount > 0:
 		root.add_child(_particles(data))
+	if data.ambience != null:
+		var ambience := StageAmbienceView.new()
+		ambience.name = "Ambience"
+		ambience.setup(data, world_env)
+		root.add_child(ambience)
 
 
 static func clear(root: Node3D) -> void:

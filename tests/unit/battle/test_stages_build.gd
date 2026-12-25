@@ -128,3 +128,96 @@ func test_the_dirt_ground_is_flat_where_bodies_land() -> void:
 				checked += 1
 				assert_float(at.y).is_equal_approx(0.0, 0.001)
 	assert_int(checked).is_greater(0)
+
+
+## The made stage with one kind of motes, one light shaft and a passing sky.
+func _living_stage() -> StageData:
+	var stage := _made_stage(-20.0, 0.2)
+	var motes := StageMotes.new()
+	motes.count = 12
+	motes.radius_min = 12.0
+	motes.radius_max = 20.0
+	motes.height_max = 5.0
+	motes.size_min = 0.1
+	motes.size_max = 0.2
+	var shafts := StageShafts.new()
+	shafts.spots = [Vector3(20, 0, 4)]
+	shafts.length = 10.0
+	shafts.near_fade = Vector2(1, 2)
+	stage.ambience = StageAmbience.new()
+	stage.ambience.motes = [motes]
+	stage.ambience.shafts = shafts
+	stage.ambience.sky_turn_degrees_per_second = 2.0
+	return stage
+
+
+func _build(stage: StageData) -> Dictionary:
+	var root: Node3D = auto_free(Node3D.new())
+	var env: WorldEnvironment = auto_free(WorldEnvironment.new())
+	var sun: DirectionalLight3D = auto_free(DirectionalLight3D.new())
+	for node: Node in [root, env, sun]:
+		add_child(node)
+	StageBuilder.build(stage, root, env, sun)
+	return {"root": root, "env": env, "sun": sun}
+
+
+func test_a_stage_without_ambience_gets_nothing_extra() -> void:
+	var stage := _living_stage()
+	var living: Node3D = _build(stage)["root"]
+	stage.ambience = null
+	var still: Node3D = _build(stage)["root"]
+	assert_object(still.get_node_or_null("Ambience")).is_null()
+	assert_int(still.get_child_count()).is_equal(living.get_child_count() - 1)
+
+
+func test_ambience_is_drawn_behind_the_fight_and_hides_with_the_arena() -> void:
+	var stage := _living_stage()
+	var root: Node3D = _build(stage)["root"]
+	var view := root.get_node("Ambience") as StageAmbienceView
+	var drawn := view.find_children("*", "GeometryInstance3D", true, false)
+	assert_int(drawn.size()).is_equal(2)
+	assert_int((drawn[0] as MultiMeshInstance3D).multimesh.instance_count).is_equal(12)
+	assert_int((drawn[1] as MultiMeshInstance3D).multimesh.instance_count).is_equal(1)
+	for node: GeometryInstance3D in drawn:
+		var material := node.material_override as ShaderMaterial
+		assert_int(material.render_priority).is_less(0)
+		assert_float(material.get_shader_parameter("clear_reach")).is_equal(15.0)  # the circle round the enemies: 10 + 5 m
+	# What hides the arena in an ultimate (FxSchedulePlayer, StageSetPlayer) takes every GeometryInstance3D under the stage.
+	for node in drawn:
+		assert_bool(root.find_children("*", "GeometryInstance3D", true, false).has(node)).is_true()
+
+
+func test_ambience_goes_dark_with_the_arena_and_comes_back() -> void:
+	var stage := _living_stage()
+	stage.lighting.sky_energy = 0.8
+	var built := _build(stage)
+	var lighting: LightingDirector = auto_free(LightingDirector.new())
+	add_child(lighting)
+	lighting.bind(built["env"], built["sun"], built["root"])
+	lighting.set_base(stage.lighting)
+	var view := (built["root"] as Node3D).get_node("Ambience") as StageAmbienceView
+	var drawn := view.get_child(0) as MultiMeshInstance3D
+	assert_float(view.level()).is_equal_approx(1.0, 0.001)
+	lighting.blend_to(load("res://content/lighting/ultimate.tres"), 0.0)
+	assert_float(view.level()).is_equal_approx(0.0, 0.001)
+	view._process(1.0)
+	assert_float((drawn.material_override as ShaderMaterial).get_shader_parameter("level")).is_equal_approx(0.0, 0.001)
+	lighting.blend_back(0.0)
+	view._process(1.0)
+	assert_float((drawn.material_override as ShaderMaterial).get_shader_parameter("level")).is_equal_approx(1.0, 0.001)
+	assert_float(view.sky_turn()).is_greater_equal(4.0)  # 2 s at 2 degrees
+
+
+func test_the_validator_keeps_ambience_out_of_the_battle_circle() -> void:
+	var stage := _living_stage()
+	var found := func() -> String:
+		return "\n".join(Array(ContentValidator.validate([stage])).filter(func(line: String) -> bool: return "ambience" in line))
+	assert_str(found.call()).is_empty()
+	stage.ambience.motes[0].sway = 3.0  # 12 m out, wandering 3 m: 9 m, inside the circle of 10
+	assert_str(found.call()).contains("inside the battle circle")
+	stage.ambience.motes[0].sway = 0.0
+	stage.ambience.shafts.spots = [Vector3(11, 0, 4)]
+	assert_str(found.call()).contains("ambience shaft at")
+	stage.ambience.shafts = null
+	stage.ambience.motes[0].count = ContentValidator.MAX_STAGE_MOTES + 1
+	assert_str(found.call()).contains("more than")

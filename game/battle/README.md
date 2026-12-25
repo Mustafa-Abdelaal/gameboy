@@ -102,6 +102,11 @@ A `StageData` file in `content/stages/` describes one environment: sky colours, 
 
 An arena with real ground and ruins (`content/stages/dirt_duel.tres`) uses four more fields: `floor_mesh` (ground with hills and far cliffs, shader `stage_ground.gdshader`), a `mesh` and `material` on a `StageProp` (shader `stage_stone.gdshader`), `scatter` (a `StageScatter`: many small copies in one draw call) and a painted sky (`sky_painted.gdshader`). `battle_radius` and `clear_circles` are the room thrown bodies need: the content validator rejects a prop inside them, and strewn things taller than `scatter_low_height` inside the battle circle. Its textures and meshes are rebuilt by the two scripts in `tools/stage/`.
 
+**Ambience (a living arena).** A stage may set `ambience` (`StageAmbience`): slow specks in the air (`StageMotes`: embers, dust, blowing grit, and a few big soft ones close to the camera), soft light shafts (`StageShafts`) and a sky that slowly turns. `StageBuilder` adds one `StageAmbienceView` (`stage_ambience_view.gd`) under the stage; no `ambience`, no node. All numbers are in the stage file.
+- It can never cover a fighter or an effect: the shaders push every speck and shaft behind the far side of the fight (`behind_the_fight()` in `stage_ambience.gdshaderinc`), and they are drawn before the effects. The validator also keeps the ring of specks and the foot of each shaft out of `battle_radius`.
+- It goes away with the arena: whatever hides the stage's meshes hides it too, and when the lighting dims the sky it fades by the same share (`hidden_at_light`, `full_at_light`).
+- The specks have no memory (the shader works out each place from the clock), so a camera cut never shows an empty sky and captures repeat exactly.
+
 ## Animation map (spec 06 part A)
 
 Which clip a character plays is chosen by rules in data, not by code. Skin fields (`anim_*`, `move_anims`) and the generic aliases stay as the fallback.
