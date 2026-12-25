@@ -70,6 +70,7 @@ V | 22>38   | hit_burst steel M across_rl   | CORE  | target's chest            
 M | -122>-44 | low_wide | cut    | still  | from his right side, low: his bored face over the finger of blade, then he sinks into the stance
 M | -44>34   | target   | cut    | still  | he kneels in front, sword out, facing us; the enemy stands frozen beyond him
 M | 34>50    | neutral  | return | smooth | battle view
+N | -115 | gintoki_vo_light | Don't blink. Over the bored face, before he is gone
 N | -50 | swing_heavy             | he leaves, a rush of air
 N | 0   | saber_layer_light_slash | the first cut
 N | 11  | saber_layer_light_slash | the second cut

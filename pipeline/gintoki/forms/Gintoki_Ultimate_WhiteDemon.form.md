@@ -93,8 +93,10 @@ V | 18>54     | ember_drift steel XL              | BODY  | enemies' centre     
 W | -238>38 | stage dark, black and cold blue, brightness=3.2 rim=white | white rim light on hair and shoulders
 W | 0>40    | jolt | strong: the whole floor jumps
 W | 18>142  | set pages_plain | burst 18>82, snow 82>142
+N | -300 | gintoki_vo_ult_sigh | What a pain.
 N | -238 | layer_lattice_suck      | the light goes out, all sound with it
 N | -180 | archer_ult_draw         | the sword comes out
+N | -178 | gintoki_vo_ult_fine | ...Fine. As the sword comes out
 N | -160 | layer_lattice_hum       | the pressure builds
 N | -130 | saber_ult_cast          | he is gone
 N | -56  | swing_heavy             | the leap, off screen
@@ -103,6 +105,7 @@ N | 0    | mydei_ult_quake         | the blow
 N | 16   | ultimate_blast          | the blast
 N | 18   | layer_ultimate_blast    | under it
 N | 34   | mydei_layer_heavy_stone | stones come down
+N | 62 | gintoki_vo_ult_end | That was this week's issue. Same picture as the start
 T | -36>-2 | 0.2 | he hangs in the air above them
 D | -176>-130 | hair and coat | lifted by the pressure
 D | -130>-58  | hair and coat | trails behind the run

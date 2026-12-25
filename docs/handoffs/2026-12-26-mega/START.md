@@ -11,7 +11,8 @@
    are working, answer in one line. If nothing runs, read night-log.md and start the next job." It gets you going again after
    a usage limit or a lost notification.
 4. Check the folders: `tools/worktree.sh list`. `helper-1`, `helper-2` and `helper-3` are in `~/gameboy-work/`.
-5. Put the queue on the task list and start three helpers.
+5. Run the full check (queue item 0) before any other heavy job. Meanwhile start helpers on work that needs no film.
+6. Put the queue on the task list and start three helpers.
 
 ## 2. How the work runs
 - **Three helpers at a time, each in its own folder** (`~/gameboy-work/helper-N`). Before a job: `tools/worktree.sh next helper-N`.
@@ -77,7 +78,7 @@ Update it at every start, join and failure, and commit it with the joins. Keep i
 4. Note the crash and what was running in the log. If a crash happens twice with the same kind of job, run that job alone.
 
 ### At the end
-Stop when the queue is empty or it is past 10 hours. Then: full check, push, one line per finished item in `docs/STATE.md`, stop
+Stop when the queue is empty or it is past 10 hours. Then: full check, push, one line per finished item in `docs/STATE.md` (only if its unsaved edit is settled, section 7), stop
 your helpers, and one last reply that stands alone: what is done, what to play, decided for you, stuck, questions.
 
 ## 7. For the owner to fill in
@@ -86,6 +87,11 @@ your helpers, and one last reply that stands alone: what is done, what to play, 
 - **Kaiba's dragon:** a dragon model with bones, best with its own animations, in `inbox/blue_eyes/`.
 - **Extra wishes (add here):**
   -
+
+**Four unsaved edits in the main folder that no session made** (`docs/STATE.md`, `docs/plans/golden-stage.md`,
+`.claude/skills/hsr-character-import/SKILL.md`, `pipeline/board.json`), probably the owner's. The owner's answer: *(save them / leave them)*
+Until there is one: don't commit, change or undo them, and give no helper a job that edits these files, or its join is refused.
+Write finished items in `night-log.md` instead of `docs/STATE.md`.
 
 **Already decided unless the owner says otherwise here:**
 
@@ -102,7 +108,17 @@ your helpers, and one last reply that stands alone: what is done, what to play, 
 ## 8. The queue, in order
 Sizes are rough helper-hours, waiting included.
 
+### 0. The full check nobody has run yet
+All four sessions' work is in main, but only the content check (927 files, 0 problems) and the face, voice and subtitle tests ran on
+it. In `helper-1`: `HEAVY_WAIT=3000 tools/heavy.sh tools/verify.sh` in the background. It needs 8000 MB free, so nothing else heavy
+beside it. Done when it ends with `RESULT: PASSED`; fix what fails first. Two earlier failures (`test_prop_path.gd:130` and
+`test_animation_resolver.gd:134`) came from a face file missing at that moment; the second passes now, the first was only run alone.
+
 ### A. Finish what is started (about 15 to 20)
+0. **Gintoki's voice.** All takes are spoken, none is picked. Lines: `pipeline/gintoki/voice/lines.md`; takes:
+   `~/.cache/gameboy-study-scratch/voice/takes/gintoki/` (10 to 24 per line; ignore `gintoki_hup` and `gintoki_haah`, those lines were
+   dropped). Next: `tools/voice/voice.sh gintoki check`, pick, save, `mouth`, `wire` (skill `voice-lines`), then the voice tests. The four
+   move forms already have their voice rows. Done when the content check is clean and a filmed move plays its line.
 1. **Madara**: check the basic on film, wire his voice, then light, heavy, ultimate (`madara.md`).
 2. **Mash**: her own four attacks, shield grip, then the smaller points (`mash.md`). Move forms are written.
 3. **Splash screens** for Madara and Mash (`heroes-polish.md`).
