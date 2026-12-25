@@ -1,0 +1,130 @@
+extends GdUnitTestSuite
+## The screens at the end of a fixed fight: their numbers and buttons, the keys on them, and Retry, which
+## must give a fresh battle. Headless and sped up, like test_battle_scene.gd.
+
+const BATTLE_SCENE := "res://game/battle/battle.tscn"
+const TEST_TIME_SCALE := 60.0  # tune-ok
+const TIMEOUT_MS := 60000  # tune-ok
+
+
+func after_test() -> void:
+	Engine.time_scale = 1.0
+	RunSetup.fixed_encounter = &""
+
+
+func _wait_until(condition: Callable) -> bool:
+	var deadline := Time.get_ticks_msec() + TIMEOUT_MS
+	while not condition.call():
+		if Time.get_ticks_msec() > deadline:
+			return false
+		await get_tree().process_frame
+	return true
+
+
+## The golden battle, played by itself to its end: the heroes fall at the first blow, or can't fall.
+func _ended_battle(win: bool) -> Node3D:
+	RunSetup.fixed_encounter = &"golden"
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	battle.autoplay_actions = 1000000  # tune-ok
+	battle.autoplay_time_scale = TEST_TIME_SCALE
+	add_child(battle)
+	auto_free(battle)
+	for hero: Combatant in battle.sim.party:
+		if win:
+			hero.max_hp = 10000000  # tune-ok
+		hero.hp = hero.max_hp if win else 1
+	var ended: bool = await _wait_until(func() -> bool: return battle.is_end_screen_visible())
+	assert_bool(ended).override_failure_message("the battle never reached its end screen").is_true()
+	return battle
+
+
+func _button(battle: Node3D, unique_name: String) -> Button:
+	return battle.get_node("%" + unique_name)
+
+
+func _shown_buttons(battle: Node3D) -> Array:
+	return ["RestartButton", "ChangeSquadButton", "MenuButton"] \
+			.filter(func(n: String) -> bool: return _button(battle, n).visible) \
+			.map(func(n: String) -> String: return _button(battle, n).text)
+
+
+func _press(battle: Node3D, action: StringName) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventAction.new()
+		event.action = action
+		event.pressed = down
+		battle.get_viewport().push_input(event)
+
+
+func _texts_in(node: Node) -> Array:
+	return node.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+
+
+func test_a_win_shows_the_numbers_and_one_button(timeout := 36000000) -> void:  # tune-ok
+	var battle: Node3D = await _ended_battle(true)
+	var look := ResultPanel.look()
+	var tally: BattleTally = battle._tally
+	assert_int(tally.turns).is_greater(0)
+	assert_int(tally.total_damage).is_greater(0)
+	var texts := _texts_in(battle.get_node("%EndScreen"))
+	assert_array(texts).contains([look.victory_title, look.turns_text, ResultPanel.grouped(tally.turns),
+			look.damage_text, ResultPanel.grouped(tally.total_damage), look.top_hero_text,
+			tally.top_hero().display_name, ResultPanel.grouped(tally.damage_of(tally.top_hero()))])
+	assert_array(_shown_buttons(battle)).is_equal([look.continue_text])
+	assert_bool(_button(battle, "MenuButton").has_focus()).is_true()
+
+
+func test_a_loss_offers_retry_and_quit_and_the_keys_move_the_mark(timeout := 36000000) -> void:  # tune-ok
+	var battle: Node3D = await _ended_battle(false)
+	var look := ResultPanel.look()
+	assert_str((battle.get_node("%ResultLabel") as Label).text).is_equal(look.defeat_title)
+	assert_array(_shown_buttons(battle)).is_equal([look.retry_text, look.quit_text])
+	var retry := _button(battle, "RestartButton")
+	var quit := _button(battle, "MenuButton")
+	assert_bool(retry.has_focus()).is_true()
+	_press(battle, &"ui_down")
+	assert_bool(quit.has_focus()).is_true()
+	_press(battle, &"ui_down")  # goes round, and never to a button of the HUD behind the panel
+	assert_bool(retry.has_focus()).is_true()
+	_press(battle, &"ui_up")
+	assert_bool(quit.has_focus()).is_true()
+	retry.mouse_entered.emit()
+	assert_bool(retry.has_focus()).is_true()
+	assert_bool(quit.pressed.is_connected(battle._on_menu_pressed)).is_true()
+
+
+func test_retry_gives_a_fresh_battle(timeout := 36000000) -> void:  # tune-ok
+	var battle: Node3D = await _ended_battle(false)
+	var old_sim: BattleSim = battle.sim
+	var old_run: EndlessRun = battle.run
+	var old_views: Array = battle.views.values()
+	var seed_before: int = battle._run_seed
+	battle._autoplay_left = 0  # the new battle waits for the player
+	_press(battle, &"ui_accept")  # Retry has the mark
+
+	assert_object(battle.sim).is_not_same(old_sim)
+	assert_object(battle.run).is_not_same(old_run)
+	assert_object(battle.run.encounter).is_same(old_run.encounter)
+	assert_int(battle._run_seed).is_equal(seed_before)
+	assert_int(battle.run.wave).is_equal(1)
+	assert_int(battle.run.enemies_defeated).is_equal(0)
+	for unit: Combatant in battle.sim.all_units():
+		assert_int(unit.hp).is_equal(unit.max_hp)
+		assert_array(unit.statuses).is_empty()
+	for view: CombatantView in battle.views.values():
+		assert_array(old_views).not_contains([view])
+	assert_int(battle._tally.turns).is_equal(0)
+	assert_int(battle._tally.total_damage).is_equal(0)
+	assert_bool(battle.is_end_screen_visible()).is_false()
+	assert_bool(battle._hud_was_visible.is_empty()).is_true()
+	assert_bool(battle._hub._ducked).is_false()
+	for old_view: Variant in old_views:
+		if is_instance_valid(old_view):
+			assert_bool((old_view as Node).is_queued_for_deletion()).is_true()
+
+	# Nothing of the lost battle comes back: the first turn starts and the end screen stays away.
+	Engine.time_scale = TEST_TIME_SCALE
+	var playing: bool = await _wait_until(func() -> bool: return battle._choosing or battle.is_end_screen_visible())
+	assert_bool(playing).is_true()
+	assert_bool(battle.is_end_screen_visible()).is_false()
+	assert_int(battle.sim.outcome).is_equal(BattleSim.Outcome.ONGOING)

@@ -71,6 +71,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_presentation(res, problems)
 		elif res is HubPresentationConfig:
 			_check_hub_presentation(res, problems)
+		elif res is ResultScreenConfig:
+			_check_result_screen(res, problems)
 		elif res is AudioMap:
 			_check_audio(res, problems)
 		elif res is AnimationMap:
@@ -1078,6 +1080,40 @@ static func _check_hub_presentation(p: HubPresentationConfig, problems: PackedSt
 		problems.append("%s: tile_gap and support_gap must not be negative" % _label(p))
 	if p.tile_empty_dim < 0 or p.tile_empty_dim > 1:
 		problems.append("%s: tile_empty_dim must be between 0 and 1" % _label(p))
+
+
+static func _check_result_screen(p: ResultScreenConfig, problems: PackedStringArray) -> void:
+	var must_have_text := {
+		"victory_title": p.victory_title, "defeat_title": p.defeat_title, "gave_up_title": p.gave_up_title,
+		"turns_text": p.turns_text, "damage_text": p.damage_text, "top_hero_text": p.top_hero_text,
+		"continue_text": p.continue_text, "retry_text": p.retry_text, "quit_text": p.quit_text,
+		"play_again_text": p.play_again_text, "change_squad_text": p.change_squad_text, "main_menu_text": p.main_menu_text,
+	}
+	for field in must_have_text:
+		if must_have_text[field].strip_edges().is_empty():
+			problems.append("%s: %s is empty" % [_label(p), field])
+	var must_be_positive := {
+		"width": p.width, "title_font_size": p.title_font_size, "rule_size.x": p.rule_size.x, "rule_size.y": p.rule_size.y,
+		"info_font_size": p.info_font_size, "number_name_font_size": p.number_name_font_size,
+		"number_font_size": p.number_font_size, "portrait_size": p.portrait_size,
+		"hero_caption_font_size": p.hero_caption_font_size, "hero_name_font_size": p.hero_name_font_size,
+		"hero_damage_font_size": p.hero_damage_font_size, "button_height": p.button_height,
+		"button_font_size": p.button_font_size, "chosen_border_width": p.chosen_border_width,
+		"chosen_bar_width": p.chosen_bar_width, "in_time": p.in_time, "count_time": p.count_time,
+	}
+	for field in must_be_positive:
+		if must_be_positive[field] <= 0:
+			problems.append("%s: %s must be above 0" % [_label(p), field])
+	var must_not_be_negative := {
+		"padding.x": p.padding.x, "padding.y": p.padding.y, "row_gap": p.row_gap, "slide": p.slide,
+		"number_band_padding.x": p.number_band_padding.x, "number_band_padding.y": p.number_band_padding.y,
+		"hero_card_padding": p.hero_card_padding, "hero_card_gap": p.hero_card_gap, "row_stagger": p.row_stagger,
+	}
+	for field in must_not_be_negative:
+		if must_not_be_negative[field] < 0:
+			problems.append("%s: %s must not be negative" % [_label(p), field])
+	if p.area_left < 0.0 or p.area_left >= 1.0:
+		problems.append("%s: area_left must be 0 or more and below 1" % _label(p))
 
 
 static func _check_presentation(p: BattlePresentationConfig, problems: PackedStringArray) -> void:
