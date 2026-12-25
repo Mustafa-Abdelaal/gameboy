@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
 [ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_chunks.gdshader" id="chunks"]
+[ext_resource type="Mesh" path="res://assets/effects/mydei/crystals/shard_blade.res" id="shard_blade"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
 
@@ -19,8 +20,8 @@ shader_parameter/burst_drag = 2.0
 shader_parameter/fall = 8.0
 shader_parameter/floor_y = -1.7
 shader_parameter/upward_bias = 0.2
-shader_parameter/size_min = 0.08
-shader_parameter/size_max = 0.34
+shader_parameter/size_min = 0.14
+shader_parameter/size_max = 0.7
 shader_parameter/stagger = 0.05
 shader_parameter/tumble = 7.0
 
@@ -29,6 +30,7 @@ script = ExtResource("layer")
 name = &"shards"
 shape = 4
 material = SubResource("m0")
+mesh = ExtResource("shard_blade")
 life = 1.4
 count = 80
 seed_value = 9

@@ -1,0 +1,94 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_mist_dome.gdshader" id="mist_dome"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_dusk_floor.gdshader" id="dusk_floor"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = -30
+shader = ExtResource("mist_dome")
+shader_parameter/color_mist = Color(0.3, 0.012, 0.03, 1)
+shader_parameter/color_low = Color(0.75, 0.035, 0.04, 1)
+shader_parameter/arch_strength = 0.8
+shader_parameter/arch_count = 12.0
+shader_parameter/arch_height = 0.4
+shader_parameter/arch_crystal = true
+shader_parameter/color_arch_rim = Color(1, 0.3, 0.34, 1)
+shader_parameter/arch_rim_width = 0.012
+shader_parameter/arch_rim_intensity = 0.7
+shader_parameter/arch_facets = 6.0
+shader_parameter/arch_facet_tall = 1.8
+shader_parameter/arch_facet_light = 2.6
+shader_parameter/arch_bright_share = 0.07
+shader_parameter/arch_spike = 0.22
+shader_parameter/arch_glow = 0.5
+shader_parameter/color_top = Color(0.012, 0.0, 0.003, 1)
+shader_parameter/color_shard = Color(0.07, 0.002, 0.012, 1)
+shader_parameter/color_tip = Color(1, 0.42, 0.46, 1)
+shader_parameter/tip_intensity = 0.14
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"dome"
+shape = 2
+material = SubResource("m0")
+life = 7.4
+size_start = 31.0
+size_end = 31.0
+fade_in = 0.03
+fade_out = 0.05
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = -25
+shader = ExtResource("dusk_floor")
+shader_parameter/color_floor = Color(0.03, 0.004, 0.008, 0.97)
+shader_parameter/color_glow = Color(0.3, 0.014, 0.035, 1)
+shader_parameter/line_intensity = 0.0
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"floor"
+shape = 1
+material = SubResource("m1")
+life = 7.4
+size_start = 31.6
+size_end = 31.6
+offset = Vector3(0, 0.02, 0)
+fade_in = 0.03
+fade_out = 0.05
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 3
+shader_parameter/color_a = Color(1, 0.7, 0.66, 1)
+shader_parameter/color_b = Color(0.95, 0.14, 0.2, 1)
+shader_parameter/intensity = 2.2
+shader_parameter/near_fade = 2.5
+shader_parameter/radius_min = 2.0
+shader_parameter/radius_max = 11.0
+shader_parameter/height_min = 0.0
+shader_parameter/height_max = 6.0
+shader_parameter/turns = 0.012
+shader_parameter/loop_rate = 0.14
+shader_parameter/size_min = 0.015
+shader_parameter/size_max = 0.045
+shader_parameter/stretch = 1.0
+shader_parameter/max_length = 0.3
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"embers"
+shape = 5
+material = SubResource("m2")
+count = 140
+seed_value = 11
+life = 7.4
+fade_in = 0.05
+fade_out = 0.06
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])

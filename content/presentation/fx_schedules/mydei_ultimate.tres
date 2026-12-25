@@ -10,6 +10,11 @@
 [ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_bloom.tscn" id="bloom"]
 [ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_frame.tscn" id="frame"]
 [ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_aftermath.tscn" id="aftermath"]
+[ext_resource type="PackedScene" path="res://assets/effects/mydei/mydei_ult_splash.tscn" id="card"]
+[ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_cavern.tscn" id="cavern"]
+[ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_gem.tscn" id="gem"]
+[ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_gem_crush.tscn" id="gem_crush"]
+[ext_resource type="PackedScene" path="res://assets/effects/mydei/original/mydei_ult_near.tscn" id="near"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
@@ -75,6 +80,46 @@ start = 7.85
 seconds = 1.0
 attach = 6
 
+[sub_resource type="Resource" id="splash"]
+script = ExtResource("entry")
+scene = ExtResource("card")
+start = 0.0
+seconds = 1.4
+attach = 3
+
+[sub_resource type="Resource" id="cavern_e"]
+script = ExtResource("entry")
+scene = ExtResource("cavern")
+start = 0.9
+seconds = 7.4
+attach = 3
+
+[sub_resource type="Resource" id="gem_e"]
+script = ExtResource("entry")
+scene = ExtResource("gem")
+start = 4.98
+seconds = 1.36
+attach = 4
+bone = &"LeftHand"
+upright = true
+
+[sub_resource type="Resource" id="crush_e"]
+script = ExtResource("entry")
+scene = ExtResource("gem_crush")
+start = 6.32
+seconds = 0.6
+attach = 4
+bone = &"LeftHand"
+upright = true
+
+[sub_resource type="Resource" id="near_e"]
+script = ExtResource("entry")
+scene = ExtResource("near")
+start = 2.7
+seconds = 0.93
+attach = 5
+offset = Vector3(0, 0, -1)
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7")])
+entries = Array[ExtResource("entry")]([SubResource("splash"), SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("cavern_e"), SubResource("gem_e"), SubResource("crush_e"), SubResource("near_e")])

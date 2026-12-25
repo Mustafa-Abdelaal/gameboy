@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+preset = &"vanish_mark"
+palette = &"light"
+size = &"S"
+direction = &"auto"
+at = "contact-122"
+weight = &"light"
+on = &"hero"
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+preset = &"appear_mark"
+palette = &"light"
+size = &"S"
+direction = &"auto"
+at = "contact-119"
+weight = &"light"
+on = &"hero"
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+preset = &"blade_trail"
+palette = &"light"
+size = &"S"
+direction = &"auto"
+at = "contact-7"
+weight = &"light"
+bone = &"RightHand"
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+preset = &"hit_blunt"
+palette = &"light"
+size = &"M"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3")])

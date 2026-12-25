@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_chunks.gdshader" id="chunks"]
+[ext_resource type="Mesh" path="res://assets/effects/mydei/crystals/shard_long.res" id="shard_long"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 2
+shader = ExtResource("sprite")
+shader_parameter/kind = 1
+shader_parameter/billboard = true
+shader_parameter/color_a = Color(1, 0.6, 0.35, 1)
+shader_parameter/color_b = Color(1, 0.03, 0.03, 1)
+shader_parameter/intensity = 1.2
+shader_parameter/detail = 12.0
+shader_parameter/speed = 2.0
+shader_parameter/falloff = 2.0
+shader_parameter/view_push = 0.03
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"flash"
+shape = 0
+material = SubResource("m0")
+life = 0.2
+size_start = 0.02
+size_end = 0.055
+grow_power = 3.0
+offset = Vector3(-0.035, -0.03, 0.26)
+fade_in = 0.05
+fade_out = 0.8
+flash = true
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("chunks")
+shader_parameter/color_dark = Color(0.1, 0, 0.02, 1)
+shader_parameter/color_lit = Color(0.8, 0.01, 0.03, 1)
+shader_parameter/color_edge = Color(1, 0.4, 0.25, 1)
+shader_parameter/edge_intensity = 1.5
+shader_parameter/motion = 2
+shader_parameter/burst_speed = 0.35
+shader_parameter/burst_drag = 3.0
+shader_parameter/fall = 0.3
+shader_parameter/upward_bias = 0.3
+shader_parameter/size_min = 0.004
+shader_parameter/size_max = 0.016
+shader_parameter/stagger = 0.0
+shader_parameter/tumble = 9.0
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"shards"
+shape = 4
+material = SubResource("m1")
+mesh = ExtResource("shard_long")
+life = 0.6
+count = 34
+seed_value = 52
+offset = Vector3(-0.035, -0.03, 0.26)
+fade_in = 0.0
+fade_out = 0.4
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 2
+shader = ExtResource("streaks")
+shader_parameter/motion = 2
+shader_parameter/color_a = Color(1, 0.42, 0.1, 1)
+shader_parameter/color_b = Color(0.9, 0.03, 0.02, 1)
+shader_parameter/intensity = 2.4
+shader_parameter/burst_speed = 0.7
+shader_parameter/burst_drag = 3.0
+shader_parameter/fall = 0.3
+shader_parameter/floor_y = -9.0
+shader_parameter/upward_bias = 0.3
+shader_parameter/size_min = 0.0005
+shader_parameter/size_max = 0.0016
+shader_parameter/stretch = 2.0
+shader_parameter/max_length = 0.03
+shader_parameter/stagger = 0.1
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"sparks"
+shape = 5
+material = SubResource("m2")
+life = 0.5
+count = 30
+seed_value = 53
+offset = Vector3(-0.035, -0.03, 0.26)
+fade_in = 0.0
+fade_out = 0.4
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])

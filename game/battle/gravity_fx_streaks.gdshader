@@ -10,6 +10,8 @@ uniform float intensity = 2.0;
 // Length per metre travelled in a fiftieth of the trip, and the longest a streak gets.
 uniform float stretch = 1.0;
 uniform float max_length = 0.8;
+// Streaks closer to the camera than this (metres) fade away, so none smears across a close-up. 0 = off.
+uniform float near_fade = 0.0;
 
 varying vec3 tint;
 varying float alive;
@@ -30,6 +32,9 @@ void vertex() {
 	vec3 along = travelled > 0.0001 ? move / travelled : vec3(0.0, 1.0, 0.0);
 	vec3 side = normalize(cross(along, normalize(-centre)) + vec3(0.0001, 0.0, 0.0));
 	alive = swarm_alive(u) * (motion == 2 ? exp(-fx_age * 1.2) * 1.5 : 1.0);
+	if (near_fade > 0.0) {
+		alive *= smoothstep(near_fade * 0.6, near_fade, -centre.z);
+	}
 	tint = mix(color_b.rgb, color_a.rgb, step(0.65, fract(r.y * 7.31)));
 	float on = step(0.001, alive * fx_fade);
 	VERTEX = centre + (along * VERTEX.y * len + side * VERTEX.x * width) * on;

@@ -13,6 +13,8 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/mydei_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/camera/tracks/mydei_ultimate.tres" id="ult_cam"]
 [ext_resource type="Resource" path="res://content/presentation/mydei_fx_palette.tres" id="fx_palette"]
+[ext_resource type="Resource" path="res://content/presentation/mydei_ultimate_takeover.tres" id="takeover"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/mydei_basic.tres" id="tl_basic"]
 
 [resource]
 script = ExtResource("script")
@@ -24,7 +26,7 @@ model_scene = ExtResource("m")
 toon_preset = ExtResource("toon")
 tint_model = false
 anim_idle = &"imported/Ani_StandBy"
-anim_attack = &"imported/Ani_Skill01"
+anim_attack = &"custom/Mydei_Basic_ColdPunch"
 anim_ultimate = &"imported/Ani_Skill03_Full"
 anim_hit = &"imported/Ani_Hit_L"
 anim_defeat = &"imported/Ani_Die"
@@ -41,7 +43,7 @@ moments = {
 &"victory": &"imported/Ani_TeamStandBy"
 }
 move_anims = {
-&"mydei_basic": [&"imported/Ani_Skill01"],
+&"mydei_basic": [&"custom/Mydei_Basic_ColdPunch"],
 &"mydei_light": [&"imported/Ani_MazeAttack01"],
 &"mydei_heavy": [&"imported/Ani_Skill02"],
 &"mydei_ultimate": [&"imported/Ani_Skill03_Full"],
@@ -52,10 +54,10 @@ move_anims = {
 move_hit_sounds = {
 &"mydei_light": &"mydei_light_hit",
 &"mydei_heavy": &"mydei_heavy_hit",
-&"mydei_ultimate": &"mydei_ult_hit"
+&"mydei_ultimate": &"mydei_ult_hit",
+&"mydei_basic": &"hit_heavy"
 }
 move_voice_sounds = {
-&"mydei_basic": &"mydei_vo_attack",
 &"mydei_light": &"mydei_vo_skill",
 &"mydei_heavy": &"mydei_vo_skill",
 &"mydei_ultimate": &"mydei_vo_ult"
@@ -72,11 +74,15 @@ clip_cameras = {
 &"imported/Ani_Skill03_Full": ExtResource("ult_cam")
 }
 clip_ends = {
-&"imported/Ani_Skill03_Full": 5.85
+&"imported/Ani_Skill03_Full": 5.85,
+&"imported/Ani_MazeAttack01": 0.75,
+&"imported/Ani_Skill02": 2.6
 }
 timelines = {
 &"mydei_light": ExtResource("tl_light"),
 &"mydei_heavy": ExtResource("tl_heavy"),
-&"mydei_ultimate": ExtResource("tl_ultimate")
+&"mydei_ultimate": ExtResource("tl_ultimate"),
+&"mydei_basic": ExtResource("tl_basic")
 }
 skirt_physics = ExtResource("cloth")
+ultimate_takeover = ExtResource("takeover")

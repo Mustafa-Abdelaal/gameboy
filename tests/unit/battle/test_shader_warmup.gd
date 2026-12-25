@@ -35,6 +35,17 @@ func test_golden_warm_up_covers_vfx_and_wave_two_and_changes_nothing() -> void:
 	for material: String in ["storybook_floor", "storybook_walls", "storybook_sky", "storybook_streams", "storybook_pillar", "pages_burst", "pages_snow"]:
 		assert_bool(warm.kept.has(load("res://content/presentation/stage_sets/%s.tres" % material))).override_failure_message(material).is_true()
 	assert_bool(warm.kept.has(load("res://content/presentation/props/alice_shell.tres"))).is_true()
+	# The layered effects of the party's schedules are drawn once too, crystals included.
+	for unit in sim.party:
+		var path := FxSchedule.path_for("%s_ultimate" % unit.data.id)
+		if not ResourceLoader.exists(path):
+			continue
+		for entry in (load(path) as FxSchedule).entries:
+			var made: Node = auto_free(entry.scene.instantiate()) if entry.scene != null else null
+			if made is GravityFx:
+				assert_array(warm.schedule_scenes).contains([entry.scene])
+				for layer in (made as GravityFx).look.layers:
+					assert_bool(warm.kept.has(layer.material)).override_failure_message("%s %s" % [path, layer.name]).is_true()
 	assert_object(battle.sim).is_same(sim)
 	assert_int(battle.views.size()).is_equal(view_count)
 	assert_int(sim.enemies.size()).is_equal(units.size() - sim.party.size())
