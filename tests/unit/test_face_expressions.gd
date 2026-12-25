@@ -122,7 +122,7 @@ func test_alice_understands_every_face_word_of_the_move_forms() -> void:
 
 
 ## The Star Rail heroes that got mouths: every expression is theirs, so any move form works for them.
-const STAR_RAIL_HEROES := [&"welt_default", &"saber_default", &"phainon_default", &"mydei_default"]
+const STAR_RAIL_HEROES := [&"welt_default", &"saber_default", &"phainon_default", &"mydei_default", &"archer_default", &"gilgamesh_default"]
 
 
 func test_every_star_rail_hero_has_every_expression_and_word() -> void:

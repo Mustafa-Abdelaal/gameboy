@@ -311,7 +311,7 @@ func test_a_face_with_one_pain_uses_it_for_a_heavy_blow_too() -> void:
 
 ## Each Star Rail hero with a mouth: a FacePlayer, a shout that sets a mouth shape, and a shape that
 ## really moves points of the face mesh.
-func test_a_star_rail_hero_opens_the_mouth(who: String, test_parameters := [["welt"], ["saber"], ["phainon"], ["mydei"]]) -> void:
+func test_a_star_rail_hero_opens_the_mouth(who: String, test_parameters := [["welt"], ["saber"], ["phainon"], ["mydei"], ["archer"], ["gilgamesh"]]) -> void:
 	var face := _view(who)._face
 	assert_object(face).is_not_null()
 	var open := _channel(face, "Mouth_Fury01", Animation.TYPE_BLEND_SHAPE)

@@ -60,7 +60,8 @@ A face shape (blend shape) is a stored change of the mesh, such as "left eye shu
 
 The game's Star Rail models move brows and eyelids with face bones (a bone is a hidden handle inside the model
 that drags the skin near it), but their mouths hardly open. So the mouth comes from face shapes (a face shape is a
-saved second position of the face, mixed in from 0 to 1). Welt, Saber, Phainon and Mydei have this.
+saved second position of the face, mixed in from 0 to 1). Welt, Saber, Phainon, Mydei, Archer and Gilgamesh have
+this.
 
 1. `tools/pipeline/mouth_shapes.sh <id>` copies 17 mouth shapes from Raiden Shogun's face
    (`pipeline/mouth_source/raiden_face.glb`) into `assets/characters/<id>/<id>.glb` (the model file), then run
@@ -77,16 +78,17 @@ saved second position of the face, mixed in from 0 to 1). Welt, Saber, Phainon a
    stay at rest. Build the library with `tools/anim/face_import.sh res://pipeline/<id>/face_clips.json`.
 4. Check the look with `tools/anim/face_sheet.sh` (now drawn with the battle's light and outline; a shut blink
    is at `blink@0.067`).
-5. Add a face set for the skin in `content/presentation/face_expressions.tres` (copy one of the four).
+5. Add a face set for the skin in `content/presentation/face_expressions.tres` (copy one of theirs).
 
 Phainon's own face clips could not be exported (our list of where the game keeps its files is out of date), so
 his file borrows Mydei's: `onto_rest` takes how far each bone moves in Mydei's clip and applies that move to
-Phainon's own resting face.
+Phainon's own resting face. Gilgamesh borrows Archer's clips the same way, because his own could not be exported either.
+For Archer and Gilgamesh, frame the face sheet with zoom 1.4 and look 0.04, or the mouth is cut off.
 
 Body clips of these heroes also move the face bones. They do not fight the expressions: every library keys those
 bones, and `FacePlayer` writes the face after the body clip on every frame. Their eyes only move when a cue says
-where to look (`cue_only`). None of the four has mouth timings for their voice yet, so they do not lip-sync (move
-the mouth along with the voice).
+where to look (`cue_only`). A hero's mouth moves along with a spoken line only once their voice timings exist (see
+"Speaking" below).
 
 ## Speaking (since 2026-12-24)
 

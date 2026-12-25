@@ -1,0 +1,212 @@
+{
+ "_about": "Archer's face library, from his own Emo_Archer_00 clips (brows and lids), mouth from the face shapes. Dry and confident, a faint ironic half smile, a small mouth. Lip bones stay at rest. Rebuild: tools/anim/face_import.sh res://pipeline/archer/face_clips.json",
+ "model": "res://assets/characters/archer/archer_model.tscn",
+ "glb": "res://pipeline/archer/work/face_all.glb",
+ "out": "res://assets/characters/archer/archer_face.res",
+ "rest": "Ani_Default",
+ "shape_mesh": "Face",
+ "clips": {
+  "neutral": {
+   "from": "Ani_Default",
+   "weight": 1,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ]
+  },
+  "focused": {
+   "from": "Ani_PhotoGraph_Angry",
+   "weight": 0.7,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ]
+  },
+  "half_smile": {
+   "from": "Ani_PhotoGraph_Angry",
+   "weight": 0.35,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Doya01": 0.65
+   }
+  },
+  "smile": {
+   "from": "Ani_PhotoGraph_Gentle",
+   "weight": 0.6,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Doya02": 0.6,
+    "Mouth_Smile01": 0.2
+   }
+  },
+  "angry": {
+   "from": "Ani_PhotoGraph_Angry",
+   "weight": 1.6,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Angry02": 0.5
+   }
+  },
+  "shout": {
+   "from": "Ani_PhotoGraph_Angry",
+   "weight": 1.2,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Fury01": 0.5
+   }
+  },
+  "hurt": {
+   "from": "Ani_Battle_Hit",
+   "weight": 1.0,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Angry03": 0.5
+   }
+  },
+  "hurt_heavy": {
+   "from": "Ani_Battle_Hit",
+   "weight": 1.0,
+   "parts": [
+    {
+     "from": "Ani_PhotoGraph_Trouble",
+     "bones": [
+      "brow_",
+      "eyebrow_"
+     ],
+     "weight": 1.0
+    },
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Angry03": 0.45,
+    "Mouth_A01": 0.25
+   }
+  },
+  "surprised": {
+   "from": "Ani_PhotoGraph_Surprise",
+   "weight": 1.2,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_A01": 0.25,
+    "Mouth_Line02": 0.3
+   }
+  },
+  "determined": {
+   "from": "Ani_PhotoGraph_Angry",
+   "weight": 1.1,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Angry01": 0.5
+   }
+  },
+  "blink": {
+   "from": "Ani_Blink",
+   "bones": [
+    "eyeup_",
+    "eyedn_"
+   ]
+  }
+ }
+}
