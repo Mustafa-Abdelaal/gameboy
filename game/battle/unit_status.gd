@@ -1,6 +1,6 @@
 class_name UnitStatus
 extends VBoxContainer
-## The tag drawn over one unit: name, a slim HP bar with a damage trail, shield layers (enemies)
+## The tag drawn over one unit: name, the white toughness bar (enemies), a slim HP bar with a damage trail
 ## and status chips. Hero energy is on the hero cards, HP numbers on the target plate, so the tag
 ## stays small and the 3D scene stays readable. The battle scene moves it to follow the unit and
 ## feeds it values from played-back events.
@@ -8,9 +8,10 @@ extends VBoxContainer
 var _config: BattlePresentationConfig
 var _hud: HudConfig
 var chips: StatusChips
-## Shield layers of an enemy ("Layers 2/3", "BROKEN"). Hidden for units without layers.
+## "BROKEN", shown while an enemy's shield layers are gone.
 var _layers_label: Label
-var _pips: LayerPips
+var _toughness: ToughnessBar
+var _boss := false
 var _hp_bar: TrailBar
 var _hp := 0
 var _bare := false  # a hero's bottom card carries name, bars and statuses, so the 3D model stays uncovered
@@ -27,6 +28,9 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_name_label.text = unit.display_name
 	_name_label.add_theme_font_size_override("font_size", _hud.tag_name_font_size if unit.is_party() else _hud.enemy_tag_name_font_size)
 	_name_label.add_theme_constant_override("outline_size", _hud.tag_outline_size)
+	_toughness = ToughnessBar.new()
+	_toughness.setup(_hud, _hud.toughness_tag_height)
+	add_child(_toughness)
 	_hp_bar = TrailBar.new()
 	_hp_bar.setup(_hud, config.party_hp_color if unit.is_party() else config.enemy_hp_color, config.bar_background_color, _hud.tag_bar_height)
 	add_child(_hp_bar)
@@ -41,9 +45,6 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_layers_label.add_theme_color_override("font_outline_color", _hud.outline_color)
 	_layers_label.add_theme_constant_override("outline_size", _hud.tag_outline_size)
 	add_child(_layers_label)
-	_pips = LayerPips.new()
-	_pips.setup(_hud)
-	add_child(_pips)
 	chips = StatusChips.new()
 	add_child(chips)
 	chips.setup(config)
@@ -68,7 +69,7 @@ func _apply_bare() -> void:
 	_name_label.visible = false
 	_hp_bar.visible = false
 	_layers_label.visible = false
-	_pips.visible = false
+	_toughness.visible = false
 	chips.visible = false
 
 
@@ -83,11 +84,11 @@ func hp_text() -> String:
 	return "%d / %d" % [_hp, _max_hp]
 
 
-## Shows the shield layers left as pips (nothing for a unit that has none) or BROKEN.
+## Shows the shield layers left as the toughness bar (nothing for a unit that has none), with BROKEN under it.
 func set_layers(left: int, most: int, broken := false) -> void:
 	_layers_label.visible = most > 0 and broken
-	_pips.visible = most > 0 and not broken
-	_pips.set_layers(left, most)
+	_toughness.visible = most > 0 and not _boss
+	_toughness.set_layers(left, most, broken)
 	if broken:
 		_layers_label.text = "BROKEN"
 		_layers_label.add_theme_color_override("font_color", _config.crit_color)
@@ -116,7 +117,9 @@ func follow(screen_point: Vector2) -> void:
 	position = screen_point - Vector2(size.x / 2.0, size.y)  # tune-ok
 
 
-## The boss's bar is the wide one at the top of the screen: its tag keeps only the status chips.
+## The boss's bars are the wide ones at the top of the screen: its tag keeps only the status chips and BROKEN.
 func set_boss_mode() -> void:
+	_boss = true
+	_toughness.visible = false
 	_name_label.visible = false
 	_hp_bar.visible = false

@@ -15,3 +15,13 @@ extends Resource
 @export var blocked_text: String
 @export var blocked_color: Color
 @export var blocked_font_size: int
+
+## Numbers that pop together are moved apart (NumberSpread): the empty pixels kept between two of them, how many
+## columns and rows around the hit may be used, the share of its flight a number counts as readable (after that
+## it has faded and another may cross it), and at how many moments two flights are compared.
+@export_group("Spread")
+@export var spread_gap: Vector2
+@export var spread_columns: int
+@export var spread_rows: int
+@export var spread_readable_share: float
+@export var spread_checks: int

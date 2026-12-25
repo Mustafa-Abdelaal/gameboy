@@ -315,4 +315,7 @@ func validate() -> PackedStringArray:
 			problems.append("vfx: number_look %s needs a style with a font" % kind)
 	if number_look.blocked_text.is_empty() or number_look.blocked_font_size <= 0:
 		problems.append("vfx: number_look needs blocked_text and a blocked_font_size above 0")
+	if number_look.spread_columns < 0 or number_look.spread_rows < 0 or number_look.spread_checks < 1 \
+			or number_look.spread_readable_share <= 0.0 or number_look.spread_readable_share > 1.0:
+		problems.append("vfx: number_look spread_columns and spread_rows must be 0 or more, spread_checks at least 1 and spread_readable_share between 0 and 1")
 	return problems

@@ -2,7 +2,8 @@ class_name TargetMarks
 extends Control
 ## Marks drawn around the units an action can hit, so the target is clear at a glance. Enemies get
 ## square corners with a down triangle on top; allies get round side arcs with a plus on top. The
-## colour says which one may be picked, which Enter will hit and which is under the mouse. The battle gives it a screen rectangle per unit every frame.
+## colour says which one may be picked, which Enter will hit and which is under the mouse; the chosen enemy
+## also gets a turning ring on its body and a bigger pointer. The battle gives it a screen rectangle per unit every frame.
 
 var _hud: HudConfig
 var _marks: Dictionary = {}  # unit key -> Bracket
@@ -53,6 +54,8 @@ class Bracket extends Control:
 			breathe = v
 			queue_redraw()
 
+	var turn := 0.0  # how far round the chosen enemy's ring is (0 to 1); breathe redraws it every frame
+
 	func setup(hud: HudConfig) -> void:
 		_hud = hud
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -61,6 +64,7 @@ class Bracket extends Control:
 		var loop := create_tween().set_loops()
 		loop.tween_property(self, "breathe", 1.0, _hud.bracket_pulse_time).set_trans(Tween.TRANS_SINE)
 		loop.tween_property(self, "breathe", 0.0, _hud.bracket_pulse_time).set_trans(Tween.TRANS_SINE)
+		create_tween().set_loops().tween_property(self, "turn", 1.0, _hud.bracket_reticle_turn_time).from(0.0)
 
 	func place(rect: Rect2, color: Color) -> void:
 		position = rect.position
@@ -82,12 +86,14 @@ class Bracket extends Control:
 		var color := _color
 		if ally and color.is_equal_approx(_hud.bracket_valid_color):
 			color = _hud.bracket_ally_color
-		var sign_size := _hud.bracket_sign_size
+		var sign_size := _hud.bracket_selected_sign_size if selected and not ally else _hud.bracket_sign_size
 		var mark := Vector2(rect.get_center().x, rect.position.y - _hud.bracket_sign_gap - sign_size / 2.0)  # tune-ok
 		if ally:
 			_draw_ally(rect, mark, sign_size, color, w)
 			return
-		draw_colored_polygon(PackedVector2Array([mark + Vector2(-sign_size, -sign_size) / 2.0, mark + Vector2(sign_size, -sign_size) / 2.0, mark + Vector2(0, sign_size / 2.0)]), color)  # tune-ok
+		var pointer := PackedVector2Array([mark + Vector2(-sign_size, -sign_size) / 2.0, mark + Vector2(sign_size, -sign_size) / 2.0, mark + Vector2(0, sign_size / 2.0)])  # tune-ok
+		draw_colored_polygon(pointer, color)
+		draw_polyline(pointer + PackedVector2Array([pointer[0]]), _hud.bracket_edge_color, _hud.bracket_edge_width, true)
 		var corners := [
 			[rect.position, Vector2(1, 0), Vector2(0, 1)],
 			[rect.position + Vector2(rect.size.x, 0), Vector2(-1, 0), Vector2(0, 1)],
@@ -95,8 +101,21 @@ class Bracket extends Control:
 			[rect.position + Vector2(0, rect.size.y), Vector2(1, 0), Vector2(0, -1)]]
 		for corner in corners:
 			var origin: Vector2 = corner[0]
-			draw_line(origin, origin + corner[1] * arm, color, w, true)
-			draw_line(origin, origin + corner[2] * arm, color, w, true)  # tune-ok
+			var bent := PackedVector2Array([origin + corner[1] * arm, origin, origin + corner[2] * arm])  # tune-ok
+			draw_polyline(bent, _hud.bracket_edge_color, w + _hud.bracket_edge_width * 2.0, true)  # tune-ok
+			draw_polyline(bent, color, w, true)
+		if selected:
+			_draw_reticle(rect, color)
+
+	## The chosen enemy's ring: a few arcs turning slowly on its body.
+	func _draw_reticle(rect: Rect2, color: Color) -> void:
+		var part := TAU / _hud.bracket_reticle_parts
+		for i in _hud.bracket_reticle_parts:
+			var from := (turn + float(i) / _hud.bracket_reticle_parts) * TAU
+			var to := from + part * _hud.bracket_reticle_drawn
+			var radius := size.x * _hud.bracket_reticle_radius
+			draw_arc(rect.get_center(), radius, from, to, 24, _hud.bracket_edge_color, _hud.bracket_reticle_width + _hud.bracket_edge_width * 2.0, true)  # tune-ok
+			draw_arc(rect.get_center(), radius, from, to, 24, color, _hud.bracket_reticle_width, true)  # tune-ok
 
 	## A round arc on each side (an oval as tall as the rectangle) and a plus above.
 	func _draw_ally(rect: Rect2, mark: Vector2, sign_size: float, color: Color, w: float) -> void:

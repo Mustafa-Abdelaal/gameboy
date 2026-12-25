@@ -17,6 +17,7 @@ script = ExtResource("move_data")
 id = &"welt_basic"
 icon = ExtResource("skill_icon")
 display_name = "Gravity Suppression"
+short_name = "Suppression"
 description = "A single cane strike on one enemy. Earns 1 skill point."
 kind = 0
 skill_point_change = 1

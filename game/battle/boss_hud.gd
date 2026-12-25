@@ -1,12 +1,13 @@
 class_name BossHud
 extends Control
 ## The boss's screen furniture: a wide HP bar at the top (name, HP, tick marks at the phase
-## thresholds), the telegraph banner with its break meter, and short notices ("BROKEN!",
+## thresholds) with the white toughness bar under it, the telegraph banner with its break meter, and short notices ("BROKEN!",
 ## "Missed: ..."). Built from code; sizes, colors and texts are in the vfx config. It only shows
 ## what battle.gd tells it from played-back events.
 
 var _vfx: VfxConfig
 var _bar: ProgressBar
+var _toughness: ToughnessBar
 var _hp_label: Label
 var _name_label: Label
 var _ticks: Array[ColorRect] = []
@@ -55,6 +56,10 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_style(_bar, _vfx.boss_bar_color, config.bar_background_color)
 	column.add_child(_bar)
+	_toughness = ToughnessBar.new()
+	_toughness.setup(config.hud, config.hud.toughness_boss_height)
+	column.add_child(_toughness)
+	set_layers(unit.layers, unit.layers_max)
 	_hp_label = _label("", _vfx.boss_hp_font_size, Color.WHITE)  # tune-ok
 	_hp_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -141,6 +146,12 @@ func set_hp(value: int, max_hp: int) -> void:
 		_hp_tween.kill()
 	_hp_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_hp_tween.tween_property(_bar, "value", float(value), _hp_duration)
+
+
+## The white bar under the HP: the shield layers left before the boss is broken (staggered).
+func set_layers(left: int, most: int, broken := false) -> void:
+	_toughness.visible = most > 0
+	_toughness.set_layers(left, most, broken)
 
 
 ## A later phase: its own bar color and the phase's name next to the boss's.

@@ -1,7 +1,8 @@
 class_name HeroCard
 extends Button
-## One hero's card along the bottom-left: portrait with an energy ring around it (the ring glows
-## and pulses when the ultimate is ready, with a "Q ULT" button on it), name, HP bar with a
+## One hero's card along the bottom-left: a round portrait that fills up with energy
+## from the bottom, with an energy ring around it (when the ultimate is ready the ring glows and pulses, light
+## sweeps over the face and a "Q ULT" button appears on it), name, HP bar with a
 ## lagging damage trail, status chips. The hero whose turn it is has a gold edge; a fallen hero is
 ## greyed. Pressing the card fires a ready ultimate (the battle checks with the sim) or, while
 ## swapping, picks this hero. Back-row heroes use a small card (name and thin bar only).
@@ -200,8 +201,8 @@ func _refresh() -> void:
 	_apply_style()
 
 
-## The portrait circle with the energy ring around it. Draws the ring filled to the energy share,
-## and a pulsing glow ring while the ultimate is ready. Holds the ULT pill at its bottom.
+## The portrait circle with the energy ring around it. Draws the ring and the portrait filled to the energy
+## share, and a pulsing glow ring and a sweep of light while the ultimate is ready. Holds the ULT pill at its bottom.
 class EnergyRing extends Control:
 	var pill: Button
 	var _hud: HudConfig
@@ -218,9 +219,15 @@ class EnergyRing extends Control:
 		set(v):
 			glow = v
 			queue_redraw()
+	## Where the band of light is: 0 = just before the portrait, 1 = just past it.
+	var shine := 0.0:
+		set(v):
+			shine = v
+			queue_redraw()
 	var _ready := false
 	var _tween: Tween
 	var _glow_tween: Tween
+	var _shine_tween: Tween
 
 	func setup(unit: Combatant, hud: HudConfig, config: BattlePresentationConfig) -> void:
 		_hud = hud
@@ -251,10 +258,16 @@ class EnergyRing extends Control:
 		_ready = on
 		if _glow_tween != null:
 			_glow_tween.kill()
+		if _shine_tween != null:
+			_shine_tween.kill()
+		shine = 0.0
 		if on and is_inside_tree():
 			_glow_tween = create_tween().set_loops()
 			_glow_tween.tween_property(self, "glow", 1.0, _hud.ult_pulse_time * 0.5).set_trans(Tween.TRANS_SINE)  # tune-ok
 			_glow_tween.tween_property(self, "glow", 0.0, _hud.ult_pulse_time * 0.5).set_trans(Tween.TRANS_SINE)  # tune-ok
+			_shine_tween = create_tween().set_loops()
+			_shine_tween.tween_property(self, "shine", 1.0, _hud.ult_shine_time).from(0.0)
+			_shine_tween.tween_interval(maxf(_hud.ult_shine_every - _hud.ult_shine_time, 0.0))
 		else:
 			glow = 0.0
 
@@ -278,8 +291,9 @@ class EnergyRing extends Control:
 			if part > 0.0:
 				draw_arc(center, ring_radius, from, from + (block - gap) * part, 8, _ready_color if _ready else _color_ring, _hud.card_ring_width, true)  # tune-ok
 		draw_circle(center, radius, _portrait.darkened(0.25))  # tune-ok
+		var face := Rect2(center - Vector2.ONE * radius, Vector2.ONE * radius * 2.0)  # tune-ok
 		if _texture != null:
-			draw_texture_rect(_texture, Rect2(center - Vector2.ONE * radius, Vector2.ONE * radius * 2.0), false)  # tune-ok
+			_draw_face(_circle(center, radius), face)
 		else:
 			var font := get_theme_default_font()
 			var font_size := int(radius * 1.2)  # tune-ok
@@ -287,3 +301,41 @@ class EnergyRing extends Control:
 			var at := center + Vector2(-text_size.x / 2.0, text_size.y / 3.0)  # tune-ok
 			draw_string_outline(font, at, _initial, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, _hud.outline_size, _hud.outline_color)
 			draw_string(font, at, _initial, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, _hud.text_color)
+		_draw_fill(_circle(center, radius), face)
+
+	## The portrait picture, cut to the circle.
+	func _draw_face(circle: PackedVector2Array, face: Rect2) -> void:
+		var uvs := PackedVector2Array()
+		for point in circle:
+			uvs.append((point - face.position) / face.size)
+		draw_colored_polygon(circle, _hud.text_color, uvs, _texture)
+
+	## The part still to fill is dark, with a bright line on top of the full part; when the ultimate is ready
+	## nothing is dark and a band of light crosses the face.
+	func _draw_fill(circle: PackedVector2Array, face: Rect2) -> void:
+		if not _ready:
+			var level := face.end.y - face.size.y * clampf(share, 0.0, 1.0)
+			_draw_inside(circle, Rect2(face.position, Vector2(face.size.x, level - face.position.y)), 0.0, Color(_hud.outline_color, _hud.ult_unfilled_dark))
+			if share > 0.0 and share < 1.0:
+				_draw_inside(circle, Rect2(face.position.x, level, face.size.x, _hud.ult_fill_line_width), 0.0, _color_ring)
+			return
+		if shine <= 0.0 or shine >= 1.0:
+			return
+		var lean := face.size.x * _hud.ult_shine_lean
+		var wide := face.size.x * _hud.ult_shine_width
+		var x := lerpf(face.position.x - wide - lean, face.end.x, shine)
+		_draw_inside(circle, Rect2(x, face.position.y, wide, face.size.y), lean, _hud.ult_shine_color)
+
+	## `box` (its top edge pushed `lean` pixels right) in one colour, cut to the circle.
+	func _draw_inside(circle: PackedVector2Array, box: Rect2, lean: float, color: Color) -> void:
+		if box.size.x <= 0.0 or box.size.y <= 0.0:
+			return
+		var slab := PackedVector2Array([box.position + Vector2(lean, 0), Vector2(box.end.x + lean, box.position.y), box.end, Vector2(box.position.x, box.end.y)])
+		for part in Geometry2D.intersect_polygons(circle, slab):
+			draw_colored_polygon(part, color)
+
+	static func _circle(center: Vector2, radius: float) -> PackedVector2Array:
+		var out := PackedVector2Array()
+		for i in 48:  # tune-ok
+			out.append(center + Vector2.from_angle(TAU * i / 48.0) * radius)  # tune-ok
+		return out

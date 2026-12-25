@@ -29,7 +29,7 @@ extends Resource
 @export var rail_current_size: float
 @export var rail_gap: float
 @export var rail_name_width: float
-## Width of one turn-order chip (portrait, name, speed).
+## Width of one turn-order chip (portrait, name, action value).
 @export var rail_chip_width: float
 ## Heroes show their name and bars on their bottom card only; no floating tag over the 3D model.
 @export var party_tags_visible: bool
@@ -38,7 +38,10 @@ extends Resource
 @export var rail_slide_time: float
 @export var rail_font_size: int
 @export var rail_name_font_size: int
-@export var rail_speed_font_size: int
+## The action value at the right end of a chip: its size and the room kept for it.
+@export var rail_wait_font_size: int
+@export var rail_wait_width: float
+@export var rail_title_font_size: int
 @export var rail_party_color: Color
 @export var rail_enemy_color: Color
 @export var rail_back_alpha: float
@@ -60,6 +63,17 @@ extends Resource
 @export var ult_font_size: int
 @export var ult_pulse_time: float
 @export var ult_glow_width: float
+## The portrait fills up with energy from the bottom: how dark the part still to fill is (0 to 1), and the
+## bright line on top of the full part (pixels).
+@export var ult_unfilled_dark: float
+@export var ult_fill_line_width: float
+## While the ultimate is ready a band of light crosses the portrait every ult_shine_every seconds, takes
+## ult_shine_time to cross, is ult_shine_width of the portrait wide and leans by ult_shine_lean of it.
+@export var ult_shine_color: Color
+@export var ult_shine_every: float
+@export var ult_shine_time: float
+@export var ult_shine_width: float
+@export var ult_shine_lean: float
 @export var hotkey_font_size: int
 @export var ult_hotkeys: PackedStringArray
 
@@ -79,11 +93,21 @@ extends Resource
 @export var hp_low_color: Color
 ## HP bars are slanted slabs: how far (pixels) the top edge leans right of the bottom edge.
 @export var hp_bar_slant: float
-## Shield layers are a row of shield-shaped pips: one pip's size, the gap, and their colours.
-@export var layer_pip_size: Vector2
-@export var layer_pip_gap: float
-@export var layer_full_color: Color
-@export var layer_empty_color: Color
+## Shield layers are drawn as the white toughness bar: its height over an enemy's head, on the target plate and
+## under the boss's HP bar, its colours, and the outline. Up to toughness_max_blocks layers it is cut into blocks.
+@export var toughness_tag_height: float
+@export var toughness_plate_height: float
+@export var toughness_boss_height: float
+@export var toughness_color: Color
+@export var toughness_empty_color: Color
+@export var toughness_lost_color: Color
+@export var toughness_broken_color: Color
+@export var toughness_line_width: float
+@export var toughness_max_blocks: int
+@export var toughness_block_gap: float
+## Seconds the lost part takes to shrink away, and the bar to fill up again after a break.
+@export var toughness_loss_time: float
+@export var toughness_refill_time: float
 ## Energy is a ring cut into this many blocks, with this gap (degrees) between them.
 @export var energy_segments: int
 @export var energy_segment_gap_degrees: float
@@ -106,6 +130,10 @@ extends Resource
 @export var action_fade_time: float
 @export var action_hotkeys: PackedStringArray
 @export var swap_hotkey: String
+## The key hint is a small light key cap in the button's corner: letters, cap, and the empty space around the letters.
+@export var key_cap_text_color: Color
+@export var key_cap_color: Color
+@export var key_cap_padding: Vector2
 @export var cost_dot_size: float
 @export var cost_spend_color: Color
 @export var cost_gain_color: Color
@@ -148,6 +176,17 @@ extends Resource
 @export var bracket_selected_width: float
 @export var bracket_selected_length: float
 @export var bracket_pad: float
+## The chosen enemy also gets a slowly turning ring of bracket_reticle_parts arcs on its body (radius as a share of
+## the mark's width, seconds per turn, line width, how much of the circle is drawn), and a bigger pointer above it.
+@export var bracket_reticle_radius: float
+@export var bracket_reticle_parts: int
+@export var bracket_reticle_drawn: float
+@export var bracket_reticle_width: float
+@export var bracket_reticle_turn_time: float
+@export var bracket_selected_sign_size: float
+## Dark edge around every mark (pixels on each side), so white marks can be read over a white floor.
+@export var bracket_edge_width: float
+@export var bracket_edge_color: Color
 @export var bracket_pulse_time: float
 @export var bracket_pulse_amount: float
 @export var bracket_valid_color: Color

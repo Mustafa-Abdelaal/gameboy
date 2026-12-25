@@ -498,6 +498,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif key != null and key.pressed and not key.echo and _clock_key(key.keycode):
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_cancel") and not _end_screen.visible:
+		_sfx(&"ui_back")
 		if _choosing and _swap_mode:
 			_select_skill(_selected_skill)  # leave swap mode
 		elif _choosing and _target_mode:
@@ -508,6 +509,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_open_pause()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_accept") and _choosing:
+		_sfx(&"ui_confirm" if _swap_mode or _selected_skill != null else &"ui_error")
 		_confirm_selected()
 		get_viewport().set_input_as_handled()
 	elif _choosing and (event.is_action_pressed("ui_left") or event.is_action_pressed("ui_up")):
@@ -738,14 +740,18 @@ func _hotkey_pressed(event: InputEvent) -> bool:
 	for i in hud.action_button_count():
 		if event.is_action_pressed("battle_action_%d" % i):
 			if _choosing and hud.action_button_visible(i):
+				_sfx(&"ui_click" if hud.action_button_enabled(i) else &"ui_error")
 				_on_action_button(ACTION_KINDS[i], true)
 			return true
 	for unit in sim.party:
 		if not unit.in_back_row and event.is_action_pressed("battle_ult_%d" % unit.slot):
+			var works := sim.replacement_choices().has(unit) if _swap_mode and _choosing else hud.ult_ready(unit) and sim.can_ultimate(unit)
+			_sfx(&"ui_confirm" if works else &"ui_error")
 			_on_card_pressed(unit)
 			return true
 	if event.is_action_pressed("battle_swap"):
 		if hud.swap_available():
+			_sfx(&"ui_click")
 			_on_swap_button()
 		return true
 	return false
@@ -788,6 +794,7 @@ func _cycle_target(step: int) -> void:
 		current = _selected_target
 	if list.size() < 2:  # tune-ok
 		return
+	_sfx(&"ui_hover")
 	var picked: Combatant = list[posmod(list.find(current) + step, list.size())]
 	if _swap_mode:
 		_swap_target = picked
@@ -1292,6 +1299,13 @@ func _clear_telegraph() -> void:
 	_tele_dealt = 0
 
 
+## The shield layers left, on the unit's tag and, for the boss, under the wide bar.
+func _show_layers(unit: Combatant, left: int, most: int, broken := false) -> void:
+	statuses[unit.key].set_layers(left, most, broken)
+	if _is_boss(unit) and _boss_hud != null:
+		_boss_hud.set_layers(left, most, broken)
+
+
 ## Damage that reached the boss while it charges moves the break meter.
 func _boss_hit(ev: BattleEvent, add_to_meter := true) -> void:
 	if not _is_boss(ev.target):
@@ -1691,12 +1705,12 @@ func _present(ev: BattleEvent) -> void:
 			await _wait(config.hit_flash_duration)
 		BattleEvent.Type.LAYER_LOST:
 			_sfx(&"hit_shield")
-			statuses[ev.target.key].set_layers(ev.amount, ev.value)
+			_show_layers(ev.target, ev.amount, ev.value)
 		BattleEvent.Type.LAYERS_BROKEN:
 			_sfx(&"layers_break")
 			if not _fast:
 				_clock.punch(config.break_slow_scale, config.break_slow_time)
-			statuses[ev.target.key].set_layers(0, ev.target.layers_max, true)
+			_show_layers(ev.target, 0, ev.target.layers_max, true)
 			_weakness_break(ev.target, ev.source)
 			if views.has(ev.target.key):
 				if _element_palette(ev.source) == null:
@@ -1707,7 +1721,7 @@ func _present(ev: BattleEvent) -> void:
 				_director.play_named(config.camera_rig.stagger_move, ev.source, ev.target)
 			await _wait(config.hit_flash_duration)
 		BattleEvent.Type.LAYERS_REFILLED:
-			statuses[ev.target.key].set_layers(ev.amount, ev.target.layers_max)
+			_show_layers(ev.target, ev.amount, ev.target.layers_max)
 			if views.has(ev.target.key) and ev.target.is_alive():
 				views[ev.target.key].end_stagger()
 		BattleEvent.Type.BOSS_BREAK:
@@ -2340,7 +2354,8 @@ func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, 
 
 
 func _refresh_turn_strip() -> void:
-	hud.show_turns(sim.preview_turns(config.turn_preview_count))
+	var order := sim.preview_turns(config.turn_preview_count)
+	hud.show_turns(order, TurnTimes.of(order, sim.balance.action_value_base))
 
 
 ## Rings: the actor's in one color; while choosing, valid targets in another
@@ -2579,12 +2594,14 @@ func _on_view_clicked(view: CombatantView) -> void:
 	var unit: Combatant = _units_by_key[view.key]
 	if _swap_mode:
 		if sim.replacement_choices().has(unit):
+			_sfx(&"ui_confirm")
 			_do_swap(unit)
 		return
 	if _selected_skill == null:
 		return
 	if sim.valid_targets(_selected_skill).has(unit):
 		_selected_target = unit
+		_sfx(&"ui_confirm")
 		_confirm_selected()
 
 

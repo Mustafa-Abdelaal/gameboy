@@ -235,8 +235,9 @@ func clear_card_status(unit: Combatant) -> void:
 
 # --- Turn order, actor, skill points, hint --------------------------------------
 
-func show_turns(order: Array[Combatant]) -> void:
-	_turn_rail.refresh(order)
+## `waits[i]` is the action value of `order[i]` (TurnTimes.of).
+func show_turns(order: Array[Combatant], waits: PackedFloat32Array) -> void:
+	_turn_rail.refresh(order, waits)
 
 
 func set_rail_compact(on: bool) -> void:
