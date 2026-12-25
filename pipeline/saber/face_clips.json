@@ -1,0 +1,210 @@
+{
+ "_about": "Saber's face library, from her own Emo_Saber_00 clips (brows and lids), mouth from the face shapes. Calm and determined. Lip bones stay at rest. Rebuild: tools/anim/face_import.sh res://pipeline/saber/face_clips.json",
+ "model": "res://assets/characters/saber/saber_model.tscn",
+ "glb": "res://pipeline/saber/work/face_all.glb",
+ "out": "res://assets/characters/saber/saber_face.res",
+ "rest": "Ani_Default",
+ "shape_mesh": "Face",
+ "clips": {
+  "neutral": {
+   "from": "Ani_Default",
+   "weight": 1,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ]
+  },
+  "focused": {
+   "from": "Ani_PhotoGraph_Angry",
+   "weight": 1.2,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ]
+  },
+  "half_smile": {
+   "from": "Ani_PhotoGraph_Gentle",
+   "weight": 0.6,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Smile01": 0.6
+   }
+  },
+  "smile": {
+   "from": "Ani_PhotoGraph_Gentle",
+   "weight": 1.0,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Smile01": 1.0
+   }
+  },
+  "angry": {
+   "from": "Ani_PhotoGraph_Angry",
+   "weight": 2.2,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Angry02": 0.7
+   }
+  },
+  "shout": {
+   "from": "Ani_PhotoGraph_Angry",
+   "weight": 1.3,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Fury01": 0.65
+   }
+  },
+  "hurt": {
+   "from": "Ani_Battle_Hit",
+   "weight": 1.0,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Angry03": 0.8
+   }
+  },
+  "hurt_heavy": {
+   "from": "Ani_Battle_Hit",
+   "weight": 1.0,
+   "parts": [
+    {
+     "from": "Ani_PhotoGraph_Trouble",
+     "bones": [
+      "brow_",
+      "eyebrow_"
+     ],
+     "weight": 1.0
+    },
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Angry03": 0.7,
+    "Mouth_A01": 0.4
+   }
+  },
+  "surprised": {
+   "from": "Ani_PhotoGraph_Surprise",
+   "weight": 1.3,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_A01": 0.55
+   }
+  },
+  "determined": {
+   "from": "Ani_PhotoGraph_Angry",
+   "weight": 1.7,
+   "parts": [
+    {
+     "from": "Ani_Default",
+     "bones": [
+      "lip",
+      "mouth",
+      "UpTeeth",
+      "DownTeeth",
+      "tongue"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Angry01": 0.8
+   }
+  },
+  "blink": {
+   "from": "Ani_Blink",
+   "bones": [
+    "eyeup_",
+    "eyedn_"
+   ]
+  }
+ }
+}

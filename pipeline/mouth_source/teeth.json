@@ -1,0 +1,13 @@
+{
+ "_about": "Added to every mouth shape, in metres of the hero's face: down, back, and the upper row's width. Keeps the teeth from showing as a square block (tools/pipeline/mouth/transfer_shapes.py).",
+ "lower": {
+  "down": 0.011,
+  "back": 0.014,
+  "width": 0.8
+ },
+ "upper": {
+  "down": 0.0,
+  "back": 0.0015,
+  "width": 0.85
+ }
+}

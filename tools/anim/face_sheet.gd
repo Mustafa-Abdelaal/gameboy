@@ -11,6 +11,9 @@ const FOV := 18.0
 const DISTANCE := 1.0
 ## The camera looks a bit above the head bone (the head bone sits at the neck).
 const LOOK_UP := 0.07
+const STAGE := "res://content/stages/dirt_duel.tres"
+const KEY_YAW := 35.0
+const BACKDROP := Color(0.16, 0.18, 0.24)
 var look_up := LOOK_UP
 
 
@@ -39,18 +42,23 @@ func _run() -> void:
 	vp.msaa_3d = Viewport.MSAA_4X
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(vp)
-	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.5, 0.55, 0.62)
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(1, 1, 1)
-	env.ambient_light_energy = 0.8
+	# The battle's own light: the arena's environment and lighting preset, with the key light turned to the face.
+	var stage := load(STAGE) as StageData
+	var world := Node3D.new()
 	var we := WorldEnvironment.new()
-	we.environment = env
-	vp.add_child(we)
 	var light := DirectionalLight3D.new()
-	light.rotation_degrees = Vector3(-25, 20, 0)
+	vp.add_child(world)
+	vp.add_child(we)
 	vp.add_child(light)
+	StageBuilder.build(stage, world, we, light)
+	var director := LightingDirector.new()
+	vp.add_child(director)
+	director.bind(we, light, world)
+	director.set_base(stage.lighting)
+	light.rotation_degrees = Vector3(stage.lighting.key_angle_degrees.x, KEY_YAW, 0.0)
+	we.environment.background_mode = Environment.BG_COLOR  # a flat backdrop, so the face is all there is to look at
+	we.environment.background_color = BACKDROP
+	world.visible = false
 	var model: Node3D = (load(String(args["model"])) as PackedScene).instantiate()
 	vp.add_child(model)
 	var skel := PoseLib.find_skeleton(model)
@@ -66,6 +74,8 @@ func _run() -> void:
 		n.free()
 	var first := lib.get_animation(StringName(clips[0].get_slice("@", 0)))
 	var proot := PoseLib.player_root_for(model, skel, first)
+	if own_root != null and _all_resolve(own_root, first):
+		proot = own_root      # bones and face shapes in one library: both are named from the body player's root
 	if proot == null and first.get_track_count() > 0 and first.track_get_type(0) == Animation.TYPE_BLEND_SHAPE:
 		proot = own_root      # face shapes (face_shapes.gd): the tracks name meshes, from the body player's root
 	if proot == null:
@@ -75,6 +85,12 @@ func _run() -> void:
 	var ap := AnimationPlayer.new()
 	proot.add_child(ap)
 	ap.add_animation_library("", lib)
+	# The battle's cartoon look, so the ink outline is judged too.
+	var preset: ToonPreset
+	var skin_path := "res://content/skins/%s_default.tres" % String(args["model"]).get_base_dir().get_file()
+	if ResourceLoader.exists(skin_path):
+		preset = (load(skin_path) as SkinData).toon_preset
+	var toon: Array[MeshInstance3D] = ToonLook.apply(model.find_children("*", "MeshInstance3D", true, false), preset)
 	var head := skel.find_bone("Head")
 	var cam := Camera3D.new()
 	cam.fov = FOV
@@ -91,6 +107,11 @@ func _run() -> void:
 		ap.seek(t, true)
 		ap.pause()
 		await process_frame
+		if preset != null and head >= 0:  # what CombatantView does every tick, for the shade on the face
+			var vectors := ToonLook.head_vectors(skel, head, preset.head_forward_axis, preset.head_right_axis)
+			for mesh in toon:
+				mesh.set_instance_shader_parameter("head_forward", vectors[0])
+				mesh.set_instance_shader_parameter("head_right", vectors[1])
 		var center := (skel.global_transform * skel.get_bone_global_pose(head)).origin + Vector3(0, look_up, 0)
 		for v in views.size():
 			var dir := Vector3(0, 0, 1)
@@ -109,3 +130,10 @@ func _run() -> void:
 	var err := sheet.save_png(String(args["out"]))
 	print("face_sheet ", args["out"], " err=", err)
 	quit(0 if err == OK else 1)
+
+
+func _all_resolve(from: Node, anim: Animation) -> bool:
+	for t in anim.get_track_count():
+		if from.get_node_or_null(NodePath(String(anim.track_get_path(t).get_concatenated_names()))) == null:
+			return false
+	return true
