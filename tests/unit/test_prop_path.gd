@@ -122,13 +122,13 @@ func test_a_skins_cues_are_checked_against_its_character() -> void:
 	var checks := load("res://tools/validate_content.gd")
 	var skin := SkinData.new()
 	skin.id = &"welt_default"
-	var timeline := _timeline([_cue(&"face", -11, &"surprised"), _cue(&"face", -5, &"grin"), _cue(&"prop", -11, &"spark", SPARK)])
+	var timeline := _timeline([_cue(&"face", -11, &"made_up_face"), _cue(&"face", -5, &"grin"), _cue(&"prop", -11, &"spark", SPARK)])
 	skin.timelines = {&"welt_heavy": timeline}
 	var faces := [load("res://content/presentation/face_expressions.tres")]
 	ContentValidator.warnings = PackedStringArray()
 	var problems: Array = checks.skin_cue_problems([skin], faces, {&"welt_default": [&"welt"]})
 	assert_array(problems).has_size(1)
-	assert_str(problems[0]).contains("no expression 'surprised'").contains("focused").contains("shout")
+	assert_str(problems[0]).contains("no expression 'made_up_face'").contains("focused").contains("shout")
 	assert_array(Array(ContentValidator.warnings)).has_size(1)
 	assert_str(ContentValidator.warnings[0]).contains("'spark' has no scene yet").contains("welt_spark.tscn")
 	skin.id = &"faceless"
