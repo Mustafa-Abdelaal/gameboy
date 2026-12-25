@@ -2,23 +2,17 @@
 
 [ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
-[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
-
-[sub_resource type="Resource" id="eff_0"]
-script = ExtResource("damage_effect")
-multiplier = 2.11
-hits = 2
-target = 1
-timing = 0
+[ext_resource type="Resource" path="res://content/statuses/mash_shield.tres" id="mash_shield"]
 
 [resource]
 script = ExtResource("move_data")
 id = &"mash_ultimate"
-display_name = "Sweeping Finisher"
-description = "2 hits on every enemy."
+display_name = "Snowflake Wall"
+description = "Shields the whole squad for 3 turns. Each shield is 20% of that hero's max HP."
 kind = 3
 skill_point_change = 0
 energy_gain = 5
-energy_cost = 101
+energy_cost = 108
 pick = 0
-effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])
+effects = Array[ExtResource("effect_data")]([ExtResource("mash_shield")])
+impact = 45

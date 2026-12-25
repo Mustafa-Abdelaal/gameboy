@@ -400,6 +400,99 @@ lines = {
 "alice_noted": "Well... noted."
 }
 
+[sub_resource type="Resource" id="vo_mash_vo_basic"]
+script = ExtResource("2_ent")
+key = &"mash_vo_basic"
+speaker = "Mash"
+color = Color(0.72, 0.62, 0.92, 1)
+lines = {
+"mash_hah": "Hah!",
+"mash_hrmph": "Hrmph!"
+}
+
+[sub_resource type="Resource" id="vo_mash_vo_light"]
+script = ExtResource("2_ent")
+key = &"mash_vo_light"
+speaker = "Mash"
+color = Color(0.72, 0.62, 0.92, 1)
+lines = {
+"mash_yaa": "Yaaaaaa!",
+"mash_not_yet": "Not yet...!"
+}
+
+[sub_resource type="Resource" id="vo_mash_vo_taunt"]
+script = ExtResource("2_ent")
+key = &"mash_vo_taunt"
+speaker = "Mash"
+color = Color(0.72, 0.62, 0.92, 1)
+lines = {
+"mash_shield_effect": "Shield effect initiated."
+}
+
+[sub_resource type="Resource" id="vo_mash_vo_heavy"]
+script = ExtResource("2_ent")
+key = &"mash_vo_heavy"
+speaker = "Mash"
+color = Color(0.72, 0.62, 0.92, 1)
+lines = {
+"mash_just_fall": "Just, FALL!"
+}
+
+[sub_resource type="Resource" id="vo_mash_vo_assist"]
+script = ExtResource("2_ent")
+key = &"mash_vo_assist"
+speaker = "Mash"
+color = Color(0.72, 0.62, 0.92, 1)
+lines = {
+"mash_status_up": "Status up. Here I go!"
+}
+
+[sub_resource type="Resource" id="vo_mash_vo_ult"]
+script = ExtResource("2_ent")
+key = &"mash_vo_ult"
+speaker = "Mash"
+color = Color(0.72, 0.62, 0.92, 1)
+lines = {
+"mash_noble_phantasm": "Unleash the Noble Phantasm!"
+}
+
+[sub_resource type="Resource" id="vo_mash_vo_ult_name"]
+script = ExtResource("2_ent")
+key = &"mash_vo_ult_name"
+speaker = "Mash"
+color = Color(0.72, 0.62, 0.92, 1)
+lines = {
+"mash_lord_camelot": "Lord Camelot!"
+}
+
+[sub_resource type="Resource" id="vo_mash_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"mash_vo_hurt"
+speaker = "Mash"
+color = Color(0.72, 0.62, 0.92, 1)
+lines = {
+"mash_nhh": "Nhh!"
+}
+
+[sub_resource type="Resource" id="vo_mash_vo_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"mash_vo_hurt_heavy"
+speaker = "Mash"
+color = Color(0.72, 0.62, 0.92, 1)
+lines = {
+"mash_aah": "Aah!"
+}
+
+[sub_resource type="Resource" id="vo_mash_vo_die"]
+script = ExtResource("2_ent")
+key = &"mash_vo_die"
+speaker = "Mash"
+color = Color(0.72, 0.62, 0.92, 1)
+lines = {
+"mash_sorry": "No... I'm sorry...",
+"mash_not_yet_must": "No... not yet! I must... ngh..."
+}
+
 [sub_resource type="Resource" id="vo_phainon_vo_basic"]
 script = ExtResource("2_ent")
 key = &"phainon_vo_basic"
@@ -542,4 +635,4 @@ lines = {
 [resource]
 script = ExtResource("1_map")
 id = &"subtitles"
-entries = Array[ExtResource("2_ent")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die"), SubResource("vo_phainon_vo_basic"), SubResource("vo_phainon_vo_light"), SubResource("vo_phainon_vo_heavy"), SubResource("vo_phainon_vo_ult"), SubResource("vo_phainon_vo_hurt"), SubResource("vo_phainon_vo_hurt_heavy"), SubResource("vo_phainon_vo_die"), SubResource("vo_gilgamesh_vo_basic"), SubResource("vo_gilgamesh_vo_light"), SubResource("vo_gilgamesh_vo_heavy"), SubResource("vo_gilgamesh_vo_ult"), SubResource("vo_gilgamesh_vo_hurt"), SubResource("vo_gilgamesh_vo_hurt_heavy"), SubResource("vo_gilgamesh_vo_die"), SubResource("vo_welt_die")])
+entries = Array[ExtResource("2_ent")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die"), SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_taunt"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("vo_phainon_vo_basic"), SubResource("vo_phainon_vo_light"), SubResource("vo_phainon_vo_heavy"), SubResource("vo_phainon_vo_ult"), SubResource("vo_phainon_vo_hurt"), SubResource("vo_phainon_vo_hurt_heavy"), SubResource("vo_phainon_vo_die"), SubResource("vo_gilgamesh_vo_basic"), SubResource("vo_gilgamesh_vo_light"), SubResource("vo_gilgamesh_vo_heavy"), SubResource("vo_gilgamesh_vo_ult"), SubResource("vo_gilgamesh_vo_hurt"), SubResource("vo_gilgamesh_vo_hurt_heavy"), SubResource("vo_gilgamesh_vo_die"), SubResource("vo_welt_die")])

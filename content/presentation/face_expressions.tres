@@ -12,6 +12,8 @@
 [ext_resource type="Script" path="res://game/content_types/face_pace.gd" id="pace"]
 
 [ext_resource type="Script" path="res://game/content_types/face_gaze.gd" id="gaze"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/mash/mash_face.res" id="lib_mash"]
+[ext_resource type="Resource" path="res://content/audio/mouth/mash.tres" id="mouth_mash"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/gintoki/gintoki_face.res" id="lib_gintoki"]
 [ext_resource type="Resource" path="res://content/audio/mouth/phainon.tres" id="mouth_phainon"]
 
@@ -573,6 +575,104 @@ words = Dictionary[StringName, StringName]({
 eyes_shut = Array[StringName]([&"eyes_shut_happy", &"innocent_smile", &"hurt", &"hurt_heavy"])
 mouth = SubResource("Mouth_alice")
 
+[sub_resource type="Resource" id="Mouth_mash"]
+script = ExtResource("mouth")
+open_shapes = Dictionary[StringName, float]({
+&"cheek_a": 0.8,
+&"face_a": 0.8,
+&"oral_a": 0.8,
+&"tooth_a": 0.8
+})
+mouth_prefix = "oral_"
+keep_expression = 1.0
+close_seconds = 0.08
+timings = ExtResource("mouth_mash")
+
+[sub_resource type="Resource" id="Resource_mash"]
+script = ExtResource("2")
+skin_id = &"mash_default"
+library = ExtResource("lib_mash")
+idle = &"neutral"
+moments = {
+&"attack": &"focused",
+&"defeat": &"sad",
+&"hit": &"hurt",
+&"hit_heavy": &"hurt_heavy",
+&"ultimate": &"shout",
+&"victory": &"eyes_shut_happy"
+}
+hold_seconds = {
+&"hurt": 0.9,
+&"hurt_heavy": 1.7,
+&"shout": 1.6,
+&"surprised": 1.0
+}
+parts = Dictionary[String, StringName]({
+"cheek_": &"mouth",
+"eyebrow_": &"brows",
+"eyehole_": &"lids",
+"eyelashes_": &"lids",
+"eyelid_": &"lids",
+"face_": &"mouth",
+"oral_": &"mouth",
+"tooth_": &"mouth"
+})
+part_of_shape = Dictionary[StringName, StringName]({
+&"cheek_close": &"lids",
+&"face_close": &"lids"
+})
+pace = SubResource("Pace_default")
+paces = Dictionary[StringName, ExtResource("pace")]({
+&"angry": SubResource("Pace_angry"),
+&"eyes_shut": SubResource("Pace_shut"),
+&"eyes_shut_happy": SubResource("Pace_shut"),
+&"hurt": SubResource("Pace_snap"),
+&"hurt_heavy": SubResource("Pace_snap"),
+&"shout": SubResource("Pace_surprise"),
+&"surprised": SubResource("Pace_surprise")
+})
+back_pace = SubResource("Pace_back")
+leave_paces = Dictionary[StringName, ExtResource("pace")]({
+&"hurt": SubResource("Pace_pain_leave"),
+&"hurt_heavy": SubResource("Pace_pain_leave")
+})
+rest_clip = &"neutral"
+min_strength = 0.4
+blink_close_frames = 5
+blink_shut_frames = 2
+blink_open_frames = 8
+blink_frames_before_contact = 20
+blink_frames_after_contact = 10
+blink_clip = &"blink"
+blink_min_seconds = 2.5
+blink_max_seconds = 6.0
+slow_blink_seconds = 0.35
+blink_in = Array[StringName]([&"neutral", &"focused", &"half_smile", &"smile", &"angry", &"shy", &"sad"])
+words = Dictionary[StringName, StringName]({
+&"big_grin": &"smile",
+&"calm_menace": &"focused",
+&"cold": &"focused",
+&"comic_pause": &"neutral",
+&"delighted": &"smile",
+&"determined": &"focused",
+&"effort": &"shout",
+&"embarrassed": &"shy",
+&"grin": &"smile",
+&"innocent": &"smile",
+&"innocent_smile": &"eyes_shut_happy",
+&"oh": &"surprised",
+&"pain": &"hurt",
+&"pleased": &"half_smile",
+&"relief": &"eyes_shut_happy",
+&"serious": &"focused",
+&"smirk": &"half_smile",
+&"smug": &"half_smile",
+&"wide_smile": &"smile",
+&"wink": &"half_smile"
+})
+eyes_shut = Array[StringName]([&"eyes_shut", &"eyes_shut_happy", &"hurt_heavy"])
+mouth = SubResource("Mouth_mash")
+
 [sub_resource type="Resource" id="Resource_gintoki"]
 script = ExtResource("2")
 skin_id = &"gintoki_default"
@@ -642,4 +742,4 @@ eyes_shut = Array[StringName]([&"eyes_shut", &"hurt", &"hurt_heavy"])
 [resource]
 script = ExtResource("1")
 id = &"face_expressions"
-sets = Array[ExtResource("2")]([SubResource("Resource_welt"), SubResource("Resource_alice"), SubResource("Resource_saber"), SubResource("Resource_phainon"), SubResource("Resource_mydei"), SubResource("Resource_gintoki")])
+sets = Array[ExtResource("2")]([SubResource("Resource_welt"), SubResource("Resource_alice"), SubResource("Resource_saber"), SubResource("Resource_phainon"), SubResource("Resource_mydei"), SubResource("Resource_mash"), SubResource("Resource_gintoki")])
