@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_531vw"]
+
+[resource]
+script = ExtResource("1_531vw")
+id = &"mash"
+model_scene = "res://assets/characters/mash/mash_model.tscn"
+height = 1.583
+hips_height = 0.963
+hip_joint_height = 0.933
+ankle_height = 0.136
+leg_length = 0.797
+arm_length = 0.39
+hand_length = 1.3940000000000001
+shoulder_width = 0.166
+hip_width = 0.16
+torso_length = 0.343
+head_height = 0.277
+body_type = &"slim"

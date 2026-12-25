@@ -159,6 +159,7 @@ class Model:
             node["world"] = node["local"] if p < 0 else mul(self.nodes[p]["world"], node["local"])
 
         hang_helpers(self.nodes)
+        hang_spine_and_skirt(self.nodes)
 
         # A part's bone list holds positions in this "bones that move the mesh" table, not node numbers.
         n_skin = struct.unpack_from("<I", d, block + 0x30)[0]
@@ -210,12 +211,15 @@ class Model:
             if st != expect:
                 raise ValueError(f"part {s}: vertex size {st} does not match its layout {fl:#x}")
             pos, nrm, uv, joints, weights = [], [], [], [], []
+            # UVs are stored squeezed into the part's own box: stored number * scale + offset.
+            su, sv, ou, ov = struct.unpack_from("<4f", d, o_sub + s * 208 + 28)
+            ou, ov = ou - math.floor(ou), ov - math.floor(ov)  # the picture repeats
             for v in range(n_vert):
                 o = o_vertex + v_off + v * st
                 pos.append(struct.unpack_from("<3f", d, o))
                 nrm.append(normal(d, o + 12))
                 a, b = struct.unpack_from("<2H", d, o + 20)
-                uv.append((a / 65535, b / 65535))
+                uv.append((a * su + ou, b * sv + ov))
                 if skinned:
                     k = o + st - 8
                     w = list(d[k:k + 4])
@@ -288,8 +292,26 @@ def hang_helpers(nodes):
         if target in real:
             moves.append((i, real[target]))
     for i, parent in moves:
-        nodes[i]["parent"] = parent
-        nodes[i]["local"] = mul(rigid_inverse(nodes[parent]["world"]), nodes[i]["world"])
+        rehang(nodes, i, parent)
+
+
+def hang_spine_and_skirt(nodes):
+    """The game keeps the spine and the hips side by side under "root", but a humanoid needs the
+    spine to be a child of the hips, or the body tears apart when the hips move. The skirt plates
+    are stored under the spine, so they go to the hips too (rest pose unchanged)."""
+    index = {n["name"]: i for i, n in enumerate(nodes)}
+    hips = index.get("lowerbody_jo")
+    if hips is None:
+        return
+    for i, n in enumerate(nodes):
+        if n["name"] == "upperbody_jo" or re.fullmatch(r"skirt.*_exp", n["name"]):
+            rehang(nodes, i, hips)
+
+
+def rehang(nodes, i, parent):
+    """Give a bone a new parent without moving it."""
+    nodes[i]["parent"] = parent
+    nodes[i]["local"] = mul(rigid_inverse(nodes[parent]["world"]), nodes[i]["world"])
 
 
 def mul(a, b):
@@ -408,6 +430,10 @@ def export(model, tex, path):
             out["pbrMetallicRoughness"]["baseColorTexture"] = {"index": index}
             if holes:
                 out["alphaMode"] = "BLEND" if "cheek" in mat["name"] else "MASK"
+        if "cheek" in mat["name"]:
+            # The blush layer. The game's art shows it only on embarrassed faces, so it starts
+            # invisible; raise the last number (0 to 1) to show it.
+            out["pbrMetallicRoughness"]["baseColorFactor"] = [1.0, 1.0, 1.0, 0.0]
         g.j["materials"].append(out)
 
     triangles = 0

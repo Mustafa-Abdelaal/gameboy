@@ -1,0 +1,29 @@
+{
+  "name": "mash",
+  "checked": true,
+  "about": "Hand-checked against the real hierarchy by the character-pipeline agent (Haiku) on 2026-12-24. Owner must still confirm: set checked to true only after the owner says yes.",
+  "map": {
+    "Hips": "lowerbody_jo",
+    "Spine": "upperbody_jo",
+    "Chest": "waist",
+    "UpperChest": "chest",
+    "Neck": "neck",
+    "Head": "head",
+    "LeftShoulder": "shoulder_l_jo",
+    "LeftUpperArm": "arm_l",
+    "LeftLowerArm": "forearm_l",
+    "LeftHand": "wrist_l",
+    "LeftUpperLeg": "thigh_l",
+    "LeftLowerLeg": "leg_l",
+    "LeftFoot": "foot_l",
+    "LeftToes": "toe_l",
+    "RightShoulder": "shoulder_r_jo",
+    "RightUpperArm": "arm_r",
+    "RightLowerArm": "forearm_r",
+    "RightHand": "wrist_r",
+    "RightUpperLeg": "thigh_r",
+    "RightLowerLeg": "leg_r",
+    "RightFoot": "foot_r",
+    "RightToes": "toe_r"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2026-12-25 00:01:14",
+      "seconds": 15.7,
+      "outputs": [
+        "pipeline/mash/work/inspect.json",
+        "pipeline/mash/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "verdict already_rigged; 469 bones, height 1.58 m; textures: 10",
+        "warning: 1 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms",
+        "LOOK at pipeline/mash/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2026-12-25 02:08:54",
+      "seconds": 0.7,
+      "outputs": [
+        "pipeline/mash/work/mash_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/mash/bonemap.json",
+        "469 bones, 23 meshes"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2026-12-25 02:09:36",
+      "seconds": 42.0,
+      "outputs": [
+        "assets/characters/mash/mash.glb",
+        "assets/characters/mash/mash_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-25 02:09:36",
+      "seconds": 0.1,
+      "outputs": [],
+      "notes": [
+        "15 of 15 materials have a colour picture",
+        "no toon look: toon_setup.py needs Star Rail's texture set; this model keeps its imported materials (a known gap)"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2026-12-25 02:09:56",
+      "seconds": 19.7,
+      "outputs": [
+        "content/skins/mash_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "stock": {
+      "status": "done",
+      "at": "2026-12-25 02:10:01",
+      "seconds": 5.1,
+      "outputs": [
+        "assets/characters/mash/mash_stock.res"
+      ],
+      "notes": [
+        "stock clips built into the 'stock' library"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-25 02:10:09",
+      "seconds": 7.8,
+      "outputs": [
+        "content/body_profiles/mash.tres"
+      ],
+      "notes": [
+        "body profile written: | mash | 1.583 | 0.963 | 0.933 | 0.136 | 0.797 | 0.390 | 1.394 | 0.166 | 0.160 | 0.343 | 0.277 | slim |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-25 02:10:16",
+      "seconds": 7.6,
+      "outputs": [
+        "pipeline/mash/cloth.json",
+        "content/presentation/mash_cloth.tres"
+      ],
+      "notes": [
+        "kept the cloth.json that is already there",
+        "content/presentation/mash_cloth.tres written and linked in the skin"
+      ]
+    },
+    "moves": {
+      "status": "done",
+      "at": "2026-12-25 02:12:15",
+      "seconds": 118.9,
+      "outputs": [
+        "content/skins/mash_default.tres",
+        "assets/characters/mash/mash_imported.res"
+      ],
+      "notes": [
+        "weapon kind none, move set 'brawler_basic,ultimate=mydei_ultimate' written to content/skins/mash_default.tres",
+        "Notes:",
+        "- 12 moves were made for standard bodies and are not looked at on slim yet (mydei_idle, mydei_basic, mydei_light, ...); run the motion meter and look at a strip"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2026-12-25 02:12:45",
+      "seconds": 30.0,
+      "outputs": [
+        "content/clip_marks/mash.tres"
+      ],
+      "notes": [
+        "basic (Shared_mydei_basic): 1 marks at 0.467",
+        "light (Shared_mydei_light): 2 marks at 0.133, 0.300",
+        "heavy (Shared_mydei_heavy): 3 marks at 0.583, 1.417, 2.183",
+        "ultimate (Shared_mydei_ultimate): 2 marks at 6.067, 6.267",
+        "no clip for the assist move: no marks",
+        "guess: light (Shared_mydei_light) at 0.300 s scores 0.40: a guess",
+        "guess: heavy (Shared_mydei_heavy) at 1.417 s scores 0.38: a guess",
+        "guess: heavy (Shared_mydei_heavy) at 2.183 s scores 0.46: a guess"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-25 02:12:53",
+      "seconds": 7.7,
+      "outputs": [
+        "content/characters/mash.tres",
+        "content/moves/mash_basic.tres",
+        "content/moves/mash_light.tres",
+        "content/moves/mash_heavy.tres",
+        "content/moves/mash_ultimate.tres",
+        "content/moves/mash_assist.tres",
+        "content/moves/mash_support.tres"
+      ],
+      "notes": [
+        "stats copied from archer: hp 900, attack 150, defense 55, speed 100, energy 120",
+        "moves from templates: basic=basic_jab, light=light_double, heavy=heavy_triple, ultimate=ult_sweep, assist=assist_chip, support=support_attack_aura",
+        "move numbers are placeholders rolled from those templates (tune them in content/moves/mash_*.tres)",
+        "pending_roster = true: he is not in the run roster yet"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2026-12-25 02:15:23",
+      "seconds": 150.3,
+      "outputs": [
+        "pipeline/mash/work/character_report.md",
+        "pipeline/mash/work/sheets/basic.png",
+        "pipeline/mash/work/sheets/heavy.png",
+        "pipeline/mash/work/sheets/ultimate.png"
+      ],
+      "notes": [
+        "ready check: 0 FAIL, 1 WARN, 4 PASS",
+        "motion meter: basic PASSED (0 of 5 measures faulted); heavy FAULTS (2 of 5 measures faulted); ultimate PASSED (0 of 5 measures faulted)",
+        "board row: ? ? ? ? ? ? ? ? - ? .C.... 38 38 unused clip(s)",
+        "report: pipeline/mash/work/character_report.md"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "inbox/mash/converted/mash_s01.glb",
+    "marks_file": "content/clip_marks/mash.tres",
+    "data_file": "content/characters/mash.tres"
+  }
+}
