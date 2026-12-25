@@ -51,6 +51,7 @@
     "Ani_Die": true
   },
   "trim": {
+    "Ani_Skill06C": "0,6",
     "Ani_Die": "0.05,99",
     "Ani_Hit_HF": "0.05,99",
     "Ani_Hit_HB": "0.05,99"
@@ -64,6 +65,7 @@
       "Ani_Skill03",
       "Ani_Skill04",
       "Ani_Skill08",
+      "Ani_Skill06C",
       "Ani_Hit_HF",
       "Ani_Hit_HB",
       "Ani_Hit_HL",
@@ -76,7 +78,7 @@
     ],
     "left_out": {
       "Skill05_Pre/Skill05_Attack": "one move in two parts: Pre sinks the hips 5 m below the floor (hide), Attack starts 8.7 m above and drops in. Needs a hide-and-drop effect the game does not have.",
-      "Skill06A/B/C": "8 s each, figure off screen for the first half (cinematic ultimate with a camera clip)",
+      "Skill06A/B": "the same 8 s move as Skill06C, drawn beside it: one camera films all three, and only C is in the middle of the picture",
       "Skill01_StandBy/StandStill/StandBy_Die, Skill02_*, Skill04_Loop/StandStill": "stance and hold pieces of the skills, no move plays them",
       "*_Charge, ChangePhase, *_2 (second form), Adv_*": "other forms or story clips, not used"
     },

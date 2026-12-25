@@ -10,6 +10,8 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_special.tres" id="tl_special"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Resource" path="res://content/presentation/flame_reaver_takeover.tres" id="takeover"]
+[ext_resource type="Resource" path="res://content/presentation/camera/tracks/flame_reaver_heavy.tres" id="cam_heavy"]
 [ext_resource type="Script" path="res://game/content_types/moment_fx.gd" id="mfx"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_death.tscn" id="death_scene"]
 
@@ -56,7 +58,7 @@ moments = {
 move_anims = {
 &"flame_reaver_basic": [&"imported/Ani_Skill01"],
 &"flame_reaver_light": [&"imported/Ani_Skill02"],
-&"flame_reaver_heavy": [&"imported/Ani_Skill08"],
+&"flame_reaver_heavy": [&"imported/Ani_Skill06C"],
 &"flame_reaver_special": [&"imported/Ani_Skill03"],
 &"flame_reaver_ultimate": [&"imported/Ani_Skill04"]
 }
@@ -68,6 +70,10 @@ timelines = {
 &"flame_reaver_ultimate": ExtResource("tl_ultimate")
 }
 aura = ExtResource("aura")
+ultimate_takeover = ExtResource("takeover")
+clip_cameras = {
+&"imported/Ani_Skill06C": ExtResource("cam_heavy")
+}
 move_swing_sounds = {
 &"flame_reaver_basic": &"fr_cast_reap",
 &"flame_reaver_light": &"fr_cast_sweep",

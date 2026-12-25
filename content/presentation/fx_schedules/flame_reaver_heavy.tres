@@ -2,41 +2,13 @@
 
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
-[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_cast_fall.tscn" id="fr_cast_fall"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_fall.tscn" id="fr_fall"]
-[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_mark.tscn" id="fr_mark"]
-[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_sigil_fall.tscn" id="fr_sigil_fall"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_splash.tscn" id="fr_splash"]
-
-[sub_resource type="Resource" id="e0"]
-script = ExtResource("entry")
-scene = ExtResource("fr_cast_fall")
-start = 0
-seconds = 1.5
-attach = 4
-bone = &"WeaponA_01_JNT"
-upright = true
-
-[sub_resource type="Resource" id="e1"]
-script = ExtResource("entry")
-scene = ExtResource("fr_sigil_fall")
-start = 0
-seconds = 1.6
-attach = 0
-upright = true
-
-[sub_resource type="Resource" id="e2"]
-script = ExtResource("entry")
-scene = ExtResource("fr_mark")
-start = 0.45
-seconds = 1.05
-attach = 1
-upright = true
 
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")
 scene = ExtResource("fr_fall")
-start = 1.5
+start = 0
 seconds = 1.45
 attach = 1
 upright = true
@@ -44,11 +16,11 @@ upright = true
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
 scene = ExtResource("fr_splash")
-start = 1.66
+start = 0.16
 seconds = 0.8
 attach = 2
 upright = true
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4")])
+entries = Array[ExtResource("entry")]([SubResource("e3"), SubResource("e4")])
