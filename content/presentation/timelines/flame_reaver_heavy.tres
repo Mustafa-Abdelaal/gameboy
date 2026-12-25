@@ -64,7 +64,7 @@ frame = -310
 kind = &"path"
 scope = 0
 who = 1
-path = PackedStringArray("0 up 2.32 cut", "358 home cut")
+path = PackedStringArray("0 up 2.32 cut", "330 home cut")
 
 [sub_resource type="Resource" id="cue_3"]
 script = ExtResource("3")
@@ -116,60 +116,68 @@ scope = 0
 [sub_resource type="Resource" id="cue_10"]
 script = ExtResource("3")
 frame = 0
+kind = &"path"
+scope = 0
+who = 1
+path = PackedStringArray("0 up 2.32 cut", "48 home cut")
+
+[sub_resource type="Resource" id="cue_11"]
+script = ExtResource("3")
+frame = 0
 kind = &"camera_move"
 scope = 0
 name = &"enemy_strike"
 
-[sub_resource type="Resource" id="cue_11"]
+[sub_resource type="Resource" id="cue_12"]
 script = ExtResource("3")
 frame = 0
 kind = &"fx_schedule"
 scope = 0
 name = &"flame_reaver_heavy"
 
-[sub_resource type="Resource" id="cue_12"]
+[sub_resource type="Resource" id="cue_13"]
 script = ExtResource("3")
 frame = 0
 kind = &"number"
 scope = 1
 
-[sub_resource type="Resource" id="cue_13"]
+[sub_resource type="Resource" id="cue_14"]
 script = ExtResource("3")
 frame = 0
 kind = &"vfx"
 scope = 1
 
-[sub_resource type="Resource" id="cue_14"]
+[sub_resource type="Resource" id="cue_15"]
 script = ExtResource("3")
 frame = 0
 kind = &"sfx"
 scope = 1
 
-[sub_resource type="Resource" id="cue_15"]
+[sub_resource type="Resource" id="cue_16"]
 script = ExtResource("3")
 frame = 0
 kind = &"flash"
 scope = 1
 
-[sub_resource type="Resource" id="cue_16"]
+[sub_resource type="Resource" id="cue_17"]
 script = ExtResource("3")
 frame = 0
 kind = &"hitstop"
 scope = 2
 
-[sub_resource type="Resource" id="cue_17"]
+[sub_resource type="Resource" id="cue_18"]
 script = ExtResource("3")
 frame = 0
 kind = &"shake"
 scope = 1
 
-[sub_resource type="Resource" id="cue_18"]
+[sub_resource type="Resource" id="cue_19"]
 script = ExtResource("3")
 frame = 48
 kind = &"return"
 scope = 2
 
-[sub_resource type="Resource" id="cue_19"]
+[sub_resource type="Resource" id="cue_20"]
 script = ExtResource("3")
 frame = 48
 kind = &"camera_shot"
@@ -186,4 +194,4 @@ one_clip = true
 hits_in_turn = true
 hits_in_rounds = true
 beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20")])
