@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/phainon/phainon_ult_splash.tscn" id="card"]
+
+[sub_resource type="Resource" id="splash"]
+script = ExtResource("entry")
+scene = ExtResource("card")
+start = 0.0
+seconds = 1.2
+attach = 3
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("splash")])

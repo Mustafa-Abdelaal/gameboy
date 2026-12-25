@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://assets/weapons/phainon_weapon/phainon_weapon.tscn" id="w_weapon"]
 [ext_resource type="Resource" path="res://content/presentation/toon/phainon_toon.tres" id="toon"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/phainon_heavy.tres" id="tl_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/splash_ultimate_takeover.tres" id="takeover"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/phainon_ultimate.tres" id="tl_ult"]
 
 [resource]
 script = ExtResource("script")
@@ -44,7 +46,8 @@ weapon_offset = Vector3(-0.0006, 0.0235, 0.09)
 weapon_rotation_degrees = Vector3(-9.158, 135.023, 76.996)
 toon_preset = ExtResource("toon")
 timelines = {
-&"phainon_heavy": ExtResource("tl_heavy")
+&"phainon_heavy": ExtResource("tl_heavy"),
+&"phainon_ultimate": ExtResource("tl_ult")
 }
 move_hit_sounds = {
 &"phainon_heavy": &"hit_heavy"
@@ -52,3 +55,4 @@ move_hit_sounds = {
 move_swing_sounds = {
 &"phainon_heavy": &"swing_heavy"
 }
+ultimate_takeover = ExtResource("takeover")

@@ -30,6 +30,10 @@ const AUTO := &"auto"
 ## Bones that say where the chest and the hips really are, for effects that go with a moving or thrown body.
 @export var chest_bones: Array[StringName] = []
 @export var hip_bones: Array[StringName] = []
+## Where the mouth is, for effects a fighter breathes out: bone name -> Vector3 metres from that bone to the lips, on a
+## fighter `reference_height` metres tall (x to the fighter's left, y up, z out of the face; it turns with the head).
+## The first name in this order that the body has wins: lip bones first, then the jaw, then the head alone.
+@export var mouth_spots: Dictionary = {}
 ## A preset's layers must start and end at this many different times at least, or it pops like one flat card.
 @export var min_layer_starts: int = 3  # tune-ok
 @export var min_layer_ends: int = 3  # tune-ok
@@ -58,6 +62,11 @@ func validate() -> Array[String]:
 		out.append("fx picks: roles and hand_bones must not be empty")
 	if blade_bones.is_empty() or chest_bones.is_empty() or hip_bones.is_empty():
 		out.append("fx picks: blade_bones, chest_bones and hip_bones must not be empty")
+	if mouth_spots.is_empty():
+		out.append("fx picks: mouth_spots must not be empty")
+	for bone in mouth_spots:
+		if not mouth_spots[bone] is Vector3:
+			out.append("fx picks: mouth_spots %s must be a Vector3" % bone)
 	for word in palettes:
 		var palette := palettes[word] as SceneFxPalette
 		if palette == null:

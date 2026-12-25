@@ -11,6 +11,8 @@ fringe_meshes = Array[StringName]([&"Bang"])
 through_meshes = Array[StringName]([&"Brow"])
 marked_meshes = Array[StringName]([&"Face_Eye"])
 dark_below = 0.3
+through_tint = Color(0.52, 0.29, 0.29, 1)
+through_thicken = 0.0012
 
 [sub_resource type="Resource" id="welt"]
 script = ExtResource("face")

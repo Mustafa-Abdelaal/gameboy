@@ -1,0 +1,44 @@
+{
+ "shots": [
+  {
+   "clip": "custom/Gintoki_Ultimate_WhiteDemon",
+   "t": 2.3,
+   "yaw": 22,
+   "pitch": -8,
+   "roll": -9,
+   "zoom": 0.72,
+   "size": 2048,
+   "key": [
+    "#fff4e4",
+    0.34,
+    -22,
+    25
+   ],
+   "fill": [
+    "#9ab8ff",
+    0.12,
+    -5,
+    -60
+   ],
+   "ambient": 0.13,
+   "rim": [
+    "#9fd0ff",
+    0.9,
+    -10,
+    145
+   ],
+   "hide": [
+    "WeaponAt_hip/katana",
+    "WeaponAt_hip/bokuto"
+   ],
+   "out": "/mnt/f/Projects/gameboy/reports/polish_1225/cards_ag/gintoki_full.png",
+   "bones": {
+    "Head": [
+     -28,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

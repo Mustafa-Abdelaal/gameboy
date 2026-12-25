@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SplashCardLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/splash_card_look.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/phainon_ult_splash.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"phainon_ult_splash"
+splash = ExtResource("2")
+splash_start = 0.2
+splash_height = 1.45
+splash_centre = Vector2(0.51, 0.5)
+scale_from = 1.1
+settle_seconds = 0.3
+drift_scale = 0.97
+silhouette_seconds = 0.1
+reveal_seconds = 0.12
+silhouette_color = Color(0, 0, 0, 1)
+backdrop_in = 0.15
+backdrop_dim = 0.3
+backdrop_blur = 3.0
+backdrop_tint = Color(0.82, 0.9, 1.22, 1)
+backdrop_vignette = 0.5
+ribbon_in = 0.15
+ribbon_centre = Vector2(0.48, 0.5)
+ribbon_colors = Array[Color]([Color(1, 0.76, 0.26, 1), Color(1, 0.98, 0.9, 1), Color(0.14, 0.32, 0.92, 1)])
+ribbon_arms = Array[float]([3.0, 5.0, 4.0])
+ribbon_swirl = Array[float]([1.4, -1.0, 1.9])
+ribbon_speed = Array[float]([0.9, -0.6, 0.4])
+ribbon_sharpness = 5.0
+ribbon_strength = 1.1
+ribbon_inner = 0.1
+ribbon_outer = 0.85
+core_strength = 0.6
+streak_in = 0.12
+streak_origin = Vector2(0.4, 0.62)
+streak_count = 11.0
+streak_length = 1.1
+streak_width = 0.04
+streak_jag = 0.02
+streak_black = Color(0.02, 0.04, 0.17, 1)
+streak_red = Color(1, 0.82, 0.34, 1)
+streak_alpha = 1.0

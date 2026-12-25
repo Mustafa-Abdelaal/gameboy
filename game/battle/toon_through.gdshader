@@ -22,13 +22,15 @@ uniform vec4 areas[4];          // uv: xy from, zw to
 uniform float dark_below = 0.0;
 uniform float reach = 0.0;
 uniform float shade = 1.0;
+uniform float lift = 0.0;       // metres up: the second copy that thickens a hair-thin brow
+uniform vec4 tint : source_color = vec4(1.0);   // darkens brows that would vanish against pale hair
 
 varying flat float v_on;
 
 
 void vertex() {
 	v_dissolve_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	vec4 view_pos = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
+	vec4 view_pos = MODELVIEW_MATRIX * vec4(VERTEX + vec3(0.0, lift, 0.0), 1.0);
 	view_pos.xyz *= max(0.0, 1.0 - reach / max(length(view_pos.xyz), 0.001));
 	POSITION = PROJECTION_MATRIX * view_pos;
 }
@@ -45,8 +47,9 @@ void fragment() {
 		discard;
 	}
 	v_on = face_light.w;
-	ALBEDO = base.rgb * (1.0 - hit_flash);
-	EMISSION = base.rgb * (toon_ambient + (face_light.w > 0.5 ? face_level.rgb : vec3(0.0))) * (1.0 - hit_flash);
+	vec3 colour = base.rgb * tint.rgb;
+	ALBEDO = colour * (1.0 - hit_flash);
+	EMISSION = colour * (toon_ambient + (face_light.w > 0.5 ? face_level.rgb : vec3(0.0))) * (1.0 - hit_flash);
 	ALPHA = through_fade * (1.0 - hit_flash);  // the flash of the hair under it shows
 }
 

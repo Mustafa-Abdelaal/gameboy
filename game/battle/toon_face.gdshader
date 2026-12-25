@@ -32,6 +32,8 @@ uniform sampler2D face_map : filter_linear, repeat_disable, hint_default_white; 
 uniform vec4 shadow_color : source_color = vec4(0.75, 0.62, 0.66, 1.0);   // light multiplier in shadow
 uniform float softness : hint_range(0.0, 0.2) = 0.01;
 uniform bool flip_u = false;              // mirror U for the face map lookup (Face_Mask is built mirrored)
+uniform vec4 nose_area = vec4(0.0);      // face map uv: xy from, zw to; its painted shadow is faded
+uniform float nose_strength : hint_range(0.0, 1.0) = 1.0;
 uniform float shadow_receive : hint_range(0.0, 1.0) = 1.0;
 uniform float ambient_strength = 1.0;
 
@@ -56,6 +58,9 @@ vec3 face_shade(vec3 L, vec2 uv, float shadow) {
 	float thr = texture(face_map, fuv).a;
 	float fdl = dot(f, lp) * 0.5 + 0.5;
 	float lit = smoothstep(1.0 - thr - softness, 1.0 - thr + softness, fdl) * shadow;
+	if (all(greaterThan(fuv, nose_area.xy)) && all(lessThan(fuv, nose_area.zw))) {
+		lit = mix(shadow, lit, nose_strength);   // a cast shadow still falls on the nose
+	}
 	return mix(shadow_color.rgb, vec3(1.0), lit);
 }
 

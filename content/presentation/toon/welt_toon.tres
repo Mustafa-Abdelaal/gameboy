@@ -54,6 +54,8 @@ outline_color = Color(0.1, 0.08, 0.1, 1)
 [sub_resource type="Resource" id="sf"]
 script = ExtResource("s_surface")
 mesh_name = "Face"
+face_nose_area = Rect2(0.425, 0.415, 0.075, 0.11)
+face_nose_strength = 0.35
 kind = 2
 base = ExtResource("fc")
 ramp_warm = ExtResource("bw")

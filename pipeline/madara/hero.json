@@ -1,11 +1,8 @@
 {
   "_about": "Choices for custom moves; describe-move reads them. temper: \"\" (from the form FEEL word), relaxed, cool, playful, fierce or frantic. acting_hand: right or left. face_can_show: true, false, or null (nobody looked yet); false when a helmet, mask or hair hides it. run_clips: male or female. sword_side: the hip a sword hangs at, only for a hero with a sword. _defaults: choices nobody looked at yet; take a name out of the list once you checked it.",
-  "temper": "",
+  "temper": "cool",
   "acting_hand": "right",
-  "face_can_show": null,
+  "face_can_show": true,
   "run_clips": "male",
-  "_defaults": [
-    "acting_hand",
-    "run_clips"
-  ]
+  "_defaults": []
 }

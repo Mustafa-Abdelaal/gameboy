@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://game/content_types/face_pace.gd" id="pace"]
 
 [ext_resource type="Script" path="res://game/content_types/face_gaze.gd" id="gaze"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/gintoki/gintoki_face.res" id="lib_gintoki"]
 
 [sub_resource type="Resource" id="Gaze_welt"]
 script = ExtResource("gaze")
@@ -560,7 +561,73 @@ words = Dictionary[StringName, StringName]({
 eyes_shut = Array[StringName]([&"eyes_shut_happy", &"innocent_smile", &"hurt", &"hurt_heavy"])
 mouth = SubResource("Mouth_alice")
 
+[sub_resource type="Resource" id="Resource_gintoki"]
+script = ExtResource("2")
+skin_id = &"gintoki_default"
+library = ExtResource("lib_gintoki")
+idle = &"neutral"
+moments = {
+&"attack": &"focused",
+&"defeat": &"hurt_heavy",
+&"hit": &"hurt",
+&"hit_heavy": &"hurt_heavy",
+&"ultimate": &"shout",
+&"victory": &"smirk"
+}
+hold_seconds = {
+&"hurt": 0.9,
+&"hurt_heavy": 1.7,
+&"shout": 1.4,
+&"surprised": 1.0
+}
+parts = Dictionary[String, StringName]({
+"CHEEK_EYE": &"lids",
+"EYE_": &"lids",
+"EYEBROWS_": &"brows",
+"CHEEK_0": &"mouth",
+"CHIN": &"mouth",
+"MOUTH_": &"mouth"
+})
+pace = SubResource("Pace_default")
+paces = Dictionary[StringName, ExtResource("pace")]({
+&"focused": SubResource("Pace_angry"),
+&"hurt": SubResource("Pace_snap"),
+&"hurt_heavy": SubResource("Pace_snap"),
+&"shout": SubResource("Pace_surprise"),
+&"smirk": SubResource("Pace_smug"),
+&"surprised": SubResource("Pace_surprise")
+})
+back_pace = SubResource("Pace_back")
+leave_paces = Dictionary[StringName, ExtResource("pace")]({
+&"hurt": SubResource("Pace_pain_leave"),
+&"hurt_heavy": SubResource("Pace_pain_leave")
+})
+rest_clip = &"neutral"
+min_strength = 0.4
+blink_close_frames = 5
+blink_shut_frames = 3
+blink_open_frames = 9
+blink_frames_before_contact = 20
+blink_frames_after_contact = 10
+eye_shut_from = 0.95
+blink_clip = &"blink"
+blink_min_seconds = 2.5
+blink_max_seconds = 6.0
+slow_blink_seconds = 0.35
+blink_in = Array[StringName]([&"neutral", &"focused", &"cold", &"smirk"])
+words = Dictionary[StringName, StringName]({
+&"angry": &"focused",
+&"determined": &"focused",
+&"grin": &"smirk",
+&"half_smile": &"smirk",
+&"oh": &"surprised",
+&"pain": &"hurt",
+&"serious": &"focused",
+&"smug": &"smirk"
+})
+eyes_shut = Array[StringName]([&"eyes_shut", &"hurt", &"hurt_heavy"])
+
 [resource]
 script = ExtResource("1")
 id = &"face_expressions"
-sets = Array[ExtResource("2")]([SubResource("Resource_welt"), SubResource("Resource_alice"), SubResource("Resource_saber"), SubResource("Resource_phainon"), SubResource("Resource_mydei")])
+sets = Array[ExtResource("2")]([SubResource("Resource_welt"), SubResource("Resource_alice"), SubResource("Resource_saber"), SubResource("Resource_phainon"), SubResource("Resource_mydei"), SubResource("Resource_gintoki")])

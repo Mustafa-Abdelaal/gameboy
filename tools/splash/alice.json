@@ -1,0 +1,41 @@
+{
+ "shots": [
+  {
+   "clip": "custom/Alice_Ultimate_StorybookRewrite",
+   "t": 1.85,
+   "yaw": 20,
+   "pitch": -16,
+   "roll": 7,
+   "face": "big_grin",
+   "key": [
+    "#fdf1f2",
+    0.6,
+    -35,
+    35
+   ],
+   "fill": [
+    "#aab4ff",
+    0.0,
+    -5,
+    -60
+   ],
+   "ambient": 0.2,
+   "rim": [
+    "#ffc860",
+    1.5,
+    -15,
+    150
+   ],
+   "bones": {
+    "Head": [
+     0,
+     0,
+     12
+    ]
+   },
+   "out": "/tmp/claude-1000/s/925227221634/scratchpad/cards/alice_full.png",
+   "size": 2048,
+   "zoom": 0.85
+  }
+ ]
+}
