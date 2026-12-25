@@ -6,12 +6,13 @@ extends Control
 
 const FALLBACK_FOLDER := "res://assets/icons/"
 const LETTER_SHARE := 0.55  # letter height as a share of the square
+const PALE := 0.7  # a square brighter than this gets a dark letter
 
 var _hero: CharacterData
 
 
 ## The icon texture of `hero`: its icon field, else assets/icons/<id>.png if that file
-## exists, else null.
+## exists, else the default skin's battle portrait, else null.
 static func texture_for(hero: CharacterData) -> Texture2D:
 	if hero == null:
 		return null
@@ -20,7 +21,7 @@ static func texture_for(hero: CharacterData) -> Texture2D:
 	var path := "%s%s.png" % [FALLBACK_FOLDER, hero.id]
 	if ResourceLoader.exists(path):
 		return load(path) as Texture2D
-	return null
+	return hero.default_skin.portrait if hero.default_skin != null else null
 
 
 ## Builds an icon of `side` pixels for `hero` (null hero gives a grey square).
@@ -55,4 +56,5 @@ func _draw() -> void:
 	var font_size := int(size.y * LETTER_SHARE)
 	var text_size := font.get_string_size(letter, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
 	var baseline := Vector2((size.x - text_size.x) * 0.5, (size.y + font.get_ascent(font_size) - font.get_descent(font_size)) * 0.5)
-	draw_string(font, baseline, letter, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(1, 1, 1, 0.9))
+	draw_string(font, baseline, letter, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size,
+			Color(0.1, 0.1, 0.14, 0.9) if color.get_luminance() > PALE else Color(1, 1, 1, 0.9))
