@@ -1,0 +1,13 @@
+{
+  "_about": "Madara's war fan is its own model, held by the skin (weapon_scene in content/skins/madara_default.tres), not built into his body: so parts is empty and tools/anim/weapons.sh must NOT be run for him. This file only tells the move tools its name and how it sits in the hand. Metres; pos is measured from the hand bone's rest position in the character's own directions (x = its left, y = up, z = forward); tip and edge are directions in the same axes, with the arms straight out. Change it together with weapon_offset and weapon_rotation_degrees in the skin.",
+  "hide": [],
+  "places": {"right_hand": "RightHand"},
+  "default": "right_hand",
+  "weapons": {
+    "gunbai": {
+      "grip": 0.24,
+      "parts": [],
+      "at": {"right_hand": {"pos": [-0.085, -0.03, 0], "tip": [-0.34, 0.13, 0.93], "edge": [-0.94, -0.05, -0.34]}}
+    }
+  }
+}

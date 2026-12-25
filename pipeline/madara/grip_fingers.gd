@@ -1,0 +1,55 @@
+extends SceneTree
+## Closes Madara's right hand round the war fan's handle in his borrowed clips (Mydei's, which hold an open hand).
+## It SETS the right-hand finger keys (no stacking: safe to run twice) in madara_imported.res; the body model is not
+## touched. Run it again after every re-import of his clips:
+##   tools/heavy.sh tools/godot.sh headless --script res://pipeline/madara/grip_fingers.gd
+const PoseLib := preload("res://tools/anim/pose_lib.gd")
+
+const MODEL := "res://assets/characters/madara/madara_model.tscn"
+const LIB := "res://assets/characters/madara/madara_imported.res"
+const CURL := 0.85  # 0 straight, 1 fist: the handle keeps the fist a little open
+const THUMB_CURL := 0.7
+
+
+func _init() -> void:
+	var model: Node = load(MODEL).instantiate()
+	var skeleton: Skeleton3D = model.find_children("*", "Skeleton3D", true, false)[0]
+	var pose := PoseLib.new()
+	var err: String = pose.setup(skeleton, "")
+	if err != "":
+		printerr("grip_fingers: ", err)
+		quit(1)
+		return
+	var lib: AnimationLibrary = load(LIB)
+	var clips := 0
+	for clip in lib.get_animation_list():
+		if not String(clip).begins_with("Shared_mydei_"):
+			continue
+		var anim := lib.get_animation(clip)
+		var base := ""
+		for t in anim.get_track_count():
+			var p := anim.track_get_path(t)
+			if p.get_subname_count() > 0:
+				base = String(p.get_concatenated_names())
+				break
+		for finger in ["Thumb", "Index", "Middle", "Ring", "Little"]:
+			var segments: Array = ["Metacarpal", "Proximal", "Distal"] if finger == "Thumb" else ["Proximal", "Intermediate", "Distal"]
+			for segment in segments:
+				var bone: String = "Right" + finger + segment
+				var i := skeleton.find_bone(bone)
+				if i < 0:
+					continue
+				var amount := THUMB_CURL if finger == "Thumb" else CURL
+				var key: Quaternion = skeleton.get_bone_rest(i).basis.get_rotation_quaternion() * pose._finger_curl(i, bone, amount, false)
+				var path := NodePath("%s:%s" % [base, bone])
+				var track := anim.find_track(path, Animation.TYPE_ROTATION_3D)
+				if track >= 0:
+					anim.remove_track(track)
+				track = anim.add_track(Animation.TYPE_ROTATION_3D)
+				anim.track_set_path(track, path)
+				anim.rotation_track_insert_key(track, 0.0, key)
+		clips += 1
+	var code := ResourceSaver.save(lib, LIB)
+	print("grip_fingers: %d clips, save %d" % [clips, code])
+	model.free()
+	quit(0 if code == OK and clips > 0 else 1)

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://assets/characters/madara/madara_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/madara_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/madara_toon.tres" id="style_toon"]
+[ext_resource type="PackedScene" path="res://assets/weapons/madara_gunbai/madara_gunbai.tscn" id="w_weapon"]
 
 [resource]
 script = ExtResource("script")
@@ -11,6 +12,9 @@ id = &"madara_default"
 display_name = "Madara (Default)"
 model_scene = ExtResource("m")
 tint_model = false
+weapon_scene = ExtResource("w_weapon")
+weapon_offset = Vector3(-0.02, 0.005, 0.09)
+weapon_rotation_degrees = Vector3(-63.6, -168.0, 50.3)
 anim_idle = &"imported/Shared_mydei_idle"
 anim_attack = &"custom/Slash"
 anim_hit = &"imported/Shared_mydei_light_hit"
