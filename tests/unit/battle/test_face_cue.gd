@@ -122,3 +122,14 @@ func test_a_slow_blink_leaves_the_chosen_face() -> void:
 	var after := _shapes(view)
 	for i in open.size():
 		assert_float(after[i]).is_equal_approx(open[i], 0.01)
+
+
+## Gintoki: a bone face with no eye gaze. Every face his timelines ask for is one he has.
+func test_gintoki_has_every_face_his_moves_ask_for() -> void:
+	var view := _view("gintoki")
+	assert_object(view._face).is_not_null()
+	for wanted: StringName in [&"focused", &"cold", &"neutral"]:
+		assert_bool(view.hold_face(wanted)).override_failure_message(String(wanted)).is_true()
+		assert_str(_now(view)).is_equal(String(wanted))
+	view.play_hit({}, FeedbackLibrary.Tier.HEAVY)
+	assert_str(_now(view)).is_equal("hurt_heavy")

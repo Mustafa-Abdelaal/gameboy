@@ -1,0 +1,133 @@
+{
+ "_about": "Gintoki's face, posed by hand (he has no face shapes and no face clips). Offsets in millimetres and degrees from the model's rest pose; x to his left, y up, z forward. At rest his eye opening is about 6 mm tall and his mouth is shut. Rebuild: tools/godot.sh headless --script res://tools/anim/face_bones.gd -- --character=gintoki",
+ "model": "res://assets/characters/gintoki/gintoki_model.tscn",
+ "groups": {
+  "lids_open": {
+   "EYE_up_01*": {}, "EYE_up_02*": {}, "EYE_up_03*": {},
+   "EYE_down_01*": {}, "EYE_down_02*": {}, "EYE_down_03*": {}, "CHEEK_EYE*": {}
+  },
+  "lids_bored": {
+   "EYE_up_01*": {"move_mm": [0, -1.5, 0.1]},
+   "EYE_up_02*": {"move_mm": [0, -2.3, 0.15]},
+   "EYE_up_03*": {"move_mm": [0, -1.5, 0.1]}
+  },
+  "lids_shut": {
+   "EYE_up_01*": {"move_mm": [0, -4.6, 0.5]},
+   "EYE_up_02*": {"move_mm": [0, -5.6, 0.6]},
+   "EYE_up_03*": {"move_mm": [0, -3.6, 0.4]},
+   "EYE_down_01*": {"move_mm": [0, 0.9, 0]},
+   "EYE_down_02*": {"move_mm": [0, 1.3, 0]},
+   "EYE_down_03*": {"move_mm": [0, 0.7, 0]}
+  },
+  "lids_narrow": {
+   "EYE_up_01*": {"move_mm": [0, -3.2, 0.3]},
+   "EYE_up_02*": {"move_mm": [0, -2.0, 0.15]},
+   "EYE_up_03*": {"move_mm": [0, 0.3, 0]},
+   "EYE_down_01*": {"move_mm": [0, 0.9, 0]},
+   "EYE_down_02*": {"move_mm": [0, 1.4, 0]},
+   "EYE_down_03*": {"move_mm": [0, 0.7, 0]}
+  },
+  "lids_wide": {
+   "EYE_up_01*": {"move_mm": [0, 1.8, 0]},
+   "EYE_up_02*": {"move_mm": [0, 2.6, 0]},
+   "EYE_up_03*": {"move_mm": [0, 1.6, 0]},
+   "EYE_down_02*": {"move_mm": [0, -0.6, 0]}
+  },
+  "brows_rest": {
+   "EYEBROWS_01*": {}, "EYEBROWS_02*": {}, "EYEBROWS_03*": {}, "EYEBROWS_04*": {}
+  },
+  "brows_low": {
+   "EYEBROWS_01*": {"move_mm": [0, -0.6, 0]},
+   "EYEBROWS_02*": {"move_mm": [0, -0.5, 0]}
+  },
+  "brows_down": {
+   "EYEBROWS_01*": {"move_mm": [-1.6, -6.0, 1.0]},
+   "EYEBROWS_02*": {"move_mm": [-0.8, -3.6, 0.6]},
+   "EYEBROWS_03*": {"move_mm": [0, -0.8, 0]},
+   "EYEBROWS_04*": {"move_mm": [0, 0.8, 0]}
+  },
+  "lids_cold": {
+   "EYE_up_01*": {"move_mm": [0, -2.8, 0.3]},
+   "EYE_up_02*": {"move_mm": [0, -3.6, 0.3]},
+   "EYE_up_03*": {"move_mm": [0, -2.4, 0.2]},
+   "EYE_down_01*": {"move_mm": [0, 0.5, 0]},
+   "EYE_down_02*": {"move_mm": [0, 0.8, 0]},
+   "EYE_down_03*": {"move_mm": [0, 0.4, 0]}
+  },
+  "brows_up": {
+   "EYEBROWS_01*": {"move_mm": [0, 3.6, 0]},
+   "EYEBROWS_02*": {"move_mm": [0, 4.2, 0]},
+   "EYEBROWS_03*": {"move_mm": [0, 3.8, 0]},
+   "EYEBROWS_04*": {"move_mm": [0, 2.6, 0]}
+  },
+  "brows_pinched": {
+   "EYEBROWS_01*": {"move_mm": [-1.6, 1.6, 0.4]},
+   "EYEBROWS_02*": {"move_mm": [-0.8, -0.8, 0.2]},
+   "EYEBROWS_03*": {"move_mm": [0, -2.0, 0]},
+   "EYEBROWS_04*": {"move_mm": [0, -1.4, 0]}
+  },
+  "mouth_rest": {
+   "CHIN": {},
+   "MOUTH_up_middle": {}, "MOUTH_down_middle": {},
+   "MOUTH_up_01*": {}, "MOUTH_up_02*": {}, "MOUTH_up_03*": {}, "MOUTH_up_04*": {},
+   "MOUTH_down_01*": {}, "MOUTH_down_02*": {}, "MOUTH_down_03*": {},
+   "CHEEK_01*": {}, "CHEEK_02*": {}
+  },
+  "mouth_flat": {
+   "MOUTH_up_03*": {"move_mm": [0.4, -0.3, 0]},
+   "MOUTH_up_04*": {"move_mm": [0.6, -0.5, 0]},
+   "MOUTH_down_03*": {"move_mm": [0.5, -0.3, 0]}
+  },
+  "mouth_smirk": {
+   "MOUTH_up_02_L": {"move_mm": [0.8, 1.0, 0]},
+   "MOUTH_up_03_L": {"move_mm": [1.8, 2.8, -0.2]},
+   "MOUTH_up_04_L": {"move_mm": [2.8, 4.6, -0.6]},
+   "MOUTH_down_02_L": {"move_mm": [0.8, 1.0, 0]},
+   "MOUTH_down_03_L": {"move_mm": [2.0, 3.4, -0.3]},
+   "CHEEK_01_L": {"move_mm": [1.2, 2.4, 0]}
+  },
+  "mouth_shout": {
+   "CHIN": {"turn": [13, 0, 0]},
+   "MOUTH_up_middle": {"move_mm": [0, 1.4, 0]},
+   "MOUTH_up_01*": {"move_mm": [0.3, 1.0, 0]},
+   "MOUTH_up_03*": {"move_mm": [-0.3, -0.8, 0]},
+   "MOUTH_up_04*": {"move_mm": [-0.8, -3.0, 0]},
+   "MOUTH_down_03*": {"move_mm": [-0.8, 0.8, 0]}
+  },
+  "mouth_oh": {
+   "CHIN": {"turn": [8, 0, 0]},
+   "MOUTH_up_middle": {"move_mm": [0, 0.8, 0]},
+   "MOUTH_up_03*": {"move_mm": [-1.2, -0.6, 0]},
+   "MOUTH_up_04*": {"move_mm": [-2.2, -1.8, 0]},
+   "MOUTH_down_03*": {"move_mm": [-1.6, 0.4, 0]}
+  },
+  "mouth_clench": {
+   "CHIN": {"turn": [3, 0, 0]},
+   "MOUTH_up_middle": {"move_mm": [0, 1.0, 0]},
+   "MOUTH_up_01*": {"move_mm": [0.4, 1.0, 0]},
+   "MOUTH_up_02*": {"move_mm": [0.8, 0.6, 0]},
+   "MOUTH_up_04*": {"move_mm": [2.0, -1.6, 0]},
+   "MOUTH_down_01*": {"move_mm": [0.4, -0.6, 0]},
+   "MOUTH_down_03*": {"move_mm": [1.8, -0.8, 0]}
+  },
+  "mouth_cry": {
+   "CHIN": {"turn": [9, 0, 0]},
+   "MOUTH_up_middle": {"move_mm": [0, 0.8, 0]},
+   "MOUTH_up_01*": {"move_mm": [0.4, 0.6, 0]},
+   "MOUTH_up_04*": {"move_mm": [1.0, -3.0, 0]},
+   "MOUTH_down_03*": {"move_mm": [1.0, -0.4, 0]}
+  }
+ },
+ "expressions": {
+  "neutral": {"use": ["lids_open", "lids_bored", "brows_rest", "mouth_rest"]},
+  "blink": {"use": ["lids_open", "lids_shut"], "only": ["EYE_", "CHEEK_EYE"]},
+  "eyes_shut": {"use": ["lids_open", "lids_shut", "brows_rest", "mouth_rest"]},
+  "focused": {"use": ["lids_open", "lids_narrow", "brows_down", "mouth_rest", "mouth_flat"]},
+  "cold": {"use": ["lids_open", "lids_cold", "brows_rest", "brows_low", "mouth_rest", "mouth_flat"]},
+  "smirk": {"use": ["lids_open", "lids_bored", "brows_rest", "mouth_rest", "mouth_smirk"]},
+  "shout": {"use": ["lids_open", "brows_down", "mouth_rest", "mouth_shout"]},
+  "surprised": {"use": ["lids_open", "lids_wide", "brows_up", "mouth_rest", "mouth_oh"]},
+  "hurt": {"use": ["lids_open", "lids_shut", "brows_pinched", "mouth_rest", "mouth_clench"]},
+  "hurt_heavy": {"use": ["lids_open", "lids_shut", "brows_pinched", "mouth_rest", "mouth_cry"]}
+ }
+}
