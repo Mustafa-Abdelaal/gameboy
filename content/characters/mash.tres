@@ -13,14 +13,13 @@
 [resource]
 script = ExtResource("script")
 id = &"mash"
-weapon_class = &"shield_spear"
 pending_roster = true
 display_name = "Mash"
-description = "A shield bearer who takes the hits and keeps the squad behind her safe."
-max_hp = 1300
-attack = 105
-defense = 100
-speed = 95
+description = "A filler character made with tools/make_character.sh."
+max_hp = 900
+attack = 150
+defense = 55
+speed = 100
 max_energy = 120
 basic = ExtResource("basic")
 light = ExtResource("light")

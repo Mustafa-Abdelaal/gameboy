@@ -3,24 +3,23 @@
 [ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
-[ext_resource type="Resource" path="res://content/statuses/mash_taunt.tres" id="mash_taunt"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
-multiplier = 1.56
-hits = 4
+multiplier = 1.68
+hits = 2
+hit_weights = Array[float]([2.0, 3.0])
 target = 0
 timing = 0
 
 [resource]
 script = ExtResource("move_data")
 id = &"mash_light"
-display_name = "Shield Flurry"
-description = "Four quick shield strikes, then Mash draws enemy attacks to herself for 2 of her turns."
+display_name = "Double Cut"
+description = "2-hit, second a bit harder."
 kind = 1
 skill_point_change = -1
-energy_gain = 28
+energy_gain = 29
 energy_cost = 0
 pick = 1
-effects = Array[ExtResource("effect_data")]([SubResource("eff_0"), ExtResource("mash_taunt")])
-impact = 5
+effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])

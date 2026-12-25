@@ -258,13 +258,6 @@ Running `wire` again never touches the extra skins (it writes only `<id>_default
 same look refreshes its model and scene (do this after adding stock or shared animations to the base) but keeps its skin
 file as you left it. To make the game use a look, point a character's `default_skin` at it.
 
-## A weapon that comes with its own socket (Fate/Grand Order Arcade)
-
-Those rigs carry a weapon bone in the hand (`wrist_r_wp`), and the weapon file is drawn around it. So nothing is measured:
-`python3 -I tools/pipeline/weapon_setup.py socket <id> inbox/<id>/converted/<id>_weapon_t01.glb wrist_r_wp`
-writes `assets/weapons/<id>_weapon/`, the skin and the manifest's `weapons.right` (Mash's shield). `weapons.right.muzzle`
-in the manifest says where shots start, in the weapon's own space.
-
 ## Battle moments (`moments` in the skin)
 
 Besides one clip per move, a skin can name a clip for a battle moment: `moments = { &"heavy_hit": &"imported/Ani_Hit_H", ... }` in

@@ -594,9 +594,6 @@ def check(card):
         rim = re.search(r"\brim=(\S+)", r[1]) if is_dark(r) else None
         if rim and rim[1].strip(",") not in RIMS:
             bad("W %s" % r[0], "there is no edge light '%s'" % rim[1], "one of: %s" % ", ".join(RIMS))
-        made = re.match(r"effects (\w+)", r[1])
-        if made and not os.path.exists(os.path.join(ROOT, "content/presentation/fx_schedules/%s.tres" % made[1])):
-            bad("W %s" % r[0], "there is no effect schedule %s" % made[1], "a file in content/presentation/fx_schedules")
         found = set_states(r)
         if not found:
             continue
@@ -782,8 +779,6 @@ def build(card):
             name, states = found
             path = ["%s%s %s" % (fine(a), ">" + fine(b) if b is not None and (n == len(states) - 1 or states[n + 1][1] > b) else "", state) for n, (state, a, b) in enumerate(states)]
             cue(cue_frame(path[0]), "set", name=name, path=path)
-        elif r[1].startswith("effects "):       # `W | 0>146 | effects mash_ultimate_wall`: a schedule of own scenes, made by hand
-            cue(t(ends(r[0])[0]), "fx_schedule", name=r[1].split()[1])
         elif r is not dark:
             more, said = wm.surroundings(plain, palettes, 0)
             if more:

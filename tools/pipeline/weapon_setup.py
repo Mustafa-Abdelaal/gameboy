@@ -4,13 +4,6 @@
     python3 -I tools/pipeline/weapon_setup.py list <id>                     the meshes of the hero's *_Model_Others.fbx
     python3 -I tools/pipeline/weapon_setup.py build <id> <mesh>             build assets/weapons/<id>_weapon/, link the skin
     python3 -I tools/pipeline/weapon_setup.py place <id>                    only redo the grip (offset and rotation of the skin)
-    python3 -I tools/pipeline/weapon_setup.py socket <id> <weapon.glb> <bone>   a weapon modelled around the hero's own socket
-
-`socket` is for models that carry a weapon bone (Fate/Grand Order Arcade: wrist_r_wp, the shield of Mash): the weapon's
-own origin and axes are that bone's, so nothing is measured from the fingers. It drops the weapon file's bones (they do
-not move), writes assets/weapons/<id>_weapon/, and puts the scene, offset and rotation in the skin AND in the
-manifest's weapons.right (so `wire` keeps them). weapons.right.stand {clip, out, forward, ground_gap, yaw_degrees}
-turns it instead so it stands upright on the ground in that clip (for a hero on borrowed moves). Muzzle (where shots start): manifest weapons.right.muzzle, else 0,0,0.
 
 `build` does what Welt's cane took by hand: take the mesh out of the Others file (own origin, metres), give it its
 colour picture, write the weapon scene (with a Muzzle at the tip), measure where the fist is in the idle clip
@@ -28,7 +21,6 @@ import math
 import os
 import re
 import shutil
-import struct
 import subprocess
 import sys
 
@@ -232,102 +224,6 @@ def measure_fist(id_, lim, log):
     raise SystemExit("weapon: the fist measure printed no result, see " + log)
 
 
-def static_glb(src, dst):
-    """Copies a skinned .glb as plain meshes: the bones, skins and weights go. Only right for a weapon whose bones all
-    rest at the origin (then the vertices already are where the weapon sits); refuses anything else."""
-    data = open(src, "rb").read()
-    js_len = struct.unpack_from("<I", data, 12)[0]
-    js = json.loads(data[20:20 + js_len])
-    rest = data[20 + js_len:]
-    identity = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
-    for n in js["nodes"]:
-        m = n.get("matrix", identity)
-        if any(abs(m[i] - identity[i]) > 1e-4 for i in range(16)) or any(k in n for k in ("translation", "rotation", "scale")):
-            raise SystemExit("weapon: bone or node %s of %s is not at the origin, cannot drop the bones" % (n.get("name"), src))
-    meshes = [{"name": js["meshes"][n["mesh"]].get("name", "mesh%d" % n["mesh"]), "mesh": n["mesh"]} for n in js["nodes"] if "mesh" in n]
-    for mesh in js["meshes"]:
-        for prim in mesh["primitives"]:
-            for key in ("JOINTS_0", "WEIGHTS_0"):
-                prim["attributes"].pop(key, None)
-    js.pop("skins", None)
-    js["nodes"] = meshes
-    js["scenes"] = [{"nodes": list(range(len(meshes)))}]
-    js["scene"] = 0
-    text = json.dumps(js, separators=(",", ":")).encode()
-    text += b" " * (-len(text) % 4)
-    with open(dst, "wb") as f:
-        f.write(struct.pack("<4sII", b"glTF", 2, 20 + len(text) + len(rest)) + struct.pack("<I4s", len(text), b"JSON") + text + rest)
-
-
-def inverse3(m):
-    a, b, c = m
-    cof = [vcross(b, c), vcross(c, a), vcross(a, b)]
-    det = vdot(a, cof[0])
-    return [[cof[c_][r] / det for c_ in range(3)] for r in range(3)]
-
-
-def standing_placement(hand, bounds, stand):
-    """Offset and rotation that put a tall weapon upright on the ground beside the hero in one pose (Mash's shield).
-
-    hand: {"origin", "matrix"} of the hand bone in the model's space (feet at y 0, she faces +z, her right is -x).
-    The weapon's own space: -x is its top, +y its front. stand: out (metres from the hand to her right), forward,
-    ground_gap, yaw_degrees (turn of the front, positive toward her right)."""
-    yaw = math.radians(-stand.get("yaw_degrees", 0.0))
-    front = [math.sin(yaw), 0.0, math.cos(yaw)]
-    down = [0.0, -1.0, 0.0]
-    third = vcross(down, front)
-    world = [[down[r], front[r], third[r]] for r in range(3)]
-    at = [hand["origin"][0] - stand.get("out", 0.0),
-          bounds[1][0] + stand.get("ground_gap", 0.0),
-          hand["origin"][2] + stand.get("forward", 0.0)]
-    inv = inverse3(hand["matrix"])
-    local = mat_mul(inv, world)
-    cols = [vnorm([local[r][c] for r in range(3)]) for c in range(3)]
-    rot = [[cols[c][r] for c in range(3)] for r in range(3)]
-    return {"offset": mat_vec(inv, vsub(at, hand["origin"])), "rotation": euler_yxz_degrees(rot),
-            "grip_distance": math.dist(at, hand["origin"])}
-
-
-def socket(id_, src, bone):
-    wdir = "assets/weapons/%s_weapon" % id_
-    glb_rel = "%s/%s_weapon.glb" % (wdir, id_)
-    os.makedirs(os.path.join(ROOT, wdir), exist_ok=True)
-    static_glb(os.path.join(ROOT, src), os.path.join(ROOT, glb_rel))
-    manifest_path = os.path.join(ROOT, "pipeline", id_, "manifest.json")
-    manifest = json.load(open(manifest_path))
-    right = manifest.setdefault("weapons", {}).setdefault("right", {})
-    scene_rel = "%s/%s_weapon.tscn" % (wdir, id_)
-    open(os.path.join(ROOT, scene_rel), "w").write(scene_text(id_, "res://" + glb_rel, right.get("muzzle", [0, 0, 0])))
-    work = "pipeline/%s/work/logs" % id_
-    run(["tools/godot.sh", "headless", "--import"], "%s/weapon_import.log" % work)
-    log = "%s/weapon_socket.log" % work
-    code, out = run(["tools/godot.sh", "headless", "--script", "res://tools/pipeline/weapon_fist.gd", "--",
-                     "--model=res://assets/characters/%s/%s_model.tscn" % (id_, id_), "--hand=RightHand", "--socket=" + bone], log)
-    found = [x for x in out.splitlines() if x.startswith("WEAPON_SOCKET ")]
-    if not found:
-        raise SystemExit("weapon: could not measure the socket %s, see %s" % (bone, log))
-    r = json.loads(found[0][len("WEAPON_SOCKET "):])
-    offset, rotation = r["offset"], euler_yxz_degrees(r["matrix"])
-    stand = right.get("stand")
-    if stand:  # the borrowed idle holds the hand differently from the model's own game: stand it up in that pose
-        log = "%s/weapon_stand.log" % work
-        code, out = run(["tools/godot.sh", "headless", "--script", "res://tools/pipeline/weapon_fist.gd", "--",
-                         "--model=res://assets/characters/%s/%s_model.tscn" % (id_, id_), "--hand=RightHand", "--stand",
-                         "--lib=res://assets/characters/%s/%s_imported.res" % (id_, id_),
-                         "--clip=" + stand["clip"], "--time=%s" % stand.get("time", 0.5)], log)
-        found = [x for x in out.splitlines() if x.startswith("WEAPON_STAND ")]
-        if not found:
-            raise SystemExit("weapon: could not measure the hand in %s, see %s" % (stand["clip"], log))
-        hand = json.loads(found[0][len("WEAPON_STAND "):])
-        p = standing_placement(hand, glb_bounds(os.path.join(ROOT, glb_rel)), stand)
-        offset, rotation = p["offset"], p["rotation"]
-        print("weapon: standing, hand at %s, %.2f m from the shield's middle" % ([round(v, 2) for v in hand["origin"]], p["grip_distance"]))
-    right.update({"scene": "res://" + scene_rel, "offset": [round(v, 4) for v in offset], "rotation": [round(v, 3) for v in rotation]})
-    open(manifest_path, "w").write(json.dumps(manifest, indent=2) + "\n")
-    skin = write_skin(id_, "res://" + scene_rel, right["offset"], right["rotation"])
-    return {"scene": scene_rel, "skin": skin, "offset": right["offset"], "rotation": right["rotation"]}
-
-
 def write_skin(id_, scene_res, offset, rotation):
     path = "content/skins/%s_default.tres" % id_
     text = open(os.path.join(ROOT, path)).read()
@@ -392,9 +288,6 @@ def build(id_, mesh, lim, say=print):
 
 
 def main(argv):
-    if len(argv) == 4 and argv[0] == "socket":
-        print("WEAPON_RESULT " + json.dumps(socket(argv[1], argv[2], argv[3])))
-        return 0
     if len(argv) < 2 or argv[0] not in ("list", "build", "place"):
         print(__doc__)
         return 2

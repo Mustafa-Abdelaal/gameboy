@@ -6,20 +6,19 @@
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("support_buff_effect")
-stat = 2
-share = 0.11
+stat = 0
+share = 0.1
 target = 3
 timing = 1
 
 [resource]
 script = ExtResource("move_data")
 id = &"mash_support"
-display_name = "Stand Behind Me"
-description = "The squad has 11% more max HP while Mash supports."
+display_name = "Battle Aura"
+description = "Permanent attack bonus for the squad."
 kind = 5
 skill_point_change = 0
 energy_gain = 0
 energy_cost = 0
 pick = 0
 effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])
-impact = 10

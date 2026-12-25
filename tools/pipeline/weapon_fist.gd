@@ -6,9 +6,6 @@ extends SceneTree
 ##   center    the middle of the finger joints (where a held shaft passes)
 ##   across    unit direction from the little finger's first joint to the index finger's first joint (the fist's axis)
 ##   up_world  where the hand bone's x, y and z axes point in the skeleton's space (to choose which way the tip hangs)
-## With --socket=<bone> it prints  WEAPON_SOCKET {offset, matrix}  instead: that bone's REST pose in the hand bone's space
-## (weapon_setup.py socket: a weapon modelled around the hero's own weapon bone). No clip or fingers are needed.
-## With --stand it prints  WEAPON_STAND {origin, matrix}: the hand bone in the MODEL's space in that pose of the clip.
 ## The fingers come from the first joint of each name in --fingers, then the two joints after it (Intermediate, Distal).
 
 func _initialize() -> void:
@@ -44,9 +41,6 @@ func _run() -> void:
 	var model: Node3D = scene.instantiate()
 	root.add_child(model)
 	var skeleton := _find_skeleton(model)
-	if args.has("socket") and skeleton != null:
-		_print_socket(skeleton, String(args.get("hand", "RightHand")), String(args["socket"]))
-		return
 	var player := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if player == null:
 		player = AnimationPlayer.new()
@@ -65,9 +59,6 @@ func _run() -> void:
 	player.play(clip)
 	player.seek(float(args.get("time", "0.5")), true)
 	skeleton.force_update_all_bone_transforms()
-	if args.has("stand"):
-		_print_stand(skeleton, String(args.get("hand", "RightHand")))
-		return
 	var hand := skeleton.find_bone(String(args.get("hand", "RightHand")))
 	if hand < 0:
 		printerr("weapon_fist: no hand bone")
@@ -104,34 +95,4 @@ func _run() -> void:
 		"hand_axes_in_skeleton": [[basis.x.x, basis.x.y, basis.x.z], [basis.y.x, basis.y.y, basis.y.z], [basis.z.x, basis.z.y, basis.z.z]],
 		"fingers_found": names.size(), "clip": clip}
 	print("WEAPON_FIST " + JSON.stringify(out))
-	quit(0)
-
-
-func _print_socket(skeleton: Skeleton3D, hand_name: String, socket_name: String) -> void:
-	var hand := skeleton.find_bone(hand_name)
-	var socket := skeleton.find_bone(socket_name)
-	if hand < 0 or socket < 0:
-		printerr("weapon_fist: no hand bone or no socket bone %s" % socket_name)
-		quit(2)
-		return
-	var t := skeleton.get_bone_global_rest(hand).affine_inverse() * skeleton.get_bone_global_rest(socket)
-	var b := t.basis.orthonormalized()
-	var out := {"offset": [t.origin.x, t.origin.y, t.origin.z],
-		"matrix": [[b.x.x, b.y.x, b.z.x], [b.x.y, b.y.y, b.z.y], [b.x.z, b.y.z, b.z.z]],
-		"socket_rest": str(skeleton.get_bone_global_rest(socket).basis), "scale": t.basis.get_scale().x}
-	print("WEAPON_SOCKET " + JSON.stringify(out))
-	quit(0)
-
-
-func _print_stand(skeleton: Skeleton3D, hand_name: String) -> void:
-	var hand := skeleton.find_bone(hand_name)
-	if hand < 0:
-		printerr("weapon_fist: no hand bone")
-		quit(2)
-		return
-	var t := skeleton.global_transform * skeleton.get_bone_global_pose(hand)
-	var b := t.basis
-	var out := {"origin": [t.origin.x, t.origin.y, t.origin.z],
-		"matrix": [[b.x.x, b.y.x, b.z.x], [b.x.y, b.y.y, b.z.y], [b.x.z, b.y.z, b.z.z]]}
-	print("WEAPON_STAND " + JSON.stringify(out))
 	quit(0)

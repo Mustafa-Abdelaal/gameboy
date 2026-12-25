@@ -58,7 +58,6 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/past_foe.tres" id="past_foe"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/walk_side.tres" id="walk_side"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/gintoki_ult.tres" id="gintoki_ult"]
-[ext_resource type="Resource" path="res://content/presentation/camera/moves/mash_ult_wall.tres" id="mash_ult_wall"]
 
 [resource]
 script = ExtResource("1")
@@ -74,7 +73,6 @@ shots = Dictionary[StringName, ExtResource("8")]({
 &"idle_shoulder_b": ExtResource("13")
 })
 moves = Dictionary[StringName, ExtResource("9")]({
-&"mash_ult_wall": ExtResource("mash_ult_wall"),
 &"basic_strike": ExtResource("20"),
 &"light_strike": ExtResource("21"),
 &"heavy_strike": ExtResource("22"),
