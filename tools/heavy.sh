@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+# heavy.sh <command...>: runs one heavy command (Godot, Blender, captures) when it fits in memory. Shared by several sessions.
+# Follows "Memory on the owner's Windows PC" in ~/.claude/CLAUDE.md: two pools, what the command needs plus 1000 MB free,
+# starts about a minute apart, nothing new while the machine struggles, one full test run always allowed.
+#   captures that film a copy of the project (screenshot, capture_clip, watch, ...)  WSL pool, 2700 MB; may run beside a test run of the same folder
+#   face_sheet, style_compare (Linux Godot in the folder itself)                     WSL pool, 2700 MB; alone in the folder
+#   verify.sh, test.sh without a path                                               Windows pool, 7000 MB; alone in the folder
+#   anything else                                                                    both pools, 2000 MB; alone in the folder
+# HEAVY_POOL=wsl|win|both, HEAVY_MB=<n> override the guess; HEAVY_ALONE=0 for read-only commands; HEAVY_WAIT=<seconds>. Waits up to 9 minutes; exit 75 = still busy, try later.
+# `heavy.sh --who` lists what runs, `heavy.sh --plan <command...>` says what it would need and starts nothing.
+# Films: one at a time per project copy; with CAPTURE_MIRROR_DIR=<own folder> they run beside other sessions' films.
+# Waiting is first come, first served per folder; export HEAVY_SINCE=$(date +%s) once so retries keep their place.
+# Replace this file with mv, never edit it in place.
+# The waiting line lives in /tmp on purpose: a restart empties it, so no dead job can hold a place.
+S="${HEAVY_QUEUE_DIR:-/tmp/gameboy-queue}"; mkdir -p "$S"
+[ $# -gt 0 ] || { echo "usage: heavy.sh <command...>" >&2; exit 2; }
+running() { pgrep -af 'Godot_v4|blender\.exe' | grep -v 'heavy\.sh' | grep -vE '^[0-9]+ ([^ ]*/)?(ba|z)?sh |xvfb-run' ; }
+[ "$1" = --who ] && { running | cut -c1-200; exit 0; }
+plan=0; [ "$1" = --plan ] && { plan=1; shift; }
+here="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+line="$*"; pool=both; mb=2000; alone=1; full=0; film=0
+case "$line" in
+  *verify.sh*) pool=win; mb=7000; full=1 ;;
+  *test.sh*res://*) pool=win; mb=2500 ;;
+  *test.sh*) pool=win; mb=7000; full=1 ;;
+  *face_sheet*) pool=wsl; mb=2700; alone=0 ;;   # only reads the project: may run beside a test run or import of the same folder
+  *style_compare*) pool=wsl; mb=2700 ;;
+  *capture_clip*|*screenshot.sh*|*move_strip*|*move_frames*|*move_video*|*pipeline_probe*|*check_pose_cover*|*"move.sh "*" watch"*) pool=wsl; mb=2700; alone=0; film=1 ;;
+esac
+# a command that also builds or imports is not a plain capture
+case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; alone=1; film=0; [ $mb -lt 2700 ] || mb=2700; } ;; esac
+[ -n "${HEAVY_POOL:-}" ] && pool=$HEAVY_POOL
+[ -n "${HEAVY_MB:-}" ] && mb=$HEAVY_MB
+# HEAVY_ALONE=0: for a command that only READS the project (one test file, a check script): it may run beside
+# another job of the same folder. Never for import, verify, pipeline or anything that writes.
+[ -n "${HEAVY_ALONE:-}" ] && alone=$HEAVY_ALONE
+wsl_free() { free -m | awk '/^Mem:/{print $7}'; }
+win_free() { powershell.exe -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" 2>/dev/null </dev/null | tr -dc '0-9'; }
+if [ $plan = 1 ]; then echo "pool=$pool needs=${mb}+1000 MB alone_in_folder=$alone full_test_run=$full; free now: WSL $(wsl_free) MB, Windows $(win_free) MB"; exit 0; fi
+end=$((SECONDS + ${HEAVY_WAIT:-540}))   # HEAVY_WAIT=<seconds>: wait longer, for a background job
+left() { local t=$((end - SECONDS)); [ $t -gt 0 ] && echo $t || echo 0; }
+# Which lock: a film works on a COPY of the project (tools/capture_mirror.sh), so films wait for each other per copy.
+# Set CAPTURE_MIRROR_DIR=<your own folder> and your films run beside films on other copies, memory allowing.
+key="$here"; kind=""
+if [ $film = 1 ] && [ "${CAPTURE_MIRROR:-on}" != off ]; then key="${CAPTURE_MIRROR_DIR:-$HOME/.cache/gameboy-capture-mirror}"
+elif [ $film = 1 ]; then alone=1
+elif [ $alone != 1 ]; then kind="_films"; fi
+lock="$S/folder$(echo "$key" | tr '/ ' '__')$kind.lock"
+# First come, first served: every waiting job holds a ticket; the oldest ticket of a job that is still alive goes first.
+# A retry loop keeps its place by setting HEAVY_SINCE once:  export HEAVY_SINCE=$(date +%s)
+qdir="$lock.q"; mkdir -p "$qdir"
+ticket="$qdir/$(printf '%012d' "${HEAVY_SINCE:-$(date +%s)}").$$"
+: > "$ticket"; trap 'rm -f "$ticket"' EXIT
+first() {
+  local t
+  for t in $(ls "$qdir" 2>/dev/null | sort); do
+    if kill -0 "${t##*.}" 2>/dev/null; then [ "$qdir/$t" = "$ticket" ]; return; fi
+    rm -f "$qdir/$t"
+  done
+  return 0
+}
+exec 8>"$lock"
+until first && flock -n 8; do
+  [ "$(left)" -eq 0 ] && { echo "BUSY: another heavy job runs in $key"; exit 75; }
+  sleep 3
+done
+rm -f "$ticket"
+win=$(echo "$here" | sed -E 's#^/mnt/([a-z])/#\U\1:/#; s#/#\\#g')
+while :; do
+  exec 9>"$S/start.lock"
+  flock -w "$(left)" 9 || { echo "BUSY: others are starting"; exit 75; }
+  why=""
+  # someone outside this queue works in the same folder (a verify.sh, for example)
+  if [ $alone = 1 ] && running | sed 's/$/ /' | grep -F -e "$here " -e "$win " >/dev/null; then why="Godot already runs in $here"; fi
+  press=$(awk '/^some/{sub("avg10=","",$2); print int($2)}' /proc/pressure/memory 2>/dev/null); press=${press:-0}
+  [ -z "$why" ] && [ "$press" -gt 10 ] && why="the machine is short of memory right now (pressure $press)"
+  if [ -z "$why" ] && [ $pool != win ]; then f=$(wsl_free); [ "$f" -lt $((mb + 1000)) ] && why="WSL has $f MB free, this needs $mb + 1000"; fi
+  if [ -z "$why" ] && [ $pool != wsl ]; then
+    f=$(win_free)
+    if [ -z "$f" ]; then why="Windows does not say how much memory is free"
+    elif [ "$f" -lt $((mb + 1000)) ]; then
+      if [ $full = 1 ] && ! running | grep -q GdUnitCmdTool; then :; else why="Windows has $f MB free, this needs $mb + 1000"; fi
+    fi
+  fi
+  if [ -z "$why" ]; then
+    "$@" 8>&- 9>&- &
+    pid=$!
+    trap 'kill $pid 2>/dev/null' INT TERM
+    # nobody else starts for a minute, or until this one ends: it has to reach its full size first
+    for _ in $(seq 60); do kill -0 $pid 2>/dev/null || break; sleep 1; done
+    exec 9>&-
+    wait $pid; exit $?
+  fi
+  exec 9>&-
+  [ "$(left)" -eq 0 ] && { echo "BUSY: $why. Do light work and try again."; exit 75; }
+  sleep 10
+done
