@@ -2689,6 +2689,7 @@ func _show_fixed_fight_end(won: bool) -> void:
 	if not won:
 		_sfx(&"defeat")  # the win's jingle already played in _victory_moment
 	_hub.set_ducked(true)
+	hide_hud()
 	_end_screen.open(_hud, config.victory_color if won else config.defeat_color, not _fast, _tally,
 			ResultPanel.Choice.WON if won else ResultPanel.Choice.LOST)
 	battle_finished.emit(BattleSim.Outcome.VICTORY if won else BattleSim.Outcome.DEFEAT)
@@ -2736,6 +2737,7 @@ func _show_defeat(title: String) -> void:
 	_result_label.text = title
 	_sfx(&"defeat")
 	_hub.set_ducked(true)
+	hide_hud()
 	_end_screen.open(_hud, config.defeat_color, not _fast, _tally, ResultPanel.Choice.ENDLESS)
 	battle_finished.emit(BattleSim.Outcome.DEFEAT)
 
@@ -2749,6 +2751,7 @@ func _show_run_end(outcome: BattleSim.Outcome) -> void:
 	_stats_label.text = "Gold won: %d\nGold: %d" % [_run_gold, run_state.gold] if won else "Your squad fell."
 	if not won:
 		_sfx(&"defeat")
+	hide_hud()
 	_end_screen.open(_hud, config.victory_color if won else config.defeat_color, not _fast, _tally, ResultPanel.Choice.RUN)
 	battle_finished.emit(outcome)
 	if _run_autoplayed:

@@ -83,6 +83,7 @@ func test_a_loss_offers_retry_and_quit_and_the_keys_move_the_mark(timeout := 360
 	var retry := _button(battle, "RestartButton")
 	var quit := _button(battle, "MenuButton")
 	assert_bool(retry.has_focus()).is_true()
+	assert_bool(battle.hud.visible).is_false()  # nothing of the fight's controls behind the panel
 	_press(battle, &"ui_down")
 	assert_bool(quit.has_focus()).is_true()
 	_press(battle, &"ui_down")  # goes round, and never to a button of the HUD behind the panel
