@@ -19,9 +19,11 @@ unique_name_in_owner = true
 [node name="Body" type="Node3D" parent="Reaction"]
 unique_name_in_owner = true
 
-[node name="Ring" type="MeshInstance3D" parent="."]
-unique_name_in_owner = true
+[node name="FlatOnFloor" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.15, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="Ring" type="MeshInstance3D" parent="FlatOnFloor"]
+unique_name_in_owner = true
 mesh = SubResource("TorusMesh_ring")
 material_override = SubResource("Mat_ring")
 

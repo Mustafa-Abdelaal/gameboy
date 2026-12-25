@@ -1,14 +1,15 @@
 class_name TurnEntry
 extends Control
 ## One chip in the turn rail: a small portrait (the unit's skin colour with its initial, or its
-## portrait picture), the unit's name and its speed, on the shared HUD panel. The edge is blue for
+## portrait picture), the unit's name and its action value (how much waiting is left until it acts, 0 = now), on
+## the shared HUD panel. The edge is blue for
 ## the hero side and red for the enemy side; the unit whose turn it is gets a taller chip and a gold
 ## edge. The rail moves and resizes entries; this node only draws one.
 
 var unit: Combatant
 var token := ""
 var is_current := false
-## Portrait only (no name or speed), so the chip stays clear of the field on enemy turns.
+## Portrait only (no name or action value), so the chip stays clear of the field on enemy turns.
 var compact := false:
 	set(v):
 		compact = v
@@ -18,7 +19,7 @@ var _hud: HudConfig
 var _style := StyleBoxFlat.new()
 var _portrait_style := StyleBoxFlat.new()
 var _initial: Label
-var _speed: Label
+var _wait: Label
 var _name: Label
 ## Height of the chip; the rail tweens it when the unit becomes (or stops being) the actor.
 var square := 0.0:
@@ -52,8 +53,9 @@ func setup(combatant: Combatant, hud: HudConfig, config: BattlePresentationConfi
 	_initial.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_initial.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(_initial)
-	_speed = HudKit.label(hud, str(int(unit.effective_speed())), hud.rail_speed_font_size, hud.dim_text_color)
-	add_child(_speed)
+	_wait = HudKit.label(hud, "", hud.rail_wait_font_size)
+	_wait.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	add_child(_wait)
 	_name = HudKit.label(hud, "", hud.rail_name_font_size)
 	add_child(_name)
 	modulate.a = hud.rail_back_alpha if unit.in_back_row else 1.0
@@ -73,21 +75,28 @@ func set_current(on: bool) -> void:
 	queue_redraw()
 
 
+## The action value, rounded for reading. The rail gives a new one whenever the order is shown again.
+func set_wait(value: float) -> void:
+	_wait.text = str(roundi(value))
+	_layout()
+
+
 func _layout() -> void:
 	var pad := 4.0  # tune-ok
 	var face := square - pad * 2.0  # tune-ok
-	_speed.visible = not compact
+	_wait.visible = not compact
 	_name.visible = not compact
 	_initial.size = Vector2(face, face)
 	_initial.position = Vector2(pad, pad)
 	_initial.add_theme_font_size_override("font_size", int(_hud.rail_font_size * face / (_hud.rail_icon_size - pad * 2.0)))  # tune-ok
 	if compact:
 		return
-	var speed_size := _speed.get_combined_minimum_size()
-	_speed.position = Vector2(_hud.rail_chip_width - speed_size.x - 10.0, (square - speed_size.y) / 2.0)  # tune-ok
+	var wait_size := Vector2(_hud.rail_wait_width, _wait.get_combined_minimum_size().y)
+	_wait.size = wait_size
+	_wait.position = Vector2(_hud.rail_chip_width - wait_size.x - 10.0, (square - wait_size.y) / 2.0)  # tune-ok
 	var name_x := square + 6.0  # tune-ok
 	var label := unit.display_name + (" (back)" if unit.in_back_row else "")
-	var room := _speed.position.x - name_x - 4.0  # tune-ok
+	var room := _wait.position.x - name_x - 4.0  # tune-ok
 	HudKit.fit(_hud, _name, label, _hud.rail_name_font_size, room)
 	_name.custom_minimum_size.x = room
 	_name.size.x = room

@@ -31,6 +31,7 @@ var _banner_bar: ColorRect
 var _banner_label: Label
 var _banner_fill: ColorRect  # the coloured part of a caption card's bar
 var _cine_chest := Vector3.ZERO
+var _spread: NumberSpread  # keeps the floating numbers off each other
 var _game_time := 0.0  # seconds of game time since the battle started (not the wall clock, so captures repeat exactly)
 var _num_times: Array[float] = []  # when the last damage numbers started, for staggering
 var _marker: Node3D  # the red ring under the hero a boss attack is aimed at
@@ -61,6 +62,7 @@ func setup(camera: Camera3D, config: BattlePresentationConfig) -> void:
 		director.setup(camera, config.camera_rig)
 	director.zoom = 0.0
 	_num_times.clear()
+	_spread = null
 	_auras.clear()
 	_marker = null
 	if _cine_tween != null:
@@ -1248,6 +1250,10 @@ func animate_number(label: Label, start: Vector2, pop: float, rise: float, time:
 	var drift := side * (_vfx.number_arc + _vfx.number_jitter * float(n) * 0.5) + randf_range(-_vfx.number_jitter, _vfx.number_jitter)  # tune-ok
 	if not drift_sideways:
 		drift = 0.0
+	if _vfx.number_look != null:
+		if _spread == null:
+			_spread = NumberSpread.new(_vfx.number_look)
+		start = _spread.place(start, label.get_combined_minimum_size(), drift, rise, now + delay, time, get_viewport().get_visible_rect() if is_inside_tree() else Rect2())
 	var final_color := label.get_theme_color("font_color")
 	label.add_theme_color_override("font_shadow_color", _vfx.number_shadow_color)
 	label.add_theme_constant_override("shadow_offset_x", int(_vfx.number_shadow_offset.x))

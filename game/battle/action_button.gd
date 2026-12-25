@@ -56,7 +56,14 @@ func setup(hud: HudConfig, glyph: Glyph, title: String, hotkey: String) -> void:
 	_detail = HudKit.label(hud, "", hud.action_small_font_size, hud.dim_text_color)
 	_detail.clip_text = true
 	column.add_child(_detail)
-	_badge = HudKit.label(hud, hotkey, hud.hotkey_font_size, hud.dim_text_color)
+	_badge = HudKit.label(hud, hotkey, hud.hotkey_font_size, hud.key_cap_text_color)
+	_badge.add_theme_constant_override("outline_size", 0)
+	var cap := HudKit.panel_style(hud, hud.key_cap_color, hud.key_cap_color, 0, hud.panel_cut_small)
+	cap.content_margin_left = hud.key_cap_padding.x
+	cap.content_margin_right = hud.key_cap_padding.x
+	cap.content_margin_top = hud.key_cap_padding.y
+	cap.content_margin_bottom = hud.key_cap_padding.y
+	_badge.add_theme_stylebox_override("normal", cap)
 	_badge.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	_badge.offset_left = -(_badge.get_combined_minimum_size().x + _side_inset())
 	_badge.offset_top = 4.0  # tune-ok

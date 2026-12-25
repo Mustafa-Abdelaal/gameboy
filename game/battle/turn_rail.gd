@@ -4,7 +4,7 @@ extends Control
 ## highlighted portrait on top, the next ones follow. When the order changes the portraits slide
 ## to their new places (the unit that just acted glides to the back); portraits that fall out of
 ## the list fade away and new ones fade in at the bottom. Entries are matched by unit and by how
-## many times that unit appeared above (a fast unit can show twice).
+## many times that unit appeared above (a fast unit can show twice). Each entry shows its action value.
 
 var _hud: HudConfig
 var _config: BattlePresentationConfig
@@ -17,7 +17,7 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_hud = hud
 	_config = config
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_title = HudKit.label(hud, hud.rail_title, hud.rail_speed_font_size + 3, hud.dim_text_color)  # tune-ok
+	_title = HudKit.label(hud, hud.rail_title, hud.rail_title_font_size, hud.dim_text_color)
 	add_child(_title)
 
 
@@ -29,7 +29,8 @@ func set_compact(on: bool) -> void:
 		entry.compact = on
 
 
-func refresh(order: Array[Combatant]) -> void:
+## `waits[i]` is the action value of `order[i]` (TurnTimes.of).
+func refresh(order: Array[Combatant], waits: PackedFloat32Array) -> void:
 	var seen: Dictionary = {}
 	var wanted: Array[String] = []
 	for unit in order:
@@ -63,6 +64,7 @@ func refresh(order: Array[Combatant]) -> void:
 			entry.modulate.a = 0.0
 			_entries[token] = entry
 		entry.set_current(current)
+		entry.set_wait(waits[i])
 		var alpha := _hud.rail_back_alpha if order[i].in_back_row else 1.0
 		if entry.has_meta(&"move_tween"):
 			(entry.get_meta(&"move_tween") as Tween).kill()  # one slide at a time, or two tweens fight and tiles overlap
