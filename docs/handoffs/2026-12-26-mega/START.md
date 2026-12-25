@@ -16,6 +16,9 @@
 ## 2. How the work runs
 - **Three helpers at a time, each in its own folder** (`~/gameboy-work/helper-N`). Before a job: `tools/worktree.sh next helper-N`.
   After it: read the diff, then `tools/worktree.sh join helper-N` and push. One join at a time, and only you join.
+  `join` stops with a reason when it isn't safe; a conflict stays in the helper's folder, and that helper solves it.
+- **Never run `git merge`, `reset`, `stash`, `restore` or `checkout <file>` in the main folder yourself.** On 2026-12-25 a merge there threw
+  three sessions' unsaved work out of the folder. The rescue copy is `refs/rescue/2026-12-25-unsaved`.
 - **A fourth helper is fine when it needs no heavy programs** (writing move forms, reading, research).
 - **`/mnt/f/Projects/gameboy` is only for joining and for Blender jobs you can't do elsewhere.** Nobody builds there.
 - **Never two helpers on the same hero.** All heroes share `audio.tres`, `subtitles.tres`, `face_expressions.tres` and
