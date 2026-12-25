@@ -3,7 +3,7 @@
 > **Read this first**
 > 1. A model from another game gets a new pipeline step, `style`, that changes the model itself a little so it sits beside the Star Rail heroes: smooth surfaces, calm textures, our cartoon shading and an ink line.
 > 2. It must keep who the character is: same outfit, same colours, same proportions, same bones, so no animation breaks.
-> 3. Test cases: Gintoki, Kenshiro, then Madara and Mash. Next step: slice 1.
+> 3. Test cases: Gintoki, Kenshiro, then Madara and Mash. All slices are done (2026-12-24): Gintoki, Kenshiro and Madara are restyled. Mash is the first new model to go through the step during her import.
 
 ## What is wrong today (measured 2026-12-24)
 
