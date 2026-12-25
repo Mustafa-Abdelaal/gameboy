@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://assets/effects/saber/original/saber_ult_each.tscn" id="saber_ult_each"]
 [ext_resource type="PackedScene" path="res://assets/effects/saber/original/saber_ult_frame.tscn" id="saber_ult_frame"]
 [ext_resource type="PackedScene" path="res://assets/effects/saber/original/saber_ult_aftermath.tscn" id="saber_ult_aftermath"]
+[ext_resource type="PackedScene" path="res://assets/effects/saber/saber_ult_splash.tscn" id="card"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
@@ -84,6 +85,13 @@ start = 4.55
 seconds = 2.0
 attach = 6
 
+[sub_resource type="Resource" id="splash"]
+script = ExtResource("entry")
+scene = ExtResource("card")
+start = 0.0
+seconds = 1.4
+attach = 3
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9")])
+entries = Array[ExtResource("entry")]([SubResource("splash"), SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9")])

@@ -240,7 +240,7 @@ def step_weapon(ctx):
     m.setdefault("weapons", {}).setdefault("right", {}).update(
         {"scene": "res://" + r["scene"], "offset": [round(x, 4) for x in r["offset"]], "rotation": [round(x, 2) for x in r["rotation"]]})
     ctx.save_manifest(m)
-    notes = ["weapon %s: %.2f m long (axis %s), tip %s the fist's axis" % (choice, r["length_m"], r["axis"], "along" if r["tip_sign"] > 0 else "against"),
+    notes = ["weapon %s: %.2f m long (axis %s), tip out at the thumb side" % (choice, r["length_m"], r["axis"]),
              "grip: offset %s, rotation %s (a first guess: look at the sheets)" % ([round(x, 3) for x in r["offset"]], [round(x, 1) for x in r["rotation"]])]
     notes += ["sheet: " + s for s in r["sheets"]]
     return {"outputs": [r["scene"], r["skin"]] + r["sheets"], "notes": notes}

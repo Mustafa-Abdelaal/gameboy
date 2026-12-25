@@ -94,3 +94,12 @@ func test_blending_moves_the_camera_and_the_end_matches_the_shot() -> void:
 	dir.advance(0.5)
 	assert_vector(cam.global_position).is_equal_approx(CameraDirector.pose_for(shot, _ctx()).position, V)
 	assert_bool(dir.is_blending()).is_false()
+
+
+func test_a_tall_target_pushes_the_camera_back_up_to_the_limit() -> void:
+	var rig := CameraRig.new()
+	rig.tall_target_height = 2.0
+	rig.tall_target_max = 1.5
+	assert_float(rig.tall_pull(1.7)).is_equal(1.0)
+	assert_float(rig.tall_pull(2.5)).is_equal_approx(1.25, 0.001)
+	assert_float(rig.tall_pull(8.0)).is_equal(1.5)

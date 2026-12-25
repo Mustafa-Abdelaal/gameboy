@@ -145,14 +145,19 @@ class WeaponMath(unittest.TestCase):
 
     def test_placement_puts_the_grip_on_the_fist(self):
         shaft = wsu.shaft_of([-0.1, 0.0, -0.1], [0.1, 1.0, 0.1], 0.12, 0.1)
-        axes = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
-        p = wsu.placement([0.0, 0.05, 0.0], [0.0, 0.0, 1.0], axes, shaft)
+        p = wsu.placement([0.0, 0.05, 0.0], [0.0, 0.0, 1.0], shaft)
         gp = wsu.mat_vec(p["matrix"], shaft["grip"])
         for i in range(3):
             self.assertAlmostEqual(p["offset"][i] + gp[i], [0.0, 0.05, 0.0][i], places=6)
         tip = wsu.mat_vec(p["matrix"], shaft["dir"])
-        self.assertAlmostEqual(abs(tip[2]), 1.0, places=6)
-        self.assertEqual(p["tip_sign"], 1.0)
+        self.assertAlmostEqual(tip[2], 1.0, places=6)
+
+    def test_the_tip_comes_out_at_the_thumb_side(self):
+        shaft = wsu.shaft_of([-0.1, 0.0, -0.1], [0.1, 1.0, 0.1], 0.12, 0.1)
+        across = wsu.vnorm([0.2, -0.3, -1.0])
+        tip = wsu.mat_vec(wsu.placement([0.0, 0.05, 0.0], across, shaft)["matrix"], shaft["dir"])
+        for i in range(3):
+            self.assertAlmostEqual(tip[i], across[i], places=6)
 
 
 class ToonExtras(unittest.TestCase):

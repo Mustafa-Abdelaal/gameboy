@@ -70,6 +70,7 @@ var _floor_mark: MeshInstance3D  # the phase's floor sigil, or null
 var _queued_switch := false  # a queued clip took over last tick: tell the fade again this tick
 ## Set by the battle before setup(), for dust and similar bursts.
 var fx: EffectsPlayer
+var repeat_move: StringName  # the move now playing its repeat look (SkinData.repeat_move_anims), set by the battle
 ## When true (the game), `_process` runs this fighter's clock every frame. Tests turn it off
 ## before adding the view to the tree and call `tick()` by hand.
 var auto_tick := true
@@ -754,7 +755,7 @@ func _play_attack_clip(ultimate: bool, move_id: StringName, hit_index: int, move
 		_play_clip(mapped)
 		return mapped
 	if _anim != null and _skin != null and move_id != &"":
-		var own := _skin.move_clip(move_id, hit_index)
+		var own := _skin.move_clip(move_id, hit_index, move_id == repeat_move)
 		if own != &"" and _anim.has_animation(own):
 			_play_clip(own)
 			return own

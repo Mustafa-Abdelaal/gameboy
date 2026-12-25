@@ -19,6 +19,11 @@ The form is one fenced block that starts with ` ```form `. First these lines, al
 KIND TARGET SENTENCE FEEL REFERENCE MUST_READ_AS MUST_NOT WEAPON COLOUR`. `MUST_READ_AS` has at most 3
 points, split by `;`.
 
+One more line is optional: `REPEAT: yes` says this form is what a move looks like from its second use in a battle
+on (the full joke plays only the first time). `wire` then writes `<hero>_<kind>_repeat` timeline and effect schedule
+and fills `repeat_timelines` and `repeat_move_anims` in the skin, never the normal lines; the first use must already be
+wired. Sounds are per move, so both looks share them. `watch` cannot film a repeat.
+
 | Row | Fields, split by a vertical bar | Needed |
 |---|---|---|
 | `A` hero's body | frames, verb, lead, way, stance, lean, feet, speed, pose sentence, source clip | always |

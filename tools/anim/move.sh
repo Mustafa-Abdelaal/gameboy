@@ -8,6 +8,6 @@
 #   tools/anim/move.sh <id> show <hero>/<Clip>           (a picture of the clip on this hero; imports nothing)
 #   tools/anim/move.sh <id> reindex
 #   tools/anim/move.sh <id> wire|unwire pipeline/<id>/forms/<Name>.form.md [--dry-run]   (wire_move.py)
-#   tools/anim/move.sh <id> watch pipeline/<id>/forms/<Name>.form.md|basic|light|heavy        (watch_move.py)
+#   tools/anim/move.sh <id> watch pipeline/<id>/forms/<Name>.form.md|basic|light|heavy [--enemy <enemy id>]   (watch_move.py)
 case "${2:-}" in build) exec python3 "$(dirname "${BASH_SOURCE[0]}")/build_move.py" "$@" ;; wire | unwire) exec python3 "$(dirname "${BASH_SOURCE[0]}")/wire_move.py" "$@" ;; watch) exec python3 "$(dirname "${BASH_SOURCE[0]}")/watch_move.py" "$@" ;; esac
 exec python3 "$(dirname "${BASH_SOURCE[0]}")/move.py" "$@"

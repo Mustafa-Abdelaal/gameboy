@@ -28,6 +28,7 @@ display_name = "Flame Reaver"
 model_scene = ExtResource("m")
 model_scale = 0.5
 body_scale = 1.6
+front_depth = 0.55
 tint_model = false
 toon_preset = ExtResource("toon")
 phase_tints = Array[Color]([Color(1, 1, 1, 0), Color(0.7, 0.2, 1, 0.34)])

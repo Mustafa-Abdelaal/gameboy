@@ -215,11 +215,11 @@ func timeline_set(id: StringName = &"defaults") -> TimelineSet:
 
 ## The move timeline for `move` played by a unit with `skin`: the skin's own for that move id,
 ## else (for an enemy, its delivery's; then) the default for the move's archetype or kind, else null (the old attack path then runs).
-func timeline_for(skin: SkinData, move: MoveData, enemy := false) -> MoveTimeline:
+func timeline_for(skin: SkinData, move: MoveData, enemy := false, repeat := false) -> MoveTimeline:
 	if move == null:
 		return null
 	if skin != null:
-		var own := skin.timeline_for(move.id)
+		var own := skin.timeline_for(move.id, repeat)
 		if own != null:
 			return own
 	var defaults := timeline_set()

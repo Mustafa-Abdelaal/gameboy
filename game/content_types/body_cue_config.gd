@@ -20,6 +20,13 @@ const REACTIONS: Array[StringName] = [&"brace", &"light", &"heavy", &"launch", &
 @export var shadow_shrink_height: float
 ## ... which is this share of its normal size.
 @export var shadow_smallest: float
+@export_group("Body size")
+## Metres from a human fighter's centre to his front. What a skin's front_depth has above this is added to the
+## distance an attacker keeps from it.
+@export var human_front_depth: float
+## A target of size_class huge is not tossed: its path keeps only this share of its height (0 = stays on the floor),
+## it does not tumble, and a launch reaction plays as a heavy hit.
+@export var huge_lift_share: float
 @export_group("Speed")
 ## The slowest and the fastest world speed a speed cue may ask for (1 = normal), and its most frames.
 @export var speed_min: float
@@ -79,6 +86,8 @@ func validate() -> PackedStringArray:
 		out.append("body cues: shadow_shrink_height must be above 0, shadow_smallest above 0 and at most 1")
 	if speed_min <= 0.0 or speed_max < speed_min or speed_max_frames <= 0:
 		out.append("body cues: speed_min must be above 0, speed_max not below it, speed_max_frames above 0")
+	if human_front_depth <= 0.0 or huge_lift_share < 0.0 or huge_lift_share > 1.0:
+		out.append("body cues: human_front_depth must be above 0, huge_lift_share between 0 and 1")
 	for reaction in REACTIONS:
 		if reaction_moments.get(reaction, PackedStringArray()).is_empty():
 			out.append("body cues: reaction_moments has nothing for '%s'" % reaction)

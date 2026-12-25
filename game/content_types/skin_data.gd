@@ -18,6 +18,9 @@ extends Resource
 @export var model_scale: float = 0.0
 ## Size of the whole unit on the battlefield (model, pick area, name tag, number and effect heights). 1 = normal.
 @export var body_scale: float = 1.0
+## Metres from the body's centre to its front (torso and legs, idle pose, at its final size; not wings or weapons).
+## A hero running up stops that much further off than at a human (body_cues.tres human_front_depth). 0 = human.
+@export var front_depth: float = 0.0  # tune-ok
 ## Boss look per phase: index 0 is the opening, 1 the first BossPhase, and so on (the last repeats).
 ## The color's alpha is how strongly it tints the model. Empty = no tint.
 @export var phase_tints: Array[Color] = []
@@ -95,6 +98,11 @@ extends Resource
 ## Own move timelines (spec 07 job 3): move id -> MoveTimeline. A move not listed here gets the
 ## default for its kind and delivery (content/presentation/timelines/defaults.tres).
 @export var timelines: Dictionary = {}
+## What a move looks like from its second use in a battle on ("the joke only the first time"): move id ->
+## MoveTimeline, and move id -> Array of clip names like `move_anims`. Only for a move that has a normal entry;
+## a move not listed plays the same every time.
+@export var repeat_timelines: Dictionary = {}
+@export var repeat_move_anims: Dictionary = {}
 ## Optional spring-bone physics for a skirt or cape (built by the battle view when set).
 @export var skirt_physics: SkirtPhysicsData
 ## For `wear` cues: the names of the meshes that are the skin of the face (`soot`), and the bones of the hat, which turn
@@ -128,6 +136,11 @@ const MOMENTS: Array[StringName] = [
 	&"charge_start", &"charge_loop", &"phase_change",
 	&"brace", &"launch", &"knockdown", &"knockdown_loop", &"get_up",
 ]
+
+
+## How much deeper this body is in front than a human `human_front_depth` deep; 0 for human-sized ones.
+func front_extra(human_front_depth: float) -> float:
+	return maxf(front_depth - human_front_depth, 0.0) if front_depth > 0.0 else 0.0
 
 
 ## The clip this skin gives to `moment`, or an empty name when it has none.
@@ -233,19 +246,24 @@ func style_for(move_id: StringName) -> EffectStyle:
 	return (own as EffectStyle) if own != null else effect_style
 
 
-## The timeline for `move_id` of this skin, or null.
-func timeline_for(move_id: StringName) -> MoveTimeline:
-	var own = timelines.get(move_id)
+## The timeline for `move_id` of this skin, or null. `repeat` = the move was already used in this battle.
+func timeline_for(move_id: StringName, repeat := false) -> MoveTimeline:
+	var own = _entry(repeat_timelines, move_id) if repeat else null
 	if own == null:
-		own = timelines.get(String(move_id))
+		own = _entry(timelines, move_id)
 	return own as MoveTimeline
 
 
+static func _entry(table: Dictionary, move_id: StringName) -> Variant:
+	var out = table.get(move_id)
+	return out if out != null else table.get(String(move_id))
+
+
 ## The clip for hit `hit_index` of `move_id`, or an empty name when the skin has none for it.
-func move_clip(move_id: StringName, hit_index: int) -> StringName:
-	var clips = move_anims.get(move_id)
+func move_clip(move_id: StringName, hit_index: int, repeat := false) -> StringName:
+	var clips = _entry(repeat_move_anims, move_id) if repeat else null
 	if clips == null:
-		clips = move_anims.get(String(move_id))
+		clips = _entry(move_anims, move_id)
 	if not clips is Array or clips.is_empty():
 		return &""
 	return StringName(clips[mini(hit_index, clips.size() - 1)])

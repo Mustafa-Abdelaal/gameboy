@@ -41,7 +41,7 @@ move_anims = {
 skirt_physics = ExtResource("cloth")
 weapon_scene = ExtResource("w_weapon")
 weapon_offset = Vector3(-0.0006, 0.0235, 0.09)
-weapon_rotation_degrees = Vector3(2.3625, 2.4652, 92.4387)
+weapon_rotation_degrees = Vector3(-9.158, 135.023, 76.996)
 toon_preset = ExtResource("toon")
 timelines = {
 &"phainon_heavy": ExtResource("tl_heavy")

@@ -37,6 +37,7 @@ var _default_env: Environment
 var _taken_over := false  # a takeover hid the bars and the end of the move brings them back
 var _takeover: TakeoverStage  # the dark, spotlight and wipe of a hero's ultimate
 var _pace: UltimatePace  # short repeats, target slow motion and skip of a hero's ultimate
+var _move_uses := {}  # "unit key/move id" -> times used in this battle (SkinData.repeat_timelines)
 ## The one owner of the battle's light: blends presets (game/battle/lighting_director.gd).
 var lighting: LightingDirector
 var _default_sun_transform: Transform3D
@@ -137,8 +138,12 @@ var _valid_now: Array[Combatant] = []  # the units a bracket is drawn around
 var _rehearse_id: StringName = &""  # rehearsal mode (developer): the hero practising alone, else empty
 var _rehearse_last := ""  # the last move key pressed in rehearsal: basic, light, heavy or ultimate
 var _rehearse_pending := ""  # a move to play as soon as the fresh battle has started
+var _rehearse_enemy: StringName = &""  # rehearsal mode: the enemy to practise on, else the training dummy
+var _rehearse_repeat := false  # rehearsal mode: every use counts as a later one
 const REHEARSE_ARG := "--rehearse="
 const REHEARSE_MOVE_ARG := "--rehearse-move="
+const REHEARSE_ENEMY_ARG := "--rehearse-enemy="  # practise against this enemy instead of the dummy
+const REHEARSE_REPEAT_ARG := "--rehearse-repeat"  # play moves as from their second use in a battle (SkinData.repeat_timelines)
 const REHEARSE_CRIT_ARG := "--rehearse-crit"  # every hit of the practising hero that can crit does
 const REHEARSE_KEYS := {KEY_1: "basic", KEY_2: "light", KEY_3: "heavy", KEY_4: "ultimate"}
 const REHEARSE_KINDS := {"basic": MoveData.Kind.BASIC, "light": MoveData.Kind.LIGHT, "heavy": MoveData.Kind.HEAVY}
@@ -195,6 +200,10 @@ func _ready() -> void:
 			_rehearse_id = StringName(arg.trim_prefix(REHEARSE_ARG))
 		elif arg.begins_with(REHEARSE_MOVE_ARG):
 			_rehearse_pending = arg.trim_prefix(REHEARSE_MOVE_ARG)
+		elif arg.begins_with(REHEARSE_ENEMY_ARG):
+			_rehearse_enemy = StringName(arg.trim_prefix(REHEARSE_ENEMY_ARG))
+		elif arg == REHEARSE_REPEAT_ARG:
+			_rehearse_repeat = true
 	if _rehearse_id != &"" and Content.registry.character(_rehearse_id) == null:
 		push_warning("rehearsal: no hero '%s', using a normal battle" % _rehearse_id)
 		_rehearse_id = &""
@@ -516,11 +525,29 @@ func _rehearsal_sim() -> BattleSim:
 	var encounter := content.encounter(&"rehearsal")
 	if encounter != null:
 		enemies.assign(encounter.enemies)
+	if _rehearse_enemy != &"" and not enemies.is_empty():
+		enemies = [_practice_enemy(_rehearse_enemy, enemies[0])]
 	var seed_value := content.sandbox().rng_seed
 	var practice := BattleSim.new([content.character(_rehearse_id)], enemies, content.balance(), seed_value)
 	if REHEARSE_CRIT_ARG in OS.get_cmdline_user_args():
 		practice.party[0].crit_chance = 1.0
 	return practice
+
+
+## `id`'s looks and size with the dummy's hp, attack, speed and moves, so it never falls or really acts. A copy in
+## memory; an unknown id keeps the dummy.
+func _practice_enemy(id: StringName, dummy: EnemyData) -> EnemyData:
+	var real := Content.registry.enemy(id)
+	if real == null:
+		push_warning("rehearsal: no enemy '%s', using the training dummy" % id)
+		return dummy
+	var copy := real.duplicate() as EnemyData
+	copy.max_hp = dummy.max_hp
+	copy.attack = dummy.attack
+	copy.speed = dummy.speed
+	copy.moves = dummy.moves
+	copy.phases = [] as Array[BossPhase]
+	return copy
 
 
 ## Plays the start of the fresh battle, then the move that was asked for (if any).
@@ -770,6 +797,7 @@ func _cycle_target(step: int) -> void:
 ## Starts a new run from the current content (same seed unless play_again()).
 func restart() -> void:
 	_pace.forget()
+	_move_uses.clear()
 	var content := Content.registry
 	if RunSession.state == null and "--boss" in OS.get_cmdline_user_args():
 		_debug_jump_to_boss()
@@ -787,6 +815,21 @@ func restart() -> void:
 		fixed = _golden_encounter()
 	run = EndlessRun.new(content.endless(), content.balance(), content.upgrades(), _run_seed, fixed)
 	_start_wave()
+
+
+## True while the move `unit` used last is not its first use of `move` in this battle: it then plays the
+## skin's repeat look. The same answer from one ACTION_USED of the move to the next.
+func is_repeat(unit: Combatant, move: MoveData) -> bool:
+	return unit != null and move != null and _move_uses.get("%s/%s" % [unit.key, move.id], 0) > 1
+
+
+func _count_use(ev: BattleEvent) -> void:
+	if ev.move == null or ev.source == null:
+		return
+	var used := "%s/%s" % [ev.source.key, ev.move.id]
+	_move_uses[used] = _move_uses.get(used, 1 if _rehearse_repeat else 0) + 1
+	if views.has(ev.source.key):
+		views[ev.source.key].repeat_move = ev.move.id if is_repeat(ev.source, ev.move) else &""
 
 
 ## The fixed fight to play instead of endless (the golden battle): set by `--golden` or RunSetup.fixed_encounter.
@@ -1486,6 +1529,7 @@ func _present(ev: BattleEvent) -> void:
 			_show_banner("%s: %s" % [ev.source.display_name, ev.move.display_name])
 			_cur_move = ev.move
 			_cur_source = ev.source
+			_count_use(ev)  # before anything asks for this use's timeline or clip
 			_stage_action(ev)
 			var is_ult := ev.move != null and ev.move.kind == MoveData.Kind.ULTIMATE
 			FlashLimiter.keep_room(false)  # an earlier ultimate may have ended before its last hit

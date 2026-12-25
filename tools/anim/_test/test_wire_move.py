@@ -140,6 +140,30 @@ class Wire(unittest.TestCase):
             for text in (wm.read(path), shipped):
                 self.assertEqual(len(re.findall(r"^one_clip = true$", text, re.M)), 1, move)
 
+    def test_a_repeat_form_writes_only_the_repeat_files_and_lines_and_unwire_takes_only_them(self):
+        form = os.path.join(REPO, "pipeline/alice/forms/Alice_Heavy_BigBomb.form.md")
+        skin = wm.read(SKIN)
+        for name in ("repeat_timelines", "repeat_move_anims"):    # the repo's skin may be wired already
+            skin = wm.dict_set(skin, name, "alice_heavy", None)
+        wm.put(SKIN, skin)
+        self.wire(HEAVY)
+        for path in glob.glob(os.path.join(self.root, "content/presentation/*/alice_heavy_repeat.tres")):
+            os.remove(path)
+        before = snapshot(self.root)
+        self.wire(form)
+        skin = wm.read(SKIN)
+        self.assertEqual(wm.dict_get(skin, "repeat_move_anims", "alice_heavy"), '[&"custom/Alice_Heavy_BigBomb"]')
+        self.assertTrue(wm.dict_get(skin, "repeat_timelines", "alice_heavy"))
+        old = before[os.path.normpath(SKIN)].decode("utf-8")
+        for name in ("move_anims", "timelines", "move_swing_sounds", "move_hit_sounds"):
+            self.assertEqual(wm.dict_get(skin, name, "alice_heavy"), wm.dict_get(old, name, "alice_heavy"), name)
+        changed = {p.replace(os.sep, "/") for p, data in snapshot(self.root).items() if before.get(p) != data}
+        self.assertEqual(changed, {SKIN, "content/presentation/timelines/alice_heavy_repeat.tres",
+                                   "content/presentation/fx_schedules/alice_heavy_repeat.tres"})
+        self.assertIn('name = &"alice_heavy_repeat"', wm.read("content/presentation/timelines/alice_heavy_repeat.tres"))
+        self.wire(form, undo=True)
+        self.assertEqual(snapshot(self.root), before)
+
     def test_dry_run_changes_nothing(self):
         before = snapshot(self.root)
         for form in ALICE + EXAMPLES:
@@ -442,7 +466,7 @@ class Wire(unittest.TestCase):
 
     def test_warnings_say_what_the_skin_and_the_row_lack(self):
         wm.put(SKIN, re.sub(r"(?m)^(soot_meshes|hat_bones) = .*\n", "", wm.read(SKIN)))
-        self.assertIn("soot_meshes", self.wire(glob.glob(os.path.join(REPO, "pipeline/alice/forms/Alice_Heavy_*.form.md"))[0], dry=True))
+        self.assertIn("soot_meshes", self.wire(os.path.join(REPO, "pipeline/alice/forms/Alice_Heavy_TooMuchPowder.form.md"), dry=True))
         self.assertIn("write `on hero` behind the size", self.wire([f for f in EXAMPLES if "WhiteDemon" in f][0], dry=True))
 
     def test_face_and_props_once_the_game_knows_them(self):

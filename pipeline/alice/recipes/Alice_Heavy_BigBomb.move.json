@@ -1,0 +1,7 @@
+{"parts": [
+  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.03, "blend": 0.5},
+  {"clip": "Alice_Heavy_BigBomb_hand", "legs": "imported/HSR_Idle_HandOnHip", "blend": 0.6},
+  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.17, "blend": 0.2},
+  {"clip": "Alice_Heavy_BigBomb_hand2", "legs": "imported/HSR_Idle_HandOnHip", "blend": 0.567},
+  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.03}
+]}

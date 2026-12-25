@@ -94,6 +94,11 @@ def span(row):
     return int(a), int(b)
 
 
+def is_repeat(head):
+    """True for the form of a move's repeat look: what it plays from its second use in a battle on."""
+    return head.get("REPEAT", "").strip().lower() == "yes"
+
+
 class Table:
     """One line per form row. A row may get several answers; none may get nothing."""
 
@@ -317,6 +322,7 @@ def build(cid, moment, head, rows, old_text):
     table, notes, cues, entries, sounds = Table(rows), [], [], [], {}
     kinds, lim, kind = known_kinds(), limits(), head["KIND"]
     move = "%s_%s" % (cid, moment)
+    stem = move + ("_repeat" if is_repeat(head) else "")    # the name of this move's files
     first = int(rows["A"][0][0].split(">")[0])
     limbs = check_form.LIST["lead"]
     hits = sorted((int(c[0]), i, c) for i, c in enumerate(rows["C"]) if c[3] in ("hit", "give"))
@@ -542,7 +548,7 @@ def build(cid, moment, head, rows, old_text):
                          % (v[0], name, AT_HERO.search(" ".join(v[3:]))[0], v[1]))
     old = old_cues(old_text)
     if entries:
-        cue(at(first), "fx_schedule", 0, name=move)
+        cue(at(first), "fx_schedule", 0, name=stem)
 
     # camera
     seen = clock.at_view
@@ -729,18 +735,22 @@ def dict_set(text, name, move, value):
     return text[:block.start()] + new + text[block.end():]
 
 
-def skin_lines(text, move, moment, timeline, sounds):
-    """The skin with this move's timeline and sounds -> (text, {dict name: new value})"""
+def skin_lines(text, move, moment, timeline, sounds, clip=None):
+    """The skin with this move's timeline and sounds -> (text, {dict name: new value}).
+    clip: the form is the repeat look, so only repeat_timelines and repeat_move_anims are written."""
     res = "res://" + timeline
     have = re.search(r'^\[ext_resource [^\]]*path="%s"[^\]]* id="([^"]+)"\]' % re.escape(res), text, re.M)
-    ident = have[1] if have else "tl_%s" % moment
+    ident = have[1] if have else "tl_%s%s" % (moment, "_repeat" if clip else "")
     if not have:
         if re.search(r'\bid="%s"' % ident, text):
             ident = "tl_wire_%s" % moment
         last = list(re.finditer(r"^\[ext_resource .*\n", text, re.M))[-1]
         text = text[:last.end()] + '[ext_resource type="Resource" path="%s" id="%s"]\n' % (res, ident) + text[last.end():]
-    values = {"timelines": 'ExtResource("%s")' % ident}
-    values.update({k: v and '&"%s"' % v for k, v in sounds.items()})    # None: the skin has no line for it
+    if clip:    # the sounds are the move's, shared with its first use
+        values = {"repeat_timelines": 'ExtResource("%s")' % ident, "repeat_move_anims": '[&"%s"]' % clip}
+    else:
+        values = {"timelines": 'ExtResource("%s")' % ident}
+        values.update({k: v and '&"%s"' % v for k, v in sounds.items()})    # None: the skin has no line for it
     for name, value in values.items():
         text = dict_set(text, name, move, value)
     return text, values
@@ -783,9 +793,10 @@ def size_faults(rows):
     return out
 
 
-def save(cid, moment, files, skin, skin_text, values):
+def save(cid, moment, files, skin, skin_text, values, repeat=False):
     """Writes what differs, after keeping what was there before. -> the written paths"""
-    move, folder = "%s_%s" % (cid, moment), backup_dir(cid, moment)
+    own = moment + ("_repeat" if repeat else "")    # its own folder of kept files
+    move, folder = "%s_%s" % (cid, moment), backup_dir(cid, own)
     manifest = json.loads(read(folder + "/manifest.json")) if exists(folder + "/manifest.json") else {"files": {}, "skin": {}}
     before = json.dumps(manifest, sort_keys=True)
     written = []
@@ -797,7 +808,7 @@ def save(cid, moment, files, skin, skin_text, values):
                 if now is not None:
                     copy = folder + "/" + os.path.basename(os.path.dirname(path)) + "__" + os.path.basename(path)
                     if exists(copy) and read(copy) != now:      # unwire removes its own folder, so the older one goes outside it
-                        older = os.path.join(ROOT, "pipeline", cid, "work", "before_wire_older", moment)
+                        older = os.path.join(ROOT, "pipeline", cid, "work", "before_wire_older", own)
                         print("KEPT   the older copy of %s: %s" % (path, plan_move.keep_old(older, os.path.basename(copy), read(copy))))
                     put(copy, now)
                 manifest["files"][path] = {"existed": now is not None, "wrote": sha(text)}
@@ -827,10 +838,10 @@ def save(cid, moment, files, skin, skin_text, values):
     return written
 
 
-def unwire(cid, moment, dry=False):
-    move, folder = "%s_%s" % (cid, moment), backup_dir(cid, moment)
+def unwire(cid, moment, dry=False, repeat=False):
+    move, folder = "%s_%s" % (cid, moment), backup_dir(cid, moment + ("_repeat" if repeat else ""))
     if not exists(folder + "/manifest.json"):
-        return 1, ["FAIL  unwire %s: nothing was wired (no %s)." % (move, folder)]
+        return 1, ["FAIL  unwire %s%s: nothing was wired (no %s)." % (move, " (repeat)" if repeat else "", folder)]
     manifest = json.loads(read(folder + "/manifest.json"))
     skin = "content/skins/%s_default.tres" % cid
     out, text = [], read(skin)
@@ -855,14 +866,14 @@ def unwire(cid, moment, dry=False):
     return 0, out
 
 
-def old_hit_times(cid, move, name, skin_text):
+def old_hit_times(cid, move, name, skin_text, anims="move_anims"):
     """Hit times saved for a clip win over the form's. -> (the marks file, its text without the form's own clip,
     [other clips the skin plays for this move that have saved times])"""
     path = "content/clip_marks/%s.tres" % cid
     if not exists(path):
         return path, None, []
     text, own = read(path), "custom/" + name
-    played = re.findall(r'"([^"]+)"', dict_get(skin_text, "move_anims", move) or "")
+    played = re.findall(r'"([^"]+)"', dict_get(skin_text, anims, move) or "")
     other = [clip for clip in played if clip != own and '"%s":' % clip in text]
     block = re.search(r"^marks = \{\n(.*?)^\}", text, re.M | re.S)
     if block and '"%s":' % own in block[1]:
@@ -877,13 +888,13 @@ def preset_place(name):
     return int(found[1]) if found else 0
 
 
-def warnings(cid, moment, name, plan, skin_text=""):
+def warnings(cid, moment, name, plan, skin_text="", anims="move_anims"):
     keys = known_sounds()
     out = ["WARN  the sound %s (skin, %s) is not in content/audio/audio.tres: the game would play nothing. Report it." % (name, where)
            for where, name in sorted(plan["sounds"].items()) if name and name not in keys]
     out += ["WARN  the sound %s (N row) is not in content/audio/audio.tres: the game would play nothing." % c["name"]
             for c in plan["cues"] if c["kind"] == "sfx" and c.get("name") and c["name"] not in keys]
-    played = re.findall(r'"([^"]+)"', dict_get(skin_text, "move_anims", "%s_%s" % (cid, moment)) or "") if skin_text else []
+    played = re.findall(r'"([^"]+)"', dict_get(skin_text, anims, "%s_%s" % (cid, moment)) or "") if skin_text else []
     if played and "custom/" + name not in played:
         out.append("WARN  the game still plays %s for %s_%s, not the clip of this form. Fix: run keep, and put the line it prints into content/skins/%s_default.tres." % (", ".join(played), cid, moment, cid))
     for c in plan["cues"]:
@@ -921,16 +932,19 @@ def wire(cid, form, dry=False, undo=False):
     moment = "light" if kind == "followup" else kind
     move = "%s_%s" % (cid, moment)
     if undo:
-        return unwire(cid, moment, dry)
+        return unwire(cid, moment, dry, is_repeat(head))
     skin = "content/skins/%s_default.tres" % cid
-    timeline = "content/presentation/timelines/%s.tres" % move
-    schedule = "content/presentation/fx_schedules/%s.tres" % move
+    repeat = is_repeat(head)
+    stem = move + ("_repeat" if repeat else "")
+    anims = "repeat_move_anims" if repeat else "move_anims"
+    timeline = "content/presentation/timelines/%s.tres" % stem
+    schedule = "content/presentation/fx_schedules/%s.tres" % stem
     old_text = read(timeline) if exists(timeline) else ""
     ultimate = kind == "ultimate"
     plan = build(cid, moment, head, rows, old_text)
     out = [x for x in checked if x.startswith("WARN")]
     skin_text = read(skin) if exists(skin) else ""
-    marks, marks_text, old_clips = old_hit_times(cid, move, name, skin_text)
+    marks, marks_text, old_clips = old_hit_times(cid, move, name, skin_text, anims)
     written, refused = [], ""
     if ultimate:
         refused = "an ultimate is another skill's work. Nothing was written; WRITTEN below means what a normal timeline would hold."
@@ -940,25 +954,31 @@ def wire(cid, form, dry=False, undo=False):
         refused = "%s is a hand-built timeline with hits_in_turn or fit_clip. It is not replaced." % timeline
     elif not skin_text:
         refused = "no %s." % skin
+    elif repeat and not (dict_get(skin_text, "timelines", move) and dict_get(skin_text, "move_anims", move)):
+        refused = "this is a repeat look, and %s has no timeline and clip of its own for the first use. Wire that form first." % move
     elif old_clips:
         refused = ("the skin still plays %s for %s, and the hit times saved for it in %s would win over the form's. First put the lines "
                    "`keep` printed (custom/%s) into %s, then wire again." % (", ".join(old_clips), move, marks, name, skin))
     if not refused:
-        files = {timeline: timeline_text(move, plan, old_text)}
+        files = {timeline: timeline_text(stem, plan, old_text)}
         if marks_text is not None and marks_text != read(marks):
             files[marks] = marks_text
             plan["notes"].append("Hit times saved for custom/%s in %s are taken out: the form's own times count." % (name, marks))
         if plan["entries"]:
             files[schedule] = schedule_text(plan, read(schedule) if exists(schedule) else "")
-        new_skin, values = skin_lines(skin_text, move, moment, timeline, plan["sounds"])
+        new_skin, values = skin_lines(skin_text, move, moment, timeline, plan["sounds"], "custom/" + name if repeat else None)
+        for sound, value in plan["sounds"].items() if repeat else []:
+            was = dict_get(skin_text, sound, move)
+            if was != (value and '&"%s"' % value):
+                plan["notes"].append("The repeat plays the first use's %s (%s); this form asks for %s. Sounds are per move, so they are not changed." % (sound, was or "no line", value or "none"))
         for sound, value in values.items():
             was = dict_get(skin_text, sound, move)
-            if sound != "timelines" and was and was != value:
+            if not repeat and sound != "timelines" and was and was != value:
                 plan["notes"].append("Skin %s was %s, now %s." % (sound, was, value or "no line"))
         if dry:
             written = [p for p, t in files.items() if not exists(p) or read(p) != t] + ([skin] if new_skin != skin_text else [])
         else:
-            written = save(cid, moment, files, skin, new_skin, values)
+            written = save(cid, moment, files, skin, new_skin, values, repeat)
     out += plan["table"].lines()
     n = plan["table"].count()
     out.append("Rows: %d written, %d not needed, %d not in the game yet (%d in all)" % (n[WRITTEN], n[NOT_NEEDED], n[NOT_YET], sum(n.values())))
@@ -968,7 +988,7 @@ def wire(cid, form, dry=False, undo=False):
         out.append("Props the game cannot show yet: %s" % ", ".join(plan["props"]))
     first_time = refused and old_clips and dry
     out += [x if x.startswith("WARN") else "NOTE  " + x for x in plan["notes"]]
-    out += [x for x in warnings(cid, moment, name, plan, skin_text) if not (first_time and "the game still plays" in x)]
+    out += [x for x in warnings(cid, moment, name, plan, skin_text, anims) if not (first_time and "the game still plays" in x)]
     if first_time:
         out.append("NOTE  DRY RUN: normal before the first `build`: the skin still plays %s for %s. `build` puts custom/%s into the skin first, then it wires. Nothing to do." % (", ".join(old_clips), move, name))
         return 0, out

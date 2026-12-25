@@ -22,6 +22,9 @@ const MARKS: Array[StringName] = [&"there", &"release", &"hit", &"home"]
 @export var hides_tags := false
 ## On: camera_shot cues and turn shots wait until this move has run its keys (another move still replaces it).
 @export var holds_camera := false
+## On: with a target taller than CameraRig.tall_target_height every key stands further back from its look point, so
+## a side view keeps both fighters in (a run up to a giant).
+@export var fits_tall_targets := false
 ## The key frame each moment of MARKS falls on. A camera_move cue that says when they happen in its own move
 ## (its `path`: "release 14", "hit 21") gets the keys stretched to fit, see `timed`. Empty = fixed times.
 @export var marks: Dictionary[StringName, int] = {}

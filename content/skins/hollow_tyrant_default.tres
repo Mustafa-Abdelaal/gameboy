@@ -14,6 +14,7 @@ placeholder_color = Color(0.15, 0.2, 0.15, 1)
 model_scene = ExtResource("mdl")
 model_scale = 1.0
 body_scale = 1.5
+front_depth = 1.4
 phase_tints = Array[Color]([Color(1, 1, 1, 0), Color(0.2, 0.55, 1, 0.14), Color(1, 0.15, 0.15, 0.2)])
 phase_glow = Array[float]([0.0, 2.5, 5.0])
 tint_model = false

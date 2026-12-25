@@ -231,7 +231,8 @@ func timeline_for(ev: BattleEvent) -> MoveTimeline:
 	if ev.move.kind == MoveData.Kind.ULTIMATE and not ev.source.is_party() \
 			and (ev.source.skin == null or ev.source.skin.timeline_for(ev.move.id) == null):
 		return null
-	return Content.registry.timeline_for(ev.source.skin, ev.move, not ev.source.is_party())
+	var repeat: bool = _b.has_method(&"is_repeat") and _b.is_repeat(ev.source, ev.move)
+	return Content.registry.timeline_for(ev.source.skin, ev.move, not ev.source.is_party(), repeat)
 
 
 ## True when the move's own schedule has ready-made effects (`move.sh wire`): its hit effect is then in there,
@@ -614,7 +615,8 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			_start_schedule(cue, ev, actor, target)  # not awaited: the timeline goes on beside it
 		&"path":
 			for body in _bodies(cue, ev, idx, actor, target):
-				_send_along(cue, body, _way_to_other(body, ev, actor, target), body == actor and ev.source.is_party())  # not awaited either
+				_send_along(cue, body, _way_to_other(body, ev, actor, target), body == actor and ev.source.is_party(),
+						_front_extra(target) if body == actor else 0.0, body != actor and _is_huge(body))  # not awaited either
 		&"hide", &"show":
 			if cue.kind == &"show" or not _hurried():  # a show is never dropped
 				for body in _bodies(cue, ev, idx, actor, target):
@@ -705,7 +707,7 @@ func _way_to_other(body: CombatantView, ev: BattleEvent, actor: CombatantView, t
 
 ## Moves one body along the cue's points. The move is not over before the body is home (`_drain_hits` waits),
 ## unless another path took it over. A hero's own path with a `for` line is fitted to the real distance (`toward`).
-func _send_along(cue: TimelineCue, body: CombatantView, toward: Vector3, own_hero: bool) -> void:
+func _send_along(cue: TimelineCue, body: CombatantView, toward: Vector3, own_hero: bool, other_extra := 0.0, heavy_body := false) -> void:
 	if _hurried():
 		return
 	var path := BodyPath.parse(cue.path)
@@ -713,7 +715,9 @@ func _send_along(cue: TimelineCue, body: CombatantView, toward: Vector3, own_her
 		_warn_once("path %s" % "/".join(cue.path), "path cue skipped: %s" % path.problems[0])
 		return
 	if own_hero:
-		path = path.fitted(Vector2(toward.x, toward.z).length())
+		path = path.fitted(Vector2(toward.x, toward.z).length(), other_extra)
+	if heavy_body and _b.config.body_cues != null:
+		path = path.lifted(_b.config.body_cues.huge_lift_share)
 	var gen := _gen
 	var id := body.follow_path(path, toward, _tl.fps)
 	_b._pending_hits += 1
@@ -721,6 +725,19 @@ func _send_along(cue: TimelineCue, body: CombatantView, toward: Vector3, own_her
 		await get_tree().process_frame
 	if gen == _b._generation:
 		_b._pending_hits -= 1
+
+
+## True for a fighter of size_class huge.
+func _is_huge(body: CombatantView) -> bool:
+	var unit: Combatant = _b._units_by_key.get(body.key)
+	return unit != null and unit.size_class == &"huge"
+
+
+## The metres an attacker stays further off `body` than off a human (SkinData.front_depth).
+func _front_extra(body: CombatantView) -> float:
+	if body == null or body._skin == null or _b.config.body_cues == null:
+		return 0.0
+	return body._skin.front_extra(_b.config.body_cues.human_front_depth)
 
 
 ## How one body takes the blow. A reaction that is already held also gets its get_up after a skip.
@@ -731,9 +748,15 @@ func _react(cue: TimelineCue, body: CombatantView, toward: Vector3) -> void:
 	if data == null or not data.reaction_moments.has(cue.name):
 		_warn_once("react %s" % cue.name, "react cue: unknown reaction '%s', skipped" % cue.name)
 		return
-	var again := body.is_reaction_held() and cue.name in [&"light", &"heavy"]  # in the air: the launch clip once more
-	var played := body.play_reaction(cue.name, toward)
-	var wanted := StringName(data.reaction_moments[cue.name][0])
+	var reaction := cue.name
+	if _is_huge(body):  # too heavy to be tossed: no launch, and so nothing to get up from
+		if reaction == &"launch":
+			reaction = &"heavy"
+		elif reaction == &"get_up" and not body.is_reaction_held():
+			return
+	var again := body.is_reaction_held() and reaction in [&"light", &"heavy"]  # in the air: the launch clip once more
+	var played := body.play_reaction(reaction, toward)
+	var wanted := StringName(data.reaction_moments[reaction][0])
 	if played != wanted and not again and body.has_clips():
 		_warn_once("react %s %s" % [cue.name, body.holder_id()], "react cue: %s has no '%s' clip, plays %s instead. Its skin can name one under moments" % [
 				body.holder_id(), wanted, "'%s'" % played if played != &"" else "its plain hit or idle clip"])
@@ -1230,7 +1253,8 @@ func _travel(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, 
 		left = seconds(-cue.frame, _tl.fps)
 	var duration := maxf(left if not is_inf(left) else 0.0, MIN_TRAVEL)
 	_b._lunging = actor  # so a move that never reaches its return cue is still walked home
-	await actor.move_to(actor.home_position.lerp(target.home_position, fraction), duration, cue.name).finished
+	var spot := actor.home_position.lerp(target.home_position, fraction)
+	await actor.move_to(spot.move_toward(actor.home_position, _front_extra(target)), duration, cue.name).finished
 
 
 ## Walk home over the length of the "return" beat, then take the banner down.

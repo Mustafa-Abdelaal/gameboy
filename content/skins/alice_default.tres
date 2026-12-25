@@ -12,6 +12,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/alice_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/alice_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/alice_ultimate_takeover.tres" id="ult_takeover"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/alice_heavy_repeat.tres" id="tl_heavy_repeat"]
 
 [resource]
 script = ExtResource("script")
@@ -66,3 +67,9 @@ ultimate_takeover = ExtResource("ult_takeover")
 hurt_sound = &"alice_vo_hurt"
 hurt_heavy_sound = &"alice_vo_hurt_heavy"
 defeat_sound = &"alice_vo_die"
+repeat_timelines = {
+&"alice_heavy": ExtResource("tl_heavy_repeat")
+}
+repeat_move_anims = {
+&"alice_heavy": [&"custom/Alice_Heavy_BigBomb"]
+}

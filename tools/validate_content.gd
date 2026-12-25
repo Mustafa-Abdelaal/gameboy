@@ -88,7 +88,14 @@ static func skin_cue_problems(skins: Array, faces: Array, owners: Dictionary, pr
 		for expressions: FaceExpressions in faces:
 			face = expressions.set_for(skin.id) if face == null else face
 		var noted := {}
-		for timeline in skin.timelines.values():
+		for pair: Array in [["repeat_timelines", skin.repeat_timelines, skin.timelines], ["repeat_move_anims", skin.repeat_move_anims, skin.move_anims]]:
+			for key in pair[1]:
+				if not pair[2].has(key):
+					out.append("skin %s: %s[%s] has no normal entry: a repeat look needs the first one" % [skin.id, pair[0], key])
+		for key in skin.repeat_timelines:
+			if not skin.repeat_timelines[key] is MoveTimeline:
+				out.append("skin %s: repeat_timelines[%s] is not a MoveTimeline" % [skin.id, key])
+		for timeline in skin.timelines.values() + skin.repeat_timelines.values():
 			for cue: TimelineCue in (timeline as MoveTimeline).cues if timeline is MoveTimeline else []:
 				if cue == null or cue.name.is_empty():
 					continue
@@ -110,6 +117,21 @@ static func skin_cue_problems(skins: Array, faces: Array, owners: Dictionary, pr
 						for problem in StageSet.problems_of(load(file), SetPath.parse(cue.path)):
 							out.append("%s: the set '%s' cannot play: %s" % [where, cue.name, problem])
 		ContentValidator.warnings.append_array(PackedStringArray(noted.keys()))
+	return out
+
+
+## Problems with `repeat_move_anims`: an entry without clips, and a clip `has_clip` says the model lacks.
+## `has_clip` as in SkinData.moment_problems().
+static func repeat_clip_problems(skin: SkinData, has_clip := Callable()) -> Array[String]:
+	var out: Array[String] = []
+	for key in skin.repeat_move_anims:
+		var clips = skin.repeat_move_anims[key]
+		if not clips is Array or clips.is_empty():
+			out.append("skin %s: repeat_move_anims[%s] names no clip" % [skin.id, key])
+			continue
+		for clip in clips:
+			if has_clip.is_valid() and not has_clip.call(StringName(clip)):
+				out.append("skin %s: repeat_move_anims[%s]: the model has no clip '%s'" % [skin.id, key, clip])
 	return out
 
 
@@ -146,6 +168,8 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 				out.append("skin %s: weapon_shown_in has unknown move kind %d" % [skin.id, kind])
 		if skin.model_scale < 0.0:
 			out.append("skin %s: model_scale is negative" % skin.id)
+		if skin.front_depth < 0.0:
+			out.append("skin %s: front_depth is negative (metres from centre to front, 0 = human)" % skin.id)
 		if skin.skirt_physics != null:
 			for p in skin.skirt_physics.validate():
 				out.append("skin %s: %s" % [skin.id, p])
@@ -180,7 +204,7 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 			out.append_array(_toon_skin_problems(skin))
 		var timeline_clips := _timeline_clips(skin)
 		if not skin.moments.is_empty() or not skin.recover_clips.is_empty() or not skin.clip_cameras.is_empty() \
-				or not skin.clip_ends.is_empty() or not timeline_clips.is_empty():
+				or not skin.clip_ends.is_empty() or not timeline_clips.is_empty() or not skin.repeat_move_anims.is_empty():
 			var clips := _model_clips(skin)
 			var has_clip := (func(clip: StringName) -> bool: return clips.has(clip)) if skin.model_scene != null else Callable()
 			for p in skin.moment_problems(has_clip) + skin.recover_problems(has_clip) + skin.clip_camera_problems(has_clip) \
@@ -190,6 +214,8 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 				for clip in timeline_clips:
 					if not has_clip.call(clip):
 						out.append("skin %s: a timeline clip cue names %s, which the model does not have" % [skin.id, clip])
+			for p in repeat_clip_problems(skin, has_clip):
+				out.append(p)
 		for key in skin.move_effect_styles:
 			if not skin.move_effect_styles[key] is EffectStyle:
 				out.append("skin %s: move_effect_styles[%s] is not an EffectStyle" % [skin.id, key])
@@ -329,8 +355,8 @@ func _fit_exempt_problems(lim: FitLimits, profiles: Array) -> Array[String]:
 ## The clips the `clip` cues of the skin's own timelines play.
 func _timeline_clips(skin: SkinData) -> Array[StringName]:
 	var out: Array[StringName] = []
-	for key in skin.timelines:
-		var timeline := skin.timelines[key] as MoveTimeline
+	for value in skin.timelines.values() + skin.repeat_timelines.values():
+		var timeline := value as MoveTimeline
 		if timeline == null:
 			continue
 		for cue in timeline.cues:

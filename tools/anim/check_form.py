@@ -174,6 +174,7 @@ def check(text, search=False, path=None):
     for h in HEAD:
         if not draft and not head.get(h): bad(f'{h} is empty')
     if not draft and head.get('KIND') not in KIND: bad('KIND must be one of ' + ' '.join(KIND))
+    if head.get('REPEAT', 'yes').lower() != 'yes': bad('REPEAT is left out, or it is: REPEAT: yes')
     span = lambda r: tuple(int(x) for x in r[0].split('>'))
     for who, verbs, col in (('A', VERB, None), ('E', FOE, None)):
         last = None

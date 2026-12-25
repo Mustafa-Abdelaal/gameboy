@@ -1,0 +1,23 @@
+{
+ "about": "written by tools/anim/move.sh build: sums it corrected by itself; the form stays as it was written",
+ "moment": "",
+ "parts": [
+  {
+   "clip": "imported/Ani_Skill02",
+   "key": "speed",
+   "new": 1.3,
+   "old": 1.95,
+   "part": 6,
+   "why": "beat pounce -27>-7: part 6 (pounce -27>-7, imported/Ani_Skill02) plays at speed 1.95, faster than the body can look real"
+  },
+  {
+   "clip": "imported/Ani_Skill02",
+   "key": "to",
+   "new": 1.484,
+   "old": 1.69,
+   "part": 6,
+   "why": "beat pounce -27>-7: part 6 (pounce -27>-7, imported/Ani_Skill02) plays at speed 1.95, faster than the body can look real"
+  }
+ ],
+ "rows": []
+}

@@ -606,6 +606,9 @@ class Build:
         path, clip = "content/skins/%s_default.tres" % self.cid, "custom/" + self.name
         if not wm.exists(path):
             raise halt("skin", "there is no " + path, "stop and report this line")
+        if wm.is_repeat(self.head):    # move_anims is the first use's; `wire` writes repeat_move_anims
+            self.tell("SKIP", "skin", "a repeat look: wire puts %s into the skin" % clip)
+            return
         old = wm.read(path)
         new = skin_with(old, self.cid, self.moment, clip)
         if new == old:
@@ -705,9 +708,12 @@ class Build:
     def wired(self):
         """The texts `wire` and `skin` write"""
         slot = "%s_%s" % (self.cid, self.moment)
+        repeat = wm.is_repeat(self.head)
         skin = self.read("content/skins/%s_default.tres" % self.cid)
-        own = [wm.dict_get(skin, d, slot) or "" for d in ("move_anims", "timelines", "move_swing_sounds", "move_hit_sounds")]
-        return own + [self.read("content/presentation/%s/%s.tres" % (d, slot)) for d in ("timelines", "fx_schedules")] + [self.read("content/clip_marks/%s.tres" % self.cid)]
+        dicts = ("repeat_move_anims", "repeat_timelines") if repeat else ("move_anims", "timelines")
+        own = [wm.dict_get(skin, d, slot) or "" for d in dicts + ("move_swing_sounds", "move_hit_sounds")]
+        stem = slot + ("_repeat" if repeat else "")
+        return own + [self.read("content/presentation/%s/%s.tres" % (d, stem)) for d in ("timelines", "fx_schedules")] + [self.read("content/clip_marks/%s.tres" % self.cid)]
 
     def do_validate(self):
         mark = sha(self.read("content/skins/%s_default.tres" % self.cid), *self.wired())
@@ -730,6 +736,9 @@ class Build:
         return p.returncode
 
     def do_watch(self):
+        if wm.is_repeat(self.head):    # the film shows a move's first use
+            self.tell("SKIP", "watch", "a repeat look cannot be filmed yet: the film would show the first use")
+            return
         mark = sha(self.text + self.auto(), self.mark, *self.wired())
         if self.skip("watch", mark):
             return

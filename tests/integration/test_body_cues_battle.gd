@@ -433,3 +433,39 @@ func test_a_restart_after_a_kill_in_the_middle_leaves_nothing_behind(timeout := 
 		await get_tree().process_frame
 	assert_array(battle._late_kills).is_empty()
 	_check_settled(battle)
+
+
+## A move with a repeat look plays it from its second use in a battle on; a restart starts over, and a move
+## without one plays the same every time.
+func test_a_repeat_look_plays_from_the_second_use_until_a_restart(timeout := 600000) -> void:
+	var battle := _battle("heavy", [])
+	var move := _move(battle, "heavy")
+	var first: MoveTimeline = _skin.timelines[move.id]
+	var again := first.duplicate(true) as MoveTimeline
+	var skin := _skin  # the clean-up runs after _skin is let go
+	var kept := skin.repeat_timelines
+	_undo.append(func() -> void: skin.repeat_timelines = kept)
+	_skin.repeat_timelines = {move.id: again}
+	for expected: MoveTimeline in [first, again, again]:
+		battle.sim.skill_points = 3
+		battle.sim.enemies[0].hp = battle.sim.enemies[0].max_hp
+		var over := _fire(battle)
+		await _until(func() -> bool: return battle._cues.active != null)
+		assert_object(battle._cues.active).is_same(expected)
+		assert_bool(await _is_over(over)).is_true()
+		assert_object(battle._cues.timeline_for(battle._cues.action())).is_same(expected)
+		battle._cues.clear()
+	battle.restart()
+	for i in 5:
+		await get_tree().process_frame
+	var fresh := _fire(battle)
+	await _until(func() -> bool: return battle._cues.active != null)
+	assert_object(battle._cues.active).is_same(first)
+	assert_bool(await _is_over(fresh)).is_true()
+	_skin.repeat_timelines = {}
+	battle.sim.skill_points = 3
+	battle.sim.enemies[0].hp = battle.sim.enemies[0].max_hp
+	var plain := _fire(battle)
+	await _until(func() -> bool: return battle._cues.active != null)
+	assert_object(battle._cues.active).is_same(first)
+	assert_bool(await _is_over(plain)).is_true()

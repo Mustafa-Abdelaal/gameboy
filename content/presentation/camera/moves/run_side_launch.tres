@@ -62,6 +62,7 @@ size_from = 1
 [resource]
 script = ExtResource("1")
 fps = 30
+fits_tall_targets = true
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2")])
 marks = Dictionary[StringName, int]({
 &"there": 10,

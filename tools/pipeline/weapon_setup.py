@@ -10,7 +10,8 @@ colour picture, write the weapon scene (with a Muzzle at the tip), measure where
 (tools/pipeline/weapon_fist.gd, from the finger bones), turn the weapon's long axis along the fist's axis and put its
 grip in the middle of the fist (the skin's weapon_offset and weapon_rotation_degrees, in the hand bone's own space),
 then draw two sheets (idle, and the basic strike) in pipeline/<id>/work/sheets/ for the owner to look at.
-The sign of the axis (tip forward or backward) is a first guess: the sheet is where it gets judged.
+The tip comes out at the thumb side of the fist, as with any normal hold (Phainon had it at the little finger until
+2026-12-25: backwards in every attack). A hero who holds it the other way: hsr.weapon_flip in the manifest.
 Numbers (bone names, pose time, grip length) are in content/clip_marks/hsr_guess_limits.tres.
 Prints WEAPON_RESULT {json} as its last line. The pure math (axis, rotation, Euler angles) is tested in test_hsr.py.
 """
@@ -151,20 +152,15 @@ def hero_shaft(id_, bounds, lim):
                     lim["weapon_end_fraction"], bool(hsr.get("weapon_flip", False)))
 
 
-def placement(fist_center, across, axes_in_skeleton, shaft, forward=(0.0, 0.0, 1.0)):
+def placement(fist_center, across, shaft):
     """The weapon's offset and rotation (degrees, Godot YXZ) in the hand bone's space.
 
-    across: the fist's axis (little finger to index finger) in the hand's space. axes_in_skeleton: the hand's X, Y and Z
-    axes written in the skeleton's space (rows). The tip points the way that is more `forward` in the skeleton.
-    Returns {"offset": [x, y, z], "rotation": [x, y, z], "tip_sign": +1 or -1, "matrix": rows}."""
-    across = vnorm(across)
-    across_in_skeleton = [sum(across[i] * axes_in_skeleton[i][k] for i in range(3)) for k in range(3)]
-    sign = 1.0 if vdot(across_in_skeleton, forward) >= 0 else -1.0
-    target = [sign * x for x in across]
-    r = rotation_between(shaft["dir"], target)
+    across: the fist's axis (little finger to index finger) in the hand's space. The tip points along it: out at the thumb.
+    Returns {"offset": [x, y, z], "rotation": [x, y, z], "matrix": rows}."""
+    r = rotation_between(shaft["dir"], vnorm(across))
     gp = mat_vec(r, shaft["grip"])
     offset = [fist_center[i] - gp[i] for i in range(3)]
-    return {"offset": offset, "rotation": euler_yxz_degrees(r), "tip_sign": sign, "matrix": r}
+    return {"offset": offset, "rotation": euler_yxz_degrees(r), "matrix": r}
 
 
 def vec_text(v):
@@ -283,11 +279,11 @@ def build(id_, mesh, lim, say=print):
     open(os.path.join(ROOT, scene_rel), "w").write(scene_text(id_, "res://" + glb_rel, shaft["tip"]))
     code, out = run(["tools/godot.sh", "headless", "--import"], "%s/logs/weapon_import.log" % work)
     fist = measure_fist(id_, lim, "%s/logs/weapon_fist.log" % work)
-    p = placement(fist["center"], fist["across"], fist["hand_axes_in_skeleton"], shaft)
+    p = placement(fist["center"], fist["across"], shaft)
     skin = write_skin(id_, "res://" + scene_rel, p["offset"], p["rotation"])
     sheets = draw_sheets(id_, lim, p["offset"], p["rotation"])
     return {"scene": scene_rel, "glb": glb_rel, "skin": skin, "offset": p["offset"], "rotation": p["rotation"],
-            "tip_sign": p["tip_sign"], "length_m": round(shaft["length"], 3), "axis": "xyz"[shaft["axis"]],
+            "length_m": round(shaft["length"], 3), "axis": "xyz"[shaft["axis"]],
             "grip": shaft["grip"], "fist_center": fist["center"], "sheets": sheets}
 
 
@@ -313,9 +309,9 @@ def main(argv):
     bounds = glb_bounds(os.path.join(ROOT, glb_rel))
     shaft = hero_shaft(id_, bounds, lim)
     fist = measure_fist(id_, lim, "pipeline/%s/work/logs/weapon_fist.log" % id_)
-    p = placement(fist["center"], fist["across"], fist["hand_axes_in_skeleton"], shaft)
+    p = placement(fist["center"], fist["across"], shaft)
     write_skin(id_, "res://assets/weapons/%s_weapon/%s_weapon.tscn" % (id_, id_), p["offset"], p["rotation"])
-    print("WEAPON_RESULT " + json.dumps({"offset": p["offset"], "rotation": p["rotation"], "tip_sign": p["tip_sign"]}))
+    print("WEAPON_RESULT " + json.dumps({"offset": p["offset"], "rotation": p["rotation"]}))
     return 0
 
 

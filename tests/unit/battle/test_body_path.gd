@@ -125,6 +125,31 @@ func test_a_path_is_fitted_to_the_real_distance() -> void:
 	assert_float(path.points[1].z).is_equal(10.0)  # the path itself stays as written
 
 
+func test_a_deep_body_is_kept_further_off_on_both_sides() -> void:
+	var path := BodyPath.parse(PackedStringArray(["for 11.5", "10 toward 10 up 0.5", "20 toward 13.5 cut", "40 home"]))
+	var fitted := path.fitted(9.4, 0.8)
+	assert_vector(fitted.at(10.0, Vector3.ZERO)).is_equal_approx(Vector3(0, 0.5, 9.4 - 1.5 - 0.8), Vector3.ONE * CLOSE)
+	assert_vector(fitted.at(20.0, Vector3.ZERO)).is_equal_approx(Vector3(0, 0, 9.4 + 2.0 + 0.8), Vector3.ONE * CLOSE)
+	assert_vector(fitted.at(40.0, Vector3.ZERO)).is_equal(Vector3.ZERO)
+
+
+func test_a_heavy_body_path_is_lowered_and_does_not_tumble() -> void:
+	var path := BodyPath.parse(PackedStringArray(["6 up 2 away 1 spin 1", "20 home"]))
+	var low := path.lifted(0.1)
+	assert_vector(low.at(6.0, Vector3.ZERO)).is_equal_approx(Vector3(0, 0.2, -1), Vector3.ONE * CLOSE)
+	assert_float(low.spin_at(6.0)).is_equal(0.0)
+	assert_float(path.points[0].y).is_equal(2.0)
+
+
+func test_only_a_skin_deeper_than_a_human_has_extra_depth() -> void:
+	var skin := SkinData.new()
+	assert_float(skin.front_extra(0.3)).is_equal(0.0)
+	skin.front_depth = 0.2
+	assert_float(skin.front_extra(0.3)).is_equal(0.0)
+	skin.front_depth = 1.0
+	assert_float(skin.front_extra(0.3)).is_equal_approx(0.7, CLOSE)
+
+
 func test_a_path_without_a_for_line_is_not_fitted() -> void:
 	var path := BodyPath.parse(PackedStringArray(["10 toward 10", "40 home"]))
 	assert_object(path.fitted(15.7)).is_same(path)

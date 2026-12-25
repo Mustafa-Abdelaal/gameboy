@@ -221,6 +221,38 @@ func test_lookup_uses_the_default_for_the_archetype_and_a_skin_override_wins() -
 	assert_object(Content.registry.timeline_for(skin, move)).is_same(own)
 
 
+func test_a_repeat_look_is_used_from_the_second_use_on_and_falls_back_to_the_normal_one() -> void:
+	var skin := SkinData.new()
+	var first := _timeline()
+	var again := _timeline()
+	skin.timelines = {&"m": first, &"plain": first}
+	skin.repeat_timelines = {&"m": again}
+	skin.move_anims = {&"m": [&"full"], &"plain": [&"full"]}
+	skin.repeat_move_anims = {&"m": [&"short"]}
+	assert_object(skin.timeline_for(&"m")).is_same(first)
+	assert_object(skin.timeline_for(&"m", true)).is_same(again)
+	assert_object(skin.timeline_for(&"plain", true)).is_same(first)
+	assert_str(String(skin.move_clip(&"m", 0))).is_equal("full")
+	assert_str(String(skin.move_clip(&"m", 0, true))).is_equal("short")
+	assert_str(String(skin.move_clip(&"plain", 0, true))).is_equal("full")
+
+
+func test_a_repeat_entry_needs_a_normal_one_and_clips_the_model_has() -> void:
+	var checks := load("res://tools/validate_content.gd")
+	var skin := SkinData.new()
+	skin.id = &"s"
+	skin.repeat_timelines = {&"m": _timeline()}
+	skin.repeat_move_anims = {&"m": [&"short"]}
+	var problems: Array = checks.skin_cue_problems([skin], [], {})
+	assert_array(problems).has_size(2)
+	assert_str("\n".join(problems)).contains("has no normal entry")
+	skin.timelines = {&"m": _timeline()}
+	skin.move_anims = {&"m": [&"full"]}
+	assert_array(checks.skin_cue_problems([skin], [], {})).is_empty()
+	var has_clip := func(clip: StringName) -> bool: return clip == &"full"
+	assert_str("\n".join(checks.repeat_clip_problems(skin, has_clip))).contains("no clip 'short'")
+
+
 func test_the_shipped_light_heavy_and_ranged_archetypes_have_their_own_timelines() -> void:
 	var cases := [
 		[MoveData.Kind.BASIC, MoveData.Delivery.MELEE, "basic_melee"],

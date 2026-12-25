@@ -79,6 +79,7 @@ var _move_done := false
 var _move_actor: Combatant
 var _move_action: BattleEvent
 var _move_focus: Combatant
+var _move_pull := 1.0  # how much further back the move's keys stand (a tall target)
 var _move_facing := Vector3.RIGHT
 ## The shot asked for while a holds_camera move was running (empty = none); the latest one wins.
 var _waiting := Callable()
@@ -720,6 +721,10 @@ func play_move(move: CameraMove, actor: Combatant, action: BattleEvent = null, f
 	_move_actor = actor
 	_move_action = action
 	_move_focus = focus_unit
+	_move_pull = 1.0
+	if move.fits_tall_targets:
+		var framed := focus_unit if focus_unit != null or action == null or action.targets.is_empty() else action.targets[0]
+		_move_pull = rig.tall_pull(body_heights.get(framed.key, 0.0)) if framed != null else 1.0
 	_move_facing = _facing(actor)
 	var poses: Array[CameraPose] = []
 	var pivots: Array[Vector3] = []
@@ -768,6 +773,8 @@ func _resolve_key(key: CameraKey, i: int) -> void:
 		look_point = _followed_point(key.follow, key.look_at, look_point)
 		anchor_point = _followed_point(key.follow, key.anchor, anchor_point)
 	_move_poses[i] = key.pose_for(anchor_point, look_point, key_facing, size)
+	if _move_pull > 1.0:  # a tall target: further back along the same line, so the picture stays composed
+		_move_poses[i].position = _move_poses[i].look + (_move_poses[i].position - _move_poses[i].look) * _move_pull
 	if key.follow_look_only:  # the camera keeps its place and only turns
 		var aim := _followed_point(key.follow, key.look_at, look_point) + Vector3.UP * key.look_height * size
 		_move_poses[i].look = CameraKey.placed(_move_poses[i].position, aim, key.screen_place, key.fov)

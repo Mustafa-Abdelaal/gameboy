@@ -298,11 +298,12 @@ def battle_camera(cid, name, where):
     if not rows or kind not in ("basic", "light", "heavy"):
         return [], None
     slot = "%s_%s" % (cid, kind)
-    skin, timeline = "content/skins/%s_default.tres" % cid, "content/presentation/timelines/%s.tres" % slot
+    repeat = wire_move.is_repeat(head)
+    skin, timeline = "content/skins/%s_default.tres" % cid, "content/presentation/timelines/%s%s.tres" % (slot, "_repeat" if repeat else "")
     cues = []
     if os.path.isfile(os.path.join(ROOT, timeline)) and os.path.isfile(os.path.join(ROOT, skin)):
         cues = wire_move.old_cues(wire_move.read(timeline))
-        if "custom/%s\"" % name not in (wire_move.dict_get(wire_move.read(skin), "move_anims", slot) or ""):
+        if "custom/%s\"" % name not in (wire_move.dict_get(wire_move.read(skin), "repeat_move_anims" if repeat else "move_anims", slot) or ""):
             cues = [c for c in cues if c["kind"] == '&"travel"']    # another clip plays there now; `wire` keeps its run to the enemy
     wired = next((c for c in cues if c["kind"] == '&"camera_move"'), None)
     if wired:
@@ -812,6 +813,10 @@ def do_keep(cid, name, work):
     moment = lint_recipe.ALIASES.get(s["moment"], s["moment"])
     if moment == "buff" or form_kind(cid, name) == "buff":
         print("Saved in %s. The game has no slot for a buff on an ally yet. Change NOTHING in content/skins: %s_light stays as it is." % (into, cid))
+        return 0
+    if os.path.isfile(os.path.join(ROOT, "pipeline", cid, "forms", name + ".form.md")) and wire_move.is_repeat(load_form(cid, name)[0] or {}):
+        print("Saved in %s. It is a repeat look: change NOTHING in content/skins by hand, run wire on its form." % into)
+        print("\n".join(hit_note(cid, name)))
         return 0
     print("Saved in %s. To make the game play it, edit content/skins/%s_default.tres (change only these lines):" % (into, cid))
     if moment in ("basic", "light", "heavy", "ultimate"):

@@ -14,6 +14,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/saber_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/camera/tracks/saber_ultimate.tres" id="ult_cam"]
 [ext_resource type="Resource" path="res://content/presentation/saber_fx_palette.tres" id="fx_palette"]
+[ext_resource type="Resource" path="res://content/presentation/splash_ultimate_takeover.tres" id="takeover"]
 
 [resource]
 script = ExtResource("script")
@@ -84,3 +85,4 @@ timelines = {
 &"saber_ultimate": ExtResource("tl_ultimate")
 }
 skirt_physics = ExtResource("cloth")
+ultimate_takeover = ExtResource("takeover")

@@ -27,6 +27,10 @@ const REQUIRED_SHOTS: Array[StringName] = [&"overview", &"actor_idle", &"target_
 @export var size_scale_max: float
 ## Head height (metres, before size scaling) for a `from_head` key when the model has no head bone.
 @export var head_fallback_height: float
+## A move with fits_tall_targets backs off by the target's height / tall_target_height (metres) when the target is
+## taller than that, at most tall_target_max times as far.
+@export var tall_target_height: float
+@export var tall_target_max: float
 @export_group("Breathing sway")
 ## How far the camera drifts (metres), how far it rocks (degrees) and how fast (cycles per second).
 @export var sway_distance: float
@@ -88,6 +92,13 @@ func size_scale(height: float) -> float:
 	return clampf(height / reference_height, size_scale_min, size_scale_max)
 
 
+## How many times as far a camera that fits tall targets stands for a target `height` metres tall (1 = as written).
+func tall_pull(height: float) -> float:
+	if tall_target_height <= 0.0:
+		return 1.0
+	return clampf(height / tall_target_height, 1.0, maxf(tall_target_max, 1.0))
+
+
 ## The move called `move_name`, or null when the rig has none.
 func move(move_name: StringName) -> CameraMove:
 	return moves.get(move_name)
@@ -127,6 +138,8 @@ func validate() -> PackedStringArray:
 		out.append("camera rig: reference_height and size_scale_min must be above 0, size_scale_max at least size_scale_min")
 	if head_fallback_height <= 0.0:
 		out.append("camera rig: head_fallback_height must be above 0")
+	if tall_target_height <= 0.0 or tall_target_max < 1.0:
+		out.append("camera rig: tall_target_height must be above 0, tall_target_max at least 1")
 	if sway_distance < 0.0 or sway_roll < 0.0 or sway_speed < 0.0:
 		out.append("camera rig: sway numbers must not be negative")
 	if trauma_max <= 0.0 or trauma_max > 1.0:

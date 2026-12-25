@@ -53,7 +53,9 @@ static func parse(lines: PackedStringArray) -> BodyPath:
 ## This path for two fighters who stand `real_gap` metres apart (flat). The points up to the other fighter are
 ## stretched or squeezed so that the nearest one keeps its planned distance to it; a point behind it keeps its distance
 ## too. Sideways and up stay as written. A path without a `for` line comes back as it is.
-func fitted(real_gap: float) -> BodyPath:
+## `body_extra`: how much deeper the other body is than a normal human's (SkinData.front_extra). The points in front
+## of it stop that much earlier and the points behind it go that much further.
+func fitted(real_gap: float, body_extra := 0.0) -> BodyPath:
 	if planned_gap <= 0.0 or real_gap <= 0.0:
 		return self
 	var out := BodyPath.new()
@@ -63,14 +65,29 @@ func fitted(real_gap: float) -> BodyPath:
 	out.spins = spins
 	out.planned_gap = real_gap
 	out.faces_other = true
-	var more := real_gap - planned_gap
+	var more := real_gap - body_extra - planned_gap
+	var more_behind := real_gap + body_extra - planned_gap
 	var nearest := 0.0
 	for point in points:
 		if point.z <= planned_gap:
 			nearest = maxf(nearest, point.z)
 	var stretch := maxf(nearest + more, 0.0) / nearest if nearest > 0.0 else 1.0
 	for i in points.size():
-		out.points[i].z = points[i].z + more if points[i].z > planned_gap else points[i].z * stretch
+		out.points[i].z = points[i].z + more_behind if points[i].z > planned_gap else points[i].z * stretch
+	return out
+
+
+## This path for a body too heavy to be tossed: `share` of its heights, and no tumbling.
+func lifted(share: float) -> BodyPath:
+	var out := BodyPath.new()
+	out.frames = frames
+	out.points = points.duplicate()
+	out.eases = eases
+	out.planned_gap = planned_gap
+	out.faces_other = faces_other
+	for i in out.points.size():
+		out.points[i].y = points[i].y * share
+		out.spins.append(0.0)
 	return out
 
 

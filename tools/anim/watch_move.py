@@ -3,6 +3,7 @@
 
   move.sh <id> watch pipeline/<id>/forms/<Name>.form.md [--out picture.png]
   move.sh <id> watch basic|light|heavy                  the same for a move without a form
+  ... --enemy <enemy id>                                against that enemy of content/enemies instead of the dummy
 
 Plays the wired move in an invisible battle (game/battle/move_watch_probe.gd), writes one picture of about 16
 moments (each with its frame, 60 a second and 0 = the hit, and the beat it is in) and prints ANSWER lines measured
@@ -857,13 +858,15 @@ def fight(data, hits, planted=(), cuts=(), away=(), on_foot=(), form=None, accep
 
 # ---------------------------------------------------------------- running it
 
-def capture(cid, kind, data, strip=None, frames=(), beats=(), faces_until=0, zero=0):
+def capture(cid, kind, data, strip=None, frames=(), beats=(), faces_until=0, zero=0, enemy=None):
     for path in (data, strip):
         if path and os.path.exists(path):
             os.remove(path)
     args = ["--watch=" + data, "--scene=res://game/battle/battle.tscn", "--rehearse=" + cid, "--watch-move=" + kind, "--watch-faces=%g" % faces_until]
     if zero:
         args.append("--watch-zero=%d" % zero)
+    if enemy:
+        args.append("--rehearse-enemy=" + enemy)
     if strip:
         args += ["--watch-strip=" + strip, "--watch-frames=" + ",".join("%.2f" % f for f in frames), "--watch-beats=" + "|".join("%d:%d:%s" % b for b in beats)]
     script = 'source tools/lib_capture.sh; capture_run "$(tools/capture_mirror.sh)" "--fixed-fps 30" -- "$@"'
@@ -910,7 +913,7 @@ def say(found, form=True):
 LAST = []    # the answers of the last film, for `build`
 
 
-def watch(cid, what, out=None, picks=None):
+def watch(cid, what, out=None, picks=None, enemy=None):
     """picks: the clips `build` chose per beat; a FIX is tried with them before it is printed."""
     LAST.clear()
     start, release, hand, beats, name, ask, there = 0.0, None, None, [], "%s_%s" % (cid, what), None, None
@@ -923,6 +926,8 @@ def watch(cid, what, out=None, picks=None):
             print("STOP  the form has a FAIL line, so there is no film. Next: report the FAIL lines; the form's writer fixes the form.")
             return 1
         name, kind = head["MOVE"], "light" if head["KIND"] == "followup" else head["KIND"]
+        if wire_move.is_repeat(head):
+            raise move.Stop("%s is a repeat look, and the film shows a move's first use. It cannot be filmed yet." % name)
         if kind not in KINDS:
             raise move.Stop("watch is for basic, light, heavy and followup; an ultimate has its own camera, and the game cannot play a buff on an ally yet.")
         code, wired = wire_move.wire(cid, what if what.endswith(".md") else "pipeline/%s/forms/%s.form.md" % (cid, what), dry=True)
@@ -975,8 +980,9 @@ def watch(cid, what, out=None, picks=None):
     move.check_memory()
     work = os.path.join(ROOT, "pipeline", cid, "work", "watch")
     os.makedirs(work, exist_ok=True)
-    strip = os.path.abspath(out) if out else os.path.join(work, name + ".png")
-    data = capture(cid, kind, os.path.join(work, name + ".json"), strip, cells(max(0.0, first), last, must, L["cells"] + 2 * len(shots)), beats, max((s["b"] for s in shots), default=0), first_hit)
+    film = name + "_vs_" + enemy if enemy else name    # another enemy: its own files, the usual strip stays
+    strip = os.path.abspath(out) if out else os.path.join(work, film + ".png")
+    data = capture(cid, kind, os.path.join(work, film + ".json"), strip, cells(max(0.0, first), last, must, L["cells"] + 2 * len(shots)), beats, max((s["b"] for s in shots), default=0), first_hit, enemy)
     fights = blows(form_rows, on) if form_rows else []
     data["own_hit"] = bool(fights)
     if first_hit or clock and clock.by_body:
@@ -1010,11 +1016,14 @@ def main(argv=None):
     p.add_argument("command", choices=("watch",))
     p.add_argument("what", help="the form, or basic, light, heavy")
     p.add_argument("--out", help="where the picture goes")
+    p.add_argument("--enemy", help="an enemy of content/enemies to film against instead of the training dummy")
     a = p.parse_args(argv)
     try:
         if not re.fullmatch(r"[a-z0-9_]+", a.id):
             raise move.Stop("id is lower case letters, numbers, _.")
-        return watch(a.id, a.what, a.out)
+        if a.enemy and not re.fullmatch(r"[a-z0-9_]+", a.enemy):
+            raise move.Stop("--enemy is an enemy id: lower case letters, numbers, _.")
+        return watch(a.id, a.what, a.out, enemy=a.enemy)
     except (move.Stop, wire_move.Stop, subprocess.TimeoutExpired, OSError) as e:
         print(move.stop_line("watch", e))
         return 3 if isinstance(e, move.WaitMemory) else 2

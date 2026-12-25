@@ -5,31 +5,32 @@
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
-preset = &"dash_lines"
-palette = &"light"
-size = &"M"
-direction = &"auto"
-at = "contact-98"
-weight = &"light"
-
-[sub_resource type="Resource" id="e1"]
-script = ExtResource("entry")
 preset = &"dust_puff"
 palette = &"fire"
 size = &"M"
 direction = &"auto"
-at = "contact-80"
+at = "contact-88"
 weight = &"light"
 on = &"hero"
 
-[sub_resource type="Resource" id="e2"]
+[sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
 preset = &"charge_gather"
 palette = &"light"
 size = &"L"
 direction = &"auto"
-at = "contact-70"
+at = "contact-76"
 weight = &"light"
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+preset = &"dust_puff"
+palette = &"fire"
+size = &"M"
+direction = &"auto"
+at = "contact-27"
+weight = &"light"
+on = &"hero"
 
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")
