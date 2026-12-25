@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/gintoki_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/gintoki_ultimate_takeover.tres" id="ult_takeover"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/gintoki_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/toon/gintoki_toon.tres" id="style_toon"]
 
 [resource]
 script = ExtResource("script")
@@ -47,3 +48,4 @@ move_swing_sounds = {
 &"gintoki_heavy": &"swing_heavy"
 }
 ultimate_takeover = ExtResource("ult_takeover")
+toon_preset = ExtResource("style_toon")

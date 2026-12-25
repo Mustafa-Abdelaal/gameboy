@@ -35,5 +35,9 @@
   },
   "effect_style": "",
   "clips": {},
-  "overrides": {}
+  "overrides": {},
+  "style": {
+    "enabled": true, "skin_offset": [-7, 8],
+    "piece_rim": {"[l0]clothing_btm_pants": 0}
+  }
 }

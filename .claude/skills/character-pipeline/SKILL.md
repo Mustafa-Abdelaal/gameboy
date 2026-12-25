@@ -89,7 +89,14 @@ It stops with exit code 3 and ONE question when it needs a person, and you run t
 the key bones it prints), `mixamo` (path of the rigged FBX, for a model with no skeleton), `weapon` (only when no node name says it),
 `textures`, `set` (another shared move set). The rules above still hold: only the owner answers `drop`, `bonemap` and `mixamo`.
 It ends with `pending_roster = true` in the character file and a report in `pipeline/<id>/work/character_report.md`.
-Steps, questions, timing and the known gaps (no toon look, no cloth for numbered helper bones, no weapon grip): `docs/pipeline/character-command.md`.
+Steps, questions, timing and the known gaps (no cloth for numbered helper bones, no weapon grip): `docs/pipeline/character-command.md`.
+
+## The look: the `style` step
+
+Models that are not from Star Rail get restyled once, before `import` (both `pipeline.sh all` and `pipeline.sh character`). The toon preset is the settings file for our cartoon-style shader (the program that lights the model).
+- Redo or restyle an existing hero: `tools/pipeline.sh style <id>`. Off: `"style": {"enabled": false}` in the manifest, then run it again.
+- Check: `tools/pipeline/style_compare.sh <id> compare`, then give the owner `F:\Projects\gameboy\reports\style\<id>_compare.png` (original, styled, Welt). The owner judges the look.
+- What to change for which complaint: the table in `docs/pipeline/README.md`, "Making a model fit the Star Rail look".
 
 ## Done means
 `status` shows every step `[done]` or `[skip]`, sheets looked at, `verify.sh` says PASSED, report written.

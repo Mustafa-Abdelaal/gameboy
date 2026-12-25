@@ -66,3 +66,30 @@ func test_bad_outline_values_are_reported() -> void:
 	preset.outline_width_clamp = Vector2(0.5, 1.5)
 	preset.outline_reference_height = 0.0
 	assert_bool(Array(preset.validate()).any(func(m: String) -> bool: return m.contains("outline_reference_height"))).is_true()
+
+
+## Two entries for one mesh, one per material (surface_index 0 and 1).
+func _numbered_preset() -> ToonPreset:
+	var preset := (load(WELT) as ToonPreset).duplicate(true) as ToonPreset
+	var first := preset.surface_for("Body")
+	var second := first.duplicate(true) as ToonSurface
+	first.surface_index = 0
+	second.surface_index = 1
+	preset.surfaces.append(second)
+	return preset
+
+
+func test_one_mesh_may_have_an_entry_per_material() -> void:
+	var preset := _numbered_preset()
+	assert_array(Array(preset.validate())).is_empty()
+	assert_object(preset.surfaces[preset.index_for("Body", 1)]).is_same(preset.surfaces[preset.surfaces.size() - 1])
+	assert_int(preset.index_for("Body", 2)).is_equal(-1)
+	assert_int(preset.index_for("Hair", 3)).is_greater_equal(0)  # an entry with no number covers every material
+
+
+func test_the_same_material_twice_or_mixed_with_all_is_reported() -> void:
+	var preset := _numbered_preset()
+	preset.surfaces[preset.surfaces.size() - 1].surface_index = 0
+	assert_bool(Array(preset.validate()).any(func(m: String) -> bool: return m.contains("two surfaces"))).is_true()
+	preset.surfaces[preset.surfaces.size() - 1].surface_index = -1
+	assert_bool(Array(preset.validate()).any(func(m: String) -> bool: return m.contains("entry for all materials"))).is_true()

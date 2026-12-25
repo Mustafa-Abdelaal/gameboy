@@ -63,5 +63,18 @@
     "R_sidecape_bone2",
     "R_backcape_bone1",
     "R_backcape_bone2"
-  ]
+  ],
+  "style": {
+    "enabled": true,
+    "hair_lit_colour": [
+      0.52,
+      0.45,
+      0.5
+    ],
+    "shadow_hair": [
+      0.46,
+      0.4,
+      0.46
+    ]
+  }
 }

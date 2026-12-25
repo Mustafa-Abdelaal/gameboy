@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="ToonPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/toon_preset.gd" id="s_preset"]
+[ext_resource type="Script" path="res://game/content_types/toon_surface.gd" id="s_surface"]
+[ext_resource type="Texture2D" path="res://assets/characters/madara/toon/T_CHR_Madara_Eye_BC_base.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/characters/madara/toon/lightmap_lit.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/characters/madara/toon/T_CHR_Madara_Eye_BC_cloth_warm.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/characters/madara/toon/T_CHR_Madara_Eye_BC_cloth_cool.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/characters/madara/toon/T_CHR_Madara_BC_base.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/characters/madara/toon/T_CHR_Madara_BC_light.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/characters/madara/toon/T_CHR_Madara_BC_mixed_warm.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/characters/madara/toon/T_CHR_Madara_BC_mixed_cool.png" id="t7"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("s_surface")
+mesh_name = "SK_CHR_Madara"
+surface_index = 0
+kind = 0
+base = ExtResource("t0")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("s_surface")
+mesh_name = "SK_CHR_Madara"
+surface_index = 1
+kind = 0
+base = ExtResource("t4")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t6")
+ramp_cool = ExtResource("t7")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.3, 0.3, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0.375, 0.375, 0, 0)
+rim_strength = 0.5
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[resource]
+script = ExtResource("s_preset")
+id = "madara_toon"
+head_bone = &"Head"
+head_forward_axis = Vector3(0, 0, 1)
+head_right_axis = Vector3(-1, 0, 0)
+outline_enabled = true
+outline_width_px = 2
+outline_z_push = 0.004
+rim_width = 0.25
+surfaces = Array[ExtResource("s_surface")]([SubResource("s0"), SubResource("s1")])

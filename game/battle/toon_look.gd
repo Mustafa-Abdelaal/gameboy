@@ -43,26 +43,33 @@ static func material_for(preset: ToonPreset, index: int) -> ShaderMaterial:
 	return list[index]
 
 
-## Gives every mesh in `meshes` whose name matches a preset surface its toon material and the toon
-## layer. Returns the meshes that were matched; the rest are left alone.
+## Gives every mesh in `meshes` whose name matches a preset surface its toon materials and the toon
+## layer. A material of the mesh with no entry (a see-through one, say) keeps its own look. Returns
+## the meshes that were matched; the rest are left alone.
 static func apply(meshes: Array, preset: ToonPreset) -> Array[MeshInstance3D]:
 	var matched: Array[MeshInstance3D] = []
 	if preset == null:
 		return matched
 	for node in meshes:
 		var mesh := node as MeshInstance3D
-		if mesh == null:
+		if mesh == null or preset.surface_for(String(mesh.name)) == null:
 			continue
-		for i in preset.surfaces.size():
-			var surface := preset.surfaces[i]
-			if surface != null and surface.mesh_name == String(mesh.name):
-				mesh.material_override = null  # an override would hide the toon surface material
-				mesh.set_surface_override_material(0, material_for(preset, i))
-				mesh.layers = layer_mask()
-				if outline_on(preset, surface) and mesh.mesh != null:
-					mesh.mesh = smoothed_mesh(mesh.mesh)
-				matched.append(mesh)
-				break
+		mesh.material_override = null  # an override would hide the toon surface material
+		mesh.layers = layer_mask()
+		matched.append(mesh)
+		if mesh.mesh == null:
+			continue
+		var entries: Array[int] = []
+		var outlined := false
+		for si in mesh.mesh.get_surface_count():
+			var i := preset.index_for(String(mesh.name), si)
+			entries.append(i)
+			outlined = outlined or (i >= 0 and outline_on(preset, preset.surfaces[i]))
+		if outlined:
+			mesh.mesh = smoothed_mesh(mesh.mesh)
+		for si in entries.size():
+			if entries[si] >= 0:
+				mesh.set_surface_override_material(si, material_for(preset, entries[si]))
 	return matched
 
 
@@ -73,47 +80,71 @@ static func outline_on(preset: ToonPreset, surface: ToonSurface) -> bool:
 
 ## A copy of `source` whose TANGENT holds, per vertex, the normalised average of the normals of every
 ## vertex at the same position (so the outline hull does not tear at hard edges). Godot skins vertex,
-## normal and tangent, so the hull follows the animation. Everything else is kept. Built once per source mesh.
+## normal and tangent, so the hull follows the animation. Everything else is kept, face shapes (blend
+## shapes) included. Built once per source mesh.
 static func smoothed_mesh(source: Mesh) -> ArrayMesh:
 	if _smooth_cache.has(source):
 		return _smooth_cache[source]
 	var copy := ArrayMesh.new()
+	var with_shapes := source as ArrayMesh
+	if with_shapes != null:  # the shapes must be declared before the first surface is added
+		for b in with_shapes.get_blend_shape_count():
+			copy.add_blend_shape(with_shapes.get_blend_shape_name(b))
+		copy.blend_shape_mode = with_shapes.blend_shape_mode
 	for si in source.get_surface_count():
 		var arrays := source.surface_get_arrays(si)
 		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		var shapes: Array[Array] = []
+		if with_shapes != null:
+			shapes = with_shapes.surface_get_blend_shape_arrays(si)
 		if normals.size() == verts.size() and not verts.is_empty():
-			var sums := {}
-			var keys := PackedInt32Array()
-			keys.resize(verts.size())
-			var ids := {}
-			for i in verts.size():
-				var v := verts[i]
-				var k := Vector3i(roundi(v.x / WELD_STEP), roundi(v.y / WELD_STEP), roundi(v.z / WELD_STEP))
-				if not ids.has(k):
-					ids[k] = ids.size()
-					sums[ids[k]] = Vector3.ZERO
-				keys[i] = ids[k]
-				sums[keys[i]] += normals[i]
-			var tangents := PackedFloat32Array()
-			tangents.resize(verts.size() * 4)  # tune-ok
-			for i in verts.size():
-				var n: Vector3 = (sums[keys[i]] as Vector3).normalized()
-				if n == Vector3.ZERO:
-					n = normals[i]
-				tangents[i * 4] = n.x  # tune-ok
-				tangents[i * 4 + 1] = n.y  # tune-ok
-				tangents[i * 4 + 2] = n.z  # tune-ok
-				tangents[i * 4 + 3] = 1.0  # tune-ok
-			arrays[Mesh.ARRAY_TANGENT] = tangents
+			var keys := _weld_keys(verts)
+			arrays[Mesh.ARRAY_TANGENT] = _smoothed_tangents(keys, normals)
+			for shape in shapes:  # a shape carries its own normals, so it needs its own tangents
+				var shape_normals: PackedVector3Array = shape[Mesh.ARRAY_NORMAL]
+				if shape_normals.size() == verts.size():
+					shape[Mesh.ARRAY_TANGENT] = _smoothed_tangents(keys, shape_normals)
 		var flags: int = source.surface_get_format(si) & ~((1 << Mesh.ARRAY_MAX) - 1)
-		copy.add_surface_from_arrays(source.surface_get_primitive_type(si), arrays, [], {}, flags)
+		copy.add_surface_from_arrays(source.surface_get_primitive_type(si), arrays, shapes, {}, flags)
 		copy.surface_set_material(si, source.surface_get_material(si))
 	if source is ArrayMesh:
 		copy.custom_aabb = (source as ArrayMesh).custom_aabb
 	copy.resource_name = source.resource_name
 	_smooth_cache[source] = copy
 	return copy
+
+
+## For every vertex, the number of the place it sits at (vertices at one position share it).
+static func _weld_keys(verts: PackedVector3Array) -> PackedInt32Array:
+	var keys := PackedInt32Array()
+	keys.resize(verts.size())
+	var ids := {}
+	for i in verts.size():
+		var v := verts[i]
+		var k := Vector3i(roundi(v.x / WELD_STEP), roundi(v.y / WELD_STEP), roundi(v.z / WELD_STEP))
+		if not ids.has(k):
+			ids[k] = ids.size()
+		keys[i] = ids[k]
+	return keys
+
+
+## Tangent array holding, per vertex, the average normal of every vertex at the same place.
+static func _smoothed_tangents(keys: PackedInt32Array, normals: PackedVector3Array) -> PackedFloat32Array:
+	var sums := {}
+	for i in keys.size():
+		sums[keys[i]] = (sums.get(keys[i], Vector3.ZERO) as Vector3) + normals[i]
+	var tangents := PackedFloat32Array()
+	tangents.resize(keys.size() * 4)  # tune-ok
+	for i in keys.size():
+		var n: Vector3 = (sums[keys[i]] as Vector3).normalized()
+		if n == Vector3.ZERO:
+			n = normals[i]
+		tangents[i * 4] = n.x  # tune-ok
+		tangents[i * 4 + 1] = n.y  # tune-ok
+		tangents[i * 4 + 2] = n.z  # tune-ok
+		tangents[i * 4 + 3] = 1.0  # tune-ok
+	return tangents
 
 
 ## The world-space forward and right of a head, from the skeleton, the head bone's index and the two

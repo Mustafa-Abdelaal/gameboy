@@ -8,6 +8,9 @@ enum Kind { BODY, HAIR, FACE }
 
 ## The name of the MeshInstance3D this surface is applied to ("Body", "Hair", "Face", "Weapon"...).
 @export var mesh_name: String
+## Which material of that mesh this entry is for (Godot calls each one a "surface"), counted from 0.
+## -1 = all of them.
+@export var surface_index := -1
 ## Body: light map and one ramp row per material ID (8). Hair: light map, one ramp row. Face: a base
 ## colour, a face map and a shadow colour (shader toon_face.gdshader); no light map, no specular.
 @export var kind: Kind = Kind.BODY
@@ -100,6 +103,8 @@ func validate(label: String) -> PackedStringArray:
 	var out := PackedStringArray()
 	if mesh_name.is_empty():
 		out.append("%s: mesh_name is empty" % label)
+	if surface_index < -1:
+		out.append("%s: surface_index must be -1 (all) or 0 and up" % label)
 	if base == null:
 		out.append("%s: base texture is missing" % label)
 	if kind == Kind.FACE and face_map == null:

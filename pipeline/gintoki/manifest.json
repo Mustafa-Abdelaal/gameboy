@@ -51,5 +51,23 @@
   ],
   "turn_y_degrees": 180,
   "drop_note": "017-022 = the scooter (B_* materials), 023 = the orange dango pile that floated below the feet, 024-027 = the parfait cups",
-  "gender": "male"
+  "gender": "male",
+  "style": {
+    "enabled": true,
+    "extra_pieces": {
+      "wood": {
+        "kind": "metal",
+        "gain": 0.45,
+        "texture": "028_gintoki_body_cout"
+      },
+      "blade": {
+        "kind": "metal",
+        "texture": "028_gintoki_acc_cout"
+      },
+      "sheath": {
+        "kind": "metal",
+        "texture": "028_gintoki_acc_cout"
+      }
+    }
+  }
 }

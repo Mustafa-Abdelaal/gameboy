@@ -1,7 +1,8 @@
 class_name ToonPreset
 extends Resource
 ## How one skin is shaded in the Honkai: Star Rail toon style (build item B15). Picked by
-## SkinData.toon_preset; null keeps the model's own materials. One ToonSurface per mesh. The shader is
+## SkinData.toon_preset; null keeps the model's own materials. One ToonSurface per mesh, or one per
+## material of a mesh (ToonSurface.surface_index). The shader is
 ## game/battle/toon_body.gdshader and the code that applies it is ToonLook. Files: content/presentation/toon/.
 ## The face shadow (B16) follows the head bone named below. The ink outline (B17) is set below and per surface (ToonSurface.outline_width).
 
@@ -57,12 +58,27 @@ func has_face() -> bool:
 	return false
 
 
-## The surface for the mesh called `mesh_name`, or null.
+## The first surface for the mesh called `mesh_name`, or null.
 func surface_for(mesh_name: String) -> ToonSurface:
 	for s in surfaces:
 		if s != null and s.mesh_name == mesh_name:
 			return s
 	return null
+
+
+## The entry (its place in `surfaces`) for material `surface_index` of the mesh called `mesh_name`:
+## the one with that number, else the one for all of them, else -1.
+func index_for(mesh_name: String, surface_index: int) -> int:
+	var for_all := -1
+	for i in surfaces.size():
+		var s := surfaces[i]
+		if s == null or s.mesh_name != mesh_name:
+			continue
+		if s.surface_index == surface_index:
+			return i
+		if s.surface_index < 0 and for_all < 0:
+			for_all = i
+	return for_all
 
 
 ## Problems with this preset, one line each (empty = fine).
@@ -73,15 +89,18 @@ func validate() -> PackedStringArray:
 		out.append("toon preset: id is empty")
 	if surfaces.is_empty():
 		out.append("%s: no surfaces" % label)
-	var seen := {}
+	var seen := {}  # mesh name -> {surface_index: true}
 	for i in surfaces.size():
 		var s := surfaces[i]
 		if s == null:
 			out.append("%s: surface %d is empty" % [label, i])
 			continue
-		if seen.has(s.mesh_name):
+		var numbers: Dictionary = seen.get_or_add(s.mesh_name, {})
+		if numbers.has(s.surface_index):
 			out.append("%s: mesh name %s is used by two surfaces" % [label, s.mesh_name])
-		seen[s.mesh_name] = true
+		elif not numbers.is_empty() and (s.surface_index < 0 or numbers.has(-1)):
+			out.append("%s: mesh name %s has both an entry for all materials and a numbered one" % [label, s.mesh_name])
+		numbers[s.surface_index] = true
 		out.append_array(s.validate("%s, surface %s" % [label, s.mesh_name if not s.mesh_name.is_empty() else str(i)]))
 	if has_face():
 		if head_bone.is_empty():

@@ -34,8 +34,9 @@ DEFAULTS_PATH = os.path.join(HERE, "character_defaults.json")
 STEPS = [
     ("inspect", "manifest, check the model, front picture, junk pieces"),
     ("rig", "skeleton: convert + bone map (own skeleton) or Mixamo + attach (none)"),
+    ("style", "not from Star Rail: make the look fit (soft shading, calmer textures, ink line)"),
     ("import", "Godot import, model scene"),
-    ("textures", "colour pictures present (no toon look: Star Rail only)"),
+    ("textures", "colour pictures present"),
     ("anims", "the nine standard clips, number checks, the skin"),
     ("stock", "the stock clip library"),
     ("body", "body profile"),
@@ -516,6 +517,15 @@ def step_rig(ctx):
 
 # ---- steps 3 and 4: import, textures
 
+def step_style(ctx):
+    pm = ctx.pm
+    pm_quiet(ctx, pm.cmd_style, ctx.id, [], ctx.opts.get("only") == "style")
+    preset = os.path.join("content", "presentation", "toon", ctx.id + "_toon.tres")
+    if os.path.exists(preset) and ctx.manifest().get("style", {}).get("enabled"):
+        return {"outputs": [preset], "notes": ["Star Rail look applied; compare with tools/pipeline/style_compare.sh %s compare" % ctx.id]}
+    return {"outputs": [], "notes": ["no restyle (the line above says why, with --verbose)"]}
+
+
 def step_import(ctx):
     pm = ctx.pm
     pm_quiet(ctx, pm.cmd_import, ctx.id, [])
@@ -532,7 +542,8 @@ def step_textures(ctx):
     if not textured and H.get_path(m, ["character", "textures"])[1] != "none":
         raise H.Question("textures", "The model has no colour pictures (%d materials, none textured): it will be flat colours. Accept it? (Finding the pictures is not automatic yet: "
                          "put them in the model file, or answer none to go on)" % len(mats), ["none"], ["character", "textures"], "choice")
-    notes.append("no toon look: toon_setup.py needs Star Rail's texture set; this model keeps its imported materials (a known gap)")
+    notes.append("toon look: from the style step" if ctx.manifest().get("style", {}).get("enabled")
+                 else "no toon look: this model keeps its imported materials")
     return {"outputs": [], "notes": notes}
 
 
@@ -797,7 +808,7 @@ def step_check(ctx):
     return {"outputs": [report] + sheets, "notes": notes}
 
 
-STEP_FUNCS = {"inspect": step_inspect, "rig": step_rig, "import": step_import, "textures": step_textures, "anims": step_anims, "stock": step_stock,
+STEP_FUNCS = {"inspect": step_inspect, "rig": step_rig, "style": step_style, "import": step_import, "textures": step_textures, "anims": step_anims, "stock": step_stock,
               "body": step_body, "cloth": step_cloth, "moves": step_moves, "marks": step_marks, "data": step_data, "check": step_check}
 
 

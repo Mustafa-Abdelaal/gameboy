@@ -39,7 +39,7 @@ Times are from Gintoki on this machine (software renderer): about 10 minutes the
 | 1 | inspect | Makes the manifest (copies the file into `inbox/`), runs Blender's check, draws `inspect_renders/front.png`, guesses the turn from the facing text, lists pieces that may be junk | 3 s |
 | 2 | rig | Skeleton present: `convert`, and for own bone names it proposes `bonemap.json` and asks you to confirm. No skeleton: `prep`, then the Mixamo question, then `attach` | under 1 s |
 | 3 | import | Godot import with the humanoid bone map, model scene | 18 s |
-| 4 | textures | Counts colour pictures in the model. No toon look (see gaps) | instant |
+| 4 | textures | Counts colour pictures in the model (the Star Rail look comes from the `style` step, see README.md) | instant |
 | 5 | anims | The 9 standard clips, number checks, the skin file | 10 s |
 | 6 | stock | The 38 stock clips (stock library) | 170 s |
 | 7 | body | Body profile `content/body_profiles/<id>.tres`, needed to fit the shared moves to this body | 4 s |
@@ -74,8 +74,7 @@ The picture check said back of the head, so `facing=back` (turn 180 degrees), as
 
 ## Known gaps
 
-- **No toon look.** `toon_setup.py` knows Star Rail's texture set only. A model keeps its imported materials. A shared toon
-  preset for any texture set is the next piece of work.
+- **The look.** The `style` step (before `import`) makes an outside model fit the Star Rail heroes; see README.md.
 - **No textures from a folder.** A model whose pictures are not inside the file gets flat colours (the `textures` question
   only accepts that).
 - **Cloth by name only.** Bones named `hair`, `skirt`, `belt`, `pendant`, `ribbon`, `cloak`, `cape` are found. Helper bones with numbered

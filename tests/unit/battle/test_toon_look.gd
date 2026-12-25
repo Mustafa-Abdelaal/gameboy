@@ -210,3 +210,66 @@ func test_an_outlined_toon_mesh_gets_the_smoothed_copy() -> void:
 	var body := _mesh(view, "Body")
 	assert_int((body.mesh.surface_get_arrays(0)[Mesh.ARRAY_TANGENT] as PackedFloat32Array).size()).is_equal((body.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() * 4)
 	assert_object(body.get_surface_override_material(0).next_pass).is_not_null()
+
+
+## Two triangles in two surfaces, with one face shape.
+func _shaped_mesh() -> ArrayMesh:
+	var mesh := ArrayMesh.new()
+	mesh.add_blend_shape(&"Smile")
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = PackedVector3Array([Vector3.ZERO, Vector3.RIGHT, Vector3.UP])
+	arrays[Mesh.ARRAY_NORMAL] = PackedVector3Array([Vector3.BACK, Vector3.BACK, Vector3.BACK])
+	arrays[Mesh.ARRAY_TANGENT] = PackedFloat32Array([1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1])
+	var shape := [arrays[Mesh.ARRAY_VERTEX], arrays[Mesh.ARRAY_NORMAL], arrays[Mesh.ARRAY_TANGENT]]
+	var shapes: Array[Array] = [shape]
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, shapes)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, shapes)
+	return mesh
+
+
+func test_the_smoothed_copy_keeps_face_shapes() -> void:
+	var copy := ToonLook.smoothed_mesh(_shaped_mesh())
+	assert_int(copy.get_blend_shape_count()).is_equal(1)
+	assert_str(String(copy.get_blend_shape_name(0))).is_equal("Smile")
+	assert_int(copy.surface_get_blend_shape_arrays(1).size()).is_equal(1)
+	ToonLook.clear_cache()
+
+
+func test_every_surface_of_a_mesh_gets_the_toon_material() -> void:
+	var preset := (load("res://content/characters/welt.tres") as CharacterData).default_skin.toon_preset
+	var mesh: MeshInstance3D = auto_free(MeshInstance3D.new())
+	mesh.name = "Body"
+	mesh.mesh = _shaped_mesh()
+	assert_array(ToonLook.apply([mesh], preset)).has_size(1)
+	for si in 2:
+		assert_object(mesh.get_surface_override_material(si)).is_instanceof(ShaderMaterial)
+	ToonLook.clear_cache()
+
+
+func test_each_material_of_a_mesh_can_have_its_own_entry() -> void:
+	var preset := ((load("res://content/characters/welt.tres") as CharacterData).default_skin.toon_preset).duplicate(true) as ToonPreset
+	var first := preset.surface_for("Body")
+	var second := first.duplicate(true) as ToonSurface
+	first.surface_index = 0
+	second.surface_index = 1
+	preset.surfaces.append(second)
+	var mesh: MeshInstance3D = auto_free(MeshInstance3D.new())
+	mesh.name = "Body"
+	mesh.mesh = _shaped_mesh()
+	assert_array(ToonLook.apply([mesh], preset)).has_size(1)
+	assert_object(mesh.get_surface_override_material(0)).is_same(ToonLook.material_for(preset, preset.index_for("Body", 0)))
+	assert_object(mesh.get_surface_override_material(1)).is_same(ToonLook.material_for(preset, preset.surfaces.size() - 1))
+	ToonLook.clear_cache()
+
+
+func test_a_material_with_no_entry_keeps_its_own_look() -> void:
+	var preset := ((load("res://content/characters/welt.tres") as CharacterData).default_skin.toon_preset).duplicate(true) as ToonPreset
+	preset.surface_for("Body").surface_index = 0
+	var mesh: MeshInstance3D = auto_free(MeshInstance3D.new())
+	mesh.name = "Body"
+	mesh.mesh = _shaped_mesh()
+	ToonLook.apply([mesh], preset)
+	assert_object(mesh.get_surface_override_material(0)).is_instanceof(ShaderMaterial)
+	assert_object(mesh.get_surface_override_material(1)).is_null()
+	ToonLook.clear_cache()

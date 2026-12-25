@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/madara/madara_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/madara_cloth.tres" id="cloth"]
+[ext_resource type="Resource" path="res://content/presentation/toon/madara_toon.tres" id="style_toon"]
 
 [resource]
 script = ExtResource("script")
@@ -28,3 +29,4 @@ moments = {
 &"stagger_recover": &"imported/Shared_mydei_stagger_recover",
 &"victory": &"imported/Shared_mydei_victory"
 }
+toon_preset = ExtResource("style_toon")

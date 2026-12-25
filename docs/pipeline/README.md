@@ -199,6 +199,45 @@ Logs of every step are in `pipeline/<id>/work/logs/`.
 - [ ] Separate far-out pieces (wings, cloak, hair) are fine: `prep` takes care of them.
 - [ ] Normal-ish proportions if you can.
 
+## Making a model fit the Star Rail look (the `style` step)
+
+A model from another game looks out of place next to our Star Rail heroes. The `style` step fixes that. It never touches the bones, the animations or the height.
+
+A few words first:
+- **Texture**: the picture wrapped around the model that gives it its colours.
+- **Shader**: the small program that decides how each point of the model is lit on screen.
+- **Toon preset**: our settings file for the cartoon-style shader, one per hero (`content/presentation/toon/<id>_toon.tres`).
+- **Material**: one "surface type" of a model, with its own texture and settings.
+- **Ramp**: a thin picture of colours from shadow to light that the shader reads.
+- **Rim light**: a bright edge around the character. **Outline**: the dark ink line around it.
+
+What the step does: softens how the light falls on hair and face, calms busy textures (drawn textures only a little), gives shadows a colour, adds the ink line, and writes the toon preset. If a model has one material for everything (skin, hair, cloth and armour together), it sorts the triangles (the small flat faces a model is made of) one by one.
+
+It runs by itself, once, before `import`, for a new hero that is not from Star Rail and has no toon preset. A hero already in the game is left alone until you ask:
+
+    tools/pipeline.sh style <id>
+
+**Look at the result.** `tools/pipeline/style_compare.sh <id> compare` makes `F:\Projects\gameboy\reports\style\<id>_compare.png`: original, styled and Welt side by side, whole body above and head below. (For the "original" column, run `style_compare.sh <id> original` before the style step.)
+
+**Change something.** Add the value to the `"style"` block of `pipeline/<id>/manifest.json` (that hero only), then run `tools/pipeline.sh style <id>` again. All values, with a reason for each, are in `tools/pipeline/style_defaults.json`.
+
+| You see | Change |
+|---|---|
+| Bright or ragged edge light | `rim_strength` (lower) |
+| Edge light wrong on one piece only | `"piece_rim": {"<piece name>": 0}` |
+| One weapon or extra piece too bright | `"gain"` (below 1) on its `extra_pieces` entry |
+| Ink line too thick or thin | `outline_width`, or `mixed_outline_width` for one-material models |
+| Metal or swords too bright | `metal_gain` (lower) |
+| Texture still busy | `blur_strength` (higher) |
+| Drawn details washed out | `drawn_blur_scale` or `face_blur_strength` (lower) |
+| Skin too pale or too strong | `skin_offset` |
+| A piece treated as the wrong thing (skin as cloth) | `"pieces": {"<piece or material name>": "skin"}` |
+| Skin tone leaks onto straps (one material) | `mixed_skin_colour_distance` (lower) |
+
+**Turn it off.** Put `"style": {"enabled": false}` in the manifest and run `tools/pipeline.sh style <id>`. The original model is imported again. Running the step twice gives the same result.
+
+See-through materials (a blush layer, for example) are left with their own look, and the step prints a note naming them.
+
 ## Adding another look (skin) to a character
 
 One character can have several looks (for example normal, super, shadow): same stats and moves, different model. Each

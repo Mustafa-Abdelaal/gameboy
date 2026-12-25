@@ -26,6 +26,7 @@ os.chdir(ROOT)  # every path below is relative to the repo root (Windows tools m
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "tools", "pipeline"))
 import cleanup  # moves files into inbox/ and trash/ (tools/cleanup.py)
+import style_fit  # the style step (tools/pipeline/style_fit.py)
 
 BLENDER = "tools/blender/run_blender.sh"
 GODOT = "tools/godot.sh"
@@ -40,6 +41,7 @@ STEPS = [
     ("attach", "auto", "put hair, wings and other dropped pieces back on the skeleton"),
     ("convert", "auto", "(already-rigged models) pack the model into one self-contained .glb"),
     ("bonemap", "auto", "(already-rigged models with their own bone names) check the bone map"),
+    ("style", "auto", "(models not from Star Rail) make the look fit the Star Rail heroes: soft shading, calmer textures, ink line"),
     ("import", "auto", "copy into assets and let Godot import it with the humanoid bone map"),
     ("model", "auto", "build the model scene (the model plus an animation player)"),
     ("anims", "auto", "build the standard animations for this skeleton"),
@@ -633,19 +635,58 @@ def glb_bone_names(glb_path):
         return set()
 
 
-def cmd_import(cid, args):
-    m = load_manifest(cid)
-    if not os.path.exists(work(cid, cid + "_rigged.glb")):  # 'finish' moved it to trash/: make it again from the original
+def ensure_rigged(cid):
+    """'finish' moves the rigged file to trash/: make it again from the original."""
+    if not os.path.exists(work(cid, cid + "_rigged.glb")):
         if is_rigged(cid):
             cmd_convert(cid, [])
         elif os.path.exists(mixamo_path(cid)):
             cmd_attach(cid, [])
+
+
+def run_style(cid):
+    """tools/pipeline/style_fit.py: writes the styled model and its pictures. Godot imports here only if the hero is in the game."""
+    cmd = [sys.executable, "tools/pipeline/style_fit.py", cid]
+    if not os.path.exists(adir(cid, cid + ".glb.import")):
+        cmd.append("--no-import")
+    run_or_fail("style", cid, cmd, "style")
+    say(tail(work(cid, "logs", "style.log"), 12))
+
+
+def cmd_style(cid, args, explicit=True):
+    """Make an imported character fit the Star Rail look (docs/plans/style-fit.md)."""
+    m = load_manifest(cid)
+    reason = style_fit.skip_reason(cid, m, explicit)
+    t0 = time.time()
+    outputs = []
+    if reason:
+        say("style: skipped, %s." % reason)
+        asset = adir(cid, cid + ".glb")
+        if m.get("style", {}).get("enabled") is False and os.path.exists(asset) and style_fit.is_styled(asset):
+            ensure_rigged(cid)
+            run_style(cid)  # off: puts the original model back
+    else:
+        ensure_rigged(cid)
+        if rigged_source(cid, m) is None:
+            die("There is no rigged file yet. Run attach first (after the Mixamo step).")
+        run_style(cid)
+        outputs = [work(cid, cid + "_styled.glb")]
+    mark_done(cid, "style", outputs, time.time() - t0)
+
+
+def cmd_import(cid, args):
+    m = load_manifest(cid)
+    ensure_rigged(cid)
     src = rigged_source(cid, m)
     if src is None:
         die("There is no rigged file yet. Run attach first (after the Mixamo step).")
     t0 = time.time()
     os.makedirs(adir(cid), exist_ok=True)
     glb = adir(cid, cid + ".glb")
+    if m.get("style", {}).get("enabled"):  # a styled hero: import the styled model, not the original
+        if style_fit.stale(cid):
+            run_style(cid)
+        src = work(cid, cid + "_styled.glb")
     shutil.copy(src, glb)
     for stale in glob.glob(".godot/imported/%s.glb-*" % cid):
         os.remove(stale)
@@ -906,6 +947,8 @@ def cmd_wire(cid, args):
     with open(path, "w") as f:
         f.write("\n".join(out) + "\n")
     say("Wrote %s." % path)
+    if m.get("style", {}).get("enabled") and os.path.exists(os.path.join("content", "presentation", "toon", cid + "_toon.tres")):
+        style_fit.set_skin(cid, True)  # the style step ran before there was a skin to hold its preset
     ensure_hero_json(cid)
     if new_skin:    # an existing skin keeps its idle; `idle <id>` changes it on request
         cmd_idle(cid, [])
@@ -1282,12 +1325,17 @@ def rewrite_paths(cid, pairs):
                 open(path, "w").write(new)
 
 
+def step_counts(st, name):
+    """Done, or not needed any more: a hero imported before the style step existed is not restyled by itself."""
+    return step_done(st, name) or (name == "style" and step_done(st, "import"))
+
+
 def all_steps_done(cid):
     st = load_status(cid)
     already = is_rigged(cid)
     for name, who, what in STEPS:
         skipped = (already and name in SKIP_IF_RIGGED) or (not already and name in SKIP_IF_NOT_RIGGED)
-        if not skipped and not step_done(st, name):
+        if not skipped and not step_counts(st, name):
             return False
     return True
 
@@ -1372,7 +1420,7 @@ def cmd_status(cid, args):
     nxt = None
     for name, who, what in STEPS:
         skipped = (already and name in SKIP_IF_RIGGED) or (not already and name in SKIP_IF_NOT_RIGGED)
-        if step_done(st, name):
+        if step_counts(st, name):
             mark = "[done]  "
         elif skipped:
             mark = "[skip]  "
@@ -1410,12 +1458,15 @@ def cmd_all(cid, args):
                 cmd_mixamo(cid, [])
                 return
             continue
-        if step_done(st, name) and not redo and name not in ("shared", "stock"):
+        if step_counts(st, name) and not redo and name not in ("shared", "stock"):
             say("== %s: already done (use --redo to run again)" % name)
             continue
         say("\n== %s ==" % name)
         t0 = time.time()
-        COMMANDS[name](cid, [])
+        if name == "style":
+            cmd_style(cid, [], explicit=False)
+        else:
+            COMMANDS[name](cid, [])
         st = load_status(cid)
         if name == "bonemap" and "bonemap" not in st["steps"]:
             return
@@ -1428,7 +1479,7 @@ def cmd_all(cid, args):
 
 COMMANDS = {
     "init": cmd_init, "status": cmd_status, "inspect": cmd_inspect, "prep": cmd_prep,
-    "mixamo": cmd_mixamo, "mixamo-done": cmd_mixamo_done, "attach": cmd_attach, "convert": cmd_convert, "bonemap": cmd_bonemap, "import": cmd_import,
+    "mixamo": cmd_mixamo, "mixamo-done": cmd_mixamo_done, "attach": cmd_attach, "convert": cmd_convert, "bonemap": cmd_bonemap, "style": cmd_style, "import": cmd_import,
     "model": cmd_model, "anims": cmd_anims, "qa": cmd_qa, "sheets": cmd_sheets, "wire": cmd_wire,
     "shared": cmd_shared, "stock": cmd_stock, "add-skin": cmd_add_skin, "finish": cmd_finish,
     "hero": cmd_hero, "idle": cmd_idle,
