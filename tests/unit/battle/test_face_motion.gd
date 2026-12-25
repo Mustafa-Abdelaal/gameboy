@@ -240,16 +240,26 @@ func test_bones_snap_into_pain_and_take_a_strength() -> void:
 	var face := _view("welt")._face
 	var data := _set_of(&"welt_default")
 	var skeleton := face._channels[0].node as Skeleton3D
-	var c := _channel(face, "lipLower_M", Animation.TYPE_POSITION_3D)
-	assert_bool(c.tracks.has(data.rest_clip)).is_false()  # his neutral leaves this bone to the body
-	face.set_expression(&"neutral", true)  # so the pose read next is the body's, not another face's
+	# The bone pain moves furthest. His lips stay at rest (the mouth is face shapes), so it is a brow or a lid.
+	var c = null
+	var reach := 0.0
+	for each in face._channels:
+		if each.type != Animation.TYPE_POSITION_3D or not each.tracks.has(&"hurt") or not each.tracks.has(data.rest_clip):
+			continue
+		var pain: Vector3 = FacePlayer._sample(data.library.get_animation(&"hurt"), each, &"hurt", 0.0)
+		var calm: Vector3 = FacePlayer._sample(data.library.get_animation(data.rest_clip), each, data.rest_clip, 0.0)
+		if pain.distance_to(calm) > reach:
+			reach = pain.distance_to(calm)
+			c = each
+	assert_float(reach).is_greater(0.0001)
+	face.set_expression(&"neutral", true)  # so the pose read next is his calm face, not another one
 	var rest := skeleton.get_bone_pose_position(c.index)
 	var full: Vector3 = FacePlayer._sample(data.library.get_animation(&"hurt"), c, &"hurt", 0.0)
 	face.on_moment(&"hit")
 	assert_vector(skeleton.get_bone_pose_position(c.index)).is_equal_approx(full, Vector3.ONE * 0.00001)
 	face.hold(&"hurt", true, 0.5)
 	assert_vector(skeleton.get_bone_pose_position(c.index)).is_equal_approx(rest.lerp(full, 0.5), Vector3.ONE * 0.00001)
-	face.set_expression(&"neutral", true)  # nothing moved the body since: its own pose is still the rest
+	face.set_expression(&"neutral", true)  # back to the calm face
 	assert_vector(skeleton.get_bone_pose_position(c.index)).is_equal_approx(rest, Vector3.ONE * 0.00001)
 
 
@@ -291,5 +301,31 @@ func test_a_heavy_blow_shows_the_heavy_pain_and_a_light_one_the_light() -> void:
 
 func test_a_face_with_one_pain_uses_it_for_a_heavy_blow_too() -> void:
 	var view := _view("welt")
+	var one_pain: FaceSet = view._face._set.duplicate()  # a copy: the loaded data stays as it is
+	one_pain.moments = one_pain.moments.duplicate()
+	one_pain.moments.erase(&"hit_heavy")
+	view._face._set = one_pain
 	view.play_hit({}, FeedbackLibrary.Tier.HEAVY)
 	assert_str(String(view._face.current_expression())).is_equal("hurt")
+
+
+## Each Star Rail hero with a mouth: a FacePlayer, a shout that sets a mouth shape, and a shape that
+## really moves points of the face mesh.
+func test_a_star_rail_hero_opens_the_mouth(who: String, test_parameters := [["welt"], ["saber"], ["phainon"], ["mydei"]]) -> void:
+	var face := _view(who)._face
+	assert_object(face).is_not_null()
+	var open := _channel(face, "Mouth_Fury01", Animation.TYPE_BLEND_SHAPE)
+	assert_object(open).is_not_null()
+	assert_float(_on_model(face, "Mouth_Fury01")).is_equal_approx(0.0, 0.001)
+	face.set_expression(&"shout")
+	_tick(face, 60)
+	assert_float(_on_model(face, "Mouth_Fury01")).is_greater(0.3)
+	var node := open.node as MeshInstance3D
+	var mesh := node.mesh as ArrayMesh
+	var rest: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var moved: PackedVector3Array = mesh.surface_get_blend_shape_arrays(0)[open.index][Mesh.ARRAY_VERTEX]
+	var furthest := 0.0
+	for i in rest.size():
+		var offset := moved[i] if mesh.blend_shape_mode == Mesh.BLEND_SHAPE_MODE_RELATIVE else moved[i] - rest[i]
+		furthest = maxf(furthest, offset.length())
+	assert_float(furthest).is_greater(0.001)

@@ -56,14 +56,45 @@ A face shape (blend shape) is a stored change of the mesh, such as "left eye shu
 - Her real eyes sit behind a hole in the face skin. A shut eye must close that hole: list `eye_shut_l` / `eye_shut_r`
   (1 = shut) under `Face_Eye` next to the lid shapes, or the eyeball shows through the lid.
 
+## Giving a Star Rail hero a mouth
+
+The game's Star Rail models move brows and eyelids with face bones (a bone is a hidden handle inside the model
+that drags the skin near it), but their mouths hardly open. So the mouth comes from face shapes (a face shape is a
+saved second position of the face, mixed in from 0 to 1). Welt, Saber, Phainon and Mydei have this.
+
+1. `tools/pipeline/mouth_shapes.sh <id>` copies 17 mouth shapes from Raiden Shogun's face
+   (`pipeline/mouth_source/raiden_face.glb`) into `assets/characters/<id>/<id>.glb` (the model file), then run
+   `tools/godot.sh headless --import`. It needs `uv` (a tool that fetches the two Python libraries it uses).
+   **Run it again after anything rewrites that model file** (a new export, import or character build), or the
+   mouth stops opening. The untouched original is kept as `pipeline/<id>/work/<id>_before_mouths.glb`.
+2. It also marks where the outline must not be drawn (teeth and the inside of the mouth), as a colour stored on
+   each point of the face. `game/battle/toon_outline.gdshader` reads it (a shader is a small program that tells
+   the graphics card how to draw).
+   The copied teeth would show as a square white block, so `pipeline/mouth_source/teeth.json` pushes the lower
+   row out of sight and makes the upper row narrower. Change the numbers there and run the command again.
+3. `pipeline/<id>/face_clips.json` says, per expression, which of the hero's own Star Rail face clips to use (a
+   clip is a short saved movement), how strongly (`weight`), and which mouth shapes (`shapes`). The lips' bones
+   stay at rest. Build the library with `tools/anim/face_import.sh res://pipeline/<id>/face_clips.json`.
+4. Check the look with `tools/anim/face_sheet.sh` (now drawn with the battle's light and outline; a shut blink
+   is at `blink@0.067`).
+5. Add a face set for the skin in `content/presentation/face_expressions.tres` (copy one of the four).
+
+Phainon's own face clips could not be exported (our list of where the game keeps its files is out of date), so
+his file borrows Mydei's: `onto_rest` takes how far each bone moves in Mydei's clip and applies that move to
+Phainon's own resting face.
+
+Body clips of these heroes also move the face bones. They do not fight the expressions: every library keys those
+bones, and `FacePlayer` writes the face after the body clip on every frame. Their eyes only move when a cue says
+where to look (`cue_only`). None of the four has mouth timings for their voice yet, so they do not lip-sync (move
+the mouth along with the voice).
+
 ## Speaking (since 2026-12-24)
 
 While one of the hero's own voice files plays, `FacePlayer` lays the mouth opening over the expression of the moment. Data: `FaceSet.mouth` (`FaceMouth`: which shape opens and how far, how much of the smile stays) and `content/audio/mouth/<hero>.tres` (`MouthTimings`: how open, 30 numbers a second per sound file, made from the loudness of the voice). It follows the position of the sound that is playing, so it slows down, stops and is cut off with it. Without that data the mouth stays as before. How to make it: skill `voice-lines`.
 
 ## Limits
 
-- The game has no open-mouth clip. `shout`, `hurt` and `smile` add a lower-lip drop (metres, in the json `add` lists)
-  on top of the closest clip (Angry, Battle_Hit, Gentle). The mouth interior and teeth are in the model.
+- The game has no open-mouth clip, so open mouths come from the face shapes (see "Giving a Star Rail hero a mouth").
 - The clips also carry 17 face-shader float curves (`material.<hash>`); they are ignored.
 
 ## Proof tools (invisible capture)

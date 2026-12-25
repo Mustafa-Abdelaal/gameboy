@@ -4,6 +4,9 @@
 [ext_resource type="Script" path="res://game/content_types/face_set.gd" id="2"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/welt/welt_face.res" id="3"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/alice/alice_face.res" id="4"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/saber/saber_face.res" id="face_saber"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/phainon/phainon_face.res" id="face_phainon"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/mydei/mydei_face.res" id="face_mydei"]
 [ext_resource type="Script" path="res://game/content_types/face_mouth.gd" id="mouth"]
 [ext_resource type="Resource" path="res://content/audio/mouth/alice.tres" id="mouth_alice"]
 [ext_resource type="Script" path="res://game/content_types/face_pace.gd" id="pace"]
@@ -145,11 +148,13 @@ moments = {
 &"attack": &"focused",
 &"defeat": &"hurt",
 &"hit": &"hurt",
+&"hit_heavy": &"hurt_heavy",
 &"ultimate": &"shout",
 &"victory": &"smile"
 }
 hold_seconds = {
 &"hurt": 0.9,
+&"hurt_heavy": 1.7,
 &"shout": 1.6
 }
 parts = Dictionary[String, StringName]({
@@ -165,16 +170,24 @@ parts = Dictionary[String, StringName]({
 "mouth": &"mouth",
 "DownTeeth": &"mouth",
 "UpTeeth": &"mouth",
-"tongue": &"mouth"
+"tongue": &"mouth",
+"Mouth_": &"mouth",
+"eyeEnd_": &"lids",
+"chhek_": &"mouth",
+"JawdnEnd_": &"mouth"
 })
 pace = SubResource("Pace_default")
 paces = Dictionary[StringName, ExtResource("pace")]({
+&"angry": SubResource("Pace_angry"),
 &"hurt": SubResource("Pace_snap"),
-&"shout": SubResource("Pace_surprise")
+&"hurt_heavy": SubResource("Pace_snap"),
+&"shout": SubResource("Pace_surprise"),
+&"surprised": SubResource("Pace_surprise")
 })
 back_pace = SubResource("Pace_back")
 leave_paces = Dictionary[StringName, ExtResource("pace")]({
-&"hurt": SubResource("Pace_pain_leave")
+&"hurt": SubResource("Pace_pain_leave"),
+&"hurt_heavy": SubResource("Pace_pain_leave")
 })
 rest_clip = &"neutral"
 min_strength = 0.4
@@ -187,17 +200,279 @@ eye_shut_from = 0.95
 blink_clip = &"blink"
 blink_min_seconds = 2.0
 blink_max_seconds = 5.0
-blink_in = Array[StringName]([&"focused", &"smile", &"neutral"])
+blink_in = Array[StringName]([&"neutral", &"focused", &"half_smile", &"smile", &"determined", &"angry"])
 words = Dictionary[StringName, StringName]({
-&"angry": &"focused",
+&"big_grin": &"smile",
+&"calm_menace": &"focused",
 &"cold": &"focused",
+&"comic_pause": &"neutral",
+&"delighted": &"smile",
+&"effort": &"shout",
+&"eyes_shut_happy": &"smile",
 &"grin": &"smile",
-&"half_smile": &"smile",
 &"innocent": &"smile",
+&"innocent_smile": &"smile",
+&"oh": &"surprised",
 &"pain": &"hurt",
-&"wide_smile": &"smile"
+&"pleased": &"half_smile",
+&"relief": &"half_smile",
+&"smug": &"half_smile",
+&"wide_smile": &"smile",
+&"wink": &"half_smile"
 })
-eyes_shut = Array[StringName]([&"hurt"])
+eyes_shut = Array[StringName]([&"hurt", &"hurt_heavy"])
+
+[sub_resource type="Resource" id="Resource_saber"]
+script = ExtResource("2")
+skin_id = &"saber_default"
+gaze = SubResource("Gaze_welt")
+library = ExtResource("face_saber")
+idle = &"neutral"
+moments = {
+&"attack": &"determined",
+&"defeat": &"hurt",
+&"hit": &"hurt",
+&"hit_heavy": &"hurt_heavy",
+&"ultimate": &"shout",
+&"victory": &"half_smile"
+}
+hold_seconds = {
+&"hurt": 0.9,
+&"hurt_heavy": 1.7,
+&"shout": 1.6
+}
+parts = Dictionary[String, StringName]({
+"eyedn_": &"lids",
+"eyeup_": &"lids",
+"eyeconner_": &"lids",
+"socketUpper": &"lids",
+"eye_": &"gaze",
+"orbit_": &"gaze",
+"brow_": &"brows",
+"eyebrow_": &"brows",
+"lip": &"mouth",
+"mouth": &"mouth",
+"DownTeeth": &"mouth",
+"UpTeeth": &"mouth",
+"tongue": &"mouth",
+"Mouth_": &"mouth",
+"eyeEnd_": &"lids",
+"chhek_": &"mouth",
+"JawdnEnd_": &"mouth"
+})
+pace = SubResource("Pace_default")
+paces = Dictionary[StringName, ExtResource("pace")]({
+&"angry": SubResource("Pace_angry"),
+&"hurt": SubResource("Pace_snap"),
+&"hurt_heavy": SubResource("Pace_snap"),
+&"shout": SubResource("Pace_surprise"),
+&"surprised": SubResource("Pace_surprise")
+})
+back_pace = SubResource("Pace_back")
+leave_paces = Dictionary[StringName, ExtResource("pace")]({
+&"hurt": SubResource("Pace_pain_leave"),
+&"hurt_heavy": SubResource("Pace_pain_leave")
+})
+rest_clip = &"neutral"
+min_strength = 0.4
+blink_close_frames = 4
+blink_shut_frames = 2
+blink_open_frames = 7
+blink_frames_before_contact = 20
+blink_frames_after_contact = 10
+eye_shut_from = 0.95
+blink_clip = &"blink"
+blink_min_seconds = 2.0
+blink_max_seconds = 5.0
+blink_in = Array[StringName]([&"neutral", &"focused", &"half_smile", &"smile", &"determined", &"angry"])
+words = Dictionary[StringName, StringName]({
+&"big_grin": &"smile",
+&"calm_menace": &"focused",
+&"cold": &"focused",
+&"comic_pause": &"neutral",
+&"delighted": &"smile",
+&"effort": &"shout",
+&"eyes_shut_happy": &"smile",
+&"grin": &"smile",
+&"innocent": &"smile",
+&"innocent_smile": &"smile",
+&"oh": &"surprised",
+&"pain": &"hurt",
+&"pleased": &"half_smile",
+&"relief": &"half_smile",
+&"smug": &"half_smile",
+&"wide_smile": &"smile",
+&"wink": &"half_smile"
+})
+eyes_shut = Array[StringName]([&"hurt", &"hurt_heavy"])
+
+[sub_resource type="Resource" id="Resource_phainon"]
+script = ExtResource("2")
+skin_id = &"phainon_default"
+gaze = SubResource("Gaze_welt")
+library = ExtResource("face_phainon")
+idle = &"neutral"
+moments = {
+&"attack": &"determined",
+&"defeat": &"hurt",
+&"hit": &"hurt",
+&"hit_heavy": &"hurt_heavy",
+&"ultimate": &"shout",
+&"victory": &"smile"
+}
+hold_seconds = {
+&"hurt": 0.9,
+&"hurt_heavy": 1.7,
+&"shout": 1.6
+}
+parts = Dictionary[String, StringName]({
+"eyedn_": &"lids",
+"eyeup_": &"lids",
+"eyeconner_": &"lids",
+"socketUpper": &"lids",
+"eye_": &"gaze",
+"orbit_": &"gaze",
+"brow_": &"brows",
+"eyebrow_": &"brows",
+"lip": &"mouth",
+"mouth": &"mouth",
+"DownTeeth": &"mouth",
+"UpTeeth": &"mouth",
+"tongue": &"mouth",
+"Mouth_": &"mouth",
+"eyeEnd_": &"lids",
+"chhek_": &"mouth",
+"JawdnEnd_": &"mouth"
+})
+pace = SubResource("Pace_default")
+paces = Dictionary[StringName, ExtResource("pace")]({
+&"angry": SubResource("Pace_angry"),
+&"hurt": SubResource("Pace_snap"),
+&"hurt_heavy": SubResource("Pace_snap"),
+&"shout": SubResource("Pace_surprise"),
+&"surprised": SubResource("Pace_surprise")
+})
+back_pace = SubResource("Pace_back")
+leave_paces = Dictionary[StringName, ExtResource("pace")]({
+&"hurt": SubResource("Pace_pain_leave"),
+&"hurt_heavy": SubResource("Pace_pain_leave")
+})
+rest_clip = &"neutral"
+min_strength = 0.4
+blink_close_frames = 4
+blink_shut_frames = 2
+blink_open_frames = 7
+blink_frames_before_contact = 20
+blink_frames_after_contact = 10
+eye_shut_from = 0.95
+blink_clip = &"blink"
+blink_min_seconds = 2.0
+blink_max_seconds = 5.0
+blink_in = Array[StringName]([&"neutral", &"focused", &"half_smile", &"smile", &"determined", &"angry"])
+words = Dictionary[StringName, StringName]({
+&"big_grin": &"smile",
+&"calm_menace": &"focused",
+&"cold": &"focused",
+&"comic_pause": &"neutral",
+&"delighted": &"smile",
+&"effort": &"shout",
+&"eyes_shut_happy": &"smile",
+&"grin": &"smile",
+&"innocent": &"smile",
+&"innocent_smile": &"smile",
+&"oh": &"surprised",
+&"pain": &"hurt",
+&"pleased": &"half_smile",
+&"relief": &"half_smile",
+&"smug": &"half_smile",
+&"wide_smile": &"smile",
+&"wink": &"half_smile"
+})
+eyes_shut = Array[StringName]([&"hurt", &"hurt_heavy"])
+
+[sub_resource type="Resource" id="Resource_mydei"]
+script = ExtResource("2")
+skin_id = &"mydei_default"
+gaze = SubResource("Gaze_welt")
+library = ExtResource("face_mydei")
+idle = &"focused"
+moments = {
+&"attack": &"determined",
+&"defeat": &"hurt",
+&"hit": &"hurt",
+&"hit_heavy": &"hurt_heavy",
+&"ultimate": &"shout",
+&"victory": &"smile"
+}
+hold_seconds = {
+&"hurt": 0.9,
+&"hurt_heavy": 1.7,
+&"shout": 1.6
+}
+parts = Dictionary[String, StringName]({
+"eyedn_": &"lids",
+"eyeup_": &"lids",
+"eyeconner_": &"lids",
+"socketUpper": &"lids",
+"eye_": &"gaze",
+"orbit_": &"gaze",
+"brow_": &"brows",
+"eyebrow_": &"brows",
+"lip": &"mouth",
+"mouth": &"mouth",
+"DownTeeth": &"mouth",
+"UpTeeth": &"mouth",
+"tongue": &"mouth",
+"Mouth_": &"mouth",
+"eyeEnd_": &"lids",
+"chhek_": &"mouth",
+"JawdnEnd_": &"mouth"
+})
+pace = SubResource("Pace_default")
+paces = Dictionary[StringName, ExtResource("pace")]({
+&"angry": SubResource("Pace_angry"),
+&"hurt": SubResource("Pace_snap"),
+&"hurt_heavy": SubResource("Pace_snap"),
+&"shout": SubResource("Pace_surprise"),
+&"surprised": SubResource("Pace_surprise")
+})
+back_pace = SubResource("Pace_back")
+leave_paces = Dictionary[StringName, ExtResource("pace")]({
+&"hurt": SubResource("Pace_pain_leave"),
+&"hurt_heavy": SubResource("Pace_pain_leave")
+})
+rest_clip = &"neutral"
+min_strength = 0.4
+blink_close_frames = 4
+blink_shut_frames = 2
+blink_open_frames = 7
+blink_frames_before_contact = 20
+blink_frames_after_contact = 10
+eye_shut_from = 0.95
+blink_clip = &"blink"
+blink_min_seconds = 2.0
+blink_max_seconds = 5.0
+blink_in = Array[StringName]([&"neutral", &"focused", &"half_smile", &"smile", &"determined", &"angry"])
+words = Dictionary[StringName, StringName]({
+&"big_grin": &"smile",
+&"calm_menace": &"focused",
+&"cold": &"focused",
+&"comic_pause": &"neutral",
+&"delighted": &"smile",
+&"effort": &"shout",
+&"eyes_shut_happy": &"smile",
+&"grin": &"smile",
+&"innocent": &"smile",
+&"innocent_smile": &"smile",
+&"oh": &"surprised",
+&"pain": &"hurt",
+&"pleased": &"half_smile",
+&"relief": &"half_smile",
+&"smug": &"half_smile",
+&"wide_smile": &"smile",
+&"wink": &"half_smile"
+})
+eyes_shut = Array[StringName]([&"hurt", &"hurt_heavy"])
 
 [sub_resource type="Resource" id="Mouth_alice"]
 script = ExtResource("mouth")
@@ -288,4 +563,4 @@ mouth = SubResource("Mouth_alice")
 [resource]
 script = ExtResource("1")
 id = &"face_expressions"
-sets = Array[ExtResource("2")]([SubResource("Resource_welt"), SubResource("Resource_alice")])
+sets = Array[ExtResource("2")]([SubResource("Resource_welt"), SubResource("Resource_alice"), SubResource("Resource_saber"), SubResource("Resource_phainon"), SubResource("Resource_mydei")])

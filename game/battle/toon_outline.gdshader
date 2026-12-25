@@ -27,6 +27,7 @@ void vertex() {
 	dir = normalize(dir + vec2(1e-6));
 	float dist_scale = clamp(ref_distance / max(-view_pos.z, 0.01), width_clamp.x, width_clamp.y);
 	float w = width_px * dist_scale * VIEWPORT_SIZE.y / reference_height;
+	w *= min(COLOR.a * 2.0, 1.0); // ink mask: 0 = no line (teeth, inside of a mouth). A mesh with no colours reads 1
 	// The sun's shadow map is drawn with an orthographic projection: no hull there, or it would
 	// cast a fat shadow. Godot 4.8 has no built-in that says "this is the shadow pass". This only
 	// works while the game camera is perspective (the battle camera is).

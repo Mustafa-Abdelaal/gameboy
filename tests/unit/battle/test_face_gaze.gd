@@ -292,6 +292,6 @@ func test_a_hero_without_eye_data_gets_no_helper() -> void:
 	view.auto_tick = false
 	add_child(view)
 	auto_free(view)
-	view.setup(Combatant.from_character(load("res://content/characters/saber.tres"), 0), load(CONFIG_PATH))
+	view.setup(Combatant.from_character(load("res://content/characters/gintoki.tres"), 0), load(CONFIG_PATH))
 	assert_object(_eyes(view)).is_null()
 	view.tick(STEP)

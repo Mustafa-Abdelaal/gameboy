@@ -76,7 +76,7 @@ func test_a_hit_or_a_defeat_takes_the_face_back() -> void:
 
 func test_an_unknown_expression_changes_nothing() -> void:
 	var view := _view("welt")
-	assert_bool(view.hold_face(&"surprised")).is_false()
+	assert_bool(view.hold_face(&"no_such_face")).is_false()
 	assert_str(_now(view)).is_equal("focused")
 	view._face.on_moment(&"victory")
 	assert_str(_now(view)).is_equal("smile")  # and nothing is held

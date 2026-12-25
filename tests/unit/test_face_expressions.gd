@@ -121,6 +121,22 @@ func test_alice_understands_every_face_word_of_the_move_forms() -> void:
 		assert_str(String(face.expression_for(StringName(word.strip_edges())))).override_failure_message("Alice has nothing for '%s'" % word).is_not_empty()
 
 
+## The Star Rail heroes that got mouths: every expression is theirs, so any move form works for them.
+const STAR_RAIL_HEROES := [&"welt_default", &"saber_default", &"phainon_default", &"mydei_default"]
+
+
+func test_every_star_rail_hero_has_every_expression_and_word() -> void:
+	var line := RegEx.create_from_string("\\*\\*Face\\*\\*: ([^.]+)\\.").search(FileAccess.get_file_as_string(FORM_LISTS))
+	var words := line.get_string(1).replace("\n", " ").split(",", false)
+	for skin: StringName in STAR_RAIL_HEROES:
+		var face := _data().set_for(skin)
+		assert_object(face).override_failure_message("no face for %s" % skin).is_not_null()
+		for id in [&"neutral", &"focused", &"half_smile", &"smile", &"angry", &"shout", &"hurt", &"hurt_heavy", &"surprised", &"determined", &"blink"]:
+			assert_bool(face.library.has_animation(id)).override_failure_message("%s: no %s" % [skin, id]).is_true()
+		for word in words:
+			assert_str(String(face.expression_for(StringName(word.strip_edges())))).override_failure_message("%s has nothing for '%s'" % [skin, word]).is_not_empty()
+
+
 func test_an_own_expression_wins_over_a_word() -> void:
 	var face := FaceSet.new()
 	face.library = _library([&"neutral", &"angry", &"blink"])

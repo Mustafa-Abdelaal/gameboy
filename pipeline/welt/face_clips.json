@@ -1,5 +1,5 @@
 {
- "_about": "Welt's face library. Source: Star Rail Emo_Welt_00 clips (assets/asbres/characters/emotionclip/avatar/welt_00), converted by tools/anim/unity_anim_to_glb.py. The game has no open-mouth clip: shout, hurt and smile add a lower-lip drop (metres) on top of the closest clip. Rebuild: tools/anim/face_import.sh. See docs/pipeline/face-expressions.md.",
+ "_about": "Welt's face library. Source: Star Rail Emo_Welt_00 clips, converted by tools/anim/unity_anim_to_glb.py (brows, lids, lip bones); the mouth opens with the face shapes of tools/pipeline/mouth_shapes.sh. Rebuild: tools/anim/face_import.sh. See docs/pipeline/face-expressions.md.",
  "model": "res://assets/characters/welt/welt_model.tscn",
  "glb": "res://pipeline/welt/work/face_all.glb",
  "out": "res://assets/characters/welt/welt_face.res",
@@ -12,178 +12,21 @@
   },
   "shout": {
    "from": "Ani_PhotoGraph_Angry",
-   "add": [
-    {
-     "bone": "lipLower_M",
-     "move": [
-      0,
-      -0.015,
-      0
-     ]
-    },
-    {
-     "bone": "lipLower_00_L",
-     "move": [
-      0,
-      -0.015,
-      0
-     ]
-    },
-    {
-     "bone": "lipLower_00_R",
-     "move": [
-      0,
-      -0.015,
-      0
-     ]
-    },
-    {
-     "bone": "lipLower_01_L",
-     "move": [
-      0,
-      -0.015,
-      0
-     ]
-    },
-    {
-     "bone": "lipLower_01_R",
-     "move": [
-      0,
-      -0.015,
-      0
-     ]
-    },
-    {
-     "bone": "lipUpper_M",
-     "move": [
-      0,
-      0.004,
-      0
-     ]
-    },
-    {
-     "bone": "lipUpper_00_L",
-     "move": [
-      0,
-      0.004,
-      0
-     ]
-    },
-    {
-     "bone": "lipUpper_00_R",
-     "move": [
-      0,
-      0.004,
-      0
-     ]
-    },
-    {
-     "bone": "lipUpper_01_L",
-     "move": [
-      0,
-      0.004,
-      0
-     ]
-    },
-    {
-     "bone": "lipUpper_01_R",
-     "move": [
-      0,
-      0.004,
-      0
-     ]
-    }
-   ]
+   "shapes": {
+    "Mouth_Fury01": 0.5
+   }
   },
   "hurt": {
    "from": "Ani_Battle_Hit",
-   "add": [
-    {
-     "bone": "lipLower_M",
-     "move": [
-      0,
-      -0.006,
-      0
-     ]
-    },
-    {
-     "bone": "lipLower_00_L",
-     "move": [
-      0,
-      -0.006,
-      0
-     ]
-    },
-    {
-     "bone": "lipLower_00_R",
-     "move": [
-      0,
-      -0.006,
-      0
-     ]
-    },
-    {
-     "bone": "lipLower_01_L",
-     "move": [
-      0,
-      -0.006,
-      0
-     ]
-    },
-    {
-     "bone": "lipLower_01_R",
-     "move": [
-      0,
-      -0.006,
-      0
-     ]
-    }
-   ]
+   "shapes": {
+    "Mouth_Angry03": 0.55
+   }
   },
   "smile": {
    "from": "Ani_PhotoGraph_Gentle",
-   "add": [
-    {
-     "bone": "lipLower_M",
-     "move": [
-      0,
-      -0.006,
-      0
-     ]
-    },
-    {
-     "bone": "lipLower_00_L",
-     "move": [
-      0,
-      -0.006,
-      0
-     ]
-    },
-    {
-     "bone": "lipLower_00_R",
-     "move": [
-      0,
-      -0.006,
-      0
-     ]
-    },
-    {
-     "bone": "lipLower_01_L",
-     "move": [
-      0,
-      -0.006,
-      0
-     ]
-    },
-    {
-     "bone": "lipLower_01_R",
-     "move": [
-      0,
-      -0.006,
-      0
-     ]
-    }
-   ]
+   "shapes": {
+    "Mouth_Smile01": 0.55
+   }
   },
   "blink": {
    "from": "Ani_Blink",
@@ -191,6 +34,53 @@
     "eyeup_",
     "eyedn_"
    ]
+  },
+  "half_smile": {
+   "from": "Ani_PhotoGraph_Gentle",
+   "weight": 0.55,
+   "shapes": {
+    "Mouth_Smile01": 0.3
+   }
+  },
+  "angry": {
+   "from": "Ani_PhotoGraph_Angry",
+   "weight": 1.6,
+   "shapes": {
+    "Mouth_Angry02": 0.45
+   }
+  },
+  "hurt_heavy": {
+   "from": "Ani_Battle_Hit",
+   "parts": [
+    {
+     "from": "Ani_PhotoGraph_Trouble",
+     "bones": [
+      "brow_",
+      "eyebrow_"
+     ]
+    }
+   ],
+   "shapes": {
+    "Mouth_Angry03": 0.45,
+    "Mouth_A01": 0.3
+   }
+  },
+  "surprised": {
+   "from": "Ani_PhotoGraph_Surprise",
+   "weight": 1.2,
+   "shapes": {
+    "Mouth_A01": 0.25,
+    "Mouth_Line02": 0.25
+   }
+  },
+  "determined": {
+   "from": "Ani_PhotoGraph_Angry",
+   "weight": 1.2,
+   "shapes": {
+    "Mouth_Angry01": 0.4
+   }
   }
- }
+ },
+ "rest": "Ani_Default",
+ "shape_mesh": "Face"
 }
