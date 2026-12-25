@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
-multiplier = 0.95
+multiplier = 1.0
 hits = 1
 target = 0
 timing = 0
@@ -14,11 +14,12 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"mash_basic"
-display_name = "Jab"
-description = "Plain 1-hit basic."
+display_name = "Shield Bash"
+description = "One hit with the shield. Earns a skill point."
 kind = 0
 skill_point_change = 1
-energy_gain = 24
+energy_gain = 22
 energy_cost = 0
 pick = 1
 effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])
+impact = 10

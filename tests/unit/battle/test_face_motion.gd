@@ -329,3 +329,20 @@ func test_a_star_rail_hero_opens_the_mouth(who: String, test_parameters := [["we
 		var offset := moved[i] if mesh.blend_shape_mode == Mesh.BLEND_SHAPE_MODE_RELATIVE else moved[i] - rest[i]
 		furthest = maxf(furthest, offset.length())
 	assert_float(furthest).is_greater(0.001)
+
+
+## Mash: a shape face. Her shout opens her own mouth shapes, her blink shuts the lids, and her voice
+## lines have a mouth to move.
+func test_mash_shouts_blinks_and_can_speak() -> void:
+	var face := _view("mash")._face
+	assert_object(face).is_not_null()
+	face.set_expression(&"shout")
+	_tick(face, 60)
+	var asked := _want(face, "oral_mshout", &"shout")
+	assert_float(asked).is_greater(0.0)
+	assert_float(_on_model(face, "oral_mshout")).is_equal_approx(asked, 0.001)
+	face.set_expression(&"neutral", true)
+	assert_bool(face.blink_now()).is_true()
+	_tick(face, face.face_set().blink_close_frames + 1)
+	assert_float(_on_model(face, "eyelid_close")).is_greater(0.9)
+	assert_object(face.face_set().mouth).is_not_null()
