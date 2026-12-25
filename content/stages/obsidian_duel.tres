@@ -6,6 +6,8 @@
 [ext_resource type="Shader" path="res://game/battle/sky_void.gdshader" id="4_sky"]
 
 [ext_resource type="Script" path="res://game/content_types/stage_ring.gd" id="5_ring"]
+[ext_resource type="Script" path="res://game/content_types/stage_ambience.gd" id="s_ambience"]
+[ext_resource type="Script" path="res://game/content_types/stage_motes.gd" id="s_motes"]
 
 [sub_resource type="Resource" id="ring_1"]
 script = ExtResource("5_ring")
@@ -161,6 +163,59 @@ shader_parameter/cloud_color = Color(0.05, 0.07, 0.14, 1)
 shader_parameter/cloud_amount = 0.6
 shader_parameter/star_amount = 0.7
 
+[sub_resource type="Resource" id="embers"]
+script = ExtResource("s_motes")
+count = 170
+random_seed = 11
+radius_min = 17.0
+radius_max = 29.0
+height_min = -0.2
+height_max = 13.0
+wind_speed = 0.3
+rise_speed = 0.4
+speed_spread = 0.5
+sway = 0.6
+sway_seconds = 9.0
+size_min = 0.07
+size_max = 0.3
+color = Color(1, 0.36, 0.09, 0.9)
+color_2 = Color(1, 0.66, 0.28, 0.9)
+energy = 2.4
+glow = 1.0
+softness = 1.0
+twinkle = 0.6
+twinkle_seconds = 3.5
+
+[sub_resource type="Resource" id="embers_near"]
+script = ExtResource("s_motes")
+count = 70
+random_seed = 12
+near_camera = true
+near_box = Vector3(9, 5, 9)
+near_fade = Vector2(1, 2.2)
+wind_speed = 0.08
+wind_degrees = 20.0
+rise_speed = 0.12
+speed_spread = 0.5
+sway = 0.15
+sway_seconds = 11.0
+size_min = 0.05
+size_max = 0.2
+color = Color(1, 0.4, 0.12, 0.3)
+color_2 = Color(1, 0.65, 0.3, 0.22)
+energy = 1.0
+glow = 1.0
+softness = 0.6
+twinkle = 0.4
+twinkle_seconds = 6.0
+
+[sub_resource type="Resource" id="ambience"]
+script = ExtResource("s_ambience")
+motes = Array[ExtResource("s_motes")]([SubResource("embers"), SubResource("embers_near")])
+sky_turn_degrees_per_second = 0.35
+hidden_at_light = 0.3
+full_at_light = 0.95
+
 [resource]
 script = ExtResource("1_s")
 id = &"obsidian_duel"
@@ -174,5 +229,6 @@ fog_color = Color(0.02, 0.03, 0.05, 1)
 fog_density = 0.007
 floor_color = Color(0.012, 0.013, 0.018, 1)
 floor_material = SubResource("floor_mat")
+ambience = SubResource("ambience")
 battle_radius = 16.0
 rings = [SubResource("ring_1"), SubResource("ring_2"), SubResource("ring_3"), SubResource("ring_4"), SubResource("ring_5"), SubResource("ring_6"), SubResource("ring_7"), SubResource("ring_8"), SubResource("ring_9")]

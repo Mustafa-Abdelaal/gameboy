@@ -5,6 +5,9 @@ extends RefCounted
 ## When you add a resource type, add its checks here.
 
 
+## The most floating specks a stage's ambience may ask for: they are drawn every frame, all battle long.
+const MAX_STAGE_MOTES := 600
+
 ## Returns one readable line per problem; empty means the data is fine.
 ## `resources` is the list of top-level content resources (one per file).
 ## Warnings (guideline breaks, not errors) from the last validate() call.
@@ -342,6 +345,45 @@ static func _check_stage(c: StageData, problems: PackedStringArray) -> void:
 			problems.append("%s: a prop is missing or has a size of 0" % label)
 			break
 	_check_stage_room(c, label, problems)
+	if c.ambience != null:
+		_check_stage_ambience(c, label, problems)
+
+
+## The floating specks and light shafts stay out of the battle circle, are few, and have sizes and times that work.
+static func _check_stage_ambience(c: StageData, label: String, problems: PackedStringArray) -> void:
+	var a := c.ambience
+	if a.hidden_at_light >= a.full_at_light:
+		problems.append("%s: ambience hidden_at_light must be below full_at_light" % label)
+	var total := 0
+	for i in a.motes.size():
+		var m := a.motes[i]
+		var where := "%s: ambience motes %d" % [label, i]
+		if m == null:
+			problems.append("%s: is empty" % where)
+			continue
+		total += m.count
+		if m.count <= 0 or m.size_min <= 0.0 or m.size_max < m.size_min or m.energy < 0.0 or m.sway < 0.0 or m.stretch < 1.0:
+			problems.append("%s: needs a count and size above 0, a stretch of 1 or more, and no negative energy or sway" % where)
+		if m.sway_seconds <= 0.0 or m.twinkle_seconds <= 0.0:
+			problems.append("%s: sway_seconds and twinkle_seconds must be above 0" % where)
+		if m.near_camera:
+			if minf(m.near_box.x, minf(m.near_box.y, m.near_box.z)) <= 0.0 or m.near_fade.x < 0.0 or m.near_fade.y <= m.near_fade.x:
+				problems.append("%s: near_camera needs a near_box above 0 and a near_fade that rises" % where)
+		else:
+			if m.height_max <= m.height_min or m.radius_max < m.radius_min or m.radius_min <= 0.0:
+				problems.append("%s: needs a radius_min above 0, and maxima above the minima" % where)
+			if m.radius_min - m.sway < c.battle_radius:
+				problems.append("%s: come to %.1f m from the centre, inside the battle circle (%.1f m)" % [where, m.radius_min - m.sway, c.battle_radius])
+	if total > MAX_STAGE_MOTES:
+		problems.append("%s: %d ambience motes, more than %d" % [label, total, MAX_STAGE_MOTES])
+	var s := a.shafts
+	if s == null:
+		return
+	if s.length <= 0.0 or s.strength < 0.0 or s.breathe_seconds <= 0.0 or s.near_fade.x < 0.0 or s.near_fade.y <= s.near_fade.x:
+		problems.append("%s: ambience shafts need a length and breathe_seconds above 0, a near_fade that rises, and no negative strength" % label)
+	for spot in s.spots:
+		if spot.z <= 0.0 or Vector2(spot.x, spot.y).length() - spot.z * 0.5 < c.battle_radius:
+			problems.append("%s: an ambience shaft at (%.1f, %.1f) has no width or stands inside the battle circle" % [label, spot.x, spot.y])
 
 
 ## Room to fight: props stay out of the clear circles, strewn things inside the battle circle stay low.

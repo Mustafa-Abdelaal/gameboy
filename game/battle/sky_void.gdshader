@@ -1,5 +1,7 @@
 shader_type sky;
-// Static sky (no TIME): the radiance map is built once (sky shader doc, 4.8).
+// No TIME: the radiance map (the light the sky gives) is built once (sky shader doc, 4.8). The clouds pass through a
+// global parameter, which does not build it again.
+global uniform float stage_sky_turn;  // degrees the clouds have passed (StageAmbienceView); 0 = still
 uniform vec3 top_color : source_color = vec3(0.005, 0.006, 0.012);
 uniform vec3 horizon_color : source_color = vec3(0.05, 0.07, 0.11);
 uniform vec3 bottom_color : source_color = vec3(0.0, 0.0, 0.0);
@@ -27,7 +29,9 @@ void sky() {
 	float h = d.y;
 	vec3 c = h > 0.0 ? mix(horizon_color, top_color, pow(clamp(h, 0.0, 1.0), 0.45)) : mix(horizon_color, bottom_color, pow(clamp(-h, 0.0, 1.0), 0.35));
 	c += band_color * band_energy * exp(-abs(h) / band_width);
-	float cl = smoothstep(0.45, 0.85, fbm(d * 3.0 + vec3(0.0, 2.0, 0.0)));
+	float turn = radians(stage_sky_turn);
+	vec3 cd = vec3(d.x * cos(turn) - d.z * sin(turn), d.y, d.x * sin(turn) + d.z * cos(turn));
+	float cl = smoothstep(0.45, 0.85, fbm(cd * 3.0 + vec3(0.0, 2.0, 0.0)));
 	c += cloud_color * cl * cloud_amount * smoothstep(-0.05, 0.25, h);
 	if (!AT_CUBEMAP_PASS) {
 		vec3 sp = floor(d * 380.0);
