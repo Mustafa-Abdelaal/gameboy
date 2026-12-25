@@ -21,7 +21,7 @@ here="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 line="$*"; pool=both; mb=2000; alone=1; full=0; film=0
 case "$line" in
   *verify.sh*) pool=win; mb=7000; full=1 ;;
-  *test.sh*test_battle_scene*) pool=win; mb=5200 ;;
+  *test.sh*test_battle_scene*) pool=win; mb=5700 ;;
   *test.sh*res://*) pool=win; mb=2500 ;;
   *test.sh*) pool=win; mb=7000; full=1 ;;
   *face_sheet*) pool=wsl; mb=2700; alone=0 ;;   # only reads the project: may run beside a test run or import of the same folder
@@ -38,7 +38,7 @@ case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; al
 # What the Linux Godots that already run still have to grow (each one is counted as FULL_MB when loaded), whoever started them.
 # Without this, films that were still loading looked small, too many were let in, and WSL died twice on 25 Dec 2026.
 FULL_MB=2700
-BATTLE_TEST_MB=5200   # tests/integration/test_battle_scene.gd alone, measured 5052 MB on 25 Dec 2026
+BATTLE_TEST_MB=5700   # tests/integration/test_battle_scene.gd alone, measured up to 5555 MB on 25 Dec 2026
 wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_MB '$2 ~ /^Godot_v4/ && /linux/ {g=(/test_battle_scene/ ? big : full)-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
 wsl_free() { echo $(( $(free -m | awk '/^Mem:/{print $7}') - $(wsl_growing) )); }   # may go below zero
 win_free() { powershell.exe -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" 2>/dev/null </dev/null | tr -dc '0-9'; }
@@ -56,7 +56,7 @@ lock="$S/folder$(echo "$key" | tr '/ ' '__')$kind.lock"
 # A retry loop keeps its place by setting HEAVY_SINCE once:  export HEAVY_SINCE=$(date +%s)
 qdir="$lock.q"; mkdir -p "$qdir"
 ticket="$qdir/$(printf '%012d' "${HEAVY_SINCE:-$(date +%s)}").$$"
-: > "$ticket"; trap 'rm -f "$ticket"' EXIT
+trap 'rm -f "$ticket"' EXIT
 first() {
   local t
   for t in $(ls "$qdir" 2>/dev/null | sort); do
@@ -66,11 +66,15 @@ first() {
   return 0
 }
 exec 8>"$lock"
-until first && flock -n 8; do
-  [ "$(left)" -eq 0 ] && { echo "BUSY: another heavy job runs in $key"; exit 75; }
-  sleep 3
-done
-rm -f "$ticket"
+take_folder() {
+  : > "$ticket"
+  until first && flock -n 8; do
+    [ "$(left)" -eq 0 ] && { echo "BUSY: another heavy job runs in $key${why:+; before that: $why}"; exit 75; }
+    sleep 3
+  done
+  rm -f "$ticket"
+}
+why=""; take_folder
 win=$(echo "$here" | sed -E 's#^/mnt/([a-z])/#\U\1:/#; s#/#\\#g')
 while :; do
   exec 9>"$S/start.lock"
@@ -99,5 +103,6 @@ while :; do
   fi
   exec 9>&-
   [ "$(left)" -eq 0 ] && { echo "BUSY: $why. Do light work and try again."; exit 75; }
-  sleep 10
+  # no room yet: step aside so a smaller job of this folder can go, then take the old place back
+  flock -u 8; sleep 10; take_folder
 done
