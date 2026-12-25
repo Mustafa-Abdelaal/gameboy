@@ -1,175 +1,270 @@
 {
 	"about": "Alice's expressions, mixed from the face shapes of her model. Built by tools/anim/face_shapes.sh alice. How: docs/pipeline/face-expressions.md",
-	"meshes": [
-		"Face",
-		"Face_Eye",
-		"Brow"
-	],
+	"meshes": ["Face", "Face_Eye", "Brow"],
 	"params": {
-		"Face_Eye": [
-			"eye_shut_l",
-			"eye_shut_r"
-		]
+		"Face_Eye": ["eye_shut_l", "eye_shut_r"]
 	},
 	"expressions": {
 		"neutral": {
-			"shapes": {}
+			"shapes": {
+				"Face": {"Mouth_Smile01": 0.25},
+				"Brow": {"Brow_Smily_L": 0.2, "Brow_Smily_R": 0.2}
+			}
 		},
 		"blink": {
-			"only": [
-				"Face_Eye"
-			],
-			"times": [
-				[0, 0],
-				[0.06, 1],
-				[0.1, 1],
-				[0.2, 0]
-			],
+			"only": ["Face_Eye"],
+			"times": [[0, 0], [0.06, 1], [0.1, 1], [0.2, 0]],
 			"shapes": {
-				"Face_Eye": {
-					"Eye_WinkB_L": 1,
-					"Eye_WinkB_R": 1,
-					"eye_shut_l": 1,
-					"eye_shut_r": 1
-				}
+				"Face_Eye": {"Eye_WinkB_L": 1, "Eye_WinkB_R": 1, "eye_shut_l": 1, "eye_shut_r": 1}
 			}
 		},
 		"half_smile": {
 			"shapes": {
-				"Face": {
-					"Mouth_Doya01": 0.9
-				},
-				"Face_Eye": {
-					"Eye_Lowereyelid": 0.5
-				},
-				"Brow": {
-					"Brow_Up_L": 0.35,
-					"Brow_Smily_R": 0.6
-				}
+				"Face": {"Mouth_Smile01": 0.9},
+				"Face_Eye": {"Eye_Lowereyelid": 0.9, "Eye_Jito": 0.25},
+				"Brow": {"Brow_Up_R": 0.9, "Brow_Smily_L": 0.5, "Brow_Smily_R": 0.3}
 			}
 		},
 		"big_grin": {
 			"shapes": {
-				"Face": {
-					"Mouth_Smile02": 0.9
-				},
-				"Face_Eye": {
-					"Eye_Lowereyelid": 0.8
-				},
-				"Brow": {
-					"Brow_Smily_L": 1,
-					"Brow_Smily_R": 1
-				}
+				"Face": {"Mouth_Doya02": 1},
+				"Face_Eye": {"Eye_Lowereyelid": 1.3, "Eye_Wail": 0.5},
+				"Brow": {"Brow_Smily_L": 1, "Brow_Smily_R": 1, "Brow_Up_L": 0.5, "Brow_Up_R": 0.5}
 			}
 		},
 		"delighted": {
 			"shapes": {
-				"Face": {
-					"Mouth_Smile02": 0.65
-				},
-				"Face_Eye": {
-					"Eye_Jito": 0.65,
-					"Eye_Lowereyelid": 1
-				},
-				"Brow": {
-					"Brow_Up_L": 0.5,
-					"Brow_Up_R": 0.5
-				}
+				"Face": {"Mouth_Smile02": 0.95},
+				"Face_Eye": {"Eye_Jito": 0.75, "Eye_Lowereyelid": 1.2},
+				"Brow": {"Brow_Up_L": 0.9, "Brow_Up_R": 0.9}
 			}
 		},
 		"smug": {
 			"shapes": {
-				"Face": {
-					"Mouth_Doya02": 0.8
-				},
-				"Face_Eye": {
-					"Eye_Jito": 0.55
-				},
-				"Brow": {
-					"Brow_Up_L": 0.8,
-					"Brow_Down_R": 0.5
-				}
+				"Face": {"Mouth_Doya01": 1},
+				"Face_Eye": {"Eye_Jito": 1.2, "Eye_Lowereyelid": 0.8},
+				"Brow": {"Brow_Up_R": 1.6, "Brow_Angry_L": 0.8}
 			}
 		},
 		"surprised": {
 			"shapes": {
-				"Face": {
-					"Mouth_A01": 1,
-					"Mouth_Line01": -0.8
-				},
-				"Face_Eye": {
-					"Eye_Ha": 1.5,
-					"Eye_Tired": -1
-				},
-				"Brow": {
-					"Brow_Up_L": 1.4,
-					"Brow_Up_R": 1.4
-				}
+				"Face": {"Mouth_A01": 1.0, "Mouth_Line02": 0.6},
+				"Face_Eye": {"Eye_Ha": 0.35},
+				"Brow": {"Brow_Up_L": 1.4, "Brow_Up_R": 1.4}
 			}
 		},
 		"eyes_shut_happy": {
 			"shapes": {
-				"Face": {
-					"Mouth_Smile01": 1
-				},
-				"Face_Eye": {
-					"Eye_WinkA_L": 1,
-					"Eye_WinkA_R": 1,
-					"eye_shut_l": 1,
-					"eye_shut_r": 1
-				},
-				"Brow": {
-					"Brow_Smily_L": 1,
-					"Brow_Smily_R": 1
-				}
+				"Face": {"Mouth_Smile01": 1},
+				"Face_Eye": {"Eye_WinkA_L": 1, "Eye_WinkA_R": 1, "eye_shut_l": 1, "eye_shut_r": 1},
+				"Brow": {"Brow_Smily_L": 1, "Brow_Smily_R": 1}
 			}
 		},
 		"innocent_smile": {
 			"shapes": {
-				"Face": {
-					"Mouth_Smile02": 1
-				},
-				"Face_Eye": {
-					"Eye_WinkA_L": 1,
-					"Eye_WinkA_R": 1,
-					"eye_shut_l": 1,
-					"eye_shut_r": 1
-				},
-				"Brow": {
-					"Brow_Smily_L": 1,
-					"Brow_Smily_R": 1,
-					"Brow_Up_L": 0.4,
-					"Brow_Up_R": 0.4
-				}
+				"Face": {"Mouth_Smile02": 1},
+				"Face_Eye": {"Eye_WinkA_L": 1, "Eye_WinkA_R": 1, "eye_shut_l": 1, "eye_shut_r": 1},
+				"Brow": {"Brow_Smily_L": 1, "Brow_Smily_R": 1, "Brow_Up_L": 0.4, "Brow_Up_R": 0.4}
 			}
 		},
 		"angry": {
 			"shapes": {
-				"Face": {
-					"Mouth_Angry02": 0.8
-				},
-				"Face_Eye": {
-					"Eye_Hostility": 0.9
-				},
-				"Brow": {
-					"Brow_Angry_L": 1,
-					"Brow_Angry_R": 1
-				}
+				"Face": {"Mouth_Angry02": 0.8},
+				"Face_Eye": {"Eye_Hostility": 0.9},
+				"Brow": {"Brow_Angry_L": 1, "Brow_Angry_R": 1}
 			}
 		},
 		"hurt": {
-			"shapes": {
+			"length": 0.9,
+			"tracks": {
 				"Face": {
-					"Mouth_Angry03": 0.7
+					"Mouth_Angry03": [[0, 1], [0.1, 1], [0.2, 0.77], [0.47, 0.7], [0.57, 0.44], [0.73, 0]]
 				},
 				"Face_Eye": {
-					"Eye_WinkC_L": 0.35,
-					"Eye_WinkC_R": 1,
-					"eye_shut_r": 1
+					"Eye_WinkC_L": [[0, 0.35], [0.07, 0.35], [0.33, 0.17], [0.73, 0]],
+					"Eye_WinkC_R": [[0, 1], [0.07, 1], [0.2, 0.76], [0.33, 0.49], [0.47, 0.25], [0.73, 0]],
+					"eye_shut_r": [[0, 1], [0.07, 1], [0.2, 0.76], [0.33, 0.49], [0.47, 0.25], [0.73, 0]]
 				},
 				"Brow": {
-					"Brow_Trouble_L": 1,
-					"Brow_Trouble_R": 1
+					"Brow_Angry_L": [[0, 1], [0.33, 1], [0.57, 0.2], [0.73, 0]],
+					"Brow_Angry_R": [[0, 1], [0.33, 1], [0.57, 0.2], [0.73, 0]],
+					"Brow_Trouble_L": [[0, 0], [0.33, 0], [0.57, 0.4], [0.9, 0.15]],
+					"Brow_Trouble_R": [[0, 0], [0.33, 0], [0.57, 0.4], [0.9, 0.15]]
+				}
+			}
+		},
+		"oh": {
+			"length": 0.7,
+			"tracks": {
+				"Face": {
+					"Mouth_Line02": [[0, 0], [0.08, 1]],
+					"Mouth_A01": [[0, 0], [0.13, 0], [0.23, 0.3]]
+				},
+				"Face_Eye": {
+					"Eye_WinkC_L": [[0, 0], [0.08, 0.75], [0.13, 0.75], [0.2, 0]],
+					"Eye_WinkC_R": [[0, 0], [0.08, 0.75], [0.13, 0.75], [0.2, 0]],
+					"Eye_Ha": [[0, 0], [0.13, 0], [0.22, 0.35]]
+				},
+				"Brow": {
+					"Brow_Trouble_L": [[0, 0], [0.08, 0.6], [0.2, 0.4]],
+					"Brow_Trouble_R": [[0, 0], [0.08, 0.6], [0.2, 0.4]],
+					"Brow_Up_R": [[0, 0], [0.13, 0], [0.25, 1.8], [0.4, 1.55]],
+					"Brow_Up_L": [[0, 0], [0.13, 0], [0.25, 0.6], [0.4, 0.5]]
+				}
+			}
+		},
+		"pleased": {
+			"length": 0.9,
+			"tracks": {
+				"Face": {
+					"Mouth_Smile01": [[0, 0], [0.07, 0], [0.3, 1], [0.42, 0.95]]
+				},
+				"Face_Eye": {
+					"Eye_Lowereyelid": [[0, 0], [0.2, 1.3], [0.32, 1.2]],
+					"Eye_Jito": [[0, 0], [0.22, 0.55], [0.9, 0.5]],
+					"Eye_Wail": [[0, 0], [0.22, 0.65], [0.9, 0.6]]
+				},
+				"Brow": {
+					"Brow_Smily_L": [[0, 0], [0.07, 0], [0.23, 1.2], [0.37, 1.0]],
+					"Brow_Smily_R": [[0, 0], [0.07, 0], [0.23, 1.2], [0.37, 1.0]]
+				}
+			}
+		},
+		"comic_pause": {
+			"length": 1.0,
+			"tracks": {
+				"Face": {
+					"Mouth_Line01": [[0, 0.9], [0.55, 0.9], [0.7, 0]],
+					"Mouth_Wave": [[0, 0], [0.55, 0], [0.7, 1]]
+				},
+				"Face_Eye": {
+					"Eye_Ha": [[0, 0.35], [0.55, 0.35], [0.7, 0]],
+					"Eye_Jito": [[0, 0], [0.55, 0], [0.7, 0.45]]
+				},
+				"Brow": {
+					"Brow_Up_L": [[0, 0.8], [0.55, 0.8], [0.7, 0.2]],
+					"Brow_Up_R": [[0, 0.8], [0.55, 0.8], [0.7, 0.2]],
+					"Brow_Trouble_L": [[0, 0], [0.55, 0], [0.7, 0.8]],
+					"Brow_Trouble_R": [[0, 0], [0.55, 0], [0.7, 0.8]]
+				}
+			}
+		},
+		"effort": {
+			"length": 0.6,
+			"tracks": {
+				"Face": {
+					"Mouth_Angry02": [[0, 0], [0.07, 0.9], [0.17, 0.9], [0.23, 0]],
+					"Mouth_Fury01": [[0, 0], [0.17, 0], [0.23, 0.9], [0.45, 0.7]]
+				},
+				"Face_Eye": {
+					"Eye_WinkC_L": [[0, 0], [0.07, 0.55], [0.17, 0.55], [0.23, 0.2]],
+					"Eye_WinkC_R": [[0, 0], [0.07, 0.55], [0.17, 0.55], [0.23, 0.2]],
+					"Eye_Hostility": [[0, 0], [0.13, 0], [0.23, 1]]
+				},
+				"Brow": {
+					"Brow_Angry_L": [[0, 0], [0.07, 1], [0.25, 1.3], [0.6, 1.1]],
+					"Brow_Angry_R": [[0, 0], [0.07, 1], [0.25, 1.3], [0.6, 1.1]],
+					"Brow_Squeeze_L": [[0, 0], [0.1, 0.5]],
+					"Brow_Squeeze_R": [[0, 0], [0.1, 0.5]]
+				}
+			}
+		},
+		"calm_menace": {
+			"length": 1.2,
+			"tracks": {
+				"Face": {
+					"Mouth_Doya01": [[0, 0.15], [0.4, 0.15], [0.75, 0.55]]
+				},
+				"Face_Eye": {
+					"Eye_Jito": [[0, 0.45], [0.3, 0.7]],
+					"Eye_Hostility": [[0, 0.35], [0.3, 0.55]]
+				},
+				"Brow": {
+					"Brow_Angry_L": [[0, 0.5], [0.35, 0.85]],
+					"Brow_Angry_R": [[0, 0.5], [0.35, 0.85]]
+				}
+			}
+		},
+		"relief": {
+			"length": 1.2,
+			"tracks": {
+				"Face": {
+					"Mouth_A01": [[0, 0], [0.1, 0], [0.27, 0.55], [0.55, 0.4], [0.7, 0]],
+					"Mouth_Smile01": [[0, 0], [0.65, 0], [0.9, 1]]
+				},
+				"Face_Eye": {
+					"Eye_WinkB_L": [[0, 0], [0.17, 1], [0.73, 1], [0.93, 0]],
+					"Eye_WinkB_R": [[0, 0], [0.17, 1], [0.73, 1], [0.93, 0]],
+					"Eye_Lowereyelid": [[0, 0], [0.77, 0], [0.95, 0.8]],
+					"Eye_Wail": [[0, 0], [0.77, 0], [0.95, 0.5]],
+					"eye_shut_l": [[0, 0], [0.13, 0], [0.15, 1], [0.75, 1], [0.77, 0]],
+					"eye_shut_r": [[0, 0], [0.13, 0], [0.15, 1], [0.75, 1], [0.77, 0]]
+				},
+				"Brow": {
+					"Brow_Trouble_L": [[0, 0], [0.13, 0.9], [0.55, 0.6], [0.92, 0.2]],
+					"Brow_Trouble_R": [[0, 0], [0.13, 0.9], [0.55, 0.6], [0.92, 0.2]],
+					"Brow_Smily_L": [[0, 0], [0.55, 0], [0.87, 0.7]],
+					"Brow_Smily_R": [[0, 0], [0.55, 0], [0.87, 0.7]]
+				}
+			}
+		},
+		"determined": {
+			"length": 1.0,
+			"tracks": {
+				"Face": {
+					"Mouth_Angry04": [[0, 0], [0.13, 0], [0.27, 0.85], [1.0, 0.75]]
+				},
+				"Face_Eye": {
+					"Eye_WinkB_L": [[0, 0], [0.07, 1], [0.11, 1], [0.2, 0]],
+					"Eye_WinkB_R": [[0, 0], [0.07, 1], [0.11, 1], [0.2, 0]],
+					"Eye_Hostility": [[0, 0], [0.13, 0], [0.23, 0.75], [1.0, 0.65]],
+					"eye_shut_l": [[0, 0], [0.05, 0], [0.07, 1], [0.11, 1], [0.12, 0]],
+					"eye_shut_r": [[0, 0], [0.05, 0], [0.07, 1], [0.11, 1], [0.12, 0]]
+				},
+				"Brow": {
+					"Brow_Angry_L": [[0, 0], [0.1, 0], [0.22, 1.0], [1.0, 0.9]],
+					"Brow_Angry_R": [[0, 0], [0.1, 0], [0.22, 1.0], [1.0, 0.9]],
+					"Brow_Down_L": [[0, 0], [0.1, 0], [0.22, 0.3]],
+					"Brow_Down_R": [[0, 0], [0.1, 0], [0.22, 0.3]]
+				}
+			}
+		},
+		"wink": {
+			"length": 0.8,
+			"tracks": {
+				"Face": {
+					"Mouth_Doya02": [[0, 0], [0.07, 0], [0.18, 0.95], [0.8, 0.85]]
+				},
+				"Face_Eye": {
+					"Eye_WinkA_R": [[0, 0], [0.03, 0], [0.1, 1], [0.47, 1], [0.57, 0]],
+					"eye_shut_r": [[0, 0], [0.08, 0], [0.1, 1], [0.47, 1], [0.48, 0]],
+					"Eye_Lowereyelid": [[0, 0], [0.13, 0.25]]
+				},
+				"Brow": {
+					"Brow_Smily_L": [[0, 0], [0.13, 0.9], [0.8, 0.7]],
+					"Brow_Smily_R": [[0, 0], [0.13, 0.9], [0.8, 0.7]],
+					"Brow_Up_R": [[0, 0], [0.13, 0.4]]
+				}
+			}
+		},
+		"hurt_heavy": {
+			"length": 1.5,
+			"tracks": {
+				"Face": {
+					"Mouth_Fury01": [[0, 0.6], [0.1, 0.6], [0.23, 0]],
+					"Mouth_Angry03": [[0, 0], [0.1, 0], [0.23, 1], [0.4, 0.7], [0.9, 0.7], [1.2, 0]]
+				},
+				"Face_Eye": {
+					"Eye_WinkC_L": [[0, 1], [0.1, 1], [0.23, 0.85], [0.4, 0.62], [0.67, 0.28], [1.0, 0.21], [1.3, 0]],
+					"Eye_WinkC_R": [[0, 1], [0.1, 1], [0.23, 0.85], [0.4, 0.62], [0.67, 0.28], [1.0, 0.21], [1.3, 0]],
+					"eye_shut_l": [[0, 1], [0.1, 1], [0.23, 0.85], [0.4, 0.62], [0.67, 0.28], [1.0, 0.21], [1.3, 0]],
+					"eye_shut_r": [[0, 1], [0.1, 1], [0.23, 0.85], [0.4, 0.62], [0.67, 0.28], [1.0, 0.21], [1.3, 0]]
+				},
+				"Brow": {
+					"Brow_Angry_L": [[0, 1], [0.4, 1], [0.67, 0.2], [1.0, 0]],
+					"Brow_Angry_R": [[0, 1], [0.4, 1], [0.67, 0.2], [1.0, 0]],
+					"Brow_Trouble_L": [[0, 0], [0.4, 0], [0.67, 0.8], [1.0, 0.8], [1.3, 0.37], [1.5, 0]],
+					"Brow_Trouble_R": [[0, 0], [0.4, 0], [0.67, 0.8], [1.0, 0.8], [1.3, 0.37], [1.5, 0]]
 				}
 			}
 		}

@@ -1024,7 +1024,7 @@ class Reading(unittest.TestCase):
 
     def test_the_line_lists_each_thing_with_its_seconds(self):
         line = next(x for x in self.check(BASIC) if x.startswith("What the viewer"))
-        for part in ("half smile 0.50 s > spark: folds itself like paper 0.50 s > [fingers flick open beside her shoulder] > spark: rises 0.25 m 0.40 s > THE HIT", "After the last hit: 0.60 s"):
+        for part in ("smug 0.50 s > spark: folds itself like paper 0.50 s > [fingers flick open beside her shoulder] > spark: rises 0.25 m 0.40 s > THE HIT", "After the last hit: 0.60 s"):
             self.assertIn(part, line)
 
     def test_a_slow_walk_right_after_the_vanish_is_time_to_see_him(self):

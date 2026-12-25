@@ -4,8 +4,8 @@ extends Resource
 ## FacePlayer (game/battle/face_player.gd) plays them. Look only: nothing here touches gameplay.
 
 ## The battle moments a face reacts to. The combatant view tells FacePlayer these names:
-## idle (back to rest), attack, ultimate, hit, defeat, victory.
-const MOMENTS: Array[StringName] = [&"idle", &"attack", &"ultimate", &"hit", &"defeat", &"victory"]
+## idle (back to rest), attack, ultimate, hit, hit_heavy (a face without one uses hit), defeat, victory.
+const MOMENTS: Array[StringName] = [&"idle", &"attack", &"ultimate", &"hit", &"hit_heavy", &"defeat", &"victory"]
 
 @export var id: StringName
 @export var sets: Array[FaceSet] = []

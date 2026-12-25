@@ -34,9 +34,9 @@ G | 32  | 0.0 | 6.3  | 0.0 | 0.0
 N | -50 | alice_vo_basic | "Pop!" or "Boop.", said as the snap comes
 
 F | -93>-87 | neutral    | target | level
-F | -87>-42 | half_smile | hand   | tilts 12 degrees to her right
-F | -42>8   | half_smile | target | still tilts 12 degrees to her right
-F | 8>32    | half_smile | target | back to level
+F | -87>-42 | smug       | hand   | tilts 12 degrees to her right
+F | -42>8   | smug       | target | still tilts 12 degrees to her right
+F | 8>32    | smug       | target | back to level
 H | -93>-75 | relaxed | relaxed
 H | -75>-27 | flick   | relaxed
 H | -27>32  | open    | relaxed

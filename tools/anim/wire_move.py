@@ -39,6 +39,9 @@ HOME_FRAMES = 23    # timeline frames for the way back when the form leaves a bo
 AT_ENEMY = (0, 1, 4)    # FxPreset.Place: effects that play at the enemy when the row says nothing
 AT_HERO = re.compile(r"\b(?:his|her)(?: \w+)? (?:feet|foot|steps)\b|\bwhere (?:he|she) (?:lands|started|stood|stands)\b", re.I)
 WEAR_NEEDS = {"soot": ("soot_meshes", "soot on the face"), "crooked_hat": ("hat_bones", "a crooked hat")}    # what the skin must name
+# Where the eyes go (TimelineCue.LOOKS), by the F row's "eyes on". closed, ally and up are not here: the game decides.
+LOOKS = {"target": "target", "camera": "camera", "hand": "down", "down": "down", "prop": "down", "away": "away", "ahead": "ahead"}
+CUT_NEAR = 2        # a face cue this many timeline frames from a camera cut is put on the cut and is there at once
 HIT_OFF = 2         # so many timeline frames a hit may land beside the blow of the body before wire speaks of it
 HIT_GAP = 9         # frames between hits when the form has one hit and the old timeline says nothing
 BEAT_COLOURS = ("0.35, 0.5, 0.9", "0.2, 0.75, 0.85", "1, 0.95, 0.5", "0.95, 0.6, 0.2", "0.85, 0.3, 0.3", "0.35, 0.75, 0.4")
@@ -303,6 +306,18 @@ def body_path(G, column, height, sign_words, least, hidden, lim, lane_end):
     if any(y > lim["path_max_height"] or abs(x) > lim["path_max_sideways"] for _, x, y in points):
         return None, None, "farther or higher than body_cues.tres allows"
     return frame, out, note
+
+
+def face_cues(rows, at, cuts):
+    """The F rows as face cues: [(frame, name and more)]. at: the row's first form frame -> timeline frame. cuts: the
+    timeline frames where the camera cuts; the nearest face within CUT_NEAR of each goes onto it and gets `cut`."""
+    out = [(at(span(r)[0]), dict(name=r[1], **({"look": LOOKS[r[2]]} if r[2] in LOOKS else {}))) for r in rows]
+    for cut in sorted(set(cuts)):
+        near = [i for i, (frame, more) in enumerate(out) if abs(frame - cut) <= CUT_NEAR and "cut" not in more]
+        if near:
+            i = min(near, key=lambda n: abs(out[n][0] - cut))
+            out[i] = (cut, dict(out[i][1], cut=True))
+    return out
 
 
 # --- the plan: form -> cues, effects, sounds, table ------------------------------
@@ -578,9 +593,10 @@ def build(cid, moment, head, rows, old_text):
             table.add("M", i, NOT_YET, "camera: %s" % shot["rows"].get(i, "%s %s" % (m[1], how)))
 
     # face, hands, props, surroundings, time, loose parts
-    for i, r in enumerate(rows["F"]):
+    cuts = [c["frame"] for c in cues if c["kind"] == "camera_move" and "there 0" in c.get("path", [])]    # not a travelling move
+    for i, (r, (frame, more)) in enumerate(zip(rows["F"], face_cues(rows["F"], seen, cuts))):
         if "face" in kinds:
-            table.add("F", i, WRITTEN, "timeline: %s %s" % (cue(seen(span(r)[0]), "face", 0, name=r[1]), r[1]))
+            table.add("F", i, WRITTEN, "timeline: %s %s" % (cue(frame, "face", 0, **more), r[1]))
         else:
             table.add("F", i, NOT_YET, "face %s" % r[1])
     for a, b in looks_at_camera(rows, own.values()):
@@ -689,6 +705,10 @@ def timeline_text(move, plan, old_text):
                 lines.append("%s = %s" % (key, num(c[key])))
         if "path" in c:
             lines.append("path = PackedStringArray(%s)" % ", ".join(json.dumps(p) for p in c["path"]))
+        if c.get("cut"):
+            lines.append("cut = true")
+        if "look" in c:
+            lines.append('look = &"%s"' % c["look"])
         lines += ["%s = %s" % kv for kv in c.get("raw", {}).items()]
         out.append("\n".join(lines))
     refs = lambda word, count: ", ".join('SubResource("%s_%d")' % (word, i) for i in range(count))

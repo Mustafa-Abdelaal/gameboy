@@ -40,8 +40,8 @@ N | -112 | alice_vo_light | "Prototype B. Off you go.", over just before the fir
 N | -14 | alice_lockon | the chime as the three frames lock on over the enemy
 
 F | -118>-108 | neutral    | prop   | level, eyelids a little low
-F | -108>-64  | half_smile | prop   | tilts 10 degrees to her left, toward the orb
-F | -64>-36   | half_smile | prop   | chin up a little, follows the orb
+F | -108>-64  | half_smile | away   | tilts 10 degrees to her left, toward the orb
+F | -64>-36   | half_smile | target | chin up a little, follows the orb
 F | -36>60    | half_smile | target | level
 H | -118>-76 | relaxed | cup
 H | -76>-46  | relaxed | open

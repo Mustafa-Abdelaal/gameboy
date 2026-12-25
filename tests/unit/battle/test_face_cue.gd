@@ -97,7 +97,7 @@ func test_the_blink_runs_on_a_chosen_face() -> void:
 		var blinked := false
 		for i in roundi(6.0 / STEP):  # longer than the longest wait
 			view.tick(STEP)
-			blinked = blinked or view._face._blink.is_playing()
+			blinked = blinked or view._face.is_blinking()
 		assert_bool(blinked).override_failure_message("blink on %s" % case[0]).is_equal(case[1])
 
 

@@ -14,9 +14,13 @@ extends SceneTree
 ## Two optional fields per expression:
 ##   "only": ["Face_Eye"]              key just these meshes (a blink: it runs on top of another expression)
 ##   "times": [[0, 0], [0.06, 1], ...] how far in the expression is, by [seconds, amount]; without it: held still
+##   "tracks": {"Face": {"Mouth_A01": [[0, 0.7], [0.4, 0.3]]}}  a shape with keys of its own, by [seconds, weight];
+##                                     each stretch between two keys follows the S curve. Instead of "shapes" for it
+##   "length": 0.9                     seconds the clip lasts, for one with "tracks"
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
 const HELD_SECONDS := 0.5      # length of a still expression; the player holds the last pose after it
+const S_CURVE := -1.7          # Godot's key easing that lands within 1% of x*x*(3-2x)
 
 
 func _initialize() -> void:
@@ -78,8 +82,13 @@ func _run() -> int:
 				if not shapes[mesh_name].has(shape):
 					problems.append("%s: '%s' has no shape '%s'" % [id, mesh_name, shape])
 		var times: Array = spec.get("times", [[0.0, 1.0]])
+		var tracks: Dictionary = spec.get("tracks", {})   # {mesh: {shape: [[seconds, weight], ...]}}
+		for mesh_name in tracks:
+			for shape in tracks[mesh_name]:
+				if not only.has(mesh_name) or not shapes.has(mesh_name) or not shapes[mesh_name].has(shape):
+					problems.append("%s: '%s' has no shape '%s' it may use" % [id, mesh_name, shape])
 		var anim := Animation.new()
-		anim.length = float(times[-1][0]) if times.size() > 1 else HELD_SECONDS
+		anim.length = float(spec.get("length", times[-1][0] if times.size() > 1 else HELD_SECONDS))
 		for mesh_name in only:
 			if not shapes.has(mesh_name):
 				problems.append("%s: \"only\" names '%s', which is not in \"meshes\"" % [id, mesh_name])
@@ -89,6 +98,11 @@ func _run() -> int:
 				var is_param: bool = params.get(mesh_name, []).has(shape)
 				var t := anim.add_track(Animation.TYPE_VALUE if is_param else Animation.TYPE_BLEND_SHAPE)
 				anim.track_set_path(t, "%s:%s%s" % [paths[mesh_name], "instance_shader_parameters/" if is_param else "", shape])
+				var own: Array = tracks.get(mesh_name, {}).get(shape, [])
+				for key in own:
+					anim.track_insert_key(t, float(key[0]), float(key[1]), S_CURVE)
+				if not own.is_empty():
+					continue
 				for key in (times if amount != 0.0 else [[0.0, 0.0]]):
 					anim.track_insert_key(t, float(key[0]), amount * float(key[1]))
 		lib.add_animation(StringName(id), anim)

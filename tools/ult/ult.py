@@ -759,8 +759,9 @@ def build(card):
         cue(max(t(last), 1), "react", name="get_up")
 
     # face, things, scenery, light, speed, wind
-    for r in rows["F"]:
-        cue(wm.half(wm.span(r)[0]), "face", name=r[1])
+    cuts = [t(s["a"]) for s in shots if s["start"] == "cut" and not s["game"]]     # the camera jumps there
+    for frame, more in wm.face_cues(rows["F"], wm.half, cuts):
+        cue(frame, "face", **more)
     things = {}
     for r in raw["P"]:
         things.setdefault(r[1], []).append(r)

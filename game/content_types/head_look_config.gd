@@ -24,6 +24,16 @@ extends Resource
 @export var hold: float
 ## Seconds to ease back.
 @export var blend_out: float
+## Life in a held face: the head swings slowly on three sine waves (turn, nod, tilt), at most this many
+## degrees each and 2 in all, each wave this many frames (at 60 a second) long.
+@export var life_turn_degrees: float
+@export var life_nod_degrees: float
+@export var life_tilt_degrees: float
+@export var life_turn_frames: float
+@export var life_nod_frames: float
+@export var life_tilt_frames: float
+## Seconds the life takes to fade in, and out again on release.
+@export var life_fade_seconds: float
 
 
 func validate() -> PackedStringArray:
@@ -40,4 +50,9 @@ func validate() -> PackedStringArray:
 		out.append("head look %s: give_up_degrees must be between max_yaw_degrees and 180" % id)
 	if blend_in <= 0.0 or blend_out <= 0.0 or hold < 0.0:
 		out.append("head look %s: blend_in and blend_out must be above 0, hold not negative" % id)
+	var life := life_turn_degrees + life_nod_degrees + life_tilt_degrees
+	if minf(life_turn_degrees, minf(life_nod_degrees, life_tilt_degrees)) < 0.0 or life > 2.0:  # tune-ok
+		out.append("head look %s: the life degrees cannot be negative and add up to at most 2" % id)
+	if life > 0.0 and (minf(life_turn_frames, minf(life_nod_frames, life_tilt_frames)) <= 0.0 or life_fade_seconds <= 0.0):
+		out.append("head look %s: the life frames and life_fade_seconds must be above 0" % id)
 	return out

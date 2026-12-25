@@ -4,11 +4,17 @@ extends SkeletonModifier3D
 ## back. The turn is added on top of the clip's own head pose, so a clip's nod or bow stays.
 ## Runs after the clip switch fade and before the cloth springs (CombatantView._add_bone_helper,
 ## kind "look_at"). It advances only when the skeleton does (the fighter's own clock), so a
-## hit-stop holds the turn too. Numbers: HeadLookConfig, content/presentation/head_look.tres.
+## hit-stop holds the turn too. While a face is held (`living`) the head also turns, nods and tilts a little on
+## three slow waves, on top of the aim. Numbers: HeadLookConfig, content/presentation/head_look.tres.
 
 var settings: HeadLookConfig
 var view: CombatantView  # whose forward and chest the angles are measured from
 var bone := -1
+var living := false  # a face is held: the slow life of the head
+
+var _life_seconds := 0.0  # into the waves
+var _life_share := 0.0  # 0 to 1, fading in and out
+var _life := Vector3.ZERO  # yaw, pitch, roll now, radians
 
 var _point := Vector3.ZERO  # world
 var _looking := false
@@ -81,6 +87,32 @@ func reset() -> void:
 	_looking = false
 	_angles = Vector2.ZERO
 	_from = Vector2.ZERO
+	living = false
+	_life_share = 0.0
+	_life_seconds = 0.0
+	_life = Vector3.ZERO
+
+
+## The life of a held face now as (yaw, pitch, roll) radians.
+func life() -> Vector3:
+	return _life
+
+
+## Moves the life of a held face `delta` seconds on.
+func advance_life(delta: float) -> void:
+	if delta <= 0.0 or settings.life_fade_seconds <= 0.0:
+		return
+	_life_share = move_toward(_life_share, 1.0 if living else 0.0, delta / settings.life_fade_seconds)
+	if _life_share <= 0.0:
+		_life_seconds = 0.0
+		_life = Vector3.ZERO
+		return
+	_life_seconds += delta
+	var turns := _life_seconds * 60.0 * TAU  # tune-ok
+	_life = Vector3(
+			deg_to_rad(settings.life_turn_degrees) * sin(turns / settings.life_turn_frames),
+			deg_to_rad(settings.life_nod_degrees) * sin(turns / settings.life_nod_frames),
+			deg_to_rad(settings.life_tilt_degrees) * sin(turns / settings.life_tilt_frames)) * smoothstep(0.0, 1.0, _life_share)
 
 
 ## The turn now as (yaw, pitch) radians.
@@ -115,10 +147,11 @@ func _see() -> void:
 
 ## The world rotation the turn adds (identity when not turned), for anything that follows the head.
 func world_turn() -> Basis:
-	if view == null or _angles.is_zero_approx():
+	if view == null or (_angles.is_zero_approx() and _life.is_zero_approx()):
 		return Basis.IDENTITY
-	var right := _forward().cross(Vector3.UP).normalized()
-	return Basis(Vector3.UP, _angles.x) * Basis(right, _angles.y)
+	var forward := _forward()
+	var right := forward.cross(Vector3.UP).normalized()
+	return Basis(Vector3.UP, _angles.x + _life.x) * Basis(right, _angles.y + _life.y) * Basis(forward, _life.z)
 
 
 func _forward() -> Vector3:
@@ -135,7 +168,8 @@ func _process_modification_with_delta(delta: float) -> void:
 	var from := sk.global_transform * sk.get_bone_global_pose(bone).origin if is_following() else view.chest_position()  # near things: from the eyes
 	var wanted := wanted_angles(_forward(), _point - from, settings, is_following()) if _looking else Vector2.ZERO
 	advance(delta, wanted)
-	if _angles.is_zero_approx():
+	advance_life(delta)
+	if _angles.is_zero_approx() and _life.is_zero_approx():
 		return
 	var space := sk.global_transform.basis.orthonormalized()
 	var turn := (space.inverse() * world_turn() * space).get_rotation_quaternion()

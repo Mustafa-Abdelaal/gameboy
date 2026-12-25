@@ -69,7 +69,7 @@ F | -510>-474 | half_smile | camera | level
 F | -474>-430 | wide_smile | camera | eyes narrow
 F | -430>-150 | grin | target | level
 F | -150>-98 | half_smile | prop | looks down at the spark
-F | -98>28 | half_smile | target | level
+F | -98>28 | calm_menace | target | level
 F | 28>88 | grin | target | level
 F | 88>150 | half_smile | camera | small and content
 H | -510>-430 | relaxed | relaxed

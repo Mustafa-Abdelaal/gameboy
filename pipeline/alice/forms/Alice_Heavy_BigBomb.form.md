@@ -45,7 +45,7 @@ G | 48   | 0.0 | 13.6 | 0.0 | 0.0
 G | 90   | 0.0 | 13.6 | 0.0 | 0.0
 N | -44 | alice_boop | the small "boop" as her finger touches the bomb
 F | -140>-78 | half_smile | prop   | looks down at the dot, then chin follows the bomb
-F | -78>90   | wide_smile | prop   | proud of the giant bomb, then her eyes follow it
+F | -78>90   | wide_smile | away   | proud of the giant bomb, then her eyes follow it
 H | -140>-108 | relaxed | cup
 H | -108>-78  | relaxed | open
 H | -78>-32   | relaxed | point
