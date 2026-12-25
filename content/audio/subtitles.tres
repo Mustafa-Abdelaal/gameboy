@@ -4,7 +4,9 @@
 [ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
 
 ; Words of every voice line. "transcribed" = speech-to-text of our own file (faster-whisper), not checked by ear.
-; "wordless" = a grunt or cry, no subtitle.
+; "wordless" = a grunt or cry, no subtitle. "game's own text" = the line as Star Rail prints it.
+; Saber, Archer, Gilgamesh and Mash speak JAPANESE (Fate heroes have no English voice): their subtitles are translations.
+; Check a new one against the Japanese text of the game; never write down what an English speech-to-text hears.
 
 [sub_resource type="Resource" id="s0"]
 script = ExtResource("2_ent")
@@ -28,10 +30,10 @@ color = Color(0.93, 0.78, 0.42, 1)
 lines = {
 ; transcribed: Ev_vo_avatar_skill_cast_welt_01
 "Ev_vo_avatar_skill_cast_welt_01": "Calm your body and mind.",
-; transcribed: Ev_vo_avatar_skill_cast_welt_02
-"Ev_vo_avatar_skill_cast_welt_02": "I won't go easy on you.",
-; transcribed: Ev_vo_avatar_skill_cast_welt_03
-"Ev_vo_avatar_skill_cast_welt_03": "Hup!"
+; game's own text: Ev_vo_avatar_skill_cast_welt_02
+"Ev_vo_avatar_skill_cast_welt_02": "I won't go easy on you!",
+; wordless: Ev_vo_avatar_skill_cast_welt_03
+"Ev_vo_avatar_skill_cast_welt_03": ""
 }
 
 [sub_resource type="Resource" id="s2"]
@@ -40,10 +42,10 @@ key = &"welt_vo_ult"
 speaker = "Welt"
 color = Color(0.93, 0.78, 0.42, 1)
 lines = {
-; transcribed: Ev_vo_avatar_ultra_skill_cast_welt_01
-"Ev_vo_avatar_ultra_skill_cast_welt_01": "Survive would be destroyed. There is no other choice.",
-; transcribed: Ev_vo_avatar_ultra_skill_cast_welt_02
-"Ev_vo_avatar_ultra_skill_cast_welt_02": "Witness the stars shatter before you. Survive or be destroyed. There is no other choice."
+; game's own text: Ev_vo_avatar_ultra_skill_cast_welt_01
+"Ev_vo_avatar_ultra_skill_cast_welt_01": "Survive or be destroyed. There is no other choice.",
+; game's own text: Ev_vo_avatar_ultra_skill_cast_welt_02
+"Ev_vo_avatar_ultra_skill_cast_welt_02": "Witness the stars shatter before you... Survive or be destroyed. There is no other choice."
 }
 
 [sub_resource type="Resource" id="s3"]
@@ -78,12 +80,12 @@ key = &"archer_vo_attack"
 speaker = "Archer"
 color = Color(1, 0.45, 0.4, 1)
 lines = {
-; transcribed: Ev_vo_avatar_atk_cast_archer_06
-"Ev_vo_avatar_atk_cast_archer_06": "HUH!",
-; transcribed: Ev_vo_avatar_atk_cast_archer_07
-"Ev_vo_avatar_atk_cast_archer_07": "Hee-Tah!",
-; transcribed: Ev_vo_avatar_atk_cast_archer_08
-"Ev_vo_avatar_atk_cast_archer_08": "Kazu-bokyo!"
+; wordless: Ev_vo_avatar_atk_cast_archer_06
+"Ev_vo_avatar_atk_cast_archer_06": "",
+; wordless: Ev_vo_avatar_atk_cast_archer_07
+"Ev_vo_avatar_atk_cast_archer_07": "",
+; Japanese, meaning checked: Ev_vo_avatar_atk_cast_archer_08
+"Ev_vo_avatar_atk_cast_archer_08": "Kanshou! Bakuya!"
 }
 
 [sub_resource type="Resource" id="s6"]
@@ -92,10 +94,10 @@ key = &"archer_vo_skill"
 speaker = "Archer"
 color = Color(1, 0.45, 0.4, 1)
 lines = {
-; transcribed: Ev_vo_avatar_skill_cast01_archer_03
-"Ev_vo_avatar_skill_cast01_archer_03": "KANADU BULU!",
-; transcribed: Ev_vo_avatar_skill_cast01_archer_04
-"Ev_vo_avatar_skill_cast01_archer_04": "KANADUBURU!"
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_archer_03
+"Ev_vo_avatar_skill_cast01_archer_03": "Caladbolg!",
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_archer_04
+"Ev_vo_avatar_skill_cast01_archer_04": "Caladbolg!"
 }
 
 [sub_resource type="Resource" id="s7"]
@@ -104,10 +106,10 @@ key = &"archer_vo_ult"
 speaker = "Archer"
 color = Color(1, 0.45, 0.4, 1)
 lines = {
-; transcribed: Ev_vo_avatar_ultra_skill_cast_archer_01
-"Ev_vo_avatar_ultra_skill_cast_archer_01": "Unlimited blade works!",
-; transcribed: Ev_vo_avatar_ultra_skill_cast_archer_02
-"Ev_vo_avatar_ultra_skill_cast_archer_02": "Unlimited. Blade works!"
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_archer_01
+"Ev_vo_avatar_ultra_skill_cast_archer_01": "Unlimited Blade Works!",
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_archer_02
+"Ev_vo_avatar_ultra_skill_cast_archer_02": "Unlimited Blade Works!"
 }
 
 [sub_resource type="Resource" id="s8"]
@@ -118,8 +120,8 @@ color = Color(1, 0.45, 0.4, 1)
 lines = {
 ; wordless: Ev_vo_avatar_hit_light_archer_06
 "Ev_vo_avatar_hit_light_archer_06": "",
-; wordless: Ev_vo_avatar_hit_light_archer_07
-"Ev_vo_avatar_hit_light_archer_07": "",
+; Japanese, meaning checked: Ev_vo_avatar_hit_light_archer_07
+"Ev_vo_avatar_hit_light_archer_07": "Is that all...?",
 ; wordless: Ev_vo_avatar_hit_light_archer_09
 "Ev_vo_avatar_hit_light_archer_09": ""
 }
@@ -132,8 +134,8 @@ color = Color(1, 0.45, 0.4, 1)
 lines = {
 ; wordless: Ev_vo_avatar_hit_heavy_archer_01
 "Ev_vo_avatar_hit_heavy_archer_01": "",
-; wordless: Ev_vo_avatar_hit_heavy_archer_02
-"Ev_vo_avatar_hit_heavy_archer_02": "",
+; Japanese, meaning checked: Ev_vo_avatar_hit_heavy_archer_02
+"Ev_vo_avatar_hit_heavy_archer_02": "Head-on again...",
 ; wordless: Ev_vo_avatar_hit_heavy_archer_03
 "Ev_vo_avatar_hit_heavy_archer_03": ""
 }
@@ -144,10 +146,10 @@ key = &"archer_vo_die"
 speaker = "Archer"
 color = Color(1, 0.45, 0.4, 1)
 lines = {
-; wordless: Ev_vo_avatar_die_archer_03
-"Ev_vo_avatar_die_archer_03": "",
-; transcribed: Ev_vo_avatar_die_archer_04
-"Ev_vo_avatar_die_archer_04": "Oof!"
+; Japanese, meaning checked: Ev_vo_avatar_die_archer_03
+"Ev_vo_avatar_die_archer_03": "I am... defeated...",
+; wordless: Ev_vo_avatar_die_archer_04
+"Ev_vo_avatar_die_archer_04": ""
 }
 
 [sub_resource type="Resource" id="s11"]
@@ -156,12 +158,12 @@ key = &"saber_vo_attack"
 speaker = "Saber"
 color = Color(0.55, 0.76, 1, 1)
 lines = {
-; transcribed: Ev_vo_avatar_atk_cast_saber_01
-"Ev_vo_avatar_atk_cast_saber_01": "Hup!",
-; transcribed: Ev_vo_avatar_atk_cast_saber_02
-"Ev_vo_avatar_atk_cast_saber_02": "Hot!",
-; transcribed: Ev_vo_avatar_atk_cast_saber_03
-"Ev_vo_avatar_atk_cast_saber_03": "...Could I?"
+; wordless: Ev_vo_avatar_atk_cast_saber_01
+"Ev_vo_avatar_atk_cast_saber_01": "",
+; wordless: Ev_vo_avatar_atk_cast_saber_02
+"Ev_vo_avatar_atk_cast_saber_02": "",
+; Japanese, meaning checked: Ev_vo_avatar_atk_cast_saber_03
+"Ev_vo_avatar_atk_cast_saber_03": "Take this!"
 }
 
 [sub_resource type="Resource" id="s12"]
@@ -170,12 +172,12 @@ key = &"saber_vo_skill"
 speaker = "Saber"
 color = Color(0.55, 0.76, 1, 1)
 lines = {
-; transcribed: Ev_vo_avatar_skill_cast01_saber_05
-"Ev_vo_avatar_skill_cast01_saber_05": "Bo-hu-yo! Mayagore!",
-; transcribed: Ev_vo_avatar_skill_cast01_saber_06
-"Ev_vo_avatar_skill_cast01_saber_06": "Strike here!",
-; transcribed: Ev_vo_avatar_skill_cast01_saber_07
-"Ev_vo_avatar_skill_cast01_saber_07": "Strike clear!"
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_saber_05
+"Ev_vo_avatar_skill_cast01_saber_05": "Rise, raging winds!",
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_saber_06
+"Ev_vo_avatar_skill_cast01_saber_06": "Strike Air!",
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_saber_07
+"Ev_vo_avatar_skill_cast01_saber_07": "Strike Air!"
 }
 
 [sub_resource type="Resource" id="s13"]
@@ -184,10 +186,10 @@ key = &"saber_vo_ult"
 speaker = "Saber"
 color = Color(0.55, 0.76, 1, 1)
 lines = {
-; transcribed: Ev_vo_avatar_ultra_skill_cast_saber_01
-"Ev_vo_avatar_ultra_skill_cast_saber_01": "EKUSU! KARIMA!",
-; transcribed: Ev_vo_avatar_ultra_skill_cast_saber_02
-"Ev_vo_avatar_ultra_skill_cast_saber_02": "EKU SHIN KAIBA!"
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_saber_01
+"Ev_vo_avatar_ultra_skill_cast_saber_01": "Excalibur!",
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_saber_02
+"Ev_vo_avatar_ultra_skill_cast_saber_02": "Excalibur!"
 }
 
 [sub_resource type="Resource" id="s14"]
@@ -196,8 +198,8 @@ key = &"saber_vo_hurt"
 speaker = "Saber"
 color = Color(0.55, 0.76, 1, 1)
 lines = {
-; wordless: Ev_vo_avatar_hit_light_saber_02
-"Ev_vo_avatar_hit_light_saber_02": "",
+; Japanese, meaning checked: Ev_vo_avatar_hit_light_saber_02
+"Ev_vo_avatar_hit_light_saber_02": "This is nothing...",
 ; wordless: Ev_vo_avatar_hit_light_saber_03
 "Ev_vo_avatar_hit_light_saber_03": ""
 }
@@ -224,8 +226,8 @@ color = Color(0.55, 0.76, 1, 1)
 lines = {
 ; wordless: Ev_vo_avatar_die_saber_03
 "Ev_vo_avatar_die_saber_03": "",
-; wordless: Ev_vo_avatar_die_saber_04
-"Ev_vo_avatar_die_saber_04": ""
+; Japanese, meaning checked: Ev_vo_avatar_die_saber_04
+"Ev_vo_avatar_die_saber_04": "I'm sorry... Master..."
 }
 
 [sub_resource type="Resource" id="s17"]
@@ -238,8 +240,8 @@ lines = {
 "Ev_vo_avatar_atk_cast_mydei_01": "Hmph!",
 ; transcribed: Ev_vo_avatar_atk_cast_mydei_02
 "Ev_vo_avatar_atk_cast_mydei_02": "Covered in flaws!",
-; transcribed: Ev_vo_avatar_atk_cast_mydei_03
-"Ev_vo_avatar_atk_cast_mydei_03": "HUH!"
+; wordless: Ev_vo_avatar_atk_cast_mydei_03
+"Ev_vo_avatar_atk_cast_mydei_03": ""
 }
 
 [sub_resource type="Resource" id="s18"]
@@ -248,12 +250,12 @@ key = &"mydei_vo_skill"
 speaker = "Mydei"
 color = Color(1, 0.62, 0.3, 1)
 lines = {
-; transcribed: Ev_vo_avatar_skill_cast01_mydei_01
-"Ev_vo_avatar_skill_cast01_mydei_01": "BURN IT ALL!",
-; transcribed: Ev_vo_avatar_skill_cast01_mydei_02
-"Ev_vo_avatar_skill_cast01_mydei_02": "forever doomed!",
-; transcribed: Ev_vo_avatar_skill_cast01_mydei_03
-"Ev_vo_avatar_skill_cast01_mydei_03": "BURN IT ALL!"
+; game's own text: Ev_vo_avatar_skill_cast01_mydei_01
+"Ev_vo_avatar_skill_cast01_mydei_01": "Burn it all!",
+; game's own text: Ev_vo_avatar_skill_cast01_mydei_02
+"Ev_vo_avatar_skill_cast01_mydei_02": "Forever doomed!",
+; game's own text: Ev_vo_avatar_skill_cast01_mydei_03
+"Ev_vo_avatar_skill_cast01_mydei_03": "Burn it all!"
 }
 
 [sub_resource type="Resource" id="s19"]
@@ -262,8 +264,8 @@ key = &"mydei_vo_ult"
 speaker = "Mydei"
 color = Color(1, 0.62, 0.3, 1)
 lines = {
-; transcribed: Ev_vo_avatar_ultra_skill_cast_mydei_01
-"Ev_vo_avatar_ultra_skill_cast_mydei_01": "I allow you to accept your punishment.",
+; game's own text: Ev_vo_avatar_ultra_skill_cast_mydei_01
+"Ev_vo_avatar_ultra_skill_cast_mydei_01": "I allow you to accept your punishment!",
 ; transcribed: Ev_vo_avatar_ultra_skill_cast_mydei_02
 "Ev_vo_avatar_ultra_skill_cast_mydei_02": "Now accept your punishment!"
 }
@@ -302,8 +304,8 @@ color = Color(1, 0.62, 0.3, 1)
 lines = {
 ; transcribed: Ev_vo_avatar_die_mydei_01
 "Ev_vo_avatar_die_mydei_01": "It's... over.",
-; transcribed: Ev_vo_avatar_die_mydei_02
-"Ev_vo_avatar_die_mydei_02": "Ugh. Ugh."
+; wordless: Ev_vo_avatar_die_mydei_02
+"Ev_vo_avatar_die_mydei_02": ""
 }
 
 [sub_resource type="Resource" id="vo_alice_vo_basic"]
@@ -398,7 +400,146 @@ lines = {
 "alice_noted": "Well... noted."
 }
 
+[sub_resource type="Resource" id="vo_phainon_vo_basic"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_basic"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_get_started": "Let's get started!"
+}
+
+[sub_resource type="Resource" id="vo_phainon_vo_light"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_light"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_new_world": "The new world will arrive!",
+"phainon_next_tomorrow": "For the next tomorrow!"
+}
+
+[sub_resource type="Resource" id="vo_phainon_vo_heavy"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_heavy"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_eternal_night": "Melt the eternal night!",
+"phainon_shatter_cage": "Shatter this cage!"
+}
+
+[sub_resource type="Resource" id="vo_phainon_vo_ult"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_ult"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_dawn": "I grant you a dawn where all stars burn to ash."
+}
+
+[sub_resource type="Resource" id="vo_phainon_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_hurt"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_fine": "I'm fine."
+}
+
+[sub_resource type="Resource" id="vo_phainon_vo_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_hurt_heavy"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_let_down": "I can't... let them down..."
+}
+
+[sub_resource type="Resource" id="vo_phainon_vo_die"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_die"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_forget": "I won't... forget..."
+}
+
+[sub_resource type="Resource" id="vo_gilgamesh_vo_basic"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_basic"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_boring": "Boring."
+}
+
+[sub_resource type="Resource" id="vo_gilgamesh_vo_light"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_light"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_play": "This is mere play. Enjoy it.",
+"gilgamesh_piqued": "Heh... now I'm amused."
+}
+
+[sub_resource type="Resource" id="vo_gilgamesh_vo_heavy"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_heavy"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_chains": "Come forth, Chains of Heaven!",
+"gilgamesh_worship": "Worship me! Hahahahaha!"
+}
+
+[sub_resource type="Resource" id="vo_gilgamesh_vo_ult"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_ult"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_enuma_elish": "Know the truth of the beginning... Enuma Elish!"
+}
+
+[sub_resource type="Resource" id="vo_gilgamesh_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_hurt"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_tch": "Tch."
+}
+
+[sub_resource type="Resource" id="vo_gilgamesh_vo_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_hurt_heavy"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_curse_you": "Curse you, curse you, curse you!"
+}
+
+[sub_resource type="Resource" id="vo_gilgamesh_vo_die"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_die"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_withdraw": "I shall withdraw first...!"
+}
+
+[sub_resource type="Resource" id="vo_welt_die"]
+script = ExtResource("2_ent")
+key = &"welt_vo_die"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"Ev_archive_vo_avatar_die_welt_01": "I'll leave the rest... to you..."
+}
+
 [resource]
 script = ExtResource("1_map")
 id = &"subtitles"
-entries = Array[ExtResource("2_ent")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die")])
+entries = Array[ExtResource("2_ent")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die"), SubResource("vo_phainon_vo_basic"), SubResource("vo_phainon_vo_light"), SubResource("vo_phainon_vo_heavy"), SubResource("vo_phainon_vo_ult"), SubResource("vo_phainon_vo_hurt"), SubResource("vo_phainon_vo_hurt_heavy"), SubResource("vo_phainon_vo_die"), SubResource("vo_gilgamesh_vo_basic"), SubResource("vo_gilgamesh_vo_light"), SubResource("vo_gilgamesh_vo_heavy"), SubResource("vo_gilgamesh_vo_ult"), SubResource("vo_gilgamesh_vo_hurt"), SubResource("vo_gilgamesh_vo_hurt_heavy"), SubResource("vo_gilgamesh_vo_die"), SubResource("vo_welt_die")])

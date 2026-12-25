@@ -385,7 +385,7 @@ def do_wire(h, a):
             continue
         form = where[5:] + ".form.md" if where.startswith("form ") else None
         folder = os.path.join(REPO, "pipeline", h.id, "forms")
-        hits = [n for n in sorted(os.listdir(folder)) if (form is None or n == form) and re.search(r"^N \|[^|]*\| *%s *\|" % re.escape(key), open(os.path.join(folder, n), encoding="utf-8").read(), re.M)]
+        hits = [n for n in (sorted(os.listdir(folder)) if os.path.isdir(folder) else []) if (form is None or n == form) and re.search(r"^N \|[^|]*\| *%s *\|" % re.escape(key), open(os.path.join(folder, n), encoding="utf-8").read(), re.M)]
         print("%-24s %s" % (key, "N row in " + ", ".join(hits) if hits else "NO N ROW YET: add `N | <frame> | %s | <words>` to %s, then wire that move again" % (key, form or "the ultimate's form")))
     print("WIRED" if changed and not a.dry_run else "NOTHING TO CHANGE" if not changed else "DRY RUN")
 
