@@ -41,6 +41,9 @@
   it again overwrites a styled model.
 - Battle pictures: `only_actor_visible` hides other heroes (set it false at runtime); take frame 240, 60 is black.
 - A film of the wall needs 4 to 5 GB. Do not set `HEAVY_MB` for films.
+- All sessions share one staging list in git. Committing around it (a private list) while another git command
+  holds `.git/index.lock` left it stale, and the next commit (`8927edbc`) undid all of her files. Put back in
+  `7d31ef5e`. Commit with `git commit -- <paths>`, one session at a time.
 - `hero.json` still says `run_clips` male and `face_can_show` null. Suggested: female, true.
 
 ## Open questions for the owner
