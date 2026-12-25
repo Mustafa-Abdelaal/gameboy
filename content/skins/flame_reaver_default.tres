@@ -13,6 +13,13 @@
 [ext_resource type="Script" path="res://game/content_types/moment_fx.gd" id="mfx"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_death.tscn" id="death_scene"]
 
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_erupt.tscn" id="appear_scene"]
+
+[sub_resource type="Resource" id="appear"]
+script = ExtResource("mfx")
+scene = ExtResource("appear_scene")
+seconds = 1.5
+
 [sub_resource type="Resource" id="death"]
 script = ExtResource("mfx")
 scene = ExtResource("death_scene")
@@ -21,6 +28,7 @@ delay = 0.25
 
 [resource]
 script = ExtResource("script")
+appear_fx = SubResource("appear")
 defeat_fx = SubResource("death")
 id = &"flame_reaver_default"
 portrait = ExtResource("portrait_tex")

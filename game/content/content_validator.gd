@@ -59,6 +59,9 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_stage(res, problems)
 		elif res is LightingPreset:
 			_check_lighting(res, problems)
+		elif res is TransitionsConfig:
+			for problem: String in (res as TransitionsConfig).validate():
+				problems.append("%s: %s" % [_label(res), problem])
 		elif res is UltimateTakeover:
 			_check_takeover(res, problems)
 		elif res is RunConfig:
@@ -554,6 +557,10 @@ static func _check_presentation_sounds(resources: Array, problems: PackedStringA
 	for res in resources:
 		if res is BattlePresentationConfig:
 			for key: StringName in [res.boss_music_key, res.boss_arrival_sound]:
+				if key != &"" and not keys.has(key):
+					problems.append("%s: sound key %s is not in the audio map" % [_label(res), key])
+		elif res is TransitionsConfig:
+			for key in (res as TransitionsConfig).sounds():
 				if key != &"" and not keys.has(key):
 					problems.append("%s: sound key %s is not in the audio map" % [_label(res), key])
 

@@ -20,6 +20,7 @@ const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
 const STATUS_SCENE := preload("res://game/battle/unit_status.tscn")
 const AUTOPLAY_ARG := "--autoplay="
 const STAGE_ARG := "--stage="
+const START_WAVE_ARG := "--startwave="  # captures: the first battle starts at this wave
 const GOLDEN_ARG := "--golden"  # play content/encounters/golden.tres (two waves, then victory) instead of endless
 const GOLDEN_ENCOUNTER_ID := &"golden"
 const OPENING_ARG := "--opening"  # still captures skip the first wave's opening unless this is given
@@ -107,6 +108,7 @@ var _victory_tween: Tween  # the camera making room for the result panel
 var opening_enabled := _opening_by_default()
 var _opening_on := false  # it is playing: a key or click skips it
 var _opening: Tween  # its timed entrances and HUD reveal
+var _entry: BattleEntry  # the breaking glass, the wave banner and the boss warning
 
 @onready var _camera: Camera3D = %Camera
 @onready var _units_root: Node3D = %Units
@@ -183,6 +185,9 @@ func _ready() -> void:
 	_cues.name = "Cues"
 	add_child(_cues)
 	_cues.setup(self)
+	_entry = BattleEntry.new()
+	add_child(_entry)
+	_entry.setup(self)
 	_hub = AudioHub.get_hub(get_tree())
 	UiTheme.apply($HUD/Root)
 	$HUD/Root.theme = HudKit.theme_for(Content.registry.presentation().hud)  # Saira and cut-corner panels for the whole battle HUD
@@ -814,6 +819,9 @@ func restart() -> void:
 	if run_state == null and _rehearse_id == &"":
 		fixed = _golden_encounter()
 	run = EndlessRun.new(content.endless(), content.balance(), content.upgrades(), _run_seed, fixed)
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with(START_WAVE_ARG):  # captures: `--startwave=2` begins at that wave
+			run.wave = maxi(arg.trim_prefix(START_WAVE_ARG).to_int() - 1, 0)
 	_start_wave()
 
 
@@ -882,6 +890,7 @@ func _stop_move() -> void:
 	_opening_on = false
 	if _opening != null:
 		_opening.kill()
+	_entry.finish()
 	_clock.end_punch()
 	_cues.clear()
 	_cues.sweep_floor()
@@ -912,6 +921,9 @@ func _end_victory() -> void:
 ## Builds the stage for the run's next wave. Heroes keep HP, energy and upgrades.
 func _start_wave() -> void:
 	_stop_move()
+	_entry.refresh()
+	if _presents() and run.wave == 0:  # a battle begins: what was on screen breaks away from it
+		_entry.glass.hold(_entry.look)
 	_impact.stop()  # before the fighters go
 	FlashLimiter.keep_room(false)
 	_sfx(&"wave_start")
@@ -996,8 +1008,8 @@ func _start_wave() -> void:
 	if _rehearse_id != &"":
 		_rehearsal_begin()
 		return
-	if run != null and not _wants_opening():
-		_announce_wave()  # the opening brings it in with the HUD
+	if not _presents():
+		_entry.announce()  # else it is part of the staged start
 	_start_after_arrival()
 
 
@@ -1011,16 +1023,12 @@ func _start_after_arrival() -> void:
 		await _warmup.run(self)
 		if gen != _generation:
 			return
-	if _keeps_stage() and _boss != null:
-		_boss_arrives()
-	elif _wants_opening():
+	if _presents():
 		_start_opening()
+	elif _keeps_stage() and _boss != null:
+		_boss_arrives()
 	else:
-		_director.play_named(config.camera_rig.wave_move, null)
-		if not _fast:
-			for unit in sim.enemies:
-				if unit.skin != null and unit.skin.appear_fx != null:
-					_enter(unit)
+		_wave_arrives()
 	while _director.is_moving() or (_opening_on and _opening.is_running()):
 		await get_tree().process_frame
 		if gen != _generation:
@@ -1036,26 +1044,31 @@ static func _opening_by_default() -> bool:
 	return OPENING_ARG in args or not Array(args).any(func(a: String) -> bool: return a.begins_with("--screenshot="))
 
 
-## Only a fight's first wave opens this way; not in a map run, rehearsal or autoplay.
-func _wants_opening() -> bool:
-	return opening_enabled and run_state == null and run != null and run.wave == 1 and _rehearse_id == &"" and not _fast
+## Every wave start is staged (glass, banner, warning: see BattleEntry); not in rehearsal or autoplay.
+func _presents() -> bool:
+	return opening_enabled and _rehearse_id == &"" and maxi(autoplay_actions, _autoplay_left) <= 0
 
 
-## Enemies arrive, the camera sweeps in over the heroes' entrances, then the HUD slides on.
+## Only a fight's first wave gets the long opening over the heroes; not in a map run, not before a boss.
+func wants_opening() -> bool:
+	return _presents() and run_state == null and run.wave == 1 and _boss == null
+
+
+## Plays the staged start of the wave: BattleEntry writes it on the `_opening` tween.
 func _start_opening() -> void:
 	_opening_on = true
 	hide_hud()
-	_director.play_named(config.camera_rig.opening_move, null)
 	_opening = create_tween().set_parallel()
-	var heroes := 0
-	for unit in sim.enemies + sim.party:
-		var delay := config.opening_enemy_delay
-		if unit.is_party():
-			delay = config.opening_hero_delay + config.opening_hero_stagger * heroes
-			heroes += 1
-		_opening.tween_callback(_enter.bind(unit)).set_delay(delay)
-	_opening.tween_callback(_reveal_hud).set_delay(config.opening_hud_delay)
-	_opening.tween_interval(config.opening_hud_delay + config.opening_hud_slide_time)
+	_entry.start(_opening)
+
+
+## A wave without a boss: its camera move, and the enemies with an appear effect come in with it.
+func _wave_arrives() -> void:
+	_director.play_named(config.camera_rig.wave_move, null)
+	if not _fast:
+		for unit in sim.enemies:
+			if unit.skin != null and unit.skin.appear_fx != null:
+				_enter(unit)
 
 
 ## A unit's arrival: its entrance clip, plus its skin's appear effect and sound.
@@ -1069,8 +1082,6 @@ func _enter(unit: Combatant) -> void:
 func _reveal_hud() -> void:
 	show_hud()
 	hud.slide_on(config.opening_hud_slide_time, config.opening_hud_slide_distance)
-	if run != null:
-		_announce_wave()
 
 
 ## Jumps to the opening's end: the camera on its last key, everyone idle, the HUD in place.
@@ -1079,19 +1090,27 @@ func skip_opening() -> void:
 		return
 	_opening_on = false
 	_opening.kill()
+	_entry.skip()
 	_director.skip_move()
 	for unit in sim.enemies + sim.party:
 		views[unit.key].settle()
 	show_hud()
 	hud.finish_slide()
+	if _boss_hud != null:
+		_boss_hud.finish_slide()
 
 
-## A later wave's boss comes into the same arena: its entrance clip under its own camera move, a hit,
+## The boss comes into the arena, with anyone at its side: its entrance clip under its own camera move, a hit,
 ## the boss music, and the boss bar sliding in. `_stop_move` takes the music back.
 func _boss_arrives() -> void:
 	_hub.set_music_override(config.boss_music_key)
 	_sfx(config.boss_arrival_sound)
-	views[_boss.key].play_moment(&"entrance")
+	for unit in sim.enemies:
+		views[unit.key].visible = true  # hidden while the warning was up
+		if not _fast:
+			_enter(unit)
+	if _fast:
+		views[_boss.key].play_moment(&"entrance")
 	_director.play_named(config.camera_rig.boss_move, null, _boss)
 	if not _fast:
 		_boss_hud.slide_in(config.boss_bar_slide_delay, config.boss_bar_slide_time, config.boss_bar_slide_distance)
@@ -1100,15 +1119,6 @@ func _boss_arrives() -> void:
 ## True from the second wave of a fixed fight on: the arena stays as it is (no rebuild, no scene change).
 func _keeps_stage() -> bool:
 	return run != null and run_state == null and run.encounter != null and run.wave > 1 and _stage_root != null
-
-
-## Endless: the notice at the start of each wave ("WAVE 3", or "BOSS WAVE"). It fades by itself.
-func _announce_wave() -> void:
-	_show_banner(config.boss_wave_banner_text if run.is_boss_wave() else config.wave_banner_text % run.wave, true)
-	var gen := _generation
-	await _wait(config.wave_banner_time)
-	if gen == _generation:
-		_hide_banner()
 
 
 ## Debug hot reload (F9): re-reads every file in content/ and restarts.
@@ -2763,16 +2773,12 @@ func _continue_run() -> void:
 
 
 func _update_wave_label() -> void:
-	if _rehearse_id != &"":
-		_wave_label.text = "Rehearsal"
-		return
-	if run_state != null:
-		_wave_label.text = "%s\nNode %d / %d" % [run_state.current().kind_label(), run_state.nodes_cleared + 1, run_state.map.nodes.size()]
-		return
-	var title := "Wave %d" % run.wave
-	if run.is_boss_wave():
-		title += "  (boss)"
-	_wave_label.text = "%s\nEnemies waiting: %d" % [title, run.enemies_queued()]
+	var text := "Rehearsal"
+	if _rehearse_id == &"" and run_state != null:
+		text = "%s\nNode %d / %d" % [run_state.current().kind_label(), run_state.nodes_cleared + 1, run_state.map.nodes.size()]
+	elif _rehearse_id == &"":
+		text = WaveBanner.corner_words(_entry.look, run)
+	_entry.write_corner(_wave_label, text)
 
 
 ## The card overlay after a cleared wave. Clicking a card applies it and starts the next wave.

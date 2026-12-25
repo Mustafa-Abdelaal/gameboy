@@ -257,7 +257,7 @@ func _on_start() -> void:
 		support_ids.append(str(hero.id))
 	SaveStore.save_squad(ids, back_ids, support_ids)
 	RunSetup.rng_seed = randi()
-	UiNav.go(get_tree(), BATTLE_SCENE)
+	UiNav.cut(get_tree(), BATTLE_SCENE)
 
 
 func _unhandled_input(event: InputEvent) -> void:

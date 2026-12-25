@@ -23,6 +23,7 @@ var _notice_id := 0
 var _tele_tween: Tween
 var _hp_tween: Tween
 var _hp_duration := 0.35  # tune-ok
+var _slide_tween: Tween
 
 
 func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
@@ -123,7 +124,15 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 ## The boss arrives: the whole bar waits above the screen for `delay`, then slides down into place.
 func slide_in(delay: float, time: float, distance: float) -> void:
 	position.y = -distance
-	create_tween().tween_property(self, "position:y", 0.0, time).set_delay(delay).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_slide_tween = create_tween()
+	_slide_tween.tween_property(self, "position:y", 0.0, time).set_delay(delay).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+## Puts a slide_in() still under way straight at its end.
+func finish_slide() -> void:
+	if _slide_tween != null:
+		_slide_tween.kill()
+	position.y = 0.0
 
 
 func set_hp(value: int, max_hp: int) -> void:

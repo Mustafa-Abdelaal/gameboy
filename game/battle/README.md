@@ -22,6 +22,15 @@ Moved from `docs/architecture.md` on 2026-12-13 (split by folder). Index: `docs/
   plays n actions by itself, sped up by `autoplay_time_scale`, then emits `autoplay_finished`.
   Restarts bump a generation counter so animations of the old battle stop.
 
+### The start of a wave (`battle_entry.gd`)
+- `BattleEntry` writes the whole start of a wave on battle.gd's one `_opening` tween, so one key or click ends all of
+  it (`skip_opening()`), and `_stop_move()` clears it. Numbers and texts: `content/presentation/transitions.tres`.
+- `GlassShatter` (`glass_shatter.gd`, `.gdshader`): the last picture of the screen breaks and falls off the arena when a
+  battle begins. Menus go into a battle with `UiNav.cut()` (no fade), else there is only a dark screen to break.
+- `WaveBanner`: "Wave 1/2" (nothing for a one-wave fight or on the run map). `BossWarning`: the striped card; the boss
+  stays hidden until it closes, then `_boss_arrives()` runs.
+- Rehearsal, autoplay and headless runs skip the staging. Look at one part: `--startwave=2` begins at that wave.
+
 ### Hit marks (attack feedback timed by the clip)
 - `ClipMarks` (`content/clip_marks/<character_id>.tres`, plus `_stock.tres` for `stock/...` clips):
   per clip name (as the skin uses it), the seconds from clip start where each blow lands, ascending,

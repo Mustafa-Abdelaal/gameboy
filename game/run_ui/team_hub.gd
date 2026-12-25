@@ -301,7 +301,7 @@ func _on_node_chosen(id: int) -> void:
 		RunNode.Kind.REWARD:
 			_go(RunSession.REWARD_SCENE)
 		_:
-			_go(RunSession.BATTLE_SCENE)
+			UiNav.cut.call_deferred(get_tree(), RunSession.BATTLE_SCENE)
 
 
 ## Smoke test: buy what it can pay, put the bench on the board, then take the first node.

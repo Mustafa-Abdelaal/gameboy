@@ -32,3 +32,9 @@ static func go(tree: SceneTree, path: String) -> void:
 	t.tween_interval(style.fade_hold)
 	t.tween_property(rect, "modulate:a", 0.0, style.fade_time)
 	t.tween_callback(func() -> void: rect.mouse_filter = Control.MOUSE_FILTER_IGNORE)
+
+
+## Straight to `path` with no fade: the way into a battle, which breaks the last picture of the screen
+## itself (BattleEntry's glass). After a fade there would only be a dark screen left to break.
+static func cut(tree: SceneTree, path: String) -> void:
+	tree.change_scene_to_file(path)
