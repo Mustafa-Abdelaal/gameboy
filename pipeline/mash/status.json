@@ -72,6 +72,13 @@
       "outputs": [
         "assets/characters/mash/mash_stock.res"
       ]
+    },
+    "style": {
+      "done_at": "2026-12-25 06:21:14",
+      "seconds": 262.7,
+      "outputs": [
+        "pipeline/mash/work/mash_styled.glb"
+      ]
     }
   }
 }

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/dev/mash_wall_bench.gd" id="1"]
+[ext_resource type="Resource" path="res://content/stages/obsidian_duel.tres" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/battle_presentation.tres" id="3"]
+[ext_resource type="Resource" path="res://content/presentation/fx_schedules/mash_ultimate_wall.tres" id="4"]
+[ext_resource type="PackedScene" path="res://assets/characters/saber/saber_model.tscn" id="h0"]
+[ext_resource type="PackedScene" path="res://assets/characters/mash/mash_model.tscn" id="h1"]
+[ext_resource type="PackedScene" path="res://assets/characters/archer/archer_model.tscn" id="h2"]
+
+[node name="MashWallBench" type="Node3D"]
+script = ExtResource("1")
+stage = ExtResource("2")
+battle = ExtResource("3")
+schedule = ExtResource("4")
+heroes = Array[PackedScene]([ExtResource("h0"), ExtResource("h1"), ExtResource("h2")])

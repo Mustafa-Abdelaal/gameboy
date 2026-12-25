@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FaceCutin" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/face_cutin.gd" id="1_fc"]
+
+[resource]
+script = ExtResource("1_fc")
+id = &"mash_face_cutin"
+size = Vector2(760, 320)
+center = Vector2(470, 540)
+slant = 90.0
+edge_color = Color(0.75, 0.88, 1, 1)
+edge_width = 8.0
+delay = 0.15
+in_seconds = 0.14
+hold_seconds = 0.8
+out_seconds = 0.16
+slide_distance = 220.0
+distance = 0.7
+fov = 22.0
+yaw_degrees = 14.0
+aim_height = 0.04
+push_in = 0.08
