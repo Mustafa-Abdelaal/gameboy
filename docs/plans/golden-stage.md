@@ -563,7 +563,8 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 - Files: `assets/effects/flame_reaver/`, `fx_schedules/flame_reaver_*.tres`, `timelines/flame_reaver_*.tres` (new), his skin's sound, `timelines` lines, `content/moves/flame_reaver_*.tres` (`display_name` only), `docs/art/captures/g59-*.png`.
 - Done when: every boss move has a strip with effects and is heard in the autoplay log; names match the wiki.
 
-**[ ] G60. The boss's big move and his second phase**
+**[x] G60. The boss's big move and his second phase**
+- Done 2026-12-25: Falling Pyre plays Star Rail's swoop (`Skill06C`) with its recorded camera on a dark stage, 7.5 s, with the skip button. The phase change plays `Ani_ChangePhase` with a burst and the "Veil Ablaze" banner; the purple tint stays, because his second form has no idle clip. Left: second-phase music, no such track is in the project yet (`G67`). Strips `docs/art/captures/g60-*`.
 - Who: sonnet/high. Size: large. Heavy. Review: yes. Needs: G59.
 - Do: his telegraphed big move plays `Skill06A`, `06B`, `06C` with their camera clip (G48), cut to stay under about 8 s with the skip button; his phase change plays `Ani_ChangePhase` with its effects and, if the clips fit, the second form's clips for phase 2 (keep the purple tint only if Star Rail has no look of its own); the music switches to phase-2 music (G49). No rule changes.
 - Files: his skin, his timelines and schedules, `battle.gd` (only if the phase hook lacks a music switch).
@@ -590,20 +591,23 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 - Do: fetch one basic, one skill and one enemy-turn reference video per hero and enemy (as G47-3); compare each move's camera beat by beat; fix framing, timing and lens where ours differs and no Star Rail camera clip is used. Keep the HUD framing test green.
 - Done when: `docs/art/captures/g63-camera-*.png` pairs every move with its reference; differences left are written in the strip's notes.
 
-**[ ] G64. HUD at Star Rail's level**
+**[x] G64. HUD at Star Rail's level**
+- Done 2026-12-25: turn list with waiting times, portraits that fill with energy, white toughness bars, target mark, key hints, sounds; the three broken-picture faults are fixed. Pictures `docs/art/captures/g64-*`.
 - Also fix (broken-picture check, 2026-12-20): the small "Flame Reaver" panel overlaps the boss health bar (`g59-idle.png`); a flat grey disc under the boss; damage numbers printing on top of each other (`g59-heavy.png`, `g47-mydei.png`).
 - Who: sonnet/high. Size: large. Heavy. Needs: G49 (UI sounds).
 - Read: `game/battle/battle_hud.gd`, `content/presentation/battle_hud.tres`, `hud_boxes.tres`, `docs/art/reference/ref-04*`, the `impeccable` skill.
 - Do: turn list with action values and a smooth slide, diamond skill points, round ultimate portraits that fill with energy and shine when ready, enemy HP and toughness over their heads, the target mark, key hints on the buttons, a sound on every UI action. Fix the G10 notes (panel behind the "Wave 1" text, filled wave banner).
 - Done when: before and after captures beside a Star Rail HUD still; nothing cut off with three enemies or the boss; `tools/verify.sh` passes.
 
-**[ ] G65. Battle entry, wave change and boss warning**
+**[x] G65. Battle entry, wave change and boss warning**
+- Done 2026-12-25: the menu shatters like glass, wave plates, boss warning card; numbers in `content/presentation/transitions.tres`. Pictures `docs/art/captures/g65-*`.
 - Who: sonnet/high. Size: medium. Heavy.
 - Read: `battle.gd` (`_start_wave`), the G38 and G33 notes above.
 - Do: a screen-shatter entry into the battle, a "Wave 1/2" and "Wave 2/2" banner, enemies of the next wave appear with their appear effect (G58), a boss warning card before Flame Reaver walks in. Numbers in `content/presentation/transitions.tres`.
 - Done when: a strip of each; skip still works.
 
-**[ ] G66. Results and defeat screens**
+**[x] G66. Results and defeat screens**
+- Done 2026-12-25: turns, total damage and the top hero; Continue on a win, Retry and Quit on a loss; look and texts in `content/presentation/result_screen.tres`. Pictures `docs/art/captures/g66-*`.
 - Who: sonnet/medium. Size: medium. Heavy.
 - Read: `game/battle/result_panel.gd`, `battle.gd` (`_victory_moment`).
 - Do: results in the style of Star Rail's reward panels (title, turns taken, total damage, top damage hero with their portrait, continue), the victory sting (G49) under it; a defeat screen with retry and quit. Both on keys and mouse.
@@ -615,7 +619,8 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 - Do: loop seams of the battle and boss tracks are inaudible (crossfade or loop points), phase-2 and victory music in place, voice ducks music, the big-moment dip only on wave-ending kills and ultimates (G17 note), every new sound measured.
 - Done when: `measure_mix.sh` shows voice and hits above music and nothing clipping across a full autoplay battle.
 
-**[ ] G68. A living arena**
+**[x] G68. A living arena**
+- Done 2026-12-25: embers and slow clouds in the obsidian arena; sunbeams, clouds and dust in the dirt arena. Not done: ground decals (the fighters already have shadows). Speed on the graphics card not measured. Pictures `docs/art/captures/g68-*`.
 - Who: sonnet/medium. Size: medium. Heavy.
 - Read: `content/stages/obsidian_duel.tres`, `game/battle/stage_builder.gd`, the stage digest.
 - Do: drifting motes and embers (the boss is a fire enemy), slow clouds in the sky, soft light shafts, `hsr_common` ground decals under the fighters. Nothing inside `battle_radius`.
