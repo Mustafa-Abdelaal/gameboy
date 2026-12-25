@@ -55,7 +55,11 @@ Re-run with `python3 -I tools/make_placeholder_sounds.py` from the repo root. So
 
 ## Archer, Saber and Mydei voices (from Honkai: Star Rail, exported 2026-12-19)
 
-Same export and file rules as Welt's below. In `<hero>/voice/`, named `Ev_vo_avatar_<event>_<hero>_NN.wav`: `atk_cast` (basic attack), `skill_cast01` (light and heavy move), `ultra_skill_cast` (ultimate), `hit_light` and `hit_heavy` (being hit), `die` (defeat). Half of each event's sounds in the pack are silent; only the audible ones are kept.
+Same export and file rules as Welt's below. In `<hero>/voice/`, named `Ev_vo_avatar_<event>_<hero>_NN.wav`: `atk_cast` (basic attack), `skill_cast01` (light and heavy move), `ultra_skill_cast` (ultimate), `hit_light` and `hit_heavy` (being hit), `die` (defeat). Half of each event's sounds in the pack are silent; only the audible ones are kept. **Saber and Archer speak Japanese**, also in the game's English voice pack: Fate heroes have no English voice (the silent half is the empty English slot).
+
+## Phainon and Gilgamesh voices (from Honkai: Star Rail, exported 2026-12-25)
+
+In `<hero>/voice/`, one file per line, listed with the words and the game's event name in `pipeline/<hero>/voice/lines.md`. The events `Ev_archive_vo_avatar_*` hold one spoken line each, and the game's text for them is in `VoiceAtlas.json` with `TextMapEN.json` and `TextMapJP.json` (public TurnBasedGameData repo). Phainon speaks English, Gilgamesh Japanese.
 
 ## Alice's voice (spoken by a voice model on this PC, made 2026-12-24)
 

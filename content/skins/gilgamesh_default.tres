@@ -46,3 +46,12 @@ timelines = {
 &"gilgamesh_ultimate": ExtResource("tl_ult")
 }
 ultimate_takeover = ExtResource("takeover")
+move_voice_sounds = {
+&"gilgamesh_basic": &"gilgamesh_vo_basic",
+&"gilgamesh_light": &"gilgamesh_vo_light",
+&"gilgamesh_heavy": &"gilgamesh_vo_heavy",
+&"gilgamesh_ultimate": &"gilgamesh_vo_ult"
+}
+hurt_sound = &"gilgamesh_vo_hurt"
+hurt_heavy_sound = &"gilgamesh_vo_hurt_heavy"
+defeat_sound = &"gilgamesh_vo_die"

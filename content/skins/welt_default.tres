@@ -65,7 +65,7 @@ move_hit_sounds = {
 &"welt_heavy": &"welt_maze_hit",
 &"welt_ultimate": &"welt_ult_hit"
 }
-defeat_sound = &"welt_die"
+defeat_sound = &"welt_vo_die"
 move_voice_sounds = {
 &"welt_basic": &"welt_vo_attack",
 &"welt_light": &"welt_vo_skill",
