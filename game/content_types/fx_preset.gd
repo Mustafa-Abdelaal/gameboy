@@ -9,11 +9,12 @@ const DIR := "res://content/presentation/fx_presets"
 ## TARGET_CHEST and TARGET_FEET are on the enemy hit, ACTOR_FEET and ACTOR_HAND on the attacker. The feet and the chest are
 ## where the fighter STANDS; the next three are where the body really is (it may run, fly or lie): TARGET_BODY its chest,
 ## ACTOR_GROUND the floor under the attacker's hips, ACTOR_BLADE the weapon in the attacker's hand (for BLADE layers).
-## LENS is the camera itself, for a few things close to the lens (its -Z looks into the picture).
-enum Place { TARGET_CHEST, TARGET_FEET, ACTOR_FEET, ACTOR_HAND, TARGET_BODY, ACTOR_GROUND, ACTOR_BLADE, LENS }
+## LENS is the camera itself, for a few things close to the lens (its -Z looks into the picture). ACTOR_MOUTH is the
+## attacker's mouth (FxPicks.mouth_spots): what a fighter breathes out, its +Z towards the enemies.
+enum Place { TARGET_CHEST, TARGET_FEET, ACTOR_FEET, ACTOR_HAND, TARGET_BODY, ACTOR_GROUND, ACTOR_BLADE, LENS, ACTOR_MOUTH }
 
 ## The words with which a move puts a preset somewhere else than its own place (FxScheduleEntry.on).
-const PLACES := {&"chest": Place.TARGET_CHEST, &"floor": Place.TARGET_FEET, &"hero": Place.ACTOR_FEET, &"hand": Place.ACTOR_HAND, &"body": Place.TARGET_BODY, &"lens": Place.LENS}
+const PLACES := {&"chest": Place.TARGET_CHEST, &"floor": Place.TARGET_FEET, &"hero": Place.ACTOR_FEET, &"hand": Place.ACTOR_HAND, &"body": Place.TARGET_BODY, &"lens": Place.LENS, &"mouth": Place.ACTOR_MOUTH}
 
 @export var id: StringName
 ## What it is for, in one line (whoever picks reads only this).
@@ -31,6 +32,10 @@ const PLACES := {&"chest": Place.TARGET_CHEST, &"floor": Place.TARGET_FEET, &"he
 @export var fly_frames: int = 0
 ## A flight bows out by this many metres at its middle (x to the attacker's right, y up). 0 = straight.
 @export var fly_bow: Vector2 = Vector2.ZERO
+## ACTOR_MOUTH only. Above 0: the look is drawn for enemies this many metres ahead (+Z at size M). In a battle it is turned
+## to the middle of the move's enemies and stretched or squeezed along that way, so the drawn metres land on them from any
+## place. The size word then makes it thicker or thinner, never longer, and the target's height does not count.
+@export var reach_metres: float = 0.0
 
 
 static func path_for(preset_name: StringName) -> String:
@@ -55,6 +60,8 @@ func validate(picks: FxPicks) -> Array[String]:
 		out.append("fx preset %s: use_for is empty" % id)
 	if lead_frames < 0 or fly_frames < 0:
 		out.append("fx preset %s: lead_frames and fly_frames must not be negative" % id)
+	if reach_metres < 0.0 or reach_metres > 0.0 and place != Place.ACTOR_MOUTH:
+		out.append("fx preset %s: reach_metres must not be negative and needs the place ACTOR_MOUTH" % id)
 	if look == null:
 		out.append("fx preset %s: no look" % id)
 		return out

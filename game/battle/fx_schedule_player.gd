@@ -164,10 +164,13 @@ func _spawn(e: FxScheduleEntry) -> void:
 		add_child(holder)
 		if e.upright or e.face_enemies:
 			anchor = _turned.bind(anchor, e.face_enemies)
-		var item := {"holder": holder, "anchor": anchor, "local": Transform3D(Basis.from_scale(Vector3.ONE * e.scale), e.offset), "end": e.start + e.seconds, "on_skeleton": e.attach == FxScheduleEntry.Attach.BONE or e.attach == FxScheduleEntry.Attach.WEAPON}
+		var item := {"holder": holder, "anchor": anchor, "local": Transform3D(Basis.from_scale(Vector3.ONE * e.scale), e.offset), "end": e.start + e.seconds, "on_skeleton": e.attach == FxScheduleEntry.Attach.BONE or e.attach == FxScheduleEntry.Attach.WEAPON or e.attach == FxScheduleEntry.Attach.MOUTH}
 		if not e.made.is_empty() and e.attach != FxScheduleEntry.Attach.CAMERA:
 			item["in_hand"] = e.made.get("in_hand", false)
 			item["anchor"] = _toward_target.bind(_around_thing.bind(anchor, {}) if e.made.get("in_hand", false) else anchor)
+		if e.made.has("reach"):
+			item["anchor"] = _toward_enemies.bind(anchor)
+			item["local"] = _reaching(item["local"], anchor, e.made)
 		if e.made.has("on_body"):
 			item["on_skeleton"] = true
 		if e.fly_seconds > 0.0 and is_instance_valid(_target):
@@ -232,16 +235,21 @@ func _resolve(e: FxScheduleEntry, contact_in: float) -> FxScheduleEntry:
 			out.attach = FxScheduleEntry.Attach.ACTOR
 		FxPreset.Place.LENS:
 			out.attach = FxScheduleEntry.Attach.CAMERA
+		FxPreset.Place.ACTOR_MOUTH:
+			out.attach = FxScheduleEntry.Attach.MOUTH
 	out.offset += e.offset
+	var reaches := place == FxPreset.Place.ACTOR_MOUTH and preset.reach_metres > 0.0
 	out.made = {
 		"in_hand": place == FxPreset.Place.ACTOR_HAND and preset.fly_frames == 0,
 		"look": preset.look,
 		"palette": picks.palettes[e.palette],
-		"size": picks.sizes[e.size] * weight.x * tall / picks.reference_height,
+		"size": picks.sizes[e.size] * weight.x * (1.0 if reaches else tall / picks.reference_height),
 		"life": life,
 		"count": weight.z,
 		"aim": NAN if e.direction == FxPicks.AUTO else float(picks.directions[e.direction]),
 	}
+	if reaches:
+		out.made["reach"] = preset.reach_metres
 	if preset.stays:
 		out.made["stays"] = true
 	if preset.after_seconds > 0.0:
@@ -337,6 +345,67 @@ func _toward_target(anchor: Callable) -> Variant:
 	return Transform3D(Basis.looking_at(ahead, Vector3.UP, true), (at as Transform3D).origin)
 
 
+## `anchor`'s point, upright, its +Z the way to the middle of the move's enemies (on the floor); the target without them.
+func _toward_enemies(anchor: Callable) -> Variant:
+	var at: Variant = anchor.call()
+	if at == null:
+		return null
+	var from: Vector3 = (at as Transform3D).origin
+	var way := _enemy_point(from) - from
+	var ahead := Vector3(way.x, 0.0, way.z).normalized() if Vector2(way.x, way.z).length() > 0.01 else Vector3.BACK  # tune-ok
+	return Transform3D(Basis.looking_at(ahead, Vector3.UP, true), from)
+
+
+func _enemy_point(otherwise: Vector3) -> Vector3:
+	var middle: Variant = _middle(_enemies)
+	if middle != null:
+		return (middle as Transform3D).origin
+	return _target.global_position if is_instance_valid(_target) else otherwise
+
+
+## `local` stretched along +Z, so that what is drawn `reach` metres ahead lands in the middle of the enemies.
+func _reaching(local: Transform3D, mouth: Callable, made: Dictionary) -> Transform3D:
+	var at: Variant = mouth.call()
+	if at == null:
+		return local
+	var from: Vector3 = (at as Transform3D).origin
+	var way := _enemy_point(from) - from
+	var far := Vector2(way.x, way.z).length()
+	var drawn: float = made["reach"] * made["size"] * (made["look"] as SceneFxLook).scale
+	if far <= 0.01 or drawn <= 0.0:  # tune-ok
+		return local
+	local.basis = local.basis * Basis.from_scale(Vector3(1.0, 1.0, far / drawn))
+	return local
+
+
+## Where the attacker's mouth is (FxPicks.mouth_spots), its +Z out of the face. An invalid Callable: a body with none of
+## those bones.
+func _mouth() -> Callable:
+	if not is_instance_valid(_actor):
+		return Callable()
+	var picks := load(FxPicks.PATH) as FxPicks
+	var skeletons := _actor.find_children("*", "Skeleton3D", true, false)
+	for bone: StringName in picks.mouth_spots:
+		for skeleton: Skeleton3D in skeletons:
+			var index := skeleton.find_bone(bone)
+			if index >= 0:
+				_follow(skeleton)
+				return _mouth_at.bind(skeleton, index, picks.mouth_spots[bone] * (_height(_actor, picks) / picks.reference_height))
+	return Callable()
+
+
+## The lips: `offset` from the bone, in axes that turn as far as the head has turned from its rest pose. Rigs name and
+## turn their bones differently, so the bone's own axes are not used.
+func _mouth_at(skeleton, index: int, offset: Vector3) -> Variant:
+	if not is_instance_valid(skeleton):
+		return null
+	var pose: Transform3D = skeleton.get_bone_global_pose(index)
+	var turned: Basis = pose.basis.orthonormalized() * skeleton.get_bone_global_rest(index).basis.orthonormalized().inverse()
+	var face: Basis = (skeleton.global_basis.orthonormalized() * turned).orthonormalized()
+	var at: Vector3 = skeleton.global_transform * pose.origin
+	return Transform3D(face, at + face * offset)
+
+
 ## One Callable per place the entry appears at; each returns that point's transform, or null once it is gone.
 func _anchors(e: FxScheduleEntry) -> Array[Callable]:
 	var out: Array[Callable] = []
@@ -377,6 +446,13 @@ func _anchors(e: FxScheduleEntry) -> Array[Callable]:
 		FxScheduleEntry.Attach.CAMERA:
 			if is_instance_valid(_camera):
 				out.append(_view_of.bind(_camera))
+		FxScheduleEntry.Attach.MOUTH:
+			var mouth := _mouth()
+			if mouth.is_valid():
+				out.append(mouth)
+			elif not _warned.has(&"mouth"):
+				_warned[&"mouth"] = true
+				push_warning("fx schedule: the attacker has no head bone for its mouth, entry skipped")
 	return out
 
 
