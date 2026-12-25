@@ -53,7 +53,7 @@ join)
   [ -e "$MAIN/.git/index.lock" ] && { echo "PROBLEM: somebody else is saving in $MAIN right now; try again in a minute"; exit 1; }
   git -C "$MAIN" diff --cached --quiet || { echo "PROBLEM: $MAIN has files staged but not committed; commit them first"; exit 1; }
   git -C "$dest" merge -q -m "Join $branch" main || { echo "PROBLEM: conflict; solve it in $dest, commit, then join again"; exit 1; }
-  git -C "$MAIN" merge -q --ff-only "$branch" && echo "JOINED $branch: $(git -C "$MAIN" log --oneline -1)"
+  git -C "$MAIN" merge -q --ff-only "$branch" && echo "JOINED $branch: $(git -C "$MAIN" log --oneline -1)" ;;
 remove)
   saved; joined
   git -C "$MAIN" worktree remove "$dest" && git -C "$MAIN" branch -d "$branch" ;;
