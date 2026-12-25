@@ -287,7 +287,7 @@ func test_giving_up_in_the_middle_clears_the_screen() -> void:
 		battle._open_pause()
 		battle._give_up()
 		assert_bool(battle.is_end_screen_visible()).is_true()
-		assert_bool(battle.hud.visible).is_true()
+		assert_bool(battle.hud.visible).is_false()  # the end screen stands alone
 		assert_object(battle._cues.active).is_null()
 		var until: float = battle._cues._t + battle.config.vfx.ult_out_time + 0.3
 		while battle._cues._t < until:
@@ -295,6 +295,13 @@ func test_giving_up_in_the_middle_clears_the_screen() -> void:
 		assert_bool(battle.fx._cine_rect.visible).override_failure_message("the dim stays over the end screen").is_false()
 		assert_bool(battle.fx._banner_bar.visible).override_failure_message("the name banner stays over the end screen").is_false()
 		assert_float(battle._director.zoom).is_equal(0.0)
+
+		battle.play_again()
+		for i in GIVE_UP:
+			await get_tree().process_frame
+			if battle._choosing:
+				break
+		assert_bool(battle.hud.visible).override_failure_message("the next fight has no HUD").is_true()
 
 
 func test_a_restart_in_the_middle_puts_everything_back() -> void:
