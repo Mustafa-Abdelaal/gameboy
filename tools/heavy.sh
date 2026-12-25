@@ -34,9 +34,13 @@ case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; al
 # HEAVY_ALONE=0: for a command that only READS the project (one test file, a check script): it may run beside
 # another job of the same folder. Never for import, verify, pipeline or anything that writes.
 [ -n "${HEAVY_ALONE:-}" ] && alone=$HEAVY_ALONE
-wsl_free() { free -m | awk '/^Mem:/{print $7}'; }
+# What the Linux Godots that already run still have to grow (each one is counted as FULL_MB when loaded), whoever started them.
+# Without this, films that were still loading looked small, too many were let in, and WSL died twice on 25 Dec 2026.
+FULL_MB=2700
+wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB '$2 ~ /^Godot_v4/ && /linux/ {g=full-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
+wsl_free() { echo $(( $(free -m | awk '/^Mem:/{print $7}') - $(wsl_growing) )); }   # may go below zero
 win_free() { powershell.exe -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" 2>/dev/null </dev/null | tr -dc '0-9'; }
-if [ $plan = 1 ]; then echo "pool=$pool needs=${mb}+1000 MB alone_in_folder=$alone full_test_run=$full; free now: WSL $(wsl_free) MB, Windows $(win_free) MB"; exit 0; fi
+if [ $plan = 1 ]; then echo "pool=$pool needs=${mb}+1000 MB alone_in_folder=$alone full_test_run=$full; free now (minus what running Godots still grow): WSL $(wsl_free) MB, Windows $(win_free) MB"; exit 0; fi
 end=$((SECONDS + ${HEAVY_WAIT:-540}))   # HEAVY_WAIT=<seconds>: wait longer, for a background job
 left() { local t=$((end - SECONDS)); [ $t -gt 0 ] && echo $t || echo 0; }
 # Which lock: a film works on a COPY of the project (tools/capture_mirror.sh), so films wait for each other per copy.
