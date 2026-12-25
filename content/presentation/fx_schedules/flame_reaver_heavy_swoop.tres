@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_cast_fall.tscn" id="fr_cast_fall"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("fr_cast_fall")
+start = 3.66
+seconds = 1.5
+attach = 4
+bone = &"WeaponA_01_JNT"
+upright = true
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0")])
+hide_arena = true

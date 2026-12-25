@@ -1589,6 +1589,8 @@ func _present(ev: BattleEvent) -> void:
 				_ult = ev
 			if is_ult and ev.source.is_party() and not fx.fast:
 				_pace.begin(ev.source.key, timeline, takeover_data(ev.source.skin))
+			elif not ev.source.is_party() and not fx.fast and timeline != null and timeline.cues.any(func(c: TimelineCue) -> bool: return c.kind == &"takeover"):
+				_pace.begin(ev.source.key, timeline, takeover_data(ev.source.skin))  # a boss move with a stage of its own
 			if timeline != null:
 				_cues.begin(ev, timeline, played)
 				await _cues.opening()  # a hero's ultimate: its hits and heals wait until this is over

@@ -282,6 +282,22 @@
       "source_animation": "Ani_Skill05_Pre",
       "source_file": "reports/port_pack/flame_reaver/anim_converted.glb"
     },
+    "Ani_Skill06C": {
+      "imported": "2026-12-25",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill06C",
+        "bonemap": "res://reports/port_pack/flame_reaver/Anim_converted_bonemap.json",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "trim": "0,6"
+      },
+      "redo": "tools/anim/import_clip.sh flame_reaver \"reports/port_pack/flame_reaver/anim_converted.glb\" --name Ani_Skill06C --library imported --bonemap res://reports/port_pack/flame_reaver/Anim_converted_bonemap.json --trim 0,6 --anim Ani_Skill06C --fingers --fps 60.0 --no-clearance",
+      "source_animation": "Ani_Skill06C",
+      "source_file": "reports/port_pack/flame_reaver/anim_converted.glb"
+    },
     "Ani_Skill08": {
       "imported": "2026-12-19",
       "library": "imported",
