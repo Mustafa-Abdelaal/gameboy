@@ -5,7 +5,7 @@
 Last updated: 2026-12-20. Setup on a new PC: `docs/handoffs/START-HERE.md`.
 
 ## Next
-- 2026-12-25: every hero but Madara and Mash has a splash screen when the ultimate starts, Welt's black hole draws at full size, Mydei's light and heavy are redone. Owner to play.
+- 2026-12-25: Welt, Saber, Archer, Mydei, Alice, Gintoki, Phainon and Gilgamesh have an ultimate splash screen (not yet Madara or Mash), Welt's black hole draws at full size, Mydei's light and heavy are redone. Owner to play.
 - 2026-12-25: the battle's screens are in (`G60`, `G64`, `G65`, `G66`, `G68`): opening and wave plates, new on-screen display, win and defeat screens, moving arenas, the boss's swooping big move. Left: second-phase music (`G67`). Owner to play.
 - 2026-12-25: living faces: each part of a face moves at its own pace, eyes look at things, close-ups get a face light and brows through the fringe (`docs/plans/living-faces.md`, slices 1 to 3). Left: mouths for Saber, Welt, Phainon and Mydei (slice 4), then the other heroes (`docs/research/faces/hero-face-inventory.md`).
 - 2026-12-24: style fit: `tools/pipeline.sh style <id>` makes an outside model match the Star Rail look; Gintoki, Kenshiro and Madara are restyled (`docs/plans/style-fit.md`).
