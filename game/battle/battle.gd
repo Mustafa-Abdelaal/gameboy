@@ -119,6 +119,7 @@ var _entry: BattleEntry  # the breaking glass, the wave banner and the boss warn
 @onready var _support_column: HBoxContainer = %SupportColumn
 @onready var _support_buff_label: Label = %SupportBuffLabel
 @onready var _end_screen: ResultPanel = %EndScreen
+var _tally := BattleTally.new()  # the numbers of the end screen
 @onready var _result_label: Label = %ResultLabel
 @onready var _restart_button: Button = %RestartButton
 @onready var _menu_button: Button = %MenuButton
@@ -808,6 +809,7 @@ func _cycle_target(step: int) -> void:
 
 ## Starts a new run from the current content (same seed unless play_again()).
 func restart() -> void:
+	_tally.reset()
 	_pace.forget()
 	_move_uses.clear()
 	var content := Content.registry
@@ -880,12 +882,13 @@ func _heroes_by_id(content: ContentRegistry, ids: Array) -> Array[CharacterData]
 	return out
 
 
-## The Play again button: a new run with a new seed.
+## The Play again button: a new run with a new seed. Retry, after a fixed fight: the same fight from its start.
 func play_again() -> void:
 	if run_state != null:
 		_continue_run()
 		return
-	_run_seed = randi()
+	if run.encounter == null:
+		_run_seed = randi()
 	restart()
 
 
@@ -919,6 +922,7 @@ func _stop_move() -> void:
 ## play again and the camera is centred. The combat HUD comes back through show_hud.
 func _end_victory() -> void:
 	_hub.stop_sfx(&"victory")
+	_hub.stop_sfx(&"defeat")
 	_hub.release_music()
 	if _victory_tween != null:
 		_victory_tween.kill()
@@ -1373,6 +1377,7 @@ func _clear_children(node: Node) -> void:
 ## Plays the events in order, then hands the next turn to the player, the
 ## enemy AI or the autoplayer.
 func _play(events: Array[BattleEvent]) -> void:
+	_tally.count(events)
 	var gen := _generation
 	_choosing = false
 	_swap_mode = false
@@ -2702,19 +2707,20 @@ func _show_end(outcome: BattleSim.Outcome) -> void:
 	if run.encounter != null:
 		_show_fixed_fight_end(false)
 		return
-	_show_defeat("Defeat")
+	_show_defeat(ResultPanel.look().defeat_title)
 
 
 ## The end of a fixed fight (the golden battle): Victory after its last wave, Defeat if the squad fell.
 ## Nothing is written to the endless best result.
 func _show_fixed_fight_end(won: bool) -> void:
-	_result_label.text = "Victory" if won else "Defeat"
+	_result_label.text = ResultPanel.look().victory_title if won else ResultPanel.look().defeat_title
 	_stats_label.text = "Waves cleared: %d / %d\nEnemies defeated: %d" % [run.waves_cleared, run.encounter.wave_count(), run.enemies_defeated]
 	if not won:
 		_sfx(&"defeat")  # the win's jingle already played in _victory_moment
 	_hub.set_ducked(true)
-	_end_screen.open(_hud, config.victory_color if won else config.defeat_color, not _fast)
-	_restart_button.grab_focus()
+	hide_hud()
+	_end_screen.open(_hud, config.victory_color if won else config.defeat_color, not _fast, _tally,
+			ResultPanel.Choice.WON if won else ResultPanel.Choice.LOST)
 	battle_finished.emit(BattleSim.Outcome.VICTORY if won else BattleSim.Outcome.DEFEAT)
 
 
@@ -2746,7 +2752,7 @@ func _give_up() -> void:
 	if run.encounter != null:
 		_show_fixed_fight_end(false)
 		return
-	_show_defeat("Run over")
+	_show_defeat(ResultPanel.look().gave_up_title)
 
 
 func _show_defeat(title: String) -> void:
@@ -2760,8 +2766,8 @@ func _show_defeat(title: String) -> void:
 	_result_label.text = title
 	_sfx(&"defeat")
 	_hub.set_ducked(true)
-	_end_screen.open(_hud, config.defeat_color, not _fast)
-	_restart_button.grab_focus()
+	hide_hud()
+	_end_screen.open(_hud, config.defeat_color, not _fast, _tally, ResultPanel.Choice.ENDLESS)
 	battle_finished.emit(BattleSim.Outcome.DEFEAT)
 
 
@@ -2770,14 +2776,12 @@ func _show_defeat(title: String) -> void:
 func _show_run_end(outcome: BattleSim.Outcome) -> void:
 	_run_gold = run_state.finish_battle(sim)
 	var won := outcome == BattleSim.Outcome.VICTORY
-	_result_label.text = "Victory" if won else "Defeat"
+	_result_label.text = ResultPanel.look().victory_title if won else ResultPanel.look().defeat_title
 	_stats_label.text = "Gold won: %d\nGold: %d" % [_run_gold, run_state.gold] if won else "Your squad fell."
 	if not won:
 		_sfx(&"defeat")
-	_restart_button.text = "Continue"
-	_change_squad_button.visible = false
-	_end_screen.open(_hud, config.victory_color if won else config.defeat_color, not _fast)
-	_restart_button.grab_focus()
+	hide_hud()
+	_end_screen.open(_hud, config.victory_color if won else config.defeat_color, not _fast, _tally, ResultPanel.Choice.RUN)
 	battle_finished.emit(outcome)
 	if _run_autoplayed:
 		await _wait(0.2)  # tune-ok

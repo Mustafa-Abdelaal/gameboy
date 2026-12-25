@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="ResultScreenConfig" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/result_screen_config.gd" id="1_result"]
+
+[resource]
+script = ExtResource("1_result")
+id = &"result_screen"
+victory_title = "Victory"
+defeat_title = "Defeat"
+gave_up_title = "Run over"
+turns_text = "Turns taken"
+damage_text = "Total damage"
+top_hero_text = "Most damage"
+continue_text = "Continue"
+retry_text = "Retry"
+quit_text = "Quit"
+play_again_text = "Play again"
+change_squad_text = "Change squad"
+main_menu_text = "Main menu"
+area_left = 0.755
+width = 360.0
+padding = Vector2(28, 30)
+row_gap = 14
+dim_color = Color(0.02, 0.03, 0.06, 0.3)
+title_font_size = 80
+rule_size = Vector2(320, 3)
+info_font_size = 24
+number_name_font_size = 26
+number_font_size = 34
+number_color = Color(1, 1, 1, 1)
+number_band_color = Color(0.62, 0.8, 0.95, 0.1)
+number_band_padding = Vector2(16, 6)
+portrait_size = 112.0
+hero_card_color = Color(0.1, 0.13, 0.18, 0.95)
+hero_card_padding = 12.0
+hero_card_gap = 16
+hero_caption_font_size = 22
+hero_name_font_size = 30
+hero_damage_font_size = 40
+button_height = 64.0
+button_font_size = 28
+chosen_fill_color = Color(0.4, 0.88, 1, 0.22)
+chosen_border_color = Color(0.4, 0.88, 1, 1)
+chosen_border_width = 3
+chosen_bar_width = 12
+in_time = 0.35
+slide = 60.0
+row_stagger = 0.07
+count_time = 0.9
