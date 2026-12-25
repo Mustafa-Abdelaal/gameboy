@@ -116,11 +116,6 @@ extends Resource
 ## Short pause after each action so the player can read it.
 @export var after_action_pause: float
 @export var toast_duration: float
-## Endless mode: the notice shown at the start of each wave. "%d" is the wave number.
-@export var wave_banner_text: String
-@export var boss_wave_banner_text: String
-## How long the wave notice stays before it fades.
-@export var wave_banner_time: float
 
 ## The boss's arrival in a fixed fight's later wave (same arena): it plays its entrance moment while the
 ## camera rig's `boss_move` runs. Sound keys of content/audio/audio.tres; an empty name = none.

@@ -1175,7 +1175,6 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		"hp_bar_duration": p.hp_bar_duration, "number_float_time": p.number_float_time,
 		"defeat_duration": p.defeat_duration, "toast_duration": p.toast_duration,
 		"dissolve_duration": p.dissolve_duration, "dissolve_cell_size": p.dissolve_cell_size,
-		"wave_banner_time": p.wave_banner_time,
 		"number_font_size": p.number_font_size, "crit_font_size": p.crit_font_size,
 		"turn_preview_count": p.turn_preview_count, "back_row_scale": p.back_row_scale,
 		"swap_duration": p.swap_duration,
