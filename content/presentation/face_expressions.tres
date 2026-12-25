@@ -6,10 +6,139 @@
 [ext_resource type="AnimationLibrary" path="res://assets/characters/alice/alice_face.res" id="4"]
 [ext_resource type="Script" path="res://game/content_types/face_mouth.gd" id="mouth"]
 [ext_resource type="Resource" path="res://content/audio/mouth/alice.tres" id="mouth_alice"]
+[ext_resource type="Script" path="res://game/content_types/face_pace.gd" id="pace"]
+
+[ext_resource type="Script" path="res://game/content_types/face_gaze.gd" id="gaze"]
+
+[sub_resource type="Resource" id="Gaze_welt"]
+script = ExtResource("gaze")
+eye_bones = Array[StringName]([&"eye_L", &"eye_R"])
+head_bone = &"Head"
+cue_only = true
+inward_degrees = 18.0
+outward_degrees = 30.0
+up_degrees = 15.0
+down_degrees = 20.0
+away_degrees = Vector2(20, -4)
+lid_follow_frames = 8.0
+small_frames = 4.0
+big_degrees = 6.0
+big_frames_min = 8.0
+big_frames_max = 12.0
+biggest_degrees = 16.0
+blink_from_degrees = 6.0
+jump_degrees = 2.0
+glance_degrees = 4.0
+glance_after_frames = 45.0
+glance_min_frames = 20.0
+glance_max_frames = 30.0
+glance_wait_min_frames = 120.0
+glance_wait_max_frames = 180.0
+glance_face_share = 0.12
+face_metres = 0.2
+
+[sub_resource type="Resource" id="Gaze_alice"]
+script = ExtResource("gaze")
+eye_bones = Array[StringName]([&"+EyeBone L A01", &"+EyeBone R A01"])
+iris_bones = Array[StringName]([&"+EyeBone L A02", &"+EyeBone R A02"])
+head_bone = &"Head"
+inward_degrees = 6.0
+outward_degrees = 10.0
+up_degrees = 5.0
+down_degrees = 8.0
+iris_smallest = 0.7
+iris_largest = 1.15
+away_degrees = Vector2(8, -2)
+lid_follow = Dictionary[StringName, Vector3]({
+&"Eye_Ha": Vector3(0, 0.09, 0.35),
+&"Eye_Lowereyelid": Vector3(-0.1, 0.1, 0.5),
+&"Eye_Tired": Vector3(0.1, 0, 0)
+})
+lid_follow_frames = 8.0
+small_frames = 4.0
+big_degrees = 6.0
+big_frames_min = 8.0
+big_frames_max = 12.0
+biggest_degrees = 16.0
+blink_from_degrees = 6.0
+jump_degrees = 2.0
+glance_degrees = 4.0
+glance_after_frames = 45.0
+glance_min_frames = 20.0
+glance_max_frames = 30.0
+glance_wait_min_frames = 120.0
+glance_wait_max_frames = 180.0
+glance_face_share = 0.12
+face_metres = 0.2
+
+[sub_resource type="Resource" id="Pace_default"]
+script = ExtResource("pace")
+lids_travel = 18
+brows_travel = 18
+mouth_travel = 24
+gaze_travel = 18
+brows_delay = 2
+mouth_delay = 3
+
+[sub_resource type="Resource" id="Pace_back"]
+script = ExtResource("pace")
+lids_travel = 20
+brows_travel = 26
+mouth_travel = 28
+gaze_travel = 20
+mouth_delay = 2
+
+[sub_resource type="Resource" id="Pace_surprise"]
+script = ExtResource("pace")
+lids_travel = 8
+brows_travel = 8
+mouth_travel = 8
+gaze_travel = 8
+mouth_delay = 1
+
+[sub_resource type="Resource" id="Pace_shut"]
+script = ExtResource("pace")
+lids_travel = 9
+brows_travel = 14
+mouth_travel = 14
+gaze_travel = 9
+lids_delay = 4
+brows_delay = 4
+
+[sub_resource type="Resource" id="Pace_angry"]
+script = ExtResource("pace")
+lids_travel = 16
+brows_travel = 16
+mouth_travel = 20
+gaze_travel = 16
+lids_delay = 1
+mouth_delay = 3
+
+[sub_resource type="Resource" id="Pace_smug"]
+script = ExtResource("pace")
+lids_travel = 16
+brows_travel = 18
+mouth_travel = 22
+gaze_travel = 16
+brows_delay = 3
+mouth_delay = 8
+
+[sub_resource type="Resource" id="Pace_snap"]
+script = ExtResource("pace")
+
+[sub_resource type="Resource" id="Pace_pain_leave"]
+script = ExtResource("pace")
+lids_travel = 32
+brows_travel = 36
+mouth_travel = 34
+gaze_travel = 32
+brows_delay = 12
+mouth_delay = 6
 
 [sub_resource type="Resource" id="Resource_welt"]
 script = ExtResource("2")
 skin_id = &"welt_default"
+gaze = SubResource("Gaze_welt")
 library = ExtResource("3")
 idle = &"focused"
 moments = {
@@ -23,7 +152,38 @@ hold_seconds = {
 &"hurt": 0.9,
 &"shout": 1.6
 }
-blend_seconds = 0.08
+parts = Dictionary[String, StringName]({
+"eyedn_": &"lids",
+"eyeup_": &"lids",
+"eyeconner_": &"lids",
+"socketUpper": &"lids",
+"eye_": &"gaze",
+"orbit_": &"gaze",
+"brow_": &"brows",
+"eyebrow_": &"brows",
+"lip": &"mouth",
+"mouth": &"mouth",
+"DownTeeth": &"mouth",
+"UpTeeth": &"mouth",
+"tongue": &"mouth"
+})
+pace = SubResource("Pace_default")
+paces = Dictionary[StringName, ExtResource("pace")]({
+&"hurt": SubResource("Pace_snap"),
+&"shout": SubResource("Pace_surprise")
+})
+back_pace = SubResource("Pace_back")
+leave_paces = Dictionary[StringName, ExtResource("pace")]({
+&"hurt": SubResource("Pace_pain_leave")
+})
+rest_clip = &"neutral"
+min_strength = 0.4
+blink_close_frames = 4
+blink_shut_frames = 2
+blink_open_frames = 7
+blink_frames_before_contact = 20
+blink_frames_after_contact = 10
+eye_shut_from = 0.95
 blink_clip = &"blink"
 blink_min_seconds = 2.0
 blink_max_seconds = 5.0
@@ -52,21 +212,63 @@ timings = ExtResource("mouth_alice")
 [sub_resource type="Resource" id="Resource_alice"]
 script = ExtResource("2")
 skin_id = &"alice_default"
+gaze = SubResource("Gaze_alice")
+iris_sizes = Dictionary[StringName, float]({
+&"angry": 0.9,
+&"oh": 0.85,
+&"surprised": 0.75
+})
 library = ExtResource("4")
 idle = &"neutral"
 moments = {
 &"attack": &"half_smile",
 &"defeat": &"hurt",
 &"hit": &"hurt",
+&"hit_heavy": &"hurt_heavy",
 &"ultimate": &"delighted",
 &"victory": &"eyes_shut_happy"
 }
 hold_seconds = {
 &"delighted": 1.6,
 &"half_smile": 1.2,
-&"hurt": 0.9
+&"hurt": 0.9,
+&"hurt_heavy": 1.7
 }
-blend_seconds = 0.08
+parts = Dictionary[String, StringName]({
+"Eye_": &"lids",
+"eye_shut": &"lids",
+"Brow_": &"brows",
+"Mouth_": &"mouth"
+})
+pace = SubResource("Pace_default")
+paces = Dictionary[StringName, ExtResource("pace")]({
+&"angry": SubResource("Pace_angry"),
+&"calm_menace": SubResource("Pace_smug"),
+&"determined": SubResource("Pace_shut"),
+&"effort": SubResource("Pace_surprise"),
+&"eyes_shut_happy": SubResource("Pace_shut"),
+&"hurt": SubResource("Pace_snap"),
+&"hurt_heavy": SubResource("Pace_snap"),
+&"innocent_smile": SubResource("Pace_shut"),
+&"oh": SubResource("Pace_surprise"),
+&"relief": SubResource("Pace_shut"),
+&"smug": SubResource("Pace_smug"),
+&"surprised": SubResource("Pace_surprise"),
+&"wink": SubResource("Pace_shut")
+})
+back_pace = SubResource("Pace_back")
+leave_paces = Dictionary[StringName, ExtResource("pace")]({
+&"hurt": SubResource("Pace_pain_leave"),
+&"hurt_heavy": SubResource("Pace_pain_leave")
+})
+rest_clip = &"neutral"
+min_strength = 0.4
+blink_close_frames = 4
+blink_shut_frames = 2
+blink_open_frames = 7
+blink_frames_before_contact = 20
+blink_frames_after_contact = 10
+eye_shut_from = 0.95
 blink_clip = &"blink"
 blink_min_seconds = 2.0
 blink_max_seconds = 5.0
@@ -80,7 +282,7 @@ words = Dictionary[StringName, StringName]({
 &"pain": &"hurt",
 &"wide_smile": &"delighted"
 })
-eyes_shut = Array[StringName]([&"eyes_shut_happy", &"innocent_smile", &"hurt"])
+eyes_shut = Array[StringName]([&"eyes_shut_happy", &"innocent_smile", &"hurt", &"hurt_heavy"])
 mouth = SubResource("Mouth_alice")
 
 [resource]

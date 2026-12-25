@@ -145,6 +145,7 @@ class Wire(unittest.TestCase):
         skin = wm.read(SKIN)
         for name in ("repeat_timelines", "repeat_move_anims"):    # the repo's skin may be wired already
             skin = wm.dict_set(skin, name, "alice_heavy", None)
+        skin = re.sub(r'\[ext_resource [^\n]*alice_heavy_repeat\.tres"[^\n]*\n', "", skin)
         wm.put(SKIN, skin)
         self.wire(HEAVY)
         for path in glob.glob(os.path.join(self.root, "content/presentation/*/alice_heavy_repeat.tres")):
@@ -469,12 +470,56 @@ class Wire(unittest.TestCase):
         self.assertIn("soot_meshes", self.wire(os.path.join(REPO, "pipeline/alice/forms/Alice_Heavy_TooMuchPowder.form.md"), dry=True))
         self.assertIn("write `on hero` behind the size", self.wire([f for f in EXAMPLES if "WhiteDemon" in f][0], dry=True))
 
+    def faces(self, path=TIMELINE):
+        return [(int(c["frame"]), c["name"][2:-1], c.get("cut") == "true", c.get("look", '&""')[2:-1])
+                for c in wm.old_cues(wm.read(path)) if c["kind"] == '&"face"']
+
+    def with_rows(self, lane, *lines):
+        """BASIC with its F or M rows swapped for these -> the form's path in the copy."""
+        rows = wm.read(BASIC).split("\n")
+        first = next(i for i, x in enumerate(rows) if x.startswith(lane + " |"))
+        rows = [x for x in rows[:first] if not x.startswith(lane + " |")] + list(lines) + [x for x in rows[first:] if not x.startswith(lane + " |")]
+        path = os.path.join(self.root, os.path.basename(BASIC))
+        wm.put(path, "\n".join(rows))
+        return path
+
+    def test_a_face_on_a_camera_cut_is_there_at_once(self):
+        self.wire(BASIC)
+        first = self.faces()[0]
+        camera = next(c for c in wm.old_cues(wm.read(TIMELINE)) if c["kind"] == '&"camera_move"')
+        self.assertEqual((first[0], first[2]), (int(camera["frame"]), True))
+        self.assertEqual([f[2] for f in self.faces()[1:]], [False] * (len(self.faces()) - 1))
+
+    def test_a_face_near_a_cut_is_put_on_it_and_a_far_one_is_not(self):
+        got = wm.face_cues([["-90>0", "smug", "up"], ["0>10", "oh", "up"]], wm.half, [-43, 3])
+        self.assertEqual(got, [(-43, {"name": "smug", "cut": True}), (0, {"name": "oh"})])
+
+    def test_a_travelling_camera_is_no_cut(self):
+        self.wire(self.with_rows("M", "M | -93>-12 | face | push | still | from the front, her face", "M | 12>32 | neutral | return | smooth | battle view"))
+        self.assertTrue(self.faces())
+        self.assertFalse(any(f[2] for f in self.faces()))
+
+    def test_every_eyes_word_has_its_look(self):
+        want = dict(target="target", camera="camera", hand="down", down="down", prop="down", away="away", ahead="ahead", closed="", ally="", up="")
+        self.assertEqual(set(want), set(wm.check_form.LANE["F"][1][2]))
+        for word, look in want.items():
+            self.assertEqual(wm.face_cues([["0>10", "smug", word]], wm.half, []), [(0, dict(name="smug", **({"look": look} if look else {})))])
+            if look:
+                self.assertIn('&"%s"' % look, wm.read("game/content_types/timeline_cue.gd"))
+
+    def test_a_form_without_eyes_words_writes_no_look(self):
+        rows = ["F | -93>-87 | neutral | closed | level", "F | -87>32 | smug | up | level"]
+        self.wire(self.with_rows("F", *rows))
+        text = wm.read(TIMELINE)
+        self.assertNotIn("look = ", text)
+        self.assertEqual(text.count("cut = true"), 1)
+
     def test_face_and_props_once_the_game_knows_them(self):
         with open(os.path.join(self.root, "game/content_types/timeline_cue.gd"), "a") as f:
             f.write('\n# &"face" &"prop"\n')
         self.wire(BASIC)
         text = wm.read(TIMELINE)
-        self.assertIn('name = &"half_smile"', text)
+        self.assertIn('name = &"smug"', text)
         self.assertIn('name = &"spark"\npath = PackedStringArray("-28.5 appear ', text)
 
 

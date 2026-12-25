@@ -17,6 +17,7 @@ var status_count := 0
 var enemies: Array[StringName] = []
 var kept: Dictionary = {}  # Material -> true
 var props: Array[PackedScene] = []  # the things of prop cues: held, so the first throw does not read them from disk
+var schedule_scenes: Array[PackedScene] = []  # the layered effect scenes of the party's moves, held for the same reason
 
 
 ## Headless draws nothing, so there is nothing to compile.
@@ -70,6 +71,7 @@ func run(battle: Node) -> void:
 		add_child(fx)
 		fx.global_position = chest
 	_draw_props(chest)
+	_draw_schedules(battle.sim.party, chest)
 
 	var hero := Node3D.new()
 	var boss := Node3D.new()
@@ -111,8 +113,8 @@ func run(battle: Node) -> void:
 	_keep(self)
 	for child in get_children():
 		child.queue_free()
-	print("shader warm-up: %d named effects, %d props, %d hit styles, %d status effects, later enemies %s, %d materials kept, %d frames" % [
-			named_effects.size(), props.size(), style_count, status_count, enemies, kept.size(), frames])
+	print("shader warm-up: %d named effects, %d props, %d schedule scenes, %d hit styles, %d status effects, later enemies %s, %d materials kept, %d frames" % [
+			named_effects.size(), props.size(), schedule_scenes.size(), style_count, status_count, enemies, kept.size(), frames])
 
 
 ## Every thing a prop cue can show, with all of its parts visible (some wait hidden for their verb).
@@ -132,6 +134,28 @@ func _draw_props(at: Vector3) -> void:
 			part.visible = true
 		add_child(thing)
 		thing.global_position = at
+
+
+## Every layered effect scene (GravityFx) that the party's effect schedules start, all layers at once.
+func _draw_schedules(party: Array[Combatant], at: Vector3) -> void:
+	schedule_scenes.clear()
+	for file in ResourceLoader.list_directory(FxSchedule.DIR):
+		if not party.any(func(unit: Combatant) -> bool: return file.begins_with("%s_" % unit.data.id)):
+			continue
+		var schedule := load(FxSchedule.DIR.path_join(file)) as FxSchedule
+		if schedule == null:
+			continue
+		for entry in schedule.entries:
+			if entry == null or entry.scene == null or schedule_scenes.has(entry.scene):
+				continue
+			var made := entry.scene.instantiate()
+			if not made is GravityFx:
+				made.free()
+				continue
+			schedule_scenes.append(entry.scene)
+			(made as GravityFx).warming = true
+			add_child(made)
+			(made as GravityFx).global_position = at
 
 
 ## A view of every enemy that is not on screen yet (later waves, the boss, its summons); their skins'

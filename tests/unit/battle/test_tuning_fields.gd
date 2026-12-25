@@ -10,7 +10,7 @@ func _names(fields: Array[Dictionary]) -> Array:
 
 func test_walker_finds_the_numbers_of_a_cue() -> void:
 	var names := _names(TuningFields.numeric_fields(TimelineCue.new()))
-	assert_array(names).contains_exactly(["frame", "distance", "amount", "frames"])
+	assert_array(names).contains_exactly(["frame", "distance", "amount", "frames", "strength"])
 
 
 func test_walker_finds_the_numbers_of_a_camera_shot_and_skips_the_ease() -> void:

@@ -8,6 +8,7 @@
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("2")
 name = &"black"
+billboard_scales = true
 additive = false
 color = Color(0.006, 0.002, 0.012, 1.0)
 size_start = 60.0

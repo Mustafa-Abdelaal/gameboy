@@ -3,7 +3,7 @@
 > **Read this first**
 > 1. Faces look stiff because every part of the face changes together, in a straight line, in 5 frames, and then nothing moves. The research in `docs/research/faces/results/` (H01 to H09) measured how it should be.
 > 2. The fix is one new way of moving the face that every existing move gets for free, then better recipes for Alice, then close-ups, then mouths for the Star Rail heroes.
-> 3. Next step: slice 1.
+> 3. Slices 1 to 3 are done and in the game (2026-12-25, commit `868f6578`). Next step: slice 4 (mouths for Saber, Welt, Phainon and Mydei), then the heroes in `docs/research/faces/hero-face-inventory.md`.
 
 A **face shape** (blend shape) is a stored change of the face, such as "mouth open", mixed in from 0 to 1. All frames are at 60 a second.
 

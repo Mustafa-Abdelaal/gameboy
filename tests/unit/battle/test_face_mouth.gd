@@ -66,7 +66,7 @@ func test_open_while_she_speaks_and_the_expression_again_after() -> void:
 	var speaking := _shapes(view)
 	for shape in _mouth().open_shapes:
 		assert_float(speaking[shape]).is_greater(smile[shape] + 0.1)
-	assert_float(speaking[&"Mouth_Doya01"]).is_greater(0.0)  # still smiling
+	assert_float(speaking[&"Mouth_Smile01"]).is_greater(0.0)  # still smiling
 	assert_str(String(view._face.current_expression())).is_equal("half_smile")
 	_line = [_line[0], 1000.0]  # the line has run out
 	_tick(view, _mouth().close_seconds + STEP)

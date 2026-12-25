@@ -50,12 +50,13 @@ N | -68 | alice_boop | the small "boop" as her finger touches the bomb
 N | -30 | alice_vo_heavy_oh | "...Oh.", small and dry; nothing else sounds here
 N | 114 | alice_vo_heavy_oops | "Hehe... oops!", soot on her face, with the innocent smile
 
-F | -208>-104 | half_smile | prop   | looks down at the dot, then chin follows the bomb
-F | -104>-30  | wide_smile | prop   | proud of the giant bomb beside her, then her eyes follow it
-F | -30>76    | surprised  | target | level
-F | 76>110    | neutral    | camera | level
-F | 78>92     | blink      | camera | level
-F | 94>108    | blink      | camera | level
+F | -208>-160 | half_smile | prop   | looks down at the dot
+F | -160>-106 | half_smile | away   | chin follows the bomb
+F | -106>-30  | wide_smile | away   | proud of the giant bomb beside her, then her eyes follow it
+F | -30>60    | oh         | target | level
+F | 60>110    | comic_pause | camera | level
+F | 78>92     | blink      | closed | level
+F | 94>108    | blink      | closed | level
 F | 110>192   | innocent   | camera | tilts 8 degrees to her left
 H | -208>-178 | relaxed | cup
 H | -178>-102 | relaxed | open

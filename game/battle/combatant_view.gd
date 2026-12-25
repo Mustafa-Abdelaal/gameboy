@@ -44,6 +44,7 @@ var _overlay: StandardMaterial3D
 var _anchor_mult := 1.0  # the skin's body_scale: moves every height with the bigger body
 var _toon_meshes: Array[MeshInstance3D] = []  # meshes wearing the skin's toon preset (B15)
 var _face: FacePlayer  # moves the face bones (blink, expressions); null when the skin has no face data
+var _swing_clip := ""  # the clip of the last attack: the face does not blink while it plays
 var _face_meshes: Array[MeshInstance3D] = []  # the toon meshes on a FACE surface: they get the head's direction (B16)
 var _head_bone := -1  # index of the preset's head bone in _skeleton, -1 when there is none
 var _overlay_base := Color(1, 1, 1, 0)  # the phase tint the hit flash fades back to
@@ -56,6 +57,8 @@ var _smooth: MotionSmoothing  # blend times, interpolation, easing, hit-stop (co
 var _inertia: PoseInertializer  # the clip switch fade (bone helper), or null when off or no skeleton
 var _worn_look: WornLook  # soot, a crooked hat (bone helper), made by the first wear cue
 var _head_look: HeadLook  # turns the head to the other fighter (bone helper), or null without a head bone
+var _eye_point: Variant = null  # where the last look_toward() pointed, for the eyes
+var _eye_on: CombatantView  # who a `face` cue's look `target` means
 var _ultimate_clip := ""  # the ultimate's clip from play_attack(): no head turn while it plays
 var _clip_offset := Vector3.ZERO  # where a recorded camera's body offset has put the model (set_clip_offset)
 var _defeated := false  # no head turn after play_defeat() until restore_body()
@@ -110,9 +113,9 @@ var _cue_clip := ""  # the clip of the last react cue
 const SMOOTHING_PATH := "res://content/animation_map/motion_smoothing.tres"
 const HEAD_LOOK_PATH := "res://content/presentation/head_look.tres"
 ## Bone helpers (skeleton modifiers) run in child order under the skeleton. Every helper goes
-## through `_add_bone_helper()`, which keeps this order: the clip switch fade (inertialization), look-at, squash,
+## through `_add_bone_helper()`, which keeps this order: the clip switch fade (inertialization), look-at, eyes, squash,
 ## and the cloth springs last (so cloth reacts to the final body pose).
-const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"squash", &"worn", &"cloth"]
+const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"eyes", &"squash", &"worn", &"cloth"]
 const BONE_HELPER_META := &"bone_helper"
 ## A hit-stop count at or below this many seconds is done (float rounding, not a feel number).
 const FREEZE_DONE_SECONDS := 0.000001  # tune-ok
@@ -215,6 +218,7 @@ func _setup_model(model: Node3D) -> void:
 	for mesh in model.find_children("*", "MeshInstance3D", true, false):
 		if not _toon_meshes.has(mesh):
 			(mesh as MeshInstance3D).material_overlay = _overlay
+	_add_close_up(model)
 	if _anim != null:
 		# One clock for clip and cloth: tick() advances the clip, then the skeleton's helpers.
 		_anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
@@ -236,6 +240,7 @@ func _setup_model(model: Node3D) -> void:
 		_loop_idle()
 		_play_idle()
 		_add_head_look()
+		_add_eye_gaze()
 	elif _skin != null and _skin.motion_style != null:
 		_motion = PlaceholderMotion.new()
 		add_child(_motion)
@@ -349,9 +354,42 @@ func _add_head_look() -> void:
 	_add_bone_helper(_skeleton, _head_look, &"look_at")
 
 
+## Adds the close-up look (brows through the fringe, the face's own light) when the model has a face for it.
+func _add_close_up(model: Node3D) -> void:
+	var close := FaceCloseUp.create(_config.close_up, _skin, model, _skeleton)
+	if close == null:
+		return
+	close.head_turn = func() -> Basis: return _head_look.world_turn() if _head_look != null else Basis.IDENTITY
+	model.add_child(close)
+
+
+## Adds the eyes' helper when the face has gaze data and the model its eye bones.
+func _add_eye_gaze() -> void:
+	if _face == null or _skeleton == null:
+		return
+	var gaze := EyeGaze.create(_face, _skeleton)
+	if gaze == null:
+		return
+	gaze.target = _eyes_target
+	_add_bone_helper(_skeleton, gaze, &"eyes")
+
+
+## The world point the eyes mean by `target`: the fighter a cue named, else the one last looked at, or null.
+func _eyes_target() -> Variant:
+	if is_instance_valid(_eye_on):
+		return _eye_on.head_position(_eye_on.chest_position())
+	return _eye_point
+
+
+## Who the eyes' look `target` means from now on.
+func eyes_on(other: CombatantView) -> void:
+	_eye_on = other if other != self else null
+
+
 ## Turns the head gently toward the world point `point` (another fighter's chest), then eases back.
 ## Ignored during an ultimate, while staggered, in the ready pose, after defeat and without a head bone.
 func look_toward(point: Vector3) -> void:
+	_eye_point = point
 	if _head_look == null or _defeated or _readying or _held_loop() != &"":
 		return
 	if _ultimate_clip != "" and _anim.current_animation == _ultimate_clip:
@@ -741,6 +779,7 @@ func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0, m
 	if _face != null:
 		_face.on_moment(&"ultimate" if ultimate else &"attack")
 	var clip := _play_attack_clip(ultimate, move_id, hit_index, move)
+	_swing_clip = String(clip)
 	_ultimate_clip = String(clip) if ultimate else ""
 	if ultimate:
 		_release_look()
@@ -1003,7 +1042,7 @@ func play_hit(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT,
 	if _motion != null:
 		_motion.hit()
 	if _face != null:
-		_face.on_moment(&"hit")
+		_face.on_moment(&"hit_heavy" if tier >= FeedbackLibrary.Tier.HEAVY else &"hit")
 	if hit_info.get(&"move_kind", &"") == &"ultimate":
 		_release_look()
 	elif not blow_dir.is_zero_approx():
@@ -1135,6 +1174,7 @@ func tick(dt: float) -> void:
 	else:
 		_anim.advance(step)
 	if _face != null:
+		_face.set_swinging(_swing_clip != "" and _anim.current_animation == _swing_clip)
 		_face.tick(step)  # right after the body clip, before the skeleton's own advance
 	_end_clip_early()
 	if _anim.current_animation != clip_before:
@@ -1144,6 +1184,8 @@ func tick(dt: float) -> void:
 		_switch_started(true)
 		_queued_switch = true
 	_advance_wind(step)
+	if _head_look != null:
+		_head_look.living = _face != null and _face.is_held() and not _defeated
 	if _skeleton != null:
 		_skeleton.advance(step)
 	if _trail != null:
@@ -1456,8 +1498,14 @@ func is_cue_hidden() -> bool:
 
 ## A face cue: this expression stays until the next one, release_face(), a hit on this body or its defeat.
 ## False when its face has none for the word; a body without a moving face just keeps the one it has.
-func hold_face(word: StringName) -> bool:
-	return _face == null or _face.hold(word)
+func hold_face(word: StringName, cut := false, strength := 1.0, look: StringName = &"") -> bool:
+	return _face == null or _face.hold(word, cut, strength, look)
+
+
+## Blows are coming in so many seconds: the face holds its blinks around them.
+func expect_face_contacts(seconds_until: PackedFloat32Array) -> void:
+	if _face != null:
+		_face.expect_contacts(seconds_until)
 
 
 func release_face() -> void:

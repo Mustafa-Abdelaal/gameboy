@@ -53,6 +53,13 @@ character off screen or text overlapping. Visual changes need one visual-qa stil
 - Times and the memory one part needs are measured on each run and saved in
   `reports/parallel/timings.json`, next to each part's `godot.log`.
 
+## Taking turns with heavy programs
+
+Several Claude sessions share this PC, and Godot and Blender use a lot of memory. Start every heavy
+command through `tools/heavy.sh <command...>`. It waits until the command fits in memory and lets the
+job that has waited longest go first. `tools/heavy.sh --who` lists what runs now. Exit code 75 means
+"still busy, try again later". The header of the script lists its settings.
+
 ## Why GdUnit4 (and its version)
 GdUnit4 6.2.3, the newest release, officially lists Godot up to 4.7.1. It was tried on
 Godot 4.8-stable on 11 Dec 2026: tests ran headless, a failing test gave exit code 100 and

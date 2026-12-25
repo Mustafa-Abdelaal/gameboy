@@ -21,6 +21,12 @@ instance uniform vec4 tint = vec4(1.0, 1.0, 1.0, 0.0);
 instance uniform vec3 head_forward = vec3(0.0, 0.0, 1.0);   // world space, from the head bone
 instance uniform vec3 head_right = vec3(1.0, 0.0, 0.0);     // world space, the character's own right
 
+// Close-up (FaceCloseUp): a light of its own, no cast shadow and a cap. All zero = the stage's light.
+instance uniform vec4 face_light : instance_index(6) = vec4(0.0);   // xyz: where it comes FROM (world), w: 1 = on
+instance uniform vec4 face_level : instance_index(7) = vec4(1.0);   // rgb: its level, a: the most light the skin takes
+
+varying vec4 v_close;                                               // rgb: room left for effect lamps, a: 1 = close-up
+
 uniform sampler2D base_tex : source_color, filter_linear_mipmap, repeat_enable, hint_default_white;   // rgb colour, a = emission mask
 uniform sampler2D face_map : filter_linear, repeat_disable, hint_default_white;                        // a = shadow threshold per column
 uniform vec4 shadow_color : source_color = vec4(0.75, 0.62, 0.66, 1.0);   // light multiplier in shadow
@@ -36,6 +42,22 @@ uniform float bloom_boost = 0.0;
 uniform float rim_width : hint_range(0.0, 1.0) = 0.35;
 uniform float rim_softness : hint_range(0.001, 0.5) = 0.05;
 uniform float rim_strength = 1.0;
+
+
+// The painted nose and cheek shadow for a light from L (world): the light multiplier of this pixel.
+vec3 face_shade(vec3 L, vec2 uv, float shadow) {
+	vec3 f = normalize(head_forward);
+	vec3 r = normalize(head_right);
+	vec3 up = normalize(cross(f, r));
+	vec3 lp = normalize(L - dot(L, up) * up + vec3(1e-5));          // light flattened onto the head's horizontal plane
+	bool light_on_right = dot(lp, r) > 0.0;
+	float u = flip_u ? 1.0 - uv.x : uv.x;
+	vec2 fuv = vec2(light_on_right ? 1.0 - u : u, uv.y);
+	float thr = texture(face_map, fuv).a;
+	float fdl = dot(f, lp) * 0.5 + 0.5;
+	float lit = smoothstep(1.0 - thr - softness, 1.0 - thr + softness, fdl) * shadow;
+	return mix(shadow_color.rgb, vec3(1.0), lit);
+}
 
 
 void vertex() {
@@ -59,6 +81,12 @@ void fragment() {
 	float side = clamp(dot(NORMAL, rim_dir_view) * 2.0 + 0.5, 0.0, 1.0);
 	emit += toon_rim_color.rgb * toon_rim_color.a * band * side * rim_strength;
 	emit *= 1.0 + bloom_boost;
+	v_close = vec4(0.0);
+	if (face_light.w > 0.5) {
+		vec3 lit_by = face_shade(face_light.xyz, UV, 1.0) * face_level.rgb;
+		v_close = vec4(max(vec3(face_level.a) - lit_by - toon_ambient * ambient_strength, vec3(0.0)), 1.0);
+		emit = min(emit + albedo * lit_by, vec3(face_level.a));
+	}
 
 	ALBEDO = mix(albedo, vec3(0.0), hit_flash);
 	EMISSION = mix(emit, flash_color, hit_flash);
@@ -77,23 +105,15 @@ void fragment() {
 
 
 void light() {
-	if (LIGHT_IS_DIRECTIONAL) {
+	if (LIGHT_IS_DIRECTIONAL && v_close.a < 0.5) {
 		vec3 L = normalize((INV_VIEW_MATRIX * vec4(LIGHT, 0.0)).xyz);   // world space, towards the light
-		vec3 f = normalize(head_forward);
-		vec3 r = normalize(head_right);
-		vec3 up = normalize(cross(f, r));
-		vec3 lp = normalize(L - dot(L, up) * up + vec3(1e-5));          // light flattened onto the head's horizontal plane
-		bool light_on_right = dot(lp, r) > 0.0;
-		float u = flip_u ? 1.0 - UV.x : UV.x;
-		vec2 fuv = vec2(light_on_right ? 1.0 - u : u, UV.y);
-		float thr = texture(face_map, fuv).a;
-		float fdl = dot(f, lp) * 0.5 + 0.5;
-		float shadow = mix(1.0, ATTENUATION, shadow_receive);
-		float lit = smoothstep(1.0 - thr - softness, 1.0 - thr + softness, fdl) * shadow;
-		DIFFUSE_LIGHT += mix(shadow_color.rgb, vec3(1.0), lit) * LIGHT_COLOR / PI;
-	} else {
+		DIFFUSE_LIGHT += face_shade(L, UV, mix(1.0, ATTENUATION, shadow_receive)) * LIGHT_COLOR / PI;
+	} else if (!LIGHT_IS_DIRECTIONAL) {
 		// Any other light (effect omni lights) only lights a soft band, like the body shader.
 		float hl = dot(NORMAL, LIGHT) * 0.5 + 0.5;
 		DIFFUSE_LIGHT += smoothstep(0.5, 1.0, hl) * ATTENUATION * LIGHT_COLOR / PI;
+		if (v_close.a > 0.5) {
+			DIFFUSE_LIGHT = min(DIFFUSE_LIGHT, v_close.rgb);
+		}
 	}
 }

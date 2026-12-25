@@ -177,6 +177,8 @@ func _validate_bodies(out: PackedStringArray) -> void:
 			&"face":
 				if cue.name.is_empty():
 					out.append("%s: which expression? Give it a 'name', like half_smile" % where)
+				if cue.look != &"" and not TimelineCue.LOOKS.has(cue.look):
+					out.append("%s: unknown look '%s' (known: %s)" % [where, cue.look, ", ".join(TimelineCue.LOOKS)])
 			&"prop":
 				_validate_prop(cue, where, out)
 			&"set":

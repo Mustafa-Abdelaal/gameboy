@@ -3,60 +3,229 @@
 [ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
 [ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_spikes.gdshader" id="spikes"]
+[ext_resource type="Texture2D" path="res://assets/effects/mydei/hsr/throne_color.png" id="color"]
+[ext_resource type="Texture2D" path="res://assets/effects/mydei/hsr/throne_parallax.png" id="parallax"]
+[ext_resource type="Texture2D" path="res://assets/effects/mydei/hsr/crystal_normal.png" id="normal"]
+[ext_resource type="Mesh" path="res://assets/effects/mydei/crystals/shard_long.res" id="shard_long"]
+[ext_resource type="Mesh" path="res://assets/effects/mydei/crystals/shard_blade.res" id="shard_blade"]
+[ext_resource type="Mesh" path="res://assets/effects/mydei/crystals/shard_cluster.res" id="shard_cluster"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
 
 [sub_resource type="ShaderMaterial" id="m0"]
 render_priority = 0
 shader = ExtResource("spikes")
-shader_parameter/color_deep = Color(0.06, 0, 0.015, 1)
-shader_parameter/color_mid = Color(0.5, 0.008, 0.045, 1)
-shader_parameter/color_edge = Color(1, 0.2, 0.2, 1)
-shader_parameter/color_hot = Color(1, 0.3, 0.14, 1)
-shader_parameter/edge_intensity = 1.7
-shader_parameter/edge_width = 0.035
-shader_parameter/hot_intensity = 0.9
+shader_parameter/facet_map = ExtResource("color")
+shader_parameter/depth_map = ExtResource("parallax")
+shader_parameter/cut_map = ExtResource("normal")
+shader_parameter/color_deep = Color(0.025, 0, 0.008, 1)
+shader_parameter/color_body = Color(0.33, 0.0, 0.045, 1)
+shader_parameter/color_pale = Color(0.8, 0.02, 0.09, 1)
+shader_parameter/color_rim = Color(1, 0.3, 0.38, 1)
+shader_parameter/color_hot = Color(1, 0.82, 0.86, 1)
+shader_parameter/hot_intensity = 0.35
+shader_parameter/hot_from = 0.45
+shader_parameter/hot_to = 1.05
+shader_parameter/dark_share = 0.3
+shader_parameter/bright_share = 0.03
+shader_parameter/bright_intensity = 0.35
+shader_parameter/rim_intensity = 0.25
+shader_parameter/rim_power = 3.5
+shader_parameter/edge_intensity = 0.45
+shader_parameter/edge_glow_width = 0.014
+shader_parameter/tip_intensity = 0.7
+shader_parameter/tip_power = 8.0
+shader_parameter/glint_intensity = 1.0
+shader_parameter/paint_intensity = 0.6
+shader_parameter/inner_intensity = 0.5
+shader_parameter/bury = 0.22
+shader_parameter/grow_time = 0.13
+shader_parameter/hold_time = 0.75
+shader_parameter/sink_time = 0.35
 shader_parameter/cool_time = 0.3
+shader_parameter/edge_width = 0.008
+shader_parameter/shatter = 0.3
+shader_parameter/width_from = 0.4
+shader_parameter/width_to = 3.2
+shader_parameter/height_min = 0.7
+shader_parameter/height_max = 2.3
+shader_parameter/pale_share = 0.07
 shader_parameter/layout = 0
 shader_parameter/lane_from = 1.0
 shader_parameter/lane_to = 10.6
-shader_parameter/width_from = 0.35
-shader_parameter/width_to = 3.0
 shader_parameter/travel_time = 0.82
-shader_parameter/grow_time = 0.11
-shader_parameter/hold_time = 0.75
-shader_parameter/sink_time = 0.35
-shader_parameter/height_min = 0.4
-shader_parameter/height_max = 1.9
-shader_parameter/thickness = 0.24
 shader_parameter/lean = 0.6
+shader_parameter/side_gap = 0.3
+shader_parameter/side_contrast = 1.0
+shader_parameter/sun_from = Vector3(0.8, 0.5, 0.2)
+shader_parameter/side_from = 0.42
+shader_parameter/side_to = 0.58
+shader_parameter/side_floor = 0.05
+shader_parameter/color_core = Color(1, 0.08, 0.12, 1)
+shader_parameter/core_glow = 0.35
+shader_parameter/core_power = 2.0
+shader_parameter/white_tips = 0.85
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("layer")
-name = &"lane"
+name = &"lane_long"
 shape = 9
 material = SubResource("m0")
+mesh = ExtResource("shard_long")
 life = 2.2
-count = 110
+count = 46
 seed_value = 31
 fade_in = 0.0
 fade_out = 0.05
 
 [sub_resource type="ShaderMaterial" id="m1"]
 render_priority = 0
-shader = ExtResource("sprite")
-shader_parameter/kind = 0
-shader_parameter/billboard = true
-shader_parameter/color_a = Color(1, 0.55, 0.4, 0.8)
-shader_parameter/color_b = Color(1, 0.24, 0.2, 1)
-shader_parameter/falloff = 2.2
-shader_parameter/view_push = 0.8
+shader = ExtResource("spikes")
+shader_parameter/facet_map = ExtResource("color")
+shader_parameter/depth_map = ExtResource("parallax")
+shader_parameter/cut_map = ExtResource("normal")
+shader_parameter/color_deep = Color(0.025, 0, 0.008, 1)
+shader_parameter/color_body = Color(0.33, 0.0, 0.045, 1)
+shader_parameter/color_pale = Color(0.8, 0.02, 0.09, 1)
+shader_parameter/color_rim = Color(1, 0.3, 0.38, 1)
+shader_parameter/color_hot = Color(1, 0.82, 0.86, 1)
+shader_parameter/hot_intensity = 0.35
+shader_parameter/hot_from = 0.45
+shader_parameter/hot_to = 1.05
+shader_parameter/dark_share = 0.3
+shader_parameter/bright_share = 0.03
+shader_parameter/bright_intensity = 0.35
+shader_parameter/rim_intensity = 0.25
+shader_parameter/rim_power = 3.5
+shader_parameter/edge_intensity = 0.45
+shader_parameter/edge_glow_width = 0.014
+shader_parameter/tip_intensity = 0.7
+shader_parameter/tip_power = 8.0
+shader_parameter/glint_intensity = 1.0
+shader_parameter/paint_intensity = 0.6
+shader_parameter/inner_intensity = 0.5
+shader_parameter/bury = 0.22
+shader_parameter/grow_time = 0.13
+shader_parameter/hold_time = 0.75
+shader_parameter/sink_time = 0.35
+shader_parameter/cool_time = 0.3
+shader_parameter/edge_width = 0.008
+shader_parameter/shatter = 0.3
+shader_parameter/width_from = 0.5
+shader_parameter/width_to = 3.4
+shader_parameter/height_min = 0.4
+shader_parameter/height_max = 1.6
+shader_parameter/pale_share = 0.1
+shader_parameter/thickness = 0.9
+shader_parameter/layout = 0
+shader_parameter/lane_from = 1.0
+shader_parameter/lane_to = 10.6
+shader_parameter/travel_time = 0.82
+shader_parameter/lean = 0.6
+shader_parameter/side_gap = 0.3
+shader_parameter/side_contrast = 1.0
+shader_parameter/sun_from = Vector3(0.8, 0.5, 0.2)
+shader_parameter/side_from = 0.42
+shader_parameter/side_to = 0.58
+shader_parameter/side_floor = 0.05
+shader_parameter/color_core = Color(1, 0.08, 0.12, 1)
+shader_parameter/core_glow = 0.35
+shader_parameter/core_power = 2.0
+shader_parameter/white_tips = 0.85
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("layer")
+name = &"lane_blade"
+shape = 9
+material = SubResource("m1")
+mesh = ExtResource("shard_blade")
+life = 2.2
+count = 54
+seed_value = 32
+fade_in = 0.0
+fade_out = 0.05
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 0
+shader = ExtResource("spikes")
+shader_parameter/facet_map = ExtResource("color")
+shader_parameter/depth_map = ExtResource("parallax")
+shader_parameter/cut_map = ExtResource("normal")
+shader_parameter/color_deep = Color(0.025, 0, 0.008, 1)
+shader_parameter/color_body = Color(0.33, 0.0, 0.045, 1)
+shader_parameter/color_pale = Color(0.8, 0.02, 0.09, 1)
+shader_parameter/color_rim = Color(1, 0.3, 0.38, 1)
+shader_parameter/color_hot = Color(1, 0.82, 0.86, 1)
+shader_parameter/hot_intensity = 0.35
+shader_parameter/hot_from = 0.45
+shader_parameter/hot_to = 1.05
+shader_parameter/dark_share = 0.3
+shader_parameter/bright_share = 0.03
+shader_parameter/bright_intensity = 0.35
+shader_parameter/rim_intensity = 0.25
+shader_parameter/rim_power = 3.5
+shader_parameter/edge_intensity = 0.45
+shader_parameter/edge_glow_width = 0.014
+shader_parameter/tip_intensity = 0.7
+shader_parameter/tip_power = 8.0
+shader_parameter/glint_intensity = 1.0
+shader_parameter/paint_intensity = 0.6
+shader_parameter/inner_intensity = 0.5
+shader_parameter/bury = 0.22
+shader_parameter/grow_time = 0.13
+shader_parameter/hold_time = 0.75
+shader_parameter/sink_time = 0.35
+shader_parameter/cool_time = 0.3
+shader_parameter/edge_width = 0.008
+shader_parameter/shatter = 0.3
+shader_parameter/width_from = 0.3
+shader_parameter/width_to = 3.0
+shader_parameter/height_min = 0.4
+shader_parameter/height_max = 1.4
+shader_parameter/layout = 0
+shader_parameter/lane_from = 1.0
+shader_parameter/lane_to = 10.6
+shader_parameter/travel_time = 0.82
+shader_parameter/lean = 0.6
+shader_parameter/side_gap = 0.3
+shader_parameter/side_contrast = 1.0
+shader_parameter/sun_from = Vector3(0.8, 0.5, 0.2)
+shader_parameter/side_from = 0.42
+shader_parameter/side_to = 0.58
+shader_parameter/side_floor = 0.05
+shader_parameter/color_core = Color(1, 0.08, 0.12, 1)
+shader_parameter/core_glow = 0.35
+shader_parameter/core_power = 2.0
+shader_parameter/white_tips = 0.85
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"lane_cluster"
+shape = 9
+material = SubResource("m2")
+mesh = ExtResource("shard_cluster")
+life = 2.2
+count = 30
+seed_value = 34
+fade_in = 0.0
+fade_out = 0.05
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 0
+shader_parameter/billboard = true
+shader_parameter/color_a = Color(1, 0.5, 0.46, 0.8)
+shader_parameter/color_b = Color(1, 0.24, 0.2, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/falloff = 2.2
+shader_parameter/view_push = 0.8
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
 name = &"front"
 shape = 0
-material = SubResource("m1")
+material = SubResource("m3")
 life = 0.84
 size_start = 1.6
 size_end = 3.6
@@ -65,7 +234,7 @@ travel = Vector3(0, 0, 9.6)
 fade_in = 0.05
 fade_out = 0.15
 
-[sub_resource type="ShaderMaterial" id="m2"]
+[sub_resource type="ShaderMaterial" id="m4"]
 render_priority = 0
 shader = ExtResource("sprite")
 shader_parameter/kind = 2
@@ -78,11 +247,11 @@ shader_parameter/falloff = 3.0
 shader_parameter/detail = 14.0
 shader_parameter/speed = 6.0
 
-[sub_resource type="Resource" id="l2"]
+[sub_resource type="Resource" id="l4"]
 script = ExtResource("layer")
 name = &"front_ring"
 shape = 1
-material = SubResource("m2")
+material = SubResource("m4")
 life = 0.84
 size_start = 2.0
 size_end = 6.0
@@ -91,7 +260,7 @@ travel = Vector3(0, 0, 9.6)
 fade_in = 0.05
 fade_out = 0.2
 
-[sub_resource type="ShaderMaterial" id="m3"]
+[sub_resource type="ShaderMaterial" id="m5"]
 render_priority = 0
 shader = ExtResource("streaks")
 shader_parameter/motion = 2
@@ -109,11 +278,11 @@ shader_parameter/stretch = 2.0
 shader_parameter/max_length = 0.45
 shader_parameter/stagger = 0.3
 
-[sub_resource type="Resource" id="l3"]
+[sub_resource type="Resource" id="l5"]
 script = ExtResource("layer")
 name = &"sparks"
 shape = 5
-material = SubResource("m3")
+material = SubResource("m5")
 delay = 0.3
 life = 1.0
 count = 60
@@ -124,4 +293,4 @@ fade_out = 0.4
 
 [resource]
 script = ExtResource("look")
-layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5")])

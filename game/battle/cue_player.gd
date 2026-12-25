@@ -285,6 +285,16 @@ func begin(ev: BattleEvent, timeline: MoveTimeline, clip: StringName) -> void:
 	_last_landing = _contacts.size() - 1 if _last_on.is_empty() else mini(_last_on.values().max(), _contacts.size() - 1)
 	_t0 = _t
 	_drawing_due = _has_impact() and not _hurried()
+	_tell_faces_the_contacts()
+
+
+## Nobody blinks around a blow: every fighter's face hears when this move's blows come.
+func _tell_faces_the_contacts() -> void:
+	var left := PackedFloat32Array()
+	for contact in _contacts:
+		left.append(contact - _clock())
+	for view: CombatantView in _b.views.values():
+		view.expect_face_contacts(left)
 
 
 ## Plays the opening of a `hits_in_turn` move and returns when it is over: every MOVE cue at its frame,
@@ -646,7 +656,7 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 		&"jolt":
 			_jolt_arena(cue, idx)  # not awaited: the timeline goes on beside it
 		&"face":
-			_hold_face(cue, actor)
+			_hold_face(cue, actor, target)
 		&"prop":
 			_show_prop(cue, ev, idx, actor, target)  # not awaited: the timeline goes on beside it
 		&"set":
@@ -859,10 +869,11 @@ func _spots(place: TimelineCue.Place, ev: BattleEvent, actor: CombatantView, tar
 
 
 ## A face cue is always the attacker's.
-func _hold_face(cue: TimelineCue, actor: CombatantView) -> void:
+func _hold_face(cue: TimelineCue, actor: CombatantView, target: CombatantView) -> void:
 	if _hurried():
 		return
-	if actor.hold_face(cue.name):
+	actor.eyes_on(target)
+	if actor.hold_face(cue.name, cue.cut, cue.strength, cue.look):
 		_face_held_by = actor
 	else:
 		_warn_once("face %s %s" % [cue.name, actor.holder_id()], "face cue: %s has no expression '%s', the face stays as it is" % [actor.holder_id(), cue.name])

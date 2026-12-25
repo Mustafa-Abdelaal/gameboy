@@ -96,6 +96,8 @@ func _run() -> void:
 			var dir := Vector3(0, 0, 1)
 			if views[v] == "three":
 				dir = Vector3(0.55, 0.05, 0.83).normalized()
+			elif views[v] == "right25":
+				dir = Vector3(-0.42, 0.0, 0.91).normalized()      # 25 degrees towards the character's right
 			cam.position = center + dir * DISTANCE / zoom
 			cam.look_at(center, Vector3.UP)
 			await process_frame

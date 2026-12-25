@@ -22,6 +22,9 @@ const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"
 ## with `hits_in_turn` plays them.
 const OPENING_KINDS: Array[StringName] = [&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip"]
 
+## Where a `face` cue may send the eyes (the gaze layer reads it).
+const LOOKS: Array[StringName] = [&"target", &"camera", &"away", &"down", &"ahead"]
+
 ## The names a kind accepts, as a pair where the second undoes the first. Any other kind takes any name.
 const PAIRS := {
 	&"overlay": [&"in", &"out"],
@@ -108,6 +111,12 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## Speed, gust, look, jolt, impact (the black and white drawing on a normal move's main hit): how many frames it lasts.
 ## Hitstop: how many frames instead of the tier's own (0 = the tier's).
 @export var frames: int
+## Face: there at once instead of travelling to it, for a cue on a camera cut.
+@export var cut: bool
+## Face: how much of the expression, 1 = all of it. The weakest allowed is the face's FaceSet.min_strength.
+@export var strength: float = 1.0
+## Face: where the eyes go, one of LOOKS. Empty = the game decides.
+@export var look: StringName
 
 
 ## True when a LAST_HIT cue belongs to the last blow on each target (see BLOW_KINDS).

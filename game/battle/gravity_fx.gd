@@ -10,6 +10,9 @@ const SWARM_CULL_MARGIN := 40.0  # tune-ok
 
 @export var look: GravityFxLook
 
+## Set by ShaderWarmup before the scene is added: every layer is drawn at once, standing still.
+var warming := false
+
 var _t := 0.0
 var _items: Array[Dictionary] = []  # {layer, node}
 var _flash_strength := 1.0
@@ -28,6 +31,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if warming:
+		return
 	_t += delta
 	_apply()
 
@@ -41,7 +46,13 @@ func _build(layer: GravityFxLayer) -> void:
 		node = swarm
 	else:
 		var mesh := MeshInstance3D.new()
-		mesh.mesh = _cluster_mesh(layer.shards) if layer.shape == GravityFxLayer.Shape.CLUSTER else _mesh(layer.shape)
+		match layer.shape:
+			GravityFxLayer.Shape.CLUSTER:
+				mesh.mesh = _cluster_mesh(layer.shards)
+			GravityFxLayer.Shape.MESH:
+				mesh.mesh = layer.mesh
+			_:
+				mesh.mesh = _mesh(layer.shape)
 		mesh.extra_cull_margin = maxf(1.0, maxf(layer.size_start, layer.size_end))  # billboards and beams reach outside their flat box  # tune-ok
 		node = mesh
 	node.material_override = layer.material
@@ -57,7 +68,7 @@ func _apply() -> void:
 	for item in _items:
 		var layer: GravityFxLayer = item.layer
 		var node: GeometryInstance3D = item.node
-		var age := _t - layer.delay
+		var age := layer.life * 0.5 if warming else _t - layer.delay  # tune-ok
 		var f := age / maxf(layer.life, 0.001)  # tune-ok
 		node.visible = f >= 0.0 and f < 1.0
 		if not node.visible:
@@ -111,12 +122,12 @@ static func _swarm(layer: GravityFxLayer) -> MultiMesh:
 	mm.use_custom_data = true
 	match layer.shape:
 		GravityFxLayer.Shape.CHUNKS:
-			mm.mesh = _chunk_mesh()
+			mm.mesh = layer.mesh if layer.mesh != null else _chunk_mesh()
 		GravityFxLayer.Shape.BLADES:
 			mm.mesh = _blade_mesh()
 		GravityFxLayer.Shape.SPIKES:
 			# A shard one metre tall; the layer's size stays 1, the shader sizes each spike.
-			mm.mesh = _cluster_mesh(PackedVector3Array([Vector3.ZERO, Vector3.UP, Vector3(1.0, 0.0, 0.0)]))
+			mm.mesh = layer.mesh
 		_:
 			mm.mesh = _mesh(GravityFxLayer.Shape.QUAD)
 	# Swords are spaced evenly round their ring, so their first number is their place in it.

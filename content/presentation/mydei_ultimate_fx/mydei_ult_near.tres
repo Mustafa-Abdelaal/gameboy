@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_near_blade.gdshader" id="near_blade"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 20
+shader = ExtResource("near_blade")
+shader_parameter/color_body = Color(0.55, 0, 0.05, 1)
+shader_parameter/color_hot = Color(1, 0.34, 0.28, 1)
+shader_parameter/blur = 0.06
+shader_parameter/wide = 0.24
+shader_parameter/hot_from = 0.4
+shader_parameter/ridge = 0.2
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"blade_1"
+shape = 0
+material = SubResource("m0")
+delay = 0.0
+life = 0.5
+size_start = 1.9
+size_end = 1.35
+grow_power = 1.0
+offset = Vector3(-0.78, -0.34, 0)
+travel = Vector3(0.1, -0.12, 0)
+rotation_degrees = Vector3(0, 0, -16)
+fade_in = 0.2
+fade_out = 0.15
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 21
+shader = ExtResource("near_blade")
+shader_parameter/color_body = Color(0.55, 0, 0.05, 1)
+shader_parameter/color_hot = Color(1, 0.34, 0.28, 1)
+shader_parameter/blur = 0.06
+shader_parameter/wide = 0.28
+shader_parameter/hot_from = 0.55
+shader_parameter/ridge = -0.25
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"blade_2"
+shape = 0
+material = SubResource("m1")
+delay = 0.12
+life = 0.52
+size_start = 2.0
+size_end = 1.4
+grow_power = 1.0
+offset = Vector3(0.86, -0.3, 0)
+travel = Vector3(-0.1, -0.12, 0)
+rotation_degrees = Vector3(0, 0, 24)
+fade_in = 0.2
+fade_out = 0.15
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 22
+shader = ExtResource("near_blade")
+shader_parameter/color_body = Color(0.55, 0, 0.05, 1)
+shader_parameter/color_hot = Color(1, 0.34, 0.28, 1)
+shader_parameter/blur = 0.06
+shader_parameter/wide = 0.22
+shader_parameter/hot_from = 0.2
+shader_parameter/ridge = 0.2
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"blade_3"
+shape = 0
+material = SubResource("m2")
+delay = 0.42
+life = 0.51
+size_start = 1.5
+size_end = 1.05
+grow_power = 1.0
+offset = Vector3(-0.5, -0.42, 0)
+travel = Vector3(0.08, -0.1, 0)
+rotation_degrees = Vector3(0, 0, -30)
+fade_in = 0.2
+fade_out = 0.15
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 23
+shader = ExtResource("near_blade")
+shader_parameter/color_body = Color(0.55, 0, 0.05, 1)
+shader_parameter/color_hot = Color(1, 0.34, 0.28, 1)
+shader_parameter/blur = 0.06
+shader_parameter/wide = 0.34
+shader_parameter/hot_from = 0.7
+shader_parameter/ridge = -0.25
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"blade_4"
+shape = 0
+material = SubResource("m3")
+delay = 0.55
+life = 0.38
+size_start = 1.9
+size_end = 1.4
+grow_power = 1.0
+offset = Vector3(0.72, -0.3, 0)
+travel = Vector3(-0.06, -0.1, 0)
+rotation_degrees = Vector3(0, 0, 14)
+fade_in = 0.2
+fade_out = 0.15
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])

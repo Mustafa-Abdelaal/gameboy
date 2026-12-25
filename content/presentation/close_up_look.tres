@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="CloseUpLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/close_up_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/close_up_face.gd" id="face"]
+
+[sub_resource type="Resource" id="alice"]
+script = ExtResource("face")
+skin_id = &"alice_default"
+face_meshes = Array[StringName]([&"Face", &"Face_Eye", &"Pupil", &"EyeStar", &"Brow"])
+fringe_meshes = Array[StringName]([&"Bang"])
+through_meshes = Array[StringName]([&"Brow"])
+marked_meshes = Array[StringName]([&"Face_Eye"])
+dark_below = 0.3
+
+[sub_resource type="Resource" id="welt"]
+script = ExtResource("face")
+skin_id = &"welt_default"
+fringe_meshes = Array[StringName]([&"Hair"])
+marked_meshes = Array[StringName]([&"Face"])
+through_uv = Array[Rect2]([Rect2(0.55, 0.95, 0.395, 0.045)])
+
+[sub_resource type="Resource" id="saber"]
+script = ExtResource("face")
+skin_id = &"saber_default"
+fringe_meshes = Array[StringName]([&"Hair"])
+marked_meshes = Array[StringName]([&"Face"])
+through_uv = Array[Rect2]([Rect2(0.27, 0.822, 0.5, 0.041)])
+
+[sub_resource type="Resource" id="phainon"]
+script = ExtResource("face")
+skin_id = &"phainon_default"
+fringe_meshes = Array[StringName]([&"Hair"])
+marked_meshes = Array[StringName]([&"Face"])
+through_uv = Array[Rect2]([Rect2(0.598, 0.949, 0.382, 0.04)])
+
+[resource]
+script = ExtResource("look")
+head_bone = &"Head"
+face_metres = 0.2
+face_share = 0.2
+cut_metres = 0.35
+cut_degrees = 8.0
+cut_fov_degrees = 6.0
+light_yaw_degrees = 30.0
+light_pitch_degrees = 10.0
+light_energy = 1.0
+light_floor = 0.75
+light_max = 1.3
+light_tint = 0.8
+light_cap = 2.5
+through_strength = 0.6
+through_reach = 0.07
+through_gone_yaw_degrees = 70.0
+through_gone_pitch_degrees = 45.0
+through_shade = 1.0
+faces = Array[ExtResource("face")]([SubResource("alice"), SubResource("welt"), SubResource("saber"), SubResource("phainon")])

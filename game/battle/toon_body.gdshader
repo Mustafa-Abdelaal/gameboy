@@ -25,6 +25,11 @@ instance uniform vec4 tint = vec4(1.0, 1.0, 1.0, 0.0);           // boss phase t
 instance uniform float eye_shut_l = 0.0;                         // 1: fill the eye hole (alpha_cut) again, for a shut eye; keyed by the face library
 instance uniform float eye_shut_r = 0.0;                         // the character's right eye: the left half of the face picture
 
+// Close-up (FaceCloseUp), set on face meshes only: evenly lit, no cast shadow and a cap. 0 = the stage's light.
+instance uniform vec4 face_light : instance_index(6) = vec4(0.0);   // w: 1 = on
+instance uniform vec4 face_level : instance_index(7) = vec4(1.0);   // rgb: the level, a: the most light it takes
+varying vec4 v_close;                                               // rgb: room left for effect lamps, a: 1 = close-up
+
 // --- Textures -----------------------------------------------------------------------------------
 uniform sampler2D base_tex : source_color, filter_linear_mipmap, repeat_enable, hint_default_white;   // rgb colour, a = emission mask
 uniform sampler2D base_tex_2 : source_color, filter_linear_mipmap, repeat_enable, hint_default_white; // second set (UV x above 1)
@@ -128,6 +133,13 @@ void fragment() {
 	float side = clamp(dot(NORMAL, rim_dir_view) * 2.0 + 0.5, 0.0, 1.0);
 	emit += toon_rim_color.rgb * toon_rim_color.a * band * side * lm.r * rim_strength;
 	emit *= 1.0 + bloom_boost;
+	v_close = vec4(0.0);
+	if (face_light.w > 0.5) {
+		vec2 ruv = ramp_uv(1.0, id);
+		vec3 lit_by = mix(texture(ramp_cool, ruv).rgb, texture(ramp_warm, ruv).rgb, warm_amount) * face_level.rgb;
+		v_close = vec4(max(vec3(face_level.a) - lit_by - toon_ambient * ambient_strength, vec3(0.0)), 1.0);
+		emit = min(emit + albedo * lit_by, vec3(face_level.a));
+	}
 
 	// Hit flash, at the very end: albedo toward black, emission to the flash colour (result 10 Appendix C).
 	ALBEDO = mix(albedo, vec3(0.0), hit_flash);
@@ -153,7 +165,7 @@ void light() {
 	u = max(0.001, u) * ramp_scale + ramp_offset;
 	if (v_ao < 0.05) { u = 0.0; }
 	if (v_ao > 0.95) { u = 1.0; }
-	if (LIGHT_IS_DIRECTIONAL) {
+	if (LIGHT_IS_DIRECTIONAL && v_close.a < 0.5) {
 		// The key light goes through the ramp, so a shadow is a colour, not black.
 		vec2 ruv = ramp_uv(u, v_id);
 		vec3 ramp = mix(texture(ramp_cool, ruv).rgb, texture(ramp_warm, ruv).rgb, warm_amount);
@@ -165,8 +177,11 @@ void light() {
 		float r = max(spec_roughness[v_spec_index], 0.001);
 		float spec = smoothstep(t - r, t + r, s) * v_spec_mask * spec_strength[v_spec_index];
 		SPECULAR_LIGHT += spec_color[v_spec_index].rgb * ALBEDO * spec * LIGHT_COLOR / PI;
-	} else {
+	} else if (!LIGHT_IS_DIRECTIONAL) {
 		// Any other light (effect omni lights) only lights a soft band.
 		DIFFUSE_LIGHT += smoothstep(0.5, 1.0, u) * ATTENUATION * LIGHT_COLOR / PI;
+		if (v_close.a > 0.5) {
+			DIFFUSE_LIGHT = min(DIFFUSE_LIGHT, v_close.rgb);
+		}
 	}
 }

@@ -54,8 +54,8 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
   none. Left and right are always the **character's own**.
 - **Stance**: upright, bent, deep, kneel, air, lying. **Lean**: back, none, slight, lean, deep, flat.
 - **Feet**: planted, step_L, step_R, run, slide, off_floor, hidden.
-- **Face**: neutral, half_smile, wide_smile, grin, focused, cold, angry, pain, surprised, innocent. Also allowed in an F row: `blink`. (`surprised` is the "oh"; `innocent` is a big smile with eyes shut; `blink` is one slow blink.)
-  **Eyes on**: target, hand, prop, ally, up, down, camera, closed.
+- **Face**: neutral, half_smile, wide_smile, grin, focused, cold, angry, pain, surprised, innocent, smug, oh, pleased, comic_pause, effort, calm_menace, relief, determined, wink. Also allowed in an F row: `blink`. (`innocent` is a big smile with eyes shut; `blink` is one slow blink. `smug` to `wink` in this list are Alice's: another hero needs the same names in their face data. `oh` is the small round mouth of a penny dropping; `pleased` a smile that lifts; `comic_pause` a blank stare that falls; `effort` a squeeze and shout; `calm_menace` low lids and a slow smirk; `relief` eyes shut, a breath, a soft smile; `determined` a quick blink, then a hard look.)
+  **Eyes on**: target, hand, prop, ally, up, down, camera, closed, away, ahead.
 - **Hands**: relaxed, open, claw, fist, grip, point, flick, pinch, cup, flat.
 - **Prop states**: appear, grow, rattle, spin, held, fly, open, hover, lock, burst, fade.
   **Places and paths**: R_hand, L_hand, between_hands, straight, low_arc, high_arc, drift_off,

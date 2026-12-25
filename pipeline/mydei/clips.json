@@ -367,6 +367,36 @@
       "redo": "tools/anim/import_clip.sh mydei \"reports/port_pack/mydei/anim_converted.glb\" --name Ani_TeamStandBy --library imported --loop --no-root-motion --bonemap res://reports/port_pack/mydei/Anim_converted_bonemap.json --anim Ani_TeamStandBy --fingers --fps 60.0 --no-clearance --exclude-bones skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,Skirt_FL_01_JNT,Skirt_FL_02_JNT,Skirt_FL_03_JNT,skirtL_b_01_JNT,skirtL_b_02_JNT,skirtOBR_a_01_JNT,skirtOBR_a_02_JNT,skirtOBR_a_03_JNT,skirtOBR_b_01_JNT,skirtOBR_b_02_JNT,skirtOBR_b_03_JNT,skirtOFR_01_JNT,skirtOFR_02_JNT,skirtOFR_03_JNT,skirtOR_01_JNT,skirtOR_02_JNT,skirtOR_03_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,Skirt_FR_01_JNT,Skirt_FR_02_JNT,Skirt_FR_03_JNT,Braid_R_00_JNT,Braid_R_01_JNT,Braid_R_02_JNT,Braid_R_03_JNT,Braid_R_04_JNT,HairLB_00_JNT,HairLB_01_JNT,HairLB_02_JNT,HairLB_03_JNT,HairMB_00_JNT,HairMB_01_JNT,HairMB_02_JNT,HairMB_03_JNT,HairRB_00_JNT,HairRB_01_JNT,HairRB_02_JNT,HairRB_03_JNT,HairFL_00_JNT,HairFL_01_JNT,HairFL_02_JNT,HairFL_b_00_JNT,HairFL_b_01_JNT,HairFM_00_JNT,HairFM_01_JNT,HairFM_02_JNT,HairFM_03_JNT,HairFR_a_00_JNT,HairFR_a_01_JNT,HairFR_b_00_JNT,HairFR_b_01_JNT,HairFR_b_02_JNT,HairFR_c_00_JNT,HairFR_c_01_JNT,HairL_00_JNT,HairL_01_JNT,HairL_02_JNT,HairL_a_00_JNT,HairL_a_01_JNT,HairL_b_00_JNT,HairL_b_01_JNT,HairL_c_00_JNT,HairL_c_01_JNT,HairL_d_00_JNT,HairL_d_01_JNT,HairLB_a_00_JNT,HairLB_a_01_JNT,HairR_a_00_JNT,HairR_a_01_JNT,HairR_a_02_JNT,HairR_b_00_JNT,HairR_b_01_JNT,HairRB_a_00_JNT,HairRB_a_01_JNT,HairUR_a_00_JNT,HairUR_a_01_JNT,HairUR_b_00_JNT,HairUR_b_01_JNT,HairUR_c_00_JNT,HairUR_c_01_JNT",
       "source_animation": "Ani_TeamStandBy",
       "source_file": "reports/port_pack/mydei/anim_converted.glb"
+    },
+    "Shared_stock_Stock_Hook_Punch": {
+      "imported": "2026-12-25",
+      "library": "imported",
+      "options": {
+        "anim": "mixamo_com",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh mydei \"assets/animations/stock/Hook Punch.fbx\" --name Shared_stock_Stock_Hook_Punch --library imported --no-root-motion --anim mixamo_com --fingers --fit-body",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Hook Punch.fbx"
+    },
+    "Shared_ual1_Walk_Formal_Loop": {
+      "imported": "2026-12-25",
+      "library": "imported",
+      "options": {
+        "anim": "Walk_Formal_Loop",
+        "bonemap": "res://tools/anim/bonemaps/ue_mannequin.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported",
+        "loop": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh mydei \"assets/animations/ual1/UAL1_Standard.glb\" --name Shared_ual1_Walk_Formal_Loop --library imported --loop --no-root-motion --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Walk_Formal_Loop --fingers --fit-body",
+      "source_animation": "Walk_Formal_Loop",
+      "source_file": "assets/animations/ual1/UAL1_Standard.glb"
     }
   }
 }

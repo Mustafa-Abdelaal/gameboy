@@ -74,13 +74,16 @@ frame = -46
 kind = &"face"
 scope = 0
 name = &"neutral"
+cut = true
+look = &"target"
 
 [sub_resource type="Resource" id="cue_3"]
 script = ExtResource("3")
 frame = -43
 kind = &"face"
 scope = 0
-name = &"half_smile"
+name = &"smug"
+look = &"down"
 
 [sub_resource type="Resource" id="cue_4"]
 script = ExtResource("3")
@@ -102,7 +105,8 @@ script = ExtResource("3")
 frame = -21
 kind = &"face"
 scope = 0
-name = &"half_smile"
+name = &"smug"
+look = &"target"
 
 [sub_resource type="Resource" id="cue_7"]
 script = ExtResource("3")
@@ -150,7 +154,8 @@ script = ExtResource("3")
 frame = 4
 kind = &"face"
 scope = 0
-name = &"half_smile"
+name = &"smug"
+look = &"target"
 
 [sub_resource type="Resource" id="cue_14"]
 script = ExtResource("3")

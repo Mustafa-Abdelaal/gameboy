@@ -5,6 +5,8 @@
 Last updated: 2026-12-20. Setup on a new PC: `docs/handoffs/START-HERE.md`.
 
 ## Next
+- 2026-12-25: living faces: each part of a face moves at its own pace, eyes look at things, close-ups get a face light and brows through the fringe (`docs/plans/living-faces.md`, slices 1 to 3). Left: mouths for Saber, Welt, Phainon and Mydei (slice 4), then the other heroes (`docs/research/faces/hero-face-inventory.md`).
+- 2026-12-24: style fit: `tools/pipeline.sh style <id>` makes an outside model match the Star Rail look; Gintoki, Kenshiro and Madara are restyled (`docs/plans/style-fit.md`).
 - 2026-12-20: Archer's heavy move has a bow, flying arrows and impact bursts (`G47c2`, original effect).
 - 2026-12-20: removed the unused exported Star Rail effect files (about 150 MB) and the old ultimate effects (`G47-8`).
 - 2026-12-20: the golden battle has our own effects for all four ultimates, the boss, both small enemies and hits, plus subtitles. Next in `docs/plans/golden-stage.md`: HUD (`G64`), transitions (`G65`), results screen (`G66`). Gintoki and Alice not started.

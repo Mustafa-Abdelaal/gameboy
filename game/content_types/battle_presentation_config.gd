@@ -51,6 +51,8 @@ extends Resource
 @export var camera_rig: CameraRig
 ## The screen takeover of a hero's ultimate (the `takeover` cue).
 @export var ultimate_takeover: UltimateTakeover
+## Faces in close-up: brows through the fringe, their own light on a cut (FaceCloseUp). Null = off.
+@export var close_up: CloseUpLook
 ## Seconds a hero takes to pop in when it appears, and the size it starts at (share of full size).
 @export var actor_fade_time: float
 @export var actor_pop_scale: float

@@ -15,9 +15,28 @@ Welt's face moves (Alice's too, by face shapes, see below): a blink that runs by
 - A move can set a face itself with the `face` cue (how: `docs/animation/cinematic-build-list.md`). `words` in the same
   file maps a word of the move forms to an expression of that character; `eyes_shut` lists the expressions during which
   the blink rests, because the eyes are already closed.
-- `game/battle/face_player.gd` (`FacePlayer`): two manual AnimationPlayers beside the body one (expression layer, and
-  a blink layer on the eyelid bones). The body clips also key face bones and rewrite them every frame, so the view
-  must tick the face right after the body clip advanced.
+- `game/battle/face_player.gd` (`FacePlayer`): reads the face clips itself and writes every face shape and bone each
+  tick. The body clips also key face bones and rewrite them every frame, so the view must tick the face right after
+  the body clip advanced.
+
+## How the face moves
+
+A **channel** is one thing on a face that can change: one face shape, one face bone or one shader setting.
+
+- **Part by part.** Every channel belongs to the lids, brows, mouth or gaze (`FaceSet.parts`: beginnings of names;
+  `part_of_shape`: single exceptions; the validator names any channel left over). On a new expression each channel
+  goes from what it shows **now** to the new face on an S curve (slow start, slow end), after its part's delay and
+  in its part's travel time. There is no stop at neutral.
+- **Pace** (`FacePace`, numbers in frames at 60 a second): `pace` is the normal one, `paces` one per expression,
+  `back_pace` the way back to the idle face, `leave_paces` the way back from one expression (pain lets go lids first).
+- **Pain snaps.** A pace of all zeros is written on the frame it is asked for, also when the fighter's clock stops
+  right after. Asking again restarts it. Alice's `hurt` clip also relaxes on its own while it is held.
+- **Blink.** Close, shut, open (`blink_*_frames`). It moves only the lids; other lid shapes fade out as the eye
+  shuts and come back. `eye_shut_l/r` switch on from `eye_shut_from`. None while an attack swings or around a
+  blow (`blink_frames_before_contact`, `..._after_contact`). Each fighter starts at its own random point.
+- **The `face` cue** may also say `cut` (there at once, for a camera cut), `strength` (`min_strength` to 1) and
+  `look` (where the eyes go; kept for the gaze layer, nothing uses it yet).
+- For the layers to come: `since_change()`, `is_held()` and `look_wanted()`.
 
 ## Rebuilding the library from the game files
 
@@ -31,6 +50,8 @@ A face shape (blend shape) is a stored change of the mesh, such as "left eye shu
 - `pipeline/alice/face_shapes.json` says which shapes make each named expression: `neutral`, `blink`, `half_smile`,
   `big_grin`, `innocent_smile` (big smile, eyes shut), `delighted`, `smug`, `surprised`, `eyes_shut_happy`, `angry`, `hurt`. Edit it, then rebuild
   `assets/characters/alice/alice_face.res` with `tools/anim/face_shapes.sh alice`.
+- An expression may give single shapes keys of their own: `tracks` (`{mesh: {shape: [[seconds, weight], ...]}}`) and
+  `length`, as `hurt` does.
 - Every expression also sets the shapes it does not use to 0, so nothing of the last one stays. `blink` moves only the eyes.
 - Her real eyes sit behind a hole in the face skin. A shut eye must close that hole: list `eye_shut_l` / `eye_shut_r`
   (1 = shut) under `Face_Eye` next to the lid shapes, or the eyeball shows through the lid.
@@ -49,3 +70,13 @@ While one of the hero's own voice files plays, `FacePlayer` lays the mouth openi
 
 - `tools/anim/face_sheet.sh`: close-up strip of any expressions of a face library.
 - `tools/anim/face_live.sh`: FacePlayer next to a playing body clip, one picture per moment, plus a blink count.
+  With `--changes=big_grin,surprised` as the steps: a strip of each change, one picture every 3 frames
+  (`ZOOM=2 tools/anim/face_live.sh ...` for a close-up).
+
+## Where the eyes look (gaze)
+
+Each face set in `content/presentation/face_expressions.tres` may have a `gaze` entry (class `FaceGaze`): the eye bones,
+how far they may turn, which lids follow, and the small glance during a long hold. `looks`, `iris_sizes` and `stare` on
+the set give an expression its own default look, iris size, or no glances. `game/battle/eye_gaze.gd` turns the eyes.
+Picture strip: `tools/anim/face_live.sh <model> <skin> --gaze=neutral:left,... out.png custom/Idle` (the last value is a
+body clip the model really has).

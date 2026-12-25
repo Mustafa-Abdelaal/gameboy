@@ -104,6 +104,8 @@ static func skin_cue_problems(skins: Array, faces: Array, owners: Dictionary, pr
 					noted["skin %s: timeline %s has face cues, but this character's face cannot move, so they do nothing" % [skin.id, timeline.id]] = true
 				elif cue.kind == &"face" and not face.can_show(cue.name):
 					out.append("%s: this face has no expression '%s'. It has: %s" % [where, cue.name, face.known_words()])
+				elif cue.kind == &"face" and (cue.strength < face.min_strength or cue.strength > 1.0):
+					out.append("%s: strength %s is outside %s to 1" % [where, cue.strength, face.min_strength])
 				elif cue.kind == &"prop":
 					for owner: StringName in owners.get(skin.id, []):
 						if PropCueConfig.scene_path(cue.name, owner, prop_dir).is_empty():
@@ -272,6 +274,8 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 		var cfg := res as BattlePresentationConfig
 		if cfg.default_hero_style == null or cfg.default_enemy_style == null:
 			out.append("presentation %s: default_hero_style / default_enemy_style missing" % cfg.id)
+		if cfg.close_up != null:
+			out.append_array(cfg.close_up.validate())
 	for res in registry.all_of(&"FaceCutin"):
 		out.append_array((res as FaceCutin).validate())
 	for res in registry.all_of(&"MotionSmoothing"):
@@ -382,14 +386,16 @@ func _model_clips(skin: SkinData) -> Array[StringName]:
 ## model needs at least one match; otherwise the preset would silently do nothing.
 func _toon_skin_problems(skin: SkinData) -> Array[String]:
 	var out: Array[String] = []
-	var names := {}
+	var names := {}  # mesh name -> how many materials the mesh has
 	var bones := {}
 	for scene in [skin.model_scene, skin.weapon_scene, skin.offhand_weapon_scene]:
 		if scene == null:
 			continue
 		var root: Node = scene.instantiate()
 		for mesh in root.find_children("*", "MeshInstance3D", true, false):
-			names[String(mesh.name)] = true
+			var shape: Mesh = (mesh as MeshInstance3D).mesh
+			var count := shape.get_surface_count() if shape != null else 0
+			names[String(mesh.name)] = maxi(count, int(names.get(String(mesh.name), 0)))
 		for skeleton in root.find_children("*", "Skeleton3D", true, false):
 			for i in (skeleton as Skeleton3D).get_bone_count():
 				bones[(skeleton as Skeleton3D).get_bone_name(i)] = true
@@ -400,6 +406,8 @@ func _toon_skin_problems(skin: SkinData) -> Array[String]:
 	for surface in skin.toon_preset.surfaces:
 		if surface != null and not names.has(surface.mesh_name):
 			out.append("skin %s: toon preset surface '%s' matches no mesh in the model or weapons" % [skin.id, surface.mesh_name])
+		elif surface != null and surface.surface_index >= int(names[surface.mesh_name]):
+			out.append("skin %s: toon preset surface '%s' asks for material %d, the mesh has %d" % [skin.id, surface.mesh_name, surface.surface_index, names[surface.mesh_name]])
 	var preset := skin.toon_preset
 	if preset.has_face() and not preset.head_bone.is_empty() and not bones.has(String(preset.head_bone)):
 		out.append("skin %s: toon preset head_bone '%s' is not a bone of the model's skeleton" % [skin.id, preset.head_bone])

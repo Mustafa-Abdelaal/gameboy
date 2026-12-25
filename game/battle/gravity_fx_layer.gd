@@ -8,8 +8,9 @@ extends Resource
 ## SPHERE and TUBE are unit sized; CHUNKS and STREAKS are swarms moved by gravity_fx_swarm.gdshaderinc;
 ## BLADES (swords) and BLADE_TRAILS (their wakes) are swarms moved by gravity_fx_blades.gdshaderinc.
 ## CLUSTER is one mesh of crystal shards listed in `shards` (gravity_fx_cluster.gdshader); SPIKES is a
-## swarm of shards erupting from the floor (gravity_fx_spikes.gdshader).
-enum Shape { QUAD, FLAT, SPHERE, TUBE, CHUNKS, STREAKS, BLADES, BLADE_TRAILS, CLUSTER, SPIKES }
+## swarm of `mesh` shards erupting from the floor (gravity_fx_spikes.gdshader). MESH is one imported `mesh`,
+## as it is, in metres times the layer's size (crystals: gravity_fx_shard.gdshader).
+enum Shape { QUAD, FLAT, SPHERE, TUBE, CHUNKS, STREAKS, BLADES, BLADE_TRAILS, CLUSTER, SPIKES, MESH }
 
 @export var name: StringName
 @export var shape: Shape = Shape.QUAD
@@ -38,6 +39,9 @@ enum Shape { QUAD, FLAT, SPHERE, TUBE, CHUNKS, STREAKS, BLADES, BLADE_TRAILS, CL
 ## CLUSTER: three vectors per shard: where its base is, where its tip is (metres, layer space), then
 ## (radius in metres, seconds after the layer starts that it grows, 0).
 @export var shards: PackedVector3Array
+## MESH and SPIKES: the shape to draw (tools/hsr/bake_crystal_meshes.gd makes the crystals). CHUNKS may
+## have one too, about a metre across, instead of the plain stone.
+@export var mesh: Mesh
 ## Swarms: how many, and the seed that places them (the same picture every time).
 @export var count: int = 0
 @export var seed_value: int = 1  # tune-ok
@@ -61,4 +65,6 @@ func validate() -> PackedStringArray:
 		out.append("layer %s: a swarm needs a count" % name)
 	if shape == Shape.CLUSTER and (shards.is_empty() or shards.size() % 3 != 0):  # tune-ok
 		out.append("layer %s: a cluster needs shards, three vectors each" % name)
+	if mesh == null and (shape == Shape.MESH or shape == Shape.SPIKES):
+		out.append("layer %s: a mesh or spikes layer needs a mesh" % name)
 	return out
