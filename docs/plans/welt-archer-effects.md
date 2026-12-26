@@ -20,13 +20,15 @@ The briefs are in the order a player will notice them. Each one can be given to 
 - **Build:** swords appear in both hands before the dash and vanish after the leap back. Two white crescents with cyan edges, each about half the screen, about 0.4 s apart. Then a thin cyan X across the screen for about 0.4 s. One damage number as now. Keep Archer inside the picture the whole time (today he leaves it at 0.6 s and 1.6 s of our film).
 - **Check:** `film.sh archer:basic:130:3`. Swords visible in the hands, two arcs, an X, never cut off by the screen edge.
 
-## 2. Archer light: the bow shot
+## 2. Archer light: two flying swords
 
-- **Ask the owner first** if unsure: this brief copies the HSR bow shot; the other candidate is his follow-up with two flying swords (`archer_followup.mp4`). The pick here is the bow shot: it is shorter and reuses effects we have.
-- **Reference:** `inbox/archer/references/archer_technique.mp4`: red sparks 0.66, bow 0.78 to 1.02, release and blue burst 1.14, rings 1.26 to 1.6, bow breaks up 2.34 to 2.6.
-- **Files:** `timelines/archer_light.tres` (contact frame is 12 today), new `fx_schedules/archer_light.tres`, `assets/effects/archer/original/archer_bow_draw.tscn` and `archer_bow_arrow.tscn` (copy them before changing: the heavy uses them), `effects/archer_light_hit.tscn`, `archer_light_hit_look.tres`, `styles/archer_light.tres`, `camera/moves/` (light_shot).
-- **Build:** long black bow from red sparks, blue-white arrow, release at about 0.6 s after the start, blue-white rings about a third of the screen at the bow, a bright blue hit at the target, bow breaks into red sparks. Camera a little further back so his whole body is in frame.
-- **Check:** `film.sh archer:light:130:3`, then compose `archer_light_technique`.
+Decided by the coordinator on 26 December: his light copies Star Rail's follow-up attack, where he throws two swords. The move has two hits and its text says "two quick sword hits". His heavy is already the big bow shot, so a second bow shot would make the two moves look alike.
+
+- **Reference:** `inbox/archer/references/archer_followup.mp4`; the moments and the list of differences are in `reports/welt_archer_compare/archer_light_followup.png` and `.md`.
+- **Files:** `timelines/archer_light.tres` (contact frame is 12 today), new `fx_schedules/archer_light.tres`, `effects/archer_light_hit.tscn`, `archer_light_hit_look.tres`, `styles/archer_light.tres`, `camera/moves/` (light_shot). The swords are the twin blades from brief 1.
+- **Build:** what the reference shows, one sword per hit. Straight back to idle afterwards. Camera a little further back so his whole body is in frame.
+- **Check:** `film.sh archer:light:130:3`, then compose `archer_light_followup`.
+- **Not used:** the bow shot (`archer_technique.mp4`).
 
 ## 3. Welt light: long blades of light that make a great X
 
@@ -55,7 +57,7 @@ The briefs are in the order a player will notice them. Each one can be given to 
 - **Reference (look only, not timing; it is the out-of-battle version):** `inbox/welt/references/welt_technique_ingame.mp4` and `welt_technique.mp4`; the compare picture shows the moments.
 - **Files:** `fx_schedules/welt_heavy.tres`; `welt_heavy_well_look.tres`, `welt_heavy_crush_look.tres`, `welt_heavy_charge_look.tres`, `welt_heavy_hit_look.tres`; `effects/welt_heavy_hit.tscn`; `camera/moves/` (welt_heavy_shot).
 - **Build:** a round field on the ground about 7 m wide, black middle, dark crimson, faint honeycomb net, ring of bright pink dashes; lasts about 1.6 s (today 1.1). A thick hot-pink ring opens round the enemy at contact. The raised cane glows along its whole length. Camera lower and closer.
-- **Ask the owner** before adding the tunnel-and-white-line finish: in HSR it is the jump into a battle, which a fight does not need.
+- **Leave out** the tunnel-and-white-line finish: in HSR it is the jump into a battle, which a fight does not need.
 - **Check:** `film.sh welt:heavy:150:3`.
 
 ## Sound
