@@ -55,31 +55,31 @@ H | -138>-126 | grip | relaxed
 H | -126>90   | grip | open
 H | 90>132    | grip | relaxed
 P | -120>-90 | warden      | appear | behind_hero | 5.00 m | smoke and embers rise behind him, then the plates, the mask and the crest
-P | -90>96   | warden      | hover  | behind_hero | 5.00 m | towers over him, breathing
-P | 96>132   | warden      | fade   | behind_hero | 5.00 m | dissolves
+P | -90>90   | warden      | hover  | behind_hero | 5.00 m | towers over him, breathing
+P | 90>120   | warden      | fade   | behind_hero | 5.00 m | dissolves
 P | -90>-60  | warden_arm1 | appear | behind_hero | 5.00 m | the upper left arm grows out, its cleaver after
 P | -60>-24  | warden_arm1 | hover  | behind_hero | 5.00 m | cleaver raised, pointing at the enemy
 P | -24>0    | warden_arm1 | lock   | behind_hero | 5.00 m | winds back over the head and slams straight down
 P | 0>24     | warden_arm1 | held   | behind_hero | 5.00 m | the blade stays in, then lifts away
 P | 24>96    | warden_arm1 | hover  | behind_hero | 5.00 m | waits again
-P | 96>126   | warden_arm1 | fade   | behind_hero | 5.00 m | dissolves
+P | 90>120   | warden_arm1 | fade   | behind_hero | 5.00 m | dissolves
 P | -86>-56  | warden_arm2 | appear | behind_hero | 5.00 m | the upper right arm
 P | -56>-2   | warden_arm2 | hover  | behind_hero | 5.00 m | cleaver pointing at the enemy from its own side
 P | -2>22    | warden_arm2 | lock   | behind_hero | 5.00 m | cuts down slantwise
 P | 22>46    | warden_arm2 | held   | behind_hero | 5.00 m | the blade stays in, then lifts away
 P | 46>96    | warden_arm2 | hover  | behind_hero | 5.00 m | waits again
-P | 96>126   | warden_arm2 | fade   | behind_hero | 5.00 m | dissolves
+P | 90>120   | warden_arm2 | fade   | behind_hero | 5.00 m | dissolves
 P | -82>-52  | warden_arm3 | appear | behind_hero | 5.00 m | the lower left arm
 P | -52>20   | warden_arm3 | hover  | behind_hero | 5.00 m | cleaver low, pointing at the enemy
 P | 20>44    | warden_arm3 | lock   | behind_hero | 5.00 m | dips, swings up and comes down overhead
 P | 44>68    | warden_arm3 | held   | behind_hero | 5.00 m | the blade stays in, then lifts away
 P | 68>96    | warden_arm3 | hover  | behind_hero | 5.00 m | waits again
-P | 96>126   | warden_arm3 | fade   | behind_hero | 5.00 m | dissolves
+P | 90>120   | warden_arm3 | fade   | behind_hero | 5.00 m | dissolves
 P | -78>-48  | warden_arm4 | appear | behind_hero | 5.00 m | the lower right arm
 P | -48>40   | warden_arm4 | hover  | behind_hero | 5.00 m | cleaver low, waits longest
 P | 40>66    | warden_arm4 | lock   | behind_hero | 5.00 m | the blade widens, goes far back and comes down hardest
-P | 66>96    | warden_arm4 | held   | behind_hero | 5.00 m | stays buried in the ground at the enemy
-P | 96>126   | warden_arm4 | fade   | behind_hero | 5.00 m | dissolves
+P | 66>90    | warden_arm4 | held   | behind_hero | 5.00 m | stays buried in the ground at the enemy
+P | 90>120   | warden_arm4 | fade   | behind_hero | 5.00 m | dissolves
 V | -126>-76 | aura fire M                 | BODY  | the hero            | a deep ember glow around him
 V | -122>-90 | dust_puff fire L on hero    | SMOKE | under the hero's feet | 1.6 m, the ground is blown away
 V | 0>16     | slash_arc fire L down       | CORE  | target's head       | 2 m
@@ -91,11 +91,11 @@ V | 45>100   | ground_crack fire L         | ROCK  | under the target    | crack
 V | 66>110   | blast fire XL               | CORE  | target's waist      | 3 m
 V | 67>130   | lump_burst fire L           | BODY  | target's chest      | burning pieces
 V | 68>140   | debris_rocks fire L         | ROCK  | under the target    | stones thrown up
-M | -138>-24 | low_wide | cut    | still  | from the front: him small in front, the giant at his back
-M | -24>96   | wide     | cut    | still  | from beside him, the whole enemy and the blades coming down
-M | 96>132   | neutral  | return | smooth | battle view
-W | -126>96 | dim         | the arena goes a little darker while the giant stands
-W | -108>60 | fire glow  | ember light on the floor and on him, around his hand
+M | -138>-24 | low_wide | cut | still | the whole guardian rising, him small before it
+M | -24>120 | wide | cut | still | the guardian's blades and the whole enemy under them
+M | 120>132 | neutral | return | smooth | battle view
+W | -54>66 | dim         | the arena goes a little darker while the giant stands
+W | -96>24 | fire glow  | ember light on the floor and on him, around his hand
 W | 0>40    | fire light | around the enemy, fades
 W | 66>100  | jolt        | strong: the floor jumps
 N | -122 | layer_lattice_hum  | a low hum as the smoke rises

@@ -15,7 +15,7 @@ const OUTLINE_SHADER := preload("res://game/battle/toon_outline.gdshader")
 ## Positions closer than this (metres) count as the same point when smoothed normals are averaged.
 const WELD_STEP := 0.0001  # tune-ok
 
-static var _cache: Dictionary = {}  # ToonPreset -> Array of ShaderMaterial (by surface index)
+static var _cache: Dictionary = {}  # [ToonPreset, SkinRecolour or null] -> Array of ShaderMaterial (by surface index)
 static var _smooth_cache: Dictionary = {}  # source Mesh -> ArrayMesh with smoothed normals in TANGENT
 ## Set false (the screenshot tool's --outline=0) to build and apply toon materials without outlines.
 static var outline_allowed := true
@@ -31,22 +31,38 @@ static func clear_cache() -> void:
 	_smooth_cache.clear()
 
 
-## The material for surface `index` of `preset`, built once.
-static func material_for(preset: ToonPreset, index: int) -> ShaderMaterial:
-	if not _cache.has(preset):
-		_cache[preset] = []
-	var list: Array = _cache[preset]
+## The material for surface `index` of `preset` in the colours of `recolour`, built once.
+static func material_for(preset: ToonPreset, index: int, recolour: SkinRecolour = null) -> ShaderMaterial:
+	var look := [preset, recolour]
+	if not _cache.has(look):
+		_cache[look] = []
+	var list: Array = _cache[look]
 	while list.size() <= index:
 		list.append(null)
 	if list[index] == null:
 		list[index] = _build(preset, preset.surfaces[index])
+		if recolour != null:
+			_paint(list[index], recolour.part_for(preset.surfaces[index].mesh_name, preset.surfaces[index].surface_index))
 	return list[index]
+
+
+## Puts the new colours of `part` on a freshly built material.
+static func _paint(m: ShaderMaterial, part: RecolourPart) -> void:
+	if part == null:
+		return
+	if part.base != null:
+		m.set_shader_parameter("base_tex", part.base)
+	if part.base_2 != null:
+		m.set_shader_parameter("base_tex_2", part.base_2)
+	if not part.dyes.is_empty():
+		m.set_shader_parameter("dyed", true)
+		m.set_shader_parameter("dye", part.dyes_16())
 
 
 ## Gives every mesh in `meshes` whose name matches a preset surface its toon materials and the toon
 ## layer. A material of the mesh with no entry (a see-through one, say) keeps its own look. Returns
 ## the meshes that were matched; the rest are left alone.
-static func apply(meshes: Array, preset: ToonPreset) -> Array[MeshInstance3D]:
+static func apply(meshes: Array, preset: ToonPreset, recolour: SkinRecolour = null) -> Array[MeshInstance3D]:
 	var matched: Array[MeshInstance3D] = []
 	if preset == null:
 		return matched
@@ -69,7 +85,7 @@ static func apply(meshes: Array, preset: ToonPreset) -> Array[MeshInstance3D]:
 			mesh.mesh = smoothed_mesh(mesh.mesh)
 		for si in entries.size():
 			if entries[si] >= 0:
-				mesh.set_surface_override_material(si, material_for(preset, entries[si]))
+				mesh.set_surface_override_material(si, material_for(preset, entries[si], recolour))
 	return matched
 
 

@@ -15,6 +15,13 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var registry := ContentRegistry.new()
+	var circles := SkinData.file_circles(registry.skin_files())
+	for p in circles:
+		printerr("validate_content: PROBLEM: %s" % p)
+	if not circles.is_empty():
+		print("validate_content: stopped, the files in a circle cannot be loaded")
+		quit(1)
+		return
 	registry.load_all(ResourceLoader.CACHE_MODE_IGNORE)
 	var problems := ContentValidator.validate(registry.all_resources())
 	problems.append_array(_look_problems(registry))
@@ -42,8 +49,9 @@ func _floor_problems(registry: ContentRegistry) -> Array[String]:
 			continue
 		var skin: SkinData = null
 		for s in registry.all_of(&"SkinData"):
-			if (s as SkinData).model_scene != null and (s as SkinData).model_scene.resource_path == p.model_scene:
-				skin = s as SkinData
+			var worn := (s as SkinData).worn()
+			if worn.model_scene != null and worn.model_scene.resource_path == p.model_scene:
+				skin = worn
 				break
 		if skin == null:
 			continue  # no skin shows this body yet, so there is no idle to measure
@@ -83,10 +91,11 @@ static func cue_name_problems(timelines: Array, vfx_configs: Array, sound_keys: 
 ## `owners`: skin id -> the ids of the characters and enemies that wear it.
 static func skin_cue_problems(skins: Array, faces: Array, owners: Dictionary, prop_dir := PropCueConfig.SCENES, set_dir := StageSet.SCENES) -> Array[String]:
 	var out: Array[String] = []
-	for skin: SkinData in skins:
+	for written: SkinData in skins:
+		var skin := written.worn()
 		var face: FaceSet = null
 		for expressions: FaceExpressions in faces:
-			face = expressions.set_for(skin.id) if face == null else face
+			face = expressions.set_for_any(skin.lineage_ids()) if face == null else face
 		var noted := {}
 		for pair: Array in [["repeat_timelines", skin.repeat_timelines, skin.timelines], ["repeat_move_anims", skin.repeat_move_anims, skin.move_anims]]:
 			for key in pair[1]:
@@ -151,7 +160,7 @@ static func _skin_owners(registry: ContentRegistry) -> Dictionary:
 func _look_problems(registry: ContentRegistry) -> Array[String]:
 	var out: Array[String] = skin_cue_problems(registry.all_of(&"SkinData"), registry.all_of(&"FaceExpressions"), _skin_owners(registry))
 	for res in registry.all_of(&"SkinData"):
-		var skin := res as SkinData
+		var skin := (res as SkinData).worn()  # what the game shows, so a skin with a base need not repeat anything
 		var muzzles := 0
 		var weapons := 0
 		for scene in [skin.weapon_scene, skin.offhand_weapon_scene]:
@@ -204,6 +213,9 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 				body.free()
 		if skin.toon_preset != null:
 			out.append_array(_toon_skin_problems(skin))
+		if skin.recolour != null:
+			for p in skin.recolour.problems(skin.toon_preset):
+				out.append("skin %s: %s" % [skin.id, p])
 		var timeline_clips := _timeline_clips(skin)
 		if not skin.moments.is_empty() or not skin.recover_clips.is_empty() or not skin.clip_cameras.is_empty() \
 				or not skin.clip_ends.is_empty() or not timeline_clips.is_empty() or not skin.repeat_move_anims.is_empty():
@@ -230,7 +242,7 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 			if e != null:
 				sound_keys[e.key] = true
 	for res in registry.all_of(&"SkinData"):
-		var skin := res as SkinData
+		var skin := (res as SkinData).worn()  # what the game shows, so a skin with a base need not repeat anything
 		var wanted: Array = []
 		for own in [skin.defeat_sound, skin.hurt_sound, skin.hurt_heavy_sound]:
 			if not own.is_empty():

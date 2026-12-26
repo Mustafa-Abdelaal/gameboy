@@ -61,6 +61,7 @@ class Body:
         self.data = data
         self.way = {k: v[1:] for k, v in data["joints"].items()}
         self.up = {k: v[0] for k, v in data["joints"].items()}
+        self.way.setdefault("UpperChest", [0, 0, 0])    # not every rig has one (Madara)
         self.order = []    # parents before children
         while len(self.order) < len(self.up):
             self.order += [k for k in self.up if k not in self.order and (self.up[k] in self.order or self.up[k] not in self.up)]

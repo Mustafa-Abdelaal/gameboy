@@ -55,11 +55,13 @@ Re-run with `python3 -I tools/make_placeholder_sounds.py` from the repo root. So
 
 ## Archer, Saber and Mydei voices (from Honkai: Star Rail, exported 2026-12-19)
 
-Same export and file rules as Welt's below. In `<hero>/voice/`, named `Ev_vo_avatar_<event>_<hero>_NN.wav`: `atk_cast` (basic attack), `skill_cast01` (light and heavy move), `ultra_skill_cast` (ultimate), `hit_light` and `hit_heavy` (being hit), `die` (defeat). Half of each event's sounds in the pack are silent; only the audible ones are kept. **Saber and Archer speak Japanese**, also in the game's English voice pack: Fate heroes have no English voice (the silent half is the empty English slot).
+Same export and file rules as Welt's below. In `<hero>/voice/`, named `Ev_vo_avatar_<event>_<hero>_NN.wav`: `atk_cast` (basic attack), `skill_cast01` (light and heavy move), `ultra_skill_cast` (ultimate), `hit_light` and `hit_heavy` (being hit), `die` (defeat). Half of each event's sounds in the pack are silent; only the audible ones are kept. **All voices are Japanese** with English subtitles. Saber and Archer have no English voice at all; Welt and Mydei were swapped to the Japanese pack on 2026-12-26 (Mydei's `skill_cast01` takes are 01, 03 and 04: in Japanese, 02 is not the line used).
 
 ## Phainon and Gilgamesh voices (from Honkai: Star Rail, exported 2026-12-25)
 
-In `<hero>/voice/`, one file per line, listed with the words and the game's event name in `pipeline/<hero>/voice/lines.md`. The events `Ev_archive_vo_avatar_*` hold one spoken line each, and the game's text for them is in `VoiceAtlas.json` with `TextMapEN.json` and `TextMapJP.json` (public TurnBasedGameData repo). Phainon speaks English, Gilgamesh Japanese.
+In `<hero>/voice/`, one file per line, listed with the words and the game's event name in `pipeline/<hero>/voice/lines.md`. The events `Ev_archive_vo_avatar_*` hold one spoken line each, and the game's text for them is in `VoiceAtlas.json` with `TextMapEN.json` and `TextMapJP.json` (public TurnBasedGameData repo). Both speak Japanese (Phainon since 2026-12-26).
+
+Every one of these six heroes also has `<hero>_<moment>.wav` files (battle start, turn start and so on), not played yet: `docs/research/voice-moments.md`.
 
 ## Alice's voice (spoken by a voice model on this PC, made 2026-12-24)
 
@@ -69,7 +71,7 @@ NOT from the game: a free voice model listened to clips of her Genshin Impact vo
 
 All mono 16-bit WAV, named `<Wwise event name>_NN.wav` (the numbers are the resolver's, so there are gaps). Event names and when each animation fires them come from TurnBasedGameData commit `957e082a`, files `Config/ConfigAnimEvents/.../*_Audio_AnimEvent.json` and `Config/ConfigAbility/Monster/*_Ability.json`.
 
-To export again: give `tools/hsr_audio/resolve_event.py` one folder holding links to the game's `Banks*.pck` and `Streamed*.pck`, plus each English `VoBanks*.pck` linked twice, as `Banks_VoBanks*.pck` and `Streamed_VoBanks*.pck`. Convert with `vgmstream-cli -i`, then average the two channels of stereo files.
+To export again: give `tools/hsr_audio/resolve_event.py` one folder holding links to the game's `Banks*.pck` and `Streamed*.pck`, plus each `VoBanks*.pck` of the Japanese voice pack (`StarRail_Data/Persistent/Audio/AudioPackage/Windows/Japanese`) linked twice, as `Banks_VoBanks*.pck` and `Streamed_VoBanks*.pck`. Convert with `vgmstream-cli -i`, then average the two channels of stereo files.
 
 ### welt/voice/ (`Ev_vo_avatar_<name>_welt_NN.wav`)
 - `atk_cast` 01-03: Welt speaks on the basic attack

@@ -39,6 +39,8 @@ func _run() -> void:
 	out["skin_exists"] = ResourceLoader.exists(skin_path)
 	if out["skin_exists"]:
 		var skin: Resource = load(skin_path)
+		if skin is SkinData:
+			skin = (skin as SkinData).worn()
 		if skin != null:
 			out["skin_loads"] = true
 			out["display_name"] = String(skin.get("display_name"))

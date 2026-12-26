@@ -1,55 +1,18 @@
 [gd_resource type="Resource" script_class="SkinData" format=3]
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="Resource" path="res://content/skins/mash_default.tres" id="base"]
 [ext_resource type="PackedScene" path="res://assets/characters/mash/skins/gauntlets/mash_gauntlets_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/mash_gauntlets_cloth.tres" id="cloth"]
-[ext_resource type="Resource" path="res://content/presentation/timelines/mash_ultimate.tres" id="tl_ult"]
-[ext_resource type="PackedScene" path="res://assets/weapons/mash_weapon/mash_weapon.tscn" id="w_weapon"]
 [ext_resource type="Resource" path="res://content/presentation/toon/mash_gauntlets_toon.tres" id="skin_toon"]
-[ext_resource type="Resource" path="res://content/presentation/mash_ultimate_takeover.tres" id="ult_takeover"]
-[ext_resource type="Resource" path="res://content/presentation/styles/mash_snow.tres" id="style_snow"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/mash_gauntlets.png" id="look_icon"]
 
 [resource]
 script = ExtResource("script")
+portrait = ExtResource("look_icon")
 id = &"mash_gauntlets"
 display_name = "Mash (Gauntlets)"
+base = ExtResource("base")
 model_scene = ExtResource("m")
-tint_model = false
-anim_idle = &"imported/Shared_mydei_idle"
-anim_attack = &"custom/Slash"
-anim_hit = &"imported/Shared_mydei_light_hit"
-anim_defeat = &"imported/Shared_mydei_defeat"
-move_anims = {
-&"mash_basic": [&"imported/Shared_mydei_basic"],
-&"mash_light": [&"imported/Shared_mydei_light"],
-&"mash_heavy": [&"imported/Shared_mydei_heavy"],
-&"mash_ultimate": [&"imported/Shared_mydei_ultimate"]
-}
-timelines = {
-&"mash_ultimate": ExtResource("tl_ult")
-}
 skirt_physics = ExtResource("cloth")
-moments = {
-&"heavy_hit": &"imported/Shared_mydei_heavy_hit",
-&"stagger_start": &"imported/Shared_mydei_stagger_start",
-&"stagger_loop": &"imported/Shared_mydei_stagger_loop",
-&"stagger_recover": &"imported/Shared_mydei_stagger_recover",
-&"victory": &"imported/Shared_mydei_victory"
-}
-hurt_sound = &"mash_vo_hurt"
-hurt_heavy_sound = &"mash_vo_hurt_heavy"
-defeat_sound = &"mash_vo_die"
-move_voice_sounds = {
-&"mash_basic": &"mash_vo_basic",
-&"mash_light": &"mash_vo_light",
-&"mash_heavy": &"mash_vo_heavy",
-&"mash_assist": &"mash_vo_assist"
-}
-weapon_scene = ExtResource("w_weapon")
-weapon_offset = Vector3(0.1829, 0.2947, -0.0869)
-weapon_rotation_degrees = Vector3(-28.29, 161.258, 80.803)
 toon_preset = ExtResource("skin_toon")
-ultimate_takeover = ExtResource("ult_takeover")
-move_effect_styles = {
-&"mash_ultimate": ExtResource("style_snow")
-}

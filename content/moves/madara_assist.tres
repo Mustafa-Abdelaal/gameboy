@@ -14,8 +14,8 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"madara_assist"
-display_name = "Chip Shot"
-description = "A small hit on one enemy."
+display_name = "Uchiha Return"
+description = "A quick swipe of his war fan at one enemy."
 kind = 4
 skill_point_change = 0
 energy_gain = 15

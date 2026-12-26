@@ -7,15 +7,16 @@
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
 multiplier = 1.68
-hits = 3
+hits = 4
+hit_weights = Array[float]([1.0, 1.0, 1.0, 3.0])
 target = 0
 timing = 0
 
 [resource]
 script = ExtResource("move_data")
 id = &"madara_heavy"
-display_name = "Triple Smash"
-description = "3 solid hits."
+display_name = "Ashen Warden: Four Blades"
+description = "A four-armed ember guardian strikes one enemy four times. The last blade is the biggest."
 kind = 2
 skill_point_change = -1
 energy_gain = 29

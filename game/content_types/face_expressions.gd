@@ -19,6 +19,15 @@ func set_for(skin_id: StringName) -> FaceSet:
 	return null
 
 
+## The face for the first of `skin_ids` that has one (SkinData.lineage_ids(): a skin without its own face wears its base's).
+func set_for_any(skin_ids: Array[StringName]) -> FaceSet:
+	for skin_id in skin_ids:
+		var out := set_for(skin_id)
+		if out != null:
+			return out
+	return null
+
+
 func validate() -> Array[String]:
 	var out: Array[String] = []
 	var seen := {}

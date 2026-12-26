@@ -67,6 +67,17 @@ static func save_subtitles(on: bool) -> void:
 	cfg.save(_path())
 
 
+## The look (skin id) the player chose for a hero, empty when never chosen (HeroLooks reads it).
+static func load_look(hero_id: StringName) -> StringName:
+	return StringName(str(_open().get_value("looks", str(hero_id), "")))
+
+
+static func save_look(hero_id: StringName, skin_id: StringName) -> void:
+	var cfg := _open()
+	cfg.set_value("looks", str(hero_id), str(skin_id))
+	cfg.save(_path())
+
+
 ## Volumes (0..1) the player saved: keys master, music, sfx. A key is missing when never saved.
 static func load_audio() -> Dictionary:
 	var cfg := _open()

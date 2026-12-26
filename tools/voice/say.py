@@ -43,7 +43,7 @@ def qwen():
     def say(job):
         if job["ref"] not in known:
             known[job["ref"]] = model.create_voice_clone_prompt(ref_audio=job["ref"], ref_text=job["ref_text"], x_vector_only_mode=False)
-        wavs, sr = model.generate_voice_clone(text=job["text"], language="English", voice_clone_prompt=known[job["ref"]], max_new_tokens=400, temperature=job.get("temperature", 0.9))
+        wavs, sr = model.generate_voice_clone(text=job["text"], language=job.get("language", "English"), voice_clone_prompt=known[job["ref"]], max_new_tokens=400, temperature=job.get("temperature", 0.9))
         return wavs[0], sr
     return say
 

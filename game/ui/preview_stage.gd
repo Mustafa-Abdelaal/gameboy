@@ -33,6 +33,7 @@ var _current_clip: StringName = &""
 ## Builds the set. `head_shot` frames head and shoulders, else the whole body.
 ## `spin` turns the model slowly. Returns false (and shows nothing) when the skin has no model.
 func setup(skin: SkinData, head_shot: bool, spin: bool) -> bool:
+	skin = skin.worn() if skin != null else null
 	_spin = spin
 	var env := Environment.new()
 	env.background_mode = Environment.BG_CLEAR_COLOR
@@ -58,6 +59,8 @@ func setup(skin: SkinData, head_shot: bool, spin: bool) -> bool:
 	if not head_shot:  # icons use the rest pose: the idle poses of some skins hunch or raise the arms
 		_play_idle(model, skin)
 	_tint(model, skin)
+	if skin.toon_preset != null:  # the battle's shading, and with it the look's recolour
+		ToonLook.apply(model.find_children("*", "MeshInstance3D", true, false), skin.toon_preset, skin.recolour)
 	var cam := Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	cam.size = frame.y

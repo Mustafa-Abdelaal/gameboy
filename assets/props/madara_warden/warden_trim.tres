@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/props/madara_warden/warden_plate.gdshader" id="1_ek008"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ek008")
+shader_parameter/core_color = Color(0.56, 0.28, 0.11, 1)
+shader_parameter/rim_color = Color(0.98, 0.62, 0.24, 1)
+shader_parameter/core_alpha = 0.97
+shader_parameter/rim_alpha = 1.0
+shader_parameter/glow = 1.1
+shader_parameter/shading = 0.8
+shader_parameter/flow_strength = 0.0
+shader_parameter/dissolve = Vector2(0, 0)

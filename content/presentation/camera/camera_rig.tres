@@ -51,6 +51,8 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/front_wide.tres" id="front_wide"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/side_low.tres" id="side_low"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/blast_wide.tres" id="blast_wide"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/giant_rise.tres" id="giant_rise"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/giant_strikes.tres" id="giant_strikes"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/flight_follow.tres" id="flight_follow"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/run_side.tres" id="run_side"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/run_side_low.tres" id="run_side_low"]
@@ -97,6 +99,8 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"front_wide": ExtResource("front_wide"),
 &"side_low": ExtResource("side_low"),
 &"blast_wide": ExtResource("blast_wide"),
+&"giant_rise": ExtResource("giant_rise"),
+&"giant_strikes": ExtResource("giant_strikes"),
 &"flight_follow": ExtResource("flight_follow"),
 &"run_side": ExtResource("run_side"),
 &"run_side_low": ExtResource("run_side_low"),

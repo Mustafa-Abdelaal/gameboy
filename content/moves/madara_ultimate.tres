@@ -14,8 +14,8 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"madara_ultimate"
-display_name = "Sweeping Finisher"
-description = "2 hits on every enemy."
+display_name = "Tengai Shinsei"
+description = "Two meteors fall on every enemy."
 kind = 3
 skill_point_change = 0
 energy_gain = 5

@@ -137,15 +137,65 @@ def toon_info(tres_path):
     return {"present": True, "face_surface": 2 in kinds, "surfaces": len(kinds)}
 
 
-def build_skin(path, audio_keys):
-    text = read(path)
-    sid = sname(tres_value(text, "id")) or os.path.basename(path)[:-5]
-    ext = ext_resources(text)
+# A skin's own entry in the second table drops the base's entry for that move in the first (SkinData.REPEAT_OF).
+REPEAT_OF = {"repeat_timelines": "timelines", "repeat_move_anims": "move_anims"}
 
-    def ref(key):
-        v = tres_value(text, key)
-        m = re.search(r'ExtResource\("([^"]+)"\)', v or "")
-        return res_path(ext.get(m.group(1), "")) if m else ""
+
+def skin_layers(path):
+    """The skin's text, then its base's, then the base's base's: [(text, ext_resources)]. Stops at a circle."""
+    out, seen = [], set()
+    while path and path not in seen:
+        seen.add(path)
+        text = read(path)
+        ext = ext_resources(text)
+        out.append((text, ext))
+        m = re.search(r'ExtResource\("([^"]+)"\)', tres_value(text, "base") or "")
+        path = res_path(ext.get(m.group(1), "")) if m else ""
+    return out
+
+
+class Skin:
+    """A skin read through its bases, joined the way SkinData.worn() does it: own values win, tables join per entry."""
+
+    def __init__(self, path):
+        self.layers = skin_layers(path)
+
+    def _layers_for(self, key):
+        """The layers `key` can come from, own first: none below the one that lists it in keep_own."""
+        for text, ext in self.layers:
+            yield text, ext
+            if key in names_in(tres_value(text, "keep_own") or ""):
+                return
+
+    def value(self, key):
+        return next((v for v in (tres_value(text, key) for text, _ in self._layers_for(key)) if v is not None), None)
+
+    def ref(self, key):
+        """The file that `key` points at, or an empty string."""
+        for text, ext in self._layers_for(key):
+            v = tres_value(text, key)
+            if v is not None:
+                m = re.search(r'ExtResource\("([^"]+)"\)', v)
+                return res_path(ext.get(m.group(1), "")) if m else ""
+        return ""
+
+    def table(self, key):
+        out = {}
+        for text, _ in reversed(list(self._layers_for(key))):  # the oldest base first
+            for k, _v in dict_block(text, REPEAT_OF.get(key, "")):
+                out.pop(k, None)
+            for k, v in dict_block(text, key):
+                if v == "null":
+                    out.pop(k, None)
+                else:
+                    out[k] = v
+        return list(out.items())
+
+
+def build_skin(path, audio_keys):
+    skin = Skin(path)
+    sid = sname(tres_value(skin.layers[0][0], "id")) or os.path.basename(path)[:-5]
+    ref = skin.ref
 
     model = ref("model_scene")
     mdir = os.path.basename(os.path.dirname(model)) if model.startswith("assets/characters/") else ""
@@ -154,9 +204,9 @@ def build_skin(path, audio_keys):
     rec = {"id": sid, "character": char, "model": model, "kind": "hero" if mdir else "enemy_or_other"}
 
     # --- which clip each moment plays ---
-    slots = {k: sname(tres_value(text, "anim_" + k)) for k in ("idle", "attack", "hit", "defeat", "ultimate")}
+    slots = {k: sname(skin.value("anim_" + k)) for k in ("idle", "attack", "hit", "defeat", "ultimate")}
     moves = {}
-    for mid, rest in dict_block(text, "move_anims"):
+    for mid, rest in skin.table("move_anims"):
         moves[mid] = names_in(rest)
     by_kind = {}
     for mid, clips in moves.items():
@@ -178,7 +228,7 @@ def build_skin(path, audio_keys):
         if slot == "death" and "death" not in plays:
             plays["death"] = (clip, "animation_map")
     # the skin's own moments table (SkinData.moments) names a clip per battle moment
-    mom = {a: sname(b) for a, b in dict_block(text, "moments")}
+    mom = {a: sname(b) for a, b in skin.table("moments")}
     for key, moment in (("heavy_hit", "hit_heavy"), ("stagger_start", "stun"), ("entrance", "ready"), ("ready", "ready")):
         if mom.get(key) and (moment != "ready" or "ready" not in plays or key == "ready"):
             plays[moment] = (mom[key], "moments." + key)
@@ -252,13 +302,13 @@ def build_skin(path, audio_keys):
     rec["face"] = bool(rec["toon"].get("face_surface"))
     rec["cloth"] = bool(ref("skirt_physics"))
     rec["weapon"] = bool(ref("weapon_scene") or ref("offhand_weapon_scene"))
-    swing = {a: sname(b) for a, b in dict_block(text, "move_swing_sounds")}
-    hit_s = {a: sname(b) for a, b in dict_block(text, "move_hit_sounds")}
-    defeat = sname(tres_value(text, "defeat_sound"))
+    swing = {a: sname(b) for a, b in skin.table("move_swing_sounds")}
+    hit_s = {a: sname(b) for a, b in skin.table("move_hit_sounds")}
+    defeat = sname(skin.value("defeat_sound"))
     keys = set(swing.values()) | set(hit_s.values()) | ({defeat} if defeat else set())
     rec["sounds"] = {"present": bool(keys), "swing": len(swing), "hit": len(hit_s), "defeat": bool(defeat),
                      "unknown_keys": sorted(k for k in keys if k not in audio_keys)}
-    styles = dict_block(text, "move_effect_styles")
+    styles = skin.table("move_effect_styles")
     rec["effects"] = {"present": bool(ref("effect_style") or styles), "default_style": bool(ref("effect_style")),
                       "move_styles": len(styles)}
     rec["problems"] = problems(rec, plays)

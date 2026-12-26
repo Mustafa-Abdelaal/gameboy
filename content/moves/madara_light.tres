@@ -6,20 +6,20 @@
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
-multiplier = 1.68
-hits = 2
-hit_weights = Array[float]([2.0, 3.0])
-target = 0
+multiplier = 0.56
+hits = 3
+hit_weights = Array[float]([1.0, 1.0, 2.0])
+target = 1
 timing = 0
 
 [resource]
 script = ExtResource("move_data")
 id = &"madara_light"
-display_name = "Double Cut"
-description = "2-hit, second a bit harder."
+display_name = "Great Fire Annihilation"
+description = "Three bursts of fire across every enemy. The last is the biggest."
 kind = 1
 skill_point_change = -1
 energy_gain = 29
 energy_cost = 0
-pick = 1
+pick = 0
 effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])
