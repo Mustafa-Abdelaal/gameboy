@@ -7,7 +7,7 @@
 |---|---|---|---|
 | implementer | Madara: the ultimate (two meteors) and its splash screen | helper-1 | (started 03:25) |
 | implementer | Mash: hand on the shield's grip, mark on her hair, stiff skirt, shield bubbles; picture of the look switcher | helper-2 | (started 03:16) |
-| implementer | Welt, Mydei, Phainon: Star Rail's Japanese voices instead of English; cut battle-start, turn and victory lines | helper-3 | (started 03:00) |
+| implementer | voices at battle start, turn start, weakness break, victory (the plan's `G51`) | helper-3 | (started 03:35) |
 | implementer | Shirou: the uniform model through the pipeline (skeleton, look, standard moves) | helper-4 | (started 02:20) |
 
 ## Done
@@ -17,7 +17,7 @@
 - Skins: a look takes all moves from the hero's main look and can recolour it without a new model file. First recolour: Mydei "Midnight", filmed (`docs/decisions/004-skins-with-a-base.md`).
 - Madara's basic (war fan sweep) and light "Great Fire Annihilation" (three fire bursts, all enemies), both filmed in a battle and looked at. Small fault left: his foot slides 16 cm in the basic.
 - Gintoki speaks Japanese: 10 lines (8 real game clips of his actor, 2 made by the voice model from his voice), with English subtitles. His heavy was filmed with its line. The bone-posed face has no mouth shape, so his lips stay still.
-- Voices, who still speaks English: Welt, Mydei, Phainon (Star Rail's Japanese pack is on your PC), Alice (made; her Genshin Japanese voice exists), Madara (not in the game yet).
+- Welt, Mydei and Phainon speak Star Rail's Japanese, with new subtitles. 48 more lines for battle moments are saved for six heroes (`docs/research/voice-moments.md`). Still English: Alice and Madara (his are not in the game yet).
 - Pick a look: a "look" button on team select and on the Collection screen, remembered in the save, worn in the single battle and in the run. Mash's three outfits can be picked. Pictures: `~/gameboy-work/helper-2-pictures/`.
 - Madara's heavy "Ashen Warden: Four Blades": the four-armed ember warrior rises and strikes four times, the last blade three times as hard. Filmed and looked at. Left: Madara is tiny beside the 14 m warrior, a smoke puff lingers. All his moves have proper names now.
 
