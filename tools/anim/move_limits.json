@@ -189,6 +189,7 @@
   "floor_m": 0.05,
   "torso_radius": 0.08, "inside_s": 0.2, "inside_fix_deg": 8
  },
+ "flurry": {"from": "owner's Jotaro design, 2026-12-26: punches about 4 frames apart, a stop, one big hit. Only for a form with the head line FLURRY: first>last. gap = frames between two hits of the run, pause = frames without a hit before the main one", "kinds": ["heavy", "followup", "ultimate"], "hits": 4, "gap": [3, 6], "pause": 12},
  "face_free": {"from": "form: while an M row shows the face, a hand that holds a P row thing must not be in front of it (Alice's basic, 2026-12-24: the spark sat over her mouth). words = an A row that puts the hand there; a wait or hold row does not move the hand", "words": "\\b(in front of|before|to|at|under|against|over|across) (the |her |his |its |their )?(own )?(face|mouth|nose|lips?|chin|eyes?|collar ?bone)\\b", "holds": ["appear", "grow", "rattle", "spin", "held", "open", "hover"], "stays": ["wait", "hold"]},
  "follow": {"from": "form: an M row `target follow` over a flying thing. The camera covers the distance in the frames of that row; its fastest picture is about twice the mean, and watch allows 30 m/s (Alice 2026-12-24: 21 m/s mean measured 41, 16 passed). vanish_m: a vanish that moves him further than this inside a moving row makes the camera race (Mydei: 9.4 m measured 56 m/s)", "mean_ms": 16, "vanish_m": 3},
  "watch": {

@@ -140,7 +140,7 @@ def on_game_clock(card):
 def body_card(card):
     """The card as tools/anim/move.sh reads it: normal rows only, on the game's clock."""
     clock = game_clock(card.rows)
-    head = "\n".join("%s: %s" % (k, re.sub(r"\((-?\d+)\)", lambda m: "(%d)" % round(clock(int(m[1]))), v) if k == "WEAPON" else v) for k, v in card.head.items())
+    head = "\n".join("%s: %s" % (k, re.sub(r"\((-?\d+)\)", lambda m: "(%d)" % round(clock(int(m[1]))), v) if k == "WEAPON" else v) for k, v in card.head.items() if k != "FLURRY")
     rows = on_game_clock(card)
     for r in rows["A"]:     # frames named in the text of a pose: "snaps at -396"
         r[4:] = [re.sub(r"\b(at|on|by) (-?\d+)\b(?! ?(?:degrees|cm|m\b|%))", lambda m: "%s %d" % (m[1], round(clock(int(m[2])))), x) for x in r[4:]]
@@ -150,7 +150,7 @@ def body_card(card):
 
 def form_lines(rows):
     rows = dict(rows, C=[r for r in rows["C"] if not (r[0].startswith("-") and r[3] == "hit")])     # the first of two blows: check_form.py knows one hit
-    return [" | ".join([lane] + r) for lane in "AECGFHPVWTD" for r in for_form_check(lane, rows[lane]) + (falls_of_set(rows) if lane == "P" else [])]
+    return [" | ".join([lane] + r) for lane in "AECGFHPKVWTD" for r in for_form_check(lane, rows[lane]) + (falls_of_set(rows) if lane == "P" else [])]
 
 
 def falls_of_set(rows):
@@ -451,7 +451,7 @@ def check(card):
 
     if os.path.basename(card.path) != card.name + ".form.md":
         bad("MOVE", "'%s', but the file is %s" % (card.name, os.path.basename(card.path)), "give both the same name")
-    plain = "\n".join(["%s: %s" % kv for kv in card.head.items()] + form_lines(rows))
+    plain = "\n".join(["%s: %s" % kv for kv in card.head.items() if kv[0] != "FLURRY"] + form_lines(rows))     # the flurry is checked here, on all C rows
     for line in check_form.check(plain):
         if line.startswith("FAIL"):
             out.append("FAIL  " + line[5:])
@@ -461,6 +461,14 @@ def check(card):
             if line.startswith("FAIL G "):
                 out.append("FAIL  %s Fix: fewer metres between these two G rows, or more time." % re.sub(
                     r"G (-?\d+)>(-?\d+):", lambda m: "G %s>%s, without the slow motion:" % (back.get(int(m[1]), m[1]), back.get(int(m[2]), m[2])), line[5:]))
+    for fault in check_form.flurry(card.head, rows)[1]:
+        bad(*fault.split(": ", 1), "see `Fast hits and the stand` in references/card.md")
+    for c in rows["C"]:     # the hits form_lines leaves out; the main one is check_form.py's
+        if len(c) == 9 and c[1] == "companion" and c[0].startswith("-") and not any(
+                len(r) == 5 and ends(r[0]) and ends(r[0])[0] <= int(c[0]) <= ends(r[0])[1] and r[2] not in ("home", "front_of_hero", "beside_hero") for r in rows["K"]):
+            bad("C %s" % c[0], "no K row has the companion at the enemy on this frame", "a K row that covers the frame at front_of_target, behind_target, above_target or between_enemies")
+    if rows["K"] and not re.search(r"^companion = ", wm.read(skin_path(card.cid)), re.M):
+        bad("K rows", "%s has no companion" % skin_path(card.cid), "give the skin its companion, or delete the K rows")
     if card.head.get("KIND") != "ultimate":
         bad("KIND", "is not ultimate", "write `KIND: ultimate`")
     if rows["M"]:
@@ -790,6 +798,23 @@ def build(card):
             when = "%s>%s" % (fine(a), fine(b)) if n == len(lines) - 1 else fine(a)
             path.append(" ".join([when, r[2], r[3]] + re.findall(r"\d+(?:\.\d+)?", r[4])[:2]))
         cue(cue_frame(path[0]), "prop", name=name, path=path)
+    path = []       # the companion (lane K); its frames count from the main hit, like a prop's
+    for n, r in enumerate(raw["K"]):
+        a, b = ends(r[0])
+        said, clip = wm.split_clip(r[3], lambda f: g(f) / 2)
+        when = "%s>%s" % (fine(a), fine(b)) if n == len(raw["K"]) - 1 else fine(a)
+        path.append(" ".join([when, r[1], r[2]] + re.findall(r"\d+(?:\.\d+)?", said)[:1] + clip))
+    if path:
+        cue(cue_frame(path[0]), "companion", path=path)
+    blows = [c for c in raw["C"] if c[0].startswith("-") and c[3] == "hit" and c[1] == "companion"] if early_hit(card) is None else []
+    for c in blows:     # its blows before the main one: heard, not yet counted
+        f = t(int(c[0]))
+        name = wm.pick_sound(wm.HIT_SOUNDS, c[8], "hit_light")[0]
+        if name and not any(t(int(r[0])) == f for r in raw["N"]):
+            cue(f, "sfx", name=name)
+    if blows:
+        notes.append("NOT IN THE GAME YET: the %d companion blows before the main hit are only heard. Their damage numbers and flinches need the game to stop the world and hold hits "
+                     "(docs/plans/jotaro-moves.md slices 2 and 3), and content/moves/%s_ultimate.tres needs their hit count (slice 5)" % (len(blows), cid))
     palettes = re.findall(r'&"(\w+)": ExtResource', wm.read("content/presentation/fx_picks.tres").split("palettes = {")[1].split("}")[0])
     for r, plain in zip(raw["W"], rows["W"]):
         found = set_states(r)
@@ -864,7 +889,7 @@ def split_at_first_hit(cues, entries, gap, early_frame):
             c["frame"] += gap
             if c["frame"] > 0:
                 c["scope"] = FIRST
-            elif c["kind"] in ("set", "prop"):      # their own frames count from the blow too
+            elif c["kind"] in ("set", "prop", "companion"):      # their own frames count from the blow too
                 c["path"] = [re.sub(r"^-?[\d.]+(>-?[\d.]+)?", lambda m: ">".join(wm.num(float(x) + gap) for x in m[0].split(">")), line) for line in c["path"]]
         elif c["scope"] == FIRST:       # the main hit's freeze, shake and so on stay with the main hit
             c["frame"] += gap

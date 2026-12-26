@@ -11,8 +11,8 @@ Replaces `Jotaro_Heavy_OraUppercut` (made up by Claude: one uppercut).
 - The crossing of the 11.5 metres isn't described ("steps forward"). It starts 24 frames earlier than the design (-144 instead of -120) so that the stand can appear, cross and wind up one after the other.
 - Ten hits and the draw-back of the last fist both have to fit before 0, so the punches come 4 frames apart (-48 to -12) and the fist is drawn back from -11. You see a flurry with right and left in turn, you can't count ten. If it looks like flicker at normal speed, the cure is a longer flurry (8 frames apart, from -84, as section 4 had it): the owner decides that.
 
-**Needs first:** slice 1 (stand hidden until called) and slice 6 (many quick hits and then one after a pause) in `docs/plans/jotaro-moves.md`.
-**The checker refuses it for now:** the FAIL lines are all the same one, "needs 0.17 s (10 frames)" for a punch of the flurry. It has no word yet for many hits that are meant as one flurry (slice 6). Nothing else fails.
+**Needs first:** slice 1 (stand hidden until called) in `docs/plans/jotaro-moves.md`.
+**The flurry:** the head line `FLURRY: -48>-12` tells the checker the ten punches are one flurry. `wire` writes their times for Jotaro's clip; the hit count in `content/moves/jotaro_heavy.tres` is still 1 (slice 5).
 **Body:** works on the Part 4 and the Part 3 model.
 **Voice, not recorded yet (no `N` rows):** Star Platinum's Japanese オラオラオラ ("Ora ora ora!") from -48, growing, cut off dead at -11; one last オラァ ("Ora!") at 0.
 **Sounds still missing:** the stand appearing and leaving, a low tense tone at -72 and -11.
@@ -21,6 +21,7 @@ Replaces `Jotaro_Heavy_OraUppercut` (made up by Claude: one uppercut).
 MOVE: Jotaro_Heavy_OraOraOra
 HERO: jotaro (bare hands, long coat, cap; his stand Star Platinum fights for him)
 KIND: heavy
+FLURRY: -48>-12
 TARGET: one enemy
 SENTENCE: Star Platinum appears beside a calm Jotaro, goes to the enemy, pulls both fists back, beats it with ten fast punches, right and left in turn, stops dead, and ends it with one huge straight right.
 FEEL: tense, then overwhelming, then cold and still

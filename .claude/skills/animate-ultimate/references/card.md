@@ -77,6 +77,13 @@ The last field is the clip and its seconds, `ual2/Sword_Regular_Combo 1.48-1.60`
 - An `X` row is the only way past a limit, only with the owner's words. Rules: shot length, yaw, tilt, cut size, number of shots,
   total length, camera still, moving shots, name card, silence, force in steps, time to see, hero size, unbroken picture, after the hit, main hit, slow motion, flash or drawing, prop size.
 
+## Fast hits and the stand
+
+- A hero with a companion writes `K` rows and `C` rows that touch with `companion`, as in form-lists ("The companion"),
+  in card frames. `card` checks it is at the enemy on each of those frames; `wire` writes its path.
+- Very fast blows: head line `FLURRY: -56>-32`, rules in form-lists ("Flurry").
+- Companion blows before the main hit are only heard: the game cannot yet hold their numbers back. `wire` says so.
+
 ## How the stronger model fills it
 
 1. Take the owner's text word for word and put his frames on the clock. His text wins over every list here.

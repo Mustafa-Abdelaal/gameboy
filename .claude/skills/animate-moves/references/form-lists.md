@@ -102,6 +102,14 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
   only two that count as arriving) ends on that frame.
 - **Level**: none, L1 light, L2 heavy, L3 finisher, L4 last hit of an ultimate.
 
+## Flurry
+
+Very fast hits, then a stop, then one big one. Without the head line every hit needs 10 frames.
+- Head line `FLURRY: -48>-12`: the frames of the first and last quick hit. Only `heavy`, `followup`, `ultimate`.
+- 4 or more hits, 3 to 6 frames apart, freeze field `0`, no IMPACT_DRAWING. Each still has its `C` and `E` row.
+- Then 12 frames or more with no hit, then one hit at 0 with a higher level. Numbers: `move_limits.json`, "flurry".
+- `wire` saves every hit's time in `content/clip_marks/<id>.tres` and warns while the kit has another hit count.
+
 ## Source clip (last field of an `A` row)
 
 - `ready`, `settle`, `home`: leave it empty. `plan` always plays the hero's idle and ignores the field.

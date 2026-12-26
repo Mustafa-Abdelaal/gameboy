@@ -28,10 +28,9 @@ It covers most of shot 1, so his face is only free from about -250. The design d
 
 ## Good to know while building
 
-- **The ultimate tool can't move a stand yet.** `tools/ult/ult.py` reads no `K` rows. They stand here so that the plan is complete; until slice 7 of `docs/plans/jotaro-moves.md` is done, `wire` leaves Star Platinum out. The uneven hit times need slice 6.
+- **The stand is wired from the `K` rows.** Its eight blows before the main one are only heard: their numbers need the world stop and held hits (slices 2, 3) and the kit's hit count (slice 5).
 - **The real time stop doesn't exist yet** (slices 2, 3 and 4): the world standing still, hits that show later, the grey world. The `B` rows name them. `stage dark` is not used in its place: the design wants colour drained, not a dark arena.
 - **The enemy doesn't react between -150 and 30.** The checker wants a reaction on frame 0, so that `E` row says `jolt` with "frozen: does not move". The builder leaves that motion out once the world stop exists; what is seen is only the burst.
-- **The one FAIL line of `ult.sh jotaro card`** ("no K row has the companion at the enemy") is the missing stand support above, not a fault of the card.
 - Star Platinum crosses 11.5 metres in shot 4. The design says "one controlled step": the shot begins with him already near the enemy, so the long way isn't seen.
 - The design puts shot 7 in the battle camera. The card does the same, so the cap is adjusted small in the picture. A closer camera would be a change of design.
 - Star Platinum keeps his size, also against a boss. No DIO, no second stand called The World, no road roller.
@@ -41,6 +40,7 @@ It covers most of shot 1, so his face is only free from about -250. The design d
 MOVE: Jotaro_Ultimate_TheWorld
 HERO: jotaro (bare hands, long coat, cap; his stand Star Platinum fights for him)
 KIND: ultimate
+FLURRY: -56>-32
 TARGET: one enemy
 SENTENCE: Jotaro lowers his head and names his stand; time stops and all colour and sound drain away; Star Platinum hits the frozen enemy eight times and then once with everything; time runs on, all the blows land together, and Jotaro sets his cap straight.
 FEEL: calm, cold, absolutely still, then one huge release
@@ -112,7 +112,6 @@ N | 30   | break_layer_blast  | time runs on, everything lands (stand-in)
 D | -300>-150 | coat | a light sway
 D | -150>30   | coat | stands still in the air
 D | 30>90     | coat | one gust, then settles
-B | Star Platinum in the ultimate tool | grey | tools/ult/ult.py says K rows are read
 B | world stop | surroundings | game/content_types/timeline_cue.gd says a cue `world_stop`
 B | splash picture | surroundings | content/presentation/jotaro_ult_splash_look.tres
 B | body clip | clip | pipeline/jotaro/recipes/Jotaro_Ultimate_TheWorld.move.json
