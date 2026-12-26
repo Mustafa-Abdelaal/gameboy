@@ -1,0 +1,183 @@
+extends GdUnitTestSuite
+## A `steer` cue on the real Mash: her shield goes where a hold puts it, the fist stays on the grip, the shield never
+## sinks into the floor, a freeze holds it, and it hangs in her hand again after the move, a skip or a restart.
+
+const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
+const CONFIG_PATH := "res://content/presentation/battle_presentation.tres"
+const STEP := 1.0 / 60.0
+const FPS := 30.0
+const NEAR := 0.03  # metres
+const ENEMY := Vector3(0.0, 0.0, -10.0)
+
+var _seen: Dictionary = {}  # what the skeleton looked like when all helpers were done
+
+
+func _hero(id: String) -> CombatantView:
+	var view: CombatantView = VIEW_SCENE.instantiate()
+	view.auto_tick = false  # this test drives the clock
+	add_child(view)
+	auto_free(view)
+	view.setup(Combatant.from_character(load("res://content/characters/%s.tres" % id), 0), load(CONFIG_PATH))
+	view.place(Vector3.ZERO, ENEMY)
+	if view._own_right_holder != null:
+		view._skeleton.skeleton_updated.connect(_look.bind(view))
+	return view
+
+
+## The hero with holds of this test, so that tuning her own cannot break it.
+func _mash(holds: Dictionary[StringName, WeaponHold]) -> CombatantView:
+	var view := _hero("mash")
+	var skin: SkinData = view._skin.duplicate()
+	skin.weapon_holds = view._skin.weapon_holds.duplicate()
+	skin.weapon_holds.holds = holds
+	view._skin = skin
+	return view
+
+
+func _hold(place: Vector3, yaw := 0.0, tilt := 0.0, roll := 0.0) -> WeaponHold:
+	var hold := WeaponHold.new()
+	hold.place = place
+	hold.yaw = yaw
+	hold.tilt = tilt
+	hold.roll = roll
+	return hold
+
+
+func _look(view: CombatantView) -> void:
+	var sk := view._skeleton
+	var here := view.global_transform.affine_inverse()
+	var weapon: Node3D = view._own_right_holder.get_child(0)
+	var holds := view._skin.weapon_holds
+	var turn := here * weapon.global_transform
+	_seen.face = (turn.basis * holds.face).normalized() if holds != null else Vector3.ZERO
+	_seen.long_end = (turn.basis * holds.long_end).normalized() if holds != null else Vector3.ZERO
+	_seen.grip = turn * holds.grip if holds != null else Vector3.ZERO
+	_seen.hand = here * sk.global_transform * sk.get_bone_global_pose(sk.find_bone("RightHand")).origin
+	_seen.elbow = here * sk.global_transform * sk.get_bone_global_pose(sk.find_bone("RightLowerArm")).origin
+	_seen.shoulder = here * sk.global_transform * sk.get_bone_global_pose(sk.find_bone("RightUpperArm")).origin
+	_seen.left_hand = here * sk.global_transform * sk.get_bone_global_pose(sk.find_bone("LeftHand")).origin
+	_seen.lowest = INF
+	for corner in WeaponSteer._outermost(weapon):
+		_seen.lowest = minf(_seen.lowest, (turn * corner).y)
+	_seen.hangs = weapon.transform
+
+
+func _run(view: CombatantView, seconds: float) -> void:
+	for i in roundi(seconds / STEP):
+		view.tick(STEP)
+		await get_tree().process_frame  # the skeleton runs its helpers at the end of a frame
+
+
+func _path(lines: Array[String]) -> SteerPath:
+	var path := SteerPath.parse(PackedStringArray(lines))
+	assert_array(Array(path.problems)).is_empty()
+	return path
+
+
+func _assert_way(is_: Vector3, wanted: Vector3) -> void:
+	assert_float(rad_to_deg(is_.angle_to(wanted))).is_less(1.0)
+
+
+func test_the_face_looks_where_the_hold_says() -> void:
+	var view := _mash({
+		&"bash": _hold(Vector3(0.1, -0.1, 0.35)),
+		&"side": _hold(Vector3(0.3, -0.2, 0.1), 90.0),
+		&"wheel": _hold(Vector3(0.1, -0.1, 0.35), 0.0, 0.0, 90.0),
+		&"down": _hold(Vector3(0.1, 0.1, 0.35), 0.0, -90.0)})
+	# the enemy is at -Z, so her right is +X
+	for want: Array in [[&"bash", Vector3.FORWARD, Vector3.DOWN], [&"side", Vector3.RIGHT, Vector3.DOWN],
+			[&"wheel", Vector3.FORWARD, Vector3.RIGHT], [&"down", Vector3.DOWN, Vector3.BACK]]:
+		assert_bool(view.steer_weapon(_path(["1 %s" % want[0], "60 free"]), FPS)).is_true()
+		await _run(view, 0.05)
+		view._steer._t = 1.0 / FPS  # the hold itself, not the way back
+		view._steer._path = _path(["1 %s cut" % want[0], "60 %s linear" % want[0], "61 free"])
+		await _run(view, 0.05)
+		_assert_way(_seen.face, want[1])
+		_assert_way(_seen.long_end, want[2])
+
+
+func test_the_fist_stays_on_the_grip_and_the_arm_keeps_its_length() -> void:
+	var view := _mash({&"near": _hold(Vector3(0.15, -0.1, 0.35)), &"too_far": _hold(Vector3(0.1, 0.0, 3.0))})
+	await _run(view, 0.05)
+	var fist: float = (_seen.hand as Vector3).distance_to(_seen.grip)
+	var upper: float = (_seen.shoulder as Vector3).distance_to(_seen.elbow)
+	var lower: float = (_seen.elbow as Vector3).distance_to(_seen.hand)
+	view.steer_weapon(_path(["1 near", "10 too_far", "20 too_far", "30 free"]), FPS)
+	for i in 32:
+		await _run(view, STEP * 2)
+		assert_float((_seen.hand as Vector3).distance_to(_seen.grip)).is_equal_approx(fist, 0.005)
+		assert_float((_seen.shoulder as Vector3).distance_to(_seen.elbow)).is_equal_approx(upper, 0.005)
+		assert_float((_seen.elbow as Vector3).distance_to(_seen.hand)).is_equal_approx(lower, 0.005)
+
+
+func test_the_shield_never_sinks_into_the_floor_and_can_stand_on_it() -> void:
+	var stand := _hold(Vector3(0.1, 0.0, 0.5))
+	stand.stands = true
+	var view := _mash({&"low": _hold(Vector3(0.2, -0.6, 0.3)), &"stand": stand})
+	view.steer_weapon(_path(["1 low", "10 low", "20 stand", "40 stand", "41 free"]), FPS)
+	for i in 30:
+		await _run(view, STEP * 2)
+		if i > 0:
+			assert_float(_seen.lowest).is_greater(-0.01)
+	assert_float(_seen.lowest).is_equal_approx(0.0, 0.02)
+
+
+func test_the_left_hand_comes_to_the_shield() -> void:
+	var hold := _hold(Vector3(0.1, -0.1, 0.35))
+	hold.left_hand = true
+	hold.left_at = Vector2(-0.2, 0.1)
+	var view := _mash({&"both": hold})
+	view.steer_weapon(_path(["1 both", "20 both", "30 free"]), FPS)
+	await _run(view, 0.3)
+	var way: Vector3 = _seen.left_hand - _seen.grip
+	assert_float(way.x).is_between(-0.45, -0.05)  # to her left of the grip
+	assert_float(way.length()).is_less(0.45)
+
+
+func test_a_freeze_holds_the_shield() -> void:
+	var view := _mash({&"a": _hold(Vector3(0.3, -0.3, 0.0), 90.0), &"b": _hold(Vector3(0.1, 0.0, 0.4))})
+	view.steer_weapon(_path(["2 a", "12 b", "30 free"]), FPS)
+	await _run(view, 0.2)
+	view.freeze_body(0.2)
+	await _run(view, STEP * 2)
+	var before: Vector3 = _seen.face
+	await _run(view, STEP * 6)
+	_assert_way(_seen.face, before)
+
+
+func test_it_hangs_in_the_hand_again_afterwards() -> void:
+	var view := _mash({&"bash": _hold(Vector3(0.1, -0.1, 0.35))})
+	await _run(view, 0.05)
+	var hangs: Transform3D = _seen.hangs
+	view.steer_weapon(_path(["2 bash", "8 free"]), FPS)
+	await _run(view, 0.1)
+	assert_bool((_seen.hangs as Transform3D).is_equal_approx(hangs)).is_false()
+	await _run(view, 0.4)
+	assert_bool(_seen.hangs == hangs).is_true()
+	assert_bool(view._steer.is_steering()).is_false()
+	view.steer_weapon(_path(["2 bash", "90 free"]), FPS)
+	await _run(view, 0.1)
+	view.end_body_cues()  # the move broke off
+	await _run(view, view._skin.weapon_holds.leave_seconds + 0.05)
+	assert_bool(_seen.hangs == hangs).is_true()
+	view.steer_weapon(_path(["2 bash", "90 free"]), FPS)
+	await _run(view, 0.1)
+	view.place(Vector3.ZERO, ENEMY)  # a restart
+	assert_bool((view._own_right_holder.get_child(0) as Node3D).transform == hangs).is_true()
+
+
+func test_a_hero_without_holds_is_left_alone() -> void:
+	var view := _hero("saber")
+	assert_bool(view.steer_weapon(_path(["1 bash", "2 free"]), FPS)).is_false()
+	assert_object(view._steer).is_null()
+
+
+func test_steer_lines_that_cannot_be_played_are_told() -> void:
+	for lines: Array in [["1 bash"], ["x bash", "2 free"], ["5 bash", "5 free"], ["1 bash slowly", "2 free"], []]:
+		assert_array(Array(SteerPath.parse(PackedStringArray(lines)).problems)).is_not_empty()
+
+
+func test_every_steer_line_of_mash_names_a_hold_she_has() -> void:
+	var skin: SkinData = load("res://content/skins/mash_default.tres")
+	assert_array(Array(skin.weapon_holds.validate())).is_empty()
+	assert_array(Array(skin.weapon_holds.missing(SteerPath.parse(PackedStringArray(["1 nowhere", "2 free"]))))).has_size(1)

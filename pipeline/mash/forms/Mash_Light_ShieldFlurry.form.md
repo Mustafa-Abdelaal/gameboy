@@ -27,16 +27,16 @@ COLOUR: cold white-blue
 A | -106>-98 | ready  | none   | none         | upright | none   | planted   | ease  | stands with the shield at her right side, left hand hangs loose | Mix_Idle 0.00-0.13
 A | -98>-66  | run    | body   | forward      | bent    | lean   | run       | even  | runs in, the shield close in front of her right shoulder, left hand swings loose | Shared_hsr_maid_FastRun
 A | -66>-48  | pounce | body   | forward      | air     | lean   | off_floor | even  | dives the last metres flat behind the shield, left hand loose by her side | Shared_hsr_maid_FastRun
-A | -48>-22  | gather | R_hand | back         | deep    | lean   | step_R    | build | lands low, the shield goes back beside her right hip, left hand hangs loose | HSR_Saber_LowReady 0.00-0.18
-A | -22>-4   | wait   | R_hand | none         | deep    | lean   | planted   | drift | coiled behind the shield, eyes on the enemy, left hand hangs loose | HSR_Saber_LowReady 0.18-0.28
-A | -4>2     | strike | R_hand | forward      | deep    | deep   | step_R    | burst | first blow: pushes the shield flat into the chest, left hand loose behind her | ual2/Shield_Dash 0.05-0.15
+A | -48>-22  | gather | R_hand | back         | deep    | lean   | step_R    | build | lands low, the shield goes back beside her right hip, left hand hangs loose | custom/HeavySlash 0.45-0.53
+A | -22>-4   | wait   | R_hand | none         | deep    | lean   | planted   | drift | coiled behind the shield, eyes on the enemy, left hand hangs loose | custom/HeavySlash 0.53-0.65
+A | -4>2     | strike | body | forward      | deep    | deep   | step_R    | burst | first blow: pushes the shield flat into the chest, left hand loose behind her | ual2/Shield_Dash 0.05-0.15
 A | 2>22   | gather | R_hand | right | deep | lean | planted | build | the shield rolls over like a wheel to her right side, she stays low, left hand hangs loose | ual2/Sword_Dash 0.02-0.12
 A | 22>26  | strike | R_hand | left | deep | lean | planted | burst | second blow: the rim swings across from her right to her left, left hand hangs loose | ual2/Sword_Dash 0.12-0.18
 A | 26>46   | gather | R_hand | down_forward | deep | lean | planted | build | the shield sinks beside her left knee, eyes on the enemy, left hand hangs loose | ual2/Sword_Dash 0.18-0.35
 A | 46>50  | strike | R_hand | up_forward | deep | lean | planted | burst | third blow: the rim comes up from below under the chest, left hand hangs loose | ual2/Sword_Dash 0.35-0.42
 A | 50>70   | gather | R_hand | up | bent | slight | planted | build | the shield is over her head now, body stretched, left hand rests on its rim | ual2/OverhandThrow 0.10-0.38
 A | 70>74  | strike | R_hand | down_forward | deep | lean | planted | burst | fourth blow: she drops with all her weight, the shield comes down on the enemy and its lower edge hits the floor, left hand rests on its rim | ual2/OverhandThrow 0.38-0.45
-A | 74>90  | hold   | none   | none | deep | slight | planted | drift | braced behind the standing shield, looks over its edge straight at the enemy, left hand rests on its rim | stock/Stock_Sword_And_Shield_Block_Idle 0.00-0.27
+A | 74>90  | hold   | none   | none | deep | slight | step_L  | drift | braced behind the standing shield, looks over its edge straight at the enemy, left hand rests on its rim | stock/Stock_Sword_And_Shield_Block_Idle 0.00-0.27
 A | 90>94 | vanish | body   | back | upright | none | hidden | even | not seen |
 A | 94>100 | ready  | none   | none | upright | none | planted | ease | stands in her place, shield at her right side, left hand hangs loose | Mix_Idle 0.10-0.20
 E | -106>-42 | stand  | in its idle
@@ -47,7 +47,7 @@ E | 24>48    | jolt   | the upper body is knocked round to one side
 E | 48>72    | jolt   | chin and chest go up
 E | 72>88    | skid   | pressed down and pushed back on both feet
 E | 88>100   | stand  | catches itself and glares at her
-C | 0 | R_hand | chest | hit | 0.00 | L1 | 4 | short white-blue flash, straight ahead | hit_light, dull metal
+C | 0 | body | chest | hit | 0.00 | L1 | 4 | short white-blue flash, straight ahead | hit_light, dull metal
 C | 24 | R_hand | shoulder | hit | 0.00 | L1 | 4 | flat flash, sideways | hit_light, a little higher
 C | 48 | R_hand | chest | hit | 0.00 | L1 | 4 | small flash, upward | hit_light, higher again
 C | 72 | R_hand | chest | hit | 0.00 | L2 | 8 | wide white-blue flash and dust from the floor | hit_shield, the deepest one
@@ -56,10 +56,10 @@ G | -98 | 0.0 | 11.5 | 0.0 | 0.0
 G | -66 | 5.0 | 11.5 | 0.0 | 0.0
 G | -48 | 9.9 | 11.5 | 0.0 | 0.0
 G | -4 | 9.9 | 11.5 | 0.0 | 0.0
-G | 0 | 10.6 | 11.5 | 0.0 | 0.0
-G | 72 | 10.6 | 11.5 | 0.0 | 0.0
-G | 88 | 10.6 | 11.9 | 0.0 | 0.0
-G | 90 | 10.6 | 11.9 | 0.0 | 0.0
+G | 0 | 10.4 | 11.5 | 0.0 | 0.0
+G | 72 | 10.4 | 11.5 | 0.0 | 0.0
+G | 88 | 10.4 | 11.9 | 0.0 | 0.0
+G | 90 | 10.4 | 11.9 | 0.0 | 0.0
 G | 94 | 0.0 | 11.8 | 0.0 | 0.0
 G | 100 | 0.0 | 11.5 | 0.0 | 0.0
 F | -106>100 | focused | target | level, chin a little down
@@ -85,4 +85,16 @@ N | 72 | hit_shield | fourth hit
 N | 76 | status_apply | the taunt glow
 D | -98>-48 | hair and coat tails | trails behind the run
 D | 0>90 | hair and coat tails | one swing with each blow
+D | -104>-94 | shield | carry
+D | -54>-36 | shield | coil
+D | -8>-4 | shield | swing in
+D | -4>0 | shield | bash linear
+D | 3>14 | shield | wheel_back
+D | 16>20 | shield | wheel_swing in
+D | 20>24 | shield | wheel_hit linear
+D | 27>40 | shield | low
+D | 44>48 | shield | rise in
+D | 51>66 | shield | overhead
+D | 68>72 | shield | planted in
+D | 90>92 | shield | free cut
 ```

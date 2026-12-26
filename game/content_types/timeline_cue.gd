@@ -16,7 +16,7 @@ enum Scope {
 const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off", &"tell",
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip", &"fx_schedule",
 		&"path", &"speed", &"hide", &"show", &"react", &"finisher",
-		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up", &"look", &"jolt", &"wear", &"blade", &"companion"]
+		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up", &"look", &"jolt", &"wear", &"blade", &"steer", &"companion"]
 
 ## The kinds that make up an ultimate's opening. They need no target, and only the opening of a timeline
 ## with `hits_in_turn` plays them.
@@ -40,7 +40,7 @@ const LOOK_AT_CAMERA: StringName = &"camera"
 const COMPANION: StringName = &"companion"
 
 ## The kinds that act on one body, chosen by `who`.
-const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show", &"gust", &"look", &"wear", &"blade"]
+const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show", &"gust", &"look", &"wear", &"blade", &"steer"]
 
 ## What a wear cue can put on a fighter for a moment (WornLook).
 const WORN: Array[StringName] = [&"soot", &"crooked_hat"]
@@ -105,13 +105,14 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 @export var place: Place = Place.TARGET
 ## Vfx: the effect style's own camera shake plays with it. For a timeline without a `shake` cue.
 @export var own_shake: bool
-## Path, hide, show, gust, look, wear, blade: whose body.
+## Path, hide, show, gust, look, wear, blade, steer: whose body.
 @export var who: Who = Who.TARGET
 ## Path: the points, one line each, see BodyPath, e.g. "6 up 1.1 away 0.4 rise" and last "40 home". An attacker's path may
 ## begin with "for 11.5", the distance it was planned for; the battle then fits it to the real distance.
 ## Prop: what the thing does, one line each, see PropPath, e.g. "-11.5 appear R_hand 0.03 0.12". Its frames count from the hit.
 ## Set: its states, one line each, see SetPath, e.g. "-71>-50 unfold". Its frames count from the hit too.
 ## Camera_move: when the move's marked moments happen, in frames after this cue, e.g. "release 14", "hit 21", see CameraMove.timed.
+## Steer: where the big weapon in the right hand is held, one line each, see SteerPath, e.g. "52 bash in" and last "70 free".
 ## Light, dim, wear: how many frames it takes to come, stays and takes to go: "in 1", "hold 3", "out 12", see StageCueConfig.times_of.
 @export var path: PackedStringArray
 ## Blade: how many frames the making or breaking takes (0 = the look's own time). Speed, gust, look, jolt, impact (the black and white drawing on a normal move's main hit): how many frames it lasts.
