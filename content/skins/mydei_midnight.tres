@@ -20,8 +20,8 @@ script = ExtResource("recolour")
 parts = Array[ExtResource("part")]([SubResource("body")])
 
 [resource]
-portrait = ExtResource("look_icon")
 script = ExtResource("script")
+portrait = ExtResource("look_icon")
 id = &"mydei_midnight"
 display_name = "Mydei (Midnight)"
 base = ExtResource("base")

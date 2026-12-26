@@ -8,8 +8,8 @@
 [ext_resource type="Texture2D" path="res://assets/icons/skins/mash_gauntlets.png" id="look_icon"]
 
 [resource]
-portrait = ExtResource("look_icon")
 script = ExtResource("script")
+portrait = ExtResource("look_icon")
 id = &"mash_gauntlets"
 display_name = "Mash (Gauntlets)"
 base = ExtResource("base")

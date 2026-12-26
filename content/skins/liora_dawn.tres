@@ -7,8 +7,8 @@
 [ext_resource type="Texture2D" path="res://assets/icons/skins/liora_dawn.png" id="look_icon"]
 
 [resource]
-portrait = ExtResource("look_icon")
 script = ExtResource("1_eb3q4")
+portrait = ExtResource("look_icon")
 id = &"liora_dawn"
 display_name = "Liora (Dawn)"
 placeholder_color = Color(0.95, 0.8, 0.55, 1)
