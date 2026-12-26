@@ -13,7 +13,8 @@ Words used here:
 
 Every menu screen was drawn without opening a window, from main at commit `4c95a315` with a fresh save, and looked at.
 The pause, results, reward and run pictures were reached by forcing those states, so ignore the camera and numbers in them.
-`23_run_item_shop.png` came out as the map screen: the item shop was not checked.
+`23_run_item_shop.png` came out as the map screen: the item shop was not checked. A 1280x720 picture of team select was
+queued but never got a turn; the canvas is only scaled at that size, so the 1920x1080 pictures should match it.
 The pictures are in `F:\Projects\gameboy\reports\ui_audit\menus\`. Keyboard and gamepad were checked by reading the
 focus and the input table from the running game, not with a real gamepad. Sound and feel were judged from the code.
 
