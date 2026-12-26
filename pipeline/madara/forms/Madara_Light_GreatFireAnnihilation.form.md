@@ -8,7 +8,7 @@ Changed from the design, by the owner's rule that a light attack hits 2 to 5 tim
 - One hand makes the sign and then stays there; the war fan hangs still in the other. No two-hand signs.
 - The camera shows him from the front, then the whole arena, then goes home. No slow pan, and no last shot of the burning ground.
 - He ends straight back in idle: no closing smirk (and his model has no face shapes yet, so eyes and mouth do not move).
-- Voice lines "Burn." and "Katon: Gouka Mekkyaku!" get no `N` row until they are recorded. There is no music swell yet.
+- One voice line, the name of the technique in Japanese ("Katon: Gouka Mekkyaku"). The planned "Burn." is left out: there is no room for both. There is no music swell yet.
 
 The number of hits also stands in `content/moves/madara_light.tres`: it needs 3 hits, aimed at all enemies.
 
@@ -73,6 +73,7 @@ M | -100>-40 | face    | cut    | still  | from the front, waist to head: his ey
 M | -40>84 | neutral | return | smooth | battle view
 W | -70>-6 | fire glow | weak, around his hand and face
 W | -6>60 | fire light | on the floor and the bodies, strong on the last burst
+N | -100 | madara_vo_light | the name of the fire technique, spoken through the sign and into the first burst
 N | -2  | fr_cast_sweep | the roar of the first burst
 N | 44  | fr_hit_fall | the big burst
 D | -40>0  | hair and coat | lift
