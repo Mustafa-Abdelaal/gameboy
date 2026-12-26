@@ -8,6 +8,7 @@
    and each triangle gets its own square of a new picture, so no two places share paint.
 2. Mouth: the closed mouth is an invisible slit, so smile and frown did not show. A thin line is added along both
    lips; it copies their face shapes, so it follows every expression.
+The hair and the tan are also made a little deeper, so they stay auburn and tan in the game's light.
 It also writes each bone as position and turn instead of one matrix, so the pipeline can read where the bones are.
 """
 import io, json, struct, sys
@@ -18,6 +19,9 @@ from PIL import Image
 SHADOW = np.array([0.79, 0.72, 0.72])  # shadow tan / lit tan in the 2D pictures
 LIGHT = np.array([1.05, 1.05, 1.04])
 LINE_RGB = (112, 58, 48)
+# Our warm stage light and toon shading lift the download's colours to orange; deeper ones land on auburn and tan.
+HAIR_TONE = np.array([0.74, 0.68, 0.74])
+TAN_TONE = np.array([0.80, 0.79, 0.85])
 SIZE, PAD = 2048, 3
 
 # Folds: x0, y0, x1, y1, half width, strength. Metres, front view (x to his left side is +). Pointed at both ends.
@@ -189,13 +193,23 @@ def paint_clothes(m):
             square[mask] = colour * shade(pos, nor, part == "Pants")
             done += 1
         new_prims.append((p, idx, attr, uv))
-    material = m.material("Uniform_painted", Image.fromarray(np.clip(atlas, 0, 255).astype("uint8")))
+    material = m.material("Uniform_painted", Image.fromarray(np.clip(atlas * TAN_TONE, 0, 255).astype("uint8")))
     for p, idx, attr, uv in new_prims:
         kinds = {"POSITION": "VEC3", "NORMAL": "VEC3", "JOINTS_0": "VEC4", "WEIGHTS_0": "VEC4"}
         p["attributes"] = {k: m.add(attr[k][idx], kind, k == "POSITION") for k, kind in kinds.items()}
         p["attributes"]["TEXCOORD_0"] = m.add(uv, "VEC2")
         p["indices"] = m.add(np.arange(len(idx), dtype="uint32"), "SCALAR")
         p["material"] = material
+
+
+def deepen_hair(m):
+    """Hair and eyebrows share one picture."""
+    mat = next(x for x in m.j["materials"] if x["name"] == "Hair")
+    i = m.j["materials"].index(mat)
+    png = io.BytesIO()
+    Image.fromarray((np.asarray(m.picture(i), float) * HAIR_TONE).astype("uint8")).save(png, "PNG")
+    tex = mat["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+    m.j["images"][m.j["textures"][tex]["source"]]["bufferView"] = m.view(png.getvalue())
 
 
 def plain_bones(m):
@@ -264,6 +278,7 @@ def mouth_line(m):
 if __name__ == "__main__":
     model = Model(Path(sys.argv[1]))
     paint_clothes(model)
+    deepen_hair(model)
     mouth_line(model)
     plain_bones(model)
     model.save(Path(sys.argv[2]))
