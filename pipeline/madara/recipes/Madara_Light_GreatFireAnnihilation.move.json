@@ -1,0 +1,5 @@
+{"parts": [
+  {"clip": "imported/Shared_mydei_idle", "to": 0.4, "blend": 0.2, "weapons": {"gunbai": "right_hand"}},
+  {"clip": "Madara_Light_GreatFireAnnihilation_hand", "legs": "imported/Shared_mydei_idle", "blend": 0.4},
+  {"clip": "imported/Shared_mydei_idle", "to": 0.03, "weapons": {"gunbai": "right_hand"}}
+]}

@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/madara_toon.tres" id="style_toon"]
 [ext_resource type="PackedScene" path="res://assets/weapons/madara_gunbai/madara_gunbai.tscn" id="w_weapon"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/madara_basic.tres" id="tl_basic"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/madara_light.tres" id="tl_light"]
 
 [resource]
 script = ExtResource("script")
@@ -23,7 +24,7 @@ anim_defeat = &"imported/Shared_mydei_defeat"
 skirt_physics = ExtResource("cloth")
 move_anims = {
 &"madara_basic": [&"custom/Madara_Basic_GunbaiStrike"],
-&"madara_light": [&"imported/Shared_mydei_light"],
+&"madara_light": [&"custom/Madara_Light_GreatFireAnnihilation"],
 &"madara_heavy": [&"imported/Shared_mydei_heavy"],
 &"madara_ultimate": [&"imported/Shared_mydei_ultimate"]
 }
@@ -36,8 +37,10 @@ moments = {
 }
 toon_preset = ExtResource("style_toon")
 timelines = {
-&"madara_basic": ExtResource("tl_basic")
+&"madara_basic": ExtResource("tl_basic"),
+&"madara_light": ExtResource("tl_light")
 }
 move_hit_sounds = {
-&"madara_basic": &"hit_heavy"
+&"madara_basic": &"hit_heavy",
+&"madara_light": &"hit_heavy"
 }
