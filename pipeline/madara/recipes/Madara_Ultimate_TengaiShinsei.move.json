@@ -1,0 +1,5 @@
+{"parts": [
+  {"clip": "imported/Shared_mydei_idle", "to": 0.15, "blend": 0.25, "weapons": {"gunbai": "right_hand"}},
+  {"clip": "Madara_Ultimate_TengaiShinsei_hand", "legs": "imported/Shared_mydei_idle", "blend": 0.3},
+  {"clip": "imported/Shared_mydei_idle", "to": 0.1, "weapons": {"gunbai": "right_hand"}}
+]}
