@@ -8,6 +8,7 @@
    and each triangle gets its own square of a new picture, so no two places share paint.
 2. Mouth: the closed mouth is an invisible slit, so smile and frown did not show. A thin line is added along both
    lips; it copies their face shapes, so it follows every expression.
+It also writes each bone as position and turn instead of one matrix, so the pipeline can read where the bones are.
 """
 import io, json, struct, sys
 from pathlib import Path
@@ -197,6 +198,25 @@ def paint_clothes(m):
         p["material"] = material
 
 
+def plain_bones(m):
+    """The converter stores each bone as one 4x4 matrix; the pipeline's bone checks read position and turn apart."""
+    for node in m.j["nodes"]:
+        if "matrix" not in node:
+            continue
+        g = np.array(node.pop("matrix"), float).reshape(4, 4).T
+        u, _, vt = np.linalg.svd(g[:3, :3])
+        r = u @ vt
+        q = np.array([np.sqrt(max(0.0, 1 + r[0, 0] - r[1, 1] - r[2, 2])), np.sqrt(max(0.0, 1 - r[0, 0] + r[1, 1] - r[2, 2])),
+                      np.sqrt(max(0.0, 1 - r[0, 0] - r[1, 1] + r[2, 2])), np.sqrt(max(0.0, 1 + r[0, 0] + r[1, 1] + r[2, 2]))]) / 2
+        big = int(q.argmax())  # the other three follow from the largest one, which keeps the signs right
+        with np.errstate(divide="ignore", invalid="ignore"):  # only the row picked by `big` is used
+            x, y, z, w = {0: (q[0], (r[0, 1] + r[1, 0]) / 4 / q[0], (r[0, 2] + r[2, 0]) / 4 / q[0], (r[2, 1] - r[1, 2]) / 4 / q[0]),
+                          1: ((r[0, 1] + r[1, 0]) / 4 / q[1], q[1], (r[1, 2] + r[2, 1]) / 4 / q[1], (r[0, 2] - r[2, 0]) / 4 / q[1]),
+                          2: ((r[0, 2] + r[2, 0]) / 4 / q[2], (r[1, 2] + r[2, 1]) / 4 / q[2], q[2], (r[1, 0] - r[0, 1]) / 4 / q[2]),
+                          3: ((r[2, 1] - r[1, 2]) / 4 / q[3], (r[0, 2] - r[2, 0]) / 4 / q[3], (r[1, 0] - r[0, 1]) / 4 / q[3], q[3])}[big]
+        node["translation"], node["rotation"] = g[:3, 3].tolist(), [float(x), float(y), float(z), float(w)]
+
+
 def mouth_line(m):
     face = next(x for x in m.j["meshes"] if x["name"] == "Face")
     names = [x["name"] for x in m.j["materials"]]
@@ -245,5 +265,6 @@ if __name__ == "__main__":
     model = Model(Path(sys.argv[1]))
     paint_clothes(model)
     mouth_line(model)
+    plain_bones(model)
     model.save(Path(sys.argv[2]))
     print("saved " + sys.argv[2])
