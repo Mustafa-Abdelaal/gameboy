@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/props/madara_susanoo/susanoo_motes.gdshader" id="1_1w5va"]
+
+[resource]
+render_priority = 3
+shader = ExtResource("1_1w5va")
+shader_parameter/floor_y = null
+shader_parameter/full_height = null
+shader_parameter/mote_color = null
+shader_parameter/glow = null
+shader_parameter/size = null
+shader_parameter/rise = null

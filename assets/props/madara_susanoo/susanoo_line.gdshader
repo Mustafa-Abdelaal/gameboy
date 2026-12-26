@@ -6,7 +6,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, ambient
 uniform vec3 core_color : source_color = vec3(0.66, 0.90, 1.0);
 uniform vec3 soft_color : source_color = vec3(0.25, 0.50, 1.0);
 uniform float glow = 1.4;
-uniform float core_width : hint_range(0.01, 0.9) = 0.227;
+uniform float core_width : hint_range(0.01, 0.9) = 0.179;
 uniform float soft : hint_range(0.0, 1.0) = 0.38;
 uniform float pull = 0.10;
 

@@ -119,7 +119,7 @@ def heroic(points):
         far = np.linalg.norm(p - near, axis=1)
         pick = far < best
         best[pick], foot[pick], along[pick] = far[pick], near[pick], (i + t)[pick]
-    thick = np.interp(along, [0.0, 0.3, 0.75, 1.0, 1.3, 1.85, 2.0], [1.16, 1.34, 1.30, 1.20, 1.36, 1.22, 1.0])
+    thick = np.interp(along, [0.0, 0.3, 0.75, 1.0, 1.3, 1.85, 2.0], [1.24, 1.56, 1.50, 1.32, 1.52, 1.30, 1.0])
     blend = arm * step(0.0, 0.12, along)
     out = foot + (p - foot) * thick[:, None]
     hand = along >= 1.97
@@ -376,8 +376,8 @@ def smooth_min(a, b, k):
 # ------------------------------------------------------------------ the head: a smooth mask on both sides
 
 # the middle line of the hair, head numbers (metres from the chin): the point leans back and a little to the side
-HAIR = [((0.0, 0.0, 1.55), 1.20), ((0.0, 0.0, 2.35), 1.24), ((0.03, 0.26, 3.10), 1.06), ((0.10, 0.86, 3.88), 0.76),
-        ((0.20, 1.66, 4.62), 0.42), ((0.32, 2.55, 5.30), 0.09)]
+HAIR = [((0.0, 0.0, 1.55), 1.18), ((0.0, 0.0, 2.35), 1.20), ((0.02, 0.12, 3.15), 1.02), ((0.07, 0.42, 4.00), 0.74),
+        ((0.15, 0.90, 4.85), 0.40), ((0.25, 1.50, 5.65), 0.07)]
 
 
 def cone(x, y, z, a, b, ra, rb, flat=1.0):
@@ -416,11 +416,9 @@ def head_field(field):
     face = smooth_min(face, ball(ax, g, z, (0.60, 1.04, 1.12), (0.24, 0.24, 0.26)), 0.25)                   # cheekbone
     socket = ball(ax, g, z, (0.41, 1.54, 1.56), (0.30, 0.24, 0.15))
     face = -smooth_min(-face, socket, 0.10)
-    nose = cone(x, g, z, (0, 1.36, 1.86), (0, 1.98, 0.90), 0.09, 0.13, 0.80)
-    nose = smooth_min(nose, ball(ax, g, z, (0.12, 1.66, 0.88), (0.11, 0.17, 0.09)), 0.08)
+    nose = cone(x, g, z, (0, 1.36, 1.86), (0, 1.80, 0.92), 0.08, 0.09, 0.80)
+    nose = smooth_min(nose, cone(x, g, z, (0, 1.10, 0.98), (0, 1.70, 0.95), 0.15, 0.10), 0.10)
     face = smooth_min(face, nose, 0.10)
-    face = smooth_min(face, cone(ax, g, z, (0.0, 1.46, 0.58), (0.38, 1.24, 0.60), 0.07, 0.04), 0.07)     # lips
-    face = smooth_min(face, cone(ax, g, z, (0.0, 1.45, 0.45), (0.32, 1.26, 0.48), 0.07, 0.04), 0.06)
     whole = np.minimum(smooth_min(head, face, 0.10), BAND).astype(np.float32)
     field.values[block] = smooth_min(field.values[block], whole, 0.35)
 
@@ -455,6 +453,10 @@ def build_skin(rig, joints, base_points, base_tris, warped):
         turned = np.array([m @ Vector(p) for p in arm[0]])
         tris = arm[1] if side == "L" else arm[1][:, ::-1]
         field.add_mesh(turned, tris, 0.40)
+    # a bull neck: one slope from the back of the head to the shoulders
+    block, (x, y, z) = field.part((-4.6, -1.6, 3.6), (4.6, 2.8, 8.2))
+    slope = smooth_min(cone(np.abs(x), y, z, (0.0, 0.40, 6.15), (2.9, 0.35, 5.45), 1.12, 0.80), BAND, 0.05)
+    field.values[block] = smooth_min(field.values[block], np.minimum(slope, BAND).astype(np.float32), 0.42)
     head_field(field)
     points, quads = field.skin()
     return points, quads
@@ -634,7 +636,7 @@ def decimated(points, faces, count):
     return coords(out), triangles(out)
 
 
-def relax(points, quads, rounds, keep_size=True):
+def relax(points, quads, rounds, keep_size=True, where=None):
     """Takes the little steps of the voxels out of the skin (Taubin: no shrinking)."""
     edges = np.unique(np.sort(np.concatenate([quads[:, [i, (i + 1) % 4]] for i in range(4)]), axis=1), axis=0)
     a, b = edges[:, 0], edges[:, 1]
@@ -643,7 +645,7 @@ def relax(points, quads, rounds, keep_size=True):
     for r in range(rounds):
         for k in ((0.5, -0.52) if keep_size else (0.5,)):
             total = np.stack([np.bincount(a, p[b, c], len(p)) + np.bincount(b, p[a, c], len(p)) for c in range(3)], axis=1)
-            p = p + k * (total / np.maximum(count, 1) - p)
+            p = p + k * (total / np.maximum(count, 1) - p) * (1.0 if where is None else where[:, None])
     return p, edges
 
 
@@ -693,15 +695,16 @@ ARM_LINES = [
 # head numbers (metres from the chin): x, height. On both faces.
 FACE = [
     ([(1.00, 1.70), (0.93, 1.20), (0.78, 0.72), (0.52, 0.30), (0.26, 0.05)], 1.0),               # edge of the mask
-    ([(0.11, 1.70), (0.10, 1.40), (0.10, 1.10), (0.20, 0.92), (0.14, 0.80), (0.0, 0.77)], 0.9),  # long nose
-    ([(0.0, 0.520), (0.22, 0.515), (0.42, 0.530), (0.54, 0.640)], 1.1),                          # wide thin mouth
-    ([(0.0, 0.30), (0.12, 0.31)], 0.7),
+    ([(0.12, 1.64), (0.10, 1.40), (0.10, 1.12), (0.13, 0.94), (0.0, 0.86)], 0.9),  # long nose
+    ([(0.0, 0.560), (0.22, 0.555), (0.42, 0.530), (0.56, 0.440)], 1.0),                          # a plain grim mouth
+    ([(0.0, 0.350), (0.16, 0.355), (0.28, 0.380)], 0.7),
+    ([(0.0, 1.76), (0.09, 1.74), (0.17, 1.66)], 0.9),                                            # brow over the nose
     ([(0.52, 1.24), (0.55, 1.00), (0.50, 0.82)], 0.6),
 ]
 NECK_LINES = [([(0.62, 0.20), (0.46, -0.25), (0.22, -0.72), (0.08, -1.10)], 1.0), ([(0.92, 0.45), (0.80, -0.10), (0.60, -0.66)], 0.9),
               ([(1.02, 0.10), (1.02, -0.35), (1.25, -0.75)], 0.8)]
-LINE = 0.052          # half of a line's bright middle, metres
-GLOW = 3.4            # the soft light beside it reaches this many times further
+LINE = 0.034          # half of a line's bright middle, metres
+GLOW = 4.6            # the soft light beside it reaches this many times further
 
 
 class Surface:
@@ -878,7 +881,7 @@ def draw_lines(surface, joints, base_points, base_tris, warped):
             path = []
             for k in range(25):
                 r = k / 24 * math.tau
-                x, z = eye_shape(r, 1.45)
+                x, z = eye_shape(r, 1.30)
                 at = surface.cast(CHIN + Vector((side * x, face * 4.0, z)), Vector((0, -face, 0)), 8.0)
                 if at is not None:
                     path.append(at)
@@ -886,11 +889,11 @@ def draw_lines(surface, joints, base_points, base_tris, warped):
     # strands of hair from the brow, the temples and the neck up to the one tip
     spine = curve([p for p, _ in HAIR], 0.12)
     tip = Vector(HAIR[-1][0])
-    starts = [(-84, 2.12), (-58, 2.04), (-34, 1.70), (-14, -0.45), (6, -0.70), (24, 0.10), (44, 1.75), (66, 2.06)]
+    starts = [(-86, 1.80), (-70, 1.84), (-52, 1.80), (-34, 1.62), (-17, -0.45), (0, -0.70), (17, -0.45), (34, 1.62), (52, 1.80), (70, 1.84)]
     for half in (0, 180):
         for angle, low in starts:
-            angle = angle + half + random.uniform(-4, 4)
-            high = random.uniform(3.9, 5.0)
+            angle = angle + half + random.uniform(-2.5, 2.5)
+            high = random.uniform(4.9, 5.45)
             path = []
             for k in range(41):
                 z = low + (high - low) * k / 40
@@ -899,7 +902,7 @@ def draw_lines(surface, joints, base_points, base_tris, warped):
                     if a.z <= z <= b.z:
                         centre = a.lerp(b, (z - a.z) / max(b.z - a.z, 1e-6))
                         break
-                r = math.radians(angle + 5 * math.sin(k * 0.21 + angle))
+                r = math.radians(angle + 2.0 * math.sin(k * 0.12 + angle))
                 out = Vector((math.cos(r), math.sin(r), 0))
                 at = surface.cast(CHIN + centre + out * 3.0, -out, 3.0)
                 if at is not None:
@@ -915,9 +918,9 @@ def curve_flat(points, step_size):
 
 def eye_shape(r, grow=1.0):
     """The outline of an eye: x and height in head numbers, slanting down to the nose."""
-    x = 0.215 * math.cos(r) * grow
-    z = 0.092 * math.sin(r) * (1.0 + 0.35 * math.sin(r)) * grow
-    return 0.40 + x, 1.54 + z + 0.14 * x
+    x = 0.285 * math.cos(r) * grow
+    z = 0.145 * math.sin(r) * (1.0 + 0.35 * math.sin(r)) * grow
+    return 0.43 + x, 1.54 + z + 0.30 * x
 
 
 # ------------------------------------------------------------------ eyes, ribs, torn edges, blade
@@ -933,7 +936,7 @@ def make_eyes(surface):
                 for k in range(20 if ring else 1):
                     x, z = eye_shape(k / 20 * math.tau, ring)
                     if not ring:
-                        x, z = 0.40, 1.54
+                        x, z = 0.43, 1.54
                     at = surface.cast(CHIN + Vector((side * x, face * 4.0, z)), Vector((0, -face, 0)), 8.0)
                     at = at or CHIN + Vector((side * x, face * 1.2, z))
                     points.append(at + Vector((0, face * (0.05 + 0.05 * (1 - ring)), 0)))
@@ -972,7 +975,7 @@ def tube(path, radii, sides=10, ring=False):
     return points, faces
 
 
-def make_ribs():
+def make_ribs(surface):
     """The pale cage in the chest: five drooping hoops on a thick spine."""
     points, faces, birth = [], [], []
 
@@ -983,12 +986,12 @@ def make_ribs():
         birth.extend(when)
     spine_y = 0.78
     path = [Vector((0, spine_y + 0.10 * math.sin(k / 24 * math.pi), -0.5 + 6.75 * k / 24)) for k in range(25)]
-    radii = [0.21 + 0.03 * math.cos(k * 2.1) for k in range(25)]
-    for k, r in ((24, 0.10), (23, 0.24), (22, 0.29), (21, 0.24)):
+    radii = [0.27 + 0.03 * math.cos(k * 2.1) for k in range(25)]
+    for k, r in ((24, 0.14), (23, 0.31), (22, 0.36), (21, 0.29)):
         radii[k] = r
     p, f = tube(path, radii, 12)
     add(p, f, [0.02 + 0.12 * min(1.0, max(0.0, v.z / 6.3)) for v in p])
-    hoops = [(5.75, 1.55, 0.95), (4.75, 1.95, 1.15), (3.70, 2.0, 1.18), (2.65, 1.78, 1.05), (1.70, 1.42, 0.88)]
+    hoops = [(5.55, 1.75, 0.92), (4.50, 2.10, 1.10), (3.45, 2.12, 1.12), (2.40, 1.95, 1.00), (1.35, 1.65, 0.86)]
     for i, (z, wide, deep) in enumerate(hoops):
         path = []
         for k in range(48):
@@ -997,9 +1000,15 @@ def make_ribs():
             x = wide * math.sin(r) * (1.0 + 0.10 * math.cos(r))
             y = spine_y - deep * (1.0 + math.cos(r))
             # from the spine it climbs a little, then droops to the front
-            zz = z - 1.05 * (1 - back) ** 1.3 + 0.18 * math.sin(back * math.pi)
-            path.append(Vector((x, y, zz)))
-        p, f = tube(path, [0.185] * 48, 10, True)
+            zz = z - 2.15 * (1 - back) ** 0.85
+            # never out through the skin
+            centre = Vector((0, 0.1, zz))
+            out = Vector((x, y, zz)) - centre
+            room = surface.cast(centre, out.normalized()) if out.length > 0.01 else None
+            if room is not None:
+                out *= min(1.0, max(0.2, (room - centre).length - 0.42) / out.length)
+            path.append(centre + out)
+        p, f = tube(path, [0.26] * 48, 12, True)
         add(p, f, [0.08 + 0.035 * i + 0.14 * (abs(v.y - spine_y) / (2 * deep)) for v in p])
     return np.array(points), faces, np.array(birth)
 
@@ -1054,15 +1063,15 @@ def make_torn(surface, joints):
             t = max(0.0, min(1.0, (p - s).dot(e - s) / (e - s).length_squared))
             return s.lerp(e, t)
         # sleeves of flame along the forearm, on every side, leaning up the arm
-        for k, (angle, tall, start, stop) in enumerate(((10, 1.05, 0.02, 0.98), (100, 0.95, 0.10, 0.92), (190, 1.0, 0.0, 0.95), (280, 1.15, 0.05, 1.0))):
+        for k, (angle, tall, start, stop) in enumerate(((10, 1.9, -0.02, 1.0), (100, 1.3, 0.10, 0.96), (190, 1.75, 0.0, 1.0), (280, 1.5, 0.05, 1.0))):
             r = math.radians(angle)
             out = u * math.cos(r) + w * math.sin(r)
             line = [b.lerp(c, start + (stop - start) * i / 6) + out * 0.8 for i in range(7)]
-            strip(*along(line, on_axis, -d * 0.55), tall, random.random())
+            strip(*along(line, on_axis, d * 0.75), tall, random.random())
         # upper arm: two short ones
         d2 = (b - a).normalized()
         out = (Vector((side, 0, 0.6)) - d2 * d2.dot(Vector((side, 0, 0.6)))).normalized()
-        for turn, tall in ((0, 0.62), (75, 0.5)):
+        for turn, tall in ((0, 0.85), (75, 0.6)):
             o = Quaternion(d2, math.radians(turn)) @ out
             line = [a.lerp(b, 0.02 + 0.80 * i / 5) + o * 0.9 for i in range(6)]
             strip(*along(line, lambda p: on_axis(p, a, b), -d2 * 0.5), tall, random.random())
@@ -1107,13 +1116,13 @@ def make_blade():
     N, M = 44, 9
     for i in range(N + 1):
         t = i / N
-        z = -0.55 + (BLADE_LONG + 0.55) * t
+        z = -1.7 + (BLADE_LONG + 1.7) * t
         bend = -1.65 * t ** 2.1 + 0.55 * math.sin(math.pi * min(t * 1.2, 1.0))
-        if t < 0.13:
-            wide = 0.16 + 0.05 * math.sin(t / 0.13 * math.pi)       # the grip
+        if t < 0.24:
+            wide = 0.21 + 0.03 * math.sin(t / 0.24 * math.pi)       # the grip
         else:
-            s = (t - 0.13) / 0.87
-            wide = 0.16 + 0.78 * math.sin(math.pi * s ** 0.72) ** 0.9 * (1 - 0.35 * s) if s < 1 else 0.0
+            s = (t - 0.24) / 0.76
+            wide = 0.21 + 0.80 * math.sin(math.pi * s ** 0.72) ** 0.9 * (1 - 0.35 * s) if s < 1 else 0.0
             wide = max(wide, 0.0) * (1 - s ** 9)
         slope = (-1.65 * 2.1 * max(t, 1e-3) ** 1.1) / BLADE_LONG
         side = Vector((0, 1, -slope)).normalized()
@@ -1129,6 +1138,22 @@ def make_blade():
             faces.append((a, a + 2 * M, b + 2 * M, b))
     faces.append(tuple(range(2 * M)))
     faces.append(tuple((N * 2 * M + k) for k in range(2 * M))[::-1])
+    # the burst round the fist: one flat round sheet (COLOR.b = 1); the shader turns it to the camera and tears its rim
+    base = len(points)
+    centre = Vector((0, 0.16, 0.75))
+    points.append(centre)
+    colors.append((0.0, 0.15, 1))
+    for ring in range(1, 5):
+        for k in range(28):
+            r = k / 28 * math.tau
+            points.append(centre + Vector((0, math.cos(r), math.sin(r))) * 2.1 * ring / 4)
+            colors.append((ring / 4, 0.15, 1))
+    for k in range(28):
+        n = (k + 1) % 28
+        faces.append((base, base + 1 + k, base + 1 + n))
+        for ring in range(3):
+            a = base + 1 + ring * 28
+            faces.append((a + k, a + 28 + k, a + 28 + n, a + n))
     return np.array(points), faces, np.array(colors)
 
 
@@ -1326,6 +1351,8 @@ def clay(rig, objects, joints):
     objects["Torn"].hide_render = False
     shot("c_ready_front", (0, 0, 7), 0.35, 20)
     shot("c_ready_back", (0, 0, 7), math.pi + 0.5, 20)
+    shot("c_fist", tuple(rig.pose.bones["FrontR_Hand"].matrix.translation), -0.5, 5)
+    shot("c_armpit", (3.6, 0.6, 5.2), math.pi - 0.4, 7)
     pose_sign(rig)
     for _, blade in fists:
         blade.hide_render = True
@@ -1348,6 +1375,11 @@ def main():
 
     raw, quads = build_skin(rig, joints, base_points, base_tris, warped)
     raw, _ = relax(raw, quads, 6)
+
+    def near_shoulders(points, full, none):
+        far = np.min([np.linalg.norm(points - np.array(joints[a]["UpperArm"]), axis=1) for a in ARMS], axis=0)
+        return step(none, full, far)
+    raw, _ = relax(raw, quads, 30, True, near_shoulders(raw, 2.0, 3.0))
     # a small copy of the same body for the automatic weights
     low = base_mesh(1)
     low_points, low_tris = coords(low), triangles(low)
@@ -1362,7 +1394,9 @@ def main():
         points, tris = decimated(source, quads, count)
         names, weights = skin_weights(rig, joints, points, low_big, low_tris, low_points)
         edges = np.unique(np.sort(np.concatenate([tris[:, [i, (i + 1) % 3]] for i in range(3)]), axis=1), axis=0)
-        weights = four_best(smooth_weights(weights, edges, 3))
+        weights = smooth_weights(weights, edges, 3)
+        rounds = {"Body": 45, "Outline": 28, "Halo": 12}[name]
+        weights = four_best(smooth_weights(weights, edges, rounds, near_shoulders(points, 2.2, 3.4)))
         layers[name] = (points, tris, weights, births(points, names, weights, joints))
         print("LAYER", name, len(points), "points", len(tris), "triangles", points.min(0).round(2), points.max(0).round(2))
     objects = {}
@@ -1379,7 +1413,7 @@ def main():
     w = np.zeros((len(p), len(names)))
     w[:, names.index("Head")] = 1
     objects["Eyes"] = make_object("Eyes", p, f, names, w, p, np.full(len(p), 0.66), c, rig)
-    p, f, b = make_ribs()
+    p, f, b = make_ribs(surface)
     w = np.zeros((len(p), len(names)))
     h = p[:, 2]
     w[:, names.index("Hips")] = 1 - step(1.2, 2.4, h)
