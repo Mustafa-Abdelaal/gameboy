@@ -25,27 +25,24 @@ extends Resource
 
 @export_group("Turn rail")
 @export var rail_top: float
-@export var rail_icon_size: float
-@export var rail_current_size: float
+@export var rail_chip_size: Vector2
+@export var rail_current_size: Vector2
 @export var rail_gap: float
-@export var rail_name_width: float
-## Width of one turn-order chip (portrait, name, action value).
-@export var rail_chip_width: float
+@export var rail_face_pad: float
+## Width of the blue or red side strip on a chip's left edge.
+@export var rail_strip_width: float
 ## Heroes show their name and bars on their bottom card only; no floating tag over the 3D model.
 @export var party_tags_visible: bool
 ## Smallest font a long name may shrink to before it gets an ellipsis.
 @export var min_fit_font_size: int
 @export var rail_slide_time: float
 @export var rail_font_size: int
-@export var rail_name_font_size: int
-## The action value at the right end of a chip: its size and the room kept for it.
+@export var rail_letter_font_size: int
+## The action value at the right end of a chip.
 @export var rail_wait_font_size: int
-@export var rail_wait_width: float
-@export var rail_title_font_size: int
 @export var rail_party_color: Color
 @export var rail_enemy_color: Color
 @export var rail_back_alpha: float
-@export var rail_title: String
 
 @export_group("Party cards")
 @export var card_size: Vector2
@@ -165,12 +162,28 @@ extends Resource
 @export var pip_caption: String
 @export var pip_caption_font_size: int
 
-@export_group("Hint line")
-@export var hint_width: float
+@export_group("Key strip")
 @export var hint_font_size: int
 @export var actor_font_size: int
-@export var confirm_font_size: int
-@export var choose_hint: String
+## The key strip: what the keys and the mouse are called there, the words beside them, and the spacing.
+## The number keys (ultimates) and the target keys come from the hotkey lists above.
+@export var cast_hotkey: String
+@export var back_hotkey: String
+@export var cast_mouse: String
+@export var back_mouse: String
+@export var strip_target: String
+@export var strip_cast: String
+@export var strip_release: String
+@export var strip_ultimate: String
+@export var strip_back: String
+@export var strip_cancel: String
+@export var strip_menu: String
+@export var strip_hero: String
+@export var strip_swap: String
+@export var strip_aiming_title: String
+@export var strip_swap_title: String
+@export var strip_gap: float
+@export var strip_item_gap: float
 
 @export_group("Target marks")
 @export var bracket_length: float

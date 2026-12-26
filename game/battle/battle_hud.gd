@@ -1,8 +1,8 @@
 class_name BattleHud
 extends Control
 ## The battle's 2D HUD as a scene (`battle_hud.tscn`): the turn rail (top-left), the hero cards
-## (bottom-left), the actor name, hint, skill points and action buttons (bottom-right), and the
-## target plate and brackets. The layout containers live in the scene; the pieces that depend on
+## (bottom-left), the actor name, skill points, action buttons and key strip (bottom-right), and the
+## target plate (top right) and brackets. The layout containers live in the scene; the pieces that depend on
 ## the content (action buttons, hero cards, the rail, the plate) are generated here from `HudConfig`.
 ##
 ## The HUD never works out gameplay: `battle.gd` hands it what to show and listens to its signals.
@@ -11,7 +11,6 @@ extends Control
 
 signal action_pressed(kind: MoveData.Kind)
 signal swap_pressed
-signal confirm_pressed
 signal card_pressed(unit: Combatant)
 
 const ACTION_KINDS := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY, MoveData.Kind.SIGNATURE]
@@ -27,6 +26,9 @@ var _marks: TargetMarks
 var _cards: Dictionary = {}  # unit key -> HeroCard
 var _bar_actor: Combatant  # whose actions the bar shows (it pops in when this changes)
 var _bar_tween: Tween
+var _strip_title: Label
+var _strip: PanelContainer
+var _strip_items: HBoxContainer
 var _slide_tween: Tween
 var _slide_time := 0.0
 
@@ -35,8 +37,6 @@ var _slide_time := 0.0
 @onready var _hero_cards_box: HBoxContainer = %HeroCards
 @onready var _column: VBoxContainer = %ActionColumn
 @onready var _actor_label: Label = %ActorLabel
-@onready var _hint_label: Label = %HintLabel
-@onready var _confirm_button: Button = %ConfirmButton
 @onready var _pip_caption: Label = %PipCaption
 @onready var _action_row: HBoxContainer = %ActionRow
 
@@ -62,11 +62,6 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_column.offset_right = -margin
 	_column.offset_bottom = -margin
 	_style_label(_actor_label, hud.actor_font_size)
-	_style_label(_hint_label, hud.hint_font_size, hud.dim_text_color)
-	_hint_label.custom_minimum_size.x = hud.hint_width
-	_hint_label.get_parent().add_theme_constant_override("separation", int(hud.action_gap))
-	_confirm_button.add_theme_font_size_override("font_size", maxi(hud.confirm_font_size, hud.min_font_size))
-	_confirm_button.pressed.connect(confirm_pressed.emit)
 	var pip_row := _pip_caption.get_parent()
 	pip_row.add_theme_constant_override("separation", int(hud.action_gap))
 	_pip_caption.text = hud.pip_caption
@@ -75,6 +70,7 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_pips.setup(hud)
 	pip_row.add_child(_pips)
 	_action_row.add_theme_constant_override("separation", int(hud.action_gap))
+	_action_row.alignment = BoxContainer.ALIGNMENT_END  # the key strip can be wider than the buttons
 	var glyphs := [ActionButton.Glyph.BASIC, ActionButton.Glyph.LIGHT, ActionButton.Glyph.HEAVY, ActionButton.Glyph.SIGNATURE]
 	for i in glyphs.size():
 		var button := ActionButton.new()
@@ -89,6 +85,7 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_swap_button.pressed.connect(swap_pressed.emit)
 	_action_row.add_child(_swap_button)
 	_swap_button.owner = self
+	_build_strip()
 
 	_plate = TargetPlate.new()
 	_plate.setup(hud, config)
@@ -98,6 +95,37 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	add_child(_marks)
 	UiTheme.apply(self, false)
 	theme = HudKit.theme_for(hud)  # the battle look (Saira, cut-corner panels) over the shared menu theme
+
+
+## The key strip under the action buttons: an optional line saying what is being picked, then the keys.
+func _build_strip() -> void:
+	_strip_title = HudKit.label(_hud, "", _hud.hint_font_size, _hud.card_active_color)
+	_strip_title.name = "StripTitle"
+	_strip_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_column.add_child(_strip_title)
+	_strip = PanelContainer.new()
+	_strip.name = "KeyStrip"
+	_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_strip.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_strip.add_theme_stylebox_override("panel", HudKit.panel_style(_hud, _hud.panel_color, _hud.panel_border_color, int(_hud.strip_gap), _hud.panel_cut_small))
+	_column.add_child(_strip)
+	_strip_items = HBoxContainer.new()
+	_strip_items.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_strip_items.add_theme_constant_override("separation", int(_hud.strip_item_gap))
+	_strip.add_child(_strip_items)
+	set_keys("", [])
+
+
+func _key_cap(text: String) -> Label:
+	var cap := HudKit.label(_hud, text, _hud.hint_font_size, _hud.key_cap_text_color)
+	cap.add_theme_constant_override("outline_size", 0)  # tune-ok
+	var back := StyleBoxFlat.new()
+	back.bg_color = _hud.key_cap_color
+	back.set_corner_radius_all(_hud.panel_cut_small)
+	back.content_margin_left = _hud.key_cap_padding.x
+	back.content_margin_right = _hud.key_cap_padding.x
+	cap.add_theme_stylebox_override("normal", back)
+	return cap
 
 
 func _style_label(label: Label, size: int, color: Color = Color(0, 0, 0, 0)) -> void:
@@ -240,10 +268,6 @@ func show_turns(order: Array[Combatant], waits: PackedFloat32Array) -> void:
 	_turn_rail.refresh(order, waits)
 
 
-func set_rail_compact(on: bool) -> void:
-	_turn_rail.set_compact(on)
-
-
 func turn_entry_count() -> int:
 	return _turn_rail.entry_count()
 
@@ -252,12 +276,33 @@ func set_actor_text(text: String) -> void:
 	_actor_label.text = text
 
 
-func set_hint(text: String) -> void:
-	_hint_label.text = text
+## The key strip. `items` are [key, mouse, what it does] (an empty mouse is left out); `title` says what
+## is being picked when that is not the current hero's move. No items: the strip is gone.
+func set_keys(title: String, items: Array) -> void:
+	for child in _strip_items.get_children():
+		_strip_items.remove_child(child)
+		child.queue_free()
+	for item: Array in items:
+		var group := HBoxContainer.new()
+		group.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		group.add_theme_constant_override("separation", int(_hud.strip_gap))
+		group.add_child(_key_cap(item[0]))
+		if not String(item[1]).is_empty():
+			group.add_child(_key_cap(item[1]))
+		group.add_child(HudKit.label(_hud, item[2], _hud.hint_font_size))  # tune-ok
+		_strip_items.add_child(group)
+	_strip.visible = not items.is_empty()
+	_strip_title.text = title
+	_strip_title.visible = not title.is_empty()
 
 
 func set_points(value: int, max_points: int, animate := true) -> void:
 	_pips.set_points(value, max_points, animate)
+
+
+## Two enemies with one name: the letter each wears in the turn order (unit key -> "A").
+func set_letters(letters: Dictionary) -> void:
+	_turn_rail.set_letters(letters)
 
 
 ## Nobody's turn (between actions, end screens): empties the rail and the actor name.
@@ -271,12 +316,13 @@ func clear_turn() -> void:
 ## Before the first turn of a wave: hides the blank buttons a fresh bar holds; the next hero's turn
 ## shows it again.
 func hide_action_bar() -> void:
-	_action_row.modulate.a = 0.0
+	for node in _turn_pieces():
+		node.modulate.a = 0.0
 
 
-## Are the action buttons on screen? (The subtitle goes lower when they are not.)
-func action_bar_up() -> bool:
-	return _action_row.is_visible_in_tree() and _action_row.modulate.a > 0.0
+## What only belongs on screen while a hero can pick a move: the name, the skill points and the buttons.
+func _turn_pieces() -> Array[Control]:
+	return [_actor_label, _pip_caption.get_parent() as Control, _action_row]
 
 
 ## Shows the action bar for `actor` (null: nobody can act, the bar fades out). `skills[i]` is the
@@ -290,15 +336,15 @@ func show_buttons(actor: Combatant, points: int, skills: Array, usable: Array, s
 		button.show_move(skill, kind_name, skill != null and usable[i], skill != null and skill == selected and not swap_mode, points)
 	_swap_button.visible = back_row_exists
 	_swap_button.show_swap(actor != null and can_swap, swap_mode)
-	_confirm_button.disabled = actor == null
 	if actor == null:
-		_hint_label.text = ""
+		set_keys("", [])
 	if actor != _bar_actor:
 		_bar_actor = actor
 		if _bar_tween != null:
 			_bar_tween.kill()
 		if actor != null:
-			_action_row.modulate.a = 1.0
+			for node in _turn_pieces():
+				node.modulate.a = 1.0
 			var delay := 0.0
 			for node in _action_row.get_children():
 				var button := node as ActionButton
@@ -306,8 +352,9 @@ func show_buttons(actor: Combatant, points: int, skills: Array, usable: Array, s
 					button.pop_in(delay)
 					delay += _hud.action_pop_stagger
 		else:
-			_bar_tween = create_tween()
-			_bar_tween.tween_property(_action_row, "modulate:a", 0.0, _hud.action_fade_time)
+			_bar_tween = create_tween().set_parallel()
+			for node in _turn_pieces():
+				_bar_tween.tween_property(node, "modulate:a", 0.0, _hud.action_fade_time)
 
 
 func action_button_visible(index: int) -> bool:

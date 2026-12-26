@@ -1,6 +1,6 @@
 class_name UnitStatus
 extends VBoxContainer
-## The tag drawn over one unit: name, the white toughness bar (enemies), a slim HP bar with a damage trail
+## The tag drawn over one unit: a letter for twins (no name), the white toughness bar (enemies), a slim HP bar with a damage trail
 ## and status chips. Hero energy is on the hero cards, HP numbers on the target plate, so the tag
 ## stays small and the 3D scene stays readable. The battle scene moves it to follow the unit and
 ## feeds it values from played-back events.
@@ -25,7 +25,7 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_hud = config.hud
 	name = unit.key
 	custom_minimum_size.x = _hud.tag_width if unit.is_party() else _hud.enemy_tag_width
-	_name_label.text = unit.display_name
+	_name_label.visible = false
 	_name_label.add_theme_font_size_override("font_size", _hud.tag_name_font_size if unit.is_party() else _hud.enemy_tag_name_font_size)
 	_name_label.add_theme_constant_override("outline_size", _hud.tag_outline_size)
 	_toughness = ToughnessBar.new()
@@ -54,7 +54,7 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 		_apply_bare()
 
 
-## Back-row heroes show only their name over the model (their card has the bars),
+## Back-row heroes show no bars over the model (their card has them),
 ## which keeps the crowded left side readable.
 func set_compact(on: bool) -> void:
 	if _bare:
@@ -63,6 +63,12 @@ func set_compact(on: bool) -> void:
 	chips.visible = not on
 	_hp_bar.visible = not on
 	_name_label.modulate.a = _hud.tag_back_name_alpha if on else 1.0
+
+
+## "A", "B" for two enemies with one name, the only text over a head; empty shows nothing.
+func set_letter(letter: String) -> void:
+	_name_label.text = letter
+	_name_label.visible = not letter.is_empty() and not _boss and not _bare
 
 
 func _apply_bare() -> void:

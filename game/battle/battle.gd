@@ -1637,7 +1637,6 @@ func _present(ev: BattleEvent) -> void:
 			if ev.source.is_party():
 				_voices.offer(&"turn_start", ev.source)
 			hud.set_actor_text("%s's turn" % ev.source.display_name)
-			hud.set_rail_compact(not ev.source.is_party())
 			hud.set_active_card(ev.source.key)
 			_stage_set_actor(ev.source)
 			_director.show_turn(ev.source, true)
@@ -2464,7 +2463,26 @@ func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, 
 	fx.animate_number(label, start, pop, config.number_rise, config.number_float_time, drift)
 
 
+## Two enemies with one name get "A" and "B", on their faces in the turn order and over their heads.
+func _name_twins() -> void:
+	var same: Dictionary = {}  # display name -> the enemies that carry it
+	for unit in sim.enemies:
+		if not same.has(unit.display_name):
+			same[unit.display_name] = []
+		same[unit.display_name].append(unit)
+	var letters: Dictionary = {}
+	for group: Array in same.values():
+		if group.size() < 2:  # tune-ok
+			continue
+		for i in group.size():
+			letters[group[i].key] = String.chr("A".unicode_at(0) + i)
+			if statuses.has(group[i].key):
+				statuses[group[i].key].set_letter(letters[group[i].key])
+	hud.set_letters(letters)
+
+
 func _refresh_turn_strip() -> void:
+	_name_twins()
 	var order := sim.preview_turns(config.turn_preview_count)
 	hud.show_turns(order, TurnTimes.of(order, sim.balance.action_value_base))
 
@@ -2534,7 +2552,6 @@ func _build_hud() -> void:
 	_build_subtitles()
 	hud.action_pressed.connect(_on_action_button)
 	hud.swap_pressed.connect(_on_swap_button)
-	hud.confirm_pressed.connect(_confirm_selected)
 	hud.card_pressed.connect(_on_card_pressed)
 	if _rehearse_id != &"":
 		hud.set_rehearsal()
@@ -2732,18 +2749,30 @@ func _default_target(skill: MoveData, targets: Array[Combatant]) -> Combatant:
 	return best
 
 
+## The key strip for what can be done right now: [key, mouse, what it does] (BattleHud.set_keys).
 func _update_hint() -> void:
+	var pick := "%s %s" % [_hud.target_prev_hotkeys[0], _hud.target_next_hotkeys[0]]
 	if _swap_mode:
-		hud.set_hint("Swap with: %s. Click a highlighted back-row hero, or press Space." % _swap_target.display_name)
+		hud.set_keys(_hud.strip_swap_title % _swap_target.display_name, [[pick, "", _hud.strip_hero],
+				[_hud.cast_hotkey, _hud.cast_mouse, _hud.strip_swap], [_hud.back_hotkey, _hud.back_mouse, _hud.strip_back]])
 		return
 	if _selected_skill == null:
-		hud.set_hint(_hud.choose_hint)
+		hud.set_keys("", [])
 		return
-	var who := "%s's ultimate. " % _aiming.display_name if _aiming != null else ""
+	var keys: Array = []
 	if _selected_skill.needs_target_choice():
-		hud.set_hint("%sTarget: %s. A/D to change, Space to use.%s" % [who, _selected_target.display_name, " Esc takes it back." if _aiming != null else ""])
+		keys.append([pick, "", _hud.strip_target])
+	keys.append([_hud.cast_hotkey, _hud.cast_mouse, _hud.strip_release if _aiming != null else _hud.strip_cast])
+	if _aiming == null:
+		keys.append(["%s-%s" % [_hud.ult_hotkeys[0], _hud.ult_hotkeys[-1]], "", _hud.strip_ultimate])
+	# The back key and the right click take something back when there is something; else Esc opens the menu.
+	if _aiming != null:
+		keys.append([_hud.back_hotkey, _hud.back_mouse, _hud.strip_cancel])
+	elif _target_mode:
+		keys.append([_hud.back_hotkey, _hud.back_mouse, _hud.strip_back])
 	else:
-		hud.set_hint("%sHits every highlighted unit. Space to use.%s" % [who, " Esc takes it back." if _aiming != null else ""])
+		keys.append([_hud.back_hotkey, "", _hud.strip_menu])
+	hud.set_keys(_hud.strip_aiming_title % _aiming.display_name if _aiming != null else "", keys)
 
 
 ## A click on a unit picks it; a click on the picked one (or on any unit of a move that hits them

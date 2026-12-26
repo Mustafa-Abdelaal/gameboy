@@ -126,7 +126,6 @@ extends Resource
 ## {move} becomes the move name, {hero} the marked hero's name.
 @export var telegraph_text: String
 ## The line under the meter that says how to break the charge; {damage} becomes the damage needed.
-@export var telegraph_hint_text: String
 @export var telegraph_hint_font_size: int
 @export var telegraph_banner_top: float
 ## Pixels the banner and meter sit right of the screen center (keeps them off the hero name tags).
