@@ -64,6 +64,7 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult.tres" id="madara_ult"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/mash_slam_leap.tres" id="mash_slam_leap"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/shirou_ult.tres" id="shirou_ult"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_basic.tres" id="archer_basic"]
 
 [resource]
 script = ExtResource("1")
@@ -130,7 +131,8 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"alice_ult": ExtResource("alice_ult"),
 &"gintoki_ult": ExtResource("gintoki_ult"),
 &"madara_ult": ExtResource("madara_ult"),
-&"shirou_ult": ExtResource("shirou_ult")
+&"shirou_ult": ExtResource("shirou_ult"),
+&"archer_basic": ExtResource("archer_basic")
 })
 idle_shot = &"idle_shoulder_a"
 glide_max_metres = 11.0
