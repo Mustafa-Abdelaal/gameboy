@@ -632,7 +632,89 @@ lines = {
 "Ev_archive_vo_avatar_die_welt_01": "I'll leave the rest... to you..."
 }
 
+[sub_resource type="Resource" id="vo_gintoki_vo_basic"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_basic"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_there": "And that's that."
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_light"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_light"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_dont_blink": "Let's get this over with."
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_heavy"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_heavy"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_next": "I win."
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_ult_sigh"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_ult_sigh"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_pain": "What a pain."
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_ult_fine"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_ult_fine"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_fine": "...Guess I've got no choice."
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_ult_end"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_ult_end"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_weeks_issue": "And that was this week's Jump."
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_hurt"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_ow": "Ow, that hurts!",
+"gintoki_hey": "Hey, hey, seriously?"
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_hurt_heavy"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_that_hurt": "I'm not down yet."
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_die"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_die"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_five_minutes": "Guess I blew it..."
+}
+
 [resource]
 script = ExtResource("1_map")
 id = &"subtitles"
-entries = Array[ExtResource("2_ent")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die"), SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_taunt"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("vo_phainon_vo_basic"), SubResource("vo_phainon_vo_light"), SubResource("vo_phainon_vo_heavy"), SubResource("vo_phainon_vo_ult"), SubResource("vo_phainon_vo_hurt"), SubResource("vo_phainon_vo_hurt_heavy"), SubResource("vo_phainon_vo_die"), SubResource("vo_gilgamesh_vo_basic"), SubResource("vo_gilgamesh_vo_light"), SubResource("vo_gilgamesh_vo_heavy"), SubResource("vo_gilgamesh_vo_ult"), SubResource("vo_gilgamesh_vo_hurt"), SubResource("vo_gilgamesh_vo_hurt_heavy"), SubResource("vo_gilgamesh_vo_die"), SubResource("vo_welt_die")])
+entries = Array[ExtResource("2_ent")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die"), SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_taunt"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("vo_phainon_vo_basic"), SubResource("vo_phainon_vo_light"), SubResource("vo_phainon_vo_heavy"), SubResource("vo_phainon_vo_ult"), SubResource("vo_phainon_vo_hurt"), SubResource("vo_phainon_vo_hurt_heavy"), SubResource("vo_phainon_vo_die"), SubResource("vo_gilgamesh_vo_basic"), SubResource("vo_gilgamesh_vo_light"), SubResource("vo_gilgamesh_vo_heavy"), SubResource("vo_gilgamesh_vo_ult"), SubResource("vo_gilgamesh_vo_hurt"), SubResource("vo_gilgamesh_vo_hurt_heavy"), SubResource("vo_gilgamesh_vo_die"), SubResource("vo_welt_die"), SubResource("vo_gintoki_vo_basic"), SubResource("vo_gintoki_vo_light"), SubResource("vo_gintoki_vo_heavy"), SubResource("vo_gintoki_vo_ult_sigh"), SubResource("vo_gintoki_vo_ult_fine"), SubResource("vo_gintoki_vo_ult_end"), SubResource("vo_gintoki_vo_hurt"), SubResource("vo_gintoki_vo_hurt_heavy"), SubResource("vo_gintoki_vo_die")])

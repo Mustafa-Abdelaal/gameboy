@@ -20,6 +20,7 @@ var _support_slot_buttons: Array[Button] = []
 var _back_slot_buttons: Array[Button] = []
 var _card_buttons: Dictionary = {}  # hero id -> Button
 var _slot_buttons: Array[Button] = []
+var _look_buttons: Array[Button] = []  # one per picked hero with more than one look
 
 @onready var _cards: HFlowContainer = %Cards
 @onready var _slots: HBoxContainer = %Slots
@@ -234,6 +235,32 @@ func _refresh() -> void:
 	for i in _support_slot_buttons.size():
 		_support_slot_buttons[i].text = "%d: %s" % [i + 1, _support_picked[i].display_name] if i < _support_picked.size() else "%d: (empty)" % (i + 1)
 	_start.disabled = _picked.size() != _squad_size
+	_refresh_looks()
+
+
+## A "look" button beside Start for each picked hero (front or back row) who has more than one.
+func _refresh_looks() -> void:
+	for button in _look_buttons:
+		button.get_parent().remove_child(button)
+		button.queue_free()
+	_look_buttons.clear()
+	for hero in _picked + _back_picked:
+		if not HeroLooks.has_choice(hero):
+			continue
+		var button := Button.new()
+		button.name = "Look_%s" % hero.id
+		button.text = "%s's look" % hero.display_name
+		button.custom_minimum_size = Vector2(200, 64)
+		button.pressed.connect(_open_looks.bind(hero, button))
+		_start.get_parent().add_child(button)
+		_look_buttons.append(button)
+
+
+func _open_looks(hero: CharacterData, from: Button) -> void:
+	LookPicker.open(self, hero).closed.connect(func() -> void:
+		from.grab_focus()
+		_show_detail(hero)
+		_card_buttons[hero.id].find_children("*", "Control", true, false).map(func(c: Node) -> void: (c as Control).queue_redraw()))
 
 
 func _show_detail(hero: CharacterData) -> void:

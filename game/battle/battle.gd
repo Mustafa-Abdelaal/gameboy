@@ -1004,6 +1004,7 @@ func _start_wave() -> void:
 	_debug_boss_phase()
 	_debug_boss_move()
 	_debug_enemies()
+	HeroLooks.dress(sim.party + sim.back_row)
 	_debug_hero_skin()
 	if not _keeps_stage():
 		_apply_stage()

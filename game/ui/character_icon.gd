@@ -11,11 +11,14 @@ const PALE := 0.7  # a square brighter than this gets a dark letter
 var _hero: CharacterData
 
 
-## The icon texture of `hero`: its icon field, else assets/icons/<id>.png if that file
+## The icon texture of `hero`: the chosen look's own portrait when that isn't the default, else its icon field, else assets/icons/<id>.png if that file
 ## exists, else the default skin's battle portrait, else null.
 static func texture_for(hero: CharacterData) -> Texture2D:
 	if hero == null:
 		return null
+	var look := HeroLooks.chosen(hero)
+	if look != null and look != hero.default_skin and look.worn().portrait != null:
+		return look.worn().portrait
 	if hero.icon != null:
 		return hero.icon
 	var path := "%s%s.png" % [FALLBACK_FOLDER, hero.id]

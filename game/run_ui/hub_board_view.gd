@@ -206,6 +206,7 @@ func _show_weapon(view: CombatantView, hero: OwnedHero) -> void:
 func _make_view(hero: OwnedHero, slot: int) -> CombatantView:
 	var zone := _state.team.board.zone_of(slot)
 	var unit := Combatant.from_character(hero.data, slot, zone == Board.Zone.BACK)
+	HeroLooks.dress([unit])
 	var view: CombatantView = VIEW_SCENE.instantiate()
 	_world.add_child(view)
 	view.setup(unit, _battle_cfg)

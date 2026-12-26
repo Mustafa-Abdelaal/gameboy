@@ -5,9 +5,11 @@
 [ext_resource type="PackedScene" path="res://assets/characters/mash/skins/ringmaster/mash_ringmaster_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/mash_ringmaster_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/mash_ringmaster_toon.tres" id="skin_toon"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/mash_ringmaster.png" id="look_icon"]
 
 [resource]
 script = ExtResource("script")
+portrait = ExtResource("look_icon")
 id = &"mash_ringmaster"
 display_name = "Mash (Ringmaster)"
 base = ExtResource("base")
