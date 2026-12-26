@@ -32,25 +32,24 @@ grow_vertical = 2
 [node name="VBox" type="VBoxContainer" parent="Center"]
 custom_minimum_size = Vector2(560, 0)
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="Center/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 40
 text = "Options"
 horizontal_alignment = 1
+
+[node name="DisplayHeading" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Display"
 
 [node name="FullscreenCheck" type="CheckBox" parent="Center/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Fullscreen"
-
-[node name="FlashesCheck" type="CheckBox" parent="Center/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Screen flashes and impact frames"
 
 [node name="SizeRow" type="HBoxContainer" parent="Center/VBox"]
 layout_mode = 2
@@ -67,14 +66,28 @@ custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 
-[node name="Controls" type="Label" parent="Center/VBox"]
+[node name="SoundHeading" type="Label" parent="Center/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Controls
-Mouse: click buttons, cards and enemies.
-Enter: confirm the selected action.
-Escape: pause (and close this screen).
-F9: reload the data files (testing)."
+theme_type_variation = &"HeadingLabel"
+text = "Sound"
+
+[node name="ComfortHeading" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Comfort"
+
+[node name="FlashesCheck" type="CheckBox" parent="Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Screen flashes and impact frames"
+
+[node name="ResetButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Reset to defaults"
 
 [node name="CloseButton" type="Button" parent="Center/VBox"]
 unique_name_in_owner = true

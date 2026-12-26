@@ -39,7 +39,8 @@ func _init(endless: EndlessConfig, balance_config: BalanceConfig, upgrade_list: 
 	upgrades.assign(upgrade_list)
 	rng.seed = rng_seed
 	encounter = fixed
-	if encounter != null and not encounter.party.is_empty():  # its own heroes; RunSetup stays as it is
+	# A fixed fight's own heroes, unless the player picked a squad. RunSetup stays as it is.
+	if encounter != null and not encounter.party.is_empty() and not RunSetup.picked_squad:
 		for i in encounter.party.size():
 			squad.append(Combatant.from_character(encounter.party[i], i))
 		return

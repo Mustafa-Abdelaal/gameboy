@@ -1,5 +1,6 @@
 extends Control
-## Main menu: Start opens team select, Options opens the options screen, Quit closes the game.
+## Main menu: Battle asks which battle (the golden one, or endless waves through team select), Run is
+## the node-map run, Options opens the options screen, Quit asks and closes the game.
 
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const TEAM_SELECT_SCENE := "res://game/main/team_select.tscn"
@@ -16,6 +17,11 @@ const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
 
 static var _settings_applied := false
+
+## How the launch flags change scene (tests replace it).
+var _change_scene: Callable = func(path: String) -> void: get_tree().change_scene_to_file.call_deferred(path)
+## How Battle goes on to team select (tests replace it).
+var _fade_to: Callable = func(path: String) -> void: UiNav.go(get_tree(), path)
 
 
 func _apply_saved_settings() -> void:
@@ -42,6 +48,9 @@ func _ready() -> void:
 	RunSession.clear()  # no node-map run goes on once you are in the menu
 	RunSetup.rehearse_hero = &""  # leaving a rehearsal: the next battle is a normal one
 	RunSetup.fixed_encounter = &""
+	RunSetup.picked_squad = false
+	if _open_rehearsal(OS.get_cmdline_user_args()):
+		return
 	if "--golden" in OS.get_cmdline_user_args() and not RunSetup.golden_flag_used:
 		RunSetup.golden_flag_used = true  # only the first time: the battle's menu button comes back here
 		RunSetup.fixed_encounter = &"golden"
@@ -61,7 +70,10 @@ func _ready() -> void:
 		cont.grab_focus.call_deferred()
 	_gallery_button.pressed.connect(func() -> void: UiNav.go(get_tree(), GALLERY_SCENE))
 	_animations_button.pressed.connect(func() -> void: UiNav.go(get_tree(), ANIMATION_GRID_SCENE))
-	if AnimationMapStore.developer_mode():
+	var developer := AnimationMapStore.developer_mode()
+	_animations_button.visible = developer
+	(%DeveloperHeading as Label).visible = developer
+	if developer:
 		var rehearse := Button.new()
 		rehearse.name = "RehearsalButton"
 		rehearse.text = "Rehearsal"
@@ -69,8 +81,7 @@ func _ready() -> void:
 		rehearse.theme_type_variation = &"MenuEntry"
 		rehearse.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		rehearse.pressed.connect(_on_rehearsal_pressed)
-		_options_button.get_parent().add_child(rehearse)
-		_options_button.get_parent().move_child(rehearse, _options_button.get_index())
+		_animations_button.add_sibling(rehearse)
 	_options_button.pressed.connect(_on_options_pressed)
 	_quit_button.pressed.connect(_on_quit_pressed)
 	_start_button.grab_focus()
@@ -80,21 +91,46 @@ func _ready() -> void:
 		UiFx.pop_in(title)
 
 
+## `--rehearse=<hero>` goes straight into that hero's rehearsal, the first time only. An unknown
+## name prints the valid ones and leaves you on the menu.
+func _open_rehearsal(args: PackedStringArray) -> bool:
+	var id := RunSetup.rehearse_arg(args)
+	if id == &"" or RunSetup.rehearse_flag_used:
+		return false
+	RunSetup.rehearse_flag_used = true
+	if Content.registry.character(id) == null:
+		printerr(RunSetup.unknown_hero_message(id))
+		return false
+	RunSetup.rehearse_hero = id
+	_change_scene.call(BATTLE_SCENE)
+	return true
+
+
 func _on_start_pressed() -> void:
-	UiNav.go(get_tree(), TEAM_SELECT_SCENE)
+	var box := ChoiceBox.ask(self, "Which battle?", ["Golden battle", "Endless waves"],
+			0 if SaveStore.golden_chosen() else 1)
+	box.answered.connect(_on_battle_chosen)
+
+
+## Both battles go to team select first: they are played with the squad picked there.
+func _on_battle_chosen(index: int) -> void:
+	if index < 0:
+		return
+	var golden := index == 0
+	SaveStore.save_golden_chosen(golden)
+	RunSetup.choose_battle(golden)
+	_fade_to.call(TEAM_SELECT_SCENE)
+
 
 func _on_run_pressed() -> void:
 	if not SaveStore.has_run():
 		UiNav.go(get_tree(), RunSession.DIFFICULTY_SCENE)
 		return
-	var dialog := ConfirmationDialog.new()
-	dialog.dialog_text = "Abandon the saved run?"
-	dialog.ok_button_text = "Abandon"
-	dialog.confirmed.connect(func() -> void:
-		SaveStore.delete_run()
-		UiNav.go(get_tree(), RunSession.DIFFICULTY_SCENE))
-	add_child(dialog)
-	dialog.popup_centered()
+	var box := ChoiceBox.ask(self, "Abandon the saved run?", ["Cancel", "Abandon"])
+	box.answered.connect(func(index: int) -> void:
+		if index == 1:
+			SaveStore.delete_run()
+			UiNav.go(get_tree(), RunSession.DIFFICULTY_SCENE))
 
 
 ## Developer mode: the practice room, with Welt if the game has him, else the first hero.
@@ -125,4 +161,7 @@ func _on_options_pressed() -> void:
 
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	var box := ChoiceBox.ask(self, "Quit the game?", ["Cancel", "Quit"])
+	box.answered.connect(func(index: int) -> void:
+		if index == 1:
+			get_tree().quit())

@@ -8,6 +8,7 @@
 #   anything else                                                                    both pools, 2000 MB; alone in the folder
 # HEAVY_POOL=wsl|win|both, HEAVY_MB=<n> override the guess; HEAVY_ALONE=0 for read-only commands; HEAVY_WAIT=<seconds>. Waits up to 9 minutes; exit 75 = still busy, try later.
 # `heavy.sh --who` lists what runs, `heavy.sh --plan <command...>` says what it would need and starts nothing.
+# A film that runs too long is stopped (exit 124): a still after 6 minutes, any other film after 20. HEAVY_MAX=<seconds> changes it.
 # Films: one at a time per project copy; with CAPTURE_MIRROR_DIR=<own folder> they run beside other sessions' films.
 # Waiting is first come, first served per folder; export HEAVY_SINCE=$(date +%s) once so retries keep their place.
 # Replace this file with mv, never edit it in place.
@@ -33,6 +34,10 @@ esac
 case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; alone=1; film=0; [ $mb -lt 2700 ] || { linux_mb=$mb; mb=2700; }; } ;; esac
 # With the Linux Godot (every worktree of tools/worktree.sh uses it) tests, checks and imports use WSL memory. Blender stays a Windows program.
 case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) ;; *) [ $pool = wsl ] || { pool=wsl; mb=${linux_mb:-$mb}; linux_mb=""; } ;; esac ;; esac
+# A picture that never came held the line for 45 minutes on 26 Dec 2026. The time counts from the start, not the wait.
+max=0; [ $film = 1 ] && max=1200
+case "$line" in *screenshot.sh*) [ $film = 1 ] && max=360 ;; esac
+max=${HEAVY_MAX:-$max}
 [ -n "${HEAVY_POOL:-}" ] && pool=$HEAVY_POOL
 [ -n "${HEAVY_MB:-}" ] && { mb=$HEAVY_MB; linux_mb=""; }
 # HEAVY_ALONE=0: for a command that only READS the project (one test file, a check script): it may run beside
@@ -128,13 +133,15 @@ while :; do
   if [ -z "$why" ]; then
     rm -f "$note"
     # oom_score_adj: if Linux ever runs out of memory, it stops this job first and never a Claude session
-    ( echo 900 > /proc/self/oom_score_adj 2>/dev/null; exec "$@" ) 8>&- 9>&- &
+    ( echo 900 > /proc/self/oom_score_adj 2>/dev/null; if [ "$max" -gt 0 ]; then exec timeout -k 15 "$max" "$@"; fi; exec "$@" ) 8>&- 9>&- &
     pid=$!
     trap 'kill $pid 2>/dev/null' INT TERM
     # nobody else starts for a minute, or until this one ends: it has to reach its full size first
     for _ in $(seq 60); do kill -0 $pid 2>/dev/null || break; sleep 1; done
     exec 9>&-
-    wait $pid; exit $?
+    wait $pid; code=$?
+    [ "$max" -gt 0 ] && [ $code = 124 ] && echo "STOPPED: this film ran over $max seconds. Read its log for errors before trying again." >&2
+    exit $code
   fi
   exec 9>&-
   [ "$(left)" -eq 0 ] && { echo "BUSY: $why. Do light work and try again."; exit 75; }

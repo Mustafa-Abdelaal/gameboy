@@ -310,7 +310,7 @@ theme_override_styles/panel = SubResource("Style_end")
 [node name="VBox" type="VBoxContainer" parent="HUD/Root/PauseMenu/Center/Panel"]
 custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 16
 
 [node name="Title" type="Label" parent="HUD/Root/PauseMenu/Center/Panel/VBox"]
 layout_mode = 2
@@ -324,6 +324,20 @@ custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Resume"
+
+[node name="PauseRestartButton" type="Button" parent="HUD/Root/PauseMenu/Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Restart battle"
+
+[node name="PauseControlsButton" type="Button" parent="HUD/Root/PauseMenu/Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Controls"
 
 [node name="PauseOptionsButton" type="Button" parent="HUD/Root/PauseMenu/Center/Panel/VBox"]
 unique_name_in_owner = true

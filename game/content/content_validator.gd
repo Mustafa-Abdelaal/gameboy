@@ -1225,7 +1225,7 @@ static func _check_result_screen(p: ResultScreenConfig, problems: PackedStringAr
 	var must_have_text := {
 		"victory_title": p.victory_title, "defeat_title": p.defeat_title, "gave_up_title": p.gave_up_title,
 		"turns_text": p.turns_text, "damage_text": p.damage_text, "top_hero_text": p.top_hero_text,
-		"continue_text": p.continue_text, "retry_text": p.retry_text, "quit_text": p.quit_text,
+		"continue_text": p.continue_text, "retry_text": p.retry_text,
 		"play_again_text": p.play_again_text, "change_squad_text": p.change_squad_text, "main_menu_text": p.main_menu_text,
 	}
 	for field in must_have_text:

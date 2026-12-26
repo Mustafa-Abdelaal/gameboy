@@ -240,14 +240,14 @@ func test_hud_is_built_and_target_mode_backs_out() -> void:
 	assert_int(battle.hud.turn_entry_count()).is_greater(0)
 	assert_bool(battle.hud.action_button_visible(0)).is_true()
 	assert_bool(battle.hud.action_button_enabled(0)).is_true()
-	battle._on_action_button(MoveData.Kind.BASIC)
+	battle._on_action_button(MoveData.Kind.LIGHT)
 	assert_bool(battle._target_mode).is_true()
 	var cancel := InputEventAction.new()
 	cancel.action = "ui_cancel"
 	cancel.pressed = true
 	battle._unhandled_input(cancel)
 	assert_bool(battle._target_mode).is_false()
-	assert_object(battle._selected_skill).is_null()
+	assert_int(battle._selected_skill.kind).is_equal(MoveData.Kind.BASIC)
 	assert_bool(battle._pause_menu.visible).is_false()
 
 
