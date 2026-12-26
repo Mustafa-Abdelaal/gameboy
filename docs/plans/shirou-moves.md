@@ -184,3 +184,20 @@ tools with the file path (or `--card`).
 4. **The light must be shorter than 4.7 s.** The design wants 2.2 to 2.5 s and the owner's rule is that a light ends quickly.
    Use a quick dash in place of the run and a shorter draw of the swords: 3.5 s at most in total. The three hits keep their
    spacing (0, 0.45 and 0.90 s) so they stay readable. Whoever builds slice 5 changes the form first.
+
+## Where the anime and the design disagree (asked on 26 December, no answer yet)
+
+References: `inbox/shirou/references/` (start with `NOTES.md`; `b3_circuits_open_hand.jpg` and `e2_ubw_field_large.jpg` show it best).
+
+| Point | Owner's design | The Unlimited Blade Works anime | Built if the owner doesn't answer |
+|---|---|---|---|
+| Circuit lines on his arm | warm red-orange | teal | anime |
+| Sky of his sword world | cool blue-white daylight | golden light behind torn clouds | anime |
+| Gears in his sword world | far away, not dominant | none seen, they belong to Archer | none |
+| How the world opens | clear fade | a line of fire over the ground, then white | short line of fire, then white |
+| Jacket | red | tan school jacket, as on our model | the model's |
+| Swords | a rain of swords on the enemies | pulled from the ground, or clashing in mid-air | the design's rain |
+
+Reason: the owner's rule that existing looks must match. What he does, shot by shot, follows the design. These rows replace
+decision 2 above. Slices 3 and 8 (his glow, his sword world) start only after an answer or when nothing else is left.
+The voice files and the EMIYA versions in that folder have not been listened to by anyone.
