@@ -36,9 +36,17 @@ func _hero(id: StringName, attack: int, hp := 1000000, speed := 100) -> Characte
 	return c
 
 
+## A copy of the enemy with no class or combat type: these checks are about boss rules, not matchups.
+func _plain(id: StringName) -> EnemyData:
+	var e := registry.enemy(id).duplicate() as EnemyData
+	e.combat_class = &""
+	e.combat_type = &""
+	return e
+
+
 ## A boss with one telegraphed move and nothing else. `share` = break threshold.
 func _boss(share: float) -> EnemyData:
-	var e := registry.enemy(&"hollow_tyrant").duplicate() as EnemyData
+	var e := _plain(&"hollow_tyrant")
 	var drown := registry.move(&"hollow_tyrant_drown")
 	var entry := EnemyMoveEntry.new()
 	entry.move = drown
@@ -98,7 +106,7 @@ func _has(events: Array[BattleEvent], type: BattleEvent.Type) -> bool:
 
 ## Real boss, a bot squad: phases fire in order, once each, with summons; a telegraph shows up.
 func _check_phases_in_order() -> void:
-	var boss_data := registry.enemy(&"hollow_tyrant")
+	var boss_data := _plain(&"hollow_tyrant")
 	var party: Array = [_hero(&"ashbrand", 300), _hero(&"tamsin", 300), _hero(&"brann", 300)]
 	var telegraphs := 0
 	var phases := []
