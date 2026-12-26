@@ -53,8 +53,8 @@ func test_team_select_offers_looks_and_the_picker_changes_and_saves_them() -> vo
 	var screen: Control = load(TEAM_SELECT).instantiate()
 	add_child(screen)
 	auto_free(screen)
-	var button := screen.find_child("Look_mash", true, false) as Button
-	assert_object(button).is_not_null()
+	var button: Button = screen.get_node("%LooksButton")  # the highlight is on Mash
+	assert_bool(button.visible).is_true()
 	button.pressed.emit()
 	var picker: LookPicker = screen.get_children().filter(func(c: Node) -> bool: return c is LookPicker)[0]
 	var right := InputEventAction.new()

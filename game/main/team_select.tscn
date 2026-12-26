@@ -1,7 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/main/team_select.gd" id="1_team"]
-[ext_resource type="PackedScene" path="res://game/ui/character_panel.tscn" id="2_panel"]
+[ext_resource type="Script" path="res://game/ui/roster_grid.gd" id="roster"]
+[ext_resource type="Script" path="res://game/ui/hero_view.gd" id="view"]
+[ext_resource type="Script" path="res://game/ui/hero_info.gd" id="info"]
+[ext_resource type="Script" path="res://game/ui/key_hints.gd" id="hints"]
+[ext_resource type="FontVariation" path="res://content/ui/hud_font.tres" id="font"]
 
 [node name="TeamSelect" type="Control"]
 layout_mode = 3
@@ -14,125 +18,202 @@ script = ExtResource("1_team")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
 color = Color(0.08, 0.09, 0.13, 1)
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="BackButton" type="Button" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 48.0
+offset_top = 20.0
+offset_right = 208.0
+offset_bottom = 76.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+text = "< Menu"
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 240.0
+offset_top = 20.0
+offset_right = 700.0
+offset_bottom = 76.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 40
+text = "TEAM SETUP"
+vertical_alignment = 1
+
+[node name="BattleButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -308.0
+offset_top = 20.0
+offset_right = -48.0
+offset_bottom = 76.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+tooltip_text = "Which battle this is. Press to switch."
+text = "Battle: Golden"
+
+[node name="Roster" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 38.0
+offset_top = 110.0
+offset_right = 766.0
+offset_bottom = -162.0
+script = ExtResource("roster")
+
+[node name="View" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 24
+offset_left = 780.0
+offset_top = 96.0
+offset_right = -552.0
+offset_bottom = -232.0
+script = ExtResource("view")
 
-[node name="VBox" type="VBoxContainer" parent="Margin"]
-layout_mode = 2
-theme_override_constants/separation = 16
+[node name="SubtitleArea" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 780.0
+offset_top = 96.0
+offset_right = -552.0
+offset_bottom = -232.0
+mouse_filter = 2
 
-[node name="Title" type="Label" parent="Margin/VBox"]
-layout_mode = 2
-theme_type_variation = &"HeadingLabel"
-theme_override_font_sizes/font_size = 38
-text = "Choose your squad (the order is the standing order)"
+[node name="Info" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -528.0
+offset_top = 120.0
+offset_right = -48.0
+offset_bottom = -172.0
+script = ExtResource("info")
 
-[node name="Middle" type="HBoxContainer" parent="Margin/VBox"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 24
+[node name="LooksButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = -228.0
+offset_right = 214.0
+offset_bottom = -172.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+text = "Looks"
 
-[node name="CardScroll" type="ScrollContainer" parent="Margin/VBox/Middle"]
-layout_mode = 2
-size_flags_horizontal = 3
-follow_focus = true
-horizontal_scroll_mode = 0
+[node name="Places" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -160.0
+offset_right = 1488.0
+offset_bottom = -32.0
+mouse_filter = 2
+theme_override_constants/separation = 32
 
-[node name="Cards" type="HFlowContainer" parent="Margin/VBox/Middle/CardScroll"]
+[node name="FrontPlaces" type="HBoxContainer" parent="Places"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = 12
-
-[node name="CharacterPanel" parent="Margin/VBox/Middle" instance=ExtResource("2_panel")]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(520, 0)
-layout_mode = 2
-
-[node name="Slots" type="HBoxContainer" parent="Margin/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="BackGroup" type="VBoxContainer" parent="Margin/VBox"]
+[node name="BackPlaces" type="HBoxContainer" parent="Places"]
 unique_name_in_owner = true
 layout_mode = 2
-
-[node name="BackRowHeader" type="HBoxContainer" parent="Margin/VBox/BackGroup"]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="BackRowTitle" type="Label" parent="Margin/VBox/BackGroup/BackRowHeader"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Back row (they assist, and can swap in)"
-
-[node name="BackModeToggle" type="CheckButton" parent="Margin/VBox/BackGroup/BackRowHeader"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Clicking a hero picks for the back row"
-
-[node name="BackSlots" type="HBoxContainer" parent="Margin/VBox/BackGroup"]
-unique_name_in_owner = true
-layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="SupportGroup" type="VBoxContainer" parent="Margin/VBox"]
+[node name="SupportPlaces" type="HBoxContainer" parent="Places"]
 unique_name_in_owner = true
 layout_mode = 2
-
-[node name="SupportHeader" type="HBoxContainer" parent="Margin/VBox/SupportGroup"]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="SupportTitle" type="Label" parent="Margin/VBox/SupportGroup/SupportHeader"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Support (a permanent buff or a charging skill, no model)"
-
-[node name="SupportModeToggle" type="CheckButton" parent="Margin/VBox/SupportGroup/SupportHeader"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Clicking a hero picks for the support zone"
-
-[node name="SupportSlots" type="HBoxContainer" parent="Margin/VBox/SupportGroup"]
-unique_name_in_owner = true
-layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="Buttons" type="HBoxContainer" parent="Margin/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="BackButton" type="Button" parent="Margin/VBox/Buttons"]
+[node name="StartButton" type="Button" parent="."]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 64)
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Back"
-
-[node name="StartButton" type="Button" parent="Margin/VBox/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(300, 64)
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -368.0
+offset_top = -148.0
+offset_right = -48.0
+offset_bottom = -44.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
 text = "Start battle"
+
+[node name="KeyHints" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -32.0
+offset_right = -48.0
+offset_bottom = 0.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.62, 0.65, 0.76, 1)
+horizontal_alignment = 1
+script = ExtResource("hints")
+keyboard_text = "Space  add or remove      Backspace  undo      F  looks      Tab  details      Esc  back"
+gamepad_text = "A  add or remove      X  undo      Y  looks      View  details      Menu  start      B  back"

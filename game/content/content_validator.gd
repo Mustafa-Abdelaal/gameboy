@@ -1206,17 +1206,22 @@ static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray)
 			"picked_border_width", "focus_border_width", "focus_corner_length", "view_size", "standin_side",
 			"view_name_font_size", "drag_degrees_per_pixel", "stick_degrees_per_second", "info_width",
 			"heading_font_size", "body_font_size", "caption_font_size", "stat_box_height", "kind_width",
-			"details_scroll_step", "button_height"]:
+			"details_scroll_step", "button_height", "place_size", "small_place_side", "place_portrait",
+			"small_place_portrait", "place_mark_font_size", "place_pop_scale", "place_pop_time", "target_pulse_time",
+			"start_flash", "start_flash_time", "subtitle_width"]:
 		var value: Variant = p.get(field)
 		var smallest: float = minf(value.x, value.y) if value is Vector2 else float(value)
 		if smallest <= 0.0:
 			problems.append("%s: %s must be above 0" % [_label(p), field])
 	for field in ["panel_border_width", "corner_radius", "padding", "row_gap", "tile_gap", "grid_padding",
-			"focus_gap", "shake_distance", "shake_time", "model_rest_time", "model_fade_time"]:
+			"focus_gap", "shake_distance", "shake_time", "model_rest_time", "model_fade_time", "pop_stagger",
+			"pop_total", "subtitle_bottom"]:
 		if float(p.get(field)) < 0.0:
 			problems.append("%s: %s must not be negative" % [_label(p), field])
 	if p.blocked_opacity <= 0.0 or p.blocked_opacity > 1.0:
 		problems.append("%s: blocked_opacity must be above 0 and at most 1" % _label(p))
+	if p.target_pulse_low < 0.0 or p.target_pulse_low > 1.0:
+		problems.append("%s: target_pulse_low must be between 0 and 1" % _label(p))
 	if p.stick_deadzone < 0.0 or p.stick_deadzone >= 1.0:
 		problems.append("%s: stick_deadzone must be 0 or more and below 1" % _label(p))
 
