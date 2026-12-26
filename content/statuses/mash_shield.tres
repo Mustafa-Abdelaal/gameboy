@@ -16,3 +16,4 @@ max_stacks = 1
 needs_damage = false
 scale_with = 1
 multiplier = 0.2
+damage_reduction = 0.2

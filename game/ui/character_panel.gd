@@ -46,10 +46,7 @@ func show_hero(hero: CharacterData) -> void:
 	_description.text = hero.description
 	_stats.text = "HP %d     Attack %d     Defense %d     Speed %d     Energy %d" % [
 		hero.max_hp, hero.attack, hero.defense, hero.speed, hero.max_energy]
-	_add_move("Basic", hero.basic)
-	_add_move("Light", hero.light)
-	_add_move("Heavy", hero.heavy)
-	_add_move("Ultimate", hero.ultimate)
+	_add_move_sets(hero)
 	_add_move("Assist (back row)", hero.assist)
 	_add_move("Support", hero.support_skill)
 	if hero.support_skill != null:
@@ -81,6 +78,30 @@ func show_weapon(weapon: WeaponData) -> void:
 	if not sig.is_empty():
 		_add_line(sig, Color(0.55, 0.9, 1.0))
 		_add_move("Signature", weapon.signature_move)
+
+
+## A hero who changes during the battle shows both sets, headed by the move that does it.
+func _add_move_sets(hero: CharacterData) -> void:
+	var slots := ["Basic", "Light", "Heavy", "Ultimate"]
+	var moves: Array[MoveData] = [hero.basic, hero.light, hero.heavy, hero.ultimate]
+	var changer: MoveData = null
+	for move in moves:
+		if move != null and move.effects.any(func(e: EffectData) -> bool: return e is TransformEffect):
+			changer = move
+	if changer == null:
+		for i in slots.size():
+			_add_move(slots[i], moves[i])
+		return
+	var changed: Array[MoveData] = [hero.changed_basic, hero.changed_light, hero.changed_heavy, hero.changed_ultimate]
+	_add_line("Before %s" % changer.display_name, Color(1.0, 0.85, 0.45))
+	for i in slots.size():
+		if moves[i] == null:
+			_add_line("%s: Locked" % slots[i], Color(0.7, 0.75, 0.85))
+		else:
+			_add_move(slots[i], moves[i])
+	_add_line("After %s" % changer.display_name, Color(1.0, 0.85, 0.45))
+	for i in slots.size():
+		_add_move(slots[i], changed[i])
 
 
 func _add_move(slot: String, move: MoveData) -> void:

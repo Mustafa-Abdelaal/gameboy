@@ -94,7 +94,31 @@ static func mitigate(raw: float, defense: float, balance_config: BalanceConfig) 
 	return raw * (1.0 - defense / denominator)
 
 
-## One hit: crit roll, percentage defense, the target's flat damage cut, then
+## The elements a hit of `used` by `attacker` carries: the move's own, else the attacker's.
+static func elements_of(attacker: Combatant, used: MoveData) -> Array[StringName]:
+	if used != null and not used.elements.is_empty():
+		return used.elements
+	return attacker.elements
+
+
+static func hits_weakness(attacker: Combatant, used: MoveData, target: Combatant) -> bool:
+	return Attributes.matches(elements_of(attacker, used), target.weaknesses)
+
+
+static func class_multiplier(attacker: Combatant, target: Combatant, balance_config: BalanceConfig) -> float:
+	if balance_config.class_table == null:
+		return 1.0
+	return balance_config.class_table.multiplier(attacker.combat_class, target.combat_class)
+
+
+static func type_multiplier(attacker: Combatant, target: Combatant, balance_config: BalanceConfig) -> float:
+	if attacker.combat_type.is_empty() or target.combat_type.is_empty() or attacker.combat_type == target.combat_type:
+		return 1.0
+	return balance_config.combat_type_bonus
+
+
+## One hit: crit roll, percentage defense, the target's flat damage cut, the
+## toughness or broken multiplier, class, combat type, then
 ## rounding (never below the minimum). Takes the HP, gives the target energy
 ## for being hit, and records one DAMAGE_DEALT event (also when the hit does 0).
 ## Returns the damage dealt.
@@ -112,7 +136,11 @@ func deal_damage(target: Combatant, raw: float, can_crit: bool = true, hit_index
 		after_defense *= balance.layer_damage_multiplier
 	elif target.is_broken():
 		after_defense *= balance.break_damage_multiplier
-	var amount := maxi(roundi(maxf(after_defense, 0.0)), balance.minimum_damage)
+	var by_class := class_multiplier(caster, target, balance)
+	var by_type := type_multiplier(caster, target, balance)
+	var weak := hits_weakness(caster, move, target)
+	after_defense *= by_class * by_type
+	var amount := maxi(target.reduced(roundi(maxf(after_defense, 0.0))), balance.minimum_damage)
 	var through := target.soak(amount, events)
 	target.hp = maxi(target.hp - through, 0)
 	hit_damage += through
@@ -126,13 +154,17 @@ func deal_damage(target: Combatant, raw: float, can_crit: bool = true, hit_index
 	ev.value = target.hp
 	ev.is_crit = crit
 	ev.hit_index = hit_index
+	ev.weakness = weak
+	ev.class_multiplier = by_class
+	ev.type_multiplier = by_type
 	ev.delivery = move.delivery if move != null else MoveData.Delivery.MELEE
 	ev.attacker_size = caster.size_class
 	ev.hit_tier = AnimationResolver.tier_for(move.impact if move != null else 0, target.poise, hit_bands)
 	events.append(ev)
 	if target.is_alive():
 		change_energy(target, balance.energy_on_hit_taken)
-		_lose_layer(target)
+		if weak:
+			_lose_layer(target)
 	else:
 		var defeated := BattleEvent.new(BattleEvent.Type.UNIT_DEFEATED)
 		defeated.source = caster
@@ -146,8 +178,8 @@ func deal_damage(target: Combatant, raw: float, can_crit: bool = true, hit_index
 	return through
 
 
-## One hit takes one shield layer. The last one breaks the unit (it loses its turns for
-## balance.break_turns of its own turns and takes more damage; BattleSim refills the layers after).
+## A hit on a weakness takes one shield layer. The last one breaks the unit: its next turn is pushed
+## back and it takes more damage until that turn starts (BattleSim then refills the layers).
 func _lose_layer(target: Combatant) -> void:
 	if target.layers <= 0:
 		return
@@ -160,11 +192,11 @@ func _lose_layer(target: Combatant) -> void:
 	events.append(lost)
 	if target.layers > 0:
 		return
-	target.broken_turns_left = maxi(balance.break_turns, 1)
+	target.broken = true
+	target.action_value += balance.break_delay * balance.action_value_base / target.effective_speed()
 	var broke := BattleEvent.new(BattleEvent.Type.LAYERS_BROKEN)
 	broke.source = caster
 	broke.target = target
-	broke.value = target.broken_turns_left
 	events.append(broke)
 
 
@@ -196,6 +228,16 @@ func change_energy(unit: Combatant, delta: int) -> void:
 	ev.amount = unit.energy - before
 	ev.value = unit.energy
 	events.append(ev)
+
+
+## Switches a hero to its changed moves (TransformEffect); nothing happens the second time.
+func transform(unit: Combatant) -> void:
+	if unit.transform():
+		var ev := BattleEvent.new(BattleEvent.Type.TRANSFORMED)
+		ev.source = unit
+		ev.target = unit
+		ev.move = move
+		events.append(ev)
 
 
 ## Gives the squad skill points (SkillPointsEffect).

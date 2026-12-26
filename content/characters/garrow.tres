@@ -12,6 +12,9 @@
 [resource]
 script = ExtResource("script")
 id = &"garrow"
+elements = Array[StringName]([&"earth"])
+combat_class = &"lancer"
+combat_type = &"physical"
 weapon_class = &"shield_spear"
 display_name = "Garrow Thane"
 description = "A slow, heavily armoured bruiser."

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BalanceConfig" format=3]
 
 [ext_resource type="Script" path="res://game/content_types/balance_config.gd" id="1_5hr0q"]
+[ext_resource type="Resource" path="res://content/balance/class_table.tres" id="2_table"]
 
 [resource]
 script = ExtResource("1_5hr0q")
@@ -21,4 +22,16 @@ follow_up_turns_per_break = 1
 follow_up_chain_limit = 1
 layer_damage_multiplier = 0.7
 break_damage_multiplier = 1.4
-break_turns = 1
+break_delay = 0.25
+class_table = ExtResource("2_table")
+combat_type_bonus = 1.2
+tags = {
+&"servant": "Servant",
+&"magician": "Magician",
+&"swordsman": "Swordsman",
+&"king": "King",
+&"trailblazer": "Trailblazer",
+&"ninja": "Ninja",
+&"stand_user": "Stand user",
+&"martial_artist": "Martial artist"
+}

@@ -28,6 +28,9 @@ target_rule = 0
 [resource]
 script = ExtResource("1")
 id = &"aml_minion02"
+weaknesses = Array[StringName]([&"light", &"earth", &"arcane"])
+combat_class = &"rider"
+combat_type = &"physical"
 display_name = "Voidranger: Reaver"
 max_hp = 900
 shield_layers = 2

@@ -144,6 +144,36 @@ class Clock(unittest.TestCase):
         self.assertNotRegex(text, r"(?m)^[SBXN] \|")
 
 
+class Companion(unittest.TestCase):
+    """The stand's lines (K) of Jotaro's ultimate card. Nothing is written."""
+    PATH = os.path.join(REPO, "pipeline/jotaro/forms/Jotaro_Ultimate_TheWorld.form.md")
+
+    def card(self, old="", new=""):
+        text = ult.check_form.forms(self.PATH)[0]
+        assert old in text, old
+        return ult.Card("jotaro", self.PATH, text.replace(old, new, 1))
+
+    def test_the_card_passes_and_its_lines_are_read(self):
+        self.assertEqual(faults(self.card()), [])
+        self.assertIn("K | -300>-240", ult.body_card(self.card()))
+
+    def test_the_companion_must_be_at_the_enemy_for_every_blow_and_come_home(self):
+        for old, new, words in (("| -58>-54   | stay | front_of_target |", "| -58>-54   | stay | home |", "C -56"),
+                                ("| -6>40     | stay | front_of_target |", "| -6>40     | stay | home |", "C 0"),
+                                ("FLURRY: -56>-32", "FLURRY: -56>-30", "FLURRY")):
+            self.assertTrue(any(words in x for x in faults(self.card(old, new))), words)
+
+    def test_wire_writes_the_companion_cue_and_names_what_the_game_lacks(self):
+        plan = ult.build(self.card())
+        cue, = [c for c in plan["cues"] if c["kind"] == "companion"]
+        self.assertEqual(len(cue["path"]), len(self.card().rows["K"]))
+        self.assertEqual(cue["path"][0], "-150 stay home")
+        self.assertEqual(cue["path"][2], "-65 go front_of_target 1.0")
+        self.assertTrue(cue["path"][-1].startswith("33>60 stay home"))
+        self.assertEqual(sum(c["kind"] == "sfx" and c.get("name") == "hit_light" for c in plan["cues"]), 8)
+        self.assertTrue(any(n.startswith("NOT IN THE GAME YET: the 8 companion blows") for n in plan["notes"]))
+
+
 class Camera(unittest.TestCase):
     def setUp(self):
         card = ult.Card("alice", CARD)

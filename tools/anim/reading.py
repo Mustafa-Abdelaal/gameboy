@@ -110,14 +110,18 @@ def joined(found):
     return out
 
 
-def all_things(rows, freezes):
-    """-> (every new thing in order of time, with `have` = frames the viewer gets for it, the answers of the enemy, the things that are too short by themselves)"""
+def all_things(rows, freezes, run=()):
+    """-> (every new thing in order of time, with `have` = frames the viewer gets for it, the answers of the enemy, the things that are too short by themselves). run: the frames of a flurry, read as one thing"""
     hits = [(int(c[0]), c) for c in rows["C"] if c[3] in ("hit", "give")]
     single = hero_things(rows, [h for h, _ in hits]) + prop_things(rows) + face_things(rows)
     for t in single:
         t["own"] = None if t["end"] is None else t["end"] - t["start"]
     found = joined(single)
     for f, c in hits:
+        if f in run:
+            if f == min(run):
+                found.append(thing("C %d" % f, "THE FLURRY: %d hits" % len(run), "hit", f, None, "enemy"))
+            continue
         does = next((few(r[2]) for r in rows["E"] if span(r)[0] == f), "")
         more = any(0 < g - f < NEED["hit"] for g, _ in hits)      # one of several quick hits: only the last one must be read
         found.append(thing("C %d" % f, ("THE HIT" if f == 0 else "hit") + (": " + does if does else ""), "stamp" if more else "hit", f, None, "enemy"))
@@ -155,9 +159,9 @@ def fast_rows(rows):
     return out
 
 
-def pace(rows, freezes):
+def pace(rows, freezes, run=()):
     """-> (the line "What the viewer sees", the things)"""
-    found, answers, _ = all_things(rows, freezes)
+    found, answers, _ = all_things(rows, freezes, run)
     words = []
     for t in found:
         if t["kind"] == "blow":
@@ -170,9 +174,9 @@ def pace(rows, freezes):
     return "What the viewer sees: " + " > ".join(words) + ". After the last hit: %s" % seconds(span(rows["A"][-1])[1] - max(hits) + freezes.get(max(hits), 0))
 
 
-def problems(kind, rows, freezes, longest=None):
+def problems(kind, rows, freezes, longest=None, run=()):
     """[(FAIL or WARN, text)]. freezes: {frame: frozen frames}. longest: most frames this kind of move takes."""
-    found, answers, single = all_things(rows, freezes)
+    found, answers, single = all_things(rows, freezes, run)
     out, missing, said = [], 0, set()
     hits = [int(c[0]) for c in rows["C"] if c[3] in ("hit", "give")]
 

@@ -37,6 +37,9 @@ extends Resource
 ## A music cue (`music out`) that names no times of its own: seconds into the silence, and seconds back.
 @export var music_out_fade: float = 0.6  # tune-ok
 @export var music_out_back: float = 0.15  # tune-ok
+## A hero's theme: seconds to fade in (the battle music goes out in the same time) and to fade out.
+@export var hero_theme_fade_in: float = 1.0  # tune-ok
+@export var hero_theme_fade_out: float = 1.0  # tune-ok
 ## A muffled sound cue keeps only what is below this pitch (Hz), as if heard through a wall.
 @export var muffled_cutoff_hz: float = 700.0  # tune-ok
 ## A hurried or skipped ultimate ends before its sounds do: those of its timeline longer than this many seconds

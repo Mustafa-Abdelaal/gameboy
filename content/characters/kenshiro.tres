@@ -13,6 +13,10 @@
 [resource]
 script = ExtResource("script")
 id = &"kenshiro"
+elements = Array[StringName]([&"cosmic"])
+combat_class = &"assassin"
+combat_type = &"physical"
+tags = Array[StringName]([&"martial_artist"])
 pending_roster = true
 display_name = "Kenshiro"
 description = "The heir of Hokuto Shinken. He fights with bare hands and strikes hidden pressure points. His moves are borrowed until his own are built."

@@ -21,6 +21,9 @@ target_rule = 0
 [resource]
 script = ExtResource("1")
 id = &"marsh_brute"
+weaknesses = Array[StringName]([&"fire", &"ice", &"wind"])
+combat_class = &"rider"
+combat_type = &"physical"
 display_name = "Marsh Brute"
 max_hp = 1400
 shield_layers = 2

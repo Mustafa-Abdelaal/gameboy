@@ -5,7 +5,9 @@
 [ext_resource type="Resource" path="res://content/skins/shirou_default.tres" id="skin"]
 [ext_resource type="Resource" path="res://content/moves/shirou_basic.tres" id="basic"]
 [ext_resource type="Resource" path="res://content/moves/shirou_light.tres" id="light"]
-[ext_resource type="Resource" path="res://content/moves/shirou_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/shirou_reinforced_basic.tres" id="basic_after"]
+[ext_resource type="Resource" path="res://content/moves/shirou_rho_aias.tres" id="heavy_after"]
+[ext_resource type="Resource" path="res://content/moves/shirou_trace_on.tres" id="heavy"]
 [ext_resource type="Resource" path="res://content/moves/shirou_ultimate.tres" id="ultimate"]
 [ext_resource type="Resource" path="res://content/moves/shirou_assist.tres" id="assist"]
 [ext_resource type="Resource" path="res://content/moves/shirou_support.tres" id="support"]
@@ -13,6 +15,10 @@
 [resource]
 script = ExtResource("script")
 id = &"shirou"
+elements = Array[StringName]([&"arcane"])
+combat_class = &"saber"
+combat_type = &"physical"
+tags = Array[StringName]([&"magician", &"swordsman"])
 pending_roster = true
 display_name = "Shirou"
 description = "Emiya Shirou in his school uniform. His moves are borrowed until his own kit is built."
@@ -22,9 +28,11 @@ defense = 55
 speed = 100
 max_energy = 120
 basic = ExtResource("basic")
-light = ExtResource("light")
 heavy = ExtResource("heavy")
-ultimate = ExtResource("ultimate")
+changed_basic = ExtResource("basic_after")
+changed_light = ExtResource("light")
+changed_heavy = ExtResource("heavy_after")
+changed_ultimate = ExtResource("ultimate")
 assist = ExtResource("assist")
 support_skill = ExtResource("support")
 default_skin = ExtResource("skin")

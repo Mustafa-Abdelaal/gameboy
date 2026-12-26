@@ -12,6 +12,9 @@
 [resource]
 script = ExtResource("script")
 id = &"orrin"
+elements = Array[StringName]([&"light"])
+combat_class = &"caster"
+combat_type = &"magical"
 weapon_class = &"catalyst"
 display_name = "Orrin Vale"
 description = "A steady medic who heals from the support zone."

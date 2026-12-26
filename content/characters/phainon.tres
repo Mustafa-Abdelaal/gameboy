@@ -13,6 +13,10 @@
 [resource]
 script = ExtResource("script")
 id = &"phainon"
+elements = Array[StringName]([&"fire", &"light"])
+combat_class = &"saber"
+combat_type = &"physical"
+tags = Array[StringName]([&"swordsman"])
 display_name = "Phainon"
 description = "A filler character made with tools/make_character.sh."
 max_hp = 900

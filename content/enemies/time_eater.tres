@@ -82,6 +82,9 @@ shield = ExtResource("shield")
 [resource]
 script = ExtResource("1")
 id = &"time_eater"
+weaknesses = Array[StringName]([&"light", &"dark", &"cosmic"])
+combat_class = &"foreigner"
+combat_type = &"magical"
 display_name = "Time Eater"
 max_hp = 4000
 attack = 100

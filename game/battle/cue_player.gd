@@ -618,7 +618,7 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 		return
 	if target == null or not is_instance_valid(target):
 		target = null
-		if not (cue.is_opening_kind() or cue.kind in [&"fx_schedule", &"speed", &"face"] or cue.who == TimelineCue.Who.ACTOR):
+		if _needs_target(cue):
 			return
 	match cue.kind:
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover":
@@ -635,7 +635,7 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			if not _hurried() and _first_time(cue, idx):
 				_b.show_impact_cue(ev, seconds(cue.frames, _tl.fps))
 		&"shake":
-			_shake(cue, ev, target.global_position - actor.global_position)
+			_shake(cue, ev, target.global_position - actor.global_position if target != null else Vector3.ZERO)
 		&"vfx":
 			await _vfx(cue, ev, actor, target)
 		&"sfx":
@@ -905,7 +905,8 @@ func _spots(place: TimelineCue.Place, ev: BattleEvent, actor: CombatantView, tar
 		TimelineCue.Place.ACTOR:
 			out.append(actor.global_position)
 		TimelineCue.Place.TARGET:
-			out.append(target.global_position)
+			if target != null:  # a dim cue asks for no spot and may come without one
+				out.append(target.global_position)
 		_:
 			for view in _enemy_views(ev):
 				out.append(view.global_position)
@@ -1207,6 +1208,19 @@ func _start_schedule(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, ta
 	if player != schedule_player and is_instance_valid(player):
 		_extra_schedule_players.erase(player)
 		player.queue_free()
+
+
+## True when the cue works from whoever is hit, so it is dropped when the move has nobody but the attacker (a move on all
+## allies by a hero standing alone). Sounds, voices, camera and the rest still play.
+static func _needs_target(cue: TimelineCue) -> bool:
+	match cue.kind:
+		&"travel", &"hitstop", &"impact", &"flash", &"number", &"prop", &"companion":
+			return true
+		&"vfx":  # a named effect can stand elsewhere (TimelineCue.Place)
+			return cue.name.is_empty() or cue.place == TimelineCue.Place.TARGET
+		&"light":
+			return cue.place == TimelineCue.Place.TARGET
+	return false
 
 
 func _ultimate_skipped() -> bool:

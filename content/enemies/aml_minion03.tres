@@ -28,6 +28,9 @@ target_rule = 0
 [resource]
 script = ExtResource("1")
 id = &"aml_minion03"
+weaknesses = Array[StringName]([&"cosmic", &"fire", &"wind"])
+combat_class = &"assassin"
+combat_type = &"magical"
 display_name = "Voidranger: Distorter"
 max_hp = 900
 shield_layers = 2

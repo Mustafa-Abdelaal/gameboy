@@ -186,8 +186,9 @@ static func _steer_problems(skin: SkinData) -> Array[String]:
 	if skin.weapon_holds != null:
 		for p in skin.weapon_holds.validate():
 			out.append("skin %s: %s" % [skin.id, p])
-		if skin.weapon_scene == null:
-			out.append("skin %s: weapon_holds is set but the skin has no weapon in the right hand" % skin.id)
+		var left := skin.weapon_holds.hand == WeaponHolds.Hand.LEFT
+		if (skin.offhand_weapon_scene if left else skin.weapon_scene) == null:
+			out.append("skin %s: weapon_holds is set but the skin has no weapon in the %s hand" % [skin.id, "left" if left else "right"])
 	for timeline in skin.timelines.values() + skin.repeat_timelines.values():
 		for cue: TimelineCue in (timeline as MoveTimeline).cues if timeline is MoveTimeline else []:
 			if cue == null or cue.kind != &"steer":

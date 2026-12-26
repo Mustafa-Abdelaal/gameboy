@@ -130,5 +130,10 @@ func test_every_clip_of_every_thing_finds_its_parts() -> void:
 				var animation := player.get_animation(clip)
 				for track in animation.get_track_count():
 					var path := animation.track_get_path(track)
-					var found: Array = thing.get_node_and_resource(path)
-					assert_object(found[0]).override_failure_message("%s, clip %s: nothing at %s" % [file, clip, path]).is_not_null()
+					var target := thing.get_node_or_null(NodePath(path.get_concatenated_names()))
+					var is_there := target != null
+					if target is Skeleton3D:  # a bone is not a property, so get_node_and_resource never finds it
+						is_there = (target as Skeleton3D).find_bone(path.get_concatenated_subnames()) >= 0
+					elif is_there:
+						is_there = thing.get_node_and_resource(path)[0] != null
+					assert_bool(is_there).override_failure_message("%s, clip %s: nothing at %s" % [file, clip, path]).is_true()

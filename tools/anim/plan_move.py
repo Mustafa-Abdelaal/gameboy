@@ -10,6 +10,7 @@ import os
 import re
 
 import camera_pick
+import check_form
 import find_clip as fc
 import gesture_words
 import hit_clock
@@ -692,7 +693,8 @@ def cues(head, rows):
             code.append("C %s: a miss" % c[0])
         else:
             tier = LEVEL.get(c[5])
-            out.append((f, "number, sfx" + (", flash, hitstop, shake" if c[3] == "hit" else ""), ('tier = &"%s". ' % tier if tier else "") + "Sound: " + c[8]))
+            each = ", flash" if f in check_form.flurry(head, rows)[0] else ", flash, hitstop, shake"      # a flurry hit does not freeze
+            out.append((f, "number, sfx" + (each if c[3] == "hit" else ""), ('tier = &"%s". ' % tier if tier else "") + "Sound: " + c[8]))
     for v in rows["V"]:
         f = int(v[0].split(">")[0])
         name, there = preset(v[1], thrown)

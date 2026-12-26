@@ -91,11 +91,25 @@ A number an enemy subtracts from every hit it takes, after percentage defense. M
 **Status**:
 A timed effect on one character in a battle. A good one is a buff, a bad one a debuff. It lasts a number of the affected character's own turns, can stack up to a limit, and is removed when the character is defeated or the wave ends. The statuses are attack, defense and speed up or down, damage over time, heal over time, shield, taunt and stun. A **cleanse** is not a status but an effect that removes bad statuses. A **stun** makes the holder lose its turns. A hit that deals 0 damage applies no status.
 
-**Shield layers**: some enemies carry a number of layers; every hit removes one. When the last goes the enemy is **broken**: it loses its next turn and takes extra damage, then the layers refill. (Different from the boss's telegraph break.)
+**Element**: one of ten (fire, water, earth, wind, lightning, ice, light, dark, cosmic, arcane). A hero has one or two; a move may name its own.
+
+**Weakness**: an element an enemy is weak to. Only a hit of such an element takes toughness off it.
+
+**Toughness**: the shield layers some enemies carry (code name: shield layers). A hit on a weakness removes one. When the last goes the enemy is **broken**: its next turn is pushed back and it takes extra damage until that turn starts, then the toughness refills. (Different from the boss's telegraph break.)
+
+**Class**: the Fate/Grand Order class of a hero or enemy (Saber, Archer, ...); who hits whom harder is the class table. Not a role or a weapon class.
+
+**Combat type**: physical or magical. Each does more damage to the other.
+
+**Tag**: a label on a hero (servant, magician, ...) for later team bonuses in a run. The battle ignores it.
 _Avoid_: effect (an effect is one part of a move, see ADR 0002), aura
 
+**Changed state**:
+A hero's second set of moves, switched on by a transform for the rest of the battle (Shirou's Trace On).
+A **locked** slot is one that has no move until then.
+
 **Shield**:
-A status that holds a pool of absorb points. Damage that gets past defense and the flat damage cut eats the shield before it touches HP.
+A status that holds a pool of absorb points. Damage that gets past defense and the flat damage cut eats the shield before it touches HP. Two moves' shields stand side by side, the oldest eaten first; some also cut damage taken while up.
 
 **Taunt**:
 A status that forces the other side's single-target moves onto the taunting character. Moves that hit everyone ignore it.

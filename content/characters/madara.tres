@@ -13,6 +13,10 @@
 [resource]
 script = ExtResource("script")
 id = &"madara"
+elements = Array[StringName]([&"fire", &"earth"])
+combat_class = &"avenger"
+combat_type = &"magical"
+tags = Array[StringName]([&"ninja"])
 pending_roster = true
 display_name = "Madara"
 description = "A filler character made with tools/make_character.sh."
