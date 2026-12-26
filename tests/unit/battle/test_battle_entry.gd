@@ -152,6 +152,23 @@ func test_a_skip_at_any_moment_brings_the_boss_in() -> void:
 		_assert_boss_is_in(battle)
 
 
+func test_the_next_phase_changes_the_boss_music() -> void:
+	var battle := _battle()
+	battle.skip_opening()
+	battle._start_wave()
+	battle.skip_opening()
+	_assert_boss_is_in(battle)
+	var started := BattleEvent.new(BattleEvent.Type.BOSS_PHASE_STARTED)
+	started.source = battle._boss
+	started.phase = (battle._boss.data as EnemyData).phases[0]
+	battle._present_phase(started)
+	var second: StringName = battle.config.boss_phase_music_key
+	assert_str(String(second)).is_not_equal(String(battle.config.boss_music_key))
+	assert_bool(await _wait_until(func() -> bool: return battle._hub.music_override() == second)).is_true()
+	battle.restart()
+	assert_str(String(battle._hub.music_override())).is_empty()
+
+
 func test_a_battle_broken_off_leaves_nothing_on_the_screen() -> void:
 	var battle := _battle()
 	battle._stop_move()

@@ -27,3 +27,10 @@ extends Resource
 @export var bus: StringName = &"SFX"  # tune-ok
 ## The music bus ducks (gets quieter, see AudioMap.duck_db) for this many seconds when it plays. 0 = no ducking.
 @export var duck_seconds: float = 0.0  # tune-ok
+## Music only. Seconds per beat of this track: a change away from it waits for the next beat. 0 = change at once.
+@export var beat_seconds: float = 0.0  # tune-ok
+## Music only, WAV. What comes before this many seconds plays once (a lead-in); the loop comes back to here.
+@export var loop_from_seconds: float = 0.0  # tune-ok
+## Music only. Seconds this track takes to fade in, starting at once while the old one fades out.
+## Below 0: it waits for the old one to fade out, then takes AudioMap.music_fade_time.
+@export var fade_in_seconds: float = -1.0  # tune-ok

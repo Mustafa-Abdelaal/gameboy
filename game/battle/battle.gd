@@ -1941,6 +1941,8 @@ func _present_phase(ev: BattleEvent) -> void:
 		if t.a > 0.0:
 			tint = Color(t, 1.0)
 	_sfx(config.vfx.phase_sound)
+	if config.boss_phase_music_key != &"":
+		_hub.set_music_override(config.boss_phase_music_key)
 	if not view.play_moment(&"phase_change"):
 		view.play_attack(true)
 	_director.play_named(config.camera_rig.boss_move, null, ev.source)

@@ -14,8 +14,8 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"shirou_basic"
-display_name = "Jab"
-description = "Plain 1-hit basic."
+display_name = "Trace On"
+description = "Traces twin blades out of nothing and cuts once."
 kind = 0
 skill_point_change = 1
 energy_gain = 24

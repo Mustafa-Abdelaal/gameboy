@@ -360,9 +360,22 @@ def standing(s):
     return s["b"] - s["a"] if s["move"] == "still" else min(s["more"].get("hold", 0) + s["more"].get("stand", 0), s["b"] - s["a"])
 
 
+def set_text(scene):
+    """The set's scene file; a hero's own version (`<hero>_<set>.tscn`) is built on a shared one, so that file's text comes with it."""
+    text = wm.read(scene)
+    base = re.search(r'\[node name="\w+" instance=ExtResource\("(\w+)"\)\]', text)
+    path = base and re.search(r'type="PackedScene"[^\n]*path="res://([^"]+)" id="%s"' % base[1], text)
+    return text + (wm.read(path[1]) if path and path[1] != scene else "")
+
+
+def states_of(scene):
+    """The animations of a set: what a `set` row may play."""
+    return [n for lib in re.findall(r'\[sub_resource type="AnimationLibrary".*?(?=\n\[|\Z)', set_text(scene), re.S) for n in re.findall(r'"(\w+)": SubResource\(', lib)]
+
+
 def views_of(scene):
     """The cameras a set brings: two markers each, <view>_from and <view>_to."""
-    found = re.findall(r'\[node name="(\w+)_(from|to)" type="Marker3D"', wm.read(scene))
+    found = re.findall(r'\[node name="(\w+)_(from|to)" type="Marker3D"', set_text(scene))
     return sorted({v for v, _ in found if (v, "from") in found and (v, "to") in found})
 
 
@@ -606,7 +619,7 @@ def check(card):
         if not scene:
             bad("W %s" % r[0], "there is no set %s" % name, "one of: %s" % ", ".join(sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, SETS, "*.tscn")))))
             continue
-        known = re.findall(r'&?"(\w+)": SubResource\("Animation', wm.read(scene))
+        known = states_of(scene)
         for state, a, b in states:
             if state not in known:
                 bad("W %s set %s" % (r[0], name), "it has no state '%s'" % state, "one of: %s" % ", ".join(known))
