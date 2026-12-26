@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/star_platinum/star_platinum_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/toon/star_platinum_toon.tres" id="style_toon"]
+
+[resource]
+script = ExtResource("script")
+id = &"star_platinum_default"
+display_name = "Star Platinum (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"custom/Idle"
+anim_attack = &"custom/Slash"
+anim_hit = &"custom/Hit"
+anim_defeat = &"custom/Defeat"
+toon_preset = ExtResource("style_toon")
