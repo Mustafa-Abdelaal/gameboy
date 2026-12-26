@@ -1,6 +1,6 @@
 # Night log, 26 December 2026
 
-> Started 01:35. The plan is `START.md`, the rules every helper gets are `helper-brief.md`. After a crash: `START.md`, section 6.
+> Started 01:35, ended 12:57 on 26 December. The plan is `START.md`, the rules every helper gets are `helper-brief.md`. After a crash: `START.md`, section 6.
 
 ## Running now
 | Helper | Job | Folder | Agent id |
@@ -41,6 +41,7 @@
 - Shirou's full-screen picture (both blades, dawn sky, gears) and his own portrait. Not looked at: the portrait inside the battle bar and the picker.
 - Last full check 11:02-11:45: seven of eight parts pass; the tests ran out of time (30 minutes), no test failed. Run again 11:48-12:38 in one part: too slow again. Cause, measured: reloading all of `content/` (F9 in a battle, and three tests) holds 8.4 GB at its peak, because every file is loaded again for each file that points to it and all copies stay in memory. In Linux with room it takes 2 minutes; Windows had 6 to 7 GB free, swapped to disk and took 18. **To fix: `ContentRegistry.reload()` in `game/content/content_registry.gd` should load a shared file once.** Until then, F9 on a full PC can hang for many minutes. The data itself grew only 4% since the morning check.
 - The test runner no longer picks three parts when memory only allows one (its guess for three was lower than its measurement for two).
+- 12:57: every test has passed on the final version: 91 files in the 11:02 check, the other files one after another in Linux. Together with the seven parts that passed at 11:45 that is the whole full check, but not in one run.
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
