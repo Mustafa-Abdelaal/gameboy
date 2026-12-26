@@ -24,7 +24,7 @@ extends Resource
 @export var camera_distance: float
 @export var camera_fov: float
 ## Width over height of the board below which the view keeps its width instead of its height.
-@export var board_min_aspect: float = 2.0  # tune-ok: the .tres holds the value
+@export var board_min_aspect: float
 ## Added to the middle of the board to get the point the camera looks at.
 @export var camera_target: Vector3
 @export var sun_energy: float
