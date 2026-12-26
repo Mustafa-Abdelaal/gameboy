@@ -3,7 +3,7 @@
 Frames are 60 a second and frame 0 is the first blade's hit. From the owner's design
 (`pipeline/madara/briefs/Madara_design.md`, "Heavy Attack"): he summons a four-armed spirit behind himself and it
 strikes one enemy with four blades, one after another, while he barely moves. "Know your place."
-The voice line has no `N` row until it is recorded (it belongs at frame -60, before the first blade).
+His spoken line (Japanese) starts at frame -110 and is over before the first blade.
 
 The spirit is our own guardian, the Ashen Warden: ember-red and dark-bronze layered plate, a blank mask with one
 upright glowing slit under a crescent crest, hanging armour slabs that burn away into smoke instead of legs, and four
@@ -99,6 +99,7 @@ W | -96>24 | fire glow  | ember light on the floor and on him, around his hand
 W | 0>40    | fire light | around the enemy, fades
 W | 66>100  | jolt        | strong: the floor jumps
 N | -122 | layer_lattice_hum  | a low hum as the smoke rises
+N | -110 | madara_vo_heavy    | a calm threat before the first blade (Japanese, one of three)
 N | -88  | layer_lattice_chime | the blades form with a crystal sound
 N | -16  | swing_heavy | the first blade
 N | 8    | swing_heavy | the second blade

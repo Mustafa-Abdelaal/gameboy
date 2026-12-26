@@ -5,10 +5,10 @@
 ## Running now
 | Helper | Job | Folder | Agent id |
 |---|---|---|---|
-| implementer | Madara: Japanese voice in all four moves; buttons back sooner after the ultimate; first damage number on the first meteor | helper-1 | (started 04:30) |
+| implementer-hard | Madara: a face that blinks, shouts and winces | helper-1 | (started 06:45) |
 | implementer | Mash: her own basic and light | helper-2 | (started 04:50) |
 | implementer | Alice in Japanese; battle-moment lines for Alice, Gintoki and Mash; second-phase music for the boss | helper-3 | (started 04:36) |
-| implementer-hard | Kanshou and Bakuya as one shared weapon; Archer's sword field as a set two ultimates can open | helper-4 | (started 03:52) |
+| implementer-hard | Shirou: plan his four moves from the established story | helper-4 | (started 06:20) |
 
 ## Done
 - The full check runs its six short read-only checks three at a time instead of one after another (`9c3255ab`, joined).
@@ -26,6 +26,8 @@
 - Mash: her closed hand holds a grip on the shield's back in all outfits, the mark on her hair is gone (hair springs had sagged into the head), the armour's skirt hangs, and shield bubbles are clear enough to see every hero.
 - The look switcher was looked at: fine.
 - 05:05: full check on everything joined by 04:50: all tests pass; only the numbers-in-code check failed, on three technical numbers (fixed right after).
+- Shirou and Archer share the twin blades (drawn in light, break into shards) and the sword field. Shirou's fingers were mapped one joint off, now right. The sword field has only run in a test scene so far.
+- Madara speaks Japanese in all four moves, hurt and defeat: 11 of 13 lines are real game recordings, 2 are made by the voice model. His ultimate: the first damage number now shows on the first meteor, the black smoke is gone, the buttons come back about a second sooner (still 0.8 s later than planned). Worth a listen: "katon" may sound like "katan".
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.

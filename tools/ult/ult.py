@@ -149,6 +149,7 @@ def body_card(card):
 
 
 def form_lines(rows):
+    rows = dict(rows, C=[r for r in rows["C"] if not (r[0].startswith("-") and r[3] == "hit")])     # the first of two blows: check_form.py knows one hit
     return [" | ".join([lane] + r) for lane in "AECGFHPVWTD" for r in for_form_check(lane, rows[lane]) + (falls_of_set(rows) if lane == "P" else [])]
 
 
@@ -837,8 +838,40 @@ def build(card):
     cue(t(back["a"]), "camera_shot", name="idle")
     beats = [(r[1], wm.half(wm.span(r)[0]) - start, wm.half(wm.span(r)[1]) - start) for r in rows["A"]]
     beats = [(n, max(a, 0), b) for n, a, b in beats if b > max(a, 0)]
+    contact, gap = -start, hit["gap"]
+    early = early_hit(card)
+    if early is not None:       # two blows: the timeline's contact becomes the first one, the main one comes `gap` later
+        gap = -t(early)
+        contact -= gap
+        split_at_first_hit(cues, entries, gap, g(early))
     order = sorted(range(len(cues)), key=lambda n: (cues[n]["frame"], n))
-    return dict(cues=[cues[n] for n in order], entries=entries, contact=-start, gap=hit["gap"], beats=beats, sounds=sounds, notes=notes, no_drawing=no_drawing)
+    return dict(cues=[cues[n] for n in order], entries=entries, contact=contact, gap=gap, beats=beats, sounds=sounds, notes=notes, no_drawing=no_drawing)
+
+
+def early_hit(card):
+    """The card frame of the first blow of a two-hit ultimate: a `hit` C row before frame 0. None without one."""
+    found = [int(c[0]) for c in card.rows["C"] if c[0].startswith("-") and c[3] == "hit"]
+    hits = re.search(r"^hits = (\d+)", wm.read("content/moves/%s_ultimate.tres" % card.cid), re.M) if found else None
+    return found[0] if len(found) == 1 and hits and int(hits[1]) == 2 else None
+
+
+def split_at_first_hit(cues, entries, gap, early_frame):
+    """Counts everything from the first blow, `gap` timeline frames before the main one. A blow's own cues cannot come
+    before it, so what was timed before the main hit but after the first one now belongs to the first one."""
+    for c in cues:
+        if c["scope"] == MOVE:
+            c["frame"] += gap
+            if c["frame"] > 0:
+                c["scope"] = FIRST
+            elif c["kind"] in ("set", "prop"):      # their own frames count from the blow too
+                c["path"] = [re.sub(r"^-?[\d.]+(>-?[\d.]+)?", lambda m: ">".join(wm.num(float(x) + gap) for x in m[0].split(">")), line) for line in c["path"]]
+        elif c["scope"] == FIRST:       # the main hit's freeze, shake and so on stay with the main hit
+            c["frame"] += gap
+        elif c["kind"] == "sfx" and c["scope"] == EACH:     # the full blast only on the second blow; the first has its N rows
+            c["scope"] = LAST
+    for e in entries:       # the effect schedule counts 60 a second from the contact
+        at = (0 if e["at"] == "contact" else int(e["at"][len("contact"):])) - int(round(early_frame))
+        e["at"] = "contact" if at == 0 else "contact%+d" % at
 
 
 def cue_frame(line):

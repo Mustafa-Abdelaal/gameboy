@@ -52,3 +52,6 @@ move_hit_sounds = {
 &"madara_ultimate": &"ultimate_blast"
 }
 ultimate_takeover = ExtResource("ult_takeover")
+hurt_sound = &"madara_vo_hurt"
+hurt_heavy_sound = &"madara_vo_hurt_heavy"
+defeat_sound = &"madara_vo_die"
