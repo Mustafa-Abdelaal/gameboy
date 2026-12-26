@@ -1,15 +1,179 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://content/presentation/stage_sets/unlimited_blade_works.tscn" id="1"]
+[ext_resource type="Script" path="res://game/battle/stage_sets/archer_blade_works.gd" id="1"]
+[ext_resource type="Shader" path="res://game/battle/stage_sets/archer_blade_works_sky.gdshader" id="sky"]
+[ext_resource type="Shader" path="res://game/battle/stage_sets/archer_blade_works_ground.gdshader" id="ground"]
+[ext_resource type="Shader" path="res://game/battle/stage_sets/archer_blade_works_gears.gdshader" id="gears"]
+[ext_resource type="Shader" path="res://game/battle/stage_sets/archer_blade_works_swords.gdshader" id="swords"]
+[ext_resource type="Shader" path="res://game/battle/stage_sets/archer_blade_works_shards.gdshader" id="shards"]
+[ext_resource type="Shader" path="res://game/battle/stage_sets/archer_blade_works_dome.gdshader" id="dome"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/ground.res" id="gm"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/gear_shape.res" id="gmm"]
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Noise_106.png" id="cloud"]
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Avatar_Archer_00_Skill03_Gears_01.png" id="face"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_caliburn.res" id="caliburn"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_excalibur.res" id="excalibur"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_gram.res" id="gram"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_caladbolg.res" id="caladbolg"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_kanshou.res" id="kanshou"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_bakuya.res" id="bakuya"]
 
-[node name="UnlimitedBladeWorks" instance=ExtResource("1")]
-horizon = Color(0.86, 0.42, 0.18, 1)
-middle = Color(0.42, 0.17, 0.1, 1)
-top = Color(0.15, 0.06, 0.05, 1)
-sunlight = Color(1, 0.68, 0.44, 1)
-shade = Color(0.5, 0.34, 0.32, 1)
-fire = Color(1.0, 0.45, 0.12, 1)
-haze_from = 9.0
-haze_to = 62.0
-haze_most = 0.9
-smoke = 1.0
+[sub_resource type="SphereMesh" id="Ball"]
+radius = 125.0
+height = 250.0
+radial_segments = 48
+rings = 24
+
+[sub_resource type="QuadMesh" id="Screen"]
+
+[sub_resource type="ShaderMaterial" id="m_sky"]
+render_priority = 0
+shader = ExtResource("sky")
+shader_parameter/cloud_map = ExtResource("cloud")
+
+[sub_resource type="ShaderMaterial" id="m_ground"]
+render_priority = 0
+shader = ExtResource("ground")
+shader_parameter/cloud_map = ExtResource("cloud")
+
+[sub_resource type="ShaderMaterial" id="m_gears"]
+render_priority = 0
+shader = ExtResource("gears")
+shader_parameter/cloud_map = ExtResource("cloud")
+shader_parameter/face = ExtResource("face")
+
+[sub_resource type="ShaderMaterial" id="m_swords"]
+render_priority = 0
+shader = ExtResource("swords")
+shader_parameter/cloud_map = ExtResource("cloud")
+
+[sub_resource type="ShaderMaterial" id="m_shards"]
+render_priority = 3
+shader = ExtResource("shards")
+shader_parameter/cloud_map = ExtResource("cloud")
+
+[sub_resource type="ShaderMaterial" id="m_dome"]
+render_priority = 8
+shader = ExtResource("dome")
+shader_parameter/cloud_map = ExtResource("cloud")
+
+[sub_resource type="Animation" id="open"]
+length = 1.0
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:opened")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="idle"]
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:opened")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="close"]
+length = 1.0
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:opened")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="Clips"]
+_data = {
+&"close": SubResource("close"),
+&"idle": SubResource("idle"),
+&"open": SubResource("open")
+}
+
+[node name="UnlimitedBladeWorks" type="Node3D"]
+script = ExtResource("1")
+hides_arena_from = 0.9
+gives_arena_back_in = Array[StringName]([&"close"])
+gives_arena_back_from = 0.1
+hero_metres = 11.5
+burst_height = 0.9
+sword_meshes = Array[Mesh]([ExtResource("caliburn"), ExtResource("excalibur"), ExtResource("gram"), ExtResource("caladbolg"), ExtResource("kanshou"), ExtResource("bakuya")])
+sword_material = SubResource("m_swords")
+placing_seed = 7
+belts = Array[Vector4]([Vector4(4, 14, 55, 2.1), Vector4(14, 30, 240, 2.1), Vector4(30, 70, 320, 3.0)])
+size_spread = 0.3
+lean_degrees = 28.0
+buried_share = 0.16
+clear_metres = 3.2
+gear_mesh = ExtResource("gmm")
+gear_material = SubResource("m_gears")
+gear_spots = Array[Vector4]([Vector4(-22, 17, 88, 26), Vector4(9, 22, 95, 19), Vector4(30, 13, 90, 23), Vector4(-52, 34, 78, 20), Vector4(48, 38, 72, 17), Vector4(-20, 28, -92, 24), Vector4(34, 22, -88, 27), Vector4(-70, 30, -40, 18), Vector4(80, 24, 10, 20)])
+gear_turns = Array[Vector2]([Vector2(0.35, 0.1), Vector2(-0.5, 0.35), Vector2(0.4, 0.15), Vector2(-0.55, 0.3), Vector2(0.5, 0.4), Vector2(0.4, 0.15), Vector2(-0.32, 0.1), Vector2(0.5, 0.3), Vector2(-0.4, 0.3)])
+shard_count = 420
+shard_size = Vector2(0.05, 0.32)
+shard_material = SubResource("m_shards")
+shard_room = Vector3(30, 0.5, 14)
+
+[node name="Sky" type="MeshInstance3D" parent="."]
+material_override = SubResource("m_sky")
+mesh = SubResource("Ball")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+material_override = SubResource("m_ground")
+mesh = ExtResource("gm")
+
+[node name="Dome" type="MeshInstance3D" parent="."]
+material_override = SubResource("m_dome")
+extra_cull_margin = 16384.0
+mesh = SubResource("Screen")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Clips")
+}
+
+[node name="wide_from" type="Marker3D" parent="."]
+transform = Transform3D(0.96715, -0.02517, -0.25297, 0.00000, 0.99509, -0.09899, 0.25422, 0.09574, 0.96240, -3.40000, 1.10000, 17.50000)
+metadata/fov = 48.0
+
+[node name="wide_to" type="Marker3D" parent="."]
+transform = Transform3D(0.97357, -0.01643, -0.22778, 0.00000, 0.99741, -0.07193, 0.22837, 0.07003, 0.97105, -2.60000, 1.50000, 16.20000)
+metadata/fov = 48.0
+
+[node name="horizon_from" type="Marker3D" parent="."]
+transform = Transform3D(0.88583, 0.01956, -0.46359, 0.00000, 0.99911, 0.04214, 0.46401, -0.03733, 0.88504, -9.00000, 5.50000, 21.00000)
+metadata/fov = 55.0
+
+[node name="horizon_to" type="Marker3D" parent="."]
+transform = Transform3D(0.92033, -0.01439, -0.39088, 0.00000, 0.99932, -0.03679, 0.39114, 0.03386, 0.91971, -6.50000, 3.20000, 20.00000)
+metadata/fov = 55.0
+
+[node name="hero_from" type="Marker3D" parent="."]
+transform = Transform3D(-0.92981, 0.04945, 0.36471, 0.00000, 0.99093, -0.13437, -0.36805, -0.12494, -0.92137, 1.60000, 0.90000, 7.20000)
+metadata/fov = 42.0
+
+[node name="hero_to" type="Marker3D" parent="."]
+transform = Transform3D(-0.93834, 0.03398, 0.34403, 0.00000, 0.99516, -0.09829, -0.34571, -0.09223, -0.93380, 1.10000, 1.10000, 8.20000)
+metadata/fov = 42.0

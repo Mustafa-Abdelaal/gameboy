@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="UltimateTakeover" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/ultimate_takeover.gd" id="1_ut"]
+[ext_resource type="Resource" path="res://content/lighting/archer_ultimate.tres" id="2_dark"]
+
+[resource]
+script = ExtResource("1_ut")
+id = &"archer_splash_ultimate_takeover"
+lighting = ExtResource("2_dark")
+spot_color = Color(0.5, 0.75, 1, 1)
+spot_energy = 0.0
+spot_height = 4.5
+spot_radius = 1.1
+beam_color = Color(0.2, 0.55, 1, 0)
+beam_top_radius = 0.25
+pool_color = Color(0.1, 0.45, 1, 0.45)
+pool_soft_start = 0.45
+beam_top_strength = 0.35
+land_delay = 0.18
+land_seconds = 0.16
+fade_seconds = 0.35
+wipe_color = Color(0.015, 0.025, 0.06, 1)
+wipe_edge_color = Color(0.25, 0.7, 1, 1)
+wipe_seconds = 0.38
+wipe_width = 0.9
+wipe_edge_width = 0.025
+wipe_slant = 0.3
+short_seconds = 2.0
+skip_rate = 12.0
+target_slow_factor = 0.3
+front_light_color = Color(0.92, 0.95, 1, 1)
+front_light_energy = 1.2
+front_light_at = Vector3(0.8, 2.2, 1.8)
+back_light_color = Color(0.15, 0.55, 1, 1)
+back_light_energy = 6.0
+back_light_at = Vector3(-1.2, 2.4, -1.6)
+lamps_aim_height = 1.4
