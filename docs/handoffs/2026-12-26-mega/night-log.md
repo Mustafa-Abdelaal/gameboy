@@ -38,7 +38,7 @@
 - One out-of-date test of the move tools fixed (it failed since Phainon's heavy got a new plan on 25 December; the full check does not run those tests).
 - Shirou's ultimate "Unlimited Blade Works" (7.8 s, one blow, same damage as before). The film tool says no three times about his warm skin colour in the dawn light. Not measured: how much the sword field costs on the real graphics card (in software drawing a frame takes 28% longer). Rocks from the blow stay on the arena floor for a moment.
 - Kenshiro is in the game: his model rebuilt from his original file with his face bones (16 faces), portrait, 940 HP and 145 attack, attacks borrowed from bare-handed heroes. Left: his own moves (feet slide in the borrowed basic and heavy), cloth movement, a picture of him being hit, his own names checked.
-- Trap: `tools/pipeline/style_compare.sh <hero> compare` hangs forever at full processor use unless `original` ran first; it blocked all heavy jobs twice tonight. Needs a check at its start.
+- `tools/pipeline/style_compare.sh <hero> compare` ran forever when `original` had not run first, and blocked all heavy jobs twice tonight; it now stops at once and says so.
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
