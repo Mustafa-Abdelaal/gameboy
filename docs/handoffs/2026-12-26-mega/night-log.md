@@ -7,7 +7,7 @@
 |---|---|---|---|
 | implementer | Madara: the heavy (four-armed ember warrior) | helper-1 | (started 02:36) |
 | implementer | pick a look before a battle, remembered; Mash's outfits pickable | helper-2 | (started 02:26) |
-| implementer | which voices are Japanese; Gintoki's voice in Japanese | helper-3 | a864522552728c503 |
+| implementer | Welt, Mydei, Phainon: Star Rail's Japanese voices instead of English; cut battle-start, turn and victory lines | helper-3 | (started 03:00) |
 | implementer | Shirou: the uniform model through the pipeline (skeleton, look, standard moves) | helper-4 | (started 02:20) |
 
 ## Done
@@ -16,6 +16,8 @@
 - Shirou: model converted to three clothed outfits plus weapons (`inbox/shirou/converted/`, pictures in `preview/`), and what the story says about his weapons and magic (`pipeline/shirou/references/lore.md`).
 - Skins: a look takes all moves from the hero's main look and can recolour it without a new model file. First recolour: Mydei "Midnight", filmed (`docs/decisions/004-skins-with-a-base.md`).
 - Madara's basic (war fan sweep) and light "Great Fire Annihilation" (three fire bursts, all enemies), both filmed in a battle and looked at. Small fault left: his foot slides 16 cm in the basic.
+- Gintoki speaks Japanese: 10 lines (8 real game clips of his actor, 2 made by the voice model from his voice), with English subtitles. His heavy was filmed with its line. The bone-posed face has no mouth shape, so his lips stay still.
+- Voices, who still speaks English: Welt, Mydei, Phainon (Star Rail's Japanese pack is on your PC), Alice (made; her Genshin Japanese voice exists), Madara (not in the game yet).
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
@@ -31,6 +33,7 @@
 
 ## To play or listen to
 - Madara's basic and light.
+- Gintoki's lines, `gintoki_fine` first (cut out of a longer sentence; nobody has listened). Files: `assets/audio/gintoki/voice/`.
 - Mydei in his "Midnight" look (blue cloth, gold armour), as soon as looks can be picked.
 
 ## Notes
