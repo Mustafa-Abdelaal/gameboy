@@ -5,99 +5,89 @@
 
 [sub_resource type="Resource" id="carry"]
 script = ExtResource("hold")
-place = Vector3(0.3, -0.12, -0.36)
-yaw = 148.0
+place = Vector3(-0.3, -0.12, -0.36)
+yaw = -148.0
 tilt = 8.0
-roll = 198.0
+roll = 162.0
 
 [sub_resource type="Resource" id="coil"]
 script = ExtResource("hold")
-place = Vector3(0.26, -0.2, -0.36)
-yaw = 135.0
+place = Vector3(-0.26, -0.2, -0.36)
+yaw = -135.0
 tilt = 6.0
-roll = 162.0
+roll = 198.0
 
 [sub_resource type="Resource" id="swing"]
 script = ExtResource("hold")
-place = Vector3(0.36, -0.18, 0.06)
-yaw = 75.0
-roll = 172.0
+place = Vector3(-0.36, -0.18, 0.06)
+yaw = -75.0
+roll = 188.0
 
 [sub_resource type="Resource" id="bash"]
 script = ExtResource("hold")
-place = Vector3(0.08, -0.1, 0.42)
+place = Vector3(-0.08, -0.1, 0.42)
 tilt = -6.0
 roll = 180.0
 
 [sub_resource type="Resource" id="wheel_back"]
 script = ExtResource("hold")
-place = Vector3(0.32, -0.08, -0.34)
-yaw = 140.0
+place = Vector3(-0.32, -0.08, -0.34)
+yaw = -140.0
 tilt = 6.0
-roll = 210.0
+roll = 150.0
 
 [sub_resource type="Resource" id="wheel_swing"]
 script = ExtResource("hold")
-place = Vector3(0.36, -0.12, 0.1)
-yaw = 70.0
-roll = 110.0
+place = Vector3(-0.36, -0.12, 0.1)
+yaw = -70.0
+roll = 250.0
 
 [sub_resource type="Resource" id="wheel_hit"]
 script = ExtResource("hold")
-place = Vector3(0.06, -0.1, 0.42)
-roll = 20.0
+place = Vector3(-0.06, -0.1, 0.42)
+roll = 340.0
 
 [sub_resource type="Resource" id="low"]
 script = ExtResource("hold")
-place = Vector3(0.1, -0.42, 0.44)
+place = Vector3(-0.1, -0.42, 0.44)
 tilt = 14.0
-roll = 90.0
+roll = 270.0
 
 [sub_resource type="Resource" id="rise"]
 script = ExtResource("hold")
-place = Vector3(0.08, 0.12, 0.4)
+place = Vector3(-0.08, 0.12, 0.4)
 tilt = 24.0
-roll = 90.0
+roll = 270.0
 
 [sub_resource type="Resource" id="overhead"]
 script = ExtResource("hold")
-place = Vector3(0.05, 0.4, 0.18)
+place = Vector3(-0.05, 0.4, 0.18)
 tilt = 25.0
-left_hand = true
-left_at = Vector2(-0.2, 0.05)
 
 [sub_resource type="Resource" id="planted"]
 script = ExtResource("hold")
-place = Vector3(0.08, 0.0, 0.62)
+place = Vector3(-0.08, 0.0, 0.62)
 stands = true
-left_hand = true
-left_at = Vector2(-0.2, 0.25)
 
 [sub_resource type="Resource" id="lift"]
 script = ExtResource("hold")
-place = Vector3(0.08, 0.3, 0.3)
+place = Vector3(-0.08, 0.3, 0.3)
 tilt = 55.0
-left_hand = true
-left_at = Vector2(-0.2, 0.05)
 
 [sub_resource type="Resource" id="high"]
 script = ExtResource("hold")
-place = Vector3(0.05, 0.48, -0.02)
+place = Vector3(-0.05, 0.48, -0.02)
 tilt = 90.0
-left_hand = true
-left_at = Vector2(-0.2, 0.05)
 
 [sub_resource type="Resource" id="chop"]
 script = ExtResource("hold")
-place = Vector3(0.06, 0.18, 0.5)
+place = Vector3(-0.06, 0.18, 0.5)
 tilt = 40.0
-left_hand = true
-left_at = Vector2(-0.2, 0.1)
 
 [sub_resource type="Resource" id="peek"]
 script = ExtResource("hold")
-place = Vector3(0.62, 0.0, 0.2)
-yaw = 75.0
+place = Vector3(-0.62, 0.0, 0.2)
+yaw = -75.0
 stands = true
 
 [resource]
@@ -119,6 +109,7 @@ holds = Dictionary[StringName, ExtResource("hold")]({
 &"chop": SubResource("chop"),
 &"peek": SubResource("peek")
 })
+hand = 1
 face = Vector3(0, 1, 0)
 long_end = Vector3(-1, 0, 0)
 grip = Vector3(0, -0.095, 0)

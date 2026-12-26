@@ -441,19 +441,21 @@ func wear(look: StringName, times: Vector3) -> bool:
 	return true
 
 
-## A `steer` cue: the big weapon in the right hand goes where `path` says, on this fighter's own clock (WeaponSteer).
+## A `steer` cue: the big weapon in the hand the holds name (WeaponHolds.hand) goes where `path` says, on this fighter's own clock (WeaponSteer).
 ## False when this body has no weapon to steer, or its skin no holds.
 func steer_weapon(path: SteerPath, fps: float) -> bool:
-	if _defeated or (_run_weapon_holder != null and is_instance_valid(_run_weapon_holder)):
+	var left := _skin != null and _skin.weapon_holds != null and _skin.weapon_holds.hand == WeaponHolds.Hand.LEFT
+	if _defeated or (not left and _run_weapon_holder != null and is_instance_valid(_run_weapon_holder)):
 		return true  # a weapon of the run is in the hand instead
-	if _skin == null or _skin.weapon_holds == null or _skeleton == null or not is_instance_valid(_own_right_holder):
+	var holder := _own_left_holder if left else _own_right_holder
+	if _skin == null or _skin.weapon_holds == null or _skeleton == null or not is_instance_valid(holder):
 		return false
 	if _steer == null:
 		var steer := WeaponSteer.new()
 		steer.name = "WeaponSteer"
 		_add_bone_helper(_skeleton, steer, &"steer")
-		var hand := _skeleton.find_bone((_own_right_holder as BoneAttachment3D).bone_name)
-		if not steer.take(_skin.weapon_holds, _own_right_holder.get_child(0) as Node3D, hand):
+		var hand := _skeleton.find_bone((holder as BoneAttachment3D).bone_name)
+		if not steer.take(_skin.weapon_holds, holder.get_child(0) as Node3D, hand):
 			steer.queue_free()
 			return false
 		_steer = steer

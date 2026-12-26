@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://content/presentation/mash_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/mash_ultimate.tres" id="tl_ult"]
 [ext_resource type="PackedScene" path="res://assets/weapons/mash_weapon/mash_weapon.tscn" id="w_weapon"]
+[ext_resource type="PackedScene" path="res://assets/weapons/mash_sword/mash_sword.tscn" id="w_sword"]
 [ext_resource type="Resource" path="res://content/presentation/toon/mash_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/mash_ultimate_takeover.tres" id="ult_takeover"]
 [ext_resource type="Resource" path="res://content/presentation/styles/mash_snow.tres" id="style_snow"]
@@ -54,9 +55,10 @@ move_voice_sounds = {
 &"mash_heavy": &"mash_vo_heavy",
 &"mash_assist": &"mash_vo_assist"
 }
-weapon_scene = ExtResource("w_weapon")
-weapon_offset = Vector3(-0.0122, 0.0898, -0.0596)
-weapon_rotation_degrees = Vector3(-19.257, 90, -67.166)
+weapon_scene = ExtResource("w_sword")
+offhand_weapon_scene = ExtResource("w_weapon")
+offhand_weapon_offset = Vector3(0.0122, 0.0898, -0.0596)
+offhand_weapon_rotation_degrees = Vector3(19.257, 90, -67.166)
 weapon_holds = ExtResource("weapon_holds")
 toon_preset = ExtResource("style_toon")
 ultimate_takeover = ExtResource("ult_takeover")

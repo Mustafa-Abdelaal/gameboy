@@ -1,8 +1,8 @@
 class_name WeaponSteer
 extends SkeletonModifier3D
-## Steers the big weapon in a fighter's right hand by itself during a move (a `steer` cue): its place in front of the
-## body and the way its face looks come from named holds (WeaponHolds), blended one into the next (SteerPath). The right arm is
-## bent so that the fist stays on the grip, and the left hand lies on the weapon where a hold asks for it. The weapon
+## Steers the big weapon in a fighter's hand (WeaponHolds.hand, the right one unless said) by itself during a move (a `steer` cue): its place in front of the
+## body and the way its face looks come from named holds (WeaponHolds), blended one into the next (SteerPath). That arm is
+## bent so that the fist stays on the grip, and the other hand lies on the weapon where a hold asks for it. The weapon
 ## never sinks into the floor. The body stays with the clip. Runs on the fighter's own clock, before the cloth springs.
 ## All maths is in the skeleton's own space, with the body axes of its rest pose.
 
@@ -38,7 +38,8 @@ var _leaving := 0.0  # seconds a broken off path still takes to go, 0 = it is pl
 var _left_for := 0.0
 var _floor_y := 0.0  # the floor, world metres
 
-var _arms: Array[Arm] = []  # right, left
+var _arms: Array[Arm] = []  # the weapon's arm, the other one
+var _mirror := 1.0  # -1 when the weapon is in the left hand
 var _right := Vector3.RIGHT  # the body's own directions at rest
 var _ahead := Vector3.BACK
 var _weapon_axes := Basis.IDENTITY  # x = to the holder's left when the long end is down, y = the face, z = the long end, on the weapon
@@ -51,14 +52,16 @@ func take(holds: WeaponHolds, weapon: Node3D, hand: int) -> bool:
 	_holds = holds
 	_weapon = weapon
 	_hangs = weapon.transform
-	_arms = [_arm(sk, "Right", hand), _arm(sk, "Left", -1)]
+	var left := holds.hand == WeaponHolds.Hand.LEFT
+	_mirror = -1.0 if left else 1.0
+	_arms = [_arm(sk, "Left" if left else "Right", hand), _arm(sk, "Right" if left else "Left", -1)]
 	if _arms[0] == null or _arms[1] == null:
 		return false
 	var across := sk.get_bone_global_rest(_arms[0].upper).origin - sk.get_bone_global_rest(_arms[1].upper).origin
-	_right = Vector3(across.x, 0.0, across.z).normalized()
+	_right = Vector3(across.x, 0.0, across.z).normalized() * _mirror
 	_ahead = Vector3.UP.cross(_right)
 	for i in _arms.size():
-		_learn(sk, _arms[i], 1.0 if i == 0 else -1.0)
+		_learn(sk, _arms[i], _mirror if i == 0 else -_mirror)
 	var face := holds.face.normalized()
 	var down := holds.long_end.normalized()
 	_weapon_axes = Basis(face.cross(down), face, down)
@@ -196,7 +199,7 @@ func _lowest(_sk: Skeleton3D, at: Spot) -> float:
 
 # --- The arms --------------------------------------------------------------------
 
-## Bends the right arm so that the fist is on the grip. A grip out of reach comes nearer, and the weapon with it; one
+## Bends the weapon's arm so that the fist is on the grip. A grip out of reach comes nearer, and the weapon with it; one
 ## that `stands` (0 to 1) on the floor slides over the floor instead of being lifted.
 func _hold_grip(sk: Skeleton3D, at: Spot, weight: float, stands: float) -> void:
 	var arm := _arms[0]
@@ -224,16 +227,16 @@ func _hold_grip(sk: Skeleton3D, at: Spot, weight: float, stands: float) -> void:
 	_bend(sk, arm, shoulder + to_wrist, turn, elbow, weight)
 
 
-## Lays the left palm on the inside of the weapon at `spot` (WeaponHold.left_at).
+## Lays the other hand's palm on the inside of the weapon at `spot` (WeaponHold.left_at).
 func _lay_left(sk: Skeleton3D, weapon: Transform3D, spot: Vector2, weight: float) -> void:
 	var arm := _arms[1]
 	var shoulder := sk.get_bone_global_pose(arm.upper).origin
 	var was := sk.get_bone_global_pose(arm.hand).orthonormalized()
 	var metre := 1.0 / _size(sk)
 	var face := (weapon.basis * _weapon_axes.y).normalized()
-	var touch := weapon * (_holds.grip + (-_weapon_axes.x * spot.x - _weapon_axes.z * spot.y) * metre)
+	var touch := weapon * (_holds.grip + (-_weapon_axes.x * spot.x * _mirror - _weapon_axes.z * spot.y) * metre)
 	var way := touch - shoulder
-	var along := (way - face * way.dot(face)).normalized() if way.cross(face).length() > TINY else weapon.basis * _weapon_axes.x
+	var along := (way - face * way.dot(face)).normalized() if way.cross(face).length() > TINY else weapon.basis * _weapon_axes.x * _mirror
 	var from_hand := Basis(arm.fingers, arm.palm, arm.fingers.cross(arm.palm))
 	var turn := Basis(along, face, along.cross(face)) * from_hand.transposed()
 	var wrist := touch - (along * _holds.palm.x + face * _holds.palm.y) * metre
