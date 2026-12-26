@@ -311,6 +311,20 @@
       "source_animation": "Ani_TeamStandBy",
       "source_file": "pipeline/madara/work/shared/saber__Ani_TeamStandBy.glb"
     },
+    "Shared_ual2_Idle_FoldArms": {
+      "imported": "2026-12-26",
+      "library": "imported",
+      "options": {
+        "anim": "Idle_FoldArms_Loop",
+        "fingers": "1",
+        "fit-body": "1",
+        "loop": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh madara \"assets/animations/ual2/UAL2_Standard.glb\" --name Shared_ual2_Idle_FoldArms --loop --no-root-motion --anim Idle_FoldArms_Loop --fingers --fit-body",
+      "source_animation": "Idle_FoldArms_Loop",
+      "source_file": "assets/animations/ual2/UAL2_Standard.glb"
+    },
     "Shared_ual2_Sword_Heavy_Combo": {
       "imported": "2026-12-25",
       "library": "imported",
