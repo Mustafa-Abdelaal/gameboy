@@ -8,7 +8,7 @@
 | implementer-hard | Kenshiro: bring back his face bones, give him a character entry | helper-1 | (started 08:32) |
 | implementer | Mash: her heavy, Rampart Slam | helper-2 | (started 09:30) |
 | implementer-hard | Jotaro (Part 4) and Star Platinum: import both, Star Platinum stands behind him and hits | helper-3 | (started 08:55) |
-| implementer | Shirou: his ultimate, Unlimited Blade Works | helper-4 | (started 08:55) |
+| implementer | Shirou: his splash screen | helper-4 | (started 10:05) |
 
 ## Done
 - The full check runs its six short read-only checks three at a time instead of one after another (`9c3255ab`, joined).
@@ -37,6 +37,7 @@
 - Shirou's heavy "Unbending Strike" (one thrust, the enemy flies back, his blades fall apart), passes the film tool. His light's last blow has bent knees now, and his blades fade as he comes home.
 - Mash's basic "Shield Bash" and light "Shield Flurry" on her own movements. Her shield is steered by itself during a move (`content/presentation/weapon_holds/mash.tres`), so its face hits the enemy and never goes through her. The film tool still says no: it measures her hand, not the shield; one foot slides 40 cm at the end of the light.
 - One out-of-date test of the move tools fixed (it failed since Phainon's heavy got a new plan on 25 December; the full check does not run those tests).
+- Shirou's ultimate "Unlimited Blade Works" (7.8 s, one blow, same damage as before). The film tool says no three times about his warm skin colour in the dawn light. Not measured: how much the sword field costs on the real graphics card (in software drawing a frame takes 28% longer). Rocks from the blow stay on the arena floor for a moment.
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
