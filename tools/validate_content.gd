@@ -170,6 +170,13 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 				if weapon.find_child("Muzzle", true, false) != null:
 					muzzles += 1
 				weapon.free()
+		if skin.traced_pair != null:
+			for scene in [skin.traced_pair.right_weapon, skin.traced_pair.left_weapon]:
+				var weapon: Node = scene.instantiate() if scene != null else null
+				if weapon != null and weapon.find_child("Muzzle", true, false) == null:
+					out.append("skin %s: the traced weapon %s has no Marker3D named Muzzle" % [skin.id, scene.resource_path])
+				if weapon != null:
+					weapon.free()
 		if weapons > 0 and muzzles == 0:
 			out.append("skin %s: no held weapon has a Marker3D named Muzzle" % skin.id)
 		if not skin.weapon_shown_in.is_empty() and weapons == 0:

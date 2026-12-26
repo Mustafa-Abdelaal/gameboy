@@ -209,6 +209,11 @@ func _validate_bodies(out: PackedStringArray) -> void:
 					out.append("%s: %s" % [where, problem])
 				if not TimelineCue.WORN.has(cue.name):
 					out.append("%s: unknown thing to wear '%s' (known: %s)" % [where, cue.name, ", ".join(TimelineCue.WORN)])
+			&"blade":
+				if not TimelineCue.BLADE_VERBS.has(cue.name):
+					out.append("%s: unknown thing to do with a blade '%s' (known: %s)" % [where, cue.name, ", ".join(TimelineCue.BLADE_VERBS)])
+				if cue.who != TimelineCue.Who.ACTOR:
+					out.append("%s: only the attacker makes and breaks its own blades (who = ACTOR)" % where)
 			&"look":
 				if cue.frames <= 0:
 					out.append("%s needs 'frames' above 0: how long the head stays turned" % where)

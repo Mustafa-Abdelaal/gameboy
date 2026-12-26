@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/weapons/twin_blades/kanshou.glb" id="1_blade"]
+
+[node name="Kanshou" type="Node3D"]
+
+[node name="Blade" parent="." instance=ExtResource("1_blade")]
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.628, -0.038)

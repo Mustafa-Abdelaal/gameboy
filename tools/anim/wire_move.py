@@ -55,6 +55,8 @@ JOLT = re.compile(r"\bjolts?\b", re.I)
 GUSTS = ((r"pushed back|blown|blast|gust|pressed", "away", 1.0, 12), (r"swing|settle|sway", "toward", 0.35, 8), (r"lift|rise|float|updraft", "up", 0.8, 14))
 # Words of a D row -> what the hero wears for the time of the row (TimelineCue.WORN)
 WORN = ((r"\bsoot|\bsooty|\bsmudge", "soot"), (r"\bcrooked|\baskew", "crooked_hat"))
+# Words of a D row whose part is "blades", "left blade" or "right blade" -> the traced weapons of the hero (TimelineCue.BLADE_VERBS)
+BLADES = ((r"\bshatter|\bbreak", "shatter"), (r"\btrace|\btracing|\bappear", "trace"))
 WORN_IN, WORN_OUT = 2, 12    # timeline frames it takes to come, and at most to go
 LIGHT_IN = 2        # frames a light or a dimming takes to come (stage_cues.tres fade_min_frames)
 
@@ -138,7 +140,7 @@ def known_kinds():
 
 def limits():
     text = read("content/presentation/body_cues.tres")
-    return {k: float(v) for k, v in re.findall(r"^(path_max_\w+|speed_\w+) = ([\d.]+)", text, re.M)}
+    return {k: float(v) for k, v in re.findall(r"^(path_max_\w+|speed_\w+|blade_max_frames) = ([\d.]+)", text, re.M)}
 
 
 def known_sounds():
@@ -187,6 +189,16 @@ def worn_by(row):
     long = half(b) - half(a)
     out = max(min(long // 3, WORN_OUT), WORN_IN)
     return name, ["in %d" % WORN_IN, "hold %d" % max(long - WORN_IN - out, 0), "out %d" % out]
+
+
+def blades_of(row, most):
+    """What a D row does with the traced weapons: (cue name, timeline frames), or None when the row is about something else."""
+    part = re.search(r"(?:\b(left|right) )?\bblades?\b", row[1], re.I)
+    verb = next((name for pattern, name in BLADES if re.search(pattern, row[2], re.I)), None)
+    if not part or not verb:
+        return None
+    a, b = span(row)
+    return verb + ("_" + part[1].lower() if part[1] else ""), max(min(half(b) - half(a), most), 1)
 
 
 def surroundings(row, palettes, after, clock=None, drawn=0):
@@ -639,6 +651,10 @@ def build(cid, moment, head, rows, old_text):
         if worn:
             table.add("D", i, WRITTEN, "timeline: %s, %s (%s)" % (cue(at(a), "wear", 0 if a < clock.first else 3, name=worn[0], path=worn[1], who=1), worn[0], ", ".join(worn[1])))
             continue
+        blades = blades_of(r, int(lim["blade_max_frames"]))
+        if blades:
+            table.add("D", i, WRITTEN, "timeline: %s, %s in %d frames" % (cue(at(a), "blade", 0 if a < clock.first else 3, name=blades[0], frames=blades[1], who=1), blades[0], blades[1]))
+            continue
         wind = next((g for g in GUSTS if re.search(g[0], r[2], re.I)), None)
         if wind:
             begin = waits(a)
@@ -918,7 +934,7 @@ def warnings(cid, moment, name, plan, skin_text="", anims="move_anims"):
     if played and "custom/" + name not in played:
         out.append("WARN  the game still plays %s for %s_%s, not the clip of this form. Fix: run keep, and put the line it prints into content/skins/%s_default.tres." % (", ".join(played), cid, moment, cid))
     for c in plan["cues"]:
-        needs, what = WEAR_NEEDS.get(c.get("name"), ("", "")) if c["kind"] == "wear" else ("", "")
+        needs, what = WEAR_NEEDS.get(c.get("name"), ("", "")) if c["kind"] == "wear" else ("traced_pair", "traced blades") if c["kind"] == "blade" else ("", "")
         if needs and not re.search(r"^%s = " % needs, skin_text, re.M):
             out.append("WARN  the form asks for %s, but the skin of %s has no `%s`: nothing would show. Fix: take the D row out, or tell the owner the skin needs it." % (what, cid, needs))
     move = "content/moves/%s_%s.tres" % (cid, moment)

@@ -230,6 +230,13 @@ class Wire(unittest.TestCase):
         self.assertEqual((len(braces), int(braces[0]["frame"])), (1, -23))
         self.assertEqual(cues["path"][0]["scope"], first)
 
+    def test_a_d_row_draws_and_breaks_the_blades(self):
+        self.assertEqual(wm.blades_of(["-60>-20", "blades", "traced, grip to tip"], 90), ("trace", 20))
+        self.assertEqual(wm.blades_of(["0>30", "left blade", "shatters on the shield"], 90), ("shatter_left", 15))
+        self.assertEqual(wm.blades_of(["0>600", "right blade", "traced"], 90), ("trace_right", 90))
+        self.assertIsNone(wm.blades_of(["0>30", "coat", "blown back"], 90))
+        self.assertIsNone(wm.blades_of(["0>30", "blades", "swing"], 90))
+
     def test_a_freeze_without_a_number_is_no_freeze(self):
         text = self.wire(BASIC)
         self.assertNotIn("impact at", text)

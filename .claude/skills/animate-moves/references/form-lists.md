@@ -125,6 +125,8 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
 | `D` | "lift", "float", "updraft" | wind from below |
 | `D` | "trails", "follows" | nothing to write: the springs do it |
 | `D` | part `soot` | comic smudges on her face, gone at the row's last frame |
+| `D` | part `blades`, `left blade` or `right blade`: "traced" | lines of light draw the hero's blades in the hands, then they fill in, over the length of the row; they fade when the move ends. Skins with a `traced_pair` only (Shirou, Archer) |
+| `D` | the same parts: "shatters", "breaks" | the blade bursts into shards that turn to light; trace it again for a new one |
 | `D` | part `hat`, "crooked" | her hat sits askew, straight again at the row's last frame |
 | `W` | `jolt` ("strong", "weak") | the arena itself jumps, twice, and rolls out; its lamps swing |
 | `N` | a frame, a sound of audio.tres, what it is | a spoken line or a sound on its own frame, for example frame -30, `alice_vo_heavy_oh`, "...Oh." (the names: `voice-lines` skill) |

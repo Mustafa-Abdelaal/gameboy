@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/shirou/shirou_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/toon/shirou_toon.tres" id="style_toon"]
+[ext_resource type="Resource" path="res://content/presentation/traced/shirou_twin_blades.tres" id="blades"]
 
 [resource]
 script = ExtResource("script")
@@ -28,3 +29,4 @@ moments = {
 &"stagger_recover": &"imported/Shared_mydei_stagger_recover",
 &"victory": &"imported/Shared_mydei_victory"
 }
+traced_pair = ExtResource("blades")

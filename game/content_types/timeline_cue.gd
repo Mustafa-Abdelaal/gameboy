@@ -16,7 +16,7 @@ enum Scope {
 const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off", &"tell",
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip", &"fx_schedule",
 		&"path", &"speed", &"hide", &"show", &"react", &"finisher",
-		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up", &"look", &"jolt", &"wear"]
+		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up", &"look", &"jolt", &"wear", &"blade"]
 
 ## The kinds that make up an ultimate's opening. They need no target, and only the opening of a timeline
 ## with `hits_in_turn` plays them.
@@ -37,10 +37,13 @@ const PAIRS := {
 const LOOK_AT_CAMERA: StringName = &"camera"
 
 ## The kinds that act on one body, chosen by `who`.
-const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show", &"gust", &"look", &"wear"]
+const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show", &"gust", &"look", &"wear", &"blade"]
 
 ## What a wear cue can put on a fighter for a moment (WornLook).
 const WORN: Array[StringName] = [&"soot", &"crooked_hat"]
+
+## What a blade cue does with the weapons a fighter makes by magic (TracedWeapons.VERBS): both hands, or the named one.
+const BLADE_VERBS: Array[StringName] = [&"trace", &"trace_left", &"trace_right", &"shatter", &"shatter_left", &"shatter_right"]
 
 ## With scope LAST_HIT: what belongs to the blow, and so to the last one that really lands on each target. A body cue
 ## (BODY_KINDS) counts as one when `who` is TARGET.
@@ -50,7 +53,7 @@ const BLOW_KINDS: Array[StringName] = [&"hitstop", &"shake", &"vfx", &"sfx", &"f
 const STAGE_KINDS: Array[StringName] = [&"impact", &"finisher", &"speed", &"jolt", &"light", &"dim", &"fx_schedule"]
 
 ## The kinds that read `frames`.
-const LASTING_KINDS: Array[StringName] = [&"speed", &"gust", &"impact", &"hitstop", &"look", &"jolt"]
+const LASTING_KINDS: Array[StringName] = [&"speed", &"gust", &"impact", &"hitstop", &"look", &"jolt", &"blade"]
 
 ## What an ultimate's last hit flashes with: the black and white drawing, or a white-gold screen.
 const FINISHERS: Array[StringName] = [&"impact", &"white_gold"]
@@ -99,7 +102,7 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 @export var place: Place = Place.TARGET
 ## Vfx: the effect style's own camera shake plays with it. For a timeline without a `shake` cue.
 @export var own_shake: bool
-## Path, hide, show, gust, look, wear: whose body.
+## Path, hide, show, gust, look, wear, blade: whose body.
 @export var who: Who = Who.TARGET
 ## Path: the points, one line each, see BodyPath, e.g. "6 up 1.1 away 0.4 rise" and last "40 home". An attacker's path may
 ## begin with "for 11.5", the distance it was planned for; the battle then fits it to the real distance.
@@ -108,7 +111,7 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## Camera_move: when the move's marked moments happen, in frames after this cue, e.g. "release 14", "hit 21", see CameraMove.timed.
 ## Light, dim, wear: how many frames it takes to come, stays and takes to go: "in 1", "hold 3", "out 12", see StageCueConfig.times_of.
 @export var path: PackedStringArray
-## Speed, gust, look, jolt, impact (the black and white drawing on a normal move's main hit): how many frames it lasts.
+## Blade: how many frames the making or breaking takes (0 = the look's own time). Speed, gust, look, jolt, impact (the black and white drawing on a normal move's main hit): how many frames it lasts.
 ## Hitstop: how many frames instead of the tier's own (0 = the tier's).
 @export var frames: int
 ## Face: there at once instead of travelling to it, for a cue on a camera cut.

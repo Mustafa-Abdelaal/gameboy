@@ -30,7 +30,7 @@ the hit until every new thing has its [time to be seen](speed.md). Keep his orde
 | V, effects | frames, shelf name and picks, colour role, place, size | effect schedule |
 | W, surroundings | frames, what changes, note | dark stage, sets |
 | T, speed | frames, speed, note | slow motion |
-| D, cloth and hair | frames, part, what it does | gust of wind |
+| D, cloth and hair | frames, part, what it does | gust of wind; part `blades`, `left blade`, `right blade` with "traced" or "shatters": the hero's traced weapons |
 
 An ultimate has no `M` rows. The allowed words stand at the top of `tools/anim/check_form.py`.
 
