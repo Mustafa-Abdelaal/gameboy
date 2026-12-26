@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TracedPair" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/traced_pair.gd" id="1"]
+[ext_resource type="Resource" path="res://content/presentation/traced/trace_on.tres" id="look"]
+[ext_resource type="PackedScene" path="res://assets/weapons/twin_blades/bakuya.tscn" id="white"]
+[ext_resource type="PackedScene" path="res://assets/weapons/twin_blades/kanshou.tscn" id="black"]
+
+[resource]
+script = ExtResource("1")
+look = ExtResource("look")
+right_weapon = ExtResource("white")
+right_offset = Vector3(-0.0167, 0.0511, 0.0610)
+right_rotation_degrees = Vector3(-31.2, -8.0, -86.0)
+left_weapon = ExtResource("black")
+left_offset = Vector3(0.0167, 0.0511, 0.0610)
+left_rotation_degrees = Vector3(-31.2, 8.0, 86.0)
+grip_clip = &"custom/Block"
+grip_clip_second = 0.3

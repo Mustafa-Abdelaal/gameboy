@@ -800,7 +800,10 @@ def build(card):
     for r in rows["D"]:
         wind = next((w for w in wm.GUSTS if re.search(w[0], r[2], re.I)), None)
         a, b = (wm.half(x) for x in wm.span(r))
-        if wind:
+        blades = wm.blades_of(r, int(wm.limits()["blade_max_frames"]))
+        if blades:
+            cue(a, "blade", name=blades[0], who=1, frames=blades[1])
+        elif wind:
             cue(a, "gust", name=wind[1], who=1, frames=max(1, min(b - a, wind[3])), amount=round(wm.strength(r[2], wind[2]), 2) if wind[1] != "toward" else wind[2])
 
     # effects

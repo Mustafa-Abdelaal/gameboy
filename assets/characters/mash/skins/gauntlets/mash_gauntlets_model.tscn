@@ -4,6 +4,7 @@
 [ext_resource type="AnimationLibrary" path="res://assets/characters/mash/mash_anims.res" id="2_lib"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/mash/mash_imported.res" id="3_imported"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/mash/mash_stock.res" id="4_stock"]
+[ext_resource type="Script" path="res://game/battle/hand_grip.gd" id="5_grip"]
 
 [node name="MashModel" type="Node3D"]
 
@@ -16,3 +17,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 libraries/custom = ExtResource("2_lib")
 libraries/imported = ExtResource("3_imported")
 libraries/stock = ExtResource("4_stock")
+
+[node name="HandGrip" type="Node" parent="Wrap"]
+script = ExtResource("5_grip")
+bends = Dictionary[StringName, Vector3]({
+&"index_a_r": Vector3(0, 0, 75),
+&"index_b_r": Vector3(0, 0, 85),
+&"index_c_r": Vector3(0, 0, 55),
+&"middle_a_r": Vector3(0, 0, 78),
+&"middle_b_r": Vector3(0, 0, 85),
+&"middle_c_r": Vector3(0, 0, 55),
+&"ring_a_r": Vector3(0, 0, 80),
+&"ring_b_r": Vector3(0, 0, 85),
+&"ring_c_r": Vector3(0, 0, 55),
+&"pinky_a_r_jo": Vector3(0, 0, 82),
+&"pinky_b_r": Vector3(0, 0, 85),
+&"pinky_c_r": Vector3(0, 0, 55),
+&"thumb_r_jo": Vector3(0, -10, 30),
+&"thumb_a_r_jo": Vector3(0, -30, 25),
+&"thumb_b_r": Vector3(0, -35, 20)
+})

@@ -55,6 +55,7 @@ var _defeat_tween: Tween
 var _wobble: Tween
 var _smooth: MotionSmoothing  # blend times, interpolation, easing, hit-stop (content/animation_map/motion_smoothing.tres)
 var _inertia: PoseInertializer  # the clip switch fade (bone helper), or null when off or no skeleton
+var _traced: TracedWeapons  # weapons made by magic, made by the first blade cue
 var _worn_look: WornLook  # soot, a crooked hat (bone helper), made by the first wear cue
 var _head_look: HeadLook  # turns the head to the other fighter (bone helper), or null without a head bone
 var _eye_point: Variant = null  # where the last look_toward() pointed, for the eyes
@@ -114,8 +115,8 @@ const SMOOTHING_PATH := "res://content/animation_map/motion_smoothing.tres"
 const HEAD_LOOK_PATH := "res://content/presentation/head_look.tres"
 ## Bone helpers (skeleton modifiers) run in child order under the skeleton. Every helper goes
 ## through `_add_bone_helper()`, which keeps this order: the clip switch fade (inertialization), look-at, eyes, squash,
-## and the cloth springs last (so cloth reacts to the final body pose).
-const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"eyes", &"squash", &"worn", &"cloth"]
+## worn things, closed hands, and the cloth springs last (so cloth reacts to the final body pose).
+const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"eyes", &"squash", &"worn", &"grip", &"cloth"]
 const BONE_HELPER_META := &"bone_helper"
 ## A hit-stop count at or below this many seconds is done (float rounding, not a feel number).
 const FREEZE_DONE_SECONDS := 0.000001  # tune-ok
@@ -422,6 +423,43 @@ func wear(look: StringName, times: Vector3) -> bool:
 		return false
 	_worn_look.wear(look, times)
 	return true
+
+
+## A `blade` cue: the weapons of the skin's traced_pair are drawn in light into the hands, or break there
+## (TracedWeapons.VERBS). `seconds` 0 = the look's own time. False when this body has no such weapon.
+func play_blades(verb: StringName, seconds: float) -> bool:
+	if _defeated:
+		return true
+	if _skin == null or _skin.traced_pair == null or _skeleton == null:
+		return false
+	if _traced == null:
+		_make_traced()
+	var known := _traced.play(verb, seconds)
+	_make_room_for_traced()
+	return known
+
+
+func _make_traced() -> void:
+	_traced = TracedWeapons.new()
+	_traced.name = "TracedWeapons"
+	add_child(_traced)
+	_traced.setup(_skin.traced_pair, _skeleton)
+	var clip := _skin.traced_pair.grip_clip
+	if clip == &"" or _anim == null or not _anim.has_animation(clip):
+		return
+	var grip := GripHands.new()
+	grip.name = "GripHands"
+	if grip.learn(_skeleton, _anim.get_animation(clip), _skin.traced_pair.grip_clip_second):
+		_add_bone_helper(_skeleton, grip, &"grip")
+		_traced.grip = grip
+	else:
+		grip.free()
+
+
+## The placeholder of the run's weapon steps aside while a traced weapon is in its hand.
+func _make_room_for_traced() -> void:
+	if _run_weapon_holder != null and is_instance_valid(_run_weapon_holder):
+		_run_weapon_holder.visible = not _traced.holds(TracedWeapons.Hand.RIGHT)
 
 
 func _release_look() -> void:
@@ -1190,6 +1228,9 @@ func tick(dt: float) -> void:
 		_skeleton.advance(step)
 	if _trail != null:
 		_trail.tick(step)  # after the pose, on this fighter's clock: a hit-stop returned above
+	if _traced != null:
+		_traced.tick(step)
+		_make_room_for_traced()
 	_update_face_shadow()
 
 
@@ -1641,6 +1682,8 @@ func end_body_cues() -> void:
 		_head_look.release()
 	if _worn_look != null:
 		_worn_look.leave(_config.body_cues.worn_leave_seconds)
+	if _traced != null:
+		_traced.leave()
 	_end_gusts()
 	_end_brace()
 	_path = null
@@ -1731,6 +1774,9 @@ func place(at: Vector3, look_target: Vector3) -> void:
 		_head_look.reset()
 	if _worn_look != null:
 		_worn_look.reset()
+	if _traced != null:
+		_traced.reset()
+		_make_room_for_traced()
 	if _trail != null:
 		_trail.clear()  # a teleport: no ribbon from the old spot
 		_trail.set_emitting(false)
@@ -1857,11 +1903,11 @@ func flash(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT, sh
 
 
 ## The meshes that are this fighter's body: the model or capsule with whatever it holds. Not the turn ring,
-## the blob shadow, status auras or the weapon trail.
+## the blob shadow, status auras, the weapon trail or the lines of a traced weapon.
 func body_meshes() -> Array[MeshInstance3D]:
 	var out: Array[MeshInstance3D] = []
 	for mesh: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
-		if not mesh is WeaponTrail and not mesh.mesh is QuadMesh:
+		if not mesh is WeaponTrail and not mesh.mesh is QuadMesh and not mesh.has_meta(TracedWeapons.LINES_META):
 			out.append(mesh)
 	return out
 

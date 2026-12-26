@@ -67,6 +67,8 @@ const REACTIONS: Array[StringName] = [&"brace", &"light", &"heavy", &"launch", &
 @export var worn_fade_min_frames: int
 @export var worn_max_frames: int
 @export var worn_leave_seconds: float
+## The longest a `blade` cue may take to make or break the weapons, in frames of its timeline (its look: TracedWeaponLook).
+@export var blade_max_frames: int
 @export_group("White-gold finisher")
 ## The flash starts in the first colour, turns into the second during the hold, then fades (frames at 30 per second).
 @export var finisher_white: Color
@@ -108,6 +110,8 @@ func validate() -> PackedStringArray:
 		out.append("body cues: a wear cue needs soot_picture")
 	if worn_fade_min_frames <= 0 or worn_max_frames <= 0 or worn_leave_seconds <= 0.0:
 		out.append("body cues: worn_fade_min_frames, worn_max_frames and worn_leave_seconds must be above 0")
+	if blade_max_frames <= 0:
+		out.append("body cues: blade_max_frames must be above 0")
 	if finisher_hold_frames < 0 or finisher_fade_frames <= 0:
 		out.append("body cues: finisher_hold_frames must not be negative, finisher_fade_frames must be above 0")
 	return out
@@ -121,6 +125,9 @@ func cue_problems(cue: TimelineCue) -> PackedStringArray:
 			out.append("cue speed at frame %d: amount %s is out of range: 1 is normal speed, allowed is %s to %s" % [cue.frame, cue.amount, speed_min, speed_max])
 		if cue.frames > speed_max_frames:
 			out.append("cue speed at frame %d lasts %d frames, more than the %d allowed" % [cue.frame, cue.frames, speed_max_frames])
+	elif cue.kind == &"blade":
+		if cue.frames > blade_max_frames:
+			out.append("cue blade at frame %d lasts %d frames, more than the %d allowed" % [cue.frame, cue.frames, blade_max_frames])
 	elif cue.kind == &"wear":
 		var times := StageCueConfig.times_of(cue.path)
 		if times.x + times.y + times.z > worn_max_frames:

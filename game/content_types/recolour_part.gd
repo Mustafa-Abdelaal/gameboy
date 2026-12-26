@@ -3,7 +3,7 @@ extends Resource
 ## The new colours of one toon material of a model (see SkinRecolour).
 
 ## The highest area number plus one: a light map marks 8 areas (material IDs), a second texture set 8 more.
-const AREAS := 16
+const AREAS := 16  # texture layout size # tune-ok
 
 ## Mesh and material this is for, as in the toon preset's ToonSurface.
 @export var mesh_name: String
@@ -41,7 +41,7 @@ func problems(surface: ToonSurface) -> Array[String]:
 			out.append("dyes: '%s' is not an area number (0 to %d)" % [area, AREAS - 1])
 		elif surface.kind == ToonSurface.Kind.HAIR and area != 0:
 			out.append("dyes: hair has only area 0, not %d" % area)
-		elif area >= 8 and not surface.has_second_set():
+		elif area >= 8 and not surface.has_second_set():  # texture layout size # tune-ok
 			out.append("dyes: area %d is in the second texture set, which this material does not have" % area)
 		if not dyes[area] is Color or dyes[area].a <= 0.0 or dyes[area].a > 1.0:
 			out.append("dyes[%s]: needs a colour with a strength (alpha) above 0 and up to 1" % area)

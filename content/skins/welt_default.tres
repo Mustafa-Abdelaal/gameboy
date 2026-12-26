@@ -99,3 +99,12 @@ weapon_scene = ExtResource("w_cane")
 weapon_offset = Vector3(0.102, 0.04, 0.013)
 weapon_rotation_degrees = Vector3(0, 40, -90)
 skirt_physics = ExtResource("cloth")
+moment_voice_sounds = {
+&"battle_start": &"welt_vo_battle_start",
+&"turn_start": &"welt_vo_turn_start",
+&"ultimate_ready": &"welt_vo_ultimate_ready",
+&"weakness_break": &"welt_vo_weakness_break",
+&"revived": &"welt_vo_revived",
+&"healed": &"welt_vo_healed",
+&"battle_won": &"welt_vo_battle_won"
+}

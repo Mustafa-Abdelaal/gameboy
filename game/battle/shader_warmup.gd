@@ -72,6 +72,7 @@ func run(battle: Node) -> void:
 		fx.global_position = chest
 	_draw_props(chest)
 	_draw_schedules(battle.sim.party, chest)
+	_draw_traced(battle.sim.party, chest)
 
 	var hero := Node3D.new()
 	var boss := Node3D.new()
@@ -134,6 +135,16 @@ func _draw_props(at: Vector3) -> void:
 			part.visible = true
 		add_child(thing)
 		thing.global_position = at
+
+
+## The traced weapons of the party: the metal, its lines of light and its shards.
+func _draw_traced(party: Array[Combatant], at: Vector3) -> void:
+	for unit in party:
+		var pair: TracedPair = unit.skin.traced_pair if unit.skin != null else null
+		if pair != null:
+			var sample := TracedWeapons.sample(pair)
+			add_child(sample)
+			sample.global_position = at
 
 
 ## Every layered effect scene (GravityFx) that the party's effect schedules start, all layers at once.

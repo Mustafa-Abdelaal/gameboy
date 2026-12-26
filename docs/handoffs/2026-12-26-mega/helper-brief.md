@@ -21,7 +21,7 @@ folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/b
   needs no heavy program.
 - Stop only processes you started yourself. Clean up your own files in `/tmp`: it is memory.
 
-**Checks.** Run only the tests of what you changed, plus `tools/godot.sh headless --script res://tools/validate_content.gd`. Report what
+**Checks.** After touching a `.gd` file run `tools/check_magic_numbers.sh` (seconds). Run only the tests of what you changed, plus `tools/godot.sh headless --script res://tools/validate_content.gd`. Report what
 failed, with the output. A picture must be looked at (Read the PNG at reduced size) before you say it is right.
 
 **Rules of the game.** Gameplay numbers live in `content/`, never in `.gd`. New moves are readable at normal speed; light attacks have

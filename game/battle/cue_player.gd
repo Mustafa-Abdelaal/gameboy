@@ -653,6 +653,10 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 					var times := StageCueConfig.times_of(cue.path)
 					if not body.wear(cue.name, Vector3(times) * seconds(1, _tl.fps)):
 						_warn_once("wear %s %s" % [cue.name, body.holder_id()], "wear cue: %s has nothing to wear '%s' on, skipped. Its skin names the parts in soot_meshes and hat_bones" % [body.holder_id(), cue.name])
+		&"blade":
+			for body in _bodies(cue, ev, idx, actor, target):
+				if not _hurried() and not body.play_blades(cue.name, seconds(cue.frames, _tl.fps) if cue.frames > 0 else 0.0):
+					_warn_once("blade %s" % body.holder_id(), "blade cue: %s has no weapon to make for '%s', skipped. Its skin names the pair in traced_pair" % [body.holder_id(), cue.name])
 		&"jolt":
 			_jolt_arena(cue, idx)  # not awaited: the timeline goes on beside it
 		&"face":
