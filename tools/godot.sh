@@ -6,7 +6,8 @@
 #
 # Usage:
 #   tools/godot.sh editor              open the editor on this project
-#   tools/godot.sh run [args...]       run the game (extra args go to Godot)
+#   tools/godot.sh run [args...]       run the game (extra args go to Godot); imports first if
+#                                      game files changed since the last import
 #   tools/godot.sh headless [args...]  run Godot headless on this project with the given args
 #   tools/godot.sh import              import all assets headless, then quit
 # Exits with Godot's exit code.
@@ -54,11 +55,30 @@ fi
 cmd="${1:-}"
 [[ $# -gt 0 ]] && shift
 
+# Godot only rebuilds its list of named scripts (class_name) and its imported assets during an
+# import. Without one, a run after a merge or a pull fails with "Could not find type ...".
+STAMP="$PROJECT_DIR/.godot/last_import"
+
+import_project() {
+  "$GODOT" --headless --path "$PROJECT_PATH" --import "$@" || return
+  touch "$STAMP"
+}
+
+needs_import() {
+  [[ ! -f "$STAMP" ]] ||
+    [[ -n "$(cd "$PROJECT_DIR" && find game content assets addons -newer "$STAMP" -print -quit)" ]]
+}
+
 case "$cmd" in
   editor)   "$GODOT" --path "$PROJECT_PATH" --editor "$@" ;;
-  run)      "$GODOT" --path "$PROJECT_PATH" "$@" ;;
+  run)
+    if needs_import; then
+      echo "godot.sh: game files changed, importing first (about 1-2 minutes)..." >&2
+      import_project || echo "godot.sh: the import failed, starting the game anyway." >&2
+    fi
+    "$GODOT" --path "$PROJECT_PATH" "$@" ;;
   headless) "$GODOT" --headless --path "$PROJECT_PATH" "$@" ;;
-  import)   "$GODOT" --headless --path "$PROJECT_PATH" --import "$@" ;;
+  import)   import_project "$@" ;;
   *)
     echo "Usage: tools/godot.sh {editor|run|headless|import} [args...]" >&2
     exit 2 ;;
