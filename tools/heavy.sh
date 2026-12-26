@@ -80,6 +80,22 @@ take_folder() {
   done
   rm -f "$ticket"
 }
+# Fair between folders too: a job that has waited FAIR seconds for memory goes before every younger job. Without this,
+# small tests kept eating the memory a film was waiting for (two films waited over 25 minutes on 26 Dec 2026).
+# A job that could never fit in this machine's memory holds nobody up.
+FAIR=${HEAVY_FAIR:-480}; since="${HEAVY_SINCE:-$(date +%s)}"; needs="$S/needs"; mkdir -p "$needs"
+note="$needs/$(printf '%012d' "$since").$$.${linux_mb:-$mb}"
+trap 'rm -f "$ticket" "$note"' EXIT
+older_waits() {   # prints the process number of an older job that is owed the memory
+  local t s p n total; total=$(free -m | awk '/^Mem:/{print $2}')
+  for t in $(ls "$needs" 2>/dev/null | sort); do
+    IFS=. read -r s p n <<< "$t"
+    [ "$p" = $$ ] && return
+    kill -0 "$p" 2>/dev/null || { rm -f "$needs/$t"; continue; }
+    s=$((10#$s)); [ "$s" -ge "$since" ] && return
+    [ $(($(date +%s) - s)) -ge "$FAIR" ] && [ $((n + 1000)) -le "$total" ] && { echo "$p"; return; }
+  done
+}
 why=""; take_folder
 win=$(echo "$here" | sed -E 's#^/mnt/([a-z])/#\U\1:/#; s#/#\\#g')
 while :; do
@@ -91,6 +107,10 @@ while :; do
   press=$(awk '/^some/{sub("avg10=","",$2); print int($2)}' /proc/pressure/memory 2>/dev/null); press=${press:-0}
   [ -z "$why" ] && [ "$press" -gt 10 ] && why="the machine is short of memory right now (pressure $press)"
   if [ -z "$why" ] && [ $pool != win ]; then f=$(wsl_free); n=${linux_mb:-$mb}; [ "$f" -lt $((n + 1000)) ] && why="WSL has $f MB free, this needs $n + 1000"; fi
+  if [ $pool != win ]; then
+    [ -n "$why" ] && : > "$note"
+    [ -z "$why" ] && { p=$(older_waits); [ -n "$p" ] && why="an older job (process $p) has waited long for memory and goes first"; }
+  fi
   # WSL itself lives in Windows memory: a Linux job must leave Windows HOST_MB, or the whole of WSL (and every session) can go down
   if [ -z "$why" ] && [ $pool = wsl ]; then f=$(win_free); [ -n "$f" ] && [ "$f" -lt $HOST_MB ] && why="Windows itself has only $f MB free, it needs $HOST_MB"; fi
   if [ -z "$why" ] && [ $pool != wsl ]; then
@@ -101,6 +121,7 @@ while :; do
     fi
   fi
   if [ -z "$why" ]; then
+    rm -f "$note"
     # oom_score_adj: if Linux ever runs out of memory, it stops this job first and never a Claude session
     ( echo 900 > /proc/self/oom_score_adj 2>/dev/null; exec "$@" ) 8>&- 9>&- &
     pid=$!
