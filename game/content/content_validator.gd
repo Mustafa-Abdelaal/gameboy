@@ -160,6 +160,7 @@ static func validate(resources: Array) -> PackedStringArray:
 				problems.append("%s: %s" % [_label(res), p])
 		elif res is SkinData:
 			_check_skin_base(res, problems)
+			problems.append_array(res.validate_idle_variations())
 		elif res is FaceExpressions:
 			problems.append_array(res.validate())
 		elif res is WeaponLookConfig:

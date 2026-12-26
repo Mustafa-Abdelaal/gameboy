@@ -61,6 +61,10 @@ extends Resource
 @export var hand_weapon_rotation_degrees: Vector3 = Vector3.ZERO
 ## Clip names for this skin. Empty = the global presentation config.
 @export var anim_idle: StringName
+## Things this skin does now and then over its idle while it waits, and the seconds between two of them
+## (from, to). Empty = only the idle.
+@export var idle_variations: Array[IdleVariation] = []
+@export var idle_variation_every: Vector2 = Vector2.ZERO
 @export var anim_attack: StringName
 @export var anim_hit: StringName
 @export var anim_defeat: StringName
@@ -400,3 +404,13 @@ func move_clip(move_id: StringName, hit_index: int, repeat := false) -> StringNa
 	if not clips is Array or clips.is_empty():
 		return &""
 	return StringName(clips[mini(hit_index, clips.size() - 1)])
+
+
+## Problems with the idle variations (the content validator asks).
+func validate_idle_variations() -> Array[String]:
+	var out: Array[String] = []
+	for v in idle_variations:
+		out.append_array(v.validate() if v != null else ["%s: an empty idle variation" % id])
+	if not idle_variations.is_empty() and (idle_variation_every.x <= 0.0 or idle_variation_every.y < idle_variation_every.x):
+		out.append("%s: idle_variation_every needs seconds (from, to)" % id)
+	return out

@@ -1363,6 +1363,7 @@ func _add_view(unit: Combatant, at: Vector3, look_target: Vector3) -> void:
 	_units_root.add_child(view)
 	view.fx = fx
 	view.setup(unit, config)
+	view.idle_foe = _first_foe_view.bind(unit)
 	view.place(at, look_target)
 	_show_run_weapon(view, unit)
 	_director.body_heights[unit.key] = BodyMeasure.height_of(view, config, Content.registry)
@@ -1380,6 +1381,14 @@ func _add_view(unit: Combatant, at: Vector3, look_target: Vector3) -> void:
 	if not unit.is_party():
 		status.z_index = -unit.slot  # the tag above a neighbour's bar keeps its chips readable
 	status.set_compact(unit.in_back_row)
+
+
+## The view of the first opponent of `unit` still standing: where an idle variation's eyes go. Null when none.
+func _first_foe_view(unit: Combatant) -> CombatantView:
+	for other in (sim.enemies if unit.is_party() else sim.party):
+		if other.is_alive() and views.has(other.key):
+			return views[other.key]
+	return null
 
 
 ## A party hero holding a weapon from the run shows it in the hand (a placeholder shape by class).

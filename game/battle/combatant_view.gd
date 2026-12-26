@@ -33,6 +33,17 @@ var _holder_id: StringName
 var _weapon_class: StringName  # class of the held run weapon, empty = none
 var _weapon_id: StringName
 var _pair_clip: StringName  # idle clip shared with a living partner (pair idles), empty = none
+var _variation: IdleVariation  # the idle variation playing now, or null
+var _variation_wait := -1.0  # seconds until the next one; below 0 = not waiting
+var _variation_time := 0.0
+var _variation_row := 0
+var _variation_last := -1
+var _stowed: BoneAttachment3D  # where the variation put the right-hand weapon, or null
+var _stow_from := Transform3D.IDENTITY  # where the weapon's way to or from the bone started
+var _stow_time := 0.0
+var _stow_back := false
+## Gives the fighter an idle variation's eyes go to (the battle sets it), or null.
+var idle_foe := Callable()
 var _clips := {}  # kind (idle, attack, ...) -> clip name that exists in the model
 var _motion: PlaceholderMotion
 var _muzzle: Marker3D
@@ -683,7 +694,127 @@ func _has_clip(kind: StringName) -> bool:
 	return _anim != null and _clips.get(kind, &"") != &""
 
 
+## Plays `variation` now, if the fighter stands in its idle and has the clip. True when it started.
+func play_idle_variation(variation: IdleVariation) -> bool:
+	if not _is_waiting() or variation == null or not _anim.has_animation(variation.clip):
+		return false
+	_variation = variation
+	_variation_time = 0.0
+	_variation_row = 0
+	_anim.get_animation(variation.clip).loop_mode = Animation.LOOP_NONE
+	_set_blend(&"idle")
+	_anim.play(variation.clip)
+	_anim.queue(_clips[&"idle"])
+	_switch_started()
+	return true
+
+
+func _is_waiting() -> bool:
+	return _has_clip(&"idle") and _variation == null and not _defeated and not _readying and _held_loop() == &"" \
+		and _anim.current_animation == String(_clips[&"idle"])
+
+
+## Starts an idle variation when its time has come, and drives the face and weapon of the one playing.
+func _tick_idle_variation(step: float) -> void:
+	if _variation != null:
+		if _anim.current_animation != String(_variation.clip):
+			_end_idle_variation()
+		else:
+			_variation_time += step
+			_drive_idle_variation(step)
+		return
+	if _skin == null or _skin.idle_variations.is_empty() or not _is_waiting():
+		_variation_wait = -1.0
+		return
+	if _variation_wait < 0.0:
+		_variation_wait = randf_range(_skin.idle_variation_every.x, _skin.idle_variation_every.y)
+	_variation_wait -= step
+	if _variation_wait > 0.0:
+		return
+	_variation_wait = -1.0
+	var count := _skin.idle_variations.size()
+	var pick := randi() % count
+	if pick == _variation_last:
+		pick = (pick + 1) % count  # not the same one twice in a row
+	_variation_last = pick
+	play_idle_variation(_skin.idle_variations[pick])
+
+
+func _drive_idle_variation(step: float) -> void:
+	var rows := _variation.face_rows()
+	while _variation_row < rows.size() and _variation_time >= rows[_variation_row][0]:
+		var row: Array = rows[_variation_row]
+		_variation_row += 1
+		if _face != null:
+			if idle_foe.is_valid():
+				eyes_on(idle_foe.call())
+			_face.hold(row[1], false, 1.0, row[2])
+	if _variation.weapon_bone == &"" or not is_instance_valid(_own_right_holder):
+		return
+	var away := _variation_time >= _variation.weapon_from and _variation_time < _variation.weapon_until
+	if away and _stowed == null:
+		_stow_weapon()
+	if _stowed == null:
+		return
+	if not away and not _stow_back and _variation_time >= _variation.weapon_until:
+		_stow_back = true
+		_stow_time = 0.0
+		var weapon := _stowed.get_child(0) as Node3D
+		weapon.reparent(_own_right_holder, true)
+		_stow_from = weapon.transform
+	_stow_time += step
+	var held := _stow_back
+	var parent: Node = _own_right_holder if held else _stowed
+	if parent.get_child_count() == 0:
+		return  # back in the hand for good
+	var goal := _weapon_place(_skin.weapon_offset, _skin.weapon_rotation_degrees) if held \
+		else _weapon_place(_variation.weapon_offset, _variation.weapon_rotation_degrees)
+	var share := 1.0 if _variation.weapon_move_seconds <= 0.0 else clampf(_stow_time / _variation.weapon_move_seconds, 0.0, 1.0)
+	var node := parent.get_child(0) as Node3D
+	var at := _stow_from.interpolate_with(goal, smoothstep(0.0, 1.0, share))
+	node.transform = at
+
+
+func _weapon_place(offset: Vector3, degrees: Vector3) -> Transform3D:
+	var basis_of := Basis.from_euler(Vector3(deg_to_rad(degrees.x), deg_to_rad(degrees.y), deg_to_rad(degrees.z)))
+	return Transform3D(basis_of, offset)
+
+
+func _stow_weapon() -> void:
+	var bone := _skeleton.find_bone(_variation.weapon_bone) if _skeleton != null else -1
+	if bone < 0 or _own_right_holder.get_child_count() == 0:
+		return
+	_stowed = BoneAttachment3D.new()
+	_stowed.name = "StowedWeapon"
+	_stowed.bone_name = _variation.weapon_bone
+	_skeleton.add_child(_stowed)
+	_stowed.transform = _skeleton.get_bone_global_pose(bone)  # in place before the weapon moves over
+	var weapon := _own_right_holder.get_child(0) as Node3D
+	weapon.reparent(_stowed, true)
+	_stow_from = weapon.transform
+	_stow_time = 0.0
+	_stow_back = false
+
+
+## The weapon back in the hand and the face back to normal. No-op without a variation.
+func _end_idle_variation() -> void:
+	if _variation == null:
+		return
+	_variation = null
+	_stow_back = false
+	if is_instance_valid(_stowed):
+		if _stowed.get_child_count() > 0:
+			var weapon := _stowed.get_child(0) as Node3D
+			weapon.reparent(_own_right_holder, false)
+		_stowed.queue_free()
+		_stowed = null
+	if is_instance_valid(_own_right_holder) and _own_right_holder.get_child_count() > 0:
+		(_own_right_holder.get_child(0) as Node3D).transform = _weapon_place(_skin.weapon_offset, _skin.weapon_rotation_degrees)
+	release_face()
+
+
 func _play_idle() -> void:
+	_end_idle_variation()
 	_readying = false
 	if _held_loop() != &"":
 		_anim.play(_held_loop())
@@ -701,6 +832,7 @@ func _play_once(kind: StringName) -> void:
 
 
 func _play_clip(clip: StringName, kind: StringName = &"attack", then: StringName = &"") -> void:
+	_end_idle_variation()
 	_warp_keys = PackedVector2Array()  # any new clip plays at its own pace
 	_readying = false
 	# No stop() here: in Godot 4.8 it switches the old clip off, and play() then has nothing to
@@ -1240,6 +1372,7 @@ func tick(dt: float) -> void:
 		_advance_warped(step)
 	else:
 		_anim.advance(step)
+	_tick_idle_variation(step)
 	if _face != null:
 		_face.set_swinging(_swing_clip != "" and _anim.current_animation == _swing_clip)
 		_face.tick(step)  # right after the body clip, before the skeleton's own advance
@@ -1574,6 +1707,7 @@ func is_cue_hidden() -> bool:
 ## A face cue: this expression stays until the next one, release_face(), a hit on this body or its defeat.
 ## False when its face has none for the word; a body without a moving face just keeps the one it has.
 func hold_face(word: StringName, cut := false, strength := 1.0, look: StringName = &"") -> bool:
+	_end_idle_variation()  # a move's face wins; the variation's would let it go again
 	return _face == null or _face.hold(word, cut, strength, look)
 
 
