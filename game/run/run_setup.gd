@@ -42,3 +42,35 @@ static var fixed_encounter: StringName = &""
 ## True once the `--golden` command-line flag has been used (by the main menu or the battle scene),
 ## so it starts the golden battle only the first time and later battles are endless again.
 static var golden_flag_used := false
+
+## True when the player picks the squad for the next battle (team select): a fixed fight then plays with
+## `squad` instead of its own heroes. False for `--golden`, the capture tools and the benches.
+static var picked_squad := false
+
+## Which battle the next one is, golden or endless waves, both with the squad the player picks. The one
+## place a screen chooses, so the switch can move (team select).
+static func choose_battle(golden: bool) -> void:
+	fixed_encounter = &"golden" if golden else &""
+	picked_squad = true
+
+
+const REHEARSE_ARG := "--rehearse="
+## True once the main menu has used `--rehearse=<hero>`, so later battles are normal again.
+static var rehearse_flag_used := false
+
+
+## The hero named by `--rehearse=<hero>` among `args`, empty when the flag is not there.
+static func rehearse_arg(args: PackedStringArray) -> StringName:
+	for arg in args:
+		if arg.begins_with(REHEARSE_ARG):
+			return StringName(arg.trim_prefix(REHEARSE_ARG))
+	return &""
+
+
+## What to print when `--rehearse=` names a hero the game does not have.
+static func unknown_hero_message(hero_id: StringName) -> String:
+	var names := PackedStringArray()
+	for id in Content.registry.ids_of(&"CharacterData"):
+		names.append(String(id))
+	names.sort()
+	return "rehearsal: there is no hero '%s'. Valid names: %s" % [hero_id, ", ".join(names)]

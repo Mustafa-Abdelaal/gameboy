@@ -7,6 +7,7 @@ const HERO := &"welt"
 
 func after_test() -> void:
 	RunSetup.rehearse_hero = &""
+	RunSetup.rehearse_flag_used = false
 	Engine.time_scale = 1.0
 
 
@@ -16,6 +17,33 @@ func _battle() -> Node3D:
 	add_child(battle)
 	auto_free(battle)
 	return battle
+
+
+## The menu with its scene changes recorded instead of carried out.
+func _menu(opened: Array) -> Control:
+	var menu: Control = load("res://game/main/main_menu.tscn").instantiate()
+	menu._change_scene = func(path: String) -> void: opened.append(path)
+	add_child(menu)
+	auto_free(menu)
+	return menu
+
+
+func test_the_rehearse_flag_goes_straight_into_the_battle_once() -> void:
+	var opened: Array = []
+	var menu := _menu(opened)
+	assert_bool(menu._open_rehearsal(PackedStringArray(["--rehearse=welt"]))).is_true()
+	assert_array(opened).contains_exactly([BATTLE_SCENE])
+	assert_str(String(RunSetup.rehearse_hero)).is_equal("welt")
+	assert_bool(menu._open_rehearsal(PackedStringArray(["--rehearse=welt"]))).is_false()  # back on the menu
+
+
+func test_an_unknown_hero_stays_on_the_menu_and_names_the_valid_ones() -> void:
+	var opened: Array = []
+	var menu := _menu(opened)
+	assert_bool(menu._open_rehearsal(PackedStringArray(["--rehearse=nobody"]))).is_false()
+	assert_array(opened).is_empty()
+	var message := RunSetup.unknown_hero_message(&"nobody")
+	assert_str(message).contains("'nobody'").contains("welt").contains("mash")
 
 
 func test_rehearsal_battle_has_one_hero_and_one_training_dummy() -> void:

@@ -49,7 +49,7 @@ func setup(run: RunState, config: HubPresentationConfig, battle_config: BattlePr
 	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_overlay)
 	_build_world()
-	_vp.size_changed.connect(_layout_overlay)
+	_vp.size_changed.connect(_on_resized)
 	refresh()
 
 
@@ -107,6 +107,17 @@ func _build_world() -> void:
 	_views.resize(_tile_pos.size())
 	_heroes_by_slot.resize(_tile_pos.size())
 	_captions_for(rows, support_x, pitch)
+
+
+## A board narrower than the config's shape (a tall window) keeps the width it shows at that shape,
+## so the row names and the support tile stay on screen.
+func _on_resized() -> void:
+	if _camera == null or _vp.size.y <= 0:
+		return
+	var narrow := float(_vp.size.x) / _vp.size.y < _cfg.board_min_aspect
+	_camera.keep_aspect = Camera3D.KEEP_WIDTH if narrow else Camera3D.KEEP_HEIGHT
+	_camera.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(_cfg.camera_fov) / 2.0) * _cfg.board_min_aspect)) if narrow else _cfg.camera_fov  # tune-ok: half angles
+	_layout_overlay()
 
 
 func _add_tile(zone: Board.Zone, at: Vector3) -> void:

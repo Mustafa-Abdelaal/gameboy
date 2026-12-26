@@ -26,6 +26,28 @@ extends Resource
 @export var fade_time := 0.18
 @export var fade_hold := 0.05
 
+@export_group("Dialogs")
+@export var dialog_dim: Color
+@export var dialog_width: float
+@export var dialog_padding: float
+@export var dialog_gap: int
+@export var dialog_title_size: int
+@export var dialog_button_height: float
+@export var dialog_button_size: int
+
+@export_group("Options and controls list")
+@export var section_heading_size: int
+@export var row_text_size: int
+@export var table_head_size: int
+@export var table_what_width: float
+@export var table_keys_width: float
+@export var table_pad_width: float
+@export var table_gap: Vector2i
+@export var slider_width: float
+@export var slider_step: float
+@export var slider_value_width: float
+@export var options_column_gap: int
+
 const PATH := "res://content/ui/ui_style.tres"  # loaded on first use (a preload would loop back into this script)
 static var _cached: UiStyle
 

@@ -144,14 +144,16 @@ var _rehearse_last := ""  # the last move key pressed in rehearsal: basic, light
 var _rehearse_pending := ""  # a move to play as soon as the fresh battle has started
 var _rehearse_enemy: StringName = &""  # rehearsal mode: the enemy to practise on, else the training dummy
 var _rehearse_repeat := false  # rehearsal mode: every use counts as a later one
-const REHEARSE_ARG := "--rehearse="
 const REHEARSE_MOVE_ARG := "--rehearse-move="
 const REHEARSE_ENEMY_ARG := "--rehearse-enemy="  # practise against this enemy instead of the dummy
 const REHEARSE_REPEAT_ARG := "--rehearse-repeat"  # play moves as from their second use in a battle (SkinData.repeat_timelines)
 const REHEARSE_CRIT_ARG := "--rehearse-crit"  # every hit of the practising hero that can crit does
-const REHEARSE_KEYS := {KEY_1: "basic", KEY_2: "light", KEY_3: "heavy", KEY_4: "ultimate"}
+const REHEARSE_KEYS := {KEY_Q: "basic", KEY_E: "light", KEY_R: "heavy", KEY_1: "ultimate", KEY_KP_1: "ultimate"}
+const REHEARSE_REPLAY_KEY := KEY_T
 const REHEARSE_KINDS := {"basic": MoveData.Kind.BASIC, "light": MoveData.Kind.LIGHT, "heavy": MoveData.Kind.HEAVY}
-var _target_mode := false  # the player picked an action on purpose, so Escape backs out of it
+var _target_mode := false  # the player picked another move than the default, so Escape backs out of it
+var _aiming: Combatant  # the hero whose called ultimate is waiting for its target to be confirmed, else null
+var _unaimed: Array[Combatant] = []  # heroes whose ultimate the player called but has not confirmed yet
 const ACTION_KINDS := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY, MoveData.Kind.SIGNATURE]
 
 
@@ -203,12 +205,16 @@ func _ready() -> void:
 	_change_squad_button.pressed.connect(_on_change_squad_pressed)
 	_pause_menu.resume_requested.connect(_close_pause)
 	_pause_menu.give_up_requested.connect(_give_up)
+	_pause_menu.restart_requested.connect(func() -> void:
+		_close_pause()
+		restart())
 	if autoplay_actions < 0:
 		autoplay_actions = _autoplay_from_args()
 	_rehearse_id = RunSetup.rehearse_hero
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with(REHEARSE_ARG):
-			_rehearse_id = StringName(arg.trim_prefix(REHEARSE_ARG))
+		if arg.begins_with(RunSetup.REHEARSE_ARG):
+			if not RunSetup.rehearse_flag_used:  # after the menu forwarded it, later battles are normal
+				_rehearse_id = StringName(arg.trim_prefix(RunSetup.REHEARSE_ARG))
 		elif arg.begins_with(REHEARSE_MOVE_ARG):
 			_rehearse_pending = arg.trim_prefix(REHEARSE_MOVE_ARG)
 		elif arg.begins_with(REHEARSE_ENEMY_ARG):
@@ -216,7 +222,7 @@ func _ready() -> void:
 		elif arg == REHEARSE_REPEAT_ARG:
 			_rehearse_repeat = true
 	if _rehearse_id != &"" and Content.registry.character(_rehearse_id) == null:
-		push_warning("rehearsal: no hero '%s', using a normal battle" % _rehearse_id)
+		printerr(RunSetup.unknown_hero_message(_rehearse_id))
 		_rehearse_id = &""
 	if _rehearse_id != &"" and AnimationMapStore.developer_mode():
 		_tuning = (load("res://game/battle/tuning_panel.tscn") as PackedScene).instantiate()
@@ -520,23 +526,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_cancel") and not _end_screen.visible:
 		_sfx(&"ui_back")
-		if _choosing and _swap_mode:
-			_select_skill(_selected_skill)  # leave swap mode
-		elif _choosing and _target_mode:
-			_target_mode = false
-			_select_skill(null)  # back out of target mode
-			_director.show_turn(sim.current_actor(), true)
-		else:
+		if not _take_back():
 			_open_pause()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_pause") and not _end_screen.visible:
+		_open_pause()
+		get_viewport().set_input_as_handled()
+	elif _choosing and _is_right_click(event) and not _end_screen.visible:
+		if _take_back():
+			_sfx(&"ui_back")
+			get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_accept") and _choosing:
 		_sfx(&"ui_confirm" if _swap_mode or _selected_skill != null else &"ui_error")
 		_confirm_selected()
 		get_viewport().set_input_as_handled()
-	elif _choosing and (event.is_action_pressed("ui_left") or event.is_action_pressed("ui_up")):
+	elif _choosing and (event.is_action_pressed("battle_target_prev") or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_up")):
 		_cycle_target(-1)
 		get_viewport().set_input_as_handled()
-	elif _choosing and (event.is_action_pressed("ui_right") or event.is_action_pressed("ui_down")):
+	elif _choosing and (event.is_action_pressed("battle_target_next") or event.is_action_pressed("ui_right") or event.is_action_pressed("ui_down")):
 		_cycle_target(1)
 		get_viewport().set_input_as_handled()
 	elif _hotkey_pressed(event):
@@ -599,7 +606,7 @@ func _rehearsal_key(keycode: Key) -> bool:
 		return true
 	if REHEARSE_KEYS.has(keycode):
 		which = REHEARSE_KEYS[keycode]
-	elif keycode == KEY_R:
+	elif keycode == REHEARSE_REPLAY_KEY:
 		which = _rehearse_last
 	else:
 		return false
@@ -641,7 +648,7 @@ func _rehearsal_fire(which: String) -> void:
 
 ## The key hint at the bottom of the screen in rehearsal mode.
 func _rehearsal_hint() -> void:
-	var label := HudKit.label(_hud, "1 Basic  2 Light  3 Heavy  4 Ultimate  R Replay  F6 Slow  F7 Pause  F8 Step" + ("  F10 Tuning" if _tuning != null else ""), _hud.hint_font_size)
+	var label := HudKit.label(_hud, "Q Basic  E Light  R Heavy  1 Ultimate  T Replay  F6 Slow  F7 Pause  F8 Step" + ("  F10 Tuning" if _tuning != null else ""), _hud.hint_font_size)
 	label.name = "RehearsalHint"
 	label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	label.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -754,7 +761,29 @@ func _on_clock_changed() -> void:
 	_clock_label.visible = not text.is_empty()
 
 
-## Hotkeys: 1-4 pick an action, Q/W/E/R fire the ultimate of the hero in that front slot, Tab swaps.
+## Escape and right click: takes back a called ultimate, leaves swap mode or goes back to the
+## default move. False when there was nothing to take back.
+func _take_back() -> bool:
+	if _aiming != null:
+		_cancel_aim()
+	elif _choosing and _swap_mode:
+		_select_skill(_selected_skill)  # leave swap mode
+	elif _choosing and _target_mode:
+		_target_mode = false
+		_select_skill(sim.usable_actions()[0])
+		_director.show_turn(sim.current_actor(), true)
+	else:
+		return false
+	return true
+
+
+static func _is_right_click(event: InputEvent) -> bool:
+	var click := event as InputEventMouseButton
+	return click != null and click.pressed and click.button_index == MOUSE_BUTTON_RIGHT
+
+
+## Hotkeys (content/presentation/battle_hud.tres): the move keys pick a move and, pressed again, use
+## it; the number keys call the ultimate of the hero in that front place; Tab swaps.
 func _hotkey_pressed(event: InputEvent) -> bool:
 	if sim == null or _end_screen.visible or _reward_screen.visible or _pause_menu.visible:
 		return false
@@ -780,7 +809,7 @@ func _hotkey_pressed(event: InputEvent) -> bool:
 
 ## Adds the battle's own input actions at runtime (project.godot is not touched): the keys come
 ## from the hotkey labels in the HUD config, the gamepad buttons are fixed.
-func _register_inputs() -> void:
+static func _register_inputs() -> void:
 	var hud := Content.registry.presentation().hud
 	var pad := [JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_LEFT_SHOULDER]
 	for i in hud.action_hotkeys.size():
@@ -788,22 +817,33 @@ func _register_inputs() -> void:
 	for i in hud.ult_hotkeys.size():
 		_add_action("battle_ult_%d" % i, hud.ult_hotkeys[i], -1)
 	_add_action("battle_swap", hud.swap_hotkey, JOY_BUTTON_BACK)
+	for key_name in hud.target_prev_hotkeys:
+		_add_action("battle_target_prev", key_name, -1)
+	for key_name in hud.target_next_hotkeys:
+		_add_action("battle_target_next", key_name, -1)
 
 
-func _add_action(action: String, key_name: String, pad_button: int) -> void:
-	if InputMap.has_action(action):
-		return
-	InputMap.add_action(action)
-	var key := InputEventKey.new()
-	key.physical_keycode = OS.find_keycode_from_string(key_name)
-	InputMap.action_add_event(action, key)
+## A digit also answers to the same key on the numpad. Called once per key, so an action with several
+## keys gets them all.
+static func _add_action(action: String, key_name: String, pad_button: int) -> void:
+	if not InputMap.has_action(action):
+		InputMap.add_action(action)
+	var codes: Array[Key] = [OS.find_keycode_from_string(key_name)]
+	if key_name.is_valid_int() and key_name.length() == 1:
+		codes.append(KEY_KP_0 + key_name.to_int() as Key)
+	for code in codes:
+		var key := InputEventKey.new()
+		key.physical_keycode = code
+		if not InputMap.action_has_event(action, key):
+			InputMap.action_add_event(action, key)
 	if pad_button >= 0:
 		var button := InputEventJoypadButton.new()
 		button.button_index = pad_button
-		InputMap.action_add_event(action, button)
+		if not InputMap.action_has_event(action, button):
+			InputMap.action_add_event(action, button)
 
 
-## Arrow keys (or the d-pad): move the target pick to the previous or next valid unit.
+## A/D, W/S, the arrows or the d-pad: the previous or next valid unit, left to right on screen.
 func _cycle_target(step: int) -> void:
 	var list: Array[Combatant] = []
 	var current: Combatant
@@ -811,10 +851,11 @@ func _cycle_target(step: int) -> void:
 		list = sim.replacement_choices()
 		current = _swap_target
 	elif _selected_skill != null and _selected_skill.needs_target_choice():
-		list = sim.valid_targets(_selected_skill)
+		list = _targets_of(_selected_skill)
 		current = _selected_target
 	if list.size() < 2:  # tune-ok
 		return
+	list.sort_custom(_left_of)
 	_sfx(&"ui_hover")
 	var picked: Combatant = list[posmod(list.find(current) + step, list.size())]
 	if _swap_mode:
@@ -827,8 +868,21 @@ func _cycle_target(step: int) -> void:
 		_director.show_pick(_selected_target)
 
 
+## True when `a` stands left of `b` on screen.
+func _left_of(a: Combatant, b: Combatant) -> bool:
+	if not views.has(a.key) or not views.has(b.key):
+		return false
+	return _camera.unproject_position(views[a.key].global_position).x < _camera.unproject_position(views[b.key].global_position).x
+
+
+## The units `skill` can go on: the aiming hero's while an ultimate is aimed, else the current actor's.
+func _targets_of(skill: MoveData) -> Array[Combatant]:
+	return sim.valid_targets_for(_aiming, skill) if _aiming != null else sim.valid_targets(skill)
+
+
 ## Starts a new run from the current content (same seed unless play_again()).
 func restart() -> void:
+	_stop_aiming()
 	_tally.reset()
 	_pace.forget()
 	_move_uses.clear()
@@ -1527,6 +1581,16 @@ func _present_counted(ev: BattleEvent, left: Array) -> void:
 func _fire_queued() -> bool:
 	if sim.is_over() or not sim.has_queued_actions():
 		return false
+	var next := sim.next_queued()
+	if next.kind == QueuedAction.Kind.ULTIMATE and _unaimed.has(next.actor):
+		if not sim.can_ultimate(next.actor):
+			_unaimed.erase(next.actor)
+			sim.cancel_next()
+			return _fire_queued()
+		if not _autoplaying:
+			_begin_aim(next.actor)
+			return true
+		_unaimed.erase(next.actor)
 	var events := sim.resolve_next()
 	if events.is_empty():
 		return _fire_queued()
@@ -2425,7 +2489,7 @@ func _refresh_rings() -> void:
 	if _choosing and _swap_mode:
 		valid = sim.replacement_choices()
 	elif _choosing and _selected_skill != null:
-		valid = sim.valid_targets(_selected_skill)
+		valid = _targets_of(_selected_skill)
 	_valid_now = valid
 	_stage_refresh()  # picking an ally shows the allies that can be picked
 	for key: String in views:
@@ -2547,7 +2611,7 @@ func _show_buttons_for(actor: Combatant) -> void:
 
 ## The Swap button: pick which back-row hero trades places (press again to cancel).
 func _on_swap_button() -> void:
-	if not _choosing:
+	if not _choosing or _aiming != null:
 		return
 	if _swap_mode:
 		_select_skill(_selected_skill)
@@ -2570,19 +2634,24 @@ func _do_swap(back_unit: Combatant) -> void:
 		_play(sim.resolve_all())
 
 
+## A move button or its key: picks the move; the picked one again uses it.
 func _on_action_button(kind: MoveData.Kind, _from_key := false) -> void:
-	if not _choosing:
+	if not _choosing or _aiming != null:
 		return
 	var actor := sim.current_actor()
 	var skill := actor.move_of_kind(kind)
-	if skill != null and sim.can_use(skill):
-		_target_mode = true
-		_select_skill(skill)
+	if skill == null or not sim.can_use(skill):
+		return
+	if skill == _selected_skill and not _swap_mode:
+		_confirm_selected()
+		return
+	_target_mode = skill != sim.usable_actions()[0]
+	_select_skill(skill)
 
 
-## Clicking a hero card: queues that hero's ultimate at any moment. The sim
-## checks again when it reaches the front of the queue, so a click during an
-## animation fires once the action in progress has finished.
+## A hero card or its number key: calls that hero's ultimate at any moment. It joins the action
+## queue; when it reaches the front the player picks its target and confirms. The same card or key
+## again confirms.
 func _on_card_pressed(unit: Combatant) -> void:
 	if sim == null or _end_screen.visible or _reward_screen.visible or _pause_menu.visible:
 		return
@@ -2590,19 +2659,58 @@ func _on_card_pressed(unit: Combatant) -> void:
 		if sim.replacement_choices().has(unit):
 			_do_swap(unit)
 		return
+	if unit == _aiming:
+		_confirm_selected()
+		return
 	_try_ultimate(unit)
 
 
 func _try_ultimate(unit: Combatant) -> void:
-	if not hud.ult_ready(unit) or not sim.can_ultimate(unit):
+	if _unaimed.has(unit) or not hud.ult_ready(unit) or not sim.can_ultimate(unit):
 		return
 	var ult := sim.ultimate_of(unit)
 	var targets := sim.valid_targets_for(unit, ult)
 	var target := _default_target(ult, targets) if ult.needs_target_choice() else null
 	if not sim.queue_ultimate(unit, target):
 		return
-	if _choosing:  # idle: nothing is playing, so start it now
-		_play(sim.resolve_all())
+	_unaimed.append(unit)
+	if _choosing and _aiming == null:  # idle: nothing is playing, so aim it now
+		_fire_queued()
+
+
+## The queued ultimate of `unit` is next: show what it hits and wait for the player.
+func _begin_aim(unit: Combatant) -> void:
+	_aiming = unit
+	_choosing = true
+	_swap_mode = false
+	_target_mode = false
+	_selected_skill = sim.ultimate_of(unit)
+	_selected_target = _default_target(_selected_skill, _targets_of(_selected_skill))
+	_show_buttons_for(null)
+	_update_hint()
+	_refresh_rings()
+	_director.show_pick(_selected_target)
+
+
+func _stop_aiming() -> void:
+	_aiming = null
+	_unaimed.clear()
+
+
+## Takes the aimed ultimate back before it is used: no energy spent, play goes on where it was.
+func _cancel_aim() -> void:
+	_unaimed.erase(_aiming)
+	_aiming = null
+	_choosing = false
+	_selected_skill = null
+	sim.cancel_next()
+	_clear_rings()
+	_resume()
+
+
+func _resume() -> void:
+	if not _fire_queued():
+		_next_turn()
 
 
 func _select_skill(skill: MoveData) -> void:
@@ -2632,15 +2740,20 @@ func _default_target(skill: MoveData, targets: Array[Combatant]) -> Combatant:
 
 func _update_hint() -> void:
 	if _swap_mode:
-		hud.set_hint("Swap with: %s. Click a highlighted back-row hero, or press Enter." % _swap_target.display_name)
-	elif _selected_skill == null:
+		hud.set_hint("Swap with: %s. Click a highlighted back-row hero, or press Space." % _swap_target.display_name)
+		return
+	if _selected_skill == null:
 		hud.set_hint(_hud.choose_hint)
-	elif _selected_skill.needs_target_choice():
-		hud.set_hint("Target: %s (white). Click another, or press Enter." % _selected_target.display_name)
+		return
+	var who := "%s's ultimate. " % _aiming.display_name if _aiming != null else ""
+	if _selected_skill.needs_target_choice():
+		hud.set_hint("%sTarget: %s. A/D to change, Space to use.%s" % [who, _selected_target.display_name, " Esc takes it back." if _aiming != null else ""])
 	else:
-		hud.set_hint("Hits every highlighted unit. Press Enter or click one.")
+		hud.set_hint("%sHits every highlighted unit. Space to use.%s" % [who, " Esc takes it back." if _aiming != null else ""])
 
 
+## A click on a unit picks it; a click on the picked one (or on any unit of a move that hits them
+## all) uses the move.
 func _on_view_clicked(view: CombatantView) -> void:
 	if not _choosing:
 		return
@@ -2650,19 +2763,37 @@ func _on_view_clicked(view: CombatantView) -> void:
 			_sfx(&"ui_confirm")
 			_do_swap(unit)
 		return
-	if _selected_skill == null:
+	if _selected_skill == null or not _targets_of(_selected_skill).has(unit):
 		return
-	if sim.valid_targets(_selected_skill).has(unit):
-		_selected_target = unit
+	if unit == _selected_target or not _selected_skill.needs_target_choice():
 		_sfx(&"ui_confirm")
 		_confirm_selected()
+		return
+	_sfx(&"ui_hover")
+	_selected_target = unit
+	_update_hint()
+	_refresh_rings()
+	_director.show_pick(_selected_target)
 
 
 func _confirm_selected() -> void:
 	if _swap_mode and _choosing:
 		_do_swap(_swap_target)
 		return
-	if not _choosing or _selected_skill == null or not sim.can_use(_selected_skill):
+	if not _choosing or _selected_skill == null:
+		return
+	if _aiming != null:
+		_unaimed.erase(_aiming)
+		_aiming = null
+		_choosing = false
+		sim.retarget_next(_selected_target if _selected_skill.needs_target_choice() else null)
+		var events := sim.resolve_next()
+		if events.is_empty():
+			_resume()
+		else:
+			_play(events)
+		return
+	if not sim.can_use(_selected_skill):
 		return
 	_target_mode = false
 	_play(sim.perform(_selected_skill, _selected_target))
@@ -2726,7 +2857,7 @@ func _answer_replacement(back_unit: Combatant) -> void:
 		return
 	_hide_replacement_prompt()
 	if sim.queue_replacement(back_unit):
-		_play(sim.resolve_all())
+		_fire_queued()  # the replacement first, then any ultimate still waiting for its target
 
 
 func is_replacement_prompt_visible() -> bool:
@@ -2737,6 +2868,7 @@ func is_replacement_prompt_visible() -> bool:
 
 func _show_end(outcome: BattleSim.Outcome) -> void:
 	_choosing = false
+	_stop_aiming()
 	_show_buttons_for(null)
 	hud.clear_turn()
 	if run_state != null:
@@ -2781,6 +2913,8 @@ func _open_pause() -> void:
 func _close_pause() -> void:
 	_pause_menu.visible = false
 	get_tree().paused = false
+	if _replace_prompt != null:  # keys and gamepad go back to its buttons
+		(_replace_prompt.find_children("*", "Button", true, false)[0] as Button).grab_focus()
 
 
 ## Pause menu, Give up: ends the run now and shows the end screen with the result so far.
@@ -2790,6 +2924,7 @@ func _give_up() -> void:
 	_set_fast(false)
 	_autoplaying = false
 	_choosing = false
+	_stop_aiming()
 	_reward_screen.visible = false
 	_hide_banner(true)
 	_show_buttons_for(null)
@@ -2871,6 +3006,7 @@ func _show_rewards() -> void:
 		button.pressed.connect(_pick_card.bind(card))
 		_cards_box.add_child(button)
 	_reward_screen.visible = true
+	(_cards_box.get_child(_cards_box.get_child_count() - cards.size()) as Button).grab_focus()
 	if _autoplaying:
 		_autopick(cards[0], _generation)
 
@@ -2960,6 +3096,7 @@ func _set_fast(on: bool) -> void:
 
 
 func _on_change_squad_pressed() -> void:
+	RunSetup.picked_squad = true  # the same battle, golden or endless, with the new squad
 	get_tree().change_scene_to_file(TEAM_SELECT_SCENE)
 
 
