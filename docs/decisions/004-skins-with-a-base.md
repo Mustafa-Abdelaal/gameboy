@@ -32,7 +32,8 @@ second skin with its own copy of those settings missed every move added later.
 ## How a chosen skin reaches a battle
 `Combatant.from_character()` dresses the hero in `default_skin`. To send him in with another look, set
 `unit.skin` to a skin from `CharacterData.skins` after that and before the battle scene builds its
-views. For films: `--heroskin=<skin id>`. There is no screen for choosing yet.
+views. For films: `--heroskin=<skin id>`. The player chooses on team select or in the
+Collection (`LookPicker`); the choice is saved per hero and put on by `HeroLooks.dress()` before the fight's views are built.
 
 ## Why
 - Copying the settings into every skin is what went wrong: Mash's outfits were full copies.

@@ -11,6 +11,10 @@ Moved from `docs/architecture.md` on 2026-12-13 (split by folder). Index: `docs/
 - **`PreviewStage`** (`game/ui/preview_stage.gd`): a small 3D set (model, fixed orthographic
   camera, light) for a SubViewport. Used by the icon tool (head shot) and the gallery (whole
   body, slow turntable, idle clip when the skin has one). Framing comes from the Head bone.
+- **Looks**: heroes with more than one skin get a "look" button on team select and in the gallery; it
+  opens `LookPicker` (`game/ui/look_picker.gd`). The choice is saved and worn into every fight
+  (`game/run/hero_looks.gd`). A look's own picture: `tools/make_icons.gd -- --looks`, then set it as
+  the skin's `portrait`.
 - **`CharacterPanel`** (`game/ui/character_panel.tscn`): icon, name, stats and every move with
   its text and hit count, all read from the CharacterData. Used by team select and the gallery.
 - **Gallery** (`game/gallery/gallery.tscn`): main menu button "Characters". Grid of icons; the
