@@ -1,10 +1,13 @@
 {
-	"about": "Madara's face, mixed from the 14 face shapes his model got from pipeline/madara/make_face.py: calm and arrogant, never goofy, so small amounts. Lips_Shut stands in every expression: at rest the lips of his model stand 2 mm apart. The mouth moves on his voice through Mouth_A01 (content/audio/mouth/madara.tres). Built by tools/anim/face_shapes.sh madara. How: docs/pipeline/face-expressions.md",
+	"about": "Madara's face, mixed from the 15 face shapes his model got from pipeline/madara/make_face.py: calm and arrogant, never goofy, so small amounts. Lips_Shut stands in every expression: at rest the lips of his model stand 2 mm apart. The mouth moves on his voice through Mouth_A01 (content/audio/mouth/madara.tres). Built by tools/anim/face_shapes.sh madara. How: docs/pipeline/face-expressions.md",
 	"meshes": ["SK_CHR_Madara"],
 	"expressions": {
 		"neutral": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1}}},
 		"blink": {"times": [[0, 0], [0.07, 1], [0.12, 1], [0.24, 0]], "shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Lid_Shut": 1}}},
 		"eyes_shut": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Lid_Shut": 1}}},
+		"one_eye": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Lid_Shut_Right": 1}}},
+		"one_eye_smirk": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Lid_Shut_Right": 1, "Mouth_Smirk": 0.7}}},
+		"faint_smirk": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Mouth_Smirk": 0.7}}},
 		"focused": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Lid_Narrow": 0.55, "Brow_Angry": 0.45}}},
 		"angry": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Lid_Narrow": 0.7, "Brow_Angry": 1, "Mouth_Frown": 0.7}}},
 		"shout": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Lid_Narrow": 0.35, "Brow_Angry": 1, "Mouth_Shout": 0.85}}},

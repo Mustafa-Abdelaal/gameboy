@@ -277,12 +277,19 @@ class Face:
         return self.slit
 
 
+def one_eye(face, side, shapes):
+    """The moves of one eye only (side: 1 his left, -1 his right), for an eye that shuts while the other stays open."""
+    d, eyes = shapes
+    return d * (face.m.X[:, :1] * side > 0), eyes * (face.eye[:, :1] * side > 0)
+
+
 def build(face):
     """name -> (moves of the places in mm, moves of the eyeballs in mm)"""
     z = np.zeros_like(face.eye); face.measure_slit()
     lids, brows, mouth = face.lids, lambda *a: (face.brows(*a), z), lambda **k: (face.mouth(**k), z)
     return {
         "Lid_Shut": lids(0.92, 0.08, 3.0),
+        "Lid_Shut_Right": one_eye(face, -1, lids(0.92, 0.08, 3.0)),
         "Lid_Wince": lids(0.62, 0.38, 2.0),
         "Lid_Narrow": lids(0.26, 0.16, 0.6),
         "Lid_Wide": lids(2.0, 0.9, wide=True),
@@ -295,7 +302,7 @@ def build(face):
         "Mouth_O": mouth(open=7.5, up=1.4, round=0.34, pout=1.2, teeth_up=-2.0, tongue=2.0),
         "Mouth_Shout": mouth(open=13.0, up=2.6, corner=(0.6, -0.8), teeth_up=-5.0, tongue=2.5, full=0.42),
         "Mouth_Grit": mouth(open=1.0, up=2.6, down=2.2, corner=(2.6, -1.0), teeth_up=-8.0, tongue=3.0, back=-4.0, squeeze=-0.14, full=0.3),
-        "Mouth_Smirk": mouth(corner=(1.6, 3.6), corner_r=(0.5, 0.9)),
+        "Mouth_Smirk": mouth(corner=(1.6, 3.6), corner_r=(0.0, 0.0)),   # one side only (owner's spec: asymmetrical)
         "Mouth_Frown": mouth(corner=(0.4, -2.6), up=0.3),
     }
 
