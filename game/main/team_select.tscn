@@ -48,7 +48,13 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 24
 
-[node name="Cards" type="HFlowContainer" parent="Margin/VBox/Middle"]
+[node name="CardScroll" type="ScrollContainer" parent="Margin/VBox/Middle"]
+layout_mode = 2
+size_flags_horizontal = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Cards" type="HFlowContainer" parent="Margin/VBox/Middle/CardScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

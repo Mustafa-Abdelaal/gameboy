@@ -393,6 +393,27 @@ func has_queued_actions() -> bool:
 	return not action_queue.is_empty()
 
 
+## The action resolve_next() will take, null when nothing is queued.
+func next_queued() -> QueuedAction:
+	return null if action_queue.is_empty() else action_queue[0]
+
+
+## Changes the target of the next queued action (an ultimate is aimed when its turn comes).
+## False when `target` is not one the move may go on; the old target stays.
+func retarget_next(target: Combatant) -> bool:
+	var action := next_queued()
+	if action == null or not _target_ok(action.actor, action.move, target):
+		return false
+	action.target = target
+	return true
+
+
+## Drops the next queued action; it has cost nothing yet.
+func cancel_next() -> void:
+	if not action_queue.is_empty():
+		action_queue.pop_front()
+
+
 ## Resolves the front queued action and returns its events (empty if the queue
 ## is empty or the action was no longer valid and was dropped).
 func resolve_next() -> Array[BattleEvent]:

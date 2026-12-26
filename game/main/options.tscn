@@ -72,7 +72,9 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Controls
 Mouse: click buttons, cards and enemies.
-Enter: confirm the selected action.
+Q, E, R: basic, light, heavy (again: use it).
+W, A, S, D: change target. Space or Enter: use it.
+1 to 4: ultimates. Right click: take back.
 Escape: pause (and close this screen).
 F9: reload the data files (testing)."
 

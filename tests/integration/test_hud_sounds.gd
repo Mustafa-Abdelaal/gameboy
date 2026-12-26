@@ -27,7 +27,7 @@ func test_keys_sound_when_they_work_and_when_they_do_not() -> void:
 	while not battle._choosing and Time.get_ticks_msec() < deadline:
 		await get_tree().process_frame
 	assert_bool(battle._choosing).is_true()
-	assert_int(_press(battle, "battle_action_0")).override_failure_message("picking an action is silent").is_equal(1)
+	assert_int(_press(battle, "battle_action_1")).override_failure_message("picking an action is silent").is_equal(1)
 	battle.sim.party[0].energy = 0
 	battle.hud.set_card_energy(battle.sim.party[0], 0)
 	assert_int(_press(battle, "battle_ult_0")).override_failure_message("an ultimate that is not ready is silent").is_equal(1)

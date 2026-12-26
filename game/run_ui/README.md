@@ -24,8 +24,10 @@ Moved from `docs/architecture.md` on 2026-12-13 (split by folder). Index: `docs/
   (`content/presentation/battle_hud.tres`, every size, color and time). Top-left `TurnRail` (sliding portraits, speed,
   big current actor); bottom-left `HeroCard`s (portrait with energy ring, `TrailBar` HP with a lagging damage trail,
   ULT pill with hotkey; back row above); bottom-right the hint, `SkillPips` and the `ActionButton` bar (icon, cost
-  diamonds, hotkeys 1-4, Tab swaps, Q/W/E/R fire ultimates); `TargetMarks` brackets and a `TargetPlate` for the
-  hovered or picked target. Arrow keys cycle targets, Enter confirms, Escape backs out of target mode (then pauses).
+  diamonds, hotkeys Q/E/R/F, Tab swaps, 1-4 on either number row or numpad call ultimates); `TargetMarks` brackets and a `TargetPlate` for the
+  hovered or picked target. A move key or button picks the move, the same one again uses it; A/D, W/S or the arrows
+  change the target, Space or Enter use it, Escape or right click go back to the basic (Escape then pauses). A called
+  ultimate asks for its target when it reaches the front of the action queue.
   The older text below describes the layout before this rework.
 - Battle screen layout (HUD in `battle.tscn`): turn order is a vertical strip on the left edge; wave,
   waiting count and the "move total" (sum of all hits of the current move, held for
