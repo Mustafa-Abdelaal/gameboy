@@ -22,6 +22,23 @@ var _arrow: Node3D
 var _strings: Skeleton3D  # the bow's own bones
 var _t := 0.0
 var _aim := Vector3.BACK
+var _heat: ShaderMaterial  # this arrow's own copy
+var _arrow_fx: Node3D
+
+
+## What this look adds to the arrow, standing still, for the shader warm-up.
+static func sample(from: ArcherBowLook) -> Node3D:
+	var out := Node3D.new()
+	if from.arrow_heat != null:
+		var glowing := MeshInstance3D.new()
+		glowing.mesh = BoxMesh.new()
+		glowing.material_overlay = from.arrow_heat
+		out.add_child(glowing)
+	if from.arrow_fx != null:
+		var hanging := from.arrow_fx.instantiate()
+		hanging.set(&"warming", true)
+		out.add_child(hanging)
+	return out
 
 
 ## FxSchedulePlayer hands over the attacker before this enters the tree.
@@ -67,7 +84,26 @@ func _process(delta: float) -> void:
 	if _passed(before, look.break_at):
 		_traced.shatter(TracedWeapons.Hand.LEFT)
 	_traced.tick(delta)
+	_glow()
 	_place()
+
+
+## The arrow heats up, turns to its second colour and carries its own effect.
+func _glow() -> void:
+	if _arrow == null:
+		return
+	if look.arrow_fx != null and _arrow_fx == null and _t >= look.arrow_fx_at and _t < look.release_at:
+		_arrow_fx = look.arrow_fx.instantiate()
+		_arrow.add_child(_arrow_fx)
+	if look.arrow_heat == null:
+		return
+	if _heat == null:
+		_heat = look.arrow_heat.duplicate()
+		for mesh: MeshInstance3D in _arrow.find_children("*", "MeshInstance3D", true, false):
+			mesh.material_overlay = _heat
+	_heat.set_shader_parameter(&"heat", smoothstep(look.heat_from, look.heat_full, _t))
+	_heat.set_shader_parameter(&"cooled", smoothstep(look.cool_from, look.cool_full, _t))
+	_heat.set_shader_parameter(&"seconds", _t)
 
 
 func _passed(before: float, at: float) -> bool:

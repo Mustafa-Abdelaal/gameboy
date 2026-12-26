@@ -84,3 +84,13 @@ Traps:
 - Dust in the colour of the floor cannot be seen. The ready-made `dust_puff` vanished on the sand. A lighter one (`archer_basic_fx/dash_dust.tscn`) did not show on film either, so dust on sand is still unsolved.
 - The camera must not arrive before the hero does. If its key sits earlier than his travel, he is out of the picture for a frame or two.
 - `follow = "body"` in a camera move does not count a jump that is inside the body clip. In the air he is higher in the picture than the numbers say, so leave room above him or lift the look point.
+
+### Making the arena disappear for a move (the backdrop)
+
+In HSR the arena is gone during a big move: a night sky, then crimson, then deep blue, and at the end the arena is back. Any move can do this with data only.
+
+1. Make `content/presentation/backdrops/<move>.tres` (a `MoveBackdrop`; copy `archer_heavy.tres`). `start` and `end` are seconds of the move's effect schedule. `in_seconds` and `out_seconds` are how long it takes to come and go; 0 is a cut, which looks best on the frame where the camera cuts too.
+2. Fill `keys`, one per colour step: sky (top, middle, horizon), stars, clouds, ground, a pool of light on the ground, and `light` (a `LightingPreset` that lights the fighters instead of the arena's light). Between two keys everything blends. Two keys on the same second are a cut.
+3. Name it in the move's schedule: `backdrop = ExtResource(...)` in `content/presentation/fx_schedules/<move>.tres`. It must end before the last effect does.
+
+`BackdropPlayer` does the rest: it hides the floor, props, particles and lamps of the arena, and gives everything back when the schedule ends, is skipped, is replaced by the next move, or the battle goes away. So never hide the arena or change the light by hand next to it, and take the `dim` cues out of that move. The content check reads every backdrop; the test is `tests/unit/battle/test_move_backdrop.gd`.

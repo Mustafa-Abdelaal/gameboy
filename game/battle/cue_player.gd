@@ -1199,6 +1199,7 @@ func _start_schedule(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, ta
 		player = _new_schedule_player()
 		_extra_schedule_players.append(player)
 	player.thing_config = _b.config.prop_cues if _b.get("config") != null else null
+	player.lighting = _b.get("lighting")
 	player.play(schedule, actor, target, _enemy_views(ev), _b._camera, arena, _contact_in(cue, ev))
 	if not player.is_playing():
 		return

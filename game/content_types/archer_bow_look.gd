@@ -30,6 +30,19 @@ extends Resource
 @export var bend_degrees: float
 
 
+@export_group("Arrow glow")
+## Laid over the arrow while it charges (arrow_heat.gdshader). Null = it stays plain metal.
+@export var arrow_heat: ShaderMaterial
+## It starts to glow, is at its hottest, starts to turn to the second colour, and has it.
+@export var heat_from: float
+@export var heat_full: float
+@export var cool_from: float
+@export var cool_full: float
+## An effect scene that hangs on the arrow (its Y runs to the tip), from `arrow_fx_at` until the shot. Null = none.
+@export var arrow_fx: PackedScene
+@export var arrow_fx_at: float
+
+
 func validate() -> PackedStringArray:
 	var out := PackedStringArray()
 	if pair == null:
@@ -44,4 +57,6 @@ func validate() -> PackedStringArray:
 		out.append("archer bow: scales and max_draw must be above 0")
 	if grip_share < 0.0 or grip_share > 1.0:
 		out.append("archer bow: grip_share must be between 0 and 1")
+	if arrow_heat != null and (heat_full <= heat_from or cool_full <= cool_from):
+		out.append("archer bow: heat_from and heat_full, and cool_from and cool_full, must be in that order")
 	return out
