@@ -2,7 +2,7 @@
 
 > **Read this first.** The owner looked at the night's work and rejected most of it. This page holds the rules that follow from that, the criticism per hero, and what is locked. Then read the one job sheet you were given: `session-1-madara.md`, `session-2-systems-and-menus.md`, `session-3-welt-and-archer-effects.md` or `session-4-faces-and-references.md`.
 
-> **Update, 26 December, afternoon.** The owner is moving to one session that coordinates everything, because several sessions side by side still crash the PC sometimes. `session-3-welt-and-archer-effects.md` now says what was done for Welt and Archer and what is left. The other three job sheets are unchanged, so check with their sessions or folders for progress.
+> **Update, 26 December, afternoon.** The owner is moving to one session that coordinates everything, because several sessions side by side still crash the PC sometimes. `session-1-madara.md` and `session-3-welt-and-archer-effects.md` now say what was done for Madara, Welt and Archer and what is left. The job sheets of sessions 2 and 4 are unchanged, so check their folders for progress.
 
 ## For the coordinating session
 
@@ -31,7 +31,7 @@ Rule 7 changes how the `visual-qa` helper is used. It only looks for broken thin
 
 | Hero | Owner's spec | What may be done now |
 |---|---|---|
-| Madara | Yes, `pipeline/madara/briefs/Madara_design.md` plus 37 pictures | Rebuild his moves (session 1) |
+| Madara | Yes, `pipeline/madara/briefs/Madara_design.md` plus 37 pictures | Finish his Susanoo, fire and meteors, then rebuild his moves (session 1). The owner's newest decisions are in that file |
 | Welt, Archer | They exist in Honkai: Star Rail, footage is on disk | Make their effects match (session 3) |
 | Kenshiro | No kit | His face and body look only (session 4). Moves locked |
 | Shirou | A kit exists but can't be read | Moves locked |

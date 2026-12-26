@@ -1,6 +1,6 @@
 # Session 1: Madara
 
-> **Read this first.** Session 1 stopped on the afternoon of 26 December because the owner is moving to one coordinating session. The parts for his new moves (Susanoo, fire, meteors) exist as first versions, and the footage and the shot plan are ready. **No move is rebuilt yet: in the game his basic, light, heavy and ultimate still play as the owner rejected them.** Next step: finish the three parts, starting with a rebuild of the Susanoo model, then build the moves from `docs/plans/madara-moves.md`.
+> **Read this first.** Session 1 stopped on the afternoon of 26 December because the owner is moving to one coordinating session. The parts for his new moves (Susanoo, fire, meteors) exist as first versions, and the footage and the shot plan are ready. **No move is rebuilt yet.** In the game his basic, light and heavy still play as the owner rejected them. His ultimate is the old one too, but it now shows the new grey meteors, and nobody has played it like that yet. Next step: finish the three parts, starting with a rebuild of the Susanoo model, then build the moves from `docs/plans/madara-moves.md`.
 
 ## Where it stands
 
@@ -11,7 +11,7 @@
 | Shake before the main hit, music that goes out and comes back, a muffled sound | Done and tested. Nobody has listened to it |
 | Half-body Susanoo | First version. Recognisable, not good enough. **No blades show**, and the saved model is older than its build script |
 | Meteors | First version, close to the anime. The ultimate has not been played with them |
-| Giant wall of fire | First version saved (`df7e3be4`): right size and timing, wrong drawing. A redraw is under way |
+| Giant wall of fire | Second version, right size, not good enough. The shapes are rounder now, but the colours are washed out and there are straight cut edges. The light attack doesn't use it yet |
 | One-sided smirk | Half done. Only one corner rises now, but it floats loose from the mouth line |
 | Two idles (arms crossed, shifting the fan) | Draft clips that nobody has looked at. The game can play occasional idles now, but his are not switched on |
 | Basic attack | Not started |
@@ -21,7 +21,7 @@
 
 ## Where everything is
 
-- **Comparison pictures:** `F:\Projects\gameboy\inbox\madara\review\` (on this PC only, not in git): `compare_susanoo.png`, `compare_meteor.png`, `basic_idles_1_smirk.png`.
+- **Comparison pictures:** `F:\Projects\gameboy\inbox\madara\review\` (on this PC only, not in git): `compare_susanoo.png`, `compare_meteor.png`, `compare_fire.png`, `basic_idles_1_smirk.png`.
 - **Footage:** `inbox/madara/footage/`. Start with `NOTES.md`. Best sheets: `a4_susanoo_four_blades_burst.jpg` for the heavy, `b1_fire_signs_and_blow.jpg` for the light, `c2` to `c5` for the ultimate. Best single picture of the Susanoo: `stills/susanoo_casting_pose_two_faces_four_arms.jpg`.
 - **Voice:** `inbox/madara/footage/voice/1_second_meteor_voice_only.wav`, from the anime with the music removed: "Now then, what will you do about the second one, Onoki?" The part from 2.15 to 3.95 seconds is only "what will you do about the second one?".
 - **Susanoo:** `assets/props/madara_susanoo/` and `content/presentation/props/madara_susanoo.tscn`. **Meteors:** `assets/props/madara/`, `pipeline/madara/make_meteor.py`, `make_tengai_set.py`, `content/presentation/stage_sets/madara_tengai.tscn`. **Fire:** `assets/effects/madara/fire_*`, `game/battle/madara_fire_*`, `tools/fx/make_madara_fire.py`, `content/presentation/madara_fire_tsunami.tres`.
@@ -57,7 +57,12 @@ It has 85 bones. The arms are `FrontL`, `FrontR`, `BackL` and `BackR`, each with
 
 ### 2. The wall of fire
 
-A redraw is under way; this section is updated when its helper reports.
+1. **Straight cut edges** in the wall and the smoke. Fade the bottom and sides of the sheets they are drawn on (`game/battle/madara_fire_wall.gdshader`, `madara_fire_bank.gdshader`) and end them at the edge of the arena.
+2. **Colour and drawing.** Ours is pale cream; the anime is strong yellow on deep orange, with pointed petal tips. The first version (`git show df7e3be4`) had the stronger colours but thin, stringy shapes. `tools/fx/make_madara_fire.py` draws the textures.
+3. **The jet** from his mouth should be thin and white-hot, with a glow on the floor under it. The rock scraps and light streaks should be bigger.
+4. **Not checked yet:** a bright arena (`--stage=dirt_duel` on `game/dev/fire_bench.tscn`), and the cost on the real graphics card.
+
+Its timing in seconds: jet from 0, wall opens 0.25 to 0.80, stands until 1.7, breaks up until 2.35, ground flames until 3.2.
 
 ### 3. The meteors
 
@@ -83,6 +88,7 @@ A reviewer who sees the reference looks at each finished move. Then run `tools/v
 - **Some Sonnet helpers refuse this work.** The first fire helper and the meteor helper stopped when it came to matching the anime, because they didn't want to recreate a copyrighted scene. Nothing was blocked by a permission. A second fire helper took the job when the brief said at the top that this is a private, non-commercial fan project and that all artwork is drawn by us.
 - **Memory.** Linux ran out of memory at 15:00 and restarted. A sound-separating model may have been running beside a battle film; that isn't proven. Send sound models through the waiting line too: `HEAVY_POOL=wsl HEAVY_MB=4000 tools/heavy.sh <command>`, on short clips.
 - **Films of the real battle are slow with these effects.** The first fire film took over 20 minutes of processor time, so measure what the effect costs before calling it done.
+- **Old project copies for filming take disk space.** `~/.cache/gameboy-*mirror*` holds 14 copies, about 40 GB in total. They can be deleted when no session is filming; the next film makes a new one.
 - **Join the whole branch, not single commits.** Two old meteor files were deleted one commit too early (`1d5db36e`, repaired in `f640e63e`).
 - **No real recording was found** for "Hmph.", "How disappointing." or his defeat line. The "Hmm" cut earlier is an English actor. The basic keeps its current real lines, idle 2 stays silent, and the defeat line is still made by the voice model.
 
