@@ -51,9 +51,9 @@ V | 10>19 | spark_shower_snap light S | BODY | target's chest | one spark per fi
 V | 20>29 | spark_shower_snap light S | BODY | target's chest | one spark per fist
 V | 30>39 | spark_shower_snap light S | BODY | target's chest | one spark per fist
 V | 40>56 | spark_shower_snap light M | BODY | target's chest | the last blow
-M | -56>-26 | wide   | follow | smooth | Jotaro and the stand from the side
-M | -26>56  | target | cut    | still  | stand and enemy from the side, head to knees, all five punches in one picture
-M | 56>76   | neutral | return | smooth | battle view
+M | -56>-42 | face    | cut    | still  | from the front, waist to cap: Jotaro calm, the stand at his shoulder
+M | -42>-12 | target  | follow | cuts behind the stand, goes with it | the stand, then the whole enemy
+M | 56>76 | neutral | return | smooth | battle view
 N | -40 | swing_heavy | the stand shoots out
-D | -40>0 | coat | blown back by the stand leaving
+D | -40>0 | coat | a light sway as the stand leaves
 ```

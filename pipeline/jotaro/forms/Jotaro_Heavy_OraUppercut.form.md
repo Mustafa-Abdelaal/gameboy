@@ -41,10 +41,10 @@ G | 84  | 0.0 | 11.5 | 0.0 | 0.0
 F | -84>84 | angry | target | level
 V | -76>-52 | dust_puff light S on hero | SMOKE | beside his feet as the stand leaves | 0.8 m
 V | 0>20    | spark_shower_snap light L | BODY | target's chest | one great burst at the fist
-M | -84>-44 | wide   | follow | smooth | Jotaro and the stand from the side
-M | -44>44  | target | cut    | still  | stand and enemy from the side, head to feet, the enemy in the air stays in the picture
-M | 44>84   | neutral | return | smooth | battle view
+M | -84>-60 | face    | cut    | still  | from the front, waist to cap: Jotaro calm, the stand at his shoulder
+M | -60>-30 | target  | follow | cuts behind the stand, goes with it | the stand, then the whole enemy
+M | 44>84 | neutral | return | smooth | battle view
 N | -76 | swing_heavy | the stand shoots out
 N | -8  | swing_heavy | the fist comes up
-D | -76>0 | coat | blown back by the stand leaving
+D | -76>0 | coat | a light sway as the stand leaves
 ```
