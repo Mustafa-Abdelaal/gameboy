@@ -7,7 +7,11 @@ extends Button
 
 enum Glyph { BASIC, LIGHT, HEAVY, SIGNATURE, SWAP }
 
+## A locked button was clicked (the hero has no move in this slot yet).
+signal locked_pressed
+
 var skill: MoveData
+var locked := false
 var _hud: HudConfig
 var _glyph: Glyph
 var _title: String
@@ -75,17 +79,19 @@ func setup(hud: HudConfig, glyph: Glyph, title: String, hotkey: String) -> void:
 
 
 ## Fills the button with `move` (null = this slot is not used by the hero).
-func show_move(move: MoveData, kind_name: String, usable: bool, selected: bool, skill_points: int) -> void:
+func show_move(move: MoveData, kind_name: String, usable: bool, selected: bool, skill_points: int, is_locked := false) -> void:
 	skill = move
+	_set_locked(is_locked)
 	_unaffordable = move != null and not usable
 	_icon.texture = move.icon if move != null else null
 	_icon.queue_redraw()
 	disabled = move == null or not usable
 	set_pressed_no_signal(selected)
 	if move == null:
-		_fit_name(kind_name)
-		_detail.text = ""
+		_fit_name("Locked" if locked else kind_name)
+		_detail.text = kind_name if locked else ""
 		_cost.set_cost(0, false, 0)
+		_cost.visible = not locked
 		tooltip_text = ""
 		return
 	var tag := " (placeholder)"
@@ -102,6 +108,19 @@ func show_move(move: MoveData, kind_name: String, usable: bool, selected: bool, 
 	tooltip_text = move.description if move.description != "" else move_name
 
 
+func _set_locked(on: bool) -> void:
+	locked = on
+	_icon.locked = on
+	_cost.visible = true
+
+
+## A disabled button emits no `pressed`, so a click on a locked one is caught here.
+func _gui_input(event: InputEvent) -> void:
+	var click := event as InputEventMouseButton
+	if locked and click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+		locked_pressed.emit()
+
+
 ## One-line move name, shrunk to the button's inner width (never wrapped or cut mid-word).
 func _fit_name(text: String) -> void:
 	HudKit.fit(_hud, _name, text, _hud.action_font_size, _hud.action_size.x - _side_inset() * 2.0)  # tune-ok
@@ -110,6 +129,7 @@ func _fit_name(text: String) -> void:
 ## The Swap button: no move, only an on/off look.
 func show_swap(enabled: bool, selected: bool) -> void:
 	skill = null
+	_set_locked(false)
 	_unaffordable = false
 	disabled = not enabled
 	set_pressed_no_signal(selected)
@@ -226,6 +246,8 @@ class Icon extends Control:
 	var _glyph: ActionButton.Glyph
 	## The move's skill icon picture; null = draw the symbol.
 	var texture: Texture2D
+	## Draw a small padlock instead of the move's symbol.
+	var locked := false
 
 	func setup(hud: HudConfig, glyph: ActionButton.Glyph) -> void:
 		_hud = hud
@@ -238,6 +260,11 @@ class Icon extends Control:
 		var c := size / 2.0  # tune-ok
 		draw_circle(c, s * 0.5, _hud.panel_color.darkened(0.4))  # tune-ok
 		draw_arc(c, s * 0.5 - 1.0, 0.0, TAU, 32, _hud.action_border_color, 2.0, true)  # tune-ok
+		if locked:
+			var dim := _hud.dim_text_color
+			draw_arc(c + Vector2(0, -0.08) * s, s * 0.14, PI, TAU, 16, dim, 3.0, true)  # tune-ok
+			draw_rect(Rect2(c + Vector2(-0.2, -0.08) * s, Vector2(0.4, 0.3) * s), dim)  # tune-ok
+			return
 		if texture != null:
 			draw_texture_rect(texture, Rect2(Vector2.ZERO, Vector2.ONE * s), false)
 			return

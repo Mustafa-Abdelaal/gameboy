@@ -16,6 +16,8 @@ folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/b
   CAPTURE_MIRROR_DIR=~/.cache/gameboy-mirror-helper-N` (N = your folder's number). The shell forgets these between calls, so set them each time.
 - Every one goes through `tools/heavy.sh`, started in the background; you are woken when it ends. Never sleep and look again, never go
   around it, never set `HEAVY_MB` for a film. Exit 75 means busy: try again.
+- Blender: also set `BLENDER_BIN=~/.local/opt/blender-linux/blender HEAVY_POOL=wsl` (same version as the Windows one). The Windows one
+  waits for Windows memory, which is nearly always full. `HEAVY_POOL=wsl` is for Blender commands only. Put steps that belong together in one run.
 - Checks that don't depend on each other (several test files, the content check) go out together in one message, each through
   `tools/heavy.sh` (with `HEAVY_ALONE=0` when it only reads the project). It lets in what fits. While they wait or run, do work that
   needs no heavy program.

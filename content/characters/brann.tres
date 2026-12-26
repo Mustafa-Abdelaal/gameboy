@@ -14,6 +14,9 @@
 [resource]
 script = ExtResource("1")
 id = &"brann"
+elements = Array[StringName]([&"earth"])
+combat_class = &"berserker"
+combat_type = &"physical"
 weapon_class = &"sword"
 display_name = "Brann Oakhollow"
 description = "A slow bruiser with a big hammer. The answer to enemies with armor."

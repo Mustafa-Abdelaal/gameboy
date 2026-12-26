@@ -188,10 +188,15 @@ func _apply_style() -> void:
 		add_theme_stylebox_override(state, style)
 
 
+func refresh() -> void:
+	_refresh()
+
+
 func _refresh() -> void:
 	var ult := unit.move_of_kind(MoveData.Kind.ULTIMATE)
 	ult_ready = _shown_hp > 0 and ult != null and _shown_energy >= ult.energy_cost
 	_ring.set_ready(ult_ready)
+	set_meta("silent_press", unit.is_locked(MoveData.Kind.ULTIMATE))  # a locked one only says "not allowed" (BattleHud)
 	_pill.visible = ult_ready and not _compact
 	_pill.text = "%s  ULT" % _hotkey if _hotkey != "" else "ULT"
 	var ring_total := _hud.card_portrait_size + _hud.ult_glow_width * 2.0 + _hud.card_ring_width * 2.0  # tune-ok

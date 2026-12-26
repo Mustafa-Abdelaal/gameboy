@@ -1,293 +1,504 @@
 extends Control
-## Team select: pick the squad (size from content/endless/endless.tres) in
-## standing order, then start the battle. Picks are kept in RunSetup (memory only).
+## Team select (docs/plans/ui-menus.md): a grid of heroes, the highlighted one shown large with its
+## moves, four numbered places in standing order, two small back-row places, one support place, Start.
+## The squad is saved on every change. Layout: team_select.tscn; sizes and times: content/ui/team_select.tres.
 
 const MENU_SCENE := "res://game/main/main_menu.tscn"
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
-const CARD_ICON_SIDE := 72.0
-const CARD_SIZE := Vector2(190, 204)
+const GOLDEN_ID := &"golden"
+const HOVER_ARG := "--hover="
+const NO_SUPPORT := "No support move"
+const SQUAD_FULL := "Squad is full. Take someone out first."
+const WASD := {KEY_W: SIDE_TOP, KEY_A: SIDE_LEFT, KEY_S: SIDE_BOTTOM, KEY_D: SIDE_RIGHT}
 
-var _heroes: Array[CharacterData] = []
-var _picked: Array[CharacterData] = []
-var _squad_size := 1
-var _back_picked: Array[CharacterData] = []
+var _config := TeamSelectConfig.get_config()
+var _front_size := 1
 var _back_size := 0
-var _back_mode := false
-var _support_picked: Array[CharacterData] = []
 var _support_size := 0
-var _support_mode := false
-var _support_slot_buttons: Array[Button] = []
-var _back_slot_buttons: Array[Button] = []
-var _card_buttons: Dictionary = {}  # hero id -> Button
-var _slot_buttons: Array[Button] = []
-var _look_buttons: Array[Button] = []  # one per picked hero with more than one look
+var _slots: Array[CharacterData] = []  # front places, then back, then support; null = empty
+var _places: Array[SquadPlace] = []  # one per entry of _slots
+var _history: Array[CharacterData] = []  # in the order added, for undo
+var _chosen_place := -1  # the place the player selected; -1 = the first empty front place
+var _shown: CharacterData
+var _hub: AudioHub
+var _picker: LookPicker
+var _quiet := true  # focus set by the screen itself makes no sound
+var _leaving := false
+## The two ways out (tests replace them so no scene changes).
+var _cut_to := func(path: String) -> void: UiNav.cut(get_tree(), path)
+var _fade_to := func(path: String) -> void: UiNav.go(get_tree(), path)
 
-@onready var _cards: HFlowContainer = %Cards
-@onready var _slots: HBoxContainer = %Slots
-@onready var _back_slots: HBoxContainer = %BackSlots
-@onready var _back_group: Control = %BackGroup
-@onready var _mode_toggle: CheckButton = %BackModeToggle
-@onready var _support_slots: HBoxContainer = %SupportSlots
-@onready var _support_group: Control = %SupportGroup
-@onready var _support_toggle: CheckButton = %SupportModeToggle
-@onready var _detail: CharacterPanel = %CharacterPanel
+@onready var _roster: RosterGrid = %Roster
+@onready var _view: HeroView = %View
+@onready var _info: HeroInfo = %Info
+@onready var _front_box: HBoxContainer = %FrontPlaces
+@onready var _back_box: HBoxContainer = %BackPlaces
+@onready var _support_box: HBoxContainer = %SupportPlaces
 @onready var _start: Button = %StartButton
 @onready var _back: Button = %BackButton
+@onready var _looks: Button = %LooksButton
+@onready var _battle: Button = %BattleButton
+@onready var _hints: KeyHints = %KeyHints
 
 
 func _ready() -> void:
 	UiTheme.apply(self)
 	UiTheme.swap_background(self)
-	AudioHub.get_hub(get_tree()).play_music(&"menu_loop")  # same key again does nothing
+	_hub = AudioHub.get_hub(get_tree())
+	_hub.play_music(&"menu_loop")  # same key again does nothing
+	if not RunSetup.picked_squad:  # opened on its own: the battle last chosen on the main menu
+		RunSetup.choose_battle(SaveStore.golden_chosen())
+	_show_battle()
 	var registry := Content.registry
-	_squad_size = maxi(registry.endless().squad_size, 1)
+	var endless := registry.endless()
+	_front_size = maxi(endless.squad_size, 1)
+	_back_size = maxi(endless.back_row_size, 0)
+	_support_size = maxi(endless.support_size, 0)
+	_slots.resize(_front_size + _back_size + _support_size)
+	var heroes: Array[CharacterData] = []
 	for res in registry.all_of(&"CharacterData"):
-		_heroes.append(res as CharacterData)
-	_heroes.sort_custom(func(a: CharacterData, b: CharacterData) -> bool: return a.id < b.id)
-	for hero in _heroes:
-		_add_card(hero)
-	for i in _squad_size:
-		var slot := Button.new()
-		slot.custom_minimum_size = Vector2(200, 56)
-		slot.pressed.connect(_remove_slot.bind(i))
-		_slots.add_child(slot)
-		_slot_buttons.append(slot)
-	_back_size = maxi(registry.endless().back_row_size, 0)
-	_back_group.visible = _back_size > 0
-	for i in _back_size:
-		var slot := Button.new()
-		slot.custom_minimum_size = Vector2(200, 56)
-		slot.pressed.connect(_remove_back_slot.bind(i))
-		_back_slots.add_child(slot)
-		_back_slot_buttons.append(slot)
-	_mode_toggle.toggled.connect(func(on: bool) -> void:
-		_back_mode = on
-		if on:
-			_support_toggle.button_pressed = false
-		_refresh())
-	_support_size = maxi(registry.endless().support_size, 0)
-	_support_group.visible = _support_size > 0
-	for i in _support_size:
-		var slot := Button.new()
-		slot.custom_minimum_size = Vector2(200, 56)
-		slot.pressed.connect(_remove_support_slot.bind(i))
-		_support_slots.add_child(slot)
-		_support_slot_buttons.append(slot)
-	_support_toggle.toggled.connect(func(on: bool) -> void:
-		_support_mode = on
-		if on:
-			_mode_toggle.button_pressed = false
-		_refresh())
-	for hero in RunSetup.squad:
-		var again := registry.character(hero.id)
-		if again != null and _picked.size() < _squad_size and not _picked.has(again):
-			_picked.append(again)
-	if _picked.is_empty():
-		var saved: Array[CharacterData] = []
-		for id in SaveStore.load_squad():
-			var found := registry.character(StringName(id))
-			if found == null or saved.has(found):
-				saved.clear()
-				break
-			saved.append(found)
-		if saved.size() == _squad_size:
-			_picked = saved
-	_load_back_row(registry)
-	_load_support(registry)
-	if not _picked.is_empty():
-		_show_detail(_picked[0])
-	for arg in OS.get_cmdline_user_args():  # for screenshots: --hover=<hero id> shows that hero's panel
-		if arg.begins_with("--hover="):
-			var hovered := registry.character(StringName(arg.substr(8)))
-			if hovered != null:
-				_show_detail(hovered)
+		heroes.append(res as CharacterData)
+	_roster.set_heroes(heroes)
+	_build_places()
+	_load_squad(registry)
+	_info.details_host = _view
+	_add_subtitles()
+	_roster.highlighted.connect(_on_highlighted)
+	_roster.chosen.connect(_on_chosen)
+	_roster.remove_requested.connect(_on_remove_requested)
+	_roster.refused.connect(func(_hero: CharacterData, reason: String) -> void: _refuse(reason))
+	_roster.edge_left.connect(_on_edge_left)
+	_info.details_opened.connect(func() -> void: UiFx.panel_in(_info.details()))
+	_info.details_closed.connect(_sfx.bind(&"ui_back"))
 	_start.pressed.connect(_on_start)
-	_back.pressed.connect(func() -> void: UiNav.go(get_tree(), MENU_SCENE))
+	_back.pressed.connect(_leave)
+	_looks.pressed.connect(_open_looks)
+	_battle.pressed.connect(_switch_battle)
+	for button: Button in [_start, _back, _looks, _battle, _info.details_button()]:
+		button.focus_entered.connect(_hover_sound)
+	get_viewport().gui_focus_changed.connect(_keep_details_focus)
+	_link_focus()
+	_refresh()
+	_focus_first()
+	for i in _roster.heroes().size():
+		UiFx.pop_in(_roster.tile(_roster.heroes()[i].id), minf(i * _config.pop_stagger, _config.pop_total))
+	_quiet = false
+
+
+func _build_places() -> void:
+	for i in _slots.size():
+		var place := SquadPlace.new()
+		if i < _front_size:
+			place.setup(str(i + 1), true)
+			_front_box.add_child(place)
+		elif i < _front_size + _back_size:
+			place.setup("B", false, "Back row")
+			_back_box.add_child(place)
+		else:
+			place.setup("S", false, "Support")
+			_support_box.add_child(place)
+		place.pressed.connect(_on_place_pressed.bind(i))
+		place.right_clicked.connect(_remove.bind(i))
+		place.focus_entered.connect(_on_place_focused.bind(i))
+		_places.append(place)
+	_back_box.visible = _back_size > 0
+	_support_box.visible = _support_size > 0
+
+
+## The squad of the last battle in memory, else the saved one. Heroes that no longer fit (unknown,
+## twice, no support move) are left out.
+func _load_squad(registry: ContentRegistry) -> void:
+	var groups: Array[PackedStringArray] = [PackedStringArray(), PackedStringArray(), PackedStringArray()]
+	if RunSetup.squad.is_empty():
+		groups = [SaveStore.load_squad(), SaveStore.load_back_row(), SaveStore.load_support()]
+	else:
+		var lists := [RunSetup.squad, RunSetup.back_row, RunSetup.support]
+		for i in lists.size():
+			for hero: CharacterData in lists[i]:
+				groups[i].append(str(hero.id))
+	var from := 0
+	var sizes := [_front_size, _back_size, _support_size]
+	for group in groups.size():
+		var at := from
+		for id in groups[group]:
+			var hero := registry.character(StringName(id))
+			if at < from + sizes[group] and hero != null and not _slots.has(hero) and _fits(hero, at):
+				_slots[at] = hero
+				_history.append(hero)
+				at += 1
+		from += sizes[group]
+
+
+## A hero's battle line is shown under the model while it is said.
+func _add_subtitles() -> void:
+	var hud := Content.registry.presentation().hud.duplicate() as HudConfig
+	hud.subtitle_width = _config.subtitle_width
+	hud.subtitle_bottom_hud_hidden = _config.subtitle_bottom
+	var strip := SubtitleStrip.new()
+	%SubtitleArea.add_child(strip)
+	strip.setup(hud, Content.registry.subtitles(), null, _hub)
+
+
+func _is_support_place(at: int) -> bool:
+	return at >= _front_size + _back_size
+
+
+func _fits(hero: CharacterData, at: int) -> bool:
+	return not _is_support_place(at) or hero.can_be_support()
+
+
+## Where the next hero goes: the selected place, else the first empty front place; -1 = no room.
+func _target() -> int:
+	if _chosen_place >= 0:
+		return _chosen_place
+	for i in _front_size:
+		if _slots[i] == null:
+			return i
+	return -1
+
+
+func _front_full() -> bool:
+	return not _slots.slice(0, _front_size).has(null)
+
+
+func _on_chosen(hero: CharacterData) -> void:
+	if _info.details() != null:
+		return
+	var at := _slots.find(hero)
+	if at >= 0:
+		_remove(at)
+		return
+	var to := _target()
+	if to < 0:
+		_roster.tile(hero.id).shake()
+		_refuse(SQUAD_FULL)
+		return
+	if not _fits(hero, to):
+		_roster.tile(hero.id).shake()
+		_refuse(NO_SUPPORT)
+		return
+	var was_full := _front_full()
+	_slots[to] = hero
+	_history.append(hero)
+	_chosen_place = -1
+	_sfx(&"ui_click")
+	_say_battle_line(hero)
+	_changed()
+	_places[to].pop()
+	if _front_full() and not was_full:
+		_sfx(&"ui_confirm")
+		_focus_quietly(_start)
+		_flash_start()
+
+
+func _on_place_pressed(at: int) -> void:
+	if _slots[at] != null:
+		_remove(at)
+	else:
+		_sfx(&"ui_click")
+	_chosen_place = at
 	_refresh()
 
 
-## The back row comes from the last run in memory, else from the save file.
-## Anything that no longer fits (unknown hero, duplicate, already in front) is dropped.
-func _load_back_row(registry: ContentRegistry) -> void:
-	var ids := PackedStringArray()
-	if not RunSetup.squad.is_empty():
-		for hero in RunSetup.back_row:
-			ids.append(str(hero.id))
-	else:
-		ids = SaveStore.load_back_row()
-	for id in ids:
-		var found := registry.character(StringName(id))
-		if found != null and _back_picked.size() < _back_size and not _picked.has(found) and not _back_picked.has(found):
-			_back_picked.append(found)
+func _on_remove_requested(hero: CharacterData) -> void:
+	var at := _slots.find(hero)
+	if at >= 0:
+		_remove(at)
 
 
-## The support zone comes from the last run in memory, else from the save file. Heroes
-## that cannot be support any more, or are already placed, are dropped.
-func _load_support(registry: ContentRegistry) -> void:
-	var ids := PackedStringArray()
-	if not RunSetup.squad.is_empty():
-		for hero in RunSetup.support:
-			ids.append(str(hero.id))
-	else:
-		ids = SaveStore.load_support()
-	for id in ids:
-		var found := registry.character(StringName(id))
-		if found != null and found.can_be_support() and _support_picked.size() < _support_size \
-				and not _picked.has(found) and not _back_picked.has(found) and not _support_picked.has(found):
-			_support_picked.append(found)
+func _remove(at: int) -> void:
+	var hero := _slots[at]
+	if hero == null:
+		return
+	_slots[at] = null
+	_history.erase(hero)
+	_chosen_place = -1
+	_sfx(&"ui_back")
+	_changed()
 
 
-func _add_card(hero: CharacterData) -> void:
-	var card := Button.new()
-	card.custom_minimum_size = CARD_SIZE
-	card.clip_contents = true
-	var box := VBoxContainer.new()
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)  # tune-ok
-	var badge := Label.new()  # a strip along the top of the card, so it never covers the icon
-	badge.name = "Badge"
-	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	badge.custom_minimum_size.y = 20.0  # tune-ok: look only
-	badge.add_theme_font_size_override("font_size", 14)  # tune-ok
-	badge.add_theme_color_override("font_color", UiStyle.get_style().accent)
-	box.add_child(badge)
-	var icon := CharacterIcon.make(hero, CARD_ICON_SIDE)
-	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	box.add_child(icon)
-	var name_label := Label.new()
-	name_label.text = hero.display_name
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	name_label.add_theme_font_size_override("font_size", 22)  # tune-ok
-	box.add_child(name_label)
-	var label := Label.new()
-	label.text = "HP %d  SPD %d\nATK %d  DEF %d" % [hero.max_hp, hero.speed, hero.attack, hero.defense]
-	label.theme_type_variation = &"CaptionLabel"
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_child(label)
-	card.add_child(box)
-	if not hero.can_be_support():
-		card.tooltip_text = "no support skill"  # tune-ok
-	card.pressed.connect(_on_card_pressed.bind(hero))
-	card.mouse_entered.connect(_show_detail.bind(hero))
-	card.focus_entered.connect(_show_detail.bind(hero))
-	_cards.add_child(card)
-	_card_buttons[hero.id] = card
+func _undo() -> void:
+	if not _history.is_empty():
+		_remove(_slots.find(_history.back()))
 
 
-func _on_card_pressed(hero: CharacterData) -> void:
-	_show_detail(hero)
-	if _picked.has(hero):
-		_picked.erase(hero)
-	elif _back_picked.has(hero):
-		_back_picked.erase(hero)
-	elif _support_picked.has(hero):
-		_support_picked.erase(hero)
-	elif _support_mode and _support_size > 0:
-		if hero.can_be_support() and _support_picked.size() < _support_size:
-			_support_picked.append(hero)
-	elif _back_mode and _back_size > 0:
-		if _back_picked.size() < _back_size:
-			_back_picked.append(hero)
-	elif _picked.size() < _squad_size:
-		_picked.append(hero)
+func _refuse(reason: String) -> void:
+	_sfx(&"ui_error")
+	_view.set_note(reason)
+
+
+func _changed() -> void:
+	RunSetup.squad.clear()  # the save is the truth until Start
+	RunSetup.back_row.clear()
+	RunSetup.support.clear()
+	_save()
 	_refresh()
 
 
-func _remove_slot(index: int) -> void:
-	if index < _picked.size():
-		_picked.remove_at(index)
-		_refresh()
+func _heroes_in(from: int, count: int) -> Array[CharacterData]:
+	var out: Array[CharacterData] = []
+	for hero in _slots.slice(from, from + count):
+		if hero != null:
+			out.append(hero)
+	return out
 
 
-func _remove_support_slot(index: int) -> void:
-	if index < _support_picked.size():
-		_support_picked.remove_at(index)
-		_refresh()
-
-
-func _remove_back_slot(index: int) -> void:
-	if index < _back_picked.size():
-		_back_picked.remove_at(index)
-		_refresh()
+func _save() -> void:
+	var groups: Array[PackedStringArray] = []
+	for group in [[0, _front_size], [_front_size, _back_size], [_front_size + _back_size, _support_size]]:
+		var ids := PackedStringArray()
+		for hero in _heroes_in(group[0], group[1]):
+			ids.append(str(hero.id))
+		groups.append(ids)
+	SaveStore.save_squad(groups[0], groups[1], groups[2])
 
 
 func _refresh() -> void:
-	for i in _slot_buttons.size():
-		_slot_buttons[i].text = "%d: %s" % [i + 1, _picked[i].display_name] if i < _picked.size() else "%d: (empty)" % (i + 1)
-	for hero in _heroes:
-		var picked := _picked.has(hero)
-		var color := Color(0.6, 1.0, 0.6) if picked else Color.WHITE
-		if _back_picked.has(hero):
-			color = Color(0.6, 0.8, 1.0)
-		if _support_picked.has(hero):
-			color = Color(1.0, 0.85, 0.5)
-		elif _support_mode and not hero.can_be_support():
-			color = Color(0.45, 0.45, 0.45)  # no support skill: greyed out for the support slot
-		_card_buttons[hero.id].modulate = color
-		var badge: Label = _card_buttons[hero.id].find_child("Badge", true, false)
-		badge.text = "FRONT %d" % (_picked.find(hero) + 1) if picked else "BACK" if _back_picked.has(hero) else "SUPPORT" if _support_picked.has(hero) else ""
-	for i in _back_slot_buttons.size():
-		_back_slot_buttons[i].text = "%d: %s" % [i + 1, _back_picked[i].display_name] if i < _back_picked.size() else "%d: (empty)" % (i + 1)
-	for i in _support_slot_buttons.size():
-		_support_slot_buttons[i].text = "%d: %s" % [i + 1, _support_picked[i].display_name] if i < _support_picked.size() else "%d: (empty)" % (i + 1)
-	_start.disabled = _picked.size() != _squad_size
-	_refresh_looks()
+	var target := _target()
+	var badges := {}
+	for i in _places.size():
+		_places[i].set_hero(_slots[i])
+		_places[i].is_target = i == target
+		if _slots[i] != null:
+			badges[_slots[i].id] = _places[i].mark
+	_roster.set_badges(badges)
+	var support_wanted := target >= 0 and _is_support_place(target)
+	for hero in _roster.heroes():
+		var blocked := support_wanted and not _slots.has(hero) and not hero.can_be_support()
+		_roster.set_blocked(hero.id, NO_SUPPORT if blocked else "")
+	var missing := _slots.slice(0, _front_size).count(null)
+	_start.disabled = missing > 0
+	_start.text = "Start battle" if missing == 0 else "Pick %d more" % missing
+	_show_note()
 
 
-## A "look" button beside Start for each picked hero (front or back row) who has more than one.
-func _refresh_looks() -> void:
-	for button in _look_buttons:
-		button.get_parent().remove_child(button)
-		button.queue_free()
-	_look_buttons.clear()
-	for hero in _picked + _back_picked:
-		if not HeroLooks.has_choice(hero):
-			continue
-		var button := Button.new()
-		button.name = "Look_%s" % hero.id
-		button.text = "%s's look" % hero.display_name
-		button.custom_minimum_size = Vector2(200, 64)
-		button.pressed.connect(_open_looks.bind(hero, button))
-		_start.get_parent().add_child(button)
-		_look_buttons.append(button)
+func _show_note() -> void:
+	var blocked := _shown != null and not _roster.tile(_shown.id).reason.is_empty()
+	_view.set_note(NO_SUPPORT if blocked else "")
 
 
-func _open_looks(hero: CharacterData, from: Button) -> void:
-	LookPicker.open(self, hero).closed.connect(func() -> void:
-		from.grab_focus()
-		_show_detail(hero)
-		_card_buttons[hero.id].find_children("*", "Control", true, false).map(func(c: Node) -> void: (c as Control).queue_redraw()))
+func _show(hero: CharacterData) -> void:
+	_shown = hero
+	_view.show_hero(hero)
+	_info.show_hero(hero)
+	_looks.visible = HeroLooks.has_choice(hero)
+	if _looks.visible:
+		_looks.text = "Looks %d" % hero.skins.size()
+	_show_note()
 
 
-func _show_detail(hero: CharacterData) -> void:
-	_detail.show_hero(hero)
+func _on_highlighted(hero: CharacterData) -> void:
+	if _info.details() != null:
+		return
+	_show(hero)
+	_hover_sound()
+	var tile := _roster.tile(hero.id).get_path()
+	for place in _places:
+		place.focus_neighbor_top = tile
+	_looks.focus_neighbor_left = tile
+	_battle.focus_neighbor_bottom = tile
+	_info.details_button().focus_neighbor_left = _looks.get_path() if _looks.visible else tile
+
+
+func _on_place_focused(at: int) -> void:
+	if _slots[at] != null:
+		_show(_slots[at])
+	_hover_sound()
+
+
+func _on_edge_left(side: Side) -> void:
+	if side == SIDE_RIGHT:
+		(_looks if _looks.visible else _info.details_button()).grab_focus()
+	elif side == SIDE_BOTTOM:
+		_places[maxi(_target(), 0)].grab_focus()
+	elif side == SIDE_TOP:
+		_battle.grab_focus()
+
+
+func _link_focus() -> void:
+	for i in _places.size():
+		var place := _places[i]
+		place.focus_neighbor_left = _places[maxi(i - 1, 0)].get_path()
+		place.focus_neighbor_right = _places[i + 1].get_path() if i + 1 < _places.size() else _start.get_path()
+		place.focus_neighbor_bottom = place.get_path()
+	var details := _info.details_button()
+	_neighbors(_back, _back, _battle, _back, _roster.tile(_roster.heroes()[0].id))
+	_neighbors(_battle, _back, _battle, _battle, _roster.tile(_roster.heroes()[0].id))
+	_neighbors(_looks, _looks, details, _battle, _start)
+	_neighbors(details, _looks, details, _battle, _start)
+	_neighbors(_start, _places.back(), _start, details, _start)
+
+
+func _neighbors(control: Control, left: Control, right: Control, top: Control, bottom: Control) -> void:
+	control.focus_neighbor_left = left.get_path()
+	control.focus_neighbor_right = right.get_path()
+	control.focus_neighbor_top = top.get_path()
+	control.focus_neighbor_bottom = bottom.get_path()
+
+
+## Start when the squad is full, else the first hero of the squad, else the first tile.
+func _focus_first() -> void:
+	var picked := _heroes_in(0, _slots.size())
+	var first: StringName = &""
+	for hero in _roster.heroes():
+		if picked.has(hero):
+			first = hero.id
+			break
+	for arg in OS.get_cmdline_user_args():  # for screenshots: --hover=<hero id>
+		if arg.begins_with(HOVER_ARG):
+			_roster.focus_hero(StringName(arg.trim_prefix(HOVER_ARG)))
+			return
+	_roster.focus_hero(first)
+	if _front_full():
+		_start.grab_focus()
+
+
+func _focus_quietly(control: Control) -> void:
+	_quiet = true
+	control.grab_focus()
+	_quiet = false
+
+
+func _flash_start() -> void:
+	_start.modulate = Color.WHITE * _config.start_flash
+	_start.modulate.a = 1.0
+	_start.create_tween().tween_property(_start, "modulate", Color.WHITE, _config.start_flash_time)
+
+
+func _sfx(key: StringName) -> void:
+	_hub.play_sfx(key)
+
+
+func _hover_sound() -> void:
+	if not _quiet:
+		_sfx(&"ui_hover")
+
+
+func _say_battle_line(hero: CharacterData) -> void:
+	var skin := HeroLooks.chosen(hero)
+	var key := StringName(skin.moment_voice_sounds.get(&"battle_start", &"")) if skin != null else &""
+	if key != &"":
+		_sfx(key)
+
+
+func _show_battle() -> void:
+	_battle.text = "Battle: Golden" if RunSetup.fixed_encounter == GOLDEN_ID else "Battle: Endless"
+
+
+func _switch_battle() -> void:
+	var golden := RunSetup.fixed_encounter != GOLDEN_ID
+	SaveStore.save_golden_chosen(golden)
+	RunSetup.choose_battle(golden)
+	_show_battle()
+
+
+func _open_looks() -> void:
+	var hero := _shown
+	if _picker != null or not HeroLooks.has_choice(hero):
+		return
+	var from := get_viewport().gui_get_focus_owner()
+	_picker = LookPicker.open(self, hero)
+	_picker.closed.connect(func() -> void:
+		_picker = null
+		if from != null:
+			_focus_quietly(from)
+		_show(hero)
+		for icon in _roster.tile(hero.id).find_children("*", "Control", true, false):
+			(icon as Control).queue_redraw()
+		for place in _places:
+			place.refresh_look())
+
+
+func _open_details() -> void:
+	if _shown != null:
+		_sfx(&"ui_click")
+		_info.open_details()
+
+
+## A panel on top keeps the focus: the mouse passing over a tile must not take it away.
+func _keep_details_focus(control: Control) -> void:
+	var details := _info.details()
+	if details != null and details.is_inside_tree() and control != details and not details.is_ancestor_of(control):
+		details.grab_focus.call_deferred()
 
 
 func _on_start() -> void:
-	if _picked.size() != _squad_size:
+	if _leaving or not _front_full():
 		return
-	RunSetup.squad = _picked.duplicate()
-	RunSetup.back_row = _back_picked.duplicate()
-	RunSetup.support = _support_picked.duplicate()
-	var ids := PackedStringArray()
-	for hero in _picked:
-		ids.append(str(hero.id))
-	var back_ids := PackedStringArray()
-	for hero in _back_picked:
-		back_ids.append(str(hero.id))
-	var support_ids := PackedStringArray()
-	for hero in _support_picked:
-		support_ids.append(str(hero.id))
-	SaveStore.save_squad(ids, back_ids, support_ids)
+	_leaving = true
+	RunSetup.squad = _heroes_in(0, _front_size)
+	RunSetup.back_row = _heroes_in(_front_size, _back_size)
+	RunSetup.support = _heroes_in(_front_size + _back_size, _support_size)
+	_save()
+	_sfx(&"ui_confirm")
 	RunSetup.rng_seed = randi()
-	UiNav.cut(get_tree(), BATTLE_SCENE)
+	_cut_to.call(BATTLE_SCENE)
+
+
+func _leave() -> void:
+	_fade_to.call(MENU_SCENE)
+
+
+## WASD and the d-pad's partners: one step of the highlight from wherever it is.
+func _step(side: Side) -> void:
+	var from := get_viewport().gui_get_focus_owner()
+	if from is RosterGrid.Tile:
+		_roster.move_focus(side, (from as RosterGrid.Tile).hero.id)
+	elif from != null:
+		var to := from.find_valid_focus_neighbor(side)
+		if to != null:
+			to.grab_focus()
+
+
+func _to_roster() -> void:
+	var last := _roster.highlighted_hero()
+	_roster.focus_hero(last.id if last != null else &"")
+
+
+## The screen's own buttons (see the plan's button table). Seen before the focused control, so Tab
+## does not move the focus.
+func _input(event: InputEvent) -> void:
+	if _picker != null or _leaving:
+		return
+	var pad := event as InputEventJoypadButton
+	if _info.details() != null:  # the panel handles the rest itself
+		if pad != null and pad.pressed and pad.button_index == JOY_BUTTON_BACK:
+			_info.details().close()
+			get_viewport().set_input_as_handled()
+		return
+	var key := event as InputEventKey
+	var code := KEY_NONE
+	if key != null and key.pressed:
+		code = key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode
+	var button := pad.button_index if pad != null and pad.pressed else JOY_BUTTON_INVALID
+	if WASD.has(code):
+		_step(WASD[code])
+	elif key != null and key.echo:
+		return
+	elif code == KEY_BACKSPACE or button == JOY_BUTTON_X:
+		_undo()
+	elif code == KEY_F or button == JOY_BUTTON_Y:
+		_open_looks()
+	elif code == KEY_Q or button == JOY_BUTTON_LEFT_SHOULDER:
+		_to_roster()
+	elif code == KEY_E or button == JOY_BUTTON_RIGHT_SHOULDER:
+		_places[maxi(_target(), 0)].grab_focus()
+	elif button == JOY_BUTTON_START:
+		if _front_full():
+			_on_start()
+		else:
+			_refuse(_start.text)
+	elif button == JOY_BUTTON_BACK or event.is_action_pressed(&"ui_focus_next") \
+			or event.is_action_pressed(&"ui_focus_prev"):
+		_open_details()
+	elif event.is_action_pressed(&"ui_accept") and _start.has_focus() and _start.disabled:
+		_refuse(_start.text)
+	else:
+		return
+	get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if _picker == null and event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
-		UiNav.go(get_tree(), MENU_SCENE)
+		_leave()

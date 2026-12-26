@@ -14,6 +14,9 @@ target_rule = 0
 [resource]
 script = ExtResource("1")
 id = &"mire_gnawer"
+weaknesses = Array[StringName]([&"fire", &"light"])
+combat_class = &"assassin"
+combat_type = &"physical"
 display_name = "Mire Gnawer"
 max_hp = 500
 attack = 90

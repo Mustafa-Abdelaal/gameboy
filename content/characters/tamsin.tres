@@ -16,6 +16,9 @@
 [resource]
 script = ExtResource("1")
 id = &"tamsin"
+elements = Array[StringName]([&"wind"])
+combat_class = &"assassin"
+combat_type = &"physical"
 weapon_class = &"shield_spear"
 display_name = "Tamsin Vale"
 description = "A fast skirmisher with two short knives. Wins against crowds."

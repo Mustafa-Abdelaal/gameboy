@@ -14,12 +14,11 @@ extends Resource
 @export var turns_text: String
 @export var damage_text: String
 @export var top_hero_text: String
-## The button after a won battle, and the one that goes on in a node-map run.
+## The button that goes on in a node-map run.
 @export var continue_text: String
-## The two buttons after a lost battle.
+## In place of Play again after a lost battle.
 @export var retry_text: String
-@export var quit_text: String
-## The three buttons after an endless run.
+## The three buttons after a battle outside a node-map run.
 @export var play_again_text: String
 @export var change_squad_text: String
 @export var main_menu_text: String

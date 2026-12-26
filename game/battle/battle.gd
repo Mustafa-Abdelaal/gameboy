@@ -148,6 +148,7 @@ const REHEARSE_MOVE_ARG := "--rehearse-move="
 const REHEARSE_ENEMY_ARG := "--rehearse-enemy="  # practise against this enemy instead of the dummy
 const REHEARSE_REPEAT_ARG := "--rehearse-repeat"  # play moves as from their second use in a battle (SkinData.repeat_timelines)
 const REHEARSE_CRIT_ARG := "--rehearse-crit"  # every hit of the practising hero that can crit does
+const REHEARSE_CHANGED_ARG := "--rehearse-changed"  # the practising hero starts with his changed moves
 const REHEARSE_KEYS := {KEY_Q: "basic", KEY_E: "light", KEY_R: "heavy", KEY_1: "ultimate", KEY_KP_1: "ultimate"}
 const REHEARSE_REPLAY_KEY := KEY_T
 const REHEARSE_KINDS := {"basic": MoveData.Kind.BASIC, "light": MoveData.Kind.LIGHT, "heavy": MoveData.Kind.HEAVY}
@@ -205,6 +206,9 @@ func _ready() -> void:
 	_change_squad_button.pressed.connect(_on_change_squad_pressed)
 	_pause_menu.resume_requested.connect(_close_pause)
 	_pause_menu.give_up_requested.connect(_give_up)
+	_pause_menu.restart_requested.connect(func() -> void:
+		_close_pause()
+		restart())
 	if autoplay_actions < 0:
 		autoplay_actions = _autoplay_from_args()
 	_rehearse_id = RunSetup.rehearse_hero
@@ -219,7 +223,7 @@ func _ready() -> void:
 		elif arg == REHEARSE_REPEAT_ARG:
 			_rehearse_repeat = true
 	if _rehearse_id != &"" and Content.registry.character(_rehearse_id) == null:
-		printerr(RunSetup.unknown_hero_message(_rehearse_id))
+		printerr(RunSetup.unknown_hero_message(_rehearse_id, Content.registry))
 		_rehearse_id = &""
 	if _rehearse_id != &"" and AnimationMapStore.developer_mode():
 		_tuning = (load("res://game/battle/tuning_panel.tscn") as PackedScene).instantiate()
@@ -526,6 +530,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not _take_back():
 			_open_pause()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_pause") and not _end_screen.visible:
+		_open_pause()
+		get_viewport().set_input_as_handled()
 	elif _choosing and _is_right_click(event) and not _end_screen.visible:
 		if _take_back():
 			_sfx(&"ui_back")
@@ -560,6 +567,8 @@ func _rehearsal_sim() -> BattleSim:
 	var practice := BattleSim.new([content.character(_rehearse_id)], enemies, content.balance(), seed_value)
 	if REHEARSE_CRIT_ARG in OS.get_cmdline_user_args():
 		practice.party[0].crit_chance = 1.0
+	if REHEARSE_CHANGED_ARG in OS.get_cmdline_user_args():
+		practice.party[0].transform()
 	return practice
 
 
@@ -803,7 +812,7 @@ func _hotkey_pressed(event: InputEvent) -> bool:
 
 ## Adds the battle's own input actions at runtime (project.godot is not touched): the keys come
 ## from the hotkey labels in the HUD config, the gamepad buttons are fixed.
-func _register_inputs() -> void:
+static func _register_inputs() -> void:
 	var hud := Content.registry.presentation().hud
 	var pad := [JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_LEFT_SHOULDER]
 	for i in hud.action_hotkeys.size():
@@ -819,7 +828,7 @@ func _register_inputs() -> void:
 
 ## A digit also answers to the same key on the numpad. Called once per key, so an action with several
 ## keys gets them all.
-func _add_action(action: String, key_name: String, pad_button: int) -> void:
+static func _add_action(action: String, key_name: String, pad_button: int) -> void:
 	if not InputMap.has_action(action):
 		InputMap.add_action(action)
 	var codes: Array[Key] = [OS.find_keycode_from_string(key_name)]
@@ -1845,12 +1854,17 @@ func _present(ev: BattleEvent) -> void:
 			_sfx(&"skill_point")
 			hud.set_points(ev.value, sim.balance.skill_point_max)
 		BattleEvent.Type.ENERGY_CHANGED:
-			if ev.amount > 0 and ev.target.max_energy > 0 and ev.value >= ev.target.max_energy and ev.value - ev.amount < ev.target.max_energy:
+			if ev.amount > 0 and not ev.target.is_locked(MoveData.Kind.ULTIMATE) and ev.target.max_energy > 0 and ev.value >= ev.target.max_energy and ev.value - ev.amount < ev.target.max_energy:
 				_sfx(&"ultimate_charge")
 				if ev.target.is_party():
 					_voices.offer(&"ultimate_ready", ev.target)
 			statuses[ev.target.key].set_energy(ev.value, ev.target.max_energy)
 			hud.set_card_energy(ev.target, ev.value)
+		BattleEvent.Type.TRANSFORMED:
+			# Placeholder until the change has its own effect and clip. The buttons read the new moves next turn.
+			hud.refresh_card(ev.source)
+			if views.has(ev.source.key):
+				fx.ultimate(_style_for(ev.source, ev.move), views[ev.source.key].global_position, views[ev.source.key].chest_position())
 		BattleEvent.Type.SWAPPED:
 			_sfx(&"swap")
 			await _return_lunger()
@@ -2553,6 +2567,7 @@ func _build_hud() -> void:
 	hud.action_pressed.connect(_on_action_button)
 	hud.swap_pressed.connect(_on_swap_button)
 	hud.card_pressed.connect(_on_card_pressed)
+	hud.locked_pressed.connect(_sfx.bind(&"ui_error"))
 	if _rehearse_id != &"":
 		hud.set_rehearsal()
 		_rehearsal_hint()
@@ -2936,6 +2951,8 @@ func _open_pause() -> void:
 func _close_pause() -> void:
 	_pause_menu.visible = false
 	get_tree().paused = false
+	if _replace_prompt != null:  # keys and gamepad go back to its buttons
+		(_replace_prompt.find_children("*", "Button", true, false)[0] as Button).grab_focus()
 
 
 ## Pause menu, Give up: ends the run now and shows the end screen with the result so far.
@@ -3027,6 +3044,7 @@ func _show_rewards() -> void:
 		button.pressed.connect(_pick_card.bind(card))
 		_cards_box.add_child(button)
 	_reward_screen.visible = true
+	(_cards_box.get_child(_cards_box.get_child_count() - cards.size()) as Button).grab_focus()
 	if _autoplaying:
 		_autopick(cards[0], _generation)
 
@@ -3116,6 +3134,7 @@ func _set_fast(on: bool) -> void:
 
 
 func _on_change_squad_pressed() -> void:
+	RunSetup.picked_squad = true  # the same battle, golden or endless, with the new squad
 	get_tree().change_scene_to_file(TEAM_SELECT_SCENE)
 
 

@@ -12,6 +12,7 @@ extends Node
 ## from the map (AudioMap / AudioEntry).
 
 const MUSIC_BUS := &"Music"
+const MUSIC_BASE_BUS := &"MusicBase"  # scene and boss music, into Music: a hero theme turns it down
 const SFX_BUS := &"SFX"
 const UI_BUS := &"UI"
 const VOICE_BUS := &"Voice"
@@ -52,6 +53,19 @@ var _duck_until := 0
 var _duck_now := 0.0  # dB the music is turned down at this moment (fades toward the target)
 var _duck_ticks := 0
 var _fades := {}  # player -> the Tween fading it out
+var _themes: Array[HeroTheme] = []  # hero themes, the latest last
+var _leaving: Array[HeroTheme] = []  # stopped ones, still fading out
+var _theme_scene: Node  # the battle the themes belong to: its scene and its run
+var _theme_run: Variant
+
+
+class HeroTheme:
+	var key: StringName
+	var player: AudioStreamPlayer
+	var volume_db := 0.0
+	var wanted := true  # false while the hero is off the front row
+	var level := 0.0  # share of full loudness, 0..1
+	var speed := 0.0  # share per second of real time
 
 
 ## The hub for this tree, created on first use. Safe to call from any _ready.
@@ -73,6 +87,10 @@ func _ready() -> void:
 	var registry := _registry()
 	map = registry.audio() if registry != null else null
 	_make_bus(MUSIC_BUS)
+	_make_bus(MUSIC_BASE_BUS)
+	var base := AudioServer.get_bus_index(MUSIC_BASE_BUS)
+	AudioServer.set_bus_send(base, MUSIC_BUS)
+	AudioServer.set_bus_volume_db(base, 0.0)
 	_make_bus(SFX_BUS)
 	_make_bus(UI_BUS)
 	_make_bus(VOICE_BUS)
@@ -89,7 +107,7 @@ func _ready() -> void:
 	add_child(_voice)
 	for i in 2:
 		var m := AudioStreamPlayer.new()
-		m.bus = MUSIC_BUS
+		m.bus = MUSIC_BASE_BUS
 		m.volume_db = -80.0  # tune-ok
 		m.finished.connect(_loop_again.bind(m))
 		add_child(m)
@@ -393,6 +411,12 @@ func _waits_for_beat(key: StringName) -> bool:
 func stop_music() -> void:
 	_music_key = &""
 	_music_held = true
+	# A hero theme covering the music must not uncover it on its way out.
+	var covered := _themes.any(func(t: HeroTheme) -> bool: return t.level >= 1.0)
+	clear_hero_themes(map.music_fade_time if map != null else -1.0)
+	if covered:
+		for m in _music:
+			m.stop()
 	if _music_tween != null:
 		_music_tween.kill()
 	var fade := map.music_fade_time if map != null else 1.0  # tune-ok
@@ -416,6 +440,129 @@ func set_music_override(key: StringName) -> void:
 
 func music_override() -> StringName:
 	return _music_override
+
+
+# --- Hero themes ---------------------------------------------------------------
+# A track of one hero, over the battle and boss music, which go on unheard underneath on their own bus.
+# silence_music (an ultimate) is above it: the theme then waits where it is.
+
+## Starts `key` as a hero's theme, fading in over `fade` seconds (-1 = AudioMap.hero_theme_fade_in). The
+## latest theme is the one heard. Does nothing if it is already there, or if the track is missing.
+func start_hero_theme(key: StringName, fade := -1.0) -> void:
+	if map == null or not is_inside_tree() or _theme(key) != null:
+		return
+	var entry := map.entry(key)
+	var stream := _stream_for(entry, true)
+	if stream == null:
+		return
+	if _themes.is_empty():
+		_bind_battle()
+	var theme := HeroTheme.new()
+	theme.key = key
+	theme.volume_db = entry.volume_db
+	theme.player = AudioStreamPlayer.new()
+	theme.player.bus = MUSIC_BUS
+	theme.player.stream = stream
+	theme.player.volume_db = -80.0  # tune-ok
+	add_child(theme.player)
+	theme.player.play()
+	_themes.append(theme)
+	_aim_themes(fade if fade >= 0.0 else map.hero_theme_fade_in)
+	if log_plays:
+		print("audio: hero theme ", key)
+
+
+## The hero left the front row (false) or came back (true): the theme fades and keeps its place. `key`
+## empty = the latest theme.
+func set_hero_theme_audible(on: bool, key := &"", fade := -1.0) -> void:
+	var theme := _theme(key)
+	if theme == null or theme.wanted == on:
+		return
+	theme.wanted = on
+	_aim_themes(fade if fade >= 0.0 else (map.hero_theme_fade_in if on else map.hero_theme_fade_out))
+
+
+## Ends one theme (`key` empty = the latest); the one before it comes back.
+func stop_hero_theme(key := &"", fade := -1.0) -> void:
+	var theme := _theme(key)
+	if theme == null:
+		return
+	_themes.erase(theme)
+	_leaving.append(theme)
+	var seconds := fade if fade >= 0.0 else map.hero_theme_fade_out
+	theme.speed = 1.0 / seconds if seconds > 0.0 else INF
+	_aim_themes(seconds)
+
+
+## Ends every hero theme. The battle's end, its restart and a scene change call it by themselves.
+func clear_hero_themes(fade := -1.0) -> void:
+	while not _themes.is_empty():
+		stop_hero_theme(&"", fade)
+
+
+func _theme(key: StringName) -> HeroTheme:
+	if key == &"":
+		return _themes.back() if not _themes.is_empty() else null
+	for t in _themes:
+		if t.key == key:
+			return t
+	return null
+
+
+## The latest theme whose hero is on the field.
+func _heard_theme() -> HeroTheme:
+	for i in range(_themes.size() - 1, -1, -1):
+		if _themes[i].wanted:
+			return _themes[i]
+	return null
+
+
+## Every theme still here moves to its new level over `seconds`.
+func _aim_themes(seconds: float) -> void:
+	for t in _themes:
+		t.speed = 1.0 / seconds if seconds > 0.0 else INF
+	_fade_themes(0.0)
+
+
+func _fade_themes(seconds: float) -> void:
+	var heard := _heard_theme()
+	var sum := 0.0
+	for t: HeroTheme in _themes + _leaving:
+		var to := 1.0 if t == heard else 0.0
+		t.level = to if is_inf(t.speed) else move_toward(t.level, to, t.speed * seconds)
+		sum += t.level
+		t.player.volume_db = t.volume_db + linear_to_db(maxf(t.level, 0.0001))  # tune-ok
+		t.player.stream_paused = _silence >= 1.0 or (t.level <= 0.0 and to <= 0.0)
+		if t.level <= 0.0 and _leaving.has(t):
+			_leaving.erase(t)
+			t.player.queue_free()
+	var base := AudioServer.get_bus_index(MUSIC_BASE_BUS)
+	if base >= 0:
+		AudioServer.set_bus_volume_db(base, linear_to_db(clampf(1.0 - sum, 0.0001, 1.0)))  # tune-ok
+
+
+## Remembers which battle the themes are for, so they cannot leak out of it.
+func _bind_battle() -> void:
+	_theme_scene = get_tree().current_scene
+	_theme_run = _theme_scene.get(&"run") if _theme_scene != null else null
+	if _theme_scene != null and _theme_scene.has_signal(&"battle_finished") \
+			and not _theme_scene.is_connected(&"battle_finished", _on_battle_finished):
+		_theme_scene.connect(&"battle_finished", _on_battle_finished)
+
+
+func _check_battle() -> void:
+	if _themes.is_empty():
+		return
+	var scene := get_tree().current_scene
+	if not is_instance_valid(_theme_scene):
+		if scene != null:
+			clear_hero_themes()
+	elif scene != _theme_scene or not is_same(scene.get(&"run"), _theme_run):  # another scene, or a restart
+		clear_hero_themes()
+
+
+func _on_battle_finished(_outcome: int) -> void:
+	clear_hero_themes()
 
 
 ## Cuts every player still playing `key` (a jingle, when the battle restarts under it).
@@ -488,6 +635,8 @@ func _process(_delta: float) -> void:
 	var ticks := Time.get_ticks_msec()
 	_fade_duck((ticks - _duck_ticks) / 1000.0)  # tune-ok
 	_fade_silence((ticks - _duck_ticks) / 1000.0)  # tune-ok
+	_check_battle()
+	_fade_themes((ticks - _duck_ticks) / 1000.0)  # tune-ok
 	_duck_ticks = ticks
 	var scene := get_tree().current_scene
 	if scene != null and map != null and not _music_held:
@@ -517,5 +666,7 @@ func _wire_button(button: BaseButton) -> void:
 
 
 func _on_button_pressed(button: BaseButton) -> void:
+	if button.get_meta("silent_press", false):
+		return  # its owner plays its own sound
 	var back := map != null and String(button.name) in map.back_button_names
 	play_sfx(&"ui_back" if back else &"ui_click")

@@ -13,6 +13,10 @@
 [resource]
 script = ExtResource("script")
 id = &"saber"
+elements = Array[StringName]([&"light", &"wind"])
+combat_class = &"saber"
+combat_type = &"physical"
+tags = Array[StringName]([&"servant", &"swordsman", &"king"])
 weapon_class = &"sword"
 display_name = "Saber"
 description = "A knight with a great sword: heavy single strikes, a three-hit signature and one huge slash on every enemy."
