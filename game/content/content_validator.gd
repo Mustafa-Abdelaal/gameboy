@@ -135,6 +135,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			problems.append_array(res.validate())
 		elif res is FxPreset:
 			problems.append_array(res.validate(picks))
+		elif res is MadaraFireLook:
+			problems.append_array(res.validate())
 		elif res is GravityFxLook:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])

@@ -4,7 +4,7 @@ extends Node
 ## One picture per moment. Invisible capture only:
 ## tools/screenshot.sh <folder>/last.png res://game/dev/fire_bench.tscn 100000 --out=<folder>
 ##     [--plan=breath,wall,move] [--views=battle,front,close] [--at=0.1,0.3] [--hero=madara] [--nohud]
-## `battle` is the camera of a turn, `front` one from the side that shows the hero and the whole enemy line, `close` one at
+## `side` and `wide` are far enough for a wall of fire. `battle` is the camera of a turn, `front` one from the side that shows the hero and the whole enemy line, `close` one at
 ## the hero's head, to see that the fire leaves the mouth.
 ## Writes one PNG per plan, view and moment into <folder>, and sheet_<plan>_<view>.png of each.
 
@@ -17,9 +17,12 @@ const PLANS := {
 	"move": [[0.0, "twin_fire_breath", "M", "auto", false], [0.03, "hit_burst", "M", "up", true], [0.5, "hit_burst", "M", "up", true],
 			[0.9, "fire_wall", "M", "auto", false], [0.97, "blast", "XL", "auto", false], [0.97, "dust_puff", "L", "auto", false],
 			[1.0, "embers", "L", "auto", false]],
+	# Madara's own wall of fire: a scene, not a preset. It runs as long as its look says.
+	"tsunami": [[0.0, "res://assets/effects/madara/fire_tsunami.tscn", "M", "auto", false]],
 }
 ## Seconds after the start at which a picture is taken, unless --at names them.
-const MOMENTS := {"breath": [0.08, 0.2, 0.34, 0.62, 0.95], "wall": [0.08, 0.2, 0.34, 0.6, 1.0], "move": [0.1, 0.62, 1.0, 1.15, 1.4, 1.9]}
+const MOMENTS := {"breath": [0.08, 0.2, 0.34, 0.62, 0.95], "wall": [0.08, 0.2, 0.34, 0.6, 1.0], "move": [0.1, 0.62, 1.0, 1.15, 1.4, 1.9],
+		"tsunami": [0.14, 0.34, 1.1, 2.1, 2.7]}
 const SETTLE_SECONDS := 4.0
 
 var _args := {}
@@ -56,7 +59,8 @@ func _run(hero_id: StringName) -> void:
 		foes.append(_battle.views[unit.key])
 	if _args.has("nohud"):
 		_battle.get_node("HUD").visible = false
-	var cameras := {"battle": _battle._camera, "front": _front_camera(actor, foes), "close": _close_camera(actor, foes)}
+	var cameras := {"battle": _battle._camera, "front": _front_camera(actor, foes), "close": _close_camera(actor, foes), "side": _side_camera(actor, foes),
+			"wide": _wide_camera(actor, foes)}
 	var views: PackedStringArray = String(_args.get("views", "battle,front")).split(",")
 	var out: String = _args.get("out", "user://fire_bench")
 	DirAccess.make_dir_recursive_absolute(out)
@@ -104,7 +108,13 @@ func _run(hero_id: StringName) -> void:
 
 func _play(item: Array, actor: CombatantView, foes: Array[Node3D], camera: Camera3D) -> FxSchedulePlayer:
 	var e := FxScheduleEntry.new()
-	e.preset = item[1]
+	if String(item[1]).begins_with("res://"):
+		e.scene = load(item[1])
+		e.attach = FxScheduleEntry.Attach.MOUTH
+		e.face_enemies = true
+		e.seconds = 3.3
+	else:
+		e.preset = item[1]
 	e.palette = &"fire"
 	e.size = item[2]
 	e.direction = item[3]
@@ -150,6 +160,34 @@ func _close_camera(actor: CombatantView, foes: Array[Node3D]) -> Camera3D:
 	add_child(camera)
 	camera.global_position = head + ahead * 1.3 + ahead.cross(Vector3.UP) * 3.0
 	camera.look_at(head + ahead * 0.7)
+	before.make_current()
+	return camera
+
+
+## Far enough to the side to see a wall of fire from the mouth to past the enemy line, all its height.
+func _side_camera(actor: CombatantView, foes: Array[Node3D]) -> Camera3D:
+	return _camera_at(actor, foes, 0.55, 24.0, -6.0, 4.0, 0.55, 3.8, 50.0)
+
+
+## Behind the hero and higher than the turn camera, pulled back to show the whole wall.
+func _wide_camera(actor: CombatantView, foes: Array[Node3D]) -> Camera3D:
+	return _camera_at(actor, foes, -0.62, -3.5, 0.0, 2.2, 0.75, 4.0, 62.0)
+
+
+## `along` and `look_along` are shares of the way from the hero to the enemies, `aside` metres to the right of it.
+func _camera_at(actor: CombatantView, foes: Array[Node3D], along: float, aside: float, back: float, up: float, look_along: float,
+		look_up: float, fov: float) -> Camera3D:
+	var middle := Vector3.ZERO
+	for foe in foes:
+		middle += foe.global_position / foes.size()
+	var way := (middle - actor.global_position) * Vector3(1, 0, 1)
+	var side := way.normalized().cross(Vector3.UP)
+	var before := get_viewport().get_camera_3d()
+	var camera := Camera3D.new()
+	camera.fov = fov
+	add_child(camera)
+	camera.global_position = actor.global_position + way * along + way.normalized() * back + side * aside + Vector3.UP * up
+	camera.look_at(actor.global_position + way * look_along + Vector3.UP * look_up)
 	before.make_current()
 	return camera
 
