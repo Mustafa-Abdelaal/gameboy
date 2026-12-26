@@ -26,8 +26,8 @@ A | -98>-66  | run    | body   | forward      | bent    | lean   | run       | e
 A | -66>-48  | pounce | body   | forward      | air     | lean   | off_floor | even  | the run ends in one flat leap behind the shield, left hand loose by her side | Shared_hsr_maid_FastRun
 A | -48>-26  | gather | R_hand | back         | deep    | lean   | step_R    | build | lands low and turns her right shoulder away, the shield goes back beside her right hip, left hand hangs loose in front of her knee | HSR_Saber_LowReady 0.00-0.18
 A | -26>-6   | wait   | R_hand | none         | deep    | lean   | planted   | drift | still and coiled, shield back at her right side, eyes on the enemy, left hand hangs loose | HSR_Saber_LowReady 0.18-0.28
-A | -6>2     | strike | R_hand | forward      | deep    | deep   | step_R    | burst | back leg pushes straight, the right arm drives the shield flat into the chest, left hand hangs loose behind her | ual2/Shield_Dash 0.02-0.15
-A | 2>18     | hold   | R_hand | none         | deep    | lean   | planted   | drift | stays in the long lunge behind the shield, right arm straight, left hand loose behind her | ual2/Shield_Dash 0.15-0.32
+A | -6>2     | strike | body | forward      | deep    | deep   | step_R    | burst | back leg pushes straight, the right arm drives the shield flat into the chest, left hand hangs loose behind her | ual2/Shield_Dash 0.02-0.15
+A | 2>18     | hold   | body | none         | deep    | lean   | planted   | drift | stays in the long lunge behind the shield, right arm straight, left hand loose behind her | ual2/Shield_Dash 0.15-0.32
 A | 18>22    | vanish | body   | back         | upright | none   | hidden    | even  | not seen |
 A | 22>28    | ready  | none   | none         | upright | none   | planted   | ease  | stands in her place, shield at her right side, left hand hangs loose | Mix_Idle 0.10-0.20
 E | -106>-42 | stand   | in its idle
@@ -35,7 +35,7 @@ E | -42>-20  | notice  | head turns to her, weight goes to the back foot
 E | -20>0    | brace   | guard comes up in front of the chest
 E | 0>16     | skid    | the shield takes it on the chest and pushes it back on both feet
 E | 16>28    | stand   | catches itself, guard down
-C | 0 | R_hand | chest | hit | 0.00 | L2 | 8 | short white-blue flash the width of the shield | hit_shield, a dull ring of metal
+C | 0 | body | chest | hit | 0.00 | L2 | 8 | short white-blue flash the width of the shield | hit_shield, a dull ring of metal
 G | -106 | 0.0  | 11.5 | 0.0 | 0.0
 G | -98  | 0.0  | 11.5 | 0.0 | 0.0
 G | -66  | 5.0  | 11.5 | 0.0 | 0.0
