@@ -183,7 +183,10 @@ func _spawn(e: FxScheduleEntry) -> void:
 		if e.made.has("stays"):
 			item["anchor"] = _still.bind(holder.global_transform)
 			item["local"] = Transform3D.IDENTITY
-		holder.add_child(e.scene.instantiate() if e.made.is_empty() else _effect(e.made))
+		var shown: Node = e.scene.instantiate() if e.made.is_empty() else _effect(e.made)
+		if shown.has_method(&"set_fighter") and is_instance_valid(_actor):
+			shown.call(&"set_fighter", _actor)  # a scene that works on the attacker's own body (ArcherBowFx)
+		holder.add_child(shown)
 		_live.append(item)
 
 

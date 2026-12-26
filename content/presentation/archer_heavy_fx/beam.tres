@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_shell.gdshader" id="shell"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_solid.gdshader" id="solid"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 0
+shader = ExtResource("solid")
+shader_parameter/color_core = Color(0.3, 0.55, 1, 0.6)
+shader_parameter/color_mid = Color(0.12, 0.42, 1, 1)
+shader_parameter/color_edge = Color(0.03, 0.08, 0.45, 1)
+shader_parameter/alpha_edge = 0.0
+shader_parameter/alpha_core = 0.75
+shader_parameter/detail = 9.0
+shader_parameter/stretch = 8.0
+shader_parameter/speed = 18.0
+shader_parameter/rough = 0.6
+shader_parameter/mid_at = 0.4
+shader_parameter/core_at = 0.9
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"halo"
+shape = 3
+material = SubResource("m0")
+delay = 0.0
+life = 0.55
+size_start = 0.5
+size_end = 1.5
+height = 1.0
+offset = Vector3(0, 0, 0.5)
+rotation_degrees = Vector3(90, 0, 0)
+fade_in = 0.05
+fade_out = 0.4
+grow_power = 3.0
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 1
+shader = ExtResource("solid")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_mid = Color(0.86, 0.96, 1, 1)
+shader_parameter/color_edge = Color(0.12, 0.42, 1, 1)
+shader_parameter/alpha_edge = 0.75
+shader_parameter/alpha_core = 1.0
+shader_parameter/detail = 8.0
+shader_parameter/stretch = 10.0
+shader_parameter/speed = 26.0
+shader_parameter/rough = 0.3
+shader_parameter/mid_at = 0.35
+shader_parameter/core_at = 0.7
+shader_parameter/intensity = 1.25
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"core"
+shape = 3
+material = SubResource("m1")
+delay = 0.0
+life = 0.5
+size_start = 0.35
+size_end = 0.8
+height = 1.0
+offset = Vector3(0, 0, 0.5)
+rotation_degrees = Vector3(90, 0, 0)
+fade_in = 0.04
+fade_out = 0.45
+grow_power = 3.0
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 2
+shader = ExtResource("shell")
+shader_parameter/upright = true
+shader_parameter/color_a = Color(0.86, 0.96, 1, 1)
+shader_parameter/color_b = Color(0.35, 0.85, 1, 1)
+shader_parameter/intensity = 2.6
+shader_parameter/rim_power = 0.8
+shader_parameter/detail = 14.0
+shader_parameter/speed = 14.0
+shader_parameter/streakiness = 0.9
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"sheath"
+shape = 3
+material = SubResource("m2")
+delay = 0.0
+life = 0.55
+size_start = 0.9
+size_end = 1.9
+height = 1.0
+offset = Vector3(0, 0, 0.5)
+rotation_degrees = Vector3(90, 0, 0)
+fade_in = 0.05
+fade_out = 0.5
+spin_degrees_per_second = 500.0
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])

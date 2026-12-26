@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TracedPair" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/traced_pair.gd" id="1"]
+[ext_resource type="Resource" path="res://content/presentation/traced/trace_on.tres" id="look"]
+[ext_resource type="PackedScene" path="res://assets/weapons/archer_bow/archer_bow.tscn" id="bow"]
+[ext_resource type="PackedScene" path="res://assets/weapons/archer_spiral_sword/archer_spiral_sword.tscn" id="arrow"]
+
+[resource]
+script = ExtResource("1")
+look = ExtResource("look")
+right_weapon = ExtResource("arrow")
+left_weapon = ExtResource("bow")

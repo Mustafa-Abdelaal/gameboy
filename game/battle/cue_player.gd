@@ -272,6 +272,8 @@ func begin(ev: BattleEvent, timeline: MoveTimeline, clip: StringName) -> void:
 	if clip != &"" and not timeline.hits_in_turn:
 		marks = Content.registry.clip_marks(view.holder_id(), clip)
 		gap = Content.registry.clip_marks_gap(view.holder_id(), clip)
+		if timeline.fit_clip and not marks.is_empty() and not timeline.fit_marks.is_empty():
+			marks = timeline.fit_marks
 	_use_clip = not marks.is_empty()
 	_contacts = contact_times(timeline, ev.move.hit_count(), marks, view.clip_length(clip), gap)
 	_warped = timeline.fit_clip and _use_clip

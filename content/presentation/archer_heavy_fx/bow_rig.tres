@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ArcherBowLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/archer_bow_look.gd" id="1"]
+[ext_resource type="Resource" path="res://content/presentation/archer_heavy_fx/bow_pair.tres" id="pair"]
+
+[resource]
+script = ExtResource("1")
+pair = ExtResource("pair")
+bow_at = 0.02
+arrow_at = 0.3
+draw_from = 0.25
+draw_seconds = 0.7
+release_at = 2.07
+break_at = 2.5
+snap_seconds = 0.1
+grip_share = 0.8
+bow_scale = 0.9
+cant_degrees = -12.0
+arrow_back = 0.05
+arrow_scale = 1.0
+max_draw = 1.0
+bend_degrees = 6.0

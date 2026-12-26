@@ -356,6 +356,8 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 		out.append_array((res as FitLimits).validate())
 	for res in registry.all_of(&"HsrGuessLimits"):
 		out.append_array((res as HsrGuessLimits).validate())
+	for res in registry.all_of(&"ArcherBowLook"):
+		out.append_array((res as ArcherBowLook).validate())
 	out.append_array(BodyTypes.check_all(registry.all_of(&"BodyTypes"), registry.all_of(&"BodyProfile"), registry.all_of(&"ClipSuits")))
 	out.append_array(_shared_move_problems(registry))
 	return out
