@@ -43,14 +43,16 @@ too big, and is out of breath afterwards.
   pulls the white blade far back and cuts down across the enemy in one long lunge. Back in his place, the blades fade.
 - From the story: 8 February, the fight against Kuzuki, the first time he makes Kanshou and Bakuya, the blades he saw Archer use.
 - Movement: run `Shared_hsr_male_FastRun`; the cut `ual1/Sword_Attack` 0.03 to 0.67 s (looked at on Shirou: right arm back at
-  shoulder height, deep lunge, cut downward across the body). Making the blades and the leap are small own poses.
+  shoulder height, deep lunge, cut downward across the body). The last leap is the end of the same run clip.
+  Making the blades: the tool's ready pose `cast` (both hands in front of the body, drawn apart).
 
 **Light: Trace, Again** (one enemy, 3.6 seconds, 3 hits). Plan: `forms/Shirou_Light_TraceAgain.form.md`
 - What you see: he makes the blades while running. First cut with the white blade: it bursts. Second cut with the black one:
   it bursts too. Blue lines draw a new pair in his raised fists, and he slams both down. That third blow is the hardest.
 - From the story: most of his copies shatter on the first blow because they are poor copies, and he makes the next one.
   13 February, second fight against Kuzuki, where the spell is "Trace, again".
-- Movement: run as above; first cut `ual1/Sword_Attack`; second and third blow: @@LIGHT@@
+- Movement: run as above; first cut `ual1/Sword_Attack`; second and third blow: the tool's
+  ready poses `chop` (left hand, measured from Saber's sword move) and `slam` (both fists, measured from Flame Reaver's smash).
 
 **Heavy: Unbending Strike** (one enemy, 4 seconds, 1 hit). Plan: `forms/Shirou_Heavy_UnbendingStrike.form.md`
 - What you see: he makes the blades, runs straight at the enemy without any guard, stamps his left foot down, pulls the white
@@ -58,7 +60,8 @@ too big, and is out of breath afterwards.
   breathing hard, and only now the blades fall to pieces.
 - From the story: the duel with Archer, which he wins although he is weaker, because he will not stop. **That the last blow is
   a straight thrust is our choice:** the source we could read only says "a strike".
-- Movement: run as above; the thrust: @@HEAVY@@
+- Movement: run as above; the thrust: `acheron/Ani_Skill03_01` 0.00 to 0.33 s (looked at on Shirou: low and coiled with the right hand down by
+  his hip at 0.13 to 0.26, then the right arm straight out at shoulder height in a long lunge at 0.32).
 
 **Ultimate: Unlimited Blade Works** (all enemies, 7.8 seconds, ONE big hit). Plan: `forms/Shirou_Ultimate_UnlimitedBladeWorks.form.md`
 - What you see: his closed eyes open. A ring of fire runs outward and his own world stands there: a plain full of swords at
@@ -67,7 +70,9 @@ too big, and is out of breath afterwards.
 - From the story: 15 February at the temple, the fight against Gilgamesh, which he wins at arm's length inside his own world.
 - How it differs from Archer's: Archer stands still in a red dusk while swords rain down. Shirou runs through his dawn and hits
   by hand; no sword flies.
-- Movement: standing `Shared_mydei_idle`, run as above; @@ULT@@
+- Movement: standing `Shared_mydei_idle`, run as above; the arms opening and the last blow are the
+  tool's ready poses `spread` and `slam`. If the blow looks stiff, take `saber/Ani_Skill03`: both hands overhead 0.50 to 1.20 s,
+  hit at 1.32, down at 1.88 (looked at on Shirou: a clean two-handed chop, but with straight legs).
 - The sword field is the shared set `unlimited_blade_works`; his dawn version is picked by itself.
 
 **Follow-up or buff:** none planned. His assist and support stay as they are.
@@ -86,6 +91,15 @@ The four descriptions need a new sentence too, because they name the old number 
 Archer's ultimate does 2.34, so Shirou's is a little weaker for now.
 
 ### What the builder must watch
+- **First fetch the clips**, in one command: `tools/anim/move.sh shirou bring hsr_male/FastRun ual1/Sword_Attack acheron/Ani_Skill03_01`.
+- In a separate work folder two source files are missing, and the tools then say "NOT IN THE PROJECT". Make the folder with
+  `tools/worktree.sh new <name> welt gintoki`, or copy `pipeline/welt/work/welt_rigged.glb` and
+  `pipeline/gintoki/work/sword_src/acheron/anim.glb` from the main folder.
+- Heavy: after 0.33 s the thrust clip runs on and he leaves the picture, so the plan holds him at 0.31 to 0.33. Look at the
+  held pose (frames 2 to 48): both feet must touch the floor. If they don't, take `ual2/Sword_Block` for the thrust and the
+  hold: deep knees, right arm straight forward, held from 0.12 to 0.60 s (looked at on Shirou; its wind-up is very short).
+- `wire` warns that the number of hits differs from the game data (light 3 against 2, heavy 1 against 3, ultimate 1 against 2).
+  The warnings go away with the new numbers above.
 - The black blade is in the LEFT hand, the white one in the RIGHT. He starts and ends every move with empty hands.
 - In the light attack the new pair is drawn (frame 30) before the last pieces of the old black blade are gone. That should
   work, because the pieces are separate from the blade, but nobody has seen it yet. Look at a picture of frames 26 to 46.

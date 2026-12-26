@@ -25,12 +25,12 @@ MUST_READ_AS: he runs straight in with no guard; one thrust with the white blade
 MUST_NOT: a second blow; a bigger or longer blade; a jump or a spin; a cool pose at the end
 WEAPON: traced_pair: white blade in the right hand, black blade in the left hand
 COLOUR: cold blue-white, one white flash on the hit
-A | -125>-95 | draw   | both_hands | none    | bent    | slight | planted  | ease  | feet wide, both forearms held out in front of his belly, fists closing hard on nothing as the blades draw themselves in them | recipe
+A | -125>-95 | cast   | both_hands | none    | bent    | slight | planted  | ease  | feet wide, both hands in front of his belly, he draws both hands apart hard, each fist closing on nothing as a blade draws itself in it | recipe
 A | -95>-41  | run    | body       | forward | bent    | deep   | run      | even  | runs straight in, body far forward, both blades trailing behind his hips, no guard at all | Shared_hsr_male_FastRun
 A | -41>-21  | gather | R_hand     | back    | deep    | lean   | step_L   | build | the left foot stamps down in front, the white blade is pulled back beside his right hip; black blade in front of his chest in the left hand | acheron/Ani_Skill03_01 0.00-0.18
 A | -21>-6   | wait   | R_hand     | none    | deep    | lean   | planted  | drift | coiled behind the white blade, quite still for a moment; black blade in front of his chest in the left hand | acheron/Ani_Skill03_01 0.18-0.20
 A | -6>2     | strike | R_hand     | forward | deep    | deep   | step_R   | burst | one straight thrust, right arm long, hips and shoulders behind it; left arm with the black blade swings back behind him | acheron/Ani_Skill03_01 0.20-0.31
-A | 2>48     | hold   | R_hand     | none    | deep    | deep   | planted  | drift | stays in the thrust, arm straight, still pushing, eyes on the enemy; left arm with the black blade out behind him | acheron/Ani_Skill03_01 0.38-0.45
+A | 2>48     | hold   | R_hand     | none    | deep    | deep   | planted  | drift | stays in the thrust, arm straight, still pushing, eyes on the enemy; left arm with the black blade out behind him | acheron/Ani_Skill03_01 0.31-0.33
 A | 48>78    | settle | none       | none    | bent    | slight | planted  | ease  | straightens slowly, both arms sink, shoulders heave, the blades fall to pieces in his hands |
 A | 78>82    | vanish | body       | back    | upright | none   | hidden   | even  | not seen |
 A | 82>92   | ready  | none       | none    | upright | none   | planted  | ease  | stands in his place as at the start, both hands empty at his sides |
@@ -42,7 +42,7 @@ E | 0>24     | launch  | the thrust lifts it off its feet and throws it back
 E | 24>38    | tumble  | comes down on its back and rolls
 E | 38>66    | lie     | lies on the ground
 E | 66>92   | recover | gets up, back in its place
-C | 0 | R_hand | chest | hit | 0.00 | L3 | - | one white flash on the chest and a hard cold line out through the back | saber_heavy_hit, a deep blade blow with a low boom
+C | 0 | R_hand | chest | hit | 0.00 | L3 | - | one white flash on the chest and a hard cold line out through the back | saber_heavy_hit, a deep blade blow with a low boom, no swing sound
 G | -125 | 0.0  | 11.5 | 0.0 | 0.0
 G | -95  | 0.0  | 11.5 | 0.0 | 0.0
 G | -41  | 8.4  | 11.5 | 0.0 | 0.0
@@ -59,15 +59,15 @@ G | 92   | 0.0  | 11.5 | 0.0 | 0.0
 F | -125>48 | angry   | target | chin down, teeth set
 F | 48>78   | pain    | target | mouth open, breathing hard
 F | 78>92  | neutral | target | level
-V | -41>-17 | dust_puff light M        | SMOKE | under his left foot as it stamps down | 1 m
+V | -41>-17 | dust_puff light M on hero      | SMOKE | under his left foot as it stamps down | 1 m
 V | -21>-4  | air_streaks steel M      | BODY  | round him                              | thin lines pulled toward the white blade
 V | -6>16   | blade_trail steel L      | CORE  | along the white blade                  | 1.5 m
 V | 0>30    | hit_burst steel L        | CORE  | target's chest                         | 1.8 m
 V | 0>24    | launch_streak steel L    | CORE  | from the target's chest out behind it  | 4 m, straight and flat
 V | 2>62    | spark_shower light M     | BODY  | target's chest                         | sparks fly on with the enemy
-V | 2>90    | ground_crack steel M     | ROCK  | under his front foot                   | 1.5 m
+V | 2>90    | ground_crack steel M on hero   | ROCK  | under his front foot                   | 1.5 m
 M | -125>-95 | face    | cut    | still  | waist to hair, both blades drawing themselves
-M | -95>-43  | low_wide| follow | smooth | low beside him, running
+M | -95>-43  | target  | cut    | still  | both fighters from the side, he runs into the picture with no guard
 M | -43>78   | target  | cut    | still  | both fighters from the side, head to feet, the enemy flies out to the right
 M | 78>92   | neutral | return | smooth | battle view
 W | 0>16     | jolt | strong

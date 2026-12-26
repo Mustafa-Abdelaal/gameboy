@@ -48,8 +48,7 @@ S | 54>108 | cut | FACE@150 | still | 0 | middle | not seen | he breathes hard, 
 S | 108>132 | runs on | game idle | - | 0 | left | right | the normal view
 A | -336>-276 | ready | none | none | upright | none | planted | ease | stands with feet apart, both arms hang at his sides, hands empty |
 A | -276>-198 | hold | none | none | upright | none | planted | drift | stands like a post while the fire runs outward, both arms at his sides, fists closing | Shared_mydei_idle 0.00-1.20
-A | -198>-164 | cast | both_hands | up | upright | none | planted | ease | spreads his arms wide, fists closing, and the twin blades draw themselves in them | recipe
-A | -164>-150 | gather | body | down_forward | bent | lean | step_L | build | leans into the run, left foot in front, both blades low beside his hips | recipe
+A | -198>-150 | cast | both_hands | up | upright | none | planted | ease | spreads his arms wide, fists closing, and the twin blades draw themselves in them | recipe
 A | -150>-76 | run | body | forward | bent | deep | run | even | runs as hard as he can, both blades trailing behind his hips | Shared_hsr_male_FastRun
 A | -76>-36 | gather | both_hands | up | bent | slight | step_L | build | plants the front foot, both hands above his head with the two blades side by side | recipe
 A | -36>-6 | wait | both_hands | none | bent | slight | planted | drift | both hands above his head, blades high, his whole body stretched like a bow | recipe

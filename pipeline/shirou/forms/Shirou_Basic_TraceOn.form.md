@@ -25,9 +25,9 @@ MUST_READ_AS: empty hands, then blue lines become two short swords; he runs ther
 MUST_NOT: a second cut; a spin or flourish; throwing a blade; a calm one-handed Archer pose
 WEAPON: traced_pair: white blade in the right hand, black blade in the left hand
 COLOUR: cold blue-white lines while the blades are drawn, white steel on the cut
-A | -121>-91 | draw   | both_hands | none    | upright | none   | planted  | ease  | feet apart, both forearms held out in front of his belly, fists closing on nothing as the blades draw themselves in them | recipe
+A | -121>-91 | cast   | both_hands | none    | upright | none   | planted  | ease  | feet apart, both hands in front of his belly, he draws both hands apart, each fist closing on nothing as a blade draws itself in it | recipe
 A | -91>-59  | run    | body       | forward | bent    | lean   | run      | even  | runs in low and hard, both blades trailing behind his hips | Shared_hsr_male_FastRun
-A | -59>-41  | pounce | body       | forward | air     | lean   | off_floor| even  | one flat leap over the last stretch, white blade out to his right, black blade in front of his chest | recipe
+A | -59>-41  | pounce | body       | forward | air     | lean   | off_floor| even  | one flat leap over the last stretch, white blade out to his right, black blade in front of his chest | Shared_hsr_male_FastRun
 A | -41>-21  | gather | R_hand     | back    | bent    | slight | planted  | build | lands on both feet with bent knees and in the same motion the right arm goes far back behind his shoulder; left hand with the black blade points at the enemy | ual1/Sword_Attack 0.03-0.24
 A | -21>-6   | wait   | R_hand     | none    | bent    | slight | planted  | drift | holds the white blade back, quite still for a moment; left hand with the black blade stays out in front | ual1/Sword_Attack 0.24-0.26
 A | -6>2     | strike | R_hand     | down_forward | deep | deep | step_L  | burst | long lunge, the white blade comes down across the enemy; left arm with the black blade swings back behind him | ual1/Sword_Attack 0.38-0.51
@@ -54,14 +54,13 @@ G | 36   | 0.0  | 11.5  | 0.0 | 0.0
 F | -121>-91 | focused | hand   | chin down a little
 F | -91>-12  | focused | target | level
 F | 18>36     | neutral | target | level
-V | -61>-41 | dust_puff light S        | SMOKE | under his feet as he jumps | 0.8 m
-V | -41>-17 | dust_puff light S        | SMOKE | under his feet as he lands | 0.8 m
+V | -61>-41 | dust_puff light S on hero      | SMOKE | under his feet as he jumps | 0.8 m
+V | -41>-17 | dust_puff light S on hero      | SMOKE | under his feet as he lands | 0.8 m
 V | -6>14   | blade_trail steel M      | CORE  | along the white blade      | 1 m
 V | 0>14    | slash_arc steel M down_left | CORE | target's chest           | 1.4 m, one line
 V | 0>14    | spark_shower_snap light S | BODY | target's chest             | a few sparks
 M | -121>-91 | face   | cut    | still  | waist to hair, both hands
-M | -91>-39  | wide   | follow | smooth | him from the side, running
-M | -39>18    | target | cut    | still  | both fighters from the side, head to knees
+M | -91>18    | target | cut    | still  | both fighters from the side, head to knees, he runs into the picture
 M | 18>36     | neutral| return | smooth | battle view
 N | -119 | layer_lattice_hum | the lines run along the blades
 N | -93 | layer_lattice_chime | the blades are finished

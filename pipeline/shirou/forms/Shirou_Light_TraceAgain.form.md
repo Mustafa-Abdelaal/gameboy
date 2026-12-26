@@ -45,7 +45,7 @@ E | 0>24     | jolt    | knocked to one side, the guard opens
 E | 24>48    | jolt    | knocked to the other side
 E | 48>64    | skid    | the double blow pushes it back on both feet
 E | 64>80    | recover | straightens, back in its place
-C | 0  | R_hand     | shoulder | hit | 0.00 | L1 | 4 | one white line down to the left, the white blade bursts into shards | saber_light_hit, a clean blade, then glass
+C | 0  | R_hand     | shoulder | hit | 0.00 | L1 | 4 | one white line down to the left, the white blade bursts into shards | saber_light_hit, a clean blade, then glass, no swing sound
 C | 24 | L_hand     | shoulder | hit | 0.00 | L1 | 4 | one white line down to the right, the black blade bursts into shards | saber_light_hit, a little higher, then glass
 C | 48 | both_hands | chest    | hit | 0.00 | L2 | 8 | two lines crossing in an X and sparks | saber_heavy_hit, the deepest of the three
 G | -119 | 0.0  | 11.5  | 0.0 | 0.0
@@ -61,7 +61,7 @@ G | 70   | 0.0  | 11.85 | 0.0 | 0.0
 G | 80   | 0.0  | 11.5  | 0.0 | 0.0
 F | -119>66 | angry   | target | level, teeth set
 F | 66>80   | neutral | target | level
-V | -41>-17 | dust_puff light S           | SMOKE | under his front foot as he plants it | 0.8 m
+V | -41>-17 | dust_puff light S on hero         | SMOKE | under his front foot as he plants it | 0.8 m
 V | 0>12    | slash_arc steel M down_left  | CORE | target's chest | 1.4 m, one line
 V | 24>36   | slash_arc steel M down_right | CORE | target's chest | 1.4 m, one line the other way
 V | 48>62   | slash_arc steel L down_left  | CORE | target's chest | 1.9 m, first half of the X
