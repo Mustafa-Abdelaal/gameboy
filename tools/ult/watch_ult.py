@@ -167,6 +167,9 @@ def answers(card, data):
     say = lambda *x: out.append(x)
     see = lambda row, at: on_screen(row["camera"], at, aspect)
     hit = next((n for n, r in enumerate(rows) if r["hit"]), None)
+    early = ult.early_hit(card)
+    if hit is not None and early is not None:       # the probe saw the first blow; everything below asks about the main one
+        hit -= early
     blow = None if hit is None else hit + first
     pressed = next((ult.wm.span(e)[0] for e in card.rows["E"] if e[1] == "crushed"), None)      # from here they are gone, then thrown
 
