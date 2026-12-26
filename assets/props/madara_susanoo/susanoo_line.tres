@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/props/madara_susanoo/susanoo_line.gdshader" id="1_hxliy"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_hxliy")
+shader_parameter/floor_y = null
+shader_parameter/full_height = null
+shader_parameter/core_color = null
+shader_parameter/soft_color = null
+shader_parameter/glow = null
+shader_parameter/core_width = null
+shader_parameter/soft = null
+shader_parameter/pull = null

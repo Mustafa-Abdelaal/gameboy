@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/props/madara_susanoo/susanoo_ribs.gdshader" id="1_todrx"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_todrx")
+shader_parameter/floor_y = null
+shader_parameter/full_height = null
+shader_parameter/bone_color = null
+shader_parameter/edge_color = null
+shader_parameter/solid = null
+shader_parameter/glow = null
+shader_parameter/pull = null

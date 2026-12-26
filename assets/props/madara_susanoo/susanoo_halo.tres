@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/props/madara_susanoo/susanoo_halo.gdshader" id="1_cwdd1"]
+
+[resource]
+render_priority = -4
+shader = ExtResource("1_cwdd1")
+shader_parameter/floor_y = null
+shader_parameter/full_height = null
+shader_parameter/halo_color = null
+shader_parameter/glow = null
+shader_parameter/reach = null
+shader_parameter/strength = null

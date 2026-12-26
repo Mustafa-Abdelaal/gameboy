@@ -42,7 +42,7 @@ SKIN_TRIS, OUTLINE_TRIS, HALO_TRIS = 62000, 24000, 6000
 SHOULDER = Vector((0.185, 0.022, 1.345))
 ELBOW = Vector((0.287, 0.022, 1.095))
 WRIST = Vector((0.378, -0.046, 0.868))
-WIDEN = 0.062         # each shoulder goes out by this much
+WIDEN = 0.100         # each shoulder goes out by this much
 FINGERS = ["Thumb", "Index", "Middle", "Ring", "Little"]
 ARMS = ["FrontL", "FrontR", "BackL", "BackR"]
 # the back pair sits lower and further back, and points away behind
@@ -129,7 +129,7 @@ def heroic(points):
     p = p * (1 - blend[:, None]) + out * blend[:, None]
     # chest: a wedge
     z = p[:, 2]
-    wide = 0.90 + 0.27 * step(1.02, 1.26, z) - 0.17 * step(1.36, 1.43, z)
+    wide = 0.92 + 0.42 * step(1.00, 1.27, z) - 0.30 * step(1.36, 1.43, z)
     torso = np.stack([p[:, 0] * wide, p[:, 1] * (1.12 + 0.26 * step(1.0, 1.25, z) - 0.2 * step(1.37, 1.43, z)), z], axis=1)
     moved = p + np.array([WIDEN, 0, 0])
     a = np.maximum(arm, step(0.13, 0.20, p[:, 0]) * step(1.22, 1.30, z))[:, None]
@@ -376,8 +376,8 @@ def smooth_min(a, b, k):
 # ------------------------------------------------------------------ the head: a smooth mask on both sides
 
 # the middle line of the hair, head numbers (metres from the chin): the point leans back and a little to the side
-HAIR = [((0.0, 0.0, 1.7), 1.06), ((0.0, 0.02, 2.35), 1.04), ((0.04, 0.22, 3.1), 0.86), ((0.13, 0.62, 3.95), 0.58),
-        ((0.25, 1.12, 4.75), 0.29), ((0.36, 1.60, 5.45), 0.035)]
+HAIR = [((0.0, 0.0, 1.55), 1.20), ((0.0, 0.0, 2.35), 1.24), ((0.03, 0.26, 3.10), 1.06), ((0.10, 0.86, 3.88), 0.76),
+        ((0.20, 1.66, 4.62), 0.42), ((0.32, 2.55, 5.30), 0.09)]
 
 
 def cone(x, y, z, a, b, ra, rb, flat=1.0):
@@ -408,19 +408,19 @@ def head_field(field):
         part = cone(x, y, z, a, b, ra, rb, 0.92)
         head = part if head is None else smooth_min(head, part, 0.25)
     # the hair falls down the sides into a thick neck
-    head = smooth_min(head, cone(x, y, z, (0, 0.05, -1.0), (0, 0.0, 1.6), 0.98, 0.98, 0.92), 0.3)
+    head = smooth_min(head, cone(x, y, z, (0, 0.05, -1.0), (0, 0.0, 1.6), 1.05, 1.12, 0.95), 0.3)
     # the mask: narrow, flat cheeks, long jaw, pointed chin
-    face = ball(x, g, z, (0, 0.62, 1.35), (0.84, 0.80, 1.30))
+    face = ball(x, g, z, (0, 0.72, 1.40), (0.96, 0.84, 1.30))
     face = smooth_min(face, cone(x, g, z, (0, 0.95, 0.80), (0, 1.30, 0.06), 0.52, 0.17), 0.30)
-    face = smooth_min(face, cone(ax, g, z, (0.10, 1.22, 1.80), (0.66, 1.02, 1.86), 0.17, 0.13), 0.18)      # brow
-    face = smooth_min(face, ball(ax, g, z, (0.56, 0.98, 1.12), (0.26, 0.26, 0.24)), 0.22)                   # cheekbone
-    socket = ball(ax, g, z, (0.37, 1.40, 1.55), (0.30, 0.24, 0.15))
+    face = smooth_min(face, cone(ax, g, z, (0.10, 1.34, 1.84), (0.74, 1.08, 1.92), 0.15, 0.12), 0.22)      # brow
+    face = smooth_min(face, ball(ax, g, z, (0.60, 1.04, 1.12), (0.24, 0.24, 0.26)), 0.25)                   # cheekbone
+    socket = ball(ax, g, z, (0.41, 1.54, 1.56), (0.30, 0.24, 0.15))
     face = -smooth_min(-face, socket, 0.10)
-    nose = cone(x, g, z, (0, 1.24, 1.78), (0, 1.80, 0.86), 0.10, 0.17, 0.85)
-    nose = smooth_min(nose, ball(ax, g, z, (0.13, 1.56, 0.86), (0.13, 0.17, 0.11)), 0.08)
+    nose = cone(x, g, z, (0, 1.36, 1.86), (0, 1.98, 0.90), 0.09, 0.13, 0.80)
+    nose = smooth_min(nose, ball(ax, g, z, (0.12, 1.66, 0.88), (0.11, 0.17, 0.09)), 0.08)
     face = smooth_min(face, nose, 0.10)
-    face = smooth_min(face, cone(ax, g, z, (0.0, 1.42, 0.56), (0.26, 1.24, 0.60), 0.085, 0.05), 0.07)     # lips
-    face = smooth_min(face, cone(ax, g, z, (0.0, 1.41, 0.42), (0.20, 1.27, 0.46), 0.085, 0.05), 0.06)
+    face = smooth_min(face, cone(ax, g, z, (0.0, 1.46, 0.58), (0.38, 1.24, 0.60), 0.07, 0.04), 0.07)     # lips
+    face = smooth_min(face, cone(ax, g, z, (0.0, 1.45, 0.45), (0.32, 1.26, 0.48), 0.07, 0.04), 0.06)
     whole = np.minimum(smooth_min(head, face, 0.10), BAND).astype(np.float32)
     field.values[block] = smooth_min(field.values[block], whole, 0.35)
 
@@ -439,13 +439,22 @@ def build_skin(rig, joints, base_points, base_tris, warped):
     keep = (is_arm(base_points) > 0.5) | (warped[:, 0] * SCALE > shoulder.x - 0.55)
     keep &= warped[:, 0] > 0
     arm = closed(big, base_tris, keep, [(shoulder - slope * 0.55, -slope)])
-    field = Field((-9.6, -3.6, -0.9), (9.6, 6.2, 12.6))
+    field = Field((-10.4, -4.4, -4.4), (10.4, 6.4, 12.6))
     field.add_mesh(*body, 0.0)
+    field.add_mesh(*arm, 0.0)
+    field.add_mesh(arm[0] * np.array([-1.0, 1.0, 1.0]), arm[1][:, ::-1], 0.0)
+    # the flesh that carries the back pair: from inside the chest to each back shoulder
+    block, (x, y, z) = field.part((-6.0, -1.0, 1.5), (6.0, 4.6, 8.0))
+    carry = np.full(np.broadcast_shapes(x.shape, y.shape, z.shape), BAND, dtype=np.float32)
+    for side in "LR":
+        at = joints["Back" + side]["UpperArm"]
+        carry = np.minimum(carry, cone(x, y, z, (at.x * 0.22, 0.3, 5.0), (at.x * 0.98, at.y, at.z - 0.05), 1.5, 1.12)).astype(np.float32)
+    field.values[block] = smooth_min(field.values[block], np.minimum(carry, BAND), 0.40)
     for side in "LR":
         m = back_matrix(side) if side == "L" else back_matrix(side) @ Matrix.Diagonal((-1, 1, 1, 1))
         turned = np.array([m @ Vector(p) for p in arm[0]])
         tris = arm[1] if side == "L" else arm[1][:, ::-1]
-        field.add_mesh(turned, tris, 0.38)
+        field.add_mesh(turned, tris, 0.40)
     head_field(field)
     points, quads = field.skin()
     return points, quads
@@ -456,8 +465,9 @@ def skin_weights(rig, joints, final, body_mesh_points, body_tris, base_points):
     names = [b.name for b in rig.data.bones]
     index = {n: i for i, n in enumerate(names)}
     # a body with only the front arms, for Blender's own weighting
-    keep = body_mesh_points[:, 2] < NECK_Z + 0.4
-    points, tris = closed(body_mesh_points, body_tris, keep, [((0, 0, -0.75), (0, 0, -1))])
+    arm_here = is_arm(base_points) > 0.5
+    keep = (body_mesh_points[:, 2] < NECK_Z + 0.4) & (arm_here | (body_mesh_points[:, 2] > -1.6))
+    points, tris = closed(body_mesh_points, body_tris, keep)
     mesh = bpy.data.meshes.new("weigh")
     mesh.from_pydata(points.tolist(), [], tris.tolist())
     ob = bpy.data.objects.new("weigh", mesh)
@@ -480,6 +490,20 @@ def skin_weights(rig, joints, final, body_mesh_points, body_tris, base_points):
     if empty.mean() > 0.3:
         raise SystemExit("make_susanoo: automatic weights failed")
     bpy.data.objects.remove(ob)
+    for b in rig.data.bones:
+        b.use_deform = not b.name.endswith("_Blade")
+    # below the armpit an arm never pulls at the waist, nor the waist at an arm
+    tree = KDTree(len(body_mesh_points))
+    for i, p in enumerate(body_mesh_points):
+        tree.insert(p, i)
+    tree.balance()
+    of_arm = np.array([arm_here[tree.find(p)[1]] for p in points])
+    arm_cols = np.array(["_" in n for n in names])
+    low = points[:, 2] < (1.20 - CUT) * SCALE
+    known[np.ix_(low & ~of_arm, arm_cols)] = 0
+    known[np.ix_(low & of_arm, ~arm_cols)] = 0
+    empty = known.sum(1) < 1e-4
+    known[~empty] /= known[~empty].sum(1)[:, None]
     good = np.nonzero(~empty)[0]
     # sources: body and front arms, back arms
     places, weights = [points[good]], [known[good]]
@@ -569,6 +593,7 @@ def births(points, names, weights, joints):
 def make_object(name, points, faces, names, weights, rest, birth, colors, rig):
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata([tuple(p) for p in points], [], [tuple(int(i) for i in f) for f in faces])
+    mesh.validate()
     mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons))
     loops = np.empty(len(mesh.loops), dtype=np.int32)
     mesh.loops.foreach_get("vertex_index", loops)
@@ -626,59 +651,55 @@ def relax(points, quads, rounds, keep_size=True):
 
 # (points, width) in human numbers seen from the front: x to its left, height. Mirrored unless x is 0 all along.
 CHEST = [
-    ([(0.018, 1.383), (0.07, 1.380), (0.125, 1.393), (0.165, 1.400)], 1.0),               # collarbone
-    ([(0.012, 1.198), (0.045, 1.180), (0.095, 1.174), (0.135, 1.193), (0.160, 1.232)], 1.25),   # under the breast muscle
-    ([(0.163, 1.245), (0.150, 1.300), (0.128, 1.352)], 1.0),                                # breast muscle to shoulder
-    ([(0.030, 1.345), (0.075, 1.315), (0.115, 1.262)], 0.7),
-    ([(0.092, 1.158), (0.083, 1.100), (0.074, 1.030), (0.055, 0.955)], 1.0),               # side of the belly
-    ([(0.012, 1.128), (0.045, 1.131), (0.074, 1.146)], 0.8),
-    ([(0.012, 1.072), (0.040, 1.071), (0.066, 1.082)], 0.8),
-    ([(0.146, 1.180), (0.128, 1.158), (0.104, 1.146)], 0.9),                               # the ribs' fingers
-    ([(0.143, 1.136), (0.124, 1.112), (0.098, 1.100)], 0.9),
-    ([(0.138, 1.090), (0.118, 1.066), (0.094, 1.056)], 0.8),
-    ([(0.136, 1.030), (0.105, 0.990), (0.070, 0.945), (0.052, 0.900)], 1.1),               # groin line
+    ([(0.020, 1.385), (0.065, 1.372), (0.115, 1.386), (0.160, 1.404)], 1.0),              # collarbone
+    ([(0.036, 1.196), (0.080, 1.176), (0.124, 1.184), (0.158, 1.226)], 1.2),              # under the breast muscle
+    ([(0.166, 1.250), (0.152, 1.300), (0.122, 1.356)], 1.0),                              # breast muscle to shoulder
+    ([(0.048, 1.330), (0.082, 1.296), (0.106, 1.250)], 0.7),
+    # loose slanting strokes, falling to the middle
+    ([(0.150, 1.176), (0.108, 1.128), (0.050, 1.098)], 1.1),
+    ([(0.146, 1.112), (0.112, 1.062), (0.062, 1.020)], 1.1),
+    ([(0.140, 1.040), (0.110, 0.994), (0.068, 0.944), (0.052, 0.905)], 1.1),
+    ([(0.012, 1.150), (0.040, 1.134), (0.062, 1.138)], 0.7),
+    ([(0.014, 1.044), (0.030, 1.012), (0.034, 0.968)], 0.7),
 ]
-CHEST_MIDDLE = [([(0.0, 1.352), (0.0, 1.290), (0.0, 1.215)], 0.9), ([(0.0, 1.165), (0.0, 1.100), (0.0, 1.030)], 0.7)]
+CHEST_MIDDLE = [([(0.0, 1.318), (0.002, 1.268), (0.0, 1.210)], 0.8)]
 BACK = [
-    ([(0.050, 1.430), (0.085, 1.402), (0.130, 1.392), (0.172, 1.396)], 1.1),               # top of the trapezius
-    ([(0.165, 1.372), (0.110, 1.340), (0.060, 1.265), (0.018, 1.165)], 1.1),               # its lower edge
-    ([(0.030, 1.400), (0.060, 1.372), (0.105, 1.366)], 0.8),
-    ([(0.158, 1.318), (0.112, 1.300), (0.090, 1.250), (0.104, 1.212), (0.142, 1.204)], 1.0),    # shoulder blade
-    ([(0.172, 1.268), (0.140, 1.258), (0.112, 1.262)], 0.8),
-    ([(0.160, 1.190), (0.128, 1.120), (0.082, 1.050), (0.036, 0.985)], 1.1),               # the broad back muscle
-    ([(0.036, 1.130), (0.045, 1.060), (0.040, 0.980), (0.030, 0.915)], 0.8),
-    ([(0.140, 1.050), (0.118, 1.000), (0.112, 0.940)], 0.9),
+    ([(0.036, 1.425), (0.080, 1.404), (0.128, 1.398), (0.172, 1.402)], 1.1),              # top of the trapezius
+    ([(0.030, 1.392), (0.066, 1.374), (0.110, 1.372)], 0.9),
+    ([(0.165, 1.366), (0.112, 1.336), (0.066, 1.272), (0.030, 1.180)], 1.1),              # its lower edge
+    ([(0.166, 1.322), (0.122, 1.296), (0.096, 1.244), (0.108, 1.204)], 1.0),              # shoulder blade
+    ([(0.170, 1.262), (0.142, 1.232), (0.128, 1.190)], 0.8),
+    ([(0.158, 1.180), (0.128, 1.116), (0.088, 1.056), (0.046, 1.004)], 1.1),              # the broad back muscle
+    ([(0.146, 1.086), (0.126, 1.030), (0.120, 0.966)], 1.0),
+    ([(0.050, 1.110), (0.052, 1.040), (0.040, 0.950)], 0.8),
 ]
 # along the arm (0 shoulder, 1 elbow, 2 wrist) and around it in degrees (0 outside, 90 front, 180 inside, -90 back)
 ARM_LINES = [
-    ([(0.02, 118), (0.22, 88), (0.40, 50), (0.55, 12), (0.42, -28), (0.20, -68), (0.03, -100)], 1.2),   # shoulder cap
-    ([(0.00, 58), (0.18, 44), (0.38, 24)], 0.8),
-    ([(-0.05, -40), (0.16, -34), (0.36, -14)], 0.7),
-    ([(0.56, 8), (0.74, 14), (0.92, 26)], 1.0),
-    ([(0.34, 84), (0.55, 66), (0.74, 64), (0.90, 82)], 1.0),
-    ([(0.30, 152), (0.55, 158), (0.78, 150), (0.95, 134)], 1.0),
-    ([(0.42, -58), (0.62, -66), (0.80, -86)], 0.9),
-    ([(0.50, -120), (0.72, -118), (0.88, -100)], 0.8),
-    ([(0.93, 52), (1.01, 92), (0.95, 132)], 0.9),
-    ([(0.97, -52), (1.05, -88), (0.99, -124)], 0.9),
-    ([(0.86, 22), (1.10, 34), (1.36, 58), (1.62, 74), (1.84, 82)], 1.1),
-    ([(1.10, -26), (1.34, -18), (1.60, -6), (1.86, 2)], 0.9),
-    ([(1.08, 128), (1.32, 138), (1.58, 134), (1.80, 126)], 0.9),
-    ([(1.12, -84), (1.40, -78), (1.70, -70)], 0.8),
-    ([(1.92, 12), (1.95, 60), (1.94, 110), (1.92, 150)], 0.8),
-    ([(1.93, -30), (1.95, -80), (1.94, -130)], 0.7),
+    ([(0.04, 112), (0.24, 84), (0.44, 48), (0.58, 14)], 1.2),            # shoulder cap, front and back
+    ([(0.05, -100), (0.24, -70), (0.44, -36), (0.56, -6)], 1.2),
+    ([(0.02, 40), (0.20, 34), (0.36, 18)], 0.8),
+    ([(0.66, 16), (0.80, 22), (0.96, 34)], 1.0),
+    ([(0.40, 88), (0.58, 72), (0.76, 70), (0.90, 84)], 1.0),
+    ([(0.36, 156), (0.60, 160), (0.84, 146)], 1.0),
+    ([(0.50, -72), (0.68, -78), (0.84, -92)], 1.0),
+    ([(0.95, 60), (1.00, 92), (0.96, 126)], 0.9),
+    ([(1.06, 20), (1.24, 38), (1.46, 62), (1.70, 78)], 1.1),
+    ([(1.12, -24), (1.36, -16), (1.62, -4)], 1.0),
+    ([(1.14, 132), (1.36, 140), (1.60, 134)], 1.0),
+    ([(1.16, -88), (1.42, -80), (1.72, -70)], 0.9),
+    ([(1.93, 22), (1.95, 60), (1.94, 100)], 0.8),
+    ([(1.93, -40), (1.95, -80), (1.94, -120)], 0.8),
 ]
 # head numbers (metres from the chin): x, height. On both faces.
 FACE = [
-    ([(0.80, 2.02), (0.84, 1.45), (0.74, 0.92), (0.48, 0.42), (0.20, 0.08), (0.0, 0.0)], 1.1),    # edge of the mask
-    ([(0.10, 1.72), (0.11, 1.40), (0.13, 1.12), (0.22, 0.92), (0.17, 0.80), (0.0, 0.76)], 0.9),   # long nose
-    ([(0.13, 1.74), (0.36, 1.80), (0.62, 1.74), (0.72, 1.60)], 1.0),                              # brow
-    ([(0.0, 0.485), (0.18, 0.500), (0.34, 0.560), (0.46, 0.680)], 1.0),                           # wide thin mouth
-    ([(0.0, 0.30), (0.13, 0.31)], 0.7),
-    ([(0.30, 0.98), (0.45, 0.84), (0.50, 0.64)], 0.7),
-    ([(0.60, 1.42), (0.62, 1.15), (0.56, 0.95)], 0.7),
+    ([(1.00, 1.70), (0.93, 1.20), (0.78, 0.72), (0.52, 0.30), (0.26, 0.05)], 1.0),               # edge of the mask
+    ([(0.11, 1.70), (0.10, 1.40), (0.10, 1.10), (0.20, 0.92), (0.14, 0.80), (0.0, 0.77)], 0.9),  # long nose
+    ([(0.0, 0.520), (0.22, 0.515), (0.42, 0.530), (0.54, 0.640)], 1.1),                          # wide thin mouth
+    ([(0.0, 0.30), (0.12, 0.31)], 0.7),
+    ([(0.52, 1.24), (0.55, 1.00), (0.50, 0.82)], 0.6),
 ]
-NECK_LINES = [([(0.55, 0.10), (0.42, -0.30), (0.20, -0.75), (0.10, -1.05)], 0.9), ([(0.82, 0.30), (0.80, -0.20), (0.95, -0.70)], 0.8)]
+NECK_LINES = [([(0.62, 0.20), (0.46, -0.25), (0.22, -0.72), (0.08, -1.10)], 1.0), ([(0.92, 0.45), (0.80, -0.10), (0.60, -0.66)], 0.9),
+              ([(1.02, 0.10), (1.02, -0.35), (1.25, -0.75)], 0.8)]
 LINE = 0.052          # half of a line's bright middle, metres
 GLOW = 3.4            # the soft light beside it reaches this many times further
 
@@ -865,11 +886,11 @@ def draw_lines(surface, joints, base_points, base_tris, warped):
     # strands of hair from the brow, the temples and the neck up to the one tip
     spine = curve([p for p, _ in HAIR], 0.12)
     tip = Vector(HAIR[-1][0])
-    starts = [(-90, 2.16), (-66, 2.08), (-44, 1.95), (-26, 1.2), (-12, -0.35), (4, -0.6), (20, -0.2), (38, 1.4), (58, 2.05), (76, 2.12)]
+    starts = [(-84, 2.12), (-58, 2.04), (-34, 1.70), (-14, -0.45), (6, -0.70), (24, 0.10), (44, 1.75), (66, 2.06)]
     for half in (0, 180):
         for angle, low in starts:
             angle = angle + half + random.uniform(-4, 4)
-            high = random.uniform(4.75, 5.4) if angle % 180 != 90 else 5.35
+            high = random.uniform(3.9, 5.0)
             path = []
             for k in range(41):
                 z = low + (high - low) * k / 40
@@ -894,9 +915,9 @@ def curve_flat(points, step_size):
 
 def eye_shape(r, grow=1.0):
     """The outline of an eye: x and height in head numbers, slanting down to the nose."""
-    x = 0.205 * math.cos(r) * grow
-    z = 0.080 * math.sin(r) * (1.0 + 0.35 * math.sin(r)) * grow
-    return 0.385 + x, 1.53 + z + 0.16 * x
+    x = 0.215 * math.cos(r) * grow
+    z = 0.092 * math.sin(r) * (1.0 + 0.35 * math.sin(r)) * grow
+    return 0.40 + x, 1.54 + z + 0.14 * x
 
 
 # ------------------------------------------------------------------ eyes, ribs, torn edges, blade
@@ -912,7 +933,7 @@ def make_eyes(surface):
                 for k in range(20 if ring else 1):
                     x, z = eye_shape(k / 20 * math.tau, ring)
                     if not ring:
-                        x, z = 0.385, 1.53
+                        x, z = 0.40, 1.54
                     at = surface.cast(CHIN + Vector((side * x, face * 4.0, z)), Vector((0, -face, 0)), 8.0)
                     at = at or CHIN + Vector((side * x, face * 1.2, z))
                     points.append(at + Vector((0, face * (0.05 + 0.05 * (1 - ring)), 0)))
@@ -1002,7 +1023,7 @@ def make_torn(surface, joints):
                 v = k / (ROWS - 1)
                 q = p + out * (tall * v - 0.16)
                 points.append(q)
-                colors.append(((run * 0.1 + seed) % 1.0 if False else min(run / 12.0, 1.0), v, seed))
+                colors.append((min(run / 12.0, 1.0), v, seed))
                 weights.append(w)
                 births_.append(b + 0.02)
                 rests.append(q)
@@ -1066,6 +1087,15 @@ def make_torn(surface, joints):
     path = [surface.cast(p, Vector((0, 0, -1))) for p in line]
     strip(*along(path, lambda p: None, Vector((0, -0.1, 0.4))), 0.75, random.random())
     return np.array(points), faces, np.array(colors), np.array(weights), np.array(births_), np.array(rests)
+
+
+def make_motes(points, weights, count=700):
+    """Little squares waiting on the skin; the shader lets them fly where the giant burns away."""
+    pick = np.random.choice(len(points), count, replace=False)
+    corners = ((0, 0), (1, 0), (1, 1), (0, 1))
+    p = np.repeat(points[pick], 4, axis=0)
+    c = np.array([(a, b, own) for own in np.random.random(count) for a, b in corners])
+    return p, [tuple(range(i * 4, i * 4 + 4)) for i in range(count)], c, np.repeat(weights[pick], 4, axis=0)
 
 
 BLADE_LONG = 7.6
@@ -1262,7 +1292,7 @@ def clay(rig, objects, joints):
     camera = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     scene.collection.objects.link(camera)
     scene.camera = camera
-    for name in ("Outline", "Halo", "Blade", "Torn"):
+    for name in ("Outline", "Halo", "Blade", "Torn", "Motes"):
         objects[name].hide_render = name != "Torn"
     fists = []
     for arm in ARMS:
@@ -1358,6 +1388,8 @@ def main():
     objects["Ribs"] = make_object("Ribs", p, f, names, w, p, b, None, rig)
     p, f, c, w, b, r = make_torn(surface, joints)
     objects["Torn"] = make_object("Torn", p, f, names, four_best(w), r, b, c, rig)
+    p, f, c, w = make_motes(*layers["Body"][0::2][:2])
+    objects["Motes"] = make_object("Motes", p, f, names, w, p, np.zeros(len(p)), c, rig)
     p, f, c = make_blade()
     objects["Blade"] = make_object("Blade", p, f, names, None, p, 0.90 + 0.10 * c[:, 1], c, rig)
     for name, ob in objects.items():
