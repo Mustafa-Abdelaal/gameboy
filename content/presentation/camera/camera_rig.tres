@@ -61,6 +61,7 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/walk_side.tres" id="walk_side"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/gintoki_ult.tres" id="gintoki_ult"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/mash_ult_wall.tres" id="mash_ult_wall"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult.tres" id="madara_ult"]
 
 [resource]
 script = ExtResource("1")
@@ -124,7 +125,8 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"boss_arrival": ExtResource("37"),
 &"opening": ExtResource("38"),
 &"alice_ult": ExtResource("alice_ult"),
-&"gintoki_ult": ExtResource("gintoki_ult")
+&"gintoki_ult": ExtResource("gintoki_ult"),
+&"madara_ult": ExtResource("madara_ult")
 })
 idle_shot = &"idle_shoulder_a"
 glide_max_metres = 11.0

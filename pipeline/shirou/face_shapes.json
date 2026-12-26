@@ -1,0 +1,134 @@
+{
+	"about": "Shirou's face, mixed from the face shapes of his model: a plain, earnest boy. `open` is for voice lines once he has them. The line on his lips is added by pipeline/shirou/paint_model.py and follows every shape. Built by tools/anim/face_shapes.sh shirou. How: docs/pipeline/face-expressions.md",
+	"meshes": [
+		"Face"
+	],
+	"expressions": {
+		"neutral": {
+			"shapes": {}
+		},
+		"blink": {
+			"times": [
+				[
+					0,
+					0
+				],
+				[
+					0.07,
+					1
+				],
+				[
+					0.12,
+					1
+				],
+				[
+					0.24,
+					0
+				]
+			],
+			"shapes": {
+				"Face": {
+					"Blink": 1
+				}
+			}
+		},
+		"eyes_shut": {
+			"shapes": {
+				"Face": {
+					"Blink": 1
+				}
+			}
+		},
+		"eyes_shut_happy": {
+			"shapes": {
+				"Face": {
+					"Blink 2": 1,
+					"Smile": 1,
+					"Eyebrows happy": 0.6
+				}
+			}
+		},
+		"focused": {
+			"shapes": {
+				"Face": {
+					"Eyebrows mad": 0.4,
+					"Frown": 0.2
+				}
+			}
+		},
+		"smile": {
+			"shapes": {
+				"Face": {
+					"Smile": 1,
+					"Eyebrows happy": 0.35
+				}
+			}
+		},
+		"half_smile": {
+			"shapes": {
+				"Face": {
+					"Smile": 0.7
+				}
+			}
+		},
+		"angry": {
+			"shapes": {
+				"Face": {
+					"Eyebrows mad": 1,
+					"Frown": 0.9,
+					"Eyes small": 0.15
+				}
+			}
+		},
+		"shout": {
+			"shapes": {
+				"Face": {
+					"Big O": 0.85,
+					"Eyebrows mad": 0.85
+				}
+			}
+		},
+		"surprised": {
+			"shapes": {
+				"Face": {
+					"Eyes shocked": 0.8,
+					"Eyebrows up": 0.8,
+					"o": 0.7
+				}
+			}
+		},
+		"sad": {
+			"shapes": {
+				"Face": {
+					"Eyebrows sad": 1,
+					"Frown": 0.8
+				}
+			}
+		},
+		"hurt": {
+			"shapes": {
+				"Face": {
+					"Wink R": 1,
+					"Eyebrows sad": 0.8,
+					"i": 0.8
+				}
+			}
+		},
+		"hurt_heavy": {
+			"shapes": {
+				"Face": {
+					"Blink": 1,
+					"Eyebrows sad": 1,
+					"a": 0.9
+				}
+			}
+		},
+		"open": {
+			"shapes": {
+				"Face": {
+					"a": 1
+				}
+			}
+		}
+	}
+}
