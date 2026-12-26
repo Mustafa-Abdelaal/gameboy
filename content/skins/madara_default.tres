@@ -41,6 +41,3 @@ timelines = {
 move_hit_sounds = {
 &"madara_basic": &"hit_heavy"
 }
-move_swing_sounds = {
-&"madara_basic": &"swing"
-}

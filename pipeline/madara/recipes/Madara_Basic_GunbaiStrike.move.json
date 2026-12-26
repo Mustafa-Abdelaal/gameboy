@@ -2,9 +2,9 @@
   {"clip": "imported/Shared_mydei_idle", "to": 0.57, "blend": 0.067, "weapons": {"gunbai": "right_hand"}},
   {"clip": "imported/Shared_mydei_idle", "to": 0.5, "blend": 0.15, "weapons": {"gunbai": "right_hand"}},
   {"clip": "imported/Shared_saber_heavy", "from": 0.15, "to": 0.3, "floor": true, "blend": 0.117, "weapons": {"gunbai": "right_hand"}},
-  {"clip": "imported/Shared_ual2_Sword_Heavy_Combo", "from": 0.195, "to": 0.378, "at_home": true, "blend": 0, "weapons": {"gunbai": "right_hand"}},
-  {"clip": "imported/Shared_ual2_Sword_Heavy_Combo", "from": 0.384, "to": 0.483, "speed": 0.35, "planned_speed": 0.35, "at_home": true, "blend": 0, "weapons": {"gunbai": "right_hand"}},
-  {"clip": "imported/Shared_ual2_Sword_Heavy_Combo", "from": 0.5, "to": 0.583, "at_home": true, "blend": 0, "weapons": {"gunbai": "right_hand"}},
-  {"clip": "imported/Shared_ual2_Sword_Heavy_Combo", "from": 0.589, "to": 0.677, "speed": 0.35, "planned_speed": 0.35, "at_home": true, "blend": 0.067, "weapons": {"gunbai": "right_hand"}},
+  {"clip": "imported/Shared_ual2_Sword_Heavy_Combo", "from": 0.195, "to": 0.461, "floor": true, "at_home": true, "blend": 0, "weapons": {"gunbai": "right_hand"}},
+  {"clip": "imported/Shared_ual2_Sword_Heavy_Combo", "from": 0.384, "to": 0.483, "speed": 0.35, "planned_speed": 0.35, "floor": true, "at_home": true, "blend": 0, "weapons": {"gunbai": "right_hand"}},
+  {"clip": "imported/Shared_ual2_Sword_Heavy_Combo", "from": 0.5, "to": 0.583, "floor": true, "at_home": true, "blend": 0, "weapons": {"gunbai": "right_hand"}},
+  {"clip": "imported/Shared_ual2_Sword_Heavy_Combo", "from": 0.589, "to": 0.677, "speed": 0.35, "planned_speed": 0.35, "floor": true, "at_home": true, "blend": 0.067, "weapons": {"gunbai": "right_hand"}},
   {"clip": "imported/Shared_mydei_idle", "to": 0.23, "weapons": {"gunbai": "right_hand"}}
 ]}
