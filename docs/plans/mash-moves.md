@@ -1,5 +1,14 @@
 # Mash Kyrielight: build plan for her moves
 
+> **Owner's answers, 26 December 2026. They win over everything below.**
+> "For mash the ultimate reference is FGO game so follow that. Also follow what will look good, like won't having the castle between the team and enemies be visually distracting? I like cool visuals but I'd like to avoid visual clutter if possible."
+>
+> What that means for the build:
+> 1. **Shield on her right arm, as in FGO.** The left-arm setting goes back; the weapon steering keeps its "which hand" option.
+> 2. **The sword stays in its scabbard on her hip.** In all the FGO footage we have she never draws it (`inbox/mash/references/NOTES.md`). Her attacks are shield attacks: use the game's shield combination (`c1` to `c4`). The light keeps its two hits and its own defence boost; both hits are shield strikes. No separate sword model is needed.
+> 3. **No castle standing between the sides.** The wall and gate belong to the ultimate's own shots, in the FGO order: shield over her head, planted, round blue circle, walls form, the look down the gate, white-out. When the battle view comes back the castle is gone. What stays is small: a thin shield mark on each hero while the shield lasts.
+> 4. Every picture is checked for clutter: heroes, enemies and their bars stay readable.
+
 > **Read this first.**
 > - This is a plan. Nothing is built yet, nothing was run in the game, and no picture of her was filmed for it.
 > - The moves come from the owner's design (`docs/handoffs/2026-12-26-owner-review/mash-output.md`). Where it differs from our game's rules, our game wins and it says so here.

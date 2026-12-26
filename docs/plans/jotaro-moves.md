@@ -1,5 +1,7 @@
 # Jotaro: beat by beat, and what the game still needs
 
+> **Owner's answer, 26 December 2026:** build with the Part 4 model we have. The moves are the same for every version. Part 3 becomes the base later, with Part 4 and Part 6 as skins, so nothing in the moves may depend on the Part 4 body or outfit.
+
 > **Read this first.**
 > - The design is the owner's: `docs/handoffs/2026-12-26-owner-review/jotaro-output.md`. Nothing here changes it.
 >   Where it is silent, or our game's rules win, this page says so. Where its sections disagree, its section 7

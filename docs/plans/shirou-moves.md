@@ -1,5 +1,8 @@
 # Shirou Emiya: the build plan
 
+> **Owner's answer, 26 December 2026. It wins over everything below:** "use Shirou UBW anime (from ufotable) as the correct reference when anything disagrees".
+> So: teal arm lines, golden cloudy sky, no gears, tan jacket (`inbox/shirou/references/NOTES.md`). The actions come from the owner's design.
+
 > **Read this first.**
 > - **Source:** your design, `docs/handoffs/2026-12-26-owner-review/shirou-output-2.md` (the later, fuller one), with
 >   `shirou-output-1.md` only where 2 is silent. The older brief `pipeline/shirou/briefs/Shirou_moves.md` was not used.
