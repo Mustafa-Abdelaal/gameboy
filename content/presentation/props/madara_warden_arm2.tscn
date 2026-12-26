@@ -1,0 +1,244 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/battle/prop_fx/prop_scene.gd" id="1_e68x7"]
+[ext_resource type="ArrayMesh" path="res://assets/props/madara_warden/arm_blade.res" id="2_v0aya"]
+[ext_resource type="ArrayMesh" path="res://assets/props/madara_warden/arm_hand.res" id="3_x1tfp"]
+[ext_resource type="ArrayMesh" path="res://assets/props/madara_warden/arm_grip.res" id="4_be1xi"]
+[ext_resource type="ArrayMesh" path="res://assets/props/madara_warden/arm_fore.res" id="5_qq2lc"]
+[ext_resource type="ArrayMesh" path="res://assets/props/madara_warden/arm_upper.res" id="6_5vg5d"]
+
+[sub_resource type="Animation" id="Animation_xc5q7"]
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stand/Shoulder")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.8111613, -0.13955104, -0.52548915, 0.21541607, 0.55, 1, -0.17272805, -0.64175016, 0.15149704, 0.73169017, 0.68, 1, -0.1727289, -0.64175063, 0.15149692, 0.7316896, 0.92, 1, -0.17272902, -0.64175004, 0.15149702, 0.73169005, 1, 1, -0.17272902, -0.64175004, 0.15149702, 0.73169005)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stand/Shoulder/Elbow")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.60400206, -0.0077750008, 0.79623914, -0.033532005, 0.55, 1, -0.086361, 0.501912, 0.110723, 0.853444, 0.68, 1, -0.08636107, 0.5019124, 0.110723086, 0.85344374, 0.92, 1, -0.086361, 0.501912, 0.110723, 0.853444, 1, 1, -0.08636107, 0.5019124, 0.110723086, 0.85344374)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stand/Shoulder/Elbow/Wrist")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.026092013, 0.33993816, 0.009435005, 0.9400385, 0.55, 1, 0.23619606, 0.23879606, -0.030482007, 0.9414132, 0.68, 1, 0.23619606, 0.23879606, -0.030482007, 0.9414132, 0.92, 1, 0.23619583, 0.23879583, -0.030481977, 0.94141334, 1, 1, 0.23619583, 0.23879583, -0.030481977, 0.94141334)
+tracks/3/type = "scale_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stand/Shoulder")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.02, 0.02, 0.02, 0.55, 1, 1.06, 1.06, 1.06, 0.68, 1, 1, 1, 1, 0.92, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+tracks/4/type = "scale_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stand/Shoulder/Elbow/Wrist/Blade")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.3, 0.3, 0.05, 0.55, 1, 0.25, 0.25, 0.05, 0.68, 1, 0.25, 0.25, 0.05, 0.92, 1, 1, 1, 8.1, 1, 1, 1, 1, 7.5)
+
+[sub_resource type="Animation" id="Animation_6kob5"]
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stand/Shoulder")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.17272902, -0.64175004, 0.15149702, 0.73169005, 0.6, 1, -0.17272902, -0.64175004, 0.15149702, 0.73169005, 1, 1, -0.17272805, -0.64175016, 0.15149704, 0.73169017)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stand/Shoulder/Elbow")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.086360954, 0.5019128, 0.110722944, 0.85344356, 0.6, 1, -0.08636107, 0.5019124, 0.110723086, 0.85344374, 1, 1, -0.086361, 0.501912, 0.110723, 0.853444)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stand/Shoulder/Elbow/Wrist")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.23619606, 0.23879606, -0.030482007, 0.9414132, 0.6, 1, 0.23619606, 0.23879606, -0.030482007, 0.9414132, 1, 1, 0.23619583, 0.23879583, -0.030481977, 0.94141334)
+tracks/3/type = "scale_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stand/Shoulder")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.6, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+tracks/4/type = "scale_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stand/Shoulder/Elbow/Wrist/Blade")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 1, 1, 7.5, 0.6, 1, 0.2, 0.2, 0.3, 1, 1, 0.2, 0.2, 0.3)
+
+[sub_resource type="Animation" id="Animation_kxln7"]
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stand/Shoulder")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.022800993, 0.09640496, -0.0022089994, 0.9950786, 0.3, 1, -0.022800993, 0.09640496, -0.0022089994, 0.9950786, 0.65, 1, -0.4589028, -0.25267288, 0.13794693, 0.84055656, 1, 1, -0.1727289, -0.64175063, 0.15149692, 0.7316896)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stand/Shoulder/Elbow")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.15385705, -0.0032510012, 0.029569011, 0.9876453, 0.3, 1, 0.15385705, -0.0032510012, 0.029569011, 0.9876453, 0.65, 1, 0.066566974, 0.21475993, -0.025589991, 0.97405964, 1, 1, -0.086360954, 0.5019128, 0.110722944, 0.85344356)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stand/Shoulder/Elbow/Wrist")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.19832091, -0.017024992, 0.033878986, 0.9794035, 0.3, 1, 0.19832091, -0.017024992, 0.033878986, 0.9794035, 0.65, 1, 0.13471697, 0.05439299, -0.012846997, 0.98930675, 1, 1, 0.23619583, 0.23879583, -0.030481977, 0.94141334)
+tracks/3/type = "scale_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stand/Shoulder")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.3, 1, 1, 1, 1, 0.65, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+tracks/4/type = "scale_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stand/Shoulder/Elbow/Wrist/Blade")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 1, 1, 12.1223, 0.3, 1, 1, 1, 12.1223, 0.65, 1, 1, 1, 7.5, 1, 1, 1, 1, 7.5)
+
+[sub_resource type="Animation" id="Animation_r88f3"]
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stand/Shoulder")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.17272902, -0.64175004, 0.15149702, 0.73169005, 0.5, 1, -0.30974615, -0.5883143, 0.26027212, 0.70014435, 1, 1, -0.17272902, -0.64175004, 0.15149702, 0.73169005)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stand/Shoulder/Elbow")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.086360954, 0.5019128, 0.110722944, 0.85344356, 0.5, 1, 0.020399999, 0.49579394, -0.024606997, 0.86785185, 1, 1, -0.08636107, 0.5019124, 0.110723086, 0.85344374)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stand/Shoulder/Elbow/Wrist")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.23619606, 0.23879606, -0.030482007, 0.9414132, 0.5, 1, 0.24784997, 0.23000497, -0.029820995, 0.94062686, 1, 1, 0.23619606, 0.23879606, -0.030482007, 0.9414132)
+tracks/3/type = "scale_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stand/Shoulder")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+tracks/4/type = "scale_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stand/Shoulder/Elbow/Wrist/Blade")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 1, 1, 7.5, 0.5, 1, 1, 1, 7.5, 1, 1, 1, 1, 7.5)
+
+[sub_resource type="Animation" id="Animation_5ir86"]
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stand/Shoulder")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.17272902, -0.64175004, 0.15149702, 0.73169005, 0.4, 1, -0.71333337, -0.25948113, 0.32974416, 0.5613322, 0.66, 1, -0.73040056, -0.25961787, 0.3706568, 0.5115927, 0.8, 1, -0.71333337, -0.25948113, 0.32974416, 0.5613322, 0.9, 1, -0.43987012, -0.28250206, 0.14801803, 0.8395222, 1, 1, -0.022800993, 0.09640496, -0.0022089994, 0.9950786)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stand/Shoulder/Elbow")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.086360954, 0.5019128, 0.110722944, 0.85344356, 0.4, 1, -0.024549011, 0.14207907, 0.021677012, 0.9893135, 0.66, 1, -0.047917023, 0.08983904, 0.054437026, 0.9933125, 0.8, 1, -0.024549011, 0.14207907, 0.021677012, 0.9893135, 0.9, 1, 0.025616013, 0.09042104, -0.016010007, 0.9954455, 1, 1, 0.15385705, -0.0032510012, 0.029569011, 0.9876453)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stand/Shoulder/Elbow/Wrist")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.23619606, 0.23879606, -0.030482007, 0.9414132, 0.4, 1, -0.15439399, -0.0015529997, 0.101662986, 0.9827639, 0.66, 1, -0.14952603, -0.022673005, 0.14851703, 0.9772772, 0.8, 1, -0.15439399, -0.0015529997, 0.101662986, 0.9827639, 0.9, 1, -0.07677095, -0.04032997, 0.04279397, 0.9953133, 1, 1, 0.19832091, -0.017024992, 0.033878986, 0.9794035)
+tracks/3/type = "scale_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stand/Shoulder")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.4, 1, 1, 1, 1, 0.66, 1, 1, 1, 1, 0.8, 1, 1, 1, 1, 0.9, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+tracks/4/type = "scale_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stand/Shoulder/Elbow/Wrist/Blade")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 1, 1, 7.5, 0.4, 1, 1, 1, 7.875, 0.66, 1, 1, 1, 8.25, 0.8, 1, 1, 1, 7.875, 0.9, 1, 1, 1, 11.5162, 1, 1, 1, 1, 12.1223)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kil43"]
+_data = {
+&"appear": SubResource("Animation_xc5q7"),
+&"fade": SubResource("Animation_6kob5"),
+&"held": SubResource("Animation_kxln7"),
+&"hover": SubResource("Animation_r88f3"),
+&"lock": SubResource("Animation_5ir86")
+}
+
+[node name="MadaraWardenArm" type="Node3D" unique_id=575765373]
+script = ExtResource("1_e68x7")
+turns_itself = true
+
+[node name="Stand" type="Node3D" parent="." unique_id=1566754010]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, -0.24000001, -0.42)
+
+[node name="Shoulder" type="Node3D" parent="Stand" unique_id=960878749]
+transform = Transform3D(0.13041118, 3.7252903e-09, -0.99146, 0.44339538, 0.89442664, 0.05832178, 0.8867883, -0.44721463, 0.11664323, -2.55, 8.85, 0)
+
+[node name="Elbow" type="Node3D" parent="Stand/Shoulder" unique_id=2139496260]
+transform = Transform3D(0.47164804, -0.27568287, 0.8375841, 0.10230023, 0.96056443, 0.25855488, -0.8758326, -0.03626188, 0.48125076, 0, 0, 3)
+
+[node name="Wrist" type="Node3D" parent="Stand/Shoulder/Elbow" unique_id=2012325826]
+transform = Transform3D(0.8840946, 0.17019768, 0.43521202, 0.055413038, 0.88656455, -0.45927408, -0.46401095, 0.43015817, 0.7743758, 0, 0, 2.8)
+
+[node name="Blade" type="Node3D" parent="Stand/Shoulder/Elbow/Wrist" unique_id=1051326185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 7.5, 0, 0, 0.45)
+
+[node name="arm_blade" type="MeshInstance3D" parent="Stand/Shoulder/Elbow/Wrist/Blade" unique_id=914985680]
+cast_shadow = 0
+mesh = ExtResource("2_v0aya")
+
+[node name="arm_hand" type="MeshInstance3D" parent="Stand/Shoulder/Elbow/Wrist" unique_id=289613992]
+cast_shadow = 0
+mesh = ExtResource("3_x1tfp")
+
+[node name="arm_grip" type="MeshInstance3D" parent="Stand/Shoulder/Elbow/Wrist" unique_id=1395480154]
+cast_shadow = 0
+mesh = ExtResource("4_be1xi")
+
+[node name="arm_fore" type="MeshInstance3D" parent="Stand/Shoulder/Elbow" unique_id=829277489]
+cast_shadow = 0
+mesh = ExtResource("5_qq2lc")
+
+[node name="arm_upper" type="MeshInstance3D" parent="Stand/Shoulder" unique_id=508232064]
+cast_shadow = 0
+mesh = ExtResource("6_5vg5d")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=848493885]
+libraries/ = SubResource("AnimationLibrary_kil43")

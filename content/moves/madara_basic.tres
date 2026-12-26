@@ -14,8 +14,8 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"madara_basic"
-display_name = "Jab"
-description = "Plain 1-hit basic."
+display_name = "Gunbai Strike"
+description = "One effortless sweep of his war fan."
 kind = 0
 skill_point_change = 1
 energy_gain = 24
