@@ -1,0 +1,58 @@
+# Madara: shot-by-shot plan for the light, the heavy and the ultimate
+
+> **Read this first.** The builder of each move follows this plan. It comes from the owner's spec (`pipeline/madara/briefs/Madara_design.md`), the owner's decisions of 26 December 2026 (`docs/handoffs/2026-12-26-owner-review/session-1-madara.md`) and times measured in the anime (`inbox/madara/footage/NOTES.md`). Frames are 60 a second. A frame may shift by a few to fit a clip; the order, the holds and the total length may not.
+
+**In every move:** he is never tired, never shouts, never hurries. His eyes move before his head. Wide shots are held long enough to take in.
+
+## Light: Great Fire Annihilation (3.8 s, all enemies)
+
+Frame 0 is the fire reaching the enemies. One wall of fire, which burns for four damage ticks (frames 0, 14, 28, 44, the last one biggest). That keeps the owner's rule that a light attack hits several times, and the total damage stays as it is today.
+
+| Frames | He does | Camera | Around him |
+|---|---|---|---|
+| -130 to -92 | Lets the fan rest against him, both hands come up before his chest, three clean hand signs of about 10 frames each | Medium shot of face and hands, a slow push in | Hair starts to lift, orange glow grows on face and armour, voice "Katon: Gouka Mekkyaku" starts |
+| -92 to -74 | Holds the last sign in front of nose and mouth, eyes on the enemies | same shot | Other sounds drop away |
+| -74 to -46 | Hands sink to the chest, chest widens, **head goes far back** for the breath | turns to three-quarter side | near silence |
+| -46 to -38 | Head snaps forward and down, eyes wide | same | |
+| -38 to -14 | Blows, feet planted, slight lean forward | low side shot, cut | thin white-hot jet, floor lit, hair and coat streaming back |
+| -14 to 56 | Keeps blowing, does not move | wide from behind and beside him, pulls back and pans along with the wall | the wall opens, rolls over the enemies and **stands and burns** |
+| 56 to 98 | Closes his mouth, straightens, head turns to the enemies, tiny one-sided smirk | wide, him in the foreground | wall breaks up, ground burns, smoke, embers |
+
+## Heavy: the half-body Susanoo (4.0 s, one enemy)
+
+Frame 0 is the first blade. Rhythm: **one, one, two together.** Damage numbers at 0, 32, and two at 84; each beat is worth more than the last, total damage as today.
+
+| Frames | The Susanoo | Madara | Camera |
+|---|---|---|---|
+| -96 to -72 | Blue glow on the ground, dust and stones burst up | Eyes narrow, faint smile, one hand rises a little. Voice line | Medium close-up |
+| -72 to -34 | Builds: an arm behind his shoulder, ribcage and spine, body, head, then the other arms; eyes light up. Blades flare up in the fists from -52 | Still, hair and coat blown up | Low, tilts up along the giant |
+| -34 to -16 | **Held picture:** it towers, four blades aimed at the enemy | Small and dark at its foot, head tilts slightly, eyes on the enemy | Low front, wide, still |
+| -16 to 0 | Upper left arm: slow lift (12 frames), drop (4 frames) | Shoulders turn slightly | Side wide: whole blade and enemy |
+| 0 to 6 | **Blade 1 lands on the head.** Freeze 4 frames | | short shake |
+| 6 to 32 | Upper right arm: lift to 26, drop to 32 | Head turns to the enemy | cut to the other side |
+| 32 to 40 | **Blade 2, diagonal.** Freeze 6 frames, blue shockwave | | stronger shake |
+| 40 to 78 | Lower pair crosses its blades high into an X and **holds still** (54 to 74); quick look at the glowing eyes | Chin rises | low front, 10 frames of eyes |
+| 78 to 84 | Both drop together. Time slows just before contact | Small downward hand gesture | wide |
+| 84 to 96 | **Blades 3 and 4 land together.** Freeze 12 frames, white-blue flash, ground breaks, two pillars of blue flame, a wall of dust | | strongest shake |
+| 96 to 144 | Blades stay in the ground to 108, then it dissolves into blue particles **from the bottom upward** | Lowers the hand, faint smile ahead, then his eyes move to the enemy | him in the foreground |
+
+**What gives the blows weight:** slow lift, very fast drop, a freeze on contact, the enemy driven down (jolt, buckle, flat into the ground), broken ground that stays, and dust that outlives the blow by about a second. Sounds: deep percussion on each beat, crystal ring on top, bigger every time.
+
+The Ashen Warden, its name, its four one-by-one blows and its voice cues go. The move's new name is "Susanoo: Four-Armed Blade Sweep".
+
+## Ultimate: Tengai Shinsei (7.8 s, all enemies)
+
+Frame 0 is the second meteor's impact. The first impact deals the smaller part of the damage.
+
+| Frames | Picture | Sound |
+|---|---|---|
+| -340 to -285 | He stands relaxed, head lifts, eyes go up, small smile, one hand rises. The light darkens | Rumble far away; **the music goes out** |
+| -285 to -205 | One unbroken climb: past his hand, past the ruins, to the sky. The rock pushes through the clouds and never fits in the picture. Enemies tiny below | Rumble grows; he names the technique |
+| -205 to -150 | Close-up: eyes from the meteor to the enemies, subtle smile | "And what will you do about the second one?" |
+| -150 to -90 | **Extremely wide.** First impact: flash, ring racing out, dust wall, stones. No cut until it has been seen | **Muffled**, heavy shake |
+| -90 to -55 | Camera tilts up again: shadow first, then the second rock, bigger | air sucked in |
+| -55 to -30 | Madara, exactly as before, hand still up | near silence |
+| -30 to 60 | Second impact, orange-white; from 6 the camera pulls **very far back** and shows the whole destruction | Full sound, music returns with the hit |
+| 60 to 128 | Dust settles on a ruined field. Close-up, orange glow in his eyes, the faintest smirk; pulls back while he lowers his hand and turns away a little | No voice. Quiet |
+
+The rocks are dark grey with white torn air: no lava, no flames. The glow comes from the explosions only. The damage to the arena shows until the move ends, then the arena is as before.
