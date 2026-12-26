@@ -26,6 +26,7 @@ LANE = dict(F=(4, {1: 'neutral half_smile grin wide_smile focused cold angry pai
             H=(3, {1: 'relaxed open claw fist point flick pinch cup flat grip'.split(), 2: 'relaxed open claw fist point flick pinch cup flat grip'.split()}),
             P=(6, {2: 'appear grow rattle spin held fly open hover lock burst fade'.split(), 3: 'R_hand L_hand between_hands straight low_arc high_arc drift_off above_target around_target on_target floor behind_hero beside_hero front_of_target above_hero'.split()}),
             V=(5, {}), M=(5, {1: 'neutral hand shoulder low_wide wide target face behind high'.split(), 2: 'still push pull follow whip orbit cut return shake'.split()}),
+            K=(5, {1: 'stay go rush leap blink'.split(), 2: 'home front_of_target behind_target above_target between_enemies front_of_hero beside_hero'.split()}),      # the companion (CompanionPath)
             W=(3, {}), T=(3, {}), D=(3, {}))
 HEAD = 'MOVE HERO KIND TARGET SENTENCE FEEL REFERENCE MUST_READ_AS MUST_NOT WEAPON COLOUR'.split()
 KIND = dict(basic=(90, 180), light=(120, 240), heavy=(120, 240), followup=(120, 240), buff=(120, 240), ultimate=(300, 480))      # owner's guideline; a character may break it
@@ -44,7 +45,7 @@ def forms(path):
 
 def parse(text):
     """-> (top lines {name: text}, rows {lane letter: [[field, ...], ...]})"""
-    head, rows = {}, {k: [] for k in 'AECGFHPVMWTDNX'}
+    head, rows = {}, {k: [] for k in 'AECGFHPKVMWTDNX'}
     for line in text.splitlines():
         m = re.match(r'([A-Z_]+):\s*(.*)', line)
         if m: head[m[1]] = m[2]; continue
@@ -202,8 +203,9 @@ def check(text, search=False, path=None):
         f, kind, gap, lv = int(c[0]), c[3], float(c[4]), c[5]; seen.append(kind)
         if kind not in ('hit', 'miss', 'give', 'release'): bad(f'C {f}: kind must be hit, miss, give or release')
         flown = [r for r in rows['P'] if len(r) > 2 and r[1] == c[1] and r[2] in ('fly', 'lock') and span(r)[1] == f]
+        if c[1] == 'companion': flown = [r for r in rows['K'] if len(r) == 5 and span(r)[0] <= f <= span(r)[1] and r[2] not in ('home', 'front_of_hero', 'beside_hero')]
         prop = c[1] not in LIST['lead']
-        if prop and not flown: bad(f'C {f}: no P row brings "{c[1]}" to the target on this frame')
+        if prop and not flown: bad(f'C {f}: no K row has the companion at the enemy on this frame' if c[1] == 'companion' else f'C {f}: no P row brings "{c[1]}" to the target on this frame')
         if kind == 'release' and not any(len(r) > 2 and r[1] == c[2] and r[2] == 'fly' and span(r)[0] == f for r in rows['P']): bad(f'C {f}: no P row starts to fly on this frame')
         if not prop and not any(a <= f <= b for a, b in strikes) and not unseen(A, f, span): bad(f'C {f}: no strike row covers this frame, and he is not standing behind the enemy after a vanish (at most {CONTACT["vanish_late"]} frames)')
         lead = [r[2] for r in A if r[1] in ('strike', 'toss') and span(r)[0] <= f <= span(r)[1] and len(r) > 2]
@@ -260,6 +262,11 @@ def check(text, search=False, path=None):
             for i, ok in words.items():
                 if r[i] not in ok: bad(f'{k} {r[0]}: "{r[i]}" not in the list. Use one of: {" ".join(ok)}')
             if span(r)[0] < a0 or span(r)[0] > z0: bad(f'{k} {r[0]}: starts outside the move')
+    K = [r for r in rows['K'] if len(r) == 5]
+    for r, after in zip(K, K[1:]):
+        if span(after)[0] != span(r)[1]: bad(f'K {after[0]}: starts at {span(after)[0]}, the row above ends at {span(r)[1]}')
+        if after[1] == 'stay' and after[2] != r[2]: bad(f'K {after[0]} stay: it is not at "{after[2]}" yet. FIX: stay at "{r[2]}", or go there first')
+    if K and (K[-1][2] != 'home' or span(K[-1])[1] > z0): bad(f'K {K[-1][0]}: the last row brings the companion home before the move ends. FIX: "K | {z0 - 24}>{z0} | go | home | - | back beside the hero"')
     for r in rows['N']:
         if not a0 <= int(r[0]) <= z0: bad(f'N {r[0]}: starts outside the move')
     if head['KIND'] in ('basic', 'light', 'heavy', 'followup') and len(rows['M']) > 4: warn('more than 4 camera rows; normal moves use little camera work')

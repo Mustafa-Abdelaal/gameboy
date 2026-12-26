@@ -17,6 +17,17 @@ extends Resource
 ## Seconds from solid to gone.
 @export var veil_seconds: float
 
+@export_group("In a move (companion cue)")
+## Metres from the enemy's place to where it stops to strike, when its line names none. A big enemy adds its own.
+@export var strike_distance: float
+## Metres over the enemy's head, and beside or before its hero.
+@export var above_height: float
+@export var beside_distance: float
+## Metres a leap goes up in the middle of its way.
+@export var leap_height: float
+## How late a rush gets fast: 1 = even speed, 2 = faster and faster.
+@export var rush_power: float
+
 
 ## Errors, one sentence each.
 func validate() -> PackedStringArray:
@@ -27,4 +38,6 @@ func validate() -> PackedStringArray:
 		out.append("companions: clear_distance and camera_distance must not be negative")
 	if clear_again < 1.0 or veil_seconds <= 0.0:
 		out.append("companions: clear_again must be 1 or more, veil_seconds above 0")
+	if strike_distance <= 0.0 or beside_distance <= 0.0 or above_height < 0.0 or leap_height < 0.0 or rush_power < 1.0:
+		out.append("companions: strike_distance and beside_distance must be above 0, above_height and leap_height 0 or more, rush_power 1 or more")
 	return out

@@ -1691,6 +1691,8 @@ func _drop_reaction() -> void:
 ## to a body no cue touched.
 func end_body_cues() -> void:
 	release_face()
+	if _companion != null:
+		_companion.stop()
 	if _head_look != null and _head_look.is_following():
 		_head_look.release()
 	if _worn_look != null:

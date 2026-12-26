@@ -33,6 +33,7 @@ wired. Sounds are per move, so both looks share them. `watch` cannot film a repe
 | `F` face | frames, expression, eyes on, head | if a face is seen |
 | `H` hands | frames, right, left. Shapes only the hands of a `recipe` beat: a clip keeps its own fingers (`form` warns) | bare hands, casters |
 | `P` prop | frames, name, state, place or path, size, note | if there is one |
+| `K` sidekick | frames, verb, place, metres and clip, note | if the hero has a companion that acts |
 | `V` effect | frames, shelf name and picks, colour role, place, size ([effects](effects.md) 3) | one or more |
 | `M` camera | frames, shot, move, amount, what must be in frame | at most 4 |
 | `W` surroundings | frames, what changes, note | rare |
@@ -69,6 +70,16 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
   14 instead; `x1.5` plays it faster. No `clip` = it goes on with the one before. Example:
   `P | -60>-20 | blue_dragon | appear | beside_hero | 1 clip Ani_Appear | rises out of light`, then `hover` at
   `front_of_target` with the attack clip, then `fade`. Its scene: `game/battle/prop_fx/creature_prop.gd`.
+- **The companion** (`K` rows): the figure that always stands at the hero's side (the skin's `companion`) does the
+  hitting while the hero stands. **Verbs**: stay, go (glides), rush (faster and faster, for the attack), leap (a high arc),
+  blink (gone here, back there). **Places**: home (its place at the hero's side), front_of_target, behind_target,
+  above_target, between_enemies, front_of_hero, beside_hero. Fourth field: metres from the enemy if the usual distance is
+  wrong, then the clip as for a creature, or `-`. Rows follow each other without a gap; the last one is `home`.
+  The hero's `A` rows stay on `planted` feet with his own clip; the hit's `C` row touches with `companion`:
+  `K | -40>-6 | rush | front_of_target | 0.9 clip Ani_Skill01 hit 32 | flies at the enemy, fist back`
+  `K | -6>16 | stay | front_of_target | - | the blow and its follow-through`
+  `K | 16>46 | go | home | - | glides back behind him`
+  `C | 0 | companion | chest | hit | 0.00 | L3 | 12 | ...`. A camera key that goes with it has `follow = &"companion"`.
 - **Shots**: neutral, hand, shoulder, low_wide, wide, target, face, behind, high.
   **Camera moves**: still, push, pull, follow, whip, orbit, cut, return, shake.
   The first moving `M` row picks the whole camera move of a normal attack (table: `tools/anim/camera_moves.json`).

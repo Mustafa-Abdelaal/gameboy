@@ -121,7 +121,7 @@ class Table:
     """One line per form row. A row may get several answers; none may get nothing."""
 
     def __init__(self, rows):
-        self.rows = [(lane, i, r) for lane in "AECGFHPVMWTDN" for i, r in enumerate(rows[lane])]
+        self.rows = [(lane, i, r) for lane in "AECGFHPKVMWTDN" for i, r in enumerate(rows[lane])]
         self.answers = {(lane, i): [] for lane, i, _ in self.rows}
 
     def add(self, lane, i, status, detail):
@@ -148,7 +148,7 @@ class Table:
 def known_kinds():
     """Which of the newest cue kinds this build of the game knows."""
     text = "".join(read(p) for p in ("game/content_types/timeline_cue.gd", "game/battle/cue_player.gd") if exists(p))
-    return {k for k in ("face", "prop") if '&"%s"' % k in text}
+    return {k for k in ("face", "prop", "companion") if '&"%s"' % k in text}
 
 
 def limits():
@@ -645,6 +645,14 @@ def build(cid, moment, head, rows, old_text):
             cue(at(span(lines[0][1])[0]), "prop", 0, name=prop, path=path)
         for i, r in lines:
             table.add("P", i, WRITTEN if "prop" in kinds else NOT_YET, ("timeline: prop %s, %s" if "prop" in kinds else "prop %s: %s") % (prop, r[2]))
+    path = []
+    for i, r in enumerate(rows["K"]):
+        said, clip = split_clip(r[3], precise)
+        begin, end = (num(precise(f)) for f in span(r))
+        path.append(" ".join([begin if i + 1 < len(rows["K"]) else "%s>%s" % (begin, end), r[1], r[2]] + re.findall(r"\d+(?:\.\d+)?", said)[:1] + clip))
+        table.add("K", i, WRITTEN if "companion" in kinds else NOT_YET, "timeline: the companion, %s %s" % (r[1], r[2]))
+    if path and "companion" in kinds:
+        cue(at(span(rows["K"][0])[0]), "companion", 0, path=path)
     for i, r in enumerate(rows["W"]):
         more, said = surroundings(r, palettes, after, clock, drawn_at)
         if more:

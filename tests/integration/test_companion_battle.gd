@@ -1,10 +1,11 @@
 extends "res://tests/integration/cue_battle_suite.gd"
 ## Heroes who fight through a second model, in the real battle scene: a creature that comes for one move, and
-## a companion that stays at the hero's side (SkinData.companion).
+## a companion that stays at the hero's side (SkinData.companion) and does the hitting in a move (the companion cue).
 ## The models are stand-ins from game/dev.
 
 const PROPS := "res://game/dev/props"
 const LOOK := "res://game/dev/companions/stand_in_look.tres"
+const STRIKES: Array[String] = ["-24 rush front_of_target 1.0 clip Ani_Skill01 hit 32", "0 stay front_of_target 1.0", "14>30 go home"]
 const CREATURE := &"stand_in_creature"
 const COMES: Array[String] = ["-20 appear beside_hero 1 clip Ani_Skill02_Ready", "-8 hover front_of_target 1 clip Ani_Skill02 hit 40",
 		"16>26 fade front_of_target 1"]
@@ -110,3 +111,42 @@ func test_a_skin_takes_over_the_companion_of_its_base() -> void:
 	assert_object(skin.worn().companion).is_same(base.companion)
 	skin.keep_own = [&"companion"] as Array[StringName]
 	assert_object(skin.worn().companion).is_null()
+
+
+func test_the_companion_goes_hits_on_the_blow_and_comes_home_while_the_hero_stands(timeout := 600000) -> void:
+	var battle := _with_companion([_lines(&"companion", STRIKES)])
+	var tl: MoveTimeline = _skin.timelines[_move(battle, "heavy").id]
+	tl.cues.assign(tl.cues.filter(func(c: TimelineCue) -> bool: return not c.kind in [&"travel", &"return"]))
+	var companion := _hero(battle).companion()
+	assert_bool(await _is(companion, CompanionView.State.HERE)).is_true()
+	var home := companion.global_position
+	var foe := _foe(battle)
+	var seen := {"near": INF, "hero": 0.0, "camera": 0.0, "clips": {}}
+	var full: int = battle.sim.enemies[0].max_hp
+	var over := _fire(battle)
+	await _until(func() -> bool:
+		seen.near = minf(seen.near, companion.global_position.distance_to(foe.home_position))
+		seen.hero = maxf(seen.hero, _hero(battle).position.distance_to(_hero(battle).home_position))
+		seen.clips[companion.body.anim.current_animation.get_slice("/", 1)] = true
+		var spot: Variant = battle._cues.thing_spot(&"companion")
+		if spot != null:
+			seen.camera = maxf(seen.camera, (spot as Vector3).distance_to(home))
+		return not over.is_empty())
+	assert_float(seen.near).is_equal_approx(1.0 + battle._cues._front_extra(foe), HOME)
+	assert_float(seen.hero).is_less(HOME)
+	assert_float(seen.camera).is_greater(HIGH)
+	assert_array(seen.clips.keys()).contains(["Ani_Skill01"])
+	assert_int(battle.sim.enemies[0].hp).is_less(full)
+	assert_float(companion.global_position.distance_to(home)).is_less(HOME * 2.0)
+	_check_settled(battle)
+
+
+func test_a_restart_in_the_middle_leaves_nobody_on_the_way(timeout := 600000) -> void:
+	var battle := _with_companion([_lines(&"companion", STRIKES)])
+	var companion := _hero(battle).companion()
+	_fire(battle)
+	assert_bool(await _until(func() -> bool: return companion._path != null)).is_true()
+	battle.restart()
+	await get_tree().process_frame
+	assert_object(_hero(battle).companion()._path).is_null()
+	assert_int(battle._pending_hits).is_equal(0)

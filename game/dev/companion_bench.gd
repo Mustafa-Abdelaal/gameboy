@@ -39,6 +39,11 @@ func _run() -> void:
 			_battle._cues.prop_dir = PROPS
 			await _film(_move_with([_cue(&"prop", &"stand_in_creature", ["-50 appear beside_hero 1 clip Ani_Skill02_Ready",
 					"-30 fly straight 1 clip Ani_MazeAttack01", "-14 hover front_of_target 1 clip Ani_Skill02 hit 40", "24>40 fade front_of_target 1"])]))
+		"attack":
+			await _wait(1)
+			await _film(_move_with([_cue(&"companion", &"", ["-24 rush front_of_target 1.0 clip Ani_Skill01 hit 32", "0 stay front_of_target 1.0",
+					"16 stay front_of_target 1.0 clip Ani_Skill02 hit 40 on 32", "44>64 go home"])], [&"camera_move", &"camera_shot"]))  # the hero stays in the picture
+			await _wait(COLUMNS)
 		"companion":
 			var hero: Combatant = _battle.sim.party[0]
 			await _wait(1 + 1)  # the player's turn: is it out of the way of the markers?
@@ -66,12 +71,13 @@ func _cue(kind: StringName, thing: StringName, lines: Array[String]) -> Timeline
 	return cue
 
 
-## The hero's heavy attack, on a timeline with `cues` and nothing that walks: the hero stands. Returns its events.
-func _move_with(cues: Array[TimelineCue]) -> Array[BattleEvent]:
+## The hero's heavy attack, on a timeline with `cues` and nothing that walks: the hero stands, and without the
+## cue kinds in `without`. Returns its events.
+func _move_with(cues: Array[TimelineCue], without: Array[StringName] = []) -> Array[BattleEvent]:
 	var hero: Combatant = _battle.sim.party[0]
 	var move := hero.move_of_kind(MoveData.Kind.HEAVY)
 	var timeline: MoveTimeline = (load(TIMELINE) as MoveTimeline).duplicate(true)
-	timeline.cues.assign(timeline.cues.filter(func(c: TimelineCue) -> bool: return not c.kind in [&"travel", &"return"]))
+	timeline.cues.assign(timeline.cues.filter(func(c: TimelineCue) -> bool: return not c.kind in [&"travel", &"return"] + without))
 	timeline.cues.append_array(cues)
 	for problem in timeline.validate():
 		printerr("companion_bench: %s" % problem)
