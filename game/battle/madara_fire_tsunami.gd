@@ -1,29 +1,29 @@
 extends Node3D
-## Madara's Great Fire Annihilation: a thin jet from the mouth that opens into one wall of fire, rolls over the enemy
-## line, breaks into smoke and embers and leaves fires on the floor. Scene: assets/effects/madara/fire_tsunami.tscn.
+## Madara's Great Fire Annihilation: a thin jet from the mouth to the floor, where one wall of fire bursts open, rolls
+## over the enemy line, breaks into smoke and embers and leaves fires on the floor. Scene: assets/effects/madara/fire_tsunami.tscn.
 ## Play it from an FxScheduleEntry: scene = that file, attach MOUTH, face_enemies on, seconds = the look's
 ## total_seconds. All numbers: content/presentation/madara_fire_tsunami.tres. Presentation only.
 ##
 ## The wall stays where it was first aimed; only the jet's root follows the mouth.
 
 const LOOK := "res://content/presentation/madara_fire_tsunami.tres"
-const LICKS := preload("res://assets/effects/madara/fire_licks.png")
+const PETALS := preload("res://assets/effects/madara/fire_petals.png")
 const PUFF := preload("res://assets/effects/madara/fire_smoke.png")
 const WALL_SHADER := preload("res://game/battle/madara_fire_wall.gdshader")
 const JET_SHADER := preload("res://game/battle/madara_fire_jet.gdshader")
 const CARD_SHADER := preload("res://game/battle/madara_fire_card.gdshader")
 const BANK_SHADER := preload("res://game/battle/madara_fire_bank.gdshader")
 const FLOOR_SHADER := preload("res://game/battle/madara_fire_floor.gdshader")
+const STREAK_SHADER := preload("res://game/battle/madara_fire_streak.gdshader")
 const SILHOUETTE_SHADER := preload("res://game/battle/madara_fire_silhouette.gdshader")
-## The sheets across the way, nearest to Madara first: [metres behind the wall's front, width share, height share,
-## heat added, how far its lower half rolls out]. The first is the low rolling front. Art, not balance.
-const SHEETS := [[-0.6, 0.86, 0.42, 0.02, 2.4], [1.2, 1.0, 0.9, 0.0, 1.4], [4.0, 1.14, 1.14, -0.13, 0.6]]  # tune-ok
-## Sheets along the way, so that from the side the wall is a thick mass: [share of the width aside, height share].
-const ALONG := [[-0.34, 0.6], [0.0, 0.78], [0.34, 0.6]]  # tune-ok
-## The smoke banks: [metres behind the wall's front, height share, width share].
-const BANKS := [[3.0, 1.2, 1.1], [6.0, 1.55, 1.35]]  # tune-ok
+## The sheets of fire, nearest to Madara first: [metres behind the wall's front, width share, height share, how much of
+## the darker fire behind it is (0 or 1), how far its lower half rolls out]. The first is the low rolling front. Art.
+const SHEETS := [[-0.8, 0.8, 0.45, 0.0, 2.2], [1.2, 1.0, 1.0, 0.0, 1.2], [3.6, 1.06, 1.35, 1.0, 0.4]]  # tune-ok
+## A sheet is this much larger than the fire on it, for the points of the outer petals.
+const SHEET_ROOM := Vector2(2.4, 2.6)  # tune-ok
+## The smoke bank: metres behind the wall's front, width share, height share.
+const BANK := Vector3(3.0, 1.2, 1.7)  # tune-ok
 const ROCK_COLOUR := Color(0.09, 0.045, 0.035)  # tune-ok
-const STREAK_COLOUR := Color(1.35, 1.2, 0.75)  # tune-ok
 
 ## Seconds since it appeared. A bench may set it and switch `_process` off.
 var time := 0.0
@@ -34,9 +34,8 @@ var _look: MadaraFireLook
 var _aim: Node3D  # set on the first frame: the mouth, +Z to the enemies, stays
 var _mats: Array[ShaderMaterial] = []
 var _sheets: Array[MeshInstance3D] = []
-var _side: Array[MeshInstance3D] = []
 var _jet: MeshInstance3D
-var _banks: Array[MeshInstance3D] = []
+var _bank: MeshInstance3D
 var _rocks: Array[Dictionary] = []
 var _streaks: Array[Dictionary] = []
 var _patches: Array[Dictionary] = []
@@ -47,6 +46,8 @@ var _distance := 0.0
 var _floor_y := 0.0
 var _dressed: Array = []  # [mesh, its overlay before]
 var _silhouette: ShaderMaterial
+var _lighting: LightingDirector
+var _toned := false  # the battle's look is ours at the moment
 
 
 func _process(delta: float) -> void:
@@ -66,6 +67,7 @@ func _exit_tree() -> void:
 		if is_instance_valid(item[0]) and (item[0] as MeshInstance3D).material_overlay == _silhouette:
 			(item[0] as MeshInstance3D).material_overlay = item[1]
 	_dressed.clear()
+	_tone(false, 0.0)
 
 
 func _build() -> void:
@@ -91,20 +93,12 @@ func _build() -> void:
 		var sheet := _mesh(_aim, grid, _fire(WALL_SHADER))
 		var m := sheet.material_override as ShaderMaterial
 		m.set_shader_parameter(&"seed", 0.31 * i + 0.07)  # tune-ok
-		m.set_shader_parameter(&"heat_bias", row[3])  # tune-ok
+		m.set_shader_parameter(&"cool", row[3])  # tune-ok
+		m.set_shader_parameter(&"depth", _look.burst_depth)
 		_sheets.append(sheet)
-	for i in ALONG.size():
-		var along := _mesh(_aim, grid, _fire(WALL_SHADER))
-		var am := along.material_override as ShaderMaterial
-		am.set_shader_parameter(&"shape", 1)
-		am.set_shader_parameter(&"seed", 0.55 + 0.23 * i)  # tune-ok
-		_side.append(along)
-	_jet = _mesh(self, _grid(20, 40), _fire(JET_SHADER))  # tune-ok
+	_jet = _mesh(self, _grid(16, 32), _fire(JET_SHADER))  # tune-ok
 	_jet.top_level = true
-	for i in BANKS.size():
-		var bank := _mesh(_aim, grid, _fire(BANK_SHADER))
-		(bank.material_override as ShaderMaterial).set_shader_parameter(&"seed", 0.37 * i)  # tune-ok
-		_banks.append(bank)
+	_bank = _mesh(_aim, grid, _fire(BANK_SHADER))
 	var quad := QuadMesh.new()
 	quad.center_offset = Vector3(0, 0.5, 0)  # tune-ok
 	for i in _look.patch_count:
@@ -115,12 +109,8 @@ func _build() -> void:
 	_build_debris(rng)
 	var plane := PlaneMesh.new()
 	plane.size = Vector2.ONE
-	var fm := ShaderMaterial.new()
-	fm.shader = FLOOR_SHADER
-	fm.set_shader_parameter(&"licks", LICKS)
-	fm.set_shader_parameter(&"colour", _look.colour_orange)
-	_mats.append(fm)
-	_floor = _mesh(_aim, plane, fm)
+	_floor = _mesh(_aim, plane, _fire(FLOOR_SHADER))
+	_floor.visible = true
 	_build_embers()
 	for i in 2:  # tune-ok
 		var light := OmniLight3D.new()
@@ -135,6 +125,10 @@ func _build() -> void:
 
 ## Who breathes (the fighter closest under the mouth) and how far ahead the others stand.
 func _find_fighters() -> void:
+	for node in get_tree().root.find_children("*", "Node", true, false):
+		if node is LightingDirector:
+			_lighting = node
+			break
 	var views := get_tree().root.find_children("*", "Node3D", true, false).filter(
 			func(n: Node) -> bool: return n is CombatantView and (n as Node3D).is_visible_in_tree())
 	var breather: CombatantView
@@ -165,11 +159,11 @@ func _find_fighters() -> void:
 func _build_embers() -> void:
 	_embers = CPUParticles3D.new()
 	var bit := QuadMesh.new()
-	bit.size = Vector2(0.09, 0.09)  # tune-ok
+	bit.size = Vector2(0.045, 0.1)  # tune-ok
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	m.albedo_color = _look.colour_yellow * _look.glow_gain
+	m.albedo_color = _look.colour_yellow
 	bit.material = m
 	_embers.mesh = bit
 	_embers.amount = _look.ember_count
@@ -192,54 +186,49 @@ func _build_embers() -> void:
 
 
 func _show() -> void:
+	# Redrawn a few times a second, as drawn fire is.
+	var drawn := floorf(time * 15.0) / 15.0  # tune-ok
+	var flow := drawn * _look.climb_speed + _look.open_burst * (1.0 - exp(-maxf(drawn - _look.open_start, 0.0) / 0.3))  # tune-ok
 	for m in _mats:
 		m.set_shader_parameter(&"time_s", time)
+		m.set_shader_parameter(&"flow", flow)
 	var l := _look
 	var open := ease(clampf((time - l.open_start) / l.open_seconds, 0.0, 1.0), 0.45)  # tune-ok
-	var roll := clampf((time - l.open_start) / (l.break_start + l.break_seconds - l.open_start), 0.0, 1.0)
-	var front := lerpf(l.wall_start_ahead, _distance + l.wall_end_beyond, ease(roll, 0.55))  # tune-ok
+	var front := _front()
 	var gone := clampf((time - l.break_start) / l.break_seconds, 0.0, 1.0)
 	var width := l.wall_width * lerpf(0.06, 1.0, open)  # tune-ok
-	var height := l.wall_height * lerpf(0.1, 1.0, open) * (1.0 - gone * 0.3)  # tune-ok
-	# It opens at the height of the jet and settles onto the floor as it grows.
-	var base := lerpf(-height * 0.4, _floor_y - 0.4, ease(open, 0.5))  # tune-ok
+	var height := l.wall_height * lerpf(0.1, 1.0, open)  # tune-ok
 	var there := time >= l.open_start and gone < 1.0
-	var floor_height := _aim.to_global(Vector3(0, _floor_y, 0)).y
+	_tone(there and gone < 0.4, -1.0)  # tune-ok
 	for i in _sheets.size():
 		var row: Array = SHEETS[i]
 		var sheet := _sheets[i]
 		sheet.visible = there
-		sheet.position = Vector3(0, base, front + float(row[0]) * open)
+		sheet.position = Vector3(0, _floor_y, front + float(row[0]) * open)
 		var m := sheet.material_override as ShaderMaterial
-		m.set_shader_parameter(&"width", width * float(row[1]))
-		m.set_shader_parameter(&"height", height * float(row[2]))  # tune-ok
+		var reach := Vector2(width * 0.5 * float(row[1]), height * float(row[2]))  # tune-ok
+		m.set_shader_parameter(&"reach", reach)
+		m.set_shader_parameter(&"sheet", Vector2(reach.x * 2.0 * SHEET_ROOM.x, reach.y * SHEET_ROOM.y) + Vector2(4, 4))  # tune-ok
 		m.set_shader_parameter(&"bow", l.wall_bow * open)
 		m.set_shader_parameter(&"lean", l.wall_lean * open * float(row[2]))  # tune-ok
 		m.set_shader_parameter(&"belly", float(row[4]) * open)  # tune-ok
-		m.set_shader_parameter(&"erode", gone * 1.25)  # tune-ok
-		m.set_shader_parameter(&"floor_height", floor_height)
-	for i in _side.size():
-		var row: Array = ALONG[i]
-		var along := _side[i]
-		var x := float(row[0]) * 2.0  # tune-ok
-		along.visible = there
-		along.position = Vector3(float(row[0]) * width, base, front + l.wall_bow * open * (1.0 - x * x))
-		var m := along.material_override as ShaderMaterial
-		m.set_shader_parameter(&"tail_z", -minf(5.0, front) * open)  # tune-ok
-		m.set_shader_parameter(&"head_z", 4.5 * open)  # tune-ok
-		m.set_shader_parameter(&"height", height * float(row[1]))
-		m.set_shader_parameter(&"lean", l.wall_lean * open)
-		m.set_shader_parameter(&"erode", gone * 1.35)  # tune-ok
-		m.set_shader_parameter(&"floor_height", floor_height)
+		m.set_shader_parameter(&"heart", 4.5 * (1.0 - gone) if i == 1 else 0.0)  # tune-ok
+		m.set_shader_parameter(&"erode", gone)
 	_show_jet(front, gone)
-	_show_banks(front, width, height)
+	_show_bank(front, width, height)
 	_show_debris(front, width, height)
 	_show_patches(width)
 	var burning := 1.0 - clampf((time - l.burn_start - l.burn_seconds * 0.5) / (l.burn_seconds * 0.5), 0.0, 1.0)  # tune-ok
 	var hot := maxf(open, clampf(time / l.jet_seconds, 0.0, 1.0) * 0.9) * lerpf(1.0, 0.35, gone) * burning  # tune-ok
-	_floor.position = Vector3(0, _floor_y + 0.04, front * 0.62)  # tune-ok
-	_floor.scale = Vector3(maxf(width * 1.1, 3.2), 1, front + 9.0)  # tune-ok
-	(_floor.material_override as ShaderMaterial).set_shader_parameter(&"strength", 0.75 * maxf(hot, open * burning * 0.5) * lerpf(1.7, 1.0, open))  # tune-ok
+	var lit := Vector2(maxf(width * 1.15, 3.2), front + 8.0)  # tune-ok
+	_floor.position = Vector3(0, _floor_y + 0.04, front * 0.55)  # tune-ok
+	_floor.scale = Vector3(lit.x, 1, lit.y)
+	var fm := _floor.material_override as ShaderMaterial
+	fm.set_shader_parameter(&"size", lit)
+	fm.set_shader_parameter(&"hit", Vector2(0, l.wall_start_ahead - _floor.position.z))
+	fm.set_shader_parameter(&"hit_metres", lerpf(1.3, 2.6, open))  # tune-ok
+	fm.set_shader_parameter(&"hit_strength", clampf(time / l.jet_seconds - 0.5, 0.0, 1.0) * (1.0 - gone))  # tune-ok
+	fm.set_shader_parameter(&"strength", 0.85 * maxf(open * burning, hot * 0.6))  # tune-ok
 	for i in _lights.size():
 		_lights[i].position = Vector3((i * 2 - 1) * width * 0.22, _floor_y + 3.0, front - 3.5)  # tune-ok
 		_lights[i].light_energy = l.light_energy * hot
@@ -250,31 +239,49 @@ func _show() -> void:
 		_silhouette.set_shader_parameter(&"amount", l.silhouette * dark)
 
 
-func _show_jet(front: float, gone: float) -> void:
+## Metres from the mouth to the front of the wall: fast to the enemies, then slowly over them.
+func _front() -> float:
 	var l := _look
-	var out := clampf(time / l.jet_seconds, 0.0, 1.0)
-	_jet.global_transform = Transform3D(_aim.global_basis, global_position)
+	if time < l.arrive:
+		return lerpf(l.wall_start_ahead, _distance, clampf((time - l.open_start) / (l.arrive - l.open_start), 0.0, 1.0))
+	return _distance + l.wall_end_beyond * ease(clampf((time - l.arrive) / (l.break_start - l.arrive), 0.0, 1.0), 0.5)  # tune-ok
+
+
+## The battle's look while the wall stands, and back.
+func _tone(on: bool, seconds: float) -> void:
+	if on == _toned or not is_instance_valid(_lighting) or _lighting.base() == null:
+		return
+	_toned = on
+	if not on:
+		_lighting.blend_back(_look.tone_out_seconds if seconds < 0.0 else seconds)
+		return
+	var look := LightingPreset.new()
+	look.copy_from(_lighting.base())
+	look.set_tone(_look.tone_white, _look.tone_contrast, _look.tone_saturation, _look.tone_glow_threshold)
+	_lighting.blend_to(look, _look.tone_in_seconds)
+
+
+func _show_jet(_front_at: float, gone: float) -> void:
+	var l := _look
+	var hit := _aim.to_global(Vector3(0, _floor_y, l.wall_start_ahead))
+	_jet.global_transform = Transform3D(Basis.looking_at(hit - global_position, Vector3.UP, true), global_position)
 	var m := _jet.material_override as ShaderMaterial
-	m.set_shader_parameter(&"len", maxf(minf(front - 0.6, l.wall_start_ahead + 1.0) * out, 0.05))  # tune-ok
-	m.set_shader_parameter(&"end_radius", lerpf(0.13, 2.1, clampf((time - l.open_start) / l.open_seconds, 0.0, 1.0)))  # tune-ok
-	m.set_shader_parameter(&"erode", clampf((time - l.break_start + 0.35) / 0.35, 0.0, 1.0))  # tune-ok
+	m.set_shader_parameter(&"len", maxf(global_position.distance_to(hit) * clampf(time / l.jet_seconds, 0.0, 1.0), 0.05))  # tune-ok
+	m.set_shader_parameter(&"erode", clampf((time - l.break_start + 0.3) / 0.3, 0.0, 1.0))  # tune-ok
 	_jet.visible = time < l.break_start and gone <= 0.0
 
 
-func _show_banks(front: float, width: float, height: float) -> void:
+func _show_bank(front: float, width: float, height: float) -> void:
 	var l := _look
 	var born := l.break_start - 0.35  # tune-ok
 	var age := time - born
 	var thick := clampf(age / 0.45, 0.0, 1.0) * (1.0 - clampf((time - l.break_start - 0.5) / (l.total_seconds - l.break_start - 0.5), 0.0, 1.0))  # tune-ok
-	for i in _banks.size():
-		var row: Array = BANKS[i]
-		var bank := _banks[i]
-		bank.visible = age > 0.0 and thick > 0.0
-		bank.position = Vector3(0, _floor_y + maxf(age, 0.0) * 0.9, front + float(row[0]) + maxf(age, 0.0) * 0.8)  # tune-ok
-		var m := bank.material_override as ShaderMaterial
-		m.set_shader_parameter(&"width", width * float(row[2]))  # tune-ok
-		m.set_shader_parameter(&"height", height * float(row[1]))
-		m.set_shader_parameter(&"amount", thick * 0.92)  # tune-ok
+	_bank.visible = age > 0.0 and thick > 0.0
+	_bank.position = Vector3(0, _floor_y + maxf(age, 0.0) * 0.9, front + BANK.x + maxf(age, 0.0) * 0.8)  # tune-ok
+	var m := _bank.material_override as ShaderMaterial
+	m.set_shader_parameter(&"width", width * BANK.y)
+	m.set_shader_parameter(&"height", height * BANK.z)
+	m.set_shader_parameter(&"amount", thick * 0.92)  # tune-ok
 
 
 ## Flat dark scraps of the floor and long pale streaks. Where each one is comes from the time alone.
@@ -291,18 +298,16 @@ func _build_debris(rng: RandomNumberGenerator) -> void:
 		shapes.append(_flat(outline))
 	for i in _look.rock_count:
 		var node := _mesh(_aim, shapes[i % shapes.size()], rock)
-		_rocks.append({"node": node, "x": (i + rng.randf()) / _look.rock_count * 2.0 - 1.0, "back": rng.randf_range(1.6, 4.2),  # tune-ok
+		_rocks.append({"node": node, "x": (i + rng.randf()) / _look.rock_count * 2.0 - 1.0, "back": rng.randf_range(2.0, 4.5),  # tune-ok
 				"born": rng.randf(), "up": rng.randf_range(1.5, 6.5), "out": rng.randf_range(-2.5, 2.5),  # tune-ok
-				"size": rng.randf_range(0.3, 1.0), "spin": rng.randf_range(-9.0, 9.0)})  # tune-ok
-	var pale := StandardMaterial3D.new()
-	pale.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	pale.cull_mode = BaseMaterial3D.CULL_DISABLED
-	pale.albedo_color = STREAK_COLOUR
-	var lens := _flat(PackedVector2Array([Vector2(0, 0), Vector2(0.5, 0.55), Vector2(0.3, 0.85), Vector2(0, 1), Vector2(-0.3, 0.85), Vector2(-0.5, 0.55)]))  # tune-ok
+				"size": rng.randf_range(0.5, 1.6), "spin": rng.randf_range(-9.0, 9.0)})  # tune-ok
+	var lens := QuadMesh.new()
+	lens.center_offset = Vector3(0, 0.5, 0)  # tune-ok
+	var pale := _fire(STREAK_SHADER)
 	for i in _look.streak_count:
 		var node := _mesh(_aim, lens, pale)
 		_streaks.append({"node": node, "angle": ((i + rng.randf()) / _look.streak_count * 2.0 - 1.0) * 1.35,  # tune-ok
-				"phase": rng.randf(), "long": rng.randf_range(2.0, 4.5), "wide": rng.randf_range(0.14, 0.34)})  # tune-ok
+				"phase": rng.randf(), "long": rng.randf_range(3.0, 8.0), "wide": rng.randf_range(0.3, 0.8)})  # tune-ok
 
 
 func _show_debris(front: float, width: float, height: float) -> void:
@@ -331,7 +336,7 @@ func _show_debris(front: float, width: float, height: float) -> void:
 			continue
 		var angle: float = s["angle"]
 		var way := Vector3(sin(angle), cos(angle), 0)
-		var far := height * (0.12 + p * 0.95)  # tune-ok
+		var far := height * (0.2 + p * 1.3)  # tune-ok
 		node.position = Vector3(0, _floor_y + 0.6, front - 2.9) + way * far  # tune-ok
 		node.rotation = Vector3(0, 0, -angle)
 		var thin := sin(p / 0.75 * PI)  # tune-ok
@@ -374,12 +379,12 @@ func _show_patches(width: float) -> void:
 func _fire(shader: Shader) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = shader
-	m.set_shader_parameter(&"licks", LICKS)
+	m.set_shader_parameter(&"petals", PETALS)
+	m.set_shader_parameter(&"petal_roots", PETALS)
 	m.set_shader_parameter(&"puff", PUFF)
-	for key: StringName in [&"colour_core", &"colour_yellow", &"colour_orange", &"colour_deep", &"colour_smoke", &"colour_smoke_shade", &"glow_gain"]:
+	for key: StringName in [&"colour_core", &"colour_yellow", &"colour_gold", &"colour_orange", &"colour_deep", &"colour_dark",
+			&"colour_smoke", &"colour_smoke_shade"]:
 		m.set_shader_parameter(key, _look.get(key))
-	m.set_shader_parameter(&"tile", _look.lick_metres)
-	m.set_shader_parameter(&"climb", _look.climb_speed)
 	_mats.append(m)
 	return m
 
