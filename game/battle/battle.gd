@@ -144,7 +144,6 @@ var _rehearse_last := ""  # the last move key pressed in rehearsal: basic, light
 var _rehearse_pending := ""  # a move to play as soon as the fresh battle has started
 var _rehearse_enemy: StringName = &""  # rehearsal mode: the enemy to practise on, else the training dummy
 var _rehearse_repeat := false  # rehearsal mode: every use counts as a later one
-const REHEARSE_ARG := "--rehearse="
 const REHEARSE_MOVE_ARG := "--rehearse-move="
 const REHEARSE_ENEMY_ARG := "--rehearse-enemy="  # practise against this enemy instead of the dummy
 const REHEARSE_REPEAT_ARG := "--rehearse-repeat"  # play moves as from their second use in a battle (SkinData.repeat_timelines)
@@ -207,8 +206,9 @@ func _ready() -> void:
 		autoplay_actions = _autoplay_from_args()
 	_rehearse_id = RunSetup.rehearse_hero
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with(REHEARSE_ARG):
-			_rehearse_id = StringName(arg.trim_prefix(REHEARSE_ARG))
+		if arg.begins_with(RunSetup.REHEARSE_ARG):
+			if not RunSetup.rehearse_flag_used:  # after the menu forwarded it, later battles are normal
+				_rehearse_id = StringName(arg.trim_prefix(RunSetup.REHEARSE_ARG))
 		elif arg.begins_with(REHEARSE_MOVE_ARG):
 			_rehearse_pending = arg.trim_prefix(REHEARSE_MOVE_ARG)
 		elif arg.begins_with(REHEARSE_ENEMY_ARG):
@@ -216,7 +216,7 @@ func _ready() -> void:
 		elif arg == REHEARSE_REPEAT_ARG:
 			_rehearse_repeat = true
 	if _rehearse_id != &"" and Content.registry.character(_rehearse_id) == null:
-		push_warning("rehearsal: no hero '%s', using a normal battle" % _rehearse_id)
+		printerr(RunSetup.unknown_hero_message(_rehearse_id))
 		_rehearse_id = &""
 	if _rehearse_id != &"" and AnimationMapStore.developer_mode():
 		_tuning = (load("res://game/battle/tuning_panel.tscn") as PackedScene).instantiate()

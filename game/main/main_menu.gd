@@ -17,6 +17,9 @@ const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
 static var _settings_applied := false
 
+## How the launch flags change scene (tests replace it).
+var _change_scene: Callable = func(path: String) -> void: get_tree().change_scene_to_file.call_deferred(path)
+
 
 func _apply_saved_settings() -> void:
 	if _settings_applied:
@@ -42,6 +45,8 @@ func _ready() -> void:
 	RunSession.clear()  # no node-map run goes on once you are in the menu
 	RunSetup.rehearse_hero = &""  # leaving a rehearsal: the next battle is a normal one
 	RunSetup.fixed_encounter = &""
+	if _open_rehearsal(OS.get_cmdline_user_args()):
+		return
 	if "--golden" in OS.get_cmdline_user_args() and not RunSetup.golden_flag_used:
 		RunSetup.golden_flag_used = true  # only the first time: the battle's menu button comes back here
 		RunSetup.fixed_encounter = &"golden"
@@ -78,6 +83,21 @@ func _ready() -> void:
 	UiFx.stagger(menu, 0.15)  # tune-ok: look only
 	for title: Control in [%Tag, %TitleTop, %TitleBottom]:
 		UiFx.pop_in(title)
+
+
+## `--rehearse=<hero>` goes straight into that hero's rehearsal, the first time only. An unknown
+## name prints the valid ones and leaves you on the menu.
+func _open_rehearsal(args: PackedStringArray) -> bool:
+	var id := RunSetup.rehearse_arg(args)
+	if id == &"" or RunSetup.rehearse_flag_used:
+		return false
+	RunSetup.rehearse_flag_used = true
+	if Content.registry.character(id) == null:
+		printerr(RunSetup.unknown_hero_message(id))
+		return false
+	RunSetup.rehearse_hero = id
+	_change_scene.call(BATTLE_SCENE)
+	return true
 
 
 func _on_start_pressed() -> void:
