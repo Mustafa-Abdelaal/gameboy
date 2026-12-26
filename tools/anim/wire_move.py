@@ -85,6 +85,19 @@ def num(value):
     return "%g" % (round(value, 2) + 0)
 
 
+def split_clip(text, precise):
+    """A row's words and the clip words behind them (ClipWords): "1.2 clip Skill01 hit 32 on 14" -> ("1.2 ", ["clip", ...]).
+    `hit` is a frame of the clip and stays, `on` is a frame of the form and goes to the timeline."""
+    found = re.search(r"\bclip\s+\S+.*$", text)
+    if not found:
+        return text, []
+    words = found[0].split()
+    for i, word in enumerate(words[:-1]):
+        if word == "on" and re.fullmatch(r"-?\d+(\.\d+)?", words[i + 1]):
+            words[i + 1] = num(precise(float(words[i + 1])))
+    return text[:found.start()], words
+
+
 def read(path):
     with open(os.path.join(ROOT, path), encoding="utf-8") as f:
         return f.read()
@@ -108,7 +121,7 @@ class Table:
     """One line per form row. A row may get several answers; none may get nothing."""
 
     def __init__(self, rows):
-        self.rows = [(lane, i, r) for lane in "AECGFHPVMWTDN" for i, r in enumerate(rows[lane])]
+        self.rows = [(lane, i, r) for lane in "AECGFHPKVMWTDN" for i, r in enumerate(rows[lane])]
         self.answers = {(lane, i): [] for lane, i, _ in self.rows}
 
     def add(self, lane, i, status, detail):
@@ -135,7 +148,7 @@ class Table:
 def known_kinds():
     """Which of the newest cue kinds this build of the game knows."""
     text = "".join(read(p) for p in ("game/content_types/timeline_cue.gd", "game/battle/cue_player.gd") if exists(p))
-    return {k for k in ("face", "prop") if '&"%s"' % k in text}
+    return {k for k in ("face", "prop", "companion") if '&"%s"' % k in text}
 
 
 def limits():
@@ -622,8 +635,9 @@ def build(cid, moment, head, rows, old_text):
     for prop, lines in props.items():
         path = []
         for i, r in lines:
-            sizes = re.findall(r"\d+(?:\.\d+)?", r[4])[:2]
-            path.append(" ".join([num(precise(span(r)[0])), r[2], r[3]] + sizes))
+            said, clip = split_clip(r[4], precise)
+            sizes = re.findall(r"\d+(?:\.\d+)?", said)[:2]
+            path.append(" ".join([num(precise(span(r)[0])), r[2], r[3]] + sizes + clip))
         begin, end = (precise(f) for f in span(lines[-1][1]))
         if end - begin > prop_frames(lines[-1][1][2]):    # shorter than the game's own length: a burst of 1 frame cannot be seen
             path[-1] = path[-1].replace(num(begin), "%s>%s" % (num(begin), num(end)), 1)
@@ -631,6 +645,14 @@ def build(cid, moment, head, rows, old_text):
             cue(at(span(lines[0][1])[0]), "prop", 0, name=prop, path=path)
         for i, r in lines:
             table.add("P", i, WRITTEN if "prop" in kinds else NOT_YET, ("timeline: prop %s, %s" if "prop" in kinds else "prop %s: %s") % (prop, r[2]))
+    path = []
+    for i, r in enumerate(rows["K"]):
+        said, clip = split_clip(r[3], precise)
+        begin, end = (num(precise(f)) for f in span(r))
+        path.append(" ".join([begin if i + 1 < len(rows["K"]) else "%s>%s" % (begin, end), r[1], r[2]] + re.findall(r"\d+(?:\.\d+)?", said)[:1] + clip))
+        table.add("K", i, WRITTEN if "companion" in kinds else NOT_YET, "timeline: the companion, %s %s" % (r[1], r[2]))
+    if path and "companion" in kinds:
+        cue(at(span(rows["K"][0])[0]), "companion", 0, path=path)
     for i, r in enumerate(rows["W"]):
         more, said = surroundings(r, palettes, after, clock, drawn_at)
         if more:

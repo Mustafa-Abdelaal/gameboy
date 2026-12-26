@@ -86,6 +86,22 @@ static func cue_name_problems(timelines: Array, vfx_configs: Array, sound_keys: 
 	return out
 
 
+## What stops a companion cue from playing on `skin`: nobody to send, or a clip the model does not have.
+static func companion_problems(cue: TimelineCue, skin: SkinData) -> PackedStringArray:
+	var out := PackedStringArray()
+	if skin.companion == null or skin.companion.model_scene == null:
+		out.append("a companion cue, but the skin has no companion")
+		return out
+	var model := skin.companion.model_scene.instantiate()
+	var player := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	var clips := Array(player.get_animation_list()) if player != null else []
+	for words in CompanionPath.parse(cue.path).clips:
+		if words != null and ClipWords.full_name(words.name, clips).is_empty():
+			out.append("the companion has no clip '%s'. It has: %s" % [words.name, ", ".join(clips)])
+	model.free()
+	return out
+
+
 ## A skin's own timelines against what its character has. Problems: a `face` cue asks for an expression the face
 ## lacks. Notes (the move plays on without it): the character has no moving face, or a `prop` or `set` cue finds no scene.
 ## `owners`: skin id -> the ids of the characters and enemies that wear it.
@@ -106,6 +122,9 @@ static func skin_cue_problems(skins: Array, faces: Array, owners: Dictionary, pr
 				out.append("skin %s: repeat_timelines[%s] is not a MoveTimeline" % [skin.id, key])
 		for timeline in skin.timelines.values() + skin.repeat_timelines.values():
 			for cue: TimelineCue in (timeline as MoveTimeline).cues if timeline is MoveTimeline else []:
+				if cue != null and cue.kind == &"companion":
+					for problem in companion_problems(cue, skin):
+						out.append("skin %s: timeline %s, frame %d: %s" % [skin.id, timeline.id, cue.frame, problem])
 				if cue == null or cue.name.is_empty():
 					continue
 				var where := "skin %s: timeline %s, frame %d" % [skin.id, timeline.id, cue.frame]
@@ -117,7 +136,11 @@ static func skin_cue_problems(skins: Array, faces: Array, owners: Dictionary, pr
 					out.append("%s: strength %s is outside %s to 1" % [where, cue.strength, face.min_strength])
 				elif cue.kind == &"prop":
 					for owner: StringName in owners.get(skin.id, []):
-						if PropCueConfig.scene_path(cue.name, owner, prop_dir).is_empty():
+						var thing := PropCueConfig.scene_path(cue.name, owner, prop_dir)
+						if not thing.is_empty():
+							for problem in PropCueConfig.clip_problems(cue, thing):
+								out.append("%s: %s" % [where, problem])
+						else:
 							noted["%s: the prop '%s' has no scene yet, so nothing shows. Make %s/%s_%s.tscn, or %s.tscn for everybody" % [where, cue.name, prop_dir, owner, cue.name, cue.name]] = true
 				elif cue.kind == &"set":
 					for owner: StringName in owners.get(skin.id, []):

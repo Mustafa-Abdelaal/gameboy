@@ -2,7 +2,7 @@
 
 > **Read this first.** Ready now: Raiden Shogun and La Signora (stored face shapes), Archer, Gilgamesh and Gintoki (face bones).
 > Sonic is nearly there. Kenshiro's face bones were lost on the way in but sit in his original file.
-> Madara and Raiden Mei need face shapes made by hand.
+> Raiden Mei needs face shapes made by hand. Madara has had his since 2026-12-26 (see his part below).
 
 ## Words used here
 
@@ -75,7 +75,8 @@ piece of animation. His face clips have not been exported yet, and I did not che
    `FaceCenter`, `FaceHair`, `FaceJaw`. All the fine ones are empty.
 3. **Source has more?** No. `madara.glb` is the same, and the other download (`NTB_MadaraUchiha.dae`) also has only those 3.
 4. **Drawn as:** real geometry. The eyes are their own surface with a Sharingan (red ninja eye) texture.
-5. **Verdict:** needs shapes made: the named bones are empty shells. `FaceJaw` might open the jaw (not tried).
+5. **Verdict:** done on 2026-12-26: `pipeline/madara/make_face.sh` writes 14 face shapes into his model (4 for the lids, 3 for
+   the brows, 7 for lips and jaw). His mouth was already open geometry with teeth and a tongue, so nothing had to be cut.
 
 ## Raiden Mei
 
@@ -138,5 +139,5 @@ moving either. The alternate skins (Shadow, Super Sonic, Super Shadow) were not 
 | La Signora | ready: shapes, left side of the face only |
 | Sonic | partly: brows and mouth bones; eyelids must be brought back |
 | Kenshiro | partly: nothing moves today; 29 face bones in the original file |
-| Madara | needs shapes made (fine face bones are empty) |
+| Madara | ready since 2026-12-26: 14 shapes made by our own script |
 | Raiden Mei | needs shapes made (or swapped pictures) |

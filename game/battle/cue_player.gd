@@ -315,7 +315,7 @@ func opening() -> void:
 			return
 	# The blow comes when the opening is over: a thing in flight still needs its frames until then.
 	if not _hurried() and _tl.cues.any(func(c: TimelineCue) -> bool:
-			return c.kind in [&"prop", &"set"] and c.scope == TimelineCue.Scope.MOVE):
+			return c.kind in [&"prop", &"set", &"companion"] and c.scope == TimelineCue.Scope.MOVE):
 		await _until(_tl.contact_frame)
 
 
@@ -665,6 +665,8 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			_show_prop(cue, ev, idx, actor, target)  # not awaited: the timeline goes on beside it
 		&"set":
 			_show_set(cue, ev, idx, actor, target)  # not awaited: the timeline goes on beside it
+		&"companion":
+			_send_companion(cue, ev, idx, actor, target)  # not awaited either
 		&"lights_up":
 			if _first_time(cue, 0):
 				_b.end_takeover_dark()
@@ -921,9 +923,36 @@ func _show_prop(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantVie
 ## Where the thing `prop_name` of this move is now, for a camera or a head that follows it: a prop, else a part of the
 ## set that stands now. Null when it is not to be seen.
 func thing_spot(prop_name: StringName) -> Variant:
+	if prop_name == TimelineCue.COMPANION:
+		var hero: CombatantView = _b.views.get(_action.source.key) as CombatantView if _action != null else null
+		return hero.companion().middle() if hero != null and hero.companion() != null else null
 	if prop_player != null and _things.has(prop_name):
 		return prop_player.spot_of(_things[prop_name])
 	return set_player.spot_of(prop_name) if set_player != null else null
+
+
+## Sends the attacker's companion through the lines of a companion cue. The damage stays the hero's own move. The move is not
+## over before it is home again (`_drain_hits` waits).
+func _send_companion(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, target: CombatantView) -> void:
+	if _hurried() or not _first_time(cue, idx):
+		return
+	var companion := actor.companion()
+	if companion == null:
+		_warn_once("companion %s" % actor.holder_id(), "companion cue skipped: the skin of %s has no companion" % actor.holder_id())
+		return
+	var path := CompanionPath.parse(cue.path)
+	if not path.problems.is_empty():
+		_warn_once("companion %s" % "/".join(cue.path), "companion cue skipped: %s" % path.problems[0])
+		return
+	var gen := _gen
+	var middle := _spots(TimelineCue.Place.ENEMY_CENTRE, ev, actor, target)
+	var clock := _prop_frame.bind(cue, 0, _t, [-1.0], _b.config.prop_cues.late_frames)
+	var id := companion.perform(path, clock, target, target.global_position if middle.is_empty() else middle[0], _front_extra(target), _height_of(target))
+	_b._pending_hits += 1
+	while gen == _b._generation and is_instance_valid(companion) and companion.is_performing(id):
+		await get_tree().process_frame
+	if gen == _b._generation:
+		_b._pending_hits -= 1
 
 
 ## Stands a set cue's scenery around the enemies. The move is not over before it is gone (`_drain_hits` waits).

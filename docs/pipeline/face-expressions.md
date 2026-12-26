@@ -56,6 +56,16 @@ A face shape (blend shape) is a stored change of the mesh, such as "left eye shu
 - Her real eyes sit behind a hole in the face skin. A shut eye must close that hole: list `eye_shut_l` / `eye_shut_r`
   (1 = shut) under `Face_Eye` next to the lid shapes, or the eyeball shows through the lid.
 
+### Madara: shapes made by a script
+
+His model came without face shapes, so `pipeline/madara/make_face.sh` works them out from the model itself and writes them
+into `madara.glb` (no Blender). His bones, clips and materials stay as they were. The untouched model is kept as
+`pipeline/madara/work/madara_before_face.glb`.
+
+- **Run it again after `tools/pipeline.sh style`, `import` or `build` for madara**: those write the model without shapes.
+  Then import, and run `tools/anim/face_shapes.sh madara` (the faces are listed in `pipeline/madara/face_shapes.json`).
+- `Lips_Shut` is on in every face with a closed mouth: the model itself rests with its lips slightly apart, teeth showing.
+
 ## Giving a Star Rail hero a mouth
 
 The game's Star Rail models move brows and eyelids with face bones (a bone is a hidden handle inside the model

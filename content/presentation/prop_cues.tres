@@ -20,6 +20,8 @@ behind_distance = 0.7
 behind_height = 1.2
 beside_gap = 0.35
 beside_height = 0.2
+front_distance = 1.1
+above_hero_height = 0.4
 arc_heights = Dictionary[StringName, float]({
 &"straight": 0.0,
 &"low_arc": 0.25,
@@ -59,6 +61,7 @@ last_frames = Dictionary[StringName, int]({
 &"fade": 20
 })
 late_frames = 45
+clip_blend = 0.15
 fx_behind = 0.2
 fx_leave_seconds = 0.05
 fx_body_layers = Array[StringName]([&"head", &"muzzle"])

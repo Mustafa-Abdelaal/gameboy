@@ -375,6 +375,33 @@ class Wire(unittest.TestCase):
         self.wire(LIGHT)
         self.assertIn('"19 fade on_target 0.60 0"', wm.read(TIMELINE.replace("basic", "light")))
 
+    def test_a_creature_row_ends_in_its_clip(self):
+        self.assertEqual(wm.split_clip("0.6 > 0 m", float), ("0.6 > 0 m", []))
+        self.assertEqual(wm.split_clip("1.2 clip Ani_Skill01 hit 32 on 14", lambda f: f / 2), ("1.2 ", "clip Ani_Skill01 hit 32 on 7".split()))
+        head, rows = wm.check_form.parse(wm.check_form.forms(BASIC)[0])
+        rows["P"][-1] = ["0>80", "spark", "fade", "on_target", "1 clip Ani_Skill01 hit 32", "-"]
+        plan = wm.build("alice", head["KIND"], head, rows, "")
+        line = [c for c in plan["cues"] if c["kind"] == "prop"][-1]["path"][-1]
+        self.assertEqual(line, "0>40 fade on_target 1 clip Ani_Skill01 hit 32")
+
+    def test_the_companion_goes_hits_and_comes_home(self):
+        head, rows = wm.check_form.parse(wm.check_form.forms(BASIC)[0])
+        rows["K"] = [["-40>-8", "rush", "front_of_target", "0.9 clip Ani_Skill01 hit 32", "flies in"], ["-8>10", "stay", "front_of_target", "-", "hits"],
+                     ["10>40", "go", "home", "-", "back"]]
+        cues = lambda: [c for c in wm.build("alice", head["KIND"], head, rows, "")["cues"] if c["kind"] == "companion"]
+        kinds = wm.known_kinds
+        try:
+            wm.known_kinds = lambda: set(kinds()) - {"companion"}
+            self.assertEqual(cues(), [])
+            wm.known_kinds = lambda: set(kinds()) | {"companion"}
+            self.assertEqual([c["scope"] for c in cues()], [0])
+            path = cues()[0]["path"]
+        finally:
+            wm.known_kinds = kinds
+        self.assertEqual(path[0], "-20 rush front_of_target 0.9 clip Ani_Skill01 hit 32")
+        self.assertEqual(path[1], "-4 stay front_of_target")
+        self.assertRegex(path[2], r"^[\d.]+>[\d.]+ go home$")
+
     def test_a_heavy_hit_does_not_make_the_effects_bigger_than_the_form_says(self):
         self.wire(HEAVY)
         weights = re.findall(r'weight = &"(\w+)"', wm.read(SCHEDULE.replace("basic", "heavy")))
