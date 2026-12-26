@@ -54,12 +54,29 @@ run_step() {
 }
 
 run_step import  "$ROOT/tools/godot.sh" import
-run_step scripts "$ROOT/tools/godot.sh" headless --script res://tools/check_scripts.gd
-run_step content "$ROOT/tools/godot.sh" headless --script res://tools/validate_content.gd
-run_step run     "$ROOT/tools/godot.sh" headless --script res://tools/check_run.gd
-run_step boss    "$ROOT/tools/godot.sh" headless --script res://tools/check_boss.gd
-run_step roster  "$ROOT/tools/godot.sh" headless --script res://tools/check_roster.gd
-run_step numbers "$ROOT/tools/check_magic_numbers.sh"
+# These only read the project, so they run side by side, three at a time (about 1.3 GB each, inside the 7000 MB
+# that tools/heavy.sh keeps free for a full check). Each one reports into its own files, shown in order afterwards.
+side_step() {
+  FAILED=0; SUMMARY=()
+  run_step "$@" >"$LOG_DIR/$1.report"
+  printf '%s\n' "${SUMMARY[@]}" >"$LOG_DIR/$1.summary"
+}
+SIDE=(scripts content run boss roster numbers)
+declare -A SIDE_CMD=(
+  [scripts]=check_scripts.gd [content]=validate_content.gd [run]=check_run.gd [boss]=check_boss.gd [roster]=check_roster.gd)
+for name in "${SIDE[@]}"; do
+  while (( $(jobs -rp | wc -l) >= 3 )); do wait -n; done
+  if [[ $name == numbers ]]; then side_step numbers "$ROOT/tools/check_magic_numbers.sh" &
+  else side_step "$name" "$ROOT/tools/godot.sh" headless --script "res://tools/${SIDE_CMD[$name]}" & fi
+done
+wait
+for name in "${SIDE[@]}"; do
+  cat "$LOG_DIR/$name.report"
+  line="$(cat "$LOG_DIR/$name.summary" 2>/dev/null)"
+  # No summary means the step died before it could report: that is a failure, never a pass.
+  [[ $line == PASS* ]] || FAILED=1
+  SUMMARY+=("${line:-FAIL  $name (no result)}")
+done
 run_step tests   "$ROOT/tools/test.sh"
 
 echo "Full logs: $LOG_DIR"
