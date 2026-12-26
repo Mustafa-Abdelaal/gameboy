@@ -64,9 +64,9 @@ In `<hero>/voice/`, one file per line, listed with the words and the game's even
 
 Every one of these six heroes also has `<hero>_<moment>.wav` files (battle start, turn start and so on), not played yet: `docs/research/voice-moments.md`.
 
-## Alice's voice (spoken by a voice model on this PC, made 2026-12-24)
+## Alice's voice (Japanese, from Genshin Impact, remade 2026-12-26)
 
-NOT from the game: a free voice model listened to clips of her Genshin Impact voice and spoke our own lines with it. In `alice/voice/`, one file per line, mono 16-bit WAV. The list of lines, the mood of each and where it plays: `pipeline/alice/voice/lines.md`. Make them again, or add one: `tools/voice/voice.sh`, skill `voice-lines`. How far her mouth opens during each file: `content/audio/mouth/alice.tres`.
+Five lines are cut from real clips of her Japanese voice (actor Kikuko Inoue). The other seven were spoken on this PC by a free voice model copying those clips. In `alice/voice/`, one file per line, mono 16-bit WAV. The list of lines, which are real, the mood of each and where it plays: `pipeline/alice/voice/lines.md`. Make them again, or add one: `tools/voice/voice.sh`, skill `voice-lines`. How far her mouth opens during each file: `content/audio/mouth/alice.tres`.
 
 ## Welt voice and enemy sounds (from Honkai: Star Rail, exported 2026-12-18; wired through content/audio/audio.tres and the skins)
 

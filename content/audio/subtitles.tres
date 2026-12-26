@@ -314,8 +314,8 @@ key = &"alice_vo_basic"
 speaker = "Alice"
 color = Color(0.98, 0.62, 0.55, 1)
 lines = {
-"alice_pop": "Pop!",
-"alice_boop": "Boop."
+"alice_pop": "Boom, boom!",
+"alice_boop": "Ta-ta-daa!"
 }
 
 [sub_resource type="Resource" id="vo_alice_vo_light"]
@@ -324,7 +324,7 @@ key = &"alice_vo_light"
 speaker = "Alice"
 color = Color(0.98, 0.62, 0.55, 1)
 lines = {
-"alice_off_you_go": "Prototype B. Off you go."
+"alice_off_you_go": "Well then, off we go!"
 }
 
 [sub_resource type="Resource" id="vo_alice_vo_heavy_pinch"]
@@ -333,7 +333,7 @@ key = &"alice_vo_heavy_pinch"
 speaker = "Alice"
 color = Color(0.98, 0.62, 0.55, 1)
 lines = {
-"alice_pinch": "Just a pinch more..."
+"alice_pinch": "Just a tiny bit more..."
 }
 
 [sub_resource type="Resource" id="vo_alice_vo_heavy_oh"]
@@ -342,7 +342,7 @@ key = &"alice_vo_heavy_oh"
 speaker = "Alice"
 color = Color(0.98, 0.62, 0.55, 1)
 lines = {
-"alice_oh": "...Oh."
+"alice_oh": "...Oh?"
 }
 
 [sub_resource type="Resource" id="vo_alice_vo_heavy_oops"]
@@ -351,7 +351,7 @@ key = &"alice_vo_heavy_oops"
 speaker = "Alice"
 color = Color(0.98, 0.62, 0.55, 1)
 lines = {
-"alice_oops": "Hehe... oops!"
+"alice_oops": "Oh dear, now I'm in trouble."
 }
 
 [sub_resource type="Resource" id="vo_alice_vo_ult_once"]
@@ -379,7 +379,7 @@ speaker = "Alice"
 color = Color(0.98, 0.62, 0.55, 1)
 lines = {
 "alice_hey": "Hey!",
-"alice_rude": "How rude!"
+"alice_rude": "Eek!"
 }
 
 [sub_resource type="Resource" id="vo_alice_vo_hurt_heavy"]
@@ -388,7 +388,7 @@ key = &"alice_vo_hurt_heavy"
 speaker = "Alice"
 color = Color(0.98, 0.62, 0.55, 1)
 lines = {
-"alice_ow": "Ow!"
+"alice_ow": "Owww!"
 }
 
 [sub_resource type="Resource" id="vo_alice_vo_die"]
@@ -397,7 +397,7 @@ key = &"alice_vo_die"
 speaker = "Alice"
 color = Color(0.98, 0.62, 0.55, 1)
 lines = {
-"alice_noted": "Well... noted."
+"alice_noted": "Goodbye..."
 }
 
 [sub_resource type="Resource" id="vo_mash_vo_basic"]

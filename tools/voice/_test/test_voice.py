@@ -35,9 +35,10 @@ class Lines(unittest.TestCase):
         self.assertEqual(listed(self.text)[1], [])
 
     def test_the_language_row_reaches_every_take(self):
-        rows, faults = listed(self.text + "\nV | language | Japanese\n")
+        text = re.sub(r"^V \| language \|.*\n", "", self.text, flags=re.M)
+        rows, faults = listed(text + "\nV | language | Japanese\n")
         self.assertEqual(faults, [])
-        self.assertIn("V | language is English or Japanese", listed(self.text + "\nV | language | Elvish\n")[1])
+        self.assertIn("V | language is English or Japanese", listed(text + "\nV | language | Elvish\n")[1])
         self.assertEqual(rows["V"]["language"], ["Japanese"])
 
     def test_a_line_with_an_unknown_sound_or_mood_is_a_fault(self):
@@ -85,7 +86,7 @@ class Wire(unittest.TestCase):
 
     def test_subtitles_have_the_words(self):
         _, new = self.twice("content/audio/subtitles.tres", lambda t: voice.wire_subtitles(self.h, t, self.files))
-        self.assertIn('"alice_pop": "Pop!"', new)
+        self.assertIn('"alice_pop": "%s"' % self.files["alice_pop"][2], new)
 
     def test_skin_and_face(self):
         _, skin = self.twice("content/skins/alice_default.tres", lambda t: voice.wire_skin(self.h, t))
