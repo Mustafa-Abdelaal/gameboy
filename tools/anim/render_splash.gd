@@ -27,6 +27,7 @@ func _run() -> void:
 			var p := a.substr(2).split("=", true, 1)
 			args[p[0]] = p[1]
 	var skin := load(String(args.get("skin", ""))) as SkinData
+	skin = skin.worn() if skin != null else null
 	var spec = JSON.parse_string(FileAccess.get_file_as_string(String(args.get("shots", ""))))
 	if skin == null or not spec is Dictionary:
 		printerr("render_splash: need --skin=<skin.tres> and --shots=<json>")
@@ -88,13 +89,13 @@ func _shot(skin: SkinData, s: Dictionary) -> bool:
 		holder.add_child(weapon)
 	var meshes := model.find_children("*", "MeshInstance3D", true, false)
 	if skin.toon_preset != null:
-		ToonLook.apply(meshes, skin.toon_preset)
+		ToonLook.apply(meshes, skin.toon_preset, skin.recolour)
 	elif bool(s.get("toon", false)):
 		_two_tone(meshes)
 	player.play(clip)
 	player.seek(float(s.get("t", 0.0)), true)
 	player.pause()
-	var face := FacePlayer.create(model, skin.id)
+	var face := FacePlayer.create(model, skin.lineage_ids())
 	if face != null and s.has("face"):
 		face.set_expression(StringName(s["face"]), true)
 		face.tick(0.02)

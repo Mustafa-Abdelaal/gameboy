@@ -66,7 +66,7 @@ func _run() -> void:
 		return
 	body.get_animation(idle).loop_mode = Animation.LOOP_LINEAR
 	body.play(idle)
-	var face := FacePlayer.create(model, StringName(args["skin"]))
+	var face := FacePlayer.create(model, [StringName(args["skin"])] as Array[StringName])
 	if face == null:
 		printerr("face_live: no face for the skin")
 		quit(1)

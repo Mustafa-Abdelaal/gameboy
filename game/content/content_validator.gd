@@ -148,6 +148,8 @@ static func validate(resources: Array) -> PackedStringArray:
 		elif res is MouthTimings:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
+		elif res is SkinData:
+			_check_skin_base(res, problems)
 		elif res is FaceExpressions:
 			problems.append_array(res.validate())
 		elif res is WeaponLookConfig:
@@ -688,6 +690,21 @@ static func _check_audio(map: AudioMap, problems: PackedStringArray) -> void:
 			problems.append("audio map: sound %s is required" % key)
 
 
+## What a skin says about its base. Everything else about a skin is checked on the joined skin (tools/validate_content.gd).
+static func _check_skin_base(skin: SkinData, problems: PackedStringArray) -> void:
+	for p in skin.base_problems():
+		problems.append("%s: %s" % [_label(skin), p])
+	if skin.base == null:
+		return
+	var worn := skin.worn()
+	for move_id in skin.move_anims:
+		var timeline := worn.timeline_for(StringName(move_id))
+		if skin.move_anims[move_id] == null or timeline == null or SkinData._entry(skin.timelines, StringName(move_id)) != null:
+			continue
+		if timeline.cues.any(func(cue: TimelineCue) -> bool: return cue != null and cue.kind == &"clip" and not cue.name.is_empty()):
+			warnings.append("%s: move_anims[%s] is its own, but the timeline %s from its base names the clips to play; give the skin its own timeline for that move too" % [_label(skin), move_id, timeline.id])
+
+
 static func _check_duplicate_ids(resources: Array, problems: PackedStringArray) -> void:
 	var seen := {}  # "Type/id" -> first resource
 	for res in resources:
@@ -987,7 +1004,7 @@ static func _check_enemy(e: EnemyData, problems: PackedStringArray, checked: Dic
 		_check_telegraph(e, entry, problems)
 	if e.skin == null:
 		problems.append("%s: skin is empty" % _label(e))
-	elif e.skin.defeat_drop < 0.0:
+	elif e.skin.worn().defeat_drop < 0.0:
 		problems.append("%s: skin %s: defeat_drop must not be negative" % [_label(e), e.skin.id])
 	_check_phases(e, problems, checked)
 

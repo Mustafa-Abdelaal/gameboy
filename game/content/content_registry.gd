@@ -58,7 +58,17 @@ func load_all(cache_mode: ResourceLoader.CacheMode = ResourceLoader.CACHE_MODE_R
 ## files it points to, so edits made while the game runs show up. The returned
 ## resources are new objects: fetch them from the registry again afterwards.
 func reload() -> void:
+	var circles := SkinData.file_circles(skin_files())
+	if not circles.is_empty():  # skipping the cache would follow the circle for ever
+		for problem in circles:
+			push_error("reload stopped, the old content stays: %s" % problem)
+		return
 	load_all(ResourceLoader.CACHE_MODE_IGNORE_DEEP)
+
+
+## The files in the content folder's `skins/`.
+func skin_files() -> Array:
+	return Array(list_files(root)).filter(func(path: String) -> bool: return path.get_base_dir().get_file() == "skins")
 
 
 ## The resource of `type` with `id`, or null.

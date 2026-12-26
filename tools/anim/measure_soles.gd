@@ -43,6 +43,7 @@ func _main() -> void:
 	for f in DirAccess.get_files_at(SKIN_DIR):
 		if f.ends_with(".tres"):
 			var s := load("%s/%s" % [SKIN_DIR, f]) as SkinData
+			s = s.worn() if s != null else null
 			if s != null and s.model_scene != null and (only.is_empty() or only.has(String(s.id))):
 				skins.append(s)
 	print("| Skin | Scene | How | Idle clip | Rest sole (cm) | Idle sole (cm) | Over the whole idle (cm) | Offset used (cm) | Idle sole in battle (cm) |")
