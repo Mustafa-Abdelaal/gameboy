@@ -3,7 +3,7 @@
 > **Read this first**
 > 1. The turn list, the target box and the bottom-right text stack cover the arena, including the hero whose turn it is.
 > 2. The fix is Honkai: Star Rail's layout: faces only in the turn list, round move buttons, an orb for each ultimate, one target ring, icons instead of words.
-> 3. Nine build slices are at the end. Slice 1 alone removes the three worst problems.
+> 3. Nine build slices are at the end. Slice 1 alone removes the two worst problems.
 
 Words used here: the **display** (or HUD) is everything drawn over the fight. A **reticle** is the ring
 drawn on the thing you are aiming at. An **orb** is a round gauge that fills up. **Toughness** is today's
@@ -20,10 +20,11 @@ main project folder.
 | `old_hero_turn_1920.png` | The golden battle, a hero's turn, 1920 x 1080 (made 26 December, before the new keys) |
 | `old_subtitle_1920.png` | A hero's turn while a voice line plays |
 | `old_enemy_turn_ult_ready_1920.png` | An enemy's turn, one ultimate ready |
+| `enemy_1920.png` | An enemy's turn after five actions, with damage numbers (new capture) |
 | `boss_1920.png` | The boss with its warning up (new capture) |
 | `old_1024x768.png`, `new_keys_960x540.png` | Small windows, with a back row and a supporter |
 
-**Not seen on screen** (judged from the code): statuses, a half or broken toughness bar, damage numbers, the total damage counter, a wave change, an ally being targeted.
+**Not seen on screen** (judged from the code): statuses, a half or broken toughness bar, a wave change, an ally being targeted.
 A first try with a throwaway capture script never produced a picture.
 
 ## Findings, worst first
@@ -31,8 +32,11 @@ A first try with a throwaway capture script never produced a picture.
 ### 1. The turn list covers the heroes (seen)
 `old_hero_turn_1920.png`: eight chips, 300 wide, run down the left from y 140 to 655. Welt, whose turn it
 is, stands behind them and can't be seen. The camera puts heroes on the left, exactly where the list is.
+On the enemy's turn it shrinks to faces only and still lies across Welt (`enemy_1920.png`), so
+narrower chips alone are not enough.
 **Why it hurts:** the character you are playing is the one thing you must see.
-**Fix:** faces only, 136 to 168 wide, starting at the very top (design part 1).
+**Fix:** faces only, 88 to 112 wide, starting at the very top, and move the camera so no hero stands in the
+left 200 px (design part 1).
 
 ### 2. The boss warning covers the boss bar (seen)
 `boss_1920.png`: the red box "FALLING PYRE on Welt next turn!" is drawn over the boss's toughness bar and
@@ -41,60 +45,75 @@ it: 0 / 480" and "Hit the boss for 480 damage first to break it").
 **Why it hurts:** this is the one moment you need both the warning and the boss's bars.
 **Fix:** one line and one meter under the bar, never over it (part 8).
 
-### 3. Words and boxes are piled over the bottom right (seen)
+### 3. An enemy behind a hero puts its bars on the hero (seen)
+`enemy_1920.png`: the "Voidranger: Distorter" stands directly behind Archer. All you see of it is its name and
+two bars, sitting on Archer's head.
+**Why it hurts:** they read as Archer's health, and you can't see what you are aiming at.
+**Fix:** frame the camera so enemies stand in the gaps between heroes; a plate is drawn above whatever is
+higher there, the enemy or the hero in front (parts 1 and 6).
+
+### 4. Words and boxes are piled over the bottom right (seen)
 The same picture: "Welt's turn", a three-line sentence about the target, a large "Confirm (Enter)" box, a
 "SKILL POINTS" caption with ten diamonds, and three boxes with "Basic | 1 hit". It reaches from x 1360 to
 the right edge and from y 720 to the bottom. On the enemy's turn the label, the greyed Confirm box and the
-diamonds stay (`old_enemy_turn_ult_ready_1920.png`).
+diamonds stay (`enemy_1920.png`).
 **Why it hurts:** it reads as a settings form, and it covers a fifth of the arena.
 **Fix:** round buttons, a one-line key strip, no Confirm box, no sentence (parts 3 and 4).
 
-### 4. You can't tell how close an ultimate is (seen)
+### 5. You can't tell how close an ultimate is (seen)
 Energy is a thin broken ring around a 70 px face; it looks like a loading spinner. A ready ultimate is a
 tiny "W ULT" tag on one card (`old_enemy_turn_ult_ready_1920.png`).
 **Why it hurts:** choosing when to fire ultimates is the main decision in this kind of fight.
 **Fix:** an orb that fills from the bottom, with the key number on it (part 2).
 
-### 5. Target marks are stacked three deep (seen)
+### 6. Target marks are stacked three deep (seen)
 The picked enemy gets white corners, a turning ring and a white triangle; every other enemy gets red
 corners, a red triangle and a ground ring. The white triangle lies on the picked enemy's own HP bar. Names
 over heads are 18 px and unreadable at a small window.
 **Why it hurts:** the eye can't find the one mark that matters.
 **Fix:** one reticle on the picked target, nothing but ground rings on the rest, no names (parts 5 and 6).
 
-### 6. Nothing says what a move will do (seen, and coming rules make it worse)
+### 7. Nothing says what a move will do (seen, and coming rules make it worse)
 A button shows the move's name and hit count. Nothing shows who it hits, what it will cost until you
 read small diamonds, or how much toughness it removes. With the planned elements, only a matching element
 removes toughness, so without icons the player is guessing.
 **Fix:** target shape and cost preview on the picked move; weakness icons and highlight (parts 3, 4, 10).
 
-### 7. The target box sits on top of the turn list (seen)
+### 8. The target box sits on top of the turn list (seen)
 Top left holds the box (name, HP, "no statuses") and pushes the list down to y 140. It repeats what the
 enemy's own plate already shows.
 **Fix:** move it top right, drop the empty "no statuses" text (part 7).
 
-### 8. Subtitles cross the middle of the fight (seen)
+### 9. A damage number floats away from who was hit (seen)
+`enemy_1920.png`: Archer has just taken 60. One "60" hangs at the top of the screen, far to the left of him,
+and a second, yellow "60" sits top right with no caption (that one is the total of the move, after one hit).
+**Why it hurts:** you can't tell who was hit, or why there are two numbers. Why the first one strays was not
+checked; a number is placed once and does not follow its unit when the camera moves.
+**Fix:** numbers follow their unit and stay inside the arena; the total gets a caption and starts at the
+second hit (part 9).
+
+### 10. Subtitles cross the middle of the fight (seen)
 `old_subtitle_1920.png`: "Welt. Leave the rest to me." lies across the arena just under the enemies.
 **Fix:** bottom edge 232 from the screen bottom (part 9).
 
-### 9. Small windows are unreadable (seen)
+### 11. Small windows are unreadable (seen)
 `old_1024x768.png` and `new_keys_960x540.png`: the same display, shrunk. 18 px text becomes 9 px at
 960 x 540; the supporter box and back-row chip float over the arena.
 **Fix:** a compact mode and a minimum window size (part 13).
 
-### 10. Five heroes and a signature move would not fit (from the code)
+### 12. Five heroes and a signature move would not fit (from the code)
 Cards are 276 wide and buttons 172. Five cards plus five buttons (basic, light, heavy, signature, swap)
 need about 2,320 px of a 1,920 px screen.
 **Fix:** smaller cards and buttons (parts 2 and 4).
 
-### 11. Statuses are text chips (from the code)
+### 13. Statuses are text chips (from the code)
 `status_chips.gd` writes each status as words with a turn count, with no limit on how many. Three statuses
 make an enemy's plate far wider than the enemy.
 **Fix:** 24 to 28 px icons, at most five then "+2" (parts 2 and 6).
 
-### 12. The top right will get crowded (from the code)
-The total damage number sits top right at the height of the boss bar, has no caption, and is hidden during
-ultimates, where Star Rail keeps it.
+### 14. The top right will get crowded (from the code)
+The total damage number sits top right at the height of the boss bar and is hidden during ultimates, where
+Star Rail keeps it.
 **Fix:** fixed places for each (parts 8 and 9).
 
 ## The new battle display
@@ -131,8 +150,10 @@ The safe margin (empty border) is 32. Numbers below are starting values; all of 
 
 ### 1. Turn order (top left)
 - Position x 32, y 32. A column of portrait chips, no names (Star Rail shows faces only).
-- The unit acting now: 168 x 76 (face 68, action value 26 px). The next ones: 136 x 56, gap 8. Show 8 in
-  all (bottom edge about y 556). "Action value" means how long until that unit acts; 0 is now.
+- The unit acting now: 112 x 68 (face 60, action value 24 px). The next ones: 88 x 48, gap 6. Show 8 in
+  all (bottom edge about y 480). "Action value" means how long until that unit acts; 0 is now.
+- The camera keeps every hero right of x 200 and, where it can, each enemy in a gap between heroes. The camera
+  position is data in `battle_presentation.tres`; check it on a hero's turn and an enemy's turn.
 - A 6 px strip on the left edge: blue for heroes, red for enemies. Gold frame around the current one.
 - A unit whose name is needed (two identical enemies) gets a small letter A, B on its face, the same
   letter on its plate over the model.
@@ -202,6 +223,7 @@ From top to bottom, 136 wide, anchored above the head:
 3. HP bar 136 x 10, red with the lagging trail we have;
 4. status icons 24 px, at most 5 then "+2".
 - No name over the model (the name is in the target plate, top right). Letters A, B for twins.
+- A hero standing in front of the enemy pushes the plate up above the hero's head, never across it.
 - Class icon 26 px to the left of the HP bar.
 - BROKEN: the toughness bar turns orange and empty, the word "BROKEN" in place of the weakness icons.
 - Plates never overlap each other, the turn order or the cards (today's gap rule, extended to those areas).
@@ -223,6 +245,7 @@ From top to bottom, 136 wide, anchored above the head:
 - Damage numbers: coloured by the element that hit (white while there are no elements). Normal 44 px,
   crit 68 px (today's). Numbers stay inside x 220 to 1700 and y 140 to 820, never over cards or buttons.
   At most 6 on one unit at once: the oldest fades early.
+  A number follows its unit while the camera moves.
 - A hit that breaks: "Weakness Break" in the breaker's element colour (today's), then the plate turns.
 - Total damage: top right under the target plate (right edge 1888, y 300): "TOTAL DAMAGE" 22 px over the
   number 72 px with a gold streak. Appears from the second hit, holds 1.5 s, slides out to the right.
@@ -294,21 +317,22 @@ and short captures looked at one by one. A capture is
 
 | # | Slice | Fixes | Files | How to check |
 |---|---|---|---|---|
-| 1 | **Clear the arena.** Faces-only turn list; target box to the top right; no names over heads; Confirm box and long sentence replaced by the key strip; nothing bottom-right on enemy turns; subtitles lower; boss warning moved off the boss bar | 1, 2, 3, 7, 8 | `turn_rail.gd`, `turn_entry.gd`, `target_plate.gd`, `unit_status.gd`, `battle_hud.gd` and `.tscn`, `battle.gd` (the hint text), `hud_config.gd`, `battle_hud.tres`, `boss_hud.gd`, `vfx.tres` (warning position) | tests `test_battle_hud.gd`, `test_battle_hud_text.gd`; captures: golden hero turn, enemy turn, boss warning |
-| 2 | **One reticle and new enemy plates** (bars, spacing, status row, room for icons) | 5 | `target_marks.gd`, `unit_status.gd`, `toughness_bar.gd`, `battle.gd` (`_update_target_marks`), config | `test_battle_hud_text.gd`; captures: five enemies, one layer left, a hit-all move |
-| 3 | **Hero cards with the ultimate orb**, key badge, HP number, back-row and supporter chips | 4, 10 | `hero_card.gd`, `support_card.gd`, `trail_bar.gd`, config | `test_battle_hud.gd`; captures with 4 and 5 heroes, one ultimate ready |
-| 4 | **Round move buttons and skill points**, cost preview, the aiming-an-ultimate button | 3, 6, 10 | `action_button.gd`, `skill_pips.gd`, `battle_hud.gd`, config | `test_hud_sounds.gd`, `test_battle_scene.gd` (heavy, run alone); captures: each move picked, an ally move (Liora's heavy), aiming |
-| 5 | **Status icons** shared by cards, plates and target box, with a drawn icon per status kind | 11 | `status_chips.gd`, new `content/ui/status_icons.tres` and its class, `tools/validate_content.gd` | unit test for the "+2" overflow; capture mid-fight |
-| 6 | **Top of the screen**: boss bar, telegraph line, move banner, wave pill, total damage with its caption and staying up in ultimates, number clamping | 12 | `boss_hud.gd`, `battle.tscn`, `battle.gd` (`hide_hud`, numbers), `vfx.tres`, config | captures: boss, telegraph, mid-ultimate |
-| 7 | **Elements and classes on screen** (only after the attributes rules slice): icons, weakness row, match highlight, toughness preview, advantage arrows | 6 | `unit_status.gd`, `boss_hud.gd`, `target_plate.gd`, `hero_card.gd`, `turn_entry.gd`, new `content/ui/attribute_icons.tres`; the question to `BattleSim` comes from the rules slice | unit test that a missing icon draws the letter diamond; captures with a matching and a non-matching move |
+| 1 | **Clear the arena.** Faces-only turn list; target box to the top right; no names over heads; Confirm box and long sentence replaced by the key strip; nothing bottom-right on enemy turns; subtitles lower; boss warning moved off the boss bar; camera moved so no hero stands under the turn list | 1, 2, 4, 8, 10 | `turn_rail.gd`, `turn_entry.gd`, `target_plate.gd`, `unit_status.gd`, `battle_hud.gd` and `.tscn`, `battle.gd` (the hint text), `hud_config.gd`, `battle_hud.tres`, `boss_hud.gd`, `vfx.tres` (warning position), `battle_presentation.tres` (camera position) | tests `test_battle_hud.gd`, `test_battle_hud_text.gd`; captures: golden hero turn, enemy turn, boss warning |
+| 2 | **One reticle and new enemy plates** (bars, spacing, status row, room for icons) | 3, 6 | `target_marks.gd`, `unit_status.gd`, `toughness_bar.gd`, `battle.gd` (`_update_target_marks`), config | `test_battle_hud_text.gd`; captures: five enemies, one layer left, a hit-all move |
+| 3 | **Hero cards with the ultimate orb**, key badge, HP number, back-row and supporter chips | 5, 12 | `hero_card.gd`, `support_card.gd`, `trail_bar.gd`, config | `test_battle_hud.gd`; captures with 4 and 5 heroes, one ultimate ready |
+| 4 | **Round move buttons and skill points**, cost preview, the aiming-an-ultimate button | 4, 7, 12 | `action_button.gd`, `skill_pips.gd`, `battle_hud.gd`, config | `test_hud_sounds.gd`, `test_battle_scene.gd` (heavy, run alone); captures: each move picked, an ally move (Liora's heavy), aiming |
+| 5 | **Status icons** shared by cards, plates and target box, with a drawn icon per status kind | 13 | `status_chips.gd`, new `content/ui/status_icons.tres` and its class, `tools/validate_content.gd` | unit test for the "+2" overflow; capture mid-fight |
+| 6 | **Top of the screen**: boss bar, telegraph line, move banner, wave pill, total damage with its caption and staying up in ultimates, number clamping | 9, 14 | `boss_hud.gd`, `battle.tscn`, `battle.gd` (`hide_hud`, numbers), `vfx.tres`, config | captures: boss, telegraph, mid-ultimate |
+| 7 | **Elements and classes on screen** (only after the attributes rules slice): icons, weakness row, match highlight, toughness preview, advantage arrows | 7 | `unit_status.gd`, `boss_hud.gd`, `target_plate.gd`, `hero_card.gd`, `turn_entry.gd`, new `content/ui/attribute_icons.tres`; the question to `BattleSim` comes from the rules slice | unit test that a missing icon draws the letter diamond; captures with a matching and a non-matching move |
 | 8 | **Motion and sounds** (the table in part 12) | polish | `battle_hud.gd`, the pieces above, `content/audio/audio.tres` | `test_hud_sounds.gd`; `tools/capture_clip.sh` of one turn |
-| 9 | **Small windows**: compact mode and the 960 x 540 minimum | 9 | `battle_hud.gd`, `hud_config.gd`, the main window setup | captures at 960x540, 1280x720, 1024x768, 2560x1080 |
+| 9 | **Small windows**: compact mode and the 960 x 540 minimum | 11 | `battle_hud.gd`, `hud_config.gd`, the main window setup | captures at 960x540, 1280x720, 1024x768, 2560x1080 |
 
 ## Decided (choices made here; change any of them)
 
 - Faces only in the turn list and on the cards; names live in the target box and the turn banner.
 - Round move buttons as in Star Rail, replacing the three different outlines.
 - The signature (weapon) move is key F, as the controls helper already set it.
+- The battle camera may move a little so heroes are not under the turn list.
 - The skill point cap stays 10; the diamonds are sized for it.
 - The total damage counter stays up during ultimates, as in Star Rail.
 - A small window hides secondary text and raises the smallest font; it does not scale the display up,
