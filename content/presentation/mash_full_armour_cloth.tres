@@ -5,59 +5,168 @@
 [resource]
 script = ExtResource("s")
 chains = Array[Dictionary]([{
-"drag": 0.4, "end": &"skirt001_Back_osg", "gravity": 0.3, "radius": 0.0197, "root": &"skirt_Back_exp", "stiffness": 0.6
+"drag": 0.4,
+"end": &"skirt001_Back_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"armorBack_000_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"armorFront_001_osg", "gravity": 0.3, "radius": 0.0197, "root": &"skirt_Front_exp", "stiffness": 0.6
+"drag": 0.4,
+"end": &"skirt_cn_a_004_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"skirt_cn_a_000_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"clothtest_005_l_osg", "gravity": 0.3, "radius": 0.0197, "root": &"skirta1_l_exp", "stiffness": 0.6
+"drag": 0.4,
+"end": &"armorFront_001_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"armorFront_000_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"clothtest_005_r_osg", "gravity": 0.3, "radius": 0.0197, "root": &"skirta1_r_exp", "stiffness": 0.6
+"drag": 0.4,
+"end": &"clothtest_005_l_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"armora_l_000_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"armorb2_001_l_osg", "gravity": 0.3, "radius": 0.0197, "root": &"skirta2_l_exp", "stiffness": 0.6
+"drag": 0.4,
+"end": &"clothtest_005_r_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"armora_r_000_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"armorb2_001_r_osg", "gravity": 0.3, "radius": 0.0197, "root": &"skirta2_r_exp", "stiffness": 0.6
+"drag": 0.4,
+"end": &"armorb2_001_l_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"armorb2_000_l_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"armorb_001_l_osg", "gravity": 0.3, "radius": 0.0197, "root": &"skirta3_l_exp", "stiffness": 0.6
+"drag": 0.4,
+"end": &"armorb2_001_r_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"armorb2_000_r_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"armorb_001_r_osg", "gravity": 0.3, "radius": 0.0197, "root": &"skirta3_r_exp", "stiffness": 0.6
+"drag": 0.4,
+"end": &"skirt_l_a1_005_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"skirt_l_a1_000_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"armorc_001_l_osg", "gravity": 0.3, "radius": 0.0197, "root": &"skirta5_l_exp", "stiffness": 0.6
+"drag": 0.4,
+"end": &"skirt_r_a_005_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"skirt_r_a_000_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"armorc_001_r_osg", "gravity": 0.3, "radius": 0.0197, "root": &"skirta5_r_exp", "stiffness": 0.6
+"drag": 0.4,
+"end": &"armorb_001_l_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"armorb_000_l_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"hair003_back_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hair000_back_osg_root", "stiffness": 0.4
+"drag": 0.4,
+"end": &"armorb_001_r_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"armorb_000_r_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"hair_tyoroa003_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hair_tyoroa000_osg_root", "stiffness": 0.4
+"drag": 0.4,
+"end": &"skirt_l_a2_005_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"skirt_l_a2_000_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"haira002_flont_osg", "gravity": 0.3, "radius": 0.0103, "root": &"haira000_flont_osg_root", "stiffness": 0.4
+"drag": 0.4,
+"end": &"skirt_r_a2_005_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"skirt_r_a2_000_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"haira003_l_osg", "gravity": 0.3, "radius": 0.0103, "root": &"haira000_l_osg_root", "stiffness": 0.4
+"drag": 0.4,
+"end": &"skirt_l_b_005_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"skirt_l_b_000_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"haira003_r_osg", "gravity": 0.3, "radius": 0.0103, "root": &"haira000_r_osg_root", "stiffness": 0.4
+"drag": 0.4,
+"end": &"skirt_r_b_005_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"skirt_r_b_000_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"hairb002_flont_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hairb000_flont_osg_root", "stiffness": 0.4
+"drag": 0.4,
+"end": &"armorc_001_l_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"armorc_000_l_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"hairb003_r_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hairb000_sider_osg_root", "stiffness": 0.4
+"drag": 0.4,
+"end": &"armorc_001_r_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"armorc_000_r_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"hairc002_flont_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hairc000_flont_osg_root", "stiffness": 0.4
+"drag": 0.4,
+"end": &"skirt_l_c_004_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"skirt_l_c_000_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"hairc003_l_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hairc000_l_osg_root", "stiffness": 0.4
+"drag": 0.4,
+"end": &"skirt_r_c_004_osg",
+"gravity": 0.3,
+"radius": 0.0197,
+"root": &"skirt_r_c_000_osg_root",
+"stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"hairc003_r_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hairc000_r_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"hair003_back_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hair000_back_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"haird003_l_osg", "gravity": 0.3, "radius": 0.0103, "root": &"haird000_l_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"hair_tyoroa003_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hair_tyoroa000_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"haird003_r_osg", "gravity": 0.3, "radius": 0.0103, "root": &"haird000_r_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"haira002_flont_osg", "gravity": 0.0, "radius": 0.0103, "root": &"haira000_flont_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"haire003_l_osg", "gravity": 0.3, "radius": 0.0103, "root": &"haire000_l_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"haira003_l_osg", "gravity": 0.0, "radius": 0.0103, "root": &"haira000_l_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"haire003_r_osg", "gravity": 0.3, "radius": 0.0103, "root": &"haire000_r_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"haira003_r_osg", "gravity": 0.0, "radius": 0.0103, "root": &"haira000_r_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"hairb003_l_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hairx000_l_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"hairb002_flont_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hairb000_flont_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"skirt_l_b_005_osg", "gravity": 0.3, "radius": 0.0197, "root": &"skirta4_l_exp", "stiffness": 0.4
+"drag": 0.4, "end": &"hairb003_r_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hairb000_sider_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"skirt_r_b_005_osg", "gravity": 0.3, "radius": 0.0197, "root": &"skirta4_r_exp", "stiffness": 0.4
+"drag": 0.4, "end": &"hairc002_flont_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hairc000_flont_osg_root", "stiffness": 1.0
+}, {
+"drag": 0.4, "end": &"hairc003_l_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hairc000_l_osg_root", "stiffness": 1.0
+}, {
+"drag": 0.4, "end": &"hairc003_r_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hairc000_r_osg_root", "stiffness": 1.0
+}, {
+"drag": 0.4, "end": &"haird003_l_osg", "gravity": 0.0, "radius": 0.0103, "root": &"haird000_l_osg_root", "stiffness": 1.0
+}, {
+"drag": 0.4, "end": &"haird003_r_osg", "gravity": 0.0, "radius": 0.0103, "root": &"haird000_r_osg_root", "stiffness": 1.0
+}, {
+"drag": 0.4, "end": &"haire003_l_osg", "gravity": 0.0, "radius": 0.0103, "root": &"haire000_l_osg_root", "stiffness": 1.0
+}, {
+"drag": 0.4, "end": &"haire003_r_osg", "gravity": 0.0, "radius": 0.0103, "root": &"haire000_r_osg_root", "stiffness": 1.0
+}, {
+"drag": 0.4, "end": &"hairb003_l_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hairx000_l_osg_root", "stiffness": 1.0
 }])
 gravity_direction = Vector3(0, -1, 0)
 end_bone_length = 0.05

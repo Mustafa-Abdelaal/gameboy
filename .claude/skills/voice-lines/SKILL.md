@@ -102,6 +102,18 @@ tools/move_video.sh <film.avi> <hero> heavy 1 14
 tools/voice/voice.sh <hero> film <film.avi> <out.png> [--at 300,306,312] [--crop 0.3,0.1,0.7,0.9]
 ```
 
+## Battle moments (start, turn, ultimate ready, break, healed, revived, won)
+
+`game/battle/voice_director.gd` speaks them; how often and which wins: `content/presentation/voice_rules.tres`. A new hero needs
+data only. Do all of it for each file, and leave out a moment the hero has no line for (it stays quiet):
+- `assets/audio/<hero>/voice/<hero>_<moment>.wav` (turn start: `_1`, `_2`), Japanese, and its row in `docs/assets.md`.
+- `content/audio/audio.tres`: a sound with key `<hero>_vo_<moment>`, bus `Voice`, `priority` 1 (so moves and hurts replace it). Its
+  sub_resource id starts `moment_`, never `vo_`: `wire` deletes `vo_<hero>_*` blocks that lines.md doesn't name.
+- `content/audio/subtitles.tres`: an entry for the same key, the English for each file.
+- The default skin's `moment_voice_sounds`: moment -> key. A skin with this one as its base speaks them by itself.
+- A face with a `Mouth_A01` shape: `tools/voice/moments.py <hero>`, after the sounds are in audio.tres.
+Then the content check names any missing file or subtitle.
+
 ## 6. Check
 
 ```

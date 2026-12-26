@@ -715,7 +715,382 @@ lines = {
 "gintoki_five_minutes": "Guess I blew it..."
 }
 
+[sub_resource type="Resource" id="moment_welt_battle_start"]
+script = ExtResource("2_ent")
+key = &"welt_vo_battle_start"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"welt_battle_start": "Stay calm."
+}
+
+[sub_resource type="Resource" id="moment_welt_turn_start"]
+script = ExtResource("2_ent")
+key = &"welt_vo_turn_start"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"welt_turn_start_1": "Leave the rest to me.",
+"welt_turn_start_2": "If you leave now, I'll let you go."
+}
+
+[sub_resource type="Resource" id="moment_welt_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"welt_vo_ultimate_ready"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"welt_ultimate_ready": "You know nothing about this power."
+}
+
+[sub_resource type="Resource" id="moment_welt_weakness_break"]
+script = ExtResource("2_ent")
+key = &"welt_vo_weakness_break"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"welt_weakness_break": "Looks like you want to get hurt."
+}
+
+[sub_resource type="Resource" id="moment_welt_revived"]
+script = ExtResource("2_ent")
+key = &"welt_vo_revived"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"welt_revived": "I can't help worrying after all."
+}
+
+[sub_resource type="Resource" id="moment_welt_healed"]
+script = ExtResource("2_ent")
+key = &"welt_vo_healed"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"welt_healed": "A well-timed treatment. Good work."
+}
+
+[sub_resource type="Resource" id="moment_welt_battle_won"]
+script = ExtResource("2_ent")
+key = &"welt_vo_battle_won"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"welt_battle_won": "This galaxy accepts every possibility."
+}
+
+[sub_resource type="Resource" id="moment_mydei_battle_start"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_battle_start"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+"mydei_battle_start": "Let's see who's left standing at the end."
+}
+
+[sub_resource type="Resource" id="moment_mydei_turn_start"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_turn_start"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+"mydei_turn_start_1": "Come, show me your nerve.",
+"mydei_turn_start_2": "I'm going all out... This land will witness glory!"
+}
+
+[sub_resource type="Resource" id="moment_mydei_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_ultimate_ready"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+"mydei_ultimate_ready": "Dying soul, face me!"
+}
+
+[sub_resource type="Resource" id="moment_mydei_weakness_break"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_weakness_break"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+"mydei_weakness_break": "So brittle... Give it everything you have!"
+}
+
+[sub_resource type="Resource" id="moment_mydei_revived"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_revived"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+"mydei_revived": "Death rejects me."
+}
+
+[sub_resource type="Resource" id="moment_mydei_healed"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_healed"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+"mydei_healed": "Hmph... You have my thanks."
+}
+
+[sub_resource type="Resource" id="moment_mydei_battle_won"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_battle_won"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+"mydei_battle_won": "The winds of the battlefield never stop."
+}
+
+[sub_resource type="Resource" id="moment_phainon_battle_start"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_battle_start"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_battle_start": "A chance to sharpen myself."
+}
+
+[sub_resource type="Resource" id="moment_phainon_turn_start"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_turn_start"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_turn_start_1": "There's no way but forward.",
+"phainon_turn_start_2": "My life was never worth much."
+}
+
+[sub_resource type="Resource" id="moment_phainon_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_ultimate_ready"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_ultimate_ready": "Into the fury of countless Coreflames, I'll cast myself!"
+}
+
+[sub_resource type="Resource" id="moment_phainon_weakness_break"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_weakness_break"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_weakness_break": "Let's finish them in one go."
+}
+
+[sub_resource type="Resource" id="moment_phainon_revived"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_revived"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_revived": "I'll stake everything once again."
+}
+
+[sub_resource type="Resource" id="moment_phainon_healed"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_healed"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_healed": "I can still fight!"
+}
+
+[sub_resource type="Resource" id="moment_phainon_battle_won"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_battle_won"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_battle_won": "One day, Amphoreus will greet a true dawn."
+}
+
+[sub_resource type="Resource" id="moment_saber_battle_start"]
+script = ExtResource("2_ent")
+key = &"saber_vo_battle_start"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+"saber_battle_start": "A formidable one... Stay on guard, Master."
+}
+
+[sub_resource type="Resource" id="moment_saber_turn_start"]
+script = ExtResource("2_ent")
+key = &"saber_vo_turn_start"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+"saber_turn_start_1": "A battle. Your orders, Master.",
+"saber_turn_start_2": "My sword, lead us to victory!"
+}
+
+[sub_resource type="Resource" id="moment_saber_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"saber_vo_ultimate_ready"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+"saber_ultimate_ready": "This light is the hope of the stars, proof of the life that lights the earth... Behold!"
+}
+
+[sub_resource type="Resource" id="moment_saber_weakness_break"]
+script = ExtResource("2_ent")
+key = &"saber_vo_weakness_break"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+"saber_weakness_break": "I'll end this!"
+}
+
+[sub_resource type="Resource" id="moment_saber_revived"]
+script = ExtResource("2_ent")
+key = &"saber_vo_revived"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+"saber_revived": "My sword is not yet broken...!"
+}
+
+[sub_resource type="Resource" id="moment_saber_healed"]
+script = ExtResource("2_ent")
+key = &"saber_vo_healed"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+"saber_healed": "Thank you for the healing!"
+}
+
+[sub_resource type="Resource" id="moment_saber_battle_won"]
+script = ExtResource("2_ent")
+key = &"saber_vo_battle_won"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+"saber_battle_won": "I offer this victory to you, Master."
+}
+
+[sub_resource type="Resource" id="moment_archer_battle_start"]
+script = ExtResource("2_ent")
+key = &"archer_vo_battle_start"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+"archer_battle_start": "...Well, what will you do?"
+}
+
+[sub_resource type="Resource" id="moment_archer_turn_start"]
+script = ExtResource("2_ent")
+key = &"archer_vo_turn_start"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+"archer_turn_start_1": "My turn? Honestly, always something.",
+"archer_turn_start_2": "Hmph. You never learn."
+}
+
+[sub_resource type="Resource" id="moment_archer_weakness_break"]
+script = ExtResource("2_ent")
+key = &"archer_vo_weakness_break"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+"archer_weakness_break": "The time is ripe. I will cut off this calamity."
+}
+
+[sub_resource type="Resource" id="moment_archer_revived"]
+script = ExtResource("2_ent")
+key = &"archer_vo_revived"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+"archer_revived": "I made a sorry sight. I'll make up for it!"
+}
+
+[sub_resource type="Resource" id="moment_archer_healed"]
+script = ExtResource("2_ent")
+key = &"archer_vo_healed"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+"archer_healed": "You are reliable. Good call."
+}
+
+[sub_resource type="Resource" id="moment_archer_battle_won"]
+script = ExtResource("2_ent")
+key = &"archer_vo_battle_won"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+"archer_battle_won": "I expected a bit more of a fight."
+}
+
+[sub_resource type="Resource" id="moment_gilgamesh_battle_start"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_battle_start"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_battle_start": "That ugly bluster of yours... I shall enjoy watching it."
+}
+
+[sub_resource type="Resource" id="moment_gilgamesh_turn_start"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_turn_start"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_turn_start_1": "You mean to call this a battle?",
+"gilgamesh_turn_start_2": "What a pitiful face. Kneel, at once."
+}
+
+[sub_resource type="Resource" id="moment_gilgamesh_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_ultimate_ready"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_ultimate_ready": "Awaken, Ea!"
+}
+
+[sub_resource type="Resource" id="moment_gilgamesh_weakness_break"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_weakness_break"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_weakness_break": "Struggle as you please, mongrel."
+}
+
+[sub_resource type="Resource" id="moment_gilgamesh_revived"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_revived"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_revived": "Cheer! The king has returned!"
+}
+
+[sub_resource type="Resource" id="moment_gilgamesh_healed"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_healed"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_healed": "Heh, a true oasis in the desert."
+}
+
+[sub_resource type="Resource" id="moment_gilgamesh_battle_won"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_battle_won"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_battle_won": "None but I shall reign over all under heaven!"
+}
+
 [resource]
 script = ExtResource("1_map")
 id = &"subtitles"
-entries = Array[ExtResource("2_ent")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die"), SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_taunt"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("vo_phainon_vo_basic"), SubResource("vo_phainon_vo_light"), SubResource("vo_phainon_vo_heavy"), SubResource("vo_phainon_vo_ult"), SubResource("vo_phainon_vo_hurt"), SubResource("vo_phainon_vo_hurt_heavy"), SubResource("vo_phainon_vo_die"), SubResource("vo_gilgamesh_vo_basic"), SubResource("vo_gilgamesh_vo_light"), SubResource("vo_gilgamesh_vo_heavy"), SubResource("vo_gilgamesh_vo_ult"), SubResource("vo_gilgamesh_vo_hurt"), SubResource("vo_gilgamesh_vo_hurt_heavy"), SubResource("vo_gilgamesh_vo_die"), SubResource("vo_welt_die"), SubResource("vo_gintoki_vo_basic"), SubResource("vo_gintoki_vo_light"), SubResource("vo_gintoki_vo_heavy"), SubResource("vo_gintoki_vo_ult_sigh"), SubResource("vo_gintoki_vo_ult_fine"), SubResource("vo_gintoki_vo_ult_end"), SubResource("vo_gintoki_vo_hurt"), SubResource("vo_gintoki_vo_hurt_heavy"), SubResource("vo_gintoki_vo_die")])
+entries = Array[ExtResource("2_ent")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die"), SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_taunt"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("vo_phainon_vo_basic"), SubResource("vo_phainon_vo_light"), SubResource("vo_phainon_vo_heavy"), SubResource("vo_phainon_vo_ult"), SubResource("vo_phainon_vo_hurt"), SubResource("vo_phainon_vo_hurt_heavy"), SubResource("vo_phainon_vo_die"), SubResource("vo_gilgamesh_vo_basic"), SubResource("vo_gilgamesh_vo_light"), SubResource("vo_gilgamesh_vo_heavy"), SubResource("vo_gilgamesh_vo_ult"), SubResource("vo_gilgamesh_vo_hurt"), SubResource("vo_gilgamesh_vo_hurt_heavy"), SubResource("vo_gilgamesh_vo_die"), SubResource("vo_welt_die"), SubResource("vo_gintoki_vo_basic"), SubResource("vo_gintoki_vo_light"), SubResource("vo_gintoki_vo_heavy"), SubResource("vo_gintoki_vo_ult_sigh"), SubResource("vo_gintoki_vo_ult_fine"), SubResource("vo_gintoki_vo_ult_end"), SubResource("vo_gintoki_vo_hurt"), SubResource("vo_gintoki_vo_hurt_heavy"), SubResource("vo_gintoki_vo_die"), SubResource("moment_welt_battle_start"), SubResource("moment_welt_turn_start"), SubResource("moment_welt_ultimate_ready"), SubResource("moment_welt_weakness_break"), SubResource("moment_welt_revived"), SubResource("moment_welt_healed"), SubResource("moment_welt_battle_won"), SubResource("moment_mydei_battle_start"), SubResource("moment_mydei_turn_start"), SubResource("moment_mydei_ultimate_ready"), SubResource("moment_mydei_weakness_break"), SubResource("moment_mydei_revived"), SubResource("moment_mydei_healed"), SubResource("moment_mydei_battle_won"), SubResource("moment_phainon_battle_start"), SubResource("moment_phainon_turn_start"), SubResource("moment_phainon_ultimate_ready"), SubResource("moment_phainon_weakness_break"), SubResource("moment_phainon_revived"), SubResource("moment_phainon_healed"), SubResource("moment_phainon_battle_won"), SubResource("moment_saber_battle_start"), SubResource("moment_saber_turn_start"), SubResource("moment_saber_ultimate_ready"), SubResource("moment_saber_weakness_break"), SubResource("moment_saber_revived"), SubResource("moment_saber_healed"), SubResource("moment_saber_battle_won"), SubResource("moment_archer_battle_start"), SubResource("moment_archer_turn_start"), SubResource("moment_archer_weakness_break"), SubResource("moment_archer_revived"), SubResource("moment_archer_healed"), SubResource("moment_archer_battle_won"), SubResource("moment_gilgamesh_battle_start"), SubResource("moment_gilgamesh_turn_start"), SubResource("moment_gilgamesh_ultimate_ready"), SubResource("moment_gilgamesh_weakness_break"), SubResource("moment_gilgamesh_revived"), SubResource("moment_gilgamesh_healed"), SubResource("moment_gilgamesh_battle_won")])

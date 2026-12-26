@@ -90,6 +90,8 @@ extends Resource
 @export var move_hit_sounds: Dictionary = {}
 ## move id -> voice line or shout played when that move starts, on top of its swing sound.
 @export var move_voice_sounds: Dictionary = {}
+## Lines at battle moments: moment name (one of VoiceRules.MOMENTS) -> sound key. A moment not listed stays quiet.
+@export var moment_voice_sounds: Dictionary = {}
 ## Sound keys played when this unit takes a hit it survives: a light one, and a heavy one (anything above
 ## the light feedback tier). Empty = no grunt.
 @export var hurt_sound: StringName

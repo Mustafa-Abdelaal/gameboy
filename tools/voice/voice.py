@@ -265,10 +265,23 @@ def do_mouth(h, _a):
     r = tool("measure", "sound.py", "mouth", "--step", str(STEP), "--smooth", str(SMOOTH), "--quiet", str(QUIET), "--files", *files, stdout=subprocess.PIPE, text=True)
     if r.returncode:
         stop("the mouth timings failed, see above")
-    path = os.path.join(REPO, "content", "audio", "mouth", h.id + ".tres")
+    path = mouth_path(h.id)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, "w", encoding="utf-8", newline="\n").write(mouth_tres(h, json.loads(r.stdout)))
+    kept = {f: c for f, c in mouth_rows(h.id).items() if os.path.exists(os.path.join(h.out, f + ".wav"))}     # files lines.md doesn't speak
+    open(path, "w", encoding="utf-8", newline="\n").write(mouth_tres(h, {**kept, **json.loads(r.stdout)}))
     print("WROTE %s (%d lines). New sounds need `tools/godot.sh import` before the game sees them." % (os.path.relpath(path, REPO), len(files)))
+
+
+def mouth_path(hero):
+    return os.path.join(REPO, "content", "audio", "mouth", hero + ".tres")
+
+
+def mouth_rows(hero):
+    """The lists a hero's mouth timings hold now."""
+    if not os.path.exists(mouth_path(hero)):
+        return {}
+    rows = re.findall(r'^"([^"]+)": PackedFloat32Array\(([^)]*)\)', open(mouth_path(hero), encoding="utf-8").read(), re.M)
+    return {f: [float(v) for v in c.split(",") if v.strip()] for f, c in rows}
 
 
 def mouth_tres(h, curves):

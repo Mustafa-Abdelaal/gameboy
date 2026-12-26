@@ -86,3 +86,12 @@ timelines = {
 }
 skirt_physics = ExtResource("cloth")
 ultimate_takeover = ExtResource("takeover")
+moment_voice_sounds = {
+&"battle_start": &"mydei_vo_battle_start",
+&"turn_start": &"mydei_vo_turn_start",
+&"ultimate_ready": &"mydei_vo_ultimate_ready",
+&"weakness_break": &"mydei_vo_weakness_break",
+&"revived": &"mydei_vo_revived",
+&"healed": &"mydei_vo_healed",
+&"battle_won": &"mydei_vo_battle_won"
+}

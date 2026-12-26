@@ -19,6 +19,8 @@
 [ext_resource type="AnimationLibrary" path="res://assets/characters/gintoki/gintoki_face.res" id="lib_gintoki"]
 [ext_resource type="Resource" path="res://content/audio/mouth/phainon.tres" id="mouth_phainon"]
 [ext_resource type="Resource" path="res://content/audio/mouth/gilgamesh.tres" id="mouth_gilgamesh"]
+[ext_resource type="Resource" path="res://content/audio/mouth/saber.tres" id="mouth_saber"]
+[ext_resource type="Resource" path="res://content/audio/mouth/archer.tres" id="mouth_archer"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/shirou/shirou_face.res" id="lib_shirou"]
 
 [sub_resource type="Resource" id="Gaze_welt"]
@@ -230,6 +232,16 @@ words = Dictionary[StringName, StringName]({
 })
 eyes_shut = Array[StringName]([&"hurt", &"hurt_heavy"])
 
+[sub_resource type="Resource" id="Mouth_saber"]
+script = ExtResource("mouth")
+open_shapes = Dictionary[StringName, float]({
+&"Mouth_A01": 0.7
+})
+mouth_prefix = "Mouth_"
+keep_expression = 0.3
+close_seconds = 0.08
+timings = ExtResource("mouth_saber")
+
 [sub_resource type="Resource" id="Resource_saber"]
 script = ExtResource("2")
 skin_id = &"saber_default"
@@ -313,6 +325,7 @@ words = Dictionary[StringName, StringName]({
 &"wink": &"half_smile"
 })
 eyes_shut = Array[StringName]([&"hurt", &"hurt_heavy"])
+mouth = SubResource("Mouth_saber")
 
 [sub_resource type="Resource" id="Mouth_phainon"]
 script = ExtResource("mouth")
@@ -743,6 +756,16 @@ words = Dictionary[StringName, StringName]({
 })
 eyes_shut = Array[StringName]([&"eyes_shut", &"hurt", &"hurt_heavy"])
 
+[sub_resource type="Resource" id="Mouth_archer"]
+script = ExtResource("mouth")
+open_shapes = Dictionary[StringName, float]({
+&"Mouth_A01": 0.7
+})
+mouth_prefix = "Mouth_"
+keep_expression = 0.3
+close_seconds = 0.08
+timings = ExtResource("mouth_archer")
+
 [sub_resource type="Resource" id="Resource_archer"]
 script = ExtResource("2")
 skin_id = &"archer_default"
@@ -826,6 +849,7 @@ words = Dictionary[StringName, StringName]({
 &"wink": &"half_smile"
 })
 eyes_shut = Array[StringName]([&"hurt", &"hurt_heavy"])
+mouth = SubResource("Mouth_archer")
 
 [sub_resource type="Resource" id="Mouth_gilgamesh"]
 script = ExtResource("mouth")

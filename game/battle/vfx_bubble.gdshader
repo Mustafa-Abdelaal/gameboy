@@ -5,6 +5,7 @@ render_mode unshaded, blend_add, cull_back, depth_draw_never;
 
 uniform vec4 color : source_color = vec4(0.5, 0.8, 1.0, 1.0);
 uniform float base_alpha = 0.2;
+uniform float rim_alpha = 0.8;
 uniform float flash = 0.0;
 uniform float hex_scale = 4.5;
 uniform float hex_alpha = 0.0;
@@ -41,5 +42,5 @@ void fragment() {
 	float wave = exp(-pow((h - wave_pos) * 7.0, 2.0));
 	float cells = (1.0 - smoothstep(0.0, 0.25, e)) * wave * hex_alpha * 1.4;
 	ALBEDO = color.rgb * (1.0 + rim * 0.6 + wave * 0.4);
-	ALPHA = clamp(base_alpha + rim * 0.8 + flash + lines + cells, 0.0, 1.0);
+	ALPHA = clamp(base_alpha + rim * rim_alpha + flash + lines + cells, 0.0, 1.0);
 }

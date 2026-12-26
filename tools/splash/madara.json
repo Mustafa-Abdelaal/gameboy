@@ -1,0 +1,50 @@
+{
+ "shots": [
+  {
+   "clip": "custom/Madara_Ultimate_TengaiShinsei",
+   "yaw": -18,
+   "pitch": -12,
+   "roll": -5,
+   "zoom": 0.7,
+   "size": 2048,
+   "key": [
+    "#fff0e0",
+    0.55,
+    -18,
+    20
+   ],
+   "fill": [
+    "#ff9a50",
+    0.2,
+    -5,
+    -60
+   ],
+   "ambient": 0.15,
+   "rim": [
+    "#ff7a20",
+    1.4,
+    -12,
+    148
+   ],
+   "t": 3.0,
+   "out": "/tmp/claude-1000/s/898378251367/scratchpad/madara_splash/full.png",
+   "bones": {
+    "Head": [
+     -6,
+     0,
+     0
+    ],
+    "RightUpperArm": [
+     -30,
+     0,
+     -20
+    ],
+    "RightLowerArm": [
+     -45,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

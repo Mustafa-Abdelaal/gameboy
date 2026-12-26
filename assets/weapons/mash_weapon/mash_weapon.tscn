@@ -2,9 +2,38 @@
 
 [ext_resource type="PackedScene" path="res://assets/weapons/mash_weapon/mash_weapon.glb" id="1_weapon"]
 
+[sub_resource type="StandardMaterial3D" id="grip_mat"]
+albedo_color = Color(0.16, 0.14, 0.18, 1)
+metallic = 0.3
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="grip_bar"]
+material = SubResource("grip_mat")
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.19
+
+[sub_resource type="CylinderMesh" id="grip_post"]
+material = SubResource("grip_mat")
+top_radius = 0.014
+bottom_radius = 0.02
+height = 0.07
+
 [node name="MashWeapon" type="Node3D"]
 
 [node name="Weapon" parent="." instance=ExtResource("1_weapon")]
 
 [node name="Muzzle" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+
+[node name="GripBar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.095, 0)
+mesh = SubResource("grip_bar")
+
+[node name="GripPostA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.062, 0.085)
+mesh = SubResource("grip_post")
+
+[node name="GripPostB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.062, -0.085)
+mesh = SubResource("grip_post")

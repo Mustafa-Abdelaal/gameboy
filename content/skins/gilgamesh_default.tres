@@ -55,3 +55,12 @@ move_voice_sounds = {
 hurt_sound = &"gilgamesh_vo_hurt"
 hurt_heavy_sound = &"gilgamesh_vo_hurt_heavy"
 defeat_sound = &"gilgamesh_vo_die"
+moment_voice_sounds = {
+&"battle_start": &"gilgamesh_vo_battle_start",
+&"turn_start": &"gilgamesh_vo_turn_start",
+&"ultimate_ready": &"gilgamesh_vo_ultimate_ready",
+&"weakness_break": &"gilgamesh_vo_weakness_break",
+&"revived": &"gilgamesh_vo_revived",
+&"healed": &"gilgamesh_vo_healed",
+&"battle_won": &"gilgamesh_vo_battle_won"
+}
