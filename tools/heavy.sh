@@ -46,6 +46,7 @@ CHECK_MB=1500  # a --headless check or test file, measured 1.3 GB
 BATTLE_TEST_MB=6000   # tests/integration/test_battle_scene.gd alone, measured up to 5883 MB on 25 Dec 2026
 REGISTRY_TEST_MB=7000   # tests/integration/test_content_registry.gd alone, measured up to 6860 MB on 25 Dec 2026
 wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_MB -v all=$REGISTRY_TEST_MB -v small=$CHECK_MB '$2 ~ /^Godot_v4/ && /linux/ {g=(/test_battle_scene/ ? big : /test_content_registry/ ? all : / --headless/ ? small : full)-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
+films_running() { ps -eo comm,args | awk '$1 ~ /^Godot_v4/ && /linux/ && !/ --headless/ {n++} END {print n+0}'; }
 wsl_free() { echo $(( $(free -m | awk '/^Mem:/{print $7}') - $(wsl_growing) )); }   # may go below zero
 win_free() { powershell.exe -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" 2>/dev/null </dev/null | tr -dc '0-9'; }
 if [ $plan = 1 ]; then echo "pool=$pool needs=${mb}+1000 MB alone_in_folder=$alone full_test_run=$full; free now (minus what running Godots still grow): WSL $(wsl_free) MB, Windows $(win_free) MB"; exit 0; fi
@@ -93,7 +94,11 @@ older_waits() {   # prints the process number of an older job that is owed the m
     [ "$p" = $$ ] && return
     kill -0 "$p" 2>/dev/null || { rm -f "$needs/$t"; continue; }
     s=$((10#$s)); [ "$s" -ge "$since" ] && return
-    [ $(($(date +%s) - s)) -ge "$FAIR" ] && [ $((n + 1000)) -le "$total" ] && { echo "$p"; return; }
+    [ $(($(date +%s) - s)) -ge "$FAIR" ] || continue
+    [ $((n + 1000)) -le "$total" ] || continue
+    # A small job may still slip in beside a running film when the older job would fit all the same once that film ends.
+    [ $(($(wsl_free) + $(films_running) * FULL_MB - ${linux_mb:-$mb})) -ge $((n + 1000)) ] && continue
+    echo "$p"; return
   done
 }
 why=""; take_folder
