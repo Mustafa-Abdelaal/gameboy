@@ -657,6 +657,11 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			for body in _bodies(cue, ev, idx, actor, target):
 				if not _hurried() and not body.play_blades(cue.name, seconds(cue.frames, _tl.fps) if cue.frames > 0 else 0.0):
 					_warn_once("blade %s" % body.holder_id(), "blade cue: %s has no weapon to make for '%s', skipped. Its skin names the pair in traced_pair" % [body.holder_id(), cue.name])
+		&"steer":
+			for body in _bodies(cue, ev, idx, actor, target):
+				var steering := SteerPath.parse(cue.path)
+				if not _hurried() and steering.problems.is_empty() and not body.steer_weapon(steering, _tl.fps):
+					_warn_once("steer %s" % body.holder_id(), "steer cue: %s has no big weapon to steer, skipped. Its skin needs a weapon and weapon_holds" % body.holder_id())
 		&"jolt":
 			_jolt_arena(cue, idx)  # not awaited: the timeline goes on beside it
 		&"face":

@@ -237,6 +237,15 @@ class Wire(unittest.TestCase):
         self.assertIsNone(wm.blades_of(["0>30", "coat", "blown back"], 90))
         self.assertIsNone(wm.blades_of(["0>30", "blades", "swing"], 90))
 
+    def test_d_rows_steer_the_big_weapon(self):
+        rows = [["-48>-26", "shield", "coil"], ["-98>-90", "coat", "blown back"], ["-6>0", "shield", "bash in"], ["12>18", "shield", "free"]]
+        told, begin, lines = wm.steering(rows, ["coil", "bash"])
+        self.assertEqual((told, begin), ({0: "", 2: "", 3: ""}, -48))
+        self.assertEqual(lines, ["11 coil", "21 coil linear", "24 bash in", "30 bash linear", "33 free"])    # it stays until the next row
+        self.assertIn("not a hold", wm.steering([["0>8", "shield", "cole"], ["8>9", "shield", "free"]], ["coil"])[0][0])
+        self.assertIn("free", wm.steering(rows[:1], ["coil"])[0][0])    # nobody may end with a steered weapon
+        self.assertEqual(wm.steering([["0>8", "coat", "blown"]], ["coil"]), ({}, 0, []))
+
     def test_a_freeze_without_a_number_is_no_freeze(self):
         text = self.wire(BASIC)
         self.assertNotIn("impact at", text)

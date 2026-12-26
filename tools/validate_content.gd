@@ -157,6 +157,27 @@ static func _skin_owners(registry: ContentRegistry) -> Dictionary:
 	return out
 
 
+## The holds of a big weapon, and every `steer` cue of the skin's timelines that asks for one the skin does not have.
+static func _steer_problems(skin: SkinData) -> Array[String]:
+	var out: Array[String] = []
+	if skin.weapon_holds != null:
+		for p in skin.weapon_holds.validate():
+			out.append("skin %s: %s" % [skin.id, p])
+		if skin.weapon_scene == null:
+			out.append("skin %s: weapon_holds is set but the skin has no weapon in the right hand" % skin.id)
+	for timeline in skin.timelines.values() + skin.repeat_timelines.values():
+		for cue: TimelineCue in (timeline as MoveTimeline).cues if timeline is MoveTimeline else []:
+			if cue == null or cue.kind != &"steer":
+				continue
+			var where := "skin %s: timeline %s, steer cue at frame %d" % [skin.id, timeline.id, cue.frame]
+			if skin.weapon_holds == null:
+				out.append("%s: the skin has no weapon_holds" % where)
+				continue
+			for p in skin.weapon_holds.missing(SteerPath.parse(cue.path)):
+				out.append("%s: %s" % [where, p])
+	return out
+
+
 func _look_problems(registry: ContentRegistry) -> Array[String]:
 	var out: Array[String] = skin_cue_problems(registry.all_of(&"SkinData"), registry.all_of(&"FaceExpressions"), _skin_owners(registry))
 	for res in registry.all_of(&"SkinData"):
@@ -177,6 +198,7 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 					out.append("skin %s: the traced weapon %s has no Marker3D named Muzzle" % [skin.id, scene.resource_path])
 				if weapon != null:
 					weapon.free()
+		out.append_array(_steer_problems(skin))
 		if weapons > 0 and muzzles == 0:
 			out.append("skin %s: no held weapon has a Marker3D named Muzzle" % skin.id)
 		if not skin.weapon_shown_in.is_empty() and weapons == 0:

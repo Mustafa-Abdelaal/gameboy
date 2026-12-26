@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="WeaponHolds" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/weapon_holds.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/weapon_hold.gd" id="hold"]
+
+[sub_resource type="Resource" id="carry"]
+script = ExtResource("hold")
+place = Vector3(0.3, -0.24, -0.34)
+yaw = 110.0
+tilt = 4.0
+roll = 162.0
+
+[sub_resource type="Resource" id="coil"]
+script = ExtResource("hold")
+place = Vector3(0.26, -0.2, -0.36)
+yaw = 135.0
+tilt = 6.0
+roll = 162.0
+
+[sub_resource type="Resource" id="swing"]
+script = ExtResource("hold")
+place = Vector3(0.36, -0.18, 0.06)
+yaw = 75.0
+roll = 172.0
+
+[sub_resource type="Resource" id="bash"]
+script = ExtResource("hold")
+place = Vector3(0.08, -0.1, 0.42)
+tilt = -6.0
+roll = 180.0
+
+[sub_resource type="Resource" id="wheel_back"]
+script = ExtResource("hold")
+place = Vector3(0.32, -0.1, -0.26)
+yaw = 115.0
+tilt = 6.0
+roll = 195.0
+
+[sub_resource type="Resource" id="wheel_swing"]
+script = ExtResource("hold")
+place = Vector3(0.36, -0.12, 0.1)
+yaw = 70.0
+roll = 110.0
+
+[sub_resource type="Resource" id="wheel_hit"]
+script = ExtResource("hold")
+place = Vector3(0.06, -0.1, 0.42)
+roll = 20.0
+
+[sub_resource type="Resource" id="low"]
+script = ExtResource("hold")
+place = Vector3(0.1, -0.42, 0.44)
+tilt = 14.0
+roll = 90.0
+
+[sub_resource type="Resource" id="rise"]
+script = ExtResource("hold")
+place = Vector3(0.08, 0.12, 0.4)
+tilt = 24.0
+roll = 90.0
+
+[sub_resource type="Resource" id="overhead"]
+script = ExtResource("hold")
+place = Vector3(0.05, 0.4, 0.18)
+tilt = 25.0
+left_hand = true
+left_at = Vector2(-0.2, 0.05)
+
+[sub_resource type="Resource" id="planted"]
+script = ExtResource("hold")
+place = Vector3(0.08, 0.0, 0.62)
+stands = true
+left_hand = true
+left_at = Vector2(-0.2, 0.25)
+
+[resource]
+script = ExtResource("script")
+holds = Dictionary[StringName, ExtResource("hold")]({
+&"carry": SubResource("carry"),
+&"coil": SubResource("coil"),
+&"swing": SubResource("swing"),
+&"bash": SubResource("bash"),
+&"wheel_back": SubResource("wheel_back"),
+&"wheel_swing": SubResource("wheel_swing"),
+&"wheel_hit": SubResource("wheel_hit"),
+&"low": SubResource("low"),
+&"rise": SubResource("rise"),
+&"overhead": SubResource("overhead"),
+&"planted": SubResource("planted")
+})
+face = Vector3(0, 1, 0)
+long_end = Vector3(-1, 0, 0)
+grip = Vector3(0, -0.095, 0)
+grip_along = Vector3(0, 0, 1)
+elbow = Vector3(0.5, -0.85, 0.0)
+reach = 0.97
+wrist_bend_max = 70.0
+forearm_share = 0.5
+palm = Vector2(0.08, 0.03)
+leave_seconds = 0.2

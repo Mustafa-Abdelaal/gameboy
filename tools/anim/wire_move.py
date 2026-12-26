@@ -57,6 +57,9 @@ GUSTS = ((r"pushed back|blown|blast|gust|pressed", "away", 1.0, 12), (r"swing|se
 WORN = ((r"\bsoot|\bsooty|\bsmudge", "soot"), (r"\bcrooked|\baskew", "crooked_hat"))
 # Words of a D row whose part is "blades", "left blade" or "right blade" -> the traced weapons of the hero (TimelineCue.BLADE_VERBS)
 BLADES = ((r"\bshatter|\bbreak", "shatter"), (r"\btrace|\btracing|\bappear", "trace"))
+# A D row with one of these parts steers the big weapon in the right hand (SteerPath): "-48>-26 | shield | coil in_out"
+STEERED = re.compile(r"\s*(?:shield|weapon)\s*$", re.I)
+STEER_EASES = ("linear", "in", "out", "in_out", "cut")
 WORN_IN, WORN_OUT = 2, 12    # timeline frames it takes to come, and at most to go
 LIGHT_IN = 2        # frames a light or a dimming takes to come (stage_cues.tres fade_min_frames)
 
@@ -199,6 +202,35 @@ def blades_of(row, most):
         return None
     a, b = span(row)
     return verb + ("_" + part[1].lower() if part[1] else ""), max(min(half(b) - half(a), most), 1)
+
+
+def holds_of(cid):
+    """The holds the hero's big weapon has (WeaponHolds): [name], none when she has no such file."""
+    path = "content/presentation/weapon_holds/%s.tres" % cid
+    found = re.search(r"^holds = .*?\{(.*?)^\}", read(path), re.M | re.S) if exists(path) else None
+    return re.findall(r'^&"(\w+)":', found[1], re.M) if found else []
+
+
+def steering(rows, known):
+    """The D rows whose part is "shield" or "weapon": over the frames of a row it moves into the hold the row names and
+    stays there until the next one. -> ({row index: problem or ""}, first form frame, cue lines)"""
+    mine = sorted((span(r)[0], span(r)[1], i, r[2].split()) for i, r in enumerate(rows) if STEERED.match(r[1]))
+    told, lines, begin, hold = {}, [], mine[0][0] if mine else 0, "free"
+    last = 0
+    for a, b, i, words in mine:
+        if words[0] not in known + ["free"] or len(words) > 2 or words[1:] and words[1] not in STEER_EASES:
+            told[i] = "'%s' is not a hold of this hero (%s, free), with one of %s behind it if you like" % (" ".join(words), ", ".join(known) or "none", ", ".join(STEER_EASES))
+            continue
+        start, end = half(a - begin), half(b - begin)
+        if start > last:
+            lines.append("%d %s linear" % (start, hold))    # it stays where it is until this row
+        last = max(end, start + 1, last + 1)
+        hold = words[0]
+        lines.append("%d %s" % (last, " ".join(words)))
+        told[i] = ""
+    if lines and hold != "free":
+        told[mine[-1][2]] = "the last row must give the weapon back to the hand: free"
+    return told, begin, lines
 
 
 def surroundings(row, palettes, after, clock=None, drawn=0):
@@ -645,8 +677,15 @@ def build(cid, moment, head, rows, old_text):
             table.add("T", i, WRITTEN, "timeline: %s, speed %s for %d frames" % (cue(at(a), "speed", 0, amount=float(speed[0]), frames=frames), speed[0], frames))
         else:
             table.add("T", i, NOT_YET, "speed '%s' for %d frames: not a number inside the limits of body_cues.tres" % (r[1], frames))
+    steered, steer_from, steer_lines = steering(rows["D"], holds_of(cid))
+    if steer_lines and not any(steered.values()):
+        steer_at = clock.at_body(steer_from)
+        cue(steer_at, "steer", 0, who=1, path=steer_lines)
     for i, r in enumerate(rows["D"]):
         a, b = span(r)
+        if i in steered:
+            table.add("D", i, NOT_YET if any(steered.values()) else WRITTEN, steered[i] or ("another row of the weapon is wrong" if any(steered.values()) else "timeline: steer at %d, %s" % (steer_at, r[2])))
+            continue
         worn = worn_by(r)
         if worn:
             table.add("D", i, WRITTEN, "timeline: %s, %s (%s)" % (cue(at(a), "wear", 0 if a < clock.first else 3, name=worn[0], path=worn[1], who=1), worn[0], ", ".join(worn[1])))

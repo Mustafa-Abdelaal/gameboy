@@ -142,8 +142,8 @@ func _validate_bodies(out: PackedStringArray) -> void:
 		var where := "cue %s at frame %d" % [cue.kind, cue.frame]
 		if cue.who != TimelineCue.Who.TARGET and not TimelineCue.BODY_KINDS.has(cue.kind):
 			out.append("%s: 'who' belongs to %s cues" % [where, ", ".join(TimelineCue.BODY_KINDS)])
-		if not cue.path.is_empty() and not cue.kind in [&"path", &"prop", &"camera_move", &"light", &"dim", &"set", &"wear"]:
-			out.append("%s: a path belongs to path, prop, camera_move, light, dim, set and wear cues" % where)
+		if not cue.path.is_empty() and not cue.kind in [&"path", &"prop", &"camera_move", &"light", &"dim", &"set", &"wear", &"steer"]:
+			out.append("%s: a path belongs to path, prop, camera_move, light, dim, set, wear and steer cues" % where)
 		if cue.frames != 0 and not cue.kind in TimelineCue.LASTING_KINDS:
 			out.append("%s: 'frames' belongs to %s cues" % [where, ", ".join(TimelineCue.LASTING_KINDS)])
 		if cue.frames < 0:
@@ -214,6 +214,11 @@ func _validate_bodies(out: PackedStringArray) -> void:
 					out.append("%s: unknown thing to do with a blade '%s' (known: %s)" % [where, cue.name, ", ".join(TimelineCue.BLADE_VERBS)])
 				if cue.who != TimelineCue.Who.ACTOR:
 					out.append("%s: only the attacker makes and breaks its own blades (who = ACTOR)" % where)
+			&"steer":
+				for problem in SteerPath.parse(cue.path).problems:
+					out.append("%s: %s" % [where, problem])
+				if cue.who != TimelineCue.Who.ACTOR:
+					out.append("%s: only the attacker steers its own weapon (who = ACTOR)" % where)
 			&"look":
 				if cue.frames <= 0:
 					out.append("%s needs 'frames' above 0: how long the head stays turned" % where)

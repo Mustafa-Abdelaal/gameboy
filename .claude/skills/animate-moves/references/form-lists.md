@@ -127,6 +127,7 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
 | `D` | part `soot` | comic smudges on her face, gone at the row's last frame |
 | `D` | part `blades`, `left blade` or `right blade`: "traced" | lines of light draw the hero's blades in the hands, then they fill in, over the length of the row; they fade when the move ends. Skins with a `traced_pair` only (Shirou, Archer) |
 | `D` | the same parts: "shatters", "breaks" | the blade bursts into shards that turn to light; trace it again for a new one |
+| `D` | part `shield` (or `weapon`): a hold and, if you like, an ease: "bash in" | a big weapon is steered by itself: over the frames of the row it moves into that hold and stays there until the next `shield` row, whatever the clip does with the hand; the right arm follows the grip. The last row must be "free", which gives it back to the hand. The holds are in `content/presentation/weapon_holds/<hero>.tres` (place, which way its face looks, left hand on it, standing on the floor); eases: in_out (none written), in, out, linear, cut. Skins with `weapon_holds` only (Mash) |
 | `D` | part `hat`, "crooked" | her hat sits askew, straight again at the row's last frame |
 | `W` | `jolt` ("strong", "weak") | the arena itself jumps, twice, and rolls out; its lamps swing |
 | `N` | a frame, a sound of audio.tres, what it is | a spoken line or a sound on its own frame, for example frame -30, `alice_vo_heavy_oh`, "...Oh." (the names: `voice-lines` skill) |

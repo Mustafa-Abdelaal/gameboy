@@ -47,6 +47,9 @@ extends Resource
 @export var offhand_weapon_rotation_degrees: Vector3 = Vector3.ZERO
 ## The two weapons this body makes out of magic with a `blade` cue ("Trace On"). They are not in the hands before it.
 @export var traced_pair: TracedPair
+## How the big weapon in the right hand is steered by itself during a move (`steer` cues): a shield, a coffin. Empty = it hangs
+## in the hand as the clip turns it.
+@export var weapon_holds: WeaponHolds
 ## Move kinds during whose clip the skin's own weapons (both hands) are shown; hidden at every other
 ## moment (idle, other moves, hit, defeat). Empty = always shown.
 @export var weapon_shown_in: Array[MoveData.Kind] = []

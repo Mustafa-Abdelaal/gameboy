@@ -56,6 +56,7 @@ var _wobble: Tween
 var _smooth: MotionSmoothing  # blend times, interpolation, easing, hit-stop (content/animation_map/motion_smoothing.tres)
 var _inertia: PoseInertializer  # the clip switch fade (bone helper), or null when off or no skeleton
 var _traced: TracedWeapons  # weapons made by magic, made by the first blade cue
+var _steer: WeaponSteer  # holds a big weapon where the move wants it (bone helper), made by the first steer cue
 var _worn_look: WornLook  # soot, a crooked hat (bone helper), made by the first wear cue
 var _head_look: HeadLook  # turns the head to the other fighter (bone helper), or null without a head bone
 var _eye_point: Variant = null  # where the last look_toward() pointed, for the eyes
@@ -115,8 +116,8 @@ const SMOOTHING_PATH := "res://content/animation_map/motion_smoothing.tres"
 const HEAD_LOOK_PATH := "res://content/presentation/head_look.tres"
 ## Bone helpers (skeleton modifiers) run in child order under the skeleton. Every helper goes
 ## through `_add_bone_helper()`, which keeps this order: the clip switch fade (inertialization), look-at, eyes, squash,
-## worn things, closed hands, and the cloth springs last (so cloth reacts to the final body pose).
-const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"eyes", &"squash", &"worn", &"grip", &"cloth"]
+## worn things, a steered weapon, closed hands, and the cloth springs last (so cloth reacts to the final body pose).
+const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"eyes", &"squash", &"worn", &"steer", &"grip", &"cloth"]
 const BONE_HELPER_META := &"bone_helper"
 ## A hit-stop count at or below this many seconds is done (float rounding, not a feel number).
 const FREEZE_DONE_SECONDS := 0.000001  # tune-ok
@@ -422,6 +423,26 @@ func wear(look: StringName, times: Vector3) -> bool:
 	if not _worn_look.can_wear(look):
 		return false
 	_worn_look.wear(look, times)
+	return true
+
+
+## A `steer` cue: the big weapon in the right hand goes where `path` says, on this fighter's own clock (WeaponSteer).
+## False when this body has no weapon to steer, or its skin no holds.
+func steer_weapon(path: SteerPath, fps: float) -> bool:
+	if _defeated or (_run_weapon_holder != null and is_instance_valid(_run_weapon_holder)):
+		return true  # a weapon of the run is in the hand instead
+	if _skin == null or _skin.weapon_holds == null or _skeleton == null or not is_instance_valid(_own_right_holder):
+		return false
+	if _steer == null:
+		var steer := WeaponSteer.new()
+		steer.name = "WeaponSteer"
+		_add_bone_helper(_skeleton, steer, &"steer")
+		var hand := _skeleton.find_bone((_own_right_holder as BoneAttachment3D).bone_name)
+		if not steer.take(_skin.weapon_holds, _own_right_holder.get_child(0) as Node3D, hand):
+			steer.queue_free()
+			return false
+		_steer = steer
+	_steer.steer(path, fps, home_position.y)
 	return true
 
 
@@ -1682,6 +1703,8 @@ func end_body_cues() -> void:
 		_head_look.release()
 	if _worn_look != null:
 		_worn_look.leave(_config.body_cues.worn_leave_seconds)
+	if _steer != null:
+		_steer.leave()
 	if _traced != null:
 		_traced.leave()
 	_end_gusts()
@@ -1774,6 +1797,8 @@ func place(at: Vector3, look_target: Vector3) -> void:
 		_head_look.reset()
 	if _worn_look != null:
 		_worn_look.reset()
+	if _steer != null:
+		_steer.reset()
 	if _traced != null:
 		_traced.reset()
 		_make_room_for_traced()
