@@ -48,8 +48,8 @@ move_voice_sounds = {
 &"mash_assist": &"mash_vo_assist"
 }
 weapon_scene = ExtResource("w_weapon")
-weapon_offset = Vector3(0.1829, 0.2947, -0.0869)
-weapon_rotation_degrees = Vector3(-28.29, 161.258, 80.803)
+weapon_offset = Vector3(-0.0122, 0.0898, -0.0596)
+weapon_rotation_degrees = Vector3(-19.257, 90, -67.166)
 toon_preset = ExtResource("style_toon")
 ultimate_takeover = ExtResource("ult_takeover")
 move_effect_styles = {
