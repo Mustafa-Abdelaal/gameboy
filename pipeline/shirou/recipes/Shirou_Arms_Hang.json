@@ -1,0 +1,13 @@
+{"name": "Shirou_Arms_Hang",
+ "about": "Both arms hang at his sides and the fists close. Only for arms in a join file.",
+ "length": 0.5, "loop": false, "hold_end": true, "interp": "eased", "base": "stance_relaxed",
+ "keys": {
+  "R_UpperArm": [[0, -4, 0, 54], [0.5, -4, 0, 52, "inout"]],
+  "R_LowerArm": [[0, -14, 0, 0], [0.5, -14, 0, 0, "inout"]],
+  "R_Hand": [[0, 0, 0, 0], [0.5, 0, 0, 0, "inout"]],
+  "R_hand_shape": [[0, "relaxed"], [0.5, "fist"]],
+  "L_UpperArm": [[0, -4, 0, -54], [0.5, -4, 0, -52, "inout"]],
+  "L_LowerArm": [[0, -14, 0, 0], [0.5, -14, 0, 0, "inout"]],
+  "L_Hand": [[0, 0, 0, 0], [0.5, 0, 0, 0, "inout"]],
+  "L_hand_shape": [[0, "relaxed"], [0.5, "fist"]]
+ }}

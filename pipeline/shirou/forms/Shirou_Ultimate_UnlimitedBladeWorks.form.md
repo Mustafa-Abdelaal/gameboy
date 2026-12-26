@@ -39,21 +39,21 @@ MUST_NOT: standing still with one arm out like Archer; flying swords; many cuts;
 WEAPON: traced_pair: white blade in the right hand, black blade in the left hand
 COLOUR: gold and violet dawn, orange ring of fire, cold blue-white blades
 S | -336>-276 | cut | FACE@160 | still | 0 | middle | not seen | his eyes are shut, he speaks; then they open and look straight at the enemies
-S | -276>-198 | cut | SET:wide | travel, stand=24 | 0 | left | right | from behind him: a ring of fire runs outward over the ground, a white glare, and the plain full of swords stands there under turning gears
+S | -276>-198 | cut | SET:wide | travel, stand=24 | 0 | middle | middle | from behind him: a ring of fire runs outward over the ground, a white glare, and the plain full of swords stands there under turning gears
 S | -198>-150 | cut | SET:hero | travel | 0 | middle | not seen | from low in front: he stands among the swords, both arms go out, and blue lines draw the twin blades in his hands
-S | -150>-90 | cut | LOW_BEHIND@30 | still, follow | 0 | left | right | low behind him: he runs between the swords straight at the enemies
+S | -150>-90 | cut | LOW_BEHIND@41 | still, follow | 0 | left | middle | low behind him: he runs between the swords straight at the enemies
 S | -90>-48 | cut | T_HALF@30 | still | 0 | not seen | middle | the enemy raises its guard, too late
-S | -48>54 | cut | T_WIDE@60 | still | 0 | left | middle | slow: his last step, both blades over his head; the blow; light flies out behind the enemies
+S | -48>54 | cut | T_WIDE@60 | still | 0 | left | right | slow: his last step, both blades over his head; the blow; light flies out behind the enemies
 S | 54>108 | cut | FACE@150 | still | 0 | middle | not seen | he breathes hard, jaw set; behind him the dawn burns away
 S | 108>132 | runs on | game idle | - | 0 | left | right | the normal view
 A | -336>-276 | ready | none | none | upright | none | planted | ease | stands with feet apart, both arms hang at his sides, hands empty |
 A | -276>-198 | hold | none | none | upright | none | planted | drift | stands like a post while the fire runs outward, both arms at his sides, fists closing | Shared_mydei_idle 0.00-1.20
 A | -198>-150 | cast | both_hands | up | upright | none | planted | ease | spreads his arms wide, fists closing, and the twin blades draw themselves in them | recipe
 A | -150>-76 | run | body | forward | bent | deep | run | even | runs as hard as he can, both blades trailing behind his hips | Shared_hsr_male_FastRun
-A | -76>-36 | gather | both_hands | up | bent | slight | step_L | build | plants the front foot, both hands above his head with the two blades side by side | recipe
-A | -36>-6 | wait | both_hands | none | bent | slight | planted | drift | both hands above his head, blades high, his whole body stretched like a bow | recipe
-A | -6>2 | strike | both_hands | down_forward | deep | deep | step_R | burst | slams both blades down together through the enemy | recipe
-A | 2>50 | hold | both_hands | none | deep | deep | planted | drift | stays down where the blow ended, both blades low in front of him | recipe
+A | -76>-36 | gather | both_hands | up | bent | slight | step_L | build | plants the front foot, both hands above his head with the two blades side by side | saber/Ani_Skill03 0.60-1.18
+A | -36>-6 | wait | both_hands | none | bent | slight | planted | drift | both hands above his head, blades high, his whole body stretched like a bow | saber/Ani_Skill03 1.18-1.30
+A | -6>2 | strike | both_hands | down_forward | deep | deep | step_R | burst | slams both blades down together through the enemy | saber/Ani_Skill03 1.32-1.88
+A | 2>50 | hold | both_hands | none | deep | deep | planted | drift | stays down where the blow ended, both blades low in front of him | saber/Ani_Skill03 1.95-2.30
 A | 50>54 | vanish | body | back | upright | none | hidden | even | not seen |
 A | 54>108 | settle | none | none | bent | slight | planted | ease | stands in his place, both arms sink, shoulders heave, breathing hard |
 A | 108>132 | ready | none | none | upright | none | planted | ease | stands as at the start, both hands empty at his sides |
