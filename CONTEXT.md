@@ -104,6 +104,10 @@ A timed effect on one character in a battle. A good one is a buff, a bad one a d
 **Tag**: a label on a hero (servant, magician, ...) for later team bonuses in a run. The battle ignores it.
 _Avoid_: effect (an effect is one part of a move, see ADR 0002), aura
 
+**Changed state**:
+A hero's second set of moves, switched on by a transform for the rest of the battle (Shirou's Trace On).
+A **locked** slot is one that has no move until then.
+
 **Shield**:
 A status that holds a pool of absorb points. Damage that gets past defense and the flat damage cut eats the shield before it touches HP.
 

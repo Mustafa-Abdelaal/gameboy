@@ -47,6 +47,8 @@ var crit_chance: float = -1.0
 var crit_damage: float = -1.0
 ## Lower acts sooner. Managed by BattleSim.
 var action_value: float
+## Heroes: true after a TransformEffect, until the battle ends. Change it only through transform().
+var transformed := false
 ## True while the unit stands in the back row. Managed by BattleSim.
 var in_back_row := false
 ## True for a character standing in the support zone (never takes turns, never targeted).
@@ -176,6 +178,25 @@ func move_of_kind(kind: MoveData.Kind) -> MoveData:
 		if m.kind == kind:
 			return m
 	return null
+
+
+## True when a hero has no move in this slot yet: it is locked until the hero changes.
+func is_locked(kind: MoveData.Kind) -> bool:
+	return data is CharacterData and move_of_kind(kind) == null
+
+
+## Switches a hero to its changed moves; moves from elsewhere (a weapon's signature) stay. False when it
+## already happened or the unit is not a hero.
+func transform() -> bool:
+	var hero := data as CharacterData
+	if transformed or hero == null:
+		return false
+	transformed = true
+	var own := hero.all_moves()
+	var extra := moves.filter(func(m: MoveData) -> bool: return not own.has(m))
+	moves = hero.changed_moves()
+	moves.append_array(extra)
+	return true
 
 
 ## The moves a front-row hero or an enemy uses on a turn (not the ultimate or the assist).

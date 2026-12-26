@@ -937,16 +937,27 @@ static func _check_character(c: CharacterData, problems: PackedStringArray, chec
 	if c.poise < 0:
 		problems.append("%s: poise must not be negative" % _label(c))
 	var slots := {"basic": c.basic, "light": c.light, "heavy": c.heavy, "ultimate": c.ultimate}
+	var changed := {"basic": c.changed_basic, "light": c.changed_light, "heavy": c.changed_heavy, "ultimate": c.changed_ultimate}
 	var kinds := {"basic": MoveData.Kind.BASIC, "light": MoveData.Kind.LIGHT, "heavy": MoveData.Kind.HEAVY, "ultimate": MoveData.Kind.ULTIMATE}
+	var transforms := slots.values().any(func(m: MoveData) -> bool:
+		return m != null and m.effects.any(func(e: EffectData) -> bool: return e is TransformEffect))
+	var has_changed := changed.values().any(func(m: MoveData) -> bool: return m != null)
+	if transforms != has_changed:
+		problems.append("%s: changed_ moves and a move with a TransformEffect (in basic to ultimate) need each other" % _label(c))
 	for slot_name in slots:
-		var s: MoveData = slots[slot_name]
-		if s == null:
+		# An empty slot is only allowed as locked: the hero can change, and has the move afterwards.
+		if slots[slot_name] == null and not (transforms and changed[slot_name] != null):
 			problems.append("%s: missing %s move" % [_label(c), slot_name])
-			continue
-		_check_move(s, problems, checked)
-		if s.kind != kinds[slot_name]:
-			problems.append("%s: %s slot holds '%s', whose kind is %s, not %s" % [_label(c), slot_name, s.id,
-					MoveData.Kind.keys()[s.kind], MoveData.Kind.keys()[kinds[slot_name]]])
+		for pair: Array in [[slot_name, slots[slot_name]], ["changed_" + slot_name, changed[slot_name]]]:
+			var s: MoveData = pair[1]
+			if s == null:
+				continue
+			_check_move(s, problems, checked)
+			if s.kind != kinds[slot_name]:
+				problems.append("%s: %s slot holds '%s', whose kind is %s, not %s" % [_label(c), pair[0], s.id,
+						MoveData.Kind.keys()[s.kind], MoveData.Kind.keys()[kinds[slot_name]]])
+	if transforms and not [c.basic, c.light, c.heavy].any(func(m: MoveData) -> bool: return m != null and m.skill_point_change >= 0):
+		problems.append("%s: needs a turn move that spends no skill points before the change" % _label(c))
 	if c.assist != null:
 		_check_move(c.assist, problems, checked)
 		if c.assist.kind != MoveData.Kind.ASSIST:
@@ -962,12 +973,14 @@ static func _check_character(c: CharacterData, problems: PackedStringArray, chec
 				warnings.append("%s: assist is far stronger than its Light move (guideline)" % _label(c))
 	if c.support_skill != null:
 		_check_support_skill(c, problems, checked)
-	if c.basic != null and c.basic.skill_point_change < 0:
-		problems.append("%s: basic must not spend skill points (skill_point_change < 0), a basic must always be usable" % _label(c))
-	if c.ultimate != null and c.ultimate.energy_cost <= 0:
-		problems.append("%s: ultimate energy_cost must be above 0" % _label(c))
-	if c.ultimate != null and c.ultimate.energy_cost > c.max_energy:
-		problems.append("%s: ultimate costs more energy than max_energy, it can never be used" % _label(c))
+	for basic: MoveData in [c.basic, c.changed_basic]:
+		if basic != null and basic.skill_point_change < 0:
+			problems.append("%s: basic must not spend skill points (skill_point_change < 0), a basic must always be usable" % _label(c))
+	for ultimate: MoveData in [c.ultimate, c.changed_ultimate]:
+		if ultimate != null and ultimate.energy_cost <= 0:
+			problems.append("%s: ultimate energy_cost must be above 0" % _label(c))
+		if ultimate != null and ultimate.energy_cost > c.max_energy:
+			problems.append("%s: ultimate costs more energy than max_energy, it can never be used" % _label(c))
 	if not c.weapon_class.is_empty() and not WeaponData.CLASSES.has(c.weapon_class):
 		problems.append("%s: weapon_class '%s' is not one of %s" % [_label(c), c.weapon_class, WeaponData.CLASSES])
 	if c.crit_chance > 1:

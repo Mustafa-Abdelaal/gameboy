@@ -54,6 +54,7 @@ extends RefCounted
 ## LAYER_LOST            target = enemy, amount = layers left, value = its most layers. Right after the DAMAGE_DEALT of the hit
 ## LAYERS_BROKEN         target = enemy. Right after the LAYER_LOST of the last layer; its next turn is pushed back
 ## LAYERS_REFILLED       target = enemy, amount = layers it has again. Right after the TURN_STARTED of its delayed turn
+## TRANSFORMED           source and target = the hero that changed to its changed moves, move = the move that did it
 ## TURN_SKIPPED has amount 1 when the unit was stunned, else 0.
 ## A telegraphed attack that fires is a normal ACTION_USED (source = boss) with the usual damage events;
 ## one that finds no target (marked hero swapped out) is a TURN_SKIPPED.
@@ -87,6 +88,7 @@ enum Type {
 	LAYER_LOST,
 	LAYERS_BROKEN,
 	LAYERS_REFILLED,
+	TRANSFORMED,
 }
 
 var type: Type

@@ -231,6 +231,15 @@ func change_energy(unit: Combatant, delta: int) -> void:
 
 
 ## Gives the squad skill points (SkillPointsEffect).
+func transform(unit: Combatant) -> void:
+	if unit.transform():
+		var ev := BattleEvent.new(BattleEvent.Type.TRANSFORMED)
+		ev.source = unit
+		ev.target = unit
+		ev.move = move
+		events.append(ev)
+
+
 func give_skill_points(amount: int) -> void:
 	if skill_points_giver.is_valid():
 		skill_points_giver.call(amount)
