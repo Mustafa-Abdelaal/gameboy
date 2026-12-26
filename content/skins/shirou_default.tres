@@ -7,6 +7,8 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/shirou_basic.tres" id="tl_basic"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/shirou_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/shirou_heavy.tres" id="tl_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/shirou_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Resource" path="res://content/presentation/shirou_ultimate_takeover.tres" id="ult_takeover"]
 
 [resource]
 script = ExtResource("script")
@@ -22,7 +24,7 @@ move_anims = {
 &"shirou_basic": [&"custom/Shirou_Basic_TraceOn"],
 &"shirou_light": [&"custom/Shirou_Light_TraceAgain"],
 &"shirou_heavy": [&"custom/Shirou_Heavy_UnbendingStrike"],
-&"shirou_ultimate": [&"imported/Shared_mydei_ultimate"]
+&"shirou_ultimate": [&"custom/Shirou_Ultimate_UnlimitedBladeWorks"]
 }
 toon_preset = ExtResource("style_toon")
 moments = {
@@ -36,10 +38,13 @@ traced_pair = ExtResource("blades")
 timelines = {
 &"shirou_basic": ExtResource("tl_basic"),
 &"shirou_light": ExtResource("tl_light"),
-&"shirou_heavy": ExtResource("tl_heavy")
+&"shirou_heavy": ExtResource("tl_heavy"),
+&"shirou_ultimate": ExtResource("tl_ultimate")
 }
 move_hit_sounds = {
 &"shirou_basic": &"hit_heavy",
 &"shirou_light": &"hit_heavy",
-&"shirou_heavy": &"hit_heavy"
+&"shirou_heavy": &"hit_heavy",
+&"shirou_ultimate": &"ultimate_blast"
 }
+ultimate_takeover = ExtResource("ult_takeover")

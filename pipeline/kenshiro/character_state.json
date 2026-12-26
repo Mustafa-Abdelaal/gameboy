@@ -1,0 +1,178 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2026-12-26 08:38:33",
+      "seconds": 21.2,
+      "outputs": [
+        "pipeline/kenshiro/work/inspect.json",
+        "pipeline/kenshiro/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "verdict already_rigged; 119 bones, height 1.89 m; textures: 9",
+        "warning: head is very wide for the body (0.30 of height): looks chibi, Mixamo may fail",
+        "LOOK at pipeline/kenshiro/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2026-12-26 08:38:33",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/kenshiro/work/kenshiro_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/kenshiro/bonemap.json",
+        "119 bones, 42 meshes"
+      ]
+    },
+    "style": {
+      "status": "done",
+      "at": "2026-12-26 08:40:23",
+      "seconds": 109.9,
+      "outputs": [
+        "content/presentation/toon/kenshiro_toon.tres"
+      ],
+      "notes": [
+        "Star Rail look applied; compare with tools/pipeline/style_compare.sh kenshiro compare"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2026-12-26 08:40:55",
+      "seconds": 31.8,
+      "outputs": [
+        "assets/characters/kenshiro/kenshiro.glb",
+        "assets/characters/kenshiro/kenshiro_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-26 08:40:55",
+      "seconds": 0.0,
+      "outputs": [],
+      "notes": [
+        "9 of 9 materials have a colour picture",
+        "toon look: from the style step"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2026-12-26 08:41:13",
+      "seconds": 17.9,
+      "outputs": [
+        "content/skins/kenshiro_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "stock": {
+      "status": "done",
+      "at": "2026-12-26 08:48:27",
+      "seconds": 434.4,
+      "outputs": [
+        "assets/characters/kenshiro/kenshiro_stock.res"
+      ],
+      "notes": [
+        "stock clips built into the 'stock' library"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-26 08:48:35",
+      "seconds": 7.6,
+      "outputs": [
+        "content/body_profiles/kenshiro.tres"
+      ],
+      "notes": [
+        "body profile written: | kenshiro | 1.886 | 1.151 | 1.111 | 0.134 | 0.977 | 0.510 | 0.172 | 0.335 | 0.205 | 0.501 | 0.236 | standard |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-26 08:48:44",
+      "seconds": 8.5,
+      "outputs": [],
+      "notes": [
+        "no hair, skirt, cape or ribbon bones found by name among 119 bones: no cloth physics (a known gap for models whose bones are numbered like OPTION_12)"
+      ]
+    },
+    "moves": {
+      "status": "done",
+      "at": "2026-12-26 08:52:31",
+      "seconds": 227.2,
+      "outputs": [
+        "content/skins/kenshiro_default.tres",
+        "assets/characters/kenshiro/kenshiro_imported.res"
+      ],
+      "notes": [
+        "weapon kind none, move set 'brawler_basic,ultimate=mydei_ultimate' written to content/skins/kenshiro_default.tres"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2026-12-26 08:52:58",
+      "seconds": 27.8,
+      "outputs": [
+        "content/clip_marks/kenshiro.tres"
+      ],
+      "notes": [
+        "basic (Shared_mydei_basic): 1 marks at 0.467",
+        "light (Shared_mydei_light): 2 marks at 0.133, 0.300",
+        "heavy (Shared_mydei_heavy): 3 marks at 0.700, 1.417, 2.167",
+        "ultimate (Shared_mydei_ultimate): 2 marks at 6.067, 6.267",
+        "no clip for the assist move: no marks",
+        "guess: light (Shared_mydei_light) at 0.300 s scores 0.37: a guess",
+        "guess: heavy (Shared_mydei_heavy) at 1.417 s scores 0.42: a guess",
+        "guess: heavy (Shared_mydei_heavy) at 2.167 s scores 0.49: a guess"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-26 08:53:06",
+      "seconds": 7.1,
+      "outputs": [
+        "content/characters/kenshiro.tres",
+        "content/moves/kenshiro_basic.tres",
+        "content/moves/kenshiro_light.tres",
+        "content/moves/kenshiro_heavy.tres",
+        "content/moves/kenshiro_ultimate.tres",
+        "content/moves/kenshiro_assist.tres",
+        "content/moves/kenshiro_support.tres"
+      ],
+      "notes": [
+        "stats copied from archer: hp 900, attack 150, defense 55, speed 100, energy 120",
+        "moves from templates: basic=basic_jab, light=light_double, heavy=heavy_triple, ultimate=ult_sweep, assist=assist_chip, support=support_attack_aura",
+        "move numbers are placeholders rolled from those templates (tune them in content/moves/kenshiro_*.tres)",
+        "pending_roster = true: he is not in the run roster yet"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2026-12-26 08:56:57",
+      "seconds": 231.6,
+      "outputs": [
+        "pipeline/kenshiro/work/character_report.md",
+        "pipeline/kenshiro/work/sheets/basic.png",
+        "pipeline/kenshiro/work/sheets/heavy.png",
+        "pipeline/kenshiro/work/sheets/ultimate.png"
+      ],
+      "notes": [
+        "ready check: 0 FAIL, 1 WARN, 4 PASS",
+        "motion meter: basic FAULTS (1 of 5 measures faulted); heavy FAULTS (2 of 5 measures faulted); ultimate PASSED (0 of 5 measures faulted)",
+        "board row: ? ? ? ? ? ? ? ? - ? T..... 40 40 unused clip(s)",
+        "report: pipeline/kenshiro/work/character_report.md"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "pipeline/kenshiro/source/kenshiro.glb",
+    "marks_file": "content/clip_marks/kenshiro.tres",
+    "data_file": "content/characters/kenshiro.tres"
+  }
+}

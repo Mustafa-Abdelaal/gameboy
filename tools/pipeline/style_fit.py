@@ -82,7 +82,7 @@ def settings_for(cid):
         s = {k: v["value"] for k, v in json.load(f).items()}
     with open(p("pipeline", cid, "manifest.json")) as f:
         own = json.load(f).get("style", {})
-    unknown = set(own) - set(s) - {"enabled", "pieces", "extra_pieces", "piece_rim"}
+    unknown = set(own) - set(s) - {"enabled", "pieces", "extra_pieces", "piece_rim", "piece_cut"}
     if unknown:
         die("unknown keys in the manifest style block: %s" % ", ".join(sorted(unknown)))
     s.update(own)
@@ -117,6 +117,8 @@ def write_preset(cid, result, s):
                      % vec(e.get("spec_roughness", [0.3 if kind == "metal" else 0.02] * 8)))
         lines.append("spec_strength = PackedFloat32Array(%s)" % vec(e.get("spec_strength", [shine] * 8)))
         lines.append("rim_strength = %g" % e["rim"])
+        if e.get("cut"):
+            lines.append("alpha_cut = %g" % e["cut"])
         lines.append("outline_width = %g" % e["outline"])
         lines.append("outline_color = Color(%s, 1)" % vec(s["outline_colour"]))
         subs.append("\n".join(lines))

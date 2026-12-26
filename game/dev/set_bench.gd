@@ -2,6 +2,7 @@ extends Node3D
 ## Shows a set (content/presentation/stage_sets/) in the golden battle's arena with its hero standing in it, from the set's
 ## own views, as pictures and one sheet. Invisible capture only:
 ## tools/screenshot.sh <folder>/last.png res://game/dev/set_bench.tscn 100000 --out=<folder> --set=unlimited_blade_works --hero=shirou
+##   [--cost=200]   also the mean frame time, draw calls and triangles with the set closed and open, from one camera
 ##   [--moments=open_0.2_horizon,open_0.5_horizon,idle_1.0_wide]   state, share of it (seconds for one that loops), view
 
 const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
@@ -77,8 +78,30 @@ func _run(args: Dictionary, camera: Camera3D, root: Node3D) -> void:
 	for i in pictures.size():
 		sheet.blit_rect(pictures[i], Rect2i(Vector2i.ZERO, tile), Vector2i(i % columns, i / columns) * tile)
 	sheet.save_png(out.path_join("sheet.png"))
+	if args.has("cost"):
+		player.stop()
+		await _cost("closed", int(args["cost"]))
+		player.launch(scene, SetPath.parse(PackedStringArray(["0>1000 idle"])), func() -> float: return _share * 1000.0,
+				battle.enemy_center, battle.party_center, 0.0, [root] as Array[Node])
+		_share = 0.5  # tune-ok
+		await _cost("open", int(args["cost"]))
 	print("set_bench: RESULT ok")
 	get_tree().quit()
+
+
+## What `frames` frames cost from where the camera stands now. Software rendering: compare the two lines, not the ms.
+func _cost(label: String, frames: int) -> void:
+	_draw_now(true)
+	for i in 20:  # tune-ok
+		await RenderingServer.frame_post_draw
+	var from := Time.get_ticks_usec()
+	for i in frames:
+		await RenderingServer.frame_post_draw
+	print("set_bench: cost %s, %.2f ms a frame over %d frames, %d draw calls, %d triangles" % [label,
+			(Time.get_ticks_usec() - from) / 1000.0 / maxi(frames, 1), frames,  # tune-ok
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
+	_draw_now(false)
 
 
 ## The screenshot tool stops the drawing until its last frame, to save time; each picture turns it on for itself.

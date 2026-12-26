@@ -2,24 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btjk50lj1fw2t"
-path.s3tc="res://.godot/imported/kenshiro_c_ca_ken_mc_cm_ken_acce_di.png-c89e32aa82e09cf77069bc51d1d389f9.s3tc.ctex"
+uid="uid://txhn18bmsq7e"
+path="res://.godot/imported/kenshiro.png-e575a28a759e563067758d8f1314e693.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
-generator_parameters={
-"md5": "ba897c1ba7a4f95729c48fd466c9f9a6"
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/kenshiro/kenshiro_c_ca_ken_mc_cm_ken_acce_di.png"
-dest_files=["res://.godot/imported/kenshiro_c_ca_ken_mc_cm_ken_acce_di.png-c89e32aa82e09cf77069bc51d1d389f9.s3tc.ctex"]
+source_file="res://assets/icons/kenshiro.png"
+dest_files=["res://.godot/imported/kenshiro.png-e575a28a759e563067758d8f1314e693.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -28,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

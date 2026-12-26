@@ -56,6 +56,18 @@ A face shape (blend shape) is a stored change of the mesh, such as "left eye shu
 - Her real eyes sit behind a hole in the face skin. A shut eye must close that hole: list `eye_shut_l` / `eye_shut_r`
   (1 = shut) under `Face_Eye` next to the lid shapes, or the eyeball shows through the lid.
 
+### Kenshiro: faces posed on his own bones
+
+His face bones came back with the original file. The faces are lists of small turns and moves per bone, in
+`pipeline/kenshiro/face_bones.json`. To rebuild him, in this order (each step uses what the one before wrote):
+
+1. `python3 -I pipeline/kenshiro/convert_source_model.py <Kenshiro.dae> pipeline/kenshiro/source/kenshiro.glb` (only for a new source file)
+2. `tools/pipeline.sh character pipeline/kenshiro/source/kenshiro.glb --id kenshiro` (model, drawing style, borrowed moves)
+3. `tools/godot.sh headless --script res://tools/anim/relax_hands.gd -- --model=res://assets/characters/kenshiro/kenshiro_model.tscn --lib=res://assets/characters/kenshiro/kenshiro_imported.res --fist=basic,light,heavy,ultimate,idle,victory`
+   (the borrowed moves have no finger movement; without this step his hands stay flat)
+4. `tools/anim/measure_soles.sh --skins=kenshiro_default --write=1` (puts his soles on the floor)
+5. `tools/godot.sh headless --script res://tools/anim/face_bones.gd -- --character=kenshiro` (the faces, `kenshiro_face.res`; steps 2 and 3 don't touch that file)
+
 ### Madara: shapes made by a script
 
 His model came without face shapes, so `pipeline/madara/make_face.sh` works them out from the model itself and writes them

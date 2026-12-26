@@ -8,8 +8,8 @@
       ]
     },
     "inspect": {
-      "done_at": "2026-12-12 19:42:56",
-      "seconds": 3.1,
+      "done_at": "2026-12-26 08:38:33",
+      "seconds": 21.3,
       "outputs": [
         "pipeline/kenshiro/work/inspect.json",
         "pipeline/kenshiro/work/inspect_renders"
@@ -38,23 +38,23 @@
       ]
     },
     "import": {
-      "done_at": "2026-12-12 20:11:23",
-      "seconds": 10.0,
+      "done_at": "2026-12-26 08:40:55",
+      "seconds": 31.8,
       "outputs": [
         "assets/characters/kenshiro/kenshiro.glb",
         "assets/characters/kenshiro/kenshiro.glb.import"
       ]
     },
     "model": {
-      "done_at": "2026-12-12 20:11:23",
-      "seconds": 0.0,
+      "done_at": "2026-12-26 08:40:55",
+      "seconds": 163.1,
       "outputs": [
         "assets/characters/kenshiro/kenshiro_model.tscn"
       ]
     },
     "anims": {
-      "done_at": "2026-12-12 20:11:26",
-      "seconds": 2.6,
+      "done_at": "2026-12-26 08:41:05",
+      "seconds": 9.6,
       "outputs": [
         "assets/characters/kenshiro/kenshiro_anims.res",
         "assets/characters/kenshiro/kenshiro_model.tscn"
@@ -73,15 +73,15 @@
       ]
     },
     "qa": {
-      "done_at": "2026-12-12 20:11:28",
-      "seconds": 2.2,
+      "done_at": "2026-12-26 08:41:13",
+      "seconds": 181.1,
       "outputs": [
         "pipeline/kenshiro/work/logs/qa.log"
       ]
     },
     "wire": {
-      "done_at": "2026-12-12 19:48:11",
-      "seconds": 0.0,
+      "done_at": "2026-12-26 08:41:13",
+      "seconds": 181.1,
       "outputs": [
         "content/skins/kenshiro_default.tres"
       ]
@@ -94,10 +94,31 @@
       ]
     },
     "stock": {
-      "done_at": "2026-12-12 20:13:05",
-      "seconds": 79.5,
+      "done_at": "2026-12-26 08:48:27",
+      "seconds": 615.5,
       "outputs": [
         "assets/characters/kenshiro/kenshiro_stock.res"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-26 08:38:33",
+      "seconds": 21.4,
+      "outputs": [
+        "pipeline/kenshiro/work/kenshiro_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-26 08:38:33",
+      "seconds": 21.4,
+      "outputs": [
+        "pipeline/kenshiro/bonemap.json"
+      ]
+    },
+    "style": {
+      "done_at": "2026-12-26 08:40:23",
+      "seconds": 109.9,
+      "outputs": [
+        "pipeline/kenshiro/work/kenshiro_styled.glb"
       ]
     }
   }

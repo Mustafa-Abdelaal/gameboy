@@ -8,6 +8,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 [[ $# -ge 2 ]] || { sed -n '2,5p' "${BASH_SOURCE[0]}" >&2; exit 2; }
 id="$1"; mode="$2"; shift 2
 mkdir -p "$ROOT/reports/style/parts"
+# without them the scene stops on an error before it closes, and Godot runs on forever
+if [[ "$mode" == compare ]]; then
+  for part in full head; do
+    [[ -s "$ROOT/reports/style/parts/${id}_original_$part.png" ]] || { echo "style_compare: no picture of the untouched $id. Run first, before style_fit.py: tools/pipeline/style_compare.sh $id original" >&2; exit 2; }
+  done
+fi
 # shellcheck source=tools/lib_capture.sh
 source "$ROOT/tools/lib_capture.sh"
 # a mirror of its own: the default one belongs to the main checkout

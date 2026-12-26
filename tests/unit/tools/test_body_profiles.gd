@@ -5,8 +5,8 @@ extends GdUnitTestSuite
 const DIR := "res://content/body_profiles/"
 const EXPECTED := {
 	"sonic": &"small",
-	"gintoki": &"broad", "kenshiro": &"broad",
-	"welt": &"standard", "archer": &"standard", "mydei": &"standard",
+	"gintoki": &"broad",
+	"welt": &"standard", "archer": &"standard", "mydei": &"standard", "kenshiro": &"standard",
 	"aml_minion02": &"standard", "aml_minion03": &"standard",
 	"saber": &"slim", "kiana": &"slim", "raiden_mei": &"slim",
 	"raiden_shogun": &"slim", "lasignora": &"slim", "alice": &"slim",
