@@ -1,0 +1,63 @@
+{
+  "id": "star_platinum",
+  "display_name": "Star Platinum",
+  "source": "pipeline/star_platinum/source/star_platinum.glb",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "character": {
+    "weapon": "none",
+    "drop": "none",
+    "bonemap": "yes"
+  },
+  "decided_by": {
+    "character.weapon": "the brief 2026-12-26",
+    "character.drop": "the brief 2026-12-26",
+    "turn_y_degrees": "auto: inspect.json says: unknown, assumed -Y"
+  },
+  "drop_nodes": [],
+  "turn_y_degrees": 0,
+  "style": {
+    "enabled": true,
+    "pieces": {
+      "body": "cloth",
+      "cloth": "cloth",
+      "armour": "cloth",
+      "face": "face",
+      "hair": "hair",
+      "teeth": "mouth",
+      "eyes": "eyes"
+    }
+  }
+}

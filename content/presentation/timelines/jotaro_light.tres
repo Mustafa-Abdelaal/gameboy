@@ -1,0 +1,189 @@
+[gd_resource type="Resource" script_class="MoveTimeline" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/move_timeline.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/timeline_beat.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/timeline_cue.gd" id="3"]
+
+[sub_resource type="Resource" id="beat_0"]
+script = ExtResource("2")
+name = &"ready"
+start_frame = 0
+end_frame = 28
+color = Color(0.35, 0.5, 0.9, 1)
+
+[sub_resource type="Resource" id="beat_1"]
+script = ExtResource("2")
+name = &"ready"
+start_frame = 28
+end_frame = 48
+color = Color(0.2, 0.75, 0.85, 1)
+
+[sub_resource type="Resource" id="beat_2"]
+script = ExtResource("2")
+name = &"settle"
+start_frame = 48
+end_frame = 66
+color = Color(1, 0.95, 0.5, 1)
+
+[sub_resource type="Resource" id="cue_0"]
+script = ExtResource("3")
+frame = -28
+kind = &"fx_schedule"
+scope = 0
+name = &"jotaro_light"
+
+[sub_resource type="Resource" id="cue_1"]
+script = ExtResource("3")
+frame = -28
+kind = &"camera_move"
+scope = 0
+name = &"face_front"
+path = PackedStringArray("there 0")
+
+[sub_resource type="Resource" id="cue_2"]
+script = ExtResource("3")
+frame = -28
+kind = &"face"
+scope = 0
+name = &"angry"
+cut = true
+look = &"target"
+
+[sub_resource type="Resource" id="cue_3"]
+script = ExtResource("3")
+frame = -21
+kind = &"camera_move"
+scope = 0
+name = &"flight_follow"
+path = PackedStringArray("there 15")
+
+[sub_resource type="Resource" id="cue_4"]
+script = ExtResource("3")
+frame = -20
+kind = &"companion"
+scope = 0
+path = PackedStringArray("-20 rush front_of_target 1.0", "-3 stay front_of_target 1.0 clip Punch_Cross hit 8 on 0 x1.8", "2.5 stay front_of_target 1.0 clip Punch_Jab hit 6 on 5 x1.8", "7.5 stay front_of_target 1.0 clip Punch_Cross hit 8 on 10 x1.8", "12.5 stay front_of_target 1.0 clip Punch_Jab hit 6 on 15 x1.8", "17.5 stay front_of_target 1.0 clip Punch_Cross hit 8 on 20 x1.2", "26>38 go home")
+
+[sub_resource type="Resource" id="cue_5"]
+script = ExtResource("3")
+frame = -20
+kind = &"gust"
+scope = 3
+name = &"toward"
+amount = 0.35
+who = 1
+frames = 8
+
+[sub_resource type="Resource" id="cue_6"]
+script = ExtResource("3")
+frame = -20
+kind = &"sfx"
+scope = 0
+name = &"swing_heavy"
+
+[sub_resource type="Resource" id="cue_7"]
+script = ExtResource("3")
+frame = -12
+kind = &"react"
+scope = 3
+name = &"brace"
+
+[sub_resource type="Resource" id="cue_8"]
+script = ExtResource("3")
+frame = 0
+kind = &"number"
+scope = 1
+
+[sub_resource type="Resource" id="cue_9"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 3
+name = &"hit_light"
+
+[sub_resource type="Resource" id="cue_10"]
+script = ExtResource("3")
+frame = 0
+kind = &"flash"
+scope = 1
+
+[sub_resource type="Resource" id="cue_11"]
+script = ExtResource("3")
+frame = 0
+kind = &"hitstop"
+scope = 1
+tier = &"light"
+frames = 1
+
+[sub_resource type="Resource" id="cue_12"]
+script = ExtResource("3")
+frame = 0
+kind = &"shake"
+scope = 1
+tier = &"light"
+
+[sub_resource type="Resource" id="cue_13"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 2
+
+[sub_resource type="Resource" id="cue_14"]
+script = ExtResource("3")
+frame = 0
+kind = &"hitstop"
+scope = 2
+tier = &"heavy"
+frames = 4
+
+[sub_resource type="Resource" id="cue_15"]
+script = ExtResource("3")
+frame = 0
+kind = &"shake"
+scope = 2
+tier = &"heavy"
+
+[sub_resource type="Resource" id="cue_16"]
+script = ExtResource("3")
+frame = 5
+kind = &"sfx"
+scope = 3
+name = &"hit_light"
+
+[sub_resource type="Resource" id="cue_17"]
+script = ExtResource("3")
+frame = 10
+kind = &"sfx"
+scope = 3
+name = &"hit_light"
+
+[sub_resource type="Resource" id="cue_18"]
+script = ExtResource("3")
+frame = 15
+kind = &"sfx"
+scope = 3
+name = &"hit_light"
+
+[sub_resource type="Resource" id="cue_19"]
+script = ExtResource("3")
+frame = 20
+kind = &"path"
+scope = 3
+path = PackedStringArray("9 away 0.4", "18 home in_out")
+
+[sub_resource type="Resource" id="cue_20"]
+script = ExtResource("3")
+frame = 28
+kind = &"camera_shot"
+scope = 3
+name = &"idle"
+
+[resource]
+script = ExtResource("1")
+id = &"jotaro_light"
+fps = 30
+contact_frame = 28
+fallback_hit_gap_frames = 5
+one_clip = true
+beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20")])

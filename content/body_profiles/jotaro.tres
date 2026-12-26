@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_nnv4b"]
+
+[resource]
+script = ExtResource("1_nnv4b")
+id = &"jotaro"
+model_scene = "res://assets/characters/jotaro/jotaro_model.tscn"
+height = 1.76
+hips_height = 1.039
+hip_joint_height = 1.039
+ankle_height = 0.125
+leg_length = 0.917
+arm_length = 0.55
+hand_length = 0.225
+shoulder_width = 0.483
+hip_width = 0.229
+torso_length = 0.608
+head_height = 0.116
+body_type = &"broad"

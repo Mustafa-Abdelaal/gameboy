@@ -1,0 +1,77 @@
+{
+  "steps": {
+    "inspect": {
+      "done_at": "2026-12-26 09:14:36",
+      "seconds": 4.5,
+      "outputs": [
+        "pipeline/star_platinum/work/inspect.json",
+        "pipeline/star_platinum/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-26 09:14:36",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/star_platinum/work/star_platinum_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-26 09:14:36",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/star_platinum/bonemap.json"
+      ]
+    },
+    "style": {
+      "done_at": "2026-12-26 09:15:59",
+      "seconds": 82.1,
+      "outputs": [
+        "pipeline/star_platinum/work/star_platinum_styled.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-26 09:16:31",
+      "seconds": 32.3,
+      "outputs": [
+        "assets/characters/star_platinum/star_platinum.glb",
+        "assets/characters/star_platinum/star_platinum.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-26 09:16:31",
+      "seconds": 32.3,
+      "outputs": [
+        "assets/characters/star_platinum/star_platinum_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-26 09:16:46",
+      "seconds": 14.1,
+      "outputs": [
+        "assets/characters/star_platinum/star_platinum_anims.res",
+        "assets/characters/star_platinum/star_platinum_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-26 09:16:58",
+      "seconds": 26.7,
+      "outputs": [
+        "pipeline/star_platinum/work/logs/qa.log"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-26 09:17:09",
+      "seconds": 38.0,
+      "outputs": [
+        "content/skins/star_platinum_default.tres"
+      ]
+    },
+    "stock": {
+      "done_at": "2026-12-26 09:24:25",
+      "seconds": 435.5,
+      "outputs": [
+        "assets/characters/star_platinum/star_platinum_stock.res"
+      ]
+    }
+  }
+}

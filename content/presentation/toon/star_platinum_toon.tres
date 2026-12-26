@@ -1,0 +1,118 @@
+[gd_resource type="Resource" script_class="ToonPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/toon_preset.gd" id="s_preset"]
+[ext_resource type="Script" path="res://game/content_types/toon_surface.gd" id="s_surface"]
+[ext_resource type="Texture2D" path="res://assets/characters/star_platinum/toon/t_3stp01_body01_d_base.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/characters/star_platinum/toon/lightmap.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/characters/star_platinum/toon/t_3stp01_body01_d_cloth_warm.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/characters/star_platinum/toon/t_3stp01_body01_d_cloth_cool.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/characters/star_platinum/toon/t_3stp01_body01_d_skin_warm.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/characters/star_platinum/toon/t_3stp01_body01_d_skin_cool.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/characters/star_platinum/toon/t_3stp01_body01_d_hair_warm.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/characters/star_platinum/toon/t_3stp01_body01_d_hair_cool.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/characters/star_platinum/toon/t_3stp01_iris_base.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/characters/star_platinum/toon/lightmap_lit.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/characters/star_platinum/toon/t_3stp01_iris_cloth_warm.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/characters/star_platinum/toon/t_3stp01_iris_cloth_cool.png" id="t11"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("s_surface")
+mesh_name = "Body"
+kind = 0
+base = ExtResource("t0")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.075
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("s_surface")
+mesh_name = "Cloth"
+kind = 0
+base = ExtResource("t0")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.075
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("s_surface")
+mesh_name = "Armour"
+kind = 0
+base = ExtResource("t0")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.075
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("s_surface")
+mesh_name = "Face"
+kind = 0
+base = ExtResource("t0")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t4")
+ramp_cool = ExtResource("t5")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.3
+outline_width = 0.3
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("s_surface")
+mesh_name = "Hair"
+kind = 1
+base = ExtResource("t0")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t6")
+ramp_cool = ExtResource("t7")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.022
+outline_width = 0.6
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s5"]
+script = ExtResource("s_surface")
+mesh_name = "Eyes"
+kind = 0
+base = ExtResource("t8")
+light_map = ExtResource("t9")
+ramp_warm = ExtResource("t10")
+ramp_cool = ExtResource("t11")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[resource]
+script = ExtResource("s_preset")
+id = "star_platinum_toon"
+head_bone = &"Head"
+head_forward_axis = Vector3(0, 0, 1)
+head_right_axis = Vector3(-1, 0, 0)
+outline_enabled = true
+outline_width_px = 2
+outline_z_push = 0.004
+rim_width = 0.25
+surfaces = Array[ExtResource("s_surface")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5")])

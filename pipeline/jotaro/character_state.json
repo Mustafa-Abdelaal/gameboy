@@ -1,0 +1,128 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2026-12-26 08:58:43",
+      "seconds": 2.9,
+      "outputs": [
+        "pipeline/jotaro/work/inspect.json",
+        "pipeline/jotaro/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "verdict already_rigged; 157 bones, height 1.95 m; textures: 3",
+        "warning: 1 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms",
+        "LOOK at pipeline/jotaro/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "stock": {
+      "status": "done",
+      "at": "2026-12-26 09:36:55",
+      "seconds": 248.6,
+      "outputs": [
+        "assets/characters/jotaro/jotaro_stock.res"
+      ],
+      "notes": [
+        "stock clips built into the 'stock' library"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-26 09:37:04",
+      "seconds": 9.3,
+      "outputs": [
+        "content/body_profiles/jotaro.tres"
+      ],
+      "notes": [
+        "body profile written: | jotaro | 1.760 | 1.039 | 1.039 | 0.125 | 0.917 | 0.550 | 0.225 | 0.483 | 0.229 | 0.608 | 0.116 | broad |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-26 09:37:14",
+      "seconds": 9.4,
+      "outputs": [
+        "pipeline/jotaro/cloth.json",
+        "content/presentation/jotaro_cloth.tres"
+      ],
+      "notes": [
+        "kept the cloth.json that is already there",
+        "content/presentation/jotaro_cloth.tres written and linked in the skin"
+      ]
+    },
+    "moves": {
+      "status": "done",
+      "at": "2026-12-26 09:41:57",
+      "seconds": 283.9,
+      "outputs": [
+        "content/skins/jotaro_default.tres",
+        "assets/characters/jotaro/jotaro_imported.res"
+      ],
+      "notes": [
+        "weapon kind none, move set 'brawler_basic,ultimate=mydei_ultimate' written to content/skins/jotaro_default.tres",
+        "Notes:",
+        "- 12 moves were made for standard bodies and are not looked at on broad yet (mydei_idle, mydei_basic, mydei_light, ...); run the motion meter and look at a strip"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2026-12-26 09:42:30",
+      "seconds": 32.5,
+      "outputs": [
+        "content/clip_marks/jotaro.tres"
+      ],
+      "notes": [
+        "basic (Shared_mydei_basic): 1 marks at 0.467",
+        "light (Shared_mydei_light): 2 marks at 0.133, 0.300",
+        "heavy (Shared_mydei_heavy): 3 marks at 0.700, 1.417, 2.183",
+        "ultimate (Shared_mydei_ultimate): 2 marks at 6.067, 6.267",
+        "no clip for the assist move: no marks",
+        "guess: light (Shared_mydei_light) at 0.300 s scores 0.34: a guess",
+        "guess: heavy (Shared_mydei_heavy) at 1.417 s scores 0.46: a guess",
+        "guess: heavy (Shared_mydei_heavy) at 2.183 s scores 0.46: a guess"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-26 09:42:39",
+      "seconds": 8.9,
+      "outputs": [
+        "content/characters/jotaro.tres",
+        "content/moves/jotaro_basic.tres",
+        "content/moves/jotaro_light.tres",
+        "content/moves/jotaro_heavy.tres",
+        "content/moves/jotaro_ultimate.tres",
+        "content/moves/jotaro_assist.tres",
+        "content/moves/jotaro_support.tres"
+      ],
+      "notes": [
+        "stats copied from archer: hp 900, attack 150, defense 55, speed 100, energy 120",
+        "moves from templates: basic=basic_jab, light=light_double, heavy=heavy_triple, ultimate=ult_sweep, assist=assist_chip, support=support_attack_aura",
+        "move numbers are placeholders rolled from those templates (tune them in content/moves/jotaro_*.tres)",
+        "pending_roster = true: he is not in the run roster yet"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2026-12-26 09:45:27",
+      "seconds": 168.2,
+      "outputs": [
+        "pipeline/jotaro/work/character_report.md",
+        "pipeline/jotaro/work/sheets/basic.png",
+        "pipeline/jotaro/work/sheets/heavy.png",
+        "pipeline/jotaro/work/sheets/ultimate.png"
+      ],
+      "notes": [
+        "ready check: 0 FAIL, 2 WARN, 3 PASS",
+        "motion meter: basic FAULTS (1 of 5 measures faulted); heavy FAULTS (2 of 5 measures faulted); ultimate PASSED (0 of 5 measures faulted)",
+        "board row: ? ? ? ? ? ? ? ? - ? TC.... 38 38 unused clip(s)",
+        "report: pipeline/jotaro/work/character_report.md"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "pipeline/jotaro/source/jotaro.glb",
+    "marks_file": "content/clip_marks/jotaro.tres",
+    "data_file": "content/characters/jotaro.tres"
+  }
+}

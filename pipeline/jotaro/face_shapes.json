@@ -1,0 +1,125 @@
+{
+ "about": "Jotaro's face, mixed from the face shapes that pipeline/jotaro/convert_model.py makes by moving his face bones: a calm, stern man who hardly smiles. `open` is for voice lines once he has them. Built by tools/anim/face_shapes.sh jotaro. How: docs/pipeline/face-expressions.md",
+ "meshes": [
+  "Face"
+ ],
+ "expressions": {
+  "neutral": {
+   "shapes": {}
+  },
+  "blink": {
+   "times": [
+    [
+     0,
+     0
+    ],
+    [
+     0.07,
+     1
+    ],
+    [
+     0.12,
+     1
+    ],
+    [
+     0.24,
+     0
+    ]
+   ],
+   "shapes": {
+    "Face": {
+     "Blink": 1
+    }
+   }
+  },
+  "eyes_shut": {
+   "shapes": {
+    "Face": {
+     "Blink": 1
+    }
+   }
+  },
+  "focused": {
+   "shapes": {
+    "Face": {
+     "Brows_Stern": 0.6,
+     "Eyes_Narrow": 0.35
+    }
+   }
+  },
+  "angry": {
+   "shapes": {
+    "Face": {
+     "Brows_Stern": 1,
+     "Eyes_Narrow": 0.4,
+     "Mouth_Frown": 0.8
+    }
+   }
+  },
+  "smile": {
+   "shapes": {
+    "Face": {
+     "Mouth_Smirk": 0.8
+    }
+   }
+  },
+  "half_smile": {
+   "shapes": {
+    "Face": {
+     "Mouth_Smirk": 0.6,
+     "Eyes_Narrow": 0.2
+    }
+   }
+  },
+  "shout": {
+   "shapes": {
+    "Face": {
+     "Mouth_Open": 1,
+     "Brows_Stern": 1
+    }
+   }
+  },
+  "surprised": {
+   "shapes": {
+    "Face": {
+     "Eyes_Wide": 0.8,
+     "Mouth_Open": 0.2
+    }
+   }
+  },
+  "sad": {
+   "shapes": {
+    "Face": {
+     "Brows_Pain": 0.5,
+     "Eyes_Narrow": 0.7,
+     "Mouth_Frown": 0.6
+    }
+   }
+  },
+  "hurt": {
+   "shapes": {
+    "Face": {
+     "Mouth_Grit": 1,
+     "Brows_Pain": 1,
+     "Eyes_Narrow": 1
+    }
+   }
+  },
+  "hurt_heavy": {
+   "shapes": {
+    "Face": {
+     "Blink": 1,
+     "Brows_Pain": 1,
+     "Mouth_Grit": 1
+    }
+   }
+  },
+  "open": {
+   "shapes": {
+    "Face": {
+     "Mouth_Open": 0.7
+    }
+   }
+  }
+ }
+}
