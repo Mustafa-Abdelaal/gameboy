@@ -3,10 +3,9 @@ shader_type spatial;
 render_mode unshaded, cull_front, depth_draw_never, shadows_disabled, ambient_light_disabled, blend_mix;
 #include "susanoo_common.gdshaderinc"
 
-uniform vec3 halo_color : source_color = vec3(0.24, 0.52, 1.0);
-uniform float glow = 1.25;
-uniform float reach = 0.75;
-uniform float strength : hint_range(0.0, 1.0) = 0.55;
+uniform vec3 halo_color = vec3(0.02, 0.0, 1.9);
+uniform float reach = 1.15;
+uniform float strength : hint_range(0.0, 1.0) = 0.62;
 
 varying vec3 rest;
 varying float birth;
@@ -22,6 +21,6 @@ void vertex() {
 void fragment() {
 	float left = left_over(birth, height, rest, going());
 	float facing = abs(dot(normalize(NORMAL), VIEW));
-	ALBEDO = halo_color * glow;
-	ALPHA = strength * smoothstep(0.0, 0.75, facing) * smoothstep(0.0, 0.12, left);
+	ALBEDO = halo_color;
+	ALPHA = strength * pow(facing, 3.2) * above_ground(height) * smoothstep(0.0, 0.12, left);
 }

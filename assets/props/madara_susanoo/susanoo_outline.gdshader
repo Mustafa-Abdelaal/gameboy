@@ -3,9 +3,8 @@ shader_type spatial;
 render_mode unshaded, cull_front, depth_draw_never, shadows_disabled, ambient_light_disabled;
 #include "susanoo_common.gdshaderinc"
 
-uniform vec3 line_color : source_color = vec3(0.62, 0.86, 1.0);
-uniform float glow = 1.5;
-uniform float pixels = 3.2;
+uniform vec3 line_color = vec3(0.17, 0.06, 4.6);
+uniform float pixels = 2.1;
 uniform float most_metres = 0.14;
 
 varying vec3 rest;
@@ -27,6 +26,6 @@ void fragment() {
 	if (left_over(birth, height, rest, going()) < 0.0) {
 		discard;
 	}
-	ALBEDO = line_color * glow;
-	ALPHA = 1.0;
+	ALBEDO = line_color;
+	ALPHA = above_ground(height);
 }

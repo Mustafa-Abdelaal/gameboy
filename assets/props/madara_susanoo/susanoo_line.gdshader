@@ -3,11 +3,12 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, ambient_light_disabled, blend_mix;
 #include "susanoo_common.gdshaderinc"
 
-uniform vec3 core_color : source_color = vec3(0.66, 0.90, 1.0);
-uniform vec3 soft_color : source_color = vec3(0.25, 0.50, 1.0);
-uniform float glow = 1.4;
+uniform vec3 core_color = vec3(0.17, 0.06, 4.6);
+uniform vec3 soft_color = vec3(0.04, 0.01, 2.0);
+// The bright middle is never wider than this many pixels to each side.
+uniform float most_pixels = 1.1;
 uniform float core_width : hint_range(0.01, 0.9) = 0.179;
-uniform float soft : hint_range(0.0, 1.0) = 0.38;
+uniform float soft : hint_range(0.0, 1.0) = 0.30;
 uniform float pull = 0.10;
 
 varying vec3 rest;
@@ -29,10 +30,10 @@ void fragment() {
 		discard;
 	}
 	float off = abs(COLOR.r * 2.0 - 1.0);
-	float wide = core_width * COLOR.g;
+	float wide = min(core_width * COLOR.g, most_pixels * fwidth(off));
 	float core = 1.0 - smoothstep(wide * 0.72, wide * 1.15 + fwidth(off), off);
 	float around = pow(max(0.0, 1.0 - off), 2.0) * soft * COLOR.g;
 	float alpha = max(core, around);
-	ALBEDO = mix(soft_color, core_color * glow, core);
-	ALPHA = alpha;
+	ALBEDO = mix(soft_color, core_color, core);
+	ALPHA = alpha * above_ground(height);
 }

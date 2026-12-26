@@ -3,11 +3,21 @@
 [ext_resource type="Shader" path="res://assets/props/madara_susanoo/susanoo_blade.gdshader" id="1_537ko"]
 
 [resource]
-render_priority = -2
+render_priority = 3
 shader = ExtResource("1_537ko")
 shader_parameter/floor_y = null
 shader_parameter/full_height = null
-shader_parameter/middle_color = null
+shader_parameter/ground_from = null
+shader_parameter/ground_to = null
+shader_parameter/pale_color = null
 shader_parameter/blade_color = null
-shader_parameter/edge_color = null
-shader_parameter/glow = null
+shader_parameter/glow_color = null
+shader_parameter/tip = null
+shader_parameter/pommel = null
+shader_parameter/half_width = null
+shader_parameter/grip_width = null
+shader_parameter/curve = null
+shader_parameter/sway = null
+shader_parameter/glow_reach = null
+shader_parameter/burst_size = null
+shader_parameter/burst_pull = null
