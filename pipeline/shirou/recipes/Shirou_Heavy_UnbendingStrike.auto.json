@@ -1,0 +1,28 @@
+{
+ "about": "written by tools/anim/move.sh build: sums it corrected by itself; the form stays as it was written",
+ "moment": "",
+ "parts": [],
+ "rows": [
+  {
+   "cell": 3,
+   "new": "follow",
+   "old": "cut",
+   "row": "M -43>78",
+   "why": "at frame 0 the hero is cut at the bottom"
+  },
+  {
+   "cell": 4,
+   "new": "goes in with him, stops with him",
+   "old": "still",
+   "row": "M -43>78",
+   "why": "at frame 0 the hero is cut at the bottom"
+  },
+  {
+   "cell": 5,
+   "new": "both fighters",
+   "old": "both fighters from the side, head to feet, the enemy flies out to the right",
+   "row": "M -43>78",
+   "why": "at frame 0 the hero is cut at the bottom"
+  }
+ ]
+}
