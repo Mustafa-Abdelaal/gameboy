@@ -10,7 +10,8 @@ uniform sampler2D screen_tex : hint_screen_texture, repeat_disable, filter_linea
 uniform float metres = 1.2;          // how far the picture is dragged back along the way
 uniform float height_share = 0.6;    // the oval's height, share of its width
 uniform float keeps = 1.5;           // above 1 the body itself stays clearer than its trail
-uniform float edge = 0.45;           // the soft rim, share of the radius
+uniform float clear = 0.45;         // how much of the unsmeared picture shows through, so the body can still be read
+uniform float edge = 0.45;            // the soft rim, share of the radius
 
 const int STEPS = 20;
 
@@ -40,6 +41,6 @@ void fragment() {
 		sum += textureLod(screen_tex, SCREEN_UV + way * fx_fade * k, 0.0).rgb * weight;
 		all += weight;
 	}
-	ALBEDO = sum / all;
+	ALBEDO = mix(sum / all, textureLod(screen_tex, SCREEN_UV, 0.0).rgb, clear);
 	ALPHA = smoothstep(1.0, 1.0 - edge, r) * smoothstep(0.0, 0.2, fx_fade);
 }

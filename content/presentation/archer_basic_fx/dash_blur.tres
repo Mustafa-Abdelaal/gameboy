@@ -10,6 +10,7 @@ shader = ExtResource("smear")
 shader_parameter/metres = 1.1
 shader_parameter/height_share = 0.62
 shader_parameter/keeps = 2.2
+shader_parameter/clear = 0.45
 shader_parameter/edge = 0.4
 
 [sub_resource type="Resource" id="l0"]

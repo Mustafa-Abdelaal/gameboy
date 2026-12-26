@@ -4,17 +4,10 @@
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
 [ext_resource type="PackedScene" path="res://content/presentation/archer_basic_fx/dash_blur.tscn" id="dash_blur"]
 [ext_resource type="PackedScene" path="res://content/presentation/archer_basic_fx/dash_streaks.tscn" id="dash_streaks"]
+[ext_resource type="PackedScene" path="res://content/presentation/archer_basic_fx/dash_dust.tscn" id="dash_dust"]
 [ext_resource type="PackedScene" path="res://content/presentation/archer_basic_fx/first_cut.tscn" id="first_cut"]
 [ext_resource type="PackedScene" path="res://content/presentation/archer_basic_fx/second_cut.tscn" id="second_cut"]
 [ext_resource type="PackedScene" path="res://content/presentation/archer_basic_fx/cross.tscn" id="cross"]
-
-[sub_resource type="Resource" id="kick_off"]
-script = ExtResource("entry")
-preset = &"dust_puff"
-palette = &"steel"
-size = &"M"
-at = "contact-42"
-on = &"hero"
 
 [sub_resource type="Resource" id="dash"]
 script = ExtResource("entry")
@@ -36,11 +29,10 @@ upright = true
 
 [sub_resource type="Resource" id="skid"]
 script = ExtResource("entry")
-preset = &"dust_puff"
-palette = &"steel"
-size = &"M"
-at = "contact-35"
-on = &"hero"
+scene = ExtResource("dash_dust")
+start = 0.2
+seconds = 0.6
+attach = 0
 
 [sub_resource type="Resource" id="right_one"]
 script = ExtResource("entry")
@@ -83,10 +75,10 @@ offset = Vector3(0, 1.15, 0)
 script = ExtResource("entry")
 scene = ExtResource("cross")
 start = 0.933
-seconds = 0.7
+seconds = 0.9
 attach = 1
-offset = Vector3(0, 1.15, 0)
+offset = Vector3(-0.5, 1.0, 0.3)
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("kick_off"), SubResource("dash"), SubResource("blur"), SubResource("skid"), SubResource("right_one"), SubResource("first"), SubResource("left_two"), SubResource("right_two"), SubResource("second"), SubResource("the_cross")])
+entries = Array[ExtResource("entry")]([SubResource("dash"), SubResource("blur"), SubResource("skid"), SubResource("right_one"), SubResource("first"), SubResource("left_two"), SubResource("right_two"), SubResource("second"), SubResource("the_cross")])
