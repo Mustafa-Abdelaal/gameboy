@@ -10,3 +10,7 @@ Tools that run inside Godot and are not part of the game.
   card's cameras. `tools/screenshot.sh <folder>/last.png res://game/dev/mash_wall_bench.tscn 100000 --out=<folder> --sheet=<png>`.
 - `fire_bench.tscn`: the effects a hero breathes out (the fire stream and the fire wall) in a real battle, from the turn
   camera, the side and the hero's head. `tools/screenshot.sh <folder>/last.png res://game/dev/fire_bench.tscn 100000 --out=<folder>`.
+- `trace_bench.tscn`: a hero draws the traced weapons of the skin and breaks them, moment by moment on one sheet.
+  `tools/screenshot.sh <folder>/last.png res://game/dev/trace_bench.tscn 100000 --out=<folder> --hero=shirou --side=front`.
+- `set_bench.tscn`: a set of a `set` cue in the arena with its hero standing in it, from the set's own cameras; prints the draw calls.
+  `tools/screenshot.sh <folder>/last.png res://game/dev/set_bench.tscn 100000 --out=<folder> --set=unlimited_blade_works --hero=archer --moments=open_0.4_horizon,idle_1.0_wide`.

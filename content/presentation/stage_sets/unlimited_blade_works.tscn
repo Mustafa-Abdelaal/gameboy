@@ -1,0 +1,293 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/battle/stage_sets/blade_works.gd" id="1"]
+[ext_resource type="Shader" path="res://game/battle/stage_sets/blade_works_sky.gdshader" id="2"]
+[ext_resource type="Shader" path="res://game/battle/stage_sets/blade_works_ground.gdshader" id="3"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/ground.res" id="4"]
+[ext_resource type="Shader" path="res://game/battle/stage_sets/blade_works_gears.gdshader" id="5"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/gears.tres" id="6"]
+[ext_resource type="Texture2D" path="res://assets/weapons/twin_blades/twin_blades_color.png" id="7"]
+[ext_resource type="Shader" path="res://game/battle/stage_sets/blade_works_swords.gdshader" id="8"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_kanshou_near.tres" id="9"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_kanshou_far.tres" id="10"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_bakuya_near.tres" id="11"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_bakuya_far.tres" id="12"]
+[ext_resource type="Texture2D" path="res://assets/weapons/caladbolg/caladbolg_color.png" id="13"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_caladbolg_near.tres" id="14"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_caladbolg_far.tres" id="15"]
+[ext_resource type="Texture2D" path="res://assets/weapons/caliburn/caliburn_color.png" id="16"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_caliburn_near.tres" id="17"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_caliburn_far.tres" id="18"]
+[ext_resource type="Texture2D" path="res://assets/weapons/gram/gram_color.png" id="19"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_gram_near.tres" id="20"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_gram_far.tres" id="21"]
+[ext_resource type="Texture2D" path="res://assets/weapons/excalibur/excalibur_color.png" id="22"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_excalibur_near.tres" id="23"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_excalibur_far.tres" id="24"]
+[ext_resource type="Shader" path="res://game/battle/stage_sets/blade_works_smoke.gdshader" id="25"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/smoke.tres" id="26"]
+[ext_resource type="Shader" path="res://game/battle/stage_sets/blade_works_embers.gdshader" id="27"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/embers.tres" id="28"]
+[ext_resource type="Shader" path="res://game/battle/stage_sets/blade_works_fire.gdshader" id="29"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/tube.res" id="30"]
+[ext_resource type="Shader" path="res://game/battle/stage_sets/blade_works_light.gdshader" id="31"]
+
+[sub_resource type="SphereMesh" id="Ball"]
+radius = 125.0
+height = 250.0
+radial_segments = 48
+rings = 24
+
+[sub_resource type="SphereMesh" id="LightBall"]
+radius = 118.0
+height = 236.0
+radial_segments = 24
+rings = 12
+
+[sub_resource type="ShaderMaterial" id="Sky"]
+render_priority = 0
+shader = ExtResource("2")
+
+[sub_resource type="ShaderMaterial" id="Ground"]
+render_priority = 0
+shader = ExtResource("3")
+
+[sub_resource type="ShaderMaterial" id="Gears"]
+render_priority = 0
+shader = ExtResource("5")
+
+[sub_resource type="ShaderMaterial" id="Kinds_twin"]
+render_priority = 0
+shader = ExtResource("8")
+shader_parameter/paint = ExtResource("7")
+
+[sub_resource type="ShaderMaterial" id="Kinds_caladbolg"]
+render_priority = 0
+shader = ExtResource("8")
+shader_parameter/paint = ExtResource("13")
+
+[sub_resource type="ShaderMaterial" id="Kinds_caliburn"]
+render_priority = 0
+shader = ExtResource("8")
+shader_parameter/paint = ExtResource("16")
+
+[sub_resource type="ShaderMaterial" id="Kinds_gram"]
+render_priority = 0
+shader = ExtResource("8")
+shader_parameter/paint = ExtResource("19")
+
+[sub_resource type="ShaderMaterial" id="Kinds_excalibur"]
+render_priority = 0
+shader = ExtResource("8")
+shader_parameter/paint = ExtResource("22")
+
+[sub_resource type="ShaderMaterial" id="Smoke"]
+render_priority = 1
+shader = ExtResource("25")
+
+[sub_resource type="ShaderMaterial" id="Embers"]
+render_priority = 3
+shader = ExtResource("27")
+
+[sub_resource type="ShaderMaterial" id="Fire"]
+render_priority = 2
+shader = ExtResource("29")
+
+[sub_resource type="ShaderMaterial" id="Light"]
+render_priority = 10
+shader = ExtResource("31")
+
+[sub_resource type="Animation" id="open"]
+length = 2.0
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:opened")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="idle"]
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:opened")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="close"]
+length = 1.0
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:opened")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="Clips"]
+_data = {
+&"close": SubResource("close"),
+&"idle": SubResource("idle"),
+&"open": SubResource("open")
+}
+
+[node name="UnlimitedBladeWorks" type="Node3D"]
+script = ExtResource("1")
+hides_arena_from = 0.44
+gives_arena_back_in = Array[StringName]([&"close"])
+gives_arena_back_from = 0.56
+horizon = Color(1, 0.74, 0.46, 1)
+middle = Color(0.74, 0.46, 0.5, 1)
+top = Color(0.17, 0.21, 0.44, 1)
+sunlight = Color(1, 0.87, 0.7, 1)
+shade = Color(0.56, 0.5, 0.64, 1)
+fire = Color(1, 0.55, 0.2, 1)
+fire_strength = 3.0
+haze_from = 18.0
+haze_to = 90.0
+haze_most = 0.8
+
+[node name="Sky" type="MeshInstance3D" parent="."]
+material_override = SubResource("Sky")
+cast_shadow = 0
+mesh = SubResource("Ball")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+material_override = SubResource("Ground")
+cast_shadow = 0
+mesh = ExtResource("4")
+
+[node name="Gears" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Gears")
+cast_shadow = 0
+multimesh = ExtResource("6")
+
+[node name="KanshouNear" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_twin")
+cast_shadow = 1
+multimesh = ExtResource("9")
+
+[node name="KanshouFar" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_twin")
+cast_shadow = 0
+multimesh = ExtResource("10")
+
+[node name="BakuyaNear" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_twin")
+cast_shadow = 1
+multimesh = ExtResource("11")
+
+[node name="BakuyaFar" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_twin")
+cast_shadow = 0
+multimesh = ExtResource("12")
+
+[node name="CaladbolgNear" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_caladbolg")
+cast_shadow = 1
+multimesh = ExtResource("14")
+
+[node name="CaladbolgFar" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_caladbolg")
+cast_shadow = 0
+multimesh = ExtResource("15")
+
+[node name="CaliburnNear" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_caliburn")
+cast_shadow = 1
+multimesh = ExtResource("17")
+
+[node name="CaliburnFar" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_caliburn")
+cast_shadow = 0
+multimesh = ExtResource("18")
+
+[node name="GramNear" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_gram")
+cast_shadow = 1
+multimesh = ExtResource("20")
+
+[node name="GramFar" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_gram")
+cast_shadow = 0
+multimesh = ExtResource("21")
+
+[node name="ExcaliburNear" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_excalibur")
+cast_shadow = 1
+multimesh = ExtResource("23")
+
+[node name="ExcaliburFar" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_excalibur")
+cast_shadow = 0
+multimesh = ExtResource("24")
+
+[node name="Smoke" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Smoke")
+cast_shadow = 0
+multimesh = ExtResource("26")
+
+[node name="Embers" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Embers")
+cast_shadow = 0
+multimesh = ExtResource("28")
+
+[node name="FireRing" type="MeshInstance3D" parent="."]
+material_override = SubResource("Fire")
+cast_shadow = 0
+mesh = ExtResource("30")
+
+[node name="Light" type="MeshInstance3D" parent="."]
+material_override = SubResource("Light")
+cast_shadow = 0
+mesh = SubResource("LightBall")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Clips")
+}
+
+[node name="wide_from" type="Marker3D" parent="."]
+transform = Transform3D(0.96715, -0.02517, -0.25297, 0.00000, 0.99509, -0.09899, 0.25422, 0.09574, 0.96240, -3.40000, 1.10000, 17.50000)
+metadata/fov = 48.0
+
+[node name="wide_to" type="Marker3D" parent="."]
+transform = Transform3D(0.97357, -0.01643, -0.22778, 0.00000, 0.99741, -0.07193, 0.22837, 0.07003, 0.97105, -2.60000, 1.50000, 16.20000)
+metadata/fov = 48.0
+
+[node name="horizon_from" type="Marker3D" parent="."]
+transform = Transform3D(0.88583, 0.01956, -0.46359, 0.00000, 0.99911, 0.04214, 0.46401, -0.03733, 0.88504, -9.00000, 5.50000, 21.00000)
+metadata/fov = 55.0
+
+[node name="horizon_to" type="Marker3D" parent="."]
+transform = Transform3D(0.92033, -0.01439, -0.39088, 0.00000, 0.99932, -0.03679, 0.39114, 0.03386, 0.91971, -6.50000, 3.20000, 20.00000)
+metadata/fov = 55.0
+
+[node name="hero_from" type="Marker3D" parent="."]
+transform = Transform3D(-0.92981, 0.04945, 0.36471, 0.00000, 0.99093, -0.13437, -0.36805, -0.12494, -0.92137, 1.60000, 0.90000, 7.20000)
+metadata/fov = 42.0
+
+[node name="hero_to" type="Marker3D" parent="."]
+transform = Transform3D(-0.93834, 0.03398, 0.34403, 0.00000, 0.99516, -0.09829, -0.34571, -0.09223, -0.93380, 1.10000, 1.10000, 8.20000)
+metadata/fov = 42.0

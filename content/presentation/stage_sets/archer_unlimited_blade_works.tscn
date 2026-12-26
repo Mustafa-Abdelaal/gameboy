@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://content/presentation/stage_sets/unlimited_blade_works.tscn" id="1"]
+
+[node name="UnlimitedBladeWorks" instance=ExtResource("1")]
+horizon = Color(0.86, 0.42, 0.18, 1)
+middle = Color(0.42, 0.17, 0.1, 1)
+top = Color(0.15, 0.06, 0.05, 1)
+sunlight = Color(1, 0.68, 0.44, 1)
+shade = Color(0.5, 0.34, 0.32, 1)
+fire = Color(1.0, 0.45, 0.12, 1)
+haze_from = 9.0
+haze_to = 62.0
+haze_most = 0.9
+smoke = 1.0
