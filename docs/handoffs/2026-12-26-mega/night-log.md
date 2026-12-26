@@ -9,7 +9,6 @@
 | implementer-hard | Mash: basic and light are built but the shield goes through her and does not face the enemy; steer the shield, then redo both | helper-2 | (started 07:35) |
 | implementer-hard | A second model that fights along (creature in a move, companion beside the hero, companion attacks) | helper-3 | (started 07:26) |
 | implementer | Shirou: his heavy; bend the knees in the light's last blow; blades gone sooner | helper-4 | (started 07:40) |
-| (a command) | full check on everything joined by 07:40 | check (only for checks) | (started 07:40) |
 
 ## Done
 - The full check runs its six short read-only checks three at a time instead of one after another (`9c3255ab`, joined).
@@ -32,6 +31,7 @@
 - Shirou's four moves are planned from the Unlimited Blade Works story, each with its source (`pipeline/shirou/briefs/Shirou_moves.md`). The owner's kit replaces the plan when it can be read.
 - Alice speaks Japanese in all moves (5 of 12 lines are real clips, 7 made by the voice model). Alice, Gintoki and Mash have battle-moment lines too, all real recordings; not yet heard in a played battle. The boss's second phase has its own music, changing on the beat.
 - Shirou's basic "Trace On" and light "Trace, Again" (3 hits, his copies break), filmed and looked at. The film tool says no on small points (hand 0.7 to 0.8 m from the enemy, the blade covers it; one foot slides 16 cm).
+- 08:11: the full check PASSED, all 8 parts, on everything joined by 07:40.
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
