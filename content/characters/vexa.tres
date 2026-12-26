@@ -13,6 +13,9 @@
 [resource]
 script = ExtResource("script")
 id = &"vexa"
+elements = Array[StringName]([&"dark"])
+combat_class = &"assassin"
+combat_type = &"physical"
 weapon_class = &"sword"
 display_name = "Vexa Ro"
 description = "A filler character made with tools/make_character.sh."

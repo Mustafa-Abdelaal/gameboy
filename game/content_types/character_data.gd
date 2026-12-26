@@ -12,6 +12,16 @@ extends Resource
 ## Set it back to false (or remove the line) when the run row and weapon are added.
 @export var pending_roster: bool = false
 
+@export_group("Attributes")
+## One or two of Attributes.ELEMENTS, the main one first. None = this hero cannot take toughness off.
+@export var elements: Array[StringName] = []
+## One of Attributes.CLASSES (empty = no class advantage either way).
+@export var combat_class: StringName
+## One of Attributes.COMBAT_TYPES (empty = none).
+@export var combat_type: StringName
+## Ids from BalanceConfig.tags. The battle never reads them.
+@export var tags: Array[StringName] = []
+
 @export_group("Stats")
 @export var max_hp: int = 0
 @export var attack: int = 0

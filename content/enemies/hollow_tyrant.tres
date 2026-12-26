@@ -84,6 +84,9 @@ shield = ExtResource("shield")
 [resource]
 script = ExtResource("1")
 id = &"hollow_tyrant"
+weaknesses = Array[StringName]([&"light", &"fire", &"cosmic"])
+combat_class = &"berserker"
+combat_type = &"physical"
 display_name = "Hollow Tyrant"
 max_hp = 4000
 attack = 100

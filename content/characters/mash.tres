@@ -16,6 +16,10 @@
 [resource]
 script = ExtResource("script")
 id = &"mash"
+elements = Array[StringName]([&"light"])
+combat_class = &"shielder"
+combat_type = &"physical"
+tags = Array[StringName]([&"servant"])
 weapon_class = &"shield_spear"
 pending_roster = true
 display_name = "Mash"

@@ -57,6 +57,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_sandbox(res, problems)
 		elif res is BalanceConfig:
 			_check_balance(res, problems)
+		elif res is ClassTable:
+			problems.append_array(res.validate())
 		elif res is EndlessConfig:
 			_check_endless(res, problems)
 		elif res is StageData:
@@ -838,6 +840,7 @@ static func _check_move(s: MoveData, problems: PackedStringArray, checked: Dicti
 	if checked.has(s):
 		return
 	checked[s] = true
+	_check_elements(s, s.elements, problems)
 	if s.impact < 0:
 		problems.append("%s: impact must not be negative" % _label(s))
 	if s.effects.is_empty():
@@ -900,7 +903,36 @@ static func _total_healing(m: MoveData) -> float:
 	return total
 
 
+## Every name in `names` must be one of `known`.
+static func _check_names(res: Resource, field: String, names: Array, known: Array, problems: PackedStringArray) -> void:
+	for name in names:
+		if not known.has(name):
+			problems.append("%s: unknown %s '%s'" % [_label(res), field, name])
+
+
+static func _check_elements(res: Resource, elements: Array[StringName], problems: PackedStringArray) -> void:
+	_check_names(res, "element", elements, Attributes.ELEMENTS, problems)
+	if elements.size() > 2:  # tune-ok
+		problems.append("%s: has more than two elements" % _label(res))
+
+
+## Class and combat type of a hero or enemy; empty means none.
+static func _check_class_and_type(res: Resource, combat_class: StringName, combat_type: StringName, problems: PackedStringArray) -> void:
+	if not combat_class.is_empty():
+		_check_names(res, "class", [combat_class], Attributes.CLASSES, problems)
+	if not combat_type.is_empty():
+		_check_names(res, "combat type", [combat_type], Attributes.COMBAT_TYPES, problems)
+
+
 static func _check_character(c: CharacterData, problems: PackedStringArray, checked: Dictionary) -> void:
+	_check_elements(c, c.elements, problems)
+	if c.elements.is_empty():
+		warnings.append("%s: has no element, so it can't break toughness" % _label(c))
+	_check_class_and_type(c, c.combat_class, c.combat_type, problems)
+	if c.combat_class == Attributes.ENEMY_ONLY_CLASS:
+		problems.append("%s: the class '%s' is for enemies only" % [_label(c), c.combat_class])
+	if _balance != null:
+		_check_names(c, "tag", c.tags, _balance.tags.keys(), problems)
 	_check_stats(c, problems)
 	if c.poise < 0:
 		problems.append("%s: poise must not be negative" % _label(c))
@@ -1033,6 +1065,10 @@ static func _check_enemy(e: EnemyData, problems: PackedStringArray, checked: Dic
 		problems.append("%s: flat_damage_cut must not be negative" % _label(e))
 	if e.shield_layers < 0:
 		problems.append("%s: shield_layers must not be negative" % _label(e))
+	_check_names(e, "weakness", e.weaknesses, Attributes.ELEMENTS, problems)
+	if e.shield_layers > 0 and e.weaknesses.is_empty():
+		problems.append("%s: has shield_layers but no weakness, so nothing can break it" % _label(e))
+	_check_class_and_type(e, e.combat_class, e.combat_type, problems)
 	if e.poise < 0:
 		problems.append("%s: poise must not be negative" % _label(e))
 	if not EnemyData.SIZE_CLASSES.has(e.size_class):
@@ -1159,8 +1195,14 @@ static func _check_balance(b: BalanceConfig, problems: PackedStringArray) -> voi
 		problems.append("%s: assist_turn_delay_multiplier must be above 0" % _label(b))
 	if b.follow_up_turns_per_break < 0 or b.follow_up_chain_limit < 0:
 		problems.append("%s: follow_up_turns_per_break and follow_up_chain_limit must not be negative" % _label(b))
-	if b.layer_damage_multiplier <= 0 or b.break_damage_multiplier <= 0 or b.break_turns < 1:
-		problems.append("%s: layer_damage_multiplier and break_damage_multiplier must be above 0, break_turns at least 1" % _label(b))
+	if b.layer_damage_multiplier <= 0 or b.break_damage_multiplier <= 0 or b.break_delay < 0:
+		problems.append("%s: layer_damage_multiplier and break_damage_multiplier must be above 0, break_delay not negative" % _label(b))
+	if b.combat_type_bonus <= 0:
+		problems.append("%s: combat_type_bonus must be above 0" % _label(b))
+	if b.class_table == null:
+		problems.append("%s: class_table is empty" % _label(b))
+	else:
+		problems.append_array(b.class_table.validate())
 	if b.support_buff_warn_total < 0:
 		problems.append("%s: support_buff_warn_total must not be negative" % _label(b))
 	if b.minimum_damage < 0 or b.energy_on_hit_taken < 0:

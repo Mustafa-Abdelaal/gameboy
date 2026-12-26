@@ -13,6 +13,10 @@
 [resource]
 script = ExtResource("script")
 id = &"shirou"
+elements = Array[StringName]([&"arcane"])
+combat_class = &"saber"
+combat_type = &"physical"
+tags = Array[StringName]([&"magician", &"swordsman"])
 pending_roster = true
 display_name = "Shirou"
 description = "Emiya Shirou in his school uniform. His moves are borrowed until his own kit is built."

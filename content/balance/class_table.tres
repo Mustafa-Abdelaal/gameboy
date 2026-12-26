@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ClassTable" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/class_table.gd" id="1_table"]
+
+[resource]
+script = ExtResource("1_table")
+id = &"class_table"
+columns = Array[StringName]([&"saber", &"archer", &"lancer", &"rider", &"caster", &"assassin", &"berserker", &"shielder", &"ruler", &"alter_ego", &"avenger", &"moon_cancer", &"foreigner", &"pretender", &"beast"])
+rows = {
+&"saber": PackedFloat32Array(1, 0.5, 2, 1, 1, 1, 2, 1, 0.5, 1, 1, 1, 1, 1, 0.5),
+&"archer": PackedFloat32Array(2, 1, 0.5, 1, 1, 1, 2, 1, 0.5, 1, 1, 1, 1, 1, 0.5),
+&"lancer": PackedFloat32Array(0.5, 2, 1, 1, 1, 1, 2, 1, 0.5, 1, 1, 1, 1, 1, 0.5),
+&"rider": PackedFloat32Array(1, 1, 1, 1, 2, 0.5, 2, 1, 0.5, 1, 1, 1, 1, 1, 0.5),
+&"caster": PackedFloat32Array(1, 1, 1, 0.5, 1, 2, 2, 1, 0.5, 1, 1, 1, 1, 1, 0.5),
+&"assassin": PackedFloat32Array(1, 1, 1, 2, 0.5, 1, 2, 1, 0.5, 1, 1, 1, 1, 1, 0.5),
+&"berserker": PackedFloat32Array(1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1, 1.5, 1.5, 1.5, 1.5, 0.5, 1.5, 0.5),
+&"shielder": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+&"ruler": PackedFloat32Array(1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 0.5, 2, 1, 1, 2),
+&"alter_ego": PackedFloat32Array(0.5, 0.5, 0.5, 1.5, 1.5, 1.5, 2, 1, 1, 1, 1, 1, 2, 0.5, 2),
+&"avenger": PackedFloat32Array(1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 0.5, 1, 1, 2),
+&"moon_cancer": PackedFloat32Array(1, 1, 1, 1, 1, 1, 2, 1, 0.5, 1, 2, 1, 1, 1, 2),
+&"foreigner": PackedFloat32Array(1, 1, 1, 1, 1, 1, 2, 1, 1, 0.5, 1, 1, 2, 2, 2),
+&"pretender": PackedFloat32Array(1.5, 1.5, 1.5, 0.5, 0.5, 0.5, 2, 1, 1, 2, 1, 1, 0.5, 1, 2),
+&"beast": PackedFloat32Array(1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 2, 1, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1)
+}

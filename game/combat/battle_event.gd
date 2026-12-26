@@ -7,7 +7,8 @@ extends RefCounted
 ## ACTION_USED           source = user, move, targets = everyone it affects
 ## DAMAGE_DEALT          source = attacker, target, amount, is_crit, hit_index, value = target HP after
 ##                       (one event per hit, also for a 0 hit), hit_tier (index into HitTierBands, from the move's
-##                       impact minus the target's poise), delivery (MoveData.Delivery), attacker_size
+##                       impact minus the target's poise), delivery (MoveData.Delivery), attacker_size, weakness (the hit's element is on
+##                       the target's list), class_multiplier and type_multiplier (1.0 = no advantage either way)
 ## HIT_RETARGETED        source = attacker, target = the new target the remaining hits go to
 ## ENEMY_ENTERED         target = a queued enemy that stepped onto the field (its slot is target.slot)
 ## HEALED                source = healer, target, amount (HP actually restored), value = HP after
@@ -51,9 +52,9 @@ extends RefCounted
 ## STATUS_CLEANSED      source = caster, target = holder, amount = how many bad statuses were removed (one STATUS_EXPIRED
 ##                       per removed status comes just before it), effect = the CleanseEffect (its pop text)
 ## LAYER_LOST            target = enemy, amount = layers left, value = its most layers. Right after the DAMAGE_DEALT of the hit
-## LAYERS_BROKEN         target = enemy, value = turns it stays broken. Right after the LAYER_LOST of the last layer
-## LAYERS_REFILLED       target = enemy, amount = layers it has again. When its broken turns run out
-## TURN_SKIPPED has amount 1 when the unit was stunned and 2 when it was broken (layers), else 0.
+## LAYERS_BROKEN         target = enemy. Right after the LAYER_LOST of the last layer; its next turn is pushed back
+## LAYERS_REFILLED       target = enemy, amount = layers it has again. Right after the TURN_STARTED of its delayed turn
+## TURN_SKIPPED has amount 1 when the unit was stunned, else 0.
 ## A telegraphed attack that fires is a normal ACTION_USED (source = boss) with the usual damage events;
 ## one that finds no target (marked hero swapped out) is a TURN_SKIPPED.
 
@@ -96,6 +97,10 @@ var move: MoveData
 var amount: int
 var value: int
 var is_crit: bool
+## DAMAGE_DEALT: see the list above.
+var weakness := false
+var class_multiplier := 1.0
+var type_multiplier := 1.0
 ## DAMAGE_DEALT, UNIT_DEFEATED: tier of the hit (0 = lowest), how the move travels, and the attacker's size class.
 var hit_tier: int = 0
 var delivery: MoveData.Delivery = MoveData.Delivery.MELEE

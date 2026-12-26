@@ -34,6 +34,11 @@ var moves: Array[MoveData] = []
 var enemy_entries: Array[EnemyMoveEntry] = []
 ## Taken off every hit after percentage defense.
 var flat_damage_cut: int = 0
+## Attributes (docs/plans/attributes.md): heroes have elements, enemies have weaknesses.
+var elements: Array[StringName] = []
+var weaknesses: Array[StringName] = []
+var combat_class: StringName
+var combat_type: StringName
 ## Hit weight shrugged off and size class (spec 06, animation only).
 var poise: int = 0
 var size_class: StringName = &"normal"
@@ -69,10 +74,10 @@ var charge_left: int = 0
 var charge_damage: int = 0
 var charge_broken := false
 ## Shield layers (enemies, from EnemyData.shield_layers): the most, how many are left, and
-## own turns left while broken (lost turns and bonus damage; 0 = not broken). BattleSim manages them.
+## whether it is broken (bonus damage until its next turn starts). BattleSim manages them.
 var layers_max: int = 0
 var layers: int = 0
-var broken_turns_left: int = 0
+var broken := false
 
 
 ## Sets the energy to `share` of the maximum (0 to 1), rounded to a whole point.
@@ -100,6 +105,9 @@ static func from_character(c: CharacterData, slot_index: int, back_row := false)
 	unit.crit_chance = c.crit_chance
 	unit.crit_damage = c.crit_damage
 	unit.poise = c.poise
+	unit.elements = c.elements
+	unit.combat_class = c.combat_class
+	unit.combat_type = c.combat_type
 	unit.support_skill = c.support_skill
 	return unit
 
@@ -131,6 +139,9 @@ static func from_enemy(e: EnemyData, slot_index: int, key_index: int) -> Combata
 	unit.flat_damage_cut = e.flat_damage_cut
 	unit.poise = e.poise
 	unit.size_class = e.size_class
+	unit.weaknesses = e.weaknesses
+	unit.combat_class = e.combat_class
+	unit.combat_type = e.combat_type
 	unit.layers_max = e.shield_layers
 	unit.layers = e.shield_layers
 	unit.enemy_entries = e.moves.duplicate()
@@ -209,7 +220,7 @@ func rescale_wait(old_speed: float) -> void:
 		action_value *= old_speed / now
 
 
-## True while a stun status or a layer break makes this unit lose its turns.
+## True while a stun status makes this unit lose its turns.
 func is_stunned() -> bool:
 	for s in statuses:
 		if s.effect is StunEffect:
@@ -218,7 +229,7 @@ func is_stunned() -> bool:
 
 
 func is_broken() -> bool:
-	return broken_turns_left > 0
+	return broken
 
 
 func _stat_with_statuses(base: int, stat: StatChangeEffect.Stat, support_share := 0.0) -> float:
