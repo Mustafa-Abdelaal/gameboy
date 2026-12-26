@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ds4781a2gwqlu"
-path="res://.godot/imported/basic_crescent.png-b50baa3adbea02a4cddf1dd797808917.ctex"
+uid="uid://dkgrgan812p00"
+path="res://.godot/imported/Eff_Glow_310.png-133be32d105e9cb1c8b63b9a3b7f2594.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/effects/archer/textures/basic_crescent.png"
-dest_files=["res://.godot/imported/basic_crescent.png-b50baa3adbea02a4cddf1dd797808917.ctex"]
+source_file="res://assets/effects/archer/textures/Eff_Glow_310.png"
+dest_files=["res://.godot/imported/Eff_Glow_310.png-133be32d105e9cb1c8b63b9a3b7f2594.ctex"]
 
 [params]
 

@@ -387,6 +387,7 @@ func _set_blade(mat: ShaderMaterial) -> void:
 	mat.set_shader_parameter("lead", layer.blade_lead)
 	mat.set_shader_parameter("run_in", layer.blade_run_in)
 	mat.set_shader_parameter("body", layer.blade_body)
+	mat.set_shader_parameter("soft", layer.blade_soft)
 	mat.set_shader_parameter("by_order", layer.erode_by_order)
 	mat.set_shader_parameter("opacity", layer.opacity)
 	mat.set_shader_parameter("pull", layer.pull)

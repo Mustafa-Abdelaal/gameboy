@@ -95,6 +95,17 @@ func test_the_ribbon_is_an_arc_between_two_far_frames() -> void:
 		assert_float(ribbon.between(1, share)[1].distance_to(hand)).is_equal_approx(reach, 0.02)
 
 
+func test_the_ribbon_follows_the_real_blade_and_only_its_light_reaches_past_the_tip() -> void:
+	_give_weapon()
+	var ribbon := _ribbon()
+	assert_float(ribbon.layer.blade_reach).is_equal(1.0)  # the plain trail ends at the tip, as before
+	assert_float(ribbon.layer.blade_soft).is_equal(0.0)
+	for layer: SceneFxRampLayer in _preset(&"blade_afterimage").look.layers:
+		assert_int(layer.kind).is_equal(SceneFxRampLayer.Kind.BLADE)
+		assert_float(layer.blade_reach).is_greater(1.0)
+		assert_float(layer.trail_seconds).is_greater(0.1)
+
+
 func test_the_ribbon_waits_while_the_fighter_is_frozen_but_not_forever() -> void:
 	_give_weapon()
 	var ribbon := _ribbon()

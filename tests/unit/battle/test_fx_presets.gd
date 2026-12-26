@@ -6,7 +6,7 @@ const FRAME := 1.0 / 60.0
 const SHELF: Array[StringName] = [
 	&"glint", &"bolt_small", &"hit_burst", &"embers", &"dust_puff", &"blast", &"shock_floor", &"ground_slam",
 	&"charge_gather", &"magic_circle", &"pillar", &"aftermath_smoke",
-	&"slash_arc", &"blade_trail", &"hit_blunt", &"dash_lines", &"vanish_mark", &"appear_mark", &"aura", &"launch_streak", &"mega_blast", &"soot_cloud",
+	&"slash_arc", &"blade_trail", &"blade_afterimage", &"hit_blunt", &"dash_lines", &"vanish_mark", &"appear_mark", &"aura", &"launch_streak", &"mega_blast", &"soot_cloud",
 	&"debris_rocks", &"ground_crack", &"lump_burst", &"spark_shower", &"glitter", &"ember_drift", &"mote_gather", &"drops", &"air_streaks", &"lens_cinders", &"afterglow", &"paper_dust", &"body_trail", &"splinters", &"stamp_rim", &"drips", &"lens_lumps",
 ]
 

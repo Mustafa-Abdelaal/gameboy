@@ -14,12 +14,12 @@ end_frame = 3
 script = ExtResource("2")
 name = &"travel"
 start_frame = 3
-end_frame = 9
+end_frame = 7
 
 [sub_resource type="Resource" id="beat_2"]
 script = ExtResource("2")
 name = &"cut"
-start_frame = 9
+start_frame = 7
 end_frame = 24
 
 [sub_resource type="Resource" id="beat_3"]
@@ -61,7 +61,7 @@ frame = -24
 kind = &"path"
 scope = 0
 who = 1
-path = PackedStringArray("for 10", "3 toward 0", "9 toward 8.7 in_out", "46 toward 8.7", "60 home in_out")
+path = PackedStringArray("for 10", "3 toward 0", "7 toward 8.7 out", "46 toward 8.7", "60 home in_out")
 
 [sub_resource type="Resource" id="cue_2"]
 script = ExtResource("3")

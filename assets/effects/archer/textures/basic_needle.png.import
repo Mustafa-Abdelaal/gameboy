@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d075ofjmwvlhs"
-path="res://.godot/imported/basic_streak.png-1112080d2d94ddfc933daf5e2735c68b.ctex"
+uid="uid://toywryv8hxhu"
+path="res://.godot/imported/basic_needle.png-3cbe255d271fe012fc275b07d4691b3f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/effects/archer/textures/basic_streak.png"
-dest_files=["res://.godot/imported/basic_streak.png-1112080d2d94ddfc933daf5e2735c68b.ctex"]
+source_file="res://assets/effects/archer/textures/basic_needle.png"
+dest_files=["res://.godot/imported/basic_needle.png-3cbe255d271fe012fc275b07d4691b3f.ctex"]
 
 [params]
 
