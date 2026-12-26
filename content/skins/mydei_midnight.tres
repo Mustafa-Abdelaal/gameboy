@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_recolour.gd" id="recolour"]
+[ext_resource type="Script" path="res://game/content_types/recolour_part.gd" id="part"]
+[ext_resource type="Resource" path="res://content/skins/mydei_default.tres" id="base"]
+
+[sub_resource type="Resource" id="body"]
+script = ExtResource("part")
+mesh_name = "Body"
+dyes = {
+4: Color(1, 0.84, 0.55, 0.65),
+5: Color(0.3, 0.5, 1, 0.92),
+7: Color(1, 0.62, 0.18, 1)
+}
+
+[sub_resource type="Resource" id="colours"]
+script = ExtResource("recolour")
+parts = Array[ExtResource("part")]([SubResource("body")])
+
+[resource]
+script = ExtResource("script")
+id = &"mydei_midnight"
+display_name = "Mydei (Midnight)"
+base = ExtResource("base")
+recolour = SubResource("colours")
