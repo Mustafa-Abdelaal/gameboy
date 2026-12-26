@@ -5,8 +5,8 @@ extends Control
 ## content/presentation/result_screen.tres (ResultScreenConfig), the shared HUD colors from the HudConfig.
 ## The title and the info lines are written by battle.gd, and it decides what the buttons do.
 
-## Which buttons the panel offers. WON: go on. LOST: retry or quit. ENDLESS: play again, change squad, main
-## menu. RUN: go on in the node-map run, or main menu.
+## Which buttons the panel offers. WON and ENDLESS: play again, change squad, main menu. LOST: the same with
+## Retry. RUN: go on in the node-map run, or main menu.
 enum Choice { WON, LOST, ENDLESS, RUN }
 
 @onready var _dim: ColorRect = $Dim
@@ -101,11 +101,9 @@ func _reset() -> void:
 func _offer(cfg: ResultScreenConfig, choice: Choice) -> void:
 	var texts: Dictionary[Button, String] = {}
 	match choice:
-		Choice.WON:
-			texts = {_menu: cfg.continue_text}
 		Choice.LOST:
-			texts = {_restart: cfg.retry_text, _menu: cfg.quit_text}
-		Choice.ENDLESS:
+			texts = {_restart: cfg.retry_text, _squad: cfg.change_squad_text, _menu: cfg.main_menu_text}
+		Choice.WON, Choice.ENDLESS:
 			texts = {_restart: cfg.play_again_text, _squad: cfg.change_squad_text, _menu: cfg.main_menu_text}
 		Choice.RUN:
 			texts = {_restart: cfg.continue_text, _menu: cfg.main_menu_text}
