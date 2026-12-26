@@ -32,11 +32,11 @@ const LOOKS := {
 }
 ## The torn flames on each arm, metres. bone, bone at its other end: from, to (shares of that length), half width.
 const ARM_FLAMES := {
-	"ForeArm": ["Hand", -0.25, 1.95, 2.9],
+	"ForeArm": ["Hand", -0.25, 2.05, 3.2],
 	"UpperArm": ["ForeArm", -0.05, 1.10, 2.0],
 }
 ## The loose scraps beside the waist, metres: sideways, from, to, half width.
-const WAIST_FLAMES: Array[Array] = [[2.9, 0.3, 5.2, 1.0], [-3.0, 0.0, 4.4, 1.1]]
+const WAIST_FLAMES: Array[Array] = [[2.7, 0.2, 5.0, 1.3], [-2.7, 0.0, 4.4, 1.3]]
 ## How many steps a blade's sheet has along it, so that it can bend.
 const BLADE_STEPS := 40
 ## How big the flames round the arms are while it holds blades (1 = the big ones of the hand signs).

@@ -7,17 +7,17 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, ambient
 
 // 0 no blade, 1 all of it: it shoots out of the fist.
 instance uniform float blades : hint_range(0.0, 1.0) = 1.0;
-uniform vec3 pale_color = vec3(0.10, 2.10, 5.4);
-uniform vec3 blade_color = vec3(0.0, 0.95, 4.2);
-uniform vec3 glow_color = vec3(0.01, 0.0, 1.9);
+uniform vec3 pale_color = vec3(0.04, 1.05, 2.4);
+uniform vec3 blade_color = vec3(0.0, 0.42, 1.7);
+uniform vec3 glow_color = vec3(0.01, 0.0, 1.5);
 // metres
 uniform float tip = 9.6;
 uniform float pommel = 2.1;
-uniform float half_width = 1.05;
+uniform float half_width = 1.15;
 uniform float grip_width = 0.24;
-uniform float curve = 2.6;
+uniform float curve = 3.4;
 uniform float sway = 0.7;
-uniform float glow_reach = 2.0;
+uniform float glow_reach = 1.7;
 uniform float burst_size = 2.2;
 // the burst is drawn as if it were this much nearer, so it covers the fist
 uniform float burst_pull = 1.3;
@@ -62,7 +62,7 @@ void vertex() {
 // Half the width of the blade at this height, metres.
 float width_at(float y) {
 	float s = clamp((y - 0.6) / (tip - 0.6), 0.0, 1.0);
-	return (grip_width + half_width * pow(sin(PI * pow(s, 0.62)), 0.8)) * (1.0 - pow(s, 10.0)) * smoothstep(-pommel, -pommel + 0.8, y);
+	return (grip_width + half_width * pow(max(0.0, sin(PI * pow(s, 0.62))), 0.8)) * (1.0 - pow(s, 10.0)) * smoothstep(-pommel, -pommel + 0.8, y);
 }
 
 void fragment() {
@@ -86,10 +86,11 @@ void fragment() {
 		beyond = max(max(at.y - tip * 0.97, -pommel - at.y), 0.0);
 	}
 	float soft = length(vec2(max(-inside, 0.0), beyond));
-	float glow = pow(max(0.0, 1.0 - soft / glow_reach), 2.4) * 0.70;
+	float glow = pow(max(0.0, 1.0 - soft / glow_reach), 2.2) * 0.62;
 	float flame = smoothstep(0.0, 0.10, inside) * step(beyond, 0.0);
+	float deep = smoothstep(0.05, 0.40, inside);
 	float mottle = cloud(vec3(at.x * 1.6, at.y * 0.9 - TIME * 2.0, 1.0));
-	vec3 hot = mix(blade_color, pale_color, smoothstep(0.34, 0.56, mottle));
+	vec3 hot = mix(blade_color, pale_color, deep * smoothstep(0.30, 0.58, mottle));
 	ALBEDO = mix(glow_color, hot, flame);
 	ALPHA = max(glow, flame) * smoothstep(0.0, 0.06, left);
 }

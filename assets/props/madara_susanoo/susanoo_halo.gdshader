@@ -4,8 +4,8 @@ render_mode unshaded, cull_front, depth_draw_never, shadows_disabled, ambient_li
 #include "susanoo_common.gdshaderinc"
 
 uniform vec3 halo_color = vec3(0.02, 0.0, 1.9);
-uniform float reach = 1.15;
-uniform float strength : hint_range(0.0, 1.0) = 0.62;
+uniform float reach = 0.95;
+uniform float strength : hint_range(0.0, 1.0) = 0.45;
 
 varying vec3 rest;
 varying float birth;
@@ -22,5 +22,5 @@ void fragment() {
 	float left = left_over(birth, height, rest, going());
 	float facing = abs(dot(normalize(NORMAL), VIEW));
 	ALBEDO = halo_color;
-	ALPHA = strength * pow(facing, 3.2) * above_ground(height) * smoothstep(0.0, 0.12, left);
+	ALPHA = strength * pow(facing, 2.6) * above_ground(height) * smoothstep(0.0, 0.12, left);
 }

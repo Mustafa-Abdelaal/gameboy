@@ -6,9 +6,9 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, ambient
 uniform vec3 core_color = vec3(0.17, 0.06, 4.6);
 uniform vec3 soft_color = vec3(0.04, 0.01, 2.0);
 // The bright middle is never wider than this many pixels to each side.
-uniform float most_pixels = 1.1;
+uniform float most_pixels = 1.6;
 uniform float core_width : hint_range(0.01, 0.9) = 0.179;
-uniform float soft : hint_range(0.0, 1.0) = 0.30;
+uniform float soft : hint_range(0.0, 1.0) = 0.42;
 uniform float pull = 0.10;
 
 varying vec3 rest;

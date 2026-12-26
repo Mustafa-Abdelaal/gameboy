@@ -4,7 +4,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, ambient
 #include "susanoo_common.gdshaderinc"
 
 uniform vec3 eye_color : source_color = vec3(0.86, 1.0, 1.0);
-uniform float glow = 2.6;
+uniform float glow = 1.5;
 
 varying vec3 rest;
 varying float birth;

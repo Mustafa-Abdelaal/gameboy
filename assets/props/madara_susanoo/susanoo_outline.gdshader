@@ -4,8 +4,8 @@ render_mode unshaded, cull_front, depth_draw_never, shadows_disabled, ambient_li
 #include "susanoo_common.gdshaderinc"
 
 uniform vec3 line_color = vec3(0.17, 0.06, 4.6);
-uniform float pixels = 2.1;
-uniform float most_metres = 0.14;
+uniform float pixels = 3.4;
+uniform float most_metres = 0.16;
 
 varying vec3 rest;
 varying float birth;

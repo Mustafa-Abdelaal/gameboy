@@ -6,11 +6,11 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, ambient
 
 // 0 none, 1 the big flames of the hand signs.
 instance uniform float flames : hint_range(0.0, 1.0) = 1.0;
-uniform vec3 mid_color = vec3(0.066, 0.020, 0.80);
-uniform vec3 deep_color = vec3(0.045, 0.016, 0.32);
-uniform vec3 line_color = vec3(0.12, 0.05, 3.6);
+uniform vec3 mid_color = vec3(0.064, 0.020, 0.72);
+uniform vec3 deep_color = vec3(0.038, 0.013, 0.22);
+uniform vec3 line_color = vec3(0.17, 0.06, 4.2);
 uniform float solid : hint_range(0.0, 1.0) = 0.58;
-uniform float pixels = 1.7;
+uniform float pixels = 2.6;
 uniform float rise = 1.1;
 // drawn as if it were this much further away, so the arm it belongs to stays in front
 uniform float push = 1.6;
@@ -41,11 +41,11 @@ void fragment() {
 	}
 	float s = COLOR.g;
 	float off = abs(COLOR.r * 2.0 - 1.0);
-	vec3 p = vec3(at.x * 0.85, at.y * 0.55 - TIME * rise, own * 37.0);
-	float ragged = noise3(p) * 0.58 + noise3(p * vec3(2.3, 2.1, 1.0) + 5.0) * 0.30 + noise3(p * vec3(4.7, 4.1, 1.0)) * 0.12;
+	vec3 p = vec3(at.x * 1.05, (at.y - abs(at.x) * 0.5) * 0.62 - TIME * rise, own * 37.0 + TIME * 0.15);
+	float ragged = noise3(p) * 0.46 + noise3(p * vec3(2.3, 2.1, 1.0) + 5.0) * 0.34 + noise3(p * vec3(4.9, 4.3, 1.0)) * 0.20;
 	float shape = smoothstep(0.0, 0.22, s) * (1.0 - 0.95 * smoothstep(0.55, 1.0, s));
-	float field = shape * 0.98 - off * 0.80 + (ragged - 0.62) * 1.25;
-	field = min(field, (1.0 - off) * 0.6);
+	float field = shape * 0.98 - off * 0.80 + (ragged - 0.62) * 2.0 - (1.0 - flames) * 0.18;
+	field = min(field, (1.0 - off) * 1.4);
 	if (field < 0.0) {
 		discard;
 	}

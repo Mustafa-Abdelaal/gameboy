@@ -1001,7 +1001,7 @@ def make_ribs(surface):
             x = wide * math.sin(r) * (1.0 + 0.10 * math.cos(r))
             y = spine_y - deep * (1.0 + math.cos(r))
             # from the spine it climbs a little, then droops to the front
-            zz = z - 2.15 * (1 - back) ** 0.85
+            zz = z - 1.20 * (1 - back) ** 0.62
             # never out through the skin
             centre = Vector((0, 0.1, zz))
             out = Vector((x, y, zz)) - centre
@@ -1009,7 +1009,7 @@ def make_ribs(surface):
             if room is not None:
                 out *= min(1.0, max(0.2, (room - centre).length - 0.46) / out.length)
             path.append(centre + out)
-        p, f = tube(path, [0.34] * 48, 12, True)
+        p, f = tube(path, [0.29] * 48, 12, True)
         add(p, f, [0.08 + 0.035 * i + 0.14 * (abs(v.y - spine_y) / (2 * deep)) for v in p])
     return np.array(points), faces, np.array(birth)
 
@@ -1102,10 +1102,10 @@ def pose_ready(rig):
 def pose_raise(rig):
     """All four blades up before they fall: the front pair crosses over the head, the back pair stands beside it."""
     hold_blades(rig, {
-        "FrontL": ((0.80, -0.36, 0.46), (0.12, -0.48, 0.87), (-0.62, -0.30, 0.72)),
-        "FrontR": ((-0.80, -0.36, 0.46), (-0.12, -0.48, 0.87), (0.62, -0.36, 0.70)),
-        "BackL": ((0.88, 0.10, 0.44), (0.58, -0.10, 0.81), (0.46, -0.30, 0.84)),
-        "BackR": ((-0.88, 0.10, 0.44), (-0.58, -0.10, 0.81), (-0.46, -0.30, 0.84)),
+        "FrontL": ((0.78, -0.40, 0.46), (0.02, -0.46, 0.88), (-0.84, -0.04, 0.54)),
+        "FrontR": ((-0.78, -0.40, 0.46), (-0.02, -0.46, 0.88), (0.84, -0.10, 0.54)),
+        "BackL": ((0.88, 0.10, 0.44), (0.58, -0.10, 0.81), (0.52, 0.05, 0.85)),
+        "BackR": ((-0.88, 0.10, 0.44), (-0.58, -0.10, 0.81), (-0.52, 0.05, 0.85)),
     }, 4)
 
 

@@ -6,7 +6,7 @@ render_mode unshaded, cull_back, depth_draw_never, shadows_disabled, ambient_lig
 
 uniform vec3 bone_color = vec3(0.16, 0.10, 1.35);
 uniform vec3 edge_color = vec3(0.21, 0.13, 2.9);
-uniform float solid : hint_range(0.0, 1.0) = 0.50;
+uniform float solid : hint_range(0.0, 1.0) = 0.42;
 uniform float from_front : hint_range(0.0, 1.0) = 0.10;
 uniform float pull = 1.9;
 
@@ -32,7 +32,7 @@ void fragment() {
 		discard;
 	}
 	float turn = 1.0 - clamp(dot(normalize(NORMAL), VIEW), 0.0, 1.0);
-	float edge = smoothstep(0.62, 0.82, turn);
+	float edge = turn * turn * 0.35 + 0.65 * smoothstep(0.55, 0.85, turn);
 	ALBEDO = mix(bone_color, edge_color, edge);
 	ALPHA = mix(solid, 0.80, edge) * seen * above_ground(height);
 }
