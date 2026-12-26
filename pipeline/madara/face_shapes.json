@@ -11,7 +11,7 @@
 		"half_smile": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Lid_Narrow": 0.6, "Mouth_Smirk": 0.8}}},
 		"smug": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Lid_Narrow": 0.9, "Brow_Up": 0.15, "Mouth_Smirk": 1}}},
 		"hurt": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Lid_Wince": 0.85, "Brow_Pain": 1, "Mouth_Grit": 1}}},
-		"hurt_heavy": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Lid_Wince": 1, "Brow_Pain": 1, "Mouth_Shout": 0.5, "Mouth_Grit": 0.12}}},
+		"hurt_heavy": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Lid_Wince": 1, "Brow_Pain": 1, "Mouth_Shout": 0.5}}},
 		"surprised": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Lid_Wide": 1, "Brow_Up": 0.9, "Mouth_O": 0.45}}},
 		"sad": {"shapes": {"SK_CHR_Madara": {"Lips_Shut": 1, "Lid_Shut": 0.5, "Brow_Pain": 0.5, "Mouth_Frown": 0.5}}}
 	}

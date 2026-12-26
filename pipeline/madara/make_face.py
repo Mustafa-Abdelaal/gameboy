@@ -226,11 +226,12 @@ class Face:
         a = np.radians(degrees); y, z = p[:, 1] - JAW_HINGE[0], p[:, 2] - JAW_HINGE[1]
         return np.stack([np.zeros(len(p)), y * np.cos(a) - z * np.sin(a) - y, y * np.sin(a) + z * np.cos(a) - z], 1)
 
-    def mouth(self, open=0.0, up=0.0, down=0.0, corner=(0, 0), corner_r=None, chin=0.85, teeth_up=0.0, teeth_low=0.0, tongue=0.0, back=0.0, round=0.0, press=0.0, pout=0.0, squeeze=0.0, full=0.55):
+    def mouth(self, open=0.0, up=0.0, down=0.0, corner=(0, 0), corner_r=None, chin=0.85, teeth_up=0.0, teeth_low=0.0, tongue=0.0, back=0.0, round=0.0, press=0.0, pout=0.0, squeeze=0.0, hide=0.0, full=0.55):
         """open: degrees the jaw turns. up / down: mm the lips part on top of that. corner: (out, up) mm of the corners, corner_r: the
         same for his right one. teeth_up / teeth_low: mm the rows rise. back: mm they sink. round: share the mouth gets narrower.
         press: share of the slit that closes. squeeze: share the teeth
-        get narrower, so none shows at the corners of a shut mouth. full: how boxy the opening is (small = boxy)."""
+        get narrower, so none shows at the corners of a shut mouth. full: how boxy the opening is (small = boxy).
+        hide: share the lower teeth shrink into a small lump behind the lip; standing tall they show as one loose fang from above."""
         m, X = self.m, self.m.X; x, y, z = X.T
         value = np.zeros((len(X), 3)); fixed = self.still.copy()
         fixed |= self.skin & ~self.bag & ((y > 1597) | (z < 35))
@@ -260,6 +261,7 @@ class Face:
             d[row] = turn * self.jaw(X[row], open) + [0, rise, -back]
             if row is self.tongue: d[row, 2] -= 1.2 * tongue
             d[row, 0] -= (round * 0.9 + squeeze) * x[row]
+        low = self.teeth_low; d[low] += hide * 0.88 * ([0, SLIT_Y - 19, X[low][:, 2].mean()] - X[low])
         return d
 
     def measure_slit(self):
@@ -288,11 +290,11 @@ def build(face):
         "Brow_Up": brows(4.6, 5.0, 3.4, 0.0),
         "Brow_Pain": brows(-2.2, -3.4, -3.4, 3.0),
         # with the lips shut the teeth and the tongue go down and back, out of sight; the shapes that show them bring them back
-        "Lips_Shut": mouth(press=1.0, teeth_up=4.0, teeth_low=-8.0, tongue=6.5, back=4.0, squeeze=0.14),
-        "Mouth_A01": mouth(open=9.0, up=0.8, corner=(-1.2, 0.0), teeth_up=-4.4, teeth_low=-3.0, tongue=2.0),
-        "Mouth_O": mouth(open=7.5, up=1.4, round=0.34, pout=1.2, teeth_up=-2.0, teeth_low=-7.0, tongue=2.0),
-        "Mouth_Shout": mouth(open=13.0, up=2.6, corner=(0.6, -0.8), teeth_up=-5.0, teeth_low=-9.0, tongue=2.5, full=0.42),
-        "Mouth_Grit": mouth(open=1.0, up=2.6, down=2.2, corner=(2.6, -1.0), teeth_up=-4.6, teeth_low=8.7, back=-4.0, squeeze=-0.14, full=0.3),
+        "Lips_Shut": mouth(press=1.0, teeth_up=4.0, tongue=6.5, back=4.0, squeeze=0.14, hide=1.0),
+        "Mouth_A01": mouth(open=9.0, up=0.8, corner=(-1.2, 0.0), teeth_up=-4.4, tongue=2.0),
+        "Mouth_O": mouth(open=7.5, up=1.4, round=0.34, pout=1.2, teeth_up=-2.0, tongue=2.0),
+        "Mouth_Shout": mouth(open=13.0, up=2.6, corner=(0.6, -0.8), teeth_up=-5.0, tongue=2.5, full=0.42),
+        "Mouth_Grit": mouth(open=1.0, up=2.6, down=2.2, corner=(2.6, -1.0), teeth_up=-8.0, tongue=3.0, back=-4.0, squeeze=-0.14, full=0.3),
         "Mouth_Smirk": mouth(corner=(1.6, 3.6), corner_r=(0.5, 0.9)),
         "Mouth_Frown": mouth(corner=(0.4, -2.6), up=0.3),
     }
