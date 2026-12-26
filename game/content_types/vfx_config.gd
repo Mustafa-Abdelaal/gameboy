@@ -75,6 +75,8 @@ extends Resource
 @export_group("Shield")
 @export var shield_color: Color
 @export var shield_alpha: float
+## How solid the edge of the shield bubble looks (the body uses shield_alpha).
+@export var shield_rim_alpha: float
 @export var shield_radius: float
 @export var shield_pop_time: float
 @export var shield_flash_alpha: float

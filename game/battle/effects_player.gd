@@ -1493,6 +1493,7 @@ func _make_bubble(local_chest: Vector3) -> Node3D:
 	mat.shader = BUBBLE_SHADER
 	mat.set_shader_parameter("color", _vfx.shield_color)
 	mat.set_shader_parameter("base_alpha", _vfx.shield_alpha)
+	mat.set_shader_parameter("rim_alpha", _vfx.shield_rim_alpha)
 	mat.set_shader_parameter("hex_scale", _vfx.shield_hex_scale)
 	mat.set_shader_parameter("hex_alpha", _vfx.shield_alpha * 2.0)  # tune-ok
 	mat.set_shader_parameter("wave_speed", _vfx.shield_wave_speed)
