@@ -73,10 +73,14 @@ How to play:
 - When it is a hero's turn, the bottom bar shows Basic, Skill and Ultimate with their names and
   costs (SP = the party's shared skill points; the ultimate needs a full energy bar). Greyed
   out means you can't use it right now.
-- Click a button to choose the action. Rings show who it can hit: white is the current target,
-  red the other choices (yellow is whoever's turn it is).
-- Click a ringed unit to use the action on it, or press Enter (or Confirm) to use it on the
-  white-ringed one. Healing skills aim at your heroes and pick the most hurt one by default.
+- Pick the move first: click its button or press Q (basic), E (light) or R (heavy). The basic is
+  already picked. Rings show who it can hit: white is the current target, red the other choices
+  (yellow is whoever's turn it is).
+- Then pick the target: click a ringed unit, or move with A/D, W/S or the arrows. Use the move with
+  Space, Enter, the same move key, Confirm, or a second click on the target. Healing skills aim at
+  your heroes and pick the most hurt one by default.
+- Ultimates: 1 to 4 (number row or numpad), or click a hero card. Pick the target the same way;
+  Escape or right click takes it back before it is used.
 - Enemies act by themselves after a short pause. The strip at the top shows the next 8 turns.
 - Win or lose, the end screen offers Restart (same battle) and Main Menu.
 
