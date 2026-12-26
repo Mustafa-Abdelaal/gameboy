@@ -99,7 +99,7 @@ N | -30 | hit_heavy_body          | the kick
 N | -8 | swing_heavy             | the fist
 N | 0   | mydei_heavy_hit         | the punch
 N | 40  | mydei_layer_heavy_stone | far away, the enemy lands; we only see his face
-N | 46 | gintoki_vo_heavy | Next. After the crash
+N | 46 | gintoki_vo_heavy | Ore no kachi da na (I win). After the crash
 D | -148>-98 | coat and hair | trails behind the run
 D | 0>20     | coat and hair | blown by the punch, then one swing
 ```

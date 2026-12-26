@@ -49,9 +49,9 @@ V | 0>16     | slash_arc steel M across_rl | CORE  | target's chest             
 V | 0>14     | hit_blunt steel S           | CORE  | target's chest                | small, the knock of the wood
 M | -119>-40 | target  | follow | goes in with him, stops with him | both fighters once he has arrived
 M | 18>36    | neutral | return | smooth                           | battle view
-N | -26 | gintoki_vo_basic | There.
 N | -8 | swing         | the wooden sword cuts the air
 N | 0  | mydei_light_hit | dry, dull knock of wood on the body
+N | 10 | gintoki_vo_basic | Itchou agari (And that's that). After the knock
 D | -119>-29 | coat and sleeves | trails the run and the step
 D | 2>22     | coat and hair    | one soft swing
 ```

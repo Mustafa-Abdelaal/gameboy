@@ -49,3 +49,6 @@ move_swing_sounds = {
 }
 ultimate_takeover = ExtResource("ult_takeover")
 toon_preset = ExtResource("style_toon")
+hurt_sound = &"gintoki_vo_hurt"
+hurt_heavy_sound = &"gintoki_vo_hurt_heavy"
+defeat_sound = &"gintoki_vo_die"

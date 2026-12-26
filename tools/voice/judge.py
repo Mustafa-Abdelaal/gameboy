@@ -42,6 +42,21 @@ def kana(text):
 _kakasi = None
 
 
+def kana_of_words(said):
+    """The sounds of all the heard words together, and which word each sound came from. A recogniser cuts Japanese into
+    pieces of words, and a kanji read on its own reads differently, so the whole sentence is read at once."""
+    owner = [i for i, w in enumerate(said) for _ in w]
+    kana("")
+    flat, at, here = [], [], 0
+    for part in _kakasi.convert("".join(said)):
+        sounds = kana(part["orig"]) if part["orig"].isascii() else kana(part["hira"])
+        for n, k in enumerate(sounds):
+            flat.append(k)
+            at.append(owner[min(here + n * len(part["orig"]) // len(sounds), len(owner) - 1)])
+        here += len(part["orig"])
+    return flat, at
+
+
 def words(text, language="English"):
     if language == "Japanese":
         return kana(text)
@@ -124,10 +139,13 @@ def cut_out(ears, path, want, out, language="English"):
     x = load(path)
     _, _, said = hear(ears, x, language)
     flat, at = [], []
-    for i, w in enumerate(said):
-        for k in words(w[0], language):
-            flat.append(k)
-            at.append(i)
+    if language == "Japanese":
+        flat, at = kana_of_words([w[0] for w in said])
+    else:
+        for i, w in enumerate(said):
+            for k in words(w[0]):
+                flat.append(k)
+                at.append(i)
     want = words(want, language)
     hit = next((i for i in range(len(flat) - len(want) + 1) if flat[i:i + len(want)] == want), None)
     if hit is None:

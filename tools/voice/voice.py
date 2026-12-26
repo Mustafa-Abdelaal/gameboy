@@ -352,6 +352,12 @@ def wire_face(h, text):
         return text
     if "\nmouth = " in m.group(0):
         return text
+    lib = re.search(r'^library = ExtResource\("([^"]+)"\)', m.group(0), re.M)
+    path = lib and re.search(r'^\[ext_resource [^\]]*path="res://([^"]+)" id="%s"\]' % lib.group(1), text, re.M)
+    full = path and os.path.join(REPO, path.group(1))
+    if full and os.path.exists(full) and b"Mouth_A01" not in open(full, "rb").read():
+        print("NOTE: %s's face has no mouth shape (posed by bones), so no mouth" % h.v("skin"))
+        return text
     ext = ""
     if "face_mouth.gd" not in text:
         ext += '[ext_resource type="Script" path="res://game/content_types/face_mouth.gd" id="mouth"]\n'
