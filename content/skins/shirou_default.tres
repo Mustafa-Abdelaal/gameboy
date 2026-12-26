@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/shirou_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/traced/shirou_twin_blades.tres" id="blades"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/shirou_basic.tres" id="tl_basic"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/shirou_light.tres" id="tl_light"]
 
 [resource]
 script = ExtResource("script")
@@ -18,7 +19,7 @@ anim_hit = &"imported/Shared_mydei_light_hit"
 anim_defeat = &"imported/Shared_mydei_defeat"
 move_anims = {
 &"shirou_basic": [&"custom/Shirou_Basic_TraceOn"],
-&"shirou_light": [&"imported/Shared_mydei_light"],
+&"shirou_light": [&"custom/Shirou_Light_TraceAgain"],
 &"shirou_heavy": [&"imported/Shared_mydei_heavy"],
 &"shirou_ultimate": [&"imported/Shared_mydei_ultimate"]
 }
@@ -32,8 +33,10 @@ moments = {
 }
 traced_pair = ExtResource("blades")
 timelines = {
-&"shirou_basic": ExtResource("tl_basic")
+&"shirou_basic": ExtResource("tl_basic"),
+&"shirou_light": ExtResource("tl_light")
 }
 move_hit_sounds = {
-&"shirou_basic": &"hit_heavy"
+&"shirou_basic": &"hit_heavy",
+&"shirou_light": &"hit_heavy"
 }
