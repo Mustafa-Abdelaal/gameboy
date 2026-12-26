@@ -27,9 +27,9 @@ COLOUR: cold white-blue
 A | -106>-98 | ready  | none   | none         | upright | none   | planted   | ease  | stands with the shield at her right side, left hand hangs loose | Mix_Idle 0.00-0.13
 A | -98>-66  | run    | body   | forward      | bent    | lean   | run       | even  | runs in, the shield close in front of her right shoulder, left hand swings loose | Shared_hsr_maid_FastRun
 A | -66>-48  | pounce | body   | forward      | air     | lean   | off_floor | even  | dives the last metres flat behind the shield, left hand loose by her side | Shared_hsr_maid_FastRun
-A | -48>-22  | gather | R_hand | back         | deep    | lean   | step_R    | build | lands low, the shield goes back beside her right hip, left hand hangs loose | HSR_Saber_LowReady 0.00-0.18
-A | -22>-4   | wait   | R_hand | none         | deep    | lean   | planted   | drift | coiled behind the shield, eyes on the enemy, left hand hangs loose | HSR_Saber_LowReady 0.18-0.28
-A | -4>2     | strike | R_hand | forward      | deep    | deep   | step_R    | burst | first blow: pushes the shield flat into the chest, left hand loose behind her | ual2/Shield_Dash 0.05-0.15
+A | -48>-22  | gather | R_hand | back         | deep    | lean   | step_R    | build | lands low, the shield goes back beside her right hip, left hand hangs loose | custom/HeavySlash 0.45-0.53
+A | -22>-4   | wait   | R_hand | none         | deep    | lean   | planted   | drift | coiled behind the shield, eyes on the enemy, left hand hangs loose | custom/HeavySlash 0.53-0.65
+A | -4>2     | strike | body | forward      | deep    | deep   | step_R    | burst | first blow: pushes the shield flat into the chest, left hand loose behind her | ual2/Shield_Dash 0.05-0.15
 A | 2>22   | gather | R_hand | right | deep | lean | planted | build | the shield rolls over like a wheel to her right side, she stays low, left hand hangs loose | ual2/Sword_Dash 0.02-0.12
 A | 22>26  | strike | R_hand | left | deep | lean | planted | burst | second blow: the rim swings across from her right to her left, left hand hangs loose | ual2/Sword_Dash 0.12-0.18
 A | 26>46   | gather | R_hand | down_forward | deep | lean | planted | build | the shield sinks beside her left knee, eyes on the enemy, left hand hangs loose | ual2/Sword_Dash 0.18-0.35
@@ -47,7 +47,7 @@ E | 24>48    | jolt   | the upper body is knocked round to one side
 E | 48>72    | jolt   | chin and chest go up
 E | 72>88    | skid   | pressed down and pushed back on both feet
 E | 88>100   | stand  | catches itself and glares at her
-C | 0 | R_hand | chest | hit | 0.00 | L1 | 4 | short white-blue flash, straight ahead | hit_light, dull metal
+C | 0 | body | chest | hit | 0.00 | L1 | 4 | short white-blue flash, straight ahead | hit_light, dull metal
 C | 24 | R_hand | shoulder | hit | 0.00 | L1 | 4 | flat flash, sideways | hit_light, a little higher
 C | 48 | R_hand | chest | hit | 0.00 | L1 | 4 | small flash, upward | hit_light, higher again
 C | 72 | R_hand | chest | hit | 0.00 | L2 | 8 | wide white-blue flash and dust from the floor | hit_shield, the deepest one
