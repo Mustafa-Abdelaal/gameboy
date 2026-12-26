@@ -17,6 +17,8 @@
 [ext_resource type="AnimationLibrary" path="res://assets/characters/mash/mash_face.res" id="lib_mash"]
 [ext_resource type="Resource" path="res://content/audio/mouth/mash.tres" id="mouth_mash"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/gintoki/gintoki_face.res" id="lib_gintoki"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/madara/madara_face.res" id="lib_madara"]
+[ext_resource type="Resource" path="res://content/audio/mouth/madara.tres" id="mouth_madara"]
 [ext_resource type="Resource" path="res://content/audio/mouth/phainon.tres" id="mouth_phainon"]
 [ext_resource type="Resource" path="res://content/audio/mouth/gilgamesh.tres" id="mouth_gilgamesh"]
 [ext_resource type="Resource" path="res://content/audio/mouth/saber.tres" id="mouth_saber"]
@@ -1032,7 +1034,93 @@ words = Dictionary[StringName, StringName]({
 })
 eyes_shut = Array[StringName]([&"eyes_shut", &"eyes_shut_happy", &"hurt_heavy"])
 
+[sub_resource type="Resource" id="Mouth_madara"]
+script = ExtResource("mouth")
+open_shapes = Dictionary[StringName, float]({
+&"Mouth_A01": 0.9
+})
+mouth_prefix = "Mouth_"
+keep_expression = 0.3
+close_seconds = 0.08
+timings = ExtResource("mouth_madara")
+
+[sub_resource type="Resource" id="Resource_madara"]
+script = ExtResource("2")
+skin_id = &"madara_default"
+library = ExtResource("lib_madara")
+idle = &"neutral"
+moments = {
+&"attack": &"focused",
+&"defeat": &"sad",
+&"hit": &"hurt",
+&"hit_heavy": &"hurt_heavy",
+&"ultimate": &"focused",
+&"victory": &"half_smile"
+}
+hold_seconds = {
+&"hurt": 0.9,
+&"hurt_heavy": 1.7,
+&"shout": 1.4,
+&"surprised": 1.0
+}
+parts = Dictionary[String, StringName]({
+"Brow_": &"brows",
+"Lid_": &"lids",
+"Lips_": &"mouth",
+"Mouth_": &"mouth"
+})
+pace = SubResource("Pace_default")
+paces = Dictionary[StringName, ExtResource("pace")]({
+&"angry": SubResource("Pace_angry"),
+&"eyes_shut": SubResource("Pace_shut"),
+&"half_smile": SubResource("Pace_smug"),
+&"hurt": SubResource("Pace_snap"),
+&"hurt_heavy": SubResource("Pace_snap"),
+&"shout": SubResource("Pace_surprise"),
+&"smug": SubResource("Pace_smug"),
+&"surprised": SubResource("Pace_surprise")
+})
+back_pace = SubResource("Pace_back")
+leave_paces = Dictionary[StringName, ExtResource("pace")]({
+&"hurt": SubResource("Pace_pain_leave"),
+&"hurt_heavy": SubResource("Pace_pain_leave")
+})
+rest_clip = &"neutral"
+min_strength = 0.4
+blink_close_frames = 5
+blink_shut_frames = 2
+blink_open_frames = 8
+blink_frames_before_contact = 20
+blink_frames_after_contact = 10
+blink_clip = &"blink"
+blink_min_seconds = 2.5
+blink_max_seconds = 6.0
+slow_blink_seconds = 0.35
+blink_in = Array[StringName]([&"neutral", &"focused", &"half_smile", &"smug", &"angry", &"sad"])
+words = Dictionary[StringName, StringName]({
+&"big_grin": &"smug",
+&"calm_menace": &"focused",
+&"cold": &"focused",
+&"comic_pause": &"neutral",
+&"delighted": &"half_smile",
+&"determined": &"focused",
+&"effort": &"shout",
+&"grin": &"smug",
+&"innocent": &"neutral",
+&"oh": &"surprised",
+&"pain": &"hurt",
+&"pleased": &"half_smile",
+&"relief": &"half_smile",
+&"serious": &"focused",
+&"smile": &"half_smile",
+&"smirk": &"half_smile",
+&"wide_smile": &"smug",
+&"wink": &"half_smile"
+})
+eyes_shut = Array[StringName]([&"eyes_shut", &"hurt", &"hurt_heavy"])
+mouth = SubResource("Mouth_madara")
+
 [resource]
 script = ExtResource("1")
 id = &"face_expressions"
-sets = Array[ExtResource("2")]([SubResource("Resource_welt"), SubResource("Resource_alice"), SubResource("Resource_saber"), SubResource("Resource_phainon"), SubResource("Resource_mydei"), SubResource("Resource_mash"), SubResource("Resource_gintoki"), SubResource("Resource_archer"), SubResource("Resource_gilgamesh"), SubResource("Resource_shirou")])
+sets = Array[ExtResource("2")]([SubResource("Resource_welt"), SubResource("Resource_alice"), SubResource("Resource_saber"), SubResource("Resource_phainon"), SubResource("Resource_mydei"), SubResource("Resource_mash"), SubResource("Resource_gintoki"), SubResource("Resource_madara"), SubResource("Resource_archer"), SubResource("Resource_gilgamesh"), SubResource("Resource_shirou")])

@@ -1,0 +1,13 @@
+{"parts": [
+  {"clip": "imported/Shared_mydei_idle", "to": 0.13, "blend": 0.167},
+  {"clip": "imported/Shared_hsr_male_FastRun", "from": 0.02, "to": 0.627, "speed": 1.21, "arms": "Arms_Back", "blend": 0},
+  {"clip": "imported/Shared_hsr_male_FastRun", "from": 0.02, "to": 0.607, "speed": 1.21, "arms": "Arms_Back", "blend": 0.117},
+  {"clip": "imported/Shared_ual1_Sword_Attack", "from": 0.103, "to": 0.24, "speed": 0.63, "blend": 0},
+  {"clip": "imported/Shared_ual1_Sword_Attack", "from": 0.241, "to": 0.26, "speed": 0.08, "planned_speed": 0.08, "blend": 0},
+  {"clip": "imported/Shared_ual1_Sword_Attack", "from": 0.276, "to": 0.39, "speed": 0.98, "blend": 0.333},
+  {"clip": "Shirou_Light_TraceAgain_hand", "blend": 0.117},
+  {"clip": "imported/Shared_saber_Ani_Skill03", "from": 0.868, "to": 1.228, "speed": 1.44, "blend": 0.05},
+  {"clip": "imported/Shared_saber_Ani_Skill03", "from": 1.812, "to": 1.834, "speed": 1.3, "blend": 0},
+  {"clip": "imported/Shared_saber_Ani_Skill03", "from": 1.969, "to": 2.25, "speed": 1.12, "blend": 0.067},
+  {"clip": "imported/Shared_mydei_idle", "to": 0.17}
+]}

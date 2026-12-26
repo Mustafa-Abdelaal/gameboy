@@ -59,8 +59,7 @@ V | -41>-17 | dust_puff light S on hero      | SMOKE | under his feet as he land
 V | -6>14   | blade_trail steel M      | CORE  | along the white blade      | 1 m
 V | 0>14    | slash_arc steel M down_left | CORE | target's chest           | 1.4 m, one line
 V | 0>14    | spark_shower_snap light S | BODY | target's chest             | a few sparks
-M | -121>-91 | face   | cut    | still  | waist to hair, both hands
-M | -91>18    | target | cut    | still  | both fighters from the side, head to knees, he runs into the picture
+M | -121>18   | wide   | follow | smooth | him from the side, both hands, he runs in
 M | 18>36     | neutral| return | smooth | battle view
 N | -119 | layer_lattice_hum | the lines run along the blades
 N | -93 | layer_lattice_chime | the blades are finished
