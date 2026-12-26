@@ -2,10 +2,11 @@
 
   python3 pipeline/madara/make_tengai_set.py
 
-Everything that is seen (two meteors, clouds, shadow, two explosions, lights, four cameras) is described here as
+Everything that is seen (two meteors, the sky and its parting cloud, shadow, two explosions, lights, four cameras) is described here as
 "where it is at card frame f"; the script cuts that into the set's states, the same frames as the card's
 `set tengai` row (pipeline/madara/forms/Madara_Ultimate_TengaiShinsei.form.md). Change a number here and run it
-again. The meshes are made by make_meteor.py.
+again. The meshes are made by make_meteor.py, the rock, air and
+sky are drawn by the shaders in assets/props/madara/.
 
 Places are metres: 0,0,0 = the floor in the middle of the enemies, +Z towards Madara (about 11.5 away), +X = the
 right of the picture seen from behind him.
@@ -107,8 +108,10 @@ def up_along(way, at=(0, 0, 0)):
 
 # ---------------------------------------------------------------- the scene
 
-SUBS, NODES, TRACKS, EDITABLE = [], [], [], []
-MESHES = ("rock", "chunk", "flame", "puff")
+FILES, SUBS, NODES, TRACKS, EDITABLE = [], [], [], [], []
+MESHES = ("one", "two", "chunk", "shell", "puff")
+MADARA = "res://assets/props/madara/"
+SKY_RADIUS = 520.0      # beyond the arena's backdrop and both meteors
 
 
 def resource(kind, ident, **props):
@@ -137,6 +140,26 @@ def paint(ident, albedo, add_=False, see=False, texture=None, billboard=False, v
     return resource("StandardMaterial3D", ident, **props)
 
 
+def texture(name):
+    ident = "tex_" + name.split(".")[0]
+    FILES.append('[ext_resource type="Texture2D" path="%s%s" id="%s"]\n' % (MADARA, name, ident))
+    return 'ExtResource("%s")' % ident
+
+
+def shader(ident, name, priority=0, **params):
+    """A material with one of meteor_<name>.gdshader. params: the uniforms that differ from the shader's own."""
+    code = "shader_" + name
+    line = '[ext_resource type="Shader" path="%smeteor_%s.gdshader" id="%s"]\n' % (MADARA, name, code)
+    if line not in FILES:
+        FILES.append(line)
+    props = {"shader": 'ExtResource("%s")' % code}
+    if priority:
+        props["render_priority"] = str(priority)
+    for key, value in params.items():
+        props["shader_parameter/" + key] = value
+    return resource("ShaderMaterial", ident, **props)
+
+
 def radial(ident, stops):
     """A round soft picture: [(share from the middle, rgba)]."""
     g = resource("Gradient", "g_" + ident, offsets="PackedFloat32Array(%s)" % ", ".join(num(s) for s, _ in stops),
@@ -156,7 +179,7 @@ def model(name, parent, mesh, material, transform=None, **props):
     here = node(name, "Node3D", parent, **(dict(transform=transform) if transform else {}))
     inst = here + "/M"
     NODES.append('[node name="M" parent="%s" instance=ExtResource("%s")]\n' % (here, mesh))
-    child = dict(rock="Rock", chunk="Chunk", flame="Flame", puff="Puff")[mesh]
+    child = mesh.capitalize()
     more = "\n".join("%s = %s" % p for p in dict(cast_shadow="0", material_override=material, **props).items())
     NODES.append('[node name="%s" parent="%s" index="0"]\n%s\n' % (child, inst, more))
     EDITABLE.append(inst)
@@ -232,53 +255,38 @@ def spin(f, rate, start=(0.0, 0.0, 0.0)):
     return tuple(s + r * (f + 300) / 60.0 for s, r in zip(start, rate))
 
 
-def meteor(name, size, way, a, b, rate, seed, tilt, shown_from=None):
-    """way: [(frame, place)]. size: radius in metres. -> fn(frame) place"""
-    rng = random.Random(seed)
+def meteor(name, mesh, size, way, a, b, rate, tilt, seen=None):
+    """way: [(frame, place)]. size: radius in metres. seen(f): when it shows, from a to b if not given. -> fn(frame) place"""
     place = lambda f: keys(f, way)
     root = node(name, "Node3D", ".")
-    shown(root, shown_from if shown_from is not None else a, b)
+    if seen:
+        track(root, "visible", seen, discrete=True)
+    else:
+        shown(root, a, b)
     track(root, "position", place)
-    rock, _ = model("Rock", root, "rock", mat["rock"], basis((size, 0, 0), (0, size, 0), (0, 0, size), (0, 0, 0)))
+    rock, _ = model("Rock", root, mesh, mat["rock"], basis((size, 0, 0), (0, size, 0), (0, 0, size), (0, 0, 0)))
     track(rock, "rotation", lambda f: spin(f, rate, tilt))
     track(rock, "scale", lambda f: (size, size, size))
-    # fire streaming away behind it, up and back along its path
-    back = norm(sub(way[0][1], way[-1][1]))
-    tail = node("Tail", "Node3D", root, transform=up_along(back))
-    for i, (scale, turn) in enumerate(((1.04, 0.0), (0.86, 1.9))):
-        flame, _ = model("Flame%d" % i, tail, "flame", mat["flame"], basis((size * scale, 0, 0), (0, size * scale, 0), (0, 0, size * scale), (0, 0, 0)))
-        phase = turn + i
-        track(flame, "scale", lambda f, s=scale, p=phase: (size * s * (1 + 0.07 * math.sin(f * 0.55 + p)), size * s * (1.0 + 0.2 * math.sin(f * 0.37 + p * 2)), size * s * (1 + 0.07 * math.cos(f * 0.49 + p))))
-        track(flame, "rotation", lambda f, p=phase, d=(1 if i == 0 else -1): (0.0, p + d * f * 0.021, 0.0))
-    # a glow round it
-    halo = node("Halo", "MeshInstance3D", root, cast_shadow="0", mesh=resource("QuadMesh", "halo_%s" % name, material=mat["halo"], size="Vector2(%s, %s)" % (num(size * 3.6), num(size * 3.6))))
-    track(halo, "scale", lambda f: (1 + 0.05 * math.sin(f * 0.43),) * 3)
-    # pieces that break off and fall behind
-    for i in range(7):
-        side = norm((rng.uniform(-1, 1), rng.uniform(-0.6, 1), rng.uniform(-1, 1)))
-        start, speed, small = rng.uniform(0, 1), rng.uniform(0.35, 0.8), size * rng.uniform(0.035, 0.11)
-        bit, _ = model("Bit%d" % i, root, "chunk", mat["rock"])
-        life = lambda f, s=start, v=speed: (s + v * (f + 300) / 60.0) % 1.0
-        track(bit, "position", lambda f, s=side, l=life: add(mul(s, size * (1.0 + 0.7 * l(f))), mul(back, size * 1.7 * l(f))))
-        track(bit, "scale", lambda f, k=small, l=life: (k * math.sin(math.pi * clamp(l(f), 0.02, 0.98)),) * 3)
-        track(bit, "rotation", lambda f, k=i: spin(f, (1.7 + k % 3, 1.1, 0.6 + k % 4 * 0.3)))
+    # the torn air does not turn with the rock: it streams from the side that falls first, tipped a little away
+    # from the camera so that the point its lines leave from sits low on the rock
+    for i, (part, grown) in enumerate((("air", 1.022), ("wisps", 1.11))):
+        k = size * grown
+        tip = up_along((0.06, 1.0, 0.42))
+        holder = node("Air%d" % i, "Node3D", root, transform=tip)
+        ball, _ = model("Shell", holder, "shell", mat[part], basis((k, 0, 0), (0, k, 0), (0, 0, k), (0, 0, 0)))
+        track(ball, "scale", lambda f, w=k, p=i: (w * (1 + 0.006 * math.sin(f * 0.5 + p)),) * 3)
     return place
 
 
-def clouds(name, centre, radius, a, b, seed, push):
-    """A ring of cloud that the meteor shoves apart."""
-    rng = random.Random(seed)
-    root = node(name, "Node3D", ".")
-    shown(root, a, b)
-    for i in range(11):
-        turn = 2 * math.pi * i / 11 + rng.uniform(-0.2, 0.2)
-        far = radius * rng.uniform(1.25, 1.85)
-        high = rng.uniform(-0.18, 0.16) * radius
-        wide = radius * rng.uniform(0.26, 0.5)
-        cloud, mesh = model("C%d" % i, root, "puff", mat["cloud"], transparency="0.6")
-        track(cloud, "position", lambda f, t=turn, r=far, h=high: add(centre, (math.cos(t) * r * (1 + push * out_((f - a) / (b - a))), h, math.sin(t) * r * 0.75 * (1 + push * out_((f - a) / (b - a))))))
-        track(cloud, "scale", lambda f, w=wide: (w * (1 + 0.25 * (f - a) / (b - a)), w * 0.3, w * 0.8 * (1 + 0.25 * (f - a) / (b - a))))
-        track(mesh, "transparency", lambda f: keys(f, [(a, 1.0), (a + 24, 0.6), (b - 40, 0.68), (b - 2, 1.0)]))
+def sky(centres):
+    """The daytime sky with the cloud the meteors push apart. centres: fn(frame) -> (place, radius, how far pushed)."""
+    ball = node("Sky", "MeshInstance3D", ".", cast_shadow="0", gi_mode="0", material_override=mat["sky"],
+                mesh=resource("SphereMesh", "sky_ball", radius=num(SKY_RADIUS), height=num(SKY_RADIUS * 2), radial_segments="48", rings="24"))
+    shown(ball, -304, 109)
+    track(ball, "material_override:shader_parameter/meteor_at", lambda f: centres(f)[0])
+    track(ball, "material_override:shader_parameter/meteor_size", lambda f: centres(f)[1])
+    track(ball, "material_override:shader_parameter/open", lambda f: centres(f)[2])
+    track(ball, "material_override:shader_parameter/fade", lambda f: keys(f, [(-304, 0.0), (-270, 1.0), (60, 1.0), (108, 0.0)]))
 
 
 def burst(tag, at, hit, big, gone, seed):
@@ -381,10 +389,11 @@ mat = {}
 
 
 def build():
-    mat["rock"] = paint("m_rock", (1.25, 1.12, 1.08))
-    mat["flame"] = paint("m_flame", (1.35, 0.9, 0.6, 0.62), add_=True)
-    mat["halo"] = paint("m_halo", (1.0, 1.0, 1.0), add_=True, verts=False, billboard=True, priority=-1,
-                        texture=radial("halo", [(0.0, (1.6, 0.55, 0.1, 0.5)), (0.5, (1.2, 0.33, 0.05, 0.34)), (0.72, (0.8, 0.16, 0.03, 0.14)), (1.0, (0.6, 0.08, 0.02, 0.0))]))
+    tex = {n: texture("meteor_%s.jpg" % n) for n in ("pits", "pits_nor", "cracks", "cracks_nor")}
+    mat["rock"] = shader("m_rock", "rock", pits=tex["pits"], pits_normal=tex["pits_nor"], cracks=tex["cracks"], cracks_normal=tex["cracks_nor"])
+    mat["air"] = shader("m_air", "air", priority=2)
+    mat["wisps"] = shader("m_wisps", "air", priority=3, petals_on="false", strength="0.75")
+    mat["sky"] = shader("m_sky", "sky", priority=-20)
     mat["glow"] = paint("m_glow", (1.0, 1.0, 1.0), add_=True, verts=False, billboard=True,
                         texture=radial("glow", [(0.0, (2.4, 1.7, 0.8, 0.85)), (0.3, (1.8, 0.7, 0.14, 0.6)), (0.65, (1.0, 0.22, 0.04, 0.2)), (1.0, (0.6, 0.08, 0.02, 0.0))]))
     mat["ring"] = paint("m_ring", (2.4, 1.2, 0.45, 0.75), add_=True, verts=False)
@@ -394,17 +403,22 @@ def build():
     mat["ember"] = paint("m_ember", (0.85, 0.2, 0.09))
     mat["smoke"] = paint("m_smoke", (0.34, 0.17, 0.14))
     mat["dust"] = paint("m_dust", (0.52, 0.32, 0.22))
-    mat["cloud"] = paint("m_cloud", (0.36, 0.2, 0.2))
     mat["shadow"] = paint("m_shadow", (1.0, 1.0, 1.0), see=True, verts=False,
                           texture=radial("shadow", [(0.0, (0, 0, 0, 0.85)), (0.55, (0, 0, 0, 0.7)), (1.0, (0, 0, 0, 0.0))]))
 
-    one = meteor("MeteorOne", 17.0, [(-300, (-9.0, 58.0, -38.0)), (-240, (-6.0, 45.0, -28.0)), (-162, (-5.0, 33.0, -20.0)), (-150, (-4.0, 21.0, -14.0)), (HIT_ONE, (-3.0, 8.0, -9.0))],
-                 -304, HIT_ONE + 3, (0.09, 0.16, 0.05), 3, (0.3, 0.5, -0.2))
-    two = meteor("MeteorTwo", 22.0, [(-102, (3.0, 84.0, -52.0)), (-66, (2.0, 70.0, -40.0)), (-30, (1.0, 56.0, -32.0)), (-14, (0.5, 38.0, -23.0)), (HIT_TWO, (0.0, 11.0, -13.0))],
-                 -102, HIT_TWO + 2, (-0.07, 0.11, -0.04), 8, (2.2, 1.1, 0.7))
+    one_way = [(-300, (-12.0, 82.0, -62.0)), (-240, (-9.0, 68.0, -52.0)), (-162, (-8.0, 55.0, -46.0)), (-150, (-6.0, 36.0, -36.0)), (HIT_ONE, (-4.0, 17.0, -26.0))]
+    two_way = [(-102, (5.0, 150.0, -96.0)), (-66, (4.0, 126.0, -80.0)), (-30, (3.0, 104.0, -68.0)), (-14, (2.0, 76.0, -52.0)), (HIT_TWO, (0.0, 34.0, -36.0))]
+    size_one, size_two = 32.0, 44.0
+    # the first one stays where it came down, half in the ground, until the second lands on it
+    rest = (-6.0, -2.0, -30.0)
+    landed = lambda f: -102 <= f < HIT_TWO + 2
+    one = meteor("MeteorOne", "one", size_one, one_way + [(HIT_ONE + 3, one_way[-1][1]), (-103, rest)], -304, HIT_ONE + 3,
+                 (0.015, 0.05, 0.008), (0.3, 0.5, -0.2), seen=lambda f: -304 <= f < HIT_ONE + 3)
+    meteor("MeteorOneLanded", "one", size_one, [(-102, rest)], -102, HIT_TWO + 2, (0.0, 0.0, 0.0), (0.45, 0.6, -0.2), seen=landed)
+    two = meteor("MeteorTwo", "two", size_two, two_way, -102, HIT_TWO + 2, (-0.012, 0.035, -0.007), (2.2, 1.1, 0.7))
 
-    clouds("CloudsOne", (-6.0, 56.0, -34.0), 18.0, -304, -150, 21, 0.45)
-    clouds("CloudsTwo", (1.0, 70.0, -44.0), 22.0, -102, 0, 22, 0.5)
+    sky(lambda f: (one(min(f, HIT_ONE)), size_one, keys(f, [(-304, 0.2), (-162, 1.0)], out_)) if f < -102
+        else (two(min(f, HIT_TWO)), size_two, keys(f, [(-102, 0.3), (HIT_TWO, 1.2)], out_)))
 
     # the shadow that swallows them before the second one arrives
     shade = node("Shadow", "MeshInstance3D", ".", cast_shadow="0", mesh=resource("PlaneMesh", "shadow_plane", material=mat["shadow"], size="Vector2(2, 2)"))
@@ -417,8 +431,6 @@ def build():
     burst("BlastTwo", (0.0, 0.0, -14.0), HIT_TWO, 23.0, 109, 47)
 
     # the light the meteors and the fire throw on the arena and the bodies
-    lamp("MeteorLamp", lambda f: add(mul(add(one(f) if f < HIT_ONE else two(f), (0, 0, 10.0)), 0.55), (0, 2.0, 0)), 60.0,
-         lambda f: keys(f, [(-300, 0.0), (-240, 1.6), (-150, 3.4), (HIT_ONE, 0.0), (-103, 0.0), (-72, 1.2), (-30, 2.4), (-2, 4.0), (0, 0.0)]), (1.0, 0.45, 0.15))
     lamp("FireLamp", lambda f: (0.0, 5.0, -3.0 if f < HIT_TWO - 2 else -5.0), 30.0,
          lambda f: keys(f, [(-146, 0.0), (-139, 4.5), (-120, 2.4), (-80, 0.7), (-60, 0.0), (-2, 0.0), (6, 7.0), (30, 4.0), (70, 2.0), (108, 0.8)]), (1.0, 0.5, 0.18))
 
@@ -440,7 +452,7 @@ def write():
     anims = [animation(*s) for s in STATES]
     library = resource("AnimationLibrary", "library", _data="{\n%s\n}" % ",\n".join('&"%s": SubResource("Animation_%s")' % (s, s) for s, _, _ in sorted(STATES)))
     player = '[node name="AnimationPlayer" type="AnimationPlayer" parent="."]\nlibraries/ = %s\n' % library
-    head = ('[gd_scene format=3]\n\n[ext_resource type="Script" path="res://game/battle/stage_sets/stage_set.gd" id="script"]\n' + glbs)
+    head = ('[gd_scene format=3]\n\n[ext_resource type="Script" path="res://game/battle/stage_sets/stage_set.gd" id="script"]\n' + glbs + "".join(FILES))
     root = '[node name="Tengai" type="Node3D"]\nscript = ExtResource("script")\n'
     last = SUBS.pop()           # the library comes after the clips it names
     text = "\n".join([head] + SUBS + anims + [last, root] + NODES + [player] + ['[editable path="%s"]' % p for p in EDITABLE]) + "\n"
