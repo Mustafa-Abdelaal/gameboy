@@ -25,35 +25,35 @@ chains = Array[Dictionary]([{
 }, {
 "drag": 0.4, "end": &"armorc_001_r_osg", "gravity": 0.3, "radius": 0.0197, "root": &"skirta5_r_exp", "stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"hair003_back_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hair000_back_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"hair003_back_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hair000_back_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"hair_tyoroa003_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hair_tyoroa000_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"hair_tyoroa003_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hair_tyoroa000_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"haira002_flont_osg", "gravity": 0.3, "radius": 0.0103, "root": &"haira000_flont_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"haira002_flont_osg", "gravity": 0.0, "radius": 0.0103, "root": &"haira000_flont_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"haira003_l_osg", "gravity": 0.3, "radius": 0.0103, "root": &"haira000_l_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"haira003_l_osg", "gravity": 0.0, "radius": 0.0103, "root": &"haira000_l_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"haira003_r_osg", "gravity": 0.3, "radius": 0.0103, "root": &"haira000_r_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"haira003_r_osg", "gravity": 0.0, "radius": 0.0103, "root": &"haira000_r_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"hairb002_flont_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hairb000_flont_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"hairb002_flont_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hairb000_flont_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"hairb003_r_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hairb000_sider_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"hairb003_r_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hairb000_sider_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"hairc002_flont_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hairc000_flont_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"hairc002_flont_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hairc000_flont_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"hairc003_l_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hairc000_l_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"hairc003_l_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hairc000_l_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"hairc003_r_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hairc000_r_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"hairc003_r_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hairc000_r_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"haird003_l_osg", "gravity": 0.3, "radius": 0.0103, "root": &"haird000_l_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"haird003_l_osg", "gravity": 0.0, "radius": 0.0103, "root": &"haird000_l_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"haird003_r_osg", "gravity": 0.3, "radius": 0.0103, "root": &"haird000_r_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"haird003_r_osg", "gravity": 0.0, "radius": 0.0103, "root": &"haird000_r_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"haire003_l_osg", "gravity": 0.3, "radius": 0.0103, "root": &"haire000_l_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"haire003_l_osg", "gravity": 0.0, "radius": 0.0103, "root": &"haire000_l_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"haire003_r_osg", "gravity": 0.3, "radius": 0.0103, "root": &"haire000_r_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"haire003_r_osg", "gravity": 0.0, "radius": 0.0103, "root": &"haire000_r_osg_root", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"hairb003_l_osg", "gravity": 0.3, "radius": 0.0103, "root": &"hairx000_l_osg_root", "stiffness": 0.4
+"drag": 0.4, "end": &"hairb003_l_osg", "gravity": 0.0, "radius": 0.0103, "root": &"hairx000_l_osg_root", "stiffness": 1.0
 }])
 gravity_direction = Vector3(0, -1, 0)
 end_bone_length = 0.05
