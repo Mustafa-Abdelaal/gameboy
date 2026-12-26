@@ -1,0 +1,95 @@
+{
+  "about": "Jotaro's long coat: four tails, each a chain of three or four bones below the waist. Read by tools/pipeline/cloth_setup.py. Collider sizes are Madara's, a little larger for a 1.95 m man.",
+  "shared": {
+    "gravity_direction": [
+      0,
+      -1,
+      0
+    ],
+    "end_bone_length": 0.05,
+    "end_bone_direction": "from_parent",
+    "center": "character"
+  },
+  "groups": [
+    {
+      "name": "coat",
+      "roots": "^[lr]_cloth0[15]$",
+      "stiffness": 0.8,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.022
+    }
+  ],
+  "colliders": [
+    {
+      "bone": "Hips",
+      "radius": 0.0865,
+      "height": 0.3455,
+      "offset": [
+        0.0,
+        0.0583,
+        0.0
+      ]
+    },
+    {
+      "bone": "Spine",
+      "radius": 0.0991,
+      "height": 0.3455,
+      "offset": [
+        0.0,
+        0.0472,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperLeg",
+      "radius": 0.0801,
+      "height": 0.5544,
+      "offset": [
+        0.0,
+        0.235,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightUpperLeg",
+      "radius": 0.0801,
+      "height": 0.5544,
+      "offset": [
+        0.0,
+        0.235,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperArm",
+      "radius": 0.0559,
+      "height": 0.3455,
+      "offset": [
+        0.0,
+        0.136,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightUpperArm",
+      "radius": 0.0559,
+      "height": 0.3455,
+      "offset": [
+        0.0,
+        0.136,
+        0.0
+      ]
+    },
+    {
+      "bone": "Head",
+      "radius": 0.0675,
+      "height": 0.2467,
+      "offset": [
+        0.0,
+        0.118,
+        0.0352
+      ]
+    }
+  ]
+}

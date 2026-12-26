@@ -1,0 +1,99 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2026-12-26 09:14:36",
+      "seconds": 4.3,
+      "outputs": [
+        "pipeline/star_platinum/work/inspect.json",
+        "pipeline/star_platinum/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "verdict already_rigged; 146 bones, height 2.10 m; textures: 2",
+        "LOOK at pipeline/star_platinum/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2026-12-26 09:14:36",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/star_platinum/work/star_platinum_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/star_platinum/bonemap.json",
+        "146 bones, 6 meshes"
+      ]
+    },
+    "style": {
+      "status": "done",
+      "at": "2026-12-26 09:15:59",
+      "seconds": 82.1,
+      "outputs": [
+        "content/presentation/toon/star_platinum_toon.tres"
+      ],
+      "notes": [
+        "Star Rail look applied; compare with tools/pipeline/style_compare.sh star_platinum compare"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2026-12-26 09:16:31",
+      "seconds": 32.3,
+      "outputs": [
+        "assets/characters/star_platinum/star_platinum.glb",
+        "assets/characters/star_platinum/star_platinum_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-26 09:16:31",
+      "seconds": 0.0,
+      "outputs": [],
+      "notes": [
+        "7 of 7 materials have a colour picture",
+        "toon look: from the style step"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2026-12-26 09:17:09",
+      "seconds": 37.9,
+      "outputs": [
+        "content/skins/star_platinum_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "stock": {
+      "status": "done",
+      "at": "2026-12-26 09:24:25",
+      "seconds": 435.5,
+      "outputs": [
+        "assets/characters/star_platinum/star_platinum_stock.res"
+      ],
+      "notes": [
+        "stock clips built into the 'stock' library"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-26 09:45:36",
+      "seconds": 8.4,
+      "outputs": [
+        "content/body_profiles/star_platinum.tres"
+      ],
+      "notes": [
+        "body profile written: | star_platinum | 2.074 | 1.085 | 1.085 | 0.134 | 0.956 | 0.600 | 0.221 | 0.518 | 0.233 | 0.585 | 0.407 | broad |"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "pipeline/star_platinum/source/star_platinum.glb"
+  }
+}
