@@ -6,8 +6,8 @@
 | Helper | Job | Folder | Agent id |
 |---|---|---|---|
 | implementer-hard | Madara: a face that blinks, shouts and winces | helper-1 | (started 06:45) |
-| implementer | Mash: her own basic and light | helper-2 | (started 04:50) |
-| implementer-hard | A second model that fights along (creature in a move, companion beside the hero, companion attacks) | helper-3 | (started 07:35) |
+| implementer-hard | Mash: basic and light are built but the shield goes through her and does not face the enemy; steer the shield, then redo both | helper-2 | (started 07:35) |
+| implementer-hard | A second model that fights along (creature in a move, companion beside the hero, companion attacks) | helper-3 | (started 07:26) |
 | implementer | Shirou: build his basic and light from the plans | helper-4 | (started 06:50) |
 
 ## Done
