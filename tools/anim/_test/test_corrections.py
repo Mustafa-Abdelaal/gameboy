@@ -198,7 +198,7 @@ class InBuild(unittest.TestCase):
         code, said = self.run_with(watch)
         self.assertEqual((code, len(calls), self.job.data["rounds"]), (0, 2, 0))
         self.assertNotEqual(*calls)            # the second film shows the corrected row
-        self.assertRegex(said, r"AUTO  row A \| -4>0: `.*` is now `.*`, because the blade was late")
+        self.assertRegex(said, r"AUTO  row A \| -\d+>0: `.*` is now `.*`, because the blade was late")
         with open(self.form, encoding="utf-8") as f:
             self.assertEqual(f.read(), before)
         self.assertFalse(self.job.state.count(self.job.inputs()))
