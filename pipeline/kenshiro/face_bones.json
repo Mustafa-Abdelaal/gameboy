@@ -1,0 +1,113 @@
+{
+ "_about": "Kenshiro's face, posed by hand on the face bones of the original model (it has no face shapes and no face clips). Offsets in millimetres and degrees from the model's rest pose; x to his left, y up, z forward. The upper lid turns around the middle of the eye (+x shuts it), the jaw opens with +x. At rest he frowns with a shut mouth. Rebuild: tools/godot.sh headless --script res://tools/anim/face_bones.gd -- --character=kenshiro",
+ "model": "res://assets/characters/kenshiro/kenshiro_model.tscn",
+ "groups": {
+  "lids_open": {"eyelid*": {}, "eyelid2*": {}, "eyelid_und*": {}, "eyelid_und2*": {}},
+  "lids_shut": {
+   "eyelid*": {"turn": [27, 0, 0]}, "eyelid2*": {"move_mm": [0, -3, 0]},
+   "eyelid_und*": {"move_mm": [0, 1.2, 0]}, "eyelid_und2*": {"move_mm": [0, 1.2, 0]}
+  },
+  "lids_narrow": {
+   "eyelid*": {"turn": [3, 0, 0]}, "eyelid2*": {"move_mm": [0, -0.2, 0]},
+   "eyelid_und*": {"move_mm": [0, 0.7, 0]}, "eyelid_und2*": {"move_mm": [0, 0.8, 0]}
+  },
+  "lids_wide": {
+   "eyelid*": {"turn": [-9, 0, 0]}, "eyelid2*": {"move_mm": [0, 1.4, 0]},
+   "eyelid_und*": {"move_mm": [0, -1.0, 0]}, "eyelid_und2*": {"move_mm": [0, -1.0, 0]}
+  },
+  "brows_rest": {"brow": {}, "eyebrow*": {}, "eyebrow2*": {}, "eyebrow3*": {}},
+  "brows_down": {
+   "brow": {"move_mm": [0, -3.5, 1.0]}, "eyebrow*": {"move_mm": [-1.2, -4.0, 1.0]},
+   "eyebrow2*": {"move_mm": [-0.6, -0.8, 0.4]}, "eyebrow3*": {"move_mm": [0, 2.2, 0]}
+  },
+  "brows_up": {
+   "brow": {"move_mm": [0, 5, 0]}, "eyebrow*": {"move_mm": [0, 7, 0]},
+   "eyebrow2*": {"move_mm": [0, 7, 0]}, "eyebrow3*": {"move_mm": [0, 4, 0]}
+  },
+  "brows_pain": {
+   "brow": {"move_mm": [0, 0.5, 1.2]}, "eyebrow*": {"move_mm": [-1.6, 1.8, 1.0]},
+   "eyebrow2*": {"move_mm": [-0.6, -2.2, 0.4]}, "eyebrow3*": {"move_mm": [0, -2.4, 0]}
+  },
+  "brows_soft": {
+   "brow": {"move_mm": [0, 2.4, 0]}, "eyebrow*": {"move_mm": [0.4, 3.4, 0]},
+   "eyebrow2*": {"move_mm": [0, 1.4, 0]}
+  },
+  "mouth_rest": {
+   "jaw": {}, "lip_top": {}, "lip_top*": {}, "lip_side*": {}, "lip_side2*": {}, "lip_btm": {}, "lip_btm*": {},
+   "nose_side*": {}, "cheek1*": {}, "cheek2*": {}, "cheek3*": {}, "cheek_btm1*": {}, "chin": {}
+  },
+  "mouth_smile": {
+   "lip_side*": {"move_mm": [3.4, 5.4, -1.6]}, "lip_side2*": {"move_mm": [3.4, 5.6, -1.6]},
+   "lip_top*": {"move_mm": [1.2, 1.4, -0.2]}, "lip_btm*": {"move_mm": [1.2, 1.4, -0.2]},
+   "cheek2*": {"move_mm": [1.6, 3.0, 0.8]}, "cheek3*": {"move_mm": [0, 1.4, 0.6]}
+  },
+  "mouth_down": {
+   "lip_side*": {"move_mm": [0.8, -1.4, 0]}, "lip_side2*": {"move_mm": [0.8, -1.4, 0]}
+  },
+  "mouth_clench": {
+   "jaw": {"turn": [3, 0, 0]},
+   "lip_top": {"move_mm": [0, 2.4, 0]}, "lip_top*": {"move_mm": [0.8, 2.8, 0]},
+   "lip_side*": {"move_mm": [2.8, 0.4, 0.4]}, "lip_side2*": {"move_mm": [2.8, -0.6, 0.4]},
+   "lip_btm": {"move_mm": [0, -1.8, 0]}, "lip_btm*": {"move_mm": [0.8, -2.2, 0]},
+   "nose_side*": {"move_mm": [0.4, 1.6, 0]}, "cheek1*": {"move_mm": [0, 1.2, 0.4]}, "cheek2*": {"move_mm": [1.2, 1.2, 0.4]}
+  },
+  "mouth_shout": {
+   "jaw": {"turn": [21, 0, 0]},
+   "lip_top": {"move_mm": [0, 3.0, 0]}, "lip_top*": {"move_mm": [0.8, 2.8, 0]},
+   "lip_side*": {"move_mm": [0.6, -1.0, -1.0]}, "lip_side2*": {"move_mm": [0.6, 1.4, -0.6]},
+   "lip_btm": {"move_mm": [0, -1.0, 0]}, "lip_btm*": {"move_mm": [0.8, -0.6, 0]},
+   "nose_side*": {"move_mm": [0.6, 1.6, 0]}, "cheek1*": {"move_mm": [0, 1.0, 0.4]}, "cheek2*": {"move_mm": [0.6, 0.6, 0.4]}
+  },
+  "mouth_cry": {
+   "jaw": {"turn": [10, 0, 0]},
+   "lip_top": {"move_mm": [0, 2.0, 0]}, "lip_top*": {"move_mm": [0.8, 2.2, 0]},
+   "lip_side*": {"move_mm": [2.4, -0.4, -1.0]}, "lip_side2*": {"move_mm": [2.4, 0.2, -1.0]},
+   "lip_btm": {"move_mm": [0, -0.8, 0]}, "lip_btm*": {"move_mm": [1.0, -0.8, 0]},
+   "nose_side*": {"move_mm": [0.4, 1.4, 0]}, "cheek1*": {"move_mm": [0, 1.4, 0.4]}, "cheek2*": {"move_mm": [1.0, 0.8, 0.4]}
+  },
+  "mouth_oh": {
+   "jaw": {"turn": [12, 0, 0]}, "lip_top": {"move_mm": [0, 0.8, 0.6]}, "lip_top*": {"move_mm": [-0.8, 0.6, 0.6]},
+   "lip_side*": {"move_mm": [-2.4, -1.0, 0.6]}, "lip_side2*": {"move_mm": [-2.4, 1.0, 0.6]}, "lip_btm*": {"move_mm": [-0.8, 0.2, 0.4]}
+  },
+  "mouth_a": {
+   "jaw": {"turn": [9, 0, 0]}, "lip_top": {"move_mm": [0, 1.2, 0]}, "lip_top*": {"move_mm": [0.2, 1.0, 0]}
+  },
+  "mouth_i": {
+   "jaw": {"turn": [2.5, 0, 0]}, "lip_top": {"move_mm": [0, 1.0, 0]}, "lip_top*": {"move_mm": [0.6, 1.0, 0]},
+   "lip_side*": {"move_mm": [2.6, 0.4, -0.8]}, "lip_side2*": {"move_mm": [2.6, 0.4, -0.8]}, "lip_btm": {"move_mm": [0, -0.8, 0]},
+   "lip_btm*": {"move_mm": [0.6, -0.8, 0]}
+  },
+  "mouth_u": {
+   "jaw": {"turn": [3, 0, 0]}, "lip_top": {"move_mm": [0, 0.6, 2.0]}, "lip_top*": {"move_mm": [-1.8, 0.4, 2.0]},
+   "lip_side*": {"move_mm": [-3.6, 0, 2.0]}, "lip_side2*": {"move_mm": [-3.6, 0, 2.0]}, "lip_btm": {"move_mm": [0, 0, 1.8]},
+   "lip_btm*": {"move_mm": [-1.8, 0, 1.8]}
+  },
+  "mouth_e": {
+   "jaw": {"turn": [5.5, 0, 0]}, "lip_top": {"move_mm": [0, 1.2, 0]}, "lip_top*": {"move_mm": [0.6, 1.2, 0]},
+   "lip_side*": {"move_mm": [2.0, 0.2, -0.6]}, "lip_side2*": {"move_mm": [2.0, 0.6, -0.6]}
+  },
+  "mouth_o": {
+   "jaw": {"turn": [8, 0, 0]}, "lip_top": {"move_mm": [0, 0.8, 1.4]}, "lip_top*": {"move_mm": [-1.2, 0.6, 1.4]},
+   "lip_side*": {"move_mm": [-3.0, -0.8, 1.4]}, "lip_side2*": {"move_mm": [-3.0, 1.0, 1.4]}, "lip_btm": {"move_mm": [0, 0, 1.0]},
+   "lip_btm*": {"move_mm": [-1.2, 0.2, 1.0]}
+  }
+ },
+ "expressions": {
+  "neutral": {"use": ["lids_open", "brows_rest", "mouth_rest"]},
+  "blink": {"use": ["lids_shut"], "only": ["eyelid"]},
+  "eyes_shut": {"use": ["lids_shut", "brows_rest", "mouth_rest"]},
+  "focused": {"use": ["lids_narrow", "brows_down", "mouth_rest"]},
+  "angry": {"use": ["lids_open", "brows_down", "mouth_clench"]},
+  "shout": {"use": ["lids_wide", "brows_down", "mouth_shout"]},
+  "hurt": {"use": ["lids_shut", "brows_pain", "mouth_clench"]},
+  "hurt_heavy": {"use": ["lids_shut", "brows_pain", "mouth_cry"]},
+  "surprised": {"use": ["lids_wide", "brows_up", "mouth_oh"]},
+  "half_smile": {"use": ["lids_open", "brows_soft", "mouth_smile"]},
+  "sad": {"use": ["lids_open", "brows_soft", "brows_pain", "mouth_down"]},
+  "mouth_a": {"use": ["mouth_a"], "only": ["jaw", "lip_"]},
+  "mouth_i": {"use": ["mouth_i"], "only": ["jaw", "lip_"]},
+  "mouth_u": {"use": ["mouth_u"], "only": ["jaw", "lip_"]},
+  "mouth_e": {"use": ["mouth_e"], "only": ["jaw", "lip_"]},
+  "mouth_o": {"use": ["mouth_o"], "only": ["jaw", "lip_"]}
+ }
+}

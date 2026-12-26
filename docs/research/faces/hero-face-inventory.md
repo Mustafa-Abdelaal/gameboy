@@ -1,7 +1,7 @@
 # What each hero's face can do (nine heroes, checked 2026-12-25)
 
 > **Read this first.** Ready now: Raiden Shogun and La Signora (stored face shapes), Archer, Gilgamesh and Gintoki (face bones).
-> Sonic is nearly there. Kenshiro's face bones were lost on the way in but sit in his original file.
+> Sonic is nearly there. Kenshiro has his face bones back since 2026-12-26.
 > Raiden Mei needs face shapes made by hand. Madara has had his since 2026-12-26 (see his part below).
 
 ## Words used here
@@ -59,14 +59,12 @@ piece of animation. His face clips have not been exported yet, and I did not che
 
 1. **Face meshes:** `face_ken`, `eye_ken`, `iris_ken`, `eyelens_ken`, `eye_shadow`, `oniku_ken`, four eyelash pieces,
    `teeth_top_ken`, `teeth_under_ken`, `tongue_ken` (all with the `[l0]` prefix). No blend shapes.
-2. **Face bones:** none. The game skeleton has 51 bones and only the head.
-3. **Source has more? Yes, a lot.** `inbox/PlayStation 4 - Fist of the North Star_ Lost Paradise - Characters - Kenshiro (Default)/Kenshiro.dae`
-   has **29 face bones with points attached**: jaw, both eyes, upper and lower eyelids, three brow bones a side and ten lip bones.
-   `inbox/kenshiro/Kenshiro.glb`, the file the game model was made from, has no skeleton at all, and the Mixamo step
-   added body bones only. The `.dae` (an older 3D file format) needs converting first, and `inbox/` is not saved in git,
-   so this file exists only on this PC.
+2. **Face bones:** 29 since 2026-12-26: jaw, both eyes, upper and lower eyelids, three brow bones a side and ten lip bones. His whole
+   body was rebuilt from the original file with its own skeleton (`pipeline/kenshiro/convert_source_model.py`).
+3. **Source has more?** No. The original is `inbox/PlayStation 4 - Fist of the North Star_ Lost Paradise - Characters - Kenshiro (Default)/Kenshiro.dae`
+   (only on this PC); the converted copy `pipeline/kenshiro/source/kenshiro.glb` is saved in git.
 4. **Drawn as:** real geometry, including eyeballs, irises, teeth and tongue.
-5. **Verdict:** partly: no way to move the face today; bring the 29 face bones back from the `.dae`.
+5. **Verdict:** ready: 16 faces posed by hand on those bones (`pipeline/kenshiro/face_bones.json`), blink, shout, hurt and speech shapes included.
 
 ## Madara
 
@@ -138,6 +136,6 @@ moving either. The alternate skins (Shadow, Super Sonic, Super Shadow) were not 
 | Raiden Shogun | ready: shapes for blink, mouth, brows |
 | La Signora | ready: shapes, left side of the face only |
 | Sonic | partly: brows and mouth bones; eyelids must be brought back |
-| Kenshiro | partly: nothing moves today; 29 face bones in the original file |
+| Kenshiro | ready since 2026-12-26: bones for blink, mouth, brows |
 | Madara | ready since 2026-12-26: 14 shapes made by our own script |
 | Raiden Mei | needs shapes made (or swapped pictures) |
