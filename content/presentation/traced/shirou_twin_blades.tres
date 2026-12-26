@@ -9,10 +9,10 @@
 script = ExtResource("1")
 look = ExtResource("look")
 right_weapon = ExtResource("white")
-right_offset = Vector3(-0.0202, 0.0875, 0.0857)
-right_rotation_degrees = Vector3(-41.2, -14.9, -76.9)
+right_offset = Vector3(-0.0167, 0.0511, 0.0610)
+right_rotation_degrees = Vector3(-31.2, -8.0, -86.0)
 left_weapon = ExtResource("black")
-left_offset = Vector3(0.0202, 0.0875, 0.0857)
-left_rotation_degrees = Vector3(-41.2, 14.9, 76.9)
+left_offset = Vector3(0.0167, 0.0511, 0.0610)
+left_rotation_degrees = Vector3(-31.2, 8.0, 86.0)
 grip_clip = &"custom/Block"
 grip_clip_second = 0.3

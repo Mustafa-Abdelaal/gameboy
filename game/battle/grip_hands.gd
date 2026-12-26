@@ -29,9 +29,22 @@ func learn(skeleton: Skeleton3D, clip: Animation, second: float) -> bool:
 			var bone := skeleton.find_bone(bone_name)
 			if bone >= 0 and is_finger(bone_name, hand):
 				fist.bones[bone] = clip.rotation_track_interpolate(track, second)
+		_bend_tips(skeleton, fist)
 		if not fist.bones.is_empty():
 			_fists[hand] = fist
 	return not _fists.is_empty()
+
+
+## A clip often leaves out the last joint of the fingers: it bends as far as the joint before it.
+static func _bend_tips(skeleton: Skeleton3D, fist: Fist) -> void:
+	for bone in fist.bones.keys():
+		var bone_name := skeleton.get_bone_name(bone)
+		if not bone_name.ends_with("Intermediate"):
+			continue
+		var tip := skeleton.find_bone(bone_name.replace("Intermediate", "Distal"))
+		if tip >= 0 and not fist.bones.has(tip):
+			var bend := skeleton.get_bone_rest(bone).basis.get_rotation_quaternion().inverse() * fist.bones[bone]
+			fist.bones[tip] = skeleton.get_bone_rest(tip).basis.get_rotation_quaternion() * bend
 
 
 static func is_finger(bone_name: String, hand: int) -> bool:
