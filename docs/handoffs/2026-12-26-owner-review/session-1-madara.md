@@ -4,6 +4,31 @@
 
 **Prompt to paste:** `Read docs/handoffs/2026-12-26-owner-review/README.md and session-1-madara.md in full and do session 1. Work in ~/gameboy-work/helper-1. Show me the still pictures of the Susanoo and the meteor next to the reference before you animate them.`
 
+## Owner's decisions of 26 December, afternoon (these win over everything below and over the spec)
+
+1. **The Susanoo is his first form: half a body.** Waist up, no legs, no armour, no skirt, no wild hair. The owner's two pictures are the reference: `inbox/madara/spec_pictures/latest-edited.png` and `which-madaras-susanoo-stage-you-prefer-v0-ylmspsm1ahuc1-edited.png`. The other Susanoo pictures show the later, finished form; use them only for the blades and the glow.
+2. **The heavy hits three times, not four:** one blade, one blade, then two blades at the same moment. The rhythm climbs. About 4 seconds in total.
+3. **The meteors are normal rock meteors, just like the anime.** Dark grey rock, white torn air, no lava cracks and no flames around them.
+4. **The arena may look destroyed during the ultimate** and goes back to normal afterwards.
+
+### What the first form looks like
+
+- A bare, muscular giant from the waist up, rising out of the ground. Deep blue see-through energy with cloudy darker patches that drift inside it.
+- Thin, bright cyan-white lines run along its outline and along every muscle, like a glowing line drawing.
+- One head with two faces, one looking forward and one looking back. Smooth and mask-like, small glowing white-cyan eyes, a pointed chin, and hair swept up into one tall point with lines running to its tip.
+- Four arms: one pair belongs to the front, one pair to the back.
+- A paler ribcage and spine show through the chest and back.
+- The forearms, shoulders and waist have torn, flame-like edges, each with the same bright line around it.
+- The blades look like tall curved flames of bright cyan, almost white in the middle.
+
+## Rules for every helper on this job
+
+- Work in `~/gameboy-work/helper-1` with `export GODOT_BIN=~/.local/opt/godot/Godot_v4.8-stable_linux.x86_64`. Several helpers share this folder: touch only the files your brief gives you, and commit only those, by explicit path (`git add <file>`; never `git add -A`, `.` or `commit -a`). If git says the index is locked, wait and try again. Don't push, don't join.
+- Every Godot, Blender, film or import command goes through `tools/heavy.sh` (exit 75 means busy: try again, with `export HEAVY_SINCE=$(date +%s)` set once). Never open a window on the desktop.
+- `inbox/` is shared and not in git. Add files, never change or delete any.
+- Gameplay numbers live in `content/`, never in a script.
+- Scratch pictures go to `trash/madara_review/<your job>/`. Before you report, put your picture beside the reference in one image and list honestly what still differs. "Nothing is broken" is not a pass; "it looks like the reference" is.
+
 ## Read and look at
 
 - `pipeline/madara/briefs/Madara_design.md`, the whole spec. It's the owner's file, don't edit it.
@@ -71,8 +96,3 @@ Change the move from three hits to one or to a steady burn, and keep the total d
 | A battlefield you can hardly recognise | Yes, during the ultimate. When play continues the arena goes back to normal so you can see the fight |
 | A heavy in 2 to 4 seconds | Tight. The summon, four weighty blows and the dissolve need about 4 to 4.5 seconds |
 | A Susanoo that looks like the pictures | Expected to work, not proven. That is why its still picture comes first |
-
-## Defaults where the owner hasn't answered
-
-1. **Meteor colour.** The spec's text says it glows orange; its pictures show dark grey rock. Default: rock as in the pictures, with orange heat only on the underside and in the light on the ground.
-2. **Heavy length.** Default: up to 4.5 seconds, so the blows keep their weight.
