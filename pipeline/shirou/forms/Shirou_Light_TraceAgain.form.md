@@ -83,4 +83,5 @@ D | 25>30    | left blade | shatters
 D | 30>46    | blades | traced
 D | -111>-41 | hair and coat | blown back by the run
 D | 0>60     | hair and coat | one soft swing with each blow
+D | 70>80    | blades | fades
 ```

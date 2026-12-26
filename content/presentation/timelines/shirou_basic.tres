@@ -212,19 +212,28 @@ frames = 8
 
 [sub_resource type="Resource" id="cue_19"]
 script = ExtResource("3")
+frame = 11
+kind = &"blade"
+scope = 3
+name = &"leave"
+who = 1
+frames = 5
+
+[sub_resource type="Resource" id="cue_20"]
+script = ExtResource("3")
 frame = 15
 kind = &"hide"
 scope = 2
 who = 1
 
-[sub_resource type="Resource" id="cue_20"]
+[sub_resource type="Resource" id="cue_21"]
 script = ExtResource("3")
 frame = 15
 kind = &"camera_shot"
 scope = 3
 name = &"idle"
 
-[sub_resource type="Resource" id="cue_21"]
+[sub_resource type="Resource" id="cue_22"]
 script = ExtResource("3")
 frame = 15
 kind = &"face"
@@ -232,7 +241,7 @@ scope = 0
 name = &"neutral"
 look = &"target"
 
-[sub_resource type="Resource" id="cue_22"]
+[sub_resource type="Resource" id="cue_23"]
 script = ExtResource("3")
 frame = 17
 kind = &"show"
@@ -247,4 +256,4 @@ contact_frame = 60
 fallback_hit_gap_frames = 9
 one_clip = true
 beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5"), SubResource("beat_6"), SubResource("beat_7"), SubResource("beat_8")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20"), SubResource("cue_21"), SubResource("cue_22")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23")])

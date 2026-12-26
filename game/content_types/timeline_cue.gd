@@ -43,7 +43,7 @@ const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show", &"gust", &"loo
 const WORN: Array[StringName] = [&"soot", &"crooked_hat"]
 
 ## What a blade cue does with the weapons a fighter makes by magic (TracedWeapons.VERBS): both hands, or the named one.
-const BLADE_VERBS: Array[StringName] = [&"trace", &"trace_left", &"trace_right", &"shatter", &"shatter_left", &"shatter_right"]
+const BLADE_VERBS: Array[StringName] = [&"trace", &"trace_left", &"trace_right", &"shatter", &"shatter_left", &"shatter_right", &"leave"]
 
 ## With scope LAST_HIT: what belongs to the blow, and so to the last one that really lands on each target. A body cue
 ## (BODY_KINDS) counts as one when `who` is TARGET.

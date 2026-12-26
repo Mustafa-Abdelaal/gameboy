@@ -11,6 +11,7 @@ enum Hand { RIGHT, LEFT }
 const VERBS: Dictionary[StringName, Array] = {
 	&"trace": [Hand.LEFT, Hand.RIGHT], &"trace_left": [Hand.LEFT], &"trace_right": [Hand.RIGHT],
 	&"shatter": [Hand.LEFT, Hand.RIGHT], &"shatter_left": [Hand.LEFT], &"shatter_right": [Hand.RIGHT],
+	&"leave": [Hand.LEFT, Hand.RIGHT],
 }
 const BONES: Dictionary[Hand, Array] = {Hand.RIGHT: [&"RightHand", &"hand_r"], Hand.LEFT: [&"LeftHand", &"hand_l"]}
 const BLADE_SHADER := preload("res://game/battle/traced_blade.gdshader")
@@ -67,6 +68,9 @@ static func sample(traced: TracedPair) -> TracedWeapons:
 
 ## Runs one `blade` cue. `seconds` 0 = the look's own time. False when this body has no weapon for any hand it names.
 func play(verb: StringName, seconds: float) -> bool:
+	if verb == &"leave":  # both hands at once
+		leave(seconds)
+		return true
 	var found := false
 	for hand: Hand in VERBS.get(verb, []):
 		if not _blades.has(hand):
@@ -108,12 +112,12 @@ func shatter(hand: Hand, seconds := 0.0) -> void:
 
 
 ## The move is over: what is still held goes back into light. Shards in the air fly on.
-func leave() -> void:
+func leave(seconds := 0.0) -> void:
 	for blade: Blade in _blades.values():
 		if blade.state == Blade.State.COMING or blade.state == Blade.State.HELD:
 			blade.state = Blade.State.LEAVING
 			blade.t = 0.0
-			blade.seconds = pair.look.leave_seconds
+			blade.seconds = seconds if seconds > 0.0 else pair.look.leave_seconds
 	_close_hands()
 
 

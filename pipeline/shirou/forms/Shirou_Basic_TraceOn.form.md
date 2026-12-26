@@ -67,4 +67,5 @@ N | -5   | swing | the white blade cuts the air
 D | -119>-91 | blades | traced
 D | -91>-41  | hair and coat | blown back by the run
 D | 2>24      | hair and coat | one soft swing
+D | 22>32     | blades | fades
 ```

@@ -56,7 +56,7 @@ GUSTS = ((r"pushed back|blown|blast|gust|pressed", "away", 1.0, 12), (r"swing|se
 # Words of a D row -> what the hero wears for the time of the row (TimelineCue.WORN)
 WORN = ((r"\bsoot|\bsooty|\bsmudge", "soot"), (r"\bcrooked|\baskew", "crooked_hat"))
 # Words of a D row whose part is "blades", "left blade" or "right blade" -> the traced weapons of the hero (TimelineCue.BLADE_VERBS)
-BLADES = ((r"\bshatter|\bbreak", "shatter"), (r"\btrace|\btracing|\bappear", "trace"))
+BLADES = ((r"\bshatter|\bbreak", "shatter"), (r"\btrace|\btracing|\bappear", "trace"), (r"\bfade", "leave"))
 WORN_IN, WORN_OUT = 2, 12    # timeline frames it takes to come, and at most to go
 LIGHT_IN = 2        # frames a light or a dimming takes to come (stage_cues.tres fade_min_frames)
 
