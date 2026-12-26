@@ -4,12 +4,12 @@ render_mode unshaded, cull_back, depth_draw_always, shadows_disabled, ambient_li
 #include "susanoo_common.gdshaderinc"
 
 uniform sampler2D screen : hint_screen_texture, filter_linear_mipmap, repeat_disable;
-uniform vec3 mid_color = vec3(0.070, 0.022, 0.90);
-uniform vec3 deep_color = vec3(0.047, 0.016, 0.34);
+uniform vec3 mid_color = vec3(0.060, 0.014, 0.80);
+uniform vec3 deep_color = vec3(0.040, 0.011, 0.30);
 uniform vec3 light_color = vec3(0.10, 0.04, 1.5);
 uniform vec3 edge_color = vec3(0.10, 0.90, 4.5);
-uniform float solid : hint_range(0.0, 1.0) = 0.86;
-uniform float cloud_size = 0.62;
+uniform float solid : hint_range(0.0, 1.0) = 0.91;
+uniform float cloud_size = 0.85;
 uniform float cloud_drift = 0.10;
 uniform float rim = 0.55;
 

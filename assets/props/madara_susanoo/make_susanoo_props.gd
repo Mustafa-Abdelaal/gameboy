@@ -17,6 +17,8 @@ const ANCHOR_BACK := 0.7
 const ANCHOR_UP := 1.2
 ## How far behind the hero the middle of its waist stands, metres.
 const STAND_BACK := 4.6
+## How far it is lifted out of the ground, metres, so that its waist shows.
+const LIFT := 1.3
 const ARMS: Array[String] = ["FrontL", "FrontR", "BackL", "BackR"]
 ## mesh name: shader, the order it is drawn in
 const LOOKS := {
@@ -32,7 +34,7 @@ const LOOKS := {
 }
 ## The torn flames on each arm, metres. bone, bone at its other end: from, to (shares of that length), half width.
 const ARM_FLAMES := {
-	"ForeArm": ["Hand", -0.25, 2.05, 3.0],
+	"ForeArm": ["Hand", -0.25, 2.35, 2.7],
 	"UpperArm": ["ForeArm", -0.05, 1.10, 2.0],
 }
 ## The loose scraps beside the waist, metres: sideways, from, to, half width.
@@ -40,7 +42,7 @@ const WAIST_FLAMES: Array[Array] = [[3.0, 0.2, 5.4, 1.2], [-3.0, 0.0, 4.8, 1.3]]
 ## How many steps a blade's sheet has along it, so that it can bend.
 const BLADE_STEPS := 40
 ## How big the flames round the arms are while it holds blades (1 = the big ones of the hand signs).
-const ARMED_FLAMES := 0.35
+const ARMED_FLAMES := 0.30
 
 
 func _initialize() -> void:
@@ -54,7 +56,7 @@ func _initialize() -> void:
 	var stand := Node3D.new()
 	stand.name = "Stand"
 	stand.scale = Vector3.ONE / SIZE
-	stand.position = Vector3(0.0, -ANCHOR_UP, -(STAND_BACK - ANCHOR_BACK)) / SIZE
+	stand.position = Vector3(0.0, LIFT - ANCHOR_UP, -(STAND_BACK - ANCHOR_BACK)) / SIZE
 	root.add_child(stand)
 	stand.owner = root
 	var skeleton := made.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D

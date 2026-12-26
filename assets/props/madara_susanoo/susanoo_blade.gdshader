@@ -7,7 +7,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, ambient
 
 // 0 no blade, 1 all of it: it shoots out of the fist.
 instance uniform float blades : hint_range(0.0, 1.0) = 1.0;
-uniform vec3 pale_color = vec3(0.06, 1.55, 3.4);
+uniform vec3 pale_color = vec3(0.05, 1.30, 3.2);
 uniform vec3 blade_color = vec3(0.0, 0.55, 2.1);
 uniform vec3 glow_color = vec3(0.01, 0.0, 1.5);
 // metres
@@ -18,7 +18,7 @@ uniform float grip_width = 0.24;
 uniform float curve = 3.0;
 uniform float sway = 0.7;
 uniform float glow_reach = 1.7;
-uniform float burst_size = 2.2;
+uniform float burst_size = 1.7;
 // the burst is drawn as if it were this much nearer, so it covers the fist
 uniform float burst_pull = 1.3;
 
