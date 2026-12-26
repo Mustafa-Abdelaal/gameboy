@@ -42,7 +42,7 @@ func test_an_unknown_hero_stays_on_the_menu_and_names_the_valid_ones() -> void:
 	var menu := _menu(opened)
 	assert_bool(menu._open_rehearsal(PackedStringArray(["--rehearse=nobody"]))).is_false()
 	assert_array(opened).is_empty()
-	var message := RunSetup.unknown_hero_message(&"nobody")
+	var message := RunSetup.unknown_hero_message(&"nobody", Content.registry)
 	assert_str(message).contains("'nobody'").contains("welt").contains("mash")
 
 

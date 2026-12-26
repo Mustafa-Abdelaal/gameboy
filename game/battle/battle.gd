@@ -223,7 +223,7 @@ func _ready() -> void:
 		elif arg == REHEARSE_REPEAT_ARG:
 			_rehearse_repeat = true
 	if _rehearse_id != &"" and Content.registry.character(_rehearse_id) == null:
-		printerr(RunSetup.unknown_hero_message(_rehearse_id))
+		printerr(RunSetup.unknown_hero_message(_rehearse_id, Content.registry))
 		_rehearse_id = &""
 	if _rehearse_id != &"" and AnimationMapStore.developer_mode():
 		_tuning = (load("res://game/battle/tuning_panel.tscn") as PackedScene).instantiate()

@@ -99,7 +99,7 @@ func _open_rehearsal(args: PackedStringArray) -> bool:
 		return false
 	RunSetup.rehearse_flag_used = true
 	if Content.registry.character(id) == null:
-		printerr(RunSetup.unknown_hero_message(id))
+		printerr(RunSetup.unknown_hero_message(id, Content.registry))
 		return false
 	RunSetup.rehearse_hero = id
 	_change_scene.call(BATTLE_SCENE)
