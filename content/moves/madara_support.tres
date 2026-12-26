@@ -14,7 +14,7 @@ timing = 1
 [resource]
 script = ExtResource("move_data")
 id = &"madara_support"
-display_name = "Battle Aura"
+display_name = "Ghost of the Uchiha"
 description = "Permanent attack bonus for the squad."
 kind = 5
 skill_point_change = 0

@@ -1,0 +1,53 @@
+{
+ "id": "shirou",
+ "display_name": "Shirou",
+ "source": "pipeline/shirou/source/shirou_uniform.glb",
+ "body_only": "auto",
+ "model_scale": 1.0,
+ "tint_model": false,
+ "weapons": {
+  "right": {
+   "scene": "",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  "left": {
+   "scene": "",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "effect_style": "",
+ "clips": {},
+ "overrides": {},
+ "character": {
+  "weapon": "none",
+  "bonemap": "yes",
+  "drop": "none"
+ },
+ "decided_by": {
+  "character.weapon": "owner 2026-12-26",
+  "character.bonemap": "owner 2026-12-26",
+  "turn_y_degrees": "auto: inspect.json says: unknown, assumed -Y"
+ },
+ "turn_y_degrees": 0,
+ "style": {
+  "enabled": true
+ }
+}

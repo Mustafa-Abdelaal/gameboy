@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/props/madara_warden/warden_ember.gdshader" id="1_lmg3i"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_lmg3i")
+shader_parameter/core_color = Color(0.1, 0.045, 0.04, 1)
+shader_parameter/rim_color = Color(0.2, 0.05, 0.02, 1)
+shader_parameter/core_alpha = 0.45
+shader_parameter/rim_alpha = 0.0
+shader_parameter/glow = 1.0
+shader_parameter/shading = 0.0
+shader_parameter/flow_strength = 0.35
+shader_parameter/dissolve = Vector2(0, 0)

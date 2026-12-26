@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" path="res://assets/weapons/madara_gunbai/madara_gunbai.tscn" id="w_weapon"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/madara_basic.tres" id="tl_basic"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/madara_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/madara_heavy.tres" id="tl_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/madara_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Resource" path="res://content/presentation/madara_ultimate_takeover.tres" id="ult_takeover"]
 
 [resource]
 script = ExtResource("script")
@@ -25,8 +28,8 @@ skirt_physics = ExtResource("cloth")
 move_anims = {
 &"madara_basic": [&"custom/Madara_Basic_GunbaiStrike"],
 &"madara_light": [&"custom/Madara_Light_GreatFireAnnihilation"],
-&"madara_heavy": [&"imported/Shared_mydei_heavy"],
-&"madara_ultimate": [&"imported/Shared_mydei_ultimate"]
+&"madara_heavy": [&"custom/Madara_Heavy_AshenWarden"],
+&"madara_ultimate": [&"custom/Madara_Ultimate_TengaiShinsei"]
 }
 moments = {
 &"heavy_hit": &"imported/Shared_mydei_heavy_hit",
@@ -38,9 +41,14 @@ moments = {
 toon_preset = ExtResource("style_toon")
 timelines = {
 &"madara_basic": ExtResource("tl_basic"),
-&"madara_light": ExtResource("tl_light")
+&"madara_light": ExtResource("tl_light"),
+&"madara_heavy": ExtResource("tl_heavy"),
+&"madara_ultimate": ExtResource("tl_ultimate")
 }
 move_hit_sounds = {
 &"madara_basic": &"hit_heavy",
-&"madara_light": &"hit_heavy"
+&"madara_light": &"hit_heavy",
+&"madara_heavy": &"hit_heavy",
+&"madara_ultimate": &"ultimate_blast"
 }
+ultimate_takeover = ExtResource("ult_takeover")

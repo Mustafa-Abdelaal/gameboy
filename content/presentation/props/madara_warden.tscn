@@ -1,0 +1,234 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/battle/prop_fx/prop_scene.gd" id="1_3rsr2"]
+[ext_resource type="ArrayMesh" path="res://assets/props/madara_warden/body_smoke.res" id="2_7l8pf"]
+[ext_resource type="ArrayMesh" path="res://assets/props/madara_warden/body_core.res" id="3_spb22"]
+[ext_resource type="ArrayMesh" path="res://assets/props/madara_warden/body_skirt.res" id="4_bpl8e"]
+[ext_resource type="ArrayMesh" path="res://assets/props/madara_warden/body_torso.res" id="5_17bjj"]
+[ext_resource type="ArrayMesh" path="res://assets/props/madara_warden/body_mantle.res" id="6_eyibl"]
+[ext_resource type="ArrayMesh" path="res://assets/props/madara_warden/body_head.res" id="7_qmad5"]
+[ext_resource type="ArrayMesh" path="res://assets/props/madara_warden/body_mask.res" id="8_au2sb"]
+
+[sub_resource type="Animation" id="Animation_61u03"]
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stand/Smoke")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.2625, 1, 1.07, 1.07, 1.07, 0.35, 1, 1, 1, 1)
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stand/Core")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.08, 1, 0.001, 0.001, 0.001, 0.3575, 1, 1.07, 1.07, 1.07, 0.45, 1, 1, 1, 1)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stand/Skirt")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.15, 1, 0.001, 0.001, 0.001, 0.4875, 1, 1.07, 1.07, 1.07, 0.6, 1, 1, 1, 1)
+tracks/3/type = "scale_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stand/Torso")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.38, 1, 0.001, 0.001, 0.001, 0.6575, 1, 1.07, 1.07, 1.07, 0.75, 1, 1, 1, 1)
+tracks/4/type = "scale_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stand/Mantle")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.55, 1, 0.001, 0.001, 0.001, 0.775, 1, 1.07, 1.07, 1.07, 0.85, 1, 1, 1, 1)
+tracks/5/type = "scale_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Stand/Head")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.62, 1, 0.001, 0.001, 0.001, 0.83, 1, 1.07, 1.07, 1.07, 0.9, 1, 1, 1, 1)
+tracks/6/type = "scale_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Stand/Mask")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0.001, 0.001, 0.001, 0.75, 1, 0.001, 0.001, 0.001, 0.9375, 1, 1.07, 1.07, 1.07, 1, 1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_awsn3"]
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stand/Smoke")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 1, 1, 1, 1, 1, 0.6, 0.15, 0.6)
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stand/Core")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1, 1, 1, 1, 1, 0.9, 1.05, 0.9)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stand/Skirt")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 1, 1, 1, 1, 1, 0.9, 1.05, 0.9)
+tracks/3/type = "scale_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stand/Torso")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 1, 1, 1, 1, 1, 0.9, 1.05, 0.9)
+tracks/4/type = "scale_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stand/Mantle")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 1, 1, 1, 1, 1, 0.9, 1.05, 0.9)
+tracks/5/type = "scale_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Stand/Head")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 1, 1, 1, 1, 1, 0.9, 1.05, 0.9)
+tracks/6/type = "scale_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Stand/Mask")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 1, 1, 1, 1, 1, 0.9, 1.05, 0.9)
+
+[sub_resource type="Animation" id="Animation_ya6cp"]
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stand/Smoke")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.25, 1, 0.96, 1.16, 0.96, 0.5, 1, 1, 1, 1, 0.75, 1, 0.96, 1.16, 0.96, 1, 1, 1, 1, 1)
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stand/Core")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.25, 1, 1, 1.015, 1.015, 0.5, 1, 1, 1, 1, 0.75, 1, 1, 1.015, 1.015, 1, 1, 1, 1, 1)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stand/Skirt")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.25, 1, 1, 1.015, 1.015, 0.5, 1, 1, 1, 1, 0.75, 1, 1, 1.015, 1.015, 1, 1, 1, 1, 1)
+tracks/3/type = "scale_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stand/Torso")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.25, 1, 1, 1.015, 1.015, 0.5, 1, 1, 1, 1, 0.75, 1, 1, 1.015, 1.015, 1, 1, 1, 1, 1)
+tracks/4/type = "scale_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stand/Mantle")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.25, 1, 1, 1.015, 1.015, 0.5, 1, 1, 1, 1, 0.75, 1, 1, 1.015, 1.015, 1, 1, 1, 1, 1)
+tracks/5/type = "scale_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Stand/Head")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.25, 1, 1, 1.015, 1.015, 0.5, 1, 1, 1, 1, 0.75, 1, 1, 1.015, 1.015, 1, 1, 1, 1, 1)
+tracks/6/type = "scale_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Stand/Mask")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.25, 1, 1, 1.015, 1.015, 0.5, 1, 1, 1, 1, 0.75, 1, 1, 1.015, 1.015, 1, 1, 1, 1, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4tnt4"]
+_data = {
+&"appear": SubResource("Animation_61u03"),
+&"fade": SubResource("Animation_awsn3"),
+&"hover": SubResource("Animation_ya6cp")
+}
+
+[node name="MadaraWarden" type="Node3D" unique_id=2035900008]
+script = ExtResource("1_3rsr2")
+turns_itself = true
+
+[node name="Stand" type="Node3D" parent="." unique_id=1840936185]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, -0.24000001, -0.42)
+
+[node name="Smoke" type="Node3D" parent="Stand" unique_id=1653369963]
+
+[node name="body_smoke" type="MeshInstance3D" parent="Stand/Smoke" unique_id=801206966]
+cast_shadow = 0
+mesh = ExtResource("2_7l8pf")
+
+[node name="Core" type="Node3D" parent="Stand" unique_id=1147334229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -0.4)
+
+[node name="body_core" type="MeshInstance3D" parent="Stand/Core" unique_id=1326085893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0.4)
+cast_shadow = 0
+mesh = ExtResource("3_spb22")
+
+[node name="Skirt" type="Node3D" parent="Stand" unique_id=684485776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -0.3)
+
+[node name="body_skirt" type="MeshInstance3D" parent="Stand/Skirt" unique_id=947050732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0.3)
+cast_shadow = 0
+mesh = ExtResource("4_bpl8e")
+
+[node name="Torso" type="Node3D" parent="Stand" unique_id=1322864883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, -0.2)
+
+[node name="body_torso" type="MeshInstance3D" parent="Stand/Torso" unique_id=1986997863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.6, 0.2)
+cast_shadow = 0
+mesh = ExtResource("5_17bjj")
+
+[node name="Mantle" type="Node3D" parent="Stand" unique_id=852362453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.8, 0)
+
+[node name="body_mantle" type="MeshInstance3D" parent="Stand/Mantle" unique_id=952893271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.8, 0)
+cast_shadow = 0
+mesh = ExtResource("6_eyibl")
+
+[node name="Head" type="Node3D" parent="Stand" unique_id=1611595640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.6, -0.1)
+
+[node name="body_head" type="MeshInstance3D" parent="Stand/Head" unique_id=1416641381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.6, 0.1)
+cast_shadow = 0
+mesh = ExtResource("7_qmad5")
+
+[node name="Mask" type="Node3D" parent="Stand" unique_id=1335134917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5, 0.4)
+
+[node name="body_mask" type="MeshInstance3D" parent="Stand/Mask" unique_id=1858858549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.5, -0.4)
+cast_shadow = 0
+mesh = ExtResource("8_au2sb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=765784873]
+libraries/ = SubResource("AnimationLibrary_4tnt4")

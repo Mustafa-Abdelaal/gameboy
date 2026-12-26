@@ -1,0 +1,130 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+preset = &"blast"
+palette = &"fire"
+size = &"XXL"
+direction = &"auto"
+at = "contact-144"
+weight = &"light"
+most_frames = 78
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+preset = &"shock_floor"
+palette = &"fire"
+size = &"XL"
+direction = &"auto"
+at = "contact-144"
+weight = &"light"
+most_frames = 42
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+preset = &"debris_rocks"
+palette = &"fire"
+size = &"XXL"
+direction = &"auto"
+at = "contact-142"
+weight = &"light"
+most_frames = 76
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+preset = &"aftermath_smoke"
+palette = &"fire"
+size = &"XL"
+direction = &"auto"
+at = "contact-138"
+weight = &"light"
+most_frames = 72
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+preset = &"mega_blast"
+palette = &"fire"
+size = &"XXL"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+preset = &"shock_floor"
+palette = &"fire"
+size = &"XL"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("entry")
+preset = &"ground_crack"
+palette = &"fire"
+size = &"XL"
+direction = &"auto"
+at = "contact+2"
+weight = &"light"
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("entry")
+preset = &"debris_rocks"
+palette = &"fire"
+size = &"XXL"
+direction = &"auto"
+at = "contact+2"
+weight = &"light"
+
+[sub_resource type="Resource" id="e8"]
+script = ExtResource("entry")
+preset = &"lump_burst"
+palette = &"fire"
+size = &"XXL"
+direction = &"auto"
+at = "contact+4"
+weight = &"light"
+
+[sub_resource type="Resource" id="e9"]
+script = ExtResource("entry")
+preset = &"lens_lumps"
+palette = &"fire"
+size = &"M"
+direction = &"auto"
+at = "contact+8"
+weight = &"light"
+most_frames = 34
+
+[sub_resource type="Resource" id="e10"]
+script = ExtResource("entry")
+preset = &"shock_floor"
+palette = &"light"
+size = &"XL"
+direction = &"auto"
+at = "contact+14"
+weight = &"light"
+
+[sub_resource type="Resource" id="e11"]
+script = ExtResource("entry")
+preset = &"ember_drift"
+palette = &"fire"
+size = &"XL"
+direction = &"auto"
+at = "contact+24"
+weight = &"light"
+
+[sub_resource type="Resource" id="e12"]
+script = ExtResource("entry")
+preset = &"lens_cinders"
+palette = &"fire"
+size = &"S"
+direction = &"auto"
+at = "contact+42"
+weight = &"light"
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12")])

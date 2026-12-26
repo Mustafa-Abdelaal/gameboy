@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Finishes a splash card: paints the decorative shape behind (and a little in front of) a rendered hero.
-Usage: paint.py <alice|gintoki> <render.png> <out.png>
+Usage: paint.py <alice|gintoki|madara> <render.png> <out.png>
 The render comes from tools/anim/render_splash.sh with tools/splash/<hero>.json. PIL only, fixed random seed.
 The card (SplashCard) shows about the middle 69% of the picture's height, so the figure stays inside that."""
 import math
@@ -349,6 +349,73 @@ def gintoki_ribbons(rng):
     return back, front
 
 
+def tomoe(img, c, r, colour, a):
+    """One comma of the Uchiha eye: a round head with a curled tail."""
+    poly(img, [(c[0] + math.cos(i / 40 * math.tau) * r, c[1] + math.sin(i / 40 * math.tau) * r) for i in range(40)], colour)
+    tail = bezier([turn((0, -r * 0.55), c, a), turn((r * 1.5, -r * 0.8), c, a), turn((r * 2.2, r * 0.2), c, a), turn((r * 1.9, r * 1.6), c, a)])
+    poly(img, ribbon_shape(tail, r * 1.15, 0.06), colour)
+
+
+def rock(img, c, r, colour, rng, rough=0.13, n=26):
+    pts = []
+    for i in range(n):
+        a = i / n * math.tau
+        k = r * (1 + rng.uniform(-rough, rough))
+        pts.append((c[0] + math.cos(a) * k, c[1] + math.sin(a) * k))
+    poly(img, pts, colour)
+
+
+def madara_back(rng):
+    art = layer()
+    under = layer()
+    brush_blob(under, (1070, 985), 730, 665, rgba("#e2621f"), rng, 0.12, 40)
+    art.alpha_composite(under)
+    patch = layer()
+    brush_blob(patch, (1024, 1010), 690, 640, rgba("#2a0a12"), rng, 0.1, 36)
+    art.alpha_composite(gradient(patch, "#1c0610", "#8e1f1c", 380, 1650))
+    soft = layer()
+    ImageDraw.Draw(soft).ellipse([pt((640, 520)), pt((1420, 1330))], fill=rgba("#ff9a3c", 185))
+    art.alpha_composite(inside(soft.filter(ImageFilter.GaussianBlur(140 * SS)), patch))
+    # the meteor coming down behind his shoulder, its fire trailing to the upper corner
+    for w, colour in ((330, "#c8321b"), (225, "#ff7a22"), (105, "#ffd56a")):
+        poly(art, ribbon_shape(bezier([(1900, 250), (1780, 340), (1630, 450), (1420, 640)]), w, 0.86), rgba(colour))
+    rock(art, (1425, 640), 215, rgba("#ff9b33"), rng)
+    rock(art, (1415, 655), 190, rgba("#3a1a17"), rng)
+    for _ in range(16):
+        c = (rng.uniform(1310, 1530), rng.uniform(550, 760))
+        rock(art, c, rng.uniform(14, 46), rgba(rng.choice(["#5a2a20", "#241012", "#ff7a22"])), rng, 0.25, 9)
+    # the great ring of the eye, with its three commas
+    ring(art, (1000, 950), 560, 18, rgba("#e8b95a"))
+    ring(art, (1000, 950), 505, 6, rgba("#e8b95a", 200))
+    for i in range(3):
+        a = i / 3 * math.tau - 0.5
+        tomoe(art, (1000 + math.cos(a) * 560, 950 + math.sin(a) * 560), 66, rgba("#160307"), a + math.pi / 2)
+    return art
+
+
+def madara_ribbons(rng):
+    back, front = layer(), layer()
+    red, orange, yellow = rgba("#c4231c"), rgba("#ff7a22"), rgba("#ffd56a")
+    ribbon(back, [(300, 1500), (180, 950), (520, 700), (330, 330)], 150, red, orange, head=0.35)
+    ribbon(back, [(1780, 800), (1900, 1180), (1500, 1400), (1760, 1640)], 110, orange, yellow, head=0.35)
+    ribbon(front, [(260, 1220), (420, 1780), (1250, 1850), (1830, 1220)], 105, orange, yellow, rgba("#7c1210", 230), 0.55)
+    ribbon(front, [(330, 1420), (700, 1760), (1300, 1760), (1720, 1500)], 45, red, orange)
+    for tip in ((420, 1100), (1650, 1100), (560, 1560), (1500, 1620)):
+        for _ in range(3):
+            x, y = tip[0] + rng.uniform(-90, 90), tip[1] + rng.uniform(-60, 60)
+            ribbon(front, [(x, y), (x - 70, y - 90), (x + 60, y - 170), (x - 10, y - rng.uniform(230, 330))],
+                   rng.uniform(34, 70), orange, yellow, head=0.15)
+    for _ in range(90):
+        c = (rng.uniform(280, 1780), rng.uniform(330, 1700))
+        if 750 < c[0] < 1300 and 460 < c[1] < 1400:    # his body and face
+            continue
+        length = rng.uniform(14, 60)
+        a = -math.pi / 2 + rng.uniform(-0.5, 0.5)
+        poly(front, ribbon_shape([c, turn((length / 2, 0), c, a), turn((length, 0), c, a)], rng.uniform(6, 14), 0.3),
+             rgba(rng.choice(["#ffe9a8", "#ffb03a", "#ff6a22"])))
+    return back, front
+
+
 def figure(path, height, centre):
     """The render, cropped to the hero and placed: `height` pixels tall at most, its middle at `centre`."""
     img = Image.open(path).convert("RGBA")
@@ -374,6 +441,8 @@ HEROES = {
               "ink": "#1a0a14", "rim": "#fff1c6", "glow": "#ffd470", "seed": 7},
     "gintoki": {"back": gintoki_back, "ribbons": gintoki_ribbons, "height": 1290, "centre": (1024, 1030),
                 "ink": "#070b1c", "rim": "#eef6ff", "glow": "#8cc4ff", "seed": 11},
+    "madara": {"back": madara_back, "ribbons": madara_ribbons, "height": 1330, "centre": (1024, 1050),
+               "ink": "#140306", "rim": "#ffe2b0", "glow": "#ff8a2a", "seed": 5},
 }
 
 

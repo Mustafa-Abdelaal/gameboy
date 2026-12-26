@@ -26,6 +26,8 @@
   {"name": "heavy_shot", "thrown": true, "kinds": ["heavy"], "opens": ["neutral push", "behind push", "behind follow"], "also": ["target push", "target follow"], "never": ["front"]}
  ],
  "shots": [
+  {"name": "giant_rise", "opens": ["low_wide cut"], "needs": ["whole guardian"], "never": []},
+  {"name": "giant_strikes", "opens": ["wide cut"], "needs": ["guardian's blades"], "never": []},
   {"name": "face_close", "opens": ["face cut", "face push"], "needs": ["close-up", "close up", "closeup"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
   {"name": "face_beside", "opens": ["face push", "face cut"], "needs": ["beside her", "beside him"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},
   {"name": "face_front", "opens": ["face cut", "face push", "face pull"], "never": ["from behind", "behind her", "behind him", "behind the hero", "over the shoulder", "from above"]},

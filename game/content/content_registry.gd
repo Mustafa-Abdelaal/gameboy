@@ -163,6 +163,10 @@ func subtitles(id: StringName = &"subtitles") -> SubtitleMap:
 	return find(&"SubtitleMap", id) as SubtitleMap
 
 
+func voice_rules(id: StringName = &"voice_rules") -> VoiceRules:
+	return find(&"VoiceRules", id) as VoiceRules
+
+
 func audio(id: StringName = &"audio") -> AudioMap:
 	return find(&"AudioMap", id) as AudioMap
 

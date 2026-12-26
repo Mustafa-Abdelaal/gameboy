@@ -1,0 +1,177 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2026-12-26 02:38:52",
+      "seconds": 3.0,
+      "outputs": [
+        "pipeline/shirou/work/inspect.json",
+        "pipeline/shirou/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "manifest made from pipeline/shirou/source/shirou_uniform.glb",
+        "verdict already_rigged; 75 bones, height 1.69 m; textures: 10",
+        "LOOK at pipeline/shirou/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2026-12-26 03:15:49",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/shirou/work/shirou_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/shirou/bonemap.json",
+        "75 bones, 6 meshes"
+      ]
+    },
+    "style": {
+      "status": "done",
+      "at": "2026-12-26 03:16:45",
+      "seconds": 55.9,
+      "outputs": [
+        "content/presentation/toon/shirou_toon.tres"
+      ],
+      "notes": [
+        "Star Rail look applied; compare with tools/pipeline/style_compare.sh shirou compare"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2026-12-26 03:17:15",
+      "seconds": 29.7,
+      "outputs": [
+        "assets/characters/shirou/shirou.glb",
+        "assets/characters/shirou/shirou_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-26 03:17:15",
+      "seconds": 0.0,
+      "outputs": [],
+      "notes": [
+        "11 of 11 materials have a colour picture",
+        "toon look: from the style step"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2026-12-26 03:17:31",
+      "seconds": 16.7,
+      "outputs": [
+        "content/skins/shirou_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "stock": {
+      "status": "done",
+      "at": "2026-12-26 03:17:32",
+      "seconds": 0.5,
+      "outputs": [
+        "assets/characters/shirou/shirou_stock.res"
+      ],
+      "notes": [
+        "stock clips built into the 'stock' library"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-26 03:17:39",
+      "seconds": 7.0,
+      "outputs": [
+        "content/body_profiles/shirou.tres"
+      ],
+      "notes": [
+        "body profile written: | shirou | 1.690 | 0.996 | 0.952 | 0.113 | 0.839 | 0.511 | 0.157 | 0.302 | 0.146 | 0.414 | 0.281 | standard |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-26 03:17:46",
+      "seconds": 6.7,
+      "outputs": [],
+      "notes": [
+        "no hair, skirt, cape or ribbon bones found by name among 75 bones: no cloth physics (a known gap for models whose bones are numbered like OPTION_12)"
+      ]
+    },
+    "moves": {
+      "status": "done",
+      "at": "2026-12-26 03:19:39",
+      "seconds": 113.7,
+      "outputs": [
+        "content/skins/shirou_default.tres",
+        "assets/characters/shirou/shirou_imported.res"
+      ],
+      "notes": [
+        "weapon kind none, move set 'brawler_basic,ultimate=mydei_ultimate' written to content/skins/shirou_default.tres"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2026-12-26 03:20:07",
+      "seconds": 27.9,
+      "outputs": [
+        "content/clip_marks/shirou.tres"
+      ],
+      "notes": [
+        "basic (Shared_mydei_basic): 1 marks at 0.467",
+        "light (Shared_mydei_light): 2 marks at 0.133, 0.300",
+        "heavy (Shared_mydei_heavy): 3 marks at 0.583, 0.717, 1.417",
+        "ultimate (Shared_mydei_ultimate): 2 marks at 6.067, 6.267",
+        "no clip for the assist move: no marks",
+        "guess: light (Shared_mydei_light) at 0.300 s scores 0.40: a guess",
+        "guess: heavy (Shared_mydei_heavy) at 1.417 s scores 0.48: a guess"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-26 03:20:16",
+      "seconds": 8.2,
+      "outputs": [
+        "content/characters/shirou.tres",
+        "content/moves/shirou_basic.tres",
+        "content/moves/shirou_light.tres",
+        "content/moves/shirou_heavy.tres",
+        "content/moves/shirou_ultimate.tres",
+        "content/moves/shirou_assist.tres",
+        "content/moves/shirou_support.tres"
+      ],
+      "notes": [
+        "stats copied from archer: hp 900, attack 150, defense 55, speed 100, energy 120",
+        "moves from templates: basic=basic_jab, light=light_double, heavy=heavy_triple, ultimate=ult_sweep, assist=assist_chip, support=support_attack_aura",
+        "move numbers are placeholders rolled from those templates (tune them in content/moves/shirou_*.tres)",
+        "pending_roster = true: he is not in the run roster yet"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2026-12-26 03:24:20",
+      "seconds": 244.7,
+      "outputs": [
+        "pipeline/shirou/work/character_report.md",
+        "pipeline/shirou/work/sheets/basic.png",
+        "pipeline/shirou/work/sheets/heavy.png",
+        "pipeline/shirou/work/sheets/ultimate.png"
+      ],
+      "notes": [
+        "ready check: 0 FAIL, 2 WARN, 4 PASS",
+        "motion meter: basic PASSED (0 of 5 measures faulted); heavy FAULTS (2 of 5 measures faulted); ultimate PASSED (0 of 5 measures faulted)",
+        "board row: ? ? ? ? ? ? ? ? - ? T..... 38 38 unused clip(s)",
+        "report: pipeline/shirou/work/character_report.md"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "pipeline/shirou/source/shirou_uniform.glb",
+    "marks_file": "content/clip_marks/shirou.tres",
+    "data_file": "content/characters/shirou.tres"
+  }
+}

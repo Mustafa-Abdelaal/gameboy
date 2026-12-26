@@ -131,6 +131,7 @@ var _tally := BattleTally.new()  # the numbers of the end screen
 @onready var _move_total_label: Label = %MoveTotalLabel
 @onready var _cards_box: HBoxContainer = %Cards
 var _hub: AudioHub
+var _voices: VoiceDirector  # heroes' lines at battle moments
 
 # The 2D HUD is the scene battle_hud.tscn (BattleHud), set up again every wave so a content reload restyles it.
 const HUD_SCENE := preload("res://game/battle/battle_hud.tscn")
@@ -190,6 +191,10 @@ func _ready() -> void:
 	add_child(_entry)
 	_entry.setup(self)
 	_hub = AudioHub.get_hub(get_tree())
+	_voices = VoiceDirector.new()
+	_voices.name = "Voices"
+	add_child(_voices)
+	_voices.setup(_hub)
 	UiTheme.apply($HUD/Root)
 	$HUD/Root.theme = HudKit.theme_for(Content.registry.presentation().hud)  # Saira and cut-corner panels for the whole battle HUD
 	_register_inputs()
@@ -953,6 +958,8 @@ func _start_wave() -> void:
 	_impact.stop()  # before the fighters go
 	FlashLimiter.keep_room(false)
 	_sfx(&"wave_start")
+	_voices.rules = Content.registry.voice_rules() if _rehearse_id == &"" else null
+	_voices.reset()
 	_choosing = false
 	_swap_mode = false
 	_hide_replacement_prompt()
@@ -1062,6 +1069,8 @@ func _start_after_arrival() -> void:
 		if gen != _generation:
 			return
 	_opening_on = false
+	if run.wave == 1:  # a later wave is the same battle
+		_voices.offer_one(&"battle_start", sim.party)
 	_play(sim.start())
 
 
@@ -1558,6 +1567,8 @@ func _present(ev: BattleEvent) -> void:
 				_sfx(&"pistol_reload")  # a pistol hero reloads as the next turn starts
 			if ev.source.is_party() and views.has(ev.source.key):
 				views[ev.source.key].begin_ready()  # not awaited: the player can act at once
+			if ev.source.is_party():
+				_voices.offer(&"turn_start", ev.source)
 			hud.set_actor_text("%s's turn" % ev.source.display_name)
 			hud.set_rail_compact(not ev.source.is_party())
 			hud.set_active_card(ev.source.key)
@@ -1660,6 +1671,8 @@ func _present(ev: BattleEvent) -> void:
 		BattleEvent.Type.HEALED:
 			_stage_reveal(ev.target)
 			_sfx(&"heal")
+			if ev.target.is_party() and ev.source != ev.target and ev.amount > 0:  # the line thanks a teammate
+				_voices.offer(&"healed", ev.target)
 			if views.has(ev.target.key):
 				fx.heal(views[ev.target.key].global_position, views[ev.target.key].chest_position())
 			_spawn_number(ev.target, "+%d" % ev.amount, config.heal_color, config.number_font_size)
@@ -1736,6 +1749,8 @@ func _present(ev: BattleEvent) -> void:
 				_clock.punch(config.break_slow_scale, config.break_slow_time)
 			_show_layers(ev.target, 0, ev.target.layers_max, true)
 			_weakness_break(ev.target, ev.source)
+			if ev.source != null and ev.source.is_party():
+				_voices.offer(&"weakness_break", ev.source)
 			if views.has(ev.target.key):
 				if _element_palette(ev.source) == null:
 					fx.play_named_effect(&"boss_break", views[ev.target.key].global_position)
@@ -1766,6 +1781,8 @@ func _present(ev: BattleEvent) -> void:
 		BattleEvent.Type.ENERGY_CHANGED:
 			if ev.amount > 0 and ev.target.max_energy > 0 and ev.value >= ev.target.max_energy and ev.value - ev.amount < ev.target.max_energy:
 				_sfx(&"ultimate_charge")
+				if ev.target.is_party():
+					_voices.offer(&"ultimate_ready", ev.target)
 			statuses[ev.target.key].set_energy(ev.value, ev.target.max_energy)
 			hud.set_card_energy(ev.target, ev.value)
 		BattleEvent.Type.SWAPPED:
@@ -1807,6 +1824,7 @@ func _present(ev: BattleEvent) -> void:
 			while _director.is_holding() and gen == _generation:  # the last kill's move runs out
 				await get_tree().process_frame
 			if gen == _generation and ev.outcome == BattleSim.Outcome.VICTORY and _is_last_fight():
+				_voices.offer_one(&"battle_won", sim.party, _cur_source)
 				await _victory_moment()
 			if gen != _generation:
 				return
@@ -2857,6 +2875,8 @@ func _pick_card(card: RewardCard) -> void:
 		return
 	run.apply_card(card)
 	_start_wave()
+	if card.kind == RewardCard.Kind.REVIVE:
+		_voices.offer(&"revived", card.hero)
 
 
 func _show_toast(text: String) -> void:

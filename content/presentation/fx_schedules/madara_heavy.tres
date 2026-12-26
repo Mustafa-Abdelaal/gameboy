@@ -1,0 +1,108 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+preset = &"aura"
+palette = &"fire"
+size = &"M"
+direction = &"auto"
+at = "contact-126"
+weight = &"light"
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+preset = &"dust_puff"
+palette = &"fire"
+size = &"L"
+direction = &"auto"
+at = "contact-122"
+weight = &"light"
+on = &"hero"
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+preset = &"slash_arc"
+palette = &"fire"
+size = &"L"
+direction = &"down"
+at = "contact"
+weight = &"light"
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+preset = &"hit_burst"
+palette = &"fire"
+size = &"L"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+preset = &"slash_arc"
+palette = &"fire"
+size = &"L"
+direction = &"down_left"
+at = "contact+22"
+weight = &"light"
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+preset = &"shock_floor"
+palette = &"fire"
+size = &"M"
+direction = &"auto"
+at = "contact+23"
+weight = &"light"
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("entry")
+preset = &"hit_burst"
+palette = &"fire"
+size = &"L"
+direction = &"auto"
+at = "contact+44"
+weight = &"light"
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("entry")
+preset = &"ground_crack"
+palette = &"fire"
+size = &"L"
+direction = &"auto"
+at = "contact+45"
+weight = &"light"
+
+[sub_resource type="Resource" id="e8"]
+script = ExtResource("entry")
+preset = &"blast"
+palette = &"fire"
+size = &"XL"
+direction = &"auto"
+at = "contact+66"
+weight = &"light"
+
+[sub_resource type="Resource" id="e9"]
+script = ExtResource("entry")
+preset = &"lump_burst"
+palette = &"fire"
+size = &"L"
+direction = &"auto"
+at = "contact+67"
+weight = &"light"
+
+[sub_resource type="Resource" id="e10"]
+script = ExtResource("entry")
+preset = &"debris_rocks"
+palette = &"fire"
+size = &"L"
+direction = &"auto"
+at = "contact+68"
+weight = &"light"
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10")])
