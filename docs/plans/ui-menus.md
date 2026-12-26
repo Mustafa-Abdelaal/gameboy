@@ -1,6 +1,6 @@
 # Menus: what is wrong and what to build
 
-> **Read this first.** FINDINGS_SUMMARY_PLACEHOLDER
+> **Read this first.** Team select does not fit the screen (Start, Back and the look button are below the bottom edge), a gamepad cannot press or go back in any menu, and you cannot see a hero's model while choosing.
 > The new team select is one screen with no mode switches: pick four, press Start. Looks are one key away (`F`, gamepad `Y`) and never a step.
 > Build order is in "Slices" near the end; the first three are small and fix what hurts most. The battle display is in `ui-battle-hud.md`.
 
@@ -12,6 +12,8 @@ Words used here:
 ## How this was checked
 
 Every menu screen was drawn without opening a window, from main at commit `4c95a315` with a fresh save, and looked at.
+The pause, results, reward and run pictures were reached by forcing those states, so ignore the camera and numbers in them.
+`23_run_item_shop.png` came out as the map screen: the item shop was not checked.
 The pictures are in `F:\Projects\gameboy\reports\ui_audit\menus\`. Keyboard and gamepad were checked by reading the
 focus and the input table from the running game, not with a real gamepad. Sound and feel were judged from the code.
 
@@ -21,7 +23,110 @@ The new screens below must pass that test.
 
 ## Findings
 
-FINDINGS_PLACEHOLDER
+Worst first. Picture names are files in `F:\Projects\gameboy\reports\ui_audit\menus\`.
+
+### All menus
+
+**A. A gamepad can move the highlight but cannot press anything or go back.** The input table of the running game has no
+gamepad button for "confirm" (`ui_accept` is Enter and Space only) or "back" (`ui_cancel` is Escape only).
+Why it hurts: with a gamepad you cannot get past the main menu. Fix: bind `A` to confirm and `B` to back in the
+project's input settings. (No picture: read from the running game.)
+
+### Team select
+
+**1. The screen is taller than the window.** Its content is about 1375 px tall on a 1080 px canvas. `Start`, `Back`, the
+support place and the look button are below the bottom edge, and the title, the first row of heroes and the hero's name are
+cut off at the top. Why it hurts: this is "I can't see start or back". It happens at every 16:9 window size, because the
+whole canvas is scaled. Fix: the scroll area another helper is adding stops the clipping; the real fix is the new layout
+below, where nothing needs scrolling except the roster. (`03_team_empty.png`, `05_team_full.png`)
+
+**2. Nothing is highlighted when it opens.** A keyboard or gamepad player starts with no focus, and the first arrow press
+can land on an empty squad place. `WASD` does nothing. Why it hurts: it feels broken before the first choice. Fix: focus
+on open and `WASD`, see "Focus order". (`03_team_empty.png`)
+
+**3. You choose a hero from a tiny square.** There is no model. 10 of 24 heroes are a plain letter or blank square and
+6 more are one-colour dummies. The right side is one long block of text. Why it hurts: the best art in the game is not on
+the screen where you pick. Fix: a large model of the highlighted hero, and short move lines with the long text behind
+`Details`. Jotaro has a drawn portrait (`assets/icons/jotaro.png`) but his card is a blank white square: check that file
+is picked up. (`04_team_half.png`)
+
+**4. Every card shows four numbers.** 96 numbers on one screen. Why it hurts: names and faces drown, and the numbers are
+already in the info panel. Fix: tiles show face and name only. (`03_team_empty.png`)
+
+**5. Two "mode" switches decide what a click does.** "Clicking a hero picks for the back row" and the same for support.
+Why it hurts: the same click does different things, and a switch left on is easy to miss (the support one is off screen).
+Fix: pick a place first or let the next empty place fill; no switches. In support mode some heroes turn grey with no
+reason given. (`04_team_half.png`)
+
+**6. A picked hero is shown by tinting the whole card.** The portrait turns green, blue or orange, and the badge
+("FRONT 1") is about 14 px. The places under the grid are text buttons ("1: Mash"). Why it hurts: the tint spoils the art
+and the squad is hard to read at a glance. Fix: gold border plus a big number on the tile; places with portraits.
+(`04_team_half.png`)
+
+**7. Leaving loses your picks.** The squad is saved only when you press `Start`. Why it hurts: `Back` to check something
+and four choices are gone. Fix: save when leaving the screen. (Read from the code.)
+
+**8. Small wording faults.** A move that uses a point reads "-1 skill points"; the stats line breaks between "Speed" and
+"95"; long names are cut ("Brann Oakholl..."). (`04_team_half.png`)
+
+### Look switcher (team select and Collection)
+
+**9. Looking is choosing.** Each arrow press saves the look, and `Esc` means the same as `Done`. Why it hurts: you cannot
+just browse and back out. Fix: preview first, `Space` wears it, `Esc` puts the old one back. (`07_looks_second.png`)
+
+**10. It does not say how many looks there are.** No small pictures and no "2 of 4"; the arrows cannot be reached with the
+keyboard's focus; the model sits small in its frame. On team select the button that opens it is off screen. Fix: the looks
+panel below. (`06_looks_default.png`, `08_looks_third.png`)
+
+**11. To check, not a menu fault:** Mash's "Full Armour" cloak has ragged edges that look like a model problem.
+(`08_looks_third.png`)
+
+### Main menu
+
+**12. The battle being polished cannot be started from here.** It needs a launch flag; `Start (endless)` plays endless
+waves. Why it hurts: the best part of the game is hidden. Fix: see question 1 at the end. (`01_main_menu.png`)
+
+**13. Player buttons and building tools are mixed.** `Animations` is always shown, `Rehearsal` in developer mode.
+Names like `Run` and `Start (endless)` do not say what you get. Two thirds of the screen is a faint spinning emblem, the
+key hints are 17 px, and `Quit` leaves without asking. Fix: see "Main menu" below. (`01_main_menu.png`)
+
+### Results
+
+**14. The polished battle's result is a dead end.** A win offers only `Continue`; a loss only `Retry` and `Quit`. Endless
+battles offer `Play again`, `Change squad` and `Main menu`. Why it hurts: you cannot change your squad and try again.
+Only the top hero is shown. (`18_results_victory.png`, `17_results_run_over.png`)
+
+**15. A different highlight colour.** Results fill the focused button in pale blue; menus use a gold border. Why it hurts:
+the player has to learn "where am I" twice. Fix: the shared style sheet. (`17_results_run_over.png`)
+
+### Pause
+
+**16. `Give up` acts on one press.** It asks nothing. There is no restart and no list of controls, and the battle's
+subtitle line can show through around the panel. Fix: see "Pause" below. (`16_pause.png`)
+
+### Options
+
+**17. Three things look highlighted.** The two checkboxes have gold borders like the focus, while the real focus is on
+`Close`. Fix: gold only for focus and selection. The checkbox marks are about 14 px and the unchecked one is nearly
+invisible. (`02_options.png`)
+
+**18. The controls text is a short, old paragraph** between window size and the volume sliders, and it lists `F9` (a
+building tool). Sliders show no number, and the `Close` button sticks out of its panel a little. (`02_options.png`)
+
+### Collection
+
+**19. Only about 13 of 24 heroes are visible and the unfinished ones come first** (sorted by internal name). The gold
+focus mark and the hero shown on the right can differ, so it is unclear who you are looking at. Fix: the same roster grid
+and model view as the new team select, finished heroes first. (`14_collection_mash.png`)
+
+**20. Weapons tab, plain faults only (frozen with the run):** the player reads "PLACEHOLDER weapon" and "PLACEHOLDER
+numbers", a large empty box says "(No 3D model yet.)", and names are cut off. (`15_collection_weapons.png`)
+
+### Wave reward and run screens (frozen, plain faults only)
+
+- Wave reward: none of the three cards is highlighted, so keyboard and gamepad have no starting point. (`19_wave_reward.png`)
+- Run squad pick: the greyed `Start run` button carries the gold focus border. (`21_run_squad_pick.png`)
+- Run over: the squad line wraps and leaves a lone star and comma on a new line. (`24_run_over.png`)
 
 ## The new team select
 
@@ -106,7 +211,7 @@ From nothing it is six: `Battle`, four heroes, `Start`.
 | Start the battle (four picked) | click `Start` | `Enter` on `Start` | `Menu` (right middle button) from anywhere |
 | Back to the main menu (or close a panel) | `Back` button | `Esc` | `B` |
 
-`Tab` is Godot's "next control" key by default; this screen has to take it over.
+`Tab` is Godot's "next control" key by default; this screen has to take it over. Gamepad `A` and `B` are not bound in menus today (finding A): slice 1 adds them.
 
 ### Focus order
 
@@ -261,7 +366,7 @@ test once it has joined, and look at one picture per changed screen.
 
 | # | Slice | Files | How to check |
 |---|---|---|---|
-| 1 | **Team select works without a mouse.** Focus on open (Start when the saved squad is full), `WASD`, `Space`, `Backspace`, gamepad `Menu` starts, hover sound when the highlight moves by key, squad saved on leave. Build on the scroll area the scaling helper is adding. | `game/main/team_select.gd`, `game/audio/audio_hub.gd` | new tests: something has focus on open; four `Space` presses and `Enter` start a battle; `test_menu_screens.gd` |
+| 1 | **Menus work without a mouse.** Gamepad `A` confirms and `B` goes back everywhere. Team select: focus on open (Start when the saved squad is full), `WASD`, `Space`, `Backspace`, gamepad `Menu` starts, hover sound when the highlight moves by key, squad saved on leave. Build on the scroll area the scaling helper is adding. | `project.godot` (input), `game/main/team_select.gd`, `game/audio/audio_hub.gd` | new tests: confirm and back have a gamepad button (battle still takes one press per action); something has focus on open; four `Space` presses and `Enter` start a battle; `test_menu_screens.gd` |
 | 2 | **Plain faults on the other screens.** Options: new controls table without `F9`, slider numbers. Main menu: names, `Developer` heading, quit asks. Pause: give up asks, `Restart battle`. Results: `Change squad` and `Main menu` on the golden battle. | `game/main/options.*`, `main_menu.*`, `pause_menu.gd`, `game/battle/battle.tscn` (pause only), `result_panel.gd`, `battle.gd` | `test_battle_end_screens.gd`, `test_menu_screens.gd`, one picture each |
 | 3 | **One look.** Saira and navy panels in the menu theme, no text under 20 px, smallest window 960x540. | `content/ui/ui_theme.tres`, `ui_style.tres`, `game/ui/character_panel.gd`, `game/main/window_fit.gd` | picture of every screen before and after |
 | 4 | **Shared parts:** roster grid, hero view (model loaded after a short rest, turnable), short info panel with `Details`. | new `game/ui/roster_grid.gd`, `hero_view.gd`, `hero_info.gd`; `preview_stage.gd` | a test per part; 30 heroes scroll; no hitch list in the log |
