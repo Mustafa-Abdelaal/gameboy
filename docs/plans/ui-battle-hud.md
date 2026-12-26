@@ -300,8 +300,8 @@ screen instead of stretching it. Each piece is anchored to its own corner, so:
 - wider than 16:9: corners move apart, nothing changes size;
 - taller (4:3, 16:10): the arena gets more room above and below;
 - small window (under 720 pixels high): the display switches to "compact": the key hint strip, move
-  target line, action values and subtitle speaker name hide, and the whole display is drawn 1.15 times
-  bigger so text stays readable. Threshold and scale in `battle_hud.tres`;
+  target line, action values and subtitle speaker name hide, and the smallest text gets bigger. The display
+  as a whole is not scaled up, because five heroes would no longer fit. Threshold and text sizes in `battle_hud.tres`;
 - smallest window: 960 x 540 (set as the window's minimum size).
 
 ## Slices, in build order
