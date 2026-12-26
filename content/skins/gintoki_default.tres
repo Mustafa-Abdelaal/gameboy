@@ -52,3 +52,10 @@ toon_preset = ExtResource("style_toon")
 hurt_sound = &"gintoki_vo_hurt"
 hurt_heavy_sound = &"gintoki_vo_hurt_heavy"
 defeat_sound = &"gintoki_vo_die"
+moment_voice_sounds = {
+&"battle_start": &"gintoki_vo_battle_start",
+&"turn_start": &"gintoki_vo_turn_start",
+&"ultimate_ready": &"gintoki_vo_ultimate_ready",
+&"healed": &"gintoki_vo_healed",
+&"battle_won": &"gintoki_vo_battle_won"
+}

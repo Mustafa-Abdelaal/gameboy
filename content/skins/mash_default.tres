@@ -55,3 +55,10 @@ ultimate_takeover = ExtResource("ult_takeover")
 move_effect_styles = {
 &"mash_ultimate": ExtResource("style_snow")
 }
+moment_voice_sounds = {
+&"battle_start": &"mash_vo_battle_start",
+&"turn_start": &"mash_vo_turn_start",
+&"ultimate_ready": &"mash_vo_ultimate_ready",
+&"healed": &"mash_vo_healed",
+&"battle_won": &"mash_vo_battle_won"
+}

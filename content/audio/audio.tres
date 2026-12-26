@@ -2516,10 +2516,140 @@ volume_db = -2.0
 priority = 1
 bus = &"Voice"
 
+[sub_resource type="Resource" id="moment_alice_battle_start"]
+script = ExtResource("2_ent")
+key = &"alice_vo_battle_start"
+path = "res://assets/audio/alice/voice/alice_battle_start.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_alice_turn_start"]
+script = ExtResource("2_ent")
+key = &"alice_vo_turn_start"
+path = "res://assets/audio/alice/voice/alice_turn_start_1.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/alice/voice/alice_turn_start_2.wav"])
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_alice_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"alice_vo_ultimate_ready"
+path = "res://assets/audio/alice/voice/alice_ultimate_ready.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_alice_weakness_break"]
+script = ExtResource("2_ent")
+key = &"alice_vo_weakness_break"
+path = "res://assets/audio/alice/voice/alice_weakness_break.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_alice_healed"]
+script = ExtResource("2_ent")
+key = &"alice_vo_healed"
+path = "res://assets/audio/alice/voice/alice_healed.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_alice_battle_won"]
+script = ExtResource("2_ent")
+key = &"alice_vo_battle_won"
+path = "res://assets/audio/alice/voice/alice_battle_won.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_gintoki_battle_start"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_battle_start"
+path = "res://assets/audio/gintoki/voice/gintoki_battle_start.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_gintoki_turn_start"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_turn_start"
+path = "res://assets/audio/gintoki/voice/gintoki_turn_start_1.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_gintoki_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_ultimate_ready"
+path = "res://assets/audio/gintoki/voice/gintoki_ultimate_ready.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_gintoki_healed"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_healed"
+path = "res://assets/audio/gintoki/voice/gintoki_healed.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_gintoki_battle_won"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_battle_won"
+path = "res://assets/audio/gintoki/voice/gintoki_battle_won.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_mash_battle_start"]
+script = ExtResource("2_ent")
+key = &"mash_vo_battle_start"
+path = "res://assets/audio/mash/voice/mash_battle_start.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_mash_turn_start"]
+script = ExtResource("2_ent")
+key = &"mash_vo_turn_start"
+path = "res://assets/audio/mash/voice/mash_turn_start_1.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/mash/voice/mash_turn_start_2.wav"])
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_mash_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"mash_vo_ultimate_ready"
+path = "res://assets/audio/mash/voice/mash_ultimate_ready.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_mash_healed"]
+script = ExtResource("2_ent")
+key = &"mash_vo_healed"
+path = "res://assets/audio/mash/voice/mash_healed.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_mash_battle_won"]
+script = ExtResource("2_ent")
+key = &"mash_vo_battle_won"
+path = "res://assets/audio/mash/voice/mash_battle_won.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
 [resource]
 script = ExtResource("1_map")
 id = &"audio"
-sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("e49"), SubResource("e50"), SubResource("e51"), SubResource("e52"), SubResource("e53"), SubResource("e54"), SubResource("e55"), SubResource("e56"), SubResource("e57"), SubResource("welt_ult_demo"), SubResource("saber_ult_cast"), SubResource("alice_ult_swell"), SubResource("archer_ult_cast"), SubResource("mydei_ult_cast"),SubResource("e58"), SubResource("vx0"), SubResource("vx1"), SubResource("vx2"), SubResource("vx3"), SubResource("vx4"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25"), SubResource("boss_loop"), SubResource("boss_loop_phase2"), SubResource("boss_arrive"), SubResource("welt_lattice_gather"), SubResource("layer_lattice_hum"), SubResource("layer_lattice_ring_a"), SubResource("layer_lattice_ring_b"), SubResource("welt_lattice_rise"), SubResource("layer_lattice_bell_a"), SubResource("layer_lattice_bell_b"), SubResource("layer_lattice_bell_c"), SubResource("welt_lattice_collapse"), SubResource("layer_lattice_suck"), SubResource("welt_lattice_break"), SubResource("layer_lattice_glass_a"), SubResource("layer_lattice_glass_b"), SubResource("layer_lattice_thud"), SubResource("layer_lattice_chime"), SubResource("archer_ult_mark"), SubResource("archer_layer_mark_glass"), SubResource("archer_ult_draw"), SubResource("archer_ult_converge"), SubResource("archer_ult_pierce"), SubResource("archer_layer_pierce"), SubResource("archer_ult_hit"), SubResource("archer_light_hit"), SubResource("archer_heavy_hit"), SubResource("archer_layer_heavy_metal"), SubResource("mydei_light_hit"), SubResource("mydei_heavy_hit"), SubResource("mydei_layer_heavy_stone"), SubResource("mydei_ult_hit"), SubResource("mydei_ult_heat"), SubResource("mydei_layer_heat_rise"), SubResource("mydei_ult_plates"), SubResource("mydei_layer_plate_b"), SubResource("mydei_layer_plate_c"), SubResource("mydei_ult_press"), SubResource("mydei_ult_quake"), SubResource("mydei_layer_quake_blast"), SubResource("saber_light_hit"), SubResource("saber_layer_light_slash"), SubResource("saber_heavy_hit"), SubResource("saber_layer_heavy_metal"), SubResource("saber_ult_hit"), SubResource("saber_ult_gather"), SubResource("saber_layer_gather_tone"), SubResource("saber_ult_crescents"), SubResource("saber_layer_cres_b"), SubResource("saber_layer_cres_c"), SubResource("saber_ult_eye"), SubResource("saber_ult_scatter"), SubResource("saber_layer_scatter_blast"), SubResource("vo_archer_attack"), SubResource("vo_archer_skill"), SubResource("vo_archer_ult"), SubResource("vo_archer_hurt"), SubResource("vo_archer_hurt_heavy"), SubResource("vo_archer_die"), SubResource("vo_saber_attack"), SubResource("vo_saber_skill"), SubResource("vo_saber_ult"), SubResource("vo_saber_hurt"), SubResource("vo_saber_hurt_heavy"), SubResource("vo_saber_die"), SubResource("vo_mydei_attack"), SubResource("vo_mydei_skill"), SubResource("vo_mydei_ult"), SubResource("vo_mydei_hurt"), SubResource("vo_mydei_hurt_heavy"), SubResource("vo_mydei_die"), SubResource("break_layer_crit"), SubResource("break_layer_blast"), SubResource("e_fr_cast_reap"), SubResource("e_fr_cast_sweep"), SubResource("e_fr_cast_fall"), SubResource("e_fr_cast_dirge"), SubResource("e_fr_cast_hour"), SubResource("e_fr_hit_reap"), SubResource("e_fr_hit_sweep"), SubResource("e_fr_hit_fall"), SubResource("e_fr_hit_dirge"), SubResource("e_fr_hit_hour"), SubResource("e_fr_hurt"), SubResource("e_fr_die"), SubResource("e_m2_cast_slash"), SubResource("e_m2_cast_rend"), SubResource("e_m2_hit_slash"), SubResource("e_m2_hit_rend"), SubResource("e_m2_appear"), SubResource("e_m2_die"), SubResource("e_m3_cast_pulse"), SubResource("e_m3_cast_warp"), SubResource("e_m3_hit_pulse"), SubResource("e_m3_hit_warp"), SubResource("e_m3_appear"), SubResource("e_m3_die"), SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die"), SubResource("alice_boop"), SubResource("alice_lockon"), SubResource("alice_stamp"), SubResource("knuckle_crack"), SubResource("layer_knuckle_b"), SubResource("layer_knuckle_c"), SubResource("layer_knuckle_d"), SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_taunt"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("vo_phainon_vo_basic"), SubResource("vo_phainon_vo_light"), SubResource("vo_phainon_vo_heavy"), SubResource("vo_phainon_vo_ult"), SubResource("vo_phainon_vo_hurt"), SubResource("vo_phainon_vo_hurt_heavy"), SubResource("vo_phainon_vo_die"), SubResource("vo_gilgamesh_vo_basic"), SubResource("vo_gilgamesh_vo_light"), SubResource("vo_gilgamesh_vo_heavy"), SubResource("vo_gilgamesh_vo_ult"), SubResource("vo_gilgamesh_vo_hurt"), SubResource("vo_gilgamesh_vo_hurt_heavy"), SubResource("vo_gilgamesh_vo_die"), SubResource("vo_welt_die"), SubResource("vo_gintoki_vo_basic"), SubResource("vo_gintoki_vo_light"), SubResource("vo_gintoki_vo_heavy"), SubResource("vo_gintoki_vo_ult_sigh"), SubResource("vo_gintoki_vo_ult_fine"), SubResource("vo_gintoki_vo_ult_end"), SubResource("vo_gintoki_vo_hurt"), SubResource("vo_gintoki_vo_hurt_heavy"), SubResource("vo_gintoki_vo_die"), SubResource("moment_welt_battle_start"), SubResource("moment_welt_turn_start"), SubResource("moment_welt_ultimate_ready"), SubResource("moment_welt_weakness_break"), SubResource("moment_welt_revived"), SubResource("moment_welt_healed"), SubResource("moment_welt_battle_won"), SubResource("moment_mydei_battle_start"), SubResource("moment_mydei_turn_start"), SubResource("moment_mydei_ultimate_ready"), SubResource("moment_mydei_weakness_break"), SubResource("moment_mydei_revived"), SubResource("moment_mydei_healed"), SubResource("moment_mydei_battle_won"), SubResource("moment_phainon_battle_start"), SubResource("moment_phainon_turn_start"), SubResource("moment_phainon_ultimate_ready"), SubResource("moment_phainon_weakness_break"), SubResource("moment_phainon_revived"), SubResource("moment_phainon_healed"), SubResource("moment_phainon_battle_won"), SubResource("moment_saber_battle_start"), SubResource("moment_saber_turn_start"), SubResource("moment_saber_ultimate_ready"), SubResource("moment_saber_weakness_break"), SubResource("moment_saber_revived"), SubResource("moment_saber_healed"), SubResource("moment_saber_battle_won"), SubResource("moment_archer_battle_start"), SubResource("moment_archer_turn_start"), SubResource("moment_archer_weakness_break"), SubResource("moment_archer_revived"), SubResource("moment_archer_healed"), SubResource("moment_archer_battle_won"), SubResource("moment_gilgamesh_battle_start"), SubResource("moment_gilgamesh_turn_start"), SubResource("moment_gilgamesh_ultimate_ready"), SubResource("moment_gilgamesh_weakness_break"), SubResource("moment_gilgamesh_revived"), SubResource("moment_gilgamesh_healed"), SubResource("moment_gilgamesh_battle_won")])
+sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("e49"), SubResource("e50"), SubResource("e51"), SubResource("e52"), SubResource("e53"), SubResource("e54"), SubResource("e55"), SubResource("e56"), SubResource("e57"), SubResource("welt_ult_demo"), SubResource("saber_ult_cast"), SubResource("alice_ult_swell"), SubResource("archer_ult_cast"), SubResource("mydei_ult_cast"),SubResource("e58"), SubResource("vx0"), SubResource("vx1"), SubResource("vx2"), SubResource("vx3"), SubResource("vx4"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25"), SubResource("boss_loop"), SubResource("boss_loop_phase2"), SubResource("boss_arrive"), SubResource("welt_lattice_gather"), SubResource("layer_lattice_hum"), SubResource("layer_lattice_ring_a"), SubResource("layer_lattice_ring_b"), SubResource("welt_lattice_rise"), SubResource("layer_lattice_bell_a"), SubResource("layer_lattice_bell_b"), SubResource("layer_lattice_bell_c"), SubResource("welt_lattice_collapse"), SubResource("layer_lattice_suck"), SubResource("welt_lattice_break"), SubResource("layer_lattice_glass_a"), SubResource("layer_lattice_glass_b"), SubResource("layer_lattice_thud"), SubResource("layer_lattice_chime"), SubResource("archer_ult_mark"), SubResource("archer_layer_mark_glass"), SubResource("archer_ult_draw"), SubResource("archer_ult_converge"), SubResource("archer_ult_pierce"), SubResource("archer_layer_pierce"), SubResource("archer_ult_hit"), SubResource("archer_light_hit"), SubResource("archer_heavy_hit"), SubResource("archer_layer_heavy_metal"), SubResource("mydei_light_hit"), SubResource("mydei_heavy_hit"), SubResource("mydei_layer_heavy_stone"), SubResource("mydei_ult_hit"), SubResource("mydei_ult_heat"), SubResource("mydei_layer_heat_rise"), SubResource("mydei_ult_plates"), SubResource("mydei_layer_plate_b"), SubResource("mydei_layer_plate_c"), SubResource("mydei_ult_press"), SubResource("mydei_ult_quake"), SubResource("mydei_layer_quake_blast"), SubResource("saber_light_hit"), SubResource("saber_layer_light_slash"), SubResource("saber_heavy_hit"), SubResource("saber_layer_heavy_metal"), SubResource("saber_ult_hit"), SubResource("saber_ult_gather"), SubResource("saber_layer_gather_tone"), SubResource("saber_ult_crescents"), SubResource("saber_layer_cres_b"), SubResource("saber_layer_cres_c"), SubResource("saber_ult_eye"), SubResource("saber_ult_scatter"), SubResource("saber_layer_scatter_blast"), SubResource("vo_archer_attack"), SubResource("vo_archer_skill"), SubResource("vo_archer_ult"), SubResource("vo_archer_hurt"), SubResource("vo_archer_hurt_heavy"), SubResource("vo_archer_die"), SubResource("vo_saber_attack"), SubResource("vo_saber_skill"), SubResource("vo_saber_ult"), SubResource("vo_saber_hurt"), SubResource("vo_saber_hurt_heavy"), SubResource("vo_saber_die"), SubResource("vo_mydei_attack"), SubResource("vo_mydei_skill"), SubResource("vo_mydei_ult"), SubResource("vo_mydei_hurt"), SubResource("vo_mydei_hurt_heavy"), SubResource("vo_mydei_die"), SubResource("break_layer_crit"), SubResource("break_layer_blast"), SubResource("e_fr_cast_reap"), SubResource("e_fr_cast_sweep"), SubResource("e_fr_cast_fall"), SubResource("e_fr_cast_dirge"), SubResource("e_fr_cast_hour"), SubResource("e_fr_hit_reap"), SubResource("e_fr_hit_sweep"), SubResource("e_fr_hit_fall"), SubResource("e_fr_hit_dirge"), SubResource("e_fr_hit_hour"), SubResource("e_fr_hurt"), SubResource("e_fr_die"), SubResource("e_m2_cast_slash"), SubResource("e_m2_cast_rend"), SubResource("e_m2_hit_slash"), SubResource("e_m2_hit_rend"), SubResource("e_m2_appear"), SubResource("e_m2_die"), SubResource("e_m3_cast_pulse"), SubResource("e_m3_cast_warp"), SubResource("e_m3_hit_pulse"), SubResource("e_m3_hit_warp"), SubResource("e_m3_appear"), SubResource("e_m3_die"), SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die"), SubResource("alice_boop"), SubResource("alice_lockon"), SubResource("alice_stamp"), SubResource("knuckle_crack"), SubResource("layer_knuckle_b"), SubResource("layer_knuckle_c"), SubResource("layer_knuckle_d"), SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_taunt"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("vo_phainon_vo_basic"), SubResource("vo_phainon_vo_light"), SubResource("vo_phainon_vo_heavy"), SubResource("vo_phainon_vo_ult"), SubResource("vo_phainon_vo_hurt"), SubResource("vo_phainon_vo_hurt_heavy"), SubResource("vo_phainon_vo_die"), SubResource("vo_gilgamesh_vo_basic"), SubResource("vo_gilgamesh_vo_light"), SubResource("vo_gilgamesh_vo_heavy"), SubResource("vo_gilgamesh_vo_ult"), SubResource("vo_gilgamesh_vo_hurt"), SubResource("vo_gilgamesh_vo_hurt_heavy"), SubResource("vo_gilgamesh_vo_die"), SubResource("vo_welt_die"), SubResource("vo_gintoki_vo_basic"), SubResource("vo_gintoki_vo_light"), SubResource("vo_gintoki_vo_heavy"), SubResource("vo_gintoki_vo_ult_sigh"), SubResource("vo_gintoki_vo_ult_fine"), SubResource("vo_gintoki_vo_ult_end"), SubResource("vo_gintoki_vo_hurt"), SubResource("vo_gintoki_vo_hurt_heavy"), SubResource("vo_gintoki_vo_die"), SubResource("moment_welt_battle_start"), SubResource("moment_welt_turn_start"), SubResource("moment_welt_ultimate_ready"), SubResource("moment_welt_weakness_break"), SubResource("moment_welt_revived"), SubResource("moment_welt_healed"), SubResource("moment_welt_battle_won"), SubResource("moment_mydei_battle_start"), SubResource("moment_mydei_turn_start"), SubResource("moment_mydei_ultimate_ready"), SubResource("moment_mydei_weakness_break"), SubResource("moment_mydei_revived"), SubResource("moment_mydei_healed"), SubResource("moment_mydei_battle_won"), SubResource("moment_phainon_battle_start"), SubResource("moment_phainon_turn_start"), SubResource("moment_phainon_ultimate_ready"), SubResource("moment_phainon_weakness_break"), SubResource("moment_phainon_revived"), SubResource("moment_phainon_healed"), SubResource("moment_phainon_battle_won"), SubResource("moment_saber_battle_start"), SubResource("moment_saber_turn_start"), SubResource("moment_saber_ultimate_ready"), SubResource("moment_saber_weakness_break"), SubResource("moment_saber_revived"), SubResource("moment_saber_healed"), SubResource("moment_saber_battle_won"), SubResource("moment_archer_battle_start"), SubResource("moment_archer_turn_start"), SubResource("moment_archer_weakness_break"), SubResource("moment_archer_revived"), SubResource("moment_archer_healed"), SubResource("moment_archer_battle_won"), SubResource("moment_gilgamesh_battle_start"), SubResource("moment_gilgamesh_turn_start"), SubResource("moment_gilgamesh_ultimate_ready"), SubResource("moment_gilgamesh_weakness_break"), SubResource("moment_gilgamesh_revived"), SubResource("moment_gilgamesh_healed"), SubResource("moment_gilgamesh_battle_won"), SubResource("moment_alice_battle_start"), SubResource("moment_alice_turn_start"), SubResource("moment_alice_ultimate_ready"), SubResource("moment_alice_weakness_break"), SubResource("moment_alice_healed"), SubResource("moment_alice_battle_won"), SubResource("moment_gintoki_battle_start"), SubResource("moment_gintoki_turn_start"), SubResource("moment_gintoki_ultimate_ready"), SubResource("moment_gintoki_healed"), SubResource("moment_gintoki_battle_won"), SubResource("moment_mash_battle_start"), SubResource("moment_mash_turn_start"), SubResource("moment_mash_ultimate_ready"), SubResource("moment_mash_healed"), SubResource("moment_mash_battle_won")])
 kind_sounds = {
 "GUN": &"pistol_shot",
 "SLASH": &"slash",
