@@ -703,14 +703,17 @@ def main():
                            "min": pos.min(0), "max": pos.max(0), "centre": (pos.min(0) + pos.max(0)) / 2})
     classify(pieces, s.get("pieces", {}))
     temp = tempfile.mkdtemp()
-    loaded = {}
+    loaded, see_through = {}, {}  # see_through: the pictures' own alpha, for a hero with pieces cut out by it
     for index in {x["image"] for x in pieces}:
         image = glb.g["images"][index]
         name = re.sub(r"[^A-Za-z0-9_]", "_", image["name"])
         source = os.path.join(temp, name + ".png")
         with open(source, "wb") as f:
             f.write(glb.view(image["bufferView"]))
-        loaded[index] = (name, load_image(source)[..., :3])
+        pixels = load_image(source)
+        loaded[index] = (name, pixels[..., :3])
+        if s.get("piece_cut"):
+            see_through[index] = pixels[..., 3:]
     find_bare_skin(pieces, loaded, s)
     for x in pieces:
         named = any(fnmatch.fnmatchcase(x["name"], p) or fnmatch.fnmatchcase(x["material"], p) for p in s.get("pieces", {}))
@@ -840,7 +843,7 @@ def main():
                 skin_after.append(to_lab(out)[skin_mask & (skin_weight(to_lab(out)) > 0.5)])
             out = np.clip(out, 0, 1).astype(np.float32)
         samples_after.append((out, mask, has_skin))
-        alpha = np.ones(out.shape[:2] + (1,), np.float32)
+        alpha = see_through.get(index, np.ones(out.shape[:2] + (1,), np.float32))
         save_png(path_of(folder, name + "_base.png"), np.concatenate([out, alpha], 2))
         colour_files.append("%s/%s_base.png" % (folder, name))
         u.update(name=name, out=out, neutral=neutral, ramps={},
@@ -954,7 +957,9 @@ def main():
         if kind == "hair" and strands:
             rim, line = 0.0, 0.0
         rim = s.get("piece_rim", {}).get(mesh_name, rim)  # a hero's manifest may fix one piece's edge light
+        cut = s.get("piece_cut", {}).get(mesh_name, 0.0)  # hair tips and lashes painted on strips: cut away where see-through
         surfaces.append({"mesh_name": mesh_name, "surface_index": surface_index, "kind": kind, "rim": round(rim, 3), "outline": line,
+                         "cut": cut,
                          "base": "%s/%s_base.png" % (folder, u["name"]),
                          "light_map": "%s/%s.png" % (folder, "lightmap_lit" if kind in FLAT_KINDS else "lightmap"),
                          "ramp_warm": warm, "ramp_cool": cool})

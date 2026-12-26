@@ -26,6 +26,8 @@ enum Kind { BODY, HAIR, FACE }
 @export var light_map_2: Texture2D
 ## True when the mesh has vertex colours with the AO in red (shadow position uses AO x colour red).
 @export var vertex_ao := false
+## Above 0: pixels whose `base` alpha is lower than this are cut away (hair tips and lashes painted on flat strips).
+@export_range(0.0, 1.0) var alpha_cut := 0.0
 
 @export_group("Face (Kind.FACE only)")
 ## The face map: its alpha is the shadow threshold per UV column (low where the shadow starts first).
@@ -118,6 +120,8 @@ func validate(label: String) -> PackedStringArray:
 		out.append("%s: face_nose_strength must be 0 to 1" % label)
 	if face_shadow_softness < 0.0:
 		out.append("%s: face_shadow_softness cannot be negative" % label)
+	if alpha_cut < 0.0 or alpha_cut >= 1.0:
+		out.append("%s: alpha_cut must be 0 to below 1" % label)
 	if ramp_warm == null or ramp_cool == null:
 		out.append("%s: ramp_warm and ramp_cool are both needed" % label)
 	if has_light_map() and light_map == null:
