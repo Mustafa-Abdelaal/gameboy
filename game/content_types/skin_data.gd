@@ -4,6 +4,12 @@ extends Resource
 
 @export var id: StringName
 @export var display_name: String
+## The skin this one is a variant of. Every field left at its default here comes from the base; a table (moments,
+## move_anims, timelines...) is joined entry by entry, this skin's own entry winning. Read a skin through worn().
+@export var base: SkinData
+## Names of fields this skin takes from itself although they hold the default value ("no aura", for a base that has one).
+## A field that differs from its default wins without being listed here.
+@export var keep_own: Array[StringName] = []
 ## Color of the placeholder capsule until real models exist.
 @export var placeholder_color: Color = Color.WHITE
 ## Optional 3D model scene. When empty the battle scene uses a capsule.
@@ -111,6 +117,8 @@ extends Resource
 @export var hat_bones: Array[StringName] = []
 ## HSR-style toon shading for the model's meshes (build item B15). Null = the imported materials, as before.
 @export var toon_preset: ToonPreset
+## Other colours or pictures on the toon materials: a colour variant without a new model file. Null = as the preset says.
+@export var recolour: SkinRecolour
 ## Fire the unit carries at every moment until it falls (AuraFx on its skeleton). Null = none.
 @export var aura: AuraLook
 ## Effect shown when the unit arrives with its wave, and when it falls. Null = none.
@@ -136,6 +144,121 @@ const MOMENTS: Array[StringName] = [
 	&"charge_start", &"charge_loop", &"phase_change",
 	&"brace", &"launch", &"knockdown", &"knockdown_loop", &"get_up",
 ]
+
+
+## The fields that are a skin's own and never come from its base.
+const OWN_FIELDS: Array[StringName] = [&"id", &"display_name", &"base", &"keep_own"]
+## An own entry here replaces the move on every use, so the base's look from the second use on is dropped with it.
+const REPEAT_OF := {&"repeat_timelines": &"timelines", &"repeat_move_anims": &"move_anims"}
+
+var _is_worn := false  # this object is a result of worn(), already joined with its bases
+
+
+## The skin as it is worn: itself when it has no base, else a new skin joined with its base (and the base's base).
+## The one place where the joining happens. No skin file is changed; the result is made fresh on every call, so an
+## edited or reloaded base always counts. Keep the result, don't call this every frame.
+func worn() -> SkinData:
+	if base == null or _is_worn:
+		return self
+	var chain := lineage()
+	var out := SkinData.new()
+	var plain := SkinData.new()
+	for i in range(chain.size() - 1, -1, -1):  # the oldest base first, this skin last
+		out._put_on(chain[i], plain)
+	for field in OWN_FIELDS:
+		out.set(field, get(field))
+	out._is_worn = true
+	return out
+
+
+## This skin, its base, the base's base and so on. Stops when a skin comes back (the validator reports that circle).
+func lineage() -> Array[SkinData]:
+	var out: Array[SkinData] = []
+	var at := self
+	while at != null and not out.has(at):
+		out.append(at)
+		at = at.base
+	return out
+
+
+## The ids to look this skin up by in data kept per skin (faces, close-ups): its own first, then its bases'.
+func lineage_ids() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for skin in lineage():
+		out.append(skin.id)
+	return out
+
+
+## Lays everything `over` sets itself on top of what this (fresh) skin has. `plain` is an untouched skin: what differs
+## from it was set.
+func _put_on(over: SkinData, plain: SkinData) -> void:
+	for table_name: StringName in REPEAT_OF:
+		var table: Dictionary = get(table_name)
+		for key in over.get(REPEAT_OF[table_name]):
+			table.erase(StringName(key))
+	for field in fields():
+		if OWN_FIELDS.has(field):
+			continue
+		var value = over.get(field)
+		var kept := over.keep_own.has(field)
+		if value is Dictionary:
+			var table := {} if kept else get(field) as Dictionary
+			for key in value:
+				if value[key] == null:
+					table.erase(StringName(key))  # an empty entry: this skin has none, although its base does
+				else:
+					table[StringName(key)] = value[key]
+			set(field, table)
+		elif kept or value != plain.get(field):
+			set(field, value.duplicate() if value is Array else value)
+
+
+## The names of all fields saved in a skin file.
+static func fields() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for p: Dictionary in (SkinData as Script).get_script_property_list():
+		if p.usage & PROPERTY_USAGE_STORAGE and p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			out.append(StringName(p.name))
+	return out
+
+
+## Problems with `base` and `keep_own` of this skin as written (not its worn() result).
+func base_problems() -> Array[String]:
+	var out: Array[String] = []
+	var chain := lineage()
+	if chain[-1].base != null:
+		out.append("base: goes round in a circle (%s, and back to %s)" % [", ".join(lineage_ids()), chain[-1].base.id])
+	if base == null and not keep_own.is_empty():
+		out.append("keep_own is set, but the skin has no base")
+	for field in keep_own:
+		if OWN_FIELDS.has(field) or not fields().has(field):
+			out.append("keep_own: '%s' is not a field that can come from a base" % field)
+	return out
+
+
+## Skin files whose bases go round in a circle, as text to print. Reads only the list of files each one points at:
+## loading such a file fails without saying why, and a reload that skips the cache would never end.
+static func file_circles(paths: Array) -> Array[String]:
+	var points_at := {}
+	for path: String in paths:
+		points_at[path] = []
+		for dep in ResourceLoader.get_dependencies(path):
+			var file := dep.get_slice("::", dep.get_slice_count("::") - 1)
+			if paths.has(file):
+				points_at[path].append(file)
+	var out: Array[String] = []
+	for path: String in paths:
+		var seen := {}
+		var todo: Array = points_at[path].duplicate()
+		while not todo.is_empty():
+			var file: String = todo.pop_back()
+			if file == path:
+				out.append("%s: its base goes round in a circle and comes back to itself" % path)
+				break
+			if not seen.has(file):
+				seen[file] = true
+				todo.append_array(points_at[file])
+	return out
 
 
 ## How much deeper this body is in front than a human `human_front_depth` deep; 0 for human-sized ones.

@@ -472,6 +472,12 @@ func _show_skin(rec: Dictionary) -> void:
 		_fit_camera()
 
 
+## The skin joined with its base, to show and to read clips from. Changes go into _skin_of(): the skin's own file.
+func _worn_skin_of(rec: Dictionary) -> SkinData:
+	var skin := _skin_of(rec)
+	return skin.worn() if skin != null else null
+
+
 func _skin_of(rec: Dictionary) -> SkinData:
 	var skin := Content.registry.skin(StringName(rec["id"]))
 	if skin == null:
@@ -508,7 +514,7 @@ func _load_board() -> void:
 		head.set_selectable(0, false)
 		head.set_selectable(1, false)
 		for rec in group[1]:
-			var rows := Board.rows_for(rec, _look, _skin_of(rec))
+			var rows := Board.rows_for(rec, _look, _worn_skin_of(rec))
 			var sum := Board.summarize(rows)
 			var color: Color = _look.summary_color(sum["summary"])
 			var item := _left_tree.create_item(head)
@@ -549,7 +555,7 @@ func _select_skin(id: String, move_list := true) -> void:
 	_shared.set_context(_character_of_current(), &"", _body_type_of(_character_of_current()))
 	var sum := Board.summarize(_rows)
 	_name_label.text = "%s  (%s)" % [rec["id"], _look.count_format % [sum["filled"], sum["total"]]]
-	_status.text = "" if _skin_of(rec) != null and _skin_of(rec).model_scene != null else _look.no_model_text
+	_status.text = "" if _worn_skin_of(rec) != null and _worn_skin_of(rec).model_scene != null else _look.no_model_text
 	await _show_skin(rec)
 	if _selected_moment != &"":
 		_select_moment(_selected_moment)

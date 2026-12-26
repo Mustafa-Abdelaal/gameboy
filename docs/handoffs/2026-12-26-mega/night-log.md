@@ -5,21 +5,30 @@
 ## Running now
 | Helper | Job | Folder | Agent id |
 |---|---|---|---|
-| (a command, no helper) | the full check on tonight's starting point | helper-1 | b9sh39sbh |
-| implementer-hard | skins take their moves from a base skin; recolours | helper-2 | ad41c2f78d8c79071 |
+| implementer | Madara: finish the basic, then the light (three fire bursts) | helper-1 | (started 01:57) |
+| implementer | pick a look before a battle, remembered; Mash's outfits pickable | helper-2 | (started 02:26) |
 | implementer | which voices are Japanese; Gintoki's voice in Japanese | helper-3 | a864522552728c503 |
-| implementer-hard | Shirou: the owner's kit, lore, model check, move forms (no films) | helper-4 | a987b3b46a2ccd19f |
+| implementer | Shirou: the uniform model through the pipeline (skeleton, look, standard moves) | helper-4 | (started 02:20) |
 
 ## Done
-- The full check runs its six short read-only checks three at a time instead of one after another (`9c3255ab`, helper-1, not joined yet).
+- The full check runs its six short read-only checks three at a time instead of one after another (`9c3255ab`, joined).
+- 01:55: the full check PASSED on last evening's combined work, 17.5 minutes. The two old failures are gone.
+- Shirou: model converted to three clothed outfits plus weapons (`inbox/shirou/converted/`, pictures in `preview/`), and what the story says about his weapons and magic (`pipeline/shirou/references/lore.md`).
+- Skins: a look takes all moves from the hero's main look and can recolour it without a new model file. First recolour: Mydei "Midnight", filmed (`docs/decisions/004-skins-with-a-base.md`).
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
 - Shirou now has a model, pictures and a kit link from you, so his full job runs, and not only the half he shares with Archer.
+- Shirou's moves get planned from the established story, because his kit link can't be read (see Stuck). They are easy to change once the kit is readable.
 
 ## Stuck
+- **Shirou's kit link** (`chatgpt.com/s/t_6b2e...`) only shows "This response couldn't load", 5 tries. Please share it again or paste the text into `pipeline/shirou/briefs/`.
+
+## To know
+- The downloaded Shirou pack also holds an undressed body. He is a schoolboy, so it was left out of everything converted. The download itself is untouched.
 
 ## To play or listen to
+- Mydei in his "Midnight" look (blue cloth, gold armour), as soon as looks can be picked.
 
 ## Notes
 - `START.md` has your own unsaved additions. They are left unsaved, like the four files in its section 7.

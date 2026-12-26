@@ -31,7 +31,7 @@ func _run() -> void:
 
 
 func _render(hero: CharacterData) -> bool:
-	var skin := hero.default_skin
+	var skin := hero.default_skin.worn() if hero.default_skin != null else null
 	if skin == null or skin.model_scene == null:
 		print("make_icons: %s has no model, skipped (the game draws a letter square)" % hero.id)
 		return false

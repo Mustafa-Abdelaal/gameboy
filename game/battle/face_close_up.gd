@@ -33,7 +33,7 @@ static func create(look: CloseUpLook, skin: SkinData, model_root: Node3D, bones:
 	if look == null or skin == null or model_root == null or bones == null:
 		return null
 	var index := bones.find_bone(look.head_bone)
-	var entry := look.face_for(skin.id)
+	var entry := look.face_for_any(skin.lineage_ids())
 	var names: Array[StringName] = entry.face_meshes.duplicate() if entry != null else ([] as Array[StringName])
 	if names.is_empty() and skin.toon_preset != null:
 		for s in skin.toon_preset.surfaces:

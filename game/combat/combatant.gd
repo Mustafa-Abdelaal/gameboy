@@ -14,7 +14,11 @@ var slot: int
 ## The CharacterData or EnemyData the stats came from. Read only.
 var data: Resource
 var display_name: String
-var skin: SkinData
+## How it looks. A skin with a base is joined with it here, so everybody who reads a unit's skin sees the whole look.
+## To send a hero in with another of its looks, set this after from_character().
+var skin: SkinData:
+	set(value):
+		skin = value.worn() if value != null else null
 
 var max_hp: int
 var hp: int

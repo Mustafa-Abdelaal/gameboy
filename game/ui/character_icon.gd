@@ -21,7 +21,7 @@ static func texture_for(hero: CharacterData) -> Texture2D:
 	var path := "%s%s.png" % [FALLBACK_FOLDER, hero.id]
 	if ResourceLoader.exists(path):
 		return load(path) as Texture2D
-	return hero.default_skin.portrait if hero.default_skin != null else null
+	return hero.default_skin.worn().portrait if hero.default_skin != null else null
 
 
 ## Builds an icon of `side` pixels for `hero` (null hero gives a grey square).
@@ -50,7 +50,7 @@ func _draw() -> void:
 	if _hero != null:
 		letter = _hero.display_name.substr(0, 1).to_upper() if not _hero.display_name.is_empty() else "?"
 		if _hero.default_skin != null:
-			color = _hero.default_skin.placeholder_color
+			color = _hero.default_skin.worn().placeholder_color
 	draw_rect(rect, color)
 	var font := ThemeDB.fallback_font
 	var font_size := int(size.y * LETTER_SHARE)

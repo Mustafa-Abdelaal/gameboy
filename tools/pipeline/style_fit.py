@@ -151,6 +151,8 @@ def set_skin(cid, on):
         text = open(path).read()
         text = re.sub(r'\[ext_resource [^\n]*path="%s"[^\n]*\n' % re.escape(preset), "", text)
         text = re.sub(r'\ntoon_preset = ExtResource\("style_toon"\)', "", text)
+        if on and "\nbase = " in text:
+            continue  # it takes the preset from its base skin
         if on:
             if "toon_preset =" in text:
                 die("%s already has another toon preset" % path)

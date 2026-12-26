@@ -63,14 +63,14 @@ var _speaks := 0.0  # 1 while a line of hers sounds: the expression's own mouth 
 var _held := false  # a `face` cue chose the expression: it stays until the next cue, release(), a hit or a defeat
 
 
-## Builds the face player for `skin_id` on `model` (the character scene the view added), or returns
+## Builds the face player for `skin_ids` (SkinData.lineage_ids()) on `model` (the character scene the view added), or returns
 ## null when the skin has no face data or the model has no body AnimationPlayer. The caller keeps the
 ## result and calls tick(); the node adds itself under the model.
-static func create(model: Node3D, skin_id: StringName) -> FacePlayer:
+static func create(model: Node3D, skin_ids: Array[StringName]) -> FacePlayer:
 	var data := load(DATA_PATH) as FaceExpressions
 	if data == null or model == null:
 		return null
-	var face := data.set_for(skin_id)
+	var face := data.set_for_any(skin_ids)
 	if face == null or face.library == null:
 		return null
 	var body := model.find_child("AnimationPlayer", true, false) as AnimationPlayer

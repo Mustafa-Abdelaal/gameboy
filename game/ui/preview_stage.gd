@@ -33,6 +33,7 @@ var _current_clip: StringName = &""
 ## Builds the set. `head_shot` frames head and shoulders, else the whole body.
 ## `spin` turns the model slowly. Returns false (and shows nothing) when the skin has no model.
 func setup(skin: SkinData, head_shot: bool, spin: bool) -> bool:
+	skin = skin.worn() if skin != null else null
 	_spin = spin
 	var env := Environment.new()
 	env.background_mode = Environment.BG_CLEAR_COLOR

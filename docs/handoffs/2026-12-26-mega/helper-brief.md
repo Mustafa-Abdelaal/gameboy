@@ -8,8 +8,8 @@ Commit at every working step, so a crash loses little. Don't push.
 End commit messages with `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`.
 
 **Never edit** `docs/STATE.md`, `docs/plans/golden-stage.md`, `.claude/skills/hsr-character-import/SKILL.md`, `pipeline/board.json`: they
-hold the owner's unsaved edits, and a job that touches them can't be joined. If a tool rewrites `pipeline/board.json`, leave it out of the
-commit and say so. Never read `docs/archive/`. `inbox/` is shared: read it, and write only into a new folder your job names.
+hold the owner's unsaved edits, and a job that touches them can't be joined. If a tool rewrites `pipeline/board.json` in your
+folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/board.json`) before you finish, and say which row is missing. Never read `docs/archive/`. `inbox/` is shared: read it, and write only into a new folder your job names.
 
 **Heavy programs** (Godot, Blender, the voice model, films, tests):
 - First: `export GODOT_BIN=~/.local/opt/godot/Godot_v4.8-stable_linux.x86_64 HEAVY_WAIT=3000 HEAVY_SINCE=$(date +%s)

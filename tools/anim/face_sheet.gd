@@ -89,7 +89,7 @@ func _run() -> void:
 	var preset: ToonPreset
 	var skin_path := "res://content/skins/%s_default.tres" % String(args["model"]).get_base_dir().get_file()
 	if ResourceLoader.exists(skin_path):
-		preset = (load(skin_path) as SkinData).toon_preset
+		preset = (load(skin_path) as SkinData).worn().toon_preset
 	var toon: Array[MeshInstance3D] = ToonLook.apply(model.find_children("*", "MeshInstance3D", true, false), preset)
 	var head := skel.find_bone("Head")
 	var cam := Camera3D.new()
