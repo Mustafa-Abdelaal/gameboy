@@ -230,7 +230,7 @@ func change_energy(unit: Combatant, delta: int) -> void:
 	events.append(ev)
 
 
-## Gives the squad skill points (SkillPointsEffect).
+## Switches a hero to its changed moves (TransformEffect); nothing happens the second time.
 func transform(unit: Combatant) -> void:
 	if unit.transform():
 		var ev := BattleEvent.new(BattleEvent.Type.TRANSFORMED)
@@ -240,6 +240,7 @@ func transform(unit: Combatant) -> void:
 		events.append(ev)
 
 
+## Gives the squad skill points (SkillPointsEffect).
 func give_skill_points(amount: int) -> void:
 	if skill_points_giver.is_valid():
 		skill_points_giver.call(amount)
