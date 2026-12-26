@@ -431,7 +431,7 @@ def body_change(motion):
 
 
 def body_problems(motion, moment, where):
-    if moment not in C["strike_moments"]:
+    if moment not in C["strike_moments"] or motion.get("companion_strikes"):    # his companion does the hitting: he may stand still
         return []
     most, i, j = body_change(motion)
     if most >= C["body_change_warn"]:

@@ -700,6 +700,7 @@ def do_try(cid, name, moment, work, said=None):
         return 1
     lib, fastest, length, spans, motion = built
     where, contacts = where_of(cid, name, spans)
+    motion["companion_strikes"] = companion_strikes(cid, name)
     found, poses = move_checks.motion_checks(motion, moment, where, contacts, move["parts"])
     problems += found
     hand = hand_span(recipes, spans, fastest)
@@ -741,6 +742,14 @@ def form_kind(cid, name):
     if not os.path.isfile(os.path.join(ROOT, "pipeline", cid, "forms", name + ".form.md")):
         return None
     return load_form(cid, name)[0].get("KIND")
+
+
+def companion_strikes(cid, name):
+    """True when every hit of the move's form is the companion's (C rows with "companion"), so the hero may stand still."""
+    if not os.path.isfile(os.path.join(ROOT, "pipeline", cid, "forms", name + ".form.md")):
+        return False
+    hits = [c for c in (load_form(cid, name)[1] or {}).get("C", []) if len(c) > 3 and c[3] == "hit"]
+    return bool(hits) and all(c[1] == "companion" for c in hits)
 
 
 def hit_note(cid, name):
