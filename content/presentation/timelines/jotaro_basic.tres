@@ -1,0 +1,139 @@
+[gd_resource type="Resource" script_class="MoveTimeline" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/move_timeline.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/timeline_beat.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/timeline_cue.gd" id="3"]
+
+[sub_resource type="Resource" id="beat_0"]
+script = ExtResource("2")
+name = &"ready"
+start_frame = 0
+end_frame = 30
+color = Color(0.35, 0.5, 0.9, 1)
+
+[sub_resource type="Resource" id="beat_1"]
+script = ExtResource("2")
+name = &"settle"
+start_frame = 30
+end_frame = 48
+color = Color(0.2, 0.75, 0.85, 1)
+
+[sub_resource type="Resource" id="cue_0"]
+script = ExtResource("3")
+frame = -30
+kind = &"fx_schedule"
+scope = 0
+name = &"jotaro_basic"
+
+[sub_resource type="Resource" id="cue_1"]
+script = ExtResource("3")
+frame = -30
+kind = &"camera_move"
+scope = 0
+name = &"face_front"
+path = PackedStringArray("there 0")
+
+[sub_resource type="Resource" id="cue_2"]
+script = ExtResource("3")
+frame = -30
+kind = &"face"
+scope = 0
+name = &"focused"
+cut = true
+look = &"target"
+
+[sub_resource type="Resource" id="cue_3"]
+script = ExtResource("3")
+frame = -22
+kind = &"camera_move"
+scope = 0
+name = &"flight_follow"
+path = PackedStringArray("there 15")
+
+[sub_resource type="Resource" id="cue_4"]
+script = ExtResource("3")
+frame = -22
+kind = &"companion"
+scope = 0
+path = PackedStringArray("-22 rush front_of_target 1.0", "-5 stay front_of_target 1.0 clip Punch_Cross hit 8", "6>18 go home")
+
+[sub_resource type="Resource" id="cue_5"]
+script = ExtResource("3")
+frame = -22
+kind = &"gust"
+scope = 3
+name = &"toward"
+amount = 0.35
+who = 1
+frames = 8
+
+[sub_resource type="Resource" id="cue_6"]
+script = ExtResource("3")
+frame = -22
+kind = &"sfx"
+scope = 0
+name = &"swing_heavy"
+
+[sub_resource type="Resource" id="cue_7"]
+script = ExtResource("3")
+frame = -12
+kind = &"react"
+scope = 3
+name = &"brace"
+
+[sub_resource type="Resource" id="cue_8"]
+script = ExtResource("3")
+frame = 0
+kind = &"number"
+scope = 1
+
+[sub_resource type="Resource" id="cue_9"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 1
+
+[sub_resource type="Resource" id="cue_10"]
+script = ExtResource("3")
+frame = 0
+kind = &"flash"
+scope = 1
+
+[sub_resource type="Resource" id="cue_11"]
+script = ExtResource("3")
+frame = 0
+kind = &"hitstop"
+scope = 3
+tier = &"heavy"
+frames = 3
+
+[sub_resource type="Resource" id="cue_12"]
+script = ExtResource("3")
+frame = 0
+kind = &"shake"
+scope = 3
+tier = &"heavy"
+
+[sub_resource type="Resource" id="cue_13"]
+script = ExtResource("3")
+frame = 0
+kind = &"path"
+scope = 3
+path = PackedStringArray("9 away 0.4", "18 home in_out")
+
+[sub_resource type="Resource" id="cue_14"]
+script = ExtResource("3")
+frame = 8
+kind = &"camera_shot"
+scope = 3
+name = &"idle"
+
+[resource]
+script = ExtResource("1")
+id = &"jotaro_basic"
+fps = 30
+contact_frame = 30
+fallback_hit_gap_frames = 9
+one_clip = true
+beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14")])

@@ -466,6 +466,7 @@ class Body(unittest.TestCase):
             p[1] += i / 60
         self.assertIn("only the arm moves", mc.body_problems(m, "basic", None)[0][1])
         self.assertEqual(mc.body_problems(m, "idle", None), [])
+        self.assertEqual(mc.body_problems(dict(m, companion_strikes=True), "basic", None), [])
         for b in ("Hips", "Chest", "Neck", "Head", "LeftUpperArm", "RightUpperArm", "LeftUpperLeg", "RightUpperLeg"):
             for i, p in enumerate(m["bones"][b]["pos"]):
                 p[2] += 0.2 * i / 60

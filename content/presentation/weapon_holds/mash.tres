@@ -73,6 +73,33 @@ stands = true
 left_hand = true
 left_at = Vector2(-0.2, 0.25)
 
+[sub_resource type="Resource" id="lift"]
+script = ExtResource("hold")
+place = Vector3(0.08, 0.3, 0.3)
+tilt = 55.0
+left_hand = true
+left_at = Vector2(-0.2, 0.05)
+
+[sub_resource type="Resource" id="high"]
+script = ExtResource("hold")
+place = Vector3(0.05, 0.48, -0.02)
+tilt = 90.0
+left_hand = true
+left_at = Vector2(-0.2, 0.05)
+
+[sub_resource type="Resource" id="chop"]
+script = ExtResource("hold")
+place = Vector3(0.06, 0.18, 0.5)
+tilt = 40.0
+left_hand = true
+left_at = Vector2(-0.2, 0.1)
+
+[sub_resource type="Resource" id="peek"]
+script = ExtResource("hold")
+place = Vector3(0.62, 0.0, 0.2)
+yaw = 75.0
+stands = true
+
 [resource]
 script = ExtResource("script")
 holds = Dictionary[StringName, ExtResource("hold")]({
@@ -86,7 +113,11 @@ holds = Dictionary[StringName, ExtResource("hold")]({
 &"low": SubResource("low"),
 &"rise": SubResource("rise"),
 &"overhead": SubResource("overhead"),
-&"planted": SubResource("planted")
+&"planted": SubResource("planted"),
+&"lift": SubResource("lift"),
+&"high": SubResource("high"),
+&"chop": SubResource("chop"),
+&"peek": SubResource("peek")
 })
 face = Vector3(0, 1, 0)
 long_end = Vector3(-1, 0, 0)

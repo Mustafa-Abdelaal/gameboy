@@ -12,6 +12,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/mash_basic.tres" id="tl_basic"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/mash_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/weapon_holds/mash.tres" id="weapon_holds"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/mash_heavy.tres" id="tl_heavy"]
 
 [resource]
 script = ExtResource("script")
@@ -27,13 +28,14 @@ anim_defeat = &"imported/Shared_mydei_defeat"
 move_anims = {
 &"mash_basic": [&"custom/Mash_Basic_ShieldBash"],
 &"mash_light": [&"custom/Mash_Light_ShieldFlurry"],
-&"mash_heavy": [&"imported/Shared_mydei_heavy"],
+&"mash_heavy": [&"custom/Mash_Heavy_ShieldSlam"],
 &"mash_ultimate": [&"imported/Shared_mydei_ultimate"]
 }
 timelines = {
 &"mash_ultimate": ExtResource("tl_ult"),
 &"mash_basic": ExtResource("tl_basic"),
-&"mash_light": ExtResource("tl_light")
+&"mash_light": ExtResource("tl_light"),
+&"mash_heavy": ExtResource("tl_heavy")
 }
 skirt_physics = ExtResource("cloth")
 moments = {
@@ -63,10 +65,12 @@ move_effect_styles = {
 }
 move_hit_sounds = {
 &"mash_basic": &"hit_heavy",
-&"mash_light": &"hit_heavy"
+&"mash_light": &"hit_heavy",
+&"mash_heavy": &"hit_heavy"
 }
 move_swing_sounds = {
-&"mash_light": &"swing"
+&"mash_light": &"swing",
+&"mash_heavy": &"swing_heavy"
 }
 moment_voice_sounds = {
 &"battle_start": &"mash_vo_battle_start",

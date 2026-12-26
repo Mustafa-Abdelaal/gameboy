@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+preset = &"dust_puff"
+palette = &"light"
+size = &"S"
+direction = &"auto"
+at = "contact-44"
+weight = &"light"
+on = &"hero"
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+preset = &"spark_shower_snap"
+palette = &"light"
+size = &"M"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1")])

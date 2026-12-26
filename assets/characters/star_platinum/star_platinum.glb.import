@@ -1,0 +1,122 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://cwg1ban21wx2g"
+path="res://.godot/imported/star_platinum.glb-136dd473f3e4e8e872cf7ebbbddb1a2a.scn"
+
+[deps]
+
+source_file="res://assets/characters/star_platinum/star_platinum.glb"
+dest_files=["res://.godot/imported/star_platinum.glb-136dd473f3e4e8e872cf7ebbbddb1a2a.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"nodes": {
+"PATH:Skeleton3D": {
+"retarget/bone_map": Object(BoneMap,
+"resource_local_to_scene": false,
+"resource_name": "",
+"profile": Object(SkeletonProfileHumanoid,
+"resource_local_to_scene": false,
+"resource_name": "",
+"root_bone": &"Root",
+"scale_base_bone": &"Hips",
+"group_size": 4,
+"bone_size": 56,
+"script": null
+),
+"bonemap": null,
+"bone_map/Root": &"",
+"bone_map/Hips": &"pelvis",
+"bone_map/Spine": &"spine",
+"bone_map/Chest": &"spine1",
+"bone_map/UpperChest": &"spine2",
+"bone_map/Neck": &"neck",
+"bone_map/Head": &"head",
+"bone_map/LeftEye": &"",
+"bone_map/RightEye": &"",
+"bone_map/Jaw": &"",
+"bone_map/LeftShoulder": &"l_clavicle",
+"bone_map/LeftUpperArm": &"l_upperarm",
+"bone_map/LeftLowerArm": &"l_forearm",
+"bone_map/LeftHand": &"l_hand",
+"bone_map/LeftThumbMetacarpal": &"l_finger0",
+"bone_map/LeftThumbProximal": &"l_finger01",
+"bone_map/LeftThumbDistal": &"l_finger02",
+"bone_map/LeftIndexProximal": &"l_finger1",
+"bone_map/LeftIndexIntermediate": &"l_finger11",
+"bone_map/LeftIndexDistal": &"l_finger12",
+"bone_map/LeftMiddleProximal": &"l_finger2",
+"bone_map/LeftMiddleIntermediate": &"l_finger21",
+"bone_map/LeftMiddleDistal": &"l_finger22",
+"bone_map/LeftRingProximal": &"l_finger3",
+"bone_map/LeftRingIntermediate": &"l_finger31",
+"bone_map/LeftRingDistal": &"l_finger32",
+"bone_map/LeftLittleProximal": &"l_finger4",
+"bone_map/LeftLittleIntermediate": &"l_finger41",
+"bone_map/LeftLittleDistal": &"l_finger42",
+"bone_map/RightShoulder": &"r_clavicle",
+"bone_map/RightUpperArm": &"r_upperarm",
+"bone_map/RightLowerArm": &"r_forearm",
+"bone_map/RightHand": &"r_hand",
+"bone_map/RightThumbMetacarpal": &"r_finger0",
+"bone_map/RightThumbProximal": &"r_finger01",
+"bone_map/RightThumbDistal": &"r_finger02",
+"bone_map/RightIndexProximal": &"r_finger1",
+"bone_map/RightIndexIntermediate": &"r_finger11",
+"bone_map/RightIndexDistal": &"r_finger12",
+"bone_map/RightMiddleProximal": &"r_finger2",
+"bone_map/RightMiddleIntermediate": &"r_finger21",
+"bone_map/RightMiddleDistal": &"r_finger22",
+"bone_map/RightRingProximal": &"r_finger3",
+"bone_map/RightRingIntermediate": &"r_finger31",
+"bone_map/RightRingDistal": &"r_finger32",
+"bone_map/RightLittleProximal": &"r_finger4",
+"bone_map/RightLittleIntermediate": &"r_finger41",
+"bone_map/RightLittleDistal": &"r_finger42",
+"bone_map/LeftUpperLeg": &"l_thigh",
+"bone_map/LeftLowerLeg": &"l_calf",
+"bone_map/LeftFoot": &"l_foot",
+"bone_map/LeftToes": &"l_toe0",
+"bone_map/RightUpperLeg": &"r_thigh",
+"bone_map/RightLowerLeg": &"r_calf",
+"bone_map/RightFoot": &"r_foot",
+"bone_map/RightToes": &"r_toe0",
+"script": null
+)
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

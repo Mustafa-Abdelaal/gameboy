@@ -1,0 +1,85 @@
+{
+  "id": "jotaro",
+  "display_name": "Jotaro",
+  "source": "pipeline/jotaro/source/jotaro.glb",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "character": {
+    "weapon": "none",
+    "drop": "none",
+    "bonemap": "yes",
+    "set": "brawler_basic,ultimate=mydei_ultimate"
+  },
+  "decided_by": {
+    "character.weapon": "owner 2026-12-26",
+    "character.drop": "owner 2026-12-26",
+    "turn_y_degrees": "auto: inspect.json says: -Y (front toward the camera in Blender)",
+    "character.bonemap": "owner 2026-12-26",
+    "character.set": "owner 2026-12-26"
+  },
+  "drop_nodes": [],
+  "turn_y_degrees": 0,
+  "style": {
+    "enabled": true,
+    "pieces": {
+      "coat": "cloth",
+      "shirt": "cloth",
+      "hands": "skin",
+      "belt": "cloth",
+      "cap_badge": "cloth",
+      "cap_hair": "cloth",
+      "eyelash": "brows",
+      "face": "face",
+      "teeth": "mouth",
+      "eyes": "eyes"
+    }
+  },
+  "exclude_bones": [
+    "r_cloth01",
+    "r_cloth02",
+    "r_cloth03",
+    "r_cloth04",
+    "l_cloth01",
+    "l_cloth02",
+    "l_cloth03",
+    "l_cloth04",
+    "l_cloth05",
+    "l_cloth06",
+    "l_cloth07",
+    "r_cloth05",
+    "r_cloth06",
+    "r_cloth07"
+  ]
+}

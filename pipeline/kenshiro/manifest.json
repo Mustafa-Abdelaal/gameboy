@@ -1,7 +1,7 @@
 {
   "id": "kenshiro",
   "display_name": "Kenshiro",
-  "source": "inbox/kenshiro/Kenshiro.glb",
+  "source": "pipeline/kenshiro/source/kenshiro.glb",
   "body_only": "auto",
   "model_scale": 1.0,
   "tint_model": false,
@@ -37,7 +37,34 @@
   "clips": {},
   "overrides": {},
   "style": {
-    "enabled": true, "skin_offset": [-7, 8],
-    "piece_rim": {"[l0]clothing_btm_pants": 0}
-  }
+    "enabled": true,
+    "skin_offset": [
+      -7,
+      8
+    ],
+    "piece_rim": {
+      "[l0]clothing_btm_pants": 0
+    },
+    "piece_cut": {
+      "[l0]ns_hair": 0.4,
+      "[l0]ns_eyelashes_up_man": 0.4,
+      "[l0]ns_eyelashes_up_man_bf": 0.4,
+      "[l0]ns_eyelashes_low_man": 0.4,
+      "[l0]ns_eyelashes_low_man_bf": 0.4
+    },
+    "strand_hair_pieces": 1
+  },
+  "turn_y_degrees": 0,
+  "character": {
+    "weapon": "none",
+    "bonemap": "yes",
+    "drop": "none"
+  },
+  "decided_by": {
+    "turn_y_degrees": "owner 2026-12-26",
+    "character.drop": "owner 2026-12-26",
+    "character.bonemap": "owner 2026-12-26",
+    "character.weapon": "owner 2026-12-26"
+  },
+  "drop_nodes": []
 }

@@ -1,0 +1,5 @@
+{"parts": [
+  {"clip": "imported/Idle_Calm", "to": 0.93, "blend": 0.4},
+  {"clip": "imported/Idle_Calm", "to": 0.27, "blend": 0.4},
+  {"clip": "imported/Idle_Calm", "to": 0.2}
+]}

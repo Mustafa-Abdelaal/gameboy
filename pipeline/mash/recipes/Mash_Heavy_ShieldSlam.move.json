@@ -1,0 +1,12 @@
+{"parts": [
+  {"clip": "imported/Shared_mydei_idle", "to": 0.1, "blend": 0.133},
+  {"clip": "imported/Shared_hsr_maid_FastRun", "from": 0.015, "to": 0.601, "speed": 0.92, "blend": 0.117},
+  {"clip": "custom/HeavySlash", "from": 0.247, "to": 0.53, "blend": 0.117},
+  {"clip": "imported/Shared_ual2_NinjaJump_Start", "from": 0.217, "to": 0.5, "at_home": true, "blend": 0.117},
+  {"clip": "imported/Shared_aml_minion02_Ani_Skill02", "from": 1.53, "to": 1.62, "speed": 0.26, "planned_speed": 0.26, "at_home": true, "blend": 0},
+  {"clip": "imported/Shared_aml_minion02_Ani_Skill02", "from": 1.622, "to": 1.66, "speed": 0.13, "planned_speed": 0.13, "at_home": true, "blend": 0.05},
+  {"clip": "imported/Shared_ual2_OverhandThrow", "from": 0.369, "to": 0.45, "speed": 0.98, "at_home": true, "blend": 0},
+  {"clip": "imported/Shared_ual2_OverhandThrow", "from": 0.463, "to": 0.82, "speed": 0.79, "at_home": true, "blend": 0.117},
+  {"clip": "imported/Shared_stock_Stock_Sword_And_Shield_Block_Idle", "from": 0.116, "to": 0.53, "speed": 0.99, "blend": 0.067},
+  {"clip": "imported/Shared_mydei_idle", "to": 0.13}
+]}

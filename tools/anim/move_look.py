@@ -275,8 +275,8 @@ def answers(motion, moment, files, idle, weapon="none", cameras=None):
             problems.append((level("back"), "nothing pulls back before the strike.  Fix: " + fix))
             settle(out, "back", fix)
 
-    if not attack:
-        say(out, 3, "hips and chest show wind-up, hit and hold", "not asked", "no strike in this move")
+    if not attack or motion.get("companion_strikes"):
+        say(out, 3, "hips and chest show wind-up, hit and hold", "not asked", "his companion strikes, he may stand still" if attack else "no strike in this move")
     else:
         most = mc.body_change(motion)[0]
         ok = "no" if most < mc.C["body_change_fail"] else "yes"
