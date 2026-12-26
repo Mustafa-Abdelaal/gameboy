@@ -42,9 +42,9 @@ G | -66  | 5.0  | 11.5 | 0.0 | 0.0
 G | -48  | 9.8  | 11.5 | 0.0 | 0.0
 G | -26  | 9.9  | 11.5 | 0.0 | 0.0
 G | -6   | 9.9  | 11.5 | 0.0 | 0.0
-G | 0    | 10.6 | 11.5 | 0.0 | 0.0
-G | 16   | 10.6 | 11.9 | 0.0 | 0.0
-G | 18   | 10.6 | 11.9 | 0.0 | 0.0
+G | 0    | 10.4 | 11.5 | 0.0 | 0.0
+G | 16   | 10.4 | 11.9 | 0.0 | 0.0
+G | 18   | 10.4 | 11.9 | 0.0 | 0.0
 G | 22   | 0.0  | 11.8 | 0.0 | 0.0
 G | 28   | 0.0  | 11.5 | 0.0 | 0.0
 F | -106>28 | focused | target | level, chin a little down
@@ -59,4 +59,9 @@ N | -6 | swing_heavy | the shield rushes forward
 N | 0  | hit_shield  | the bash
 D | -98>-48 | hair and coat tails | trails behind the run
 D | 0>18    | hair and coat tails | swing forward once, then settle
+D | -104>-94 | shield | carry
+D | -54>-36 | shield | coil
+D | -8>-4 | shield | swing in
+D | -4>0 | shield | bash linear
+D | 18>20 | shield | free cut
 ```

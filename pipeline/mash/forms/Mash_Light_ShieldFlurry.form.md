@@ -36,7 +36,7 @@ A | 26>46   | gather | R_hand | down_forward | deep | lean | planted | build | t
 A | 46>50  | strike | R_hand | up_forward | deep | lean | planted | burst | third blow: the rim comes up from below under the chest, left hand hangs loose | ual2/Sword_Dash 0.35-0.42
 A | 50>70   | gather | R_hand | up | bent | slight | planted | build | the shield is over her head now, body stretched, left hand rests on its rim | ual2/OverhandThrow 0.10-0.38
 A | 70>74  | strike | R_hand | down_forward | deep | lean | planted | burst | fourth blow: she drops with all her weight, the shield comes down on the enemy and its lower edge hits the floor, left hand rests on its rim | ual2/OverhandThrow 0.38-0.45
-A | 74>90  | hold   | none   | none | deep | slight | planted | drift | braced behind the standing shield, looks over its edge straight at the enemy, left hand rests on its rim | stock/Stock_Sword_And_Shield_Block_Idle 0.00-0.27
+A | 74>90  | hold   | none   | none | deep | slight | step_L  | drift | braced behind the standing shield, looks over its edge straight at the enemy, left hand rests on its rim | stock/Stock_Sword_And_Shield_Block_Idle 0.00-0.27
 A | 90>94 | vanish | body   | back | upright | none | hidden | even | not seen |
 A | 94>100 | ready  | none   | none | upright | none | planted | ease | stands in her place, shield at her right side, left hand hangs loose | Mix_Idle 0.10-0.20
 E | -106>-42 | stand  | in its idle
@@ -56,10 +56,10 @@ G | -98 | 0.0 | 11.5 | 0.0 | 0.0
 G | -66 | 5.0 | 11.5 | 0.0 | 0.0
 G | -48 | 9.9 | 11.5 | 0.0 | 0.0
 G | -4 | 9.9 | 11.5 | 0.0 | 0.0
-G | 0 | 10.6 | 11.5 | 0.0 | 0.0
-G | 72 | 10.6 | 11.5 | 0.0 | 0.0
-G | 88 | 10.6 | 11.9 | 0.0 | 0.0
-G | 90 | 10.6 | 11.9 | 0.0 | 0.0
+G | 0 | 10.4 | 11.5 | 0.0 | 0.0
+G | 72 | 10.4 | 11.5 | 0.0 | 0.0
+G | 88 | 10.4 | 11.9 | 0.0 | 0.0
+G | 90 | 10.4 | 11.9 | 0.0 | 0.0
 G | 94 | 0.0 | 11.8 | 0.0 | 0.0
 G | 100 | 0.0 | 11.5 | 0.0 | 0.0
 F | -106>100 | focused | target | level, chin a little down
@@ -85,4 +85,16 @@ N | 72 | hit_shield | fourth hit
 N | 76 | status_apply | the taunt glow
 D | -98>-48 | hair and coat tails | trails behind the run
 D | 0>90 | hair and coat tails | one swing with each blow
+D | -104>-94 | shield | carry
+D | -54>-36 | shield | coil
+D | -8>-4 | shield | swing in
+D | -4>0 | shield | bash linear
+D | 3>14 | shield | wheel_back
+D | 16>20 | shield | wheel_swing in
+D | 20>24 | shield | wheel_hit linear
+D | 27>40 | shield | low
+D | 44>48 | shield | rise in
+D | 51>66 | shield | overhead
+D | 68>72 | shield | planted in
+D | 90>92 | shield | free cut
 ```
