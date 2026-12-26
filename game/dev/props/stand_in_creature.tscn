@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/battle/prop_fx/creature_prop.gd" id="1"]
+[ext_resource type="Resource" path="res://game/dev/companions/stand_in_look.tres" id="2"]
+
+[node name="StandInCreature" type="Node3D"]
+script = ExtResource("1")
+look = ExtResource("2")
+room = 0.4

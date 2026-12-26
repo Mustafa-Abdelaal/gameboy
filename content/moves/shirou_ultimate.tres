@@ -7,15 +7,15 @@
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
 multiplier = 2.11
-hits = 2
+hits = 1
 target = 1
 timing = 0
 
 [resource]
 script = ExtResource("move_data")
 id = &"shirou_ultimate"
-display_name = "Sweeping Finisher"
-description = "2 hits on every enemy."
+display_name = "Unlimited Blade Works"
+description = "His world of swords opens, he runs through it and brings both blades down on every enemy."
 kind = 3
 skill_point_change = 0
 energy_gain = 5

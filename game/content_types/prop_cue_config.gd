@@ -4,7 +4,8 @@ extends Resource
 ## vanishes, and the limits of its numbers: content/presentation/prop_cues.tres. Look and timing only, never rules.
 ##
 ## A thing is a scene in SCENES, 1 m wide around its own middle, its front to +Z (it faces the target). When it
-## has an AnimationPlayer with a clip named like a verb (`open`, `burst`), that clip plays, stretched over the line.
+## has an AnimationPlayer with a clip named like a verb (`open`, `burst`), that clip plays, stretched over the line. A scene
+## whose root is a CreatureProp is a creature with a skeleton: its lines name its clips.
 
 const SCENES := "res://content/presentation/props"
 
@@ -36,6 +37,10 @@ const SCENES := "res://content/presentation/props"
 ## beside_hero: metres between the attacker's middle and the thing's near side, and between the floor and its underside.
 @export var beside_gap: float
 @export var beside_height: float
+## front_of_target: metres before the target's middle.
+@export var front_distance: float
+## above_hero: metres over the attacker's head.
+@export var above_hero_height: float
 @export_group("Moves")
 ## Way of a flight -> how far it rises above the straight line, in metres.
 @export var arc_heights: Dictionary[StringName, float] = {}
@@ -56,6 +61,9 @@ const SCENES := "res://content/presentation/props"
 ## An ultimate's dash may arrive later than planned: the thing waits this many frames for the blow, then goes on
 ## without it (a heal has no blow).
 @export var late_frames: int
+@export_group("Creatures")
+## Seconds in which a creature goes over from one clip to the next.
+@export var clip_blend: float
 @export_group("With an effect")
 ## A ready-made projectile whose flight overlaps the thing's flight rides on the thing: this many metres behind it.
 @export var fx_behind: float
@@ -85,6 +93,8 @@ func validate() -> PackedStringArray:
 			out.append("prop cues: each hand needs its hand bones and finger bones, and hip_bones a name")
 	if hand_reach < 0.0 or hand_size_share < 0.0 or between_push < 0.0 or above_height < 0.0 or floor_height < 0.0 or behind_distance < 0.0 or behind_height < 0.0 or beside_gap < 0.0 or beside_height < 0.0 or above_enemies_height < 0.0:
 		out.append("prop cues: the distances from hands, floor and bodies must not be negative")
+	if front_distance <= 0.0 or above_hero_height < 0.0 or clip_blend < 0.0:
+		out.append("prop cues: front_distance must be above 0, above_hero_height and clip_blend must not be negative")
 	if around_share <= 0.0 or around_share > 1.0:
 		out.append("prop cues: around_share must be above 0 and at most 1")
 	for way in PropPath.WAYS:
@@ -107,6 +117,25 @@ func validate() -> PackedStringArray:
 		out.append("prop cues: fx_leave_seconds must not be negative")
 	if fx_behind < 0.0:
 		out.append("prop cues: fx_behind must not be negative")
+	return out
+
+
+## The clips the lines of `cue` ask for that the scene `file` lacks, one sentence each.
+static func clip_problems(cue: TimelineCue, file: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	var asked := PropPath.parse(cue.path).clips.filter(func(c: ClipWords) -> bool: return c != null)
+	if asked.is_empty():
+		return out
+	var scene := (load(file) as PackedScene).instantiate()
+	var player := scene.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	var known: Array = Array(player.get_animation_list()) if player != null else []
+	var look := scene.get("look") as CompanionLook  # a CreatureProp, whose model is not built before it stands on the stage
+	if look != null:
+		known = look.clip_names()
+	scene.free()
+	for clip: ClipWords in asked:
+		if ClipWords.full_name(clip.name, known).is_empty():
+			out.append("the prop '%s' has no clip '%s'. It has: %s" % [cue.name, clip.name, ", ".join(known)])
 	return out
 
 

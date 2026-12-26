@@ -13,6 +13,7 @@ None of them hold a real default number: a missing value shows up as 0 and the v
 | `EffectData` | Base class. Each effect has a `target` (PICKED, ALL_ENEMIES, ALL_ALLIES, CASTER) and a `timing` (PER_HIT, ONCE). Subclasses: `DamageEffect` (total multiplier, `hits`, optional `hit_weights`), `HealEffect`, `HealFromDamageEffect` (share of the hit's damage dealt), `EnergyEffect` |
 | `CharacterData` | A hero: stats, `basic`, `light`, `heavy`, `ultimate`, optional `crit_chance` / `crit_damage` (negative = use BalanceConfig), skins |
 | `SkinData` | Looks only: placeholder color, optional model scene, optional portrait. Never stats. With a `base` it takes the rest from that skin: read it through `worn()` |
+| `CompanionLook`, `CompanionConfig` | A second model that fights at a hero's side: its look, place, clips, how it comes and goes (`SkinData.companion`, or a `CreatureProp`), and the numbers all companions share |
 | `SkinRecolour`, `RecolourPart` | A skin's other colours on the same model: per toon material another picture, or dyes per light map area |
 | `EnemyData` | An enemy: stats, `flat_damage_cut`, `moves` (list of `EnemyMoveEntry`: move, weight, target rule RANDOM_HERO or LOWEST_HP_HERO), one skin |
 | `EncounterData` | The enemies of one fight |

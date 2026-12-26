@@ -1,0 +1,10 @@
+{"parts": [
+  {"clip": "imported/Shared_mydei_idle", "to": 0.13, "blend": 0.083},
+  {"clip": "imported/Shared_hsr_maid_FastRun", "from": 0.021, "to": 0.597, "speed": 1.28, "blend": 0.117},
+  {"clip": "imported/Shared_hsr_maid_FastRun", "from": 0.444, "to": 0.6, "speed": 0.85, "at_home": true, "blend": 0.117},
+  {"clip": "custom/HeavySlash", "from": 0.45, "to": 0.575, "speed": 0.5, "blend": 0},
+  {"clip": "custom/HeavySlash", "from": 0.536, "to": 0.647, "speed": 0.35, "planned_speed": 0.35, "blend": 0.05},
+  {"clip": "imported/Shared_ual2_Shield_Dash", "from": 0.069, "to": 0.15, "speed": 0.98, "blend": 0},
+  {"clip": "imported/Shared_ual2_Shield_Dash", "from": 0.161, "to": 0.32, "speed": 0.64, "blend": 0.067},
+  {"clip": "imported/Shared_mydei_idle", "to": 0.1}
+]}

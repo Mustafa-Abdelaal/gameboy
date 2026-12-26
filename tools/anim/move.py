@@ -142,8 +142,8 @@ def load_move(cid, name):
             if not path:
                 raise Stop("part %r is not a recipe. Fix: a part is a recipe name, imported/<clip name> or custom/<kept clip name>." % p["clip"])
             recipes[p["clip"]] = path
-        if "legs" in p and (p["clip"] not in recipes or p["legs"].split("/")[0] not in LIBRARIES):
-            raise Stop('"legs" on part %r. Fix: only a recipe part takes "legs", and it is written imported/<idle clip>.' % p["clip"])
+        if "legs" in p and p["legs"].split("/")[0] not in LIBRARIES:
+            raise Stop('"legs" on part %r. Fix: it is written imported/<idle clip>.' % p["clip"])
         if "arms" in p:
             if p["clip"] in recipes or not recipe_path(cid, p["arms"]):
                 raise Stop('"arms" on part %r. Fix: only a real clip takes "arms", and it names a recipe such as Arms_Back.' % p["clip"])

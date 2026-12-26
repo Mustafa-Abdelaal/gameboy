@@ -33,6 +33,7 @@ wired. Sounds are per move, so both looks share them. `watch` cannot film a repe
 | `F` face | frames, expression, eyes on, head | if a face is seen |
 | `H` hands | frames, right, left. Shapes only the hands of a `recipe` beat: a clip keeps its own fingers (`form` warns) | bare hands, casters |
 | `P` prop | frames, name, state, place or path, size, note | if there is one |
+| `K` sidekick | frames, verb, place, metres and clip, note | if the hero has a companion that acts |
 | `V` effect | frames, shelf name and picks, colour role, place, size ([effects](effects.md) 3) | one or more |
 | `M` camera | frames, shot, move, amount, what must be in frame | at most 4 |
 | `W` surroundings | frames, what changes, note | rare |
@@ -59,9 +60,26 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
 - **Hands**: relaxed, open, claw, fist, grip, point, flick, pinch, cup, flat.
 - **Prop states**: appear, grow, rattle, spin, held, fly, open, hover, lock, burst, fade.
   **Places and paths**: R_hand, L_hand, between_hands, straight, low_arc, high_arc, drift_off,
-  above_target, around_target, on_target, floor, behind_hero, beside_hero.
+  above_target, around_target, on_target, floor, behind_hero, beside_hero,
+  front_of_target, above_hero.
   `drift_off` leaves slowly and arrives fast. `beside_hero` floats next to her, on the side away from the camera:
   for a thing too big to hold (a `grow` there glides over from the hands).
+  **A creature** (a prop with a skeleton, like a dragon that comes for one move) stands on the floor at these places and
+  flies between them. Its size field is "times its own size" (`1` = as built), then the clip it plays:
+  `1 clip Ani_Skill01 hit 32` puts frame 32 of the clip (30 a second) on the hit; `on 14` behind it puts it on form frame
+  14 instead; `x1.5` plays it faster. No `clip` = it goes on with the one before. Example:
+  `P | -60>-20 | blue_dragon | appear | beside_hero | 1 clip Ani_Appear | rises out of light`, then `hover` at
+  `front_of_target` with the attack clip, then `fade`. Its scene: `game/battle/prop_fx/creature_prop.gd`.
+- **The companion** (`K` rows): the figure that always stands at the hero's side (the skin's `companion`) does the
+  hitting while the hero stands. **Verbs**: stay, go (glides), rush (faster and faster, for the attack), leap (a high arc),
+  blink (gone here, back there). **Places**: home (its place at the hero's side), front_of_target, behind_target,
+  above_target, between_enemies, front_of_hero, beside_hero. Fourth field: metres from the enemy if the usual distance is
+  wrong, then the clip as for a creature, or `-`. Rows follow each other without a gap; the last one is `home`.
+  The hero's `A` rows stay on `planted` feet with his own clip; the hit's `C` row touches with `companion`:
+  `K | -40>-6 | rush | front_of_target | 0.9 clip Ani_Skill01 hit 32 | flies at the enemy, fist back`
+  `K | -6>16 | stay | front_of_target | - | the blow and its follow-through`
+  `K | 16>46 | go | home | - | glides back behind him`
+  `C | 0 | companion | chest | hit | 0.00 | L3 | 12 | ...`. A camera key that goes with it has `follow = &"companion"`.
 - **Shots**: neutral, hand, shoulder, low_wide, wide, target, face, behind, high.
   **Camera moves**: still, push, pull, follow, whip, orbit, cut, return, shake.
   The first moving `M` row picks the whole camera move of a normal attack (table: `tools/anim/camera_moves.json`).
@@ -127,6 +145,7 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
 | `D` | part `soot` | comic smudges on her face, gone at the row's last frame |
 | `D` | part `blades`, `left blade` or `right blade`: "traced" | lines of light draw the hero's blades in the hands, then they fill in, over the length of the row; they fade when the move ends. Skins with a `traced_pair` only (Shirou, Archer) |
 | `D` | the same parts: "shatters", "breaks" | the blade bursts into shards that turn to light; trace it again for a new one |
+| `D` | part `shield` (or `weapon`): a hold and, if you like, an ease: "bash in" | a big weapon is steered by itself: over the frames of the row it moves into that hold and stays there until the next `shield` row, whatever the clip does with the hand; the right arm follows the grip. The last row must be "free", which gives it back to the hand. The holds are in `content/presentation/weapon_holds/<hero>.tres` (place, which way its face looks, left hand on it, standing on the floor); eases: in_out (none written), in, out, linear, cut. Skins with `weapon_holds` only (Mash) |
 | `D` | part `hat`, "crooked" | her hat sits askew, straight again at the row's last frame |
 | `W` | `jolt` ("strong", "weak") | the arena itself jumps, twice, and rolls out; its lamps swing |
 | `N` | a frame, a sound of audio.tres, what it is | a spoken line or a sound on its own frame, for example frame -30, `alice_vo_heavy_oh`, "...Oh." (the names: `voice-lines` skill) |

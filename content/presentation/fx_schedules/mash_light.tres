@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+preset = &"dust_puff"
+palette = &"steel"
+size = &"S"
+direction = &"auto"
+at = "contact-50"
+weight = &"light"
+on = &"hero"
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+preset = &"hit_blunt"
+palette = &"steel"
+size = &"S"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+preset = &"slash_arc"
+palette = &"steel"
+size = &"M"
+direction = &"across_rl"
+at = "contact+24"
+weight = &"light"
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+preset = &"slash_arc"
+palette = &"steel"
+size = &"M"
+direction = &"up"
+at = "contact+52"
+weight = &"light"
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+preset = &"hit_blunt"
+palette = &"steel"
+size = &"L"
+direction = &"down"
+at = "contact+84"
+weight = &"light"
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+preset = &"dust_puff"
+palette = &"steel"
+size = &"M"
+direction = &"auto"
+at = "contact+84"
+weight = &"light"
+on = &"hero"
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("entry")
+preset = &"aura"
+palette = &"steel"
+size = &"M"
+direction = &"auto"
+at = "contact+88"
+weight = &"light"
+on = &"hero"
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6")])

@@ -17,6 +17,7 @@ var _time_factor := 1.0  # this fighter's own clock: 1 normal, below 1 slowed, 0
 var _cloth_sim: SpringBoneSimulator3D  # the coat/skirt springs, or null
 var _cloth_time := 0.0  # this fighter's own clock for the wind sway, advanced by tick()
 var _skeleton: Skeleton3D  # the model's skeleton (first one), driven by hand with the clip
+var _companion: CompanionView  # the skin's second model, or null
 var _aura: AuraFx  # the fire the skin carries, null = none
 var _move_tweens: Array[Tween] = []
 var _material: StandardMaterial3D
@@ -56,6 +57,7 @@ var _wobble: Tween
 var _smooth: MotionSmoothing  # blend times, interpolation, easing, hit-stop (content/animation_map/motion_smoothing.tres)
 var _inertia: PoseInertializer  # the clip switch fade (bone helper), or null when off or no skeleton
 var _traced: TracedWeapons  # weapons made by magic, made by the first blade cue
+var _steer: WeaponSteer  # holds a big weapon where the move wants it (bone helper), made by the first steer cue
 var _worn_look: WornLook  # soot, a crooked hat (bone helper), made by the first wear cue
 var _head_look: HeadLook  # turns the head to the other fighter (bone helper), or null without a head bone
 var _eye_point: Variant = null  # where the last look_toward() pointed, for the eyes
@@ -115,8 +117,8 @@ const SMOOTHING_PATH := "res://content/animation_map/motion_smoothing.tres"
 const HEAD_LOOK_PATH := "res://content/presentation/head_look.tres"
 ## Bone helpers (skeleton modifiers) run in child order under the skeleton. Every helper goes
 ## through `_add_bone_helper()`, which keeps this order: the clip switch fade (inertialization), look-at, eyes, squash,
-## worn things, closed hands, and the cloth springs last (so cloth reacts to the final body pose).
-const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"eyes", &"squash", &"worn", &"grip", &"cloth"]
+## worn things, a steered weapon, closed hands, and the cloth springs last (so cloth reacts to the final body pose).
+const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"eyes", &"squash", &"worn", &"steer", &"grip", &"cloth"]
 const BONE_HELPER_META := &"bone_helper"
 ## A hit-stop count at or below this many seconds is done (float rounding, not a feel number).
 const FREEZE_DONE_SECONDS := 0.000001  # tune-ok
@@ -177,6 +179,9 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 			_body.scale = Vector3.ONE * _anchor_mult
 		_pick_area.scale = Vector3.ONE * _anchor_mult
 		_ring.scale = Vector3.ONE * _anchor_mult
+	if skin != null and skin.companion != null and config.companions != null:
+		_companion = CompanionView.create(self, skin.companion, config.companions)
+		add_child(_companion)  # last: whoever looks for a skeleton in here finds the hero's first
 
 
 func _setup_model(model: Node3D) -> void:
@@ -422,6 +427,26 @@ func wear(look: StringName, times: Vector3) -> bool:
 	if not _worn_look.can_wear(look):
 		return false
 	_worn_look.wear(look, times)
+	return true
+
+
+## A `steer` cue: the big weapon in the right hand goes where `path` says, on this fighter's own clock (WeaponSteer).
+## False when this body has no weapon to steer, or its skin no holds.
+func steer_weapon(path: SteerPath, fps: float) -> bool:
+	if _defeated or (_run_weapon_holder != null and is_instance_valid(_run_weapon_holder)):
+		return true  # a weapon of the run is in the hand instead
+	if _skin == null or _skin.weapon_holds == null or _skeleton == null or not is_instance_valid(_own_right_holder):
+		return false
+	if _steer == null:
+		var steer := WeaponSteer.new()
+		steer.name = "WeaponSteer"
+		_add_bone_helper(_skeleton, steer, &"steer")
+		var hand := _skeleton.find_bone((_own_right_holder as BoneAttachment3D).bone_name)
+		if not steer.take(_skin.weapon_holds, _own_right_holder.get_child(0) as Node3D, hand):
+			steer.queue_free()
+			return false
+		_steer = steer
+	_steer.steer(path, fps, home_position.y)
 	return true
 
 
@@ -1077,6 +1102,8 @@ func end_stagger() -> void:
 ## `hit_info` is AnimationResolver.event_context() of the damage event (empty = no map lookup context).
 ## `tier` is the hit's FeedbackLibrary.Tier (picks the skin's light or heavy hit moment); `blow_dir` as in hit_clip().
 func play_hit(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT, blow_dir := Vector3.ZERO) -> void:
+	if _companion != null:
+		_companion.hurt()
 	if _motion != null:
 		_motion.hit()
 	if _face != null:
@@ -1200,6 +1227,8 @@ func tick(dt: float) -> void:
 		return  # the frame the count runs out is still held
 	_advance_path(dt)
 	var step := dt * _time_factor
+	if _companion != null and step > 0.0:
+		_companion.tick(step)
 	if step <= 0.0 or _anim == null:
 		_update_face_shadow()
 		return
@@ -1386,7 +1415,7 @@ func _apply_reaction() -> void:
 		tumble = Transform3D(over, middle - over * middle)
 	if _path_turn != 0.0:
 		form *= Basis(Vector3.UP, _path_turn)
-	_reaction.transform = Transform3D(Basis.IDENTITY, _knock + _shake_offset + _path_local()) * tumble * Transform3D(form, Vector3.ZERO)
+	_reaction.transform = Transform3D(Basis.IDENTITY, _knock + _shake_offset + path_offset_local()) * tumble * Transform3D(form, Vector3.ZERO)
 
 
 ## Drops any reaction at once (a teleport or a new battle position).
@@ -1498,7 +1527,7 @@ func _forget_motion() -> void:
 func _set_path_offset(offset: Vector3) -> void:
 	_path_offset = offset
 	_apply_reaction()
-	var local := _path_local()
+	var local := path_offset_local()
 	var shadow := _blob_shadow()
 	for part: Node3D in [_ring, shadow, _floor_mark]:  # they go along, but stay on the floor
 		if part != null:
@@ -1508,8 +1537,13 @@ func _set_path_offset(offset: Vector3) -> void:
 		shadow.scale = Vector3.ONE * lerpf(1.0, limits.shadow_smallest, clampf(offset.y / limits.shadow_shrink_height, 0.0, 1.0))
 
 
+## The skin's second model at this fighter's side, or null.
+func companion() -> CompanionView:
+	return _companion
+
+
 ## The path's offset in this view's own space.
-func _path_local() -> Vector3:
+func path_offset_local() -> Vector3:
 	return global_transform.basis.inverse() * _path_offset if not _path_offset.is_zero_approx() else Vector3.ZERO
 
 
@@ -1678,10 +1712,14 @@ func _drop_reaction() -> void:
 ## to a body no cue touched.
 func end_body_cues() -> void:
 	release_face()
+	if _companion != null:
+		_companion.stop()
 	if _head_look != null and _head_look.is_following():
 		_head_look.release()
 	if _worn_look != null:
 		_worn_look.leave(_config.body_cues.worn_leave_seconds)
+	if _steer != null:
+		_steer.leave()
 	if _traced != null:
 		_traced.leave()
 	_end_gusts()
@@ -1774,6 +1812,8 @@ func place(at: Vector3, look_target: Vector3) -> void:
 		_head_look.reset()
 	if _worn_look != null:
 		_worn_look.reset()
+	if _steer != null:
+		_steer.reset()
 	if _traced != null:
 		_traced.reset()
 		_make_room_for_traced()
@@ -1986,6 +2026,8 @@ func play_defeat(hit_info: Dictionary = {}) -> Tween:
 	_release_look()
 	if _aura != null:
 		_aura.stop()
+	if _companion != null:
+		_companion.leave()
 	if _face != null:
 		_face.on_moment(&"defeat")
 	set_ring(Color.TRANSPARENT)
@@ -2072,6 +2114,8 @@ func restore_body() -> void:
 			mat.albedo_color.a = 1.0  # tune-ok
 	_body.show()
 	_pick_area.input_ray_pickable = true
+	if _companion != null:
+		_companion.come_back()
 	if _motion != null:
 		_motion.reset()
 	if _anim != null:

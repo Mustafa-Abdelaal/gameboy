@@ -1,0 +1,70 @@
+{
+ "about": "written by tools/anim/move.sh build: sums it corrected by itself; the form stays as it was written",
+ "moment": "film",
+ "parts": [],
+ "rows": [
+  {
+   "cell": 2,
+   "new": "target",
+   "old": "low_wide",
+   "row": "M -44>84",
+   "why": "at frame 0 the hero on his way is cut at the bottom"
+  },
+  {
+   "cell": 3,
+   "new": "follow",
+   "old": "cut",
+   "row": "M -44>84",
+   "why": "at frame 0 the hero on his way is cut at the bottom"
+  },
+  {
+   "cell": 4,
+   "new": "goes in with him, stops with him",
+   "old": "still",
+   "row": "M -44>84",
+   "why": "at frame 0 the hero on his way is cut at the bottom"
+  },
+  {
+   "cell": 5,
+   "new": "both fighters",
+   "old": "from the side: both fighters, head to feet, all four blows in one picture",
+   "row": "M -44>84",
+   "why": "at frame 0 the hero on his way is cut at the bottom"
+  },
+  {
+   "cell": 10,
+   "new": "ual2/Sword_Dash 0.02-0.27",
+   "old": "ual2/Sword_Dash 0.02-0.12",
+   "row": "A 2>22",
+   "why": "the right hand was on its target 7 frames after the hit"
+  },
+  {
+   "cell": 10,
+   "new": "ual2/Sword_Dash 0.27-0.33",
+   "old": "ual2/Sword_Dash 0.12-0.18",
+   "row": "A 22>26",
+   "why": "the right hand was on its target 7 frames after the hit"
+  },
+  {
+   "cell": 10,
+   "new": "ual2/Sword_Dash 0.33-0.50",
+   "old": "ual2/Sword_Dash 0.18-0.35",
+   "row": "A 26>46",
+   "why": "the right hand was on its target 7 frames after the hit"
+  },
+  {
+   "cell": 10,
+   "new": "ual2/Sword_Dash 0.50-0.57",
+   "old": "ual2/Sword_Dash 0.35-0.42",
+   "row": "A 46>50",
+   "why": "the right hand was on its target 7 frames after the hit"
+  },
+  {
+   "cell": 7,
+   "new": "step_R",
+   "old": "planted",
+   "row": "A 50>70",
+   "why": "the clip takes a step there, the foot goes 0.46 m"
+  }
+ ]
+}

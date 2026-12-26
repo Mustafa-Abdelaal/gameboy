@@ -9,6 +9,9 @@
 [ext_resource type="Resource" path="res://content/presentation/mash_ultimate_takeover.tres" id="ult_takeover"]
 [ext_resource type="Resource" path="res://content/presentation/styles/mash_snow.tres" id="style_snow"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/mash_default.png" id="look_icon"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/mash_basic.tres" id="tl_basic"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/mash_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/weapon_holds/mash.tres" id="weapon_holds"]
 
 [resource]
 script = ExtResource("script")
@@ -18,17 +21,19 @@ display_name = "Mash (Default)"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Shared_mydei_idle"
-anim_attack = &"custom/Slash"
+anim_attack = &"custom/Mash_Basic_ShieldBash"
 anim_hit = &"imported/Shared_mydei_light_hit"
 anim_defeat = &"imported/Shared_mydei_defeat"
 move_anims = {
-&"mash_basic": [&"imported/Shared_mydei_basic"],
-&"mash_light": [&"imported/Shared_mydei_light"],
+&"mash_basic": [&"custom/Mash_Basic_ShieldBash"],
+&"mash_light": [&"custom/Mash_Light_ShieldFlurry"],
 &"mash_heavy": [&"imported/Shared_mydei_heavy"],
 &"mash_ultimate": [&"imported/Shared_mydei_ultimate"]
 }
 timelines = {
-&"mash_ultimate": ExtResource("tl_ult")
+&"mash_ultimate": ExtResource("tl_ult"),
+&"mash_basic": ExtResource("tl_basic"),
+&"mash_light": ExtResource("tl_light")
 }
 skirt_physics = ExtResource("cloth")
 moments = {
@@ -50,10 +55,18 @@ move_voice_sounds = {
 weapon_scene = ExtResource("w_weapon")
 weapon_offset = Vector3(-0.0122, 0.0898, -0.0596)
 weapon_rotation_degrees = Vector3(-19.257, 90, -67.166)
+weapon_holds = ExtResource("weapon_holds")
 toon_preset = ExtResource("style_toon")
 ultimate_takeover = ExtResource("ult_takeover")
 move_effect_styles = {
 &"mash_ultimate": ExtResource("style_snow")
+}
+move_hit_sounds = {
+&"mash_basic": &"hit_heavy",
+&"mash_light": &"hit_heavy"
+}
+move_swing_sounds = {
+&"mash_light": &"swing"
 }
 moment_voice_sounds = {
 &"battle_start": &"mash_vo_battle_start",

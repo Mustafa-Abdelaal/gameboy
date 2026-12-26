@@ -5,10 +5,10 @@
 ## Running now
 | Helper | Job | Folder | Agent id |
 |---|---|---|---|
-| implementer-hard | Madara: a face that blinks, shouts and winces | helper-1 | (started 06:45) |
-| implementer-hard | Mash: basic and light are built but the shield goes through her and does not face the enemy; steer the shield, then redo both | helper-2 | (started 07:35) |
-| implementer-hard | A second model that fights along (creature in a move, companion beside the hero, companion attacks) | helper-3 | (started 07:26) |
-| implementer | Shirou: his heavy; bend the knees in the light's last blow; blades gone sooner | helper-4 | (started 07:40) |
+| implementer-hard | Kenshiro: bring back his face bones, give him a character entry | helper-1 | (started 08:32) |
+| implementer | Mash: her heavy, Rampart Slam | helper-2 | (started 09:30) |
+| implementer-hard | Jotaro (Part 4) and Star Platinum: import both, Star Platinum stands behind him and hits | helper-3 | (started 08:55) |
+| implementer | Shirou: his splash screen | helper-4 | (started 10:05) |
 
 ## Done
 - The full check runs its six short read-only checks three at a time instead of one after another (`9c3255ab`, joined).
@@ -32,6 +32,12 @@
 - Alice speaks Japanese in all moves (5 of 12 lines are real clips, 7 made by the voice model). Alice, Gintoki and Mash have battle-moment lines too, all real recordings; not yet heard in a played battle. The boss's second phase has its own music, changing on the beat.
 - Shirou's basic "Trace On" and light "Trace, Again" (3 hits, his copies break), filmed and looked at. The film tool says no on small points (hand 0.7 to 0.8 m from the enemy, the blade covers it; one foot slides 16 cm).
 - 08:11: the full check PASSED, all 8 parts, on everything joined by 07:40.
+- Madara's face moves: blink, shout, wince, angry, a small cold smile, and a mouth that follows his Japanese lines. In a normal battle the camera is behind him when he's hit, so the wince hardly shows. Madara is finished.
+- Heroes can fight with a second model: a creature that appears in one move and leaves, a companion that stays beside the hero all fight (leaves when the hero falls, comes back on revival), and a companion that does the hitting while the hero stands. Filmed with Gilgamesh as a stand-in beside Archer (`docs/decisions/005-second-models.md`).
+- Shirou's heavy "Unbending Strike" (one thrust, the enemy flies back, his blades fall apart), passes the film tool. His light's last blow has bent knees now, and his blades fade as he comes home.
+- Mash's basic "Shield Bash" and light "Shield Flurry" on her own movements. Her shield is steered by itself during a move (`content/presentation/weapon_holds/mash.tres`), so its face hits the enemy and never goes through her. The film tool still says no: it measures her hand, not the shield; one foot slides 40 cm at the end of the light.
+- One out-of-date test of the move tools fixed (it failed since Phainon's heavy got a new plan on 25 December; the full check does not run those tests).
+- Shirou's ultimate "Unlimited Blade Works" (7.8 s, one blow, same damage as before). The film tool says no three times about his warm skin colour in the dawn light. Not measured: how much the sword field costs on the real graphics card (in software drawing a frame takes 28% longer). Rocks from the blow stay on the arena floor for a moment.
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.

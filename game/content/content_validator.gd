@@ -97,6 +97,11 @@ static func validate(resources: Array) -> PackedStringArray:
 		elif res is CameraShot or res is CameraMove or res is CameraKey:
 			for p in res.validate():
 				problems.append("%s: %s" % [_label(res), p])
+		elif res is CompanionLook:
+			for p in res.validate():
+				problems.append("%s: %s" % [_label(res), p])
+		elif res is CompanionConfig:
+			problems.append_array(res.validate())
 		elif res is HudBoxes:
 			problems.append_array(res.validate())
 		elif res is FeedbackLibrary:
@@ -728,6 +733,9 @@ static func _check_audio(map: AudioMap, problems: PackedStringArray) -> void:
 static func _check_skin_base(skin: SkinData, problems: PackedStringArray) -> void:
 	for p in skin.base_problems():
 		problems.append("%s: %s" % [_label(skin), p])
+	if skin.companion != null and (skin.companion.resource_path.is_empty() or "::" in skin.companion.resource_path):  # one in a file of its own is checked there
+		for p in skin.companion.validate():
+			problems.append("%s: %s" % [_label(skin), p])
 	if skin.base == null:
 		return
 	var worn := skin.worn()
@@ -1259,6 +1267,8 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		problems.append("%s: dissolve_edge_width must be above 0 and at most 1" % _label(p))
 	if p.feedback == null:
 		problems.append("%s: feedback (the hit-stop library) is missing" % _label(p))
+	if p.companions == null:
+		problems.append("%s: companions (what the companions of skins share) is missing" % _label(p))
 	if p.prop_cues == null:
 		problems.append("%s: prop_cues (how the things of prop cues are held and fly) is missing" % _label(p))
 	if p.stage_cues == null:
