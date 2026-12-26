@@ -39,7 +39,8 @@
 - Jotaro (Part 4) with Star Platinum: he stands still, the stand goes and hits (basic one punch, light five, heavy an uppercut). Borrowed moves until the owner writes his. All three pass the film tool. Left: his ultimate is borrowed and was not looked at with the stand; no pictures of the menus; no rows in `pipeline/board.json` (owner's unsaved file).
 - Mash's heavy "Shield Slam": leap, slam, the ground breaks, her face behind the planted shield; no stun. About 4 s. Left: her fringe covers one eye in the face shot; not filmed in full armour. Trap: `move.sh mash wire` on this form undoes hand edits in `mash_heavy.tres` (camera `mash_slam_leap`, face cues at 16).
 - Shirou's full-screen picture (both blades, dawn sky, gears) and his own portrait. Not looked at: the portrait inside the battle bar and the picker.
-- Last full check 11:02-11:45: seven of eight parts pass; the tests ran out of time (30 minutes), no test failed. Cause: the test runner split into three on a full computer because its first guess for three was lower than what it had measured for two. Fixed; all tests started again 11:50.
+- Last full check 11:02-11:45: seven of eight parts pass; the tests ran out of time (30 minutes), no test failed. Run again 11:48-12:38 in one part: too slow again. Cause, measured: reloading all of `content/` (F9 in a battle, and three tests) holds 8.4 GB at its peak, because every file is loaded again for each file that points to it and all copies stay in memory. In Linux with room it takes 2 minutes; Windows had 6 to 7 GB free, swapped to disk and took 18. **To fix: `ContentRegistry.reload()` in `game/content/content_registry.gd` should load a shared file once.** Until then, F9 on a full PC can hang for many minutes. The data itself grew only 4% since the morning check.
+- The test runner no longer picks three parts when memory only allows one (its guess for three was lower than its measurement for two).
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
@@ -49,9 +50,17 @@
 - Madara's heavy has four hits and lasts 4.5 s, longer than your 2 to 4 s for a heavy, because of the four blades. Total damage is unchanged.
 - Shirou's plan: he runs to the enemy himself and his blades break; no thrown blades and no flying swords, those are Archer's or belong to his other story version. The heavy ends in a straight thrust, which is our choice.
 - Alice's "off we go" became "Well then, off we go!". Gintoki and Mash have no line for breaking an enemy's weakness, no fitting recording.
+- Kenshiro: 940 HP, 145 attack; his heavy has three hits, like the movement it borrows. His move names were written from memory. Jotaro: 920 HP, 150 attack, 60 defense, 99 speed; each move opens on his face, then follows Star Platinum.
+- Mash's leap in her heavy is 2 m high instead of 3, so she stays in the picture.
+
+## Left over
+- Mash's ultimate and her splash screen. Shirou's voice (needs the file under "Stuck"). Voices for Kenshiro and Jotaro.
+- Sonic, a dragon as an enemy, a dragon as a summon and as a playable hero: not started.
+- Two leftovers from before: lines the heroes say to each other at battle start and when the boss arrives; Mydei's ultimate on the boss (a white flash hides him, his crystals are small).
 
 ## Stuck
 - **Shirou's kit link** (`chatgpt.com/s/t_6b2e...`) only shows "This response couldn't load", 5 tries. Please share it again or paste the text into `pipeline/shirou/briefs/`.
+- **Shirou's voice**: the site with his Japanese clips blocks programs. Open https://sounds.spriters-resource.com/playstation_2/fateunlimitedcodes/asset/442789/ in a browser and save the file in `inbox/shirou/`.
 
 ## To know
 - The downloaded Shirou pack also holds an undressed body. He is a schoolboy, so it was left out of everything converted. The download itself is untouched.
