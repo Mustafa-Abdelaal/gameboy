@@ -106,7 +106,9 @@ def part_count(total_mb):
     most = min(MAX_PARTS, os.cpu_count() or 1)
     # A split that needs no more than the single process would is always allowed.
     budget = max(budget, total_mb[1]) if spare > 0 else 0
-    count = next((n for n in range(most, 1, -1) if total_mb[n] <= budget), 1)
+    # More parts never need less than fewer parts did: a first guess for 3 must not undercut what was measured for 2.
+    need = {n: max(mb for m, mb in total_mb.items() if m <= n) for n in total_mb}
+    count = next((n for n in range(most, 1, -1) if need[n] <= budget), 1)
     if os.environ.get("TEST_PARTS"):
         count = max(1, int(os.environ["TEST_PARTS"]))
         note += ", set by TEST_PARTS"
