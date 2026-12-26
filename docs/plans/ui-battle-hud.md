@@ -22,6 +22,7 @@ main project folder.
 | `old_enemy_turn_ult_ready_1920.png` | An enemy's turn, one ultimate ready |
 | `enemy_1920.png` | An enemy's turn after five actions, with damage numbers (new capture) |
 | `boss_1920.png` | The boss with its warning up (new capture) |
+| `turn_1280.png` | The first seconds of the golden battle at 1280 x 720, before the first turn (new capture) |
 | `old_1024x768.png`, `new_keys_960x540.png` | Small windows, with a back row and a supporter |
 
 **Not seen on screen** (judged from the code): statuses, a half or broken toughness bar, a wave change, an ally being targeted.
@@ -97,6 +98,7 @@ second hit (part 9).
 **Fix:** bottom edge 232 from the screen bottom (part 9).
 
 ### 11. Small windows are unreadable (seen)
+Already at 1280 x 720 the enemy names are about 11 px high (`turn_1280.png`).
 `old_1024x768.png` and `new_keys_960x540.png`: the same display, shrunk. 18 px text becomes 9 px at
 960 x 540; the supporter box and back-row chip float over the arena.
 **Fix:** a compact mode and a minimum window size (part 13).
