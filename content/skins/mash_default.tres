@@ -8,8 +8,10 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/mash_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/mash_ultimate_takeover.tres" id="ult_takeover"]
 [ext_resource type="Resource" path="res://content/presentation/styles/mash_snow.tres" id="style_snow"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/mash_default.png" id="look_icon"]
 
 [resource]
+portrait = ExtResource("look_icon")
 script = ExtResource("script")
 id = &"mash_default"
 display_name = "Mash (Default)"

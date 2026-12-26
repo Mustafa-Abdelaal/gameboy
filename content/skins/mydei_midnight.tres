@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://game/content_types/skin_recolour.gd" id="recolour"]
 [ext_resource type="Script" path="res://game/content_types/recolour_part.gd" id="part"]
 [ext_resource type="Resource" path="res://content/skins/mydei_default.tres" id="base"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/mydei_midnight.png" id="look_icon"]
 
 [sub_resource type="Resource" id="body"]
 script = ExtResource("part")
@@ -19,6 +20,7 @@ script = ExtResource("recolour")
 parts = Array[ExtResource("part")]([SubResource("body")])
 
 [resource]
+portrait = ExtResource("look_icon")
 script = ExtResource("script")
 id = &"mydei_midnight"
 display_name = "Mydei (Midnight)"

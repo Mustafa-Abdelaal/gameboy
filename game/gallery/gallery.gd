@@ -151,7 +151,9 @@ func _show_preview(hero: CharacterData) -> void:
 	_preview_holder.add_child(container)  # in the tree first: the stage measures the model
 	var stage := PreviewStage.new()
 	viewport.add_child(stage)
-	if stage.setup(hero.default_skin, false, true):
+	if HeroLooks.has_choice(hero):
+		_add_look_button(hero)
+	if stage.setup(HeroLooks.chosen(hero), false, true):
 		return
 	container.queue_free()
 	var note := Label.new()
@@ -162,6 +164,27 @@ func _show_preview(hero: CharacterData) -> void:
 	note.add_theme_font_size_override("font_size", 28)  # tune-ok: look only
 	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_preview_holder.add_child(note)
+
+
+## "Change look" at the foot of the preview, for heroes with more than one look.
+func _add_look_button(hero: CharacterData) -> void:
+	var button := Button.new()
+	button.name = "LookButton"
+	button.text = "Look: %s" % HeroLooks.chosen(hero).display_name
+	button.custom_minimum_size = Vector2(300, 56)  # tune-ok
+	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	button.size_flags_vertical = Control.SIZE_SHRINK_END
+	button.pressed.connect(_open_looks.bind(hero))
+	_preview_holder.add_child(button)
+
+
+func _open_looks(hero: CharacterData) -> void:
+	LookPicker.open(self, hero).closed.connect(func() -> void:
+		_select(hero)
+		(_buttons[hero.id] as Button).grab_focus()
+		for icon in find_children("*", "Control", true, false):
+			if icon is CharacterIcon:
+				icon.queue_redraw())
 
 
 func _unhandled_input(event: InputEvent) -> void:

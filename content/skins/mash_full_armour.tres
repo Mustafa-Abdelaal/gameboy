@@ -5,8 +5,10 @@
 [ext_resource type="PackedScene" path="res://assets/characters/mash/skins/full_armour/mash_full_armour_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/mash_full_armour_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/mash_full_armour_toon.tres" id="skin_toon"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/mash_full_armour.png" id="look_icon"]
 
 [resource]
+portrait = ExtResource("look_icon")
 script = ExtResource("script")
 id = &"mash_full_armour"
 display_name = "Mash (Full Armour)"

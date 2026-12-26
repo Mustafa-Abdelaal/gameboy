@@ -4,8 +4,10 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="1_eb3q4"]
 [ext_resource type="PackedScene" path="res://assets/weapons/pistol.tscn" id="w1"]
 [ext_resource type="Resource" path="res://content/presentation/styles/gun_amber.tres" id="st1"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/liora_dawn.png" id="look_icon"]
 
 [resource]
+portrait = ExtResource("look_icon")
 script = ExtResource("1_eb3q4")
 id = &"liora_dawn"
 display_name = "Liora (Dawn)"
