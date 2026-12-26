@@ -109,7 +109,7 @@ A hero's second set of moves, switched on by a transform for the rest of the bat
 A **locked** slot is one that has no move until then.
 
 **Shield**:
-A status that holds a pool of absorb points. Damage that gets past defense and the flat damage cut eats the shield before it touches HP.
+A status that holds a pool of absorb points. Damage that gets past defense and the flat damage cut eats the shield before it touches HP. Two moves' shields stand side by side, the oldest eaten first; some also cut damage taken while up.
 
 **Taunt**:
 A status that forces the other side's single-target moves onto the taunting character. Moves that hit everyone ignore it.

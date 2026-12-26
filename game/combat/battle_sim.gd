@@ -1098,7 +1098,7 @@ func _start_of_turn_ticks(events: Array[BattleEvent]) -> void:
 			continue
 		if not s.effect is DamageOverTimeEffect or not unit.is_alive():
 			continue
-		var through := unit.soak(s.tick_damage(), events)
+		var through := unit.soak(unit.reduced(s.tick_damage()), events)
 		unit.hp = maxi(unit.hp - through, 0)
 		var ev := BattleEvent.new(BattleEvent.Type.DOT_TICK)
 		ev.source = s.caster

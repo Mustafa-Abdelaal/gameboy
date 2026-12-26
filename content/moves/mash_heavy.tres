@@ -2,24 +2,16 @@
 
 [ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
-[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
-
-[sub_resource type="Resource" id="eff_0"]
-script = ExtResource("damage_effect")
-multiplier = 1.56
-hits = 1
-target = 0
-timing = 0
+[ext_resource type="Resource" path="res://content/statuses/mash_guard_shield.tres" id="shield"]
 
 [resource]
 script = ExtResource("move_data")
 id = &"mash_heavy"
-display_name = "Shield Slam"
-description = "One big slam with the shield."
+display_name = "Guardian's Protection"
+description = "Shields the whole squad for 3 turns. Each shield is 10% of that hero's max HP."
 kind = 2
 skill_point_change = -1
 energy_gain = 28
 energy_cost = 0
-pick = 1
-effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])
-impact = 40
+pick = 0
+effects = Array[ExtResource("effect_data")]([ExtResource("shield")])

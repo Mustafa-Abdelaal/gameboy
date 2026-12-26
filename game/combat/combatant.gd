@@ -292,7 +292,17 @@ func shield_pool() -> int:
 	return total
 
 
-## Lets the shield soak up to `amount` damage. Records SHIELD_ABSORBED (and
+## `amount` of damage after the strongest damage_reduction among the active shields. Call before soak().
+func reduced(amount: int) -> int:
+	var share := 0.0
+	for s in statuses:
+		var shield := s.effect as ShieldEffect
+		if shield != null:
+			share = maxf(share, shield.damage_reduction)
+	return roundi(amount * (1.0 - share))
+
+
+## Lets the shields, oldest first, soak up to `amount` damage. Records SHIELD_ABSORBED (and
 ## STATUS_EXPIRED when the pool is used up). Returns the damage left for HP.
 func soak(amount: int, events: Array[BattleEvent]) -> int:
 	var left := amount
