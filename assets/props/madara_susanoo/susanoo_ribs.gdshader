@@ -5,8 +5,8 @@ render_mode unshaded, cull_back, depth_draw_never, shadows_disabled, ambient_lig
 #include "susanoo_common.gdshaderinc"
 
 uniform vec3 bone_color = vec3(0.16, 0.10, 1.35);
-uniform vec3 edge_color = vec3(0.21, 0.13, 2.9);
-uniform float solid : hint_range(0.0, 1.0) = 0.42;
+uniform vec3 edge_color = vec3(0.24, 0.16, 3.8);
+uniform float solid : hint_range(0.0, 1.0) = 0.50;
 uniform float from_front : hint_range(0.0, 1.0) = 0.10;
 uniform float pull = 1.9;  // seen from the front
 uniform float pull_behind = 4.6;

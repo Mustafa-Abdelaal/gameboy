@@ -39,10 +39,12 @@ const ARM_FLAMES := {
 }
 ## The loose scraps beside the waist, metres: sideways, from, to, half width.
 const WAIST_FLAMES: Array[Array] = [[3.0, 0.2, 5.4, 1.2], [-3.0, 0.0, 4.8, 1.3]]
+## The flames of the back pair of arms are this much of the front pair's width.
+const BACK_FLAMES := 0.5
 ## How many steps a blade's sheet has along it, so that it can bend.
 const BLADE_STEPS := 40
 ## How big the flames round the arms are while it holds blades (1 = the big ones of the hand signs).
-const ARMED_FLAMES := 0.30
+const ARMED_FLAMES := 0.15
 
 
 func _initialize() -> void:
@@ -123,10 +125,12 @@ func _sheets(root: Node3D, stand: Node3D, bones: Skeleton3D) -> int:
 	for part: String in ARM_FLAMES:
 		var look: Array = ARM_FLAMES[part]
 		var far := bones.get_bone_rest(bones.find_bone("%s_%s" % [ARMS[0], look[0]])).origin.length()
-		var mesh := _save_mesh(_sheet(Vector3(0.0, far * look[1], 0.0), Vector3(0.0, far * look[2], 0.0), look[3], 8, 0.8, false), "Flame", "flame_" + part.to_lower())
-		for arm in ARMS:
-			_piece(_hand(bones, root, "%s_%s" % [arm, part], "%s%sFlame" % [arm, part]), root, "Flame", mesh)
-			total += _triangles(mesh)
+		for pair: String in ["Front", "Back"]:
+			var wide: float = look[3] * (BACK_FLAMES if pair == "Back" else 1.0)
+			var mesh := _save_mesh(_sheet(Vector3(0.0, far * look[1], 0.0), Vector3(0.0, far * look[2], 0.0), wide, 8, 0.8, false), "Flame", "flame_%s_%s" % [pair.to_lower(), part.to_lower()])
+			for side: String in ["L", "R"]:
+				_piece(_hand(bones, root, "%s%s_%s" % [pair, side, part], "%s%s%sFlame" % [pair, side, part]), root, "Flame", mesh)
+				total += _triangles(mesh)
 	for i in WAIST_FLAMES.size():
 		var look: Array = WAIST_FLAMES[i]
 		var mesh := _save_mesh(_sheet(Vector3(look[0], look[1], 0.0), Vector3(look[0], look[2], 0.0), look[3], 8, 0.3, false), "Flame", "flame_waist%d" % i)

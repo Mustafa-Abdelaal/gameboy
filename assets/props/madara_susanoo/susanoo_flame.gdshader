@@ -24,7 +24,7 @@ void vertex() {
 	own = UV.x;
 	birth = UV2.y;
 	height = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
-	float wide = COLOR.b * 8.0 * smoothstep(0.0, 0.1, flames) * mix(0.5, 1.0, flames);
+	float wide = COLOR.b * 8.0 * smoothstep(0.0, 0.1, flames) * mix(0.35, 1.0, flames);
 	at = vec2((COLOR.r * 2.0 - 1.0) * wide, VERTEX.y);
 	vec3 centre = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec3 side = cross(normalize(mat3(MODELVIEW_MATRIX) * vec3(0.0, 1.0, 0.0)), normalize(centre));
@@ -46,7 +46,7 @@ void fragment() {
 	float shape = smoothstep(0.0, 0.40, s) * (1.0 - smoothstep(0.55, 1.0, s));
 	// the noise loses its say towards the sheet's own edges, so those never show
 	float room = (1.0 - off * off) * smoothstep(0.0, 0.12, s) * (1.0 - smoothstep(0.85, 1.0, s));
-	float field = shape * 0.98 - off + (ragged - 0.50) * 2.2 * room - (1.0 - flames) * 0.12;
+	float field = shape * 0.70 - off * 1.05 + (ragged - 0.50) * 2.2 * room - (1.0 - flames) * 0.12;
 	if (field < 0.0) {
 		discard;
 	}

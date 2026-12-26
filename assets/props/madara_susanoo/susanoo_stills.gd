@@ -12,7 +12,7 @@ const SHOTS := {
 	"battle_idle": ["hover", 0.2, null, "res://content/presentation/camera/idle_shoulder_a.tres", 0.0],
 	"behind": ["hover", 0.2, Vector3(9.5, 2.2, -13.5), Vector3(0.6, 5.6, -2.0), 58.0],
 	"behind_sign": ["sign", 0.2, Vector3(1.5, 6.0, -20.0), Vector3(0.0, 6.8, -4.6), 48.0],
-	"ribs": ["sign", 0.2, Vector3(0.0, 4.0, -21.0), Vector3(0.0, 7.0, -4.6), 46.0],
+	"ribs": ["sign", 0.2, Vector3(0.0, 4.6, -17.0), Vector3(0.0, 7.2, -4.6), 60.0],
 	"front_low": ["hover", 0.2, Vector3(2.6, 0.7, 11.0), Vector3(0.0, 5.7, -3.0), 68.0],
 	"front_wide": ["hover", 0.2, Vector3(9.0, 1.8, 17.0), Vector3(0.0, 6.0, -4.0), 50.0],
 	"front_sign": ["sign", 0.2, Vector3(1.0, 1.0, 14.0), Vector3(0.0, 6.0, -4.0), 60.0],

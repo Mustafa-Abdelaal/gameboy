@@ -12,7 +12,7 @@ uniform vec3 blade_color = vec3(0.0, 0.55, 2.1);
 uniform vec3 glow_color = vec3(0.01, 0.0, 1.5);
 // metres
 uniform float tip = 9.2;
-uniform float pommel = 2.1;
+uniform float pommel = 1.4;
 uniform float half_width = 1.35;
 uniform float grip_width = 0.24;
 uniform float curve = 3.0;
@@ -34,7 +34,8 @@ vec3 middle(float y) {
 
 void vertex() {
 	birth = UV2.y;
-	grown = blades * smoothstep(0.86, 1.0, build);
+	// they go out while the arms burn, so none is left hanging in the air
+	grown = blades * smoothstep(0.86, 1.0, build) * (1.0 - smoothstep(0.25, 0.55, going()));
 	float room = half_width + glow_reach;
 	if (COLOR.b > 0.5) {
 		at = (COLOR.rg * 2.0 - 1.0) * (burst_size + glow_reach * 0.6);

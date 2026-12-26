@@ -1106,8 +1106,8 @@ def pose_ready(rig):
 def pose_raise(rig):
     """All four blades up before they fall: the front pair crosses over the head, the back pair stands beside it."""
     hold_blades(rig, {
-        "FrontL": ((0.78, -0.40, 0.46), (-0.42, -0.50, 0.76), (-0.62, -0.10, 0.78), (0.3, 0, 1)),
-        "FrontR": ((-0.78, -0.40, 0.46), (0.42, -0.50, 0.76), (0.62, -0.20, 0.76), (-0.3, 0, 1)),
+        "FrontL": ((0.50, -0.62, 0.60), (-0.50, -0.40, 0.77), (-0.90, -0.04, 0.44), (0.3, 0, 1)),
+        "FrontR": ((-0.50, -0.62, 0.60), (0.50, -0.40, 0.77), (0.90, -0.18, 0.42), (-0.3, 0, 1)),
         "BackL": ((0.88, 0.10, 0.44), (0.58, -0.10, 0.81), (0.80, 0.0, 0.60), (-0.6, 0, 0.8)),
         "BackR": ((-0.88, 0.10, 0.44), (-0.58, -0.10, 0.81), (-0.80, 0.0, 0.60), (0.6, 0, 0.8)),
     }, 4)
@@ -1124,8 +1124,8 @@ def pose_sign(rig):
     curl(rig, "FrontR", (0.0, 0.0, 1.0, 1.0), (30, 40, 40))
     curl(rig, "FrontL", (0.0, 0.62, 0.62, 0.62), (25, 35, 30))
     for arm, side in (("BackL", 1), ("BackR", -1)):
-        aim(rig, arm + "_UpperArm", (side * 0.95, 0.25, -0.35))
-        aim(rig, arm + "_ForeArm", (side * 0.15, 0.95, -0.10))
+        aim(rig, arm + "_UpperArm", (side * 0.93, 0.05, -0.42))
+        aim(rig, arm + "_ForeArm", (side * -0.30, -0.93, 0.05))
         curl(rig, arm, (0.8, 0.8, 0.8, 0.8))
 
 
