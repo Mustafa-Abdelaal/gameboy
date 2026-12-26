@@ -919,8 +919,8 @@ def curve_flat(points, step_size):
 
 def eye_shape(r, grow=1.0):
     """The outline of an eye: x and height in head numbers, slanting down to the nose."""
-    x = 0.285 * math.cos(r) * grow
-    z = 0.145 * math.sin(r) * (1.0 + 0.35 * math.sin(r)) * grow
+    x = 0.235 * math.cos(r) * grow
+    z = 0.115 * math.sin(r) * (1.0 + 0.35 * math.sin(r)) * grow
     return 0.43 + x, 1.54 + z + 0.30 * x
 
 
@@ -1079,33 +1079,37 @@ def reset(rig):
 
 
 def hold_blades(rig, table, nod):
-    """A pose with four fists: upper arm, forearm and blade directions for each arm."""
+    """A pose with four fists: for each arm the directions of upper arm, forearm and blade, and where the blade's tip bends to."""
     reset(rig)
     rig.pose.bones["Head"].rotation_quaternion = Quaternion((1, 0, 0), math.radians(nod))
-    for arm, (upper, fore, blade) in table.items():
+    for arm, (upper, fore, blade, bend) in table.items():
         aim(rig, arm + "_UpperArm", upper)
         aim(rig, arm + "_ForeArm", fore)
         curl(rig, arm, (1, 1, 1, 1), (35, 45, 40))
         grip(rig, arm, blade)
+        # the blade bone moves no skin, so it may turn in the fist: its Z is the side the curve swings to
+        y = Vector(blade).normalized()
+        z = (Vector(bend) - y * y.dot(Vector(bend))).normalized()
+        turn_bone(rig, arm + "_Blade", Matrix((y.cross(z), y, z)).transposed())
 
 
 def pose_ready(rig):
     """The first reference picture, with four blades: the front pair hangs low and wide, the back pair is up."""
     hold_blades(rig, {
-        "FrontL": ((0.82, -0.32, -0.46), (0.58, -0.70, -0.38), (0.16, -0.22, 0.96)),
-        "FrontR": ((-0.84, -0.28, -0.42), (-0.52, -0.80, -0.30), (-0.30, -0.36, 0.88)),
-        "BackL": ((0.80, 0.12, 0.58), (0.20, -0.14, 0.97), (0.40, -0.42, 0.82)),
-        "BackR": ((-0.84, 0.14, 0.52), (-0.34, -0.10, 0.93), (-0.50, -0.38, 0.78)),
+        "FrontL": ((0.82, -0.32, -0.46), (0.58, -0.70, -0.38), (0.36, -0.16, 0.92), (-1, 0, 0)),
+        "FrontR": ((-0.84, -0.28, -0.42), (-0.52, -0.80, -0.30), (-0.42, -0.24, 0.88), (1, 0, 0)),
+        "BackL": ((0.80, 0.12, 0.58), (0.20, -0.14, 0.97), (0.62, -0.20, 0.76), (-1, 0, 0)),
+        "BackR": ((-0.84, 0.14, 0.52), (-0.34, -0.10, 0.93), (-0.70, -0.16, 0.70), (1, 0, 0)),
     }, 7)
 
 
 def pose_raise(rig):
     """All four blades up before they fall: the front pair crosses over the head, the back pair stands beside it."""
     hold_blades(rig, {
-        "FrontL": ((0.78, -0.40, 0.46), (0.02, -0.46, 0.88), (-0.84, -0.04, 0.54)),
-        "FrontR": ((-0.78, -0.40, 0.46), (-0.02, -0.46, 0.88), (0.84, -0.10, 0.54)),
-        "BackL": ((0.88, 0.10, 0.44), (0.58, -0.10, 0.81), (0.52, 0.05, 0.85)),
-        "BackR": ((-0.88, 0.10, 0.44), (-0.58, -0.10, 0.81), (-0.52, 0.05, 0.85)),
+        "FrontL": ((0.78, -0.40, 0.46), (-0.10, -0.46, 0.88), (-0.80, -0.10, 0.60), (-0.6, 0, -0.8)),
+        "FrontR": ((-0.78, -0.40, 0.46), (0.10, -0.46, 0.88), (0.80, -0.20, 0.60), (0.6, 0, -0.8)),
+        "BackL": ((0.88, 0.10, 0.44), (0.58, -0.10, 0.81), (0.80, 0.0, 0.60), (-0.6, 0, 0.8)),
+        "BackR": ((-0.88, 0.10, 0.44), (-0.58, -0.10, 0.81), (-0.80, 0.0, 0.60), (0.6, 0, 0.8)),
     }, 4)
 
 

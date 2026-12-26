@@ -8,7 +8,8 @@ uniform vec3 bone_color = vec3(0.16, 0.10, 1.35);
 uniform vec3 edge_color = vec3(0.21, 0.13, 2.9);
 uniform float solid : hint_range(0.0, 1.0) = 0.42;
 uniform float from_front : hint_range(0.0, 1.0) = 0.10;
-uniform float pull = 1.9;
+uniform float pull = 1.9;  // seen from the front
+uniform float pull_behind = 4.6;
 
 varying vec3 rest;
 varying float birth;
@@ -20,10 +21,12 @@ void vertex() {
 	birth = UV2.y;
 	height = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
 	vec3 to_camera = normalize(INV_VIEW_MATRIX[3].xyz - MODEL_MATRIX[3].xyz);
-	seen = mix(1.0, from_front, smoothstep(-0.25, 0.35, dot(to_camera, normalize(MODEL_MATRIX[2].xyz))));
+	float front = smoothstep(-0.25, 0.35, dot(to_camera, normalize(MODEL_MATRIX[2].xyz)));
+	// they grow first: until the flesh is there, they are clear from every side
+	seen = mix(1.0, from_front, front * smoothstep(0.25, 0.55, build));
 	vec3 view = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	POSITION = PROJECTION_MATRIX * vec4(view, 1.0);
-	vec4 near = PROJECTION_MATRIX * vec4(view * (1.0 - pull / length(view)), 1.0);
+	vec4 near = PROJECTION_MATRIX * vec4(view * (1.0 - mix(pull_behind, pull, front) / length(view)), 1.0);
 	POSITION.z = near.z / near.w * POSITION.w;
 }
 

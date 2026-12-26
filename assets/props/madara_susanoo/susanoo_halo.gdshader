@@ -3,9 +3,9 @@ shader_type spatial;
 render_mode unshaded, cull_front, depth_draw_never, shadows_disabled, ambient_light_disabled, blend_mix;
 #include "susanoo_common.gdshaderinc"
 
-uniform vec3 halo_color = vec3(0.02, 0.0, 1.9);
-uniform float reach = 0.95;
-uniform float strength : hint_range(0.0, 1.0) = 0.45;
+uniform vec3 halo_color = vec3(0.04, 0.02, 1.9);
+uniform float reach = 0.85;
+uniform float strength : hint_range(0.0, 1.0) = 0.40;
 
 varying vec3 rest;
 varying float birth;
