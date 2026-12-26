@@ -17,7 +17,7 @@
 | Basic attack | Not started |
 | Light, heavy, ultimate as moves | Not started |
 
-**Tests so far:** the small tests for the sound, shake and idle additions passed, and the check of all game data found 0 problems. The full test set (`tools/verify.sh`) has not been run on this work.
+**Tests so far,** on this work joined with session 3's: 158 tests that touch the changed code and 114 tests of the move tools passed. All scripts load, and the check of all game data found 0 problems. **The full test set has not finished:** it was stopped after a few minutes because the PC ran low on memory. Run `tools/verify.sh` when nothing else is running.
 
 ## Where everything is
 
