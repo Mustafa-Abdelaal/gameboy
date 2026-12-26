@@ -7,7 +7,7 @@
 script = ExtResource("1")
 pair = ExtResource("pair")
 bow_at = 0.02
-arrow_at = 0.3
+arrow_at = 0.05
 draw_from = 0.25
 draw_seconds = 0.7
 release_at = 2.07

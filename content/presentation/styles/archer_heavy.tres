@@ -12,3 +12,4 @@ lunge_fraction = 0.0
 flash_size = 0.18
 spark_count = 5
 ring_radius = 0.7
+element_spark = false

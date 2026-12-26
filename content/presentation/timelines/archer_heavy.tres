@@ -115,6 +115,22 @@ kind = &"fx_schedule"
 scope = 0
 name = &"archer_heavy"
 
+[sub_resource type="Resource" id="cue_dim"]
+script = ExtResource("3")
+frame = -36
+kind = &"dim"
+scope = 0
+amount = 0.5
+path = PackedStringArray("in 8", "hold 40", "out 12")
+
+[sub_resource type="Resource" id="cue_dim2"]
+script = ExtResource("3")
+frame = 12
+kind = &"dim"
+scope = 0
+amount = 0.5
+path = PackedStringArray("in 6", "hold 36", "out 16")
+
 [resource]
 script = ExtResource("1")
 id = &"archer_heavy"
@@ -128,4 +144,4 @@ windup_rate = 0.2
 strike_max_rate = 2.0
 follow_through_frames = 8
 beats = Array[ExtResource("2")]([SubResource("beat_windup"), SubResource("beat_travel"), SubResource("beat_contact"), SubResource("beat_hold"), SubResource("beat_reaction"), SubResource("beat_return")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_fx"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_10")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_fx"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_10"), SubResource("cue_dim"), SubResource("cue_dim2")])

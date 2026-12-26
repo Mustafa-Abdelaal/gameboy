@@ -2,23 +2,24 @@
 
 [ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
 [ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
-[ext_resource type="Shader" path="res://game/battle/gravity_fx_solid.gdshader" id="solid"]
-[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Glow_336.png" id="t_Glow_336"]
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Glow_16_Clamp_shape1.png" id="t_Glow_16_Clamp_shape1"]
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Trail_1061.png" id="t_Trail_1061"]
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Glow_20_04.png" id="t_Glow_20_04"]
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Ring_12.png" id="t_Ring_12"]
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Ring_15.png" id="t_Ring_15"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_tex.gdshader" id="tex"]
 
 [sub_resource type="ShaderMaterial" id="m0"]
 render_priority = 2
-shader = ExtResource("sprite")
-shader_parameter/kind = 2
-shader_parameter/billboard = true
-shader_parameter/color_a = Color(0.86, 0.96, 1, 1)
-shader_parameter/color_b = Color(0.12, 0.42, 1, 1)
-shader_parameter/intensity = 2.4
-shader_parameter/width = 0.08
-shader_parameter/ring_radius = 0.86
-shader_parameter/detail = 9.0
-shader_parameter/speed = 3.0
-shader_parameter/falloff = 5.0
-shader_parameter/view_push = 0.0
+shader = ExtResource("tex")
+shader_parameter/mode = 0
+shader_parameter/tex = ExtResource("t_Ring_15")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_body = Color(0.35, 0.85, 1, 1)
+shader_parameter/color_edge = Color(0.12, 0.42, 1, 1)
+shader_parameter/intensity = 2.0
+shader_parameter/cover = 0.7
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("layer")
@@ -27,26 +28,24 @@ shape = 0
 material = SubResource("m0")
 delay = 0.0
 life = 0.45
-size_start = 0.6
-size_end = 4.0
+size_start = 0.9
+size_end = 6.3
 grow_power = 2.5
 fade_in = 0.05
 fade_out = 0.5
 
 [sub_resource type="ShaderMaterial" id="m1"]
 render_priority = 2
-shader = ExtResource("sprite")
-shader_parameter/kind = 2
+shader = ExtResource("tex")
+shader_parameter/mode = 0
+shader_parameter/tex = ExtResource("t_Ring_15")
+shader_parameter/color_core = Color(0.86, 0.96, 1, 1)
+shader_parameter/color_body = Color(0.35, 0.85, 1, 1)
+shader_parameter/color_edge = Color(0.12, 0.42, 1, 1)
 shader_parameter/billboard = false
-shader_parameter/color_a = Color(0.86, 0.96, 1, 1)
-shader_parameter/color_b = Color(0.12, 0.42, 1, 1)
-shader_parameter/intensity = 2.2
-shader_parameter/width = 0.03
-shader_parameter/ring_radius = 0.9
-shader_parameter/detail = 9.0
-shader_parameter/speed = 3.0
-shader_parameter/falloff = 5.0
-shader_parameter/view_push = 0.0
+shader_parameter/intensity = 1.8
+shader_parameter/cover = 0.7
+shader_parameter/floor_fade = 0.0
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("layer")
@@ -55,8 +54,8 @@ shape = 1
 material = SubResource("m1")
 delay = 0.05
 life = 0.9
-size_start = 2.0
-size_end = 8.5
+size_start = 3.0
+size_end = 12.75
 grow_power = 2.0
 fade_in = 0.05
 fade_out = 0.45
@@ -64,18 +63,16 @@ rotation_degrees = Vector3(8, 0, -12)
 
 [sub_resource type="ShaderMaterial" id="m2"]
 render_priority = 2
-shader = ExtResource("sprite")
-shader_parameter/kind = 2
+shader = ExtResource("tex")
+shader_parameter/mode = 0
+shader_parameter/tex = ExtResource("t_Ring_12")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_body = Color(0.35, 0.85, 1, 1)
+shader_parameter/color_edge = Color(0.12, 0.42, 1, 1)
 shader_parameter/billboard = false
-shader_parameter/color_a = Color(1, 1, 1, 1)
-shader_parameter/color_b = Color(0.35, 0.85, 1, 1)
-shader_parameter/intensity = 2.2
-shader_parameter/width = 0.02
-shader_parameter/ring_radius = 0.9
-shader_parameter/detail = 9.0
-shader_parameter/speed = 3.0
-shader_parameter/falloff = 5.0
-shader_parameter/view_push = 0.0
+shader_parameter/intensity = 3.0
+shader_parameter/cover = 0.7
+shader_parameter/floor_fade = 0.0
 
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("layer")
@@ -84,8 +81,8 @@ shape = 1
 material = SubResource("m2")
 delay = 0.2
 life = 0.85
-size_start = 1.5
-size_end = 7.0
+size_start = 2.25
+size_end = 10.5
 grow_power = 2.0
 fade_in = 0.05
 fade_out = 0.45
@@ -93,44 +90,45 @@ rotation_degrees = Vector3(-14, 0, 10)
 
 [sub_resource type="ShaderMaterial" id="m3"]
 render_priority = 3
-shader = ExtResource("sprite")
-shader_parameter/kind = 1
-shader_parameter/billboard = true
-shader_parameter/color_a = Color(1, 1, 1, 1)
-shader_parameter/color_b = Color(0.12, 0.42, 1, 1)
-shader_parameter/intensity = 2.6
-shader_parameter/detail = 11
-shader_parameter/speed = 5
-shader_parameter/falloff = 2.0
-shader_parameter/view_push = 0.3
+shader = ExtResource("tex")
+shader_parameter/mode = 0
+shader_parameter/tex = ExtResource("t_Glow_20_04")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_body = Color(0.35, 0.85, 1, 1)
+shader_parameter/color_edge = Color(0.12, 0.42, 1, 1)
+shader_parameter/intensity = 2.8
+shader_parameter/cover = 0.4
+shader_parameter/floor_fade = 0.0
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("layer")
-name = &"hit_star"
+name = &"hit_flare"
 shape = 0
 material = SubResource("m3")
 delay = 0.0
 life = 0.4
-size_start = 1.5
-size_end = 3.4
+size_start = 3.0
+size_end = 7.0
 fade_in = 0.05
 fade_out = 0.6
 flash = true
 
 [sub_resource type="ShaderMaterial" id="m4"]
 render_priority = 0
-shader = ExtResource("solid")
+shader = ExtResource("tex")
+shader_parameter/mode = 2
+shader_parameter/tex = ExtResource("t_Trail_1061")
 shader_parameter/color_core = Color(1, 1, 1, 1)
-shader_parameter/color_mid = Color(0.86, 0.96, 1, 1)
+shader_parameter/color_body = Color(0.35, 0.85, 1, 1)
 shader_parameter/color_edge = Color(0.12, 0.42, 1, 1)
-shader_parameter/alpha_edge = 0.85
-shader_parameter/detail = 7.0
-shader_parameter/stretch = 5.0
-shader_parameter/speed = 2.5
-shader_parameter/rough = 0.3
-shader_parameter/mid_at = 0.5
-shader_parameter/core_at = 0.85
-shader_parameter/intensity = 1.15
+shader_parameter/softness = 1.4
+shader_parameter/intensity = 1.3
+shader_parameter/cover = 0.9
+shader_parameter/fill = 0.75
+shader_parameter/core_at = 0.7
+shader_parameter/repeat = Vector2(2.0, 1.0)
+shader_parameter/speed = 0.8
+shader_parameter/floor_fade = 1.4
 
 [sub_resource type="Resource" id="l4"]
 script = ExtResource("layer")
@@ -139,22 +137,24 @@ shape = 2
 material = SubResource("m4")
 delay = 0.2
 life = 0.75
-size_start = 0.4
-size_end = 2.9
+size_start = 0.76
+size_end = 5.51
+offset = Vector3(0, 0.9, 0)
 grow_power = 2.6
 fade_in = 0.08
 fade_out = 0.2
 
 [sub_resource type="ShaderMaterial" id="m5"]
 render_priority = -1
-shader = ExtResource("sprite")
-shader_parameter/kind = 0
-shader_parameter/billboard = true
-shader_parameter/color_a = Color(0.4, 0.7, 1, 0.7)
-shader_parameter/color_b = Color(0.12, 0.42, 1, 1)
-shader_parameter/intensity = 1.6
-shader_parameter/falloff = 2.0
-shader_parameter/view_push = 1.2
+shader = ExtResource("tex")
+shader_parameter/mode = 0
+shader_parameter/tex = ExtResource("t_Glow_16_Clamp_shape1")
+shader_parameter/color_core = Color(0.86, 0.96, 1, 1)
+shader_parameter/color_body = Color(0.12, 0.42, 1, 1)
+shader_parameter/color_edge = Color(0.03, 0.08, 0.45, 1)
+shader_parameter/intensity = 2.0
+shader_parameter/cover = 0.5
+shader_parameter/floor_fade = 1.6
 
 [sub_resource type="Resource" id="l5"]
 script = ExtResource("layer")
@@ -163,142 +163,122 @@ shape = 0
 material = SubResource("m5")
 delay = 0.2
 life = 0.75
-size_start = 1.2
-size_end = 5.2
+size_start = 2.28
+size_end = 9.88
+offset = Vector3(0, 0.9, 0)
 grow_power = 2.0
 fade_in = 0.1
 fade_out = 0.3
 
 [sub_resource type="ShaderMaterial" id="m6"]
-render_priority = 3
-shader = ExtResource("sprite")
-shader_parameter/kind = 3
-shader_parameter/billboard = true
-shader_parameter/color_a = Color(1, 1, 1, 1)
-shader_parameter/color_b = Color(0.35, 0.85, 1, 1)
+render_priority = 2
+shader = ExtResource("tex")
+shader_parameter/mode = 0
+shader_parameter/tex = ExtResource("t_Glow_336")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_body = Color(0.35, 0.85, 1, 1)
+shader_parameter/color_edge = Color(0.12, 0.42, 1, 1)
 shader_parameter/intensity = 2.6
-shader_parameter/detail = 8.0
-shader_parameter/speed = 18
-shader_parameter/width = 0.04
-shader_parameter/view_push = 0.35
+shader_parameter/cover = 0.4
+shader_parameter/roll_speed = 0.8
+shader_parameter/floor_fade = 0.8
 
 [sub_resource type="Resource" id="l6"]
 script = ExtResource("layer")
-name = &"ball_bolts"
-shape = 0
-material = SubResource("m6")
-delay = 0.25
-life = 0.7
-size_start = 2.0
-size_end = 4.6
-fade_in = 0.1
-fade_out = 0.3
-
-[sub_resource type="ShaderMaterial" id="m7"]
-render_priority = -1
-shader = ExtResource("sprite")
-shader_parameter/kind = 1
-shader_parameter/billboard = true
-shader_parameter/color_a = Color(0.86, 0.96, 1, 1)
-shader_parameter/color_b = Color(0.12, 0.42, 1, 1)
-shader_parameter/intensity = 2.0
-shader_parameter/detail = 16
-shader_parameter/speed = 2
-shader_parameter/falloff = 2.0
-shader_parameter/view_push = 0.3
-
-[sub_resource type="Resource" id="l7"]
-script = ExtResource("layer")
 name = &"ball_rays"
 shape = 0
-material = SubResource("m7")
-delay = 0.55
+material = SubResource("m6")
+delay = 0.45
 life = 0.6
-size_start = 3.0
-size_end = 6.0
+size_start = 6.65
+size_end = 13.3
 fade_in = 0.2
 fade_out = 0.4
 flash = true
 
-[sub_resource type="ShaderMaterial" id="m8"]
+[sub_resource type="ShaderMaterial" id="m7"]
 render_priority = 1
-shader = ExtResource("solid")
+shader = ExtResource("tex")
+shader_parameter/mode = 2
+shader_parameter/tex = ExtResource("t_Glow_16_Clamp_shape1")
 shader_parameter/color_core = Color(1, 0.92, 0.45, 1)
-shader_parameter/color_mid = Color(1, 0.55, 0.08, 1)
-shader_parameter/color_edge = Color(0.85, 0.18, 0.02, 1)
-shader_parameter/alpha_edge = 0.6
-shader_parameter/detail = 9.0
-shader_parameter/stretch = 7.0
-shader_parameter/speed = 4.0
-shader_parameter/rough = 0.6
-shader_parameter/mid_at = 0.45
-shader_parameter/core_at = 0.8
-shader_parameter/intensity = 1.2
+shader_parameter/color_body = Color(1, 0.55, 0.08, 1)
+shader_parameter/color_edge = Color(0.7, 0.1, 0.02, 1)
+shader_parameter/softness = 1.2
+shader_parameter/intensity = 1.35
+shader_parameter/cover = 0.85
+shader_parameter/fill = 0.55
+shader_parameter/core_at = 0.75
+shader_parameter/repeat = Vector2(3.0, 1.5)
+shader_parameter/speed = 0.6
+shader_parameter/floor_fade = 1.8
 
-[sub_resource type="Resource" id="l8"]
+[sub_resource type="Resource" id="l7"]
 script = ExtResource("layer")
 name = &"blast"
 shape = 2
-material = SubResource("m8")
+material = SubResource("m7")
 delay = 0.86
 life = 0.55
-size_start = 1.0
-size_end = 4.6
+size_start = 1.65
+size_end = 7.92
+offset = Vector3(0, 0.9, 0)
 grow_power = 2.4
 fade_in = 0.06
 fade_out = 0.45
 
-[sub_resource type="ShaderMaterial" id="m9"]
-render_priority = 3
-shader = ExtResource("sprite")
-shader_parameter/kind = 0
-shader_parameter/billboard = true
-shader_parameter/color_a = Color(1, 0.75, 0.25, 0.9)
-shader_parameter/color_b = Color(1, 0.55, 0.08, 1)
+[sub_resource type="ShaderMaterial" id="m8"]
+render_priority = 2
+shader = ExtResource("tex")
+shader_parameter/mode = 0
+shader_parameter/tex = ExtResource("t_Glow_16_Clamp_shape1")
+shader_parameter/color_core = Color(1, 0.92, 0.45, 1)
+shader_parameter/color_body = Color(1, 0.55, 0.08, 1)
+shader_parameter/color_edge = Color(0.6, 0.08, 0.02, 1)
 shader_parameter/intensity = 1.8
-shader_parameter/falloff = 1.8
-shader_parameter/view_push = 2.0
+shader_parameter/cover = 0.7
+shader_parameter/roll_speed = 0.6
+shader_parameter/floor_fade = 2.0
 
-[sub_resource type="Resource" id="l9"]
+[sub_resource type="Resource" id="l8"]
 script = ExtResource("layer")
-name = &"blast_glow"
+name = &"blast_cloud"
 shape = 0
-material = SubResource("m9")
-delay = 0.86
-life = 0.55
-size_start = 2.0
-size_end = 7.0
+material = SubResource("m8")
+delay = 0.9
+life = 0.65
+size_start = 4.12
+size_end = 11.55
+offset = Vector3(0, 0.9, 0)
 grow_power = 2.0
 fade_in = 0.08
 fade_out = 0.55
-flash = true
 
-[sub_resource type="ShaderMaterial" id="m10"]
+[sub_resource type="ShaderMaterial" id="m9"]
 render_priority = 3
-shader = ExtResource("sprite")
-shader_parameter/kind = 1
-shader_parameter/billboard = true
-shader_parameter/color_a = Color(1, 0.92, 0.45, 1)
-shader_parameter/color_b = Color(1, 0.55, 0.08, 1)
-shader_parameter/intensity = 2.2
-shader_parameter/detail = 13
-shader_parameter/speed = 5
-shader_parameter/falloff = 2.0
-shader_parameter/view_push = 0.3
+shader = ExtResource("tex")
+shader_parameter/mode = 0
+shader_parameter/tex = ExtResource("t_Glow_336")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_body = Color(1, 0.92, 0.45, 1)
+shader_parameter/color_edge = Color(1, 0.55, 0.08, 1)
+shader_parameter/intensity = 2.4
+shader_parameter/cover = 0.4
+shader_parameter/floor_fade = 0.8
 
-[sub_resource type="Resource" id="l10"]
+[sub_resource type="Resource" id="l9"]
 script = ExtResource("layer")
-name = &"blast_star"
+name = &"blast_rays"
 shape = 0
-material = SubResource("m10")
+material = SubResource("m9")
 delay = 0.86
 life = 0.4
-size_start = 3.0
-size_end = 7.0
+size_start = 5.77
+size_end = 13.2
 fade_in = 0.05
 fade_out = 0.6
 flash = true
 
 [resource]
 script = ExtResource("look")
-layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10")])
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9")])

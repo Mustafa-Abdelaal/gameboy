@@ -2,11 +2,12 @@
 
 [ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
 [ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Trail_1669.png" id="t_Trail_1669"]
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_ShockWave_36_02.png" id="t_ShockWave_36_02"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_chunks.gdshader" id="chunks"]
-[ext_resource type="Shader" path="res://game/battle/gravity_fx_shell.gdshader" id="shell"]
-[ext_resource type="Shader" path="res://game/battle/gravity_fx_solid.gdshader" id="solid"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_tex.gdshader" id="tex"]
 
 [sub_resource type="ShaderMaterial" id="m0"]
 render_priority = -2
@@ -34,14 +35,16 @@ fade_out = 0.3
 
 [sub_resource type="ShaderMaterial" id="m1"]
 render_priority = -1
-shader = ExtResource("sprite")
-shader_parameter/kind = 4
+shader = ExtResource("tex")
+shader_parameter/mode = 0
+shader_parameter/tex = ExtResource("t_ShockWave_36_02")
+shader_parameter/color_core = Color(1, 0.92, 0.45, 1)
+shader_parameter/color_body = Color(1, 0.55, 0.08, 1)
+shader_parameter/color_edge = Color(0.95, 0.06, 0.12, 1)
 shader_parameter/billboard = false
-shader_parameter/color_a = Color(1, 0.8, 0.5, 1)
-shader_parameter/color_b = Color(0.95, 0.06, 0.12, 1)
-shader_parameter/intensity = 2.2
-shader_parameter/detail = 14.0
-shader_parameter/width = 0.06
+shader_parameter/intensity = 2.6
+shader_parameter/cover = 0.7
+shader_parameter/floor_fade = 0.0
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("layer")
@@ -50,8 +53,8 @@ shape = 1
 material = SubResource("m1")
 delay = 0.0
 life = 1.3
-size_start = 6.0
-size_end = 8.0
+size_start = 10.2
+size_end = 15.3
 offset = Vector3(0, 0.07, 0)
 grow_power = 3.0
 fade_in = 0.05
@@ -59,20 +62,21 @@ fade_out = 0.3
 
 [sub_resource type="ShaderMaterial" id="m2"]
 render_priority = 0
-shader = ExtResource("solid")
-shader_parameter/color_core = Color(1, 0.72, 0.55, 1)
-shader_parameter/color_mid = Color(0.86, 0.05, 0.07, 1)
-shader_parameter/color_edge = Color(0.3, 0.0, 0.04, 1)
-shader_parameter/alpha_edge = 0.95
-shader_parameter/alpha_core = 0.88
-shader_parameter/detail = 9.0
-shader_parameter/stretch = 5.0
-shader_parameter/speed = 0.6
-shader_parameter/rough = 0.45
-shader_parameter/mid_at = 0.55
-shader_parameter/core_at = 0.97
-shader_parameter/crack = 0.75
-shader_parameter/crack_width = 0.05
+shader = ExtResource("tex")
+shader_parameter/mode = 2
+shader_parameter/tex = ExtResource("t_ShockWave_36_02")
+shader_parameter/color_core = Color(1, 0.85, 0.6, 1)
+shader_parameter/color_body = Color(0.75, 0.015, 0.03, 1)
+shader_parameter/color_edge = Color(0.25, 0.0, 0.04, 1)
+shader_parameter/softness = 0.55
+shader_parameter/intensity = 0.95
+shader_parameter/cover = 0.92
+shader_parameter/fill = 0.5
+shader_parameter/core_at = 0.85
+shader_parameter/rim = 0.9
+shader_parameter/repeat = Vector2(4.0, 2.0)
+shader_parameter/speed = 0.04
+shader_parameter/floor_fade = 1.8
 
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("layer")
@@ -81,124 +85,106 @@ shape = 2
 material = SubResource("m2")
 delay = 0.0
 life = 1.2
-size_start = 1.5
-size_end = 5.8
+size_start = 2.55
+size_end = 9.86
 grow_power = 3.5
 fade_in = 0.05
 fade_out = 0.25
 
 [sub_resource type="ShaderMaterial" id="m3"]
 render_priority = 1
-shader = ExtResource("shell")
-shader_parameter/color_a = Color(1, 0.8, 0.7, 1)
+shader = ExtResource("sprite")
+shader_parameter/kind = 0
+shader_parameter/billboard = true
+shader_parameter/color_a = Color(1, 0.6, 0.35, 0.8)
 shader_parameter/color_b = Color(0.95, 0.06, 0.12, 1)
-shader_parameter/intensity = 2.4
-shader_parameter/rim_power = 2.4
-shader_parameter/detail = 12.0
-shader_parameter/speed = 3.0
-shader_parameter/streakiness = 0.6
+shader_parameter/intensity = 1.6
+shader_parameter/falloff = 1.6
+shader_parameter/view_push = 2.4
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("layer")
-name = &"rim"
-shape = 2
+name = &"dome_heart"
+shape = 0
 material = SubResource("m3")
 delay = 0.0
-life = 1.2
-size_start = 1.7
-size_end = 6.3
-grow_power = 3.5
+life = 1.1
+size_start = 3.4
+size_end = 10.2
+offset = Vector3(0, 1.53, 0)
+grow_power = 3.0
 fade_in = 0.05
-fade_out = 0.35
+fade_out = 0.4
 
 [sub_resource type="ShaderMaterial" id="m4"]
 render_priority = 2
-shader = ExtResource("shell")
-shader_parameter/color_a = Color(1, 1, 1, 1)
-shader_parameter/color_b = Color(1, 0.55, 0.08, 1)
-shader_parameter/intensity = 2.0
-shader_parameter/rim_power = 3.0
-shader_parameter/detail = 10.0
-shader_parameter/speed = 2.0
-shader_parameter/streakiness = 0.3
+shader = ExtResource("tex")
+shader_parameter/mode = 3
+shader_parameter/tex = ExtResource("t_Trail_1669")
+shader_parameter/color_core = Color(1, 0.45, 0.3, 1)
+shader_parameter/color_body = Color(0.85, 0.03, 0.05, 1)
+shader_parameter/color_edge = Color(0.45, 0.0, 0.05, 1)
+shader_parameter/softness = 0.4
+shader_parameter/intensity = 1.1
+shader_parameter/cover = 0.6
+shader_parameter/fill = 0.0
+shader_parameter/core_at = 0.8
+shader_parameter/repeat = Vector2(3.0, 1.0)
+shader_parameter/speed = 1.6
+shader_parameter/taper = 0.3
+shader_parameter/floor_fade = 0.3
 
 [sub_resource type="Resource" id="l4"]
 script = ExtResource("layer")
-name = &"shock"
-shape = 2
-material = SubResource("m4")
-delay = 0.0
-life = 0.45
-size_start = 2.0
-size_end = 9.0
-grow_power = 2.0
-fade_in = 0.05
-fade_out = 0.7
-flash = true
-
-[sub_resource type="ShaderMaterial" id="m5"]
-render_priority = 2
-shader = ExtResource("solid")
-shader_parameter/color_core = Color(1, 0.55, 0.4, 1)
-shader_parameter/color_mid = Color(0.9, 0.06, 0.1, 1)
-shader_parameter/color_edge = Color(0.45, 0.0, 0.05, 1)
-shader_parameter/alpha_edge = 0.9
-shader_parameter/alpha_core = 0.9
-shader_parameter/detail = 7.0
-shader_parameter/stretch = 2.0
-shader_parameter/speed = 0.0
-shader_parameter/rough = 0.4
-shader_parameter/torn = 0.5
-
-[sub_resource type="Resource" id="l5"]
-script = ExtResource("layer")
 name = &"band_low"
 shape = 3
-material = SubResource("m5")
+material = SubResource("m4")
 delay = 0.08
 life = 1.1
-size_start = 3.0
-size_end = 7.4
-height = 0.45
-offset = Vector3(0, 1.7, 0)
+size_start = 5.1
+size_end = 12.92
+height = 0.8
+offset = Vector3(0, 2.55, 0)
 rotation_degrees = Vector3(10, 0, -8)
 grow_power = 3.0
 fade_in = 0.1
 fade_out = 0.35
-spin_degrees_per_second = 220.0
 
-[sub_resource type="ShaderMaterial" id="m6"]
+[sub_resource type="ShaderMaterial" id="m5"]
 render_priority = 2
-shader = ExtResource("solid")
-shader_parameter/color_core = Color(1, 0.55, 0.4, 1)
-shader_parameter/color_mid = Color(0.9, 0.06, 0.1, 1)
+shader = ExtResource("tex")
+shader_parameter/mode = 3
+shader_parameter/tex = ExtResource("t_Trail_1669")
+shader_parameter/color_core = Color(1, 0.45, 0.3, 1)
+shader_parameter/color_body = Color(0.85, 0.03, 0.05, 1)
 shader_parameter/color_edge = Color(0.45, 0.0, 0.05, 1)
-shader_parameter/alpha_edge = 0.9
-shader_parameter/alpha_core = 0.9
-shader_parameter/detail = 9.0
-shader_parameter/stretch = 2.0
-shader_parameter/speed = 0.0
-shader_parameter/rough = 0.4
-shader_parameter/torn = 0.55
+shader_parameter/softness = 0.4
+shader_parameter/intensity = 1.0
+shader_parameter/cover = 0.55
+shader_parameter/fill = 0.0
+shader_parameter/core_at = 0.8
+shader_parameter/repeat = Vector2(2.0, 1.0)
+shader_parameter/speed = -2.2
+shader_parameter/taper = 0.3
+shader_parameter/floor_fade = 0.3
 
-[sub_resource type="Resource" id="l6"]
+[sub_resource type="Resource" id="l5"]
 script = ExtResource("layer")
 name = &"band_high"
 shape = 3
-material = SubResource("m6")
+material = SubResource("m5")
 delay = 0.15
 life = 1.0
-size_start = 2.0
-size_end = 4.8
-height = 0.3
-offset = Vector3(0, 3.1, 0)
+size_start = 3.4
+size_end = 8.5
+height = 0.55
+offset = Vector3(0, 5.1, 0)
 rotation_degrees = Vector3(-12, 0, 10)
 grow_power = 3.0
 fade_in = 0.1
 fade_out = 0.35
-spin_degrees_per_second = -300.0
 
-[sub_resource type="ShaderMaterial" id="m7"]
+[sub_resource type="ShaderMaterial" id="m6"]
 render_priority = 1
 shader = ExtResource("sprite")
 shader_parameter/kind = 2
@@ -213,11 +199,11 @@ shader_parameter/speed = 3.0
 shader_parameter/falloff = 5.0
 shader_parameter/view_push = 0.0
 
-[sub_resource type="Resource" id="l7"]
+[sub_resource type="Resource" id="l6"]
 script = ExtResource("layer")
 name = &"floor_ring"
 shape = 1
-material = SubResource("m7")
+material = SubResource("m6")
 delay = 0.0
 life = 0.6
 size_start = 2.0
@@ -227,7 +213,7 @@ grow_power = 2.2
 fade_in = 0.04
 fade_out = 0.5
 
-[sub_resource type="ShaderMaterial" id="m8"]
+[sub_resource type="ShaderMaterial" id="m7"]
 render_priority = 0
 shader = ExtResource("chunks")
 shader_parameter/motion = 2
@@ -245,11 +231,11 @@ shader_parameter/stagger = 0.08
 shader_parameter/size_min = 0.08
 shader_parameter/size_max = 0.45
 
-[sub_resource type="Resource" id="l8"]
+[sub_resource type="Resource" id="l7"]
 script = ExtResource("layer")
 name = &"rocks"
 shape = 4
-material = SubResource("m8")
+material = SubResource("m7")
 delay = 0.0
 life = 1.3
 size_start = 1.0
@@ -260,7 +246,7 @@ seed_value = 3
 fade_in = 0.0
 fade_out = 0.2
 
-[sub_resource type="ShaderMaterial" id="m9"]
+[sub_resource type="ShaderMaterial" id="m8"]
 render_priority = 0
 shader = ExtResource("streaks")
 shader_parameter/motion = 2
@@ -278,11 +264,11 @@ shader_parameter/size_max = 0.04
 shader_parameter/stretch = 3.0
 shader_parameter/max_length = 0.8
 
-[sub_resource type="Resource" id="l9"]
+[sub_resource type="Resource" id="l8"]
 script = ExtResource("layer")
 name = &"embers"
 shape = 5
-material = SubResource("m9")
+material = SubResource("m8")
 delay = 0.0
 life = 1.1
 size_start = 1.0
@@ -295,4 +281,4 @@ fade_out = 0.3
 
 [resource]
 script = ExtResource("look")
-layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9")])
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8")])
