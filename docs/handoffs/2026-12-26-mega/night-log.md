@@ -5,7 +5,6 @@
 ## Running now
 | Helper | Job | Folder | Agent id |
 |---|---|---|---|
-| implementer | Shirou: his splash screen | helper-4 | (started 10:05) |
 
 ## Done
 - The full check runs its six short read-only checks three at a time instead of one after another (`9c3255ab`, joined).
@@ -39,6 +38,8 @@
 - `tools/pipeline/style_compare.sh <hero> compare` ran forever when `original` had not run first, and blocked all heavy jobs twice tonight; it now stops at once and says so.
 - Jotaro (Part 4) with Star Platinum: he stands still, the stand goes and hits (basic one punch, light five, heavy an uppercut). Borrowed moves until the owner writes his. All three pass the film tool. Left: his ultimate is borrowed and was not looked at with the stand; no pictures of the menus; no rows in `pipeline/board.json` (owner's unsaved file).
 - Mash's heavy "Shield Slam": leap, slam, the ground breaks, her face behind the planted shield; no stun. About 4 s. Left: her fringe covers one eye in the face shot; not filmed in full armour. Trap: `move.sh mash wire` on this form undoes hand edits in `mash_heavy.tres` (camera `mash_slam_leap`, face cues at 16).
+- Shirou's full-screen picture (both blades, dawn sky, gears) and his own portrait. Not looked at: the portrait inside the battle bar and the picker.
+- Last full check started 11:03 on everything above.
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
