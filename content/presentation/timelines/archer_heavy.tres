@@ -8,42 +8,42 @@
 script = ExtResource("2")
 name = &"wind-up"
 start_frame = 0
-end_frame = 60
+end_frame = 55
 color = Color(0.35, 0.5, 0.9, 1)
 
 [sub_resource type="Resource" id="beat_travel"]
 script = ExtResource("2")
 name = &"travel"
-start_frame = 60
-end_frame = 66
+start_frame = 55
+end_frame = 84
 color = Color(0.2, 0.75, 0.85, 1)
 
 [sub_resource type="Resource" id="beat_contact"]
 script = ExtResource("2")
 name = &"contact"
-start_frame = 66
-end_frame = 66
+start_frame = 84
+end_frame = 84
 color = Color(1, 0.95, 0.5, 1)
 
 [sub_resource type="Resource" id="beat_hold"]
 script = ExtResource("2")
 name = &"hold"
-start_frame = 66
-end_frame = 90
+start_frame = 84
+end_frame = 123
 color = Color(0.95, 0.6, 0.2, 1)
 
 [sub_resource type="Resource" id="beat_reaction"]
 script = ExtResource("2")
 name = &"reaction"
-start_frame = 90
-end_frame = 120
+start_frame = 123
+end_frame = 132
 color = Color(0.85, 0.3, 0.3, 1)
 
 [sub_resource type="Resource" id="beat_return"]
 script = ExtResource("2")
 name = &"return"
-start_frame = 120
-end_frame = 141
+start_frame = 132
+end_frame = 152
 color = Color(0.35, 0.75, 0.4, 1)
 
 [sub_resource type="Resource" id="cue_0"]
@@ -54,7 +54,7 @@ scope = 0
 
 [sub_resource type="Resource" id="cue_1"]
 script = ExtResource("3")
-frame = -66
+frame = -84
 kind = &"camera_move"
 scope = 0
 name = &"archer_heavy"
@@ -87,6 +87,7 @@ scope = 1
 script = ExtResource("3")
 frame = 0
 kind = &"hitstop"
+frames = 5
 scope = 1
 
 [sub_resource type="Resource" id="cue_7"]
@@ -110,38 +111,22 @@ scope = 2
 
 [sub_resource type="Resource" id="cue_fx"]
 script = ExtResource("3")
-frame = -66
+frame = -84
 kind = &"fx_schedule"
 scope = 0
 name = &"archer_heavy"
-
-[sub_resource type="Resource" id="cue_dim"]
-script = ExtResource("3")
-frame = -36
-kind = &"dim"
-scope = 0
-amount = 0.5
-path = PackedStringArray("in 8", "hold 40", "out 12")
-
-[sub_resource type="Resource" id="cue_dim2"]
-script = ExtResource("3")
-frame = 12
-kind = &"dim"
-scope = 0
-amount = 0.5
-path = PackedStringArray("in 6", "hold 36", "out 16")
 
 [resource]
 script = ExtResource("1")
 id = &"archer_heavy"
 fps = 30
-contact_frame = 66
-fallback_hit_gap_frames = 12
+contact_frame = 84
+fallback_hit_gap_frames = 5
 no_impact_drawing = true
 fit_clip = true
-fit_marks = PackedFloat32Array(1.4, 1.55, 1.75)
-windup_rate = 0.2
-strike_max_rate = 2.0
+fit_marks = PackedFloat32Array(1.87, 1.95, 2.05)
+windup_rate = 0.49
+strike_max_rate = 1.0
 follow_through_frames = 8
 beats = Array[ExtResource("2")]([SubResource("beat_windup"), SubResource("beat_travel"), SubResource("beat_contact"), SubResource("beat_hold"), SubResource("beat_reaction"), SubResource("beat_return")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_fx"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_10"), SubResource("cue_dim"), SubResource("cue_dim2")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_fx"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_10")])

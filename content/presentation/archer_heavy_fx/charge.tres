@@ -2,369 +2,721 @@
 
 [ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
 [ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
-[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Ring_15.png" id="t_Ring_15"]
-[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Glow_20_04.png" id="t_Glow_20_04"]
-[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Glow_336.png" id="t_Glow_336"]
-[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
-[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
-[ext_resource type="Shader" path="res://game/battle/gravity_fx_tex.gdshader" id="tex"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_flare.gdshader" id="flare"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_ribbon.gdshader" id="ribbon"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_torn.gdshader" id="torn"]
 
 [sub_resource type="ShaderMaterial" id="m0"]
-render_priority = 0
-shader = ExtResource("sprite")
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/color_core = Color(1, 0.93, 0.9, 1)
+shader_parameter/color_body = Color(1, 0.09, 0.16, 1)
+shader_parameter/color_edge = Color(0.5, 0.0, 0.06, 1)
 shader_parameter/kind = 0
-shader_parameter/billboard = true
-shader_parameter/color_a = Color(1, 0.82, 0.78, 1)
-shader_parameter/color_b = Color(0.95, 0.06, 0.12, 1)
-shader_parameter/intensity = 1.6
-shader_parameter/falloff = 2.2
-shader_parameter/view_push = 0.2
+shader_parameter/width = 0.07
+shader_parameter/intensity = 1.8
+shader_parameter/cover = 0.3
+shader_parameter/core = 0.3
+shader_parameter/grain = 0.4
+shader_parameter/speed = 3
+shader_parameter/reach_by = 0.25
+shader_parameter/leave_from = 0.9
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("layer")
-name = &"red_glow"
-shape = 0
+name = &"red_line_a"
 material = SubResource("m0")
+shape = 0
 delay = 0.0
-life = 0.8
-size_start = 0.3
-size_end = 1.5
-fade_in = 0.2
-fade_out = 0.3
+life = 0.36
+size_start = 7.2005
+size_end = 7.2005
+offset = Vector3(0.04, 0.06, 3.4)
+rotation_degrees = Vector3(0, -89.841, 0.63659)
+fade_in = 0.05
+fade_out = 0.2
 
 [sub_resource type="ShaderMaterial" id="m1"]
 render_priority = 1
-shader = ExtResource("tex")
-shader_parameter/mode = 0
-shader_parameter/tex = ExtResource("t_Glow_336")
-shader_parameter/color_core = Color(1, 0.82, 0.78, 1)
-shader_parameter/color_body = Color(0.95, 0.06, 0.12, 1)
-shader_parameter/color_edge = Color(0.45, 0.0, 0.05, 1)
-shader_parameter/intensity = 2.4
-shader_parameter/cover = 0.5
-shader_parameter/roll_speed = 1.6
-shader_parameter/floor_fade = 0.0
+shader = ExtResource("ribbon")
+shader_parameter/color_core = Color(1, 0.93, 0.9, 1)
+shader_parameter/color_body = Color(1, 0.09, 0.16, 1)
+shader_parameter/color_edge = Color(0.5, 0.0, 0.06, 1)
+shader_parameter/kind = 0
+shader_parameter/width = 0.1
+shader_parameter/intensity = 1.4
+shader_parameter/cover = 0.2
+shader_parameter/core = 0.14
+shader_parameter/grain = 0.6
+shader_parameter/speed = 3
+shader_parameter/reach_by = 0.3
+shader_parameter/leave_from = 0.9
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("layer")
-name = &"red_rays"
-shape = 0
+name = &"red_line_b"
 material = SubResource("m1")
-delay = 0.1
-life = 0.75
-size_start = 0.8
-size_end = 2.2
-fade_in = 0.2
-fade_out = 0.25
+shape = 0
+delay = 0.02
+life = 0.34
+size_start = 7.2048
+size_end = 7.2048
+offset = Vector3(-0.115, -0.15, 3.4)
+rotation_degrees = Vector3(0, -91.353, -1.5907)
+fade_in = 0.05
+fade_out = 0.2
 
 [sub_resource type="ShaderMaterial" id="m2"]
-render_priority = 3
-shader = ExtResource("tex")
-shader_parameter/mode = 0
-shader_parameter/tex = ExtResource("t_Glow_20_04")
-shader_parameter/color_core = Color(1, 1, 1, 1)
-shader_parameter/color_body = Color(0.95, 0.06, 0.12, 1)
-shader_parameter/color_edge = Color(0.45, 0.0, 0.05, 1)
-shader_parameter/intensity = 2.6
-shader_parameter/cover = 0.4
-shader_parameter/floor_fade = 0.0
+render_priority = -2
+shader = ExtResource("torn")
+shader_parameter/kind = 0
+shader_parameter/color_dark = Color(0.05, 0.0, 0.015, 1)
+shader_parameter/color_body = Color(0.3, 0.01, 0.05, 1)
+shader_parameter/color_hot = Color(0.55, 0.02, 0.09, 1)
+shader_parameter/hot_energy = 1.0
+shader_parameter/hot_edge = 0.5
+shader_parameter/soft = 0.45
+shader_parameter/speed = 0.5
+shader_parameter/torn_start = 0.25
+shader_parameter/torn_end = 0.95
+shader_parameter/grain = Vector2(3.2, 2.4)
+shader_parameter/opacity = 0.8
+shader_parameter/seed = 2
 
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("layer")
-name = &"red_flare"
-shape = 0
+name = &"smoke_a"
 material = SubResource("m2")
-delay = 0.15
-life = 0.7
-size_start = 1.0
-size_end = 2.8
-fade_in = 0.2
-fade_out = 0.25
+shape = 0
+delay = 0.3
+life = 0.62
+size_start = 2.4
+size_end = 4.0
+offset = Vector3(0, 0.5, -1.3)
+fade_in = 0.15
+fade_out = 0.5
 
 [sub_resource type="ShaderMaterial" id="m3"]
-render_priority = 1
-shader = ExtResource("sprite")
-shader_parameter/kind = 3
-shader_parameter/billboard = true
-shader_parameter/color_a = Color(1, 0.82, 0.78, 1)
-shader_parameter/color_b = Color(0.95, 0.06, 0.12, 1)
-shader_parameter/intensity = 2.6
-shader_parameter/detail = 8.0
-shader_parameter/speed = 16
-shader_parameter/width = 0.05
-shader_parameter/view_push = 0.35
+render_priority = -2
+shader = ExtResource("torn")
+shader_parameter/kind = 0
+shader_parameter/color_dark = Color(0.05, 0.0, 0.015, 1)
+shader_parameter/color_body = Color(0.3, 0.01, 0.05, 1)
+shader_parameter/color_hot = Color(0.55, 0.02, 0.09, 1)
+shader_parameter/hot_energy = 1.0
+shader_parameter/hot_edge = 0.5
+shader_parameter/soft = 0.45
+shader_parameter/speed = 0.5
+shader_parameter/torn_start = 0.3
+shader_parameter/torn_end = 1.0
+shader_parameter/grain = Vector2(2.6, 3.4)
+shader_parameter/opacity = 0.7
+shader_parameter/seed = 7
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("layer")
-name = &"red_bolts"
-shape = 0
+name = &"smoke_b"
 material = SubResource("m3")
-delay = 0.1
-life = 0.75
-size_start = 1.0
-size_end = 2.0
+shape = 0
+delay = 0.3
+life = 0.7
+size_start = 2.0
+size_end = 3.6
+offset = Vector3(0, -0.5, -0.9)
 fade_in = 0.15
-fade_out = 0.25
+fade_out = 0.5
 
 [sub_resource type="ShaderMaterial" id="m4"]
-render_priority = 0
-shader = ExtResource("streaks")
-shader_parameter/motion = 0
-shader_parameter/color_a = Color(1, 0.82, 0.78, 1)
-shader_parameter/color_b = Color(0.95, 0.06, 0.12, 1)
-shader_parameter/intensity = 2.6
-shader_parameter/radius_min = 0.5
-shader_parameter/radius_max = 1.4
-shader_parameter/end_radius = 0.05
-shader_parameter/height_min = -0.6
-shader_parameter/height_max = 0.6
-shader_parameter/turns = 0.4
-shader_parameter/pull_power = 1.6
-shader_parameter/stagger = 0.45
-shader_parameter/size_min = 0.012
-shader_parameter/size_max = 0.028
-shader_parameter/stretch = 3.0
-shader_parameter/max_length = 0.4
+render_priority = -3
+shader = ExtResource("torn")
+shader_parameter/kind = 0
+shader_parameter/color_dark = Color(0.0, 0.03, 0.12, 1)
+shader_parameter/color_body = Color(0.0, 0.12, 0.38, 1)
+shader_parameter/color_hot = Color(0.0, 0.2, 0.55, 1)
+shader_parameter/hot_energy = 1.0
+shader_parameter/hot_edge = 0.5
+shader_parameter/soft = 0.5
+shader_parameter/speed = 0.3
+shader_parameter/torn_start = 0.3
+shader_parameter/torn_end = 0.4
+shader_parameter/grain = Vector2(3, 3.4)
+shader_parameter/opacity = 0.65
+shader_parameter/seed = 4
 
 [sub_resource type="Resource" id="l4"]
 script = ExtResource("layer")
-name = &"red_motes"
-shape = 5
+name = &"mist"
 material = SubResource("m4")
-delay = 0.0
-life = 0.75
-size_start = 1.0
-size_end = 1.0
-count = 40
-seed_value = 5
+shape = 0
+delay = 0.62
+life = 0.76
+size_start = 5
+size_end = 6.5
+offset = Vector3(-0.6, -1, -0.6)
+fade_in = 0.3
+fade_out = 0.1
 
 [sub_resource type="ShaderMaterial" id="m5"]
-render_priority = -1
-shader = ExtResource("sprite")
-shader_parameter/kind = 0
-shader_parameter/billboard = true
-shader_parameter/color_a = Color(0.03, 0.08, 0.45, 1)
-shader_parameter/color_b = Color(0.03, 0.08, 0.45, 1)
-shader_parameter/intensity = 1.0
-shader_parameter/falloff = 1.4
-shader_parameter/view_push = 0.1
+render_priority = 2
+shader = ExtResource("flare")
+shader_parameter/color_core = Color(1, 0.93, 0.9, 1)
+shader_parameter/color_body = Color(1, 0.09, 0.16, 1)
+shader_parameter/color_edge = Color(0.5, 0.0, 0.06, 1)
+shader_parameter/glow = 0.6
+shader_parameter/glow_fall = 3.5
+shader_parameter/intensity = 0.6
+shader_parameter/cover = 0.15
+shader_parameter/view_push = 0.2
 
 [sub_resource type="Resource" id="l5"]
 script = ExtResource("layer")
-name = &"blue_dark"
-shape = 0
+name = &"red_wash"
 material = SubResource("m5")
-delay = 0.62
-life = 0.75
-size_start = 1.6
-size_end = 2.6
-fade_in = 0.25
-fade_out = 0.15
+shape = 0
+delay = 0.28
+life = 0.2
+size_start = 4
+size_end = 5
+fade_in = 0.1
+fade_out = 0.7
+flash = true
 
 [sub_resource type="ShaderMaterial" id="m6"]
-render_priority = 0
-shader = ExtResource("sprite")
-shader_parameter/kind = 0
-shader_parameter/billboard = true
-shader_parameter/color_a = Color(0.86, 0.96, 1, 1)
-shader_parameter/color_b = Color(0.12, 0.42, 1, 1)
-shader_parameter/intensity = 2.0
-shader_parameter/falloff = 2.2
+render_priority = 3
+shader = ExtResource("flare")
+shader_parameter/color_core = Color(1, 0.93, 0.9, 1)
+shader_parameter/color_body = Color(1, 0.09, 0.16, 1)
+shader_parameter/color_edge = Color(0.5, 0.0, 0.06, 1)
+shader_parameter/disc = 0.008
+shader_parameter/disc_soft = 0.02
+shader_parameter/glow = 0.5
+shader_parameter/glow_fall = 9
+shader_parameter/star = 0.9
+shader_parameter/star_thin = 120
+shader_parameter/star_fall = 2.6
+shader_parameter/star_wide = 1.3
+shader_parameter/roll_degrees = -8
+shader_parameter/intensity = 1.7
+shader_parameter/cover = 0.3
 shader_parameter/view_push = 0.2
 
 [sub_resource type="Resource" id="l6"]
 script = ExtResource("layer")
-name = &"blue_glow"
-shape = 0
+name = &"red_star"
 material = SubResource("m6")
-delay = 0.62
-life = 0.75
-size_start = 0.6
-size_end = 1.8
-fade_in = 0.2
-fade_out = 0.1
+shape = 0
+delay = 0.28
+life = 0.55
+size_start = 2.2
+size_end = 2.8
+fade_in = 0.12
+fade_out = 0.35
 
 [sub_resource type="ShaderMaterial" id="m7"]
 render_priority = 2
-shader = ExtResource("tex")
-shader_parameter/mode = 0
-shader_parameter/tex = ExtResource("t_Glow_336")
-shader_parameter/color_core = Color(1, 1, 1, 1)
-shader_parameter/color_body = Color(0.35, 0.85, 1, 1)
-shader_parameter/color_edge = Color(0.12, 0.42, 1, 1)
-shader_parameter/intensity = 2.8
-shader_parameter/cover = 0.5
-shader_parameter/roll_speed = -2.2
-shader_parameter/floor_fade = 0.0
+shader = ExtResource("ribbon")
+shader_parameter/color_core = Color(1, 0.93, 0.9, 1)
+shader_parameter/color_body = Color(1, 0.09, 0.16, 1)
+shader_parameter/color_edge = Color(0.5, 0.0, 0.06, 1)
+shader_parameter/kind = 1
+shader_parameter/width = 1.3
+shader_parameter/line = 0.007
+shader_parameter/glow = 0.03
+shader_parameter/jag = 0.55
+shader_parameter/bends = 3
+shader_parameter/jumps = 8
+shader_parameter/intensity = 2
+shader_parameter/cover = 0.3
+shader_parameter/reach_by = 0.15
+shader_parameter/leave_from = 0.75
 
 [sub_resource type="Resource" id="l7"]
 script = ExtResource("layer")
-name = &"blue_rays"
-shape = 0
+name = &"red_bolt_a"
 material = SubResource("m7")
-delay = 0.62
-life = 0.75
-size_start = 1.2
-size_end = 2.8
-fade_in = 0.2
-fade_out = 0.1
+shape = 0
+delay = 0.32
+life = 0.4
+size_start = 3.0307
+size_end = 3.0307
+offset = Vector3(0.8, -0.675, -1.875)
+rotation_degrees = Vector3(0, 54.583, -24.359)
+fade_in = 0
+fade_out = 0.2
 
 [sub_resource type="ShaderMaterial" id="m8"]
-render_priority = 3
-shader = ExtResource("tex")
-shader_parameter/mode = 0
-shader_parameter/tex = ExtResource("t_Glow_20_04")
-shader_parameter/color_core = Color(1, 1, 1, 1)
-shader_parameter/color_body = Color(0.35, 0.85, 1, 1)
-shader_parameter/color_edge = Color(0.12, 0.42, 1, 1)
-shader_parameter/intensity = 3.0
+render_priority = 2
+shader = ExtResource("ribbon")
+shader_parameter/color_core = Color(1, 0.93, 0.9, 1)
+shader_parameter/color_body = Color(1, 0.09, 0.16, 1)
+shader_parameter/color_edge = Color(0.5, 0.0, 0.06, 1)
+shader_parameter/kind = 1
+shader_parameter/width = 1.0
+shader_parameter/line = 0.006
+shader_parameter/glow = 0.03
+shader_parameter/jag = 0.55
+shader_parameter/bends = 3
+shader_parameter/jumps = 8
+shader_parameter/intensity = 2
 shader_parameter/cover = 0.3
-shader_parameter/floor_fade = 0.0
+shader_parameter/reach_by = 0.15
+shader_parameter/leave_from = 0.75
+shader_parameter/seed = 8
 
 [sub_resource type="Resource" id="l8"]
 script = ExtResource("layer")
-name = &"blue_flare"
-shape = 0
+name = &"red_bolt_b"
 material = SubResource("m8")
-delay = 0.65
-life = 0.75
-size_start = 1.6
-size_end = 4.0
-fade_in = 0.2
-fade_out = 0.1
+shape = 0
+delay = 0.36
+life = 0.36
+size_start = 2.492
+size_end = 2.492
+offset = Vector3(0.3, 0.7, -1.95)
+rotation_degrees = Vector3(0, 74.055, 28.786)
+fade_in = 0
+fade_out = 0.2
 
 [sub_resource type="ShaderMaterial" id="m9"]
-render_priority = 2
-shader = ExtResource("sprite")
-shader_parameter/kind = 3
-shader_parameter/billboard = true
-shader_parameter/color_a = Color(1, 1, 1, 1)
-shader_parameter/color_b = Color(0.12, 0.42, 1, 1)
-shader_parameter/intensity = 3.0
-shader_parameter/detail = 8.0
-shader_parameter/speed = 20
-shader_parameter/width = 0.06
-shader_parameter/view_push = 0.35
+render_priority = 1
+shader = ExtResource("flare")
+shader_parameter/color_core = Color(0.12, 0.72, 1, 1)
+shader_parameter/color_body = Color(0.02, 0.25, 0.8, 1)
+shader_parameter/color_edge = Color(0.0, 0.05, 0.4, 1)
+shader_parameter/glow = 0.5
+shader_parameter/glow_fall = 3.6
+shader_parameter/intensity = 0.9
+shader_parameter/cover = 0.15
 
 [sub_resource type="Resource" id="l9"]
 script = ExtResource("layer")
-name = &"blue_bolts"
-shape = 0
+name = &"blue_glow"
 material = SubResource("m9")
-delay = 0.62
-life = 0.8
-size_start = 2.0
-size_end = 3.0
-fade_in = 0.1
-fade_out = 0.15
+shape = 0
+delay = 0.64
+life = 0.74
+size_start = 3
+size_end = 6
+offset = Vector3(0, 0, -0.3)
+fade_in = 0.2
+fade_out = 0.1
 
 [sub_resource type="ShaderMaterial" id="m10"]
-render_priority = 1
-shader = ExtResource("sprite")
-shader_parameter/kind = 3
-shader_parameter/billboard = true
-shader_parameter/color_a = Color(0.86, 0.96, 1, 1)
-shader_parameter/color_b = Color(0.35, 0.85, 1, 1)
-shader_parameter/intensity = 2.4
-shader_parameter/detail = 8.0
-shader_parameter/speed = 13
-shader_parameter/width = 0.035
-shader_parameter/view_push = 0.35
+render_priority = 2
+shader = ExtResource("ribbon")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_body = Color(0.12, 0.72, 1, 1)
+shader_parameter/color_edge = Color(0.0, 0.16, 0.95, 1)
+shader_parameter/kind = 2
+shader_parameter/width = 0.42
+shader_parameter/intensity = 1.7
+shader_parameter/cover = 0.4
+shader_parameter/core = 0.3
+shader_parameter/grain = 0.8
+shader_parameter/speed = 2.5
+shader_parameter/reach_by = 0.2
+shader_parameter/leave_from = 1.0
+shader_parameter/near_soft = 0.5
 
 [sub_resource type="Resource" id="l10"]
 script = ExtResource("layer")
-name = &"blue_bolts2"
-shape = 0
+name = &"blue_cone"
 material = SubResource("m10")
-delay = 0.72
-life = 0.7
-size_start = 1.2
-size_end = 3.6
+shape = 0
+delay = 0.6
+life = 0.78
+size_start = 1.4201
+size_end = 1.4201
+offset = Vector3(0, 0.01, -0.59)
+rotation_degrees = Vector3(0, -90, 0.80693)
 fade_in = 0.1
-fade_out = 0.15
+fade_out = 0.05
 
 [sub_resource type="ShaderMaterial" id="m11"]
-render_priority = 0
-shader = ExtResource("streaks")
-shader_parameter/motion = 0
-shader_parameter/color_a = Color(1, 1, 1, 1)
-shader_parameter/color_b = Color(0.12, 0.42, 1, 1)
-shader_parameter/intensity = 3.0
-shader_parameter/radius_min = 0.8
-shader_parameter/radius_max = 2.0
-shader_parameter/end_radius = 0.05
-shader_parameter/height_min = -0.9
-shader_parameter/height_max = 0.9
-shader_parameter/turns = 0.5
-shader_parameter/pull_power = 1.8
-shader_parameter/stagger = 0.45
-shader_parameter/size_min = 0.012
-shader_parameter/size_max = 0.03
-shader_parameter/stretch = 3.0
-shader_parameter/max_length = 0.5
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 2
+shader_parameter/width = 0.95
+shader_parameter/near_soft = 0.75
+shader_parameter/color_core = Color(0.12, 0.72, 1, 1)
+shader_parameter/color_body = Color(0.02, 0.3, 0.95, 1)
+shader_parameter/color_edge = Color(0.0, 0.06, 0.45, 1)
+shader_parameter/intensity = 0.7
+shader_parameter/cover = 0.1
+shader_parameter/core = 0.02
+shader_parameter/grain = 1.0
+shader_parameter/speed = 2
+shader_parameter/reach_by = 0.25
+shader_parameter/leave_from = 1.0
 
 [sub_resource type="Resource" id="l11"]
 script = ExtResource("layer")
-name = &"blue_motes"
-shape = 5
+name = &"blue_haze"
 material = SubResource("m11")
-delay = 0.62
-life = 0.75
-size_start = 1.0
-size_end = 1.0
-count = 50
-seed_value = 9
+shape = 0
+delay = 0.6
+life = 0.78
+size_start = 2.4002
+size_end = 2.4002
+offset = Vector3(0, 0.035, -1)
+rotation_degrees = Vector3(0, -90, -0.71616)
+fade_in = 0.2
+fade_out = 0.05
 
 [sub_resource type="ShaderMaterial" id="m12"]
 render_priority = 3
-shader = ExtResource("tex")
-shader_parameter/mode = 0
-shader_parameter/tex = ExtResource("t_Glow_336")
+shader = ExtResource("flare")
 shader_parameter/color_core = Color(1, 1, 1, 1)
-shader_parameter/color_body = Color(0.35, 0.85, 1, 1)
-shader_parameter/color_edge = Color(0.12, 0.42, 1, 1)
-shader_parameter/intensity = 2.6
-shader_parameter/cover = 0.6
-shader_parameter/floor_fade = 0.0
+shader_parameter/color_body = Color(0.45, 0.4, 1, 1)
+shader_parameter/color_edge = Color(0.2, 0.05, 0.7, 1)
+shader_parameter/disc = 0.01
+shader_parameter/disc_soft = 0.03
+shader_parameter/glow = 0.55
+shader_parameter/glow_fall = 10
+shader_parameter/star = 0.85
+shader_parameter/star_thin = 120
+shader_parameter/star_fall = 2.8
+shader_parameter/star_wide = 1.2
+shader_parameter/roll_degrees = -8
+shader_parameter/intensity = 1.7
+shader_parameter/cover = 0.3
+shader_parameter/view_push = 0.2
 
 [sub_resource type="Resource" id="l12"]
 script = ExtResource("layer")
-name = &"muzzle"
-shape = 0
+name = &"blue_star"
 material = SubResource("m12")
-delay = 1.35
-life = 0.32
-size_start = 2.5
-size_end = 5.0
-fade_in = 0.05
-fade_out = 0.6
-flash = true
+shape = 0
+delay = 0.6
+life = 0.78
+size_start = 2.2
+size_end = 3.0
+fade_in = 0.15
+fade_out = 0.05
 
 [sub_resource type="ShaderMaterial" id="m13"]
-render_priority = 3
-shader = ExtResource("tex")
-shader_parameter/mode = 0
-shader_parameter/tex = ExtResource("t_Ring_15")
-shader_parameter/color_core = Color(0.86, 0.96, 1, 1)
-shader_parameter/color_body = Color(0.35, 0.85, 1, 1)
-shader_parameter/color_edge = Color(0.12, 0.42, 1, 1)
-shader_parameter/intensity = 1.1
-shader_parameter/cover = 0.25
-shader_parameter/floor_fade = 0.0
+render_priority = 2
+shader = ExtResource("ribbon")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_body = Color(0.12, 0.72, 1, 1)
+shader_parameter/color_edge = Color(0.0, 0.16, 0.95, 1)
+shader_parameter/kind = 1
+shader_parameter/width = 1.4
+shader_parameter/line = 0.007
+shader_parameter/glow = 0.035
+shader_parameter/jag = 0.55
+shader_parameter/bends = 3
+shader_parameter/jumps = 8
+shader_parameter/intensity = 2.2
+shader_parameter/cover = 0.3
+shader_parameter/reach_by = 0.12
+shader_parameter/leave_from = 0.9
+shader_parameter/seed = 3
 
 [sub_resource type="Resource" id="l13"]
 script = ExtResource("layer")
-name = &"muzzle_ring"
-shape = 0
+name = &"blue_bolt_a"
 material = SubResource("m13")
-delay = 1.37
-life = 0.35
-size_start = 0.5
-size_end = 3.6
-grow_power = 2.0
+shape = 0
+delay = 0.66
+life = 0.7
+size_start = 3.2334
+size_end = 3.2334
+offset = Vector3(0.85, -0.675, -1.975)
+rotation_degrees = Vector3(0, 55.244, -22.742)
+fade_in = 0
+fade_out = 0.1
+
+[sub_resource type="ShaderMaterial" id="m14"]
+render_priority = 2
+shader = ExtResource("ribbon")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_body = Color(0.12, 0.72, 1, 1)
+shader_parameter/color_edge = Color(0.0, 0.16, 0.95, 1)
+shader_parameter/kind = 1
+shader_parameter/width = 1.0
+shader_parameter/line = 0.006
+shader_parameter/glow = 0.03
+shader_parameter/jag = 0.6
+shader_parameter/bends = 3
+shader_parameter/jumps = 8
+shader_parameter/intensity = 2.2
+shader_parameter/cover = 0.3
+shader_parameter/reach_by = 0.2
+shader_parameter/leave_from = 0.7
+shader_parameter/seed = 5
+
+[sub_resource type="Resource" id="l14"]
+script = ExtResource("layer")
+name = &"blue_bolt_b"
+material = SubResource("m14")
+shape = 0
+delay = 0.72
+life = 0.3
+size_start = 2.2226
+size_end = 2.2226
+offset = Vector3(0.3, 0.75, -1.75)
+rotation_degrees = Vector3(0, 70.56, 35.796)
+fade_in = 0
+fade_out = 0.2
+
+[sub_resource type="ShaderMaterial" id="m15"]
+render_priority = 2
+shader = ExtResource("ribbon")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_body = Color(0.12, 0.72, 1, 1)
+shader_parameter/color_edge = Color(0.0, 0.16, 0.95, 1)
+shader_parameter/kind = 1
+shader_parameter/width = 1.0
+shader_parameter/line = 0.007
+shader_parameter/glow = 0.035
+shader_parameter/jag = 0.6
+shader_parameter/bends = 3
+shader_parameter/jumps = 8
+shader_parameter/intensity = 2.2
+shader_parameter/cover = 0.3
+shader_parameter/reach_by = 0.3
+shader_parameter/leave_from = 0.9
+shader_parameter/seed = 9
+shader_parameter/near_soft = 0.15
+
+[sub_resource type="Resource" id="l15"]
+script = ExtResource("layer")
+name = &"blue_bolt_c"
+material = SubResource("m15")
+shape = 0
+delay = 1.0
+life = 0.36
+size_start = 3.2315
+size_end = 3.2315
+offset = Vector3(1.3, -1.125, 0)
+rotation_degrees = Vector3(0, -90, 8.0047)
+fade_in = 0
+fade_out = 0.1
+
+[sub_resource type="ShaderMaterial" id="m16"]
+render_priority = 4
+shader = ExtResource("flare")
+shader_parameter/color_core = Color(0.06, 0.4, 0.95, 1)
+shader_parameter/color_body = Color(0.0, 0.14, 0.6, 1)
+shader_parameter/color_edge = Color(0.0, 0.02, 0.25, 1)
+shader_parameter/glow = 0.6
+shader_parameter/glow_fall = 2.4
+shader_parameter/rays = 0.4
+shader_parameter/ray_count = 30
+shader_parameter/ray_sharp = 4
+shader_parameter/ray_fall = 0.8
+shader_parameter/ray_drift = 5
+shader_parameter/intensity = 1.1
+shader_parameter/cover = 0.8
+shader_parameter/view_push = 0.5
+
+[sub_resource type="Resource" id="l16"]
+script = ExtResource("layer")
+name = &"muzzle_wash"
+material = SubResource("m16")
+shape = 0
+delay = 1.32
+life = 0.26
+size_start = 9
+size_end = 13
+fade_in = 0.12
+fade_out = 0.35
+flash = true
+
+[sub_resource type="ShaderMaterial" id="m17"]
+render_priority = 5
+shader = ExtResource("flare")
+shader_parameter/color_core = Color(2.2, 2.2, 2.2, 1)
+shader_parameter/color_body = Color(0.12, 0.72, 1, 1)
+shader_parameter/color_edge = Color(0.0, 0.16, 0.95, 1)
+shader_parameter/disc = 0.07
+shader_parameter/disc_soft = 0.1
+shader_parameter/glow = 0.55
+shader_parameter/glow_fall = 8
+shader_parameter/rays = 0.7
+shader_parameter/ray_count = 24
+shader_parameter/ray_sharp = 5
+shader_parameter/ray_fall = 2.4
+shader_parameter/ray_drift = 6
+shader_parameter/star = 1.0
+shader_parameter/star_thin = 36
+shader_parameter/star_fall = 1.6
+shader_parameter/star_wide = 2.2
+shader_parameter/roll_degrees = -8
+shader_parameter/intensity = 1.7
+shader_parameter/cover = 0.95
+shader_parameter/view_push = 0.6
+
+[sub_resource type="Resource" id="l17"]
+script = ExtResource("layer")
+name = &"muzzle"
+material = SubResource("m17")
+shape = 0
+delay = 1.32
+life = 0.26
+size_start = 3.4
+size_end = 4.6
+fade_in = 0.12
+fade_out = 0.35
+flash = true
+
+[sub_resource type="ShaderMaterial" id="m18"]
+render_priority = 4
+shader = ExtResource("ribbon")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_body = Color(0.12, 0.72, 1, 1)
+shader_parameter/color_edge = Color(0.0, 0.16, 0.95, 1)
+shader_parameter/kind = 0
+shader_parameter/width = 0.1
+shader_parameter/intensity = 1.7
+shader_parameter/cover = 0.5
+shader_parameter/core = 0.3
+shader_parameter/grain = 0.5
+shader_parameter/speed = 4
+shader_parameter/reach_by = 0.35
+shader_parameter/leave_from = 0.6
+shader_parameter/seed = 20
+
+[sub_resource type="Resource" id="l18"]
+script = ExtResource("layer")
+name = &"shot_line_0"
+material = SubResource("m18")
+shape = 0
+delay = 1.3
+life = 0.28
+size_start = 9.0
+size_end = 9.0
+offset = Vector3(0, 0.03, 1.5)
+rotation_degrees = Vector3(0, -90, 0)
 fade_in = 0.05
-fade_out = 0.6
+fade_out = 0.3
+
+[sub_resource type="ShaderMaterial" id="m19"]
+render_priority = 4
+shader = ExtResource("ribbon")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_body = Color(0.12, 0.72, 1, 1)
+shader_parameter/color_edge = Color(0.0, 0.16, 0.95, 1)
+shader_parameter/kind = 0
+shader_parameter/width = 0.05
+shader_parameter/intensity = 1.7
+shader_parameter/cover = 0.5
+shader_parameter/core = 0.3
+shader_parameter/grain = 0.5
+shader_parameter/speed = 4
+shader_parameter/reach_by = 0.35
+shader_parameter/leave_from = 0.6
+shader_parameter/seed = 21
+
+[sub_resource type="Resource" id="l19"]
+script = ExtResource("layer")
+name = &"shot_line_1"
+material = SubResource("m19")
+shape = 0
+delay = 1.32
+life = 0.28
+size_start = 9.0
+size_end = 9.0
+offset = Vector3(0.1, 0.32, 1.5)
+rotation_degrees = Vector3(0, -90, 0)
+fade_in = 0.05
+fade_out = 0.3
+
+[sub_resource type="ShaderMaterial" id="m20"]
+render_priority = 4
+shader = ExtResource("ribbon")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_body = Color(0.12, 0.72, 1, 1)
+shader_parameter/color_edge = Color(0.0, 0.16, 0.95, 1)
+shader_parameter/kind = 0
+shader_parameter/width = 0.06
+shader_parameter/intensity = 1.7
+shader_parameter/cover = 0.5
+shader_parameter/core = 0.3
+shader_parameter/grain = 0.5
+shader_parameter/speed = 4
+shader_parameter/reach_by = 0.35
+shader_parameter/leave_from = 0.6
+shader_parameter/seed = 22
+
+[sub_resource type="Resource" id="l20"]
+script = ExtResource("layer")
+name = &"shot_line_2"
+material = SubResource("m20")
+shape = 0
+delay = 1.34
+life = 0.28
+size_start = 9.0
+size_end = 9.0
+offset = Vector3(-0.2, -0.3, 1.5)
+rotation_degrees = Vector3(0, -90, 0)
+fade_in = 0.05
+fade_out = 0.3
+
+[sub_resource type="ShaderMaterial" id="m21"]
+render_priority = 4
+shader = ExtResource("ribbon")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_body = Color(0.12, 0.72, 1, 1)
+shader_parameter/color_edge = Color(0.0, 0.16, 0.95, 1)
+shader_parameter/kind = 0
+shader_parameter/width = 0.04
+shader_parameter/intensity = 1.7
+shader_parameter/cover = 0.5
+shader_parameter/core = 0.3
+shader_parameter/grain = 0.5
+shader_parameter/speed = 4
+shader_parameter/reach_by = 0.35
+shader_parameter/leave_from = 0.6
+shader_parameter/seed = 23
+
+[sub_resource type="Resource" id="l21"]
+script = ExtResource("layer")
+name = &"shot_line_3"
+material = SubResource("m21")
+shape = 0
+delay = 1.36
+life = 0.28
+size_start = 9.0
+size_end = 9.0
+offset = Vector3(0.3, -0.62, 1.5)
+rotation_degrees = Vector3(0, -90, 0)
+fade_in = 0.05
+fade_out = 0.3
+
+[sub_resource type="ShaderMaterial" id="m22"]
+render_priority = 4
+shader = ExtResource("ribbon")
+shader_parameter/color_core = Color(1, 1, 1, 1)
+shader_parameter/color_body = Color(0.12, 0.72, 1, 1)
+shader_parameter/color_edge = Color(0.0, 0.16, 0.95, 1)
+shader_parameter/kind = 0
+shader_parameter/width = 0.05
+shader_parameter/intensity = 1.7
+shader_parameter/cover = 0.5
+shader_parameter/core = 0.3
+shader_parameter/grain = 0.5
+shader_parameter/speed = 4
+shader_parameter/reach_by = 0.35
+shader_parameter/leave_from = 0.6
+shader_parameter/seed = 24
+
+[sub_resource type="Resource" id="l22"]
+script = ExtResource("layer")
+name = &"shot_line_4"
+material = SubResource("m22")
+shape = 0
+delay = 1.3800000000000001
+life = 0.28
+size_start = 9.0
+size_end = 9.0
+offset = Vector3(-0.4, 0.62, 1.5)
+rotation_degrees = Vector3(0, -90, 0)
+fade_in = 0.05
+fade_out = 0.3
 
 [resource]
 script = ExtResource("look")
-layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13")])
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22")])
+flash_min_gap = 0.34

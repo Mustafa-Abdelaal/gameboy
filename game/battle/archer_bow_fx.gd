@@ -137,7 +137,7 @@ func _place() -> void:
 	if _arrow != null:
 		_arrow.visible = _t < look.release_at
 		var along := Basis(side, _aim, side.cross(_aim))
-		_arrow.global_transform = Transform3D(along * Basis.from_scale(Vector3.ONE * look.arrow_scale), nock_at - _aim * look.arrow_back)
+		_arrow.global_transform = Transform3D(along * Basis.from_scale(Vector3(look.arrow_thickness, 1.0, look.arrow_thickness) * look.arrow_scale), nock_at - _aim * look.arrow_back)
 
 
 ## Pulls the string `drawn` of the way to the hand `reach` metres behind the grip and bends the limbs with it.
