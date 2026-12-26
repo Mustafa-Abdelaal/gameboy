@@ -7,7 +7,7 @@
 |---|---|---|---|
 | implementer | Madara: Japanese voice in all four moves; buttons back sooner after the ultimate; first damage number on the first meteor | helper-1 | (started 04:30) |
 | implementer | Mash: hand on the shield's grip, mark on her hair, stiff skirt, shield bubbles; picture of the look switcher | helper-2 | (started 03:16) |
-| implementer | voices at battle start, turn start, weakness break, victory (the plan's `G51`) | helper-3 | (started 03:35) |
+| implementer | Alice in Japanese; battle-moment lines for Alice, Gintoki and Mash; second-phase music for the boss | helper-3 | (started 04:36) |
 | implementer-hard | Kanshou and Bakuya as one shared weapon; Archer's sword field as a set two ultimates can open | helper-4 | (started 03:52) |
 
 ## Done
@@ -22,6 +22,7 @@
 - Madara's heavy "Ashen Warden: Four Blades": the four-armed ember warrior rises and strikes four times, the last blade three times as hard. Filmed and looked at. Left: Madara is tiny beside the 14 m warrior, a smoke puff lingers. All his moves have proper names now.
 - Shirou stands in the game in his school uniform: right size, painted folds, a mouth line, faces that blink, shout, wince and smile. He borrows Mydei's moves until his own are built, and isn't in runs yet.
 - Madara's ultimate "Tengai Shinsei" (two meteors, 8 s) and his splash screen. Filmed and looked at. Left: the buttons come back 1.5 s late, black smoke lingers. Next helper takes both.
+- Six heroes speak at battle start, turn start (about a third of turns), ultimate ready, weakness break, healed, revived and victory, never two at once (`G51`; settings in `content/presentation/voice_rules.tres`). Nobody has listened yet.
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
