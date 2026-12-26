@@ -41,9 +41,9 @@ COLOUR: gold and violet dawn, orange ring of fire, cold blue-white blades
 S | -336>-276 | cut | FACE@160 | still | 0 | middle | not seen | his eyes are shut, he speaks; then they open and look straight at the enemies
 S | -276>-198 | cut | SET:wide | travel, stand=24 | 0 | middle | middle | from behind him: a ring of fire runs outward over the ground, a white glare, and the plain full of swords stands there under turning gears
 S | -198>-150 | cut | SET:hero | travel | 0 | middle | not seen | from low in front: he stands among the swords, both arms go out, and blue lines draw the twin blades in his hands
-S | -150>-90 | cut | LOW_BEHIND@41 | still, follow | 0 | left | middle | low behind him: he runs between the swords straight at the enemies
+S | -150>-90 | cut | LOW_BEHIND@30 | still, follow, size=0.37 | 0 | left | middle | low behind him: he runs between the swords straight at the enemies
 S | -90>-48 | cut | T_HALF@30 | still | 0 | not seen | middle | the enemy raises its guard, too late
-S | -48>54 | cut | T_WIDE@60 | still | 0 | left | right | slow: his last step, both blades over his head; the blow; light flies out behind the enemies
+S | -48>54 | cut | T_WIDE@60 | still | 0 | middle | right | slow: his last step, both blades over his head; the blow; light flies out behind the enemies
 S | 54>108 | cut | FACE@150 | still | 0 | middle | not seen | he breathes hard, jaw set; behind him the dawn burns away
 S | 108>132 | runs on | game idle | - | 0 | left | right | the normal view
 A | -336>-276 | ready | none | none | upright | none | planted | ease | stands with feet apart, both arms hang at his sides, hands empty |
@@ -72,10 +72,11 @@ G | -150 | 0.0 | 11.5 | 0.0 | 0.0
 G | -76 | 9.0 | 11.5 | 0.0 | 0.0
 G | -36 |9.8 | 11.5 | 0.0 | 0.0
 G | -6 | 9.8 | 11.5 | 0.0 | 0.0
-G | 0 | 10.5 | 11.5 | 0.0 | 0.0
-G | 18 | 10.5 | 13.6 | 1.6 | 0.0
-G | 36 | 10.5 | 14.8 | 0.0 | 0.0
-G | 50 | 10.5 | 15.2 | 0.0 | 0.0
+G | 0 | 10.9 | 11.5 | 0.0 | 0.0
+G | 7 | 10.9 | 13.0 | 1.2 | 0.0
+G | 18 | 10.9 | 13.6 | 1.6 | 0.0
+G | 36 | 10.9 | 14.8 | 0.0 | 0.0
+G | 50 | 10.9 | 15.2 | 0.0 | 0.0
 G | 54 | 0.0 | 15.2 | 0.0 | 0.0
 G | 96 | 0.0 | 15.2 | 0.0 | 0.0
 G | 132 | 0.0 | 11.5 | 0.0 | 0.0
