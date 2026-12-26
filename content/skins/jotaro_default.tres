@@ -5,6 +5,8 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/jotaro_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/jotaro_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/companions/star_platinum.tres" id="stand"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_heavy.tres" id="tl_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_basic.tres" id="tl_basic"]
 
 [resource]
 script = ExtResource("script")
@@ -13,16 +15,16 @@ display_name = "Jotaro (Default)"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle_Calm"
-anim_attack = &"imported/Shared_mydei_basic"
+anim_attack = &"custom/Jotaro_Basic_StarPlatinum"
 anim_hit = &"imported/Shared_mydei_light_hit"
 anim_defeat = &"imported/Shared_mydei_defeat"
 toon_preset = ExtResource("style_toon")
 skirt_physics = ExtResource("cloth")
 companion = ExtResource("stand")
 move_anims = {
-&"jotaro_basic": [&"imported/Shared_mydei_basic"],
+&"jotaro_basic": [&"custom/Jotaro_Basic_StarPlatinum"],
 &"jotaro_light": [&"imported/Shared_mydei_light"],
-&"jotaro_heavy": [&"imported/Shared_mydei_heavy"],
+&"jotaro_heavy": [&"custom/Jotaro_Heavy_OraUppercut"],
 &"jotaro_ultimate": [&"imported/Shared_mydei_ultimate"]
 }
 moments = {
@@ -31,4 +33,12 @@ moments = {
 &"stagger_loop": &"imported/Shared_mydei_stagger_loop",
 &"stagger_recover": &"imported/Shared_mydei_stagger_recover",
 &"victory": &"imported/Shared_mydei_victory"
+}
+timelines = {
+&"jotaro_heavy": ExtResource("tl_heavy"),
+&"jotaro_basic": ExtResource("tl_basic")
+}
+move_hit_sounds = {
+&"jotaro_heavy": &"hit_heavy",
+&"jotaro_basic": &"hit_heavy"
 }
