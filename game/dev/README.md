@@ -13,7 +13,7 @@ Tools that run inside Godot and are not part of the game.
 - `trace_bench.tscn`: a hero draws the traced weapons of the skin and breaks them, moment by moment on one sheet.
   `tools/screenshot.sh <folder>/last.png res://game/dev/trace_bench.tscn 100000 --out=<folder> --hero=shirou --side=front`.
 - `companion_bench.tscn`: heroes who fight through a second model, in a real battle: a creature that comes for one move
-  (`--plan=creature`). The stand-in models are `companions/` and `props/` here, so no hero of the game has them.
+  (`--plan=creature`), a companion that stays (`--plan=companion`: two moves, hurt, defeat, revival). The stand-in models are `companions/` and `props/` here, so no hero of the game has them.
   `tools/screenshot.sh <folder>/last.png res://game/dev/companion_bench.tscn 100000 --out=<folder> --plan=creature`.
 - `set_bench.tscn`: a set of a `set` cue in the arena with its hero standing in it, from the set's own cameras; prints the draw calls.
   `tools/screenshot.sh <folder>/last.png res://game/dev/set_bench.tscn 100000 --out=<folder> --set=unlimited_blade_works --hero=archer --moments=open_0.4_horizon,idle_1.0_wide`.

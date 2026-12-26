@@ -17,6 +17,7 @@ var _time_factor := 1.0  # this fighter's own clock: 1 normal, below 1 slowed, 0
 var _cloth_sim: SpringBoneSimulator3D  # the coat/skirt springs, or null
 var _cloth_time := 0.0  # this fighter's own clock for the wind sway, advanced by tick()
 var _skeleton: Skeleton3D  # the model's skeleton (first one), driven by hand with the clip
+var _companion: CompanionView  # the skin's second model, or null
 var _aura: AuraFx  # the fire the skin carries, null = none
 var _move_tweens: Array[Tween] = []
 var _material: StandardMaterial3D
@@ -177,6 +178,9 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 			_body.scale = Vector3.ONE * _anchor_mult
 		_pick_area.scale = Vector3.ONE * _anchor_mult
 		_ring.scale = Vector3.ONE * _anchor_mult
+	if skin != null and skin.companion != null and config.companions != null:
+		_companion = CompanionView.create(self, skin.companion, config.companions)
+		add_child(_companion)  # last: whoever looks for a skeleton in here finds the hero's first
 
 
 func _setup_model(model: Node3D) -> void:
@@ -1077,6 +1081,8 @@ func end_stagger() -> void:
 ## `hit_info` is AnimationResolver.event_context() of the damage event (empty = no map lookup context).
 ## `tier` is the hit's FeedbackLibrary.Tier (picks the skin's light or heavy hit moment); `blow_dir` as in hit_clip().
 func play_hit(hit_info: Dictionary = {}, tier: int = FeedbackLibrary.Tier.LIGHT, blow_dir := Vector3.ZERO) -> void:
+	if _companion != null:
+		_companion.hurt()
 	if _motion != null:
 		_motion.hit()
 	if _face != null:
@@ -1200,6 +1206,8 @@ func tick(dt: float) -> void:
 		return  # the frame the count runs out is still held
 	_advance_path(dt)
 	var step := dt * _time_factor
+	if _companion != null and step > 0.0:
+		_companion.tick(step)
 	if step <= 0.0 or _anim == null:
 		_update_face_shadow()
 		return
@@ -1386,7 +1394,7 @@ func _apply_reaction() -> void:
 		tumble = Transform3D(over, middle - over * middle)
 	if _path_turn != 0.0:
 		form *= Basis(Vector3.UP, _path_turn)
-	_reaction.transform = Transform3D(Basis.IDENTITY, _knock + _shake_offset + _path_local()) * tumble * Transform3D(form, Vector3.ZERO)
+	_reaction.transform = Transform3D(Basis.IDENTITY, _knock + _shake_offset + path_offset_local()) * tumble * Transform3D(form, Vector3.ZERO)
 
 
 ## Drops any reaction at once (a teleport or a new battle position).
@@ -1498,7 +1506,7 @@ func _forget_motion() -> void:
 func _set_path_offset(offset: Vector3) -> void:
 	_path_offset = offset
 	_apply_reaction()
-	var local := _path_local()
+	var local := path_offset_local()
 	var shadow := _blob_shadow()
 	for part: Node3D in [_ring, shadow, _floor_mark]:  # they go along, but stay on the floor
 		if part != null:
@@ -1508,8 +1516,13 @@ func _set_path_offset(offset: Vector3) -> void:
 		shadow.scale = Vector3.ONE * lerpf(1.0, limits.shadow_smallest, clampf(offset.y / limits.shadow_shrink_height, 0.0, 1.0))
 
 
+## The skin's second model at this fighter's side, or null.
+func companion() -> CompanionView:
+	return _companion
+
+
 ## The path's offset in this view's own space.
-func _path_local() -> Vector3:
+func path_offset_local() -> Vector3:
 	return global_transform.basis.inverse() * _path_offset if not _path_offset.is_zero_approx() else Vector3.ZERO
 
 
@@ -1986,6 +1999,8 @@ func play_defeat(hit_info: Dictionary = {}) -> Tween:
 	_release_look()
 	if _aura != null:
 		_aura.stop()
+	if _companion != null:
+		_companion.leave()
 	if _face != null:
 		_face.on_moment(&"defeat")
 	set_ring(Color.TRANSPARENT)
@@ -2072,6 +2087,8 @@ func restore_body() -> void:
 			mat.albedo_color.a = 1.0  # tune-ok
 	_body.show()
 	_pick_area.input_ray_pickable = true
+	if _companion != null:
+		_companion.come_back()
 	if _motion != null:
 		_motion.reset()
 	if _anim != null:

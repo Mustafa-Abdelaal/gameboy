@@ -25,6 +25,8 @@ func _ready() -> void:
 		_args[parts[0]] = parts[1] if parts.size() > 1 else "1"
 	_draw(false)
 	RunSetup.rehearse_hero = StringName(_args.get("hero", "archer"))
+	if _args.get("plan", "creature") != "creature":  # in memory only: no hero of the game has it
+		Content.registry.character(RunSetup.rehearse_hero).default_skin.companion = load(_args.get("look", LOOK))
 	_battle = (load(BATTLE) as PackedScene).instantiate()
 	add_child(_battle)
 	_run()
@@ -37,6 +39,18 @@ func _run() -> void:
 			_battle._cues.prop_dir = PROPS
 			await _film(_move_with([_cue(&"prop", &"stand_in_creature", ["-50 appear beside_hero 1 clip Ani_Skill02_Ready",
 					"-30 fly straight 1 clip Ani_MazeAttack01", "-14 hover front_of_target 1 clip Ani_Skill02 hit 40", "24>40 fade front_of_target 1"])]))
+		"companion":
+			var hero: Combatant = _battle.sim.party[0]
+			await _wait(1 + 1)  # the player's turn: is it out of the way of the markers?
+			for kind in [MoveData.Kind.BASIC, MoveData.Kind.HEAVY]:
+				await _film(_battle.sim.perform(hero.move_of_kind(kind), _battle.sim.enemies[0]))
+				await _wait(1)
+			_battle.views[hero.key].play_hit()
+			await _wait(1 + 1)
+			_battle.views[hero.key].play_defeat()
+			await _wait(COLUMNS + 1)
+			_battle.views[hero.key].restore_body()
+			await _wait(COLUMNS)
 	_sheet()
 	print("companion_bench: RESULT ok")
 	get_tree().quit()
@@ -73,6 +87,11 @@ func _film(events: Array[BattleEvent]) -> void:
 		over.append(true)
 	play.call()
 	while over.is_empty():
+		await _picture()
+
+
+func _wait(pictures: int) -> void:
+	for i in pictures:
 		await _picture()
 
 

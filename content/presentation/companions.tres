@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CompanionConfig" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/companion_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+clip_blend = 0.2
+clear_distance = 0.45
+camera_distance = 1.2
+clear_again = 1.4
+veil_seconds = 0.2
