@@ -192,7 +192,7 @@ class InBuild(unittest.TestCase):
         calls = []
 
         def watch(job):
-            calls.append(job.rows["A"][7][-1])
+            calls.append([a[-1] for a in job.rows["A"]])
             if len(calls) == 1:
                 raise bm.Again("watch", self.change())
         code, said = self.run_with(watch)
@@ -205,8 +205,8 @@ class InBuild(unittest.TestCase):
         again = self.fresh()                    # the next `build` of the same form still plays it
         with contextlib.redirect_stdout(io.StringIO()):
             again.do_form()
-        self.assertEqual(again.rows["A"][7][-1], calls[1])
-        self.assertEqual(move.load_form(self.cid, self.form)[1]["A"][7][-1], calls[1])
+        self.assertEqual([a[-1] for a in again.rows["A"]], calls[1])
+        self.assertEqual([a[-1] for a in move.load_form(self.cid, self.form)[1]["A"]], calls[1])
 
     def test_no_record_changes_nothing(self):
         text = check_form.forms(self.form)[0]
