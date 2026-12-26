@@ -73,3 +73,11 @@ repeat_timelines = {
 repeat_move_anims = {
 &"alice_heavy": [&"custom/Alice_Heavy_BigBomb"]
 }
+moment_voice_sounds = {
+&"battle_start": &"alice_vo_battle_start",
+&"turn_start": &"alice_vo_turn_start",
+&"ultimate_ready": &"alice_vo_ultimate_ready",
+&"weakness_break": &"alice_vo_weakness_break",
+&"healed": &"alice_vo_healed",
+&"battle_won": &"alice_vo_battle_won"
+}

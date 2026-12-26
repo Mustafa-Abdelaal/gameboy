@@ -56,6 +56,7 @@ enemy_turn_delay = 0.2
 after_action_pause = 0.25
 toast_duration = 1.8
 boss_music_key = &"boss_loop"
+boss_phase_music_key = &"boss_loop_phase2"
 boss_arrival_sound = &"boss_arrive"
 boss_bar_slide_delay = 1.1
 boss_bar_slide_time = 0.5

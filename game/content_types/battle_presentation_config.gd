@@ -121,6 +121,7 @@ extends Resource
 ## camera rig's `boss_move` runs. Sound keys of content/audio/audio.tres; an empty name = none.
 @export var boss_music_key: StringName  # replaces the battle music until the battle restarts or is left
 @export var boss_arrival_sound: StringName
+@export var boss_phase_music_key: StringName  # takes over from boss_music_key when the boss enters a later phase
 ## Seconds before the boss bar starts sliding in, how long the slide takes, and from how many pixels above.
 @export var boss_bar_slide_delay: float
 @export var boss_bar_slide_time: float
