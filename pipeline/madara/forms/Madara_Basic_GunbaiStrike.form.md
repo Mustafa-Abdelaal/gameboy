@@ -31,7 +31,7 @@ E | -46>-26  | notice  | finds him beside it, weight goes back
 E | -26>0    | brace   | guard comes up, leans away from the fan
 E | 0>16     | skid    | the fan takes it across the chest and pushes it back on both feet
 E | 16>36    | recover | straightens, back in its place
-C | 0 | blade | chest | hit | 0.00 | L2 | - | a brief white flash and a flat white-blue line across the chest | hit_heavy_body, heavy wood on the body
+C | 0 | blade | chest | hit | 0.00 | L2 | - | a brief white flash and a flat white-blue line across the chest | hit_heavy_body, heavy wood on the body, no swing sound
 G | -126 | 0.0  | 11.5 | 0.0 | 0.0
 G | -92  | 0.0  | 11.5 | 0.0 | 0.0
 G | -88  | 9.5  | 11.5 | 0.0 | 0.0

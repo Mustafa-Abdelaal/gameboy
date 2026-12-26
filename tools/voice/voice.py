@@ -43,6 +43,8 @@ def read_lines(path):
         else:
             out[lane][name] = rest
     v = out["V"]
+    if v.get("language", ["English"])[0] not in ("English", "Japanese"):
+        faults.append("V | language is English or Japanese")
     for k in ("speaker", "skin", "real", "colour", "loud"):
         if k not in v:
             faults.append("no row V | %s" % k)
@@ -128,21 +130,21 @@ def real_piece(way, text):
 
 def plan_takes(h, model, only, takes, first=1):
     """The jobs of say.py: every way of saying a line, over the mood's clips, the liveliest settings mixed."""
-    jobs = []
+    jobs, language = [], h.rows["V"].get("language", ["English"])[0]
     for f, (_key, mood, text, _secs, say) in h.files(only).items():
         clips = h.rows["R"][mood][0].split()
         ways = [w.strip() for w in say.split(" / ")]
         for w in [w for w in ways if w.startswith("real:") and " + " not in w]:
             clip, want = real_piece(w, text)
             wav, words = real_clip(h, clip)
-            jobs.append(dict(file=wav, take="%s.real_%s" % (f, clip), text=words, want=want, group=f, model="real"))
+            jobs.append(dict(file=wav, take="%s.real_%s" % (f, clip), text=words, want=want, group=f, model="real", language=language))
         ways = [w for w in ways if not w.startswith("real:") or " + " in w]
         for n in range(first - 1, takes if ways else 0):
             way, clip = ways[n % len(ways)], clips[(n // len(ways)) % len(clips)]
             wav, words = real_clip(h, clip)
             name = "%s.%s_%d" % (f, model, n + 1)
             job = dict(file=os.path.join(h.takes, name + ".wav"), take=name, line=text, ref=wav, ref_text=words, ref_clip=clip,
-                       seed=100 + n, lively=(0.5, 0.7, 0.9)[n % 3], group=f, model=model)
+                       seed=100 + n, lively=(0.5, 0.7, 0.9)[n % 3], group=f, model=model, language=language)
             if " + " in way:
                 laugh, way = way.split(" + ")
                 laugh = real_piece(laugh, "")
@@ -349,6 +351,12 @@ def wire_face(h, text):
         print("NOTE: %s has no face set in face_expressions.tres, so no mouth" % h.v("skin"))
         return text
     if "\nmouth = " in m.group(0):
+        return text
+    lib = re.search(r'^library = ExtResource\("([^"]+)"\)', m.group(0), re.M)
+    path = lib and re.search(r'^\[ext_resource [^\]]*path="res://([^"]+)" id="%s"\]' % lib.group(1), text, re.M)
+    full = path and os.path.join(REPO, path.group(1))
+    if full and os.path.exists(full) and b"Mouth_A01" not in open(full, "rb").read():
+        print("NOTE: %s's face has no mouth shape (posed by bones), so no mouth" % h.v("skin"))
         return text
     ext = ""
     if "face_mouth.gd" not in text:

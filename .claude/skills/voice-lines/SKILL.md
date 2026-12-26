@@ -20,6 +20,17 @@ Do the steps in order. `<hero>` is the id, such as `alice`. Never play a sound o
 - Tools missing? `tools/voice/setup.sh "$VOICE_HOME" measure qwen` (a long download, run it in the background).
 - `free -m`: 5000 MB available or wait. Never a voice model and Godot at the same time.
 
+## Voices are Japanese (owner, 2026-12-26)
+
+- Every hero speaks Japanese, with English subtitles that translate what is really said. Add `V | language | Japanese` to
+  lines.md and keep the clips in `$VOICE_HOME/<hero>_jp/` (`V | real | <hero>_jp`). Gintoki's lines.md is the example.
+- A real line that fits a move beats a made one: `real:<clip>[words]`. If the word cut fails, cut by seconds
+  (`real:<clip>[0.0-2.0s]`) and `pick` the take by hand, since a seconds cut does not pass the words check.
+- Finding clips: `uvx yt-dlp "ytsearch10:<character in Japanese> ボイス集" --flat-playlist`. Prefer rips of a game's voice
+  gallery (dead silent between lines). Some videos mix in other characters. No ffmpeg here: decode with PyAV.
+- The owner's Star Rail install also has the Japanese voice pack (`.../AudioPackage/Windows/Japanese`).
+- A face posed by bones (Gintoki) has no mouth shape, so `wire` gives it no mouth.
+
 ## 1. Write the list
 
 Copy `pipeline/alice/voice/lines.md` to `pipeline/<hero>/voice/lines.md` and change the rows. The file explains each row.

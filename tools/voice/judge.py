@@ -29,7 +29,37 @@ def load(path):
     return librosa.load(path, sr=RATE, mono=True)[0].astype(np.float32)
 
 
-def words(text):
+def kana(text):
+    """Japanese as a list of sounds: kanji and katakana become hiragana, so the same words written two ways still match.
+    Marks, long-vowel strokes and small っ are left out."""
+    import pykakasi
+    global _kakasi
+    _kakasi = _kakasi or pykakasi.kakasi()
+    said = "".join(p["hira"] for p in _kakasi.convert(text))
+    return re.findall(r"[\u3041-\u3096a-z0-9]", said.lower().replace("っ", "").replace("ぁ", "あ").replace("ぇ", "え").replace("ぉ", "お"))
+
+
+_kakasi = None
+
+
+def kana_of_words(said):
+    """The sounds of all the heard words together, and which word each sound came from. A recogniser cuts Japanese into
+    pieces of words, and a kanji read on its own reads differently, so the whole sentence is read at once."""
+    owner = [i for i, w in enumerate(said) for _ in w]
+    kana("")
+    flat, at, here = [], [], 0
+    for part in _kakasi.convert("".join(said)):
+        sounds = kana(part["orig"]) if part["orig"].isascii() else kana(part["hira"])
+        for n, k in enumerate(sounds):
+            flat.append(k)
+            at.append(owner[min(here + n * len(part["orig"]) // len(sounds), len(owner) - 1)])
+        here += len(part["orig"])
+    return flat, at
+
+
+def words(text, language="English"):
+    if language == "Japanese":
+        return kana(text)
     found = re.findall(r"[a-z']+", text.lower().replace("’", "'"))
     out = []
     for w in found:
@@ -92,13 +122,13 @@ def pauses(x, keep=0.14):
     return sum(max((m.end() - m.start()) * 0.005 - keep, 0) for m in runs)
 
 
-def hear(ears, x):
+def hear(ears, x, language="English"):
     padded = np.concatenate([np.zeros(RATE // 2, np.float32), x / max(np.abs(x).max(), 1e-6) * 0.7, np.zeros(RATE, np.float32)])
-    segs = list(ears.transcribe(padded, language="en", beam_size=5, condition_on_previous_text=False, word_timestamps=True)[0])
+    segs = list(ears.transcribe(padded, language="ja" if language == "Japanese" else "en", beam_size=5, condition_on_previous_text=False, word_timestamps=True)[0])
     return padded, segs, [[w.word.strip(), round(w.start - 0.5, 2), round(w.end - 0.5, 2)] for s in segs for w in s.words]
 
 
-def cut_out(ears, path, want, out):
+def cut_out(ears, path, want, out, language="English"):
     """The wanted words out of a longer sentence, cut where the voice is quietest between two words. None if they are not in it.
     `0.0-0.62s` instead of words cuts by the clock: a speech recogniser writes down no laughs."""
     clock = re.fullmatch(r"([\d.]+)-([\d.]+)s", want)
@@ -107,13 +137,16 @@ def cut_out(ears, path, want, out):
         sf.write(out, y.mean(axis=1)[int(float(clock[1]) * sr):int(float(clock[2]) * sr)], sr, subtype="FLOAT")
         return out
     x = load(path)
-    _, _, said = hear(ears, x)
+    _, _, said = hear(ears, x, language)
     flat, at = [], []
-    for i, w in enumerate(said):
-        for k in words(w[0]):
-            flat.append(k)
-            at.append(i)
-    want = words(want)
+    if language == "Japanese":
+        flat, at = kana_of_words([w[0] for w in said])
+    else:
+        for i, w in enumerate(said):
+            for k in words(w[0]):
+                flat.append(k)
+                at.append(i)
+    want = words(want, language)
     hit = next((i for i in range(len(flat) - len(want) + 1) if flat[i:i + len(want)] == want), None)
     if hit is None:
         return None
@@ -134,7 +167,7 @@ def cut_out(ears, path, want, out):
 
 def join(ears, job, now, out):
     """A piece of a real clip (a laugh, which no model does as well as she does) in front of a spoken take."""
-    laugh = cut_out(ears, job["before"]["file"], job["before"]["want"], out)
+    laugh = cut_out(ears, job["before"]["file"], job["before"]["want"], out, job.get("language", "English"))
     if laugh is None:
         return None
     y, sr = sf.read(now, always_2d=True)
@@ -170,8 +203,9 @@ def main():
     out = []
     for job in json.load(open(a.jobs, encoding="utf-8")):
         row, piece = dict(job, whole=job["file"]), os.path.join(os.path.dirname(os.path.abspath(a.out)), job["take"] + ".cut.wav")
+        lang = job.get("language", "English")
         if job.get("want") or job.get("before"):
-            cut = cut_out(ears, job["file"], job["want"], piece) if job.get("want") else job["file"]
+            cut = cut_out(ears, job["file"], job["want"], piece, lang) if job.get("want") else job["file"]
             if cut and job.get("before"):
                 cut = join(ears, job, cut, piece[:-4] + ".joined.wav")
             if cut is None:
@@ -191,12 +225,12 @@ def main():
         yard = like.yardstick(len(x) / RATE)
         row["like_pct"] = int(round(100 * np.searchsorted(yard, row["like"]) / max(len(yard), 1)))
         row["real_median"] = round(float(np.median(yard)), 3)
-        padded, segs, row["words"] = hear(ears, x)
-        row["heard"] = " ".join(s.text.strip() for s in segs)
+        padded, segs, row["words"] = hear(ears, x, lang)
+        row["heard"] = ("" if lang == "Japanese" else " ").join(s.text.strip() for s in segs)
         row["sure"] = round(float(np.exp(np.mean([s.avg_logprob for s in segs]))), 2) if segs else 0.0
-        row["words_ok"] = words(row["heard"]) == words(row["text"])
+        row["words_ok"] = words(row["heard"], lang) == words(row["text"], lang)
         if job.get("before"):       # the laugh in front is often not written down, or in its own way
-            now, heard = words(job.get("want") or job["text"]), words(row["heard"])
+            now, heard = words(job.get("want") or job["text"], lang), words(row["heard"], lang)
             row["words_ok"] = heard[-len(now):] == now and len(heard) <= len(now) + 2
         row["peak"] = round(float(np.abs(raw).max()), 3)
         row["clipped"] = int((np.abs(raw) >= 0.999).sum())

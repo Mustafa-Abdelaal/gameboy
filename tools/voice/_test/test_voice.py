@@ -34,6 +34,12 @@ class Lines(unittest.TestCase):
     def test_alices_list_is_clean(self):
         self.assertEqual(listed(self.text)[1], [])
 
+    def test_the_language_row_reaches_every_take(self):
+        rows, faults = listed(self.text + "\nV | language | Japanese\n")
+        self.assertEqual(faults, [])
+        self.assertIn("V | language is English or Japanese", listed(self.text + "\nV | language | Elvish\n")[1])
+        self.assertEqual(rows["V"]["language"], ["Japanese"])
+
     def test_a_line_with_an_unknown_sound_or_mood_is_a_fault(self):
         faults = "\n".join(listed(self.text + "\nL | alice_x | alice_vo_nothing | sleepy | Yawn. | 0.2-1 | Yawn.\n")[1])
         self.assertIn("no K row for alice_vo_nothing", faults)
@@ -85,7 +91,7 @@ class Wire(unittest.TestCase):
         _, skin = self.twice("content/skins/alice_default.tres", lambda t: voice.wire_skin(self.h, t))
         self.assertEqual(skin.count("hurt_sound = "), 1)
         _, face = self.twice("content/presentation/face_expressions.tres", lambda t: voice.wire_face(self.h, t))
-        self.assertEqual(face.count("\nmouth = "), 1)
+        self.assertEqual(face.count('mouth = SubResource("Mouth_alice")'), 1)
         self.assertLess(face.index('id="Mouth_alice"'), face.index('id="Resource_alice"'))
 
 
