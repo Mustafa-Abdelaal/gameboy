@@ -20,8 +20,8 @@ var _hero: CharacterData
 var _rows: Array[PackedStringArray] = []
 var _details: Details
 var _name := Label.new()
-var _class := Label.new()
-var _elements := HBoxContainer.new()
+var _class := HBoxContainer.new()
+var _class_line := ""
 var _tags := HFlowContainer.new()
 var _stat_values: Array[Label] = []
 var _moves := VBoxContainer.new()
@@ -39,12 +39,9 @@ func _init() -> void:
 	_name.add_theme_font_size_override("font_size", _config.heading_font_size)
 	_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	box.add_child(_name)
-	_style_caption(_class)
+	_class.add_theme_constant_override("separation", _config.row_gap)
 	box.add_child(_class)
-	box.add_child(_elements)
 	box.add_child(_tags)
-	for part: Control in [_class, _elements, _tags]:
-		part.visible = false
 	var stats := HBoxContainer.new()
 	stats.add_theme_constant_override("separation", _config.row_gap)
 	box.add_child(stats)
@@ -124,6 +121,7 @@ func show_hero(who: CharacterData) -> void:
 	_details_button.disabled = who == null
 	if _details != null:
 		_details.show_hero(who)
+	_show_attributes(who)
 	if who == null:
 		return
 	for slot: Array in SLOTS:
@@ -132,36 +130,6 @@ func show_hero(who: CharacterData) -> void:
 			_add_row(slot[0], move.display_name, cost_text(move))
 		elif slot[2]:  # tune-ok
 			_add_row(slot[0], locked_text(who), "")
-
-
-## Class, combat type, element pictures and tags. Empty ones take no space.
-func set_attributes(hero_class: String, combat_type: String, elements: Array[Texture2D], tags: PackedStringArray) -> void:
-	var parts := PackedStringArray()
-	for part in [hero_class, combat_type]:
-		if not part.is_empty():
-			parts.append(part)
-	_class.text = " · ".join(parts)
-	_class.visible = not parts.is_empty()
-	for row: Control in [_elements, _tags]:
-		for child in row.get_children():
-			row.remove_child(child)
-			child.queue_free()
-	for icon in elements:
-		var picture := TextureRect.new()
-		picture.texture = icon
-		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		picture.custom_minimum_size = Vector2.ONE * _config.element_side
-		_elements.add_child(picture)
-	_elements.visible = not elements.is_empty()
-	for tag in tags:
-		var pill := PanelContainer.new()
-		pill.add_theme_stylebox_override("panel", _config.panel_box(_config.panel_border, _config.panel_border_width))
-		var text := Label.new()
-		text.text = tag
-		_style_caption(text)
-		pill.add_child(text)
-		_tags.add_child(pill)
-	_tags.visible = not tags.is_empty()
 
 
 ## Opens the full text. It keeps the focus until Escape or Tab, then gives it back.
@@ -175,6 +143,49 @@ func open_details() -> void:
 		_details = null
 		details_closed.emit())
 	details_opened.emit()
+
+
+## Class and combat type on one line, the tags as small pills. Empty ones take no space.
+func _show_attributes(who: CharacterData) -> void:
+	for row: Control in [_class, _tags]:
+		for child in row.get_children():
+			row.remove_child(child)
+			child.queue_free()
+	var icons := AttributeIcons.get_icons()
+	var names := PackedStringArray()
+	var ids: Array[StringName] = []
+	if who != null:
+		ids.assign([who.combat_class, who.combat_type].filter(func(id: StringName) -> bool: return id != &""))
+	for id in ids:
+		_class.add_child(AttributeBadge.make(id, _config.element_side))
+		var text := Label.new()
+		text.text = icons.name_of(id)
+		_style_caption(text)
+		_class.add_child(text)
+		names.append(text.text)
+	_class_line = " · ".join(names)
+	_class.visible = not ids.is_empty()
+	var tags: Array[StringName] = []
+	if who != null:
+		tags = who.tags
+	var tag_names: Dictionary = Content.registry.balance().tags
+	for tag in tags:
+		var pill := PanelContainer.new()
+		var box := _config.panel_box(_config.panel_border, _config.panel_border_width)
+		box.content_margin_top = 0
+		box.content_margin_bottom = 0
+		pill.add_theme_stylebox_override("panel", box)
+		var text := Label.new()
+		text.text = tag_names.get(tag, String(tag).capitalize())
+		_style_caption(text)
+		pill.add_child(text)
+		_tags.add_child(pill)
+	_tags.visible = not tags.is_empty()
+
+
+## The class and combat type as written ("Shielder · Physical").
+func class_line() -> String:
+	return _class_line
 
 
 func _add_row(slot: String, move_name: String, cost: String) -> void:

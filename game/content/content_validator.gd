@@ -82,6 +82,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_hub_presentation(res, problems)
 		elif res is ResultScreenConfig:
 			_check_result_screen(res, problems)
+		elif res is AttributeIcons:
+			problems.append_array(res.validate())
 		elif res is TeamSelectConfig:
 			_check_team_select(res, problems)
 		elif res is AudioMap:
@@ -1263,14 +1265,14 @@ static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray)
 			"heading_font_size", "body_font_size", "caption_font_size", "stat_box_height", "kind_width",
 			"details_scroll_step", "button_height", "place_size", "small_place_side", "place_portrait",
 			"small_place_portrait", "place_mark_font_size", "place_pop_scale", "place_pop_time", "target_pulse_time",
-			"start_flash", "start_flash_time", "subtitle_width"]:
+			"start_flash", "start_flash_time", "subtitle_width", "view_element_side", "chip_size", "chip_icon_side"]:
 		var value: Variant = p.get(field)
 		var smallest: float = minf(value.x, value.y) if value is Vector2 else float(value)
 		if smallest <= 0.0:
 			problems.append("%s: %s must be above 0" % [_label(p), field])
 	for field in ["panel_border_width", "corner_radius", "padding", "row_gap", "tile_gap", "grid_padding",
 			"focus_gap", "shake_distance", "shake_time", "model_rest_time", "model_fade_time", "pop_stagger",
-			"pop_total", "subtitle_bottom"]:
+			"pop_total", "subtitle_bottom", "chip_gap"]:
 		if float(p.get(field)) < 0.0:
 			problems.append("%s: %s must not be negative" % [_label(p), field])
 	if p.blocked_opacity <= 0.0 or p.blocked_opacity > 1.0:

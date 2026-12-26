@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://game/ui/hero_view.gd" id="view"]
 [ext_resource type="Script" path="res://game/ui/hero_info.gd" id="info"]
 [ext_resource type="Script" path="res://game/ui/key_hints.gd" id="hints"]
+[ext_resource type="Script" path="res://game/ui/filter_chips.gd" id="chips"]
 [ext_resource type="FontVariation" path="res://content/ui/hud_font.tres" id="font"]
 
 [node name="TeamSelect" type="Control"]
@@ -78,6 +79,40 @@ theme_override_font_sizes/font_size = 20
 tooltip_text = "Which battle this is. Press to switch."
 text = "Battle: Golden"
 
+[node name="FilterChips" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -1368.0
+offset_top = 14.0
+offset_right = -328.0
+offset_bottom = 62.0
+grow_horizontal = 0
+mouse_filter = 2
+alignment = 2
+script = ExtResource("chips")
+
+[node name="FilterName" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -1368.0
+offset_top = 71.0
+offset_right = -328.0
+offset_bottom = 101.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.62, 0.65, 0.76, 1)
+horizontal_alignment = 2
+
 [node name="Roster" type="ScrollContainer" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
@@ -101,9 +136,9 @@ anchor_top = 0.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 780.0
-offset_top = 96.0
+offset_top = 228.0
 offset_right = -552.0
-offset_bottom = -232.0
+offset_bottom = -172.0
 script = ExtResource("view")
 
 [node name="SubtitleArea" type="Control" parent="."]
@@ -113,11 +148,11 @@ anchors_preset = -1
 anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.0
 offset_left = 780.0
 offset_top = 96.0
 offset_right = -552.0
-offset_bottom = -232.0
+offset_bottom = 228.0
 mouse_filter = 2
 
 [node name="Info" type="PanelContainer" parent="."]

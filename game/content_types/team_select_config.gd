@@ -37,7 +37,13 @@ static var _cached: TeamSelectConfig
 @export var shake_distance: float = 0.0
 @export var shake_time: float = 0.0
 
+@export_group("Filter chips")
+@export var chip_size: Vector2
+@export var chip_gap: int = 0
+@export var chip_icon_side: float = 0.0
+
 @export_group("Hero view")
+@export var view_element_side: float = 0.0
 @export var view_size: Vector2
 ## Seconds the highlight must rest before the model is built.
 @export var model_rest_time: float = 0.0
