@@ -206,6 +206,9 @@ func _ready() -> void:
 	_change_squad_button.pressed.connect(_on_change_squad_pressed)
 	_pause_menu.resume_requested.connect(_close_pause)
 	_pause_menu.give_up_requested.connect(_give_up)
+	_pause_menu.restart_requested.connect(func() -> void:
+		_close_pause()
+		restart())
 	if autoplay_actions < 0:
 		autoplay_actions = _autoplay_from_args()
 	_rehearse_id = RunSetup.rehearse_hero
@@ -527,6 +530,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not _take_back():
 			_open_pause()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_pause") and not _end_screen.visible:
+		_open_pause()
+		get_viewport().set_input_as_handled()
 	elif _choosing and _is_right_click(event) and not _end_screen.visible:
 		if _take_back():
 			_sfx(&"ui_back")
@@ -806,7 +812,7 @@ func _hotkey_pressed(event: InputEvent) -> bool:
 
 ## Adds the battle's own input actions at runtime (project.godot is not touched): the keys come
 ## from the hotkey labels in the HUD config, the gamepad buttons are fixed.
-func _register_inputs() -> void:
+static func _register_inputs() -> void:
 	var hud := Content.registry.presentation().hud
 	var pad := [JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_LEFT_SHOULDER]
 	for i in hud.action_hotkeys.size():
@@ -822,7 +828,7 @@ func _register_inputs() -> void:
 
 ## A digit also answers to the same key on the numpad. Called once per key, so an action with several
 ## keys gets them all.
-func _add_action(action: String, key_name: String, pad_button: int) -> void:
+static func _add_action(action: String, key_name: String, pad_button: int) -> void:
 	if not InputMap.has_action(action):
 		InputMap.add_action(action)
 	var codes: Array[Key] = [OS.find_keycode_from_string(key_name)]
@@ -2916,6 +2922,8 @@ func _open_pause() -> void:
 func _close_pause() -> void:
 	_pause_menu.visible = false
 	get_tree().paused = false
+	if _replace_prompt != null:  # keys and gamepad go back to its buttons
+		(_replace_prompt.find_children("*", "Button", true, false)[0] as Button).grab_focus()
 
 
 ## Pause menu, Give up: ends the run now and shows the end screen with the result so far.
@@ -3007,6 +3015,7 @@ func _show_rewards() -> void:
 		button.pressed.connect(_pick_card.bind(card))
 		_cards_box.add_child(button)
 	_reward_screen.visible = true
+	(_cards_box.get_child(_cards_box.get_child_count() - cards.size()) as Button).grab_focus()
 	if _autoplaying:
 		_autopick(cards[0], _generation)
 
@@ -3096,6 +3105,7 @@ func _set_fast(on: bool) -> void:
 
 
 func _on_change_squad_pressed() -> void:
+	RunSetup.picked_squad = true  # the same battle, golden or endless, with the new squad
 	get_tree().change_scene_to_file(TEAM_SELECT_SCENE)
 
 

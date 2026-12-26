@@ -1,4 +1,4 @@
-"""Builds Madara's first-form Susanoo: a bare blue giant from the waist up, two faces, four arms, four flame blades.
+"""Builds Madara's first-form Susanoo: a bare blue giant from the waist up, two faces, four arms.
 
     BLENDER_BIN=<blender 5.3> tools/blender/run_blender.sh assets/props/madara_susanoo/make_susanoo.py [-- --render]
 
@@ -13,7 +13,8 @@ left is +X, the floor is z = 0 (its waist). "Human" numbers below are those of t
 
 What the vertices carry for the shaders:
   UV   = place in the rest pose, x and height        UV2 = place in the rest pose, depth, and "birth" (when `build` shows it)
-  COLOR (lines) r = across the line, g = strength    COLOR (torn edges) r = along, g = from the root to the tip
+  COLOR (lines) r = across the line, g = strength
+The blades and the torn flames are flat sheets that make_susanoo_props.gd hangs on the arms; their shaders draw them.
 """
 import math
 import os
@@ -129,7 +130,7 @@ def heroic(points):
     p = p * (1 - blend[:, None]) + out * blend[:, None]
     # chest: a wedge
     z = p[:, 2]
-    wide = 0.92 + 0.42 * step(1.00, 1.27, z) - 0.30 * step(1.36, 1.43, z)
+    wide = 1.12 + 0.22 * step(1.02, 1.27, z) - 0.30 * step(1.36, 1.43, z)
     torso = np.stack([p[:, 0] * wide, p[:, 1] * (1.12 + 0.26 * step(1.0, 1.25, z) - 0.2 * step(1.37, 1.43, z)), z], axis=1)
     moved = p + np.array([WIDEN, 0, 0])
     a = np.maximum(arm, step(0.13, 0.20, p[:, 0]) * step(1.22, 1.30, z))[:, None]
@@ -696,7 +697,7 @@ ARM_LINES = [
 FACE = [
     ([(1.00, 1.70), (0.93, 1.20), (0.78, 0.72), (0.52, 0.30), (0.26, 0.05)], 1.0),               # edge of the mask
     ([(0.12, 1.64), (0.10, 1.40), (0.10, 1.12), (0.13, 0.94), (0.0, 0.86)], 0.9),  # long nose
-    ([(0.0, 0.560), (0.22, 0.555), (0.42, 0.530), (0.56, 0.440)], 1.0),                          # a plain grim mouth
+    ([(0.0, 0.505), (0.20, 0.515), (0.40, 0.560), (0.56, 0.650)], 1.0),                          # a slight grin
     ([(0.0, 0.350), (0.16, 0.355), (0.28, 0.380)], 0.7),
     ([(0.0, 1.76), (0.09, 1.74), (0.17, 1.66)], 0.9),                                            # brow over the nose
     ([(0.52, 1.24), (0.55, 1.00), (0.50, 0.82)], 0.6),
@@ -918,12 +919,12 @@ def curve_flat(points, step_size):
 
 def eye_shape(r, grow=1.0):
     """The outline of an eye: x and height in head numbers, slanting down to the nose."""
-    x = 0.285 * math.cos(r) * grow
-    z = 0.145 * math.sin(r) * (1.0 + 0.35 * math.sin(r)) * grow
+    x = 0.235 * math.cos(r) * grow
+    z = 0.115 * math.sin(r) * (1.0 + 0.35 * math.sin(r)) * grow
     return 0.43 + x, 1.54 + z + 0.30 * x
 
 
-# ------------------------------------------------------------------ eyes, ribs, torn edges, blade
+# ------------------------------------------------------------------ eyes, ribs, sparks
 
 
 def make_eyes(surface):
@@ -1000,102 +1001,17 @@ def make_ribs(surface):
             x = wide * math.sin(r) * (1.0 + 0.10 * math.cos(r))
             y = spine_y - deep * (1.0 + math.cos(r))
             # from the spine it climbs a little, then droops to the front
-            zz = z - 2.15 * (1 - back) ** 0.85
+            zz = z - 1.20 * (1 - back) ** 0.62
             # never out through the skin
             centre = Vector((0, 0.1, zz))
             out = Vector((x, y, zz)) - centre
             room = surface.cast(centre, out.normalized()) if out.length > 0.01 else None
             if room is not None:
-                out *= min(1.0, max(0.2, (room - centre).length - 0.42) / out.length)
+                out *= min(1.0, max(0.2, (room - centre).length - 0.46) / out.length)
             path.append(centre + out)
-        p, f = tube(path, [0.26] * 48, 12, True)
+        p, f = tube(path, [0.29] * 48, 12, True)
         add(p, f, [0.08 + 0.035 * i + 0.14 * (abs(v.y - spine_y) / (2 * deep)) for v in p])
     return np.array(points), faces, np.array(birth)
-
-
-def make_torn(surface, joints):
-    """Strips that stand off the skin; the shader tears their outer edge into flames."""
-    points, faces, colors, weights, births_, rests = [], [], [], [], [], []
-    ROWS = 7
-
-    def strip(path, outs, length, seed):
-        base = len(points)
-        n = len(path)
-        run = 0.0
-        for i, (p, out) in enumerate(zip(path, outs)):
-            if i:
-                run += (p - path[i - 1]).length
-            w, b = surface.weigh(p)
-            t = i / (n - 1)
-            tall = length * (0.30 + 0.70 * math.sin(math.pi * min(1.0, max(0.0, t))) ** 0.6)
-            for k in range(ROWS):
-                v = k / (ROWS - 1)
-                q = p + out * (tall * v - 0.16)
-                points.append(q)
-                colors.append((min(run / 12.0, 1.0), v, seed))
-                weights.append(w)
-                births_.append(b + 0.02)
-                rests.append(q)
-        for i in range(n - 1):
-            for k in range(ROWS - 1):
-                a = base + i * ROWS + k
-                faces.append((a, a + 1, a + ROWS + 1, a + ROWS))
-
-    def along(line, centre_of, lift):
-        path, outs = [], []
-        for p in curve(line, 0.2):
-            at, normal = surface.snap(p)
-            path.append(at)
-            c = centre_of(at)
-            out = (at - c).normalized() if c is not None else normal
-            outs.append((out + lift).normalized())
-        return path, outs
-
-    for arm in ARMS:
-        j = joints[arm]
-        a, b, c = j["UpperArm"], j["ForeArm"], j["Hand"]
-        side = -1 if arm[-1] == "R" else 1
-        d = (c - b).normalized()
-        u = d.cross(Vector((0, -1, 0))).normalized()
-        w = d.cross(u).normalized()
-
-        def on_axis(p, s=b, e=c):
-            t = max(0.0, min(1.0, (p - s).dot(e - s) / (e - s).length_squared))
-            return s.lerp(e, t)
-        # sleeves of flame along the forearm, on every side, leaning up the arm
-        for k, (angle, tall, start, stop) in enumerate(((10, 1.9, -0.02, 1.0), (100, 1.3, 0.10, 0.96), (190, 1.75, 0.0, 1.0), (280, 1.5, 0.05, 1.0))):
-            r = math.radians(angle)
-            out = u * math.cos(r) + w * math.sin(r)
-            line = [b.lerp(c, start + (stop - start) * i / 6) + out * 0.8 for i in range(7)]
-            strip(*along(line, on_axis, d * 0.75), tall, random.random())
-        # upper arm: two short ones
-        d2 = (b - a).normalized()
-        out = (Vector((side, 0, 0.6)) - d2 * d2.dot(Vector((side, 0, 0.6)))).normalized()
-        for turn, tall in ((0, 0.85), (75, 0.6)):
-            o = Quaternion(d2, math.radians(turn)) @ out
-            line = [a.lerp(b, 0.02 + 0.80 * i / 5) + o * 0.9 for i in range(6)]
-            strip(*along(line, lambda p: on_axis(p, a, b), -d2 * 0.5), tall, random.random())
-    for side in (1, -1):
-        # shoulders
-        line = [Vector((side * x, y, 7.2)) for x, y in ((2.2, 0.3), (2.8, 0.25), (3.4, 0.2), (3.9, 0.2))]
-        path = []
-        for p in line:
-            at = surface.cast(p, Vector((0, 0, -1)))
-            path.append(at if at is not None else p)
-        strip(*along(path, lambda p: None, Vector((side * 0.4, 0, 0.7))), 0.6, random.random())
-        # the waist frays out at the ground
-        for y, tall in ((-0.7, 1.0), (0.0, 1.35), (0.8, 1.0)):
-            line = [Vector((side * 3.0, y, z)) for z in (-0.4, 0.3, 1.0, 1.7, 2.4)]
-            path = []
-            for p in line:
-                at = surface.cast(p + Vector((side * 3, 0, 0)), Vector((-side, 0, 0)))
-                path.append(at if at is not None and abs(at.x) < 3 else surface.snap(p)[0])
-            strip(*along(path, lambda p: Vector((0, p.y, p.z)), Vector((0, 0, 0.5))), tall, random.random())
-    # the little curl on the crown of the head
-    line = [CHIN + Vector((0.0, y, 5)) for y in (-0.95, -0.7, -0.45, -0.2)]
-    path = [surface.cast(p, Vector((0, 0, -1))) for p in line]
-    strip(*along(path, lambda p: None, Vector((0, -0.1, 0.4))), 0.75, random.random())
-    return np.array(points), faces, np.array(colors), np.array(weights), np.array(births_), np.array(rests)
 
 
 def make_motes(points, weights, count=700):
@@ -1105,56 +1021,6 @@ def make_motes(points, weights, count=700):
     p = np.repeat(points[pick], 4, axis=0)
     c = np.array([(a, b, own) for own in np.random.random(count) for a, b in corners])
     return p, [tuple(range(i * 4, i * 4 + 4)) for i in range(count)], c, np.repeat(weights[pick], 4, axis=0)
-
-
-BLADE_LONG = 7.6
-
-
-def make_blade():
-    """One tall curved flame. The hilt is at zero, +Z along it, the curve swings to -Y (its cutting side)."""
-    points, faces, colors = [], [], []
-    N, M = 44, 9
-    for i in range(N + 1):
-        t = i / N
-        z = -1.7 + (BLADE_LONG + 1.7) * t
-        bend = -1.65 * t ** 2.1 + 0.55 * math.sin(math.pi * min(t * 1.2, 1.0))
-        if t < 0.24:
-            wide = 0.21 + 0.03 * math.sin(t / 0.24 * math.pi)       # the grip
-        else:
-            s = (t - 0.24) / 0.76
-            wide = 0.21 + 0.80 * math.sin(math.pi * s ** 0.72) ** 0.9 * (1 - 0.35 * s) if s < 1 else 0.0
-            wide = max(wide, 0.0) * (1 - s ** 9)
-        slope = (-1.65 * 2.1 * max(t, 1e-3) ** 1.1) / BLADE_LONG
-        side = Vector((0, 1, -slope)).normalized()
-        thick = min(0.17, wide * 0.42 + 0.01)
-        for k in range(2 * M):
-            r = k / (2 * M) * math.tau
-            v = math.cos(r)
-            points.append(Vector((math.sin(r) * thick * (1 - v * v * 0.5), bend, z)) + side * v * max(wide, 0.004))
-            colors.append(((v + 1) / 2, t, 0))
-    for i in range(N):
-        for k in range(2 * M):
-            a, b = i * 2 * M + k, i * 2 * M + (k + 1) % (2 * M)
-            faces.append((a, a + 2 * M, b + 2 * M, b))
-    faces.append(tuple(range(2 * M)))
-    faces.append(tuple((N * 2 * M + k) for k in range(2 * M))[::-1])
-    # the burst round the fist: one flat round sheet (COLOR.b = 1); the shader turns it to the camera and tears its rim
-    base = len(points)
-    centre = Vector((0, 0.16, 0.75))
-    points.append(centre)
-    colors.append((0.0, 0.15, 1))
-    for ring in range(1, 5):
-        for k in range(28):
-            r = k / 28 * math.tau
-            points.append(centre + Vector((0, math.cos(r), math.sin(r))) * 2.1 * ring / 4)
-            colors.append((ring / 4, 0.15, 1))
-    for k in range(28):
-        n = (k + 1) % 28
-        faces.append((base, base + 1 + k, base + 1 + n))
-        for ring in range(3):
-            a = base + 1 + ring * 28
-            faces.append((a + k, a + 28 + k, a + 28 + n, a + n))
-    return np.array(points), faces, np.array(colors)
 
 
 # ------------------------------------------------------------------ poses
@@ -1212,23 +1078,39 @@ def reset(rig):
     bpy.context.view_layer.update()
 
 
-def pose_ready(rig):
-    """Four blades raised at the enemy (-Y)."""
+def hold_blades(rig, table, nod):
+    """A pose with four fists: for each arm the directions of upper arm, forearm and blade, and where the blade's tip bends to."""
     reset(rig)
-    rig.pose.bones["Head"].rotation_quaternion = Quaternion((1, 0, 0), math.radians(7))
-    table = {
-        # upper arm, forearm, blade (left side; the right one is mirrored and changed a little)
-        "FrontL": ((0.86, -0.42, -0.30), (0.42, -0.88, 0.10), (0.12, -0.55, 0.82)),
-        "FrontR": ((-0.90, -0.30, -0.22), (-0.30, -0.80, 0.46), (0.10, -0.42, 0.90)),
-        "BackL": ((0.86, 0.10, 0.46), (0.38, -0.22, 0.90), (0.42, -0.60, 0.68)),
-        "BackR": ((-0.88, 0.12, 0.40), (-0.46, -0.10, 0.88), (-0.52, -0.52, 0.68)),
-    }
-    for arm, (upper, fore, blade) in table.items():
-        rig.pose.bones[arm + "_Shoulder"].rotation_quaternion = Quaternion((1, 0, 0), 0)
+    rig.pose.bones["Head"].rotation_quaternion = Quaternion((1, 0, 0), math.radians(nod))
+    for arm, (upper, fore, blade, bend) in table.items():
         aim(rig, arm + "_UpperArm", upper)
         aim(rig, arm + "_ForeArm", fore)
         curl(rig, arm, (1, 1, 1, 1), (35, 45, 40))
         grip(rig, arm, blade)
+        # the blade bone moves no skin, so it may turn in the fist: its Z is the side the curve swings to
+        y = Vector(blade).normalized()
+        z = (Vector(bend) - y * y.dot(Vector(bend))).normalized()
+        turn_bone(rig, arm + "_Blade", Matrix((y.cross(z), y, z)).transposed())
+
+
+def pose_ready(rig):
+    """The first reference picture, with four blades: the front pair hangs low and wide, the back pair is up."""
+    hold_blades(rig, {
+        "FrontL": ((0.82, -0.32, -0.46), (0.56, -0.62, -0.55), (0.36, -0.16, 0.92), (-1, 0, 0)),
+        "FrontR": ((-0.84, -0.28, -0.42), (-0.50, -0.70, -0.50), (-0.42, -0.24, 0.88), (1, 0, 0)),
+        "BackL": ((0.80, 0.12, 0.58), (0.20, -0.14, 0.97), (0.62, -0.20, 0.76), (-1, 0, 0)),
+        "BackR": ((-0.84, 0.14, 0.52), (-0.34, -0.10, 0.93), (-0.70, -0.16, 0.70), (1, 0, 0)),
+    }, 7)
+
+
+def pose_raise(rig):
+    """All four blades up before they fall: the front pair crosses over the head, the back pair stands beside it."""
+    hold_blades(rig, {
+        "FrontL": ((0.50, -0.62, 0.60), (-0.50, -0.40, 0.77), (-0.90, -0.04, 0.44), (0.3, 0, 1)),
+        "FrontR": ((-0.50, -0.62, 0.60), (0.50, -0.40, 0.77), (0.90, -0.18, 0.42), (-0.3, 0, 1)),
+        "BackL": ((0.88, 0.10, 0.44), (0.58, -0.10, 0.81), (0.80, 0.0, 0.60), (-0.6, 0, 0.8)),
+        "BackR": ((-0.88, 0.10, 0.44), (-0.58, -0.10, 0.81), (-0.80, 0.0, 0.60), (0.6, 0, 0.8)),
+    }, 4)
 
 
 def pose_sign(rig):
@@ -1242,8 +1124,8 @@ def pose_sign(rig):
     curl(rig, "FrontR", (0.0, 0.0, 1.0, 1.0), (30, 40, 40))
     curl(rig, "FrontL", (0.0, 0.62, 0.62, 0.62), (25, 35, 30))
     for arm, side in (("BackL", 1), ("BackR", -1)):
-        aim(rig, arm + "_UpperArm", (side * 0.95, 0.25, -0.35))
-        aim(rig, arm + "_ForeArm", (side * 0.15, 0.95, -0.10))
+        aim(rig, arm + "_UpperArm", (side * 0.93, 0.05, -0.42))
+        aim(rig, arm + "_ForeArm", (side * -0.30, -0.93, 0.05))
         curl(rig, arm, (0.8, 0.8, 0.8, 0.8))
 
 
@@ -1254,11 +1136,11 @@ def key_all(rig, frame):
 
 
 def make_clips(rig):
-    """hover: the ready pose, breathing for four seconds. sign: the hand signs, held."""
+    """hover: the ready pose, breathing for four seconds. sign: the hand signs. raise: all four blades up."""
     scene = bpy.context.scene
     scene.render.fps = 30
     rig.animation_data_create()
-    for name, pose, length, sway in (("hover", pose_ready, 120, 1.0), ("sign", pose_sign, 120, 0.6)):
+    for name, pose, length, sway in (("hover", pose_ready, 120, 1.0), ("sign", pose_sign, 120, 0.6), ("raise", pose_raise, 120, 0.5)):
         action = bpy.data.actions.new(name)
         rig.animation_data.action = action
         pose(rig)
@@ -1317,14 +1199,8 @@ def clay(rig, objects, joints):
     camera = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     scene.collection.objects.link(camera)
     scene.camera = camera
-    for name in ("Outline", "Halo", "Blade", "Torn", "Motes"):
-        objects[name].hide_render = name != "Torn"
-    fists = []
-    for arm in ARMS:
-        blade = objects["Blade"].copy()
-        blade.hide_render = False
-        scene.collection.objects.link(blade)
-        fists.append((arm, blade))
+    for name in ("Outline", "Halo", "Motes"):
+        objects[name].hide_render = True
 
     def shot(name, at, yaw, size, w=900, h=900, pitch=0.0):
         d = Vector((math.sin(yaw) * math.cos(pitch), -math.cos(yaw) * math.cos(pitch), math.sin(pitch)))
@@ -1337,27 +1213,20 @@ def clay(rig, objects, joints):
         bpy.ops.render.render(write_still=True)
     rig.animation_data.action = None
     reset(rig)
-    for _, blade in fists:
-        blade.hide_render = True
-    objects["Torn"].hide_render = True
     shot("c_rest_front", (0, 0, 5.6), 0, 14)
     shot("c_rest_back", (0, 0, 5.6), math.pi, 14)
     shot("c_head_front", (0, 0, 9.0), 0.45, 6.4)
     shot("c_head_side", (0, 0, 9.0), math.pi / 2, 6.4)
     pose_ready(rig)
-    for arm, blade in fists:
-        blade.hide_render = False
-        blade.matrix_world = rig.pose.bones[arm + "_Blade"].matrix @ Matrix.Rotation(-math.pi / 2, 4, "X")
-    objects["Torn"].hide_render = False
     shot("c_ready_front", (0, 0, 7), 0.35, 20)
     shot("c_ready_back", (0, 0, 7), math.pi + 0.5, 20)
     shot("c_fist", tuple(rig.pose.bones["FrontR_Hand"].matrix.translation), -0.5, 5)
     shot("c_armpit", (3.6, 0.6, 5.2), math.pi - 0.4, 7)
     pose_sign(rig)
-    for _, blade in fists:
-        blade.hide_render = True
     shot("c_sign_front", (0, 0, 6.2), 0, 14)
     shot("c_sign_hand", tuple(rig.pose.bones["FrontL_Hand"].matrix.translation + Vector((0, 0, 0.8))), 0, 5)
+    pose_raise(rig)
+    shot("c_raise_front", (0, 0, 7), 0.35, 20)
     reset(rig)
 
 
@@ -1420,14 +1289,10 @@ def main():
     w[:, names.index("Chest")] = step(3.0, 4.4, h)
     w[:, names.index("Spine")] = 1 - w[:, names.index("Hips")] - w[:, names.index("Chest")]
     objects["Ribs"] = make_object("Ribs", p, f, names, w, p, b, None, rig)
-    p, f, c, w, b, r = make_torn(surface, joints)
-    objects["Torn"] = make_object("Torn", p, f, names, four_best(w), r, b, c, rig)
     p, f, c, w = make_motes(*layers["Body"][0::2][:2])
     objects["Motes"] = make_object("Motes", p, f, names, w, p, np.zeros(len(p)), c, rig)
-    p, f, c = make_blade()
-    objects["Blade"] = make_object("Blade", p, f, names, None, p, 0.90 + 0.10 * c[:, 1], c, rig)
     for name, ob in objects.items():
-        print("TRIANGLES", name, sum(len(q.vertices) - 2 for q in ob.data.polygons) * (4 if name == "Blade" else 1))
+        print("TRIANGLES", name, sum(len(q.vertices) - 2 for q in ob.data.polygons))
 
     make_clips(rig)
     if "--render" in sys.argv:

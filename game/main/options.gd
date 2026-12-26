@@ -1,5 +1,5 @@
 extends Control
-## Options overlay (main menu and pause menu): fullscreen, window size, controls.
+## Options overlay (main menu and pause menu): display, sound, comfort, and the list of controls.
 ## Changes apply at once. Closing frees it.
 ## Settings are written to the save file (SaveStore) when it closes.
 
@@ -9,7 +9,11 @@ signal closed
 @onready var _flashes: CheckBox = %FlashesCheck
 @onready var _sizes: OptionButton = %SizeOption
 @onready var _close: Button = %CloseButton
+@onready var _reset: Button = %ResetButton
 var _hub: AudioHub
+var _subtitles: CheckBox
+## Master, music, effects.
+var _sliders: Array[HSlider] = []
 
 
 func _ready() -> void:
@@ -18,8 +22,17 @@ func _ready() -> void:
 	var panel := PanelContainer.new()  # the options sit on a dark bordered panel
 	panel.name = "Panel"
 	$Center.add_child(panel)
-	vbox.reparent(panel, false)
-	$Center/Panel/VBox/Title.theme_type_variation = &"TitleLabel"
+	var columns := HBoxContainer.new()
+	columns.name = "Columns"
+	columns.add_theme_constant_override("separation", UiStyle.get_style().options_column_gap)
+	panel.add_child(columns)
+	vbox.reparent(columns, false)
+	var table := ControlsTable.new()
+	table.name = "Controls"
+	columns.add_child(table)
+	for heading: String in ["DisplayHeading", "SoundHeading", "ComfortHeading"]:
+		(vbox.get_node(heading) as Label).add_theme_font_size_override("font_size", UiStyle.get_style().section_heading_size)
+	$Center/Panel/Columns/VBox/Title.theme_type_variation = &"TitleLabel"
 	UiFx.pop_in(panel)
 	var is_full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	_fullscreen.set_pressed_no_signal(is_full)
@@ -43,6 +56,12 @@ func _ready() -> void:
 	_fullscreen.toggled.connect(_on_fullscreen_toggled)
 	_sizes.item_selected.connect(_on_size_selected)
 	_close.pressed.connect(close)
+	_reset.pressed.connect(reset_to_defaults)
+	_sizes.gui_input.connect(_on_size_keys)
+	var order: Array = [_fullscreen, _sizes]
+	order.append_array(_sliders)
+	order.append_array([_subtitles, _flashes, _reset, _close])
+	UiNav.keep_focus(order)
 	_close.grab_focus()
 
 
@@ -52,37 +71,85 @@ func _unhandled_input(event: InputEvent) -> void:
 		close()
 
 
+## A volume row: name, slider, number. The row goes above the subtitles switch.
 func _add_slider(title: String, value: float, setter: Callable) -> void:
+	var style := UiStyle.get_style()
 	var row := HBoxContainer.new()
 	var label := Label.new()
 	label.text = title
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.add_theme_font_size_override("font_size", 26)  # tune-ok
+	label.add_theme_font_size_override("font_size", style.row_text_size)
 	var slider := HSlider.new()
 	slider.min_value = 0.0
 	slider.max_value = 1.0
-	slider.step = 0.05  # tune-ok
+	slider.step = style.slider_step
 	slider.value = value
-	slider.custom_minimum_size = Vector2(300, 0)  # tune-ok
+	slider.custom_minimum_size.x = style.slider_width
 	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var number := Label.new()
+	number.text = percent(value)
+	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	number.custom_minimum_size.x = style.slider_value_width
+	number.add_theme_font_size_override("font_size", style.row_text_size)
 	slider.value_changed.connect(func(v: float) -> void:
+		number.text = percent(v)
 		setter.call(v)
 		_hub.apply_volumes())
+	# A slider has no border of its own: the row's words turn gold while it has the focus.
+	slider.focus_entered.connect(func() -> void:
+		label.add_theme_color_override("font_color", style.accent)
+		number.add_theme_color_override("font_color", style.accent))
+	slider.focus_exited.connect(func() -> void:
+		label.remove_theme_color_override("font_color")
+		number.remove_theme_color_override("font_color"))
 	row.add_child(label)
 	row.add_child(slider)
+	row.add_child(number)
+	_sliders.append(slider)
 	var box := _close.get_parent()
 	box.add_child(row)
-	box.move_child(row, _close.get_index())
+	box.move_child(row, box.get_node("ComfortHeading").get_index())
+
+
+static func percent(value: float) -> String:
+	return "%d %%" % roundi(value * 100.0)  # tune-ok
 
 
 func _add_subtitle_check() -> void:
-	var check := CheckBox.new()
-	check.name = "SubtitlesCheck"
-	check.text = "Subtitles"
-	check.add_theme_font_size_override("font_size", 26)  # tune-ok
-	check.set_pressed_no_signal(SaveStore.subtitles_on())
-	check.toggled.connect(SaveStore.save_subtitles)
-	_flashes.add_sibling(check)
+	_subtitles = CheckBox.new()
+	_subtitles.name = "SubtitlesCheck"
+	_subtitles.text = "Subtitles"
+	_subtitles.add_theme_font_size_override("font_size", UiStyle.get_style().row_text_size)
+	_subtitles.set_pressed_no_signal(SaveStore.subtitles_on())
+	_subtitles.toggled.connect(SaveStore.save_subtitles)
+	var box := _flashes.get_parent()
+	box.add_child(_subtitles)
+	box.move_child(_subtitles, box.get_node("ComfortHeading").get_index())
+
+
+## Back to how a fresh game starts: windowed at the biggest size that fits, the volumes of
+## content/options/options.tres, subtitles and flashes on.
+func reset_to_defaults() -> void:
+	_fullscreen.button_pressed = false
+	WindowFit.set_custom(false)
+	WindowFit.apply(WindowFit.FILL_REQUEST)
+	var options := Content.registry.options()
+	if options != null:
+		var volumes: Array[float] = [options.default_master_volume, options.default_music_volume, options.default_sfx_volume]
+		for i in _sliders.size():
+			_sliders[i].value = volumes[i]
+	_subtitles.button_pressed = true
+	_flashes.button_pressed = true
+
+
+func _on_size_keys(event: InputEvent) -> void:
+	var step := int(event.is_action_pressed("ui_right")) - int(event.is_action_pressed("ui_left"))
+	if step == 0 or _sizes.disabled:
+		return
+	_sizes.accept_event()
+	var index := posmod(_sizes.selected + step, _sizes.item_count)
+	_sizes.select(index)
+	_on_size_selected(index)
 
 
 func close() -> void:

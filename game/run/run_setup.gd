@@ -43,6 +43,17 @@ static var fixed_encounter: StringName = &""
 ## so it starts the golden battle only the first time and later battles are endless again.
 static var golden_flag_used := false
 
+## True when the player picks the squad for the next battle (team select): a fixed fight then plays with
+## `squad` instead of its own heroes. False for `--golden`, the capture tools and the benches.
+static var picked_squad := false
+
+## Which battle the next one is, golden or endless waves, both with the squad the player picks. The one
+## place a screen chooses, so the switch can move (team select).
+static func choose_battle(golden: bool) -> void:
+	fixed_encounter = &"golden" if golden else &""
+	picked_squad = true
+
+
 const REHEARSE_ARG := "--rehearse="
 ## True once the main menu has used `--rehearse=<hero>`, so later battles are normal again.
 static var rehearse_flag_used := false

@@ -106,6 +106,12 @@ func test_battle_screens_fit_every_window(timeout := 600000) -> void:  # tune-ok
 	await _check("battle HUD", viewport)
 	battle._pause_menu.visible = true
 	await _check("pause", viewport)
+	(battle._pause_menu.get_node("%PauseControlsButton") as Button).pressed.emit()
+	await _check("pause controls", viewport)
+	battle._pause_menu.get_node("ChoiceBox").answer(-1)
+	(battle._pause_menu.get_node("%GiveUpButton") as Button).pressed.emit()
+	await _check("give up question", viewport)
+	battle._pause_menu.get_node("ChoiceBox").answer(-1)
 	battle._pause_menu.visible = false
 	battle._show_replacement_prompt()
 	await _check("replacement prompt", viewport)

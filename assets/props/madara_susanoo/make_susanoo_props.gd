@@ -3,7 +3,8 @@ extends SceneTree
 ##   tools/godot.sh headless --script res://assets/props/madara_susanoo/make_susanoo_props.gd
 ## Writes meshes, materials and clips into assets/props/madara_susanoo/ and the scene
 ## content/presentation/props/madara_susanoo.tscn. Clips are named like the prop verbs: appear, hover, fade;
-## sign is the pose with hand signs and no blades. Look numbers only.
+## sign is the pose with hand signs and no blades, raise holds all four blades up. The blades and the torn flames are
+## made here: plain flat sheets on the arm bones, drawn by susanoo_blade / susanoo_flame.gdshader. Look numbers only.
 
 const DIR := "res://assets/props/madara_susanoo"
 const GLB := DIR + "/madara_susanoo.glb"
@@ -16,19 +17,34 @@ const ANCHOR_BACK := 0.7
 const ANCHOR_UP := 1.2
 ## How far behind the hero the middle of its waist stands, metres.
 const STAND_BACK := 4.6
+## How far it is lifted out of the ground, metres, so that its waist shows.
+const LIFT := 1.3
 const ARMS: Array[String] = ["FrontL", "FrontR", "BackL", "BackR"]
 ## mesh name: shader, the order it is drawn in
 const LOOKS := {
 	"Halo": ["halo", -4],
 	"Body": ["body", -3],
-	"Torn": ["torn", -2],
-	"Blade": ["blade", -2],
+	"Flame": ["flame", -2],
 	"Outline": ["outline", -1],
 	"Lines": ["line", 0],
 	"Ribs": ["ribs", 1],
 	"Eyes": ["eyes", 2],
-	"Motes": ["motes", 3],
+	"Blade": ["blade", 3],
+	"Motes": ["motes", 4],
 }
+## The torn flames on each arm, metres. bone, bone at its other end: from, to (shares of that length), half width.
+const ARM_FLAMES := {
+	"ForeArm": ["Hand", -0.25, 2.35, 2.7],
+	"UpperArm": ["ForeArm", -0.05, 1.10, 2.0],
+}
+## The loose scraps beside the waist, metres: sideways, from, to, half width.
+const WAIST_FLAMES: Array[Array] = [[3.0, 0.2, 5.4, 1.2], [-3.0, 0.0, 4.8, 1.3]]
+## The flames of the back pair of arms are this much of the front pair's width.
+const BACK_FLAMES := 0.5
+## How many steps a blade's sheet has along it, so that it can bend.
+const BLADE_STEPS := 40
+## How big the flames round the arms are while it holds blades (1 = the big ones of the hand signs).
+const ARMED_FLAMES := 0.15
 
 
 func _initialize() -> void:
@@ -42,7 +58,7 @@ func _initialize() -> void:
 	var stand := Node3D.new()
 	stand.name = "Stand"
 	stand.scale = Vector3.ONE / SIZE
-	stand.position = Vector3(0.0, -ANCHOR_UP, -(STAND_BACK - ANCHOR_BACK)) / SIZE
+	stand.position = Vector3(0.0, LIFT - ANCHOR_UP, -(STAND_BACK - ANCHOR_BACK)) / SIZE
 	root.add_child(stand)
 	stand.owner = root
 	var skeleton := made.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
@@ -63,23 +79,15 @@ func _initialize() -> void:
 			continue
 		var source := _mesh_of(node)
 		var skin: Skin = node.get("skin")
-		var mesh := _save_mesh(source, key)
-		total += mesh.surface_get_array_index_len(0) / 3 * (ARMS.size() if key == "Blade" else 1)
-		if key == "Blade":
-			for arm in ARMS:
-				var hand := BoneAttachment3D.new()
-				hand.name = arm + "Blade"
-				bones.add_child(hand)
-				hand.owner = root
-				hand.bone_name = arm + "_Blade"
-				_piece(hand, root, "Blade", mesh)
-		else:
-			var piece := _piece(bones, root, key, mesh)
-			if skin != null:
-				var path := "%s/%s_skin.res" % [DIR, key.to_lower()]
-				_check(ResourceSaver.save(skin, path, ResourceSaver.FLAG_COMPRESS), path)
-				piece.skin = load(path)
-				piece.skeleton = NodePath("..")
+		var mesh := _save_mesh(source.surface_get_arrays(0), key, key.to_lower())
+		total += _triangles(mesh)
+		var piece := _piece(bones, root, key, mesh)
+		if skin != null:
+			var path := "%s/%s_skin.res" % [DIR, key.to_lower()]
+			_check(ResourceSaver.save(skin, path, ResourceSaver.FLAG_COMPRESS), path)
+			piece.skin = load(path)
+			piece.skeleton = NodePath("..")
+	total += _sheets(root, stand, bones)
 	_player(root, made.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer)
 	made.free()
 	# the pose it has when nothing plays
@@ -103,7 +111,78 @@ func _mesh_of(node: Node) -> Mesh:
 	return (node as MeshInstance3D).mesh
 
 
-func _save_mesh(source: Mesh, key: String) -> ArrayMesh:
+func _triangles(mesh: Mesh) -> int:
+	return mesh.surface_get_array_index_len(0) / 3
+
+
+## Hangs the blades and the torn flames on the arms. Gives back how many triangles that is.
+func _sheets(root: Node3D, stand: Node3D, bones: Skeleton3D) -> int:
+	var total := 0
+	var blade := _save_mesh(_sheet(Vector3.ZERO, Vector3.ZERO, 0.0, BLADE_STEPS, 0.9, true), "Blade", "blade")
+	for arm in ARMS:
+		_piece(_hand(bones, root, arm + "_Blade", arm + "Blade"), root, "Blade", blade)
+		total += _triangles(blade)
+	for part: String in ARM_FLAMES:
+		var look: Array = ARM_FLAMES[part]
+		var far := bones.get_bone_rest(bones.find_bone("%s_%s" % [ARMS[0], look[0]])).origin.length()
+		for pair: String in ["Front", "Back"]:
+			var wide: float = look[3] * (BACK_FLAMES if pair == "Back" else 1.0)
+			var mesh := _save_mesh(_sheet(Vector3(0.0, far * look[1], 0.0), Vector3(0.0, far * look[2], 0.0), wide, 8, 0.8, false), "Flame", "flame_%s_%s" % [pair.to_lower(), part.to_lower()])
+			for side: String in ["L", "R"]:
+				_piece(_hand(bones, root, "%s%s_%s" % [pair, side, part], "%s%s%sFlame" % [pair, side, part]), root, "Flame", mesh)
+				total += _triangles(mesh)
+	for i in WAIST_FLAMES.size():
+		var look: Array = WAIST_FLAMES[i]
+		var mesh := _save_mesh(_sheet(Vector3(look[0], look[1], 0.0), Vector3(look[0], look[2], 0.0), look[3], 8, 0.3, false), "Flame", "flame_waist%d" % i)
+		_piece(stand, root, "WaistFlame%d" % i, mesh)
+		total += _triangles(mesh)
+	return total
+
+
+func _hand(bones: Skeleton3D, root: Node3D, bone: String, title: String) -> BoneAttachment3D:
+	var hand := BoneAttachment3D.new()
+	hand.name = title
+	bones.add_child(hand)
+	hand.owner = root
+	hand.bone_name = bone
+	return hand
+
+
+## A flat strip whose points all lie on its middle line; its shader spreads it. What each value means is in the shaders.
+func _sheet(from: Vector3, to: Vector3, half_width: float, steps: int, birth: float, burst: bool) -> Array:
+	var points := PackedVector3Array()
+	var colors := PackedColorArray()
+	var uvs := PackedVector2Array()
+	var births := PackedVector2Array()
+	var faces := PackedInt32Array()
+	for i in steps + 1:
+		for across in 2:
+			points.append(from.lerp(to, float(i) / steps))
+			colors.append(Color(across, float(i) / steps, half_width / 8.0))
+	for i in steps:
+		var a := i * 2
+		faces.append_array([a, a + 1, a + 2, a + 1, a + 3, a + 2])
+	if burst:
+		var a := points.size()
+		for corner: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]:
+			points.append(from)
+			colors.append(Color(corner.x, corner.y, 1.0))
+		faces.append_array([a, a + 1, a + 2, a + 1, a + 3, a + 2])
+	uvs.resize(points.size())
+	uvs.fill(Vector2(absf(from.x) + half_width, 0.0))
+	births.resize(points.size())
+	births.fill(Vector2(0.0, birth))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_COLOR] = colors
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_TEX_UV2] = births
+	arrays[Mesh.ARRAY_INDEX] = faces
+	return arrays
+
+
+func _save_mesh(arrays: Array, key: String, file: String) -> ArrayMesh:
 	var look: Array = LOOKS[key]
 	var material := ShaderMaterial.new()
 	material.shader = load("%s/susanoo_%s.gdshader" % [DIR, look[0]])
@@ -111,11 +190,11 @@ func _save_mesh(source: Mesh, key: String) -> ArrayMesh:
 	var material_path := "%s/susanoo_%s.tres" % [DIR, look[0]]
 	_check(ResourceSaver.save(material, material_path), material_path)
 	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, source.surface_get_arrays(0))
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	mesh.surface_set_material(0, load(material_path))
 	# arms and blades reach far from the rest pose: never cut the giant away at the picture's edge
 	mesh.custom_aabb = AABB(Vector3(-14.0, -4.0, -14.0), Vector3(28.0, 24.0, 28.0))
-	var path := "%s/%s.res" % [DIR, key.to_lower()]
+	var path := "%s/%s.res" % [DIR, file]
 	_check(ResourceSaver.save(mesh, path, ResourceSaver.FLAG_COMPRESS), path)
 	mesh.take_over_path(path)
 	return mesh
@@ -136,10 +215,15 @@ func _player(root: Node3D, source: AnimationPlayer) -> void:
 	var hover := _pose_clip(source.get_animation(&"hover"))
 	library.add_animation(&"hover", hover)
 	library.add_animation(&"sign", _pose_clip(source.get_animation(&"sign")))
-	library.add_animation(&"appear", _knob(_still(hover), {"build": [[0.0, 0.0], [0.92, 1.0], [1.0, 1.0]], "dissolve": [[0.0, 0.0]]}))
-	library.add_animation(&"fade", _knob(_still(hover), {"build": [[0.0, 1.0]], "dissolve": [[0.0, 0.0], [1.0, 1.0]]}))
-	for held: StringName in [&"hover", &"sign"]:
-		_knob(library.get_animation(held), {"build": [[0.0, 1.0]], "dissolve": [[0.0, 0.0]]})
+	library.add_animation(&"raise", _pose_clip(source.get_animation(&"raise")))
+	library.add_animation(&"appear", _still(hover))
+	library.add_animation(&"fade", _still(hover))
+	var whole := {"build": [[0.0, 1.0]], "dissolve": [[0.0, 0.0]], "blades": [[0.0, 1.0]], "flames": [[0.0, ARMED_FLAMES]]}
+	_knobs(library.get_animation(&"hover"), whole, {})
+	_knobs(library.get_animation(&"raise"), whole, {})
+	_knobs(library.get_animation(&"sign"), whole, {"blades": [[0.0, 0.0]], "flames": [[0.0, 1.0]]})
+	_knobs(library.get_animation(&"appear"), whole, {"build": [[0.0, 0.0], [0.92, 1.0], [1.0, 1.0]]})
+	_knobs(library.get_animation(&"fade"), whole, {"dissolve": [[0.0, 0.0], [1.0, 1.0]]})
 	var path := DIR + "/susanoo_clips.res"
 	_check(ResourceSaver.save(library, path, ResourceSaver.FLAG_COMPRESS), path)
 	var player := AnimationPlayer.new()
@@ -178,13 +262,13 @@ func _still(source: Animation) -> Animation:
 	return clip
 
 
-func _knob(clip: Animation, knobs: Dictionary) -> Animation:
-	for knob: String in knobs:
+## One track per slider of susanoo_prop.gd: what `own` says, and what `usual` says for the others.
+func _knobs(clip: Animation, usual: Dictionary, own: Dictionary) -> void:
+	for knob: String in usual:
 		var track := clip.add_track(Animation.TYPE_VALUE)
 		clip.track_set_path(track, NodePath(".:" + knob))
-		for key: Array in knobs[knob]:
+		for key: Array in own.get(knob, usual[knob]):
 			clip.track_insert_key(track, key[0], key[1])
-	return clip
 
 
 func _check(error: int, what: String) -> void:

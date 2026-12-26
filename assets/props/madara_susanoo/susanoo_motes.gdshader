@@ -5,8 +5,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, ambient_light_disabled, blend_mix;
 #include "susanoo_common.gdshaderinc"
 
-uniform vec3 mote_color : source_color = vec3(0.55, 0.86, 1.0);
-uniform float glow = 1.9;
+uniform vec3 mote_color = vec3(0.05, 0.60, 4.0);
 uniform float size = 0.16;
 uniform float rise = 4.5;
 
@@ -30,6 +29,6 @@ void vertex() {
 
 void fragment() {
 	float d = length(corner);
-	ALBEDO = mote_color * glow;
+	ALBEDO = mote_color;
 	ALPHA = (1.0 - smoothstep(0.35, 1.0, d)) * step(0.001, shown) * min(1.0, shown * 2.5);
 }

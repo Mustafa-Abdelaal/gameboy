@@ -67,6 +67,17 @@ static func save_subtitles(on: bool) -> void:
 	cfg.save(_path())
 
 
+## Which battle the player chose last; the golden battle until they pick the other.
+static func golden_chosen() -> bool:
+	return bool(_open().get_value("settings", "golden_battle", true))
+
+
+static func save_golden_chosen(golden: bool) -> void:
+	var cfg := _open()
+	cfg.set_value("settings", "golden_battle", golden)
+	cfg.save(_path())
+
+
 ## The look (skin id) the player chose for a hero, empty when never chosen (HeroLooks reads it).
 static func load_look(hero_id: StringName) -> StringName:
 	return StringName(str(_open().get_value("looks", str(hero_id), "")))
