@@ -3,6 +3,7 @@ extends GdUnitTestSuite
 ## SceneFxLayer (when it counts as scrolling, which settings are refused), and the shipped dive look.
 
 const DIVE_SCREEN := "res://content/presentation/welt_ult_dive_screen.tres"
+const WHITEOUT := "res://content/presentation/welt_ult_whiteout_look.tres"
 
 
 func _split_look() -> ScreenFxLook:
@@ -47,12 +48,21 @@ func test_validate_refuses_an_empty_look_and_a_huge_split() -> void:
 	assert_array(_split_look().validate()).is_empty()
 
 
-func test_the_shipped_dive_screen_look_is_valid_and_has_both_blocks() -> void:
+func test_the_shipped_dive_screen_look_is_valid_and_splits_the_colours() -> void:
 	var look := load(DIVE_SCREEN) as ScreenFxLook
 	assert_object(look).is_not_null()
 	assert_array(look.validate()).is_empty()
 	assert_bool(look.has_split()).is_true()
-	assert_bool(look.has_white()).is_true()
+
+
+## Welt's white-out is one big flash, so it must ask the flash limiter. A second white from the dive screen would
+## ask at the same moment, be refused and lay a grey sheet over it.
+func test_the_shipped_whiteout_asks_the_flash_limiter_and_is_the_only_white() -> void:
+	var white := load(WHITEOUT) as SceneFxLook
+	assert_bool(white.flash_gated).is_true()
+	assert_float(white.flash_min_gap).is_greater_equal(FlashLimiter.SAFE_GAP)
+	assert_float(white.flash_off_strength).is_less_equal(FlashLimiter.SAFE_SOFT)
+	assert_bool((load(DIVE_SCREEN) as ScreenFxLook).has_white()).is_false()
 
 
 func test_a_layer_scrolls_only_when_a_scroll_setting_is_changed() -> void:

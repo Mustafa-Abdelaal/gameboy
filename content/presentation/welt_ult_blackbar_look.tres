@@ -30,16 +30,16 @@ billboard = false
 color = Color(1, 1, 1, 1)
 brightness = 4
 scroll_tiles = Vector2(1, 1)
-size_start = 0.34
-size_end = 0.34
-squash = Vector3(1, 5.5, 1)
+size_start = 0.13
+size_end = 0.13
+squash = Vector3(1, 14.5, 1)
 delay = 0.02
 life = 0.12
 peak = 0
 hold_until = 0.7
 grow_power = 1
 offset = Vector3(0, -0.01, -0.5)
-rotation_degrees = Vector3(0, 0, -60)
+rotation_degrees = Vector3(0, 0, -53)
 
 [resource]
 script = ExtResource("1")

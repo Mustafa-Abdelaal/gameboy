@@ -13,6 +13,7 @@ scene = ExtResource("welt_ult_dive")
 start = 5.75
 seconds = 1.05
 attach = 5
+scale = 0.4
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
@@ -25,8 +26,9 @@ attach = 3
 script = ExtResource("entry")
 scene = ExtResource("welt_ult_whiteout")
 start = 6.65
-seconds = 0.5
+seconds = 0.46
 attach = 5
+scale = 0.4
 
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")
