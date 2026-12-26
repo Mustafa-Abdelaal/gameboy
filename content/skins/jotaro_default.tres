@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://content/presentation/companions/star_platinum.tres" id="stand"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_basic.tres" id="tl_basic"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_light.tres" id="tl_light"]
 
 [resource]
 script = ExtResource("script")
@@ -23,7 +24,7 @@ skirt_physics = ExtResource("cloth")
 companion = ExtResource("stand")
 move_anims = {
 &"jotaro_basic": [&"custom/Jotaro_Basic_StarPlatinum"],
-&"jotaro_light": [&"imported/Shared_mydei_light"],
+&"jotaro_light": [&"custom/Jotaro_Light_Ora"],
 &"jotaro_heavy": [&"custom/Jotaro_Heavy_OraUppercut"],
 &"jotaro_ultimate": [&"imported/Shared_mydei_ultimate"]
 }
@@ -36,9 +37,11 @@ moments = {
 }
 timelines = {
 &"jotaro_heavy": ExtResource("tl_heavy"),
-&"jotaro_basic": ExtResource("tl_basic")
+&"jotaro_basic": ExtResource("tl_basic"),
+&"jotaro_light": ExtResource("tl_light")
 }
 move_hit_sounds = {
 &"jotaro_heavy": &"hit_heavy",
-&"jotaro_basic": &"hit_heavy"
+&"jotaro_basic": &"hit_heavy",
+&"jotaro_light": &"hit_heavy"
 }
