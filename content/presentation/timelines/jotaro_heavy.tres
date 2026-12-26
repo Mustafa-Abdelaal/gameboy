@@ -75,7 +75,7 @@ name = &"swing_heavy"
 
 [sub_resource type="Resource" id="cue_6"]
 script = ExtResource("3")
-frame = -30
+frame = -28
 kind = &"camera_move"
 scope = 0
 name = &"flight_follow"
