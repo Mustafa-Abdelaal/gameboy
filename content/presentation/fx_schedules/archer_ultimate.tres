@@ -2,44 +2,11 @@
 
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
-[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_ult_sky.tscn" id="archer_ult_sky"]
-[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_ult_caster.tscn" id="archer_ult_caster"]
-[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_ult_halo.tscn" id="archer_ult_halo"]
-[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_ult_crown.tscn" id="archer_ult_crown"]
 [ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_ult_volley.tscn" id="archer_ult_volley"]
 [ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_ult_great.tscn" id="archer_ult_great"]
 [ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_ult_frame.tscn" id="archer_ult_frame"]
 [ext_resource type="PackedScene" path="res://assets/effects/archer/archer_ult_splash.tscn" id="card"]
-
-[sub_resource type="Resource" id="e0"]
-script = ExtResource("entry")
-scene = ExtResource("archer_ult_sky")
-start = 0.0
-seconds = 8.3
-attach = 3
-
-[sub_resource type="Resource" id="e1"]
-script = ExtResource("entry")
-scene = ExtResource("archer_ult_caster")
-start = 0.0
-seconds = 4.9
-attach = 0
-
-[sub_resource type="Resource" id="e2"]
-script = ExtResource("entry")
-scene = ExtResource("archer_ult_halo")
-start = 1.0
-seconds = 4.6
-attach = 0
-offset = Vector3(-0.7, 1.55, 0)
-
-[sub_resource type="Resource" id="e3"]
-script = ExtResource("entry")
-scene = ExtResource("archer_ult_crown")
-start = 4.5
-seconds = 1.6
-attach = 6
-offset = Vector3(0, 3.4, 0)
+[ext_resource type="PackedScene" path="res://assets/effects/archer/archer_ult_flames.tscn" id="flames"]
 
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
@@ -71,6 +38,13 @@ start = 0.0
 seconds = 1.4
 attach = 3
 
+[sub_resource type="Resource" id="flames"]
+script = ExtResource("entry")
+scene = ExtResource("flames")
+start = 1.2
+seconds = 0.95
+attach = 0
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("splash"), SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6")])
+entries = Array[ExtResource("entry")]([SubResource("splash"), SubResource("flames"), SubResource("e4"), SubResource("e5"), SubResource("e6")])

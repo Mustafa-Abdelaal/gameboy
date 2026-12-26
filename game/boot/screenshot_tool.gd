@@ -405,6 +405,9 @@ func _run_clip(args: Dictionary) -> void:
 	while (rehearsal or scene.is_last_autoplay_action_running()) and frame < max_frames:
 		if args.has("track"):
 			track_dir = _track_fighter(scene, args, track_dir)
+		# One turn of this loop is one game frame. Waiting only for the drawing on a kept frame would end in the
+		# middle of it, and the next skipped frame would then be the rest of the same one: the clock ran double.
+		await get_tree().process_frame
 		if frame >= first and (frame - first) % step == 0:
 			_set_drawing(true)
 			await RenderingServer.frame_post_draw
@@ -417,8 +420,6 @@ func _run_clip(args: Dictionary) -> void:
 			var cell_h := int(round(cell_w * float(img.get_height()) / img.get_width()))
 			img.resize(cell_w, cell_h, Image.INTERPOLATE_LANCZOS)
 			shots.append(img)
-		else:
-			await get_tree().process_frame
 		frame += 1
 	_set_drawing(true)
 	# Take `cells` evenly spaced shots if there are more.

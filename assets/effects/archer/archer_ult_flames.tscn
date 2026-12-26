@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_flames.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Noise_106.png" id="2"]
+
+[sub_resource type="ShaderMaterial" id="m"]
+shader = ExtResource("1")
+shader_parameter/noise = ExtResource("2")
+
+[sub_resource type="QuadMesh" id="q"]
+size = Vector2(3.6, 3.8)
+
+[node name="ArcherUltFlames" type="Node3D"]
+
+[node name="Sheet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+material_override = SubResource("m")
+cast_shadow = 0
+extra_cull_margin = 4.0
+mesh = SubResource("q")

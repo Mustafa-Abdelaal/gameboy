@@ -13,7 +13,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/archer_ultimate.tres" id="tl_ult"]
 [ext_resource type="Resource" path="res://content/presentation/camera/tracks/archer_ultimate.tres" id="ult_cam"]
 [ext_resource type="Resource" path="res://content/presentation/archer_fx_palette.tres" id="fx_palette"]
-[ext_resource type="Resource" path="res://content/presentation/splash_ultimate_takeover.tres" id="takeover"]
+[ext_resource type="Resource" path="res://content/presentation/archer_splash_ultimate_takeover.tres" id="takeover"]
 [ext_resource type="Resource" path="res://content/presentation/traced/archer_twin_blades.tres" id="blades"]
 
 [resource]

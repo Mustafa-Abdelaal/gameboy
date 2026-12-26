@@ -89,25 +89,31 @@ func test_a_set_brings_its_cameras_and_says_where_its_parts_are() -> void:
 	assert_that(player.spot_of(&"Nothing")).is_null()
 
 
-## The sword wasteland is one scene; each of its two heroes only has colours and air of his own, and gets his own by name.
-func test_two_heroes_share_the_sword_wasteland() -> void:
-	var smoke := {}
+## Each of the two heroes of the sword wasteland gets his own scene by name: Shirou the shared one in his colours, Archer
+## one after his Star Rail ultimate.
+func test_each_hero_gets_his_own_sword_wasteland() -> void:
+	var made := {}
 	for hero: StringName in [&"shirou", &"archer"]:
 		var file := StageSet.scene_path(&"unlimited_blade_works", hero)
 		assert_str(file).ends_with("%s_unlimited_blade_works.tscn" % hero)
-		var works: BladeWorks = auto_free((load(file) as PackedScene).instantiate())
+		var works: StageSet = auto_free((load(file) as PackedScene).instantiate())
 		add_child(works)
-		smoke[hero] = works.smoke
+		made[hero] = works
 		assert_array(Array(works.states())).contains_exactly_in_any_order(["open", "idle", "close"])
 		for view: String in ["wide", "horizon", "hero"]:
 			for end: String in ["from", "to"]:
 				assert_object(works.view(StringName("%s_%s" % [view, end]))).override_failure_message(view).is_not_null()
 		works.player().play(&"open")
-		works.player().seek(1.0, true)
-		assert_float(works.opened).is_equal_approx(0.5, 0.01)
+		works.player().seek(works.player().get_animation(&"open").length * 0.5, true)
+		assert_float(works.get("opened")).is_equal_approx(0.5, 0.01)
 		assert_float((works.get_node("Ground") as GeometryInstance3D).get_instance_shader_parameter(&"opened")).is_equal_approx(0.5, 0.01)
-	assert_float(smoke[&"shirou"]).is_equal(0.0)
-	assert_float(smoke[&"archer"]).is_greater(0.0)
+	assert_object(made[&"shirou"]).is_instanceof(BladeWorks)
+	assert_float((made[&"shirou"] as BladeWorks).smoke).is_equal(0.0)
+	var archer := made[&"archer"] as ArcherBladeWorks
+	assert_int(archer.sword_spots.size()).is_greater(500)
+	for at in archer.sword_spots:  # none through a fighter's foot
+		var from_line := Vector2(at.x, at.z - clampf(at.z, 0.0, archer.hero_metres)).length()
+		assert_float(from_line).override_failure_message("a sword at %s" % at).is_greater(3.0)
 
 
 ## Nobody fights with a sword through his foot: the line from the enemies to the hero and the row of enemies stay free, and the

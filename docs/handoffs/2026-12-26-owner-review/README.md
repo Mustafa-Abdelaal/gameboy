@@ -2,6 +2,15 @@
 
 > **Read this first.** The owner looked at the night's work and rejected most of it. This page holds the rules that follow from that, the criticism per hero, and what is locked. Then read the one job sheet you were given: `session-1-madara.md`, `session-2-systems-and-menus.md`, `session-3-welt-and-archer-effects.md` or `session-4-faces-and-references.md`.
 
+> **Update, 26 December, afternoon.** The owner is moving to one session that coordinates everything, because several sessions side by side still crash the PC sometimes. `session-3-welt-and-archer-effects.md` now says what was done for Welt and Archer and what is left. The other three job sheets are unchanged, so check with their sessions or folders for progress.
+
+## For the coordinating session
+
+- **Memory is the limit.** The PC crashed around 14:58 on 26 December. Two sessions had three films loading, and about 1 GB of downloaded video sat in `/tmp`, which is held in memory. That is the likely cause, not a proven one. `tools/heavy.sh` makes heavy commands wait in line, but it doesn't see `/tmp` filling up. Keep big files out of `/tmp`.
+- **The waiting line is slow when it is full.** Films, tests, imports and Blender from two sessions left some jobs waiting 15 minutes or more. Do reading, writing and data edits in between.
+- **Unfinished work sits in the helper folders** `~/gameboy-work/helper-1` to `helper-4`. Look at `git status` and `git log main..HEAD` in each before giving it new work.
+- **The film tool's clock is fixed.** Seconds printed on older film strips that skipped pictures can be up to twice too high. Details are in the session 3 file.
+
 This replaces the queue in `docs/handoffs/2026-12-26-mega/START.md`. That folder is still useful for how the tools work and for the memory rules. Its lists of moves to build no longer count.
 
 ## Rules for every session
