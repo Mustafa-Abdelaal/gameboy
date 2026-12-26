@@ -1,0 +1,30 @@
+{
+ "about": "written by tools/anim/move.sh build: sums it corrected by itself; the form stays as it was written",
+ "moment": "film",
+ "parts": [
+  {
+   "clip": "imported/Shared_ual2_Sword_Heavy_Combo",
+   "key": "to",
+   "new": 0.461,
+   "old": 0.378,
+   "part": 4,
+   "why": "the film shows the blow 5 frames too early"
+  }
+ ],
+ "rows": [
+  {
+   "cell": 7,
+   "new": "step_R",
+   "old": "planted",
+   "row": "A -40>-22",
+   "why": "the clip takes a step there, the foot goes 0.26 m"
+  },
+  {
+   "cell": 7,
+   "new": "step_R",
+   "old": "planted",
+   "row": "A -22>-4",
+   "why": "the clip takes a step there, the foot goes 0.34 m"
+  }
+ ]
+}

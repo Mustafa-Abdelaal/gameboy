@@ -52,6 +52,15 @@ func face_for(skin_id: StringName) -> CloseUpFace:
 	return null
 
 
+## The entry for the first of `skin_ids` that has one, like FaceExpressions.set_for_any().
+func face_for_any(skin_ids: Array[StringName]) -> CloseUpFace:
+	for skin_id in skin_ids:
+		var out := face_for(skin_id)
+		if out != null:
+			return out
+	return null
+
+
 func validate() -> PackedStringArray:
 	var out := PackedStringArray()
 	if head_bone.is_empty() or face_metres <= 0.0 or face_share <= 0.0:

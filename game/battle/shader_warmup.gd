@@ -183,7 +183,8 @@ func _later_enemies(battle: Node, styles: Array, feet: Vector3, side: Vector3) -
 		seen.append(data)
 		enemies.append(data.id)
 		if data.skin != null:
-			for style in [data.skin.effect_style] + data.skin.move_effect_styles.values():
+			var skin := data.skin.worn()
+			for style in [skin.effect_style] + skin.move_effect_styles.values():
 				if style != null and not styles.has(style):
 					styles.append(style)
 		var unit := Combatant.from_enemy(data, out.size(), out.size())

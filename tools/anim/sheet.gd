@@ -222,6 +222,7 @@ var _skin_holder: BoneAttachment3D
 
 func _attach_skin_weapon(skel: Skeleton3D, args: Dictionary) -> void:
 	var skin := load(String(args["skin"])) as SkinData
+	skin = skin.worn() if skin != null else null
 	if skin == null or skin.weapon_scene == null:
 		printerr("sheet: that skin has no weapon_scene")
 		return

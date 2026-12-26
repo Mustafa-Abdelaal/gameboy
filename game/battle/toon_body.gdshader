@@ -45,6 +45,10 @@ uniform bool single_material = false;     // hair: the ramp has one material
 uniform bool use_vertex_ao = false;       // AO x vertex colour red (Welt's glb has no vertex colours)
 uniform float alpha_cut : hint_range(0.0, 1.0) = 0.0;   // above 0: texels with less alpha are cut out (Alice's upper face has eye holes); 0 = off
 
+// --- Recolour (SkinRecolour), per material ID like the specular --------------------------------
+uniform bool dyed = false;
+uniform vec4 dye[16];                     // rgb linear, a = strength; the picture keeps its light and dark
+
 // --- Shadow and ramp ----------------------------------------------------------------------------
 uniform float warm_amount : hint_range(0.0, 1.0) = 1.0;   // 1 warm ramp, 0 cool ramp
 uniform float ramp_scale = 0.85;                          // ramp position = u x scale + offset
@@ -116,6 +120,10 @@ void fragment() {
 	v_spec_mask = has_light_map ? lm.r : 0.0;
 	v_spec_thr = lm.b;
 
+	if (dyed) {
+		vec4 d = dye[v_spec_index];
+		base.rgb = mix(base.rgb, d.rgb * max(base.r, max(base.g, base.b)), d.a);
+	}
 	vec3 albedo = mix(base.rgb, tint.rgb, tint.a);
 
 	// Emission: glowing parts are where the base alpha passes the threshold.

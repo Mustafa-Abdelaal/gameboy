@@ -347,6 +347,21 @@ func _debug_enemies() -> void:
 						_debug_first_turn(unit, move)
 
 
+## Debug for captures: `--heroskin=<skin id>` sends the hero who has that look in its `skins` in with it.
+func _debug_hero_skin() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if not arg.begins_with("--heroskin="):
+			continue
+		var found := false
+		for unit in sim.party + sim.back_row:
+			for skin in (unit.data as CharacterData).skins:
+				if skin.id == StringName(arg.trim_prefix("--heroskin=")):
+					unit.skin = skin
+					found = true
+		if not found:
+			push_warning("%s: no hero in this battle has that look in its skins" % arg)
+
+
 func _debug_first_turn(unit: Combatant, move: MoveData) -> void:
 	unit.moves.assign([move])
 	unit.action_value = 0.0
@@ -989,6 +1004,7 @@ func _start_wave() -> void:
 	_debug_boss_phase()
 	_debug_boss_move()
 	_debug_enemies()
+	_debug_hero_skin()
 	if not _keeps_stage():
 		_apply_stage()
 	_update_wave_label()

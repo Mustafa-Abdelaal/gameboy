@@ -208,9 +208,9 @@ func _setup_model(model: Node3D) -> void:
 	# Meshes the skin's toon preset covers get the toon shader (no overlay, own flash); the rest keep the overlay.
 	_toon_meshes.clear()
 	if _skin != null and _skin.toon_preset != null:
-		_toon_meshes = ToonLook.apply(model.find_children("*", "MeshInstance3D", true, false), _skin.toon_preset)
+		_toon_meshes = ToonLook.apply(model.find_children("*", "MeshInstance3D", true, false), _skin.toon_preset, _skin.recolour)
 	_setup_face_shadow()
-	_face = FacePlayer.create(model, _skin.id if _skin != null else &"")
+	_face = FacePlayer.create(model, _skin.lineage_ids() if _skin != null else ([] as Array[StringName]))
 	_overlay = StandardMaterial3D.new()
 	_overlay.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_overlay.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA

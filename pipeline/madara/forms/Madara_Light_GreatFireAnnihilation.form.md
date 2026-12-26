@@ -25,7 +25,7 @@ MUST_NOT: a walk or a run; both hands waving; a swing of the fan; a throw of the
 WEAPON: gunbai: in the right hand, held low and still
 COLOUR: deep orange and red flames, a white-yellow middle
 A | -100>-76 | ready   | none   | none    | upright | none   | planted | ease  | stands at ease, the war fan hangs low at his right side, left hand loose by his side, only his eyes move to the enemies |
-A | -76>-40  | gesture | L_hand | none    | upright | none   | planted | ease  | holds the left hand up at his chest in a quiet one-hand sign, well below his mouth; the fan stays low at his right side | recipe
+A | -76>-40  | gesture | L_hand | none    | upright | none   | planted | ease  | holds the left hand up chest high in a quiet one-hand sign, well below his mouth; the fan stays low at his right side | recipe
 A | -40>-20  | gather  | head   | back    | upright | back   | planted | build | draws one breath, chest rising and chin lifting a little; still holds the left hand up at his chest | recipe
 A | -20>-2   | wait    | head   | none    | upright | back   | planted | drift | holds the breath, quite still, eyes on the enemies; still holds the left hand up at his chest | recipe
 A | -2>2     | strike  | head   | forward | upright | slight | planted | burst | the head comes forward and he breathes the first burst, shoulders level; still holds the left hand up at his chest | recipe
@@ -44,7 +44,7 @@ E | 0>24     | jolt    | the fire washes over it, head and chest snap back
 E | 24>48    | jolt    | washed again, knees give a little
 E | 48>62    | skid    | the big burst drives it back a step, feet scraping
 E | 62>84    | recover | straightens, back in its place
-C | 0  | head | body | hit | 0.00 | L1 | 4  | orange flash | light roar of flame
+C | 0  | head | body | hit | 0.00 | L1 | 4  | orange flash | light roar of flame, no swing sound
 C | 24 | head | body | hit | 0.00 | L1 | 4  | orange flash | light roar of flame
 C | 48 | head | body | hit | 0.00 | L2 | 12 | white-yellow flash, the whole enemy line in flame | heavy roaring blast
 G | -100 | 0.0 | 11.5 | 0.0 | 0.0
@@ -62,7 +62,7 @@ F | 46>58    | focused | target | chin down, behind the great fire
 F | 58>84    | focused | target | level
 H | -76>58 | grip | point
 V | -30>-2  | charge_gather fire S            | CORE  | his hand at his mouth               | 0.4 m, small glow before the breath
-V | -2>20   | twin_fire_breath fire M | CORE | from the hero's mouth to the enemies | 11 m long, 3 m wide at the end
+V | -6>18   | twin_fire_breath fire M | CORE | from the hero's mouth to the enemies | 11 m long, 3 m wide at the end
 V | 44>72   | fire_wall fire M | CORE | from the hero's mouth to the enemies | 11 m long, 7 m wide at the end, 3 m high
 V | 0>20    | hit_burst fire M up             | CORE  | every enemy's chest                 | 1.2 m
 V | 24>44   | hit_burst fire M up             | CORE  | every enemy's chest                 | 1.2 m
@@ -70,8 +70,7 @@ V | 48>70   | blast fire XL                   | BODY  | the middle of the enemy 
 V | 48>80   | dust_puff fire L                | SMOKE | under the enemies' feet             | 2 m
 V | 50>84   | embers fire L                   | BODY  | over the enemy line                 | they drift down
 M | -100>-40 | face    | cut    | still  | from the front, waist to head: his eyes and the hand sign
-M | -40>60   | wide    | cut    | still  | the whole arena, him in front and the fire crossing to the enemy line
-M | 60>84    | neutral | return | smooth | battle view
+M | -40>84 | neutral | return | smooth | battle view
 W | -70>-6 | fire glow | weak, around his hand and face
 W | -6>60 | fire light | on the floor and the bodies, strong on the last burst
 N | -2  | fr_cast_sweep | the roar of the first burst

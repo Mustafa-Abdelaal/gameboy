@@ -248,8 +248,9 @@ look is a **skin**, a small file `content/skins/<id>_<skin_name>.tres`. Ball for
 3. For each extra look run:
    `tools/pipeline.sh add-skin <id> <skin_name> inbox/<id>/<file> [--display "Super Sonic"]`
    (skin name: lowercase letters and underscores, e.g. `super`, `shadow`, `super_shadow`).
-4. It converts the model, puts it in `assets/characters/<id>/skins/<skin_name>/`, and writes the skin file by copying the
-   base skin's animation names, weapon and effect settings. It changes no gameplay numbers.
+4. It converts the model, puts it in `assets/characters/<id>/skins/<skin_name>/`, and writes a short skin
+   file that names `<id>_default` as its **base**: every animation, sound, face, weapon and effect comes from the base,
+   also ones added later. Anything written in the skin file itself wins (`docs/decisions/004-skins-with-a-base.md`).
 5. **What is checked:** the new model's bone names against the base character's. If they all match, the base animations
    are reused. If some are missing, it prints a plain warning: that look needs its own animation build. It is still registered.
 6. Look at it: `tools/viewer.sh <id> --skin=<skin_name>`, or pick it in the viewer's **Look (skin)** list.

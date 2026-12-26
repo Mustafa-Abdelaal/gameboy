@@ -1041,12 +1041,21 @@ def compare_bones(base_bones, skin_bones):
     return sorted(base - skin), sorted(skin - base)
 
 
-def skin_text(base_text, cid, name, display, base_model, skin_model):
-    """The SkinData text of an extra skin: the base skin's text with its own id, display name and model scene."""
-    t = base_text.replace(base_model, skin_model)
-    t = re.sub(r'^id = &"[^"]*"', 'id = &"%s"' % skin_id(cid, name), t, flags=re.M)
-    t = re.sub(r'^display_name = "[^"]*"', lambda _: 'display_name = "%s"' % display, t, flags=re.M)
-    return t
+def skin_text(cid, name, display, base_skin, skin_model):
+    """The SkinData text of an extra skin: its own id, name and model scene. Everything else comes from its base skin."""
+    return """[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="Resource" path="%s" id="base"]
+[ext_resource type="PackedScene" path="%s" id="model"]
+
+[resource]
+script = ExtResource("script")
+id = &"%s"
+display_name = "%s"
+base = ExtResource("base")
+model_scene = ExtResource("model")
+""" % (base_skin, skin_model, skin_id(cid, name), display.replace("\\", "\\\\").replace('"', '\\"'))
 
 
 def cmd_add_skin(cid, args):
@@ -1070,7 +1079,7 @@ def cmd_add_skin(cid, args):
     base_skin = os.path.join("content", "skins", cid + "_default.tres")
     need(base_glb, "The base model", "Finish the base character first (tools/pipeline.sh status %s)." % cid)
     need(base_scene, "The base model scene", "Run: tools/pipeline.sh model %s" % cid)
-    need(base_skin, "The base skin", "Run: tools/pipeline.sh wire %s first (add-skin copies its settings)." % cid)
+    need(base_skin, "The base skin", "Run: tools/pipeline.sh wire %s first (the new skin takes its settings from it)." % cid)
     absrc = os.path.abspath(src)
     if not absrc.startswith(ROOT + os.sep):  # outside the repo: keep an original in inbox/<id>/
         dest = os.path.join("inbox", cid, os.path.basename(src))
@@ -1107,7 +1116,7 @@ def cmd_add_skin(cid, args):
         say("%s already exists: kept as it is." % path)
     else:
         with open(path, "w") as f:
-            f.write(skin_text(open(base_skin).read(), cid, name, disp, res(base_scene), res(scene)))
+            f.write(skin_text(cid, name, disp, res(base_skin), res(scene)))
         say("Wrote %s (display name: %s)." % (path, disp))
     skins = m.setdefault("skins", {})
     skins[name] = {"source": src, "model": glb}

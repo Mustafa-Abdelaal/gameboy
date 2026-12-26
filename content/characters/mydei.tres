@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
 [ext_resource type="Resource" path="res://content/skins/mydei_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/skins/mydei_midnight.tres" id="skin_midnight"]
 [ext_resource type="Resource" path="res://content/moves/mydei_basic.tres" id="basic"]
 [ext_resource type="Resource" path="res://content/moves/mydei_light.tres" id="light"]
 [ext_resource type="Resource" path="res://content/moves/mydei_heavy.tres" id="heavy"]
@@ -28,4 +29,4 @@ ultimate = ExtResource("ultimate")
 assist = ExtResource("assist")
 support_skill = ExtResource("support")
 default_skin = ExtResource("skin")
-skins = Array[ExtResource("skin_type")]([ExtResource("skin")])
+skins = Array[ExtResource("skin_type")]([ExtResource("skin"), ExtResource("skin_midnight")])

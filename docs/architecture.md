@@ -28,6 +28,8 @@ battle scene            plays the events back as animations and numbers, one at 
 - Rules can be tested headless in milliseconds, without rendering.
 - Visuals can be swapped (capsules now, real characters later, skins) without touching rules.
 - A skin changes only the presentation side; gameplay comes from one definition per character.
+- A skin can name a base skin and takes everything it does not set itself from it. Read a skin taken from
+  content through `SkinData.worn()`; `unit.skin` already is (`docs/decisions/004-skins-with-a-base.md`).
 
 
 ## Where each part is explained

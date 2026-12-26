@@ -1,0 +1,37 @@
+# Night log, 26 December 2026
+
+> Started 01:35. The plan is `START.md`, the rules every helper gets are `helper-brief.md`. After a crash: `START.md`, section 6.
+
+## Running now
+| Helper | Job | Folder | Agent id |
+|---|---|---|---|
+| implementer | Madara: the heavy (four-armed ember warrior) | helper-1 | (started 02:36) |
+| implementer | pick a look before a battle, remembered; Mash's outfits pickable | helper-2 | (started 02:26) |
+| implementer | which voices are Japanese; Gintoki's voice in Japanese | helper-3 | a864522552728c503 |
+| implementer | Shirou: the uniform model through the pipeline (skeleton, look, standard moves) | helper-4 | (started 02:20) |
+
+## Done
+- The full check runs its six short read-only checks three at a time instead of one after another (`9c3255ab`, joined).
+- 01:55: the full check PASSED on last evening's combined work, 17.5 minutes. The two old failures are gone.
+- Shirou: model converted to three clothed outfits plus weapons (`inbox/shirou/converted/`, pictures in `preview/`), and what the story says about his weapons and magic (`pipeline/shirou/references/lore.md`).
+- Skins: a look takes all moves from the hero's main look and can recolour it without a new model file. First recolour: Mydei "Midnight", filmed (`docs/decisions/004-skins-with-a-base.md`).
+- Madara's basic (war fan sweep) and light "Great Fire Annihilation" (three fire bursts, all enemies), both filmed in a battle and looked at. Small fault left: his foot slides 16 cm in the basic.
+
+## Decided for you
+- Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
+- Shirou now has a model, pictures and a kit link from you, so his full job runs, and not only the half he shares with Archer.
+- Shirou's moves get planned from the established story, because his kit link can't be read (see Stuck). They are easy to change once the kit is readable.
+- Madara's light does 0.56 of his attack to EVERY enemy (it was 1.68 to one), so the total against three is the same. Against a lone boss his basic (0.95) hits harder. Say so if you want it stronger.
+
+## Stuck
+- **Shirou's kit link** (`chatgpt.com/s/t_6b2e...`) only shows "This response couldn't load", 5 tries. Please share it again or paste the text into `pipeline/shirou/briefs/`.
+
+## To know
+- The downloaded Shirou pack also holds an undressed body. He is a schoolboy, so it was left out of everything converted. The download itself is untouched.
+
+## To play or listen to
+- Madara's basic and light.
+- Mydei in his "Midnight" look (blue cloth, gold armour), as soon as looks can be picked.
+
+## Notes
+- `START.md` has your own unsaved additions. They are left unsaved, like the four files in its section 7.
