@@ -6,7 +6,7 @@
 | Helper | Job | Folder | Agent id |
 |---|---|---|---|
 | implementer | Madara: the heavy (four-armed ember warrior) | helper-1 | (started 02:36) |
-| implementer | pick a look before a battle, remembered; Mash's outfits pickable | helper-2 | (started 02:26) |
+| implementer | Mash: hand on the shield's grip, mark on her hair, stiff skirt, shield bubbles; picture of the look switcher | helper-2 | (started 03:16) |
 | implementer | Welt, Mydei, Phainon: Star Rail's Japanese voices instead of English; cut battle-start, turn and victory lines | helper-3 | (started 03:00) |
 | implementer | Shirou: the uniform model through the pipeline (skeleton, look, standard moves) | helper-4 | (started 02:20) |
 
@@ -18,6 +18,7 @@
 - Madara's basic (war fan sweep) and light "Great Fire Annihilation" (three fire bursts, all enemies), both filmed in a battle and looked at. Small fault left: his foot slides 16 cm in the basic.
 - Gintoki speaks Japanese: 10 lines (8 real game clips of his actor, 2 made by the voice model from his voice), with English subtitles. His heavy was filmed with its line. The bone-posed face has no mouth shape, so his lips stay still.
 - Voices, who still speaks English: Welt, Mydei, Phainon (Star Rail's Japanese pack is on your PC), Alice (made; her Genshin Japanese voice exists), Madara (not in the game yet).
+- Pick a look: a "look" button on team select and on the Collection screen, remembered in the save, worn in the single battle and in the run. Mash's three outfits can be picked. Pictures: `~/gameboy-work/helper-2-pictures/`.
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
@@ -34,7 +35,7 @@
 ## To play or listen to
 - Madara's basic and light.
 - Gintoki's lines, `gintoki_fine` first (cut out of a longer sentence; nobody has listened). Files: `assets/audio/gintoki/voice/`.
-- Mydei in his "Midnight" look (blue cloth, gold armour), as soon as looks can be picked.
+- The look switcher: pick Mydei on team select, press "Mydei's look", choose "Midnight". Try mouse and gamepad: only the arrow key was tested.
 
 ## Notes
 - `START.md` has your own unsaved additions. They are left unsaved, like the four files in its section 7.
