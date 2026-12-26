@@ -666,5 +666,7 @@ func _wire_button(button: BaseButton) -> void:
 
 
 func _on_button_pressed(button: BaseButton) -> void:
+	if button.get_meta("silent_press", false):
+		return  # its owner plays its own sound
 	var back := map != null and String(button.name) in map.back_button_names
 	play_sfx(&"ui_back" if back else &"ui_click")

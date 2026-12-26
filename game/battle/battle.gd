@@ -148,6 +148,7 @@ const REHEARSE_MOVE_ARG := "--rehearse-move="
 const REHEARSE_ENEMY_ARG := "--rehearse-enemy="  # practise against this enemy instead of the dummy
 const REHEARSE_REPEAT_ARG := "--rehearse-repeat"  # play moves as from their second use in a battle (SkinData.repeat_timelines)
 const REHEARSE_CRIT_ARG := "--rehearse-crit"  # every hit of the practising hero that can crit does
+const REHEARSE_CHANGED_ARG := "--rehearse-changed"  # the practising hero starts with his changed moves
 const REHEARSE_KEYS := {KEY_Q: "basic", KEY_E: "light", KEY_R: "heavy", KEY_1: "ultimate", KEY_KP_1: "ultimate"}
 const REHEARSE_REPLAY_KEY := KEY_T
 const REHEARSE_KINDS := {"basic": MoveData.Kind.BASIC, "light": MoveData.Kind.LIGHT, "heavy": MoveData.Kind.HEAVY}
@@ -560,6 +561,8 @@ func _rehearsal_sim() -> BattleSim:
 	var practice := BattleSim.new([content.character(_rehearse_id)], enemies, content.balance(), seed_value)
 	if REHEARSE_CRIT_ARG in OS.get_cmdline_user_args():
 		practice.party[0].crit_chance = 1.0
+	if REHEARSE_CHANGED_ARG in OS.get_cmdline_user_args():
+		practice.party[0].transform()
 	return practice
 
 
@@ -1846,12 +1849,17 @@ func _present(ev: BattleEvent) -> void:
 			_sfx(&"skill_point")
 			hud.set_points(ev.value, sim.balance.skill_point_max)
 		BattleEvent.Type.ENERGY_CHANGED:
-			if ev.amount > 0 and ev.target.max_energy > 0 and ev.value >= ev.target.max_energy and ev.value - ev.amount < ev.target.max_energy:
+			if ev.amount > 0 and not ev.target.is_locked(MoveData.Kind.ULTIMATE) and ev.target.max_energy > 0 and ev.value >= ev.target.max_energy and ev.value - ev.amount < ev.target.max_energy:
 				_sfx(&"ultimate_charge")
 				if ev.target.is_party():
 					_voices.offer(&"ultimate_ready", ev.target)
 			statuses[ev.target.key].set_energy(ev.value, ev.target.max_energy)
 			hud.set_card_energy(ev.target, ev.value)
+		BattleEvent.Type.TRANSFORMED:
+			# Placeholder until the change has its own effect and clip. The buttons read the new moves next turn.
+			hud.refresh_card(ev.source)
+			if views.has(ev.source.key):
+				fx.ultimate(_style_for(ev.source, ev.move), views[ev.source.key].global_position, views[ev.source.key].chest_position())
 		BattleEvent.Type.SWAPPED:
 			_sfx(&"swap")
 			await _return_lunger()
@@ -2536,6 +2544,7 @@ func _build_hud() -> void:
 	hud.swap_pressed.connect(_on_swap_button)
 	hud.confirm_pressed.connect(_confirm_selected)
 	hud.card_pressed.connect(_on_card_pressed)
+	hud.locked_pressed.connect(_sfx.bind(&"ui_error"))
 	if _rehearse_id != &"":
 		hud.set_rehearsal()
 		_rehearsal_hint()
