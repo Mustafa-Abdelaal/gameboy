@@ -5,7 +5,7 @@
 ## Running now
 | Helper | Job | Folder | Agent id |
 |---|---|---|---|
-| implementer | Madara: the ultimate (two meteors) and its splash screen | helper-1 | (started 03:25) |
+| implementer | Madara: Japanese voice in all four moves; buttons back sooner after the ultimate; first damage number on the first meteor | helper-1 | (started 04:30) |
 | implementer | Mash: hand on the shield's grip, mark on her hair, stiff skirt, shield bubbles; picture of the look switcher | helper-2 | (started 03:16) |
 | implementer | voices at battle start, turn start, weakness break, victory (the plan's `G51`) | helper-3 | (started 03:35) |
 | implementer-hard | Kanshou and Bakuya as one shared weapon; Archer's sword field as a set two ultimates can open | helper-4 | (started 03:52) |
@@ -21,6 +21,7 @@
 - Pick a look: a "look" button on team select and on the Collection screen, remembered in the save, worn in the single battle and in the run. Mash's three outfits can be picked. Pictures: `~/gameboy-work/helper-2-pictures/`.
 - Madara's heavy "Ashen Warden: Four Blades": the four-armed ember warrior rises and strikes four times, the last blade three times as hard. Filmed and looked at. Left: Madara is tiny beside the 14 m warrior, a smoke puff lingers. All his moves have proper names now.
 - Shirou stands in the game in his school uniform: right size, painted folds, a mouth line, faces that blink, shout, wince and smile. He borrows Mydei's moves until his own are built, and isn't in runs yet.
+- Madara's ultimate "Tengai Shinsei" (two meteors, 8 s) and his splash screen. Filmed and looked at. Left: the buttons come back 1.5 s late, black smoke lingers. Next helper takes both.
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
@@ -37,7 +38,7 @@
 
 ## To play or listen to
 Pictures of tonight you can open: `F:\Projects\gameboy\reports\night_1226\`.
-- Madara's basic, light and heavy (the heavy is the one to see).
+- Madara's four attacks, the heavy and the ultimate first.
 - Gintoki's lines, `gintoki_fine` first (cut out of a longer sentence; nobody has listened). Files: `assets/audio/gintoki/voice/`.
 - The look switcher: pick Mydei on team select, press "Mydei's look", choose "Midnight". Try mouse and gamepad: only the arrow key was tested.
 
