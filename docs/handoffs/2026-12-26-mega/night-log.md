@@ -5,10 +5,10 @@
 ## Running now
 | Helper | Job | Folder | Agent id |
 |---|---|---|---|
-| implementer-hard | Madara: a face that blinks, shouts and winces | helper-1 | (started 06:45) |
-| implementer | Mash: her own basic and light | helper-2 | (started 04:50) |
-| implementer-hard | A second model that fights along (creature in a move, companion beside the hero, companion attacks) | helper-3 | (started 07:35) |
-| implementer | Shirou: build his basic and light from the plans | helper-4 | (started 06:50) |
+| implementer-hard | Kenshiro: bring back his face bones, give him a character entry | helper-1 | (started 08:32) |
+| implementer-hard | Mash: basic and light are built but the shield goes through her and does not face the enemy; steer the shield, then redo both | helper-2 | (started 07:35) |
+| implementer-hard | Jotaro (Part 4) and Star Platinum: import both, Star Platinum stands behind him and hits | helper-3 | (started 08:55) |
+| implementer | Shirou: his ultimate, Unlimited Blade Works | helper-4 | (started 08:55) |
 
 ## Done
 - The full check runs its six short read-only checks three at a time instead of one after another (`9c3255ab`, joined).
@@ -30,6 +30,11 @@
 - Madara speaks Japanese in all four moves, hurt and defeat: 11 of 13 lines are real game recordings, 2 are made by the voice model. His ultimate: the first damage number now shows on the first meteor, the black smoke is gone, the buttons come back about a second sooner (still 0.8 s later than planned). Worth a listen: "katon" may sound like "katan".
 - Shirou's four moves are planned from the Unlimited Blade Works story, each with its source (`pipeline/shirou/briefs/Shirou_moves.md`). The owner's kit replaces the plan when it can be read.
 - Alice speaks Japanese in all moves (5 of 12 lines are real clips, 7 made by the voice model). Alice, Gintoki and Mash have battle-moment lines too, all real recordings; not yet heard in a played battle. The boss's second phase has its own music, changing on the beat.
+- Shirou's basic "Trace On" and light "Trace, Again" (3 hits, his copies break), filmed and looked at. The film tool says no on small points (hand 0.7 to 0.8 m from the enemy, the blade covers it; one foot slides 16 cm).
+- 08:11: the full check PASSED, all 8 parts, on everything joined by 07:40.
+- Madara's face moves: blink, shout, wince, angry, a small cold smile, and a mouth that follows his Japanese lines. In a normal battle the camera is behind him when he's hit, so the wince hardly shows. Madara is finished.
+- Heroes can fight with a second model: a creature that appears in one move and leaves, a companion that stays beside the hero all fight (leaves when the hero falls, comes back on revival), and a companion that does the hitting while the hero stands. Filmed with Gilgamesh as a stand-in beside Archer (`docs/decisions/005-second-models.md`).
+- Shirou's heavy "Unbending Strike" (one thrust, the enemy flies back, his blades fall apart), passes the film tool. His light's last blow has bent knees now, and his blades fade as he comes home.
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.

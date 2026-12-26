@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" path="res://assets/characters/shirou/shirou_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/toon/shirou_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/traced/shirou_twin_blades.tres" id="blades"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/shirou_basic.tres" id="tl_basic"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/shirou_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/shirou_heavy.tres" id="tl_heavy"]
 
 [resource]
 script = ExtResource("script")
@@ -12,13 +15,13 @@ display_name = "Shirou (Default)"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Shared_mydei_idle"
-anim_attack = &"custom/Slash"
+anim_attack = &"custom/Shirou_Basic_TraceOn"
 anim_hit = &"imported/Shared_mydei_light_hit"
 anim_defeat = &"imported/Shared_mydei_defeat"
 move_anims = {
-&"shirou_basic": [&"imported/Shared_mydei_basic"],
-&"shirou_light": [&"imported/Shared_mydei_light"],
-&"shirou_heavy": [&"imported/Shared_mydei_heavy"],
+&"shirou_basic": [&"custom/Shirou_Basic_TraceOn"],
+&"shirou_light": [&"custom/Shirou_Light_TraceAgain"],
+&"shirou_heavy": [&"custom/Shirou_Heavy_UnbendingStrike"],
 &"shirou_ultimate": [&"imported/Shared_mydei_ultimate"]
 }
 toon_preset = ExtResource("style_toon")
@@ -30,3 +33,13 @@ moments = {
 &"victory": &"imported/Shared_mydei_victory"
 }
 traced_pair = ExtResource("blades")
+timelines = {
+&"shirou_basic": ExtResource("tl_basic"),
+&"shirou_light": ExtResource("tl_light"),
+&"shirou_heavy": ExtResource("tl_heavy")
+}
+move_hit_sounds = {
+&"shirou_basic": &"hit_heavy",
+&"shirou_light": &"hit_heavy",
+&"shirou_heavy": &"hit_heavy"
+}

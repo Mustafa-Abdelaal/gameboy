@@ -128,6 +128,9 @@ extends Resource
 @export var recolour: SkinRecolour
 ## Fire the unit carries at every moment until it falls (AuraFx on its skeleton). Null = none.
 @export var aura: AuraLook
+## A second model that stands at this hero's side through the fight (a stand, a familiar). Empty = none. A skin with a base
+## takes over the base's; `keep_own` with "companion" in it and this left empty = without.
+@export var companion: CompanionLook
 ## Effect shown when the unit arrives with its wave, and when it falls. Null = none.
 @export var appear_fx: MomentFx
 @export var defeat_fx: MomentFx

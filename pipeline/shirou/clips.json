@@ -1,5 +1,35 @@
 {
   "clips": {
+    "Shared_acheron_Ani_Skill03_01": {
+      "imported": "2026-12-26",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill03_01",
+        "bonemap": "res://tools/anim/bonemaps/hsr_unity.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh shirou \"pipeline/gintoki/work/sword_src/acheron/anim.glb\" --name Shared_acheron_Ani_Skill03_01 --library imported --bonemap res://tools/anim/bonemaps/hsr_unity.json --anim Ani_Skill03_01 --fingers --fit-body",
+      "source_animation": "Ani_Skill03_01",
+      "source_file": "pipeline/gintoki/work/sword_src/acheron/anim.glb"
+    },
+    "Shared_hsr_male_FastRun": {
+      "imported": "2026-12-26",
+      "library": "imported",
+      "options": {
+        "anim": "FastRun",
+        "bonemap": "res://pipeline/welt/bonemap.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported",
+        "loop": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh shirou \"pipeline/shirou/work/shared/hsr_male__FastRun.glb\" --name Shared_hsr_male_FastRun --library imported --loop --no-root-motion --bonemap res://pipeline/welt/bonemap.json --anim FastRun --fingers --fit-body",
+      "source_animation": "FastRun",
+      "source_file": "pipeline/shirou/work/shared/hsr_male__FastRun.glb"
+    },
     "Shared_mydei_basic": {
       "imported": "2026-12-26",
       "library": "imported",
@@ -148,6 +178,47 @@
       "redo": "tools/anim/import_clip.sh shirou \"pipeline/shirou/work/shared/mydei__Ani_TeamStandBy.glb\" --name Shared_mydei_victory --loop --no-root-motion --fingers --fit-body",
       "source_animation": "Ani_TeamStandBy",
       "source_file": "pipeline/shirou/work/shared/mydei__Ani_TeamStandBy.glb"
+    },
+    "Shared_saber_Ani_Skill03": {
+      "imported": "2026-12-26",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill03",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh shirou \"pipeline/shirou/work/shared/saber__Ani_Skill03.glb\" --name Shared_saber_Ani_Skill03 --library imported --anim Ani_Skill03 --fingers --fit-body",
+      "source_animation": "Ani_Skill03",
+      "source_file": "pipeline/shirou/work/shared/saber__Ani_Skill03.glb"
+    },
+    "Shared_ual1_Sword_Attack": {
+      "imported": "2026-12-26",
+      "library": "imported",
+      "options": {
+        "anim": "Sword_Attack",
+        "bonemap": "res://tools/anim/bonemaps/ue_mannequin.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh shirou \"assets/animations/ual1/UAL1_Standard.glb\" --name Shared_ual1_Sword_Attack --library imported --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Sword_Attack --fingers --fit-body",
+      "source_animation": "Sword_Attack",
+      "source_file": "assets/animations/ual1/UAL1_Standard.glb"
+    },
+    "Shared_ual2_Sword_Block": {
+      "imported": "2026-12-26",
+      "library": "imported",
+      "options": {
+        "anim": "Sword_Block",
+        "bonemap": "res://tools/anim/bonemaps/ue_mannequin.json",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh shirou \"assets/animations/ual2/UAL2_Standard.glb\" --name Shared_ual2_Sword_Block --library imported --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Sword_Block --fingers --fit-body",
+      "source_animation": "Sword_Block",
+      "source_file": "assets/animations/ual2/UAL2_Standard.glb"
     },
     "Stock_Block": {
       "imported": "2026-12-26",

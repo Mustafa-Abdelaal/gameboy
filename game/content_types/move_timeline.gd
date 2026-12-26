@@ -142,8 +142,8 @@ func _validate_bodies(out: PackedStringArray) -> void:
 		var where := "cue %s at frame %d" % [cue.kind, cue.frame]
 		if cue.who != TimelineCue.Who.TARGET and not TimelineCue.BODY_KINDS.has(cue.kind):
 			out.append("%s: 'who' belongs to %s cues" % [where, ", ".join(TimelineCue.BODY_KINDS)])
-		if not cue.path.is_empty() and not cue.kind in [&"path", &"prop", &"camera_move", &"light", &"dim", &"set", &"wear", &"steer"]:
-			out.append("%s: a path belongs to path, prop, camera_move, light, dim, set, wear and steer cues" % where)
+		if not cue.path.is_empty() and not cue.kind in [&"path", &"prop", &"camera_move", &"light", &"dim", &"set", &"wear", &"steer", &"companion"]:
+			out.append("%s: a path belongs to path, prop, camera_move, light, dim, set, wear, steer and companion cues" % where)
 		if cue.frames != 0 and not cue.kind in TimelineCue.LASTING_KINDS:
 			out.append("%s: 'frames' belongs to %s cues" % [where, ", ".join(TimelineCue.LASTING_KINDS)])
 		if cue.frames < 0:
@@ -183,6 +183,10 @@ func _validate_bodies(out: PackedStringArray) -> void:
 				_validate_prop(cue, where, out)
 			&"set":
 				_validate_set(cue, where, out)
+			&"companion":
+				_validate_companion(cue, where, out)
+				if cues.filter(func(c: TimelineCue) -> bool: return c != null and c.kind == &"companion").size() > 1:
+					out.append("%s: a move has one companion cue. Write everything it does in the lines of one" % where)
 			&"impact":
 				drawings += 1
 				if cue.frame != 0 or not cue.scope in [TimelineCue.Scope.FIRST_HIT, TimelineCue.Scope.LAST_HIT] or hits_in_turn or cue.frames <= 0:
@@ -244,6 +248,17 @@ static func _validate_prop(cue: TimelineCue, where: String, out: PackedStringArr
 	if cue.name.is_empty():
 		out.append("%s: which thing? Give it a 'name', like spark" % where)
 	var path := PropPath.parse(cue.path)
+	for problem in path.problems:
+		out.append("%s: %s" % [where, problem])
+	if path.problems.is_empty() and absf(path.frames[0] - cue.frame) >= 1.0:
+		out.append("%s: its first line starts at frame %s. Both count from the hit, so the cue's 'frame' must be that number too (without the half)" % [where, path.frames[0]])
+
+
+## The clips are checked against the model by tools/validate_content.gd.
+static func _validate_companion(cue: TimelineCue, where: String, out: PackedStringArray) -> void:
+	if cue.scope != TimelineCue.Scope.MOVE:
+		out.append("%s: the companion goes once in a move: scope must be MOVE" % where)
+	var path := CompanionPath.parse(cue.path)
 	for problem in path.problems:
 		out.append("%s: %s" % [where, problem])
 	if path.problems.is_empty() and absf(path.frames[0] - cue.frame) >= 1.0:

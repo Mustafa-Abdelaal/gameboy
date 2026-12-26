@@ -16,7 +16,7 @@ enum Scope {
 const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off", &"tell",
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip", &"fx_schedule",
 		&"path", &"speed", &"hide", &"show", &"react", &"finisher",
-		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up", &"look", &"jolt", &"wear", &"blade", &"steer"]
+		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up", &"look", &"jolt", &"wear", &"blade", &"steer", &"companion"]
 
 ## The kinds that make up an ultimate's opening. They need no target, and only the opening of a timeline
 ## with `hits_in_turn` plays them.
@@ -36,6 +36,9 @@ const PAIRS := {
 ## The name of a look cue whose head turns to the player: to the camera, wherever it stands.
 const LOOK_AT_CAMERA: StringName = &"camera"
 
+## The kind that sends the companion of the attacker's skin (CompanionPath), and what a camera or a head calls it to follow it.
+const COMPANION: StringName = &"companion"
+
 ## The kinds that act on one body, chosen by `who`.
 const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show", &"gust", &"look", &"wear", &"blade", &"steer"]
 
@@ -43,7 +46,7 @@ const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show", &"gust", &"loo
 const WORN: Array[StringName] = [&"soot", &"crooked_hat"]
 
 ## What a blade cue does with the weapons a fighter makes by magic (TracedWeapons.VERBS): both hands, or the named one.
-const BLADE_VERBS: Array[StringName] = [&"trace", &"trace_left", &"trace_right", &"shatter", &"shatter_left", &"shatter_right"]
+const BLADE_VERBS: Array[StringName] = [&"trace", &"trace_left", &"trace_right", &"shatter", &"shatter_left", &"shatter_right", &"leave"]
 
 ## With scope LAST_HIT: what belongs to the blow, and so to the last one that really lands on each target. A body cue
 ## (BODY_KINDS) counts as one when `who` is TARGET.

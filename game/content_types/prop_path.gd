@@ -5,6 +5,8 @@ extends RefCounted
 ## Frames count from the hit (0), 30 a second; halves are allowed. A line lasts until the next one begins. The last
 ## one may say when it ends ("8>30 fade on_target 0.6 0"), else it lasts PropCueConfig.last_frames. Sizes are the
 ## thing's width in metres. A `grow` at another place than the line before glides there.
+## A line may end in the clip the thing plays meanwhile (ClipWords): "-40 appear front_of_target 1 clip Ani_Skill01 hit 32".
+## Without one it plays the clip named like the verb, and a creature (CreatureProp) goes on with the clip before.
 ## `where` is a place, for `fly` a way through the air. A flight starts where the line before it left the thing
 ## (drift_off: slowly at first, then faster and faster) and lands at the place of the line after it, or in the target's chest when it is the last.
 
@@ -15,7 +17,10 @@ const ON_TARGET := &"on_target"
 ## around_target: a ring at the target's waist. floor: the ground at the target's feet.
 ## beside_hero: in the air next to the attacker, on the side the cameras do not stand, further out the bigger it is.
 ## between_enemies: the ground in the middle of all the move's enemies.
-const PLACES: Array[StringName] = [&"R_hand", &"L_hand", &"between_hands", &"above_target", &"around_target", ON_TARGET, &"floor", &"between_enemies", &"above_enemies", &"behind_hero", &"beside_hero"]
+## front_of_target: the ground before the target, on the attacker's side. above_hero: over the attacker's head.
+const PLACES: Array[StringName] = [&"R_hand", &"L_hand", &"between_hands", &"above_target", &"around_target", ON_TARGET, &"floor", &"between_enemies", &"above_enemies", &"behind_hero", &"beside_hero", &"front_of_target", &"above_hero"]
+## Where a creature stands on the ground, whatever the height of the place is for a thing.
+const GROUND: Array[StringName] = [ON_TARGET, &"around_target", &"floor", &"between_enemies", &"behind_hero", &"beside_hero", &"front_of_target"]
 const WAYS: Array[StringName] = [&"straight", &"low_arc", &"high_arc", &"drift_off"]
 ## Where `_read` finds each word of a line.
 enum Word { FRAME, VERB, WHERE, FROM, TO, TOO_MANY }
@@ -26,6 +31,7 @@ var verbs: Array[StringName] = []
 var places: Array[StringName] = []
 var sizes_from := PackedFloat32Array()
 var sizes_to := PackedFloat32Array()
+var clips: Array[ClipWords] = []  # per line, null = none written
 ## What is wrong with the lines, one plain sentence each. Lines with problems are not played.
 var problems := PackedStringArray()
 
@@ -59,6 +65,13 @@ func end_of(i: int, last_frames: Dictionary[StringName, int]) -> float:
 	return frames[i] + last_frames.get(verbs[i], 1)
 
 
+## The line whose clip runs in line `i`: the last one up to it that names a clip, -1 when there is none.
+func clip_line(i: int) -> int:
+	while i >= 0 and clips[i] == null:
+		i -= 1
+	return i
+
+
 func in_hand(i: int) -> bool:
 	return places[i] in HANDS
 
@@ -70,6 +83,13 @@ func landing_of(i: int) -> StringName:
 
 func _read(line: String) -> void:
 	var words := line.strip_edges().split(" ", false)
+	var clip: ClipWords = null
+	var clip_at := words.find(ClipWords.WORD)
+	if clip_at >= 0:
+		clip = ClipWords.read(words.slice(clip_at))
+		words = words.slice(0, clip_at)
+		if not clip.problem.is_empty():
+			problems.append("prop line \"%s\": %s" % [line, clip.problem])
 	if words.size() <= Word.FROM or words.size() > Word.TOO_MANY:
 		problems.append("prop line \"%s\" must be: frame, verb, where, size, and a second size if it changes, like \"-11 appear R_hand 0.03 0.12\"" % line)
 		return
@@ -106,3 +126,4 @@ func _read(line: String) -> void:
 	places.append(where)
 	sizes_from.append(sizes[0].to_float())
 	sizes_to.append(sizes[-1].to_float())
+	clips.append(clip)

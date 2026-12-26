@@ -30,11 +30,11 @@ A | -111>-41  | run    | body       | forward | bent    | lean   | run      | ev
 A | -41>-21   | gather | R_hand     | back    | bent    | lean   | step_L   | build | plants the front foot, white blade back behind his right shoulder; black blade in front of his chest in the left hand | ual1/Sword_Attack 0.03-0.24
 A | -21>-6    | wait   | R_hand     | none    | bent    | slight | planted  | drift | holds the white blade back for a moment; black blade in front of him in the left hand | ual1/Sword_Attack 0.24-0.26
 A | -6>2      | strike | R_hand     | down_forward | deep | lean | step_L  | burst | first cut: the white blade comes down across the enemy; left hand with the black blade swings back | ual1/Sword_Attack 0.38-0.51
-A | 2>22      | gather | L_hand     | up      | bent    | slight | planted  | build | the left arm lifts the black blade over his head; the empty right hand drops to his side | recipe
+A | 2>22      | gather | L_hand     | up      | bent    | slight | step_R   | build | the left arm lifts the black blade over his head; the empty right hand drops to his side | recipe
 A | 22>26     | strike | L_hand     | down_forward | bent | lean | planted | burst | second cut: the left hand chops the black blade down across the enemy the other way; right hand by his side | recipe
-A | 26>46     | gather | both_hands | up      | bent    | none   | planted  | build | both fists go up over his head and a new pair of blades draws itself in them | recipe
-A | 46>50     | strike | both_hands | down_forward | deep | deep | step_L  | burst | third blow: he slams both fists down with both blades and his whole weight | recipe
-A | 50>66     | hold   | both_hands | none    | deep    | deep   | planted  | drift | stays down where the blow ended, both blades low in front of him, looking up at the enemy | recipe
+A | 26>46     | gather | both_hands | up      | bent    | none   | planted  | build | both fists go up over his head and a new pair of blades draws itself in them | saber/Ani_Skill03 0.70-1.18
+A | 46>50     | strike | both_hands | down_forward | deep | deep | step_L  | burst | third blow: he slams both fists down with both blades and his whole weight | saber/Ani_Skill03 1.40-1.95
+A | 50>66     | hold   | both_hands | none    | deep    | deep   | step_R   | drift | stays down where the blow ended, both blades low in front of him, looking up at the enemy | saber/Ani_Skill03 2.00-2.30
 A | 66>70     | vanish | body       | back    | upright | none   | hidden   | even  | not seen |
 A | 70>80     | ready  | none       | none    | upright | none   | planted  | ease  | stands in his place as at the start, the twin blades fade out of his hands and leave them empty at his sides |
 E | -119>-64 | stand   | in its idle
@@ -83,4 +83,5 @@ D | 25>30    | left blade | shatters
 D | 30>46    | blades | traced
 D | -111>-41 | hair and coat | blown back by the run
 D | 0>60     | hair and coat | one soft swing with each blow
+D | 70>80    | blades | fades
 ```
