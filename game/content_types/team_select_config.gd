@@ -42,6 +42,13 @@ static var _cached: TeamSelectConfig
 @export var chip_gap: int = 0
 @export var chip_icon_side: float = 0.0
 
+@export_group("Looks panel")
+## How much the rest of the screen darkens while the looks panel is open (0 to 1).
+@export var look_dim: float = 0.0
+@export var look_portrait: float = 0.0
+## Top and bottom edge of the panel and model where the picker brings its own.
+@export var look_margin: float = 0.0
+
 @export_group("Hero view")
 @export var view_element_side: float = 0.0
 @export var view_size: Vector2

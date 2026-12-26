@@ -432,7 +432,8 @@ func _open_looks() -> void:
 	if _picker != null or not HeroLooks.has_choice(hero):
 		return
 	var from := get_viewport().gui_get_focus_owner()
-	_picker = LookPicker.open(self, hero)
+	var dim: Array[Control] = [_roster, $Places, _start, _back, _battle, _chips, _chip_name, _hints, $Title]
+	_picker = LookPicker.open(self, hero, _view, _info, dim, [_looks])
 	_picker.closed.connect(func() -> void:
 		_picker = null
 		if from != null:
