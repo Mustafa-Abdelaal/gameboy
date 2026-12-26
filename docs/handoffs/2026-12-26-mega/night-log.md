@@ -5,8 +5,6 @@
 ## Running now
 | Helper | Job | Folder | Agent id |
 |---|---|---|---|
-| implementer | Mash: her heavy, Rampart Slam | helper-2 | (started 09:30) |
-| implementer-hard | Jotaro (Part 4) and Star Platinum: import both, Star Platinum stands behind him and hits | helper-3 | (started 08:55) |
 | implementer | Shirou: his splash screen | helper-4 | (started 10:05) |
 
 ## Done
@@ -39,6 +37,8 @@
 - Shirou's ultimate "Unlimited Blade Works" (7.8 s, one blow, same damage as before). The film tool says no three times about his warm skin colour in the dawn light. Not measured: how much the sword field costs on the real graphics card (in software drawing a frame takes 28% longer). Rocks from the blow stay on the arena floor for a moment.
 - Kenshiro is in the game: his model rebuilt from his original file with his face bones (16 faces), portrait, 940 HP and 145 attack, attacks borrowed from bare-handed heroes. Left: his own moves (feet slide in the borrowed basic and heavy), cloth movement, a picture of him being hit, his own names checked.
 - `tools/pipeline/style_compare.sh <hero> compare` ran forever when `original` had not run first, and blocked all heavy jobs twice tonight; it now stops at once and says so.
+- Jotaro (Part 4) with Star Platinum: he stands still, the stand goes and hits (basic one punch, light five, heavy an uppercut). Borrowed moves until the owner writes his. All three pass the film tool. Left: his ultimate is borrowed and was not looked at with the stand; no pictures of the menus; no rows in `pipeline/board.json` (owner's unsaved file).
+- Mash's heavy "Shield Slam": leap, slam, the ground breaks, her face behind the planted shield; no stun. About 4 s. Left: her fringe covers one eye in the face shot; not filmed in full armour. Trap: `move.sh mash wire` on this form undoes hand edits in `mash_heavy.tres` (camera `mash_slam_leap`, face cues at 16).
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
