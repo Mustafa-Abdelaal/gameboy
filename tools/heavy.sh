@@ -22,8 +22,8 @@ here="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 line="$*"; pool=both; mb=2000; linux_mb=""; alone=1; full=0; film=0
 case "$line" in
   *verify.sh*) pool=win; mb=7000; full=1 ;;
-  *test.sh*test_battle_scene*) pool=win; mb=6000 ;;
-  *test.sh*test_content_registry*) pool=win; mb=7000 ;;   # loads every hero and effect at once
+  *test.sh*test_battle_scene*) pool=win; mb=2100 ;;
+  *test.sh*test_content_registry*) pool=win; mb=2000 ;;   # loads every hero and effect once
   *test.sh*res://*) pool=win; mb=2500 ;;
   *test.sh*) pool=win; mb=7000; full=1 ;;
   *face_sheet*) pool=wsl; mb=4200; alone=0 ;;   # only reads the project: may run beside a test run or import of the same folder
@@ -48,8 +48,8 @@ max=${HEAVY_MAX:-$max}
 FULL_MB=4200   # a film: 2.7 GB of its own plus 1.4 GB shared, measured 4204 MB on 25 Dec 2026
 HOST_MB=500     # Windows must have this much free when a Linux job starts (WSL lives in Windows memory)
 CHECK_MB=1500  # a --headless check or test file, measured 1.3 GB
-BATTLE_TEST_MB=6000   # tests/integration/test_battle_scene.gd alone, measured up to 5883 MB on 25 Dec 2026
-REGISTRY_TEST_MB=7000   # tests/integration/test_content_registry.gd alone, measured up to 6860 MB on 25 Dec 2026
+BATTLE_TEST_MB=2100   # tests/integration/test_battle_scene.gd alone, measured 1845 MB on 26 Dec 2026
+REGISTRY_TEST_MB=2000   # tests/integration/test_content_registry.gd alone, measured 1761 MB on 26 Dec 2026
 wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_MB -v all=$REGISTRY_TEST_MB -v small=$CHECK_MB '$2 ~ /^Godot_v4/ && /linux/ {g=(/test_battle_scene/ ? big : /test_content_registry/ ? all : / --headless/ ? small : full)-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
 films_running() { ps -eo comm,args | awk '$1 ~ /^Godot_v4/ && /linux/ && !/ --headless/ {n++} END {print n+0}'; }
 wsl_free() { echo $(( $(free -m | awk '/^Mem:/{print $7}') - $(wsl_growing) )); }   # may go below zero

@@ -14,6 +14,8 @@ extends RefCounted
 
 const DEFAULT_ROOT := "res://content"
 const RESOURCE_EXTENSIONS := ["tres", "res"]
+## The files reload() reads again wherever they are.
+const RELOADED_EXTENSIONS := ["tres", "tscn", "gdshader"]
 const DEFAULT_BALANCE_ID := &"balance"
 const DEFAULT_SANDBOX_ID := &"sandbox"
 const DEFAULT_ENDLESS_ID := &"endless"
@@ -54,16 +56,43 @@ func load_all(cache_mode: ResourceLoader.CacheMode = ResourceLoader.CACHE_MODE_R
 		_by_type[type][id] = res
 
 
-## Loads everything again from disk, skipping the cache for each file and the
-## files it points to, so edits made while the game runs show up. The returned
-## resources are new objects: fetch them from the registry again afterwards.
+## Loads everything again from disk, so edits made while the game runs show up.
+## The returned resources are new objects: fetch them from the registry again
+## afterwards. Only text files (content, scenes, resources, shaders) are read
+## again. Models, textures and sounds stay as loaded: reading them all a second
+## time took about 5 GB more memory.
 func reload() -> void:
 	var circles := SkinData.file_circles(skin_files())
-	if not circles.is_empty():  # skipping the cache would follow the circle for ever
+	if not circles.is_empty():  # loading again would follow the circle for ever
 		for problem in circles:
 			push_error("reload stopped, the old content stays: %s" % problem)
 		return
-	load_all(ResourceLoader.CACHE_MODE_IGNORE_DEEP)
+	var seen := {}
+	for res in _all:
+		_forget(res, seen)
+	load_all()
+
+
+## Takes `value`, and every text resource it points to, out of Godot's cache, so
+## the next load reads the file. Objects already held keep their old values.
+func _forget(value: Variant, seen: Dictionary) -> void:
+	if value is Array:
+		for item: Variant in value:
+			_forget(item, seen)
+	elif value is Dictionary:
+		for key: Variant in value:
+			_forget(key, seen)
+			_forget(value[key], seen)
+	elif value is Resource:
+		var res := value as Resource
+		var file := res.resource_path.get_slice("::", 0)
+		if seen.has(res) or not (file.begins_with(root + "/") or file.get_extension() in RELOADED_EXTENSIONS):
+			return
+		seen[res] = true
+		for property in res.get_property_list():
+			if property.usage & PROPERTY_USAGE_STORAGE:
+				_forget(res.get(property.name), seen)
+		res.resource_path = ""
 
 
 ## The files in the content folder's `skins/`.
