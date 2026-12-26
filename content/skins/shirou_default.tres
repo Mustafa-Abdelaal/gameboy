@@ -9,9 +9,11 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/shirou_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/shirou_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/shirou_ultimate_takeover.tres" id="ult_takeover"]
+[ext_resource type="Texture2D" path="res://assets/icons/shirou.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
+portrait = ExtResource("portrait_tex")
 id = &"shirou_default"
 display_name = "Shirou (Default)"
 model_scene = ExtResource("m")

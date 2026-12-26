@@ -1,0 +1,21 @@
+{
+ "shots": [
+  {
+   "clip": "custom/Shirou_Ultimate_UnlimitedBladeWorks",
+   "t": 2.7,
+   "yaw": 18,
+   "pitch": -10,
+   "roll": -11,
+   "zoom": 0.8,
+   "size": 2048,
+   "blades": true,
+   "face": "angry",
+   "face_the_camera": true,
+   "key": ["#fff4ea", 0.6, -20, 20],
+   "fill": ["#8a70ff", 0.25, -5, -60],
+   "rim": ["#ff8a30", 0.7, -12, 148],
+   "ambient": 0.15,
+   "out": "/tmp/claude-1000/s/898378251367/scratchpad/h4_shirou/full.png"
+  }
+ ]
+}

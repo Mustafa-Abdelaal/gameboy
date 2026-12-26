@@ -8,7 +8,8 @@ extends SceneTree
 ##   fov, zoom, pan [x, y] (shares of the picture), face (expression id), face_the_camera (turns the head to the lens),
 ##   bones {"Name": [x, y, z]} (degrees added to the pose), hide / show ["node name" or "Holder/node" under the skeleton],
 ##   key [colour, energy, pitch, yaw], fill [...], rim [...] (rim yaw 180 = from behind), ambient,
-##   toon (true: turns the model's plain materials into two-tone ones)
+##   toon (true: turns the model's plain materials into two-tone ones),
+##   blades (true: the skin's traced pair is in its hands, fingers closed round the grips)
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
 ## The bones the picture is framed by.
@@ -114,6 +115,8 @@ func _shot(skin: SkinData, s: Dictionary) -> bool:
 			var found: Array = [skel.get_node(n)] if skel.has_node(n) else model.find_children(n, "Node3D", true, false)
 			for node in found:
 				(node as Node3D).visible = names == "show"
+	if bool(s.get("blades", false)) and skin.traced_pair != null:
+		_hold_blades(skel, player, skin.traced_pair)
 	await process_frame
 	# face shading follows the head
 	var head := skel.find_bone("Head")
@@ -165,6 +168,28 @@ func _shot(skin: SkinData, s: Dictionary) -> bool:
 	vp.queue_free()
 	await process_frame
 	return err == OK
+
+
+## The traced weapons as the battle fits them (TracedWeapons), with the grip hands' finger shape.
+func _hold_blades(skel: Skeleton3D, player: AnimationPlayer, pair: TracedPair) -> void:
+	for hand: Array in [["RightHand", pair.right_weapon, pair.right_offset, pair.right_rotation_degrees],
+			["LeftHand", pair.left_weapon, pair.left_offset, pair.left_rotation_degrees]]:
+		if hand[1] == null:
+			continue
+		var holder := BoneAttachment3D.new()
+		holder.bone_name = hand[0]
+		skel.add_child(holder)
+		var weapon := (hand[1] as PackedScene).instantiate() as Node3D
+		weapon.position = hand[2]
+		weapon.rotation_degrees = hand[3]
+		holder.add_child(weapon)
+	if pair.grip_clip != &"" and player.has_animation(pair.grip_clip):
+		var grip := GripHands.new()
+		skel.add_child(grip)
+		grip.learn(skel, player.get_animation(pair.grip_clip), pair.grip_clip_second)
+		for side in GripHands.SIDES:
+			grip.close(side, true, 0.0)
+		grip.snap()
 
 
 ## [colour, energy, pitch, yaw]; yaw 0 shines from the front.

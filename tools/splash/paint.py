@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Finishes a splash card: paints the decorative shape behind (and a little in front of) a rendered hero.
-Usage: paint.py <alice|gintoki|madara> <render.png> <out.png>
+Usage: paint.py <alice|gintoki|madara|shirou> <render.png> <out.png>
 The render comes from tools/anim/render_splash.sh with tools/splash/<hero>.json. PIL only, fixed random seed.
 The card (SplashCard) shows about the middle 69% of the picture's height, so the figure stays inside that."""
 import math
@@ -416,10 +416,72 @@ def madara_ribbons(rng):
     return back, front
 
 
-def figure(path, height, centre):
-    """The render, cropped to the hero and placed: `height` pixels tall at most, its middle at `centre`."""
+def stuck_sword(img, tip, length, a, colour, edge):
+    """A sword standing in the ground: `tip` is where it goes in, `a` leans it (0 = upright)."""
+    def at(x, y):
+        return turn((x * length, y * length), tip, a)
+    for grow, ink in ((1.5, edge), (1.0, colour)):
+        w = 0.042 * grow
+        poly(img, [at(0, 0.02), at(-w, -0.09), at(-w, -0.74), at(w, -0.74), at(w, -0.09)], ink)
+        poly(img, [at(-0.15, -0.72 + 0.014 * grow), at(-0.02, -0.78), at(0.02, -0.78), at(0.15, -0.72 + 0.014 * grow),
+                   at(0, -0.735 + 0.02 * grow)], ink)
+        poly(img, [at(-w * 0.55, -0.75), at(-w * 0.55, -0.95), at(w * 0.55, -0.95), at(w * 0.55, -0.75)], ink)
+        poly(img, [at(0, -1.02), at(-w, -0.97), at(0, -0.93), at(w, -0.97)], ink)
+
+
+def shirou_back(rng):
+    art = layer()
+    under = layer()
+    brush_blob(under, (1055, 990), 730, 665, rgba("#f0963a"), rng, 0.12, 40)
+    art.alpha_composite(under)
+    patch = layer()
+    brush_blob(patch, (1024, 1010), 690, 640, rgba("#2c1650"), rng, 0.1, 36)
+    sky = gradient(patch, "#2a1452", "#8a3a78", 380, 1100)
+    low = gradient(patch, "#8a3a78", "#ffa03c", 1100, 1500)
+    sky.paste(low.crop((0, 1100 * SS, W, W)), (0, 1100 * SS))
+    art.alpha_composite(sky)
+    soft = layer()
+    ImageDraw.Draw(soft).ellipse([pt((600, 820)), pt((1450, 1640))], fill=rgba("#ffd27a", 210))
+    art.alpha_composite(inside(soft.filter(ImageFilter.GaussianBlur(130 * SS)), patch))
+    # the two great gears of his sky
+    gear(art, (1500, 610), 330, 18, rgba("#1b0c30", 235), 0.56, 0.15)
+    gear(art, (500, 800), 230, 14, rgba("#1b0c30", 215), 0.54, 0.4)
+    # the hill and the swords standing on it
+    hill = layer()
+    poly(hill, [(250, 1470), (520, 1390), (800, 1470), (1150, 1520), (1480, 1410), (1820, 1460), (1820, 1800), (250, 1800)],
+         rgba("#2a0f22"))
+    art.alpha_composite(inside(hill, patch))
+    for tip, length, a in (((420, 1440), 470, -0.16), ((575, 1425), 330, 0.1), ((700, 1480), 240, -0.05),
+                           ((1420, 1450), 300, -0.12), ((1575, 1440), 500, 0.14), ((1720, 1470), 330, 0.28),
+                           ((330, 1500), 260, -0.3)):
+        stuck_sword(art, tip, length, a, rgba("#1a0a1e"), rgba("#ffb45a", 210))
+    return art
+
+
+def shirou_ribbons(rng):
+    back, front = layer(), layer()
+    violet, orange, yellow = rgba("#6a2c94"), rgba("#ff7a22"), rgba("#ffd56a")
+    ribbon(back, [(260, 1520), (560, 1200), (1400, 800), (1850, 330)], 120, orange, yellow, head=0.55)
+    ribbon(back, [(300, 640), (420, 330), (900, 250), (1350, 330)], 70, violet, rgba("#c58cff"), head=0.4)
+    ribbon(front, [(270, 1300), (560, 1800), (1350, 1800), (1820, 1220)], 95, orange, yellow, rgba("#3a1250", 230), 0.55)
+    ribbon(front, [(420, 1580), (820, 1760), (1320, 1720), (1700, 1500)], 34, violet, rgba("#c58cff"))
+    for _ in range(130):
+        c = (rng.uniform(280, 1780), rng.uniform(330, 1720))
+        if 750 < c[0] < 1300 and 460 < c[1] < 1400:    # his body and face
+            continue
+        length = rng.uniform(12, 55)
+        a = -math.pi / 2 + rng.uniform(-0.2, 0.8)
+        poly(front, ribbon_shape([c, turn((length / 2, 0), c, a), turn((length, 0), c, a)], rng.uniform(6, 14), 0.3),
+             rgba(rng.choice(["#ffe9a8", "#ffb03a", "#ff6a22"])))
+    return back, front
+
+
+def figure(path, height, centre, keep=1.0):
+    """The render, cropped to the hero and placed: `height` pixels tall at most, its middle at `centre`.
+    `keep` is the share of the hero's height that stays, from the top (under 1 = cut at the knees or so)."""
     img = Image.open(path).convert("RGBA")
     img = img.crop(img.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
+    img = img.crop((0, 0, img.width, int(img.height * keep)))
     k = min(height * SS / img.height, 1560 * SS / img.width)
     img = img.resize((int(img.width * k), int(img.height * k)), Image.LANCZOS)
     out = layer()
@@ -443,6 +505,8 @@ HEROES = {
                 "ink": "#070b1c", "rim": "#eef6ff", "glow": "#8cc4ff", "seed": 11},
     "madara": {"back": madara_back, "ribbons": madara_ribbons, "height": 1330, "centre": (1024, 1050),
                "ink": "#140306", "rim": "#ffe2b0", "glow": "#ff8a2a", "seed": 5},
+    "shirou": {"back": shirou_back, "ribbons": shirou_ribbons, "height": 1270, "centre": (1024, 1030), "keep": 0.72,
+               "ink": "#14061c", "rim": "#fff0cc", "glow": "#ffb04a", "seed": 9},
 }
 
 
@@ -453,7 +517,7 @@ def main():
     art = h["back"](rng)
     back, front = h["ribbons"](rng)
     art.alpha_composite(back)
-    fig = figure(render, h["height"], h["centre"])
+    fig = figure(render, h["height"], h["centre"], h.get("keep", 1.0))
     art.alpha_composite(outline(fig, rgba(h["glow"], 165), 20).filter(ImageFilter.GaussianBlur(28 * SS)))
     art.alpha_composite(outline(fig, rgba(h["rim"]), 9))
     art.alpha_composite(outline(fig, rgba(h["ink"]), 3))
