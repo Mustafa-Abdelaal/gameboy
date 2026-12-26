@@ -24,7 +24,7 @@ SPEED_OK = dict(strike=('burst',), wait=('drift',), hold=('drift',), vanish=('ev
 # Optional lanes: letter -> (number of fields, {field number: allowed words}). The first field is always start>end.
 LANE = dict(F=(4, {1: 'neutral half_smile grin wide_smile focused cold angry pain surprised innocent blink smug oh pleased comic_pause effort calm_menace relief determined wink'.split(), 2: 'target hand prop ally up down camera closed away ahead'.split()}),
             H=(3, {1: 'relaxed open claw fist point flick pinch cup flat grip'.split(), 2: 'relaxed open claw fist point flick pinch cup flat grip'.split()}),
-            P=(6, {2: 'appear grow rattle spin held fly open hover lock burst fade'.split(), 3: 'R_hand L_hand between_hands straight low_arc high_arc drift_off above_target around_target on_target floor behind_hero beside_hero'.split()}),
+            P=(6, {2: 'appear grow rattle spin held fly open hover lock burst fade'.split(), 3: 'R_hand L_hand between_hands straight low_arc high_arc drift_off above_target around_target on_target floor behind_hero beside_hero front_of_target above_hero'.split()}),
             V=(5, {}), M=(5, {1: 'neutral hand shoulder low_wide wide target face behind high'.split(), 2: 'still push pull follow whip orbit cut return shake'.split()}),
             W=(3, {}), T=(3, {}), D=(3, {}))
 HEAD = 'MOVE HERO KIND TARGET SENTENCE FEEL REFERENCE MUST_READ_AS MUST_NOT WEAPON COLOUR'.split()

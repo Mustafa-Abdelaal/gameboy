@@ -117,7 +117,11 @@ static func skin_cue_problems(skins: Array, faces: Array, owners: Dictionary, pr
 					out.append("%s: strength %s is outside %s to 1" % [where, cue.strength, face.min_strength])
 				elif cue.kind == &"prop":
 					for owner: StringName in owners.get(skin.id, []):
-						if PropCueConfig.scene_path(cue.name, owner, prop_dir).is_empty():
+						var thing := PropCueConfig.scene_path(cue.name, owner, prop_dir)
+						if not thing.is_empty():
+							for problem in PropCueConfig.clip_problems(cue, thing):
+								out.append("%s: %s" % [where, problem])
+						else:
 							noted["%s: the prop '%s' has no scene yet, so nothing shows. Make %s/%s_%s.tscn, or %s.tscn for everybody" % [where, cue.name, prop_dir, owner, cue.name, cue.name]] = true
 				elif cue.kind == &"set":
 					for owner: StringName in owners.get(skin.id, []):

@@ -85,6 +85,19 @@ def num(value):
     return "%g" % (round(value, 2) + 0)
 
 
+def split_clip(text, precise):
+    """A row's words and the clip words behind them (ClipWords): "1.2 clip Skill01 hit 32 on 14" -> ("1.2 ", ["clip", ...]).
+    `hit` is a frame of the clip and stays, `on` is a frame of the form and goes to the timeline."""
+    found = re.search(r"\bclip\s+\S+.*$", text)
+    if not found:
+        return text, []
+    words = found[0].split()
+    for i, word in enumerate(words[:-1]):
+        if word == "on" and re.fullmatch(r"-?\d+(\.\d+)?", words[i + 1]):
+            words[i + 1] = num(precise(float(words[i + 1])))
+    return text[:found.start()], words
+
+
 def read(path):
     with open(os.path.join(ROOT, path), encoding="utf-8") as f:
         return f.read()
@@ -622,8 +635,9 @@ def build(cid, moment, head, rows, old_text):
     for prop, lines in props.items():
         path = []
         for i, r in lines:
-            sizes = re.findall(r"\d+(?:\.\d+)?", r[4])[:2]
-            path.append(" ".join([num(precise(span(r)[0])), r[2], r[3]] + sizes))
+            said, clip = split_clip(r[4], precise)
+            sizes = re.findall(r"\d+(?:\.\d+)?", said)[:2]
+            path.append(" ".join([num(precise(span(r)[0])), r[2], r[3]] + sizes + clip))
         begin, end = (precise(f) for f in span(lines[-1][1]))
         if end - begin > prop_frames(lines[-1][1][2]):    # shorter than the game's own length: a burst of 1 frame cannot be seen
             path[-1] = path[-1].replace(num(begin), "%s>%s" % (num(begin), num(end)), 1)

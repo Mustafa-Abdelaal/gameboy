@@ -375,6 +375,15 @@ class Wire(unittest.TestCase):
         self.wire(LIGHT)
         self.assertIn('"19 fade on_target 0.60 0"', wm.read(TIMELINE.replace("basic", "light")))
 
+    def test_a_creature_row_ends_in_its_clip(self):
+        self.assertEqual(wm.split_clip("0.6 > 0 m", float), ("0.6 > 0 m", []))
+        self.assertEqual(wm.split_clip("1.2 clip Ani_Skill01 hit 32 on 14", lambda f: f / 2), ("1.2 ", "clip Ani_Skill01 hit 32 on 7".split()))
+        head, rows = wm.check_form.parse(wm.check_form.forms(BASIC)[0])
+        rows["P"][-1] = ["0>80", "spark", "fade", "on_target", "1 clip Ani_Skill01 hit 32", "-"]
+        plan = wm.build("alice", head["KIND"], head, rows, "")
+        line = [c for c in plan["cues"] if c["kind"] == "prop"][-1]["path"][-1]
+        self.assertEqual(line, "0>40 fade on_target 1 clip Ani_Skill01 hit 32")
+
     def test_a_heavy_hit_does_not_make_the_effects_bigger_than_the_form_says(self):
         self.wire(HEAVY)
         weights = re.findall(r'weight = &"(\w+)"', wm.read(SCHEDULE.replace("basic", "heavy")))

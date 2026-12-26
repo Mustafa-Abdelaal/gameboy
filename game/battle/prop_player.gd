@@ -27,6 +27,8 @@ class Prop:
 	var turned := 0.0  # radians
 	var from := Vector3.ZERO  # where the running flight began
 	var way := Vector3.ZERO  # of the running flight, right now
+	var held := 0.0  # frames a hit-stop held its clip in this line
+	var last_frame := 0.0
 
 ## Returns true once the player pressed skip: everything goes.
 var skipped := Callable()
@@ -117,6 +119,11 @@ func _advance(prop: Prop, delta: float) -> void:
 	prop.node.visible = line >= 0
 	if line < 0:
 		return
+	if line != prop.line and path.clips[line] != null:
+		prop.held = 0.0
+	elif line == prop.line and prop.actor.time_factor() <= 0.0:
+		prop.held += frame - prop.last_frame
+	prop.last_frame = frame
 	if line == prop.line and path.in_hand(line) and prop.actor.time_factor() <= 0.0:
 		return  # a hit-stop holds the hand and what is in it
 	var end := path.end_of(line, prop.config.last_frames)
@@ -135,6 +142,10 @@ func _advance(prop: Prop, delta: float) -> void:
 		prop.turned += prop.config.spin_turns.get(path.verbs[line], 0.0) * TAU * delta
 	_place(prop)
 	_dress(prop, path.verbs[line])
+	if prop.own is CreatureProp:
+		_move_creature(prop, frame, delta)
+	else:
+		_play_clip(prop, frame)
 
 
 ## A thing that grows at another place than it was before glides there.
@@ -168,6 +179,21 @@ func _where(prop: Prop) -> Vector3:
 
 
 func _spot(prop: Prop, place: StringName, size: float) -> Vector3:
+	var creature := prop.own as CreatureProp
+	if creature == null:
+		return _thing_spot(prop, place, size)
+	var spot := _thing_spot(prop, place, 0.0)
+	if place in [&"behind_hero", &"beside_hero"]:
+		var hero := prop.actor.global_position + prop.actor.path_offset()
+		spot += ((spot - hero) * Vector3(1.0, 0.0, 1.0)).normalized() * creature.room * size
+	elif place == &"front_of_target":
+		spot += (prop.actor.home_position - prop.target.home_position).normalized() * creature.room * size
+	if place in PropPath.GROUND:
+		spot.y = prop.actor.home_position.y
+	return spot
+
+
+func _thing_spot(prop: Prop, place: StringName, size: float) -> Vector3:
 	var config := prop.config
 	var target_feet := prop.target.global_position + prop.target.path_offset()
 	match place:
@@ -194,6 +220,11 @@ func _spot(prop: Prop, place: StringName, size: float) -> Vector3:
 			var half := size * 0.5  # from its edge to its middle  # tune-ok
 			return prop.actor.global_position + prop.actor.path_offset() + side * (config.beside_gap + half) \
 					+ Vector3.UP * (config.beside_height + half)
+		&"front_of_target":
+			var near := (prop.actor.home_position - prop.target.home_position).normalized()
+			return target_feet + near * config.front_distance + Vector3.UP * config.floor_height
+		&"above_hero":
+			return prop.actor.global_position + prop.actor.path_offset() + Vector3.UP * (_height(prop.actor) + config.above_hero_height)
 		&"behind_hero":
 			var back := (prop.actor.home_position - prop.target.home_position).normalized()
 			return prop.actor.global_position + prop.actor.path_offset() + back * config.behind_distance + Vector3.UP * config.behind_height
@@ -232,6 +263,8 @@ func _height(view: CombatantView) -> float:
 
 
 func _dress(prop: Prop, verb: StringName) -> void:
+	if prop.own is CreatureProp:
+		return
 	# Only its last line makes a thing see-through: what bursts and then fades is still there in between.
 	var last := prop.line == prop.path.verbs.size() - 1
 	var gone := prop.share if last and verb in prop.config.fading_verbs else 0.0
@@ -240,9 +273,47 @@ func _dress(prop: Prop, verb: StringName) -> void:
 			mesh.set_instance_shader_parameter(&"fade", gone)  # our own shaders do it themselves
 		else:
 			mesh.transparency = gone
-	if prop.anim != null and prop.anim.has_animation(verb):
+	if prop.anim != null and prop.path.clips[prop.line] == null and prop.anim.has_animation(verb):
 		prop.anim.play(verb)
 		prop.anim.seek(prop.share * prop.anim.get_animation(verb).length, true)
+
+
+## The clip a line names, on a thing that is no creature.
+func _play_clip(prop: Prop, frame: float) -> void:
+	var words := prop.path.clips[prop.line]
+	if words == null or prop.anim == null:
+		return
+	var clip := ClipWords.full_name(words.name, prop.anim.get_animation_list())
+	if clip.is_empty():
+		return
+	var moving := prop.anim.get_animation(clip)
+	prop.anim.play(clip)
+	prop.anim.seek(maxf(words.second_at(frame - prop.held, prop.path.frames[prop.line], moving.length, moving.loop_mode != Animation.LOOP_NONE), 0.0), true)
+
+
+## A creature plays the clip of its line, or goes on with the one before (its idle clip when there is none), and dissolves in
+## while it appears and out while its last line makes it vanish.
+func _move_creature(prop: Prop, frame: float, delta: float) -> void:
+	var body := (prop.own as CreatureProp).body
+	if body == null:
+		return
+	var path := prop.path
+	var verb := path.verbs[prop.line]
+	if prop.line == path.verbs.size() - 1 and verb in prop.config.fading_verbs:
+		body.set_gone(prop.share)
+	else:
+		body.set_gone(1.0 - prop.share if verb == &"appear" else 0.0)
+	var step := 0.0 if prop.actor.time_factor() <= 0.0 else delta
+	var from := path.clip_line(prop.line)
+	while from >= 0:
+		var words := path.clips[from]
+		if not body.clip_named(words.name).is_empty():
+			var second := words.second_at(frame - prop.held, path.frames[from], body.length_of(words.name), body.loops(words.name))
+			if second >= 0.0 or path.clip_line(from - 1) < 0:  # not begun yet: the one before goes on, the first one waits in its first pose
+				body.show_clip(words.name, step, prop.config.clip_blend, maxf(second, 0.0))
+				return
+		from = path.clip_line(from - 1)
+	body.show_clip(body.look.idle_clip, step, prop.config.clip_blend)
 
 
 ## Bone modifiers (cloth, blends) pose the skeleton after _process, so what is in a hand is placed again then.

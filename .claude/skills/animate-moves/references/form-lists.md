@@ -59,9 +59,16 @@ launched**, and a hero who leaves the ground: pick a name such as `V_LEAN` or `H
 - **Hands**: relaxed, open, claw, fist, grip, point, flick, pinch, cup, flat.
 - **Prop states**: appear, grow, rattle, spin, held, fly, open, hover, lock, burst, fade.
   **Places and paths**: R_hand, L_hand, between_hands, straight, low_arc, high_arc, drift_off,
-  above_target, around_target, on_target, floor, behind_hero, beside_hero.
+  above_target, around_target, on_target, floor, behind_hero, beside_hero,
+  front_of_target, above_hero.
   `drift_off` leaves slowly and arrives fast. `beside_hero` floats next to her, on the side away from the camera:
   for a thing too big to hold (a `grow` there glides over from the hands).
+  **A creature** (a prop with a skeleton, like a dragon that comes for one move) stands on the floor at these places and
+  flies between them. Its size field is "times its own size" (`1` = as built), then the clip it plays:
+  `1 clip Ani_Skill01 hit 32` puts frame 32 of the clip (30 a second) on the hit; `on 14` behind it puts it on form frame
+  14 instead; `x1.5` plays it faster. No `clip` = it goes on with the one before. Example:
+  `P | -60>-20 | blue_dragon | appear | beside_hero | 1 clip Ani_Appear | rises out of light`, then `hover` at
+  `front_of_target` with the attack clip, then `fade`. Its scene: `game/battle/prop_fx/creature_prop.gd`.
 - **Shots**: neutral, hand, shoulder, low_wide, wide, target, face, behind, high.
   **Camera moves**: still, push, pull, follow, whip, orbit, cut, return, shake.
   The first moving `M` row picks the whole camera move of a normal attack (table: `tools/anim/camera_moves.json`).
