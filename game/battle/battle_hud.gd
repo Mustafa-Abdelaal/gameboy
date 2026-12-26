@@ -391,9 +391,20 @@ func clear_swap_pressed() -> void:
 
 # --- Targets --------------------------------------------------------------------
 
-## Brackets around the units the action can hit (`rects`, `colors` by unit key).
-func update_marks(rects: Dictionary, colors: Dictionary) -> void:
-	_marks.update_marks(rects, colors)
+## `points`: unit key -> where its reticle goes. A picked hero's card is outlined too (it may be off screen).
+func update_marks(points: Dictionary) -> void:
+	_marks.update_marks(points)
+	for card_key: String in _cards:
+		_cards[card_key].set_picked(points.has(card_key))
+
+
+## The parts of the display a tag over a model must stay off.
+func blocked_rects() -> Array[Rect2]:
+	var rects: Array[Rect2] = []
+	for piece: Control in [_turn_rail, _cards_column, _column, _plate]:
+		if piece != null and piece.is_visible_in_tree() and piece.modulate.a > 0.01:  # tune-ok
+			rects.append(piece.get_global_rect())
+	return rects
 
 
 ## The name plate of the aimed-at unit; null hides it.

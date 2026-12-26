@@ -19,6 +19,7 @@ var _ring: EnergyRing
 var _pill: Button
 var _compact := false
 var _active := false
+var _picked := false
 var _hotkey := ""
 var chips: StatusChips
 var _shake_left := 0.0
@@ -127,6 +128,14 @@ func set_active(on: bool) -> void:
 	_apply_style()
 
 
+## The player is aiming at this hero: a green outline.
+func set_picked(on: bool) -> void:
+	if on == _picked:
+		return
+	_picked = on
+	_apply_style()
+
+
 func set_hp(value: int, max_value: int) -> void:
 	_shown_hp = value
 	_hp.set_value(float(value), float(max_value))
@@ -180,8 +189,10 @@ func _apply_style() -> void:
 		border = _config.ult_ready_color
 	if _active:
 		border = _hud.card_active_color
+	if _picked:
+		border = _hud.reticle_ally_color
 	var style := HudKit.panel_style(_hud, _hud.panel_color, border, 0)
-	if _active:
+	if _active or _picked:
 		style.set_border_width_all(_hud.panel_border_width * 2)  # tune-ok
 		style.bg_color = _hud.panel_color.lightened(0.12)  # tune-ok
 	for state in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:

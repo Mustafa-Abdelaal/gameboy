@@ -186,36 +186,22 @@ extends Resource
 @export var strip_item_gap: float
 
 @export_group("Target marks")
-@export var bracket_length: float
-@export var bracket_width: float
-## Stronger corners for the unit Enter will hit.
-@export var bracket_selected_width: float
-@export var bracket_selected_length: float
-@export var bracket_pad: float
-## The chosen enemy also gets a slowly turning ring of bracket_reticle_parts arcs on its body (radius as a share of
-## the mark's width, seconds per turn, line width, how much of the circle is drawn), and a bigger pointer above it.
-@export var bracket_reticle_radius: float
-@export var bracket_reticle_parts: int
-@export var bracket_reticle_drawn: float
-@export var bracket_reticle_width: float
-@export var bracket_reticle_turn_time: float
-@export var bracket_selected_sign_size: float
-## Dark edge around every mark (pixels on each side), so white marks can be read over a white floor.
-@export var bracket_edge_width: float
-@export var bracket_edge_color: Color
-@export var bracket_pulse_time: float
-@export var bracket_pulse_amount: float
-@export var bracket_valid_color: Color
-@export var bracket_picked_color: Color
-@export var bracket_hover_color: Color
-## Enemy marks are square corners with a down triangle on top; ally marks are two round side
-## arcs with a plus on top, in this colour while the ally is only selectable.
-@export var bracket_ally_color: Color
-## Size (pixels) of the triangle or plus above the mark, and its gap to the rectangle.
-@export var bracket_sign_size: float
-@export var bracket_sign_gap: float
-## Half the angle (degrees) each ally side arc covers.
-@export var bracket_arc_degrees: float
+## The reticle on the picked target: a ring reticle_size across with two arrows pointing in, snapping in from
+## reticle_snap_scale times that size over reticle_snap_time, with a dark edge so it reads on a bright floor.
+## reticle_chest_height is where it sits, from the feet (0) to the head (1).
+@export var reticle_size: float
+@export var reticle_width: float
+@export var reticle_arrow_size: float
+@export var reticle_snap_time: float
+@export var reticle_snap_scale: float
+@export var reticle_edge_width: float
+@export var reticle_edge_color: Color
+@export var reticle_enemy_color: Color
+@export var reticle_ally_color: Color
+@export var reticle_chest_height: float
+## The area of a body the mouse can hover: width as a share of its height, grown by pick_pad pixels.
+@export var pick_width_share: float
+@export var pick_pad: float
 @export var plate_width: float
 @export var plate_top: float
 @export var plate_name_font_size: int
@@ -234,6 +220,16 @@ extends Resource
 @export var tag_back_name_alpha: float
 ## Enemy tags: narrower than the base width, smaller name, and how far above the model's head (pixels) they float.
 @export var enemy_tag_width: float
+## The enemy plate: HP bar height, weakness icons (size, gap, most shown), class icon size, status icons (size,
+## most shown before "+N"), and how wide a hero in front is taken to be (share of its height on screen).
+@export var enemy_bar_height: float
+@export var weakness_icon_size: float
+@export var weakness_gap: float
+@export var weakness_max: int
+@export var class_icon_size: float
+@export var enemy_status_size: float
+@export var enemy_status_max: int
+@export var tag_hero_width_share: float
 @export var enemy_tag_name_font_size: int
 @export var enemy_tag_lift: float
 ## Font size of the "Unit: Move" banner (the wave banner keeps banner_font_size).

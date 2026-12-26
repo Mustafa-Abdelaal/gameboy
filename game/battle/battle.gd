@@ -481,8 +481,8 @@ func _process(_delta: float) -> void:
 	_update_target_marks()
 
 
-## Pushes visible name tags up until no two overlap (a minimum gap from the HUD data), and keeps
-## each one inside the screen's top margin. The tag lowest on screen stays put.
+## Keeps visible tags off each other, off the heroes standing in front of their enemy and off the display
+## (turn order, cards, target plate). The tag lowest on screen stays put.
 func _separate_tags() -> void:
 	var tags: Array[UnitStatus] = []
 	for key: String in statuses:
@@ -490,8 +490,12 @@ func _separate_tags() -> void:
 		if tag.visible and not tag.is_cue_hidden() and tag.modulate.a > 0.01 and tag.get_combined_minimum_size().y > 1.0:  # tune-ok
 			tags.append(tag)
 	tags.sort_custom(func(a: UnitStatus, b: UnitStatus) -> bool: return a.position.y + a.size.y > b.position.y + b.size.y)
+	var blocked: Array[Rect2] = []
+	if hud != null:
+		blocked = hud.blocked_rects()
 	var placed: Array[UnitStatus] = []
 	for tag in tags:
+		_lift_over_heroes(tag)
 		var moved := true
 		var guard := 0
 		while moved and guard < tags.size():
@@ -510,7 +514,42 @@ func _separate_tags() -> void:
 						tag.position.x = other.position.x - _hud.tag_gap - tag.size.x
 					moved = true
 		tag.position.y = maxf(tag.position.y, _hud.tag_min_top)
+		for rect in blocked:
+			_push_out(tag, rect.grow(_hud.tag_gap))
 		placed.append(tag)
+
+
+## A hero standing in front of an enemy pushes its tag up above the hero's head, never across it.
+func _lift_over_heroes(tag: UnitStatus) -> void:
+	var enemy: Combatant = _units_by_key[statuses.find_key(tag)]
+	if enemy.is_party():
+		return
+	var eye := _camera.global_position
+	for hero in sim.party:
+		if not views.has(hero.key):
+			continue
+		var view: CombatantView = views[hero.key]
+		if not view.is_visible_in_tree() or view.is_cue_hidden():
+			continue
+		if eye.distance_to(view.global_position) >= eye.distance_to(views[enemy.key].global_position):
+			continue
+		var body := _screen_body(hero, _hud.tag_hero_width_share)
+		if Rect2(tag.position, tag.size).intersects(body):
+			tag.position.y = body.position.y - tag.size.y - _hud.tag_gap
+
+
+## Moves a tag out of a part of the display by the shortest way that stays on screen.
+func _push_out(tag: UnitStatus, rect: Rect2) -> void:
+	var box := Rect2(tag.position, tag.size)
+	if not box.intersects(rect):
+		return
+	var screen := Rect2(Vector2.ZERO, tag.get_viewport_rect().size)
+	var best := Vector2.ZERO
+	for move: Vector2 in [Vector2(rect.position.x - box.end.x, 0), Vector2(rect.end.x - box.position.x, 0),
+			Vector2(0, rect.position.y - box.end.y), Vector2(0, rect.end.y - box.position.y)]:
+		if screen.encloses(Rect2(box.position + move, box.size)) and (best == Vector2.ZERO or move.length() < best.length()):
+			best = move
+	tag.position += best
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -2575,37 +2614,41 @@ func _build_hud() -> void:
 	_notice_style(_toast, _hud.toast_accent_color, _hud.toast_color)
 
 
-## Every frame: brackets around the units the action can hit, and the name plate of the hovered
-## (else the picked) target.
+## Every frame: the reticle on the picked target (on each one when the move hits everyone), and the name plate
+## of the hovered (else the picked) target.
 func _update_target_marks() -> void:
 	if hud == null or sim == null:
 		return
 	if not _choosing or _valid_now.is_empty():
-		hud.update_marks({}, {})
+		hud.update_marks({})
 		hud.show_plate(null, Color.WHITE)  # tune-ok
 		return
 	var mouse := get_viewport().get_mouse_position()
-	var rects := {}
-	var colors := {}
+	var points := {}
 	var hovered: Combatant
 	for unit in _valid_now:
 		if not views.has(unit.key):
 			continue
-		var feet := _camera.unproject_position(views[unit.key].global_position)
-		var head := _camera.unproject_position(views[unit.key].status_anchor())
-		var height := absf(feet.y - head.y)
-		var width := height * 0.6  # tune-ok
-		var rect := Rect2(feet.x - width / 2.0, minf(feet.y, head.y), width, height).grow(_hud.bracket_pad)  # tune-ok
-		rects[unit.key] = rect
+		var rect := _screen_body(unit, _hud.pick_width_share).grow(_hud.pick_pad)
 		var picked: bool = unit == _swap_target if _swap_mode else (unit == _selected_target or not _selected_skill.needs_target_choice())
 		if rect.has_point(mouse):
 			hovered = unit
-		colors[unit.key] = _hud.bracket_picked_color if picked else _hud.bracket_valid_color
-	if hovered != null:
-		colors[hovered.key] = _hud.bracket_hover_color
-	hud.update_marks(rects, colors)
+		if picked:
+			var feet := _camera.unproject_position(views[unit.key].global_position)
+			var head := _camera.unproject_position(views[unit.key].status_anchor())
+			points[unit.key] = feet.lerp(head, _hud.reticle_chest_height)
+	hud.update_marks(points)
 	var shown := hovered if hovered != null else (_swap_target if _swap_mode else _selected_target)
 	hud.show_plate(shown, config.party_hp_color if shown != null and shown.is_party() else config.enemy_hp_color)
+
+
+## Where a unit's body is on screen: from its feet to its head, `width_share` of that height wide.
+func _screen_body(unit: Combatant, width_share: float) -> Rect2:
+	var feet := _camera.unproject_position(views[unit.key].global_position)
+	var head := _camera.unproject_position(views[unit.key].status_anchor())
+	var height := absf(feet.y - head.y)
+	var width := height * width_share
+	return Rect2(feet.x - width / 2.0, minf(feet.y, head.y), width, height)  # tune-ok
 
 
 # --- The player's choice -----------------------------------------------------
