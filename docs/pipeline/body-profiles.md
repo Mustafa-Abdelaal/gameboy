@@ -72,7 +72,7 @@ The thresholds live in `content/body_profiles/body_types.tres` (class `BodyTypes
 | Type | Rule (as of P17) | Why it matters for shared moves |
 |---|---|---|
 | `small` | hips below 0.7 m | everything is scaled down; reach and travel faults (Sonic) |
-| `broad` | shoulder share (shoulders / hips height) 0.32 or more | arms meet the chest sooner; split two-hand grips (Gintoki, Kenshiro) |
+| `broad` | shoulder share (shoulders / hips height) 0.32 or more | arms meet the chest sooner; split two-hand grips (Gintoki) |
 | `standard` | shoulder share 0.26 or more | the Star Rail male skeleton most moves are made on |
 | `slim` | everything else | narrow shoulders; arms cut across the body (Kiana, Saber) |
 
@@ -85,7 +85,7 @@ The thresholds live in `content/body_profiles/body_types.tres` (class `BodyTypes
 | aml_minion03 | 1.046 | 1.046 | 0.948 | 0.487 | 0.315 | 0.301 | 0.466 | 1.865 | standard |
 | archer | 1.046 | 1.046 | 0.948 | 0.487 | 0.315 | 0.301 | 0.466 | 1.829 | standard |
 | gintoki | 1.045 | 0.952 | 0.861 | 0.486 | 0.352 | 0.337 | 0.465 | 1.824 | broad |
-| kenshiro | 1.069 | 1.048 | 0.943 | 0.457 | 0.394 | 0.368 | 0.428 | 1.800 | broad |
+| kenshiro | 1.151 | 1.111 | 0.977 | 0.510 | 0.335 | 0.291 | 0.443 | 1.886 | standard |
 | kiana | 1.226 | 1.187 | 1.103 | 0.483 | 0.253 | 0.206 | 0.394 | 1.943 | slim |
 | lasignora | 1.087 | 1.087 | 0.940 | 0.495 | 0.229 | 0.210 | 0.455 | 2.047 | slim |
 | mydei | 1.046 | 1.046 | 0.948 | 0.487 | 0.315 | 0.301 | 0.466 | 1.834 | standard |

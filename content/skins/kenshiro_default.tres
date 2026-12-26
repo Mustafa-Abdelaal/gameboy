@@ -10,8 +10,21 @@ id = &"kenshiro_default"
 display_name = "Kenshiro (Default)"
 model_scene = ExtResource("m")
 tint_model = false
-anim_idle = &"custom/Idle"
+anim_idle = &"imported/Shared_mydei_idle"
 anim_attack = &"custom/Slash"
-anim_hit = &"custom/Hit"
-anim_defeat = &"custom/Defeat"
+anim_hit = &"imported/Shared_mydei_light_hit"
+anim_defeat = &"imported/Shared_mydei_defeat"
 toon_preset = ExtResource("style_toon")
+move_anims = {
+&"kenshiro_basic": [&"imported/Shared_mydei_basic"],
+&"kenshiro_light": [&"imported/Shared_mydei_light"],
+&"kenshiro_heavy": [&"imported/Shared_mydei_heavy"],
+&"kenshiro_ultimate": [&"imported/Shared_mydei_ultimate"]
+}
+moments = {
+&"heavy_hit": &"imported/Shared_mydei_heavy_hit",
+&"stagger_start": &"imported/Shared_mydei_stagger_start",
+&"stagger_loop": &"imported/Shared_mydei_stagger_loop",
+&"stagger_recover": &"imported/Shared_mydei_stagger_recover",
+&"victory": &"imported/Shared_mydei_victory"
+}
