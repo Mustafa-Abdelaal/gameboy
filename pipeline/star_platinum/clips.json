@@ -6,10 +6,11 @@
       "options": {
         "anim": "Idle_FoldArms_Loop",
         "bonemap": "res://tools/anim/bonemaps/ue_mannequin.json",
+        "fingers": "1",
         "fit-body": "1",
         "loop": "1"
       },
-      "redo": "tools/anim/import_clip.sh star_platinum \"assets/animations/ual2/UAL2_Standard.glb\" --name Idle_FoldArms --loop --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Idle_FoldArms_Loop --fit-body",
+      "redo": "tools/anim/import_clip.sh star_platinum \"assets/animations/ual2/UAL2_Standard.glb\" --name Idle_FoldArms --loop --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Idle_FoldArms_Loop --fingers --fit-body",
       "source_animation": "Idle_FoldArms_Loop",
       "source_file": "assets/animations/ual2/UAL2_Standard.glb"
     },
@@ -19,10 +20,11 @@
       "options": {
         "anim": "Melee_Hook",
         "bonemap": "res://tools/anim/bonemaps/ue_mannequin.json",
+        "fingers": "1",
         "fit-body": "1",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh star_platinum \"assets/animations/ual2/UAL2_Standard.glb\" --name Melee_Hook --no-root-motion --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Melee_Hook --fit-body",
+      "redo": "tools/anim/import_clip.sh star_platinum \"assets/animations/ual2/UAL2_Standard.glb\" --name Melee_Hook --no-root-motion --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Melee_Hook --fingers --fit-body",
       "source_animation": "Melee_Hook",
       "source_file": "assets/animations/ual2/UAL2_Standard.glb"
     },
@@ -32,10 +34,11 @@
       "options": {
         "anim": "Punch_Cross",
         "bonemap": "res://tools/anim/bonemaps/ue_mannequin.json",
+        "fingers": "1",
         "fit-body": "1",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh star_platinum \"assets/animations/ual1/UAL1_Standard.glb\" --name Punch_Cross --no-root-motion --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Punch_Cross --fit-body",
+      "redo": "tools/anim/import_clip.sh star_platinum \"assets/animations/ual1/UAL1_Standard.glb\" --name Punch_Cross --no-root-motion --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Punch_Cross --fingers --fit-body",
       "source_animation": "Punch_Cross",
       "source_file": "assets/animations/ual1/UAL1_Standard.glb"
     },
@@ -45,12 +48,26 @@
       "options": {
         "anim": "Punch_Jab",
         "bonemap": "res://tools/anim/bonemaps/ue_mannequin.json",
+        "fingers": "1",
         "fit-body": "1",
         "no-root-motion": "1"
       },
-      "redo": "tools/anim/import_clip.sh star_platinum \"assets/animations/ual1/UAL1_Standard.glb\" --name Punch_Jab --no-root-motion --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Punch_Jab --fit-body",
+      "redo": "tools/anim/import_clip.sh star_platinum \"assets/animations/ual1/UAL1_Standard.glb\" --name Punch_Jab --no-root-motion --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Punch_Jab --fingers --fit-body",
       "source_animation": "Punch_Jab",
       "source_file": "assets/animations/ual1/UAL1_Standard.glb"
+    },
+    "Shared_mydei_Ani_Skill01": {
+      "imported": "2026-12-26",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh star_platinum \"pipeline/star_platinum/work/shared/mydei__Ani_Skill01.glb\" --name Shared_mydei_Ani_Skill01 --library imported --anim Ani_Skill01 --fingers --fit-body",
+      "source_animation": "Ani_Skill01",
+      "source_file": "pipeline/star_platinum/work/shared/mydei__Ani_Skill01.glb"
     },
     "Stock_Block": {
       "imported": "2026-12-26",

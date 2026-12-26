@@ -6,10 +6,11 @@
       "options": {
         "anim": "Idle_Loop",
         "bonemap": "res://tools/anim/bonemaps/ue_mannequin.json",
+        "fingers": "1",
         "fit-body": "1",
         "loop": "1"
       },
-      "redo": "tools/anim/import_clip.sh jotaro \"assets/animations/ual1/UAL1_Standard.glb\" --name Idle_Calm --loop --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Idle_Loop --fit-body",
+      "redo": "tools/anim/import_clip.sh jotaro \"assets/animations/ual1/UAL1_Standard.glb\" --name Idle_Calm --loop --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Idle_Loop --fingers --fit-body",
       "source_animation": "Idle_Loop",
       "source_file": "assets/animations/ual1/UAL1_Standard.glb"
     },
