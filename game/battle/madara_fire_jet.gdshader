@@ -16,12 +16,10 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 q = vec2(UV.x * 2.0, UV.y * len / 3.5 - time_s * 5.0);
-	float streak = texture(licks, q).r;
-	float small = texture(licks, q * vec2(2.0, 1.0)).g;
-	float root = 1.0 - smoothstep(0.25, 0.75, UV.y);
-	if (streak + small * 0.6 + root * 1.2 - erode * 1.8 < 0.3 + UV.y * 0.35) {
+	vec2 q = vec2(UV.x * 2.0, UV.y * len / 5.0 - time_s * 5.0);
+	float streak = texture(licks, q).g;
+	if (streak + (1.0 - smoothstep(0.3, 0.8, UV.y)) * 1.2 - erode * 1.8 < 0.25 + UV.y * 0.3) {
 		discard;
 	}
-	ALBEDO = fire_colour(streak * 0.8 + small * 0.3 + root * 1.0 + 0.25);
+	ALBEDO = fire_colour(1.3 - UV.y * 0.75 + (streak - 0.5) * 0.3);
 }

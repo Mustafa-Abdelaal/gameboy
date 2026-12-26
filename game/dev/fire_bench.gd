@@ -4,6 +4,8 @@ extends Node
 ## One picture per moment. Invisible capture only:
 ## tools/screenshot.sh <folder>/last.png res://game/dev/fire_bench.tscn 100000 --out=<folder>
 ##     [--plan=breath,wall,move] [--views=battle,front,close] [--at=0.1,0.3] [--hero=madara] [--nohud]
+## --stage=<name in content/stages> = another arena. --cost prints the draw calls and the render time of each view with
+## and without the effect (on the software renderer: only good for comparing).
 ## `side` and `wide` are far enough for a wall of fire. `battle` is the camera of a turn, `front` one from the side that shows the hero and the whole enemy line, `close` one at
 ## the hero's head, to see that the fire leaves the mouth.
 ## Writes one PNG per plan, view and moment into <folder>, and sheet_<plan>_<view>.png of each.
@@ -37,6 +39,8 @@ func _ready() -> void:
 	var encounter := Content.registry.encounter(&"golden")
 	var hero := Content.registry.character(StringName(_args.get("hero", "madara")))
 	encounter.party[encounter.party.size() - 1] = hero  # in memory only: this process never saves content
+	if _args.has("stage"):
+		encounter.stage = load("res://content/stages/%s.tres" % _args["stage"])  # in memory only
 	RunSetup.fixed_encounter = &"golden"
 	_battle = (load(BATTLE) as PackedScene).instantiate()
 	add_child(_battle)
@@ -88,6 +92,8 @@ func _run(hero_id: StringName) -> void:
 				await RenderingServer.frame_post_draw
 				var path := out.path_join("%s_%s_%03d.png" % [plan, view, roundi(moment * 100.0)])
 				get_viewport().get_texture().get_image().save_png(path)
+				if _args.has("cost"):
+					await _cost("%s %.2fs" % [view, moment], players)
 				_draw(false)
 				t += get_process_delta_time()
 				if not shots.has(view):
@@ -104,6 +110,36 @@ func _run(hero_id: StringName) -> void:
 		await get_tree().process_frame
 	print("fire_bench: RESULT ok")
 	get_tree().quit()
+
+
+## Three still frames with the effects shown and three with them hidden.
+func _cost(label: String, players: Array[FxSchedulePlayer]) -> void:
+	var rid := get_tree().root.get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(rid, true)
+	var scenes := get_tree().root.find_children("*", "Node3D", true, false).filter(
+			func(n: Node) -> bool: return (n as Node3D).scene_file_path.ends_with("fire_tsunami.tscn"))
+	# The effects' clocks stop too, or the later stills are taken late.
+	for player in players:
+		player.process_mode = Node.PROCESS_MODE_DISABLED
+	var line := PackedStringArray()
+	for shown: bool in [true, false]:
+		for scene: Node3D in scenes:
+			scene.process_mode = Node.PROCESS_MODE_DISABLED
+			scene.visible = shown
+		var ms := 0.0
+		for i in 4:
+			await RenderingServer.frame_post_draw
+			if i > 0:
+				ms += (RenderingServer.viewport_get_measured_render_time_gpu(rid) + RenderingServer.viewport_get_measured_render_time_cpu(rid)) / 3.0
+		line.append("%s %.0f ms %d draws" % ["with" if shown else "without", ms,
+				RenderingServer.viewport_get_render_info(rid, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)])
+	for node: Variant in scenes:
+		if is_instance_valid(node):
+			(node as Node3D).process_mode = Node.PROCESS_MODE_INHERIT
+			(node as Node3D).visible = true
+	for player in players:
+		player.process_mode = Node.PROCESS_MODE_INHERIT
+	print("fire_bench cost: %s (%d players): %s" % [label, players.size(), " | ".join(line)])
 
 
 func _play(item: Array, actor: CombatantView, foes: Array[Node3D], camera: Camera3D) -> FxSchedulePlayer:

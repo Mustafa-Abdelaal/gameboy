@@ -16,10 +16,10 @@ extends Resource
 @export var wall_bow: float = 4.0
 @export var wall_lean: float = 2.2
 ## One drawn flame picture covers this many metres.
-@export var lick_metres: float = 9.0
+@export var lick_metres: float = 12.0
 @export_group("Timing")
-@export var jet_seconds: float = 0.22
-@export var open_start: float = 0.16
+@export var jet_seconds: float = 0.12
+@export var open_start: float = 0.25
 @export var open_seconds: float = 0.55
 @export var break_start: float = 1.7
 @export var break_seconds: float = 0.65
@@ -28,24 +28,26 @@ extends Resource
 ## Everything is gone after this.
 @export var total_seconds: float = 3.3
 ## How fast the flames climb, in flame pictures a second.
-@export var climb_speed: float = 0.75
+@export var climb_speed: float = 0.6
 @export_group("Colours")
-@export var colour_core: Color = Color(1.0, 0.97, 0.72)
-@export var colour_yellow: Color = Color(1.0, 0.8, 0.2)
-@export var colour_orange: Color = Color(1.0, 0.5, 0.04)
-@export var colour_deep: Color = Color(0.93, 0.28, 0.01)
-@export var colour_edge: Color = Color(0.5, 0.07, 0.02)
-@export var colour_smoke: Color = Color(0.78, 0.66, 0.6)
-@export var colour_smoke_shade: Color = Color(0.45, 0.32, 0.3)
-## Brightness of the hottest two colours (above 1 blooms).
-@export var glow_gain: float = 1.25
+## The pale inside of a lobe, the golden lobe, the strong orange base and the few darker gaps.
+@export var colour_core: Color = Color(1.0, 0.9, 0.5)
+@export var colour_yellow: Color = Color(1.0, 0.72, 0.13)
+@export var colour_orange: Color = Color(1.0, 0.45, 0.02)
+@export var colour_deep: Color = Color(0.91, 0.29, 0.01)
+@export var colour_smoke: Color = Color(0.86, 0.79, 0.74)
+@export var colour_smoke_shade: Color = Color(0.62, 0.5, 0.48)
+## Brightness of the pale colour (above 1 blooms).
+@export var glow_gain: float = 1.05
 @export_group("Around the wall")
-@export var smoke_count: int = 22
+## Flat rock scraps thrown along the foot of the wall, and long pale streaks that shoot outward.
+@export var rock_count: int = 46
+@export var streak_count: int = 9
 @export var patch_count: int = 18
-@export var ember_count: int = 220
+@export var ember_count: int = 70
 ## How dark the fire leaves the one who breathes it (0 = as lit).
-@export_range(0.0, 1.0) var silhouette: float = 0.82
-@export var light_energy: float = 5.0
+@export_range(0.0, 1.0) var silhouette: float = 0.93
+@export var light_energy: float = 4.0
 
 
 func validate() -> Array[String]:
@@ -56,6 +58,6 @@ func validate() -> Array[String]:
 		out.append("madara fire %s: phase lengths must be above 0" % id)
 	if open_start > break_start or break_start + break_seconds > total_seconds or burn_start + burn_seconds > total_seconds:
 		out.append("madara fire %s: the wall must open before it breaks, and everything must end by total_seconds" % id)
-	if smoke_count < 0 or patch_count < 0 or ember_count < 1:
+	if rock_count < 0 or streak_count < 0 or patch_count < 0 or ember_count < 1:
 		out.append("madara fire %s: counts must not be negative, ember_count above 0" % id)
 	return out

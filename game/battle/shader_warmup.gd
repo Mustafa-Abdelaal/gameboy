@@ -9,6 +9,8 @@ extends Node
 const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
 const COVER_LAYER := 127  # over every battle layer  # tune-ok
 const KEY := "shader_warmup"
+## Effect scenes of one hero that no schedule lists and GravityFx does not cover. They know `warming`.
+const HERO_SCENES := {&"madara": "res://assets/effects/madara/fire_tsunami.tscn"}
 
 ## What the last run drew (for the log line and the tests).
 var named_effects: Array[StringName] = []
@@ -73,6 +75,7 @@ func run(battle: Node) -> void:
 	_draw_props(chest)
 	_draw_schedules(battle.sim.party, chest)
 	_draw_traced(battle.sim.party, chest)
+	_draw_hero_scenes(battle.sim.party, chest)
 
 	var hero := Node3D.new()
 	var boss := Node3D.new()
@@ -135,6 +138,19 @@ func _draw_props(at: Vector3) -> void:
 			part.visible = true
 		add_child(thing)
 		thing.global_position = at
+
+
+## The party's own effect scenes (HERO_SCENES), every part at once.
+func _draw_hero_scenes(party: Array[Combatant], at: Vector3) -> void:
+	for unit in party:
+		if not HERO_SCENES.has(unit.data.id):
+			continue
+		var scene: PackedScene = load(HERO_SCENES[unit.data.id])
+		schedule_scenes.append(scene)
+		var made: Node3D = scene.instantiate()
+		made.set(&"warming", true)
+		add_child(made)
+		made.global_position = at
 
 
 ## The traced weapons of the party: the metal, its lines of light and its shards.
