@@ -5,7 +5,7 @@
 
 ; Words of every voice line. "transcribed" = speech-to-text of our own file (faster-whisper), not checked by ear.
 ; "wordless" = a grunt or cry, no subtitle. "game's own text" = the line as Star Rail prints it.
-; Saber, Archer, Gilgamesh and Mash speak JAPANESE (Fate heroes have no English voice): their subtitles are translations.
+; Saber, Archer, Gilgamesh, Mash, Welt, Mydei and Phainon speak JAPANESE: their subtitles are translations.
 ; Check a new one against the Japanese text of the game; never write down what an English speech-to-text hears.
 
 [sub_resource type="Resource" id="s0"]
@@ -14,12 +14,12 @@ key = &"welt_vo_attack"
 speaker = "Welt"
 color = Color(0.93, 0.78, 0.42, 1)
 lines = {
-; transcribed: Ev_vo_avatar_atk_cast_welt_01
+; Japanese, meaning checked: Ev_vo_avatar_atk_cast_welt_01
 "Ev_vo_avatar_atk_cast_welt_01": "Hmph.",
-; transcribed: Ev_vo_avatar_atk_cast_welt_02
-"Ev_vo_avatar_atk_cast_welt_02": "Stand down.",
-; transcribed: Ev_vo_avatar_atk_cast_welt_03
-"Ev_vo_avatar_atk_cast_welt_03": "Stand down!"
+; Japanese, meaning checked: Ev_vo_avatar_atk_cast_welt_02
+"Ev_vo_avatar_atk_cast_welt_02": "Out of my way.",
+; Japanese, meaning checked: Ev_vo_avatar_atk_cast_welt_03
+"Ev_vo_avatar_atk_cast_welt_03": "Stand back!"
 }
 
 [sub_resource type="Resource" id="s1"]
@@ -28,10 +28,10 @@ key = &"welt_vo_skill"
 speaker = "Welt"
 color = Color(0.93, 0.78, 0.42, 1)
 lines = {
-; transcribed: Ev_vo_avatar_skill_cast_welt_01
-"Ev_vo_avatar_skill_cast_welt_01": "Calm your body and mind.",
-; game's own text: Ev_vo_avatar_skill_cast_welt_02
-"Ev_vo_avatar_skill_cast_welt_02": "I won't go easy on you!",
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast_welt_01
+"Ev_vo_avatar_skill_cast_welt_01": "You should cool your head.",
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast_welt_02
+"Ev_vo_avatar_skill_cast_welt_02": "I won't hold back!",
 ; wordless: Ev_vo_avatar_skill_cast_welt_03
 "Ev_vo_avatar_skill_cast_welt_03": ""
 }
@@ -42,10 +42,10 @@ key = &"welt_vo_ult"
 speaker = "Welt"
 color = Color(0.93, 0.78, 0.42, 1)
 lines = {
-; game's own text: Ev_vo_avatar_ultra_skill_cast_welt_01
-"Ev_vo_avatar_ultra_skill_cast_welt_01": "Survive or be destroyed. There is no other choice.",
-; game's own text: Ev_vo_avatar_ultra_skill_cast_welt_02
-"Ev_vo_avatar_ultra_skill_cast_welt_02": "Witness the stars shatter before you... Survive or be destroyed. There is no other choice."
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_welt_01
+"Ev_vo_avatar_ultra_skill_cast_welt_01": "Life or death... you don't get to choose.",
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_welt_02
+"Ev_vo_avatar_ultra_skill_cast_welt_02": "Watch the stars shatter. Life or death... you don't get to choose."
 }
 
 [sub_resource type="Resource" id="s3"]
@@ -236,10 +236,10 @@ key = &"mydei_vo_attack"
 speaker = "Mydei"
 color = Color(1, 0.62, 0.3, 1)
 lines = {
-; transcribed: Ev_vo_avatar_atk_cast_mydei_01
+; Japanese, meaning checked: Ev_vo_avatar_atk_cast_mydei_01
 "Ev_vo_avatar_atk_cast_mydei_01": "Hmph!",
-; transcribed: Ev_vo_avatar_atk_cast_mydei_02
-"Ev_vo_avatar_atk_cast_mydei_02": "Covered in flaws!",
+; Japanese, meaning checked: Ev_vo_avatar_atk_cast_mydei_02
+"Ev_vo_avatar_atk_cast_mydei_02": "Too soft!",
 ; wordless: Ev_vo_avatar_atk_cast_mydei_03
 "Ev_vo_avatar_atk_cast_mydei_03": ""
 }
@@ -250,12 +250,12 @@ key = &"mydei_vo_skill"
 speaker = "Mydei"
 color = Color(1, 0.62, 0.3, 1)
 lines = {
-; game's own text: Ev_vo_avatar_skill_cast01_mydei_01
-"Ev_vo_avatar_skill_cast01_mydei_01": "Burn it all!",
-; game's own text: Ev_vo_avatar_skill_cast01_mydei_02
-"Ev_vo_avatar_skill_cast01_mydei_02": "Forever doomed!",
-; game's own text: Ev_vo_avatar_skill_cast01_mydei_03
-"Ev_vo_avatar_skill_cast01_mydei_03": "Burn it all!"
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_mydei_01
+"Ev_vo_avatar_skill_cast01_mydei_01": "Burn!",
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_mydei_03
+"Ev_vo_avatar_skill_cast01_mydei_03": "Burn with me!",
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_mydei_04
+"Ev_vo_avatar_skill_cast01_mydei_04": "The eternal abyss!"
 }
 
 [sub_resource type="Resource" id="s19"]
@@ -264,10 +264,10 @@ key = &"mydei_vo_ult"
 speaker = "Mydei"
 color = Color(1, 0.62, 0.3, 1)
 lines = {
-; game's own text: Ev_vo_avatar_ultra_skill_cast_mydei_01
-"Ev_vo_avatar_ultra_skill_cast_mydei_01": "I allow you to accept your punishment!",
-; transcribed: Ev_vo_avatar_ultra_skill_cast_mydei_02
-"Ev_vo_avatar_ultra_skill_cast_mydei_02": "Now accept your punishment!"
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_mydei_01
+"Ev_vo_avatar_ultra_skill_cast_mydei_01": "I'll grant you... the right to die!",
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_mydei_02
+"Ev_vo_avatar_ultra_skill_cast_mydei_02": "Accept your death!"
 }
 
 [sub_resource type="Resource" id="s20"]
@@ -302,8 +302,8 @@ key = &"mydei_vo_die"
 speaker = "Mydei"
 color = Color(1, 0.62, 0.3, 1)
 lines = {
-; transcribed: Ev_vo_avatar_die_mydei_01
-"Ev_vo_avatar_die_mydei_01": "It's... over.",
+; Japanese, meaning checked: Ev_vo_avatar_die_mydei_01
+"Ev_vo_avatar_die_mydei_01": "So this is... as far as I go...",
 ; wordless: Ev_vo_avatar_die_mydei_02
 "Ev_vo_avatar_die_mydei_02": ""
 }
@@ -499,7 +499,7 @@ key = &"phainon_vo_basic"
 speaker = "Phainon"
 color = Color(0.98, 0.85, 0.5, 1)
 lines = {
-"phainon_get_started": "Let's get started!"
+"phainon_get_started": "Here we go!"
 }
 
 [sub_resource type="Resource" id="vo_phainon_vo_light"]
@@ -508,8 +508,8 @@ key = &"phainon_vo_light"
 speaker = "Phainon"
 color = Color(0.98, 0.85, 0.5, 1)
 lines = {
-"phainon_new_world": "The new world will arrive!",
-"phainon_next_tomorrow": "For the next tomorrow!"
+"phainon_new_world": "A new world will surely come!",
+"phainon_next_tomorrow": "For the tomorrow that is coming!"
 }
 
 [sub_resource type="Resource" id="vo_phainon_vo_heavy"]
@@ -518,8 +518,8 @@ key = &"phainon_vo_heavy"
 speaker = "Phainon"
 color = Color(0.98, 0.85, 0.5, 1)
 lines = {
-"phainon_eternal_night": "Melt the eternal night!",
-"phainon_shatter_cage": "Shatter this cage!"
+"phainon_eternal_night": "Burn away the long night!",
+"phainon_shatter_cage": "Break open the prison!"
 }
 
 [sub_resource type="Resource" id="vo_phainon_vo_ult"]
@@ -528,7 +528,7 @@ key = &"phainon_vo_ult"
 speaker = "Phainon"
 color = Color(0.98, 0.85, 0.5, 1)
 lines = {
-"phainon_dawn": "I grant you a dawn where all stars burn to ash."
+"phainon_dawn": "I'll bring a dawn that burns out every star."
 }
 
 [sub_resource type="Resource" id="vo_phainon_vo_hurt"]
@@ -537,7 +537,7 @@ key = &"phainon_vo_hurt"
 speaker = "Phainon"
 color = Color(0.98, 0.85, 0.5, 1)
 lines = {
-"phainon_fine": "I'm fine."
+"phainon_fine": "I'm all right."
 }
 
 [sub_resource type="Resource" id="vo_phainon_vo_hurt_heavy"]
@@ -546,7 +546,7 @@ key = &"phainon_vo_hurt_heavy"
 speaker = "Phainon"
 color = Color(0.98, 0.85, 0.5, 1)
 lines = {
-"phainon_let_down": "I can't... let them down..."
+"phainon_let_down": "I can't let them down..."
 }
 
 [sub_resource type="Resource" id="vo_phainon_vo_die"]
@@ -629,7 +629,8 @@ key = &"welt_vo_die"
 speaker = "Welt"
 color = Color(0.93, 0.78, 0.42, 1)
 lines = {
-"Ev_archive_vo_avatar_die_welt_01": "I'll leave the rest... to you..."
+; Japanese, meaning checked: Ev_archive_vo_avatar_die_welt_01
+"Ev_archive_vo_avatar_die_welt_01": "I'm leaving it... to you all..."
 }
 
 [sub_resource type="Resource" id="vo_gintoki_vo_basic"]
