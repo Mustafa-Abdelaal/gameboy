@@ -1,0 +1,261 @@
+class_name HeroInfo
+extends PanelContainer
+## The short panel about the highlighted hero: name, four stat boxes, one line per move with what
+## it costs in words, and a Details panel with the full CharacterPanel text.
+
+signal details_opened
+signal details_closed
+
+const CHARACTER_PANEL := preload("res://game/ui/character_panel.tscn")
+const STATS: Array = [["HP", &"max_hp"], ["Attack", &"attack"], ["Defense", &"defense"], ["Speed", &"speed"]]
+## Slot name, field, and whether an empty slot is shown as locked (the others are simply left out).
+const SLOTS: Array = [["Basic", &"basic", true], ["Light", &"light", true], ["Heavy", &"heavy", true],
+		["Ultimate", &"ultimate", true], ["Assist", &"assist", false], ["Support", &"support_skill", false]]
+
+## Where the Details panel opens (the model view). Empty = over this panel.
+var details_host: Control
+
+var _config := TeamSelectConfig.get_config()
+var _hero: CharacterData
+var _rows: Array[PackedStringArray] = []
+var _details: Details
+var _name := Label.new()
+var _class := Label.new()
+var _elements := HBoxContainer.new()
+var _tags := HFlowContainer.new()
+var _stat_values: Array[Label] = []
+var _moves := VBoxContainer.new()
+var _details_button := Button.new()
+
+
+func _init() -> void:
+	custom_minimum_size.x = _config.info_width
+	theme = Theme.new()
+	theme.default_font = _config.font
+	add_theme_stylebox_override("panel", _config.panel_box(_config.panel_border, _config.panel_border_width))
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", _config.padding)
+	add_child(box)
+	_name.add_theme_font_size_override("font_size", _config.heading_font_size)
+	_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	box.add_child(_name)
+	_style_caption(_class)
+	box.add_child(_class)
+	box.add_child(_elements)
+	box.add_child(_tags)
+	for part: Control in [_class, _elements, _tags]:
+		part.visible = false
+	var stats := HBoxContainer.new()
+	stats.add_theme_constant_override("separation", _config.row_gap)
+	box.add_child(stats)
+	for stat: Array in STATS:
+		var card := PanelContainer.new()
+		card.add_theme_stylebox_override("panel", _config.panel_box(_config.panel_border, _config.panel_border_width))
+		card.custom_minimum_size.y = _config.stat_box_height
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var inside := VBoxContainer.new()
+		inside.alignment = BoxContainer.ALIGNMENT_CENTER
+		card.add_child(inside)
+		var caption := Label.new()
+		caption.text = stat[0]
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_style_caption(caption)
+		inside.add_child(caption)
+		var value := Label.new()
+		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		value.add_theme_font_size_override("font_size", _config.body_font_size)
+		inside.add_child(value)
+		_stat_values.append(value)
+		stats.add_child(card)
+	_moves.add_theme_constant_override("separation", _config.row_gap)
+	_moves.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(_moves)
+	_details_button.text = "Details"
+	_details_button.custom_minimum_size.y = _config.button_height
+	_details_button.add_theme_font_size_override("font_size", _config.body_font_size)
+	_details_button.pressed.connect(open_details)
+	box.add_child(_details_button)
+	show_hero(null)
+
+
+## What a move costs or gives, in words. Assist and support moves have no skill point cost.
+static func cost_text(move: MoveData) -> String:
+	if move.energy_cost > 0:
+		return "needs %d energy" % move.energy_cost
+	var points := absi(move.skill_point_change)
+	if points != 0:
+		var verb := "costs" if move.skill_point_change < 0 else "gives"
+		return "%s %d skill point%s" % [verb, points, "" if points == 1 else "s"]
+	if move.kind == MoveData.Kind.ASSIST or move.kind == MoveData.Kind.SUPPORT:
+		return ""
+	return "no cost"
+
+
+static func locked_text(who: CharacterData) -> String:
+	return "Locked until %s" % who.heavy.display_name if who.heavy != null else "Locked"
+
+
+func hero() -> CharacterData:
+	return _hero
+
+
+## The move lines shown, each as [slot, move name or "Locked until ...", cost].
+func rows() -> Array[PackedStringArray]:
+	return _rows
+
+
+func details_button() -> Button:
+	return _details_button
+
+
+func details() -> Details:
+	return _details
+
+
+func show_hero(who: CharacterData) -> void:
+	_hero = who
+	_rows.clear()
+	for child in _moves.get_children():
+		_moves.remove_child(child)
+		child.queue_free()
+	_name.text = who.display_name if who != null else ""
+	for i in STATS.size():
+		_stat_values[i].text = str(who.get(STATS[i][1])) if who != null else ""
+	_details_button.disabled = who == null
+	if _details != null:
+		_details.show_hero(who)
+	if who == null:
+		return
+	for slot: Array in SLOTS:
+		var move := who.get(slot[1]) as MoveData
+		if move != null:
+			_add_row(slot[0], move.display_name, cost_text(move))
+		elif slot[2]:  # tune-ok
+			_add_row(slot[0], locked_text(who), "")
+
+
+## Class, combat type, element pictures and tags. Empty ones take no space.
+func set_attributes(hero_class: String, combat_type: String, elements: Array[Texture2D], tags: PackedStringArray) -> void:
+	var parts := PackedStringArray()
+	for part in [hero_class, combat_type]:
+		if not part.is_empty():
+			parts.append(part)
+	_class.text = " · ".join(parts)
+	_class.visible = not parts.is_empty()
+	for row: Control in [_elements, _tags]:
+		for child in row.get_children():
+			row.remove_child(child)
+			child.queue_free()
+	for icon in elements:
+		var picture := TextureRect.new()
+		picture.texture = icon
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.custom_minimum_size = Vector2.ONE * _config.element_side
+		_elements.add_child(picture)
+	_elements.visible = not elements.is_empty()
+	for tag in tags:
+		var pill := PanelContainer.new()
+		pill.add_theme_stylebox_override("panel", _config.panel_box(_config.panel_border, _config.panel_border_width))
+		var text := Label.new()
+		text.text = tag
+		_style_caption(text)
+		pill.add_child(text)
+		_tags.add_child(pill)
+	_tags.visible = not tags.is_empty()
+
+
+## Opens the full text. It keeps the focus until Escape or Tab, then gives it back.
+func open_details() -> void:
+	if _details != null or _hero == null:
+		return
+	_details = Details.new()
+	(details_host if details_host != null else self as Control).add_child(_details)
+	_details.show_hero(_hero)
+	_details.closed.connect(func() -> void:
+		_details = null
+		details_closed.emit())
+	details_opened.emit()
+
+
+func _add_row(slot: String, move_name: String, cost: String) -> void:
+	_rows.append(PackedStringArray([slot, move_name, cost]))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", _config.row_gap)
+	var kind := Label.new()
+	kind.text = slot
+	kind.custom_minimum_size.x = _config.kind_width
+	_style_caption(kind)
+	row.add_child(kind)
+	var title := Label.new()
+	title.text = move_name
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.add_theme_font_size_override("font_size", _config.caption_font_size)
+	row.add_child(title)
+	var price := Label.new()
+	price.text = cost
+	_style_caption(price)
+	row.add_child(price)
+	_moves.add_child(row)
+
+
+func _style_caption(label: Label) -> void:
+	label.add_theme_font_size_override("font_size", _config.caption_font_size)
+	label.add_theme_color_override("font_color", UiStyle.get_style().text_dim)
+
+
+## The full CharacterPanel over its host. Up and down scroll it; Escape or Tab closes it.
+class Details extends Control:
+	signal closed
+
+	var _config := TeamSelectConfig.get_config()
+	var _panel: CharacterPanel = HeroInfo.CHARACTER_PANEL.instantiate()
+	var _came_from: Control
+	var _hero: CharacterData
+
+	func _init() -> void:
+		focus_mode = Control.FOCUS_ALL
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var box := _config.panel_box(UiStyle.get_style().accent, _config.panel_border_width)
+		box.bg_color.a = 1.0  # nothing shows through the text
+		_panel.add_theme_stylebox_override("panel", box)
+		add_child(_panel)
+
+	func _ready() -> void:
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_came_from = get_viewport().gui_get_focus_owner()
+		grab_focus()
+		_panel.show_hero(_hero)
+
+	func show_hero(who: CharacterData) -> void:
+		_hero = who
+		if is_node_ready():
+			_panel.show_hero(who)
+
+	func scroll() -> ScrollContainer:
+		return _panel.get_node("Margin/Scroll")
+
+	func scroll_by(steps: int) -> void:
+		scroll().scroll_vertical += steps * _config.details_scroll_step
+
+	func close() -> void:
+		get_parent().remove_child(self)
+		if is_instance_valid(_came_from) and _came_from.is_inside_tree():
+			_came_from.grab_focus()
+		closed.emit()
+		queue_free()
+
+	func _input(event: InputEvent) -> void:
+		if event.is_action_pressed(&"ui_up", true):
+			scroll_by(-1)
+		elif event.is_action_pressed(&"ui_down", true):
+			scroll_by(1)
+		elif event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"ui_focus_next") \
+				or event.is_action_pressed(&"ui_focus_prev"):
+			get_viewport().set_input_as_handled()
+			close()
+			return
+		elif not (event.is_action(&"ui_left") or event.is_action(&"ui_right") or event.is_action(&"ui_accept")):
+			return
+		get_viewport().set_input_as_handled()
