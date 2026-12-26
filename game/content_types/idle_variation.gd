@@ -24,8 +24,8 @@ func face_rows() -> Array:
 	var out := []
 	for row in faces:
 		var parts := row.split(" ", false)
-		var ok := (parts.size() == 2 or parts.size() == 3) and parts[0].is_valid_float()
-		out.append([parts[0].to_float() if ok else -1.0, StringName(parts[1]) if ok else &"", StringName(parts[2]) if ok and parts.size() > 2 else &""])
+		var ok := (parts.size() == 2 or parts.size() == 3) and parts[0].is_valid_float()  # tune-ok
+		out.append([parts[0].to_float() if ok else -1.0, StringName(parts[1]) if ok else &"", StringName(parts[2]) if ok and parts.size() > 2 else &""])  # tune-ok
 	return out
 
 
@@ -35,7 +35,7 @@ func validate() -> Array[String]:
 		out.append("idle variation without a clip")
 	var before := 0.0
 	for row: Array in face_rows():
-		if row[0] < before or (row[2] != &"" and not TimelineCue.LOOKS.has(row[2])):
+		if row[0] < before or (row[2] != &"" and not TimelineCue.LOOKS.has(row[2])):  # tune-ok
 			out.append("idle variation %s: face rows are \"seconds expression [look]\" in time order" % clip)
 			break
 		before = row[0]

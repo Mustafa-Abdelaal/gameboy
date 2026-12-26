@@ -748,7 +748,7 @@ func _drive_idle_variation(step: float) -> void:
 		if _face != null:
 			if idle_foe.is_valid():
 				eyes_on(idle_foe.call())
-			_face.hold(row[1], false, 1.0, row[2])
+			_face.hold(row[1], false, 1.0, row[2])  # tune-ok
 	if _variation.weapon_bone == &"" or not is_instance_valid(_own_right_holder):
 		return
 	var away := _variation_time >= _variation.weapon_from and _variation_time < _variation.weapon_until
