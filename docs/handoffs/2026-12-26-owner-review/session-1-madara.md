@@ -1,8 +1,90 @@
 # Session 1: Madara
 
-> **Read this first.** Rebuild Madara's light, heavy and ultimate so they match the owner's spec and the reference pictures, then fix his basic and add his idles. Read `README.md` in this folder before anything else. Nothing in the spec is known to be impossible; two points need the owner's word and have a default below.
+> **Read this first.** Session 1 stopped on the afternoon of 26 December because the owner is moving to one coordinating session. The parts for his new moves (Susanoo, fire, meteors) exist as first versions, and the footage and the shot plan are ready. **No move is rebuilt yet: in the game his basic, light, heavy and ultimate still play as the owner rejected them.** Next step: finish the three parts, starting with a rebuild of the Susanoo model, then build the moves from `docs/plans/madara-moves.md`.
 
-**Prompt to paste:** `Read docs/handoffs/2026-12-26-owner-review/README.md and session-1-madara.md in full and do session 1. Work in ~/gameboy-work/helper-1. Show me the still pictures of the Susanoo and the meteor next to the reference before you animate them.`
+## Where it stands
+
+| Part | State |
+|---|---|
+| Footage and real voice line | Done. 16 picture sheets with times and camera order, and the real recording of the line about the second meteor |
+| Shot-by-shot plan for the light, heavy and ultimate | Done: `docs/plans/madara-moves.md` |
+| Shake before the main hit, music that goes out and comes back, a muffled sound | Done and tested. Nobody has listened to it |
+| Half-body Susanoo | First version. Recognisable, not good enough. **No blades show**, and the saved model is older than its build script |
+| Meteors | First version, close to the anime. The ultimate has not been played with them |
+| Giant wall of fire | First version saved (`df7e3be4`): right size and timing, wrong drawing. A redraw is under way |
+| One-sided smirk | Half done. Only one corner rises now, but it floats loose from the mouth line |
+| Two idles (arms crossed, shifting the fan) | Draft clips that nobody has looked at. The game can play occasional idles now, but his are not switched on |
+| Basic attack | Not started |
+| Light, heavy, ultimate as moves | Not started |
+
+**Tests so far:** the small tests for the sound, shake and idle additions passed, and the check of all game data found 0 problems. The full test set (`tools/verify.sh`) has not been run on this work.
+
+## Where everything is
+
+- **Comparison pictures:** `F:\Projects\gameboy\inbox\madara\review\` (on this PC only, not in git): `compare_susanoo.png`, `compare_meteor.png`, `basic_idles_1_smirk.png`.
+- **Footage:** `inbox/madara/footage/`. Start with `NOTES.md`. Best sheets: `a4_susanoo_four_blades_burst.jpg` for the heavy, `b1_fire_signs_and_blow.jpg` for the light, `c2` to `c5` for the ultimate. Best single picture of the Susanoo: `stills/susanoo_casting_pose_two_faces_four_arms.jpg`.
+- **Voice:** `inbox/madara/footage/voice/1_second_meteor_voice_only.wav`, from the anime with the music removed: "Now then, what will you do about the second one, Onoki?" The part from 2.15 to 3.95 seconds is only "what will you do about the second one?".
+- **Susanoo:** `assets/props/madara_susanoo/` and `content/presentation/props/madara_susanoo.tscn`. **Meteors:** `assets/props/madara/`, `pipeline/madara/make_meteor.py`, `make_tengai_set.py`, `content/presentation/stage_sets/madara_tengai.tscn`. **Fire:** `assets/effects/madara/fire_*`, `game/battle/madara_fire_*`, `tools/fx/make_madara_fire.py`, `content/presentation/madara_fire_tsunami.tres`.
+- **Idles:** `pipeline/madara/make_idles.gd` makes the clips. `inbox/madara/review/idle_variations_skin.patch` switches them on for his skin.
+- **Needed on this PC to rebuild the Susanoo:** a Linux Blender in `~/.local/opt/blender-linux/` and the free base body in `inbox/madara/human_base_meshes/`. Both were added today.
+
+## What is left, in order
+
+### 1. The Susanoo
+
+Rebuild it first. The build script already holds fixes that the saved model lacks: straighter and taller head, plain mouth without teeth, bigger eyes, thinner lines, ribs inside the skin, smoother armpits, a round burst of flame at each fist. From the work folder:
+
+```
+export GODOT_BIN=~/.local/opt/godot/Godot_v4.8-stable_linux.x86_64
+export BLENDER_BIN=~/.local/opt/blender-linux/blender
+export HEAVY_SINCE=$(date +%s) HEAVY_WAIT=1200
+P=assets/props/madara_susanoo
+HEAVY_POOL=wsl HEAVY_MB=2500 tools/heavy.sh tools/blender/run_blender.sh $P/make_susanoo.py --render
+tools/heavy.sh tools/godot.sh headless --script res://$P/make_susanoo_props.gd
+O=$PWD/trash/madara_review/susanoo
+tools/heavy.sh tools/screenshot.sh $O/none.png res://$P/susanoo_stills.tscn 100000 --stills=$O
+```
+
+Then fix, biggest first:
+
+1. **The blades don't show.** Cause unknown. All four are in the scene on the right bones, with no error in the log. The blade shader (the code that draws its surface) was rewritten after this model was built, so test again after the rebuild. If they're still missing, try the older one: `git show e56146c8~1:assets/props/madara_susanoo/susanoo_blade.gdshader`.
+2. **Colour, glow and lines.** Ours is green-blue with hard dark patches; the anime is an even violet-royal blue with soft clouds. The glow is a hard shell and should be a soft haze. The lines are too thick and white.
+3. **Pose and shape.** The arms spread too wide, the waist is too narrow and ends in a hard cut where dust should hide it. The hands hang open like claws. The ribs are flat bands and should be round pipes. The torn edges on the forearms look like cards and should be flames.
+4. **Camera.** The normal battle views look straight through the giant, so the heavy needs its own cameras. The plan lists them.
+5. **Not looked at yet:** how it grows in and dissolves (`appear` and `fade`), and how it reads against a bright sky.
+
+It has 85 bones. The arms are `FrontL`, `FrontR`, `BackL` and `BackR`, each with `_Shoulder`, `_UpperArm`, `_ForeArm`, `_Hand`, `_Blade` and fingers. The scene's root has two sliders from 0 to 1: `build` makes it grow in and `dissolve` makes it vanish from the bottom upward.
+
+### 2. The wall of fire
+
+A redraw is under way; this section is updated when its helper reports.
+
+### 3. The meteors
+
+1. Make them about twice as large in the picture. In the anime the rock never fits in the frame.
+2. The white rim of air underneath has jagged steps close up.
+3. The neon city's towers and rings stand in front of the rock. Check whether that also happens in the real ultimate, and clear the view.
+4. The explosions and the camera paths of the ultimate are still the old ones.
+
+### 4. The moves, from `docs/plans/madara-moves.md`
+
+1. **Heavy:** one blade, one blade, then two together, 4.0 seconds. Rename it from "Ashen Warden: Four Blades" to "Susanoo: Four-Armed Blade Sweep", change its text and hits in `content/moves/madara_heavy.tres`, and take the Ashen Warden out of the move. Its files can go once nothing uses them.
+2. **Light:** two-hand signs, head thrown back, one wall of fire, 3.8 seconds. Four damage ticks while the wall burns, same total damage as now.
+3. **Ultimate:** 7.8 seconds, with the three new sound and shake options and the real voice line in place of the computer-made `madara_second_one`. Add a row for the recording to `docs/assets.md`.
+4. **Basic:** eyes move first, small head tilt, one swing, short smirk. Fix the foot that slides 16 to 21 cm and the feet and robe that sink up to 18 cm. Plan: `pipeline/madara/forms/Madara_Basic_GunbaiStrike.form.md`.
+5. **Smirk and idles:** join the raised corner to the mouth line (`pipeline/madara/make_face.py`). Then apply the idle patch, film a battle, and check that his arms and the fan don't pass through his body. Where the fan sits on his back is a guess.
+
+### 5. Checks
+
+A reviewer who sees the reference looks at each finished move. Then run `tools/verify.sh`.
+
+## What was learned
+
+- **Some Sonnet helpers refuse this work.** The first fire helper and the meteor helper stopped when it came to matching the anime, because they didn't want to recreate a copyrighted scene. Nothing was blocked by a permission. A second fire helper took the job when the brief said at the top that this is a private, non-commercial fan project and that all artwork is drawn by us.
+- **Memory.** Linux ran out of memory at 15:00 and restarted. A sound-separating model may have been running beside a battle film; that isn't proven. Send sound models through the waiting line too: `HEAVY_POOL=wsl HEAVY_MB=4000 tools/heavy.sh <command>`, on short clips.
+- **Films of the real battle are slow with these effects.** The first fire film took over 20 minutes of processor time, so measure what the effect costs before calling it done.
+- **Join the whole branch, not single commits.** Two old meteor files were deleted one commit too early (`1d5db36e`, repaired in `f640e63e`).
+- **No real recording was found** for "Hmph.", "How disappointing." or his defeat line. The "Hmm" cut earlier is an English actor. The basic keeps its current real lines, idle 2 stays silent, and the defeat line is still made by the voice model.
 
 ## Owner's decisions of 26 December, afternoon (these win over everything below and over the spec)
 
@@ -28,6 +110,12 @@
 - `inbox/` is shared and not in git. Add files, never change or delete any.
 - Gameplay numbers live in `content/`, never in a script.
 - Scratch pictures go to `trash/madara_review/<your job>/`. Before you report, put your picture beside the reference in one image and list honestly what still differs. "Nothing is broken" is not a pass; "it looks like the reference" is.
+
+---
+
+# The original job sheet
+
+The decisions above win wherever this older text says something else.
 
 ## Read and look at
 
