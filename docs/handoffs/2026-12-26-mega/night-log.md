@@ -7,7 +7,7 @@
 |---|---|---|---|
 | implementer-hard | Kenshiro: bring back his face bones, give him a character entry | helper-1 | (started 08:32) |
 | implementer-hard | Mash: basic and light are built but the shield goes through her and does not face the enemy; steer the shield, then redo both | helper-2 | (started 07:35) |
-| implementer-hard | A second model that fights along (creature in a move, companion beside the hero, companion attacks) | helper-3 | (started 07:26) |
+| implementer-hard | Jotaro (Part 4) and Star Platinum: import both, Star Platinum stands behind him and hits | helper-3 | (started 08:55) |
 | implementer | Shirou: his heavy; bend the knees in the light's last blow; blades gone sooner | helper-4 | (started 07:40) |
 
 ## Done
@@ -33,6 +33,7 @@
 - Shirou's basic "Trace On" and light "Trace, Again" (3 hits, his copies break), filmed and looked at. The film tool says no on small points (hand 0.7 to 0.8 m from the enemy, the blade covers it; one foot slides 16 cm).
 - 08:11: the full check PASSED, all 8 parts, on everything joined by 07:40.
 - Madara's face moves: blink, shout, wince, angry, a small cold smile, and a mouth that follows his Japanese lines. In a normal battle the camera is behind him when he's hit, so the wince hardly shows. Madara is finished.
+- Heroes can fight with a second model: a creature that appears in one move and leaves, a companion that stays beside the hero all fight (leaves when the hero falls, comes back on revival), and a companion that does the hitting while the hero stands. Filmed with Gilgamesh as a stand-in beside Archer (`docs/decisions/005-second-models.md`).
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
