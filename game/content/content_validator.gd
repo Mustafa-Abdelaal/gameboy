@@ -80,6 +80,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_hub_presentation(res, problems)
 		elif res is ResultScreenConfig:
 			_check_result_screen(res, problems)
+		elif res is TeamSelectConfig:
+			_check_team_select(res, problems)
 		elif res is AudioMap:
 			_check_audio(res, problems)
 		elif res is AnimationMap:
@@ -1193,6 +1195,30 @@ static func _check_hub_presentation(p: HubPresentationConfig, problems: PackedSt
 		problems.append("%s: tile_gap and support_gap must not be negative" % _label(p))
 	if p.tile_empty_dim < 0 or p.tile_empty_dim > 1:
 		problems.append("%s: tile_empty_dim must be between 0 and 1" % _label(p))
+
+
+static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray) -> void:
+	if p.font == null:
+		problems.append("%s: font is missing" % _label(p))
+	if not p.splash_path.contains("%s"):
+		problems.append("%s: splash_path needs a %%s for the hero id" % _label(p))
+	for field in ["columns", "tile_size", "portrait_side", "name_font_size", "badge_side", "element_side",
+			"picked_border_width", "focus_border_width", "focus_corner_length", "view_size", "standin_side",
+			"view_name_font_size", "drag_degrees_per_pixel", "stick_degrees_per_second", "info_width",
+			"heading_font_size", "body_font_size", "caption_font_size", "stat_box_height", "kind_width",
+			"details_scroll_step", "button_height"]:
+		var value: Variant = p.get(field)
+		var smallest: float = minf(value.x, value.y) if value is Vector2 else float(value)
+		if smallest <= 0.0:
+			problems.append("%s: %s must be above 0" % [_label(p), field])
+	for field in ["panel_border_width", "corner_radius", "padding", "row_gap", "tile_gap", "grid_padding",
+			"focus_gap", "shake_distance", "shake_time", "model_rest_time", "model_fade_time"]:
+		if float(p.get(field)) < 0.0:
+			problems.append("%s: %s must not be negative" % [_label(p), field])
+	if p.blocked_opacity <= 0.0 or p.blocked_opacity > 1.0:
+		problems.append("%s: blocked_opacity must be above 0 and at most 1" % _label(p))
+	if p.stick_deadzone < 0.0 or p.stick_deadzone >= 1.0:
+		problems.append("%s: stick_deadzone must be 0 or more and below 1" % _label(p))
 
 
 static func _check_result_screen(p: ResultScreenConfig, problems: PackedStringArray) -> void:

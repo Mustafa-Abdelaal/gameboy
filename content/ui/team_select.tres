@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="TeamSelectConfig" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/team_select_config.gd" id="1_script"]
+[ext_resource type="FontVariation" path="res://content/ui/hud_font.tres" id="2_font"]
+[ext_resource type="PackedScene" path="res://assets/characters/mannequin/hero_model.tscn" id="3_dummy"]
+
+[resource]
+script = ExtResource("1_script")
+font = ExtResource("2_font")
+dummy_models = Array[PackedScene]([ExtResource("3_dummy")])
+panel_color = Color(0.055, 0.071, 0.102, 0.92)
+panel_border = Color(0.62, 0.8, 0.95, 0.45)
+panel_border_width = 1
+corner_radius = 12
+padding = 16
+row_gap = 8
+button_height = 56.0
+columns = 5
+tile_size = Vector2(132, 148)
+tile_gap = 12
+grid_padding = 10
+portrait_side = 116.0
+name_font_size = 20
+badge_side = 36.0
+element_side = 24.0
+picked_border_width = 3
+focus_border_width = 4
+focus_gap = 4.0
+focus_corner_length = 30.0
+blocked_opacity = 0.4
+shake_distance = 6.0
+shake_time = 0.2
+view_size = Vector2(588, 816)
+model_rest_time = 0.15
+model_fade_time = 0.18
+standin_side = 384.0
+splash_path = "res://assets/ui/%s_ult_splash.png"
+view_name_font_size = 56
+drag_degrees_per_pixel = 0.4
+stick_degrees_per_second = 140.0
+stick_deadzone = 0.25
+info_width = 480.0
+heading_font_size = 32
+body_font_size = 24
+caption_font_size = 20
+stat_box_height = 84.0
+kind_width = 92.0
+details_scroll_step = 72
