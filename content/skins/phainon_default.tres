@@ -65,3 +65,12 @@ move_voice_sounds = {
 hurt_sound = &"phainon_vo_hurt"
 hurt_heavy_sound = &"phainon_vo_hurt_heavy"
 defeat_sound = &"phainon_vo_die"
+moment_voice_sounds = {
+&"battle_start": &"phainon_vo_battle_start",
+&"turn_start": &"phainon_vo_turn_start",
+&"ultimate_ready": &"phainon_vo_ultimate_ready",
+&"weakness_break": &"phainon_vo_weakness_break",
+&"revived": &"phainon_vo_revived",
+&"healed": &"phainon_vo_healed",
+&"battle_won": &"phainon_vo_battle_won"
+}

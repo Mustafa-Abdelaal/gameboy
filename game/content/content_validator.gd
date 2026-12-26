@@ -34,6 +34,7 @@ static func validate(resources: Array) -> PackedStringArray:
 	_check_presentation_sounds(resources, problems)
 	_check_subtitles(resources, problems)
 	_check_mouths(resources, problems)
+	_check_moment_voices(resources, problems)
 	var checked_skills := {}
 	for res in resources:
 		if res is MoveData:
@@ -649,6 +650,37 @@ static func _check_mouths(resources: Array, problems: PackedStringArray) -> void
 			for path: String in files:
 				if path.begins_with(res.folder) and not res.has_file(path):
 					problems.append("%s: no mouth timings for %s; run tools/voice/voice.sh <hero> mouth" % [_label(res), path.get_file()])
+
+
+## Every line a skin names for a battle moment is a voice sound with its files and its words.
+static func _check_moment_voices(resources: Array, problems: PackedStringArray) -> void:
+	var audio: AudioMap
+	var subtitles: SubtitleMap
+	for res in resources:
+		if res is AudioMap:
+			audio = res
+		elif res is SubtitleMap:
+			subtitles = res
+	for res in resources:
+		if not res is SkinData:
+			continue
+		var table := (res as SkinData).moment_voice_sounds
+		for moment: Variant in table:
+			if table[moment] == null:  # a variant refusing its base's line
+				continue
+			var who := "%s: moment line %s" % [_label(res), moment]
+			if not VoiceRules.MOMENTS.has(StringName(moment)):
+				problems.append("%s: unknown moment" % who)
+			var key := StringName(table[moment])
+			var entry := audio.entry(key) if audio != null else null
+			if entry == null or entry.bus != AudioHub.VOICE_BUS:
+				problems.append("%s: %s is not a voice sound in the audio map" % [who, key])
+				continue
+			for path: String in [entry.path] + Array(entry.variants):
+				if not ResourceLoader.exists(path):
+					problems.append("%s: file %s does not exist" % [who, path])
+				if subtitles == null or subtitles.line(key, path).is_empty():
+					problems.append("%s: no subtitle for %s" % [who, path.get_file()])
 
 
 static func _check_audio(map: AudioMap, problems: PackedStringArray) -> void:

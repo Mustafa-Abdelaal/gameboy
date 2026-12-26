@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="VoiceRules" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/voice_rules.gd" id="1_rules"]
+[ext_resource type="Script" path="res://game/content_types/voice_moment_rule.gd" id="2_row"]
+
+; When heroes speak at battle moments (owner: as in Star Rail). Higher rank wins; `wait` is how long a line
+; may wait for the one sounding. A move's own line always wins: it has a higher priority in audio.tres.
+
+[sub_resource type="Resource" id="battle_start"]
+script = ExtResource("2_row")
+moment = &"battle_start"
+chance = 1.00
+cooldown = 0.0
+rank = 60
+wait = 4.0
+
+[sub_resource type="Resource" id="turn_start"]
+script = ExtResource("2_row")
+moment = &"turn_start"
+chance = 0.35
+cooldown = 12.0
+rank = 10
+wait = 0.5
+
+[sub_resource type="Resource" id="ultimate_ready"]
+script = ExtResource("2_row")
+moment = &"ultimate_ready"
+chance = 0.80
+cooldown = 8.0
+rank = 40
+wait = 6.0
+
+[sub_resource type="Resource" id="weakness_break"]
+script = ExtResource("2_row")
+moment = &"weakness_break"
+chance = 0.80
+cooldown = 8.0
+rank = 50
+wait = 4.0
+
+[sub_resource type="Resource" id="healed"]
+script = ExtResource("2_row")
+moment = &"healed"
+chance = 0.50
+cooldown = 15.0
+rank = 20
+wait = 3.0
+
+[sub_resource type="Resource" id="revived"]
+script = ExtResource("2_row")
+moment = &"revived"
+chance = 1.00
+cooldown = 0.0
+rank = 70
+wait = 4.0
+
+[sub_resource type="Resource" id="battle_won"]
+script = ExtResource("2_row")
+moment = &"battle_won"
+chance = 1.00
+cooldown = 0.0
+rank = 100
+wait = 8.0
+cuts = true
+
+[resource]
+script = ExtResource("1_rules")
+id = &"voice_rules"
+moments = Array[ExtResource("2_row")]([SubResource("battle_start"), SubResource("turn_start"), SubResource("ultimate_ready"), SubResource("weakness_break"), SubResource("healed"), SubResource("revived"), SubResource("battle_won")])
+gap = 0.4
