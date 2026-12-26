@@ -149,6 +149,7 @@ def body_card(card):
 
 
 def form_lines(rows):
+    rows = dict(rows, C=[r for r in rows["C"] if not (r[0].startswith("-") and r[3] == "hit")])     # the first of two blows: check_form.py knows one hit
     return [" | ".join([lane] + r) for lane in "AECGFHPVWTD" for r in for_form_check(lane, rows[lane]) + (falls_of_set(rows) if lane == "P" else [])]
 
 
@@ -359,9 +360,22 @@ def standing(s):
     return s["b"] - s["a"] if s["move"] == "still" else min(s["more"].get("hold", 0) + s["more"].get("stand", 0), s["b"] - s["a"])
 
 
+def set_text(scene):
+    """The set's scene file; a hero's own version (`<hero>_<set>.tscn`) is built on a shared one, so that file's text comes with it."""
+    text = wm.read(scene)
+    base = re.search(r'\[node name="\w+" instance=ExtResource\("(\w+)"\)\]', text)
+    path = base and re.search(r'type="PackedScene"[^\n]*path="res://([^"]+)" id="%s"' % base[1], text)
+    return text + (wm.read(path[1]) if path and path[1] != scene else "")
+
+
+def states_of(scene):
+    """The animations of a set: what a `set` row may play."""
+    return [n for lib in re.findall(r'\[sub_resource type="AnimationLibrary".*?(?=\n\[|\Z)', set_text(scene), re.S) for n in re.findall(r'"(\w+)": SubResource\(', lib)]
+
+
 def views_of(scene):
     """The cameras a set brings: two markers each, <view>_from and <view>_to."""
-    found = re.findall(r'\[node name="(\w+)_(from|to)" type="Marker3D"', wm.read(scene))
+    found = re.findall(r'\[node name="(\w+)_(from|to)" type="Marker3D"', set_text(scene))
     return sorted({v for v, _ in found if (v, "from") in found and (v, "to") in found})
 
 
@@ -605,7 +619,7 @@ def check(card):
         if not scene:
             bad("W %s" % r[0], "there is no set %s" % name, "one of: %s" % ", ".join(sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, SETS, "*.tscn")))))
             continue
-        known = re.findall(r'&?"(\w+)": SubResource\("Animation', wm.read(scene))
+        known = states_of(scene)
         for state, a, b in states:
             if state not in known:
                 bad("W %s set %s" % (r[0], name), "it has no state '%s'" % state, "one of: %s" % ", ".join(known))
@@ -799,7 +813,10 @@ def build(card):
     for r in rows["D"]:
         wind = next((w for w in wm.GUSTS if re.search(w[0], r[2], re.I)), None)
         a, b = (wm.half(x) for x in wm.span(r))
-        if wind:
+        blades = wm.blades_of(r, int(wm.limits()["blade_max_frames"]))
+        if blades:
+            cue(a, "blade", name=blades[0], who=1, frames=blades[1])
+        elif wind:
             cue(a, "gust", name=wind[1], who=1, frames=max(1, min(b - a, wind[3])), amount=round(wm.strength(r[2], wind[2]), 2) if wind[1] != "toward" else wind[2])
 
     # effects
@@ -821,8 +838,40 @@ def build(card):
     cue(t(back["a"]), "camera_shot", name="idle")
     beats = [(r[1], wm.half(wm.span(r)[0]) - start, wm.half(wm.span(r)[1]) - start) for r in rows["A"]]
     beats = [(n, max(a, 0), b) for n, a, b in beats if b > max(a, 0)]
+    contact, gap = -start, hit["gap"]
+    early = early_hit(card)
+    if early is not None:       # two blows: the timeline's contact becomes the first one, the main one comes `gap` later
+        gap = -t(early)
+        contact -= gap
+        split_at_first_hit(cues, entries, gap, g(early))
     order = sorted(range(len(cues)), key=lambda n: (cues[n]["frame"], n))
-    return dict(cues=[cues[n] for n in order], entries=entries, contact=-start, gap=hit["gap"], beats=beats, sounds=sounds, notes=notes, no_drawing=no_drawing)
+    return dict(cues=[cues[n] for n in order], entries=entries, contact=contact, gap=gap, beats=beats, sounds=sounds, notes=notes, no_drawing=no_drawing)
+
+
+def early_hit(card):
+    """The card frame of the first blow of a two-hit ultimate: a `hit` C row before frame 0. None without one."""
+    found = [int(c[0]) for c in card.rows["C"] if c[0].startswith("-") and c[3] == "hit"]
+    hits = re.search(r"^hits = (\d+)", wm.read("content/moves/%s_ultimate.tres" % card.cid), re.M) if found else None
+    return found[0] if len(found) == 1 and hits and int(hits[1]) == 2 else None
+
+
+def split_at_first_hit(cues, entries, gap, early_frame):
+    """Counts everything from the first blow, `gap` timeline frames before the main one. A blow's own cues cannot come
+    before it, so what was timed before the main hit but after the first one now belongs to the first one."""
+    for c in cues:
+        if c["scope"] == MOVE:
+            c["frame"] += gap
+            if c["frame"] > 0:
+                c["scope"] = FIRST
+            elif c["kind"] in ("set", "prop"):      # their own frames count from the blow too
+                c["path"] = [re.sub(r"^-?[\d.]+(>-?[\d.]+)?", lambda m: ">".join(wm.num(float(x) + gap) for x in m[0].split(">")), line) for line in c["path"]]
+        elif c["scope"] == FIRST:       # the main hit's freeze, shake and so on stay with the main hit
+            c["frame"] += gap
+        elif c["kind"] == "sfx" and c["scope"] == EACH:     # the full blast only on the second blow; the first has its N rows
+            c["scope"] = LAST
+    for e in entries:       # the effect schedule counts 60 a second from the contact
+        at = (0 if e["at"] == "contact" else int(e["at"][len("contact"):])) - int(round(early_frame))
+        e["at"] = "contact" if at == 0 else "contact%+d" % at
 
 
 def cue_frame(line):

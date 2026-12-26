@@ -25,7 +25,7 @@ static func open(screen: Control, who: CharacterData) -> LookPicker:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var dim := ColorRect.new()  # also stops clicks reaching the screen behind
-	dim.color = Color(0.02, 0.02, 0.05, 0.9)  # tune-ok: look only
+	dim.color = Color(0.02, 0.02, 0.05, 0.97)  # tune-ok: look only
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 	var center := CenterContainer.new()

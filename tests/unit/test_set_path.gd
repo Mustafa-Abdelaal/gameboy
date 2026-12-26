@@ -52,7 +52,8 @@ func test_the_timeline_checks_a_set_cue() -> void:
 
 
 func test_the_scenes_have_their_states_and_every_clip_finds_its_parts() -> void:
-	var wanted := {"storybook": ["unfold", "idle", "cracks", "shatter", "open", "castle", "works", "whole", "charge", "held", "fall", "press", "tear", "blast"], "pages": ["burst", "snow"]}
+	var wanted := {"storybook": ["unfold", "idle", "cracks", "shatter", "open", "castle", "works", "whole", "charge", "held", "fall", "press", "tear", "blast"], "pages": ["burst", "snow"],
+			"unlimited_blade_works": ["open", "idle", "close"]}
 	for file: String in wanted:
 		var thing: StageSet = auto_free((load(SCENES + file + ".tscn") as PackedScene).instantiate())
 		assert_array(Array(thing.states())).contains_exactly_in_any_order(wanted[file])
@@ -86,6 +87,45 @@ func test_a_set_brings_its_cameras_and_says_where_its_parts_are() -> void:
 	player._advance(player._live[0], 0.0)
 	assert_float((player.spot_of(&"Seal") as Vector3).y).is_greater(8.0)
 	assert_that(player.spot_of(&"Nothing")).is_null()
+
+
+## The sword wasteland is one scene; each of its two heroes only has colours and air of his own, and gets his own by name.
+func test_two_heroes_share_the_sword_wasteland() -> void:
+	var smoke := {}
+	for hero: StringName in [&"shirou", &"archer"]:
+		var file := StageSet.scene_path(&"unlimited_blade_works", hero)
+		assert_str(file).ends_with("%s_unlimited_blade_works.tscn" % hero)
+		var works: BladeWorks = auto_free((load(file) as PackedScene).instantiate())
+		add_child(works)
+		smoke[hero] = works.smoke
+		assert_array(Array(works.states())).contains_exactly_in_any_order(["open", "idle", "close"])
+		for view: String in ["wide", "horizon", "hero"]:
+			for end: String in ["from", "to"]:
+				assert_object(works.view(StringName("%s_%s" % [view, end]))).override_failure_message(view).is_not_null()
+		works.player().play(&"open")
+		works.player().seek(1.0, true)
+		assert_float(works.opened).is_equal_approx(0.5, 0.01)
+		assert_float((works.get_node("Ground") as GeometryInstance3D).get_instance_shader_parameter(&"opened")).is_equal_approx(0.5, 0.01)
+	assert_float(smoke[&"shirou"]).is_equal(0.0)
+	assert_float(smoke[&"archer"]).is_greater(0.0)
+
+
+## Nobody fights with a sword through his foot: the line from the enemies to the hero and the row of enemies stay free, and the
+## swords of one kind are one draw call.
+func test_no_sword_stands_where_they_fight() -> void:
+	var works: Node3D = auto_free((load(SCENES + "unlimited_blade_works.tscn") as PackedScene).instantiate())
+	var swords := 0
+	for part in works.get_children():
+		if not part is MultiMeshInstance3D or not (part.name.ends_with("Near") or part.name.ends_with("Far")):
+			continue
+		# Without a window Godot keeps no MultiMesh numbers, so they are read from the file: 16 a sword, the place in 3, 7 and 11.
+		var file := FileAccess.get_file_as_string((part as MultiMeshInstance3D).multimesh.resource_path)
+		var numbers := file.get_slice("buffer = PackedFloat32Array(", 1).split_floats(",")
+		swords += numbers.size() / 16
+		for i in range(0, numbers.size(), 16):
+			var at := Vector3(numbers[i + 3], numbers[i + 7], numbers[i + 11])
+			assert_float(Vector2(at.x, at.z - clampf(at.z, 0.0, 11.5)).length()).override_failure_message("%s %d at %s" % [part.name, i / 16, at]).is_greater(3.0)
+	assert_int(swords).is_greater(500)
 
 
 func test_the_validator_knows_missing_scenes_and_wrong_states() -> void:

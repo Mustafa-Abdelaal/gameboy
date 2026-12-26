@@ -2,7 +2,7 @@
 
 Frames are 60 a second and frame 0 is the hit. From the owner's design (`pipeline/madara/briefs/Madara_design.md`, "Basic Attack"):
 one effortless, brutally efficient strike with his war fan (gunbai). No hand signs, no chakra, no spirit guardian. "Hmph."
-The voice line has no `N` row until it is recorded.
+His spoken line (Japanese, one of three) starts when he is beside the enemy.
 
 ```form
 MOVE: Madara_Basic_GunbaiStrike
@@ -54,6 +54,7 @@ V | 2>26     | dust_puff light S           | SMOKE | under the target's feet    
 M | -126>-92 | face    | cut    | still  | waist to hat
 M | -88>18   | target  | cut    | still  | both fighters from the side, head to knees
 M | 18>36    | neutral | return | smooth | battle view
+N | -88 | madara_vo_basic | a bored word once he stands beside the enemy
 N | -4 | swing_heavy | the fan cuts the air
 D | -40>-4   | hair and coat | settle
 D | 2>24     | hair and coat | one soft swing

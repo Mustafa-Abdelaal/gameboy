@@ -8,6 +8,7 @@
 script = ExtResource("damage_effect")
 multiplier = 2.11
 hits = 2
+hit_weights = Array[float]([1.0, 3.0])
 target = 1
 timing = 0
 

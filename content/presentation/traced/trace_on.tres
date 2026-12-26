@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="TracedWeaponLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/traced_weapon_look.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+line_color = Color(0.35, 0.85, 1, 1)
+line_energy = 2.6
+line_width = 0.0035
+fold_degrees = 14.0
+trace_seconds = 0.6
+lines_done = 0.6
+fill_starts = 0.45
+edge_color = Color(0.55, 0.95, 1, 1)
+edge_energy = 3.0
+edge_length = 0.09
+lines_fade_seconds = 0.25
+shatter_seconds = 0.7
+shard_size = 0.07
+shard_speed = 2.6
+shard_turns = 1.6
+shard_fall = 2.2
+shard_light_at = 0.45
+grip_seconds = 0.12
+leave_seconds = 0.35

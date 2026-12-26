@@ -142,6 +142,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			problems.append_array(res.validate())
 		elif res is VfxConfig:
 			problems.append_array(res.validate())
+		elif res is TracedPair or res is TracedWeaponLook:
+			problems.append_array(res.validate())
 		elif res is WeaponTrailLook:
 			problems.append_array(res.validate())
 		elif res is PoseCoverConfig:
