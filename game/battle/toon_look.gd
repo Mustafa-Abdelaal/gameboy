@@ -206,6 +206,7 @@ static func _build_shading(preset: ToonPreset, s: ToonSurface) -> ShaderMaterial
 	m.set_shader_parameter("has_light_map", s.has_light_map())
 	m.set_shader_parameter("single_material", s.kind == ToonSurface.Kind.HAIR)
 	m.set_shader_parameter("use_vertex_ao", s.vertex_ao)
+	m.set_shader_parameter("alpha_cut", s.alpha_cut)
 	m.set_shader_parameter("warm_amount", preset.warm_amount)
 	m.set_shader_parameter("ramp_scale", preset.ramp_scale)
 	m.set_shader_parameter("ramp_offset", preset.ramp_offset)

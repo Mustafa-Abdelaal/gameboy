@@ -67,6 +67,9 @@ func test_a_traced_pair_comes_stays_and_breaks() -> void:
 	view.play_blades(&"trace_left", 0.2)
 	await _run(view, 0.25)
 	assert_int(_state(view, LEFT)).is_equal(TracedWeapons.Blade.State.HELD)
+	view.play_blades(&"leave", 0.2)
+	await _run(view, 0.25)
+	assert_bool(view._traced.holds(LEFT) or view._traced.holds(RIGHT)).is_false()
 
 
 func test_a_hit_stop_holds_the_blades() -> void:

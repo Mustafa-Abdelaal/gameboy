@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+preset = &"dust_puff"
+palette = &"light"
+size = &"M"
+direction = &"auto"
+at = "contact-122"
+weight = &"light"
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+preset = &"air_streaks"
+palette = &"steel"
+size = &"L"
+direction = &"auto"
+at = "contact-20"
+weight = &"light"
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+preset = &"blade_trail"
+palette = &"steel"
+size = &"XL"
+direction = &"auto"
+at = "contact-4"
+weight = &"light"
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+preset = &"slash_arc"
+palette = &"steel"
+size = &"XL"
+direction = &"down"
+at = "contact-2"
+weight = &"light"
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+preset = &"hit_burst"
+palette = &"steel"
+size = &"XXL"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+preset = &"shock_floor"
+palette = &"light"
+size = &"XL"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("entry")
+preset = &"debris_rocks"
+palette = &"light"
+size = &"XL"
+direction = &"auto"
+at = "contact+1"
+weight = &"light"
+most_frames = 53
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("entry")
+preset = &"ground_crack"
+palette = &"light"
+size = &"XL"
+direction = &"auto"
+at = "contact+2"
+weight = &"light"
+most_frames = 52
+
+[sub_resource type="Resource" id="e8"]
+script = ExtResource("entry")
+preset = &"spark_shower"
+palette = &"light"
+size = &"XL"
+direction = &"auto"
+at = "contact+2"
+weight = &"light"
+most_frames = 52
+
+[sub_resource type="Resource" id="e9"]
+script = ExtResource("entry")
+preset = &"ember_drift"
+palette = &"fire"
+size = &"XL"
+direction = &"auto"
+at = "contact+8"
+weight = &"light"
+most_frames = 46
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9")])

@@ -7,7 +7,7 @@
   {"clip": "imported/Shared_ual1_Sword_Attack", "from": 0.276, "to": 0.39, "speed": 0.98, "blend": 0.333},
   {"clip": "Shirou_Light_TraceAgain_hand", "blend": 0.117},
   {"clip": "imported/Shared_saber_Ani_Skill03", "from": 0.868, "to": 1.228, "speed": 1.44, "blend": 0.05},
-  {"clip": "imported/Shared_saber_Ani_Skill03", "from": 1.812, "to": 1.834, "speed": 1.3, "blend": 0},
-  {"clip": "imported/Shared_saber_Ani_Skill03", "from": 1.969, "to": 2.25, "speed": 1.12, "blend": 0.067},
+  {"clip": "imported/Shared_saber_Ani_Skill03", "from": 1.812, "to": 1.834, "speed": 1.3, "legs": "imported/Shared_mydei_stagger_loop", "blend": 0},
+  {"clip": "imported/Shared_saber_Ani_Skill03", "from": 1.969, "to": 2.25, "speed": 1.12, "legs": "imported/Shared_mydei_stagger_loop", "blend": 0.067},
   {"clip": "imported/Shared_mydei_idle", "to": 0.17}
 ]}

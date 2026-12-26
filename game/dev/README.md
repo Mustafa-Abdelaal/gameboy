@@ -18,3 +18,4 @@ Tools that run inside Godot and are not part of the game.
   `tools/screenshot.sh <folder>/last.png res://game/dev/companion_bench.tscn 100000 --out=<folder> --plan=creature`.
 - `set_bench.tscn`: a set of a `set` cue in the arena with its hero standing in it, from the set's own cameras; prints the draw calls.
   `tools/screenshot.sh <folder>/last.png res://game/dev/set_bench.tscn 100000 --out=<folder> --set=unlimited_blade_works --hero=archer --moments=open_0.4_horizon,idle_1.0_wide`.
+  `--cost=200` also times 200 frames with the set closed and then open. An invisible capture draws in software, so the milliseconds only compare one with the other.

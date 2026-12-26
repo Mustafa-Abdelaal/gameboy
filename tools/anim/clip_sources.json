@@ -19,7 +19,7 @@
     "stock": {"kind": "stock", "index": "packs.json", "hero": "gintoki", "library": "assets/characters/gintoki/gintoki_stock.res", "catalog": "content/animation_catalog/stock_clips.json", "folder": "assets/animations/stock", "skip": "Hip_?Hop|Female"},
     "mix": {"kind": "stock", "index": "packs.json", "hero": "gintoki", "library": "assets/characters/gintoki/gintoki_imported.res", "skip": "^(?!Mix_)"}
   },
-  "women": ["alice", "saber", "kiana", "raiden_shogun", "raiden_mei", "lasignora"],
+  "women": ["alice", "saber", "kiana", "raiden_shogun", "raiden_mei", "lasignora", "mash"],
   "two_hand_gap": 0.22,
   "weapons": {
     "saber": {"is": "two_hand"}, "phainon": {"is": "big"}, "flame_reaver": {"is": "big"}, "acheron": {"is": "one_hand"}, "mar_7th": {"is": "one_hand"},

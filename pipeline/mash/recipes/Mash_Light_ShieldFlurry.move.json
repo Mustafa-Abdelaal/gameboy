@@ -1,0 +1,16 @@
+{"parts": [
+  {"clip": "imported/Shared_mydei_idle", "to": 0.13, "blend": 0.083},
+  {"clip": "imported/Shared_hsr_maid_FastRun", "from": 0.021, "to": 0.597, "speed": 1.28, "blend": 0.117},
+  {"clip": "imported/Shared_hsr_maid_FastRun", "from": 0.444, "to": 0.6, "speed": 0.85, "at_home": true, "blend": 0.117},
+  {"clip": "custom/HeavySlash", "from": 0.45, "to": 0.606, "speed": 0.5, "blend": 0.067},
+  {"clip": "custom/HeavySlash", "from": 0.536, "to": 0.635, "speed": 0.35, "blend": 0.05},
+  {"clip": "imported/Shared_ual2_Shield_Dash", "from": 0.1, "to": 0.15, "speed": 1.0, "blend": 0.117},
+  {"clip": "imported/Shared_ual2_Shield_Dash", "from": 0.0, "to": 0.11, "speed": 0.5, "blend": 0},
+  {"clip": "imported/Shared_ual2_Shield_Dash", "from": 0.11, "to": 0.15, "speed": 0.6, "blend": 0.05},
+  {"clip": "imported/Shared_ual2_Shield_Dash", "from": 0.0, "to": 0.11, "speed": 0.5, "blend": 0.067},
+  {"clip": "imported/Shared_ual2_Shield_Dash", "from": 0.11, "to": 0.15, "speed": 0.6, "blend": 0.05},
+  {"clip": "imported/Shared_ual2_OverhandThrow", "from": 0.198, "to": 0.38, "speed": 0.61, "at_home": true, "blend": 0},
+  {"clip": "imported/Shared_ual2_OverhandThrow", "from": 0.398, "to": 0.45, "speed": 1.05, "at_home": true, "blend": 0.117},
+  {"clip": "imported/Shared_stock_Stock_Sword_And_Shield_Block_Idle", "from": 0.118, "to": 0.27, "speed": 1.01, "blend": 0.067},
+  {"clip": "imported/Shared_mydei_idle", "to": 0.1}
+]}

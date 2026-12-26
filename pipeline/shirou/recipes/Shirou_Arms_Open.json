@@ -1,0 +1,13 @@
+{"name": "Shirou_Arms_Open",
+ "about": "Both arms go out wide from hanging and the fists close. Only for arms in a join file.",
+ "length": 0.8, "loop": false, "hold_end": true, "interp": "eased", "base": "stance_relaxed",
+ "keys": {
+  "R_UpperArm": [[0, -4, 0, 54], [0.3, -12, 0, -8, "inout"], [0.8, -12, 0, -4, "inout"]],
+  "R_LowerArm": [[0, -14, 0, 0], [0.3, -14, 0, 0, "inout"], [0.8, -14, 0, 0, "inout"]],
+  "R_Hand": [[0, 0, 0, 0], [0.3, 0, 0, 0, "inout"], [0.8, 0, 0, 0, "inout"]],
+  "R_hand_shape": [[0, "relaxed"], [0.3, "fist"], [0.8, "fist"]],
+  "L_UpperArm": [[0, -4, 0, -54], [0.3, -12, 0, 8, "inout"], [0.8, -12, 0, 4, "inout"]],
+  "L_LowerArm": [[0, -14, 0, 0], [0.3, -14, 0, 0, "inout"], [0.8, -14, 0, 0, "inout"]],
+  "L_Hand": [[0, 0, 0, 0], [0.3, 0, 0, 0, "inout"], [0.8, 0, 0, 0, "inout"]],
+  "L_hand_shape": [[0, "relaxed"], [0.3, "fist"], [0.8, "fist"]]
+ }}

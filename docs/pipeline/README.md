@@ -225,6 +225,7 @@ It runs by itself, once, before `import`, for a new hero that is not from Star R
 |---|---|
 | Bright or ragged edge light | `rim_strength` (lower) |
 | Edge light wrong on one piece only | `"piece_rim": {"<piece name>": 0}` |
+| Hair tips or lashes drawn as solid blocks (their picture has see-through parts) | `"piece_cut": {"<piece name>": 0.4}` (every spot of the picture less solid than this is not drawn) |
 | One weapon or extra piece too bright | `"gain"` (below 1) on its `extra_pieces` entry |
 | Ink line too thick or thin | `outline_width`, or `mixed_outline_width` for one-material models |
 | Metal or swords too bright | `metal_gain` (lower) |
