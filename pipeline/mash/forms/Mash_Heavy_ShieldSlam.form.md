@@ -46,9 +46,9 @@ G | -152 | 0.0  | 11.5 | 0.0 | 0.0
 G | -146 | 0.0  | 11.5 | 0.0 | 0.0
 G | -100 | 5.2  | 11.5 | 0.0 | 0.0
 G | -76  | 5.2  | 11.5 | 0.0 | 0.0
-G | -52  | 8.6  | 11.5 | 0.0 | 2.8
-G | -30  | 9.8  | 11.5 | 0.0 | 3.0
-G | -6   | 10.5 | 11.5 | 0.0 | 1.5
+G | -52  | 8.6  | 11.5 | 0.0 | 1.8
+G | -30  | 9.8  | 11.5 | 0.0 | 2.0
+G | -6   | 10.5 | 11.5 | 0.0 | 1.0
 G | 0    | 10.6 | 11.5 | 0.0 | 0.0
 G | 14   | 10.6 | 11.6 | 0.0 | 0.0
 G | 50   | 10.6 | 12.3 | 0.0 | 0.0
@@ -68,8 +68,8 @@ V | 0>74    | ground_crack steel L      | ROCK  | the floor under the shield's e
 V | 1>61    | spark_shower steel M      | CORE  | the shield's edge               | white-blue sparks
 M | -152>-76 | low_wide | follow | small, stays low      | both fighters
 M | -76>-6   | wide     | follow | goes up with her      | hero and enemy
-M | -6>30    | wide     | shake  | strong, dies out      | the blow, both fighters
 M | 30>62    | face     | cut    | still, close-up       | straight from the front: her face over the rim of the shield
+M | 62>74    | neutral  | return | smooth                | battle view
 N | -76 | swing                   | she leaps
 N | -10 | swing_heavy             | the shield comes down
 N | 0   | hit_heavy_body          | the slam
@@ -78,4 +78,12 @@ N | 8   | mydei_layer_heavy_stone | the floor gives way
 D | -146>-100 | hair and coat tails | trails behind the run
 D | -76>-6    | hair and coat tails | lift in the leap, stream upward in the fall
 D | 0>40      | hair and coat tails | drop, then one swing
+D | -146>-138 | shield | carry
+D | -100>-76 | shield | coil in_out
+D | -68>-52 | shield | lift
+D | -40>-24 | shield | high
+D | -6>-2 | shield | chop in
+D | -2>0 | shield | planted linear
+D | 20>32 | shield | peek
+D | 62>64 | shield | free cut
 ```
