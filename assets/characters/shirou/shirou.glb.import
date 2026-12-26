@@ -1,0 +1,122 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://bs7g1w52vwcje"
+path="res://.godot/imported/shirou.glb-6b6a828916a357ce582a85b7084cba87.scn"
+
+[deps]
+
+source_file="res://assets/characters/shirou/shirou.glb"
+dest_files=["res://.godot/imported/shirou.glb-6b6a828916a357ce582a85b7084cba87.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"nodes": {
+"PATH:Skeleton3D": {
+"retarget/bone_map": Object(BoneMap,
+"resource_local_to_scene": false,
+"resource_name": "",
+"profile": Object(SkeletonProfileHumanoid,
+"resource_local_to_scene": false,
+"resource_name": "",
+"root_bone": &"Root",
+"scale_base_bone": &"Hips",
+"group_size": 4,
+"bone_size": 56,
+"script": null
+),
+"bonemap": null,
+"bone_map/Root": &"",
+"bone_map/Hips": &"bip_pelvis",
+"bone_map/Spine": &"bip_spine_0",
+"bone_map/Chest": &"bip_spine_1",
+"bone_map/UpperChest": &"bip_spine_2",
+"bone_map/Neck": &"bip_neck",
+"bone_map/Head": &"bip_head",
+"bone_map/LeftEye": &"",
+"bone_map/RightEye": &"",
+"bone_map/Jaw": &"",
+"bone_map/LeftShoulder": &"bip_collar_L",
+"bone_map/LeftUpperArm": &"bip_upperArm_L",
+"bone_map/LeftLowerArm": &"bip_lowerArm_L",
+"bone_map/LeftHand": &"bip_hand_L",
+"bone_map/LeftThumbMetacarpal": &"bip_thumb_0_L",
+"bone_map/LeftThumbProximal": &"bip_thumb_1_L",
+"bone_map/LeftThumbDistal": &"bip_thumb_2_L",
+"bone_map/LeftIndexProximal": &"bip_index_1_L",
+"bone_map/LeftIndexIntermediate": &"bip_index_2_L",
+"bone_map/LeftIndexDistal": &"",
+"bone_map/LeftMiddleProximal": &"bip_middle_1_L",
+"bone_map/LeftMiddleIntermediate": &"bip_middle_2_L",
+"bone_map/LeftMiddleDistal": &"",
+"bone_map/LeftRingProximal": &"bip_ring_1_L",
+"bone_map/LeftRingIntermediate": &"bip_ring_2_L",
+"bone_map/LeftRingDistal": &"",
+"bone_map/LeftLittleProximal": &"bip_pinky_1_L",
+"bone_map/LeftLittleIntermediate": &"bip_pinky_2_L",
+"bone_map/LeftLittleDistal": &"",
+"bone_map/RightShoulder": &"bip_collar_R",
+"bone_map/RightUpperArm": &"bip_upperArm_R",
+"bone_map/RightLowerArm": &"bip_lowerArm_R",
+"bone_map/RightHand": &"bip_hand_R",
+"bone_map/RightThumbMetacarpal": &"bip_thumb_0_R",
+"bone_map/RightThumbProximal": &"bip_thumb_1_R",
+"bone_map/RightThumbDistal": &"bip_thumb_2_R",
+"bone_map/RightIndexProximal": &"bip_index_1_R",
+"bone_map/RightIndexIntermediate": &"bip_index_2_R",
+"bone_map/RightIndexDistal": &"",
+"bone_map/RightMiddleProximal": &"bip_middle_1_R",
+"bone_map/RightMiddleIntermediate": &"bip_middle_2_R",
+"bone_map/RightMiddleDistal": &"",
+"bone_map/RightRingProximal": &"bip_ring_1_R",
+"bone_map/RightRingIntermediate": &"bip_ring_2_R",
+"bone_map/RightRingDistal": &"",
+"bone_map/RightLittleProximal": &"bip_pinky_1_R",
+"bone_map/RightLittleIntermediate": &"bip_pinky_2_R",
+"bone_map/RightLittleDistal": &"",
+"bone_map/LeftUpperLeg": &"bip_hip_L",
+"bone_map/LeftLowerLeg": &"bip_knee_L",
+"bone_map/LeftFoot": &"bip_foot_L",
+"bone_map/LeftToes": &"bip_toe_L",
+"bone_map/RightUpperLeg": &"bip_hip_R",
+"bone_map/RightLowerLeg": &"bip_knee_R",
+"bone_map/RightFoot": &"bip_foot_R",
+"bone_map/RightToes": &"bip_toe_R",
+"script": null
+)
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

@@ -5,10 +5,10 @@
 ## Running now
 | Helper | Job | Folder | Agent id |
 |---|---|---|---|
-| implementer | Madara: the heavy (four-armed ember warrior) | helper-1 | (started 02:36) |
+| implementer | Madara: the ultimate (two meteors) and its splash screen | helper-1 | (started 03:25) |
 | implementer | Mash: hand on the shield's grip, mark on her hair, stiff skirt, shield bubbles; picture of the look switcher | helper-2 | (started 03:16) |
-| implementer | Welt, Mydei, Phainon: Star Rail's Japanese voices instead of English; cut battle-start, turn and victory lines | helper-3 | (started 03:00) |
-| implementer | Shirou: the uniform model through the pipeline (skeleton, look, standard moves) | helper-4 | (started 02:20) |
+| implementer | voices at battle start, turn start, weakness break, victory (the plan's `G51`) | helper-3 | (started 03:35) |
+| implementer-hard | Kanshou and Bakuya as one shared weapon; Archer's sword field as a set two ultimates can open | helper-4 | (started 03:52) |
 
 ## Done
 - The full check runs its six short read-only checks three at a time instead of one after another (`9c3255ab`, joined).
@@ -17,14 +17,17 @@
 - Skins: a look takes all moves from the hero's main look and can recolour it without a new model file. First recolour: Mydei "Midnight", filmed (`docs/decisions/004-skins-with-a-base.md`).
 - Madara's basic (war fan sweep) and light "Great Fire Annihilation" (three fire bursts, all enemies), both filmed in a battle and looked at. Small fault left: his foot slides 16 cm in the basic.
 - Gintoki speaks Japanese: 10 lines (8 real game clips of his actor, 2 made by the voice model from his voice), with English subtitles. His heavy was filmed with its line. The bone-posed face has no mouth shape, so his lips stay still.
-- Voices, who still speaks English: Welt, Mydei, Phainon (Star Rail's Japanese pack is on your PC), Alice (made; her Genshin Japanese voice exists), Madara (not in the game yet).
+- Welt, Mydei and Phainon speak Star Rail's Japanese, with new subtitles. 48 more lines for battle moments are saved for six heroes (`docs/research/voice-moments.md`). Still English: Alice and Madara (his are not in the game yet).
 - Pick a look: a "look" button on team select and on the Collection screen, remembered in the save, worn in the single battle and in the run. Mash's three outfits can be picked. Pictures: `~/gameboy-work/helper-2-pictures/`.
+- Madara's heavy "Ashen Warden: Four Blades": the four-armed ember warrior rises and strikes four times, the last blade three times as hard. Filmed and looked at. Left: Madara is tiny beside the 14 m warrior, a smoke puff lingers. All his moves have proper names now.
+- Shirou stands in the game in his school uniform: right size, painted folds, a mouth line, faces that blink, shout, wince and smile. He borrows Mydei's moves until his own are built, and isn't in runs yet.
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
 - Shirou now has a model, pictures and a kit link from you, so his full job runs, and not only the half he shares with Archer.
 - Shirou's moves get planned from the established story, because his kit link can't be read (see Stuck). They are easy to change once the kit is readable.
 - Madara's light does 0.56 of his attack to EVERY enemy (it was 1.68 to one), so the total against three is the same. Against a lone boss his basic (0.95) hits harder. Say so if you want it stronger.
+- Madara's heavy has four hits and lasts 4.5 s, longer than your 2 to 4 s for a heavy, because of the four blades. Total damage is unchanged.
 
 ## Stuck
 - **Shirou's kit link** (`chatgpt.com/s/t_6b2e...`) only shows "This response couldn't load", 5 tries. Please share it again or paste the text into `pipeline/shirou/briefs/`.
@@ -33,7 +36,8 @@
 - The downloaded Shirou pack also holds an undressed body. He is a schoolboy, so it was left out of everything converted. The download itself is untouched.
 
 ## To play or listen to
-- Madara's basic and light.
+Pictures of tonight you can open: `F:\Projects\gameboy\reports\night_1226\`.
+- Madara's basic, light and heavy (the heavy is the one to see).
 - Gintoki's lines, `gintoki_fine` first (cut out of a longer sentence; nobody has listened). Files: `assets/audio/gintoki/voice/`.
 - The look switcher: pick Mydei on team select, press "Mydei's look", choose "Midnight". Try mouse and gamepad: only the arrow key was tested.
 
