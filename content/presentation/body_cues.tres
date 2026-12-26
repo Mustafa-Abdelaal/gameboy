@@ -44,6 +44,7 @@ hat_shift = Vector3(-0.02, -0.012, 0)
 worn_fade_min_frames = 2
 worn_max_frames = 150
 worn_leave_seconds = 0.25
+blade_max_frames = 90
 finisher_white = Color(1, 0.98, 0.9, 0.9)
 finisher_gold = Color(1, 0.8, 0.36, 0.75)
 finisher_hold_frames = 3

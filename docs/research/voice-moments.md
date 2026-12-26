@@ -59,3 +59,28 @@ Japanese recordings from Honkai: Star Rail for six heroes, saved for the next jo
 | `gilgamesh/voice/gilgamesh_revived.wav` | Gilgamesh | revived | 喝采せよ！王の帰還だ！ | Cheer! The king has returned! | 2.1 |
 | `gilgamesh/voice/gilgamesh_healed.wav` | Gilgamesh | healed | フッ、まさに砂漠のオアシスよ。 | Heh, a true oasis in the desert. | 3.0 |
 | `gilgamesh/voice/gilgamesh_battle_won.wav` | Gilgamesh | battle won | 天下に君臨するは——この我をおいて他におらぬ！ | None but I shall reign over all under heaven! | 4.1 |
+
+## Alice, Gintoki and Mash (added 2026-12-26, played through `moment_voice_sounds` on their default skins)
+
+Real recordings only. No weakness-break line for Gintoki or Mash, and no revived line for any of the three.
+
+| File (under `assets/audio/`) | Hero | Moment | Japanese | English subtitle | Seconds |
+|---|---|---|---|---|---|
+| `alice/voice/alice_battle_start.wav` | Alice | battle start | さあ、遊びましょう！ | Come on, let's play! | 1.4 |
+| `alice/voice/alice_turn_start_1.wav` | Alice | turn start 1 | はいはい～ | Yes, yeees~ | 0.8 |
+| `alice/voice/alice_turn_start_2.wav` | Alice | turn start 2 | あら、私を探してるの？ | Oh? Looking for me? | 2.2 |
+| `alice/voice/alice_ultimate_ready.wav` | Alice | ultimate ready | 私は世界で一番すごい魔女なんだから！ | I'm the greatest witch in the whole world, after all! | 3.0 |
+| `alice/voice/alice_weakness_break.wav` | Alice | weakness break | 全部ドッカーンしちゃおうね！ | Let's blow it all sky-high! | 3.1 |
+| `alice/voice/alice_healed.wav` | Alice | healed | ありがとう。 | Thank you! | 0.7 |
+| `alice/voice/alice_battle_won.wav` | Alice | battle won | 今日はとっても楽しかった。 | Today was so much fun! | 2.0 |
+| `gintoki/voice/gintoki_battle_start.wav` | Gintoki | battle start | さあ、どうなるもんかね。 | Well now, how's this gonna go? | 1.8 |
+| `gintoki/voice/gintoki_turn_start_1.wav` | Gintoki | turn start 1 | ジャンプ読んでるから後にしてくんない？ | I'm reading Jump, can it wait? | 2.4 |
+| `gintoki/voice/gintoki_ultimate_ready.wav` | Gintoki | ultimate ready | 俺のこの剣、こいつが届く範囲は俺の国だ。 | As far as this sword of mine reaches, that's my country. | 5.2 |
+| `gintoki/voice/gintoki_healed.wav` | Gintoki | healed | 今日の運勢、かなりいいらしいんだよ。 | Seems my luck's pretty good today. | 2.8 |
+| `gintoki/voice/gintoki_battle_won.wav` | Gintoki | battle won | いっちょ上がり！ | And that's that! | 1.0 |
+| `mash/voice/mash_battle_start.wav` | Mash | battle start | 戦闘です。マスター、指示を。 | We're going into battle. Your orders, Master. | 3.1 |
+| `mash/voice/mash_turn_start_1.wav` | Mash | turn start 1 | 行きます！ | Here I go! | 0.5 |
+| `mash/voice/mash_turn_start_2.wav` | Mash | turn start 2 | 了解です。 | Understood. | 0.7 |
+| `mash/voice/mash_ultimate_ready.wav` | Mash | ultimate ready | 真名、偽装登録。いけます！ | True name, provisional registration. I'm ready! | 3.5 |
+| `mash/voice/mash_healed.wav` | Mash | healed | ありがとうございます。 | Thank you so much. | 1.5 |
+| `mash/voice/mash_battle_won.wav` | Mash | battle won | 戦闘終了…なんとかなりましたね。 | Battle over... we managed somehow. | 3.3 |

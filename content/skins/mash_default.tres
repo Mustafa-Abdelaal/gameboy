@@ -66,3 +66,10 @@ move_hit_sounds = {
 move_swing_sounds = {
 &"mash_light": &"swing"
 }
+moment_voice_sounds = {
+&"battle_start": &"mash_vo_battle_start",
+&"turn_start": &"mash_vo_turn_start",
+&"ultimate_ready": &"mash_vo_ultimate_ready",
+&"healed": &"mash_vo_healed",
+&"battle_won": &"mash_vo_battle_won"
+}

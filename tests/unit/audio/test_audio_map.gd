@@ -91,3 +91,28 @@ func test_fading_long_sounds_stops_the_swell_and_leaves_short_ones() -> void:
 	await get_tree().create_timer(_map.cut_sound_fade + 0.2).timeout
 	assert_bool(swell.playing).is_false()
 	hub.queue_free()
+
+
+func test_the_second_boss_track_starts_on_the_beat_and_loops_after_its_lead_in() -> void:
+	var hub := AudioHub.new()
+	add_child(hub)
+	hub.map = _map
+	var first := _map.entry(&"boss_loop")
+	var second := _map.entry(&"boss_loop_phase2")
+	hub.play_music(first.key)
+	await get_tree().create_timer(0.2).timeout
+	hub.play_music(second.key)
+	assert_str(String(hub._music_key)).is_equal(String(first.key))  # waiting for the beat
+	var asked := Time.get_ticks_msec()
+	while hub._music_key != second.key and Time.get_ticks_msec() - asked < 3000:
+		hub.play_music(second.key)  # _process does this every frame
+		await get_tree().process_frame
+	assert_str(String(hub._music_key)).is_equal(String(second.key))
+	var player: AudioStreamPlayer = hub._music[hub._active_music]
+	assert_float(player.volume_db).is_equal_approx(second.volume_db, 0.01)  # its lead-in is not faded away
+	var wav := player.stream as AudioStreamWAV
+	assert_int(wav.loop_mode).is_equal(AudioStreamWAV.LOOP_FORWARD)
+	assert_int(wav.loop_begin).is_equal(int(second.loop_from_seconds * wav.mix_rate))
+	assert_int(wav.loop_end).is_equal(int(wav.get_length() * wav.mix_rate))
+	hub.queue_free()
+

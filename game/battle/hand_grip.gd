@@ -18,5 +18,5 @@ func _ready() -> void:
 			push_warning("hand_grip: no bone %s" % bone)
 			continue
 		var at_rest := skeleton.get_bone_global_rest(i).basis.get_rotation_quaternion()
-		var turn := Quaternion.from_euler(bends[bone] * (PI / 180.0))
+		var turn := Quaternion.from_euler(Vector3(deg_to_rad(bends[bone].x), deg_to_rad(bends[bone].y), deg_to_rad(bends[bone].z)))
 		skeleton.set_bone_pose_rotation(i, skeleton.get_bone_rest(i).basis.get_rotation_quaternion() * at_rest.inverse() * turn * at_rest)

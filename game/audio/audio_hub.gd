@@ -34,6 +34,8 @@ var _voice_latency := 0.0  # seconds between the mix and the speakers, read when
 var _music: Array[AudioStreamPlayer] = []  # two players for crossfading
 var _active_music := 0
 var _music_key := &""
+var _beat_wait_key := &""  # the track that is waiting for the current one's next beat
+var _beat_wait_from := -1  # the beat the current track was in when that change was asked for
 var _music_held := false  # stop_music was called: the scene's music stays off until release_music or play_music
 var _music_override := &""  # plays instead of the scene's own music (a boss track); empty = none
 var _music_tween: Tween
@@ -280,7 +282,11 @@ func play_music(key: StringName) -> void:
 		return
 	_music_held = false
 	if key == _music_key:
+		_beat_wait_key = &""
 		return
+	if _waits_for_beat(key):
+		return
+	_beat_wait_key = &""
 	_music_key = key
 	if _music_tween != null:
 		_music_tween.kill()
@@ -292,18 +298,37 @@ func play_music(key: StringName) -> void:
 	var fade := map.music_fade_time
 	var tween := create_tween().set_parallel(true)
 	_music_tween = tween
+	var at_once := entry != null and entry.fade_in_seconds >= 0.0
+	var fade_in := entry.fade_in_seconds if at_once else fade
+	if stream != null:
+		next.stream = stream
+		next.volume_db = -80.0 if fade_in > 0.0 else entry.volume_db  # tune-ok
+		next.play()
+		if at_once:
+			tween.tween_property(next, "volume_db", entry.volume_db, fade_in)
 	if old.playing:
 		tween.tween_property(old, "volume_db", -80.0, fade)  # tune-ok
 		tween.chain().tween_callback(old.stop)
 	if stream == null:
 		_music_key = &""
 		return
-	next.stream = stream
-	next.volume_db = -80.0  # tune-ok
-	next.play()
-	tween.tween_property(next, "volume_db", entry.volume_db, fade)
+	if not at_once:
+		tween.tween_property(next, "volume_db", entry.volume_db, fade_in)
 	if log_plays:
 		print("audio: music ", key)
+
+
+## True while a change to `key` has to wait for the playing track's next beat. `_process` asks again every frame.
+func _waits_for_beat(key: StringName) -> bool:
+	var entry := map.entry(_music_key)
+	var player := _music[_active_music]
+	if entry == null or entry.beat_seconds <= 0.0 or not player.playing:
+		return false
+	var beat := floori(player.get_playback_position() / entry.beat_seconds)
+	if key != _beat_wait_key:
+		_beat_wait_key = key
+		_beat_wait_from = beat
+	return beat == _beat_wait_from
 
 
 ## Fades the music out and keeps it off: the scene's own music does not start again until
@@ -374,13 +399,13 @@ func _loop_again(player: AudioStreamPlayer) -> void:
 func _stream_for(entry: AudioEntry, loop := false) -> AudioStream:
 	if entry == null:
 		return null
-	return _stream_for_path(entry.path, loop)
+	return _stream_for_path(entry.path, loop, entry.loop_from_seconds)
 
 
-func _stream_for_path(path: String, loop := false) -> AudioStream:
+func _stream_for_path(path: String, loop := false, loop_from := 0.0) -> AudioStream:
 	if path.is_empty():
 		return null
-	var cache_key := "%s|%s" % [path, loop]
+	var cache_key := "%s|%s|%s" % [path, loop, loop_from]
 	if _streams.has(cache_key):
 		return _streams[cache_key]
 	var stream: AudioStream = null
@@ -393,7 +418,7 @@ func _stream_for_path(path: String, loop := false) -> AudioStream:
 	if stream is AudioStreamWAV and loop:
 		var wav := (stream as AudioStreamWAV).duplicate() as AudioStreamWAV
 		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		wav.loop_begin = 0
+		wav.loop_begin = int(loop_from * wav.mix_rate)
 		wav.loop_end = int(wav.get_length() * wav.mix_rate)  # right for compressed WAVs too
 		stream = wav
 	_streams[cache_key] = stream

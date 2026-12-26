@@ -9,7 +9,7 @@ preset = &"blast"
 palette = &"fire"
 size = &"XXL"
 direction = &"auto"
-at = "contact-144"
+at = "contact"
 weight = &"light"
 most_frames = 78
 
@@ -19,7 +19,7 @@ preset = &"shock_floor"
 palette = &"fire"
 size = &"XL"
 direction = &"auto"
-at = "contact-144"
+at = "contact"
 weight = &"light"
 most_frames = 42
 
@@ -29,7 +29,7 @@ preset = &"debris_rocks"
 palette = &"fire"
 size = &"XXL"
 direction = &"auto"
-at = "contact-142"
+at = "contact+2"
 weight = &"light"
 most_frames = 76
 
@@ -39,7 +39,7 @@ preset = &"aftermath_smoke"
 palette = &"fire"
 size = &"XL"
 direction = &"auto"
-at = "contact-138"
+at = "contact+6"
 weight = &"light"
 most_frames = 72
 
@@ -49,8 +49,9 @@ preset = &"mega_blast"
 palette = &"fire"
 size = &"XXL"
 direction = &"auto"
-at = "contact"
+at = "contact+144"
 weight = &"light"
+most_frames = 42
 
 [sub_resource type="Resource" id="e5"]
 script = ExtResource("entry")
@@ -58,7 +59,7 @@ preset = &"shock_floor"
 palette = &"fire"
 size = &"XL"
 direction = &"auto"
-at = "contact"
+at = "contact+144"
 weight = &"light"
 
 [sub_resource type="Resource" id="e6"]
@@ -67,7 +68,7 @@ preset = &"ground_crack"
 palette = &"fire"
 size = &"XL"
 direction = &"auto"
-at = "contact+2"
+at = "contact+146"
 weight = &"light"
 
 [sub_resource type="Resource" id="e7"]
@@ -76,8 +77,9 @@ preset = &"debris_rocks"
 palette = &"fire"
 size = &"XXL"
 direction = &"auto"
-at = "contact+2"
+at = "contact+146"
 weight = &"light"
+most_frames = 40
 
 [sub_resource type="Resource" id="e8"]
 script = ExtResource("entry")
@@ -85,8 +87,9 @@ preset = &"lump_burst"
 palette = &"fire"
 size = &"XXL"
 direction = &"auto"
-at = "contact+4"
+at = "contact+148"
 weight = &"light"
+most_frames = 38
 
 [sub_resource type="Resource" id="e9"]
 script = ExtResource("entry")
@@ -94,7 +97,7 @@ preset = &"lens_lumps"
 palette = &"fire"
 size = &"M"
 direction = &"auto"
-at = "contact+8"
+at = "contact+152"
 weight = &"light"
 most_frames = 34
 
@@ -104,7 +107,7 @@ preset = &"shock_floor"
 palette = &"light"
 size = &"XL"
 direction = &"auto"
-at = "contact+14"
+at = "contact+158"
 weight = &"light"
 
 [sub_resource type="Resource" id="e11"]
@@ -113,7 +116,7 @@ preset = &"ember_drift"
 palette = &"fire"
 size = &"XL"
 direction = &"auto"
-at = "contact+24"
+at = "contact+168"
 weight = &"light"
 
 [sub_resource type="Resource" id="e12"]
@@ -122,7 +125,7 @@ preset = &"lens_cinders"
 palette = &"fire"
 size = &"S"
 direction = &"auto"
-at = "contact+42"
+at = "contact+186"
 weight = &"light"
 
 [resource]

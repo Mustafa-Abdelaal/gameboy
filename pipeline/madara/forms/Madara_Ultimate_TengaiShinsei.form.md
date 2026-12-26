@@ -9,16 +9,15 @@ is still standing; only the second one is the hit.
 Choices the design left open, decided by the card's writer:
 
 - **The war fan stays in his right hand** at his side; the left hand is the one he raises.
-- **One damage hit.** The first meteor is all picture and sound; the number comes with the second.
+- **Two hits.** A small number with the first meteor (frame -144, a quarter of the damage), the big one with the second.
 - **The two meteors are one set** (`content/presentation/stage_sets/madara_tengai.tscn`), not props: a prop can be 5 m at most.
   The set also holds the sky, the clouds, both explosions and the cameras `SET:sky`, `SET:first`, `SET:second`, `SET:blast`.
   The camera shake of the first impact is in the set (`first_to` shakes), because a `jolt` row before the hit does nothing.
 - **A flash at the second impact, no black and white drawing.**
 - **The last close-up then pulls back**, from the design's last suggestion.
 
-Voice lines, to be wired by a later helper once the Japanese recordings exist (rows left off the card so no English plays):
-`assets/audio/madara/voice/madara_fall.wav` at frame -270 (the first meteor shows) and
-`madara_second_one.wav` at frame -96 (the second meteor shows).
+Voice lines, in Japanese: the name of the technique ("Tengai Shinsei") at frame -270 as the first meteor shows, and
+"what will you do about the second one?" at -96, before it lands (`pipeline/madara/voice/lines.md`).
 
 The body is made by hand (`pipeline/madara/recipes/Madara_Ultimate_TengaiShinsei_hand.json` and the join file): no
 clip in the library holds one hand to the sky, so `ult.sh madara body` stops with NOTHING FITS. Do not run it; rebuild the
@@ -63,7 +62,8 @@ E | -274>-248 | notice | look=MeteorOne
 E | -248>-222 | notice | look=MeteorOne
 E | -222>-192 | notice | look=MeteorOne
 E | -192>-162 | notice | look=MeteorOne
-E | -162>-126 | brace | arms up, the blast of the first one shoves them back
+E | -162>-144 | notice | look=MeteorOne
+E | -144>-126 | brace | arms up, the blast of the first one shoves them back
 E | -126>-102 | stand | in the dust, straightening
 E | -102>-72 | notice | look=MeteorTwo, heads go up again
 E | -72>-42 | notice | look=MeteorTwo
@@ -73,6 +73,7 @@ E | 0>36 | fly | thrown high and away by the burst, tumbling 1 turns
 E | 36>54 | tumble | come down
 E | 54>72 | skid | scrape over the floor
 E | 72>120 | recover | get up and walk back to their places
+C | -144 | meteor | body | hit | 0.00 | L3 | 0 | the first meteor lands, the smaller number | its low layer is an N row
 C | 0 | meteor | body | hit | 0.00 | L4 | 0 | flash, the second meteor lands | ultimate_blast, the full sound
 G | -360 | 0.0 | 11.5 | 0.0 | 0.0
 G | -144 | 0.0 | 11.5 | 0.0 | 0.0
@@ -101,11 +102,11 @@ V | -144>-66 | blast, fire, XXL | CORE | enemies' centre | the first burst
 V | -144>-102 | shock_floor, fire, XL | BODY | floor under the enemies | the ring of the first impact
 V | -142>-66 | debris_rocks, fire, XXL | ROCK | enemies' centre | stones of the first impact fly and fall
 V | -138>-66 | aftermath_smoke, fire, XL | SMOKE | enemies' centre | dust spreads out
-V | 0>90 | mega_blast, fire, XXL | CORE | enemies' centre | the second burst
+V | 0>42 | mega_blast, fire, XXL | CORE | enemies' centre | the second burst
 V | 0>54 | shock_floor, fire, XL | CORE | floor under the enemies | the first ring
 V | 2>108 | ground_crack, fire, XL | ROCK | enemies' centre | the ground heaves up and stays
-V | 2>60 | debris_rocks, fire, XXL | ROCK | enemies' centre | earth and stones fly
-V | 4>108 | lump_burst, fire, XXL | CORE | enemies' centre | burning lumps of the meteor, smoke behind them
+V | 2>42 | debris_rocks, fire, XXL | ROCK | enemies' centre | earth and stones fly
+V | 4>42 | lump_burst, fire, XXL | CORE | enemies' centre | burning lumps of the meteor, smoke behind them
 V | 8>42 | lens_lumps, fire, M | CORE | the camera | burning stones pass the camera
 V | 14>60 | shock_floor, light, XL | CORE | enemies' centre | the second, bigger ring
 V | 24>108 | ember_drift, fire, XL | BODY | enemies' centre | cinders ride the hot air
@@ -118,8 +119,10 @@ W | 0>24 | jolt | strong: the whole battlefield jumps
 W | 24>72 | jolt | strong, the second swell
 N | -360 | welt_lattice_rise | the light goes out
 N | -316 | mydei_layer_heat_rise | a low rumble from far off
+N | -270 | madara_vo_ult_fall | he names the technique, calm, as the first meteor shows
 N | -144 | layer_ultimate_blast | the first impact, only its low layer: dull
 N | -96 | layer_lattice_suck | the air is pulled in before the second
+N | -96 | madara_vo_ult_second | his taunt before the second one lands
 N | -34 | ultimate_charge | it climbs while the second one falls
 N | 0 | ultimate_blast | the second impact, full
 N | 8 | mydei_ult_quake | the ground quakes under it

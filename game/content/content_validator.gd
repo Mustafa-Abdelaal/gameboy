@@ -142,6 +142,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			problems.append_array(res.validate())
 		elif res is VfxConfig:
 			problems.append_array(res.validate())
+		elif res is TracedPair or res is TracedWeaponLook:
+			problems.append_array(res.validate())
 		elif res is WeaponTrailLook:
 			problems.append_array(res.validate())
 		elif res is PoseCoverConfig:
@@ -603,7 +605,7 @@ static func _check_presentation_sounds(resources: Array, problems: PackedStringA
 		return
 	for res in resources:
 		if res is BattlePresentationConfig:
-			for key: StringName in [res.boss_music_key, res.boss_arrival_sound]:
+			for key: StringName in [res.boss_music_key, res.boss_arrival_sound, res.boss_phase_music_key]:
 				if key != &"" and not keys.has(key):
 					problems.append("%s: sound key %s is not in the audio map" % [_label(res), key])
 		elif res is TransitionsConfig:

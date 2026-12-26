@@ -5,10 +5,10 @@
 ## Running now
 | Helper | Job | Folder | Agent id |
 |---|---|---|---|
-| implementer | Madara: Japanese voice in all four moves; buttons back sooner after the ultimate; first damage number on the first meteor | helper-1 | (started 04:30) |
-| implementer | Mash: hand on the shield's grip, mark on her hair, stiff skirt, shield bubbles; picture of the look switcher | helper-2 | (started 03:16) |
-| implementer | Alice in Japanese; battle-moment lines for Alice, Gintoki and Mash; second-phase music for the boss | helper-3 | (started 04:36) |
-| implementer-hard | Kanshou and Bakuya as one shared weapon; Archer's sword field as a set two ultimates can open | helper-4 | (started 03:52) |
+| implementer-hard | Madara: a face that blinks, shouts and winces | helper-1 | (started 06:45) |
+| implementer | Mash: her own basic and light | helper-2 | (started 04:50) |
+| implementer-hard | A second model that fights along (creature in a move, companion beside the hero, companion attacks) | helper-3 | (started 07:35) |
+| implementer | Shirou: build his basic and light from the plans | helper-4 | (started 06:50) |
 
 ## Done
 - The full check runs its six short read-only checks three at a time instead of one after another (`9c3255ab`, joined).
@@ -23,6 +23,13 @@
 - Shirou stands in the game in his school uniform: right size, painted folds, a mouth line, faces that blink, shout, wince and smile. He borrows Mydei's moves until his own are built, and isn't in runs yet.
 - Madara's ultimate "Tengai Shinsei" (two meteors, 8 s) and his splash screen. Filmed and looked at. Left: the buttons come back 1.5 s late, black smoke lingers. Next helper takes both.
 - Six heroes speak at battle start, turn start (about a third of turns), ultimate ready, weakness break, healed, revived and victory, never two at once (`G51`; settings in `content/presentation/voice_rules.tres`). Nobody has listened yet.
+- Mash: her closed hand holds a grip on the shield's back in all outfits, the mark on her hair is gone (hair springs had sagged into the head), the armour's skirt hangs, and shield bubbles are clear enough to see every hero.
+- The look switcher was looked at: fine.
+- 05:05: full check on everything joined by 04:50: all tests pass; only the numbers-in-code check failed, on three technical numbers (fixed right after).
+- Shirou and Archer share the twin blades (drawn in light, break into shards) and the sword field. Shirou's fingers were mapped one joint off, now right. The sword field has only run in a test scene so far.
+- Madara speaks Japanese in all four moves, hurt and defeat: 11 of 13 lines are real game recordings, 2 are made by the voice model. His ultimate: the first damage number now shows on the first meteor, the black smoke is gone, the buttons come back about a second sooner (still 0.8 s later than planned). Worth a listen: "katon" may sound like "katan".
+- Shirou's four moves are planned from the Unlimited Blade Works story, each with its source (`pipeline/shirou/briefs/Shirou_moves.md`). The owner's kit replaces the plan when it can be read.
+- Alice speaks Japanese in all moves (5 of 12 lines are real clips, 7 made by the voice model). Alice, Gintoki and Mash have battle-moment lines too, all real recordings; not yet heard in a played battle. The boss's second phase has its own music, changing on the beat.
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
@@ -30,6 +37,8 @@
 - Shirou's moves get planned from the established story, because his kit link can't be read (see Stuck). They are easy to change once the kit is readable.
 - Madara's light does 0.56 of his attack to EVERY enemy (it was 1.68 to one), so the total against three is the same. Against a lone boss his basic (0.95) hits harder. Say so if you want it stronger.
 - Madara's heavy has four hits and lasts 4.5 s, longer than your 2 to 4 s for a heavy, because of the four blades. Total damage is unchanged.
+- Shirou's plan: he runs to the enemy himself and his blades break; no thrown blades and no flying swords, those are Archer's or belong to his other story version. The heavy ends in a straight thrust, which is our choice.
+- Alice's "off we go" became "Well then, off we go!". Gintoki and Mash have no line for breaking an enemy's weakness, no fitting recording.
 
 ## Stuck
 - **Shirou's kit link** (`chatgpt.com/s/t_6b2e...`) only shows "This response couldn't load", 5 tries. Please share it again or paste the text into `pipeline/shirou/briefs/`.

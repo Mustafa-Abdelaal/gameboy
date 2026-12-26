@@ -110,6 +110,14 @@ class CardCheck(unittest.TestCase):
         self.assertTrue(any("nothing hits them" in x for x in found), found)
 
 
+class HeroSet(unittest.TestCase):
+    def test_a_heros_version_of_a_shared_set_has_the_states_and_cameras_of_the_shared_one(self):
+        scene = ult.exists_any(ult.SETS, "shirou", "unlimited_blade_works")
+        self.assertIn("shirou_", scene)
+        self.assertEqual(sorted(ult.states_of(scene)), ["close", "idle", "open"])
+        self.assertEqual(ult.views_of(scene), ["hero", "horizon", "wide"])
+
+
 class Crushed(unittest.TestCase):
     def test_they_are_gone_under_it_and_come_out_flying_and_tumbling(self):
         plan = ult.build(ult.Card("alice", CARD))
