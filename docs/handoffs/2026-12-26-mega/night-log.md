@@ -8,7 +8,7 @@
 | implementer-hard | Madara: a face that blinks, shouts and winces | helper-1 | (started 06:45) |
 | implementer | Mash: her own basic and light | helper-2 | (started 04:50) |
 | implementer | Alice in Japanese; battle-moment lines for Alice, Gintoki and Mash; second-phase music for the boss | helper-3 | (started 04:36) |
-| implementer-hard | Shirou: plan his four moves from the established story | helper-4 | (started 06:20) |
+| implementer | Shirou: build his basic and light from the plans | helper-4 | (started 07:00) |
 
 ## Done
 - The full check runs its six short read-only checks three at a time instead of one after another (`9c3255ab`, joined).
@@ -28,6 +28,7 @@
 - 05:05: full check on everything joined by 04:50: all tests pass; only the numbers-in-code check failed, on three technical numbers (fixed right after).
 - Shirou and Archer share the twin blades (drawn in light, break into shards) and the sword field. Shirou's fingers were mapped one joint off, now right. The sword field has only run in a test scene so far.
 - Madara speaks Japanese in all four moves, hurt and defeat: 11 of 13 lines are real game recordings, 2 are made by the voice model. His ultimate: the first damage number now shows on the first meteor, the black smoke is gone, the buttons come back about a second sooner (still 0.8 s later than planned). Worth a listen: "katon" may sound like "katan".
+- Shirou's four moves are planned from the Unlimited Blade Works story, each with its source (`pipeline/shirou/briefs/Shirou_moves.md`). The owner's kit replaces the plan when it can be read.
 
 ## Decided for you
 - Your new line "all voices in Japanese" replaces the English-sounding takes made for Gintoki and Madara. They are not used; new ones come from Japanese clips.
@@ -35,6 +36,7 @@
 - Shirou's moves get planned from the established story, because his kit link can't be read (see Stuck). They are easy to change once the kit is readable.
 - Madara's light does 0.56 of his attack to EVERY enemy (it was 1.68 to one), so the total against three is the same. Against a lone boss his basic (0.95) hits harder. Say so if you want it stronger.
 - Madara's heavy has four hits and lasts 4.5 s, longer than your 2 to 4 s for a heavy, because of the four blades. Total damage is unchanged.
+- Shirou's plan: he runs to the enemy himself and his blades break; no thrown blades and no flying swords, those are Archer's or belong to his other story version. The heavy ends in a straight thrust, which is our choice.
 
 ## Stuck
 - **Shirou's kit link** (`chatgpt.com/s/t_6b2e...`) only shows "This response couldn't load", 5 tries. Please share it again or paste the text into `pipeline/shirou/briefs/`.
