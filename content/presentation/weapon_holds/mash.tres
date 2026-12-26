@@ -31,10 +31,10 @@ roll = 180.0
 
 [sub_resource type="Resource" id="wheel_back"]
 script = ExtResource("hold")
-place = Vector3(0.28, -0.14, -0.34)
+place = Vector3(0.32, -0.08, -0.34)
 yaw = 140.0
 tilt = 6.0
-roll = 195.0
+roll = 210.0
 
 [sub_resource type="Resource" id="wheel_swing"]
 script = ExtResource("hold")
