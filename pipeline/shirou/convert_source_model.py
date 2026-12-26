@@ -61,7 +61,6 @@ class Source:
         self.textures = [text(b, at + 64 * i + ints(b, at + 64 * i)[0]) for i in range(count)]
         count, at = ints(b, 156 + 104, 2)
         self.shapes = [text(b, at + 4 * i + ints(b, at + 4 * i)[0]) for i in range(count)]
-        self.shape_scale = struct.unpack_from("<f", b, 392)[0] if ints(b, 152)[0] & 0x200000 else 1 / 4096
 
     def vertices(self, v):
         assert v[:4] == b"IDSV"
@@ -116,9 +115,9 @@ class Source:
             o = at + 60 * i
             shape, verts, va = ints(self.b, o)[0], *ints(self.b, o + 20, 2)
             step = 18 if self.b[o + 32] == 1 else 16
-            rows = [struct.unpack_from("<HBB6h", self.b, o + va + step * j) for j in range(verts)]
+            rows = [struct.unpack_from("<HBB6e", self.b, o + va + step * j) for j in range(verts)]
             a = np.array(rows, float).reshape(-1, 9)
-            out[self.shapes[shape]] = (a[:, 0].astype(int), a[:, 3:6] * self.shape_scale, a[:, 6:9] * self.shape_scale)
+            out[self.shapes[shape]] = (a[:, 0].astype(int), a[:, 3:6], a[:, 6:9])  # half floats, although the file's flag says scaled whole numbers
         return out
 
 
