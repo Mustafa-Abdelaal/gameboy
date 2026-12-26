@@ -728,7 +728,8 @@ def build(card):
     # the hit
     main = next(c for c in raw["C"] if c[0] == "0")
     cue(0, "number", EACH)
-    cue(0, "sfx", EACH)
+    muffled = lambda r: {"muffled": True} if wm.MUFFLED.search(" ".join(r[2:])) else {}
+    cue(0, "sfx", EACH, **next((muffled(r) for r in raw["N"] if t(int(r[0])) == 0), {}))
     if main[6].isdigit() and int(main[6]):
         cue(0, "hitstop", FIRST, tier=hit["freeze_tier"], frames=int(main[6]) // 2)
     cue(0, "shake", FIRST, tier=hit["shake"])
@@ -743,7 +744,7 @@ def build(card):
         if f == 0:
             sounds["move_hit_sounds"], said = r[1], r[1]
         else:
-            cue(f, "sfx", name=r[1])
+            cue(f, "sfx", name=r[1], **muffled(r))
     notes.append("Hit sound: %s" % said)
 
     # bodies

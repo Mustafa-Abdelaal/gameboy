@@ -258,6 +258,7 @@ def check(text, search=False, path=None):
     a0, z0 = span(A[0])[0], span(A[-1])[1]
     for k, (n, words) in LANE.items():
         for r in rows[k]:
+            if k == 'W' and len(r) == 2 and r[1].startswith('music out'): r = r + ['']     # nothing more to say about it
             if len(r) != n: bad(f'{k} {r[0]}: {len(r)} fields, needs {n}'); continue
             for i, ok in words.items():
                 if r[i] not in ok: bad(f'{k} {r[0]}: "{r[i]}" not in the list. Use one of: {" ".join(ok)}')

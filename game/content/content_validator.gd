@@ -710,6 +710,8 @@ static func _check_audio(map: AudioMap, problems: PackedStringArray) -> void:
 			problems.append("audio map: %s: chance must be above 0 and at most 1, delay and priority not negative" % e.key)
 	if map.voice_duck_db > 0.0:
 		problems.append("audio map: voice_duck_db must be 0 or less")
+	if map.music_out_fade < 0.0 or map.music_out_back < 0.0 or map.muffled_cutoff_hz <= 0.0:
+		problems.append("audio map: music_out_fade and music_out_back must not be negative, muffled_cutoff_hz must be above 0")
 	for e in map.sounds:
 		for layer in e.layers:
 			if not keys.has(layer):

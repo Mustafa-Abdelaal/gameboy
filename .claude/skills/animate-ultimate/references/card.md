@@ -47,7 +47,11 @@ that follow each other are one long look. `fly`, `skid`, `recover` after the hit
 real arena snaps back. Two words may follow: `brightness=3.2` (how much of the arena stays visible, 1 = Alice's; the sky stays dark whatever it says; with `cold blue` about 3 still reads as dark and passes `clear enough to read`). `cold blue` turns what is left blue. All of it only counts when the hero's `content/lighting/<id>_ultimate.tres` is first made and `rim=orange`, `white`, `blue` or `red` (the light on the hero's edge).
 They count when `wire` makes the light file the first time; after that change the numbers in that file. `W | -142>68 | set storybook | unfold -142>-100, idle -100>-26, shatter 2>68` plays a set: name, then its
 states with frames. `card` lists the sets and states that exist. The set can also bring the thing that hits (a seal as wide as the
-stage): its state `fall` must end on frame 0. `W | 0>24 | jolt | the stamp` makes the whole arena jump; a note that begins with `strong` (`strong: the whole floor jumps`) is the big one.
+stage): its state `fall` must end on frame 0. `W | 0>24 | jolt | the stamp` makes the whole arena jump; a note that begins with `strong` (`strong: the whole floor jumps`) is the big one. A jolt works at any frame, before the main hit too.
+`W | -300>0 | music out, fade=0.6, back=0.15` takes the battle music away from the first frame and brings it back at the last one
+(on the hit here); `fade` and `back` are seconds and may be left out (the usual ones are in `content/audio/audio.tres`). The music
+also comes back when the move is skipped or broken off. An N row with the word `muffled` in its last field
+(`N | -6 | hit_heavy | muffled, the first impact`) plays that sound alone as if heard through a wall; on frame 0 it muffles the hit sound.
 
 **A**: a shot longer than the longest verb is split: `gesture` (60 at most), then `hold` with the next seconds of the same clip.
 The last field is the clip and its seconds, `ual2/Sword_Regular_Combo 1.48-1.60`: that clip plays, no other. Look at its pictures before you name it; a name or number tells you nothing:

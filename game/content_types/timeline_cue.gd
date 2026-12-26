@@ -12,11 +12,14 @@ enum Scope {
 	FIRST_HIT, ## only at the first hit's contact (a `hits_in_turn` move's cues between its two rounds of blows)
 }
 
+## The name of a music cue.
+const MUSIC_OUT: StringName = &"out"
+
 ## The kinds CuePlayer can run. Anything else is skipped with one warning (validator: a warning too).
 const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off", &"tell",
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip", &"fx_schedule",
 		&"path", &"speed", &"hide", &"show", &"react", &"finisher",
-		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up", &"look", &"jolt", &"wear", &"blade", &"steer", &"companion"]
+		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up", &"look", &"jolt", &"wear", &"blade", &"steer", &"companion", &"music"]
 
 ## The kinds that make up an ultimate's opening. They need no target, and only the opening of a timeline
 ## with `hits_in_turn` plays them.
@@ -53,10 +56,10 @@ const BLADE_VERBS: Array[StringName] = [&"trace", &"trace_left", &"trace_right",
 const BLOW_KINDS: Array[StringName] = [&"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"react"]
 
 ## With scope LAST_HIT: there is one stage and one screen, so these belong to the last blow of the move that really lands.
-const STAGE_KINDS: Array[StringName] = [&"impact", &"finisher", &"speed", &"jolt", &"light", &"dim", &"fx_schedule"]
+const STAGE_KINDS: Array[StringName] = [&"impact", &"finisher", &"speed", &"jolt", &"light", &"dim", &"fx_schedule", &"music"]
 
 ## The kinds that read `frames`.
-const LASTING_KINDS: Array[StringName] = [&"speed", &"gust", &"impact", &"hitstop", &"look", &"jolt", &"blade"]
+const LASTING_KINDS: Array[StringName] = [&"speed", &"gust", &"impact", &"hitstop", &"look", &"jolt", &"blade", &"music"]
 
 ## What an ultimate's last hit flashes with: the black and white drawing, or a white-gold screen.
 const FINISHERS: Array[StringName] = [&"impact", &"white_gold"]
@@ -91,6 +94,7 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## Light: the colour, a palette of FxPicks (crimson, fire, light...). Gust: one of GUSTS.
 ## Look: what the head turns to and keeps following: a thing of a `prop` cue, or LOOK_AT_CAMERA. Empty = the other fighter.
 ## Wear: what the fighter has on for a moment, one of WORN.
+## Music: `out` (MUSIC_OUT), the battle music fades to silence here and comes back after `frames`.
 @export var name: StringName
 ## A feedback tier (light, heavy, crit, kill, ultimate) for hitstop and shake. Empty = the tier
 ## of the hit itself, so a crit hits harder than a plain blow.
@@ -116,7 +120,7 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## Light, dim, wear: how many frames it takes to come, stays and takes to go: "in 1", "hold 3", "out 12", see StageCueConfig.times_of.
 @export var path: PackedStringArray
 ## Blade: how many frames the making or breaking takes (0 = the look's own time). Speed, gust, look, jolt, impact (the black and white drawing on a normal move's main hit): how many frames it lasts.
-## Hitstop: how many frames instead of the tier's own (0 = the tier's).
+## Music: how long it stays away. Hitstop: how many frames instead of the tier's own (0 = the tier's).
 @export var frames: int
 ## Face: there at once instead of travelling to it, for a cue on a camera cut.
 @export var cut: bool
@@ -124,6 +128,21 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 @export var strength: float = 1.0
 ## Face: where the eyes go, one of LOOKS. Empty = the game decides.
 @export var look: StringName
+## Sfx: the sound plays as if heard through a wall (AudioMap.muffled_cutoff_hz), the other sounds stay clear.
+@export var muffled: bool
+
+
+## The `path` of a music cue: "fade <seconds>" (into the silence) and "back <seconds>" (out of it), each optional.
+## -> (fade, back); -1 = not said, AudioMap's own.
+static func music_times(lines: PackedStringArray, problems := PackedStringArray()) -> Vector2:
+	var out := {"fade": -1.0, "back": -1.0}
+	for line in lines:
+		var words := line.split(" ", false)
+		if words.size() == 2 and out.has(words[0]) and words[1].is_valid_float() and words[1].to_float() >= 0.0:  # tune-ok
+			out[words[0]] = words[1].to_float()
+		else:
+			problems.append("'%s' is not \"fade <seconds>\" or \"back <seconds>\"" % line)
+	return Vector2(out["fade"], out["back"])
 
 
 ## True when a LAST_HIT cue belongs to the last blow on each target (see BLOW_KINDS).

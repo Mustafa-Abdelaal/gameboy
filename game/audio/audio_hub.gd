@@ -6,7 +6,7 @@ extends Node
 ##
 ##   AudioHub.play(tree, &"ui_click")
 ##
-## Buses (made in code): Music, SFX, UI and Voice, all sent to Master. Voice has one player (one line at a
+## Buses (made in code): Music, SFX, UI and Voice, all sent to Master, and Muffled (a low-pass filter) into SFX. Voice has one player (one line at a
 ## time, by priority) and turns the music down while a line plays. Volumes are linear 0..1. The sliders set
 ## Master, Music and SFX; UI and Voice follow SFX. Fixed bus levels, variants, layers, cooldowns and ducking come
 ## from the map (AudioMap / AudioEntry).
@@ -15,6 +15,7 @@ const MUSIC_BUS := &"Music"
 const SFX_BUS := &"SFX"
 const UI_BUS := &"UI"
 const VOICE_BUS := &"Voice"
+const MUFFLED_BUS := &"Muffled"
 
 static var _hub: AudioHub
 ## Counts plays; for debug checks only.
@@ -41,6 +42,9 @@ var _music_override := &""  # plays instead of the scene's own music (a boss tra
 var _music_tween: Tween
 var _streams := {}  # key -> AudioStream
 var _ducked := false
+var _silence := 0.0  # 0 = the music as it is, 1 = none of it (silence_music)
+var _silence_to := 0.0
+var _silence_speed := 0.0  # share per second of real time
 var _last_hover := 0.0
 var _last_played := {}  # key -> msec of the last play (cooldowns)
 var _last_variant := {}  # key -> index of the last variant picked
@@ -72,6 +76,7 @@ func _ready() -> void:
 	_make_bus(SFX_BUS)
 	_make_bus(UI_BUS)
 	_make_bus(VOICE_BUS)
+	_make_muffled_bus()
 	_add_limiter()
 	var pool_size := map.pool_size if map != null else 8  # tune-ok
 	for i in maxi(pool_size, 1):
@@ -113,6 +118,20 @@ static func _make_bus(bus_name: StringName) -> void:
 	AudioServer.set_bus_send(index, &"Master")
 
 
+## The bus of muffled sounds: made after SFX and sent into it, so the sound slider works on it too.
+func _make_muffled_bus() -> void:
+	if map == null:
+		return
+	_make_bus(MUFFLED_BUS)
+	var bus := AudioServer.get_bus_index(MUFFLED_BUS)
+	AudioServer.set_bus_send(bus, SFX_BUS)
+	if AudioServer.get_bus_effect_count(bus) == 0:
+		var filter := AudioEffectLowPassFilter.new()
+		filter.db = AudioEffectFilter.FILTER_24DB  # steep: the gentlest slope is barely heard
+		AudioServer.add_bus_effect(bus, filter)
+	(AudioServer.get_bus_effect(bus, 0) as AudioEffectLowPassFilter).cutoff_hz = map.muffled_cutoff_hz
+
+
 ## One hard limiter on Master, shared by every hub.
 func _add_limiter() -> void:
 	if map == null:
@@ -139,7 +158,7 @@ func apply_volumes() -> void:
 	var voice_db := map.voice_bus_db if map != null else 0.0
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(VOICE_BUS), linear_to_db(sfx_volume) + voice_db)
 	_duck_now = _duck_target()  # at once: only the fade in _process is gradual
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(MUSIC_BUS), linear_to_db(music_volume) + music_db + _duck_now)
+	_set_music_bus()
 
 
 func _duck_target() -> float:
@@ -158,14 +177,52 @@ func _fade_duck(seconds: float) -> void:
 		return
 	var time := map.duck_attack if target < _duck_now else map.duck_release
 	_duck_now = move_toward(_duck_now, target, maxf(absf(map.duck_db), absf(map.voice_duck_db)) * seconds / maxf(time, 0.001))  # tune-ok
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(MUSIC_BUS), linear_to_db(music_volume) + map.music_bus_db + _duck_now)
+	_set_music_bus()
+
+
+## The music bus: the slider, the map's level, the duck and the silence of a move.
+func _set_music_bus() -> void:
+	var music_db := map.music_bus_db if map != null else 0.0
+	var share_db := linear_to_db(maxf(1.0 - _silence, 0.0001))  # tune-ok: -80 dB is silence
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(MUSIC_BUS), linear_to_db(music_volume) + music_db + _duck_now + share_db)
+
+
+## The music fades to silence over `seconds` of real time (-1 = AudioMap.music_out_fade) and stays away until
+## return_music. It goes on playing underneath, so it comes back where the song would be by then.
+func silence_music(seconds := -1.0) -> void:
+	_aim_silence(1.0, seconds if seconds >= 0.0 else (map.music_out_fade if map != null else 0.0))
+
+
+## The music comes back over `seconds` (-1 = AudioMap.music_out_back). Does nothing when it was never away.
+func return_music(seconds := -1.0) -> void:
+	_aim_silence(0.0, seconds if seconds >= 0.0 else (map.music_out_back if map != null else 0.0))
+
+
+## True from silence_music until return_music.
+func is_music_silenced() -> bool:
+	return _silence_to > 0.0
+
+
+func _aim_silence(to: float, seconds: float) -> void:
+	_silence_to = to
+	_silence_speed = 1.0 / seconds if seconds > 0.0 else INF
+	if seconds <= 0.0:
+		_fade_silence(0.0)
+
+
+func _fade_silence(seconds: float) -> void:
+	if is_equal_approx(_silence, _silence_to):
+		return
+	_silence = _silence_to if is_inf(_silence_speed) else move_toward(_silence, _silence_to, _silence_speed * seconds)
+	_set_music_bus()
 
 
 func set_ducked(on: bool) -> void:
 	_ducked = on  # _process fades to it
 
 
-func play_sfx(key: StringName) -> void:
+## `muffled`: this one play, layers included, sounds as if heard through a wall. A voice line never is.
+func play_sfx(key: StringName, muffled := false) -> void:
 	if map == null or not is_inside_tree():
 		return
 	var entry := map.entry(key)
@@ -177,7 +234,7 @@ func play_sfx(key: StringName) -> void:
 		cooldown = maxf(cooldown, map.hover_cooldown)
 	if cooldown > 0.0 and now - int(_last_played.get(key, -1000000)) < int(cooldown * 1000.0):  # tune-ok
 		return
-	if not _play_entry(entry, true):
+	if not _play_entry(entry, true, muffled):
 		return
 	_last_played[key] = now
 	if entry.duck_seconds > 0.0:
@@ -189,25 +246,25 @@ func play_sfx(key: StringName) -> void:
 
 ## Plays one entry (and, when `with_layers`, its layers), after its delay. False when nothing will play:
 ## its chance roll failed, it has no loadable sound, or a more important voice line is speaking.
-func _play_entry(entry: AudioEntry, with_layers: bool) -> bool:
+func _play_entry(entry: AudioEntry, with_layers: bool, muffled := false) -> bool:
 	if randf() >= entry.chance:
 		return false
 	var stream := _pick_stream(entry)
 	if stream == null:
 		return false
 	if entry.delay > 0.0:
-		get_tree().create_timer(entry.delay, false).timeout.connect(_start.bind(entry, stream))
-	elif not _start(entry, stream):
+		get_tree().create_timer(entry.delay, false).timeout.connect(_start.bind(entry, stream, muffled))
+	elif not _start(entry, stream, muffled):
 		return false
 	if with_layers:
 		for layer_key in entry.layers:
 			var layer := map.entry(layer_key)
 			if layer != null:
-				_play_entry(layer, false)
+				_play_entry(layer, false, muffled)
 	return true
 
 
-func _start(entry: AudioEntry, stream: AudioStream) -> bool:
+func _start(entry: AudioEntry, stream: AudioStream, muffled := false) -> bool:
 	var player: AudioStreamPlayer
 	if entry.bus == VOICE_BUS:
 		if _voice.playing and entry.priority < _voice_priority:
@@ -222,7 +279,7 @@ func _start(entry: AudioEntry, stream: AudioStream) -> bool:
 		(_fades[player] as Tween).kill()  # the player starts something new at its own level
 		_fades.erase(player)
 	player.stream = stream
-	player.bus = entry.bus
+	player.bus = MUFFLED_BUS if muffled and entry.bus != VOICE_BUS else entry.bus
 	player.volume_db = entry.volume_db - randf() * entry.volume_random_db
 	player.pitch_scale = 1.0 + randf_range(-entry.pitch_random, entry.pitch_random)
 	player.play()
@@ -430,6 +487,7 @@ func _stream_for_path(path: String, loop := false, loop_from := 0.0) -> AudioStr
 func _process(_delta: float) -> void:
 	var ticks := Time.get_ticks_msec()
 	_fade_duck((ticks - _duck_ticks) / 1000.0)  # tune-ok
+	_fade_silence((ticks - _duck_ticks) / 1000.0)  # tune-ok
 	_duck_ticks = ticks
 	var scene := get_tree().current_scene
 	if scene != null and map != null and not _music_held:

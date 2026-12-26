@@ -142,13 +142,22 @@ func _validate_bodies(out: PackedStringArray) -> void:
 		var where := "cue %s at frame %d" % [cue.kind, cue.frame]
 		if cue.who != TimelineCue.Who.TARGET and not TimelineCue.BODY_KINDS.has(cue.kind):
 			out.append("%s: 'who' belongs to %s cues" % [where, ", ".join(TimelineCue.BODY_KINDS)])
-		if not cue.path.is_empty() and not cue.kind in [&"path", &"prop", &"camera_move", &"light", &"dim", &"set", &"wear", &"steer", &"companion"]:
-			out.append("%s: a path belongs to path, prop, camera_move, light, dim, set, wear, steer and companion cues" % where)
+		if not cue.path.is_empty() and not cue.kind in [&"path", &"prop", &"camera_move", &"light", &"dim", &"set", &"wear", &"steer", &"companion", &"music"]:
+			out.append("%s: a path belongs to path, prop, camera_move, light, dim, set, wear, steer, companion and music cues" % where)
 		if cue.frames != 0 and not cue.kind in TimelineCue.LASTING_KINDS:
 			out.append("%s: 'frames' belongs to %s cues" % [where, ", ".join(TimelineCue.LASTING_KINDS)])
 		if cue.frames < 0:
 			out.append("%s: 'frames' must not be negative" % where)
+		if cue.muffled and cue.kind != &"sfx":
+			out.append("%s: 'muffled' belongs to sfx cues" % where)
 		match cue.kind:
+			&"music":
+				var problems := PackedStringArray()
+				TimelineCue.music_times(cue.path, problems)
+				for problem in problems:
+					out.append("%s: %s" % [where, problem])
+				if cue.name != TimelineCue.MUSIC_OUT or cue.frames <= 0:
+					out.append("%s needs the 'name' %s and 'frames' above 0: how long the music stays away" % [where, TimelineCue.MUSIC_OUT])
 			&"path":
 				var way := BodyPath.parse(cue.path)
 				for problem in way.problems:

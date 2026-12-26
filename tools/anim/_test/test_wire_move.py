@@ -291,6 +291,18 @@ class Wire(unittest.TestCase):
         more, _ = wm.surroundings(["0>90", "jolt", "strong", ""], ["fire"], 6)
         self.assertEqual((more["what"], more["frame"], more["frames"], more["amount"]), ("jolt", 0, 39, 1.4))
 
+    def test_a_jolt_row_before_the_hit_still_shakes(self):
+        more, _ = wm.surroundings(["-90>-40", "jolt", "strong", ""], ["fire"], 6)
+        self.assertEqual((more["what"], more["frame"], more["frames"]), ("jolt", -45, 25))
+
+    def test_a_music_out_row_is_a_music_cue_over_its_frames(self):
+        more, _ = wm.surroundings(["-300>0", "music out, fade=0.6, back=0.15", ""], ["fire"], 6)
+        self.assertEqual(more, {"frame": -150, "what": "music", "name": "out", "frames": 150, "path": ["fade 0.6", "back 0.15"]})
+        more, _ = wm.surroundings(["-60>0", "music out", ""], ["fire"], 6)
+        self.assertNotIn("path", more)
+        for bad in (["-60>0", "music out, gone=1"], ["-60>0", "music out, fade=soon"], ["0>0", "music out"]):
+            self.assertIsNone(wm.surroundings(bad, ["fire"], 6)[0], bad)
+
     def not_wired_yet(self):
         """Alice's light as before its first wire: another swing sound, another camera at the end."""
         wm.put(SKIN, re.sub(r'(&"alice_light": &)"swing"', r'\1"welt_skill_swing"', wm.read(SKIN)))

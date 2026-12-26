@@ -441,9 +441,9 @@ func _debug_boss_fx(spec: String) -> void:
 
 
 ## A sound effect through the shared AudioHub (sound keys live in content/audio/audio.tres).
-func _sfx(key: StringName) -> void:
+func _sfx(key: StringName, muffled := false) -> void:
 	if _hub != null:
-		_hub.play_sfx(key)
+		_hub.play_sfx(key, muffled)
 
 
 func _exit_tree() -> void:
@@ -2299,24 +2299,24 @@ func _sfx_swing(ev: BattleEvent) -> void:
 
 
 ## The attack sound of the style (gun shot, slash, bite...) plus how hard it lands (light, heavy, crit).
-func _sfx_hit(ev: BattleEvent, style: EffectStyle, move: MoveData) -> void:
+func _sfx_hit(ev: BattleEvent, style: EffectStyle, move: MoveData, muffled := false) -> void:
 	if _hub == null or _hub.map == null:
 		return
 	var own_hit := _own_sound(ev.source, move, false)
 	if own_hit.is_empty():
 		var attack = _hub.map.kind_sounds.get(EffectStyle.Kind.keys()[style.kind])
 		if attack != null:
-			_sfx(StringName(attack))
+			_sfx(StringName(attack), muffled)
 	else:
-		_sfx(own_hit)
+		_sfx(own_hit, muffled)
 	if ev.is_crit:
-		_sfx(&"hit_crit")
+		_sfx(&"hit_crit", muffled)
 	elif not own_hit.is_empty():
 		pass  # the skin's own hit sound already carries the impact
 	elif move != null and (move.kind == MoveData.Kind.HEAVY or move.kind == MoveData.Kind.ULTIMATE):
-		_sfx(&"hit_heavy")
+		_sfx(&"hit_heavy", muffled)
 	else:
-		_sfx(&"hit_light")
+		_sfx(&"hit_light", muffled)
 
 
 ## Shows a status event on the unit's chips (and its hero card), in step with the playback.

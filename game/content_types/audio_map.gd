@@ -34,6 +34,11 @@ extends Resource
 @export var voice_duck_min_priority: int = 1  # tune-ok
 ## How fast (seconds) the music comes back after a duck.
 @export var duck_release: float = 0.6  # tune-ok
+## A music cue (`music out`) that names no times of its own: seconds into the silence, and seconds back.
+@export var music_out_fade: float = 0.6  # tune-ok
+@export var music_out_back: float = 0.15  # tune-ok
+## A muffled sound cue keeps only what is below this pitch (Hz), as if heard through a wall.
+@export var muffled_cutoff_hz: float = 700.0  # tune-ok
 ## A hurried or skipped ultimate ends before its sounds do: those of its timeline longer than this many seconds
 ## fade out, over `cut_sound_fade` seconds.
 @export var cut_sound_seconds: float = 3.0  # tune-ok

@@ -51,6 +51,7 @@ var schedule_player: FxSchedulePlayer
 ## Lights and dims the stage for `light` and `dim` cues.
 var stage_player: StageCuePlayer
 var arena_jolt: ArenaJolt
+var _music_ask := 0  # raised by every music cue and by the end of a move: the newest one brings the music back
 ## More players, made while `schedule_player` is busy: several schedule cues start at the same moment
 ## (one player holds one schedule), and each plays beside the others.
 var _extra_schedule_players: Array[FxSchedulePlayer] = []
@@ -563,13 +564,48 @@ func _run_cue(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 func _wait_for(ref: int, offset: float) -> bool:
 	var gen := _gen
 	while gen == _b._generation and _tl != null:
-		if offset <= 0.0:
-			if _clock() >= _contacts[ref] + offset:
-				return true
-		elif _stamps[ref] >= 0.0 and _t >= _stamps[ref] + offset:
+		if _reached(ref, offset):
 			return true
 		await get_tree().process_frame
 	return false
+
+
+func _reached(ref: int, offset: float) -> bool:
+	if offset <= 0.0:
+		return _clock() >= _contacts[ref] + offset
+	return _stamps[ref] >= 0.0 and _t >= _stamps[ref] + offset
+
+
+## The battle music is away from here until `frames` later, on the hit when that is where they end. It also comes
+## back when the move is skipped, broken off or over. The move is not over before it is back.
+func _silence_music(cue: TimelineCue, idx: int) -> void:
+	var hub: AudioHub = _b._hub
+	if hub == null or _hurried() or not _first_time(cue, idx):
+		return
+	var gen := _gen
+	var ref := 0 if cue.scope == TimelineCue.Scope.MOVE else idx
+	var end := seconds(cue.frame + cue.frames, _tl.fps)
+	var times := TimelineCue.music_times(cue.path)
+	_music_ask += 1
+	var mine := _music_ask
+	hub.silence_music(times.x)
+	_b._pending_hits += 1
+	while gen == _b._generation and _tl != null and mine == _music_ask and not _hurried() and not _reached(ref, end):
+		await get_tree().process_frame
+	if mine == _music_ask:  # a later music cue, or the end of the move, has taken over otherwise
+		hub.return_music(times.y)
+	if gen == _b._generation:
+		_b._pending_hits -= 1
+
+
+func _return_music() -> void:
+	_music_ask += 1
+	if _b != null and _b.get("_hub") != null and is_instance_valid(_b._hub):
+		_b._hub.return_music()
+
+
+func _exit_tree() -> void:
+	_return_music()  # the hub lives on across scenes
 
 
 func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
@@ -604,9 +640,9 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			await _vfx(cue, ev, actor, target)
 		&"sfx":
 			if cue.name.is_empty():
-				_b._sfx_hit(ev, _b._style_for(ev.source, ev.move), ev.move)
+				_b._sfx_hit(ev, _b._style_for(ev.source, ev.move), ev.move, cue.muffled)
 			else:
-				_b._sfx(cue.name)
+				_b._sfx(cue.name, cue.muffled)
 		&"flash":
 			await target.flash(AnimationResolver.event_context(ev), _b._hit_tier(ev, ev.move), _b._flash_share(ev.target), _b._blow_dir(ev)).finished
 		&"number":
@@ -664,6 +700,8 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 					_warn_once("steer %s" % body.holder_id(), "steer cue: %s has no big weapon to steer, skipped. Its skin needs a weapon and weapon_holds" % body.holder_id())
 		&"jolt":
 			_jolt_arena(cue, idx)  # not awaited: the timeline goes on beside it
+		&"music":
+			_silence_music(cue, idx)  # not awaited: the timeline goes on beside it
 		&"face":
 			_hold_face(cue, actor, target)
 		&"prop":
@@ -844,7 +882,7 @@ func _jolt_arena(cue: TimelineCue, idx: int) -> void:
 	var gen := _gen
 	var length := seconds(cue.frames, _tl.fps)
 	_b._pending_hits += 1
-	while gen == _b._generation and _drawing_holds():
+	while cue.frame >= 0 and gen == _b._generation and _drawing_holds():  # one before the hit does not wait for the hit's drawing
 		await get_tree().process_frame
 	if gen == _b._generation and not _hurried():
 		var floors: Array[Node3D] = []
@@ -1027,6 +1065,7 @@ func _end_speed() -> void:
 ## the things gone, the world at its own speed.
 func settle_bodies() -> void:
 	_end_speed()
+	_return_music()
 	_face_held_by = null  # end_body_cues lets go of the face
 	if prop_player != null:
 		prop_player.stop()

@@ -51,6 +51,11 @@ DIMS = ((r"\b(very dark|black|night)\b", 0.65), (r"\b(dim|dims|dimmed|dimming|da
 STRENGTHS = ((r"\b(weak|soft|faint|slight)\b", 0.6), (r"\b(strong|hard|bright|big)\b", 1.4))
 # Words of a W row that shakes the whole arena, and the camera with it: "0>50 | jolt | strong, the second kick after 0.4 s"
 JOLT = re.compile(r"\bjolts?\b", re.I)
+# A W row that takes the battle music away for its frames: "-300>0 | music out, fade=0.6, back=0.15" (seconds, both
+# optional: audio.tres holds the usual ones)
+MUSIC_OUT = re.compile(r"\bmusic out\b", re.I)
+# A sound row (N) with this word in its last field plays as if heard through a wall
+MUFFLED = re.compile(r"\bmuffled\b", re.I)
 # Words of a D row -> wind on the hero's cloth: (words, name, strength, most timeline frames). The springs do the swinging after it.
 GUSTS = ((r"pushed back|blown|blast|gust|pressed", "away", 1.0, 12), (r"swing|settle|sway", "toward", 0.35, 8), (r"lift|rise|float|updraft", "up", 0.8, 14))
 # Words of a D row -> what the hero wears for the time of the row (TimelineCue.WORN)
@@ -249,15 +254,21 @@ def steering(rows, known):
 def surroundings(row, palettes, after, clock=None, drawn=0):
     """A W row -> (cue fields or None, what it does). `after` = how many timeline frames the impact drawing at form frame
     `drawn` lasts. clock: the hits of the form (hit_clock.Clock), none = the only hit is at 0."""
-    at, first = (clock.at, clock.first) if clock else (half, 0)
+    at = clock.at if clock else half
     a, b = span(row)
     words = " ".join(row[1:])
     asked = row[2].lower() if len(row) > 2 else words.lower()
     # what the row asks for comes before what it is called: "bomb light | crimson light on the floor" is crimson
     colour = next((p for text in (asked, words) for p in palettes if re.search(r"\b%s\b[\w -]*\b(light|glow)" % p, text, re.I)), None)
     share = next((s for pattern, s in DIMS if re.search(pattern, words, re.I)), None)
+    if MUSIC_OUT.search(words):     # it ends where the row ends, drawing or not
+        times = ["%s %s" % pair for pair in re.findall(r"\b(fade|back)=(\d+(?:\.\d+)?)(?![\w.])", words)]
+        if len(times) != words.count("=") or at(b) <= at(a):
+            return None, "surroundings: %s (music out knows fade=<seconds> and back=<seconds>)" % row[1]
+        more = dict(frame=at(a), what="music", name="out", frames=at(b) - at(a), **({"path": times} if times else {}))
+        return more, "the music is away for %d frames" % (at(b) - at(a))
     long = at(b) - (max(at(a), at(drawn) + after) if a >= drawn else at(a))
-    if JOLT.search(words) and a >= first:    # it waits for the impact drawing itself
+    if JOLT.search(words):    # one from the hit on waits for the impact drawing itself
         return dict(frame=at(a), what="jolt", amount=strength(words, 1.0), frames=max(long, 1)), "the arena and the camera shake for %d frames" % max(long, 1)
     if (not colour and not share) or long < 2 * LIGHT_IN:
         return None, "surroundings: %s" % row[1]
@@ -687,8 +698,9 @@ def build(cid, moment, head, rows, old_text):
         cue(at(span(rows["K"][0])[0]), "companion", 0, path=path)
     for i, r in enumerate(rows["W"]):
         more, said = surroundings(r, palettes, after, clock, drawn_at)
-        if more:
-            table.add("W", i, WRITTEN, "timeline: %s, %s" % (cue(more.pop("frame"), more.pop("what"), 3, **more), said))
+        if more:    # music and shakes that start before the first hit count from it
+            scope = 0 if more["what"] in ("music", "jolt") and span(r)[0] < clock.first else 3
+            table.add("W", i, WRITTEN, "timeline: %s, %s" % (cue(more.pop("frame"), more.pop("what"), scope, **more), said))
         else:
             table.add("W", i, NOT_YET, said)
     for i, r in enumerate(rows["T"]):
@@ -729,7 +741,8 @@ def build(cid, moment, head, rows, old_text):
 
     # spoken lines and other sounds that belong to a frame, not to a contact
     for i, r in enumerate(rows["N"]):
-        table.add("N", i, WRITTEN, "timeline: %s, %s" % (cue(at(int(r[0])), "sfx", 0, name=r[1]), r[1]))
+        more = {"muffled": True} if MUFFLED.search(" ".join(r[2:])) else {}
+        table.add("N", i, WRITTEN, "timeline: %s, %s%s" % (cue(at(int(r[0])), "sfx", 0, name=r[1], **more), r[1], ", muffled" if more else ""))
 
     # what stays from the old file when the form gives no effect
     if not entries:
@@ -784,6 +797,8 @@ def timeline_text(move, plan, old_text):
             lines.append("path = PackedStringArray(%s)" % ", ".join(json.dumps(p) for p in c["path"]))
         if c.get("cut"):
             lines.append("cut = true")
+        if c.get("muffled"):
+            lines.append("muffled = true")
         if "look" in c:
             lines.append('look = &"%s"' % c["look"])
         lines += ["%s = %s" % kv for kv in c.get("raw", {}).items()]

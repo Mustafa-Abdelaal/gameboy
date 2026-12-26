@@ -219,6 +219,16 @@ class Wire(unittest.TestCase):
         wm.ROOT, ult.ROOT = self.was
         shutil.rmtree(self.root)
 
+    def test_a_muffled_sound_a_jolt_before_the_hit_and_the_music_out(self):
+        card = swap("N | -510 |", "W | -90>-40 | jolt | strong\nW | -300>0 | music out, fade=0.6, back=0.15\nN | -6 | hit_heavy | muffled, the first impact\nN | -510 |")
+        self.assertEqual(faults(card), [])
+        cues = ult.build(card)["cues"]
+        made = {c["kind"]: c for c in reversed(cues) if c["kind"] in ("jolt", "music")}        # the first of each
+        self.assertLess(made["jolt"]["frame"], 0)
+        self.assertEqual((made["music"]["name"], made["music"]["scope"], made["music"]["path"]), ("out", ult.MOVE, ["fade 0.6", "back 0.15"]))
+        self.assertEqual(made["music"]["frame"] + made["music"]["frames"], 0)
+        self.assertEqual([c["name"] for c in cues if c["kind"] == "sfx" and c.get("muffled")], ["hit_heavy"])
+
     def test_wire_twice_changes_nothing_and_unwire_puts_back(self):
         before = snapshot(self.root)
         card = ult.Card("alice", CARD)
