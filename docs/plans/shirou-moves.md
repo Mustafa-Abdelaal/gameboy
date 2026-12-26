@@ -176,13 +176,11 @@ Slice 9's aim step is shared work with anyone building choose-move-then-target.
 `Shirou_Light_TraceAgain`, `Shirou_Ultimate_UnlimitedBladeWorks`. Because the folder now holds two cards, run the card
 tools with the file path (or `--card`).
 
-## Questions for you
+## Decided by the coordinator, 26 December (the owner may change any of it)
 
-1. **How does he reach the enemy for the pipe and the two swords?** Your design does not say. Suggested: he runs in and
-   snaps back home, as the forms do. If you do nothing, that is what gets built.
-2. **The sword world opens with a ring of fire today. Keep it for him?** Your design says the battlefield fades into a
-   clear daylight world. Suggested: a fade with no fire for Shirou.
-3. **Ultimate: all enemies, or one you pick?** Your design talks about picking a target. Suggested: all enemies (as now),
-   with the confirm and cancel step.
-4. **Is the light allowed to run 4.7 s?** It is over our usual 4 s. Suggested: yes for now; if it drags when you watch
-   it, the first fix is a quicker dash in place of the run.
+1. **Reaching the enemy:** he runs or dashes in and snaps back home, as the forms do.
+2. **Opening of the sword world:** a clear fade into pale daylight, no ring of fire. The design says so ("no sunset or dark storm sky").
+3. **Ultimate:** hits all enemies, with the confirm and cancel step.
+4. **The light must be shorter than 4.7 s.** The design wants 2.2 to 2.5 s and the owner's rule is that a light ends quickly.
+   Use a quick dash in place of the run and a shorter draw of the swords: 3.5 s at most in total. The three hits keep their
+   spacing (0, 0.45 and 0.90 s) so they stay readable. Whoever builds slice 5 changes the form first.
