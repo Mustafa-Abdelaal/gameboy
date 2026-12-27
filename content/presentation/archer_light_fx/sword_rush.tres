@@ -1,0 +1,129 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_flare.gdshader" id="flare"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_ribbon.gdshader" id="ribbon"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_torn.gdshader" id="torn"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 1
+shader = ExtResource("flare")
+shader_parameter/color_core = Color(0.35, 0.8, 1, 1)
+shader_parameter/color_body = Color(0.03, 0.3, 1, 1)
+shader_parameter/color_edge = Color(0, 0.05, 0.5, 1)
+shader_parameter/glow = 0.55
+shader_parameter/glow_fall = 4.5
+shader_parameter/intensity = 1.2
+shader_parameter/cover = 0.12
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"swirl_glow"
+material = SubResource("m0")
+shape = 0
+delay = 0
+life = 3
+size_start = 2.6
+size_end = 2.6
+fade_in = 0.01
+fade_out = 0
+grow_power = 1
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 4
+shader = ExtResource("flare")
+shader_parameter/color_core = Color(2.4, 2.5, 2.7, 1)
+shader_parameter/color_body = Color(0.12, 0.6, 1, 1)
+shader_parameter/color_edge = Color(0, 0.14, 0.95, 1)
+shader_parameter/disc = 0.045
+shader_parameter/disc_soft = 0.07
+shader_parameter/glow = 0.6
+shader_parameter/glow_fall = 13
+shader_parameter/star = 1
+shader_parameter/star_thin = 70
+shader_parameter/star_fall = 3.2
+shader_parameter/star_wide = 2.6
+shader_parameter/roll_degrees = 14
+shader_parameter/intensity = 1.7
+shader_parameter/cover = 0.55
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"core"
+material = SubResource("m1")
+shape = 0
+delay = 0
+life = 3
+size_start = 3.4
+size_end = 3.4
+fade_in = 0.01
+fade_out = 0
+grow_power = 1
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 2
+shader = ExtResource("torn")
+shader_parameter/kind = 1
+shader_parameter/color_dark = Color(0.02, 0.25, 1, 1)
+shader_parameter/color_body = Color(0.1, 0.55, 1, 1)
+shader_parameter/color_hot = Color(0.75, 0.92, 1, 1)
+shader_parameter/hot_energy = 1.5
+shader_parameter/hot_edge = 0.2
+shader_parameter/torn_start = 0.62
+shader_parameter/torn_end = 0.62
+shader_parameter/grain = Vector2(3, 1.2)
+shader_parameter/speed = 5
+shader_parameter/twist = 3
+shader_parameter/hole = 0.08
+shader_parameter/seed = 2
+shader_parameter/opacity = 0.55
+shader_parameter/soft = 0.3
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"disc"
+material = SubResource("m2")
+shape = 1
+delay = 0
+life = 3
+size_start = 2.5
+size_end = 2.5
+fade_in = 0.01
+fade_out = 0
+rotation_degrees = Vector3(58, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 3
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 1
+shader_parameter/color_core = Color(2.4, 2.5, 2.7, 1)
+shader_parameter/color_body = Color(0.12, 0.6, 1, 1)
+shader_parameter/color_edge = Color(0, 0.14, 0.95, 1)
+shader_parameter/intensity = 1.5
+shader_parameter/cover = 0.35
+shader_parameter/core = 0.16
+shader_parameter/grain = 0.7
+shader_parameter/speed = 4
+shader_parameter/reach_by = 0
+shader_parameter/leave_from = 1
+shader_parameter/near_soft = 0.6
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"rush"
+material = SubResource("m3")
+shape = 0
+delay = 0
+life = 3
+fade_in = 0.01
+fade_out = 0
+offset = Vector3(-2.475, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+size_start = 6.05
+size_end = 6.05
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])

@@ -13,3 +13,7 @@ extends Resource
 @export var spin_turns: float = 4.0  # tune-ok
 ## The disc it spins in, as a turn of the whole disc in degrees. Zero = facing back along the throw.
 @export var disc_degrees: Vector3 = Vector3.ZERO
+## The light round the sword (swirl, hot middle, streak): it flies along without spinning, its X axis along the flight.
+@export var light: GravityFxLook
+## Painted over the weapon's own metal, so it only just shows inside the light. Empty = plain metal.
+@export var shine: Material

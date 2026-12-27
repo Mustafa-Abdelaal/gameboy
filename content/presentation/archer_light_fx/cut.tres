@@ -1,240 +1,259 @@
-[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
 
-[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
-[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
-[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
-[ext_resource type="Resource" path="res://content/presentation/archer_basic_fx/palette.tres" id="palette"]
-[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/basic_glow.png" id="basic_glow"]
-[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
-[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/basic_star.png" id="basic_star"]
-[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/basic_blob.png" id="basic_blob"]
-[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/basic_needle.png" id="basic_needle"]
-[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/basic_fan.png" id="basic_fan"]
-[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/basic_fan_core.png" id="basic_fan_core"]
-[ext_resource type="Texture2D" path="res://assets/effects/library/streak.png" id="streak"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_flare.gdshader" id="flare"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_ribbon.gdshader" id="ribbon"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
 
-[sub_resource type="Curve" id="fade"]
-_data = [Vector2(0, 1), 0.0, -0.25, 1, 1, Vector2(0.4, 0.9), -0.25, -1.5, 1, 1, Vector2(1, 0), -1.5, 0.0, 1, 1]
-point_count = 3
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 2.6
+shader_parameter/color_core = Color(0.15, 0.6, 1, 1)
+shader_parameter/color_body = Color(0.03, 0.3, 1, 1)
+shader_parameter/color_edge = Color(0, 0.05, 0.5, 1)
+shader_parameter/intensity = 1
+shader_parameter/cover = 0.1
+shader_parameter/core = 0.02
+shader_parameter/grain = 0.45
+shader_parameter/speed = 3
+shader_parameter/reach_by = 0.16
+shader_parameter/leave_from = 0.45
+shader_parameter/near_soft = 0.25
 
-[sub_resource type="Curve" id="shoot"]
-_data = [Vector2(0, 0.55), 0.0, 1.6, 1, 1, Vector2(0.25, 0.95), 1.6, 0.06667, 1, 1, Vector2(1, 1), 0.06667, 0.0, 1, 1]
-point_count = 3
-
-[sub_resource type="Curve" id="late"]
-_data = [Vector2(0, 0), 0.0, 0.0, 1, 1, Vector2(0.6, 0), 0.0, 2.5, 1, 1, Vector2(1, 1), 2.5, 0.0, 1, 1]
-point_count = 3
-
-[sub_resource type="Curve" id="bloom"]
-_data = [Vector2(0, 0.5), 0.0, 4.16667, 1, 1, Vector2(0.12, 1), 4.16667, -0.90909, 1, 1, Vector2(0.45, 0.7), -0.90909, -1.27273, 1, 1, Vector2(1, 0), -1.27273, 0.0, 1, 1]
-point_count = 4
-
-[sub_resource type="Curve" id="at_once"]
-_data = [Vector2(0, 0.45), 0.0, 4.58333, 1, 1, Vector2(0.12, 1), 4.58333, 0.0, 1, 1, Vector2(1, 1), 0.0, 0.0, 1, 1]
-point_count = 3
-
-[sub_resource type="Resource" id="glow"]
-script = ExtResource("ramp")
-name = &"glow"
-kind = 0
-texture = ExtResource("basic_glow")
-noise = ExtResource("chunky_noise")
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"beam_glow"
+material = SubResource("m0")
+shape = 0
 delay = 0
-life = 0.2
-size_start = 2.4
-size_end = 1.6
-tone_low = &"deep"
-tone_mid = &"glow"
-tone_high = &"core"
-edge_soft = 0.5
-erode_rim = 0
-draw_order = -1
-pull = 0.6
-additive = true
-strength_curve = SubResource("fade")
-opacity = 0.55
+life = 0.36
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(0.1, 0.05, 0.4)
+rotation_degrees = Vector3(0, 56.66, -13.59)
+size_start = 9.36
+size_end = 9.36
 
-[sub_resource type="Resource" id="star"]
-script = ExtResource("ramp")
-name = &"star"
-kind = 0
-texture = ExtResource("basic_star")
-noise = ExtResource("chunky_noise")
-delay = 0
-life = 0.16
-size_start = 0.7
-size_end = 1.4
-tone_low = &"core"
-tone_mid = &"core"
-tone_high = &"core"
-edge_soft = 0.5
-erode_rim = 0
-draw_order = 5
-pull = 0.6
-additive = false
-turn_degrees = Vector3(0, 0, -22)
-move_share = 0.01
-strength_curve = SubResource("fade")
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 2
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.95
+shader_parameter/color_core = Color(0.8, 0.97, 1, 1)
+shader_parameter/color_body = Color(0.12, 0.6, 1, 1)
+shader_parameter/color_edge = Color(0, 0.14, 0.95, 1)
+shader_parameter/intensity = 1.4
+shader_parameter/cover = 0.35
+shader_parameter/core = 0.1
+shader_parameter/grain = 0.7
+shader_parameter/speed = 3
+shader_parameter/reach_by = 0.14
+shader_parameter/leave_from = 0.45
+shader_parameter/near_soft = 0.2
 
-[sub_resource type="Resource" id="through_glow_a"]
-script = ExtResource("ramp")
-name = &"through_glow_a"
-kind = 0
-texture = ExtResource("basic_needle")
-noise = ExtResource("chunky_noise")
-delay = 0.0
-life = 0.26
-size_start = 1
-size_end = 1
-tone_low = &"glow"
-tone_mid = &"glow"
-tone_high = &"glow"
-edge_soft = 0.5
-erode_rim = 0
-draw_order = 1
-pull = 0.6
-additive = true
-stretch = Vector2(4.6, 1.156)
-strength_curve = SubResource("bloom")
-turn_degrees = Vector3(0, 0, 35)
-move_share = 0.01
-opacity = 0.6
-
-[sub_resource type="Resource" id="through_body_a"]
-script = ExtResource("ramp")
-name = &"through_body_a"
-kind = 0
-texture = ExtResource("basic_needle")
-noise = ExtResource("chunky_noise")
-delay = 0.0
-life = 0.26
-size_start = 1
-size_end = 1
-tone_low = &"body"
-tone_mid = &"body"
-tone_high = &"body"
-edge_soft = 0.5
-erode_rim = 0
-draw_order = 2
-pull = 0.6
-additive = false
-stretch = Vector2(4.6, 0.34)
-strength_curve = SubResource("bloom")
-turn_degrees = Vector3(0, 0, 35)
-move_share = 0.01
-
-[sub_resource type="Resource" id="through_core_a"]
-script = ExtResource("ramp")
-name = &"through_core_a"
-kind = 0
-texture = ExtResource("basic_needle")
-noise = ExtResource("chunky_noise")
-delay = 0.0
-life = 0.26
-size_start = 1
-size_end = 1
-tone_low = &"core"
-tone_mid = &"core"
-tone_high = &"core"
-edge_soft = 0.5
-erode_rim = 0
-draw_order = 3
-pull = 0.6
-additive = false
-stretch = Vector2(4.6, 0.1428)
-strength_curve = SubResource("bloom")
-turn_degrees = Vector3(0, 0, 35)
-move_share = 0.01
-
-[sub_resource type="Resource" id="thread_body_a"]
-script = ExtResource("ramp")
-name = &"thread_body_a"
-kind = 0
-texture = ExtResource("basic_needle")
-noise = ExtResource("chunky_noise")
-delay = 0.0
-life = 0.26
-size_start = 1
-size_end = 1
-tone_low = &"body"
-tone_mid = &"body"
-tone_high = &"body"
-edge_soft = 0.5
-erode_rim = 0
-draw_order = 1
-pull = 0.6
-additive = false
-stretch = Vector2(5.6, 0.05)
-strength_curve = SubResource("bloom")
-turn_degrees = Vector3(0, 0, 35)
-move_share = 0.01
-
-[sub_resource type="Resource" id="thread_core_a"]
-script = ExtResource("ramp")
-name = &"thread_core_a"
-kind = 0
-texture = ExtResource("basic_needle")
-noise = ExtResource("chunky_noise")
-delay = 0.0
-life = 0.26
-size_start = 1
-size_end = 1
-tone_low = &"core"
-tone_mid = &"core"
-tone_high = &"core"
-edge_soft = 0.5
-erode_rim = 0
-draw_order = 2
-pull = 0.6
-additive = false
-stretch = Vector2(5.6, 0.021)
-strength_curve = SubResource("bloom")
-turn_degrees = Vector3(0, 0, 35)
-move_share = 0.01
-
-[sub_resource type="Resource" id="sparks"]
-script = ExtResource("ramp")
-name = &"sparks"
-kind = 3
-texture = ExtResource("streak")
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"beam"
+material = SubResource("m1")
+shape = 0
 delay = 0
 life = 0.32
-spark_count = 20
-spark_size = 0.03
-bit_size_min = 0.4
-bit_stretch = 13
-spark_speed = 7
-spark_speed_min_share = 0.3
-spark_spread_degrees = 180
-spark_gravity = 2
-spark_damping_min_share = 1.2
-spark_damping_max_share = 2.2
-spark_emit_radius = 0.15
-bit_life_spread = 0.4
-size_curve = SubResource("fade")
-tone_low = &"body"
-tone_mid = &"body"
-tone_high = &"core"
-draw_order = 4
-pull = 0.6
-additive = false
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(0.1, 0.05, 0.4)
+rotation_degrees = Vector3(0, 56.66, -13.59)
+size_start = 9.36
+size_end = 9.36
 
-[sub_resource type="Resource" id="lamp"]
-script = ExtResource("ramp")
-name = &"lamp"
-kind = 5
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 3
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.13
+shader_parameter/color_core = Color(2.4, 2.5, 2.7, 1)
+shader_parameter/color_body = Color(0.12, 0.6, 1, 1)
+shader_parameter/color_edge = Color(0, 0.14, 0.95, 1)
+shader_parameter/intensity = 1.6
+shader_parameter/cover = 0.8
+shader_parameter/core = 0.5
+shader_parameter/grain = 0.2
+shader_parameter/speed = 3
+shader_parameter/reach_by = 0.14
+shader_parameter/leave_from = 0.4
+shader_parameter/near_soft = 0.3
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"beam_core"
+material = SubResource("m2")
+shape = 0
 delay = 0
-life = 0.15
-size_start = 5
-size_end = 5
-strength_curve = SubResource("fade")
-lamp_energy = 3
-additive = false
+life = 0.27
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(0.1, 0.05, 0.4)
+rotation_degrees = Vector3(0, 56.66, -13.59)
+size_start = 9.36
+size_end = 9.36
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.5
+shader_parameter/color_core = Color(0.6, 0.92, 1, 1)
+shader_parameter/color_body = Color(0.12, 0.6, 1, 1)
+shader_parameter/color_edge = Color(0, 0.14, 0.95, 1)
+shader_parameter/intensity = 1.2
+shader_parameter/cover = 0.2
+shader_parameter/core = 0.08
+shader_parameter/grain = 0.8
+shader_parameter/speed = 3
+shader_parameter/reach_by = 0.25
+shader_parameter/leave_from = 0.4
+shader_parameter/near_soft = 0
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"fan_0"
+material = SubResource("m3")
+shape = 0
+delay = 0.05
+life = 0.3
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(1.75, -0.125, -0.6)
+rotation_degrees = Vector3(0, 28.61, -6.83)
+size_start = 3.79
+size_end = 3.79
+
+[sub_resource type="ShaderMaterial" id="m4"]
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.6
+shader_parameter/color_core = Color(0.6, 0.92, 1, 1)
+shader_parameter/color_body = Color(0.12, 0.6, 1, 1)
+shader_parameter/color_edge = Color(0, 0.14, 0.95, 1)
+shader_parameter/intensity = 1.2
+shader_parameter/cover = 0.2
+shader_parameter/core = 0.08
+shader_parameter/grain = 0.8
+shader_parameter/speed = 3
+shader_parameter/reach_by = 0.25
+shader_parameter/leave_from = 0.4
+shader_parameter/near_soft = 0
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("layer")
+name = &"fan_1"
+material = SubResource("m4")
+shape = 0
+delay = 0.05
+life = 0.3
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(1.5, -0.825, -0.35)
+rotation_degrees = Vector3(0, 24.9, -29.55)
+size_start = 3.55
+size_end = 3.55
+
+[sub_resource type="ShaderMaterial" id="m5"]
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.4
+shader_parameter/color_core = Color(0.6, 0.92, 1, 1)
+shader_parameter/color_body = Color(0.12, 0.6, 1, 1)
+shader_parameter/color_edge = Color(0, 0.14, 0.95, 1)
+shader_parameter/intensity = 1.2
+shader_parameter/cover = 0.2
+shader_parameter/core = 0.08
+shader_parameter/grain = 0.8
+shader_parameter/speed = 3
+shader_parameter/reach_by = 0.25
+shader_parameter/leave_from = 0.4
+shader_parameter/near_soft = 0
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("layer")
+name = &"fan_2"
+material = SubResource("m5")
+shape = 0
+delay = 0.05
+life = 0.3
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(0.8, -1, -0.1)
+rotation_degrees = Vector3(0, 26.57, -48.19)
+size_start = 2.68
+size_end = 2.68
+
+[sub_resource type="ShaderMaterial" id="m6"]
+render_priority = 4
+shader = ExtResource("flare")
+shader_parameter/color_core = Color(2.4, 2.5, 2.7, 1)
+shader_parameter/color_body = Color(0.12, 0.6, 1, 1)
+shader_parameter/color_edge = Color(0, 0.14, 0.95, 1)
+shader_parameter/star = 1.1
+shader_parameter/star_thin = 60
+shader_parameter/star_fall = 3.4
+shader_parameter/star_wide = 1.5
+shader_parameter/roll_degrees = 24
+shader_parameter/disc = 0.02
+shader_parameter/disc_soft = 0.05
+shader_parameter/glow = 0.25
+shader_parameter/glow_fall = 10
+shader_parameter/intensity = 1.6
+shader_parameter/cover = 0.3
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("layer")
+name = &"cross_star"
+material = SubResource("m6")
+shape = 0
+delay = 0.02
+life = 0.2
+size_start = 1.5
+size_end = 1.9
+fade_in = 0.05
+fade_out = 0.35
+grow_power = 1
+offset = Vector3(0.05, 0.1, 0.5)
+
+[sub_resource type="ShaderMaterial" id="m7"]
+render_priority = 3
+shader = ExtResource("streaks")
+shader_parameter/color_a = Color(0.8, 0.97, 1, 1)
+shader_parameter/color_b = Color(0.12, 0.6, 1, 1)
+shader_parameter/intensity = 2.2
+shader_parameter/motion = 2
+shader_parameter/burst_speed = 11
+shader_parameter/burst_drag = 4.5
+shader_parameter/fall = 1.5
+shader_parameter/stagger = 0.05
+shader_parameter/size_min = 0.012
+shader_parameter/size_max = 0.04
+shader_parameter/stretch = 2.2
+shader_parameter/max_length = 0.5
+shader_parameter/floor_y = -1.1
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("layer")
+name = &"sparks"
+material = SubResource("m7")
+shape = 5
+delay = 0.02
+life = 0.4
+count = 46
+seed_value = 8
+offset = Vector3(0.1, 0, 0.3)
+fade_in = 0
+fade_out = 0.4
 
 [resource]
 script = ExtResource("look")
-id = &"archer_light_cut"
-palette = ExtResource("palette")
-layers = Array[ExtResource("layer")]([SubResource("glow"), SubResource("star"), SubResource("through_glow_a"), SubResource("through_body_a"), SubResource("through_core_a"), SubResource("thread_body_a"), SubResource("thread_core_a"), SubResource("sparks"), SubResource("lamp")])
-flash_gated = true
-flash_seconds = 0.16
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7")])

@@ -10,7 +10,7 @@ const BONE := &"Blade"
 var _actor: Node3D
 var _target: Node3D
 var _t := 0.0
-var _flying: Array[Dictionary] = []  # {words, body, weapon_at, look, fx}
+var _flying: Array[Dictionary] = []  # {words, body, light, from}
 var _from := Vector3.ZERO
 var _ahead := Vector3.FORWARD
 var _right := Vector3.RIGHT
@@ -66,7 +66,14 @@ func _throw(words: ThrownBlade) -> void:
 	body.top_level = true
 	add_child(body)
 	hand.bone_name = BONE
-	var item := {"words": words, "body": body, "from": words.keys[0].x}
+	for mesh: MeshInstance3D in weapon.find_children("*", "MeshInstance3D", true, false):
+		mesh.material_overlay = words.shine
+	var light: GravityFx = null
+	if words.light != null:
+		light = GravityFx.new()
+		light.look = words.light
+		body.add_child(light)
+	var item := {"words": words, "body": body, "light": light, "from": words.keys[0].x}
 	_flying.append(item)
 	_move(item)
 	var fx := SceneFx.new()
@@ -147,6 +154,14 @@ func _move(item: Dictionary) -> void:
 	body.global_position = at
 	body.set_bone_pose_rotation(0, (disc * spin).get_rotation_quaternion())
 	body.visible = _t < words.keys[last].x
+	var light: GravityFx = item["light"]
+	if light != null:
+		var way: Vector3 = at - item["at"] if item.has("at") else _point(b) - _point(a)
+		if way.length_squared() > 0.000001:  # tune-ok
+			var along := way.normalized()
+			var out := along.cross(Vector3.UP).normalized()
+			light.global_basis = Basis(along, out.cross(along), out)
+		item["at"] = at
 
 
 func _point(key: Vector4) -> Vector3:
