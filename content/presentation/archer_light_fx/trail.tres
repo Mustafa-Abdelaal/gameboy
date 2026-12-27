@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
 [ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
 [ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
-[ext_resource type="Resource" path="res://content/presentation/fx_palettes/azure.tres" id="palette"]
+[ext_resource type="Resource" path="res://content/presentation/archer_light_fx/palette.tres" id="palette"]
 [ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
 
 [sub_resource type="Curve" id="breaks"]
@@ -29,7 +29,7 @@ kind = 6
 noise = ExtResource("chunky_noise")
 delay = 0
 life = 0.2
-trail_seconds = 0.34
+trail_seconds = 0.3
 erode_curve = SubResource("breaks")
 width_curve = SubResource("narrows")
 erode_by_order = 0.9
@@ -57,7 +57,7 @@ kind = 6
 noise = ExtResource("chunky_noise")
 delay = 0.0167
 life = 0.1833
-trail_seconds = 0.5
+trail_seconds = 0.26
 erode_curve = SubResource("breaks")
 width_curve = SubResource("narrows")
 erode_by_order = 0.7
@@ -84,7 +84,7 @@ kind = 6
 noise = ExtResource("chunky_noise")
 delay = 0.0334
 life = 0.1667
-trail_seconds = 0.17
+trail_seconds = 0.1
 erode_curve = SubResource("breaks_late")
 width_curve = SubResource("line")
 erode_by_order = 0.9

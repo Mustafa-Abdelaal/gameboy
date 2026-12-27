@@ -14,6 +14,7 @@ scene = ExtResource("night")
 start = 0.2
 seconds = 0.5667
 attach = 0
+face_enemies = true
 
 [sub_resource type="Resource" id="swords"]
 script = ExtResource("entry")
@@ -27,16 +28,20 @@ script = ExtResource("entry")
 scene = ExtResource("cut")
 start = 1.1
 seconds = 0.4
-attach = 1
+attach = 0
 offset = Vector3(0, 1.15, 0)
+fly_seconds = 0.001
+fly_to = Vector3(0, 1.15, 0)
 
 [sub_resource type="Resource" id="cross"]
 script = ExtResource("entry")
 scene = ExtResource("cross")
 start = 1.467
 seconds = 0.6
-attach = 1
+attach = 0
 offset = Vector3(0, 1.15, 0)
+fly_seconds = 0.001
+fly_to = Vector3(0, 1.15, 0)
 
 [resource]
 script = ExtResource("schedule")

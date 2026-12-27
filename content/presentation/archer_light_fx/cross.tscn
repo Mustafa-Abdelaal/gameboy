@@ -6,3 +6,4 @@
 [node name="ArcherLightCross" type="Node3D"]
 script = ExtResource("1")
 look = ExtResource("2")
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
