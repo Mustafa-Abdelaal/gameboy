@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_textured.gdshader" id="tex"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/cloud_noise.png" id="t_cloud_noise"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 20
+shader = ExtResource("tex")
+shader_parameter/face_camera = 1
+shader_parameter/color_dark = Color(1, 1, 1, 1)
+shader_parameter/color_mid = Color(1, 1, 1, 1)
+shader_parameter/color_hot = Color(1, 1, 1, 1)
+shader_parameter/intensity = 6.0
+shader_parameter/opacity = 1.0
+shader_parameter/additive = 0.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"white"
+material = SubResource("m0")
+shape = 0
+delay = 0
+life = 0.38
+size_start = 14
+size_end = 14
+grow_power = 2
+fade_in = 0
+fade_out = 0.55
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0")])

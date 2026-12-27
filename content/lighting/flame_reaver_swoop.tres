@@ -6,13 +6,13 @@
 script = ExtResource("1_lp")
 id = &"flame_reaver_swoop"
 ambient_color = Color(0.16, 0.19, 0.29, 1)
-ambient_energy = 0.96
+ambient_energy = 0.7
 sky_energy = 0.18
-key_color = Color(0.6, 0.74, 1, 1)
-key_energy = 1.12
+key_color = Color(0.78, 0.76, 1, 1)
+key_energy = 0.62
 key_angle_degrees = Vector2(-30, -60)
 rim_color = Color(0.78, 0.6, 1, 1)
-rim_energy = 2.6
+rim_energy = 1.0
 rim_angle_degrees = Vector2(-35, -60)
 rim_on_surfaces = 0.0
 rim_specular = 0.0

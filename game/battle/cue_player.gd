@@ -1193,6 +1193,8 @@ func _start_schedule(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, ta
 		return
 	var gen := _gen
 	var arena: Array[Node] = [_b.get_node_or_null("Floor"), _b._stage_root]
+	if actor != null:  # the soft light behind a dark boss belongs to the arena he stands in
+		arena.append_array(actor.find_children("BackGlow", "", true, false))
 	var player := schedule_player
 	if player.is_playing():  # another schedule of this move runs: this one gets its own player
 		player = _new_schedule_player()

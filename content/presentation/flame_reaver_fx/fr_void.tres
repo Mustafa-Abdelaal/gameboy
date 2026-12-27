@@ -1,0 +1,291 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_textured.gdshader" id="tex"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/starfield.png" id="t_starfield"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/cloud_noise.png" id="t_cloud_noise"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = -20
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_starfield")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 4
+shader_parameter/main_st = Vector4(5, 3, 0, 0)
+shader_parameter/gain = 1.3
+shader_parameter/color_dark = Color(0.002, 0.001, 0.006, 1)
+shader_parameter/color_mid = Color(0.012, 0.007, 0.04, 1)
+shader_parameter/color_hot = Color(0.12, 0.09, 0.35, 1)
+shader_parameter/hot_at = 0.8
+shader_parameter/opacity = 1.0
+shader_parameter/additive = 0.0
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"space"
+material = SubResource("m0")
+shape = 2
+delay = 0
+life = 5.4
+size_start = 170
+size_end = 170
+grow_power = 2
+fade_in = 0
+fade_out = 0
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = -10
+shader = ExtResource("tex")
+shader_parameter/face_camera = 1
+shader_parameter/roll = 0.12
+shader_parameter/roll_speed = 0.1
+shader_parameter/frame_width = 0.012
+shader_parameter/color_hot = Color(0.42, 0.4, 0.6, 1)
+shader_parameter/color_dark = Color(0, 0, 0, 1)
+shader_parameter/color_mid = Color(0.4, 0.3, 0.8, 1)
+shader_parameter/intensity = 1.1
+shader_parameter/opacity = 0.8
+shader_parameter/additive = 1.0
+shader_parameter/side_fade = 0.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"frame0"
+material = SubResource("m1")
+shape = 0
+delay = 0
+life = 3.42
+size_start = 5.0
+size_end = 6.5
+grow_power = 1
+fade_in = 0.08
+fade_out = 0.04
+offset = Vector3(0, 0, -26)
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = -10
+shader = ExtResource("tex")
+shader_parameter/face_camera = 1
+shader_parameter/roll = 0.31
+shader_parameter/roll_speed = 0.125
+shader_parameter/frame_width = 0.012
+shader_parameter/color_hot = Color(0.5, 0.38, 0.95, 1)
+shader_parameter/color_dark = Color(0, 0, 0, 1)
+shader_parameter/color_mid = Color(0.4, 0.3, 0.8, 1)
+shader_parameter/intensity = 1.1
+shader_parameter/opacity = 0.8
+shader_parameter/additive = 1.0
+shader_parameter/side_fade = 0.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"frame1"
+material = SubResource("m2")
+shape = 0
+delay = 0
+life = 3.42
+size_start = 7.0
+size_end = 9.1
+grow_power = 1
+fade_in = 0.08
+fade_out = 0.04
+offset = Vector3(0, 0, -26)
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = -10
+shader = ExtResource("tex")
+shader_parameter/face_camera = 1
+shader_parameter/roll = 0.5
+shader_parameter/roll_speed = 0.15
+shader_parameter/frame_width = 0.012
+shader_parameter/color_hot = Color(0.42, 0.4, 0.6, 1)
+shader_parameter/color_dark = Color(0, 0, 0, 1)
+shader_parameter/color_mid = Color(0.4, 0.3, 0.8, 1)
+shader_parameter/intensity = 1.1
+shader_parameter/opacity = 0.8
+shader_parameter/additive = 1.0
+shader_parameter/side_fade = 0.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"frame2"
+material = SubResource("m3")
+shape = 0
+delay = 0
+life = 3.42
+size_start = 9.4
+size_end = 12.22
+grow_power = 1
+fade_in = 0.08
+fade_out = 0.04
+offset = Vector3(0, 0, -26)
+
+[sub_resource type="ShaderMaterial" id="m4"]
+render_priority = -10
+shader = ExtResource("tex")
+shader_parameter/face_camera = 1
+shader_parameter/roll = 0.69
+shader_parameter/roll_speed = 0.175
+shader_parameter/frame_width = 0.008
+shader_parameter/color_hot = Color(0.5, 0.38, 0.95, 1)
+shader_parameter/color_dark = Color(0, 0, 0, 1)
+shader_parameter/color_mid = Color(0.4, 0.3, 0.8, 1)
+shader_parameter/intensity = 1.1
+shader_parameter/opacity = 0.8
+shader_parameter/additive = 1.0
+shader_parameter/side_fade = 0.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("layer")
+name = &"frame3"
+material = SubResource("m4")
+shape = 0
+delay = 0
+life = 3.42
+size_start = 12.4
+size_end = 16.12
+grow_power = 1
+fade_in = 0.08
+fade_out = 0.04
+offset = Vector3(0, 0, -26)
+
+[sub_resource type="ShaderMaterial" id="m5"]
+render_priority = -10
+shader = ExtResource("tex")
+shader_parameter/face_camera = 1
+shader_parameter/roll = 0.88
+shader_parameter/roll_speed = 0.2
+shader_parameter/frame_width = 0.008
+shader_parameter/color_hot = Color(0.42, 0.4, 0.6, 1)
+shader_parameter/color_dark = Color(0, 0, 0, 1)
+shader_parameter/color_mid = Color(0.4, 0.3, 0.8, 1)
+shader_parameter/intensity = 1.1
+shader_parameter/opacity = 0.8
+shader_parameter/additive = 1.0
+shader_parameter/side_fade = 0.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("layer")
+name = &"frame4"
+material = SubResource("m5")
+shape = 0
+delay = 0
+life = 3.42
+size_start = 16.0
+size_end = 20.8
+grow_power = 1
+fade_in = 0.08
+fade_out = 0.04
+offset = Vector3(0, 0, -26)
+
+[sub_resource type="ShaderMaterial" id="m6"]
+render_priority = -10
+shader = ExtResource("tex")
+shader_parameter/face_camera = 1
+shader_parameter/roll = 1.07
+shader_parameter/roll_speed = 0.225
+shader_parameter/frame_width = 0.008
+shader_parameter/color_hot = Color(0.5, 0.38, 0.95, 1)
+shader_parameter/color_dark = Color(0, 0, 0, 1)
+shader_parameter/color_mid = Color(0.4, 0.3, 0.8, 1)
+shader_parameter/intensity = 1.1
+shader_parameter/opacity = 0.8
+shader_parameter/additive = 1.0
+shader_parameter/side_fade = 0.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("layer")
+name = &"frame5"
+material = SubResource("m6")
+shape = 0
+delay = 0
+life = 3.42
+size_start = 20.5
+size_end = 26.650000000000002
+grow_power = 1
+fade_in = 0.08
+fade_out = 0.04
+offset = Vector3(0, 0, -26)
+
+[sub_resource type="ShaderMaterial" id="m7"]
+render_priority = -10
+shader = ExtResource("tex")
+shader_parameter/face_camera = 1
+shader_parameter/roll = 1.26
+shader_parameter/roll_speed = 0.25
+shader_parameter/frame_width = 0.008
+shader_parameter/color_hot = Color(0.42, 0.4, 0.6, 1)
+shader_parameter/color_dark = Color(0, 0, 0, 1)
+shader_parameter/color_mid = Color(0.4, 0.3, 0.8, 1)
+shader_parameter/intensity = 1.1
+shader_parameter/opacity = 0.8
+shader_parameter/additive = 1.0
+shader_parameter/side_fade = 0.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("layer")
+name = &"frame6"
+material = SubResource("m7")
+shape = 0
+delay = 0
+life = 3.42
+size_start = 26.0
+size_end = 33.800000000000004
+grow_power = 1
+fade_in = 0.08
+fade_out = 0.04
+offset = Vector3(0, 0, -26)
+
+[sub_resource type="ShaderMaterial" id="m8"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 3
+shader_parameter/radius_min = 2.0
+shader_parameter/radius_max = 8.0
+shader_parameter/height_min = -4.0
+shader_parameter/height_max = 4.0
+shader_parameter/turns = 0.15
+shader_parameter/stagger = 0.5
+shader_parameter/size_min = 0.02
+shader_parameter/size_max = 0.06
+shader_parameter/color_a = Color(0.88, 0.68, 1, 1)
+shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/intensity = 2.0
+shader_parameter/stretch = 1.2
+shader_parameter/max_length = 0.7
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("layer")
+name = &"drift"
+material = SubResource("m8")
+shape = 5
+delay = 0
+life = 3.4
+size_start = 1
+size_end = 1
+grow_power = 2
+fade_in = 0.05
+fade_out = 0.1
+offset = Vector3(0, 0, -14)
+count = 70
+seed_value = 11
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8")])

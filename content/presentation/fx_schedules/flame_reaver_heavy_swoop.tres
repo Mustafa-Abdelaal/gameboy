@@ -2,18 +2,77 @@
 
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
-[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_cast_fall.tscn" id="fr_cast_fall"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_void.tscn" id="fr_void"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_blade.tscn" id="fr_blade"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_giant.tscn" id="fr_giant"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_pass.tscn" id="fr_pass"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_cross.tscn" id="fr_cross"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_hole.tscn" id="fr_hole"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
-scene = ExtResource("fr_cast_fall")
-start = 3.66
-seconds = 1.5
+scene = ExtResource("fr_void")
+start = 0
+seconds = 5.2
+attach = 5
+upright = false
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("fr_blade")
+start = 0.2
+seconds = 3.2
 attach = 4
-bone = &"WeaponA_01_JNT"
 upright = true
+bone = &"WeaponA_01_JNT"
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+scene = ExtResource("fr_giant")
+start = 3.42
+seconds = 1.0
+attach = 4
+upright = true
+bone = &"Hips"
+offset = Vector3(0, -1.8, 0)
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("fr_pass")
+start = 1.56
+seconds = 0.3
+attach = 5
+upright = false
+offset = Vector3(0, 0, -3)
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+scene = ExtResource("fr_pass")
+start = 2.7
+seconds = 0.3
+attach = 5
+upright = false
+offset = Vector3(0, 0, -3)
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+scene = ExtResource("fr_cross")
+start = 4.33
+seconds = 0.58
+attach = 5
+upright = false
+offset = Vector3(0, 0, -3)
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("entry")
+scene = ExtResource("fr_hole")
+start = 4.8
+seconds = 0.42
+attach = 5
+upright = false
+offset = Vector3(0, 0, -3)
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6")])
 hide_arena = true

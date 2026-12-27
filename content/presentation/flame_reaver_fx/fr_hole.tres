@@ -1,0 +1,265 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_textured.gdshader" id="tex"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/cloud_noise.png" id="t_cloud_noise"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_slash.gdshader" id="slash"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/flame_wave.png" id="t_flame_wave"]
+[ext_resource type="Mesh" path="res://assets/effects/flame_reaver/disc_full.obj" id="o_disc_full"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/streaks_dark.png" id="t_streaks_dark"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 8
+shader = ExtResource("tex")
+shader_parameter/face_camera = 1
+shader_parameter/color_dark = Color(0.05, 0.01, 0.18, 1)
+shader_parameter/color_mid = Color(0.05, 0.01, 0.18, 1)
+shader_parameter/color_hot = Color(0.05, 0.01, 0.18, 1)
+shader_parameter/opacity = 1.0
+shader_parameter/additive = 0.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"dark"
+material = SubResource("m0")
+shape = 0
+delay = 0
+life = 0.5
+size_start = 14
+size_end = 14
+grow_power = 2
+fade_in = 0.05
+fade_out = 0
+offset = Vector3(0, 0, -0.6)
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 9
+shader = ExtResource("sprite")
+shader_parameter/kind = 0
+shader_parameter/color_a = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_b = Color(0.22, 0.02, 0.44, 1)
+shader_parameter/intensity = 1.4
+shader_parameter/falloff = 1.4
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"dark_glow"
+material = SubResource("m1")
+shape = 0
+delay = 0
+life = 0.5
+size_start = 4
+size_end = 6
+grow_power = 2
+fade_in = 0.05
+fade_out = 0
+offset = Vector3(0, 0, -0.5)
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 10
+shader = ExtResource("slash")
+shader_parameter/kind = 1
+shader_parameter/color_a = Color(1, 1, 1, 1)
+shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_c = Color(0.22, 0.02, 0.44, 1)
+shader_parameter/intensity = 2.0
+shader_parameter/depth = 0.75
+shader_parameter/detail = 22.0
+shader_parameter/speed = 3.0
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"rays"
+material = SubResource("m2")
+shape = 0
+delay = 0
+life = 0.5
+size_start = 6.4
+size_end = 8
+grow_power = 2
+fade_in = 0.05
+fade_out = 0
+offset = Vector3(0, 0, -0.3)
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 11
+shader = ExtResource("sprite")
+shader_parameter/kind = 0
+shader_parameter/color_a = Color(0.88, 0.68, 1, 1)
+shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/intensity = 2.6
+shader_parameter/falloff = 1.5
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"halo"
+material = SubResource("m3")
+shape = 0
+delay = 0
+life = 0.5
+size_start = 2.4
+size_end = 4.2
+grow_power = 2
+fade_in = 0.05
+fade_out = 0
+offset = Vector3(0, 0, -0.2)
+
+[sub_resource type="ShaderMaterial" id="m4"]
+render_priority = 12
+shader = ExtResource("tex")
+shader_parameter/from_centre = true
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_tex = ExtResource("t_flame_wave")
+shader_parameter/main_channel = 4
+shader_parameter/main_clamp = true
+shader_parameter/main_st = Vector4(5, 2.4, 0, -1.35)
+shader_parameter/main_scroll = Vector2(0.5, 0)
+shader_parameter/gain = 1.6
+shader_parameter/color_dark = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_mid = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_hot = Color(1, 1, 1, 1)
+shader_parameter/hot_at = 0.7
+shader_parameter/intensity = 2.6
+shader_parameter/additive = 1.0
+shader_parameter/inner_fade = 0.6
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("layer")
+name = &"flames"
+material = SubResource("m4")
+shape = 10
+delay = 0
+life = 0.5
+size_start = 0.7875
+size_end = 1.75
+grow_power = 3
+fade_in = 0.06
+fade_out = 0
+rotation_degrees = Vector3(90, 0, 0)
+spin_degrees_per_second = 60
+mesh = ExtResource("o_disc_full")
+
+[sub_resource type="ShaderMaterial" id="m5"]
+render_priority = 13
+shader = ExtResource("tex")
+shader_parameter/from_centre = true
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+shader_parameter/color_dark = Color(0, 0, 0.003, 1)
+shader_parameter/color_mid = Color(0, 0, 0.003, 1)
+shader_parameter/color_hot = Color(0, 0, 0.003, 1)
+shader_parameter/opacity = 1.0
+shader_parameter/additive = 0.0
+shader_parameter/outer_fade = 0.04
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("layer")
+name = &"black"
+material = SubResource("m5")
+shape = 10
+delay = 0
+life = 0.5
+size_start = 0.459
+size_end = 1.02
+grow_power = 3
+fade_in = 0.06
+fade_out = 0
+rotation_degrees = Vector3(90, 0, 0)
+mesh = ExtResource("o_disc_full")
+
+[sub_resource type="ShaderMaterial" id="m6"]
+render_priority = 14
+shader = ExtResource("tex")
+shader_parameter/from_centre = true
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_tex = ExtResource("t_streaks_dark")
+shader_parameter/main_channel = 1
+shader_parameter/main_st = Vector4(3, 1, 0, 0)
+shader_parameter/main_scroll = Vector2(0.4, 0)
+shader_parameter/color_dark = Color(0, 0, 0, 1)
+shader_parameter/color_mid = Color(0.22, 0.02, 0.44, 1)
+shader_parameter/color_hot = Color(0.54, 0.06, 1, 1)
+shader_parameter/intensity = 1.6
+shader_parameter/opacity = 0.8
+shader_parameter/additive = 1.0
+shader_parameter/inner_fade = 0.95
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("layer")
+name = &"inner_rays"
+material = SubResource("m6")
+shape = 10
+delay = 0
+life = 0.5
+size_start = 0.45
+size_end = 1.0
+grow_power = 3
+fade_in = 0.06
+fade_out = 0
+rotation_degrees = Vector3(90, 0, 0)
+spin_degrees_per_second = -40
+mesh = ExtResource("o_disc_full")
+
+[sub_resource type="ShaderMaterial" id="m7"]
+render_priority = 15
+shader = ExtResource("tex")
+shader_parameter/from_centre = true
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+shader_parameter/opacity = 0.0
+shader_parameter/rim_width = 0.09
+shader_parameter/rim_at = 0.94
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_intensity = 3.0
+shader_parameter/main_tex = ExtResource("t_cloud_noise")
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("layer")
+name = &"edge"
+material = SubResource("m7")
+shape = 10
+delay = 0
+life = 0.5
+size_start = 0.47700000000000004
+size_end = 1.06
+grow_power = 3
+fade_in = 0.06
+fade_out = 0
+rotation_degrees = Vector3(90, 0, 0)
+mesh = ExtResource("o_disc_full")
+
+[sub_resource type="ShaderMaterial" id="m8"]
+render_priority = 20
+shader = ExtResource("tex")
+shader_parameter/face_camera = 1
+shader_parameter/color_dark = Color(1, 1, 1, 1)
+shader_parameter/color_mid = Color(1, 1, 1, 1)
+shader_parameter/color_hot = Color(1, 1, 1, 1)
+shader_parameter/intensity = 6.0
+shader_parameter/opacity = 1.0
+shader_parameter/additive = 0.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("layer")
+name = &"white"
+material = SubResource("m8")
+shape = 0
+delay = 0.18
+life = 0.24
+size_start = 14
+size_end = 14
+grow_power = 2
+fade_in = 0.35
+fade_out = 0
+offset = Vector3(0, 0, 0.4)
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8")])
