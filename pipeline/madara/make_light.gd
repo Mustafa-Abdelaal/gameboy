@@ -1,7 +1,7 @@
 extends SceneTree
 ## Builds Madara_Light_GreatFire into madara_anims.res: his light "Great Fire Annihilation", exactly to the frames of the
-## table in docs/plans/madara-moves.md (60 a second, 0 = the fire reaches the enemies). Legs and hips are his idle, so
-## nothing pops. Three signs with both hands (the fan stands beside him by itself, a `steer` cue), the last one before
+## table in docs/plans/madara-moves.md (60 a second, 0 = the fire reaches the enemies). It starts and ends in his idle, so
+## nothing pops; for the blow he sinks into his knees with his feet where they stood. Three signs with both hands (the fan stands beside him by itself, a `steer` cue), the last one before
 ## his mouth; the head goes far back for the breath, snaps forward, he blows, straightens and takes the fan again.
 ## Animation, not gameplay. It writes the finger bones itself; grip_fingers.gd leaves this clip alone.
 ## Run after import:  tools/heavy.sh tools/godot.sh headless --script res://pipeline/madara/make_light.gd
@@ -20,20 +20,25 @@ const GRIP := [0.7, 0.85, 0.85, 0.85, 0.85]
 ## between the shoulders ("chest") or from the mouth; the right hand mirrors it. fingers, palm: the way they point.
 ## curl: thumb to little finger, 0 straight, 1 fist. The first row leaves the idle, `free` goes back to it.
 const HANDS := [
-	{"from": -130, "to": -119, "by": "chest", "at": Vector3(0.05, -0.16, 0.27), "fingers": Vector3(-0.45, 0.62, 0.64), "palm": Vector3(-0.9, -0.3, -0.3), "curl": [0.1, 0.72, 0.72, 0.72, 0.72]},
-	{"from": -110, "to": -105, "by": "chest", "at": Vector3(0.035, -0.09, 0.25), "fingers": Vector3(-0.08, 1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.1, 0.0, 0.0, 0.95, 0.95]},
-	{"from": -96, "to": -89, "by": "mouth", "at": Vector3(0.09, -0.12, 0.08), "fingers": Vector3(-0.52, 0.83, 0.12), "palm": Vector3(-0.6, -0.3, -0.7), "curl": [0.0, 0.03, 0.12, 0.3, 0.35]},
-	{"from": -74, "to": -58, "by": "chest", "at": Vector3(0.08, -0.24, 0.2), "fingers": Vector3(-0.6, 0.62, 0.5), "palm": Vector3(-0.7, -0.3, -0.6), "curl": [0.0, 0.05, 0.15, 0.3, 0.35]},
-	{"from": -47, "to": -37, "by": "chest", "at": Vector3(0.27, -0.4, 0.06), "fingers": Vector3(0.1, -0.75, 0.65), "palm": Vector3(-0.95, 0.0, 0.1), "curl": [0.7, 0.9, 0.92, 0.95, 0.95]},
+	{"from": -130, "to": -120, "by": "chest", "at": Vector3(0.05, -0.16, 0.27), "fingers": Vector3(-0.45, 0.62, 0.64), "palm": Vector3(-0.9, -0.3, -0.3), "curl": [0.1, 0.72, 0.72, 0.72, 0.72]},
+	{"from": -117, "to": -109, "by": "chest", "at": Vector3(0.035, -0.09, 0.25), "fingers": Vector3(-0.08, 1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.1, 0.0, 0.0, 0.95, 0.95]},
+	{"from": -107, "to": -97, "by": "mouth", "at": Vector3(0.09, -0.12, 0.08), "fingers": Vector3(-0.52, 0.83, 0.12), "palm": Vector3(-0.6, -0.3, -0.7), "curl": [0.0, 0.03, 0.12, 0.3, 0.35]},
+	{"from": -79, "to": -62, "by": "chest", "at": Vector3(0.08, -0.24, 0.2), "fingers": Vector3(-0.6, 0.62, 0.5), "palm": Vector3(-0.7, -0.3, -0.6), "curl": [0.0, 0.05, 0.15, 0.3, 0.35]},
+	{"from": -56, "to": -40, "by": "chest", "at": Vector3(0.27, -0.4, 0.06), "fingers": Vector3(0.1, -0.75, 0.65), "palm": Vector3(-0.95, 0.0, 0.1), "curl": [0.7, 0.9, 0.92, 0.95, 0.95]},
 	# Hands hang low while he shows his smirk (the idle holds one up in front of the mouth); the idle takes over last.
 	{"from": 56, "to": 70, "by": "chest", "at": Vector3(0.25, -0.5, 0.02), "fingers": Vector3(0.05, -1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.2, 0.3, 0.35, 0.4, 0.45]},
 	{"from": 88, "to": 98, "free": true},
 ]
 ## Degrees forward (+) or back (-) of the back and of neck and head together, at frames; the way between two rows is eased.
-const BACK := [[-130, 0], [-116, 2], [-92, 5], [-74, 5], [-54, -27], [-46, -28], [-38, 20], [-30, 14], [50, 15], [80, -3], [98, 0]]
-const HEAD := [[-130, 0], [-116, 6], [-92, 7], [-74, 7], [-54, -46], [-46, -49], [-39, 14], [-34, -6], [50, -7], [66, 3], [80, -5], [90, -4], [98, 0]]
+const BACK := [[-130, 0], [-118, 3], [-98, 6], [-80, 8], [-62, -25], [-55, -28], [-46, 17], [-34, 27], [10, 24], [50, 18], [80, -3], [98, 0]]
+const HEAD := [[-130, 0], [-118, 5], [-100, 5], [-88, 11], [-80, 9], [-62, -38], [-55, -43], [-47, 8], [-40, -8], [-30, -17], [10, -15], [50, -10], [66, 3], [80, -5], [90, -4], [98, 0]]
 ## The head turned to his left (+) or right (-): it looks at the fan as he takes it, then back at the enemies.
 const LOOK := [[-130, 0], [-124, -9], [-114, 0], [56, 0], [66, -10], [78, 4], [98, 0]]
+## How far the hips sink (metres) and how far they go back, while the feet stay: he braces himself behind the blow.
+const SINK := [[-130, 0.0], [-80, 0.0], [-60, 0.02], [-52, 0.0], [-34, 0.2], [44, 0.17], [76, 0.0], [98, 0.0]]
+const SHIFT := [[-130, 0.0], [-80, 0.0], [-58, -0.05], [-34, -0.07], [44, -0.05], [76, 0.0], [98, 0.0]]
+## Frames each part comes after the one below it: the move runs up through him like a wave instead of all at once.
+const LATE := {"Spine": -2.0, "Chest": 0.0, "UpperChest": 1.5, "Neck": 1.0, "Head": 3.0}
 
 var _skeleton: Skeleton3D
 var _pose: RefCounted
@@ -77,8 +82,10 @@ func _build(idle: Animation) -> Animation:
 		if type == Animation.TYPE_ROTATION_3D:
 			tracks[_skeleton.find_bone(idle.track_get_path(i).get_subname(0))] = [track, i]
 			continue
+		var hips := String(idle.track_get_path(i).get_subname(0)) == "Hips"
 		for frame in last + 1:
-			anim.position_track_insert_key(track, frame / FPS, idle.position_track_interpolate(i, fmod(frame / FPS, idle.length)))
+			var moved := _sunk(START + frame / FPS * 60.0) if hips else Vector3.ZERO
+			anim.position_track_insert_key(track, frame / FPS, idle.position_track_interpolate(i, fmod(frame / FPS, idle.length)) + moved)
 	for bone in _finger_bones():
 		if not tracks.has(bone):
 			var track := anim.add_track(Animation.TYPE_ROTATION_3D)
@@ -97,26 +104,81 @@ func _build(idle: Animation) -> Animation:
 
 
 func _act(frame: float) -> void:
-	var back := _row(BACK, frame)
+	_legs(frame)
 	for part: Array in [["Spine", 0.35], ["Chest", 0.35], ["UpperChest", 0.3]]:
-		_turn(part[0], Vector3.RIGHT, back * part[1])
-	var head := _row(HEAD, frame)
-	_turn("Neck", Vector3.RIGHT, head * 0.45)
-	_turn("Head", Vector3.RIGHT, head * 0.55)
+		_turn(part[0], Vector3.RIGHT, _row(BACK, _late(part[0], frame)) * part[1])
+	_turn("Neck", Vector3.RIGHT, _row(HEAD, _late("Neck", frame)) * 0.45)
+	_turn("Head", Vector3.RIGHT, _row(HEAD, _late("Head", frame)) * 0.55)
 	_turn("Head", Vector3.UP, _row(LOOK, frame))
 	# the shoulders rise with the breath
-	var breath := smoothstep(-74.0, -52.0, frame) * (1.0 - smoothstep(-46.0, -38.0, frame))
+	var breath := smoothstep(-80.0, -60.0, frame) * (1.0 - smoothstep(-55.0, -44.0, frame))
 	_turn("LeftShoulder", Vector3.BACK, 9.0 * breath)
 	_turn("RightShoulder", Vector3.BACK, -9.0 * breath)
 	for side: float in [1.0, -1.0]:
 		_hand(side, frame)
 
 
+## The frame a part is at: a little behind the others, and together again at the end of the clip.
+static func _late(part: String, frame: float) -> float:
+	return frame - LATE[part] * (1.0 - smoothstep(80.0, END, frame))
+
+
+## A smooth curve through the rows: it slows only where the move turns round, and never swings past a row.
 static func _row(rows: Array, frame: float) -> float:
+	if frame <= rows[0][0]:
+		return rows[0][1]
 	for i in range(1, rows.size()):
 		if frame <= rows[i][0]:
-			return lerpf(rows[i - 1][1], rows[i][1], smoothstep(rows[i - 1][0], rows[i][0], frame))
+			var wide: float = rows[i][0] - rows[i - 1][0]
+			return _curve(rows[i - 1][1], rows[i][1], _slope(rows, i - 1) * wide, _slope(rows, i) * wide, (frame - rows[i - 1][0]) / wide)
 	return rows[-1][1]
+
+
+static func _curve(a: float, b: float, leave: float, come: float, t: float) -> float:
+	return (2.0 * t * t * t - 3.0 * t * t + 1.0) * a + (t * t * t - 2.0 * t * t + t) * leave \
+			+ (3.0 * t * t - 2.0 * t * t * t) * b + (t * t * t - t * t) * come
+
+
+## How steep the curve is at a row: flat at the ends and where it turns, else the harmonic mean of both sides.
+static func _slope(rows: Array, i: int) -> float:
+	if i == 0 or i == rows.size() - 1:
+		return 0.0
+	var before: float = float(rows[i][1] - rows[i - 1][1]) / (rows[i][0] - rows[i - 1][0])
+	var after: float = float(rows[i + 1][1] - rows[i][1]) / (rows[i + 1][0] - rows[i][0])
+	return 0.0 if before * after <= 0.0 else 2.0 * before * after / (before + after)
+
+
+# --- The legs --------------------------------------------------------------------
+
+func _sunk(frame: float) -> Vector3:
+	return Vector3(0.0, -_row(SINK, frame), _row(SHIFT, frame)) * _size
+
+
+## Lowers the hips and bends the knees so that both feet stay where the idle has them.
+func _legs(frame: float) -> void:
+	var moved := _sunk(frame)
+	if moved.is_zero_approx():
+		return
+	var feet := {}
+	for word: String in ["Left", "Right"]:
+		feet[word] = _at(_skeleton.find_bone(word + "Foot"))
+	var hips := _skeleton.find_bone("Hips")
+	_skeleton.set_bone_pose_position(hips, _skeleton.get_bone_pose_position(hips) + moved)
+	for word: String in feet:
+		var bones := [word + "UpperLeg", word + "LowerLeg", word + "Foot"].map(_skeleton.find_bone)
+		var top := _at(bones[0]).origin
+		var knee := _at(bones[1]).origin
+		var a := top.distance_to(knee)
+		var b := knee.distance_to(_at(bones[2]).origin)
+		var foot: Transform3D = feet[word]
+		var way := (foot.origin - top).limit_length((a + b) * 0.998)
+		var line := way.normalized()
+		var along := (way.length_squared() + a * a - b * b) / (2.0 * way.length())
+		var out := (knee - top) * 0.5 + Vector3(0.0, 0.0, 0.3) * _size  # the way the knee already points, and ahead
+		out = (out - line * out.dot(line)).normalized()
+		_aim(bones[0], bones[1], top + line * along + out * sqrt(maxf(a * a - along * along, 0.0)))
+		_aim(bones[1], bones[2], top + way)
+		_set_global(bones[2], foot.basis.get_rotation_quaternion())
 
 
 # --- The hands -------------------------------------------------------------------

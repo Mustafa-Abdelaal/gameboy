@@ -22,6 +22,15 @@ extends Resource
 @export var wall_bow: float = 3.0  # tune-ok
 @export var wall_lean: float = 2.0  # tune-ok
 @export_group("Timing")
+## First a small flame at the lips, which grows to `breath_radius` metres, then bursts to `burst_radius`: enough to fill
+## the close-up. `breath_speed`: how fast its tongues run outward.
+@export var breath_seconds: float = 0.2  # tune-ok
+@export var burst_seconds: float = 0.16  # tune-ok
+@export var breath_radius: float = 0.045  # tune-ok
+@export var burst_radius: float = 1.4  # tune-ok
+@export var breath_speed: float = 2.4  # tune-ok
+## Then the jet leaves for the floor, and takes `jet_seconds` to get there.
+@export var jet_start: float = 0.367  # tune-ok
 @export var jet_seconds: float = 0.12  # tune-ok
 @export var open_start: float = 0.4  # tune-ok
 @export var open_seconds: float = 0.45  # tune-ok
@@ -78,6 +87,10 @@ func validate() -> Array[String]:
 		out.append("madara fire %s: sizes must be above 0" % id)
 	if jet_seconds <= 0.0 or open_seconds <= 0.0 or break_seconds <= 0.0 or burn_seconds <= 0.0 or silhouette_fade <= 0.0:
 		out.append("madara fire %s: phase lengths must be above 0" % id)
+	if breath_seconds <= 0.0 or burst_seconds <= 0.0 or breath_radius <= 0.0 or burst_radius <= breath_radius:
+		out.append("madara fire %s: the breath needs lengths above 0 and a burst larger than the small flame" % id)
+	if breath_seconds + burst_seconds > jet_start or jet_start > open_start:
+		out.append("madara fire %s: the breath bursts before the jet starts, and the jet starts before the wall opens" % id)
 	if arrive <= open_start or arrive >= break_start:
 		out.append("madara fire %s: the wall must reach the enemies after it opens and before it breaks" % id)
 	if open_start > break_start or break_start + break_seconds > total_seconds or burn_start + burn_seconds > total_seconds:

@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, cull_disabled, fog_disabled, shadows_disabled;
+render_mode unshaded, cull_disabled, fog_disabled, shadows_disabled, alpha_to_coverage;
 // One sheet of the wall of fire. Opaque with holes, so sheets behind it cost nothing where it covers them.
 // UV: x along the sheet (0 to 1), y up it (0 = floor). The sheet is larger than the fire on it: the fire ends in petals.
 #include "res://game/battle/madara_fire_common.gdshaderinc"
@@ -25,8 +25,10 @@ void vertex() {
 
 void fragment() {
 	vec4 c = fire(vec2((UV.x - 0.5) * sheet.x, UV.y * sheet.y), depth, reach, seed, cool, heart, erode);
-	if (c.a < 0.0) {
-		discard;
-	}
 	ALBEDO = c.rgb;
+	// Smooth edges: the slope in `a` becomes coverage of the screen's extra samples, still without any see-through layer.
+	ALPHA = c.a;
+	ALPHA_SCISSOR_THRESHOLD = 0.3;
+	ALPHA_ANTIALIASING_EDGE = 0.2;
+	ALPHA_TEXTURE_COORDINATE = UV;
 }

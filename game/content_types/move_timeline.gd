@@ -124,13 +124,15 @@ func validate() -> PackedStringArray:
 			out.append("cue %s: own_shake belongs to vfx cues" % cue.kind)
 		if cue.place != TimelineCue.Place.TARGET and cue.kind != &"light" and (cue.kind != &"vfx" or cue.name.is_empty()):
 			out.append("cue %s: a place belongs to light cues and vfx cues with a named effect" % cue.kind)
-		if cue.is_opening_kind() and not (hits_in_turn and cue.scope == TimelineCue.Scope.MOVE):
+		# The battle display may also hide during any move told in close-ups; everything else belongs to an opening.
+		if cue.is_opening_kind() and not (cue.scope == TimelineCue.Scope.MOVE and (hits_in_turn or cue.kind == &"hud")):
 			out.append("cue %s is part of an opening: it needs scope MOVE and a timeline with hits_in_turn" % cue.kind)
 	if not has_number:
 		out.append("has no number cue: the damage number and HP bars would never update")
 	_validate_bodies(out)
 	if hits_in_turn:
 		_validate_turns(out)
+	_validate_pairs(out)
 	return out
 
 
@@ -304,8 +306,7 @@ func finisher() -> StringName:
 	return &""
 
 
-## The checks of a timeline with `hits_in_turn`: nothing may fall outside the opening or before a blow, and
-## what the opening switches on it must switch off again.
+## The checks of a timeline with `hits_in_turn`: nothing may fall outside the opening or before a blow.
 func _validate_turns(out: PackedStringArray) -> void:
 	var opening := in_order(cues).filter(func(c: TimelineCue) -> bool: return c.scope == TimelineCue.Scope.MOVE)
 	for cue in cues:
@@ -317,6 +318,11 @@ func _validate_turns(out: PackedStringArray) -> void:
 			out.append("cue %s at frame %d: with hits_in_turn a hit's cue cannot come before its blow" % [cue.kind, cue.frame])
 		if cue.kind == &"travel" and (opening.is_empty() or opening.back() != cue):
 			out.append("the travel cue must be the last one of the opening: the blow waits for it")
+
+
+## What a cue of the move switches on, a later one must switch off again.
+func _validate_pairs(out: PackedStringArray) -> void:
+	var opening := in_order(cues).filter(func(c: TimelineCue) -> bool: return c.scope == TimelineCue.Scope.MOVE)
 	for kind: StringName in TimelineCue.PAIRS:
 		var on := false
 		for cue: TimelineCue in opening:
