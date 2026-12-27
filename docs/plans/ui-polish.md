@@ -117,6 +117,17 @@ changes: hide it the way `hero_view.gd` `_show_standin` already does for the mai
 `UiFx.focus_on_hover(button)`, so a pointer that only rests there can't steal the highlight. Done when: `tests/integration/test_team_select*.gd` pass, and holding a
 direction key runs through the grid without the model making it stutter.
 
+Shot table for slice 2 (made from the films of 27 December, before building; the real games are the notes at the top of this page):
+
+| Moment | The real games | Ours before | Ours after |
+|---|---|---|---|
+| Arriving | The wipe leaves on a screen that is already there; its parts land one after another | The wipe leaves on plain dark for about 0.2 s, then everything fades up | Background and title stand there when the wipe leaves; grid, hero, panel and places slide in, still within 0.7 s |
+| One step in the grid | One mark jumps to the next hero in the same frame, with a tick | Corner brackets switch off here and on there | One leaning gold frame travels: its front edge leads, its back edge follows, 0.1 s |
+| The hero changes | The old one leaves while the new one slides in, 0.12 to 0.24 s, never a gap | Old hero gone at once, a flat head picture, then a small model | The old hero stays until the new one is built, then they swap with a short slide |
+| Hero at rest | Head to thigh, the biggest thing on the screen, name huge behind | Whole body, a fifth of the screen high | Head to thigh, most of the height, name as the big faint word, background in the hero's element colour |
+| Running through the grid | The mark never waits for a character | Each model costs a stop of 0.1 to 0.4 s | No model is built while the mark is running |
+| Hero picked | The place answers with a hit of light | The portrait pops in | The same, and the frame on the tile flashes outward |
+
 **Slice 3: pop-ups, options and pause.** Files: `game/main/options.*`,
 `game/main/pause_menu.*`, `game/ui/look_picker.gd`. They open the way the question box does since slice 1; options rows use the travelling
 highlight; a slider gives a tick for each step; pause slides in from the left over a darkened battle. Done when: opening and
