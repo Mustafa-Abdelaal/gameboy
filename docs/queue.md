@@ -72,7 +72,7 @@ they name starts again.
 | L3 Battle display 9: small windows | FOR OWNER | joined | Sonnet | Pictures on the morning page |
 | L4 One sound, subtitle and face list per hero | READY, CHECK FIRST | any | Sonnet | Nothing else writing those lists |
 | L5 Loose ends in the screens | READY, CHECK FIRST | any | Sonnet | Also: the game sometimes logs \"Can't play finished Tween\" (`_clock_tween` in `game/battle/combatant_view.gd`); harmless so far |
-| L6 Kenshiro reference pictures and notes (no kit ideas) | RUNNING | no folder needed | Sonnet | |
+| L6 Kenshiro reference pictures and notes (no kit ideas) | DONE | in `inbox/kenshiro/references/` | Sonnet | 18 sheets, 13 clips, 9 stills, 8 techniques, his lines with translation. Sound not checked |
 | L7 Jotaro: references, voices, sounds | RUNNING | helper-4 | Sonnet | |
 | L8 Jotaro: the stand shows only during his moves | FOR OWNER | joined | Sonnet | Picture on the morning page |
 | L9 Jotaro: kit data | READY | any | Sonnet | |
