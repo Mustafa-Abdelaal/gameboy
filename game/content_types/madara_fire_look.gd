@@ -10,6 +10,9 @@ extends Resource
 ## Where the petals are rooted; their points stand out past it. Its feet must stay on the arena's floor.
 @export var wall_width: float = 22.0  # tune-ok
 @export var wall_height: float = 6.5  # tune-ok
+## The rock scraps, the embers and the fires left on the floor lie this wide around the enemies: less than the wall,
+## which runs out of the picture on both sides.
+@export var debris_width: float = 24.0  # tune-ok
 ## How far under the floor the point lies that the fire bursts from: more = larger, more upright petals.
 @export var burst_depth: float = 3.2  # tune-ok
 ## Where the jet hits the floor and the wall opens (metres ahead of the mouth), and how far past the enemies it rolls.
@@ -62,14 +65,18 @@ extends Resource
 @export var ember_count: int = 70  # tune-ok
 ## How dark the fire leaves the one who breathes it (0 = as lit).
 @export_range(0.0, 1.0) var silhouette: float = 0.93  # tune-ok
+## The same for the enemies the fire rolls over: dark shapes in it, a little of their own colour left.
+@export_range(0.0, 1.0) var enemy_silhouette: float = 0.85  # tune-ok
+## Seconds the dark shapes take to get their colours back once the wall starts to break: his face is in the next picture.
+@export var silhouette_fade: float = 0.12  # tune-ok
 @export var light_energy: float = 4.0  # tune-ok
 
 
 func validate() -> Array[String]:
 	var out: Array[String] = []
-	if wall_width <= 0.0 or wall_height <= 0.0 or burst_depth <= 0.0 or reach_metres <= 0.0:
+	if wall_width <= 0.0 or wall_height <= 0.0 or debris_width <= 0.0 or burst_depth <= 0.0 or reach_metres <= 0.0:
 		out.append("madara fire %s: sizes must be above 0" % id)
-	if jet_seconds <= 0.0 or open_seconds <= 0.0 or break_seconds <= 0.0 or burn_seconds <= 0.0:
+	if jet_seconds <= 0.0 or open_seconds <= 0.0 or break_seconds <= 0.0 or burn_seconds <= 0.0 or silhouette_fade <= 0.0:
 		out.append("madara fire %s: phase lengths must be above 0" % id)
 	if arrive <= open_start or arrive >= break_start:
 		out.append("madara fire %s: the wall must reach the enemies after it opens and before it breaks" % id)
