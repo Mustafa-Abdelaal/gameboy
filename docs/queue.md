@@ -64,10 +64,10 @@ they name starts again.
 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
-| L12 Why does the game look low resolution? Find out and fix | RUNNING | helper-1 | Opus | |
+| L12 Why does the game look low resolution? Find out and fix | FOR OWNER | joined | Opus | Page: `docs/research/sharpness.md`. Two questions on the morning page |
 | L13 Menu polish: study real games, plan it, build the first piece | RUNNING | helper-2 | Opus | J1 |
 | L14 Menu polish: build the rest of the plan | READY | any | Opus | L13 |
-| L1 Battle display 7: elements and classes on screen | READY | any | Sonnet | J1. Follow L13's look once it exists |
+| L1 Battle display 7: elements and classes on screen | RUNNING | helper-1 | Sonnet | J1. Follow L13's look once it exists |
 | L2 Battle display 8: motion and sounds | READY | any | Sonnet | L1 |
 | L3 Battle display 9: small windows | READY, CHECK FIRST | any | Sonnet | L1 |
 | L4 One sound, subtitle and face list per hero | READY, CHECK FIRST | any | Sonnet | Nothing else writing those lists |
