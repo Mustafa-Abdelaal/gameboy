@@ -84,6 +84,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_result_screen(res, problems)
 		elif res is AttributeIcons:
 			problems.append_array(res.validate())
+		elif res is StatusIcons:
+			problems.append_array(res.validate())
 		elif res is TeamSelectConfig:
 			_check_team_select(res, problems)
 		elif res is AudioMap:
@@ -1329,6 +1331,9 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		"dissolve_duration": p.dissolve_duration, "dissolve_cell_size": p.dissolve_cell_size,
 		"number_font_size": p.number_font_size, "crit_font_size": p.crit_font_size,
 		"turn_preview_count": p.turn_preview_count, "back_row_scale": p.back_row_scale,
+		"hud.card_status_size": p.hud.card_status_size if p.hud != null else 0.0,
+		"hud.card_status_max": p.hud.card_status_max if p.hud != null else 0,
+		"hud.back_card_status_max": p.hud.back_card_status_max if p.hud != null else 0,
 		"swap_duration": p.swap_duration,
 	}
 	for field in must_be_positive:

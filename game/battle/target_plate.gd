@@ -8,7 +8,7 @@ var _hud: HudConfig
 var _name: Label
 var _bar: TrailBar
 var _toughness: ToughnessBar
-var _extra: Label
+var _statuses: StatusChips
 var _shown_key := ""
 var _tween: Tween
 var _base_x := 0.0
@@ -43,8 +43,9 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_toughness.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_toughness.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(_toughness)
-	_extra = HudKit.label(hud, "", hud.plate_font_size, hud.dim_text_color)
-	line.add_child(_extra)
+	_statuses = StatusChips.new()
+	_statuses.setup(config, hud.card_status_size, hud.card_status_max)
+	line.add_child(_statuses)
 	_base_x = offset_left
 
 
@@ -57,9 +58,9 @@ func show_unit(unit: Combatant, hp_color: Color) -> void:
 	_bar.set_fill_color(hp_color)
 	_toughness.visible = unit.layers_max > 0
 	_toughness.set_layers(unit.layers, unit.layers_max, unit.is_broken(), false)
-	var statuses := unit.status_list()
-	_extra.text = "%d status%s" % [statuses.size(), "" if statuses.size() == 1 else "es"]
-	_extra.visible = not statuses.is_empty()
+	var statuses := unit.statuses
+	_statuses.show_list(statuses)
+	_statuses.visible = not statuses.is_empty()
 	if _shown_key != unit.key or not visible:
 		_shown_key = unit.key
 		visible = true

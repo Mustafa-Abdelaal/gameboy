@@ -69,6 +69,11 @@ extends Resource
 @export var card_hp_number_font_size: int
 @export var card_turn_bar: Rect2
 @export var card_chips_at: Vector2
+## The status icons under a hero card's bar (also the target plate's): side, and how many before "+2".
+@export var card_status_size: float
+@export var card_status_max: int
+## The small back-row card has room for fewer.
+@export var back_card_status_max: int
 ## How far (pixels) the card of the hero whose turn it is rises.
 @export var card_lift: float
 @export var ult_pulse_time: float

@@ -50,7 +50,7 @@ func setup(combatant: Combatant, presentation: BattlePresentationConfig, hotkey 
 	_hp.setup(_hud, presentation.party_hp_color, presentation.bar_background_color, _hud.card_hp_rect.size.y, 0, true)
 	chips = StatusChips.new()
 	_art.add_child(chips)
-	chips.setup(presentation, true)
+	chips.setup(presentation, _hud.card_status_size, _hud.card_status_max)
 	_place()
 	set_hp(unit.hp, unit.max_hp)
 	set_energy(unit.energy, unit.max_energy, false)
@@ -59,7 +59,7 @@ func setup(combatant: Combatant, presentation: BattlePresentationConfig, hotkey 
 ## Back-row look: the small chip.
 func set_compact(on: bool) -> void:
 	_compact = on
-	chips.setup(_config, true)
+	chips.setup(_config, _hud.card_status_size, _hud.back_card_status_max if on else _hud.card_status_max)
 	_place()
 	_refresh()
 
