@@ -18,6 +18,11 @@ extends Resource
 @export var stands: bool
 ## The fist lets go: the weapon stays at its place by itself and the right arm does what the clip says (both hands free).
 @export var let_go: bool
+@export_group("In the fist")
+## The arm stays with the clip and the weapon only turns in the fist (a twirl). `place`, `stands`, `let_go` and `left_hand` are not read.
+@export var in_fist: bool
+## With `in_fist`: how far the fist has moved along the weapon, metres from the grip toward the long end.
+@export var slide: float
 @export_group("Left hand")
 ## The left hand lies on the inside of the weapon, at `left_at`: metres on the weapon itself, x to the right and y up as
 ## the holder sees it with the long end down. Off = the clip moves the left arm.

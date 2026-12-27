@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_02.png" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_10.png" id="r1"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"halo"
+shape = 0
+texture = ExtResource("r0")
+texture_channel = 3
+color = Color(1.0, 0.08, 0.75, 1.0)
+brightness = 1.6
+size_start = 0.2
+size_end = 0.5
+life = 0.26
+peak = 0.3
+hold_until = 0.6
+
+[sub_resource type="QuadMesh" id="q0"]
+size = Vector2(1.0, 0.5)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"flare"
+shape = 2
+mesh = SubResource("q0")
+texture = ExtResource("r1")
+texture_channel = 3
+color = Color(1.0, 0.25, 0.75, 1.0)
+brightness = 1.8
+size_start = 0.7
+size_end = 1.9
+life = 0.26
+peak = 0.3
+hold_until = 0.6
+
+[resource]
+script = ExtResource("1")
+id = &"welt_light_grip"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1")])

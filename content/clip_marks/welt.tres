@@ -8,9 +8,9 @@ id = &"welt"
 character_id = &"welt"
 marks = {
 "imported/Ani_Skill03_Full": PackedFloat32Array(4.15, 4.65),
-"imported/Ani_Skill01": PackedFloat32Array(1.067),
+"imported/Ani_Skill01": PackedFloat32Array(1.3),
 "imported/Ani_MazeAttack01": PackedFloat32Array(0.3, 0.45),
-"imported/Ani_Skill02": PackedFloat32Array(0.417, 0.967, 1.1),
+"imported/Ani_Skill02": PackedFloat32Array(0.97, 1.2, 1.43),
 "imported/Ani_Skill03": PackedFloat32Array(0.85, 1.35),
 "imported/Ani_Ultimate": PackedFloat32Array(0.85, 2.65),
 "imported/Ani_MazeSkill01": PackedFloat32Array(0.35)

@@ -1,0 +1,110 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_field.gdshader" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Line_18.png" id="r1"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="r2"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = -7
+shader = ExtResource("r0")
+shader_parameter/dash_picture = ExtResource("r1")
+shader_parameter/color_middle = Color(0.05, 0.01, 0.06, 1)
+shader_parameter/color_dark = Color(0.2, 0.02, 0.15, 1)
+shader_parameter/color_tint = Color(0.34, 0.04, 0.24, 1)
+shader_parameter/color_net = Color(0.02, 0.0, 0.03, 1)
+shader_parameter/middle_radius = 0.001
+shader_parameter/field_radius = 0.93
+shader_parameter/tint_cover = 0.28
+shader_parameter/bands = 0.2
+shader_parameter/cells = 46.0
+shader_parameter/net = 0.0
+shader_parameter/color_dash = Color(1, 0.07, 0.55, 1)
+shader_parameter/dashes = 7.0
+shader_parameter/dash_radius = 0.83
+shader_parameter/dash_width = 0.05
+shader_parameter/dash_wave = 0.05
+shader_parameter/dash_energy = 5.0
+shader_parameter/dash_turn = 0.03
+shader_parameter/glow_reach = 0.03
+shader_parameter/glow = 0.6
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"wide"
+material = SubResource("m0")
+shape = 1
+delay = 0
+life = 2.05
+size_start = 24.0
+size_end = 24.0
+offset = Vector3(0, 0.03, 0)
+fade_in = 0.02
+fade_out = 0.2
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = -6
+shader = ExtResource("r0")
+shader_parameter/dash_picture = ExtResource("r1")
+shader_parameter/color_middle = Color(0.012, 0, 0.018, 1)
+shader_parameter/color_dash = Color(1, 0.07, 0.6, 1)
+shader_parameter/color_dark = Color(0.16, 0.0, 0.14, 1)
+shader_parameter/color_tint = Color(0.36, 0.02, 0.28, 1)
+shader_parameter/color_net = Color(0.9, 0.08, 0.6, 1)
+shader_parameter/middle_radius = 0.36
+shader_parameter/field_radius = 0.93
+shader_parameter/middle_cover = 0.95
+shader_parameter/tint_cover = 0.88
+shader_parameter/bands = 0.75
+shader_parameter/cells = 20.0
+shader_parameter/net = 0.05
+shader_parameter/dash_energy = 0.0
+shader_parameter/glow = 0.1
+shader_parameter/dash_radius = 0.92
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"disc"
+material = SubResource("m1")
+shape = 1
+delay = 0.05
+life = 2.0
+size_start = 10.5
+size_end = 10.5
+offset = Vector3(0, 0.05, 0)
+fade_in = 0.02
+fade_out = 0.2
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = -1
+shader = ExtResource("r2")
+shader_parameter/motion = 3
+shader_parameter/color_a = Color(1, 0.35, 0.85, 1)
+shader_parameter/color_b = Color(1, 0.05, 0.6, 1)
+shader_parameter/intensity = 2.4
+shader_parameter/radius_min = 4.0
+shader_parameter/radius_max = 9.5
+shader_parameter/height_min = 0.05
+shader_parameter/height_max = 0.7
+shader_parameter/turns = 0.04
+shader_parameter/stagger = 0.5
+shader_parameter/size_min = 0.05
+shader_parameter/size_max = 0.12
+shader_parameter/stretch = 3.0
+shader_parameter/max_length = 0.4
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"dash_dust"
+material = SubResource("m2")
+shape = 5
+count = 50
+seed_value = 4
+delay = 0.2
+life = 1.8
+fade_out = 0.2
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])

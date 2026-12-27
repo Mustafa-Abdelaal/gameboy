@@ -25,5 +25,6 @@ colors = {
 &"gold_white": Color(1, 0.94, 0.72, 1),
 &"gold_deep": Color(0.75, 0.45, 0.07, 1),
 &"crimson": Color(0.92, 0.07, 0.15, 1),
+&"gravity_rim": Color(0.75, 0, 0.3, 1),
 &"obsidian": Color(0.022, 0.012, 0.045, 1)
 }
