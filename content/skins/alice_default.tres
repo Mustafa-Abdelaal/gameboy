@@ -24,8 +24,8 @@ model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/HSR_Idle_HandOnHip"
 anim_attack = &"custom/Alice_Basic_TinySpark"
-anim_hit = &"imported/Shared_welt_light_hit"
-anim_defeat = &"imported/Shared_welt_defeat"
+anim_hit = &"custom/Alice_Hit_Light"
+anim_defeat = &"custom/Alice_Defeat"
 skirt_physics = ExtResource("cloth")
 soot_meshes = Array[StringName]([&"Face", &"Face_Eye", &"[l0]face_ken"])
 hat_bones = Array[StringName]([&"Bone_Hat01_M", &"Bone_HatA01_R", &"Bone_HatB01_R", &"Bone_HatC01_R"])
@@ -59,11 +59,13 @@ move_hit_sounds = {
 &"alice_ultimate": &"alice_stamp"
 }
 moments = {
-&"heavy_hit": &"imported/Shared_welt_heavy_hit",
+&"entrance": &"custom/Alice_Entrance",
+&"light_hit": &"custom/Alice_Hit_Light",
+&"heavy_hit": &"custom/Alice_Hit_Heavy",
 &"stagger_start": &"imported/Shared_welt_stagger_start",
 &"stagger_loop": &"imported/Shared_welt_stagger_loop",
 &"stagger_recover": &"imported/Shared_welt_stagger_recover",
-&"victory": &"imported/Shared_stock_victory"
+&"victory": &"custom/Alice_Victory"
 }
 ultimate_takeover = ExtResource("ult_takeover")
 hurt_sound = &"alice_vo_hurt"
