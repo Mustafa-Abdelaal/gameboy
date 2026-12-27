@@ -123,6 +123,8 @@ extends Resource
 @export var action_area: Rect2
 @export var action_centers: PackedVector2Array
 @export var swap_center: Vector2
+## The one big button of an aimed ultimate, high enough that its cast key clears the key strip.
+@export var aim_center: Vector2
 ## Button widths: plain and picked (bigger), the signature move's, Swap's, and the one aimed-ultimate button.
 @export var action_diameter: float
 @export var action_picked_diameter: float

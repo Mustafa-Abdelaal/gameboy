@@ -96,9 +96,9 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_swap_button.pressed.connect(swap_pressed.emit)
 	_action_row.add_child(_swap_button)
 	_swap_button.owner = self
-	# The aimed ultimate's button takes the heavy button's corner, pulled in so it stays on screen.
+	# The aimed ultimate's button takes the move buttons' corner.
 	_aim_button = ActionButton.new()
-	_aim_button.setup(hud, ActionButton.Glyph.AIM, "", "", hud.action_centers[2] - design)  # tune-ok
+	_aim_button.setup(hud, ActionButton.Glyph.AIM, "", "", hud.aim_center - design)
 	_aim_button.visible = false
 	_aim_button.pressed.connect(aim_pressed.emit)
 	var corner := Control.new()
