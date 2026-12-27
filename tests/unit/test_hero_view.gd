@@ -74,3 +74,66 @@ func test_a_hero_without_a_model_keeps_the_picture() -> void:
 	assert_bool(_view.has_model()).is_false()
 	_view.show_hero(null)
 	assert_object(_view.hero()).is_null()
+
+
+## Team select: the view swaps heroes instead of clearing the stage.
+func _swapping_on(id: StringName) -> void:
+	_view.swaps = true
+	_view.show_hero(_hero(id))
+	await _built(1)
+
+
+func _built(count: int) -> void:
+	for i in 600:
+		if _view.models_built >= count:
+			return
+		await await_idle_frame()
+
+
+func _on_show() -> Array:
+	return _view.find_children("*", "SubViewportContainer", true, false).filter(
+			func(c: Node) -> bool: return not c.is_queued_for_deletion())
+
+
+func test_swapping_keeps_the_old_hero_until_the_next_is_ready() -> void:
+	await _swapping_on(&"mash")
+	assert_int(_view.models_built).is_equal(1)
+	_view.show_hero(_hero(&"mydei"))
+	assert_int(_on_show().size()).is_equal(1)  # Mash still stands there
+	assert_float(_view._standin.modulate.a).is_equal(0.0)  # and no flat picture came
+	await _built(2)
+	assert_array(_shown).contains_exactly(["mash", "mydei"])
+	await await_millis(int(TeamSelectConfig.get_config().swap_time * 1000.0) + 200)
+	assert_int(_on_show().size()).is_equal(1)  # only one model stays in memory
+
+
+func test_swapping_back_to_the_hero_still_on_show_makes_nothing() -> void:
+	await _swapping_on(&"mash")
+	var stage := _view.stage()
+	_view.show_hero(_hero(&"mydei"))
+	_view.show_hero(_hero(&"mash"))
+	assert_object(_view.stage()).is_same(stage)
+	await _rest()
+	assert_int(_view.models_built).is_equal(1)
+
+
+func test_swapping_through_many_heroes_makes_only_the_last() -> void:
+	await _swapping_on(&"mash")
+	for res in Content.registry.all_of(&"CharacterData"):
+		_view.show_hero(res as CharacterData)
+	_view.show_hero(_hero(&"welt"))
+	await _built(2)
+	await _rest()
+	assert_array(_shown).contains_exactly(["mash", "welt"])
+
+
+func test_leaving_while_a_model_is_being_made_is_safe() -> void:
+	await _swapping_on(&"mash")
+	_view.show_hero(_hero(&"mydei"))
+	for i in 600:
+		if _view._making >= 0:
+			break
+		await await_idle_frame()
+	remove_child(_view)
+	assert_int(_view._making).is_equal(-1)
+	add_child(_view)

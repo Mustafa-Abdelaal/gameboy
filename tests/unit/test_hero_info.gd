@@ -68,3 +68,18 @@ func test_details_scroll_by_keys_and_give_the_focus_back() -> void:
 	details.close()
 	assert_object(_info.details()).is_null()
 	assert_object(get_viewport().gui_get_focus_owner()).is_same(_info.details_button())
+
+
+## The panel on team select is 480 wide and 788 high at 1920x1080 (team_select.tscn).
+func test_every_hero_fits_the_panel_on_team_select() -> void:
+	var room := Vector2(480, 788)
+	var info: HeroInfo = auto_free(HeroInfo.new())
+	add_child(info)
+	for res in Content.registry.all_of(&"CharacterData"):
+		var hero := res as CharacterData
+		info.show_hero(hero)
+		info.size = room
+		await await_idle_frame()
+		await await_idle_frame()
+		assert_vector(info.size).override_failure_message(
+				"%s: the info panel needs %s, there is room for %s" % [hero.id, info.size, room]).is_equal(room)
