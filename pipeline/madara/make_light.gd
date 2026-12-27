@@ -22,7 +22,7 @@ const GRIP := [0.7, 0.85, 0.85, 0.85, 0.85]
 const HANDS := [
 	{"from": -130, "to": -115, "by": "chest", "at": Vector3(0.05, -0.16, 0.27), "fingers": Vector3(-0.45, 0.62, 0.64), "palm": Vector3(-0.9, -0.3, -0.3), "curl": [0.1, 0.72, 0.72, 0.72, 0.72]},
 	{"from": -114, "to": -104, "by": "chest", "at": Vector3(0.035, -0.09, 0.25), "fingers": Vector3(-0.08, 1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.1, 0.0, 0.0, 0.95, 0.95]},
-	{"from": -102, "to": -90, "by": "mouth", "tip": Vector3(0.006, 0.03, 0.06), "fingers": Vector3(-0.62, 0.76, -0.12), "palm": Vector3(-0.15, -0.15, -1.0), "curl": [0.6, 0.0, 0.32, 0.5, 0.58]},
+	{"from": -102, "to": -90, "by": "mouth", "tip": Vector3(0.006, 0.07, 0.07), "fingers": Vector3(-0.62, 0.76, -0.12), "palm": Vector3(-0.15, -0.15, -1.0), "curl": [0.6, 0.0, 0.32, 0.5, 0.58]},
 	{"from": -80, "to": -66, "by": "chest", "at": Vector3(0.08, -0.24, 0.2), "fingers": Vector3(-0.6, 0.62, 0.5), "palm": Vector3(-0.7, -0.3, -0.6), "curl": [0.0, 0.05, 0.15, 0.3, 0.35]},
 	{"from": -59, "to": -43, "by": "chest", "at": Vector3(0.27, -0.4, 0.06), "fingers": Vector3(0.1, -0.75, 0.65), "palm": Vector3(-0.95, 0.0, 0.1), "curl": [0.7, 0.9, 0.92, 0.95, 0.95]},
 	# Hands hang low while he shows his smirk (the idle holds one up in front of the mouth); the idle takes over last.
@@ -204,7 +204,7 @@ func _hand(side: float, frame: float) -> void:
 			ours = k
 			continue
 		# from one sign to the next the hands part a little, so each is read by itself
-		var part := sin(k * PI) * (0.06 if i < 3 else 0.0) * side * _size
+		var part := sin(k * PI) * (0.06 if i < 3 else 0.13 if i == 3 else 0.0) * side * _size
 		now.at = (now.at as Vector3).lerp(there.at, k) + Vector3(part, 0.0, 0.0)
 		now.turn = (now.turn as Quaternion).slerp(there.turn, k)
 		var curl := []

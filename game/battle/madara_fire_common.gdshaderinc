@@ -42,7 +42,7 @@ vec4 fire(vec2 m, float depth, vec2 reach, float seed, float cool, float heart, 
 	vec2 small = texture(petals, vec2(polar.x / FAN_SMALL + seed * 5.0, (flow * FAN * 1.3 - polar.y) / FAN_SMALL)).rg - 0.5;
 	// Small tongues only along the border of a lobe, and only away from the foot, where the lobes are small themselves.
 	float border = 1.0 - abs(s.r * 2.0 - 1.0);
-	float edge = s.r - 0.5 + small.x * 0.4 * border * smoothstep(1.0, 1.8, far);
+	float edge = s.r - 0.53 + small.x * 0.4 * border * smoothstep(1.0, 1.8, far);
 	float line = max(fwidth(edge), 0.05);
 	float body = smoothstep(-line, line, edge);
 	// The root, rounded to the grid the picture was drawn on, so every point of a lobe finds the same one.
@@ -71,7 +71,7 @@ vec4 fire(vec2 m, float depth, vec2 reach, float seed, float cool, float heart, 
 	// Two layers: the lobes with soft pale puffs inside, and flat orange between them, a little deeper high up.
 	float puff = (s.g - 0.5) * 0.75 + small.y * 0.35 + soft * 0.35;
 	float gap = 0.37 + soft * 0.2 + (s.g - 0.5) * 0.1 - 0.1 * smoothstep(2.4, 3.4, far) * smoothstep(-0.05, 0.15, -soft);
-	float heat = mix(gap, 0.67 + puff * 0.85 * smoothstep(0.0, 0.3, edge), body);
+	float heat = mix(gap, 0.64 + puff * 0.95 * smoothstep(0.0, 0.3, edge), body);
 	if (heart > 0.0) {
 		heat += 0.35 * (1.0 - smoothstep(heart * 0.2, heart, length(m)));
 	}

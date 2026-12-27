@@ -81,12 +81,17 @@ extends Resource
 @export var light_energy: float = 4.0  # tune-ok
 ## Metres the small flame at his lips lights his face, and how strongly (0 to 1).
 @export var face_glow: float = 0.3  # tune-ok
-@export_range(0.0, 1.0, 0.01) var face_glow_strength: float = 0.6  # tune-ok
+@export_range(0.0, 1.0, 0.01) var face_glow_strength: float = 0.75  # tune-ok
+@export var colour_face: Color = Color(1.12, 0.84, 0.64)  # tune-ok
 ## The shot of the jet from above (the camera's cuts, in seconds): the world goes dark but for the fire. night_light =
 ## the share of the arena's light that is left.
 @export var night_start: float = 0.433  # tune-ok
 @export var night_end: float = 0.7  # tune-ok
 @export_range(0.0, 1.0, 0.01) var night_light: float = 0.12  # tune-ok
+## The share of the fire's own lamps that is left in that shot, so he and the ground don't turn orange all over.
+@export_range(0.0, 1.0, 0.01) var night_fire_light: float = 0.09  # tune-ok
+## How strong the colours are in that shot (1 = as they are): the wall's own strong colours turn the dark ground bright red.
+@export_range(0.0, 2.0, 0.01) var night_saturation: float = 0.95  # tune-ok
 
 
 func validate() -> Array[String]:

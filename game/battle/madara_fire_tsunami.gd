@@ -215,7 +215,9 @@ func _show() -> void:
 	var width := l.wall_width * lerpf(0.06, 1.0, open)  # tune-ok
 	var height := l.wall_height * lerpf(0.1, 1.0, open)  # tune-ok
 	var there := time >= l.open_start and gone < 1.0
-	if time >= l.night_start and time < l.night_end:
+	# The camera may cut a picture before our own clock says so.
+	var night := time >= l.breath_seconds and time < l.night_end and (time >= l.night_start or not _camera_near())
+	if night:
 		_tone(Tone.NIGHT, 0.0)
 	else:
 		_tone(Tone.FIRE if time > l.breath_seconds * 0.7 and gone < 0.4 else Tone.NONE, 0.0 if _toned == Tone.NIGHT else -1.0)  # tune-ok
@@ -251,7 +253,7 @@ func _show() -> void:
 	fm.set_shader_parameter(&"strength", 0.85 * open * burning)  # tune-ok
 	for i in _lights.size():
 		_lights[i].position = Vector3((i * 2 - 1) * minf(width, l.debris_width) * 0.22, _floor_y + 3.0, front - 3.5)  # tune-ok
-		_lights[i].light_energy = l.light_energy * hot
+		_lights[i].light_energy = l.light_energy * hot * (l.night_fire_light if night else 1.0)
 		_lights[i].omni_range = lerpf(l.reach_metres * 0.5, l.debris_width * 0.75, open)  # tune-ok
 	if time >= l.break_start - 0.25 and not _embers.emitting and time < l.break_start + 0.4:  # tune-ok
 		_embers.emitting = true
@@ -280,6 +282,7 @@ func _tone(to: Tone, seconds: float) -> void:
 	look.copy_from(_lighting.base())
 	look.set_tone(_look.tone_white, _look.tone_contrast, _look.tone_saturation, _look.tone_glow_threshold)
 	if to == Tone.NIGHT:
+		look.set_tone(_look.tone_white, _look.tone_contrast, _look.night_saturation, _look.tone_glow_threshold)
 		look.ambient_energy *= _look.night_light
 		look.sky_energy *= _look.night_light
 		look.key_energy *= _look.night_light
@@ -288,12 +291,16 @@ func _tone(to: Tone, seconds: float) -> void:
 	_lighting.blend_to(look, _look.tone_in_seconds if seconds < 0.0 else seconds)
 
 
+## The camera is close to his mouth: the shot of his face.
+func _camera_near() -> bool:
+	var camera := get_viewport().get_camera_3d()
+	return camera != null and camera.global_position.distance_to(global_position) < BREATH_SEEN_FROM
+
+
 ## The small flame, then the burst: it grows by the same factor every moment, so it seems to come at the camera.
 func _show_breath() -> void:
 	var l := _look
-	var camera := get_viewport().get_camera_3d()
-	_breath.visible = time < l.night_start and camera != null \
-			and camera.global_position.distance_to(global_position) < BREATH_SEEN_FROM
+	_breath.visible = time < l.night_start and _camera_near()
 	if not _breath.visible:
 		return
 	var small := clampf(time / l.breath_seconds, 0.0, 1.0)
@@ -428,7 +435,7 @@ func _fire(shader: Shader) -> ShaderMaterial:
 	m.set_shader_parameter(&"petal_roots", PETALS)
 	m.set_shader_parameter(&"puff", PUFF)
 	for key: StringName in [&"colour_core", &"colour_yellow", &"colour_gold", &"colour_orange", &"colour_deep", &"colour_dark",
-			&"colour_smoke", &"colour_smoke_shade"]:
+			&"colour_smoke", &"colour_smoke_shade", &"colour_face"]:
 		m.set_shader_parameter(key, _look.get(key))
 	_mats.append(m)
 	return m
