@@ -1,0 +1,181 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_textured.gdshader" id="tex"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/cloud_noise.png" id="t_cloud_noise"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/moon_violet.png" id="t_moon_violet"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/moon_rim.png" id="t_moon_rim"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 1
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_cloud_noise")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+shader_parameter/color_dark = Color(0.012, 0.004, 0.03, 1)
+shader_parameter/color_mid = Color(0.012, 0.004, 0.03, 1)
+shader_parameter/color_hot = Color(0.012, 0.004, 0.03, 1)
+shader_parameter/opacity = 1.0
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"ball"
+material = SubResource("m0")
+shape = 2
+delay = 0
+life = 1.05
+size_start = 0.36000000000000004
+size_end = 1.8
+grow_power = 3
+fade_in = 0.05
+fade_out = 0.1
+offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 0
+shader_parameter/color_a = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_b = Color(0.22, 0.02, 0.44, 1)
+shader_parameter/intensity = 1.5
+shader_parameter/falloff = 2.0
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"halo"
+material = SubResource("m1")
+shape = 0
+delay = 0
+life = 1.05
+size_start = 2.16
+size_end = 5.4
+grow_power = 2
+fade_in = 0.2
+fade_out = 0.2
+offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 3
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_moon_violet")
+shader_parameter/main_channel = 4
+shader_parameter/gain = 1.6
+shader_parameter/color_dark = Color(0.22, 0.02, 0.44, 1)
+shader_parameter/color_mid = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_hot = Color(0.88, 0.68, 1, 1)
+shader_parameter/hot_at = 0.8
+shader_parameter/intensity = 2.2
+shader_parameter/additive = 0.8
+shader_parameter/face_camera = 1
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/view_push = 0.5
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"emblem"
+material = SubResource("m2")
+shape = 0
+delay = 0
+life = 1.05
+size_start = 1.8
+size_end = 5.4
+grow_power = 3
+fade_in = 0.15
+fade_out = 0.2
+offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 4
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_moon_rim")
+shader_parameter/main_channel = 4
+shader_parameter/gain = 1.5
+shader_parameter/color_dark = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_mid = Color(0.88, 0.68, 1, 1)
+shader_parameter/color_hot = Color(1, 1, 1, 1)
+shader_parameter/intensity = 2.4
+shader_parameter/additive = 1.0
+shader_parameter/face_camera = 1
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/view_push = 0.5
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"emblem_edge"
+material = SubResource("m3")
+shape = 0
+delay = 0
+life = 1.05
+size_start = 1.8
+size_end = 5.4
+grow_power = 3
+fade_in = 0.15
+fade_out = 0.2
+offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m4"]
+render_priority = 7
+shader = ExtResource("sprite")
+shader_parameter/kind = 6
+shader_parameter/color_a = Color(1, 1, 1, 1)
+shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/intensity = 2.6
+shader_parameter/falloff = 2.0
+shader_parameter/width = 0.02
+shader_parameter/streak_angle = 0.0
+shader_parameter/view_push = 0.8
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("layer")
+name = &"light_line"
+material = SubResource("m4")
+shape = 0
+delay = 0.10500000000000001
+life = 0.9450000000000001
+size_start = 9.072000000000001
+size_end = 15.120000000000001
+grow_power = 2
+fade_in = 0.1
+fade_out = 0.5
+offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m5"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 0
+shader_parameter/radius_min = 2.4
+shader_parameter/radius_max = 4.6
+shader_parameter/end_radius = 0.2
+shader_parameter/height_min = -2.2
+shader_parameter/height_max = 2.2
+shader_parameter/turns = 0.7
+shader_parameter/stagger = 0.5
+shader_parameter/size_min = 0.02
+shader_parameter/size_max = 0.06
+shader_parameter/color_a = Color(0.88, 0.68, 1, 1)
+shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/intensity = 2.6
+shader_parameter/stretch = 1.3
+shader_parameter/max_length = 0.8
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("layer")
+name = &"gather"
+material = SubResource("m5")
+shape = 5
+delay = 0
+life = 0.9
+size_start = 1
+size_end = 1
+grow_power = 2
+fade_in = 0.1
+fade_out = 0.2
+count = 50
+seed_value = 8
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5")])

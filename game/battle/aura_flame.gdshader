@@ -9,8 +9,10 @@ uniform float intensity = 1.6;
 uniform float tall = 1.7;
 uniform float speed = 2.5;
 uniform float view_push = 0.12;
+uniform float near_fade = 0.0;  // metres from the camera inside which a puff thins out to nothing
 
 varying float seed;
+varying float near;
 
 void vertex() {
 	vec3 centre = MODELVIEW_MATRIX[3].xyz;
@@ -20,6 +22,7 @@ void vertex() {
 	VERTEX = centre + side * VERTEX.x * size + up * VERTEX.y * size * tall;
 	VERTEX -= normalize(VERTEX) * view_push;
 	NORMAL = vec3(0.0, 0.0, 1.0);
+	near = near_fade > 0.0 ? smoothstep(near_fade * 0.5, near_fade, length(centre)) : 1.0;
 	seed = float(INSTANCE_ID) * 0.37;
 }
 
@@ -31,5 +34,5 @@ void fragment() {
 	float body = 1.0 - smoothstep(0.1, 1.0, abs(x + (n - 0.5) * h * 1.3) / width);
 	float a = body * smoothstep(0.0, 0.35, h) * (1.0 - smoothstep(0.45, 1.0, h + (0.5 - n) * 0.5));
 	ALBEDO = COLOR.rgb * intensity;
-	ALPHA = clamp(a * COLOR.a, 0.0, 1.0);
+	ALPHA = clamp(a * COLOR.a * near, 0.0, 1.0);
 }

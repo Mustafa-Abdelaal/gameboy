@@ -1,193 +1,393 @@
-[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
 
-[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
-[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_textured.gdshader" id="tex"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/brush_trail.png" id="t_brush_trail"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/cloud_noise.png" id="t_cloud_noise"]
+[ext_resource type="Mesh" path="res://assets/effects/flame_reaver/ring_thin.obj" id="o_ring_thin"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/rim_line.png" id="t_rim_line"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/ink_trail.png" id="t_ink_trail"]
+[ext_resource type="Mesh" path="res://assets/effects/flame_reaver/disc_open.obj" id="o_disc_open"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_chunks.gdshader" id="chunks"]
+[ext_resource type="Mesh" path="res://assets/effects/flame_reaver/flake.obj" id="o_flake"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
 
-[sub_resource type="Gradient" id="g_glow"]
-offsets = PackedFloat32Array(0, 0.35, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 6
+shader = ExtResource("sprite")
+shader_parameter/kind = 0
+shader_parameter/color_a = Color(1, 1, 1, 1)
+shader_parameter/color_b = Color(0.88, 0.68, 1, 1)
+shader_parameter/intensity = 2.1
+shader_parameter/falloff = 2.2
+shader_parameter/view_push = 0.6
 
-[sub_resource type="GradientTexture2D" id="glow"]
-gradient = SubResource("g_glow")
-width = 128
-height = 128
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
-
-[sub_resource type="Resource" id="d0"]
+[sub_resource type="Resource" id="l0"]
 script = ExtResource("layer")
-name = &"pillar"
-shape = 6
-color = Color(1, 0.45, 0.12, 0.8)
-end_color = Color(0.45, 0.05, 0.3, 0.8)
-brightness = 1.8
-size_start = 1.8
-size_end = 0.3
-column_height = 6.0
-column_fade_from = 0.35
-life = 1.5
-peak = 0.15
-hold_until = 0.5
-ring_edge_soft = 0.6
-
-[sub_resource type="Resource" id="d1"]
-script = ExtResource("layer")
-name = &"floor_in"
-shape = 4
-size_start = 5.5
-size_end = 0.8
-life = 1.0
-delay = 0.0
-ring_sides = 5
-ring_band_width = 0.1
-ring_edge_soft = 0.04
-ring_noise_amount = 0.35
-brightness = 2.2
-spin_degrees_per_second = -90.0
-offset = Vector3(0, 0.05, 0)
-offset_in_view = false
-billboard = false
-peak = 0.08
-hold_until = 0.35
-grow_power = 3.0
-rotation_degrees = Vector3(-90, 0, 0)
-color = Color(1, 0.6, 0.2, 1)
-end_color = Color(0.6, 0.08, 0.2, 1)
-
-[sub_resource type="Resource" id="d2"]
-script = ExtResource("layer")
-name = &"flare"
+name = &"core"
+material = SubResource("m0")
 shape = 0
-texture = SubResource("glow")
-size_start = 1.5
-size_end = 3.6
-life = 0.5
-delay = 0.0
-peak = 0.1
-brightness = 1.4
-offset = Vector3(0, 1.4, 0.8)
-offset_in_view = true
-color = Color(1, 0.4, 0.1, 1)
+delay = 0
+life = 0.6
+size_start = 0.7040000000000001
+size_end = 1.848
+grow_power = 4
+fade_in = 0
+fade_out = 0.6
+offset = Vector3(0, 2.2, 0)
 
-[sub_resource type="Resource" id="d3"]
-script = ExtResource("layer")
-name = &"embers"
-shape = 3
-texture = SubResource("glow")
-spark_count = 60
-spark_speed = 2.6
-spark_size = 0.13
-life = 1.8
-delay = 0.0
-brightness = 2.4
-spark_gravity = -1.6
-offset = Vector3(0, 1.1, 0.5)
-offset_in_view = true
-spark_emit_radius = 0.8
-spark_explosiveness = 0.35
-spark_spread_degrees = 180.0
-color = Color(1, 0.55, 0.15, 1)
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 5
+shader = ExtResource("sprite")
+shader_parameter/kind = 0
+shader_parameter/color_a = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_b = Color(0.22, 0.02, 0.44, 1)
+shader_parameter/intensity = 0.9
+shader_parameter/falloff = 2.6
+shader_parameter/view_push = 0.48
 
-[sub_resource type="Resource" id="d4"]
+[sub_resource type="Resource" id="l1"]
 script = ExtResource("layer")
-name = &"ash"
-shape = 7
-spark_count = 24
-spark_speed = 4.0
-spark_size = 0.09
-shard_length = 0.22
-life = 1.1
+name = &"halo"
+material = SubResource("m1")
+shape = 0
+delay = 0
+life = 0.78
+size_start = 1.7600000000000002
+size_end = 4.18
+grow_power = 4
+fade_in = 0
+fade_out = 0.7
+offset = Vector3(0, 2.2, 0)
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 7
+shader = ExtResource("sprite")
+shader_parameter/kind = 6
+shader_parameter/color_a = Color(1, 1, 1, 1)
+shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/intensity = 2.4
+shader_parameter/falloff = 2.0
+shader_parameter/width = 0.02
+shader_parameter/streak_angle = 0.0
+shader_parameter/view_push = 0.8
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"light_line"
+material = SubResource("m2")
+shape = 0
+delay = 0
+life = 0.6
+size_start = 3.5640000000000005
+size_end = 5.940000000000001
+grow_power = 2
+fade_in = 0.1
+fade_out = 0.5
+offset = Vector3(0, 2.2, 0)
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 7
+shader = ExtResource("sprite")
+shader_parameter/kind = 6
+shader_parameter/color_a = Color(1, 1, 1, 1)
+shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/intensity = 1.8
+shader_parameter/falloff = 2.0
+shader_parameter/width = 0.02
+shader_parameter/streak_angle = 82.0
+shader_parameter/view_push = 0.8
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"light_line"
+material = SubResource("m3")
+shape = 0
+delay = 0
+life = 0.51
+size_start = 2.244
+size_end = 3.74
+grow_power = 2
+fade_in = 0.1
+fade_out = 0.5
+offset = Vector3(0, 2.2, 0)
+
+[sub_resource type="ShaderMaterial" id="m4"]
+render_priority = 7
+shader = ExtResource("sprite")
+shader_parameter/kind = 6
+shader_parameter/color_a = Color(1, 1, 1, 1)
+shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/intensity = 1.5
+shader_parameter/falloff = 2.0
+shader_parameter/width = 0.02
+shader_parameter/streak_angle = 38.0
+shader_parameter/view_push = 0.8
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("layer")
+name = &"light_line"
+material = SubResource("m4")
+shape = 0
+delay = 0
+life = 0.42
+size_start = 1.584
+size_end = 2.64
+grow_power = 2
+fade_in = 0.1
+fade_out = 0.5
+offset = Vector3(0, 2.2, 0)
+
+[sub_resource type="ShaderMaterial" id="m5"]
+render_priority = 1
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_brush_trail")
+shader_parameter/main_channel = 4
+shader_parameter/main_st = Vector4(3, 1, 0.0, 0)
+shader_parameter/color_dark = Color(0.012, 0.004, 0.03, 1)
+shader_parameter/color_mid = Color(0.05, 0.04, 0.08, 1)
+shader_parameter/color_hot = Color(0.16, 0.15, 0.2, 1)
+shader_parameter/hot_at = 0.9
+shader_parameter/opacity = 0.9
+shader_parameter/additive = 0.0
+shader_parameter/dissolve_to = 1.0
+shader_parameter/dissolve_start = 0.3
+shader_parameter/noise_st = Vector4(4, 1, 0.0, 0)
+shader_parameter/sweep_share = 0.3
+shader_parameter/tail_start = 0.5
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("layer")
+name = &"ring_body"
+material = SubResource("m5")
+shape = 10
+delay = 0.1
+life = 1.2
+size_start = 2.04
+size_end = 3.4
+grow_power = 4
+fade_in = 0.04
+fade_out = 0.4
+offset = Vector3(0, 2.0, 0)
+rotation_degrees = Vector3(70, 20, 0)
+spin_degrees_per_second = 80
+mesh = ExtResource("o_ring_thin")
+
+[sub_resource type="ShaderMaterial" id="m6"]
+render_priority = 3
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_rim_line")
+shader_parameter/main_channel = 0
+shader_parameter/color_dark = Color(0, 0, 0, 1)
+shader_parameter/color_mid = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_hot = Color(1, 1, 1, 1)
+shader_parameter/additive = 1.0
+shader_parameter/intensity = 1.4
+shader_parameter/rim_width = 0.09
+shader_parameter/rim_at = 0.96
+shader_parameter/rim_intensity = 2.4
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/sweep_share = 0.3
+shader_parameter/tail_start = 0.45
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("layer")
+name = &"ring_edge"
+material = SubResource("m6")
+shape = 10
+delay = 0.1
+life = 1.08
+size_start = 2.057
+size_end = 3.4169999999999994
+grow_power = 4
+fade_in = 0.04
+fade_out = 0.4
+offset = Vector3(0, 2.0, 0)
+rotation_degrees = Vector3(70, 20, 0)
+spin_degrees_per_second = 80
+mesh = ExtResource("o_ring_thin")
+
+[sub_resource type="ShaderMaterial" id="m7"]
+render_priority = 1
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_brush_trail")
+shader_parameter/main_channel = 4
+shader_parameter/main_st = Vector4(3, 1, 0.3, 0)
+shader_parameter/color_dark = Color(0.012, 0.004, 0.03, 1)
+shader_parameter/color_mid = Color(0.05, 0.04, 0.08, 1)
+shader_parameter/color_hot = Color(0.16, 0.15, 0.2, 1)
+shader_parameter/hot_at = 0.9
+shader_parameter/opacity = 0.9
+shader_parameter/additive = 0.0
+shader_parameter/dissolve_to = 1.0
+shader_parameter/dissolve_start = 0.3
+shader_parameter/noise_st = Vector4(4, 1, 0.2, 0)
+shader_parameter/sweep_share = 0.3
+shader_parameter/tail_start = 0.5
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("layer")
+name = &"ring_body"
+material = SubResource("m7")
+shape = 10
 delay = 0.2
-brightness = 1.6
-spark_gravity = 5.0
-offset = Vector3(0, 1.4, 0.8)
-offset_in_view = true
-spark_spread_degrees = 180.0
-color = Color(0.55, 0.1, 0.3, 1)
+life = 1.2
+size_start = 1.7999999999999998
+size_end = 3.0
+grow_power = 4
+fade_in = 0.04
+fade_out = 0.4
+offset = Vector3(0, 2.0, 0)
+rotation_degrees = Vector3(-55, -30, 20)
+spin_degrees_per_second = 80
+mesh = ExtResource("o_ring_thin")
 
-[sub_resource type="Resource" id="d5"]
-script = ExtResource("layer")
-name = &"last_core"
-shape = 0
-texture = SubResource("glow")
-size_start = 0.6
-size_end = 3.2
-life = 0.45
-delay = 1.5
-peak = 0.1
-brightness = 2.4
-offset = Vector3(0, 1.4, 0.8)
-offset_in_view = true
-color = Color(1, 0.9, 0.65, 1)
+[sub_resource type="ShaderMaterial" id="m8"]
+render_priority = 3
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_rim_line")
+shader_parameter/main_channel = 0
+shader_parameter/color_dark = Color(0, 0, 0, 1)
+shader_parameter/color_mid = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_hot = Color(1, 1, 1, 1)
+shader_parameter/additive = 1.0
+shader_parameter/intensity = 1.4
+shader_parameter/rim_width = 0.09
+shader_parameter/rim_at = 0.96
+shader_parameter/rim_intensity = 2.4
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/sweep_share = 0.3
+shader_parameter/tail_start = 0.45
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
 
-[sub_resource type="Resource" id="d6"]
+[sub_resource type="Resource" id="l8"]
 script = ExtResource("layer")
-name = &"last_ring"
+name = &"ring_edge"
+material = SubResource("m8")
+shape = 10
+delay = 0.2
+life = 1.08
+size_start = 1.815
+size_end = 3.0149999999999997
+grow_power = 4
+fade_in = 0.04
+fade_out = 0.4
+offset = Vector3(0, 2.0, 0)
+rotation_degrees = Vector3(-55, -30, 20)
+spin_degrees_per_second = 80
+mesh = ExtResource("o_ring_thin")
+
+[sub_resource type="ShaderMaterial" id="m9"]
+render_priority = -1
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_ink_trail")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 3
+shader_parameter/main_st = Vector4(2, 1, 0, 0)
+shader_parameter/color_dark = Color(0.012, 0.004, 0.03, 1)
+shader_parameter/color_mid = Color(0.012, 0.004, 0.03, 1)
+shader_parameter/color_hot = Color(0.05, 0.035, 0.09, 1)
+shader_parameter/opacity = 0.55
+shader_parameter/additive = 0.0
+shader_parameter/dissolve_from = 0.35
+shader_parameter/dissolve_to = 1.0
+shader_parameter/dissolve_start = 0.1
+shader_parameter/noise_st = Vector4(3, 1.4, 0, 0)
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("layer")
+name = &"smoke"
+material = SubResource("m9")
+shape = 10
+delay = 0.5
+life = 2.2
+size_start = 2.8499999999999996
+size_end = 3.4499999999999997
+grow_power = 2
+fade_in = 0.2
+fade_out = 0.4
+offset = Vector3(0, 1.2, 0)
+rotation_degrees = Vector3(6, 0, 4)
+travel = Vector3(0, 1.6, 0)
+spin_degrees_per_second = 14
+mesh = ExtResource("o_disc_open")
+
+[sub_resource type="ShaderMaterial" id="m10"]
+render_priority = 0
+shader = ExtResource("chunks")
+shader_parameter/motion = 2
+shader_parameter/radius_min = 0.66
+shader_parameter/radius_max = 1.54
+shader_parameter/burst_speed = 5
+shader_parameter/burst_drag = 3.2
+shader_parameter/fall = 1.2
+shader_parameter/upward_bias = 0.8
+shader_parameter/stagger = 0.12
+shader_parameter/size_min = 0.05
+shader_parameter/size_max = 0.3
+shader_parameter/color_dark = Color(0.006, 0.003, 0.015, 1)
+shader_parameter/color_lit = Color(0.05, 0.03, 0.1, 1)
+shader_parameter/color_edge = Color(0.3, 0.15, 0.6, 1)
+shader_parameter/edge_intensity = 0.6
+shader_parameter/tumble = 5.0
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("layer")
+name = &"flakes"
+material = SubResource("m10")
 shape = 4
-size_start = 0.5
-size_end = 6.5
-life = 0.7
-delay = 1.5
-ring_sides = 5
-ring_band_width = 0.09
-ring_edge_soft = 0.04
-ring_noise_amount = 0.35
-brightness = 2.4
-spin_degrees_per_second = 80.0
-offset = Vector3(0, 1.4, 0.8)
-offset_in_view = true
-billboard = true
-peak = 0.08
-hold_until = 0.35
-grow_power = 3.0
-color = Color(1, 0.8, 0.45, 1)
-end_color = Color(0.65, 0.1, 0.35, 1)
+delay = 0
+life = 2.6
+size_start = 1
+size_end = 1
+grow_power = 2
+fade_in = 0
+fade_out = 0.25
+offset = Vector3(0, 2.0, 0)
+count = 110
+seed_value = 5
+mesh = ExtResource("o_flake")
 
-[sub_resource type="Resource" id="d7"]
-script = ExtResource("layer")
-name = &"floor_out"
-shape = 4
-size_start = 0.6
-size_end = 7.0
-life = 0.9
-delay = 1.55
-ring_sides = 0
-ring_band_width = 0.12
-ring_edge_soft = 0.04
-ring_noise_amount = 0.4
-brightness = 1.8
-spin_degrees_per_second = 0.0
-offset = Vector3(0, 0.05, 0)
-offset_in_view = false
-billboard = false
-peak = 0.08
-hold_until = 0.35
-grow_power = 3.0
-rotation_degrees = Vector3(-90, 0, 0)
-color = Color(1, 0.5, 0.15, 1)
-end_color = Color(0.4, 0.05, 0.25, 1)
+[sub_resource type="ShaderMaterial" id="m11"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 2
+shader_parameter/radius_min = 0.5
+shader_parameter/radius_max = 1.5
+shader_parameter/burst_speed = 6
+shader_parameter/burst_drag = 3.0
+shader_parameter/fall = 0.5
+shader_parameter/upward_bias = 0.8
+shader_parameter/stagger = 0.1
+shader_parameter/size_min = 0.02
+shader_parameter/size_max = 0.07
+shader_parameter/color_a = Color(0.95, 0.9, 1, 1)
+shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/intensity = 3.5
+shader_parameter/stretch = 1.3
+shader_parameter/max_length = 0.9
 
-[sub_resource type="Resource" id="d8"]
+[sub_resource type="Resource" id="l11"]
 script = ExtResource("layer")
-name = &"last_embers"
-shape = 3
-texture = SubResource("glow")
-spark_count = 44
-spark_speed = 4.5
-spark_size = 0.16
-life = 1.3
-delay = 1.5
-brightness = 2.4
-spark_gravity = -1.2
-offset = Vector3(0, 1.4, 0.8)
-offset_in_view = true
-spark_emit_radius = 0.4
-spark_explosiveness = 1.0
-spark_spread_degrees = 180.0
-color = Color(1, 0.7, 0.3, 1)
+name = &"sparks"
+material = SubResource("m11")
+shape = 5
+delay = 0
+life = 1.8
+size_start = 1
+size_end = 1
+grow_power = 2
+fade_in = 0
+fade_out = 0.4
+offset = Vector3(0, 2.0, 0)
+count = 70
+seed_value = 9
 
 [resource]
 script = ExtResource("look")
-id = &"fr_death"
-layers = Array[ExtResource("layer")]([SubResource("d0"), SubResource("d1"), SubResource("d2"), SubResource("d3"), SubResource("d4"), SubResource("d5"), SubResource("d6"), SubResource("d7"), SubResource("d8")])
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11")])

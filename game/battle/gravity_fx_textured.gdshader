@@ -49,6 +49,7 @@ uniform float roll_speed = 0.0;
 uniform float squash = 1.0;  // a camera-facing sheet's width for each metre of height
 uniform bool quarter = false;  // the picture lies on its side: turn it a quarter
 uniform float view_push = 0.0;
+uniform bool from_centre = false;  // a round sheet whose V runs round it: U then runs round, V from the middle out
 
 void vertex() {
 	if (face_camera > 0) {
@@ -62,8 +63,9 @@ void vertex() {
 		float turned = roll + roll_speed * fx_age;
 		float c = cos(turned);
 		float s = sin(turned);
-		vec2 p = vec2(VERTEX.x * c - VERTEX.y * s, VERTEX.x * s + VERTEX.y * c);
-		vec3 world = centre + across * p.x * squash * length(MODEL_MATRIX[0].xyz) + up * p.y * length(MODEL_MATRIX[1].xyz);
+		float wide = VERTEX.x * squash;
+		vec2 p = vec2(wide * c - VERTEX.y * s, wide * s + VERTEX.y * c);
+		vec3 world = centre + across * p.x * length(MODEL_MATRIX[0].xyz) + up * p.y * length(MODEL_MATRIX[1].xyz);
 		VERTEX = (inverse(MODEL_MATRIX) * vec4(world, 1.0)).xyz;
 	}
 	if (view_push != 0.0) {
@@ -74,7 +76,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 uv = vec2(UV.x, 1.0 - UV.y);  // V up
+	vec2 uv = from_centre ? vec2(UV.y, 1.0 - UV.x) : vec2(UV.x, 1.0 - UV.y);  // V up
 	if (taper > 0.0) {
 		float half_width = mix(1.0, 1.0 - taper, uv.y);
 		uv.x = (uv.x - 0.5) / max(half_width, 0.001) + 0.5;
