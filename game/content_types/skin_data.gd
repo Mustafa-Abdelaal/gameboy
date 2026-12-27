@@ -41,6 +41,12 @@ extends Resource
 @export var phase_emit: Array[float] = []
 ## Alpha above 0: a charged move warns with a floor ring and an edge glow of this color, not the red ball.
 @export var telegraph_rim: Color = Color(0, 0, 0, 0)
+## A soft light drawn behind the model (alpha = strength, clear = none): size and height of its
+## middle above the feet in metres, and how far behind the model it sits.
+@export var back_glow := Color.TRANSPARENT
+@export var back_glow_size := Vector2.ZERO
+@export var back_glow_height := 0.0
+@export var back_glow_depth := 0.0
 ## Metres a boss stands nearer the other side than its battle slot, so a big one reads large on screen.
 @export var stand_forward: float = 0.0  # tune-ok
 ## Optional weapon held in the right hand (a scene with a Marker3D named Muzzle).

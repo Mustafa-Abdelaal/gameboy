@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1")
 id = &"flame_reaver_windup"
-color = Color(1, 0.45, 0.22, 0.6)
+color = Color(1, 0.26, 0.32, 0.6)
 flash_size = 0.0
 ring_radius = 2.4

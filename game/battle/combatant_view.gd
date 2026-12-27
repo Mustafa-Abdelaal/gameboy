@@ -7,6 +7,8 @@ extends Node3D
 
 signal clicked(view: CombatantView)
 
+const BACK_GLOW := preload("res://game/battle/back_glow.gd")
+
 var key: String
 var home_position: Vector3
 
@@ -223,6 +225,7 @@ func _setup_model(model: Node3D) -> void:
 		_aura.name = "Aura"
 		_body.add_child(_aura)
 		_aura.setup(_skin.aura, _skeleton)
+	_add_back_glow()
 	# Meshes the skin's toon preset covers get the toon shader (no overlay, own flash); the rest keep the overlay.
 	_toon_meshes.clear()
 	if _skin != null and _skin.toon_preset != null:
@@ -2126,9 +2129,14 @@ func set_phase_look(index: int) -> void:
 	var boost := _skin.phase_emit[mini(index, _skin.phase_emit.size() - 1)] if not _skin.phase_emit.is_empty() else 1.0
 	for mesh in _toon_meshes:
 		mesh.set_instance_shader_parameter("glow_boost", boost)
-	if _aura != null:
-		_aura.set_boost(boost)
 	_set_floor_mark(_skin.phase_floor[mini(index, _skin.phase_floor.size() - 1)] if not _skin.phase_floor.is_empty() else Color.TRANSPARENT)
+
+
+## The soft light behind a skin that must read dark against it (see SkinData.back_glow).
+func _add_back_glow() -> void:
+	if _skin == null or _skin.back_glow.a <= 0.0:
+		return
+	_body.add_child(BACK_GLOW.create(_skin.back_glow, _skin.back_glow_size, _skin.back_glow_height, _skin.back_glow_depth))
 
 
 ## The charge warning's edge glow: 0 = the phase's own edge, 1 = the warning color.

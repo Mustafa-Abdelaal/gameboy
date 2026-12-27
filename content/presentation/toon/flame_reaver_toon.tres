@@ -88,6 +88,6 @@ head_bone = &"Head"
 head_forward_axis = Vector3(0, 0, 1)
 head_right_axis = Vector3(-1, 0, 0)
 outline_enabled = true
-ambient_strength = 2.2
+ambient_strength = 1.3
 edge_glow_width = 0.22
 surfaces = Array[ExtResource("s_surface")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3")])
