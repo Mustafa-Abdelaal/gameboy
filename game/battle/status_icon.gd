@@ -59,7 +59,7 @@ func _draw_arrow(up: bool) -> void:
 ## `corner` is 0 or 1 on each axis (0.5 the middle).
 func _write(text: String, corner: Vector2) -> void:
 	var font := _icons.font
-	var font_size := _config.hud.min_font_size
+	var font_size := HudKit.drawn_size(_config.hud, _config.hud.min_font_size)
 	var box := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
 	var digit := font_size * _icons.digit_height_share
 	# The baseline: a bottom number stands on the edge, the "+2" sits in the middle.
