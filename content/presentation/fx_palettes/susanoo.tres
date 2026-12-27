@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SceneFxPalette" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_palette.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fx_susanoo"
+colors = {
+&"core": Color(2.8, 5.2, 6.8, 1),
+&"body": Color(0.05, 0.55, 2.6, 1),
+&"deep": Color(0.015, 0.05, 0.75, 1),
+&"smoke": Color(0.3, 0.31, 0.36, 1),
+&"rock": Color(0.01, 0.0105, 0.0145, 1)
+}

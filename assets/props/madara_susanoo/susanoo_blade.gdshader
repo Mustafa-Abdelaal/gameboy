@@ -3,7 +3,7 @@ shader_type spatial;
 // flat sheet that turns its width to the camera.
 // The whole shape is worked out here. The fist is at zero, +Y runs to the tip, the tip bends to +Z, so the sharp
 // edge is the outer side, -Z.
-// COLOR.r = across the sheet, COLOR.g = along it. COLOR.b = 1: the round burst at the fist, COLOR.rg = its corner.
+// COLOR.r = across the sheet, COLOR.g = along it. COLOR.b = 1: the soft flame round the fist, COLOR.rg = its corner.
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, ambient_light_disabled, blend_mix;
 #include "susanoo_common.gdshaderinc"
 
@@ -26,7 +26,9 @@ uniform float back_torn = 0.12;
 uniform float edge_torn = 0.0;
 uniform vec3 heart_color = vec3(1.5, 3.4, 4.2);
 uniform float glow_reach = 1.7;
-uniform float burst_size = 1.7;
+uniform float burst_size = 0.95;
+// how much further the fist's flame reaches along the blade than to the sides
+uniform float burst_long = 1.7;
 // the burst is drawn as if it were this much nearer, so it covers the fist
 uniform float burst_pull = 1.3;
 
@@ -48,9 +50,11 @@ void vertex() {
 	outer = 1.0;
 	float room = max(edge_width, back_width) + glow_reach;
 	if (COLOR.b > 0.5) {
-		at = (COLOR.rg * 2.0 - 1.0) * (burst_size + glow_reach * 0.6);
+		at = (COLOR.rg * 2.0 - 1.0) * (burst_size * burst_long + glow_reach * 0.6);
+		vec2 ahead = (mat3(MODELVIEW_MATRIX) * vec3(0.0, 1.0, 0.0)).xy;
+		ahead = length(ahead) > 0.01 ? normalize(ahead) : vec2(0.0, 1.0);
 		vec3 centre = (MODELVIEW_MATRIX * vec4(middle(0.5), 1.0)).xyz;
-		centre.xy += at * min(1.0, grown * 5.0);
+		centre.xy += (vec2(ahead.y, -ahead.x) * at.x + ahead * at.y) * min(1.0, grown * 5.0);
 		POSITION = PROJECTION_MATRIX * vec4(centre, 1.0);
 		vec4 near = PROJECTION_MATRIX * vec4(centre * (1.0 - burst_pull / length(centre)), 1.0);
 		POSITION.z = near.z / near.w * POSITION.w;
@@ -87,11 +91,12 @@ void fragment() {
 	float inside;  // metres from the ragged edge, above 0 in the flame
 	float beyond = 0.0;  // metres past either end
 	if (COLOR.b > 0.5) {
-		float far = length(at);
-		vec2 way = at / max(far, 0.001);
-		vec3 p = vec3(way * 2.6, far * 0.9 - TIME * 2.2);
-		float lick = noise3(p) * 0.62 + noise3(p * vec3(2.6, 2.6, 1.7) + 4.0) * 0.38;
-		inside = burst_size * (0.34 + 0.95 * lick * lick) - far;
+		// round behind the fist, drawn out along the blade; the fire runs that way too
+		float far = length(vec2(at.x, at.y > 0.0 ? at.y / burst_long : at.y));
+		float lick = noise3(vec3(at.x * 1.7, at.y * 1.0 - TIME * 3.4, birth * 40.0)) * 0.65
+				+ noise3(vec3(at.x * 3.8, at.y * 2.0 - TIME * 5.2, 8.0)) * 0.35;
+		float flicker = 0.90 + 0.20 * noise3(vec3(TIME * 9.0, birth * 60.0, 2.0));
+		inside = burst_size * flicker * (0.66 + 1.1 * (lick - 0.5) * smoothstep(-0.4, 0.8, at.y)) - far;
 	} else {
 		float torn = noise3(vec3(at.x * 2.4, at.y * 0.75 - TIME * 3.0, birth * 40.0)) * 0.6
 				+ noise3(vec3(at.x * 5.5, at.y * 1.7 - TIME * 4.5, 3.0)) * 0.4;
@@ -107,10 +112,16 @@ void fragment() {
 	float deep = smoothstep(0.01, 0.10, inside);
 	float mottle = cloud(vec3(at.x * 1.6, at.y * 0.6 - TIME * 2.0, 1.0));
 	vec3 hot = mix(blade_color, pale_color, deep);
-	hot = mix(hot, heart_color, smoothstep(0.08, 0.30, inside) * mix(0.72, 1.0, smoothstep(0.25, 0.55, mottle)));
+	if (COLOR.b > 0.5) {  // no hard rim: it swells from blue to a pale heart
+		flame = smoothstep(0.0, 0.30, inside);
+		hot = mix(blade_color, pale_color, smoothstep(0.10, 0.40, inside));
+		hot = mix(hot, heart_color, smoothstep(0.26, 0.58, inside));
+	} else {
+		hot = mix(hot, heart_color, smoothstep(0.08, 0.30, inside) * mix(0.72, 1.0, smoothstep(0.25, 0.55, mottle)));
+	}
 	// the sheet ends in nothing on every side
 	float room = max(edge_width, back_width) + glow_reach;
-	float rim = COLOR.b > 0.5 ? smoothstep(burst_size + glow_reach * 0.6, burst_size, length(at))
+	float rim = COLOR.b > 0.5 ? smoothstep(burst_size * burst_long + glow_reach * 0.6, burst_size * burst_long, length(at))
 			: smoothstep(room, room - 0.5, abs(at.x)) * smoothstep(glow_reach, glow_reach - 0.5, beyond);
 	ALBEDO = mix(glow_color, hot, flame);
 	ALPHA = max(glow, flame) * rim * smoothstep(0.0, 0.06, left);

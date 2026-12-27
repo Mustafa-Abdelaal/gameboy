@@ -33,6 +33,8 @@ func _init() -> void:
 				continue
 			var anim := lib.get_animation(clip)
 			var base := ""
+			if _moves_fingers(anim):
+				continue
 			for t in anim.get_track_count():
 				var p := anim.track_get_path(t)
 				if p.get_subname_count() > 0:
@@ -61,3 +63,11 @@ func _init() -> void:
 	print("grip_fingers: %d clips, save %d" % [clips, code])
 	model.free()
 	quit(0 if code == OK and clips > 0 else 1)
+
+
+## A clip that moves the right index finger by itself (make_light.gd: hand signs) keeps its own fingers.
+static func _moves_fingers(anim: Animation) -> bool:
+	for t in anim.get_track_count():
+		if String(anim.track_get_path(t)).ends_with(":RightIndexProximal"):
+			return anim.track_get_key_count(t) > 1 and not anim.track_get_key_value(t, 0).is_equal_approx(anim.track_get_key_value(t, anim.track_get_key_count(t) / 3))
+	return false

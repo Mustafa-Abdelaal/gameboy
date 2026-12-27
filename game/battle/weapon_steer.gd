@@ -132,7 +132,9 @@ func _pose(sk: Skeleton3D) -> void:
 		_weapon.transform = _hangs
 		return
 	at.grip.y += maxf(_floor(sk) - _lowest(sk, at), 0.0) * steered
-	_hold_grip(sk, at, steered, stands)
+	var loose := lerpf(1.0 if here != null and here.let_go else 0.0, 1.0 if there != null and there.let_go else 0.0, k) * steered
+	if loose < 1.0:
+		_hold_loosely(sk, at, steered, stands, loose)
 	var pose := Transform3D(Basis(at.turn), Vector3.ZERO)
 	pose.origin = at.grip - pose.basis * _holds.grip
 	var drawn := sk.get_bone_global_pose(_arms[0].hand)
@@ -195,6 +197,18 @@ func _lowest(_sk: Skeleton3D, at: Spot) -> float:
 
 
 # --- The arms --------------------------------------------------------------------
+
+## The right arm goes to the grip, and back to the clip's own arm as far as it lets go (`loose`, 0 to 1).
+## The weapon stays where the hold asks, also when that is further away than the arm reaches.
+func _hold_loosely(sk: Skeleton3D, at: Spot, weight: float, stands: float, loose: float) -> void:
+	var bones: Array[int] = [_arms[0].upper, _arms[0].lower, _arms[0].hand]
+	var clip := bones.map(func(bone: int) -> Quaternion: return sk.get_bone_pose_rotation(bone))
+	var asked := at.grip
+	_hold_grip(sk, at, weight, stands)
+	at.grip = at.grip.lerp(asked, loose)
+	if loose > 0.0:
+		for i in bones.size():
+			sk.set_bone_pose_rotation(bones[i], sk.get_bone_pose_rotation(bones[i]).slerp(clip[i], loose))
 
 ## Bends the right arm so that the fist is on the grip. A grip out of reach comes nearer, and the weapon with it; one
 ## that `stands` (0 to 1) on the floor slides over the floor instead of being lifted.

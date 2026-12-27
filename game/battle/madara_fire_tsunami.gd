@@ -20,7 +20,7 @@ const SILHOUETTE_SHADER := preload("res://game/battle/madara_fire_silhouette.gds
 ## the darker fire behind it is (0 or 1), how far its lower half rolls out]. The first is the low rolling front. Art.
 const SHEETS := [[-0.8, 0.8, 0.45, 0.0, 2.2], [1.2, 1.0, 1.0, 0.0, 1.2], [3.6, 1.06, 1.35, 1.0, 0.4]]  # tune-ok
 ## A sheet is this much larger than the fire on it, for the points of the outer petals.
-const SHEET_ROOM := Vector2(2.4, 2.6)  # tune-ok
+const SHEET_ROOM := Vector2(1.6, 1.6)  # tune-ok
 ## The smoke bank: metres behind the wall's front, width share, height share.
 const BANK := Vector3(3.0, 1.2, 1.7)  # tune-ok
 const ROCK_COLOUR := Color(0.09, 0.045, 0.035)  # tune-ok

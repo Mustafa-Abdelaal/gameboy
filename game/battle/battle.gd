@@ -2463,8 +2463,12 @@ func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, 
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_color_override("font_outline_color", config.number_outline_color)
 	label.add_theme_constant_override("outline_size", config.number_outline_size if outline < 0 else outline)
-	_number_layer.add_child(label)
-	var point := _camera.unproject_position(views[unit.key].number_anchor())
+	var anchor: Vector3 = views[unit.key].number_anchor()
+	var point := _camera.unproject_position(anchor)
+	if _director.numbers_follow():
+		_number_layer.add_child(FollowingNumber.new(label, _camera, anchor))
+	else:
+		_number_layer.add_child(label)
 	var start := point - label.get_combined_minimum_size() / 2.0  # tune-ok
 	label.position = start
 	fx.animate_number(label, start, pop, config.number_rise, config.number_float_time, drift)

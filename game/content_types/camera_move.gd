@@ -20,6 +20,9 @@ const MARKS: Array[StringName] = [&"there", &"release", &"hit", &"home"]
 ## On: the name tags and health bars over the fighters are hidden while this move has the camera (a close-up
 ## of a face, where the enemy's tag would float beside the head). They come back with the next view.
 @export var hides_tags := false
+## On: damage numbers that appear during this move stay with the fighter they belong to when the picture changes. Off:
+## they stay where they appeared on the screen, which is fine while the camera stands still, but not over a cut.
+@export var numbers_follow := false
 ## On: camera_shot cues and turn shots wait until this move has run its keys (another move still replaces it).
 @export var holds_camera := false
 ## On: with a target taller than CameraRig.tall_target_height every key stands further back from its look point, so

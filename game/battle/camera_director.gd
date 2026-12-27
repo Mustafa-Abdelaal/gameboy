@@ -253,6 +253,11 @@ func hides_tags() -> bool:
 	return _move != null and _move.hides_tags
 
 
+## True while the camera is on a move that cuts under its damage numbers (CameraMove.numbers_follow).
+func numbers_follow() -> bool:
+	return _move != null and _move.numbers_follow
+
+
 func is_blending() -> bool:
 	return _blend_age < _blend_time
 

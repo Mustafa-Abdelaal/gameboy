@@ -122,6 +122,22 @@ func test_the_shield_never_sinks_into_the_floor_and_can_stand_on_it() -> void:
 	assert_float(_seen.lowest).is_equal_approx(0.0, 0.02)
 
 
+func test_a_hold_that_lets_go_leaves_the_weapon_standing_and_the_arm_to_the_clip() -> void:
+	var stand := _hold(Vector3(0.9, 0.0, 0.1))
+	stand.stands = true
+	stand.let_go = true
+	var view := _mash({&"alone": stand})
+	await _run(view, STEP)
+	var hung: Vector3 = _seen.hand
+	view.steer_weapon(_path(["6 alone", "40 alone", "50 free"]), FPS)
+	await _run(view, 0.6)
+	assert_float(_seen.lowest).is_equal_approx(0.0, 0.02)
+	assert_float(absf(_seen.grip.x)).is_equal_approx(0.9, NEAR)
+	assert_float(hung.distance_to(_seen.hand)).is_less(0.1)  # her own idle, not a reach for the shield
+	await _run(view, 1.2)
+	assert_float(_seen.hand.distance_to(_seen.grip)).is_less(0.2)  # in the hand again
+
+
 func test_the_left_hand_comes_to_the_shield() -> void:
 	var hold := _hold(Vector3(0.1, -0.1, 0.35))
 	hold.left_hand = true

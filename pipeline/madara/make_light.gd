@@ -1,0 +1,260 @@
+extends SceneTree
+## Builds Madara_Light_GreatFire into madara_anims.res: his light "Great Fire Annihilation", exactly to the frames of the
+## table in docs/plans/madara-moves.md (60 a second, 0 = the fire reaches the enemies). Legs and hips are his idle, so
+## nothing pops. Three signs with both hands (the fan stands beside him by itself, a `steer` cue), the last one before
+## his mouth; the head goes far back for the breath, snaps forward, he blows, straightens and takes the fan again.
+## Animation, not gameplay. It writes the finger bones itself; grip_fingers.gd leaves this clip alone.
+## Run after import:  tools/heavy.sh tools/godot.sh headless --script res://pipeline/madara/make_light.gd
+
+const PoseLib := preload("res://tools/anim/pose_lib.gd")
+const DIR := "res://assets/characters/madara/"
+const CLIP := &"Madara_Light_GreatFire"
+const FPS := 30.0
+const START := -130.0
+const END := 98.0
+const FINGERS := ["Thumb", "Index", "Middle", "Ring", "Little"]
+## The right hand round the fan, as grip_fingers.gd closes it.
+const GRIP := [0.7, 0.85, 0.85, 0.85, 0.85]
+
+## What both hands do. from, to: the frames it takes to get there. at: the left wrist in metres (x his left, y up, z ahead) from the middle
+## between the shoulders ("chest") or from the mouth; the right hand mirrors it. fingers, palm: the way they point.
+## curl: thumb to little finger, 0 straight, 1 fist. The first row leaves the idle, `free` goes back to it.
+const HANDS := [
+	{"from": -130, "to": -119, "by": "chest", "at": Vector3(0.05, -0.16, 0.27), "fingers": Vector3(-0.45, 0.62, 0.64), "palm": Vector3(-0.9, -0.3, -0.3), "curl": [0.1, 0.72, 0.72, 0.72, 0.72]},
+	{"from": -110, "to": -105, "by": "chest", "at": Vector3(0.035, -0.09, 0.25), "fingers": Vector3(-0.08, 1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.1, 0.0, 0.0, 0.95, 0.95]},
+	{"from": -96, "to": -89, "by": "mouth", "at": Vector3(0.09, -0.12, 0.08), "fingers": Vector3(-0.52, 0.83, 0.12), "palm": Vector3(-0.6, -0.3, -0.7), "curl": [0.0, 0.03, 0.12, 0.3, 0.35]},
+	{"from": -74, "to": -58, "by": "chest", "at": Vector3(0.08, -0.24, 0.2), "fingers": Vector3(-0.6, 0.62, 0.5), "palm": Vector3(-0.7, -0.3, -0.6), "curl": [0.0, 0.05, 0.15, 0.3, 0.35]},
+	{"from": -47, "to": -37, "by": "chest", "at": Vector3(0.27, -0.4, 0.06), "fingers": Vector3(0.1, -0.75, 0.65), "palm": Vector3(-0.95, 0.0, 0.1), "curl": [0.7, 0.9, 0.92, 0.95, 0.95]},
+	{"from": 58, "to": 82, "free": true},
+]
+## Degrees forward (+) or back (-) of the back and of neck and head together, at frames; the way between two rows is eased.
+const BACK := [[-130, 0], [-116, 2], [-92, 5], [-74, 5], [-52, -21], [-46, -21], [-38, 17], [-30, 14], [50, 15], [80, -3], [98, 0]]
+const HEAD := [[-130, 0], [-116, 6], [-92, 7], [-74, 7], [-52, -34], [-46, -35], [-39, 8], [-34, -6], [50, -7], [66, 3], [80, -5], [90, -4], [98, 0]]
+## The head turned to his left (+) or right (-): it looks at the fan as he takes it, then back at the enemies.
+const LOOK := [[-130, 0], [-124, -9], [-114, 0], [56, 0], [66, -10], [78, 4], [98, 0]]
+
+var _skeleton: Skeleton3D
+var _pose: RefCounted
+var _size := 1.0
+
+
+func _initialize() -> void:
+	var model := (load(DIR + "madara_model.tscn") as PackedScene).instantiate()
+	_skeleton = model.find_children("*", "Skeleton3D", true, false)[0]
+	_pose = PoseLib.new()
+	var wrong: String = _pose.setup(_skeleton, "")
+	if wrong != "":
+		printerr("make_light: ", wrong)
+		quit(1)
+		return
+	_size = _skeleton.get_bone_global_rest(_skeleton.find_bone("Head")).origin.y / 1.6
+	var idle := (load(DIR + "madara_imported.res") as AnimationLibrary).get_animation(&"Shared_mydei_idle")
+	var made := load(DIR + "madara_anims.res") as AnimationLibrary
+	if made.has_animation(CLIP):
+		made.remove_animation(CLIP)
+	made.add_animation(CLIP, _build(idle))
+	var saved := ResourceSaver.save(made, DIR + "madara_anims.res")
+	print("make_light: ", made.get_animation(CLIP).length, " s, size ", _size, ", saved ", saved == OK)
+	model.free()
+	quit(0 if saved == OK else 1)
+
+
+func _build(idle: Animation) -> Animation:
+	var anim := Animation.new()
+	anim.length = (END - START) / 60.0
+	var tracks := {}  # bone -> [track of the clip, track of the idle or -1]
+	var base := ""
+	var last := int(roundf(anim.length * FPS))
+	for i in idle.get_track_count():
+		var type := idle.track_get_type(i)
+		if type != Animation.TYPE_ROTATION_3D and type != Animation.TYPE_POSITION_3D:
+			continue
+		var track := anim.add_track(type)
+		anim.track_set_path(track, idle.track_get_path(i))
+		base = String(idle.track_get_path(i).get_concatenated_names())
+		if type == Animation.TYPE_ROTATION_3D:
+			tracks[_skeleton.find_bone(idle.track_get_path(i).get_subname(0))] = [track, i]
+			continue
+		for frame in last + 1:
+			anim.position_track_insert_key(track, frame / FPS, idle.position_track_interpolate(i, fmod(frame / FPS, idle.length)))
+	for bone in _finger_bones():
+		if not tracks.has(bone):
+			var track := anim.add_track(Animation.TYPE_ROTATION_3D)
+			anim.track_set_path(track, NodePath("%s:%s" % [base, _skeleton.get_bone_name(bone)]))
+			tracks[bone] = [track, -1]
+	for frame in last + 1:
+		var at := frame / FPS
+		_skeleton.reset_bone_poses()
+		for bone: int in tracks:
+			if tracks[bone][1] >= 0:
+				_skeleton.set_bone_pose_rotation(bone, idle.rotation_track_interpolate(tracks[bone][1], fmod(at, idle.length)))
+		_act(START + at * 60.0)
+		for bone: int in tracks:
+			anim.rotation_track_insert_key(tracks[bone][0], at, _skeleton.get_bone_pose_rotation(bone))
+	return anim
+
+
+func _act(frame: float) -> void:
+	var back := _row(BACK, frame)
+	for part: Array in [["Spine", 0.35], ["Chest", 0.35], ["UpperChest", 0.3]]:
+		_turn(part[0], Vector3.RIGHT, back * part[1])
+	var head := _row(HEAD, frame)
+	_turn("Neck", Vector3.RIGHT, head * 0.45)
+	_turn("Head", Vector3.RIGHT, head * 0.55)
+	_turn("Head", Vector3.UP, _row(LOOK, frame))
+	# the shoulders rise with the breath
+	var breath := smoothstep(-74.0, -52.0, frame) * (1.0 - smoothstep(-46.0, -38.0, frame))
+	_turn("LeftShoulder", Vector3.BACK, 9.0 * breath)
+	_turn("RightShoulder", Vector3.BACK, -9.0 * breath)
+	for side: float in [1.0, -1.0]:
+		_hand(side, frame)
+
+
+static func _row(rows: Array, frame: float) -> float:
+	for i in range(1, rows.size()):
+		if frame <= rows[i][0]:
+			return lerpf(rows[i - 1][1], rows[i][1], smoothstep(rows[i - 1][0], rows[i][0], frame))
+	return rows[-1][1]
+
+
+# --- The hands -------------------------------------------------------------------
+
+func _hand(side: float, frame: float) -> void:
+	var word := "Left" if side > 0.0 else "Right"
+	var bones := [word + "UpperArm", word + "LowerArm", word + "Hand"].map(_skeleton.find_bone)
+	var idle := bones.map(func(bone: int) -> Quaternion: return _skeleton.get_bone_pose_rotation(bone))
+	var relaxed: Array = GRIP if side < 0.0 else [0.15, 0.2, 0.25, 0.3, 0.32]
+	var now := {}
+	var ours := 0.0
+	for i in HANDS.size():
+		var row: Dictionary = HANDS[i]
+		var k := smoothstep(float(row.from), float(row.to), frame)
+		if k <= 0.0:
+			break
+		if row.has("free"):
+			ours *= 1.0 - k
+			continue
+		var there := _place(row, side)
+		if i == 0:
+			now = there
+			ours = k
+			continue
+		# from one sign to the next the hands part a little, so each is read by itself
+		var part := sin(k * PI) * (0.06 if i < 3 else 0.0) * side * _size
+		now.at = (now.at as Vector3).lerp(there.at, k) + Vector3(part, 0.0, 0.0)
+		now.turn = (now.turn as Quaternion).slerp(there.turn, k)
+		var curl := []
+		for f in FINGERS.size():
+			curl.append(lerpf(now.curl[f], there.curl[f], k))
+		now.curl = curl
+	var curls := relaxed
+	if ours > 0.0:
+		_reach(bones, now.at, now.turn, side)
+		for i in bones.size():
+			_skeleton.set_bone_pose_rotation(bones[i], idle[i].slerp(_skeleton.get_bone_pose_rotation(bones[i]), ours))
+		curls = []
+		for f in FINGERS.size():
+			curls.append(lerpf(relaxed[f], now.curl[f], ours))
+	for f in FINGERS.size():
+		for bone in _segments(word, FINGERS[f]):
+			_skeleton.set_bone_pose_rotation(bone, _skeleton.get_bone_rest(bone).basis.get_rotation_quaternion()
+					* _pose._finger_curl(bone, _skeleton.get_bone_name(bone), curls[f], side > 0.0))
+
+
+## Where a row puts the wrist and how it turns the hand, for this side.
+func _place(row: Dictionary, side: float) -> Dictionary:
+	var word := "Left" if side > 0.0 else "Right"
+	var mirror := Vector3(side, 1.0, 1.0)
+	var from: Vector3
+	var turned := Basis.IDENTITY
+	if row.by == "mouth":
+		var head := _skeleton.find_bone("Head")
+		var pose := _at(head)
+		turned = pose.basis.orthonormalized() * _skeleton.get_bone_global_rest(head).basis.orthonormalized().transposed()
+		from = pose.origin + turned * Vector3(0.0, 0.03, 0.1) * _size
+	else:
+		from = _at(_skeleton.find_bone("LeftUpperArm")).origin \
+				.lerp(_at(_skeleton.find_bone("RightUpperArm")).origin, 0.5)
+		var chest := _skeleton.find_bone("Chest")
+		turned = _at(chest).basis.orthonormalized() * _skeleton.get_bone_global_rest(chest).basis.orthonormalized().transposed()
+	var hand := _skeleton.get_bone_global_rest(_skeleton.find_bone(word + "Hand"))
+	var tip := _skeleton.get_bone_global_rest(_skeleton.find_bone(word + "MiddleProximal")).origin
+	var rest := _frame((tip - hand.origin).normalized(), Vector3.DOWN)  # at rest the arms are out to the sides, palms down
+	var want := _frame(turned * (row.fingers as Vector3 * mirror).normalized(), turned * (row.palm as Vector3 * mirror))
+	return {"at": from + turned * (row.at as Vector3 * mirror) * _size, "curl": row.curl,
+			"turn": (want * rest.transposed() * hand.basis.orthonormalized()).get_rotation_quaternion()}
+
+
+static func _frame(along: Vector3, palm: Vector3) -> Basis:
+	var flat := (palm - along * palm.dot(along)).normalized()
+	return Basis(along, flat, along.cross(flat))
+
+
+## Bends the arm so that the wrist is at `at`, the elbow out to the side and down; the forearm takes half of the hand's twist.
+func _reach(bones: Array, at: Vector3, turn: Quaternion, side: float) -> void:
+	var shoulder := _at(bones[0]).origin
+	var a := _skeleton.get_bone_global_rest(bones[0]).origin.distance_to(_skeleton.get_bone_global_rest(bones[1]).origin)
+	var b := _skeleton.get_bone_global_rest(bones[1]).origin.distance_to(_skeleton.get_bone_global_rest(bones[2]).origin)
+	var way := (at - shoulder).limit_length((a + b) * 0.98)
+	var far := maxf(way.length(), absf(a - b) * 1.05)
+	var line := way.normalized()
+	var along := (far * far + a * a - b * b) / (2.0 * far)
+	var out := Vector3(0.75 * side, -0.62, -0.25)
+	out = (out - line * out.dot(line)).normalized()
+	var elbow := shoulder + line * along + out * sqrt(maxf(a * a - along * along, 0.0))
+	_aim(bones[0], bones[1], elbow)
+	_aim(bones[1], bones[2], shoulder + line * far)
+	# the twist of the hand about the forearm, half of it given to the forearm
+	var lower := _at(bones[1])
+	var axis := (shoulder + line * far - elbow).normalized()
+	var straight := _at(bones[2]).basis.get_rotation_quaternion()
+	var off := (turn * straight.inverse()).normalized()
+	var twist := wrapf(2.0 * atan2(Vector3(off.x, off.y, off.z).dot(axis), off.w), -PI, PI)
+	_set_global(bones[1], Quaternion(axis, twist * 0.5) * lower.basis.get_rotation_quaternion())
+	_set_global(bones[2], turn)
+
+
+## Where a bone is in its pose. Worked out here: a skeleton that no frame has drawn yet still answers with its rest.
+func _at(bone: int) -> Transform3D:
+	var at := _skeleton.get_bone_pose(bone)
+	var parent := _skeleton.get_bone_parent(bone)
+	while parent >= 0:
+		at = _skeleton.get_bone_pose(parent) * at
+		parent = _skeleton.get_bone_parent(parent)
+	return at
+
+
+## Turns a bone the shortest way so that its child lies toward `goal`.
+func _aim(bone: int, child: int, goal: Vector3) -> void:
+	var pose := _at(bone)
+	var is_now := (_at(child).origin - pose.origin).normalized()
+	_set_global(bone, Quaternion(is_now, (goal - pose.origin).normalized()) * pose.basis.get_rotation_quaternion())
+
+
+func _set_global(bone: int, turn: Quaternion) -> void:
+	var parent := _at(_skeleton.get_bone_parent(bone)).basis.get_rotation_quaternion()
+	_skeleton.set_bone_pose_rotation(bone, (parent.inverse() * turn).normalized())
+
+
+## Turns a bone about an axis of the body (x his left, y up, z forward), on top of its pose.
+func _turn(bone_name: String, axis: Vector3, degrees: float) -> void:
+	var bone := _skeleton.find_bone(bone_name)
+	if bone >= 0 and not is_zero_approx(degrees):
+		_set_global(bone, Quaternion(axis, deg_to_rad(degrees)) * _at(bone).basis.get_rotation_quaternion())
+
+
+func _segments(word: String, finger: String) -> Array[int]:
+	var out: Array[int] = []
+	for part: String in (["Metacarpal", "Proximal", "Distal"] if finger == "Thumb" else ["Proximal", "Intermediate", "Distal"]):
+		var bone := _skeleton.find_bone(word + finger + part)
+		if bone >= 0:
+			out.append(bone)
+	return out
+
+
+func _finger_bones() -> Array[int]:
+	var out: Array[int] = []
+	for word: String in ["Left", "Right"]:
+		for finger: String in FINGERS:
+			out.append_array(_segments(word, finger))
+	return out
