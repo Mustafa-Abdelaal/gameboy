@@ -304,7 +304,7 @@ class CardArt extends Control:
 	## Right-aligned just above the HP bar.
 	func _draw_number() -> void:
 		var font := get_theme_default_font()
-		var font_size := _hud.card_hp_number_font_size
+		var font_size := HudKit.drawn_size(_hud, _hud.card_hp_number_font_size)
 		var text := str(_hp_value)
 		var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 		var from := Vector2(_hud.card_hp_rect.end.x - width, _hud.card_hp_rect.position.y - font.get_descent(font_size))
@@ -342,7 +342,7 @@ class CardArt extends Control:
 			return
 		var at := _hud.card_orb_center + _hud.card_badge_offset
 		draw_circle(at, _hud.card_badge_size / 2.0, _config.ult_ready_color if _ready else _hud.key_cap_color)  # tune-ok
-		_draw_text(_hotkey, at, _hud.card_badge_font_size, _hud.key_cap_text_color, 0)
+		_draw_text(_hotkey, at, HudKit.drawn_size(_hud, _hud.card_badge_font_size), _hud.key_cap_text_color, 0)
 
 	## `box` (its top edge pushed `lean` pixels right) in one colour, cut to the circle.
 	func _draw_inside(circle: PackedVector2Array, box: Rect2, lean: float, color: Color) -> void:

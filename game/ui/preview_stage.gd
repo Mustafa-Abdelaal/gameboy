@@ -35,7 +35,7 @@ var _current_clip: StringName = &""
 
 ## Builds the set. `head_shot` frames head and shoulders, else the whole body.
 ## `spin` turns the model slowly. Returns false (and shows nothing) when the skin has no model.
-func setup(skin: SkinData, head_shot: bool, spin: bool) -> bool:
+func setup(skin: SkinData, head_shot: bool, spin: bool, prepared: Node3D = null) -> bool:
 	skin = skin.worn() if skin != null else null
 	_spin = spin
 	var env := Environment.new()
@@ -52,7 +52,7 @@ func setup(skin: SkinData, head_shot: bool, spin: bool) -> bool:
 	add_child(light)
 	_pivot = Node3D.new()
 	add_child(_pivot)
-	var model := _make_model(skin)
+	var model := prepared if prepared != null else prepare(skin)
 	if model == null:
 		return false
 	_pivot.add_child(model)
@@ -61,9 +61,6 @@ func setup(skin: SkinData, head_shot: bool, spin: bool) -> bool:
 	var frame := _frame(model, head_shot)  # before the idle clip moves the bones
 	if not head_shot:  # icons use the rest pose: the idle poses of some skins hunch or raise the arms
 		_play_idle(model, skin)
-	_tint(model, skin)
-	if skin.toon_preset != null:  # the battle's shading, and with it the look's recolour
-		ToonLook.apply(model.find_children("*", "MeshInstance3D", true, false), skin.toon_preset, skin.recolour)
 	var cam := Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	cam.size = frame.y
@@ -85,7 +82,7 @@ func _process(delta: float) -> void:
 
 
 ## Same colour tint as the battle gives models (skin colour, strength from the presentation config).
-func _tint(model: Node3D, skin: SkinData) -> void:
+static func _tint(model: Node3D, skin: SkinData) -> void:
 	if not skin.tint_model:
 		return
 	var config := load("res://content/presentation/battle_presentation.tres") as BattlePresentationConfig
@@ -97,6 +94,18 @@ func _tint(model: Node3D, skin: SkinData) -> void:
 		var tinted: StandardMaterial3D = mat.duplicate() if mat is StandardMaterial3D else StandardMaterial3D.new()
 		tinted.albedo_color = tinted.albedo_color.lerp(skin.placeholder_color, config.model_tint_strength)
 		mesh.material_override = tinted
+
+
+## The model of `skin` with its shading on, for setup. The slow part of a stage: it may run in a
+## background task, but only one at a time and never beside other ToonLook work.
+static func prepare(skin: SkinData) -> Node3D:
+	var model := _make_model(skin)
+	if model == null:
+		return null
+	_tint(model, skin)
+	if skin.toon_preset != null:  # the battle's shading, and with it the look's recolour
+		ToonLook.apply(model.find_children("*", "MeshInstance3D", true, false), skin.toon_preset, skin.recolour)
+	return model
 
 
 static func _make_model(skin: SkinData) -> Node3D:

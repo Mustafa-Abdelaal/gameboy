@@ -7,8 +7,8 @@
 [sub_resource type="Resource" id="wall_of_fire"]
 script = ExtResource("entry")
 scene = ExtResource("wall")
-start = 1.533
-seconds = 2.6
+start = 1.267
+seconds = 2.867
 attach = 8
 face_enemies = true
 

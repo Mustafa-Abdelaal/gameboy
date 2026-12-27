@@ -115,3 +115,63 @@ func test_advantage_arrow_shows_only_away_from_one() -> void:
 	assert_str(arrow.text()).is_equal("x2")
 	arrow.set_value(0.5)
 	assert_str(arrow.text()).is_equal("x0.5")
+
+
+func test_compact_mode_follows_the_window_height_both_ways() -> void:
+	var old_size := get_window().size
+	get_window().size = Vector2i(1280, 720)  # tune-ok
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	battle.autoplay_actions = -1
+	battle.autoplay_time_scale = 60.0  # tune-ok
+	add_child(battle)
+	auto_free(battle)
+	await _until(func() -> bool: return battle._choosing)
+	var config: HudConfig = (load("res://content/presentation/battle_presentation.tres") as BattlePresentationConfig).hud
+	var strip := battle.hud.find_child("KeyStrip", true, false) as Control
+	var small := HudKit.label(config, "small", config.min_font_size)
+	battle.hud.add_child(small)
+	assert_float(strip.modulate.a).is_equal(1.0)
+	get_window().size = Vector2i(960, 540)  # tune-ok
+	await get_tree().process_frame
+	assert_float(strip.modulate.a).is_equal(0.0)
+	assert_int(small.get_theme_font_size("font_size")).is_equal(config.compact_min_font_size)
+	var late := HudKit.label(config, "built while compact", config.min_font_size)
+	battle.hud.add_child(late)
+	assert_int(late.get_theme_font_size("font_size")).is_equal(config.compact_min_font_size)
+	var waits := get_tree().get_nodes_in_group(CompactHud.HIDE_GROUP).filter(func(n: Node) -> bool: return n.get_parent() is TurnEntry)
+	assert_int(waits.size()).is_greater(1)
+	for wait: Control in waits:
+		assert_float(wait.modulate.a).is_equal(0.0)
+	get_window().size = Vector2i(1280, 720)  # tune-ok
+	await get_tree().process_frame
+	assert_float(strip.modulate.a).is_equal(1.0)
+	assert_int(small.get_theme_font_size("font_size")).is_equal(config.min_font_size)
+	assert_int(late.get_theme_font_size("font_size")).is_equal(config.min_font_size)
+	get_window().size = old_size
+
+
+func test_the_moves_name_leaves_with_its_move_and_a_wave_banner_stays() -> void:
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	battle.autoplay_actions = -1
+	battle.autoplay_time_scale = 60.0  # tune-ok
+	add_child(battle)
+	auto_free(battle)
+	var banner := battle.get_node("%Banner") as Label
+	await _until(func() -> bool: return battle._choosing)
+	var move_name: String = battle._selected_skill.display_name
+	battle._confirm_selected()
+	await _until(func() -> bool: return banner.visible and banner.text == move_name)
+	assert_bool(banner.visible and banner.text == move_name).is_true()
+	await _until(func() -> bool: return battle._choosing and not banner.visible)
+	assert_bool(banner.visible).is_false()
+	battle._show_banner("Wave 2", true)
+	battle._end_move_banner()
+	await get_tree().create_timer(1.0).timeout  # tune-ok
+	assert_bool(banner.visible).is_true()
+	Engine.time_scale = 1.0
+
+
+func _until(condition: Callable) -> void:
+	var deadline := Time.get_ticks_msec() + 30000  # tune-ok
+	while not condition.call() and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame

@@ -7,7 +7,17 @@ const HOME := "res://game/main/main_menu.tscn"
 
 
 static func go(tree: SceneTree, path: String) -> void:
-	UiWipe.run(tree, tree.change_scene_to_file.bind(path), path == HOME)
+	# Read from disk while the sheet sweeps in, so the covered screen does not stand still.
+	var reading := not ResourceLoader.has_cached(path) and ResourceLoader.load_threaded_request(path) == OK
+	UiWipe.run(tree, _arrive.bind(tree, path, reading), path == HOME)
+
+
+static func _arrive(tree: SceneTree, path: String, reading: bool) -> void:
+	var scene := ResourceLoader.load_threaded_get(path) as PackedScene if reading else null
+	if scene != null:
+		tree.change_scene_to_packed(scene)
+	else:
+		tree.change_scene_to_file(path)
 
 
 ## The up and down keys go round `controls` and nothing behind them; left and right stay put.

@@ -131,7 +131,7 @@ func _cost(label: String, players: Array[FxSchedulePlayer]) -> void:
 			await RenderingServer.frame_post_draw
 			if i > 0:
 				ms += (RenderingServer.viewport_get_measured_render_time_gpu(rid) + RenderingServer.viewport_get_measured_render_time_cpu(rid)) / 3.0
-		line.append("%s %.0f ms %d draws" % ["with" if shown else "without", ms,
+		line.append("%s %.1f ms %d draws" % ["with" if shown else "without", ms,
 				RenderingServer.viewport_get_render_info(rid, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)])
 	for node: Variant in scenes:
 		if is_instance_valid(node):

@@ -108,7 +108,9 @@ Done when: every key press moves the bar and makes a sound, the background and b
 the right half, and every screen reached from the menu opens through the wipe. Built with it: the question box
 (`game/ui/choice_box.gd`) opens as a band from the middle.
 
-**Slice 2: team select.** Files: `game/main/team_select.*`, `game/ui/hero_view.gd`, `content/ui/team_select.tres`.
+**Slice 2: team select. Built 28 December.** Left over: a heavy hero (Gintoki, Jotaro) takes longer than 0.24 s to
+arrive (the old one stands there meanwhile), and the pick that fills the squad still costs one slow frame (0.28 to 0.43 s
+in the films, cause not found: it isn't the voice file, the sound file or making the gold button). Files: `game/main/team_select.*`, `game/ui/hero_view.gd`, `content/ui/team_select.tres`.
 Use the highlight for the hero grid (a slanted gold frame that travels), tint the background with the hero's element,
 put the hero's name behind the model as the big word, crop the model at the thighs, and swap heroes in 0.12 to 0.24 s with
 a small slide (Star Rail's time). Today a big flat head picture shows for a moment before the 3D model appears when the hero
@@ -116,6 +118,17 @@ changes: hide it the way `hero_view.gd` `_show_standin` already does for the mai
 `mouse_entered.connect(grab_focus)` (`game/main/squad_place.gd`, `game/ui/roster_grid.gd`, `filter_chips.gd`) with
 `UiFx.focus_on_hover(button)`, so a pointer that only rests there can't steal the highlight. Done when: `tests/integration/test_team_select*.gd` pass, and holding a
 direction key runs through the grid without the model making it stutter.
+
+Shot table for slice 2 (made from the films of 27 December, before building; the real games are the notes at the top of this page):
+
+| Moment | The real games | Ours before | Ours after |
+|---|---|---|---|
+| Arriving | The wipe leaves on a screen that is already there; its parts land one after another | The wipe leaves on plain dark for about 0.2 s, then everything fades up | Background and title stand there when the wipe leaves; grid, hero, panel and places slide in, still within 0.7 s |
+| One step in the grid | One mark jumps to the next hero in the same frame, with a tick | Corner brackets switch off here and on there | One leaning gold frame travels: its front edge leads, its back edge follows, 0.1 s |
+| The hero changes | The old one leaves while the new one slides in, 0.12 to 0.24 s, never a gap | Old hero gone at once, a flat head picture, then a small model | The old hero stays until the new one is built, then they swap with a short slide |
+| Hero at rest | Head to thigh, the biggest thing on the screen, name huge behind | Whole body, a fifth of the screen high | Head to thigh, most of the height, name as the big faint word, background in the hero's element colour |
+| Running through the grid | The mark never waits for a character | Each model costs a stop of 0.1 to 0.4 s | No model is built while the mark is running |
+| Hero picked | The place answers with a hit of light | The portrait pops in | The same, and the frame on the tile flashes outward |
 
 **Slice 3: pop-ups, options and pause.** Files: `game/main/options.*`,
 `game/main/pause_menu.*`, `game/ui/look_picker.gd`. They open the way the question box does since slice 1; options rows use the travelling

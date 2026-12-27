@@ -1,26 +1,30 @@
 #!/usr/bin/env python3
 """Draws the pictures of Madara's wall of fire (assets/effects/madara/).
 
-    uv run --with numpy --with pillow tools/fx/make_madara_fire.py assets/effects/madara
+    uv run --with numpy --with pillow --with scipy tools/fx/make_madara_fire.py assets/effects/madara
 
 Data, not colour pictures (import without sRGB). fire_petals.png repeats at its edges. It is laid out as a fan: across =
-the angle around the point the fire bursts from, up = the logarithm of the distance to it, so a petal grows as it flies
+the angle around the point the fire bursts from, up = the logarithm of the distance to it, so a lobe grows as it flies
 outward and scrolling the picture makes the whole fire burst outward without end.
-    fire_petals.png  R = how far inside the yellow of a petal (0.5 = its drawn edge; below = the orange around it)
-                     G = the stains inside a petal (0 = orange stain, 1 = pale highlight)
-                     B, A = where the root of the petal under this point lies, sideways and up, seen from here
+    fire_petals.png  R = how far inside a yellow lobe (0.5 = its drawn edge; below = the orange around it), a slope
+                         of EDGE pictures to both sides
+                     G = soft puffs inside a lobe (0 = golden crease, 1 = pale middle)
+                     B, A = where the root of the lobe under this point lies, sideways and up, seen from here
                             (0.5 and 0.9 = here, one picture = the whole range). The outline of the fire is tested at
-                            the root, so a petal is drawn whole or not at all.
+                            the root, so a lobe is drawn whole or not at all.
     fire_smoke.png   R = how thick a cloud bank is (0.5 = a lump's outline), G = its shade (1 = lit)
 """
 import math, os, random, sys
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
+from scipy.ndimage import distance_transform_edt
 
 SIZE = 1024
 SS = 2          # drawn this much larger, then shrunk
 ROOT_SIDE = 0.5  # what B says when the root lies straight below
 ROOT_HERE = 0.9  # what A says when the root lies here
+EDGE = 0.045    # how far the slope of R reaches on each side of a drawn edge, in pictures
+LAYOUT_SEED = 11
 ROOT_GRID = 64  # roots per picture, the same number as in madara_fire_common.gdshaderinc
 
 
@@ -48,37 +52,36 @@ def noise(size, seed, cells, octaves, stretch=1):
     return np.clip((out - lo) / (hi - lo), 0, 1)
 
 
-def petal(rng, wide, long):
-    """Outline of one petal, root at (0, 0), growing up (+y): a slim foot, a full belly, a head torn into pointed licks."""
-    lean = rng.uniform(-0.35, 0.35)
-    # the two sides, from the root up to the shoulders
-    shoulder = rng.uniform(0.5, 0.64)
-    left, right = [], []
-    for i in range(14):
-        s = i / 13
-        w = wide * (0.1 + 0.9 * math.sin(s * math.pi / 2) ** rng.uniform(1.15, 1.35))
-        y = s * shoulder * long
-        left.append((-w * rng.uniform(0.97, 1.03), y))
-        right.append((w * rng.uniform(0.97, 1.03), y))
-    # the head: pointed licks side by side, highest in the middle, a deep notch between each
-    n = int(rng.integers(3, 6))
-    edges = np.concatenate([[0], (np.arange(1, n) + rng.uniform(-0.3, 0.3, n - 1)) / n, [1]])
-    side = 1 if rng.random() < 0.5 else -1
-    def base(e):
-        return (2 * e - 1) * wide, long * (shoulder + (1 - shoulder) * 0.35 * math.sqrt(max(0.0, 1 - (2 * e - 1) ** 2)))
-    head = []
-    for k in range(n):
-        (ax, ay), (bx, by) = base(edges[k]), base(edges[k + 1])
-        mid = edges[k] + edges[k + 1] - 1
-        high = long * (1 - shoulder) * (0.35 + 0.65 * math.sqrt(1 - mid * mid)) * rng.uniform(0.55, 1.25)
-        blow = wide * (side * rng.uniform(0.0, 0.35) + mid * 0.45)
-        def lick(t, edge):   # t 0 = its foot, 1 = its point; edge -1 = left side, 1 = right side
-            half = (bx - ax) / 2 * (1 - t) ** 1.15 * (1 + 0.55 * math.sin(math.pi * min(1, t * 1.3)))
-            foot = ay + (by - ay) * (edge + 1) / 2
-            return (ax + bx) / 2 + blow * t ** 1.8 + edge * half, foot + high * t
-        head += [lick(i / 12, -1) for i in range(12)] + [lick(1 - i / 12, 1) for i in range(12)]
-    points = np.array(left + head + right[::-1])
-    points[:, 0] += lean * wide * (points[:, 1] / long) ** 2 * 1.4
+def lobe(rng, wide):
+    """Outline of one lobe, root at (0, 0), growing up (+y): a slim foot, then a round billowing head whose edge is made of
+    puffs, with here and there a hooked tongue between two of them."""
+    tall = wide * rng.uniform(1.0, 1.35)            # half the head's height
+    middle = tall + wide * rng.uniform(0.35, 0.7)   # the head's middle, above the root
+    puffs = int(rng.integers(7, 10))
+    edges = np.cumsum(rng.uniform(0.6, 1.4, puffs))
+    edges = edges / edges[-1] * math.tau
+    swell = rng.uniform(0.14, 0.3, puffs)
+    tongue = [rng.uniform(0.3, 0.65) if rng.random() < 0.6 else 0.0 for _ in range(puffs)]
+    hook = rng.uniform(-0.5, 0.5, puffs)
+    points = []
+    for k in range(puffs):
+        a0, a1 = edges[k - 1] - (math.tau if k == 0 else 0), edges[k]
+        for i in range(24):
+            t = i / 24
+            a = a0 + (a1 - a0) * t
+            r = 0.82 + swell[k] * math.sin(math.pi * t) ** 0.8
+            if tongue[k] and t > 0.72:   # a tongue on the shoulder of this puff, bent over
+                s = 1 - abs((t - 0.86) / 0.14)
+                r += tongue[k] * s ** 1.5
+                a += hook[k] * 0.35 * s ** 2
+            x, y = math.sin(a) * wide * r, middle + math.cos(a) * tall * r
+            if math.cos(a) < 0:   # below its middle it narrows to the foot
+                low = -math.cos(a)
+                x *= 1 - 0.55 * low ** 2
+                y -= low ** 3 * middle * 0.3
+            points.append((x, y))
+    points = np.array(points)
+    points[:, 0] += rng.uniform(-0.12, 0.12) * points[:, 1] ** 2 / wide
     return points
 
 
@@ -91,48 +94,50 @@ def scatter(rng, across, up):
     return out
 
 
-def petals(size):
+def lobes(size):
     s = size * SS
-    rng = np.random.default_rng(11)
+    rng = np.random.default_rng(LAYOUT_SEED)
     layer = []
-    def root(v):   # on a grid the shader can round to: every point of a petal then finds exactly the same root
+    def root(v):   # on a grid the shader can round to: every point of a lobe then finds exactly the same root
         return round(v * ROOT_GRID) / ROOT_GRID
-    for x, y in scatter(rng, 4, 5):
-        wide = rng.uniform(0.085, 0.15)
-        layer.append((root(x), root(y), petal(rng, wide, wide * rng.uniform(2.3, 3.3)), rng.uniform(-0.3, 0.3), wide, rng.random() > 0.07))
-    for x, y in scatter(rng, 3, 4):   # slim licks between them
-        wide = rng.uniform(0.03, 0.05)
-        layer.append((root(x), root(y), petal(rng, wide, wide * rng.uniform(3.5, 5.0)), rng.uniform(-0.4, 0.4), wide, True))
-    # Three pictures high: the inner petals lie over the feet of the outer ones, also across the seam.
+    for x, y in scatter(rng, 2, 3):
+        wide = rng.uniform(0.17, 0.235)
+        layer.append((root(x), root(y), lobe(rng, wide), rng.uniform(-0.22, 0.22), wide))
+    for x, y in scatter(rng, 2, 2):   # a few smaller ones that push out between them
+        wide = rng.uniform(0.07, 0.11)
+        layer.append((root(x + 0.25), root(y), lobe(rng, wide), rng.uniform(-0.5, 0.5), wide))
+    # Three pictures high: the inner lobes lie over the feet of the outer ones, also across the seam.
     fill = Image.new("L", (s, 3 * s), 0)
     roots = [Image.new("F", (s, 3 * s), 0.0) for _ in range(2)]  # sideways, up
     df, dx_, dy_ = [ImageDraw.Draw(i) for i in [fill] + roots]
-    todo = [(x, y + k, p, a, w, b) for x, y, p, a, w, b in layer for k in (-1, 0, 1, 2, 3)]
+    todo = [(x, y + k, p, a, w) for x, y, p, a, w in layer for k in (-1, 0, 1, 2, 3)]
     todo.sort(key=lambda t: -t[1])
-    for x, y, p, turn, wide, big in todo:
+    for x, y, p, turn, wide in todo:
         c, n = math.cos(turn), math.sin(turn)
-        q = np.stack([p[:, 0] * c + p[:, 1] * n, -p[:, 0] * n + p[:, 1] * c], 1)
-        middle = np.array([0.0, p[:, 1].max() * 0.5])
-        middle = np.array([middle[1] * n, middle[1] * c])
-        # the orange rim: a larger copy pushed up and to one side, so the line round a petal swells and thins
-        rim = middle + (q - middle) * 1.1 + np.array([0.12 * wide * math.copysign(1, turn), 0.10 * wide])
+        def turned(points):
+            return np.stack([points[:, 0] * c + points[:, 1] * n, -points[:, 0] * n + points[:, 1] * c], 1)
+        q = turned(p)
+        middle = q.mean(0)
+        # the orange gap round it: a larger copy pushed up and to one side, so the gap swells and thins
+        rim = middle + (q - middle) * 1.1 + np.array([0.13 * wide * math.copysign(1, turn), 0.08 * wide])
+        # one or two orange wedges torn into it from its edge, pointing at its root
+        cuts = []
+        mine = np.random.default_rng(int(wide * 1e6))   # the same cuts in every copy of this lobe
+        for _ in range(int(mine.integers(1, 3)) if wide > 0.12 else 0):
+            side, high, deep = mine.uniform(-0.7, 0.7), p[:, 1].max(), mine.uniform(0.3, 0.55)
+            t = np.linspace(0, 1, 14)
+            half = wide * mine.uniform(0.1, 0.2) * t ** 1.3
+            line = np.stack([side * wide * (0.35 + 0.75 * t) + 0.12 * wide * np.sin(t * 3 + side * 5), high * (1.06 - deep * (1 - t))], 1)
+            cuts.append(turned(np.concatenate([line + np.stack([half, 0 * t], 1), (line - np.stack([half, 0 * t], 1))[::-1]])))
         for dx in (-1, 0, 1):
             def at(points):
                 return [((x + dx + a) * s, (2 - (y + b)) * s) for a, b in points]
             df.polygon(at(rim), fill=0)
             dx_.polygon(at(rim), fill=float(x + dx))
             dy_.polygon(at(rim), fill=float(y))
-            df.polygon(at(q), fill=255 if big else 0)
-            # slits of orange torn into the head
-            for m in range(3):
-                h = rng.uniform(0.35, 0.8) * p[:, 1].max()
-                o = rng.uniform(-0.5, 0.5) * wide
-                l = rng.uniform(0.2, 0.42) * p[:, 1].max()
-                t = rng.uniform(0.012, 0.03) * (wide / 0.12)
-                slit = np.array([[o, h], [o + t, h + l * 0.45], [o + t * 0.6 + o * 0.25, h + l], [o - t * 0.2, h + l * 0.5]])
-                slit = np.stack([slit[:, 0] * c + slit[:, 1] * n, -slit[:, 0] * n + slit[:, 1] * c], 1)
-                if dx == 0:
-                    df.polygon(at(slit), fill=0)
+            df.polygon(at(q), fill=255)
+            for cut in cuts:
+                df.polygon(at(cut), fill=0)
     return waver(np.asarray(fill, float) / 255, *[np.asarray(r) for r in roots])
 
 
@@ -152,10 +157,27 @@ def waver(fill, side, up, amount=0.035):
     return fill[sy, sx], np.clip(side + ROOT_SIDE, 0, 1), np.clip(up + ROOT_HERE, 0, 1)
 
 
-def wrap_blur(a, r):
-    n = a.shape[0]
-    im = Image.fromarray((np.tile(a, (3, 3))[n - 64:2 * n + 64, n - 64:2 * n + 64] * 255).astype(np.uint8))
-    return np.asarray(im.filter(ImageFilter.GaussianBlur(r)), float)[64:-64, 64:-64] / 255
+def slope(fill, reach):
+    """How far inside the drawn shape a point lies: 0.5 = its edge, 1 = `reach` pictures inside, 0 = as far outside."""
+    n = fill.shape[0]
+    a = np.tile(fill > 0.5, (3, 3))[n // 2:-(n // 2), n // 2:-(n // 2)]
+    d = (distance_transform_edt(a) - distance_transform_edt(~a)) / n
+    m = (a.shape[0] - n) // 2
+    return np.clip(0.5 + 0.5 * d[m:m + n, m:m + n] / reach, 0, 1)
+
+
+def puffs(size, seed, cells):
+    """Soft round puffs that repeat at the edges: 1 = the middle of a puff, 0 = the crease between two."""
+    rng = np.random.default_rng(seed)
+    spots = (np.stack(np.meshgrid(np.arange(cells), np.arange(cells)), -1).reshape(-1, 2) + rng.random((cells * cells, 2))) / cells
+    y, x = np.mgrid[0:size, 0:size] / size
+    out = np.zeros((size, size))
+    for sx, sy in spots:
+        dx, dy = (x - sx + 0.5) % 1 - 0.5, (y - sy + 0.5) % 1 - 0.5
+        out += np.exp(-24.0 * np.hypot(dx, dy) * cells / 2.2)   # a soft minimum of all distances
+    near = -np.log(out + 1e-9)
+    lo, hi = np.percentile(near, 1), np.percentile(near, 99)
+    return 1 - np.clip((near - lo) / (hi - lo), 0, 1)
 
 
 def shrink(a, k):
@@ -188,11 +210,11 @@ def bank(width, height):
 def main():
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
-    fill, side, up = petals(SIZE)
-    r = shrink(wrap_blur(fill, 3.0), SS)
-    b, a = side[::SS, ::SS], up[::SS, ::SS]   # never blended between two petals
-    stain = noise(SIZE, 5, 9, 4) * 0.62 + noise(SIZE, 6, 14, 2, 3) * 0.38
-    g = np.clip((stain - 0.5) * 1.25 + 0.5, 0, 1)
+    fill, side, up = lobes(SIZE)
+    r = slope(shrink(fill, SS), EDGE)
+    b, a = side[::SS, ::SS], up[::SS, ::SS]   # never blended between two lobes
+    stain = puffs(SIZE, 5, 6) * 0.45 + puffs(SIZE, 8, 13) * 0.25 + noise(SIZE, 6, 12, 3) * 0.3
+    g = np.clip((stain - np.median(stain)) * 1.1 + 0.5, 0, 1)
     pic = np.stack([r, g, b, a], -1)
     Image.fromarray((pic * 255 + 0.5).astype(np.uint8), "RGBA").save(os.path.join(out, "fire_petals.png"), optimize=True)
     smoke = [np.reshape(c, (512, 1024)) for c in bank(1024, 512)]

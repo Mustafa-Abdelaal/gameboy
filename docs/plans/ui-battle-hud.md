@@ -310,6 +310,11 @@ screen instead of stretching it. Each piece is anchored to its own corner, so:
   as a whole is not scaled up, because five heroes would no longer fit. Threshold and text sizes in `battle_hud.tres`;
 - smallest window: 960 x 540 (set as the window's minimum size).
 
+**Built (slice 9, 2026-12-28).** Compact mode is `game/battle/compact_hud.gd`; a piece that should hide joins its
+group before it enters the tree. The 960 x 540 minimum was already set by the menu (`game/main/window_fit.gd`).
+The action buttons moved up 16 px so the key strip no longer covers the move target line. Text that is cut to
+fit its box (`clip_text`) does not grow in compact mode.
+
 ## Slices, in build order
 
 Each slice is one helper's job (about 40 to 60 steps). Cheapest big wins come first. **Start after the new
