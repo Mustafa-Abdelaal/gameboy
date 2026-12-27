@@ -9,7 +9,7 @@
 script = ExtResource("1")
 id = &"saber_weapon"
 display_name = "Sword of Victory"
-description = "The signature weapon of Saber. Class: sword. PLACEHOLDER numbers."
+description = "The signature weapon of Saber. Class: sword."
 weapon_class = &"sword"
 rarity = 2
 max_hp = 40

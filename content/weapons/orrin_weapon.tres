@@ -9,7 +9,7 @@
 script = ExtResource("1")
 id = &"orrin_weapon"
 display_name = "Vale Prism (placeholder)"
-description = "PLACEHOLDER weapon, the signature weapon of orrin. Class: catalyst."
+description = "The signature weapon of Orrin. Class: catalyst."
 weapon_class = &"catalyst"
 rarity = 1
 max_hp = 60

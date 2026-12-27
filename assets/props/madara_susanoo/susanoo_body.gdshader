@@ -4,12 +4,12 @@ render_mode unshaded, cull_back, depth_draw_always, shadows_disabled, ambient_li
 #include "susanoo_common.gdshaderinc"
 
 uniform sampler2D screen : hint_screen_texture, filter_linear_mipmap, repeat_disable;
-uniform vec3 mid_color = vec3(0.060, 0.014, 0.80);
-uniform vec3 deep_color = vec3(0.040, 0.011, 0.30);
-uniform vec3 light_color = vec3(0.10, 0.04, 1.5);
+uniform vec3 mid_color = vec3(0.026, 0.024, 0.80);
+uniform vec3 deep_color = vec3(0.014, 0.012, 0.22);
+uniform vec3 light_color = vec3(0.05, 0.07, 1.5);
 uniform vec3 edge_color = vec3(0.10, 0.90, 4.5);
-uniform float solid : hint_range(0.0, 1.0) = 0.91;
-uniform float cloud_size = 0.85;
+uniform float solid : hint_range(0.0, 1.0) = 0.97;
+uniform float cloud_size = 0.62;
 uniform float cloud_drift = 0.10;
 uniform float rim = 0.55;
 
@@ -31,7 +31,7 @@ void fragment() {
 	vec3 p = rest * cloud_size;
 	p.y -= TIME * cloud_drift;
 	float c = cloud(p + cloud(p * 0.8 + 3.0) * 1.2);
-	vec3 color = mix(deep_color, mid_color, smoothstep(0.35, 0.61, c));
+	vec3 color = mix(deep_color, mid_color, smoothstep(0.40, 0.60, c));
 	float turn = 1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 	color = mix(color, light_color, rim * smoothstep(0.45, 1.0, turn));
 	vec3 behind = textureLod(screen, SCREEN_UV, 0.0).rgb;

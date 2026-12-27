@@ -9,6 +9,8 @@ extends Node
 const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
 const COVER_LAYER := 127  # over every battle layer  # tune-ok
 const KEY := "shader_warmup"
+## A plain effect scene of a schedule says with this tag on its root that it is safe to draw at load (no sound, no script).
+const WARM_UP := &"warm_up"
 ## Effect scenes of one hero that no schedule lists and GravityFx does not cover. They know `warming`.
 const HERO_SCENES := {&"madara": "res://assets/effects/madara/fire_tsunami.tscn"}
 
@@ -181,7 +183,12 @@ func _draw_schedules(party: Array[Combatant], at: Vector3) -> void:
 			if made is ArcherBowFx and (made as ArcherBowFx).look != null:
 				_draw_sample(ArcherBowFx.sample((made as ArcherBowFx).look), at)
 			if not made is GravityFx:
-				made.free()
+				if made is Node3D and made.has_meta(WARM_UP):
+					schedule_scenes.append(entry.scene)
+					add_child(made)
+					(made as Node3D).global_position = at
+				else:
+					made.free()
 				continue
 			schedule_scenes.append(entry.scene)
 			(made as GravityFx).warming = true

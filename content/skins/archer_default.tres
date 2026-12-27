@@ -49,7 +49,7 @@ recover_clips = {
 }
 move_anims = {
 &"archer_basic": [&"imported/Ani_Skill01"],
-&"archer_light": [&"imported/Ani_Skill01_Ready"],
+&"archer_light": [&"imported/Ani_Skill01"],
 &"archer_heavy": [&"imported/Ani_Skill02"],
 &"archer_ultimate": [&"imported/Ani_Skill03_Full"],
 &"archer_assist": [&"imported/Ani_MazeSkill01"],
@@ -63,7 +63,7 @@ move_hit_sounds = {
 }
 move_voice_sounds = {
 &"archer_basic": &"archer_vo_attack",
-&"archer_light": &"archer_vo_skill",
+&"archer_light": &"archer_vo_light",
 &"archer_heavy": &"archer_vo_skill",
 &"archer_ultimate": &"archer_vo_ult"
 }
@@ -94,6 +94,7 @@ traced_pair = ExtResource("blades")
 moment_voice_sounds = {
 &"battle_start": &"archer_vo_battle_start",
 &"turn_start": &"archer_vo_turn_start",
+&"ultimate_ready": &"archer_vo_ultimate_ready",
 &"weakness_break": &"archer_vo_weakness_break",
 &"revived": &"archer_vo_revived",
 &"healed": &"archer_vo_healed",

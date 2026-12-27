@@ -7,6 +7,8 @@ extends RefCounted
 ## where it is now. The last point must be home. The ease says how it gets to this point from the one before.
 ## `spin <turns>` on a point lets the body tumble backwards over its own middle: the turns it has made by then since the
 ## path began, e.g. "9 up 5 away 3 spin 1 rise". A point without it keeps the turns; home ends on whole turns.
+## A point may lie below the floor only as far as the tumble brings the body's middle down: `down 0.7 spin 0.25` lays it
+## on its back. A body that cannot lie like that gets the path without its tumble (CuePlayer).
 ## The first line may be `for <metres>`, e.g. "for 11.5": the distance between the two fighters' places the path was
 ## planned for. A hero's path is then fitted to the real distance (`fitted`), and he turns to the other fighter on it.
 
@@ -106,6 +108,14 @@ func at(frame: float, from: Vector3) -> Vector3:
 		before = points[i]
 		before_frame = frames[i]
 	return before
+
+
+## True for a path that lays the body on the ground.
+func lies_down() -> bool:
+	for point in points:
+		if point.y < 0.0:
+			return true
+	return false
 
 
 ## The turns the body has tumbled at `frame`, steady between two points.

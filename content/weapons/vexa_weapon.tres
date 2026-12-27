@@ -9,7 +9,7 @@
 script = ExtResource("1")
 id = &"vexa_weapon"
 display_name = "Duskreaper (placeholder)"
-description = "PLACEHOLDER weapon, the signature weapon of vexa. Class: sword."
+description = "The signature weapon of Vexa. Class: sword."
 weapon_class = &"sword"
 rarity = 2
 max_hp = 80

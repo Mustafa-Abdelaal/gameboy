@@ -16,8 +16,10 @@ extends Resource
 @export_range(-360.0, 360.0) var roll: float  # tune-ok
 ## The weapon stands on the floor: its lowest edge touches it exactly.
 @export var stands: bool
+## The fist lets go: the weapon stays at its place by itself and the right arm does what the clip says (both hands free).
+@export var let_go: bool
 @export_group("In the fist")
-## The arm stays with the clip and the weapon only turns in the fist (a twirl). `place`, `stands` and `left_hand` are not read.
+## The arm stays with the clip and the weapon only turns in the fist (a twirl). `place`, `stands`, `let_go` and `left_hand` are not read.
 @export var in_fist: bool
 ## With `in_fist`: how far the fist has moved along the weapon, metres from the grip toward the long end.
 @export var slide: float

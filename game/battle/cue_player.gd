@@ -778,7 +778,8 @@ func _send_along(cue: TimelineCue, body: CombatantView, toward: Vector3, own_her
 		return
 	if own_hero:
 		path = path.fitted(Vector2(toward.x, toward.z).length(), other_extra)
-	if heavy_body and _b.config.body_cues != null:
+	var too_deep: bool = path.lies_down() and _b.config.body_cues != null and _front_extra(body) > _b.config.body_cues.lies_down_front_extra
+	if (heavy_body or too_deep) and _b.config.body_cues != null:
 		path = path.lifted(_b.config.body_cues.huge_lift_share)
 	var gen := _gen
 	var id := body.follow_path(path, toward, _tl.fps)

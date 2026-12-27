@@ -26,10 +26,13 @@ extends Resource
 @export var swap_duration: float
 ## Card size of a back-row hero in the strip under the front-row cards.
 @export var back_card_size: Vector2
-@export var back_card_font_size: int
-@export var back_card_bar_height: float
-## The support column at the right edge (support cards, charge bar, fire flash).
-@export var support_card_size: Vector2
+## A back-row hero's chip: inside it, the face, the HP bar and where the status chips start.
+@export var back_card_face: Rect2
+@export var back_card_bar: Rect2
+@export var back_card_chips_at: Vector2
+## A supporter's round icon and the width of the charge ring round it (pixels).
+@export var support_icon_size: float
+@export var support_ring_width: float
 @export var support_card_font_size: int
 @export var support_charge_color: Color
 @export var support_flash_time: float

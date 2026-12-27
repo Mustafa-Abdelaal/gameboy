@@ -5,27 +5,59 @@
 [ext_resource type="PackedScene" path="res://assets/weapons/twin_blades/bakuya.tscn" id="bakuya"]
 [ext_resource type="PackedScene" path="res://assets/weapons/twin_blades/kanshou.tscn" id="kanshou"]
 [ext_resource type="Resource" path="res://content/presentation/archer_light_fx/trail.tres" id="trail"]
-[ext_resource type="Resource" path="res://content/presentation/fx_palettes/azure.tres" id="palette"]
+[ext_resource type="Resource" path="res://content/presentation/archer_light_fx/palette.tres" id="palette"]
+[ext_resource type="Resource" path="res://content/presentation/archer_light_fx/sword_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/presentation/archer_light_fx/sword_rush.tres" id="rush"]
+
+[sub_resource type="StandardMaterial3D" id="shine"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.03, 0.26, 0.85, 1)
 
 [sub_resource type="Resource" id="right"]
 script = ExtResource("blade")
 weapon = ExtResource("bakuya")
-scale = 2.4
-keys = Array[Vector4]([Vector4(0.27, 0.03, 0.6, 1.15), Vector4(0.45, 0.08, 1.15, 1.35), Vector4(0.65, 0.07, 1.3, 1.6), Vector4(0.8, 0.18, 1.6, 1.75), Vector4(0.95, 0.68, 2.1, 1.75), Vector4(1.1, 1.0, 0.0, 1.15), Vector4(1.2, 1.12, -1.4, 0.6), Vector4(1.34, 1.18, -2.6, 0.35)])
-spin_turns = 5.5
+scale = 1.9
+keys = Array[Vector4]([Vector4(0.23, 0.03, 0.55, 1.5), Vector4(0.33, 0.1, 1.3, 1.9), Vector4(0.47, 0.24, 2.3, 2.3), Vector4(0.6, 0.38, 2.4, 2.2), Vector4(0.74, 0.5, 1.9, 2)])
+spin_turns = 3.5
 disc_degrees = Vector3(-58, 0, 0)
+light = ExtResource("light")
+shine = SubResource("shine")
 
 [sub_resource type="Resource" id="left"]
 script = ExtResource("blade")
 weapon = ExtResource("kanshou")
-scale = 2.4
-keys = Array[Vector4]([Vector4(0.27, 0.03, -0.6, 1.15), Vector4(0.45, 0.08, -1.15, 1.05), Vector4(0.65, 0.12, -1.35, 0.9), Vector4(0.8, 0.22, -1.7, 1.05), Vector4(1.1, 0.75, -2.7, 1.6), Vector4(1.3, 0.92, -1.9, 1.9), Vector4(1.467, 1.0, 0.0, 1.15), Vector4(1.57, 1.12, 1.4, 0.6), Vector4(1.71, 1.18, 2.6, 0.35)])
-spin_turns = -5.5
+scale = 1.9
+keys = Array[Vector4]([Vector4(0.23, 0.03, -0.55, 1.5), Vector4(0.33, 0.09, -1.3, 1.2), Vector4(0.47, 0.22, -2.3, 0.7), Vector4(0.6, 0.36, -2.4, 0.8), Vector4(0.74, 0.5, -1.8, 1.1)])
+spin_turns = -3.5
 disc_degrees = Vector3(-58, 0, 0)
+light = ExtResource("light")
+shine = SubResource("shine")
+
+[sub_resource type="Resource" id="rush_first"]
+script = ExtResource("blade")
+weapon = ExtResource("bakuya")
+scale = 2.4
+keys = Array[Vector4]([Vector4(0.69, 0.55, -3.4, 2.9), Vector4(0.735, 0.64, -1.6, 2.2), Vector4(0.84, 0.69, -1.55, 2.2), Vector4(0.95, 0.78, -1.25, 1.95), Vector4(1.1, 1, 0, 1.2), Vector4(1.2, 1.16, 1.7, 0.5), Vector4(1.3, 1.27, 3.2, 0.1)])
+spin_turns = 4
+disc_degrees = Vector3(-58, 0, 0)
+light = ExtResource("rush")
+shine = SubResource("shine")
+
+[sub_resource type="Resource" id="rush_second"]
+script = ExtResource("blade")
+weapon = ExtResource("kanshou")
+scale = 2.4
+keys = Array[Vector4]([Vector4(1.13, 0.63, 0.1, 2.35), Vector4(1.2, 0.67, 0.1, 2.3), Vector4(1.32, 0.79, 0.35, 2), Vector4(1.467, 1, 0, 1.2), Vector4(1.55, 1.14, -1.6, 0.5), Vector4(1.63, 1.25, -3, 0.1)])
+spin_turns = -4
+disc_degrees = Vector3(-58, 0, 0)
+light = ExtResource("rush")
+shine = SubResource("shine")
 
 [resource]
 script = ExtResource("look")
-blades = Array[ExtResource("blade")]([SubResource("right"), SubResource("left")])
+blades = Array[ExtResource("blade")]([SubResource("right"), SubResource("left"), SubResource("rush_first"), SubResource("rush_second")])
 afterimage = ExtResource("trail")
 palette = ExtResource("palette")
-trail_scale = 0.75
+trail_scale = 0.4

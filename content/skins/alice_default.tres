@@ -13,17 +13,29 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/alice_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/alice_ultimate_takeover.tres" id="ult_takeover"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/alice_heavy_repeat.tres" id="tl_heavy_repeat"]
+[ext_resource type="Texture2D" path="res://assets/icons/alice.png" id="portrait_tex"]
+[ext_resource type="Script" path="res://game/content_types/moment_fx.gd" id="fx"]
+[ext_resource type="PackedScene" path="res://content/presentation/effects/alice_spark_hit.tscn" id="snap_spark"]
+
+[sub_resource type="Resource" id="snap"]
+script = ExtResource("fx")
+scene = ExtResource("snap_spark")
+seconds = 0.8
+delay = 0.9
+part = &"L_hand"
+size = 0.13
 
 [resource]
 script = ExtResource("script")
 id = &"alice_default"
 display_name = "Alice (Default)"
+portrait = ExtResource("portrait_tex")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/HSR_Idle_HandOnHip"
 anim_attack = &"custom/Alice_Basic_TinySpark"
-anim_hit = &"imported/Shared_welt_light_hit"
-anim_defeat = &"imported/Shared_welt_defeat"
+anim_hit = &"custom/Alice_Hit_Light"
+anim_defeat = &"custom/Alice_Defeat"
 skirt_physics = ExtResource("cloth")
 soot_meshes = Array[StringName]([&"Face", &"Face_Eye", &"[l0]face_ken"])
 hat_bones = Array[StringName]([&"Bone_Hat01_M", &"Bone_HatA01_R", &"Bone_HatB01_R", &"Bone_HatC01_R"])
@@ -57,13 +69,16 @@ move_hit_sounds = {
 &"alice_ultimate": &"alice_stamp"
 }
 moments = {
-&"heavy_hit": &"imported/Shared_welt_heavy_hit",
+&"entrance": &"custom/Alice_Entrance",
+&"light_hit": &"custom/Alice_Hit_Light",
+&"heavy_hit": &"custom/Alice_Hit_Heavy",
 &"stagger_start": &"imported/Shared_welt_stagger_start",
 &"stagger_loop": &"imported/Shared_welt_stagger_loop",
 &"stagger_recover": &"imported/Shared_welt_stagger_recover",
-&"victory": &"imported/Shared_stock_victory"
+&"victory": &"custom/Alice_Victory"
 }
 ultimate_takeover = ExtResource("ult_takeover")
+victory_fx = SubResource("snap")
 hurt_sound = &"alice_vo_hurt"
 hurt_heavy_sound = &"alice_vo_hurt_heavy"
 defeat_sound = &"alice_vo_die"

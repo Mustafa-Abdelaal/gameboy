@@ -37,6 +37,7 @@ func _ready() -> void:
 	var args := _parse_user_args()
 	if args.has("screenshot") or args.has("clip") or args.has("cover") or args.has("watch") or args.has("pipelines") or args.has("movie"):
 		seed(int(args.get("seed", 1)))  # same random numbers every run (particles, pitch, tilt): same picture
+		_set_up_battle(args)
 	if args.has("movie"):
 		_run_movie.call_deferred(args)
 	elif args.has("cover"):
@@ -49,6 +50,23 @@ func _ready() -> void:
 		_run_clip.call_deferred(args)
 	elif args.has("screenshot"):
 		_run.call_deferred(args)
+
+
+## Which fight and which heroes, for every mode that opens the battle (stills, clips, films).
+func _set_up_battle(args: Dictionary) -> void:
+	if args.has("encounter"):  # `--encounter=<id>`: play that fixed encounter (e.g. five_enemies for HUD checks)
+		RunSetup.fixed_encounter = StringName(args["encounter"])
+	if args.has("squad"):  # `--squad=welt,archer,mydei,saber`: these heroes in the front row (HUD icon checks)
+		var heroes: Array[CharacterData] = []
+		var registry := ContentRegistry.new()
+		registry.load_all()
+		for hero_id in String(args["squad"]).split(","):
+			var hero := registry.character(StringName(hero_id))
+			if hero != null:
+				heroes.append(hero)
+		RunSetup.squad = heroes
+		if args.has("picked"):  # `--picked=1`: a fixed fight (the golden battle) plays with this squad too
+			RunSetup.picked_squad = true
 
 
 func _parse_user_args() -> Dictionary:
@@ -68,17 +86,6 @@ func _run(args: Dictionary) -> void:
 		_set_drawing(false)  # loading and the lead-in are not drawn, only the last frames are
 	if args.get("outline", "1") == "0":  # `--outline=0`: toon characters without the ink outline, for before/after stills (B17)
 		ToonLook.outline_allowed = false
-	if args.has("encounter"):  # `--encounter=<id>`: play that fixed encounter (e.g. five_enemies for HUD checks)
-		RunSetup.fixed_encounter = StringName(args["encounter"])
-	if args.has("squad"):  # `--squad=welt,archer,mydei,saber`: these heroes in the front row (HUD icon checks)
-		var heroes: Array[CharacterData] = []
-		var registry := ContentRegistry.new()
-		registry.load_all()
-		for hero_id in String(args["squad"]).split(","):
-			var hero := registry.character(StringName(hero_id))
-			if hero != null:
-				heroes.append(hero)
-		RunSetup.squad = heroes
 	if args.has("scene"):
 		var err := get_tree().change_scene_to_file(args["scene"])
 		if err != OK:

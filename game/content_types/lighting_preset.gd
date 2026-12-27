@@ -92,3 +92,12 @@ static func _lerp(x: Variant, y: Variant, t: float) -> Variant:
 	if x is Vector2:
 		return (x as Vector2).lerp(y, t)
 	return lerpf(x, y, t)
+
+
+## The picture's tone in one go, for an effect that borrows the stage's look for a moment (it hands the preset to the
+## LightingDirector, which alone writes to the screen).
+func set_tone(white: float, contrast: float, colour: float, glow_threshold: float) -> void:
+	agx_white = white
+	agx_contrast = contrast
+	saturation = colour
+	glow_hdr_threshold = glow_threshold

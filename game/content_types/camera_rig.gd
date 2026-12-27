@@ -78,6 +78,10 @@ const REQUIRED_SHOTS: Array[StringName] = [&"overview", &"actor_idle", &"target_
 @export var kill_fov_time: float
 ## Seconds the victory move runs before the end panel comes in.
 @export var victory_panel_delay: float
+## For the victory picture only, the living heroes stand side by side facing the camera: metres between two
+## neighbours (0 = they keep their battle places), and metres each step away from the middle stands further back.
+@export var victory_spacing: float
+@export var victory_step_back: float
 
 
 ## The shot called `shot_name` (IDLE_NAME = whatever idle_shot names), or null when the rig has none.
@@ -155,6 +159,8 @@ func validate() -> PackedStringArray:
 	for n: StringName in [stagger_move, kill_move, wave_move, victory_move, boss_move, opening_move]:
 		if n != &"" and move(n) == null:
 			out.append("camera rig: battle moment move '%s' is not a move of the rig" % n)
+	if victory_spacing < 0.0 or victory_step_back < 0.0:
+		out.append("camera rig: victory_spacing and victory_step_back must not be negative")
 	if kill_fov_time < 0.0 or victory_panel_delay < 0.0:
 		out.append("camera rig: kill_fov_time and victory_panel_delay must not be negative")
 	return out

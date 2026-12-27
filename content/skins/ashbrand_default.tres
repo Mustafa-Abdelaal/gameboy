@@ -7,11 +7,13 @@
 
 [ext_resource type="Resource" path="res://content/presentation/weapon_trails/blade_ember.tres" id="tr1"]
 [ext_resource type="Resource" path="res://content/presentation/styles/ashbrand_cinder.tres" id="st2"]
+[ext_resource type="Texture2D" path="res://assets/icons/ashbrand.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("1_xvx31")
 id = &"ashbrand_default"
 display_name = "Ashbrand (Ember)"
+portrait = ExtResource("portrait_tex")
 placeholder_color = Color(0.9, 0.35, 0.15, 1)
 model_scene = ExtResource("2_model")
 weapon_scene = ExtResource("w1")
