@@ -104,7 +104,7 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	var corner := Control.new()
 	corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_column.add_child(corner)
-	corner.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	corner.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)  # the plain anchors call keeps it where it was, top-left
 	corner.add_child(_aim_button)
 	_build_strip()
 
