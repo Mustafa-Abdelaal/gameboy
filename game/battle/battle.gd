@@ -754,10 +754,12 @@ func hide_hud() -> void:
 
 
 func show_hud() -> void:
+	var total_came := _move_total_label.visible  # a move that hides the HUD may count its total meanwhile
 	hud.show_all()
 	for node: CanvasItem in _hud_was_visible:
 		if is_instance_valid(node):
 			node.visible = _hud_was_visible[node]
+	_move_total_label.visible = _move_total_label.visible or total_came
 	_hud_was_visible.clear()
 
 
