@@ -122,10 +122,10 @@ func test_compact_mode_follows_the_window_height_both_ways() -> void:
 	get_window().size = Vector2i(1280, 720)  # tune-ok
 	var battle: Node3D = load(BATTLE_SCENE).instantiate()
 	battle.autoplay_actions = -1
+	battle.autoplay_time_scale = 60.0  # tune-ok
 	add_child(battle)
 	auto_free(battle)
-	await get_tree().process_frame
-	await get_tree().process_frame
+	await _until(func() -> bool: return battle._choosing)
 	var config: HudConfig = (load("res://content/presentation/battle_presentation.tres") as BattlePresentationConfig).hud
 	var strip := battle.hud.find_child("KeyStrip", true, false) as Control
 	var small := HudKit.label(config, "small", config.min_font_size)
@@ -138,6 +138,10 @@ func test_compact_mode_follows_the_window_height_both_ways() -> void:
 	var late := HudKit.label(config, "built while compact", config.min_font_size)
 	battle.hud.add_child(late)
 	assert_int(late.get_theme_font_size("font_size")).is_equal(config.compact_min_font_size)
+	var waits := get_tree().get_nodes_in_group(CompactHud.HIDE_GROUP).filter(func(n: Node) -> bool: return n.get_parent() is TurnEntry)
+	assert_int(waits.size()).is_greater(1)
+	for wait: Control in waits:
+		assert_float(wait.modulate.a).is_equal(0.0)
 	get_window().size = Vector2i(1280, 720)  # tune-ok
 	await get_tree().process_frame
 	assert_float(strip.modulate.a).is_equal(1.0)
