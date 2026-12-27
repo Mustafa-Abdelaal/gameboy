@@ -6,10 +6,10 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, ambient
 
 // 0 none, 1 the big flames of the hand signs.
 instance uniform float flames : hint_range(0.0, 1.0) = 1.0;
-uniform vec3 mid_color = vec3(0.066, 0.018, 0.86);
-uniform vec3 deep_color = vec3(0.044, 0.014, 0.36);
+uniform vec3 mid_color = vec3(0.030, 0.026, 0.86);
+uniform vec3 deep_color = vec3(0.018, 0.014, 0.30);
 uniform vec3 line_color = vec3(0.17, 0.06, 4.2);
-uniform float solid : hint_range(0.0, 1.0) = 0.74;
+uniform float solid : hint_range(0.0, 1.0) = 0.82;
 uniform float pixels = 2.6;
 uniform float rise = 1.1;
 // drawn as if it were this much further away, so the arm it belongs to stays in front

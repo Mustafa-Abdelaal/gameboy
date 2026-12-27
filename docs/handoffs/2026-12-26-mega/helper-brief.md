@@ -17,7 +17,11 @@ folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/b
 - Every one goes through `tools/heavy.sh`, started in the background; you are woken when it ends. Never sleep and look again, never go
   around it, never set `HEAVY_MB` for a film. Exit 75 means busy: try again.
 - Set those variables again in EVERY command: they do not survive to the next one. Without `GODOT_BIN` a job asks for Windows
-  memory and never starts. `tools/heavy.sh --plan <command>` must say `pool=wsl`.
+  memory and never starts. `tools/heavy.sh --plan <command>` must say `pool=wsl` for tests, checks and imports.
+- **Films and stills run on the graphics card** (about 25 seconds each, since 27 December): start the project's own script directly, for
+  example `HEAVY_WAIT=3000 tools/heavy.sh tools/move_strip.sh <out.png> welt heavy 120`; `--plan` then says `pool=win`. Your own wrapper
+  scripts stay on the slow software route. Import new files first. If `/mnt/f/Caches/gameboy-gpu/_lists/<your folder>.txt` is missing, the
+  first film spends about 8 minutes copying the project. More: "Filming with the graphics card" in `docs/testing.md`.
 - All helpers share one scratch folder. Put your scripts, logs and pictures in your own subfolder there, named after your job:
   on 27 Dec 2026 one helper overwrote another's `run_tests.sh`, and the waiting job would have run the wrong tests.
 - "Tests pass" also means no `SCRIPT ERROR` in the log. The totals do not count those.

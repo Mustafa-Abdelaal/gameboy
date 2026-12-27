@@ -32,9 +32,9 @@ const SETTLE_FRAMES := 6
 const STILL_VISIBLE := 0.04  # share of the strongest picture
 const BASIC := [["glint", "S", "contact-24"], ["bolt_small", "M", "contact"], ["hit_burst", "M", "contact"], ["dust_puff", "S", "contact"], ["embers", "M", "contact+4"]]
 const ALL := ["glint", "bolt_small", "hit_burst", "embers", "dust_puff", "blast", "shock_floor", "ground_slam", "charge_gather", "magic_circle", "pillar", "aftermath_smoke", "mega_blast", "soot_cloud",
-	"debris_rocks", "ground_crack", "lump_burst", "spark_shower", "glitter", "ember_drift", "mote_gather", "drops", "air_streaks", "lens_cinders", "afterglow", "paper_dust", "body_trail", "splinters", "stamp_rim", "drips", "lens_lumps", "basic"]
+	"debris_rocks", "ground_crack", "ground_press", "lump_burst", "spark_shower", "glitter", "ember_drift", "mote_gather", "drops", "air_streaks", "lens_cinders", "afterglow", "paper_dust", "body_trail", "splinters", "stamp_rim", "drips", "lens_lumps", "basic"]
 ## The size the larger presets are used in; their sheets show the whole picture, not only the target.
-const LARGE := {"blast": "XL", "mega_blast": "XXL", "soot_cloud": "M", "ground_slam": "XL", "aftermath_smoke": "XL", "shock_floor": "L", "charge_gather": "L", "pillar": "M", "debris_rocks": "L", "ground_crack": "L", "lump_burst": "L"}
+const LARGE := {"blast": "XL", "mega_blast": "XXL", "soot_cloud": "M", "ground_slam": "XL", "aftermath_smoke": "XL", "shock_floor": "L", "charge_gather": "L", "pillar": "M", "debris_rocks": "L", "ground_crack": "L", "ground_press": "M", "lump_burst": "L"}
 
 var _camera: Camera3D
 var _actor: Node3D

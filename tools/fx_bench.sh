@@ -18,7 +18,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [[ $# -lt 1 || "$1" == -* ]]; then sed -n '2,18p' "${BASH_SOURCE[0]}" >&2; exit 2; fi
 NAMES="$1"; PALETTE="${2:-light}"; WEIGHT="${3:-light}"; DIRECTION="${4:-auto}"
-[[ "$NAMES" == all ]] && NAMES="glint,bolt_small,hit_burst,embers,dust_puff,blast,shock_floor,ground_slam,charge_gather,magic_circle,pillar,aftermath_smoke,mega_blast,soot_cloud,debris_rocks,ground_crack,lump_burst,spark_shower,glitter,ember_drift,mote_gather,drops,air_streaks,lens_cinders,afterglow,paper_dust,body_trail,splinters,basic"
+[[ "$NAMES" == all ]] && NAMES="glint,bolt_small,hit_burst,embers,dust_puff,blast,shock_floor,ground_slam,charge_gather,magic_circle,pillar,aftermath_smoke,mega_blast,soot_cloud,debris_rocks,ground_crack,ground_press,lump_burst,spark_shower,glitter,ember_drift,mote_gather,drops,air_streaks,lens_cinders,afterglow,paper_dust,body_trail,splinters,basic"
 OUT="${FX_BENCH_OUT:-$HOME/.cache/gameboy-fx-bench}/$PALETTE-$WEIGHT"
 SHEETS="${FX_BENCH_SHEETS:-$ROOT/docs/art/fx}"
 SUFFIX=""; [[ "$PALETTE" != light ]] && SUFFIX="_$PALETTE"; [[ "$WEIGHT" != light ]] && SUFFIX="${SUFFIX}_$WEIGHT"

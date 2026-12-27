@@ -1895,7 +1895,8 @@ func _present(ev: BattleEvent) -> void:
 					fx.play_named_effect(&"boss_break", views[ev.target.key].global_position)
 				fx.shake(config.vfx.break_shake)
 				views[ev.target.key].begin_stagger()  # the skin's stagger moments, if it has any
-			if not ev.target.is_party():
+			# Not over a move that holds the camera: a break in the middle of a wall of fire would cut into the fire.
+			if not ev.target.is_party() and not _director.is_holding():
 				_director.play_named(config.camera_rig.stagger_move, ev.source, ev.target)
 			await _wait(config.hit_flash_duration)
 		BattleEvent.Type.LAYERS_REFILLED:
@@ -2534,8 +2535,12 @@ func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, 
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_color_override("font_outline_color", config.number_outline_color)
 	label.add_theme_constant_override("outline_size", config.number_outline_size if outline < 0 else outline)
-	_number_layer.add_child(label)
-	var point := _camera.unproject_position(views[unit.key].number_anchor())
+	var anchor: Vector3 = views[unit.key].number_anchor()
+	var point := _camera.unproject_position(anchor)
+	if _director.numbers_follow():
+		_number_layer.add_child(FollowingNumber.new(label, _camera, anchor))
+	else:
+		_number_layer.add_child(label)
 	var start := point - label.get_combined_minimum_size() / 2.0  # tune-ok
 	label.position = start
 	fx.animate_number(label, start, pop, config.number_rise, config.number_float_time, drift)
