@@ -54,6 +54,9 @@ fi
 max=0; [ $film = 1 ] && max=1200
 case "$line" in *screenshot.sh*) [ $film = 1 ] && max=360 ;; esac
 max=${HEAVY_MAX:-$max}
+# How long nobody else may start after this job. A film copies the project before its Godot shows up, so it needs the full minute.
+# A small Linux check is running within seconds, and wsl_growing counts what it still has to grow (27 Dec 2026: 22 jobs stood in line behind this).
+settle=60; [ $pool = wsl ] && [ $film = 0 ] && [ $mb -le 1500 ] && settle=15
 [ -n "${HEAVY_POOL:-}" ] && pool=$HEAVY_POOL
 [ -n "${HEAVY_MB:-}" ] && { mb=$HEAVY_MB; linux_mb=""; }
 # HEAVY_ALONE=0: for a command that only READS the project (one test file, a check script): it may run beside
@@ -155,8 +158,8 @@ while :; do
     ( echo 900 > /proc/self/oom_score_adj 2>/dev/null; if [ "$max" -gt 0 ]; then exec timeout -k 15 "$max" "$@"; fi; exec "$@" ) 8>&- 9>&- &
     pid=$!
     trap 'kill $pid 2>/dev/null' INT TERM
-    # nobody else starts for a minute, or until this one ends: it has to reach its full size first
-    for _ in $(seq 60); do kill -0 $pid 2>/dev/null || break; sleep 1; done
+    # nobody else starts for a while ($settle seconds), or until this one ends: it has to reach its full size first
+    for _ in $(seq $settle); do kill -0 $pid 2>/dev/null || break; sleep 1; done
     exec 9>&-
     wait $pid; code=$?
     [ "$max" -gt 0 ] && [ $code = 124 ] && echo "STOPPED: this film ran over $max seconds. Read its log for errors before trying again." >&2
