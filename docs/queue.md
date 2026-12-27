@@ -29,9 +29,9 @@ they name starts again.
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
 | A11 Welt's basic, light, heavy: as fluid as Star Rail, and write down how | FOR OWNER | joined | Opus | Run 1 of 2 done. Films on the morning page, how-to in `docs/animation/fluidity.md` |
-| A12 Madara's light: the cinematic fire | RUNNING | check | Opus | Run 2 of 2 done, in its last tests |
+| A12 Madara's light: the cinematic fire | FOR OWNER | joined | Opus | Both runs done. Films and a comparison with the anime on the morning page |
 | A13 Archer's basic, light, heavy: as fluid as Star Rail | RUNNING | helper-4 | Opus | Run 1 joined. Run 2 of 2 running: thinner and shorter X, closer first shot, a cut back to the waiting view |
-| A14 Madara's heavy: Susanoo's look, and hits with weight | READY | check | Opus | J2 and A12 |
+| A14 Madara's heavy: Susanoo's look, and hits with weight | RUNNING | check | Opus | Run 1 of 2 |
 | A15 Madara: fluid body movement in every move | READY | check | Opus | A11 and A14 |
 | A16 Alice: fluid body movement in every move | READY | any | Opus | A11 |
 | A1 Archer's ultimate, with the right swords | READY | helper-3 | Opus | A13. Merge main into the folder first |
