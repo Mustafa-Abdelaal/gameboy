@@ -135,6 +135,8 @@ extends Resource
 @export var action_grow_time: float
 ## Widest a move's name under its button may be before it shrinks.
 @export var action_name_width: float
+## Added between the two lines of a long move name (negative pulls them together).
+@export var action_name_line_gap: float
 ## The symbol's width as a share of the button's, how far below the middle the cost diamonds sit (share of the
 ## radius), the glow round a picked button, and the heavy rim's notches.
 @export var action_icon_share: float
