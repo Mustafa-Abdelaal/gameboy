@@ -8,121 +8,107 @@
 script = ExtResource("2")
 name = &"wind-up"
 start_frame = 0
-end_frame = 6
+end_frame = 20
 color = Color(0.35, 0.5, 0.9, 1)
 
 [sub_resource type="Resource" id="beat_cast"]
 script = ExtResource("2")
 name = &"cast"
-start_frame = 6
-end_frame = 12
+start_frame = 20
+end_frame = 42
 color = Color(0.2, 0.75, 0.85, 1)
 
 [sub_resource type="Resource" id="beat_contact"]
 script = ExtResource("2")
 name = &"contact"
-start_frame = 12
-end_frame = 12
+start_frame = 42
+end_frame = 42
 color = Color(1, 0.95, 0.5, 1)
 
 [sub_resource type="Resource" id="beat_hold"]
 script = ExtResource("2")
 name = &"hold"
-start_frame = 12
-end_frame = 20
+start_frame = 42
+end_frame = 70
 color = Color(0.95, 0.6, 0.2, 1)
 
 [sub_resource type="Resource" id="beat_reaction"]
 script = ExtResource("2")
 name = &"reaction"
-start_frame = 20
-end_frame = 30
+start_frame = 70
+end_frame = 76
 color = Color(0.85, 0.3, 0.3, 1)
 
 [sub_resource type="Resource" id="beat_recover"]
 script = ExtResource("2")
 name = &"recover"
-start_frame = 30
-end_frame = 40
+start_frame = 76
+end_frame = 88
 color = Color(0.35, 0.75, 0.4, 1)
 
 [sub_resource type="Resource" id="cue_1"]
 script = ExtResource("3")
-frame = -12
+frame = -42
 kind = &"camera_move"
 scope = 0
 name = &"welt_heavy_shot"
 
 [sub_resource type="Resource" id="cue_2"]
 script = ExtResource("3")
-frame = -12
+frame = -42
 kind = &"fx_schedule"
 scope = 0
 name = &"welt_heavy"
 
 [sub_resource type="Resource" id="cue_3"]
 script = ExtResource("3")
-frame = 2
-kind = &"number"
-scope = 1
+frame = -42
+kind = &"steer"
+scope = 0
+who = 1
+path = PackedStringArray("0 show cut", "19 show linear", "25 free", "33 free linear", "42 planted in", "76 planted linear", "86 free")
 
 [sub_resource type="Resource" id="cue_4"]
 script = ExtResource("3")
 frame = 0
-kind = &"vfx"
+kind = &"number"
 scope = 1
 
 [sub_resource type="Resource" id="cue_5"]
 script = ExtResource("3")
 frame = 0
-kind = &"sfx"
+kind = &"vfx"
 scope = 1
 
 [sub_resource type="Resource" id="cue_6"]
 script = ExtResource("3")
 frame = 0
-kind = &"flash"
+kind = &"sfx"
 scope = 1
 
 [sub_resource type="Resource" id="cue_7"]
 script = ExtResource("3")
 frame = 0
+kind = &"flash"
+scope = 1
+
+[sub_resource type="Resource" id="cue_8"]
+script = ExtResource("3")
+frame = 0
 kind = &"hitstop"
 scope = 1
 tier = &"heavy"
 
-[sub_resource type="Resource" id="cue_8"]
+[sub_resource type="Resource" id="cue_9"]
 script = ExtResource("3")
 frame = 0
 kind = &"shake"
 scope = 1
 tier = &"heavy"
 
-[sub_resource type="Resource" id="cue_9"]
-script = ExtResource("3")
-frame = 8
-kind = &"vfx"
-scope = 2
-name = &"welt_gravity_burst"
-
 [sub_resource type="Resource" id="cue_10"]
 script = ExtResource("3")
-frame = 8
-kind = &"hitstop"
-scope = 2
-tier = &"heavy"
-
-[sub_resource type="Resource" id="cue_11"]
-script = ExtResource("3")
-frame = 8
-kind = &"shake"
-scope = 2
-tier = &"heavy"
-amount = 1.6
-
-[sub_resource type="Resource" id="cue_12"]
-script = ExtResource("3")
-frame = 10
+frame = 33
 kind = &"camera_shot"
 scope = 2
 name = &"idle"
@@ -131,7 +117,13 @@ name = &"idle"
 script = ExtResource("1")
 id = &"welt_heavy"
 fps = 30
-contact_frame = 12
+contact_frame = 42
 fallback_hit_gap_frames = 8
+no_impact_drawing = true
+fit_clip = true
+fit_marks = PackedFloat32Array(0.93)
+windup_rate = 0.3
+strike_max_rate = 1.0
+follow_through_frames = 24
 beats = Array[ExtResource("2")]([SubResource("beat_windup"), SubResource("beat_cast"), SubResource("beat_contact"), SubResource("beat_hold"), SubResource("beat_reaction"), SubResource("beat_recover")])
-cues = Array[ExtResource("3")]([SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12")])
+cues = Array[ExtResource("3")]([SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10")])

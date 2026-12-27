@@ -2,71 +2,39 @@
 
 [ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
 [ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_01.png" id="t0"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Object_005.png" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Noise_17.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_01.png" id="Eff_Glow_01"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Trail_62.png" id="Eff_Trail_62"]
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("2")
 name = &"flash"
 shape = 0
-texture = ExtResource("t0")
+texture = ExtResource("Eff_Glow_01")
 texture_channel = 3
-color = Color(0.75, 0.3, 1, 0.55)
+color = Color(1, 0.12, 0.5, 0.6)
 size_start = 0.9
-size_end = 2.2
-life = 0.12
+size_end = 2.0
+life = 0.14
 peak = 0.1
-brightness = 1.0
+brightness = 1.2
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("2")
-name = &"implode"
-shape = 1
-additive = false
-color = Color(0.03, 0, 0.07, 0.85)
-size_start = 2.4
-size_end = 0.35
-life = 0.26
-peak = 0.15
-hold_until = 0.6
-grow_power = 0.7
-
-[sub_resource type="Resource" id="l2"]
-script = ExtResource("2")
-name = &"cracked"
-shape = 0
-texture = ExtResource("t1")
-texture_channel = 0
-color = Color(1, 0.4, 0.95, 1)
-brightness = 2.0
-size_start = 1.8
-size_end = 3.4
-life = 0.4
-peak = 0.05
-hold_until = 0.6
-grow_share = 0.35
-erode_texture = ExtResource("t2")
-erode_from = 0.35
-offset = Vector3(0, 0, 0.7)
-offset_in_view = true
-
-[sub_resource type="Resource" id="l3"]
-script = ExtResource("2")
-name = &"slam"
-shape = 0
-texture = ExtResource("t0")
+name = &"pink_sparks"
+shape = 3
+texture = ExtResource("Eff_Glow_01")
 texture_channel = 3
-color = Color(0.7, 0.2, 1, 0.9)
-size_start = 4.2
-size_end = 2.0
-life = 0.22
-peak = 0.1
-brightness = 1.6
-squash = Vector3(1, 0.14, 1)
-offset = Vector3(0, -0.75, 0)
+color = Color(1, 0.2, 0.65, 1)
+brightness = 2.4
+life = 0.7
+spark_count = 16
+spark_speed = 5.0
+spark_size = 0.09
+spark_spread_degrees = 110.0
+spark_gravity = 3.0
+spark_emit_radius = 0.3
 
 [resource]
 script = ExtResource("1")
 id = &"welt_heavy_hit"
-layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1")])
