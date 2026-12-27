@@ -34,7 +34,7 @@ Full steps: `docs/pipeline/face-expressions.md`. Which way depends on what the m
 ## tools/heavy.sh
 - Run every Godot or Blender job through it. `--who` lists what runs, `--plan` says what a job would need. Exit 75 = busy, retry; `export HEAVY_SINCE=$(date +%s)` keeps your place.
 - Don't set `HEAVY_MB` for films (a film counts 4200 MB). The header lists sizes and settings.
-- Its waiting line is in `/tmp/gameboy-queue`, emptied by a restart on purpose. Replace the script with `mv`, never edit it while others run it.
+- Its waiting line is in `/dev/shm/gameboy-queue`, emptied by a restart on purpose. Replace the script with `mv`, never edit it while others run it.
 
 ## Traps and what fixed them
 - **The mouth stops opening** after a new export or import of a model: run `mouth_shapes.sh <id>` again.

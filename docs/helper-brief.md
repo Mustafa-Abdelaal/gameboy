@@ -1,21 +1,35 @@
-# What every helper follows (night of 26 December)
+# What every helper follows
 
-> Read this in full, then your own job. The coordinator joins and pushes your work; you only commit in your own folder.
+> Read this in full, then your own job. The coordinator (the session that hands out the jobs) joins and pushes your work; you only commit
+> in your own folder. A "helper" is an agent the coordinator starts for one job.
 
 **Folder.** Work only in the folder your job names (`~/gameboy-work/helper-N`), never in `/mnt/f/Projects/gameboy`. Never merge, reset,
 stash, restore or check out files with git. Stage and commit only your own files, each named by its path, never "everything at once".
 Commit at every working step, so a crash loses little. Don't push.
-End commit messages with `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`.
+End commit messages with the `Co-Authored-By` line your session gives you. Anything needed after a crash (a script that builds a file,
+your shot table, your notes) goes in your work folder and is committed, never only in the temporary folder.
 
-**Never edit** `docs/STATE.md`, `docs/plans/golden-stage.md`, `.claude/skills/hsr-character-import/SKILL.md`, `pipeline/board.json`: they
-hold the owner's unsaved edits, and a job that touches them can't be joined. If a tool rewrites `pipeline/board.json` in your
+**Limits.**
+- One run is at most about 60 turns (a turn is one step: a reply with its tool calls). A move or effect gets **two runs**, then the owner
+  sees it as it is, with what is still wrong. No third run without the owner.
+- Before building an animated move, write a **shot table** (moment, what the reference shows, what ours will show) and commit it.
+- A film (a recorded test clip) is the slow part: film several moments in one go, change several things between films, at most about
+  8 film jobs a run.
+- Tests once, at the end of the move, only those of what changed, plus the content check.
+- **Don't sit waiting on a queue.** Waiting over 5 minutes makes your saved conversation expire, and loading it again costs money. While a
+  job runs, do other work of your item. If there is none, finish and report the job's exact command; the coordinator runs it.
+
+**Never edit a file that holds the owner's unsaved edits** (your job lists them; on 27 December: `docs/STATE.md`,
+`docs/plans/golden-stage.md`, `docs/handoffs/2026-12-26-mega/START.md`, `.claude/skills/hsr-character-import/SKILL.md`,
+`pipeline/board.json`): a job that touches one can't be joined. If a tool rewrites `pipeline/board.json` in your
 folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/board.json`) before you finish, and say which row is missing. Never read `docs/archive/`. `inbox/` is shared: read it, and write only into a new folder your job names.
 
 **Heavy programs** (Godot, Blender, the voice model, films, tests):
 - First: `export GODOT_BIN=~/.local/opt/godot/Godot_v4.8-stable_linux.x86_64 HEAVY_WAIT=3000 HEAVY_SINCE=$(date +%s)
   CAPTURE_MIRROR_DIR=~/.cache/gameboy-mirror-helper-N` (N = your folder's number). The shell forgets these between calls, so set them each time.
 - Every one goes through `tools/heavy.sh`, started in the background; you are woken when it ends. Never sleep and look again, never go
-  around it, never set `HEAVY_MB` for a film. Exit 75 means busy: try again.
+  around it, never set `HEAVY_MB` for a film. Exit 75 means busy: try again. Exit 76 means the watchdog (a guard that stops a job when
+  memory runs low) stopped your job: run it again later, alone. Exit 124 means a film ran too long: find out why before running it again.
 - Set those variables again in EVERY command: they do not survive to the next one. Without `GODOT_BIN` a job asks for Windows
   memory and never starts. `tools/heavy.sh --plan <command>` must say `pool=wsl` for tests, checks and imports.
 - **Films and stills run on the graphics card** (about 25 seconds each, since 27 December): start the project's own script directly, for
@@ -28,9 +42,8 @@ folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/b
 - Blender: also set `BLENDER_BIN=~/.local/opt/blender-linux/blender HEAVY_POOL=wsl` (same version as the Windows one). The Windows one
   waits for Windows memory, which is nearly always full. `HEAVY_POOL=wsl` is for Blender commands only. Put steps that belong together in one run.
 - Checks that don't depend on each other (several test files, the content check) go out together in one message, each through
-  `tools/heavy.sh` (with `HEAVY_ALONE=0` when it only reads the project). It lets in what fits. While they wait or run, do work that
-  needs no heavy program.
-- Stop only processes you started yourself. Clean up your own files in `/tmp`: it is memory.
+  `tools/heavy.sh` (with `HEAVY_ALONE=0` when it only reads the project). It lets in what fits.
+- Stop only processes you started yourself. Clean up your own files in `/tmp`.
 
 **Checks.** After touching a `.gd` file run `tools/check_magic_numbers.sh` (seconds). Run only the tests of what you changed, plus `tools/godot.sh headless --script res://tools/validate_content.gd`. Report what
 failed, with the output. A picture must be looked at (Read the PNG at reduced size) before you say it is right.
@@ -46,7 +59,8 @@ just before writing, add only your lines, commit in one go.
 
 **Deciding.** Nobody can answer you. Take the option closest to Star Rail and list it under "Decided". If something is denied, don't look
 for a way around it: do the rest and report it. If something fails twice or a needed file is missing, stop that part and say so in one
-line. Don't start your own subagents.
+line. Don't start your own subagents. Never design a hero's kit or move that the owner hasn't written or approved. Shirou's model pack
+(`inbox/shirou`) also holds an undressed body. He is a schoolboy: never open, convert or use it.
 
 **Report** (at most 25 lines, plain words): done and how it was checked, commits, picture paths, decided, not done and why, traps for the
-next helper.
+next helper, and the exact command of any job still to run.

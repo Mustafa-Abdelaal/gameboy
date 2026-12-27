@@ -1,6 +1,52 @@
-# The two workflows: characters and the game
+# How the work runs
 
-> **Read this first.** There are two separate jobs. The character workflow turns any model you find into a game-ready character. The game workflow makes battles look and feel finished, using only characters that passed the ready check. Run each in its own Claude session. Pending: the pipeline doesn't call the new bone-map matcher by itself yet (see the end).
+## How a day goes (since 27 December)
+
+You talk during the day, a night shift builds while you're away, and you look at the results in the morning. All work sits in one list,
+the queue (`docs/queue.md`).
+
+### 1. Planning (daytime, with you)
+
+Open a session on Opus at high effort (`/model opus`, then `/effort high`). Talk, decide, write specs. It fills the queue and builds
+nothing itself; anything that must be built now goes to a helper (an agent it starts).
+
+A hero's move can only be built once you wrote or approved it. Without that it sits in the queue as LOCKED, with a line on what you owe.
+
+### 2. Night shift (you're away)
+
+Start a **fresh** session and type the two lines:
+
+```
+cd /mnt/f/Projects/gameboy && claude --model opus --effort medium -n night
+/night
+```
+
+`/night 20` lets it use up to 20 points of the weekly limit (default 12). It hands the queue to up to five helpers at once (2 animation,
+1 models, 2 light work), joins what is good, and runs the full check at the end.
+
+**Easiest start:** double-click `F:\Projects\gameboy\night.cmd`. It does the same, and if Linux goes down it starts a new night session,
+which carries on from the queue (at most 6 times).
+
+If the PC crashes, type the same two lines again. It carries on from the queue.
+
+### 3. Morning
+
+1. Open the newest page listed in `docs/morning/README.md`.
+2. Watch the clips it names (10 minutes at most). Clips are in `F:\Projects\gameboy\reports\morning\<date>\`.
+3. In a planning session, say what you think in plain words. It puts your answers into the queue.
+
+### What you do, and what you don't
+
+- You: specs for kits and moves, a look at the clips, play the game, say what feels off.
+- Not you: picking models, starting helpers, joining work, running checks.
+
+---
+
+## By hand: the character and game workflows
+
+The parts below still work for doing one thing yourself. Where they disagree with "How a day goes", that section wins. There are two jobs:
+the character workflow turns a model you find into a game-ready character; the game workflow makes battles look and feel finished. Pending:
+the pipeline doesn't call the new bone-map matcher by itself yet (see the end).
 
 ## The short version (since 2026-12-17)
 
@@ -12,7 +58,8 @@
 | `/route golden 3` | Three slices in a row |
 | `/route make the crit numbers bigger` | Any other task, split and handed out the same way |
 
-Type `/clear` between slices. For both at once, open two terminals and run one plan in each. The session switches itself to Sonnet at medium effort, so you don't have to pick a model.
+Type `/clear` between slices. `/route` is for one slice while you're there; its session runs on Sonnet at medium effort.
+(No longer holds: two terminals with one plan each. For several things at once, use the night shift.)
 
 The steps below explain what happens underneath, and still work when you want to do one by hand.
 
@@ -88,7 +135,8 @@ For a basic, light or heavy attack, a follow-up (an extra hit that triggers by i
    ```
    Build it: use the animate-moves skill on <the form path Claude gave you>, on Haiku.
    ```
-   Haiku (the small, cheap model) builds the movement, effects and sound, and reports.
+   Haiku (the small, cheap model) builds the movement, effects and sound, and reports. A move that must match a reference video or a
+   scene now goes to Opus instead: put it in the queue.
 4. **Watch it in the game.** Run `tools/godot.sh run`. To see only the movement, run `tools/viewer.sh alice` and open the Animations tab. Say what feels off in plain words.
 
 An ultimate (the big 5 to 8 second move) is different: ask Claude to "fill a shot card for Alice's ultimate" on Opus or Sonnet, then "animate this ultimate". It only builds once the pieces it needs in `docs/animation/cinematic-build-list.md` are marked done.
