@@ -2,79 +2,110 @@
 
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_cane.tscn" id="welt_light_cane"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_grip.tscn" id="welt_light_grip"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_charge.tscn" id="welt_light_charge"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_ball.tscn" id="welt_light_ball"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_beam_1.tscn" id="welt_light_beam_1"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_core.tscn" id="welt_light_core"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_beam_2.tscn" id="welt_light_beam_2"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_beam_3.tscn" id="welt_light_beam_3"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_slash.tscn" id="welt_light_slash"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_residue.tscn" id="welt_light_residue"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_recharge.tscn" id="welt_light_recharge"]
+[ext_resource type="Resource" path="res://content/presentation/backdrops/welt_light.tres" id="backdrop"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
-scene = ExtResource("welt_light_charge")
-start = 0.16
-seconds = 0.22
+scene = ExtResource("welt_light_cane")
+start = 0.05
+seconds = 0.32
 attach = 7
-offset = Vector3(0, -1.069, 0)
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
-scene = ExtResource("welt_light_beam_1")
-start = 0.34
-seconds = 0.16
-attach = 7
-offset = Vector3(0, -0.2, 0)
-fly_to = Vector3(0, 1.1, 0)
-stretch_to_target = true
-scale = 2.2
+scene = ExtResource("welt_light_grip")
+start = 0.06
+seconds = 0.27
+attach = 4
+bone = &"RightHand"
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
-scene = ExtResource("welt_light_beam_2")
-start = 0.99
-seconds = 0.16
-attach = 7
-offset = Vector3(0, -0.2, 0)
-fly_to = Vector3(0, 1.1, 0)
-stretch_to_target = true
-scale = 2.2
+scene = ExtResource("welt_light_charge")
+start = 0.26
+seconds = 0.43
+attach = 4
+bone = &"RightHand"
 
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")
-scene = ExtResource("welt_light_beam_3")
-start = 1.22
-seconds = 0.16
+scene = ExtResource("welt_light_cane")
+start = 0.42
+seconds = 0.32
 attach = 7
-offset = Vector3(0, -0.2, 0)
-fly_to = Vector3(0, 1.1, 0)
-stretch_to_target = true
-scale = 2.2
 
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
-scene = ExtResource("welt_light_slash")
-start = 1.29
-seconds = 0.5
-attach = 1
-offset = Vector3(0, 1.1, 0)
+scene = ExtResource("welt_light_ball")
+start = 0.61
+seconds = 0.46
+attach = 4
+bone = &"RightHand"
 
 [sub_resource type="Resource" id="e5"]
 script = ExtResource("entry")
-scene = ExtResource("welt_light_residue")
-start = 0.44
-seconds = 0.58
-attach = 1
-offset = Vector3(0, 1.1, 0)
+scene = ExtResource("welt_light_cane")
+start = 0.74
+seconds = 0.32
+attach = 7
 
 [sub_resource type="Resource" id="e6"]
 script = ExtResource("entry")
-scene = ExtResource("welt_light_recharge")
-start = 0.52
-seconds = 0.47
-attach = 7
-offset = Vector3(0, -0.78, 0)
+scene = ExtResource("welt_light_beam_1")
+start = 0.92
+seconds = 1.6
+attach = 1
+offset = Vector3(0.0, 1.1, 0.0)
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("entry")
+scene = ExtResource("welt_light_core")
+start = 0.97
+seconds = 0.3
+attach = 1
+offset = Vector3(0.0, 1.1, 0.0)
+
+[sub_resource type="Resource" id="e8"]
+script = ExtResource("entry")
+scene = ExtResource("welt_light_beam_2")
+start = 1.15
+seconds = 1.6
+attach = 1
+offset = Vector3(0.0, 1.1, 0.0)
+
+[sub_resource type="Resource" id="e9"]
+script = ExtResource("entry")
+scene = ExtResource("welt_light_core")
+start = 1.2
+seconds = 0.3
+attach = 1
+offset = Vector3(0.0, 1.1, 0.0)
+
+[sub_resource type="Resource" id="e10"]
+script = ExtResource("entry")
+scene = ExtResource("welt_light_beam_3")
+start = 1.38
+seconds = 1.6
+attach = 1
+offset = Vector3(0.0, 1.1, 0.0)
+
+[sub_resource type="Resource" id="e11"]
+script = ExtResource("entry")
+scene = ExtResource("welt_light_core")
+start = 1.43
+seconds = 0.3
+attach = 1
+offset = Vector3(0.0, 1.1, 0.0)
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11")])
+backdrop = ExtResource("backdrop")
