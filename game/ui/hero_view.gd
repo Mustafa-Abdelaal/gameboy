@@ -42,7 +42,7 @@ var _leaving: SubViewportContainer  # swaps: sliding out
 var _to_make := false  # swaps: the current look still has to be made
 var _making := -1  # swaps: the background task, or -1
 var _made: Array[Node3D] = []  # what that task made
-var _made_skin: SkinData
+var _made_skin: SkinData  # as the hero has it: worn() of a look with a base is a new object every time
 var _area := Control.new()
 var _standin := TextureRect.new()
 var _letter := CenterContainer.new()
@@ -249,15 +249,15 @@ func _collect_made() -> void:
 		if not WorkerThreadPool.is_task_completed(_making):
 			return
 		var model := _finish_making()
-		if _to_make and _made_skin == _skin.worn():
+		if _to_make and _made_skin == _skin:
 			_to_make = false
 			_build(model)
 		elif model != null:
 			model.free()
 	if _to_make:
-		_made_skin = _skin.worn()
+		_made_skin = _skin
 		_made = []
-		_making = WorkerThreadPool.add_task(_make.bind(_made_skin, _made), true, "hero model")
+		_making = WorkerThreadPool.add_task(_make.bind(_skin.worn(), _made), true, "hero model")
 
 
 static func _make(skin: SkinData, into: Array[Node3D]) -> void:

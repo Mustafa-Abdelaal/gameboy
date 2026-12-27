@@ -107,6 +107,22 @@ func test_swapping_keeps_the_old_hero_until_the_next_is_ready() -> void:
 	assert_int(_on_show().size()).is_equal(1)  # only one model stays in memory
 
 
+## A look built on another look: its worn() is a new object every time it is asked for.
+func test_swapping_to_a_look_with_a_base_shows_it_once() -> void:
+	await _swapping_on(&"mash")
+	var mash := _hero(&"mash")
+	var made := 1
+	for look in mash.skins:
+		if look.base == null:
+			continue
+		_view.show_hero(mash, look)
+		made += 1
+		await _built(made)
+		assert_int(_view.models_built).is_equal(made)
+		assert_bool(_view.has_model()).is_true()
+	assert_int(made).is_greater(1)
+
+
 func test_swapping_back_to_the_hero_still_on_show_makes_nothing() -> void:
 	await _swapping_on(&"mash")
 	var stage := _view.stage()

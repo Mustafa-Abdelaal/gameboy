@@ -108,7 +108,9 @@ Done when: every key press moves the bar and makes a sound, the background and b
 the right half, and every screen reached from the menu opens through the wipe. Built with it: the question box
 (`game/ui/choice_box.gd`) opens as a band from the middle.
 
-**Slice 2: team select.** Files: `game/main/team_select.*`, `game/ui/hero_view.gd`, `content/ui/team_select.tres`.
+**Slice 2: team select. Built 28 December.** Left over: a heavy hero (Gintoki, Jotaro) takes longer than 0.24 s to
+arrive (the old one stands there meanwhile), and the pick that fills the squad still costs one slow frame (0.28 to 0.43 s
+in the films, cause not found: it isn't the voice file, the sound file or making the gold button). Files: `game/main/team_select.*`, `game/ui/hero_view.gd`, `content/ui/team_select.tres`.
 Use the highlight for the hero grid (a slanted gold frame that travels), tint the background with the hero's element,
 put the hero's name behind the model as the big word, crop the model at the thighs, and swap heroes in 0.12 to 0.24 s with
 a small slide (Star Rail's time). Today a big flat head picture shows for a moment before the 3D model appears when the hero
