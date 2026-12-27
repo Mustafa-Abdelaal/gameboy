@@ -103,6 +103,30 @@ window steals keyboard focus. Rendering is the normal Forward+ renderer on mesa'
   computed on the CPU. Run captures in parallel only if you have cores to spare.
 - `verify.sh` stays headless with the Windows binary; captures are not part of it.
 
+### Filming with the graphics card (`CAPTURE_GPU=1`)
+
+Put `CAPTURE_GPU=1` in front of the same command and the Windows Godot films with the RTX 2060. It runs on a second
+Windows desktop that is never shown, so no window appears, nothing takes the keyboard, and no sound plays.
+Example: `CAPTURE_GPU=1 HEAVY_WAIT=3000 tools/heavy.sh tools/move_strip.sh /tmp/s.png welt heavy 120`
+
+- Works for `screenshot.sh`, `capture_clip.sh`, `move_strip.sh`, `move_frames.sh`, `fx_bench.sh`, `fighter_fx_bench.sh`.
+  Same arguments, same output files. Without it the software route is used, as before.
+- `check_pose_cover.sh`, `pipeline_probe.sh`, `face_sheet.sh`, tests and imports ignore it when started through `tools/heavy.sh`.
+  `heavy.sh` looks at the command's name: start the film script itself, not a script of your own around it.
+- Measured 27 Dec 2026: a still or a 12-picture strip 20 to 25 s (the very first one 56 s). Windows memory at most
+  2051 MB, graphics memory about 2.4 GB
+  (desktop included), the card at most 51 degrees.
+- Alice's heavy filmed both ways looks the same, except three things. The explosion's shape differs, but it also differs
+  between two films on the card. Subtitles and mouths sit at other frames, because voices follow the real clock.
+  So judge by eye, not by comparing pixels.
+- `tools/heavy.sh` asks for 2100 + 1000 MB of Windows memory and lets one such film run at a time on the whole PC.
+  A software film may run beside it when both fit.
+- The copy of the project is `F:\Caches\gameboy-gpu\<work folder>` (3.2 GB each). First time 8 minutes, then 2 s
+  (`tools/capture_mirror.sh` keeps a list of what it sent in `_lists`). Import new files first (`tools/godot.sh import`).
+- Its settings, saves and shader caches live in `F:\Caches\gameboy-gpu\_user`, never in the owner's own game folder.
+- `tools/capture/hidden_desktop.ps1` starts and stops Godot. When the caller stops or dies, or after 900 s
+  (`CAPTURE_GPU_MAX`), Windows ends Godot, so nothing stays running unseen.
+
 ## Effects cover the pose check (B24)
 
 `tools/check_pose_cover.sh` fails a move whose effects wash out too much of the fighters.
