@@ -33,9 +33,9 @@ running() { pgrep -af 'Godot_v4|blender\.exe' | grep -v 'heavy\.sh' | grep -vE '
 [ "$1" = --who ] && { running | cut -c1-200; exit 0; }
 plan=0; [ "$1" = --plan ] && { plan=1; shift; }
 here="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
-# An import on the Linux Godot. A CAUTIOUS GUESS, nobody has measured it yet (27 Dec 2026). The old guess of 2000 is the main suspect for the
-# freeze that day. Replace it with the peak in gameboy-heavy-peaks.tsv (column peak_mb, kind "import") once one ran alone.
-IMPORT_MB=4500
+# An import on the Linux Godot. Measured on 27 Dec 2026: 1024, 777 and 1002 MB (scripts, sounds, pictures, small shapes). None of them read in
+# a whole character model, which may need more, so this is not the bare peak. Peaks: gameboy-heavy-peaks.tsv, kind "import".
+IMPORT_MB=2500
 CONTENT_MB=1900   # the content check: 1842 MB, measured by the watchdog on 27 Dec 2026 (it was counted as 1500)
 GPU_MB=2100   # one graphics-card film: 1360 to 2051 MB of Windows memory (golden battle), measured 27 Dec 2026; its 1.9 GB on the card is not counted
 line="$*"; pool=both; mb=2000; linux_mb=""; alone=1; full=0; film=0
