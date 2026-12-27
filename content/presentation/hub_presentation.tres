@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_hub")
 id = &"hub"
-map_strip_height = 186.0
+map_strip_height = 196.0
 section_gap = 10
 map_column_width = 170.0
 map_row_height = 58.0
