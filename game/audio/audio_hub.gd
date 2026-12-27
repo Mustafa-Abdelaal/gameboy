@@ -42,6 +42,7 @@ var _music_held := false  # stop_music was called: the scene's music stays off u
 var _music_override := &""  # plays instead of the scene's own music (a boss track); empty = none
 var _music_tween: Tween
 var _streams := {}  # key -> AudioStream
+var _warming: Array[String] = []  # files being read in the background (warm)
 var _ducked := false
 var _silence := 0.0  # 0 = the music as it is, 1 = none of it (silence_music)
 var _silence_to := 0.0
@@ -600,6 +601,38 @@ func _loop_again(player: AudioStreamPlayer) -> void:
 		player.play()  # backup in case the stream's own loop flag was lost
 
 
+## Reads the files of these sounds (their variants and layers too) in the background, so the first play of
+## one doesn't stop the picture while the disk is read. A sound that is asked for sooner still plays at once.
+func warm(keys: Array[StringName]) -> void:
+	for key in keys:
+		var entry := map.entry(key) if map != null else null
+		if entry == null:
+			continue
+		var paths: Array[String] = [entry.path]
+		paths.append_array(entry.variants)
+		for layer_key in entry.layers:
+			var layer := map.entry(layer_key)
+			if layer != null:
+				paths.append(layer.path)
+				paths.append_array(layer.variants)
+		for path in paths:
+			if path.is_empty() or path in _warming or _streams.has(_cache_key(path)) or not ResourceLoader.exists(path):
+				continue
+			if ResourceLoader.load_threaded_request(path) == OK:
+				_warming.append(path)
+
+
+## Keeps the background files that are ready.
+func _collect_warm() -> void:
+	for path: String in _warming.duplicate():
+		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			_stream_for_path(path)
+
+
+static func _cache_key(path: String, loop := false, loop_from := 0.0) -> String:
+	return "%s|%s|%s" % [path, loop, loop_from]
+
+
 func _stream_for(entry: AudioEntry, loop := false) -> AudioStream:
 	if entry == null:
 		return null
@@ -609,11 +642,14 @@ func _stream_for(entry: AudioEntry, loop := false) -> AudioStream:
 func _stream_for_path(path: String, loop := false, loop_from := 0.0) -> AudioStream:
 	if path.is_empty():
 		return null
-	var cache_key := "%s|%s|%s" % [path, loop, loop_from]
+	var cache_key := _cache_key(path, loop, loop_from)
 	if _streams.has(cache_key):
 		return _streams[cache_key]
 	var stream: AudioStream = null
-	if ResourceLoader.exists(path):
+	if path in _warming:
+		_warming.erase(path)
+		stream = ResourceLoader.load_threaded_get(path) as AudioStream  # waits if it isn't ready yet
+	elif ResourceLoader.exists(path):
 		stream = load(path) as AudioStream
 	if stream is AudioStreamOggVorbis and loop:
 		var ogg := (stream as AudioStreamOggVorbis).duplicate() as AudioStreamOggVorbis
@@ -632,6 +668,7 @@ func _stream_for_path(path: String, loop := false, loop_from := 0.0) -> AudioStr
 # --- Buttons and scene music ---------------------------------------------------
 
 func _process(_delta: float) -> void:
+	_collect_warm()
 	var ticks := Time.get_ticks_msec()
 	_fade_duck((ticks - _duck_ticks) / 1000.0)  # tune-ok
 	_fade_silence((ticks - _duck_ticks) / 1000.0)  # tune-ok
