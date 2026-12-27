@@ -12,8 +12,8 @@ var chips: StatusChips
 var _layers_label: Label
 var _toughness: ToughnessBar
 var _boss := false
-var _weaknesses: HBoxContainer  # empty and hidden until there is data: it takes no space
-var _class_icon: TextureRect  # the same
+var _weaknesses: WeaknessRow  # enemies only; with no data it is hidden and takes no space
+var _class_mark: ClassMark  # the same
 var _hp_bar: TrailBar
 var _hp := 0
 var _bare := false  # a hero's bottom card carries name, bars and statuses, so the 3D model stays uncovered
@@ -31,11 +31,8 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_name_label.add_theme_font_size_override("font_size", _hud.tag_name_font_size if unit.is_party() else _hud.enemy_tag_name_font_size)
 	_name_label.add_theme_constant_override("outline_size", _hud.tag_outline_size)
 	var enemy := not unit.is_party()
-	_weaknesses = HBoxContainer.new()
-	_weaknesses.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_weaknesses.alignment = BoxContainer.ALIGNMENT_CENTER
-	_weaknesses.add_theme_constant_override("separation", int(_hud.weakness_gap))
-	_weaknesses.visible = false
+	_weaknesses = WeaknessRow.new()
+	_weaknesses.setup(_hud, unit.weaknesses if enemy else ([] as Array[StringName]))
 	add_child(_weaknesses)
 	_layers_label = Label.new()
 	_layers_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -51,13 +48,9 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	var bars := HBoxContainer.new()
 	bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bars)
-	_class_icon = TextureRect.new()
-	_class_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_class_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_class_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_class_icon.custom_minimum_size = Vector2.ONE * _hud.class_icon_size
-	_class_icon.visible = false
-	bars.add_child(_class_icon)
+	_class_mark = ClassMark.new()
+	_class_mark.setup(_hud, unit.combat_class if enemy else &"")
+	bars.add_child(_class_mark)
 	var bar_height := _hud.enemy_bar_height if enemy else _hud.tag_bar_height
 	_hp_bar = TrailBar.new()
 	_hp_bar.setup(_hud, config.enemy_hp_color if enemy else config.party_hp_color, config.bar_background_color, bar_height)
@@ -76,26 +69,13 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 		_apply_bare()
 
 
-## The damage types this enemy is weak to, shown as icons above the toughness bar (at most weakness_max).
-func set_weaknesses(icons: Array[Texture2D]) -> void:
-	for child in _weaknesses.get_children():
-		_weaknesses.remove_child(child)
-		child.queue_free()
-	for icon in icons.slice(0, _hud.weakness_max):
-		var picture := TextureRect.new()
-		picture.texture = icon
-		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		picture.custom_minimum_size = Vector2.ONE * _hud.weakness_icon_size
-		_weaknesses.add_child(picture)
-	_weaknesses.visible = not icons.is_empty() and not _layers_label.visible
-
-
-## The enemy's class, as an icon left of its HP bar; null takes it off.
-func set_class_icon(icon: Texture2D) -> void:
-	_class_icon.texture = icon
-	_class_icon.visible = icon != null
+## While a move is picked: `picking` when it can target this unit, the move's `elements`, and the
+## damage multiplier from the two sides' class and combat type (1 = no arrow).
+func set_match(picking: bool, elements: Array[StringName] = [], multiplier := 1.0) -> void:
+	if _boss:
+		return  # the wide bar shows the boss's
+	_weaknesses.set_match(picking, elements)
+	_class_mark.set_multiplier(multiplier)
 
 
 ## Back-row heroes show no bars over the model (their card has them),
@@ -139,7 +119,7 @@ func set_layers(left: int, most: int, broken := false) -> void:
 	_layers_label.visible = most > 0 and broken
 	_toughness.visible = most > 0 and not _boss
 	_toughness.set_layers(left, most, broken)
-	_weaknesses.visible = _weaknesses.get_child_count() > 0 and not _layers_label.visible
+	_weaknesses.visible = _weaknesses.get_child_count() > 0 and not _layers_label.visible and not _boss
 	if broken:
 		_layers_label.text = "BROKEN"
 		_layers_label.add_theme_color_override("font_color", _config.crit_color)
@@ -171,6 +151,8 @@ func follow(screen_point: Vector2) -> void:
 ## The boss's bars are the wide ones at the top of the screen: its tag keeps only the status chips and BROKEN.
 func set_boss_mode() -> void:
 	_boss = true
+	_weaknesses.visible = false
+	_class_mark.visible = false
 	_toughness.visible = false
 	_name_label.visible = false
 	_hp_bar.visible = false

@@ -85,3 +85,33 @@ func test_the_aimed_ultimates_button_is_on_screen() -> void:
 	hud.show_aim(move, battle.sim.party[0])
 	await get_tree().process_frame
 	assert_bool(hud.get_global_rect().encloses(hud._aim_button.get_global_rect())).is_true()
+
+
+func test_weakness_row_lights_what_the_move_matches_and_a_missing_icon_still_shows() -> void:
+	var hud: HudConfig = (load("res://content/presentation/battle_presentation.tres") as BattlePresentationConfig).hud
+	var row: WeaknessRow = auto_free(WeaknessRow.new())
+	add_child(row)
+	row.setup(hud, [&"fire", &"no_such_element"] as Array[StringName])
+	assert_int(row.get_child_count()).is_equal(2)  # no picture: AttributeBadge draws the letter diamond
+	row.set_match(true, [&"fire"] as Array[StringName])
+	var lit: WeaknessRow.Mark = row.get_child(0)
+	var other: WeaknessRow.Mark = row.get_child(1)
+	assert_float(lit.custom_minimum_size.x).is_equal(hud.weakness_match_size)
+	assert_float(other.modulate.a).is_equal_approx(hud.weakness_dim_alpha, 0.001)
+	row.set_match(false)
+	assert_float(lit.custom_minimum_size.x).is_equal(hud.weakness_icon_size)
+	assert_float(other.modulate.a).is_equal(1.0)
+
+
+func test_advantage_arrow_shows_only_away_from_one() -> void:
+	var hud: HudConfig = (load("res://content/presentation/battle_presentation.tres") as BattlePresentationConfig).hud
+	var arrow: AdvantageArrow = auto_free(AdvantageArrow.new())
+	add_child(arrow)
+	arrow.setup(hud)
+	arrow.set_value(1.0)
+	assert_bool(arrow.visible).is_false()
+	arrow.set_value(2.0)
+	assert_bool(arrow.visible).is_true()
+	assert_str(arrow.text()).is_equal("x2")
+	arrow.set_value(0.5)
+	assert_str(arrow.text()).is_equal("x0.5")

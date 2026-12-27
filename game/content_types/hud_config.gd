@@ -265,6 +265,22 @@ extends Resource
 @export var weakness_gap: float
 @export var weakness_max: int
 @export var class_icon_size: float
+## Elements and classes (battle display slice 7): a weakness the picked move matches (size, glow), the others'
+## opacity; the advantage arrow; the target plate's icons and the room they take from the name; where the
+## red "this enemy has the advantage" arrow sits on a hero card.
+@export var weakness_match_size: float
+@export var weakness_glow_width: float
+@export var weakness_glow_color: Color
+@export var weakness_dim_alpha: float
+@export var advantage_up_color: Color
+@export var advantage_down_color: Color
+@export var advantage_arrow_size: Vector2
+@export var advantage_line_width: float
+@export var advantage_font_size: int
+@export var advantage_gap: float
+@export var plate_icon_size: float
+@export var plate_icons_width: float
+@export var card_threat_position: Vector2
 @export var enemy_status_size: float
 @export var enemy_status_max: int
 @export var tag_hero_width_share: float
