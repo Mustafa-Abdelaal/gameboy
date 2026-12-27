@@ -177,33 +177,40 @@ What was still wrong after the first pass. Seconds are of our own move; Star Rai
 | Light 0.23-0.77, pull-back | one flight back that slows down evenly | ten small jolts | even slowing down |
 | Heavy 4.1, home | cut from the dome straight to the waiting view | a second close view that drifts for 2 s, then a glide | the same cut, and a shorter end |
 
-### Archer's result, measured with the probe (before, then after)
+### Archer's result, measured with the probe (before, after the first pass, after the second)
 
 A jerk is a speed change too big for one picture. "Still" is time spent with nothing of that kind moving.
 
 | Measure | Basic | Light | Heavy |
 |---|---|---|---|
-| Body still | 0.08 s, 0 | 0.17 s, 0 | 1.95 s, 2.15 s |
-| Weapon still | 0.08 s, 0 | 0.17 s, 0.23 s | 4.12 s, 4.12 s |
-| Cloth and hair still | 0.08 s, 0 | 0.17 s, 0 | 2.82 s, 0.55 s |
-| Body jerks | 39, 37 | 6, 16 | 12, 12 |
-| Weapon jerks | 30, 29 | 0, 6 | 2, 2 |
-| Camera jerks | 51, 45 | 5, 10 | 9, 7 |
-| Worst camera jerk (m/s in one picture) | 23.9, 13.9 | 13.9, 2.6 | 1.8, 1.8 |
+| Body still | 0.08 s, 0, 0 | 0.17 s, 0, 0 | 1.95 s, 2.15 s, 2.15 s |
+| Weapon still | 0.08 s, 0, 0 | 0.17 s, 0.23 s, 0.23 s | 4.12 s, 4.12 s, 4.12 s |
+| Cloth and hair still | 0.08 s, 0, 0 | 0.17 s, 0, 0 | 2.82 s, 0.55 s, 0.55 s |
+| Body jerks | 39, 37, 37 | 6, 16, 16 | 12, 12, 12 |
+| Weapon jerks | 30, 29, 29 | 0, 6, 6 | 2, 2, 2 |
+| Camera jerks | 51, 45, 7 | 5, 10, 1 | 9, 7, 7 |
+| Worst camera jerk (m/s in one picture) | 23.9, 13.9, 3.1 | 13.9, 2.6, 2.6 | 1.8, 1.8, 1.8 |
 
 The light has more jerks than before because his clip used to jump 0.3 s ahead over the swing, and now the swing is
 played. The heavy's still body is Star Rail's own held bow pose: camera drift and wind on the coat cover it.
+The light's swords spin in place during their 0.23 s, so it does not read as a stop. The heavy's last 7 camera jerks
+lie under the white flashes of the hit.
 
 ### What still differs from Archer's reference
 
-- Basic: the thin X of light in the lunge is thicker and stays longer than Star Rail's. On the way home he leaps close
-  to the camera and Star Rail cuts to the waiting view; ours glides back.
+- Basic: he is small during the dash (about a quarter of the picture's height, Star Rail about half), and there is one
+  extra cut at about 0.25 s. Our enemy stands 11.6 m away, too far for Star Rail's single camera move.
+- Basic: after the cut home he is still in the air and lands by about 2.1 s. In Star Rail he already stands there.
+- Basic: the X looks paler than Star Rail's, because our sky is bright and theirs is dark. The floating enemy's head
+  touches the top edge of the picture.
 - All three: the waiting view shows him at about half the picture's height, Star Rail's at almost nine tenths. That is
   the shared battle camera, not his data.
-- Heavy: ours holds the waiting view about two seconds longer at the end.
 
 ### Traps found on Archer
 
+- **A cut home needs two cuts, one for the body and one for the camera.** The body path runs on the clip's time, which
+  is 2 to 3 pictures behind the camera after a hit freeze. For one shared picture, his body cuts at 51 and the camera at 54.
+- **Cut into a dash only when he is already in the new picture.** Two pictures too early and the shot is empty.
 - **In a dash, the body and the camera must travel together.** His camera ran ahead of him, so he left the picture at
   the edge. Give the body path an `in_out` stretch over the same pictures as the camera's keys, then check a still from
   the middle of the dash.
