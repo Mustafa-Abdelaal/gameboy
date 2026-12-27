@@ -93,6 +93,7 @@ Rules every screen follows:
 | Highlight | `game/ui/ui_highlight.gd` | One gold bar that travels to the focused entry of a list |
 | Background | `game/ui/menu_backdrop.gd` + `.gdshader` | Moving slanted light; `set_tint(colour)` follows the choice |
 | Big word | `game/ui/ghost_word.gd` | Huge faint lettering behind the character |
+| Mouse and keys | `UiFx.focus_on_hover()` | Moving the pointer onto an entry highlights it; a resting pointer does not |
 | Entrances | `UiFx.enter()` in `game/ui/ui_fx.gd` | Slides a list or a panel in, piece by piece, without moving its click area |
 | Sounds | `game/ui/ui_sounds.gd` + `ui_*` lines in `content/audio/audio.tres` | A tick for every move by key or gamepad, a whoosh for a wipe |
 | Lettering | `content/ui/display_font.tres` | Heavy, narrow, slanted Saira for titles and lists |
@@ -110,7 +111,9 @@ the right half, and every screen reached from the menu opens through the wipe. B
 **Slice 2: team select.** Files: `game/main/team_select.*`, `game/ui/hero_view.gd`, `content/ui/team_select.tres`.
 Use the highlight for the hero grid (a slanted gold frame that travels), tint the background with the hero's element,
 put the hero's name behind the model as the big word, crop the model at the thighs, and swap heroes in 0.12 to 0.24 s with
-a small slide (Star Rail's time). Done when: `tests/integration/test_team_select*.gd` pass, and holding a
+a small slide (Star Rail's time). Replace every
+`mouse_entered.connect(grab_focus)` (`game/main/squad_place.gd`, `game/ui/roster_grid.gd`, `filter_chips.gd`) with
+`UiFx.focus_on_hover(button)`, so a pointer that only rests there can't steal the highlight. Done when: `tests/integration/test_team_select*.gd` pass, and holding a
 direction key runs through the grid without the model making it stutter.
 
 **Slice 3: pop-ups, options and pause.** Files: `game/main/options.*`,

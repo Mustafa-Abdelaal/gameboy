@@ -85,3 +85,29 @@ func test_only_the_main_menu_asks_for_the_closer_hero() -> void:
 	var view: HeroView = _open().get_node("%LeaderSlot/Leader")
 	assert_float(view.closeness).is_greater(1.0)
 	assert_float((auto_free(HeroView.new()) as HeroView).closeness).is_equal(1.0)
+
+
+func _pointer_enters(button: Button, relative: Vector2) -> void:
+	var motion := InputEventMouseMotion.new()
+	motion.relative = relative
+	button.mouse_entered.emit()
+	button.gui_input.emit(motion)
+
+
+func test_a_resting_pointer_does_not_steal_the_highlight() -> void:
+	var menu := _open()
+	var bar: UiHighlight = menu.get_node("%Highlight")
+	var options: Button = menu.get_node("%OptionsButton")
+	_pointer_enters(options, Vector2.ZERO)
+	assert_object(bar.chosen()).is_same(menu.get_node("%StartButton"))
+	_pointer_enters(options, Vector2.DOWN)
+	assert_object(bar.chosen()).is_same(options)
+
+
+func test_the_list_goes_round() -> void:
+	var menu := _open()
+	var start: Button = menu.get_node("%StartButton")
+	var last := start.find_valid_focus_neighbor(SIDE_TOP) as Button
+	assert_object(last).is_not_null()
+	assert_object(last.get_parent()).is_same(start.get_parent())
+	assert_object(last.find_valid_focus_neighbor(SIDE_BOTTOM)).is_same(start)

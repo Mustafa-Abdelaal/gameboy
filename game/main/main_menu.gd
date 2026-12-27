@@ -108,10 +108,20 @@ func _ready() -> void:
 			(child as Button).focus_entered.connect(_explain.bind(child))
 	var highlight: UiHighlight = %Highlight
 	highlight.track(entries)
+	_join_ends(entries)
 	_explain(_start_button)
 	_show_leader(emblem)
 	var arriving: Array = [%Tag, %TitleTop, %TitleBottom, highlight]
 	UiFx.enter(arriving + %Menu.get_children(), Vector2(-UiStyle.get_style().enter_slide, 0.0))
+
+
+## Down on the last entry goes to the first, and up on the first to the last.
+func _join_ends(entries: Array[Button]) -> void:
+	var shown := entries.filter(func(entry: Button) -> bool: return entry.visible)
+	var first: Button = shown.front()
+	var last: Button = shown.back()
+	first.focus_neighbor_top = first.get_path_to(last)
+	last.focus_neighbor_bottom = last.get_path_to(first)
 
 
 ## Everything around the list answers the highlighted entry: the line that explains it, the big faint

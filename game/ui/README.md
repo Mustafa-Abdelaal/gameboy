@@ -13,6 +13,7 @@ Plan and the measured times of real games: `docs/plans/ui-polish.md`. Every time
 | `MenuBackdrop` | the moving sky | `UiTheme.swap_background(self)` returns it; `set_tint(color)` and `nudge(-1 or 1)` when the choice changes |
 | `GhostWord` | a huge faint word behind the hero | `show_word(text, side)` |
 | `UiFx.enter` | things slide in one after another | `UiFx.enter(nodes, Vector2(-150, 0))`; usable from the first moment |
+| `UiFx.focus_on_hover` | a moving pointer highlights an entry, a resting one doesn't | built into `MenuEntry`; call it on other buttons |
 | `UiSounds` | direction keys and gamepad tick like the mouse does | comes with `swap_background`, or `UiSounds.listen(self)` |
 | `SlantStrip`, `Slant` | the leaning dark strip and the leaning shape itself | put a Label in the strip; `Slant.fill` inside `_draw` |
 | `HeroView.closeness` | the hero stands closer, from the knees up | set it above 1 before `show_hero` |

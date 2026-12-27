@@ -54,9 +54,7 @@ static func _decorate(button: BaseButton) -> void:
 	button.set_meta("ui_fx", true)
 	var style := UiStyle.get_style()
 	if button is Button and (button as Button).theme_type_variation == &"MenuEntry":
-		button.mouse_entered.connect(func() -> void:  # UiHighlight draws the bar and follows the focus
-			if not button.disabled:
-				button.grab_focus())
+		UiFx.focus_on_hover(button)  # UiHighlight draws the bar and follows the focus
 		return
 	var bar: ColorRect = null
 	if button.get_class() == "Button":

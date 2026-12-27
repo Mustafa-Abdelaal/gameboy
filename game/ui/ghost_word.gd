@@ -1,7 +1,7 @@
 class_name GhostWord
 extends Control
 ## A huge faint word behind the hero: the name of what is highlighted. The old word leaves, the new one
-## slides in. Drawn, not a Label, because it may run off the window. Look and times: UiStyle.
+## slides in. It starts at the left edge, so the hero never hides a short word. Drawn, not a Label, because it may run off the window. Look and times: UiStyle.
 
 @export var word_font: Font = preload("res://content/ui/display_font.tres")
 
@@ -43,6 +43,6 @@ func _draw() -> void:
 	var fit := minf(size.x / maxf(wide, 1.0), 1.0)
 	var eased := ease(_shown, 0.4)  # tune-ok: look only
 	var slide := (1.0 - eased) * style.ghost_slide * _side
-	draw_set_transform(Vector2((size.x - wide * fit) / 2.0 + slide, size.y / 2.0), -style.ghost_tilt, Vector2.ONE * fit)
+	draw_set_transform(Vector2(slide, size.y / 2.0), -style.ghost_tilt, Vector2.ONE * fit)
 	var fill := Color(style.ghost_color, style.ghost_color.a * _shown)
 	draw_string(word_font, Vector2.ZERO, word, HORIZONTAL_ALIGNMENT_LEFT, -1.0, style.ghost_size, fill)

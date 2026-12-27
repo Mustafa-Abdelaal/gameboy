@@ -69,3 +69,18 @@ static func _enter_one(node: Control, delay: float) -> void:
 	var t := node.create_tween().set_parallel(true).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 	t.tween_property(node, "modulate:a", 1.0, time / 2.0).set_delay(delay)
 	t.tween_property(node, "offset_transform_position", Vector2.ZERO, time).set_delay(delay)
+
+
+## The mouse and the keys share one highlight: moving the pointer onto a button highlights it. A pointer
+## that only rests where a button appears does nothing, so it can't steal the highlight from the keys.
+static func focus_on_hover(button: Control) -> void:
+	var entered := [false]
+	button.mouse_entered.connect(func() -> void: entered[0] = true)
+	button.mouse_exited.connect(func() -> void: entered[0] = false)
+	button.gui_input.connect(func(event: InputEvent) -> void:
+		var motion := event as InputEventMouseMotion
+		if motion == null or not entered[0] or motion.relative == Vector2.ZERO:
+			return
+		entered[0] = false
+		if not (button is BaseButton and (button as BaseButton).disabled):
+			button.grab_focus())

@@ -112,7 +112,7 @@ func _build(question: String, answers: PackedStringArray) -> void:
 		button.custom_minimum_size.y = style.dialog_button_height
 		button.add_theme_font_size_override("font_size", style.dialog_button_size)
 		button.pressed.connect(answer.bind(i))
-		button.mouse_entered.connect(button.grab_focus)  # one mark for mouse and keys
+		UiFx.focus_on_hover(button)  # one mark for mouse and keys
 		rows.add_child(button)
 		buttons.append(button)
 	_show_opened()
