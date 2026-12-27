@@ -54,7 +54,7 @@ case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; al
 # With the Linux Godot (every worktree of tools/worktree.sh uses it) tests, checks and imports use WSL memory. Blender stays a Windows program.
 case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) ;; *) [ $pool = wsl ] || { pool=wsl; mb=${linux_mb:-$mb}; linux_mb=""; } ;; esac ;; esac
 # One small test file or the content check on the Linux Godot: 1.0 to 1.3 GB, measured 26 and 27 Dec 2026 (2500 is the Windows number).
-[ $pool = wsl ] && case "$line" in *test_battle_scene*|*test_content_registry*) ;; *validate_content.gd*) mb=$CONTENT_MB ;; *test.sh*res://*) mb=1500 ;; esac
+[ $pool = wsl ] && case "$line" in *test_battle_scene*|*test_content_registry*) ;; *validate_content.gd*) mb=$CONTENT_MB ;; *test.sh*res://*) mb=2000 ;; esac
 import=0; [ $full = 1 ] || case "$line" in *"godot.sh import"*|*" --import"*|*make_icons.sh*) import=1 ;; esac
 [ $import = 1 ] && [ $pool = wsl ] && mb=$IMPORT_MB
 # these bring a model into the game and run an import on the way
@@ -88,7 +88,7 @@ settle=60; [ $pool = wsl ] && [ $film = 0 ] && [ $mb -le $CONTENT_MB ] && settle
 FULL_MB=4200   # a film: 2.7 GB of its own plus 1.4 GB shared, measured 4204 MB on 25 Dec 2026
 GAME_HOST_MB=2000   # the same, while a big game runs
 HOST_MB=500     # Windows must have this much free when a Linux job starts (WSL lives in Windows memory)
-CHECK_MB=1950  # a --headless check or test file, measured 1584 to 1949 MB by the watchdog on 27 Dec 2026 (it was counted as 1500)
+CHECK_MB=2000  # a --headless check or test file, measured 1584 to 1985 MB by the watchdog on 27 Dec 2026 (it was counted as 1500)
 BATTLE_TEST_MB=2100   # tests/integration/test_battle_scene.gd alone, measured 1845 MB on 26 Dec 2026
 REGISTRY_TEST_MB=2000   # tests/integration/test_content_registry.gd alone, measured 1761 MB on 26 Dec 2026
 wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_MB -v all=$REGISTRY_TEST_MB -v small=$CHECK_MB -v imp=$IMPORT_MB -v con=$CONTENT_MB '$2 ~ /^Godot_v4/ && /linux/ {g=(/ --import( |$)/ ? imp : /validate_content/ ? con : /test_battle_scene/ ? big : /test_content_registry/ ? all : / --headless/ ? small : full)-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
