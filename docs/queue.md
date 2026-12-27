@@ -16,6 +16,7 @@ handoff (`docs/handoffs/2026-12-27-mega/START.md`) checked against git history.
 
 | What | Folder | State | Needs |
 |---|---|---|---|
+| J0 Measure one import, alone, before any helper starts (skip while a game is open) | helper-2 | READY | `GODOT_BIN=~/.local/opt/godot/Godot_v4.8-stable_linux.x86_64 HEAVY_WAIT=3000 tools/heavy.sh tools/godot.sh import`, then put the peak from `~/.cache/gameboy-heavy-peaks.tsv` plus about 10% in `IMPORT_MB` in `tools/heavy.sh`. This folder has new files to read in, so the number is honest |
 | J1 Battle display: status icons, top of the screen (boss bar, move banner, damage numbers), long move names | helper-2 | READY | Built and merged with main. Run its tests, look at stills, join |
 | J2 Madara: his own entrance, hit, defeat and victory moves, better light (wall of fire) | check | READY | Look at the pictures, run its tests, join. `helper-1` is inside it |
 
