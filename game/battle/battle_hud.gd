@@ -104,7 +104,7 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	var corner := Control.new()
 	corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_column.add_child(corner)
-	_place_from_corner(corner, Rect2())
+	corner.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	corner.add_child(_aim_button)
 	_build_strip()
 
@@ -338,7 +338,7 @@ func set_keys(title: String, items: Array) -> void:
 		_strip_items.add_child(group)
 	_strip.visible = not items.is_empty()
 	_strip_title.text = title
-	_strip_title.visible = not title.is_empty()
+	_strip_title.visible = not title.is_empty() and not _aim_button.visible  # the big button names the move
 
 
 func set_points(value: int, max_points: int, animate := true) -> void:
