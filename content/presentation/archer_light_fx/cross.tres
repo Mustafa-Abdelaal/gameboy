@@ -1804,8 +1804,8 @@ shader_parameter/torn_start = 0.35
 shader_parameter/torn_end = 0.7
 shader_parameter/grain = Vector2(2.6, 3.2)
 shader_parameter/speed = 0.4
-shader_parameter/seed = 0.6
-shader_parameter/opacity = 0.6
+shader_parameter/seed = 0.4
+shader_parameter/opacity = 0.5
 shader_parameter/soft = 0.25
 shader_parameter/floor_cut = -0.3
 
@@ -1835,8 +1835,8 @@ shader_parameter/torn_start = 0.35
 shader_parameter/torn_end = 0.7
 shader_parameter/grain = Vector2(2.6, 3.2)
 shader_parameter/speed = 0.4
-shader_parameter/seed = 2.2
-shader_parameter/opacity = 0.6
+shader_parameter/seed = -0.6
+shader_parameter/opacity = 0.5
 shader_parameter/soft = 0.25
 shader_parameter/floor_cut = -0.3
 
@@ -1866,8 +1866,8 @@ shader_parameter/torn_start = 0.35
 shader_parameter/torn_end = 0.7
 shader_parameter/grain = Vector2(2.6, 3.2)
 shader_parameter/speed = 0.4
-shader_parameter/seed = 3.1
-shader_parameter/opacity = 0.6
+shader_parameter/seed = 0.9
+shader_parameter/opacity = 0.5
 shader_parameter/soft = 0.25
 shader_parameter/floor_cut = -0.3
 
