@@ -22,14 +22,14 @@ they name starts again.
 |---|---|---|---|
 | J0 Measure one import, alone, before any helper starts (skip while a game is open) | helper-2 | RUNNING | `GODOT_BIN=~/.local/opt/godot/Godot_v4.8-stable_linux.x86_64 HEAVY_WAIT=3000 tools/heavy.sh tools/godot.sh import`, then put the peak from `~/.cache/gameboy-heavy-peaks.tsv` plus about 10% in `IMPORT_MB` in `tools/heavy.sh`. This folder has new files to read in, so the number is honest |
 | J1 Battle display: status icons, top of the screen (boss bar, move banner, damage numbers), long move names | helper-2 | RUNNING | Built and merged with main. Run its tests, look at stills, join |
-| J2 Madara: his own entrance, hit, defeat and victory moves, better light (wall of fire) | check | RUNNING | Look at the pictures, run its tests, join. `helper-1` is inside it |
+| J2 Madara: his own entrance, hit, defeat and victory moves, better light (wall of fire) | check | DONE | Joined 27 December. Tests and content check pass, pictures looked at |
 
 ## Animation lane (2 helpers at most, two different heroes)
 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
 | A11 Welt's basic, light, heavy: as fluid as Star Rail, and write down how | RUNNING | helper-4 | Opus | |
-| A12 Madara's light: the cinematic fire | READY | check | Opus | J2 joined |
+| A12 Madara's light: the cinematic fire | RUNNING | check | Opus | J2 joined |
 | A13 Archer's basic, light, heavy: as fluid as Star Rail | READY | any | Opus | A11 |
 | A14 Madara's heavy: Susanoo's look, and hits with weight | READY | check | Opus | J2 and A12 |
 | A15 Madara: fluid body movement in every move | READY | check | Opus | A11 and A14 |
