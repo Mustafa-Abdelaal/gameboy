@@ -272,6 +272,8 @@ func begin(ev: BattleEvent, timeline: MoveTimeline, clip: StringName) -> void:
 	if clip != &"" and not timeline.hits_in_turn:
 		marks = Content.registry.clip_marks(view.holder_id(), clip)
 		gap = Content.registry.clip_marks_gap(view.holder_id(), clip)
+		if timeline.fit_clip and not marks.is_empty() and not timeline.fit_marks.is_empty():
+			marks = timeline.fit_marks
 	_use_clip = not marks.is_empty()
 	_contacts = contact_times(timeline, ev.move.hit_count(), marks, view.clip_length(clip), gap)
 	_warped = timeline.fit_clip and _use_clip
@@ -644,7 +646,8 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			else:
 				_b._sfx(cue.name, cue.muffled)
 		&"flash":
-			await target.flash(AnimationResolver.event_context(ev), _b._hit_tier(ev, ev.move), _b._flash_share(ev.target), _b._blow_dir(ev)).finished
+			await target.flash(AnimationResolver.event_context(ev), _b._hit_tier(ev, ev.move),
+					_b._flash_share(ev.target) * (cue.amount if cue.amount > 0.0 else 1.0), _b._blow_dir(ev)).finished
 		&"number":
 			_b._show_damage(ev)
 		&"camera_shot":
@@ -1199,6 +1202,7 @@ func _start_schedule(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, ta
 		player = _new_schedule_player()
 		_extra_schedule_players.append(player)
 	player.thing_config = _b.config.prop_cues if _b.get("config") != null else null
+	player.lighting = _b.get("lighting")
 	player.play(schedule, actor, target, _enemy_views(ev), _b._camera, arena, _contact_in(cue, ev))
 	if not player.is_playing():
 		return

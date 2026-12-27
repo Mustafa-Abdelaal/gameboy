@@ -8,11 +8,13 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_basic.tres" id="tl_basic"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_light.tres" id="tl_light"]
+[ext_resource type="Texture2D" path="res://assets/icons/jotaro.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"jotaro_default"
 display_name = "Jotaro (Default)"
+portrait = ExtResource("portrait_tex")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle_Calm"

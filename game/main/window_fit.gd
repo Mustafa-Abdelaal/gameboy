@@ -5,7 +5,7 @@ extends RefCounted
 ## added on top; this keeps the whole window (with borders) inside the usable
 ## screen area and centres it.
 
-const MIN_WIDTH := 640  # UI limit, not gameplay
+const MIN_WIDTH := 960  # UI limit, not gameplay: the smallest window every menu fits in (16:9, so 960x540)
 const FILL_REQUEST := 1920  # UI limit: ask for this wide, fit_size shrinks it to the biggest 16:9 that fits the screen
 
 
@@ -39,6 +39,7 @@ static func fit_size(requested_width: int, usable_size: Vector2i, border_size: V
 static func apply(requested_width: int) -> Vector2i:
 	if DisplayServer.get_name() == "headless":
 		return Vector2i.ZERO
+	DisplayServer.window_set_min_size(Vector2i(MIN_WIDTH, roundi(MIN_WIDTH * 9.0 / 16.0)))
 	if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
 		return Vector2i.ZERO
 	var screen := DisplayServer.window_get_current_screen()

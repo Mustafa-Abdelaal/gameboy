@@ -1,0 +1,181 @@
+[gd_resource type="Resource" script_class="ToonPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/toon_preset.gd" id="s_preset"]
+[ext_resource type="Script" path="res://game/content_types/toon_surface.gd" id="s_surface"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_bow/archer_bow_color.png" id="c0"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_bow/archer_bow_lightmap.png" id="l0"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_bow/archer_bow_ramp_warm.png" id="w0"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_bow/archer_bow_ramp_cool.png" id="k0"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_spiral_sword/archer_spiral_sword_color.png" id="c1"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_spiral_sword/archer_spiral_sword_lightmap.png" id="l1"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_spiral_sword/archer_spiral_sword_ramp_warm.png" id="w1"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_spiral_sword/archer_spiral_sword_ramp_cool.png" id="k1"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_field_swords/archer_field_swords_color.png" id="c2"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_field_swords/archer_field_swords_lightmap.png" id="l2"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_field_swords/archer_field_swords_ramp_warm.png" id="w2"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_field_swords/archer_field_swords_ramp_cool.png" id="k2"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_gears/archer_gears_color.png" id="c3"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_gears/archer_gears_lightmap.png" id="l3"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_gears/archer_gears_ramp_warm.png" id="w3"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_gears/archer_gears_ramp_cool.png" id="k3"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("s_surface")
+mesh_name = "bow"
+base = ExtResource("c0")
+light_map = ExtResource("l0")
+ramp_warm = ExtResource("w0")
+ramp_cool = ExtResource("k0")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3)
+spec_strength = PackedFloat32Array(0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2)
+rim_strength = 0.3
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="m1"]
+script = ExtResource("s_surface")
+mesh_name = "bow_string"
+base = ExtResource("c0")
+light_map = ExtResource("l0")
+ramp_warm = ExtResource("w0")
+ramp_cool = ExtResource("k0")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3)
+spec_strength = PackedFloat32Array(0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2)
+rim_strength = 0.3
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="m2"]
+script = ExtResource("s_surface")
+mesh_name = "spiral_sword"
+base = ExtResource("c1")
+light_map = ExtResource("l1")
+ramp_warm = ExtResource("w1")
+ramp_cool = ExtResource("k1")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3)
+spec_strength = PackedFloat32Array(0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2)
+rim_strength = 0.3
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="m3"]
+script = ExtResource("s_surface")
+mesh_name = "field_sword_01"
+base = ExtResource("c2")
+light_map = ExtResource("l2")
+ramp_warm = ExtResource("w2")
+ramp_cool = ExtResource("k2")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3)
+spec_strength = PackedFloat32Array(0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2)
+rim_strength = 0.3
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="m4"]
+script = ExtResource("s_surface")
+mesh_name = "field_sword_02"
+base = ExtResource("c2")
+light_map = ExtResource("l2")
+ramp_warm = ExtResource("w2")
+ramp_cool = ExtResource("k2")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3)
+spec_strength = PackedFloat32Array(0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2)
+rim_strength = 0.3
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="m5"]
+script = ExtResource("s_surface")
+mesh_name = "field_sword_03"
+base = ExtResource("c2")
+light_map = ExtResource("l2")
+ramp_warm = ExtResource("w2")
+ramp_cool = ExtResource("k2")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3)
+spec_strength = PackedFloat32Array(0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2)
+rim_strength = 0.3
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="m6"]
+script = ExtResource("s_surface")
+mesh_name = "field_sword_04"
+base = ExtResource("c2")
+light_map = ExtResource("l2")
+ramp_warm = ExtResource("w2")
+ramp_cool = ExtResource("k2")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3)
+spec_strength = PackedFloat32Array(0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2)
+rim_strength = 0.3
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="m7"]
+script = ExtResource("s_surface")
+mesh_name = "field_sword_05"
+base = ExtResource("c2")
+light_map = ExtResource("l2")
+ramp_warm = ExtResource("w2")
+ramp_cool = ExtResource("k2")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3)
+spec_strength = PackedFloat32Array(0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2)
+rim_strength = 0.3
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="m8"]
+script = ExtResource("s_surface")
+mesh_name = "field_sword_06"
+base = ExtResource("c2")
+light_map = ExtResource("l2")
+ramp_warm = ExtResource("w2")
+ramp_cool = ExtResource("k2")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3)
+spec_strength = PackedFloat32Array(0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2)
+rim_strength = 0.3
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="m9"]
+script = ExtResource("s_surface")
+mesh_name = "gear_01"
+base = ExtResource("c3")
+light_map = ExtResource("l3")
+ramp_warm = ExtResource("w3")
+ramp_cool = ExtResource("k3")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.3
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="m10"]
+script = ExtResource("s_surface")
+mesh_name = "gear_02"
+base = ExtResource("c3")
+light_map = ExtResource("l3")
+ramp_warm = ExtResource("w3")
+ramp_cool = ExtResource("k3")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.3
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[resource]
+script = ExtResource("s_preset")
+id = &"archer_weapons_toon"
+outline_enabled = true
+rim_width = 0.25
+surfaces = Array[ExtResource("s_surface")]([SubResource("m0"), SubResource("m1"), SubResource("m2"), SubResource("m3"), SubResource("m4"), SubResource("m5"), SubResource("m6"), SubResource("m7"), SubResource("m8"), SubResource("m9"), SubResource("m10")])

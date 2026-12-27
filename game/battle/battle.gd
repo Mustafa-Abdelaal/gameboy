@@ -316,6 +316,23 @@ func _debug_boss_move_id() -> StringName:
 	return &""
 
 
+## Debug for captures (with `--golden --startwave=2 --autoplay=1`): `--endnow=<living heroes>` leaves every
+## enemy 1 HP and only the first so many heroes standing, and the first of them takes the turn: the win picture.
+func _debug_end_now() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if not arg.begins_with("--endnow="):
+			continue
+		var living := arg.trim_prefix("--endnow=").to_int()
+		for i in range(living, sim.party.size()):
+			sim.party[i].hp = 0
+		for unit in sim.enemies:
+			unit.hp = 1
+			var enemy := unit.data as EnemyData
+			unit.phases_started = enemy.phases.size() if enemy != null else 0
+		sim.party[0].action_value = 0.0
+		sim._current = sim.party[0]
+
+
 func _debug_boss_move() -> void:
 	if "--audiolog" in OS.get_cmdline_user_args():
 		AudioHub.log_plays = true
@@ -1114,6 +1131,7 @@ func _start_wave() -> void:
 	_debug_boss_phase()
 	_debug_boss_move()
 	_debug_enemies()
+	_debug_end_now()
 	HeroLooks.dress(sim.party + sim.back_row)
 	_debug_hero_skin()
 	if not _keeps_stage():
@@ -3296,18 +3314,49 @@ func _victory_moment() -> void:
 	_show_buttons_for(null)
 	hud.clear_turn()
 	hide_hud()
+	_hide_banner(true)  # the last move's name plate
 	if _fast:
 		_camera.h_offset = _hud.result_camera_shift
 	else:
 		_victory_tween = create_tween()
 		_victory_tween.tween_property(_camera, "h_offset", _hud.result_camera_shift, config.camera_rig.victory_panel_delay)
 	_stage_set_actor(null)
+	_line_up_for_victory()
 	for unit in sim.party:
 		if unit.is_alive() and views.has(unit.key):
 			views[unit.key].play_moment(&"victory")
-	_director.play_named(config.camera_rig.victory_move, null)
+			if unit.skin != null and not _fast:
+				views[unit.key].play_moment_fx(unit.skin.victory_fx)
+	var hitter := _cur_source if _cur_source != null and _cur_source.is_alive() and sim.party.has(_cur_source) else null
+	_director.play_named(config.camera_rig.victory_move, hitter)
 	if not _fast:
 		await _wait(config.camera_rig.victory_panel_delay)
+
+
+## The win picture: the living heroes close together, side by side in their slot order, facing the enemies'
+## side (where the victory camera stands); the fallen are not in it. Looks only.
+func _line_up_for_victory() -> void:
+	var rig := config.camera_rig
+	var living: Array[Combatant] = []
+	for unit in sim.party:
+		if not views.has(unit.key):
+			continue
+		if unit.is_alive():
+			living.append(unit)
+		else:
+			views[unit.key].visible = false
+	if rig.victory_spacing <= 0.0:
+		return
+	var ahead := config.enemy_center - config.party_center
+	ahead = Vector3(ahead.x, 0.0, ahead.z).normalized()
+	var right := ahead.cross(Vector3.UP)
+	if right.dot(config.party_slot_spacing) < 0.0:
+		right = -right
+	for i in living.size():
+		var off := i - (living.size() - 1) / 2.0  # tune-ok
+		var at := config.party_center + right * off * rig.victory_spacing - ahead * absf(off) * rig.victory_step_back
+		views[living[i].key].place(at, at + ahead)
+		views[living[i].key].set_ring(Color.TRANSPARENT)
 
 
 ## The start of an action: shows its targets and aims the camera (a hero's move keeps the target

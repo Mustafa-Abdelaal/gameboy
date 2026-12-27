@@ -138,7 +138,7 @@ anchor_bottom = 1.0
 offset_left = 780.0
 offset_top = 228.0
 offset_right = -552.0
-offset_bottom = -172.0
+offset_bottom = -236.0
 script = ExtResource("view")
 
 [node name="SubtitleArea" type="Control" parent="."]

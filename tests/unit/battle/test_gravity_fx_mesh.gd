@@ -77,3 +77,28 @@ func test_every_baked_crystal_carries_the_shader_data() -> void:
 func test_mydeis_looks_are_valid() -> void:
 	for file in ResourceLoader.list_directory(LOOKS):
 		assert_array((load(LOOKS + file) as GravityFxLook).validate()).override_failure_message(file).is_empty()
+
+
+## A look with flash_min_gap: a flash too soon after the last one is softened, and the slot is free again afterwards.
+func test_flashes_of_a_gated_look_pass_the_flash_limiter() -> void:
+	FlashLimiter.reset_for_test()
+	var now := [1000]
+	FlashLimiter.clock = func() -> int: return now[0]
+	var fades: Array[float] = []
+	for wait: int in [0, 100, 1000]:
+		now[0] += wait
+		var layer := _layer(GravityFxLayer.Shape.QUAD, null)
+		layer.flash = true
+		layer.fade_in = 0.0
+		layer.fade_out = 0.0
+		var fx := GravityFx.new()
+		fx.look = GravityFxLook.new()
+		fx.look.layers = [layer] as Array[GravityFxLayer]
+		fx.look.flash_min_gap = 0.34
+		add_child(fx)
+		fades.append((fx.get_child(0) as GeometryInstance3D).get_instance_shader_parameter("fx_fade"))
+		fx.free()
+	FlashLimiter.reset_for_test()
+	assert_float(fades[0]).is_equal_approx(1.0, 0.001)
+	assert_float(fades[1]).is_less(1.0)
+	assert_float(fades[2]).is_equal_approx(1.0, 0.001)

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EffectStyle" format=3]
 
 [ext_resource type="Script" path="res://game/content_types/effect_style.gd" id="1"]
+[ext_resource type="PackedScene" path="res://content/presentation/effects/archer_heavy_hit.tscn" id="hit"]
 
 [resource]
 script = ExtResource("1")
@@ -12,3 +13,6 @@ lunge_fraction = 0.0
 flash_size = 0.18
 spark_count = 5
 ring_radius = 0.7
+element_spark = false
+hit_scene = ExtResource("hit")
+scene_only = true

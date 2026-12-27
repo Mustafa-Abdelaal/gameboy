@@ -16,18 +16,42 @@ var warming := false
 var _t := 0.0
 var _items: Array[Dictionary] = []  # {layer, node}
 var _flash_strength := 1.0
+var _soft := 1.0  # the strength of a flash FlashLimiter turns down
+var _flash_asked := false  # a flash of this effect is on the screen and has asked FlashLimiter
+var _flash_allowed := false
 
 
 func _ready() -> void:
 	if look == null:
 		return
+	var feedback := load(FEEDBACK) as FeedbackLibrary
+	_soft = FlashLimiter.soft(feedback.flash_off_strength if feedback != null else 0.0)
 	if not SaveStore.flashes_on():
-		var feedback := load(FEEDBACK) as FeedbackLibrary
-		_flash_strength = FlashLimiter.soft(feedback.flash_off_strength if feedback != null else 0.0)
+		_flash_strength = _soft
 	for layer in look.layers:
 		if layer != null and layer.material != null:
 			_build(layer)
 	_apply()
+
+
+func _exit_tree() -> void:
+	_end_flash()
+
+
+func _end_flash() -> void:
+	if _flash_asked:
+		_flash_asked = false
+		FlashLimiter.end(self)
+
+
+## How strong the flash layers show now. A gated look asks FlashLimiter once per flash.
+func _flash_share() -> float:
+	if look.flash_min_gap <= 0.0 or warming or _flash_strength < 1.0:
+		return _flash_strength
+	if not _flash_asked:
+		_flash_asked = true
+		_flash_allowed = FlashLimiter.begin(self, look.flash_min_gap)
+	return 1.0 if _flash_allowed else _soft
 
 
 func _process(delta: float) -> void:
@@ -65,6 +89,7 @@ func _build(layer: GravityFxLayer) -> void:
 
 
 func _apply() -> void:
+	var flashing := false
 	for item in _items:
 		var layer: GravityFxLayer = item.layer
 		var node: GeometryInstance3D = item.node
@@ -79,7 +104,8 @@ func _apply() -> void:
 		if layer.fade_out > 0.0:
 			fade *= clampf((1.0 - f) / layer.fade_out, 0.0, 1.0)
 		if layer.flash:
-			fade *= _flash_strength
+			fade *= _flash_share()
+			flashing = true
 		var grow := 1.0 - pow(1.0 - f, layer.grow_power) if layer.grow_power >= 1.0 else pow(f, 1.0 / layer.grow_power)
 		var size := maxf(lerpf(layer.size_start, layer.size_end, grow), 0.001)  # tune-ok
 		node.position = layer.offset + layer.travel * grow
@@ -90,6 +116,8 @@ func _apply() -> void:
 		node.set_instance_shader_parameter("fx_progress", f)
 		node.set_instance_shader_parameter("fx_age", age)
 		node.set_instance_shader_parameter("fx_fade", fade)
+	if not flashing:
+		_end_flash()
 
 
 static func _mesh(shape: GravityFxLayer.Shape) -> Mesh:

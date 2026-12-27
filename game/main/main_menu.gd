@@ -8,6 +8,18 @@ const GALLERY_SCENE := "res://game/gallery/gallery.tscn"
 const ANIMATION_GRID_SCENE := "res://game/animation_ui/animation_grid.tscn"
 const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
+## What the box beside the list says about the highlighted entry, by the entry's text.
+const EXPLAIN := {
+	"Continue": "Pick up your saved run where you left it.",
+	"Battle": "One fight with a squad you pick: the golden battle or endless waves.",
+	"Run": "A map of fights and a shop, on the way to the boss.",
+	"Collection": "Look at every hero, their moves, looks and weapons.",
+	"Options": "Sound, window and controls.",
+	"Quit": "Close the game.",
+	"Animations": "Building tool: check and assign every hero's animations.",
+	"Rehearsal": "Building tool: try any move in a practice room.",
+}
+
 @onready var _start_button: Button = %StartButton
 @onready var _run_button: Button = %RunButton
 @onready var _gallery_button: Button = %GalleryButton
@@ -86,9 +98,32 @@ func _ready() -> void:
 	_quit_button.pressed.connect(_on_quit_pressed)
 	_start_button.grab_focus()
 	var menu: Control = %Menu
+	for child in menu.get_children():
+		if child is Button:
+			(child as Button).focus_entered.connect(_explain.bind(child))
+	_explain(get_viewport().gui_get_focus_owner() as Button if get_viewport().gui_get_focus_owner() is Button else _start_button)
+	_show_leader(emblem)
 	UiFx.stagger(menu, 0.15)  # tune-ok: look only
 	for title: Control in [%Tag, %TitleTop, %TitleBottom]:
 		UiFx.pop_in(title)
+
+
+func _explain(entry: Button) -> void:
+	(%ExplainText as Label).text = EXPLAIN.get(entry.text, "")
+
+
+## The saved squad's first hero stands where the emblem is; with no saved squad the emblem stays.
+func _show_leader(emblem: Control) -> void:
+	var squad := SaveStore.load_squad()
+	var leader := Content.registry.character(StringName(squad[0])) if not squad.is_empty() else null
+	if leader == null:
+		return
+	emblem.hide()
+	var view := HeroView.new()
+	view.name = "Leader"
+	(%LeaderSlot as Control).add_child(view)
+	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	view.show_hero(leader)
 
 
 ## `--rehearse=<hero>` goes straight into that hero's rehearsal, the first time only. An unknown

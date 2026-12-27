@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
-multiplier = 0.56
+multiplier = 0.9
 hits = 4
 hit_weights = Array[float]([1.0, 1.0, 1.5, 2.5])
 target = 1

@@ -1,0 +1,544 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_ribbon.gdshader" id="ribbon"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_torn.gdshader" id="torn"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 0
+shader = ExtResource("torn")
+shader_parameter/kind = 0
+shader_parameter/color_dark = Color(0.004, 0.03, 0.16, 1)
+shader_parameter/color_body = Color(0.01, 0.12, 0.45, 1)
+shader_parameter/color_hot = Color(0.05, 0.5, 1, 1)
+shader_parameter/hot_energy = 0.5
+shader_parameter/hot_edge = 0.2
+shader_parameter/torn_start = 0.35
+shader_parameter/torn_end = 0.6
+shader_parameter/grain = Vector2(3, 2)
+shader_parameter/speed = 0.25
+shader_parameter/seed = 7.5
+shader_parameter/opacity = 0.4
+shader_parameter/soft = 0.25
+shader_parameter/floor_cut = -0.3
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"mist_left"
+material = SubResource("m0")
+shape = 0
+delay = 0
+life = 2
+size_start = 9
+size_end = 11
+offset = Vector3(-4.2, 2.6, -5)
+fade_in = 0.15
+fade_out = 0.3
+travel = Vector3(-0.8, 0.3, 0)
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("torn")
+shader_parameter/kind = 0
+shader_parameter/color_dark = Color(0.004, 0.03, 0.16, 1)
+shader_parameter/color_body = Color(0.01, 0.12, 0.45, 1)
+shader_parameter/color_hot = Color(0.05, 0.5, 1, 1)
+shader_parameter/hot_energy = 0.5
+shader_parameter/hot_edge = 0.2
+shader_parameter/torn_start = 0.35
+shader_parameter/torn_end = 0.6
+shader_parameter/grain = Vector2(3, 2)
+shader_parameter/speed = 0.25
+shader_parameter/seed = 4.4
+shader_parameter/opacity = 0.4
+shader_parameter/soft = 0.25
+shader_parameter/floor_cut = -0.3
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"mist_right"
+material = SubResource("m1")
+shape = 0
+delay = 0
+life = 2
+size_start = 10
+size_end = 12
+offset = Vector3(4.6, 2, -6)
+fade_in = 0.15
+fade_out = 0.3
+travel = Vector3(0.8, 0.2, 0)
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 0
+shader = ExtResource("torn")
+shader_parameter/kind = 0
+shader_parameter/color_dark = Color(0.004, 0.03, 0.16, 1)
+shader_parameter/color_body = Color(0.01, 0.12, 0.45, 1)
+shader_parameter/color_hot = Color(0.05, 0.5, 1, 1)
+shader_parameter/hot_energy = 0.5
+shader_parameter/hot_edge = 0.2
+shader_parameter/torn_start = 0.35
+shader_parameter/torn_end = 0.6
+shader_parameter/grain = Vector2(3, 2)
+shader_parameter/speed = 0.25
+shader_parameter/seed = 1.3
+shader_parameter/opacity = 0.4
+shader_parameter/soft = 0.25
+shader_parameter/floor_cut = -0.3
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"mist_high"
+material = SubResource("m2")
+shape = 0
+delay = 0
+life = 2
+size_start = 12
+size_end = 14
+offset = Vector3(0.6, 5.6, -8)
+fade_in = 0.15
+fade_out = 0.3
+travel = Vector3(0.5, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 1
+shader = ExtResource("torn")
+shader_parameter/kind = 0
+shader_parameter/color_dark = Color(0.01, 0.2, 0.5, 1)
+shader_parameter/color_body = Color(0.02, 0.35, 0.75, 1)
+shader_parameter/color_hot = Color(0.08, 0.7, 1, 1)
+shader_parameter/hot_energy = 0.9
+shader_parameter/hot_edge = 0.5
+shader_parameter/torn_start = 0.55
+shader_parameter/torn_end = 1
+shader_parameter/grain = Vector2(2.6, 3.4)
+shader_parameter/speed = 0.25
+shader_parameter/seed = 1.3
+shader_parameter/opacity = 0.38
+shader_parameter/soft = 0.25
+shader_parameter/floor_cut = -0.3
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"mist_near"
+material = SubResource("m3")
+shape = 0
+delay = 0
+life = 0.6
+size_start = 3.6
+size_end = 5.2
+offset = Vector3(-3.4, 2.9, -1)
+fade_in = 0.05
+fade_out = 0.6
+travel = Vector3(-1.2, 0.6, 0.8)
+
+[sub_resource type="ShaderMaterial" id="m4"]
+render_priority = 1
+shader = ExtResource("torn")
+shader_parameter/kind = 0
+shader_parameter/color_dark = Color(0.01, 0.2, 0.5, 1)
+shader_parameter/color_body = Color(0.02, 0.35, 0.75, 1)
+shader_parameter/color_hot = Color(0.08, 0.7, 1, 1)
+shader_parameter/hot_energy = 0.9
+shader_parameter/hot_edge = 0.5
+shader_parameter/torn_start = 0.55
+shader_parameter/torn_end = 1
+shader_parameter/grain = Vector2(2.6, 3.4)
+shader_parameter/speed = 0.25
+shader_parameter/seed = 4.4
+shader_parameter/opacity = 0.34
+shader_parameter/soft = 0.25
+shader_parameter/floor_cut = -0.3
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("layer")
+name = &"mist_near_b"
+material = SubResource("m4")
+shape = 0
+delay = 0
+life = 0.55
+size_start = 3.4
+size_end = 5
+offset = Vector3(2.6, 3.8, -1.5)
+fade_in = 0.05
+fade_out = 0.6
+travel = Vector3(1.2, 0.5, 0.8)
+
+[sub_resource type="ShaderMaterial" id="m5"]
+render_priority = 1
+shader = ExtResource("torn")
+shader_parameter/kind = 0
+shader_parameter/color_dark = Color(0.01, 0.2, 0.5, 1)
+shader_parameter/color_body = Color(0.02, 0.35, 0.75, 1)
+shader_parameter/color_hot = Color(0.08, 0.7, 1, 1)
+shader_parameter/hot_energy = 0.9
+shader_parameter/hot_edge = 0.5
+shader_parameter/torn_start = 0.5
+shader_parameter/torn_end = 1
+shader_parameter/grain = Vector2(2.6, 3.4)
+shader_parameter/speed = 0.25
+shader_parameter/seed = 5.3
+shader_parameter/opacity = 0.34
+shader_parameter/soft = 0.25
+shader_parameter/floor_cut = -0.3
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("layer")
+name = &"mist_low"
+material = SubResource("m5")
+shape = 0
+delay = 0
+life = 0.55
+size_start = 2
+size_end = 2.8
+offset = Vector3(-3.6, 0.6, 0.4)
+fade_in = 0.05
+fade_out = 0.6
+travel = Vector3(-1, 0.1, 0.8)
+
+[sub_resource type="ShaderMaterial" id="m6"]
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.22
+shader_parameter/color_core = Color(0.35, 0.75, 1, 1)
+shader_parameter/color_body = Color(0.04, 0.32, 1, 1)
+shader_parameter/color_edge = Color(0, 0.05, 0.5, 1)
+shader_parameter/intensity = 0.9
+shader_parameter/cover = 0.1
+shader_parameter/core = 0.12
+shader_parameter/grain = 0.6
+shader_parameter/speed = 3
+shader_parameter/reach_by = 0.25
+shader_parameter/leave_from = 0.5
+shader_parameter/near_soft = 0
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("layer")
+name = &"sky_streak_0"
+material = SubResource("m6")
+shape = 0
+delay = 0
+life = 1.1
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(-3, 6.4, -8)
+rotation_degrees = Vector3(0, 9.46, 9.34)
+size_start = 12.33
+size_end = 12.33
+
+[sub_resource type="ShaderMaterial" id="m7"]
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.16
+shader_parameter/color_core = Color(0.35, 0.75, 1, 1)
+shader_parameter/color_body = Color(0.04, 0.32, 1, 1)
+shader_parameter/color_edge = Color(0, 0.05, 0.5, 1)
+shader_parameter/intensity = 0.9
+shader_parameter/cover = 0.1
+shader_parameter/core = 0.12
+shader_parameter/grain = 0.6
+shader_parameter/speed = 3
+shader_parameter/reach_by = 0.25
+shader_parameter/leave_from = 0.5
+shader_parameter/near_soft = 0
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("layer")
+name = &"sky_streak_1"
+material = SubResource("m7")
+shape = 0
+delay = 0.05
+life = 1.1
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(4.5, 5, -8)
+rotation_degrees = Vector3(0, 0, 12.15)
+size_start = 13.3
+size_end = 13.3
+
+[sub_resource type="ShaderMaterial" id="m8"]
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.12
+shader_parameter/color_core = Color(0.35, 0.75, 1, 1)
+shader_parameter/color_body = Color(0.04, 0.32, 1, 1)
+shader_parameter/color_edge = Color(0, 0.05, 0.5, 1)
+shader_parameter/intensity = 0.9
+shader_parameter/cover = 0.1
+shader_parameter/core = 0.12
+shader_parameter/grain = 0.6
+shader_parameter/speed = 3
+shader_parameter/reach_by = 0.25
+shader_parameter/leave_from = 0.5
+shader_parameter/near_soft = 0
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("layer")
+name = &"sky_streak_2"
+material = SubResource("m8")
+shape = 0
+delay = 0.1
+life = 1.1
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(-6.5, 3.15, -7.5)
+rotation_degrees = Vector3(0, 6.34, 6.93)
+size_start = 9.12
+size_end = 9.12
+
+[sub_resource type="ShaderMaterial" id="m9"]
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.12
+shader_parameter/color_core = Color(0.35, 0.75, 1, 1)
+shader_parameter/color_body = Color(0.04, 0.32, 1, 1)
+shader_parameter/color_edge = Color(0, 0.05, 0.5, 1)
+shader_parameter/intensity = 0.9
+shader_parameter/cover = 0.1
+shader_parameter/core = 0.12
+shader_parameter/grain = 0.6
+shader_parameter/speed = 3
+shader_parameter/reach_by = 0.25
+shader_parameter/leave_from = 0.5
+shader_parameter/near_soft = 0
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("layer")
+name = &"sky_streak_3"
+material = SubResource("m9")
+shape = 0
+delay = 0.15
+life = 1.1
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(7.5, 2.15, -7.5)
+rotation_degrees = Vector3(0, -6.34, 5.68)
+size_start = 9.1
+size_end = 9.1
+
+[sub_resource type="ShaderMaterial" id="m10"]
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.3
+shader_parameter/color_core = Color(0.35, 0.75, 1, 1)
+shader_parameter/color_body = Color(0.04, 0.32, 1, 1)
+shader_parameter/color_edge = Color(0, 0.05, 0.5, 1)
+shader_parameter/intensity = 0.2
+shader_parameter/cover = 0.05
+shader_parameter/core = 0.02
+shader_parameter/grain = 0.5
+shader_parameter/speed = 5
+shader_parameter/reach_by = 0.3
+shader_parameter/leave_from = 0.45
+shader_parameter/near_soft = 0
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("layer")
+name = &"floor_streak_0"
+material = SubResource("m10")
+shape = 0
+delay = 0.15
+life = 0.7
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(-4.08, 0.03, 0.75)
+rotation_degrees = Vector3(0, -106.47, 0)
+size_start = 11.99
+size_end = 11.99
+
+[sub_resource type="ShaderMaterial" id="m11"]
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.38
+shader_parameter/color_core = Color(0.35, 0.75, 1, 1)
+shader_parameter/color_body = Color(0.04, 0.32, 1, 1)
+shader_parameter/color_edge = Color(0, 0.05, 0.5, 1)
+shader_parameter/intensity = 0.2
+shader_parameter/cover = 0.05
+shader_parameter/core = 0.02
+shader_parameter/grain = 0.5
+shader_parameter/speed = 5
+shader_parameter/reach_by = 0.3
+shader_parameter/leave_from = 0.45
+shader_parameter/near_soft = 0
+
+[sub_resource type="Resource" id="l11"]
+script = ExtResource("layer")
+name = &"floor_streak_1"
+material = SubResource("m11")
+shape = 0
+delay = 0.18
+life = 0.7
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(-2.04, 0.03, 0.75)
+rotation_degrees = Vector3(0, -98.41, 0)
+size_start = 11.62
+size_end = 11.62
+
+[sub_resource type="ShaderMaterial" id="m12"]
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.46
+shader_parameter/color_core = Color(0.35, 0.75, 1, 1)
+shader_parameter/color_body = Color(0.04, 0.32, 1, 1)
+shader_parameter/color_edge = Color(0, 0.05, 0.5, 1)
+shader_parameter/intensity = 0.2
+shader_parameter/cover = 0.05
+shader_parameter/core = 0.02
+shader_parameter/grain = 0.5
+shader_parameter/speed = 5
+shader_parameter/reach_by = 0.3
+shader_parameter/leave_from = 0.45
+shader_parameter/near_soft = 0
+
+[sub_resource type="Resource" id="l12"]
+script = ExtResource("layer")
+name = &"floor_streak_2"
+material = SubResource("m12")
+shape = 0
+delay = 0.21
+life = 0.7
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(-0.72, 0.03, 0.75)
+rotation_degrees = Vector3(0, -92.99, 0)
+size_start = 11.52
+size_end = 11.52
+
+[sub_resource type="ShaderMaterial" id="m13"]
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.3
+shader_parameter/color_core = Color(0.35, 0.75, 1, 1)
+shader_parameter/color_body = Color(0.04, 0.32, 1, 1)
+shader_parameter/color_edge = Color(0, 0.05, 0.5, 1)
+shader_parameter/intensity = 0.2
+shader_parameter/cover = 0.05
+shader_parameter/core = 0.02
+shader_parameter/grain = 0.5
+shader_parameter/speed = 5
+shader_parameter/reach_by = 0.3
+shader_parameter/leave_from = 0.45
+shader_parameter/near_soft = 0
+
+[sub_resource type="Resource" id="l13"]
+script = ExtResource("layer")
+name = &"floor_streak_3"
+material = SubResource("m13")
+shape = 0
+delay = 0.24
+life = 0.7
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(0.96, 0.03, 0.75)
+rotation_degrees = Vector3(0, -86.02, 0)
+size_start = 11.53
+size_end = 11.53
+
+[sub_resource type="ShaderMaterial" id="m14"]
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.38
+shader_parameter/color_core = Color(0.35, 0.75, 1, 1)
+shader_parameter/color_body = Color(0.04, 0.32, 1, 1)
+shader_parameter/color_edge = Color(0, 0.05, 0.5, 1)
+shader_parameter/intensity = 0.2
+shader_parameter/cover = 0.05
+shader_parameter/core = 0.02
+shader_parameter/grain = 0.5
+shader_parameter/speed = 5
+shader_parameter/reach_by = 0.3
+shader_parameter/leave_from = 0.45
+shader_parameter/near_soft = 0
+
+[sub_resource type="Resource" id="l14"]
+script = ExtResource("layer")
+name = &"floor_streak_4"
+material = SubResource("m14")
+shape = 0
+delay = 0.15
+life = 0.7
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(2.64, 0.03, 0.75)
+rotation_degrees = Vector3(0, -79.17, 0)
+size_start = 11.71
+size_end = 11.71
+
+[sub_resource type="ShaderMaterial" id="m15"]
+render_priority = 1
+shader = ExtResource("ribbon")
+shader_parameter/kind = 0
+shader_parameter/width = 0.46
+shader_parameter/color_core = Color(0.35, 0.75, 1, 1)
+shader_parameter/color_body = Color(0.04, 0.32, 1, 1)
+shader_parameter/color_edge = Color(0, 0.05, 0.5, 1)
+shader_parameter/intensity = 0.2
+shader_parameter/cover = 0.05
+shader_parameter/core = 0.02
+shader_parameter/grain = 0.5
+shader_parameter/speed = 5
+shader_parameter/reach_by = 0.3
+shader_parameter/leave_from = 0.45
+shader_parameter/near_soft = 0
+
+[sub_resource type="Resource" id="l15"]
+script = ExtResource("layer")
+name = &"floor_streak_5"
+material = SubResource("m15")
+shape = 0
+delay = 0.18
+life = 0.7
+fade_in = 0.03
+fade_out = 0.35
+offset = Vector3(4.68, 0.03, 0.75)
+rotation_degrees = Vector3(0, -71.27, 0)
+size_start = 12.14
+size_end = 12.14
+
+[sub_resource type="ShaderMaterial" id="m16"]
+render_priority = 2
+shader = ExtResource("streaks")
+shader_parameter/color_a = Color(0.7, 0.95, 1, 1)
+shader_parameter/color_b = Color(0.05, 0.5, 1, 1)
+shader_parameter/intensity = 1.8
+shader_parameter/motion = 3
+shader_parameter/radius_min = 0.8
+shader_parameter/radius_max = 5.5
+shader_parameter/height_min = 0.05
+shader_parameter/height_max = 3.6
+shader_parameter/turns = 0.18
+shader_parameter/stagger = 0.2
+shader_parameter/size_min = 0.012
+shader_parameter/size_max = 0.045
+shader_parameter/stretch = 0.8
+shader_parameter/max_length = 0.15
+shader_parameter/near_fade = 1.2
+
+[sub_resource type="Resource" id="l16"]
+script = ExtResource("layer")
+name = &"motes"
+material = SubResource("m16")
+shape = 5
+delay = 0.1
+life = 0.9
+count = 55
+seed_value = 5
+fade_in = 0.1
+fade_out = 0.3
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16")])

@@ -33,6 +33,7 @@ static var _cached: TeamSelectConfig
 @export var focus_border_width: int = 0
 @export var focus_gap: float = 0.0
 @export var focus_corner_length: float = 0.0
+@export var weapon_tile_size: Vector2
 @export var blocked_opacity: float = 0.0
 @export var shake_distance: float = 0.0
 @export var shake_time: float = 0.0

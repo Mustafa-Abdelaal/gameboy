@@ -9,7 +9,7 @@
 script = ExtResource("1")
 id = &"dax_weapon"
 display_name = "Ravel Revolver (placeholder)"
-description = "PLACEHOLDER weapon, the signature weapon of dax. Class: gun."
+description = "The signature weapon of Dax. Class: gun."
 weapon_class = &"gun"
 rarity = 2
 max_hp = 80

@@ -9,7 +9,7 @@
 script = ExtResource("1")
 id = &"liora_weapon"
 display_name = "Fenlight Orb (placeholder)"
-description = "PLACEHOLDER weapon, the signature weapon of liora. Class: catalyst."
+description = "The signature weapon of Liora. Class: catalyst."
 weapon_class = &"catalyst"
 rarity = 2
 max_hp = 100
