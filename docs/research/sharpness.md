@@ -35,8 +35,9 @@ A second kind, SMAA (it looks at the finished picture and softens stair steps), 
 ### 3. Small things far away (fixed for weapons; bigger step is a question for the owner)
 
 - Nine weapon pictures had no smaller copies for use at a distance (these copies are called mipmaps), so they
-  sparkled and looked rough when small. They have them now: Archer's bow, spiral sword, gears and field swords,
-  the twin blades, Gram, Excalibur, Caliburn and Caladbolg.
+  could flicker and look rough when small. They have them now: Archer's bow, spiral sword, gears and field swords,
+  the twin blades, Gram, Excalibur, Caliburn and Caladbolg. In a still picture the difference is hardly visible (see
+  the weapons pair below); any gain is in movement, which was not measured.
 - Drawing the 3D picture at 150% and shrinking it makes far fighters clearly cleaner, but it roughly doubles the
   graphics card's work. Not switched on. See the question below.
 
@@ -77,11 +78,31 @@ Graphics card time for one picture at 1920 x 1080, same frozen moment. At 60 pic
 
 These are single fighters in the rehearsal room; a full battle costs more.
 
+Measured again with everything switched on (SMAA and the weapon copies): Welt 2.70 ms, Archer 2.53 ms, Madara
+3.02 ms, about 57 MB more video memory than before. Archer's ultimate, at four moments: 1.8 to 1.9 ms before,
+2.0 to 2.2 ms after, about 80 MB more.
+
+**After joining this branch, every folder imports the nine weapon pictures again.** It took 12 seconds here and
+about 1 GB of memory.
+
+## The pictures
+
+In `reports/morning/2026-12-28/`, each as `sharpness_<name>_before.png` and `_after.png` (1920 x 1080, same moment)
+and `sharpness_<name>_crop.png` (a piece at 100%, before on the left, after on the right).
+
+| Name | What it shows |
+|---|---|
+| `window` | Before: a real 1280 x 720 picture, stretched to 1920 x 1080 so both are the same size. After: real full screen. The new window (1779 x 1001) lies between the two |
+| `edges_welt`, `edges_archer`, `edges_madara` | Without and with SMAA, both at 1920 x 1080. Look at hair, coat lines and rim light |
+| `weapons` | Archer's sword field. Almost no difference in a still; the sparks and rays are random in every run |
+| `question150` | For the question below: 100% and 150%, both with SMAA |
+
 ## Question for the owner
 
 **Should the 3D picture be drawn at 150% and shrunk to the screen?** Far fighters, thin lines and grass get cleaner.
 It costs about 2 to 2.5 ms more per picture and 260 MB of video memory on this PC. That fits here, but a weaker PC
 would feel it. My pick: yes, as a "Sharper picture" switch in Options. Without an answer it stays off.
+With SMAA also on it measured 5.4 to 5.7 ms in the heaviest moments.
 The line to add in `project.godot`, under `[rendering]`: `scaling_3d/scale=1.5`.
 
 ## Madara's fire: why it looks coarse (nothing changed here)
