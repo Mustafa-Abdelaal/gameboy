@@ -11,7 +11,7 @@ shadow under the lower lip, and lips that stay on the teeth from the side. Offse
 | eyes_shut | none calm; `hurt_head_back` for the lid line | rest pose, lids shut |
 | focused | `stern_threequarter`: brows lower, eyes narrower | brows down, lids a little narrow |
 | angry | `angry_teeth_front`: brows down, lips parted, teeth | teeth together, corners sideways, jaw 2 degrees |
-| shout | `shout_threequarter_a`, `effort_threequarter`: jaw far down, upper teeth, eyes wide | jaw 27 degrees, lips on the teeth, brows down |
+| shout | `shout_threequarter_a`, `effort_threequarter`: jaw far down, upper teeth, eyes wide | jaw 25 degrees, lips on the teeth, brows down |
 | hurt | `hurt_head_back` brows and lids | lids shut, brows drawn together, clenched teeth |
 | hurt_heavy | `hurt_head_back`: eyes shut, mouth wide open | lids shut, jaw well open |
 | surprised | `hurt_front_a`: brows a little up, mouth open, still stern | lids wide, brows up a little, jaw open |

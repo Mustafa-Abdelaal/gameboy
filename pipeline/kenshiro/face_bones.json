@@ -21,8 +21,8 @@
    "eyebrow2*": {"move_mm": [-0.6, -0.8, 0.4]}, "eyebrow3*": {"move_mm": [0, 2.2, 0]}
   },
   "brows_up": {
-   "brow": {"move_mm": [0, 5, 0]}, "eyebrow*": {"move_mm": [0, 7, 0]},
-   "eyebrow2*": {"move_mm": [0, 7, 0]}, "eyebrow3*": {"move_mm": [0, 4, 0]}
+   "brow": {"move_mm": [0, 2.6, 0]}, "eyebrow*": {"move_mm": [0, 4, 0]},
+   "eyebrow2*": {"move_mm": [0, 4.4, 0]}, "eyebrow3*": {"move_mm": [0, 2.6, 0]}
   },
   "brows_pain": {
    "brow": {"move_mm": [0, 0.5, 1.2]}, "eyebrow*": {"move_mm": [-1.6, 1.8, 1.0]},
@@ -37,31 +37,31 @@
    "nose_side*": {}, "cheek1*": {}, "cheek2*": {}, "cheek3*": {}, "cheek_btm1*": {}, "chin": {}
   },
   "mouth_smile": {
-   "lip_side*": {"move_mm": [3.4, 5.4, -1.6]}, "lip_side2*": {"move_mm": [3.4, 5.6, -1.6]},
+   "lip_side*": {"move_mm": [3.0, 4.4, -1.6]}, "lip_side2*": {"move_mm": [3.0, 4.6, -1.6]},
    "lip_top*": {"move_mm": [1.2, 1.4, -0.2]}, "lip_btm*": {"move_mm": [1.2, 1.4, -0.2]},
    "cheek2*": {"move_mm": [1.6, 3.0, 0.8]}, "cheek3*": {"move_mm": [0, 1.4, 0.6]}
   },
   "mouth_down": {
-   "lip_side*": {"move_mm": [0.8, -1.4, 0]}, "lip_side2*": {"move_mm": [0.8, -1.4, 0]}
+   "lip_side*": {"move_mm": [0.8, -2.2, -0.2]}, "lip_side2*": {"move_mm": [0.8, -2.2, -0.2]}
   },
   "mouth_clench": {
    "jaw": {"turn": [2, 0, 0]},
    "lip_top": {"move_mm": [0, 2.4, -0.4]}, "lip_top*": {"move_mm": [0.8, 2.8, -0.4]},
-   "lip_side*": {"move_mm": [3.2, 0.2, -1.0]}, "lip_side2*": {"move_mm": [3.2, -0.2, -1.0]},
+   "lip_side*": {"move_mm": [2.4, -0.8, -1.0]}, "lip_side2*": {"move_mm": [2.4, 0.8, -1.0]},
    "lip_btm": {"move_mm": [0, -1.8, -0.4]}, "lip_btm*": {"move_mm": [0.8, -2.2, -0.4]},
    "nose_side*": {"move_mm": [0.4, 1.6, 0]}, "cheek1*": {"move_mm": [0, 1.2, 0.4]}, "cheek2*": {"move_mm": [1.2, 1.2, 0.4]}
   },
   "mouth_shout": {
-   "jaw": {"turn": [27, 0, 0]},
-   "lip_top": {"move_mm": [0, 3.0, -0.6]}, "lip_top*": {"move_mm": [1.2, 2.6, -0.8]},
-   "lip_side*": {"move_mm": [2.0, -6.0, -4.0]}, "lip_side2*": {"move_mm": [2.6, 6.0, 0]},
-   "lip_btm": {"move_mm": [0, -1.0, -1.0]}, "lip_btm*": {"move_mm": [1.6, -0.6, -1.0]},
+   "jaw": {"turn": [25, 0, 0]},
+   "lip_top": {"move_mm": [0, 3.0, -0.6]}, "lip_top*": {"move_mm": [2.0, 2.8, -1.0]},
+   "lip_side*": {"move_mm": [4.4, -7.0, -4.8]}, "lip_side2*": {"move_mm": [4.6, 5.0, -0.8]},
+   "lip_btm": {"move_mm": [0, -1.0, -1.0]}, "lip_btm*": {"move_mm": [3.2, -0.6, -1.4]},
    "nose_side*": {"move_mm": [0.6, 1.6, 0]}, "cheek1*": {"move_mm": [0, 1.0, 0.4]}, "cheek2*": {"move_mm": [0.6, 0.6, 0.4]}
   },
   "mouth_cry": {
-   "jaw": {"turn": [9, 0, 0]},
+   "jaw": {"turn": [16, 0, 0]},
    "lip_top": {"move_mm": [0, 2.0, -0.4]}, "lip_top*": {"move_mm": [0.8, 2.2, -0.6]},
-   "lip_side*": {"move_mm": [2.8, -2.6, -2.2]}, "lip_side2*": {"move_mm": [2.8, 1.8, -1.2]},
+   "lip_side*": {"move_mm": [2.2, -4.2, -3.0]}, "lip_side2*": {"move_mm": [2.4, 3.6, -0.8]},
    "lip_btm": {"move_mm": [0, -0.8, -0.6]}, "lip_btm*": {"move_mm": [1.0, -0.8, -0.6]},
    "nose_side*": {"move_mm": [0.4, 1.4, 0]}, "cheek1*": {"move_mm": [0, 1.4, 0.4]}, "cheek2*": {"move_mm": [1.0, 0.8, 0.4]}
   },

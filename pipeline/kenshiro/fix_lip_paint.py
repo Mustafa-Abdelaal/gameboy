@@ -2,8 +2,8 @@
 
 The original face picture has a wide soft shadow painted across the mouth. The drawing-style step hardens it into a
 thick black band that covers the visible upper lip, so an opening mouth lifts a black bar up under the nose. This
-repaints that band as lips, with a thin dark line where the two lips really meet, and lightens the shadow under the
-lower lip. The untouched original (kenshiro_mc_cm_ken_face_diout.png) stays as it is.
+repaints that band as lips, with a dark line where the two lips really meet (every still of the game has it), and deepens
+the shadow under the lower lip. The untouched original (kenshiro_mc_cm_ken_face_diout.png) stays as it is.
 
 Run after every `tools/pipeline.sh style kenshiro` or `character` (they write the picture new), then import:
   uv run --no-project --with numpy,pillow python -s pipeline/kenshiro/fix_lip_paint.py
@@ -17,8 +17,8 @@ PICTURE = pathlib.Path(__file__).resolve().parents[2] / "assets/characters/kensh
 MIDDLE = 512  # the column of the middle of the mouth
 # where the lips meet, measured on the model: columns from the middle, picture row
 SEAM = ([0, 34, 40, 48, 55, 66, 76], [615.5, 615.5, 616, 617.5, 621, 623, 625])
-UPPER, LOWER, LINE = np.array([205, 148, 132.0]), np.array([214, 164, 149.0]), np.array([62, 28, 20.0])
-CHIN_SHADE = np.array([206, 158, 142.0])
+LIP_TOP = ([0, 20, 40, 66], [600, 601, 608, 621])  # the upper edge of the upper lip, same way
+UPPER, LOWER, LINE = np.array([168, 106, 90.0]), np.array([212, 160, 144.0]), np.array([46, 20, 15.0])
 CORNER = 66
 
 
@@ -36,14 +36,20 @@ def main() -> None:
     amount = np.clip((178 - light) / 40, 0, 1) * band
     lips = np.where((v < seam)[..., None], UPPER, LOWER)
     px[..., :3] += amount[..., None] * (lips - px[..., :3])
-    # a thin line where the lips meet, thinner towards the corners
-    width = np.interp(away, [0, 40, 60, CORNER], [1.7, 1.6, 1.2, 0.8])
-    line = np.exp(-(((v - seam) / width) ** 2)) * np.interp(away, [0, 58, CORNER], [1, 0.9, 0])
+    # the visible upper lip is a shade darker than the skin around it
+    top = np.interp(away, *LIP_TOP)
+    tint = np.clip((v - top) / 4, 0, 1) * (v < seam) * (away < CORNER) * 0.6
+    px[..., :3] += tint[..., None] * (UPPER - px[..., :3])
+    # the dark line of the shut mouth. The lips fold inwards where they meet, so the line has to reach out of that fold
+    # on both sides or nobody sees it; it gets thinner towards the corners
+    above = np.interp(away, [0, 40, 60, CORNER + 3], [5.2, 5.0, 3.4, 1.0])
+    below = np.interp(away, [0, 40, 60, CORNER + 3], [9.4, 8.6, 4.6, 1.2])
+    edge = np.where(v < seam, (seam - v) / above, (v - seam) / below)
+    line = np.clip((1.25 - edge) / 0.5, 0, 1) * np.interp(away, [0, CORNER, CORNER + 4], [1, 1, 0])
     px[..., :3] += line[..., None] * (LINE - px[..., :3])
-    # the shadow under the lower lip: softer
+    # the shadow under the lower lip: deeper, as in the game
     shade = (away < 62) & (v >= 636) & (v < 668)
-    amount = np.clip((190 - light) / 60, 0, 1) * shade * 0.6
-    px[..., :3] += amount[..., None] * (CHIN_SHADE - px[..., :3])
+    px[..., :3] *= 1 - (np.clip((190 - light) / 60, 0, 1) * shade * 0.35)[..., None]
     Image.fromarray(np.clip(px + 0.5, 0, 255).astype("uint8"), img.mode).save(PICTURE)
     print("lips repainted:", PICTURE)
 
