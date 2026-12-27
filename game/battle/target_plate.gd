@@ -81,6 +81,7 @@ func show_unit(unit: Combatant, hp_color: Color, no_hp := false, matchup := {}) 
 	_bar.set_fill_color(hp_color)
 	_toughness.visible = unit.layers_max > 0
 	_toughness.set_layers(unit.layers, unit.layers_max, unit.is_broken(), false)
+	_toughness.set_preview(matchup.get("layers", 0))
 	var statuses := unit.statuses
 	_statuses.show_list(statuses)
 	_statuses.visible = not statuses.is_empty()

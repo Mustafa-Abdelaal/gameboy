@@ -71,11 +71,12 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 
 ## While a move is picked: `picking` when it can target this unit, the move's `elements`, and the
 ## damage multiplier from the two sides' class and combat type (1 = no arrow).
-func set_match(picking: bool, elements: Array[StringName] = [], multiplier := 1.0) -> void:
+func set_match(picking: bool, elements: Array[StringName] = [], multiplier := 1.0, removes := 0) -> void:
 	if _boss:
 		return  # the wide bar shows the boss's
 	_weaknesses.set_match(picking, elements)
 	_class_mark.set_multiplier(multiplier)
+	_toughness.set_preview(removes)
 
 
 ## Back-row heroes show no bars over the model (their card has them),
@@ -146,6 +147,8 @@ func is_cue_hidden() -> bool:
 ## Places the widget so its bottom middle sits on `screen_point`.
 func follow(screen_point: Vector2) -> void:
 	position = screen_point - Vector2(size.x / 2.0, size.y)  # tune-ok
+	if _toughness != null:
+		position.x += _toughness.shake_offset()
 
 
 ## The boss's bars are the wide ones at the top of the screen: its tag keeps only the status chips and BROKEN.

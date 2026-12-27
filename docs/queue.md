@@ -30,7 +30,7 @@ they name starts again.
 |---|---|---|---|---|
 | A11 Welt's basic, light, heavy: as fluid as Star Rail, and write down how | FOR OWNER | joined | Opus | Run 1 of 2 done. Films on the morning page, how-to in `docs/animation/fluidity.md` |
 | A12 Madara's light: the cinematic fire | RUNNING | check | Opus | Run 2 of 2 running: rounder flames, two flickers, the hand sign |
-| A13 Archer's basic, light, heavy: as fluid as Star Rail | RUNNING | helper-4 | Opus | A11 |
+| A13 Archer's basic, light, heavy: as fluid as Star Rail | RUNNING | helper-4 | Opus | Run 1 of 2 done, being tested. Run 2: thinner and shorter X, closer first shot, a cut back to the waiting view |
 | A14 Madara's heavy: Susanoo's look, and hits with weight | READY | check | Opus | J2 and A12 |
 | A15 Madara: fluid body movement in every move | READY | check | Opus | A11 and A14 |
 | A16 Alice: fluid body movement in every move | READY | any | Opus | A11 |
@@ -68,8 +68,8 @@ they name starts again.
 | L13 Menu polish: study real games, plan it, build the first piece | FOR OWNER | joined | Opus | Before and after films on the morning page. Plan: `docs/plans/ui-polish.md` |
 | L14 Menu polish: build the rest of the plan | RUNNING | helper-2 | Opus | Slice 2 (team select) running. Slices 3 to 7 wait, one helper each |
 | L1 Battle display 7: elements and classes on screen | FOR OWNER | joined | Sonnet | Stills on the morning page. The toughness preview moved to L2 |
-| L2 Battle display 8: motion and sounds | RUNNING | helper-1 | Sonnet | L1 |
-| L3 Battle display 9: small windows | READY, CHECK FIRST | any | Sonnet | L1 |
+| L2 Battle display 8: motion and sounds | FOR OWNER | joined | Sonnet | Listen to the new sounds while playing. Film pictures on the morning page |
+| L3 Battle display 9: small windows | RUNNING | helper-1 | Sonnet | L1 |
 | L4 One sound, subtitle and face list per hero | READY, CHECK FIRST | any | Sonnet | Nothing else writing those lists |
 | L5 Loose ends in the screens | READY, CHECK FIRST | any | Sonnet | |
 | L6 Kenshiro reference pictures and notes (no kit ideas) | READY | any | Sonnet | |
