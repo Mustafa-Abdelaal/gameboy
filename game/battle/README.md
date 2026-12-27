@@ -27,7 +27,8 @@ Moved from `docs/architecture.md` on 2026-12-13 (split by folder). Index: `docs/
   it (`skip_opening()`), and `_stop_move()` clears it. Numbers and texts: `content/presentation/transitions.tres`.
 - `GlassShatter` (`glass_shatter.gd`, `.gdshader`): the last picture of the screen breaks and falls off the arena when a
   battle begins. Menus go into a battle with `UiNav.cut()` (no fade), else there is only a dark screen to break.
-- `WaveBanner`: "Wave 1/2" (nothing for a one-wave fight or on the run map). `BossWarning`: the striped card; the boss
+- `TotalCounter` (the move's total damage at the right edge) and `MoveBanner` (where the banner sits; left column in a boss fight).
+- `WaveBanner`: "Wave 1 of 2" (nothing for a one-wave fight or on the run map). `BossWarning`: the striped card; the boss
   stays hidden until it closes, then `_boss_arrives()` runs.
 - Rehearsal, autoplay and headless runs skip the staging. Look at one part: `--startwave=2` begins at that wave.
 

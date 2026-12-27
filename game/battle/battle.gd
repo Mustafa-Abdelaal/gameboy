@@ -88,6 +88,10 @@ var _warmup: ShaderWarmup  # one per battle scene: compiled pipelines outlive a 
 var _clock_label: Label
 ## Combatant.key -> HeroCard
 var _move_total := 0
+## Unit key to its damage numbers still in the air (see _cap_numbers).
+var _unit_numbers: Dictionary = {}
+## The banner's plate as _notice_style made it.
+var _banner_plate: StyleBox
 var _total_token := 0
 var _swap_mode := false  # the player pressed Swap and is picking a back-row hero
 var _swap_target: Combatant
@@ -719,13 +723,13 @@ func _add_overlay(node: Control) -> void:
 
 
 ## Hides every gameplay HUD element in one call (for the ultimate takeover): the HUD scene plus the
-## pieces that still live in this scene (wave label, support zone and its buff line, move total,
-## the overhead name and HP tags, the boss bar, the clock label). Developer overlays stay.
+## pieces that still live in this scene (wave label, support zone and its buff line,
+## the overhead name and HP tags, the boss bar, the clock label). The move total and developer overlays stay.
 ## `show_hud()` brings back exactly what was visible before; things hidden on purpose stay hidden.
 func hide_hud() -> void:
 	if not _hud_was_visible.is_empty():
 		return
-	for node: CanvasItem in [_wave_label, _support_column, _support_buff_label, _move_total_label, _status_layer, _boss_hud, _clock_label]:
+	for node: CanvasItem in [_wave_label, _support_column, _support_buff_label, _status_layer, _boss_hud, _clock_label]:
 		if node != null and is_instance_valid(node):
 			_hud_was_visible[node] = node.visible
 			node.visible = false
@@ -769,9 +773,7 @@ func end_takeover() -> void:
 		return
 	_taken_over = false
 	_takeover.leave()
-	var total_shown := _move_total_label.visible  # the move's total came up while the HUD was hidden
 	show_hud()
-	_move_total_label.visible = total_shown
 	_hub.set_ducked(false)
 
 
@@ -1724,7 +1726,7 @@ func _present(ev: BattleEvent) -> void:
 			_move_total_label.visible = false
 			if _is_boss(ev.source) and _tele_active:
 				_clear_telegraph()  # the charged attack fires
-			_show_banner("%s: %s" % [ev.source.display_name, ev.move.display_name])
+			_show_banner(ev.move.display_name, false, _hud.rail_enemy_color if ev.source in sim.enemies else _hud.rail_party_color)
 			_cur_move = ev.move
 			_cur_source = ev.source
 			_count_use(ev)  # before anything asks for this use's timeline or clip
@@ -2474,16 +2476,18 @@ func _card_hp(unit: Combatant, hp: int) -> void:
 	hud.set_card_hp(unit, hp)
 
 
-## Adds a landed hit to the move total and keeps it on screen a moment after the last one.
+## Adds a landed hit to the move total; from the second hit on it shows, and stays a moment after the last one.
 func _add_move_total(amount: int) -> void:
+	var first := _move_total == 0
 	_move_total += amount
-	_move_total_label.text = str(_move_total)
-	_move_total_label.visible = true
+	if first:
+		return
+	TotalCounter.present(_move_total_label, _move_total)
 	_total_token += 1
 	var token := _total_token
 	await _wait(config.move_total_hold)
 	if token == _total_token and is_inside_tree():
-		_move_total_label.visible = false
+		TotalCounter.leave(_move_total_label, _hud)
 
 
 ## Steps the actor toward its first target (not itself), if any.
@@ -2538,12 +2542,24 @@ func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, 
 	var anchor: Vector3 = views[unit.key].number_anchor()
 	var point := _camera.unproject_position(anchor)
 	if _director.numbers_follow():
-		_number_layer.add_child(FollowingNumber.new(label, _camera, anchor))
+		_number_layer.add_child(FollowingNumber.new(label, _camera, anchor, config.vfx.number_look.area))
 	else:
 		_number_layer.add_child(label)
 	var start := point - label.get_combined_minimum_size() / 2.0  # tune-ok
 	label.position = start
 	fx.animate_number(label, start, pop, config.number_rise, config.number_float_time, drift)
+	_cap_numbers(unit.key, label)
+
+
+## One unit keeps only so many numbers in the air: the oldest goes early.
+func _cap_numbers(key: Variant, label: Label) -> void:
+	var live: Array = _unit_numbers.get(key, []).filter(func(n: Variant) -> bool: return is_instance_valid(n) and not n.is_queued_for_deletion())
+	live.append(label)
+	var look := config.vfx.number_look
+	while live.size() > look.max_per_unit:
+		var old: Label = live.pop_front()
+		old.create_tween().tween_property(old, "self_modulate:a", 0.0, look.capped_fade_time).finished.connect(old.queue_free)
+	_unit_numbers[key] = live
 
 
 ## Two enemies with one name get "A" and "B", on their faces in the turn order and over their heads.
@@ -2642,6 +2658,8 @@ func _build_hud() -> void:
 		hud.set_rehearsal()
 		_rehearsal_hint()
 	_notice_style(_banner, _hud.banner_accent_color, _hud.banner_color)
+	_banner_plate = _banner.get_theme_stylebox("normal")
+	TotalCounter.dress(_move_total_label, _hud)
 	_notice_style(_toast, _hud.toast_accent_color, _hud.toast_color)
 
 
@@ -3151,12 +3169,14 @@ func _show_toast(text: String) -> void:
 	tween.tween_callback(_toast.hide)
 
 
-## The one notice style: a dark plate with a gold edge that slides down from above and fades in.
-func _show_banner(text: String, wave := false) -> void:
+## The one notice style: a dark plate with a gold edge that slides down from above and fades in. A move's
+## name is underlined in `underline`, its side's colour.
+func _show_banner(text: String, wave := false, underline := Color(0, 0, 0, 0)) -> void:
 	_banner.text = text
 	_banner.add_theme_font_size_override("font_size", _hud.banner_font_size if wave else _hud.action_banner_font_size)
+	MoveBanner.dress(_banner, _hud, _banner_plate, underline)
 	var center := _banner.get_parent() as Control
-	var top: float = _hud.banner_top_boss if _boss_hud != null else _hud.banner_top
+	var top := MoveBanner.place(center, _banner, _hud, _boss_hud != null)
 	if _banner_tween != null:
 		_banner_tween.kill()
 	_banner.visible = true

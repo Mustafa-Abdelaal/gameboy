@@ -119,7 +119,7 @@ func set_target_mark(text: String, color := Color.WHITE, font_size := 0) -> void
 	_target_tag.add_theme_stylebox_override("normal", HudKit.panel_style(_hud, color, _hud.text_color, 1))
 	_art.add_child(_target_tag)
 	var tag_size := _target_tag.get_combined_minimum_size()
-	_target_tag.position = Vector2(custom_minimum_size.x - tag_size.x, -tag_size.y / 2.0)  # tune-ok
+	_target_tag.position = Vector2(0, -tag_size.y / 2.0)  # over the face side, clear of the orb's key badge  # tune-ok
 
 
 ## The card jolts sideways and settles (the hero was hit). Numbers: HudConfig card_hit_shake_*.

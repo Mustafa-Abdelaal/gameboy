@@ -282,6 +282,20 @@ extends Resource
 @export var banner_font_size: int
 @export var banner_color: Color
 @export var banner_accent_color: Color
+## In a boss fight the banner sits in the left column: the x of its left edge (its y is banner_top_boss).
+@export var banner_left_boss: float
+## Height of the line in the actor's side colour under a move's name.
+@export var banner_underline: int
+## The move's total at the right edge (TotalCounter): its words, sizes, how far the words stand above the
+## number, the gold streak under it, and how it slides out.
+@export var total_caption: String
+@export var total_caption_font_size: int
+@export var total_font_size: int
+@export var total_caption_lift: float
+@export var total_streak_color: Color
+@export var total_streak_height: float
+@export var total_slide: float
+@export var total_slide_time: float
 @export var toast_accent_color: Color
 @export var toast_color: Color
 

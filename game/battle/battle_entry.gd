@@ -44,6 +44,9 @@ func write_corner(label: Label, text: String) -> void:
 		plate = HudKit.panel_style(Content.registry.presentation().hud, look.corner_panel_color, look.corner_border_color, look.corner_margin)
 	label.add_theme_stylebox_override("normal", plate)
 	label.add_theme_font_size_override("font_size", look.corner_font_size)
+	label.custom_minimum_size = look.corner_size if text != "" else Vector2.ZERO
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.offset_left = label.offset_right  # as wide as its text, growing to the left
 	label.offset_bottom = label.offset_top
 
