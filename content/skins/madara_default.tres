@@ -57,3 +57,9 @@ ultimate_takeover = ExtResource("ult_takeover")
 hurt_sound = &"madara_vo_hurt"
 hurt_heavy_sound = &"madara_vo_hurt_heavy"
 defeat_sound = &"madara_vo_die"
+moment_voice_sounds = {
+&"battle_start": &"madara_vo_battle_start",
+&"turn_start": &"madara_vo_turn_start",
+&"ultimate_ready": &"madara_vo_ultimate_ready",
+&"battle_won": &"madara_vo_battle_won"
+}

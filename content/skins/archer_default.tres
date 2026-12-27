@@ -90,6 +90,7 @@ traced_pair = ExtResource("blades")
 moment_voice_sounds = {
 &"battle_start": &"archer_vo_battle_start",
 &"turn_start": &"archer_vo_turn_start",
+&"ultimate_ready": &"archer_vo_ultimate_ready",
 &"weakness_break": &"archer_vo_weakness_break",
 &"revived": &"archer_vo_revived",
 &"healed": &"archer_vo_healed",
