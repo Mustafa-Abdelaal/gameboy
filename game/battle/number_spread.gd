@@ -23,6 +23,12 @@ class Flight extends RefCounted:
 		return Rect2(from + NumberSpread.travelled(t, drift, rise), size)
 
 
+## `from` moved so that the whole flight of a number of `size` stays in `bounds`.
+static func inside(from: Vector2, size: Vector2, drift: float, rise: float, bounds: Rect2) -> Vector2:
+	return Vector2(clampf(from.x, bounds.position.x - minf(drift, 0.0), bounds.end.x - size.x - maxf(drift, 0.0)),
+			clampf(from.y, bounds.position.y + rise, bounds.end.y - size.y))
+
+
 ## How far a number has gone at `t` (0 to 1) of its flight: a quick rise that slows down, a softer drift. The
 ## number itself is moved with the same curves (EffectsPlayer.animate_number: cubic up, quad sideways).
 static func travelled(t: float, drift: float, rise: float) -> Vector2:
@@ -55,6 +61,8 @@ func place(wanted: Vector2, size: Vector2, drift: float, rise: float, born: floa
 			best = flight
 		if bad <= 0.0:
 			break
+	if bounds.has_area():
+		best.from = inside(best.from, size, best.drift, best.rise, bounds)
 	_live.append(best)
 	return best.from
 

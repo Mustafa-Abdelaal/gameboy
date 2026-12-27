@@ -95,6 +95,9 @@ func _main() -> void:
 			var turn := Basis.from_euler(degrees * (PI / 180.0))
 			var rotation := (parent.inverse() * turn * parent).get_rotation_quaternion() * rest.basis.get_rotation_quaternion()
 			var position := rest.origin + (world * skel.get_bone_global_rest(skel.get_bone_parent(index)).basis).inverse() * (offset[0] as Vector3)
+			# Godot multiplies position keys by the skeleton's motion_scale when it plays them (Kenshiro: 1.15). Without
+			# this every keyed bone stands that much too far from its parent: lips pushed out, brows over the nose.
+			position /= skel.motion_scale
 			var path := NodePath("%s:%s" % [SKELETON_PATH, bone])
 			var t := anim.add_track(Animation.TYPE_ROTATION_3D)
 			anim.track_set_path(t, path)

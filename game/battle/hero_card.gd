@@ -23,6 +23,7 @@ var _hotkey := ""
 var _shake_left := 0.0
 var _shake_pixels := 0.0
 var _shake_base := Vector2.ZERO
+var _threat: AdvantageArrow
 var _target_tag: Label
 
 
@@ -50,7 +51,7 @@ func setup(combatant: Combatant, presentation: BattlePresentationConfig, hotkey 
 	_hp.setup(_hud, presentation.party_hp_color, presentation.bar_background_color, _hud.card_hp_rect.size.y, 0, true)
 	chips = StatusChips.new()
 	_art.add_child(chips)
-	chips.setup(presentation, true)
+	chips.setup(presentation, _hud.card_status_size, _hud.card_status_max)
 	_place()
 	set_hp(unit.hp, unit.max_hp)
 	set_energy(unit.energy, unit.max_energy, false)
@@ -59,7 +60,7 @@ func setup(combatant: Combatant, presentation: BattlePresentationConfig, hotkey 
 ## Back-row look: the small chip.
 func set_compact(on: bool) -> void:
 	_compact = on
-	chips.setup(_config, true)
+	chips.setup(_config, _hud.card_status_size, _hud.back_card_status_max if on else _hud.card_status_max)
 	_place()
 	_refresh()
 
@@ -119,7 +120,18 @@ func set_target_mark(text: String, color := Color.WHITE, font_size := 0) -> void
 	_target_tag.add_theme_stylebox_override("normal", HudKit.panel_style(_hud, color, _hud.text_color, 1))
 	_art.add_child(_target_tag)
 	var tag_size := _target_tag.get_combined_minimum_size()
-	_target_tag.position = Vector2(custom_minimum_size.x - tag_size.x, -tag_size.y / 2.0)  # tune-ok
+	_target_tag.position = Vector2(0, -tag_size.y / 2.0)  # over the face side, clear of the orb's key badge  # tune-ok
+
+
+## A small red arrow while the enemy whose turn it is has the advantage over this hero; 1 or less takes it off.
+func set_threat(multiplier: float) -> void:
+	if _threat == null:
+		_threat = AdvantageArrow.new()
+		_threat.setup(_hud, false)
+		_art.add_child(_threat)
+		_threat.position = _hud.card_threat_position
+	# Drawn pointing down: it is the hero who is at a disadvantage.
+	_threat.set_value(1.0 / multiplier if multiplier > 1.0 else 1.0)
 
 
 ## The card jolts sideways and settles (the hero was hit). Numbers: HudConfig card_hit_shake_*.

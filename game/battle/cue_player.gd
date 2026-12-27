@@ -632,7 +632,7 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 		&"return":
 			await _return(actor)
 		&"hitstop":
-			_b._hit_stop(ev, ev.move, _tier(cue, ev), seconds(cue.frames, _tl.fps))
+			_b._hit_stop(ev, ev.move, _tier(cue, ev), seconds(cue.frames, _tl.fps), cue.amount)
 		&"impact":
 			if not _hurried() and _first_time(cue, idx):
 				_b.show_impact_cue(ev, seconds(cue.frames, _tl.fps))

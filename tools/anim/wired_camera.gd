@@ -69,7 +69,7 @@ static func poses(args: Dictionary, height: float, length: float) -> Array[Camer
 				key_poses.append(key.pose_for(anchor, _point(key.look_at, enemy, hero if runs else Vector3.ZERO), Vector3.BACK,  # +Z
 						1.0 if key.size_from == CameraShot.SizeFrom.NONE else size))
 				pivots.append(anchor)
-			pose = CameraMove.sample(move.keys, key_poses, pivots, home, t - start, move.fps)
+			pose = CameraMove.sample(move.keys, key_poses, pivots, home, t - start, move.fps, move.flows)
 			speed = CameraPose.make((pose.position - before.position) / step, (pose.look - before.look) / step,
 					(pose.roll - before.roll) / step, (pose.fov - before.fov) / step)
 			from = pose.copy()
