@@ -17,12 +17,40 @@ var _lost := 0.0:  # share the just-lost part still reaches to
 		_lost = v
 		queue_redraw()
 var _tween: Tween
+## Layers the picked move would take: those blocks blink gently.
+var _preview := 0
+var _clock := 0.0
 
 
 func setup(hud: HudConfig, bar_height: float) -> void:
 	_hud = hud
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size.y = bar_height
+	set_process(false)
+
+
+func _ready() -> void:
+	set_process(_preview > 0)  # Godot turns processing on again when the bar enters the tree
+
+
+## Blinks the last `count` layers (0 = none): what the picked move would remove.
+func set_preview(count: int) -> void:
+	var value := clampi(count, 0, _left)
+	if value == _preview:
+		return
+	_preview = value
+	_clock = 0.0
+	set_process(_preview > 0)
+	queue_redraw()
+
+
+func preview_count() -> int:
+	return _preview
+
+
+func _process(delta: float) -> void:
+	_clock += delta
+	queue_redraw()
 
 
 func set_layers(left: int, most: int, broken := false, animate := true) -> void:
@@ -61,6 +89,10 @@ func _draw() -> void:
 		draw_colored_polygon(_slab(_fill, _lost), _hud.toughness_lost_color)
 	if _fill * size.x >= 1.0:
 		draw_colored_polygon(_slab(0.0, _fill), _hud.toughness_color)
+	if _preview > 0 and _fill * size.x >= 1.0:
+		var dim := 0.5 - 0.5 * cos(TAU * _clock / _hud.toughness_preview_time)  # tune-ok
+		var from := clampf(float(_left - _preview) / _most, 0.0, _fill)
+		draw_colored_polygon(_slab(from, _fill), Color(_hud.toughness_empty_color, dim * _hud.toughness_preview_dim))
 	if _most <= _hud.toughness_max_blocks:
 		for i in range(1, _most):
 			var x := _edge(float(i) / _most)

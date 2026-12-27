@@ -169,9 +169,10 @@ func set_layers(left: int, most: int, broken := false) -> void:
 
 
 ## While a move is picked that can target the boss: see UnitStatus.set_match.
-func set_match(picking: bool, elements: Array[StringName] = [], multiplier := 1.0) -> void:
+func set_match(picking: bool, elements: Array[StringName] = [], multiplier := 1.0, removes := 0) -> void:
 	_weaknesses.set_match(picking, elements)
 	_class_mark.set_multiplier(multiplier)
+	_toughness.set_preview(removes)
 
 
 ## A later phase: its own bar color and the phase's name next to the boss's.

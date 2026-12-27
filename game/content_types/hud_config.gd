@@ -120,6 +120,10 @@ extends Resource
 ## Seconds the lost part takes to shrink away, and the bar to fill up again after a break.
 @export var toughness_loss_time: float
 @export var toughness_refill_time: float
+## While a move is aimed, the blocks it would take fade out and back once in this many seconds (at least 1),
+## down to toughness_preview_dim of the empty colour.
+@export var toughness_preview_time: float
+@export_range(0.0, 1.0) var toughness_preview_dim: float
 
 @export_group("Action bar")
 @export var action_gap: float

@@ -2732,13 +2732,15 @@ func _update_matchups() -> void:
 		var picking := move != null and _valid_now.has(unit)
 		var elements: Array[StringName] = []
 		var multiplier := 1.0
+		var removes := 0
 		if picking:
 			var answer := sim.matchup(_picking_actor(), move, unit)
 			elements = EffectContext.elements_of(_picking_actor(), move)
 			multiplier = answer["class_multiplier"] * answer["type_multiplier"]
-		statuses[unit.key].set_match(picking, elements, multiplier)
+			removes = answer["layers"]
+		statuses[unit.key].set_match(picking, elements, multiplier, removes)
 		if _is_boss(unit) and _boss_hud != null:
-			_boss_hud.set_match(picking, elements, multiplier)
+			_boss_hud.set_match(picking, elements, multiplier, removes)
 
 
 ## On an enemy's turn, a red arrow on the card of each hero it has the advantage over.

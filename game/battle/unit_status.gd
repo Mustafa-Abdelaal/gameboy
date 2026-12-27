@@ -71,11 +71,12 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 
 ## While a move is picked: `picking` when it can target this unit, the move's `elements`, and the
 ## damage multiplier from the two sides' class and combat type (1 = no arrow).
-func set_match(picking: bool, elements: Array[StringName] = [], multiplier := 1.0) -> void:
+func set_match(picking: bool, elements: Array[StringName] = [], multiplier := 1.0, removes := 0) -> void:
 	if _boss:
 		return  # the wide bar shows the boss's
 	_weaknesses.set_match(picking, elements)
 	_class_mark.set_multiplier(multiplier)
+	_toughness.set_preview(removes)
 
 
 ## Back-row heroes show no bars over the model (their card has them),
