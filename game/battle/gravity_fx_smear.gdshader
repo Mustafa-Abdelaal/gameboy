@@ -12,10 +12,12 @@ uniform float height_share = 0.6;    // the oval's height, share of its width
 uniform float keeps = 1.5;           // above 1 the body itself stays clearer than its trail
 uniform float clear = 0.45;         // how much of the unsmeared picture shows through, so the body can still be read
 uniform float edge = 0.45;            // the soft rim, share of the radius
+uniform float to_centre = 0.0;       // above 0: every spot is dragged toward the node instead, by this share of its distance
 
 const int STEPS = 20;
 
 varying flat vec2 way;
+varying flat vec2 middle;
 
 void vertex() {
 	vec3 centre = MODELVIEW_MATRIX[3].xyz;
@@ -23,6 +25,7 @@ void vertex() {
 	vec4 from = PROJECTION_MATRIX * vec4(centre, 1.0);
 	vec4 to = PROJECTION_MATRIX * vec4(centre + ahead, 1.0);
 	way = (to.xy / to.w - from.xy / from.w) * vec2(0.5, -0.5);
+	middle = from.xy / from.w * vec2(0.5, -0.5) + 0.5;
 	VERTEX = centre + vec3(VERTEX.xy * vec2(1.0, height_share) * length(MODEL_MATRIX[0].xyz), 0.0);
 	NORMAL = vec3(0.0, 0.0, 1.0);
 }
@@ -33,12 +36,13 @@ void fragment() {
 		discard;
 	}
 	float shake = gfx_hash(floor(FRAGCOORD.xy)); // breaks the steps up into grain
+	vec2 drag = to_centre > 0.0 ? (middle - SCREEN_UV) * to_centre : way;
 	vec3 sum = vec3(0.0);
 	float all = 0.0;
 	for (int i = 0; i < STEPS; i++) {
 		float k = (float(i) + shake) / float(STEPS);
 		float weight = pow(1.0 - k, keeps);
-		sum += textureLod(screen_tex, SCREEN_UV + way * fx_fade * k, 0.0).rgb * weight;
+		sum += textureLod(screen_tex, SCREEN_UV + drag * fx_fade * k, 0.0).rgb * weight;
 		all += weight;
 	}
 	ALBEDO = mix(sum / all, textureLod(screen_tex, SCREEN_UV, 0.0).rgb, clear);

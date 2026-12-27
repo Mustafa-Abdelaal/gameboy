@@ -3,26 +3,60 @@
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_basic_charge.tscn" id="welt_basic_charge"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_basic_orb.tscn" id="welt_basic_orb"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_cane.tscn" id="welt_light_cane"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_basic_gather.tscn" id="welt_basic_gather"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_basic_plant.tscn" id="welt_basic_plant"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_light_core.tscn" id="welt_light_core"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_basic_blur.tscn" id="welt_basic_blur"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
 scene = ExtResource("welt_basic_charge")
-start = 0.35
-seconds = 0.5
+start = 0.6
+seconds = 0.42
 attach = 7
-offset = Vector3(0, -1.069, 0)
+offset = Vector3(0.0, 0.15, 0.0)
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
-scene = ExtResource("welt_basic_orb")
-start = 0.85
-seconds = 0.22
+scene = ExtResource("welt_light_cane")
+start = 0.97
+seconds = 0.32
 attach = 7
-offset = Vector3(0, -1.069, 0)
-fly_seconds = 0.2
-fly_to = Vector3(0, 1.1, 0)
+offset = Vector3(0.0, 0.0, 0.0)
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+scene = ExtResource("welt_basic_gather")
+start = 0.85
+seconds = 0.45
+attach = 1
+offset = Vector3(0.0, 1.1, 0.0)
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("welt_basic_plant")
+start = 1.06
+seconds = 0.55
+attach = 0
+offset = Vector3(0.0, 0.0, 0.0)
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+scene = ExtResource("welt_light_core")
+start = 1.18
+seconds = 0.17
+attach = 1
+offset = Vector3(0.0, 1.1, 0.0)
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+scene = ExtResource("welt_basic_blur")
+start = 1.25
+seconds = 0.2
+attach = 1
+offset = Vector3(0.0, 1.1, 0.0)
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5")])
