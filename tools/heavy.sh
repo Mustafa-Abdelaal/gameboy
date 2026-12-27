@@ -129,8 +129,14 @@ older_waits() {   # prints the process number of an older job that is owed the m
 why=""; take_folder
 win=$(echo "$here" | sed -E 's#^/mnt/([a-z])/#\U\1:/#; s#/#\\#g')
 while :; do
-  exec 9>"$S/start.lock"
+  # Films on the graphics card line up apart from the Linux jobs: they use other memory. In one line, a film that found too little
+  # memory once went behind 25 Linux jobs and lost ten minutes (27 Dec 2026). Every other Windows job takes both lines.
+  if [ $gpu = 1 ]; then exec 9>"$S/start_card.lock"; else exec 9>"$S/start.lock"; fi
   flock -w "$(left)" 9 || { echo "BUSY: others are starting"; exit 75; }
+  if [ $gpu = 0 ] && [ $pool != wsl ]; then
+    exec 7>"$S/start_card.lock"
+    flock -w "$(left)" 7 || { echo "BUSY: others are starting"; exit 75; }
+  fi
   why=""
   # someone outside this queue works in the same folder (a verify.sh, for example)
   if [ $alone = 1 ] && running | sed 's/$/ /' | grep -F -e "$here " -e "$win " >/dev/null; then why="Godot already runs in $here"; fi
@@ -155,17 +161,17 @@ while :; do
   if [ -z "$why" ]; then
     rm -f "$note"
     # oom_score_adj: if Linux ever runs out of memory, it stops this job first and never a Claude session
-    ( echo 900 > /proc/self/oom_score_adj 2>/dev/null; if [ "$max" -gt 0 ]; then exec timeout -k 15 "$max" "$@"; fi; exec "$@" ) 8>&- 9>&- &
+    ( echo 900 > /proc/self/oom_score_adj 2>/dev/null; if [ "$max" -gt 0 ]; then exec timeout -k 15 "$max" "$@"; fi; exec "$@" ) 7>&- 8>&- 9>&- &
     pid=$!
     trap 'kill $pid 2>/dev/null' INT TERM
     # nobody else starts for a while ($settle seconds), or until this one ends: it has to reach its full size first
     for _ in $(seq $settle); do kill -0 $pid 2>/dev/null || break; sleep 1; done
-    exec 9>&-
+    exec 7>&- 9>&-
     wait $pid; code=$?
     [ "$max" -gt 0 ] && [ $code = 124 ] && echo "STOPPED: this film ran over $max seconds. Read its log for errors before trying again." >&2
     exit $code
   fi
-  exec 9>&-
+  exec 7>&- 9>&-
   [ "$(left)" -eq 0 ] && { echo "BUSY: $why. Do light work and try again."; exit 75; }
   # no room yet: step aside so a smaller job of this folder can go, then take the old place back
   flock -u 8; sleep 10; take_folder
