@@ -1832,7 +1832,8 @@ func _present(ev: BattleEvent) -> void:
 					fx.play_named_effect(&"boss_break", views[ev.target.key].global_position)
 				fx.shake(config.vfx.break_shake)
 				views[ev.target.key].begin_stagger()  # the skin's stagger moments, if it has any
-			if not ev.target.is_party():
+			# Not over a move that holds the camera: a break in the middle of a wall of fire would cut into the fire.
+			if not ev.target.is_party() and not _director.is_holding():
 				_director.play_named(config.camera_rig.stagger_move, ev.source, ev.target)
 			await _wait(config.hit_flash_duration)
 		BattleEvent.Type.LAYERS_REFILLED:

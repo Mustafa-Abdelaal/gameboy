@@ -8,7 +8,7 @@ uniform vec3 colour_orange : source_color;
 uniform float time_s = 0.0;
 uniform float len = 1.0;
 uniform float root_radius = 0.05;
-uniform float end_radius = 0.34;
+uniform float end_radius = 0.5;
 uniform float erode = 0.0;
 
 varying vec3 outward;
@@ -23,10 +23,11 @@ void vertex() {
 
 void fragment() {
 	float streak = texture(petals, vec2(UV.x * 2.0, UV.y * len / 6.0 - time_s * 4.0)).g;
-	float middle = abs(dot(normalize(outward), VIEW)) + (streak - 0.5) * 0.5 - UV.y * UV.y * 0.2;
-	if (middle < 0.12 + erode * 1.3) {
+	float middle = abs(dot(normalize(outward), VIEW)) + (streak - 0.5) * 0.9 - UV.y * UV.y * 0.2;
+	if (middle < 0.1 + erode * 1.3) {
 		discard;
 	}
-	vec3 c = mix(colour_orange, colour_yellow, smoothstep(0.16, 0.24, middle));
-	ALBEDO = mix(c, colour_core * 1.9, smoothstep(0.3, 0.42, middle));
+	// White-hot down the middle inside a broad yellow and orange skin: a stream of fire, not a beam of light.
+	vec3 c = mix(colour_orange, colour_yellow, smoothstep(0.42, 0.52, middle));
+	ALBEDO = mix(c, vec3(1.0, 0.96, 0.82) * 2.6, smoothstep(0.7, 0.8, middle));
 }
