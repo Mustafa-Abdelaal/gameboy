@@ -114,7 +114,11 @@ Example: `CAPTURE_GPU=1 HEAVY_WAIT=3000 tools/heavy.sh tools/move_strip.sh /tmp/
 - `check_pose_cover.sh`, `pipeline_probe.sh`, `face_sheet.sh`, tests and imports ignore it when started through `tools/heavy.sh`.
   `heavy.sh` looks at the command's name: start the film script itself, not a script of your own around it.
 - Measured 27 Dec 2026: a still or a 12-picture strip 20 to 25 s (the very first one 56 s). Windows memory at most
-  2051 MB, graphics memory about 2.2 GB, the card at most 51 degrees.
+  2051 MB, graphics memory about 2.4 GB
+  (desktop included), the card at most 51 degrees.
+- Alice's heavy filmed both ways looks the same, except three things. The explosion's shape differs, but it also differs
+  between two films on the card. Subtitles and mouths sit at other frames, because voices follow the real clock.
+  So judge by eye, not by comparing pixels.
 - `tools/heavy.sh` asks for 2100 + 1000 MB of Windows memory and lets one such film run at a time on the whole PC.
   A software film may run beside it when both fit.
 - The copy of the project is `F:\Caches\gameboy-gpu\<work folder>` (3.2 GB each). First time 8 minutes, then 2 s
