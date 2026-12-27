@@ -12,6 +12,7 @@ var _went: Array = []
 func before_test() -> void:
 	SaveStore.path_override = SAVE
 	DirAccess.remove_absolute(SAVE)
+	SaveStore.save_squad(PackedStringArray())  # played before, squad emptied: the places start empty
 	_reset_setup()
 
 
@@ -83,6 +84,20 @@ func _tile(id: String) -> RosterGrid.Tile:
 
 func _squad_ids() -> Array:
 	return RunSetup.squad.map(func(h: CharacterData) -> String: return str(h.id))
+
+
+func test_first_start_opens_with_the_golden_team() -> void:
+	DirAccess.remove_absolute(SAVE)  # no save file yet
+	_open()
+	assert_array(_placed().slice(0, 4)).contains_exactly(["alice", "archer", "welt", "madara"])
+	assert_bool(_start().disabled).is_false()
+	assert_bool(SaveStore.has_squad()).is_false()  # nothing is saved until the player changes or starts
+
+
+func test_first_start_of_endless_opens_empty() -> void:
+	SaveStore.save_golden_chosen(false)
+	_open()
+	assert_array(_placed().slice(0, 4)).contains_exactly(["", "", "", ""])
 
 
 func test_from_nothing_with_the_keyboard_only() -> void:

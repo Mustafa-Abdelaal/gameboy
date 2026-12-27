@@ -192,7 +192,7 @@ func test_golden_flag_keeps_the_fixed_squad() -> void:
 	RunSetup.fixed_encounter = &"golden"  # all that `--golden`, the capture tools and the benches set
 	var run := EndlessRun.new(Content.registry.endless(), Content.registry.balance(), [], 1, golden)
 	assert_array(run.squad.map(func(u: Combatant) -> String: return String(u.data.id))) \
-			.contains_exactly(["welt", "saber", "archer", "mydei"])
+			.contains_exactly(["alice", "archer", "welt", "madara"])
 
 
 func test_quit_asks_and_developer_tools_stay_hidden() -> void:

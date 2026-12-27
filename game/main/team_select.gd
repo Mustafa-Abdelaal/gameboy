@@ -117,6 +117,9 @@ func _load_squad(registry: ContentRegistry) -> void:
 	var groups: Array[PackedStringArray] = [PackedStringArray(), PackedStringArray(), PackedStringArray()]
 	if RunSetup.squad.is_empty():
 		groups = [SaveStore.load_squad(), SaveStore.load_back_row(), SaveStore.load_support()]
+		if RunSetup.fixed_encounter == &"golden" and not SaveStore.has_squad():  # first start: its own team
+			for hero: CharacterData in registry.encounter(&"golden").party:
+				groups[0].append(str(hero.id))
 	else:
 		var lists := [RunSetup.squad, RunSetup.back_row, RunSetup.support]
 		for i in lists.size():
