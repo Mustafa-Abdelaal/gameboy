@@ -60,7 +60,7 @@ void fragment() {
 	float at = dash_radius * open + (gfx_ring_noise(vec2(ang * 6.0, 4.0 + fx_age), 6.0) - 0.5) * 2.0 * dash_wave;
 	float u = fract(ang + fx_age * dash_turn) * dashes;
 	float id = floor(u);
-	float share = mix(0.55, 1.0, gfx_hash(vec2(id, 3.0)));
+	float share = mix(0.8, 1.0, gfx_hash(vec2(id, 3.0)));
 	float along = (fract(u) - 0.5) / share + 0.5;
 	float seen = step(0.0, along) * step(along, 1.0);
 	float across = (r - at) / dash_width;

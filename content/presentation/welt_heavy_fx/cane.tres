@@ -18,7 +18,7 @@ shader_parameter/web_strength = 0.35
 shader_parameter/energy_start = 5.0
 shader_parameter/energy_end = 1.7
 shader_parameter/rim = 0.55
-shader_parameter/puff_start = 0.022
+shader_parameter/puff_start = 0.012
 shader_parameter/puff_end = 0.006
 shader_parameter/settle = 0.35
 
@@ -38,7 +38,7 @@ fade_out = 0.25
 render_priority = 2
 shader = ExtResource("r3")
 shader_parameter/kind = 0
-shader_parameter/width = 0.3
+shader_parameter/width = 0.2
 shader_parameter/color_core = Color(1, 0.7, 1, 1)
 shader_parameter/color_body = Color(0.95, 0.12, 1, 1)
 shader_parameter/color_edge = Color(0.4, 0.0, 0.6, 1)

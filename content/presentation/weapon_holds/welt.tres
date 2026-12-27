@@ -5,22 +5,21 @@
 
 [sub_resource type="Resource" id="show"]
 script = ExtResource("hold")
-place = Vector3(-0.42, 0.1, 0.17)
-yaw = -177.0
-tilt = -15.0
-roll = -117.0
+place = Vector3(-0.46, 0.14, -0.02)
+yaw = -164.0
+tilt = -23.0
+roll = -116.0
 
-[sub_resource type="Resource" id="planted"]
+[sub_resource type="Resource" id="beside"]
 script = ExtResource("hold")
-place = Vector3(0.17, 0, 0.97)
+place = Vector3(0.36, -0.3, 0.05)
 yaw = -90.0
-stands = true
 
 [resource]
 script = ExtResource("script")
 holds = Dictionary[StringName, ExtResource("hold")]({
 &"show": SubResource("show"),
-&"planted": SubResource("planted")
+&"beside": SubResource("beside")
 })
 face = Vector3(1, 0, 0)
 long_end = Vector3(0, -1, 0)
