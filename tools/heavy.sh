@@ -130,6 +130,8 @@ while :; do
       if [ $full = 1 ] && ! running | grep -q GdUnitCmdTool; then :; else why="Windows has $f MB free, this needs $mb + 1000"; fi
     fi
   fi
+  # Waiting for Windows memory: free Linux memory does not help this job, so it holds no younger Linux job up.
+  case "$why" in Windows*) rm -f "$note" ;; esac
   if [ -z "$why" ]; then
     rm -f "$note"
     # oom_score_adj: if Linux ever runs out of memory, it stops this job first and never a Claude session
