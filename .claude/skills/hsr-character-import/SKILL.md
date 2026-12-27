@@ -126,6 +126,44 @@ toon_preset = ExtResource("toon")
 - The script reads one body texture set (`Body_Color` or `Body_Color_L`) or two (`Body1` + `Body2`, picked in the shader by UV x above 1). If it stops with "not found", the export uses other names.
 - `outline` widths and colours, face shadow colour and highlight numbers are starting values. Tune them in the `.tres`.
 
+
+## Part: exported animations & cinematic outcome
+
+Use this when bringing in a rigged model together with its exported animations (either Unity `.anim` clips in `anim/` or baked actions inside an `.fbx`/`.glb` export) and assembling them so in-game playback matches HSR's cinematic presentation.
+
+### A. Ingesting & normalizing exported animations
+
+1. **Choose the right ingest path for the export format:**
+   - **Standard HSR export (`model/` + `anim/*.anim`):** Run `tools/anim/port_pack.sh` (step 6). Same-skeleton mode maps humanoid bones via `pipeline/<id>/bonemap.json` and copies all secondary bones (hair, coat, weapon/prop, face) by name at 60 fps.
+   - **Rigged `.fbx`/`.glb` with embedded animations:** Keep the rig and clips aligned to the same rest skeleton before importing into `<id>_imported.res`:
+     - Verify the source uses the HSR bone hierarchy (`Root_M`, `Spine1_M`..`Chest_M`, `Head_M`, `Scapula_*`, `Shoulder_*`..`Wrist_*`, `Hip_*`..`Toes_*`) and `0.01` scale (`rescale_mesh.py ... 100` if height is `~0.018`).
+     - Strip non-battle clips (`Adv_Ani_*`) and any raw physics-baked cloth tracks (`exclude_bones`) before writing `<id>_imported.res` so every clip uses the same `path_<CRC32>` track naming and bone count (~195 tracks on a 194-bone rig).
+     - Never mix clips from two different exports in the same library without a clean re-import, or bone paths will duplicate.
+2. **Lock deterministic rest poses & strip cloth keys:**
+   - Run `godot --headless --script res://tools/anim/make_reset.gd -- --character=<id>` after any clip re-import so `AnimationPlayer` resets every bone to rest between clips (prevents residual twists from previous skills).
+   - Confirm every physics-driven chain (`ClothBack*`, coat tails, long hair, ribbons) is listed in `exclude_bones` and driven by `SkirtPhysicsData` (`content/presentation/<id>_cloth.tres`), never baked keyframes.
+
+### B. Reproducing the HSR cinematic outcome in Godot
+
+Raw skeletal keyframes alone look flat because HSR Ultimates and heavy skills layer **five synchronized elements** on top of the body animation. Assemble all five so the in-game sequence reads like the original:
+
+1. **Cut-line & strike-window trimming (`manifest.json`):**
+   - HSR Ultimates (`Ani_Skill03` / `Ultra`) contain baked camera cuts where `Root_M` yaw jumps ~120° in a single frame. Scan hip yaw per frame (or inspect an 8-frame `sheet.sh` strip) and set `"trim": {"Ani_Skill03": "<start>,<end>"}` to isolate the clean attack segment.
+   - Set `"root_motion"` to `false` on Ultimates, teleports, and assist clips so the hero stays anchored to the battle stage rather than drifting out of frame.
+   - Align the trimmed clip's peak strike frame to the timeline's hit window (~`1.7 s` in `content/presentation/timelines/ultimate_template.tres`), then offset all `content/clip_marks/<id>.tres` timestamps by `-trim_start`.
+2. **Dedicated Ultimate camera choreography (`Camera3D`):**
+   - Do not rely on the default battle camera for Ultimates. Drive a dedicated camera track (in the Ultimate timeline or per-hero presentation resource) with:
+     - **Low-angle anticipation push-in** during wind-up (`FOV` narrowing to ~`32°–38°` with slight Dutch roll).
+     - **Hard cut or whip-pan** on the trimmed cut boundary (`0` blend frames) to a wide/dramatic strike angle (`FOV` widening to ~`50°–60°`).
+     - **Micro-shake impulse** on the hit mark frame, followed by a clean blend back to the battle camera on clip end.
+3. **Stage dimming & dark-dome environment swap:**
+   - During the Ultimate window, dim the main arena `DirectionalLight3D` / ambient energy and toggle a dedicated dark skybox or backdrop dome (matching the character's element palette) so the silhouette and rim light pop without arena clutter. Restore arena lighting immediately when the clip finishes.
+4. **Hit-stop & time-dilation curves:**
+   - Add brief `time_scale` dips (`0.05`–`0.15` for `3–5` frames at 60 fps) right on the primary hit mark in `content/clip_marks/<id>.tres` (or the Ultimate timeline) so heavy cane/sword impacts carry weight before snapping back to `1.0`.
+5. **Toon shading & cloth follow-through (`toon_preset` + `skirt_physics`):**
+   - Verify `toon_preset` (`content/presentation/toon/<id>_toon.tres`) and `skirt_physics` (`content/presentation/<id>_cloth.tres`) are both active on `content/skins/<id>_default.tres` before judging cinematic quality—the ink outline, nose/face shadow map, rim highlight, and simulated coat/hair settle during camera cuts are what sell the frame.
+   - Validate the full sequence end-to-end with invisible rehearsal capture (`--rehearse=<id> --rehearse-move=ultimate` and `--closeup=party_0`) rather than `sheet.sh` alone, since sheets do not evaluate runtime cloth physics, lighting swaps, or camera tracks.
+
 Checks:
 1. `tools/verify.sh` (the content validator checks the preset against the model's meshes and head bone).
 2. Invisible battle captures. Make the character act first (temporarily raise `speed` in `content/characters/<id>.tres` and put it in the squad in `content/endless/endless.tres`, restore both from copies): `tools/screenshot.sh <out.png> res://game/battle/battle.tscn 60`, then add `--closeup=party_0 --closeupyaw=30` (back) and `--closeup=party_0 --closeupyaw=155 --closeupdist=1.1 --closeupheight=1.65` (face). Take "before" shots first. Look: flat shadow colours, outline, nose shadow, no white or black patches, glow only where it belongs.
@@ -163,9 +201,9 @@ A Star Rail enemy goes through the same steps with these differences. Worked exa
 - `hip_scan.gd -- --lib=res://assets/characters/<id>/<id>_imported.res` checks any library.
 
 ## Not covered yet
-These are what make HSR look like HSR, but this skill does not have a proven recipe for them. Do not invent one; ask the owner.
-- Visual effects (VFX) on skills and hits.
-- Audio (voice, hits, music).
+These still require custom per-hero assets and do not have an automated extractor recipe yet; ask the owner before inventing them:
+- Particle / shader VFX meshes and textures on skills and hits (attach to the timeline timestamps from step 11 / cinematic step B.1).
+- Voice lines, hit SFX, and Ultimate BGM ducking.
 
 ## Escalate
 A clip bends backwards, the character is mirrored after the sheets, `import_clip.sh` rejects the bone map, or three look-and-fix rounds did not fix a clip: stop and report the clip name and the sheet path.

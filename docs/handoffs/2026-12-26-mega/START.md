@@ -127,6 +127,8 @@ beside it. Done when it ends with `RESULT: PASSED`; fix what fails first. Two ea
    lines. The Star Rail lines are extracted in `~/.cache/gameboy-study-scratch/hsr_voice/`. Fate heroes: Japanese only.
 6. **Second-phase music** for the boss (`G67`).
 
+Make sure all voices are in japanese and for all of those you can find a lot of their voices online without issues.
+
 ### B. Skins (about 5 to 7)
 What works: a hero can have extra looks from other model files. What is missing: a battle always uses the default look
 (`game/combat/combatant.gd:87`), a recolour needs a whole model file, and move tools write only `<id>_default.tres`.
@@ -150,6 +152,8 @@ Madara's four-armed warrior uses step 1's idea without bones; leave his as it is
 Without them, do the shared half: get the twin blades out of Archer's export (probably in
 `inbox/archer/hsr_export/avatar_00/model/Avatar_Archer_00_Model_Others.fbx`, not checked), make them one weapon both skins can use, and
 make Archer's sword field a set piece that two ultimates can open. Archer's ultimate must look the same afterwards (film before and after).
+
+I actually added his model here F:\Projects\gameboy\inbox\shirou which we'll make sure to fit our theme and asthetics, and also added a lot of elements to his character like how he should look like like his clothes, expressions, weapons he uses...etc. It's mostly 2D but it's all reference materials to use when modeling him, make sure for such characters that has established lore you never just make generic weapons or effects and use what's established from them which you can find here https://typemoon.fandom.com/wiki/Shirou_Emiya . We'll use this Shirou as the one from UBW while keeping the HF version with the arm as a separate skin for later with a couple of changed moves. this character has a lot of content online you can use instead of making stuff up. Also here's his full kit https://chatgpt.com/s/t_6b2ee9c4019081919a201e6f3d675f4b
 
 ### E. Bodies that aren't human (about 6 to 10)
 1. **Sonic** first: he has a model, skins and bone map, but no `content/characters/sonic.tres`. A person-like body with odd sizes: big head,
