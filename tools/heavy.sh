@@ -34,6 +34,8 @@ esac
 case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; alone=1; film=0; [ $mb -lt 2700 ] || { linux_mb=$mb; mb=2700; }; } ;; esac
 # With the Linux Godot (every worktree of tools/worktree.sh uses it) tests, checks and imports use WSL memory. Blender stays a Windows program.
 case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) ;; *) [ $pool = wsl ] || { pool=wsl; mb=${linux_mb:-$mb}; linux_mb=""; } ;; esac ;; esac
+# One small test file or the content check on the Linux Godot: 1.0 to 1.3 GB, measured 26 and 27 Dec 2026 (2500 is the Windows number).
+[ $pool = wsl ] && case "$line" in *test_battle_scene*|*test_content_registry*) ;; *test.sh*res://*|*validate_content.gd*) mb=1500 ;; esac
 # A picture that never came held the line for 45 minutes on 26 Dec 2026. The time counts from the start, not the wait.
 max=0; [ $film = 1 ] && max=1200
 case "$line" in *screenshot.sh*) [ $film = 1 ] && max=360 ;; esac
