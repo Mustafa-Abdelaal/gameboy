@@ -47,24 +47,34 @@ extends Resource
 @export_group("Party cards")
 @export var card_size: Vector2
 @export var card_gap: float
-@export var card_portrait_size: float
-@export var card_ring_width: float
-@export var card_name_font_size: int
 @export var card_hp_height: float
 @export var card_hp_font_size: int
 @export var card_active_color: Color
 @export var card_idle_border_color: Color
 @export var card_dead_alpha: float
 @export var ring_empty_color: Color
-@export var ult_pill_size: Vector2
-@export var ult_font_size: int
+## Where things sit inside a card (pixels from its top-left): the face, the ultimate orb, the HP bar (the
+## number goes right-aligned above it), the gold bar of the hero whose turn it is and the status chips.
+@export var card_face_rect: Rect2
+@export var card_orb_center: Vector2
+@export var card_orb_size: float
+@export var card_orb_rim: float
+## How solid the energy still filling the orb is (0 to 1); a ready orb is fully solid.
+@export var card_orb_fill_alpha: float
+## The orb's key badge: its offset from the orb's middle, its width and the key's font size.
+@export var card_badge_offset: Vector2
+@export var card_badge_size: float
+@export var card_badge_font_size: int
+@export var card_hp_rect: Rect2
+@export var card_hp_number_font_size: int
+@export var card_turn_bar: Rect2
+@export var card_chips_at: Vector2
+## How far (pixels) the card of the hero whose turn it is rises.
+@export var card_lift: float
 @export var ult_pulse_time: float
 @export var ult_glow_width: float
-## The portrait fills up with energy from the bottom: how dark the part still to fill is (0 to 1), and the
-## bright line on top of the full part (pixels).
-@export var ult_unfilled_dark: float
 @export var ult_fill_line_width: float
-## While the ultimate is ready a band of light crosses the portrait every ult_shine_every seconds, takes
+## While the ultimate is ready a band of light crosses the orb every ult_shine_every seconds, takes
 ## ult_shine_time to cross, is ult_shine_width of the portrait wide and leans by ult_shine_lean of it.
 @export var ult_shine_color: Color
 @export var ult_shine_every: float
@@ -105,9 +115,6 @@ extends Resource
 ## Seconds the lost part takes to shrink away, and the bar to fill up again after a break.
 @export var toughness_loss_time: float
 @export var toughness_refill_time: float
-## Energy is a ring cut into this many blocks, with this gap (degrees) between them.
-@export var energy_segments: int
-@export var energy_segment_gap_degrees: float
 
 @export_group("Action bar")
 @export var action_size: Vector2

@@ -476,7 +476,11 @@ func _process(_delta: float) -> void:
 		elif not unit.is_party():
 			raise = _hud.enemy_tag_lift
 		statuses[key].set_cue_hidden(views[key].is_cue_hidden() or _director.hides_tags())
-		statuses[key].follow(_camera.unproject_position(views[key].status_anchor()) - Vector2(0, raise))
+		var top: Vector3 = views[key].status_anchor()
+		if not unit.is_party():  # an enemy's plate sits above its real head, which tall ones carry higher
+			var body: float = _director.body_heights.get(key, 0.0)
+			top.y = maxf(top.y, views[key].global_position.y + body)
+		statuses[key].follow(_camera.unproject_position(top) - Vector2(0, raise))
 	_separate_tags()
 	_update_target_marks()
 
@@ -1365,9 +1369,29 @@ func _build_support_zone() -> void:
 		_support_column.add_child(card)
 		_support_cards[unit.key] = card
 		skills.append(unit.support_skill)
+	_place_support_zone()
 	var parts := SupportText.buff_parts(skills)
 	_support_buff_label.text = "Support: " + ", ".join(parts) if not parts.is_empty() else ""
 	_support_buff_label.visible = not parts.is_empty()
+
+
+## The supporters sit at the right end of the back-row chips, the permanent-buff line just above that row.
+func _place_support_zone() -> void:
+	var at := hud.back_row_end(sim.back_row.size())
+	var height := config.back_card_size.y
+	_support_column.add_theme_constant_override("separation", int(config.hud.card_gap))
+	_place_bottom_left(_support_column, Rect2(at.x, at.y, sim.support.size() * (config.support_icon_size + config.hud.card_gap), height))
+	var line := _support_buff_label.get_combined_minimum_size()
+	_place_bottom_left(_support_buff_label, Rect2(config.hud.screen_margin, at.y + height + config.hud.card_gap, line.x, line.y))
+
+
+## `box`: x from the left edge, y from the bottom edge up, and the size.
+func _place_bottom_left(piece: Control, box: Rect2) -> void:
+	piece.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	piece.offset_left = box.position.x
+	piece.offset_right = box.end.x
+	piece.offset_bottom = -box.position.y
+	piece.offset_top = -box.end.y
 
 
 ## Floating text on a support card.

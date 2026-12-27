@@ -53,7 +53,7 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_turn_rail.position = Vector2(margin, hud.rail_top)
 	add_child(_turn_rail)
 
-	_cards_column.add_theme_constant_override("separation", int(hud.card_gap))
+	_cards_column.add_theme_constant_override("separation", int(hud.card_gap + hud.card_lift))
 	_cards_column.offset_left = margin
 	_cards_column.offset_bottom = -margin
 	_back_cards_box.add_theme_constant_override("separation", int(hud.card_gap))
@@ -213,6 +213,13 @@ func layout_cards(party: Array[Combatant], back_row: Array[Combatant]) -> void:
 		_back_cards_box.add_child(_cards[unit.key])
 		_cards[unit.key].set_compact(true)
 		_cards[unit.key].set_hotkey("")
+
+
+## Bottom-left corner of the free room right of the back row's chips (where the supporters go), measured from
+## the screen's left edge and up from its bottom.
+func back_row_end(back_count: int) -> Vector2:
+	return Vector2(_hud.screen_margin + back_count * (_config.back_card_size.x + _hud.card_gap),
+			_hud.screen_margin + _hud.card_size.y + _hud.card_gap + _hud.card_lift)
 
 
 func ult_hotkey(unit: Combatant) -> String:
