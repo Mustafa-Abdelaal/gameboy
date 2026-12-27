@@ -88,12 +88,20 @@ Star Rail style controls, window scaling, `--rehearse=<hero>`, new menus, new te
 
 ## Open questions to the owner
 
-None of these blocks work. Repeat them in each final reply until answered.
+It blocks nothing. Repeat it in each final reply until answered.
 
 1. **Arenas:** they found 3D places online. They go in `F:\Projects\gameboy\inbox\arenas\`, one folder each, with a line on the mood.
-2. **Boss:** which boss ends the golden battle, and what does he do? Flame Reaver stays until then.
-3. **Class, element and specialty per hero.** The game uses a helper's first guess: Alice Fire, Caster, Magical; Archer Arcane, Archer, Physical; Welt Cosmic, Caster, Magical; Madara Fire and Earth, Avenger, Magical. Specialties are empty.
-4. **Are Alice, Archer, Welt and Madara the right four?** Default: yes. None of them heals or shields.
+
+**Answered by the owner on 27 December:**
+
+- **Boss:** Flame Reaver stays, "as he's the most finished".
+- **Golden team:** Alice, Archer, Welt and Madara.
+- **Class, element and specialty per hero:** the placeholders are fine. The owner changes them when they finalize the kits and balance the numbers.
+
+- **Boss's second phase:** yes to one extra attack (he sinks into the floor and drops from above), from his Star Rail footage. Plan: `docs/plans/flame-reaver.md`.
+- **Alice and Madara:** yes to their own entrance, hit, defeat and victory moves.
+- **Filming with the graphics card:** yes, on a hidden second Windows desktop, starting with one short test.
+- **Length and difficulty of the golden battle:** "just right". Keep one wave of small enemies, then a boss with two phases.
 
 **Room for more work:** arenas, bosses and balance have nothing planned, models and skins almost nothing. Animation is full for days, because films are the slow part.
 
