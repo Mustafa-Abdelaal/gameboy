@@ -52,8 +52,8 @@ they name starts again.
 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
-| M1 Kenshiro's mouth faces | RUNNING | helper-5 | Opus | Collect face pictures first |
-| M2 Face check for the other heroes | READY | any | Sonnet | |
+| M1 Kenshiro's mouth faces | FOR OWNER | joined | Opus | Run 1 of 2 done. Pictures on the morning page |
+| M2 Face check for the other heroes | RUNNING | helper-5 | Sonnet | |
 | M3 Mash: shield on the right arm, sword in its scabbard | READY, CHECK FIRST | any | Sonnet | |
 | M4 Shirou: pipe, glowing circuits, weapon swaps | READY, CHECK FIRST | any | Opus | |
 | M5 Arenas | LOCKED | | | Files in `inbox/arenas/`, one folder each, with a line on the mood |
