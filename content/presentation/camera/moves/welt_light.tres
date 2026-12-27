@@ -104,6 +104,7 @@ size_from = 1
 [resource]
 script = ExtResource("1")
 fps = 30
+flows = true
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4"), SubResource("key_5"), SubResource("key_6")])
 return_shot = &""
 heroes_only = true

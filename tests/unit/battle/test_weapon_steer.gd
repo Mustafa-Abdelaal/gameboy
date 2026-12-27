@@ -177,6 +177,35 @@ func test_a_weapon_that_turns_in_the_fist_leaves_the_arm_to_the_clip() -> void:
 	assert_float(slid.distance_to(Vector3.RIGHT * 0.2)).is_less(0.01)
 
 
+## How far the weapon's long end turns (degrees) in each 1/60 s of a path of three holds, 45 degrees apart.
+func _turns_of(ease_name: String) -> PackedFloat32Array:
+	var view := _mash({&"a": _hold(Vector3(0.1, -0.1, 0.35)), &"b": _hold(Vector3(0.1, -0.1, 0.35), 0.0, 0.0, 45.0),
+		&"c": _hold(Vector3(0.1, -0.1, 0.35), 0.0, 0.0, 90.0)})
+	view.steer_weapon(_path(["1 a cut", "11 b %s" % ease_name, "21 c %s" % ease_name, "40 c linear", "50 free"]), FPS)
+	await _run(view, 1.5 / FPS)
+	var out := PackedFloat32Array()
+	var last: Vector3 = _seen.long_end
+	for i in 40:
+		await _run(view, STEP)
+		out.append(rad_to_deg(last.angle_to(_seen.long_end)))
+		last = _seen.long_end
+	return out
+
+
+func test_flow_lines_pass_a_hold_without_stopping_and_rest_at_the_ends() -> void:
+	var flowing := await _turns_of("flow")
+	var stopping := await _turns_of("in_out")
+	var middle := 19  # the weapon is at the middle hold here, 11 frames into the path
+	assert_float(stopping[middle]).is_less(0.7)
+	assert_float(flowing[middle]).is_greater(2.0)
+	assert_float(flowing[0]).is_less(1.0)  # it gets under way gently
+	assert_float(flowing[38]).is_less(1.0)  # and comes to rest at the last flow line
+	var total := 0.0
+	for turn in flowing:
+		total += turn
+	assert_float(total).is_equal_approx(90.0, 2.0)  # never past a hold and back
+
+
 func test_a_freeze_holds_the_shield() -> void:
 	var view := _mash({&"a": _hold(Vector3(0.3, -0.3, 0.0), 90.0), &"b": _hold(Vector3(0.1, 0.0, 0.4))})
 	view.steer_weapon(_path(["2 a", "12 b", "30 free"]), FPS)
