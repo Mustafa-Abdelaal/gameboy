@@ -75,6 +75,7 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 		tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_bar.add_child(tick)
 		_ticks.append(tick)
+	_hp_label.move_to_front()  # a tick never cuts through the numbers
 	_bar.resized.connect(_place_ticks)
 	_place_ticks.call_deferred()
 
@@ -82,15 +83,14 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_tele_box = VBoxContainer.new()
 	_tele_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tele_box.visible = false
-	_tele_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	_tele_box.offset_top = _vfx.telegraph_banner_top
-	_tele_box.offset_left = -_vfx.boss_bar_width / 2.0 + _vfx.telegraph_offset_x  # tune-ok
-	_tele_box.offset_right = _vfx.boss_bar_width / 2.0 + _vfx.telegraph_offset_x  # tune-ok
-	_tele_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_tele_box.position = _vfx.telegraph_area.position
+	_tele_box.size = Vector2(_vfx.telegraph_area.size.x, 0.0)
 	_tele_box.alignment = BoxContainer.ALIGNMENT_BEGIN
 	add_child(_tele_box)
 	_tele_label = _label("", _vfx.telegraph_banner_font_size, Color.WHITE)  # tune-ok
 	_tele_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_tele_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_tele_label.custom_minimum_size.x = _vfx.telegraph_area.size.x
 	var back := StyleBoxFlat.new()
 	back.bg_color = Color(_vfx.telegraph_color.darkened(0.6), 0.85)  # tune-ok
 	back.border_color = _vfx.telegraph_color
@@ -114,11 +114,10 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	meter_row.add_child(_meter_label)
 
 	_notice = _label("", _vfx.notice_font_size, _vfx.notice_color)
-	_notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	_notice.offset_left = -_vfx.boss_bar_width / 2.0 + _vfx.telegraph_offset_x  # tune-ok
-	_notice.offset_right = _vfx.boss_bar_width / 2.0 + _vfx.telegraph_offset_x  # tune-ok
+	_notice.position = Vector2(_vfx.telegraph_area.position.x, _vfx.notice_top)
+	_notice.size = Vector2(_vfx.telegraph_area.size.x, 0.0)
 	_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_notice.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_notice.visible = false
 	add_child(_notice)
 
@@ -220,7 +219,6 @@ func notice(text: String, seconds: float, font_size := 0, color := Color(0, 0, 0
 	_notice.text = text
 	_notice.add_theme_font_size_override("font_size", font_size if font_size > 0 else _vfx.notice_font_size)
 	_notice.add_theme_color_override("font_color", color if color.a > 0.0 else _vfx.notice_color)
-	_notice.offset_top = _vfx.telegraph_banner_top + _vfx.telegraph_banner_font_size * 1.6  # tune-ok
 	_notice.visible = true
 	_notice.pivot_offset = _notice.size / 2.0  # tune-ok
 	_notice.scale = Vector2.ONE * 1.6  # tune-ok

@@ -44,8 +44,8 @@ var _embers: CPUParticles3D
 var _lights: Array[OmniLight3D] = []
 var _distance := 0.0
 var _floor_y := 0.0
-var _dressed: Array = []  # [mesh, its overlay before]
-var _silhouette: ShaderMaterial
+var _dressed: Array = []  # [mesh, its overlay before, ours]
+var _shades: Array = []  # [material, how dark]: on the one who breathes and on the enemies in the fire
 var _lighting: LightingDirector
 var _toned := false  # the battle's look is ours at the moment
 
@@ -64,9 +64,11 @@ func _process(delta: float) -> void:
 
 func _exit_tree() -> void:
 	for item: Array in _dressed:
-		if is_instance_valid(item[0]) and (item[0] as MeshInstance3D).material_overlay == _silhouette:
+		if is_instance_valid(item[0]) and (item[0] as MeshInstance3D).material_overlay == item[2]:  # tune-ok
 			(item[0] as MeshInstance3D).material_overlay = item[1]
 	_dressed.clear()
+	for shade: Array in _shades:  # where another overlay lies over ours and puts it back later, it shows nothing
+		(shade[0] as ShaderMaterial).set_shader_parameter(&"amount", 0.0)
 	_tone(false, 0.0)
 
 
@@ -79,9 +81,9 @@ func _build() -> void:
 	_distance = _look.reach_metres
 	_floor_y = -1.5  # tune-ok
 	if warming:
-		_silhouette = ShaderMaterial.new()
-		_silhouette.shader = SILHOUETTE_SHADER
-		var sample := _mesh(_aim, QuadMesh.new(), _silhouette)
+		var shade := ShaderMaterial.new()
+		shade.shader = SILHOUETTE_SHADER
+		var sample := _mesh(_aim, QuadMesh.new(), shade)
 		sample.visible = true
 	else:
 		_find_fighters()
@@ -104,7 +106,7 @@ func _build() -> void:
 	for i in _look.patch_count:
 		var flame := _mesh(_aim, quad, _fire(CARD_SHADER))
 		(flame.material_override as ShaderMaterial).set_shader_parameter(&"seed", rng.randf())
-		_patches.append({"node": flame, "x": (i + rng.randf()) / _look.patch_count * 1.5 - 0.75,  # tune-ok
+		_patches.append({"node": flame, "x": (i + rng.randf()) / _look.patch_count - 0.5,  # tune-ok
 				"z": rng.randf_range(-4.5, 2.0), "size": rng.randf_range(0.7, 2.2), "late": rng.randf_range(0.0, 0.35)})  # tune-ok
 	_build_debris(rng)
 	var plane := PlaneMesh.new()
@@ -115,7 +117,7 @@ func _build() -> void:
 	for i in 2:  # tune-ok
 		var light := OmniLight3D.new()
 		light.light_color = _look.colour_orange
-		light.omni_range = _look.wall_width * 0.75  # tune-ok
+		light.omni_range = _look.debris_width * 0.75  # tune-ok
 		light.omni_attenuation = 0.7  # tune-ok
 		light.shadow_enabled = false
 		light.light_specular = 0.0  # on the glossy floor it would draw a bright upright streak
@@ -123,6 +125,7 @@ func _build() -> void:
 		_lights.append(light)
 
 
+## Fighters are found by a method, not by their class: tools load this script without the Content autoload.
 ## Who breathes (the fighter closest under the mouth) and how far ahead the others stand.
 func _find_fighters() -> void:
 	for node in get_tree().root.find_children("*", "Node", true, false):
@@ -130,11 +133,11 @@ func _find_fighters() -> void:
 			_lighting = node
 			break
 	var views := get_tree().root.find_children("*", "Node3D", true, false).filter(
-			func(n: Node) -> bool: return n is CombatantView and (n as Node3D).is_visible_in_tree())
-	var breather: CombatantView
+			func(n: Node) -> bool: return n.has_method(&"body_meshes") and (n as Node3D).is_visible_in_tree())
+	var breather: Node3D
 	var near := 2.0  # tune-ok
 	var ahead: Array[float] = []
-	for view: CombatantView in views:
+	for view: Node3D in views:
 		var at := _aim.to_local(view.global_position)
 		var flat := Vector2(at.x, at.z).length()
 		if flat < near:
@@ -142,18 +145,26 @@ func _find_fighters() -> void:
 			breather = view
 		elif at.z > 3.0:  # tune-ok
 			ahead.append(at.z)
+			_dress(view, _look.enemy_silhouette)
 	if not ahead.is_empty():
 		_distance = ahead.reduce(func(a: float, b: float) -> float: return a + b, 0.0) / ahead.size()
 	if breather == null:
 		return
 	_floor_y = _aim.to_local(breather.global_position).y
-	_silhouette = ShaderMaterial.new()
-	_silhouette.shader = SILHOUETTE_SHADER
-	_silhouette.render_priority = 1
-	# Body and weapon only: on the flat shadow under the feet the rim light would paint an orange square.
-	for mesh: MeshInstance3D in breather.body_meshes():
-		_dressed.append([mesh, mesh.material_overlay])
-		mesh.material_overlay = _silhouette
+	_dress(breather, _look.silhouette)
+
+
+## Body and weapon only: on the flat shadow under the feet the rim light would paint an orange square.
+func _dress(view: Node3D, dark: float) -> void:
+	var shade: ShaderMaterial
+	for mesh: MeshInstance3D in view.body_meshes():
+		if shade == null or shade.next_pass != mesh.material_overlay:
+			shade = ShaderMaterial.new()
+			shade.shader = SILHOUETTE_SHADER
+			shade.next_pass = mesh.material_overlay  # the hit flash stays on top
+			_shades.append([shade, dark])
+		_dressed.append([mesh, mesh.material_overlay, shade])
+		mesh.material_overlay = shade
 
 
 func _build_embers() -> void:
@@ -173,7 +184,7 @@ func _build_embers() -> void:
 	_embers.emitting = false
 	_embers.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_embers.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
-	_embers.emission_box_extents = Vector3(_look.wall_width * 0.42, 2.5, 2.0)  # tune-ok
+	_embers.emission_box_extents = Vector3(_look.debris_width * 0.5, 2.5, 2.0)  # tune-ok
 	_embers.direction = Vector3(0, 1, 0.3)  # tune-ok
 	_embers.spread = 75.0  # tune-ok
 	_embers.initial_velocity_min = 1.0
@@ -216,8 +227,8 @@ func _show() -> void:
 		m.set_shader_parameter(&"erode", gone)
 	_show_jet(front, gone)
 	_show_bank(front, width, height)
-	_show_debris(front, width, height)
-	_show_patches(width)
+	_show_debris(front, l.debris_width * lerpf(0.06, 1.0, open), height)  # tune-ok
+	_show_patches()
 	var burning := 1.0 - clampf((time - l.burn_start - l.burn_seconds * 0.5) / (l.burn_seconds * 0.5), 0.0, 1.0)  # tune-ok
 	var hot := maxf(open, clampf(time / l.jet_seconds, 0.0, 1.0) * 0.9) * lerpf(1.0, 0.35, gone) * burning  # tune-ok
 	var lit := Vector2(maxf(width * 1.15, 3.2), front + 8.0)  # tune-ok
@@ -230,13 +241,13 @@ func _show() -> void:
 	fm.set_shader_parameter(&"hit_strength", clampf(time / l.jet_seconds - 0.5, 0.0, 1.0) * (1.0 - gone))  # tune-ok
 	fm.set_shader_parameter(&"strength", 0.85 * maxf(open * burning, hot * 0.6))  # tune-ok
 	for i in _lights.size():
-		_lights[i].position = Vector3((i * 2 - 1) * width * 0.22, _floor_y + 3.0, front - 3.5)  # tune-ok
+		_lights[i].position = Vector3((i * 2 - 1) * minf(width, l.debris_width) * 0.22, _floor_y + 3.0, front - 3.5)  # tune-ok
 		_lights[i].light_energy = l.light_energy * hot
 	if time >= l.break_start - 0.25 and not _embers.emitting and time < l.break_start + 0.4:  # tune-ok
 		_embers.emitting = true
-	if _silhouette != null:
-		var dark := open * (1.0 - clampf((time - l.break_start) / l.break_seconds, 0.0, 1.0) * 0.75) * burning  # tune-ok
-		_silhouette.set_shader_parameter(&"amount", l.silhouette * dark)
+	var dark := open * (1.0 - clampf((time - l.break_start) / l.silhouette_fade, 0.0, 1.0))
+	for shade: Array in _shades:
+		(shade[0] as ShaderMaterial).set_shader_parameter(&"amount", float(shade[1]) * dark)
 
 
 ## Metres from the mouth to the front of the wall: fast to the enemies, then slowly over them.
@@ -323,7 +334,7 @@ func _show_debris(front: float, width: float, height: float) -> void:
 			continue
 		var x: float = r["x"]
 		# Torn up where the foot of the wall is at that moment, on the breather's side of it.
-		node.position = Vector3(x * width * 0.46 + float(r["out"]) * age, _floor_y + 0.15 + y,  # tune-ok
+		node.position = Vector3(x * width * 0.5 + float(r["out"]) * age, _floor_y + 0.15 + y,  # tune-ok
 				front + l.wall_bow * (1.0 - x * x) - float(r["back"]))
 		node.rotation = Vector3(float(r["spin"]) * age * 0.6, 0, float(r["spin"]) * age)  # tune-ok
 		node.scale = Vector3(r["size"], float(r["size"]) * 0.7, 1)  # tune-ok
@@ -360,7 +371,7 @@ func _flat(outline: PackedVector2Array) -> ArrayMesh:
 	return mesh
 
 
-func _show_patches(width: float) -> void:
+func _show_patches() -> void:
 	var l := _look
 	for p in _patches:
 		var node: MeshInstance3D = p["node"]
@@ -371,7 +382,7 @@ func _show_patches(width: float) -> void:
 		if not node.visible:
 			continue
 		var size: float = p["size"]
-		node.position = Vector3(float(p["x"]) * width * 0.6, _floor_y - 0.1, _distance + float(p["z"]))  # tune-ok
+		node.position = Vector3(float(p["x"]) * l.debris_width, _floor_y - 0.1, _distance + float(p["z"]))  # tune-ok
 		node.scale = Vector3(size * 1.1, size * (1.4 - 0.6 * age / life), 1)  # tune-ok
 		(node.material_override as ShaderMaterial).set_shader_parameter(&"erode", clampf((age / life - 0.6) / 0.4, 0.0, 1.0))  # tune-ok
 

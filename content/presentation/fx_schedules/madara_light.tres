@@ -4,15 +4,6 @@
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
 [ext_resource type="PackedScene" path="res://assets/effects/madara/fire_tsunami.tscn" id="wall"]
 
-[sub_resource type="Resource" id="gather"]
-script = ExtResource("entry")
-preset = &"charge_gather"
-palette = &"fire"
-size = &"S"
-direction = &"auto"
-at = "contact-74"
-weight = &"light"
-
 [sub_resource type="Resource" id="wall_of_fire"]
 script = ExtResource("entry")
 scene = ExtResource("wall")
@@ -23,4 +14,4 @@ face_enemies = true
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("gather"), SubResource("wall_of_fire")])
+entries = Array[ExtResource("entry")]([SubResource("wall_of_fire")])

@@ -52,6 +52,8 @@ extends Resource
 @export var corner_panel_color: Color
 @export var corner_border_color: Color
 @export var corner_margin: int
+## The plate is at least this big (a longer text widens it).
+@export var corner_size: Vector2
 
 @export_group("Wave banner")
 @export var banner_size: Vector2
