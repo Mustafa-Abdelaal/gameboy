@@ -12,15 +12,17 @@ The owner is away. You **coordinate and never build**: helpers (agents you start
 game, and keep two files true: the queue (`docs/queue.md`) and the morning page. Nobody will answer a question, so questions go on the
 morning page. Plain words everywhere (CLAUDE.md, "Talk simply").
 
-Start in a fresh session: `cd /mnt/f/Projects/gameboy && claude --model opus --effort medium -n night`, then `/night` (or `/night 20`).
+The owner starts it by double-clicking `night.cmd` (it starts a new night session if Linux goes down), or with `/night` (or `/night 20`) in a
+fresh session: `cd /mnt/f/Projects/gameboy && claude --model opus --effort medium -n night`.
 
 ## 1. Start
 
 1. Read `docs/queue.md`. Then `git status --short`, `git log --oneline -15`, `tools/worktree.sh list`, and today's morning page if there
    is one. Files with unsaved edits in the main folder are the owner's: never edit, commit or restore them, and name them in every brief.
 2. An item marked RUNNING means the last shift stopped half way. Look in its work folder (commits and unsaved files), then carry it on.
-3. Read the usage: `tail -1 ~/.local/state/claude-usage/usage.jsonl`, field `week` (percent of the weekly limit used). Note it as the
-   start. If the line's time is hours old, say so on the morning page.
+3. Read the usage: `tail -1 ~/.local/state/claude-usage/usage.jsonl`, field `week` (percent of the weekly limit used). Note it on the
+   morning page as the start. If a page from the last 14 hours already has a start, keep that one: you are the same night after a crash.
+   If the line's time is hours old, say so.
 4. Create the morning page (section 6).
 5. Do the queue's "Join first" rows.
 
