@@ -17,6 +17,7 @@ row_gap = 8
 button_height = 56.0
 columns = 5
 tile_size = Vector2(132, 148)
+weapon_tile_size = Vector2(228, 148)
 tile_gap = 12
 grid_padding = 10
 portrait_side = 116.0
