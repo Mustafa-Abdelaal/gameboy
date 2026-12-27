@@ -1263,7 +1263,7 @@ static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray)
 		problems.append("%s: font is missing" % _label(p))
 	if not p.splash_path.contains("%s"):
 		problems.append("%s: splash_path needs a %%s for the hero id" % _label(p))
-	for field in ["columns", "tile_size", "weapon_tile_size", "portrait_side", "name_font_size", "badge_side", "element_side",
+	for field in ["columns", "tile_size", "weapon_tile_size", "name_font_size", "badge_side", "element_side",
 			"picked_border_width", "focus_border_width", "focus_corner_length", "view_size", "standin_side",
 			"view_name_font_size", "drag_degrees_per_pixel", "stick_degrees_per_second", "info_width",
 			"heading_font_size", "body_font_size", "caption_font_size", "stat_box_height", "kind_width",

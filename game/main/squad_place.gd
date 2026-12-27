@@ -36,6 +36,7 @@ func setup(place_mark: String, wide: bool, text_when_empty := "") -> void:
 	_icon = CharacterIcon.make(null, _config.place_portrait if wide else _config.small_place_portrait)
 	_icon.size = _icon.custom_minimum_size
 	_icon.position = Vector2.ONE * (custom_minimum_size.y - _icon.size.y) / 2.0  # tune-ok
+	_icon.leaning = true
 	_icon.visible = false
 	add_child(_icon)
 	_over.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

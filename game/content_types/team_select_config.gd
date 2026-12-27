@@ -25,7 +25,6 @@ static var _cached: TeamSelectConfig
 @export var tile_gap: int = 0
 ## Empty edge around the grid, so the focus brackets are not cut off.
 @export var grid_padding: int = 0
-@export var portrait_side: float = 0.0
 @export var name_font_size: int = 0
 @export var badge_side: float = 0.0
 @export var element_side: float = 0.0

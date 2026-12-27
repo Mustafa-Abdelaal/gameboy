@@ -131,9 +131,8 @@ func show_hero(who: CharacterData, look: SkinData = null) -> void:
 	_show_standin(who)
 	_show_elements(who)
 	_rest_left = 0.0
-	if who == null or skin == null or skin.worn().model_scene == null:
-		_drop_held()
 	if who == null:
+		_drop_held()
 		return
 	var rest := _config.swap_rest_time if swaps else _config.model_rest_time
 	if same_hero or rest <= 0.0:
@@ -197,13 +196,17 @@ func _show_standin(who: CharacterData) -> void:
 			_letter.add_child(CharacterIcon.make(who, _config.standin_side))
 	_standin.texture = picture
 	_standin.modulate.a = 1.0
-	if (closeness > 1.0 or swaps) and _skin != null and _skin.worn().model_scene != null:
+	_letter.visible = _held == null
+	if _held != null or (closeness > 1.0 or swaps) and _skin != null and _skin.worn().model_scene != null:
 		_standin.modulate.a = 0.0  # the model slides in: a small picture first would only flash
 
 
 ## The highlight has rested: get the model, in the background when it is not in memory.
 func _start_load() -> void:
 	if _skin == null or _skin.worn().model_scene == null:
+		_drop_held()  # a hero without a model: only now, so running past one never empties the stage
+		_letter.visible = true
+		_standin.modulate.a = 1.0
 		return
 	var path := _skin.worn().model_scene.resource_path
 	if path.is_empty() or (not load_in_background and ResourceLoader.has_cached(path)):

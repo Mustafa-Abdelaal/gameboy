@@ -68,6 +68,9 @@ extends Resource
 @export var wipe_max_step: float  ## the most one slow frame may move it, in seconds
 @export var wipe_color: Color
 @export var wipe_second_color: Color
+@export var wipe_band_color: Color  ## the leaning bands on the sheet, so a covered screen is not plain dark
+@export var wipe_band_width: float
+@export var wipe_band_speed: float  ## pixels a second they drift
 @export var wipe_stripe_width: float
 @export var wipe_second_width: float
 

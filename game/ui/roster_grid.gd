@@ -222,10 +222,9 @@ class Tile extends Control:
 		_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_face.draw.connect(_draw_back)
 		add_child(_face)
-		_icon = CharacterIcon.make(who, _config.portrait_side)
-		_icon.size = _icon.custom_minimum_size
-		var inset := (_config.tile_size.x - _config.portrait_side) / 2.0  # tune-ok
-		_icon.position = Vector2(inset, inset)
+		_icon = CharacterIcon.make(who, _config.tile_size.x)
+		_icon.leaning = true
+		_icon.size = _config.tile_size
 		_picture = CharacterIcon.texture_for(who)
 		_icon.visible = _picture == null
 		_face.add_child(_icon)

@@ -8,7 +8,7 @@ Plan and the measured times of real games: `docs/plans/ui-polish.md`. Every time
 
 | Piece | What it does | How a screen uses it |
 |---|---|---|
-| `UiNav.go` / `UiWipe` | a leaning sheet sweeps over the old screen and off the new one; going to the main menu sweeps the other way | call `UiNav.go(get_tree(), path)`; never change scene directly |
+| `UiNav.go` / `UiWipe` | a leaning sheet sweeps over the old screen and off the new one; going to the main menu sweeps the other way | call `UiNav.go(get_tree(), path)`; never change scene directly. It reads the new screen from disk while the sheet sweeps in, and faint bands drift over the closed sheet (`wipe_band_*` in `ui_style.tres`) |
 | `UiHighlight` | one gold bar that travels to the chosen entry | place it behind the list, call `track(buttons)`, give the buttons the `MenuEntry` theme type |
 | `MenuBackdrop` | the moving sky | `UiTheme.swap_background(self)` returns it; `set_tint(color)` and `nudge(-1 or 1)` when the choice changes |
 | `GhostWord` | a huge faint word behind the hero | `show_word(text, side)` |

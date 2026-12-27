@@ -77,14 +77,13 @@ func _init() -> void:
 	show_hero(null)
 
 
-## What a move costs or gives, in words. Assist and support moves have no skill point cost.
+## What a move costs or gives, short enough to leave the move's name its line: "-1 point". Assist and support moves have no skill point cost.
 static func cost_text(move: MoveData) -> String:
 	if move.energy_cost > 0:
-		return "needs %d energy" % move.energy_cost
+		return "%d energy" % move.energy_cost
 	var points := absi(move.skill_point_change)
 	if points != 0:
-		var verb := "costs" if move.skill_point_change < 0 else "gives"
-		return "%s %d skill point%s" % [verb, points, "" if points == 1 else "s"]
+		return "%+d point%s" % [move.skill_point_change, "" if points == 1 else "s"]
 	if move.kind == MoveData.Kind.ASSIST or move.kind == MoveData.Kind.SUPPORT:
 		return ""
 	return "no cost"
