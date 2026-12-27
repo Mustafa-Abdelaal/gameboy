@@ -6,6 +6,10 @@ extends PanelContainer
 
 var _hud: HudConfig
 var _name: Label
+var _class_slot: HBoxContainer
+var _type_slot: HBoxContainer
+var _class_arrow: AdvantageArrow
+var _type_arrow: AdvantageArrow
 var _bar: TrailBar
 var _toughness: ToughnessBar
 var _statuses: StatusChips
@@ -29,7 +33,16 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	box.add_theme_constant_override("separation", 4)  # tune-ok
 	add_child(box)
 	_name = HudKit.label(hud, "", hud.plate_name_font_size)
-	box.add_child(_name)
+	var title := HBoxContainer.new()
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title.add_theme_constant_override("separation", int(hud.advantage_gap))
+	box.add_child(title)
+	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.add_child(_name)
+	_class_slot = _slot(title)
+	_class_arrow = _arrow(title)
+	_type_slot = _slot(title)
+	_type_arrow = _arrow(title)
 	_bar = TrailBar.new()
 	_bar.setup(hud, config.enemy_hp_color, config.bar_background_color, hud.card_hp_height, hud.card_hp_font_size)
 	box.add_child(_bar)
@@ -49,11 +62,20 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_base_x = offset_left
 
 
-func show_unit(unit: Combatant, hp_color: Color) -> void:
+## `no_hp` leaves the HP bar out (the boss has the wide one). `matchup` is BattleSim's answer for the
+## picked move against this unit, empty when there is none: it gives the two advantage arrows.
+func show_unit(unit: Combatant, hp_color: Color, no_hp := false, matchup := {}) -> void:
 	if unit == null:
 		hide_plate()
 		return
-	HudKit.fit(_hud, _name, unit.display_name, _hud.plate_name_font_size, _hud.plate_width - 20.0)  # tune-ok
+	HudKit.fit(_hud, _name, unit.display_name, _hud.plate_name_font_size, _hud.plate_width - _hud.plate_icons_width)
+	_set_badge(_class_slot, unit.combat_class)
+	_set_badge(_type_slot, unit.combat_type)
+	_class_arrow.set_value(matchup.get("class_multiplier", 1.0))
+	_type_arrow.set_value(matchup.get("type_multiplier", 1.0))
+	_bar.visible = not no_hp
+	if no_hp:
+		reset_size()
 	_bar.set_value_now(unit.hp, unit.max_hp)
 	_bar.set_fill_color(hp_color)
 	_toughness.visible = unit.layers_max > 0
@@ -73,6 +95,32 @@ func show_unit(unit: Combatant, hp_color: Color) -> void:
 		_tween.tween_property(self, "modulate:a", 1.0, _hud.plate_time)
 		_tween.tween_property(self, "offset_left", _base_x, _hud.plate_time)
 		_tween.tween_property(self, "offset_right", _base_x + _hud.plate_width, _hud.plate_time)
+
+
+func _slot(parent: Control) -> HBoxContainer:
+	var slot := HBoxContainer.new()
+	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(slot)
+	return slot
+
+
+func _arrow(parent: Control) -> AdvantageArrow:
+	var arrow := AdvantageArrow.new()
+	arrow.setup(_hud)
+	parent.add_child(arrow)
+	return arrow
+
+
+func _set_badge(slot: HBoxContainer, id: StringName) -> void:
+	var old: AttributeBadge = slot.get_child(0) if slot.get_child_count() > 0 else null
+	if old != null and old.id == id:
+		return
+	if old != null:
+		slot.remove_child(old)
+		old.queue_free()
+	slot.visible = not id.is_empty()
+	if not id.is_empty():
+		slot.add_child(AttributeBadge.make(id, _hud.plate_icon_size))
 
 
 func hide_plate() -> void:
