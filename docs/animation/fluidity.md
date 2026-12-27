@@ -162,6 +162,21 @@ References: `inbox/archer/references/` (basic, followup = our light, skill = our
 | Heavy 3.1-4.1, red dome | he stands left, 55-60% high, feet in the picture, coat blowing, camera drifts | he is larger, feet cut off, coat still, camera 0.04 m/s | whole body in the picture, coat blowing, slow drift |
 | Heavy 4.1-6, back home | cut to the waiting view | camera 0.04 m/s for two seconds | slow drift to the end |
 
+### Archer, second pass: shot table (written before building)
+
+What was still wrong after the first pass. Seconds are of our own move; Star Rail's start at about 0.42 s in its file.
+
+| Move, moment | What the reference shows | What ours shows after the first pass | What ours will show |
+|---|---|---|---|
+| Basic 0.0-0.17, dash | the waiting view hardly moves, he and the ground are a blur, he runs from the left edge to the middle | camera flies along at 70 m/s, he is 25-35% high | the waiting view with a small push; he runs into the picture's middle |
+| Basic 0.17, still rushing | no cut: Star Rail's enemy stands close, so one camera move is enough | the camera brakes in jolts | one cut hidden in the blur. Our enemy is 11.6 m away, too far for one smooth flight |
+| Basic 0.2-0.6, crouch and first cut | camera moves in fast, then creeps; about 60%, then 84% high | 42-48%, later 65% | about 60%, then 80-85% |
+| Basic 0.93-1.65, the X | thin crossing lines between him and the enemy, white only at the crossing, thinner in every picture, a dark blue thread at the end | a thick white X over both, unchanged for half a second | lines a third as thick that thin and shorten evenly until they are gone |
+| Basic 1.53-1.73, leap back | the camera stays put, he goes up past the left edge, very large | the camera flies home with him | the camera stays put |
+| Basic 1.73, home | a cut to the waiting view, he already stands there | a glide until 2.4 | the same cut; the body jumps home in that picture |
+| Light 0.23-0.77, pull-back | one flight back that slows down evenly | ten small jolts | even slowing down |
+| Heavy 4.1, home | cut from the dome straight to the waiting view | a second close view that drifts for 2 s, then a glide | the same cut, and a shorter end |
+
 ### Archer's result, measured with the probe (before, then after)
 
 A jerk is a speed change too big for one picture. "Still" is time spent with nothing of that kind moving.
