@@ -15,11 +15,163 @@ script = ExtResource("hold")
 place = Vector3(0.36, -0.3, 0.05)
 yaw = -90.0
 
+[sub_resource type="Resource" id="twirl_down"]
+script = ExtResource("hold")
+yaw = -20.0
+roll = 5.0
+in_fist = true
+slide = 0.1
+
+[sub_resource type="Resource" id="twirl_left"]
+script = ExtResource("hold")
+yaw = -20.0
+roll = -80.0
+in_fist = true
+slide = 0.15
+
+[sub_resource type="Resource" id="twirl_up_left"]
+script = ExtResource("hold")
+yaw = -20.0
+roll = -120.0
+in_fist = true
+slide = 0.2
+
+[sub_resource type="Resource" id="twirl_up"]
+script = ExtResource("hold")
+yaw = 160.0
+roll = 180.0
+in_fist = true
+slide = 0.2
+
+[sub_resource type="Resource" id="twirl_up_right"]
+script = ExtResource("hold")
+yaw = 160.0
+roll = -125.0
+in_fist = true
+slide = 0.25
+
+[sub_resource type="Resource" id="twirl_right"]
+script = ExtResource("hold")
+yaw = 160.0
+roll = -98.0
+in_fist = true
+slide = 0.25
+
+[sub_resource type="Resource" id="twirl_back_up"]
+script = ExtResource("hold")
+yaw = 160.0
+roll = -135.0
+in_fist = true
+slide = 0.2
+
+[sub_resource type="Resource" id="twirl_back_left"]
+script = ExtResource("hold")
+yaw = 160.0
+roll = 105.0
+in_fist = true
+slide = 0.15
+
+[sub_resource type="Resource" id="thrust"]
+script = ExtResource("hold")
+yaw = -90.0
+roll = -114.0
+in_fist = true
+slide = 0.15
+
+[sub_resource type="Resource" id="aim"]
+script = ExtResource("hold")
+yaw = -90.0
+roll = 80.0
+in_fist = true
+slide = 0.25
+
+[sub_resource type="Resource" id="aim_low"]
+script = ExtResource("hold")
+yaw = -90.0
+roll = 58.0
+in_fist = true
+slide = 0.27
+
+[sub_resource type="Resource" id="spin_up_left"]
+script = ExtResource("hold")
+yaw = -20.0
+roll = -135.0
+in_fist = true
+slide = 0.17
+
+[sub_resource type="Resource" id="spin_up"]
+script = ExtResource("hold")
+yaw = -20.0
+roll = 173.0
+in_fist = true
+slide = 0.17
+
+[sub_resource type="Resource" id="spin_up_right"]
+script = ExtResource("hold")
+yaw = -20.0
+roll = 150.0
+in_fist = true
+slide = 0.17
+
+[sub_resource type="Resource" id="spin_up_steep"]
+script = ExtResource("hold")
+yaw = -20.0
+roll = 165.0
+in_fist = true
+slide = 0.17
+
+[sub_resource type="Resource" id="spin_right"]
+script = ExtResource("hold")
+yaw = -20.0
+roll = 95.0
+in_fist = true
+slide = 0.25
+
+[sub_resource type="Resource" id="spin_down_right"]
+script = ExtResource("hold")
+yaw = -20.0
+roll = 38.0
+in_fist = true
+slide = 0.33
+
+[sub_resource type="Resource" id="raise"]
+script = ExtResource("hold")
+yaw = -20.0
+roll = 9.0
+in_fist = true
+slide = 0.35
+
+[sub_resource type="Resource" id="plant"]
+script = ExtResource("hold")
+yaw = -20.0
+roll = 0.0
+in_fist = true
+slide = 0.0
+
 [resource]
 script = ExtResource("script")
 holds = Dictionary[StringName, ExtResource("hold")]({
 &"show": SubResource("show"),
-&"beside": SubResource("beside")
+&"beside": SubResource("beside"),
+&"twirl_down": SubResource("twirl_down"),
+&"twirl_left": SubResource("twirl_left"),
+&"twirl_up_left": SubResource("twirl_up_left"),
+&"twirl_up": SubResource("twirl_up"),
+&"twirl_up_right": SubResource("twirl_up_right"),
+&"twirl_right": SubResource("twirl_right"),
+&"twirl_back_up": SubResource("twirl_back_up"),
+&"twirl_back_left": SubResource("twirl_back_left"),
+&"thrust": SubResource("thrust"),
+&"aim": SubResource("aim"),
+&"aim_low": SubResource("aim_low"),
+&"spin_up_left": SubResource("spin_up_left"),
+&"spin_up": SubResource("spin_up"),
+&"spin_up_right": SubResource("spin_up_right"),
+&"spin_up_steep": SubResource("spin_up_steep"),
+&"spin_right": SubResource("spin_right"),
+&"spin_down_right": SubResource("spin_down_right"),
+&"raise": SubResource("raise"),
+&"plant": SubResource("plant")
 })
 face = Vector3(1, 0, 0)
 long_end = Vector3(0, -1, 0)

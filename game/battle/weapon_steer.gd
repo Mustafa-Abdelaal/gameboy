@@ -2,7 +2,7 @@ class_name WeaponSteer
 extends SkeletonModifier3D
 ## Steers the big weapon in a fighter's hand (WeaponHolds.hand, the right one unless said) by itself during a move (a `steer` cue): its place in front of the
 ## body and the way its face looks come from named holds (WeaponHolds), blended one into the next (SteerPath). That arm is
-## bent so that the fist stays on the grip, and the other hand lies on the weapon where a hold asks for it. The weapon
+## bent so that the fist stays on the grip (or left to the clip: WeaponHold.in_fist), and the other hand lies on the weapon where a hold asks for it. The weapon
 ## never sinks into the floor. The body stays with the clip. Runs on the fighter's own clock, before the cloth springs.
 ## All maths is in the skeleton's own space, with the body axes of its rest pose.
 
@@ -27,6 +27,7 @@ class Arm:
 class Spot:
 	var grip: Vector3
 	var turn: Quaternion
+	var slide := 0.0  # metres the fist is away from the grip, toward the long end (WeaponHold.in_fist)
 
 var _holds: WeaponHolds
 var _weapon: Node3D
@@ -123,6 +124,7 @@ func _pose(sk: Skeleton3D) -> void:
 	hanging.grip = hand * (_hangs * _holds.grip)
 	hanging.turn = (hand.basis * _hangs.basis).get_rotation_quaternion()
 	var steered := lerpf(1.0 if here != null else 0.0, 1.0 if there != null else 0.0, k)  # 0 = as the clip has it
+	var bent := lerpf(_bends_arm(here), _bends_arm(there), k)  # how much of the arm is ours: a weapon that turns in the fist leaves it alone
 	var left := lerpf(1.0 if here != null and here.left_hand else 0.0, 1.0 if there != null and there.left_hand else 0.0, k)
 	var stands := lerpf(1.0 if here != null and here.stands else 0.0, 1.0 if there != null and there.stands else 0.0, k)
 	var at := _between(_spot(sk, here, hanging), _spot(sk, there, hanging), k)
@@ -130,12 +132,15 @@ func _pose(sk: Skeleton3D) -> void:
 		var stay := 1.0 - smoothstep(0.0, _leaving, _left_for)
 		at = _between(hanging, at, stay)
 		steered *= stay
+		bent *= stay
 		left *= stay
 	if steered <= 0.0:
 		_weapon.transform = _hangs
 		return
-	at.grip.y += maxf(_floor(sk) - _lowest(sk, at), 0.0) * steered
-	_hold_grip(sk, at, steered, stands)
+	at.grip -= at.turn * _holds.long_end.normalized() * at.slide / _size(sk)
+	if bent > 0.0:
+		at.grip.y += maxf(_floor(sk) - _lowest(sk, at), 0.0) * bent
+		_hold_grip(sk, at, bent, stands)
 	var pose := Transform3D(Basis(at.turn), Vector3.ZERO)
 	pose.origin = at.grip - pose.basis * _holds.grip
 	var drawn := sk.get_bone_global_pose(_arms[0].hand)
@@ -151,6 +156,10 @@ func _hold_of(hold_name: StringName) -> WeaponHold:
 	return _holds.holds.get(hold_name) as WeaponHold
 
 
+func _bends_arm(hold: WeaponHold) -> float:
+	return 1.0 if hold != null and not hold.in_fist else 0.0
+
+
 ## Where a hold puts the weapon now; no hold = where it hangs.
 func _spot(sk: Skeleton3D, hold: WeaponHold, hanging: Spot) -> Spot:
 	if hold == null:
@@ -160,6 +169,10 @@ func _spot(sk: Skeleton3D, hold: WeaponHold, hanging: Spot) -> Spot:
 	var tipped := flat * Basis(Vector3.RIGHT, deg_to_rad(hold.tilt)) * Basis(Vector3.DOWN, deg_to_rad(hold.roll))
 	var seen := Basis(tipped.y.cross(-tipped.z), tipped.y, -tipped.z)
 	out.turn = (seen * _weapon_axes.transposed()).get_rotation_quaternion()
+	if hold.in_fist:
+		out.grip = hanging.grip
+		out.slide = hold.slide
+		return out
 	var metre := 1.0 / _size(sk)
 	var from := Vector3.ZERO if hold.stands else _chest(sk)
 	out.grip = from + (_right * hold.place.x + Vector3.UP * hold.place.y + _ahead * hold.place.z) * metre
@@ -172,6 +185,7 @@ static func _between(a: Spot, b: Spot, k: float) -> Spot:
 	var out := Spot.new()
 	out.grip = a.grip.lerp(b.grip, k)
 	out.turn = a.turn.slerp(b.turn, k)
+	out.slide = lerpf(a.slide, b.slide, k)
 	return out
 
 

@@ -46,6 +46,8 @@ func validate() -> PackedStringArray:
 	for hold_name in holds:
 		if holds[hold_name] == null:
 			out.append("weapon holds: %s is empty" % hold_name)
+		elif holds[hold_name].in_fist and (holds[hold_name].stands or holds[hold_name].left_hand):
+			out.append("weapon holds: %s turns in the fist (in_fist), so it cannot stand on the floor or take the other hand" % hold_name)
 		if hold_name == FREE or String(hold_name).contains(" ") or StringName(hold_name) in SteerPath.EASES:
 			out.append("weapon holds: '%s' cannot be the name of a hold" % hold_name)
 	if face.is_zero_approx() or long_end.is_zero_approx() or grip_along.is_zero_approx() or absf(face.normalized().dot(long_end.normalized())) > 0.01:  # tune-ok

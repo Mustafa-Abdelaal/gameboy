@@ -143,6 +143,24 @@ func test_the_other_hand_comes_to_the_shield() -> void:
 	assert_float(way.length()).is_less(0.45)
 
 
+func test_a_weapon_that_turns_in_the_fist_leaves_the_arm_to_the_clip() -> void:
+	var twirl := _hold(Vector3(5.0, 5.0, 5.0), 0.0, 0.0, 90.0)  # the place is not read
+	twirl.in_fist = true
+	twirl.slide = 0.2
+	var free := _hero("mash")
+	await _run(free, 0.2)
+	var arm := [_seen.hand, _seen.elbow, _seen.grip]
+	var view := _mash({&"twirl": twirl})
+	view.steer_weapon(_path(["1 twirl cut", "30 twirl", "31 free"]), FPS)
+	await _run(view, 0.2)
+	_assert_way(_seen.face, Vector3.FORWARD)
+	_assert_way(_seen.long_end, Vector3.RIGHT)
+	assert_float((_seen.hand as Vector3).distance_to(arm[0])).is_less(0.005)
+	assert_float((_seen.elbow as Vector3).distance_to(arm[1])).is_less(0.005)
+	var slid: Vector3 = arm[2] - _seen.grip  # the fist is 0.2 m along the weapon, so the grip lies that far back
+	assert_float(slid.distance_to(Vector3.RIGHT * 0.2)).is_less(0.01)
+
+
 func test_a_freeze_holds_the_shield() -> void:
 	var view := _mash({&"a": _hold(Vector3(0.3, -0.3, 0.0), 90.0), &"b": _hold(Vector3(0.1, 0.0, 0.4))})
 	view.steer_weapon(_path(["2 a", "12 b", "30 free"]), FPS)
