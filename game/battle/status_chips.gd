@@ -7,12 +7,15 @@ extends HBoxContainer
 
 var _config: BattlePresentationConfig
 var _font_size := 0
+## Over an enemy's head the row is short: at most this many icons, then "+N", and no turn count. 0 = no limit.
+var _most := 0
 ## ActiveStatus (identity) -> {effect, stacks, turns, shield}
 var _shown: Dictionary = {}
 
 
-func setup(config: BattlePresentationConfig, small := false) -> void:
+func setup(config: BattlePresentationConfig, small := false, most := 0) -> void:
 	_config = config
+	_most = most
 	_font_size = config.chip_font_size_small if small else config.chip_font_size
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_constant_override("separation", config.chip_spacing)
@@ -52,15 +55,20 @@ func _rebuild() -> void:
 		remove_child(child)
 		child.queue_free()
 	for key in _shown:
+		if _most > 0 and get_child_count() >= _most:
+			add_child(_make_chip("+%d" % (_shown.size() - _most), true))
+			break
 		var info: Dictionary = _shown[key]
 		var effect: StatusEffect = info["effect"]
 		var text := effect.chip_text()
 		if effect is ShieldEffect:
-			text += " %d" % info["shield"]
+			if _most == 0:
+				text += " %d" % info["shield"]
 		else:
 			if info["stacks"] > 1:
 				text += " x%d" % info["stacks"]
-			text += " %dt" % info["turns"]
+			if _most == 0:
+				text += " %dt" % info["turns"]
 		add_child(_make_chip(text, effect.good))
 
 
@@ -75,6 +83,8 @@ func _make_chip(text: String, good: bool) -> PanelContainer:
 	box.content_margin_top = 0
 	box.content_margin_bottom = 0
 	chip.add_theme_stylebox_override("panel", box)
+	if _most > 0:
+		chip.custom_minimum_size = Vector2.ONE * _config.hud.enemy_status_size
 	var label := Label.new()
 	label.text = text
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE

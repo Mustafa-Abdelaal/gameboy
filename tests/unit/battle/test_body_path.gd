@@ -177,10 +177,17 @@ func test_an_impact_drawing_may_come_with_the_first_or_the_last_hit() -> void:
 			assert_str(said).contains("impact")
 
 
+func test_only_a_path_below_the_floor_lies_down() -> void:
+	assert_bool(BodyPath.parse(PackedStringArray(["6 down 0.7 spin 0.25", "8 home"])).lies_down()).is_true()
+	assert_bool(BodyPath.parse(PackedStringArray(["6 up 1 spin 1", "8 home"])).lies_down()).is_false()
+
+
 func test_a_path_outside_the_limits_is_reported() -> void:
 	assert_str(_said([_path(["6 up 50", "8 home"])])).contains("goes too far")
 	assert_str(_said([_path(["6 away 50", "8 home"])])).contains("goes too far")
 	assert_str(_said([_path(["6 down 1", "8 home"])])).contains("below the floor")
+	assert_str(_said([_path(["6 down 0.7 spin 0.25", "8 home"])])).is_empty()  # tipped onto its back
+	assert_str(_said([_path(["6 down 0.7 spin 0.05", "8 home"])])).contains("below the floor")
 	assert_str(_said([_path(["6 up 1", "9000 home"])])).contains("more than the")
 
 

@@ -101,6 +101,7 @@ different KINDS of bits, not because of more of one kind.
 |---|---|---|---|
 | the ground is thrown up: earth, stones, dust | `debris_rocks` | floor | 146 |
 | the floor breaks: a ring of tipped plates, burnt middle, cracks | `ground_crack` | floor | 120, then it lies there 3 more seconds without holding up the game |
+| the floor is pressed in: cracks and plates that lie flat, the enemy in the middle stays visible | `ground_press` | floor | 60, then it lies there 4.5 more seconds without holding up the game |
 | hot lumps fly out, bounce, trail smoke, never towards the hero (`crimson` wax, `fire` burning pieces) | `lump_burst` | chest | 120, then it lies there a little longer |
 | something hard is crushed | `splinters` | floor | 120 |
 | something huge stamps down: splinters, lumps and dust come out from under its rim (XXL = a rim of 10 m) | `stamp_rim` | floor | 93 |

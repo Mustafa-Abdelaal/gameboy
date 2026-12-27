@@ -1,6 +1,6 @@
 class_name UnitStatus
 extends VBoxContainer
-## The tag drawn over one unit: name, the white toughness bar (enemies), a slim HP bar with a damage trail
+## The tag drawn over one unit: a letter for twins (no name), the white toughness bar (enemies), a slim HP bar with a damage trail
 ## and status chips. Hero energy is on the hero cards, HP numbers on the target plate, so the tag
 ## stays small and the 3D scene stays readable. The battle scene moves it to follow the unit and
 ## feeds it values from played-back events.
@@ -12,6 +12,8 @@ var chips: StatusChips
 var _layers_label: Label
 var _toughness: ToughnessBar
 var _boss := false
+var _weaknesses: HBoxContainer  # empty and hidden until there is data: it takes no space
+var _class_icon: TextureRect  # the same
 var _hp_bar: TrailBar
 var _hp := 0
 var _bare := false  # a hero's bottom card carries name, bars and statuses, so the 3D model stays uncovered
@@ -25,18 +27,16 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_hud = config.hud
 	name = unit.key
 	custom_minimum_size.x = _hud.tag_width if unit.is_party() else _hud.enemy_tag_width
-	_name_label.text = unit.display_name
+	_name_label.visible = false
 	_name_label.add_theme_font_size_override("font_size", _hud.tag_name_font_size if unit.is_party() else _hud.enemy_tag_name_font_size)
 	_name_label.add_theme_constant_override("outline_size", _hud.tag_outline_size)
-	_toughness = ToughnessBar.new()
-	_toughness.setup(_hud, _hud.toughness_tag_height)
-	add_child(_toughness)
-	_hp_bar = TrailBar.new()
-	_hp_bar.setup(_hud, config.party_hp_color if unit.is_party() else config.enemy_hp_color, config.bar_background_color, _hud.tag_bar_height)
-	add_child(_hp_bar)
-	_hp_bar.set_value_now(unit.hp, unit.max_hp)
-	_hp = unit.hp
-	_max_hp = unit.max_hp
+	var enemy := not unit.is_party()
+	_weaknesses = HBoxContainer.new()
+	_weaknesses.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_weaknesses.alignment = BoxContainer.ALIGNMENT_CENTER
+	_weaknesses.add_theme_constant_override("separation", int(_hud.weakness_gap))
+	_weaknesses.visible = false
+	add_child(_weaknesses)
 	_layers_label = Label.new()
 	_layers_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layers_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -45,16 +45,60 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_layers_label.add_theme_color_override("font_outline_color", _hud.outline_color)
 	_layers_label.add_theme_constant_override("outline_size", _hud.tag_outline_size)
 	add_child(_layers_label)
+	_toughness = ToughnessBar.new()
+	_toughness.setup(_hud, _hud.toughness_tag_height)
+	add_child(_toughness)
+	var bars := HBoxContainer.new()
+	bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bars)
+	_class_icon = TextureRect.new()
+	_class_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_class_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_class_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_class_icon.custom_minimum_size = Vector2.ONE * _hud.class_icon_size
+	_class_icon.visible = false
+	bars.add_child(_class_icon)
+	var bar_height := _hud.enemy_bar_height if enemy else _hud.tag_bar_height
+	_hp_bar = TrailBar.new()
+	_hp_bar.setup(_hud, config.enemy_hp_color if enemy else config.party_hp_color, config.bar_background_color, bar_height)
+	_hp_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_hp_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bars.add_child(_hp_bar)
+	_hp_bar.set_value_now(unit.hp, unit.max_hp)
+	_hp = unit.hp
+	_max_hp = unit.max_hp
 	chips = StatusChips.new()
 	add_child(chips)
-	chips.setup(config)
+	chips.setup(config, enemy, _hud.enemy_status_max if enemy else 0)
 	set_layers(unit.layers, unit.layers_max)
 	_bare = unit.is_party() and not _hud.party_tags_visible
 	if _bare:
 		_apply_bare()
 
 
-## Back-row heroes show only their name over the model (their card has the bars),
+## The damage types this enemy is weak to, shown as icons above the toughness bar (at most weakness_max).
+func set_weaknesses(icons: Array[Texture2D]) -> void:
+	for child in _weaknesses.get_children():
+		_weaknesses.remove_child(child)
+		child.queue_free()
+	for icon in icons.slice(0, _hud.weakness_max):
+		var picture := TextureRect.new()
+		picture.texture = icon
+		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.custom_minimum_size = Vector2.ONE * _hud.weakness_icon_size
+		_weaknesses.add_child(picture)
+	_weaknesses.visible = not icons.is_empty() and not _layers_label.visible
+
+
+## The enemy's class, as an icon left of its HP bar; null takes it off.
+func set_class_icon(icon: Texture2D) -> void:
+	_class_icon.texture = icon
+	_class_icon.visible = icon != null
+
+
+## Back-row heroes show no bars over the model (their card has them),
 ## which keeps the crowded left side readable.
 func set_compact(on: bool) -> void:
 	if _bare:
@@ -63,6 +107,12 @@ func set_compact(on: bool) -> void:
 	chips.visible = not on
 	_hp_bar.visible = not on
 	_name_label.modulate.a = _hud.tag_back_name_alpha if on else 1.0
+
+
+## "A", "B" for two enemies with one name, the only text over a head; empty shows nothing.
+func set_letter(letter: String) -> void:
+	_name_label.text = letter
+	_name_label.visible = not letter.is_empty() and not _boss and not _bare
 
 
 func _apply_bare() -> void:
@@ -89,6 +139,7 @@ func set_layers(left: int, most: int, broken := false) -> void:
 	_layers_label.visible = most > 0 and broken
 	_toughness.visible = most > 0 and not _boss
 	_toughness.set_layers(left, most, broken)
+	_weaknesses.visible = _weaknesses.get_child_count() > 0 and not _layers_label.visible
 	if broken:
 		_layers_label.text = "BROKEN"
 		_layers_label.add_theme_color_override("font_color", _config.crit_color)

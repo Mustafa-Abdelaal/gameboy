@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/props/madara_susanoo/susanoo_trail.gdshader" id="1_57si6"]
+
+[resource]
+render_priority = 2
+shader = ExtResource("1_57si6")
+shader_parameter/edge_color = null
+shader_parameter/body_color = null
+shader_parameter/old_color = null
+shader_parameter/life = null
+shader_parameter/bright = null
+shader_parameter/lens_free = null
+shader_parameter/strength = null

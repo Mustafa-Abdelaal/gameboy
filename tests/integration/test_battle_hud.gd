@@ -69,3 +69,18 @@ func test_battle_hide_hud_hides_the_rest_and_show_hud_restores_the_prior_state()
 		assert_bool(e.is_visible_in_tree()).is_true()
 	assert_bool(battle._support_buff_label.visible).is_false()
 	assert_bool(battle.hud.is_visible_in_tree()).is_true()
+
+
+func test_the_aimed_ultimates_button_is_on_screen() -> void:
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	battle.autoplay_actions = -1
+	add_child(battle)
+	auto_free(battle)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var hud: BattleHud = battle.hud
+	var move := MoveData.new()
+	move.display_name = "Ultimate"
+	hud.show_aim(move, battle.sim.party[0])
+	await get_tree().process_frame
+	assert_bool(hud.get_global_rect().encloses(hud._aim_button.get_global_rect())).is_true()

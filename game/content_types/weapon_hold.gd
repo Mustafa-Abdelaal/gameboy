@@ -16,6 +16,8 @@ extends Resource
 @export_range(-360.0, 360.0) var roll: float  # tune-ok
 ## The weapon stands on the floor: its lowest edge touches it exactly.
 @export var stands: bool
+## The fist lets go: the weapon stays at its place by itself and the right arm does what the clip says (both hands free).
+@export var let_go: bool
 @export_group("Left hand")
 ## The left hand lies on the inside of the weapon, at `left_at`: metres on the weapon itself, x to the right and y up as
 ## the holder sees it with the long end down. Off = the clip moves the left arm.
