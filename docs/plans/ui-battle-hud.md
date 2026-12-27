@@ -291,6 +291,12 @@ counter. It comes back 0.25 s after the last blow, sliding in as at the start of
 | Weakness break | toughness blocks fly apart 0.35 s, plate shakes | break sound (today) |
 | Enemy's turn | buttons and key strip fade out; cards stay | none |
 
+**Built (slice 8, 2026-12-27): every row.** The sounds are existing free files mapped in `content/audio/audio.tres`
+(`ui_select`, `ui_tick`, `ui_denied`, `ult_ready`); times and sizes are in `content/presentation/battle_hud.tres`.
+The orb pulse was slowed to once in 1.4 s (nothing faster than once a second) and the light sweep now runs once.
+The toughness preview left over from slice 7 is built too: the blocks a move would remove blink, counted by
+`BattleSim.matchup` ("layers") for a target that survives every hit.
+
 - Nothing blinks faster than once a second. Large flashes keep going through `FlashLimiter` (at most
   3 a second, for players sensitive to flashing light); no new full-screen flash is added.
 

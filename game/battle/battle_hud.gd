@@ -392,6 +392,8 @@ func show_buttons(actor: Combatant, points: int, skills: Array, usable: Array, s
 	_pips.preview(picked.skill_point_change if picked != null else 0)
 	for i in _action_buttons.size():
 		var button := _action_buttons[i]
+		if actor == null and button.skill != null:
+			continue  # fades out as it was, pressed-in pick included
 		var skill: MoveData = skills[i]
 		var locked: bool = actor != null and ACTION_KINDS[i] != MoveData.Kind.SIGNATURE and actor.is_locked(ACTION_KINDS[i])
 		button.visible = skill != null or locked or (actor == null and ACTION_KINDS[i] != MoveData.Kind.SIGNATURE)  # the signature button only shows for a hero who has the move
