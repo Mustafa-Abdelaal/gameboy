@@ -16,6 +16,7 @@ handoff (`docs/handoffs/2026-12-27-mega/START.md`) checked against git history.
 
 | What | Folder | State | Needs |
 |---|---|---|---|
+| J0 Measure one import, alone, before any helper starts (skip while a game is open) | helper-2 | READY | `GODOT_BIN=~/.local/opt/godot/Godot_v4.8-stable_linux.x86_64 HEAVY_WAIT=3000 tools/heavy.sh tools/godot.sh import`, then put the peak from `~/.cache/gameboy-heavy-peaks.tsv` plus about 10% in `IMPORT_MB` in `tools/heavy.sh`. This folder has new files to read in, so the number is honest |
 | J1 Battle display: status icons, top of the screen (boss bar, move banner, damage numbers), long move names | helper-2 | READY | Built and merged with main. Run its tests, look at stills, join |
 | J2 Madara: his own entrance, hit, defeat and victory moves, better light (wall of fire) | check | READY | Look at the pictures, run its tests, join. `helper-1` is inside it |
 
@@ -26,7 +27,7 @@ handoff (`docs/handoffs/2026-12-27-mega/START.md`) checked against git history.
 | A1 Archer's ultimate | READY | helper-3 | Opus | Merge main into the folder first |
 | A2 Madara's ultimate (two meteors) | READY, CHECK FIRST | check | Opus | J2 joined |
 | A3 Welt's ultimate: what still differs | READY | any | Opus | |
-| A4 Flame Reaver's effects (second phase, real effects and sounds) | READY | helper-6 | Opus | Merge main into the folder first (far behind) |
+| A4 Flame Reaver's effects (second phase, real effects and sounds) | READY | helper-6 | Opus | Main is merged in (27 December, the sound lists clashed and were combined). First run an import, then the content check: it couldn't run yet |
 | A5 Flame Reaver's big move, recut | READY | helper-6 | Opus | A4 |
 | A6 Flame Reaver's new attack (sinks into the floor, drops from above) | READY | helper-6 | Opus | A4 |
 | A7 Madara's basic, smirk and idles | READY | check | Opus | A2 |
