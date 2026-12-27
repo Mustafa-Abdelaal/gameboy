@@ -410,6 +410,7 @@ def build(cid, moment, head, rows, old_text):
     limbs = check_form.LIST["lead"]
     hits = sorted((int(c[0]), i, c) for i, c in enumerate(rows["C"]) if c[3] in ("hit", "give"))
     string = len(hits) > 1      # each hit has its own strength and sound
+    run = check_form.flurry(head, rows)[0]     # very fast hits: no freeze each, one small shake when they start
     main = hits[-1][2]
     clock = hit_clock.Clock(rows, limbs)
     at = clock.at
@@ -426,7 +427,7 @@ def build(cid, moment, head, rows, old_text):
     waits = lambda f: max(at(f), at(drawn_at) + after) if f >= max(drawn_at, clock.first) else at(f)    # the same frame, but not before the drawing is over
     # EACH_HIT also plays on the last hit: only good when the last one is the strongest and nothing is drawn
     before = [(c[5], c[6]) for _, _, c in hits[:-1]]
-    alone = string and (drawn is not None or len(set(before)) > 1 or any(level > main[5] for level, _ in before))
+    alone = string and (bool(run) or drawn is not None or len(set(before)) > 1 or any(level > main[5] for level, _ in before))
 
     def cue(frame, what, scope=0, **more):
         new = dict(frame=frame, kind=what, scope=scope, **more)
@@ -465,10 +466,13 @@ def build(cid, moment, head, rows, old_text):
                     if alone and c is not main:      # ... or every hit has only its own
                         once, begin = 3, at(f)
                 cue(0, "flash", 1)
-                if not string or alone or c is main or c is hits[0][2]:
+                if f in run:
+                    if f == min(run):
+                        cue(at(f), "shake", 3, **tier)
+                elif not string or alone or c is main or c is hits[0][2]:
                     cue(begin, "hitstop", once, **tier, **({"frames": stop} if stop > 0 else {}))
                     cue(begin + (after if c is drawn else 0), "shake", once, **tier)
-                names += ["flash", "hitstop", "shake"]
+                names += ["flash"] + ([] if f in run else ["hitstop", "shake"])
             table.add("C", i, WRITTEN, "timeline: %s from %d%s" % (", ".join(names), at(f) if string else 0, ", tier %s" % tier["tier"] if tier and what == "hit" else ""))
             if c is main:
                 sounds["move_hit_sounds"], said = pick_sound(HIT_SOUNDS, c[8], "hit_heavy" if level in ("L2", "L3", "L4") else "hit_light")
@@ -759,14 +763,15 @@ def build(cid, moment, head, rows, old_text):
     later = [f for f, _, _ in hits if f > hits[0][0]]
     found = re.search(r"^fallback_hit_gap_frames = (\d+)", old_text, re.M)
     gap = half(later[0] - hits[0][0]) if later else int(found[1]) if found else HIT_GAP
-    if later and clock.held:    # the freezes hold his body back, so his hits must come later too
+    if later and clock.held and not run:    # the freezes hold his body back, so his hits must come later too
         gap = clock.gap()
         for f, off in clock.uneven():
             if abs(off) > HIT_OFF:
                 notes.append("WARN  the game spaces all hits of a move evenly: the number and flash of the hit at frame %d come %d frames %s the form says, its effect and sound on time. Nothing to change in the form; if it looks wrong in the film, tell the owner." % (f, 2 * abs(off), "later than" if off > 0 else "before"))
     order = sorted(range(len(cues)), key=lambda n: (cues[n]["frame"], n))
     return dict(cues=[cues[n] for n in order], entries=entries, contact=contact, gap=gap, beats=beats, sounds=sounds, table=table, notes=notes,
-                missing=missing, props=sorted(props), form_hits=len(hits))
+                missing=missing, props=sorted(props), form_hits=len(hits),
+                marks=[(f - first) / 60 for f, _, _ in hits] if run else [])      # seconds into the clip: uneven times need their own
 
 
 # --- the files -------------------------------------------------------------------
@@ -994,6 +999,20 @@ def old_hit_times(cid, move, name, skin_text, anims="move_anims"):
     return path, text, other
 
 
+def with_hit_times(cid, text, name, times):
+    """The hero's clip marks with the times of this form's own clip added. text: the file without them, None = no file yet."""
+    line = '"custom/%s": PackedFloat32Array(%s)' % (name, ", ".join("%g" % round(t, 3) for t in times))
+    if text is None:
+        return ('[gd_resource type="Resource" script_class="ClipMarks" format=3]\n\n'
+                '[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1"]\n\n'
+                '[resource]\nscript = ExtResource("1")\nid = &"%s"\ncharacter_id = &"%s"\nmarks = {\n%s\n}\n' % (cid, cid, line))
+    block = re.search(r"^marks = \{(.*?)\}$", text, re.M | re.S)
+    if not block:
+        raise Stop("content/clip_marks/%s.tres has no `marks = {` block." % cid)
+    lines = [x.rstrip(",") for x in block[1].splitlines() if x.strip()] + [line]
+    return text[:block.start()] + "marks = {\n%s\n}" % ",\n".join(lines) + text[block.end():]
+
+
 def preset_place(name):
     """Where an effect plays by itself (FxPreset.Place)."""
     found = re.search(r"^place = (\d+)", read("content/presentation/fx_presets/%s.tres" % name), re.M)
@@ -1073,7 +1092,13 @@ def wire(cid, form, dry=False, undo=False):
                    "`keep` printed (custom/%s) into %s, then wire again." % (", ".join(old_clips), move, marks, name, skin))
     if not refused:
         files = {timeline: timeline_text(stem, plan, old_text)}
-        if marks_text is not None and marks_text != read(marks):
+        if plan["marks"]:
+            files[marks] = with_hit_times(cid, marks_text, name, plan["marks"])
+            plan["notes"].append("Flurry: the %d uneven hit times of custom/%s are written into %s." % (len(plan["marks"]), name, marks))
+            found = re.search(r"^hits = (\d+)", read("content/moves/%s.tres" % move), re.M) if exists("content/moves/%s.tres" % move) else None
+            if not found or int(found[1]) != len(plan["marks"]):
+                plan["notes"].append("WARN  content/moves/%s.tres has %s hits, the flurry form %d: until the kit has that number, the game plays its cues for the last hit on an early punch. The number is the owner's." % (move, found[1] if found else "1", len(plan["marks"])))
+        elif marks_text is not None and marks_text != read(marks):
             files[marks] = marks_text
             plan["notes"].append("Hit times saved for custom/%s in %s are taken out: the form's own times count." % (name, marks))
         if plan["entries"]:

@@ -1,4 +1,7 @@
-[gd_resource type="Theme" load_steps=21 format=3]
+[gd_resource type="Theme" load_steps=23 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/check_off.svg" id="check_off"]
+[ext_resource type="Texture2D" path="res://assets/ui/check_on.svg" id="check_on"]
 
 [sub_resource type="StyleBoxFlat" id="normal"]
 bg_color = Color(0.11, 0.13, 0.21, 0.92)
@@ -345,7 +348,8 @@ OptionButton/styles/disabled = SubResource("disabled")
 OptionButton/styles/focus = SubResource("focus")
 CheckBox/colors/font_color = Color(0.93, 0.94, 0.98, 1)
 CheckBox/colors/font_hover_color = Color(1, 1, 1, 1)
-CheckBox/colors/font_pressed_color = Color(0.96, 0.80, 0.45, 1)
+CheckBox/colors/font_pressed_color = Color(0.93, 0.94, 0.98, 1)
+CheckBox/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 CheckBox/colors/font_focus_color = Color(1, 1, 1, 1)
 CheckBox/colors/font_disabled_color = Color(0.45, 0.47, 0.56, 1)
 CheckBox/styles/focus = SubResource("focus")
@@ -411,3 +415,12 @@ PopupMenu/styles/panel = SubResource("popup")
 HSlider/styles/slider = SubResource("slider_bg")
 HSlider/styles/grabber_area = SubResource("slider_fill")
 HSlider/styles/grabber_area_highlight = SubResource("slider_fill")
+CheckBox/icons/checked = ExtResource("check_on")
+CheckBox/icons/unchecked = ExtResource("check_off")
+CheckBox/icons/checked_disabled = ExtResource("check_on")
+CheckBox/icons/unchecked_disabled = ExtResource("check_off")
+CheckBox/styles/normal = SubResource("menu_normal")
+CheckBox/styles/pressed = SubResource("menu_normal")
+CheckBox/styles/hover = SubResource("menu_normal")
+CheckBox/styles/hover_pressed = SubResource("menu_normal")
+CheckBox/styles/disabled = SubResource("menu_normal")

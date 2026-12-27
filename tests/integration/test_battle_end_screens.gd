@@ -61,7 +61,7 @@ func _texts_in(node: Node) -> Array:
 	return node.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
 
 
-func test_a_win_shows_the_numbers_and_one_button(timeout := 36000000) -> void:  # tune-ok
+func test_a_win_shows_the_numbers_and_three_buttons(timeout := 36000000) -> void:  # tune-ok
 	var battle: Node3D = await _ended_battle(true)
 	var look := ResultPanel.look()
 	var tally: BattleTally = battle._tally
@@ -71,28 +71,32 @@ func test_a_win_shows_the_numbers_and_one_button(timeout := 36000000) -> void:  
 	assert_array(texts).contains([look.victory_title, look.turns_text, ResultPanel.grouped(tally.turns),
 			look.damage_text, ResultPanel.grouped(tally.total_damage), look.top_hero_text,
 			tally.top_hero().display_name, ResultPanel.grouped(tally.damage_of(tally.top_hero()))])
-	assert_array(_shown_buttons(battle)).is_equal([look.continue_text])
-	assert_bool(_button(battle, "MenuButton").has_focus()).is_true()
+	assert_array(_shown_buttons(battle)).is_equal([look.play_again_text, look.change_squad_text, look.main_menu_text])
+	assert_bool(_button(battle, "RestartButton").has_focus()).is_true()
+	assert_bool(_button(battle, "ChangeSquadButton").pressed.is_connected(battle._on_change_squad_pressed)).is_true()
 
 
-func test_a_loss_offers_retry_and_quit_and_the_keys_move_the_mark(timeout := 36000000) -> void:  # tune-ok
+func test_a_loss_offers_retry_squad_and_menu_and_the_keys_move_the_mark(timeout := 36000000) -> void:  # tune-ok
 	var battle: Node3D = await _ended_battle(false)
 	var look := ResultPanel.look()
 	assert_str((battle.get_node("%ResultLabel") as Label).text).is_equal(look.defeat_title)
-	assert_array(_shown_buttons(battle)).is_equal([look.retry_text, look.quit_text])
+	assert_array(_shown_buttons(battle)).is_equal([look.retry_text, look.change_squad_text, look.main_menu_text])
 	var retry := _button(battle, "RestartButton")
-	var quit := _button(battle, "MenuButton")
+	var squad := _button(battle, "ChangeSquadButton")
+	var menu := _button(battle, "MenuButton")
 	assert_bool(retry.has_focus()).is_true()
 	assert_bool(battle.hud.visible).is_false()  # nothing of the fight's controls behind the panel
 	_press(battle, &"ui_down")
-	assert_bool(quit.has_focus()).is_true()
+	assert_bool(squad.has_focus()).is_true()
+	_press(battle, &"ui_down")
+	assert_bool(menu.has_focus()).is_true()
 	_press(battle, &"ui_down")  # goes round, and never to a button of the HUD behind the panel
 	assert_bool(retry.has_focus()).is_true()
 	_press(battle, &"ui_up")
-	assert_bool(quit.has_focus()).is_true()
+	assert_bool(menu.has_focus()).is_true()
 	retry.mouse_entered.emit()
 	assert_bool(retry.has_focus()).is_true()
-	assert_bool(quit.pressed.is_connected(battle._on_menu_pressed)).is_true()
+	assert_bool(menu.pressed.is_connected(battle._on_menu_pressed)).is_true()
 
 
 func test_retry_gives_a_fresh_battle(timeout := 36000000) -> void:  # tune-ok

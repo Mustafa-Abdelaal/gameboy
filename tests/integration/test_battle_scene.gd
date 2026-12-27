@@ -53,6 +53,9 @@ func test_creates_one_view_per_combatant() -> void:
 ## Engine.time_scale also speeds up the test timeout, so this test asks for a long one.
 func test_autoplay_a_whole_endless_run_to_defeat(timeout := 36000000) -> void:  # tune-ok
 	var battle := _battle(1000000)  # tune-ok
+	# This test is about the run going through its waves, not about the balance numbers: hit hard enough to clear some.
+	for hero: Combatant in battle.run.squad + battle.run.back_squad:
+		hero.attack *= 2  # tune-ok
 	await assert_signal(battle).wait_until(120000).is_emitted("battle_finished", [any()])
 	assert_bool(battle.run.is_over()).is_true()
 	assert_bool(battle.is_end_screen_visible()).is_true()
@@ -240,14 +243,14 @@ func test_hud_is_built_and_target_mode_backs_out() -> void:
 	assert_int(battle.hud.turn_entry_count()).is_greater(0)
 	assert_bool(battle.hud.action_button_visible(0)).is_true()
 	assert_bool(battle.hud.action_button_enabled(0)).is_true()
-	battle._on_action_button(MoveData.Kind.BASIC)
+	battle._on_action_button(MoveData.Kind.LIGHT)
 	assert_bool(battle._target_mode).is_true()
 	var cancel := InputEventAction.new()
 	cancel.action = "ui_cancel"
 	cancel.pressed = true
 	battle._unhandled_input(cancel)
 	assert_bool(battle._target_mode).is_false()
-	assert_object(battle._selected_skill).is_null()
+	assert_int(battle._selected_skill.kind).is_equal(MoveData.Kind.BASIC)
 	assert_bool(battle._pause_menu.visible).is_false()
 
 

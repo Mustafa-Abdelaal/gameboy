@@ -319,6 +319,16 @@ func can_ultimate(unit: Combatant) -> bool:
 	return ult != null and unit.energy >= ult.energy_cost and not valid_targets_for(unit, ult).is_empty()
 
 
+## What `move` by `actor` would do to `target`, without changing anything (for the screen):
+## "weakness" (bool), "class_multiplier" and "type_multiplier" (float).
+func matchup(actor: Combatant, move: MoveData, target: Combatant) -> Dictionary:
+	return {
+		"weakness": EffectContext.hits_weakness(actor, move, target),
+		"class_multiplier": EffectContext.class_multiplier(actor, target, balance),
+		"type_multiplier": EffectContext.type_multiplier(actor, target, balance),
+	}
+
+
 # --- Acting ------------------------------------------------------------------
 
 ## The first TURN_STARTED event. Call once when the battle scene opens.
@@ -383,6 +393,27 @@ func has_queued_actions() -> bool:
 	return not action_queue.is_empty()
 
 
+## The action resolve_next() will take, null when nothing is queued.
+func next_queued() -> QueuedAction:
+	return null if action_queue.is_empty() else action_queue[0]
+
+
+## Changes the target of the next queued action (an ultimate is aimed when its turn comes).
+## False when `target` is not one the move may go on; the old target stays.
+func retarget_next(target: Combatant) -> bool:
+	var action := next_queued()
+	if action == null or not _target_ok(action.actor, action.move, target):
+		return false
+	action.target = target
+	return true
+
+
+## Drops the next queued action; it has cost nothing yet.
+func cancel_next() -> void:
+	if not action_queue.is_empty():
+		action_queue.pop_front()
+
+
 ## Resolves the front queued action and returns its events (empty if the queue
 ## is empty or the action was no longer valid and was dropped).
 func resolve_next() -> Array[BattleEvent]:
@@ -397,8 +428,11 @@ func resolve_next() -> Array[BattleEvent]:
 		QueuedAction.Kind.ULTIMATE:
 			if can_ultimate(action.actor):
 				_execute_move(action.actor, action.move, action.target, events)
-				if not _after_action(events) and not _current.is_alive():
-					_end_or_defer(events, 1.0)
+				if not _after_action(events):
+					if not _current.is_alive():
+						_end_or_defer(events, 1.0)
+					elif _current.broken:
+						_delay_current(events)
 		QueuedAction.Kind.TURN_MOVE:
 			if action.actor == _current and can_use(action.move):
 				_turn_mover = action.actor
@@ -725,7 +759,7 @@ func _fire_support(supporter: Combatant, events: Array[BattleEvent]) -> void:
 
 func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
 	var actor := _current
-	if actor.is_stunned() or actor.is_broken():
+	if actor.is_stunned():
 		_skip(actor, events)
 		return
 	if actor.is_charging() or actor.charge_broken:
@@ -962,7 +996,7 @@ func _after_action(events: Array[BattleEvent]) -> bool:
 func _skip(actor: Combatant, events: Array[BattleEvent]) -> void:
 	var skipped := BattleEvent.new(BattleEvent.Type.TURN_SKIPPED)
 	skipped.source = actor
-	skipped.amount = 1 if actor.is_stunned() else (2 if actor.is_broken() else 0)  # tune-ok
+	skipped.amount = 1 if actor.is_stunned() else 0
 	events.append(skipped)
 	_finish_turn(events)
 
@@ -1014,7 +1048,32 @@ func _end_turn(events: Array[BattleEvent], wait_multiplier := 1.0) -> void:
 	_current = _advance_time()
 	turn_number += 1
 	events.append(_turn_started_event())
+	_refill_layers(events)
 	_start_of_turn_ticks(events)
+
+
+## A broken unit whose delayed turn has arrived gets its layers back.
+func _refill_layers(events: Array[BattleEvent]) -> void:
+	if _current == null or not _current.broken:
+		return
+	_current.broken = false
+	_current.layers = _current.layers_max
+	var refill := BattleEvent.new(BattleEvent.Type.LAYERS_REFILLED)
+	refill.target = _current
+	refill.amount = _current.layers
+	events.append(refill)
+
+
+## An ultimate broke the unit whose turn it was, before it acted: the turn moves back with it.
+func _delay_current(events: Array[BattleEvent]) -> void:
+	var delayed := _current
+	_current = _advance_time()
+	events.append(_turn_started_event())
+	_refill_layers(events)
+	# The same unit again (still the soonest) has had this turn's damage over time already.
+	if _current != delayed:
+		turn_number += 1
+		_start_of_turn_ticks(events)
 
 
 ## End of `unit`'s turn: every status ticks down one turn, except the ones
@@ -1038,14 +1097,6 @@ func _count_down_statuses(unit: Combatant, events: Array[BattleEvent]) -> void:
 			tick.value = s.turns_left
 			events.append(tick)
 	unit.rescale_wait(speed_before)
-	if unit.is_broken():
-		unit.broken_turns_left -= 1
-		if unit.broken_turns_left <= 0:
-			unit.layers = unit.layers_max
-			var refill := BattleEvent.new(BattleEvent.Type.LAYERS_REFILLED)
-			refill.target = unit
-			refill.amount = unit.layers
-			events.append(refill)
 
 
 ## Start of the current unit's turn: damage over time ticks (ignoring defense and
@@ -1068,7 +1119,7 @@ func _start_of_turn_ticks(events: Array[BattleEvent]) -> void:
 			continue
 		if not s.effect is DamageOverTimeEffect or not unit.is_alive():
 			continue
-		var through := unit.soak(s.tick_damage(), events)
+		var through := unit.soak(unit.reduced(s.tick_damage()), events)
 		unit.hp = maxi(unit.hp - through, 0)
 		var ev := BattleEvent.new(BattleEvent.Type.DOT_TICK)
 		ev.source = s.caster

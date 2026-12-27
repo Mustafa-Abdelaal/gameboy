@@ -21,6 +21,9 @@ const CAMERA_DISTANCE_SHARE := 4.0
 @export var turn_speed_degrees := 25.0
 
 var has_model := false
+## The head shot's frame; the icon tool tightens it for models whose arms stick out in the rest pose.
+var head_center_share := HEAD_CENTER_SHARE
+var head_view_share := HEAD_VIEW_SHARE
 var _pivot: Node3D
 var _spin := false
 var _player: AnimationPlayer
@@ -117,7 +120,7 @@ func _frame(model: Node3D, head_shot: bool) -> Vector3:
 			head_y = (model.transform * Vector3(0, head_y, 0)).y
 			if head_y > 0.0:
 				if head_shot:
-					return Vector3(head_y * HEAD_CENTER_SHARE, head_y * HEAD_VIEW_SHARE, head_y)
+					return Vector3(head_y * head_center_share, head_y * head_view_share, head_y)
 				var top := head_y * BODY_TOP_SHARE
 				return Vector3(top * BODY_CENTER_SHARE, top * BODY_VIEW_SHARE, top)  # tune-ok
 	var box := _bounds(model)

@@ -57,6 +57,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_sandbox(res, problems)
 		elif res is BalanceConfig:
 			_check_balance(res, problems)
+		elif res is ClassTable:
+			problems.append_array(res.validate())
 		elif res is EndlessConfig:
 			_check_endless(res, problems)
 		elif res is StageData:
@@ -80,6 +82,10 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_hub_presentation(res, problems)
 		elif res is ResultScreenConfig:
 			_check_result_screen(res, problems)
+		elif res is AttributeIcons:
+			problems.append_array(res.validate())
+		elif res is TeamSelectConfig:
+			_check_team_select(res, problems)
 		elif res is AudioMap:
 			_check_audio(res, problems)
 		elif res is AnimationMap:
@@ -838,6 +844,7 @@ static func _check_move(s: MoveData, problems: PackedStringArray, checked: Dicti
 	if checked.has(s):
 		return
 	checked[s] = true
+	_check_elements(s, s.elements, problems)
 	if s.impact < 0:
 		problems.append("%s: impact must not be negative" % _label(s))
 	if s.effects.is_empty():
@@ -900,21 +907,61 @@ static func _total_healing(m: MoveData) -> float:
 	return total
 
 
+## Every name in `names` must be one of `known`.
+static func _check_names(res: Resource, field: String, names: Array, known: Array, problems: PackedStringArray) -> void:
+	for name in names:
+		if not known.has(name):
+			problems.append("%s: unknown %s '%s'" % [_label(res), field, name])
+
+
+static func _check_elements(res: Resource, elements: Array[StringName], problems: PackedStringArray) -> void:
+	_check_names(res, "element", elements, Attributes.ELEMENTS, problems)
+	if elements.size() > 2:  # tune-ok
+		problems.append("%s: has more than two elements" % _label(res))
+
+
+## Class and combat type of a hero or enemy; empty means none.
+static func _check_class_and_type(res: Resource, combat_class: StringName, combat_type: StringName, problems: PackedStringArray) -> void:
+	if not combat_class.is_empty():
+		_check_names(res, "class", [combat_class], Attributes.CLASSES, problems)
+	if not combat_type.is_empty():
+		_check_names(res, "combat type", [combat_type], Attributes.COMBAT_TYPES, problems)
+
+
 static func _check_character(c: CharacterData, problems: PackedStringArray, checked: Dictionary) -> void:
+	_check_elements(c, c.elements, problems)
+	if c.elements.is_empty():
+		warnings.append("%s: has no element, so it can't break toughness" % _label(c))
+	_check_class_and_type(c, c.combat_class, c.combat_type, problems)
+	if c.combat_class == Attributes.ENEMY_ONLY_CLASS:
+		problems.append("%s: the class '%s' is for enemies only" % [_label(c), c.combat_class])
+	if _balance != null:
+		_check_names(c, "tag", c.tags, _balance.tags.keys(), problems)
 	_check_stats(c, problems)
 	if c.poise < 0:
 		problems.append("%s: poise must not be negative" % _label(c))
 	var slots := {"basic": c.basic, "light": c.light, "heavy": c.heavy, "ultimate": c.ultimate}
+	var changed := {"basic": c.changed_basic, "light": c.changed_light, "heavy": c.changed_heavy, "ultimate": c.changed_ultimate}
 	var kinds := {"basic": MoveData.Kind.BASIC, "light": MoveData.Kind.LIGHT, "heavy": MoveData.Kind.HEAVY, "ultimate": MoveData.Kind.ULTIMATE}
+	var transforms := slots.values().any(func(m: MoveData) -> bool:
+		return m != null and m.effects.any(func(e: EffectData) -> bool: return e is TransformEffect))
+	var has_changed := changed.values().any(func(m: MoveData) -> bool: return m != null)
+	if transforms != has_changed:
+		problems.append("%s: changed_ moves and a move with a TransformEffect (in basic to ultimate) need each other" % _label(c))
 	for slot_name in slots:
-		var s: MoveData = slots[slot_name]
-		if s == null:
+		# An empty slot is only allowed as locked: the hero can change, and has the move afterwards.
+		if slots[slot_name] == null and not (transforms and changed[slot_name] != null):
 			problems.append("%s: missing %s move" % [_label(c), slot_name])
-			continue
-		_check_move(s, problems, checked)
-		if s.kind != kinds[slot_name]:
-			problems.append("%s: %s slot holds '%s', whose kind is %s, not %s" % [_label(c), slot_name, s.id,
-					MoveData.Kind.keys()[s.kind], MoveData.Kind.keys()[kinds[slot_name]]])
+		for pair: Array in [[slot_name, slots[slot_name]], ["changed_" + slot_name, changed[slot_name]]]:
+			var s: MoveData = pair[1]
+			if s == null:
+				continue
+			_check_move(s, problems, checked)
+			if s.kind != kinds[slot_name]:
+				problems.append("%s: %s slot holds '%s', whose kind is %s, not %s" % [_label(c), pair[0], s.id,
+						MoveData.Kind.keys()[s.kind], MoveData.Kind.keys()[kinds[slot_name]]])
+	if transforms and not [c.basic, c.light, c.heavy].any(func(m: MoveData) -> bool: return m != null and m.skill_point_change >= 0):
+		problems.append("%s: needs a turn move that spends no skill points before the change" % _label(c))
 	if c.assist != null:
 		_check_move(c.assist, problems, checked)
 		if c.assist.kind != MoveData.Kind.ASSIST:
@@ -930,12 +977,14 @@ static func _check_character(c: CharacterData, problems: PackedStringArray, chec
 				warnings.append("%s: assist is far stronger than its Light move (guideline)" % _label(c))
 	if c.support_skill != null:
 		_check_support_skill(c, problems, checked)
-	if c.basic != null and c.basic.skill_point_change < 0:
-		problems.append("%s: basic must not spend skill points (skill_point_change < 0), a basic must always be usable" % _label(c))
-	if c.ultimate != null and c.ultimate.energy_cost <= 0:
-		problems.append("%s: ultimate energy_cost must be above 0" % _label(c))
-	if c.ultimate != null and c.ultimate.energy_cost > c.max_energy:
-		problems.append("%s: ultimate costs more energy than max_energy, it can never be used" % _label(c))
+	for basic: MoveData in [c.basic, c.changed_basic]:
+		if basic != null and basic.skill_point_change < 0:
+			problems.append("%s: basic must not spend skill points (skill_point_change < 0), a basic must always be usable" % _label(c))
+	for ultimate: MoveData in [c.ultimate, c.changed_ultimate]:
+		if ultimate != null and ultimate.energy_cost <= 0:
+			problems.append("%s: ultimate energy_cost must be above 0" % _label(c))
+		if ultimate != null and ultimate.energy_cost > c.max_energy:
+			problems.append("%s: ultimate costs more energy than max_energy, it can never be used" % _label(c))
 	if not c.weapon_class.is_empty() and not WeaponData.CLASSES.has(c.weapon_class):
 		problems.append("%s: weapon_class '%s' is not one of %s" % [_label(c), c.weapon_class, WeaponData.CLASSES])
 	if c.crit_chance > 1:
@@ -1033,6 +1082,10 @@ static func _check_enemy(e: EnemyData, problems: PackedStringArray, checked: Dic
 		problems.append("%s: flat_damage_cut must not be negative" % _label(e))
 	if e.shield_layers < 0:
 		problems.append("%s: shield_layers must not be negative" % _label(e))
+	_check_names(e, "weakness", e.weaknesses, Attributes.ELEMENTS, problems)
+	if e.shield_layers > 0 and e.weaknesses.is_empty():
+		problems.append("%s: has shield_layers but no weakness, so nothing can break it" % _label(e))
+	_check_class_and_type(e, e.combat_class, e.combat_type, problems)
 	if e.poise < 0:
 		problems.append("%s: poise must not be negative" % _label(e))
 	if not EnemyData.SIZE_CLASSES.has(e.size_class):
@@ -1159,8 +1212,14 @@ static func _check_balance(b: BalanceConfig, problems: PackedStringArray) -> voi
 		problems.append("%s: assist_turn_delay_multiplier must be above 0" % _label(b))
 	if b.follow_up_turns_per_break < 0 or b.follow_up_chain_limit < 0:
 		problems.append("%s: follow_up_turns_per_break and follow_up_chain_limit must not be negative" % _label(b))
-	if b.layer_damage_multiplier <= 0 or b.break_damage_multiplier <= 0 or b.break_turns < 1:
-		problems.append("%s: layer_damage_multiplier and break_damage_multiplier must be above 0, break_turns at least 1" % _label(b))
+	if b.layer_damage_multiplier <= 0 or b.break_damage_multiplier <= 0 or b.break_delay < 0:
+		problems.append("%s: layer_damage_multiplier and break_damage_multiplier must be above 0, break_delay not negative" % _label(b))
+	if b.combat_type_bonus <= 0:
+		problems.append("%s: combat_type_bonus must be above 0" % _label(b))
+	if b.class_table == null:
+		problems.append("%s: class_table is empty" % _label(b))
+	else:
+		problems.append_array(b.class_table.validate())
 	if b.support_buff_warn_total < 0:
 		problems.append("%s: support_buff_warn_total must not be negative" % _label(b))
 	if b.minimum_damage < 0 or b.energy_on_hit_taken < 0:
@@ -1195,11 +1254,40 @@ static func _check_hub_presentation(p: HubPresentationConfig, problems: PackedSt
 		problems.append("%s: tile_empty_dim must be between 0 and 1" % _label(p))
 
 
+static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray) -> void:
+	if p.font == null:
+		problems.append("%s: font is missing" % _label(p))
+	if not p.splash_path.contains("%s"):
+		problems.append("%s: splash_path needs a %%s for the hero id" % _label(p))
+	for field in ["columns", "tile_size", "portrait_side", "name_font_size", "badge_side", "element_side",
+			"picked_border_width", "focus_border_width", "focus_corner_length", "view_size", "standin_side",
+			"view_name_font_size", "drag_degrees_per_pixel", "stick_degrees_per_second", "info_width",
+			"heading_font_size", "body_font_size", "caption_font_size", "stat_box_height", "kind_width",
+			"details_scroll_step", "button_height", "place_size", "small_place_side", "place_portrait",
+			"small_place_portrait", "place_mark_font_size", "place_pop_scale", "place_pop_time", "target_pulse_time",
+			"start_flash", "start_flash_time", "subtitle_width", "view_element_side", "chip_size", "chip_icon_side", "look_portrait"]:
+		var value: Variant = p.get(field)
+		var smallest: float = minf(value.x, value.y) if value is Vector2 else float(value)
+		if smallest <= 0.0:
+			problems.append("%s: %s must be above 0" % [_label(p), field])
+	for field in ["panel_border_width", "corner_radius", "padding", "row_gap", "tile_gap", "grid_padding",
+			"focus_gap", "shake_distance", "shake_time", "model_rest_time", "model_fade_time", "pop_stagger",
+			"pop_total", "subtitle_bottom", "chip_gap", "look_dim", "look_margin"]:
+		if float(p.get(field)) < 0.0:
+			problems.append("%s: %s must not be negative" % [_label(p), field])
+	if p.blocked_opacity <= 0.0 or p.blocked_opacity > 1.0:
+		problems.append("%s: blocked_opacity must be above 0 and at most 1" % _label(p))
+	if p.target_pulse_low < 0.0 or p.target_pulse_low > 1.0:
+		problems.append("%s: target_pulse_low must be between 0 and 1" % _label(p))
+	if p.stick_deadzone < 0.0 or p.stick_deadzone >= 1.0:
+		problems.append("%s: stick_deadzone must be 0 or more and below 1" % _label(p))
+
+
 static func _check_result_screen(p: ResultScreenConfig, problems: PackedStringArray) -> void:
 	var must_have_text := {
 		"victory_title": p.victory_title, "defeat_title": p.defeat_title, "gave_up_title": p.gave_up_title,
 		"turns_text": p.turns_text, "damage_text": p.damage_text, "top_hero_text": p.top_hero_text,
-		"continue_text": p.continue_text, "retry_text": p.retry_text, "quit_text": p.quit_text,
+		"continue_text": p.continue_text, "retry_text": p.retry_text,
 		"play_again_text": p.play_again_text, "change_squad_text": p.change_squad_text, "main_menu_text": p.main_menu_text,
 	}
 	for field in must_have_text:

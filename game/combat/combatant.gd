@@ -34,6 +34,11 @@ var moves: Array[MoveData] = []
 var enemy_entries: Array[EnemyMoveEntry] = []
 ## Taken off every hit after percentage defense.
 var flat_damage_cut: int = 0
+## Attributes (docs/plans/attributes.md): heroes have elements, enemies have weaknesses.
+var elements: Array[StringName] = []
+var weaknesses: Array[StringName] = []
+var combat_class: StringName
+var combat_type: StringName
 ## Hit weight shrugged off and size class (spec 06, animation only).
 var poise: int = 0
 var size_class: StringName = &"normal"
@@ -42,6 +47,8 @@ var crit_chance: float = -1.0
 var crit_damage: float = -1.0
 ## Lower acts sooner. Managed by BattleSim.
 var action_value: float
+## Heroes: true after a TransformEffect, until the battle ends. Change it only through transform().
+var transformed := false
 ## True while the unit stands in the back row. Managed by BattleSim.
 var in_back_row := false
 ## True for a character standing in the support zone (never takes turns, never targeted).
@@ -69,10 +76,10 @@ var charge_left: int = 0
 var charge_damage: int = 0
 var charge_broken := false
 ## Shield layers (enemies, from EnemyData.shield_layers): the most, how many are left, and
-## own turns left while broken (lost turns and bonus damage; 0 = not broken). BattleSim manages them.
+## whether it is broken (bonus damage until its next turn starts). BattleSim manages them.
 var layers_max: int = 0
 var layers: int = 0
-var broken_turns_left: int = 0
+var broken := false
 
 
 ## Sets the energy to `share` of the maximum (0 to 1), rounded to a whole point.
@@ -100,6 +107,9 @@ static func from_character(c: CharacterData, slot_index: int, back_row := false)
 	unit.crit_chance = c.crit_chance
 	unit.crit_damage = c.crit_damage
 	unit.poise = c.poise
+	unit.elements = c.elements
+	unit.combat_class = c.combat_class
+	unit.combat_type = c.combat_type
 	unit.support_skill = c.support_skill
 	return unit
 
@@ -131,6 +141,9 @@ static func from_enemy(e: EnemyData, slot_index: int, key_index: int) -> Combata
 	unit.flat_damage_cut = e.flat_damage_cut
 	unit.poise = e.poise
 	unit.size_class = e.size_class
+	unit.weaknesses = e.weaknesses
+	unit.combat_class = e.combat_class
+	unit.combat_type = e.combat_type
 	unit.layers_max = e.shield_layers
 	unit.layers = e.shield_layers
 	unit.enemy_entries = e.moves.duplicate()
@@ -165,6 +178,25 @@ func move_of_kind(kind: MoveData.Kind) -> MoveData:
 		if m.kind == kind:
 			return m
 	return null
+
+
+## True when a hero has no move in this slot yet: it is locked until the hero changes.
+func is_locked(kind: MoveData.Kind) -> bool:
+	return data is CharacterData and move_of_kind(kind) == null
+
+
+## Switches a hero to its changed moves; moves from elsewhere (a weapon's signature) stay. False when it
+## already happened or the unit is not a hero.
+func transform() -> bool:
+	var hero := data as CharacterData
+	if transformed or hero == null:
+		return false
+	transformed = true
+	var own := hero.all_moves()
+	var extra := moves.filter(func(m: MoveData) -> bool: return not own.has(m))
+	moves = hero.changed_moves()
+	moves.append_array(extra)
+	return true
 
 
 ## The moves a front-row hero or an enemy uses on a turn (not the ultimate or the assist).
@@ -209,7 +241,7 @@ func rescale_wait(old_speed: float) -> void:
 		action_value *= old_speed / now
 
 
-## True while a stun status or a layer break makes this unit lose its turns.
+## True while a stun status makes this unit lose its turns.
 func is_stunned() -> bool:
 	for s in statuses:
 		if s.effect is StunEffect:
@@ -218,7 +250,7 @@ func is_stunned() -> bool:
 
 
 func is_broken() -> bool:
-	return broken_turns_left > 0
+	return broken
 
 
 func _stat_with_statuses(base: int, stat: StatChangeEffect.Stat, support_share := 0.0) -> float:
@@ -260,7 +292,17 @@ func shield_pool() -> int:
 	return total
 
 
-## Lets the shield soak up to `amount` damage. Records SHIELD_ABSORBED (and
+## `amount` of damage after the strongest damage_reduction among the active shields. Call before soak().
+func reduced(amount: int) -> int:
+	var share := 0.0
+	for s in statuses:
+		var shield := s.effect as ShieldEffect
+		if shield != null:
+			share = maxf(share, shield.damage_reduction)
+	return roundi(amount * (1.0 - share))
+
+
+## Lets the shields, oldest first, soak up to `amount` damage. Records SHIELD_ABSORBED (and
 ## STATUS_EXPIRED when the pool is used up). Returns the damage left for HP.
 func soak(amount: int, events: Array[BattleEvent]) -> int:
 	var left := amount

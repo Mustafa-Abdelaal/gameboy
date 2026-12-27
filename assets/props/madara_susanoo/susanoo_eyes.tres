@@ -7,5 +7,7 @@ render_priority = 2
 shader = ExtResource("1_pel17")
 shader_parameter/floor_y = null
 shader_parameter/full_height = null
+shader_parameter/ground_from = null
+shader_parameter/ground_to = null
 shader_parameter/eye_color = null
 shader_parameter/glow = null

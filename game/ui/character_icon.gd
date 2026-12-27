@@ -9,6 +9,7 @@ const LETTER_SHARE := 0.55  # letter height as a share of the square
 const PALE := 0.7  # a square brighter than this gets a dark letter
 
 var _hero: CharacterData
+var _texture: Texture2D  # held: a picture loaded by path and then dropped draws as a white square
 
 
 ## The icon texture of `hero`: the chosen look's own portrait when that isn't the default, else its icon field, else assets/icons/<id>.png if that file
@@ -43,10 +44,10 @@ func set_hero(hero: CharacterData) -> void:
 
 func _draw() -> void:
 	var rect := Rect2(Vector2.ZERO, size)
-	var tex := texture_for(_hero)
-	if tex != null:
+	_texture = texture_for(_hero)
+	if _texture != null:
 		draw_rect(rect, Color(0.12, 0.13, 0.18))
-		draw_texture_rect(tex, rect, false)
+		draw_texture_rect(_texture, rect, false)
 		return
 	var color := Color(0.4, 0.4, 0.45)
 	var letter := "?"

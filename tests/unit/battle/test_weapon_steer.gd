@@ -19,9 +19,15 @@ func _hero(id: String) -> CombatantView:
 	auto_free(view)
 	view.setup(Combatant.from_character(load("res://content/characters/%s.tres" % id), 0), load(CONFIG_PATH))
 	view.place(Vector3.ZERO, ENEMY)
-	if view._own_right_holder != null:
+	if _holder(view) != null:
 		view._skeleton.skeleton_updated.connect(_look.bind(view))
 	return view
+
+
+## The bone attachment whose weapon the hero's holds steer (WeaponHolds.hand), the right one without holds.
+func _holder(view: CombatantView) -> Node3D:
+	var holds := view._skin.weapon_holds
+	return view._own_left_holder if holds != null and holds.hand == WeaponHolds.Hand.LEFT else view._own_right_holder
 
 
 ## The hero with holds of this test, so that tuning her own cannot break it.
@@ -46,16 +52,19 @@ func _hold(place: Vector3, yaw := 0.0, tilt := 0.0, roll := 0.0) -> WeaponHold:
 func _look(view: CombatantView) -> void:
 	var sk := view._skeleton
 	var here := view.global_transform.affine_inverse()
-	var weapon: Node3D = view._own_right_holder.get_child(0)
+	var weapon: Node3D = _holder(view).get_child(0)
 	var holds := view._skin.weapon_holds
 	var turn := here * weapon.global_transform
 	_seen.face = (turn.basis * holds.face).normalized() if holds != null else Vector3.ZERO
 	_seen.long_end = (turn.basis * holds.long_end).normalized() if holds != null else Vector3.ZERO
 	_seen.grip = turn * holds.grip if holds != null else Vector3.ZERO
-	_seen.hand = here * sk.global_transform * sk.get_bone_global_pose(sk.find_bone("RightHand")).origin
-	_seen.elbow = here * sk.global_transform * sk.get_bone_global_pose(sk.find_bone("RightLowerArm")).origin
-	_seen.shoulder = here * sk.global_transform * sk.get_bone_global_pose(sk.find_bone("RightUpperArm")).origin
-	_seen.left_hand = here * sk.global_transform * sk.get_bone_global_pose(sk.find_bone("LeftHand")).origin
+	var left := holds != null and holds.hand == WeaponHolds.Hand.LEFT
+	var bone := func(bone_name: String) -> Vector3: return here * sk.global_transform * sk.get_bone_global_pose(sk.find_bone(bone_name)).origin
+	var side := "Left" if left else "Right"
+	_seen.hand = bone.call(side + "Hand")
+	_seen.elbow = bone.call(side + "LowerArm")
+	_seen.shoulder = bone.call(side + "UpperArm")
+	_seen.other_hand = bone.call("RightHand" if left else "LeftHand")
 	_seen.lowest = INF
 	for corner in WeaponSteer._outermost(weapon):
 		_seen.lowest = minf(_seen.lowest, (turn * corner).y)
@@ -122,15 +131,15 @@ func test_the_shield_never_sinks_into_the_floor_and_can_stand_on_it() -> void:
 	assert_float(_seen.lowest).is_equal_approx(0.0, 0.02)
 
 
-func test_the_left_hand_comes_to_the_shield() -> void:
-	var hold := _hold(Vector3(0.1, -0.1, 0.35))
+func test_the_other_hand_comes_to_the_shield() -> void:
+	var hold := _hold(Vector3(-0.1, -0.1, 0.35))
 	hold.left_hand = true
 	hold.left_at = Vector2(-0.2, 0.1)
 	var view := _mash({&"both": hold})
 	view.steer_weapon(_path(["1 both", "20 both", "30 free"]), FPS)
 	await _run(view, 0.3)
-	var way: Vector3 = _seen.left_hand - _seen.grip
-	assert_float(way.x).is_between(-0.45, -0.05)  # to her left of the grip
+	var way: Vector3 = _seen.other_hand - _seen.grip
+	assert_float(way.x).is_between(0.05, 0.45)  # the shield is on the left arm: the right hand lies to the right of the grip
 	assert_float(way.length()).is_less(0.45)
 
 
@@ -163,13 +172,33 @@ func test_it_hangs_in_the_hand_again_afterwards() -> void:
 	view.steer_weapon(_path(["2 bash", "90 free"]), FPS)
 	await _run(view, 0.1)
 	view.place(Vector3.ZERO, ENEMY)  # a restart
-	assert_bool((view._own_right_holder.get_child(0) as Node3D).transform == hangs).is_true()
+	assert_bool((_holder(view).get_child(0) as Node3D).transform == hangs).is_true()
 
 
 func test_a_hero_without_holds_is_left_alone() -> void:
 	var view := _hero("saber")
 	assert_bool(view.steer_weapon(_path(["1 bash", "2 free"]), FPS)).is_false()
 	assert_object(view._steer).is_null()
+
+
+func test_her_shield_is_on_the_left_arm_and_that_is_what_is_steered() -> void:
+	var view := _mash({&"a": _hold(Vector3(-0.1, -0.1, 0.35))})
+	assert_str((view._own_left_holder as BoneAttachment3D).bone_name).is_equal("LeftHand")
+	assert_str(view._own_left_holder.get_child(0).name).is_equal("MashWeapon")
+	assert_bool(view.steer_weapon(_path(["1 a", "2 free"]), FPS)).is_true()
+	assert_object(view._steer._weapon).is_same(view._own_left_holder.get_child(0))
+
+
+func test_holds_that_name_no_hand_steer_the_right_hands_weapon_as_before() -> void:
+	assert_int(WeaponHolds.new().hand).is_equal(WeaponHolds.Hand.RIGHT)
+	var view := _hero("saber")
+	var skin: SkinData = view._skin.duplicate()
+	skin.weapon_holds = (load("res://content/presentation/weapon_holds/mash.tres") as WeaponHolds).duplicate()
+	skin.weapon_holds.hand = WeaponHolds.Hand.RIGHT
+	view._skin = skin
+	assert_bool(view.steer_weapon(_path(["1 bash", "2 free"]), FPS)).is_true()
+	assert_object(view._steer._weapon).is_same(view._own_right_holder.get_child(0))
+	assert_str((view._own_right_holder as BoneAttachment3D).bone_name).is_equal("RightHand")
 
 
 func test_steer_lines_that_cannot_be_played_are_told() -> void:

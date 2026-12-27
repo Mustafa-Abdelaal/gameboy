@@ -84,14 +84,41 @@ def unseen(A, frame, span):
     return False
 
 
-def quick(head, rows, hits, span):
+def flurry(head, rows):
+    """A run of very fast hits, only when the head says `FLURRY: first>last`. -> (their frames, [fault]); no frames while there is a fault"""
+    if 'FLURRY' not in head: return set(), []
+    F, out = LIMITS["flurry"], []
+    said = re.fullmatch(r'(-?\d+)\s*>\s*(-?\d+)', head['FLURRY'])
+    if not said or int(said[1]) >= int(said[2]): return set(), ['FLURRY: written `FLURRY: first>last`, the frames of the first and last quick hit, like -48>-12']
+    a, b = int(said[1]), int(said[2])
+    hits = sorted((int(c[0]), c) for c in rows['C'] if len(c) == 9 and c[3] == 'hit' and c[5] in LEVEL)
+    run = [(f, c) for f, c in hits if a <= f <= b]
+    after = [(f, c) for f, c in hits if f > b]
+    frames = [f for f, _ in run]
+    if head.get('KIND') not in F["kinds"]: out.append(f'FLURRY: only for {", ".join(F["kinds"])}')
+    if not frames or frames[0] != a or frames[-1] != b: out.append(f'FLURRY {a}>{b}: a hit C row must stand on {a} and on {b}')
+    if len(run) < F["hits"]: out.append(f'FLURRY {a}>{b}: {len(run)} hits, a flurry has {F["hits"]} or more')
+    lo, hi = F["gap"]
+    for f0, f1 in zip(frames, frames[1:]):
+        if not lo <= f1 - f0 <= hi: out.append(f'C {f1}: {f1 - f0} frames after the hit before; in a flurry hits are {lo} to {hi} frames apart')
+    for f, c in run:
+        if c[6] != '0': out.append(f'C {f}: a hit of the flurry has no freeze. FIX: write 0 in the freeze field')
+        if 'IMPACT_DRAWING' in c[7]: out.append(f'C {f}: a hit of the flurry has no IMPACT_DRAWING, it belongs to the main hit')
+    if [f for f, _ in after] != [0]: out.append(f'FLURRY {a}>{b}: after the run comes one hit only, the main one at 0')
+    else:
+        if -b < F["pause"]: out.append(f'FLURRY {a}>{b}: {-b} frames of stop before the main hit, it needs {F["pause"]}')
+        if run and LEVEL.index(after[0][1][5]) <= max(LEVEL.index(c[5]) for _, c in run): out.append('C 0: the main hit after a flurry is stronger than every hit of it (a higher level)')
+    return (set() if out else set(frames)), out
+
+
+def quick(head, rows, hits, span, run=()):
     """The owner's rule for new moves: a light hits several times, a heavy once, and a basic or light is over right after the last hit. -> [(FAIL or WARN, text)]"""
     kind = head['KIND']
     let = {r[0] for r in rows.get('X', [])}
     out, last, end = [], max(hits), span(rows['A'][-1])[1]
     if head.get('MOVE') in QUICK['finished']: return out
     lo, hi = QUICK['hits']
-    if kind == 'heavy' and len(hits) > 1: out.append(('WARN', f'{len(hits)} hits: a heavy is one big hit, unless the owner or the original wants more'))
+    if kind == 'heavy' and len(hits) > 1 and not run: out.append(('WARN', f'{len(hits)} hits: a heavy is one big hit, unless the owner or the original wants more'))
     if kind == 'light' and 'hits' not in let:
         gaps = sorted({b - a for a, b in zip(hits, hits[1:])})
         if not lo <= len(hits) <= hi:
@@ -223,6 +250,8 @@ def check(text, search=False, path=None):
             if lv != 'none': bad(f'C {f}: a miss has level none')
     if re.search(r'\bblue\b|\bsteel\b', head.get('COLOUR', '').split(';')[0], re.I) and any(len(r) == 5 and r[2] == 'CORE' and re.search(r'\blight\b', r[1]) for r in rows['V']) and not any(re.search(r'\bsteel\b', r[1]) for r in rows['V']):
         warn('V: COLOUR says blue, but the palette `light` is white-gold. Fix: write `steel` instead of `light` in every CORE row (a blade, a fist, plain speed)')
+    run, faults = flurry(head, rows)
+    for fault in faults: bad(fault)
     misses = sorted(int(c[0]) for c in rows['C'] if len(c) == 9 and c[3] == 'miss')
     for f0, f1 in zip(misses, misses[1:]):
         if f1 - f0 < CONTACT['misses_apart']: warn(f'C {f1}: {f1 - f0} frames after the last miss. Misses are at least {CONTACT["misses_apart"]} frames apart, else the first dodge cannot finish')
@@ -276,12 +305,12 @@ def check(text, search=False, path=None):
     if head.get('KIND') in KIND and not KIND[head['KIND']][0] <= total <= KIND[head['KIND']][1]: warn(f'{total / 60:.1f} s is outside the usual {KIND[head["KIND"]][0] / 60:.1f} to {KIND[head["KIND"]][1] / 60:.1f} s for {head["KIND"]}')
     for a, b in zip(A, A[1:]):
         if a[1] == 'gather' and b[1] == 'strike': warn(f'A {b[0]}: no wait between gather and strike')
-    if hitf and 'hit' in seen: out += [level + ' ' + text for level, text in quick(head, rows, sorted(hitf), span)]
+    if hitf and 'hit' in seen: out += [level + ' ' + text for level, text in quick(head, rows, sorted(hitf), span, run)]
     if head['KIND'] in reading.R['after_hit']: out += [level + ' ' + text for level, text in face_free(rows, span) + follow_reach(rows, span) + follow_vanish(rows, span)]
     if head['KIND'] in reading.R['after_hit'] and not any(x.startswith('FAIL') for x in out):      # a cinematic has its own shots and its own rules
         froze = {int(c[0]): int(c[6]) if c[6] != '-' else (0, 6, 12, 20, 16)[LEVEL.index(c[5])] for c in rows['C']}
-        for level, text in reading.problems(head['KIND'], rows, froze, KIND[head['KIND']][1]): out.append(level + ' ' + text)
-        out.append(reading.pace(rows, froze))
+        for level, text in reading.problems(head['KIND'], rows, froze, KIND[head['KIND']][1], run): out.append(level + ' ' + text)
+        out.append(reading.pace(rows, froze, run))
         import calm      # here, not at the top: calm needs find_clip, which reads the gestures
         out += [(level + ' ' + text).strip() for level, text in calm.problems(head, rows)]
     if len(head.get('MUST_READ_AS', '').split(';')) > 3: bad('MUST_READ_AS: 3 things at most')

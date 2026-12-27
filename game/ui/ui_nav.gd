@@ -34,6 +34,20 @@ static func go(tree: SceneTree, path: String) -> void:
 	t.tween_callback(func() -> void: rect.mouse_filter = Control.MOUSE_FILTER_IGNORE)
 
 
+## The up and down keys go round `controls` and nothing behind them; left and right stay put.
+static func keep_focus(controls: Array) -> void:
+	for i in controls.size():
+		var control: Control = controls[i]
+		var above: NodePath = (controls[i - 1] as Control).get_path()  # -1 is the last one
+		var below: NodePath = (controls[(i + 1) % controls.size()] as Control).get_path()
+		control.focus_neighbor_top = above
+		control.focus_previous = above
+		control.focus_neighbor_bottom = below
+		control.focus_next = below
+		control.focus_neighbor_left = control.get_path()
+		control.focus_neighbor_right = control.get_path()
+
+
 ## Straight to `path` with no fade: the way into a battle, which breaks the last picture of the screen
 ## itself (BattleEntry's glass). After a fade there would only be a dark screen left to break.
 static func cut(tree: SceneTree, path: String) -> void:

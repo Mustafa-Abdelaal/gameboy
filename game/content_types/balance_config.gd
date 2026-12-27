@@ -54,10 +54,19 @@ extends Resource
 @export var follow_up_chain_limit: int = 0
 
 @export_group("Shield layers")
-## An enemy with shield layers (EnemyData.shield_layers) loses one layer per hit it takes.
+## An enemy with shield layers (EnemyData.shield_layers) loses one per hit on a weakness.
 ## While it has layers, every hit is multiplied by this (1.0 = no reduction).
 @export var layer_damage_multiplier: float = 1.0
-## When the last layer goes the enemy is broken: it loses its turns and takes this
-## multiplier on every hit for `break_turns` of its own turns. Then its layers refill.
+## When the last layer goes the enemy is broken: its next turn is pushed back by `break_delay`
+## and it takes this multiplier on every hit until that turn starts. Then its layers refill.
 @export var break_damage_multiplier: float = 1.0
-@export var break_turns: int = 1
+## Share of the enemy's normal wait added when it breaks (0.25 = a quarter).
+@export var break_delay: float = 0.0
+
+@export_group("Attributes")
+## Class advantages and disadvantages.
+@export var class_table: ClassTable
+## Damage multiplier when the attacker's combat type differs from the target's.
+@export var combat_type_bonus: float = 1.0
+## Tag id -> display name: every tag a hero may carry.
+@export var tags: Dictionary = {}

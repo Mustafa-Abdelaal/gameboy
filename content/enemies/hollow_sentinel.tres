@@ -21,6 +21,9 @@ target_rule = 0
 [resource]
 script = ExtResource("1")
 id = &"hollow_sentinel"
+weaknesses = Array[StringName]([&"lightning", &"arcane", &"cosmic"])
+combat_class = &"shielder"
+combat_type = &"physical"
 display_name = "Hollow Sentinel"
 max_hp = 900
 shield_layers = 3

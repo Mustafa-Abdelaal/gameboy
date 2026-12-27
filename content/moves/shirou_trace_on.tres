@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
+[ext_resource type="Script" path="res://game/content_types/transform_effect.gd" id="transform"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("transform")
+target = 3
+timing = 1
+
+[resource]
+script = ExtResource("move_data")
+id = &"shirou_trace_on"
+display_name = "Trace On"
+description = "No damage. Shirou switches on his magic circuits: for the rest of the battle he fights with traced weapons."
+kind = 2
+skill_point_change = -1
+energy_gain = 29
+energy_cost = 0
+pick = 0
+effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])

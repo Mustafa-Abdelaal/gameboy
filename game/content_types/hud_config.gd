@@ -130,6 +130,9 @@ extends Resource
 @export var action_fade_time: float
 @export var action_hotkeys: PackedStringArray
 @export var swap_hotkey: String
+## Keys that move the target pick left and right across the screen (the arrows always do too).
+@export var target_prev_hotkeys: PackedStringArray
+@export var target_next_hotkeys: PackedStringArray
 ## The key hint is a small light key cap in the button's corner: letters, cap, and the empty space around the letters.
 @export var key_cap_text_color: Color
 @export var key_cap_color: Color

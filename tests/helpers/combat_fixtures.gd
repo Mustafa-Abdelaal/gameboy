@@ -17,7 +17,22 @@ static func balance() -> BalanceConfig:
 	b.enemy_field_size = 5
 	b.action_queue_max = 20
 	b.energy_on_hit_taken = 10
+	b.break_delay = 0.25
+	b.class_table = flat_class_table()
 	return b
+
+
+## A complete class table with every multiplier 1.0.
+static func flat_class_table() -> ClassTable:
+	var table := ClassTable.new()
+	table.id = &"test_class_table"
+	table.columns = Attributes.CLASSES.duplicate()
+	for name in Attributes.CLASSES:
+		var row := PackedFloat32Array()
+		row.resize(Attributes.CLASSES.size())
+		row.fill(1.0)
+		table.rows[name] = row
+	return table
 
 
 static func damage_move(id: StringName, kind: MoveData.Kind, sp: int, gain: int, cost: int,

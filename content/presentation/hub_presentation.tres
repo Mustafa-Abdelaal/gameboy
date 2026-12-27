@@ -15,6 +15,7 @@ map_link_width = 3.0
 camera_pitch_degrees = 60.0
 camera_distance = 10.5
 camera_fov = 38.0
+board_min_aspect = 2.0
 camera_target = Vector3(0.0, 0.0, 0.9)
 sun_energy = 1.1
 sun_angle_degrees = Vector3(-55, -25, 0)

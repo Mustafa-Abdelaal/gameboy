@@ -65,7 +65,7 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
-text = "Confirm (Enter)"
+text = "Confirm (Space)"
 
 [node name="PipRow" type="HBoxContainer" parent="ActionColumn"]
 layout_mode = 2

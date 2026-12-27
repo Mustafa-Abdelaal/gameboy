@@ -14,8 +14,8 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"shirou_basic"
-display_name = "Trace On"
-description = "Traces twin blades out of nothing and cuts once."
+display_name = "Pipe Strike"
+description = "One swing with a plain steel pipe."
 kind = 0
 skill_point_change = 1
 energy_gain = 24

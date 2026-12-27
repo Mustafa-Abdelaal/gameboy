@@ -48,24 +48,74 @@ func test_the_chosen_look_fights_in_a_run() -> void:
 	_assert_wears(battle, "mydei_midnight", &"mydei")
 
 
-func test_team_select_offers_looks_and_the_picker_changes_and_saves_them() -> void:
+func test_the_looks_panel_previews_without_saving_and_cancel_puts_the_old_one_back() -> void:
+	var screen := _team_select()
+	var button: Button = screen.get_node("%LooksButton")  # the highlight is on Mash
+	assert_bool(button.visible).is_true()
+	button.grab_focus()
+	button.pressed.emit()
+	var picker := _picker(screen)
+	assert_array(picker.rows().map(func(r: LookPicker.Row) -> String: return r.title)).contains_exactly_in_any_order(
+			["Default", "Full Armour", "Gauntlets", "Ringmaster"])
+	assert_bool((screen.get_node("%Info") as Control).visible).is_false()
+	var view: HeroView = screen.get_node("%View")
+	for i in _mash.skins.size():
+		picker.rows()[i].grab_focus()
+		assert_object(view.shown_look()).is_same(_mash.skins[i])
+		var frames := 0
+		while not view.has_model() and frames < 600:  # tune-ok
+			await get_tree().process_frame
+			frames += 1
+		assert_bool(view.has_model()).override_failure_message("no model for %s" % _mash.skins[i].id).is_true()
+	assert_str(str(SaveStore.load_look(&"mash"))).is_equal("")  # only tried on
+	_key(KEY_ESCAPE)
+	assert_object(view.shown_look()).is_same(_mash.default_skin)
+	assert_str(str(SaveStore.load_look(&"mash"))).is_equal("")
+	assert_bool((screen.get_node("%Info") as Control).visible).is_true()
+	assert_object(get_viewport().gui_get_focus_owner()).is_same(button)
+
+
+func test_wearing_a_look_saves_it_and_it_is_still_on_after_a_restart() -> void:
+	var screen := _team_select()
+	var tile: RosterGrid.Tile = (screen.get_node("%Roster") as RosterGrid).tile(&"mash")
+	for skin in _mash.skins:
+		tile.grab_focus()
+		_key(KEY_F)
+		var picker := _picker(screen)
+		for i in _mash.skins.size():
+			if picker.current_look() != skin:
+				_key(KEY_DOWN)
+		_key(KEY_SPACE)
+		assert_str(str(SaveStore.load_look(&"mash"))).is_equal(str(skin.id))
+		assert_object(get_viewport().gui_get_focus_owner()).is_same(tile)
+		await get_tree().process_frame  # the closed panel goes
+	screen.queue_free()
+	await get_tree().process_frame
+	var again := _team_select()
+	assert_object((again.get_node("%View") as HeroView).shown_look()).is_same(_mash.skins.back())
+
+
+func _team_select() -> Control:
 	RunSetup.squad = [_mash]
 	var screen: Control = load(TEAM_SELECT).instantiate()
 	add_child(screen)
 	auto_free(screen)
-	var button := screen.find_child("Look_mash", true, false) as Button
-	assert_object(button).is_not_null()
-	button.pressed.emit()
-	var picker: LookPicker = screen.get_children().filter(func(c: Node) -> bool: return c is LookPicker)[0]
-	var right := InputEventAction.new()
-	right.action = &"ui_right"
-	right.pressed = true
-	Input.parse_input_event(right)
-	Input.flush_buffered_events()
-	await get_tree().process_frame
-	assert_str(picker.look_name()).is_equal("Mash (Gauntlets)")
-	assert_str(str(SaveStore.load_look(&"mash"))).is_equal("mash_gauntlets")
-	picker.close()
+	return screen
+
+
+func _picker(screen: Control) -> LookPicker:
+	var found := screen.get_children().filter(func(c: Node) -> bool:
+		return c is LookPicker and not c.is_queued_for_deletion())
+	return found[0]
+
+
+func _key(code: Key) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = code
+		event.physical_keycode = code
+		event.pressed = down
+		get_viewport().push_input(event)
 
 
 func _battle() -> Node3D:

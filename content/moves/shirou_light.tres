@@ -15,7 +15,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"shirou_light"
-display_name = "Trace, Again"
+display_name = "Kanshou and Bakuya"
 description = "3 hits; each copy breaks, the last blow is the hardest."
 kind = 1
 skill_point_change = -1

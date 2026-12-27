@@ -8,6 +8,7 @@
 #   anything else                                                                    both pools, 2000 MB; alone in the folder
 # HEAVY_POOL=wsl|win|both, HEAVY_MB=<n> override the guess; HEAVY_ALONE=0 for read-only commands; HEAVY_WAIT=<seconds>. Waits up to 9 minutes; exit 75 = still busy, try later.
 # `heavy.sh --who` lists what runs, `heavy.sh --plan <command...>` says what it would need and starts nothing.
+# A film that runs too long is stopped (exit 124): a still after 6 minutes, any other film after 20. HEAVY_MAX=<seconds> changes it.
 # Films: one at a time per project copy; with CAPTURE_MIRROR_DIR=<own folder> they run beside other sessions' films.
 # Waiting is first come, first served per folder; export HEAVY_SINCE=$(date +%s) once so retries keep their place.
 # Replace this file with mv, never edit it in place.
@@ -21,8 +22,8 @@ here="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 line="$*"; pool=both; mb=2000; linux_mb=""; alone=1; full=0; film=0
 case "$line" in
   *verify.sh*) pool=win; mb=7000; full=1 ;;
-  *test.sh*test_battle_scene*) pool=win; mb=6000 ;;
-  *test.sh*test_content_registry*) pool=win; mb=7000 ;;   # loads every hero and effect at once
+  *test.sh*test_battle_scene*) pool=win; mb=2100 ;;
+  *test.sh*test_content_registry*) pool=win; mb=2000 ;;   # loads every hero and effect once
   *test.sh*res://*) pool=win; mb=2500 ;;
   *test.sh*) pool=win; mb=7000; full=1 ;;
   *face_sheet*) pool=wsl; mb=4200; alone=0 ;;   # only reads the project: may run beside a test run or import of the same folder
@@ -33,6 +34,10 @@ esac
 case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; alone=1; film=0; [ $mb -lt 2700 ] || { linux_mb=$mb; mb=2700; }; } ;; esac
 # With the Linux Godot (every worktree of tools/worktree.sh uses it) tests, checks and imports use WSL memory. Blender stays a Windows program.
 case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) ;; *) [ $pool = wsl ] || { pool=wsl; mb=${linux_mb:-$mb}; linux_mb=""; } ;; esac ;; esac
+# A picture that never came held the line for 45 minutes on 26 Dec 2026. The time counts from the start, not the wait.
+max=0; [ $film = 1 ] && max=1200
+case "$line" in *screenshot.sh*) [ $film = 1 ] && max=360 ;; esac
+max=${HEAVY_MAX:-$max}
 [ -n "${HEAVY_POOL:-}" ] && pool=$HEAVY_POOL
 [ -n "${HEAVY_MB:-}" ] && { mb=$HEAVY_MB; linux_mb=""; }
 # HEAVY_ALONE=0: for a command that only READS the project (one test file, a check script): it may run beside
@@ -43,8 +48,8 @@ case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) ;; *)
 FULL_MB=4200   # a film: 2.7 GB of its own plus 1.4 GB shared, measured 4204 MB on 25 Dec 2026
 HOST_MB=500     # Windows must have this much free when a Linux job starts (WSL lives in Windows memory)
 CHECK_MB=1500  # a --headless check or test file, measured 1.3 GB
-BATTLE_TEST_MB=6000   # tests/integration/test_battle_scene.gd alone, measured up to 5883 MB on 25 Dec 2026
-REGISTRY_TEST_MB=7000   # tests/integration/test_content_registry.gd alone, measured up to 6860 MB on 25 Dec 2026
+BATTLE_TEST_MB=2100   # tests/integration/test_battle_scene.gd alone, measured 1845 MB on 26 Dec 2026
+REGISTRY_TEST_MB=2000   # tests/integration/test_content_registry.gd alone, measured 1761 MB on 26 Dec 2026
 wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_MB -v all=$REGISTRY_TEST_MB -v small=$CHECK_MB '$2 ~ /^Godot_v4/ && /linux/ {g=(/test_battle_scene/ ? big : /test_content_registry/ ? all : / --headless/ ? small : full)-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
 films_running() { ps -eo comm,args | awk '$1 ~ /^Godot_v4/ && /linux/ && !/ --headless/ {n++} END {print n+0}'; }
 wsl_free() { echo $(( $(free -m | awk '/^Mem:/{print $7}') - $(wsl_growing) )); }   # may go below zero
@@ -125,16 +130,20 @@ while :; do
       if [ $full = 1 ] && ! running | grep -q GdUnitCmdTool; then :; else why="Windows has $f MB free, this needs $mb + 1000"; fi
     fi
   fi
+  # Waiting for Windows memory: free Linux memory does not help this job, so it holds no younger Linux job up.
+  case "$why" in Windows*) rm -f "$note" ;; esac
   if [ -z "$why" ]; then
     rm -f "$note"
     # oom_score_adj: if Linux ever runs out of memory, it stops this job first and never a Claude session
-    ( echo 900 > /proc/self/oom_score_adj 2>/dev/null; exec "$@" ) 8>&- 9>&- &
+    ( echo 900 > /proc/self/oom_score_adj 2>/dev/null; if [ "$max" -gt 0 ]; then exec timeout -k 15 "$max" "$@"; fi; exec "$@" ) 8>&- 9>&- &
     pid=$!
     trap 'kill $pid 2>/dev/null' INT TERM
     # nobody else starts for a minute, or until this one ends: it has to reach its full size first
     for _ in $(seq 60); do kill -0 $pid 2>/dev/null || break; sleep 1; done
     exec 9>&-
-    wait $pid; exit $?
+    wait $pid; code=$?
+    [ "$max" -gt 0 ] && [ $code = 124 ] && echo "STOPPED: this film ran over $max seconds. Read its log for errors before trying again." >&2
+    exit $code
   fi
   exec 9>&-
   [ "$(left)" -eq 0 ] && { echo "BUSY: $why. Do light work and try again."; exit 75; }

@@ -26,6 +26,9 @@ move_anims = {
 &"shirou_basic": [&"custom/Shirou_Basic_TraceOn"],
 &"shirou_light": [&"custom/Shirou_Light_TraceAgain"],
 &"shirou_heavy": [&"custom/Shirou_Heavy_UnbendingStrike"],
+&"shirou_reinforced_basic": [&"custom/Shirou_Basic_TraceOn"],
+&"shirou_trace_on": [&"custom/Shirou_Basic_TraceOn"],
+&"shirou_rho_aias": [&"custom/Shirou_Basic_TraceOn"],
 &"shirou_ultimate": [&"custom/Shirou_Ultimate_UnlimitedBladeWorks"]
 }
 toon_preset = ExtResource("style_toon")
@@ -39,12 +42,14 @@ moments = {
 traced_pair = ExtResource("blades")
 timelines = {
 &"shirou_basic": ExtResource("tl_basic"),
+&"shirou_reinforced_basic": ExtResource("tl_basic"),
 &"shirou_light": ExtResource("tl_light"),
 &"shirou_heavy": ExtResource("tl_heavy"),
 &"shirou_ultimate": ExtResource("tl_ultimate")
 }
 move_hit_sounds = {
 &"shirou_basic": &"hit_heavy",
+&"shirou_reinforced_basic": &"hit_heavy",
 &"shirou_light": &"hit_heavy",
 &"shirou_heavy": &"hit_heavy",
 &"shirou_ultimate": &"ultimate_blast"

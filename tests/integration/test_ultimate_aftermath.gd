@@ -64,6 +64,8 @@ func _kill_and_break(hero: StringName, mode: StringName) -> void:
 	breaks.max_hp = FAR_FROM_DEAD
 	breaks.hp = FAR_FROM_DEAD
 	breaks.layers = 1
+	var caster: Combatant = battle.sim.party.filter(func(u: Combatant) -> bool: return u.data.get("id") == hero)[0]
+	breaks.weaknesses = EffectContext.elements_of(caster, battle.sim.ultimate_of(caster)).duplicate()  # only a weakness takes a layer
 	var probes := {
 		"dies hit": _hp_changed(battle, dies.key),
 		"breaks hit": _hp_changed(battle, breaks.key),

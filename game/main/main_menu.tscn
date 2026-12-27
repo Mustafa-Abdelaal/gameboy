@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://didq8d5xftwva"]
 
 [ext_resource type="Script" uid="uid://bec5j8d06icxa" path="res://game/main/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://game/ui/key_hints.gd" id="2_hints"]
+
+[sub_resource type="StyleBoxEmpty" id="caption_indent"]
+content_margin_left = 27.0
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -82,7 +86,13 @@ custom_minimum_size = Vector2(380, 58)
 layout_mode = 2
 theme_type_variation = &"MenuEntry"
 alignment = 0
-text = "Start (endless)"
+text = "Battle"
+
+[node name="BattleHint" type="Label" parent="Margin/Row/Left/Menu"]
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_styles/normal = SubResource("caption_indent")
+text = "Golden battle or endless waves"
 
 [node name="RunButton" type="Button" parent="Margin/Row/Left/Menu"]
 unique_name_in_owner = true
@@ -92,6 +102,12 @@ theme_type_variation = &"MenuEntry"
 alignment = 0
 text = "Run"
 
+[node name="RunHint" type="Label" parent="Margin/Row/Left/Menu"]
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_styles/normal = SubResource("caption_indent")
+text = "Map and shop"
+
 [node name="GalleryButton" type="Button" parent="Margin/Row/Left/Menu"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(380, 58)
@@ -99,14 +115,6 @@ layout_mode = 2
 theme_type_variation = &"MenuEntry"
 alignment = 0
 text = "Collection"
-
-[node name="AnimationsButton" type="Button" parent="Margin/Row/Left/Menu"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(380, 58)
-layout_mode = 2
-theme_type_variation = &"MenuEntry"
-alignment = 0
-text = "Animations"
 
 [node name="OptionsButton" type="Button" parent="Margin/Row/Left/Menu"]
 unique_name_in_owner = true
@@ -124,19 +132,37 @@ theme_type_variation = &"MenuEntry"
 alignment = 0
 text = "Quit"
 
-[node name="Version" type="Label" parent="."]
+[node name="DeveloperHeading" type="Label" parent="Margin/Row/Left/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_styles/normal = SubResource("caption_indent")
+text = "Developer"
+
+[node name="AnimationsButton" type="Button" parent="Margin/Row/Left/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 58)
+layout_mode = 2
+theme_type_variation = &"MenuEntry"
+alignment = 0
+text = "Animations"
+
+[node name="Hints" type="Label" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -420.0
-offset_top = -40.0
+offset_left = -620.0
+offset_top = -44.0
 offset_right = -24.0
 offset_bottom = -12.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_type_variation = &"CaptionLabel"
-text = "Arrows or stick: move   Enter: select   Esc: back"
 horizontal_alignment = 2
+script = ExtResource("2_hints")
+keyboard_text = "Arrows: move   Enter or click: select"
+gamepad_text = "D-pad or stick: move   A: select"
