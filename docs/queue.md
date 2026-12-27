@@ -30,11 +30,11 @@ they name starts again.
 |---|---|---|---|---|
 | A11 Welt's basic, light, heavy: as fluid as Star Rail, and write down how | FOR OWNER | joined | Opus | Run 1 of 2 done. Films on the morning page, how-to in `docs/animation/fluidity.md` |
 | A12 Madara's light: the cinematic fire | FOR OWNER | joined | Opus | Both runs done. Films and a comparison with the anime on the morning page |
-| A13 Archer's basic, light, heavy: as fluid as Star Rail | RUNNING | helper-4 | Opus | Run 1 joined. Run 2 of 2 running: thinner and shorter X, closer first shot, a cut back to the waiting view |
+| A13 Archer's basic, light, heavy: as fluid as Star Rail | RUNNING | helper-4 | Opus | Run 2 of 2 done, in its last tests |
 | A14 Madara's heavy: Susanoo's look, and hits with weight | RUNNING | check | Opus | Run 1 of 2 |
 | A15 Madara: fluid body movement in every move | READY | check | Opus | A11 and A14 |
 | A16 Alice: fluid body movement in every move | READY | any | Opus | A11 |
-| A1 Archer's ultimate, with the right swords | READY | helper-3 | Opus | A13. Merge main into the folder first |
+| A1 Archer's ultimate, with the right swords | RUNNING | helper-3 | Opus | Run 1 of 2: the swords first, then the shots |
 | A2 Madara's ultimate (two meteors) | READY, CHECK FIRST | check | Opus | A15 |
 | A3 Welt's ultimate: what still differs | READY | any | Opus | A11 |
 | A4 Flame Reaver's effects (second phase, real effects and sounds) | READY | helper-6 | Opus | Main is merged in (27 December, the sound lists clashed and were combined). First run an import, then the content check: it couldn't run yet |
@@ -69,12 +69,12 @@ they name starts again.
 | L14 Menu polish: build the rest of the plan | RUNNING | helper-2 | Opus | Slice 2 (team select) joined. Slice 3 (pop-ups, options, pause) running; it first fixes the hidden faces in the hero tiles. Slices 4 to 7 wait, one helper each |
 | L1 Battle display 7: elements and classes on screen | FOR OWNER | joined | Sonnet | Stills on the morning page. The toughness preview moved to L2 |
 | L2 Battle display 8: motion and sounds | FOR OWNER | joined | Sonnet | Listen to the new sounds while playing. Film pictures on the morning page |
-| L3 Battle display 9: small windows | RUNNING | helper-1 | Sonnet | Built, in its last tests |
+| L3 Battle display 9: small windows | FOR OWNER | joined | Sonnet | Pictures on the morning page |
 | L4 One sound, subtitle and face list per hero | READY, CHECK FIRST | any | Sonnet | Nothing else writing those lists |
 | L5 Loose ends in the screens | READY, CHECK FIRST | any | Sonnet | |
 | L6 Kenshiro reference pictures and notes (no kit ideas) | READY | any | Sonnet | |
 | L7 Jotaro: references, voices, sounds | READY | any | Sonnet | |
-| L8 Jotaro: the stand shows only during his moves | READY | any | Sonnet | |
+| L8 Jotaro: the stand shows only during his moves | RUNNING | helper-1 | Sonnet | |
 | L9 Jotaro: kit data | READY | any | Sonnet | |
 | L10 Mash: her sounds and camera play with no target | READY, CHECK FIRST | any | Sonnet | |
 | L11 Shirou: references | READY, CHECK FIRST | any | Sonnet | |
