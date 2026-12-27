@@ -19,7 +19,8 @@ Never commit assets ripped from other games.
 | `assets/audio/music/battle_fight_looped.ogg` | Battle music loop | https://opengameart.org/content/fast-fight-battle-music-looped | looneybits | CC0 | 2026-12-12 |
 | `assets/audio/music/menu_grasslands.ogg` | Menu music loop (track "Grasslands" of the JRPG Music Pack 1 Exploration) | https://opengameart.org/content/jrpg-pack-1-exploration | Juhani Junkala (uploaded by pebonius) | CC0 | 2026-12-12 |
 | `assets/audio/sfx/swoosh/*.wav` | Swing and slash whooshes | own synthesis, `tools/make_swoosh_sounds.py` | us | own work | 2026-12-12 |
-| `assets/audio/sfx/flame_reaver/*.wav` | Flame Reaver: casts, hits, hurt and death | own synthesis, `tools/make_boss_sounds.py` | us | own work | 2026-12-19 |
+| `assets/audio/sfx/flame_reaver/cast_sweep.wav`, `hit_fall.wav` | A fire sweep and a heavy fire hit (Madara's light move) | own synthesis, `tools/make_boss_sounds.py` | us | own work | 2026-12-19 |
+| `assets/audio/sfx/flame_reaver/Ev_sfx_*.wav` and `assets/audio/flame_reaver/voice/Ev_vo_*.wav` | Flame Reaver's own sound effects (casts, hits, swoop, appear, death) and Japanese voice | Honkai: Star Rail game files (owner's own install), by event name with `tools/hsr_audio/resolve_event.py` and vgmstream; turned to mono and levelled | HoYoverse | game asset, personal project | 2026-12-27 |
 | `assets/audio/sfx/aml_minion0*/*.wav` | The two Voidrangers: casts, hits, appear and death | own synthesis, `tools/make_minion_sounds.py` | us | own work | 2026-12-20 |
 
 | `pipeline/mouth_source/raiden_face.glb` | Raiden Shogun's face only: the source of the mouth shapes copied onto Saber, Welt, Phainon, Mydei, Archer and Gilgamesh (`tools/pipeline/mouth_shapes.sh`) | Genshin Impact asset rip supplied by the owner (`inbox/Raiden Shogun`) | HoYoverse | game asset, personal project | 2026-12-25 |

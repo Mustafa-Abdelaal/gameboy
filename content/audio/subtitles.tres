@@ -1313,7 +1313,163 @@ lines = {
 "madara_die": "So this is as far as it goes."
 }
 
+[sub_resource type="Resource" id="fr0"]
+script = ExtResource("2_ent")
+key = &"fr_vo_basic"
+speaker = "Flame Reaver"
+color = Color(0.72, 0.56, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_skill01_w4_fireprowler_00_01
+"Ev_vo_monster_skill01_w4_fireprowler_00_01": "",
+; wordless: Ev_vo_monster_skill01_w4_fireprowler_00_02
+"Ev_vo_monster_skill01_w4_fireprowler_00_02": "",
+; wordless: Ev_vo_monster_skill01_w4_fireprowler_00_03
+"Ev_vo_monster_skill01_w4_fireprowler_00_03": "",
+; wordless: Ev_vo_monster_skill01_w4_fireprowler_00_04
+"Ev_vo_monster_skill01_w4_fireprowler_00_04": "",
+; wordless: Ev_vo_monster_skill01_w4_fireprowler_00_05
+"Ev_vo_monster_skill01_w4_fireprowler_00_05": "",
+; wordless: Ev_vo_monster_skill01_w4_fireprowler_00_06
+"Ev_vo_monster_skill01_w4_fireprowler_00_06": ""
+}
+
+[sub_resource type="Resource" id="fr1"]
+script = ExtResource("2_ent")
+key = &"fr_vo_light"
+speaker = "Flame Reaver"
+color = Color(0.72, 0.56, 1, 1)
+lines = {
+; Japanese, transcribed: Ev_vo_monster_skill02_w4_fireprowler_00_01
+"Ev_vo_monster_skill02_w4_fireprowler_00_01": "Petty creature!",
+; Japanese, NOT SURE (large Whisper on a shout): Ev_vo_monster_skill02_w4_fireprowler_00_02
+"Ev_vo_monster_skill02_w4_fireprowler_00_02": "It ends!"
+}
+
+[sub_resource type="Resource" id="fr2"]
+script = ExtResource("2_ent")
+key = &"fr_vo_heavy"
+speaker = "Flame Reaver"
+color = Color(0.72, 0.56, 1, 1)
+lines = {
+; Japanese, transcribed: Ev_vo_monster_skill05_w4_fireprowler_00_01
+"Ev_vo_monster_skill05_w4_fireprowler_00_01": "Rebel! Break the chains!",
+; Japanese, NOT SURE (large Whisper on a shout): Ev_vo_monster_skill05_w4_fireprowler_00_02
+"Ev_vo_monster_skill05_w4_fireprowler_00_02": "Vengeance! Shatter the heart!",
+; Japanese, transcribed: Ev_vo_monster_skill06_w4_fireprowler_00_01
+"Ev_vo_monster_skill06_w4_fireprowler_00_01": "The soul's return.",
+; Japanese, NOT SURE (large Whisper on a shout): Ev_vo_monster_skill07_w4_fireprowler_00_01
+"Ev_vo_monster_skill07_w4_fireprowler_00_01": "Swallow the sun!",
+; Japanese, NOT SURE (large Whisper on a shout): Ev_vo_monster_skill07_w4_fireprowler_00_02
+"Ev_vo_monster_skill07_w4_fireprowler_00_02": "In darkness like blood... I will swallow them."
+}
+
+[sub_resource type="Resource" id="fr3"]
+script = ExtResource("2_ent")
+key = &"fr_vo_special"
+speaker = "Flame Reaver"
+color = Color(0.72, 0.56, 1, 1)
+lines = {
+; Japanese, NOT SURE (large Whisper on a shout): Ev_vo_monster_skill03_w4_fireprowler_00_01
+"Ev_vo_monster_skill03_w4_fireprowler_00_01": "A world like the setting sun.",
+; Japanese, transcribed: Ev_vo_monster_skill03_w4_fireprowler_00_02
+"Ev_vo_monster_skill03_w4_fireprowler_00_02": "Death is every mortal's fate."
+}
+
+[sub_resource type="Resource" id="fr4"]
+script = ExtResource("2_ent")
+key = &"fr_vo_ult"
+speaker = "Flame Reaver"
+color = Color(0.72, 0.56, 1, 1)
+lines = {
+; Japanese, transcribed: Ev_vo_monster_skill04_w4_fireprowler_00_01
+"Ev_vo_monster_skill04_w4_fireprowler_00_01": "Eternal torment.",
+; Japanese, transcribed: Ev_vo_monster_skill04_w4_fireprowler_00_02
+"Ev_vo_monster_skill04_w4_fireprowler_00_02": "Unchanging, undying."
+}
+
+[sub_resource type="Resource" id="fr5"]
+script = ExtResource("2_ent")
+key = &"fr_vo_entrance"
+speaker = "Flame Reaver"
+color = Color(0.72, 0.56, 1, 1)
+lines = {
+; Japanese, transcribed: Ev_vo_monster_skill08_w4_fireprowler_00_01
+"Ev_vo_monster_skill08_w4_fireprowler_00_01": "Burn the yoke!",
+; Japanese, NOT SURE (large Whisper on a shout): Ev_vo_monster_skill08_w4_fireprowler_00_02
+"Ev_vo_monster_skill08_w4_fireprowler_00_02": "Fury, into the great fire!",
+; Japanese, transcribed: Ev_vo_monster_skill08_w4_fireprowler_00_03
+"Ev_vo_monster_skill08_w4_fireprowler_00_03": "Burn the yoke!",
+; Japanese, NOT SURE (large Whisper on a shout): Ev_vo_monster_skill08_w4_fireprowler_00_04
+"Ev_vo_monster_skill08_w4_fireprowler_00_04": "Fury, into the great fire!"
+}
+
+[sub_resource type="Resource" id="fr6"]
+script = ExtResource("2_ent")
+key = &"fr_vo_phase"
+speaker = "Flame Reaver"
+color = Color(0.72, 0.56, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_changephase_w4_fireprowler_00_01
+"Ev_vo_monster_changephase_w4_fireprowler_00_01": ""
+}
+
+[sub_resource type="Resource" id="fr7"]
+script = ExtResource("2_ent")
+key = &"fr_vo_break"
+speaker = "Flame Reaver"
+color = Color(0.72, 0.56, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_break_w4_fireprowler_00_01
+"Ev_vo_monster_break_w4_fireprowler_00_01": ""
+}
+
+[sub_resource type="Resource" id="fr8"]
+script = ExtResource("2_ent")
+key = &"fr_vo_die"
+speaker = "Flame Reaver"
+color = Color(0.72, 0.56, 1, 1)
+lines = {
+; Japanese, transcribed: Ev_vo_monster_die_w4_fireprowler_00_01
+"Ev_vo_monster_die_w4_fireprowler_00_01": "Still... in chains.",
+; wordless: Ev_vo_monster_die_w4_fireprowler_00_02
+"Ev_vo_monster_die_w4_fireprowler_00_02": "",
+; wordless: Ev_vo_monster_die_w4_fireprowler_00_03
+"Ev_vo_monster_die_w4_fireprowler_00_03": ""
+}
+
+[sub_resource type="Resource" id="fr9"]
+script = ExtResource("2_ent")
+key = &"fr_vo_hurt"
+speaker = "Flame Reaver"
+color = Color(0.72, 0.56, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_hit_light_w4_fireprowler_00_01
+"Ev_vo_monster_hit_light_w4_fireprowler_00_01": "",
+; wordless: Ev_vo_monster_hit_light_w4_fireprowler_00_02
+"Ev_vo_monster_hit_light_w4_fireprowler_00_02": "",
+; Japanese, transcribed: Ev_vo_monster_hit_light_w4_fireprowler_00_03
+"Ev_vo_monster_hit_light_w4_fireprowler_00_03": "So this is pain.",
+; wordless: Ev_vo_monster_hit_light_w4_fireprowler_00_04
+"Ev_vo_monster_hit_light_w4_fireprowler_00_04": ""
+}
+
+[sub_resource type="Resource" id="fr10"]
+script = ExtResource("2_ent")
+key = &"fr_vo_hurt_heavy"
+speaker = "Flame Reaver"
+color = Color(0.72, 0.56, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_hit_heavy_w4_fireprowler_00_01
+"Ev_vo_monster_hit_heavy_w4_fireprowler_00_01": "",
+; wordless: Ev_vo_monster_hit_heavy_w4_fireprowler_00_02
+"Ev_vo_monster_hit_heavy_w4_fireprowler_00_02": "",
+; wordless: Ev_vo_monster_hit_heavy_w4_fireprowler_00_03
+"Ev_vo_monster_hit_heavy_w4_fireprowler_00_03": "",
+; Japanese, transcribed: Ev_vo_monster_hit_heavy_w4_fireprowler_00_04
+"Ev_vo_monster_hit_heavy_w4_fireprowler_00_04": "So this is suffering."
+}
+
 [resource]
 script = ExtResource("1_map")
 id = &"subtitles"
-entries = Array[ExtResource("2_ent")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die"), SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_taunt"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("vo_phainon_vo_basic"), SubResource("vo_phainon_vo_light"), SubResource("vo_phainon_vo_heavy"), SubResource("vo_phainon_vo_ult"), SubResource("vo_phainon_vo_hurt"), SubResource("vo_phainon_vo_hurt_heavy"), SubResource("vo_phainon_vo_die"), SubResource("vo_gilgamesh_vo_basic"), SubResource("vo_gilgamesh_vo_light"), SubResource("vo_gilgamesh_vo_heavy"), SubResource("vo_gilgamesh_vo_ult"), SubResource("vo_gilgamesh_vo_hurt"), SubResource("vo_gilgamesh_vo_hurt_heavy"), SubResource("vo_gilgamesh_vo_die"), SubResource("vo_welt_die"), SubResource("vo_gintoki_vo_basic"), SubResource("vo_gintoki_vo_light"), SubResource("vo_gintoki_vo_heavy"), SubResource("vo_gintoki_vo_ult_sigh"), SubResource("vo_gintoki_vo_ult_fine"), SubResource("vo_gintoki_vo_ult_end"), SubResource("vo_gintoki_vo_hurt"), SubResource("vo_gintoki_vo_hurt_heavy"), SubResource("vo_gintoki_vo_die"), SubResource("moment_welt_battle_start"), SubResource("moment_welt_turn_start"), SubResource("moment_welt_ultimate_ready"), SubResource("moment_welt_weakness_break"), SubResource("moment_welt_revived"), SubResource("moment_welt_healed"), SubResource("moment_welt_battle_won"), SubResource("moment_mydei_battle_start"), SubResource("moment_mydei_turn_start"), SubResource("moment_mydei_ultimate_ready"), SubResource("moment_mydei_weakness_break"), SubResource("moment_mydei_revived"), SubResource("moment_mydei_healed"), SubResource("moment_mydei_battle_won"), SubResource("moment_phainon_battle_start"), SubResource("moment_phainon_turn_start"), SubResource("moment_phainon_ultimate_ready"), SubResource("moment_phainon_weakness_break"), SubResource("moment_phainon_revived"), SubResource("moment_phainon_healed"), SubResource("moment_phainon_battle_won"), SubResource("moment_saber_battle_start"), SubResource("moment_saber_turn_start"), SubResource("moment_saber_ultimate_ready"), SubResource("moment_saber_weakness_break"), SubResource("moment_saber_revived"), SubResource("moment_saber_healed"), SubResource("moment_saber_battle_won"), SubResource("moment_archer_battle_start"), SubResource("moment_archer_turn_start"), SubResource("moment_archer_weakness_break"), SubResource("moment_archer_revived"), SubResource("moment_archer_healed"), SubResource("moment_archer_battle_won"), SubResource("moment_gilgamesh_battle_start"), SubResource("moment_gilgamesh_turn_start"), SubResource("moment_gilgamesh_ultimate_ready"), SubResource("moment_gilgamesh_weakness_break"), SubResource("moment_gilgamesh_revived"), SubResource("moment_gilgamesh_healed"), SubResource("moment_gilgamesh_battle_won"), SubResource("moment_alice_battle_start"), SubResource("moment_alice_turn_start"), SubResource("moment_alice_ultimate_ready"), SubResource("moment_alice_weakness_break"), SubResource("moment_alice_healed"), SubResource("moment_alice_battle_won"), SubResource("moment_gintoki_battle_start"), SubResource("moment_gintoki_turn_start"), SubResource("moment_gintoki_ultimate_ready"), SubResource("moment_gintoki_healed"), SubResource("moment_gintoki_battle_won"), SubResource("moment_mash_battle_start"), SubResource("moment_mash_turn_start"), SubResource("moment_mash_ultimate_ready"), SubResource("moment_mash_healed"), SubResource("moment_mash_battle_won"), SubResource("vo_madara_vo_basic"), SubResource("vo_madara_vo_light"), SubResource("vo_madara_vo_heavy"), SubResource("vo_madara_vo_ult_fall"), SubResource("vo_madara_vo_ult_second"), SubResource("vo_madara_vo_hurt"), SubResource("vo_madara_vo_hurt_heavy"), SubResource("vo_madara_vo_die")])
+entries = Array[ExtResource("2_ent")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die"), SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_taunt"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("vo_phainon_vo_basic"), SubResource("vo_phainon_vo_light"), SubResource("vo_phainon_vo_heavy"), SubResource("vo_phainon_vo_ult"), SubResource("vo_phainon_vo_hurt"), SubResource("vo_phainon_vo_hurt_heavy"), SubResource("vo_phainon_vo_die"), SubResource("vo_gilgamesh_vo_basic"), SubResource("vo_gilgamesh_vo_light"), SubResource("vo_gilgamesh_vo_heavy"), SubResource("vo_gilgamesh_vo_ult"), SubResource("vo_gilgamesh_vo_hurt"), SubResource("vo_gilgamesh_vo_hurt_heavy"), SubResource("vo_gilgamesh_vo_die"), SubResource("vo_welt_die"), SubResource("vo_gintoki_vo_basic"), SubResource("vo_gintoki_vo_light"), SubResource("vo_gintoki_vo_heavy"), SubResource("vo_gintoki_vo_ult_sigh"), SubResource("vo_gintoki_vo_ult_fine"), SubResource("vo_gintoki_vo_ult_end"), SubResource("vo_gintoki_vo_hurt"), SubResource("vo_gintoki_vo_hurt_heavy"), SubResource("vo_gintoki_vo_die"), SubResource("moment_welt_battle_start"), SubResource("moment_welt_turn_start"), SubResource("moment_welt_ultimate_ready"), SubResource("moment_welt_weakness_break"), SubResource("moment_welt_revived"), SubResource("moment_welt_healed"), SubResource("moment_welt_battle_won"), SubResource("moment_mydei_battle_start"), SubResource("moment_mydei_turn_start"), SubResource("moment_mydei_ultimate_ready"), SubResource("moment_mydei_weakness_break"), SubResource("moment_mydei_revived"), SubResource("moment_mydei_healed"), SubResource("moment_mydei_battle_won"), SubResource("moment_phainon_battle_start"), SubResource("moment_phainon_turn_start"), SubResource("moment_phainon_ultimate_ready"), SubResource("moment_phainon_weakness_break"), SubResource("moment_phainon_revived"), SubResource("moment_phainon_healed"), SubResource("moment_phainon_battle_won"), SubResource("moment_saber_battle_start"), SubResource("moment_saber_turn_start"), SubResource("moment_saber_ultimate_ready"), SubResource("moment_saber_weakness_break"), SubResource("moment_saber_revived"), SubResource("moment_saber_healed"), SubResource("moment_saber_battle_won"), SubResource("moment_archer_battle_start"), SubResource("moment_archer_turn_start"), SubResource("moment_archer_weakness_break"), SubResource("moment_archer_revived"), SubResource("moment_archer_healed"), SubResource("moment_archer_battle_won"), SubResource("moment_gilgamesh_battle_start"), SubResource("moment_gilgamesh_turn_start"), SubResource("moment_gilgamesh_ultimate_ready"), SubResource("moment_gilgamesh_weakness_break"), SubResource("moment_gilgamesh_revived"), SubResource("moment_gilgamesh_healed"), SubResource("moment_gilgamesh_battle_won"), SubResource("moment_alice_battle_start"), SubResource("moment_alice_turn_start"), SubResource("moment_alice_ultimate_ready"), SubResource("moment_alice_weakness_break"), SubResource("moment_alice_healed"), SubResource("moment_alice_battle_won"), SubResource("moment_gintoki_battle_start"), SubResource("moment_gintoki_turn_start"), SubResource("moment_gintoki_ultimate_ready"), SubResource("moment_gintoki_healed"), SubResource("moment_gintoki_battle_won"), SubResource("moment_mash_battle_start"), SubResource("moment_mash_turn_start"), SubResource("moment_mash_ultimate_ready"), SubResource("moment_mash_healed"), SubResource("moment_mash_battle_won"), SubResource("vo_madara_vo_basic"), SubResource("vo_madara_vo_light"), SubResource("vo_madara_vo_heavy"), SubResource("vo_madara_vo_ult_fall"), SubResource("vo_madara_vo_ult_second"), SubResource("vo_madara_vo_hurt"), SubResource("vo_madara_vo_hurt_heavy"), SubResource("vo_madara_vo_die"), SubResource("fr0"), SubResource("fr1"), SubResource("fr2"), SubResource("fr3"), SubResource("fr4"), SubResource("fr5"), SubResource("fr6"), SubResource("fr7"), SubResource("fr8"), SubResource("fr9"), SubResource("fr10")])

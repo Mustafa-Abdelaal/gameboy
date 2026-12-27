@@ -21,6 +21,7 @@
 script = ExtResource("mfx")
 scene = ExtResource("appear_scene")
 seconds = 1.5
+sound = &"fr_appear"
 
 [sub_resource type="Resource" id="death"]
 script = ExtResource("mfx")
@@ -89,7 +90,7 @@ clip_cameras = {
 }
 move_swing_sounds = {
 &"flame_reaver_basic": &"fr_cast_reap",
-&"flame_reaver_light": &"fr_cast_sweep",
+&"flame_reaver_light": &"fr_cast_wheel",
 &"flame_reaver_heavy": &"fr_cast_fall",
 &"flame_reaver_special": &"fr_cast_dirge",
 &"flame_reaver_ultimate": &"fr_cast_hour"
@@ -97,10 +98,22 @@ move_swing_sounds = {
 move_hit_sounds = {
 &"flame_reaver_basic": &"fr_hit_reap",
 &"flame_reaver_light": &"fr_hit_sweep",
-&"flame_reaver_heavy": &"fr_hit_fall",
+&"flame_reaver_heavy": &"fr_hit_slam",
 &"flame_reaver_special": &"fr_hit_dirge",
 &"flame_reaver_ultimate": &"fr_hit_hour"
 }
-hurt_sound = &"fr_hurt"
-hurt_heavy_sound = &"fr_hurt"
+move_voice_sounds = {
+&"flame_reaver_basic": &"fr_vo_basic",
+&"flame_reaver_light": &"fr_vo_light",
+&"flame_reaver_heavy": &"fr_vo_heavy",
+&"flame_reaver_special": &"fr_vo_special",
+&"flame_reaver_ultimate": &"fr_vo_ult"
+}
+moment_voice_sounds = {
+&"entrance": &"fr_vo_entrance",
+&"phase_change": &"fr_vo_phase",
+&"broken": &"fr_vo_break"
+}
+hurt_sound = &"fr_vo_hurt"
+hurt_heavy_sound = &"fr_vo_hurt_heavy"
 defeat_sound = &"fr_die"

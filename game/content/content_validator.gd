@@ -685,7 +685,7 @@ static func _check_moment_voices(resources: Array, problems: PackedStringArray) 
 			if table[moment] == null:  # a variant refusing its base's line
 				continue
 			var who := "%s: moment line %s" % [_label(res), moment]
-			if not VoiceRules.MOMENTS.has(StringName(moment)):
+			if not (VoiceRules.MOMENTS.has(StringName(moment)) or VoiceRules.FOE_MOMENTS.has(StringName(moment))):
 				problems.append("%s: unknown moment" % who)
 			var key := StringName(table[moment])
 			var entry := audio.entry(key) if audio != null else null
@@ -695,7 +695,7 @@ static func _check_moment_voices(resources: Array, problems: PackedStringArray) 
 			for path: String in [entry.path] + Array(entry.variants):
 				if not ResourceLoader.exists(path):
 					problems.append("%s: file %s does not exist" % [who, path])
-				if subtitles == null or subtitles.line(key, path).is_empty():
+				if subtitles == null or (subtitles.line(key, path).is_empty() and not VoiceRules.FOE_MOMENTS.has(StringName(moment))):  # a boss may only roar
 					problems.append("%s: no subtitle for %s" % [who, path.get_file()])
 
 

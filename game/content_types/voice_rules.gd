@@ -7,6 +7,8 @@ extends Resource
 const MOMENTS: Array[StringName] = [
 	&"battle_start", &"turn_start", &"ultimate_ready", &"weakness_break", &"healed", &"revived", &"battle_won",
 ]
+## The moments an enemy speaks at. They play at once, without a rule here: who wins is the sound's priority.
+const FOE_MOMENTS: Array[StringName] = [&"entrance", &"phase_change", &"broken"]
 
 @export var id: StringName
 @export var moments: Array[VoiceMomentRule] = []

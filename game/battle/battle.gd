@@ -1171,6 +1171,15 @@ func _enter(unit: Combatant) -> void:
 	if unit.skin != null and unit.skin.appear_fx != null:
 		views[unit.key].play_moment_fx(unit.skin.appear_fx)
 		_sfx(unit.skin.appear_fx.sound)
+	_foe_line(unit, &"entrance")
+
+
+## An enemy's own spoken line at one of VoiceRules.FOE_MOMENTS. Heroes speak through VoiceDirector instead.
+func _foe_line(unit: Combatant, moment: StringName) -> void:
+	if unit == null or unit.is_party() or unit.skin == null:
+		return
+	var table := unit.skin.moment_voice_sounds
+	_sfx(StringName(table.get(moment, table.get(String(moment), &""))))
 
 
 func _reveal_hud() -> void:
@@ -1827,6 +1836,7 @@ func _present(ev: BattleEvent) -> void:
 				_clock.punch(config.break_slow_scale, config.break_slow_time)
 			_show_layers(ev.target, 0, ev.target.layers_max, true)
 			_weakness_break(ev.target, ev.source)
+			_foe_line(ev.target, &"broken")
 			if ev.source != null and ev.source.is_party():
 				_voices.offer(&"weakness_break", ev.source)
 			if views.has(ev.target.key):
@@ -2024,6 +2034,7 @@ func _present_phase(ev: BattleEvent) -> void:
 		if t.a > 0.0:
 			tint = Color(t, 1.0)
 	_sfx(config.vfx.phase_sound)
+	_foe_line(ev.source, &"phase_change")
 	if config.boss_phase_music_key != &"":
 		_hub.set_music_override(config.boss_phase_music_key)
 	if not view.play_moment(&"phase_change"):
@@ -2081,6 +2092,7 @@ func _present_break(ev: BattleEvent) -> void:
 	_boss_hud.hide_telegraph()
 	hud.set_target_mark("")
 	_weakness_break(ev.source, _cur_source)
+	_foe_line(ev.source, &"broken")
 	await _wait(vfx.break_time)
 
 
