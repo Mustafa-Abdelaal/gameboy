@@ -47,7 +47,7 @@ No run, shop or new-system work until the golden stage is done. The golden battl
 - 2026-12-20: Welt's basic and light are ranged casts with our own effects (`docs/plans/welt-polish.md` slice 1).
 - 2026-12-20: Welt's effect pictures and shapes (111 PNG, 46 OBJ) are imported into `assets/effects/welt/`, ready for our own effects; nothing uses the new ones yet.
 - 2026-12-19 Battle freezes gone on the graphics card (G43): worst frame 43 ms, was 195 ms.
-- 2026-12-19: shader warm-up at battle load (G43, stalls not re-measured) and the timed effect player `fx_schedule` (G47-7). The assistant declined to rebuild Star Rail's effects (G47-2, G47-4 onward) and offered original ones; owner to decide.
+- 2026-12-19: shader warm-up at battle load (G43, stalls not re-measured) and the timed effect player `fx_schedule` (G47-7).
 - 2026-12-19: boss holds his sword; floating deaths, F6 slow motion and sound levels fixed; Welt and Saber ultimate effect files exported (G47-1); speed measured (median 140 fps, only first-time stalls left, G43). Next: `/route golden` (G47-2, -4, -7, then the G43 stalls). Owner plays only when effects are done.
 - 2026-12-19: live face close-up (G28) and fixes: turn list on enemy turns, break text, close-up aim, Archer camera, victory panel. Left: gates 2-4 (owner), G43 (needs the owner), G40 (skipped).
 - 2026-12-19: Mydei's and Saber's effects and ultimates (G36, G37, no voice). Owner to play.
