@@ -10,6 +10,12 @@ var models_built := 0
 ## For tests: take the background-loading way even for a model already in memory.
 var load_in_background := false
 
+const FADE_SHADER := preload("res://game/ui/fade_down.gdshader")
+
+## Above 1 the hero stands closer, seen from about the knees up, melting away at the bottom, and slides in.
+## Set it before show_hero. The main menu uses it; 1 is the whole body.
+var closeness := 1.0
+
 var _config := TeamSelectConfig.get_config()
 var _hero: CharacterData
 var _skin: SkinData
@@ -164,6 +170,8 @@ func _show_standin(who: CharacterData) -> void:
 			_letter.add_child(CharacterIcon.make(who, _config.standin_side))
 	_standin.texture = picture
 	_standin.modulate.a = 1.0
+	if closeness > 1.0 and _skin != null and _skin.worn().model_scene != null:
+		_standin.modulate.a = 0.0  # the model slides in: a small picture first would only flash
 
 
 ## The highlight has rested: get the model, in the background when it is not in memory.
@@ -219,6 +227,8 @@ func _build() -> void:
 	_model = container
 	_stage = stage_node
 	models_built += 1
+	if closeness > 1.0:
+		_stand_closer(container, stage_node)
 	if is_inside_tree() and _config.model_fade_time > 0.0:
 		container.modulate.a = 0.0
 		var tween := container.create_tween().set_parallel()
@@ -230,6 +240,19 @@ func _build() -> void:
 		_letter.remove_child(child)
 		child.queue_free()
 	model_shown.emit(_hero)
+
+
+func _stand_closer(container: SubViewportContainer, stage_node: PreviewStage) -> void:
+	var style := UiStyle.get_style()
+	stage_node.look_closer(closeness)
+	var fade := ShaderMaterial.new()
+	fade.shader = FADE_SHADER
+	fade.set_shader_parameter("fade_from", style.hero_fade_from)
+	container.material = fade
+	container.offset_transform_enabled = true
+	container.offset_transform_position = Vector2(style.hero_slide, 0.0)
+	container.create_tween().set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT).tween_property(
+			container, "offset_transform_position", Vector2.ZERO, style.hero_slide_time)
 
 
 func _free_model() -> void:

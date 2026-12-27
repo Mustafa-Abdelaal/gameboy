@@ -263,9 +263,8 @@ class CardArt extends Control:
 			_glow_tween = create_tween().set_loops()
 			_glow_tween.tween_property(self, "glow", 1.0, _hud.ult_pulse_time * 0.5).set_trans(Tween.TRANS_SINE)  # tune-ok
 			_glow_tween.tween_property(self, "glow", 0.0, _hud.ult_pulse_time * 0.5).set_trans(Tween.TRANS_SINE)  # tune-ok
-			_shine_tween = create_tween().set_loops()
+			_shine_tween = create_tween()  # one sweep of light; the ring keeps pulsing
 			_shine_tween.tween_property(self, "shine", 1.0, _hud.ult_shine_time).from(0.0)
-			_shine_tween.tween_interval(maxf(_hud.ult_shine_every - _hud.ult_shine_time, 0.0))
 		queue_redraw()
 
 	func _draw() -> void:
