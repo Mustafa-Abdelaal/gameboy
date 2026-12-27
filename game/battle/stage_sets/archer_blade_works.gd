@@ -3,13 +3,22 @@ extends StageSet
 ## Archer's Unlimited Blade Works, after his Star Rail ultimate: a blue dome bursts from him and behind its edge stand
 ## storm clouds, dim gears and a field of near-black planted swords. All colours and sizes are in the scene
 ## (archer_unlimited_blade_works.tscn); this script plants the swords and shards and hands every part the dome.
-## States: `open` (0 to 1: the dome grows past the picture), `idle`, `close` (the dome draws back in).
+## States: `open` (0 to 1: the dome grows past the picture), `idle` and `field` (it all stands), `sky` (the same with the
+## floor far below, for the shot up among the clouds), `close` (the dome draws back in).
 
 ## 0 = nothing there yet, 1 = it all stands. The clips move it.
 @export_range(0.0, 1.0) var opened := 1.0:
 	set(value):
 		opened = value
 		_hand(&"opened", value)
+## How far the ground with its swords and shards lies below its place. The recorded camera of the sky shot flies high up and
+## Star Rail puts Archer this far down for it. The clips move it.
+@export var floor_drop := 0.0:
+	set(value):
+		floor_drop = value
+		for part in get_children():
+			if part is GeometryInstance3D and not (part.name in STAYS_UP):
+				(part as GeometryInstance3D).position.y = -value
 ## Where the dome bursts from: Archer, this far out on +Z and this high.
 @export var hero_metres: float
 @export var burst_height: float
@@ -38,6 +47,9 @@ extends StageSet
 @export var shard_material: Material
 ## x = how far from the middle at most, y = lowest, z = highest.
 @export var shard_room: Vector3
+
+## The parts that `floor_drop` leaves where they are.
+const STAYS_UP: Array[StringName] = [&"Sky", &"Dome", &"Gears"]
 
 ## Where each planted sword stands (without a window Godot keeps no MultiMesh numbers).
 var sword_spots := PackedVector3Array()

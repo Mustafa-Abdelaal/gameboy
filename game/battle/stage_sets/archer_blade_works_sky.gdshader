@@ -10,8 +10,6 @@ void vertex() {
 }
 
 void fragment() {
-	if (outside_dome(VERTEX, VIEW_MATRIX, PROJECTION_MATRIX)) {
-		discard;
-	}
-	ALBEDO = storm_sky(normalize(at), TIME);
+	float light = outside_dome(VERTEX, VIEW_MATRIX, PROJECTION_MATRIX) ? outside_light : 1.0;
+	ALBEDO = storm_sky(normalize(at), TIME) * light;
 }

@@ -180,3 +180,26 @@ func test_a_skipped_stretch_shows_the_next_shot_early() -> void:
 	assert_int(t.problems().size()).is_equal(1)
 	t.skips = PackedInt32Array([2])
 	assert_int(t.problems().size()).is_equal(1)
+
+
+func test_a_track_measured_from_the_enemies_moves_camera_and_body_to_them_at_its_cut() -> void:
+	var t := _track()
+	t.at_enemies_from = 2
+	assert_array(t.problems()).is_empty()
+	var frame := Transform3D(Basis(Vector3.UP, PI), Vector3(10, 0, 0))
+	var to_enemies := Vector3(1, 0, 20)  # in the hero's own space
+	var clock := [0.0]
+	var seen := {"body": Vector3.ZERO}
+	var d := _director()
+	var dir: CameraDirector = d[0]
+	dir.play_track(t, frame, func() -> float: return clock[0], func(v: Vector3) -> void: seen["body"] = v, to_enemies)
+	assert_vector(dir.camera.global_position).is_equal_approx(frame * A, V)
+	clock[0] = 0.21
+	dir.advance(0.21)
+	assert_vector(dir.camera.global_position).is_equal_approx(frame * (B + to_enemies), V)
+	assert_vector(seen["body"]).is_equal_approx(Vector3(0, -50, 0) + to_enemies, V)
+	clock[0] = INF
+	dir.advance(0.1)
+	assert_vector(seen["body"]).is_equal_approx(Vector3.ZERO, V)
+	t.at_enemies_from = 1
+	assert_array(t.problems()).is_not_empty()

@@ -14,6 +14,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/archer_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/archer_ultimate.tres" id="tl_ult"]
 [ext_resource type="Resource" path="res://content/presentation/camera/tracks/archer_ultimate.tres" id="ult_cam"]
+[ext_resource type="Resource" path="res://content/presentation/camera/tracks/archer_ultimate_stance.tres" id="stance_cam"]
 [ext_resource type="Resource" path="res://content/presentation/archer_fx_palette.tres" id="fx_palette"]
 [ext_resource type="Resource" path="res://content/presentation/archer_splash_ultimate_takeover.tres" id="takeover"]
 [ext_resource type="Resource" path="res://content/presentation/traced/archer_twin_blades.tres" id="blades"]
@@ -77,10 +78,11 @@ move_effect_styles = {
 &"archer_ultimate": ExtResource("st_ult")
 }
 clip_cameras = {
+&"imported/Ani_Skill03_Ready": ExtResource("stance_cam"),
 &"imported/Ani_Skill03_Full": ExtResource("ult_cam")
 }
 clip_ends = {
-&"imported/Ani_Skill03_Full": 5.6
+&"imported/Ani_Skill03_Full": 7.6
 }
 timelines = {
 &"archer_basic": ExtResource("tl_basic"),

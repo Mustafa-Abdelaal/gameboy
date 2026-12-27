@@ -956,6 +956,12 @@ func model_frame() -> Transform3D:
 	return _model.global_transform if _model != null else global_transform
 
 
+## The clip that just started shows its first pose at once, without the clip switch fade (CameraTrack.body_cuts).
+func cut_to_clip() -> void:
+	if _inertia != null:
+		_inertia.cut()
+
+
 ## Moves the model by `offset` in its own space (a recorded camera's body offset: Star Rail moves or hides
 ## the whole body with a bone our clips drop). Vector3.ZERO puts it back.
 func set_clip_offset(offset: Vector3) -> void:

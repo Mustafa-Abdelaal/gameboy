@@ -99,7 +99,8 @@ func test_each_hero_gets_his_own_sword_wasteland() -> void:
 		var works: StageSet = auto_free((load(file) as PackedScene).instantiate())
 		add_child(works)
 		made[hero] = works
-		assert_array(Array(works.states())).contains_exactly_in_any_order(["open", "idle", "close"])
+		var states := ["open", "idle", "close", "sky", "field"] if hero == &"archer" else ["open", "idle", "close"]
+		assert_array(Array(works.states())).contains_exactly_in_any_order(states)
 		for view: String in ["wide", "horizon", "hero"]:
 			for end: String in ["from", "to"]:
 				assert_object(works.view(StringName("%s_%s" % [view, end]))).override_failure_message(view).is_not_null()

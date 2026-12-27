@@ -20,9 +20,6 @@ void vertex() {
 }
 
 void fragment() {
-	if (outside_dome(VERTEX, VIEW_MATRIX, PROJECTION_MATRIX)) {
-		discard;
-	}
 	float wide = cloud_at(at.xz * 0.025);
 	float fine = cloud_at(at.xz * 0.12 + 0.4);
 	vec3 color = mix(earth, earth_patch, smoothstep(0.45, 0.75, wide * 0.5 + fine * 0.5));
@@ -36,5 +33,6 @@ void fragment() {
 	color = mix(color, far_haze, smoothstep(20.0, 80.0, length(VERTEX)) * (1.0 - down * 0.5));
 	float from_him = length(world.xz - burst_at.xz);
 	float pool = exp(-from_him * from_him / (light_metres * light_metres));
-	ALBEDO = color + archer_light * pool * light_strength * (0.5 + smoothstep(0.4, 0.75, fine));
+	float light = outside_dome(VERTEX, VIEW_MATRIX, PROJECTION_MATRIX) ? outside_light : 1.0;
+	ALBEDO = color * light + archer_light * pool * light_strength * (0.5 + smoothstep(0.4, 0.75, fine));
 }

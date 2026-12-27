@@ -1,5 +1,5 @@
 // Shared by the shaders of Archer's sword wasteland (content/presentation/stage_sets/archer_unlimited_blade_works.tscn).
-// Nothing shows outside the dome that bursts from Archer: every part asks `outside_dome`. The storm sky is here too, so
+// Outside the dome that bursts from Archer only the dim storm and ground show: every part asks `outside_dome`. The storm sky is here too, so
 // that gears can be lost in the very clouds behind them.
 instance uniform float opened : instance_index(0) = 1.0;            // 0 nothing there yet, 1 it all stands
 instance uniform vec3 burst_at : instance_index(1) = vec3(0.0);     // Archer, in the world
@@ -27,6 +27,7 @@ bool outside_dome(vec3 view_at, mat4 view, mat4 projection) {
 	return opened <= 0.0 || length(from_burst(view_at, view, projection)) > dome_radius(opened);
 }
 
+uniform float outside_light = 0.42;              // how bright sky and ground are there
 uniform sampler2D cloud_map : filter_linear_mipmap, repeat_enable;
 uniform float cloud_low = 0.42;                  // the darkest and the lightest the picture gets
 uniform float cloud_high = 0.8;
