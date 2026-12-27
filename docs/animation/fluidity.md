@@ -85,7 +85,7 @@ it. For Welt none changed.
 
 ## Worked example: Welt's shot table (written before building)
 
-The clips themselves are fine: they are Star Rail's own, 60 poses a second, played evenly. What stops and starts is
+The clips themselves are fine. They are Star Rail's own, 60 poses a second, played evenly. What stops and starts is
 what we put around them: the cane's path, the camera's path and the hit-stop (the short freeze of both bodies at a hit).
 Seconds count from the start of the move. References: `inbox/welt/references/` (60 pictures a second).
 
@@ -102,3 +102,37 @@ Seconds count from the start of the move. References: `inbox/welt/references/` (
 | Heavy 0.65-0.9, cane sweep | one hard sweep, whole body in it | same, fast and hard | unchanged |
 | Heavy 0.9-1.4, the crush | camera rises and comes back without a stop | camera crawls, stops at 1.28, then leaps 2 m in 0.13 s | one move that speeds up into the hit |
 | Heavy 1.4-2.5, after the hit | body and coat settle slowly, camera drifts on | body, cane and cloth still for 0.2 s, camera almost still from 2.1 | the enemy freezes for the full time, Welt settles slowly through it; camera drifts to the end |
+
+### The result, measured with the probe (before, then after)
+
+"Jerk" = the speed changes suddenly from one picture to the next; the number in brackets is the worst one.
+"Still" = seconds in which that part does not move at all.
+
+| Measure | Basic | Light | Heavy |
+|---|---|---|---|
+| Cane jerks (deg/s) | 7 (7380), now 2 (6975) | 17 (9960), now 15 (4988) | 9 (10030), now 10 (7635) |
+| Cane still | 0.97, now 0.82 (planted, as in Star Rail) | 1.22, now 0.27 | 1.92, now 0.55 |
+| Camera jerks (m/s) | 5 (2.9), now 3 (1.8) | 27 (25.6), now 25 (6.2) | 9 (22.9), now 7 (4.1) |
+| Body jerks | 7, now 7 | 25, now 25 | 12 (2129), now 13 (2461) |
+| Body still | not the problem here | 0.72, now 0.53 | 0.18, now 0.07 |
+| Cloth still | not the problem here | 0.30, now 0.12 | 0.18, now 0.00 |
+
+So the gain is fewer stops and much smaller worst jerks, not fewer jerks everywhere. The body's own jerks did not
+drop: they are the fast swings in Star Rail's clips.
+
+### What still differs from the reference
+
+- **All three:** the step from the move's camera back to the waiting camera is still one small jolt (light at about 2.45 s,
+  heavy at about 2.52 s). It comes from the blend every hero shares, so it was left alone.
+- **Light:** Welt stands smaller and further left than in Star Rail, and a black-and-white picture with speed lines
+  flashes at the hit; the reference strip does not show one.
+- **Heavy:** in the reference Welt stands on the right of the vortex and the camera cuts to that view; ours keeps him on
+  the left and pushes in without a cut. Our vortex is bigger. The reference is the field version of the
+  move, so its order of events (sweep, walk, vortex) is not the battle one, and there is no footage of our face shot.
+
+### Trap: a before film without its effects
+
+After joining new work into a folder, run the import (Godot reading in new files) *before* the first film. The first
+before films of Welt had no glow, sky or vortex: the script that plays effects used a new class that Godot had not
+registered yet, so it did not load and every effect was skipped without an error on screen. Check that both films show the
+same effects. If they don't, the film flatters the change.
