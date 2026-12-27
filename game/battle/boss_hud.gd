@@ -8,6 +8,7 @@ extends Control
 var _vfx: VfxConfig
 var _bar: ProgressBar
 var _toughness: ToughnessBar
+var _column: VBoxContainer
 var _weaknesses: WeaknessRow
 var _class_mark: ClassMark
 var _hp_label: Label
@@ -43,6 +44,7 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	column.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	column.add_theme_constant_override("separation", 4)  # tune-ok
 	add_child(column)
+	_column = column
 
 	_title = unit.display_name
 	_name_label = _label(_title.to_upper(), _vfx.boss_name_font_size, Color.WHITE)  # tune-ok
@@ -160,6 +162,15 @@ func set_hp(value: int, max_hp: int) -> void:
 		_hp_tween.kill()
 	_hp_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_hp_tween.tween_property(_bar, "value", float(value), _hp_duration)
+
+
+## The boss's plate shakes when its toughness breaks.
+func _process(_delta: float) -> void:
+	if _toughness == null:
+		return
+	var aside := _toughness.shake_offset()
+	_column.offset_left = aside - _vfx.boss_bar_width / 2.0  # tune-ok
+	_column.offset_right = aside + _vfx.boss_bar_width / 2.0  # tune-ok
 
 
 ## The white bar under the HP: the shield layers left before the boss is broken (staggered).

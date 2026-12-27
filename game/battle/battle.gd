@@ -855,7 +855,8 @@ func _hotkey_pressed(event: InputEvent) -> bool:
 	for i in hud.action_button_count():
 		if event.is_action_pressed("battle_action_%d" % i):
 			if _choosing and hud.action_button_visible(i):
-				_sfx(&"ui_click" if hud.action_button_enabled(i) else &"ui_error")
+				if not hud.action_button_enabled(i):  # a usable one sounds in _on_action_button
+					_sfx(&"ui_denied" if hud.action_button_unaffordable(i) else &"ui_error")
 				hud.deny_action(i)
 				_on_action_button(ACTION_KINDS[i], true)
 			return true
@@ -922,7 +923,7 @@ func _cycle_target(step: int) -> void:
 	if list.size() < 2:  # tune-ok
 		return
 	list.sort_custom(_left_of)
-	_sfx(&"ui_hover")
+	_sfx(&"ui_tick")
 	var picked: Combatant = list[posmod(list.find(current) + step, list.size())]
 	if _swap_mode:
 		_swap_target = picked
@@ -1941,7 +1942,7 @@ func _present(ev: BattleEvent) -> void:
 			hud.set_points(ev.value, sim.balance.skill_point_max)
 		BattleEvent.Type.ENERGY_CHANGED:
 			if ev.amount > 0 and not ev.target.is_locked(MoveData.Kind.ULTIMATE) and ev.target.max_energy > 0 and ev.value >= ev.target.max_energy and ev.value - ev.amount < ev.target.max_energy:
-				_sfx(&"ultimate_charge")
+				_sfx(&"ult_ready" if ev.target.is_party() else &"ultimate_charge")
 				if ev.target.is_party():
 					_voices.offer(&"ultimate_ready", ev.target)
 			statuses[ev.target.key].set_energy(ev.value, ev.target.max_energy)
@@ -2673,6 +2674,7 @@ func _build_hud() -> void:
 	hud.aim_pressed.connect(_confirm_selected)
 	hud.card_pressed.connect(_on_card_pressed)
 	hud.locked_pressed.connect(_sfx.bind(&"ui_error"))
+	hud.unaffordable_pressed.connect(_sfx.bind(&"ui_denied"))
 	if _rehearse_id != &"":
 		hud.set_rehearsal()
 		_rehearsal_hint()
@@ -2824,8 +2826,10 @@ func _on_action_button(kind: MoveData.Kind, _from_key := false) -> void:
 	if skill == null or not sim.can_use(skill):
 		return
 	if skill == _selected_skill and not _swap_mode:
+		_sfx(&"ui_confirm")
 		_confirm_selected()
 		return
+	_sfx(&"ui_select")
 	_target_mode = skill != sim.usable_actions()[0]
 	_select_skill(skill)
 
@@ -2963,7 +2967,7 @@ func _on_view_clicked(view: CombatantView) -> void:
 		_sfx(&"ui_confirm")
 		_confirm_selected()
 		return
-	_sfx(&"ui_hover")
+	_sfx(&"ui_tick")
 	_selected_target = unit
 	_update_hint()
 	_refresh_rings()
@@ -2980,6 +2984,7 @@ func _confirm_selected() -> void:
 		_unaimed.erase(_aiming)
 		_aiming = null
 		_choosing = false
+		hud.press_cast()
 		sim.retarget_next(_selected_target if _selected_skill.needs_target_choice() else null)
 		var events := sim.resolve_next()
 		if events.is_empty():
@@ -2990,6 +2995,7 @@ func _confirm_selected() -> void:
 	if not sim.can_use(_selected_skill):
 		return
 	_target_mode = false
+	hud.press_cast()
 	_play(sim.perform(_selected_skill, _selected_target))
 
 

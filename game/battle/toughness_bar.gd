@@ -20,6 +20,9 @@ var _tween: Tween
 ## Layers the picked move would take: those blocks blink gently.
 var _preview := 0
 var _clock := 0.0
+## Seconds left of the break: the blocks fly apart and the plate that holds the bar shakes.
+var _burst_left := 0.0
+var _shake_left := 0.0
 
 
 func setup(hud: HudConfig, bar_height: float) -> void:
@@ -30,7 +33,7 @@ func setup(hud: HudConfig, bar_height: float) -> void:
 
 
 func _ready() -> void:
-	set_process(_preview > 0)  # Godot turns processing on again when the bar enters the tree
+	set_process(_busy())  # Godot turns processing on again when the bar enters the tree
 
 
 ## Blinks the last `count` layers (0 = none): what the picked move would remove.
@@ -40,7 +43,7 @@ func set_preview(count: int) -> void:
 		return
 	_preview = value
 	_clock = 0.0
-	set_process(_preview > 0)
+	set_process(_busy())
 	queue_redraw()
 
 
@@ -48,8 +51,28 @@ func preview_count() -> int:
 	return _preview
 
 
+## How far sideways the plate that holds this bar sits right now (0 unless it has just broken).
+func shake_offset() -> float:
+	if _shake_left <= 0.0:
+		return 0.0
+	var left := _shake_left / _hud.toughness_shake_time
+	return sin(left * TAU * _hud.toughness_shake_waves) * _hud.toughness_shake_pixels * left
+
+
+## True while the broken blocks are still flying.
+func bursting() -> bool:
+	return _burst_left > 0.0
+
+
+func _busy() -> bool:
+	return _preview > 0 or _burst_left > 0.0 or _shake_left > 0.0
+
+
 func _process(delta: float) -> void:
 	_clock += delta
+	_burst_left = maxf(_burst_left - delta, 0.0)
+	_shake_left = maxf(_shake_left - delta, 0.0)
+	set_process(_busy())
 	queue_redraw()
 
 
@@ -57,6 +80,10 @@ func set_layers(left: int, most: int, broken := false, animate := true) -> void:
 	if left == _left and most == _most and broken == _broken:
 		return
 	var same_unit := most == _most
+	if broken and not _broken and same_unit and animate and is_inside_tree():
+		_burst_left = _hud.toughness_break_time
+		_shake_left = _hud.toughness_shake_time
+		set_process(true)
 	_left = left
 	_most = most
 	_broken = broken
@@ -100,6 +127,21 @@ func _draw() -> void:
 	var frame := _slab(0.0, 1.0)
 	frame.append(frame[0])
 	draw_polyline(frame, _hud.toughness_broken_color if _broken else _hud.outline_color, _hud.toughness_line_width, true)
+	if _burst_left > 0.0:
+		_draw_burst()
+
+
+## The blocks flying apart: outwards from the middle, up and down in turn, fading.
+func _draw_burst() -> void:
+	var gone := 1.0 - _burst_left / _hud.toughness_break_time
+	var count := clampi(_most, 2, _hud.toughness_max_blocks)  # tune-ok
+	var reach := _hud.toughness_break_spread * ease(gone, _hud.toughness_break_ease)
+	for i in count:
+		var aside := (i + 0.5) / count * 2.0 - 1.0  # tune-ok
+		var up := -1.0 if i % 2 == 0 else 1.0  # tune-ok
+		draw_set_transform(Vector2(aside, up) * reach)
+		draw_colored_polygon(_slab(float(i) / count, float(i + 1) / count), Color(_hud.toughness_broken_color, 1.0 - gone))  # tune-ok
+	draw_set_transform(Vector2.ZERO)
 
 
 ## The same lean as the HP bar it sits next to.
