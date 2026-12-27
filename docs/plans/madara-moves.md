@@ -55,6 +55,33 @@ Frame 0 is the first blade. Rhythm: **one, one, two together.** Damage numbers a
 
 **What gives the blows weight:** slow lift, very fast drop, a freeze on contact, the enemy driven down (jolt, buckle, flat into the ground), broken ground that stays, and dust that outlives the blow by about a second. Sounds: deep percussion on each beat, crystal ring on top, bigger every time.
 
+### Shot table of the reworked heavy (28 December)
+
+Frames are the plan's (60 a second, 0 = first blade). Reference: `inbox/madara/footage/a1` to `a5` and `stills/`.
+
+| Moment (our frames) | What the reference shows | What ours will show |
+|---|---|---|
+| Rise, -72 to -34 | The ground blows up first, rocks fly, the face comes out of the dust | The same build-up as before, plus rocks and dust thrown up at its foot |
+| Held picture, -34 to -16 | Violet-blue body in two flat tones, a bright pale edge with a soft violet glow, curled flame tongues on shoulders and arms, loose scraps floating off | The same, in our light. The body breathes, his coat and hair keep blowing |
+| Lift 1, -16 to -3 | The arm goes up over about a second, then the drop takes 2 or 3 pictures | Slow lift that nearly stops at the top, then the whole drop in 3 pictures |
+| Blade 1, 0 to 6 | The blade fills the picture. Cream dust and dark rocks stand behind it | Short freeze, the enemy pressed down, a first dust burst and rocks that stay in the air over a second |
+| Blade 2, 32 to 40 | The next swing throws up more than the last | The same from the other side: longer freeze, deeper press, about half again as much dust, bigger rocks, cracks that stay |
+| X pose, 54 to 74 | Four crossed blades stand still for 0.8 s; only the flames move | Arms still, flames running, the camera drifts slowly in |
+| Eyes, 68 to 78 | The face fills the picture for 0.5 s, two solid white-cyan eyes in dark rings | The same, 0.3 s |
+| Blades 3 and 4, 84 to 96 | Cyan fills the picture, two blue pillars, then two cream dust walls with dark scraps for about 3 s | Longest freeze, the white-blue flash, pillars, the dust walls, the enemy flat in broken ground |
+| After, 96 to 144 | Dust still hangs when the picture has moved on | Dust and rocks still falling behind him while it burns away |
+
+**What differed before this work, largest first** (ours next to the stills):
+1. **Colour.** The reference is violet-blue (about 65, 80, 210 on screen). Ours was a plain sky blue (about 30, 80, 200): too little red.
+2. **Body texture.** The reference paints two flat tones with a sharp border (hood, upper shoulders, side of the body, underside of the arms) and soft streaks that run downward. Ours had blurry dark clouds.
+3. **Edge.** The reference has a bright pale violet line all round and a wide soft violet glow. Ours had a thin dark blue line that disappeared against the sky.
+4. **Light lines.** Pale violet-white and crisp in the reference, sky blue and thin in ours.
+5. **Ragged flame edge.** Torn tongues and hooks on shoulders, upper arms and elbows, small loose scraps. Ours was smooth there, with two wisps at the waist.
+6. **Blades.** A flat pale cyan heart with a big spiky ball of flame at the fist. Ours was burnt out to white and its ball was small and round.
+7. **Eyes.** Solid white-cyan and readable from far away. Ours were small.
+8. **See-through.** The reference fades into dust at the waist. Ours ended in clear air.
+9. **Weight.** Blows 1 and 2 left nothing behind: no dust, no rocks, no broken ground, and the enemy only stepped back.
+
 The Ashen Warden, its name, its four one-by-one blows and its voice cues go. The move's new name is "Susanoo: Four-Armed Blade Sweep".
 
 ## Ultimate: Tengai Shinsei (7.8 s, all enemies)
