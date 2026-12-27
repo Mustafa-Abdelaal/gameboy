@@ -82,7 +82,7 @@ Marked "design" = from the owner's document. All others are my guesses.
 | Alice | Caster | Fire | Magical | magician |
 | Everyone else | from their description | one | from their description | none |
 
-Enemies: a class, a type and two to four weaknesses each. The golden battle's enemies together must cover its normal party (Welt, Archer, Mydei, Saber), and the boss must be weak to at least two of those four heroes' elements. No enemy in the golden battle is a Beast except the boss, if it fits.
+Enemies: a class, a type and two to four weaknesses each. The golden battle's enemies together must cover its normal party (Alice, Archer, Welt, Madara), and the boss must be weak to at least two of those four heroes' elements. No enemy in the golden battle is a Beast except the boss, if it fits.
 
 ## Slices
 

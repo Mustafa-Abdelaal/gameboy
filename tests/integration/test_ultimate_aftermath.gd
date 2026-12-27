@@ -3,7 +3,7 @@ extends GdUnitTestSuite
 ## only once the ultimate is over: takeover gone, HUD back, the attacker's clip finished.
 
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
-const HEROES: Array[StringName] = [&"welt", &"saber", &"archer", &"mydei"]
+const HEROES: Array[StringName] = [&"alice", &"archer", &"welt", &"madara"]
 const SPEED := 4.0  # tune-ok
 const TIMEOUT_MS := 60000  # tune-ok
 const FAR_FROM_DEAD := 100000  # tune-ok
