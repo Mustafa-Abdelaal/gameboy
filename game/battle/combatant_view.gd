@@ -55,6 +55,7 @@ var _trail: WeaponTrail  # the ribbon behind the skin's own right-hand weapon (B
 var _overlay: StandardMaterial3D
 var _anchor_mult := 1.0  # the skin's body_scale: moves every height with the bigger body
 var _toon_meshes: Array[MeshInstance3D] = []  # meshes wearing the skin's toon preset (B15)
+var _phase_rim := Color.TRANSPARENT  # the edge glow of the boss phase it is in
 var _face: FacePlayer  # moves the face bones (blink, expressions); null when the skin has no face data
 var _swing_clip := ""  # the clip of the last attack: the face does not blink while it plays
 var _face_meshes: Array[MeshInstance3D] = []  # the toon meshes on a FACE surface: they get the head's direction (B16)
@@ -2120,7 +2121,31 @@ func set_phase_look(index: int) -> void:
 	if _glow_light != null:
 		_glow_light.light_color = Color(tint, 1.0) if tint.a > 0.0 else Color.WHITE  # tune-ok
 		_glow_light.light_energy = glow
+	_phase_rim = _skin.phase_rims[mini(index, _skin.phase_rims.size() - 1)] if not _skin.phase_rims.is_empty() else Color.TRANSPARENT
+	_set_edge_glow(_phase_rim)
+	var boost := _skin.phase_emit[mini(index, _skin.phase_emit.size() - 1)] if not _skin.phase_emit.is_empty() else 1.0
+	for mesh in _toon_meshes:
+		mesh.set_instance_shader_parameter("glow_boost", boost)
+	if _aura != null:
+		_aura.set_boost(boost)
 	_set_floor_mark(_skin.phase_floor[mini(index, _skin.phase_floor.size() - 1)] if not _skin.phase_floor.is_empty() else Color.TRANSPARENT)
+
+
+## The charge warning's edge glow: 0 = the phase's own edge, 1 = the warning color.
+func set_warning_glow(amount: float) -> void:
+	if _skin != null:
+		_set_edge_glow(_phase_rim.lerp(_skin.telegraph_rim, amount))
+
+
+## The warning color of a charge (alpha 0 = the shared red ball).
+func warning_color() -> Color:
+	return _skin.telegraph_rim if _skin != null else Color.TRANSPARENT
+
+
+func _set_edge_glow(color: Color) -> void:
+	var lin := color.srgb_to_linear()
+	for mesh in _toon_meshes:
+		mesh.set_instance_shader_parameter("edge_glow", Vector4(lin.r, lin.g, lin.b, color.a))
 
 
 ## The turning sigil on the floor under a boss in a later phase; a clear color takes it away.

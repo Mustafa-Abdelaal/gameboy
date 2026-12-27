@@ -32,6 +32,8 @@ extends Resource
 ## How far in from the edge the rim reaches (0 to 1 of the edge falloff) and how soft its inner edge is.
 @export_range(0.0, 1.0) var rim_width := 0.35  # tune-ok
 @export_range(0.001, 0.5) var rim_softness := 0.05  # tune-ok
+## How far in from the silhouette a fighter's own edge glow reaches (SkinData.phase_rims).
+@export_range(0.0, 1.0) var edge_glow_width := 0.25  # tune-ok
 ## Where the base colour's alpha is above this, the surface glows (strength per surface).
 @export_range(0.0, 1.0) var emission_threshold := 0.5  # tune-ok
 @export var emission_tint: Color = Color.WHITE

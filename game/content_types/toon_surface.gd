@@ -65,6 +65,13 @@ enum Kind { BODY, HAIR, FACE }
 ## Share of the stage rim light this surface takes (0 = none).
 @export var rim_strength := 1.0
 
+## Parts whose colour is near this glow (for art whose alpha is no emission mask): eyes, gems, bright lines.
+@export var glow_key: Color = Color.BLACK
+## How far from glow_key a colour may be (in gamma space) and still glow.
+@export_range(0.0, 1.0) var glow_key_range := 0.2  # tune-ok
+## Glow strength of those parts (0 = off).
+@export var glow_key_strength := 0.0
+
 @export_group("Ink outline")
 ## Multiplies the preset's outline width on this surface (0 = no outline here).
 @export var outline_width := 0.0
@@ -151,6 +158,8 @@ func validate(label: String) -> PackedStringArray:
 			break
 	if emission_strength < 0.0 or bloom_boost < 0.0 or rim_strength < 0.0:
 		out.append("%s: emission_strength, bloom_boost and rim_strength cannot be negative" % label)
+	if glow_key_strength < 0.0 or glow_key_range < 0.0:
+		out.append("%s: glow_key_strength and glow_key_range cannot be negative" % label)
 	if outline_width < 0.0:
 		out.append("%s: outline_width cannot be negative" % label)
 	return out

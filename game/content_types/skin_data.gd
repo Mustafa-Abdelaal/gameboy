@@ -34,6 +34,15 @@ extends Resource
 @export var phase_glow: Array[float] = []
 ## Color of a floor sigil under the unit per phase, same indexing (alpha 0 or empty = none).
 @export var phase_floor: Array[Color] = []
+## Thin glowing edge round the body per phase, same indexing (toon meshes only): rgb may go above 1, alpha is
+## its strength. Empty = none.
+@export var phase_rims: Array[Color] = []
+## How much stronger the glowing parts (ToonSurface.glow_key) and the aura are per phase (1 = as authored).
+@export var phase_emit: Array[float] = []
+## Alpha above 0: a charged move warns with a floor ring and an edge glow of this color, not the red ball.
+@export var telegraph_rim: Color = Color(0, 0, 0, 0)
+## Metres a boss stands nearer the other side than its battle slot, so a big one reads large on screen.
+@export var stand_forward: float = 0.0  # tune-ok
 ## Optional weapon held in the right hand (a scene with a Marker3D named Muzzle).
 @export var weapon_scene: PackedScene
 ## Fine tuning of how the weapon sits in the hand bone.

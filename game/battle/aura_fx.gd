@@ -11,6 +11,7 @@ var _light_bone := -1
 var _t := 0.0
 var _fade := 1.0
 var _stopped := false
+var _boost := 1.0
 
 
 func setup(look: AuraLook, skeleton: Skeleton3D) -> void:
@@ -33,6 +34,16 @@ func setup(look: AuraLook, skeleton: Skeleton3D) -> void:
 		_light.omni_range = look.light_range
 		_light.shadow_enabled = false
 		add_child(_light)
+
+
+## A later boss phase: bigger puffs and a brighter light (1 = as authored).
+func set_boost(boost: float) -> void:
+	_boost = boost
+	for item in _items:
+		var e: AuraEmitter = item["emitter"]
+		var node: CPUParticles3D = item["node"]
+		node.scale_amount_min = e.size_min * boost
+		node.scale_amount_max = e.size_max * boost
 
 
 ## The fire goes out: no new puffs, the light fades.
@@ -101,7 +112,7 @@ func _process(delta: float) -> void:
 		node.global_position = at + e.offset
 	if _light != null:
 		var wave := 0.5 + 0.25 * sin(_t * _look.flicker_speed * TAU) + 0.25 * sin(_t * _look.flicker_speed * 2.7)  # tune-ok
-		_light.light_energy = _look.light_energy * (1.0 - _look.flicker * wave) * _fade
+		_light.light_energy = _look.light_energy * (1.0 - _look.flicker * wave) * _fade * _boost
 		_light.global_position = _bone_position(_light_bone)
 
 

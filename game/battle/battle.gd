@@ -1421,6 +1421,8 @@ func _add_view(unit: Combatant, at: Vector3, look_target: Vector3) -> void:
 	view.fx = fx
 	view.setup(unit, config)
 	view.idle_foe = _first_foe_view.bind(unit)
+	if unit.skin != null and unit.skin.stand_forward != 0.0:
+		at += (look_target - at).normalized() * unit.skin.stand_forward
 	view.place(at, look_target)
 	_show_run_weapon(view, unit)
 	_director.body_heights[unit.key] = BodyMeasure.height_of(view, config, Content.registry)

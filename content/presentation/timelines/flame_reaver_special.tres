@@ -44,7 +44,7 @@ script = ExtResource("3")
 frame = -36
 kind = &"tell"
 scope = 0
-name = &"enemy_windup"
+name = &"flame_reaver_windup"
 
 [sub_resource type="Resource" id="cue_1"]
 script = ExtResource("3")

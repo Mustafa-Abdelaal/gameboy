@@ -982,6 +982,9 @@ func ult_charge(style: EffectStyle, feet: Vector3, chest: Vector3) -> void:
 func windup_tell(style: EffectStyle, feet: Vector3, chest: Vector3, time: float) -> void:
 	if style == null or fast or not is_inside_tree() or time <= 0.0:
 		return
+	if style.flash_size <= 0.0:  # a ring only, no glow on the body
+		_ring_in(feet, style.color, style.ring_radius, time, 0.0)
+		return
 	var aura := MeshInstance3D.new()
 	aura.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mesh := QuadMesh.new()
@@ -1068,6 +1071,11 @@ func telegraph_start(boss_view: Node3D, boss_key: String, hero_view: Node3D) -> 
 	if _vfx == null:
 		return
 	if not (_auras.has(boss_key + "/telegraph") and is_instance_valid(_auras[boss_key + "/telegraph"])):
+		var fighter := boss_view as CombatantView
+		if fighter != null and fighter.warning_color().a > 0.0:
+			_warning_ring(fighter, boss_key)
+			_move_marker(hero_view)
+			return
 		var local_chest := Vector3.UP * _config.chest_height * boss_view.scale.y
 		var aura := Node3D.new()
 		var bubble := MeshInstance3D.new()
@@ -1102,6 +1110,21 @@ func telegraph_start(boss_view: Node3D, boss_key: String, hero_view: Node3D) -> 
 		_auras[boss_key + "/telegraph"] = aura
 		_flash(boss_view.to_global(local_chest), _vfx.telegraph_color, _config.chest_height * 2.0 * _view_scale(boss_view.global_position), 0.3, 0.0, _vfx.telegraph_color)  # tune-ok
 	_move_marker(hero_view)
+
+
+## The light charge warning (SkinData.telegraph_rim): a turning ring on the floor under the boss and its own
+## edge glow pulsing. Both end when the ring is dropped.
+func _warning_ring(boss_view: CombatantView, boss_key: String) -> void:
+	var color := boss_view.warning_color()
+	var ring := BossMarks.sigil(_vfx.telegraph_aura_radius * 2.0, _vfx.telegraph_marker_blades, color)  # tune-ok
+	ring.position = Vector3.UP * 0.06  # tune-ok
+	boss_view.add_child(ring)
+	BossMarks.spin(ring, _vfx.telegraph_marker_spin_time)
+	var pulse := ring.create_tween().set_loops()
+	pulse.tween_method(boss_view.set_warning_glow, 0.4, 1.0, _vfx.telegraph_pulse_time * 0.5).set_trans(Tween.TRANS_SINE)  # tune-ok
+	pulse.tween_method(boss_view.set_warning_glow, 1.0, 0.4, _vfx.telegraph_pulse_time * 0.5).set_trans(Tween.TRANS_SINE)  # tune-ok
+	ring.tree_exiting.connect(boss_view.set_warning_glow.bind(0.0))
+	_auras[boss_key + "/telegraph"] = ring
 
 
 func _move_marker(hero_view: Node3D) -> void:

@@ -22,6 +22,8 @@ global uniform vec3 toon_ambient;       // stage ambient colour x energy (linear
 instance uniform float hit_flash = 0.0;                          // 0 none .. 1 fully the flash colour
 instance uniform vec3 flash_color = vec3(1.0);                   // linear, may go above 1 (HDR)
 instance uniform vec4 tint = vec4(1.0, 1.0, 1.0, 0.0);           // boss phase tint: rgb, a = strength
+instance uniform vec4 edge_glow = vec4(0.0);                    // thin glowing silhouette: rgb linear, a = strength
+instance uniform float glow_boost = 1.0;                         // multiplies the glow_key parts
 instance uniform float eye_shut_l = 0.0;                         // 1: fill the eye hole (alpha_cut) again, for a shut eye; keyed by the face library
 instance uniform float eye_shut_r = 0.0;                         // the character's right eye: the left half of the face picture
 
@@ -70,6 +72,10 @@ uniform float bloom_boost = 0.0;
 uniform float rim_width : hint_range(0.0, 1.0) = 0.35;
 uniform float rim_softness : hint_range(0.001, 0.5) = 0.05;
 uniform float rim_strength = 1.0;
+uniform vec4 glow_key : source_color = vec4(0.0, 0.0, 0.0, 1.0);  // colours near this glow
+uniform float glow_key_range = 0.2;
+uniform float glow_key_strength = 0.0;
+uniform float edge_glow_width = 0.25;
 
 varying flat int v_id;          // material ID 0..7 (ramp row)
 varying flat int v_spec_index;  // 0..15 (ID plus 8 for the second set)
@@ -132,6 +138,11 @@ void fragment() {
 		float e = (base.a - emission_threshold) / max(0.001, 1.0 - emission_threshold);
 		emit += albedo * e * emission_strength * emission_tint.rgb;
 	}
+	if (glow_key_strength > 0.0) {
+		float off = distance(sqrt(base.rgb), sqrt(glow_key.rgb));
+		float keyed = 1.0 - smoothstep(glow_key_range * 0.5, glow_key_range, off);
+		emit += albedo * keyed * glow_key_strength * glow_boost;
+	}
 	// Ambient comes back as a flat share of the stage's ambient colour.
 	emit += albedo * toon_ambient * ambient_strength;
 	// Fresnel rim from the stage's rim light, only on the side that faces it, masked by the light map's R.
@@ -141,6 +152,7 @@ void fragment() {
 	float side = clamp(dot(NORMAL, rim_dir_view) * 2.0 + 0.5, 0.0, 1.0);
 	emit += toon_rim_color.rgb * toon_rim_color.a * band * side * lm.r * rim_strength;
 	emit *= 1.0 + bloom_boost;
+	emit += edge_glow.rgb * edge_glow.a * smoothstep(1.0 - edge_glow_width - rim_softness, 1.0 - edge_glow_width + rim_softness, fres);
 	v_close = vec4(0.0);
 	if (face_light.w > 0.5) {
 		vec2 ruv = ramp_uv(1.0, id);
