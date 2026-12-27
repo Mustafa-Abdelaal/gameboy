@@ -97,7 +97,17 @@ frame = -39
 kind = &"steer"
 scope = 0
 who = 1
-path = PackedStringArray("7 spin_up_left linear", "9 spin_up linear", "12 spin_up_right linear", "16 spin_up_steep linear", "18 spin_right linear", "19 spin_down_right linear", "20 raise linear", "25 raise linear", "28 plant in", "53 plant linear", "63 free")
+path = PackedStringArray("7 spin_up_left flow", "10 spin_up flow", "15 spin_up_right flow", "17 spin_right flow", "19 spin_down_right flow", "21 raise flow", "25 raise_on flow", "28 plant in", "53 plant linear", "63 free")
+
+[sub_resource type="Resource" id="cue_wind"]
+script = ExtResource("3")
+frame = 0
+kind = &"gust"
+scope = 0
+name = &"away"
+amount = 0.5
+frames = 10
+who = 1
 
 [resource]
 script = ExtResource("1")
@@ -106,4 +116,4 @@ fps = 30
 contact_frame = 39
 fallback_hit_gap_frames = 8
 beats = Array[ExtResource("2")]([SubResource("beat_charge"), SubResource("beat_cast"), SubResource("beat_contact"), SubResource("beat_hold"), SubResource("beat_reaction")])
-cues = Array[ExtResource("3")]([SubResource("cue_fx"), SubResource("cue_cam"), SubResource("cue_vfx"), SubResource("cue_sfx"), SubResource("cue_flash"), SubResource("cue_shake"), SubResource("cue_number"), SubResource("cue_idle"), SubResource("cue_cane")])
+cues = Array[ExtResource("3")]([SubResource("cue_fx"), SubResource("cue_cam"), SubResource("cue_vfx"), SubResource("cue_sfx"), SubResource("cue_flash"), SubResource("cue_shake"), SubResource("cue_number"), SubResource("cue_idle"), SubResource("cue_cane"), SubResource("cue_wind")])

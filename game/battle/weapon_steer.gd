@@ -127,7 +127,8 @@ func _pose(sk: Skeleton3D) -> void:
 	var bent := lerpf(_bends_arm(here), _bends_arm(there), k)  # how much of the arm is ours: a weapon that turns in the fist leaves it alone
 	var left := lerpf(1.0 if here != null and here.left_hand else 0.0, 1.0 if there != null and there.left_hand else 0.0, k)
 	var stands := lerpf(1.0 if here != null and here.stands else 0.0, 1.0 if there != null and there.stands else 0.0, k)
-	var at := _between(_spot(sk, here, hanging), _spot(sk, there, hanging), k)
+	var flow := _path.flow_at(_t * _fps)
+	var at := _between(_spot(sk, here, hanging), _spot(sk, there, hanging), k) if flow.is_empty() else _flowing(sk, here, there, flow, k, hanging)
 	if _leaving > 0.0:
 		var stay := 1.0 - smoothstep(0.0, _leaving, _left_for)
 		at = _between(hanging, at, stay)
@@ -188,6 +189,36 @@ static func _between(a: Spot, b: Spot, k: float) -> Spot:
 	out.grip = a.grip.lerp(b.grip, k)
 	out.turn = a.turn.slerp(b.turn, k)
 	out.slide = lerpf(a.slide, b.slide, k)
+	return out
+
+
+## Like `_between` on a flow line of the path (`flow` from SteerPath.flow_at): the speed at both ends fits the lines around it.
+func _flowing(sk: Skeleton3D, here: WeaponHold, there: WeaponHold, flow: Array, k: float, hanging: Spot) -> Spot:
+	var a := _spot(sk, here, hanging)
+	var b := _spot(sk, there, hanging)
+	var time := float(flow[4] - flow[3])  # tune-ok
+	var grip := (b.grip - a.grip) / time
+	var turn := FlowCurve.way(a.turn, b.turn) / time
+	var slide := (b.slide - a.slide) / time
+	var leaving := Spot.new()  # as speeds, the turn in turn_speeds
+	var arriving := Spot.new()
+	var turn_speeds: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+	if flow[0] != &"":
+		var p := _spot(sk, _hold_of(flow[0]), hanging)
+		var before := float(flow[3] - flow[2])  # tune-ok
+		leaving.grip = FlowCurve.speed3((a.grip - p.grip) / before, grip, before, time)
+		turn_speeds[0] = FlowCurve.speed3(FlowCurve.way(p.turn, a.turn) / before, turn, before, time)
+		leaving.slide = FlowCurve.speed((a.slide - p.slide) / before, slide, before, time)
+	if flow[1] != &"":
+		var n := _spot(sk, _hold_of(flow[1]), hanging)
+		var after := float(flow[5] - flow[4])  # tune-ok
+		arriving.grip = FlowCurve.speed3(grip, (n.grip - b.grip) / after, time, after)
+		turn_speeds[1] = FlowCurve.speed3(turn, FlowCurve.way(b.turn, n.turn) / after, time, after)
+		arriving.slide = FlowCurve.speed(slide, (n.slide - b.slide) / after, time, after)
+	var out := Spot.new()
+	out.grip = FlowCurve.between3(a.grip, b.grip, leaving.grip, arriving.grip, time, k)
+	out.turn = FlowCurve.between_turns(a.turn, b.turn, turn_speeds[0], turn_speeds[1], time, k)
+	out.slide = FlowCurve.between(a.slide, b.slide, leaving.slide, arriving.slide, time, k)
 	return out
 
 

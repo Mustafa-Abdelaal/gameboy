@@ -105,6 +105,27 @@ func test_two_keys_on_one_frame_are_a_cut() -> void:
 	assert_vector(after.position).is_equal_approx(poses[2].position, Vector3(0.001, 0.001, 0.001))
 
 
+func test_a_move_that_flows_passes_its_middle_keys_without_stopping() -> void:
+	var m := CameraMove.new()
+	m.fps = FPS
+	m.keys.assign([_key(0, 8.0, 0.0, 40.0), _key(10, 6.0, 0.0, 34.0), _key(20, 5.0, 0.0, 30.0), _key(20, 3.0, 1.0, 50.0), _key(40, 2.0, 1.0, 44.0)])
+	for k in m.keys:
+		k.ease = CameraShot.Ease.SINE_IN_OUT
+	var poses := _resolved(m)
+	var pivots := _pivots(m)
+	var fov_at := func(f: float, flows: bool) -> float: return CameraMove.sample(m.keys, poses, pivots, poses[0], f / FPS, FPS, flows).fov
+	assert_float(fov_at.call(9.5, false) - fov_at.call(10.5, false)).is_less(0.1)  # as every other move: it stops at a key
+	assert_float(fov_at.call(9.5, true) - fov_at.call(10.5, true)).is_greater(0.3)
+	assert_float(fov_at.call(10.0, true)).is_equal_approx(34.0, 0.01)
+	assert_float(fov_at.call(20.0, true)).is_equal_approx(50.0, 0.01)  # a cut stays a cut
+	assert_float(fov_at.call(20.0, true) - fov_at.call(21.0, true)).is_greater(0.2)  # under way right after it
+	var last: float = fov_at.call(0.0, true)
+	for i in range(1, 20):
+		var now: float = fov_at.call(float(i), true)
+		assert_float(now).is_less_equal(last)  # never past a key and back
+		last = now
+
+
 func test_before_the_first_key_the_camera_blends_from_where_it_was() -> void:
 	var m := CameraMove.new()
 	m.fps = FPS
