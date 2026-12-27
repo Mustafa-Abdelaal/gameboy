@@ -1,0 +1,6 @@
+# Big games. While one of these runs on Windows, tools/heavy.sh starts only small Linux jobs, one at a time.
+# One program name per line, without .exe. To add one: Task Manager, Details tab, column "Name".
+GenshinImpact
+StarRail
+ZenlessZoneZero
+Client-Win64-Shipping

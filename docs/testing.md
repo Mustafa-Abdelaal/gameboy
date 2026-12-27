@@ -60,6 +60,13 @@ command through `tools/heavy.sh <command...>`. It waits until the command fits i
 job that has waited longest go first. `tools/heavy.sh --who` lists what runs now. Exit code 75 means
 "still busy, try again later". The header of the script lists its settings.
 
+- **Exit code 76 means "stopped to save the PC".** A watchdog (`tools/heavy_watch.sh`, started by itself) looks at
+  the memory every 2 seconds. When Linux is nearly out, it stops the newest heavy job. Try that job again
+  later, alone. What it did is in `~/.cache/gameboy-watchdog.log`.
+- **What each job really used** is in `~/.cache/gameboy-heavy-peaks.tsv`. Correct the numbers in
+  `tools/heavy.sh` from there; the 4500 MB for an import is still a guess.
+- **While a big game runs on Windows** (names in `tools/heavy_games.txt`) only small Linux jobs start, one at a time.
+
 ## Why GdUnit4 (and its version)
 GdUnit4 6.2.3, the newest release, officially lists Godot up to 4.7.1. It was tried on
 Godot 4.8-stable on 11 Dec 2026: tests ran headless, a failing test gave exit code 100 and

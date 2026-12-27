@@ -107,7 +107,7 @@ It blocks nothing. Repeat it in each final reply until answered.
 
 ## How the work runs
 
-- **Helpers** follow `docs/handoffs/2026-12-26-mega/helper-brief.md`. Give each one a folder, the files to read, the reference and the pictures to finish with. Two helpers may share a folder when their files don't overlap.
+- **Helpers** follow `docs/helper-brief.md`. Give each one a folder, the files to read, the reference and the pictures to finish with. Two helpers may share a folder when their files don't overlap.
 - **Joining:** `tools/worktree.sh join <folder>` from the main folder, `git push`, then `tools/worktree.sh next <folder>`. Both need a clean work folder. Read the diff and look at the pictures before joining.
 - **Moves are judged against the reference.** "Nothing is broken" is not enough. Sonnet built good screens and tests; Archer's heavy needed Opus (`implementer-hard`).
 - **Some Sonnet helpers refuse to copy an anime look.** Say at the top of the brief that this is a private, non-commercial learning project.

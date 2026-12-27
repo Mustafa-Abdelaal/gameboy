@@ -28,13 +28,12 @@ shared skill-point pool, energy), around a roguelike node-map run with a shop. N
 
 ## Current priority: the golden battle (since 2026-12-13)
 
-No new gameplay systems until one battle looks and feels like a finished game. The run, shop,
-back row and support zone stay frozen. The battle is two waves ending in one boss. Work is art, animation,
-camera, effects, sound and UI polish for that one battle. How: the `production-director` skill
-(it holds the session shape, the full build loop, the agent list and the planning notes).
-Two plans, side by side: `docs/plans/golden-stage.md` and `docs/plans/character-pipeline.md`.
-**`/route golden` or `/route pipeline` builds the next slice** (the `route` skill: Sonnet coordinates,
-subagents build). Owner step-by-step: `docs/workflows.md`.
+One battle that looks and feels like a finished game (two waves ending in one boss) comes first.
+Other work the owner approved runs beside it when there's room (owner, 27 December). The run, shop,
+back row, support zone and endless stay frozen. The queue of all work is `docs/queue.md`; `/night`
+works through it. How one slice is built: the `production-director` skill; plans in
+`docs/plans/golden-stage.md` and `docs/plans/character-pipeline.md` (`/route golden` or
+`/route pipeline` builds the next slice). Owner step-by-step: `docs/workflows.md`.
 
 ## Working mode: decide, build, look
 
@@ -50,9 +49,9 @@ subagents build). Owner step-by-step: `docs/workflows.md`.
 - **visual-qa checks BROKEN things only** (stills, one pass: T-pose, missing material, overlap,
   cut-off text, nothing on screen). **The owner judges FEEL by playing.** Never open a Godot
   window on the owner's desktop; use the invisible capture route in `docs/testing.md`.
-- **Session shape:** fresh session per shot-list item, one item with a done-check, name the files
-  to read in the prompt, commit, one short line in `docs/STATE.md`, `/clear`. Details in the
-  `production-director` skill.
+- **Session shape** (`docs/workflows.md`): planning (with the owner, builds nothing), night shift
+  (`/night`, coordinates helpers, never builds), morning review. A helper gets one item with a
+  done-check and the files to read, and follows `docs/helper-brief.md`.
 - Cheapest model that gets it right; reading and summarising go to free models via `offload`.
 
 ## Stack
@@ -93,9 +92,8 @@ Set `GODOT_BIN` first (`docs/handoffs/START-HERE.md`; the `godot-cli` skill has 
 ## Git
 
 - Commit and push regularly. Commit only your own files, by explicit path.
-- Two Claude sessions share this repo: one on gameplay and UI, one on models, animations and
-  the pipeline. Each commits only its own files; the model session commits new model and
-  animation files.
+- Helpers work in their own folders (`tools/worktree.sh`); one coordinating session joins them.
+  Everyone commits only their own files, including new model and animation files.
 - **Nothing that belongs to the game is ever git-ignored** (owner rule, 2026-12-12): no
   character, move, skin, model, icon or animation, even from other games. `.gitignore` holds
   only caches and scratch folders. A fresh clone must have everything it needs.
