@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="CameraMove" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/camera_key.gd" id="2"]
+
+[sub_resource type="Resource" id="key_0"]
+script = ExtResource("2")
+frame = 0
+anchor = 0
+look_at = 0
+back = -1.2
+side = 0.1
+height = -0.2
+look_height = 0.005
+fov = 13.0
+from_head = true
+roll_degrees = 15.0
+ease = 5
+size_from = 1
+
+[sub_resource type="Resource" id="key_1"]
+script = ExtResource("2")
+frame = 7
+anchor = 0
+look_at = 0
+back = -1.1
+side = 0.1
+height = -0.2
+look_height = 0.005
+fov = 13.0
+from_head = true
+roll_degrees = 15.0
+ease = 5
+size_from = 1
+
+[sub_resource type="Resource" id="key_2"]
+script = ExtResource("2")
+frame = 7
+anchor = 0
+look_at = 3
+back = -3.2
+side = 0.5
+height = 1.25
+look_height = 1.05
+fov = 46.0
+ease = 5
+size_from = 1
+
+[sub_resource type="Resource" id="key_3"]
+script = ExtResource("2")
+frame = 12
+anchor = 0
+look_at = 3
+back = -7.8
+side = 0.9
+height = 1.7
+look_height = 1.35
+fov = 48.0
+ease = 5
+size_from = 1
+
+[sub_resource type="Resource" id="key_4"]
+script = ExtResource("2")
+frame = 23
+anchor = 0
+look_at = 3
+back = -8.5
+side = 1.0
+height = 1.8
+look_height = 1.4
+fov = 48.0
+ease = 5
+size_from = 1
+
+[sub_resource type="Resource" id="key_5"]
+script = ExtResource("2")
+frame = 23
+anchor = 1
+look_at = 0
+back = -5.0
+side = 0.9
+height = 1.9
+look_height = 1.45
+fov = 48.0
+ease = 5
+size_from = 1
+
+[sub_resource type="Resource" id="key_6"]
+script = ExtResource("2")
+frame = 33
+anchor = 1
+look_at = 0
+back = -4.4
+side = 0.7
+height = 1.7
+look_height = 1.45
+fov = 48.0
+ease = 5
+size_from = 1
+
+[sub_resource type="Resource" id="key_7"]
+script = ExtResource("2")
+frame = 62
+anchor = 1
+look_at = 0
+back = -4.8
+side = 0.6
+height = 1.75
+look_height = 1.45
+fov = 48.0
+ease = 5
+size_from = 1
+
+[resource]
+script = ExtResource("1")
+fps = 30
+keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4"), SubResource("key_5"), SubResource("key_6"), SubResource("key_7")])
+heroes_only = true
+hides_tags = true

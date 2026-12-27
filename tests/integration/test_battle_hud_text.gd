@@ -74,7 +74,7 @@ func test_five_enemies_no_text_under_minimum_cut_off_or_off_screen() -> void:
 			var wide := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_now).x
 			assert_bool(wide <= rect.size.x + 1.0).override_failure_message(
 					"'%s' is cut off: needs %d px, has %d" % [text, wide, rect.size.x]).is_true()
-	assert_int(checked).is_greater(15)
+	assert_int(checked).is_greater(8)  # the cards and round buttons draw most of it
 
 
 func test_the_hud_uses_the_saira_theme() -> void:

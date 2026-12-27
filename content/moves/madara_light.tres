@@ -6,9 +6,9 @@
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
-multiplier = 0.56
-hits = 3
-hit_weights = Array[float]([1.0, 1.0, 2.0])
+multiplier = 0.9
+hits = 4
+hit_weights = Array[float]([1.0, 1.0, 1.5, 2.5])
 target = 1
 timing = 0
 
@@ -16,7 +16,7 @@ timing = 0
 script = ExtResource("move_data")
 id = &"madara_light"
 display_name = "Great Fire Annihilation"
-description = "Three bursts of fire across every enemy. The last is the biggest."
+description = "One wall of fire rolls over every enemy and burns for four hits. The last is the biggest."
 kind = 1
 skill_point_change = -1
 energy_gain = 29

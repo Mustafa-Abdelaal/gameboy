@@ -10,7 +10,7 @@
 script = ExtResource("1")
 id = &"kiana_weapon"
 display_name = "Starshot (placeholder)"
-description = "PLACEHOLDER weapon, the signature weapon of kiana. Class: gun."
+description = "The signature weapon of Kiana. Class: gun."
 weapon_class = &"gun"
 rarity = 3
 max_hp = 120

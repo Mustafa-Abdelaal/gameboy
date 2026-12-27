@@ -14,3 +14,4 @@ flash_size = 0.2
 spark_count = 3
 ring_radius = 0.8
 hit_scene = ExtResource("2")
+element_spark = false

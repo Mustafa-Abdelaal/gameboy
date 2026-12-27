@@ -153,6 +153,8 @@ extends Resource
 ## Effect shown when the unit arrives with its wave, and when it falls. Null = none.
 @export var appear_fx: MomentFx
 @export var defeat_fx: MomentFx
+## Effect during the victory move. Null = none.
+@export var victory_fx: MomentFx
 ## Procedural motion for models without a skeleton.
 @export var motion_style: MotionStyle
 

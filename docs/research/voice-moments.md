@@ -6,7 +6,7 @@ Japanese recordings from Honkai: Star Rail for six heroes, saved for the next jo
 - The subtitle says what the Japanese says; the game's own English text is freer.
 - **Ally downed** does not exist in the game for any of these heroes, so there is no line for it.
 - Phainon: only his normal form is here. The game also has lines for his transformed form ("Divine Vessel").
-- Archer's ultimate-ready line is his 27-second chant, which the Japanese recording speaks in English. It is too long to play over a fight without cutting.
+- Archer's ultimate-ready line is only the first sentence of his 27-second chant, which the Japanese recording speaks in English.
 - "Battle start" is the game's "danger alert" line, "weakness break" its "weakness break" opening line, "ultimate ready" its "ultimate: activate" line.
 
 | File (under `assets/audio/`) | Hero | Moment | Japanese | English subtitle | Seconds |
@@ -46,7 +46,7 @@ Japanese recordings from Honkai: Star Rail for six heroes, saved for the next jo
 | `archer/voice/archer_battle_start.wav` | Archer | battle start | …さて、どうする？ | ...Well, what will you do? | 1.5 |
 | `archer/voice/archer_turn_start_1.wav` | Archer | turn start 1 | 私の出番か？ まったく、忙しいことだ。 | My turn? Honestly, always something. | 3.9 |
 | `archer/voice/archer_turn_start_2.wav` | Archer | turn start 2 | フン、懲りない奴だ。 | Hmph. You never learn. | 2.0 |
-| `archer/voice/archer_ultimate_ready.wav` | Archer | ultimate ready | (spoken in English in the Japanese recording) I am the bone of my sword. Steel is my body, and fire is my blood. I have created over a thousand blades. Unknown to Death. Nor known to Life. Have withstood pain to create many weapons. Yet, those hands will never hold anything. So as I pray— | I am the bone of my sword. Steel is my body, and fire is my blood. I have created over a thousand blades. Unknown to Death. Nor known to Life. Have withstood pain to create many weapons. Yet, those hands will never hold anything. So as I pray— | 26.8 |
+| `archer/voice/archer_ultimate_ready.wav` | Archer | ultimate ready | (spoken in English in the Japanese recording) I am the bone of my sword. | I am the bone of my sword. | 2.7 |
 | `archer/voice/archer_weakness_break.wav` | Archer | weakness break | 機は熟した。災禍を断つ。 | The time is ripe. I will cut off this calamity. | 2.6 |
 | `archer/voice/archer_revived.wav` | Archer | revived | 無様を見せた。取り返すぞ！ | I made a sorry sight. I'll make up for it! | 3.1 |
 | `archer/voice/archer_healed.wav` | Archer | healed | 頼りになるな。いい判断だ。 | You are reliable. Good call. | 2.4 |

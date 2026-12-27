@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, shadows_disabled;
-// A single flame that faces the camera: a fire left burning on the floor.
+// A single flame that faces the camera: a fire left burning on the floor. A small piece of the same drawing as the wall.
 #include "res://game/battle/madara_fire_common.gdshaderinc"
 
 uniform float seed = 0.0;
@@ -14,13 +14,12 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 at = vec2(UV.x, 1.0 - UV.y);
-	vec4 n = texture(licks, at * 0.5 + vec2(seed, -time_s * 0.35));
-	float tongue = texture(licks, vec2(at.x * 0.45 + seed + (n.b - 0.5) * 0.2, -at.y * 0.45 + time_s * 1.1)).g;
-	float x = (at.x - 0.5) * 2.0 + (n.a - 0.5) * 0.7 * at.y;
-	float body = 1.0 - abs(x) / max(1.0 - at.y * 0.85, 0.1) - at.y * 0.35 + (tongue - 0.45) - erode * 1.3;
-	if (body < 0.18) {
+	// The flame stands 1 high on a card of 1 by 1; drawn as fire of 1.5 m that bursts from 2 m below, so it points up.
+	vec2 m = vec2((UV.x - 0.5) * 4.0, (1.0 - UV.y) * 4.0);
+	vec4 c = fire(m, 2.0, vec2(0.95, 1.5) * (1.0 - erode * 0.6), seed, 0.0, 0.5, erode);
+	// A rounded foot instead of the card's straight one.
+	if (c.a < 0.0 || m.y < 0.4 * m.x * m.x) {
 		discard;
 	}
-	ALBEDO = fire_colour(0.34 + smoothstep(0.38, 0.46, body) * 0.27 + smoothstep(0.6, 0.9, body) * 0.25);
+	ALBEDO = c.rgb;
 }

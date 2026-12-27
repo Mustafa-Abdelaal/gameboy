@@ -60,7 +60,7 @@ Effects in `sfx/flame_reaver/Ev_sfx_*.wav`, Japanese voice in `flame_reaver/voic
 
 ## Archer, Saber and Mydei voices (from Honkai: Star Rail, exported 2026-12-19)
 
-Same export and file rules as Welt's below. In `<hero>/voice/`, named `Ev_vo_avatar_<event>_<hero>_NN.wav`: `atk_cast` (basic attack), `skill_cast01` (light and heavy move), `ultra_skill_cast` (ultimate), `hit_light` and `hit_heavy` (being hit), `die` (defeat). Half of each event's sounds in the pack are silent; only the audible ones are kept. **All voices are Japanese** with English subtitles. Saber and Archer have no English voice at all; Welt and Mydei were swapped to the Japanese pack on 2026-12-26 (Mydei's `skill_cast01` takes are 01, 03 and 04: in Japanese, 02 is not the line used).
+Same export and file rules as Welt's below. In `<hero>/voice/`, named `Ev_vo_avatar_<event>_<hero>_NN.wav`: `atk_cast` (basic attack), `skill_cast01` (light and heavy move), `ultra_skill_cast` (ultimate), `atk02_cast` (Archer only: his light attack, the follow-up lines), `hit_light` and `hit_heavy` (being hit), `die` (defeat). Half of each event's sounds in the pack are silent; only the audible ones are kept. **All voices are Japanese** with English subtitles. Saber and Archer have no English voice at all; Welt and Mydei were swapped to the Japanese pack on 2026-12-26 (Mydei's `skill_cast01` takes are 01, 03 and 04: in Japanese, 02 is not the line used).
 
 ## Phainon and Gilgamesh voices (from Honkai: Star Rail, exported 2026-12-25)
 

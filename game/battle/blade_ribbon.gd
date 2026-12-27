@@ -5,6 +5,8 @@ extends RefCounted
 ## While the fighter is frozen on a hit the ribbon does not get older (for at most `blade_hold` seconds).
 
 const TURN_STEP := 0.09  # radians between two drawn slices  # tune-ok
+const LIGHT_TURN_STEP := 0.025  # the same for a ribbon of light (`blade_soft`): fine threads show every joint  # tune-ok
+const LIGHT_STEP := 0.04  # and metres the tip moves between two of them  # tune-ok
 const MOST_STEPS := 24  # slices between two frames at most  # tune-ok
 const STILL := 0.0005  # metres the tip may drift and still count as frozen  # tune-ok
 const TINY := 0.0001  # avoids dividing by zero  # tune-ok
@@ -84,7 +86,10 @@ func draw(mesh: ImmediateMesh, camera: Vector3) -> void:
 	var travelled := 0.0
 	var was := _tips[0]
 	for i in count - 1:
-		var steps := clampi(ceili(_turns[i].angle_to(_turns[i + 1]) / TURN_STEP), 1, MOST_STEPS)
+		var turned := _turns[i].angle_to(_turns[i + 1])
+		var steps := clampi(ceili(turned / TURN_STEP), 1, MOST_STEPS)
+		if layer.blade_soft > 0.0:
+			steps = clampi(ceili(maxf(turned / LIGHT_TURN_STEP, _tips[i].distance_to(_tips[i + 1]) / LIGHT_STEP)), 1, 2 * MOST_STEPS)  # tune-ok
 		var gap := maxf(_times[i + 1] - _times[i], TINY)
 		var first := points.size()
 		var began := travelled
@@ -104,7 +109,7 @@ func draw(mesh: ImmediateMesh, camera: Vector3) -> void:
 		if age > 1.0:
 			continue
 		var inner: Vector3 = (points[i][0] as Vector3).lerp(points[i][1], layer.blade_from)
-		var outer: Vector3 = points[i][1]
+		var outer: Vector3 = (points[i][0] as Vector3).lerp(points[i][1], layer.blade_reach)
 		if hold.bare:
 			var along: Vector3 = points[mini(i + 1, points.size() - 1)][1] - points[maxi(i - 1, 0)][1]
 			var side := along.cross(camera - outer).normalized() * layer.limb_width * _scale * 0.5  # tune-ok

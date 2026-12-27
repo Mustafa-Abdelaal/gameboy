@@ -1,0 +1,364 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_chunks.gdshader" id="chunks"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_flare.gdshader" id="flare"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_magma.gdshader" id="magma"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_torn.gdshader" id="torn"]
+
+[ext_resource type="ArrayMesh" path="res://assets/effects/archer/heavy_rock.obj" id="rock"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = -3
+shader = ExtResource("flare")
+shader_parameter/color_core = Color(1, 0.4, 0.35, 1)
+shader_parameter/color_body = Color(0.75, 0.06, 0.13, 1)
+shader_parameter/color_edge = Color(0.25, 0, 0.05, 1)
+shader_parameter/glow = 0.8
+shader_parameter/glow_fall = 2.6
+shader_parameter/intensity = 1.0
+shader_parameter/cover = 0.3
+shader_parameter/floor_cut = 0
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"sky_glow"
+material = SubResource("m0")
+shape = 0
+delay = 0
+life = 0.8
+size_start = 12
+size_end = 14
+offset = Vector3(0, 1.8, 0)
+fade_in = 0.05
+fade_out = 0.2
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = -2
+shader = ExtResource("torn")
+shader_parameter/kind = 0
+shader_parameter/color_dark = Color(0.4, 0.05, 0.13, 1)
+shader_parameter/color_body = Color(0.75, 0.17, 0.27, 1)
+shader_parameter/color_hot = Color(1, 0.5, 0.5, 1)
+shader_parameter/hot_energy = 0.9
+shader_parameter/hot_edge = 0.5
+shader_parameter/soft = 0.3
+shader_parameter/floor_cut = -0.5
+shader_parameter/torn_start = 0.0
+shader_parameter/torn_end = 0.1
+shader_parameter/grain = Vector2(9, 7)
+shader_parameter/speed = 0.12
+shader_parameter/seed = 1
+shader_parameter/opacity = 0.75
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"low_cloud_a"
+material = SubResource("m1")
+shape = 0
+delay = 0
+life = 0.8
+size_start = 5.5
+size_end = 6
+offset = Vector3(-5.6, 0.3, 2.5)
+fade_in = 0.1
+fade_out = 0.2
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = -2
+shader = ExtResource("torn")
+shader_parameter/kind = 0
+shader_parameter/color_dark = Color(0.4, 0.05, 0.13, 1)
+shader_parameter/color_body = Color(0.75, 0.17, 0.27, 1)
+shader_parameter/color_hot = Color(1, 0.5, 0.5, 1)
+shader_parameter/hot_energy = 0.9
+shader_parameter/hot_edge = 0.5
+shader_parameter/soft = 0.3
+shader_parameter/floor_cut = -0.5
+shader_parameter/torn_start = 0.0
+shader_parameter/torn_end = 0.1
+shader_parameter/grain = Vector2(9, 7)
+shader_parameter/speed = 0.12
+shader_parameter/seed = 9
+shader_parameter/opacity = 0.75
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"low_cloud_b"
+material = SubResource("m2")
+shape = 0
+delay = 0
+life = 0.8
+size_start = 5.5
+size_end = 6
+offset = Vector3(5.6, 0.3, 2.5)
+fade_in = 0.1
+fade_out = 0.2
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 0
+shader = ExtResource("magma")
+shader_parameter/color_heart = Color(1.3, 0.72, 0.13, 1)
+shader_parameter/color_skin = Color(0.9, 0.09, 0.14, 1)
+shader_parameter/color_deep = Color(0.32, 0.01, 0.05, 1)
+shader_parameter/color_vein = Color(1, 0.72, 0.55, 1)
+shader_parameter/heart_energy = 2.5
+shader_parameter/vein_energy = 2.2
+shader_parameter/heart_size = 0.32
+shader_parameter/heart_low = -0.25
+shader_parameter/veins = 10
+shader_parameter/vein_sharp = 9
+shader_parameter/crawl = 0.3
+shader_parameter/floor_fade = 0.15
+shader_parameter/opacity = 0.92
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"dome"
+material = SubResource("m3")
+shape = 2
+delay = 0
+life = 0.8
+size_start = 4.2
+size_end = 6.0
+grow_power = 5
+fade_in = 0.04
+fade_out = 0.06
+
+[sub_resource type="ShaderMaterial" id="m4"]
+render_priority = 1
+shader = ExtResource("torn")
+shader_parameter/color_dark = Color(0.2, 0.015, 0.035, 1)
+shader_parameter/color_body = Color(0.75, 0.07, 0.11, 1)
+shader_parameter/color_hot = Color(1, 0.3, 0.25, 1)
+shader_parameter/hot_energy = 0.9
+shader_parameter/kind = 1
+shader_parameter/hot_edge = 0.2
+shader_parameter/soft = 0.14
+shader_parameter/torn_start = 0.1
+shader_parameter/torn_end = 0.35
+shader_parameter/grain = Vector2(9, 4)
+shader_parameter/speed = 0.3
+shader_parameter/twist = 2.5
+shader_parameter/hole = 0.25
+shader_parameter/seed = 1
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("layer")
+name = &"disc_low"
+material = SubResource("m4")
+shape = 1
+delay = 0.03
+life = 0.77
+size_start = 8
+size_end = 12
+offset = Vector3(0, 3.4, 0)
+rotation_degrees = Vector3(7, 0, -5)
+grow_power = 4
+fade_in = 0.08
+fade_out = 0.08
+
+[sub_resource type="ShaderMaterial" id="m5"]
+render_priority = 1
+shader = ExtResource("torn")
+shader_parameter/color_dark = Color(0.2, 0.015, 0.035, 1)
+shader_parameter/color_body = Color(0.75, 0.07, 0.11, 1)
+shader_parameter/color_hot = Color(1, 0.3, 0.25, 1)
+shader_parameter/hot_energy = 0.9
+shader_parameter/kind = 1
+shader_parameter/hot_edge = 0.2
+shader_parameter/soft = 0.14
+shader_parameter/torn_start = 0.1
+shader_parameter/torn_end = 0.35
+shader_parameter/grain = Vector2(8, 3.5)
+shader_parameter/speed = 0.4
+shader_parameter/twist = 3
+shader_parameter/hole = 0.15
+shader_parameter/seed = 5
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("layer")
+name = &"disc_high"
+material = SubResource("m5")
+shape = 1
+delay = 0.05
+life = 0.75
+size_start = 9
+size_end = 16
+offset = Vector3(0, 4.7, 0)
+rotation_degrees = Vector3(-6, 0, 6)
+grow_power = 4
+fade_in = 0.08
+fade_out = 0.08
+
+[sub_resource type="ShaderMaterial" id="m6"]
+render_priority = 2
+shader = ExtResource("torn")
+shader_parameter/color_dark = Color(0.16, 0.01, 0.025, 1)
+shader_parameter/color_body = Color(0.5, 0.03, 0.06, 1)
+shader_parameter/color_hot = Color(1, 0.3, 0.25, 1)
+shader_parameter/hot_energy = 0.9
+shader_parameter/kind = 2
+shader_parameter/hot_edge = 0.1
+shader_parameter/soft = 0.16
+shader_parameter/torn_start = 0.72
+shader_parameter/torn_end = 0.85
+shader_parameter/grain = Vector2(12, 2)
+shader_parameter/speed = -0.4
+shader_parameter/seed = 8
+shader_parameter/opacity = 0.75
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("layer")
+name = &"band_high"
+material = SubResource("m6")
+shape = 3
+delay = 0.04
+life = 0.76
+size_start = 5.4
+size_end = 7.0
+height = 0.7
+offset = Vector3(0, 1.9, 0)
+rotation_degrees = Vector3(-5, 0, 4)
+grow_power = 4
+fade_in = 0.08
+fade_out = 0.08
+
+[sub_resource type="ShaderMaterial" id="m7"]
+render_priority = 3
+shader = ExtResource("chunks")
+shader_parameter/motion = 2
+shader_parameter/color_dark = Color(0.03, 0.004, 0.008, 1)
+shader_parameter/color_lit = Color(0.3, 0.05, 0.045, 1)
+shader_parameter/color_edge = Color(1, 0.25, 0.15, 1)
+shader_parameter/edge_intensity = 0.5
+shader_parameter/tumble = 5.0
+shader_parameter/burst_speed = 15.0
+shader_parameter/burst_drag = 2.4
+shader_parameter/fall = 5.0
+shader_parameter/upward_bias = 0.75
+shader_parameter/floor_y = -0.8
+shader_parameter/stagger = 0.1
+shader_parameter/size_min = 0.05
+shader_parameter/size_max = 0.26
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("layer")
+name = &"rocks"
+material = SubResource("m7")
+shape = 4
+delay = 0
+life = 0.8
+size_start = 1
+size_end = 1
+offset = Vector3(0, 0.8, 0)
+count = 90
+seed_value = 3
+fade_in = 0
+fade_out = 0.08
+mesh = ExtResource("rock")
+
+[sub_resource type="ShaderMaterial" id="m8"]
+render_priority = 3
+shader = ExtResource("streaks")
+shader_parameter/motion = 2
+shader_parameter/color_a = Color(1, 0.9, 0.5, 1)
+shader_parameter/color_b = Color(1, 0.12, 0.12, 1)
+shader_parameter/intensity = 2.5
+shader_parameter/burst_speed = 17.0
+shader_parameter/burst_drag = 2.4
+shader_parameter/fall = 2.0
+shader_parameter/upward_bias = 0.8
+shader_parameter/floor_y = -0.8
+shader_parameter/stagger = 0.15
+shader_parameter/size_min = 0.014
+shader_parameter/size_max = 0.034
+shader_parameter/stretch = 3.0
+shader_parameter/max_length = 0.7
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("layer")
+name = &"embers"
+material = SubResource("m8")
+shape = 5
+delay = 0
+life = 0.8
+size_start = 1
+size_end = 1
+offset = Vector3(0, 0.6, 0)
+count = 80
+seed_value = 11
+fade_in = 0
+fade_out = 0.08
+
+[sub_resource type="ShaderMaterial" id="m9"]
+render_priority = 3
+shader = ExtResource("chunks")
+shader_parameter/motion = 3
+shader_parameter/color_dark = Color(0.03, 0.004, 0.008, 1)
+shader_parameter/color_lit = Color(0.3, 0.05, 0.045, 1)
+shader_parameter/color_edge = Color(1, 0.25, 0.15, 1)
+shader_parameter/edge_intensity = 0.5
+shader_parameter/tumble = 2.0
+shader_parameter/radius_min = 3.4
+shader_parameter/radius_max = 8.0
+shader_parameter/height_min = 0.1
+shader_parameter/height_max = 1.5
+shader_parameter/turns = 0.04
+shader_parameter/stagger = 0.05
+shader_parameter/size_min = 0.05
+shader_parameter/size_max = 0.24
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("layer")
+name = &"rocks_hanging"
+material = SubResource("m9")
+shape = 4
+delay = 0.05
+life = 0.8
+size_start = 1
+size_end = 1
+mesh = ExtResource("rock")
+count = 70
+seed_value = 21
+fade_in = 0
+fade_out = 0.05
+
+[sub_resource type="ShaderMaterial" id="m10"]
+render_priority = 2
+shader = ExtResource("torn")
+shader_parameter/color_dark = Color(0.16, 0.01, 0.025, 1)
+shader_parameter/color_body = Color(0.5, 0.03, 0.06, 1)
+shader_parameter/color_hot = Color(1, 0.3, 0.25, 1)
+shader_parameter/hot_energy = 0.9
+shader_parameter/kind = 2
+shader_parameter/hot_edge = 0.1
+shader_parameter/soft = 0.16
+shader_parameter/torn_start = 0.72
+shader_parameter/torn_end = 0.85
+shader_parameter/grain = Vector2(12, 2)
+shader_parameter/speed = -0.4
+shader_parameter/seed = 3
+shader_parameter/opacity = 0.75
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("layer")
+name = &"band_low"
+material = SubResource("m10")
+shape = 3
+delay = 0.04
+life = 0.76
+size_start = 5.4
+size_end = 7.0
+height = 0.5
+offset = Vector3(0, 0.9, 0)
+rotation_degrees = Vector3(4, 0, -3)
+grow_power = 4
+fade_in = 0.08
+fade_out = 0.08
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10")])

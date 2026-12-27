@@ -7,6 +7,8 @@ script = ExtResource("1_ebfln")
 id = &"madara"
 character_id = &"madara"
 marks = {
+"custom/Madara_Heavy_SusanooSweep": PackedFloat32Array(1.6, 2.0667, 2.8333, 2.8333),
+"custom/Madara_Light_GreatFire": PackedFloat32Array(2.167, 2.4, 2.633, 2.9),
 "imported/Shared_mydei_basic": PackedFloat32Array(0.467),
 "imported/Shared_mydei_heavy": PackedFloat32Array(0.7, 1.417, 2.183),
 "imported/Shared_mydei_light": PackedFloat32Array(0.133, 0.3),

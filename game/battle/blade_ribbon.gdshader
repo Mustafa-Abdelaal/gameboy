@@ -22,6 +22,7 @@ uniform float body = 0.5;   // where the dark inside turns into the body colour
 uniform float by_order = 0.4;
 uniform float opacity = 1.0;
 uniform float pull = 0.0;
+uniform float soft = 0.0; // 0: every edge is cut like paper; above 0: edges melt over this share of the ribbon, like light
 
 void vertex() {
 	vec3 to_camera = CAMERA_POSITION_WORLD - VERTEX; // the points are places in the world
@@ -29,7 +30,7 @@ void vertex() {
 }
 
 float cut(float value, float at) {
-	return clamp((value - at) / max(fwidth(value), 0.0001) + 0.5, 0.0, 1.0);
+	return clamp((value - at) / max(max(fwidth(value), soft), 0.0001) + 0.5, 0.0, 1.0);
 }
 
 void fragment() {
@@ -45,5 +46,6 @@ void fragment() {
 	vec3 col = mix(low, mid, cut(w + (n - 0.5) * 1.1, body));
 	col = mix(col, high * heat, max(razor, front));
 	ALBEDO = col;
-	ALPHA = alive * opacity * strength;
+	float melts = soft > 0.0 ? smoothstep(0.0, soft, 1.0 - UV.x) * smoothstep(0.0, soft, w) : 1.0; // no hard end at the tip or the hand
+	ALPHA = alive * melts * opacity * strength;
 }

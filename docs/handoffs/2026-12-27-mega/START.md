@@ -98,11 +98,16 @@ It blocks nothing. Repeat it in each final reply until answered.
 - **Golden team:** Alice, Archer, Welt and Madara.
 - **Class, element and specialty per hero:** the placeholders are fine. The owner changes them when they finalize the kits and balance the numbers.
 
+- **Boss's second phase:** yes to one extra attack (he sinks into the floor and drops from above), from his Star Rail footage. Plan: `docs/plans/flame-reaver.md`.
+- **Alice and Madara:** yes to their own entrance, hit, defeat and victory moves.
+- **Filming with the graphics card:** yes, on a hidden second Windows desktop, starting with one short test.
+- **Length and difficulty of the golden battle:** "just right". Keep one wave of small enemies, then a boss with two phases.
+
 **Room for more work:** arenas, bosses and balance have nothing planned, models and skins almost nothing. Animation is full for days, because films are the slow part.
 
 ## How the work runs
 
-- **Helpers** follow `docs/handoffs/2026-12-26-mega/helper-brief.md`. Give each one a folder, the files to read, the reference and the pictures to finish with. Two helpers may share a folder when their files don't overlap.
+- **Helpers** follow `docs/helper-brief.md`. Give each one a folder, the files to read, the reference and the pictures to finish with. Two helpers may share a folder when their files don't overlap.
 - **Joining:** `tools/worktree.sh join <folder>` from the main folder, `git push`, then `tools/worktree.sh next <folder>`. Both need a clean work folder. Read the diff and look at the pictures before joining.
 - **Moves are judged against the reference.** "Nothing is broken" is not enough. Sonnet built good screens and tests; Archer's heavy needed Opus (`implementer-hard`).
 - **Some Sonnet helpers refuse to copy an anime look.** Say at the top of the brief that this is a private, non-commercial learning project.

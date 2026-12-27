@@ -3,12 +3,14 @@ extends SceneTree
 ##   tools/godot.sh headless --script res://assets/props/madara_susanoo/make_susanoo_props.gd
 ## Writes meshes, materials and clips into assets/props/madara_susanoo/ and the scene
 ## content/presentation/props/madara_susanoo.tscn. Clips are named like the prop verbs: appear, hover, fade;
-## sign is the pose with hand signs and no blades, raise holds all four blades up. The blades and the torn flames are
+## sign is the pose with hand signs and no blades, raise holds all four blades up, four_blades is his whole heavy attack in
+## real seconds (make_four_blades.py works it out and writes four_blades.json). The blades and the torn flames are
 ## made here: plain flat sheets on the arm bones, drawn by susanoo_blade / susanoo_flame.gdshader. Look numbers only.
 
 const DIR := "res://assets/props/madara_susanoo"
 const GLB := DIR + "/madara_susanoo.glb"
 const SCENE := "res://content/presentation/props/madara_susanoo.tscn"
+const BLOWS := DIR + "/four_blades.json"
 const PROP := DIR + "/susanoo_prop.gd"
 ## A prop cue shows it at this "size": the giant is built in metres, so the scene shrinks it by this.
 const SIZE := 5.0
@@ -30,6 +32,7 @@ const LOOKS := {
 	"Ribs": ["ribs", 1],
 	"Eyes": ["eyes", 2],
 	"Blade": ["blade", 3],
+	"Trails": ["trail", 2],
 	"Motes": ["motes", 4],
 }
 ## The torn flames on each arm, metres. bone, bone at its other end: from, to (shares of that length), half width.
@@ -88,7 +91,17 @@ func _initialize() -> void:
 			piece.skin = load(path)
 			piece.skeleton = NodePath("..")
 	total += _sheets(root, stand, bones)
-	_player(root, made.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer)
+	var blows: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(BLOWS))
+	# beside the stand, not in it: the giant glides forward in a blow and the light it leaves stays
+	var trails := Node3D.new()
+	trails.name = "Trails"
+	trails.transform = stand.transform
+	root.add_child(trails)
+	trails.owner = root
+	var light := _save_mesh(_swept(blows["trails"]), "Trails", "trails")
+	_piece(trails, root, "Trails", light)
+	total += _triangles(light)
+	_player(root, blows, stand.position, made.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer)
 	made.free()
 	# the pose it has when nothing plays
 	var player := root.get_node("AnimationPlayer") as AnimationPlayer
@@ -210,7 +223,7 @@ func _piece(parent: Node3D, owner_node: Node3D, key: String, mesh: Mesh) -> Mesh
 	return node
 
 
-func _player(root: Node3D, source: AnimationPlayer) -> void:
+func _player(root: Node3D, blows: Dictionary, stand: Vector3, source: AnimationPlayer) -> void:
 	var library := AnimationLibrary.new()
 	var hover := _pose_clip(source.get_animation(&"hover"))
 	library.add_animation(&"hover", hover)
@@ -218,12 +231,13 @@ func _player(root: Node3D, source: AnimationPlayer) -> void:
 	library.add_animation(&"raise", _pose_clip(source.get_animation(&"raise")))
 	library.add_animation(&"appear", _still(hover))
 	library.add_animation(&"fade", _still(hover))
-	var whole := {"build": [[0.0, 1.0]], "dissolve": [[0.0, 0.0]], "blades": [[0.0, 1.0]], "flames": [[0.0, ARMED_FLAMES]]}
+	var whole := {"build": [[0.0, 1.0]], "dissolve": [[0.0, 0.0]], "blades": [[0.0, 1.0]], "flames": [[0.0, ARMED_FLAMES]], "moment": [[0.0, -10.0]]}
 	_knobs(library.get_animation(&"hover"), whole, {})
 	_knobs(library.get_animation(&"raise"), whole, {})
 	_knobs(library.get_animation(&"sign"), whole, {"blades": [[0.0, 0.0]], "flames": [[0.0, 1.0]]})
 	_knobs(library.get_animation(&"appear"), whole, {"build": [[0.0, 0.0], [0.92, 1.0], [1.0, 1.0]]})
 	_knobs(library.get_animation(&"fade"), whole, {"dissolve": [[0.0, 0.0], [1.0, 1.0]]})
+	library.add_animation(&"four_blades", _blows_clip(blows, stand))
 	var path := DIR + "/susanoo_clips.res"
 	_check(ResourceSaver.save(library, path, ResourceSaver.FLAG_COMPRESS), path)
 	var player := AnimationPlayer.new()
@@ -249,6 +263,57 @@ func _pose_clip(source: Animation) -> Animation:
 			if key % 8 == 0 or key == count - 1:
 				clip.rotation_track_insert_key(made, source.track_get_key_time(track, key) / source.length, source.track_get_key_value(track, key))
 	return clip
+
+
+## The heavy attack: every bone at every frame, the glide of the whole giant, and the sliders.
+func _blows_clip(blows: Dictionary, stand: Vector3) -> Animation:
+	var clip := Animation.new()
+	var fps: float = blows["fps"]
+	clip.length = blows["length"]
+	var glide := clip.add_track(Animation.TYPE_POSITION_3D)
+	clip.track_set_path(glide, NodePath("Stand"))
+	for i in (blows["glide"] as Array).size():
+		clip.position_track_insert_key(glide, i / fps, stand + Vector3(0.0, 0.0, blows["glide"][i]) / SIZE)
+	for bone: String in blows["bones"]:
+		_turns(clip, bone, blows["bones"][bone], fps)
+	for bone: String in blows["held"]:
+		_turns(clip, bone, [blows["held"][bone]], fps)
+	_knobs(clip, blows["knobs"], {})
+	_knobs(clip, {"moment": [[0.0, 0.0], [clip.length, clip.length]]}, {})
+	return clip
+
+
+func _turns(clip: Animation, bone: String, keys: Array, fps: float) -> void:
+	var track := clip.add_track(Animation.TYPE_ROTATION_3D)
+	clip.track_set_path(track, NodePath("Stand/Skeleton3D:" + bone))
+	for i in keys.size():
+		var q: Array = keys[i]
+		clip.rotation_track_insert_key(track, i / fps, Quaternion(q[0], q[1], q[2], q[3]).normalized())
+
+
+## The surfaces the falling blades sweep. UV: the second of the clip, and the share along the blade.
+func _swept(trails: Array) -> Array:
+	var points := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var faces := PackedInt32Array()
+	for trail: Array in trails:
+		var wide: int = (trail[0][1] as Array).size()
+		var first := points.size()
+		for row in trail.size():
+			for k in wide:
+				var p: Array = trail[row][1][k]
+				points.append(Vector3(p[0], p[1], p[2]))
+				uvs.append(Vector2(trail[row][0], float(k) / (wide - 1)))
+		for row in trail.size() - 1:
+			for k in wide - 1:
+				var a := first + row * wide + k
+				faces.append_array([a, a + 1, a + wide, a + 1, a + wide + 1, a + wide])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = faces
+	return arrays
 
 
 func _still(source: Animation) -> Animation:

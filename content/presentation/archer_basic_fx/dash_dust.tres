@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/archer_basic_fx/palette.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/smoke_sheet.png" id="smoke_sheet"]
+
+[sub_resource type="Curve" id="shoot"]
+_data = [Vector2(0, 0.55), 0.0, 1.6, 1, 1, Vector2(0.25, 0.95), 1.6, 0.06667, 1, 1, Vector2(1, 1), 0.06667, 0.0, 1, 1]
+point_count = 3
+
+[sub_resource type="Resource" id="back"]
+script = ExtResource("ramp")
+name = &"back"
+kind = 3
+texture = ExtResource("smoke_sheet")
+delay = 0
+life = 0.5
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+flipbook = Vector2(4, 4)
+size_curve = SubResource("shoot")
+spark_count = 16
+spark_size = 0.6
+bit_size_min = 0.5
+bit_direction = Vector3(1, 0, 0)
+bit_flatness = 1
+spark_spread_degrees = 180
+spark_speed = 5
+spark_speed_min_share = 0.2
+spark_damping_min_share = 3
+spark_damping_max_share = 5
+floor_fade = 0.06
+spark_gravity = -0.3
+bit_life_spread = 0.35
+edge_soft = 0.2
+opacity = 0.55
+body_fade = 0.35
+draw_order = -1
+offset = Vector3(0, 0.12, 0)
+spark_emit_radius = 0.35
+additive = false
+
+[sub_resource type="Resource" id="round"]
+script = ExtResource("ramp")
+name = &"round"
+kind = 3
+texture = ExtResource("smoke_sheet")
+delay = 0.033
+life = 0.42
+tone_low = &"smoke"
+tone_mid = &"smoke"
+tone_high = &"smoke"
+flipbook = Vector2(4, 4)
+size_curve = SubResource("shoot")
+spark_count = 8
+spark_size = 0.45
+bit_size_min = 0.5
+bit_direction = Vector3(0, 0.3, 0)
+bit_flatness = 0.7
+spark_spread_degrees = 180
+spark_speed = 3
+spark_speed_min_share = 0.2
+spark_damping_min_share = 3
+spark_damping_max_share = 5
+floor_fade = 0.06
+spark_gravity = -0.3
+bit_life_spread = 0.35
+edge_soft = 0.2
+opacity = 0.55
+body_fade = 0.35
+draw_order = -1
+offset = Vector3(0, 0.12, 0)
+spark_emit_radius = 0.35
+additive = false
+
+[resource]
+script = ExtResource("look")
+id = &"archer_basic_dash_dust"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("back"), SubResource("round")])

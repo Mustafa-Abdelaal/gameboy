@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Flash_01.png" id="r1"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"spark"
+shape = 0
+texture = ExtResource("r1")
+billboard_scales = true
+size_start = 0.5
+size_end = 0.9
+life = 0.14
+peak = 0.1
+color = Color(1, 0.4, 0.15, 1)
+brightness = 1.2
+offset = Vector3(0, 0, 0.5)
+offset_in_view = true
+
+[resource]
+script = ExtResource("1")
+id = &"archer_heavy_hit"
+palette = ExtResource("r0")
+layers = Array[ExtResource("2")]([SubResource("l0")])

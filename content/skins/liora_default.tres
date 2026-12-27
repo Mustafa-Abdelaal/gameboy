@@ -4,11 +4,13 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="1_73haa"]
 [ext_resource type="PackedScene" path="res://assets/weapons/pistol.tscn" id="w1"]
 [ext_resource type="Resource" path="res://content/presentation/styles/gun_amber.tres" id="st1"]
+[ext_resource type="Texture2D" path="res://assets/icons/liora.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("1_73haa")
 id = &"liora_default"
 display_name = "Liora (Moss)"
+portrait = ExtResource("portrait_tex")
 placeholder_color = Color(0.3, 0.75, 0.4, 1)
 model_scene = ExtResource("2_model")
 weapon_scene = ExtResource("w1")

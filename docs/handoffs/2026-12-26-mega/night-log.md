@@ -1,6 +1,6 @@
 # Night log, 26 December 2026
 
-> Started 01:35, ended 12:57 on 26 December. The plan is `START.md`, the rules every helper gets are `helper-brief.md`. After a crash: `START.md`, section 6.
+> Started 01:35, ended 12:57 on 26 December. The plan is `START.md`, the rules every helper gets are `docs/helper-brief.md`. After a crash: `START.md`, section 6.
 
 ## Running now
 | Helper | Job | Folder | Agent id |

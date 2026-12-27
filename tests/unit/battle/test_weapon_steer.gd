@@ -131,6 +131,22 @@ func test_the_shield_never_sinks_into_the_floor_and_can_stand_on_it() -> void:
 	assert_float(_seen.lowest).is_equal_approx(0.0, 0.02)
 
 
+func test_a_hold_that_lets_go_leaves_the_weapon_standing_and_the_arm_to_the_clip() -> void:
+	var stand := _hold(Vector3(0.9, 0.0, 0.1))
+	stand.stands = true
+	stand.let_go = true
+	var view := _mash({&"alone": stand})
+	await _run(view, STEP)
+	var hung: Vector3 = _seen.hand
+	view.steer_weapon(_path(["6 alone", "40 alone", "50 free"]), FPS)
+	await _run(view, 0.6)
+	assert_float(_seen.lowest).is_equal_approx(0.0, 0.02)
+	assert_float(absf(_seen.grip.x)).is_equal_approx(0.9, NEAR)
+	assert_float(hung.distance_to(_seen.hand)).is_less(0.1)  # her own idle, not a reach for the shield
+	await _run(view, 1.2)
+	assert_float(_seen.hand.distance_to(_seen.grip)).is_less(0.2)  # in the hand again
+
+
 func test_the_other_hand_comes_to_the_shield() -> void:
 	var hold := _hold(Vector3(-0.1, -0.1, 0.35))
 	hold.left_hand = true
@@ -141,6 +157,24 @@ func test_the_other_hand_comes_to_the_shield() -> void:
 	var way: Vector3 = _seen.other_hand - _seen.grip
 	assert_float(way.x).is_between(0.05, 0.45)  # the shield is on the left arm: the right hand lies to the right of the grip
 	assert_float(way.length()).is_less(0.45)
+
+
+func test_a_weapon_that_turns_in_the_fist_leaves_the_arm_to_the_clip() -> void:
+	var twirl := _hold(Vector3(5.0, 5.0, 5.0), 0.0, 0.0, 90.0)  # the place is not read
+	twirl.in_fist = true
+	twirl.slide = 0.2
+	var free := _hero("mash")
+	await _run(free, 0.2)
+	var arm := [_seen.hand, _seen.elbow, _seen.grip]
+	var view := _mash({&"twirl": twirl})
+	view.steer_weapon(_path(["1 twirl cut", "30 twirl", "31 free"]), FPS)
+	await _run(view, 0.2)
+	_assert_way(_seen.face, Vector3.FORWARD)
+	_assert_way(_seen.long_end, Vector3.RIGHT)
+	assert_float((_seen.hand as Vector3).distance_to(arm[0])).is_less(0.005)
+	assert_float((_seen.elbow as Vector3).distance_to(arm[1])).is_less(0.005)
+	var slid: Vector3 = arm[2] - _seen.grip  # the fist is 0.2 m along the weapon, so the grip lies that far back
+	assert_float(slid.distance_to(Vector3.RIGHT * 0.2)).is_less(0.01)
 
 
 func test_a_freeze_holds_the_shield() -> void:

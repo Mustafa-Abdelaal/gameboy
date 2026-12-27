@@ -18,6 +18,11 @@ func _battle(autoplay: int) -> Node3D:
 	return battle
 
 
+## Another test file may have picked a squad in this same process; these battles use their own.
+func before_test() -> void:
+	RunSetup.picked_squad = false
+
+
 func after_test() -> void:
 	Engine.time_scale = 1.0
 	RunSetup.fixed_encounter = &""
@@ -262,7 +267,7 @@ func test_golden_battle_plays_two_waves_to_the_end_screen(timeout := 36000000) -
 	battle.battle_finished.connect(func(_outcome: BattleSim.Outcome) -> void: finished[0] = true)
 	var first_hero: Combatant = battle.sim.party[0]
 	assert_int(first_hero.energy).is_greater_equal(roundi(first_hero.max_energy * 0.7))  # tune-ok: the share, plus any early hits
-	assert_str(String((first_hero.data as CharacterData).id)).is_equal("welt")  # the encounter's own party
+	assert_str(String((first_hero.data as CharacterData).id)).is_equal("alice")  # the encounter's own party
 	assert_int(battle.sim.enemies.size()).is_equal(2)
 	# This test is about the scene's flow, not balance. The autoplayer (first move, no ultimates) loses
 	# to the boss by design, so the heroes are made too tough to fall. tools/balance_sim.sh measures balance.

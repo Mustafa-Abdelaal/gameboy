@@ -16,7 +16,6 @@ var _tele_box: VBoxContainer
 var _tele_label: Label
 var _meter: ProgressBar
 var _meter_label: Label
-var _hint: Label
 var _mark: BossMarks.Overhead
 var _title: String
 var _notice: Label
@@ -99,7 +98,8 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	back.set_content_margin_all(8)  # tune-ok
 	_tele_label.add_theme_stylebox_override("normal", back)
 	_tele_box.add_child(_tele_label)
-	var meter_row := CenterContainer.new()
+	var meter_row := HBoxContainer.new()
+	meter_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	meter_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tele_box.add_child(meter_row)
 	_meter = ProgressBar.new()
@@ -107,14 +107,11 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_meter.show_percentage = false
 	_meter.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_style(_meter, _vfx.telegraph_meter_color, config.bar_background_color)
+	_meter.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	meter_row.add_child(_meter)
-	# Its own line under the meter: on the bright fill the numbers cannot be read.
+	# Beside the meter, not on it: on the bright fill the numbers cannot be read.
 	_meter_label = _label("", _vfx.telegraph_hint_font_size, Color.WHITE)  # tune-ok
-	_meter_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_tele_box.add_child(_meter_label)
-	_hint = _label("", _vfx.telegraph_hint_font_size, Color.WHITE)  # tune-ok
-	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_tele_box.add_child(_hint)
+	meter_row.add_child(_meter_label)
 
 	_notice = _label("", _vfx.notice_font_size, _vfx.notice_color)
 	_notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
@@ -180,8 +177,7 @@ func _clear_mark() -> void:
 
 ## Shows the charge warning for `move_name` on `hero_name`; `threshold` is the damage that breaks it.
 func show_telegraph(move_name: String, threshold: int, dealt := 0, hero_name := "") -> void:
-	_tele_label.text = _vfx.telegraph_text.replace("{move}", move_name.to_upper()).replace("{hero}", hero_name)
-	_hint.text = _vfx.telegraph_hint_text.replace("{damage}", str(threshold))
+	_tele_label.text = _vfx.telegraph_text.replace("{boss}", _title).replace("{move}", move_name).replace("{hero}", hero_name)
 	_tele_box.visible = true
 	_meter.max_value = maxi(threshold, 1)
 	set_meter(dealt)
@@ -193,9 +189,17 @@ func show_telegraph(move_name: String, threshold: int, dealt := 0, hero_name := 
 	_tele_tween.tween_property(_tele_label, "modulate", Color.WHITE, _vfx.telegraph_pulse_time * 0.5).set_trans(Tween.TRANS_SINE)  # tune-ok
 
 
+## 1240 -> "1,240".
+static func _grouped(value: int) -> String:
+	var out := str(value)
+	for at in range(out.length() - 3, 0, -3):  # tune-ok
+		out = out.insert(at, ",")
+	return out
+
+
 func set_meter(dealt: int) -> void:
 	_meter.value = mini(dealt, int(_meter.max_value))
-	_meter_label.text = _vfx.telegraph_meter_text % [mini(dealt, int(_meter.max_value)), int(_meter.max_value)]
+	_meter_label.text = _vfx.telegraph_meter_text % [_grouped(mini(dealt, int(_meter.max_value))), _grouped(int(_meter.max_value))]
 
 
 func hide_telegraph() -> void:

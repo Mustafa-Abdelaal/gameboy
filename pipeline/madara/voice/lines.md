@@ -28,7 +28,7 @@ ultimate's card) or a field of the skin (`hurt_sound`, `hurt_heavy_sound`, `defe
 (a higher one cuts a lower one off; 2 and up makes the other sounds step back), seconds before it may come again.
 K | madara_vo_basic | form Madara_Basic_GunbaiStrike | -2 | 0.8 | 1 | 0
 K | madara_vo_light | form Madara_Light_GreatFireAnnihilation | 0 | 1 | 2 | 0
-K | madara_vo_heavy | form Madara_Heavy_AshenWarden | -1 | 1 | 2 | 0
+K | madara_vo_heavy | form Madara_Heavy_SusanooSweep | -1 | 1 | 2 | 0
 K | madara_vo_ult_fall | ultimate | 0 | 1 | 3 | 0
 K | madara_vo_ult_second | ultimate | 1 | 1 | 3 | 0
 K | madara_vo_hurt | hurt_sound | -4 | 0.7 | 0 | 1

@@ -5,6 +5,7 @@
 #   captures that film a copy of the project (screenshot, capture_clip, watch, ...)  WSL pool, 4200 MB; may run beside a test run of the same folder
 #   face_sheet, style_compare (Linux Godot in the folder itself)                     WSL pool, 4200 MB; alone in the folder
 #   verify.sh, test.sh without a path                                               Windows pool, 7000 MB; alone in the folder
+#   an import (Godot reading in new models, pictures, scripts), Linux Godot          WSL pool, IMPORT_MB; alone in the folder
 #   anything else                                                                    both pools, 2000 MB; alone in the folder
 # HEAVY_POOL=wsl|win|both, HEAVY_MB=<n> override the guess; HEAVY_ALONE=0 for read-only commands; HEAVY_WAIT=<seconds>. Waits up to 9 minutes; exit 75 = still busy, try later.
 # `heavy.sh --who` lists what runs, `heavy.sh --plan <command...>` says what it would need and starts nothing.
@@ -12,14 +13,29 @@
 # A film that runs too long is stopped (exit 124): a still after 6 minutes, any other film after 20. HEAVY_MAX=<seconds> changes it.
 # Films: one at a time per project copy; with CAPTURE_MIRROR_DIR=<own folder> they run beside other sessions' films.
 # Waiting is first come, first served per folder; export HEAVY_SINCE=$(date +%s) once so retries keep their place.
+# While a job runs, tools/heavy_watch.sh (the watchdog) looks at the memory every 2 seconds. When Linux is nearly out, it stops the
+# newest heavy job: that heavy.sh says STOPPED and ends with exit 76. Try it again later, alone. HEAVY_WATCH_MB=<n> changes the limit (900).
+# What each job really used goes to ~/.cache/gameboy-heavy-peaks.tsv; use it to correct the numbers in this file. HEAVY_LOG_DIR=<folder> moves it.
+# Swap (disk space Linux uses when memory is full) counts too: with under 1000 MB of it left, a Linux job must find 1000 MB more.
+# While a big game from tools/heavy_games.txt runs on Windows, films on the graphics card and all Windows jobs wait. Linux jobs start
+# only at 2000 MB or less, one at a time, and leave Windows GAME_HOST_MB. HEAVY_GAMES_FILE=<file> uses another list.
 # Replace this file with mv, never edit it in place.
-# The waiting line lives in /tmp on purpose: a restart empties it, so no dead job can hold a place.
-S="${HEAVY_QUEUE_DIR:-/tmp/gameboy-queue}"; mkdir -p "$S"
+# The waiting line lives in /dev/shm (a folder held in memory) on purpose: a restart empties it, so no dead job can hold a place.
+# Process numbers are used again and again, so tickets and job notes also hold the start time of their process.
+S="${HEAVY_QUEUE_DIR:-/dev/shm/gameboy-queue}"; mkdir -p "$S/jobs"
+tools="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; logs="${HEAVY_LOG_DIR:-$HOME/.cache}"; meminfo="${HEAVY_MEMINFO:-/proc/meminfo}"
+# started=<start time of process $1>; alive <process> <start time>: is it still that same process?
+start_of() { local l="" f; started=""; { read -r -d '' l < "/proc/$1/stat"; } 2>/dev/null; [ -n "$l" ] || return 1; f=(${l##*) }); [ "${f[0]}" != Z ] || return 1; started=${f[19]}; }
+alive() { [ -n "$2" ] && start_of "$1" && [ "$started" = "$2" ]; }
+start_of $$; me="$$.$started"
 [ $# -gt 0 ] || { echo "usage: heavy.sh <command...>" >&2; exit 2; }
 running() { pgrep -af 'Godot_v4|blender\.exe' | grep -v 'heavy\.sh' | grep -vE '^[0-9]+ ([^ ]*/)?(ba|z)?sh |xvfb-run' ; }
 [ "$1" = --who ] && { running | cut -c1-200; exit 0; }
 plan=0; [ "$1" = --plan ] && { plan=1; shift; }
 here="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+# An import on the Linux Godot. A CAUTIOUS GUESS, nobody has measured it yet (27 Dec 2026). The old guess of 2000 is the main suspect for the
+# freeze that day. Replace it with the peak in gameboy-heavy-peaks.tsv (column peak_mb, kind "import") once one ran alone.
+IMPORT_MB=4500
 GPU_MB=2100   # one graphics-card film: 1360 to 2051 MB of Windows memory (golden battle), measured 27 Dec 2026; its 1.9 GB on the card is not counted
 line="$*"; pool=both; mb=2000; linux_mb=""; alone=1; full=0; film=0
 case "$line" in
@@ -38,6 +54,10 @@ case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; al
 case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) ;; *) [ $pool = wsl ] || { pool=wsl; mb=${linux_mb:-$mb}; linux_mb=""; } ;; esac ;; esac
 # One small test file or the content check on the Linux Godot: 1.0 to 1.3 GB, measured 26 and 27 Dec 2026 (2500 is the Windows number).
 [ $pool = wsl ] && case "$line" in *test_battle_scene*|*test_content_registry*) ;; *test.sh*res://*|*validate_content.gd*) mb=1500 ;; esac
+import=0; [ $full = 1 ] || case "$line" in *"godot.sh import"*|*" --import"*|*make_icons.sh*) import=1 ;; esac
+[ $import = 1 ] && [ $pool = wsl ] && mb=$IMPORT_MB
+# these bring a model into the game and run an import on the way
+case "${GODOT_BIN:-}" in *linux*) case "$line" in *pipeline.sh*|*toon_setup.py*|*weapon_setup.py*|*style_fit.py*) if [ $pool = both ]; then linux_mb=$IMPORT_MB; else mb=$IMPORT_MB; fi ;; esac ;; esac
 # CAPTURE_GPU=1: Windows Godot films with the graphics card (tools/lib_capture.sh). It needs Windows memory, and the card's 6 GB take one film.
 # It is the normal way to film since 27 Dec 2026 for the project's own scripts (tools/...). CAPTURE_GPU=0 films on the processor.
 # Someone's own wrapper script is not switched by itself: it may start the software Godot directly.
@@ -65,15 +85,49 @@ settle=60; [ $pool = wsl ] && [ $film = 0 ] && [ $mb -le 1500 ] && settle=15
 # What the Linux Godots that already run still have to grow (each one is counted as FULL_MB when loaded), whoever started them.
 # Without this, films that were still loading looked small, too many were let in, and WSL died twice on 25 Dec 2026.
 FULL_MB=4200   # a film: 2.7 GB of its own plus 1.4 GB shared, measured 4204 MB on 25 Dec 2026
+GAME_HOST_MB=2000   # the same, while a big game runs
 HOST_MB=500     # Windows must have this much free when a Linux job starts (WSL lives in Windows memory)
 CHECK_MB=1500  # a --headless check or test file, measured 1.3 GB
 BATTLE_TEST_MB=2100   # tests/integration/test_battle_scene.gd alone, measured 1845 MB on 26 Dec 2026
 REGISTRY_TEST_MB=2000   # tests/integration/test_content_registry.gd alone, measured 1761 MB on 26 Dec 2026
-wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_MB -v all=$REGISTRY_TEST_MB -v small=$CHECK_MB '$2 ~ /^Godot_v4/ && /linux/ {g=(/test_battle_scene/ ? big : /test_content_registry/ ? all : / --headless/ ? small : full)-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
+wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_MB -v all=$REGISTRY_TEST_MB -v small=$CHECK_MB -v imp=$IMPORT_MB '$2 ~ /^Godot_v4/ && /linux/ {g=(/ --import( |$)/ ? imp : /test_battle_scene/ ? big : /test_content_registry/ ? all : / --headless/ ? small : full)-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
 films_running() { ps -eo comm,args | awk '$1 ~ /^Godot_v4/ && /linux/ && !/ --headless/ {n++} END {print n+0}'; }
-wsl_free() { echo $(( $(free -m | awk '/^Mem:/{print $7}') - $(wsl_growing) )); }   # may go below zero
+wsl_free() { echo $(( $(awk '/^MemAvailable:/{print int($2/1024)}' "$meminfo") - $(wsl_growing) )); }   # may go below zero
+swap_extra() { awk '/^SwapFree:/{print ($2 < 1000*1024 ? 1000 : 0)}' "$meminfo"; }
+# The big game that runs on Windows now, or nothing. Asking Windows takes half a second, so the answer is kept for 20 seconds.
+game() {
+  local t="" g="" now; now=$(date +%s); { read -r t g < "$S/game"; } 2>/dev/null
+  if [ $((now - ${t:-0})) -ge 20 ]; then
+    g=$(tasklist.exe /FO CSV /NH 2>/dev/null </dev/null | awk -F'"' -v list="${HEAVY_GAMES_FILE:-$tools/heavy_games.txt}" '
+      BEGIN {while ((getline l < list) > 0) {gsub(/[ \t\r]/, "", l); if (l != "" && l !~ /^#/) want[tolower(l) ".exe"] = l}}
+      !hit && (tolower($2) in want) {hit = want[tolower($2)]} END {print hit}')
+    echo "$now $g" > "$S/game.$$" && mv -f "$S/game.$$" "$S/game"
+  fi
+  echo "$g"
+}
+linux_jobs() {   # how many jobs of this queue use Linux memory now
+  local j p s pool n=0
+  for j in "$S"/jobs/*.job; do IFS=. read -r p s pool _ <<< "${j##*/}"; [ "$pool" != win ] && alive "$p" "$s" && n=$((n + 1)); done
+  echo $n
+}
 win_free() { powershell.exe -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" 2>/dev/null </dev/null | tr -dc '0-9'; }
-if [ $plan = 1 ]; then echo "pool=$pool needs=${mb}+1000 MB alone_in_folder=$alone full_test_run=$full; free now (minus what running Godots still grow): WSL $(wsl_free) MB, Windows $(win_free) MB"; exit 0; fi
+if [ $plan = 1 ]; then echo "pool=$pool needs=${mb}+1000 MB${linux_mb:+ (on Windows; $linux_mb+1000 MB on Linux)} alone_in_folder=$alone full_test_run=$full; free now (minus what running Godots still grow): WSL $(wsl_free) MB, Windows $(win_free) MB"
+  [ $pool != win ] && [ "$(swap_extra)" -gt 0 ] && echo "swap is nearly full: needs 1000 MB more"
+  g=$(game)
+  if [ -n "$g" ]; then
+    if [ $pool != wsl ] || [ "${linux_mb:-$mb}" -gt 2000 ]; then echo "the game $g runs on Windows: this waits until it is closed"
+    else echo "the game $g runs on Windows: this may start, one at a time, with $GAME_HOST_MB MB free on Windows"; fi
+  fi
+  exit 0
+fi
+# the kind of job, for the list of measured peaks
+what=other
+case "$line" in
+  *verify.sh*) what=verify ;; *test_battle_scene*) what=test_battle_scene ;; *test_content_registry*) what=test_content_registry ;;
+  *test.sh*res://*) what=one_test ;; *test.sh*) what=all_tests ;; *validate_content*) what=validate_content ;;
+  *face_sheet*) what=face_sheet ;; *style_compare*) what=style_compare ;; *blender*) what=blender ;;
+esac
+[ $film = 1 ] && what=film; [ $gpu = 1 ] && what=film_graphics_card; [ $import = 1 ] && what=import
 end=$((SECONDS + ${HEAVY_WAIT:-540}))   # HEAVY_WAIT=<seconds>: wait longer, for a background job
 left() { local t=$((end - SECONDS)); [ $t -gt 0 ] && echo $t || echo 0; }
 # Which lock: a film works on a COPY of the project (tools/capture_mirror.sh), so films wait for each other per copy.
@@ -87,12 +141,13 @@ lock="$S/folder$(echo "$key" | tr '/ ' '__')$kind.lock"
 # First come, first served: every waiting job holds a ticket; the oldest ticket of a job that is still alive goes first.
 # A retry loop keeps its place by setting HEAVY_SINCE once:  export HEAVY_SINCE=$(date +%s)
 qdir="$lock.q"; mkdir -p "$qdir"
-ticket="$qdir/$(printf '%012d' "${HEAVY_SINCE:-$(date +%s)}").$$"
+ticket="$qdir/$(printf '%012d' "${HEAVY_SINCE:-$(date +%s)}").$me"
 trap 'rm -f "$ticket"' EXIT
 first() {
-  local t
+  local t p b
   for t in $(ls "$qdir" 2>/dev/null | sort); do
-    if kill -0 "${t##*.}" 2>/dev/null; then [ "$qdir/$t" = "$ticket" ]; return; fi
+    IFS=. read -r _ p b <<< "$t"
+    if alive "$p" "$b"; then [ "$qdir/$t" = "$ticket" ]; return; fi
     rm -f "$qdir/$t"
   done
   return 0
@@ -110,19 +165,19 @@ take_folder() {
 # small tests kept eating the memory a film was waiting for (two films waited over 25 minutes on 26 Dec 2026).
 # A job that could never fit in this machine's memory holds nobody up.
 FAIR=${HEAVY_FAIR:-480}; since="${HEAVY_SINCE:-$(date +%s)}"; needs="$S/needs"; mkdir -p "$needs"
-note="$needs/$(printf '%012d' "$since").$$.${linux_mb:-$mb}"
+note="$needs/$(printf '%012d' "$since").$me.${linux_mb:-$mb}"
 trap 'rm -f "$ticket" "$note"' EXIT
 older_waits() {   # prints the process number of an older job that is owed the memory
-  local t s p n total; total=$(free -m | awk '/^Mem:/{print $2}')
+  local t s p b n total; total=$(free -m | awk '/^Mem:/{print $2}')
   for t in $(ls "$needs" 2>/dev/null | sort); do
-    IFS=. read -r s p n <<< "$t"
+    IFS=. read -r s p b n <<< "$t"
     [ "$p" = $$ ] && return
-    kill -0 "$p" 2>/dev/null || { rm -f "$needs/$t"; continue; }
+    alive "$p" "$b" || { rm -f "$needs/$t"; continue; }
     s=$((10#$s)); [ "$s" -ge "$since" ] && return
     [ $(($(date +%s) - s)) -ge "$FAIR" ] || continue
-    [ $((n + 1000)) -le "$total" ] || continue
+    [ $((n + 1000 + extra)) -le "$total" ] || continue
     # A small job may still slip in beside a running film when the older job would fit all the same once that film ends.
-    [ $(($(wsl_free) + $(films_running) * FULL_MB - ${linux_mb:-$mb})) -ge $((n + 1000)) ] && continue
+    [ $(($(wsl_free) + $(films_running) * FULL_MB - ${linux_mb:-$mb})) -ge $((n + 1000 + extra)) ] && continue
     echo "$p"; return
   done
 }
@@ -142,13 +197,27 @@ while :; do
   if [ $alone = 1 ] && running | sed 's/$/ /' | grep -F -e "$here " -e "$win " >/dev/null; then why="Godot already runs in $here"; fi
   press=$(awk '/^some/{sub("avg10=","",$2); print int($2)}' /proc/pressure/memory 2>/dev/null); press=${press:-0}
   [ -z "$why" ] && [ "$press" -gt 10 ] && why="the machine is short of memory right now (pressure $press)"
-  if [ -z "$why" ] && [ $pool != win ]; then f=$(wsl_free); n=${linux_mb:-$mb}; [ "$f" -lt $((n + 1000)) ] && why="WSL has $f MB free, this needs $n + 1000"; fi
+  # these start with "Windows", so a job that waits for a game holds no younger Linux job up (see below)
+  g=""; [ -z "$why" ] && g=$(game)
+  if [ -n "$g" ]; then
+    if [ $pool != wsl ]; then why="Windows runs a big game ($g): graphics-card films and Windows jobs wait until it is closed"
+    elif [ "${linux_mb:-$mb}" -gt 2000 ]; then why="Windows runs a big game ($g): until it is closed only Linux jobs of 2000 MB or less start, this needs ${linux_mb:-$mb}"
+    elif [ "$(linux_jobs)" -gt 0 ]; then why="Windows runs a big game ($g): until it is closed Linux jobs run one at a time, and one runs now"; fi
+  fi
+  extra=0
+  if [ -z "$why" ] && [ $pool != win ]; then
+    f=$(wsl_free); n=${linux_mb:-$mb}; extra=$(swap_extra)
+    [ "$f" -lt $((n + 1000 + extra)) ] && { why="WSL has $f MB free, this needs $n + 1000"; [ "$extra" -gt 0 ] && why="$why + 1000 more because swap is nearly full"; }
+  fi
   if [ $pool != win ]; then
     [ -n "$why" ] && : > "$note"
     [ -z "$why" ] && { p=$(older_waits); [ -n "$p" ] && why="an older job (process $p) has waited long for memory and goes first"; }
   fi
   # WSL itself lives in Windows memory: a Linux job must leave Windows HOST_MB, or the whole of WSL (and every session) can go down
-  if [ -z "$why" ] && [ $pool = wsl ]; then f=$(win_free); [ -n "$f" ] && [ "$f" -lt $HOST_MB ] && why="Windows itself has only $f MB free, it needs $HOST_MB"; fi
+  if [ -z "$why" ] && [ $pool = wsl ]; then
+    host=$HOST_MB; [ -n "$g" ] && host=$GAME_HOST_MB
+    f=$(win_free); [ -n "$f" ] && [ "$f" -lt $host ] && why="Windows itself has only $f MB free, it needs $host${g:+ while the game $g runs}"
+  fi
   if [ -z "$why" ] && [ $pool != wsl ]; then
     f=$(win_free)
     if [ -z "$f" ]; then why="Windows does not say how much memory is free"
@@ -164,10 +233,28 @@ while :; do
     ( echo 900 > /proc/self/oom_score_adj 2>/dev/null; if [ "$max" -gt 0 ]; then exec timeout -k 15 "$max" "$@"; fi; exec "$@" ) 7>&- 8>&- 9>&- &
     pid=$!
     trap 'kill $pid 2>/dev/null' INT TERM
+    # Write the job down first, then start the watchdog. It ends at once when one already runs. It must not keep our locks open.
+    if start_of $pid; then
+      job="$S/jobs/$pid.$started.$pool"; trap 'rm -f "$ticket" "$note" "${job:?}.job" "${job:?}.peak" "${job:?}.stopped"' EXIT
+      echo "$$ ${me#*.} $what in $here: ${line:0:200}" > "$job.job"
+      if [ -f "$tools/heavy_watch.sh" ]; then setsid bash "$tools/heavy_watch.sh" </dev/null >/dev/null 2>&1 7>&- 8>&- 9>&- &
+      else echo "heavy.sh: $tools/heavy_watch.sh is missing, nobody watches the memory" >&2; fi
+    fi
     # nobody else starts for a while ($settle seconds), or until this one ends: it has to reach its full size first
     for _ in $(seq $settle); do kill -0 $pid 2>/dev/null || break; sleep 1; done
     exec 7>&- 9>&-
     wait $pid; code=$?
+    if [ -n "${job:-}" ]; then
+      had=""; [ -f "$job.stopped" ] && { read -r had < "$job.stopped"; code=76; }
+      # the watchdog takes this note away once every process of the job is gone; until then the folder stays ours
+      [ -n "$had" ] && for _ in $(seq 15); do [ -f "$job.stopped" ] || break; sleep 1; done
+      # Linux memory only: for a Windows job that says nothing, so it gets a dash. "both" shows its Linux half.
+      peak=-; low=-; [ -f "$job.peak" ] && read -r peak low < "$job.peak"; [ $pool = win ] && peak=-
+      mkdir -p "$logs"; peaks="$logs/gameboy-heavy-peaks.tsv"
+      [ -s "$peaks" ] || printf 'time\tkind\tfolder\tbudget_mb\tpeak_mb\tlowest_available_mb\texit\tpool\n' >> "$peaks"
+      printf '%(%F %T)T\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' -1 "$what" "$here" "${linux_mb:-$mb}" "$peak" "$low" "$code" "$pool" >> "$peaks"
+      [ -n "$had" ] && { echo "STOPPED: memory ran low ($had MB left), so this job, the newest heavy one, was stopped before Linux could freeze. Try again later, alone." >&2; exit 76; }
+    fi
     [ "$max" -gt 0 ] && [ $code = 124 ] && echo "STOPPED: this film ran over $max seconds. Read its log for errors before trying again." >&2
     exit $code
   fi

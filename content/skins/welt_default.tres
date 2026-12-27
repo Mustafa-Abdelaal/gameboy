@@ -17,6 +17,7 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/tracks/welt_ultimate.tres" id="ult_cam"]
 [ext_resource type="Resource" path="res://content/presentation/welt_ultimate_takeover.tres" id="ult_takeover"]
 [ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="fx_palette"]
+[ext_resource type="Resource" path="res://content/presentation/weapon_holds/welt.tres" id="weapon_holds"]
 
 [resource]
 script = ExtResource("script")
@@ -98,6 +99,7 @@ timelines = {&"welt_basic": ExtResource("tl_basic"),
 weapon_scene = ExtResource("w_cane")
 weapon_offset = Vector3(0.102, 0.04, 0.013)
 weapon_rotation_degrees = Vector3(0, 40, -90)
+weapon_holds = ExtResource("weapon_holds")
 skirt_physics = ExtResource("cloth")
 moment_voice_sounds = {
 &"battle_start": &"welt_vo_battle_start",

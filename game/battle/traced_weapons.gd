@@ -52,6 +52,19 @@ func setup(traced: TracedPair, skeleton: Skeleton3D) -> void:
 	_build(Hand.LEFT, pair.left_weapon, pair.left_offset, pair.left_rotation_degrees)
 
 
+## The weapon scene in `hand`, for a caller that places it itself; null when that hand has none.
+func weapon_of(hand: Hand) -> Node3D:
+	return _blades[hand].holder.get_child(0) as Node3D if _blades.has(hand) else null
+
+
+## Takes the weapons off the body again (they hang on its skeleton, not under this node).
+func remove() -> void:
+	for blade: Blade in _blades.values():
+		if is_instance_valid(blade.holder):
+			blade.holder.queue_free()
+	_blades.clear()
+
+
 ## Both weapons with all three looks showing, on no body (the shader warm-up).
 static func sample(traced: TracedPair) -> TracedWeapons:
 	var out := TracedWeapons.new()
@@ -223,9 +236,11 @@ func _dress(blade: Blade, metal: MeshInstance3D) -> void:
 	var look := pair.look
 	var box := metal.mesh.get_aabb()
 	var picture: Texture2D = null
-	var was := metal.get_active_material(0) as BaseMaterial3D
-	if was != null:
-		picture = was.albedo_texture
+	var was := metal.get_active_material(0)
+	if was is BaseMaterial3D:
+		picture = (was as BaseMaterial3D).albedo_texture
+	elif was is ShaderMaterial:  # a ToonWeapon scene wears toon materials
+		picture = (was as ShaderMaterial).get_shader_parameter(&"base_tex") as Texture2D
 	var body := _material(BLADE_SHADER, {"edge_color": look.edge_color, "edge_energy": look.edge_energy, "edge_length": look.edge_length,
 			"low_end": box.position.y, "high_end": box.end.y, "albedo_tex": picture})
 	for surface in metal.mesh.get_surface_count():
