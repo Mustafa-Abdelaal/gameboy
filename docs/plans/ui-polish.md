@@ -111,7 +111,8 @@ the right half, and every screen reached from the menu opens through the wipe. B
 **Slice 2: team select.** Files: `game/main/team_select.*`, `game/ui/hero_view.gd`, `content/ui/team_select.tres`.
 Use the highlight for the hero grid (a slanted gold frame that travels), tint the background with the hero's element,
 put the hero's name behind the model as the big word, crop the model at the thighs, and swap heroes in 0.12 to 0.24 s with
-a small slide (Star Rail's time). Replace every
+a small slide (Star Rail's time). Today a big flat head picture shows for a moment before the 3D model appears when the hero
+changes: hide it the way `hero_view.gd` `_show_standin` already does for the main menu. Replace every
 `mouse_entered.connect(grab_focus)` (`game/main/squad_place.gd`, `game/ui/roster_grid.gd`, `filter_chips.gd`) with
 `UiFx.focus_on_hover(button)`, so a pointer that only rests there can't steal the highlight. Done when: `tests/integration/test_team_select*.gd` pass, and holding a
 direction key runs through the grid without the model making it stutter.
